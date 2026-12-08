@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C585-to-RE-C586",
+  "closed_cycle": "RE-C585",
+  "next_cycle": "RE-C586",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2679,
+    "review_baseline": 2679,
+    "N": 1,
+    "started": [
+      2680
+    ],
+    "reported": [
+      2680
+    ],
+    "report_outcome": "partial",
+    "unfinished": [],
+    "unreported": [],
+    "consumed_launch_attempts": 1,
+    "consumed_game_sessions": 1,
+    "note": "The archived headers retain earlier administrative pause metadata; the later single-launch grant and canonical markers account for the one consumed start."
+  },
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C585",
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C585",
+      "reason": "C585 N=1 with pre-Space harness KeyError, zero combat input; close proposed PARTIAL, pause after one short result",
+      "agent_id": null
+    },
+    "reporting": null,
+    "pending_review_mtime_utc": "2026-12-04T11:42:01.676352+00:00"
+  },
+  "prior_reporting_observation": "One complete C584 result, no C585 or C586 result, and no pending reporting. Prior acknowledgements stand; no redispatch.",
+  "assignment_path": "runs/iteration2680-c585/review-assignment.md",
+  "assignment_sha256": "e96b8113f929628e9af04cf01256562a5d555d3b506a50fce29c20a8dedfed88",
+  "history_preimage_length": 2118109,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C585/task-plan-r1.md",
+    "reviews/archive/RE-C585/iteration-reports.md"
+  ],
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "36a9d568a9b5f587dc604aae55bb449ece2e0605229a0cf3932fe2a7a56e3c7a",
+    "AUTONOMOUS_RE_REPORTS.md": "ac343ab7e4b602bf49cc225441205ae47f6a91ff8e5e652c7bd0e9c1c0c347bf",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "057846d603f0f049f10613f13d6152a9a88705567e0267c4534bc9142bd944b0",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "4707a3690deb1e9e31ff97f00705e35425cda5fef9e0b569fa06eb1b4905e81c",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "4db595a432775e7319a9b51824d046cfca9beb8ed56dde7b866f360183ea705b"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "reviews/workflow-status.json": "e44f63934382c80f9cce5b5bce1f634fc77572b4b729d3f9ec266fd00768ae2f",
+    "AUTONOMOUS_RE_STATE.md": "029b16140629a97ea0ec3cffed50dc61f8d0c0c1c6b754efcabe0d168c040e7b",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "377ee0b3ba498c8096d9953b487966ef6f9118c5bd04ef9becff8e69a318d0a4",
+    "evidence/product-iteration-2680.json": "c0dc465f34a443282b48d5eb9e2dea907393b87c6ca64086f67de51b6dca682b"
+  }
+}

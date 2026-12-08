@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C413",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2452,
+  "review_baseline": 2453,
+  "review_budget": 2,
+  "iteration_range": [2453, 2454],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2453, 2454],
+  "final_interval_iteration_ids": [2454],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2453": "partial",
+    "2454": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2453, "iteration_id": "Iteration2453", "cycle_id": "RE-C413", "outcome": "partial", "body_sha256": "9217bffef9aec1bae72870afc15650bbef1ebe86cad81d312c9de68ce5b4a1ba"},
+    {"iteration": 2454, "iteration_id": "Iteration2454", "cycle_id": "RE-C413", "outcome": "partial", "body_sha256": "aa0cf5aa36495f192e9c05ba43d2ee33e743fd1c84a8827597eb31b75a8c19c0"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: ordinary --walk now requires the L3_1 configured context, validates L3_3_e_L3_1(157,38,5), stages/checks the destination before install, refuses the recorded default RL_5 child, and walks 91 ordinary steps to P333. The accepted child plays page1283 to reply10721/page544 to reply10725 close with shantazhist_povtor=3.0/result=0.0, reopens4648 and chooses4649; retained stdout has one set-tribes-relation record on each close. Acceptance remains partial because the required refusal/dialogue before/after declared-state join, wrong-entry/ambiguous/blocked/Restart controls, emitted-ordinal/close parsing, shared packaged source-domain validation and complete resource/stream/product provenance are absent.",
+  "criteria": {
+    "exact_l31_area_gate": true,
+    "exact_entry_triple_gate": true,
+    "staged_player_before_install": true,
+    "default_rl5_refusal_observed": true,
+    "wrong_script_refusal_observed": true,
+    "exact_entry_and_91_step_walk_observed": true,
+    "page1283_544_close_observed": true,
+    "reopen4648_reply4649_observed": true,
+    "one_relation_per_close_in_stdout": true,
+    "shared_trigger_domain_validator_reused": false,
+    "pre_post_refusal_state_join": false,
+    "wrong_entry_control": false,
+    "ambiguous_source_control": false,
+    "blocked_footprint_control": false,
+    "page_free_restart_control": false,
+    "reply_ordinals_parsed_from_emitted_choices": false,
+    "manifest_observed_fields_parsed_from_child": false,
+    "complete_before_after_declared_state": false,
+    "resource_and_stream_hashes": false,
+    "complete_product_hash_set": false,
+    "focused_test_recorded": true,
+    "native_captured_graphical_parity": false,
+    "optimization_measurement": false
+  },
+  "first_missing_predicate": "No pre/post-refusal or complete before/after dialogue declared-state projection is retained. The accepted child has only one inspect after the first close; wrong-script and wrong-area refusals have no state pairs, and wrong-entry, ambiguous-source, blocked-footprint and Restart controls are absent.",
+  "artifact_correction": {
+    "path": "runs/iteration2454-c413/manifest.json",
+    "sha256": "e9a7ddac67e81ac8351221cdca4b5d01354b33c5edb99f66511427478d8c1348",
+    "correction": "The manifest retains both argv/PID/return-code pairs, commands, complete stdout/stderr and four matching product/test hashes. Its structured observed entry/steps/pages/replies/effect/source_identity fields are literals authored by the test, not parsed child output. It omits structured state pairs, walker start/end fields, resource/stream hashes and a complete product hash set. Preserve the artifact, evidence2454 and immutable finish body unchanged."
+  },
+  "corrections": "R1's missing exact-context gate is repaired. Evidence2453/2454 and both immutable finish bodies remain verbatim; reviews/review-RE-C413-r2.md narrows their complete-artifact wording. The test's count(set-tribes-relation)>=2 proves neither per-close cardinality nor final-close cardinality, although independent reading of retained stdout supports one record on each close. No persistent tribe state is claimed.",
+  "limits": "PORT_ONLY ordinary terminal only. No native/captured/graphical parity, physical input, shared trigger-domain validation, complete refusal/state artifact, new save schema, generalized travel, P55/Vega/Konal, quest/Diary installation, commerce, combat or measured optimization.",
+  "evidence": {
+    "product_2453": {"path": "evidence/product-iteration-2453.json", "sha256": "ccaac08d28732256d3fca788e45103873c7f8a7da747499972ee62503a4d87ad"},
+    "product_2454": {"path": "evidence/product-iteration-2454.json", "sha256": "741ba7a2e70a79732ee3ffdd1359d2077a836e8cf9e1bd836c144e412b59e155"},
+    "finish_2453": {"path": "runs/iteration2453-c413/finish-body.md", "sha256": "d7788efb26513c61b17fa85884b8f30d7d159f22ada1cfe5d1065d7b8c7c8476", "canonical_body_sha256": "9217bffef9aec1bae72870afc15650bbef1ebe86cad81d312c9de68ce5b4a1ba"},
+    "finish_2454": {"path": "runs/iteration2454-c413/finish-body.md", "sha256": "734399c3ed9ddfaca5ec46d923572b2f2f919408401c819a1132d940a1d60ca7", "canonical_body_sha256": "aa0cf5aa36495f192e9c05ba43d2ee33e743fd1c84a8827597eb31b75a8c19c0"},
+    "manifest_2453": {"path": "runs/iteration2453-c413/manifest.json", "sha256": "dfd479b18687efd9871cec7f25df1f740abf7c90a6d1263a1c1335722a6d35d0"},
+    "manifest_2454": {"path": "runs/iteration2454-c413/manifest.json", "sha256": "e9a7ddac67e81ac8351221cdca4b5d01354b33c5edb99f66511427478d8c1348"},
+    "tracked_test": {"path": "tests/test_c413_ordinary_walk_p333.py", "sha256": "441eb2e739c1509c8c1262fc4ba7101ccfc5efc3f237a56dece12ffbe94cf153"},
+    "placed_terminal": {"path": "replay/placed_terminal.py", "sha256": "ae3302e2f3af446370f48227d1d02828375d037e54d9d294300a4b0e9b016f21"},
+    "travel": {"path": "replay/travel.py", "sha256": "30fcc95ae483bbd3426ec9e854cb6ed53797bc1339629317fe9bcbed95d1f29a"},
+    "walk_admission": {"path": "replay/walk_admission.py", "sha256": "e52fc358197396e79077b7b77ae4553083f4e4ede6afd609bbe1e61166e11140"}
+  },
+  "review_path": "reviews/review-RE-C413-r2.md",
+  "review_sha256": "9f246430c156e25735272804ff9d10e8797812610e6224a49aec8fbb8581b67c",
+  "archives": {
+    "task_plan": "reviews/archive/RE-C413/task-plan-r2.md",
+    "task_plan_sha256": "a7858697c7eab7adfa1b110be48408786a185c044d8bb6cbf06d814d16d69e1d",
+    "reports": "reviews/archive/RE-C413/iteration-reports-r2.md",
+    "reports_sha256": "73e2925511263cfde0fb625d08a4606a808dd3d3f08eee20973a6b9aa74110b6"
+  },
+  "preserved_revision": {
+    "path": "reviews/archive/RE-C413/revision-r1-to-r2.json",
+    "sha256": "cda511ba9f578a342f59dcd300e1db97686ff4b76d20c2cbb71a2281ac0b2071"
+  },
+  "successor": {
+    "cycle_id": "RE-C414",
+    "revision": 1,
+    "global_milestone": "G5",
+    "N": 3,
+    "baseline_iteration": 2454,
+    "review_baseline": 2454,
+    "next_iteration": 2455,
+    "review_by_iteration": 2457,
+    "distinct_outcome": "Add schema28 for the earned closed L3_3/P333 state and prove ordinary Save, held Load, distinct fresh argv resume and deliberate page4648/reply4649 continuation without automatic page/effect publication or duplicate owner/request/progression mutation. Reuse C413's earned route and existing atomic checkpoint patterns; do not revive C413's refusal/artifact tail."
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

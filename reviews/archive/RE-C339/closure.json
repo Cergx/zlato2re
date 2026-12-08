@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C339",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2219,
+  "review_baseline": 2219,
+  "review_budget": 4,
+  "iteration_range": [2220, 2220],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2220],
+  "final_interval_iteration_ids": [2220],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "outcomes": {"2220": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: ordinary Save and differing-state held Load of the exact post-7651 cave-side Commander work, including played 7644/7645 and the unsupported committed-map refusal. Exact consumed bytes, full refusal presentation/choice equality and the desktop envelope are not established.",
+  "criteria": {
+    "1": "Supported: actual Commander 7649/7651 closed with Colonel1/P5511 and retained owner; ordinary Save recorded exact closed state, entry, XY and distinct RL_5 origin.",
+    "2": "Partial: same Journey loaded Colonel2 then Colonel1 and played the nonreward 7644/7645 continuation. Both files unchanged when reread; consumed bytes and independent post-Colonel1 Load entry assertion absent.",
+    "3": "Partial: a structurally valid Colonel3-only variant reached the committed-state guard. Inspected model, XY, closed page and file retained; full display/choice comparison absent. Valid Loads followed in the same panel."
+  },
+  "limits": "Generated/invoked Tk in one process, incomplete foreground/focus/pump envelope. No physical input, separate GUI, Restart, native/captured parity, 7646/7650 consumption or measured optimization.",
+  "review_path": "reviews/review-RE-C339.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C339/task-plan-r1.md", "sha256": "6d1a148d209b0f3d7ab0d7d57cf238c4cf1413ef3f7219f245c57018861da100"},
+    {"kind": "reports", "path": "reviews/archive/RE-C339/iteration-reports.md", "sha256": "b8e7eba2990de95da2976f8de94867832764b739e456d094d47443a0eb011908"}
+  ],
+  "successor": {"cycle_id": "RE-C340", "revision": 1, "baseline_iteration": 2220, "N": 4, "type": "Payment return integration and persistence", "global_milestone": "G5"}
+}

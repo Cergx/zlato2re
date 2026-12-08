@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_preimage",
+  "cycle_id": "RE-C387",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "head": "05fa73461b1d24afa656dece4b4ebbbeda816e12",
+  "state_high_water": 2384,
+  "review_status": "pending",
+  "review_agent_id": null,
+  "review_assignment": "runs/iteration2384-c387/review-assignment.md",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "pre_revision_sha256": {
+    "task_plan": "489585667e60571c6b46af5a22e9116d50175f5e98c270e344e5786328ba583a",
+    "reports": "03d2c1838070e2e6126d0778b45d491d605e7ca2bb38637e8e9c20ea8065627e",
+    "global_plan": "2ca0d4d8ec57d7eddd92a041579ef4922ad2f512217c4018a0da0113d270044c",
+    "user_actions": "292b7aa46b6945eab96f44aecf8432f6956ef6d63d52e64aa8a69c5a833edd3f",
+    "global_plan_history": "4873b678d1b0ebeb4cfce1d401a8816063fd808d21f74917f9ae877a28441f75"
+  },
+  "planned_archives": {
+    "task_plan": "reviews/archive/RE-C387/task-plan-r3.md",
+    "reports": "reviews/archive/RE-C387/iteration-reports-r3.md",
+    "closure": "reviews/archive/RE-C387/revision-r3-to-r4.json"
+  },
+  "accounting": {
+    "baseline_iteration": 2377,
+    "review_baseline": 2384,
+    "iteration_range": [2378, 2384],
+    "counted_iterations": 7,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 3,
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": []
+  },
+  "note": "Preimage recorded before replacing owner files. The parent binds the verified specialist run ID; no review completion is inferred from this file."
+}

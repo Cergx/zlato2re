@@ -1,0 +1,29 @@
+# RE-C183 r2 review — Iteration1853 — 2026-11-08
+
+## Verdict
+
+**revise_approach; acceptance_met:false; cycle_closed:false; project_complete:false.** Keep RE-C183, original baseline1850, all three COMPLETED1851–1853 starts/reports and the original four acceptance groups. R3/G6/N1, review_baseline1853: one joined late-preparation fault/recovery correction, review after1854. No reset, activation or reporter.
+
+The product now implements the ORIGINAL20-row/21-page/`trade-page` contract, global row identity and whole-page preparation. This is real supported progress, not another product-contract rejection. The remaining mandatory gap is specific: **the retained ordinary child still raises BEFORE any response content is prepared**. `observe/observe_install.py:169–182` restores `trade_page_lines` and raises at169–181; the only call to `original_lines` is182, on the non-fault path. Moving the wrapper from renderer entry to preparation entry does not meet r2 dependent step3's explicit AFTER-some-content requirement. Its fault record has no prepared-content witness. 38/38 cannot observe this distinction.
+
+`test_a_page_preparation_failure_writes_nothing` DOES call the original preparation before raising (3234–3240), but repeatedly fails offer/page/page, restores only after the loop, and has no successful identical retry or retained whole-model child envelope. It supports the product staging design, not the missing joined late-fault acceptance. No new product bug is established; do not change production code merely to accommodate instrumentation.
+
+## Supported behavior and limits
+
+`TRADE_PAGE_ROWS=20`; `trade_page_lines` prepares the header, labels, bounds, every formatted row and hint as a list before `print_trade_preview` writes. `trade-page` remains stateless; `trade-row` remains a global source-order selector. Obsolete `page` is not aliased. Ordinary retained child reaches first/second/final pages, row2/global417, malformed/range refusals, open/nontrade retirement, reoffer, entry-preparation refusal/exact restoration/identical retry and Quit. All evidence remains RESOURCE/PORT_ONLY, not merchant stock/quantity/price, commerce, native parity or persistence.
+
+Assignment/report's late-preparation wording exceeds the retained observer. The unit-test late fault and child entry fault must not be merged into one observed route. Whole-page preparation is structurally present; complete recovery at the required reached late edge remains unobserved in that child.
+
+## Executable remaining outcome
+
+In a NEW run directory, retain the same ordinary route and passive complete immediate model/receiver/path-keyed file boundaries. At the armed page2 preparation call, execute the real original preparation first, retain a witness of the prepared header/range/20 rows/hint (or fault a real later formatting step after prior rows were prepared), restore the exact consumed callable BEFORE raising, then perform the IDENTICAL `trade-page 2` next command in that child. Prove no bytes/fragments were published by the failed call, equal full model/receivers/files, one complete retry matching the full fault-free control body. Make the verifier require the reached prepared-content witness; one edge-disconnect/early-raise mutation must fail it. Reuse already accepted bounds/window/restoration/sink controls by current identity; no fault campaign, full-suite/count/hash finalizer or new permanent test is required unless a real product defect appears.
+
+N1 is a finite checkpoint, not an extra user gate or a cycle rename. If1854 still cannot join this exact edge, decide honestly at review rather than spending another interval on equivalent entry wrappers. Desktop remains terminally paused; STOP/mode/owner/roles unchanged. No user-only blocker; optimization UNMEASURED. STATE/status and implementation/evidence remain parent-owned and untouched by this reviewer.
+
+## Independent retained-artifact check
+
+Canonical PID21820, exit0, empty stderr. Independently joined seven complete page bodies/134 row lines to the live preview, including person/member/global ordinals/id/reference/name/raw tuples; all three exact details (row2,417,417) join descriptions and all fields. All14 page/detail immediate read pairs across21 boundaries preserve31 model fields/seven receiver identities/eleven path-keyed files; publication changes the model. Ten saves stay present/equal and checkpoint absent throughout. Retry and final FULL bodies equal control. Seven child hook identities and exactly one safe guarded-control log row support scoped abstention. All40 current finite pins independently rehashed and match. Child/control20331/22276 UTF-8 bytes and17685/19281 decoded characters agree with corrected evidence. Launcher-inherited env and cached resource/save pins_after remain explicit limitations.
+
+Retained ablations report7/2/1/4 failures with raw copies for wrong50-row bound, pre-preparation output, skipped restoration and absent sink. They discriminate their stated defects, not whether actual content existed before the fault. Reported module132 OK and retained38/38 are not reviewer-rerun and do not fill that edge.
+
+Audit: `reviews/archive/RE-C183/reviewer-verification-r2.json`. Superseded r2 inputs archived verbatim; ready same-cycle receipt `reviews/transitions/RE-C183-r2-to-r3.json`. Default must independently verify authentic bridge execution, verify-revision, align sole STATE/NEXT to r3/G6/N1 baseline1850/review1853/cycle3/10/interval0/1/next1854, then revise; do not activate or report a closed cycle. Preserve factual Iteration1853, all starts/reports, searchable history and lesson high-water. Correct only the late-fault claim: preparation-entry recovery is observed; late-preparation recovery is not yet joined. No reviewer tests/build/game/desktop/implementation/evidence/STATE/status mutation.

@@ -1,0 +1,42 @@
+<!-- re-reports {"cycle_id":"RE-C389","revision":3,"review_baseline":2391,"N":3} -->
+
+# Active autonomous RE iteration reports
+
+RE-C389 r3/G4/N3 — recover GetAmulet stage40, earn P252's pass and consume it at the palace guard.
+Baseline2388; review baseline2391; next2392; review by2394; cycle3/10.
+RE-C389 r1 and r2 are superseded, not closed; partial starts/reports2389–2391
+are preserved verbatim in `reviews/archive/RE-C389/iteration-reports-r1.md`
+and `reviews/archive/RE-C389/iteration-reports-r2.md`.
+RE-C388 final r1 is CLOSED COMPLETED at3/10; canonical partial starts/reports
+2386–2388 are preserved in `reviews/archive/RE-C388/iteration-reports-r1.md` and
+its reporter is acknowledged. No C389 reporter or REPORTS reset is authorized.
+RE-C387 final r4 remains CLOSED PARTIAL at8/10; reporter acknowledged.
+RE-C386 final r2 remains CLOSED PARTIAL at2/10; reporter acknowledged.
+RE-C385 final r1 remains CLOSED PARTIAL at2/10; reporter acknowledged.
+C383 final r1 remains CLOSED PARTIAL at3/10; reporter acknowledged.
+C384 final r6 remains CLOSED PARTIAL at8/10; reporter acknowledged.
+
+
+<!-- re-start {"iteration": 2389, "iteration_id": "Iteration2389", "cycle_id": "RE-C389", "started_utc": "2026-11-28T15:01:31.394688+00:00"} -->
+
+<!-- re-report {"iteration": 2389, "iteration_id": "Iteration2389", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "ca2ee9909c56b808356fd1c3c0cf530c299025d5bf5b385edf514f249f6a97d9"} -->
+RE-C389 r1 bound P252's authored QST_1_0_78 pass writer and its item resources, confirmed D551 has no pass writer, and observed the ordinary paid2 palace child refuse P252 movement at the 65536-anchor search limit. No pass was earned or seeded. One test OK in 3.913s. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2390, "iteration_id": "Iteration2390", "cycle_id": "RE-C389", "started_utc": "2026-11-28T15:13:33.386581+00:00"} -->
+
+<!-- re-report {"iteration": 2390, "iteration_id": "Iteration2390", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "ac4370a683f86523017b10d227d49758e52647e56c223411861de8aaf2b6020e"} -->
+RE-C389 r2 repaired the reached route-search defect by raising the bounded BFS limit to 400000; ordinary paid2 movement now reaches P252 in 309 steps and emits page14529 [14530,12933]. A before-palace negative control still refuses P252. Four focused tests OK in 23.618s. No pass earned yet. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2391, "iteration_id": "Iteration2391", "cycle_id": "RE-C389", "started_utc": "2026-11-28T15:24:05.937988+00:00"} -->
+
+<!-- re-report {"iteration": 2391, "iteration_id": "Iteration2391", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "73d4c88df4abed33ae230da715a2d269f1eac41802b2787b7c5edff224120154"} -->
+RE-C389 r2 final start bound both P252 tag50 pass-arm guards to GetAmulet==40 and the tag48 QST_1_0_78 write-one nodes. The ordinary paid2 state and all retained journals have no stage40; no pass was earned or seeded. One test OK in 3.793s. N interval complete; review requested. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2392, "iteration_id": "Iteration2392", "cycle_id": "RE-C389", "started_utc": "2026-11-28T15:33:19.599267+00:00"} -->
+
+<!-- re-report {"iteration": 2392, "iteration_id": "Iteration2392", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "a25a707a22ab352eaeb8b608e29aa11fd38de8cc0b532e3263f18c8b6a6a4529"} -->
+RE-C389 r3 found no packaged CScript writer for GetAmulet stage40; the only ordinary authored write is stage41 via P251 reply13497, with a stage40 prerequisite previously found unreachable. No retained journal carries stage40. No pass was seeded or earned. Honest partial close requested. PORT_ONLY.
+<!-- /re-report -->

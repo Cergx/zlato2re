@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C304",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2170,
+  "review_baseline": 2170,
+  "review_budget": 3,
+  "iteration_range": [2171, 2171],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2171],
+  "final_interval_iteration_ids": [2171],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2171": "completed"},
+  "outcome": "COMPLETED PORT_ONLY: an open Inventory on the actual restored Hero survives a reached name-reader refusal without stale item data, then recovers on ordinary Inventory activation with the same owner/window and unchanged checkpoint bytes. Next Restart makes the view unavailable.",
+  "criteria": {
+    "1": "Real C285 Load control and then unavailable-to-restored owner change with Inventory open. Actual product name-reader invocation for ref812 refused; pre-fix refusal, owner and unavailable detail/total retained before retry. Failed pre-fix retry is reported and consistent with the old raise-only callback.",
+    "2": "Successful l1_2 Load, no inspectable stale/partial items on refusal; restored reader and same-window ordinary Inventory retry equal unfaulted list/total and allow real row detail. Restored Hero and checkpoint bytes equal.",
+    "3": "Subsequent unchanged-owner Inventory activation makes zero packaged-name calls; the list supports detail. Restart leaves unavailable with no stale selection or detail."
+  },
+  "limits": "PORT_ONLY; one reached packaged name-reader call, not a separate weight fault or underlying PAK I/O fault. Reported focused test OK13.787s; optimization UNMEASURED. No equipment, commerce, native/captured/admitted parity or earlier acceptance promotion.",
+  "review_path": "reviews/review-RE-C304-r1-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C304/task-plan-r1.md","sha256":"65a086148008437f2a6845cb9783d8bb99a08afab9ada95064c609c054ac2153"},
+    {"kind":"reports","path":"reviews/archive/RE-C304/iteration-reports.md","sha256":"24e9c0c7075a650c0f14f1bb2b60dcc47e1443a88928b3d9cac8e3cf9c0a5efb"}
+  ],
+  "successor": {"cycle_id":"RE-C305","revision":1,"baseline_iteration":2171,"N":3,"type":"Calculated journey launcher re-entry"}
+}

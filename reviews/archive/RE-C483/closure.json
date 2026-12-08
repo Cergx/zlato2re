@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C483",
+  "final_revision": 1,
+  "status": "superseded",
+  "decision": "close_superseded",
+  "disposition": "superseded-before-iteration",
+  "outcome": "C483 was a reporting-only administrative handoff for C482. C482 reporting is complete. C483 authorized and counted zero starts, has no reports or iteration range, and added no gameplay, implementation or combat acceptance. The final plan and reports are archived verbatim; no budget transfers to the separately authorized static admission trace.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2627,
+  "review_baseline": 2627,
+  "review_budget": 1,
+  "execution_status": "paused",
+  "authorized_starts": 0,
+  "iteration_range": null,
+  "counted_iterations": 0,
+  "cycle_hard_max": 10,
+  "cycle_started_iteration_ids": [],
+  "final_interval_iteration_ids": [],
+  "outcomes": {
+    "completed": [],
+    "partial": [],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "review_path": "reviews/review-RE-C483.md",
+  "reporter_inputs_path": "reviews/archive/RE-C483/reporter-inputs.json",
+  "reporter_required": true,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C483/task-plan-r1.md",
+      "sha256": "71bf39be9b849acd2f3c7544a6806108ac0a063da225ae5e95b919453179f53a"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C483/iteration-reports.md",
+      "sha256": "916e25b651916d2232a267a34a25df7c11d4e203d563f52f1c33c9e8771aa8ea"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C484",
+    "revision": 1,
+    "global_milestone": "G3",
+    "type": "bounded read-only static combat admission trace",
+    "baseline_iteration": 2627,
+    "review_baseline": 2627,
+    "N": 1,
+    "authorized_starts": 1,
+    "next_iteration": 2628,
+    "review_by_iteration": 2628
+  }
+}

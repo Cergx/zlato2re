@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C379",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C379→C380 transition, aligns STATE and activates C380. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C379 block before begin 2347.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C379-r1.md",
+      "sha256": "2ee6821b53bf6d92dfaf8177d81729ce13af208aa8c0d52da5a6850a571b353e"
+    },
+    {
+      "path": "reviews/archive/RE-C379/task-plan-r1.md",
+      "sha256": "628f4d19d32caac0bbfe8dc56a955e2c1103d5e8037fe2129182952d8e286173"
+    },
+    {
+      "path": "reviews/archive/RE-C379/iteration-reports-r1.md",
+      "sha256": "4911a106a100e7e245fb2c052a1f0c7b155da09fe5fdb19e2179a95c33510a79"
+    },
+    {
+      "path": "reviews/archive/RE-C379/closure.json",
+      "sha256": "84274ab8a626db59a6b2c32cdb333b6ca1a443b95ed783f165cadb102a0e89dc"
+    },
+    {
+      "path": "evidence/product-iteration-2344.json",
+      "sha256": "ef9c8fae1ec588b454e6bc6184ff77d2c5f3127b5271e0746ff501934a2612c0"
+    },
+    {
+      "path": "evidence/product-iteration-2345.json",
+      "sha256": "668cf449b8d04e404ba172cddba30e76c217729cb11f09afdf39933ebf8504e3"
+    },
+    {
+      "path": "evidence/product-iteration-2346.json",
+      "sha256": "40060d4b403d1f25eb895e0b1c0b69f02522b41ca1de475588972796d2f56717"
+    },
+    {
+      "path": "runs/iteration2344-c379/finish-body-r1.md",
+      "sha256": "af0d430bea6064ba21424b6f6247b8475b925ed838115b2e0b889f24615a6e92"
+    },
+    {
+      "path": "runs/iteration2345-c379/finish-body-r2.md",
+      "sha256": "e3db4b00658ba0914c38c09f4394e2f00c3123a04c30ebbcea4f67019855d23e"
+    },
+    {
+      "path": "runs/iteration2346-c379/finish-body-r1.md",
+      "sha256": "fe7d0ce7feef74526745e8da969fad559583e3e924260c8e2d1cd1740ebd5a9d"
+    }
+  ],
+  "required_report_content": [
+    "RE-C379 final r1 CLOSED PARTIAL: three canonical partial starts/reports 2344–2346 at 3/10; link reviews/review-RE-C379-r1.md.",
+    "Raw packaged-key search found zero only because its known-file positive control also missed; the method was invalidated, not the keys disproved.",
+    "Parsed CScript tag24 nodes with positive controls bound 7634/7635 to exactly two Commander members: l10_1 SHA256 84abe1c3af09de0fbbe529d3976a6dd5ebd156a382f6e23b877353c01ca402c8 and multic SHA256 893072dc5ff86b885baf5a997d4b5f11cf62697ebb532708f007f7d3ebc97bf0.",
+    "No per-branch D_Say/D_Answer graph or writer join, complete unrelated-state audit, true pre-choice unoffered refusal, passive close/reopen or duplicate-effect proof was added. C379 added no product behavior or new ordinary-child execution.",
+    "C377's ordinary-terminal 7634→10433 and 7635→7648 results remain accepted PORT_ONLY behavior. Correction: its choose 9 check occurs after branch selection and is only a post-branch invalid-choice refusal, not pre-choice unoffered proof.",
+    "Parent-recorded evidence2346 reports FINAL_INTERVAL_COMPLETE_BINDING_ONLY, outcome partial, validator failures 0 over 2675 files, HEAD 961d431b73 and canonical stripped-text finish-body SHA 6ba6eaef7950ce3a68e45eb59a9d552ca92c499d3ef64b071561a9649be2793d.",
+    "RE-C380 r1/G5/N3 is the successor: earn both closed post-8390 states, add bounded schema26 ordinary Save/fresh/held resume, and prove no regrant or unexpected progression. Production Tk, packaged writer proof and native parity remain parked.",
+    "Optimization UNMEASURED; G2/G5 and the whole project remain PARTIAL/incomplete. No graphical Save writer, OS pointer, screenshot/visual proof, native/captured parity, installed quest/Diary, commerce, Vega or user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C379-to-RE-C380.json"
+}

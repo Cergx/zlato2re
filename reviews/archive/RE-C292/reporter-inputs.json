@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C292",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Parent verifies specialist execution and transition, aligns STATE and activates C293. Dispatch one verified C292 reporter with fresh parent-clock recorded_utc before C293 substantive work.",
+  "inputs": [
+    {"path":"reviews/review-RE-C292-r2-close.md","sha256":"567229a9265d1511089513aff45a579dcdf34f3b60f344655a24a3dee7b9214c"},
+    {"path":"reviews/archive/RE-C292/closure.json","sha256":"75acb36997328f57d5a4f98bae488977356aca9c1476477d15f8823afb2d8f70"},
+    {"path":"reviews/archive/RE-C292/task-plan-r2.md","sha256":"302d973cce261e4519f18904f1ff26ae877df50cc1fbf41455702cf564f8ece8"},
+    {"path":"reviews/archive/RE-C292/iteration-reports.md","sha256":"02f0c2d2c42a3db906e7bcc9493e98da1ac67ff6778325860e1b269875381cfb"},
+    {"path":"evidence/product-iteration-2132.json","sha256":"4e71bb57ef104288ccc68a8cd9111482d88780ded4ecefe9817fa6f0e8ad4304"},
+    {"path":"evidence/product-iteration-2133.json","sha256":"021020899dcfef2c00e865bce075107004d11ecacac09d2cce4d9d3295bf13ad"}
+  ],
+  "facts": [
+    "Two completed starts 2132–2133, final r2 interval 1/1, cycle 2/10.",
+    "Goal-cell precomputation reduces synchronous Go for the held l1_2 P386 route. The review corrects the r2 timing: 1.741 s is the return offset, so the before duration is 1.736 s after subtracting 0.005 s. Use corrected unprofiled medians 1.7390 to 1.5195 s, about 0.220 s faster. The distinct profile is a cost split, not the benchmark.",
+    "Same 315 ordered steps, old callback retired without entry, no first presented chunk regression, offered page2159, preparation refusal and immediate retry, Stop and Restart retained.",
+    "PORT_ONLY, one held workload, broad speed unmeasured, no new gameplay, physical input, native/captured parity or earlier-cycle acceptance promotion. R2 only measured/restored the baseline. Cite the final review."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C292-to-RE-C293.json"
+}

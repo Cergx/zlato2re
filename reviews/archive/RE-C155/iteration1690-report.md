@@ -1,0 +1,3 @@
+RE-C155 r7 Iteration1690: closed the final r6 identity gap. The ordinary mixed-effect child records its external interpreter and `-B` option in argv, exit0/empty stderr, next-read-boundary paired deep snapshots, invalid999 continuation and same-7629 retry, and pre/post pins for observer, config and dependent modules plus paks, save and session. Retry reaches page8390 with owner money812/1000 plus reference532/1 SWR_1_02_1; all before/after identities are equal.
+
+No product code changed. Verification: 24 focused terminal tests; full suite 907 tests OK, 8 skips. The mixed route is synthetic admission coverage and the calculated owner is PORT_ONLY; no native l10_1 runtime is claimed. Whole project remains incomplete.

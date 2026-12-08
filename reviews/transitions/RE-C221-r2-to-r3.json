@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C221-r2-to-r3",
+  "cycle_id": "RE-C221",
+  "next_cycle": "RE-C221",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 1967,
+  "old_review_baseline": 1968,
+  "old_review_budget": 2,
+  "review_baseline": 1969,
+  "review_budget": 2,
+  "preserved_iterations": [
+    1968,
+    1969
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "next_iteration": 1970,
+  "review_by_iteration": 1971,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "review_path": "reviews/review-RE-C221-r2.md",
+  "review_sha256": "43574dabf666f13029e32751a4f0c58b08ebaec0e96fbab8587de1cb1b7cbbc6",
+  "next_plan_sha256": "e60e338ea93e8b704747b11ad70f361f3cb53f4a67d0f307c464dd929fb1c51f",
+  "global_plan_sha256": "0712e0dd31ee6de4f206425278327593218a39d8bd377832dacce57839cc0fd4",
+  "user_actions_sha256": "6ffb924ed529e0f7c4aa3a10cb5648698acb490569f1588acfe9498355dbb7a8",
+  "reports_sha256": "d1c54d152ef6f32d35893cb88e7342d5cb8801c45f8663cc64710fa1fc2987b4",
+  "disposition_path": "reviews/archive/RE-C221/revision2-closure.json",
+  "disposition_sha256": "30e717dfe1f4685fd6f8be00f481e997f3585c371b894b8403a2ff41d8f5037e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C221/task-plan-r2.md",
+      "sha256": "9a733aee69b201703c74d866c1b69998837ac38b46be702bd3bcacd75bc02484"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C221/iteration-reports-before-r3.md",
+      "sha256": "92329407307e28954177154c36d363bfb98d234a3c5b38358ddc006492b4bf9b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C221/revision2-closure.json",
+      "sha256": "30e717dfe1f4685fd6f8be00f481e997f3585c371b894b8403a2ff41d8f5037e"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C221/global-plan-before-r3.md",
+      "sha256": "fb18da1b69a82a15e760a63290ee1bde111202cb5c49b4d3d0f26370c37f449e"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C221/user-actions-before-r3.md",
+      "sha256": "60400daddbae41a1c7b282a2eb739756411f169977c7b80c2ece256c509499f5"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C221/reviewer-verification-r2.json",
+  "audit_sha256": "c469a45e1f65f7e63a4e25529a95b6d74f78fa6a7300801134442632810e6f6b",
+  "recovery_path": "reviews/transitions/RE-C221-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "78eda058a559491e6a55c1dd8ee72d24cee4a36c8c44e31ac1be8d0fa9d5f044",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "a2e5598b0cf839c65baa2e54c7cfebdd12739f035da25ff4f63535543a70ba34",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C221-r2.md",
+    "reviews/archive/RE-C221/task-plan-r2.md",
+    "reviews/archive/RE-C221/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C221/global-plan-before-r3.md",
+    "reviews/archive/RE-C221/user-actions-before-r3.md",
+    "reviews/archive/RE-C221/reviewer-verification-r2.json",
+    "reviews/transitions/RE-C221-r2-to-r3.pre-revision.json",
+    "reviews/archive/RE-C221/revision2-closure.json",
+    "reviews/transitions/RE-C221-r2-to-r3.json"
+  ],
+  "recommended_state_next": "RE-C221 r3/G2/N2 \u2014 real blocked-count1 exception/structured go execution repair;baseline1967/review1969,cycle2/10,next1970,review by1971. AUTONOMOUS_RE_TASK_PLAN.md; criterion2 bounded supported,1/3 PARTIAL. Desktop paused;PORT_ONLY;optimization UNMEASURED. Preserve Iteration1969/history/lessons/all starts/reports.",
+  "parent_required": "Verify bridge exact role/definition identity/success/actual usage/nonempty final result; verify-revision, align compact sole factual STATE/NEXT preserving Iteration1969/history/lessons/ALL1968\u20131969 accounting, then revise NOT activate. No reporter/reset/close/C222. Actual r2 fresh offered7629/Page8390 supported. Real count1 exception remains; test mocks away raising path and does not prove blocked execution. Parent records factual correction for evidence pending tests/future timestamp without inventing time or rewriting raw/report provenance. Existing200-test OK579.306s log read, no tests/product rerun by reviewer. Receipt is not specialist role execution proof.",
+  "unresolved_blocker": "No user-only blocker. Real blocked-single-step partial movement still falsely reported unchanged; original finite-envelope missing declaration/guarded full population. Natural current-corpus unexpected block unobserved. Desktop pause binding; PORT_ONLY; optimization UNMEASURED.",
+  "preservation_verified": {
+    "verbatim_superseded_plan": true,
+    "all_start_report_bytes": true,
+    "canonical_body_hashes": true,
+    "original_acceptance_unchanged": true,
+    "history_suffix_matches_previous_receipt": true,
+    "cycle_closed": false,
+    "report_reset": false,
+    "starts": [
+      1968,
+      1969
+    ]
+  },
+  "recorded_utc": "2026-11-12T17:46:07.521610+00:00"
+}

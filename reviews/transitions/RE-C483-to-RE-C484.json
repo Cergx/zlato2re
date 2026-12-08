@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C483-to-RE-C484",
+  "closed_cycle": "RE-C483",
+  "next_cycle": "RE-C484",
+  "closed_cycle_outcome": "superseded",
+  "closed_cycle_disposition": "superseded-before-iteration",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_iteration_range": null,
+  "closed_cycle_counted_iterations": 0,
+  "closed_cycle_authorized_starts": 0,
+  "closed_cycle_final_interval": [],
+  "closed_cycle_hard_max": 10,
+  "next_revision": 1,
+  "next_global_milestone": "G3",
+  "next_cycle_type": "bounded read-only static combat admission trace",
+  "next_review_budget": 1,
+  "next_authorized_starts": 1,
+  "next_baseline_iteration": 2627,
+  "next_review_baseline": 2627,
+  "next_iteration": 2628,
+  "review_by_iteration": 2628,
+  "review_path": "reviews/review-RE-C483.md",
+  "review_sha256": "e3f8dfde030d122a1467c23f113dcff53ce2391b50d96240389148c379f40dc8",
+  "next_plan_sha256": "94a211672fe8bf073bede1015c2a314310878eb2a0ea70796e28415b554bf626",
+  "global_plan_sha256": "8ba812a1f50cef97d1674a6108a6b09d3a9cef78afa518e649232b254cdfa8bc",
+  "user_actions_sha256": "3f38627ec8198822973474356b88b01bce32d21b4ff57e312a17dc6bb00f6b57",
+  "reports_sha256": "e844d5b0b028745781b63183f6079212c76fc51e693f1a3a60182e091bbd921e",
+  "closure_path": "reviews/archive/RE-C483/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C483/task-plan-r1.md",
+      "sha256": "71bf39be9b849acd2f3c7544a6806108ac0a063da225ae5e95b919453179f53a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C483/iteration-reports.md",
+      "sha256": "916e25b651916d2232a267a34a25df7c11d4e203d563f52f1c33c9e8771aa8ea"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C483/closure.json",
+      "sha256": "91b440448b0bdfec6a863cdceb7b37548e7baa17103dd00c14c593508c0aa5c9"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "ea0b2ff52118e1ea832df132b13ad44dc8fadb31fb9261f4bd329413ba886359",
+  "pre_transition_path": "reviews/transitions/RE-C483-to-RE-C484.pre-transition.json",
+  "pre_transition_sha256": "de47929fa30b91824dde851f6ad0012ac4c8d18e2166fd2ba3d84d4233e24129",
+  "reporter_inputs_path": "reviews/archive/RE-C483/reporter-inputs.json",
+  "reporter_input_sha256": "8d86df9fdf4ca08a8cfac471444fe03f58f01d35dcdcce485ceeafb0fb3db7ee",
+  "reporter_required": true,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "early_review_reason": "The operator replaced the zero-start administrative handoff after C482 reporting completed with one separately authorized read-only static combat admission trace.",
+  "parent_required": "Independently verify and bind this completed specialist invocation to a pending C483 review. Verify the transition, align STATE, activate C484, then verify and acknowledge exactly one C483 reporter with freshly sampled parent-clock recorded_utc before any substantive start. Do not redispatch C482. Recheck live STOP, pause, ownership and workflow gates before begin2628. No /loop resumption, runtime/input, code change or extension.",
+  "recommended_state_alignment": "Keep Iteration: 2627, mode, STOP, owner, roles and STATE history/high-water. Record C483 superseded before iteration (zero authorized and counted starts, zero reports, no range). Sole Current NEXT: RE-C484 r1/G3/N1 — after verified activation, C483 reporting and live gates, durable begin 2628 for one read-only static ordinary-attack admission trace: join one legal target/action to the exact resource row and calculator branch, or record the first undecidable predicate and the minimum one-action observation without running it. Review after that start; no runtime/input, code, RL_24, P55, Diary or extension."
+}

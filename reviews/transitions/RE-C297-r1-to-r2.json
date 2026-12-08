@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C297-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C297",
+  "next_cycle": "RE-C297",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2149,
+  "review_by_iteration": 2151,
+  "next_iteration": 2150,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2148,
+  "iteration_range": [
+    2149,
+    2149
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2149
+  ],
+  "review_path": "reviews/review-RE-C297-r1.md",
+  "review_sha256": "ad40ff74f3c80031b696db16fb80f3aa98a3aecd53aa36ab353ddd426ad06293",
+  "disposition_path": "reviews/archive/RE-C297/revision1-closure.json",
+  "disposition_sha256": "2e22e3af1a170dfb4cc022a1b75a5816583f6319fb8d2ce383e16e9b66941896",
+  "next_plan_sha256": "74421b910c150ba342fe58c27bafe70552fabe1966ef32972f20db83a1c841a2",
+  "global_plan_sha256": "df8f899381b039336d7ee3c6a274b18d84a92b756629e0fe23f88980bd5a5120",
+  "user_actions_sha256": "bae7d1ecd74a1e3a7d46f33953081f765b0171e39a53fa05548f964e85fcd3ea",
+  "reports_sha256": "b5d4f4ac766f87b95a5156db4a687dc5c5177a6a3819fed786e74b27d0c17789",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "2cfcc5cf19025d8c5e9beed8079a67630e2af7dda53ae16123d03351caf92f14",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C297/task-plan-r1.md",
+      "sha256": "90b488a248c5d954db00b11c20d2b028555b14fb82fcf668008e1729af80d51b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C297/iteration-reports-r1.md",
+      "sha256": "c361d2e3fddf83ad54f7cafca3a64b4621ced7e7f0486fc9c3f7a8c11a35663d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C297/revision1-closure.json",
+      "sha256": "2e22e3af1a170dfb4cc022a1b75a5816583f6319fb8d2ce383e16e9b66941896"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C297-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "e5dd267d04fa3d53765640e25e5e89b57369952fe4da4225a4d60430c1afa45a",
+  "parent_required": "Verify bridge execution and verify-revision, align factual STATE and apply revise. No activate, REPORTS reset or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2149, completed start/report and full history. Record observed moving-exit Load/fault, same-token advance and actual priest play PORT_ONLY; qualify unjoined frame/progress/selector at refusal and full installed progress/actual pending timer retirement. Sole NEXT: RE-C297 r2/G5/N2, first2150, review by2151; one isolated schema16 consumer scenario for the original acceptance gaps, no guardian/return replay. Begin durably only after pending gates clear."
+}

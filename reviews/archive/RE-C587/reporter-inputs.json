@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C587",
+  "transition_receipt": "reviews/transitions/RE-C587-to-RE-C588.json",
+  "dispatch_only_after": "Independently verify and bind the strategist bridge. Verify this receipt, align the sole STATE NEXT at 2681 and activate C588 for accounting only. Dispatch exactly one C587 result with fresh parent-clock recorded_utc; verify and acknowledge it or keep it pending. No C588 result, prior redispatch or continuation.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C587/closure.json",
+      "sha256": "bccdc287e30523b58326eb54c80eaf3670c337409bd8565da3dd04fcce4120e9"
+    },
+    {
+      "path": "reviews/review-RE-C587.md",
+      "sha256": "0179ac846d1bff70ec515aeb0576b0a041cf02480050ae13bbc96fb60dfdb7b6"
+    },
+    {
+      "path": "reviews/archive/RE-C587/task-plan-r1.md",
+      "sha256": "becaa798781939c060182c0a38373c0d885b984a20337624e1ec5b71f2b10cab"
+    },
+    {
+      "path": "reviews/archive/RE-C587/iteration-reports.md",
+      "sha256": "d2d682b61aa2c89b013f0fb5b35c3840327f8f1ee4372e818fea3aae3af48cc0"
+    },
+    {
+      "path": "evidence/product-iteration-2681.json",
+      "sha256": "9a2ed8a2d9b2bdcb4065389c83e2428f5c483bcae44335016b989092d7206187"
+    },
+    {
+      "path": "runs/iteration2681-c586/live/result.json",
+      "sha256": "885b985546d11ebb27f64f3dea4d14235336a2eb19ecd132df3a6093a73f7265"
+    },
+    {
+      "path": "runs/iteration2681-c586/offline.log",
+      "sha256": "1242e1a3095da54b24954296e5e4039cb35e44bda38cc46a4d3d1b734679613a"
+    },
+    {
+      "path": "runs/iteration2681-c586/build-pins.json",
+      "sha256": "6e4d82d16f4efc6b7f8a49b3079b1308e30a74ffb5e1d39f07414b59d52775a0"
+    }
+  ],
+  "required_report_content": [
+    "One short Russian result: RE-C587 r1/G3 closed partial, canonical iteration 2681 (1/1); link review and evidence.",
+    "One in-place native session, zero launches; managed party, Ilon LIFE 99 from Server, worn crossbow and chainmail confirmed. Two panel gestures, three captures, zero keys, no Space, combat or shot. Observe.exe exited before READY because the output directory was missing; no retaliation target–handle–resource–addend join. Saves/census unchanged, game and DXWnd left open; no observers at exit.",
+    "Restored directory creation; offline battery 0 failures (8 resume checks, 15 strike branches), pins rebuilt. No live validation, new port gameplay/admission, PORT_ONLY behavior, parity or measured speedup.",
+    "Report durable start-to-canonical-finish and pending-review-to-ready durations from the receipt, separately from live wall 8.346 s. Closing excludes activation and reporting. Iteration token counts unavailable; report only separately verified usage, if supplied. Use the fresh parent-clock recorded_utc from the assignment verbatim.",
+    "C588 administrative pause: no starts, sessions, carry-over or own result. After the one C587 result, no retry, relaunch, successor execution or /loop. Prior results are not redispatched."
+  ]
+}

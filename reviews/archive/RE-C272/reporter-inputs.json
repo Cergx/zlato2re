@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C272",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "recorded_utc": "2026-11-17T13:27:07.880509+00:00",
+  "dispatch_only_after": "Parent verifies actual bridge and transition, aligns STATE, activates NOT revises; ONE verified @task C272 reporter before C273 substantive work. Parent supplies fresh recorded_utc, not this archive timestamp.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C272-r2-close.md",
+      "sha256": "74f582e9327c914889eabcfe701a4088fda3f139d25b1b956968805b499bfed6"
+    },
+    {
+      "path": "reviews/archive/RE-C272/closure.json",
+      "sha256": "4a8cfa77eb7d55cb52e3e8f0fcc2d5a14b1b17df23b3e3a26e25552ea17f7aa3"
+    },
+    {
+      "path": "reviews/archive/RE-C272/task-plan-r2.md",
+      "sha256": "89709d6b30411ad5449670d4638431fc9c226f80acfdb1f57affe66453db4c46"
+    },
+    {
+      "path": "reviews/archive/RE-C272/iteration-reports.md",
+      "sha256": "2301029283a402ddd7b30d84689aec3ee133bd35992b94c36da6423a1e90927b"
+    },
+    {
+      "path": "reviews/archive/RE-C272/reviewer-verification-r2.json",
+      "sha256": "f7e46f9e2743027b34968d4300f58560b05369003e9fd58a22652f09afebfffb"
+    },
+    {
+      "path": "evidence/product-iteration-2090.json",
+      "sha256": "a742a1655294f15fdc196476fad425b05e01116b6e48eabee05bc0a0ad92d62d"
+    },
+    {
+      "path": "evidence/product-iteration-2091.json",
+      "sha256": "b437d413087a96b35e09427a10d47720e677864f313f99d1e810fa8323c84230"
+    }
+  ],
+  "facts": [
+    "PARTIAL: earned returned-commander A/B exact restoration and distinct graphical passive resume/continuation/Restart supported PORT_ONLY. Reached live-A/B-decode fault and four finite equal pairs useful; requested decoder input/scalar record, actor actual selection/receipt object-identity boundary and child Inventory after7650 absent. Close now; no extension/proof-only successor.",
+    "Two COMPLETED2090–2091 starts/reports preserved verbatim, late2091 begin disclosed; final interval1of3/cycle2of10/eight unused ceiling starts. R1 revision is not a separate closure/report.",
+    "A1821B/a1d7ba4b... scalar1, B1821B/1a0af34b... scalar2; entry223,66, current2598,1078/original2400,1125, owner812/1000+532/1. Load A plays7645→2, B repeat7649. Child PID1124 exact B passive/play/Restart/fresh7629 consumed; two actual readable PNGs inspected.",
+    "Authored7650 adds sword532 to2 after choice; passive Load has1. R1 retained PID13404/not20324 correction stands; do not rewrite canonical artifacts.",
+    "R2 B-route mismatch fixed, four finite equal pairs and source byte/retry checks supported. Decoded result discarded/no payload digest/scalar record; actual actor value/choice and receipt/object identities missing; no child Inventory after7650. Do not report complete finite identity preservation or all original acceptance. No product corruption/activity incident alleged.",
+    "C273 NEW r1/G2/N4 scene-visible actor-marker pointer interaction, baseline2091/next2092/review by2095; shared authorities, Kotar effects/existing exit/priest/Restart. Not persistence or old-cycle proof finalization.",
+    "Parent reported changed30.716s/C27119.395s/narrow2 OK7.086s, full not rerun. Reviewer read/hash/accounting/pairs/projection/two PNGs only, no tests/runtime/builds/agents/git mutation. UNMEASURED, no native parity/project completion/user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C272-r2-to-RE-C273.receipt.json"
+}

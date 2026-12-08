@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C255",
+  "revision": 5,
+  "successor_revision": 6,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2052,
+  "review_baseline": 2056,
+  "review_budget": 3,
+  "iteration_range": [
+    2053,
+    2057
+  ],
+  "revision_iteration_range": [
+    2057,
+    2057
+  ],
+  "cycle_started_iterations": 5,
+  "cycle_started_iteration_ids": [
+    2053,
+    2054,
+    2055,
+    2056,
+    2057
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2053,
+      "iteration_id": "Iteration2053",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:13:54.185020+00:00"
+    },
+    {
+      "iteration": 2054,
+      "iteration_id": "Iteration2054",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:31:35.962842+00:00"
+    },
+    {
+      "iteration": 2055,
+      "iteration_id": "Iteration2055",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:45:55.412439+00:00"
+    },
+    {
+      "iteration": 2056,
+      "iteration_id": "Iteration2056",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:58:36.853986+00:00"
+    },
+    {
+      "iteration": 2057,
+      "iteration_id": "Iteration2057",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T07:09:46.480180+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2053,
+      "iteration_id": "Iteration2053",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "bf6e6b4051d246f9b9b3d8e2e607b858b8693e2ec2280ca889d58e1044e4a97d"
+    },
+    {
+      "iteration": 2054,
+      "iteration_id": "Iteration2054",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "0adf8298cac5557f34882e76f9f471481a5af8bfe9e0023c894eeceb4a377b7b"
+    },
+    {
+      "iteration": 2055,
+      "iteration_id": "Iteration2055",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "b1ee65fe1c8f797a9e4f79df52acef4f6895cb7d4fcc86a0bf0495f87f25750b"
+    },
+    {
+      "iteration": 2056,
+      "iteration_id": "Iteration2056",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "4907a962305b6f43ee4f553766f7bae29f7527280db48ee58813d3a3e3c16832"
+    },
+    {
+      "iteration": 2057,
+      "iteration_id": "Iteration2057",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "d8ee892625cf5ca1b09e766ab7a704a5fa1aaf3ed83a57dc968fda7ce0b1aece"
+    }
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "late_begin_disclosed": [],
+  "final_interval_iteration_ids": [
+    2057
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "next_iteration": 2058,
+  "next_N": 3,
+  "next_review_baseline": 2057,
+  "next_review_by": 2060,
+  "review_path": "reviews/review-RE-C255-r5.md",
+  "reason": "Pairing and pre-root collision fixed; explicitly required unreachable deletion branch remains contrary to removal claim. Preserve accepted gameplay; source-only cleanup needs no new desktop drive.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C255/task-plan-r5.md",
+      "sha256": "ba91b0a44d4f588b13f422e4b04d8b2bbe7ede9858e7859d94f7501eadbd5c07"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C255/iteration-reports-r5-pre-revision.md",
+      "sha256": "b6c680a81cbc37aacba0bfdce1ff6114b85e206e4eece5938e79b027e0e1c359"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C255/global-plan-r5-pre-revision.md",
+      "sha256": "15da69df78c17c949db71575fce8747e3c0405537e5afcc72a2a828ffc67f9a0"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C255/user-actions-r5-pre-revision.md",
+      "sha256": "7ea836f0fd26d1cb128a5623ea94d81ab4424b77a0d7da20bb56e7715efa83d9"
+    }
+  ],
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-16T07:20:11.630694+00:00"
+}

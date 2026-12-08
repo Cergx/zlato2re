@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C384",
+  "superseded_revision": 4,
+  "successor_revision": 5,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "reporter_required": false,
+  "baseline_iteration": 2365,
+  "review_baseline": 2371,
+  "review_budget_before": 1,
+  "review_budget_after": 1,
+  "iteration_range": [2366, 2371],
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "cycle_started_iteration_ids": [2366, 2367, 2368, 2369, 2370, 2371],
+  "final_interval_iteration_ids": [2371],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2366": "partial",
+    "2367": "partial",
+    "2368": "partial",
+    "2369": "partial",
+    "2370": "partial",
+    "2371": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2366, "iteration_id": "Iteration2366", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "ac5b4ca5e5a581adcadf2c3b437c4667cefe3af9ddbaccd98f4ff213e48b92dc"},
+    {"iteration": 2367, "iteration_id": "Iteration2367", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "f2aaf61d6d0bf42c551f1f5ae4acae149b5c899a01de67cd16130c0d3596ba15"},
+    {"iteration": 2368, "iteration_id": "Iteration2368", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "4e63a88a22acbbb33d655286b73cc521715288fd993f0da7e868f18ad9574254"},
+    {"iteration": 2369, "iteration_id": "Iteration2369", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "a30391182a5f9fd7c59650a7bbe818808656477c4de91cd4bf47123c6d2c03c0"},
+    {"iteration": 2370, "iteration_id": "Iteration2370", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "91d1ac49c40ff837fc4908c0c0d7581869acd28ba824b3f3f3dece71570dc57d"},
+    {"iteration": 2371, "iteration_id": "Iteration2371", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "48c6dda46afa386d42aa26d5f9770b98c81c14ecc6bdba0e8a42efa1b03539f5"}
+  ],
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C384/task-plan-r4.md", "sha256": "3de94b8b0bcd0d7e84bf81bdecafa118632e80cb75ff18c119b0d3112ec14d6f"},
+    {"kind": "reports", "path": "reviews/archive/RE-C384/iteration-reports-r4.md", "sha256": "47317ea993adcb7581bdcb0e122557b28eba33b83eb165d2a88210d157df1196"}
+  ],
+  "accepted_behavior": "Schema26 codec, ordinary paid2 Save, fresh/held happy-path restore, passive Commander no-regrant reopen, held expected-branch binding and ordinary wrong-branch/altered-owner/reordered-request/wrong-origin refusals are PORT_ONLY. The retained2371 rows0-3 are mechanically equal; walk 1 0 moved the live walker from (2454,1186) to (2466,1186), and valid same-branch Load restored (2454,1186).",
+  "remaining_acceptance": "The test does not assert full pre-refusal row0 equality to row1, the wrong-branch ordinary test still compares five fields, there is no fresh inspect immediately before each load, the manifest lacks a post-run valid digest, and source_sha256 contains resource pins rather than product/test code hashes. Full document-derived restored-row coverage is also not asserted.",
+  "review_corrections": "Preserve the canonical r4 report, evidence and finish body verbatim. Their full-join wording is narrowed by reviews/review-RE-C384-r4.md: raw rows are equal, but the declared per-refusal complete-row assertions and complete artifact contract are not met.",
+  "evidence": {
+    "product_2371": {"path": "evidence/product-iteration-2371.json", "sha256": "cc4109b294f66727f9cfbd0d087d142085891dfccae015bb4fa76ee7ac7ca2b5"},
+    "finish_2371": {"path": "runs/iteration2371-c384/finish-body-r4.md", "sha256": "63291d9cf5a8b4730e3829afa8a0b4c597e0a1f305b83f4349bbcd481f902914"},
+    "manifest_2371": {"path": "runs/iteration2371-c384/ordinary-mutations-manifest.json", "sha256": "b9e814f460ea55e9f3e8b4cc785b133427c3125aad7f3673dc1b32b89b37d71a"}
+  },
+  "review_path": "reviews/review-RE-C384-r4.md",
+  "review_sha256": "a8644913e997e7e96ea4c3418d821bbf78b2baad53582a6141e3991b64ec23d7",
+  "successor": {
+    "cycle_id": "RE-C384",
+    "revision": 5,
+    "global_milestone": "G5",
+    "N": 1,
+    "baseline_iteration": 2365,
+    "review_baseline": 2371,
+    "next_iteration": 2372,
+    "review_by_iteration": 2372
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C259",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2064,
+  "review_baseline": 2065,
+  "review_budget": 3,
+  "iteration_range": [
+    2065,
+    2066
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2065,
+    2066
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2065,
+      "iteration_id": "Iteration2065",
+      "cycle_id": "RE-C259",
+      "started_utc": "2026-11-16T14:15:48.050877+00:00"
+    },
+    {
+      "iteration": 2066,
+      "iteration_id": "Iteration2066",
+      "cycle_id": "RE-C259",
+      "started_utc": "2026-11-16T14:22:52.564482+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2065,
+      "iteration_id": "Iteration2065",
+      "cycle_id": "RE-C259",
+      "outcome": "completed",
+      "body_sha256": "19fb4e9b29db0bdf1c58c7d3dbf9909e2f7c7fa0e28e43bbbb1370dddbcae516"
+    },
+    {
+      "iteration": 2066,
+      "iteration_id": "Iteration2066",
+      "cycle_id": "RE-C259",
+      "outcome": "completed",
+      "body_sha256": "d4d9210b21d29557b40dc2bb3250c25b5b4fe87a8ead77f672da2e65fde3c3d2"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [
+    2065
+  ],
+  "final_interval_iteration_ids": [
+    2066
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "PARTIAL: earned readable packaged detail, successful inspect-snapshot equality, Restart empty list/stale-key refusal and source retry supported PORT_ONLY; original carried-state interaction after inspection absent and success-presentation/active-dialogue/ordinal absence gaps remain. Final assignment requires close, not revise.",
+  "criteria": {
+    "1": "partial: actual exact retained body/pixels and inspect snapshot equal; successful photo/choices and active dialogue preservation unasserted; expected-body assertions prefix-only",
+    "2": "partial: Restart none/no-owner/fresh play supported; carried-state dialogue/travel after detail not exercised; ordinal no-owner still caught len(None)",
+    "3": "bounded supported: pre-description-call fault/exact pre-raise restore/refusal snapshot-photo-choices equal/immediate identical retry; not consumed-resource fault"
+  },
+  "limits": [
+    "PORT_ONLY text detail/calculated owner/widgets/callbacks, not physical input/native inventory/grid/equipment/use/commerce/world-save parity",
+    "Full suite unrun; optimization UNMEASURED",
+    "Evidence2066 future recorded_utc compared with retained acquisition/start/commit; append correction, preserve canonical bytes",
+    "C259 missing proof/caller/continuation gaps frozen, not successor work; C258 PARTIAL unchanged"
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C259/task-plan-r2.md",
+      "sha256": "751efe37b6f035602468200103a76d209c0a975f7e7df04f462c0f66f9b6d5e1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C259/iteration-reports.md",
+      "sha256": "4b45c6be9c446e4ca09155c4d607cbea1624e6262dbc05ce9b7038a1ee338a59"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C259/global-plan-before-close.md",
+      "sha256": "c94ca315dbd9d31fbc3e2959b8a00ad86255417b8e262adb6a2d4a7adf2efeb8"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C259/user-actions-before-close.md",
+      "sha256": "a5b2e479c9f63f0f060794741db94416dd39cf730dcf44d6d7ff9226206e9641"
+    }
+  ],
+  "superseded_revision_dispositions": [
+    "reviews/archive/RE-C259/revision1-closure.json"
+  ],
+  "review_path": "reviews/review-RE-C259-r2-close.md",
+  "review_sha256": "aa859a23e4afb8c077f5576619d5bed7020b51161db9b95a2027425c57065dd4",
+  "successor": {
+    "cycle_id": "RE-C260",
+    "revision": 1,
+    "type": "shared journey local step movement",
+    "global_milestone": "G2",
+    "baseline_iteration": 2066,
+    "review_baseline": 2066,
+    "N": 4
+  },
+  "successor_next_iteration": 2067,
+  "successor_review_by": 2070,
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-16T14:28:38.147056+00:00"
+}

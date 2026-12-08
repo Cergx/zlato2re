@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C269",
+  "final_revision": 2,
+  "verification_kind": "read_only_strategic_artifact_review",
+  "review_path": "reviews/review-RE-C269-r2-close.md",
+  "review_sha256": "9d15b9f718d0c03eef54160c1e4c5f714ca5b9d815a6bac41c448bc07fc075ff",
+  "stage_path": "runs/c255-acq-20261117T120001Z-11060-40600/excursion-shots/stages.json",
+  "stage_sha256": "55a33c1eedb5ffc6941334d046803a3a488dd1a34968dd8e0b4bb1c3754c74e0",
+  "stage_count": 12,
+  "stage_names": [
+    "start",
+    "code0_flee",
+    "outward_fault",
+    "arrived_l2_1",
+    "l2_1_party_retained",
+    "p55_preview_before_read",
+    "p55_preview_readonly",
+    "returned_l2_2_1",
+    "returned_page886_no_duplicate",
+    "changed_code1",
+    "restart",
+    "fresh_offer"
+  ],
+  "observations": {
+    "stage_scene_association_all": true,
+    "progress_values_constant": true,
+    "progress_baseline": {
+      "current_owner": null,
+      "quest_requests": [],
+      "calculated_diary": null,
+      "script_owners": {}
+    },
+    "code0_fault_scene_identity_equal": true,
+    "code0_fault_actor_values_equal": true,
+    "code0_fault_exit_indices": [
+      -1,
+      2
+    ],
+    "preview_bounds": {
+      "panel_bounds": [
+        8,
+        31,
+        1000,
+        990
+      ],
+      "work_area": [
+        0,
+        0,
+        1920,
+        1032
+      ],
+      "control_bounds": {
+        "Dismiss": [
+          342,
+          829,
+          51,
+          26
+        ],
+        "Party": [
+          8,
+          829,
+          38,
+          26
+        ],
+        "Restart": [
+          393,
+          829,
+          47,
+          26
+        ],
+        "Trade preview": [
+          208,
+          829,
+          85,
+          26
+        ]
+      }
+    },
+    "return_roster": [
+      "L2_1.P143_Zemfira"
+    ],
+    "open_roster": [
+      "L2_1.P143_Zemfira"
+    ],
+    "changed_policy": {
+      "flags": {
+        "L2_1.P143_Zemfira": 1
+      },
+      "policies": {
+        "L2_1.P143_Zemfira": 1
+      }
+    },
+    "restart_walker": [
+      1200,
+      567
+    ],
+    "restart_policy": {
+      "flags": {},
+      "policies": {}
+    }
+  },
+  "remaining_original_gaps": [
+    "No Player object id or is-reference check in stage/fault observation; scene identity is not Player identity.",
+    "Projected session rows are not internal panel row/selected-choice identities; actor selector not asserted against selected-exit pre-fault boundary.",
+    "No selected-exit pre-fault detached stage; code0 exit index -1 differs from fault index2."
+  ],
+  "source_paths": [
+    "tests/test_tk_journey_panel.py:2915-2983,3005-3035",
+    "replay/placed_terminal.py:731-788",
+    "replay/input_play.py:5350-5410,5706-5810,5830-5856"
+  ],
+  "pixels": [
+    {
+      "path": "runs/c255-acq-20261117T120001Z-11060-40600/excursion-shots/07-p55-preview.png",
+      "sha256": "dca3c9583272c3497e0f2b7193164eb2bc5868d5d07f86cc4fa0639471d08747"
+    },
+    {
+      "path": "runs/c255-acq-20261117T120001Z-11060-40600/excursion-shots/08-returned.png",
+      "sha256": "0de5caa8fc70e072e231ba4984072c9691aa8570ade09269db557d3c6d0bb02a"
+    },
+    {
+      "path": "runs/c255-acq-20261117T120001Z-11060-40600/excursion-shots/09-changed-code1.png",
+      "sha256": "7448a4cc6638d0396531908fca304bd14544462d1091dca20a9e0c6f230b04c0"
+    }
+  ],
+  "accounting": {
+    "starts": [
+      {
+        "iteration": 2084,
+        "iteration_id": "Iteration2084",
+        "cycle_id": "RE-C269",
+        "started_utc": "2026-11-17T11:41:18.125108+00:00"
+      },
+      {
+        "iteration": 2085,
+        "iteration_id": "Iteration2085",
+        "cycle_id": "RE-C269",
+        "started_utc": "2026-11-17T12:03:21.761986+00:00"
+      }
+    ],
+    "reports": [
+      {
+        "iteration": 2084,
+        "iteration_id": "Iteration2084",
+        "cycle_id": "RE-C269",
+        "outcome": "completed",
+        "body_sha256": "455a36e8872ebc34f59021b8dcff1b811818268ef7757c8152798a1ac4fd54a5"
+      },
+      {
+        "iteration": 2085,
+        "iteration_id": "Iteration2085",
+        "cycle_id": "RE-C269",
+        "outcome": "completed",
+        "body_sha256": "920ac7f32ed37a322afc66b77d2a44ec8f642ac50713ebe6b802945339967a88"
+      }
+    ],
+    "late_begin_iterations": [
+      2085
+    ]
+  },
+  "parent_verification_reported": {
+    "gated": "8/8 OK154.382s",
+    "narrow": "12 collected/7 UI skips/5 executed OK29.164s",
+    "full_suite": "unrun"
+  },
+  "reviewer_execution": {
+    "runtime": false,
+    "tests": false,
+    "builds": false,
+    "agents": false,
+    "git_mutation": false
+  },
+  "optimization": "UNMEASURED",
+  "project_complete": false
+}

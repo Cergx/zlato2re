@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C266",
+  "revision": 1,
+  "recorded_utc": "2026-11-17T09:57:25.475969+00:00",
+  "method": "Read-only current source, canonical2078 evidence/report and five retained PNGs; no runtime/research/tests/build/agents/git mutation. Structural checks below concern review-owned artifacts only.",
+  "canonical_inputs": [
+    {
+      "path": "evidence/product-iteration-2078.json",
+      "sha256": "369107d5b0ab6ffbf33569ba52c93c9344255572a3bf0c49c3d7eeb1913d869b"
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "18a65d81a169809c3f5df35385676d3488387991a41492c27a5db55a6fd0f7dd"
+    },
+    {
+      "path": "replay/placed_session.py",
+      "sha256": "4b1a50084ce596a95c0152e9d1603d28f9be8051bf404291bed38cbee084046d"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "3247957557cd9973ce3ff03c0d64249fb86f175fc7783f89aac5f61368a126f3"
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "sha256": "3880ace01f8644a883f5fa10bb3515d8ce5a3f362498989c96cc671358acee4c"
+    },
+    {
+      "path": "runs/iteration2078-c266/report.md",
+      "sha256": "16888676c8f21125b9536b4d1ae2f4327277737f05e927b1edce9efedfcc872b"
+    }
+  ],
+  "images_inspected": [
+    {
+      "path": "runs/c255-acq-20261117T094909Z-9664-36900/commander-payment-shots/01-l10_1-start.png",
+      "sha256": "1b3640056e59e36201d38e99218e7b9fab68e08aee03b67bba3f4b250e78e1b5"
+    },
+    {
+      "path": "runs/c255-acq-20261117T094909Z-9664-36900/commander-payment-shots/06-payment-refused.png",
+      "sha256": "2bd87febb02e092fdeb61a832e7895261a6c706742ff9bd635a85f75357a2032"
+    },
+    {
+      "path": "runs/c255-acq-20261117T094909Z-9664-36900/commander-payment-shots/07-payment.png",
+      "sha256": "e9cdb10614d938e7ee96dbb868f81502ac7e2ad838a6d86d57b920e35011f327"
+    },
+    {
+      "path": "runs/c255-acq-20261117T094909Z-9664-36900/commander-payment-shots/08-owners.png",
+      "sha256": "9a543ab5b6325cae882691cfa8739b66f5eb2871b079dbfce2b5845990de7356"
+    },
+    {
+      "path": "runs/c255-acq-20261117T094909Z-9664-36900/commander-payment-shots/09-restart-fresh-commander.png",
+      "sha256": "c5a16e417511008e6212ff7b32fa0af569a00470108fadbf02391f4bd6fdc7f7"
+    }
+  ],
+  "criteria": {
+    "1": "SUPPORTED at exercised graphical PORT_ONLY scope; explicit admitted context, current commander offered reward, exact packaged handoff/current P543 in one session.",
+    "2": "INCOMPLETE: original checkpoint3 sword Item detail uninvoked and post-read Dismiss re-render lacks paid-state preservation join before Restart; recipient equality aliases live dictionary. No product double-debit observed.",
+    "3": "SUPPORTED for detached inspect owner/ledger/page/replies plus photo/choice IDs: after-real pair preparation fault, pre-raise exact callable restoration and immediate same-button995/1/5 success."
+  },
+  "source_findings": {
+    "fault": "tests2021-2030 calls real _owners_after_item_commands; placed_session2292 before publish2305 and owner/ledger2309-2310.",
+    "read_leg": "tests2056-2068 only Inventory, Recipient owners, Inventory; no List items/Item detail; source5499-5545 existing detail consumer not invoked.",
+    "alias": "tests2052-2053 binds nested live script_owners;2067-2068 compares to same object; detached paid2047 unused.",
+    "render": "input_play5410-5422 and5436-5450 update status only; test2069 Dismiss/2070 Restart lacks paired preservation before reset.",
+    "restart": "test2072-2078 no owner/empty ledger,2400/1125 then7807; no fresh reply invoked."
+  },
+  "parent_reported_tests": {
+    "gated": "6/6 OK107.211s",
+    "narrow": "10 collected/5 UI skips/5 executed OK29.536s",
+    "rerun": false,
+    "full_suite": "unrun"
+  },
+  "archive_byte_equality_verified": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C266/task-plan-r1.md",
+      "sha256": "f6e81d388417c0460ddd72bc2967059ed8efb45a921624220a64dfef998a537c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C266/iteration-reports-through-2078.md",
+      "sha256": "fa6d94abe8aaf35098410f71345a6d55b41eef947ad5488e0d30b2fd4ee03675"
+    },
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C266/global-plan-before-r2.md",
+      "sha256": "6f1b76c793b9a993fd44f30ea6b77e5c6d72a967a1cb23f205b5b2f13a2aa08f"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C266/user-actions-before-r2.md",
+      "sha256": "1ffe68665df3b476ecfd22b34adcda7cec67650b9339ba2df0c545774b00646e"
+    }
+  ],
+  "reports_after_first_line_byte_identical": true,
+  "original_acceptance_1_3_text_preserved": true,
+  "history_prepend_preserves_prior_bytes": true,
+  "history_suffix_sha256": "accaaac960164ae28ecf87dce39f1a48d2816ea893c6370bb33142e516098c04",
+  "iteration_start_ids": [
+    2078
+  ],
+  "canonical_report_ids": [
+    2078
+  ],
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "report_reset": false,
+  "closed_cycle_reporter_inputs": null,
+  "optimization": "UNMEASURED",
+  "project_complete": false
+}

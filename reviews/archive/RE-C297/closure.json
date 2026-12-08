@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C297",
+  "final_revision": 8,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2148,
+  "review_baseline": 2155,
+  "review_budget": 1,
+  "iteration_range": [2149, 2156],
+  "counted_iterations": 8,
+  "cycle_started_iteration_ids": [2149, 2150, 2151, 2152, 2153, 2154, 2155, 2156],
+  "final_interval_iteration_ids": [2156],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2149":"completed", "2150":"completed", "2151":"completed", "2152":"completed", "2153":"completed", "2154":"completed", "2155":"completed", "2156":"completed"},
+  "outcome": "PARTIAL PORT_ONLY: selected-exit Load works without Stop; reached compose-fault rollback and same-token progress, successful Load at saved entry/XY, pre-pump Tcl timer removal and offered priest continuation with earned progress observed.",
+  "criteria": {
+    "1": "supported: earned forward schema16, real selected exit Approach, positive scheduled movement with live pending timer on changed build and old moving Load refusal",
+    "2": "partial: reached fault restores tested receiver and same pending token; no immediate no-pump refusal sample, visible selector comparison, or entry observation binding the exact fault timer to its next step",
+    "3": "partial: retry removes the live Tcl ID before a pump, installs the page-free saved receiver, stops once and retains progress through priest play; no real registration/due-bound or callback entry/cancel trace and no old-event equality through that bound"
+  },
+  "limits": "R8 test-only; the direct C296 reader sequence/count ran inside the shared test, not its original branch/artifact; the isolated C297 preflight and acquisition were not executed. No new product defect, native/captured admission, world-save parity or measured optimization.",
+  "review_path": "reviews/review-RE-C297-r8-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C297/task-plan-r8.md","sha256":"9eea4734cdb71c082dd83ef914ab7731734d5e7bc275251c630a7c60e8b0da5a"},
+    {"kind":"reports","path":"reviews/archive/RE-C297/iteration-reports.md","sha256":"0f42cac4cf612c99da26679553386662a3a384a414effed96b9977ca1ae64551"}
+  ],
+  "successor": {"cycle_id":"RE-C298","revision":1,"baseline_iteration":2156,"N":3,"type":"Restart publication and route retention on refusal"}
+}

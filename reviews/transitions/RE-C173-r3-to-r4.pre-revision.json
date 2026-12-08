@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C173",
+  "old_revision": 3,
+  "next_revision": 4,
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_closed": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    1795,
+    1796,
+    1797,
+    1798,
+    1799,
+    1800,
+    1801,
+    1802,
+    1803
+  ],
+  "baseline_iteration": 1794,
+  "old_review_baseline": 1800,
+  "review_baseline": 1803,
+  "review_budget": 1,
+  "next_iteration": 1804,
+  "review_by": 1804,
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C173/task-plan-r3.md",
+      "sha256": "95bda531e0ac93ea125d241909bb608ca9b945f7ee84207bea58d8a689d145e1",
+      "bytes": 10827
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C173/iteration-reports-before-r4.md",
+      "sha256": "8b158e90acc7e2972ebb12b01418bacebd967248024d19b5b03e56d602056979",
+      "bytes": 17161
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C173/global-plan-before-r4.md",
+      "sha256": "969df72f8e395351b5279732082be2076086bb3a96e581de3451eb7656ee9c46",
+      "bytes": 41114
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C173/user-actions-before-r4.md",
+      "sha256": "ff64ec9f48943bd78d25614c59637759f4812a3861f3d82d9a88a78f62f65f27",
+      "bytes": 2159
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C173/reviewer-verification-r3.json",
+  "instruction": "Archives byte-verified before owner replacement. Finish same revision; parent verifies bridge and verify-revision, aligns STATE, applies revise not activate. No reset or reporter."
+}

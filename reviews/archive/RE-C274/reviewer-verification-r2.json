@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C274",
+  "revision": 2,
+  "mode": "read-only retained source/artifact review; no runtime/tests/builds/agents/git mutation",
+  "stage_path": "runs/c255-acq-20261117T140616Z-6596-886000/exit-marker-shots/stages.json",
+  "stage_sha256": "30beab9fe2aecf4189a86693d596365cda33249dc07ba2b6534be4dd30893699",
+  "stage_count": 10,
+  "stage_keys": [
+    "actor_choice",
+    "actor_selector",
+    "calculated_diary",
+    "calculated_quests",
+    "choice_ids",
+    "clicks",
+    "committed",
+    "diary",
+    "entry",
+    "exit_choice",
+    "exit_selector",
+    "level",
+    "markers",
+    "owner",
+    "page",
+    "photo_id",
+    "player_id",
+    "requests",
+    "scene_id",
+    "stage",
+    "view_id",
+    "walker",
+    "work_area"
+  ],
+  "equal_pairs": [
+    {
+      "before": "open_before",
+      "after": "open_after",
+      "equal_excluding": [
+        "stage",
+        "clicks"
+      ],
+      "equal": true
+    },
+    {
+      "before": "before_exit_fault",
+      "after": "after_exit_fault",
+      "equal_excluding": [
+        "stage",
+        "clicks"
+      ],
+      "equal": true
+    }
+  ],
+  "fault_selector": {
+    "index": 0,
+    "value": "L1_2 tg_exit_L1_2.scr | entry=L1_2_e_L1_3 @309,51 | executable exit-select",
+    "values": [
+      "L1_2 tg_exit_L1_2.scr | entry=L1_2_e_L1_3 @309,51 | executable exit-select"
+    ]
+  },
+  "inspected_images": [
+    {
+      "path": "runs/c255-acq-20261117T140616Z-6596-886000/exit-marker-shots/01-exit-markers.png",
+      "sha256": "7fac0d59b85f7bc7f782b1ce3bc9658db6ba57989d348fbdf729482a48616b02"
+    },
+    {
+      "path": "runs/c255-acq-20261117T140616Z-6596-886000/exit-marker-shots/04-guardian.png",
+      "sha256": "bb8d51043d20ee3fb16335b5bdc1f3e5121d9f459cc78f99b44be436507c038e"
+    }
+  ],
+  "gaps": [
+    "outside/ambiguous/stale compare only print_inspect; no actual-selector/presentation stage pairs",
+    "stage requests aliases session.quest_requests rather than detached copy",
+    "calculated_diary root summaries omit calculated_diary_rows/date/full row values",
+    "choice widget ids recorded, not choice-frame identity; marker geometry not marker identity"
+  ],
+  "parent_verification": {
+    "changed_scenario_seconds": 19.396,
+    "affected_three_seconds": 73.525,
+    "full_suite": "not rerun"
+  },
+  "optimization": "UNMEASURED"
+}

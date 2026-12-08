@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C256",
+  "revision": 2,
+  "recorded_utc": "2026-11-16T10:36:18.006849+00:00",
+  "scope": "Read-only strategic review; no game/debugger/research/tests/builds/agents or git mutations",
+  "boundary_path": "runs/c255-acq-20261116T103112Z-4996-76000/save-shots/boundary.json",
+  "boundary_sha256": "ed29e806fd9d30ac23f787b15559c85f680d630763c3a5ae77068fc97dd2d0ba",
+  "acquired_utc": "2026-11-16T10:31:36.840682+00:00",
+  "idle_seconds_initial": 990.937,
+  "idle_seconds_final": 1016.437,
+  "five_field_comparisons": [
+    {
+      "before": "earned",
+      "after": "arrival_state",
+      "equal_fields": {
+        "current_owner": true,
+        "committed_overrides": true,
+        "quest_requests": true,
+        "calculated_diary": true,
+        "calculated_diary_rows": true
+      }
+    },
+    {
+      "before": "arrival_state",
+      "after": "priest_state",
+      "equal_fields": {
+        "current_owner": true,
+        "committed_overrides": true,
+        "quest_requests": true,
+        "calculated_diary": true,
+        "calculated_diary_rows": true
+      }
+    },
+    {
+      "before": "priest_state",
+      "after": "pre_onward_state",
+      "equal_fields": {
+        "current_owner": true,
+        "committed_overrides": true,
+        "quest_requests": true,
+        "calculated_diary": true,
+        "calculated_diary_rows": true
+      }
+    },
+    {
+      "before": "pre_onward_state",
+      "after": "onward_state",
+      "equal_fields": {
+        "current_owner": true,
+        "committed_overrides": true,
+        "quest_requests": true,
+        "calculated_diary": true,
+        "calculated_diary_rows": true
+      }
+    }
+  ],
+  "guardian_exact_scalar_delta": {
+    "CryindgGuard_povtor": 3.0
+  },
+  "guardian_other_four_fields_equal": true,
+  "guardian_closed": true,
+  "immediate_onward_page_free": true,
+  "onward_identity": {
+    "level": "l1_1",
+    "target": [
+      36,
+      60
+    ],
+    "area_key": "RL_5",
+    "seed": 12345,
+    "person_id": null,
+    "entry_point": {
+      "name": "L1_1_e_L1_2",
+      "x": 36,
+      "y": 60,
+      "direction": 5,
+      "source_level": "l1_2",
+      "script_name": "tg_exit_L1_1.scr",
+      "target_level": "L1_1"
+    },
+    "policy": "PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed."
+  },
+  "onward_walker": {
+    "level": "l1_1",
+    "x": 438,
+    "y": 544,
+    "start": [
+      3354,
+      643
+    ],
+    "step": 12
+  },
+  "restart_diary_null_rows_empty": true,
+  "canonical_report_hashes_verified": [
+    {
+      "iteration": 2059,
+      "iteration_id": "Iteration2059",
+      "cycle_id": "RE-C256",
+      "outcome": "completed",
+      "body_sha256": "a83b9e04c2aa068fe1b5014ecb01ca99bbd7bd488e2c4c522222dce9a21fd312"
+    },
+    {
+      "iteration": 2060,
+      "iteration_id": "Iteration2060",
+      "cycle_id": "RE-C256",
+      "outcome": "completed",
+      "body_sha256": "2276094074dfacee57237f395ba52a3da8dfb424d44297bd423d6c1cd6f784b7"
+    }
+  ],
+  "verbatim_preimages": {
+    "reviews/archive/RE-C256/task-plan-r2.md": "196d79255a0ca51e5e3ed20acab80208e9457d85a1bd7b9bb7b1b4e5e676ea0b",
+    "reviews/archive/RE-C256/iteration-reports.md": "184333c09f5c5795776d39d4dfa6664747c253bcdf87aa37b362e0f8cc461330",
+    "reviews/archive/RE-C256/global-plan-r2-before-close.md": "9560f1968815743fdc4e1cc2ea29b4999eba4c176b09082dfac2372d45d3d233",
+    "reviews/archive/RE-C256/user-actions-r2-before-close.md": "a37a930df0c357db5b2131f14cbc38ed453f1dbd21420350d2d56ab98e1d5f23"
+  },
+  "source_observations": [
+    "tests/test_tk_journey_panel.py785-805 parses current exit and exercises stale refusal with immediate session/photo/choice equality",
+    "813-830 restores exact compose before raise and checks unchanged snapshot/photo/choices before identical selected retry",
+    "834-846 retains destination identity; loop asserts FOUR fields, not scalars; independent retained JSON comparison above verifies all FIVE",
+    "859-874 asserts offered key2238 before existing button and exact closed scalar union",
+    "input_play.py5188-5194 composes actual session scene/walker but passes fixed1010px box to narrower552px L1_1 frame"
+  ],
+  "inspected_pngs": [
+    "08b-onward-refused.png",
+    "09-onward-l1_1.png",
+    "09b-guardian.png"
+  ],
+  "visual_result": "Onward and refusal controls usable; guardian body visibly clipped at right edge. No retained stale-refusal PNG claimed.",
+  "parent_verification": {
+    "gated": "4/4 OK 40.829s",
+    "combined": "13 collected, 3 UI skips, 10 executed OK 73.477s"
+  },
+  "limits": [
+    "PORT_ONLY widget/callback invocation, not physical input",
+    "Finite inspect/session/photo/choices refusal scope; no exhaustive world/model proof",
+    "Inventory/Journal text",
+    "No native landing/trigger/collision/timing/audio/world-save parity",
+    "No L1_1 persistence expansion",
+    "Full suite unrun; optimization UNMEASURED",
+    "Evidence21:30Z is recording metadata, not10:31:36.840682Z acquisition"
+  ]
+}

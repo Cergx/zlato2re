@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C449-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C449",
+  "next_cycle": "RE-C449",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2567,
+  "baseline_iteration": 2564,
+  "next_iteration": 2568,
+  "review_by_iteration": 2568,
+  "preserved_iterations": [2565, 2566, 2567],
+  "review_path": "reviews/review-RE-C449-r2.md",
+  "review_sha256": "aa1a02b84e867cde7485ba086b4db8e86b10d55cf6f6abc6aab45a1fff735584",
+  "disposition_path": "reviews/archive/RE-C449/revision-r2-to-r3.json",
+  "disposition_sha256": "803ea97748c7849242ae559d8e8d9155eebf8c9e53a886a7308c021cbc692cf9",
+  "pre_revision_path": "reviews/transitions/RE-C449-r2-to-r3.pre-revision-ready.json",
+  "pre_revision_sha256": "d7efc28429e51b639476e864b5958303e2e9940230be7d810668541682da09c7",
+  "next_plan_sha256": "994fcf010382f5285b539ee1dc2b7ef4a48a24857f1aecf35b19743941e22139",
+  "global_plan_sha256": "0b1fd86b792f02666d1f0bc0629c50b1dff1bb4c8a4871dba5e77061e94ed347",
+  "user_actions_sha256": "ace50e5c0800dc5ba80aa988c9250a5d4ac0b0332f20c1486d3f1d03c24683c3",
+  "reports_sha256": "59a6d19d9e37818cfed0e1b6d20437756ff55a3a4054ab0a74f28f1907d9a7dc",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C449/task-plan-r2.md",
+      "sha256": "1c7d16c84334dd8ec34ad4fbea335fd1abd2c56e2240d6ca84ac41be6ed7428a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C449/iteration-reports-r2-to-r3.md",
+      "sha256": "81e1c087ea9f5ed7a254f31328ab3c69f3a0927854d20592d0201fa70a075e7f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C449/revision-r2-to-r3.json",
+      "sha256": "803ea97748c7849242ae559d8e8d9155eebf8c9e53a886a7308c021cbc692cf9"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "56ee05e28c1b34a28402a258135e9cc9012a4c0331c000c0992748fe39224076",
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "blocked_reason": null,
+  "first_missing_predicate": "Run-bound parent PID, parent/child argv, retained return codes, ordered widget actions and actual packaged-resource identities/hashes in the fresh C449 manifest.",
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty final result; bind its run ID. Record the completed RE-C449 r2 review/pending state, run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C449-r2-to-r3.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2565-2567, outcomes, immutable finish bodies, r1/r2 artifacts and all recovery preimages.",
+  "recommended_state_alignment": "Keep Iteration:2567, mode, STOP/owner/roles and the full searchable STATE. Record RE-C449 r2 reviewed PARTIAL at3/10 (PORT_ONLY), same cycle open as r3/G4/N1; canonical starts/reports2565-2567 remain completed/partial/completed, no failed/interrupted/unfinished IDs, acceptance_met:false, gameplay_target_met:true and project_complete:false. Retain the continuous paid2->P251->schema27->7651->schema29 producer and distinct fresh7645 reader, pre-root/exact-cardinality gates, binary streams, source/document hashes and 20 declared keys. Correct the full-acceptance overclaim: parent/argv/return/action/resource provenance, path/selector evidence, complete document owner records and exact transition allowlists remain open. Set the sole Current NEXT to: RE-C449 r3/G4/N1 (review baseline2567; next2568, review by2568): complete run-bound parent/child/argv/return/action and packaged-resource provenance plus exact path/selector/document-owner and 20-key transition allowlists for the retained continuous PORT_ONLY consumer."
+}

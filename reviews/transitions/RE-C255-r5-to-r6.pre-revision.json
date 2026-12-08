@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "status": "pre-revision-preserved",
+  "cycle_id": "RE-C255",
+  "current_revision": 5,
+  "next_revision": 6,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    2053,
+    2054,
+    2055,
+    2056,
+    2057
+  ],
+  "preimages": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C255/task-plan-r5.md",
+      "sha256": "ba91b0a44d4f588b13f422e4b04d8b2bbe7ede9858e7859d94f7501eadbd5c07"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C255/iteration-reports-r5-pre-revision.md",
+      "sha256": "b6c680a81cbc37aacba0bfdce1ff6114b85e206e4eece5938e79b027e0e1c359"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C255/global-plan-r5-pre-revision.md",
+      "sha256": "15da69df78c17c949db71575fce8747e3c0405537e5afcc72a2a828ffc67f9a0"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C255/user-actions-r5-pre-revision.md",
+      "sha256": "7ea836f0fd26d1cb128a5623ea94d81ab4424b77a0d7da20bb56e7715efa83d9"
+    }
+  ],
+  "recorded_utc": "2026-11-16T07:16:41.109947+00:00"
+}

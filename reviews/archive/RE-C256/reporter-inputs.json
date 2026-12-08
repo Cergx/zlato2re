@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C256",
+  "kind": "cycle_result",
+  "outcome": "completed",
+  "recorded_utc": "2026-11-16T10:36:18.006849+00:00",
+  "dispatch_after": "Verified transition activation only; parent samples fresh recorded_utc for reporter assignment",
+  "transition_receipt": "reviews/transitions/RE-C256-r2-to-RE-C257.receipt.json",
+  "inputs": [
+    "reviews/review-RE-C256-r2-close.md",
+    "reviews/archive/RE-C256/closure.json",
+    "reviews/archive/RE-C256/task-plan-r2.md",
+    "reviews/archive/RE-C256/iteration-reports.md",
+    "reviews/archive/RE-C256/reviewer-completion-r2.json",
+    "evidence/product-iteration-2060.json"
+  ],
+  "instruction": "Report original acceptance1–3 supported at finite PORT_ONLY scope; two COMPLETED2059–2060 starts; five fields independently compared in retained JSON (test loop asserts four); exact guardian3.0 delta, stale refusal and same-window recovery. Native/world-save parity unclaimed; no stale PNG, physical input, whole-project completion or C254 promotion. C257 targets visible dialogue clipping, not proof finalization."
+}

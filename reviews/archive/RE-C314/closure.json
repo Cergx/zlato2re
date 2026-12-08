@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C314",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2182,
+  "review_baseline": 2183,
+  "review_budget": 2,
+  "iteration_range": [2183, 2184],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2183, 2184],
+  "final_interval_iteration_ids": [2184],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2183": "completed", "2184": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: one exit traversal stops at the best footprint-eligible rank. The exercised refusal is far faster and the guardian route keeps its motion and progress. Full raw measurement joins and required desktop acquisition checks are missing.",
+  "criteria": {
+    "1": "Partial: l1_3 legacy 1534 searches at 19.3458/19.9153 s versus one at 0.013606/0.013563 s; l1_2 23321 discoveries without cap, 0.1147/0.1125 s versus legacy 0.1017 s once. Exact paired inputs/outputs were not retained and l1_2 legacy warm is absent.",
+    "2": "Supported at finite scope: best eligible stop, deeper better rank, deterministic route and distinct refusal/limit/source-failure branches. Best reached at cap is supported by r1 and unchanged source.",
+    "3": "Partial: normal generated Tk click advances and hands off once to l1_1 and offered guardian 2237/2238 with carried progress. Ordinary l1_3 Approach retains choice/XY/motion on checked no-route. Required post-focus/per-delivery checks were not evidenced."
+  },
+  "limits": "PORT_ONLY; path/footprint contract only, no new gameplay, native trigger/landing/admission, captured/physical input, general speedup, or whole G4 acceptance. No tests rerun by reviewer.",
+  "review_path": "reviews/review-RE-C314-r2-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C314/task-plan-r2.md", "sha256": "12ebe579543e69890420cdc280d8b4c76396c89ca2d56a8877dc988f64a144b5"},
+    {"kind": "reports", "path": "reviews/archive/RE-C314/iteration-reports.md", "sha256": "857a17c88ace121dc610081c58fa47523dbe6e15008bfd0ce0bad88ebddedfcd"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C315",
+    "revision": 1,
+    "baseline_iteration": 2184,
+    "N": 3,
+    "type": "Calculated Journey stopped ground goal lifetime at explicit Take"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C296",
+  "revision": 4,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 5,
+  "baseline_iteration": 2139,
+  "old_review_baseline": 2142,
+  "old_review_budget": 2,
+  "review_baseline": 2143,
+  "review_budget": 2,
+  "iteration_range": [2140, 2143],
+  "interval_iterations": [2143],
+  "counted_iterations": 4,
+  "cycle_started_iteration_ids": [2140, 2141, 2142, 2143],
+  "outcomes": {"2140": "completed", "2141": "completed", "2142": "completed", "2143": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [2143],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The real Tk startup capture still bypasses argv. In 39f7ac371 main uses undefined resume_journey and the initialization was placed in the unrelated Kotar reader; the claimed argv check was inserted into the commander test. Repair the real entrypoint, preserve the working interactive lifecycle and finish scoped finite writer and legacy controls.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C296/task-plan-r4.md", "sha256": "1e840a74e4b9c57aa51398e2d9f4850efe10a08d0daf1abad25330fbd99b8db4"},
+    {"kind": "reports", "path": "reviews/archive/RE-C296/iteration-reports-r4.md", "sha256": "7f2aa2bf15b9d75b3282723256f0e32a7114853a0367e994a355cc21dbf2fb91"}
+  ]
+}

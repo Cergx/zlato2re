@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C297",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2148,
+  "old_review_baseline": 2149,
+  "old_review_budget": 2,
+  "review_baseline": 2150,
+  "review_budget": 1,
+  "iteration_range": [2149, 2150],
+  "interval_iterations": [2150],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2149, 2150],
+  "outcomes": {"2149":"completed", "2150":"completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Moving-exit Load and priest play work PORT_ONLY. The r2 Tcl check uses the already-fired refusal timer rather than the timer pending at retry; criterion 3 also lacks the immediate installed and full carried-progress comparison. Use one isolated schema16 panel scenario with the actual retry timer and all progress projections joined.",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C297/task-plan-r2.md","sha256":"74421b910c150ba342fe58c27bafe70552fabe1966ef32972f20db83a1c841a2"},
+    {"kind":"reports","path":"reviews/archive/RE-C297/iteration-reports-r2.md","sha256":"6fa18f0c1dae186e18993d5549726a5644500ac804682b5c26b8545060c89d6a"}
+  ]
+}

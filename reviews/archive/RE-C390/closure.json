@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C390",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2395,
+  "review_baseline": 2397,
+  "review_budget": 3,
+  "iteration_range": [2396, 2398],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "cycle_started_iteration_ids": [2396, 2397, 2398],
+  "final_interval_iteration_ids": [2398],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2396": "partial",
+    "2397": "partial",
+    "2398": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2396, "iteration_id": "Iteration2396", "cycle_id": "RE-C390", "outcome": "partial", "body_sha256": "88b9644002f20e0bbef8eb9245f1901fec399922c4c48a0b847f12c635306aa2"},
+    {"iteration": 2397, "iteration_id": "Iteration2397", "cycle_id": "RE-C390", "outcome": "partial", "body_sha256": "ab0478cbf3ca78e9fae71762bfcb5ee9724a3fb9a6bd378b9464f15c89974239"},
+    {"iteration": 2398, "iteration_id": "Iteration2398", "cycle_id": "RE-C390", "outcome": "partial", "body_sha256": "bb5d41f49aa5142e7ecb9683e4358b3b34a8b3f6b15f35cf03c0b184efc225d5"}
+  ],
+  "outcome": "CLOSED PARTIAL PORT_ONLY: C390 bound the local P252 LastAnswer14512/GetAmulet40/stage40/pass-writer chain and added bounded exact-literal and six-LastAnswer-guard assertions. No supported ordinary paid2 producer emits the required chain; the alternative native probe refused before launch/foreground/pointer/input. No stage40/pass was seeded or earned and no P253 pass-aware consequence was observed. The retained manifest remains the R1 local-graph manifest and does not serialize the full predecessor graph, exact six guard identities or minimum-state fields. Recorded focused regression: 1 test OK0.021s. No product code changed in r2.",
+  "criteria": {
+    "local_stage40_pass_graph_bound": true,
+    "p252_literal_nodes_asserted": true,
+    "six_last_answer_guards_asserted_by_count": true,
+    "complete_predecessor_graph_artifact_retained": false,
+    "minimum_state_fields_retained": false,
+    "ordinary_producer_found": false,
+    "native_producer_observed": false,
+    "stage40_earned": false,
+    "qst_1_0_78_pass_earned": false,
+    "p253_pass_aware_consequence": false,
+    "no_seeded_state": true,
+    "focused_regression_recorded": true,
+    "native_captured_graphical_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "Evidence2398's 'finite packaged predecessor census complete' wording is narrowed by reviews/review-RE-C390-r2.md: the tracked test asserts exact literal sets and six guards, but the retained manifest is byte-identical to R1's local-graph manifest and omits the full predecessor/minimum-state artifact. R1's local graph and R2's zero-effect native gate result remain valid within their stated scope. C389 R3's withdrawn tag48-only producer-absence claim is not reused.",
+  "limits": "PORT_ONLY static/ordinary-route evidence only. No earned stage40/pass/audience/P253 consequence, native/captured/graphical parity, physical pointer, screenshot, generalized travel/save, installed quest/Diary, P55/Vega/Konal, commerce or optimization. The seven unused cycle ceiling starts do not transfer.",
+  "evidence": {
+    "2396": {"path": "evidence/product-iteration-2396.json", "sha256": "96d829afbc3668ec6533e4bd6ce83903abe6a867db010eb0c847f7d6ec85180e"},
+    "2397": {"path": "evidence/product-iteration-2397.json", "sha256": "5a369342ce2c8c0c4fd0e6b69781f2315c02369a379e34d5e75ff01c52f30434"},
+    "2398": {"path": "evidence/product-iteration-2398.json", "sha256": "8e64d0ef779241fc7dc403e0b4fbbc0bcc51b7afbdfbf29f87e7b59b8acb8b60"},
+    "finish_2396": {"path": "runs/iteration2396-c390/finish-body-r1.md", "sha256": "f3bb22d3ba669bab66799dc9b879be727cb5e4e9339ce04b797766f961fa7732"},
+    "finish_2397": {"path": "runs/iteration2397-c390/finish-body-r2.md", "sha256": "5309f98cbfe3d4e26cb4e995ee8e5dbf451e0ddb1abf3dd1b98bc3361eb69d07"},
+    "finish_2398": {"path": "runs/iteration2398-c390/finish-body-r2.md", "sha256": "a00c7e42f142b8ffd59e3880cc74f03d1f140e65dbf6098a85916d7028f98c7a"},
+    "current_test": {"path": "tests/test_c390_pass_admission.py", "sha256": "6a7f364e91ca02db6fdd1a3920e440ceef02baedf12e6ae661eaac25dfefa89e"},
+    "current_manifest": {"path": "runs/c255-acq-20261128T165313Z-23312-371000/c390-admission-graph/manifest.json", "sha256": "41bc110b73c8af571a151e9eff059bfebe9fe6923ea4568f47d24303ba12b977"}
+  },
+  "review_path": "reviews/review-RE-C390-r2.md",
+  "review_sha256": "8989addc9df854e81277ccbe8889a58abb9f59909b451c61bb4b04459757061d",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C390/task-plan-r2.md", "sha256": "dfb2c9f1af2d7ca0cfa2d0f2aeaec9a37614172cd05dd38efd6737205191d72f"},
+    {"kind": "reports", "path": "reviews/archive/RE-C390/iteration-reports-r2.md", "sha256": "ec0917933999ed7b68d9e70fa195c3bcc96f57eb52ba41ccb0081b4a901e485a"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C391",
+    "revision": 1,
+    "global_milestone": "G4",
+    "type": "Execute P252's emitted post-close reply13113 and consume its first authored consequence",
+    "N": 3,
+    "baseline_iteration": 2398,
+    "review_baseline": 2398,
+    "next_iteration": 2399,
+    "review_by_iteration": 2401
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

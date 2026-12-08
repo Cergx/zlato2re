@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C401",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2421,
+  "superseded_review_baseline": 2424,
+  "superseded_review_budget": 2,
+  "final_interval_iteration_ids": [2425],
+  "review_baseline": 2425,
+  "review_budget": 1,
+  "iteration_range": [2422, 2425],
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "cycle_started_iteration_ids": [2422, 2423, 2424, 2425],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {"2422": "partial", "2423": "partial", "2424": "partial", "2425": "partial"},
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C401/task-plan-r3.md", "sha256": "c2226277bbeabcbec3eb3835c78fdf62e6328b5551da0f4a4837df2831117a77"},
+    {"kind": "reports", "path": "reviews/archive/RE-C401/iteration-reports-r3.md", "sha256": "4293d91c45884a24c7310d46c3745e8592a8a1f938cba508231a84f6edc5db40"}
+  ],
+  "evidence": [
+    {"path": "evidence/product-iteration-2425.json", "sha256": "02f8d306511edf8859978c1eaa92135969227c0d2c42a076c430f9e6b86b191a"}
+  ],
+  "first_missing_predicate": "Required destination context is staged before scene/Player/view adoption; the reached .lvl refusal predates the late reads. The source guard lacks direct same-widget open-page verification.",
+  "successor": {"cycle_id": "RE-C401", "revision": 4, "global_milestone": "G4", "N": 1, "baseline_iteration": 2421, "review_baseline": 2425, "next_iteration": 2426, "review_by_iteration": 2426},
+  "review_path": "reviews/review-RE-C401-r3.md",
+  "pre_revision_path": "reviews/transitions/RE-C401-r3-to-r4.pre-revision.json",
+  "reporter_required": false,
+  "reports_reset": false
+}

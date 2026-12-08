@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C468",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "Retained live P344 repeat dialogue and the 4.0 commit after rendered reply 4456. The planned page-free second opening is refuted on this Journey; strict actor isolation, rollback and joined acceptance are not demonstrated.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "narrow_live_continuation_observed": true,
+  "project_complete": false,
+  "baseline_iteration": 2612,
+  "review_baseline": 2613,
+  "review_budget": 2,
+  "final_interval_iteration_ids": [
+    2614
+  ],
+  "iteration_range": [
+    2613,
+    2614
+  ],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [
+    2613,
+    2614
+  ],
+  "outcomes": {
+    "completed": [
+      2614
+    ],
+    "partial": [
+      2613
+    ],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [
+    {
+      "iteration": 2613,
+      "iteration_id": "Iteration2613",
+      "cycle_id": "RE-C468",
+      "outcome": "partial",
+      "body_sha256": "1206a35471a394a9661fb01bd7ba9619bcdf0454d0f12a4a5a97849b4f996020"
+    },
+    {
+      "iteration": 2614,
+      "iteration_id": "Iteration2614",
+      "cycle_id": "RE-C468",
+      "outcome": "completed",
+      "body_sha256": "f2fd5144ffe4679f6dfda4bf07a6861d234d3c9fc2195f3b3400dd180940d763"
+    }
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "late_start_iterations": [
+    2614
+  ],
+  "retained_behavior": "PORT_ONLY: after live P344 first close, P333 continuation and the scheduled T38 return, 2614 records second encounter page4714/[4456] and a reply close at podstrekatel_povtor=4.0, shantazhist_povtor=3.0, result=0.0, last_reply=4456.",
+  "first_missing_predicate": "The strict page-free Open outcome is contradicted by the recorded interactive 4714/[4456] offer. Exact invocation/delta/actor isolation and reached frame rollback are unaccepted.",
+  "optimization": "unmeasured",
+  "review_path": "reviews/review-RE-C468.md",
+  "reporter_inputs_path": "reviews/archive/RE-C468/reporter-inputs.json",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C468/task-plan-r2.md",
+      "sha256": "f7d9e8931fd491aae5a4756f95a96881f32ffa7ef7e4a07482b360f65fded29b"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C468/iteration-reports.md",
+      "sha256": "bdfa98afe9ff7da463eb731f95645cc1b1ae3ef91e2abf4186f7fd1c6dbd7dfd"
+    }
+  },
+  "prior_revision": {
+    "path": "reviews/archive/RE-C468/revision-r1-to-r2.json",
+    "sha256": "82e3c62b110b23212de0b18445b003572eb91e9dfcb369bc7aa5134ac41dede5"
+  },
+  "successor": {
+    "cycle_id": "RE-C469",
+    "revision": 1,
+    "global_milestone": "G5",
+    "baseline_iteration": 2614,
+    "review_baseline": 2614,
+    "N": 3,
+    "next_iteration": 2615,
+    "review_by_iteration": 2617,
+    "target": "Persist the live pending P344 continuation at the exact closed L3_3 P333 Journey Save; in a distinct resumed process take the existing return and consume rendered 4714/[4456] to commit 4.0 without replaying 2803."
+  }
+}

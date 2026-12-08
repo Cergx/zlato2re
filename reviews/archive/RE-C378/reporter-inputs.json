@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C378",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C378→C379 transition, aligns STATE and activates C379. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C378 block before begin 2344.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C378-r2.md",
+      "sha256": "8adc61819d705fe09384625493f90a7077e008287023fcb1376bfe9b5493e8f2"
+    },
+    {
+      "path": "reviews/archive/RE-C378/task-plan-r2.md",
+      "sha256": "9f459694a11451392e2f8127e775723b48c5a8a6e2722a7deed6e3cbcaaa3311"
+    },
+    {
+      "path": "reviews/archive/RE-C378/iteration-reports-r2.md",
+      "sha256": "cc861a429aefbd33ef5a678c0a9eb3f968c0dcd7e5e0ba6e3da78c0e88f8aac0"
+    },
+    {
+      "path": "reviews/archive/RE-C378/closure.json",
+      "sha256": "5ec58d908dd1076d7b0622b67731b9bf71055ce8894cc9a81595c3d12bc8d193"
+    },
+    {
+      "path": "evidence/product-iteration-2342.json",
+      "sha256": "df6c1738f0f73a8a1501f129d0a0d8d5a5187a478d107a4d100959e1d6c046f2"
+    },
+    {
+      "path": "evidence/product-iteration-2343.json",
+      "sha256": "d3f3fd557bcf7298ada8946d2c5056bdde39bc86a5eb1764bd19581583696df9"
+    },
+    {
+      "path": "runs/iteration2342-c378/finish-body-r2.md",
+      "sha256": "a8e803642841a86114e32067f07ddd723416c1a5f0d14cb677575c153f1ba030"
+    },
+    {
+      "path": "runs/iteration2343-c378/finish-body-r2.md",
+      "sha256": "d18e5f9bc0a466975cb1e6934506c5a5af357ca90007d04a910766cfaa59a7e3"
+    }
+  ],
+  "required_report_content": [
+    "C378 final r2 CLOSED PARTIAL: five canonical partial starts/reports 2339–2343 at 5/10; link reviews/review-RE-C378-r2.md.",
+    "R1 measured Orca or re-read the schema25 skill without invoking the declared window-free Commander child. R2 recorded one gated real-Tk C334 positive control, 1 test OK in 12.862s under 21510.6s idle.",
+    "No distinct production Tk fresh/held child consumed Commander 8390 replies 7634/7635. C378 added no new executable gameplay or graphical consumer proof; packaged binding, complete unrelated-state audit, graphical retention/refusal/reopen and native parity remain unproven.",
+    "C377's prior ordinary-terminal 7634→10433 and 7635→7648 results remain accepted PORT_ONLY behavior, bounded to selected asserted fields; they are not production graphical acceptance.",
+    "Parent-recorded evidence2343 reports FINAL_INTERVAL_COMPLETE_TK_CONTROL_ONLY, outcome partial, validator failures 0 over 2672 files, HEAD d72023f13b and canonical finish-body SHA aca513612820d6b2547a61ef310f39723029082575be78c6a4e39161fcd57d5f.",
+    "C379 r1/G2/N3 is the successor: exact packaged binding, complete ordinary-terminal state comparison, unoffered refusal and passive close/reopen without duplicate effect. Production Tk is parked after repeated C372–C378 gate/setup failures.",
+    "Optimization UNMEASURED; G2/G5 and the whole project remain PARTIAL/incomplete. No new schema, graphical Save writer, post-branch persistence, OS pointer, screenshot/visual proof, native/captured parity, C374 retarget, C373 rollback rework, P55/C362/Vega reopen or user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C378-to-RE-C379.json"
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C441-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C441",
+  "next_cycle": "RE-C441",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2545,
+  "baseline_iteration": 2544,
+  "next_iteration": 2546,
+  "review_by_iteration": 2548,
+  "preserved_iterations": [2545],
+  "review_path": "reviews/review-RE-C441-r1.md",
+  "review_sha256": "685442e5c9f4162c8c1463a7f47f28b867bd2db68def91288454fbd77e292f53",
+  "disposition_path": "reviews/archive/RE-C441/revision-r1-to-r2.json",
+  "disposition_sha256": "137633125e14ba49c88eef0e2d2c375ca945258ffd2027dcb718282ac769c57b",
+  "pre_revision_path": "reviews/transitions/RE-C441-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "80c706c5a138de27e465edbf66d1934fa58cd3d43fdb002266091fcdf6ed15a5",
+  "next_plan_sha256": "2d54552e2127fae18be263ef6afe76f011afe1d2832922c88d31ab68be252e95",
+  "global_plan_sha256": "8089b2e30f775cf259f157813f6b68748543bd58cb65a9cf8a809f5931df5cae",
+  "user_actions_sha256": "8a14e6cf47c2a2ffed92717b8795819d510757d6aab14d8eae0c7e92cfd42036",
+  "reports_sha256": "b6d661db528866b59ca16f2628e6f2ef0ae32b0c48bdc5e51d0184aec859fe06",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C441/task-plan-r1.md",
+      "sha256": "286ab6d74b2f64c3333fa2bef474d5fc825d35844961997dc3e45e4994fce78a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C441/iteration-reports-before-r2.md",
+      "sha256": "4ce894dd1c500c3349d191d85548326fca997fcdb93763660617dc39baec3477"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C441/revision-r1-to-r2.json",
+      "sha256": "137633125e14ba49c88eef0e2d2c375ca945258ffd2027dcb718282ac769c57b"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "5873d6ba13e88560ec7d9770ee315615f2a3678d1a9d1a86471a6fe9c0462648",
+  "review_verification_path": "reviews/archive/RE-C441/review-verification-r1.json",
+  "review_verification_sha256": "f3196a6b28b5e245668df7e7d335a17546a09bab6dd7c82d991d6c42739ad2c3",
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID. Workflow status currently has review:null, so record the completed RE-C441 r1 review/pending state before applying this receipt. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C441-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve partial start/report2545, all immutable finish bodies and prior archives. Recheck STOP, ownership and live workflow gates before begin2546.",
+  "recommended_state_alignment": "Keep Iteration:2545, mode, STOP/owner/roles and full searchable STATE. Record RE-C441 r1 reviewed PARTIAL at1/10 (PORT_ONLY), same cycle open as r2/G3/N3; canonical start/report2545 remains partial, no failed/interrupted/unfinished IDs, acceptance_met:false and project_complete:false. Retain the P382 page274 guard binding to Hero QST_1_0_1 count and GetWeapon==2, C440's ordinary page2033->2037->274 boundary, and the known Kotar QST_1_0_51/MainQuest1 farewell. Correct the producer wording: evidence2545 is summary-only and does not retain exact call-site operands, predecessor guards, source-owner writer, ordinary displayed path or raw probe artifact; seven calls are candidates, not proof of universal absence. Note evidence1577/1580/1581's transfer=(from,to,item,count) shape and the current raw arm's omitted source debit; C440's P382 call-result direction stays parked. Sole Current NEXT after verified revision: RE-C441 r2/G3/N3 (baseline2544; review baseline2545; cycle1/10; next2546; review by2548): bind one exact authored Kotar source-writer -> QST_1_0_1 transfer -> live Hero owner chain, implement only that atomic paper move, and verify one ordinary terminal grant/close/re-entry without duplication. PORT_ONLY; no manual grant, P382-to-P618 continuation, native/captured parity or optimization claim."
+}

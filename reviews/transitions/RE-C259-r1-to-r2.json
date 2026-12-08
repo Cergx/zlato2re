@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C259-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C259",
+  "next_cycle": "RE-C259",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2065,
+  "review_by_iteration": 2068,
+  "next_iteration": 2066,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2064,
+  "old_review_baseline": 2064,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2065,
+    2065
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2065
+  ],
+  "review_path": "reviews/review-RE-C259-r1.md",
+  "review_sha256": "0638fc2dce735c6f76a049407e6ab8cfd4f1bb0496f8cd1bda4a132b71b30a37",
+  "disposition_path": "reviews/archive/RE-C259/revision1-closure.json",
+  "disposition_sha256": "ca4e81b17ce64d665d7657f823a918aa40a1d87388d443469a07396dc29a34f1",
+  "next_plan_sha256": "751efe37b6f035602468200103a76d209c0a975f7e7df04f462c0f66f9b6d5e1",
+  "global_plan_sha256": "c94ca315dbd9d31fbc3e2959b8a00ad86255417b8e262adb6a2d4a7adf2efeb8",
+  "user_actions_sha256": "a5b2e479c9f63f0f060794741db94416dd39cf730dcf44d6d7ff9226206e9641",
+  "reports_sha256": "e9afb77e89bc68674ffa56d1f2ff0988bc5b8485b26ddc4fdd77000245afc678",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "f199e3476422aa34cf617f710b44f8dbf2cbf4467d9625455f2480fe197d983f",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C259/task-plan-r1.md",
+      "sha256": "deca6462e0e8a26db5b0a34bc72a38b936803ca7702d549301d33d7b848d9adc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C259/iteration-reports-before-r2.md",
+      "sha256": "a43aa078230a7fec37aa76d6f805bfea42ce3f16390736264fe8c8cae3840622"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C259/revision1-closure.json",
+      "sha256": "ca4e81b17ce64d665d7657f823a918aa40a1d87388d443469a07396dc29a34f1"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C259/global-plan-before-r2.md",
+      "sha256": "842bcf964ff19e78172221445c0c97e126e01cbc14b01c7c8fea88b13ef26d95"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C259/user-actions-before-r2.md",
+      "sha256": "3fa6ac604ed6e6f7208e4de5dcdef5d895891e4e7c52e7b4127532bb12659b0d"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C259-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "887ccb0159d726a4caf07685d4d3a85b6bc0fda0be9a04ae504528d21e9e30f1",
+  "reviewer_verification_path": "reviews/archive/RE-C259/reviewer-completion-r1.json",
+  "reviewer_verification_sha256": "f49e944211c00885b779a2f30f520d44569868c01546dcd6f5be723dfef30030",
+  "acceptance": {
+    "1": "PARTIAL: actual packaged full readable detail supported; success preservation unasserted",
+    "2": "PARTIAL: no-owner List items caller defect and no post-inspection carried continuation; stale key refusal/Restart/fresh supported",
+    "3": "bounded reached description-call refusal/exact restore/immediate identical retry supported"
+  },
+  "parent_required": "Verify bridge exact role/definition identity/success/actual usage/nonempty result; verify-revision; align factual STATE; revise NOT activate. No reporter or begin before gates pass. Receipt is not role-execution proof.",
+  "recommended_state_alignment": "Keep Iteration2065 COMPLETED, full searchable STATE/lesson high-water, original canonical2065 report/evidence and late begin. Append C259 OPEN r1->r2/1 of10, original acceptance1/2 incomplete: fresh/Restart List items enumerate(None) outside try; success equality and post-inspection carried-state continuation absent. Retain readable actual detail and bounded fault/retry/stale key/Restart/fresh. Append evidence2065 future timestamp correction without rewriting canonical body. Sole NEXT while pending names bridge/revision gate; after revise names C259 r2/G3/N3 next2066, review by2068 before2069, SAME owned-item outcome. Baseline2064 unchanged; no reset/new cycle/reporter. C258 PARTIAL/frozen and all prior verdicts unchanged; PORT_ONLY/full-suite-unrun/UNMEASURED/project_complete:false.",
+  "modified_paths": [
+    "reviews/review-RE-C259-r1.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/archive/RE-C259/task-plan-r1.md",
+    "reviews/archive/RE-C259/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C259/global-plan-before-r2.md",
+    "reviews/archive/RE-C259/user-actions-before-r2.md",
+    "reviews/archive/RE-C259/revision1-closure.json",
+    "reviews/transitions/RE-C259-r1-to-r2.pre-revision.json",
+    "reviews/archive/RE-C259/reviewer-completion-r1.json",
+    "reviews/transitions/RE-C259-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-16T14:22:16.751080+00:00"
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C351-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C351",
+  "next_cycle": "RE-C351",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2237,
+  "review_by_iteration": 2238,
+  "next_iteration": 2238,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2236,
+  "iteration_range": [
+    2237,
+    2237
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2237
+  ],
+  "review_path": "reviews/review-RE-C351-r1.md",
+  "review_sha256": "abe577851025ea592162459137699e23e0bccd8ff5b0365bc5a37c61192ed7f6",
+  "disposition_path": "reviews/archive/RE-C351/revision1-closure.json",
+  "disposition_sha256": "93dd2e27f9befaf40849c6d4087c2c2ba00dd3b362317820deaf41bbd7b424a3",
+  "next_plan_sha256": "bf3db5f1507ccd7701755563463eb4e07b19b992d30c6b76d0872d1678c88cff",
+  "global_plan_sha256": "8c55d554a770284a7f4e8625ab57ed8f7708b92c1197ae1e5a726e1b61cae2da",
+  "user_actions_sha256": "26719b7728bd67088d043b36d16d42fe94d069e5cf69e6422a5ee687e03381a0",
+  "reports_sha256": "ca845300ce6f695c043f582e2bf2a8abdb0e6f05a62f86f3aefe3fc7be99b4d1",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "28b18d9950aafa9bb07bf34862e924fcbc8a2d6dc07a70d0521446f990ca7ee6",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C351/task-plan-r1.md",
+      "sha256": "ab9e447fa1e56d2a723455a1897597fd5141c8b7b52b7155e8499aecbf3989a4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C351/iteration-reports-r1.md",
+      "sha256": "2a9a310434f29e4fce0b46451d8280e2dc2102142c12e8262e54f01ff16583ab"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C351/revision1-closure.json",
+      "sha256": "93dd2e27f9befaf40849c6d4087c2c2ba00dd3b362317820deaf41bbd7b424a3"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C351-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "4239455a641e75c5550893d7f138409a1b80657b9b029ce7a5effc196d105f2a",
+  "parent_required": "Verify bridge execution and bind its actual run ID to the pending review. Run verify-revision, align STATE/NEXT, then revise. No reset, activation or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2237, the completed report and disclosed late begin. Correct held Load to startup resume for r1. Sole Current NEXT: RE-C351 r2/G5/N1 — next 2238, review before 2239: prove held paid2 Load → earned Tk palace-cave Save → independent CLI continuation with fail-closed desktop gating (PORT_ONLY)."
+}

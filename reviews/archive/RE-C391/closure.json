@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C391",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2398,
+  "review_baseline": 2398,
+  "review_budget": 3,
+  "iteration_range": [2399, 2399],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2399],
+  "final_interval_iteration_ids": [2399],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2399": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2399, "iteration_id": "Iteration2399", "cycle_id": "RE-C391", "outcome": "partial", "body_sha256": "b2108fe4899e98523883fb0521cf4c5d8ea3130714146268d4290fdef19f26bd"}
+  ],
+  "outcome": "CLOSED PARTIAL PORT_ONLY: C391 pinned the P252 member and 14532/13113 literal nodes, then executed emitted reply13113 in a distinct ordinary paid2 child. Wrong ordinal99 preserved parsed state; 13113 closed without a page and changed no committed, owner, ledger, request, script-owner, party or Diary population. Normal close metadata and person identity retired. The retained test does not serialize the successor edge or pre/post product-source/resource hash pairs. One focused test OK4.931s; no product code changed.",
+  "criteria": {
+    "member_and_literal_nodes_pinned": true,
+    "ordinary_paid2_child_reached_14532": true,
+    "wrong_ordinal_refused_with_state_preservation": true,
+    "reply_13113_executed": true,
+    "first_authored_state_consequence": false,
+    "complete_successor_graph_artifact_retained": false,
+    "pre_post_product_source_resource_hashes_retained": false,
+    "focused_regression_recorded": true,
+    "product_code_changed": false,
+    "native_captured_graphical_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "Evidence2399's exact-graph wording is narrowed by reviews/review-RE-C391-r1.md: the tracked test pins member/literal nodes and observes the ordinary close, but does not retain the successor edge or pre/post source/resource pairs. Full state preservation refers to the declared persistent/world populations; page/replies/person_id/published/closed_kind/delivery/retired_header change as normal close metadata.",
+  "limits": "PORT_ONLY ordinary-terminal evidence only. No pass/audience, native/captured/graphical parity, physical pointer, screenshot, generalized travel/save, installed quest/Diary, P55/Vega/Konal, commerce, equipment/combat or optimization. The nine unused cycle ceiling starts do not transfer.",
+  "evidence": {
+    "2399": {"path": "evidence/product-iteration-2399.json", "sha256": "55389220c811d1fd143e447bd1777cf0f8e7f792c0c1b30b11e1b25ca265a976"},
+    "finish_2399": {"path": "runs/iteration2399-c391/finish-body-r1.md", "sha256": "a691cb3299a8831f79787cb709d950cbcf3f93639e1b5c29bc56f0027fc8ec54"},
+    "current_test": {"path": "tests/test_c391_p252_postclose.py", "sha256": "be19c12d92115a61590c564e9757c1cf35a16a347710a9f66a3d0210eeaf06b7"},
+    "manifest": {"path": "runs/c255-acq-20261128T171017Z-21828-776800/c391-p252-postclose/manifest.json", "sha256": "27c2f09c57c39fb39dc520f6ecc7b79a7c21d547a6ee827e22e707550b646338"},
+    "stdout": {"path": "runs/c255-acq-20261128T171017Z-21828-776800/c391-p252-postclose/stdout.log", "sha256": "13429e94b365b65acaea229a4d41dc5f311152519d10a11d1e064bc7f3d940c7"},
+    "stderr": {"path": "runs/c255-acq-20261128T171017Z-21828-776800/c391-p252-postclose/stderr.log", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    "paid2": {"path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey", "sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"}
+  },
+  "review_path": "reviews/review-RE-C391-r1.md",
+  "review_sha256": "0f3d30ea6ba617065b119d48ceb2f9df5e0fbbaadcf93331a347454013f2ef46",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C391/task-plan-r1.md", "sha256": "36f2289a6039002aa37ae07bd50252f63778a644431415af233872b3b8eb0461"},
+    {"kind": "reports", "path": "reviews/archive/RE-C391/iteration-reports-r1.md", "sha256": "c44f477aaf8d9ed50951c4ba8bc3c45b99f498d9265d28df509c8cdc6a27be00"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C392",
+    "revision": 1,
+    "global_milestone": "G4",
+    "type": "Recover native L3_1 to L3_2 trigger/handoff and consume the exact edge in the port",
+    "N": 3,
+    "baseline_iteration": 2399,
+    "review_baseline": 2399,
+    "next_iteration": 2400,
+    "review_by_iteration": 2402
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

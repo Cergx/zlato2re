@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C382-to-RE-C383",
+  "recorded_utc": "2026-11-28T09:29:45Z",
+  "closed_cycle": "RE-C382",
+  "next_cycle": "RE-C383",
+  "head": "5a9b390a0ac958d9905e71a7facec17370dc4be1",
+  "accounting": {
+    "baseline_iteration": 2359,
+    "review_baseline": 2362,
+    "review_budget": 3,
+    "iteration_range": [2360, 2362],
+    "counted_iterations": 3,
+    "cycle_hard_max": 10,
+    "outcomes": {"2360": "partial", "2361": "partial", "2362": "partial"},
+    "unfinished_iterations": []
+  },
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "3a9fdfb3667a01c609c78155aa2146eb1f59254876f1c8b961524c38093bc66f",
+    "AUTONOMOUS_RE_REPORTS.md": "4bd1698734b89220952ad1991f37361f4306226b18541c361fba2e0c738aa610",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "52dd4d28506e6588f6581db22fd86a6f6e42496343e298d414a6da15fb7c92ea",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "1d51db86fe717977a85eaeaaf81b3759c09d20f931f00c6d531d95404dc40937",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "dc72ae45e667fa80898e7aba8e6f21d74409d0e247f1576ca0dcd46f346d2a04"
+  },
+  "note": "Preserve unrelated working-tree changes. Canonical C382 plan/reports are archived before owner-file replacement; REPORTS reset occurs only after archive verification."
+}

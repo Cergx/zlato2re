@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C474",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "One ordinary terminal completes the full earned schema32 L3 circuit through P333 and returns on two walked masks to movable L3_2. Strict source/refusal acceptance remains partial.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "narrow_playable_outcome_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2620,
+  "review_baseline": 2620,
+  "review_budget": 3,
+  "iteration_range": [
+    2621,
+    2621
+  ],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [
+    2621
+  ],
+  "final_interval_iteration_ids": [
+    2621
+  ],
+  "outcomes": {
+    "completed": [
+      2621
+    ],
+    "partial": [],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [
+    {
+      "iteration": 2621,
+      "iteration_id": "Iteration2621",
+      "cycle_id": "RE-C474",
+      "outcome": "completed",
+      "body_sha256": "f8957e42590dde0d8d7a217f6b9b08b6011480e83cb2cddaf3457ac4d9bd4a41"
+    }
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "retained_behavior": "PORT_ONLY. Earned schema32, P333 page4648/4649 once with calculated relation command50331650, walked trigger_4/trigger_38 back to L3_2 with unchanged progress and checkpoint and a legal final step. Reached pre-reread refusal and identical zero-step retry in a separate held child.",
+  "first_missing_predicate": "The new permanent test environment branch refuses before invoking the mask reader; no actual reader-exception test, foreign/wrong-case execution or independent consumed resource digests.",
+  "optimization": "unmeasured",
+  "review_path": "reviews/review-RE-C474.md",
+  "reporter_inputs_path": "reviews/archive/RE-C474/reporter-inputs.json",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C474/task-plan-r1.md",
+      "sha256": "8c9ddb8c397523c6014f422d2371612ada1b524d54a739d29b2ea2bb4e0213d3"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C474/iteration-reports.md",
+      "sha256": "76d4f4882653303cfb13d84191d4fa1e4b734dc211151d104e0305fcc3ddf641"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C475",
+    "revision": 1,
+    "global_milestone": "G4",
+    "type": "Foreground-free world-map entry and return",
+    "baseline_iteration": 2621,
+    "review_baseline": 2621,
+    "N": 3,
+    "next_iteration": 2622,
+    "review_by_iteration": 2624,
+    "target": "Walk to the authored L10_1 world-map trigger, enter and dismiss map mode, then continue on foot with paid progress intact. No destination dispatch."
+  }
+}

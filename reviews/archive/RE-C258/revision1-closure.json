@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C258",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2061,
+  "review_baseline": 2061,
+  "review_budget": 4,
+  "iteration_range": [
+    2062,
+    2062
+  ],
+  "revision_iteration_range": [
+    2062,
+    2062
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2062
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2062,
+      "iteration_id": "Iteration2062",
+      "cycle_id": "RE-C258",
+      "started_utc": "2026-11-16T10:57:00.976286+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2062,
+      "iteration_id": "Iteration2062",
+      "cycle_id": "RE-C258",
+      "outcome": "completed",
+      "body_sha256": "9873092b1d1f20444022ded8dacdd487991874f4acce1f0763cb9709d8fcd47d"
+    }
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "late_begin_disclosed": [],
+  "final_interval_iteration_ids": [
+    2062
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "next_iteration": 2063,
+  "next_N": 3,
+  "next_review_baseline": 2062,
+  "next_review_by": 2065,
+  "review_path": "reviews/review-RE-C258-r1.md",
+  "reason": "Original acceptance1/2 partial: graphical reader is a second play() in one test process, no passive five-field reader record or restored continuation; retained resume PNG displays parent rather than journey panel. Original3 unmet for new schema17 writer/load edges. Same outcome remains reachable.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C258/task-plan-r1.md",
+      "sha256": "7fd39af625200788c25be240ff7de91d6223f9f0da3b0ab6a22addb5b18bef9f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C258/iteration-reports-r1-pre-revision.md",
+      "sha256": "5c7ff888eed44eb200a3db2266705eb4113b915174e877b144725ecf0b1ce47e"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global",
+      "path": "reviews/archive/RE-C258/global-plan-r1-pre-revision.md",
+      "sha256": "e3751b33d7b26ec4cec563bf678a5d555ed7cb3e40637c34d05e12162816deb5"
+    },
+    {
+      "kind": "actions",
+      "path": "reviews/archive/RE-C258/user-actions-r1-pre-revision.md",
+      "sha256": "8d399efa6041944837a4678922db6e4f8b02800afb5eb182e72e25f426bfea9f"
+    }
+  ],
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-16T11:08:31.005332+00:00"
+}

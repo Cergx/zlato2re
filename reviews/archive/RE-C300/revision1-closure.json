@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C300",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2161,
+  "old_review_baseline": 2161,
+  "old_review_budget": 3,
+  "review_baseline": 2162,
+  "review_budget": 1,
+  "iteration_range": [
+    2162,
+    2162
+  ],
+  "interval_iterations": [
+    2162
+  ],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2162
+  ],
+  "outcomes": {
+    "2162": "completed"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The committed DARE worker uses runtime_base/game for its cwd and DLL, despite the work-only boundary. In the ordinary actor arrival path a successful open overwrites the visible voice-start failure diagnostic. The audio hook also precedes completion of choice publication. Correct these product paths without replacing the C300 outcome.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C300/task-plan-r1.md",
+      "sha256": "7053a28a9563540ce71a78253882f8efd6c79ea9cc67db886cf270b3e1feaf7b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C300/iteration-reports-r1.md",
+      "sha256": "5bf3f267ee3768192fa4d65f7a603864091fe373ace1e9265e4be974061aea01"
+    }
+  ]
+}

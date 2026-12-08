@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C384",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C384→C385 transition, aligns STATE and activates C385. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C384 block before begin 2374.",
+  "inputs": [
+    {"path": "reviews/review-RE-C384-r6.md", "sha256": "fcc64e1dd0f5d3fb73ee72f8a3879e4a2ae20d90970ce62da27ceaf622751da9"},
+    {"path": "reviews/archive/RE-C384/task-plan-r6.md", "sha256": "968fe04a2ed43445672892d6a59788d85f1cd293a190a0405f553fa2e9b339d6"},
+    {"path": "reviews/archive/RE-C384/iteration-reports-r6.md", "sha256": "b7ca08a07afaa27d8622b73507a2fcddf1fef331aced5f15b2017ff734b07c05"},
+    {"path": "reviews/archive/RE-C384/closure.json", "sha256": "11932cfb39b7981f9a18056bbccd7d567cfa79a6ece74dc09c0456d1276873c0"},
+    {"path": "evidence/product-iteration-2366.json", "sha256": "ef038eacb147c7094a10693effeae306e84feb756058148e0fbcdaad07466c7d"},
+    {"path": "evidence/product-iteration-2367.json", "sha256": "d5d1e1036abd00253718499fca37e2022287d66a4b8fdf8f05590275fe8151e0"},
+    {"path": "evidence/product-iteration-2368.json", "sha256": "648339b806848712313fff3b143ac0ea4cb66d443aaa919910f8ac6fe0784040"},
+    {"path": "evidence/product-iteration-2369.json", "sha256": "11a5405000bec9557420935e51754fbca865349a83790ca61c3f33477cb2dc2a"},
+    {"path": "evidence/product-iteration-2370.json", "sha256": "b970111b12f38faf40c1063cbdaefe7387b7d593f9400b8a335dc34045113da4"},
+    {"path": "evidence/product-iteration-2371.json", "sha256": "cc4109b294f66727f9cfbd0d087d142085891dfccae015bb4fa76ee7ac7ca2b5"},
+    {"path": "evidence/product-iteration-2372.json", "sha256": "efffb033ad6029095b9986ec6b8631f8835ec0e31002fcca7f953a1d2ccb827c"},
+    {"path": "evidence/product-iteration-2373.json", "sha256": "fd8c20626619ce62434abf4500a36082128e97d1eca336da5bbb5046c7e5409e"},
+    {"path": "runs/iteration2366-c384/finish-body-r1.md", "sha256": "41fa9f82bb95cf78f7358a39895505251c7005d029c4e9a4852011f685c19f0d"},
+    {"path": "runs/iteration2367-c384/finish-body-r1.md", "sha256": "846b7027bf592d29315a7474d6d9b0f48902cba65b38eb32319633e42d57dfa5"},
+    {"path": "runs/iteration2368-c384/finish-body-r1.md", "sha256": "0e152481732efbe9316d8af57805a47b5922eac3e3f0e52ba83ee107c5b833d8"},
+    {"path": "runs/iteration2369-c384/finish-body-r2.md", "sha256": "bc7ab0b93a82500c78f119118f8c714e015c8d6b06f02d0dcf5dbbf1a325efc8"},
+    {"path": "runs/iteration2370-c384/finish-body-r3.md", "sha256": "0a1b91b68a32ca2f193797391ec8e3fe7ad5cbaf302d954fdea4c0ce5d762c73"},
+    {"path": "runs/iteration2371-c384/finish-body-r4.md", "sha256": "63291d9cf5a8b4730e3829afa8a0b4c597e0a1f305b83f4349bbcd481f902914"},
+    {"path": "runs/iteration2372-c384/finish-body-r5.md", "sha256": "82a00bd518e06ccf2fd587cebfd205f63bbfc28b5da467ffbb443f155257440c"},
+    {"path": "runs/iteration2373-c384/finish-body-r6.md", "sha256": "98f91518da2e76ae61bd4cbfd5e9c6c633ca67be934c5389238df0918ef80eec"},
+    {"path": "runs/iteration2373-c384/four-refusals-manifest.json", "sha256": "a6ce501da91c78ec5c425b1018f89657fee2427dfbfd910d847217f8eee71d81"}
+  ],
+  "required_report_content": [
+    "RE-C384 final r6 CLOSED PARTIAL: eight canonical partial starts/reports 2366–2373 at 8/10; final interval 2373, 1/1; link reviews/review-RE-C384-r6.md.",
+    "Schema26 covers closed post-8390 branches 7634/7635 with Hero 812x995+532x2, exact capital identity/walker/origin, committed map, ordered P251 requests, script owners and packaged pins; byte-stable round trip is proven.",
+    "Ordinary paid2 Save, held/fresh resume, passive Commander no-regrant reopen and held expected-branch binding are accepted PORT_ONLY. The r6 child issued four mutant loads plus valid retry, retained four named diagnostics, ten complete snapshots and matching before/after hashes for all five documents; recorded focused result five tests OK 48.925s.",
+    "Completion remains PARTIAL because the tracked test omits refusal row4 from its equality loop, derives the expected restored shape from observed row0 rather than the valid document over a declared key set, and retains only post-run source hashes. Retained artifacts happen to prove all eight rows equal; evidence2373's FOUR_REFUSAL_MATRIX_PROVEN wording is narrowed by the review, not rewritten.",
+    "No production graphical schema26 consumer, graphical/native parity, OS input, screenshot/visual proof, open-page/generalized save, new route, Vega/Konal, installed quest/Diary, commerce or optimization measurement was added. Optimization is UNMEASURED.",
+    "RE-C385 r1/G5/N3 is the successor: wire accepted schema26 Save/Load into production Journey and prove one bounded earned7634 visible Save, held wrong-branch refusal/valid retry, distinct fresh resume and passive Commander no-regrant through actual background-safe production widgets with mocked mainloop.",
+    "Parent-recorded final evidence: HEAD 79be640bb848c7934ea7e756902d2078dd328ec3, assignment-reported validator failures 0 over 2702 files, canonical stripped-text finish-body SHA 651a2baf2235bc6fa4e5dcb61b3fdab744ebb86c93d91e368a1dcb127d677be1 (raw file SHA 98f91518da2e76ae61bd4cbfd5e9c6c633ca67be934c5389238df0918ef80eec).",
+    "G5 and the whole project remain PARTIAL/incomplete. No user action is required."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C384-to-RE-C385.json"
+}

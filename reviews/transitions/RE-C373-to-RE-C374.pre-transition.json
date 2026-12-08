@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "transition_id": "RE-C373-to-RE-C374",
+  "status": "prepared",
+  "closed_cycle": "RE-C373",
+  "next_cycle": "RE-C374",
+  "source_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "657d45bff2b9a5a983ead9936e3ec3994fe06d6811d101642bbd7d78484636bb",
+    "AUTONOMOUS_RE_REPORTS.md": "f48784e656689218c5e4f8948af93daa41360ea9904a190a5a2d91b5985202d9",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "1d8e0510238d0bab73285e80d7f59ec5735db43c5876d872c4f1df1581f24dc0",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "f5e5332657af3f6555eab88f468d8ee9bce5336db10d9f85d76f49942bd683ba",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "fa7434ca6c139087ab1c2bd83cdc5928e376cae884940bbc7b8c53bfa1f51652"
+  },
+  "archive_targets": {
+    "task_plan": "reviews/archive/RE-C373/task-plan-r2.md",
+    "reports": "reviews/archive/RE-C373/iteration-reports-r2.md",
+    "closure": "reviews/archive/RE-C373/closure.json"
+  },
+  "note": "Pre-close recovery record. Final r2 plan and all five canonical reports must be archived verbatim before REPORTS reset. The ready transition receipt is written last."
+}

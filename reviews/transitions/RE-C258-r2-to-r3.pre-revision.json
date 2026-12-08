@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C258",
+  "from_revision": 2,
+  "to_revision": 3,
+  "cycle_closed": false,
+  "preserved_iterations": [
+    2062,
+    2063
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C258/task-plan-r2.md",
+      "sha256": "62296ee628c850815449c0e64ad7e76858587d9304a7d6448c4101b9bc57207b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C258/iteration-reports-r2-pre-revision.md",
+      "sha256": "6854f7d39894cf47033418910af331e65c5d3f065f4369a4228ecff4cff6e918"
+    },
+    {
+      "kind": "global",
+      "path": "reviews/archive/RE-C258/global-plan-r2-before-revision.md",
+      "sha256": "21168b0af72c965f3908fadb1d4ae40e35db6580357f7bd661784b8ac4e2a71e"
+    },
+    {
+      "kind": "actions",
+      "path": "reviews/archive/RE-C258/user-actions-r2-before-revision.md",
+      "sha256": "311a267649cec07957f01698dc11cd35c2ca6ab9d5d80ad09c5b3c9e01051f1d"
+    }
+  ],
+  "recorded_utc": "2026-11-16T11:19:55.899914+00:00"
+}

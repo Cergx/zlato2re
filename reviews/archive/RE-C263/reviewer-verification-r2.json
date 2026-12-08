@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C263",
+  "final_revision": 2,
+  "recorded_utc": "2026-11-16T17:49:24.196131+00:00",
+  "method": "Read-only source/AST, retained JSON and PNG inspection; no runtime/tests/builds/research or agent dispatch.",
+  "sources": {
+    "replay/input_play.py": "7900e2ba96d9f66b06f5b5ba359ac96665ab3b319bdb5d0f952ef33a8dffa5c1",
+    "tests/test_tk_journey_panel.py": "214e2cd6f27b9ee80e875ae8489245e809f56bf6d8ee9fed207ffd74dce6955c",
+    "replay/placed_terminal.py": "9f905b38b06e2b70f556281c9712c092e0549ca3283e7e71fe6a81026a6c3c80",
+    "evidence/product-iteration-2073.json": "03bc0fbcd71f22fc821c3b48e23fdf244e8457ae3bbdfe53e115dcead44decc3",
+    "evidence/product-iteration-2074.json": "3967d352d055e7b44f2171c5ae797939365c972661fdf0996a77fb23acf388a3",
+    "runs/c255-acq-20261116T174454Z-6436-201000/save-shots/boundary.json": "560d837403aa736d88e28d494a1a74b980690a25ab18cf6c17fa8e236dd74a11"
+  },
+  "archives_verified_verbatim": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": {
+      "path": "reviews/archive/RE-C263/task-plan-r2.md",
+      "sha256": "fa4e57ded04ab311e0f46f720daaab452b1578bdb09389da45f900373249bbac"
+    },
+    "AUTONOMOUS_RE_REPORTS.md": {
+      "path": "reviews/archive/RE-C263/iteration-reports.md",
+      "sha256": "d9662ea3fd6774f483c4cecb6406100c54a48cd51763f6a49a1c96bd987ec4af"
+    },
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": {
+      "path": "reviews/archive/RE-C263/global-plan-before-close.md",
+      "sha256": "11fa04fde3e1a811b9c8f700a2a87c41915589dd8811e8b61cd8e4f18e3f55cc"
+    },
+    "AUTONOMOUS_RE_USER_ACTIONS.md": {
+      "path": "reviews/archive/RE-C263/user-actions-before-close.md",
+      "sha256": "8597989df0c3b61e698d912f3fc18f36f4489f10fbae239765b000ff23be2d5f"
+    }
+  },
+  "accounting": {
+    "starts": [
+      {
+        "iteration": 2073,
+        "iteration_id": "Iteration2073",
+        "cycle_id": "RE-C263",
+        "started_utc": "2026-11-16T17:07:01.828257+00:00"
+      },
+      {
+        "iteration": 2074,
+        "iteration_id": "Iteration2074",
+        "cycle_id": "RE-C263",
+        "started_utc": "2026-11-16T17:41:11.254211+00:00"
+      }
+    ],
+    "reports": [
+      {
+        "iteration": 2073,
+        "iteration_id": "Iteration2073",
+        "cycle_id": "RE-C263",
+        "outcome": "completed",
+        "body_sha256": "fd92b6387e0d0a75f4442fefa70f05a01d031d3ffd075167eea1ffba56482671"
+      },
+      {
+        "iteration": 2074,
+        "iteration_id": "Iteration2074",
+        "cycle_id": "RE-C263",
+        "outcome": "completed",
+        "body_sha256": "6daa81353b04e148f6ce93ff477bca52c2c5b8b40cd2db18d952bc69dcae0ae0"
+      }
+    ],
+    "unique_starts": 2,
+    "late_begin_iterations": [
+      2073
+    ],
+    "final_interval": [
+      2074
+    ],
+    "final_interval_budget": 3
+  },
+  "ast_name_uses": {
+    "parent_camera": [
+      {
+        "line": 1150,
+        "context": "Store"
+      }
+    ],
+    "parent_dialogue": [
+      {
+        "line": 1152,
+        "context": "Store"
+      }
+    ],
+    "priest_combo": [
+      {
+        "line": 1061,
+        "context": "Store"
+      },
+      {
+        "line": 1062,
+        "context": "Load"
+      }
+    ],
+    "guardian_combo": [
+      {
+        "line": 1403,
+        "context": "Store"
+      },
+      {
+        "line": 1404,
+        "context": "Load"
+      }
+    ]
+  },
+  "findings": {
+    "row_refresh": "refresh_actor_selector5451-5458 clears actor_choice/actor_rows/values before speaker_rows succeeds; no UI rollback; moved before photo publication but not staged.",
+    "selected_go": "walk_go5529 and walk_open5535 inside try; render_journey_panel5547 outside try, so presentation is outside the rollback boundary. Static finding, not reviewer-executed fault.",
+    "acquired_row_fault": "test1160-1174 faults speaker_rows during Step; snapshot/photo/choice equality, not nonempty selection during Travel/Load after destination preparation.",
+    "acquired_open_fault": "test1428-1442 replaces walk_open and raises before calling real walk_open. Post-approach/pre-open rollback, not post-open/presentation rollback.",
+    "selector_identity": "snapshot625-628 uses print_inspect; no actor_choice/actor_rows/Combobox values/current selection or walker object identity comparison.",
+    "parent_boundary": "parent_camera1150 and parent_dialogue1152 are Store-only AST names; no selector-boundary joins.",
+    "duplicate_absent": "No acquired controlled duplicate/vanished identity witness; current no-selection/open-page refusal supported.",
+    "retry": "walk_plan refusal is followed by separately faulted walk_open Go, then successful same Go; not immediate successful plan retry in final acquisition."
+  },
+  "retained_refusals": {
+    "actor_open_refused": "Journey actor refused: cannot route while a page is open; dismiss it first",
+    "actor_refresh_refused": "Journey step refused: actor row source failed: injected actor row refresh failure",
+    "stale_actor": "Journey actor refused: select a current-scene actor row",
+    "actor_route_refused": "Journey actor refused: injected actor route preparation failure",
+    "actor_open_failure": "Journey actor refused: injected actor open failure"
+  },
+  "progress_comparisons": {
+    "earned->arrival_state": {
+      "current_owner": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true,
+      "committed_overrides": true
+    },
+    "pre_onward_state->onward_state": {
+      "current_owner": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true,
+      "committed_overrides": true
+    },
+    "onward_state->guardian_state": {
+      "current_owner": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "guardian_scalar_exact": true
+  },
+  "actual_pngs_inspected": [
+    {
+      "path": "runs/c255-acq-20261116T174454Z-6436-201000/save-shots/09a2-guardian-selected.png",
+      "sha256": "1341e48d11714f25aa9ef509632c9f7bcb6cb5d209891c10e884df1f89c31617"
+    },
+    {
+      "path": "runs/c255-acq-20261116T174454Z-6436-201000/save-shots/09b-guardian.png",
+      "sha256": "3d279ffc275ca4520da500572bc5bea373034e868dd50dcf69748152e2e3ca7f"
+    }
+  ],
+  "parent_reported_tests": {
+    "gated": "5/5 OK 83.525s",
+    "narrow": "9 collected / 4 UI skips / 5 executed OK 29.189s"
+  },
+  "full_suite": "unrun",
+  "optimization": "UNMEASURED",
+  "project_complete": false
+}

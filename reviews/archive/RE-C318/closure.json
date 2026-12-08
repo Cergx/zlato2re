@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C318",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2191,
+  "review_baseline": 2191,
+  "review_budget": 3,
+  "iteration_range": [2192, 2192],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2192],
+  "final_interval_iteration_ids": [2192],
+  "cycle_hard_max": 10,
+  "late_begins": [2192],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2192": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: ordinary ground/actor moving Load replaces the route at [3846,583]. Reached photo refusal retains the inspected source and same-token advance; same-path retry and actor Load lead to offered Priest 5224/568. Original live registration, boundary and due-bound joins are incomplete.",
+  "criteria": {
+    "1": "Partial: old shared guard reproduced; positive ground/actor controls reached. File hash matches independently; exact at-entry pending ID/XY/page-free join for both not captured.",
+    "2": "Partial: actual restored-before-raise PhotoImage refusal, immediate checked state/photo/bytes and same-token advance followed by moving retry. Candidate staging, exact source identities, choices and immediate pending Tcl join incomplete.",
+    "3": "Partial: both restore saved XY/page-free and retire, then Priest 5224/568 with checked earned progress and bracelet 1019x1. Actor ID sampled before a Tk pump; no former due-bound/event trace, per-load detached progress or direct no-goal pixel check for both. Stopped setup exercised; exit/open-page paths source-inspected."
+  },
+  "limits": "One finite schema16 fixture, generated/invoked Tk, PORT_ONLY. Foreground/LastInputInfo delivery boundary not fully demonstrated. No native/captured/physical or world-save parity; optimization UNMEASURED; reviewer did not rerun.",
+  "review_path": "reviews/review-RE-C318-r1-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C318/task-plan-r1.md", "sha256": "64feb31ebe959c2b438f6b6b0aa53e5228b2c58893b9b01b890e0637bb7d08dc"},
+    {"kind": "reports", "path": "reviews/archive/RE-C318/iteration-reports.md", "sha256": "94aacd73d8262931c84d39a054cb1e9caf1ae9524f46cb5bf575148db5dee39f"}
+  ],
+  "successor": {"cycle_id": "RE-C319", "revision": 1, "baseline_iteration": 2192, "N": 3, "type": "Calculated Journey save/resume after Kotar before first exit"}
+}

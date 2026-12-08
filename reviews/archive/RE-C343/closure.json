@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C343",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2223,
+  "review_baseline": 2223,
+  "review_budget": 4,
+  "iteration_range": [2224, 2224],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2224],
+  "final_interval_iteration_ids": [2224],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "outcomes": {"2224": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: exact paid palace forward and reverse walking, P253 reply and reached preparation recovery work; the ordinary --walk command loop and full request/source/selector preservation were not established.",
+  "criteria": {
+    "1": "Real session methods restore earned paid2 and hand off from an active packaged mask point to the authored palace entry and computed Player; ordinary CLI dispatch or held Tk not exercised.",
+    "2": "Legal walk to P253, offered 16080 to page 16082 and scalar 0, exact owner/ledger preservation, reverse entry and legal step are supported. Paid2 bytes equal before/after; full request and package-byte boundary comparisons absent.",
+    "3": "Reached Player-preparation fault preserves inspected source receiver state; identical script/point retry works at method scope. Persistent selector, refusal-time input byte equality and the command refusal were not observed."
+  },
+  "limits": "No native/captured or graphical/physical-input coverage, new save profile, pass grant or general palace progression. Page 16082 was dismissed. Optimization unmeasured.",
+  "review_path": "reviews/review-RE-C343.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C343/task-plan-r1.md", "sha256": "9b3d5b5af9325526eb577874f185f16b3de79a9c789551bdfe042a6a72c9260d"},
+    {"kind": "reports", "path": "reviews/archive/RE-C343/iteration-reports.md", "sha256": "81ceeacc9ea42d4a9fc940b3ac0063e535bc1721816579a41b27ebe97635c037"}
+  ],
+  "successor": {"cycle_id": "RE-C344", "revision": 1, "baseline_iteration": 2224, "N": 4, "type": "Playable royal audience and progression", "global_milestone": "G4"}
+}

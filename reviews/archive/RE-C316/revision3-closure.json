@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C316",
+  "revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 4,
+  "baseline_iteration": 2185,
+  "old_review_baseline": 2187,
+  "old_review_budget": 2,
+  "review_baseline": 2188,
+  "review_budget": 2,
+  "iteration_range": [2186, 2188],
+  "interval_iterations": [2188],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2186, 2187, 2188],
+  "outcomes": {"2186": "completed", "2187": "completed", "2188": "completed"},
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R3 defers B's frame preparation until after registration but installs B's STAGING token and both live goal projections before registration. Criterion 2 fails its reached-boundary no-publication contract. Same-click endpoint and offered Priest play are supported; cancellation/due joins remain partial. Correct the same positive-step ground publisher.",
+  "review_path": "reviews/review-RE-C316-r3.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C316/task-plan-r3.md", "sha256": "36133a7be9e182a1cd1b59b1eabd0508f619d0262d22c887ca12b4ca98081823"},
+    {"kind": "reports", "path": "reviews/archive/RE-C316/iteration-reports-r3.md", "sha256": "3c320ef31ac2b515139aacfb192ab6cf9c424815532daab06f8c1da6ffb6f340"}
+  ]
+}

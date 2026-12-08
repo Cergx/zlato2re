@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C214-r2-to-r3",
+  "cycle_id": "RE-C214",
+  "next_cycle": "RE-C214",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 1934,
+  "old_review_baseline": 1935,
+  "review_baseline": 1936,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1935,
+    1936
+  ],
+  "cycle_started_iterations": 2,
+  "remaining_ceiling_starts": 8,
+  "next_iteration": 1937,
+  "review_by_iteration": 1939,
+  "review_path": "reviews/review-RE-C214-r2.md",
+  "review_sha256": "8a62ea1a094f43246c4c4d49344e2f3ab26b1dfe5294dab7d8a38022cb5b1c5f",
+  "next_plan_sha256": "ca77ed3cec3032611f04ae7724d84715c0a3c2a97d95155e66392f0c03bdf443",
+  "global_plan_sha256": "e80799b6fccae83801a28cf318b68612dffdd45fcaf7ca1b38cbded8c379b895",
+  "user_actions_sha256": "4440a7ec01d6266c52b59ddf24d80afedafb8a002773fcc438e10de3c2a7abf6",
+  "reports_sha256": "eac99697b30923aeff2b31962eaf5a2546b76c0b7ccbc7b00a41463396630196",
+  "disposition_path": "reviews/archive/RE-C214/revision2-closure.json",
+  "disposition_sha256": "82004333a823fbf0d6d5bba25328bf8c04b575a6033fe28e144527243c875c2d",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C214/task-plan-r2.md",
+      "sha256": "2898d3f7740272481f6b968cffb53288bcb2d8f778633d2cc10a00011152a244"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C214/iteration-reports-before-r3.md",
+      "sha256": "987169facfc991c32aa358147886b4ad9310ad4e6faca62acd42a3065abd5762"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C214/revision2-closure.json",
+      "sha256": "82004333a823fbf0d6d5bba25328bf8c04b575a6033fe28e144527243c875c2d"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C214/global-plan-before-r3.md",
+      "sha256": "08bbc60d8b95c01071fded2889b1beedf80633d87871f4c4487fee8343d54545"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C214/user-actions-before-r3.md",
+      "sha256": "412c25e730fb4919294f0628e3daa0383df88e4c1adda96ebad6dcbb71b05d87"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C214/reviewer-verification-r2.json",
+  "audit_sha256": "89c0832dc3f384a7b0065c74c6d3406436b76b4dfb4f9e51dd43dd6e1fd923b7",
+  "recovery_path": "reviews/transitions/RE-C214-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "c74e80ed7cb7c4448fcda33363c34548f603a8b210aeaa21967cc34331ccee28",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "3db54bbe3b7ed64c521ae0e99d53ad4c5637445d57c0bcf842eb017ac66316cd",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md (metadata only)",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md (prepend only)",
+    "reviews/review-RE-C214-r2.md",
+    "reviews/archive/RE-C214/{task-plan-r2.md,iteration-reports-before-r3.md,global-plan-before-r3.md,user-actions-before-r3.md,reviewer-verification-r2.json,revision2-closure.json}",
+    "reviews/transitions/RE-C214-r2-to-r3.pre-revision.json",
+    "reviews/transitions/RE-C214-r2-to-r3.json"
+  ],
+  "recommended_state_next": "RE-C214 r3/G5/N3;baseline1934/review1936,cycle2/10,next1937/review by1939;TASK_PLAN. Complete original staged geometry/captured-hook atomic restore and full finite consumer envelope. Preserve1935–1936/start/report/history/lessons and all prior verdicts. Record source-derived unobserved staging/callback state separately from equal27-key projection; downstream wrong-scene unexercised. Explicit r1 canonical/controls overwrite and stale1935 manifests; no fabricated reconstruction. No reporter/reset. Desktop paused.",
+  "parent_required": "Verify exact specialist bridge role/definition identity/success/actual usage/nonempty result;verify-revision,align compact factual STATE/NEXT,then revise NOT activate. No duplicate review/new cycle/reporter;metadata-only REPORTS change preserves both report bodies. Durable begin before substantive1937 work;new correct-iteration acquisition directory only. Mode/STOP/pause/owner/roles/authorization unchanged. Receipt does not attest role execution.",
+  "unresolved_blocker": "No user-only blocker. Full original acceptance awaits bounded product staging lifetime and exact captured-hook recovery plus full predeclared state/files/consumption envelope.",
+  "recorded_utc": "2026-11-12T06:57:46.446411+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C456-to-RE-C457",
+  "closed_cycle": "RE-C456",
+  "next_cycle": "RE-C457",
+  "workflow_observation": {
+    "active_cycle": "RE-C456",
+    "revision": 1,
+    "N": 2,
+    "review_baseline": 2583,
+    "counted_iterations": 2,
+    "iteration_ids": [2584, 2585],
+    "starts_since_review": 2,
+    "remaining_in_cycle": 8,
+    "unfinished": [],
+    "reporting": null,
+    "decision": "review_due",
+    "next_iteration": 2586,
+    "stop_marker_present": false
+  },
+  "preimages": {
+    "task_plan": {"path": "AUTONOMOUS_RE_TASK_PLAN.md", "archive": "reviews/archive/RE-C456/task-plan-r1.md", "sha256": "ea1b7d2e6bc25f6929bd412f5b8278c3bbcfd1ae886182520918825ed5c42412", "byte_identical": true},
+    "reports": {"path": "AUTONOMOUS_RE_REPORTS.md", "archive": "reviews/archive/RE-C456/iteration-reports.md", "sha256": "26a56586fd1585bfd0b1c3124978e479ec0d098995f1b8594afed59b03d96dc8", "byte_identical": true},
+    "global_plan": {"path": "AUTONOMOUS_RE_GLOBAL_PLAN.md", "sha256": "a51edecd3b23f660e80df3b5b08f5f46c3541a70bfadd7d1f767f7099d3e74aa"},
+    "user_actions": {"path": "AUTONOMOUS_RE_USER_ACTIONS.md", "sha256": "25fa97584fce206632d850598adcfbd7617a04b8942cd0c8d3c0cc7282afa209"},
+    "history": {"path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md", "sha256": "b7d52ccbbf6b92c389389ff3289acf3ba22334a7bd979b94c38b81e485f2ee40"},
+    "state": {"path": "AUTONOMOUS_RE_STATE.md", "sha256": "04ad3b19bb4b2a026a0244b26e52210ffea17154f154974a33b7ec8ee6be13c0", "edited_by_strategist": false},
+    "workflow_status": {"path": "reviews/workflow-status.json", "sha256": "11bf0dd7e703d6f205795dbfbed9dae2065a67dc78cbca5d98a3a8a8b9985450", "edited_by_strategist": false}
+  },
+  "archive_verification": "cmp and SHA-256 confirmed byte identity for final r1 plan and active REPORTS before replacement; both canonical report-body hashes match the UTF-8 finish bodies after stripping trailing newline whitespace.",
+  "protected_path_verification": "automation.host_paths.assert_writable_target accepted every planned owner/archive/receipt path inside project_root and outside configured authoritative/legacy roots.",
+  "accounting": {
+    "cycle_started_iteration_ids": [2584, 2585],
+    "outcomes": {"2584": "completed", "2585": "completed"},
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 8
+  },
+  "decision": "close_completed",
+  "acceptance_scope": "Narrow real post-resume Commander repeat continuation, second visible Save As and bounded independent graphical/CLI readers for schema26 branches7634/7635. Broader full-state, resource and provenance equality is not accepted.",
+  "reports_reset_performed": false,
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "recorded_utc": "2026-11-30T09:13:51Z"
+}

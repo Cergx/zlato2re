@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C214-r2-to-r3",
+  "cycle_id": "RE-C214",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1935,
+    1936
+  ],
+  "review_path": "reviews/review-RE-C214-r2.md",
+  "review_sha256": "8a62ea1a094f43246c4c4d49344e2f3ab26b1dfe5294dab7d8a38022cb5b1c5f",
+  "archive_before_replacement": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C214/task-plan-r2.md",
+      "sha256": "2898d3f7740272481f6b968cffb53288bcb2d8f778633d2cc10a00011152a244"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C214/iteration-reports-before-r3.md",
+      "sha256": "987169facfc991c32aa358147886b4ad9310ad4e6faca62acd42a3065abd5762"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C214/revision2-closure.json",
+  "disposition_sha256": "82004333a823fbf0d6d5bba25328bf8c04b575a6033fe28e144527243c875c2d",
+  "recorded_utc": "2026-11-12T06:52:58.208531+00:00",
+  "required_next": "Finalize r3 owner files; metadata-only REPORTS update; preserve all starts/body bytes; ready revision receipt LAST. No activation/report reset/reporter."
+}

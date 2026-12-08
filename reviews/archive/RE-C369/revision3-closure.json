@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C369",
+  "revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 4,
+  "baseline_iteration": 2284,
+  "old_review_baseline": 2290,
+  "old_review_budget": 3,
+  "review_baseline": 2293,
+  "review_budget": 1,
+  "iteration_range": [2285, 2293],
+  "interval_iterations": [2291, 2292, 2293],
+  "counted_iterations": 9,
+  "cycle_started_iteration_ids": [2285, 2286, 2287, 2288, 2289, 2290, 2291, 2292, 2293],
+  "outcomes": {
+    "2285": "partial", "2286": "partial", "2287": "partial",
+    "2288": "partial", "2289": "partial", "2290": "partial",
+    "2291": "partial", "2292": "partial", "2293": "partial"
+  },
+  "recorded_late_iterations": [2292],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 1,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Ordinary schema25 Save, held Load and argv resume landed PORT_ONLY. One start remains to repair the missing specific source and Restart joins and verify the same boundary through deterministic held refusal/retry and distinct argv play.",
+  "review_path": "reviews/review-RE-C369-r3.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C369/task-plan-r3.md", "sha256": "ff8ad6404c5eb9bb11b18022085fde4de47aace0643ecb21ace030bfed61253e"},
+    {"kind": "reports", "path": "reviews/archive/RE-C369/iteration-reports-r3.md", "sha256": "70fb3f1efad85ba63b0bc97f79ef069b8fc3af90b95f06ce5dd69f36743cbb87"}
+  ]
+}

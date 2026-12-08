@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C297",
+  "revision": 7,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 8,
+  "baseline_iteration": 2148,
+  "old_review_baseline": 2154,
+  "old_review_budget": 1,
+  "review_baseline": 2155,
+  "review_budget": 1,
+  "iteration_range": [2149, 2155],
+  "interval_iterations": [2155],
+  "counted_iterations": 7,
+  "cycle_started_iteration_ids": [2149, 2150, 2151, 2152, 2153, 2154, 2155],
+  "outcomes": {"2149":"completed", "2150":"completed", "2151":"completed", "2152":"completed", "2153":"completed", "2154":"completed", "2155":"completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 3,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Inside-compose install and rollback, live retry timer removal and priest continuation work PORT_ONLY. The shared probe does not join synchronous refusal, callback entry and actual due bound, and still bypasses the original C296 direct sequence. The isolated held-file method has not been attempted. Authorize only that method with a pre-launch source/command gate and one acquisition.",
+  "archives": [
+    {"kind":"task_plan", "path":"reviews/archive/RE-C297/task-plan-r7.md", "sha256":"a7cf9e23ae3086163a118a57b4cbe5afc067cd3ae4728447794a51a499f9f36f"},
+    {"kind":"reports", "path":"reviews/archive/RE-C297/iteration-reports-r7.md", "sha256":"4d09733e74810a573232bcd4de92f422327391c495d070b5b3ef2bfe685ae31d"}
+  ]
+}

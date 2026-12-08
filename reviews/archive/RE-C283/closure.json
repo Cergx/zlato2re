@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C283",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2112,
+  "review_baseline": 2112,
+  "review_budget": 3,
+  "iteration_range": [2113, 2113],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2113],
+  "final_interval_iteration_ids": [2113],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcome": "COMPLETED: finite supported actor-moving journey snapshot, publication fault/retry, stopped Load and offered continuation PORT_ONLY.",
+  "criteria": {"1": "supported: document joins live actor-moving position and recorded earned progress; same token reaches page5224", "2": "supported: stopped Load restores position and recorded progress, no page/MOVING token, later offered reply; ground Save/Stop/Restart retained", "3": "supported at os.replace boundary: sentinel, token/after_id, position and detached receiver preserved; exact restore and immediate Save retry; open-page refusal retained"},
+  "limits": "Progress joins are from retained document and stages rather than direct test comparisons; changed-progress restoration was not challenged. Same-entry load applies to any same-level current target, not specifically a speaker. No native movement, admission or world-save parity; optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C283-r1-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C283/task-plan-r1.md", "sha256": "121a11f8a30e77c62fce0882c494535b93abee1930ee93838e7c1ba573f7de05"},
+    {"kind": "reports", "path": "reviews/archive/RE-C283/iteration-reports.md", "sha256": "549a863be77dd71897da43672b06a6d09df204cc0a979fd67a956f6702ae1e52"}
+  ],
+  "successor": {"cycle_id": "RE-C284", "revision": 1, "baseline_iteration": 2113, "N": 3, "type": "post-dialogue journey snapshot"}
+}

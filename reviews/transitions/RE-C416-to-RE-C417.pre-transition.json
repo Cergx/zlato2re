@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_pre_transition_recovery",
+  "status": "prepared",
+  "closed_cycle": "RE-C416",
+  "next_cycle": "RE-C417",
+  "closed_cycle_final_revision": 3,
+  "closed_cycle_outcome": "partial",
+  "pre_revision": {
+    "task_plan_sha256": "2c2d4ba6869d16aabb99b556bfc9ccd15b68acf5655d3f06d893f572727b1cdf",
+    "reports_sha256": "cfea63f5c61fa77e280bc866788d35348b3a796a96a6212abb61738b651fd977",
+    "global_plan_sha256": "b16c1323a638fdc1f0c4b18c31a1324d705795fd164b3d915d254aeee24c84f5",
+    "user_actions_sha256": "72ff8b353ee764b534c77d6a71e87b97dc7687a231345534af561f7ca9328bd8",
+    "history_sha256": "16e9e0f45f5870e85207edfbfde0c718fa91a285ba91b1cad29b9cbf4663e86e"
+  },
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C416/task-plan-r3.md", "sha256": "2c2d4ba6869d16aabb99b556bfc9ccd15b68acf5655d3f06d893f572727b1cdf", "byte_identical_to_pre_revision": true},
+    {"kind": "reports", "path": "reviews/archive/RE-C416/iteration-reports-r3.md", "sha256": "cfea63f5c61fa77e280bc866788d35348b3a796a96a6212abb61738b651fd977", "byte_identical_to_pre_revision": true},
+    {"kind": "closure", "path": "reviews/archive/RE-C416/closure.json", "sha256": "434e658151556db9dd4fa954644f84aebba2135db8ce48f55998e3ce58359f2c"}
+  ],
+  "review": {"path": "reviews/review-RE-C416-r3.md", "sha256": "896c16535126a82d133ba08706b6338e383d63656f792da500fc73174fa782ad"},
+  "reporter_inputs": {"path": "reviews/archive/RE-C416/reporter-inputs.json", "sha256": "5f661e4d1123d3fea9bcdc0db8e0cee0d1102bf9471e7ba17df0097b287b96cd"},
+  "successor": {
+    "task_plan_sha256": "6c9899742b920e44e49f6afc841edab35f50d45f7f0f375ef85002bda594f3c6",
+    "reports_sha256": "5909a66c52423a710886f5dd7e7427c8290f5a9f3c6b4453ff039d68dfd0f4df",
+    "global_plan_sha256": "3382e6d93ad0a4c32c0472d29463fb2c1fe31584fc4e2b61c9739f68468c163d",
+    "user_actions_sha256": "bcd37aaac0d52f7a43bded0ae63fcac40d84871d7357fdecbe182ba9bbfdee3f",
+    "history_sha256": "99e6459dafc9bc549616a14fc857879986adf114a79363b689e0946d08e38d07",
+    "reports_reset": true,
+    "next_iteration": 2464,
+    "review_baseline": 2463,
+    "review_budget": 3
+  },
+  "accounting": {
+    "iteration_range": [2460, 2463],
+    "counted_iterations": 4,
+    "outcomes": {"2460": "partial", "2461": "partial", "2462": "partial", "2463": "partial"},
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": []
+  },
+  "note": "Archives were byte-compared with the final r3 plan and active reports before reset. The required iteration2463 manifest is absent; current runs/iteration2462-c416/manifest.json is the r3 overwrite and is preserved as-is. No unavailable C415 or r2 bytes are reconstructed. Default must verify the ready transition before activation and reporting."
+}

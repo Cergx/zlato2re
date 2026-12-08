@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C293",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2133,
+  "review_baseline": 2134,
+  "review_budget": 1,
+  "iteration_range": [2134, 2135],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2134, 2135],
+  "final_interval_iteration_ids": [2135],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [2134],
+  "outcomes": {"2134": "completed", "2135": "completed"},
+  "outcome": "COMPLETED PORT_ONLY: after a reached Kotar reply composition failure the live offer and installed image are preserved; the same authored key retries and commits effects once, carried to offered priest play.",
+  "criteria": {
+    "1": "supported: reply button and live numeric ordinal share the action; reached post-choose compose failure distinguishes stale visible controls from pre-choose refusal",
+    "2": "supported: real callable restore-before-raise, same view/delivery/progress, equal installed RGBA bytes and reply labels, immediate identical 13699 retry and one close/effect bundle; generated numeric advance 12711 to 15151",
+    "3": "supported: same held journey takes tg_exit_L1_2.scr and consumes offered priest 5224/568 with equal earned owner, committed overrides, requests and diary"
+  },
+  "limits": "PORT_ONLY; test-only r2; no new authored content, native/captured admission, physical key input, general publication atomicity or speedup claim. No prior verdict promoted.",
+  "review_path": "reviews/review-RE-C293-r2-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C293/task-plan-r2.md","sha256":"45b9d6cc95498f21293a0aa73bc526cc9de2a99e66c45e38cc0dfac0c05df5e2"},
+    {"kind":"reports","path":"reviews/archive/RE-C293/iteration-reports.md","sha256":"b5b9583ae20fbfd039cf149dc6d65f1b8180ec85639ff404ed2c5599b5d40e23"}
+  ],
+  "successor": {"cycle_id":"RE-C294","revision":1,"baseline_iteration":2135,"N":3,"type":"bounded scheduled actor arrival recovery"}
+}

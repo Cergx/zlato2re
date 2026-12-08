@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C279",
+  "from_revision": 1,
+  "to_revision": 2,
+  "cycle_closed": false,
+  "review_pending": true,
+  "baseline_iteration": 2103,
+  "review_baseline": 2104,
+  "preserved_iterations": [2104],
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C279/task-plan-r1.md", "sha256": "f6088e3c8506a1836aa776e4c79a7763bef9a45936298f864fde8cb4a6a9069c"},
+    {"kind": "reports", "path": "reviews/archive/RE-C279/iteration-reports-before-r2.md", "sha256": "8d870a310fc4d5c511df60bbd7d8ee746a31b9883b4f6c617de438d0d5575326"}
+  ],
+  "recovery": "If interrupted preserve pending review and archived plan and reports verbatim; complete this same revision, never reset reports or activate a cycle close."
+}

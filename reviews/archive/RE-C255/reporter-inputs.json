@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C255",
+  "kind": "cycle_result",
+  "outcome": "completed",
+  "recorded_utc": "2026-11-16T10:08:32.415405+00:00",
+  "dispatch_after": "Verified transition activation only; parent samples fresh recorded_utc for reporter assignment",
+  "transition_receipt": "reviews/transitions/RE-C255-r6-to-RE-C256.receipt.json",
+  "inputs": [
+    "reviews/review-RE-C255-r6-close.md",
+    "reviews/archive/RE-C255/closure.json",
+    "reviews/archive/RE-C255/task-plan-r6.md",
+    "reviews/archive/RE-C255/iteration-reports.md",
+    "reviews/archive/RE-C255/reviewer-completion-r6.json",
+    "evidence/product-iteration-2058.json"
+  ],
+  "instruction": "Report three original groups supported PORT_ONLY, six starts and explicit correction2057; do not claim physical/native/world-save parity, separate OS process, C254 acceptance or whole-project completion."
+}

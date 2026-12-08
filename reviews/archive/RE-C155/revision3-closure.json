@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C155",
+  "superseded_revision": 3,
+  "next_revision": 4,
+  "decision": "revise_approach",
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1683,
+  "review_baseline": 1686,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 3,
+  "preserved_iterations": [
+    1684,
+    1685,
+    1686
+  ],
+  "iteration_range": [
+    1684,
+    1686
+  ],
+  "outcomes": {
+    "1684": "completed",
+    "1685": "completed",
+    "1686": "completed"
+  },
+  "old_review_baseline": 1685,
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 3,
+  "new_review_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1687,
+  "review_after_iteration": 1689,
+  "review_path": "reviews/review-RE-C155-r3.md",
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C155/task-plan-r3.md",
+      "sha256": "5b84b07ca75ae1c9abb276eb6f5d260adb0cca403f777a18b4d7338ed414514c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C155/iteration-reports-before-r4.md",
+      "sha256": "2390aa2233d56db0e0fff7261a4d1e2bcbfe4aa3b5dde6887cd8db09b75db30a"
+    }
+  ],
+  "canonical_body_sha256": {
+    "1684": "e3642de6333cf888419cfe8c43fb0e08819ef833308308d54b8f7a94a0df77e2",
+    "1685": "1c0c28a0878f2e3d7c789aad2ef556740a48dbe1b0817df5ab0e307f00a12f4e",
+    "1686": "bdaa298d93a7ae8fa9c64b46f7045aa6eded1296620fb3fcd120d58cb82a0fde"
+  },
+  "reason": "Paired snapshots retain mutable view/content references and omit supported last/closed/retired fields; unsupported candidate admission remains helper-only; stdout hash is unlabelled LF-normalized rather than raw."
+}

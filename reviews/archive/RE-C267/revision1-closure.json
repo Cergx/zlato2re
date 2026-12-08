@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C267",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2079,
+  "review_baseline": 2079,
+  "review_budget": 4,
+  "iteration_range": [
+    2080,
+    2080
+  ],
+  "revision_iteration_range": [
+    2080,
+    2080
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2080
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2080,
+      "iteration_id": "Iteration2080",
+      "cycle_id": "RE-C267",
+      "started_utc": "2026-11-17T10:32:52.090550+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2080,
+      "iteration_id": "Iteration2080",
+      "cycle_id": "RE-C267",
+      "outcome": "completed",
+      "body_sha256": "38cf004b8d4bc4c93cd6acc5de66c0898b9accbe4c590c8d84c755c0ee7c1379"
+    }
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "late_begin_iterations": [
+    2080
+  ],
+  "final_interval_iteration_ids": [
+    2080
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "next_iteration": 2081,
+  "next_N": 4,
+  "next_review_baseline": 2080,
+  "next_review_by": 2084,
+  "criteria": {
+    "1": "PARTIAL: useful paid restore, missing source/evaluation identity and finite unsupported-population guards; restored detail uninvoked",
+    "2": "PARTIAL: distinct passive reader and nonpayment work; fresh commander offer never consumed in either process",
+    "3": "bounded writer/decode immediate recovery supported; local post-install paid rollback omits script_owners, source-risk not runtime repro"
+  },
+  "reason": "Complete the SAME original paid graphical persistence: finite saved source/evaluation/population authority, coherent paid-pair rollback, safely gated distinct GUI and actual restored detail/nonpayment/Restart fresh offered continuation. No new outcome or proof-only successor.",
+  "review_path": "reviews/review-RE-C267-r1.md",
+  "review_sha256": "5edc29cf8756c76eb0833eaaa247de5be8e266415a1ad587bba7d772f65adb15",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C267/task-plan-r1.md",
+      "sha256": "bafec4bb958670ec2872d950bb7a284aea9ae6c1793cac0e57b541048b13753a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C267/iteration-reports-through-2080.md",
+      "sha256": "64d0952960a4c2263273f211c6cd5e2dffb14ed1927dd0479f75d2a204fe6538"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C267/global-plan-before-r2.md",
+      "sha256": "f0889293b58c1aa225b1b52f9482bdd7318b785679c6655c8f2a3813536cc52d"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C267/user-actions-before-r2.md",
+      "sha256": "bcb8864a28215cd0945746f2e82c78b03b60cc1c1d11368ddd6234c1680d89d4"
+    }
+  ],
+  "verification_path": "reviews/archive/RE-C267/reviewer-verification-r1.json",
+  "verification_sha256": "993a7fd2590fa20047ee76c5f492ec6809ef7b252c52392b0e58519422c55d53",
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-17T10:39:03.530438+00:00"
+}

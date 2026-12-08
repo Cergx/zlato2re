@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C381",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2354,
+  "review_baseline": 2357,
+  "review_budget": 1,
+  "iteration_range": [2355, 2357],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "cycle_started_iteration_ids": [2355, 2356, 2357],
+  "final_interval_iteration_ids": [2355, 2356, 2357],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2355": "partial",
+    "2356": "partial",
+    "2357": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2355, "iteration_id": "Iteration2355", "cycle_id": "RE-C381", "outcome": "partial", "body_sha256": "594659a600513cce505704d5bba1188a1c16b81453db4dfa7b1ec88875e7d9a0"},
+    {"iteration": 2356, "iteration_id": "Iteration2356", "cycle_id": "RE-C381", "outcome": "partial", "body_sha256": "94a96f8fbc3a9ca00b413791230368ee27c1998b6c71aa4730221649a058f849"},
+    {"iteration": 2357, "iteration_id": "Iteration2357", "cycle_id": "RE-C381", "outcome": "partial", "body_sha256": "e6abb134bdb22c4948703d1d2ad94bc3fa60cdd86a0d5aa21e29c3a75fb91e57"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: distinct ordinary children show both post-8390 rewards through inventory/item 532=2, open-page routing refusal, non-answering dismiss and passive Commander reopen to7644 with selected final state retained. Packaged-text, complete declared-state/artifact joins, duplicate-open/post-branch refusal preservation and one-shot source refusal with same-command retry remain absent.",
+  "criteria": {
+    "both_branches_distinct_ordinary_children": true,
+    "ordinary_inventory_item_532_amount_2": true,
+    "open_page_routing_refusal": true,
+    "non_answering_dismiss": true,
+    "passive_reopen_7644_selected_state": true,
+    "packaged_sword_text_asserted": false,
+    "complete_owner_ledger_walker_progression_join": false,
+    "duplicate_open_and_post_branch_refusal_state_join": false,
+    "child_pid_argv_output_source_artifacts": false,
+    "one_shot_post_8390_source_fault": false,
+    "same_command_retry": false,
+    "post_fault_state_join": false,
+    "schema26_save_resume": false,
+    "production_graphical_acceptance": false,
+    "native_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "The C381 result is bounded to fields asserted by test_c381_ordinary_inventory_reward_and_passive_reopen. It is not a complete no-delta or artifact-retention proof. C377's choose 9 remains a post-branch invalid-choice check, not true pre-choice unoffered-reply proof. Immutable reports/evidence are not rewritten.",
+  "limits": "PORT_ONLY; no schema26, Save/Load, production Tk, graphical writer, native/captured parity, packaged per-branch writer proof, complete unrelated-world audit, true pre-choice unoffered-reply proof, installed quest/Diary, commerce, Vega, equipment/combat or optimization measurement.",
+  "review_path": "reviews/review-RE-C381-r1.md",
+  "review_sha256": "0b4117c068b92aaead75fc4f47174754b286a38d20e9bbd32e0482ac5961992e",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C381/task-plan-r1.md", "sha256": "16204945ab9908b2436f1c77c124983f6d2f5a8f940f52df1f636d3c83a258a2"},
+    {"kind": "reports", "path": "reviews/archive/RE-C381/iteration-reports-r1.md", "sha256": "0131617b780a188e4ea4ea925d8e870aba0b77bd98adc11115de123204299a13"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C381",
+    "revision": 2,
+    "global_milestone": "G3",
+    "type": "Post-8390 earned sword visibility and passive Commander reopen through the ordinary inventory consumer",
+    "N": 1,
+    "baseline_iteration": 2354,
+    "review_baseline": 2357,
+    "next_iteration": 2358,
+    "review_by_iteration": 2358,
+    "reporter_required": false,
+    "reports_reset": false
+  }
+}

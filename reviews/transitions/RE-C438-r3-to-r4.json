@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C438-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C438",
+  "next_cycle": "RE-C438",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2533,
+  "baseline_iteration": 2528,
+  "next_iteration": 2534,
+  "review_by_iteration": 2534,
+  "preserved_iterations": [2529, 2530, 2531, 2532, 2533],
+  "review_path": "reviews/review-RE-C438-r3.md",
+  "review_sha256": "c9936c8b9e16505ec81e932118e26bc4b78c142bcc4467951b3c0b69bdb24680",
+  "disposition_path": "reviews/archive/RE-C438/revision-r3-to-r4.json",
+  "disposition_sha256": "638cf509d1bb8a5e10afe3b23e58ba1f254d9c51900bca8ed7077418163aa848",
+  "pre_revision_path": "reviews/transitions/RE-C438-r3-to-r4.pre-revision.json",
+  "pre_revision_sha256": "304e3c567b1d8ae832101fbb49f32590e0c9263a07b0a6179f9a7dbc05aaedca",
+  "next_plan_sha256": "423e4560cb32d847fec239cb1ba0d289e1a9714da45f12487e5e49cdc67786ab",
+  "global_plan_sha256": "cad5d5843ba2f2d71b56c3763bde24baf9ea09edf64e5f3c6c3a8321a56c5ddb",
+  "user_actions_sha256": "52cf8ff041beddea2a5164916c2e6724b1ed64fa830d99e37dd18208dcbc32d3",
+  "reports_sha256": "b9659567e7888dcc5ac3a75a430288ac06b5afb45c8143af0d7f128a4fee1020",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C438/task-plan-r3.md",
+      "sha256": "4d20608f8b41c13fbaa26a5bd57c84186cc72558a5dbbb95a44c1c96b4ca15d4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C438/iteration-reports-r3.md",
+      "sha256": "17d7c302f365bf37990f7958a420525ecb30ecaeb7a8a45afc3ace4426d20cc0"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C438/revision-r3-to-r4.json",
+      "sha256": "638cf509d1bb8a5e10afe3b23e58ba1f254d9c51900bca8ed7077418163aa848"
+    }
+  ],
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and record the pending RE-C438 review. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C438-r3-to-r4.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2529-2533, every immutable finish body and all prior archives; all five starts remain counted. Recheck STOP, ownership and live workflow gates before begin2534; review by2534.",
+  "recommended_state_alignment": "Keep Iteration:2533, mode, STOP/owner/roles and searchable STATE. Record RE-C438 r3 reviewed PARTIAL at5/10 (PORT_ONLY), canonical starts/reports2529 partial,2530 partial,2531 completed,2532 partial,2533 completed, no failed/interrupted/unfinished IDs, acceptance_met:false and project_complete:false. Retain distinct producer PID24016/reader PID14240, checkpoint d77889d89cd57d4876eb0e2894038e2b5a383cfe0d1b84a00ed8549a31fbbbee, exact requests/owner/scalars, root48/child56, absent completed child55, empty Diary, named refusals and equal pre-Load snapshots. Correct the acceptance claim: all16 booleans are true, but joined-result.json omits child stdout, p251_page_sequence checks only unordered Page9015/reply13499 rather than 13497->9015->13499->13503, producer registration/Diary predicates filter absent objects and can pass vacuously, and cs_dialogue.py/placed_checkpoint.py source hashes are absent. R3 changed no product; 88 tests OK106.050s remain the 2531 last-product-edit result. Replace the sole Current NEXT with: RE-C438 r4/G4/N1 (baseline2528; review baseline2533; starts2529-2533 preserved,5/10; next2534, review by2534): publish the complete non-vacuous ordinary P251/schema23/fresh-reader artifact with raw stdout/stderr, exact ordered page/state checks and full source/checkpoint provenance. Native absent-root allocation remains UNOBSERVED; no native parity claim. PORT_ONLY. RE-C438 remains open; no activation/reporter."
+}

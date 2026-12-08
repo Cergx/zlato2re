@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C155-r8-to-r9",
+  "cycle_id": "RE-C155",
+  "next_cycle": "RE-C155",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "current_revision": 8,
+  "next_revision": 9,
+  "cycle_hard_max": 10,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "baseline_iteration": 1683,
+  "old_review_baseline": 1690,
+  "review_baseline": 1691,
+  "review_budget": 2,
+  "preserved_iterations": [
+    1684,
+    1685,
+    1686,
+    1687,
+    1688,
+    1689,
+    1690,
+    1691
+  ],
+  "cycle_started_iterations": 8,
+  "iteration_range": [
+    1684,
+    1691
+  ],
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1692,
+  "review_after_iteration": 1693,
+  "review_path": "reviews/review-RE-C155-r8.md",
+  "disposition_path": "reviews/archive/RE-C155/revision8-closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C155/task-plan-r8.md",
+      "sha256": "fa9bec3be0ff10135a38e29894b49121b24c3580e4cb46a9079cc05c14fc1600"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C155/iteration-reports-before-r9.md",
+      "sha256": "7b38577b6e00da80e05f34f9632d0d55d579ff717096f3f0349505197eb24054"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C155/revision8-closure.json",
+      "sha256": "abb385ebeae833d7cbbbd0d114425b563ca008deefe0743b689f2fa7e88b14fa"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C155-r8-to-r9.pre-revision.json",
+  "result_path": "runs/iteration1691-c155-final/slow-review-result.md",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "verification": {
+    "all_original_groups_unchanged": true,
+    "canonical_report_suffix_unchanged": true,
+    "history_suffix_unchanged": true,
+    "protected_files_unchanged": true,
+    "archive_bytes_verified": true,
+    "game_tk_native_tests_builds_launched": false
+  },
+  "remaining_original_acceptance": [
+    "Executing mixed observer AND launcher pre/post source identities; already-required cwd/parent-returned PID/separate exact raw child stream artifacts in one joined envelope. Existing transaction and finite pins stand."
+  ],
+  "recommended_state_alignment": {
+    "iteration": 1691,
+    "completed_iterations": [
+      1684,
+      1685,
+      1686,
+      1687,
+      1688,
+      1689,
+      1690,
+      1691
+    ],
+    "cycle_id": "RE-C155",
+    "revision": 9,
+    "N": 2,
+    "review_baseline": 1691,
+    "cycle_starts": 8,
+    "interval_starts": 0,
+    "next_iteration": 1692,
+    "review_after_iteration": 1693,
+    "preserve_history_and_lessons": true,
+    "correction": "Actual child command is launcher-owned; observer_pre/post still pin only test file, not executing probe/launcher; cwd/returned PID/separate raw child stdout not retained."
+  },
+  "activation_owner": "default after authentic bridge verification: align factual STATE/NEXT, verify-revision/revise; NOT closed-cycle activate",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "review_sha256": "b0a93b2fd1ad2dcf4caf8a83f2ad2869e21693e273a010cec4cbbcc8490694a3",
+  "disposition_sha256": "abb385ebeae833d7cbbbd0d114425b563ca008deefe0743b689f2fa7e88b14fa",
+  "next_plan_sha256": "2ff41e6001eda579542de433e36b055429aa0d2d625d50a73dafe4792e169e97",
+  "global_plan_sha256": "27fd0e5c85f8acb719e3dfe44b6d9d96120f26dcf42db169dbf02ffcc7a564af",
+  "user_actions_sha256": "dc05573769b3b68e7e42df683918a242607d38f4370bfe55ebcd9c0904c43931",
+  "reports_sha256": "01a8055d5a07a3c738b84b762097e57e83559dadbeac00d481ef48cb6f1ac25d",
+  "recovery_sha256": "8b5bfd676d45efa8c273de0b5faa777da804a62bb7855c72d66a368e113a96b3",
+  "result_sha256": "4abaf2cd4ae75081f085a5e89567fac9953ef501e68f38dc48be2a61062aa00a"
+}

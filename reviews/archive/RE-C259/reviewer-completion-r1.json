@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C259",
+  "revision_reviewed": 1,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "next_revision": 2,
+  "preserved_iterations": [
+    2065
+  ],
+  "checks": {
+    "four_archive_preimages_byte_identical": true,
+    "active_start_report_tail_byte_identical": true,
+    "canonical_report_body_workflow_LF_normalized_sha256_matches": true,
+    "original_acceptance_section_byte_identical": true,
+    "entire_old_history_suffix_byte_identical": true,
+    "writable_destinations_under_resolved_project_and_outside_inputs": true
+  },
+  "canonical_report": {
+    "iteration": 2065,
+    "iteration_id": "Iteration2065",
+    "cycle_id": "RE-C259",
+    "outcome": "completed",
+    "body_sha256": "19fb4e9b29db0bdf1c58c7d3dbf9909e2f7c7fa0e28e43bbbb1370dddbcae516"
+  },
+  "durable_start": {
+    "iteration": 2065,
+    "iteration_id": "Iteration2065",
+    "cycle_id": "RE-C259",
+    "started_utc": "2026-11-16T14:15:48.050877+00:00"
+  },
+  "parent_reported_checks": {
+    "gated": "5/5 54.523s",
+    "combined": "15 collected/4 UI skips/11 executed OK 73.448s"
+  },
+  "reviewer_execution": {
+    "game_debugger": false,
+    "research": false,
+    "tests_builds": false,
+    "agents": false,
+    "git_mutation": false,
+    "state_evidence_implementation_results_status_edits": false
+  },
+  "limits": [
+    "PORT_ONLY text detail/calculated owner/widgets/callbacks",
+    "No physical/native inventory/equipment/use/commerce/world-save parity",
+    "Full suite unrun; optimization UNMEASURED; project_complete:false"
+  ],
+  "receipt_is_not_role_execution_proof": true,
+  "recorded_utc": "2026-11-16T14:22:16.734284+00:00"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C248",
+  "old_revision": 1,
+  "next_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "iteration_range": [
+    2035,
+    2035
+  ],
+  "preserved_iterations": [
+    2035
+  ],
+  "baseline_iteration": 2034,
+  "old_review_baseline": 2034,
+  "old_N": 4,
+  "new_review_baseline": 2035,
+  "new_N": 3,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C248/task-plan-r1.md",
+      "sha256": "e807ebea8a20b415c0fc11f3791c9b80de92cae71f751cb0a6253d9d7bb72e6e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C248/iteration-reports-before-r2.md",
+      "sha256": "842d6234b97a79446c6b2f6cbb9d799aaaedb9893d0f1dbc78a71cc9e13d291c"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C248/global-plan-before-r2.md",
+      "sha256": "3819454c0266c63c0a30486afa776c42131b717783a8330f4d35c06f4e5d1036"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C248/user-actions-before-r2.md",
+      "sha256": "ca9f026bb5dc50d5d734b9a0fc27ca2d3af009a6c91703620436b1028b2d93fc"
+    }
+  ],
+  "history_before_sha256": "540d8712da728a3fbc8c65cf9a56e0dd9556c7f23718d8f3e77dd3024bf3d19c",
+  "application": "No active file changed yet; retain pending review until ready receipt is independently verified and revise is applied. No activation or reporter.",
+  "recorded_utc": "2026-11-15T21:08:49.530845+00:00"
+}

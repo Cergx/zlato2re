@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C255",
+  "revision": 1,
+  "review_path": "reviews/review-RE-C255-r1.md",
+  "reviewer_reran_tests": false,
+  "recorded_utc": "2026-11-16T06:27:23.576534+00:00",
+  "read_only_joins": {
+    "current_owner": true,
+    "committed_overrides": true,
+    "quest_requests": true,
+    "calculated_diary": true,
+    "calculated_diary_rows": true
+  },
+  "restart_after_save_five_fields_empty": true,
+  "loaded_arrival_walker_equal": true,
+  "document_bytes": 2871,
+  "document_sha256": "0401d1cc5174b27c992c3200aa1ab0e086b6579281eef059ad44e318c3b0b56c",
+  "save_boundary_acquired_utc": "2026-11-16T06:22:09.761347+00:00",
+  "viewed_images": {
+    "runs/tk-journey-c255-resume/01-resume-destination.png": "parent viewer occludes destination; not usable resume pixel proof",
+    "runs/tk-journey-c255-save/05b-save-refused.png": "visible refusal; controls clipped at right",
+    "runs/tk-journey-c255-save/05b-load-refused.png": "visible refusal on original scene",
+    "runs/tk-journey-c255-save/06-priest.png": "page and choice visible; controls clipped",
+    "runs/tk-journey-c255-save/07-inventory.png": "text owner readout; controls clipped"
+  },
+  "input_sha256": {
+    "replay/input_play.py": "cb0c6149522b0fa3f7c90ec6264d411d00c92f036494ace7e0bd826bbe81dbe5",
+    "replay/placed_terminal.py": "8b41506cf7258a76aad0100f8bec518dcfb4e647fe824508c0d274113d985852",
+    "tests/test_tk_journey_panel.py": "6252e9a89f3180d3eb32b6b9270802471ed38f15138eac4705cb9a83a4f946f1",
+    "runs/iteration2053-c255/journey-save.json": "0401d1cc5174b27c992c3200aa1ab0e086b6579281eef059ad44e318c3b0b56c",
+    "runs/tk-journey-c255-save/boundary.json": "927b73486e1ab4da0776f4c06e34de5665641f7754fa4a6f24841e31b21fc1fb",
+    "runs/tk-journey-c255-resume/boundary.json": "44aa0fe950142bfa8f9db94e0253f1a2e3e7ef6eccb03701470f901f09f9c403"
+  },
+  "acceptance": {
+    "1": "bounded supported",
+    "2": "partial",
+    "3": "partial"
+  },
+  "tests": "parent reported gated4/4 36.040s; combined13 collected/3 skips/10 executed OK 70.568s; reviewer ran none",
+  "limits": [
+    "PORT_ONLY",
+    "same Python process distinct play() calls, not distinct OS process or argv proof",
+    "no full passive distinct reader progress join",
+    "no before-raise callable restoration in new faults",
+    "C254 frozen partial; no promotion",
+    "UNMEASURED; full suite unrun"
+  ]
+}

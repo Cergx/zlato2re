@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C306",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies specialist execution and transition, aligns STATE and activates C307. Dispatch one C306 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2175.",
+  "inputs": [
+    {"path":"reviews/review-RE-C306-r1-close.md","sha256":"08b76348f35318d84c5e0c8f7f8721b9f6e45b2ef9aac8744c8a79e4d5ddd61b"},
+    {"path":"reviews/archive/RE-C306/task-plan-r1.md","sha256":"3530add6922b83cfc50db83e4e1cd5a075bb4c267c3f8d5f0edcca16bc13e47a"},
+    {"path":"reviews/archive/RE-C306/iteration-reports.md","sha256":"89a02dd10480823b36bf0615202bc6269c5d893605630e97cea4fd335de45570"},
+    {"path":"reviews/archive/RE-C306/closure.json","sha256":"f8561e14b9a072e70f67bca8f51fce7128e2451091298dd86b0518665d409512"},
+    {"path":"evidence/product-iteration-2174.json","sha256":"fb6a3a0f7554523dec6c6d4d413570d0e4d20d868582e0d22f50f115189b090e"},
+    {"path":"runs/c255-acq-20261119T173108Z-5748-981200/save-shots/c306-prefix.json","sha256":"9b13d88829e57348d5f4ba5acf80ec95bfb3ecae2a76ee0b562d03279eb25756"},
+    {"path":"runs/c255-acq-20261119T175115Z-18300-179800/save-shots/c306-dismiss.json","sha256":"867bcad0208442038f90cb8e5a18dae3809d554c9864ecb64c05a5f680c41601"}
+  ],
+  "required_report_content": [
+    "RE-C306 final r1 CLOSED PARTIAL PORT_ONLY; one completed iteration 2174; cite the final review.",
+    "Previously the actual Dismiss compose fault left the offer painted but no live page. Now the same fault leaves the live Kotar offer, controls and pixels with a visible refusal; same-panel Dismiss retry clears without executing farewell and preserves tested committed state and owner.",
+    "Second Dismiss refuses normally. Direct Kotar re-open in the dismissed authored state is reported to have no page; observed fresh offered play required Restart, so same-state continuation is not accepted. No native/captured parity; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C306-to-RE-C307.json"
+}

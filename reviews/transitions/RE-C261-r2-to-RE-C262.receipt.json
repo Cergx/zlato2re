@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C261-r2-to-RE-C262",
+  "closed_cycle": "RE-C261",
+  "next_cycle": "RE-C262",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "acceptance_scope": "Original1/2 supported PORT_ONLY widget scope;3 partial: required settled widget/client/work-area rectangle retention incomplete",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C261-r2-close.md",
+  "review_sha256": "4840179cded9de72059d2b8ed27e36129b95d8d2b03dfb7b1e1f14cc4efe718a",
+  "next_plan_sha256": "1b9779e3538afebd9540c5096216006d7869437a8a0466c7eda6b49e52539341",
+  "global_plan_sha256": "4e35595f9b38ea3d9e7625e6e7b279a17fb855b119e5ea6098e4a63ece4ef5f2",
+  "user_actions_sha256": "02e4cc55d6761dc42a56a16ed12373f3cb8fbb3e45e943ab459a4465de51ce33",
+  "reports_sha256": "a64bdc29c0a4b60a338c910267902770874ece6da7e174021ca403bdc0cbdf5f",
+  "closure_path": "reviews/archive/RE-C261/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C261/task-plan-r2.md",
+      "sha256": "89d5ac13425ecdadea27bfffff32eb782e85c8e144ba95965d31b2978b10c850"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C261/iteration-reports.md",
+      "sha256": "be427347952af89efc36224f714e740e04ec1c434cf5208d9cedf4e68d16171d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C261/closure.json",
+      "sha256": "c06de08c71ee99ccd3021e151dc665609ae1dec089eb0eb7d9559aaf51f5e7c3"
+    }
+  ],
+  "iteration_range": [
+    2069,
+    2070
+  ],
+  "preserved_iterations": [
+    2069,
+    2070
+  ],
+  "next_iteration": 2071,
+  "next_review_by": 2074,
+  "successor_type": "keyboard playable shared journey",
+  "successor_N": 4,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "c61cff6898468a5c6bd409dbe17f9f7c879f7608165b99209e2bfac9aa084833",
+  "reporter_inputs_path": "reviews/archive/RE-C261/reporter-inputs.json",
+  "reporter_inputs_sha256": "21a7d2befe75fa68f6965c88fda63c0e12e059e584a440e8ee8cec02349a78b8",
+  "reporter_input_paths": [
+    "reviews/review-RE-C261-r2-close.md",
+    "reviews/archive/RE-C261/closure.json",
+    "reviews/archive/RE-C261/task-plan-r2.md",
+    "reviews/archive/RE-C261/iteration-reports.md",
+    "evidence/product-iteration-2069.json",
+    "evidence/product-iteration-2070.json",
+    "reviews/archive/RE-C261/reviewer-verification-r2.json"
+  ],
+  "recommended_state_alignment": "Keep Iteration2070/full searchable STATE/lesson high-water and existing first-step3546,487->3546,475 correction; canonical2069 remains unchanged (475->463 later leg). Append C261 CLOSED PARTIAL finalr2, TWO COMPLETED2069–2070 starts, cycle2/10/eight unused ceiling starts/final interval1/3. Original1/2 supported PORT_ONLY widget scope;3 partial: reached map recovery/Restart supported, but settled widget/client/work-area numeric rectangles not retained despite vertical assertions and visible fit. Freeze that clause; no old proof finalizer or prior verdict promotion. While pending sole NEXT names transition/reporting. After activation and ONE verified C261 reporter: C262 r1/G2/N4, baseline/review_baseline2070, first2071/review by2074 before2075, NEW same-session keyboard navigation/interaction with editable-focus/parent isolation. No native/physical parity or whole milestone/project completion; UNMEASURED; STOP/mode/owner/roles unchanged.",
+  "application": "Parent verifies specialist bridge exact role/definition identity/success/actual usage/nonempty result, verify-transition, factual STATE alignment, activate NOT revise, then ONE verified C261 reporter before C262 substantive work. Receipt is not role-execution proof. No strategist STATE/status/ack edits.",
+  "recorded_utc": "2026-11-16T15:53:42.585777+00:00"
+}

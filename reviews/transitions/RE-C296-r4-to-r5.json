@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C296-r4-to-r5",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C296",
+  "next_cycle": "RE-C296",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2143,
+  "review_by_iteration": 2145,
+  "next_iteration": 2144,
+  "current_revision": 4,
+  "next_revision": 5,
+  "baseline_iteration": 2139,
+  "iteration_range": [
+    2140,
+    2143
+  ],
+  "cycle_started_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2140,
+    2141,
+    2142,
+    2143
+  ],
+  "review_path": "reviews/review-RE-C296-r4.md",
+  "review_sha256": "4223484a30a8ccfb45af0697a8382f6935e5571a8f11c45f9710270d23bf15ea",
+  "disposition_path": "reviews/archive/RE-C296/revision4-closure.json",
+  "disposition_sha256": "9e5e90ca44453bf27b4360a56f4004ee2396a6df5cec7ad68070082e8765aa84",
+  "next_plan_sha256": "9b3c5c9f6538f07c72c68685f275ed6dc9518eb8576c4d746e24ee6b2a29c642",
+  "global_plan_sha256": "aa72121fbfe88edfada1752a5a56729543d2726b275eafd8c544fcea68ee81d1",
+  "user_actions_sha256": "8e50fc9a04c401ea2bc9b40c422a4c01468270e411aa795cc41851150dd63aec",
+  "reports_sha256": "37bdd61c2c4a4e9789bb5c3fae173f3bd451dce4dcac76a9fad84cdefa5c40cc",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "94b60461ce08444551f350baf5db734bb8426fdf44f66ef66552c36ae3e381b5",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C296/task-plan-r4.md",
+      "sha256": "1e840a74e4b9c57aa51398e2d9f4850efe10a08d0daf1abad25330fbd99b8db4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C296/iteration-reports-r4.md",
+      "sha256": "7f2aa2bf15b9d75b3282723256f0e32a7114853a0367e994a355cc21dbf2fb91"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C296/revision4-closure.json",
+      "sha256": "9e5e90ca44453bf27b4360a56f4004ee2396a6df5cec7ad68070082e8765aa84"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C296-r4-to-r5.pre-revision.json",
+  "recovery_sha256": "873b033c9b9c583cea7128699466fe2103ecde85973a96602dd2f08855d4b28e",
+  "parent_required": "Verify specialist bridge execution and verify-revision, align factual STATE, then revise. No activate, REPORTS reset or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2143, four COMPLETED starts, full history and lesson high-water. Qualify 2143 as direct play() only; 39f7ac371 leaves resume_journey undefined in main and places the argv check in the wrong test. Preserve the late begin disclosure and held Load/preimage/priest evidence. Sole NEXT: RE-C296 r5/G5/N2, cycle4/10, first2144/review by2145; repair CLI scope, verify real graphical argv through returned first frame, finish finite writer and schema16 controls. PORT_ONLY."
+}

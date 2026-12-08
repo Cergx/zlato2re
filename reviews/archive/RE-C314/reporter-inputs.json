@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C314",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify specialist execution and transition, align STATE and activate C315. Dispatch one C314 reporter with a fresh parent-clock recorded_utc; acknowledge before Iteration2185.",
+  "inputs": [
+    {"path": "reviews/review-RE-C314-r2-close.md", "sha256": "eba45553322fb82d995fddb0483cc7ebb461dd62d0a7322a334a69cc8fd93c77"},
+    {"path": "reviews/archive/RE-C314/task-plan-r2.md", "sha256": "12ebe579543e69890420cdc280d8b4c76396c89ca2d56a8877dc988f64a144b5"},
+    {"path": "reviews/archive/RE-C314/iteration-reports.md", "sha256": "857a17c88ace121dc610081c58fa47523dbe6e15008bfd0ce0bad88ebddedfcd"},
+    {"path": "reviews/archive/RE-C314/closure.json", "sha256": "09b7ac32e88b1b70c47b67440415f80caaf8ee76ec05763898d64ddd31332a9a"},
+    {"path": "evidence/product-iteration-2183.json", "sha256": "0573d223d5227e03e9f26be4522d55326f271dcd9b57714e866694c70e021d75"},
+    {"path": "evidence/product-iteration-2184.json", "sha256": "267544be3a6cb1e87f615cffbf1ab0f38a59fe7da5a2281330dc47deebd78ef5"},
+    {"path": "runs/c255-acq-20261120T074454Z-12716-851300/save-shots/c314-bounded-plan.json", "sha256": "73398cbd7c36ccad023dda6878c761ae78492430eb742425d5114585a190bd34"},
+    {"path": "runs/c255-acq-20261120T080248Z-7456-778700/save-shots/c314-bounded-plan.json", "sha256": "fcf35391f019a1c6587d829ac77d7745e46318fd5cb54535ebb694028153cf77"}
+  ],
+  "required_report_content": [
+    "RE-C314 final r2 CLOSED PARTIAL PORT_ONLY, completed starts 2183–2184. Cite the final review; no new gameplay route.",
+    "One bounded traversal stops at the best footprint-eligible rank. On the l1_3 checked refusal, 1534 searches at 19.3458/19.9153 s fall to one at about 0.0136 s; actual Approach retains selection, XY and motion. The l1_2 route keeps the same endpoint/cardinal runs with 23321 discovered anchors rather than the r1 cap of 65536. R2 0.1147/0.1125 s vs legacy 0.1017 s once; not faster on this route or a general speedup.",
+    "Rendered l1_2 click walks, hands off once to l1_1 and plays offered guardian 2237/2238 with bracelet1019×1 and diary root482 retained. Exact paired measurements and required desktop gates were not fully recorded; generated Tk only, no native/captured/physical parity."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C314-to-RE-C315.json"
+}

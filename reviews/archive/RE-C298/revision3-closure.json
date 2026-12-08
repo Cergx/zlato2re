@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C298",
+  "revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 4,
+  "baseline_iteration": 2156,
+  "old_review_baseline": 2158,
+  "old_review_budget": 1,
+  "review_baseline": 2159,
+  "review_budget": 1,
+  "iteration_range": [2157, 2159],
+  "interval_iterations": [2159],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2157, 2158, 2159],
+  "outcomes": {"2157":"completed", "2158":"completed", "2159":"completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The real Restart repair, live Tcl retirement and offered fresh play stand. Criteria 2/3 still lack a post-gate refusal preimage, visible selection and full immediate fresh presentation joins, and a stopped Restart from earned state. The current test now checks index advance and final bytes, but the new stopped action starts fresh and five progress fields are compared only after Kotar opens. Use one boundary-capture case with a verified preflight, not an unchanged rerun.",
+  "archives": [
+    {"kind":"task_plan", "path":"reviews/archive/RE-C298/task-plan-r3.md", "sha256":"70f75aa39a01147be9228eaeb44108bad9412655be3fa862d45dab54694bf881"},
+    {"kind":"reports", "path":"reviews/archive/RE-C298/iteration-reports-r3.md", "sha256":"18c780afd2e4e89ca5cd6aea9fdc00c6c96ec9994e21ed2aef1f42280c269abd"}
+  ]
+}

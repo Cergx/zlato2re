@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C308",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies specialist execution and transition, aligns STATE and activates C309. Dispatch one C308 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2177.",
+  "inputs": [
+    {"path":"reviews/review-RE-C308-r1-close.md","sha256":"7ca3bfc0477153a2991a871774c5d0011c9355cefc000b6dee200c573325f771"},
+    {"path":"reviews/archive/RE-C308/task-plan-r1.md","sha256":"cccf6fd95666e781ef88e50e9f5ce5e732369b9b6fc9ef280ed3fa0f0e443856"},
+    {"path":"reviews/archive/RE-C308/iteration-reports.md","sha256":"c1f4a6d2b147cf9b8b230a44fe7d2049e870d40e649d4aab5296b8f96ed524ad"},
+    {"path":"reviews/archive/RE-C308/closure.json","sha256":"1bb4f45c5b4c5dd22064b99aba2dbf56879d5b5cb04f81565cacd2e812f47cae"},
+    {"path":"evidence/product-iteration-2176.json","sha256":"37dfdbe8e1270f4923c337a0cb9c0a2cd2f75c00510ab884f3d291e1c710827c"},
+    {"path":"runs/c255-acq-20261119T202450Z-9552-863200/save-shots/c308-prefix.json","sha256":"ca7187e56f80900f62359a89efd5226e725d6d8bfac0d76e875ae98373bc581b"},
+    {"path":"runs/c255-acq-20261119T202743Z-5684-379000/save-shots/c308-prefix.json","sha256":"4613b327764b2f4a44dde334c586cda169c087152e9045c001be641f650db1e0"},
+    {"path":"runs/c255-acq-20261119T202743Z-5684-379000/save-shots/c308-reunion.json","sha256":"2f5c7e7f2f98dd7eb3a6275089733d89ac3f36555076382ab673d363508e3914"}
+  ],
+  "required_report_content": [
+    "RE-C308 final r1 CLOSED PARTIAL PORT_ONLY; one completed iteration 2176, durable begin recorded late. Cite final review.",
+    "At the actual zero-step selected Go, the old first-compose fault leaked Zemfira/result2/HeroHasParty2 with no view. The repair retains visible arrival and earned removal at refusal; the same Go opens15090 with one Zemfira, result2/HeroHasParty2; offered15088 closes with povtor10 and one Zemfira.",
+    "No separately observed pre-raise page/effect state or refused installed reply widgets; acquisition guards incomplete. Not a moving reunion fault, native/captured parity or measured optimization."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C308-to-RE-C309.json"
+}

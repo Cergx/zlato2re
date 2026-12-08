@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C469",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "Ordinary closed L3_3 P333 Save persists an earned pending P344 continuation. A separate Journey resumes, plays via P333 and scheduled travel to 4714/[4456], and closes with P344 at 4.0. Exact live receiver isolation, resource pin, exhaustion boundary and reached rollback do not meet the final plan.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "narrow_durable_continuation_observed": true,
+  "project_complete": false,
+  "baseline_iteration": 2614,
+  "review_baseline": 2614,
+  "review_budget": 3,
+  "iteration_range": [2615, 2615],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2615],
+  "final_interval_iteration_ids": [2615],
+  "outcomes": {
+    "completed": [2615],
+    "partial": [],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [
+    {
+      "iteration": 2615,
+      "iteration_id": "Iteration2615",
+      "cycle_id": "RE-C469",
+      "outcome": "completed",
+      "body_sha256": "d96311837845bc09ad153e9eb8effb089329e982222264fccf5fa2c6628c793d"
+    }
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "retained_behavior": "PORT_ONLY: schema31 resumes the earned pending P344 context and the exact composed map; rendered 4456 after the existing return closes at 4.0 with the other two keys retained. Named malformed actor refusal and held schema30 clear/schema31 restore observed.",
+  "first_missing_predicate": "The serialized actor tuple is checked, but the live evaluator does not gate the armed inputs on the actor/member/position. The retained document does not hash the P344 member; the held control does not reach the post-install frame failure. The repeat offer already reports the context unarmed.",
+  "optimization": "unmeasured",
+  "review_path": "reviews/review-RE-C469.md",
+  "reporter_inputs_path": "reviews/archive/RE-C469/reporter-inputs.json",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C469/task-plan-r1.md",
+      "sha256": "4162daf6be7d7614a5f705177e02c9a327f839fe58464a45befee8c745990560"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C469/iteration-reports.md",
+      "sha256": "4026af0380bbddb93a7a6fe9f99a834465a9cca3ef803a8022e75ff29dfdc53c"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C470",
+    "revision": 1,
+    "global_milestone": "G5",
+    "baseline_iteration": 2615,
+    "review_baseline": 2615,
+    "N": 3,
+    "next_iteration": 2616,
+    "review_by_iteration": 2618,
+    "target": "Ordinary closed L3_2 Journey Save after 4456; resume the completed state in a separate Journey and reach movable L3_1 through the existing scheduled reverse Approach without replaying the P344 conversation."
+  }
+}

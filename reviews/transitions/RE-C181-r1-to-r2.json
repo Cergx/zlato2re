@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C181-r1-to-r2",
+  "cycle_id": "RE-C181",
+  "next_cycle": "RE-C181",
+  "decision": "extend_budget",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1840,
+  "old_review_baseline": 1840,
+  "review_baseline": 1842,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1841,
+    1842
+  ],
+  "cycle_started_iterations": 2,
+  "remaining_ceiling_starts": 8,
+  "iteration_range": [
+    1841,
+    1842
+  ],
+  "outcomes": {
+    "completed": [
+      1841,
+      1842
+    ]
+  },
+  "old_interval_starts_consumed": 2,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1843,
+  "review_after_iteration": 1845,
+  "review_path": "reviews/review-RE-C181-r1.md",
+  "review_sha256": "adce3bede6901f328571e4acae9c15dc69e8da80a6e71544febd29e00998df15",
+  "disposition_path": "reviews/archive/RE-C181/revision1-closure.json",
+  "disposition_sha256": "bdf9a2fd386e9873fdb0e05f314c089c72a73837c4bd299d03635fbbb577834e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C181/task-plan-r1.md",
+      "sha256": "7af8097073fa09d3009c2cc8bda84410a8c638adfe4a4d3c74e9a2b70ca33141"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C181/iteration-reports-before-r2.md",
+      "sha256": "8f26ac886b43ee571727f9d4bfa2e27769b52821ad58e3b1b4efb43e745c7630"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C181/revision1-closure.json",
+      "sha256": "bdf9a2fd386e9873fdb0e05f314c089c72a73837c4bd299d03635fbbb577834e"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "path": "reviews/archive/RE-C181/global-plan-before-r2.md",
+      "sha256": "93ac00c9949eb742fca6477f8c47d0739aea28fa8c2bbddf1d39da5a49e20a54"
+    },
+    {
+      "path": "reviews/archive/RE-C181/user-actions-before-r2.md",
+      "sha256": "f36b057e030e1f13ef5a757aa6ee33f494c1302cd33bc7bfe50c0ece74d4c2fc"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C181-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "13983e472bc20b5a5a7b83cc0395fc43c1cf4cfa81df7194303397bc9de16603",
+  "audit_path": "reviews/archive/RE-C181/reviewer-verification-r1.json",
+  "audit_sha256": "1666b95b10634388ab7316c98cc2d49224046c6b7cbbf31f1fb4b2f1ffe8322e",
+  "next_plan_sha256": "2a00531ba11c866a376d670d35e7fe46455448a32397ac7b1d9e004d32512116",
+  "global_plan_sha256": "2350d50ca18b9ba5e0754955cadd85306804a1e995f00eb4edc7a778c5be6241",
+  "user_actions_sha256": "c59d7162e10fbd59c9dd7e8e90b85faa885dd3b0de83dd9b6f629a46a9e6a40f",
+  "reports_sha256": "46afe7bc170249755b12473b609f54d0b46ff8f743b7057eeffc7fd925602c78",
+  "global_history_sha256": "9481fb5cdad7dad402df38ae77f1aeeb1a98326efc33f6d18a533e8c365135e0",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration_high_water": 1842,
+    "cycle_id": "RE-C181",
+    "revision": 2,
+    "global_milestone": "G1",
+    "N": 3,
+    "baseline_iteration": 1840,
+    "review_baseline": 1842,
+    "cycle_starts": 2,
+    "interval_starts": 0,
+    "next_iteration": 1843,
+    "review_by": 1845,
+    "preserve": "all history/lesson high-water, both starts and canonical COMPLETED reports",
+    "factual_correction": "Narrow output supported, original joined lifecycle/read-only fault/installed-child envelope partial. No child abstention proof from separate positive control."
+  },
+  "activation_owner": "default only after authentic specialist bridge verification; verify-revision then revise, NOT activate",
+  "user_only_blocker": null,
+  "unresolved_dependency": "Original joined lifecycle, whole finite read-only immediate pairs, reached readout fault/recovery, installed child sink/consumed C181 identities, reachable unavailable-membership disposition.",
+  "optimization": "UNMEASURED",
+  "modified_paths": [
+    "reviews/review-RE-C181-r1.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/archive/RE-C181/task-plan-r1.md",
+    "reviews/archive/RE-C181/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C181/global-plan-before-r2.md",
+    "reviews/archive/RE-C181/user-actions-before-r2.md",
+    "reviews/archive/RE-C181/revision1-closure.json",
+    "reviews/archive/RE-C181/reviewer-verification-r1.json",
+    "reviews/transitions/RE-C181-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C181-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-07T23:41:30.769466+00:00"
+}

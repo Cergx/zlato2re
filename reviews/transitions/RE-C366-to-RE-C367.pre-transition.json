@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C366-to-RE-C367",
+  "closed_cycle": "RE-C366",
+  "next_cycle": "RE-C367",
+  "decision": "close_partial",
+  "reason": "Source change landed; exact marker consumer was not exercised by either attempted route. Close rather than spend another proof-only interval. Select the distinct background terminal palace-to-cave walk-to-trigger action.",
+  "source_files": [
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "a9ee371c3fc800e43c39cef7709ee12c71caf3dee541532a9f4208accf759bbf"
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "bb4ed068d1a88dabf2d0b384e701cad772271bee844af8d90175900ab5b65e9f"
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "08c0dee82ea8dd5613a93d19e1c5ba5ea71a993b66c7f1e6a32a48bcf7464fa1"
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "73df8b926247b3dc381de8e05a6cb90221be9e04f198927b170d21b52a5aca6f"
+    },
+    {
+      "path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+      "sha256": "f95491d1d84741aa96d572ff17742152c4b23c3be0e71bbc5027cc2612ab01b7"
+    },
+    {
+      "path": "evidence/product-iteration-2276.json",
+      "sha256": "e1a45b9bb0d3f36dbe3c4f4d429c0f655404fd0cf888721d5a8921d966817ea3"
+    },
+    {
+      "path": "evidence/product-iteration-2277.json",
+      "sha256": "e6153c413c48122a426072af895ecc2f3249d541735963bea682941171bd6eb9"
+    },
+    {
+      "path": "evidence/product-iteration-2278.json",
+      "sha256": "7d60599733406381e2cb7ceccf32799678f4d77793a48b0f023f47fb050e4b77"
+    },
+    {
+      "path": "runs/iteration2278-c366/finish-body-r2.md",
+      "sha256": "9144963f2ea22abc4fb54285491c0eef4d7ba3b2169fcf1ba266d97d542b877a"
+    }
+  ],
+  "planned_archives": [
+    "reviews/archive/RE-C366/task-plan-r2.md",
+    "reviews/archive/RE-C366/iteration-reports.md",
+    "reviews/archive/RE-C366/closure.json"
+  ],
+  "accounting": {
+    "baseline_iteration": 2275,
+    "review_baseline": 2277,
+    "review_budget": 1,
+    "iteration_range": [
+      2276,
+      2278
+    ],
+    "counted_iterations": 3,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 7,
+    "outcomes": {
+      "2276": "partial",
+      "2277": "partial",
+      "2278": "partial"
+    }
+  },
+  "report_reset_after_verified_archives": true,
+  "reporter_required_after_activation": true,
+  "state_edit_by_reviewer": false
+}

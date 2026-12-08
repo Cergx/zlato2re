@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C374",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "production_tk_callback_acceptance_met": false,
+  "moving_actor_retarget_met": false,
+  "registration_refusal_retry_met": false,
+  "stale_actor_rejection_met": false,
+  "p551_continuation_met": false,
+  "static_callback_binding_verified": true,
+  "real_pointer_or_visual_acceptance_met": false,
+  "native_parity_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2324,
+  "review_baseline": 2324,
+  "review_budget": 3,
+  "iteration_range": [2325, 2327],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2325, 2326, 2327],
+  "final_interval_iteration_ids": [2325, 2326, 2327],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2325": "partial",
+    "2326": "partial",
+    "2327": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2325, "iteration_id": "Iteration2325", "cycle_id": "RE-C374", "outcome": "partial", "body_sha256": "43ca0745be05bcf0e81bb0cffd9fe45e07d94a7e676ddfeb5330052ce5a215aa"},
+    {"iteration": 2326, "iteration_id": "Iteration2326", "cycle_id": "RE-C374", "outcome": "partial", "body_sha256": "9607878cf0f939698d126e04d6865248da9d8c6d05458c8611c0612ca462ea9b"},
+    {"iteration": 2327, "iteration_id": "Iteration2327", "cycle_id": "RE-C374", "outcome": "partial", "body_sha256": "15803f11ded669899abcea28e9aeca3ff6b4acd46b70146caa0c62fc9c5f57d5"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: C374 statically verified the production Journey marker callback, moving-actor gate, actor-choice restoration and image-label binding. It produced no distinct window-free Tk child, A-to-B retarget, B registration refusal/same-event retry, stale-A rejection or P551 5077/568 continuation. No executable port behavior was added.",
+  "criteria": {
+    "static_callback_gate_and_binding": true,
+    "distinct_child_production_callback": false,
+    "source_backed_reached_a_b_pair": false,
+    "a_to_b_retarget": false,
+    "one_shot_registration_refusal": false,
+    "same_event_retry": false,
+    "stale_a_rejection": false,
+    "p551_5077_568_continuation": false,
+    "focused_actor_ground_exit_regressions": false,
+    "native_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "The three reports are research-only partial outcomes despite r1/r2/final-interval wording. C366's gate remains implemented but unaccepted in the Tk consumer. C332's earlier Go-based P551/568 play is not marker-retarget evidence. Immutable reports/evidence are not rewritten.",
+  "limits": "PORT_ONLY static research; no graphical acceptance, OS pointer, screenshot/visual proof, native/captured parity, new schema, installed quest/Diary, commerce, Vega or optimization measurement.",
+  "review_path": "reviews/review-RE-C374.md",
+  "review_sha256": "6ad9272b512a114669229f31adaf3f15d6be3452e8d266ef432c19786a98968c",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C374/task-plan-r1.md", "sha256": "73ad184d3b9778ca983306743de94af4aad459e28501ba44dcff2d2e2f1b5e34"},
+    {"kind": "reports", "path": "reviews/archive/RE-C374/iteration-reports-r1.md", "sha256": "727015d074aa8935634a73fac0c9f5a730833f79e4a08576bb9fc23c7ad147cd"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C375",
+    "revision": 1,
+    "global_milestone": "G2",
+    "type": "Play the Commander alternate authored decision through the ordinary walking terminal",
+    "N": 2,
+    "baseline_iteration": 2327,
+    "review_baseline": 2327,
+    "next_iteration": 2328,
+    "review_by_iteration": 2329
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C254",
+  "final_revision": 10,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2042,
+  "review_baseline": 2051,
+  "review_budget": 1,
+  "iteration_range": [
+    2043,
+    2052
+  ],
+  "counted_iterations": 10,
+  "cycle_started_iterations": 10,
+  "cycle_started_iteration_ids": [
+    2043,
+    2044,
+    2045,
+    2046,
+    2047,
+    2048,
+    2049,
+    2050,
+    2051,
+    2052
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2043,
+      "iteration_id": "Iteration2043",
+      "cycle_id": "RE-C254",
+      "started_utc": "2026-11-16T04:22:39.747604+00:00"
+    },
+    {
+      "iteration": 2044,
+      "iteration_id": "Iteration2044",
+      "cycle_id": "RE-C254",
+      "started_utc": "2026-11-16T04:27:51.951852+00:00"
+    },
+    {
+      "iteration": 2045,
+      "iteration_id": "Iteration2045",
+      "cycle_id": "RE-C254",
+      "started_utc": "2026-11-16T04:40:37.004314+00:00"
+    },
+    {
+      "iteration": 2046,
+      "iteration_id": "Iteration2046",
+      "cycle_id": "RE-C254",
+      "started_utc": "2026-11-16T04:59:04.377861+00:00"
+    },
+    {
+      "iteration": 2047,
+      "iteration_id": "Iteration2047",
+      "cycle_id": "RE-C254",
+      "started_utc": "2026-11-16T05:08:29.953761+00:00"
+    },
+    {
+      "iteration": 2048,
+      "iteration_id": "Iteration2048",
+      "cycle_id": "RE-C254",
+      "started_utc": "2026-11-16T05:19:01.821679+00:00"
+    },
+    {
+      "iteration": 2049,
+      "iteration_id": "Iteration2049",
+      "cycle_id": "RE-C254",
+      "started_utc": "2026-11-16T05:26:51.634784+00:00"
+    },
+    {
+      "iteration": 2050,
+      "iteration_id": "Iteration2050",
+      "cycle_id": "RE-C254",
+      "started_utc": "2026-11-16T05:35:44.120114+00:00"
+    },
+    {
+      "iteration": 2051,
+      "iteration_id": "Iteration2051",
+      "cycle_id": "RE-C254",
+      "started_utc": "2026-11-16T05:50:10.177018+00:00"
+    },
+    {
+      "iteration": 2052,
+      "iteration_id": "Iteration2052",
+      "cycle_id": "RE-C254",
+      "started_utc": "2026-11-16T05:56:33.847304+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2043,
+      "iteration_id": "Iteration2043",
+      "cycle_id": "RE-C254",
+      "outcome": "completed",
+      "body_sha256": "75b7dc59de5bf458d07eef27eeb5076da0a44930bfe94a5e893850f2ae77b2fb"
+    },
+    {
+      "iteration": 2044,
+      "iteration_id": "Iteration2044",
+      "cycle_id": "RE-C254",
+      "outcome": "completed",
+      "body_sha256": "2a9c2af87968fc1ad9753141add3462f97229d72f98f4fc858720b38e86fd531"
+    },
+    {
+      "iteration": 2045,
+      "iteration_id": "Iteration2045",
+      "cycle_id": "RE-C254",
+      "outcome": "completed",
+      "body_sha256": "ebe83b33d9e5596635b196397d6638d524d5337350beeacfac8db181b57ebbe2"
+    },
+    {
+      "iteration": 2046,
+      "iteration_id": "Iteration2046",
+      "cycle_id": "RE-C254",
+      "outcome": "completed",
+      "body_sha256": "960ce1b2c4eb66d8a0cd805b18353536da474c6c6a5a8a3b380fc06fdaa2e4f4"
+    },
+    {
+      "iteration": 2047,
+      "iteration_id": "Iteration2047",
+      "cycle_id": "RE-C254",
+      "outcome": "completed",
+      "body_sha256": "7481d4c35dec2293620dd4aef07bc9967b6df876e5519d5770f5c83bbc6851b9"
+    },
+    {
+      "iteration": 2048,
+      "iteration_id": "Iteration2048",
+      "cycle_id": "RE-C254",
+      "outcome": "completed",
+      "body_sha256": "36c29f5dd259b7adbbc4334ef994e902506c86a1bb3d0633f203b3f2a1242dbf"
+    },
+    {
+      "iteration": 2049,
+      "iteration_id": "Iteration2049",
+      "cycle_id": "RE-C254",
+      "outcome": "completed",
+      "body_sha256": "9e16572956b252078c5c913be30a78267ea7896b33f5e8e62ada0a3cade2f980"
+    },
+    {
+      "iteration": 2050,
+      "iteration_id": "Iteration2050",
+      "cycle_id": "RE-C254",
+      "outcome": "completed",
+      "body_sha256": "6491c0f0053903507f2a15c34ed1dd0acf07917545f1b2344a0e31e85e9a7932"
+    },
+    {
+      "iteration": 2051,
+      "iteration_id": "Iteration2051",
+      "cycle_id": "RE-C254",
+      "outcome": "completed",
+      "body_sha256": "e5631608471ce6e6948e024aadbbbaae01abe048bca07462c92b0e0457fbfdf7"
+    },
+    {
+      "iteration": 2052,
+      "iteration_id": "Iteration2052",
+      "cycle_id": "RE-C254",
+      "outcome": "completed",
+      "body_sha256": "645cbbe2b1fd7da862ac0c57cff77a54772f5ae2d09083b2e96e3eed547847fc"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [
+    2043,
+    2051
+  ],
+  "final_interval_iteration_ids": [
+    2052
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 0,
+  "outcome": "PARTIAL: original1/2 and substantive3 supported PORT_ONLY; original4 incomplete. Installed action/capture sink liveness unproved; child resets both counters before final absence assertion. No extension or proof-only successor.",
+  "criteria": {
+    "1": "supported at bounded shared-session/callback scope",
+    "2": "supported PORT_ONLY: exact five-field earned/arrival/priest join and visible Player/inventory/Journal",
+    "3": "supported at finite affected model/presentation/control scope; identical same-window exit retry and original fresh Restart",
+    "4": "partial: gates/isolation/setup zeros/registered destruction/direct collection supported; installed-sink liveness missing and child counters reset before final check; no retained lifecycle argv/raw record"
+  },
+  "correction_to_2052": "Liveness code calls detached functions/new objects after patch removal, not installed patched entries; child clears action/capture observations before printing/asserting. Keep canonical report/evidence unchanged, append factual correction.",
+  "limits": [
+    "PORT_ONLY; callbacks/widget invokes not physical input; Inventory/Journal text, not native panels.",
+    "Mocked STOP not real operator STOP/activity; cleanup unittest harness, not product try/finally.",
+    "Finite model projection; source literals not consumed-byte identities; full suite unrun.",
+    "Parent tests gated3/3 20.832s; combined12 collected/2 skipped/10 executed70.994s; reviewer ran none.",
+    "Native input/landing/collision/timing/audio/world-save UNKNOWN; optimization UNMEASURED; whole project incomplete."
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C254/task-plan-r10.md",
+      "sha256": "6200fdb9e6b5ab22e4ae240d86fd1fd5352d744d392d9e36aadf982806760191"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C254/iteration-reports.md",
+      "sha256": "53065d43345590311a029c6b1fd636a5d04b9e46ba483a92ee3b7cfea840b69a"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C254/global-plan-before-close.md",
+      "sha256": "2ead58e8a9122d6e1e1aee1a5a7dee3f843cffc968649fe548c1b02600a9c03d"
+    },
+    {
+      "path": "reviews/archive/RE-C254/user-actions-before-close.md",
+      "sha256": "d112a11ef363b7b2764b58e7a9e5a25800bcfd77dc27febee779e9d6519e5faf"
+    }
+  ],
+  "review_path": "reviews/review-RE-C254-r10-close.md",
+  "successor": {
+    "cycle_id": "RE-C255",
+    "revision": 1,
+    "type": "graphical earned journey persistence",
+    "global_milestone": "G5",
+    "baseline_iteration": 2052,
+    "review_baseline": 2052,
+    "N": 4
+  },
+  "successor_next_iteration": 2053,
+  "successor_review_by": 2056,
+  "recorded_utc": "2026-11-16T06:04:19.366387+00:00"
+}

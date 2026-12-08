@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C249",
+  "review_path": "reviews/review-RE-C249-r1-close.md",
+  "review_sha256": "ea969208a37fbf5a831057bc7c30ca79fc18498652dc91d7f06b5b44aab5555c",
+  "method": "Read-only code/test/evidence inspection, workflow status and archive/metadata hashing; no game/tests/build/new RE.",
+  "archive_hashes_verified": true,
+  "verbatim_archive_equality_checked_before_replacement": true,
+  "closed_iteration_ids": [
+    2037
+  ],
+  "late_begin_preserved": true,
+  "frozen_declared_key_count_ast": 31,
+  "successor_metadata_verified": {
+    "cycle_id": "RE-C250",
+    "revision": 1,
+    "status": "active",
+    "type": "discoverable PORT_ONLY point-exit corridor",
+    "global_milestone": "G4",
+    "baseline_iteration": 2037,
+    "review_baseline": 2037,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C249-r1-close.md"
+  },
+  "active_reports_empty": true,
+  "source_boundary": "Fault restores original scene loader before raise, before real scene-loader call/install.",
+  "verification_limits": [
+    "No reviewer test/game/research rerun; parent results only",
+    "Initial coordinate supplied by C249 test; C250 discovery is not already implemented",
+    "No independent native decode, c2/event/landing or full byte-source proof"
+  ],
+  "inspected_input_hashes": {
+    "evidence/product-iteration-2037.json": "df2265d24a41251f68bdf6a30af368f5d2852c316676ba68869d83c832e1b7dc",
+    "tests/test_exit_point.py": "5c8b2957c722560974e5d515c94db09bb64ab0a0a1c5a4fd06a4c982d13b8d4a",
+    "tests/test_farewell_walk_checkpoint.py": "0e3a5a84d2ed22392ba25cbe7b544a7c198928936e36c066276ea7f2f5525bf3",
+    "replay/travel.py": "af7f91bf83aa9ceb9c734a81a8bc4d96cce18ec4c3beec000d43f7647cddbacc",
+    "replay/placed_terminal.py": "32e50d70a49de9781106ba58a43689affaed99643ae027ea9f85a162033f8288"
+  },
+  "verified_archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C249/task-plan-r1.md",
+      "sha256": "49a563f997a34d7b928fd1c6a18e1b0ec22a075dd4d01a8dabf491cc90ca428c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C249/iteration-reports.md",
+      "sha256": "6d3b94df2aa980122c8f92fcc163a9c848e3616e0ca6bee13bf553872fabe9cd"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C249/closure.json",
+      "sha256": "930a29eda31a3cddc23a606d6049b7711f04010d9ba2ff783abd0e0354e9f35b"
+    }
+  ],
+  "owner_output_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "0b0e379c835202ea6446aa29096d05e94206ec2e7d5402e80ea2801f03bb25e9",
+    "AUTONOMOUS_RE_REPORTS.md": "3a4c3cbc5b1bcb30fe75a64911f1b252816d0f88a84036a90bf91a43f64574bd",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "af461c8cdff21d5bf9082764163a427871d47ab3fc38905fb023ef87f0b4ab2c",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "270f7aed065b044b767c6560eec1aefb46e78f985821c238c30a21770eadcc19",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "dcfa0eb5fcf549f637a4926631c73770fd96150f5b8ef97ea88fc41e471e367c"
+  },
+  "recorded_utc": "2026-11-15T21:48:51.045073+00:00"
+}

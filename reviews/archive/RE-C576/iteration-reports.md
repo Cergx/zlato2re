@@ -1,0 +1,9 @@
+<!-- re-reports {"cycle_id":"RE-C576","revision":1,"baseline_iteration":2673,"review_baseline":2673,"N":1,"execution_status":"bounded","operator_session_authorization_required":false,"authorized_starts":1,"counted_iterations":0,"authorized_game_sessions":1,"game_launch_allowed":true,"game_launch_condition":"C576_role_specific_save_pins_exact_build_and_live_gates_pass","planned_game_sessions":1,"game_sessions_max":1,"ordinary_shots_max":1,"automated_shots_max":0,"combat_entries_max":1,"manual_turn_passes_max":1,"next_iteration":2674,"review_by_iteration":2674,"carry_over_starts":0,"carry_over_sessions":0,"reporter_required":true,"loop_allowed":false,"retry_allowed":false,"relaunch_allowed":false,"successor_execution_allowed":false} -->
+
+# Active autonomous RE iteration reports
+
+<!-- re-start {"iteration": 2674, "iteration_id": "Iteration2674", "cycle_id": "RE-C576", "started_utc": "2026-12-04T05:49:40.258263+00:00"} -->
+
+<!-- re-report {"iteration": 2674, "iteration_id": "Iteration2674", "cycle_id": "RE-C576", "outcome": "partial", "body_sha256": "1ec60d1dc832929cb752492be89706fd3622f86fc9a282c83b3890d575ba9473"} -->
+C576 r1/G3: two launches consumed, zero input, 2674 partial. Launch 1 refused at the away-gate (operator present). Launch 2 (extra-authorized) loaded the fresh save but refused at the scene gate: retained C530 refs depict the old scene, the fresh 52ab4d save is a night-desert random encounter (MAD ~35 vs 5). Visual load succeeded (party, bow 50, life 80/80); memory confirmation not reached. Four-pin gate, owner gate, ack-capture path and battery all green. Key correction: scene/space refs must be re-baselined from the fresh save; bolt/tip templates stay valid. Evidence: `evidence/product-iteration-2674.json`. Close, report once, pause; no further launches.
+<!-- /re-report -->

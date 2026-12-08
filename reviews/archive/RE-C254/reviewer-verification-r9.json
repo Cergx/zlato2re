@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-16T05:52:50.273820+00:00",
+  "review": "RE-C254-r9",
+  "scope": "Read-only source, retained artifacts and hashing; no tests/game/build/research rerun",
+  "iteration_ids": [
+    2043,
+    2044,
+    2045,
+    2046,
+    2047,
+    2048,
+    2049,
+    2050,
+    2051
+  ],
+  "outcomes": [
+    "completed",
+    "completed",
+    "completed",
+    "completed",
+    "completed",
+    "completed",
+    "completed",
+    "completed",
+    "completed"
+  ],
+  "canonical_body_hashes_verified_normalized_like_workflow": true,
+  "boundary_sha256": "4708cc729489201b2f6e7d45a12992e6374e09a4aba87a30234307873da8bc51",
+  "boundary_acquired_utc": "2026-11-16T05:48:11.516627+00:00",
+  "progress_joins": {
+    "arrival_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "priest_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    }
+  },
+  "exit_refusal_equal": true,
+  "restart_empty": true,
+  "dead_cleanup_root_lines": [
+    206,
+    211
+  ],
+  "direct_entry_before_refusal_class": [
+    545,
+    549
+  ],
+  "lifecycle_observed_fields": [
+    "root_requests",
+    "roots",
+    "focus",
+    "state",
+    "mainloop",
+    "toplevel"
+  ],
+  "missing_explicit_observers": [
+    "action",
+    "capture"
+  ],
+  "viewed_images": [
+    "01c-control-refused.png",
+    "06-priest.png",
+    "08-journal.png"
+  ],
+  "tests_parent_reported": {
+    "gated": "3 collected, 20.952s reported",
+    "combined": "12 collected, 2 skipped, 70.647s reported"
+  },
+  "limits": [
+    "No retained raw test/lifecycle output beyond report; commands/collection invocation unknown",
+    "Mainloop/Toplevel zero is not an action/capture counter",
+    "Harness cleanup, not product try/finally",
+    "PORT_ONLY; UNMEASURED"
+  ]
+}

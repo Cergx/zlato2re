@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "cycle_id": "RE-C454",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Default independently verifies the actual strategist bridge receipt/result, records the completed review/pending state, runs verify-transition on reviews/transitions/RE-C454-to-RE-C455.json, aligns STATE/NEXT and activates RE-C455. Parent supplies a fresh recorded_utc, then verifies and acknowledges the RE-C454 result before begin2582.",
+  "inputs": [
+    {"path": "reviews/archive/RE-C454/closure.json", "sha256": "b7f3268015864fa7cfd9f8bc053694bccfe409ec7f2349fcd6ad227102eea315"},
+    {"path": "reviews/review-RE-C454-r1.md", "sha256": "55c8b6f87a31eb5fac4fcda242daf6b1ed333af00b54e2c863d249d4b006fdbd"},
+    {"path": "reviews/archive/RE-C454/review-verification-r1.json", "sha256": "8cb98acb2a761bf8c49210846b4b88142cc26923e3fa41f9b2d495b2e7c7996f"},
+    {"path": "reviews/archive/RE-C454/task-plan-r1.md", "sha256": "bfc76477427c390fbba2d440874dcd28854c39c58391f1ee9cdd44a965ac074a"},
+    {"path": "reviews/archive/RE-C454/iteration-reports.md", "sha256": "ef453ef7c276305908b25f2214f8169e626d35ca7440c88dae3d6a4f93d1f830"},
+    {"path": "evidence/product-iteration-2579.json", "sha256": "3716945999bb703d5cd4793614ffe71924833819ee3388bacb879e454946503b"},
+    {"path": "evidence/product-iteration-2580.json", "sha256": "2695ab5811b0da0770f51de69dde02291a7ae33e2a72a620f3a2bdff147d5584"},
+    {"path": "evidence/product-iteration-2581.json", "sha256": "9f7561fb2c60f95c6533ae2e412c170e390c7f5c268075f1853de05333c6bc7e"},
+    {"path": "runs/iteration2581-c454/branch7634/post-readmit.json", "sha256": "105496ed558f647a1f25e4a36ed08b221c7a87bc247babf80ddc4fc5712c2644"},
+    {"path": "runs/iteration2581-c454/branch7634/reward-fresh.json", "sha256": "341265ae0c04e2b37ef92546c591331755a702ab5b2186fd10f6e188f56102d0"},
+    {"path": "runs/iteration2581-c454/branch7635/post-readmit.json", "sha256": "486e4b4720d4e9117ffbe1886e93afd33aa181310914214a4dafa1c8c3852dc4"},
+    {"path": "runs/iteration2581-c454/branch7635/branch7635-fresh.json", "sha256": "0b3187e04a26e796f82c0c5db1e904961af28f4af87797922a31b383e0fff145"},
+    {"path": "replay/input_play.py", "sha256": "e8f268f9f843c099ae621f9ac4d6d33a785b141cbbb875fc2a46604aa38fc85e"},
+    {"path": "tests/test_c386_schema27_journey.py", "sha256": "3588f3364d428dd53097d80151d6a525efa7d78cb35ba8ebaca4d1aa9be52a7c"}
+  ],
+  "required_report_content": [
+    "RE-C454 final r1 CLOSED COMPLETED at3/10 only for the narrow production-Tk same-Toplevel post-Restart lifecycle. Canonical starts/reports2579,2580,2581 are all completed; no failed/interrupted/unfinished start. Seven unused ceiling starts do not transfer. Link reviews/review-RE-C454-r1.md.",
+    "The surviving product change is the gated in-panel Re-admit post-8390 capital control in replay/input_play.py. It reuses the strict fresh capital launch and post-8390 reader; the reached-or-fresh guard and schema26 validators are unchanged. This is UI/session behavior, not new native gameplay, equipment or a new save schema.",
+    "Both schema26 branches7634/7635 retained one inventory Toplevel across Restart/re-admission/valid Load, exact Hero995/sword532x2/P543 MON5 rows/recipients/packaged sword detail/40-native-unit total, wrong-branch refusal preservation and exact same-control retry. Close/reopen creates a new Toplevel by design. Distinct fresh children restored page-free with zero choose calls, unchanged bytes and Commander7644 reopen without regrant.",
+    "Recorded checks, not rerun by the reviewer:2579 focused1 OK13.512s;2580 focused1 OK10.415s and shared2 OK25.953s;2581 C454 2 OK44.561s and shared C450+C453 2 OK28.773s;evidence failures0.",
+    "Limits: production-Tk PORT_ONLY with real widgets, programmatic events and mocked mainloop. The final top-level joined manifest was overwritten by a focused child5852 manifest; per-branch artifacts remain. Branch7634 fresh inventory widgets, unrelated-context refusal, injected preparation failure and full prelaunch source/resource hashes are absent. No physical/native/captured parity, equipment/transfer, P251 child55/Diary, P333, P382/P618 or whole-game completion. Optimization UNMEASURED; no user action.",
+    "RE-C455 r1/G5/N2 is selected with baseline/review baseline2581,next2582,review by2583: after real Restart/re-admission/Load, visibly Save As strict schema26 from both earned branches and resume those exact new bytes in distinct graphical and CLI children with complete inventory/state equality and no regrant. Reuse C454 controls/readers and existing earned inputs; no new schema, launcher/viewer/owner model, manual reward, equipment/transfer, native/captured/physical parity or optimization claim. project_complete:false."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C454-to-RE-C455.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

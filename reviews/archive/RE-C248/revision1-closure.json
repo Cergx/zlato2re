@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C248",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2034,
+  "review_baseline": 2034,
+  "review_budget": 4,
+  "iteration_range": [
+    2035,
+    2035
+  ],
+  "revision_iteration_range": [
+    2035,
+    2035
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2035
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2035,
+      "iteration_id": "Iteration2035",
+      "cycle_id": "RE-C248",
+      "started_utc": "2026-11-15T20:55:15.261163+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2035,
+      "iteration_id": "Iteration2035",
+      "cycle_id": "RE-C248",
+      "outcome": "partial",
+      "body_sha256": "31eef6abc37505e58b843fb9376dde059be48cada88a849351abcdf1efc203d3"
+    }
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "final_interval_iteration_ids": [
+    2035
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "original_acceptance": {
+    "1": "PARTIAL: exact stored producer/frame consumed by blocked refusal, usable native activation-domain/frame unbound; no actual movement route",
+    "2": "UNMET: no source approach or position-gated handoff; diagnostic travel is not exit reachability",
+    "3": "PARTIAL: ordinary blocked refusal frozen31-key state equal; no reached source/preinstall fault with identical successful exit-go retry"
+  },
+  "required_input": "Exact script-bound activation domain of l1_3/tg_exit_L1_2.scr, including native predicate, coordinate frame and actor-point/footprint convention",
+  "next_iteration": 2036,
+  "next_N": 3,
+  "next_review_baseline": 2035,
+  "next_review_by": 2038,
+  "review_path": "reviews/review-RE-C248-r1.md",
+  "review_sha256": "afd54334b4ae1aa5ab57550e607d8a952e34a7185ce8a0b6dce90de8529078ce",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C248/task-plan-r1.md",
+      "sha256": "e807ebea8a20b415c0fc11f3791c9b80de92cae71f751cb0a6253d9d7bb72e6e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C248/iteration-reports-before-r2.md",
+      "sha256": "842d6234b97a79446c6b2f6cbb9d799aaaedb9893d0f1dbc78a71cc9e13d291c"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-15T21:11:17.179452+00:00"
+}

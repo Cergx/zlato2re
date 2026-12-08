@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C444-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C444",
+  "next_cycle": "RE-C444",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2553,
+  "baseline_iteration": 2552,
+  "next_iteration": 2554,
+  "review_by_iteration": 2556,
+  "preserved_iterations": [2553],
+  "review_path": "reviews/review-RE-C444-r1.md",
+  "review_sha256": "0b34d610457b2004e436dc2b895a6f6e780de2626f4fb95adece0fc3713268ab",
+  "disposition_path": "reviews/archive/RE-C444/revision-r1-to-r2.json",
+  "disposition_sha256": "3d2861725310078a149d236edb798ed03e78400306694aa2456026d9f6f65a70",
+  "pre_revision_path": "reviews/transitions/RE-C444-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "01d2c6e811746b15fd8b11e64bbd8ec63e797217be66430b7cff725a6bb69378",
+  "next_plan_sha256": "7e5a348acc4a3ecaa713f74fa3cead412dc693476c6c29d0b5dafa5d2f39c88b",
+  "global_plan_sha256": "af954a64d21ff3dc69a089442d7c8b45da87e67c2371edb74f10ce330753c1c1",
+  "user_actions_sha256": "2f21901cdd0f103caee26406e7571d1293d3f1db70092992cc51c51c453885df",
+  "reports_sha256": "8bcb2e67d97f55db8e40795328ba5d42068456f26b143956d8fd962b6ede6615",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C444/task-plan-r1.md",
+      "sha256": "2061ca7339c3b5d0d79ecdedd26cca1809b4885adc23596c3b2ccc19f9cdeb45"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C444/iteration-reports-r1.md",
+      "sha256": "31702dbe4939fc722f953da50d7f08017d3034f971894ea14f4e9101b5f00d25"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C444/revision-r1-to-r2.json",
+      "sha256": "3d2861725310078a149d236edb798ed03e78400306694aa2456026d9f6f65a70"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "a099244502fec4c3df985ab7924f471554cfa4d57e9f41761278f2ac62d0157a",
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID. Workflow status currently has review:null, so record the completed RE-C444 r1 review/pending state before applying this receipt. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C444-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve start/report2553, its partial outcome, immutable finish body and all archives. Recheck STOP, ownership and live workflow gates before begin2554.",
+  "recommended_state_alignment": "Keep Iteration:2553, mode, STOP/owner/roles and full searchable STATE. Record RE-C444 r1 reviewed PARTIAL at1/10 (PORT_ONLY), same cycle open as r2/G3/N3; canonical start/report2553 remains partial, no failed/interrupted/unfinished IDs, acceptance_met:false, gameplay_target_met:false and project_complete:false. Retain the native 0x05000001 (source,destination,reference,amount) order, handler0x140401dc/primitive0x14048790, three production defects, P553's six-level placement negative and provider+28 0x1404A861 gap with cases_passed:0. Do not promote runtime partial/zero-source, allocation or notification effects. Set the sole Current NEXT to RE-C444 r2/G3/N3 (baseline2552; review baseline2553; cycle1/10; next2554; review by2556): bind the retained P569 node163 -> Hero QST_1_0_123 source-writer lead to P251 nodes427/482 Hero -> L10_2_1.P251_King transfer, repair the existing evaluator/Hero/script-owner transaction, and verify one ordinary child without seeded items. PORT_ONLY; no cycle close, reporter or activation."
+}

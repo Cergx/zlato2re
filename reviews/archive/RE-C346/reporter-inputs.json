@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C346",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C347. Supply fresh parent-clock recorded_utc; acknowledge the verified C346 result before begin 2228.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C346.md",
+      "sha256": "9a464b65facd0b7640ad8872470d78dd0aa893de85b4d96352c98b41b52733db"
+    },
+    {
+      "path": "reviews/archive/RE-C346/task-plan-r1.md",
+      "sha256": "0661c5a3897fd8211944ae1c037d36703ff13c4d2d839330fa2600ea928f4942"
+    },
+    {
+      "path": "reviews/archive/RE-C346/iteration-reports.md",
+      "sha256": "3ea93c716463168a644567f859a474d0a041cbed3525c271e3058b7cabaa25cc"
+    },
+    {
+      "path": "reviews/archive/RE-C346/closure.json",
+      "sha256": "858de3fb27cea698e238a12aac7d4ef8dd580f5454f2d34bb621751b9ea210cb"
+    },
+    {
+      "path": "evidence/product-iteration-2227.json",
+      "sha256": "286c2cebbb937276a679ddd55be0e75befdd70aed169d8ed0a16d55f679e0590"
+    },
+    {
+      "path": "runs/iteration2227-c346/c346-item-show.json",
+      "sha256": "2df28fcbd7995639fbc765e00eb9bdddf645c5820f5a741840817afd6d29bc65"
+    },
+    {
+      "path": "runs/iteration2227-c346/c346-cli.log",
+      "sha256": "d582f5ae645f2bbd958b0e262fd66f7dff817edfe79ae5938fac448a2819c719"
+    },
+    {
+      "path": "runs/iteration2227-c346/c346-control.json",
+      "sha256": "54bf191393dfc203a5262fa53292c792db88c1b6b0b6da5e604a4be43d5f8780"
+    },
+    {
+      "path": "runs/iteration2227-c346/source-bind.json",
+      "sha256": "86d08c6e273a6de19be10091849a9e1cb20680b67eb375a0f670fa8cd1e179c0"
+    }
+  ],
+  "required_report_content": [
+    "C346 final r1 CLOSED COMPLETED at declared PORT_ONLY scope, one completed start/report at 2227; link final review.",
+    "Ordinary walking CLI from earned paid2: P251 offered 13504 from page 13503 publishes rejection 13506; offered 13507 closes with L11_Turbern_King_povtor=2.0; same-session open yields 13510 [13508,12873]. Direct 13505 control closes without L11 and reopens 13503.",
+    "The reached 13504 source path has no inventory predicate, so no producer was needed. Hero rows, P543 recipient, L06/Colonel/P551 and the two ordered requests remain intact; paid2 bytes unchanged. No product code changed.",
+    "No item transfer or exchange, amulet acquisition, installed quest, Konal/Vega travel or native/graphical parity. G4 remains partial; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C346-to-RE-C347.json"
+}

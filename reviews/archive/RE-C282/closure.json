@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C282",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2110,
+  "review_baseline": 2111,
+  "review_budget": 2,
+  "iteration_range": [2111, 2112],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2111, 2112],
+  "final_interval_iteration_ids": [2112],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcome": "PARTIAL: selected-actor replacement and initial-compose fault/retry observed PORT_ONLY; temporal old-work suppression and full fault boundary remain unproved.",
+  "criteria": {"1": "partial: A STOPPED and B page2159/one B-token open retained; no post-deadline A event/index comparison or complete page-open count", "2": "partial: initial compose fault and immediate retry, same A token and named receiver fields; callback identity before/after and full presentation comparison unasserted", "3": "supported for exercised held Stop/progress and Restart/fresh consumer"},
+  "limits": "Reports/evidence overstate callback identity and complete old-page/exactly-once proof. No native timing, occupancy, admission or world parity; optimization UNMEASURED. No earlier-cycle promotion.",
+  "review_path": "reviews/review-RE-C282-r2-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C282/task-plan-r2.md", "sha256": "10883215702a60883ed8c09a42becd6d02b982e67272a6476fe3624526fdaf4c"},
+    {"kind": "reports", "path": "reviews/archive/RE-C282/iteration-reports.md", "sha256": "a254c6f214286db954061dcc6e03079c0b553a8487fed7f56f5063b32df3a568"}
+  ],
+  "prior_revision_archives_preserved": true,
+  "successor": {"cycle_id": "RE-C283", "revision": 1, "baseline_iteration": 2112, "N": 3, "type": "moving-actor position snapshot"}
+}

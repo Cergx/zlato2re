@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C392",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2399,
+  "review_baseline": 2400,
+  "review_budget": 2,
+  "iteration_range": [2400, 2401],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2400, 2401],
+  "final_interval_iteration_ids": [2401],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2400": "partial",
+    "2401": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2400, "iteration_id": "Iteration2400", "cycle_id": "RE-C392", "outcome": "partial", "body_sha256": "e1bbc6f13697408eef47541f5ba8a2d3b24dd6a3c96dde7820b9c343e07948df"},
+    {"iteration": 2401, "iteration_id": "Iteration2401", "cycle_id": "RE-C392", "outcome": "partial", "body_sha256": "60a1cf0b03c22bd797f9d36b76158cebe02face8b8213451b18139d05fb6dfa9"}
+  ],
+  "outcome": "CLOSED PARTIAL PORT_ONLY: C392 retained the exact packaged L3_1_T38_transfer/TDSC/trigger domain. R1 and r2/2401 both stopped before the owned launch because the harness incorrectly required an owned target to be foreground pre-launch. No launch, foreground change, pointer movement, input or capture occurred. Live receiver identity, native T38 activation, L3_2 arrival and actor landing remain unobserved. The port arm did not start; production still performs a resource-level scene switch and sets player=None. R1 recorded one focused test OK0.491s; r2 was a gate probe only. No product code or gameplay was added.",
+  "criteria": {
+    "exact_packaged_t38_domain_pinned": true,
+    "static_client_bridge_retained": true,
+    "native_live_receiver_bound": false,
+    "native_t38_activation_observed": false,
+    "native_l3_2_arrival_observed": false,
+    "native_actor_landing_observed": false,
+    "prelaunch_gate_order_corrected": false,
+    "port_consumer_integrated": false,
+    "port_consumer_acceptance_observed": false,
+    "product_code_changed": false,
+    "native_captured_graphical_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "R2's claimed gate-order correction was not implemented. Evidence2401 and tests/test_c392_t38_receiver.py:56-63 still treat absence of an owned foreground target as a pre-launch refusal. Target image/window/foreground verification is post-launch. This repeated local harness defect is not native-route absence and does not require user assistance.",
+  "limits": "PORT_ONLY static/domain and zero-effect gate evidence only. No native handoff, native/captured/graphical parity, physical pointer, screenshot, actor-retaining port transition, generalized travel/save, installed quest/Diary, P55/Vega/Konal, commerce, equipment/combat or optimization. The eight unused cycle ceiling starts do not transfer.",
+  "evidence": {
+    "2400": {"path": "evidence/product-iteration-2400.json", "sha256": "23b2a019c6bbdf85f6a54f63f524516b73252296519c4ba8dc41fa52cc2e3c18"},
+    "2401": {"path": "evidence/product-iteration-2401.json", "sha256": "0042d8c1be5834400bef2f711dba877cfbf1e7dd2bb89c89831cda90a6fe9f51"},
+    "finish_2400": {"path": "runs/iteration2400-c392/finish-body-r1.md", "sha256": "1ab41d0507d38216e0ffac281508cfa937f2f7b6b5e340c7d33a7571d720984f"},
+    "finish_2401": {"path": "runs/iteration2401-c392/finish-body-r2.md", "sha256": "7a6277067e8ddcbfc25e06bd498e33c5890f5dee93e6ddbadf08db72bebe5381"},
+    "receiver_test": {"path": "tests/test_c392_t38_receiver.py", "sha256": "c84fd054ad78d7d7ed15a09f5db1028e35ab85150b67a61fda2f8768c85ab991"},
+    "travel_test": {"path": "tests/test_travel.py", "sha256": "2e76a347f46b695bee91fa697580084121884a7639f8a0df75c03004b23ec59c"},
+    "travel_reader": {"path": "replay/travel.py", "sha256": "62ca82a934db3a2bedc8c70de869f81d584aabc37105055c4426b184960c1192"},
+    "viewer_caller": {"path": "replay/input_play.py", "sha256": "9e68efe5b618c13ce65d661e2e8d44a1fc931b744e502d972e4f85597d67ee93"}
+  },
+  "review_path": "reviews/review-RE-C392-r2.md",
+  "review_sha256": "ec2624b75b1891a2a98a2da2bf1df66a2e85646b5e616193b862a412636549f3",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C392/task-plan-r2.md", "sha256": "44a20ad5b68835fa557b24f7e110f0390ef4e92ec3a8bb62fa331aac16c553ad"},
+    {"kind": "reports", "path": "reviews/archive/RE-C392/iteration-reports-r2.md", "sha256": "026e2370900149ee40a2435c781e7c4b3c2c1142907953ed407cf85330728159"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C393",
+    "revision": 1,
+    "global_milestone": "G4",
+    "type": "Integrate and verify one exact PORT_ONLY L3_1 to L3_2 consumer with supported actor state",
+    "N": 2,
+    "baseline_iteration": 2401,
+    "review_baseline": 2401,
+    "next_iteration": 2402,
+    "review_by_iteration": 2403
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

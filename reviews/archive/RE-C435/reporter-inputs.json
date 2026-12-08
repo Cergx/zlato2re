@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "cycle_id": "RE-C435",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default independently verifies the actual strategist bridge receipt/result, records the pending review, runs verify-transition on reviews/transitions/RE-C435-to-RE-C436.json, aligns factual STATE/NEXT and activates RE-C436. Parent supplies a fresh recorded_utc, then verifies and acknowledges the RE-C435 result before begin2520.",
+  "inputs": [
+    {"path": "reviews/archive/RE-C435/closure.json"},
+    {"path": "reviews/review-RE-C435-r5.md", "sha256": "2cdf7d8a6a5a487a40567e3a4c2b4d77c89bc15e4a4b91d96f54165eee6a66af"},
+    {"path": "reviews/archive/RE-C435/task-plan-r5.md", "sha256": "84a9685fefbe7d612a963616c38218f2863f24a08cf1902f73f17a3a18fa3e8e"},
+    {"path": "reviews/archive/RE-C435/iteration-reports-r5.md", "sha256": "6ffad066e293cdc47984332748cb0264cd1f28ae020934a7c9f14c07658dbef2"},
+    {"path": "evidence/product-iteration-2519.json", "sha256": "3c405543c36668044574fc654ecc3857d2a46768bcaa301201edf0a392d19919"},
+    {"path": "runs/iteration2519-c435/finish-body.md", "sha256": "df514c5d9c29e69ece12a3b960035779d1c550753a344ed008cdf4dafd2edab5"},
+    {"path": "evidence/product-iteration-2517.json", "sha256": "f4ed8269caf8a53aa4c91c9b3508369aab204ff0740a60e6b98069a2ce6bc236"},
+    {"path": "runs/c255-acq-20261129T134514Z-15728-648400/save-shots/c301-inventory.json", "sha256": "c07b165551cc1c03d047baea728f8149217a0e2059179adeeed805acac998dda"},
+    {"path": "replay/input_play.py", "sha256": "84e8bb039b7e653be56fe150e8e6dd5fb3fb877d442e39bd438046fe45a4011a"},
+    {"path": "tests/test_tk_journey_panel.py", "sha256": "049e2bdf9eb5cf86693d6df0ef516360bde3c9616839a545e42b5974020e504b"}
+  ],
+  "required_report_content": [
+    "RE-C435 final r5 CLOSED PARTIAL (PORT_ONLY); canonical starts/reports2510-2519 all count with final outcome partial (10/10), no failed/interrupted/unfinished start. Link reviews/review-RE-C435-r5.md.",
+    "Retained behavior: one calculated-Journey Hero/recipient inventory Toplevel with real in-window ordinal/kind:reference selector; main-panel item Entry/List items/Item detail, presented Journey preview twin, old caller routes and dead item_var/journey_list_items removed. C301 post-cutover passed 1 OK15.609s with pinned C285 schema16 fixture af8bf549... and retained bracelet25/reference1019 evidence.",
+    "R5 corrected visible-panel actor-moving/photo/control/step-refusal expectations, but the final rerun was SKIPPED by the operator-away idle gate at53.2s; no green final run is claimed. Focused real Entry/button proof for ordinal/reference, duplicate ordinal identity and named missing/malformed/ambiguous/out-of-range refusals with exact state/checkpoint preservation and valid retry remains absent. Earlier paid/Commander/schema26 results are provenance, not a final r5 rerun.",
+    "No native/captured/physical parity, equipment/use/drop/transfer, commerce, new owner model/viewer/route/save schema, P333 continuation or measured optimization. Iterations2514/2516/2518 are review-dispatch/accounting only. G1/G2/G3/G5 and project_complete:false remain PARTIAL/incomplete.",
+    "RE-C436 r1/G3/N3 is selected with baseline/review baseline2519, next2520 and review by2522: green visible-panel and real selector consumers, prove lifecycle identity/failed-Load preservation, and join the complete paid/C301 Toplevel artifact. It is not a rename of the remaining C435 edge. Live recipient-only authored refresh, C426/P333 and native parity remain parked. No user action; optimization UNMEASURED."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C435-to-RE-C436.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

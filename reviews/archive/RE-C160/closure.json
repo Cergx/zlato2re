@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C160",
+  "final_revision": 3,
+  "status": "completed",
+  "outcome": "All four original bounded PORT_ONLY same-level placed-speaker handoff groups accepted: exact discoverable target, earned and restored owner continuity, strict switched-profile refusals, original-profile return/save/fresh resume and transactional source recovery/full consumer envelope.",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1718,
+  "review_baseline": 1720,
+  "review_budget": 3,
+  "iteration_range": [
+    1719,
+    1721
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1719,
+    1720,
+    1721
+  ],
+  "counted_iterations": 3,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1721
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "durable_starts": [
+    {
+      "iteration": 1719,
+      "iteration_id": "Iteration1719",
+      "cycle_id": "RE-C160",
+      "started_utc": "2026-11-06T15:40:09.697473+00:00"
+    },
+    {
+      "iteration": 1720,
+      "iteration_id": "Iteration1720",
+      "cycle_id": "RE-C160",
+      "started_utc": "2026-11-06T16:25:47.556418+00:00"
+    },
+    {
+      "iteration": 1721,
+      "iteration_id": "Iteration1721",
+      "cycle_id": "RE-C160",
+      "started_utc": "2026-11-06T16:34:01.090684+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1719,
+      "iteration_id": "Iteration1719",
+      "cycle_id": "RE-C160",
+      "outcome": "completed",
+      "body_sha256": "7271cebac886fad8989e19a94af59a9c50a2cad5c8b4fcb64b38e8701c721155"
+    },
+    {
+      "iteration": 1720,
+      "iteration_id": "Iteration1720",
+      "cycle_id": "RE-C160",
+      "outcome": "completed",
+      "body_sha256": "e9092379a06b92df8da5f82de960e47be969db9416e24b47d505f03e722bbb65"
+    },
+    {
+      "iteration": 1721,
+      "iteration_id": "Iteration1721",
+      "cycle_id": "RE-C160",
+      "outcome": "completed",
+      "body_sha256": "c4863928dbb20ffad9a430f2c2df396830e3e795aa807a1a7d3256c070d78cdd"
+    }
+  ],
+  "review_path": "reviews/review-RE-C160-r3.md",
+  "review_sha256": "337fe67506b984eea9b68ec7639b574f6b9b845806e4dc88235007ff5e633926",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C160/task-plan-r3.md",
+      "sha256": "eba23928f40437347351aa12bc21777439a48733f93a9e4156de651a10422003"
+    },
+    {
+      "path": "reviews/archive/RE-C160/iteration-reports.md",
+      "sha256": "914a18cbd0764c629e38d50fab45c15c4190f6bd098bdedefd4eff3ff7cdbf4d"
+    },
+    {
+      "path": "reviews/archive/RE-C160/global-plan-before-close.md",
+      "sha256": "7c0399a766bb566226b689b627d9ae830e2d523ff1398f94cdd0f0874f7a4f14"
+    },
+    {
+      "path": "reviews/archive/RE-C160/user-actions-before-close.md",
+      "sha256": "d6e1b97b8efd0d4a3b7794f91fb03ba5149c024a4f25f62b93ae9b9688d5de60"
+    }
+  ],
+  "accepted_groups": {
+    "discoverable_target": true,
+    "earned_continuity": true,
+    "restored_continuity_persistence": true,
+    "transactional_recovery_envelope": true
+  },
+  "capture_paths": [
+    "evidence/product-iteration-1721.json",
+    "runs/iteration1721-c160-evidence/pipe-acceptance-v2.json",
+    "runs/iteration1719-c160-handoff/source-fault-result.json",
+    "runs/iteration1719-c160-handoff/speaker-join.json",
+    "runs/iteration1721-c160-evidence/final-verification.json"
+  ],
+  "unchanged_prior_verdicts": {
+    "RE-C155": "closed_completed",
+    "RE-C156": "closed_completed",
+    "RE-C157": "closed_partial",
+    "RE-C158": "closed_partial",
+    "RE-C159": "closed_completed"
+  },
+  "limitations": [
+    "Explicit calculated PORT_ONLY admission; no native proximity/movement/item action/quest/native save/RNG/world parity.",
+    "Actual variables{} and requests[] retained; no new nonempty-variable producer.",
+    "Scoped exact-coordinate cardinality guard and actual found0 control; ambiguous duplicate-position runtime not observed.",
+    "Healthy11592 does not send speakers/8391/inventory; reviewed discovery and current-product fault4284 provide those complementary earned observations.",
+    "Whole project incomplete; optimization UNMEASURED."
+  ],
+  "verification": "Reviewer read-only retained raw/state/hash/source joins and workflow status, no tests/build/runtime/research/delegation. Parent focused40/full923 total OK with8 skips.",
+  "recorded_utc": "2026-11-06T16:42:24.089025+00:00"
+}

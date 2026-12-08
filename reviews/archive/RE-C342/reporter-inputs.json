@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C342",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C343. Supply a fresh parent-clock recorded_utc; acknowledge the verified C342 result before begin 2224.",
+  "inputs": [
+    {"path": "reviews/review-RE-C342.md", "sha256": "df759ad0574a40f8d380689987a5b410b293c4b01872ebf50d50cebaaa6a113f"},
+    {"path": "reviews/archive/RE-C342/task-plan-r1.md", "sha256": "ac1c909e914079326281c71683454eab331cc4a941c4b7ae91952abbf68a363f"},
+    {"path": "reviews/archive/RE-C342/iteration-reports.md", "sha256": "9c33bfe1cbcc4857468c36872e7552760fe53519c64d1cef37df0b069ea27c2d"},
+    {"path": "reviews/archive/RE-C342/closure.json", "sha256": "531518cfdda142df752e1be9ef2ee0eece54d03c002e2e30e247bdf9ded03d7a"},
+    {"path": "evidence/product-iteration-2223.json", "sha256": "d5e846e6ea48a934a415f9a0ef335cf8ec47b485ff4b05e77ef5d9aa752a8bf6"},
+    {"path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid-return.json", "sha256": "be1be2559ce6f68664e19ebdf4fb7f990c5b7ce6fede2b6b75eabe1aa366752a"}
+  ],
+  "required_report_content": [
+    "C342 final r1 CLOSED PARTIAL (PORT_ONLY); one completed iteration 2223. Link the final review.",
+    "The paid cave-side Commander return saves both schema22 phases with P543/P540 pins, 812×995, 532×1 and sole P543 recipient5. Held one-read Loads restore both and clear the ledger on the unpaid input. Actual 7651 and 7645 continue without another payment or item/quest effect.",
+    "Amount4 reaches the named guard, preserving the sampled state, exit selector, photo and rejected bytes; the original paid2 succeeds in the same panel. A separate non-GUI resume reader plays paid2 through 7651.",
+    "Held Loads lack a contrasting position and the full foreground/focus/pump envelope was not established. No native/captured or world-save parity; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C342-to-RE-C343.json"
+}

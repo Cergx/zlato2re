@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "pre_revision_inputs_preserved",
+  "transition_id": "RE-C214-r5-to-r6",
+  "cycle_id": "RE-C214",
+  "cycle_closed": false,
+  "recorded_utc": "2026-11-12T10:11:42.214990+00:00",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C214/task-plan-r5.md",
+      "sha256": "d51301cfdf1fdaabb9bebf5bb42f4406756f251ad8afaea3fe8839e5d6bed276"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C214/iteration-reports-before-r6.md",
+      "sha256": "c2f5f39b76146641875739855dd8c88db76aadceb800a2cb37e280f459ded02c"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C214/global-plan-before-r6.md",
+      "sha256": "d29679d2e686b89b9fdb57983261d5f5f5e0d74dc194f9a854c26450341f31d6"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C214/user-actions-before-r6.md",
+      "sha256": "1b2ace2109392c95357d2454a31522759f2f24edae46d0201cddb3672ea21596"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C214/revision5-closure.json",
+  "disposition_sha256": "7cdfedabc3450d555f46e205c42b2d54203737598de447ecad43115939b1fabd",
+  "audit_path": "reviews/archive/RE-C214/reviewer-verification-r5.json",
+  "audit_sha256": "f8009f8f543ac4688a482a50d4115b5bbd18d6d8d48d6fa232902230dab733d6",
+  "workflow_status_sha256": "fc6bd50916bfa3dbf2dea33276e202aec39b2ec764b8b048b87246ca75fbc089",
+  "history_before_sha256": "97c313d7df8fed3dce557786f026b39aa10616bc69cbdd71069fab65ff805ffb",
+  "preserved_iterations": [
+    1935,
+    1936,
+    1937,
+    1938,
+    1939,
+    1940
+  ],
+  "reporting_before": null,
+  "review_pending": {
+    "status": "pending",
+    "cycle_id": "RE-C214",
+    "reason": "RE-C214 r5 checkpoint review due at1941 (cycle6/10, baseline1934/review1938). Iteration1940 fixed walk-mode owner-only schema3 Load requiring a journey entry: now installs owner at reachable commander without page; actual --walk legal process proves outside/outside-project/open-page Save refusals and schema3 1583B save/restart/load. main25924/556,reader18528/483,explicit25752/10,legal10700/26;1075 spans;42 pins;verifier14/14;controls29/29;tests192/192 in568.758s. Full finite declaration/all-read pairs remain incomplete; criterion3 partial, criterion1 improved. No new schema/XY/world/native parity; PORT_ONLY; optimization UNMEASURED. Desktop paused.",
+    "agent_id": null
+  },
+  "next_iteration": 1941,
+  "new_review_baseline": 1940,
+  "new_N": 3
+}

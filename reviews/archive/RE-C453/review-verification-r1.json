@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C453",
+  "revision": 1,
+  "review_path": "reviews/review-RE-C453-r1.md",
+  "review_sha256": "d8700207dd9b9ccae85857cb9424b34b9801db9c5523888631cb9982d80008eb",
+  "method": "Selective source/test/artifact reads, JSON event comparison, SHA-256 recalculation and byte comparison only. No tests, builds, game, debugger, input, capture, activation, reporter, agent or git mutation.",
+  "checks": {
+    "archive_plan_byte_identical": true,
+    "archive_reports_byte_identical": true,
+    "two_canonical_body_hashes_match_finish_bodies": true,
+    "source29_hash_match": true,
+    "saved_branch7635_hash_match": true,
+    "wrong_branch7634_hash_match": true,
+    "iteration2577_and2578_saved_bytes_identical": true,
+    "rendered_route_and_reply_order": true,
+    "sole_sword_delta_at_7646": true,
+    "no_owner_committed_request_ledger_delta_at_7635": true,
+    "visible_save_selects_strict_post_8390_profile": true,
+    "held_wrong_branch_refusal_source_asserts_state_selector_file_preservation": true,
+    "valid_same_control_retry_restores_saved_state": true,
+    "held_and_fresh_pids_distinct": true,
+    "fresh_restore_page_free_at_saved_walker": true,
+    "fresh_choose_calls_zero": true,
+    "fresh_document_unchanged": true,
+    "held_dismissed_and_fresh_restored_declared_state_equal": true,
+    "fresh_inventory_rows_recipients_detail_total_exact": true,
+    "cross_cycle_c451_c453_inventory_artifact_equality": true,
+    "commander7644_reopen_no_regrant": true,
+    "current_test_and_product_source_hashes_match": true
+  },
+  "artifact_sha256": {
+    "manifest_2577": "4e6d74f66c4bc41b477b854b8439797137e90ae2c27f99aa26544b4fa478b4df",
+    "branch7635_2577": "ed7555037f059edc977cca6537f0b72c87def49266deb4fb84b162dc4f47de7d",
+    "manifest_2578": "21530cb4843725d34ead0a832e43c88d9645ddc367d130e559e3f0ba6615bab9",
+    "branch7635_2578": "98ec5cf909f9610b43fb00303c421dcdcd4a6c460a068c1447e373f297fdc94f",
+    "branch7635_fresh_2578": "483bb450c04a0a8eeb56c1daa296323cad5c591c0c6055462c8096c26aabcf60",
+    "c451_inventory_comparator": "47d98725e6a333e6063cbf50f9647992ec2ddb4de64388061da7f7fdfbec08ac"
+  },
+  "source_sha256": {
+    "replay/input_play.py": "d2d12cd7a97290ff6649c8770f7e46da4904cb66e0b83f68cdd07cd9bde46643",
+    "replay/placed_terminal.py": "933bf585428e263ada76fa6a16f4ff0b1229768193e84cae1b06fa5f4e96bf30",
+    "replay/placed_checkpoint.py": "5d7d1ccdc2c126076e34650b2ce943c9a8d968ceed9f33b60ed849485b806c6b",
+    "replay/placed_session.py": "c212a90740cd9950ff817b8481ac45428c4e33917edd75f5bc73a5df2ac27c8c",
+    "tests/test_c386_schema27_journey.py": "a4116cf77f832e14a9011ecedc1abe26aacd3e6f8b447577967c86b742b6b0b9"
+  },
+  "limits": "The C453 fresh recipient/detail checks use substrings and literals, the held branch7635 child does not open its inventory Toplevel, and exact complete inventory equality is a reviewer comparison against the earlier C451 artifact. The manifest contains one post-run test source hash rather than a prelaunch full source/resource set. No strict-harness, full-resource-census, universal-state-equality, physical/native parity or test-rerun claim."
+}

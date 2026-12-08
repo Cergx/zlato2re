@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C392",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2399,
+  "review_baseline": 2400,
+  "review_budget": 2,
+  "iteration_range": [2400, 2400],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2400],
+  "final_interval_iteration_ids": [2400],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2400": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2400, "iteration_id": "Iteration2400", "cycle_id": "RE-C392", "outcome": "partial", "body_sha256": "e1bbc6f13697408eef47541f5ba8a2d3b24dd6a3c96dde7820b9c343e07948df"}
+  ],
+  "pre_revision_sha256": {
+    "task_plan": "2d0afb6f58ea5f837a1f385f492b4d3877d15cf8ebf0c0f93c3c10415fa410bb",
+    "reports": "f52e5ac6c4e49040fadb5ee26bfd82521db901b239a60b9ca36376a6d8f8f95c",
+    "global_plan": "6deb9b32ce9c5a291b9bf808f1beaefb06b35739353446f558113f635ebb8306",
+    "user_actions": "b7852905316aa53998ec8b556727e37a6199f374e91ceac6ce7063ed2bce532a",
+    "global_plan_history": "2ff20b3e3e04bb88d14e38ea53b7078e19a0f38e42e9b357676776c0b046c718"
+  },
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C392/task-plan-r1.md", "sha256": "2d0afb6f58ea5f837a1f385f492b4d3877d15cf8ebf0c0f93c3c10415fa410bb"},
+    {"kind": "reports", "path": "reviews/archive/RE-C392/iteration-reports-r1.md", "sha256": "f52e5ac6c4e49040fadb5ee26bfd82521db901b239a60b9ca36376a6d8f8f95c"}
+  ],
+  "evidence": {
+    "2400": {"path": "evidence/product-iteration-2400.json", "sha256": "23b2a019c6bbdf85f6a54f63f524516b73252296519c4ba8dc41fa52cc2e3c18"},
+    "finish_2400": {"path": "runs/iteration2400-c392/finish-body-r1.md", "sha256": "1ab41d0507d38216e0ffac281508cfa937f2f7b6b5e340c7d33a7571d720984f"},
+    "current_test": {"path": "tests/test_c392_t38_receiver.py", "sha256": "c84fd054ad78d7d7ed15a09f5db1028e35ab85150b67a61fda2f8768c85ab991"},
+    "receiver_manifest": {"path": "runs/iteration2400-c392/receiver-binding.json", "sha256": "695fc16f2bbf2f64693e94f3c3086f1f167de5395475e88df2a0000e2b6326e0"},
+    "client_bridge_evidence": {"path": "evidence/native-client-tdsc-consumers-20260916.json", "sha256": "e4574694945d7ca912fd1893a5067d87df5e9da2921443aa324b527e7b5e97f0"}
+  },
+  "corrections": "R1 verifies the exact packaged T38 domain but its test does not decode or assert the retained Client service-slot/geometry/activation bridge; CLIENT_SHA is the evidence JSON hash, not the Client binary. The native probe's nonzero-HWND/PID predicate does not establish target image identity. No live receiver, native handoff or actor landing was obtained. R2 corrects the pre-launch foreground check and decouples background port integration while preserving the original native-plus-port acceptance. Canonical report, evidence and finish body remain verbatim.",
+  "successor": {
+    "cycle_id": "RE-C392",
+    "revision": 2,
+    "global_milestone": "G4",
+    "N": 2,
+    "baseline_iteration": 2399,
+    "review_baseline": 2400,
+    "next_iteration": 2401,
+    "review_by_iteration": 2402
+  },
+  "review_path": "reviews/review-RE-C392-r1.md",
+  "review_sha256": "4c226ab2f2ae2f92be925acd3e4624dda6701f37f8f28ec4cff8265a4aceea1a",
+  "reporter_required": false,
+  "reports_reset": false
+}

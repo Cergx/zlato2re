@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C459",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "strict_harness_acceptance_met": false,
+  "project_complete": false,
+  "outcome": "R2 PARTIAL. The sole drive callback ran, the physical child opened Journey and Inventory, retained the exact two Hero rows and closed Inventory. Its bad-path action left the Entry on the original valid path; declared refusal, valid retry, Commander reopen/Dismiss and Save As did not execute as accepted phases. Same outcome remains open under r3.",
+  "baseline_iteration": 2592,
+  "superseded_review_baseline": 2594,
+  "superseded_review_budget": 1,
+  "final_interval_iteration_ids": [2595],
+  "review_baseline": 2595,
+  "review_budget": 2,
+  "next_iteration": 2596,
+  "review_by_iteration": 2597,
+  "iteration_range": [2593, 2595],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "cycle_started_iteration_ids": [2593, 2594, 2595],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {"2593": "completed", "2594": "partial", "2595": "partial"},
+  "canonical_reports": [
+    {"iteration": 2593, "outcome": "completed", "body_sha256": "37fdd0772ef541cc38be0f1a690d39fdb9e3a0f78c8f00f6f123f73b4adfc394"},
+    {"iteration": 2594, "outcome": "partial", "body_sha256": "6fde05a7620e541297f1160b3c587797a0a7bd484548f2dc826f11b45cba9a99"},
+    {"iteration": 2595, "outcome": "partial", "body_sha256": "4e96a2ea832b08c2e6e746b346ba02a6dfea2052e0f49d66feb49e96bc04e2a1"}
+  ],
+  "first_missing_predicate": "Before pressing Load, the actual checkpoint Entry must own keyboard focus and read back the exact wrong path, delivered as gated real input. Same-Toplevel held inventory and exact unchanged valid retry remain required.",
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C459/task-plan-r2.md", "sha256": "246d38dbd5fb84c80d425038f097a93f11b13f56130e54b309da197d3cdc7dd7"},
+    "reports": {"path": "reviews/archive/RE-C459/iteration-reports-r2-to-r3.md", "sha256": "e4785c003e9ae9f6255b56608b40f78ed6117e1038d50039a8ef7b948f40b125"}
+  },
+  "evidence": [
+    {"path": "evidence/product-iteration-2595.json", "sha256": "2afd18c0491a419d3c46500db1d3c01230ce1f24578861098bd73b91723c2d9c"},
+    {"path": "runs/iteration2595-c459/physical.json", "sha256": "31531ff429b0d80593974239fb0e6b93e4c679df7af5492dc1fcf5b56bc0e609"},
+    {"path": "runs/iteration2595-c459/restored.png", "sha256": "3f9786542a006f84c608fd32b191ae18e1f340961b28fd58f39261bef34b197d"},
+    {"path": "runs/iteration2595-c459/manifest.json", "sha256": "644fd3a297b62205d14dd3571b2f464ab76d48bdabfb096053084fab398c4dfb"}
+  ],
+  "artifact_limits": "One restored PNG digest and exact Hero row strings; no complete held-view, wrong-load attempt with bad path, phase screenshots beyond restore, physical Save, independent readers of physical output or physical process/source joins. Two green method-level gate controls are not an observed zero-delivery real run. Reviewed driver source is not pinned by the r2595 manifest.",
+  "operational_bottleneck": "Input delivery and readback in the bounded harness, not an observed production checkpoint defect. Optimization unmeasured."
+}

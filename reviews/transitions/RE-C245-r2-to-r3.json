@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C245-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C245",
+  "next_cycle": "RE-C245",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2027,
+  "review_by_iteration": 2030,
+  "next_iteration": 2028,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 2024,
+  "old_review_baseline": 2026,
+  "old_review_budget": 3,
+  "iteration_range": [
+    2025,
+    2027
+  ],
+  "revision_iteration_range": [
+    2027,
+    2027
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2025,
+    2026,
+    2027
+  ],
+  "review_path": "reviews/review-RE-C245-r2.md",
+  "review_sha256": "298fdaf7fe4a04f4635615503b4fd30a409c139985e65c85094121f8635456c7",
+  "disposition_path": "reviews/archive/RE-C245/revision2-closure.json",
+  "disposition_sha256": "a8798c65a5ed5019b618faf9d4b3f543d9b7fe34f48a204e036eae2ca225e11b",
+  "next_plan_sha256": "9bae97517e52c7b07509ea0a08fbbfc250ab255a2cb5f09c7b8a57045c3f9a5d",
+  "global_plan_sha256": "ed0f9eb67a930d1eb4461c6ae30506ec7f0cc57cfaca6be8e1dcefe54d1b28f1",
+  "user_actions_sha256": "09d71413857794b25702ce675b00df26f0acf53eb2130e4a1e17f3ff0fdd8726",
+  "reports_sha256": "00c75584ccd608318dfa97f6b6a3ccf95836bc5c0a444d06c48bf0ebd0764141",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "801693ff1a7d523070522d8213bbade33ce7d4cc673988e6f16501ed0e54ebef",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C245/task-plan-r2.md",
+      "sha256": "bb508a694d6d7ed15bad0ac62f5f757bd50a380ef5bdc8533e36451c132d1990"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C245/iteration-reports-before-r3.md",
+      "sha256": "12fe39c8f90c6861c5e6cd8b92cd17bbe89ba5e58ac901dcc5609d62bb589fe4"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C245/revision2-closure.json",
+      "sha256": "a8798c65a5ed5019b618faf9d4b3f543d9b7fe34f48a204e036eae2ca225e11b"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "path": "reviews/archive/RE-C245/global-plan-before-r3.md",
+      "sha256": "f530e020a323f67468d230c01e0985c0287131063d043577d69d5c4d9c4d2e56"
+    },
+    {
+      "path": "reviews/archive/RE-C245/user-actions-before-r3.md",
+      "sha256": "c8a2188b8f58d0b6c267cc3f6e6d9bd909c9f5aed745474638f0432f5731b698"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C245-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "3bc6fd3e7906c8923b53864f571a6aababd5ac7e15ec8279dcd7a3376dc8bf28",
+  "audit_path": "reviews/archive/RE-C245/reviewer-verification-r2.json",
+  "audit_sha256": "09760d34b53612fbb0ec24fe293fad1eb37823ac924a15108d2ad7fd24187573",
+  "preservation_verified": {
+    "verbatim_plan_and_report_archives": true,
+    "all_start_report_bytes_preserved": true,
+    "original_acceptance_and_boundaries_bytes_preserved": true,
+    "global_deferred_history_unchanged": true,
+    "history_prepend_preserves_all_old_bytes": true,
+    "workflow_status_unchanged": true,
+    "state_unchanged": true,
+    "same_cycle_baseline_retained": true,
+    "preserved_ids_exact": [
+      2025,
+      2026,
+      2027
+    ],
+    "all_write_paths_guarded": true
+  },
+  "parent_required": "Independently verify bridge role/identity/success/actual usage/nonempty result and verify-revision. Align STATE with factual correction retaining Iteration2027/history/lessons/all three starts, then revise NOT activate. No closure/reset/reporter. This receipt does not verify specialist role execution.",
+  "recommended_next": "RE-C245 r3/G5/N3, next2028/review by2030; finish SAME earned-main document lifecycle with fresh-state Load/catch-time state+bytes/immediate retry/named refusals/exact diary/passive startup/Restart newly parsed action. PORT_ONLY; UNMEASURED.",
+  "recorded_utc": "2026-11-15T13:33:02.362514+00:00"
+}

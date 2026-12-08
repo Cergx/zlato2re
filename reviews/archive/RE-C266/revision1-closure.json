@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C266",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2077,
+  "review_baseline": 2077,
+  "review_budget": 4,
+  "iteration_range": [
+    2078,
+    2078
+  ],
+  "revision_iteration_range": [
+    2078,
+    2078
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2078
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2078,
+      "iteration_id": "Iteration2078",
+      "cycle_id": "RE-C266",
+      "started_utc": "2026-11-17T09:45:33.880697+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2078,
+      "iteration_id": "Iteration2078",
+      "cycle_id": "RE-C266",
+      "outcome": "completed",
+      "body_sha256": "03410652a538b56b05b857afe2b3a9ced467dc995b038c96d916df88443d06b7"
+    }
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "late_begin_iterations": [],
+  "final_interval_iteration_ids": [
+    2078
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "next_iteration": 2079,
+  "next_N": 3,
+  "next_review_baseline": 2078,
+  "next_review_by": 2081,
+  "criteria": {
+    "1": "SUPPORTED at exercised graphical PORT_ONLY scope; explicit admitted context, current commander offered reward, exact packaged handoff/current P543 in one session.",
+    "2": "INCOMPLETE: original checkpoint3 sword Item detail uninvoked and post-read Dismiss re-render lacks paid-state preservation join before Restart; recipient equality aliases live dictionary. No product double-debit observed.",
+    "3": "SUPPORTED for detached inspect owner/ledger/page/replies plus photo/choice IDs: after-real pair preparation fault, pre-raise exact callable restoration and immediate same-button995/1/5 success."
+  },
+  "reason": "Same original earned paired-payment outcome: execute retained sword Item detail and actual re-render with detached995/sword1/recipient5 preservation before Restart/fresh offered play. No new subsystem or cycle.",
+  "review_path": "reviews/review-RE-C266-r1.md",
+  "review_sha256": "d3428331088f1f70ab747f74aa6bd767498475aef3cb53752598cf99c00324f4",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C266/task-plan-r1.md",
+      "sha256": "f6e81d388417c0460ddd72bc2967059ed8efb45a921624220a64dfef998a537c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C266/iteration-reports-through-2078.md",
+      "sha256": "fa6d94abe8aaf35098410f71345a6d55b41eef947ad5488e0d30b2fd4ee03675"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C266/global-plan-before-r2.md",
+      "sha256": "6f1b76c793b9a993fd44f30ea6b77e5c6d72a967a1cb23f205b5b2f13a2aa08f"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C266/user-actions-before-r2.md",
+      "sha256": "1ffe68665df3b476ecfd22b34adcda7cec67650b9339ba2df0c545774b00646e"
+    }
+  ],
+  "verification_path": "reviews/archive/RE-C266/reviewer-verification-r1.json",
+  "verification_sha256": "046ffede480f03a83e597f234d439c9d2eea258bc69c000ed0de1e7c2fd5e8e7",
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-17T09:57:25.503192+00:00"
+}

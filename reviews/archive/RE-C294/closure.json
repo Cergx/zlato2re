@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C294",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2135,
+  "review_baseline": 2136,
+  "review_budget": 1,
+  "iteration_range": [2136, 2137],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2136, 2137],
+  "final_interval_iteration_ids": [2137],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "outcomes": {"2136": "completed", "2137": "completed"},
+  "outcome": "COMPLETED PORT_ONLY: the selected priest's scheduled arrival and offered reply remain playable on the repaired build. A reached first-page compose failure retains the arrived position and frame and allows the same selected Go to retry without movement.",
+  "criteria": {
+    "1": "supported: selected authored priest, 16-step scheduled approach, presented final movement chunk, nearest identity and opened page joined to the first-page compose fault; reverted behavior has a hidden page and false opening",
+    "2": "supported: reached first-compose refusal, endpoint and installed photo retained, no hidden page or pending callback; immediate same-Go zero-step retry publishes one page and consumes an offered reply",
+    "3": "supported: unfaulted 16-step scheduled arrival on the repaired build, visible 5224 and consumed 568; retained owner, overrides, ordered requests, diary and rows agree with the earned and repaired references"
+  },
+  "limits": "PORT_ONLY; r2 test-only. Normal timer/event cardinality is source-derived, not separately serialized. No full same-run pre-Go snapshot, native/captured admission, physical input, native timing, general publication recovery or optimization claim.",
+  "review_path": "reviews/review-RE-C294-r2-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C294/task-plan-r2.md","sha256":"c5737a23ce300e331f03424dbb7d5411f63527ca011bca53ec8ffcbaa1543206"},
+    {"kind":"reports","path":"reviews/archive/RE-C294/iteration-reports.md","sha256":"27bbb05793e50a19c9ac13da7e091fe0cad9ceafe0adb76666061b5c058f1f65"}
+  ],
+  "successor": {"cycle_id":"RE-C295","revision":1,"baseline_iteration":2137,"N":3,"type":"bounded scheduled exit handoff recovery"}
+}

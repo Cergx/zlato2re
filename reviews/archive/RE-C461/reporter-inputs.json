@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "cycle_id": "RE-C461",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default records pending C461 and binds the verified strategist result; verify transition, align STATE/NEXT and activate C462. Parent supplies fresh recorded_utc and verifies/acknowledges C461 reporting before begin2603.",
+  "inputs": [
+    {"path": "reviews/archive/RE-C461/closure.json", "sha256": "5c5ba67c968c0d7b26f2204e77279ee4c3bd5448ca2b7fddae78bbabbdb10127"},
+    {"path": "reviews/review-RE-C461.md", "sha256": "2f3e8f9090d0915171972773b442e22ad2a3263ed4baf27512b6b613f47d420c"},
+    {"path": "reviews/archive/RE-C461/task-plan-r1.md", "sha256": "e36ad951a2924a43100e963788e629d45c5cfbe10a80d51fb8ad7910c036d36d"},
+    {"path": "reviews/archive/RE-C461/iteration-reports.md", "sha256": "5eccd6a6835e9ad7fb47ce0187eac2a4cca142a229b7b3df80b48a21a386a9ac"},
+    {"path": "evidence/product-iteration-2602.json", "sha256": "b82d19e5a2394295d021f0c999948dafdadc5b93175be064272f96c11a041eb2"},
+    {"path": "runs/iteration2602-c461/before-repair.json", "sha256": "648294579cdec89f4b6f85a502aa486a6634f4f10443ac630c1ab58c10645acd"},
+    {"path": "tests/test_c461_resize.py", "sha256": "cfb07cd39b3752b2853af6fffd577b28ed059525505b0f62da3bccdc175ad0af"}
+  ],
+  "required_report_content": [
+    "C461 r1 CLOSED PARTIAL at 1/10. Sole completed report/start2602 was durably recorded late; no unfinished starts, nine unused ceiling starts do not transfer. Link the review.",
+    "The actual 640×480 Journey had unmapped replies. Existing controls now scroll; both reply centres hit and one programmatic 7645 invocation closed 7644 with only committed L12 1→2. Input document digest unchanged; Go mapped after resize back. No new game rules.",
+    "Not full acceptance: only centre hits, no full containment/readability or other constrained actions/marker check; live-state snapshots can alias. PORT_ONLY, no physical click, native/captured/admitted parity or measured optimization. No user action or whole-game completion.",
+    "C462 r1/G4/N3 (2603–2605) is a new target, not implemented: fresh Journey L3_1→L3_3 actual scheduled mask arrival and first P333 close in the same panel. No schema28 preload."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C461-to-RE-C462.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

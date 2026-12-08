@@ -1,0 +1,9 @@
+<!-- re-reports {"cycle_id":"RE-C584","revision":1,"baseline_iteration":2678,"review_baseline":2678,"N":1,"execution_status":"paused","operator_session_authorization_required":true,"authorized_starts":0,"counted_iterations":0,"authorized_game_sessions":0,"game_launch_allowed":false,"planned_game_sessions":0,"game_sessions_max":0,"next_iteration":null,"review_by_iteration":null,"carry_over_starts":0,"carry_over_sessions":0,"reporter_required":false,"loop_allowed":false,"retry_allowed":false,"relaunch_allowed":false,"successor_execution_allowed":false} -->
+
+# Active autonomous RE iteration reports
+
+<!-- re-start {"iteration": 2679, "iteration_id": "Iteration2679", "cycle_id": "RE-C584", "started_utc": "2026-12-04T10:24:58.063413+00:00"} -->
+
+<!-- re-report {"iteration": 2679, "iteration_id": "Iteration2679", "cycle_id": "RE-C584", "outcome": "partial", "body_sha256": "b3e94e787da9ee10f76b2b610b148d915e68ac3b219c7274dc144d27eeefe8e4"} -->
+C584 r1/G3: one iteration 2679, partial. Single authorized launch on the fresh slot1 copy (52ab4d): load admitted, combat entered via one Space, worn frame confirmed, then first blocker at observers attach — the calc turn-observer cannot co-attach while the cost observer holds the game (Windows: one debugger per process; DebugActiveProcess refused, exit 1). Zero provoke shots, no retaliation join; turn observer never armed. Inputs: 3 menu/load clicks + 1 Space, all pre-shot. Wall time 65.7 s; 11 captures; cost-observer tokens ARM 27 + LOAD_SLOT0 + READY, no COST_CMP; saves/settings/HKCU untouched; game left open per order. Offline fix applied in-run-dir after the session (sequential observers, C582 pattern): 14-branch replay incl. provoke-second-shot green, full battery 0 failures, pins rebuilt, shared tree at HEAD; awaits a fresh launch authorization, none used here. Evidence: `evidence/product-iteration-2679.json`. Close, report once, pause; no second launch.
+<!-- /re-report -->

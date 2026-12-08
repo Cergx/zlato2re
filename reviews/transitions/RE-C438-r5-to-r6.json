@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C438-r5-to-r6",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C438",
+  "next_cycle": "RE-C438",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2535,
+  "baseline_iteration": 2528,
+  "next_iteration": 2536,
+  "review_by_iteration": 2536,
+  "preserved_iterations": [2529, 2530, 2531, 2532, 2533, 2534, 2535],
+  "review_path": "reviews/review-RE-C438-r5.md",
+  "review_sha256": "9b355194495c66b89940ab687d1a5ac55dbcbbb1844d05e956f47aa4c03d5e02",
+  "disposition_path": "reviews/archive/RE-C438/revision-r5-to-r6.json",
+  "disposition_sha256": "a54027da4ef7905d14483719f5f16b7b39bc386391a9c5425ea9c37842100e8f",
+  "pre_revision_path": "reviews/transitions/RE-C438-r5-to-r6.pre-revision.json",
+  "pre_revision_sha256": "61a06458108629c80b7acf6a59dbb08174077da15db62416404072aa94db8dd8",
+  "next_plan_sha256": "d03c0adcd514a53bb70a03321bf4754a2cc8d6610f0592e3a697a87c40795083",
+  "global_plan_sha256": "f66a10625dfa9c935a4dcbd07ac5227144ec896e6c0434d5c943cdb90ee07337",
+  "user_actions_sha256": "29598d50323b338dc95a42e26f509b5e084d2ec784a2f293f20ce7f015904051",
+  "reports_sha256": "09b799611feb3191a82c39ac7b396a9d69fa579694727841e3eceef7e7785088",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C438/task-plan-r5.md",
+      "sha256": "f52e9df1070fd3a3f72174dc259c99f4353d9a8c117213ed029d616d97e25e53"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C438/iteration-reports-r5.md",
+      "sha256": "0867bf9017e1f7eddbeacf431a1bc4d55c843f59d08f08110aa57d6b4cd4fe7a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C438/revision-r5-to-r6.json",
+      "sha256": "a54027da4ef7905d14483719f5f16b7b39bc386391a9c5425ea9c37842100e8f"
+    }
+  ],
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and record the pending RE-C438 review. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C438-r5-to-r6.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2529-2535, every immutable finish body and all prior archives; all seven starts remain counted. Recheck STOP, ownership and live workflow gates before begin2536; review by2536.",
+  "recommended_state_alignment": "Keep Iteration:2535, mode, STOP/owner/roles and searchable STATE. Record RE-C438 r5 reviewed PARTIAL at7/10 (PORT_ONLY), canonical starts/reports2529 partial,2530 partial,2531 completed,2532 partial,2533 completed,2534 completed,2535 completed, no failed/interrupted/unfinished IDs, acceptance_met:false and project_complete:false. Retain producer PID21440/reader PID18608/parent10716, actual13497→9015→13499→close→open13503→dismiss→save behavior, checkpoint d77889d89cd57d4876eb0e2894038e2b5a383cfe0d1b84a00ed8549a31fbbbee, exact current root48/child56/absent child55/empty Diary/requests/owner/recipient/scalars, named refusals and 19 true booleans. Correct the publication claim: producer.stdout raw SHA47a1321420e5ec1df68e5c23bbbc9666eb3a01d01cb5bf93003f939864d2ba1a and reader.stdout raw SHA9eb837d1c4bd7fc7df59fa4ca6f141b5a6e8542a4a12a534921cfcb360415b43 do not match declared LF-text hashesff153acf... and34711ada.... The page predicate omits13497/close/dismiss/save, counts are hardcoded3/4, complete exact state is not asserted at every boundary, and reread omits source values/stderr/checkpoint bytes. No product change or focused test rerun in r5. Set sole Current NEXT to RE-C438 r6/G4/N1: start2536 only, review by2536, byte-exact stream/source/checkpoint joins and strict all-boundary acceptance for the existing ordinary P251/schema23/fresh-reader route. Native absent-root allocation, full child55/Diary and native parity remain UNOBSERVED/parked. No activation/reporter."
+}

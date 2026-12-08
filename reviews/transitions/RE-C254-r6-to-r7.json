@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C254-r6-to-r7",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C254",
+  "next_cycle": "RE-C254",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2048,
+  "review_by_iteration": 2051,
+  "next_iteration": 2049,
+  "current_revision": 6,
+  "next_revision": 7,
+  "baseline_iteration": 2042,
+  "old_review_baseline": 2047,
+  "old_review_budget": 3,
+  "iteration_range": [
+    2043,
+    2048
+  ],
+  "revision_iteration_range": [
+    2048,
+    2048
+  ],
+  "cycle_started_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2043,
+    2044,
+    2045,
+    2046,
+    2047,
+    2048
+  ],
+  "review_path": "reviews/review-RE-C254-r6.md",
+  "review_sha256": "9993d1c642af812e19a6295bd6e823257b64067477034fb3d097aa5a5e093c20",
+  "disposition_path": "reviews/archive/RE-C254/revision6-closure.json",
+  "disposition_sha256": "d699064f848598e19eb7475eeeab3db5379242802a7e71c1ff0ea5bc589bd84a",
+  "next_plan_sha256": "2981588d5bdd19df8eca1c122809704079c5e0c885c17f7b4a3cdc3ba1f80387",
+  "global_plan_sha256": "305ae9d7b36bb303f5f71e27913cd84e23f0df139e5d0879b7ee6dec3356ae1a",
+  "user_actions_sha256": "e8f3315417bd377f324675b295b838c64a263e8a600656bd4d32bdaa9cec2619",
+  "reports_sha256": "8a6fe65354efaca173630356641f469263203727d6ad9002e823bb89163cec64",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "d934c02359a457dba01bd8e35b862f9b26aeb76cc759292bd705c4c50a7e7303",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C254/task-plan-r6.md",
+      "sha256": "a49c89a81bd1b4d035282baef6dc2cbc188f14f1f5b44c686d30e193dc4c53c2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C254/iteration-reports-before-r7.md",
+      "sha256": "ffa5ee8377278dad4f35ec17ec4471cd0d481ff31b361c92bfa4f3673eb23825"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C254/revision6-closure.json",
+      "sha256": "d699064f848598e19eb7475eeeab3db5379242802a7e71c1ff0ea5bc589bd84a"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C254/global-plan-before-r7.md",
+      "sha256": "d84469cd3117b5b21078b1baf4473123fc933f5efe8a8a661078e856525ae8a4"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C254/user-actions-before-r7.md",
+      "sha256": "bae7077acd181b6d16151e87a4014d4dfc6769b4226b6c523be0ba2e3bed53e4"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C254-r6-to-r7.pre-revision.json",
+  "recovery_sha256": "2a097e11d55448f4c271560bd8547482498e0a69f937e2b2e6ee097b68e9e255",
+  "reviewer_verification_path": "reviews/archive/RE-C254/reviewer-verification-r6.json",
+  "reviewer_verification_sha256": "87340273ec2a1419c85beff5d7c616d249e72d09b79e4e60838cf808bc5fc0b6",
+  "preservation_verified": {
+    "preimages_byte_equal_before_edits": true,
+    "canonical_start_report_suffix_byte_equal": true,
+    "full_history_prior_bytes_retained_as_suffix": true,
+    "workflow_status_untouched": true,
+    "preserved_iterations": [
+      2043,
+      2044,
+      2045,
+      2046,
+      2047,
+      2048
+    ]
+  },
+  "parent_required": "Verify specialist bridge exact role/definition/identity/success/actual usage/nonempty result and verify-revision; align STATE2048/full searchable history/lesson high-water/sole NEXT, then revise NOT activate. No reporter. This receipt does not prove role execution.",
+  "recommended_next": "RE-C254 r7/G6/N3 next2049/review by2051 before2052: finish SAME criterion4 envelope; fresh existing zoom/activation gate, ONE deterministic pre-effect terminal refusal with no root/focus/activation/callback/capture, ONE post-root/pre-mainloop setup exception with actual owned-root destruction. Narrow changed-consumer checks; reuse r9 gameplay evidence, new directory only if affected. No matrix/new subsystem.",
+  "recommended_state_corrections": "Keep Iteration2048 COMPLETED. Six starts2043–2048 and late2043 preserved; cycle6/10/four remaining, final r6 interval1/3. Criterion1/2 and substantive3 supported PORT_ONLY;4 PARTIAL. Root cleanup registration/fresh focus repaired structurally, but deterministic refusal/setup-failure cleanup explicitly unexecuted; zoom still ungated. Button restore BEFORE raise source-supported; identity assertion after mock context exit; finite print_inspect+parent Player projection, not full hidden model. Old same-page redraw retry replaced by retained offered play. R9 acquisition05:20:28Z vs evidence12:30Z recording; expected source literals not consumed-byte identity. Append alignment without rewriting canonical evidence/reports.",
+  "limits": [
+    "PORT_ONLY direct callbacks/widgets, not physical/native input; text Inventory/Journal; old inert unexposed state.",
+    "Native input/landing/collision/timing/audio/world-save UNKNOWN; full suite unrun; optimization UNMEASURED.",
+    "C248 PARTIAL1/3,UNMET2; C252 COMPLETED PORT_ONLY; C253 BLOCKED; earlier verdicts unchanged.",
+    "No user-only prerequisite; STOP/mode/owner/roles/sole OMP driver unchanged."
+  ],
+  "recorded_utc": "2026-11-16T05:26:26.656607+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C281",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Parent verifies bridge and transition, aligns STATE and activates; dispatch one verified C281 reporter with fresh parent-clock recorded_utc before C282 work.",
+  "inputs": [
+    {"path": "reviews/review-RE-C281-r2-close.md", "sha256": "0e1e10195421ff3d12879616b2cf4afa68faad4273bdc518cbb6c437655e3e50"},
+    {"path": "reviews/archive/RE-C281/closure.json", "sha256": "b8c00a98365d3b89a9330cb50e1322a436e21d56b75df3c132fcf86050077f7c"},
+    {"path": "reviews/archive/RE-C281/task-plan-r2.md", "sha256": "02c452763278ccb5f551c7f3655ac6f89756889bae48780d284f7ff0ab79f3ff"},
+    {"path": "reviews/archive/RE-C281/iteration-reports.md", "sha256": "ca64a82271be1cc67c5d168dba104b51a945e98502abd8a5e6796aa3d6af5947"},
+    {"path": "evidence/product-iteration-2109.json", "sha256": "69099f867399192111a6e6a52776e57e62a0009f6c72f0850e185c3aca7ac559"},
+    {"path": "evidence/product-iteration-2110.json", "sha256": "fe67600a5d127d2298e14a8ecf3b10968e1e02b85bdb67bcb988a6f379f3eb74"}
+  ],
+  "facts": [
+    "C281 COMPLETED at 2110, two completed starts; finite paid journey PORT_ONLY, no earlier-cycle promotion.",
+    "Sorted-list paid owner guard rejects a controlled duplicate at actual Load; immediate file bytes and inspected session/photo/choices retained. No ordinary-user creation or native save claim.",
+    "Valid paid identity and walker join to Load, Counter exact Hero rows and recipient survive offered P543 nonpayment; same-valid-file retry after separate decode fault, Restart/fresh retained.",
+    "Retained paid walker 1830,2497 differs from Restart status 2400,1125; test does not explicitly assert inequality. Set-only distinction source-inspected; no mutation run. Prior evidence2109 byte claim was unproven until 2110.",
+    "Paid GUI 1 OK 64.077s; full suite not rerun. Optimization UNMEASURED; native world/commerce parity unsupported."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C281-r2-to-RE-C282.json"
+}

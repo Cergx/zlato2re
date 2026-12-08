@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C161",
+  "final_revision": 2,
+  "status": "completed",
+  "outcome": "All four original bounded PORT_ONLY packaged cross-level round-trip groups accepted: discoverable real route/entry and separate destination dialogue, earned/restored Hero continuity, strict destination Save/Load refusals and original-profile return/fresh persistence, full raw consumer envelope and same-child source recovery.",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1721,
+  "review_baseline": 1722,
+  "review_budget": 3,
+  "iteration_range": [
+    1722,
+    1723
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    1722,
+    1723
+  ],
+  "counted_iterations": 2,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1723
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "durable_starts": [
+    {
+      "iteration": 1722,
+      "iteration_id": "Iteration1722",
+      "cycle_id": "RE-C161",
+      "started_utc": "2026-11-06T16:45:38.206296+00:00"
+    },
+    {
+      "iteration": 1723,
+      "iteration_id": "Iteration1723",
+      "cycle_id": "RE-C161",
+      "started_utc": "2026-11-06T17:27:29.955211+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1722,
+      "iteration_id": "Iteration1722",
+      "cycle_id": "RE-C161",
+      "outcome": "completed",
+      "body_sha256": "f3ad86d9b6a7902a74599333b1d7d69b9f05d0376649900836d2299e1c27ef49"
+    },
+    {
+      "iteration": 1723,
+      "iteration_id": "Iteration1723",
+      "cycle_id": "RE-C161",
+      "outcome": "completed",
+      "body_sha256": "634a6396d68e6d646415688afd7b6b34812e28c252384ceb9bd7383aaf28f0ac"
+    }
+  ],
+  "review_path": "reviews/review-RE-C161-r2.md",
+  "review_sha256": "c3b96d054e5025af1786c27d26a69f30870961453c466283858325ab758ceea0",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C161/task-plan-r2.md",
+      "sha256": "40af780009e15fe2a27b753dd07fe0cd2f2966a43ec3892b2d6ce9935536ac85"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C161/iteration-reports.md",
+      "sha256": "e8ce20f20c8caa2ca260340b31ea5c93f6b55c49cbc073109dc143aa3ce1c846"
+    }
+  ],
+  "accepted_groups": {
+    "1": "Exact discoverable packaged outgoing/reverse entries and separate P552 source page/reply/text.",
+    "2": "Same ordinary earned owner through destination/return/commander.",
+    "3": "Distinct resumed route, separate destination refusals, return Save and fresh reader without7629.",
+    "4": "Complete input/output identities, whole-state/file refusal pairs, known-real wrong-source and physical-source rollback/exact same-path restoration/same-child retry."
+  },
+  "capture_paths": [
+    "evidence/product-iteration-1723.json",
+    "runs/iteration1722-c161-travel/pipe-acceptance.json",
+    "runs/iteration1722-c161-travel/source-fault-result.json",
+    "runs/iteration1722-c161-travel/route-join.json",
+    "runs/iteration1722-c161-travel/final-verification.json"
+  ],
+  "unchanged_prior_verdicts": {
+    "C155": "CLOSED COMPLETED",
+    "C156": "CLOSED COMPLETED",
+    "C157": "CLOSED PARTIAL",
+    "C158": "CLOSED PARTIAL",
+    "C159": "CLOSED COMPLETED",
+    "C160": "CLOSED COMPLETED"
+  },
+  "limitations": [
+    "Explicit PORT_ONLY travel/admission only; no native trigger/proximity/movement/actor spawn/world save.",
+    "Actual carried overrides{} and requests[]; no nonempty producer/quest-effect claim.",
+    "Strict original-profile schema3 persistence only; no destination world-save compatibility.",
+    "Whole project incomplete; optimization UNMEASURED."
+  ],
+  "verification": "Reviewer independently inspected retained raw streams, complete state/file pairs, product/source/observer hashes and accounting; no tests/build/runtime/research/delegation. Parent focused42/full925 total OK with8 skips.",
+  "recorded_utc": "2026-11-06T17:31:25.418709+00:00"
+}

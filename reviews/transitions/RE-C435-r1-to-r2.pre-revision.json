@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_preimage",
+  "cycle_id": "RE-C435",
+  "recorded_utc": "2026-11-29T13:04:16Z",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "state_high_water": 2512,
+  "review_status": null,
+  "review_agent_id": null,
+  "review_assignment": "runs/iteration2512-c435/review-assignment.md",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "pre_revision_sha256": {
+    "task_plan": "9c873fee6047cc9b2aa9c83ad4856ed47803033ca3b8a04e47ac3b0d4cbaa751",
+    "reports": "b0674b93db2a708c28c16390ba3582556277170f7da396a5ae4c7a1e742e6eaa",
+    "global_plan": "ae5f8ebd0c17d49389d9255e153e7f3dd3147c9ded67b9aa83b1ba110eb5b45c",
+    "user_actions": "7689376066460341e9a665ee2ae53be8e61c307f3f2bc07952c9f82c5741a777",
+    "global_plan_history": "7214145ce981cb7f5e0fbd7cdd149b8b24ee6c707b8b5cb7d68aa222a1bb4ab3"
+  },
+  "planned_archives": {
+    "task_plan": "reviews/archive/RE-C435/task-plan-r1.md",
+    "reports": "reviews/archive/RE-C435/iteration-reports-r1.md",
+    "closure": "reviews/archive/RE-C435/revision-r1-to-r2.json"
+  },
+  "accounting": {
+    "baseline_iteration": 2509,
+    "superseded_review_baseline": 2509,
+    "superseded_review_budget": 3,
+    "final_interval_iteration_ids": [2510, 2511, 2512],
+    "review_baseline": 2512,
+    "review_budget": 2,
+    "iteration_range": [2510, 2512],
+    "counted_iterations": 3,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 7,
+    "cycle_started_iteration_ids": [2510, 2511, 2512],
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "outcomes": {
+      "2510": "partial",
+      "2511": "partial",
+      "2512": "partial"
+    }
+  },
+  "workflow_note": "reviews/workflow-status.json has review:null and status decision:review_due. The parent must bind and independently verify this specialist execution before applying the revision. No RE start, cycle close, activation, REPORTS reset or reporter is created by this review."
+}

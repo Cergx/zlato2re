@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C311",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Verify specialist execution and transition, align STATE and activate C312. Dispatch one C311 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2181.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C311-r1-close.md",
+      "sha256": "ecc70b1dcf5ffbdfaf7eda598d502ef08818cca35fec73d01ce4f1798aaeb768"
+    },
+    {
+      "path": "reviews/archive/RE-C311/task-plan-r1.md",
+      "sha256": "09f9ae074d3e5616adc4a47772ced0d51ae8dbe747c2301ec522d42881a24c82"
+    },
+    {
+      "path": "reviews/archive/RE-C311/iteration-reports.md",
+      "sha256": "58876e72a27102d7cc4ee1fd6183351dd6b57ef905f91bde4a299ecf6a632b4b"
+    },
+    {
+      "path": "reviews/archive/RE-C311/closure.json",
+      "sha256": "ae59b8d2570fba3f3852666ffbdce331de6a41f72091add1eb97fa199145ec2a"
+    },
+    {
+      "path": "evidence/product-iteration-2180.json",
+      "sha256": "6a7d81597d366a807585971e2443878662ea488dcaa915d8324a6638cd2ab350"
+    },
+    {
+      "path": "runs/c255-acq-20261119T213537Z-6904-703100/save-shots/c311-prefix.json",
+      "sha256": "f6c6910df0e8303e9834d89dfebc14a396515272de2a6b8f409e946318318157"
+    },
+    {
+      "path": "runs/c255-acq-20261119T213647Z-23540-180600/save-shots/c311-arrival.json",
+      "sha256": "532bf2041f556530881fa1a667c51b3cde8dd77e55ec6c1ed0d6cd00be254471"
+    },
+    {
+      "path": "runs/c255-acq-20261119T213728Z-14060-412000/save-shots/c311-normal.json",
+      "sha256": "e969e51509b765e464a78edc606600380caa7658a0b9dbc6e5d604fb52adfffe"
+    }
+  ],
+  "required_report_content": [
+    "RE-C311 r1 CLOSED COMPLETED PORT_ONLY; one completed start, 2180. Cite the review.",
+    "Old final-arrival exit_rows refusal left a MOVING token and escaped callback. Repair shows refusal and retains reached l1_2 position, frame, exit choice and checked progress, with timer cleared and no callback error.",
+    "Same Approach without Stop or reselection hands off once to l1_1 and offered guardian2237/2238 plays; bracelet and diary are retained. Separate normal positive-step handoff. No new area or native/physical/captured parity; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C311-to-RE-C312.json"
+}

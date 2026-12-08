@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C582",
+  "transition_receipt": "reviews/transitions/RE-C582-to-RE-C583.json",
+  "dispatch_only_after": "Default independently verifies and binds the strategist bridge, verifies the receipt, aligns the sole STATE NEXT at 2677 and activates C583 for accounting only. Dispatch exactly one C582 reporter using fresh parent-clock recorded_utc; verify content and acknowledge, otherwise retain pending. No C581/C583 report or prior redispatch. Stay paused.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {"path":"reviews/archive/RE-C582/closure.json","sha256":"c598eba3bc9cd1adda8a8c19adbb8cd29608946735cbfbb454334baacf80b013"},
+    {"path":"reviews/review-RE-C582.md","sha256":"6b9ce2b739f88cd64d2b8959ad4e2ef30a08ef8376c19811c9e5612c1f9b26fb"},
+    {"path":"reviews/archive/RE-C582/task-plan-r1.md","sha256":"d0e4adcc09114df3083998d117e8068595412601720c45b65d240fc7488b2418"},
+    {"path":"reviews/archive/RE-C582/iteration-reports.md","sha256":"ffca9e3e1a651eb0d53c7f8b29026a7ca6440a1dcdf01536257c106c0b9fb09b"},
+    {"path":"evidence/product-iteration-2677.json","sha256":"bc70bc393b8ed179506e574b7fcfc2c2a63e56fecf9cc086502d2c1c185697b5"},
+    {"path":"evidence/product-iteration-2672.json","sha256":"47b0064dc2ac7d6a705ef5ac7d117a60fe182c9d79312d67914a89704e049526"},
+    {"path":"runs/iteration2677-c582/live/result.json","sha256":"cad969fd0f2f0d3dca9d7c7d329c6006c42abf184fe9480c9f880583b7cbded6"},
+    {"path":"runs/iteration2677-c582/live/cost-observer/hits.jsonl","sha256":"93ffd8b54f5c066d2fcb5d1ea4267e1ab560dfd41219721da6231eeb1efa6e31"},
+    {"path":"runs/iteration2677-c582/live/10-hero-pre.png","sha256":"2d6c260501a06518913eec91703c8d5dd6c9a389fd6cca5888163bc222265f83"},
+    {"path":"runs/iteration2677-c582/live/10-hero-aim.png","sha256":"8c4e356eb2aea610c4046eea1a0c8a4f7131607f570801149312bff002ae5181"},
+    {"path":"runs/iteration2677-c582/live/11-hero-post.png","sha256":"61ed5ad3fa800dcd366639c67187934821e9f2538648b3cfa04f1c3dea66aa0d"},
+    {"path":"runs/iteration2677-c582/offline.log","sha256":"dfa34f4bdd19e3e41e138eea83a84178a60c1ebf33d988e2165172210a0be5d0"},
+    {"path":"runs/iteration2677-c582/build-pins.json","sha256":"4dd837ed9e189234918cca27c4823177f5f052f3ce1e444e501b0467848d1c58"}
+  ],
+  "required_report_content": [
+    "One short Russian summary: C582 r1/G3 closed partial at 1/1 (2677, canonical iteration completed); link the review and live evidence.",
+    "Game-confirmed separately: the fourth authorized attempt delivered one scene LMB at the confirmed Ilon body point after loading and one Space; three prior attempts produced no shot. Server cost 12 equals AP spend (38→26), bolts 50→49, Ilon LIFE 99→82; operator confirmed the hit. No direct branch-destination trace; turn passing unobserved, not a game refusal. The classifier's 11 is not a measured cost (aim frame reads 16).",
+    "Offline only: body-click/moved-target replay supports the exercised scope, not the full planned matrix; the two offline ledger hashes disagree with retained files. No port behavior or native/port parity added.",
+    "Give work through canonical finish and closing-to-ready separately from the transition receipt; the latter excludes activation and reporting. Use fresh parent-clock recorded_utc from the assignment verbatim.",
+    "One C582 result then C583 administrative pause: no starts, sessions, carry-over, own result, relaunch, retry, successor execution or /loop. C581 had no reporter and prior acknowledgements stand."
+  ]
+}

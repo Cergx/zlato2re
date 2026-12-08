@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C316",
+  "final_revision": 5,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2185,
+  "review_baseline": 2189,
+  "review_budget": 2,
+  "iteration_range": [2186, 2190],
+  "counted_iterations": 5,
+  "cycle_started_iteration_ids": [2186, 2187, 2188, 2189, 2190],
+  "final_interval_iteration_ids": [2190],
+  "cycle_hard_max": 10,
+  "late_begins": [2189, 2190],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2186": "completed", "2187": "completed", "2188": "completed", "2189": "completed", "2190": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: scheduled stale A no longer advances MOVING B in the deliberate dispatch control; the two reached refusal paths retain A in the observed projections, and the same B click completes seven steps and offered Priest play. Exact refusal, ordinary callback retirement and desktop joins are incomplete.",
+  "criteria": {
+    "1": "Supported for scheduled cross-route dispatch: pinned historical comparisons, r4 manual stale-A control advances B 0 to 1, fixed B unchanged, current A positive 1 to 2. Not a naturally delivered Tcl race or isolation of the identity check from the state check.",
+    "2": "Partial: A token/window goal/photo and timer field survive registration refusal; A advances. Reached photo refusal retains A and the pending ID set. Candidate compose counter is live-slot-dependent; exact scene/Player, goal/RGBA/Tcl comparison and named candidate ID/info are absent.",
+    "3": "Partial: same B click from [3894,607], final index 7 at [3834,583]/[319,64], only B marker and actual 5224/568 with checked carried progress. No live A sample after the final pump, identity-linked trace through its former due bound or full desktop gate proof."
+  },
+  "limits": "Generated Tk, one held calculated fixture, PORT_ONLY. No native/captured admission, natural race, physical input, new authored content, whole G2 completion or measured optimization. No rerun by reviewer.",
+  "review_path": "reviews/review-RE-C316-r5-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C316/task-plan-r5.md", "sha256": "dcdf89be634d54ef8f006ee4219ecb47fb3aab424159c3b422943f89c27a6496"},
+    {"kind": "reports", "path": "reviews/archive/RE-C316/iteration-reports.md", "sha256": "c7d0142db9a4885e42ddf7986ed68f8a0d6653568ac2cd9e158e25c7e8ca01ab"}
+  ],
+  "successor": {"cycle_id": "RE-C317", "revision": 1, "baseline_iteration": 2190, "N": 3, "type": "Calculated Journey scheduled actor movement chunk recovery"}
+}

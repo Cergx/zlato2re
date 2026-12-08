@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C593-to-RE-C594",
+  "closed_cycle": "RE-C593",
+  "next_cycle": "RE-C594",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "observed_accounting": {
+    "baseline_iteration": 2683,
+    "review_baseline": 2683,
+    "N": 1,
+    "started": [
+      2684
+    ],
+    "started_utc": "2026-12-04T20:06:15.621688+00:00",
+    "reported": [
+      2684
+    ],
+    "report_outcome": "partial",
+    "unfinished": [],
+    "unreported": [],
+    "consumed_launch_attempts": 0,
+    "consumed_game_sessions": 1,
+    "canonical_report_mtime_utc": "2026-12-04T20:23:17.004604Z",
+    "canonical_report_body_sha256": "8473285ed945c33b257891a6e0138a1578f1272ba5fe19c41304e9008bc471e2"
+  },
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C593",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C593",
+      "reason": "RE-C593 N1 spent: combat admitted, attach refused on proven DR debris, sampler vacuity found and fixed offline; close partial 1/1",
+      "agent_id": null
+    },
+    "reporting": null,
+    "c593_result_present": false,
+    "c594_result_present": false
+  },
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C593/task-plan-r1.md",
+    "reviews/archive/RE-C593/iteration-reports.md"
+  ],
+  "history_preimage_length": 2130421,
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "bd149ccd2a4d53c86b435a19948b0fa8cbe895416f38de7bfd28f3d8fdbde397",
+    "AUTONOMOUS_RE_REPORTS.md": "2194ff3f062ee1b3140f8af29c2ba36fd75651d3314c168bf685aeb1251a2a87",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "b55c5f750ddc3e3093eee1d987709341a4c6cf09fbd934477a292485caf30ccb",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "572a05265a1496e471bfd54c8bacdee4b6a8258779980cf86f2535b73db37fca",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "ea711673053b84f03a3938c927647c19dbebd1e2609e8bb1d139c825e6206703"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "d4ed8f720ca0d37238902d9bfa5f8dc98f32e8c4d0a640d906913143e7c285ab",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "abdf768a4b1f60e0a4987d1ac5481551e545fdff96cd191bc90754225b2295cf",
+    "reviews/workflow-status.json": "2be700e7008b6d7f08afc8eaef9d0cae498802e3c58d3eb22a9a28b29e0d4d24",
+    "evidence/product-iteration-2684.json": "7d983f9cb6788e2dddcc5b6fe9a655306e402b0cb20a390ff3230902cb4d3209",
+    "runs/iteration2684-c593/review-assignment.md": "0bb44929e899b06a7768e948e8756e1944d7ff11c309de3bb5c827bb14f007fe",
+    "runs/iteration2684-c593/live/result.json": "872b5de1f8d5be7942a3f0c387106e68877f7ce34f87e3780cb6f811eda3aaae",
+    "runs/iteration2684-c593/live/turn-observer/hits.jsonl": "63b12722e2d0a1d23fcebf1244670690155f046616d50996c45d84ac33d2bf2b",
+    "runs/iteration2684-c593/offline.log": "6d51098769acf4a46534d95d678a17aff2956ed0ca36e9927c6aa1e215cc212c",
+    "runs/iteration2684-c593/build-pins.json": "de49b3dbb71d9b8e223f380ed4d4bffd2875b5cd1b5292741f0c3ce9bce61781",
+    "runs/iteration2684-c593/results-before.md": "abdf768a4b1f60e0a4987d1ac5481551e545fdff96cd191bc90754225b2295cf",
+    "runs/iteration2684-c593/iteration-report.md": "8db9eb09cd9df9390b2a310a81ce4a92fb68f898b0cb89e447dd38e65b8d4924"
+  }
+}

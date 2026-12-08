@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C476",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "Bounded packaged-source check materially invalidated the scoped ordinary paid P251 Diary route: it found no reachable authored never_7 enable or never root writer on that closure. The intended installed localized row was not earned; no product behavior was added.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "narrow_playable_outcome_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2622,
+  "review_baseline": 2622,
+  "review_budget": 3,
+  "iteration_range": [2623, 2623],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2623],
+  "final_interval_iteration_ids": [2623],
+  "outcomes": {"completed": [], "partial": [2623], "failed": [], "interrupted": [], "research-only": []},
+  "canonical_reports": [
+    {"iteration": 2623, "iteration_id": "Iteration2623", "cycle_id": "RE-C476", "outcome": "partial", "body_sha256": "07e10509969476446c41b1a40819723cf7450003a42c204670f1e733c163c080"}
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "retained_behavior": "PORT_ONLY prior paid P251 close/reopen: calculated root48/child56, child55 absent and Diary empty. C476 is source-only; it did not replay the route, change code or add native observations.",
+  "first_missing_predicate": "Ordinary authored StageEnable(never,never_7) admitting child55 before P251 completion. The known StorylineQuestEnable(never) is outside the same paid closure; a stage-first registration alone is not a Diary root.",
+  "optimization": "unmeasured",
+  "review_path": "reviews/review-RE-C476.md",
+  "reporter_inputs_path": "reviews/archive/RE-C476/reporter-inputs.json",
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C476/task-plan-r1.md", "sha256": "b4ee9abca6b87ed427291f0036cbf04ba47988c850075e01af871067189e3a4a"},
+    "reports": {"path": "reviews/archive/RE-C476/iteration-reports.md", "sha256": "324ca1b8020e000410981c04c547262f46d62f9e6567561fc744c39eceaa4961"}
+  },
+  "successor": {
+    "cycle_id": "RE-C477",
+    "revision": 1,
+    "global_milestone": "G4",
+    "type": "Authored P253 Diary writer and terminal integration",
+    "baseline_iteration": 2623,
+    "review_baseline": 2623,
+    "N": 3,
+    "next_iteration": 2624,
+    "review_by_iteration": 2626,
+    "target": "Earn the P253 never_11 stage through an authored ordinary paid2 branch, join independently supported Diary root admission and read the exact installed localized row after close. No synthesized quest state."
+  }
+}

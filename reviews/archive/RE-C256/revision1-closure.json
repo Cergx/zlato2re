@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C256",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2058,
+  "review_baseline": 2058,
+  "review_budget": 4,
+  "iteration_range": [
+    2059,
+    2059
+  ],
+  "revision_iteration_range": [
+    2059,
+    2059
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2059
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2059,
+      "iteration_id": "Iteration2059",
+      "cycle_id": "RE-C256",
+      "started_utc": "2026-11-16T10:14:07.728206+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2059,
+      "iteration_id": "Iteration2059",
+      "cycle_id": "RE-C256",
+      "outcome": "completed",
+      "body_sha256": "a83b9e04c2aa068fe1b5014ecb01ca99bbd7bd488e2c4c522222dce9a21fd312"
+    }
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "late_begin_disclosed": [],
+  "final_interval_iteration_ids": [
+    2059
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "next_iteration": 2060,
+  "next_N": 3,
+  "next_review_baseline": 2059,
+  "next_review_by": 2062,
+  "review_path": "reviews/review-RE-C256-r1.md",
+  "reason": "Supported graphical route/endpoints and reached compose recovery retained; immediate-onward detached full progress/identity boundary and one stale-selection refusal still unobserved. Bind current output and offered guardian key.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C256/task-plan-r1.md",
+      "sha256": "0073632b813cc64606fe6f5943670f7c23aa73a1046deb3c391986eaa99c6096"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C256/iteration-reports-r1-pre-revision.md",
+      "sha256": "dfd1b665385c725f8a51ff6e8cef0cc6f7bab13aef1ab848d94c91369f70e42d"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global",
+      "path": "reviews/archive/RE-C256/global-plan-r1-pre-revision.md",
+      "sha256": "a7e9d7e9e0ddf9a364470661e8b34ab2c9f95e210253d34a2be0650319cb7432"
+    },
+    {
+      "kind": "actions",
+      "path": "reviews/archive/RE-C256/user-actions-r1-pre-revision.md",
+      "sha256": "7a17b392036cd2ddac601fd782e088791f43f21996e281056af0ab8b82fd0a7d"
+    }
+  ],
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-16T10:26:34.983278+00:00"
+}

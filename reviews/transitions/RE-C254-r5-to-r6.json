@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C254-r5-to-r6",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C254",
+  "next_cycle": "RE-C254",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2047,
+  "review_by_iteration": 2050,
+  "next_iteration": 2048,
+  "current_revision": 5,
+  "next_revision": 6,
+  "baseline_iteration": 2042,
+  "old_review_baseline": 2046,
+  "old_review_budget": 3,
+  "iteration_range": [
+    2043,
+    2047
+  ],
+  "revision_iteration_range": [
+    2047,
+    2047
+  ],
+  "cycle_started_iterations": 5,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2043,
+    2044,
+    2045,
+    2046,
+    2047
+  ],
+  "review_path": "reviews/review-RE-C254-r5.md",
+  "review_sha256": "dc622b295a098500f6dc56c7e77c1a2ca66db86655c00b73f3af48ca55ed7222",
+  "disposition_path": "reviews/archive/RE-C254/revision5-closure.json",
+  "disposition_sha256": "cf0ce5bd49839f55aebc028226c45f02a63a675c63102639b61be87569722ce0",
+  "next_plan_sha256": "a49c89a81bd1b4d035282baef6dc2cbc188f14f1f5b44c686d30e193dc4c53c2",
+  "global_plan_sha256": "d84469cd3117b5b21078b1baf4473123fc933f5efe8a8a661078e856525ae8a4",
+  "user_actions_sha256": "bae7077acd181b6d16151e87a4014d4dfc6769b4226b6c523be0ba2e3bed53e4",
+  "reports_sha256": "8171da4abc166dbfb502db3a38f1cac0ab3df7ae046c45bc5d43bf82d691de4c",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "76bdf774188fe6e0119b8fd691beea3df7d771720bb4e39101fcebd3fde30f41",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C254/task-plan-r5.md",
+      "sha256": "a48a83d4d38fbcaf83f972fa7ed03de7011613f58f7a74d1a634acb576d530cb"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C254/iteration-reports-before-r6.md",
+      "sha256": "0c45cfa869d791377e1233ee30fb25068d7294eabbef32c57750fafaadb3c417"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C254/revision5-closure.json",
+      "sha256": "cf0ce5bd49839f55aebc028226c45f02a63a675c63102639b61be87569722ce0"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C254/global-plan-before-r6.md",
+      "sha256": "37d4d9ff213945925b8aff5f4afb13ea2716bb5088b33bc64e63e3a140906c22"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C254/user-actions-before-r6.md",
+      "sha256": "a7bb7f6d16256725d134a17118e06601bf4a790094289f36514f556e5f9dae41"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C254-r5-to-r6.pre-revision.json",
+  "recovery_sha256": "de6294438b391c5c1acb6af57b2a18ec62c377d93eaf440c7ce2a6ab76d164d7",
+  "reviewer_verification_path": "reviews/archive/RE-C254/reviewer-verification-r5.json",
+  "reviewer_verification_sha256": "8211f178a2564d751a9d6bd64a9627d51c9e266a65933f86d208a65dadb3ecb3",
+  "preservation_verified": {
+    "five_field_earned_arrival_priest_join": true,
+    "exit_refusal_projection_equal": true,
+    "restart_diary_null_rows_empty": true,
+    "five_starts_and_reports": true,
+    "archives_byte_identical": true,
+    "canonical_start_report_tail_byte_identical": true,
+    "old_global_history_bytes_preserved": true,
+    "deferred_global_ledger_unchanged": true,
+    "pending_review_untouched": true,
+    "new_plan_reports_metadata_match": true
+  },
+  "parent_required": "Verify specialist bridge exact role/definition/identity/success/actual usage/nonempty result and verify-revision; align STATE2047/full searchable history/lesson high-water/sole NEXT and append factual corrections, then revise NOT activate. No reporter. This receipt does not prove role execution.",
+  "recommended_next": "RE-C254 r6/G6/N3 next2048/review by2050 before2051: finish SAME root-to-cleanup and nonempty control-fault acceptance boundary; immediate root cleanup/fresh actual activation gate, deterministic pre-effect refusal and bounded setup-failure cleanup; exact Button restoration BEFORE raise, affected model/player bracket and retained offered callback play, narrow checks/one fitted route in new directory. No new game subsystem.",
+  "recommended_state_corrections": "Keep Iteration2047 COMPLETED, not cycle accepted. Five starts2043\u20132047, late2043 disclosed; cycle5/10, five remaining; final r5 interval1/3. Actual HUD/sink/W/clock and nonempty Button refusal supported. Cleanup remains in fake_mainloop, not real root constructor; post-setup focus lacks fresh gate. Button callable restores after context exit, not before raise; no control-fault model bracket or retained old-callback play. Deterministic gate refusal unobserved. Preserve r7/current r3 and all canonical reports/evidence; append correction. Evidence11:55Z is not acquisition; r7 boundary05:11:56Z.",
+  "limits": [
+    "PORT_ONLY; widgets/direct on_key not physical/native input; Inventory/Journal text only.",
+    "C248 PARTIAL1/3 UNMET2; C252 COMPLETED PORT_ONLY; C253 BLOCKED unchanged.",
+    "Native input/landing/collision/timing/audio/world-save UNKNOWN; optimization UNMEASURED; project_complete:false.",
+    "No user-only prerequisite; UA-C023-ATTACH optional, UA-OMO-VERSION fulfilled.",
+    "STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP."
+  ],
+  "recorded_utc": "2026-11-16T05:18:35.832408+00:00"
+}

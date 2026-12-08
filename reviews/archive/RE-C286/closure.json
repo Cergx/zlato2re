@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C286",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2116,
+  "review_baseline": 2117,
+  "review_budget": 2,
+  "iteration_range": [2117, 2118],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2117, 2118],
+  "final_interval_iteration_ids": [2118],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcome": "PARTIAL: moving ground to selected exit, one handoff and offered guardian supported PORT_ONLY; r2 callback, active due-interval and moving unsupported-refusal joins incomplete.",
+  "criteria": {
+    "1": "supported finite retarget, retired-event count through post-handoff wait and offered play; timed due interval while new route active not explicitly checked",
+    "2": "partial: compared semantic fields and token survival with immediate retry; pre/post callback values sampled but neither compared nor retained",
+    "3": "partial: open-page and unsupported Approach both exercised stopped; unsupported Approach while ground MOVING not exercised or intervened"
+  },
+  "limits": "Canonical evidence2118 and reports overstate callback-identity preservation. No native route/trigger/landing/timing parity or general atomicity. Optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C286-r2-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C286/task-plan-r2.md", "sha256": "255c5faded54ca2e4cd85d12350a2ae1dabd7c28d9c004e7108655d44228ae3d"},
+    {"kind": "reports", "path": "reviews/archive/RE-C286/iteration-reports.md", "sha256": "cf6bb8c7fae98636b2579fdb2d8b1738f263597464f380ddcd483e7ece7d4c92"}
+  ],
+  "successor": {"cycle_id": "RE-C287", "revision": 1, "baseline_iteration": 2118, "N": 3, "type": "moving exit to ground redirect"}
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C369",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2284,
+  "old_review_baseline": 2287,
+  "old_review_budget": 3,
+  "review_baseline": 2290,
+  "review_budget": 3,
+  "iteration_range": [
+    2285,
+    2290
+  ],
+  "interval_iterations": [
+    2288,
+    2289,
+    2290
+  ],
+  "counted_iterations": 6,
+  "cycle_started_iteration_ids": [
+    2285,
+    2286,
+    2287,
+    2288,
+    2289,
+    2290
+  ],
+  "outcomes": {
+    "2285": "partial",
+    "2286": "partial",
+    "2287": "partial",
+    "2288": "partial",
+    "2289": "partial",
+    "2290": "partial"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The exact post-7651 codec is available; the same outcome still needs ordinary terminal Save, staged held and fresh Load, and the authored continuation. Concentrate the next interval on integration and actual consumer acceptance.",
+  "review_path": "reviews/review-RE-C369-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C369/task-plan-r2.md",
+      "sha256": "2077601825ff534fde86a6131e21470eb961bcd3e4fb297aeca27a581db3d2bf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C369/iteration-reports-r2.md",
+      "sha256": "e0c5edfb16fa6aebca565f103ec2d404cabd8dd2078978d2724ebff6d78894f7"
+    }
+  ]
+}

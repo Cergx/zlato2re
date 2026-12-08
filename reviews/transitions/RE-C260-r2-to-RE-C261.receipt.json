@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C260-r2-to-RE-C261",
+  "closed_cycle": "RE-C260",
+  "next_cycle": "RE-C261",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Original finite1–3 supported PORT_ONLY",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C260-r2-close.md",
+  "review_sha256": "9ae79717f8d48e2c26d202291baa76b469d3077c1c7f5393519c7c7b0f4df5d9",
+  "next_plan_sha256": "4d818cc034f130e42864fe2b15adbcb46ccf6ff1ee1efe49c11630a46d653cc4",
+  "global_plan_sha256": "069c866e4e4bd8b46f5165309e27028210c38c34fbc871b6f114192d9f0623f6",
+  "user_actions_sha256": "1402c74a3b87483066f987a00fac2cf311e253d4e93fc74e24ef229e8e4f8c1f",
+  "reports_sha256": "14c8a307a37a05e5fe5fa60e005504024a70c712a35ca394903109b7695ba933",
+  "closure_path": "reviews/archive/RE-C260/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C260/task-plan-r2.md",
+      "sha256": "dacf1b6a147ed1beb1032c9d23a4bbd092c6186fe71d8baa93dabcd9fbf8477f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C260/iteration-reports.md",
+      "sha256": "6a8416c812522f699b8e0766c39563bae5ec489cc2d090e476b359b19d9726d1"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C260/closure.json",
+      "sha256": "48e7ba32913e4a067758c8ed94992c0ba1a703fdd9a3c0f17799b3619f1560e9"
+    }
+  ],
+  "iteration_range": [
+    2067,
+    2068
+  ],
+  "preserved_iterations": [
+    2067,
+    2068
+  ],
+  "next_iteration": 2069,
+  "next_review_by": 2071,
+  "successor_type": "shared journey local footprint guidance",
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "39d9f059d620d615661ebe0edeba55b7569813daf9f91d9beef1dfb70f6746ec",
+  "reporter_inputs_path": "reviews/archive/RE-C260/reporter-inputs.json",
+  "reporter_inputs_sha256": "bf1ea7d14c5dd3a4803cba92d2fa1f940a3235ddec6367efda857c9100590239",
+  "reporter_input_paths": [
+    "reviews/review-RE-C260-r2-close.md",
+    "reviews/archive/RE-C260/closure.json",
+    "reviews/archive/RE-C260/task-plan-r2.md",
+    "reviews/archive/RE-C260/iteration-reports.md",
+    "evidence/product-iteration-2067.json",
+    "evidence/product-iteration-2068.json"
+  ],
+  "recommended_state_alignment": "Keep Iteration2068/full searchable STATE/lesson high-water. Append C260 CLOSED COMPLETED finalr2, TWO COMPLETED2067–2068 starts, cycle2/10/eight unused ceiling starts/final interval1/3/late2067 preserved; finite1–3 supported PORT_ONLY. Append evidence2068 future recorded_utc2026-11-17T03:20Z inconsistency versus acquisition2026-11-16T15:12:22Z/start15:11:29Z/commit15:13:38Z; retain analogous2067 correction/canonical bytes. While pending sole NEXT names transition/reporting. After activation and one verified C260 reporter: C261 r1/G2/N3, baseline/review_baseline2068, next2069/review by2071 before2072, NEW fitted current-footprint map guidance. C217/C254/C258/C259 gaps frozen; no earlier verdict promotion; no native/physical parity or project completion.",
+  "application": "Parent verifies bridge exact role/definition identity/success/actual usage/nonempty result, verify-transition, factual STATE alignment, activate NOT revise, then ONE verified C260 reporter before C261 substantive work. Receipt is not role-execution proof. No strategist STATE/status/ack edits.",
+  "recorded_utc": "2026-11-16T15:19:16.332496+00:00"
+}

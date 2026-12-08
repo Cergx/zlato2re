@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C174",
+  "from_revision": 3,
+  "to_revision": 4,
+  "decision": "extend_budget",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "preserved_iterations": [
+    1805,
+    1806,
+    1807,
+    1808,
+    1809,
+    1810,
+    1811
+  ],
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C174/task-plan-r3.md",
+      "sha256": "daab52d3101e0eb4e5d6ca33d15a09e0db6f074dea915c0cd35bb46ec93de636",
+      "bytes": 7956
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C174/iteration-reports-before-r4.md",
+      "sha256": "ef78edc542d9b75e85e3cf319bda8efdb99a4b486f9be2a37cd2f7065d344bf9",
+      "bytes": 13508
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C174/global-plan-before-r4.md",
+      "sha256": "2ad2e52dccf21541263bfa2ab3549f1c1b4e64b58dfe528852c951251424f944",
+      "bytes": 44714
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C174/user-actions-before-r4.md",
+      "sha256": "57d3a11e6d92376a247d6f944ddd1938d9fd3d94c5f6d91c9f861e17d0367db6",
+      "bytes": 1735
+    }
+  ],
+  "protected_surface_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "a81f8354946e89991cccb4814f3fce75ca761f780c3bcb6aa66abc8fb3957154",
+    "reviews/workflow-status.json": "38179c6451cb6a8a80af93dd281bae0ef1e1e4f10cd84f7f9265ec59484d5366",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "d8f34e7310e41d287bfc9c11fbd9e74c41e6bc5ad02eafa98b6a1e81e8e913c5",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "replay/placed_session.py": "a64805072d9f6bf3314ee141905decd563625ea8654307ab54e2f5387bb2f7a5",
+    "replay/placed_terminal.py": "f463386fdd8c81a25b755bf9d9a540a4a9df094fc7345491d6af35ee61bd5478",
+    "tests/test_placed_terminal.py": "8a05cec68035f10196b36af459403daa8134af7953b33932d3a88e45463d179a",
+    "tests/run_all.py": "95e4b71b68238a544f2a126352e50476f802cdecb155b2903cd646cdabce62aa",
+    "evidence/product-iteration-1811.json": "5a79a3211f552ef8418415c6c0411013feb916fde2fbf2efd15c4567e5a1b223"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-07T14:02:09.868100+00:00"
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C290",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2123,
+  "old_review_baseline": 2124,
+  "review_baseline": 2125,
+  "review_budget": 2,
+  "iteration_range": [2124, 2125],
+  "interval_iterations": [2125],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2124, 2125],
+  "outcomes": {"2124": "partial", "2125": "partial"},
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Retained iteration966 documents the authored source-to-viewer association; native selection, execution and comparable lifecycle remain unproved. Pursue those specific joins without repeating the caller search.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C290/task-plan-r2.md", "sha256": "24bffe12f183e2d4b51e26c8b6e456708a3529eeb9f87758ea1d1d9675ebf69b"},
+    {"kind": "reports", "path": "reviews/archive/RE-C290/iteration-reports.md", "sha256": "57da073e9d38925f9f47eccd2b59c7966d501b55762951884beaaf009217cb81"}
+  ]
+}

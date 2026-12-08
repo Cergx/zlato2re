@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C368-to-RE-C369",
+  "closed_cycle": "RE-C368",
+  "next_cycle": "RE-C369",
+  "decision": "close_partial",
+  "reason": "The continuous walking Commander return is playable; the road fault was reached at the method boundary and the full original preservation comparison is incomplete. Select a distinct Save/Load outcome rather than another proof interval.",
+  "source_files": [
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "6a03f25f2682875d561381f30088163a98d5c99a8ed0b35ba8876139514af754"
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "35831190482d9ec78d6d88c8b972c520a8d5fb302c1a7c9175530aa803a94e17"
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "cbe7c2063099f19a81484835046e7c7d84a028ef895f0483b0e073f738111f8f"
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "54574afa86e9882d080160acbe4130350ac5b65453f44350c4de711c84a9b963"
+    },
+    {
+      "path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+      "sha256": "882d836e5d3b8363209a7abaec276d9d07a6729e3c1627deebd615200259039d"
+    },
+    {
+      "path": "evidence/product-iteration-2282.json",
+      "sha256": "6e953f6fcf1d6b2ee3e79d012c87a3c220976b9bb146b50ae5af4cb68a83e61a"
+    },
+    {
+      "path": "evidence/product-iteration-2283.json",
+      "sha256": "bb7173697bc3ee7a33a751ee4adc3db383429fd2e3504db1313c282866f44fd6"
+    },
+    {
+      "path": "evidence/product-iteration-2284.json",
+      "sha256": "b69a8f9e800b8998f1fde628776accaf9d7e38a65d7e6ab94ca752928cdea89c"
+    },
+    {
+      "path": "runs/iteration2284-c368/finish-body-r3.md",
+      "sha256": "f6b9a899f52d82709f0a0bf1021792880cd628c143a4dd7ad712c9ae9021741b"
+    }
+  ],
+  "planned_archives": [
+    "reviews/archive/RE-C368/task-plan-r1.md",
+    "reviews/archive/RE-C368/iteration-reports.md",
+    "reviews/archive/RE-C368/closure.json"
+  ],
+  "accounting": {
+    "baseline_iteration": 2281,
+    "review_baseline": 2281,
+    "review_budget": 3,
+    "iteration_range": [
+      2282,
+      2284
+    ],
+    "counted_iterations": 3,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 7,
+    "outcomes": {
+      "2282": "partial",
+      "2283": "partial",
+      "2284": "partial"
+    }
+  },
+  "report_reset_after_verified_archives": true,
+  "reporter_required_after_activation": true,
+  "state_edit_by_reviewer": false
+}

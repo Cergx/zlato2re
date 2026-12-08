@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C155",
+  "superseded_revision": 4,
+  "next_revision": 5,
+  "decision": "revise_approach",
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1683,
+  "review_baseline": 1687,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 4,
+  "preserved_iterations": [
+    1684,
+    1685,
+    1686,
+    1687
+  ],
+  "iteration_range": [
+    1684,
+    1687
+  ],
+  "outcomes": {
+    "1684": "completed",
+    "1685": "completed",
+    "1686": "completed",
+    "1687": "completed"
+  },
+  "old_review_baseline": 1686,
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 3,
+  "new_review_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1688,
+  "review_after_iteration": 1690,
+  "review_path": "reviews/review-RE-C155-r4.md",
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C155/task-plan-r4.md",
+      "sha256": "da50dce2c8fc23bf138f3b62c2a3f7f3f424d1e601d83ff3b36edb266eabf346"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C155/iteration-reports-before-r5.md",
+      "sha256": "54f87cdf8669c1ad1d7ec2101ea6f0d28029237d1a093ddd6556b941c3087ff4"
+    }
+  ],
+  "canonical_body_sha256": {
+    "1684": "e3642de6333cf888419cfe8c43fb0e08819ef833308308d54b8f7a94a0df77e2",
+    "1685": "1c0c28a0878f2e3d7c789aad2ef556740a48dbe1b0817df5ab0e307f00a12f4e",
+    "1686": "bdaa298d93a7ae8fa9c64b46f7045aa6eded1296620fb3fcd120d58cb82a0fde",
+    "1687": "2599128f8348f5c596d0f28d12c6ea81dc594637b1efc1b644e13c7a01524ce6"
+  },
+  "reason": "Ordinary synthetic non-Hero refusal is demonstrated, but its full frozen-state comparison, exact evaluator restoration and same-reply retry are absent."
+}

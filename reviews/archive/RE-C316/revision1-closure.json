@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C316",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2185,
+  "old_review_baseline": 2185,
+  "old_review_budget": 3,
+  "review_baseline": 2186,
+  "review_budget": 2,
+  "iteration_range": [2186, 2186],
+  "interval_iterations": [2186],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2186],
+  "outcomes": {"2186": "completed"},
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The matched Tk prefix and fixed run establish the split and successful recovery with an available redraw. The product still publishes the rejected candidate image before initial timer registration and relies on a fallible recovery redraw. A refusal of that redraw can retain the wrong painted marker over the old route. Repair the same publication boundary and observe the same-panel consumer; no replacement outcome or new cycle.",
+  "review_path": "reviews/review-RE-C316-r1.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C316/task-plan-r1.md", "sha256": "26055ebdbfcdf6f86ea5023612cceca960117a90d1548e3a741a732b474d4593"},
+    {"kind": "reports", "path": "reviews/archive/RE-C316/iteration-reports-r1.md", "sha256": "b891a9b1587fb58b373efb7351affdab4048f3d8383dd5c2873515671054c509"}
+  ]
+}

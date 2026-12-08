@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C383",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2362,
+  "review_baseline": 2365,
+  "review_budget": 3,
+  "iteration_range": [2363, 2365],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "cycle_started_iteration_ids": [2363, 2364, 2365],
+  "final_interval_iteration_ids": [2363, 2364, 2365],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2363": "partial",
+    "2364": "partial",
+    "2365": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2363, "iteration_id": "Iteration2363", "cycle_id": "RE-C383", "outcome": "partial", "body_sha256": "14ea0018d4eb69294af9e1a9452d5026e82ec719b08a11e9901dd94d8e5198d0"},
+    {"iteration": 2364, "iteration_id": "Iteration2364", "cycle_id": "RE-C383", "outcome": "partial", "body_sha256": "3af2c84f6a844e3e0997657fe95145ca251d95509ad3f0a1ea5c727ca782a9a9"},
+    {"iteration": 2365, "iteration_id": "Iteration2365", "cycle_id": "RE-C383", "outcome": "partial", "body_sha256": "4e7cf534ed28fe253534e2d7b17edff53872c7c9d4a9640e8b7259d3d0848630"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: schema27 exact post-12873 palace-cave codec, ordinary paid2 Save, held/fresh resume and Commander7649->7651 continuation are proven. Production Journey controls are wired and compile, but the declared background-safe graphical child was not invoked; real Tk was refused by foreground Orca before input. No graphical earned acceptance or native/captured parity exists.",
+  "criteria": {
+    "exact_schema27_identity_and_state": true,
+    "byte_stable_round_trip": true,
+    "schema23_refusal_preserved": true,
+    "ordinary_paid2_save_3242_bytes": true,
+    "held_resume": true,
+    "distinct_fresh_resume": true,
+    "commander_7649_7651_continuation": true,
+    "four_document_mutation_refusals": true,
+    "production_journey_static_wiring": true,
+    "py_compile": true,
+    "affected_32_tests": true,
+    "background_safe_graphical_child": false,
+    "graphical_earned_save": false,
+    "graphical_held_fresh_resume": false,
+    "graphical_commander_continuation": false,
+    "native_captured_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "The foreground refusal is not evidence that the declared window-free mocked-mainloop route cannot run; that route was not exercised. No reached product defect exists, so no defect-only extension is authorized by this review.",
+  "limits": "PORT_ONLY ordinary terminal plus static production Journey wiring. No graphical earned proof, physical pointer, native/captured parity, open-page Save, generalized world save, Vega/Konal, amulet/quest installation, commerce or optimization measurement.",
+  "evidence": {
+    "2363": {"path": "evidence/product-iteration-2363.json", "sha256": "04c859fcc94ebe7f83bab8dc86bc01ce18220ca794270fa365dba07e0d85c738"},
+    "2364": {"path": "evidence/product-iteration-2364.json", "sha256": "0a4f93df09fee51052688f94be31637e7ab72d73b420039d157558683f680e5a"},
+    "2365": {"path": "evidence/product-iteration-2365.json", "sha256": "afb94fe8957c7831314f12bf55a2626420a5d431448e67a4af4eb45965e9e0ca"},
+    "finish_2363": {"path": "runs/iteration2363-c383/finish-body-r1.md", "sha256": "b36c2caeaaa7bb95d028a6325592a9248f491dcc9bd011a9daec8bb48274de2a"},
+    "finish_2364": {"path": "runs/iteration2364-c383/finish-body-r1.md", "sha256": "ca13f980c145da3be74f66a5b1b6d0669ce0626eb4e14eff05302b60127cf600"},
+    "finish_2365": {"path": "runs/iteration2365-c383/finish-body-r1.md", "sha256": "763faf3ccfe99325b0243522bdb8ea5a4fe65f11b82b721aa4446567383a5b92"}
+  },
+  "review_path": "reviews/review-RE-C383-r1.md",
+  "review_sha256": "682e338d99538cda29147ff1afce25194724f2d1ada339b89a715dc9a81d9132",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C383/task-plan-r1.md", "sha256": "3f39ed72fd8541152a520fd713768b736937e036544b3e6d6cbfae65cf1edfaa"},
+    {"kind": "reports", "path": "reviews/archive/RE-C383/iteration-reports-r1.md", "sha256": "073f6afa576bf43445b67b03ccd402446aa2742b83648cca9e8e52be82c513ec"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C384",
+    "revision": 1,
+    "global_milestone": "G5",
+    "type": "Closed post-8390 reward-branch checkpoint and ordinary no-regrant continuation",
+    "N": 3,
+    "baseline_iteration": 2365,
+    "review_baseline": 2365,
+    "next_iteration": 2366,
+    "review_by_iteration": 2368
+  }
+}

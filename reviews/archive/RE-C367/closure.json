@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C367",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2278,
+  "review_baseline": 2278,
+  "review_budget": 3,
+  "iteration_range": [
+    2279,
+    2281
+  ],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "outcomes": {
+    "2279": "partial",
+    "2280": "partial",
+    "2281": "partial"
+  },
+  "cycle_started_iteration_ids": [
+    2279,
+    2280,
+    2281
+  ],
+  "final_interval_iteration_ids": [
+    2279,
+    2280,
+    2281
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2279,
+      "iteration_id": "Iteration2279",
+      "cycle_id": "RE-C367",
+      "outcome": "partial",
+      "body_sha256": "e4bd99336f5cee53527c5252f4b712ae60a2d9abb3fb5579eac115dccbb500c0"
+    },
+    {
+      "iteration": 2280,
+      "iteration_id": "Iteration2280",
+      "cycle_id": "RE-C367",
+      "outcome": "partial",
+      "body_sha256": "fe4560386bd0bf0c5565931a1506d266e34b7afc8fef8cd9bec0a21662737fe9"
+    },
+    {
+      "iteration": 2281,
+      "iteration_id": "Iteration2281",
+      "cycle_id": "RE-C367",
+      "outcome": "partial",
+      "body_sha256": "6b9cde6f6647faac22cf9c5b6a08e5df775fa56a6a0cf6cb4243e1fcfb04d360"
+    }
+  ],
+  "outcome": "PARTIAL PORT_ONLY: the ordinary earned palace live-mask walk and P251 return work; full original refusal/publication/progress comparisons are incomplete.",
+  "criteria": {
+    "outbound": "Ordinary walking CLI: 158 steps to (414,1648), mask=hit, exact cave entry. Handoff line occurrence is asserted, not an independent exact count.",
+    "stopped_refusal": "One-shot mask-reader refusal through walk_exit_go; stopped XY, closed page, Hero owner and requests sampled. Same-session zero-step retry. Reached ordinary refusal publication and refusal-time entry/ledger/full progress pair not established.",
+    "played_return": "Ordinary CLI plays 13507 and reopens 13510 with L06=41, L11=2, exact owner/request/ledger; direct test verifies paid bytes. Colonel/P551 comparison not repeated on changed outbound route."
+  },
+  "corrections": "2279–2281 are three starts of the one active r1 plan, not three plan revisions. All canonical partial outcomes retained.",
+  "limits": "No native/captured admission, trigger or landing parity, desktop input, installed quest or optimization measurement.",
+  "review_path": "reviews/review-RE-C367.md",
+  "review_sha256": "827308c55077f74200a3a47d57ded5dc31ea72f981799ff222c1ea39abfb84ed",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C367/task-plan-r1.md",
+      "sha256": "57c907fc11c1cacd7d8e7c186086f50dea83027bee30a671c35e6bdc2550db20"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C367/iteration-reports.md",
+      "sha256": "8bea6e4d9ed6b8d3d3ae96b6bb02ae8589bf39d4d4794d61665e4f50733aee70"
+    }
+  ],
+  "successor": {
+    "cycle_id": "RE-C368",
+    "revision": 1,
+    "global_milestone": "G4",
+    "N": 3,
+    "baseline_iteration": 2281,
+    "review_baseline": 2281,
+    "next_iteration": 2282,
+    "review_by_iteration": 2284
+  }
+}

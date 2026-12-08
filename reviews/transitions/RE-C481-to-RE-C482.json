@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C481-to-RE-C482",
+  "closed_cycle": "RE-C481",
+  "next_cycle": "RE-C482",
+  "closed_cycle_outcome": "superseded",
+  "closed_cycle_disposition": "superseded-before-iteration",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_iteration_range": null,
+  "closed_cycle_counted_iterations": 0,
+  "closed_cycle_authorized_starts": 0,
+  "closed_cycle_final_interval": [],
+  "closed_cycle_hard_max": 10,
+  "next_revision": 1,
+  "next_global_milestone": "G3",
+  "next_cycle_type": "bounded read-only combat analysis",
+  "next_review_budget": 2,
+  "next_authorized_starts": 2,
+  "next_baseline_iteration": 2626,
+  "next_review_baseline": 2626,
+  "next_iteration": 2627,
+  "review_by_iteration": 2628,
+  "review_path": "reviews/review-RE-C481.md",
+  "review_sha256": "f4a2ff2da851ca606b1ec01e699bbe542208052c6cf39b066db17766fb7f98eb",
+  "next_plan_sha256": "34e77b07208310590de4c9ef53978c48e4c4b28765a4513f4aaf123111f2f41b",
+  "global_plan_sha256": "392e36c97898a4b7f56c8a5475701497ddc13009b2524d8c31d6082cfdd9ad03",
+  "user_actions_sha256": "cdeb523f214728ab73ebc5b9b66f77bc392d6371b4e1699e9e7f028be10e16e2",
+  "reports_sha256": "b0e4939ad7d93aebaa494614122b0929fda11cc151da73fef6dbd8f07136aa68",
+  "closure_path": "reviews/archive/RE-C481/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C481/task-plan-r1.md",
+      "sha256": "796a50996b0068a206e27d13a965ed64d07655cb281a38d98529915467d19635"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C481/iteration-reports.md",
+      "sha256": "f6c90c89f5bb5fc100fbd929072470344179156156843de9cbe479f4c5511bca"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C481/closure.json",
+      "sha256": "f27dddbd36f2c2cb6cff1f3acd94d31ede39ebf9e901a764821d5876dba92ed0"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "9e3de37603e85c59f8db89d605009b04a024d68338fbe3d9f11be019436a1e1f",
+  "pre_transition_path": "reviews/transitions/RE-C481-to-RE-C482.pre-transition.json",
+  "pre_transition_sha256": "bc64b2740eadf6c0dc62d2d71bd8c4ea68cf58fb3a7e0172e703822ef665ed02",
+  "reporter_inputs_path": "reviews/archive/RE-C481/reporter-inputs.json",
+  "reporter_input_sha256": "0fbedfe04b326b495615480d5f6010ab9857b630582069ba4947384174c04651",
+  "reporter_required": true,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "early_review_reason": "The operator replaced the zero-start reporting handoff after C480 reporting completed with one separately authorized static combat analysis cycle.",
+  "parent_required": "Independently verify and bind this completed strategist invocation to a pending C481 review. Verify the transition, align STATE, activate C482 and verify and acknowledge exactly one C481 reporter with fresh parent-clock recorded_utc before any substantive start. Recheck live STOP, pause, ownership and workflow gates before begin2627. This receipt does not authorize /loop resumption, runtime/game/input, an extension or another substantive cycle.",
+  "recommended_state_alignment": "Keep Iteration: 2626, mode, STOP/owner/roles and STATE history/high-water. Record C481 superseded before iteration (zero authorized and counted starts, zero reports, no range); C480 reporting remains complete. Sole Current NEXT: RE-C482 r1/G3/N2 — after verified activation, C481 reporting and live gates, durable begin 2627 for the retained ordinary-attack calculator path, then join the direct consumer and post-event writes. Static only; no target hunting, game/input, implementation, RL_24, P55 or Diary. Review at acceptance/material stop or by the second start; no extension under this authorization."
+}

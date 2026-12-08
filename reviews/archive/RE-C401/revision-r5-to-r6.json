@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C401",
+  "superseded_revision": 5,
+  "successor_revision": 6,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2421,
+  "superseded_review_baseline": 2426,
+  "superseded_review_budget": 2,
+  "final_interval_iteration_ids": [2427],
+  "review_baseline": 2427,
+  "review_budget": 1,
+  "iteration_range": [2422, 2427],
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "cycle_started_iteration_ids": [2422, 2423, 2424, 2425, 2426, 2427],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {"2422": "partial", "2423": "partial", "2424": "partial", "2425": "partial", "2426": "partial", "2427": "partial"},
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C401/task-plan-r5.md", "sha256": "eaf4b104cfcbc2fc983d262b1a7f28229a424ced86f9897aa40ae40e555956bb"},
+    {"kind": "reports", "path": "reviews/archive/RE-C401/iteration-reports-r5.md", "sha256": "7198a34941f7df06b9a6bf84935a00a29f2083b01534603f8fd2f152f705d18d"}
+  ],
+  "evidence": [
+    {"path": "evidence/product-iteration-2427.json", "sha256": "9db36ad3c7d07b8ff6e5c51589e0ed733d5a4d6bfabbf521680a49b55fa01c7c"}
+  ],
+  "first_missing_predicate": "Emitted production T38 / p344 / exact Return action and opened archive/member join with scoped before/after digests. Open-page refusal has no action-local exit-read trace and positive closed-view control.",
+  "product_gap": "Forward T38 still rescans the exit graph after adoption to arm Return. The staged _approachable exception is not a packaged input fault; live receiver/presentation preservation across that fault and an input-keyed diagnostic remain unproved.",
+  "successor": {"cycle_id": "RE-C401", "revision": 6, "global_milestone": "G4", "N": 1, "baseline_iteration": 2421, "review_baseline": 2427, "next_iteration": 2428, "review_by_iteration": 2428},
+  "review_path": "reviews/review-RE-C401-r5.md",
+  "pre_revision_path": "reviews/transitions/RE-C401-r5-to-r6.pre-revision.json",
+  "reporter_required": false,
+  "reports_reset": false
+}

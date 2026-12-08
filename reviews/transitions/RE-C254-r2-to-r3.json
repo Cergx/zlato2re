@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C254-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C254",
+  "next_cycle": "RE-C254",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2044,
+  "review_by_iteration": 2047,
+  "next_iteration": 2045,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 2042,
+  "old_review_baseline": 2043,
+  "old_review_budget": 3,
+  "iteration_range": [
+    2043,
+    2044
+  ],
+  "revision_iteration_range": [
+    2044,
+    2044
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2043,
+    2044
+  ],
+  "review_path": "reviews/review-RE-C254-r2.md",
+  "review_sha256": "185710c0371384b3f2118f343cb72ea0b49d85381e08a519e243126ae2a8c2df",
+  "disposition_path": "reviews/archive/RE-C254/revision2-closure.json",
+  "disposition_sha256": "fbad3bcba0b0d4006dd075a6e0b18c79a382adc7d59376193b8442bb0abf4be4",
+  "next_plan_sha256": "11d2ca4cbf2e213f2cc4f2136ad045a4ac7d8f3ad10afff1ca3073154044d7e8",
+  "global_plan_sha256": "24d89929740a6989d5500dbd64b0572f4b7eebcd406915c04bf5226faa765802",
+  "user_actions_sha256": "53abde1d6b48f00e5f21cde389cb62efb967c13b01b1a8a750f50b6da5a84068",
+  "reports_sha256": "3f78665bd81eabbaa770a91965c2845c97e254768395769cc4e5705fd6234f22",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "302eb3f42224397b6d64c26ac04679a2d32d8450923712782ff0caeb8e47ec5b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C254/task-plan-r2.md",
+      "sha256": "8c0b8e1532f2ba967941d54c0a6ef718d6b57fa1db4633a9e82c0e9f262194b9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C254/iteration-reports-before-r3.md",
+      "sha256": "e39fe0a9ac478b8fa7289511aab8ad8a6aeaf0cfaca73fb9b4e8c898ee5640f2"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C254/revision2-closure.json",
+      "sha256": "fbad3bcba0b0d4006dd075a6e0b18c79a382adc7d59376193b8442bb0abf4be4"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C254/global-plan-before-r3.md",
+      "sha256": "b4484d240df4e79e4f4d8fdb55b57794c31099b9a1a6dc4fd0e534dc6f58afe3"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C254/user-actions-before-r3.md",
+      "sha256": "46399c52231db449819e937aab8c5993826c0432c5acecf9fd02af3046941808"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C254-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "91b87011c3f41cde0a74964ebea5e5db882767c6527c4edf4910d1a083222459",
+  "reviewer_verification_path": "reviews/archive/RE-C254/reviewer-verification-r2.json",
+  "reviewer_verification_sha256": "bb3ff9f38c94be83aa0ab57876c980dc4507155d866f617621853305e0a5b869",
+  "preservation_verified": {
+    "archives_byte_identical": true,
+    "canonical_start_report_tail_byte_identical": true,
+    "all_two_starts_reports_preserved": true,
+    "old_global_history_bytes_preserved": true,
+    "new_plan_reports_metadata_match": true,
+    "cycle_not_closed": true,
+    "reporter_not_requested": true
+  },
+  "parent_required": "Verify exact specialist bridge role/definition/identity/success/actual usage/nonempty result, then verify-revision; align factual STATE2044/full history/lessons/sole NEXT to r3 N3 next2045 review2047, append factual corrections, then revise NOT activate. No reporter; no cycle closed. Ready receipt does not prove role execution.",
+  "recommended_next": "RE-C254 r3/G6/N3 next2045/review by2047 before2048: finish SAME ordinary Tk callback cutover; D/V/Player/clock must not expose independent parent progression; complete original UI publication/refusal and immediate desktop gates, one fresh held fitted trial. PORT_ONLY; UNMEASURED.",
+  "recommended_state_corrections": "R2 remains PARTIAL: old buttons retired but root.bind_all D/V still call old parent Kotar/inventory, old Player/clock remain. Compose fault after model commit supports inspect rollback/retry, not frame/control identity/staging; callable restored only after raise/catch; choose overwrites refusal. Initial control/idle check but final-only activity detection, foreground unverified. R2 reused/overwrote tk-journey-r1; current boundary04:33:28 idle2208.422–2223.969 differs from evidence idle2175.7–2191.2; literal source expectations not acquired source identity. Preserve canonical reports/evidence, append corrections.",
+  "recorded_utc": "2026-11-16T04:40:14.107795+00:00"
+}

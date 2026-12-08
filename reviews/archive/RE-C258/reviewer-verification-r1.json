@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C258",
+  "revision": 1,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "recorded_utc": "2026-11-16T11:11:31.241616+00:00",
+  "checks": {
+    "archive_preimages_byte_identical": true,
+    "canonical_body_sha256_verified": true,
+    "canonical_start_report_suffix_byte_identical": true,
+    "prior_history_suffix_byte_identical": true,
+    "plan_report_metadata_agree": true,
+    "all_starts_reports_preserved": true,
+    "baseline_preserved": true,
+    "saved_guardian_bytes_and_detached_committed_requests_entry_xy_match": true
+  },
+  "preserved_iterations": [
+    2062
+  ],
+  "canonical_body_sha256": "9873092b1d1f20444022ded8dacdd487991874f4acce1f0763cb9709d8fcd47d",
+  "artifacts": {
+    "guardian_document": {
+      "path": "runs/c255-acq-20261116T110305Z-4392-258300/guardian-save.json",
+      "size": 2896,
+      "sha256": "49b9d5d3c76985398b7973d2bf9d861d87c89d3cfbb0887067a49045f3c3d2ee"
+    },
+    "writer_boundary": {
+      "path": "runs/c255-acq-20261116T110305Z-4392-258300/save-shots/boundary.json",
+      "sha256": "298f761223a1a05435d84362cd58ad6e9b1981c79c845ec5e3fb9d826bea0118"
+    },
+    "guardian_resume_png": {
+      "path": "runs/c255-acq-20261116T110305Z-4392-258300/guardian-resume-shots/01-guardian-resume.png",
+      "observation": "Parent controls and blank background, not journey scene/status; no restored-surface acceptance."
+    }
+  },
+  "acceptance": {
+    "1": "partial",
+    "2": "partial",
+    "3": "incomplete"
+  },
+  "unverified": [
+    "True distinct-process graphical reader",
+    "Passive graphical five-field comparison",
+    "Restored speaker/reply continuation",
+    "Actual restored journey-panel pixels",
+    "New-profile writer/load fault and narrow refusal execution"
+  ],
+  "parent_reported_checks": {
+    "gated": "5/5 OK 52.945s",
+    "combined": "15 collected / 4 UI skips / 11 executed OK 71.005s",
+    "cli": "fresh-process real-command smoke reported; raw output not in supplied iteration run"
+  },
+  "reviewer_runtime_tests_builds_agents_git_mutation": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "project_complete": false
+}

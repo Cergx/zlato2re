@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C488",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "For retained Kotar attempt 8, confirmed the same-invocation calculator-to-consumer join and no-row magnitude accumulator. Event [22,2,1089,2,0] produced LIFE 92→90 with ENERGY unchanged. The static report meets the missing-input alternative: actual range high [ebp-0x8d8] immediately before 0x140568f3 and RNG state/return are absent, as are the factor return and pre-add [ebp-0x24]. Magnitude 2 is not independently derived. No gameplay, product change, new native admission, parity or measured optimization.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "static_deliverable_met": true,
+  "independent_magnitude_derived": false,
+  "project_complete": false,
+  "baseline_iteration": 2629,
+  "review_baseline": 2629,
+  "review_budget": 1,
+  "authorized_starts": 1,
+  "iteration_range": [2630, 2630],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "carry_over_starts": 0,
+  "cycle_started_iteration_ids": [2630],
+  "final_interval_iteration_ids": [2630],
+  "outcomes": {
+    "completed": [],
+    "partial": [2630],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [
+    {
+      "iteration": 2630,
+      "iteration_id": "Iteration2630",
+      "outcome": "partial",
+      "body_sha256": "66315b98006ccccb47cc713439809aed74e17bcb0dc9df8ef4e69eb027af7b21"
+    }
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "review_path": "reviews/review-RE-C488.md",
+  "reporter_inputs_path": "reviews/archive/RE-C488/reporter-inputs.json",
+  "reporter_required": true,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C488/task-plan-r1.md",
+      "sha256": "d53f83336e24bab2b413846f19fc490aeca59fd66e3a687d74a4bd5f7a655ef7"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C488/iteration-reports.md",
+      "sha256": "66a8195a849bfc65458f81c3e98b71164fdfe7e67bb6f6e17c07d6fc64f7fb96"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C489",
+    "revision": 1,
+    "global_milestone": "G3",
+    "type": "paused administrative handoff",
+    "baseline_iteration": 2630,
+    "review_baseline": 2630,
+    "N": 1,
+    "execution_status": "paused",
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "reporter_required": false
+  }
+}

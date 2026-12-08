@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C314",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2182,
+  "old_review_baseline": 2182,
+  "old_review_budget": 3,
+  "review_baseline": 2183,
+  "review_budget": 2,
+  "iteration_range": [2183, 2183],
+  "interval_iterations": [2183],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2183],
+  "outcomes": {"2183": "completed"},
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The one-search l1_3 refusal is much faster and the l1_2 guardian route remains playable PORT_ONLY. On the positive route the first footprint-eligible endpoint still wins but rank-zero-only termination needlessly hits 65536, taking 0.274 s vs the prior 0.095 s. Repair this same-cycle omission without sacrificing ranked choice, bounded work or the actual handoff.",
+  "review_path": "reviews/review-RE-C314-r1.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C314/task-plan-r1.md","sha256":"c644ab96ee9149c9d7b827ecf028ecb660de3ea8f8ce470ca016531e24fd835c"},
+    {"kind":"reports","path":"reviews/archive/RE-C314/iteration-reports-r1.md","sha256":"557533421e08b8f689d0a8a845917e48ee09e48cddd0dd973d25a24f81194369"}
+  ]
+}

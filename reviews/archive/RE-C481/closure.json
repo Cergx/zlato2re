@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C481",
+  "final_revision": 1,
+  "status": "superseded",
+  "decision": "close_superseded",
+  "disposition": "superseded-before-iteration",
+  "outcome": "Reporting-only administrative handoff for RE-C480 retired after C480 reporting completed. RE-C481 authorized and recorded zero substantive starts; no new gameplay, implementation, analyzed attack, or acceptance. Its unmodified plan and reports are archived; none of its budget transfers. The operator separately authorized one bounded read-only combat analysis cycle.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2626,
+  "review_baseline": 2626,
+  "review_budget": 1,
+  "execution_status": "paused",
+  "authorized_starts": 0,
+  "iteration_range": null,
+  "counted_iterations": 0,
+  "cycle_hard_max": 10,
+  "cycle_started_iteration_ids": [],
+  "final_interval_iteration_ids": [],
+  "outcomes": {
+    "completed": [],
+    "partial": [],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "review_path": "reviews/review-RE-C481.md",
+  "reporter_inputs_path": "reviews/archive/RE-C481/reporter-inputs.json",
+  "reporter_required": true,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C481/task-plan-r1.md",
+      "sha256": "796a50996b0068a206e27d13a965ed64d07655cb281a38d98529915467d19635"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C481/iteration-reports.md",
+      "sha256": "f6c90c89f5bb5fc100fbd929072470344179156156843de9cbe479f4c5511bca"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C482",
+    "revision": 1,
+    "global_milestone": "G3",
+    "type": "bounded read-only combat analysis",
+    "baseline_iteration": 2626,
+    "review_baseline": 2626,
+    "N": 2,
+    "authorized_starts": 2,
+    "next_iteration": 2627,
+    "review_by_iteration": 2628
+  }
+}

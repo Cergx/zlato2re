@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C267",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2079,
+  "review_baseline": 2080,
+  "review_budget": 4,
+  "iteration_range": [
+    2080,
+    2081
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2080,
+    2081
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2080,
+      "iteration_id": "Iteration2080",
+      "cycle_id": "RE-C267",
+      "started_utc": "2026-11-17T10:32:52.090550+00:00"
+    },
+    {
+      "iteration": 2081,
+      "iteration_id": "Iteration2081",
+      "cycle_id": "RE-C267",
+      "started_utc": "2026-11-17T10:49:04.959338+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2080,
+      "iteration_id": "Iteration2080",
+      "cycle_id": "RE-C267",
+      "outcome": "completed",
+      "body_sha256": "38cf004b8d4bc4c93cd6acc5de66c0898b9accbe4c590c8d84c755c0ee7c1379"
+    },
+    {
+      "iteration": 2081,
+      "iteration_id": "Iteration2081",
+      "cycle_id": "RE-C267",
+      "outcome": "completed",
+      "body_sha256": "c73a505ea1a089bff68c065afc7b972b6dd2b484b4e6f04f59dbed3e193a42ba"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [
+    2080,
+    2081
+  ],
+  "final_interval_iteration_ids": [
+    2081
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "PARTIAL: earned paid schema18 identity-bound Save/Load and distinct passive graphical restore/nonpayment supported PORT_ONLY; same-window loaded detail and fresh offer consumption repaired. Distinct child never consumes fresh offer; finite unsupported population/row/target/lattice validation, per-effect child safety/clean capture and reached post-install rollback exercise remain incomplete. Close honestly; no paid proof successor or prior-cycle promotion.",
+  "criteria": {
+    "1": "PARTIAL: earned paired GUI Save/Load, loaded detail and saved evaluation/six resource hashes supported; finite multiplicity/target/lattice/unsupported population validation incomplete.",
+    "2": "PARTIAL: distinct same-document passive restore/nonpayment/Restart supported; child fresh offer never consumed, safety/clean-pixel gaps remain. Writer alone consumes fresh7807->8390.",
+    "3": "Original bounded writer/decode-preinstall retries supported; required r2 late post-install rollback fault and compact writer lifecycle JSON unacquired."
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C267/task-plan-r2.md",
+      "sha256": "4a36790c2b306e8ff0ae82f22979f580eb803e4aed112f5d4d91126dc583f0a3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C267/iteration-reports.md",
+      "sha256": "d82c15fd04a53d3bfaf7394637c0f728bae3c22782c1aa48c58ee420f4f48b8b"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C267/global-plan-before-close.md",
+      "sha256": "6a0478358240197f04f481e47b986c8e483189f10eb706795f97901afc592554"
+    },
+    {
+      "path": "reviews/archive/RE-C267/user-actions-before-close.md",
+      "sha256": "4ad5b75d08fa926b3acbce460599ac6a63cb79ad1db07e5c74ef0a4f8a798877"
+    }
+  ],
+  "review_path": "reviews/review-RE-C267-r2-close.md",
+  "review_sha256": "9b317010a830f6fe388882613e475fdfde9ae3a01d98d16d3667d3ba4722e634",
+  "verification_path": "reviews/archive/RE-C267/reviewer-verification-r2.json",
+  "verification_sha256": "787a0d22ff75d9c1a14ed728d986dc82f81490c524f68d3e59109877c3d09ca6",
+  "successor": {
+    "cycle_id": "RE-C268",
+    "revision": 1,
+    "status": "active",
+    "type": "graphical companion roster and authored order lifecycle",
+    "global_milestone": "G1",
+    "baseline_iteration": 2081,
+    "review_baseline": 2081,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C267-r2-close.md"
+  },
+  "successor_next_iteration": 2082,
+  "successor_review_by": 2085,
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-17T10:54:40.872248+00:00"
+}

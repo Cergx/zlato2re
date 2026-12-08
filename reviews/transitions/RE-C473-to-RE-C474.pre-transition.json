@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C473-to-RE-C474",
+  "closed_cycle": "RE-C473",
+  "next_cycle": "RE-C474",
+  "preimage_observed_utc": "2026-12-01T11:45:47.593059+00:00",
+  "workflow_observation_before_close": {
+    "cycle_id": "RE-C473",
+    "revision": 1,
+    "N": 3,
+    "review_baseline": 2619,
+    "cycle_hard_max": 10,
+    "counted_iterations": 1,
+    "iteration_ids": [
+      2620
+    ],
+    "starts_since_review": 1,
+    "remaining_in_cycle": 9,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "decision": "execute",
+    "next_iteration": 2621,
+    "active_cycle": "RE-C473",
+    "review": null
+  },
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "b3180565668edcd15410a18063bc444c7b9a959e95ec942ae61970191331d95d",
+    "AUTONOMOUS_RE_REPORTS.md": "67c402573470bd886fc283cf61040164bee753518dfe4dec598f0135f8b658a4",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "5c8ce4503055d5f4216443b27466c28eb6410436bd1a2e0f48579ebcbaf53685",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "23baa3934077483536ff38a42d6c6a9803cc7cdcdf716e4cb7363a928c4c4a11",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "88680b4f2249991fc506d0e63ba40d6d5464dfbc4d7e783a7dbd2e7c0d7a15cb"
+  },
+  "status_sha256": "b005cc2d9646a5d3548497583708eb8d59a61d223471013904772ee6aea1ede7",
+  "state_sha256": "d30df4cdb9ea572b991e9505768ef2e68d78ab0c5052b9805f6e2af3f4b77435",
+  "history_preimage_length": 1910930,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C473/task-plan-r1.md",
+    "reviews/archive/RE-C473/iteration-reports.md"
+  ],
+  "activation_performed": false,
+  "reporter_dispatched": false
+}

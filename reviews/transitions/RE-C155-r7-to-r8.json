@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C155-r7-to-r8",
+  "cycle_id": "RE-C155",
+  "next_cycle": "RE-C155",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "current_revision": 7,
+  "next_revision": 8,
+  "cycle_hard_max": 10,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "baseline_iteration": 1683,
+  "old_review_baseline": 1689,
+  "review_baseline": 1690,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1684,
+    1685,
+    1686,
+    1687,
+    1688,
+    1689,
+    1690
+  ],
+  "cycle_started_iterations": 7,
+  "iteration_range": [
+    1684,
+    1690
+  ],
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1691,
+  "review_after_iteration": 1693,
+  "review_path": "reviews/review-RE-C155-r7.md",
+  "review_sha256": "64c86a2b05de2a88be034e3a61f544e2604a2d3b8ed9d4a66cb9c2543f069fd4",
+  "disposition_path": "reviews/archive/RE-C155/revision7-closure.json",
+  "disposition_sha256": "5b8380dc23b5fefe7c8dcba9f0b1ff004bf7e5786651227bef32827384757014",
+  "next_plan_sha256": "fa9bec3be0ff10135a38e29894b49121b24c3580e4cb46a9079cc05c14fc1600",
+  "global_plan_sha256": "8a17d24fe475924fd4c5a21e6c22c6e9c33375edf113e52724e0f4e9fb9ce782",
+  "user_actions_sha256": "4e82eac2dc45ff723cb739d2e20590863e5505b40b7370c2895feb85f2a03780",
+  "reports_sha256": "a82282f30c66794c85e8aa718985ad97c2907c467212d1b3b3078b9618171654",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C155/task-plan-r7.md",
+      "sha256": "cac304ce45e8358c3abb2c2f355efdeae1b579192ffb7fa0e0c6f10bc8db6fad"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C155/iteration-reports-before-r8.md",
+      "sha256": "58385e8e17f63183c63464c9cad09b530961ebfb75145ffe83c77e77638b442d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C155/revision7-closure.json",
+      "sha256": "5b8380dc23b5fefe7c8dcba9f0b1ff004bf7e5786651227bef32827384757014"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C155-r7-to-r8.pre-revision.json",
+  "recovery_sha256": "57b88a22d17cdeaf691a85e06e2828c7523a14338500c93996b10b25b398897a",
+  "result_path": "runs/iteration1690-c155-final/slow-review-result.md",
+  "result_sha256": "61e82e84e5ed7a96c3e287f3dcbf987a6d92a87622dd383ae97c180da1b0bdaa",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "verification": {
+    "all_original_groups_unchanged": true,
+    "canonical_report_suffix_unchanged": true,
+    "history_suffix_unchanged": true,
+    "protected_files_unchanged": true,
+    "archive_bytes_verified": true,
+    "game_tk_native_tests_builds_launched": false
+  },
+  "remaining_original_acceptance": [
+    "observer/launcher paired source identities and launcher-owned actual external argv; same supported mixed transaction, existing finite identities and labelled raw/embedded streams"
+  ],
+  "recommended_state_alignment": {
+    "iteration": 1690,
+    "completed_iterations": [
+      1684,
+      1685,
+      1686,
+      1687,
+      1688,
+      1689,
+      1690
+    ],
+    "cycle_id": "RE-C155",
+    "revision": 8,
+    "N": 3,
+    "review_baseline": 1690,
+    "cycle_starts": 7,
+    "interval_starts": 0,
+    "next_iteration": 1691,
+    "review_after_iteration": 1693,
+    "preserve_history_and_lessons": true,
+    "correction": "observer pins absent; external argv child-reconstructed, not launcher evidence"
+  },
+  "activation_owner": "default after authentic bridge verification: align factual STATE/NEXT, verify-revision/revise; NOT closed-cycle activate",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C269",
+  "revision": 1,
+  "final_revision": 1,
+  "status": "superseded",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "outcome": "Original excursion gameplay supported PORT_ONLY; full acceptance incomplete: settled P55 preview hides return controls, retained bounds precede settling, original named detached continuity/identity incomplete. Same outcome continues r2.",
+  "baseline_iteration": 2083,
+  "old_review_baseline": 2083,
+  "new_review_baseline": 2084,
+  "old_N": 4,
+  "new_N": 3,
+  "iteration_range": [
+    2084,
+    2084
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2084
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2084,
+      "iteration_id": "Iteration2084",
+      "cycle_id": "RE-C269",
+      "started_utc": "2026-11-17T11:41:18.125108+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2084,
+      "iteration_id": "Iteration2084",
+      "cycle_id": "RE-C269",
+      "outcome": "completed",
+      "body_sha256": "455a36e8872ebc34f59021b8dcff1b811818268ef7757c8152798a1ac4fd54a5"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C269/task-plan-r1.md",
+      "sha256": "7684fd2ebf71e9239afd894dafc73b05199890509812816b0bd6417cc2b79d6f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C269/iteration-reports-before-r2.md",
+      "sha256": "91db5647d837989dde79239472cd76543b4cb59fdd5cd9c61c25ad97dfc893b9"
+    }
+  ],
+  "review_path": "reviews/review-RE-C269-r1.md",
+  "review_sha256": "b70b0adf75ab97ed1cf021c79ec2f8134b00d39d22ebaae68bdb52a3f3ddbea9",
+  "verification_path": "reviews/archive/RE-C269/reviewer-verification-r1.json",
+  "verification_sha256": "555b6af68f19432f0e41e8241ef00a298392c6f8a27aa0753b2e40a2227d862c",
+  "successor": {
+    "cycle_id": "RE-C269",
+    "revision": 2,
+    "type": "graphical companion excursion and returned order continuity",
+    "global_milestone": "G4",
+    "baseline_iteration": 2083,
+    "review_baseline": 2084,
+    "N": 3,
+    "next_iteration": 2085,
+    "review_by_iteration": 2087
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-17T11:53:59.094463+00:00"
+}

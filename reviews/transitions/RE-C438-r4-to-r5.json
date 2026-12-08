@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C438-r4-to-r5",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C438",
+  "next_cycle": "RE-C438",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2534,
+  "baseline_iteration": 2528,
+  "next_iteration": 2535,
+  "review_by_iteration": 2535,
+  "preserved_iterations": [2529, 2530, 2531, 2532, 2533, 2534],
+  "review_path": "reviews/review-RE-C438-r4.md",
+  "review_sha256": "1875d66a1ec0cb0b1245594bcc77bbfaf3c53accfc832816f8efc34681498977",
+  "disposition_path": "reviews/archive/RE-C438/revision-r4-to-r5.json",
+  "disposition_sha256": "aa5152a9c47254fb960f70286b339adb0faea662ecfaaeb5cb07b76e828bd0b0",
+  "pre_revision_path": "reviews/transitions/RE-C438-r4-to-r5.pre-revision.json",
+  "pre_revision_sha256": "441152544c55cdaa765f2171b7e46a8d90a798d8005086af40900da1a8bb94c4",
+  "next_plan_sha256": "f52e9df1070fd3a3f72174dc259c99f4353d9a8c117213ed029d616d97e25e53",
+  "global_plan_sha256": "63e38150fd3aa8fe4563f054977b79ab9210223c493b04f44f10956972a8dc46",
+  "user_actions_sha256": "7f50287e29621198f7d34d19fc84549096bf9321fd7626fcd4def6fb531fc32c",
+  "reports_sha256": "c25365840a72fd2604889b911efc040de9f80d3f6304beebb4ecce81d2d0d577",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C438/task-plan-r4.md",
+      "sha256": "423e4560cb32d847fec239cb1ba0d289e1a9714da45f12487e5e49cdc67786ab"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C438/iteration-reports-r4.md",
+      "sha256": "a08272cae20795132e62e35423fa0dbe6676970c0108a9924c893e3f071592c7"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C438/revision-r4-to-r5.json",
+      "sha256": "aa5152a9c47254fb960f70286b339adb0faea662ecfaaeb5cb07b76e828bd0b0"
+    }
+  ],
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and record the pending RE-C438 review. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C438-r4-to-r5.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2529-2534, every immutable finish body and all prior archives; all six starts remain counted. Recheck STOP, ownership and live workflow gates before begin2535; review by2535.",
+  "recommended_state_alignment": "Keep Iteration:2534, mode, STOP/owner/roles and searchable STATE. Record RE-C438 r4 reviewed PARTIAL at6/10 (PORT_ONLY), canonical starts/reports2529 partial,2530 partial,2531 completed,2532 partial,2533 completed,2534 completed, no failed/interrupted/unfinished IDs, acceptance_met:false and project_complete:false. Retain producer PID7604/reader PID23664/parent21296, checkpoint d77889d89cd57d4876eb0e2894038e2b5a383cfe0d1b84a00ed8549a31fbbbee, exact producer requests/owner/scalars, root48/child56, absent completed child55, empty Diary, named refusals and equal pre-Load snapshots. Correct the acceptance claim: all19 booleans are true and all8 source hashes match, but the run never reopens P251, Page13503 is absent, ordered_p251_pages checks only Page9015 before reply13499, separate stream files/digests are absent, inspect checks are lower bounds, and complete exact owner/recipient/scalar/registration/Diary state is not asserted at every producer/reader boundary. R4 changed no product and recorded no test rerun; 88 tests OK106.050s remain the2531 product-edit result. Replace the sole Current NEXT with RE-C438 r5/G4/N1 (baseline2528; review baseline2534; starts2529-2534 preserved,6/10; next2535, review by2535): run ordinary P25113497→9015→13499→close→open13503, save/resume the existing schema23 cave checkpoint in a distinct fresh reader, retain separate raw streams/digests and exact command-derived inspect counts, and assert complete exact state at every boundary including named refusal preservation and one valid retry. Native absent-root allocation, full child55/Diary, graphical/geographic return and native parity remain UNOBSERVED/parked. PORT_ONLY; no activation/reporter."
+}

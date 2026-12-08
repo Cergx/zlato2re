@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C255",
+  "revision": 6,
+  "recorded_utc": "2026-11-16T07:26:23.473769+00:00",
+  "reviewer_scope": "Read-only source/artifact joins and two retained PNGs; no game, debugger, RE acquisition, tests, build, agents or git mutation. Scoped git diff of input_play/test_tk_journey_panel empty; actual source inspected.",
+  "workflow_observed": "review_pending",
+  "durable_starts": [
+    {
+      "iteration": 2053,
+      "iteration_id": "Iteration2053",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:13:54.185020+00:00"
+    },
+    {
+      "iteration": 2054,
+      "iteration_id": "Iteration2054",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:31:35.962842+00:00"
+    },
+    {
+      "iteration": 2055,
+      "iteration_id": "Iteration2055",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:45:55.412439+00:00"
+    },
+    {
+      "iteration": 2056,
+      "iteration_id": "Iteration2056",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:58:36.853986+00:00"
+    },
+    {
+      "iteration": 2057,
+      "iteration_id": "Iteration2057",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T07:09:46.480180+00:00"
+    },
+    {
+      "iteration": 2058,
+      "iteration_id": "Iteration2058",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T07:20:54.265169+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2053,
+      "iteration_id": "Iteration2053",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "bf6e6b4051d246f9b9b3d8e2e607b858b8693e2ec2280ca889d58e1044e4a97d"
+    },
+    {
+      "iteration": 2054,
+      "iteration_id": "Iteration2054",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "0adf8298cac5557f34882e76f9f471481a5af8bfe9e0023c894eeceb4a377b7b"
+    },
+    {
+      "iteration": 2055,
+      "iteration_id": "Iteration2055",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "b1ee65fe1c8f797a9e4f79df52acef4f6895cb7d4fcc86a0bf0495f87f25750b"
+    },
+    {
+      "iteration": 2056,
+      "iteration_id": "Iteration2056",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "4907a962305b6f43ee4f553766f7bae29f7527280db48ee58813d3a3e3c16832"
+    },
+    {
+      "iteration": 2057,
+      "iteration_id": "Iteration2057",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "d8ee892625cf5ca1b09e766ab7a704a5fa1aaf3ed83a57dc968fda7ce0b1aece"
+    },
+    {
+      "iteration": 2058,
+      "iteration_id": "Iteration2058",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "77d4b7f162bc5dbfeb7a5db0422a9906583c770fc992f4d966e3340f373154a6"
+    }
+  ],
+  "preimages": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C255/task-plan-r6.md",
+      "sha256": "9c9c14c3462b64f630ebd84a479b6623386e4b5f2c7786e961bf290270c12f0a",
+      "byte_identical": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C255/iteration-reports.md",
+      "sha256": "afab1542c08f70b45b8ecef53857aa7c17297d570a0265eb8dd81ccd30293532",
+      "byte_identical": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C255/global-plan-before-close.md",
+      "sha256": "c47ac4ff581f20738c99c7d9c38da19595bc6cc7701f8aa1adecafac2ecbc0e0",
+      "byte_identical": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C255/user-actions-before-close.md",
+      "sha256": "560b0f4271e52ef2cb01f7d1d73dcaee5a7bd0eb0ad5bd2595b3a280f2eb2a44",
+      "byte_identical": true
+    }
+  ],
+  "acquisition": "runs/c255-acq-20261116T072110Z-18428-38600",
+  "acquisition_recorded_utc": "2026-11-16T07:21:31.837440+00:00",
+  "idle_seconds": [
+    12285.5,
+    12307.453
+  ],
+  "evidence_recorded_utc_limit": "2058 evidence 20:15Z is recording metadata, not independently observed event time. Retained boundary is 07:21:31.837440Z.",
+  "progress_fields": [
+    "current_owner",
+    "committed_overrides",
+    "quest_requests",
+    "calculated_diary",
+    "calculated_diary_rows"
+  ],
+  "progress_joins": {
+    "arrival_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "loaded_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "priest_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "reader_passive": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "reader_post_priest": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    }
+  },
+  "reader_walker_matches_arrival": true,
+  "reader_post_priest_walker_matches": true,
+  "reader_passive_page": null,
+  "writer_restarts": {
+    "restart_after_save_state": {
+      "current_owner": null,
+      "committed_overrides": {},
+      "quest_requests": [],
+      "calculated_diary": null,
+      "calculated_diary_rows": []
+    },
+    "restart_state": {
+      "current_owner": null,
+      "committed_overrides": {},
+      "quest_requests": [],
+      "calculated_diary": null,
+      "calculated_diary_rows": []
+    }
+  },
+  "saved_bytes": 2871,
+  "saved_sha256": "0401d1cc5174b27c992c3200aa1ab0e086b6579281eef059ad44e318c3b0b56c",
+  "same_explicit_bytes": true,
+  "source_facts": {
+    "dead_unlink_absent": true,
+    "explicit_reader_orchestration": "test_tk_journey_panel.py179-183",
+    "pre_root_collision": "test_tk_journey_panel.py405-411",
+    "removed_branch_region": "test_tk_journey_panel.py560-567",
+    "writer_restore_before_raise": "702-704; identical Save719",
+    "load_post_install_restore_before_raise": "730-732; affected state/photo/choices/document742-747; identical Load749",
+    "immediate_open_profile_refusals": "571-584,681-690"
+  },
+  "pixel_inspection": [
+    {
+      "path": "runs/c255-acq-20261116T072110Z-18428-38600/resume-shots/01-resume-destination.png",
+      "observed": "Destination scene, explicit Save2871B/path, fitted visible action/path controls."
+    },
+    {
+      "path": "runs/c255-acq-20261116T072110Z-18428-38600/save-shots/10-fresh-play.png",
+      "observed": "Restart fresh Kotar greeting and offered first reply; callbacks/widgets, not physical input."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "runs/c255-acq-20261116T072110Z-18428-38600/journey-save.json",
+      "sha256": "0401d1cc5174b27c992c3200aa1ab0e086b6579281eef059ad44e318c3b0b56c"
+    },
+    {
+      "path": "runs/c255-acq-20261116T072110Z-18428-38600/resume-explicit.json",
+      "sha256": "0401d1cc5174b27c992c3200aa1ab0e086b6579281eef059ad44e318c3b0b56c"
+    },
+    {
+      "path": "runs/c255-acq-20261116T072110Z-18428-38600/save-shots/boundary.json",
+      "sha256": "702dc1573fa6e5b185a2f76800aef3fc43c9f93ebfc6bf3eff34b79ec83cbd91"
+    },
+    {
+      "path": "runs/c255-acq-20261116T072110Z-18428-38600/resume-shots/boundary.json",
+      "sha256": "e927427707802a57ba9e958d33a631acca28e4e60acc71f758cbd68cbc74277b"
+    },
+    {
+      "path": "runs/c255-acq-20261116T072110Z-18428-38600/resume-shots/01-resume-destination.png",
+      "sha256": "9d379d2362c8cdbe0f6be1b9b32cac75f30a634ebde3e0045d725289189f5399"
+    },
+    {
+      "path": "runs/c255-acq-20261116T072110Z-18428-38600/save-shots/10-fresh-play.png",
+      "sha256": "ca9e740e388e2e59b02c88e3d8f8a86edd39dd3b29fc27e54f343c617b5e0846"
+    }
+  ],
+  "parent_reported_tests": {
+    "gated": "4/4 OK 37.026s",
+    "combined": "13 collected; 3 UI skips; 10 executed OK 70.583s",
+    "reader_alone_prior_2057": "1/1 OK 33.940s"
+  },
+  "limits": [
+    "PORT_ONLY",
+    "callbacks/widgets not physical/native input",
+    "Inventory/Journal text",
+    "distinct fitted launch in same process",
+    "native/world-save parity unknown",
+    "full suite unrun",
+    "optimization UNMEASURED",
+    "project_complete:false"
+  ]
+}

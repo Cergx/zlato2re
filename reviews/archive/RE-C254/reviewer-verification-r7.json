@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C254",
+  "revision": 7,
+  "iteration": 2049,
+  "recorded_utc": "2026-11-16T05:32:02.931066+00:00",
+  "review_path": "reviews/review-RE-C254-r7.md",
+  "outcome": "revise_approach",
+  "acceptance": {
+    "1": "supported bounded PORT_ONLY callbacks",
+    "2": "supported bounded PORT_ONLY route/progress",
+    "3": "supported substantive finite preservation/play",
+    "4": "partial: actual zoom gate repaired; helper refusal/direct destroy do not exercise fitted terminal refusal/registered cleanup after setup failure"
+  },
+  "observations": {
+    "boundary_acquisition_utc": "2026-11-16T05:27:59.993670+00:00",
+    "idle_seconds_initial": 5477.812,
+    "idle_seconds_final": 5495.516,
+    "earned_arrival_priest_joins": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "exit_refusal_snapshot_equal": true,
+    "restart": {
+      "walker": {
+        "level": "l1_3",
+        "x": 3354,
+        "y": 643,
+        "start": [
+          3354,
+          643
+        ],
+        "step": 12
+      },
+      "current_owner": null,
+      "committed_overrides": {},
+      "quest_requests": [],
+      "calculated_diary": null,
+      "calculated_diary_rows": []
+    },
+    "parent_effects": {
+      "inventory_visible": false,
+      "inventory_hud_rect": [
+        12,
+        639,
+        63,
+        21
+      ],
+      "player": [
+        2088,
+        1566
+      ],
+      "clock_ticking": false
+    },
+    "viewed_images": [
+      "runs/tk-journey-r10/01c-control-refused.png",
+      "runs/tk-journey-r10/06-priest.png",
+      "runs/tk-journey-r10/08-journal.png"
+    ]
+  },
+  "source_sha256": {
+    "tests/test_tk_journey_panel.py": "0de66861df7ffa4b4b4196b6a0db35e43788600dcb7e6f158be6d7aa47b00828",
+    "replay/input_play.py": "ec675432c33c1cae2593fcbf8a4abc7cade5d53e62f3fd8c9694b0162f746a26",
+    "evidence/product-iteration-2049.json": "17e4d9252956f88f0a440cf78739352bd8c32390708d9650ee1677ee20529c75"
+  },
+  "artifact_sha256": {
+    "runs/tk-journey-r10/01-fresh.png": "0c37072cda247b9fec182374ca4aaefcb177efe585cba48b8e8abe1d1609ef78",
+    "runs/tk-journey-r10/01b-choice-refused.png": "71b414110c7bcaf5260a004613ca5e9afd8355acecaa10f58751901c2ecd7381",
+    "runs/tk-journey-r10/01c-control-refused.png": "91c76818bedd575d995f25b1b589df84811075bb1e7f6bed8cc6da0da2ab04eb",
+    "runs/tk-journey-r10/02-farewell.png": "58d3615ef2b77661bc11d070d09e28f69869c23e830c6770d2aacfc4019760e1",
+    "runs/tk-journey-r10/03-farewell.png": "c850fbcb2d919f8dbecb7a2d95ef4e5b3eac2e2ce051fa6d8479b32bc77c7ca2",
+    "runs/tk-journey-r10/05-arrival.png": "f0264939422f9ad1311744b81319788b932a28cdd83b7d36ea38ac79844b0320",
+    "runs/tk-journey-r10/05-refused.png": "eb62216686ed76cbc62e6d1ffc81cc7f8c2a956df00b8ca9bc7cd2c1760c367f",
+    "runs/tk-journey-r10/06-priest.png": "eb6429be687b5dd08a534f54c447f6a423a0f43fa29c07c9db382b2c11105c1c",
+    "runs/tk-journey-r10/07-inventory.png": "a9f4875f773890850b6c6a3b995043caa23e3159129d3cf7c027be3edd1ee6c2",
+    "runs/tk-journey-r10/08-journal.png": "a24fd19420ca1e49dbb4c2ec1a792e6aa5855f4194f9e7712808164bc5251b28",
+    "runs/tk-journey-r10/09-restart.png": "bfefd40998b3661b824edd662325cce2a00b152ca00d6f785be71a89a3e283a6",
+    "runs/tk-journey-r10/10-fresh-play.png": "50cc21852f209e8935fd5381418299f758a2cfadc7d22a268352e23eb64c1895",
+    "runs/tk-journey-r10/boundary.json": "fb974fd1879c9bed2407a8152ac794ff1b8e9e7ce1f91bf2257a745d9ba31a82"
+  },
+  "parent_reported_tests": {
+    "gated": "2/2 17.841s",
+    "combined": "11/11 69.659s, two UI skips"
+  },
+  "reviewer_execution": [
+    "read-only source/artifact assessment",
+    "JSON joins and archive hash checks",
+    "workflow status"
+  ],
+  "not_executed": [
+    "game",
+    "debugger",
+    "research",
+    "tests",
+    "build",
+    "agents",
+    "git mutation"
+  ],
+  "optimization": "UNMEASURED",
+  "project_complete": false
+}

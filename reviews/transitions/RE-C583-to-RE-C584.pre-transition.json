@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C583-to-RE-C584",
+  "closed_cycle": "RE-C583",
+  "next_cycle": "RE-C584",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2677,
+    "review_baseline": 2677,
+    "N": 1,
+    "started": [2678],
+    "reported": [2678],
+    "report_outcome": "completed",
+    "unfinished": [],
+    "unreported": [],
+    "consumed_launch_attempts": 0,
+    "consumed_game_sessions": 0,
+    "note": "The archived header retains the earlier administrative pause and its zero-start metadata. The assignment and canonical markers account for one offline start; no game-session authority or execution follows from that count."
+  },
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C583",
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C583",
+      "reason": "C583 N=1 with offline focus-handling fix qualified; close proposed COMPLETED offline, pause after one short result",
+      "agent_id": null
+    },
+    "reporting": null,
+    "pending_review_mtime_utc": "2026-12-04T09:27:06.458635+00:00"
+  },
+  "prior_reporting_observation": "One complete C582 result; no reporting pending. No C583 block yet. Prior acknowledgements stand; no redispatch.",
+  "assignment_path": "runs/iteration2678-c583/review-assignment.md",
+  "assignment_sha256": "1a4527ca3107f52f21f3ab286a7cb54c6fb7ab34c8ea08b2b6033d55a1dd4257",
+  "history_preimage_length": 2115489,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C583/task-plan-r1.md",
+    "reviews/archive/RE-C583/iteration-reports.md"
+  ],
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "83315cb620c5d6b40c1918af867f606348f8874833492b1672a66bfcc6028612",
+    "AUTONOMOUS_RE_REPORTS.md": "73b1be6ad703c574eef505e6286379d05d3f3cf962cc5519b79ee33e1f24136d",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "5e19e435488962961246b7675b87c845c11a72ae7674cf87ccd687360c9a4700",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "65b88babc8d2226c614f6a0543a3af0b030e970dde9d21b906256fa71572dffe",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "6a4edfb0adcb8a67133e1aefdcb65faf4d3aea2bd2fc138148b61f98272aca57"
+  },
+  "pre_edit_preserved_sha256": {
+    "reviews/workflow-status.json": "f27ced04da7c0e70fc1aef25f6b2cf6a3d88b455472fd744c2cb70451d268c8c",
+    "AUTONOMOUS_RE_STATE.md": "57dc141ae43950e98d5d312fd4be22b77765c8ba45d57b6b84dbd333b99a2621",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "566adda41356ba52998bd5b2ceec528c9bb8153b627503def6c53e9cd2f85e52",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "evidence/product-iteration-2678.json": "2b962b25447daa7cfd9e2f6b4898d11072d822dbc46cce2df0dbd5b04fba0d5c"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C589",
+  "transition_receipt": "reviews/transitions/RE-C589-to-RE-C590.json",
+  "dispatch_only_after": "Default independently verifies and binds the strategist bridge, verifies this transition, aligns STATE at 2682, then activates C590 for accounting only. Dispatch exactly one C589 reporter with a freshly sampled parent-clock recorded_utc; verify and acknowledge it or keep it pending. No C590 result or successor execution.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {"path": "reviews/archive/RE-C589/closure.json", "sha256": "b985502454bf00f3186b646a6897cc12a2f56412fb034700b714bf4e56b755bf"},
+    {"path": "reviews/review-RE-C589.md", "sha256": "f4245ce023d575ace02bf869de481e84d90a8eaa6c34361ee1df807e7873e229"},
+    {"path": "reviews/archive/RE-C589/task-plan-r1.md", "sha256": "a21d9d39b3fcbd22ba39d98407e1cff73fa6a5988b9b87e55ae61d10a5bfdd7b"},
+    {"path": "reviews/archive/RE-C589/iteration-reports.md", "sha256": "e81ea5b34ea9a8b3f43b842e6632a16eef3317f22ffafc4dec5f0f0f2ef5a013"},
+    {"path": "evidence/product-iteration-2682.json", "sha256": "c12f45525e507a932519283caf49d60dbbdeb14e5645cd3cce2256e5d8bae88d"},
+    {"path": "runs/iteration2682-c589/live/result.json", "sha256": "9bbc8441ad2f9e2e365494b4190855048c21f3cb2e9ab244edaf39ec011ea8b8"},
+    {"path": "runs/iteration2682-c589/live/21-hero-post.png", "sha256": "45b329a2e012e986656458ad3c54c7afed72f581208972f37d9ae941c99e6c1b"},
+    {"path": "runs/iteration2682-c589/live/turn-observer/hits.jsonl", "sha256": "350a8eeb0488e5940c76a19e8ce99cefa4ecf13c0cc322f1a122430d9b86058e"},
+    {"path": "runs/iteration2682-c589/offline.log", "sha256": "ac3f4bb0e9d08cd37dd611ad231808b048d38535de81a6c9f59d5cbf9a36e8a7"},
+    {"path": "runs/iteration2682-c589/build-pins.json", "sha256": "785e218778e4aaa89f601b1e35421b2c7e2b0259a5533efe62143be2e936b330"}
+  ],
+  "required_report_content": [
+    "One short Russian result: RE-C589 r1/G3 closed partial, iteration 2682 (1/1); link the review and evidence. Use fresh parent-clock recorded_utc from the dispatch assignment verbatim.",
+    "One resumed native session, zero launches; observer READY and combat entry. Two hits: driver accepted only the first (AP 38→26, bolts 50→49, Ilon LIFE 99→77); second AP 26→14, Ilon 77→61, retained frame shows 48 bolts. First blocker: no 48 template, driver stopped at bolt read before shot-2 verdict. Zero calculator calls, no hostility or retaliation and no same-call target/handle/resource/addend join. Observer detached, saves/census unchanged, game and DXWnd left open.",
+    "Exact non-game observer spawn and the offline battery passed, then live READY was observed; nothing added to playable port, port admission, PORT_ONLY acceptance, parity or measured speedup.",
+    "Separate measured elapsed times from closure.json: prep 376.333 s including the 150 s quiet window; live session 95.223 s; iteration closing 45.565 s from session end to canonical finish (pre-reset REPORTS mtime, excludes review/activation/reporting). Do not count unspent budget as runtime; iteration tokens unavailable.",
+    "After the sole C589 result, C590 is an administrative pause: zero starts, sessions, carry-over or own result. No retry, relaunch, successor execution or /loop."
+  ]
+}

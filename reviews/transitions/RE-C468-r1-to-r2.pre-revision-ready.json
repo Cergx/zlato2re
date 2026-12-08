@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "cycle_id": "RE-C468",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2612,
+  "review_baseline": 2613,
+  "review_budget": 2,
+  "next_iteration": 2614,
+  "review_by_iteration": 2615,
+  "preserved_iterations": [2613],
+  "outcomes": {"2613": "partial"},
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "helper_decision": "execute",
+  "review_at_entry": null,
+  "reporting_at_entry": null,
+  "review_trigger": "Assigned early review after equivalent failures of the UI-context/override approach. Static review identifies the shared walking receiver and a separate no-page rollback; revise within the original calendar of starts without changing the outcome.",
+  "unfinished_iterations": [],
+  "unreported_highwater": [],
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "81ef50976e87aa3111901c1145fc1824538f2c3ade85a7e6eec913abbdd58427",
+    "AUTONOMOUS_RE_REPORTS.md": "292f8f5a12ba3247e98e75867abe889b7bc44c3d71caada1759f558b0a0505dc",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "e53cbf6efad45cd69628009e749a7244a4a3976b10ae5db2186c126eb2623bcd",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "28e86ba095fa314234672f1922cb5e1182d1c7596c4f2043de7f0209eb90c5e7",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "bba07331168836d4d6fabbcbab639acc972a9f6a5dd61ffc0fa28ad58f63676d"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C468/task-plan-r1.md",
+    "reports": "reviews/archive/RE-C468/iteration-reports-r1-to-r2.md"
+  },
+  "review_path": "reviews/review-RE-C468-r1.md",
+  "evidence": [
+    {"path": "evidence/product-iteration-2613.json", "sha256": "e6dfe5b2fb364d5454e1e0c08aab72fa3ab3d9ae34fe1baea9a258bb4a376f5e"},
+    {"path": "replay/input_play.py", "sha256": "8b0de44a9a660f1cdfe22a165305c7e2610baf9dc5604a8671aec1c141f42931"},
+    {"path": "tests/test_c464_t38_roundtrip.py", "sha256": "c0edaecf77eff99fe29e678d129090f4a0e4a0192701abe38fc81436aa94c8ff"}
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false
+}

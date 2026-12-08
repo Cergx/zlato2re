@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C296",
+  "revision": 8,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 9,
+  "baseline_iteration": 2139,
+  "old_review_baseline": 2146,
+  "old_review_budget": 1,
+  "review_baseline": 2147,
+  "review_budget": 1,
+  "iteration_range": [2140, 2147],
+  "interval_iterations": [2147],
+  "counted_iterations": 8,
+  "cycle_started_iteration_ids": [2140, 2141, 2142, 2143, 2144, 2145, 2146, 2147],
+  "outcomes": {"2140":"completed","2141":"completed","2142":"completed","2143":"completed","2144":"completed","2145":"completed","2146":"completed","2147":"completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [2143, 2144, 2145, 2146],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 2,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Full installed entry and progress match held results in retained snapshots. The SHA is from an independent harness read, not the actual schema19 reader. Valid bytes survive generic UI Save refusal, but named refusal and immediate same-path success are unproved. Close these joins in one gated startup acquisition and retain the schema16 method control without replaying earned play.",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C296/task-plan-r8.md","sha256":"934fa5ebf9a9413f4bfd7f07c1219c75a08d701a2aebc254bff48e3919169bc3"},
+    {"kind":"reports","path":"reviews/archive/RE-C296/iteration-reports-r8.md","sha256":"f2af29176ace224209bdcb4b8384d18d1147a37d51d8c5d69daee60a95ea3ff9"}
+  ]
+}

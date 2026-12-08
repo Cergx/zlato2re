@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C298",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2156,
+  "old_review_baseline": 2157,
+  "old_review_budget": 1,
+  "review_baseline": 2158,
+  "review_budget": 1,
+  "iteration_range": [2157, 2158],
+  "interval_iterations": [2158],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2157, 2158],
+  "outcomes": {"2157":"completed", "2158":"completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Old failure reproduced and actual retry removes its live Tcl ID before any pump. Criteria 2 and 3 remain partial: gate precedes invoke but follows refusal preimage, no visible selector/choice or explicit same-route step comparison, fresh baseline unused, missing distinct stopped Restart and end-file comparison. Correct the bounded consumer observations without replacing the cycle.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C298/task-plan-r2.md", "sha256": "302c5cfc09487208fab1e44a245057867c60f46cccabdd40aafb305fdb96fb0e"},
+    {"kind": "reports", "path": "reviews/archive/RE-C298/iteration-reports-r2.md", "sha256": "6d0b5b82a72b3eda7f5e98e2bcb3e9258f75249fb886f1c133d58106d1d0de3c"}
+  ]
+}

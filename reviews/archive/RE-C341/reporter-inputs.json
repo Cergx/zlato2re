@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C341",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C342. Supply a fresh parent-clock recorded_utc; acknowledge the verified C341 result before begin 2223.",
+  "inputs": [
+    {"path": "reviews/review-RE-C341.md", "sha256": "5023ebef1b60cde1eede990402ab798d92eaf85a176a0d12e12c6ff6e10445ca"},
+    {"path": "reviews/archive/RE-C341/task-plan-r1.md", "sha256": "ca7e0f8cd14318fe040aa8258d31c20f5e35b58783dfd971e5cfec0dcae961fe"},
+    {"path": "reviews/archive/RE-C341/iteration-reports.md", "sha256": "6f162633cfce39e44d540629c3827fbf87f06fb84974f3fbc2aec3c868626ec7"},
+    {"path": "reviews/archive/RE-C341/closure.json", "sha256": "2a3ec294dfc54aade34ac2b1606e0dba4a6b1308aca671eb85b81fba33df7079"},
+    {"path": "evidence/product-iteration-2222.json", "sha256": "e31e21074530a456fabdfcef4f2c9047384abe4bbeca13dfa66fd519783ce192"},
+    {"path": "runs/c255-acq-20261120T235510Z-16856-830100/c341-shots/c341-paid-cave.json", "sha256": "222f121de4ca6df1c85fa71814bedf5c1d2c2bc96a7b740e46d73c30bf3f3c49"}
+  ],
+  "required_report_content": [
+    "C341 final r1 CLOSED PARTIAL (PORT_ONLY), one completed iteration 2222. Link the final review.",
+    "Actual 7645 and the paired exits carry 812×995, 532×1 and sole recipient5 into l21_2 without repeat payment. Ordinary Save at 1194,3046 writes schema21; contrasting one-read held Loads clear or restore the paid pair.",
+    "Amount4 reaches the payment guard and keeps the sampled live state, including the exit selector and photo; valid Load succeeds, then actual 7649/7651 after the authored return retains the paid pair and changes Colonel2 to Colonel1 without another item command or quest request.",
+    "Payment-specific source pins, paid base/startup execution and full desktop gates remain unverified. Generated/invoked Tk, no native/world-save parity; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C341-to-RE-C342.json"
+}

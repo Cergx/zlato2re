@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C264",
+  "final_revision": 2,
+  "recorded_utc": "2026-11-17T07:34:29.572791+00:00",
+  "method": "Read-only source/AST, retained JSON/progress comparisons and two retained PNGs; no runtime/tests/build/research/agents/git mutation.",
+  "canonical_inputs": [
+    {
+      "path": "replay/input_play.py",
+      "sha256": "20d6a636e4f053dbfe102320ad6c8f30aa5cf7dbcc64f47d4a3a0dc81345bb66"
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "sha256": "28b3e0ca76098b60044f8cf5ba35cfe172407affd1b87a905aa7262ef4afcaaf"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "f78a04947c576d394bdca2faa969cb7ea69e9604cc46c703820c7547adaa0809"
+    },
+    {
+      "path": "evidence/product-iteration-2075.json",
+      "sha256": "1f71e3628fae6a9294e9656001577acffff2608e03da8972ccba0d90ff711064"
+    },
+    {
+      "path": "evidence/product-iteration-2076.json",
+      "sha256": "14e419c73e205a0d0cccd63546474fa0139d1f19d0d91fe8dffb7f9673153885"
+    },
+    {
+      "path": "runs/c255-acq-20261117T072918Z-15692-527400/save-shots/boundary.json",
+      "sha256": "2e059f5cc844898046ca56f28df1c620844666ce2c6048b2c560c257c89b65dc"
+    }
+  ],
+  "progress_joins": [
+    {
+      "left": "earned",
+      "right": "arrival_state",
+      "equal_fields": [
+        "current_owner",
+        "committed_overrides",
+        "quest_requests",
+        "calculated_diary",
+        "calculated_diary_rows"
+      ]
+    },
+    {
+      "left": "arrival_state",
+      "right": "priest_state",
+      "equal_fields": [
+        "current_owner",
+        "committed_overrides",
+        "quest_requests",
+        "calculated_diary",
+        "calculated_diary_rows"
+      ]
+    },
+    {
+      "left": "priest_state",
+      "right": "pre_onward_state",
+      "equal_fields": [
+        "current_owner",
+        "committed_overrides",
+        "quest_requests",
+        "calculated_diary",
+        "calculated_diary_rows"
+      ]
+    },
+    {
+      "left": "pre_onward_state",
+      "right": "onward_state",
+      "equal_fields": [
+        "current_owner",
+        "committed_overrides",
+        "quest_requests",
+        "calculated_diary",
+        "calculated_diary_rows"
+      ]
+    }
+  ],
+  "guardian_effect": "Exact addition CryindgGuard_povtor:3.0; other four progress fields equal onward.",
+  "supported": [
+    "Actual rollback source includes actor_rows, actor_error, exit_rows, both choices and both widget values/indexes.",
+    "Source-fault Take at1402 is followed by successful same Take1413, with no second injected fault; status/read-only snapshots between actions only.",
+    "Arrival/current-choice no-selection refusal1434–1441, full finite inspect/photo/reply IDs equal.",
+    "Two widget handoffs and destination continuations; Restart3354,643 and fresh play retained."
+  ],
+  "unmet": [
+    "snapshot653–656 still serializes print_inspect, excluding selector rows/choice/error/values/index/text and actual Player/session object identity.",
+    "Only selector-related string constants in test AST are exit_rows in mock patches1380/1400; no explicit actor/exit widget or stored selector comparisons.",
+    "08a selected-exit PNG has blank actor selector; no nonempty actor choice before source failure.",
+    "No explicit selector row/value/index/choice observations after Load/Restart or at fault; onward blank labels alone do not establish current populations.",
+    "Whole state equality claims are finite19-key inspect projection/photo/reply IDs, not full selector/session identity."
+  ],
+  "criteria": {
+    "1": "SUPPORTED at exercised PORT_ONLY scope",
+    "2": "PARTIAL: retirement/no-selection/open-page/stale useful; required explicit selector and identity boundaries absent",
+    "3": "PARTIAL: repair and immediate successful retry supported; required nonempty actor selection and full selector/Player fault-boundary observations absent"
+  },
+  "parent_reported_tests": {
+    "gated": "5/5 OK86.931s",
+    "narrow": "9 collected/4 UI skips/5 executed OK28.367s",
+    "full_suite": "unrun"
+  },
+  "runtime_rerun": false,
+  "optimization": "UNMEASURED",
+  "project_complete": false,
+  "images_inspected": [
+    {
+      "path": "runs/c255-acq-20261117T072918Z-15692-527400/save-shots/08a-exit-selected.png",
+      "sha256": "5d83c2cadac4b7e44c982a2720890193c465adb7b1436b6f78f9da732f9cee88"
+    },
+    {
+      "path": "runs/c255-acq-20261117T072918Z-15692-527400/save-shots/09-onward-l1_1.png",
+      "sha256": "7e6e9b0cd4adce56d5d68e53086a2fb2e1f9d1f9c2b2151b8ce1bfbdf8bf14ca"
+    }
+  ],
+  "archive_byte_equality_verified": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C264/task-plan-r2.md",
+      "sha256": "4736239363d941c7ec686c5bf96229e5c498dadc5dda1b217f14165c64b3656c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C264/iteration-reports.md",
+      "sha256": "78e07d8ceddb1402a0ed0a1d8a7989576903fa4e427673754c0144e541eca01a"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C264/global-plan-before-close.md",
+      "sha256": "68f55c7896a1da300c918bd5adb894c45f70e17517c756c04ecfca101e7bd5eb"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C264/user-actions-before-close.md",
+      "sha256": "7892206a97e41139c7ca30846fdc2ed9a39e40da9cc5aaddeafd4aa22de49c44"
+    }
+  ],
+  "history_prepend_suffix_sha256": "2836a9d20b430451b2e6fde524086f74fe5ef4c35282311806e48bd15e5c9aa4"
+}

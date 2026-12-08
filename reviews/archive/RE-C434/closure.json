@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C434",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2507,
+  "review_baseline": 2507,
+  "review_budget": 2,
+  "iteration_range": [2508, 2509],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2508, 2509],
+  "final_interval_iteration_ids": [2508, 2509],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2508": "partial",
+    "2509": "partial"
+  },
+  "canonical_reports": [
+    {
+      "iteration": 2508,
+      "outcome": "partial",
+      "body_sha256": "6d72d99c2785fb5c79c5505feccf0ae46e090e9e1c2bd1de9c8cb471c98c766d"
+    },
+    {
+      "iteration": 2509,
+      "outcome": "partial",
+      "body_sha256": "784761271ea2dbde99f6252be0d83e76c9d723adeae026376a03e20069cc15a8"
+    }
+  ],
+  "outcome": "PARTIAL PORT_ONLY: C433's exact paid Hero/recipient rows, complete recipient detail/total and packaged-reader refusal atomicity remain intact. C434 adds no surviving product change. Iteration2508's recipient-only normal-signature refresh attempt did not reach the predicate and was reverted; commander test 1 OK62.526s. Iteration2509 is review-dispatch/accounting work only.",
+  "criteria": {
+    "recipient_refresh": "UNMET: production Open/List/actor controls and a nested script-owner change did not trigger non-forced recipient refresh; rows stayed at amount=5.",
+    "session_identity": "UNMET: no distinct successful Load/Restart view identity or stale row/selection/detail isolation; failed-Load preservation unproven.",
+    "joined_artifact": "UNMET: no complete nested process/action/resource/checkpoint/state artifact, pre-launch destination provenance or ownership-Toplevel capture.",
+    "retained_behavior": "C433 exact paid rows/detail/total and real packaged-reader refusal atomicity remain accepted; no regression from the revert."
+  },
+  "first_missing_predicate": "Controlled recipient-only live change through the normal non-forced production signature refresh with exact recipient change and equal Hero/unrelated state.",
+  "second_missing_predicate": "Distinct successful held Load/Restart view identities and row/selection/detail isolation, including failed-Load preservation.",
+  "third_missing_predicate": "Complete joined parent/child/nested process/action/resource/checkpoint/state artifact with pre-launch destination provenance and actual ownership-Toplevel captures.",
+  "actual_product_change": "None in C434. The unproven identity/edit was reverted; replay/input_play.py, replay/placed_terminal.py, tests/test_tk_journey_panel.py and tests/test_c431_joined_artifact.py have no working-tree diff.",
+  "corrections": "Do not infer recipient refresh from forced Recipient owners actions or from the reverted edit. Iteration2509's final partial body is review-dispatch/accounting work, not new product or runtime acceptance.",
+  "operational_bottleneck": "C427-C434 repeatedly selected the wrong consumer/control or built partial evidence envelopes. The 2508 attempt assumed UI controls would author a recipient-only move; they did not. No measured performance baseline or optimization claim; recorded Commander test 1 OK62.526s is one scenario duration.",
+  "limits": "Production-Tk PORT_ONLY with real widgets, programmatic events and mocked mainloop. No physical pointer, native/captured parity, equipment, item use/drop/transfer action, commerce, new owner model/viewer/route/save schema, generalized world save, P333 continuation or measured optimization. G1/G2/G3/G5 and the whole project remain PARTIAL.",
+  "evidence": [
+    {"path": "evidence/product-iteration-2508.json", "sha256": "0972b9108bf1885477d32918b6dc294c7dbb215fc65e53bab13eecc44c18531c"},
+    {"path": "runs/iteration2508-c434/finish-body.md", "sha256": "8885e31cbcc304ae4800c0d441d2c6006e395318822564d975df6d2ab575a01e"},
+    {"path": "runs/iteration2509-c434-finish.md", "sha256": "566840e80172e2f1a1e723d2f360880cf4ad7ae9a0ff491cf932c0eac2095c35"},
+    {"path": "replay/input_play.py", "sha256": "4f8e95606df84e2db3c3cd097ad218657fa2c9dd882b5b006383a2fc2fd9e959"},
+    {"path": "replay/placed_terminal.py", "sha256": "72e3ce72f6ab0df1553abb90297582c60ae8a73a3ed84654cfef6ee614f9e0d9"},
+    {"path": "tests/test_tk_journey_panel.py", "sha256": "cd1c4ac8160b3796409dee1cc47bd9a75901d21ccd26c1b1b54ae040626d955a"},
+    {"path": "tests/test_c431_joined_artifact.py", "sha256": "2d69e993768777c7498d407035073e8d0364f6776aa9becf7e368f50a4c46715"}
+  ],
+  "review_path": "reviews/review-RE-C434-r1.md",
+  "review_sha256": "7e1de71b5a48350774f7b25c736c0c08891e21bb3f85535f6c37ef1011f84ad6",
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C434/task-plan-r1.md", "sha256": "cfc4fcf682e0d8cc9b1efa0ae38a631ec21acb8747e7d3cb5b6152f30e2dc660"},
+    "reports": {"path": "reviews/archive/RE-C434/iteration-reports-r1.md", "sha256": "3a5664c597204ad50a7b3ed8f95c3f4a0271013f699bccdd00836adc868cbb3b"}
+  },
+  "successor": {
+    "cycle_id": "RE-C435",
+    "revision": 1,
+    "global_milestone": "G3",
+    "type": "Single calculated-Journey inventory surface and exact-row consumer cutover",
+    "baseline_iteration": 2509,
+    "review_baseline": 2509,
+    "N": 3,
+    "next_iteration": 2510,
+    "review_by_iteration": 2512,
+    "plan_path": "AUTONOMOUS_RE_TASK_PLAN.md"
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C402",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2428,
+  "superseded_review_baseline": 2429,
+  "superseded_review_budget": 2,
+  "final_interval_iteration_ids": [
+    2430
+  ],
+  "review_baseline": 2430,
+  "review_budget": 1,
+  "iteration_range": [
+    2429,
+    2430
+  ],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [
+    2429,
+    2430
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2429": "partial",
+    "2430": "partial"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C402/task-plan-r2.md",
+      "sha256": "e3daaaf387033450367d9188deec10aff8c2c037071225fd27b7344f99632de9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C402/iteration-reports-r2.md",
+      "sha256": "1a3441a498f85b95ac17694bf2fefee0d4002a99e5eecc02d701e6ca969ee495"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/product-iteration-2429.json",
+      "sha256": "6bb60b7291606d86c19863c1fab7d8dd19de23a2cc1d259f2b6f521cbe45a671"
+    },
+    {
+      "path": "evidence/product-iteration-2430.json",
+      "sha256": "36d56465a3c2d758a8f1982bcc2f005eb85eab88d1cbba1f5dd94edd8f6715c8"
+    }
+  ],
+  "first_missing_predicate": "No action-scoped archive/full-member/consumer trace isolates travel.entry_point: the broad SEF matcher can also fault scene population, and no returned-byte trace binds the trigger, destination LVL, lightmap and restored entry to the two widget invocations.",
+  "successor": {
+    "cycle_id": "RE-C402",
+    "revision": 3,
+    "global_milestone": "G4",
+    "N": 1,
+    "baseline_iteration": 2428,
+    "review_baseline": 2430,
+    "next_iteration": 2431,
+    "review_by_iteration": 2431
+  },
+  "review_path": "reviews/review-RE-C402-r2.md",
+  "pre_revision_path": "reviews/transitions/RE-C402-r2-to-r3.pre-revision.json",
+  "reporter_required": false,
+  "reports_reset": false
+}

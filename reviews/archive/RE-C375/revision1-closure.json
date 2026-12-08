@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C375",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "ordinary_producer_reader_7646_met": false,
+  "source_bound_7646_result_met": false,
+  "state_retention_met": false,
+  "reopen_no_duplicate_met": false,
+  "native_parity_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2327,
+  "review_baseline": 2327,
+  "review_budget": 2,
+  "iteration_range": [2328, 2329],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "outcomes": {
+    "2328": "partial",
+    "2329": "partial"
+  },
+  "cycle_started_iteration_ids": [2328, 2329],
+  "final_interval_iteration_ids": [2328, 2329],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_reports": [
+    {"iteration": 2328, "iteration_id": "Iteration2328", "cycle_id": "RE-C375", "outcome": "partial", "body_sha256": "26b0374dc41933691eb8b6096738732459757faf1039c9f85fd0bb7333301f02"},
+    {"iteration": 2329, "iteration_id": "Iteration2329", "cycle_id": "RE-C375", "outcome": "partial", "body_sha256": "5532d5b936992403c22113d14b9a26c67daa764a45050cf4244d8544cff6f630"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: r1 located existing Tk expectations for Commander replies [7645,7646] but played no reply 7646 and produced no producer/reader child or state-retention proof. Both starts remain partial; the same ordinary-terminal 7646 outcome continues as r2 with child-first execution.",
+  "criteria": {
+    "packaged_7646_branch_bound_to_observation": false,
+    "distinct_ordinary_producer_child": false,
+    "distinct_ordinary_reader_child": false,
+    "ordinary_choice_2_consumed_7646": false,
+    "exact_authored_result": false,
+    "full_state_retention": false,
+    "reopen_without_duplicate": false,
+    "focused_regressions": false,
+    "native_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "The 2328/2329 prose labels do not create plan revisions. Locating [7645,7646] expectations is not ordinary-terminal consumer proof, and the existing 7645 producer/reader test is not evidence for 7646. Immutable reports/evidence are not rewritten.",
+  "limits": "PORT_ONLY static expectation research; no graphical acceptance, OS pointer, screenshot/visual proof, native/captured parity, new schema, installed quest/Diary, commerce, Vega or optimization measurement.",
+  "review_path": "reviews/review-RE-C375-r1.md",
+  "review_sha256": "e2dad37d2c42fcd4306649a916e64fa9b1b40a18053e62e260d9cd56f7d8e7c5",
+  "successor": {
+    "cycle_id": "RE-C375",
+    "revision": 2,
+    "review_baseline": 2329,
+    "review_budget": 2,
+    "next_iteration": 2330,
+    "review_by_iteration": 2331,
+    "final_interval": true
+  },
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C375/task-plan-r1.md", "sha256": "79c099f4d75381c98061cdafbe053ee82a830ea6b3d3d0db14b086cec924ca2f"},
+    {"kind": "reports", "path": "reviews/archive/RE-C375/iteration-reports-r1.md", "sha256": "f6e7ff031a0ce7f230e99ac2455a4ce797d12287465668daac75c02621c74790"}
+  ]
+}

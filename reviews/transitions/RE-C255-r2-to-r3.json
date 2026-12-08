@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C255-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C255",
+  "next_cycle": "RE-C255",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2054,
+  "review_by_iteration": 2057,
+  "next_iteration": 2055,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 2052,
+  "old_review_baseline": 2053,
+  "old_review_budget": 3,
+  "iteration_range": [
+    2053,
+    2054
+  ],
+  "revision_iteration_range": [
+    2054,
+    2054
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2053,
+    2054
+  ],
+  "review_path": "reviews/review-RE-C255-r2.md",
+  "review_sha256": "d13f536ca97549e76cff86d8564e4d6030c09b4adb2cb4fb90d07af11d005b45",
+  "disposition_path": "reviews/archive/RE-C255/revision2-closure.json",
+  "disposition_sha256": "df5603b5b92ef1192c9af55dc659e197b08458a684b877d88b512b3b63d0d206",
+  "next_plan_sha256": "755fabe7dbfdd8b3ba0a1f4761699ff93cc65dafaf23820317d946b0f60cdc38",
+  "global_plan_sha256": "44ca7bc2da4c93e775970f0d2cf7795c3eb455d1571145e19d1596ea1748d043",
+  "user_actions_sha256": "a84f6afc1e606fa396b1e5650675f9266ab91d2e5f08916add59c8c8d0e7ae70",
+  "reports_sha256": "8332f9a64724668135b87c9ba1ab2123b5e8dac8b2893faedd2bad0d78e71d6f",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "e282a196b35f494866c552c12dc94065a0a1dc84d9a0a372b233e2e2ed49e8e8",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C255/task-plan-r2.md",
+      "sha256": "ab26df69506f9abfde995dbd2cf3c634bbaa4fdcaad7b2c949c5457fb1a1d20a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C255/iteration-reports-r2-pre-revision.md",
+      "sha256": "b0c5937153e9cf367909b7168a0224237050fd5f5a166ec8ef7f19e1c3221445"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C255/revision2-closure.json",
+      "sha256": "df5603b5b92ef1192c9af55dc659e197b08458a684b877d88b512b3b63d0d206"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C255/global-plan-r2-pre-revision.md",
+      "sha256": "af51c444346ef1aba193b2f9b4f77ff5ab6b5d3ad97b23bc226bf3732009a8fc"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C255/user-actions-r2-pre-revision.md",
+      "sha256": "d9a8f3517dea8b215d1356a65e2aadc38b57c425b29334ec99230c4450e03981"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C255-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "0afd6675987f50568fa50ec4ed30d78b27f194be80c6f929de11ff8d3cd8f437",
+  "reviewer_verification_path": "reviews/archive/RE-C255/reviewer-verification-r2.json",
+  "reviewer_verification_sha256": "f970a83da21c0b8bf6f87e73393a9dd5cee2633c588eb6217c4fe6c810e10f91",
+  "preservation_verified": {
+    "archive_preimages_byte_identical": true,
+    "canonical_start_and_report_suffix_byte_identical": true,
+    "cycle_identity_and_all_consumed_starts_retained": true,
+    "all_previous_history_bytes_preserved": true,
+    "deferred_verdicts_byte_identical": true,
+    "no_report_reset": true
+  },
+  "parent_required": "Independently verify bridge role/definition identity/success/actual usage/nonempty result; verify-revision, align factual STATE2054/full history/lessons/sole NEXT and correction2054, then revise NOT activate. No reporter. Receipt is not role-execution proof. Parent runs focused changed-consumer checks after owner work completes.",
+  "recommended_next": "RE-C255 r3/G5/N3 next2055, review by2057 before2058: gate remaining resume Toplevel focus/entry/priest effects BEFORE drive; honor explicit destination in displayed path and actual Save; narrow UI open-page Save/Load and invalid-profile refusals with finite preservation/onward play; unique same-document paired acquisition preserving current full joins/pixels/recovery. No C254 finalizer.",
+  "recommended_state_corrections": "Keep Iteration2054 COMPLETED and BOTH canonical reports/evidence/history. Append correction2054: full same-window/passive/post-priest five-field/walker joins, destination PNG/fitted controls and reached writer/post-install load pre-raise restore/retry supported; EVERY-action resume gating false (Toplevel lift/focus243-244, entry271-272, reply282 ungated); explicit checkpoint_path ignored; narrow new UI refusals unobserved. Fixed rerun paths/unlink can destroy canonical evidence; preserve r1/r2. Same-process play(), callbacks/text not physical/native input, no world-save parity; full suite unrun/UNMEASURED. Keep C254/C248/C252/C253 limits and all starts/lessons.",
+  "recorded_utc": "2026-11-16T06:45:10.671162+00:00"
+}

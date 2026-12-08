@@ -1,0 +1,9 @@
+# RE-C576 r1/G3 — Closed partial (2674, 1/1)
+
+**Game-confirmed:** the first launch refused at the away-gate with no input. The separately authorized second launch visually loaded fresh `52ab4d`: the [picker](../runs/iteration2674-c576/live/03-post-click.png) identifies a random encounter; the [loaded frame](../runs/iteration2674-c576/live/03b-scene-refusal.png) shows night-desert terrain, 50 bolts and LIFE 80/80. The old `a52e2e` C530 scene/Space references did not qualify the fresh scene state (landmark MAD 37.976/33.810/35.510 vs ≤5 at 75 s). The [raw log](../runs/iteration2674-c576/live/result.json) corrects the canonical “zero input” shorthand: three load-menu clicks on launch 2, no keys or in-world input. Save hashes, checked settings and scoped HKCU matched at teardown. No memory confirmation, combat entry, shot, cost/AP/branch/bolt join or turn marker; the harness refused, not the game.
+
+**Offline only:** four-role save-pin controls, owner and shot/ack replay passed in the [pinned battery](../runs/iteration2674-c576/offline.log); bolt/tip templates retain that offline scope. No new gameplay, admission, PORT_ONLY behavior, parity or measured speedup. [Evidence](../evidence/product-iteration-2674.json).
+
+**Decision:** close `partial`; both launches are spent. C577 r1/G3 is accounting-only (both baselines 2674, schema-only N1, no starts, sessions, carry-over or own result). One C576 result, then stay paused. No retry, relaunch or `/loop`. Fresh scene/Space references are the prerequisite for a separately authorized future turn, not work authorized now. G3/G4 stay partial; RL_24/P55/Diary stay parked. No user action required now.
+
+**Timing:** work/accounting 16m 06.356s (durable start to canonical report write). Closing-to-ready is recorded separately in the [transition receipt](transitions/RE-C576-to-RE-C577.json); activation/reporting and full-grant timing/usage are parent-owned.

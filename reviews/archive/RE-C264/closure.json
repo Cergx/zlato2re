@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C264",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2074,
+  "review_baseline": 2075,
+  "review_budget": 3,
+  "iteration_range": [
+    2075,
+    2076
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2075,
+    2076
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2075,
+      "iteration_id": "Iteration2075",
+      "cycle_id": "RE-C264",
+      "started_utc": "2026-11-17T06:52:30.394001+00:00"
+    },
+    {
+      "iteration": 2076,
+      "iteration_id": "Iteration2076",
+      "cycle_id": "RE-C264",
+      "started_utc": "2026-11-17T07:25:27.544236+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2075,
+      "iteration_id": "Iteration2075",
+      "cycle_id": "RE-C264",
+      "outcome": "completed",
+      "body_sha256": "508be10afa7ef93b62f1d52727757881e674a9e52b1a7a5428600fefbcd54d7b"
+    },
+    {
+      "iteration": 2076,
+      "iteration_id": "Iteration2076",
+      "cycle_id": "RE-C264",
+      "outcome": "completed",
+      "body_sha256": "29a24fc44cf6db2f5c8928e60a7f563e3bd1eb4133210319e9e9080529c75969"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "final_interval_iteration_ids": [
+    2076
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "PARTIAL: exact two widget handoffs, current priest/guardian effects, expanded local selector rollback and immediate identical source-fault recovery supported PORT_ONLY. Required explicit selector/Player boundary observations, nonempty actor selection at fault and current populations after Load/Restart remain incomplete. Close now as assigned; freeze gaps, no extension/revision/rename/proof finalizer.",
+  "criteria": {
+    "1": "SUPPORTED at exercised PORT_ONLY scope",
+    "2": "PARTIAL: retirement/no-selection/open-page/stale useful; required explicit selector and identity boundaries absent",
+    "3": "PARTIAL: repair and immediate successful retry supported; required nonempty actor selection and full selector/Player fault-boundary observations absent"
+  },
+  "limits": [
+    "Virtual Tk selection, not physical/native pointer, hover, landing, walk-to-exit, occupancy, AI or world parity.",
+    "Code restoration is not an observed full selector/session-identity preservation proof.",
+    "Full suite unrun; parent tests only, reviewer reran none; optimization UNMEASURED."
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C264/task-plan-r2.md",
+      "sha256": "4736239363d941c7ec686c5bf96229e5c498dadc5dda1b217f14165c64b3656c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C264/iteration-reports.md",
+      "sha256": "78e07d8ceddb1402a0ed0a1d8a7989576903fa4e427673754c0144e541eca01a"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C264/global-plan-before-close.md",
+      "sha256": "68f55c7896a1da300c918bd5adb894c45f70e17517c756c04ecfca101e7bd5eb"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C264/user-actions-before-close.md",
+      "sha256": "7892206a97e41139c7ca30846fdc2ed9a39e40da9cc5aaddeafd4aa22de49c44"
+    }
+  ],
+  "superseded_revision_dispositions": [
+    "reviews/archive/RE-C264/revision1-closure.json"
+  ],
+  "review_path": "reviews/review-RE-C264-r2-close.md",
+  "review_sha256": "59fa5c5cc43240ef2672d14f4875cae75f03fc6bb3b5fae2000c9850f175bb6b",
+  "verification_path": "reviews/archive/RE-C264/reviewer-verification-r2.json",
+  "verification_sha256": "db03e57004a9724a5c79f8ea3ba897b06027a6fe5e354ea3c0b028e106e43afc",
+  "successor": {
+    "cycle_id": "RE-C265",
+    "revision": 1,
+    "status": "active",
+    "type": "earned same-session graphical return journey",
+    "global_milestone": "G4",
+    "baseline_iteration": 2076,
+    "review_baseline": 2076,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C264-r2-close.md"
+  },
+  "successor_next_iteration": 2077,
+  "successor_review_by": 2079,
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-17T07:38:18.930833+00:00"
+}

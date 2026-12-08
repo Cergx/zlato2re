@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C290-r3-to-RE-C291",
+  "closed_cycle": "RE-C290",
+  "next_cycle": "RE-C291",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C290-r3-close.md",
+  "review_sha256": "4654bb7786f97af6f7212147c9283d8a95984b132d04f9f9eb4f52fd79150a0b",
+  "next_plan_sha256": "8d04fbca959be6909a7ebd2007e01fc146bf5edebc69fd86468bc45017b0679b",
+  "global_plan_sha256": "e80cb46ef2c0e95991e12c8252a1a0ab0fb6673c088d314070375411daf5969b",
+  "user_actions_sha256": "83e375e12c1b55d50856a83acddee49685c59b6050fbe6c323db10ac7a58b228",
+  "reports_sha256": "040aaec56195a4dd0c4c58a05a5949a0262a0092fd5c012a726f517aa0c49898",
+  "closure_path": "reviews/archive/RE-C290/closure.json",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C290/task-plan-r3.md", "sha256": "13be648ebb4882cfd47d5849b9877304c032c6e320ea3241f05aac83b67cfbeb"},
+    {"kind": "reports", "path": "reviews/archive/RE-C290/iteration-reports-before-close.md", "sha256": "fb775d4f386e0f8ff3cddf9d2f3592e3ae22368f89591fc925b5e25e1f1d77f3"},
+    {"kind": "closure", "path": "reviews/archive/RE-C290/closure.json", "sha256": "6b45f83bb51f96de9faf9235ab48105835e0d6684a374c9cd300018aa14dac1a"}
+  ],
+  "iteration_range": [2124, 2127],
+  "preserved_iterations": [2124, 2125, 2126, 2127],
+  "next_iteration": 2128,
+  "next_review_by": 2130,
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "a262f0c74407d1045f60d5a651df2717c7e2b726fb1b6d782097e56c21955371",
+  "reporter_inputs_path": "reviews/archive/RE-C290/reporter-inputs.json",
+  "reporter_inputs_sha256": "9aa795d913dc72499a70757525845f5f870e03afe6f98586b1cbd6a44781c2e4",
+  "application": "Parent verifies specialist bridge and transition, aligns factual STATE, activates, then dispatches one verified C290 reporter with fresh recorded_utc before C291 work."
+}

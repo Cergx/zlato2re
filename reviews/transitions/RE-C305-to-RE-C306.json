@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C305-r2-to-RE-C306",
+  "closed_cycle": "RE-C305",
+  "next_cycle": "RE-C306",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C305-r2-close.md",
+  "review_sha256": "388b1b2d8f34b7e482dd3346d4823a5f9a01c101d8c4b759f7b02826a08371dc",
+  "next_plan_sha256": "3530add6922b83cfc50db83e4e1cd5a075bb4c267c3f8d5f0edcca16bc13e47a",
+  "global_plan_sha256": "5436d887afcc64de0f7339b0f5f576dad1f8917e0a545da1b7933c5ce9790ff3",
+  "user_actions_sha256": "68ff7c867ac9803c4d2ff156e82cafd76c431666e237d9722331ddb698478b1a",
+  "reports_sha256": "7f6e6233183fe9fb9eb140bccc9b3bcba1af43269d24558d52e2f29d79d8cb7a",
+  "closure_path": "reviews/archive/RE-C305/closure.json",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C305/task-plan-r2.md","sha256":"1aed5d477fbc047425f8c42af42d516a47a2a0c198cbee35cef7c1a2e134b66e"},
+    {"kind":"reports","path":"reviews/archive/RE-C305/iteration-reports.md","sha256":"d6289d99b33cc1ce0d75bf7b83c46a0501f1d384779d531209a10348927ad6ea"},
+    {"kind":"closure","path":"reviews/archive/RE-C305/closure.json","sha256":"3c1913cc2b9940b605fce11aa903427944e581571354c993512688a68b19b284"}
+  ],
+  "iteration_range": [2172, 2173],
+  "preserved_iterations": [2172, 2173],
+  "next_iteration": 2174,
+  "next_review_by": 2176,
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "b9d9cd12cad68ab1c32a5657e94ea3cbf0855084d506e497905129fca65cfb77",
+  "reporter_inputs_path": "reviews/archive/RE-C305/reporter-inputs.json",
+  "reporter_inputs_sha256": "0f325a8e40ae8d2a8b2a1bc60190946d05da7a0da9ba098d97ae1145040cc3bf",
+  "application": "Default verifies specialist execution and verify-transition, aligns factual STATE, activates C306, then dispatches one verified C305 reporter with fresh recorded_utc and acknowledges before Iteration2174."
+}

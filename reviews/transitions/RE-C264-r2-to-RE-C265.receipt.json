@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C264-r2-to-RE-C265",
+  "closed_cycle": "RE-C264",
+  "next_cycle": "RE-C265",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "acceptance_scope": "Original1 exercised PORT_ONLY supported;2/3 PARTIAL: selector/nonempty-choice/Player-identity and Load/Restart population observations missing despite expanded repair and immediate successful retry.",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C264-r2-close.md",
+  "review_sha256": "59fa5c5cc43240ef2672d14f4875cae75f03fc6bb3b5fae2000c9850f175bb6b",
+  "next_plan_sha256": "d4ce0ceb4b4f2091f464dc43cba84c4d16a7c91df95749a271a7faa4c99c96cf",
+  "global_plan_sha256": "e7c96dc2a0a14b66596fa2485584276e07ed9855ac97a4e81cc2e85a998fd3da",
+  "user_actions_sha256": "fd268f427336d98e5f2ae2a95522e02235bf795e0d215f9a52f53bac0129a620",
+  "reports_sha256": "d9308399cf5df5212bf07c262dc3e2cde106d7a9f52ab50fa31079f02d91cbb9",
+  "closure_path": "reviews/archive/RE-C264/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C264/task-plan-r2.md",
+      "sha256": "4736239363d941c7ec686c5bf96229e5c498dadc5dda1b217f14165c64b3656c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C264/iteration-reports.md",
+      "sha256": "78e07d8ceddb1402a0ed0a1d8a7989576903fa4e427673754c0144e541eca01a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C264/closure.json",
+      "sha256": "3520544f1d55027bcdcfff5f9b96867e8633a2e3a58c4aaacb6b2db7a047037b"
+    }
+  ],
+  "iteration_range": [
+    2075,
+    2076
+  ],
+  "preserved_iterations": [
+    2075,
+    2076
+  ],
+  "next_iteration": 2077,
+  "next_review_by": 2079,
+  "successor_type": "earned same-session graphical return journey",
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "edd114b1ab1310606f0e7e903c6233f0ae401a808f0f457e4faa2e22fb9532f2",
+  "reporter_inputs_path": "reviews/archive/RE-C264/reporter-inputs.json",
+  "reporter_inputs_sha256": "fd66e8f02f9a3d82ea49eb65482e3a10ba202d24d88b23c42d45cdadfe59a51f",
+  "reporter_input_paths": [
+    "reviews/review-RE-C264-r2-close.md",
+    "reviews/archive/RE-C264/closure.json",
+    "reviews/archive/RE-C264/task-plan-r2.md",
+    "reviews/archive/RE-C264/iteration-reports.md",
+    "reviews/archive/RE-C264/reviewer-verification-r2.json",
+    "evidence/product-iteration-2075.json",
+    "evidence/product-iteration-2076.json"
+  ],
+  "recommended_state_alignment": "Keep Iteration2076, full searchable STATE and lesson high-water; append C264 CLOSED PARTIAL finalr2 with TWO COMPLETED2075–2076 starts/report bodies, final interval2076=1/3, cycle2/10/eight unused ceiling starts. Correct2076 broad preservation/acceptance claim: code rollback includes selector state and immediate source retry succeeds, but snapshot653–656 remains19-key print_inspect; no explicit actor/exit rows/error/choice/widget values/index/text or actual Player/session identity at fault. Required nonempty actor choice absent; Load/Restart current selector populations unobserved. Original1 supported PORT_ONLY,2/3 PARTIAL. Preserve canonical2075/2076 evidence/reports/raw and earlier2075 correction/tg_exit spelling; all earlier verdicts frozen. While pending NEXT=verify C264 transition/activate/reporting. After bridge verification, verify-transition, factual alignment and activate NOT revise, await ONE verified C264 reporter; only then NEXT=C265 r1/G4/N3 baseline/review_baseline2076 next2077/review by2079 before2080, exact packaged same-session reverse L1_1→L1_2→L1_3 journey/current interactions/nonduplication. l1_3 target currently unsupported; exact return-entry/scene/footprint producer required, no fresh-start substitution. PORT_ONLY; UNMEASURED; project_complete:false; STOP/mode/owner/roles/LOOP unchanged.",
+  "application": "Parent verifies specialist bridge exact role/definition identity/success/actual usage/nonempty result, verify-transition, factual STATE/NEXT alignment, activate NOT revise, then ONE verified C264 reporter before C265 substantive work. Receipt does not prove role execution. Strategist did not edit STATE/status/RESULTS_RU/implementation/evidence or launch runtime/tests/agents; no commit/staging.",
+  "recorded_utc": "2026-11-17T07:38:52.327125+00:00"
+}

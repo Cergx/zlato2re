@@ -1,0 +1,24 @@
+<!-- re-reports {"cycle_id":"RE-C376","revision":1,"review_baseline":2331,"N":2} -->
+
+# Active autonomous RE iteration reports
+
+RE-C376 r1/G5/N2 — Commander reply 7646 through production Tk consumers.
+Baseline/review baseline2331; next2332; review and honest close by2333.
+RE-C375 final r2 CLOSED PARTIAL at4/10; all starts/reports2328–2331 are preserved
+in `reviews/archive/RE-C375/iteration-reports-r2.md`.
+C375 review/closure: `reviews/review-RE-C375.md`,
+`reviews/archive/RE-C375/closure.json`.
+One C375 reporter is required after verified C376 activation and must be
+acknowledged before2332.
+
+<!-- re-start {"iteration": 2332, "iteration_id": "Iteration2332", "cycle_id": "RE-C376", "started_utc": "2026-11-28T06:03:11.972558+00:00"} -->
+
+<!-- re-report {"iteration": 2332, "iteration_id": "Iteration2332", "cycle_id": "RE-C376", "outcome": "partial", "body_sha256": "f3620c6c7e2e7c32dae0271cecd92fdafd384ef5f408d287480c92294841a55d"} -->
+RE-C376 r1 reused the already-located production Tk expectations for Commander replies [7645,7646]. No distinct window-free real-widget child consumed reply 7646 through fresh-resume or held Load journey, and no full state retention/duplicate-open proof was produced. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2333, "iteration_id": "Iteration2333", "cycle_id": "RE-C376", "started_utc": "2026-11-28T06:04:11.098870+00:00"} -->
+
+<!-- re-report {"iteration": 2333, "iteration_id": "Iteration2333", "cycle_id": "RE-C376", "outcome": "partial", "body_sha256": "01f0ab8d84169486e36eda858fa91529d12fd593e9f3fd3c2c05ab9d89e3f9ce"} -->
+RE-C376 final interval reused Tk [7645,7646] expectation anchors and re-read the updated schema25 codec skill; reply 7646 leaves committed overrides unchanged and terminal distinct-child proof is not graphical acceptance. No distinct window-free real-widget child consumed 7646 through fresh-resume or held Load journey. PORT_ONLY.
+<!-- /re-report -->

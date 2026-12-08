@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "read_only_strategic_artifact_verification",
+  "cycle_id": "RE-C254",
+  "revision": 4,
+  "decision": "revise_approach",
+  "checked_utc": "2026-11-16T05:07:39.094836+00:00",
+  "verification_scope": "Selective source/diff, viewed retained pixels, detached boundary joins, owner-file metadata/hashes/accounting; no game/debugger/research/tests/build/formatter/agents/git mutation.",
+  "checks": {
+    "archives_byte_identical": true,
+    "canonical_start_report_tail_byte_identical": true,
+    "all_four_starts_reports_preserved": true,
+    "old_global_history_bytes_preserved": true,
+    "deferred_global_ledger_unchanged": true,
+    "new_plan_reports_metadata_match": true,
+    "pending_review_untouched": true,
+    "cycle_not_closed": true,
+    "reporter_not_requested": true,
+    "boundary_five_field_progress_equal": true,
+    "boundary_refusal_projection_equal": true,
+    "restart_diary_null_rows_empty": true,
+    "current_boundary_differs_from_r3_reviewed_hash": true
+  },
+  "review_path": "reviews/review-RE-C254-r4.md",
+  "review_sha256": "d68326bbbb89bf6d1281ef2d008f14849d28d73589a70a8bdf668c9f662779bc",
+  "boundary_path": "runs/tk-journey-r3/boundary.json",
+  "boundary_sha256": "86e487c43774a80bc65a19837103bbd270d54b97f48f59b829400c3f17eeb3bb",
+  "boundary_recorded_utc": "2026-11-16T05:01:23.999292+00:00",
+  "previous_reviewed_boundary_sha256": "843d1977c96a414b3d8b9aae6bfac7a1b4c4214b304b68af133970888f7669e7",
+  "source_sha256": {
+    "replay/input_play.py": "e998625368a55b9caea9d4a00358fc0dd9bc995366f65a358c5878435152bda2",
+    "tests/test_tk_journey_panel.py": "05f19a4f729fa27edfafdbc017f8b8179b3291de7bafd839e8e261ad093d3d43"
+  },
+  "reviewed_screenshots": {
+    "05-refused.png": "eb62216686ed76cbc62e6d1ffc81cc7f8c2a956df00b8ca9bc7cd2c1760c367f",
+    "05-arrival.png": "f0264939422f9ad1311744b81319788b932a28cdd83b7d36ea38ac79844b0320",
+    "06-priest.png": "eb6429be687b5dd08a534f54c447f6a423a0f43fa29c07c9db382b2c11105c1c",
+    "08-journal.png": "a24fd19420ca1e49dbb4c2ec1a792e6aa5855f4194f9e7712808164bc5251b28"
+  },
+  "parent_reported_tests": {
+    "gated_tk": "1/1 17.169s",
+    "narrow": "10/10 68.930s; default UI skip"
+  },
+  "acceptance": {
+    "1": "implementation supported; actual HUD/Player/tick caller verification partial",
+    "2": "finite PORT_ONLY supported",
+    "3": "Restart/early-compose recovery supported; reached offered-control preparation proof partial",
+    "4": "partial: root-to-cleanup admission/entry gating and new directory requirement unfinished"
+  }
+}

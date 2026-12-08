@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C158",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "baseline_iteration": 1705,
+  "old_review_baseline": 1705,
+  "review_baseline": 1709,
+  "counted_iterations": 4,
+  "preserved_iterations": [
+    1706,
+    1707,
+    1708,
+    1709
+  ],
+  "iteration_range": [
+    1706,
+    1709
+  ],
+  "outcomes": {
+    "1706": "partial",
+    "1707": "partial",
+    "1708": "partial",
+    "1709": "partial"
+  },
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "next_iteration": 1710,
+  "review_after_iteration": 1712,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C158-r1.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C158/task-plan-r1.md",
+      "sha256": "09fbe1d7cb62e0907340f2a69abdbda256317f10c4355c53870ea1ddd5128e9a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C158/iteration-reports-before-r2.md",
+      "sha256": "e7cc534b04e0a1d6bb401e78d74eeac0ba9bc5001f74e01bda35cbd9ac1aa3ac"
+    }
+  ],
+  "remaining_acceptance": "All four original groups remain incomplete: diagnostic request replay is not a source-bound quest-state effect; physical same-path source recovery and joined child fault/provenance envelope remain unproved."
+}

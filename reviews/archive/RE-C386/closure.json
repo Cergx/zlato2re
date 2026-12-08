@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C386",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2375,
+  "review_baseline": 2376,
+  "review_budget": 1,
+  "iteration_range": [2376, 2377],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2376, 2377],
+  "final_interval_iteration_ids": [2377],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2376": "partial",
+    "2377": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2376, "iteration_id": "Iteration2376", "cycle_id": "RE-C386", "outcome": "partial", "body_sha256": "6bba65d4d4697ca5b94d129af2376d6cefe3aa11284993e385d35c6f0a72b503"},
+    {"iteration": 2377, "iteration_id": "Iteration2377", "cycle_id": "RE-C386", "outcome": "partial", "body_sha256": "9a5d51c92519afd9ddc02f3986d6c101825939b4ba8b99df166ebcae442c6c64"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: distinct background-safe OS children exercised production Journey widgets, earned and visibly saved 3242-byte schema27, refused altered L11 with emitted-session/two-combobox/document preservation, retried the valid document, played held Commander7651 with only Colonel2->1, and restored a distinct fresh reader to Commander7649. Root creation and every pump/wait are not gated; complete panel/path state, a declared document-derived restored row, held pre-reply7649 snapshot and full argv/action/product/resource provenance are absent. No schema27 product defect was reached.",
+  "criteria": {
+    "distinct_os_children": true,
+    "production_widgets_earn_schema27": true,
+    "second_step_before_invalid_load": true,
+    "altered_l11_named_refusal": true,
+    "emitted_session_and_two_combobox_preservation": true,
+    "complete_panel_and_adopted_path_preservation": false,
+    "valid_same_control_retry": true,
+    "document_derived_declared_restore_equality": false,
+    "held_commander_7651_only_colonel_delta": true,
+    "fresh_commander_7649": true,
+    "held_pre_reply_7649_snapshot_retained": false,
+    "stream_hashes": true,
+    "argv_and_exact_action_log": false,
+    "complete_product_test_resource_provenance": false,
+    "root_and_every_pump_gated": false,
+    "native_captured_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "Preserve canonical reports, evidence and finish bodies verbatim. reviews/review-RE-C386-r2.md narrows 'complete preservation' to PlacedTerminalSession.print_inspect plus two direct-child TCombobox values and document bytes, and narrows 'all snapshots' to saved/refused/retried/post7651/fresh7649. The computed held pre-reply7649 row is not retained. The manifest has streams and five source/input hashes but no argv, action log, placed_session.py hash or P251/Commander/packaged-resource pins.",
+  "limits": "PORT_ONLY mocked-mainloop production widgets. No physical pointer, foreground/capture, screenshot/visual proof, native/captured parity, open-page Save, generalized save, second schema26 branch, Vega/Konal, installed quest/Diary, commerce or optimization measurement.",
+  "evidence": {
+    "2376": {"path": "evidence/product-iteration-2376.json", "sha256": "b05ac02bff69d4f0acacd0a455e1e32195090579989209adcd055ddf50e1faf8"},
+    "2377": {"path": "evidence/product-iteration-2377.json", "sha256": "e5acfca540f3ab3a4eea54590655b201251c1baa791dd253583bf5de08b05243"},
+    "finish_2376": {"path": "runs/iteration2376-c386/finish-body-r1.md", "sha256": "aa379dfc650a2c73688637eaadba570de6a1fa8a085508a7e90ee777105de21e"},
+    "finish_2377": {"path": "runs/iteration2377-c386/finish-body-r2.md", "sha256": "a767ab6ba7139d9cbb48d29be85eb4e4925376bf0e38ad83eae713a2dcc81c37"},
+    "widget_manifest": {"path": "runs/c255-acq-20261128T124213Z-12080-371200/c386-r2-background-safe/manifest.json", "sha256": "88a6a4d71e75416e07c95d9ebdb553f0eb5dfdb130edc0ad2a95284eb361735c"},
+    "producer": {"path": "runs/c255-acq-20261128T124213Z-12080-371200/c386-r2-background-safe/producer.json", "sha256": "da20a04e353a53763086f521aab5624f29088d6f399b9cce9f852d280114ce86"},
+    "fresh": {"path": "runs/c255-acq-20261128T124213Z-12080-371200/c386-r2-background-safe/fresh.json", "sha256": "3cf38973d3f0d7ef34b90a41e4b5d4f1d62986c5563d327c46276b51df2cd343"},
+    "saved_schema27": {"path": "runs/c255-acq-20261128T124213Z-12080-371200/c386-r2-background-safe/earned-schema27.journey", "sha256": "57395aa828bd6d0662812cb5eb9f323b60bf88b2eacf5d2039458329060b7535"},
+    "altered_l11": {"path": "runs/c255-acq-20261128T124213Z-12080-371200/c386-r2-background-safe/altered-l11.journey", "sha256": "e78b22d4941b4c062f6c013f8e73a3cd43a33417a08d1dfe7e18bd2576e9b5d2"}
+  },
+  "review_path": "reviews/review-RE-C386-r2.md",
+  "review_sha256": "f8f4733ca57db4d384e858fcb2f1ad41973448b68c437675e8fb61cfc6e02137",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C386/task-plan-r2.md", "sha256": "7b1a8c3c53485595afead9526c2ea69a8a3884884de7e52e9ce33fa85cbad4f1"},
+    {"kind": "reports", "path": "reviews/archive/RE-C386/iteration-reports-r2.md", "sha256": "45b4b0723e34647d63bb630a00ed7d79b3b4f5d51874b051195f714f5ced3acd"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C387",
+    "revision": 1,
+    "global_milestone": "G2",
+    "type": "Production moving actor-to-actor marker retarget and P551 continuation",
+    "N": 3,
+    "baseline_iteration": 2377,
+    "review_baseline": 2377,
+    "next_iteration": 2378,
+    "review_by_iteration": 2380
+  }
+}

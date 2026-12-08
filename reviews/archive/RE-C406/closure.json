@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C406",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "outcome": "C406 added opt-in configured source_snapshot admission to ordinary PlacedSession, retained identity/file name, refused an incomplete injected snapshot, and wired --configured-source-snapshot through the real foreground-free placed terminal. The focused session and subprocess consumer reach P333 page1283, reply10721/page544, close committing shantazhist_povtor=3.0, re-open4648 and reply4649 with one tribe relation. Acceptance remains partial: the default ordinary constructor still performs two configured-save reads, explicit session values and a derived snapshot identity are absent, lifecycle siblings/restart do not reuse the admitted snapshot, and missing/ambiguous/retry/source-change controls plus the required non-vacuous terminal artifact are not proven.",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2441,
+  "review_baseline": 2441,
+  "review_budget": 3,
+  "final_interval_iteration_ids": [2442, 2443],
+  "iteration_range": [2442, 2443],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2442, 2443],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2442": "partial",
+    "2443": "partial"
+  },
+  "review_path": "reviews/review-RE-C406-r1.md",
+  "review_sha256": "e3e73401e2957e0330327ed5409706a978fc6922c835d912379181651dcc9284",
+  "archives": {
+    "task_plan": "reviews/archive/RE-C406/task-plan-r1.md",
+    "task_plan_sha256": "5c753549f3e61d2aa5d7a3ba8f82e1167926a5eec087462d6fc4bc5c2fcee56c",
+    "reports": "reviews/archive/RE-C406/iteration-reports-r1.md",
+    "reports_sha256": "3603e56e249bf152e76511d6b5eabc86c28d61e586a370c971796b8260a23dc4"
+  },
+  "first_missing_predicate": "One configured save resolution and one payload read do not supply all ordinary PlacedSession inputs: the snapshot path is opt-in, while the default constructor still calls configured_area_save_inputs and placed_session_inputs separately and no read-count assertion proves the injected path.",
+  "successor": {
+    "cycle_id": "RE-C407",
+    "revision": 1,
+    "global_milestone": "G2",
+    "N": 3,
+    "baseline_iteration": 2443,
+    "review_baseline": 2443,
+    "next_iteration": 2444,
+    "review_by_iteration": 2446,
+    "distinct_outcome": "Make one generalized configured source snapshot the default immutable ordinary PlacedSession/terminal admission, propagate it through same-context lifecycle preparation, and prove fail-closed missing/ambiguous retry plus post-admission source-change isolation through the real terminal with a joined artifact. Native parity and the C405 P333 proof tail remain parked."
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

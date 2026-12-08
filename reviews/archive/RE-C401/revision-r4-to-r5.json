@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C401",
+  "superseded_revision": 4,
+  "successor_revision": 5,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2421,
+  "superseded_review_baseline": 2425,
+  "superseded_review_budget": 1,
+  "final_interval_iteration_ids": [2426],
+  "review_baseline": 2426,
+  "review_budget": 2,
+  "iteration_range": [2422, 2426],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "cycle_started_iteration_ids": [2422, 2423, 2424, 2425, 2426],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {"2422": "partial", "2423": "partial", "2424": "partial", "2425": "partial", "2426": "partial"},
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C401/task-plan-r4.md", "sha256": "123a9901350f4266962fd93388b55d74d1cd03f808b17447d9f0170beded1ee3"},
+    {"kind": "reports", "path": "reviews/archive/RE-C401/iteration-reports-r4.md", "sha256": "6f5ee52acc686a6e461d9c719e6e6893673d3e6f368a38efc06fcb088c5de241"}
+  ],
+  "evidence": [
+    {"path": "evidence/product-iteration-2426.json", "sha256": "a57698ab45a4d47102ebb7fcda418fbbbf1109d68975bbbd3c6f6d90d522bcc1"}
+  ],
+  "first_missing_predicate": "The enabled Return widget refuses while p344/page16871 is open before exit reads, without disturbing the live receiver or its published page and choices.",
+  "product_gap": "The forward T38 handoff rescans the LoadArea graph after adoption to arm Return. The staged return context-read refusal has not been demonstrated and the prior .lvl refusal cannot discriminate it.",
+  "successor": {"cycle_id": "RE-C401", "revision": 5, "global_milestone": "G4", "N": 2, "baseline_iteration": 2421, "review_baseline": 2426, "next_iteration": 2427, "review_by_iteration": 2428},
+  "review_path": "reviews/review-RE-C401-r4.md",
+  "pre_revision_path": "reviews/transitions/RE-C401-r4-to-r5.pre-revision.json",
+  "reporter_required": false,
+  "reports_reset": false
+}

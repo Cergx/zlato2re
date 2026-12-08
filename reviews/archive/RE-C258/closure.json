@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C258",
+  "final_revision": 3,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2061,
+  "review_baseline": 2063,
+  "review_budget": 3,
+  "iteration_range": [
+    2062,
+    2064
+  ],
+  "counted_iterations": 3,
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    2062,
+    2063,
+    2064
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2062,
+      "iteration_id": "Iteration2062",
+      "cycle_id": "RE-C258",
+      "started_utc": "2026-11-16T10:57:00.976286+00:00"
+    },
+    {
+      "iteration": 2063,
+      "iteration_id": "Iteration2063",
+      "cycle_id": "RE-C258",
+      "started_utc": "2026-11-16T11:12:26.577915+00:00"
+    },
+    {
+      "iteration": 2064,
+      "iteration_id": "Iteration2064",
+      "cycle_id": "RE-C258",
+      "started_utc": "2026-11-16T11:25:21.900672+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2062,
+      "outcome": "completed",
+      "declared_sha256": "9873092b1d1f20444022ded8dacdd487991874f4acce1f0763cb9709d8fcd47d",
+      "actual_sha256": "9873092b1d1f20444022ded8dacdd487991874f4acce1f0763cb9709d8fcd47d"
+    },
+    {
+      "iteration": 2063,
+      "outcome": "completed",
+      "declared_sha256": "a55fd756cc6758c8553bfaf8193230fcc211b9916645a930e1e0e00e815fa4a1",
+      "actual_sha256": "a55fd756cc6758c8553bfaf8193230fcc211b9916645a930e1e0e00e815fa4a1"
+    },
+    {
+      "iteration": 2064,
+      "outcome": "completed",
+      "declared_sha256": "df8abfde33ec671c2ca00ec5f5b60552a07b1b382e775c21ac243028cd083f61",
+      "actual_sha256": "df8abfde33ec671c2ca00ec5f5b60552a07b1b382e775c21ac243028cd083f61"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "final_interval_iteration_ids": [
+    2064
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "outcome": "PARTIAL: original guardian durability acceptance1/2/3 incomplete at unchanged PORT_ONLY scope; final assignment requires closure, not revision. Immediate same-window Save retry repaired; no native world-save or whole-game completion.",
+  "criteria": {
+    "1": "PARTIAL: same-window restore/local five-field+walker comparison supported; no distinct graphical OS process/document handoff or retained full installed identity/entry/origin joins",
+    "2": "PARTIAL: actual panel pixels, reader2188 attempt and Inventory/Journal/Restart/fresh supported; same-window restored interaction and both full close/effect joins absent",
+    "3": "PARTIAL: reached writer immediate Save retry now supported and Load retry retained; distinguishing old target, Save photo/choices and guardian-specific entry/origin/profile/source refusals absent"
+  },
+  "limits": [
+    "Graphical reader still same OS process with writer fallback",
+    "Loaded/passive full installed states not retained; both restored full-effect continuations unproved",
+    "Save fault uses same old document; photo/choices unasserted; guardian-only refusals unexecuted",
+    "Reader per-effect gates incomplete",
+    "PORT_ONLY calculated checkpoint/widgets/callbacks; Inventory/Journal text; native/physical-input parity UNKNOWN",
+    "Full suite unrun; optimization UNMEASURED; previous verdicts unchanged"
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C258/task-plan-r3.md",
+      "sha256": "6c87080f5199ec4e6693b5c5932398022f97f7e446441487234b4418608f803b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C258/iteration-reports.md",
+      "sha256": "2db3476d8fc6c32f99dd6a60017aec628e424e51d6f0a64fd506b6cb59847fcb"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C258/global-plan-before-close.md",
+      "sha256": "6d882210b2309d84d18469bc3f62d670618f4001934506876062491038849f9e"
+    },
+    {
+      "path": "reviews/archive/RE-C258/user-actions-before-close.md",
+      "sha256": "f1e99a1e6596876b37a5a738821a3ce0cd247587f19b794e009ccb166fc99447"
+    }
+  ],
+  "superseded_revision_dispositions": [
+    "reviews/archive/RE-C258/revision1-closure.json",
+    "reviews/archive/RE-C258/revision2-closure.json"
+  ],
+  "review_path": "reviews/review-RE-C258-r3-close.md",
+  "review_sha256": "cea44d705e926173e4e47a9bc83d5c1bd5850c7840723921cb2e1822981f4322",
+  "successor": {
+    "cycle_id": "RE-C259",
+    "revision": 1,
+    "type": "shared journey owned-item detail",
+    "global_milestone": "G3",
+    "baseline_iteration": 2064,
+    "review_baseline": 2064,
+    "N": 4
+  },
+  "successor_next_iteration": 2065,
+  "successor_review_by": 2068,
+  "guardian_checkpoint_gaps_frozen_not_successor_target": true,
+  "recorded_utc": "2026-11-16T11:32:12.205651+00:00"
+}

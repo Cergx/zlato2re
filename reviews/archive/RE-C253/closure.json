@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C253",
+  "final_revision": 1,
+  "status": "blocked",
+  "decision": "close_blocked",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2041,
+  "review_baseline": 2041,
+  "review_budget": 4,
+  "iteration_range": [
+    2042,
+    2042
+  ],
+  "counted_iterations": 1,
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2042
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2042,
+      "iteration_id": "Iteration2042",
+      "cycle_id": "RE-C253",
+      "started_utc": "2026-11-16T04:02:34.568147+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2042,
+      "iteration_id": "Iteration2042",
+      "cycle_id": "RE-C253",
+      "outcome": "research-only",
+      "body_sha256": "61aa6c7dec15788b39d6550d6209103821851d6a7acb7154abd74c2023c6b29a"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [
+    2042
+  ],
+  "late_begin_disclosed": true,
+  "late_begin_iterations": [
+    2042
+  ],
+  "final_interval_iteration_ids": [
+    2042
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "outcome": "BLOCKED: no bound L1_1 source/caller/required-producer/offered-action/intended-reader chain tied to carried road/MainQuest. No product change or quest advancement; bounded parent-reported acquisition, not universal no-route proof.",
+  "criteria": {
+    "1": "unmet",
+    "2": "not attempted",
+    "3": "not attempted"
+  },
+  "limits": [
+    "Only report.md retained; evidence files=[]; no raw population, scan controls or candidate transcripts independently auditable",
+    "Symbol scan alone cannot refute indirect caller/item/command dependencies",
+    "No reviewer research/test/game/build; optimization UNMEASURED",
+    "Evidence recorded_utc is not independent acquisition time",
+    "PORT_ONLY; native parity and whole project incomplete; C248 prior verdict unchanged"
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C253/task-plan-r1.md",
+      "sha256": "efd344cc2755634673f4ae515b4fdce653c6643b88c63131d37e8a5478f16540"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C253/iteration-reports.md",
+      "sha256": "12ec3c4ed3b6f111b765601e014ede56504783f8ba832a2251e57e500f1a58e0"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C253/global-plan-before-close.md",
+      "sha256": "eb15f411f1f0568af041462a0d74dcb813c064ebcf3313c4379039519e82f52b"
+    },
+    {
+      "path": "reviews/archive/RE-C253/user-actions-before-close.md",
+      "sha256": "e6b6bede7d49143262e0110ac6d4d1a6bd5f21d67bade78ec60bc3a1d951c42c"
+    }
+  ],
+  "review_path": "reviews/review-RE-C253-r1-close.md",
+  "successor": {
+    "cycle_id": "RE-C254",
+    "revision": 1,
+    "type": "graphical earned journey integration",
+    "global_milestone": "G6",
+    "N": 5,
+    "baseline_iteration": 2042,
+    "review_baseline": 2042,
+    "target": "Existing Tk viewer executes supported earned farewell to L1_2 priest with one shared live session, retained progress and fresh Restart; no new quest or area."
+  },
+  "successor_next_iteration": 2043,
+  "successor_review_by": 2047,
+  "recorded_utc": "2026-11-16T04:05:32.730432+00:00"
+}

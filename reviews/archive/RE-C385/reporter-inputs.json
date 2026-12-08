@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C385",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C385→C386 transition, aligns STATE and activates C386. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C385 block before begin 2376.",
+  "inputs": [
+    {"path": "reviews/review-RE-C385-r1.md", "sha256": "e3dd099a46a90cc6c6935190b6a66be9ce0988958eddbe79233af6337582af5e"},
+    {"path": "reviews/archive/RE-C385/task-plan-r1.md", "sha256": "3535e95e01416288f232b96c1090bf0d41d1a6e8989f98b86bc1548b0c4859f0"},
+    {"path": "reviews/archive/RE-C385/iteration-reports-r1.md", "sha256": "58e9e3b62c83a8f3f8faee810e631653d8a8d94c08127607d7a5f1d1c18e2acd"},
+    {"path": "reviews/archive/RE-C385/closure.json", "sha256": "668ceeada93b13596c18825c6b1ab55977d9fb02960a27c503cb6edda83018b7"},
+    {"path": "evidence/product-iteration-2374.json", "sha256": "4f53ab6b7ff0d865f1142de0ddf2a55b8c5c89faa002c2af4ab3f475d9412b65"},
+    {"path": "evidence/product-iteration-2375.json", "sha256": "f1640e04c23ad44dcb59dfa2e8c0aa51355bc8c660bc864867f1da3d14d4a65c"},
+    {"path": "runs/iteration2374-c385/finish-body-r1.md", "sha256": "76be74eb695edeb3f4b49d7f59189275197ce071f99da7e7027715af41abb5d9"},
+    {"path": "runs/iteration2375-c385/finish-body-r1.md", "sha256": "eef2c5f4581d75791c5b3674d2cb015961d7cfc81eae7cf029cf90184c00cf16"},
+    {"path": "runs/c255-acq-20261128T120652Z-4892-251900/c385-schema26-widget/manifest.json", "sha256": "92a8dfa0954f9a50dae531435995f145af77ef20318ac3bf6642e17884d7e4b0"}
+  ],
+  "required_report_content": [
+    "RE-C385 final r1 CLOSED PARTIAL: two canonical partial starts/reports 2374–2375 at 2/10; early final interval 2/3; link reviews/review-RE-C385-r1.md.",
+    "Schema26 is wired through production Journey detection, direct viewer/port-only l10_1 startup, visible Save, held Load, panel, launcher and CLI. Actual background-safe production widgets with mocked mainloop saved 4333 bytes, refused a held wrong-branch document, retried the valid document and restored it through a distinct fresh argv reader.",
+    "Passive Commander reopen reached page 7644 without another sword, debit, request or progression effect. The retained saved/refused/restored/fresh session snapshots are exactly equal over 19 emitted keys; Hero 812x995+532x2, sole P543 MON5, ordered P251 requests and committed scalars are retained.",
+    "Completion remains PARTIAL because the test snapshots only PlacedTerminalSession.print_inspect: panel selections/controls/adopted path are not compared. The manifest also omits stdout/stderr hashes and placed-session/terminal/checkpoint/resource pins. Preserve canonical evidence/report/finish bytes; the review narrows 'complete snapshot preservation' to the emitted session snapshot.",
+    "Reached defects in fresh-target profile detection, direct viewer seed, allow_tk and hidden actor invocation were repaired. Recorded checks: gated widget test OK 9.467s, five focused tests OK 48.476s, py_compile passed. No physical pointer, screenshot, native/captured parity, open-page/generalized save, Vega/Konal, installed quest/Diary, commerce or optimization measurement was added. Optimization is UNMEASURED.",
+    "RE-C386 r1/G5/N2 is the successor: use C385's working background-safe widget seam with C383 schema27 and C351 palace controls to earn both audiences through actual widgets, Save, prove held invalid refusal/valid retry and fresh graphical Commander7649→7651 continuation without duplicate effects.",
+    "Parent-recorded final evidence: HEAD fa2650c32d, assignment-reported validator failures 0 over 2704 files, canonical stripped-text finish-body SHAs 45015244f44d0290d14c39046d9e64636404161c11f23d98a416833855cf14d4 (2374) and 4b8e46ced65db816d907e0504a5178a5f0294a415b6815a46f6787e16223e0c1 (2375).",
+    "G5 and the whole project remain PARTIAL/incomplete. No user action is required."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C385-to-RE-C386.json"
+}

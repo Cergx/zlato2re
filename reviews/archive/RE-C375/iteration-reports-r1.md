@@ -1,0 +1,20 @@
+<!-- re-reports {"cycle_id":"RE-C375","revision":1,"review_baseline":2327,"N":2} -->
+
+# Active autonomous RE iteration reports
+
+RE-C375 r1/G2/N2 — Commander alternate reply 7646 through the ordinary walking terminal.
+Cycle baseline/review baseline 2327; no starts yet; next 2328; review/close by 2329.
+C374 final plan/reports: `reviews/archive/RE-C374/task-plan-r1.md` and `reviews/archive/RE-C374/iteration-reports-r1.md`.
+C374 closure/review: `reviews/archive/RE-C374/closure.json`, `reviews/review-RE-C374.md`.
+
+<!-- re-start {"iteration": 2328, "iteration_id": "Iteration2328", "cycle_id": "RE-C375", "started_utc": "2026-11-28T05:38:13.390123+00:00"} -->
+
+<!-- re-report {"iteration": 2328, "iteration_id": "Iteration2328", "cycle_id": "RE-C375", "outcome": "partial", "body_sha256": "26b0374dc41933691eb8b6096738732459757faf1039c9f85fd0bb7333301f02"} -->
+RE-C375 r1 located existing Tk expectations that Commander view offers replies [7645,7646]. No distinct ordinary walking-terminal producer/reader child played 7646 and no state retention proof was produced. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2329, "iteration_id": "Iteration2329", "cycle_id": "RE-C375", "started_utc": "2026-11-28T05:39:12.132046+00:00"} -->
+
+<!-- re-report {"iteration": 2329, "iteration_id": "Iteration2329", "cycle_id": "RE-C375", "outcome": "partial", "body_sha256": "5532d5b936992403c22113d14b9a26c67daa764a45050cf4244d8544cff6f630"} -->
+RE-C375 final interval located existing Tk expectations that Commander offers replies [7645,7646] and re-read the updated bridge-recovery skill; no distinct producer/reader child played 7646 and no state-retention proof was produced. PORT_ONLY.
+<!-- /re-report -->

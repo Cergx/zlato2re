@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C265",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2076,
+  "review_baseline": 2076,
+  "review_budget": 3,
+  "iteration_range": [
+    2077,
+    2077
+  ],
+  "counted_iterations": 1,
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2077
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2077,
+      "iteration_id": "Iteration2077",
+      "cycle_id": "RE-C265",
+      "started_utc": "2026-11-17T09:12:53.406998+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2077,
+      "iteration_id": "Iteration2077",
+      "cycle_id": "RE-C265",
+      "outcome": "completed",
+      "body_sha256": "cedf4d36e693969e03eb9ca0f7489b6f6b4376265eff87fc84ceb6426aeac5e4"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "final_interval_iteration_ids": [
+    2077
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "outcome": "PARTIAL: both exact reverse widget handoffs and returned priest offered play, five-field progress/nonduplication and distinct fresh Restart supported PORT_ONLY. Returned Kotar authored result not invoked: exhausted cardinal footprint route refused. Required return scene/Player-preparation fault unexercised; wrapper fails before real walk_travel and inspect19 omits selector/object identity. Close invalidated route honestly; no established packaged alternative in retained inputs, no all-game impossibility claim.",
+  "criteria": {
+    "1": "SUPPORTED at exercised PORT_ONLY reverse script/entry/XY/pixel scope; no native direction or actual object identity proof",
+    "2": "PARTIAL: returned priest and five-field nonduplication supported; authored returned Kotar result UNMET, post-return Inventory/Journal use not retained",
+    "3": "PARTIAL: pre-real-walk_travel wrapper restores before raise and immediate identical retry works; scene/Player preparation unexercised and selector/object observations absent"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C265/task-plan-r1.md",
+      "sha256": "d4ce0ceb4b4f2091f464dc43cba84c4d16a7c91df95749a271a7faa4c99c96cf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C265/iteration-reports.md",
+      "sha256": "d06695bdb676c60884f4bef15cc897d7dfe3fca5b1d53753fc3936bea268418d"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C265/global-plan-before-close.md",
+      "sha256": "e7c96dc2a0a14b66596fa2485584276e07ed9855ac97a4e81cc2e85a998fd3da"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C265/user-actions-before-close.md",
+      "sha256": "fd268f427336d98e5f2ae2a95522e02235bf795e0d215f9a52f53bac0129a620"
+    }
+  ],
+  "review_path": "reviews/review-RE-C265-r1-close.md",
+  "review_sha256": "3b09deb96a7b95b675b029cb123138e926d0ddd77c37ec698d1e621192fe6084",
+  "verification_path": "reviews/archive/RE-C265/reviewer-verification-r1.json",
+  "verification_sha256": "fd0bd38fd3e47d5629e331e3cf798002234935234050e0f883be3e53c2ee7fc6",
+  "successor": {
+    "cycle_id": "RE-C266",
+    "revision": 1,
+    "type": "graphical earned paired payment and recipient-owner readout",
+    "global_milestone": "G3",
+    "baseline_iteration": 2077,
+    "review_baseline": 2077,
+    "N": 4
+  },
+  "successor_next_iteration": 2078,
+  "successor_review_by": 2081,
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-17T09:28:47.985408+00:00"
+}

@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C370",
+  "final_revision": 4,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2294,
+  "review_baseline": 2302,
+  "review_budget": 2,
+  "iteration_range": [2295, 2304],
+  "counted_iterations": 10,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 0,
+  "outcomes": {
+    "2295": "partial",
+    "2296": "partial",
+    "2297": "partial",
+    "2298": "partial",
+    "2299": "partial",
+    "2300": "partial",
+    "2301": "partial",
+    "2302": "partial",
+    "2303": "partial",
+    "2304": "partial"
+  },
+  "cycle_started_iteration_ids": [2295, 2296, 2297, 2298, 2299, 2300, 2301, 2302, 2303, 2304],
+  "final_interval_iteration_ids": [2303, 2304],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_reports": [
+    {"iteration": 2295, "iteration_id": "Iteration2295", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "221307e0020df3f004a8456e26c3370f4482638e9e625ba0c20fbd1924d9f7b5"},
+    {"iteration": 2296, "iteration_id": "Iteration2296", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "ecbb0bf9aaabbf80d4bef86bef65eac5022bef23ddc5edab94807c39cfce5cc6"},
+    {"iteration": 2297, "iteration_id": "Iteration2297", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "d4bdbcbb98c00f010057572fb862ce143f37f6fb75313efc3bd1124532d1b356"},
+    {"iteration": 2298, "iteration_id": "Iteration2298", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "19456e88b96df7a16015797e0aadc6387a9d91e38e09129e0259ea151cc7f359"},
+    {"iteration": 2299, "iteration_id": "Iteration2299", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "1b00e96e35715ab968422a19d1644bb0a19da98f050ae1c4582530d09c1f0b0c"},
+    {"iteration": 2300, "iteration_id": "Iteration2300", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "444c49d9c1ce553b82dda3cc3787f2cfa7eb372fd24473c770b8d88b4b689d96"},
+    {"iteration": 2301, "iteration_id": "Iteration2301", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "a1504a53e039fe7283b5719d347fa91710ca7ea441eff67c929e146d66a144a1"},
+    {"iteration": 2302, "iteration_id": "Iteration2302", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "567d68b1202d3d560b23d90cf339852dc3acc6edf970d9e1e7825590d40c5f63"},
+    {"iteration": 2303, "iteration_id": "Iteration2303", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "f3ca3c6140ec935d9bef59ec96291ae11bbc0855087a91fd22416ac9897f8fba"},
+    {"iteration": 2304, "iteration_id": "Iteration2304", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "f5918bf162e8ffbeb9f2a39c5f3d89c86cc8fd5a797ced828957c59df2f37a3d"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: schema25 ordinary terminal Save/fresh/held continuation, complete packaged provenance, named refusals, deterministic held-child retry and production graphical wiring are present; direct viewer argv is repaired. Earned real-Tk Save/Load, moved graphical refusal proof, visual acceptance, native parity and optimization remain incomplete.",
+  "criteria": {
+    "terminal_consumer": "Ordinary paid2 CLI earns the post-7651 boundary; schema25 Save and held/fresh readers restore it and consume Commander7644→7645 with only Colonel1→2 while paid owner/ledger/ordered requests remain intact.",
+    "provenance_and_refusals": "Schema25 binds P251 and exact return-script bytes; reordered requests, mismatched Restart and changed resource fingerprints are refused.",
+    "held_consumer": "A retained same-child test refuses reordered requests and retries the original, but does not move first or assert complete graphical state/path/file preservation.",
+    "graphical_wiring": "Production Journey Save/held Load, l1_3 launcher and direct l10_1 argv contain schema25 branches; direct argv uses PlacedTerminalSession at fresh (14,142) and one walk_enable.",
+    "graphical_acceptance": "No production callback regression, earned real-Tk writer, visible Save, moved invalid held Load/same-button retry, distinct fresh graphical reader or visual proof.",
+    "native_and_performance": "No native/captured parity or optimization measurement."
+  },
+  "corrections": "All ten starts 2295–2304 are canonical partial outcomes. Early report-body r1/r2/r3 labels do not create extra plan revisions. Final plan revision is r4. The planned window-free production Tk callback regression was not landed.",
+  "limits": "PORT_ONLY; no earned real-Tk/visual acceptance, native save parity, installed quest/Diary, commerce, generic persistence, Vega or optimization measurement.",
+  "review_path": "reviews/review-RE-C370.md",
+  "review_sha256": "7930c0b69e387f0a1065d862e8762ee3feb67d2b723bf78bab22b8361b9f2115",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C370/task-plan-r4.md",
+      "sha256": "54ae72dca966ecec469246bf083935fa796cfdc345b27560755129553ebf5edd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C370/iteration-reports.md",
+      "sha256": "3111a07ead953b78527494eca72271b308e832027a8ff594b38c41e6efe396e5"
+    }
+  ],
+  "successor": {
+    "cycle_id": "RE-C371",
+    "revision": 1,
+    "global_milestone": "G5",
+    "type": "Native L1_3 Save/Load round-trip contract and bounded port startup reader",
+    "N": 4,
+    "baseline_iteration": 2304,
+    "review_baseline": 2304,
+    "next_iteration": 2305,
+    "review_by_iteration": 2308
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C298-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C298",
+  "next_cycle": "RE-C298",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2158,
+  "review_by_iteration": 2159,
+  "next_iteration": 2159,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 2156,
+  "iteration_range": [
+    2157,
+    2158
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2157,
+    2158
+  ],
+  "review_path": "reviews/review-RE-C298-r2.md",
+  "review_sha256": "b8e652f0df5aa6b58ec1ce0351a336c12c896dbfd5ddf5f14a763f7ffd7c66f9",
+  "disposition_path": "reviews/archive/RE-C298/revision2-closure.json",
+  "disposition_sha256": "672354f76a6c7f52d87aaf0f0ea757f4dbaa639df5b02864defdc6d724974c06",
+  "next_plan_sha256": "70f75aa39a01147be9228eaeb44108bad9412655be3fa862d45dab54694bf881",
+  "global_plan_sha256": "31a967242f263efa22ed67116ca2cae69be4500d1d2cb6ee50d0287c7e2706ad",
+  "user_actions_sha256": "afdd3babaefb519f4e78afdf088f3c12d3ac299d86e36c0a032d2c7b4cce9854",
+  "reports_sha256": "b320cd4d35fd068c9dc5419bd368c6c0f838d79c8ebec13df85607e5707fb346",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "998e04c2f45cc45ad3f2d71221a8566b13437c54307e7545990b931cda938d50",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C298/task-plan-r2.md",
+      "sha256": "302c5cfc09487208fab1e44a245057867c60f46cccabdd40aafb305fdb96fb0e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C298/iteration-reports-r2.md",
+      "sha256": "6d0b5b82a72b3eda7f5e98e2bcb3e9258f75249fb886f1c133d58106d1d0de3c"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C298/revision2-closure.json",
+      "sha256": "672354f76a6c7f52d87aaf0f0ea757f4dbaa639df5b02864defdc6d724974c06"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C298-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "977e20eb951f1b79ac186f333514d6ce930900628761259e0421d0b9ade7476a",
+  "parent_required": "Verify bridge execution and verify-revision, align factual STATE and apply revise. No closed-cycle activation, REPORTS reset or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2158 and both completed starts/reports. Record old reset/stop on reached compose fault, fixed inspected refusal, actual live retry Tcl cancellation before pump, one restart stop, fresh l1_3/3354,643, open-page refusal with offered Kotar play, and equal held bytes through retry. Mark acceptance 2/3 partial: visible panel, explicit same-token advance, fresh-baseline equality, distinct stopped Restart and final bytes not established. Sole Current NEXT: RE-C298 r3/G2/N1, first/review by2159; preflight and run the focused Restart case with actual refused/fresh panel joins, explicit same-route advance, stopped Restart and end-file equality. PORT_ONLY."
+}

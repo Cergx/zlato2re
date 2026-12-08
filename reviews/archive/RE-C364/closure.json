@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C364",
+  "final_revision": 3,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2266,
+  "review_baseline": 2268,
+  "review_budget": 3,
+  "iteration_range": [2267, 2269],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2267, 2268, 2269],
+  "final_interval_iteration_ids": [2269],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_disclosed": [],
+  "outcomes": {"2267": "partial", "2268": "partial", "2269": "partial"},
+  "canonical_reports": [
+    {"iteration": 2267, "iteration_id": "Iteration2267", "cycle_id": "RE-C364", "outcome": "partial", "body_sha256": "fbc2b898524e83f4ddbd419d532cba752e98e10c7ce2ceba917955741b82bb81"},
+    {"iteration": 2268, "iteration_id": "Iteration2268", "cycle_id": "RE-C364", "outcome": "partial", "body_sha256": "b711a548f20b806079f88abc0c8d66692f1e2d131cec495cb2ff20800749f436"},
+    {"iteration": 2269, "iteration_id": "Iteration2269", "cycle_id": "RE-C364", "outcome": "partial", "body_sha256": "8f51b4d5c5817c6801456d687b18be05902af6af32e02033595e6be36eb62d06"}
+  ],
+  "outcome": "PARTIAL research-only: Server mode1 numeric container IDs and raw/scaled generation loops, generic Client panel projection and indexed object registration were retained. The registered entry or parameter is not tied to P55 or its Server producer, stock versus personal roles, or one positive generated inv009_armor_trader row. No product change, owner mutation, native/captured admission, graphical acceptance or purchase; the 417 resource rows remain read-only PORT_ONLY.",
+  "criteria": {
+    "1": "Unmet: exact P55 producer, owner roles and one joined generated item/reference/positive quantity.",
+    "2": "Unmet: source-generated row in either ordinary intended consumer.",
+    "3": "Unmet: generated-row lifecycle and refusal/retry not executable; no owner mutation introduced.",
+    "4": "Scope respected: no price, Buy/Sell, transfer, stock mutation or schema expansion."
+  },
+  "corrections": "The category mask in 0x120C6130 comes from parameter+0x10; its meaning does not transfer to the same displacement on the created/selected entry. Occupancy +0xC count belongs to [this+0x3DC], not the stored entry; category counters belong to the registration receiver. Earlier same-offset stores do not prove selected-entry registration.",
+  "limits": "P55 resource browsing remains available; no new gameplay. No blanket native impossibility. C352/C363 and C362 remain CLOSED PARTIAL. C361 repayment/schema24 v1 remains accepted PORT_ONLY; G3/G4/G5 remain PARTIAL. Optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C364.md",
+  "review_sha256": "3afa1c4b6b62b6fde2cebda2a21f8c2253e5291407cacccce7f4d676cdc5d73d",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C364/task-plan-r3.md", "sha256": "a8ce3f9539a263da241ea7ecfa90c7abdd22e3fa62fb45695b94a8c4583669c1"},
+    {"kind": "reports", "path": "reviews/archive/RE-C364/iteration-reports.md", "sha256": "0e1a60a16fa63c5e6e0fa5a9f3a28ee5bb4009e7ff957bad08291771289c9445"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C365", "revision": 1, "baseline_iteration": 2269,
+    "review_baseline": 2269, "N": 3,
+    "type": "Schema24-restored graphical debt Journey travel continuation",
+    "global_milestone": "G4"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C261",
+  "reviewed_revision": 1,
+  "decision": "revise_approach",
+  "review_path": "reviews/review-RE-C261-r1.md",
+  "review_sha256": "71a70be5eff9bd8bd222920d2e8dd348bab849adc72a6d5ae9a0eac10085a1f1",
+  "inspection_scope": "Read-only source/commit/retained JSON and five existing PNGs; no game/debugger/research launch/tests/builds/agents/git mutation.",
+  "accounting": {
+    "preserved_iterations": [
+      2069
+    ],
+    "cycle_starts": 1,
+    "canonical_report_hash_matches": true,
+    "canonical_suffix_byte_identical": true,
+    "history_prior_bytes_sha256": "39d9f059d620d615661ebe0edeba55b7569813daf9f91d9beef1dfb70f6746ec",
+    "archive_preimages_byte_identical": true
+  },
+  "acceptance": {
+    "1": "Substantive current map/clear step/blocked refusal supported PORT_ONLY; entire fitted consumer incomplete",
+    "2": "Logical open-page/photo/choice/read-only and callback continuation supported; actual reply row obscured at retained map boundary",
+    "3": "Source-fault pre-raise restoration/refusal/immediate retry/new-walker supported; Restart/fresh bottom controls/reply obscured"
+  },
+  "carried_fields_independently_equal": [
+    "current_owner",
+    "committed_overrides",
+    "quest_requests",
+    "calculated_diary",
+    "calculated_diary_rows"
+  ],
+  "corrections": [
+    "Canonical first-step475->463 differs from retained map_start487->step_one/map_moved475;475->463 is later retry leg. Append factual STATE, retain canonical bytes.",
+    "Canonical all-controls-fit claim contradicted by Restart/fresh map PNGs."
+  ],
+  "retained_pixels": [
+    "runs/c255-acq-20261116T153128Z-10620-2100/save-shots/06b-map-open-page.png",
+    "runs/c255-acq-20261116T153128Z-10620-2100/save-shots/07a2-map-moved.png",
+    "runs/c255-acq-20261116T153128Z-10620-2100/save-shots/07d-step-blocked.png",
+    "runs/c255-acq-20261116T153128Z-10620-2100/save-shots/09a-map-restart.png",
+    "runs/c255-acq-20261116T153128Z-10620-2100/save-shots/10b-fresh-map.png"
+  ],
+  "parent_verification": {
+    "gated_collected": 5,
+    "gated_executed": 5,
+    "gated_seconds": 77.581,
+    "narrow_collected": 9,
+    "narrow_skips": 4,
+    "narrow_executed": 5,
+    "narrow_seconds": 30.034,
+    "reviewer_reran": false
+  },
+  "files": [
+    {
+      "path": "reviews/review-RE-C261-r1.md",
+      "sha256": "71a70be5eff9bd8bd222920d2e8dd348bab849adc72a6d5ae9a0eac10085a1f1"
+    },
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "89d5ac13425ecdadea27bfffff32eb782e85c8e144ba95965d31b2978b10c850"
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "12da07b8f3cb25c778c788bdac01a2855d95b60533648a2c2542aab32bc7ef86"
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "d982fe5c8d4d71f178a5db961d02f0e341a75cea2fa2cf891dd5d9e253374304"
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "0d19874aa31e58390afeb0752dca2c9e5eeb79c10876c0e770ef56f351c7ce31"
+    },
+    {
+      "path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+      "sha256": "a7284d8d1093b8d15080db86d732ae7de004d3bffd9a0f3ddbaf872f025aedd2"
+    },
+    {
+      "path": "reviews/transitions/RE-C261-r1-to-r2.pre-revision.json",
+      "sha256": "6450ab93c2bd77fdfb7019b816b3f589e3ec34184a816ac470092a1e6009c1dd"
+    },
+    {
+      "path": "evidence/product-iteration-2069.json",
+      "sha256": "f348923fc306821ae10659945eb6f22b98061fd138c19245a861ba8ff7dad90c"
+    }
+  ],
+  "limits": [
+    "PORT_ONLY widget/callback, not physical/native parity",
+    "Full suite unrun; optimization UNMEASURED",
+    "project_complete:false",
+    "No reporter; same cycle remains open"
+  ],
+  "recorded_utc": "2026-11-16T15:40:32.460625+00:00"
+}

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C478",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "The exact packaged walking chain was identified, but the earned paid2 child refused all three travel commands in l10_1. P262, never_12 and the localized Diary row were not reached. No gameplay or product code added.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "narrow_playable_outcome_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2624,
+  "review_baseline": 2624,
+  "review_budget": 3,
+  "iteration_range": [
+    2625,
+    2625
+  ],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [
+    2625
+  ],
+  "final_interval_iteration_ids": [
+    2625
+  ],
+  "outcomes": {
+    "completed": [],
+    "partial": [
+      2625
+    ],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [
+    {
+      "iteration": 2625,
+      "iteration_id": "Iteration2625",
+      "cycle_id": "RE-C478",
+      "outcome": "partial",
+      "body_sha256": "865ee81c6db227bd7eced76466025918d843fe57b1a0f55c7d8ae7b15d80003e"
+    }
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "retained_behavior": "PORT_ONLY: exact packaged edges; one ordinary paid2 child PID 16080 refused each requested destination while still in l10_1. No reached downstream scene, P262 offer, writer, emitted request, Diary row or native/captured/admitted parity.",
+  "first_missing_predicate": "Ordinary walking/active-mask admission of l10_1 tg_exit_RL_24.scr → RL_24; RL_24 → RL_40 and RL_40 → L41 also not supported by the current predicate. Independent Diary root admission is unproved.",
+  "early_review_reason": "The exact packaged l10_1 → RL_24 → RL_40 → L41 walking route is not admitted by the current ordinary port, so the first leg refuses before destination preparation and L41/P262 cannot be reached in the scoped trial.",
+  "optimization": "unmeasured",
+  "trial": {
+    "cycle": 3,
+    "cycle_limit": 3,
+    "iterations": [
+      2623,
+      2624,
+      2625
+    ],
+    "disposition": "pause_after_reporting",
+    "diary_chain": "parked"
+  },
+  "review_path": "reviews/review-RE-C478.md",
+  "reporter_inputs_path": "reviews/archive/RE-C478/reporter-inputs.json",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C478/task-plan-r1.md",
+      "sha256": "13a7d446f1a1f9de4e512970b4efc681768c30eb58136670517faf238bed556a"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C478/iteration-reports.md",
+      "sha256": "33cff190c3699140fa81afd1be254f7f0bd080a78724d4d20da95324dbb57d39"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C479",
+    "revision": 1,
+    "global_milestone": "G3",
+    "type": "P55 merchant stock and purchase source audit",
+    "baseline_iteration": 2625,
+    "review_baseline": 2625,
+    "N": 3,
+    "next_iteration": 2626,
+    "review_by_iteration": 2628,
+    "start_after_pause_only": true,
+    "target": "On authorized resumption with a concrete new P55-specific source lead, trace one generated stock row and price writer; exercise one ordinary source-backed purchase only if its item-side action is also bound (PORT_ONLY)."
+  }
+}

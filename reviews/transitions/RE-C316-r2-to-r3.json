@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C316-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C316",
+  "next_cycle": "RE-C316",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2187,
+  "review_by_iteration": 2189,
+  "next_iteration": 2188,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 2185,
+  "iteration_range": [
+    2186,
+    2187
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2186,
+    2187
+  ],
+  "review_path": "reviews/review-RE-C316-r2.md",
+  "review_sha256": "bee359fa957f603634c570a277cc6cc014c8e443b0f3b23d90baea50523d535d",
+  "disposition_path": "reviews/archive/RE-C316/revision2-closure.json",
+  "disposition_sha256": "684f7621d31390aa5a5803cb2853c740f9df544723584f4ba564b98b4ad07370",
+  "next_plan_sha256": "36133a7be9e182a1cd1b59b1eabd0508f619d0262d22c887ca12b4ca98081823",
+  "global_plan_sha256": "8567fe944b166db8d0af393b531c9cc8f1d842bb6c095254df17c420261b8875",
+  "user_actions_sha256": "e19b385c2a5500cb0b2309e818f2e67dd0a403f82a4357d10d10994e08f20cec",
+  "reports_sha256": "f0b90c4dcf07d7af1ddeb6e54b49a51bec2fccfd226f4c6748638a035d3732d5",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "617b2aaac2c571efc7c5837593bdbf9dfa441550d9725a2dacaef13d29f7d189",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C316/task-plan-r2.md",
+      "sha256": "55db216b6b662edd019821bc72f787ad171397254ce180c85524823771e7a0f1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C316/iteration-reports-r2.md",
+      "sha256": "1e01a10b218c0a280b91c95138ad91f4478d65e4542d1c8b1625f62cc770455b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C316/revision2-closure.json",
+      "sha256": "684f7621d31390aa5a5803cb2853c740f9df544723584f4ba564b98b4ad07370"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C316-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "e1dd6679bdaf97475c9779b7b44ff9ad8dc7440bf033569e06e37973953b5cc7",
+  "parent_required": "Independently verify specialist execution, then verify-revision and revise; align factual STATE/NEXT and pass live gates before durable begin. No activation, report reset or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2187 and both completed records. Sole Current NEXT: RE-C316 r3/G2/N2 — iteration2188, review by2189: stage positive-step ground B so initial timer refusal makes no live B publication; verify pre-pump A retention, same B retry and offered Priest play. PORT_ONLY. The r2 retry finished at B index 3; it did not establish former-due callback exclusion."
+}

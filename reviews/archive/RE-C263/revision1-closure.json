@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C263",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2072,
+  "review_baseline": 2072,
+  "review_budget": 4,
+  "iteration_range": [
+    2073,
+    2073
+  ],
+  "revision_iteration_range": [
+    2073,
+    2073
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2073
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2073,
+      "iteration_id": "Iteration2073",
+      "cycle_id": "RE-C263",
+      "started_utc": "2026-11-16T17:07:01.828257+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2073,
+      "iteration_id": "Iteration2073",
+      "cycle_id": "RE-C263",
+      "outcome": "completed",
+      "body_sha256": "fd92b6387e0d0a75f4442fefa70f05a01d031d3ffd075167eea1ffba56482671"
+    }
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "late_begin_iterations": [
+    2073
+  ],
+  "final_interval_iteration_ids": [
+    2073
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "next_iteration": 2074,
+  "next_N": 3,
+  "next_review_baseline": 2073,
+  "next_review_by": 2076,
+  "review_path": "reviews/review-RE-C263-r1.md",
+  "review_sha256": "81fd209cd4aca3ed7c23d1faac62a92f140e673872e3f3917eb35c3ca933438b",
+  "reason": "Current actor row refresh swallows source errors after image publication and clears selected state; same original actor-interaction outcome needs coherent preparation/rollback and actual selector-boundary observations.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C263/task-plan-r1.md",
+      "sha256": "248e0f55c7c40c653fdb4a324c047783c64ca6ecb4c884a5467c0499779fbf6f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C263/iteration-reports-through-2073.md",
+      "sha256": "723eb7d7c8a05221b1ea646786f103f8ac9b10400cf41e87e5b8ca4cf01156ff"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C263/global-plan-before-r2.md",
+      "sha256": "34955f2692e44863a78b9288b4a53347e4d34305cbce076600b523595daee9c0"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C263/user-actions-before-r2.md",
+      "sha256": "3d8d3bb15c4d5806a90904fe93472deaf0ff23b57dd86f97dfbfc9af83eb56f5"
+    }
+  ],
+  "verification_path": "reviews/archive/RE-C263/reviewer-verification-r1.json",
+  "verification_sha256": "596104d8fcdeb1af86c521a11a1bb38fbb792e75688384a1ce20690245983b8c",
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-16T17:38:17.257076+00:00"
+}

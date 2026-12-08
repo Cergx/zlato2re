@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C312",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify specialist execution and transition, align STATE and activate C313. Dispatch one C312 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2182.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C312-r1-close.md",
+      "sha256": "70edb41bc88f1edfddfe3fa379d9a365a6b18bd881d86a047b31856ab27e6e33"
+    },
+    {
+      "path": "reviews/archive/RE-C312/task-plan-r1.md",
+      "sha256": "e7c7b9497fb20eb825e25149379235576137c8b814f8dc555fbc90e429541445"
+    },
+    {
+      "path": "reviews/archive/RE-C312/iteration-reports.md",
+      "sha256": "f68ffb8a723c65393534894c35b35018aca7e85c993e68a06a06bf26ed775f66"
+    },
+    {
+      "path": "reviews/archive/RE-C312/closure.json",
+      "sha256": "517e991d4e3a007b61cd88ceb860862b641db10a1a1518d202e9bc4db2e4c358"
+    },
+    {
+      "path": "evidence/product-iteration-2181.json",
+      "sha256": "3fbc573e416c1ebea7653e92d8988c30af8de5fc3b223c8612fe24a03afc0843"
+    },
+    {
+      "path": "runs/c255-acq-20261120T061755Z-23192-232400/save-shots/c312-prefix.json",
+      "sha256": "e10f6b56d36d14896fdfb56259b7ed258d6c5bc0c3900cc6ebaccee54f02e300"
+    },
+    {
+      "path": "runs/c255-acq-20261120T061816Z-21176-156700/save-shots/c312-destination.json",
+      "sha256": "7d703f5a64114bc77db5049f1f9270c0bf8078d3b64e5393e0664bf4988a3ba9"
+    }
+  ],
+  "required_report_content": [
+    "RE-C312 r1 CLOSED PARTIAL PORT_ONLY; one completed start 2181, late begin disclosed. Cite the review.",
+    "Late destination-photo refusal previously left destination hit targets over the visible source scene. Staging now retains the exercised source picture/hits/selection and shows refusal; same Take publishes the l1_2 map and the actual priest hit plays 5224/568, with checked earned progress retained at close. Normal scheduled route moved and handed off once to l1_1.",
+    "Full source actor selector/hit-geometry or cache checks, immediate arrival progress check and scheduled final image/selector checks were incomplete. Generated Tk, no native/captured/physical parity; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C312-to-RE-C313.json"
+}

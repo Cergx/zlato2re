@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C449-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C449",
+  "next_cycle": "RE-C449",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2566,
+  "baseline_iteration": 2564,
+  "next_iteration": 2567,
+  "review_by_iteration": 2567,
+  "preserved_iterations": [2565, 2566],
+  "review_path": "reviews/review-RE-C449-r1-recovery.md",
+  "review_sha256": "da20f88ec535a950d8d587eb7159101809724e07684c94e7d55fe93f87806890",
+  "disposition_path": "reviews/archive/RE-C449/revision-r1-to-r2.json",
+  "disposition_sha256": "32ecb6524bc51007e95f2365032a84a4351097ca1ee20d8b59ffd4eb0c57fa2a",
+  "pre_revision_path": "reviews/transitions/RE-C449-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "df564267609b12e16ab982bdeafc686b94d2afa9c6b02e47a5da5aed0daad06c",
+  "next_plan_sha256": "1c7d16c84334dd8ec34ad4fbea335fd1abd2c56e2240d6ca84ac41be6ed7428a",
+  "global_plan_sha256": "8a7d7521f83c34b2020299d9a0032e69e8b9cfc47eb9fd56d4d4914f25e62b71",
+  "user_actions_sha256": "8549151be060e69a1f7160bf84e39451d990cb871d452a1fe42951a442889db3",
+  "reports_sha256": "ea848b527cc6fa1c3efb027d77b01b7d5ea19264de783b9167bb792958ec311a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C449/task-plan-r1.md",
+      "sha256": "91cf2aa956079c5cce5e45ef8fba74edbeb1b865a8a07fce7337831829d60115"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C449/iteration-reports-r1-to-r2.md",
+      "sha256": "e1173ccc0cd891b12ff35bf2e36e42ae63ead8267105eda775e1725b7b79f379"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C449/revision-r1-to-r2.json",
+      "sha256": "32ecb6524bc51007e95f2365032a84a4351097ca1ee20d8b59ffd4eb0c57fa2a"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "3d4e412f4d4d62e29447983b41a180b53d261aefc34f7eb61322a75da7eb76b0",
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "blocked_reason": null,
+  "first_missing_predicate": "Fail-closed admitted UI topology: run the background-safe gate before tkinter.Tk construction and prove exactly one expected launcher and one Journey Toplevel at both paid2 and post-7651 entry before selection or invocation.",
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty final result; bind its run ID. Workflow status currently has review:null, so record the completed RE-C449 r1 review/pending state before applying this receipt. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C449-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2565-2566, their completed/partial outcomes, immutable finish bodies, the blocked pre-recovery receipt/preimage and all archives. Recheck STOP, ownership and live workflow gates before begin2567.",
+  "recommended_state_alignment": "Keep Iteration:2566, mode, STOP/owner/roles and the full searchable STATE. Record RE-C449 r1 reviewed PARTIAL at2/10 (PORT_ONLY), same cycle open as r2/G4/N1; canonical starts/reports2565-2566 remain completed/partial, no failed/interrupted/unfinished IDs, acceptance_met:false, gameplay_target_met:true and project_complete:false. Retain the continuous paid2->P251->schema27->7651->schema29 producer and distinct fresh7645 reader, with only committed L12 changing at reply boundaries. Set the sole Current NEXT to: RE-C449 r2/G4/N1 (review baseline2566; next2567, review by2567): complete fail-closed pre-root/exact-cardinality admission, run-bound raw source/resource/process provenance and full declared-state boundary allowlists for the retained continuous producer/fresh reader. PORT_ONLY. Do not claim physical pointer/screenshot, native/captured/admitted parity, universal all-state equality, P251 child55/Diary or item transfer/equipment."
+}

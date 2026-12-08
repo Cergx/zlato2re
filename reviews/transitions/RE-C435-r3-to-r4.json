@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C435-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C435",
+  "next_cycle": "RE-C435",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2516,
+  "baseline_iteration": 2509,
+  "next_iteration": 2517,
+  "review_by_iteration": 2518,
+  "preserved_iterations": [2510, 2511, 2512, 2513, 2514, 2515, 2516],
+  "review_path": "reviews/review-RE-C435-r3.md",
+  "review_sha256": "24b34f27b31f5e5ede22ca19d3eb6c7715ac59760805439bd22c8762401463c8",
+  "disposition_path": "reviews/archive/RE-C435/revision-r3-to-r4.json",
+  "disposition_sha256": "036226ac3040b8d35bde883ada27cf4d8665782020efb9b6f9e026df2fda09e9",
+  "pre_revision_path": "reviews/transitions/RE-C435-r3-to-r4.pre-revision.json",
+  "pre_revision_sha256": "0006752be4f0946e10d7007248c05c31a5842937b14b3ad8b23770ee1f7293ec",
+  "next_plan_sha256": "332d8d0282399303aa49e9a58d41dd652be455ad484b12016e041b52e1364bb7",
+  "global_plan_sha256": "b33bd72876674d413730271dd22a244361daf736d08f070a67dc32c20ce5036d",
+  "user_actions_sha256": "b69d40e177a93bfbd3b7fbed3df5a90512a03574282370fbc9e13e7ecb1dda51",
+  "reports_sha256": "8aa83ea9ec8d5a65e464a717f1f096325b180c1e0e59bc20264ef2659cd9cd90",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "0297456df1c15e52d4d9567def2d2782ba623e50016129d3bd397c1dd91026d5",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C435/task-plan-r3.md",
+      "sha256": "13fc888086bededf443090bccae76bbd3675b5e44bd187e4d29d0d526ccd91a0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C435/iteration-reports-r3.md",
+      "sha256": "b7ffbb5ff9356cb4e8b61b06f0fedd47851106f1d1054201df2cc3d553a59ed1"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C435/revision-r3-to-r4.json",
+      "sha256": "036226ac3040b8d35bde883ada27cf4d8665782020efb9b6f9e026df2fda09e9"
+    }
+  ],
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and record the pending RE-C435 review. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C435-r3-to-r4.json, align STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2510-2516, all immutable finish bodies and the r3 archives. Recheck STOP, ownership and live workflow gates before begin2517.",
+  "recommended_state_alignment": "Keep Iteration:2516, mode, STOP/owner/roles and searchable STATE. Record RE-C435 r3 reviewed PARTIAL at7/10 (PORT_ONLY), canonical starts/reports2510-2516 all partial, no unfinished IDs, acceptance_met:false and project_complete:false. Retain the in-window exact selector, retired main-panel item Entry/List items/Item detail, two migrated callers, removed presented Journey preview twin, Commander 1 OK62.882s and paid schema26 1 OK10.402s. Record that the visible-panel route remains red later on an actor-refusal/moving-status expectation, C301_SCHEMA16_DOC is unset but the pinned C285 schema16 fixture exists, dead item_var/journey_list_items remain, and focused duplicate/invalid exact-selector proof is absent. No cycle close or reporter. Sole Current NEXT: RE-C435 r4/G3/N2 (7/10; next2517, review by2518): remove dead selector remnants, correct the reached visible-panel actor expectation, set the pinned C285 schema16 fixture, add focused exact-selector proof, and verify paid/earned-bracelet consumers through the single Toplevel. PORT_ONLY."
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C389",
+  "revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 4,
+  "baseline_iteration": 2388,
+  "old_review_baseline": 2391,
+  "old_review_budget": 3,
+  "review_baseline": 2392,
+  "review_budget": 3,
+  "iteration_range": [2389, 2392],
+  "interval_iterations": [2392],
+  "counted_iterations": 4,
+  "cycle_started_iteration_ids": [2389, 2390, 2391, 2392],
+  "outcomes": {"2389": "partial", "2390": "partial", "2391": "partial", "2392": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R3 searched tag48 item/command nodes for a scalar variable and wrongly concluded that no packaged stage40 writer exists. Scalar assignments are tag50/tag7; independent review parsed all555 .cs members and found P252 stage40 writers808/837 on LastAnswer14512 branches, immediately before pass writers813/842. Revise to play the ordinary emitted path to14512, earn the pass and consume it at P253; preserve all four starts.",
+  "review_path": "reviews/review-RE-C389-r3.md",
+  "review_sha256": "24d2371fa714eda0caec81242ab037956474733f22f525ce900259fcab923075",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C389/task-plan-r3.md",
+      "sha256": "28d2d2127f9a39f7b4853c1b4cecad427acd15f61d20f4a14673bab6f59dcf66"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C389/iteration-reports-r3.md",
+      "sha256": "62d6ccf6723e254994a8afc3c5e22062f37b7ecb49c95d3aa6ceabc27c324428"
+    }
+  ]
+}

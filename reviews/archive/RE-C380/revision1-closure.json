@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C380",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2346,
+  "review_baseline": 2349,
+  "review_budget": 2,
+  "iteration_range": [2347, 2349],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "outcomes": {
+    "2347": "partial",
+    "2348": "partial",
+    "2349": "partial"
+  },
+  "cycle_started_iteration_ids": [2347, 2348, 2349],
+  "final_interval_iteration_ids": [2347, 2348, 2349],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_reports": [
+    {"iteration": 2347, "outcome": "partial", "body_sha256": "ee480f581091f36d23b2f44b501a73d36c863fe0146124e5c7ddab4f1332f23e"},
+    {"iteration": 2348, "outcome": "partial", "body_sha256": "ad13964170d6c151bf176f08b9621ae4fc226b98697e7db4334b98683e2e37f5"},
+    {"iteration": 2349, "outcome": "partial", "body_sha256": "4e1d0154cc359ba66e8036c02c7c1c28b20ace8ea4d64b2dfaac936da68d16e2"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: r1 located the schema26 insertion anchor and repeated in-process earning of both closed post-8390 states. No schema26 codec, ordinary Save, fresh/held resume or no-regrant proof was added; no product behavior changed.",
+  "criteria": {
+    "schema26_insertion_anchor_located": true,
+    "both_post_8390_states_earned_in_process": true,
+    "new_distinct_ordinary_closed_save_artifacts": false,
+    "schema26_codec": false,
+    "ordinary_terminal_save": false,
+    "fresh_resume": false,
+    "held_resume": false,
+    "no_regrant_proof": false,
+    "production_graphical_acceptance": false,
+    "native_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "The r1 report label for start2348 says r2, but the cycle remained revision1; the canonical revision1 accounting is retained. In-process profile commander_close is not a usable post-branch checkpoint. Existing C377 ordinary branch results remain accepted, and its choose 9 check remains post-branch only. Immutable reports/evidence are not rewritten.",
+  "limits": "PORT_ONLY; no new product behavior, distinct ordinary Save/fresh/held artifact, graphical acceptance, native/captured parity, packaged per-branch writer proof, complete unrelated-world audit, true pre-choice refusal, passive duplicate-effect proof, installed quest/Diary, commerce, Vega or optimization measurement.",
+  "review_path": "reviews/review-RE-C380-r1.md",
+  "review_sha256": "ca936f33758d638690e266882a3bb2caf03c71de4de91341c9aae812cd8344d3",
+  "successor": {
+    "cycle_id": "RE-C380",
+    "revision": 2,
+    "review_baseline": 2349,
+    "review_budget": 2,
+    "next_iteration": 2350,
+    "review_by_iteration": 2351
+  },
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C380/task-plan-r1.md", "sha256": "0a125e43890f3dc8540f481db7a0b4034d1a45e72f92054c9d402431eb879822"},
+    {"kind": "reports", "path": "reviews/archive/RE-C380/iteration-reports-r1.md", "sha256": "8217da1b3942644b4ab59ec12465a59f3c5790f0b42b26cdb096e529154cb3b3"}
+  ]
+}

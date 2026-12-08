@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C297",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Parent verifies specialist execution and transition, aligns STATE and activates C298. Dispatch one verified C297 reporter with fresh parent-clock recorded_utc and acknowledge before Iteration2157.",
+  "inputs": [
+    {"path":"reviews/review-RE-C297-r8-close.md","sha256":"4521a62ff968e316249e64b6f927d1ecaca3889244e82fe68d969022238fa8b6"},
+    {"path":"reviews/archive/RE-C297/closure.json","sha256":"f21c13badc95dddb0a2cb8e38411feab743e5e34f461bc19207e384ef1c2a601"},
+    {"path":"reviews/archive/RE-C297/task-plan-r1.md","sha256":"90b488a248c5d954db00b11c20d2b028555b14fb82fcf668008e1729af80d51b"},
+    {"path":"reviews/archive/RE-C297/task-plan-r8.md","sha256":"9eea4734cdb71c082dd83ef914ab7731734d5e7bc275251c630a7c60e8b0da5a"},
+    {"path":"reviews/archive/RE-C297/iteration-reports.md","sha256":"0f42cac4cf612c99da26679553386662a3a384a414effed96b9977ca1ae64551"},
+    {"path":"evidence/product-iteration-2149.json","sha256":"d27ee0a3c25c335d911cb55eb6a6dd310fd40622a1e8c4e6ab17847fcb766a6b"},
+    {"path":"evidence/product-iteration-2156.json","sha256":"5749f9db4626b657b86b7e89d28be174082fbb463e98d96e289195a605489543"}
+  ],
+  "required_report_content": [
+    "C297 closed PARTIAL PORT_ONLY, final r8, eight completed starts 2149–2156; cite the final review. Not a native/world-save or whole-G5 result.",
+    "Actual selected-exit Load replaces the moving route without Stop. Reached compose failure restores the inspected moving state and the route continues; identical retry removes the live Tcl ID before a pump, installs the saved entry/position, stops once and lets the player consume the priest offer with earned progress retained.",
+    "The immediate no-pump refusal/visible selector and exact callback entry and observed due-bound joins were not demonstrated. R8 was test-only in the shared case: it restores the direct returned/schema16 reader sequence, not the original report artifact or the isolated scenario. No measured speedup."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C297-to-RE-C298.json"
+}

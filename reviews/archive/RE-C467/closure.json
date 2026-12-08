@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C467",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "A fresh composed Journey resumes at L3_3, closes P333 via reply4649 and takes the exact scheduled local departure into movable L3_1, preserving all three committed scalars. The joined reply/effect trace, full live population/receiver/refusal joins and action-level gates were not accepted.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2611,
+  "review_baseline": 2611,
+  "review_budget": 3,
+  "final_interval_iteration_ids": [2612],
+  "iteration_range": [2612, 2612],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2612],
+  "outcomes": {"completed": [2612], "partial": [], "failed": [], "interrupted": [], "research-only": []},
+  "canonical_reports": [
+    {"iteration": 2612, "iteration_id": "Iteration2612", "cycle_id": "RE-C467", "outcome": "completed", "body_sha256": "7103318be99331b24397a385f14a6794e6f1deb2bea06788be45aa49fdbc4cce"}
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "retained_behavior": "PORT_ONLY: L3_3/tg_exit_L3_1.scr rejects Take. A reached exit_point replacement fault leaves the sample at (1902,214) in L3_3. Same Approach after restoration reaches L3_1_e_L3_3 (246,179,2) at Player (2958,1615); Step reaches (2946,1615). P344 3.0, P333 3.0 and result 0.0 are retained; input stays unchanged from after open through Step and matches the prior pinned hash.",
+  "first_missing_predicate": "The same departure receiver lacks the ordered 4648 offer, counted 4649 invocation and structured 0x03000002 close record; the distinct C466 run does not fill the join.",
+  "optimization": "unmeasured",
+  "review_path": "reviews/review-RE-C467.md",
+  "reporter_inputs_path": "reviews/archive/RE-C467/reporter-inputs.json",
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C467/task-plan-r1.md", "sha256": "d081da194862185e2f6fb51e942c86cb4a4ccebc880c781713afe878fbdad96a"},
+    "reports": {"path": "reviews/archive/RE-C467/iteration-reports.md", "sha256": "3755ea1228050a65542348c7e71d1d9ce56718bca68ef595376265cd4b090d9a"}
+  },
+  "successor": {
+    "cycle_id": "RE-C468", "revision": 1, "global_milestone": "G1",
+    "baseline_iteration": 2612, "review_baseline": 2612, "N": 3,
+    "next_iteration": 2613, "review_by_iteration": 2615,
+    "target": "Earn P344 reply context and commit its exact authored 3.0-to-4.0 no-page close on re-entry after the live Journey round trip."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C576",
+  "transition_receipt": "reviews/transitions/RE-C576-to-RE-C577.json",
+  "dispatch_only_after": "Default verifies and binds the strategist bridge, verifies the receipt, aligns the sole STATE NEXT at 2674 and activates C577 for accounting only. Dispatch exactly one C576 reporter and verify and acknowledge it; otherwise leave reporting pending. No C575/C577 result or redispatch of earlier results.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {"path": "reviews/archive/RE-C576/closure.json", "sha256": "6ef7dcb61ddee46816f0a76d5b101de98e08f18f4fe10e88d4ba3a13fd62dd1d"},
+    {"path": "reviews/review-RE-C576.md", "sha256": "73badd5a9a4525a2c864ce9185f87a99986b1533385b778a509e5a5e4f4631fd"},
+    {"path": "reviews/archive/RE-C576/task-plan-r1.md", "sha256": "c6adfcef839a1e8c5b5fa195ee8da13ec0af427373288ac0b409c72b480f4c49"},
+    {"path": "reviews/archive/RE-C576/iteration-reports.md", "sha256": "bcec8de31fb9531e942c134d664a52c7f60649afe0fd12722f664eac1ef8c603"},
+    {"path": "evidence/product-iteration-2674.json", "sha256": "5ee81db95c76aae363b7f322adc41d0948b4814696cce9a6a7b3a6b42f902b10"},
+    {"path": "runs/iteration2674-c576/live/result.json", "sha256": "b073be2342f1d1d072911dd72bb3ed5f8f48729b703cf59c3581614a7be1b9fa"},
+    {"path": "runs/iteration2674-c576/live/03b-scene-refusal.png", "sha256": "3af594b93bd01026885f5c383a9dbff9284f6475173e3aed1247496abb836a18"},
+    {"path": "runs/iteration2674-c576/live/03-post-click.png", "sha256": "6da75e62764326a382143e5834eb5154527acbdb7d8cc519916844a3bb8128a7"},
+    {"path": "runs/iteration2674-c576/offline.log", "sha256": "7cf5fa88b417269e56866fee1f1d497664e9d549b7d8e8dcbcdc8afd52a7b24c"}
+  ],
+  "required_report_content": [
+    "One short Russian result: C576 r1/G3 closed partial at 1/1 (2674); link the review and evidence.",
+    "Game-confirmed separately: two launches spent (one initial, one separately authorized). First refused at the away-gate with no input. Second visually loaded fresh 52ab4d in a night-desert random encounter, 50 bolts and LIFE 80/80; old a52e2e scene/Space references refused before memory confirmation. Raw gesture log records three load-menu clicks only, zero keys or in-world input; saves, checked settings and scoped HKCU matched at exit. No shot, cost/AP/branch/bolt or turn result and no new gameplay/admission or PORT_ONLY behavior.",
+    "Offline only: four-role save pins, owner, shot/ack battery and bolt/tip controls passed at their exercised scope; no live parity or measured speedup.",
+    "Separate work/accounting elapsed and closing-to-ready elapsed from the transition receipt. The latter excludes activation and reporting. Use the fresh parent-clock recorded_utc from the reporter assignment verbatim.",
+    "C577 accounting-only pause, with no starts, sessions, carry-over, own result, retry, relaunch, /loop or successor execution. No C575 reporter; prior results stand. Fresh scene/Space baseline would require a separately authorized turn."
+  ]
+}

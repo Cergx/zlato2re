@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C395",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2406,
+  "review_baseline": 2407,
+  "review_budget": 1,
+  "iteration_range": [2407, 2407],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2407],
+  "final_interval_iteration_ids": [2407],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2407": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2407, "iteration_id": "Iteration2407", "cycle_id": "RE-C395", "outcome": "partial", "body_sha256": "20cdad5fee5c6bfce2d05bb663a9cec2d86d110f2a4b88f884df32bfbd6bc552"}
+  ],
+  "pre_revision_sha256": {
+    "task_plan": "44aff015f3a94e8b88e82afa20f498e90a807bb84eeedbba7e26805aadf14854",
+    "reports": "2d0ba1f3f8b21d6424ceea3eb9df08f3f4e9f3a490da1c2235d665f9ddfa8c6b",
+    "global_plan": "0d65302dd29a1896b3e421424bad1fe7975e7c7b37e85ec7939183ad33b77ecd",
+    "user_actions": "c4f863fb0b23bf3c962fe41359f743be58c43bf166b3d4a8edacbbfc3ef6dfce",
+    "global_plan_history": "61806f442ecc32ade74e1134eae00df83c8d29b78ff46985f62c531d1627323f"
+  },
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C395/task-plan-r1.md", "sha256": "44aff015f3a94e8b88e82afa20f498e90a807bb84eeedbba7e26805aadf14854"},
+    {"kind": "reports", "path": "reviews/archive/RE-C395/iteration-reports-r1.md", "sha256": "2d0ba1f3f8b21d6424ceea3eb9df08f3f4e9f3a490da1c2235d665f9ddfa8c6b"}
+  ],
+  "evidence": {
+    "2407": {"path": "evidence/product-iteration-2407.json", "sha256": "55a823b1dde21cf8c6e33e632191c5b1c7401edeeb75fda59c9ffca341e728b6"},
+    "finish_2407": {"path": "runs/iteration2407-c395/finish-body-r1.md", "sha256": "7368045fdb023c0eca85a85fa5f10d9be6a51ad778e102bc2a3cf5eb33f1d4d3"},
+    "current_implementation": {"path": "replay/input_play.py", "sha256": "a25b1615e34572e217f0f07a8e00556bf82f5e848cd8adf46fd60081cc232585"},
+    "current_context_test": {"path": "tests/test_c395_destination_context.py", "sha256": "c3a9215f90eb512f6f060ee3019ab603d5afa4ff97761f9645ef1b47d0fe52cb"},
+    "current_handoff_test": {"path": "tests/test_c393_viewer_handoff.py", "sha256": "b503b9f541b0bdb802b2544d8819accd92a4b720bd1b213c45791dd1c2397e46"}
+  },
+  "corrections": "R1 lands exact T38 destination scene/Player installation, current-area heuristic approach seed/text clearing and direct install observation. It does not yet prove movement/pan or a stale-context production gesture. person_count > 0 is not exact population preservation, and open_placed_here still reads RL_5 save/session inputs after L3_2 installation. R2 uses the one remaining start to finish the L3_2 dialogue guard/binding together with actual production-widget acceptance; canonical report, evidence and finish body remain verbatim.",
+  "successor": {
+    "cycle_id": "RE-C395",
+    "revision": 2,
+    "global_milestone": "G2",
+    "N": 1,
+    "baseline_iteration": 2406,
+    "review_baseline": 2407,
+    "next_iteration": 2408,
+    "review_by_iteration": 2408
+  },
+  "review_path": "reviews/review-RE-C395-r1.md",
+  "review_sha256": "ee146facec45ed272cd5ed2b2df7ddeaf38b7c14fd945350f1bf0f2139645b82",
+  "reporter_required": false,
+  "reports_reset": false
+}

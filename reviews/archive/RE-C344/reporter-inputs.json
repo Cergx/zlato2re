@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C344",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C345. Supply a fresh parent-clock recorded_utc; acknowledge the verified C344 result before begin 2226.",
+  "inputs": [
+    {"path": "reviews/review-RE-C344.md", "sha256": "3421c8d67d780df63c62349072c4f755154c7cf650b7505b74e7ef28bb64b302"},
+    {"path": "reviews/archive/RE-C344/task-plan-r1.md", "sha256": "fa77b583714b936057ba41ca7d6516096c1f1cbbed79f7aa0733c0c0bc120e6c"},
+    {"path": "reviews/archive/RE-C344/iteration-reports.md", "sha256": "490c9ce9a38325eae89768987ce08ff473c8a5d6851085aadc3274e6434c9743"},
+    {"path": "reviews/archive/RE-C344/closure.json", "sha256": "c5d474ccbf3d0e7ec9f7028287e8d7228b464f4383e8cdf948cb690138bcb68f"},
+    {"path": "evidence/product-iteration-2225.json", "sha256": "0a1f9059fa302fc77655cc612a7cb5febbbb4e6c2bcd19e20824c70b32dd89bb"},
+    {"path": "runs/iteration2225-c344/c344-audience.json", "sha256": "56d5030a8d2f87bd970486ff5922231f81bb082bfaf32efb43afb1ab5135a2b9"},
+    {"path": "runs/iteration2225-c344/c344-cli.log", "sha256": "57371cfb2ce377421816fef2f821ac8323bd664d8bea020d8933df43a4bdf78a"}
+  ],
+  "required_report_content": [
+    "C344 final r1 CLOSED PARTIAL, PORT_ONLY; one completed start/report, 2225. Link the final review.",
+    "Ordinary walking CLI resumed the earned paid document, used the exact palace mask edge and walked 145 steps to King P251 without P253 interaction. Offered reply 13484 from 13482 wrote the repeat scalar; immediate same-session Open changed the actual offer to page 13500. No product code changed.",
+    "Paid owner 532×1/812×995, sole P543 recipient5 and Colonel/P551 scalars match earned progress; paid2 bytes matched, and requests were empty in the final live read only (no pre-route live comparison).",
+    "The deeper amulet branch was not delivered; its refusal at 0x07000003 (WD_TitlesAndLoadArea) is reported, not in the pinned played-route stdout. No pass grant, amulet acquisition, quest installation, graphical or native parity. Optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C344-to-RE-C345.json"
+}

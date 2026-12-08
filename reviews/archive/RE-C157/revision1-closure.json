@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C157",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "baseline_iteration": 1698,
+  "review_baseline": 1702,
+  "counted_iterations": 4,
+  "preserved_iterations": [
+    1699,
+    1700,
+    1701,
+    1702
+  ],
+  "iteration_range": [
+    1699,
+    1702
+  ],
+  "outcomes": {
+    "1699": "partial",
+    "1700": "partial",
+    "1701": "partial",
+    "1702": "completed"
+  },
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "next_iteration": 1703,
+  "review_after_iteration": 1705,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C157-r1.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C157/task-plan-r1.md",
+      "sha256": "373d6b9f68e34ad6efcc591e010cf9e6ba9e3d75553bb7eb3825a640f975d533"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C157/iteration-reports-before-r2.md",
+      "sha256": "b09c8d7c78d696c3f143a07b7adb23449be020cd6e3953d5b3be74f54a012992"
+    }
+  ],
+  "remaining_acceptance": "All four original groups; owner source wiring is implemented, but authored before/after branch, fresh-resume consumer and new boundary envelope are not accepted."
+}

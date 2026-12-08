@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C487-to-RE-C488",
+  "closed_cycle": "RE-C487",
+  "next_cycle": "RE-C488",
+  "closed_cycle_outcome": "superseded",
+  "closed_cycle_disposition": "superseded-before-iteration",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_iteration_range": null,
+  "closed_cycle_counted_iterations": 0,
+  "closed_cycle_authorized_starts": 0,
+  "closed_cycle_final_interval": [],
+  "closed_cycle_hard_max": 10,
+  "carry_over_starts": 0,
+  "next_revision": 1,
+  "next_global_milestone": "G3",
+  "next_cycle_type": "static analysis",
+  "next_review_budget": 1,
+  "next_execution_status": "bounded",
+  "next_authorized_starts": 1,
+  "next_baseline_iteration": 2629,
+  "next_review_baseline": 2629,
+  "next_iteration": 2630,
+  "review_by_iteration": 2630,
+  "review_path": "reviews/review-RE-C487.md",
+  "review_sha256": "0f1a34764645215fbbd19caccf261406d49e5562eaac5c44d18c527218268485",
+  "next_plan_sha256": "d53f83336e24bab2b413846f19fc490aeca59fd66e3a687d74a4bd5f7a655ef7",
+  "global_plan_sha256": "16e2664a373f6764ae9555dc1a820c60edee14c30d2baa301553b8fd6d4b8826",
+  "user_actions_sha256": "9222dca211d9ff11fbe3b35fefdae739d2d3bd71933f502735ed918592023ec9",
+  "reports_sha256": "519516e04c6646a26d6c381eb85295f7c3716da9aefa4434ff86b3d8546ba90c",
+  "closure_path": "reviews/archive/RE-C487/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C487/task-plan-r1.md",
+      "sha256": "d00080c133e4a4bb5b0cb573fa585775dc89ece984d38b03ce3c54f51cdca9b8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C487/iteration-reports.md",
+      "sha256": "8fd9d70ee90048a98370f6fbdf7678efe94bed5da9957b056a551777176ae583"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C487/closure.json",
+      "sha256": "8501340ad7dfb64bc1e391a3b347e2ac31fcf04ac0f1415381bd421e27814398"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "0ac6c82c3c295f611e039082294626fe57bd585db5d8c6218400021bf189c1bd",
+  "pre_transition_path": "reviews/transitions/RE-C487-to-RE-C488.pre-transition.json",
+  "pre_transition_sha256": "66a4531cf5a9c8604c5dbf06fc5624b054f1b9d364c6c443422ad6d0821b5b8b",
+  "authorization_path": "runs/c487-c488-transition/assignment.md",
+  "authorization_sha256": "cc079b33a2f5e00fc5199023ac9d4cd552817299dd7560aa304c5e46c16d1372",
+  "reporter_inputs_path": null,
+  "reporter_required": false,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify and bind the specialist result to the pending C487 review (none at entry), verify this receipt, align STATE and activate. Expect activated with reporting:null. Do not dispatch a C487 reporter or repeat C486 reporting. Recheck live gates before the sole durable begin 2630. No game, debugger, input, product work or /loop.",
+  "recommended_state_alignment": "Keep Iteration: 2629, mode, owner, STOP, roles and STATE history/high-water. Before activation retain the pause and note the prepared transition. For activated and gate-cleared C488, use sole Current NEXT: RE-C488 r1/G3/N1 — durable begin 2630 for one static analysis of retained Kotar attempt 8. Verify the same-invocation calculator→consumer join and trace no-row aux to the event magnitude; independently derive it or name the first missing operand/condition and exact capture point. Finish and review at 2630. No runtime, debugger, input, product work or /loop."
+}

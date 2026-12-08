@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C465",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "The single-panel live P344 round trip through the existing onward L3_3 Approach and P333 re-entry works in the retained run. The stricter r2 action/state/resource and gate record and exact P333 final relation predicates are unproved.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2607,
+  "review_baseline": 2608,
+  "review_budget": 2,
+  "final_interval_iteration_ids": [
+    2609
+  ],
+  "iteration_range": [
+    2608,
+    2609
+  ],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [
+    2608,
+    2609
+  ],
+  "outcomes": {
+    "completed": [
+      2609
+    ],
+    "partial": [
+      2608
+    ],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [
+    {
+      "iteration": 2608,
+      "iteration_id": "Iteration2608",
+      "cycle_id": "RE-C465",
+      "outcome": "partial",
+      "body_sha256": "3d76fc1eb1e241ac7051a9e1bf0dabd403e843eef1b6ae9bed47626b00e9b50b"
+    },
+    {
+      "iteration": 2609,
+      "iteration_id": "Iteration2609",
+      "cycle_id": "RE-C465",
+      "outcome": "completed",
+      "body_sha256": "b76e71813a076e4f9f32df04863adaff7750d44e7dc72af8ccc9e6f93ff8c619"
+    }
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "retained_behavior": "PORT_ONLY production Journey. Reverse Take refuses; same Approach after a reached reverse mask-read refusal returns to movable L3_1 with earned P344=3.0. Onward scheduled L3_3 Approach from that live Player and ordinary P333 rendered interactions reach first close with both earned scalars, re-enter page4648 and close with relation-effect presence.",
+  "first_missing_predicate": "Reverse Take refusal checks level and diagnostic only, not the immediate preserved selector, XY, receiver and carried populations. No exact joined arrival/reply trace; final relation test is substring presence rather than exact count and command ID.",
+  "actual_product_change": "Iteration2608 closes the exact reverse Take bypass. Iteration2609 extends the regression without another production code change; it consumes the existing L3_3 Approach and P333 dialogue in the same receiver.",
+  "optimization": "unmeasured",
+  "review_path": "reviews/review-RE-C465.md",
+  "reporter_inputs_path": "reviews/archive/RE-C465/reporter-inputs.json",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C465/task-plan-r2.md",
+      "sha256": "675f7d6ee59f2ee531debd5585b27233fd25a4db96cdbae0516ac27fae998934"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C465/iteration-reports.md",
+      "sha256": "40933d815878ee49f3db2199cec3c86981faa1ce56236b527b77c9babfd328e7"
+    }
+  },
+  "prior_revision_disposition": {
+    "path": "reviews/archive/RE-C465/revision-r1-to-r2.json",
+    "sha256": "f3b0b863ceeb4a49e323686204ebc5a0438485c2ea16ce52b6811730422fb848"
+  },
+  "successor": {
+    "cycle_id": "RE-C466",
+    "revision": 1,
+    "global_milestone": "G5",
+    "baseline_iteration": 2609,
+    "review_baseline": 2609,
+    "N": 3,
+    "next_iteration": 2610,
+    "review_by_iteration": 2612,
+    "target": "Save the earned composed P344–P333 first close and consume P333 4648/4649 from the same bytes in a fresh Journey with both scalars restored."
+  }
+}

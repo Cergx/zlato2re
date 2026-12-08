@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C324-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C324",
+  "next_cycle": "RE-C324",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2201,
+  "review_by_iteration": 2202,
+  "next_iteration": 2202,
+  "current_revision": 3,
+  "next_revision": 4,
+  "baseline_iteration": 2198,
+  "iteration_range": [
+    2199,
+    2201
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2199,
+    2200,
+    2201
+  ],
+  "review_path": "reviews/review-RE-C324-r3.md",
+  "disposition_path": "reviews/archive/RE-C324/revision3-closure.json",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "recovery_path": "reviews/transitions/RE-C324-r3-to-r4.pre-revision.json",
+  "next_plan_sha256": "182500fc7937001e889dd1070cf67824dc9bef3e706c32cd451459beabbb070e",
+  "global_plan_sha256": "c2e93a03bfa0f1b95f86929d128d414bb67cbbe7177ebdc46822842f165b0e1a",
+  "user_actions_sha256": "28aa768d0fc6afb7b854324a055f775dcdb9b80bd4dfcfb202efc3bb010b1e82",
+  "reports_sha256": "0e9d9d92cafd80ddf98aa0b19113ef5337b12ce63b49cbdf13b0ad500d835190",
+  "review_sha256": "96c4101f8f06519935616d2873f6300d1c7ff081dd5d5dee1394ba291fa36165",
+  "disposition_sha256": "49c1b7b1c1d699a877f0c20a97d24bbefae3f0c1e934adef52a667a800e837eb",
+  "history_sha256": "7152b2c319f4e710ec3ae18a3eaee11a4714ecaff8c9decf1500020c909809ad",
+  "recovery_sha256": "e4e683530699a796c05e8b2f5e2c101627074ab407221018e4b151feced2bc83",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C324/task-plan-r3.md",
+      "sha256": "35beb5400b9f99372975fcd974a808b7bbf168e929253112eab232a7fae1e7fb"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C324/iteration-reports-r3.md",
+      "sha256": "629461f25c54fd4d1b01c3d70eeb62301372ab07ad0b741292adc4218cbe8b28"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C324/revision3-closure.json",
+      "sha256": "49c1b7b1c1d699a877f0c20a97d24bbefae3f0c1e934adef52a667a800e837eb"
+    }
+  ],
+  "parent_required": "Independently verify the specialist dispatch. Use verify-revision and revise, not activate. Align STATE/NEXT and pass live gates before a durable begin. No report reset or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2201 and all three PARTIAL records. Sole Current NEXT: RE-C324 r4/G5/N1 — next2202, review by2202: open the retained forward and guardian saves via graphical startup; compare installed progress and play forward Priest/exit and guardian return (PORT_ONLY)."
+}

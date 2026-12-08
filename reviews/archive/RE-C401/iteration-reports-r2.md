@@ -1,0 +1,44 @@
+<!-- re-reports {"cycle_id":"RE-C401","revision":2,"review_baseline":2423,"N":1} -->
+
+# Active autonomous RE iteration reports
+
+RE-C401 r1/G4/N3 — one playable packaged L3_2 exit after p344.
+Baseline/review baseline2421; next2422; review by2424. No starts yet.
+
+RE-C400 final r2 CLOSED PARTIAL at3/10 (PORT_ONLY). Its canonical starts and
+reports2419–2421, final plan, closure and reporter inputs are in
+`reviews/archive/RE-C400/`. One C400 reporter is required after verified
+RE-C401 activation and before begin2422. No starts transfer.
+
+<!-- re-start {"iteration": 2422, "iteration_id": "Iteration2422", "cycle_id": "RE-C401", "started_utc": "2026-11-28T22:04:55.237403+00:00"} -->
+
+<!-- re-report {"iteration": 2422, "iteration_id": "Iteration2422", "cycle_id": "RE-C401", "outcome": "partial", "body_sha256": "8571443af3eee9544287e9823fb36608b5ca5021a03600a5e2a306228e125989"} -->
+RE-C401 start 2422: bound and wired one packaged L3_2 exit.
+
+- Exact LevelExit l3_2/tg_exit_L3_1.scr/L3_1/L3_1_e_L3_2; TDSC trigger_19 active domain; destination entry (194,64,3).
+- exact_l32_l31_handoff validates source/destination and nonblocked cell-center Player before publication.
+- Production adoption re-enables the same travel control; test observed L3_1, non-null Player, valid step and retained committed 3.0.
+- Tests: c395 1 OK13.218s; c400 OS child 1 OK23.193s. Missing: reached refusal/retry proof. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2423, "iteration_id": "Iteration2423", "cycle_id": "RE-C401", "started_utc": "2026-11-28T22:09:14.863049+00:00"} -->
+
+<!-- re-report {"iteration": 2423, "iteration_id": "Iteration2423", "cycle_id": "RE-C401", "outcome": "partial", "body_sha256": "8acce6080b5a938d0adf0f1819e093bdb03490af6e00f5ad950856168ebcfd72"} -->
+RE-C401 start 2423: reached exit refusal and same-control retry.
+
+- Injected failure in exact_l32_l31_handoff after the return control was enabled; named diagnosis shown.
+- No adoption, Player object/position unchanged, committed 3.0 unchanged.
+- Restored read; same button adopted L3_1 entry (194,64,3), non-null Player, valid step.
+- Tests: c395 1 OK13.571s; OS child 1 OK23.508s. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2424, "iteration_id": "Iteration2424", "cycle_id": "RE-C401", "started_utc": "2026-11-28T22:17:11.672788+00:00"} -->
+
+<!-- re-report {"iteration": 2424, "iteration_id": "Iteration2424", "cycle_id": "RE-C401", "outcome": "partial", "body_sha256": "750f89f6acd594d17b8c1e0efbd79688d8350a341d81534b1059f439893c82f4"} -->
+RE-C401 r2 start 2424: repaired the reviewer's two defects.
+
+- Adoption now clears stale placed_view/error/l32_reentry_context; committed 3.0 remains.
+- Injected OSError at the actual levels\lvl\l3_1.lvl Pak.read produced a named pre-mutation refusal.
+- Scene, Player object/position, observer count and committed state stayed unchanged; same widget retry adopted L3_1 (194,64,3) with movable Player.
+- Tests: c395 1 OK14.361s; OS child 1 OK23.641s; validator 0. PORT_ONLY.
+<!-- /re-report -->

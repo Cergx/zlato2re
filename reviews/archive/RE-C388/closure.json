@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C388",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2385,
+  "review_baseline": 2385,
+  "review_budget": 3,
+  "iteration_range": [2386, 2388],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "cycle_started_iteration_ids": [2386, 2387, 2388],
+  "final_interval_iteration_ids": [2386, 2387, 2388],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2386": "partial",
+    "2387": "partial",
+    "2388": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2386, "iteration_id": "Iteration2386", "cycle_id": "RE-C388", "outcome": "partial", "body_sha256": "0cd4ddecbfe7d31a5448ae7da62a25e569744e05a127b3fabceae8a474ebc0d9"},
+    {"iteration": 2387, "iteration_id": "Iteration2387", "cycle_id": "RE-C388", "outcome": "partial", "body_sha256": "dd22cc2d01979954c52350831387a3af4c0871ff176948df3415ed24254b8f01"},
+    {"iteration": 2388, "iteration_id": "Iteration2388", "cycle_id": "RE-C388", "outcome": "partial", "body_sha256": "95cededd8199c6a33362b1e7b76c047a56c69df508c53e72c36b2ac840bfe4ac"}
+  ],
+  "outcome": "COMPLETED PORT_ONLY: distinct ordinary --walk --resume-checkpoint paid2 children reached P253 page16082 through legal palace travel and executed both emitted successors. Reply16087 closed with only source-predicted king_guard_povtor 0->1 plus identity person_id retirement; reply16085 reached page16091 [1012] and1012 closed without a page or committed/owner/ledger/request/party/Diary delta. Wrong ordinal99 preserved the complete parsed state. Packaged positive controls, actual child argv/commands/streams, complete declared before/after state and equal source/fixture pre/post hashes are retained. Both P253 tests plus the existing palace forward-dialogue-reverse test passed, 3 tests OK16.190s. No product code changed and no defect was reached.",
+  "criteria": {
+    "distinct_ordinary_paid2_walk_resume_children": true,
+    "legal_palace_route_and_emitted_controls": true,
+    "exact_packaged_member_and_positive_controls": true,
+    "both_16082_successors_executed": true,
+    "16087_source_predicted_scalar_and_retention": true,
+    "16085_16091_1012_no_state_close": true,
+    "wrong_ordinal_full_state_preservation": true,
+    "actual_argv_commands_and_stream_hashes": true,
+    "complete_declared_before_after_state": true,
+    "source_fixture_pre_post_hashes_equal": true,
+    "focused_palace_dialogue_regression": true,
+    "pass_or_king_audience_obtained": false,
+    "native_captured_graphical_parity": false,
+    "physical_pointer_or_screenshot": false,
+    "optimization_measurement": false
+  },
+  "corrections": "Preserve all three partial iteration reports, evidence2386-2388 and finish bodies verbatim. Cycle closure is completed because the planned successor/first-consequence acceptance is met; the intermediate report outcome labels remain partial. Page16091 names Grimhild as pass issuer but does not grant a pass. No audience, pass, native parity or product change is inferred.",
+  "limits": "PORT_ONLY ordinary terminal only. No pass or king-audience admission, native/captured/graphical parity, physical pointer, screenshot/visual proof, generalized travel/save, installed quest/Diary, P55/Vega/Konal, commerce or optimization measurement.",
+  "evidence": {
+    "2386": {"path": "evidence/product-iteration-2386.json", "sha256": "2ad5b4159a9596869226bf1d91cb561560c936a6f92c1e93ccc549403000f66c"},
+    "2387": {"path": "evidence/product-iteration-2387.json", "sha256": "7377f3416b7bd51c4b0dbb5dfe185d8a6f1606aa8bd3bfabf8c0ec6d8791d51f"},
+    "2388": {"path": "evidence/product-iteration-2388.json", "sha256": "19afe7265c51df5da4801d2fb3343a084df683590748bf843e901c5fe45ab276"},
+    "finish_2386": {"path": "runs/iteration2386-c388/finish-body-r1.md", "sha256": "23eeeacdddd607eef2278e15c30b2061dc81b5f12185c1d47943557013a934dd"},
+    "finish_2387": {"path": "runs/iteration2387-c388/finish-body-r2.md", "sha256": "3b4389be69a2a8e90acc81558340c504b32211bf80f473e6adf727f2b7e5375b"},
+    "finish_2388": {"path": "runs/iteration2388-c388/finish-body-r3.md", "sha256": "3696cf3d8c46327178894feacae7f9d0e1330cafba053724b7c96e36dab0b1ad"},
+    "final_manifest": {"path": "runs/c255-acq-20261128T144753Z-14532-400300/c388-p253/manifest.json", "sha256": "372fe3c0cdd7e0dc0f8dcf9d7359180c7da877c6ce1f0672ce9183ef1151613c"},
+    "consequence": {"path": "runs/c255-acq-20261128T144753Z-14532-400300/c388-p253/16091-consequence.json", "sha256": "678dc6397bb2b47d11f17ddb0c0035b8ccda1023d2e4fafe2d25ea1b0ab5e49c"},
+    "current_test": {"path": "tests/test_c388_p253_successor.py", "sha256": "71aa2447273fac6e6fbb7120c7dbe94e0ef720896481d261683db7c936503965"}
+  },
+  "review_path": "reviews/review-RE-C388-r1.md",
+  "review_sha256": "58b7b9aa90cd7760d5bfa47bd033db4e27403a8ace1510b5d46e896d2f754d55",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C388/task-plan-r1.md", "sha256": "0d821d5b697e163eaff8ead3da1666e2ac98f6d79438e85e78dda8fde50bd3a0"},
+    {"kind": "reports", "path": "reviews/archive/RE-C388/iteration-reports-r1.md", "sha256": "2b4b1d1437a77b3f7a55c713cbca2c44d5c5b7ffc29c35312ac9afcb73c844bf"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C389",
+    "revision": 1,
+    "global_milestone": "G4",
+    "type": "Earn Grimhild's pass and consume it at the palace guard",
+    "N": 3,
+    "baseline_iteration": 2388,
+    "review_baseline": 2388,
+    "next_iteration": 2389,
+    "review_by_iteration": 2391
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

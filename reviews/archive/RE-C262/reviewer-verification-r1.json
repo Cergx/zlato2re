@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C262",
+  "revision_reviewed": 1,
+  "decision": "revise_approach",
+  "inspection_only": true,
+  "runtime_tests_builds_agents_executed": false,
+  "canonical_start_report_bytes_preserved": true,
+  "prior_history_bytes_preserved": true,
+  "preimages_verified_before_replacement": true,
+  "inspected_files": [
+    {
+      "path": "replay/input_play.py",
+      "sha256": "da4e02b1155a48b8f8a8619741a0958062012a4dcf70a2fec405efc78839e36d"
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "sha256": "81f2c48d07f38aaf3003ece8e575af9f4455f36734560d73f08f7dfa2a26064e"
+    },
+    {
+      "path": "evidence/product-iteration-2071.json",
+      "sha256": "8b6eed043ea899659a05e7ef52c3fd1364affbfde9940314dbf5c10d06e81eba"
+    },
+    {
+      "path": "runs/c255-acq-20261116T162443Z-18852-521200/save-shots/boundary.json",
+      "sha256": "b40363100e6107da119a26190dea88981cb5aa760620f03fcfd60de33d793a5d"
+    },
+    {
+      "path": "runs/c255-acq-20261116T162443Z-18852-521200/save-shots/07a2-map-moved.png",
+      "sha256": "f42f5fe9285e90083b8b06688578e988bbbcef265030078b4cedab55d83a3c9f"
+    },
+    {
+      "path": "runs/c255-acq-20261116T162443Z-18852-521200/save-shots/10b-fresh-map.png",
+      "sha256": "3e0ba71fe1dd7aa30bca1b91f558309c5cea0b52ef19f254761434ccf9b0ddd5"
+    }
+  ],
+  "criteria": {
+    "1": "partial: real clear/M supported; open-page and blocked refusals button-only; parent baseline incomplete",
+    "2": "supported at exercised Return/digit/Entry/held-digit/carried scope",
+    "3": "partial: real arrow fault/retry supported; post-Restart movement/map button-only"
+  },
+  "late_begin_iterations": [
+    2071
+  ],
+  "parent_reported_checks": {
+    "gated": "5/5 79.648s",
+    "narrow": "9 collected/4 UI skips/5 executed OK29.594s"
+  },
+  "full_suite_run": false,
+  "optimization": "UNMEASURED",
+  "project_complete": false,
+  "recorded_utc": "2026-11-16T16:31:53.310008+00:00"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "status": "pending_accounting",
+  "cycle_id": "RE-C432",
+  "kind": "cycle_result",
+  "closed_cycle": false,
+  "outcome": "partial",
+  "dispatch_only_after": "Default records the existing2505 final report and updates factual STATE; the strategist then writes the canonical final reports archive/closure, resets REPORTS, issues a ready RE-C432-to-RE-C433 transition, and default verifies/activates it. Parent supplies a fresh recorded_utc and verifies/acknowledges the C432 result before begin2506.",
+  "inputs": [
+    {"path": "reviews/review-RE-C432-r1.md", "sha256": "8046ef024c619ccaf806bb9bca50267350756118122ce1c993baf1894070a8df"},
+    {"path": "reviews/archive/RE-C432/closure.pending.json", "sha256": "2831725c1b7d0fa838bb513f3f63fa3d5306d098610d691249b88950b52f0069"},
+    {"path": "reviews/archive/RE-C432/task-plan-r1.md", "sha256": "dee94ff983eb7f6a3449344043d39ac937736a693c63cac5ec971d3c8a476b19"},
+    {"path": "reviews/archive/RE-C432/iteration-reports-pre-recovery.md", "sha256": "b84fc618dade5f67e896f4777c15aba35c92ae686cefc65140fb956d05eb9e06"},
+    {"path": "evidence/product-iteration-2504.json", "sha256": "3a49fb2ada83653c18d73dc6fa33da54ef6d067f1a11943e66d92d73aaad495e"},
+    {"path": "evidence/product-iteration-2505.json", "sha256": "8f4abd60fbf46ca2316e66491d1924aa83599f8556b824c30420a3601119ed9c"},
+    {"path": "runs/iteration2504-c432/finish-body.md", "sha256": "de1d1685a88cbd706072e5555fcf4cc15de691f292560cbe431022b27b74940a"},
+    {"path": "runs/iteration2505-c432/recovery-body.md", "sha256": "c27e05729356fd282971ba9eebb92ee72e727f8d560e26f6d1ec9829318458e0"},
+    {"path": "runs/iteration2503-c431/manifest.json", "sha256": "46cfda493246351eca90529f21f0fb3686ba1ecebad26cc815f49118dabe9a34"},
+    {"path": "tests/test_c431_joined_artifact.py", "sha256": "85c0091f50c973adee2daaf9c3f71c72f9c141096a4717f56268eab7a63c867c"},
+    {"path": "replay/input_play.py", "sha256": "4f8e95606df84e2db3c3cd097ad218657fa2c9dd882b5b006383a2fc2fd9e959"},
+    {"path": "replay/placed_terminal.py", "sha256": "72e3ce72f6ab0df1553abb90297582c60ae8a73a3ed84654cfef6ee614f9e0d9"},
+    {"path": "tests/test_tk_journey_panel.py", "sha256": "ce4927d5d600ddae0b005a56db07cf326f9b1468986c0bd3344e5e646996241c"}
+  ],
+  "required_report_content": [
+    "RE-C432 final r1 CLOSED PARTIAL (PORT_ONLY); canonical starts/reports2504-2505 count (2/10), with2505 recovered as interrupted review-dispatch-only; link reviews/review-RE-C432-r1.md.",
+    "Actual retained result: ordinary Commander7807->8390->P5437741->7750 paid Journey caller, exact Hero812=995/sword532=1/recipient MON_1_0_1=5 rows, and a real packaged_item_description one-shot refusal with empty shared detail, unchanged status/snapshot/checkpoint bytes and same-control exact row retry.",
+    "Stale recipient-status assertions were migrated. The old pre-reader hook remains only because a schema26 consumer still uses it. The wrapper tautology was replaced by required-source-key and current-hash checks.",
+    "Recorded checks, not rerun: Commander1 OK63.126s; wrapper1 OK63.003s, child PID9948 returncode0/62.532s. Evidence2505 is review dispatch/accounting recovery, not new product acceptance.",
+    "First missing predicate: recipient detail/total are not independently exact; detail compares the shared Text with the same Listbox string and total is numeric substring membership.",
+    "Recipient-only automatic refresh and distinct Load/Restart identity/selection/detail isolation remain unproven. The joined artifact lacks parent/nested process joins, actions, boundary snapshots, resource/checkpoint hashes and exact ownership rows/details/total; screenshots show the Journey panel, not the ownership Toplevel.",
+    "The wrapper overwrote runs/iteration2503-c431/manifest.json; the current PID9948 manifest is C432, while C431 reporter inputs pin the older hash. C433 must use a fresh cycle-specific output.",
+    "No physical pointer, native/captured parity, equipment, item use/drop/transfer action, commerce, new owner model/viewer/route/save schema, generalized world save, P333 continuation or measured optimization. C301/C426/C422-C425 proof tails and native parity stay parked. RE-C433 r1/G3/N2 next closes exact recipient/session acceptance and the complete joined Toplevel artifact. No user action; optimization UNMEASURED. G1/G2/G3/G5 and project_complete:false remain PARTIAL/incomplete."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C432-to-RE-C433.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "finalization_required": "Replace this pending file with canonical reporter-inputs.json after2505 recovery; pin the final canonical reports archive, closure, ready transition and final source/evidence hashes. Do not dispatch from this pending file."
+}

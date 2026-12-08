@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C365",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2269,
+  "old_review_baseline": 2269,
+  "old_review_budget": 3,
+  "review_baseline": 2272,
+  "review_budget": 2,
+  "iteration_range": [2270, 2272],
+  "interval_iterations": [2270, 2271, 2272],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2270, 2271, 2272],
+  "outcomes": {"2270": "partial", "2271": "partial", "2272": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Fresh resume drives the finite PORT_ONLY round trip through invoked Tk controls. The existing nonwalking held l10_2 Load path does not adopt the travel/admission mode or control; revise the same outcome for that reader and a reached destination preparation refusal. No real pointer parity claim.",
+  "review_path": "reviews/review-RE-C365-r1.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C365/task-plan-r1.md", "sha256": "fd4d68bf494bcc18fd03b413a54f2ce2d166c2d168bfb75b3ed844b4a7eb7979"},
+    {"kind": "reports", "path": "reviews/archive/RE-C365/iteration-reports-r1.md", "sha256": "69e6e6836bc8985989c8b028e3b4c7a5dbbb8c0a3a1ac33d5cfe136f2ed567c7"}
+  ]
+}

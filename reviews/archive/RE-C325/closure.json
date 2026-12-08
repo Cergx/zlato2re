@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C325",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2202,
+  "review_baseline": 2202,
+  "review_budget": 3,
+  "iteration_range": [2203, 2203],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2203],
+  "final_interval_iteration_ids": [2203],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begins": [],
+  "outcomes": {"2203": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: the Party status dump becomes one live Journey-owned read-only window. Authored orders, reunion, outward unavailability, re-admission, Restart and close work at the observed widget scopes. The original passive removal-to-Go join and full per-effect acquisition gates are incomplete.",
+  "criteria": {
+    "1": "Supported: real Party opens one window; offered code0/flag1 visibly updates the same view alongside main dialogue status; activation reuses it.",
+    "2": "Partial: removal text verified after Party reactivation; the held-view reunion text uses Open / nearest speaker. Actual Go in the separate child observes page15090, not the Party widget after Go. Later authored code1/flag1 is visible.",
+    "3": "Widget behavior supported: packaged unavailable and inactive retention, reverse restores current roster/order, Restart clears code/result, explicit dismissal persists, reactivation and parent cleanup work. Target-window crops do not certify the child HWND/PID/foreground gate for every effect."
+  },
+  "limits": "Generated/invoked Tk in an admitted companion context; PORT_ONLY. No native/captured or physical-input parity, new progression, AI/combat, commerce or measured speed gain. Preserve report outcome; no proof-only replay.",
+  "review_path": "reviews/review-RE-C325.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C325/task-plan-r1.md", "sha256": "ac6ed61453f212f36577b088871b38957291df80a48c799b51189e070c3dcbb4"},
+    {"kind": "reports", "path": "reviews/archive/RE-C325/iteration-reports.md", "sha256": "0cec3dce168dd50249fe7e3df854f5d3d2c637d5d9785d8e2748d2b59e486339"}
+  ],
+  "successor": {"cycle_id": "RE-C326", "revision": 1, "baseline_iteration": 2203, "N": 3, "type": "Map actor click redirects a ground route"}
+}

@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "genuine_cycle_close",
+  "transition_id": "RE-C157-r2-to-RE-C158",
+  "decision": "close_partial",
+  "closed_cycle": "RE-C157",
+  "next_cycle": "RE-C158",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "cycle_remains_open": false,
+  "project_complete": false,
+  "final_revision": 2,
+  "baseline_iteration": 1698,
+  "review_baseline": 1702,
+  "iteration_range": [
+    1699,
+    1705
+  ],
+  "cycle_started_iterations": 7,
+  "cycle_started_iteration_ids": [
+    1699,
+    1700,
+    1701,
+    1702,
+    1703,
+    1704,
+    1705
+  ],
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1703,
+    1704,
+    1705
+  ],
+  "counted": "7/10",
+  "interval": "3/3",
+  "unused_ceiling_starts": 3,
+  "outcomes": {
+    "1699": "partial",
+    "1700": "partial",
+    "1701": "partial",
+    "1702": "completed",
+    "1703": "partial",
+    "1704": "partial",
+    "1705": "partial"
+  },
+  "review_path": "reviews/review-RE-C157-r2.md",
+  "review_sha256": "c036b6e4edfbfb8fb3dd22f64ef5267c581fd3c0523601bf45502f35072982bb",
+  "next_plan_sha256": "09fbe1d7cb62e0907340f2a69abdbda256317f10c4355c53870ea1ddd5128e9a",
+  "global_plan_sha256": "1708e63278a5155911db8faff69580369709f4d5af1635ce26b52b7227ad38cd",
+  "user_actions_sha256": "a3925290abcb43b4ca95628b3896554f324c8473288e3ba1f1eadbecd5e12fa2",
+  "reports_sha256": "51110fdff263c90886c1d250cd6661146c7f5f64763cb51574f0c4f828552980",
+  "closure_path": "reviews/archive/RE-C157/closure.json",
+  "closure_sha256": "e8fa6b514619d3609bf7a83e190acc7a9e3f98aa5833750a97b54347c89b7cf0",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C157/task-plan-r2.md",
+      "sha256": "4b8548b933349704643543ef0843b6dc2f4eb1975e6e99404a354ad928556724"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C157/iteration-reports.md",
+      "sha256": "5c5bcebe1996aa92ab0a04fc80a535a557f57c70cc911095a6c9d17765debb24"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C157/closure.json",
+      "sha256": "e8fa6b514619d3609bf7a83e190acc7a9e3f98aa5833750a97b54347c89b7cf0"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C157/reporter-inputs.json",
+  "reporter_inputs_sha256": "3f9b3baad9d2fd554a625b286a8c2b90d9657aac3b31e38f5f2d2a1600eedca4",
+  "recovery_path": "reviews/transitions/RE-C157-r2-to-RE-C158.pre-transition.json",
+  "recovery_sha256": "854ea4cd2935ec42185fb4aa57f8b9eb6229b3a9c92d8ab6462157b6f78a7c5e",
+  "result_path": "runs/iteration1705-c157-predicate/slow-review-result.md",
+  "result_sha256": "3396d32445f4876e035a74579c87b00e7abc5ebeffda31c5fe656a523d7de344",
+  "history_sha256": "713fbcfa52996ba90a9f4d9d702d644126c349ce41a6fdf7595534fc56abe99f",
+  "next_cycle_metadata": {
+    "cycle_id": "RE-C158",
+    "revision": 1,
+    "status": "active",
+    "type": "source-bound P551 quest command through ordinary dialogue",
+    "global_milestone": "G4",
+    "baseline_iteration": 1705,
+    "review_baseline": 1705,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C157-r2.md"
+  },
+  "next_iteration": 1706,
+  "review_by_iteration": 1709,
+  "recommended_state_next": "Keep factual high-water1705 and canonical PARTIAL1705; preserve COMPLETED1702, C155/C156 CLOSED COMPLETED and all history/lessons. Record C157 CLOSED PARTIAL finalr2 at7/10/final interval3/3, all four original groups unmet. Sole NEXT C158 r1/G4/N4 baseline/review1705, cycle0/10 interval0/4 next1706/review by1709 AFTER authentic bridge verification, verify-transition/activate and one verified/acknowledged C157 @task reporter with fresh parent-clock recorded_utc. Compact stale loop-control active1698/next1699 sentence; preserve mode/standing authorization/STOP/ownership/roles.",
+  "activation_owner": "Default after authentic bridge verification and verify-transition; activate then one verified/acknowledged C157 @task reporter before1706. Reviewer does not modify workflow status.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "canonical_report_body_hashes": 7,
+    "verbatim_archived_snapshots": 4,
+    "closure_archive_hashes": 3,
+    "prior_history_bytes_preserved": true,
+    "protected_hashes_unchanged": 16,
+    "runtime_tests_builds_delegation": false
+  },
+  "intentionally_unchanged": [
+    "AUTONOMOUS_RE_STATE.md",
+    "AUTONOMOUS_RE_LOOP.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "replay/placed_terminal.py",
+    "tests/test_placed_terminal.py",
+    "local/host.json",
+    "reviews/archive/RE-C155/closure.json",
+    "reviews/archive/RE-C156/closure.json",
+    "evidence/product-iteration-1699.json",
+    "evidence/product-iteration-1700.json",
+    "evidence/product-iteration-1701.json",
+    "evidence/product-iteration-1702.json",
+    "evidence/product-iteration-1703.json",
+    "evidence/product-iteration-1704.json",
+    "evidence/product-iteration-1705.json",
+    "STOP/pause/ownership/mode/role mappings/authorization"
+  ],
+  "modified_paths": [
+    "reviews/review-RE-C157-r2.md",
+    "reviews/archive/RE-C157/task-plan-r2.md",
+    "reviews/archive/RE-C157/iteration-reports.md",
+    "reviews/archive/RE-C157/global-plan-before-close.md",
+    "reviews/archive/RE-C157/user-actions-before-close.md",
+    "reviews/archive/RE-C157/closure.json",
+    "reviews/archive/RE-C157/reporter-inputs.json",
+    "reviews/transitions/RE-C157-r2-to-RE-C158.pre-transition.json",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "runs/iteration1705-c157-predicate/slow-review-result.md",
+    "reviews/transitions/RE-C157-r2-to-RE-C158.receipt.json"
+  ],
+  "recorded_utc": "2026-11-06T12:04:10.930349+00:00"
+}

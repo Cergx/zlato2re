@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C369-to-RE-C370",
+  "closed_cycle": "RE-C369",
+  "next_cycle": "RE-C370",
+  "decision": "close_partial",
+  "reason": "The ordinary schema25 Commander-close Save/fresh resume and authored 7644→7645 continuation are playable PORT_ONLY, but complete P251/return-script provenance, deterministic held refusal/retry, graphical acceptance and native parity remain incomplete. Select production graphical consumer integration rather than extend the exhausted cycle.",
+  "source_files": [
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "f1cc5cb9f8f0ce84d686ad9aab07a20edd8b95ba41e1ffd4134f8b41f65ced7f"
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "10392a9a819a676b19bbd0dd8396f9f528263202bd22dd20e6e0da4011e69f63"
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "42d087629ef6c99683bf4741e437a17459a7e3615487ee735850f25537e9eb07"
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "834c5982eb43a04f51d5c18c0e96180fb5acff54b325b79723254a990eb840e1"
+    },
+    {
+      "path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+      "sha256": "bbe8733ba130648a2a2dbd0272ef503663aee9d70820bc3395e15c36d2b0133d"
+    },
+    {
+      "path": "runs/iteration2294-c369/finish-body-r4.md",
+      "sha256": "62942c8a44806540ec3a48227fc64938ab90d5d95ba82a7f3f5c63ff904d8bcc"
+    },
+    {
+      "path": "evidence/product-iteration-2294.json",
+      "sha256": "cabf5ce0f763f75a0bec72cdb3789bd3c334ad6c67d89e667f1d16eae08bef88"
+    }
+  ],
+  "planned_archives": [
+    "reviews/archive/RE-C369/task-plan-r4.md",
+    "reviews/archive/RE-C369/iteration-reports.md",
+    "reviews/archive/RE-C369/closure.json"
+  ],
+  "accounting": {
+    "baseline_iteration": 2284,
+    "review_baseline": 2293,
+    "review_budget": 1,
+    "iteration_range": [
+      2285,
+      2294
+    ],
+    "counted_iterations": 10,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 0,
+    "outcomes": {
+      "2285": "partial",
+      "2286": "partial",
+      "2287": "partial",
+      "2288": "partial",
+      "2289": "partial",
+      "2290": "partial",
+      "2291": "partial",
+      "2292": "partial",
+      "2293": "partial",
+      "2294": "partial"
+    }
+  },
+  "report_reset_after_verified_archives": true,
+  "reporter_required_after_activation": true,
+  "state_edit_by_reviewer": false
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C384",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "reporter_required": false,
+  "baseline_iteration": 2365,
+  "review_baseline": 2370,
+  "review_budget_before": 1,
+  "review_budget_after": 1,
+  "iteration_range": [2366, 2370],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "cycle_started_iteration_ids": [2366, 2367, 2368, 2369, 2370],
+  "final_interval_iteration_ids": [2370],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2366": "partial",
+    "2367": "partial",
+    "2368": "partial",
+    "2369": "partial",
+    "2370": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2366, "iteration_id": "Iteration2366", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "ac5b4ca5e5a581adcadf2c3b437c4667cefe3af9ddbaccd98f4ff213e48b92dc"},
+    {"iteration": 2367, "iteration_id": "Iteration2367", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "f2aaf61d6d0bf42c551f1f5ae4acae149b5c899a01de67cd16130c0d3596ba15"},
+    {"iteration": 2368, "iteration_id": "Iteration2368", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "4e63a88a22acbbb33d655286b73cc521715288fd993f0da7e868f18ad9574254"},
+    {"iteration": 2369, "iteration_id": "Iteration2369", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "a30391182a5f9fd7c59650a7bbe818808656477c4de91cd4bf47123c6d2c03c0"},
+    {"iteration": 2370, "iteration_id": "Iteration2370", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "91d1ac49c40ff837fc4908c0c0d7581869acd28ba824b3f3f3dece71570dc57d"}
+  ],
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C384/task-plan-r3.md", "sha256": "c4341eb3905c6974abf10577c3ad86cd38dade3a94113eb72156629bef7d6932"},
+    {"kind": "reports", "path": "reviews/archive/RE-C384/iteration-reports-r3.md", "sha256": "525a3700c74aaea0c48050c7274d9d64a9d83af1e912633afd2175408a9e9c7f"}
+  ],
+  "accepted_behavior": "Schema26 codec, ordinary paid2 Save, fresh/held happy-path restore, passive Commander no-regrant reopen, held expected-branch binding, ordinary wrong-branch refusal/retry, and ordinary altered-owner/reordered-request/wrong-origin refusals are PORT_ONLY. The valid same-branch Load restored the changed Commander scalar and retained owner/ledger/requests/walker.",
+  "remaining_acceptance": "Refusal equality is asserted only over walker/committed/owner/requests/page, mutant files have no pre-run digest baseline, no ordinary walk changes the live walker before valid Load, and the manifest lacks PID/stream paths/source hashes/full snapshots. R3's complete-state/file/manifest criterion is unmet.",
+  "review_corrections": "The canonical r3 report and evidence wording are preserved verbatim. Their full-state/file-byte/complete-manifest phrasing is narrowed by reviews/review-RE-C384-r3.md; raw refusal rows appear equal but are not fully asserted.",
+  "successor": {
+    "cycle_id": "RE-C384",
+    "revision": 4,
+    "global_milestone": "G5",
+    "N": 1,
+    "baseline_iteration": 2365,
+    "review_baseline": 2370,
+    "next_iteration": 2371,
+    "review_by_iteration": 2371
+  }
+}

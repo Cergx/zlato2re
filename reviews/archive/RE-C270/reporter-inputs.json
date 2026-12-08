@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C270",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "recorded_utc": "2026-11-17T12:39:58.064830+00:00",
+  "dispatch_only_after": "Parent verifies actual bridge and transition, aligns STATE, activates NOT revises; ONE verified @task reporter before C271 substantive work. Parent supplies fresh recorded_utc, not this archive timestamp.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C270-r2-close.md",
+      "sha256": "022b9495090230fdb7c59c9faa40d60c4d1b4fa75e9d29d2ec177e664ed74e03"
+    },
+    {
+      "path": "reviews/archive/RE-C270/closure.json",
+      "sha256": "35b877adecb46a270722c1f5928072713fb2b7c9dc160b9044302b0d32b880f5"
+    },
+    {
+      "path": "reviews/archive/RE-C270/task-plan-r2.md",
+      "sha256": "91c362520199d65373228ec6968be9ae8c6b9d0c7d026c9982338fd59da69fda"
+    },
+    {
+      "path": "reviews/archive/RE-C270/iteration-reports.md",
+      "sha256": "97a7f073377cc4a2f8bbb93a5f9db5f601f6956e9b190ffffbb152d9a31f00ad"
+    },
+    {
+      "path": "reviews/archive/RE-C270/reviewer-verification-r2.json",
+      "sha256": "608b1a8d8fd906cf60e8f3760e0325ebb9731fd0db811afe6cf458e846e04c62"
+    },
+    {
+      "path": "evidence/product-iteration-2086.json",
+      "sha256": "bdf768f23122ffb324e4f0808d2ea4c53ea0f2d771a1d2d9a97f883c13f718c5"
+    },
+    {
+      "path": "evidence/product-iteration-2087.json",
+      "sha256": "d4bb7c1f10d6be89266492a3993e51a218ad56ac5d0b1238ac5b9673b96579fa"
+    }
+  ],
+  "facts": [
+    "PARTIAL: GUI schema13 earned A/B, differing Loads, exact passive distinct resumed companion panel/Party/bounds/reunion/code1/Restart/fresh play supported PORT_ONLY. R2 fixes wrong surface and open-page Save state/target pair. Consumed-A equality at refusal and child boot/scroll edge gates remain unestablished; close now without extension or proof-only successor.",
+    "Two COMPLETED2086–2087 starts/reports preserved verbatim; late begin2087 disclosed. Final interval1/3, cycle2/10/eight unused ceiling starts. R1 revision was not a cycle close and gets no separate reporter.",
+    "Six new actual companion-panel captures contain no parent/taskbar; passive Party empty/retained code0flag1/result3 and reunion15090 visible. Distinct PID9412 consumed exact B hash then code1, Restart1200,567/empty policy+committed, fresh886/892 consumed. Changed/fresh post-close PNGs byte-identical; code1 and fresh consumption from child state/executed callbacks, not those pixels alone.",
+    "Do not repeat full acceptance/per-effect/across-fault-byte claims: A bytes are checked after retry only; launch invoke/geometry/status-scroll edge gates incomplete. No activity incident or document mutation alleged. Preinstall recovery is not postinstall rollback proof. Default qualifies2087 without canonical rewrite.",
+    "C271 r1/G4/N4 new graphical commander–P552–return scalar1→2/repeat/Restart outcome. Baseline2087 first2088 review by2091; no C270/C213/C214 proof finalizer or native AI/quest/world-save claim.",
+    "Parent changed scenario OK23.180s; affected five OK31.125s; full suite unrun. Reviewer read source/artifacts/six PNGs/accounting/hashes only. UNMEASURED; project_complete:false; no user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C270-r2-to-RE-C271.receipt.json"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C316",
+  "revision": 4,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 5,
+  "baseline_iteration": 2185,
+  "old_review_baseline": 2188,
+  "old_review_budget": 2,
+  "review_baseline": 2189,
+  "review_budget": 2,
+  "iteration_range": [2186, 2189],
+  "interval_iterations": [2189],
+  "counted_iterations": 4,
+  "cycle_started_iteration_ids": [2186, 2187, 2188, 2189],
+  "outcomes": {"2186": "completed", "2187": "completed", "2188": "completed", "2189": "completed"},
+  "late_begins": [2189],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R4 keeps A installed through the observed B registration refusal, and same B retry reaches Priest play; the scheduled callback still reads whichever motion is current rather than the scheduling token. R4 criteria 2 and 3 are not fully met. Correct the same ground retarget without historical proof-only replays.",
+  "review_path": "reviews/review-RE-C316-r4.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C316/task-plan-r4.md", "sha256": "59e64f1f399674906690a8c934a51920c153a4e9f308f56024987b6dc70a3d89"},
+    {"kind": "reports", "path": "reviews/archive/RE-C316/iteration-reports-r4.md", "sha256": "26f07cfae74612af50865404ffe0e8fab6dbee3f8567b38f4eed062936b0256f"}
+  ]
+}

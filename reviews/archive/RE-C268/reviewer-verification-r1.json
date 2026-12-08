@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C268",
+  "revision": 1,
+  "recorded_utc": "2026-11-17T11:27:11.732839+00:00",
+  "method": "Read-only source/artifacts/five PNGs; workflow status; owner metadata/accounting/byte/hash checks. No runtime/tests/builds/agents/git mutation.",
+  "checks": {
+    "archive_bytes_exact": true,
+    "active_reports_only_metadata_changed": true,
+    "history_old_suffix_exact": true,
+    "global_untouched_boundaries_exact": true,
+    "one_completed_start_report_2082": true,
+    "original_baseline_2081_preserved": true,
+    "new_interval_baseline_2082_N3": true,
+    "stage_sha256_and_nine_names": true,
+    "repeated_party_detached_state_equal": true,
+    "removed_reunion_restart_stage_values": true,
+    "workflow_review_still_pending": true,
+    "state_high_water_2082_single_next": true
+  },
+  "artifacts": [
+    {
+      "path": "replay/input_play.py",
+      "sha256": "90b5deca6b59c2e6c59cdea0ace451b397cafc94eb8dc38d85df53e75516acb3"
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "sha256": "ab30585f5a794ed5190b20350932629b57cecad27aa33830f9badd8d471f8eb3"
+    },
+    {
+      "path": "evidence/product-iteration-2082.json",
+      "sha256": "c831f68667870151cabc0c10fb77affe422ab4941af1580cf15196cdbf6236cb"
+    },
+    {
+      "path": "runs/c255-acq-20261117T111851Z-20564-733800/companion-shots/stages.json",
+      "sha256": "aa669a6fa01965a0c0f8b81325280ab7c2923c86e67ae2f7b533458494d3dfbb"
+    },
+    {
+      "path": "reviews/review-RE-C268-r1.md",
+      "sha256": "696202be295a6e525e61e95fcc5f446d2e11f1010875b3b8f6661e7786df8207"
+    }
+  ],
+  "parent_reported_tests": {
+    "gated": "7/7 136.643s",
+    "narrow": "11 collected/6 UI skips/5 executed29.431s",
+    "full_suite": "unrun"
+  },
+  "limits": [
+    "No ablation or native/AI/save parity claim",
+    "Restart right-edge clipping visually observed; no widget/work-area bounds retained in2082",
+    "Concrete selection/focus and post-focus activity gate gaps read from source, not an observed operator interruption"
+  ],
+  "project_complete": false
+}

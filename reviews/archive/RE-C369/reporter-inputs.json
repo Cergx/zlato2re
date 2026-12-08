@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C369",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C369→C370 transition, aligns STATE and activates C370. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C369 block before begin 2295.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C369.md",
+      "sha256": "5e1f7c79f0b9ddd193d94fa8f291e3e6b500e394dec6306fff6d55e760dbb834"
+    },
+    {
+      "path": "reviews/archive/RE-C369/task-plan-r4.md",
+      "sha256": "f1cc5cb9f8f0ce84d686ad9aab07a20edd8b95ba41e1ffd4134f8b41f65ced7f"
+    },
+    {
+      "path": "reviews/archive/RE-C369/iteration-reports.md",
+      "sha256": "10392a9a819a676b19bbd0dd8396f9f528263202bd22dd20e6e0da4011e69f63"
+    },
+    {
+      "path": "reviews/archive/RE-C369/closure.json",
+      "sha256": "c3003675d1eb1d352e1b6ded694efe92faf6defd444441da824e143577ab3c88"
+    },
+    {
+      "path": "evidence/product-iteration-2285.json",
+      "sha256": "ba3db922f2d2b5ed0c169e1a88a6af56a1ee72eefd4fd216a729d9520e2c6a62"
+    },
+    {
+      "path": "evidence/product-iteration-2286.json",
+      "sha256": "84d7a177e0e172a577d4191d9fd991b93dec295c6333ef86a8bc81e954574a51"
+    },
+    {
+      "path": "evidence/product-iteration-2287.json",
+      "sha256": "0ab160fce6c6b3499187ae72af8c242c4ba3ba3c5b334357a45be72d730591d4"
+    },
+    {
+      "path": "evidence/product-iteration-2288.json",
+      "sha256": "90e25b549b24b9b2e4ae5e6082ce478b9d5beaa4f32d7d3217c4861bdd730522"
+    },
+    {
+      "path": "evidence/product-iteration-2289.json",
+      "sha256": "1f31b51c604546cd598c5e6e61cfdda1639f62152c7d3c61a5cd0283733e354c"
+    },
+    {
+      "path": "evidence/product-iteration-2290.json",
+      "sha256": "3810a6283904db302c4f13d4fef7763cf9902f9a6a98bc57feadc91a2327c85c"
+    },
+    {
+      "path": "evidence/product-iteration-2291.json",
+      "sha256": "580ae6f1c8f18740f424f062a6866c854822b493d038644cd52fb6dbfb34f2a9"
+    },
+    {
+      "path": "evidence/product-iteration-2292.json",
+      "sha256": "28e186945ee25b504379e8ab28252425200f9d1182f9dee8995d70c4b38129d8"
+    },
+    {
+      "path": "evidence/product-iteration-2293.json",
+      "sha256": "41192a4971634a2940024813cf759320446d08bb2ed273e8a356c977dd4912a6"
+    },
+    {
+      "path": "evidence/product-iteration-2294.json",
+      "sha256": "cabf5ce0f763f75a0bec72cdb3789bd3c334ad6c67d89e667f1d16eae08bef88"
+    },
+    {
+      "path": "runs/iteration2294-c369/finish-body-r4.md",
+      "sha256": "62942c8a44806540ec3a48227fc64938ab90d5d95ba82a7f3f5c63ff904d8bcc"
+    }
+  ],
+  "required_report_content": [
+    "C369 final r4 CLOSED PARTIAL: ten canonical partial starts 2285–2294 at the 10/10 ceiling; late begin 2292 disclosed and counted; link reviews/review-RE-C369.md.",
+    "Ordinary paid2 walking CLI earned P251, returned to the capital and closed Commander7651; schema25 Save and a distinct argv reader restored l10_1/L10_1_e_L10_5, walker (2454,1186), Restart (2400,1125), paid owner/ledger and ordered requests.",
+    "The restored reader opened Commander7644 and consumed authored reply7645 with only Colonel1→2; R4 added the shared Restart join and retained reordered-request/mismatched-origin refusals. Four focused tests OK in 24.985 s as recorded.",
+    "Full P251/return-script source fingerprints and a deterministic held refusal/retry regression remain incomplete; the held probe was manual and its flaky test was removed.",
+    "PORT_ONLY terminal only: no production graphical schema25 acceptance, native/captured parity, installed quest/Diary, commerce or optimization measurement.",
+    "C370 targets production graphical Journey Save/Load with complete source provenance and deterministic refusal/retry; it is a new consumer outcome, not an extension of C369."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C369-to-RE-C370.json"
+}

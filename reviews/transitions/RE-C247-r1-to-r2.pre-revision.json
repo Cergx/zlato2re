@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C247",
+  "from_revision": 1,
+  "to_revision": 2,
+  "cycle_closed": false,
+  "preserved_iterations": [
+    2033
+  ],
+  "iteration_range": [
+    2033,
+    2033
+  ],
+  "review_baseline": 2033,
+  "next_N": 3,
+  "preimages": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "2c3ce70fec45c479eb16b048797676298d21c05d28800480e368d49025786150",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "0670a73b13c2d0ad4facabfde2487da16e96e7067387476de8f9218c053d4102",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "b5fd481d57417f30fe0fc15cf5a0a062bc3d4499f750a577a5f5a54d33e58a00",
+    "AUTONOMOUS_RE_REPORTS.md": "4f2e7d5bc08ed69d526e3130e7ea9f0136dffb9e4d4b6ec71a024eb46aee31d2",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "af4a07ff3c48ec70386eb0da50105068a23c9210b2a0237c32fa8b6561ed2863"
+  },
+  "recorded_utc": "2026-11-15T16:49:02.001426+00:00"
+}

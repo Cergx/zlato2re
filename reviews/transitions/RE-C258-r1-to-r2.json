@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C258-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C258",
+  "next_cycle": "RE-C258",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2062,
+  "review_by_iteration": 2065,
+  "next_iteration": 2063,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2061,
+  "old_review_baseline": 2061,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2062,
+    2062
+  ],
+  "revision_iteration_range": [
+    2062,
+    2062
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2062
+  ],
+  "review_path": "reviews/review-RE-C258-r1.md",
+  "review_sha256": "0813f1b60c21cccaa904957a24f4fdda47eff795b95a14dc44c362d28fa0b656",
+  "disposition_path": "reviews/archive/RE-C258/revision1-closure.json",
+  "disposition_sha256": "ce52d51f479463294812b87d9b9cb071c671e57257e08e4b40893bf914ea6f8d",
+  "next_plan_sha256": "62296ee628c850815449c0e64ad7e76858587d9304a7d6448c4101b9bc57207b",
+  "global_plan_sha256": "21168b0af72c965f3908fadb1d4ae40e35db6580357f7bd661784b8ac4e2a71e",
+  "user_actions_sha256": "311a267649cec07957f01698dc11cd35c2ca6ab9d5d80ad09c5b3c9e01051f1d",
+  "reports_sha256": "7d33150c9cfa7002ba538d3ab57ae68c4912d12d5c2bf350951a379db80375c1",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "30fc1d328bc939caf0c1e549b5ed4a95dc30d5d174b928c54c200ac52f97a209",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C258/task-plan-r1.md",
+      "sha256": "7fd39af625200788c25be240ff7de91d6223f9f0da3b0ab6a22addb5b18bef9f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C258/iteration-reports-r1-pre-revision.md",
+      "sha256": "5c7ff888eed44eb200a3db2266705eb4113b915174e877b144725ecf0b1ce47e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C258/revision1-closure.json",
+      "sha256": "ce52d51f479463294812b87d9b9cb071c671e57257e08e4b40893bf914ea6f8d"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global",
+      "path": "reviews/archive/RE-C258/global-plan-r1-pre-revision.md",
+      "sha256": "e3751b33d7b26ec4cec563bf678a5d555ed7cb3e40637c34d05e12162816deb5"
+    },
+    {
+      "kind": "actions",
+      "path": "reviews/archive/RE-C258/user-actions-r1-pre-revision.md",
+      "sha256": "8d399efa6041944837a4678922db6e4f8b02800afb5eb182e72e25f426bfea9f"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C258-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "55cc55451a0e50c2d3de420251c1c962a1e87d016a03e9392b3bc643e96edb9b",
+  "reviewer_verification_path": "reviews/archive/RE-C258/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "55c4d947951e7b1d1fba0913e6005b913bb5641604784ac21e4cbc7142a76df6",
+  "preservation_verified": {
+    "archive_preimages_byte_identical": true,
+    "canonical_body_sha256_verified": true,
+    "canonical_start_report_suffix_byte_identical": true,
+    "prior_history_suffix_byte_identical": true,
+    "plan_report_metadata_agree": true,
+    "all_starts_reports_preserved": true,
+    "baseline_preserved": true,
+    "saved_guardian_bytes_and_detached_committed_requests_entry_xy_match": true
+  },
+  "acceptance": {
+    "1": "partial",
+    "2": "partial",
+    "3": "incomplete"
+  },
+  "parent_required": "Verify bridge exact role/definition identity/success/actual usage/nonempty result; verify-revision; align factual STATE; revise NOT activate. No reporter or begin before gates pass. Receipt is not role-execution proof.",
+  "recommended_next": "RE-C258 r2/G5/N3 next2063/review by2065 before2066: SAME earned guardian persistence; true graphical OS reader, passive exact progress/identity/XY/origin join, actual journey pixels, supported restored interaction, guardian writer/load faults+identical retry and narrow refusals.",
+  "recommended_state_alignment": "Keep Iteration2062 COMPLETED and every canonical start/report/evidence/history/lesson. C258 OPEN r1->r2 at1/10, original1/2 partial and3 incomplete. Correct second play() vs fresh graphical OS process and wrong-window resume PNG, without rewriting canonical2062. Sole NEXT pending verification/revise, then r2/G5/N3 next2063/review by2065. No C258 closure/reporter/new cycle. C255/C256/C257 COMPLETED and C254 PARTIAL unchanged; PORT_ONLY/full-suite-unrun/UNMEASURED/native-world-save limits unchanged.",
+  "recorded_utc": "2026-11-16T11:11:49.620704+00:00"
+}

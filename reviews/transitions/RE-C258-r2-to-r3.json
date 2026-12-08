@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C258-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C258",
+  "next_cycle": "RE-C258",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2063,
+  "review_by_iteration": 2066,
+  "next_iteration": 2064,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 2061,
+  "old_review_baseline": 2062,
+  "old_review_budget": 3,
+  "iteration_range": [
+    2062,
+    2063
+  ],
+  "revision_iteration_range": [
+    2063,
+    2063
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2062,
+    2063
+  ],
+  "review_path": "reviews/review-RE-C258-r2.md",
+  "review_sha256": "0147c306116bb7f7de5f9cfd12063bc9bff1179d05cfa99fa3ad6a76369601ca",
+  "disposition_path": "reviews/archive/RE-C258/revision2-closure.json",
+  "disposition_sha256": "202d91f6753ec48c6dc4258af83706aa6e3bad0f6bbf81005fb2d09f529f1c53",
+  "next_plan_sha256": "6c87080f5199ec4e6693b5c5932398022f97f7e446441487234b4418608f803b",
+  "global_plan_sha256": "6d882210b2309d84d18469bc3f62d670618f4001934506876062491038849f9e",
+  "user_actions_sha256": "f1e99a1e6596876b37a5a738821a3ce0cd247587f19b794e009ccb166fc99447",
+  "reports_sha256": "61fea89d57acfbaf18de6ab03a9324359508b8024b56b8d69f1db20d810c9f92",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "9b62ee1d538724a548e31efd360b1167b50482ecc6edc59483e51b4849f541f6",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C258/task-plan-r2.md",
+      "sha256": "62296ee628c850815449c0e64ad7e76858587d9304a7d6448c4101b9bc57207b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C258/iteration-reports-r2-pre-revision.md",
+      "sha256": "6854f7d39894cf47033418910af331e65c5d3f065f4369a4228ecff4cff6e918"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C258/revision2-closure.json",
+      "sha256": "202d91f6753ec48c6dc4258af83706aa6e3bad0f6bbf81005fb2d09f529f1c53"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global",
+      "path": "reviews/archive/RE-C258/global-plan-r2-before-revision.md",
+      "sha256": "21168b0af72c965f3908fadb1d4ae40e35db6580357f7bd661784b8ac4e2a71e"
+    },
+    {
+      "kind": "actions",
+      "path": "reviews/archive/RE-C258/user-actions-r2-before-revision.md",
+      "sha256": "311a267649cec07957f01698dc11cd35c2ca6ab9d5d80ad09c5b3c9e01051f1d"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C258-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "95d3ddd8068abb331ed74939887051103a9baab3dc1c8e32ff64e9ef5e36f957",
+  "reviewer_verification_path": "reviews/archive/RE-C258/reviewer-completion-r2.json",
+  "reviewer_verification_sha256": "b0ea80bee821af88362d37c116336fc3ffd93845b4a3c03289fca02a78dc89b8",
+  "preservation_verified": {
+    "canonical_body_hashes": [
+      2062,
+      2063
+    ],
+    "canonical_start_report_suffix_byte_identical": true,
+    "archive_preimages_byte_identical": true,
+    "historical_bytes_preserved_as_suffix": true,
+    "plan_report_metadata_agree": true
+  },
+  "acceptance": {
+    "1": "partial: no distinct graphical OS reader or retained full installed-state joins",
+    "2": "partial: actual target pixels corrected; both restored continuations/full close/effect not established",
+    "3": "partial: guardian Load immediate recovery supported; Save immediate retry absent; guardian-only refusals unexecuted"
+  },
+  "parent_required": "Verify bridge exact role/definition identity/success/actual usage/nonempty result; verify-revision; align factual STATE; revise NOT activate. No reporter or begin before gates pass. Receipt is not role-execution proof.",
+  "recommended_next": "RE-C258 r3/G5/N3 next2064/review by2066 before2067: SAME guardian persistence; actual graphical OS reader and retained full installed-state joins, both restored continuations/full close/effect, missing immediate Save retry, guardian-only refusals and reader gates.",
+  "recommended_state_alignment": "Keep Iteration2063 COMPLETED, both starts/reports2062/2063 and full searchable STATE/history/lesson high-water. C258 remains OPEN r2->r3 at2/10, original1/2/3 partial. Append explicit correction: graphical reader is still same-process; guardian Save fault is followed by Restart, no Save retry. Actual target PNG and guardian Load immediate recovery supported. Sole NEXT pending bridge/revision application, then r3/G5/N3 next2064/review by2066 before2067. No cycle close/reporter/new ID. C255/C256/C257 COMPLETED, C254 PARTIAL/frozen unchanged; PORT_ONLY/full-suite-unrun/UNMEASURED/native-world-save limits unchanged.",
+  "recorded_utc": "2026-11-16T11:24:48.368905+00:00"
+}

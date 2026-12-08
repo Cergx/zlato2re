@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C389",
+  "revision": 4,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 5,
+  "baseline_iteration": 2388,
+  "old_review_baseline": 2392,
+  "old_review_budget": 3,
+  "review_baseline": 2394,
+  "review_budget": 2,
+  "iteration_range": [2389, 2394],
+  "interval_iterations": [2393, 2394],
+  "counted_iterations": 6,
+  "cycle_started_iteration_ids": [2389, 2390, 2391, 2392, 2393, 2394],
+  "outcomes": {
+    "2389": "partial",
+    "2390": "partial",
+    "2391": "partial",
+    "2392": "partial",
+    "2393": "partial",
+    "2394": "partial"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R4 played emitted reply12933 only and bound the LastAnswer14522/14524 to D_SAY14512 stage40/pass chain. The other emitted initial reply14530 remains unplayed, so the ordinary-path negative is not exhausted. Revise to play14530, earn the pass only if the live path reaches14512, then consume the first pass-aware P253 consequence; otherwise close partial at the exact missing predicate. Preserve all six starts.",
+  "review_path": "reviews/review-RE-C389-r4.md",
+  "review_sha256": "4ea1d6c118352d43de130892686568e108dc333e32dd462d82f65b29f1ea93fb",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C389/task-plan-r4.md",
+      "sha256": "ca22b5e43ad553ae6fea423315ee4d827d34c798a7274c19d4c04200259928a9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C389/iteration-reports-r4.md",
+      "sha256": "83d0a5d5f76e897cc8eb06d9d4ad57f2c9230e3db5f101a93859d4fc370b6d9b"
+    }
+  ]
+}

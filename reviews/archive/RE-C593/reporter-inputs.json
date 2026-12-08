@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C593",
+  "transition_receipt": "reviews/transitions/RE-C593-to-RE-C594.json",
+  "dispatch_only_after": "Default independently verifies and binds the strategist bridge, verifies this transition, aligns STATE at 2684 and activates C594 for accounting only. Dispatch exactly one C593 reporter with fresh parent-clock recorded_utc; verify and acknowledge it or keep it pending. No C594 result or execution.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C593/closure.json",
+      "sha256": "3f07062182856e8b49f6ca1c2fdc127f21e40ca01920e4e1df286d08baa8ac2e"
+    },
+    {
+      "path": "reviews/review-RE-C593.md",
+      "sha256": "f392b857b95c88ab8fa5b8f1fb661e3a24c0efb5963e77b515ac29551aa3209f"
+    },
+    {
+      "path": "reviews/archive/RE-C593/task-plan-r1.md",
+      "sha256": "bd149ccd2a4d53c86b435a19948b0fa8cbe895416f38de7bfd28f3d8fdbde397"
+    },
+    {
+      "path": "reviews/archive/RE-C593/iteration-reports.md",
+      "sha256": "2194ff3f062ee1b3140f8af29c2ba36fd75651d3314c168bf685aeb1251a2a87"
+    },
+    {
+      "path": "evidence/product-iteration-2684.json",
+      "sha256": "7d983f9cb6788e2dddcc5b6fe9a655306e402b0cb20a390ff3230902cb4d3209"
+    },
+    {
+      "path": "runs/iteration2684-c593/live/result.json",
+      "sha256": "872b5de1f8d5be7942a3f0c387106e68877f7ce34f87e3780cb6f811eda3aaae"
+    },
+    {
+      "path": "runs/iteration2684-c593/live/turn-observer/hits.jsonl",
+      "sha256": "63b12722e2d0a1d23fcebf1244670690155f046616d50996c45d84ac33d2bf2b"
+    },
+    {
+      "path": "runs/iteration2684-c593/offline.log",
+      "sha256": "6d51098769acf4a46534d95d678a17aff2956ed0ca36e9927c6aa1e215cc212c"
+    },
+    {
+      "path": "runs/iteration2684-c593/build-pins.json",
+      "sha256": "de49b3dbb71d9b8e223f380ed4d4bffd2875b5cd1b5292741f0c3ce9bce61781"
+    }
+  ],
+  "required_report_content": [
+    "One short Russian result: RE-C593 r1/G3 closed partial, iteration 2684 (1/1), with a review link. Use the dispatch assignment’s fresh parent-clock recorded_utc verbatim.",
+    "One in-place native session, zero launches or reloads; already-live combat admitted. The observer refused before READY on C589 breakpoint debris; no input (including Space), shots or Ilon retaliation/same-call equipment join. Game and DXWnd left open, saves/census unchanged, no observer remained.",
+    "The wrong context produced a vacuous clean report, including C591’s 20/20 claim. The corrected WOW64 sampler and exact graceful detach were verified after the session on a test process; the read-only gate refused on the game debris, with no new attach. No new port gameplay, port admission, PORT_ONLY acceptance, parity or measured speedup.",
+    "Report the separate measured phases from closure.json: prep 766.984 s including the 150 s quiet window; live session 4.889 s; closing 249.509 s to the pre-reset canonical REPORTS write, excluding review/activation/reporting. Iteration tokens unavailable.",
+    "After the single C593 result, C594 is an administrative pause: zero starts, sessions, carry-over or own result. No retry, relaunch, successor execution or /loop."
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C258",
+  "revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2061,
+  "review_baseline": 2062,
+  "review_budget": 3,
+  "iteration_range": [
+    2062,
+    2063
+  ],
+  "revision_iteration_range": [
+    2063,
+    2063
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2062,
+    2063
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2062,
+      "iteration_id": "Iteration2062",
+      "cycle_id": "RE-C258",
+      "started_utc": "2026-11-16T10:57:00.976286+00:00"
+    },
+    {
+      "iteration": 2063,
+      "iteration_id": "Iteration2063",
+      "cycle_id": "RE-C258",
+      "started_utc": "2026-11-16T11:12:26.577915+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2062,
+      "iteration_id": "Iteration2062",
+      "cycle_id": "RE-C258",
+      "outcome": "completed",
+      "body_sha256": "9873092b1d1f20444022ded8dacdd487991874f4acce1f0763cb9709d8fcd47d"
+    },
+    {
+      "iteration": 2063,
+      "iteration_id": "Iteration2063",
+      "cycle_id": "RE-C258",
+      "outcome": "completed",
+      "body_sha256": "a55fd756cc6758c8553bfaf8193230fcc211b9916645a930e1e0e00e815fa4a1"
+    }
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "late_begin_disclosed": [],
+  "final_interval_iteration_ids": [
+    2063
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "next_iteration": 2064,
+  "next_N": 3,
+  "next_review_baseline": 2063,
+  "next_review_by": 2066,
+  "review_path": "reviews/review-RE-C258-r2.md",
+  "reason": "Concrete original acceptance gaps: graphical reader still same-process with writer fallback; guardian Save refusal followed by Restart instead of immediate Save retry; retained full installed identity/origin states and both restored continuations missing; guardian-only predicates unexecuted and reader effect gates incomplete. Actual panel pixels and guardian Load immediate recovery supported. Same outcome remains reachable.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C258/task-plan-r2.md",
+      "sha256": "62296ee628c850815449c0e64ad7e76858587d9304a7d6448c4101b9bc57207b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C258/iteration-reports-r2-pre-revision.md",
+      "sha256": "6854f7d39894cf47033418910af331e65c5d3f065f4369a4228ecff4cff6e918"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global",
+      "path": "reviews/archive/RE-C258/global-plan-r2-before-revision.md",
+      "sha256": "21168b0af72c965f3908fadb1d4ae40e35db6580357f7bd661784b8ac4e2a71e"
+    },
+    {
+      "kind": "actions",
+      "path": "reviews/archive/RE-C258/user-actions-r2-before-revision.md",
+      "sha256": "311a267649cec07957f01698dc11cd35c2ca6ab9d5d80ad09c5b3c9e01051f1d"
+    }
+  ],
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-16T11:24:26.083813+00:00"
+}

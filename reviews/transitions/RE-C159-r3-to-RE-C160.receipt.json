@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "genuine_cycle_close",
+  "transition_id": "RE-C159-r3-to-RE-C160",
+  "decision": "close_completed",
+  "closed_cycle": "RE-C159",
+  "next_cycle": "RE-C160",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "cycle_remains_open": false,
+  "project_complete": false,
+  "final_revision": 3,
+  "baseline_iteration": 1715,
+  "review_baseline": 1717,
+  "iteration_range": [
+    1716,
+    1718
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1716,
+    1717,
+    1718
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1718
+  ],
+  "counted": "3/10",
+  "interval": "1/3",
+  "unused_ceiling_starts": 7,
+  "outcomes": {
+    "1716": "completed",
+    "1717": "completed",
+    "1718": "completed"
+  },
+  "review_path": "reviews/review-RE-C159-r3.md",
+  "review_sha256": "9ff4e7d2b8e3bded81ad1ea6d38617d72a3af8076c7b9e06504862c0b03852b8",
+  "next_plan_sha256": "c8eb5a59a1c8d95ff9ac1e0f61270f850f5ce00acb9ab77f1ae12cfe14c3fc27",
+  "global_plan_sha256": "b23e66acfedb5b4633ac3ad0025c8ba169cd9fc2f02565f4a9741e8c6e16e19e",
+  "user_actions_sha256": "c949aa6f3411f0c00222b2490963d8987d448fa09d41da3b9c11aaf7f93653bb",
+  "reports_sha256": "242f31ac5047567a3b2c84bbc278237aab07160ba726dbb313ff93df997ed1a0",
+  "closure_path": "reviews/archive/RE-C159/closure.json",
+  "closure_sha256": "422a4156d761b05ddd27ca9f47fbf89ff31f975868c60508cb758c87cca08f99",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C159/task-plan-r3.md",
+      "sha256": "da9476ee7e489d999bbffecd7c4fa919c9993a24598e87009e57866b0b5b7cd7"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C159/iteration-reports.md",
+      "sha256": "4ba3fb825884d7ae1954300b6d84e3d5b4ce8f9bdfcd32645155a5cdac9030ad"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C159/closure.json",
+      "sha256": "422a4156d761b05ddd27ca9f47fbf89ff31f975868c60508cb758c87cca08f99"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C159/reporter-inputs.json",
+  "reporter_inputs_sha256": "fba521e9e7a7f61546a4a260aebc703ee4f8820850b636ff311c59b9556e0651",
+  "recovery_path": "reviews/transitions/RE-C159-r3-to-RE-C160.pre-transition.json",
+  "recovery_sha256": "9454182d3a32544a13b58eaeaca1a5bada3e6d412237371328a1b425e11b8c23",
+  "result_path": "runs/iteration1718-c159-evidence/slow-review-result.md",
+  "result_sha256": "9a7d58377f9e6cb15d983c12f420e49384c74c95014d042b518b16f300f01402",
+  "history_sha256": "44efc3eab42e2dfc40d618afaf0d4d5727c0ad5bac8160260ab220d9038c734b",
+  "next_cycle_metadata": {
+    "cycle_id": "RE-C160",
+    "revision": 1,
+    "status": "active",
+    "type": "same-level placed-speaker handoff retaining earned and restored Hero owner through ordinary CLI",
+    "global_milestone": "G2",
+    "baseline_iteration": 1718,
+    "review_baseline": 1718,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C159-r3.md"
+  },
+  "next_iteration": 1719,
+  "review_by_iteration": 1722,
+  "recommended_state_next": "Preserve factual high-water1718 and all three canonical COMPLETED1716–1718; record C159 CLOSED COMPLETED finalr3, all four original PORT_ONLY read-only inventory groups accepted,3/10/final interval1/3, seven unused ceiling starts. Compact stale Loop-control active1715/next1716 without losing history/lessons or changing mode/standing authorization. Sole NEXT: C160 r1/G2/N4 baseline/review1718, cycle0/10/interval0/4, next1719/review by1722 AFTER authentic bridge verification, verify-transition/activate and one verified/acknowledged C159 @task reporter using fresh parent-clock recorded_utc. C155/C156 CLOSED COMPLETED and C157/C158 CLOSED PARTIAL unchanged; whole project incomplete.",
+  "activation_owner": "Default after authentic bridge verification and verify-transition; align STATE, activate, then one verified/acknowledged C159 @task reporter before1719. Specialist does not acknowledge review/report or edit workflow status.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "canonical_report_body_hashes": 3,
+    "durable_starts": 3,
+    "verbatim_archived_snapshots": 4,
+    "closure_archive_hashes": 3,
+    "prior_history_bytes_preserved": true,
+    "protected_hashes_unchanged": 16,
+    "raw_healthy_stdout_hash_joins": 3,
+    "full_healthy_grant_state_pairs_equal": 2,
+    "full_resumed_state_pair_equal": true,
+    "full_fault_before_during_retry_equal": true,
+    "full_fault_stdout_hash_join": true,
+    "checkpoint_file_hash_joins": true,
+    "runtime_tests_builds_delegation": false
+  },
+  "intentionally_unchanged": [
+    "AUTONOMOUS_RE_STATE.md",
+    "AUTONOMOUS_RE_LOOP.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "replay/placed_terminal.py",
+    "replay/placed_checkpoint.py",
+    "replay/item_catalog.py",
+    "tests/test_placed_terminal.py",
+    "local/host.json",
+    "reviews/archive/RE-C155/closure.json",
+    "reviews/archive/RE-C156/closure.json",
+    "reviews/archive/RE-C157/closure.json",
+    "reviews/archive/RE-C158/closure.json",
+    "evidence/product-iteration-1716.json",
+    "evidence/product-iteration-1717.json",
+    "evidence/product-iteration-1718.json"
+  ],
+  "modified_paths": [
+    "reviews/review-RE-C159-r3.md",
+    "reviews/archive/RE-C159/task-plan-r3.md",
+    "reviews/archive/RE-C159/iteration-reports.md",
+    "reviews/archive/RE-C159/global-plan-before-close.md",
+    "reviews/archive/RE-C159/user-actions-before-close.md",
+    "reviews/archive/RE-C159/closure.json",
+    "reviews/archive/RE-C159/reporter-inputs.json",
+    "reviews/transitions/RE-C159-r3-to-RE-C160.pre-transition.json",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "runs/iteration1718-c159-evidence/slow-review-result.md",
+    "reviews/transitions/RE-C159-r3-to-RE-C160.receipt.json"
+  ],
+  "recorded_utc": "2026-11-06T15:37:42.505905+00:00"
+}

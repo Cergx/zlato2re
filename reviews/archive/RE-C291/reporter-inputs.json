@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C291",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Parent verifies specialist bridge and transition, aligns STATE and activates. Dispatch one verified C291 reporter with fresh parent-clock recorded_utc before C292 work.",
+  "inputs": [
+    {"path":"reviews/review-RE-C291-r4-close.md","sha256":"5388c09a8776294daee6c1fd41a2bf3e189962f51b4a9cf3baff06bbe01152fe"},
+    {"path":"reviews/archive/RE-C291/closure.json","sha256":"49f7b214f27abd9bea7706dfe5d5290486243be8f6618d01202495d15f70366a"},
+    {"path":"reviews/archive/RE-C291/task-plan-r4.md","sha256":"cb5c450d958317b5f6b1fec68eed18180883269e7501701389874f529614eaa0"},
+    {"path":"reviews/archive/RE-C291/iteration-reports.md","sha256":"8b360521b11e3920104100fbc36a37e7b5f5f2a5a01cb9adba09f3163b59d8c4"},
+    {"path":"evidence/product-iteration-2131.json","sha256":"441a02171577ced4e01d2cfefefc3380024e18433b8321b1f6d1f839e67f2dbc"}
+  ],
+  "facts": [
+    "Four completed starts 2128–2131, final r4 interval 1/3, cycle 4/10; archives preserve the prior revisions and reports.",
+    "Actual calculated l1_2 Go invocation began before the ground callback's registered due bound; the old callback was cancelled without entering, and the replacement advanced on its own schedule. The alleged deadline sample is post-return; first measured completion is the first 53-step chunk.",
+    "P386 arrival and offered page, separate consumed priest reply, Stop, reached preparation fault and retry, and Restart/fresh play were retained.",
+    "No product change or new gameplay; PORT_ONLY, no physical input or native/captured admission/timing/parity. C277/C288/C290 unchanged. C291 optimization UNMEASURED."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C291-to-RE-C292.json"
+}

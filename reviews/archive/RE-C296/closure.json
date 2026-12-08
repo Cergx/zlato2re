@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C296",
+  "final_revision": 9,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2139,
+  "review_baseline": 2147,
+  "review_budget": 1,
+  "iteration_range": [2140, 2148],
+  "counted_iterations": 9,
+  "cycle_started_iteration_ids": [2140, 2141, 2142, 2143, 2144, 2145, 2146, 2147, 2148],
+  "final_interval_iteration_ids": [2148],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [2143, 2144, 2145, 2146],
+  "outcomes": {"2140":"completed", "2141":"completed", "2142":"completed", "2143":"completed", "2144":"completed", "2145":"completed", "2146":"completed", "2147":"completed", "2148":"completed"},
+  "outcome": "COMPLETED PORT_ONLY: ordinary earned reverse-entry schema19 Save, held Load and graphical argv resume preserve the returned Player and full earned progress. Reached Load refusal retains Restart state; identical retry permits the offered priest reply without repeating effects.",
+  "criteria": {
+    "1": "supported: earned Kotar and guardian, selected packaged reverse handoff through scheduled Approach, old Save refusals and exact versioned 2912-byte returned document",
+    "2": "supported: differing-state stopped Load, actual offered priest play, unchanged earned progress, fresh Restart, real graphical argv panel joined to retained product-read bytes and full held snapshot",
+    "3": "supported: wrong-entry refusal and reached compose failure retain Restart snapshot/frame and relevant bytes; valid same-file retry supplies priest continuation; existing schema16/17 contracts retained"
+  },
+  "limits": "PORT_ONLY. R9 test-only; four unscoped product hashes, no individually tagged reader path or startup motion snapshot. Generic UI Save refusal plus same-path retry; exact diagnostic unretained. Schema16 one read and l1_2 asserted, exact forward XY/path not retained in the runtime artifact. No native/captured admission, world-save or whole-G5 parity, or measured optimization.",
+  "review_path": "reviews/review-RE-C296-r9-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C296/task-plan-r9.md","sha256":"c2dbd93e11aee124cacae6c0f73591144dc50abd9a5fb613681f1cf42c7a3e1a"},
+    {"kind":"reports","path":"reviews/archive/RE-C296/iteration-reports.md","sha256":"125c63c792da9a8d2ae1753aa8d61d2853377dca3007bafbc9054db71a05cc90"}
+  ],
+  "successor": {"cycle_id":"RE-C297","revision":1,"baseline_iteration":2148,"N":3,"type":"load during an active selected exit approach"}
+}

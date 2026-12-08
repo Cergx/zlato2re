@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C424",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the RE-C424-to-RE-C425 transition, aligns STATE and activates RE-C425. Parent supplies a fresh recorded_utc; verify and acknowledge the RE-C424 block before begin2486.",
+  "inputs": [
+    {"path": "reviews/archive/RE-C424/closure.json", "sha256": "769401f01808bcf526b5a8332f96dc5c8232caed21f3559754fc01fdb25e2bfb"},
+    {"path": "reviews/review-RE-C424-r1.md", "sha256": "647ac3a19f0236b1c3c73e45e85780c00212c2e50a3a993da7e52ece4f8af518"},
+    {"path": "reviews/archive/RE-C424/task-plan-r1.md", "sha256": "4557a219ff263a8a551da3bdc6918008a3462ad750165214a060f7eb9e0720f4"},
+    {"path": "reviews/archive/RE-C424/iteration-reports-r1.md", "sha256": "73e6a4199896ce1d485eb4318508159b5e95f567e1e764f1e76e9d93bfa9b975"},
+    {"path": "evidence/product-iteration-2483.json", "sha256": "e20dff2cbb78d942b9942f2f36a888ad1062939385b1d5c8c72d8dcbb315e746"},
+    {"path": "evidence/product-iteration-2484.json", "sha256": "efda1cb4c4ba5f1065e4de207c7e65f9a4058952c91ff68dc517b5117f693cb1"},
+    {"path": "evidence/product-iteration-2485.json", "sha256": "e7d1d5cf242b7db6ac97405f92257078b51e41c949d1081efd23a581f64ca864"},
+    {"path": "runs/iteration2483-c424/finish-body.md", "sha256": "c1c7e7298ba09a0537e8419d006139ddb233c7e98f5ef87bb3b834e507bc9312"},
+    {"path": "runs/iteration2484-c424/finish-body.md", "sha256": "2e05256f0fb2e73c0899c3db3ced8c324a7fe2d8ed85542b67991472be91125c"},
+    {"path": "runs/iteration2485-c424/finish-body.md", "sha256": "df6859838ab80653abfd348f261406814db62fb544982f41440f663db7344681"},
+    {"path": "runs/iteration2485-c424/manifest.json", "sha256": "7db4808a1e1476395e2c47dcd496190e54ba8a63f948b1d73e19d5847e88aeef"},
+    {"path": "runs/iteration2485-c424/test_c395_destination_context/manifest.json", "sha256": "e92188a4418ba9fc442bdbd2592040652677a5e2c41786f578b12e5b4ff8df43"},
+    {"path": "runs/iteration2485-c424/test_c415_tk_schema28_w/manifest.json", "sha256": "555a2943c176f7efbc88aa5515242555bc50a17bdf54631069595a8619478dc9"},
+    {"path": "runs/iteration2485-c424/test_c413_ordinary_walk_p333/manifest.json", "sha256": "f06933378ceb00a47ca86190be90823dd1205ba83ed14a12c8d40e0e66d187a5"},
+    {"path": "runs/iteration2485-c424/test_c413_ordinary_walk_p333/cli-choose.jsonl", "sha256": "c7c69cf63336eb8d5bb7416380932481dbe8a51ed82c82cbc7c094fbb6e22019"},
+    {"path": "replay/input_play.py", "sha256": "fd0615b00e2307a59819f956f6a85bed40554a0a7ba6c5a63c2bce0e747b97a4"},
+    {"path": "tests/test_c395_destination_context.py", "sha256": "80441064fa00f2b1a91086cadbb577d1498c399d147d35e3286e2d1cd829f40d"},
+    {"path": "tests/test_c415_tk_schema28_w.py", "sha256": "9aaa14b557e0fb7b1169cdff24e214d5eb9a4b36f2f382aa4beb51d97e91f14c"},
+    {"path": "tests/test_c413_ordinary_walk_p333.py", "sha256": "3af57ee75b9f35e54b3f4f844c89bdfa1109ef31ce7a82029b373bc2b2254577"},
+    {"path": "tests/test_c422_selfverifying_acceptance.py", "sha256": "c4d4d5794fef5e769b090250a0238ef4c9a10dd37da4c23ad26618ad024e4482"}
+  ],
+  "required_report_content": [
+    "RE-C424 final r1 CLOSED PARTIAL (PORT_ONLY); canonical partial starts/reports2483-2485 count (3/10); link reviews/review-RE-C424-r1.md.",
+    "Goal: make the primary ordinary placed_session reply branch atomic before publication. Actual result: the branch retains placed_reply_calls/result, stages owner/count/result/view/status and restores its named synthetic fault snapshot. Recorded check, not rerun: fresh C395/C415/C413 harness 1 OK61.579s.",
+    "First missing predicate: no test enters the primary ordinary state['placed_session'] branch. C395 exercises the stateless fallback, C415 the Journey panel and C413 CLI. The session-backed fault is a synthetic environment branch, not a real preparation helper; the generic exception path does not restore the session snapshot. Exact ordinary call/return, same-control retry, no-replay and complete joined provenance remain unproven.",
+    "Fresh runs/iteration2485-c424/manifest.json SHA 7db4808a1e1476395e2c47dcd496190e54ba8a63f948b1d73e19d5847e88aeef verifies nested listed hashes 4/4/5 and exact CLI keys10721/10725/4649. The outer harness has no child PID/return-code fields or required hash-key set; nested C395 has PID/argv but no return code/streams.",
+    "No new gameplay route or save schema was added. No physical pointer, native/captured parity, open-page Save, generalized world save, persistent tribe-state model, P55/Vega/Konal, quest/Diary installation, commerce, combat or measured optimization. C414 broader matrix, C422/C423 stateless proof tails, C424 synthetic-fault proof tail and native parity stay parked. RE-C425 r1/G2/N2 next resumes the existing earned L33_P333 schema28 checkpoint through the primary ordinary viewer and proves atomic reply/no-replay on that actual consumer. No user action; optimization UNMEASURED.",
+    "G1/G2/G5 and the whole project remain PARTIAL/incomplete."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C424-to-RE-C425.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

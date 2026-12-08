@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C396",
+  "kind": "cycle_result",
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the RE-C396-to-RE-C397 transition, aligns STATE and activates RE-C397. Supply a fresh parent-clock recorded_utc; verify and acknowledge the RE-C396 block before begin2412.",
+  "inputs": [
+    {"path": "reviews/review-RE-C396-r1.md", "sha256": "4f9bb7cfd182868b4b62f7085f0c3bbdd29a86149603bee1bae92f7d2cd067f0"},
+    {"path": "reviews/archive/RE-C396/task-plan-r1.md", "sha256": "63b112cbb3aae031005bc8dd885fddab4bce1017ec340f7f95f830fed32cf1a9"},
+    {"path": "reviews/archive/RE-C396/iteration-reports.md", "sha256": "79dc4df6c98eda5d7c2b1790bb9861d4fb1c1034d290da47b0358a98a30d4a6b"},
+    {"path": "reviews/archive/RE-C396/closure.json", "sha256": "88923cb4462bfae58b94b9a0bc7468185ca9f96cb0ee4b136670522e09d41f53"},
+    {"path": "evidence/product-iteration-2409.json", "sha256": "41c74dca99f4cd22529cdcf126a7138a41afdf72651380710c2564b00671560a"},
+    {"path": "evidence/product-iteration-2410.json", "sha256": "8ce551bd4351d34c0dab47e0175cd12daf9917579e9e71f7faff2cd646ac4b50"},
+    {"path": "evidence/product-iteration-2411.json", "sha256": "a946d4f851175ab0fc41a22153fa864037db574c49a2c8d7b4bcbdfba8ec90f0"},
+    {"path": "runs/iteration2411-c396/finish-body-r3.md", "sha256": "c6a3f05cb34f519868f194deca27ef698b06b3440ae9e5d0cbaf628b4a81f15f"},
+    {"path": "tests/test_c396_l3_2_producer.py", "sha256": "6dd48b18591343ef539b630e39418c921f17c465127e0730a8b59064aeb890cf"},
+    {"path": "tests/test_c395_destination_context.py", "sha256": "b1126b7bde9dc6b79346e21f0a7f9ffe1a83fa8e962f5acacec6418c3c306b4e"},
+    {"path": "tests/test_c393_viewer_handoff.py", "sha256": "b503b9f541b0bdb802b2544d8819accd92a4b720bd1b213c45791dd1c2397e46"},
+    {"path": "replay/input_play.py", "sha256": "c2b40d1262e61a0bc5e7e5d069c3165e21cdd2e6b0954c60309e762e3930ee8f"},
+    {"path": "replay/travel.py", "sha256": "7013d3254f7249acf6936299c816aa6eb0846b0a0b2f25c533d4a779a2a7a731"},
+    {"path": "replay/dialogue_entry.py", "sha256": "4154e488b66a71a6bc786a0359065c7ddc50a545bfc3bafb2c1d7ae1d1f2604b"},
+    {"path": "replay/placed_dialogue.py", "sha256": "f7b5f0205826cad090e34dc8459583c75d40dc63d11ba7729fa103b5f3d6c234"}
+  ],
+  "required_report_content": [
+    "RE-C396 final r1 CLOSED PARTIAL (PORT_ONLY): canonical partial starts/reports2409–2411 at3/10; final interval2409–2411,3/3; link reviews/review-RE-C396-r1.md. No failed, interrupted or unfinished start remains; seven unused ceiling starts do not transfer.",
+    "Configured slot3/BT_INFO L3_1 supplies 919 variable rows and 79 item counts; no configured L3_2 save exists. The source-backed producer pins L3_2.P344_Marvian_Podstrekatel at (110,85), member eae7ae7621b2..., page16871, reply2803 and evaluated item=1.0 write. No RL_5 inputs or synthesized state were used.",
+    "open_placed_here and the reply handler now select the current-area bundle only for the exact installed T38 L3_2_e_L3_1 (24,154,7) context; RL_5 keeps its own path and other areas refuse. Recorded focused checks: producer1 OK1.259s; widget and handoff tests individually OK. These were not rerun by the reviewer.",
+    "Acceptance remains partial: the production widget did not reach p344 within the six-cell interaction radius. The outside-to-placement approach reached a different seed and blocked stepping did not reach p344. No authored page16871/reply2803/item effect was published or executed by the real consumer. C396 added no new playable page/reply or native gameplay.",
+    "Stale/missing-input exact-equality snapshots, complete PID/argv/actions/streams and pre/post source/resource provenance remain incomplete. Native T38 receiver, hit-test, WD_LoadArea, arrival and actor landing remain unobserved; no native/port differential was possible.",
+    "RE-C397 r1/G2/N3 is the successor: baseline/review baseline2411, next2412, review by2414. Bind the exact native T38 destination-admission/actor contract, implement only its supported port admission/interaction mapping, and observe p344 page16871/reply2803 through the production widget with exact refusal/preservation/retry evidence. Never synthesize a teleport, seed or save.",
+    "Say explicitly that C396 was PORT_ONLY only: no native/captured/graphical parity, physical pointer, new save schema, generalized travel, installed quest/Diary, P55/Vega/Konal, commerce, equipment/combat or whole-game completion. Optimization UNMEASURED. G2/G4 and the whole project remain PARTIAL/incomplete. No user action is currently required; any future dynamic native attempt needs confirmation of an actual trusted-tool UAC prompt."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C396-to-RE-C397.json"
+}

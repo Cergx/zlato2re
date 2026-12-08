@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C578-to-RE-C579",
+  "decision": "close_partial",
+  "closed_cycle": "RE-C578",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_iteration_outcome": "partial",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_authorized_starts": 1,
+  "closed_cycle_counted_iterations": 1,
+  "closed_cycle_final_interval": [
+    2675
+  ],
+  "closed_cycle_iteration_range": [
+    2675,
+    2675
+  ],
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_authorized_game_sessions": 1,
+  "closed_cycle_consumed_game_sessions": 1,
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C578/reporter-inputs.json",
+  "reporter_input_sha256": "ad822b14ab93768b64645f403eff88d0e00416532eb5472ab514a2723d07461e",
+  "closure_path": "reviews/archive/RE-C578/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C578/task-plan-r1.md",
+      "sha256": "0433c19dbeca8b319f00f5e3725ab9a08d52c327e0021765502c19a3939c0316"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C578/iteration-reports.md",
+      "sha256": "c9ed3532378f8dfd76012fb21daffca7f32afed6d878ce40de2e21c22e344daa"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C578/closure.json",
+      "sha256": "2e4cb85fc90ee162772b2061a6154ab1eda0132bdf016d3ee8a5c48ba11bb354"
+    }
+  ],
+  "review_path": "reviews/review-RE-C578.md",
+  "review_sha256": "e15674c8002e11870d066ca0703a0c1015dc5cabbd7dd8c275fa8b8b957f70df",
+  "assignment_path": "runs/iteration2675-c578/review-assignment.md",
+  "assignment_sha256": "f86d850fde18ad12388645fdcbec42dc3c1fab965d4f0d0e94d5a9328060660a",
+  "pre_transition_path": "reviews/transitions/RE-C578-to-RE-C579.pre-transition.json",
+  "pre_transition_sha256": "499dd87048fe78a052f2fa594ccc3d60c46f7f68c1128b6846282b907db546c8",
+  "next_cycle": "RE-C579",
+  "next_revision": 1,
+  "next_cycle_type": "paused administrative handoff",
+  "next_global_milestone": "G3",
+  "next_execution_status": "paused",
+  "next_operator_session_authorization_required": true,
+  "next_baseline_iteration": 2675,
+  "next_review_baseline": 2675,
+  "next_review_budget": 1,
+  "next_authorized_starts": 0,
+  "next_counted_iterations": 0,
+  "next_authorized_game_sessions": 0,
+  "next_game_launch_allowed": false,
+  "next_planned_game_sessions": 0,
+  "next_game_sessions_max": 0,
+  "next_iteration": null,
+  "review_by_iteration": null,
+  "next_reporter_required": false,
+  "next_loop_allowed": false,
+  "next_retry_allowed": false,
+  "next_relaunch_allowed": false,
+  "next_successor_execution_allowed": false,
+  "next_plan_sha256": "f0c4d3e290b4a229de8faae1df93f2a0937d48ab7e4a91246554b6e3282c48ae",
+  "global_plan_sha256": "a103ce6673c19e4b1c8c754a20901417c758da684ebd7219619ae061ee064e43",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "9956369cf83fd6f6f98187fcaa10a029b102860b5d6c5e9194cdc4933aa481af",
+  "user_actions_sha256": "eacf35c077bd1a0e07de441e6a6e901772ef88a9da53a79ad4f2a489a1cb37a4",
+  "loop_sha256": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+  "reports_sha256": "00af83a071d427c1b561eb92324101a4b4316e43fd167b955e9aa5eaf600a2dd",
+  "reports_reset": true,
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "acceptance_met": false,
+  "native_shot_admission_verdict": "unobserved",
+  "project_complete": false,
+  "acceptance_gap": "The live pre-shot gate stopped on a null hit at the landed cursor with Ilon’s record stable. No ready signal, operator LMB, shot or same-request Server cost/branch/AP/bolt sample; this was not a game-side shot refusal.",
+  "stop_reason": "Single session grant consumed. One C578 result, then stay paused. No further launch, retry, provocation, equipment/save changes, /loop or successor execution.",
+  "work_timing": {
+    "started_utc": "2026-12-04T07:10:35.772322+00:00",
+    "canonical_report_mtime_utc": "2026-12-04T07:26:30.972842+00:00",
+    "elapsed_s": 955.201,
+    "basis": "Durable re-start UTC to canonical active REPORTS write (local file mtime); includes accounting."
+  },
+  "parent_required": "Independently verify and bind the strategist bridge. Verify this receipt, align the sole STATE NEXT at 2675, and activate C579 for accounting only. Dispatch exactly one C578 result using fresh parent-clock recorded_utc; verify and acknowledge it or keep it pending. No C577/C579 result or redispatch of earlier results. Stay paused. Full-grant elapsed and usage through report acceptance are parent-owned; report unavailable measurements as such.",
+  "recommended_state_alignment": "Keep Iteration: 2675, mode, STOP, ownership, routing and factual history. Set sole Current NEXT to PAUSED — RE-C578 r1/G3 closed partial (2675, 1/1). One launch: live slot1 admission and combat after one released Space; aim landed but hit 0x0 with Ilon stable. Three load-menu clicks, no scene/operator clicks, ready signal or shot. RE-C579 r1/G3 activated for accounting only (both baselines 2675, schema-only N1, zero starts, sessions, carry-over or own result). Settle one verified C578 result or keep it pending; no retry, relaunch, /loop or successor execution.",
+  "closing_timing": {
+    "started_utc": "2026-12-04T07:26:31.112944+00:00",
+    "ready_sample_utc": "2026-12-04T07:31:20.744156+00:00",
+    "elapsed_s": 289.631,
+    "basis": "Pending review status write (local file mtime) to UTC sample immediately before ready receipt publication; excludes activation and reporting."
+  }
+}

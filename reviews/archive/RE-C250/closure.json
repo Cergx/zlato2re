@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C250",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Original criteria1–3 supported at finite PORT_ONLY ordinary in-process discovery/action/continuity and pre-domain-call listing fault scope.",
+  "project_complete": false,
+  "baseline_iteration": 2037,
+  "review_baseline": 2037,
+  "review_budget": 3,
+  "iteration_range": [
+    2038,
+    2038
+  ],
+  "counted_iterations": 1,
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2038
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2038,
+      "iteration_id": "Iteration2038",
+      "cycle_id": "RE-C250",
+      "started_utc": "2026-11-15T21:58:39.067873+00:00"
+    }
+  ],
+  "late_begin_disclosed": true,
+  "late_begin_note": "Canonical marker lacks late fields; canonical report/evidence disclose begin after substantive work. Not backdated.",
+  "canonical_reports": [
+    {
+      "iteration": 2038,
+      "iteration_id": "Iteration2038",
+      "cycle_id": "RE-C250",
+      "outcome": "completed",
+      "body_sha256": "07e1b937ab485abe210acd6364f6eef40697bf6ff608fed73d2751326991b7e2"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "final_interval_iteration_ids": [
+    2038
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "outcome": "Ordinary actual-mask-derived actionable exit offer consumed through exact L1_2 arrival, speaker-discovered priest568, exact carried progress and atomic listing refusal/immediate retry.",
+  "criteria": {
+    "1": "supported finite walk listing: actual active point, provenance/policy/support distinctions, read-only state",
+    "2": "supported ordinary emitted-command and speaker consumption; full five-field earned/arrival/close equality and fresh568",
+    "3": "supported pre-domain-call refusal-only listing fault, exact restoration, immediate identical retry supplying consumed offer; no cached action authorization"
+  },
+  "limits": [
+    "PORT_ONLY; inferred fill-key0, runtime c2/native hover/event/landing/timing/world parity UNKNOWN",
+    "Listing fault PRE native_trigger_domain call after entry resolution, not consumed-byte or later-edge partial-publication proof",
+    "Ordinary in-process session.run; no distinct CLI/main-launch or native consumer claimed for C250",
+    "Parent reports3/3 12.137s and44/44 148.472s; reviewer did not rerun; full suite unrun; optimization UNMEASURED",
+    "Retained run report only, not independent raw test transcript",
+    "Late durable begin2038 disclosed; evidence timestamp not independent event-time proof",
+    "Wrong-level stale-offer revalidation source-inspected, not separately exercised",
+    "C248 movement remains PARTIAL1/3 and UNMET2; old verdicts unchanged"
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C250/task-plan-r1.md",
+      "sha256": "0b0e379c835202ea6446aa29096d05e94206ec2e7d5402e80ea2801f03bb25e9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C250/iteration-reports.md",
+      "sha256": "5d30d9562dbea820ee63ad52da79786be5a0a1901a852848304f8f9c101a52af"
+    }
+  ],
+  "review_path": "reviews/review-RE-C250-r1-close.md",
+  "successor": {
+    "cycle_id": "RE-C251",
+    "revision": 1,
+    "type": "durable PORT_ONLY earned destination journey",
+    "global_milestone": "G5",
+    "baseline_iteration": 2038,
+    "review_baseline": 2038,
+    "N": 4
+  },
+  "successor_next_iteration": 2039,
+  "successor_review_by": 2042,
+  "recorded_utc": "2026-11-15T22:01:24.912201+00:00"
+}

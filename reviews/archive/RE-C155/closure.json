@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C155",
+  "final_revision": 9,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1683,
+  "review_baseline": 1691,
+  "review_budget": 2,
+  "iteration_range": [
+    1684,
+    1692
+  ],
+  "cycle_started_iterations": 9,
+  "cycle_started_iteration_ids": [
+    1684,
+    1685,
+    1686,
+    1687,
+    1688,
+    1689,
+    1690,
+    1691,
+    1692
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1692
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 1,
+  "durable_starts": [
+    {
+      "iteration": 1684,
+      "iteration_id": "Iteration1684",
+      "cycle_id": "RE-C155",
+      "started_utc": "2026-11-06T05:06:18.154294+00:00"
+    },
+    {
+      "iteration": 1685,
+      "iteration_id": "Iteration1685",
+      "cycle_id": "RE-C155",
+      "started_utc": "2026-11-06T06:00:39.762300+00:00"
+    },
+    {
+      "iteration": 1686,
+      "iteration_id": "Iteration1686",
+      "cycle_id": "RE-C155",
+      "started_utc": "2026-11-06T06:35:43.364940+00:00"
+    },
+    {
+      "iteration": 1687,
+      "iteration_id": "Iteration1687",
+      "cycle_id": "RE-C155",
+      "started_utc": "2026-11-06T06:45:26.450414+00:00"
+    },
+    {
+      "iteration": 1688,
+      "iteration_id": "Iteration1688",
+      "cycle_id": "RE-C155",
+      "started_utc": "2026-11-06T07:23:15.670376+00:00"
+    },
+    {
+      "iteration": 1689,
+      "iteration_id": "Iteration1689",
+      "cycle_id": "RE-C155",
+      "started_utc": "2026-11-06T07:39:41.480958+00:00"
+    },
+    {
+      "iteration": 1690,
+      "iteration_id": "Iteration1690",
+      "cycle_id": "RE-C155",
+      "started_utc": "2026-11-06T07:48:10.282634+00:00"
+    },
+    {
+      "iteration": 1691,
+      "iteration_id": "Iteration1691",
+      "cycle_id": "RE-C155",
+      "started_utc": "2026-11-06T07:56:29.777008+00:00"
+    },
+    {
+      "iteration": 1692,
+      "iteration_id": "Iteration1692",
+      "cycle_id": "RE-C155",
+      "started_utc": "2026-11-06T08:03:47.916905+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1684,
+      "iteration_id": "Iteration1684",
+      "cycle_id": "RE-C155",
+      "outcome": "completed",
+      "body_sha256": "e3642de6333cf888419cfe8c43fb0e08819ef833308308d54b8f7a94a0df77e2"
+    },
+    {
+      "iteration": 1685,
+      "iteration_id": "Iteration1685",
+      "cycle_id": "RE-C155",
+      "outcome": "completed",
+      "body_sha256": "1c0c28a0878f2e3d7c789aad2ef556740a48dbe1b0817df5ab0e307f00a12f4e"
+    },
+    {
+      "iteration": 1686,
+      "iteration_id": "Iteration1686",
+      "cycle_id": "RE-C155",
+      "outcome": "completed",
+      "body_sha256": "bdaa298d93a7ae8fa9c64b46f7045aa6eded1296620fb3fcd120d58cb82a0fde"
+    },
+    {
+      "iteration": 1687,
+      "iteration_id": "Iteration1687",
+      "cycle_id": "RE-C155",
+      "outcome": "completed",
+      "body_sha256": "2599128f8348f5c596d0f28d12c6ea81dc594637b1efc1b644e13c7a01524ce6"
+    },
+    {
+      "iteration": 1688,
+      "iteration_id": "Iteration1688",
+      "cycle_id": "RE-C155",
+      "outcome": "completed",
+      "body_sha256": "28db94d1b9feefa960fc8091b6a9b60e78084591cf11c92133bfc4cb14e20595"
+    },
+    {
+      "iteration": 1689,
+      "iteration_id": "Iteration1689",
+      "cycle_id": "RE-C155",
+      "outcome": "completed",
+      "body_sha256": "6c2f6f600cb4c03911e3a444e4d21ea1c448becfa1890610511c68260ccc243b"
+    },
+    {
+      "iteration": 1690,
+      "iteration_id": "Iteration1690",
+      "cycle_id": "RE-C155",
+      "outcome": "completed",
+      "body_sha256": "6f50d9257e7fbbba2e92e942c0d9d5f099722d7abb3e54298d2eecee88f016ba"
+    },
+    {
+      "iteration": 1691,
+      "iteration_id": "Iteration1691",
+      "cycle_id": "RE-C155",
+      "outcome": "completed",
+      "body_sha256": "0ecf2ec9e7ad8782f9aacfb8873bbdb7327be3930f38712925e60bdc2d61d1eb"
+    },
+    {
+      "iteration": 1692,
+      "iteration_id": "Iteration1692",
+      "cycle_id": "RE-C155",
+      "outcome": "completed",
+      "body_sha256": "5b32a507e3f655af4b3ff82fcb8c932e4d7df6b0104e8e63f6f0235a3096dae4"
+    }
+  ],
+  "completed_iteration_ids": [
+    1684,
+    1685,
+    1686,
+    1687,
+    1688,
+    1689,
+    1690,
+    1691,
+    1692
+  ],
+  "partial_iteration_ids": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "archived_reports": [
+    "reviews/archive/RE-C155/iteration1684-report.md",
+    "reviews/archive/RE-C155/iteration1685-report.md",
+    "reviews/archive/RE-C155/iteration1686-report.md",
+    "reviews/archive/RE-C155/iteration1687-report.md",
+    "reviews/archive/RE-C155/iteration1688-report.md",
+    "reviews/archive/RE-C155/iteration1689-report.md",
+    "reviews/archive/RE-C155/iteration1690-report.md",
+    "reviews/archive/RE-C155/iteration1691-report.md",
+    "reviews/archive/RE-C155/iteration1692-report.md"
+  ],
+  "archived_report_hashes": {
+    "reviews/archive/RE-C155/iteration1684-report.md": "e3642de6333cf888419cfe8c43fb0e08819ef833308308d54b8f7a94a0df77e2",
+    "reviews/archive/RE-C155/iteration1685-report.md": "1c0c28a0878f2e3d7c789aad2ef556740a48dbe1b0817df5ab0e307f00a12f4e",
+    "reviews/archive/RE-C155/iteration1686-report.md": "bdaa298d93a7ae8fa9c64b46f7045aa6eded1296620fb3fcd120d58cb82a0fde",
+    "reviews/archive/RE-C155/iteration1687-report.md": "2599128f8348f5c596d0f28d12c6ea81dc594637b1efc1b644e13c7a01524ce6",
+    "reviews/archive/RE-C155/iteration1688-report.md": "28db94d1b9feefa960fc8091b6a9b60e78084591cf11c92133bfc4cb14e20595",
+    "reviews/archive/RE-C155/iteration1689-report.md": "6c2f6f600cb4c03911e3a444e4d21ea1c448becfa1890610511c68260ccc243b",
+    "reviews/archive/RE-C155/iteration1690-report.md": "6f50d9257e7fbbba2e92e942c0d9d5f099722d7abb3e54298d2eecee88f016ba",
+    "reviews/archive/RE-C155/iteration1691-report.md": "0ecf2ec9e7ad8782f9aacfb8873bbdb7327be3930f38712925e60bdc2d61d1eb",
+    "reviews/archive/RE-C155/iteration1692-report.md": "5b32a507e3f655af4b3ff82fcb8c932e4d7df6b0104e8e63f6f0235a3096dae4"
+  },
+  "outcome": "One sourced l10_1 placed reply commits the calculated Hero current owner through ordinary CLI; raw owner inspection and later command consumption, full supported refusal/fault equality with exact restoration/same-reply recovery, named required-item-source byte-exact same-path recovery, and finite execution/input identities supported. PORT_ONLY; no native l10_1 runtime or persistence claim.",
+  "review_path": "reviews/review-RE-C155-r9.md",
+  "review_sha256": "3f07330e5d19c98c0bbfab9a43e5cbb5039526f9cf1e09d89fb5e9fd4d44f867",
+  "next_cycle": "RE-C156",
+  "next_revision": 1,
+  "next_type": "calculated placed Hero owner checkpoint continuity",
+  "next_global_milestone": "G5",
+  "next_N": 4,
+  "optimization": "UNMEASURED",
+  "user_only_blocker": null
+}

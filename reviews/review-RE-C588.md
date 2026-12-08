@@ -1,0 +1,7 @@
+# RE-C588 r1/G3 — Administrative supersession; no outcome review
+
+C588 was an accounting-only pause. Its final plan authorized zero starts and sessions; its verbatim archived REPORTS contains only the C588 header and title. No carried start or session, no iteration range, no own result and no reporter. The single C587 result already exists; no reporting is pending and no redispatch is authorized.
+
+The new grant belongs only to C589: both baselines 2681, N1 under hard max10, one later normal begin for 2682 and one resume-only session on the retained C587 process pair. No game launch, retry, or `/loop`. C587 confirmed native peaceful admission and worn equipment; `Observe.exe` exited before READY. The directory fix is offline-only; the exact shared attach path must pass on a test process before live input. The first retaliation's actual target and the same-call equipped-hero join are still unobserved. Neither this transition nor that offline control adds playable port behavior, PORT_ONLY acceptance, parity or measured speedup. G3/G4 stay partial; RL_24/P55/Diary stay parked.
+
+Default verifies the bridge and ordinary transition, preserves `Iteration: 2681`, aligns the sole STATE NEXT and activates without queuing a C588 reporter. Begin only after activation and normal gates. The C589 iteration, one outcome review, one short Russian result with prep/session/closing times, and then the operator pause are separate from this administrative transition.

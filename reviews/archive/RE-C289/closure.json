@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C289",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2122,
+  "review_baseline": 2122,
+  "review_budget": 3,
+  "iteration_range": [2123, 2123],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2123],
+  "final_interval_iteration_ids": [2123],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcome": "PARTIAL: native fresh dialogue and port fresh play observed, but no native movement-to-interaction join; late begin disclosed.",
+  "criteria": {
+    "1": "partial: identity and entry sources bound, movement-to-interaction distinction unbound",
+    "2": "partial: native dialogue and stationary player observed, no displacement or subsequent interaction",
+    "3": "partial: port fresh entry/reply/farewell tests 3 OK; no comparable native movement join or demonstrated mismatch"
+  },
+  "limits": "No native movement, pathing, input, landing, timing or interaction parity; no product change; PORT_ONLY. Optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C289-r1-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C289/task-plan-r1.md", "sha256": "47587e2d70c95a642ef677002a56d5197212d30da7d56dd04a22836b95747964"},
+    {"kind": "reports", "path": "reviews/archive/RE-C289/iteration-reports.md", "sha256": "6ba1405e96647d0898b13dba5448c3856c6f1bad6b7c0a4217916f41c10d38af"}
+  ],
+  "successor": {"cycle_id": "RE-C290", "revision": 1, "baseline_iteration": 2123, "N": 3, "type": "fresh-opening dialogue admission"}
+}

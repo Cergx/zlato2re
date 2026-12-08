@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C290",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2123,
+  "old_review_baseline": 2123,
+  "review_baseline": 2124,
+  "review_budget": 3,
+  "iteration_range": [2124, 2124],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2124],
+  "outcomes": {"2124": "partial"},
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "canonical_reports_preserved": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Native trigger and comparable port consumer remain unbound; a controlled pre-page accept-input comparison and targeted producer-to-caller trace remain in plan.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C290/task-plan-r1.md", "sha256": "07729668d4f2756f50778db97aa2697f2414a055fad65d791a537f2b3139a310"},
+    {"kind": "reports", "path": "reviews/archive/RE-C290/iteration-reports-before-r2.md", "sha256": "c830620509304641a68c0d66e591fbb44917c8877bde0b7e5c932ecd6c09d4b1"}
+  ]
+}

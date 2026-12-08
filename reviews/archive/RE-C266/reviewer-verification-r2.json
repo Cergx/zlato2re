@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C266",
+  "revision": 2,
+  "recorded_utc": "2026-11-17T10:09:16.565195+00:00",
+  "method": "Read-only source/canonical evidence/reports/prior review/five retained PNGs; workflow status and review-owned structural/hash checks only. No runtime/research/tests/build/agents/git mutation.",
+  "canonical_inputs": [
+    {
+      "path": "evidence/product-iteration-2078.json",
+      "sha256": "369107d5b0ab6ffbf33569ba52c93c9344255572a3bf0c49c3d7eeb1913d869b"
+    },
+    {
+      "path": "evidence/product-iteration-2079.json",
+      "sha256": "558950a2f54293a01c2c5bcd894ba79daa9b8cece0e97db52d8082004e05d425"
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "sha256": "d3bad46953dba4fa4f8e39f2c01539c4cbb211f698d4419c54e51bdb9bf0d43c"
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "18a65d81a169809c3f5df35385676d3488387991a41492c27a5db55a6fd0f7dd"
+    },
+    {
+      "path": "replay/placed_checkpoint.py",
+      "sha256": "e77c3978fd4da1e383bc84668019b882ebe28b81e5e13a86c3591ed432f3a306"
+    },
+    {
+      "path": "reviews/review-RE-C266-r1.md",
+      "sha256": "d3428331088f1f70ab747f74aa6bd767498475aef3cb53752598cf99c00324f4"
+    }
+  ],
+  "images_inspected": [
+    {
+      "path": "runs/c255-acq-20261117T095915Z-16728-923500/commander-payment-shots/06-payment-refused.png",
+      "sha256": "54681cf727f6b7b3e5e3b0e30a8102bb6d4bd258d2d8cc00351503c2e3c23560"
+    },
+    {
+      "path": "runs/c255-acq-20261117T095915Z-16728-923500/commander-payment-shots/07-payment.png",
+      "sha256": "cc8ce4d8366d5b7461222e8fb66f1da941e7faca5d95ec9c5d31c2fb9582d1c4"
+    },
+    {
+      "path": "runs/c255-acq-20261117T095915Z-16728-923500/commander-payment-shots/08-owners.png",
+      "sha256": "a7b9571e5824880550ad95ab823ee9531002f2617cbd87a68656094853b12f42"
+    },
+    {
+      "path": "runs/c255-acq-20261117T095915Z-16728-923500/commander-payment-shots/08a-sword-detail.png",
+      "sha256": "8f3ec349a828deffac9a2f76bf5afb81ef4eb4d6d6ea0a83c5d0eb1d3f0ba651"
+    },
+    {
+      "path": "runs/c255-acq-20261117T095915Z-16728-923500/commander-payment-shots/09-restart-fresh-commander.png",
+      "sha256": "d7ae9f950a7637a7077fff400ce336fa7abc7df873657e42c3f9c07700b9d7e4"
+    }
+  ],
+  "archive_byte_equality_verified": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C266/task-plan-r2.md",
+      "sha256": "a522e4002009d7e2d02fd50bd8636b8d0e1a79997fe2084cfce2f762fb88d7ae",
+      "byte_equal": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C266/iteration-reports.md",
+      "sha256": "2c25a4a28adf3ac68df60f58c0d4445d29829477a83d8dfbd0b303ec9d90a29c",
+      "byte_equal": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C266/global-plan-before-close.md",
+      "sha256": "ffeac264381b86f1b69ff99467f317f567769deb97394179d3678ea42fd08f68",
+      "byte_equal": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C266/user-actions-before-close.md",
+      "sha256": "f706ec2e8d42ea0ad82678ce6e36631b84d4c97b62a3ed2208336d72b511a46c",
+      "byte_equal": true
+    }
+  ],
+  "history_prepend_preserves_prior_bytes": true,
+  "history_suffix_sha256": "b19ecb5100727e4b5999bd2eecd6139dd0ab04b920baefd80d3cb6f284dfc6d5",
+  "iteration_start_ids": [
+    2078,
+    2079
+  ],
+  "canonical_report_ids": [
+    2078,
+    2079
+  ],
+  "report_body_digests_match": true,
+  "report_body_digest_normalization": "Universal newlines, matching re_workflow.text()/finish(); byte-exact archives remain CRLF. Initial raw-CRLF hash check was corrected to the existing helper convention.",
+  "late_begin_iterations": [
+    2079
+  ],
+  "criteria": {
+    "1": "Supported exercised PORT_ONLY graphical earned reward/current exact exit/P543 route in one session.",
+    "2": "Paid pair, actual sword detail, detached pair preservation through actual Dismiss render and fresh Restart offers supported. Explicit checkpoint fresh commander offer consumption absent: test2101–2106 ends after screenshot; full coherent outcome PARTIAL.",
+    "3": "Supported reached real pair preparation, exact restoration before raise, named detached owner/ledger/page/replies and photo/choice preservation, immediate identical Button retry; not full session/cache/selector matrix."
+  },
+  "source_findings": {
+    "detail_and_render": "test2077–2095 uses current row/Item detail, then actual Dismiss->prepare_journey_panel and detached pair/current_owner equality before Restart; no separate post-Dismiss screenshot/boundary JSON.",
+    "fresh_continuation": "test2101–2106 opens7807/shoots09/destroys; no reply invocation. No direct empty committed-map assertion. Shot09 is after Go x2448,y1125, not origin2400,1125.",
+    "successor_need": "schema16 walker/origin/owner/ledger restricts to l1_2 farewell bracelet and no script-person moves; l10 paid persistence is NEW behavior."
+  },
+  "parent_reported_tests": {
+    "gated": "6/6 OK108.324s",
+    "narrow": "10 collected,5 UI skips,5 executed OK29.314s",
+    "reviewer_reran": false,
+    "full_suite": "unrun"
+  },
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "optimization": "UNMEASURED",
+  "project_complete": false,
+  "successor": {
+    "cycle_id": "RE-C267",
+    "revision": 1,
+    "status": "active",
+    "type": "graphical earned paid-journey persistence and separate-process continuation",
+    "global_milestone": "G5",
+    "baseline_iteration": 2079,
+    "review_baseline": 2079,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C266-r2-close.md"
+  }
+}

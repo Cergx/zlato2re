@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C280",
+  "final_revision": 3,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2105,
+  "review_baseline": 2107,
+  "review_budget": 1,
+  "iteration_range": [2106, 2108],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2106, 2107, 2108],
+  "final_interval_iteration_ids": [2108],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcome": "PARTIAL: three partial starts; no native exit trigger, position, transition or landing, and no implementation change.",
+  "criteria": {"1": "unmet: no native source-to-arrival observation", "2": "unmet: no supported native contract integrated", "3": "unexercised: no evidence-supported native refusal boundary"},
+  "limits": "Slot8 load attempt remained on load screen with no entities; C227 fallback unattempted. This is not proof all native routes fail. C279 remains PORT_ONLY. Optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C280-r3-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C280/task-plan-r3.md", "sha256": "5e3095b4dedae67f45a5bdf1b60cea7e6541a535209827001cba03c5f9f601bd"},
+    {"kind": "reports", "path": "reviews/archive/RE-C280/iteration-reports.md", "sha256": "a36f14242fea8ef7e1eeb4afc71b5a67ff2f7aa933d08331b331b404eb971bef"}
+  ],
+  "prior_revision_archives_preserved": true,
+  "successor": {"cycle_id": "RE-C281", "revision": 1, "baseline_iteration": 2108, "N": 3, "type": "paid journey exact owner multiplicity"}
+}

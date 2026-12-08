@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C262",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "recorded_utc": "2026-11-16T17:02:04.516771+00:00",
+  "dispatch_only_after": "Parent verifies specialist bridge and transition, aligns STATE, activates; then ONE verified re-results-reporter through existing @task before RE-C263 substantive work. Parent supplies fresh recorded_utc for that dispatch.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C262-r2-close.md",
+      "sha256": "e8e03dec0a45b98dc1e6ceb3c8115ed5bd512d2b907fafb4cbffeb80a7a9ad86"
+    },
+    {
+      "path": "reviews/archive/RE-C262/closure.json",
+      "sha256": "94e2e5c3931485b9341c771ec6848ce710ccbcf83aa196d65b0abdc5035a4033"
+    },
+    {
+      "path": "reviews/archive/RE-C262/task-plan-r2.md",
+      "sha256": "e2c863b42af4df87f5db52505444257f787731f4aa3edfbfd91e4d6b7a7b7c85"
+    },
+    {
+      "path": "reviews/archive/RE-C262/iteration-reports.md",
+      "sha256": "60ae551791409de88523e12af726b061a075eef8ccbcc5c234cf04eee11b5506"
+    },
+    {
+      "path": "reviews/archive/RE-C262/reviewer-verification-r2.json",
+      "sha256": "9f7590d73a91811cb932cbbef7132867b89a803687d23835c5807473e438c5e6"
+    },
+    {
+      "path": "evidence/product-iteration-2071.json",
+      "sha256": "8b6eed043ea899659a05e7ef52c3fd1364affbfde9940314dbf5c10d06e81eba"
+    },
+    {
+      "path": "evidence/product-iteration-2072.json",
+      "sha256": "f4116bf7b5dd6eb4d39d723d7a0f2ca5ee3e08de479c1548a3d28ac707bea729"
+    }
+  ],
+  "facts": [
+    "TWO COMPLETED starts2071-2072, late2071 retained; cycle CLOSED PARTIAL finalr2, final interval1/3, no accounting removed.",
+    "Real keys cover clear/blocked/open-page/refusal/restart/M/current offered reply/held-repeat/edit/modified/fault-retry at finite PORT_ONLY scope.",
+    "Correction required: evidence/report2072 claim camera/dialogue joins, but parent_camera1119/parent_dialogue1121 are Store-only. Parent XY1153 is after first arrow/M and checked1170-1171; direct parent-W check is not real-key isolation. Canonical bytes stay intact.",
+    "FocusOut source-only; physical M keycode77 handling is host/Tk, not native scan/layout/navigation parity.",
+    "Successor C263/G2/N4 is NEW current-scene selected actor -> same walker -> exact dialogue/current reply, not a missing keyboard-proof finalizer.",
+    "Parent reports gated5/5 79.764s; narrow9 collected/4 UI skips/5 executed OK29.254s; reviewer did not rerun tests/game/build/research. Full suite unrun; UNMEASURED.",
+    "C217/C254/C258/C259/C261 prior verdicts frozen; project_complete:false; no user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only; strategist did not edit RESULTS_RU",
+  "transition_receipt": "reviews/transitions/RE-C262-r2-to-RE-C263.receipt.json"
+}

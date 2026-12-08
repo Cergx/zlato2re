@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C450",
+  "revision": 2,
+  "review_path": "reviews/review-RE-C450-r2.md",
+  "review_sha256": "1d42fcd008f4e310a30c47fec542c466f000b96e218c072248db3e434701baf6",
+  "method": "Selective source/test/artifact reads, JSON event comparison and SHA-256 recalculation only. No tests, builds, game, debugger, input, capture, activation, reporter, agent or git mutation.",
+  "checks": {
+    "archive_plan_byte_identical": true,
+    "archive_reports_byte_identical": true,
+    "source29_hash_match": true,
+    "valid_schema26_hash_match": true,
+    "invalid_schema26_hash_match": true,
+    "fresh_schema26_hash_match": true,
+    "four_stream_hashes_match": true,
+    "three_manifest_source_hashes_match": true,
+    "producer_fresh_pids_distinct": true,
+    "producer_handler_keys_exact": true,
+    "fresh_handler_zero_calls": true,
+    "reward_7646_delta_confined": true,
+    "reply_7634_no_owner_committed_request_ledger_delta": true,
+    "fresh_reopen_no_owner_walker_committed_request_ledger_delta": true,
+    "held_refusal_assertions_present": true,
+    "valid_same_control_retry_assertions_present": true
+  },
+  "event_diffs": {
+    "7644_to_8390": ["current_owner.items[532].amount 1->2", "delivery.generation 1->2", "last_reply null->7646", "page 7644->8390", "published/replies [7645,7646]->[7634,7635]"],
+    "8390_to_10433": ["delivery.generation 2->3", "last_reply 7646->7634", "page 8390->10433", "published/replies [7634,7635]->[7637,7638]"],
+    "fresh_restore_to_7644": ["checkpoint_identity.target [14,142]->[210,125]", "delivery.active false->true", "delivery.generation 0->1", "identity.person_id null->Commander", "identity.target [14,142]->[210,125]", "page null->7644", "published/replies empty->[7645,7646]"]
+  },
+  "manifest_sha256": "944467ea83f0f6e7e6dca002ee0b86a3b9f8b10c824bf53047107fd410435b74",
+  "source_observations": {
+    "placed_session": "Exact post-8390 branch/owner predicate precedes generic post-7651 in _checkpoint_profile.",
+    "input_play": "journey_dismiss retains only earned POST_8390_BRANCHES and still clears ordinary stale replies.",
+    "placed_checkpoint": "post_8390_state/encode/decode accepts the earned post-7651 committed map while retaining strict branch/owner/ledger/request/identity/session/resource guards."
+  },
+  "limits": "The retained manifest is not an independent full packaged-resource read census or universal all-state equality proof. Recorded focused timings were not rerun."
+}

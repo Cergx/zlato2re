@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C266",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "recorded_utc": "2026-11-17T10:09:16.596404+00:00",
+  "dispatch_only_after": "Parent verifies bridge and transition, aligns factual STATE/NEXT, activates NOT revises; then ONE verified existing @task re-results-reporter before C267 substantive work. Parent supplies fresh recorded_utc at dispatch.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C266-r2-close.md",
+      "sha256": "1aca26c6dba2e566eed0bfdd952ad8da24cc1aa28fadc0fe186f5eb08a9606c3"
+    },
+    {
+      "path": "reviews/archive/RE-C266/closure.json",
+      "sha256": "abbf0bd23d146be0dc1b6f1b6d86e32e1cfcb13272498d525bc0f81ca78c7523"
+    },
+    {
+      "path": "reviews/archive/RE-C266/task-plan-r2.md",
+      "sha256": "a522e4002009d7e2d02fd50bd8636b8d0e1a79997fe2084cfce2f762fb88d7ae"
+    },
+    {
+      "path": "reviews/archive/RE-C266/iteration-reports.md",
+      "sha256": "2c25a4a28adf3ac68df60f58c0d4445d29829477a83d8dfbd0b303ec9d90a29c"
+    },
+    {
+      "path": "reviews/archive/RE-C266/reviewer-verification-r2.json",
+      "sha256": "3d7934199003397d9422cdd8e0d94adaa9b3a45ec6e4dcdca1b02628d55f2c4d"
+    },
+    {
+      "path": "evidence/product-iteration-2078.json",
+      "sha256": "369107d5b0ab6ffbf33569ba52c93c9344255572a3bf0c49c3d7eeb1913d869b"
+    },
+    {
+      "path": "evidence/product-iteration-2079.json",
+      "sha256": "558950a2f54293a01c2c5bcd894ba79daa9b8cece0e97db52d8082004e05d425"
+    }
+  ],
+  "facts": [
+    "C266 CLOSED PARTIAL finalr2 at2078–2079/two COMPLETED starts, late2079 disclosed; interval1/3, cycle2/10/eight unused ceiling starts. All start/report bodies archived verbatim; earlier verdicts/canonical bytes frozen.",
+    "Actual graphical single-session admitted l10_1 commander7629 earns8121000+5321, exact l10_2 exit/P5437741, offered7742 installs7750/Hero995/sword1/recipientMON_1_0_1=5. PORT_ONLY authored payment, not stock/purchase/commerce/native admission/AI/world parity.",
+    "Reached real private pair preparation then exact callable restoration BEFORE injected raise, detached owner/ledger/page/replies/photo/choice preservation and immediate SAME payment Button retry supported at observed scope, not whole-session/cache/selector certification.",
+    "Original r1 detail/render gap repaired: current532 row->actual packaged Item detail, detached recipient dict, actual Dismiss->prepare_journey_panel, pair/current_owner equal before Restart; retained08/08a show live recipient and sword metadata. No separate post-Dismiss PNG/boundary JSON; source assertions+parent green support that leg.",
+    "Remaining full coherent/checkpoint gap: Restart empties owner/ledger at2400,1125 and shows fresh7807, but test2101–2106 stops at screenshot without consuming any fresh offer. Direct empty committed-map assertion absent. Screenshot09 after Go shows2448,1125, not origin2400,1125. No product failure alleged. Parent append factual qualification; do not rewrite canonical evidence/report/raw.",
+    "C267 r1/G5/N4 NEW graphical paid-journey Save/Load and separate-process continuation. Existing16/17 farewell/guardian profiles do not represent paid pair. Reuse strict codecs/staged scene/Player/atomic path; finite paid profile only as needed, no loosening old contracts. Same writer document must restore exact pair/progress/entry/XY/origin in distinct graphical OS reader before interaction, execute nonpayment continuation and Restart/fresh play. Not C258/C266 proof finalization. First2080/review by2083 after activation and verified C266 reporting.",
+    "Parent gated6/6 108.324s; narrow10/5 UI skips/5 executed OK29.314s; full suite unrun. Reviewer source/evidence/reports/five retained PNGs/owner-artifact hashes only, no runtime/tests/build/agents/git mutation. UNMEASURED; project_complete:false; no user prerequisite. UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled."
+  ],
+  "results_writer": "re-results-reporter only; strategist did not edit RESULTS_RU",
+  "transition_receipt": "reviews/transitions/RE-C266-r2-to-RE-C267.receipt.json"
+}

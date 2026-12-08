@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C273",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2091,
+  "review_baseline": 2092,
+  "review_budget": 3,
+  "iteration_range": [
+    2092,
+    2093
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2092,
+    2093
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2092,
+      "iteration_id": "Iteration2092",
+      "cycle_id": "RE-C273",
+      "started_utc": "2026-11-17T13:36:10.277692+00:00"
+    },
+    {
+      "iteration": 2093,
+      "iteration_id": "Iteration2093",
+      "cycle_id": "RE-C273",
+      "started_utc": "2026-11-17T13:44:50.564034+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2092,
+      "iteration_id": "Iteration2092",
+      "cycle_id": "RE-C273",
+      "outcome": "completed",
+      "body_sha256": "9ff047b31575878a5122303dc1f83f9bf96e38962894d6c31a0c25eda455d0dd"
+    },
+    {
+      "iteration": 2093,
+      "iteration_id": "Iteration2093",
+      "cycle_id": "RE-C273",
+      "outcome": "completed",
+      "body_sha256": "ab765d06214d31a2c0d1e883e43d3d6fa36e082fa40e4c2836408656273d2d81"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [
+    2093
+  ],
+  "final_interval_iteration_ids": [
+    2093
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "PARTIAL: visible actor-marker pointer UX, Kotar/exit/priest/Restart and pre-click selection refusal recovery supported PORT_ONLY. Required complete post-priest request/quest/full-diary/readout comparison not retained. Close now; no extension or renamed proof finalizer.",
+  "criteria": {
+    "1": "Supported finite PORT_ONLY, generated Label widget events not physical/native input.",
+    "2": "Substantive route and post-priest owner/committed/root482 equality supported; complete request/quest/full diary and post-priest actual readout comparison absent.",
+    "3": "Supported at exercised selection/session/presentation boundary; not a broad fault certification."
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C273/task-plan-r2.md",
+      "sha256": "a8293c64123c96070a12ea760ec10d371144a8b9342b42dc4f81badc690dfb22"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C273/iteration-reports.md",
+      "sha256": "d59b78fe5acb6659631618fa270d473b6291e80e52a82549d00b1f19edf7aaff"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C273/global-plan-before-close.md",
+      "sha256": "73e3b7860ac1e8ce47631427106aea9ddf2a5e2a126caba7175995cbdbeb8023"
+    },
+    {
+      "path": "reviews/archive/RE-C273/task-plan-r1.md",
+      "sha256": "3616b8e8ab6f7762e877bd90c343312218a13e926bfca26ce0b3c5c20f0aa33a"
+    },
+    {
+      "path": "reviews/archive/RE-C273/iteration-reports-before-r2.md",
+      "sha256": "3fa638793d3c9f5b8e0bc94d1e6f0444016ea33a2cd11b21504981a2afe9f4a9"
+    },
+    {
+      "path": "reviews/archive/RE-C273/revision1-closure.json",
+      "sha256": "d2fb87a8032540b81d266db17be2c17171a91a91d45f9669661e37cd39ca6f1f"
+    }
+  ],
+  "review_path": "reviews/review-RE-C273-r2-close.md",
+  "review_sha256": "0a8168b8dc40c080b5b4df2a44af5fd6b1168c36a4929f5e87a94d515b3c6608",
+  "verification_path": "reviews/archive/RE-C273/reviewer-verification-r2.json",
+  "verification_sha256": "c5949927b880f7c213939f68c064b2bde62a0acd67f5cbefba63dcf89e342551",
+  "prior_revision_archives_preserved": true,
+  "successor": {
+    "cycle_id": "RE-C274",
+    "revision": 1,
+    "type": "scene-visible shared journey exit interaction",
+    "global_milestone": "G4",
+    "baseline_iteration": 2093,
+    "review_baseline": 2093,
+    "N": 4,
+    "next_iteration": 2094,
+    "review_by": 2097,
+    "project_complete": false
+  },
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-17T13:50:03.488827+00:00"
+}

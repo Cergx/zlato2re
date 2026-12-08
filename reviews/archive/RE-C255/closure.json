@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C255",
+  "final_revision": 6,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2052,
+  "review_baseline": 2057,
+  "review_budget": 3,
+  "iteration_range": [
+    2053,
+    2058
+  ],
+  "counted_iterations": 6,
+  "cycle_started_iterations": 6,
+  "cycle_started_iteration_ids": [
+    2053,
+    2054,
+    2055,
+    2056,
+    2057,
+    2058
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2053,
+      "iteration_id": "Iteration2053",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:13:54.185020+00:00"
+    },
+    {
+      "iteration": 2054,
+      "iteration_id": "Iteration2054",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:31:35.962842+00:00"
+    },
+    {
+      "iteration": 2055,
+      "iteration_id": "Iteration2055",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:45:55.412439+00:00"
+    },
+    {
+      "iteration": 2056,
+      "iteration_id": "Iteration2056",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:58:36.853986+00:00"
+    },
+    {
+      "iteration": 2057,
+      "iteration_id": "Iteration2057",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T07:09:46.480180+00:00"
+    },
+    {
+      "iteration": 2058,
+      "iteration_id": "Iteration2058",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T07:20:54.265169+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2053,
+      "iteration_id": "Iteration2053",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "bf6e6b4051d246f9b9b3d8e2e607b858b8693e2ec2280ca889d58e1044e4a97d"
+    },
+    {
+      "iteration": 2054,
+      "iteration_id": "Iteration2054",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "0adf8298cac5557f34882e76f9f471481a5af8bfe9e0023c894eeceb4a377b7b"
+    },
+    {
+      "iteration": 2055,
+      "iteration_id": "Iteration2055",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "b1ee65fe1c8f797a9e4f79df52acef4f6895cb7d4fcc86a0bf0495f87f25750b"
+    },
+    {
+      "iteration": 2056,
+      "iteration_id": "Iteration2056",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "4907a962305b6f43ee4f553766f7bae29f7527280db48ee58813d3a3e3c16832"
+    },
+    {
+      "iteration": 2057,
+      "iteration_id": "Iteration2057",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "d8ee892625cf5ca1b09e766ab7a704a5fa1aaf3ed83a57dc968fda7ce0b1aece"
+    },
+    {
+      "iteration": 2058,
+      "iteration_id": "Iteration2058",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "77d4b7f162bc5dbfeb7a5db0422a9906583c770fc992f4d966e3340f373154a6"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "final_interval_iteration_ids": [
+    2058
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 4,
+  "outcome": "COMPLETED: all three original finite graphical schema16 persistence acceptance groups supported PORT_ONLY; final dead deletion removed and correction preserved. No native/world-save parity or whole-milestone completion.",
+  "criteria": {
+    "1": "supported: earned same-document Save, exact entry/XY/origin/full progress and empty original Restart",
+    "2": "supported: same-window Load and distinct fitted same-process graphical resume, full joins, current priest/Inventory/Journal/fresh play and pixels",
+    "3": "supported: reached restored-callable writer/post-install reader refusal and identical retry, narrow guards, unique order-independent pairing and pre-root collision; dead deletion absent"
+  },
+  "limits": [
+    "PORT_ONLY",
+    "callbacks/widgets not physical/native input",
+    "Inventory/Journal text",
+    "distinct fitted launch in same process",
+    "native/world-save parity unknown",
+    "full suite unrun",
+    "optimization UNMEASURED",
+    "project_complete:false"
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C255/task-plan-r6.md",
+      "sha256": "9c9c14c3462b64f630ebd84a479b6623386e4b5f2c7786e961bf290270c12f0a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C255/iteration-reports.md",
+      "sha256": "afab1542c08f70b45b8ecef53857aa7c17297d570a0265eb8dd81ccd30293532"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C255/global-plan-before-close.md",
+      "sha256": "c47ac4ff581f20738c99c7d9c38da19595bc6cc7701f8aa1adecafac2ecbc0e0",
+      "byte_identical": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C255/user-actions-before-close.md",
+      "sha256": "560b0f4271e52ef2cb01f7d1d73dcaee5a7bd0eb0ad5bd2595b3a280f2eb2a44",
+      "byte_identical": true
+    }
+  ],
+  "review_path": "reviews/review-RE-C255-r6-close.md",
+  "review_sha256": "824c06c06433d69cb90bc98dbd19f880be6df103e198c696958da221d5c32f91",
+  "reviewer_completion_path": "reviews/archive/RE-C255/reviewer-completion-r6.json",
+  "reviewer_completion_sha256": "ff94c0e0b932824df305bc8f99b591bb042b603fd0192a8a7f3ebc3ae1539d32",
+  "successor": {
+    "cycle_id": "RE-C256",
+    "revision": 1,
+    "type": "graphical explicit onward travel and guardian interaction",
+    "global_milestone": "G4",
+    "baseline_iteration": 2058,
+    "review_baseline": 2058,
+    "N": 4
+  },
+  "successor_next_iteration": 2059,
+  "successor_review_by": 2062,
+  "recorded_utc": "2026-11-16T10:08:32.415405+00:00"
+}

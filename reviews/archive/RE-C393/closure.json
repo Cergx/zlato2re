@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C393",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2401,
+  "review_baseline": 2401,
+  "review_budget": 2,
+  "iteration_range": [2402, 2403],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2402, 2403],
+  "final_interval_iteration_ids": [2402, 2403],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2402": "partial",
+    "2403": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2402, "iteration_id": "Iteration2402", "cycle_id": "RE-C393", "outcome": "partial", "body_sha256": "036259cf60a583c7bb4e02d9432f0d705c12eb99f384ff7cd8de9fa31ade8e34"},
+    {"iteration": 2403, "iteration_id": "Iteration2403", "cycle_id": "RE-C393", "outcome": "partial", "body_sha256": "c47c558d9bb3b1060435a905f99eefb4feca45c015a49d87d7fb1f85c875d4f9"}
+  ],
+  "outcome": "CLOSED PARTIAL PORT_ONLY: C393 added exact_t38_handoff and wired only the l3_1/tg_exit_L3_2.scr/l3_2/L3_2_e_L3_1 edge into the production viewer. The helper validates the exact edge, unique T38 resource/asset/hash, strict-interior active point, destination entry (24,154,7) and non-blocked supported Player before caller mutation. The real Tk button under mocked mainloop demonstrated a stale-trigger refusal and same-button valid L3_2/entry retry; 14 focused tests were recorded OK6.325s. Direct viewer actor-state and unrelated-session preservation assertions are absent, and visible NO ACTOR status remains stale. Native T38 receiver/hit-test/handoff/arrival/actor landing remain unobserved.",
+  "criteria": {
+    "exact_edge_helper_implemented": true,
+    "full_tdsc_row_pinned_by_static_test": true,
+    "production_handoff_wired": true,
+    "helper_non_null_player_and_blocked_check": true,
+    "viewer_refusal_and_valid_retry_observed": true,
+    "viewer_actor_state_directly_observed": false,
+    "unrelated_session_preservation_directly_observed": false,
+    "visible_actor_status_accurate": false,
+    "native_t38_handoff_observed": false,
+    "native_actor_landing_observed": false,
+    "product_code_changed": true,
+    "native_captured_graphical_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "The retained viewer verifier asserts status labels, not the production closure's scene/player or unrelated session populations; removing the player assignment would not fail it. replay/input_play.py:4616-4618 still titles the destination NO ACTOR and the status says native player actor creation/repositioning is not simulated. The helper's runtime stale check does not compare every TDSC word; the separate static C392 test pins (5,38,2343,490,17,L3_1_T38_transfer). Canonical report body_sha256 values 036259cf... and c47c558d... do not match the current finish-body files, which hash 6460c30e... and 939c06c6.... The report archive preserves the canonical markers verbatim; current files are hashed separately below.",
+  "limits": "Bounded PORT_ONLY exact-edge behavior only. No native/captured/graphical parity, physical pointer, screenshot, generalized travel/save, installed quest/Diary, P55/Vega/Konal, commerce, equipment/combat or optimization. Direct consumer actor/session proof and accurate visible actor status remain incomplete. The eight unused cycle ceiling starts do not transfer.",
+  "evidence": {
+    "2402": {"path": "evidence/product-iteration-2402.json", "sha256": "dedfc672b5d2a18411f0101524d81c1262b5db38ff071a61577ab2e123e1860c"},
+    "2403": {"path": "evidence/product-iteration-2403.json", "sha256": "0b762bfb98af56f3dbcce9434c814cdec7404a7b66dc26a40f9578f11c635f89"},
+    "finish_2402": {"path": "runs/iteration2402-c393/finish-body-r1.md", "sha256": "6460c30eaa01625699eda13ecc4b035a794bc7f2c4236e1c7b97c800d9408a15"},
+    "finish_2403": {"path": "runs/iteration2403-c393/finish-body-r1.md", "sha256": "939c06c62bdf1f914061d9a8142b2213aac64173b393f392b4e1f8e711986c1f"},
+    "exact_edge_test": {"path": "tests/test_c393_exact_edge.py", "sha256": "989a0b100c6b6ab0a3ed83120276258e60bb3862dd85931a2b890db94d8752a4"},
+    "viewer_test": {"path": "tests/test_c393_viewer_handoff.py", "sha256": "275af93fd40dac048ab25087ae728915b0b0989c3d25c81e8fc41f11bd068328"},
+    "receiver_test": {"path": "tests/test_c392_t38_receiver.py", "sha256": "c84fd054ad78d7d7ed15a09f5db1028e35ab85150b67a61fda2f8768c85ab991"},
+    "travel_test": {"path": "tests/test_travel.py", "sha256": "2e76a347f46b695bee91fa697580084121884a7639f8a0df75c03004b23ec59c"},
+    "travel_reader": {"path": "replay/travel.py", "sha256": "7013d3254f7249acf6936299c816aa6eb0846b0a0b2f25c533d4a779a2a7a731"},
+    "viewer_caller": {"path": "replay/input_play.py", "sha256": "effe6f89c482a4efe6beef655a6d27abb6afe44cc7f7a8e61d337d5ae003478d"}
+  },
+  "review_path": "reviews/review-RE-C393-r1.md",
+  "review_sha256": "a40f87220fc57d5ebd3fff7b903a225670259a404c2a2d47f74a74b772e7abd3",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C393/task-plan-r1.md", "sha256": "c7208cc8f9dca5aec34a5309a6fd4c19b99a0168142b5f434f0675139a8207be"},
+    {"kind": "reports", "path": "reviews/archive/RE-C393/iteration-reports-r1.md", "sha256": "505ff5798cf3462b56969de38ed4bc378fd2d08d88d76a645dfd805995c7a248"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C394",
+    "revision": 1,
+    "global_milestone": "G4",
+    "type": "One native-backed L3_1 T38 to L3_2 handoff and exact-edge port differential",
+    "N": 3,
+    "baseline_iteration": 2403,
+    "review_baseline": 2403,
+    "next_iteration": 2404,
+    "review_by_iteration": 2406
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

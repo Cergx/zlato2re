@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C371",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "native_round_trip_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2304,
+  "review_baseline": 2308,
+  "review_budget": 2,
+  "iteration_range": [2309, 2310],
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "outcomes": {
+    "2305": "partial",
+    "2306": "partial",
+    "2307": "partial",
+    "2308": "partial",
+    "2309": "partial",
+    "2310": "partial"
+  },
+  "cycle_started_iteration_ids": [2305, 2306, 2307, 2308, 2309, 2310],
+  "final_interval_iteration_ids": [2309, 2310],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_reports": [
+    {"iteration": 2305, "outcome": "partial", "body_sha256": "0b9bee09b9e374025454a821d3c25e1026889f82d0943081afd3032db194bbbb"},
+    {"iteration": 2306, "outcome": "partial", "body_sha256": "2d6b8b2579b3cfbc59cce3b5d8b6895449ec5aeea1976c6726a0d7956681a210"},
+    {"iteration": 2307, "outcome": "partial", "body_sha256": "6350b7f917f679fec9b3c0d4cf080d2ccf7dfb845d277630e46543e29080ba01"},
+    {"iteration": 2308, "outcome": "partial", "body_sha256": "cdac0fefb857180163b68a628496ceb5126aac21a0f0ea10c7f541dc759dc13c"},
+    {"iteration": 2309, "outcome": "partial", "body_sha256": "7b24142d6d4c6f51dc0b2259104f659a949ab5368648d46f4935836da016dd96"},
+    {"iteration": 2310, "outcome": "partial", "body_sha256": "1cec4a48f86705d81de16bf8e9fd74ca886acdc412f7cc5678f178000f8fb390"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: explicit validation-only --native-save admission and named refusals/retry landed. No playable native-fixture session or earned native Save/reload was observed.",
+  "criteria": {
+    "native_baseline_and_fixture_provenance": true,
+    "explicit_validation_only_native_admission": true,
+    "named_invalid_document_refusals_and_valid_retry": true,
+    "playable_native_fixture_consumer": false,
+    "earned_native_l1_3_save_reload": false,
+    "native_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "All six starts/reports remain canonical partial outcomes. The validator labels Kotar_povtor=1.0 as closed_repeat, but checkpoint/repeat semantics require closed_initial at 1.0 and closed_repeat at 2.0. The repeat also requires L1_Svetlograd_s1_MainQuest=1.0, which the current declared subset does not validate. Saved wallet metadata beyond kind/reference/amount is not restored. Immutable reports and evidence are not rewritten.",
+  "limits": "PORT_ONLY; no playable native-fixture session, earned native round trip, native/captured parity, graphical proof, full-world restore, new checkpoint schema, installed quest/Diary, commerce, generic persistence, Vega or optimization measurement.",
+  "review_path": "reviews/review-RE-C371-r2.md",
+  "review_sha256": "37c7deb2a22df8c06323f49f5c50e0ce3e1cd484cb9bb3864322c60a62fac00b",
+  "successor": {
+    "cycle_id": "RE-C371",
+    "revision": 3,
+    "review_baseline": 2310,
+    "review_budget": 2,
+    "next_iteration": 2311,
+    "review_by_iteration": 2312
+  },
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C371/task-plan-r2.md", "sha256": "a9a797a321e7f54c975245f955af5411676ce5fe856f22d56a927cd5e54d7058"},
+    {"kind": "reports", "path": "reviews/archive/RE-C371/iteration-reports-r2.md", "sha256": "ae51cb7859f13f8440a795355827349ef5003a80c5aecbe8411ced106c05c58d"}
+  ]
+}

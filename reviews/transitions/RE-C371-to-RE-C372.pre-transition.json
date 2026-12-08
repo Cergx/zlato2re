@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C371-to-RE-C372",
+  "closed_cycle": "RE-C371",
+  "next_cycle": "RE-C372",
+  "head": "83fadc7532fb",
+  "review_pending": true,
+  "accounting": {
+    "baseline_iteration": 2304,
+    "review_baseline": 2312,
+    "final_interval": [2313, 2314],
+    "cycle_iteration_range": [2305, 2314],
+    "counted_iterations": 10,
+    "cycle_hard_max": 10,
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": []
+  },
+  "sources": {
+    "task_plan": {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "84aac6a86fe7c1876ba8133f59ada54a08e35c270ee5860e3c0b2cebc18d7da2"
+    },
+    "reports": {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "f0344ea56498c7eb4b0535dca4ffbccca6df8debe84801c8f124f593a2105f7c"
+    },
+    "final_finish_body": {
+      "path": "runs/iteration2314-c371/finish-body-r4.md",
+      "sha256": "c7645be04794f51b997f17ea03f939f1be075d67ef3aaf7bed20f64c94935cfb"
+    }
+  },
+  "archive_destinations": {
+    "task_plan": "reviews/archive/RE-C371/task-plan-r4.md",
+    "reports": "reviews/archive/RE-C371/iteration-reports.md",
+    "closure": "reviews/archive/RE-C371/closure.json"
+  },
+  "note": "Recovery record written before replacing active plan/reports. Original reports must remain live or in verified archives until the ready transition receipt exists."
+}

@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C487",
+  "final_revision": 1,
+  "status": "superseded",
+  "decision": "close_superseded",
+  "disposition": "superseded-before-iteration",
+  "outcome": "The administrative C486 reporting handoff is settled. C487 had no substantive target, authorized or counted starts, canonical reports, iteration range or transferable budget. No C487 reporter. C488 is separately authorized for one static analysis of retained attempt 8.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2629,
+  "review_baseline": 2629,
+  "review_budget": 1,
+  "execution_status": "paused",
+  "authorized_starts": 0,
+  "iteration_range": null,
+  "counted_iterations": 0,
+  "cycle_hard_max": 10,
+  "cycle_started_iteration_ids": [],
+  "final_interval_iteration_ids": [],
+  "outcomes": {
+    "completed": [],
+    "partial": [],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "carry_over_starts": 0,
+  "review_path": "reviews/review-RE-C487.md",
+  "authorization_path": "runs/c487-c488-transition/assignment.md",
+  "reporter_inputs_path": null,
+  "reporter_required": false,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C487/task-plan-r1.md",
+      "sha256": "d00080c133e4a4bb5b0cb573fa585775dc89ece984d38b03ce3c54f51cdca9b8"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C487/iteration-reports.md",
+      "sha256": "8fd9d70ee90048a98370f6fbdf7678efe94bed5da9957b056a551777176ae583"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C488",
+    "revision": 1,
+    "global_milestone": "G3",
+    "type": "static analysis",
+    "baseline_iteration": 2629,
+    "review_baseline": 2629,
+    "N": 1,
+    "authorized_starts": 1,
+    "next_iteration": 2630,
+    "review_by_iteration": 2630
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "cycle_id": "RE-C580",
+  "final_revision": 1,
+  "global_milestone": "G3",
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "outcome": "Live slot1 load, combat entry, and body-hover identification of Ilon confirmed; attack allowed signalled but no shot delivered.",
+  "iteration_outcome": "partial",
+  "acceptance_met": false,
+  "first_unconfirmed_condition": "operator_shot_ack_away_gate",
+  "acceptance_gap": "The operator’s manual LMB attempt coincided with teardown. The acknowledgement wait refused on operator activity; no click reached the scene, shot or same-command Server cost/branch/AP/bolt sample. This was a driver guard refusal, not a game-side shot refusal.",
+  "baseline_iteration": 2675,
+  "review_baseline": 2675,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "game_launched": true,
+  "input_reconciliation": "The live gesture ledger records three load-menu clicks and zero scene clicks. The manual LMB attempt did not deliver a shot. The one Space was released.",
+  "cost_reconciliation": "The retained aim and body frames show a 16 AP tooltip; the configured template/result says 11. The observer trace ends at READY without cost/branch or an explicit detach row; no Server cost verdict.",
+  "checked_cleanup": "Saves and checked configs unchanged; scoped HKCU restored; no owned game/DXWnd remained.",
+  "late_authorization": "Conditional driver-click authorization arrived after the session ended; no retry or grant carry-over. A later separately authorized turn may consider an activity-tolerant ack wait or auto-click.",
+  "cycle_started_iteration_ids": [
+    2676
+  ],
+  "final_interval_iteration_ids": [
+    2676
+  ],
+  "iteration_range": [
+    2676,
+    2676
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2676,
+      "iteration_id": "Iteration2676",
+      "cycle_id": "RE-C580",
+      "outcome": "partial",
+      "body_sha256": "13945b7c316e7a87aec475128397dca74c222ef835bb816430350deadc6154d0"
+    }
+  ],
+  "work_timing": {
+    "started_utc": "2026-12-04T07:54:39.899506+00:00",
+    "canonical_report_mtime_utc": "2026-12-04T08:05:23.462003+00:00",
+    "elapsed_s": 643.562,
+    "live_driver_elapsed_s": 83.688,
+    "basis": "Durable re-start UTC to canonical active REPORTS write (local file mtime); includes accounting. Live driver time uses the live ledger timestamps."
+  },
+  "closing_timing_path": "reviews/transitions/RE-C580-to-RE-C581.json",
+  "evidence_path": "evidence/product-iteration-2676.json",
+  "review_path": "reviews/review-RE-C580.md",
+  "assignment_path": "runs/iteration2676-c580/review-assignment.md",
+  "assignment_sha256": "c67de6c7018408884193a893105479bfa9ecf1d772f4a542bd80077e258cbd6e",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C580/task-plan-r1.md",
+      "sha256": "4c78fe66e912a1d00782e8bde223b5e2259945f5c5500e706f349ac6ec3e83fd"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C580/iteration-reports.md",
+      "sha256": "fbbf79f7b5256e583d4377674dd1983d0675838c8f15510c515c9e2dcbe18946"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C581",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "baseline_iteration": 2676,
+    "review_baseline": 2676,
+    "N": 1,
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 0,
+    "game_sessions_max": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false,
+    "loop_allowed": false,
+    "retry_allowed": false,
+    "relaunch_allowed": false,
+    "successor_execution_allowed": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "The single C580 session grant is spent. One verified C580 result, then stay paused. No retry, relaunch, equipment/save changes, provocation, /loop or successor execution.",
+  "reporter_inputs_path": "reviews/archive/RE-C580/reporter-inputs.json",
+  "reporter_required": true,
+  "project_complete": false
+}

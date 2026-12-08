@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C270-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C270",
+  "next_cycle": "RE-C270",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2086,
+  "review_by_iteration": 2089,
+  "next_iteration": 2087,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2085,
+  "old_review_baseline": 2085,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2086,
+    2086
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2086
+  ],
+  "late_begin_iterations": [],
+  "review_path": "reviews/review-RE-C270-r1.md",
+  "review_sha256": "805669c235f7be703d002b9eff9f5a6b7bdf7f4a66cef7c165a0a3fc6544967f",
+  "disposition_path": "reviews/archive/RE-C270/revision1-closure.json",
+  "disposition_sha256": "88be784c75397097c88d4fe49f422faae4c00f8ea9ba220d5e55d1ff3e18f448",
+  "next_plan_sha256": "91c362520199d65373228ec6968be9ae8c6b9d0c7d026c9982338fd59da69fda",
+  "global_plan_sha256": "5957e524615396d038ba41b856b0cec79343e563af5a37b569989e849b789818",
+  "user_actions_sha256": "29f14c4ace4121b1330256dd0027fe5df96f790f8eaba41aca2fc89db266fb9c",
+  "reports_sha256": "7e4079bf0e7939733e61fa616221339413c2ebad6e79ba9da1236997ed64bc76",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "2641dbc9471248b45f08cdf66a0d40745d4932a7cc5811c045ea54609a35b191",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C270/task-plan-r1.md",
+      "sha256": "d8849b671714dba3a8e29c59baa891ac3b08b86e4a03b7da162e08ec8b0e1000"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C270/iteration-reports-before-r2.md",
+      "sha256": "46cae78c2dbee7a2031fe7c9349576bba5e27489a9a28e124311394b734d981d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C270/revision1-closure.json",
+      "sha256": "88be784c75397097c88d4fe49f422faae4c00f8ea9ba220d5e55d1ff3e18f448"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "path": "reviews/archive/RE-C270/global-plan-before-r2.md",
+      "sha256": "adcdac8f3683257462a77b321601cc554d1f201731d4ad5bb0c481aa0ef4364d"
+    },
+    {
+      "path": "reviews/archive/RE-C270/user-actions-before-r2.md",
+      "sha256": "e7c2bc3962f9c4d7dca9e9f4f27b260938f9453e6ead7f7d9e7625dfdbc1fde4"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C270-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "555ee6d4211f979fdd58baf14a37ed2a0e9123d36f6ab3510990b5a87fc51006",
+  "reviewer_verification_path": "reviews/archive/RE-C270/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "ab78d7c3510383688dc5dd5bdfa277f97dbada1ce6ddf10789da3c5af6c22f31",
+  "acceptance": {
+    "1": "substantive PORT_ONLY GUI A/B/differing restore supported",
+    "2": "passive distinct exact B and gameplay supported; clean resumed-panel capture/work-area delivery unmet",
+    "3": "reached writer/real decode immediate retries supported; finite Save/refusal/document preservation observations incomplete"
+  },
+  "parent_required": "Verify specialist bridge exact role/definition/success/actual usage/nonempty result; verify-revision; align factual STATE/NEXT; revise NOT activate/verify-transition. No reporter/reset/new cycle. Receipt is not role execution proof.",
+  "recommended_state_alignment": "Keep Iteration2086/full searchable STATE/lesson high-water. Append C270 r1 review qualification without changing evidence2086/report/raw: schema13 A/B/differing GUI Loads/exact passive child/reunion/code1/Restart supported PORT_ONLY; child05 PNG is parent viewer/taskbar, not resumed companion panel, so clean graphical acceptance2 unmet. Original finite3 open-page Save state/target and reader-document preservation observations incomplete. After verified revise, sole NEXT: C270 r2/G5/N3 same original persistence with actual visible resumed panel/local per-effect gates/settled bounds/pixels and finite original preservation pairs; original baseline2085/review_baseline2086, next2087/review by2089 before2090, consumed2086 cycle1/10/nine ceiling starts. No cycle close/reset/activation/reporter. Earlier verdicts frozen; UNMEASURED/project_complete:false; no user prerequisite.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C270-r1.md",
+    "reviews/transitions/RE-C270-r1-to-r2.json",
+    "reviews/transitions/RE-C270-r1-to-r2.pre-revision.json",
+    "reviews/archive/RE-C270/task-plan-r1.md",
+    "reviews/archive/RE-C270/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C270/global-plan-before-r2.md",
+    "reviews/archive/RE-C270/user-actions-before-r2.md",
+    "reviews/archive/RE-C270/revision1-closure.json",
+    "reviews/archive/RE-C270/reviewer-verification-r1.json"
+  ],
+  "recorded_utc": "2026-11-17T12:26:47.895708+00:00"
+}

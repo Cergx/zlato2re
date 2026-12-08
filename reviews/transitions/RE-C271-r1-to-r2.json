@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C271-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C271",
+  "next_cycle": "RE-C271",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2088,
+  "review_by_iteration": 2091,
+  "next_iteration": 2089,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2087,
+  "old_review_baseline": 2087,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2088,
+    2088
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2088
+  ],
+  "late_begin_iterations": [],
+  "review_path": "reviews/review-RE-C271-r1.md",
+  "review_sha256": "194372bd9ff650d4e10be875022c70a81019dafa7f6b8dfdeff5a34c98b371f3",
+  "disposition_path": "reviews/archive/RE-C271/revision1-closure.json",
+  "disposition_sha256": "c985dfeacccc167a1283721b8df42f58099a73f38edef08b43c139e6e1079b4b",
+  "next_plan_sha256": "fd9c1bf0be0de7da140ec46ee945ebc97528083da561f2970f0b95a4c99660d1",
+  "global_plan_sha256": "acfd93846d34eb4cc9d85c6722fcefabf795ec16f1d1afa1ca65c871930aafc7",
+  "user_actions_sha256": "747f172735f692eee80078c47fc00a7a8020a1c9d0a35b8d0121dfe52abfc408",
+  "reports_sha256": "38212ae8fef677ccf589c11166d23faf0c3cf66dc6af2b8887dfedec5d5b061c",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "deaccde4ba278fb6d1c3e5eba9baa8628cf7075c70df5e42ca5b008f9198b942",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C271/task-plan-r1.md",
+      "sha256": "28bc89faa6be1c69bfe45b7bc7e03089a646961369d62295c1d87e596f3d9967"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C271/iteration-reports-before-r2.md",
+      "sha256": "770550e7fc48778de76b01bbed481aeb58bfe81537ab2fa29a7efb4ed286cba9"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C271/revision1-closure.json",
+      "sha256": "c985dfeacccc167a1283721b8df42f58099a73f38edef08b43c139e6e1079b4b"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C271/global-plan-before-r2.md",
+      "sha256": "7c6dc8571f2fe0faa1502690674d52c5d16da977f0f90cffe1aa37119f524f31"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C271-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "e956cdb846dffe5a9c61451e47f1c913c2a71df915d32f7f3387db2a66b36a07",
+  "reviewer_verification_path": "reviews/archive/RE-C271/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "33ada1d337fcf8a2fd4b41f318dff9943b69286f65b9a3097cd7cc43a2bd0c83",
+  "acceptance": {
+    "1": "supported PORT_ONLY",
+    "2": "substantive route/readability supported; Recipient owners/Journal agreement not retained",
+    "3": "partial: reached recovery and Restart supported; actor selection boundary and open-page/stale-row refusals missing"
+  },
+  "parent_required": "Verify actual bridge exact role/definition/success/actual usage/nonempty result; verify-revision; align factual STATE/NEXT; revise NOT activate/verify-transition. No reporter/reset/new cycle. This receipt does not certify specialist execution.",
+  "recommended_state_alignment": "Keep Iteration2088/full searchable STATE/lesson high-water. Append C271 r1 qualification without rewriting evidence2088/report/raw: held owner/scalar1/P552/return scalar2/repeat and real preparation retry/Restart/fresh play supported PORT_ONLY; actor/row selection boundary, open-page/stale-row refusals and Recipient owners/Journal agreement incompletely observed. Stages do preserve Player/scene IDs across fault. After verified revise, sole NEXT RE-C271 r2/G4/N3 same original held outcome/finite acceptance, original baseline2087/review_baseline2088, next2089/review by2091 before2092, consumed2088 cycle1/10/nine remaining ceiling starts. No cycle close/reset/activation/reporter. Earlier partial verdicts frozen; UNMEASURED/project_complete:false; no user prerequisite.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C271-r1.md",
+    "reviews/archive/RE-C271/task-plan-r1.md",
+    "reviews/archive/RE-C271/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C271/global-plan-before-r2.md",
+    "reviews/transitions/RE-C271-r1-to-r2.pre-revision.json",
+    "reviews/archive/RE-C271/revision1-closure.json",
+    "reviews/archive/RE-C271/reviewer-verification-r1.json",
+    "reviews/transitions/RE-C271-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-17T12:51:42.076133+00:00"
+}

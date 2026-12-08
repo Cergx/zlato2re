@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C423",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the RE-C423-to-RE-C424 transition, aligns STATE and activates RE-C424. Parent supplies a fresh recorded_utc; verify and acknowledge the RE-C423 block before begin2483.",
+  "inputs": [
+    {"path": "reviews/archive/RE-C423/closure.json", "sha256": "0b48ec82e966d75a0ed16dd1725da008525db69419c507865bac0d5a9b5fe02d"},
+    {"path": "reviews/review-RE-C423-r1.md", "sha256": "723afc42dd14753a317cd7782cf234bff59dfe5ffa4969431aa1a49ce77d1614"},
+    {"path": "reviews/archive/RE-C423/task-plan-r1.md", "sha256": "74e4cb5b378208327d2a96fc725b12969b8dccbb513b1e09b77bd3ed01e5eb8e"},
+    {"path": "reviews/archive/RE-C423/iteration-reports-r1.md", "sha256": "aeee5746ffbe996ee08d4326acaab1814661429344bc2134c3a1f1e1a972f62d"},
+    {"path": "evidence/product-iteration-2480.json", "sha256": "3e5908ce82b3c7acacc5339b202caaf978ed1fd902fbdce6087f9ce5020bcb05"},
+    {"path": "evidence/product-iteration-2481.json", "sha256": "4b57173846af99fb2a7a2e250b0e48dc46bf6737eb28a05244041b96e4a65335"},
+    {"path": "evidence/product-iteration-2482.json", "sha256": "44bf59468f98d462942f280a3bacd9bedb2282c80c4c1fe0fe7c5fa77acf5721"},
+    {"path": "runs/iteration2480-c423/finish-body.md", "sha256": "285c3a5e12221cac4dd8d332b6ca2c744551db830fe346b9bf3a2bf7e617095e"},
+    {"path": "runs/iteration2481-c423/finish-body.md", "sha256": "a926006485172749689f84b5aa4929e45d44b1d107636fcd1a48d3698981d8fd"},
+    {"path": "runs/iteration2482-c423/finish-body.md", "sha256": "d7deeb0a99b7606859c66776f6d85d08cb756655c7b04e84a73a03aac743a6ad"},
+    {"path": "runs/iteration2482-c423/manifest.json", "sha256": "c3a3ba356224ef51bc5688d34f83ecbe696f6a9c7928c12ffe33749ac0936714"},
+    {"path": "runs/iteration2482-c423/test_c395_destination_context/manifest.json", "sha256": "645224db81a22997cccb137074fdd9e81d95f5a8b35f08b1365a026ba9b4fd56"},
+    {"path": "runs/iteration2482-c423/test_c415_tk_schema28_w/manifest.json", "sha256": "57aba2f7dece521187cb52035f60ddeaf65cd8a5fc33af15318d8cdf9cd3c2f1"},
+    {"path": "runs/iteration2482-c423/test_c413_ordinary_walk_p333/manifest.json", "sha256": "49b5b892d755c4e5b3c86eb66b4c4aa4928d3ae28fb06a19eb25c2b4dcf045d1"},
+    {"path": "runs/iteration2482-c423/test_c413_ordinary_walk_p333/cli-choose.jsonl", "sha256": "c7c69cf63336eb8d5bb7416380932481dbe8a51ed82c82cbc7c094fbb6e22019"},
+    {"path": "replay/input_play.py", "sha256": "0162df87a916a6e80c94ed55e5769a5e9244ead89f0ce9d531c34ab4fc5da88c"},
+    {"path": "tests/test_c395_destination_context.py", "sha256": "80441064fa00f2b1a91086cadbb577d1498c399d147d35e3286e2d1cd829f40d"},
+    {"path": "tests/test_c415_tk_schema28_w.py", "sha256": "9aaa14b557e0fb7b1169cdff24e214d5eb9a4b36f2f382aa4beb51d97e91f14c"},
+    {"path": "tests/test_c413_ordinary_walk_p333.py", "sha256": "3af57ee75b9f35e54b3f4f844c89bdfa1109ef31ce7a82029b373bc2b2254577"},
+    {"path": "tests/test_c422_selfverifying_acceptance.py", "sha256": "c4d4d5794fef5e769b090250a0238ef4c9a10dd37da4c23ad26618ad024e4482"}
+  ],
+  "required_report_content": [
+    "RE-C423 final r1 CLOSED PARTIAL (PORT_ONLY); canonical partial starts/reports2480-2482 count (3/10); link reviews/review-RE-C423-r1.md.",
+    "Goal: repair ordinary placed-reply prepublication page loss and prove same-control retry/no-replay. Actual result: the stateless ordinary fallback no longer clears placed_view on its named preparation exception, restores prior visible status, retains the repeated4648 offer/pinned save/six nullable continuity populations, retries the same digit callback into one4649 close with one 0x03000002/set-tribes-relation record, and adds no handler/result/six-population delta on no-reply reopen. Recorded check, not rerun: harness 1 OK61.222s.",
+    "First missing predicate: no real configured-source read failure after the ordinary handler is exercised. C395 sets ZLATO2RE_TEST_ORDINARY_PREPARE_FAULT=frame and production raises a synthetic RuntimeError; the l3_3 branch uses its pinned snapshot and does not call configured_area_save_inputs. Exact ordinary handler cardinality/return, complete refusal state/status/result/count/effect/bytes, no-reply effect/status deltas and joined process provenance remain unproven.",
+    "Fresh runs/iteration2482-c423/manifest.json SHA c3a3ba356224ef51bc5688d34f83ecbe696f6a9c7928c12ffe33749ac0936714 joins separate ordinary/Journey/CLI directories, per-case manifest hashes, return-code-gated streams and 4/4/5 listed current hashes. CLI retains exact keys10721/10725/4649 and returned repr/SHA-256. The outer harness has no child PIDs, required complete hash-key set or joined ordinary handler/control/state/byte transaction.",
+    "No new gameplay route or save schema was added. No physical pointer, native/captured parity, open-page Save, generalized world save, persistent tribe-state model, P55/Vega/Konal, quest/Diary installation, commerce, combat or measured optimization. C414 broader matrix, C422 all-consumer proof tail, C423 stateless proof tail and native parity stay parked. RE-C424 r1/G1/N3 next makes the distinct session-backed ordinary placed_session reply caller atomic before publication and proves same-control retry/no-replay. No user action; optimization UNMEASURED.",
+    "G1/G5 and the whole project remain PARTIAL/incomplete."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C423-to-RE-C424.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

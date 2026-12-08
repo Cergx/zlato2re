@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C587-to-RE-C588",
+  "closed_cycle": "RE-C587",
+  "next_cycle": "RE-C588",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2680,
+    "review_baseline": 2680,
+    "N": 1,
+    "started": [
+      2681
+    ],
+    "reported": [
+      2681
+    ],
+    "report_outcome": "partial",
+    "unfinished": [],
+    "unreported": [],
+    "consumed_launch_attempts": 0,
+    "consumed_game_sessions": 1
+  },
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C587",
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C587",
+      "reason": "RE-C587 N1 spent: single session blocked at observer attach, close partial 1/1",
+      "agent_id": null
+    },
+    "reporting": null,
+    "pending_review_mtime_utc": "2026-12-04T13:20:14.238300+00:00"
+  },
+  "prior_reporting_observation": "One complete C585 result, C586 had no result, no C587 or C588 result and no pending reporting.",
+  "assignment_path": "runs/iteration2681-c586/review-assignment.md",
+  "assignment_sha256": "b140a18e9391caaea6ae82263366032009132492e1323c81fb32d6b62986b241",
+  "history_preimage_length": 2120683,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C587/task-plan-r1.md",
+    "reviews/archive/RE-C587/iteration-reports.md"
+  ],
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "becaa798781939c060182c0a38373c0d885b984a20337624e1ec5b71f2b10cab",
+    "AUTONOMOUS_RE_REPORTS.md": "d2d682b61aa2c89b013f0fb5b35c3840327f8f1ee4372e818fea3aae3af48cc0",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "eb75c193ac510aa1eaefa65d880a1192729a83bcd8dd15e98d98766c46b14db8",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "6868b9e5a2f99def3f2e0105f3f49b908b20c78c65d7ee9d9819d96390d43d43",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "d3d91a77aba674c9e795dc2a581f4c2c08410c70b75921ffe1db3fb0293ccda3"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "bb3c0302c129058b14b0d2ad99eadb3890293d5e8d294042e89128e9a0ed0f9c",
+    "reviews/workflow-status.json": "193950bfeb3701da4f8e66c24caa89d15065d4faeae5dca1ed6039164bfee404",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "c2f602ed1449594dee324c30e4d4bdbcf4e71cac630ef02f9c5f34c049558c33",
+    "evidence/product-iteration-2681.json": "9a2ed8a2d9b2bdcb4065389c83e2428f5c483bcae44335016b989092d7206187",
+    "runs/iteration2681-c586/review-assignment.md": "b140a18e9391caaea6ae82263366032009132492e1323c81fb32d6b62986b241",
+    "runs/iteration2681-c586/live/result.json": "885b985546d11ebb27f64f3dea4d14235336a2eb19ecd132df3a6093a73f7265",
+    "runs/iteration2681-c586/offline.log": "1242e1a3095da54b24954296e5e4039cb35e44bda38cc46a4d3d1b734679613a",
+    "runs/iteration2681-c586/build-pins.json": "6e4d82d16f4efc6b7f8a49b3079b1308e30a74ffb5e1d39f07414b59d52775a0"
+  },
+  "work_timing": {
+    "started_utc": "2026-12-04T12:13:23.130806+00:00",
+    "canonical_report_mtime_utc": "2026-12-04T13:19:18.659520+00:00",
+    "elapsed_s": 3955.529,
+    "live_driver_s": 8.346,
+    "basis": "Durable re-start UTC to canonical active REPORTS write (source file mtime), including setup and accounting. Live driver time is within that interval; this is elapsed time, not active compute."
+  }
+}

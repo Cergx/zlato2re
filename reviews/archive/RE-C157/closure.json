@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C157",
+  "final_revision": 2,
+  "status": "partial",
+  "outcome": "Live Hero owner count wiring implemented; all four original authored earned-item consumer acceptance groups remain unmet.",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1698,
+  "review_baseline": 1702,
+  "review_budget": 3,
+  "iteration_range": [
+    1699,
+    1705
+  ],
+  "cycle_started_iterations": 7,
+  "cycle_started_iteration_ids": [
+    1699,
+    1700,
+    1701,
+    1702,
+    1703,
+    1704,
+    1705
+  ],
+  "counted_iterations": 7,
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1703,
+    1704,
+    1705
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 3,
+  "durable_starts": [
+    {
+      "iteration": 1699,
+      "iteration_id": "Iteration1699",
+      "cycle_id": "RE-C157",
+      "started_utc": "2026-11-06T11:06:19.284643+00:00"
+    },
+    {
+      "iteration": 1700,
+      "iteration_id": "Iteration1700",
+      "cycle_id": "RE-C157",
+      "started_utc": "2026-11-06T11:08:34.615156+00:00"
+    },
+    {
+      "iteration": 1701,
+      "iteration_id": "Iteration1701",
+      "cycle_id": "RE-C157",
+      "started_utc": "2026-11-06T11:11:29.224570+00:00"
+    },
+    {
+      "iteration": 1702,
+      "iteration_id": "Iteration1702",
+      "cycle_id": "RE-C157",
+      "started_utc": "2026-11-06T11:13:21.672714+00:00"
+    },
+    {
+      "iteration": 1703,
+      "iteration_id": "Iteration1703",
+      "cycle_id": "RE-C157",
+      "started_utc": "2026-11-06T11:51:26.586812+00:00"
+    },
+    {
+      "iteration": 1704,
+      "iteration_id": "Iteration1704",
+      "cycle_id": "RE-C157",
+      "started_utc": "2026-11-06T11:53:07.482570+00:00"
+    },
+    {
+      "iteration": 1705,
+      "iteration_id": "Iteration1705",
+      "cycle_id": "RE-C157",
+      "started_utc": "2026-11-06T11:56:32.226450+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1699,
+      "iteration_id": "Iteration1699",
+      "cycle_id": "RE-C157",
+      "outcome": "partial",
+      "body_sha256": "25af5f8e1827cd54502e1ec0836a6ca183a4353b58b4d012eb7c71375f884f0a"
+    },
+    {
+      "iteration": 1700,
+      "iteration_id": "Iteration1700",
+      "cycle_id": "RE-C157",
+      "outcome": "partial",
+      "body_sha256": "9730c7520c9d0bc2c276cb6b66de162b86a9dbe2a4ac63c3f4f7c55a83cc50b2"
+    },
+    {
+      "iteration": 1701,
+      "iteration_id": "Iteration1701",
+      "cycle_id": "RE-C157",
+      "outcome": "partial",
+      "body_sha256": "e04a2de1a690280ab9162308171287bb7d6e0c29131bd2b4c14ef95f3e07bab4"
+    },
+    {
+      "iteration": 1702,
+      "iteration_id": "Iteration1702",
+      "cycle_id": "RE-C157",
+      "outcome": "completed",
+      "body_sha256": "ddd29425e2d77ade32d44328861ec2b7b7f18941f6dad2f9b37f2efd10da3d99"
+    },
+    {
+      "iteration": 1703,
+      "iteration_id": "Iteration1703",
+      "cycle_id": "RE-C157",
+      "outcome": "partial",
+      "body_sha256": "87dba4ea629773596899354d8167f20dc093826f352d83bf656bcf18b7b84901"
+    },
+    {
+      "iteration": 1704,
+      "iteration_id": "Iteration1704",
+      "cycle_id": "RE-C157",
+      "outcome": "partial",
+      "body_sha256": "91c000a16543ff2417209f33be3193e6cb60cf40bd85301657dc87484861b48d"
+    },
+    {
+      "iteration": 1705,
+      "iteration_id": "Iteration1705",
+      "cycle_id": "RE-C157",
+      "outcome": "partial",
+      "body_sha256": "274677d1d61fb9c839c856def0f93af60285bd958ddc10d82cc120929f61d147"
+    }
+  ],
+  "outcomes": {
+    "1699": "partial",
+    "1700": "partial",
+    "1701": "partial",
+    "1702": "completed",
+    "1703": "partial",
+    "1704": "partial",
+    "1705": "partial"
+  },
+  "failed_iteration_ids": [],
+  "unfinished_iteration_ids": [],
+  "review_path": "reviews/review-RE-C157-r2.md",
+  "archived_plan_sha256": "4b8548b933349704643543ef0843b6dc2f4eb1975e6e99404a354ad928556724",
+  "archived_reports_sha256": "5c5bcebe1996aa92ab0a04fc80a535a557f57c70cc911095a6c9d17765debb24",
+  "supported": "1702 live/restored Hero owner technical-name counts feed evaluator; accepted C155 grant/C156 persistence unchanged.",
+  "remaining_acceptance": {
+    "1": "No supported reachable authored earned-state-sensitive predicate branch.",
+    "2": "No ordinary same-owner before/gain/after consumer or target handoff.",
+    "3": "No distinct fresh-resume query/branch consumer.",
+    "4": "No new consumer-boundary fault/refusal/source execution envelope."
+  },
+  "limits": [
+    "Compact path probes are not global unreachable/no-consumer proof.",
+    "PORT_ONLY count-source wiring only; no native admission/save/RNG/world fidelity.",
+    "C155/C156 CLOSED COMPLETED; C150-C154 CLOSED PARTIAL preserved.",
+    "Optimization UNMEASURED; project incomplete."
+  ],
+  "recorded_utc": "2026-11-06T12:00:22.775604+00:00"
+}

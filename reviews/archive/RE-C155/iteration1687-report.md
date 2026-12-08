@@ -1,0 +1,5 @@
+RE-C155 r4 Iteration1687: final r4 repair of the r3 review gaps. Deep snapshots now copy the full view/presentation and include closed/last/retired state; the ordinary stdin loop exercises mixed/non-Hero refusal and item-bearing load refusal; the retained consumer records raw (4738-byte) and LF-normalized (4711-byte) stdout identities separately, plus pre/post hashes of paks, members, configured save, session and product/test inputs.
+
+The anchored behavior remains `l10_1` (210,125) page7807 reply7629 -> page8390, owner money812/1000 plus kind0/reference532/amount1 technical SWR_1_02_1; invalid999 does not alter it. Paired publication-fault snapshots are equal and the same reply retries after exact callable restoration; same-path missing item source restores byte-exact and the ordinary reply succeeds.
+
+Verification: 24 focused terminal tests; full suite 907 tests OK, 8 skips. No native l10_1 runtime; harness-injected callables/evaluator/files are not production switches. Whole project incomplete.

@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C262-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C262",
+  "next_cycle": "RE-C262",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2071,
+  "review_by_iteration": 2074,
+  "next_iteration": 2072,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2070,
+  "old_review_baseline": 2070,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2071,
+    2071
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2071
+  ],
+  "late_begin_iterations": [
+    2071
+  ],
+  "review_path": "reviews/review-RE-C262-r1.md",
+  "review_sha256": "437a18241d6775723f3d3da32bade9875e3aca00d3106d29b4f397a4768f7f1a",
+  "disposition_path": "reviews/archive/RE-C262/revision1-closure.json",
+  "disposition_sha256": "6e0043eff7aa4b2645d55e69c0c727c501cb2b6f0f4a2be11e2a3fad2c920b07",
+  "next_plan_sha256": "e2c863b42af4df87f5db52505444257f787731f4aa3edfbfd91e4d6b7a7b7c85",
+  "global_plan_sha256": "21569fc8f4a42a25b046f3e21354e14e5216585a8acf9ca57ca95d05964a01bf",
+  "user_actions_sha256": "27a5507ed04b48eea8b05ede0c82806db7e775d1b24cfd53294bfb0bcbd854d0",
+  "reports_sha256": "b43d5dca49f89bc42a4498b46cdefb2c59b51d2f859dc9d58f1075a74aac6dae",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "7c3b3f02e47a71019a7ea0ddc1a9b9d4638d2dc4a67bd1a2765858f088a3fd2a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C262/task-plan-r1.md",
+      "sha256": "1b9779e3538afebd9540c5096216006d7869437a8a0466c7eda6b49e52539341"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C262/iteration-reports-through-2071.md",
+      "sha256": "737dc5d3200b50a1964e27d8f16709f08f4b91b1764527a31192098039953ff3"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C262/revision1-closure.json",
+      "sha256": "6e0043eff7aa4b2645d55e69c0c727c501cb2b6f0f4a2be11e2a3fad2c920b07"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C262/global-plan-before-r2.md",
+      "sha256": "4e35595f9b38ea3d9e7625e6e7b279a17fb855b119e5ea6098e4a63ece4ef5f2"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C262/user-actions-before-r2.md",
+      "sha256": "02e4cc55d6761dc42a56a16ed12373f3cb8fbb3e45e943ab459a4465de51ce33"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C262-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "1ec6580ecd60d2a978f2d84981c139d47f6d8d8024d9f59c8b7e57f8463a49a7",
+  "reviewer_verification_path": "reviews/archive/RE-C262/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "27626b017248396a1e87dac8f598dead82a32718e466608eaf597018b8771733",
+  "acceptance": {
+    "1": "partial: real clear/M supported; open-page and blocked refusals button-only; parent baseline incomplete",
+    "2": "supported at exercised Return/digit/Entry/held-digit/carried scope",
+    "3": "partial: real arrow fault/retry supported; post-Restart movement/map button-only"
+  },
+  "parent_required": "Verify bridge exact role/definition identity/success/actual usage/nonempty result; verify-revision; factual STATE correction/NEXT alignment; revise NOT activate. No reporter or begin before gates pass. Receipt is not role-execution proof.",
+  "recommended_state_alignment": "Keep Iteration2071 COMPLETED and late begin disclosure/full searchable STATE/lesson high-water. Append correction: test1041 open-page refusal,1236 blocked refusal,1466 Restart step and1458/1475 Restart maps used act/Button.invoke, not real arrows/M; later Return/current digit were real. Parent XY baseline1135 followed first arrow/M, camera/dialogue preservation not joined. Original C2621/3 partial;2 supported at exercised scope. Preserve canonical2071 evidence/report/raw bytes and all prior verdicts. C262 remains OPEN r1->r2, cycle1/10/nine ceiling starts remain, baseline2070. While pending sole NEXT names bridge/verify-revision/revise; after apply C262 r2/G2/N3, review_baseline2071, next2072/review by2074 before2075: same real-key journey completion, no closure/reset/new cycle/reporter/user-only blocker. PORT_ONLY/full suite unrun/UNMEASURED/project_complete:false.",
+  "modified_paths": [
+    "reviews/review-RE-C262-r1.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/archive/RE-C262/task-plan-r1.md",
+    "reviews/archive/RE-C262/iteration-reports-through-2071.md",
+    "reviews/archive/RE-C262/global-plan-before-r2.md",
+    "reviews/archive/RE-C262/user-actions-before-r2.md",
+    "reviews/archive/RE-C262/revision1-closure.json",
+    "reviews/archive/RE-C262/reviewer-verification-r1.json",
+    "reviews/transitions/RE-C262-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C262-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-16T16:32:27.022056+00:00"
+}

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C480",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "Bounded paid2 PORT_ONLY diagnostic delivered. The reached single-player L10_1 SEF has no active tg_exit_RL_24.scr source row, so live mask reachability was not reached. RL_24.lvl exists but the named single-player entry is absent. The multiplayer row/script, shared-mask plan and multiplayer destination entry do not establish single-player admission or implementation readiness. No gameplay or product change.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "diagnostic_delivered": true,
+  "project_complete": false,
+  "baseline_iteration": 2625,
+  "review_baseline": 2625,
+  "review_budget": 1,
+  "iteration_range": [2626, 2626],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2626],
+  "final_interval_iteration_ids": [2626],
+  "outcomes": {
+    "completed": [],
+    "partial": [2626],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [
+    {
+      "iteration": 2626,
+      "iteration_id": "Iteration2626",
+      "outcome": "partial",
+      "body_sha256": "5fec815d7b1465325267f45cb270703ee7b13ae25862e6b90b84c20d8a419de9"
+    }
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "review_path": "reviews/review-RE-C480.md",
+  "reporter_inputs_path": "reviews/archive/RE-C480/reporter-inputs.json",
+  "reporter_required": true,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C480/task-plan-r1.md",
+      "sha256": "656f90052432df82d5baee87c38a5917e557a55ce15efad0d44145acc4e124d2"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C480/iteration-reports.md",
+      "sha256": "f8daede72b9fa60f741bb6a60785a942291c7ea542f70982ce0d2db69cb03778"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C481",
+    "revision": 1,
+    "global_milestone": "G4",
+    "type": "paused administrative handoff",
+    "baseline_iteration": 2626,
+    "review_baseline": 2626,
+    "N": 1,
+    "execution_status": "paused",
+    "authorized_starts": 0,
+    "next_iteration": null,
+    "review_by_iteration": null
+  }
+}

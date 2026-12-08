@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "cycle_id": "RE-C484",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default records and independently binds the verified C484 review, verifies the transition, aligns STATE and activates the administrative handoff. Dispatch one C484 reporter with a freshly sampled parent-clock recorded_utc; verify and acknowledge it, then remain paused.",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C484/closure.json",
+      "sha256": "59cd418c83fc28ac3d5576ecab4322ef3908ecf9ad5a2b413bc5fec9579d0b03"
+    },
+    {
+      "path": "reviews/review-RE-C484.md",
+      "sha256": "7ae365ba827f58eb82c36f920cb7eb9fd3a0bf27eb169edf24e4cce06e5c11e7"
+    },
+    {
+      "path": "reviews/archive/RE-C484/task-plan-r1.md",
+      "sha256": "94a211672fe8bf073bede1015c2a314310878eb2a0ea70796e28415b554bf626"
+    },
+    {
+      "path": "reviews/archive/RE-C484/iteration-reports.md",
+      "sha256": "47e630fba46953e6a7e0ef8381774f1588e24a3e8aa7c833e5ed4b41a9177bf1"
+    },
+    {
+      "path": "evidence/product-iteration-2628.json",
+      "sha256": "1276bc86e3a0ea67b20973c0288af2af836c41e9a4856f0c18c30f70f66b8d84"
+    },
+    {
+      "path": "runs/iteration2628-c484/admission_trace.json",
+      "sha256": "6b08874bf3ed3acece0d117683e95709dbc9772b82020fa8a332618c0bb9c204"
+    },
+    {
+      "path": "runs/iteration2628-c484/admission_trace.md",
+      "sha256": "c13459b640982c0ea7027722b7caf049c5cc9d92b044eb01e5896f51a11fe578"
+    }
+  ],
+  "required_report_content": [
+    "C484 final r1/G3 CLOSED PARTIAL at 1/1; 2628 was its sole authorized start and canonical partial report. Link the review.",
+    "Static Client-host-Server selector 2 trace distinguishes source index from signed wire target; conditional zero world mode queues action 0x11 interaction, not confirmed damage. Iteration941 is synthetic transport only.",
+    "Ordinary legal target/action, mode, action/resource row, calculator branch and LIFE delta were not bound or observed. Proposed one-action discriminator was not run and RL_5 does not supply a confirmed legal target or nonlethal bound. No playable combat, product change, native/captured/admitted parity or measured optimization. PORT_ONLY, G3/G4 remain partial.",
+    "C485 is reporting-only with zero authorized starts. After reporting remain paused; no user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C484-to-RE-C485.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

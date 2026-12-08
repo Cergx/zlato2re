@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C316",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2185,
+  "old_review_baseline": 2186,
+  "old_review_budget": 2,
+  "review_baseline": 2187,
+  "review_budget": 2,
+  "iteration_range": [
+    2186,
+    2187
+  ],
+  "interval_iterations": [
+    2187
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2186,
+    2187
+  ],
+  "outcomes": {
+    "2186": "completed",
+    "2187": "completed"
+  },
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R2 restores the cached A photo after scheduling refusal with no recovery compose, but still publishes B to the live Tk receiver before registering B. Restoring A uses another Tk label write and does not restore the choices/hit/selector publication. Criterion 2 fails its no-publication contract; criterion 3 supports same-click endpoint and offered Priest play but lacks the pre-pump cancellation/due trace. Revise the same boundary; no new cycle.",
+  "review_path": "reviews/review-RE-C316-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C316/task-plan-r2.md",
+      "sha256": "55db216b6b662edd019821bc72f787ad171397254ce180c85524823771e7a0f1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C316/iteration-reports-r2.md",
+      "sha256": "1e01a10b218c0a280b91c95138ad91f4478d65e4542d1c8b1625f62cc770455b"
+    }
+  ]
+}

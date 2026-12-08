@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C402",
+  "final_revision": 3,
+  "status": "partial",
+  "outcome": "Bounded PORT_ONLY L3_1-to-L3_3 passage and same-widget refusal/retry reached a movable L3_3 Player with committed 3.0; action-scoped consumed-byte provenance, entry-consumer-only fault, live refusal frame and rendered publication acceptance remain unmet.",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2428,
+  "review_baseline": 2430,
+  "review_budget": 1,
+  "final_interval_iteration_ids": [2431],
+  "iteration_range": [2429, 2431],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "cycle_started_iteration_ids": [2429, 2430, 2431],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2429": "partial",
+    "2430": "partial",
+    "2431": "partial"
+  },
+  "review_path": "reviews/review-RE-C402-r3.md",
+  "archives": {
+    "task_plan": "reviews/archive/RE-C402/task-plan-r3.md",
+    "task_plan_sha256": "b358dd8f8bb2c3781f38f74c852a270aab6235c7de5f599e4b077e3747241a51",
+    "reports": "reviews/archive/RE-C402/iteration-reports-r3.md",
+    "reports_sha256": "b3ea9339304db80c372beda5f4b29a313e8c412e5dd94ab86c15b06137cf8ca9"
+  },
+  "first_missing_predicate": "No action-scoped consumed-byte trace joins the onward widget to the trigger resource, destination LVL, lightmap, earlier SEF population read and mandatory entry read, with a live refusal/retry frame pair.",
+  "reporter_required": true,
+  "reports_reset": true
+}

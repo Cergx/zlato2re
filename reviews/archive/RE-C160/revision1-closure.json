@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C160",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1718,
+  "old_review_baseline": 1718,
+  "review_baseline": 1719,
+  "counted_iterations": 1,
+  "preserved_iterations": [
+    1719
+  ],
+  "iteration_range": [
+    1719,
+    1719
+  ],
+  "outcomes": {
+    "1719": "completed"
+  },
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 4,
+  "review_budget": 3,
+  "next_iteration": 1720,
+  "review_after_iteration": 1722,
+  "cycle_hard_max": 10,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C160-r1.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C160/task-plan-r1.md",
+      "sha256": "c8eb5a59a1c8d95ff9ac1e0f61270f850f5ce00acb9ab77f1ae12cfe14c3fc27"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C160/iteration-reports-before-r2.md",
+      "sha256": "8119899237f352922c0777864553c9ab3510f80f75b4af9ae1246612021c463e"
+    }
+  ],
+  "remaining_acceptance": "Original group3 immediate switched-profile state/file refusals and restored pre-handoff continuity; group4 healthy finite source/profile/current-product identities and named refusal state/file pairs. Groups1/2 and pipe-child physical source fault supported.",
+  "recorded_utc": "2026-11-06T16:21:05.738830+00:00"
+}

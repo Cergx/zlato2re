@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C397",
+  "kind": "cycle_result",
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the RE-C397-to-RE-C398 transition, aligns STATE and activates RE-C398. Supply a fresh parent-clock recorded_utc; verify and acknowledge the RE-C397 block before begin2414.",
+  "inputs": [
+    {"path": "reviews/review-RE-C397-r2.md", "sha256": "23ee50308ec4818b33b861a030d12f256e11009c21eec3552b34cb21cc136767"},
+    {"path": "reviews/archive/RE-C397/task-plan-r2.md", "sha256": "3e98c5a27bad999df8a8b4263f33ef482e54368e14faec03cb5b34507b354256"},
+    {"path": "reviews/archive/RE-C397/iteration-reports-r2.md", "sha256": "0b32f30295dd036118a88345e1c53e0e1c5dbf95652a77a52f2dc27dd53ec882"},
+    {"path": "reviews/archive/RE-C397/closure.json", "sha256": "deac9432e5e51cba4605f702dd96ea5daed8ec1d65f9b26d11e95f0f4767b42f"},
+    {"path": "evidence/product-iteration-2412.json", "sha256": "5c082647b1782f15af8b6717ca5a7021861c193a4b22957e8036f370429af025"},
+    {"path": "evidence/product-iteration-2413.json", "sha256": "d6575304f5ef1f5fd01610064596ac5ad806ceb2b3115ce132d8bff87cd1f09b"},
+    {"path": "runs/iteration2412-c397/finish-body-r1.md", "sha256": "a13568006b0934ced02b48a5d657b08e66f3016c3727ed4afa4f08648669eaee"},
+    {"path": "runs/iteration2413-c397/finish-body-r2.md", "sha256": "0169196ac1c90dcec0fdd93a98e76caa080fe49982448d1d533a77ea38d9066e"},
+    {"path": "tests/test_c397_native_admission.py", "sha256": "70c4d417d0aa5b31adafc9725726301245060b488873224f7d2c10de9a10df8f"},
+    {"path": "evidence/product-iteration-845.json", "sha256": "d06bb7bcc3f5c2b29496d455069cfb71498b4dace3a462f1a23692220478b150"},
+    {"path": "evidence/product-iteration-846.json", "sha256": "b89e905c0fb90377086fa6bbe352bbbf47e8775d62ded875f4b2955e96cfef4d"},
+    {"path": "evidence/product-iteration-861.json", "sha256": "bf12b79a670de01468dc00a79284a980fbf49dac9a0ad1320336e528a78477fa"},
+    {"path": "evidence/product-iteration-862.json", "sha256": "8589a8d75d11c7c4823fda9beafbfea4ff33b5f33c3a63a4ec6146f75fed34e7"},
+    {"path": "evidence/product-iteration-962.json", "sha256": "4035431b5954644352dce569a1bace9f1e47ef4a4fded4612dbbb22a6e832f31"}
+  ],
+  "required_report_content": [
+    "RE-C397 final r2 CLOSED PARTIAL (PORT_ONLY): canonical partial starts/reports2412–2413 at2/10; final interval2413,1/3; link reviews/review-RE-C397-r2.md. No failed, interrupted or unfinished start remains; eight unused ceiling starts do not transfer.",
+    "C397 pinned the exact T38 domain, packaged L3_2_e_L3_1 entry (24,154,7), Server entry-key staging at +0x5f58, provider vtable +0x08 -> FUN_14035368 and provider global 0x0046D830. Products845/846/861/862 retain the keyed lookup/map route; product962 explicitly says actual provider +0x08 invocation and controlled Client Player join are not shown.",
+    "Product962 refutes only the nearby [0x00454810] slot+0x08 candidate. Missing direct callers do not prove non-invocation. The current test's adjacent control is all nonmatching rows and its substring assertions do not exercise the named callback/landing predicate; supplied result1 test OK0.134s, not rerun by the reviewer.",
+    "Say explicitly that C397 added no product code, port mapping, native execution, production p344/page16871/reply2803 interaction or authored item=1.0 effect. No new gameplay was added.",
+    "RE-C398 r1/G2/N3 is the successor: baseline/review baseline2413, next2414, review by2416. Reuse C395 installed Player and C396 current-area producer/caller; build a bounded target-aware ordinary path from the exact entry to p344, wire it into production, then observe page16871/reply2803/item=1.0 with exact refusal/preservation/retry. No teleport, hand-picked anchor, synthetic seed/save/page or native-cell-to-pixel guess.",
+    "Native provider invocation, controlled-Client identity and native/captured/graphical parity remain open and parked. C398 is PORT_ONLY only and cannot close G2. No native launch/debugger/UAC wait, new save schema, generalized travel, installed quest/Diary, P55/Vega/Konal, commerce, equipment/combat or whole-game completion. Optimization UNMEASURED. No user action is currently required."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C397-to-RE-C398.json"
+}

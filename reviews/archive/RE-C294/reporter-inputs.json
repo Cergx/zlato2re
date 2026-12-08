@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C294",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Parent verifies specialist execution and transition, aligns STATE and activates C295. Dispatch one verified C294 reporter with fresh parent-clock recorded_utc; acknowledge before any C295 substantive work.",
+  "inputs": [
+    {"path":"reviews/review-RE-C294-r2-close.md","sha256":"3219ecc821194334e82c3762826ff4fc5cf10084b6bed199438f37d99310c78d"},
+    {"path":"reviews/archive/RE-C294/closure.json","sha256":"d5c7d2eee78dcaef3846d3cd07a1fadde76018385621ed07dfddc665f548d84e"},
+    {"path":"reviews/archive/RE-C294/task-plan-r2.md","sha256":"c5737a23ce300e331f03424dbb7d5411f63527ca011bca53ec8ffcbaa1543206"},
+    {"path":"reviews/archive/RE-C294/iteration-reports.md","sha256":"27bbb05793e50a19c9ac13da7e091fe0cad9ceafe0adb76666061b5c058f1f65"},
+    {"path":"evidence/product-iteration-2136.json","sha256":"c3a2f1278e119054b19b18cc67b8c6ed48cbca6a2ff260064ce98cadac3fe8e8"},
+    {"path":"evidence/product-iteration-2137.json","sha256":"85d96c36abd41f76776ade35129551e8798c5d8a4038409e49b7e57aceda7c0d"}
+  ],
+  "required_report_content": [
+    "C294 completed at finite PORT_ONLY scope; two completed starts 2136–2137. Cite the final review.",
+    "First priest-page compose failure after scheduled movement originally left a hidden page and blocked retry. The repair retains the reached position and installed frame, shows refusal and lets same-Go retry open the offered page without walking again.",
+    "The unfaulted 16-step approach on the repaired build reaches visible page 5224 and consumes 568 with the earned Kotar bracelet and progression retained. R2 was test-only; no new authored content, native/captured admission, parity, general render recovery or speedup claim."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C294-to-RE-C295.json"
+}

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C578-to-RE-C579",
+  "closed_cycle": "RE-C578",
+  "next_cycle": "RE-C579",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2674,
+    "review_baseline": 2674,
+    "N": 1,
+    "authorized_starts": 1,
+    "authorized_game_sessions": 1,
+    "consumed_game_sessions": 1,
+    "started": [
+      2675
+    ],
+    "reported": [
+      2675
+    ],
+    "report_outcome": "partial",
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C578",
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C578",
+      "reason": "C578 N=1 consumed with one launch and zero clicks; close on recorded empty-cursor blocker, operator requires pause after one result",
+      "agent_id": null
+    },
+    "reporting": null,
+    "pending_review_mtime_utc": "2026-12-04T07:26:31.112944+00:00"
+  },
+  "assignment_path": "runs/iteration2675-c578/review-assignment.md",
+  "assignment_sha256": "f86d850fde18ad12388645fdcbec42dc3c1fab965d4f0d0e94d5a9328060660a",
+  "history_preimage_length": 2107526,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C578/task-plan-r1.md",
+    "reviews/archive/RE-C578/iteration-reports.md"
+  ],
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "0433c19dbeca8b319f00f5e3725ab9a08d52c327e0021765502c19a3939c0316",
+    "AUTONOMOUS_RE_REPORTS.md": "c9ed3532378f8dfd76012fb21daffca7f32afed6d878ce40de2e21c22e344daa",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "c008bed34834dfaf2d60100c49b32b0e6f224b46f152a7142983c10bffc169e7",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "7196c03d1df0486e359cdb433e9b8f1ea363367537e4311081f5369b82f7e659",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "ae9886ce5f2478d8e20b3de229f0fd41bbb414f4e0ebb5829b3cec4a3049d0d7"
+  },
+  "pre_edit_preserved_sha256": {
+    "reviews/workflow-status.json": "f42aa911bc1515bd99fe2d793238a2635990889544cd11891ea7ac18386162a7",
+    "AUTONOMOUS_RE_STATE.md": "20ab71f989cae821c97bda03e36d5e7cae8ef9707a5bd6d5bd91e4b9db7fc07e",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0fc42fefbbc9d6a8d4df2f06919139144898ce6cd98a9c5cc61828f4011c0f12",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "runs/iteration2675-c578/review-assignment.md": "f86d850fde18ad12388645fdcbec42dc3c1fab965d4f0d0e94d5a9328060660a",
+    "evidence/product-iteration-2675.json": "a8cb9b09f77859521a970b7c5275ff4c3429bf0f9c7db12c846831937e66ec9c"
+  }
+}

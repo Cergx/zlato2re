@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_pre_revision_recovery",
+  "cycle_id": "RE-C156",
+  "current_revision": 4,
+  "next_revision": 5,
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1693,
+    1694,
+    1695,
+    1696,
+    1697
+  ],
+  "outcomes": {
+    "1693": "completed",
+    "1694": "completed",
+    "1695": "completed",
+    "1696": "completed",
+    "1697": "completed"
+  },
+  "old_file_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "3a226558e250a5b272b4595b24bb62c7a0173ed1b7199ff0c9b35c6aa6813996",
+    "AUTONOMOUS_RE_REPORTS.md": "c988c10a429eb809f76263d36273975f87e8c5cbdbe66a65c3159db37ca708e3",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "8aa9e0e95d0788b7599f29ac6fef8528799be1828412191ce8b2110144fe6908",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "af3660d0498a0c87e09fb6f6cc5aaa049f18345b534f8a1c94738711293d4110",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "ab2e7dfb213670bc52d9f1e554651ca9eaadfc8ec7ba7bfc03081a288d4e23c6"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C156/task-plan-r4.md",
+      "sha256": "3a226558e250a5b272b4595b24bb62c7a0173ed1b7199ff0c9b35c6aa6813996"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C156/iteration-reports-before-r5.md",
+      "sha256": "c988c10a429eb809f76263d36273975f87e8c5cbdbe66a65c3159db37ca708e3"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C156/revision4-closure.json",
+  "disposition_sha256": "63bd884b5df3e6758ca84c23f9b04f504a7754ebf0b34a924e964efd51e4e053",
+  "review_path": "reviews/review-RE-C156-r4.md",
+  "ready_receipt_path": "reviews/transitions/RE-C156-r4-to-r5.json",
+  "report_reset": false,
+  "reporter_required": false,
+  "status_owner": "default; pending review remains until authentic bridge verification and verify-revision/revise",
+  "protected_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "9cc81e3e14dab2e08740d2a5b7bf3f1a36fd904a882b120ecb7168d5de5efb10",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "03cfe6c8dc1e0779b534b24021c9176578e49eaf5e3c1f869da68d78b2806906",
+    "reviews/workflow-status.json": "cc74abd0c2507364edbdc3f963eb4d7fb4e523ca2fdaec9dbe813f092badb70e",
+    "replay/placed_terminal.py": "9ffe82cfc8082f838098848b72bc958d2c6bbeeb4b6280c8e13422a66489ecf9",
+    "replay/placed_checkpoint.py": "6d81d13dd6ad404f81d129c2275b81fb0b9d42b5ce985e277601d44efa7dd4ce",
+    "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+    "evidence/product-iteration-1697.json": "f52a4ca4400b638f3d591ee63a454990112809cb0d4f5379ad43db45c5201c3b",
+    "tests/test_placed_terminal.py": "c0452ee8e577aff2c136ec72d0e99d6d0602b52deb871e93b3075715fd5117b0",
+    "tests/test_placed_checkpoint.py": "4903a406dcdff8bf9febe3588da9ed3ee2160d6d4997a852f163b3bd9cbbcbaf",
+    "reviews/legacy-code-map-C156-r1.md": "c25b411a02e6ddf176da4850982052fd9902dc316d68673ce6d535f87832fb04"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "cycle_id": "RE-C587",
+  "final_revision": 1,
+  "global_milestone": "G3",
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "outcome": "One native in-place peaceful-session admission, including managed party, Server-row Ilon LIFE and worn equipment; observer exited before READY. No retaliation target/handle/resource/addend join.",
+  "iteration_outcome": "partial",
+  "acceptance_scope": "One native in-place peaceful-session admission, including managed party, Server-row Ilon LIFE and worn equipment; observer exited before READY. No retaliation target/handle/resource/addend join.",
+  "acceptance_met": false,
+  "live_validation": false,
+  "coverage_limit": "Live readiness and retaliation are unobserved; restoration of observer-directory creation qualified offline only.",
+  "first_blocker": {
+    "stage": "turn observer attach",
+    "error": "RuntimeError: observer turn-observer exited before READY: 1",
+    "root_cause": "Observe.exe game mode requires a pre-created output dir; C585 observer_argv refactor dropped C584 drive.py obs_dir.mkdir(exist_ok=False); C585 never exercised the live attach path",
+    "observer_stderr": "System.IO.DirectoryNotFoundException: live\\turn-observer\\hits.jsonl"
+  },
+  "baseline_iteration": 2680,
+  "review_baseline": 2680,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "authorized_starts_in_archived_plan": 1,
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2681
+  ],
+  "final_interval_iteration_ids": [
+    2681
+  ],
+  "iteration_range": [
+    2681,
+    2681
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2681,
+      "iteration_id": "Iteration2681",
+      "cycle_id": "RE-C587",
+      "outcome": "partial",
+      "body_sha256": "702cabe4c5c1f577d7cf7018afd70928a9c34c69b61881ad4a623a61cf2ff6dc"
+    }
+  ],
+  "accounting_note": "The single reattributed start retained its original UTC time; no second begin.",
+  "authorized_game_sessions_in_plan": 1,
+  "operator_grant_game_sessions": 1,
+  "consumed_launch_attempts": 0,
+  "consumed_game_sessions": 1,
+  "keys_delivered": 0,
+  "shots_delivered": 0,
+  "panel_gestures": 2,
+  "native_captures": 3,
+  "qualified_retaliation_captures": 0,
+  "native_side_effects": "Game/DXWnd left open per order; saves, save census and checked settings unchanged; no observers at exit.",
+  "work_timing": {
+    "started_utc": "2026-12-04T12:13:23.130806+00:00",
+    "canonical_report_mtime_utc": "2026-12-04T13:19:18.659520+00:00",
+    "elapsed_s": 3955.529,
+    "live_driver_s": 8.346,
+    "basis": "Durable re-start UTC to canonical active REPORTS write (source file mtime), including setup and accounting. Live driver time is within that interval; this is elapsed time, not active compute."
+  },
+  "closing_timing_path": "reviews/transitions/RE-C587-to-RE-C588.json",
+  "iteration_tokens": "unavailable",
+  "evidence_path": "evidence/product-iteration-2681.json",
+  "review_path": "reviews/review-RE-C587.md",
+  "assignment_path": "runs/iteration2681-c586/review-assignment.md",
+  "assignment_sha256": "b140a18e9391caaea6ae82263366032009132492e1323c81fb32d6b62986b241",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C587/task-plan-r1.md",
+      "sha256": "becaa798781939c060182c0a38373c0d885b984a20337624e1ec5b71f2b10cab"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C587/iteration-reports.md",
+      "sha256": "d2d682b61aa2c89b013f0fb5b35c3840327f8f1ee4372e818fea3aae3af48cc0"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C588",
+    "revision": 1,
+    "status": "active",
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "baseline_iteration": 2681,
+    "review_baseline": 2681,
+    "N": 1,
+    "latest_review": "reviews/review-RE-C587.md",
+    "cycle_hard_max": 10,
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "new_begin_allowed": false,
+    "authorized_game_sessions": 0,
+    "planned_game_sessions": 0,
+    "game_sessions_max": 0,
+    "game_launch_allowed": false,
+    "game_launches_max": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false,
+    "loop_allowed": false,
+    "retry_allowed": false,
+    "relaunch_allowed": false,
+    "successor_execution_allowed": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "Operator-ordered pause after one verified C587 result; no carry-over, successor work, retry, relaunch or /loop.",
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C587/reporter-inputs.json",
+  "project_complete": false
+}

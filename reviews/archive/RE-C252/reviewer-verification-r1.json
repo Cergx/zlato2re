@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C252",
+  "review_revision": 1,
+  "verification_kind": "read-only source/accounting/hash review; no game/tests/build/research",
+  "recorded_utc": "2026-11-15T22:54:17.967925+00:00",
+  "canonical_start_report_ids": [
+    2041
+  ],
+  "canonical_report_body_sha256": "f0d8d8fb653322a2129cf2c2c646ff19fc0500eea27b7f6c0c1ee39e3b80e8d8",
+  "archives_byte_identical": {
+    "reviews/archive/RE-C252/task-plan-r1.md": "d447aa28c23ec66c1891e7a8988f84e1c1370903433c0ea23d81f6e09e43322b",
+    "reviews/archive/RE-C252/iteration-reports.md": "68936e86cb22db9ed5cb7a5bacdbf90df53e0a1b0afd455c551c5ec56a051334",
+    "reviews/archive/RE-C252/global-plan-before-close.md": "c21a348544e0026984dd71eef646173e60a07cce887fd85fa82b2b764b3ef703",
+    "reviews/archive/RE-C252/user-actions-before-close.md": "3838477e3492ff9a4496e1fccf0224cd1a32e8cd3fa4d8256d5520b75769ce2e"
+  },
+  "old_history_bytes_preserved_as_suffix": true,
+  "global_changes_confined_to_selected_header_ledger_G4_strategy_footer_and_one_new_cycle_row": true,
+  "reports_reset_after_archives_and_closure_verified": true,
+  "new_reports_start_report_count": 0,
+  "successor_metadata": {
+    "cycle_id": "RE-C253",
+    "revision": 1,
+    "status": "active",
+    "type": "earned L1_1 local quest progression",
+    "global_milestone": "G4",
+    "baseline_iteration": 2041,
+    "review_baseline": 2041,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C252-r1-close.md"
+  },
+  "new_report_metadata": {
+    "cycle_id": "RE-C253",
+    "revision": 1,
+    "review_baseline": 2041,
+    "N": 4
+  },
+  "parent_reported_checks": {
+    "onward": "1/1 7.751s",
+    "combined": "16/16 98.889s"
+  },
+  "reviewer_reran_checks": false,
+  "source_observation_hashes": {
+    "replay/placed_terminal.py": "4c93a12ce371c5ab9ae699c7860e2ab0448d0f28c27b91f89d8f8323e9d71402",
+    "tests/test_onward_l1_1.py": "cce9fc0b71dd86390296cb46b172ca6db78e4527ea58eddeea549285b9530ccd",
+    "tests/test_farewell_walk_checkpoint.py": "0e3a5a84d2ed22392ba25cbe7b544a7c198928936e36c066276ea7f2f5525bf3",
+    "evidence/product-iteration-2041.json": "c573931d086b1dd9f689a26d215415511988073f9275d7f09dea2eea50c3a414",
+    "runs/iteration2041-c252/report.md": "2522e1502e2c6e9c2448514313a49403145c7ae6507e21ba3f38b74e888402e5"
+  },
+  "owner_output_hashes": {
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "eb15f411f1f0568af041462a0d74dcb813c064ebcf3313c4379039519e82f52b",
+    "AUTONOMOUS_RE_TASK_PLAN.md": "efd344cc2755634673f4ae515b4fdce653c6643b88c63131d37e8a5478f16540",
+    "AUTONOMOUS_RE_REPORTS.md": "aac82e7b15fe3fccc935fc05ddeacab8f1879564f30fa567895961b41f212cf3",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "e6b6bede7d49143262e0110ac6d4d1a6bd5f21d67bade78ec60bc3a1d951c42c",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "b9510dd9e523751cbe4de084e9c93738c51ad90e97db0b9729a9f3a2a3c1bc6b",
+    "reviews/review-RE-C252-r1-close.md": "9ba3ba1118731098927f5adbd0f93c818727a207cbf46294cbe5e661ebe825e5",
+    "reviews/archive/RE-C252/closure.json": "ed780f9e8e73393cda0ae5a1042a7d8eb94050c4cd3bb3d2f61d357af85a8a63"
+  },
+  "workflow_status_observed": "review_pending",
+  "parent_only_application_and_bridge_verification": true,
+  "limits": [
+    "PORT_ONLY explicit point-selected travel, not source walking/native c2/hover/event/landing/timing/world-save parity",
+    "Guardian2238 adds only CryindgGuard_povtor3; MainQuest/road advancement not established",
+    "Scene fault PRE real load_destination_scene call; no consumed-source/file-byte proof",
+    "Finite31-field affected-state equality at next prompt, not complete world/cache/RNG declaration or33-field journey-loader proof",
+    "One held in-process ordinary session.run; not distinct CLI/main or native play",
+    "Parent reports1/1 7.751s and16/16 98.889s; reviewer reran no game/tests/build/research",
+    "Retained run contains report.md only; no independent raw test/child transcript/decoded fixture; evidence timestamp not event-time proof",
+    "Other forward missing scenes parent-reported; no reviewer universal absence claim",
+    "Full suite unrun; optimization UNMEASURED; no whole milestone/project completion",
+    "C248 movement remains PARTIAL1/3,UNMET2; earlier partial verdicts unchanged",
+    "Late begin2041 disclosed and counted; canonical start/report retained verbatim"
+  ],
+  "recommended_state_alignment": "Keep Iteration2041/full searchable STATE/history/lesson high-water. Record C252 CLOSED COMPLETED at finite PORT_ONLY original criteria1–3; one COMPLETED2041/late begin preserved, interval1/4, cycle1/10. Exact onward L1_2->L1_1 entry36,60/center438,544, ordinary guardian2238 carries full progress and adds only CryindgGuard_povtor3; not established quest advancement. Fault PRE real scene call,31-field equality/exact restore/immediate identical retry then play; original fresh Restart. Sole NEXT C253 r1/G4/N4 next2042/review by2045: acquire and execute ONE authored local road/MainQuest continuation in earned L1_1, required writer/reader/producers and local reachability UNKNOWN. Verify bridge/transition, align STATE, activate, wait for ONE verified C252 reporter before C253 RE. C248 PARTIAL1/3,UNMET2; no earlier verdict/whole milestone promoted; native parity UNKNOWN; UNMEASURED."
+}

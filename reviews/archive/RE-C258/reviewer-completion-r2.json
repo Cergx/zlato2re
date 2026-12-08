@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "strategic_review_completion",
+  "cycle_id": "RE-C258",
+  "reviewed_revision": 2,
+  "decision": "revise_approach",
+  "next_revision": 3,
+  "cycle_closed": false,
+  "project_complete": false,
+  "canonical_body_hashes_verified": [
+    2062,
+    2063
+  ],
+  "canonical_start_report_suffix_byte_identical": true,
+  "archive_preimages_byte_identical": true,
+  "historical_bytes_preserved_as_suffix": true,
+  "plan_report_metadata_agree": true,
+  "acceptance": {
+    "1": "partial: no distinct graphical OS reader or retained full installed-state joins",
+    "2": "partial: actual target pixels corrected; both restored continuations/full close/effect not established",
+    "3": "partial: guardian Load immediate recovery supported; Save immediate retry absent; guardian-only refusals unexecuted"
+  },
+  "artifact": {
+    "path": "runs/c255-acq-20261116T111518Z-22256-509600/guardian-save.json",
+    "size": 2896,
+    "sha256": "49b9d5d3c76985398b7973d2bf9d861d87c89d3cfbb0887067a49045f3c3d2ee",
+    "boundary_path": "runs/c255-acq-20261116T111518Z-22256-509600/save-shots/boundary.json",
+    "actual_resume_png_read": "runs/c255-acq-20261116T111518Z-22256-509600/guardian-resume-shots/01-guardian-resume.png"
+  },
+  "source_commit_read": "9a62f8709b074ba5f570477f0360a045ea4671a3",
+  "source_findings": {
+    "graphical_reader_same_process": "tests/test_tk_journey_panel.py:367-379,499-509",
+    "writer_no_immediate_save_retry": "tests/test_tk_journey_panel.py:1049-1070",
+    "load_fault_and_immediate_retry": "tests/test_tk_journey_panel.py:1073-1097",
+    "same_window_no_restored_interaction": "tests/test_tk_journey_panel.py:1090-1103",
+    "common_schema16_negatives_not_guardian": "tests/test_journey_walk.py:420-447",
+    "reader_missing_per_effect_gates": "tests/test_tk_journey_panel.py:449-482"
+  },
+  "reviewer_ran_game_tests_builds_formatters_agents_git_mutation": false,
+  "parent_reported_tests": {
+    "gated": "5/5 53.627s",
+    "combined": "15 collected/4 UI skips/11 executed OK 71.570s"
+  },
+  "limits": [
+    "PORT_ONLY calculated widgets/callbacks",
+    "Inventory/Journal text",
+    "No native world-save/physical-input parity",
+    "Full suite unrun",
+    "Optimization UNMEASURED"
+  ],
+  "recorded_utc": "2026-11-16T11:24:26.083813+00:00"
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C254-r10-to-RE-C255",
+  "closed_cycle": "RE-C254",
+  "next_cycle": "RE-C255",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "acceptance_scope": "Original1/2 and substantive3 supported PORT_ONLY; original4 incomplete: detached installed-sink liveness and child action/capture counters reset before final assertion.",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C254-r10-close.md",
+  "review_sha256": "829e27d39bf8d35270d1574dfa366dc5539fd10642eb3adb352b751fe7fd541a",
+  "next_plan_sha256": "4b8fa75113c999e50a0245bf5f6646cf21122d016badd4aaeb3c3285a84b5cd9",
+  "global_plan_sha256": "2daa879e5f8b8b128883f641751d878981ca0f803c9796177c8c1370da3d5f8c",
+  "user_actions_sha256": "77eba13dead3a2759aa0d4c0ed4ff4892665ee8f99b69c53660eab0316012a44",
+  "reports_sha256": "5e8dd589674dde8ccfa4ae11cb28e9e54cb66822b1b2048fe047fbdb26e8b088",
+  "closure_path": "reviews/archive/RE-C254/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C254/task-plan-r10.md",
+      "sha256": "6200fdb9e6b5ab22e4ae240d86fd1fd5352d744d392d9e36aadf982806760191"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C254/iteration-reports.md",
+      "sha256": "53065d43345590311a029c6b1fd636a5d04b9e46ba483a92ee3b7cfea840b69a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C254/closure.json",
+      "sha256": "2841594640240310e6fe592a29aabc9dc212d3d0a47fd2d67ca9d919502af477"
+    }
+  ],
+  "iteration_range": [
+    2043,
+    2052
+  ],
+  "preserved_iterations": [
+    2043,
+    2044,
+    2045,
+    2046,
+    2047,
+    2048,
+    2049,
+    2050,
+    2051,
+    2052
+  ],
+  "next_iteration": 2053,
+  "next_review_by": 2056,
+  "successor_type": "graphical earned journey persistence",
+  "successor_N": 4,
+  "reviewer_verification_path": "reviews/archive/RE-C254/reviewer-verification-r10.json",
+  "reviewer_verification_sha256": "ac30914680e3c5d7a76481e3f8bdc984dbd3bd2208b119ab47c35739348edec7",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "d34b4cde9238322cca0436883ddf79bd45d49bc6c8613aca1b64352ec6b2bf4e",
+  "reporter_input_paths": [
+    "reviews/review-RE-C254-r10-close.md",
+    "reviews/archive/RE-C254/closure.json",
+    "reviews/archive/RE-C254/task-plan-r10.md",
+    "reviews/archive/RE-C254/iteration-reports.md",
+    "reviews/archive/RE-C254/reviewer-verification-r10.json",
+    "evidence/product-iteration-2052.json"
+  ],
+  "recommended_state_alignment": "Keep Iteration2052 and full searchable STATE/history/lesson high-water. Record C254 CLOSED PARTIAL finalr10 at2043–2052/ten COMPLETED starts, final interval1/1, ceiling10/10; late2043/2051 preserved. Original1/2 and substantive3 supported PORT_ONLY,4 incomplete. Append2052 correction: action/capture patches installed, setup zero assertions precede detached manual probes; child creates new sinks after patch removal and resets action/capture before print/any/parent assertion. Installed-sink positive control unproved, not a measured guarantee. Direct entry/dead helper fixed. Keep canonical evidence/reports unchanged, harness/mock/callback/native limits explicit. Sole NEXT: RE-C255 r1/G5/N4 next2053/review by2056 before2057 — NEW graphical schema16 Save/Load/same-document distinct Tk resume/priest/Restart; no old C254 proof finalizer. Verify bridge and transition, align STATE, activate, then wait for ONE verified C254 closed-cycle reporter before RE.",
+  "application": "Default independently verifies bridge exact role/definition/identity/success/actual usage/nonempty result; verify-transition, STATE alignment, activate, then ONE verified closed-cycle reporter. Review receipt alone is not specialist-execution proof. No next RE while pending gates remain.",
+  "recorded_utc": "2026-11-16T06:08:21.154850+00:00"
+}

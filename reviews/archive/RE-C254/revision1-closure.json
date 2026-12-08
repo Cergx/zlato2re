@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C254",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2042,
+  "review_baseline": 2042,
+  "review_budget": 5,
+  "iteration_range": [
+    2043,
+    2043
+  ],
+  "revision_iteration_range": [
+    2043,
+    2043
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2043
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "final_interval_iteration_ids": [
+    2043
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "late_begin_disclosed": true,
+  "durable_starts": [
+    {
+      "iteration": 2043,
+      "iteration_id": "Iteration2043",
+      "cycle_id": "RE-C254",
+      "started_utc": "2026-11-16T04:22:39.747604+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2043,
+      "iteration_id": "Iteration2043",
+      "cycle_id": "RE-C254",
+      "outcome": "completed",
+      "body_sha256": "75b7dc59de5bf458d07eef27eeb5076da0a44930bfe94a5e893850f2ae77b2fb"
+    }
+  ],
+  "next_iteration": 2044,
+  "next_N": 3,
+  "next_review_baseline": 2043,
+  "next_review_by": 2046,
+  "review_path": "reviews/review-RE-C254-r1.md",
+  "review_sha256": "40a88f880e575bb7ed80ece04421cd7957d8468057bf39bc14dc4f4e57d8d7ee",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C254/task-plan-r1.md",
+      "sha256": "cbf41f6e98df7cf8e7be383f777b0c19d8f04e3f29eed585411af1b8bf53ee50"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C254/iteration-reports-before-r2.md",
+      "sha256": "31ceb461356b20e17987ac8b49b1048fc55b30df166bc848af0cf176d4e5d780"
+    }
+  ],
+  "original_acceptance": {
+    "1": "partial: additional Toplevel, original main owner/Kotar mutators retained",
+    "2": "panel behavior and five-field test join supported; ordinary-launch integration partial",
+    "3": "restart and pre-scene refusal/retry supported; frame/control publication incomplete",
+    "4": "parent narrow passes reported; explicit desktop gates absent in supplied Tk test"
+  },
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-16T04:25:05.428793+00:00"
+}

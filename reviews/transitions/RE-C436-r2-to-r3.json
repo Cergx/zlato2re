@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C436-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C436",
+  "next_cycle": "RE-C436",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2525,
+  "baseline_iteration": 2519,
+  "next_iteration": 2526,
+  "review_by_iteration": 2527,
+  "preserved_iterations": [2520, 2521, 2522, 2523, 2524, 2525],
+  "review_path": "reviews/review-RE-C436-r2.md",
+  "review_sha256": "ba2eb3b32d10ca6abac516924ee012558838366dc00b875390200a8b5fd941da",
+  "disposition_path": "reviews/archive/RE-C436/revision-r2-to-r3.json",
+  "disposition_sha256": "f5de4ef22cca71ae4ec76eb845df747265b79ffdb26cd3823088949a5240e37e",
+  "pre_revision_path": "reviews/transitions/RE-C436-r2-to-r3.pre-revision.json",
+  "pre_revision_sha256": "d2dc78f6737d229194e38dbb599fa1944bde4f16759aa95a095ac023aa67c5c6",
+  "next_plan_sha256": "d35e75d3044ef49c1e9718c8e0d4964d4d25cd04c3f09ec9b53b795be7c12414",
+  "global_plan_sha256": "5f74ca81f3e53e1047d704d7f9f8f3e0b666fe6d7604257ba91fb37ffbb45552",
+  "user_actions_sha256": "cafd107ce34d259c7694864d631ccafa30062fa3a6f00772d57aea729c68a2ea",
+  "reports_sha256": "4209d57121ef947e91da53934184862ece75b9d1479f79761eab772ac9736e01",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C436/task-plan-r2.md",
+      "sha256": "c5aa299554d0a635e009a51c2c8561e5c83438340d1d2a072d43673dd3b06a27"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C436/iteration-reports-r2.md",
+      "sha256": "7a95f79ed95d95bd918b5c20b1a0e7a0b0b25fa7099e62eff2c02d8ddbee0dd4"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C436/revision-r2-to-r3.json",
+      "sha256": "f5de4ef22cca71ae4ec76eb845df747265b79ffdb26cd3823088949a5240e37e"
+    }
+  ],
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and record the pending RE-C436 review. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C436-r2-to-r3.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2520-2525, every immutable finish body and the r2 archives. Recheck STOP, ownership and live workflow gates before begin2526; review by2527.",
+  "recommended_state_alignment": "Keep Iteration:2525, mode, STOP/owner/roles and searchable STATE. Record RE-C436 r2 reviewed PARTIAL at6/10 (PORT_ONLY), canonical starts/reports2520-2525 all partial, no failed/interrupted/unfinished IDs, acceptance_met:false and project_complete:false. Retain the single Journey inventory Toplevel, retired main-panel controls/preview twin, real Entry/button ordinal1 selection, invalid9:9 refusal with status/session equality and same-row retry, paid Commander consumer and fresh C436 process/source-hash manifest. Record that product input_play.py is unchanged at84e8bb039b7e..., tests/test_tk_journey_panel.py is5e18e2cc4e58a..., and r2 added failed-Load ownership window/rows/selector/detail/checkpoint assertions that remain unexecuted because live reruns were refused at idle88.6s and44.3s before Tk root. Record verified r2-to-r3 revise_approach receipt, review baseline2525, N2, starts2520-2525 preserved6/10, next2526 and review by2527. Set sole Current NEXT to RE-C436 r3/G3/N2: background-safe selector/lifecycle assertion finalization, then one consolidated operator-away gated final-byte visible-panel/paid/C301 run and complete joined ownership-Toplevel artifact. PORT_ONLY; first missing predicate remains green final-byte visible-panel. No activation, REPORTS reset or reporter."
+}

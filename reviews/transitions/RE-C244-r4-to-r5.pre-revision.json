@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C244",
+  "current_revision": 4,
+  "next_revision": 5,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "iteration_range": [
+    2018,
+    2023
+  ],
+  "preserved_iterations": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "review_baseline": 2023,
+  "review_budget": 3,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C244/task-plan-r4.md",
+      "sha256": "456c1dc0a8d1a9541bc05dda6cbca897a9ee6ae204c6e57b9f5b4e2600c829fe"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C244/iteration-reports-before-r5.md",
+      "sha256": "846153e1ded96cb2c658f58910dcffdafac5244528acf48246adbd835b2c20c0"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C244/global-plan-before-r5.md",
+      "sha256": "bd5eae81bb54d8c7b2aa530742046078cdfb2fe47d08f74d8c5884ff942373c4"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C244/user-actions-before-r5.md",
+      "sha256": "4b4628c0227ca94dd199376f8b2d42a21138f8dddb2b46d5b0d2890414c4c0b0"
+    }
+  ],
+  "original_live_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "456c1dc0a8d1a9541bc05dda6cbca897a9ee6ae204c6e57b9f5b4e2600c829fe",
+    "AUTONOMOUS_RE_REPORTS.md": "846153e1ded96cb2c658f58910dcffdafac5244528acf48246adbd835b2c20c0",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "bd5eae81bb54d8c7b2aa530742046078cdfb2fe47d08f74d8c5884ff942373c4",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "4b4628c0227ca94dd199376f8b2d42a21138f8dddb2b46d5b0d2890414c4c0b0",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "80e50bb585ccc01534598f15fb367c680179133bdb8a05f2aea0e37dcf6bd297"
+  },
+  "unowned_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "121c1100539444900feabd47e0c94e29830eea2b85f9864977431e42d422bac3",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "68980b4bbd187cd2b09c46fcffd597d464100dec0f94df2c12a34220c135c0b5",
+    "reviews/workflow-status.json": "029ded1edb9fae176a6122d63a01a0478305fba396411906b80aa6ced7ed3f7a",
+    "replay/placed_session.py": "12d75046279c90aa44080523ca6509dbfd47f6e5d0e9f67a226e4cae1024eea0",
+    "replay/placed_terminal.py": "2d7ffa6880170beebaf26b56225d64c89ec7ae592f747f3f4796b1fd16dcc9b4",
+    "tests/test_native_diary_root_group.py": "138aba8764606506b8ac93d1af4581035686b6e21e7b11748759460b6e72aa5c",
+    "evidence/product-iteration-2022.json": "d157a59ac4a79db7c4be5318b6ea229a2a48df12b0445ae2d7b794af851e269a",
+    "evidence/product-iteration-2023.json": "ecbb2b869ff38ef8314960da8e4e7a222285c9b320e3dc53347eff1307eeb6e8"
+  },
+  "application": "No reset/close/reporter. Parent verifies bridge and verify-revision, aligns STATE, then revise. Preserve all canonical start/report bytes.",
+  "recorded_utc": "2026-11-15T11:27:57.091018+00:00"
+}

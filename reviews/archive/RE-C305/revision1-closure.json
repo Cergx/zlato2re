@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C305",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2171,
+  "old_review_baseline": 2171,
+  "old_review_budget": 3,
+  "review_baseline": 2172,
+  "review_budget": 2,
+  "iteration_range": [2172, 2172],
+  "interval_iterations": [2172],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2172],
+  "outcomes": {"2172": "completed"},
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Criteria 1 and 3 are supported. Criterion 2 remains partial: prepare_journey_panel transfers l1_2 marker boxes from the destroyed window into fresh l1_3 stale hit testing. The actual click handler can refuse a ground click for an exit from a closed panel. Scope the existing marker history to the owning window and verify the fresh click on the same launcher.",
+  "review_path": "reviews/review-RE-C305-r1.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C305/task-plan-r1.md","sha256":"df14e303763f13fb8a22904dcb405d5cbfd22f6ea68618aebd378fc7aca56b5e"},
+    {"kind":"reports","path":"reviews/archive/RE-C305/iteration-reports-r1.md","sha256":"26b4d6ef65a2d1616a4f4f6fbabbe56175b888b0b4ad066ff7e6d48f1ba1d597"}
+  ]
+}

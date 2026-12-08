@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C273",
+  "revision": 1,
+  "iteration": 2092,
+  "recorded_utc": "2026-11-17T13:37:38.806969+00:00",
+  "method": "Read-only source, canonical evidence, retained JSON parsing/equality and three actual PNG inspections; workflow status only. No tests/runtime/builds/agents/git mutation.",
+  "stages_path": "runs/c255-acq-20261117T133413Z-14008-405300/actor-marker-shots/stages.json",
+  "stages_sha256": "2ed67a4912b67acb52bab63585bbf6266c8b4bd149f8ca2e19e66867df52da99",
+  "stage_count": 10,
+  "recorded_pair_equal": {
+    "before_fault/after_fault": true,
+    "open_page_before/open_page_after": true
+  },
+  "selection_not_in_projection": true,
+  "source_inference": "Marker stores actor_choice before action; session rollback does not restore panel actor_choice. Initial renderer clears choice. No live actor_choice measurement supplied.",
+  "missing_mapping_fields": [
+    "event coordinates",
+    "image offset",
+    "widget/client rectangles",
+    "label bounds",
+    "delivered target identity"
+  ],
+  "criteria": {
+    "1": "operationally supported PORT_ONLY; original geometry retention incomplete",
+    "2": "substantive route supported; post-priest complete earned comparison unretained",
+    "3": "partial: hidden panel selection mutation outside fault rollback and absent observation"
+  },
+  "evidence_path": "evidence/product-iteration-2092.json",
+  "evidence_sha256": "bef8f8953b249858648a398a5fc1a7f9278e8d628573045005244a61446ab169",
+  "images_inspected": [
+    "01-markers.png",
+    "03-kotar-page.png",
+    "05-priest-page.png"
+  ],
+  "optimization": "UNMEASURED"
+}

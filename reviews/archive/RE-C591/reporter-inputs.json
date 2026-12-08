@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C591",
+  "transition_receipt": "reviews/transitions/RE-C591-to-RE-C592.json",
+  "dispatch_only_after": "Default independently verifies and binds the strategist bridge, verifies this transition, aligns STATE at 2683 and activates C592 for accounting only. Dispatch exactly one C591 reporter with a freshly sampled parent-clock recorded_utc; verify and acknowledge it or keep it pending. No C592 result or successor execution.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {"path": "reviews/archive/RE-C591/closure.json", "sha256": "5ca670d087fc3bbf5839d0fce1cb2b34faaef0f7f1d194a98936f148823bda58"},
+    {"path": "reviews/review-RE-C591.md", "sha256": "3c12df621f3824e7e571272ebcb8e841608f7ef50205d7748e444ad1320efcba"},
+    {"path": "reviews/archive/RE-C591/task-plan-r1.md", "sha256": "46684c3ff37ed7587600b3c903fec89bed4fbd3e909df9ba366352f96993fdab"},
+    {"path": "reviews/archive/RE-C591/iteration-reports.md", "sha256": "60b0ee4a3a8b0dab23ed3b1a7e5af85deeb28fc43ed376b34de75dad531bd5a3"},
+    {"path": "evidence/product-iteration-2683.json", "sha256": "13daf4c253ff90a622e321afa88dc540d5b420d59312e47e1093a739129edac3"},
+    {"path": "runs/iteration2683-c591/live/result.json", "sha256": "11ad8013913a0623aee0cc1487d9432f749cbd7884a1d184e0e29d0585f23ae2"},
+    {"path": "runs/iteration2683-c591/live/turn-observer/hits.jsonl", "sha256": "af6243d2b938b54e94fca31261f5b3b5533404f4331f2bcbee9caba4bb9fd414"},
+    {"path": "runs/iteration2683-c591/offline.log", "sha256": "63c05d271076ef43ed8714bc88cbda9d3ce2c295f70d0eca7805b3a845b19de8"},
+    {"path": "runs/iteration2683-c591/build-pins.json", "sha256": "4977f1c0e42e36af9ff637301f487b7d9273e637c62000d02c1fd9d36261c2f8"}
+  ],
+  "required_report_content": [
+    "One short Russian result: RE-C591 r1/G3 closed partial, iteration 2683 (1/1); link the review and evidence. Use fresh parent-clock recorded_utc from the dispatch assignment verbatim.",
+    "One in-place native session, zero launches or reloads; already-live combat admitted. The observer refused before READY due to breakpoint state already present after C589's forced observer exit. No gestures, keys/Space, shots, hostility probe, Ilon response or same-call equipment join. Later read-only sample: 20/20 threads clean, clearing mechanism not established; no retry. Saves/census unchanged, game and DXWnd left open; no observer remained.",
+    "Unknown-ammo and carried-shot handling qualified offline only (17 strike branches, 11 resume tests; battery zero failures). No new port gameplay, port admission, PORT_ONLY acceptance, parity or measured speedup.",
+    "Separate measured phase times from closure.json: prep 584.104 s including 150 s quiet window; live session 4.611 s; iteration closing 146.734 s from session end to canonical finish (pre-reset REPORTS write mtime, excludes review/activation/reporting). Iteration tokens unavailable.",
+    "After the sole C591 result, C592 is an administrative pause: zero starts, sessions, carry-over or own result. No retry, relaunch, successor execution or /loop."
+  ]
+}

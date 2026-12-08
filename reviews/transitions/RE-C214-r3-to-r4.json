@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C214-r3-to-r4",
+  "cycle_id": "RE-C214",
+  "next_cycle": "RE-C214",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 3,
+  "next_revision": 4,
+  "baseline_iteration": 1934,
+  "old_review_baseline": 1936,
+  "review_baseline": 1937,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1935,
+    1936,
+    1937
+  ],
+  "cycle_started_iterations": 3,
+  "remaining_ceiling_starts": 7,
+  "next_iteration": 1938,
+  "review_by_iteration": 1940,
+  "review_path": "reviews/review-RE-C214-r3.md",
+  "review_sha256": "b236a7fe7062c978dcd86cd3c71433be99fdb3ea0e911d1eef6554bd7ef67041",
+  "next_plan_sha256": "839fa1e25282bae0eeeb37e38067ed831c3900eec4962fb31bdfe3e18e764a79",
+  "global_plan_sha256": "d1a0f7886e3bc94c896bc06d5c467f57af4b8f5719262ee5e703db71a92597c0",
+  "user_actions_sha256": "d59ddfcb1878feb948fe9cb4a623ef356e1c97c0dd550123994d155588e02fc0",
+  "reports_sha256": "db4d22c6715854c9278a52136179c0e3469efdae0e6f316e08c3bb0a99e7afb8",
+  "disposition_path": "reviews/archive/RE-C214/revision3-closure.json",
+  "disposition_sha256": "1fbe2459a6a678358390eb2acc5e39140ee3f5151c8d7ebc79288aa2af79bece",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C214/task-plan-r3.md",
+      "sha256": "ca77ed3cec3032611f04ae7724d84715c0a3c2a97d95155e66392f0c03bdf443"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C214/iteration-reports-before-r4.md",
+      "sha256": "d2e495256c6ae7e4985315737b8128939f35f7df11f0903406b127c89e9775ca"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C214/revision3-closure.json",
+      "sha256": "1fbe2459a6a678358390eb2acc5e39140ee3f5151c8d7ebc79288aa2af79bece"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C214/global-plan-before-r4.md",
+      "sha256": "e80799b6fccae83801a28cf318b68612dffdd45fcaf7ca1b38cbded8c379b895"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C214/user-actions-before-r4.md",
+      "sha256": "4440a7ec01d6266c52b59ddf24d80afedafb8a002773fcc438e10de3c2a7abf6"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C214/reviewer-verification-r3.json",
+  "audit_sha256": "4d3948ca5a2467154fbc6b4f9bd11eb7226d4fda49a7804a286035262d157986",
+  "recovery_path": "reviews/transitions/RE-C214-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "7134302029f4d0a2c9797493fa4f13a06849cca1915fffdae1c8f912719cb9b8",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "126e9ce7e53ba70a886f08ec26e4c85c70f6c80cb4b0b349d449b77245b841d0",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md (metadata only)",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md (prepend only)",
+    "reviews/review-RE-C214-r3.md",
+    "reviews/archive/RE-C214/task-plan-r3.md",
+    "reviews/archive/RE-C214/iteration-reports-before-r4.md",
+    "reviews/archive/RE-C214/global-plan-before-r4.md",
+    "reviews/archive/RE-C214/user-actions-before-r4.md",
+    "reviews/archive/RE-C214/reviewer-verification-r3.json",
+    "reviews/archive/RE-C214/revision3-closure.json",
+    "reviews/transitions/RE-C214-r3-to-r4.pre-revision.json",
+    "reviews/transitions/RE-C214-r3-to-r4.json"
+  ],
+  "recommended_state_next": "RE-C214 r4/G5/N3;baseline1934/review1937,cycle3/10,next1938/review by1940;TASK_PLAN/review-r3. Preserve1935–1937/history/lessons/report bodies. Local geometry and captured-hook restoration FIXED. First-Load hook assignment is source-derived unobserved; cache-null not raw observation. Remaining discriminating real-preparation regression and complete declared state/A+B/payload-path/guarded envelope. R3 new-dir provenance preserved; r1 raw loss remains. No reporter/reset; desktop paused.",
+  "parent_required": "Independently verify exact bridge role/identity/success/actual usage/nonempty result;verify-revision,align compact STATE/sole NEXT,revise NOT activate. No new-cycle reporter. Durable begin before next substantive work; NEW correct-iteration output directory; no inherited P552 harness rollback. Receipt does not attest role execution.",
+  "unresolved_blocker": "No user-only blocker. Original groups1/3/4 remain incomplete; same-cycle executable correction specified.",
+  "recorded_utc": "2026-11-12T07:25:42.378367+00:00"
+}

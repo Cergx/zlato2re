@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C264",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "recorded_utc": "2026-11-17T07:38:18.949495+00:00",
+  "dispatch_only_after": "Parent verifies bridge and transition, aligns STATE, activates; then ONE verified re-results-reporter through existing @task before C265 substantive work. Parent supplies fresh recorded_utc for dispatch; this archive timestamp is not the result marker timestamp.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C264-r2-close.md",
+      "sha256": "59fa5c5cc43240ef2672d14f4875cae75f03fc6bb3b5fae2000c9850f175bb6b"
+    },
+    {
+      "path": "reviews/archive/RE-C264/closure.json",
+      "sha256": "3520544f1d55027bcdcfff5f9b96867e8633a2e3a58c4aaacb6b2db7a047037b"
+    },
+    {
+      "path": "reviews/archive/RE-C264/task-plan-r2.md",
+      "sha256": "4736239363d941c7ec686c5bf96229e5c498dadc5dda1b217f14165c64b3656c"
+    },
+    {
+      "path": "reviews/archive/RE-C264/iteration-reports.md",
+      "sha256": "78e07d8ceddb1402a0ed0a1d8a7989576903fa4e427673754c0144e541eca01a"
+    },
+    {
+      "path": "reviews/archive/RE-C264/reviewer-verification-r2.json",
+      "sha256": "db03e57004a9724a5c79f8ea3ba897b06027a6fe5e354ea3c0b028e106e43afc"
+    },
+    {
+      "path": "evidence/product-iteration-2075.json",
+      "sha256": "1f71e3628fae6a9294e9656001577acffff2608e03da8972ccba0d90ff711064"
+    },
+    {
+      "path": "evidence/product-iteration-2076.json",
+      "sha256": "14e419c73e205a0d0cccd63546474fa0139d1f19d0d91fe8dffb7f9673153885"
+    }
+  ],
+  "facts": [
+    "TWO COMPLETED2075–2076 starts/report bodies preserved; C264 CLOSED PARTIAL finalr2, final interval2076=1/3, cycle2/10/eight unused ceiling starts. No failed/interrupted/late start recorded.",
+    "Shared current-exit producer and readonly widget-selected exact l1_3→L1_2→L1_1 handoffs, priest/current guardian2238 scalar3, keys/map/Inventory/Journal/Restart/fresh Kotar supported PORT_ONLY.",
+    "Independent retained JSON verifies all five progress fields through earned/arrival/priest/pre-onward/onward, then exactly guardian scalar addition; two selected/arrival PNGs inspected.",
+    "2076 expands actual Take rollback to actor/exit rows/error/choices/widget values/indexes; immediate identical Take after restored destination-prepared exit_rows fault now succeeds once, without second injected fault. Arrival no-selection refusal useful.",
+    "Correction2076: test snapshot still print_inspect19-key projection; no explicit actor/exit rows/error/choices/widget values/index/text or actual Player/session identity. Required nonempty actor choice absent; actor field blank in selected-exit PNG. Load/Restart selector populations unobserved. Thus original1 supported at finite scope,2/3 PARTIAL; code repair is not full retained acceptance proof.",
+    "Parent appends factual correction without rewriting canonical2075/2076 evidence/reports/raw. Preserve earlier2075 correction/tg_exit spelling and all prior verdicts; no C263 acceptance promotion.",
+    "C265 r1/G4/N3 is NEW same-session earned reverse journey L1_1→L1_2→L1_3/current interactions/nonduplication, not old selector or identity proof finalizer. l1_3 currently unsupported target; exact reverse entry/scene/footprint producer needed, no fresh placement substitute. First2077/review by2079 after activation/reporting only.",
+    "Parent reports gated5/5 86.931s; narrow9 collected/4 UI skips/5 executed OK28.367s. Reviewer read-only source/AST/JSON/PNG/archive verification only, no runtime/tests/build/research/agents/git mutation. Full suite unrun; UNMEASURED; project_complete:false; no user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only; strategist did not edit RESULTS_RU",
+  "transition_receipt": "reviews/transitions/RE-C264-r2-to-RE-C265.receipt.json"
+}

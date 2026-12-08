@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C309",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2176,
+  "review_baseline": 2176,
+  "review_budget": 3,
+  "iteration_range": [2177, 2177],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2177],
+  "final_interval_iteration_ids": [2177],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2177": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: next timer refusal after 5/25 steps now leaves STOPPED at [3786,583] with an expired first Tcl ID and a refusal status; same Go reaches page5224 and offered568 closes with earned progress retained. Full presentation and retry joins were not acquired.",
+  "criteria": {
+    "1": "Supported: actual positive first chunk, reached second registration with exact callable restoration, and pre-fix MOVING symptom with old ID recorded.",
+    "2": "Partial: stopped same XY/index, first Tcl ID expired, known second registration not delegated, no view/open event, checked progress and index stable through 1.6s; no direct image/scene/Player/reply widgets or mapped status join.",
+    "3": "Partial: same Go and offered priest reply work with unchanged tested progress; retry source identity and one arrival not directly asserted; retained old-index equality is stronger than the harness assertion."
+  },
+  "limits": "PORT_ONLY; per-effect desktop guards incomplete. No physical, native/captured admission, general timer parity or coverage of other motion kinds. Reported OK29.610s not rerun; optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C309-r1-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C309/task-plan-r1.md","sha256":"7f46ff7e5c281bca5c29f910b7c0e6625210d742a3ba071e01cec4b96831ae71"},
+    {"kind":"reports","path":"reviews/archive/RE-C309/iteration-reports.md","sha256":"2c213814ec8b328c7d63c82d3c2cd161232d0911c750a617502439a1156f7e24"}
+  ],
+  "successor": {"cycle_id":"RE-C310","revision":1,"baseline_iteration":2177,"N":3,"type":"Calculated Journey map-to-exit selection"}
+}

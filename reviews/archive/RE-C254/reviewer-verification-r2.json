@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C254",
+  "review_revision": 2,
+  "prepared_revision": 3,
+  "checks": {
+    "archives_byte_identical": true,
+    "canonical_start_report_tail_byte_identical": true,
+    "all_two_starts_reports_preserved": true,
+    "old_global_history_bytes_preserved": true,
+    "new_plan_reports_metadata_match": true,
+    "cycle_not_closed": true,
+    "reporter_not_requested": true
+  },
+  "current_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "11d2ca4cbf2e213f2cc4f2136ad045a4ac7d8f3ad10afff1ca3073154044d7e8",
+    "AUTONOMOUS_RE_REPORTS.md": "3f78665bd81eabbaa770a91965c2845c97e254768395769cc4e5705fd6234f22",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "24d89929740a6989d5500dbd64b0572f4b7eebcd406915c04bf5226faa765802",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "53abde1d6b48f00e5f21cde389cb62efb967c13b01b1a8a750f50b6da5a84068"
+  },
+  "verification_scope": "Read-only source/test/evidence and retained pixels; workflow status returned review_pending. No game, debugger, research, tests, builds, formatters or git mutation. Runtime behavior not re-executed. Parent must verify specialist bridge execution and apply revision.",
+  "review_path": "reviews/review-RE-C254-r2.md",
+  "recorded_utc": "2026-11-16T04:40:14.090963+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C283",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Parent verifies bridge and transition, aligns STATE and activates; dispatch one verified C283 reporter with fresh parent-clock recorded_utc before C284 work.",
+  "inputs": [
+    {"path": "reviews/review-RE-C283-r1-close.md", "sha256": "7b46c07b7c1e19bf32975ccf6f78d5f36c6b2549b088bfce19db470355213fc7"},
+    {"path": "reviews/archive/RE-C283/closure.json", "sha256": "3a445339feb52f7bc4b83196d27078bcfd28350b704d54724502f171b8e96d04"},
+    {"path": "reviews/archive/RE-C283/task-plan-r1.md", "sha256": "121a11f8a30e77c62fce0882c494535b93abee1930ee93838e7c1ba573f7de05"},
+    {"path": "reviews/archive/RE-C283/iteration-reports.md", "sha256": "549a863be77dd71897da43672b06a6d09df204cc0a979fd67a956f6702ae1e52"},
+    {"path": "evidence/product-iteration-2113.json", "sha256": "12b61d0f7f6c6bf34647becde95508d81565bde79b96ee400a1639bb60b19b6f"}
+  ],
+  "facts": [
+    "C283 COMPLETED at 2113, one completed start, finite PORT_ONLY; no previous partial cycle promoted.",
+    "During priest approach, Save snapshots (3690,487); os.replace fault preserves target bytes and token/after_id/position/detached receiver, exact restore and immediate retry; same token reaches page5224.",
+    "Stopped Load restores saved position without a page or MOVING token, followed by actual offered reply; saved document and recorded stages join committed values, owner, requests and diary. Those progress joins are not direct test assertions or a changed-progress challenge.",
+    "Load's identical-adopted-entry exception applies to any same-level current target, not specifically a speaker; packaged entry/geometry validation remains. Ground Save, Stop and Restart/fresh retained.",
+    "Parent reports held scenario OK 267.696s, including C278/C274; no benchmark or full-suite claim. Native movement/admission/world-save parity unproved; optimization UNMEASURED."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C283-r1-to-RE-C284.json"
+}

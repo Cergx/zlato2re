@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C463-to-RE-C464",
+  "closed_cycle": "RE-C463",
+  "next_cycle": "RE-C464",
+  "preimage_observed_utc": "2026-11-30T19:15:37.197544+00:00",
+  "workflow_observation_before_close": {
+    "cycle_id": "RE-C463",
+    "revision": 1,
+    "N": 3,
+    "review_baseline": 2604,
+    "cycle_hard_max": 10,
+    "counted_iterations": 2,
+    "iteration_ids": [2605, 2606],
+    "starts_since_review": 2,
+    "remaining_in_cycle": 8,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "decision": "execute",
+    "next_iteration": 2607,
+    "active_cycle": "RE-C463",
+    "review": null,
+    "stop_marker_present": false
+  },
+  "timestamp_note": "Host clock sampled directly; 2606's nominal archive marker is later than this sample. The late-reconciled marker is preserved, not re-dated or presented as a pre-work start.",
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f251e5a522c61a2b7938b7323484a60228a4926300290ab343b8f4e41bab9337",
+    "AUTONOMOUS_RE_REPORTS.md": "4ded11883a9630c8c8ca8d448254d9be480963ef2145bec95ce5eaf3513b1b21",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "1edd3a0baca5879989cbbfdf239ca7b670cc8fa453f669e00ce3f2ad117cc9df",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "8a42f2ad733875acf1550414df2dbef676000f601e93e0825244052ed9d9bbc2",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "e302e42ce07e089f583ee4b26f50d0af641357917bfe48838db68458e5d51df8"
+  },
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C463/task-plan-r1.md",
+    "reviews/archive/RE-C463/iteration-reports.md"
+  ],
+  "activation_performed": false,
+  "reporter_dispatched": false
+}

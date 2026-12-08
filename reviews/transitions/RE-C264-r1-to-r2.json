@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C264-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C264",
+  "next_cycle": "RE-C264",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2075,
+  "review_by_iteration": 2078,
+  "next_iteration": 2076,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2074,
+  "old_review_baseline": 2074,
+  "old_review_budget": 3,
+  "iteration_range": [
+    2075,
+    2075
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2075
+  ],
+  "late_begin_iterations": [],
+  "review_path": "reviews/review-RE-C264-r1.md",
+  "review_sha256": "076f21e99a1fef3c6c63e4692220b75c5f99c81630805209e3d281d7fe0448af",
+  "disposition_path": "reviews/archive/RE-C264/revision1-closure.json",
+  "disposition_sha256": "6c70d624aa27002692ffab9d05045831d9b1c7808631893b39e20e4cf4db2087",
+  "next_plan_sha256": "4736239363d941c7ec686c5bf96229e5c498dadc5dda1b217f14165c64b3656c",
+  "global_plan_sha256": "68f55c7896a1da300c918bd5adb894c45f70e17517c756c04ecfca101e7bd5eb",
+  "user_actions_sha256": "7892206a97e41139c7ca30846fdc2ed9a39e40da9cc5aaddeafd4aa22de49c44",
+  "reports_sha256": "5c07c4c2c17d8022ad57b3a1d7d7ded5167e682f8cb85c344a0c35b5fdbc0930",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "2836a9d20b430451b2e6fde524086f74fe5ef4c35282311806e48bd15e5c9aa4",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C264/task-plan-r1.md",
+      "sha256": "9b33bffbd46a641b52e4cdd407c30ef0af34c1fcd227ad562a7eb66424206a14"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C264/iteration-reports-through-2075.md",
+      "sha256": "10664f41ba31026a4d6efad06585a14ddd89074fcd52d6b799cf58db45d2ed29"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C264/revision1-closure.json",
+      "sha256": "6c70d624aa27002692ffab9d05045831d9b1c7808631893b39e20e4cf4db2087"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C264/global-plan-before-r2.md",
+      "sha256": "7ae88d48cbf415cacfe324ad914920c8946b7538430ce01450bad8a0f6ca988b"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C264/user-actions-before-r2.md",
+      "sha256": "92675dd0e89f384cb1dc2f813a9a7d8625832c52ba787281bcad8df105b8dbee"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C264-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "5411d1b24a18984c5d77f212002fb744bb7884726579b481774642e3a701eb10",
+  "reviewer_verification_path": "reviews/archive/RE-C264/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "8e5f246e3c93e4271cfe3204eb66f19a63c03d14f57a719fd34c635df9eeab17",
+  "acceptance": {
+    "1": "supported exercised PORT_ONLY",
+    "2": "partial: selector boundary/retirement/no-selection observations incomplete",
+    "3": "partial: incomplete selector restoration and intervening second fault before success"
+  },
+  "parent_required": "Verify bridge exact role/definition identity/success/actual usage/nonempty result; verify-revision; factual STATE/NEXT alignment; revise NOT activate/verify-transition. No reporter or begin before gates pass. This receipt is not role-execution proof.",
+  "recommended_state_alignment": "Keep Iteration2075 and its COMPLETED start/report, full searchable STATE/lesson high-water and canonical2075 evidence/report/raw bytes. Append factual review correction: Take rollback restores choice dictionaries/exit values/index but not actor rows/error/widget values/current/text or exit_rows after destination actor refresh; print_inspect/photo/choice-ID comparisons omit selectors/actual Player identity. Source fault is followed by injected compose fault before success, so eventual not immediate successful retry. Correct single tb_exit typo to retained tg_exit_L1_2.scr. C264 remains OPEN r1->r2, baseline2074/cycle1/10/nine ceiling starts; criterion1 exercised PORT_ONLY,2/3 incomplete. Pending NEXT: verify bridge/verify-revision/revise; after apply: C264 r2/G4/N3, review_baseline2075, next2076/review by2078 before2079, coherent selected-exit selector publication and direct same-Take recovery/current rows. No activation/report reset/new cycle/reporter; previous verdicts frozen; full suite unrun/UNMEASURED/project_complete:false.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C264-r1.md",
+    "reviews/archive/RE-C264/task-plan-r1.md",
+    "reviews/archive/RE-C264/iteration-reports-through-2075.md",
+    "reviews/archive/RE-C264/global-plan-before-r2.md",
+    "reviews/archive/RE-C264/user-actions-before-r2.md",
+    "reviews/archive/RE-C264/reviewer-verification-r1.json",
+    "reviews/archive/RE-C264/revision1-closure.json",
+    "reviews/transitions/RE-C264-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C264-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-17T07:24:50.150904+00:00"
+}

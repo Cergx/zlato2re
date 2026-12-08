@@ -1,0 +1,1377 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C276",
+  "revision": 1,
+  "recorded_utc": "2026-11-17T15:03:29.103641+00:00",
+  "method": "Read-only source, accounting and retained artifact inspection. No game/tests/builds/agents or git mutation.",
+  "stage_path": "runs/c255-acq-20261117T145911Z-16568-543100/exit-marker-shots/stages.json",
+  "stage_sha256": "703a7f06c3669581d372c7e4bd7fb009bd6bde3d7b13d3a835a69c0b1e19b3f0",
+  "stage_count": 22,
+  "stages": [
+    {
+      "stage": "start",
+      "level": "l1_3",
+      "walker": [
+        3354,
+        643
+      ],
+      "page": null,
+      "motion": {
+        "state": null,
+        "source": null,
+        "endpoint": null,
+        "index": null,
+        "runs": null,
+        "after_id": null,
+        "events": null,
+        "reason": null
+      }
+    },
+    {
+      "stage": "motion_moving_1",
+      "level": "l1_3",
+      "walker": [
+        3342,
+        643
+      ],
+      "page": null,
+      "motion": {
+        "state": "MOVING",
+        "source": [
+          3354,
+          643
+        ],
+        "endpoint": [
+          3306,
+          643
+        ],
+        "index": 1,
+        "runs": [
+          [
+            -1,
+            0,
+            4
+          ]
+        ],
+        "after_id": "after#2",
+        "events": [
+          {
+            "endpoint": [
+              3306,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3354,
+              643
+            ],
+            "step_count": 4
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3342,
+              643
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "motion_moving_2",
+      "level": "l1_3",
+      "walker": [
+        3330,
+        643
+      ],
+      "page": null,
+      "motion": {
+        "state": "MOVING",
+        "source": [
+          3354,
+          643
+        ],
+        "endpoint": [
+          3306,
+          643
+        ],
+        "index": 2,
+        "runs": [
+          [
+            -1,
+            0,
+            4
+          ]
+        ],
+        "after_id": "after#3",
+        "events": [
+          {
+            "endpoint": [
+              3306,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3354,
+              643
+            ],
+            "step_count": 4
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3342,
+              643
+            ]
+          },
+          {
+            "event": "step",
+            "index": 2,
+            "xy": [
+              3330,
+              643
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "motion_action_refused",
+      "level": "l1_3",
+      "walker": [
+        3318,
+        643
+      ],
+      "page": null,
+      "motion": {
+        "state": "MOVING",
+        "source": [
+          3354,
+          643
+        ],
+        "endpoint": [
+          3306,
+          643
+        ],
+        "index": 3,
+        "runs": [
+          [
+            -1,
+            0,
+            4
+          ]
+        ],
+        "after_id": "after#4",
+        "events": [
+          {
+            "endpoint": [
+              3306,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3354,
+              643
+            ],
+            "step_count": 4
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3342,
+              643
+            ]
+          },
+          {
+            "event": "step",
+            "index": 2,
+            "xy": [
+              3330,
+              643
+            ]
+          },
+          {
+            "event": "step",
+            "index": 3,
+            "xy": [
+              3318,
+              643
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "motion_stopped",
+      "level": "l1_3",
+      "walker": [
+        3306,
+        643
+      ],
+      "page": null,
+      "motion": {
+        "state": "STOPPED",
+        "source": [
+          3306,
+          643
+        ],
+        "endpoint": [
+          3318,
+          643
+        ],
+        "index": 0,
+        "runs": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3318,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3306,
+              643
+            ],
+            "step_count": 1
+          },
+          {
+            "event": "stop",
+            "reason": "stopped by user",
+            "xy": [
+              3306,
+              643
+            ]
+          }
+        ],
+        "reason": "stopped by user"
+      }
+    },
+    {
+      "stage": "ground_moved",
+      "level": "l1_3",
+      "walker": [
+        3318,
+        643
+      ],
+      "page": null,
+      "motion": {
+        "state": "REACHED",
+        "source": [
+          3306,
+          643
+        ],
+        "endpoint": [
+          3318,
+          643
+        ],
+        "index": 1,
+        "runs": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3318,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3306,
+              643
+            ],
+            "step_count": 1
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3318,
+              643
+            ]
+          },
+          {
+            "event": "reached",
+            "index": 1,
+            "xy": [
+              3318,
+              643
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "after_blocked_ground",
+      "level": "l1_3",
+      "walker": [
+        3318,
+        643
+      ],
+      "page": null,
+      "motion": {
+        "state": "REACHED",
+        "source": [
+          3306,
+          643
+        ],
+        "endpoint": [
+          3318,
+          643
+        ],
+        "index": 1,
+        "runs": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3318,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3306,
+              643
+            ],
+            "step_count": 1
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3318,
+              643
+            ]
+          },
+          {
+            "event": "reached",
+            "index": 1,
+            "xy": [
+              3318,
+              643
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "open_ground_refused",
+      "level": "l1_3",
+      "walker": [
+        3342,
+        643
+      ],
+      "page": 16546,
+      "motion": {
+        "state": "REACHED",
+        "source": [
+          3306,
+          643
+        ],
+        "endpoint": [
+          3318,
+          643
+        ],
+        "index": 1,
+        "runs": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3318,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3306,
+              643
+            ],
+            "step_count": 1
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3318,
+              643
+            ]
+          },
+          {
+            "event": "reached",
+            "index": 1,
+            "xy": [
+              3318,
+              643
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "open_after",
+      "level": "l1_3",
+      "walker": [
+        3342,
+        643
+      ],
+      "page": 16546,
+      "motion": {
+        "state": "REACHED",
+        "source": [
+          3306,
+          643
+        ],
+        "endpoint": [
+          3318,
+          643
+        ],
+        "index": 1,
+        "runs": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3318,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3306,
+              643
+            ],
+            "step_count": 1
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3318,
+              643
+            ]
+          },
+          {
+            "event": "reached",
+            "index": 1,
+            "xy": [
+              3318,
+              643
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "earned",
+      "level": "l1_3",
+      "walker": [
+        3342,
+        643
+      ],
+      "page": null,
+      "motion": {
+        "state": "REACHED",
+        "source": [
+          3306,
+          643
+        ],
+        "endpoint": [
+          3318,
+          643
+        ],
+        "index": 1,
+        "runs": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3318,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3306,
+              643
+            ],
+            "step_count": 1
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3318,
+              643
+            ]
+          },
+          {
+            "event": "reached",
+            "index": 1,
+            "xy": [
+              3318,
+              643
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "before_ground_fault",
+      "level": "l1_3",
+      "walker": [
+        3342,
+        643
+      ],
+      "page": null,
+      "motion": {
+        "state": "REACHED",
+        "source": [
+          3306,
+          643
+        ],
+        "endpoint": [
+          3318,
+          643
+        ],
+        "index": 1,
+        "runs": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3318,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3306,
+              643
+            ],
+            "step_count": 1
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3318,
+              643
+            ]
+          },
+          {
+            "event": "reached",
+            "index": 1,
+            "xy": [
+              3318,
+              643
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "earned_ground_failure",
+      "level": "l1_3",
+      "walker": [
+        3354,
+        643
+      ],
+      "page": null,
+      "motion": {
+        "state": "STOPPED",
+        "source": [
+          3342,
+          643
+        ],
+        "endpoint": [
+          3366,
+          643
+        ],
+        "index": 1,
+        "runs": [
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3366,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3342,
+              643
+            ],
+            "step_count": 2
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3354,
+              643
+            ]
+          },
+          {
+            "error": "injected ground execution failure",
+            "event": "failure",
+            "index": 1,
+            "xy": [
+              3354,
+              643
+            ]
+          }
+        ],
+        "reason": "injected ground execution failure"
+      }
+    },
+    {
+      "stage": "earned_ground_retry",
+      "level": "l1_3",
+      "walker": [
+        3366,
+        643
+      ],
+      "page": null,
+      "motion": {
+        "state": "REACHED",
+        "source": [
+          3354,
+          643
+        ],
+        "endpoint": [
+          3366,
+          643
+        ],
+        "index": 1,
+        "runs": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3366,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3354,
+              643
+            ],
+            "step_count": 1
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3366,
+              643
+            ]
+          },
+          {
+            "event": "reached",
+            "index": 1,
+            "xy": [
+              3366,
+              643
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "after_exit_fault",
+      "level": "l1_3",
+      "walker": [
+        3366,
+        643
+      ],
+      "page": null,
+      "motion": {
+        "state": "REACHED",
+        "source": [
+          3354,
+          643
+        ],
+        "endpoint": [
+          3366,
+          643
+        ],
+        "index": 1,
+        "runs": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3366,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3354,
+              643
+            ],
+            "step_count": 1
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3366,
+              643
+            ]
+          },
+          {
+            "event": "reached",
+            "index": 1,
+            "xy": [
+              3366,
+              643
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "arrived_l1_2",
+      "level": "l1_2",
+      "walker": [
+        3714,
+        463
+      ],
+      "page": null,
+      "motion": {
+        "state": "REACHED",
+        "source": [
+          3354,
+          643
+        ],
+        "endpoint": [
+          3366,
+          643
+        ],
+        "index": 1,
+        "runs": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3366,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3354,
+              643
+            ],
+            "step_count": 1
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3366,
+              643
+            ]
+          },
+          {
+            "event": "reached",
+            "index": 1,
+            "xy": [
+              3366,
+              643
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "ground_l1_2",
+      "level": "l1_2",
+      "walker": [
+        3738,
+        463
+      ],
+      "page": null,
+      "motion": {
+        "state": "REACHED",
+        "source": [
+          3714,
+          463
+        ],
+        "endpoint": [
+          3738,
+          463
+        ],
+        "index": 2,
+        "runs": [
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3738,
+              463
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3714,
+              463
+            ],
+            "step_count": 2
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3726,
+              463
+            ]
+          },
+          {
+            "event": "step",
+            "index": 2,
+            "xy": [
+              3738,
+              463
+            ]
+          },
+          {
+            "event": "reached",
+            "index": 2,
+            "xy": [
+              3738,
+              463
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "arrived_l1_1",
+      "level": "l1_1",
+      "walker": [
+        438,
+        544
+      ],
+      "page": null,
+      "motion": {
+        "state": "REACHED",
+        "source": [
+          3714,
+          463
+        ],
+        "endpoint": [
+          3738,
+          463
+        ],
+        "index": 2,
+        "runs": [
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3738,
+              463
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3714,
+              463
+            ],
+            "step_count": 2
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3726,
+              463
+            ]
+          },
+          {
+            "event": "step",
+            "index": 2,
+            "xy": [
+              3738,
+              463
+            ]
+          },
+          {
+            "event": "reached",
+            "index": 2,
+            "xy": [
+              3738,
+              463
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "guardian",
+      "level": "l1_1",
+      "walker": [
+        438,
+        520
+      ],
+      "page": null,
+      "motion": {
+        "state": "REACHED",
+        "source": [
+          3714,
+          463
+        ],
+        "endpoint": [
+          3738,
+          463
+        ],
+        "index": 2,
+        "runs": [
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3738,
+              463
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3714,
+              463
+            ],
+            "step_count": 2
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3726,
+              463
+            ]
+          },
+          {
+            "event": "step",
+            "index": 2,
+            "xy": [
+              3738,
+              463
+            ]
+          },
+          {
+            "event": "reached",
+            "index": 2,
+            "xy": [
+              3738,
+              463
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "restart_motion",
+      "level": "l1_1",
+      "walker": [
+        450,
+        520
+      ],
+      "page": null,
+      "motion": {
+        "state": "MOVING",
+        "source": [
+          438,
+          520
+        ],
+        "endpoint": [
+          462,
+          520
+        ],
+        "index": 1,
+        "runs": [
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "after_id": "after#13",
+        "events": [
+          {
+            "endpoint": [
+              462,
+              520
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              438,
+              520
+            ],
+            "step_count": 2
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              450,
+              520
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "restart_cancelled",
+      "level": "l1_3",
+      "walker": [
+        3354,
+        643
+      ],
+      "page": null,
+      "motion": {
+        "state": "STOPPED",
+        "source": [
+          438,
+          520
+        ],
+        "endpoint": [
+          462,
+          520
+        ],
+        "index": 1,
+        "runs": [
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              462,
+              520
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              438,
+              520
+            ],
+            "step_count": 2
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              450,
+              520
+            ]
+          },
+          {
+            "event": "stop",
+            "reason": "restart",
+            "xy": [
+              450,
+              520
+            ]
+          }
+        ],
+        "reason": "restart"
+      }
+    },
+    {
+      "stage": "fresh",
+      "level": "l1_3",
+      "walker": [
+        3366,
+        643
+      ],
+      "page": 12711,
+      "motion": {
+        "state": "REACHED",
+        "source": [
+          3354,
+          643
+        ],
+        "endpoint": [
+          3366,
+          643
+        ],
+        "index": 1,
+        "runs": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "after_id": null,
+        "events": [
+          {
+            "endpoint": [
+              3366,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3354,
+              643
+            ],
+            "step_count": 1
+          },
+          {
+            "event": "step",
+            "index": 1,
+            "xy": [
+              3366,
+              643
+            ]
+          },
+          {
+            "event": "reached",
+            "index": 1,
+            "xy": [
+              3366,
+              643
+            ]
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "stage": "close_motion",
+      "level": "l1_3",
+      "walker": [
+        3366,
+        643
+      ],
+      "page": null,
+      "motion": {
+        "state": "MOVING",
+        "source": [
+          3366,
+          643
+        ],
+        "endpoint": [
+          3342,
+          643
+        ],
+        "index": 0,
+        "runs": [
+          [
+            -1,
+            0,
+            2
+          ]
+        ],
+        "after_id": "after#15",
+        "events": [
+          {
+            "endpoint": [
+              3342,
+              643
+            ],
+            "event": "plan",
+            "index": 0,
+            "source": [
+              3366,
+              643
+            ],
+            "step_count": 2
+          }
+        ],
+        "reason": null
+      }
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2098,
+      "iteration_id": "Iteration2098",
+      "cycle_id": "RE-C276",
+      "started_utc": "2026-11-17T15:00:12.962978+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2098,
+      "iteration_id": "Iteration2098",
+      "cycle_id": "RE-C276",
+      "outcome": "completed",
+      "body_sha256": "0d74be706710352cdb0bc5eaf7de568216b20b90888506cbee808f45d1d25f67"
+    }
+  ],
+  "preserved_fault_fields_equal": {
+    "current_owner": true,
+    "committed_overrides": true,
+    "calculated_diary": true,
+    "calculated_diary_rows": true,
+    "quest_requests": true,
+    "scene_id": true,
+    "player_id": true,
+    "view_id": true,
+    "actor_choice": true,
+    "exit_choice": true,
+    "actor_selector": true,
+    "exit_selector": true
+  },
+  "fault_changed_receiver_fields": [
+    "ground_goal",
+    "markers_detached",
+    "photo_id",
+    "walker"
+  ],
+  "corrections": [
+    "Original route goal3306,643, not3318,643.",
+    "motion_stopped source3306,643 endpoint3318,643 index0: old route completed before replacement; Stop did not stop the old progressing route at3318.",
+    "01a image status is step2/4 XY3330,643; preceding stage is index1 XY3342,643. 01a2 image is step3/4 XY3318,643; preceding stage is index2 XY3330,643.",
+    "Later walk_run failure at3354 and immediate identical retry to3366 supported. Presentation-preparation failure path is not atomic by source inspection."
+  ],
+  "missing": [
+    "Retarget while old token is still MOVING with index < length at replacement command boundary.",
+    "Blocked/ambiguous retarget while active.",
+    "Actual empty choices Frame id and actual marker collection id in finite receiver.",
+    "Retained immediate pre-failing-step presented receiver.",
+    "Close observation beyond callback due time."
+  ],
+  "inspected_images": [
+    {
+      "path": "runs/c255-acq-20261117T145911Z-16568-543100/exit-marker-shots/01a-motion-moving-1.png",
+      "sha256": "7927aaabc69cc99c72d307efac724b875fd5e23e8c32288a935dff8c381d3625"
+    },
+    {
+      "path": "runs/c255-acq-20261117T145911Z-16568-543100/exit-marker-shots/01a2-motion-moving-2.png",
+      "sha256": "693952cf70bf80981a54591176bc852d310e51aa2dcf06d70d05ea543a49febe"
+    },
+    {
+      "path": "runs/c255-acq-20261117T145911Z-16568-543100/exit-marker-shots/01b-motion-stopped.png",
+      "sha256": "271eebd177213172e25b30ca7bab1dbfe92005529a23e87924960fd874b6d85b"
+    }
+  ],
+  "parent_reported_verification": {
+    "changed_scenario_seconds": 40.355,
+    "affected_three_seconds": 73.716,
+    "full_suite_rerun": false
+  },
+  "optimization": "UNMEASURED",
+  "acceptance_met": false,
+  "project_complete": false
+}

@@ -1,0 +1,7 @@
+# RE-C580 r1/G3 — Closed partial (2676, 1/1)
+
+**Game-confirmed.** One launch loaded `slot1` and entered combat 0.576 s after one released Space; hero turn was not established. The [live ledger](../runs/iteration2676-c580/live/result.json) records three load-menu clicks, zero scene clicks and no delivered operator LMB. The [feet hover](../runs/iteration2676-c580/live/10-hero-aim.png) stayed null for 1.5 s; 45 px higher, the [body hover](../runs/iteration2676-c580/live/10-hero-aim-body.png) confirmed Ilon’s live pointer and the driver signalled attack allowed. The manual LMB attempt coincided with teardown; the ack wait refused on operator activity. No shot or Server cost/branch/AP/bolt join. The tooltip shows 16 AP versus the driver’s configured 11, not a measured cost. Saves and checked settings were unchanged, scoped HKCU restored, and no game/DXWnd remained.
+
+**Offline only.** [Replay battery](../runs/iteration2676-c580/offline.log) and [build pins](../runs/iteration2676-c580/build-pins.json) support the exercised preflight, not shot acceptance. No new gameplay, PORT_ONLY behavior, parity or measured speedup. [Evidence](../evidence/product-iteration-2676.json).
+
+**Disposition.** Work through canonical finish: 643.562 s (live driver: 83.688 s); closing-to-ready timed separately in the [receipt](transitions/RE-C580-to-RE-C581.json). Report C580 once, then stay paused under C581 r1/G3 (both baselines 2676, schema-only N1, zero execution or carry-over). Conditional driver-click permission came after teardown; it is not permission to retry here.

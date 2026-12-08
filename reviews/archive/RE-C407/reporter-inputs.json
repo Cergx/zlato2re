@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C407",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify and activate RE-C408. Parent supplies a fresh recorded_utc; verify and acknowledge one RE-C407 result before begin2446.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C407-r1.md",
+      "sha256": "8ee808c70f1f0e9fae899f36131870786f0eaa548c70a54af83cd9688998bac1"
+    },
+    {
+      "path": "reviews/archive/RE-C407/task-plan-r1.md",
+      "sha256": "09cfe0f9c1bb8986beec91f9bbea37d4ce5c6568eb40fda6ac8c09af67e033fd"
+    },
+    {
+      "path": "reviews/archive/RE-C407/iteration-reports-r1.md",
+      "sha256": "b49a301cb100797eb5971db88917fc74c5734cad5dfc77755fdc681a8f976fad"
+    },
+    {
+      "path": "reviews/archive/RE-C407/closure.json",
+      "sha256": "4cc9406b66b1411b5a01e1e1d6758cdf955f1ede636b29ff211495e02084837b"
+    },
+    {
+      "path": "evidence/product-iteration-2444.json",
+      "sha256": "c4489afdb700dd597d5e33b233965689c31ff66eaec3928c4c842fec70109a95"
+    },
+    {
+      "path": "evidence/product-iteration-2445.json",
+      "sha256": "c20959b1f69f4c8d391f03673d9e83cee375cbce184dec25937f6a9ca2cff1cd"
+    },
+    {
+      "path": "runs/iteration2444-c407/finish-body.md",
+      "sha256": "2c049c222173971d7e6fb2543ff6561bbc3e1aede212acdf78cd01264ff27eff"
+    },
+    {
+      "path": "runs/iteration2445-c407/finish-body.md",
+      "sha256": "80e73cb11c3f4eee908595d14ceb62c5b028710a09a85632a2fc757b500b8664"
+    },
+    {
+      "path": "runs/iteration2445-c407/manifest.json",
+      "sha256": "268e3076bd47d76fd4bf3095c15897ef1a5104845f1a9b1b440c3655d135df26"
+    },
+    {
+      "path": "replay/dialogue_entry.py",
+      "sha256": "624832de89e38e52ef01ce10684b454b73b38ed829c5bd4ff8e622c2340f19ad"
+    },
+    {
+      "path": "replay/placed_session.py",
+      "sha256": "103838a2fae1c901c20623807e1446822543002f411f3ec2077dd19832fe194a"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "c37ea659604fe325bc2da32712810cfbdcefdbc5caab7aba39f83a4634d6ff31"
+    },
+    {
+      "path": "tests/test_c407_default_snapshot.py",
+      "sha256": "1fc1219fef14a7c1f6197801bde5366cb2cc0e63e8db6cb5238d08644cffcf29"
+    },
+    {
+      "path": "tests/test_c406_terminal_snapshot.py",
+      "sha256": "40bb60cfa71afedf1b85fed580c2695c31ba4c889690af3898efca9a8875409b"
+    },
+    {
+      "path": "tests/test_c406_placed_session_snapshot.py",
+      "sha256": "a0adde20a4a07142b35de0c320a1ecae33b1f44667d33fa89c9c02a6ccaed64d"
+    }
+  ],
+  "required_report_content": [
+    "RE-C407 final r1 CLOSED PARTIAL (PORT_ONLY); two canonical partial starts/reports2444–2445 count (2/10); link reviews/review-RE-C407-r1.md.",
+    "New executable port behavior: the narrowed L3_3/L3_1 ordinary PlacedSession path now loads one configured source snapshot by default, retains payload identity/file name and raises named PlacedSessionRefused on source failure. The focused P333 chain reaches page1283, reply10721/page544, commits shantazhist_povtor=3.0, re-opens4648 and consumes reply4649 with one set-tribes-relation; the recorded terminal subprocess reaches the same chain without --configured-source-snapshot. Recorded checks: 3 OK4.685s and 1 OK1.566s; commits 1df1a32cbf and cfee3a5d9b.",
+    "First missing predicate: default one-read admission remains an L3_3/L3_1 special case; the default no-area terminal selects RL_5 and still uses two configured reads, with no read-count assertion. Explicit session values, derived snapshot SHA-256, deep isolation, lifecycle reuse, terminal missing/ambiguous retry/source-change controls and flag retirement remain unaccepted. runs/iteration2445-c407/manifest.json is unittest-generated with hardcoded action labels, not a real terminal artifact; it omits the declared read/state/refusal/resource joins.",
+    "No native/captured/graphical parity, schema expansion or measured optimization. Next RE-C408 r1/G2/N3 targets the distinct default no-area RL_5 terminal consumer with one immutable snapshot and real subprocess refusal/retry/source-isolation proof. The C407 L3_3 lifecycle tail and C405 P333 movement tail remain parked. No user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C407-to-RE-C408.json"
+}

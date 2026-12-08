@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C286",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Parent verifies specialist bridge and transition, aligns STATE and activates; dispatch one verified C286 reporter with fresh parent-clock recorded_utc before C287 work.",
+  "inputs": [
+    {"path": "reviews/review-RE-C286-r2-close.md", "sha256": "e81bdf76ec59ee64db3e537784fe43383a8f5deace2f9d156e4089e09c2636f9"},
+    {"path": "reviews/archive/RE-C286/closure.json", "sha256": "283dbab9d52fb8df85b6348e6ccd58a06f978e374c63f4e5c9114e3302716159"},
+    {"path": "reviews/archive/RE-C286/task-plan-r2.md", "sha256": "255c5faded54ca2e4cd85d12350a2ae1dabd7c28d9c004e7108655d44228ae3d"},
+    {"path": "reviews/archive/RE-C286/iteration-reports.md", "sha256": "cf6bb8c7fae98636b2579fdb2d8b1738f263597464f380ddcd483e7ece7d4c92"},
+    {"path": "evidence/product-iteration-2117.json", "sha256": "ca57ddc90192a3b796e6470ef47ca92de75875ff67c903d2c2751592dedf3e14"},
+    {"path": "evidence/product-iteration-2118.json", "sha256": "4af04f7456412f894c67f9e396591a6df5f08c200d408689e4b2738a54e46a41"}
+  ],
+  "facts": [
+    "C286 CLOSED PARTIAL at2118, two completed starts and final interval1/2, PORT_ONLY.",
+    "Moving ground retargeted to selected exit without Stop, one l1_1 handoff and guardian page2237 offered; old event count checked from retirement to post-handoff and 1.4s later.",
+    "Reached compose fault restores callable and keeps same moving token with selected receiver fields equal; pre/post callback IDs are sampled but not asserted equal or both retained. The broader evidence2118/report callback-preservation claim is not established.",
+    "Unsupported Approach while moving ground not exercised; open-page and unsupported Approach refusals were stopped. No timed old-callback due-interval assertion while the new route remains active.",
+    "377.199s is a scenario duration, not an optimization benchmark. No native route/trigger/landing/timing parity or general atomicity; optimization UNMEASURED."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C286-to-RE-C287.json"
+}

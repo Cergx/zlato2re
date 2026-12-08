@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C156-r1-to-r2",
+  "cycle_id": "RE-C156",
+  "next_cycle": "RE-C156",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "current_revision": 1,
+  "next_revision": 2,
+  "cycle_hard_max": 10,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "baseline_iteration": 1692,
+  "old_review_baseline": 1692,
+  "review_baseline": 1694,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1693,
+    1694
+  ],
+  "cycle_started_iterations": 2,
+  "iteration_range": [
+    1693,
+    1694
+  ],
+  "old_interval_starts_consumed": 2,
+  "old_review_budget": 4,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1695,
+  "review_after_iteration": 1697,
+  "review_path": "reviews/review-RE-C156-r1.md",
+  "review_sha256": "f87862ff86987dbef0ba3a20aecfbb1c4cb8b4d51d03ddcd3265f5aa6fdded15",
+  "disposition_path": "reviews/archive/RE-C156/revision1-closure.json",
+  "disposition_sha256": "e26df751a4161cccbc7f8ddbcfbcae7993683b9381a3ede7b1daa0a173835826",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C156/task-plan-r1.md",
+      "sha256": "3b7b9f0d4d152cf12f0b9ec121a040f149a247a08d65cf4a2eac89eb403f00bc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C156/iteration-reports-before-r2.md",
+      "sha256": "334e87d25f9d6c56bed2477906e3b220ef609514086b979dd86113e2fab0dd0d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C156/revision1-closure.json",
+      "sha256": "e26df751a4161cccbc7f8ddbcfbcae7993683b9381a3ede7b1daa0a173835826"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C156-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "8036a7ac78a50e6eb44ac438f6a949ba3697428cac94cf591106abbf7a22acd8",
+  "result_path": "runs/iteration1694-c156-owner/slow-review-result.md",
+  "result_sha256": "9a30dd62ff0f2e3adf34cfb9af03797bb57b802884a738211dd702b152e6138f",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "next_plan_sha256": "35d9c53158950dc1788d73c8d47287dbdc2072194504e135495605277d30d7d8",
+  "global_plan_sha256": "e828b446f302b68b1c3e68949d39f49269205fb24713677b0de41899f93acf7a",
+  "user_actions_sha256": "4dbd5215f6132cb0a25829a761a4a89da5fe2405cb525dd254099a5cbfd4648e",
+  "reports_sha256": "1b8940f4f92131829701fe0a107aa9ff293ddd194f6a332216321f42fb080bea",
+  "history_sha256": "da25d3de70103a1a6d0f365fad9e5739b44540b99fa5defd197729fa9078b560",
+  "verification": {
+    "all_original_groups_unchanged": true,
+    "canonical_report_suffix_unchanged": true,
+    "history_suffix_unchanged": true,
+    "protected_files_unchanged": true,
+    "archive_bytes_verified": true,
+    "game_tk_native_tests_builds_launched": false
+  },
+  "remaining_original_acceptance": [
+    "Ordinary same-child handled owner load/writer refusal, full immediate supported state equality, exact restoration before same-command retry; foreign/source-mismatch and required packaged-source same-path fresh-reader recovery.",
+    "Finite actual observer/launcher/product/config/consumed-input paired identities and actual child cmd/cwd/returned PID/raw streams; trace supported owner-profile evaluation inputs and bind any uncovered consumed identity.",
+    "Bundle owner-resumed invalid/unoffered input and EOF no-autosave with the same acceptance envelope."
+  ],
+  "recommended_state_alignment": {
+    "iteration": 1694,
+    "completed_iterations": [
+      1693,
+      1694
+    ],
+    "cycle_id": "RE-C156",
+    "revision": 2,
+    "N": 3,
+    "review_baseline": 1694,
+    "cycle_starts": 2,
+    "interval_starts": 0,
+    "next_iteration": 1695,
+    "review_after_iteration": 1697,
+    "preserve_history_and_lessons": true,
+    "correction": "Save/fresh resume is implemented; full original acceptance incomplete. Compact stale1692/legacy-pause loop sentence; no cycle close/reporter."
+  },
+  "activation_owner": "default after authentic bridge verification: align factual STATE/NEXT, verify-revision/revise; NOT closed-cycle activate",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

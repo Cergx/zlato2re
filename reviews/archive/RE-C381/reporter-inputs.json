@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C381",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C381→C382 transition, aligns STATE and activates C382. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C381 block before begin 2360.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C381-r3.md",
+      "sha256": "6a4c13473377284be4a7606bae525e57a649d0582da2c3226ad27b59e2983834"
+    },
+    {
+      "path": "reviews/archive/RE-C381/task-plan-r3.md",
+      "sha256": "6068b0920f0b64179422840d7cc94cb0dca1914dbaa7e26582408a6a217808e5"
+    },
+    {
+      "path": "reviews/archive/RE-C381/iteration-reports-r3.md",
+      "sha256": "2fc5f2d8c108e78a0ebc82eef582d9b2d6f1ab8c4653e80f44a522ddc83c55b0"
+    },
+    {
+      "path": "reviews/archive/RE-C381/closure.json",
+      "sha256": "3f631e440336be1132e37f804b274cb248e65d3f535b4ea46eee32c5d0aadc31"
+    },
+    {
+      "path": "evidence/product-iteration-2355.json",
+      "sha256": "c38c4c72311aeb512ee5cc194c3d068f49b8521400b4aba4f43ff8d570082e78"
+    },
+    {
+      "path": "evidence/product-iteration-2358.json",
+      "sha256": "a2b44f6b39cd8646368de2188298f0bcf4b127458eb97f366774be36cace5195"
+    },
+    {
+      "path": "evidence/product-iteration-2359.json",
+      "sha256": "f91fd71a8a3cb679953f1468a86df7cb6db4af7e3e763637916d770468233911"
+    },
+    {
+      "path": "runs/iteration2355-c381/finish-body-r1.md",
+      "sha256": "d0752955d9f8e907be639021f34389cffaa36924ce2d0f6eeedfc7f2aeb6e217"
+    },
+    {
+      "path": "runs/iteration2358-c381/finish-body-r2.md",
+      "sha256": "0aeaff9670f50b7338cf9bd4df92190323a9ccf6e28b529bfba495b8116b8b03"
+    },
+    {
+      "path": "runs/iteration2359-c381/finish-body-r3.md",
+      "sha256": "098a81357e2cb41a04bd7a6a7b9f07eb1263fc55a0726086638334dc26c89b41"
+    }
+  ],
+  "required_report_content": [
+    "RE-C381 final r3 CLOSED PARTIAL: five canonical partial starts/reports 2355–2359 at 5/10; final interval 2359, 1/1; link reviews/review-RE-C381-r3.md.",
+    "Both post-8390 branches remained accepted ordinary-terminal PORT_ONLY behavior: inventory/item 532=2 with packaged technical name/name/weight/provenance, open-page routing refusal, dismiss and passive Commander reopen to7644 with selected state retained.",
+    "Start2359 proved one branch7634 inventory printer-level one-shot fault with selected-state preservation and identical-command retry. It did not patch the packaged catalog reader or prove all four branch-by-reader cases.",
+    "No new production gameplay, schema26, Save/Load, graphical writer or native/captured parity was added. Packaged description, retained child artifacts, complete state/byte/refusal/reopen joins and graphical/native acceptance remain absent.",
+    "C381 is not extended or renamed. RE-C382 r1/G4/N3 is a distinct playable branch: execute the live P251 reply12873 from earned paid2 and consume its first source-authored consequence through the ordinary terminal. C381's proof tail remains parked.",
+    "Parent-recorded final evidence: HEAD 187635ca08, validator failures 0 over 2688 files, canonical stripped-text finish-body SHA 002543a6f6cf7d5537f59ed954f9dda84bd1da93e4efe817889fbac51bdc9681.",
+    "Optimization UNMEASURED; no user check/action was available or required. G3/G4/G5 and the whole project remain PARTIAL/incomplete."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C381-to-RE-C382.json"
+}

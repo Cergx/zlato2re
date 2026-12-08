@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "pre_revision_recovery",
+  "cycle_id": "RE-C164",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "from_revision": 1,
+  "to_revision": 2,
+  "preserved_iterations": [
+    1729,
+    1730,
+    1731
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C164/task-plan-r1.md",
+      "sha256": "adf5ee879b50c4d140a96cf92217709ed66f340cc56e0d25b5890c43ba416e54"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C164/iteration-reports-before-r2.md",
+      "sha256": "748e41469de81d02d73afe5a1aed18fe10e27abbf4d4a3df2f4cc3d8893415e5"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C164/global-plan-before-r2.md",
+      "sha256": "af36c629d958a266e53b4232df734d1fc0531ea57ec9561e24bf5f8011f8a390"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C164/user-actions-before-r2.md",
+      "sha256": "fab388934cffb553079b2a9a2214e6bf66b29054e51be977e0a2be4e3185b8ce"
+    }
+  ],
+  "original_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "adf5ee879b50c4d140a96cf92217709ed66f340cc56e0d25b5890c43ba416e54",
+    "AUTONOMOUS_RE_REPORTS.md": "748e41469de81d02d73afe5a1aed18fe10e27abbf4d4a3df2f4cc3d8893415e5",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "af36c629d958a266e53b4232df734d1fc0531ea57ec9561e24bf5f8011f8a390",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "fab388934cffb553079b2a9a2214e6bf66b29054e51be977e0a2be4e3185b8ce",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "8662d7aaf0ff7f1e3804aa5e60b9dc0bc587865aec25883c840e7f7e91867f3c",
+    "AUTONOMOUS_RE_STATE.md": "1af7436feb256adf42ad9742251d8c7f4d11c0fe1c994f0d118dc63590a942b3",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "reviews/workflow-status.json": "7432fd266950667e19409e8e5735cdb7fec0497f5c06d9283d057874dbe56a4d"
+  },
+  "disposition_path": "reviews/archive/RE-C164/revision1-closure.json",
+  "recorded_utc": "2026-11-07T00:11:49.001119+00:00"
+}

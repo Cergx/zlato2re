@@ -1,0 +1,9 @@
+<!-- re-reports {"cycle_id":"RE-C583","revision":1,"baseline_iteration":2677,"review_baseline":2677,"N":1,"execution_status":"paused","operator_session_authorization_required":true,"authorized_starts":0,"counted_iterations":0,"authorized_game_sessions":0,"game_launch_allowed":false,"planned_game_sessions":0,"game_sessions_max":0,"next_iteration":null,"review_by_iteration":null,"carry_over_starts":0,"carry_over_sessions":0,"reporter_required":false,"loop_allowed":false,"retry_allowed":false,"relaunch_allowed":false,"successor_execution_allowed":false} -->
+
+# Active autonomous RE iteration reports
+
+<!-- re-start {"iteration": 2678, "iteration_id": "Iteration2678", "cycle_id": "RE-C583", "started_utc": "2026-12-04T09:02:49.961541+00:00"} -->
+
+<!-- re-report {"iteration": 2678, "iteration_id": "Iteration2678", "cycle_id": "RE-C583", "outcome": "completed", "body_sha256": "a97324aa579a952eaa2fece42a3d47744a0213e8eac467d149d77609948e3bcc"} -->
+C583 r1/G3: one offline iteration 2678, completed. Focus-handling fix in the reused C582 driver, no game/DXWnd launch, input, capture or close; the accepted C582 shot not repeated. Per-action focus gate with 10 s recovery (0.5 s polls), step re-verify and fresh recomputed point (stale never sent); live target under cursor checked before actor click; volume keys ignored by a run-scoped monitor subclass with the shared hook tree at HEAD; timeout leaves game+DXWnd open and waits for operator command; sent-click guard verifies without re-sending; manual ack waits tolerate operator activity. Offline proof: `C583_FOCUS_QUALIFIED: held/recovered/timeout/no-resend/volume-vks/manual-ack`, 13-branch strike replay green, full battery 0 failures, pins rebuilt. Evidence: `evidence/product-iteration-2678.json`. Close, report once, pause; no launches.
+<!-- /re-report -->

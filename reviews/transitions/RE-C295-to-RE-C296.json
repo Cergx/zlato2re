@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C295-r2-to-RE-C296",
+  "closed_cycle": "RE-C295",
+  "next_cycle": "RE-C296",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C295-r2-close.md",
+  "review_sha256": "4e6d76d0fa1eb3ae5cd195611059946df63160692de38bb2da9cf1fb5fed3830",
+  "next_plan_sha256": "99ab7bb434837755026d6f39b0d7b516cbaf84cb40077f23be09e622c7e97928",
+  "global_plan_sha256": "d2ce5e0b3a42acb72beee0e62ac226d9b2fd03255eeb969fb95f88806a6136ca",
+  "user_actions_sha256": "2ddaf96aad7034afe69e69581f0f4586dbe314406831db94847b42b7e329c2d3",
+  "reports_sha256": "7702de8a52dcfcd1247d0fe44e48268abe3007bcdbe730aeccbf92b6d3d251ab",
+  "closure_path": "reviews/archive/RE-C295/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C295/task-plan-r2.md",
+      "sha256": "51b7b7ed61644c695774f4a158d0c135588d73d26bf0ce25d4debe4e0c4b6df0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C295/iteration-reports.md",
+      "sha256": "0287de1c8e083961f7bcbd7077fc316948c28dd531fd9a29aafb3d85b078feaf"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C295/closure.json",
+      "sha256": "c948ab9a5a67766aa256244e77c9aa392f2caab829322a8ad6edd10b7161b34c"
+    }
+  ],
+  "iteration_range": [
+    2138,
+    2139
+  ],
+  "preserved_iterations": [
+    2138,
+    2139
+  ],
+  "next_iteration": 2140,
+  "next_review_by": 2142,
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "74ecc03679bc996b99365bd67e7f9a3cb5dd6d07cb868d317e8ee4568db598c1",
+  "reporter_inputs_path": "reviews/archive/RE-C295/reporter-inputs.json",
+  "reporter_inputs_sha256": "cb949ec9c4832f8398e01a216f159574dfb9b22d58034f6c881a2d7fa9e4ab3c",
+  "application": "Parent verifies specialist execution and transition, aligns factual STATE, activates C296, then dispatches one verified C295 reporter with fresh recorded_utc and acknowledges before Iteration2140."
+}

@@ -1,0 +1,11 @@
+# RE-C280 r3 final review — PARTIAL at 2108
+
+Close PARTIAL: all three partial starts 2106–2108 and both prior same-cycle revisions remain accounted. The final interval was 1/1, cycle 3/10. No production change; acceptance 1–2 unmet and 3 unexercised. Source coordinates and the PORT_ONLY mask are not a native trigger. The earlier hover probe had no world projection and no transition; it is not proof that a trigger is absent.
+
+The inventory names slot8 as L1_2 but contains no player XY. The gated load attempt delivered four inputs; the retained step-004 screenshot remains the load screen, and the recorded 41 post-activation samples contain no entities. The sampler also records read errors. Neither a positioned player, a native exit, nor arrival was observed. This does not establish that slot8 or all native routes are unusable; the C227 fresh-start fallback was not attempted in 2108. A fresh attempt would require a new reason and explicit route/projection evidence, not an inference from the inventory. The native exit and landing contract remains open; C279's actual approach, handoff and continuation remain PORT_ONLY.
+
+The next cycle addresses a distinct supported-state integrity defect, not the native exit or a retroactive C267 acceptance. `replay/placed_checkpoint.py:_paid_l10_pair` compares a set of `(reference, amount)` pairs, so duplicate identical Hero rows collapse in this guard. Reachability and later validation must be established rather than assuming a consumer-visible corruption. C281 targets exact multiplicity on the existing finite paid journey save/load and its ordinary consumer; fail closed for unsupported states and preserve genuine earned play. This is an operational integrity issue, not a native commerce or whole-world save claim.
+
+No new performance baseline was acquired; optimization UNMEASURED. Dynamic runtime remains governed by existing away/foreground/idle gates and disposable-work boundary. No new user prerequisite: UA-C023-ATTACH remains optional/deferred and UA-OMO-VERSION fulfilled. Project incomplete.
+
+Parent verifies specialist receipt and transition, aligns STATE/NEXT, activates, then dispatches one verified C280 reporter with fresh parent-clock `recorded_utc` before C281 work. No game, research, tests or builds run by this reviewer.

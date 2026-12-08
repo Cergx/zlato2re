@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C318",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify specialist execution and transition, align STATE and activate C319. Dispatch one C318 reporter with a fresh parent-clock recorded_utc; acknowledge before Iteration2193.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C318-r1-close.md",
+      "sha256": "fd870a1d357b095d31eb92e527ce3cb5ecbd5923d6636da3c098c1ee22591f98"
+    },
+    {
+      "path": "reviews/archive/RE-C318/task-plan-r1.md",
+      "sha256": "64feb31ebe959c2b438f6b6b0aa53e5228b2c58893b9b01b890e0637bb7d08dc"
+    },
+    {
+      "path": "reviews/archive/RE-C318/iteration-reports.md",
+      "sha256": "94aacd73d8262931c84d39a054cb1e9caf1ae9524f46cb5bf575148db5dee39f"
+    },
+    {
+      "path": "reviews/archive/RE-C318/closure.json",
+      "sha256": "b152cad99dc77396b765da21af94716d49a6f6266e6537548279b385b241afb3"
+    },
+    {
+      "path": "evidence/product-iteration-2192.json",
+      "sha256": "7e56c781153414cd40d18b8d19d2e0d06fc452df90886912e89cbef8ea2f54ed"
+    },
+    {
+      "path": "runs/c255-acq-20261120T110837Z-2968-552100/save-shots/c318-prefix.json",
+      "sha256": "be67f154fa08b6c8e127da94c3d44aa282ba76a37fda715ae4f477b0fe1c90f8"
+    },
+    {
+      "path": "runs/c255-acq-20261120T111530Z-18780-535900/save-shots/c318-moving-load.json",
+      "sha256": "6d9db3e754bad8166c60ccafddd51255fac8596c6cd241e85dc8505de941c053"
+    }
+  ],
+  "required_report_content": [
+    "RE-C318 r1 CLOSED PARTIAL PORT_ONLY; one completed iteration 2192 with late begin disclosed. Cite the final review. No native/captured/physical input or world-save parity.",
+    "Ordinary Load now works during scheduled ground and actor motion. A reached PhotoImage refusal kept the checked position/frame/goal and the same ground token advanced; same-path retry and actor Load restored [3846,583] and retired their routes. Actual Priest 5224/568 preserved earned progress and bracelet 1019×1.",
+    "Exact receiver/candidate/presentation, immediate actor Tcl registration and former due-bound event joins remain incomplete. Scenario duration is not a benchmark; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C318-to-RE-C319.json"
+}

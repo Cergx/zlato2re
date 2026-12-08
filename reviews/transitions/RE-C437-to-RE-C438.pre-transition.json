@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C437-to-RE-C438",
+  "closed_cycle": "RE-C437",
+  "next_cycle": "RE-C438",
+  "accounting": {
+    "baseline_iteration": 2527,
+    "review_baseline": 2527,
+    "review_budget": 3,
+    "counted_iterations": 1,
+    "iteration_ids": [2528],
+    "outcomes": {"2528": "partial"},
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": []
+  },
+  "pre_revision_sources": {
+    "task_plan": {"path": "AUTONOMOUS_RE_TASK_PLAN.md", "sha256": "8c33f3d52ccb46f7385abb9a3e36e2e45465e017a46884571bcaffe3b30df870"},
+    "reports": {"path": "AUTONOMOUS_RE_REPORTS.md", "sha256": "cb655f9d95ed70c1c03622953c85589a5a3229c80c06f07d737851d4568572bc"}
+  },
+  "immutable_archives": {
+    "task_plan": {"path": "reviews/archive/RE-C437/task-plan-r1.md", "sha256": "8c33f3d52ccb46f7385abb9a3e36e2e45465e017a46884571bcaffe3b30df870"},
+    "reports": {"path": "reviews/archive/RE-C437/iteration-reports.md", "sha256": "cb655f9d95ed70c1c03622953c85589a5a3229c80c06f07d737851d4568572bc"}
+  },
+  "review_path": "reviews/review-RE-C437.md",
+  "review_sha256": "1a440d4557a6fe3c30d9b3c1515db6b16bb2fe956e238ebbcdfc69697aa8f4ac",
+  "note": "Archive hashes were verified byte-identical before owner-file replacement. The ready transition receipt is written last after successor plan/global/user-actions and empty RE-C438 REPORTS are finalized."
+}

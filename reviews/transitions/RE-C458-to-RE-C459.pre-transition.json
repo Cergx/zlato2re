@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C458-to-RE-C459",
+  "closed_cycle": "RE-C458",
+  "next_cycle": "RE-C459",
+  "recorded_utc": "2026-11-30T11:02:12Z",
+  "purpose": "Recovery preimage for the genuine C458 close. The ready transition receipt is written last after final owner/archive hashes and read-only verification.",
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C458",
+    "revision": 2,
+    "N": 1,
+    "review_baseline": 2591,
+    "counted_iterations": 4,
+    "iteration_ids": [2589, 2590, 2591, 2592],
+    "starts_since_review": 1,
+    "remaining_in_cycle": 6,
+    "unfinished": [],
+    "reporting": null,
+    "decision": "review_due",
+    "next_iteration": 2593,
+    "stop_marker_present": false
+  },
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "67af871510be6854f9a4268dfd56206db14f609395a3f42161f4ff0e6dc7bd81",
+    "AUTONOMOUS_RE_REPORTS.md": "324a5cfab4fd320aae549a6b6a9860845eb694a8a931f6299f9e68063a164f48",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "7fea2bfafb024a70e66cca843d249b02b4e024f5bdba555b9ddcb9bafcb1f493",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "de4d94f0c51ebc450d183921e3ca19120cc17d520f2fdad23410d7249bcd344c",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "d5d5923b2569e53c1b3e454c5327c50f79c3b3e443e721715da93cfa2ccbeccf"
+  },
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C458/task-plan-r2.md", "sha256": "67af871510be6854f9a4268dfd56206db14f609395a3f42161f4ff0e6dc7bd81", "byte_identical": true},
+    "reports": {"path": "reviews/archive/RE-C458/iteration-reports-r2.md", "sha256": "324a5cfab4fd320aae549a6b6a9860845eb694a8a931f6299f9e68063a164f48", "byte_identical": true}
+  },
+  "path_check": "Resolved local/host.json project_root to C:/re/zlato2re. Every mutation destination is inside that root and outside configured authoritative_zlato2, authoritative_dxwnd and legacy_zlato2 roots.",
+  "review_path": "reviews/review-RE-C458-r2.md",
+  "closure_path": "reviews/archive/RE-C458/closure.json",
+  "activation_performed": false,
+  "reports_reset_by_this_record": false,
+  "reporter_dispatched": false
+}

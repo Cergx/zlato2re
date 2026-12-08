@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C471",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "The ordinary foreground-free terminal resumes the earned graphical schema32 save and walks the active trigger_19 reverse edge to movable L3_1 without replay, with all three committed scalars and the saved bytes unchanged. The held control retries on a different file, not the same path after restoring its bytes.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "narrow_playable_outcome_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2617,
+  "review_baseline": 2617,
+  "review_budget": 3,
+  "iteration_range": [
+    2618,
+    2618
+  ],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [
+    2618
+  ],
+  "final_interval_iteration_ids": [
+    2618
+  ],
+  "late_durable_begin_iteration_ids": [
+    2618
+  ],
+  "outcomes": {
+    "completed": [
+      2618
+    ],
+    "partial": [],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [
+    {
+      "iteration": 2618,
+      "iteration_id": "Iteration2618",
+      "cycle_id": "RE-C471",
+      "outcome": "completed",
+      "body_sha256": "40a9bfe67e3a22527dbbcf074ceba7a57563695fe20cef1c86d061320867ece2"
+    }
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "retained_behavior": "PORT_ONLY: page-free argv schema32 admission; exact active-mask reverse movement and one handoff; reached one-shot pre-reread refusal, zero-new-step same exit-go retry; named moved-first held Load refusal and valid Load on a different path; named non-walk refusal.",
+  "first_missing_predicate": "Same held load command/path after restoration of good bytes at the refused path was not exercised. Manifest omits held stdin, wrong-document digest and independent exit-resource hashes.",
+  "optimization": "unmeasured",
+  "review_path": "reviews/review-RE-C471.md",
+  "reporter_inputs_path": "reviews/archive/RE-C471/reporter-inputs.json",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C471/task-plan-r1.md",
+      "sha256": "6d4341afcff78575e3728fc3b207467ba48d932d5334c7a56078ce217bdd20c3"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C471/iteration-reports.md",
+      "sha256": "633e4993200c8ba3e70b05aa89e6ea40b50bd98f5afe768315ad310847dc8de3"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C472",
+    "revision": 1,
+    "global_milestone": "G4",
+    "type": "Foreground-free authored continuation after P344",
+    "baseline_iteration": 2618,
+    "review_baseline": 2618,
+    "N": 3,
+    "next_iteration": 2619,
+    "review_by_iteration": 2621,
+    "target": "Use the same resumed ordinary terminal to walk the live L3_1 to L3_3 edge, reach P333 by proximity, and play the authored repeat with the retained progress."
+  }
+}

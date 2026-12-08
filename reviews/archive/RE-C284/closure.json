@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C284",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2113,
+  "review_baseline": 2114,
+  "review_budget": 2,
+  "iteration_range": [2114, 2115],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2114, 2115],
+  "final_interval_iteration_ids": [2115],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcome": "PARTIAL: supported post-dialogue journey snapshot, changed-position Load, offered play and publication-fault retry PORT_ONLY; named refusal gaps remain.",
+  "criteria": {"1": "partial: valid closed Save and open-page refusal; modified invalid documents produce generic Load refusals, not live unsupported Save-context or same-entry non-speaker guard proof", "2": "supported at exercised scope: stopped Load after asserted changed position restores position, committed and requests, with offered continuation; no changed-progress challenge", "3": "supported at os.replace boundary: old sentinel and recorded receiver projection preserved, callable restored, immediate identical Save retry succeeds"},
+  "limits": "No asserted named diagnostic for malformed Load, no file-byte comparison around invalid Loads, no same-entry non-speaker Load or unsupported live Save context interventions. No general atomicity or native world-save parity; optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C284-r2-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C284/task-plan-r2.md", "sha256": "2e580c4ba8429e14fa00dd5e674d05bf176617d877f4f88eb8afde5dede0d943"},
+    {"kind": "reports", "path": "reviews/archive/RE-C284/iteration-reports.md", "sha256": "f46176a39c5a88799f57b5de47fe42560429655e5f3e50ff78b5493167e98927"}
+  ],
+  "successor": {"cycle_id": "RE-C285", "revision": 1, "baseline_iteration": 2115, "N": 3, "type": "moving exit journey snapshot"}
+}

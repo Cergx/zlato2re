@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C338",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2218,
+  "review_baseline": 2218,
+  "review_budget": 4,
+  "iteration_range": [2219, 2219],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2219],
+  "final_interval_iteration_ids": [2219],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [2219],
+  "outcomes": {"2219": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: ordinary held Load switches both ways between the earned schema21 cave and schema22 Commander, restores changed Colonel progress, and supports authored 7649/7651 play. The reached marker failure preserves the inspected source and same Load recovers. Actual Restart, the full refusal/presentation join and desktop envelope remain incomplete.",
+  "criteria": {
+    "1": "Reciprocal held Load, current controls, exact owner and closed state supported. Both input files are byte-identical at end; stored Restart origin is source-bound, not played.",
+    "2": "Partial: cave-source model/photo/markers/size and Commander bytes checked at reached refusal; same Load publishes. No full selector comparison or refusal-time cave-file read. Wrong entry reaches the document identity guard, not a negative live receiver.",
+    "3": "Partial: 7649/7651 produces authored Colonel1 without owner or P551 change. No Restart following the reply."
+  },
+  "limits": "Same-process generated/invoked Tk. Full pre-effect/desktop gating incomplete. No physical input, native/captured parity, generic publication atomicity, world save or measured optimization.",
+  "review_path": "reviews/review-RE-C338.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C338/task-plan-r1.md", "sha256": "7327411a401dffd9e920e45c479318ab9909028498327289f411c8af6b135d51"},
+    {"kind": "reports", "path": "reviews/archive/RE-C338/iteration-reports.md", "sha256": "5088d2716304968c0f170fff6c63c206228ab7dd193f048c2c78520d1d31f024"}
+  ],
+  "successor": {"cycle_id": "RE-C339", "revision": 1, "baseline_iteration": 2219, "N": 4, "type": "Authored Journey continuation persistence", "global_milestone": "G5"}
+}

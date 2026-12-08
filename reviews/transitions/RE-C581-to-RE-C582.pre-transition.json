@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C581-to-RE-C582",
+  "closed_cycle": "RE-C581",
+  "next_cycle": "RE-C582",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2676,
+    "review_baseline": 2676,
+    "N": 1,
+    "authorized_starts": 0,
+    "authorized_game_sessions": 0,
+    "started": [],
+    "reported": [],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C581",
+    "decision": "execute",
+    "review": null,
+    "reporting": null,
+    "note": "The mechanical execute decision did not authorize a start under the paused C581 plan. Default owns review registration, bridge binding and activation."
+  },
+  "prior_reporting_observation": {
+    "cycle_id": "RE-C580",
+    "result_blocks": 1,
+    "recorded_utc": "2026-12-04T08:15:00Z",
+    "note": "One complete block; no pending reporting. Preserve it and its timestamp without redispatch."
+  },
+  "assignment_path": "runs/iteration2676-c580/open-c582-assignment.md",
+  "assignment_sha256": "d7041ae60429be790daeca2e0c4a00b3383bdffcae51343bebe4343771813535",
+  "history_preimage_length": 2112139,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C581/task-plan-r1.md",
+    "reviews/archive/RE-C581/iteration-reports.md"
+  ],
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "8e7e218170419a5b0d611a7fa7bd31974cf2f1b18dfbfe52098713587b1e8fa2",
+    "AUTONOMOUS_RE_REPORTS.md": "212f6ed8f285a3ad939ac7f15d9fa4389aad3cefbc69bfef2e1f37f3c4f78a23",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "701ffc860b75c55dac209c17b85a08a7182548084a494aa7e0568ebcd90e6a15",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "4bee470739ab6bf42bdbb6bf0eb6c3dba78dde0762bc901e41175d7259ba47fc",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "326fb428bc7788cde7d7ff5011b6316054c5b207f80e4abf520fddb74e513f61"
+  },
+  "pre_edit_preserved_sha256": {
+    "runs/iteration2676-c580/open-c582-assignment.md": "d7041ae60429be790daeca2e0c4a00b3383bdffcae51343bebe4343771813535",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0e47e634ac806a27a131ac8f6ae8aa36f1b15f0b02182c2cbb29629c162f8c5f",
+    "reviews/workflow-status.json": "e640551c073893d5b8b28ae9e1bd699545a170300ed3b3d2224bbec3a3ebbab3",
+    "AUTONOMOUS_RE_STATE.md": "e0cfb213a070f5e68c86f658488185ef1019aa53a52b0faee2e4c25e8056cbe2",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "reviews/transitions/RE-C580-to-RE-C581.json": "946628d5161079b587bf707f060612d114099a75f7515c1b9dc879b755490029",
+    "evidence/product-iteration-2676.json": "882eead250ff998350237bae77b20b1e297c858fa089e36b9c3626b91654a160"
+  }
+}

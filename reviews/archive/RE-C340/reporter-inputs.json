@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C340",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C341. Supply fresh parent-clock recorded_utc; acknowledge the verified C340 result before begin 2222.",
+  "inputs": [
+    {"path": "reviews/review-RE-C340.md", "sha256": "06cfb676a89e54a898a18b5cc6afcf167f9371fcf5b9fdd13d502c85ab3b76a7"},
+    {"path": "reviews/archive/RE-C340/task-plan-r1.md", "sha256": "dc4effc22a46ca58021a5004d651c54f42b03b223283fb459204733f18174ebf"},
+    {"path": "reviews/archive/RE-C340/iteration-reports.md", "sha256": "459bea722b62e2c966bc582be0c6bb791fececb3fe1be33de2e9886ae4de16f8"},
+    {"path": "reviews/archive/RE-C340/closure.json", "sha256": "ed68fa96b0094baeafdf43363a3cdea404a620ab7c8665421f9c7e1aa50eec3e"},
+    {"path": "evidence/product-iteration-2221.json", "sha256": "34605380e4508e5199e75cf93c6dfcb19ee503a1b5e89a41cf2f70f637b0eaeb"},
+    {"path": "runs/c255-acq-20261120T234052Z-18952-483200/c340-shots/c340-paid.json", "sha256": "8635503ff3c9f81316c2af468340bed01c31bec4110b7daf3d5e06db7b02d550"}
+  ],
+  "required_report_content": [
+    "C340 final r1 CLOSED PARTIAL (PORT_ONLY), one completed iteration 2221. Link the final review.",
+    "Actual P543 payment left 812×995, 532×1 and the sole recipient5; exact return to the Commander and ordinary schema16 Save.",
+    "One-read unpaid then paid Loads cleared then restored both payment and carried P551; actual 7644/7645 retained the pair without another debit or reward.",
+    "Amount4 refusal reached the payment guard and kept inspected state, photo/markers and negative file; full refused selection/page and desktop proof incomplete, no native parity. Old Commander test stopped at stale Restart wording, not a passing old-route control. Optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C340-to-RE-C341.json"
+}

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C407-to-RE-C408",
+  "closed_cycle": "RE-C407",
+  "next_cycle": "RE-C408",
+  "prepared_before_active_replacement": true,
+  "source": {
+    "task_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+    "task_plan_sha256": "09cfe0f9c1bb8986beec91f9bbea37d4ce5c6568eb40fda6ac8c09af67e033fd",
+    "reports": "AUTONOMOUS_RE_REPORTS.md",
+    "reports_sha256": "b49a301cb100797eb5971db88917fc74c5734cad5dfc77755fdc681a8f976fad",
+    "global_plan": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "global_plan_sha256": "e9ebce3086be00552e12369bd7df51da48aa1db1519a0d53bc6a57b917bed7ca",
+    "user_actions": "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "user_actions_sha256": "78321b21f7d94a9f413fbdb781e5387cad8f229dda4e12688116be34941f7e9c",
+    "history": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "history_sha256": "be8895342c5f1768b31e08e1954b6589837d0a7b98daa0fbb67eb09b4ae181bd"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C407/task-plan-r1.md",
+      "sha256": "09cfe0f9c1bb8986beec91f9bbea37d4ce5c6568eb40fda6ac8c09af67e033fd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C407/iteration-reports-r1.md",
+      "sha256": "b49a301cb100797eb5971db88917fc74c5734cad5dfc77755fdc681a8f976fad"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C407/closure.json",
+      "sha256": "4cc9406b66b1411b5a01e1e1d6758cdf955f1ede636b29ff211495e02084837b"
+    }
+  ],
+  "review_path": "reviews/review-RE-C407-r1.md",
+  "review_sha256": "8ee808c70f1f0e9fae899f36131870786f0eaa548c70a54af83cd9688998bac1",
+  "accounting": {
+    "baseline_iteration": 2443,
+    "review_baseline": 2443,
+    "review_budget": 3,
+    "iteration_ids": [2444, 2445],
+    "counted_iterations": 2,
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": []
+  },
+  "note": "Archives and closure are immutable inputs. Active plan/reports/global/user/history replacement is authorized only after this record exists; the ready transition receipt is written last."
+}

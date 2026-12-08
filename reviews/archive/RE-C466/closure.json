@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C466",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "Ordinary Save writes the earned combined state as schema30, and a distinct Journey resumes those bytes and consumes P333 reply4649. The planned distinct profile and direct P333 resource pin were not implemented; schema30 changed-XY held Load, live writer/reader join and named malformed-launch refusal are not verified.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2609,
+  "review_baseline": 2610,
+  "review_budget": 2,
+  "final_interval_iteration_ids": [2611],
+  "iteration_range": [2610, 2611],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2610, 2611],
+  "outcomes": {
+    "completed": [2611],
+    "partial": [2610],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [
+    {"iteration": 2610, "iteration_id": "Iteration2610", "cycle_id": "RE-C466", "outcome": "partial", "body_sha256": "4cc14c0f3372811ab57a979fc2a185ef86b80cc2e5d4af42a5a8ea1d554eeb13"},
+    {"iteration": 2611, "iteration_id": "Iteration2611", "cycle_id": "RE-C466", "outcome": "completed", "body_sha256": "d2138eb4cc5ba655752b9c2341f7cd7d8fdd51e418548effca9835ee3584b29f"}
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "retained_behavior": "PORT_ONLY: ordinary Save writes schema30 with exact P344 3, P333 3 and result 0. Fresh child restores page-free L3_3 at (2010,1318), opens 4648/[4649,4650], closes via 4649 with one structured 0x03000002 relation record, retains the map and leaves the input bytes unchanged. The old schema28 two-key path remains strict and playable.",
+  "first_missing_predicate": "Schema30 shares the schema28 profile string; the required direct P333 resource pin and changed-position held-Load proof are absent. The P344-only deletion control is sound as a file, but the retained launcher observation is IndexError, not the named codec refusal.",
+  "optimization": "unmeasured",
+  "review_path": "reviews/review-RE-C466.md",
+  "reporter_inputs_path": "reviews/archive/RE-C466/reporter-inputs.json",
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C466/task-plan-r2.md", "sha256": "ae5d996d40ca2bbc3eeb7a9c2b8dc7349c042da7163e6e99ffa17da03312dfbf"},
+    "reports": {"path": "reviews/archive/RE-C466/iteration-reports.md", "sha256": "f265094292d72b47df5bda51fa1fbee2abfedf30d2531c619027fcc2da1b2105"}
+  },
+  "prior_revision_disposition": {"path": "reviews/archive/RE-C466/revision-r1-to-r2.json", "sha256": "4ef434dc0703fb6054c33425ded115a8c8de07e6347b7926c202500988089b37"},
+  "successor": {
+    "cycle_id": "RE-C467",
+    "revision": 1,
+    "global_milestone": "G4",
+    "baseline_iteration": 2611,
+    "review_baseline": 2611,
+    "N": 3,
+    "next_iteration": 2612,
+    "review_by_iteration": 2614,
+    "target": "Bind and play one exact scheduled L3_3 departure from the fresh composed P333 continuation, carrying both earned scalars to a movable destination Player."
+  }
+}

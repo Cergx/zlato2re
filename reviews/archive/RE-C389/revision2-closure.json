@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C389",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2388,
+  "old_review_baseline": 2389,
+  "old_review_budget": 3,
+  "review_baseline": 2391,
+  "review_budget": 3,
+  "iteration_range": [2389, 2391],
+  "interval_iterations": [2390, 2391],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2389, 2390, 2391],
+  "outcomes": {"2389": "partial", "2390": "partial", "2391": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "P252 is now reachable by ordinary paid2 movement after the bounded BFS repair, but its pass arm requires L06_MarvCapital_s1_GetAmulet==40. The paid2 state and retained journals provide no stage40 producer or pass. Revise to bind an exact authored stage40 producer and safe ordinary origin before earning and consuming the pass; do not seed state or rename the cycle.",
+  "review_path": "reviews/review-RE-C389-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C389/task-plan-r2.md",
+      "sha256": "9d0cc432a8589eb21dd4ea1a90a6f3091bd35edd8bb662ce1777be6bf626a6d0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C389/iteration-reports-r2.md",
+      "sha256": "4ef08d7d7d08613deaacc705e0a2f304436eacba452fb8eb551cd20aec51258b"
+    }
+  ]
+}

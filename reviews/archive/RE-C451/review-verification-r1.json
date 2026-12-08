@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C451",
+  "revision": 1,
+  "review_path": "reviews/review-RE-C451-r1.md",
+  "review_sha256": "5a034019388f46f3303413e48a81ab8fa773be219d6896ce94528b9ce505198e",
+  "method": "Selective source/test/artifact reads, JSON event comparison and SHA-256 recalculation only. No tests, builds, game, debugger, input, capture, activation, reporter, agent or git mutation.",
+  "checks": {
+    "archive_plan_byte_identical": true,
+    "archive_reports_byte_identical": true,
+    "three_canonical_body_hashes_match": true,
+    "valid_schema26_hash_match": true,
+    "invalid_schema26_hash_match": true,
+    "held_and_fresh_document_hashes_match": true,
+    "four_joined_stream_hashes_match": true,
+    "held_and_fresh_pids_distinct": true,
+    "inventory_toplevel_count_one_asserted": true,
+    "held_rows_exact": true,
+    "held_recipient_row_exact": true,
+    "held_total_exact": true,
+    "selector_refusal_and_retry_present": true,
+    "held_refusal_view_equal_except_selected_path": true,
+    "held_refusal_session_equal": true,
+    "valid_retry_same_toplevel_rows_total_selector": true,
+    "fresh_rows_recipients_detail_equal_held": true,
+    "fresh_choose_calls_zero": true,
+    "fresh_document_unchanged": true,
+    "inventory_opener_has_no_explicit_focus_or_lift": true
+  },
+  "artifact_sha256": {
+    "inventory": "89ccf82b308a1f646053410ba63071b7a6edca2abcc7f8017fed0d2d5b70206d",
+    "inventory_fresh": "202346a635d501fd697ed4ea599aa9328332265142d9d36c0cff00da12501964",
+    "manifest": "489856f4a4c3c655be398dcbb00f0c18aa8b6726ba6879ee1c6c2f050d65f72e"
+  },
+  "source_sha256": {
+    "replay/input_play.py": "d2d12cd7a97290ff6649c8770f7e46da4904cb66e0b83f68cdd07cd9bde46643",
+    "tests/test_c386_schema27_journey.py": "84e0d0b939f1d38bbf32dbf8ebf80846462847a526ac1eb3e5fd5b027db4dee8",
+    "replay/placed_session.py": "c212a90740cd9950ff817b8481ac45428c4e33917edd75f5bc73a5df2ac27c8c",
+    "replay/placed_checkpoint.py": "5d7d1ccdc2c126076e34650b2ce943c9a8d968ceed9f33b60ed849485b806c6b"
+  },
+  "limits": "Checked-in row assertions use substrings and do not assert complete row-set equality or total; the fresh child does not capture its total label; run-time source/resource hash sets are absent. Exact equality and held total are reviewer findings from retained JSON. Successful valid retry clears selection/detail. No strict-harness, full-resource-census, universal-state-equality, physical/native parity or test-rerun claim."
+}

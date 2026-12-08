@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C273",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "recorded_utc": "2026-11-17T13:50:03.488827+00:00",
+  "dispatch_only_after": "Parent verifies actual bridge/transition, aligns STATE and activates NOT revises; ONE verified C273 @task reporter BEFORE C274 substantive work. Parent supplies fresh recorded_utc, not this archive timestamp.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C273-r2-close.md",
+      "sha256": "0a8168b8dc40c080b5b4df2a44af5fd6b1168c36a4929f5e87a94d515b3c6608"
+    },
+    {
+      "path": "reviews/archive/RE-C273/closure.json",
+      "sha256": "38b765c7b47c57177fa3faf69c0193eaed3e467ba9233d763edbcb891c054ff4"
+    },
+    {
+      "path": "reviews/archive/RE-C273/task-plan-r2.md",
+      "sha256": "a8293c64123c96070a12ea760ec10d371144a8b9342b42dc4f81badc690dfb22"
+    },
+    {
+      "path": "reviews/archive/RE-C273/iteration-reports.md",
+      "sha256": "d59b78fe5acb6659631618fa270d473b6291e80e52a82549d00b1f19edf7aaff"
+    },
+    {
+      "path": "reviews/archive/RE-C273/reviewer-verification-r2.json",
+      "sha256": "c5949927b880f7c213939f68c064b2bde62a0acd67f5cbefba63dcf89e342551"
+    },
+    {
+      "path": "evidence/product-iteration-2092.json",
+      "sha256": "bef8f8953b249858648a398a5fc1a7f9278e8d628573045005244a61446ab169"
+    },
+    {
+      "path": "evidence/product-iteration-2093.json",
+      "sha256": "d8e4c2274298ec8e02d2816f051bd27276006d67d5338d1dd802efd0e814234e"
+    }
+  ],
+  "facts": [
+    "PARTIAL: visible actor-marker pointer UX, Kotar/exit/priest/Restart and pre-click selection refusal recovery supported PORT_ONLY. Required complete post-priest request/quest/full-diary/readout comparison not retained. Close now; no extension or renamed proof finalizer.",
+    "Two COMPLETED2092–2093 starts/reports preserved verbatim; late2093 begin disclosed; final interval1of3/cycle2of10/eight unused ceiling starts. R1 is not a separate cycle closure/report.",
+    "Kotar16546/farewell13649/15021/13699 earns owner812/1000+1019/1, committed Kotar/MainQuest, diary root482. Current exit/priest5224/offered reply and Restart/fresh12711 supported PORT_ONLY.",
+    "R2 fixes hidden panel actor_choice on marker refusal; empty None and selector blank/-1 retain actual values, exact callback restored before raise and identical click retry succeeds.",
+    "Two target generated events: Kotar684,125/image682,123; priest696,109/image694,107. Geometry recorded immediately before actual Label event_generate, not callback payload trace or physical Win32 injection.",
+    "Post-priest owner/committed/root-key arrays equal earned stage, but no quest_requests/calculated_quests/calculated_diary_rows/full root-child-date contents or post-priest actual Inventory/Journal readout. Qualify canonical complete-comparison claim without rewriting it. No product corruption alleged.",
+    "NEW C274 r1/G4/N4 baseline2093, next2094/review by2097: scene-visible exact-point exits compose Kotar/priest/guardian marker journey; existing producer/action authority, no earlier-proof finalizer.",
+    "Parent marker16.396s/affected C271+C27251.582s/full not rerun. Reviewer read-only source/hash/accounting/11 stages/two pairs/three comparisons/two mappings/three PNGs; no tests/runtime/builds/agents/git mutation. UNMEASURED; no native parity/project completion/user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C273-r2-to-RE-C274.receipt.json"
+}

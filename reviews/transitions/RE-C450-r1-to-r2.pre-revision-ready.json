@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_preimage",
+  "cycle_id": "RE-C450",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "pre_revision_ready",
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2568,
+  "review_baseline": 2569,
+  "review_budget": 2,
+  "next_iteration": 2570,
+  "review_by_iteration": 2571,
+  "preserved_iterations": [2569],
+  "outcomes": {"2569": "partial"},
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "helper_decision": "execute",
+  "review_trigger": "material route invalidation: production Journey Save selects the pre-reward post-7651 profile after an earned post-8390 state",
+  "unfinished_iterations": [],
+  "unreported_highwater": [],
+  "acceptance_met": false,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "ef4e76c60d4a971cb1200784c357df3043d71d626b64cddbcd2adce3ef1cefe8",
+    "AUTONOMOUS_RE_REPORTS.md": "583c91858965a824edae22a6ddc8af2844f30ce31638d701ba968d414c652bf7",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "fdb0e7678be27a2d6eff88b3f64ec84fedca964eacbabfda38543983defcd397",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "b4100719ad67d21f5c67ca3ede618bd7777d4da1dfed935a2ded70d097bbccdb",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "6821958cf5860084fa87fae0c93bcb56876941f72f578c49e7827a670e073a42"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C450/task-plan-r1.md",
+    "reports": "reviews/archive/RE-C450/iteration-reports-r1-to-r2.md"
+  },
+  "evidence": [
+    {"path": "runs/iteration2569-c450/manifest.json", "sha256": "4ef114ca579f8c15bac25e2b10214aa7df7e044d6fcb443ad36c37a4221711e7"},
+    {"path": "runs/iteration2569-c450/reward.json", "sha256": "2ae4570f51c2f90cfec54f2a73e7b31bbab92e983a0d6d486bea640d587b20f9"},
+    {"path": "runs/iteration2569-c450/finish-body.md", "sha256": "b5a1db72a211762c70d1cf6463947ab5033099c53628a0686ec392ae066889a2"},
+    {"path": "evidence/product-iteration-2569.json", "sha256": "6ff883e070bcaee47f30a181192a0c0a221f0a198212fa6c47abf41e701c4ccf"},
+    {"path": "tests/test_c386_schema27_journey.py", "sha256": "6cdcf9757d025378bd734016dbe78cfaea6557c7f558a00ada703e1ab3c3e3e1"},
+    {"path": "replay/placed_session.py", "sha256": "176c6a6909eb369d7aab6b9f47db879ddbe6b59a5501a8ca6f1f73d40d71c8a9"},
+    {"path": "replay/input_play.py", "sha256": "bc84a535633ded8f36b01970f8312d100d83865269b308c657c515341ff1e740"},
+    {"path": "replay/placed_terminal.py", "sha256": "933bf585428e263ada76fa6a16f4ff0b1229768193e84cae1b06fa5f4e96bf30"},
+    {"path": "replay/placed_checkpoint.py", "sha256": "ab7d726b1900764a23293373f3987a084e42a768d90131f44af6ed7c6dd12247"}
+  ],
+  "review_path": "reviews/review-RE-C450-r1.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false
+}

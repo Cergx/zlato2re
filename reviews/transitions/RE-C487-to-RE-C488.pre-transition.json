@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C487-to-RE-C488",
+  "closed_cycle": "RE-C487",
+  "next_cycle": "RE-C488",
+  "preimage_observed_utc": "2026-12-01T23:33:02.691959+00:00",
+  "workflow_observation_before_close": {
+    "cycle_id": "RE-C487",
+    "revision": 1,
+    "N": 1,
+    "review_baseline": 2629,
+    "cycle_hard_max": 10,
+    "counted_iterations": 0,
+    "iteration_ids": [],
+    "starts_since_review": 0,
+    "remaining_in_cycle": 10,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "decision": "execute",
+    "next_iteration": 2630
+  },
+  "accounting_from_active_metadata_and_markers": {
+    "N": 1,
+    "review_baseline": 2629,
+    "authorized_starts": 0,
+    "started": [],
+    "reported": [],
+    "unfinished": [],
+    "unreported": []
+  },
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "d00080c133e4a4bb5b0cb573fa585775dc89ece984d38b03ce3c54f51cdca9b8",
+    "AUTONOMOUS_RE_REPORTS.md": "8fd9d70ee90048a98370f6fbdf7678efe94bed5da9957b056a551777176ae583",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "e86c938da88ba48fb62bec80ee87fe3e58c1bfe73d2c16a2944d497739356e7c",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "3eeea1d24e5645fdfb109b320250ebd466226d3187e545ffa487309a26daadf6",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "00c3ea5f2ff0977e0f2648dd93c9e1041b55279d48c77055317195de3ae54235"
+  },
+  "status_sha256": "3ecdde7d10948a11d8801f3006b30559af8368761e38bde622b5851cfe29b848",
+  "state_sha256": "42f20457c530dd5a88716befac0f9a1dab4e49ad41756a3ece5744cd070a554e",
+  "history_preimage_length": 1933306,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C487/task-plan-r1.md",
+    "reviews/archive/RE-C487/iteration-reports.md"
+  ],
+  "authorization_path": "runs/c487-c488-transition/assignment.md",
+  "authorization_sha256": "cc079b33a2f5e00fc5199023ac9d4cd552817299dd7560aa304c5e46c16d1372",
+  "capture_sha256": {
+    "runs/20261201T232211.365503Z-kotar-hwbp-attempt8-hit/hits.jsonl": "ca4e4c3eff59a38996a4d1369e1b6b90ae88874ebafb9a234183bdbb2e2f549c",
+    "runs/20261201T232211.365503Z-kotar-hwbp-attempt8-hit/ready.json": "4007a15058cff63a1fb8c1463a5234c5bc880ddff73d8370c93ae79f68bb17db"
+  },
+  "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "activation_performed": false,
+  "reporter_dispatched": false
+}

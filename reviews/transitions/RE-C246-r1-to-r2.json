@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C246-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C246",
+  "next_cycle": "RE-C246",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2030,
+  "review_by_iteration": 2033,
+  "next_iteration": 2031,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2029,
+  "old_review_baseline": 2029,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2030,
+    2030
+  ],
+  "revision_iteration_range": [
+    2030,
+    2030
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2030
+  ],
+  "review_path": "reviews/review-RE-C246-r1.md",
+  "review_sha256": "866aab4d8c6e2304bb25ad1b94e6c0568341c4db3169d56b0fc31668558d044e",
+  "disposition_path": "reviews/archive/RE-C246/revision1-closure.json",
+  "disposition_sha256": "1f4350dc193b2888c3eddd6c8de64c5dbc8f007eee8df2a81a9a5298d5881734",
+  "next_plan_sha256": "79403c1f901221c7a7d4647579a440d34b31995c950303c75f9ca158b7c91adf",
+  "global_plan_sha256": "33a10715a5894222160904eaa13c607f2c6ad08b423e65b05cfc87331c221cda",
+  "user_actions_sha256": "c6f559d9784885011383b4310c0901503556fafc2eb2bd8dc58bbf29db0ed46f",
+  "reports_sha256": "55c42b5822e47eec6843c3c84ebcf1d6b06ba126b8df958032f9c9df2e64cfed",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "e7ce3e1052b78b51af992d2ca23e7851addae8a60bad73f082a3af5335198eb6",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C246/task-plan-r1.md",
+      "sha256": "a67cfe90227dbb8c56eea4f59a83136acd4453a60dc63ec7713782e04fb12bf9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C246/iteration-reports-before-r2.md",
+      "sha256": "4ee7c8989853c96cca8213d8c298c23c5f28afa7d7f0c56207bc4a53d72d4d8f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C246/revision1-closure.json",
+      "sha256": "1f4350dc193b2888c3eddd6c8de64c5dbc8f007eee8df2a81a9a5298d5881734"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C246/global-plan-before-r2.md",
+      "sha256": "c4a546dac969419616365964f3c29813f124bb2ae9ce4f5a32e5b89173b869e5"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C246/user-actions-before-r2.md",
+      "sha256": "e691dc0a8d509d12894b22394970c114c3ee4f2c1050bad6ad1d012fd22557b9"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C246-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "9c31933ba5501a46c869a0ec1dc2a664596ea07acfa8fc672abf0aae8774df62",
+  "preservation_verified": {
+    "canonical2030_start_and_report_tail_byte_identical": true,
+    "archived_preimages_hash_match": true,
+    "deferred_global_limits_unchanged": true,
+    "cycle_not_closed": true,
+    "reports_not_reset": true
+  },
+  "parent_required": "Verify bridge exact role/identity/success/actual usage/nonempty result and verify-revision; align STATE retaining Iteration2030/history/lessons and append factual predicate correction; revise NOT activate. No reporter. Receipt does not itself prove specialist execution.",
+  "recommended_next": "C246 r2/G5/N3 next2031/review by2033: finish SAME spatial ordinary writer/Load/document/production-child route with exact frozen progress/full diary and terminal-catch source fault/immediate identical retry. PORT_ONLY; UNMEASURED.",
+  "recorded_utc": "2026-11-15T15:16:30.668093+00:00"
+}

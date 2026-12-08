@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C158-r2-to-r3",
+  "cycle_id": "RE-C158",
+  "next_cycle": "RE-C158",
+  "decision": "extend_budget",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "current_revision": 2,
+  "next_revision": 3,
+  "cycle_hard_max": 10,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "baseline_iteration": 1705,
+  "old_review_baseline": 1709,
+  "review_baseline": 1712,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1706,
+    1707,
+    1708,
+    1709,
+    1710,
+    1711,
+    1712
+  ],
+  "cycle_started_iterations": 7,
+  "iteration_range": [
+    1706,
+    1712
+  ],
+  "outcomes": {
+    "1706": "partial",
+    "1707": "partial",
+    "1708": "partial",
+    "1709": "partial",
+    "1710": "partial",
+    "1711": "partial",
+    "1712": "partial"
+  },
+  "old_interval_starts_consumed": 3,
+  "old_review_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1713,
+  "review_after_iteration": 1715,
+  "review_path": "reviews/review-RE-C158-r2.md",
+  "review_sha256": "ac47641db0931c71bf067dfd2edf17205c9bce8a0c8c9dea17182ca9dda713d9",
+  "disposition_path": "reviews/archive/RE-C158/revision2-closure.json",
+  "disposition_sha256": "66bc6d4eb9a9e1b1134ea1c506c43cdf2c67c10518f5eb9d44c55c19a3acc26f",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C158/task-plan-r2.md",
+      "sha256": "d5e33115a3bb32d8500546eacc38efe7d04e4768e0e64dc2f9599b1ddd8415e8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C158/iteration-reports-before-r3.md",
+      "sha256": "75bb8c913cefe13cc129ad6004bbad5d25ef44747a58e1266450b11197854044"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C158/revision2-closure.json",
+      "sha256": "66bc6d4eb9a9e1b1134ea1c506c43cdf2c67c10518f5eb9d44c55c19a3acc26f"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C158-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "bbcdaa3a9f325492c9457b1532901ba8e565dccedcfef42a032613fd1137632d",
+  "result_path": "runs/iteration1712-c158-receiver/slow-review-result.md",
+  "result_sha256": "9080d3c6f7a0946422aa350e8a0cb8f10c7ea8b249c0bca250239dc68f2fe645",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "next_plan_sha256": "4d4a7c2d83633441c2ef6c90e21ca902aec5fe0f481fec0fd9d139f647ce1cde",
+  "global_plan_sha256": "ee3a70db88acebcb738d61744cd841c766f848d5006a8dec13aaa7cdbd8eb904",
+  "user_actions_sha256": "751598a60bce95391f4bc34410693cfd61227fd3d3b0b1dc6e991f5fcf6a03c7",
+  "reports_sha256": "6e0e094e32ae7bd6f1edb723d26ec8010bbe553f47ab90d46928cf8825788f90",
+  "history_sha256": "f6ea11e050dde117df05e4b98e27b9bcbfb81f353d851e555379cc59169e85ac",
+  "verification": {
+    "all_four_original_acceptance_groups_unchanged": true,
+    "canonical_report_tail_byte_identical": true,
+    "archives_byte_identical": true,
+    "history_old_suffix_byte_identical": true,
+    "protected_hashes_unchanged": 16,
+    "only_intended_lines_changed": true,
+    "tests_not_rerun": true,
+    "native_runtime_not_launched": true
+  },
+  "recommended_state_alignment": {
+    "iteration": 1712,
+    "outcome": "PARTIAL",
+    "cycle_id": "RE-C158",
+    "revision": 3,
+    "global_milestone": "G4",
+    "baseline_iteration": 1705,
+    "review_baseline": 1712,
+    "review_budget": 3,
+    "cycle_starts_preserved": [
+      1706,
+      1707,
+      1708,
+      1709,
+      1710,
+      1711,
+      1712
+    ],
+    "interval_starts_after_revision": 0,
+    "next_iteration": 1713,
+    "review_after_iteration": 1715,
+    "compact_stale_loop_control_1705_1706_and_item_move_outcome": true,
+    "correct_1710_source_refusal_overclaim": true,
+    "qualify_1712_source_prose_pending_raw_artifacts": true,
+    "preserve_mode_authorization_history_lessons": true
+  },
+  "activation_owner": "default after authentic bridge verification: align STATE/NEXT, verify-revision/revise; NOT closed-cycle activate",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C268",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2081,
+  "review_baseline": 2081,
+  "review_budget": 4,
+  "iteration_range": [
+    2082,
+    2082
+  ],
+  "revision_iteration_range": [
+    2082,
+    2082
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2082
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2082,
+      "iteration_id": "Iteration2082",
+      "cycle_id": "RE-C268",
+      "started_utc": "2026-11-17T11:04:02.301603+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2082,
+      "iteration_id": "Iteration2082",
+      "cycle_id": "RE-C268",
+      "outcome": "completed",
+      "body_sha256": "cceb3900e491618f87020fa6dbef1228c147e6968788921460526440419513dd"
+    }
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "late_begin_iterations": [],
+  "final_interval_iteration_ids": [
+    2082
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "next_iteration": 2083,
+  "next_N": 3,
+  "next_review_baseline": 2082,
+  "next_review_by": 2085,
+  "criteria": {
+    "1": "Supported finite PORT_ONLY explicit context/current actor/code0/live Party",
+    "2": "Supported finite removal/empty inactive policy/open-driven addback/reunion/code1/repeated readout preservation",
+    "3": "Preparation-fault recovery/Restart/fresh offer supported; visible control accessibility incomplete and per-effect acquisition prerequisite unmet"
+  },
+  "reason": "Repair same graphical consumer: new Party clips Restart; concrete actor selection/focus/action/capture gate gaps require local repair before desktop rerun. No outcome replacement.",
+  "review_path": "reviews/review-RE-C268-r1.md",
+  "review_sha256": "696202be295a6e525e61e95fcc5f446d2e11f1010875b3b8f6661e7786df8207",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C268/task-plan-r1.md",
+      "sha256": "05070fd7572122b8262e4206c5f5d602f4b490e13d37f08020cd23f779be3847"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C268/iteration-reports-through-2082.md",
+      "sha256": "2e2bde0e3b8f0a187eb55112e9f29b03157073304d5315e0f36fe4a1fd79a638"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C268/global-plan-before-r2.md",
+      "sha256": "44b4fa0d0b8f3534486ee5340a0b42bfa87312c294d97f55497c2b72f890b9db"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C268/user-actions-before-r2.md",
+      "sha256": "c6fd0b534de639b416ab82fa745f5f97f05710306bc3c80a4eb11f4cb69ddc28"
+    }
+  ],
+  "verification_path": "reviews/archive/RE-C268/reviewer-verification-r1.json",
+  "verification_sha256": "9ec3c6a61f10a1ca098a0aaaf5208df66a8ee387290a525e4b937261fa51f662",
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-17T11:27:11.732839+00:00"
+}

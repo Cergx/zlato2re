@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "cycle_id": "RE-C466",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2609,
+  "review_baseline": 2610,
+  "review_budget": 2,
+  "next_iteration": 2611,
+  "review_by_iteration": 2612,
+  "preserved_iterations": [2610],
+  "outcomes": {"2610": "partial"},
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "helper_decision": "execute",
+  "review_at_entry": null,
+  "reporting_at_entry": null,
+  "review_trigger": "Assigned early review after actual schema28 Save refusal at the target. Continue the same outcome with bounded versioned persistence; schema29 is already used by the Commander post-7651 profile.",
+  "unfinished_iterations": [],
+  "unreported_highwater": [],
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "268ba4a199898f5978cef4104afc691368137aa275d742387c8e196f4860cf6a",
+    "AUTONOMOUS_RE_REPORTS.md": "89b812284674538cca4e2a989c8d7cb9d5ad75472698fd24ff0a7e6cd8abbdff",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "b937a9768b40717c7b19c08239cb99cf7434f1bb2ee9c1a18e771c3901cc8a4a",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "cbf647fcbf2feab18ffc6c711fc851bddbc6b4736a7a9818941f0c5ec3f56328",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "8196a66c4a95525535e7ecb6418f81fb4136f70dd0025737a99259cc3a0397b4",
+    "reviews/workflow-status.json": "abc833e67452093ba4fb1a2cd454c20aaa1595f97ec664620d04066209c81c90"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C466/task-plan-r1.md",
+    "reports": "reviews/archive/RE-C466/iteration-reports-r1-to-r2.md"
+  },
+  "review_path": "reviews/review-RE-C466-r1.md",
+  "evidence": [
+    {"path": "evidence/product-iteration-2610.json", "sha256": "a9fb65030b20927b1655924f9c74b03a60166800b2af69ae9018d73bfd8a6a10"},
+    {"path": "tests/test_c464_t38_roundtrip.py", "sha256": "429666501111629ce6419837e9ac69e8f226839badeb953941e6243a1923192f"}
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false
+}

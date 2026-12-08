@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C430",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the RE-C430-to-RE-C431 transition, aligns STATE and activates RE-C431. Parent supplies a fresh recorded_utc; verify and acknowledge the RE-C430 block before begin2501.",
+  "inputs": [
+    {"path": "reviews/archive/RE-C430/closure.json", "sha256": "8cccbd1f539d626d1db4faa10d23c4a97790f516ee6685623777fef6180bd92c"},
+    {"path": "reviews/review-RE-C430-r1.md", "sha256": "66d071d29f65eb3929b558d81859eb749e5beda594426114eaeb80a8d0a1d25c"},
+    {"path": "reviews/archive/RE-C430/task-plan-r1.md", "sha256": "e6c645fe11b350f934bfa2ba85728eabd3510ec6155d8f79e9ef9d8f558ae6dd"},
+    {"path": "reviews/archive/RE-C430/iteration-reports-r1.md", "sha256": "0fda59f7b7b39696e510cf3112edbef4f74039e7a62319cf76808406bf3df0ce"},
+    {"path": "evidence/product-iteration-2498.json", "sha256": "a86cf59ba3c01a3dfe2019429939145c98d3e1e345cee52282289382a7cf96b8"},
+    {"path": "evidence/product-iteration-2499.json", "sha256": "14a848ceacc65b54c7f2163707656a50bbdfa510471a5274c00060fb70f6e63e"},
+    {"path": "evidence/product-iteration-2500.json", "sha256": "f2189b5a157febb11a84c4960e4430a07b21e184a3fbb5c5d6be5ae7b10c00ee"},
+    {"path": "runs/iteration2498-c430/finish-body.md", "sha256": "f36343eaf009cabf974f0e7f1deccc069f5fffbc435ea11352e89aefa725dde0"},
+    {"path": "runs/iteration2499-c430/finish-body.md", "sha256": "3b6b3ae44d3ef5fd7225f4449d416205121d21ab4530ad4ff1c8d42e5a1b8f61"},
+    {"path": "runs/iteration2500-c430/finish-body.md", "sha256": "e8ebd2192665a4b5137d5df8725bf931e8c866a84255c9354ff5e36f27e2d7fb"},
+    {"path": "replay/input_play.py", "sha256": "461b3787494e49afed67027e6cf8f73744f8dbf0df9cd319aaabefc975d3096a"},
+    {"path": "replay/placed_terminal.py", "sha256": "72e3ce72f6ab0df1553abb90297582c60ae8a73a3ed84654cfef6ee614f9e0d9"},
+    {"path": "tests/test_tk_journey_panel.py", "sha256": "4910ba4978c5a6f976e6660d76943d0eac5e0459b13afa39de0e1db0dcc52448"},
+    {"path": "runs/c255-acq-20261129T101552Z-2628-47700/paid-l10.json", "sha256": "feab17d24cca55de839fff75fe19198acdc54c2ec40fa107619b62b6a00f5279"},
+    {"path": "runs/c255-acq-20261129T101552Z-2628-47700/paid-child.json", "sha256": "23b058b3053bc39e6673d1431f5d114c0312203c956da3328eb610997e1b2d2d"},
+    {"path": "runs/c255-acq-20261129T101552Z-2628-47700/commander-payment-shots/08-owners.png", "sha256": "6d3334658c47d24deb6461e044c36cb2d634949aaf9402278668550b3ca1561f"},
+    {"path": "runs/c255-acq-20261129T101552Z-2628-47700/commander-payment-shots/08a-sword-detail.png", "sha256": "6d3334658c47d24deb6461e044c36cb2d634949aaf9402278668550b3ca1561f"},
+    {"path": "runs/c255-acq-20261129T101552Z-2628-47700/commander-payment-shots/10-paid-loaded.png", "sha256": "5eee79a43ff0033dec8d8aa6c60c634d7266d9f615a80c562072d9031e1247e3"},
+    {"path": "runs/c255-acq-20261129T101552Z-2628-47700/commander-payment-shots/12a-fresh-commander-offer.png", "sha256": "2b2ed46d231533e45dd6bd3d72e2125c9c7453356f22212d25c1317c70d40f87"},
+    {"path": "runs/c255-acq-20261129T101552Z-2628-47700/commander-payment-shots/13-paid-child.png", "sha256": "e1667ab9bc318866bd4ed15a30ddf615d51c6f49eadb97386e1eee1246066b1e"}
+  ],
+  "required_report_content": [
+    "RE-C430 final r1 CLOSED PARTIAL (PORT_ONLY); canonical partial starts/reports2498-2500 count (3/10); link reviews/review-RE-C430-r1.md.",
+    "Actual result: the ordinary Commander7629->P5437741 production Journey caller asserts Hero812=995, sword532=1 and recipient L10.P543_Anarchists_Agent/MON_1_0_1=5 in one shared window, retains sword detail, paid Load and Restart row clearing, and binds l33_p333_resume. This is the ordinary paid caller, not the C385 post-8390 sword x2 fixture.",
+    "Recorded checks, not rerun: iteration2498 test_zzzz_commander_payment 1 OK60.342s plus py_compile; iteration2499 1 OK60.694s; iteration2500 1 OK60.635s. The final run retains a paid checkpoint, a distinct PID paid-child reader and Journey-panel screenshots, but no joined ownership manifest.",
+    "First missing predicate: recipient selection/exact packaged detail and exact carried total are not asserted, and tests/test_tk_journey_panel.py:8736-8737 still expects recipient text in Journey status after Recipient owners. The claim that all stale assertions were migrated is withdrawn.",
+    "The 2499 fault patches PlacedTerminalSession.print_owners with a wrapper that raises before the real method executes. It proves named recipient-list refusal, no stale P543 rows, unchanged status/snapshot and same-control row retry, but not an actual packaged sdb/name/description reader failure. Shared detail is not cleared on failure, no recipient detail is selected before the fault, and checkpoint bytes are not compared.",
+    "Restart clears P543/x995 rows and held Load restores the same paid checkpoint, but distinct session identity, recipient-only refresh and cross-session selection/detail isolation are unobserved. Journey-close child destruction and same-launcher ownership re-entry are not exercised; the separate paid-child reader proves checkpoint continuity only.",
+    "The final directory has no ownership manifest. 08-owners.png and 08a-sword-detail.png are byte-identical because shot() captures the Journey panel, not the inventory Toplevel. PID/argv/actions, source/test/resource hashes, ownership fault snapshots, recipient detail and carried total are not joined.",
+    "No physical pointer, native/captured parity, equipment, item use/drop/transfer action, commerce, new owner model/viewer/route/save schema, generalized world save, P333 continuation or measured optimization. C301/C426/C422-C425 proof tails and native parity stay parked. RE-C431 r1/G3/N3 next completes real reader/detail/byte atomicity, exact details/total, identity/lifetime and the joined artifact on the existing consumer. No user action; optimization UNMEASURED. G1/G2/G3/G5 and the whole project remain PARTIAL/incomplete."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C430-to-RE-C431.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

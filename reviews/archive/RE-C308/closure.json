@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C308",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2175,
+  "review_baseline": 2175,
+  "review_budget": 3,
+  "iteration_range": [2176, 2176],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2176],
+  "final_interval_iteration_ids": [2176],
+  "cycle_hard_max": 10,
+  "late_begins": [2176],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2176": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: rollback preserves earned removal and the presented arrival after a zero-step selected Go; same Go opens15090 and actual offered15088 closes at povtor10 with one Zemfira. The fault hook does not directly record the candidate/effects, and closed reply widgets are not observed.",
+  "criteria": {
+    "1": "Partial: actual launcher/removal/current actor/Go, reached compose and old leaked effects observed; zero-step, no pre-raise candidate15090 and effect sample on the repaired run.",
+    "2": "Partial: refused model/image/XY and inspected progress restored, after_id null and no actor_opened; no refused-leg installed reply widget observation or direct Tcl timer inventory. Same Go publishes a usable page15090 offer.",
+    "3": "Supported: actual offered reply15088 closes with povtor10 and exactly one Zemfira; no premature or duplicate accepted opening in this observed route."
+  },
+  "limits": "PORT_ONLY; per-effect desktop guards incomplete. No physical, native or captured admission/AI or generalized atomicity. Reported OK17.969s not rerun; optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C308-r1-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C308/task-plan-r1.md","sha256":"cccf6fd95666e781ef88e50e9f5ce5e732369b9b6fc9ef280ed3fa0f0e443856"},
+    {"kind":"reports","path":"reviews/archive/RE-C308/iteration-reports.md","sha256":"c1f4a6d2b147cf9b8b230a44fe7d2049e870d40e649d4aab5296b8f96ed524ad"}
+  ],
+  "successor": {"cycle_id":"RE-C309","revision":1,"baseline_iteration":2176,"N":3,"type":"Calculated journey mid-route timer recovery"}
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C263",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "recorded_utc": "2026-11-16T17:49:24.196131+00:00",
+  "dispatch_only_after": "Parent verifies bridge and transition, aligns STATE, activates; then ONE verified re-results-reporter through existing @task before C264 substantive work. Parent supplies fresh recorded_utc for dispatch.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C263-r2-close.md",
+      "sha256": "8e5c39aaa9131496fb846c97655d3b27ed9e9abd8514bd87d08aae085aa4d93c"
+    },
+    {
+      "path": "reviews/archive/RE-C263/closure.json",
+      "sha256": "97309b095d4e004115b8bcc6115bc7146457448fce407bbf504d8e348454e228"
+    },
+    {
+      "path": "reviews/archive/RE-C263/task-plan-r2.md",
+      "sha256": "fa4e57ded04ab311e0f46f720daaab452b1578bdb09389da45f900373249bbac"
+    },
+    {
+      "path": "reviews/archive/RE-C263/iteration-reports.md",
+      "sha256": "d9662ea3fd6774f483c4cecb6406100c54a48cd51763f6a49a1c96bd987ec4af"
+    },
+    {
+      "path": "reviews/archive/RE-C263/reviewer-verification-r2.json",
+      "sha256": "af25ce5e96cb33258ed0a3639e828c408f062b55ae0e981f6ae2aa968dac4804"
+    },
+    {
+      "path": "evidence/product-iteration-2073.json",
+      "sha256": "03bc0fbcd71f22fc821c3b48e23fdf244e8457ae3bbdfe53e115dcead44decc3"
+    },
+    {
+      "path": "evidence/product-iteration-2074.json",
+      "sha256": "3967d352d055e7b44f2171c5ae797939365c972661fdf0996a77fb23acf388a3"
+    }
+  ],
+  "facts": [
+    "TWO COMPLETED2073-2074 starts/reports, late2073 retained; CLOSED PARTIAL finalr2, final interval1/3, all accounting preserved.",
+    "Selected priest5224/current digit, guardian2237/reply2238/scalar3, current stale/open-page refusals, Restart/current Kotar/fresh16546, map/keys/Inventory/Journal supported PORT_ONLY.",
+    "Retained handoff progress owner/scalars/ordered requests/full diary/rows independently equal, except declared guardian scalar.",
+    "Correction: row refresh still clears choice/rows/values before source success; Go render outside rollback. Acquired Step row fault is not destination-row fault, and walk_open replacement raises before real open, not post-open presentation failure.",
+    "Inspect omits selector/walker identity; parent_camera1150 and parent_dialogue1152 Store-only. Duplicate/vanished selected identity unexercised. Default appends correction; canonical evidence/reports/raw bytes unchanged.",
+    "C264 r1/G4/N3 is NEW current-exit widget choice and handoff replacing typed script/implicit first row, not a renamed C263 proof finalizer. First2075, review by2077.",
+    "Parent reports gated5/5 83.525s; narrow9 collected/4 UI skips/5 executed OK29.189s. Reviewer read-only source/AST/JSON/PNG/archive inspection, no tests/runtime/build/research/agents/commit. Full suite unrun; UNMEASURED.",
+    "All prior verdicts frozen; no native/world parity, no user prerequisite, project_complete:false."
+  ],
+  "results_writer": "re-results-reporter only; strategist did not edit RESULTS_RU",
+  "transition_receipt": "reviews/transitions/RE-C263-r2-to-RE-C264.receipt.json"
+}

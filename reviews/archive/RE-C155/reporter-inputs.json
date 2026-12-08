@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C155",
+  "final_revision": 9,
+  "status": "completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iteration_range": [
+    1684,
+    1692
+  ],
+  "cycle_started_iterations": 9,
+  "final_interval_iterations": 1,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C155/task-plan-r9.md",
+  "archived_plan_sha256": "2ff41e6001eda579542de433e36b055429aa0d2d625d50a73dafe4792e169e97",
+  "archived_reports": "reviews/archive/RE-C155/iteration-reports.md",
+  "archived_reports_sha256": "30248b83f6c139a7a27aeb4e7f9a747856e3d61060eddd04770b4b2eed88ea67",
+  "canonical_report_bodies": [
+    "reviews/archive/RE-C155/iteration1684-report.md",
+    "reviews/archive/RE-C155/iteration1685-report.md",
+    "reviews/archive/RE-C155/iteration1686-report.md",
+    "reviews/archive/RE-C155/iteration1687-report.md",
+    "reviews/archive/RE-C155/iteration1688-report.md",
+    "reviews/archive/RE-C155/iteration1689-report.md",
+    "reviews/archive/RE-C155/iteration1690-report.md",
+    "reviews/archive/RE-C155/iteration1691-report.md",
+    "reviews/archive/RE-C155/iteration1692-report.md"
+  ],
+  "canonical_report_hashes": {
+    "reviews/archive/RE-C155/iteration1684-report.md": "e3642de6333cf888419cfe8c43fb0e08819ef833308308d54b8f7a94a0df77e2",
+    "reviews/archive/RE-C155/iteration1685-report.md": "1c0c28a0878f2e3d7c789aad2ef556740a48dbe1b0817df5ab0e307f00a12f4e",
+    "reviews/archive/RE-C155/iteration1686-report.md": "bdaa298d93a7ae8fa9c64b46f7045aa6eded1296620fb3fcd120d58cb82a0fde",
+    "reviews/archive/RE-C155/iteration1687-report.md": "2599128f8348f5c596d0f28d12c6ea81dc594637b1efc1b644e13c7a01524ce6",
+    "reviews/archive/RE-C155/iteration1688-report.md": "28db94d1b9feefa960fc8091b6a9b60e78084591cf11c92133bfc4cb14e20595",
+    "reviews/archive/RE-C155/iteration1689-report.md": "6c2f6f600cb4c03911e3a444e4d21ea1c448becfa1890610511c68260ccc243b",
+    "reviews/archive/RE-C155/iteration1690-report.md": "6f50d9257e7fbbba2e92e942c0d9d5f099722d7abb3e54298d2eecee88f016ba",
+    "reviews/archive/RE-C155/iteration1691-report.md": "0ecf2ec9e7ad8782f9aacfb8873bbdb7327be3930f38712925e60bdc2d61d1eb",
+    "reviews/archive/RE-C155/iteration1692-report.md": "5b32a507e3f655af4b3ff82fcb8c932e4d7df6b0104e8e63f6f0235a3096dae4"
+  },
+  "review": "reviews/review-RE-C155-r9.md",
+  "review_sha256": "3f07330e5d19c98c0bbfab9a43e5cbb5039526f9cf1e09d89fb5e9fd4d44f867",
+  "closure": "reviews/archive/RE-C155/closure.json",
+  "closure_sha256": "b982f8a7b77fde2bbea7886cff8c502a2cc48d30547ef264eb2853a5e0599c9b",
+  "transition_receipt": "reviews/transitions/RE-C155-r9-to-RE-C156.receipt.json",
+  "capture": [
+    "evidence/product-iteration-1692.json",
+    "runs/iteration1692-c155-final/mixed-envelope.json",
+    "runs/iteration1692-c155-final/child-stdout.bin",
+    "runs/iteration1687-c155-final/consumer-final.json",
+    "runs/iteration1687-c155-final/fault-pair.json",
+    "runs/iteration1687-c155-final/source-restore.json",
+    "runs/iteration1687-c155-final/load-stdin.json"
+  ],
+  "activation_gate": "Only after authentic completed reviewer bridge verification, verify-transition and C156 activation; one existing @task reporter and acknowledgement before1693.",
+  "recorded_utc_source": "Parent supplies a fresh UTC system-clock sample immediately before dispatch; use that exact structured recorded_utc, not this archive or closure time.",
+  "ownership": "RESULTS_RU and reporter-owned temporary artifacts only; no plans/STATE/status/implementation/evidence/tests/runtime/agents.",
+  "required_report_content": [
+    "C155 CLOSED COMPLETED finalr9 within four ORIGINAL calculated PORT_ONLY groups; nine canonical COMPLETED starts1684–1692, final interval1/2 and one ceiling start unused. Whole project incomplete.",
+    "Ordinary l10_1 target210,125 reply7629 from7807 reaches8390 and commits calculated Hero money812/1000 plus kind0/reference532/1 SWR_1_02_1. Raw inspection and subsequent ordinary commands retain it; invalid command does not duplicate it. This cycle added a bounded useful item grant, not general inventory actions.",
+    "Mixed/non-Hero synthetic refusal has full next-read equality, exact evaluator restoration and same-reply recovery; prior publication fault/source recovery/load refusal retained. PID14412 records actual child command/cwd/parent-returned PID/exit0, actual observer+launcher pre/post pins, finite input identities and exact11724-byte child stdout. Embedded StringIO text is separate; launcher_argv reconstructed.",
+    "No native l10_1 runtime, authored mixed route, natural admission, native RNG/ownership or persistence parity. Source/fault actual executions remain iteration1686; iteration1687 copies are reused. Item-bearing checkpoint save/load still refuses rather than loses the owner.",
+    "Repeated early-review envelope omissions were the operational bottleneck; no optimization benefit measured. Reported907 total includes8 skips; not reviewer rerun or907 executed passes. C150–C154 remain CLOSED PARTIAL with deferred limits.",
+    "C156 r1/G5/N4 baseline/review1692, next1693/by1696 selects NEW earned-owner persistence through explicit writer exit/fresh-reader and atomic same-process load; not implemented at this review and not C153 recertification."
+  ],
+  "suggested_user_check": "Optional foreground-free python -m replay.placed_terminal --level l10_1 --x 210 --y 125; select currently offered7629 then inspect. Clearly label calculated PORT_ONLY. No user action required; no native/Tk/game/input needed."
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C427-to-RE-C428",
+  "closed_cycle": "RE-C427",
+  "next_cycle": "RE-C428",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 1,
+  "next_revision": 1,
+  "next_global_milestone": "G3",
+  "next_review_budget": 2,
+  "baseline_iteration": 2492,
+  "review_baseline": 2492,
+  "next_iteration": 2493,
+  "review_by_iteration": 2494,
+  "closed_cycle_iteration_range": [2491, 2492],
+  "closed_cycle_counted_iterations": 2,
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 8,
+  "review_path": "reviews/review-RE-C427-r1.md",
+  "review_sha256": "5f200fab7651143fc94d1113d0a6969de77b1fdf74ef485f5ebd7f53cef48edf",
+  "next_plan_sha256": "b0195a33c7fb21866073f9cc1b94f9723df6a730db310de6c5d2137524879518",
+  "global_plan_sha256": "bf8e5f0371efd8208fbe70acc0fdf9dfe65c841065543a15b297871a472691db",
+  "user_actions_sha256": "58edf975d6505fe562b9ee90697b11b394ad8eed2ab931066d894e2c370b644a",
+  "reports_sha256": "b6925880a64e84318db015a3580e32fbc786e851e28fe4a90c583ebd89ab8248",
+  "closure_path": "reviews/archive/RE-C427/closure.json",
+  "closure_sha256": "d2a0e31415f336b693937f9079e7a6f618937adcaa4f58375f6f255060f74574",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C427/task-plan-r1.md",
+      "sha256": "aa106df0b822ff2fea719a28f538a2f3ee37ec1fcffae40c7ad40316234df95d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C427/iteration-reports-r1.md",
+      "sha256": "f99216a9debbd91eb04bffc096ddd515c23cebd3242b338f6b6df37d46ad25b0"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C427/closure.json",
+      "sha256": "d2a0e31415f336b693937f9079e7a6f618937adcaa4f58375f6f255060f74574"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "edf303c4507334065004ca46b099434bad52cf4dc859a15175cfb4df0d49e4d3",
+  "reporter_inputs_path": "reviews/archive/RE-C427/reporter-inputs.json",
+  "reporter_inputs_sha256": "4d1c47b23be5ed2b3bde4e55725d4d7398848260f46184862150e9093a1d950b",
+  "reporter_required": true,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and resolve the pending review in workflow-status. Run python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C427-to-RE-C428.json, align STATE/NEXT without rewriting owner edits, then activate with the same receipt. Dispatch and acknowledge one RE-C427 reporter using reviews/archive/RE-C427/reporter-inputs.json with a fresh parent-clock recorded_utc before begin2493. Preserve starts/reports2491-2492, immutable finish bodies and current fresh manifests; do not transfer unused ceiling starts.",
+  "recommended_state_alignment": "Keep Iteration:2492, mode, STOP/owner/roles, searchable STATE and immutable finish bodies. Record RE-C427 final r1 CLOSED PARTIAL at2/10 (PORT_ONLY), acceptance_met:false and project_complete:false. One shared Journey inventory Toplevel with Hero and recipient sections is retained and C415/C395/C413 are green, but journey_inventory_signature omits script_owners, prepare_journey_panel omits recipient refresh, paid Hero812=995/sword532=1 plus recipient MON_1_0_1=5 was not asserted, and source refusal/retry, Load/Restart isolation and child lifetime remain unproven. Sole Current NEXT after verified transition and acknowledged reporting: RE-C428 r1/G3/N2 — next2493, review by2494: make the existing Journey ownership window selectable for Hero and recipient rows with one shared detail pane and one complete session signature, then verify exact paid details, atomic recipient-source refusal/retry and clean lifetime through the production consumer. PORT_ONLY."
+}

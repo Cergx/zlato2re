@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C296",
+  "revision": 6,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 7,
+  "baseline_iteration": 2139,
+  "old_review_baseline": 2144,
+  "old_review_budget": 1,
+  "review_baseline": 2145,
+  "review_budget": 1,
+  "iteration_range": [2140, 2145],
+  "interval_iterations": [2145],
+  "counted_iterations": 6,
+  "cycle_started_iteration_ids": [2140, 2141, 2142, 2143, 2144, 2145],
+  "outcomes": {"2140": "completed", "2141": "completed", "2142": "completed", "2143": "completed", "2144": "completed", "2145": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [2143, 2144, 2145],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The retained check calls main with play mocked and opens the real panel in a separate direct-play call. Replace those two paths with one real argv-to-first-panel acquisition; finish the named Save and schema16 controls without replaying settled held behavior.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C296/task-plan-r6.md", "sha256": "77d6c2d6c67d55ec8376c97d5591af81c6c38b517b4ce341b775d6a35e4e4ebe"},
+    {"kind": "reports", "path": "reviews/archive/RE-C296/iteration-reports-r6.md", "sha256": "fad0b8dfdaca8a1ff9aadb3b8ce75d4d3da7d388fe8b3af2726d3190ccb844bb"}
+  ]
+}

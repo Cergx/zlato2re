@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C160",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1718,
+  "old_review_baseline": 1719,
+  "review_baseline": 1720,
+  "counted_iterations": 2,
+  "preserved_iterations": [
+    1719,
+    1720
+  ],
+  "iteration_range": [
+    1719,
+    1720
+  ],
+  "outcomes": {
+    "1719": "completed",
+    "1720": "completed"
+  },
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "next_iteration": 1721,
+  "review_after_iteration": 1723,
+  "cycle_hard_max": 10,
+  "report_reset": false,
+  "reporter_required": false,
+  "durable_starts": [
+    {
+      "iteration": 1719,
+      "iteration_id": "Iteration1719",
+      "cycle_id": "RE-C160",
+      "started_utc": "2026-11-06T15:40:09.697473+00:00"
+    },
+    {
+      "iteration": 1720,
+      "iteration_id": "Iteration1720",
+      "cycle_id": "RE-C160",
+      "started_utc": "2026-11-06T16:25:47.556418+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1719,
+      "iteration_id": "Iteration1719",
+      "cycle_id": "RE-C160",
+      "outcome": "completed",
+      "body_sha256": "7271cebac886fad8989e19a94af59a9c50a2cad5c8b4fcb64b38e8701c721155"
+    },
+    {
+      "iteration": 1720,
+      "iteration_id": "Iteration1720",
+      "cycle_id": "RE-C160",
+      "outcome": "completed",
+      "body_sha256": "e9092379a06b92df8da5f82de960e47be969db9416e24b47d505f03e722bbb65"
+    }
+  ],
+  "review_path": "reviews/review-RE-C160-r2.md",
+  "review_sha256": "2cc053ca44596f4ab99216e37525fc185c9f11741a3943eadc050c53a4b24e43",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C160/task-plan-r2.md",
+      "sha256": "12fd735902db6ad25fb4acb6293bb214e4bbe20fa0c9e3acd94b500737e7a2bc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C160/iteration-reports-before-r3.md",
+      "sha256": "6f1c313c0636c0a3116f136d713425c5071f010ce4bafed92776a2615046aaf2"
+    }
+  ],
+  "remaining_acceptance": "Original group3 restored switched Save/Load and return-save/fresh-reader join; group4 immediate malformed/absent/active-selection state/file pairs, scoped ambiguity constraint/control and complete raw stdin/stdout/stderr recording. Earned switched full-state equality, restored-owner continuity and current execution identities repaired; physical source fault already supported.",
+  "recorded_utc": "2026-11-06T16:30:27.619731+00:00"
+}

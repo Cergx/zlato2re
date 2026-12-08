@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C413",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify and activate RE-C414. Parent supplies a fresh recorded_utc; verify and acknowledge one RE-C413 result before begin2455.",
+  "inputs": [
+    {"path": "reviews/review-RE-C413-r2.md", "sha256": "9f246430c156e25735272804ff9d10e8797812610e6224a49aec8fbb8581b67c"},
+    {"path": "reviews/archive/RE-C413/task-plan-r2.md", "sha256": "a7858697c7eab7adfa1b110be48408786a185c044d8bb6cbf06d814d16d69e1d"},
+    {"path": "reviews/archive/RE-C413/iteration-reports-r2.md", "sha256": "73e2925511263cfde0fb625d08a4606a808dd3d3f08eee20973a6b9aa74110b6"},
+    {"path": "reviews/archive/RE-C413/closure.json", "sha256": "02d39658fb987b09314e648a09a7f0a4b41241d10fe23ba826ec55bbc0a971c3"},
+    {"path": "reviews/archive/RE-C413/revision-r1-to-r2.json", "sha256": "cda511ba9f578a342f59dcd300e1db97686ff4b76d20c2cbb71a2281ac0b2071"},
+    {"path": "reviews/review-RE-C413-r1.md", "sha256": "2a70d233b719b322f3255ad0ebafe4a63990b548e896630e4221ff483dd21ecf"},
+    {"path": "evidence/product-iteration-2453.json", "sha256": "ccaac08d28732256d3fca788e45103873c7f8a7da747499972ee62503a4d87ad"},
+    {"path": "evidence/product-iteration-2454.json", "sha256": "741ba7a2e70a79732ee3ffdd1359d2077a836e8cf9e1bd836c144e412b59e155"},
+    {"path": "runs/iteration2453-c413/finish-body.md", "sha256": "d7788efb26513c61b17fa85884b8f30d7d159f22ada1cfe5d1065d7b8c7c8476"},
+    {"path": "runs/iteration2454-c413/finish-body.md", "sha256": "734399c3ed9ddfaca5ec46d923572b2f2f919408401c819a1132d940a1d60ca7"},
+    {"path": "runs/iteration2453-c413/manifest.json", "sha256": "dfd479b18687efd9871cec7f25df1f740abf7c90a6d1263a1c1335722a6d35d0"},
+    {"path": "runs/iteration2454-c413/manifest.json", "sha256": "e9a7ddac67e81ac8351221cdca4b5d01354b33c5edb99f66511427478d8c1348"},
+    {"path": "tests/test_c413_ordinary_walk_p333.py", "sha256": "441eb2e739c1509c8c1262fc4ba7101ccfc5efc3f237a56dece12ffbe94cf153"},
+    {"path": "replay/placed_terminal.py", "sha256": "ae3302e2f3af446370f48227d1d02828375d037e54d9d294300a4b0e9b016f21"},
+    {"path": "replay/travel.py", "sha256": "30fcc95ae483bbd3426ec9e854cb6ed53797bc1339629317fe9bcbed95d1f29a"},
+    {"path": "replay/walk_admission.py", "sha256": "e52fc358197396e79077b7b77ae4553083f4e4ede6afd609bbe1e61166e11140"}
+  ],
+  "required_report_content": [
+    "RE-C413 final r2 CLOSED PARTIAL (PORT_ONLY); canonical partial starts/reports2453-2454 count (2/10); link reviews/review-RE-C413-r2.md.",
+    "R2 repaired the exact incoming-context gate: the recorded default RL_5 child refuses before destination install, while the explicit L3_1 child validates L3_3_e_L3_1(157,38,5), walks 91 ordinary steps to P333, plays page1283 to reply10721/page544 to reply10725 close with shantazhist_povtor=3.0/result=0.0, reopens4648 and chooses4649. Retained stdout has one set-tribes-relation record on each close. Recorded checks: 2453 1 OK2.843s; 2454 1 OK4.677s; assignment records commit c2818a9e9d for2454.",
+    "First missing predicate: no pre/post-refusal or complete before/after declared-state join. Wrong-entry, ambiguous-source, blocked-footprint and Restart controls are absent; reply ordinals/close records and structured manifest observations are hardcoded rather than parsed; the shared packaged trigger-domain validator is bypassed; resource/stream hashes and complete product hashes are absent. Preserve evidence/finish bytes and narrow complete-artifact wording.",
+    "No new Save/Load, native/captured/graphical parity, physical input, persistent tribe-state model, generalized travel, P55/Vega/Konal, quest/Diary installation, commerce, combat or measured optimization. C407/C411/C412/C413 proof tails are parked. RE-C414 r1/G5/N3 adds schema28 closed L3_3/P333 persistence with ordinary held/fresh page-free restore and deliberate no-duplicate continuation. No user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C413-to-RE-C414.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

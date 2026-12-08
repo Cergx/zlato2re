@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C254",
+  "revision": 10,
+  "review_path": "reviews/review-RE-C254-r10-close.md",
+  "reviewer_ran_tests": false,
+  "reviewer_launched_runtime": false,
+  "workflow_decision_observed": "review_pending",
+  "source_diff_observed": "empty for assigned implementation/test paths",
+  "accounting": {
+    "starts": [
+      2043,
+      2044,
+      2045,
+      2046,
+      2047,
+      2048,
+      2049,
+      2050,
+      2051,
+      2052
+    ],
+    "completed_reports": [
+      2043,
+      2044,
+      2045,
+      2046,
+      2047,
+      2048,
+      2049,
+      2050,
+      2051,
+      2052
+    ],
+    "late_begin": [
+      2043,
+      2051
+    ],
+    "final_interval": [
+      2052
+    ],
+    "hard_ceiling": 10
+  },
+  "artifact_join": {
+    "path": "runs/tk-journey-r14/boundary.json",
+    "sha256": "c423e814e0bf563fffa1b863ba2496c46d5c94adaa9af658def556083de0666e",
+    "recorded_utc": "2026-11-16T05:58:26.735038+00:00",
+    "idle_seconds": [
+      7304.672,
+      7322.281
+    ],
+    "full_progress_field_equalities": {
+      "committed_overrides": true,
+      "current_owner": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "exit_refusal_state_equal": true,
+    "restart_full_empty": true
+  },
+  "pixels_viewed": [
+    "runs/tk-journey-r14/01c-control-refused.png",
+    "runs/tk-journey-r14/06-priest.png",
+    "runs/tk-journey-r14/08-journal.png"
+  ],
+  "source_pins": {
+    "tests/test_tk_journey_panel.py": "ba1add9c861d8f92702a6d56229deab65291b9a5455c8ebb6d25b86f5eab8456",
+    "tests/journey_launch_refusal_probe.py": "cf485ea8c4c55756d4df459bb7c9b5fa3cd502cad5fe86a9aa2323cfd1269b8a"
+  },
+  "failed_acceptance_predicate": {
+    "criterion": 4,
+    "child": "lines73–78 detached new sinks after patch exit; resets observations before print/any/parent comparison",
+    "setup": "lines139–144 detached local sink calls after patch exit; zero assertions precede them",
+    "installed_positive_control_observed": false,
+    "raw_lifecycle_record_present": false
+  },
+  "parent_reported_tests": {
+    "gated": {
+      "collected": 3,
+      "seconds": 20.832
+    },
+    "combined": {
+      "collected": 12,
+      "skipped": 2,
+      "executed": 10,
+      "seconds": 70.994
+    }
+  },
+  "archives_verified_byte_equal": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C254/task-plan-r10.md",
+      "sha256": "6200fdb9e6b5ab22e4ae240d86fd1fd5352d744d392d9e36aadf982806760191"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C254/iteration-reports.md",
+      "sha256": "53065d43345590311a029c6b1fd636a5d04b9e46ba483a92ee3b7cfea840b69a"
+    }
+  ],
+  "history_preimage_sha256": "e9a79d4189aaf04d8b72990b4c71c67901ad511802895003884fbe28d43fb444",
+  "verdict": "close_partial",
+  "recorded_utc": "2026-11-16T06:04:19.366387+00:00"
+}

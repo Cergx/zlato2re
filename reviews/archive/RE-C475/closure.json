@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C475",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "Ordinary paid2 L10_1 terminal walks the packaged world-map hook, enters and dismisses a destinationless modal map, and resumes local play with paid progress intact. Strict source/refusal acceptance is partial.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "narrow_playable_outcome_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2621,
+  "review_baseline": 2621,
+  "review_budget": 3,
+  "iteration_range": [2622, 2622],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2622],
+  "final_interval_iteration_ids": [2622],
+  "outcomes": {"completed": [2622], "partial": [], "failed": [], "interrupted": [], "research-only": []},
+  "canonical_reports": [
+    {"iteration": 2622, "iteration_id": "Iteration2622", "cycle_id": "RE-C475", "outcome": "completed", "body_sha256": "3d1a922d27deb0a3cefbb003d91240616c1a90711994a1c16659297fbacc2b4f"}
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "retained_behavior": "PORT_ONLY. Walking paid2 terminal: exact tg_exit_GM.scr/trigger_3, 268 steps and actual mask hit; modal 21 named regions and 37 distinct level pins; walk/save/travel refused, then dismiss and legal step. Hero, script owner, scalars, requests and paid bytes retained. Separate scoped reader refusal retains the reached local XY; identical zero-step retry enters once. No destination selection or dispatch.",
+  "first_missing_predicate": "Independent consumed level/SEF/script/CSX and map member digests are absent from the manifest; active-page refusal is not exercised in the retained streams.",
+  "optimization": "unmeasured",
+  "review_path": "reviews/review-RE-C475.md",
+  "reporter_inputs_path": "reviews/archive/RE-C475/reporter-inputs.json",
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C475/task-plan-r1.md", "sha256": "e461c5cfb1284bcfb57a620247ffcd09e437c594bae9a6d2c27289c9cd42f524"},
+    "reports": {"path": "reviews/archive/RE-C475/iteration-reports.md", "sha256": "14fbac0898f973394d22bbb5e63bec83fc809ba6ba5720d36cfbbb42abb0ee45"}
+  },
+  "successor": {
+    "cycle_id": "RE-C476",
+    "revision": 1,
+    "global_milestone": "G4",
+    "type": "Authored P251 Diary writer and terminal integration",
+    "baseline_iteration": 2622,
+    "review_baseline": 2622,
+    "N": 3,
+    "next_iteration": 2623,
+    "review_by_iteration": 2625,
+    "target": "Bind one reachable authored writer of an installed P251 never Diary row, then exercise the localized row after ordinary close. No synthesized quest state."
+  }
+}

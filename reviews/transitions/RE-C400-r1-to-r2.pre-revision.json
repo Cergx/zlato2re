@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_preimage",
+  "cycle_id": "RE-C400",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "state_high_water": 2420,
+  "review_status": "pending",
+  "review_agent_id": null,
+  "review_assignment": "runs/iteration2420-c400/review-assignment.md",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "pre_revision_sha256": {
+    "task_plan": "e866033b81c0327c01fc94879d5c606212089da490b17731ad23306b056b4cd3",
+    "reports": "18993b0c936a0ca42e4b2e13054ba221a4b034949f1e937a73b3165161f56fd0",
+    "global_plan": "8b7ecaa2cdec9d7449bf42221989cff4b83f212ca9b0f3984dfa10d56f83eca0",
+    "user_actions": "d9d1f5a8d536682d0d89d38ed909ffd48e6aa51551a51fdf4cf7e6dcce91c827",
+    "global_plan_history": "0c59e477a8e582de02c3f8af053be6c3e426c1aea249221cec3e1d6ccd5660d2"
+  },
+  "planned_archives": {
+    "task_plan": "reviews/archive/RE-C400/task-plan-r1.md",
+    "reports": "reviews/archive/RE-C400/iteration-reports-r1.md",
+    "closure": "reviews/archive/RE-C400/revision-r1-to-r2.json"
+  },
+  "accounting": {
+    "baseline_iteration": 2418,
+    "superseded_review_baseline": 2418,
+    "review_baseline": 2420,
+    "iteration_range": [2419, 2420],
+    "counted_iterations": 2,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 8,
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": []
+  },
+  "note": "Verbatim plan and reports copied and compared before replacing owner files. Only the parent can bind the verified specialist run ID."
+}

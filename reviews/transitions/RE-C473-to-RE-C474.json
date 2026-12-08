@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C473-to-RE-C474",
+  "closed_cycle": "RE-C473",
+  "next_cycle": "RE-C474",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_iteration_range": [
+    2620,
+    2620
+  ],
+  "closed_cycle_counted_iterations": 1,
+  "closed_cycle_final_interval": [
+    2620
+  ],
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 9,
+  "next_revision": 1,
+  "next_global_milestone": "G4",
+  "next_cycle_type": "Foreground-free terminal L3 circuit and retained progress",
+  "next_review_budget": 3,
+  "next_baseline_iteration": 2620,
+  "next_review_baseline": 2620,
+  "next_iteration": 2621,
+  "review_by_iteration": 2623,
+  "review_path": "reviews/review-RE-C473.md",
+  "review_sha256": "2b698aba579aaf81cb26a40f1bff5b51cdc434df4020579d7343b64999374aa9",
+  "next_plan_sha256": "8c9ddb8c397523c6014f422d2371612ada1b524d54a739d29b2ea2bb4e0213d3",
+  "global_plan_sha256": "073a01ecbbcff0b81c88c8775e9b28733a077911614cb242c4dfd9b396d33805",
+  "user_actions_sha256": "861e632954b0b321da242eed00ec2f47cf1b6f7ca6a0e0954c0983a3f077979c",
+  "reports_sha256": "6054803e25ab9e35a3dc14e7b99978ec220dae681606d375c1498ddd6e61f5e8",
+  "closure_path": "reviews/archive/RE-C473/closure.json",
+  "closure_sha256": "34bd9926b09368701fb3d6dee8d1c0824afd796206bb8f8d5211be84ba369f07",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C473/task-plan-r1.md",
+      "sha256": "b3180565668edcd15410a18063bc444c7b9a959e95ec942ae61970191331d95d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C473/iteration-reports.md",
+      "sha256": "67c402573470bd886fc283cf61040164bee753518dfe4dec598f0135f8b658a4"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C473/closure.json",
+      "sha256": "34bd9926b09368701fb3d6dee8d1c0824afd796206bb8f8d5211be84ba369f07"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "9c5b9687df28aec444ed8eaa61268d25f2728f42ab3a9731e0848b286e979268",
+  "pre_transition_path": "reviews/transitions/RE-C473-to-RE-C474.pre-transition.json",
+  "pre_transition_sha256": "3355da32a9dacea82be2c16b7e4dd043e6d13718821aa8b59d0b7087b4a33a67",
+  "reporter_inputs_path": "reviews/archive/RE-C473/reporter-inputs.json",
+  "reporter_input_sha256": "3b57e35b79ad06d923c3e64a69f8326cc32aa4ebd5be11920851d71e87620278",
+  "closed_cycle_reporter_inputs": "reviews/archive/RE-C473/reporter-inputs.json",
+  "reporter_required": true,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "project_complete": false,
+  "parent_required": "Default records the pending early C473 review and binds this independently verified existing strategist bridge run without redispatch. Run verify-transition, align STATE, activate, then dispatch and acknowledge one verified C473 reporter using fresh parent-clock recorded_utc before any permitted successor start. Respect the operator pause.",
+  "recommended_state_alignment": "Keep Iteration: 2620, mode, STOP/owner/roles and STATE history/high-water. Record C473 r1 CLOSED PARTIAL at 1/10 with 2620 partial; native946 stops at the request with GetWeapon0 and no Hero971/713/919; C440 separately reaches 274, and C443 has no reached transfer. Post-request producer, P618 and grant/repeat remain unestablished. Sole Current NEXT: RE-C474 r1/G4/N3 — next 2621, review by 2623: complete the earned schema32 L3 terminal circuit through P333, then walk both live masks back to L3_2 in the same session with progress intact (PORT_ONLY). No begin while paused or before verified activation/reporting."
+}

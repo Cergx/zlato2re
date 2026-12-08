@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C560-to-RE-C561",
+  "closed_cycle": "RE-C560",
+  "next_cycle": "RE-C561",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2665,
+    "review_baseline": 2665,
+    "N": 1,
+    "authorized_starts": 1,
+    "authorized_game_sessions": 1,
+    "started": [
+      2666
+    ],
+    "reported": [
+      2666
+    ],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C560",
+      "reason": "RE-C560 N1 reached: 2666 failed on harness name predicate; close review required",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "assignment_path": "runs/c560-close/assignment.md",
+  "assignment_sha256": "0e78796267c61710236ca942b682479ee2a436250e73c64f3dbbbc2288cc1a4e",
+  "preimage_observed_utc": "2026-12-03T22:05:32.499912+00:00",
+  "stop_present": false,
+  "stop_sha256": null,
+  "history_preimage_length": 2077980,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C560/task-plan-r1.md",
+    "reviews/archive/RE-C560/iteration-reports.md"
+  ],
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "3509e5a9735bf623c932ff9ae2bb29c6c6f37da9472086e44260e9cdaf5bb964",
+    "AUTONOMOUS_RE_REPORTS.md": "c3406b2094aea9521d3e2acadaecac03c23ca26b70df724500844ad3fe06551a",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "3cc32aec879fb44f8fa4595704d3106bc17026f1caaa3bbf6a89263502ad4432",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "d4802d075b34a333839465024197af18c4aa186d6073329b9e194a433a09cb23",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "c15bc8ad2137bf2028daf5db062cbfd40f5b3c760a6338c056983bdce0a6b31f"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "9646b3e9333cbc8895169dc20e80a99ce447c4d24ee8d50aa200b889a02d8163",
+    "reviews/workflow-status.json": "61066b66b9f8482ef49968c45b26cc2dab6f5b1a4e538a71ac3589b1026de807",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "915e8829d54a310b1424086ebb5c39ba7f5086cbe462d80ff3cca0b2c2ef9b8f",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "runs/opencode-control/owner.json": "b701c1e50d14ab011574a9111776e80efbd5ef7b62ab48471dd3f5a3a4a0dc5f",
+    "evidence/product-iteration-2666.json": "e32bfb9affa399ef59148ad302efed7d7fe04214d41a71b6596860eb06e845ee",
+    "runs/iteration2666-c560/iteration-report.md": "362e881b0c00d40f188b5ac52564517eb67424b76ce93830ce1fadba7efd9246",
+    "runs/c560-close/assignment.md": "0e78796267c61710236ca942b682479ee2a436250e73c64f3dbbbc2288cc1a4e",
+    "reviews/transitions/RE-C559-to-RE-C560.json": "c7fc6e90f0735d07c47d9f3141fe3607889ed881645f6625b21049d2c0338dd4"
+  }
+}

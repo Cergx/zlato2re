@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C404",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify and activate RE-C405. Parent supplies a fresh recorded_utc; verify and acknowledge one RE-C404 result before begin2437.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C404-r1.md",
+      "sha256": "4823bac917f0a54e866de949c6910c911969fbb656953ac7d07f69ff94fa232f"
+    },
+    {
+      "path": "reviews/archive/RE-C404/task-plan-r1.md",
+      "sha256": "6262f5c0f2786421f00adbc64b129a3730fb759ea60c4432783baf913c84fb7b"
+    },
+    {
+      "path": "reviews/archive/RE-C404/iteration-reports-r1.md",
+      "sha256": "7144433064bdb19f7d9faaaa047c9e90edb819035b882ea6b74b07ffd20f9f6b"
+    },
+    {
+      "path": "reviews/archive/RE-C404/closure.json",
+      "sha256": "e3b189d3bd41215a6757c68a71d362133eb67bbdb1f7672bbc77410b89b6a1ea"
+    },
+    {
+      "path": "evidence/product-iteration-2435.json",
+      "sha256": "24c66638f9d20f9406c51b20ba2c7341b2fc5257ffcea597db20738499c0a2e2"
+    },
+    {
+      "path": "evidence/product-iteration-2436.json",
+      "sha256": "a2a26b452df5133f6e1b57e8e4156238086c135b64dca527ae932e1b28d99889"
+    },
+    {
+      "path": "runs/iteration2436-c404/manifest.json",
+      "sha256": "3b2c250cff702d4a6fff6dd25a18d94d120db20efdb7ca12647190b3b9d56ffb"
+    },
+    {
+      "path": "runs/iteration2435-c404/finish-body.md",
+      "sha256": "685f86c6b86ab6ce8ec8ba5ece7d17c45341e163b7518cc40c3adb2c998268f3"
+    },
+    {
+      "path": "runs/iteration2436-c404/finish-body.md",
+      "sha256": "0dfbd3e2f4c4dda4ea60a35e426657ba120ab0dc49bfbfc4afaf8eddd66b3028"
+    }
+  ],
+  "required_report_content": [
+    "RE-C404 final r1 CLOSED PARTIAL (PORT_ONLY); two canonical partial starts/reports2435–2436 count (2/10); link reviews/review-RE-C404-r1.md.",
+    "New executable port behavior: L3_3 P333 replies now select L3_1, and the earned mocked-mainloop route preserves declared owner/ledger/request/Diary/item fields across page1283/reply10721/page544 and page4648/reply4649, with both committed 3.0 overrides and one tribe relation; a fresh PID/argv/action/source manifest was retained.",
+    "First missing predicate: open and reply still re-resolve configured save/session inputs and retain no exact snapshot identity. Observer callbacks are called directly; actual bound controls, exact per-step/pre-step rollback/retry, title/status/onward/callback/teardown joins and full consumer acceptance remain unmet.",
+    "No native world/save mutation, native/captured/graphical parity or measured optimization. Next RE-C405 r1/G2/N3 pins one L3_1 snapshot and drives actual bound controls with complete movement/state/lifecycle joins. No user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C404-to-RE-C405.json"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C292",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2131,
+  "old_review_baseline": 2131,
+  "review_baseline": 2132,
+  "review_budget": 1,
+  "iteration_range": [2132, 2132],
+  "interval_iterations": [2132],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2132],
+  "outcomes": {"2132": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The held workload and product cost split match, but only one unprofiled baseline has the exact invoke and first-progress brackets. Original criteria 1 and the latency part of 2 remain partial; preserve the outcome and measure only the missing comparison.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C292/task-plan-r1.md", "sha256": "1d46be81b1a7a40dfae8548d28b153588a6c03292a5ae319f1b85727d4dde49d"},
+    {"kind": "reports", "path": "reviews/archive/RE-C292/iteration-reports-r1.md", "sha256": "ee2459d809d556afdd24237b8eaedb510a1c988a869bc08a49ce4e97f00f2480"}
+  ]
+}

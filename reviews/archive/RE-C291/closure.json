@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C291",
+  "final_revision": 4,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2127,
+  "review_baseline": 2130,
+  "review_budget": 3,
+  "iteration_range": [2128, 2131],
+  "counted_iterations": 4,
+  "cycle_started_iteration_ids": [2128, 2129, 2130, 2131],
+  "final_interval_iteration_ids": [2131],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2128": "completed", "2129": "completed", "2130": "completed", "2131": "completed"},
+  "outcome": "COMPLETED PORT_ONLY: scoped stale actor replacement callback refuted in the actual held l1_2 viewer; no product change.",
+  "criteria": {
+    "1": "supported: real Go invocation began before the old registered due bound; old callback cancelled without execution, replacement advanced on its own schedule with contiguous steps",
+    "2": "no repair warranted: no stale or double advance observed in the exercised scope; current source already publishes with the previous token",
+    "3": "supported: actor arrival/offer, separate consumed priest reply, Stop, reached preparation fault and same-action retry, Restart/fresh play in the same viewer"
+  },
+  "limits": "PORT_ONLY; no native/captured admission, physical input, native timing/parity, product change or C277/C288/C290 promotion. C291 optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C291-r4-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C291/task-plan-r4.md", "sha256": "cb5c450d958317b5f6b1fec68eed18180883269e7501701389874f529614eaa0"},
+    {"kind": "reports", "path": "reviews/archive/RE-C291/iteration-reports.md", "sha256": "8b360521b11e3920104100fbc36a37e7b5f5f2a5a01cb9adba09f3163b59d8c4"}
+  ],
+  "successor": {"cycle_id": "RE-C292", "revision": 1, "baseline_iteration": 2131, "N": 2, "type": "bounded actor Go responsiveness optimization"}
+}

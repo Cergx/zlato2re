@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C337",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C338. Supply fresh parent-clock recorded_utc; acknowledge the verified C337 result before begin 2219.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C337.md",
+      "sha256": "59e9d0f1413b202669712866b5a11f75e68cdacdbd6d1c517a61637965091b5c"
+    },
+    {
+      "path": "reviews/archive/RE-C337/task-plan-r1.md",
+      "sha256": "3784bc87bafb0ddd07d0efbcd552ab8924bba05244621e88afe5f649d547ef4d"
+    },
+    {
+      "path": "reviews/archive/RE-C337/iteration-reports.md",
+      "sha256": "3cbc6af348a51a058c5e07b0ef5c5e38c3ae772ef53f2ef6b6b8ad7205de5ef8"
+    },
+    {
+      "path": "reviews/archive/RE-C337/closure.json",
+      "sha256": "2d0248fd0687245db9f09a856abb2265be8d97314596fb01a2b641c5df0413d6"
+    },
+    {
+      "path": "evidence/product-iteration-2218.json",
+      "sha256": "b9d2407964ec6d30feaf21b668fb562fbbf9c8bc54b9c02394e6973adceec238"
+    },
+    {
+      "path": "runs/c255-acq-20261120T225607Z-11136-324700/c337-shots/c337-route.json",
+      "sha256": "bad0038556a1d70fb77482c7171c56743e373654dbd576e2ed66f041bd674b68"
+    },
+    {
+      "path": "runs/c255-acq-20261120T225607Z-11136-324700/c337-shots/c337-commander.journey",
+      "sha256": "54fb63f8ff7415904f27e02e74df52808a64c4d912bd83b8ebba382d206577d9"
+    }
+  ],
+  "required_report_content": [
+    "RE-C337 final r1 CLOSED PARTIAL (PORT_ONLY), one completed iteration 2218. Link the final review.",
+    "Ordinary cave-side return L10_1_e_L10_5 and Commander 7644/7645 close commit L12_Colonel_povtor=2; P551 scalar1 and owner 532×1 plus 812×1000 retained. This is not the debt quest.",
+    "Schema22 saves exact reached closed position (2454,1186) and distinct Restart origin. Held Load after one Step and same-process graphical resume restore the closed state and Open offers page 7649 with 7650/7651. Wrong entry refused; reached Player-preparation refusal preserved inspected state/photo/file and the same Load retried successfully.",
+    "Separate-process GUI, full desktop gate, focused l10_2 compatibility and native parity are unverified; no measured optimization. No user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C337-to-RE-C338.json"
+}

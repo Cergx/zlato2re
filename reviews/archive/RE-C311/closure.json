@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C311",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2179,
+  "review_baseline": 2179,
+  "review_budget": 3,
+  "iteration_range": [
+    2180,
+    2180
+  ],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2180
+  ],
+  "final_interval_iteration_ids": [
+    2180
+  ],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {
+    "2180": "completed"
+  },
+  "outcome": "COMPLETED PORT_ONLY: final-source exit row refusal keeps the reached frame and stops the fired route; same Approach reaches l1_1 and playable guardian with earned progress preserved; normal positive-step control retained.",
+  "criteria": {
+    "1": "Reached caller-scoped refusal after final source publication; old MOVING/current callback error reproduced.",
+    "2": "Refusal visible; STOPPED, fired ID unpending and token timer clear; source XY/photo/selection/checked progress retained; same Approach retried in place.",
+    "3": "One l1_1 handoff via source-bound exact entry, checked progress equality at arrival, guardian2237/2238 closes, reward and diary retained; separate unfaulted 181-step handoff."
+  },
+  "limits": "One route/fixture; generated/programmatic Tk delivery, incomplete post-focus/per-effect guard coverage. Entry token source-bound, not sampled at retry landing. No native/captured or prior partial-cycle promotion; optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C311-r1-close.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C311/task-plan-r1.md",
+      "sha256": "09f9ae074d3e5616adc4a47772ced0d51ae8dbe747c2301ec522d42881a24c82"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C311/iteration-reports.md",
+      "sha256": "58876e72a27102d7cc4ee1fd6183351dd6b57ef905f91bde4a299ecf6a632b4b"
+    }
+  ],
+  "successor": {
+    "cycle_id": "RE-C312",
+    "revision": 1,
+    "baseline_iteration": 2180,
+    "N": 3,
+    "type": "Calculated Journey coherent destination map publication"
+  }
+}

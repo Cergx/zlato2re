@@ -1,0 +1,17 @@
+# RE-C483 r1/G3 final review — superseded before iteration
+
+**Decision: `close_superseded` → RE-C484 r1/G3/N1, one read-only static ordinary-attack admission trace.** C483 was a reporting-only handoff for C482, not a combat cycle. Both baselines were 2627; N1 was schema-only. C482 has a completed results block and no pending reporting. C483 authorized and counted zero starts, has zero reports and no iteration range. The helper's computed `execute`/2628 was not permission to begin. C483's plan and reports were copied and byte-compared before replacement; none of its budget transfers. The successor is separately operator-authorized, not a C483 revision or C482 restart.
+
+## Retained behavior and limits
+
+- C482's direct five-dword calculator-to-consumer path and guarded LIFE/ENERGY effects are static. The arithmetic example is not an observed final delta. No playable combat was added; the retained RL_5 viewer refused the unsupported attack command with state unchanged (1375, summarized in 1382).
+- 941 ran the target-request transport and selector against synthetic inputs. That does not execute the ordinary actor action/cue or admit a legal target. 813 separates the queue and cue from target dispatch; a positive LIFE gate is not proof of hostility or attackability. 1382's stored callback pointer is not ordinary dispatch proof.
+- 1378 corrects the calculator receiver; 1380 observed source key1 with `+0x109c=3` and an occupied type21 row3, not an exercised action, cue, or selected calculator branch. The one hit on the selected source and earlier point misses neither find nor rule out a legal target. Do not repeat coordinate probes or rederive the settled arithmetic. No measured optimization or user prerequisite; `UA-C023-ATTACH` stays optional.
+
+The new static deliverable is one ordered, provenance-pinned action chain through the first unbound admission/row-branch link. Full evidence requires the same legal target/action and a concrete row and calculator branch; if live values still decide between alternatives, retain the confirmed prefix, exact first unresolved branch and the minimum one-action observation that would distinguish them. Specify that observation only; do not run it. No playable, native, captured or admitted acceptance follows; existing scope remains PORT_ONLY. G3 and G4 remain PARTIAL; `project_complete:false`. RL_24, P55, Diary, runtime/input and product code stay untouched.
+
+## Default handoff
+
+Independently verify and bind the specialist result to the pending C483 review; review was null at entry. Verify `reviews/transitions/RE-C483-to-RE-C484.json`, align STATE and activate. Then use `reviews/archive/RE-C483/reporter-inputs.json` and a fresh parent-clock `recorded_utc` for one verified C483 reporter and acknowledge it before any C484 work. Do not redispatch C482 reporting. Recheck live gates; this transition does not resume `/loop` or start RE.
+
+Keep `Iteration: 2627`, mode, STOP, owner, roles and STATE history/high-water. Record C483 superseded before iteration (zero authorized and counted starts, zero reports, no range). Sole Current NEXT: **RE-C484 r1/G3/N1 — after verified activation, C483 reporting and live gates, durable begin 2628 for one read-only static ordinary-attack admission trace: join one legal target/action to the exact resource row and calculator branch, or record the first undecidable predicate and the minimum one-action observation without running it. Review after that start; no runtime/input, code, RL_24, P55, Diary or extension.**

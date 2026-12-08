@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C266",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2077,
+  "review_baseline": 2078,
+  "review_budget": 3,
+  "iteration_range": [
+    2078,
+    2079
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2078,
+    2079
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2078,
+      "iteration_id": "Iteration2078",
+      "cycle_id": "RE-C266",
+      "started_utc": "2026-11-17T09:45:33.880697+00:00"
+    },
+    {
+      "iteration": 2079,
+      "iteration_id": "Iteration2079",
+      "cycle_id": "RE-C266",
+      "started_utc": "2026-11-17T10:01:50.091885+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2078,
+      "iteration_id": "Iteration2078",
+      "cycle_id": "RE-C266",
+      "outcome": "completed",
+      "body_sha256": "03410652a538b56b05b857afe2b3a9ced467dc995b038c96d916df88443d06b7"
+    },
+    {
+      "iteration": 2079,
+      "iteration_id": "Iteration2079",
+      "cycle_id": "RE-C266",
+      "outcome": "completed",
+      "body_sha256": "54afec8e2a86d1fab9f0a00a17b02f189ba2813d01c6d2a169f1367127152660"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [
+    2079
+  ],
+  "final_interval_iteration_ids": [
+    2079
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "PARTIAL: actual graphical earned commander/exact l10_2/P543 payment, real-preparation recovery, sword detail and detached pair preservation through Dismiss render supported PORT_ONLY. Explicit coherent/checkpoint fresh commander offer is displayed after Restart but not consumed; test2101–2106 ends after screenshot. No product failure/double debit observed. Close without extending/renaming; no native/commerce/world parity or earlier-cycle promotion.",
+  "criteria": {
+    "1": "Supported exercised PORT_ONLY graphical earned reward/current exact exit/P543 route in one session.",
+    "2": "Paid pair, actual sword detail, detached pair preservation through actual Dismiss render and fresh Restart offers supported. Explicit checkpoint fresh commander offer consumption absent: test2101–2106 ends after screenshot; full coherent outcome PARTIAL.",
+    "3": "Supported reached real pair preparation, exact restoration before raise, named detached owner/ledger/page/replies and photo/choice preservation, immediate identical Button retry; not full session/cache/selector matrix."
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C266/task-plan-r2.md",
+      "sha256": "a522e4002009d7e2d02fd50bd8636b8d0e1a79997fe2084cfce2f762fb88d7ae"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C266/iteration-reports.md",
+      "sha256": "2c25a4a28adf3ac68df60f58c0d4445d29829477a83d8dfbd0b303ec9d90a29c"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C266/global-plan-before-close.md",
+      "sha256": "ffeac264381b86f1b69ff99467f317f567769deb97394179d3678ea42fd08f68"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C266/user-actions-before-close.md",
+      "sha256": "f706ec2e8d42ea0ad82678ce6e36631b84d4c97b62a3ed2208336d72b511a46c"
+    }
+  ],
+  "review_path": "reviews/review-RE-C266-r2-close.md",
+  "review_sha256": "1aca26c6dba2e566eed0bfdd952ad8da24cc1aa28fadc0fe186f5eb08a9606c3",
+  "verification_path": "reviews/archive/RE-C266/reviewer-verification-r2.json",
+  "verification_sha256": "3d7934199003397d9422cdd8e0d94adaa9b3a45ec6e4dcdca1b02628d55f2c4d",
+  "successor": {
+    "cycle_id": "RE-C267",
+    "revision": 1,
+    "status": "active",
+    "type": "graphical earned paid-journey persistence and separate-process continuation",
+    "global_milestone": "G5",
+    "baseline_iteration": 2079,
+    "review_baseline": 2079,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C266-r2-close.md"
+  },
+  "successor_next_iteration": 2080,
+  "successor_review_by": 2083,
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-17T10:09:16.587109+00:00"
+}

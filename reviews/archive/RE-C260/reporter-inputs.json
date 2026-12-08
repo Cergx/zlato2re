@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C260",
+  "final_revision": 2,
+  "status": "completed",
+  "dispatch_only_after_activation": true,
+  "next_cycle": "RE-C261",
+  "transition_receipt": "reviews/transitions/RE-C260-r2-to-RE-C261.receipt.json",
+  "iteration_range": [
+    2067,
+    2068
+  ],
+  "preserved_iterations": [
+    2067,
+    2068
+  ],
+  "acceptance_scope": "Original finite1–3 supported PORT_ONLY; not physical/native collision/navigation parity",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C260-r2-close.md",
+      "sha256": "9ae79717f8d48e2c26d202291baa76b469d3077c1c7f5393519c7c7b0f4df5d9"
+    },
+    {
+      "path": "reviews/archive/RE-C260/closure.json",
+      "sha256": "48e7ba32913e4a067758c8ed94992c0ba1a703fdd9a3c0f17799b3619f1560e9"
+    },
+    {
+      "path": "reviews/archive/RE-C260/task-plan-r2.md",
+      "sha256": "dacf1b6a147ed1beb1032c9d23a4bbd092c6186fe71d8baa93dabcd9fbf8477f"
+    },
+    {
+      "path": "reviews/archive/RE-C260/iteration-reports.md",
+      "sha256": "6a8416c812522f699b8e0766c39563bae5ec489cc2d090e476b359b19d9726d1"
+    },
+    {
+      "path": "evidence/product-iteration-2067.json",
+      "sha256": "9b42217f5710c355be1bc4ce135068153cc4d7a73f8bebf6a0959a92116b0749"
+    },
+    {
+      "path": "evidence/product-iteration-2068.json",
+      "sha256": "db9addfa0a226450aa9505b93fa260852bf96d77c0b62ecf47d3d288f769ce13"
+    }
+  ],
+  "reporting_notes": [
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+    "Use parent fresh clock recorded_utc for actual Russian result; this file is not a dispatch or role receipt",
+    "Preserve late2067 and future evidence2067/2068 timestamp discrepancies; do not rewrite canonical bytes",
+    "Full suite unrun; optimization UNMEASURED; project_complete:false; earlier PARTIAL verdicts unchanged"
+  ],
+  "recorded_utc": "2026-11-16T15:19:16.309319+00:00"
+}

@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C261-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C261",
+  "next_cycle": "RE-C261",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2069,
+  "review_by_iteration": 2072,
+  "next_iteration": 2070,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2068,
+  "old_review_baseline": 2068,
+  "old_review_budget": 3,
+  "iteration_range": [
+    2069,
+    2069
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2069
+  ],
+  "review_path": "reviews/review-RE-C261-r1.md",
+  "review_sha256": "71a70be5eff9bd8bd222920d2e8dd348bab849adc72a6d5ae9a0eac10085a1f1",
+  "disposition_path": "reviews/archive/RE-C261/revision1-closure.json",
+  "disposition_sha256": "15074c6fbe57f97c7ee3932b4cf1827edbad6c6b23fd3afe9cfc8caf6b3eb0d1",
+  "next_plan_sha256": "89d5ac13425ecdadea27bfffff32eb782e85c8e144ba95965d31b2978b10c850",
+  "global_plan_sha256": "d982fe5c8d4d71f178a5db961d02f0e341a75cea2fa2cf891dd5d9e253374304",
+  "user_actions_sha256": "0d19874aa31e58390afeb0752dca2c9e5eeb79c10876c0e770ef56f351c7ce31",
+  "reports_sha256": "12da07b8f3cb25c778c788bdac01a2855d95b60533648a2c2542aab32bc7ef86",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "a7284d8d1093b8d15080db86d732ae7de004d3bffd9a0f3ddbaf872f025aedd2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C261/task-plan-r1.md",
+      "sha256": "4d818cc034f130e42864fe2b15adbcb46ccf6ff1ee1efe49c11630a46d653cc4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C261/iteration-reports-through-2069.md",
+      "sha256": "630a98c0684a22e85725fcd55ddbd7643c9632c707c82dc9ad0b9729c02c80d3"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C261/revision1-closure.json",
+      "sha256": "15074c6fbe57f97c7ee3932b4cf1827edbad6c6b23fd3afe9cfc8caf6b3eb0d1"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C261/global-plan-before-r2.md",
+      "sha256": "069c866e4e4bd8b46f5165309e27028210c38c34fbc871b6f114192d9f0623f6"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C261/user-actions-before-r2.md",
+      "sha256": "1402c74a3b87483066f987a00fac2cf311e253d4e93fc74e24ef229e8e4f8c1f"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C261-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "6450ab93c2bd77fdfb7019b816b3f589e3ec34184a816ac470092a1e6009c1dd",
+  "reviewer_verification_path": "reviews/archive/RE-C261/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "f05c9d0fc5d2d7ba3f0726f2572b32d37b4691a5123f0806b9fad5bc34eac409",
+  "acceptance": {
+    "1": "Substantive current map/clear step/blocked refusal supported PORT_ONLY; entire fitted consumer incomplete",
+    "2": "Logical open-page/photo/choice/read-only and callback continuation supported; actual reply row obscured at retained map boundary",
+    "3": "Source-fault pre-raise restoration/refusal/immediate retry/new-walker supported; Restart/fresh bottom controls/reply obscured"
+  },
+  "parent_required": "Verify bridge exact role/definition identity/success/actual usage/nonempty result; verify-revision; align factual STATE; revise NOT activate. No reporter or begin before gates pass. Receipt is not role-execution proof.",
+  "recommended_state_alignment": "Keep Iteration2069 COMPLETED, full searchable STATE/lesson high-water and original canonical report/evidence. Append C261 OPEN r1->r2, cycle1/10/nine ceiling starts remain: map/movement/read-only/recovery/new-walker supported PORT_ONLY; bottom controls/replies obscured in retained map screenshots, original fitted-consumer acceptance incomplete. Correct first rendered map-step to3546,487->3546,475; canonical475->463 is later retry leg. While pending sole NEXT names bridge/revision gate; after revise C261 r2/G2/N3, next2070/review by2072 before2073, baseline2068 unchanged. No closure/reset/new cycle/reporter/user-only blocker. Prior verdicts/gaps frozen; full suite unrun/UNMEASURED/project_complete:false.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C261-r1.md",
+    "reviews/archive/RE-C261/task-plan-r1.md",
+    "reviews/archive/RE-C261/iteration-reports-through-2069.md",
+    "reviews/archive/RE-C261/global-plan-before-r2.md",
+    "reviews/archive/RE-C261/user-actions-before-r2.md",
+    "reviews/archive/RE-C261/revision1-closure.json",
+    "reviews/archive/RE-C261/reviewer-verification-r1.json",
+    "reviews/transitions/RE-C261-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C261-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-16T15:40:57.544273+00:00"
+}

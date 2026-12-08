@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C366",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2275,
+  "old_review_baseline": 2275,
+  "old_review_budget": 3,
+  "review_baseline": 2277,
+  "review_budget": 1,
+  "iteration_range": [2276, 2277],
+  "interval_iterations": [2276, 2277],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2276, 2277],
+  "outcomes": {"2276": "partial", "2277": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Narrow moving-actor map guard is present but unverified at its consumer. Desktop delivery refused twice; use one bounded source-backed production callback interval without desktop input, preserving the visual and pointer proof limits.",
+  "review_path": "reviews/review-RE-C366-r1.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C366/task-plan-r1.md", "sha256": "b86a41cfd8d3c4bf588c32b529c7ab6e27e94bdadb9ce7c8129272ce7d56fae3"},
+    {"kind": "reports", "path": "reviews/archive/RE-C366/iteration-reports-r1.md", "sha256": "314b820469be9f50987a8955b5f10eabdbbdcec35fd5e0ed067c26641ce67e00"}
+  ]
+}

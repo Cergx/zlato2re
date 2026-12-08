@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C292",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2131,
+  "review_baseline": 2132,
+  "review_budget": 1,
+  "iteration_range": [2132, 2133],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2132, 2133],
+  "final_interval_iteration_ids": [2133],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2132": "completed", "2133": "completed"},
+  "outcome": "COMPLETED PORT_ONLY: goal-cell precomputation reduced median synchronous Tk Go invoke-to-return from 1.7390 to 1.5195 seconds for the matched held l1_2 P386 workload; route, presentation, retirement and retry supported.",
+  "criteria": {
+    "1": "supported: two matched samples per arm and separate cost split; 084442Z bracket is 1.741 minus 0.005 seconds; derived median saving 0.2195 seconds exceeds observed spreads 0.006 and 0.023 seconds",
+    "2": "supported: same actor, endpoint and 315 ordered steps, old callback cancelled without entry, no first-chunk regression, offered page2159, reached preparation refusal and immediate retry, Stop and Restart/fresh retained",
+    "3": "fallback not triggered: bounded supported improvement measured; no speculative work or required work deferred"
+  },
+  "limits": "PORT_ONLY single warm in-process workload; no controlled OS-cache/cold result, physical-input/captured or native parity, new gameplay or earlier-cycle promotion. Broader performance UNMEASURED.",
+  "review_path": "reviews/review-RE-C292-r2-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C292/task-plan-r2.md","sha256":"302d973cce261e4519f18904f1ff26ae877df50cc1fbf41455702cf564f8ece8"},
+    {"kind":"reports","path":"reviews/archive/RE-C292/iteration-reports.md","sha256":"02f0c2d2c42a3db906e7bcc9493e98da1ac67ff6778325860e1b269875381cfb"}
+  ],
+  "successor": {"cycle_id":"RE-C293","revision":1,"baseline_iteration":2133,"N":3,"type":"bounded calculated reply publication repair"}
+}

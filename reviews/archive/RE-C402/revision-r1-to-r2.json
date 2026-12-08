@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C402",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2428,
+  "superseded_review_baseline": 2428,
+  "superseded_review_budget": 3,
+  "final_interval_iteration_ids": [2429],
+  "review_baseline": 2429,
+  "review_budget": 2,
+  "iteration_range": [2429, 2429],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2429],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {"2429": "partial"},
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C402/task-plan-r1.md", "sha256": "113dfb4f3a788fb259dc6a8fc3ff1431de23641b1fc232acc5147fe0c36393ec"},
+    {"kind": "reports", "path": "reviews/archive/RE-C402/iteration-reports-r1.md", "sha256": "1fbec054d27abf41fcb85b9b0e54005b9eb0e57117e62c36c89059061adf6224"}
+  ],
+  "evidence": [
+    {"path": "evidence/product-iteration-2429.json", "sha256": "6bb60b7291606d86c19863c1fab7d8dd19de23a2cc1d259f2b6f521cbe45a671"}
+  ],
+  "first_missing_predicate": "An action-scoped packaged read trace for the actual onward widget: a reached required read refusal names the edge and member, preserves live L3_1 state and frame, and succeeds with one adoption on the restored same-widget retry.",
+  "successor": {"cycle_id": "RE-C402", "revision": 2, "global_milestone": "G4", "N": 2, "baseline_iteration": 2428, "review_baseline": 2429, "next_iteration": 2430, "review_by_iteration": 2431},
+  "review_path": "reviews/review-RE-C402-r1.md",
+  "pre_revision_path": "reviews/transitions/RE-C402-r1-to-r2.pre-revision.json",
+  "reporter_required": false,
+  "reports_reset": false
+}

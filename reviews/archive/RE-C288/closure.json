@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C288",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2120,
+  "review_baseline": 2121,
+  "review_budget": 3,
+  "iteration_range": [2121, 2122],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2121, 2122],
+  "final_interval_iteration_ids": [2122],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcome": "PARTIAL: current-cell zero-step interruption and later play supported PORT_ONLY; old callback pending identity and actual overlap unproven.",
+  "criteria": {
+    "1": "partial: actual Tk current-cell click, zero-step REACHED and old token STOPPED/after None; no pre-click callback identity or actual due measurement",
+    "2": "partial: later index-zero sample, three planned steps, endpoint and offered reply observed; calculated post-click upper bound does not prove new start preceded actual old deadline",
+    "3": "supported at exercised scopes: different-ground redirect, Stop, selected-exit handoff and destination play retained"
+  },
+  "limits": "No observed pre-fix double step or mutation control, no established overlap, native route/trigger/landing/timing parity or general atomicity. Stage records five events but the test does not assert exact total. 502.115s is not a benchmark; optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C288-r2-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C288/task-plan-r2.md", "sha256": "67e534104231e07e2f3761da0471ed8c6991152e48e7924d51eb42c31672329c"},
+    {"kind": "reports", "path": "reviews/archive/RE-C288/iteration-reports.md", "sha256": "21212855d079eae7b311876aed8998baafa962115110ee10e51d9c90735e2499"}
+  ],
+  "successor": {"cycle_id": "RE-C289", "revision": 1, "baseline_iteration": 2122, "N": 3, "type": "fresh-start native movement and interaction"}
+}

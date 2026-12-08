@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C291",
+  "revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 4,
+  "baseline_iteration": 2127,
+  "old_review_baseline": 2129,
+  "review_baseline": 2130,
+  "review_budget": 3,
+  "iteration_range": [2128, 2130],
+  "interval_iterations": [2130],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2128, 2129, 2130],
+  "outcomes": {"2128": "completed", "2129": "completed", "2130": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Actual old schedule and cancel joined, but Go start is still outside an event-pumping helper and the deadline/first-step fields are later polls. Original criterion 1 remains partial; retain the same outcome and acquire actual invocation/publication/step boundaries.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C291/task-plan-r3.md", "sha256": "b906672608da30dab73ff88355e2afc9c78aac294265bd6f70422527363d11dd"},
+    {"kind": "reports", "path": "reviews/archive/RE-C291/iteration-reports-r3.md", "sha256": "6487e3bd82b4e740376169f119b9be864933789508349966a6650e51b2c4bbf0"}
+  ]
+}

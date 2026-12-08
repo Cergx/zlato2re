@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C307",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2174,
+  "review_baseline": 2174,
+  "review_budget": 3,
+  "iteration_range": [2175, 2175],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2175],
+  "final_interval_iteration_ids": [2175],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2175": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: first-compose refusal no longer leaves a hidden nearby Kotar page. The same button retries and plays 16546/13649/12711. Generated Return admits model view16546; its frame, reply controls and offered play were not observed.",
+  "criteria": {
+    "1": "Supported: actual nearby button's reached pre-fix compose refusal, hidden live16546, zero controls and unchanged image, not a domain refusal.",
+    "2": "Supported at reached compose: exact compared inspect/walker and closed image/reply controls remain, visible refusal; source-backed policy restoration. Same panel/button opens16546, paints the offer and invokes13649 to12711.",
+    "3": "Partial: gated generated Return reaches live16546 after Restart; no Return-leg frame, control or choice observation; no physical-input proof."
+  },
+  "limits": "PORT_ONLY. No post-publication/general atomicity or native/captured/admitted parity. Reported OK10.248s not rerun; optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C307-r1-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C307/task-plan-r1.md","sha256":"c27104b546202ecf293541fec867bcc0f4fc270414248d8a3a724c21c2590fd4"},
+    {"kind":"reports","path":"reviews/archive/RE-C307/iteration-reports.md","sha256":"24b9d2eb1b2774f14c15b62ee9de741b0db7972060d892c7ee073a29c70343f5"}
+  ],
+  "successor": {"cycle_id":"RE-C308","revision":1,"baseline_iteration":2175,"N":3,"type":"Calculated journey effectful scheduled reunion"}
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C268",
+  "cycle_closed": false,
+  "from_revision": 1,
+  "to_revision": 2,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    2082
+  ],
+  "review_baseline": 2082,
+  "N": 3,
+  "files": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "archive": "reviews/archive/RE-C268/task-plan-r1.md",
+      "sha256": "05070fd7572122b8262e4206c5f5d602f4b490e13d37f08020cd23f779be3847"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "archive": "reviews/archive/RE-C268/iteration-reports-through-2082.md",
+      "sha256": "2e2bde0e3b8f0a187eb55112e9f29b03157073304d5315e0f36fe4a1fd79a638"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "archive": "reviews/archive/RE-C268/global-plan-before-r2.md",
+      "sha256": "44b4fa0d0b8f3534486ee5340a0b42bfa87312c294d97f55497c2b72f890b9db"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "archive": "reviews/archive/RE-C268/user-actions-before-r2.md",
+      "sha256": "c6fd0b534de639b416ab82fa745f5f97f05710306bc3c80a4eb11f4cb69ddc28"
+    }
+  ],
+  "history_preimage_sha256": "ea3b1bb990bf569c088f13a19b93c6ee5fae7df33426055d6ba29df5b5318700",
+  "recorded_utc": "2026-11-17T11:24:20.579781+00:00"
+}

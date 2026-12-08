@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C261",
+  "final_revision": 2,
+  "status": "partial",
+  "dispatch_only_after_activation": true,
+  "next_cycle": "RE-C262",
+  "transition_receipt": "reviews/transitions/RE-C261-r2-to-RE-C262.receipt.json",
+  "iteration_range": [
+    2069,
+    2070
+  ],
+  "preserved_iterations": [
+    2069,
+    2070
+  ],
+  "acceptance_scope": "Original1/2 supported PORT_ONLY widget scope;3 partial: no retained settled widget/client/work-area rectangles",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C261-r2-close.md",
+      "sha256": "4840179cded9de72059d2b8ed27e36129b95d8d2b03dfb7b1e1f14cc4efe718a"
+    },
+    {
+      "path": "reviews/archive/RE-C261/closure.json",
+      "sha256": "c06de08c71ee99ccd3021e151dc665609ae1dec089eb0eb7d9559aaf51f5e7c3"
+    },
+    {
+      "path": "reviews/archive/RE-C261/task-plan-r2.md",
+      "sha256": "89d5ac13425ecdadea27bfffff32eb782e85c8e144ba95965d31b2978b10c850"
+    },
+    {
+      "path": "reviews/archive/RE-C261/iteration-reports.md",
+      "sha256": "be427347952af89efc36224f714e740e04ec1c434cf5208d9cedf4e68d16171d"
+    },
+    {
+      "path": "evidence/product-iteration-2069.json",
+      "sha256": "f348923fc306821ae10659945eb6f22b98061fd138c19245a861ba8ff7dad90c"
+    },
+    {
+      "path": "evidence/product-iteration-2070.json",
+      "sha256": "75024e55dc1f1c464afb4904bbffeaeead36222b17775aaf77b8100afe598aee"
+    },
+    {
+      "path": "reviews/archive/RE-C261/reviewer-verification-r2.json",
+      "sha256": "3fe16d7dfb146b0cd2e4881b45512ea5b9fd4cd627cdc6efc1ba5f86918112ca"
+    }
+  ],
+  "reporting_notes": [
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+    "Use parent fresh clock recorded_utc for actual Russian result; this file is not a dispatch or role receipt",
+    "Retain canonical2069 bytes and STATE first-step487->475 correction; later retry475->463 is distinct",
+    "Visible fit is supported; do not call C261 completed, generally adaptive, physical-input or native parity",
+    "Full suite unrun; optimization UNMEASURED; project_complete:false; earlier PARTIAL verdicts unchanged"
+  ],
+  "recorded_utc": "2026-11-16T15:52:44.188067+00:00"
+}

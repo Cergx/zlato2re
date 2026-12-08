@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C405",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify and activate RE-C406. Parent supplies a fresh recorded_utc; verify and acknowledge one RE-C405 result before begin2442.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C405-r2.md",
+      "sha256": "25a2ee8e70555ae911e71a1c1ac7e0ab76d095462141e56c0b7732d3d1492449"
+    },
+    {
+      "path": "reviews/archive/RE-C405/task-plan-r2.md",
+      "sha256": "77f54c2d69e0dfc87a734947e2d04fa0cc0cb120d079f889004b2f6f9c3cbf29"
+    },
+    {
+      "path": "reviews/archive/RE-C405/iteration-reports-r2.md",
+      "sha256": "d3292d2c574bad818706ce331d46d53c304909777efc563860ce82569de392d7"
+    },
+    {
+      "path": "reviews/archive/RE-C405/closure.json",
+      "sha256": "99c432bda7d824ccf253a5aebdc55adcd9c3b41307dea4ea0a81dbfa18e147bc"
+    },
+    {
+      "path": "evidence/product-iteration-2437.json",
+      "sha256": "6249fee715b88cfb5e358abd027d332a0d68829e47c39cd4c31d5765f0a1641f"
+    },
+    {
+      "path": "evidence/product-iteration-2438.json",
+      "sha256": "ce302f114445a3010d25472e502c941df2c19553180d1ed9f39f603800f80f3a"
+    },
+    {
+      "path": "evidence/product-iteration-2439.json",
+      "sha256": "be27d62f7eb1a7687ce6b86a06429dc8bb23f72b36129c655237f52819078e49"
+    },
+    {
+      "path": "evidence/product-iteration-2440.json",
+      "sha256": "2d121a7ae4f7dd6aa69a60f06ce3d1c26782a70a012c97a292c78a1349d7d35d"
+    },
+    {
+      "path": "evidence/product-iteration-2441.json",
+      "sha256": "af6e18eb9fa1dde2dae9253c9c7061ecdf9f6696ce411ff5f7c33dad8540f91a"
+    },
+    {
+      "path": "runs/iteration2441-c405/manifest.json",
+      "sha256": "8239a4cf519598487267cafa7db15f148f0096f82c3876795ffdafa6a3f0db15"
+    },
+    {
+      "path": "runs/iteration2437-c405/finish-body.md",
+      "sha256": "7a9492b8e83f1cd2b44882a19e8f3c1e06012d70a52ba45360899a1f61575b47"
+    },
+    {
+      "path": "runs/iteration2438-c405/finish-body.md",
+      "sha256": "eef03a9487286ffff6acd147ce2f60c7c81cf6d6197af4201e11b1aa4fa6cb06"
+    },
+    {
+      "path": "runs/iteration2439-c405/finish-body.md",
+      "sha256": "e878d38dcf50e1de2c030975aff480c068fb407c0fa44176250ac04016516a49"
+    },
+    {
+      "path": "runs/iteration2440-c405/finish-body.md",
+      "sha256": "45e41bafb950bcadaa74ad2fb4e3e8b4511b78dc12b1198b8487e118bcede9a8"
+    },
+    {
+      "path": "runs/iteration2441-c405/finish-body.md",
+      "sha256": "bf8b1626fb9ca435895bb7063d360ce8a268dc61e844d5bb96557cd52027b0b8"
+    }
+  ],
+  "required_report_content": [
+    "RE-C405 final r2 CLOSED PARTIAL (PORT_ONLY); five canonical partial starts/reports2437–2441 count (5/10); link reviews/review-RE-C405-r2.md.",
+    "New executable port behavior: configured_source_snapshot reads one unique L3_1 save payload and retains file name plus SHA-256; production L3_3 P333 first open caches it and replies reuse it. The earned mocked-mainloop route uses bound approach, initial bound P and bound digit events to reach page1283/reply10721/page544, commit shantazhist_povtor=3.0, reopen page4648 and consume reply4649 with one recorded set-tribes-relation; podstrekatel_povtor=3.0 remains. A fresh but incomplete manifest was retained.",
+    "First missing predicate: production still restores route start on blocked failure, while the first-step False injection is pre-mutation and cannot prove immediate pre-step rollback. P333 re-open uses a direct observer callback; six continuity keys are absent and serialize as null; missing/ambiguous/source-change controls and required per-step/state/lifecycle/provenance joins remain unaccepted.",
+    "No native world/save mutation, native/captured/graphical parity or measured optimization. Next distinct RE-C406 r1/G2/N3 admits one configured source snapshot through ordinary PlacedSession and verifies fail-closed/stable continuation in the foreground-free placed terminal; the C405 P333 proof tail remains parked. No user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C405-to-RE-C406.json"
+}

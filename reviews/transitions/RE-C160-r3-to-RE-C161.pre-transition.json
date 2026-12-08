@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "closed_cycle": "RE-C160",
+  "next_cycle": "RE-C161",
+  "final_revision": 3,
+  "baseline_iteration": 1718,
+  "review_baseline": 1720,
+  "preserved_iterations": [
+    1719,
+    1720,
+    1721
+  ],
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C160/task-plan-r3.md",
+      "sha256": "eba23928f40437347351aa12bc21777439a48733f93a9e4156de651a10422003"
+    },
+    {
+      "path": "reviews/archive/RE-C160/iteration-reports.md",
+      "sha256": "914a18cbd0764c629e38d50fab45c15c4190f6bd098bdedefd4eff3ff7cdbf4d"
+    },
+    {
+      "path": "reviews/archive/RE-C160/global-plan-before-close.md",
+      "sha256": "7c0399a766bb566226b689b627d9ae830e2d523ff1398f94cdd0f0874f7a4f14"
+    },
+    {
+      "path": "reviews/archive/RE-C160/user-actions-before-close.md",
+      "sha256": "d6e1b97b8efd0d4a3b7794f91fb03ba5149c024a4f25f62b93ae9b9688d5de60"
+    }
+  ],
+  "state_sha256": "962feb4fe319b40152b4eb4dad86e82459f80bb335758ca686ac80e734df42d9",
+  "workflow_status_sha256": "c519b43e6a8d615fdf4889d806bcd513b084653b62627f9283a90f1750eacf5c",
+  "recorded_utc": "2026-11-06T16:37:40.568316+00:00"
+}

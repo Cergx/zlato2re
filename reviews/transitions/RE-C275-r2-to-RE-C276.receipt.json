@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C275-r2-to-RE-C276",
+  "closed_cycle": "RE-C275",
+  "next_cycle": "RE-C276",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "acceptance_scope": "Original1–2 finite PORT_ONLY supported; original3–4 partial as final review specifies. No extension or renamed proof finalizer.",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C275-r2-close.md",
+  "review_sha256": "9321cc14407e6b58450a3fb760e5c1f0957cd5ede05db6f6a2ce133b5bf8a3de",
+  "next_plan_sha256": "e2dd29e620f1c3becf08a3dc29509689bf96808a54d6ac423255df8c39cdbab3",
+  "global_plan_sha256": "7ff0174447a850260b937a74aeb1d624c133c1df883ea54c553423a3e9e5bd09",
+  "user_actions_sha256": "9ef8e08ecbecdc8e95b962d3d2a7756969b32facb4cb48eb065ca5b4755c69b7",
+  "reports_sha256": "602a0f1aa95f7e3b2c0db85492ac79006247bc36bd48b146a819314fc7e1ad34",
+  "closure_path": "reviews/archive/RE-C275/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C275/task-plan-r2.md",
+      "sha256": "02266c787429105a3180a6e4134a3bd99d168fc36d822747db0e5727835261f5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C275/iteration-reports.md",
+      "sha256": "68185f958064196dbb7693f59d7a251c8ddc6a5c8e017767cf4616d8077d60e3"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C275/closure.json",
+      "sha256": "e06d4834cd05f9f7e95c5bf6e9b00edc24419b2f8ee6199fbecb23878aa34223"
+    }
+  ],
+  "iteration_range": [
+    2096,
+    2097
+  ],
+  "preserved_iterations": [
+    2096,
+    2097
+  ],
+  "late_begin_iterations": [],
+  "next_iteration": 2098,
+  "next_review_by": 2101,
+  "successor_type": "incremental cancellable ground movement in shared journey",
+  "successor_N": 4,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "0b6105b54818a26637b965f11f32866d0a092df5b0d520b07afe8e81f2486c7a",
+  "reporter_inputs_path": "reviews/archive/RE-C275/reporter-inputs.json",
+  "reporter_inputs_sha256": "efd971d2bee1a93b1ddce5eb42b188bb7744a35b9604b219549d6cec7169f6de",
+  "reporter_input_paths": [
+    "reviews/review-RE-C275-r2-close.md",
+    "reviews/archive/RE-C275/closure.json",
+    "reviews/archive/RE-C275/task-plan-r2.md",
+    "reviews/archive/RE-C275/iteration-reports.md",
+    "reviews/archive/RE-C275/reviewer-verification-r2.json",
+    "evidence/product-iteration-2096.json",
+    "evidence/product-iteration-2097.json"
+  ],
+  "recommended_state_alignment": "Keep Iteration2097/full searchable STATE/lesson high-water and both canonical reports. Append C275 CLOSED PARTIAL finalr2/two COMPLETED2096–2097/final interval1of3/cycle2of10: original1–2 held ground/actor/exits/readouts/Restart play supported PORT_ONLY; live detached refusals and post-earned real-plan/pre-execution exact-restored walk_run recovery/immediate retry supported. Original3–4 actual empty choice-frame/marker-collection identities and retained refusal/fault pairs/plan observations incomplete; no product corruption. Qualify stronger canonical full-boundary/retained-pair wording without rewriting bytes or promoting earlier verdicts. Sole NEXT C276 r1/G2/N4 baseline/review_baseline2097,next2098/review by2101: NEW incremental visible movement/Stop/retarget and owned Tk callback lifecycle feeding held play, after activation and verified C275 reporting. PORT_ONLY; UNMEASURED; project_complete:false; no user prerequisite.",
+  "application": "Parent verifies actual bridge exact role/definition/success/actual usage/nonempty result; verify-transition; align factual STATE/NEXT; activate NOT revise; ONE verified C275 @task reporter AFTER activation BEFORE C276 substantive work with fresh parent-clock recorded_utc. Receipt is not specialist-execution proof. Reviewer did not edit STATE/status/RESULTS_RU/implementation/evidence/LOOP or run runtime/tests/builds/agents/git mutation.",
+  "recorded_utc": "2026-11-17T14:43:11.631379+00:00"
+}

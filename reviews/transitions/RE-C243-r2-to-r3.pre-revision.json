@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C243",
+  "revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2013,
+  "review_baseline": 2015,
+  "N": 3,
+  "preserved_iterations": [
+    2014,
+    2015
+  ],
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C243/task-plan-r2.md",
+      "sha256": "f5c6c54750fe6be4de74709a74493e2be6b3adb19098c7cd4013924f885230d3"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C243/iteration-reports-before-r3.md",
+      "sha256": "dc7d80db190bbfe295e4ba0a5c7bdd5884bd97353778310ff936cec72157882d"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C243/global-plan-before-r3.md",
+      "sha256": "0be6f1f12484f0f3b42786616b7542e9d9caa32d83f47df6e2d10e23ac543de7"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C243/user-actions-before-r3.md",
+      "sha256": "bd02315d3ccf45fee8e710984c986674b69aefa4079a36bb0b9879abc511970c"
+    }
+  ],
+  "history_before_sha256": "30a56adc2002dd26f86b2081186a91a9e9352dc6c7b640758f02ed50dc4d9308",
+  "recorded_utc": "2026-11-15T10:11:09.032164+00:00"
+}

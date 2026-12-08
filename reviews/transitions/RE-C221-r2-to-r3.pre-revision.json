@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "status": "pre_revision_archives_verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C221",
+  "current_revision": 2,
+  "next_revision": 3,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1968,
+    1969
+  ],
+  "baseline_iteration": 1967,
+  "review_baseline": 1969,
+  "review_budget": 2,
+  "next_iteration": 1970,
+  "review_by_iteration": 1971,
+  "archives": {
+    "reviews/archive/RE-C221/task-plan-r2.md": "9a733aee69b201703c74d866c1b69998837ac38b46be702bd3bcacd75bc02484",
+    "reviews/archive/RE-C221/iteration-reports-before-r3.md": "92329407307e28954177154c36d363bfb98d234a3c5b38358ddc006492b4bf9b",
+    "reviews/archive/RE-C221/global-plan-before-r3.md": "fb18da1b69a82a15e760a63290ee1bde111202cb5c49b4d3d0f26370c37f449e",
+    "reviews/archive/RE-C221/user-actions-before-r3.md": "60400daddbae41a1c7b282a2eb739756411f169977c7b80c2ece256c509499f5"
+  },
+  "recorded_utc": "2026-11-12T17:42:06.968289+00:00",
+  "reason": "Real blocked count1 still raises through walk_step; prior movement is then falsely called unchanged. Existing mock regression bypasses the real exception. No proof-only extension."
+}

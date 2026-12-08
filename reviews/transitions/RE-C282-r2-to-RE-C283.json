@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C282-r2-to-RE-C283",
+  "closed_cycle": "RE-C282",
+  "next_cycle": "RE-C283",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C282-r2-close.md",
+  "review_sha256": "5601b380c67f4fc2f3c6562cd272415703fe2c91b786e870e29edf5ff25a75a2",
+  "next_plan_sha256": "121a11f8a30e77c62fce0882c494535b93abee1930ee93838e7c1ba573f7de05",
+  "global_plan_sha256": "b2f257554603e148eb7cce37ae90de8fe5274b04dd18a7028d58b982c32c765b",
+  "user_actions_sha256": "48407a77a8e5b340f6f4595a120621ebc6e93e33f3994512360afce0c963872f",
+  "reports_sha256": "175fbb7e41c05f3b73413203bbcf083cbdbb3bf1b80e9700707b58b14dbdb333",
+  "closure_path": "reviews/archive/RE-C282/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C282/task-plan-r2.md",
+      "sha256": "10883215702a60883ed8c09a42becd6d02b982e67272a6476fe3624526fdaf4c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C282/iteration-reports.md",
+      "sha256": "a254c6f214286db954061dcc6e03079c0b553a8487fed7f56f5063b32df3a568"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C282/closure.json",
+      "sha256": "b572ff4bd253903e6b6364225af29d63c81e1e6d59c8bf857e8b557b3d07c9e3"
+    }
+  ],
+  "iteration_range": [
+    2111,
+    2112
+  ],
+  "preserved_iterations": [
+    2111,
+    2112
+  ],
+  "next_iteration": 2113,
+  "next_review_by": 2115,
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "3f0cb0283613d3f88e021a942c62da21cc079caec37db93c7a44bb8f6ad7c8de",
+  "reporter_inputs_path": "reviews/archive/RE-C282/reporter-inputs.json",
+  "reporter_inputs_sha256": "a2b15d01b4e60f2b09f2fd5caf8f03a37151f4876353ea3bcea6fe50ff1d173b",
+  "application": "Parent verifies specialist bridge and transition, aligns factual STATE, activates, then dispatches one verified C282 reporter with fresh recorded_utc before C283 work.",
+  "recorded_utc": "2026-11-17T19:05:24.442782+00:00"
+}

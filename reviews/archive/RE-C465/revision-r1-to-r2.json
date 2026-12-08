@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C465",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "outcome": "Reverse Take refusal is retained; the scheduled round trip carries earned P344 state back to L3_1. The P333 continuation was not exercised. R1 already required onward travel to L3_3; the missing predicate is reachability from the returned Player on that existing Approach, not a new edge or changed placement.",
+  "baseline_iteration": 2607,
+  "superseded_review_baseline": 2607,
+  "superseded_review_budget": 3,
+  "final_interval_iteration_ids": [2608],
+  "review_baseline": 2608,
+  "review_budget": 2,
+  "next_iteration": 2609,
+  "review_by_iteration": 2610,
+  "iteration_range": [2608, 2608],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2608],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {"2608": "partial"},
+  "canonical_reports": [
+    {"iteration": 2608, "iteration_id": "Iteration2608", "cycle_id": "RE-C465", "outcome": "partial", "body_sha256": "3d76fc1eb1e241ac7051a9e1bf0dabd403e843eef1b6ae9bed47626b00e9b50b"}
+  ],
+  "first_missing_predicate": "From returned L3_1, the actual Player has not been driven through the existing tg_exit_L3_3.scr live-mask Approach and published L3_3 with earned podstrekatel_povtor=3.0.",
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C465/task-plan-r1.md", "sha256": "83e687a3babd568eb17fe3a629c86692f063ac7e71978baf763823fb4738d2cc"},
+    "reports": {"path": "reviews/archive/RE-C465/iteration-reports-r1-to-r2.md", "sha256": "429e2aee4ed94aacdecd8e8f2ca94e7033eb444993f9e3a5faeca65c597c0eb1"}
+  },
+  "review_path": "reviews/review-RE-C465-r1.md",
+  "pre_revision_path": "reviews/transitions/RE-C465-r1-to-r2.pre-revision-ready.json",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false
+}

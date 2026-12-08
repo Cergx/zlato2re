@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C180-r1-to-r2",
+  "cycle_id": "RE-C180",
+  "next_cycle": "RE-C180",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1835,
+  "old_review_baseline": 1835,
+  "review_baseline": 1838,
+  "old_review_budget": 3,
+  "review_budget": 2,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1836,
+    1837,
+    1838
+  ],
+  "recorded_late_iterations": [
+    1837,
+    1838
+  ],
+  "cycle_started_iterations": 3,
+  "remaining_ceiling_starts": 7,
+  "iteration_range": [
+    1836,
+    1838
+  ],
+  "outcomes": {
+    "completed": [
+      1836,
+      1837,
+      1838
+    ]
+  },
+  "old_interval_starts_consumed": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1839,
+  "review_after_iteration": 1840,
+  "review_path": "reviews/review-RE-C180-r1.md",
+  "review_sha256": "575547a4182f2eb7d9cb643ef673495479d42f7880997327bcde73a9e29b93a2",
+  "disposition_path": "reviews/archive/RE-C180/revision1-closure.json",
+  "disposition_sha256": "1a2aaf4ba8fba46187351fd38fc13730c38cb08ab89b0c903c00a09049a0e8e8",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C180/task-plan-r1.md",
+      "sha256": "ccf38c6967e3200fdb57b8885d4e6c64f0cf568c285a6f8d58d770b7526abd5a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C180/iteration-reports-before-r2.md",
+      "sha256": "7460b865c6a21cb96bddef3ebea8ed66d105e2cb1389c7c176efe1d3c8860c93"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C180/revision1-closure.json",
+      "sha256": "1a2aaf4ba8fba46187351fd38fc13730c38cb08ab89b0c903c00a09049a0e8e8"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "path": "reviews/archive/RE-C180/global-plan-before-r2.md",
+      "sha256": "9fd82e9aa038ed07de5030855bbeda824bae6050cd6001a670ebd9fd3f9bec4f"
+    },
+    {
+      "path": "reviews/archive/RE-C180/user-actions-before-r2.md",
+      "sha256": "f5b6feacf5f91f36159dc8778a3b372e89eb7f94bee4329790ea9c2062036b65"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C180-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "58a549132390c0aa216216dffdc3f37ed65f6a0310972c3f7c17167bad62813d",
+  "audit_path": "reviews/archive/RE-C180/reviewer-verification-r1.json",
+  "audit_sha256": "3e46b9555cce3045698a1d78a03177d49da0ed394a21e9fedcea6a9536c617c8",
+  "next_plan_sha256": "e0ae7ba997302fb5865bd66793ee6bb12b9c94c50fcadf3cbe872a9d6c8877ad",
+  "global_plan_sha256": "0d51dad8b88e7d31eb18f4ffeaceaff2666c8c2093d9e172fbed50923a56f9d9",
+  "user_actions_sha256": "80ccc20f8508ae8f505685cb40dfbe85cdc6f55177468a1533046c7b23886ed9",
+  "reports_sha256": "a10dfe6f605c8cb1ed7219e85d62d43a2217af7a1e1a8611c1dbd4cda5d91413",
+  "global_history_sha256": "15784f98630c712ab5f6bbb5f110a930e63f94b1c8afd8cf1156e5eb5fee37e5",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1838,
+    "cycle_id": "RE-C180",
+    "revision": 2,
+    "global_milestone": "G5",
+    "baseline_iteration": 1835,
+    "review_baseline": 1838,
+    "N": 2,
+    "counted_iterations": 3,
+    "starts_since_review": 0,
+    "next_iteration": 1839,
+    "review_after_iteration": 1840,
+    "factual_correction": "R1 observer follows abandoned Restart sibling, not live command receiver: view886 after dismiss, resumed:false after accepted Load, policies empty after fresh ordering. Reached reader fault/exact restoration supported separately; live model atomicity and finite envelope incomplete. Preserve canonical COMPLETED1836–1838 and both recorded_late starts.",
+    "next_action": "After authentic bridge verification, verify-revision; default aligns sole STATE/NEXT and applies revise, NOT activate. Bind actual receiver and complete original joined consumer proof and finite envelope. Begin before substantive execution.",
+    "desktop": "terminally paused; background only",
+    "mode_stop_owner_roles": "unchanged"
+  },
+  "activation_owner": "default only after authentic bridge execution verification; pending status unchanged by reviewer",
+  "user_only_blocker": null,
+  "unresolved_dependency": "Correct live-receiver fault/refusal snapshots and original finite observer/both-sink/env/derived-input identity envelope.",
+  "optimization": "UNMEASURED",
+  "verification": {
+    "verbatim_archives_verified": true,
+    "canonical_start_report_suffix_preserved": true,
+    "original_acceptance_section_byte_identical": true,
+    "history_prior_bytes_preserved": true,
+    "state_and_workflow_status_unchanged": true,
+    "read_only_artifact_inspection_only": true,
+    "reviewer_product_tests_or_builds_run": false
+  },
+  "modified_paths": [
+    "reviews/review-RE-C180-r1.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/archive/RE-C180/task-plan-r1.md",
+    "reviews/archive/RE-C180/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C180/global-plan-before-r2.md",
+    "reviews/archive/RE-C180/user-actions-before-r2.md",
+    "reviews/archive/RE-C180/revision1-closure.json",
+    "reviews/archive/RE-C180/reviewer-verification-r1.json",
+    "reviews/transitions/RE-C180-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C180-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-07T23:10:58.328851+00:00"
+}

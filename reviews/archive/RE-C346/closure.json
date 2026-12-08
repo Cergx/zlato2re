@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C346",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2226,
+  "review_baseline": 2226,
+  "review_budget": 4,
+  "iteration_range": [2227, 2227],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2227],
+  "final_interval_iteration_ids": [2227],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "outcomes": {"2227": "completed"},
+  "outcome": "COMPLETED PORT_ONLY: the ordinary paid2 route plays P251's authored item-showing rejection and its offered continuation without changing Hero ownership.",
+  "criteria": {
+    "1": "Offered 13504 publishes 13506 and offered 13507 closes with L11_Turbern_King_povtor=2.0; open publishes 13510 [13508,12873].",
+    "2": "No inventory predicate on the source-bound 13504 branch; a producer is not required. Direct session 13505 closes without a page or L11 write and reopens 13503.",
+    "3": "Hero rows, P543 recipient, L06/Colonel/P551 and ordered requests unchanged; paid2 unchanged. No product code changed."
+  },
+  "limits": "No exchange, grant, amulet acquisition, quest installation, Konal/Vega travel, captured, graphical or native parity. Optimization unmeasured. C345 remains partial.",
+  "review_path": "reviews/review-RE-C346.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C346/task-plan-r1.md", "sha256": "0661c5a3897fd8211944ae1c037d36703ff13c4d2d839330fa2600ea928f4942"},
+    {"kind": "reports", "path": "reviews/archive/RE-C346/iteration-reports.md", "sha256": "3ea93c716463168a644567f859a474d0a041cbed3525c271e3058b7cabaa25cc"}
+  ],
+  "successor": {"cycle_id": "RE-C347", "revision": 1, "baseline_iteration": 2227, "N": 4, "type": "Authored amulet-chain advancement", "global_milestone": "G4"}
+}

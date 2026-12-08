@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C262",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2070,
+  "review_baseline": 2071,
+  "review_budget": 3,
+  "iteration_range": [
+    2071,
+    2072
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2071,
+    2072
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2071,
+      "iteration_id": "Iteration2071",
+      "cycle_id": "RE-C262",
+      "started_utc": "2026-11-16T16:27:00.969371+00:00"
+    },
+    {
+      "iteration": 2072,
+      "iteration_id": "Iteration2072",
+      "cycle_id": "RE-C262",
+      "started_utc": "2026-11-16T16:33:05.514374+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2071,
+      "iteration_id": "Iteration2071",
+      "cycle_id": "RE-C262",
+      "outcome": "completed",
+      "body_sha256": "31f83851c25fb1ebcd5dcd9f2e3ac73529d4129fbf72d3dc6292d2cd1fa06e7b"
+    },
+    {
+      "iteration": 2072,
+      "iteration_id": "Iteration2072",
+      "cycle_id": "RE-C262",
+      "outcome": "completed",
+      "body_sha256": "66ad974f727d22aba58de2f57ea10d334b9b8f0beecc3b30eeac7c9939f7fe02"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [
+    2071
+  ],
+  "final_interval_iteration_ids": [
+    2072
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "PARTIAL: real clear/blocked/open-page/restart arrows/M, current Return/digits, held/edit/modified distinction and reached same-key fault retry work PORT_ONLY; original criterion1 parent camera/dialogue captures are never asserted and XY baseline starts after first arrow/M. Freeze missing proof; no extension/revision/keyboard finalizer.",
+  "criteria": {
+    "1": "partial: parent isolation not asserted across actual key sequence",
+    "2": "supported finite PORT_ONLY keyboard scope",
+    "3": "supported finite PORT_ONLY real-key fault/restart scope"
+  },
+  "limits": [
+    "PORT_ONLY Tk keyboard, not native scan/layout/collision/occupancy/navigation parity",
+    "FocusOut reset source-only; no held-key focus-loss/re-entry acquisition",
+    "No canonical evidence/report/raw rewrite; default appends correction",
+    "No prior partial verdict promoted; project_complete:false"
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C262/task-plan-r2.md",
+      "sha256": "e2c863b42af4df87f5db52505444257f787731f4aa3edfbfd91e4d6b7a7b7c85"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C262/iteration-reports.md",
+      "sha256": "60ae551791409de88523e12af726b061a075eef8ccbcc5c234cf04eee11b5506"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C262/global-plan-before-close.md",
+      "sha256": "21569fc8f4a42a25b046f3e21354e14e5216585a8acf9ca57ca95d05964a01bf"
+    },
+    {
+      "path": "reviews/archive/RE-C262/user-actions-before-close.md",
+      "sha256": "27a5507ed04b48eea8b05ede0c82806db7e775d1b24cfd53294bfb0bcbd854d0"
+    }
+  ],
+  "superseded_revision_dispositions": [
+    "reviews/archive/RE-C262/revision1-closure.json"
+  ],
+  "review_path": "reviews/review-RE-C262-r2-close.md",
+  "review_sha256": "e8e03dec0a45b98dc1e6ceb3c8115ed5bd512d2b907fafb4cbffeb80a7a9ad86",
+  "verification_path": "reviews/archive/RE-C262/reviewer-verification-r2.json",
+  "verification_sha256": "9f7590d73a91811cb932cbbef7132867b89a803687d23835c5807473e438c5e6",
+  "successor": {
+    "cycle_id": "RE-C263",
+    "revision": 1,
+    "status": "active",
+    "type": "current-scene actor selection and interaction",
+    "global_milestone": "G2",
+    "baseline_iteration": 2072,
+    "review_baseline": 2072,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C262-r2-close.md"
+  },
+  "successor_next_iteration": 2073,
+  "successor_review_by": 2076,
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-16T17:02:04.516771+00:00"
+}

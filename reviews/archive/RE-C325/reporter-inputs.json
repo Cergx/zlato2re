@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C325",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C326. Dispatch one C325 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2204.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C325.md",
+      "sha256": "e2d2f142145f37dd4ea2aa51af6ef04f6a7357091c33692d9221d50476303903"
+    },
+    {
+      "path": "reviews/archive/RE-C325/task-plan-r1.md",
+      "sha256": "ac6ed61453f212f36577b088871b38957291df80a48c799b51189e070c3dcbb4"
+    },
+    {
+      "path": "reviews/archive/RE-C325/iteration-reports.md",
+      "sha256": "0cec3dce168dd50249fe7e3df854f5d3d2c637d5d9785d8e2748d2b59e486339"
+    },
+    {
+      "path": "reviews/archive/RE-C325/closure.json",
+      "sha256": "3b6763e538d44603da2305f6d5606a68f94d872f33cf802139991d5880c48365"
+    },
+    {
+      "path": "evidence/product-iteration-2203.json",
+      "sha256": "1a12dd8403e44c4c711a811ff6dd1b813dbf267aaf651b9850c2f1e4cccb7e2b"
+    },
+    {
+      "path": "runs/c255-acq-20261120T182205Z-23532-12800/companion-shots/stages.json",
+      "sha256": "bb5acea2254a472d930a4d03f4189ba4712141092ede8247116b11a328753dca"
+    },
+    {
+      "path": "runs/c255-acq-20261120T182338Z-20788-199100/companion-child.json",
+      "sha256": "5a619ff605e67003ca4634428cf4aa54dc23a6ae1833c27af70d2dca03866239"
+    },
+    {
+      "path": "runs/c255-acq-20261120T182600Z-11384-999100/excursion-shots/stages.json",
+      "sha256": "eb37208b7a659a080993511b8e6a4a34e430f3638b370426ea750903da522481"
+    }
+  ],
+  "required_report_content": [
+    "RE-C325 r1 CLOSED PARTIAL PORT_ONLY at 2203 (the one iteration report remains completed). Party now opens one Journey-owned read-only live window rather than replacing the status; authored code0/flag1 and later code1/flag1 are visible.",
+    "The removed empty known roster shows retained inactive code0/result3, but was read after Party activation. The held-view reunion observed result2 before 15088 using Open; separate Go reached 15090 without a post-Go Party read. No claim of the joined passive removal-to-Go sequence.",
+    "The same view shows unavailable with inactive retained order on outward packaged travel, current on return, and clear order/result after Restart. Close persists, reactivation works, and parent destroy disposes it. Target-window crops are not a full desktop gate. No native/physical-input parity, new progression, AI/combat, commerce or measured speedup. Cite final review."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C325-to-RE-C326.json"
+}

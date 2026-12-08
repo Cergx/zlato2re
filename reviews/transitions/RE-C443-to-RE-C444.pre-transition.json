@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C443-to-RE-C444",
+  "closed_cycle": "RE-C443",
+  "next_cycle": "RE-C444",
+  "recorded_before_replacement": true,
+  "source_files": [
+    {"path": "AUTONOMOUS_RE_TASK_PLAN.md", "sha256": "1526530d2bbc01b5ed0eb719d6398c731c4ce525433d3335c4437c6a4d0bc5c9", "archive": "reviews/archive/RE-C443/task-plan-r1.md"},
+    {"path": "AUTONOMOUS_RE_REPORTS.md", "sha256": "2355a1d6056d0ce9cddaab6b98619ec339103ffe7a5174e287643a647bcbadd8", "archive": "reviews/archive/RE-C443/iteration-reports-r1.md"},
+    {"path": "AUTONOMOUS_RE_GLOBAL_PLAN.md", "sha256": "1a809f42baa2d42ebd0b4628cc78d5748b57f14e33fbbe5843a5ee4a909d15c4"},
+    {"path": "AUTONOMOUS_RE_USER_ACTIONS.md", "sha256": "ddff24f7ac4fe61c987363eac6bdecfad80cc80f4247318e0008fd190d7cbd00"},
+    {"path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md", "sha256": "10562ecce53daf6f671cf0ec6757b1d6f4e48d350c857a81ab294bc7070bade3"},
+    {"path": "reviews/workflow-status.json", "sha256": "1a0496a83dcba96edd4c823e2575e1ee618dc40481c5912a804d0d51042d8731"}
+  ],
+  "accounting": {
+    "cycle_id": "RE-C443",
+    "revision": 1,
+    "baseline_iteration": 2551,
+    "review_baseline": 2551,
+    "review_budget": 3,
+    "counted_iterations": 1,
+    "iteration_ids": [2552],
+    "outcomes": {"2552": "partial"},
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": []
+  },
+  "review_assignment": {
+    "path": "runs/iteration2552-c443/review-assignment.md",
+    "sha256": "e839851dab255ce1631e57b8620a47b71ceda3132b9c5d59f3ff615f84291c01"
+  },
+  "note": "Archives were byte-compared with the active plan/reports before replacement. Default retains ownership of STATE and workflow pending/ack status. No activation or reporter is performed by the review."
+}

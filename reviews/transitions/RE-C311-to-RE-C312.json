@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C311-r1-to-RE-C312",
+  "closed_cycle": "RE-C311",
+  "next_cycle": "RE-C312",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C311-r1-close.md",
+  "review_sha256": "ecc70b1dcf5ffbdfaf7eda598d502ef08818cca35fec73d01ce4f1798aaeb768",
+  "next_plan_sha256": "e7c7b9497fb20eb825e25149379235576137c8b814f8dc555fbc90e429541445",
+  "global_plan_sha256": "38173ab5ef8713c49b76d094ca9b8c834331dd214eada81874827b49dc59aaff",
+  "user_actions_sha256": "ba386396bd17a866b47f013d5a1053a8b82273e6830d3891781fd2f2e399d077",
+  "reports_sha256": "33ab65cb6a9b47bb6c2f6b65cbc5ef9a5148fb73d9162b9bc938d3d4456df171",
+  "closure_path": "reviews/archive/RE-C311/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C311/task-plan-r1.md",
+      "sha256": "09f9ae074d3e5616adc4a47772ced0d51ae8dbe747c2301ec522d42881a24c82"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C311/iteration-reports.md",
+      "sha256": "58876e72a27102d7cc4ee1fd6183351dd6b57ef905f91bde4a299ecf6a632b4b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C311/closure.json",
+      "sha256": "ae59b8d2570fba3f3852666ffbdce331de6a41f72091add1eb97fa199145ec2a"
+    }
+  ],
+  "iteration_range": [
+    2180,
+    2180
+  ],
+  "preserved_iterations": [
+    2180
+  ],
+  "next_iteration": 2181,
+  "next_review_by": 2183,
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "cf261600559fc5df8812c63531a280afb8b8b5b9be07df4d1b4380643f0e2b00",
+  "reporter_inputs_path": "reviews/archive/RE-C311/reporter-inputs.json",
+  "reporter_inputs_sha256": "665081f6c9933bc6b251061c6bcb38d75615373e682f650a411c20a834952521",
+  "application": "Default verifies specialist execution and verify-transition, aligns factual STATE and activates C312, then dispatches one verified C311 reporter with fresh recorded_utc and acknowledges before Iteration2181."
+}

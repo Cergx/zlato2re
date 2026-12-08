@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C395",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2406,
+  "review_baseline": 2408,
+  "review_budget": 1,
+  "iteration_range": [2407, 2408],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2407, 2408],
+  "final_interval_iteration_ids": [2408],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2407": "partial",
+    "2408": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2407, "iteration_id": "Iteration2407", "cycle_id": "RE-C395", "outcome": "partial", "body_sha256": "20cdad5fee5c6bfce2d05bb663a9cec2d86d110f2a4b88f884df32bfbd6bc552"},
+    {"iteration": 2408, "iteration_id": "Iteration2408", "cycle_id": "RE-C395", "outcome": "partial", "body_sha256": "67ced2b4fd68e81914865cbd37e82437f6378ae065a1dcf0b0b466955dd16df1"}
+  ],
+  "outcome": "CLOSED PARTIAL PORT_ONLY: C395 r2 directly observed the production T38 callback install L3_2 scene/Player/entry/callbacks/viewport, stepped the installed Player, panned without moving it, and refused RL_5-pinned placed dialogue before mutation. Stale T38 trigger refusal and same-button valid retry remain retained; 14 focused tests passed in 10.154s. Required stale L3_1 seed/text/session-input injection with exact pre/post equality, complete declared snapshots/process/source-resource provenance, exact unrelated-population preservation, an actual current-area L3_2 page and every native T38 predicate remain unproved.",
+  "criteria": {
+    "exact_t38_helper_retained": true,
+    "production_scene_player_install_observed": true,
+    "installed_player_movement_observed": true,
+    "viewport_pan_without_player_movement_observed": true,
+    "rl5_placed_refusal_before_mutation_observed": true,
+    "stale_t38_refusal_and_valid_retry_observed": true,
+    "stale_l3_1_context_injection_no_delta_observed": false,
+    "declared_full_snapshots_retained": false,
+    "process_and_source_resource_provenance_retained": false,
+    "exact_unrelated_population_preservation_observed": false,
+    "current_l3_2_placed_page_opened": false,
+    "native_t38_receiver_observed": false,
+    "native_t38_hit_test_observed": false,
+    "native_wd_loadarea_observed": false,
+    "native_l3_2_arrival_observed": false,
+    "native_actor_landing_observed": false,
+    "product_code_changed": true,
+    "native_captured_graphical_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "R1 is superseded, not separately closed. Its report phrase 'preserved population' is narrower than proof: the test asserts person_count > 0, not exact pre/post population equality. R2 adds direct installed-Player movement/pan and the allowed RL_5 pre-mutation dialogue refusal, but does not inject stale L3_1 seed/text/session inputs with exact equality and does not retain the r2 plan's declared snapshots, PID/argv/actions/streams or pre/post source/resource hash manifest. Canonical report body hashes for 2407/2408 are 20cdad5f.../67ced2b4..., while current finish-body files hash 7368045f.../ff1af885.... Canonical markers remain verbatim; current file hashes are recorded separately. C395 did not open an L3_2 placed page and did not observe native T38 behavior.",
+  "limits": "Bounded PORT_ONLY exact-edge and installed-control behavior only. No native/captured/graphical parity, physical pointer, screenshot, generalized travel/save, actual L3_2 placed page, installed quest/Diary, P55/Vega/Konal, commerce, equipment/combat or optimization. The eight unused cycle ceiling starts do not transfer.",
+  "evidence": {
+    "2407": {"path": "evidence/product-iteration-2407.json", "sha256": "55a823b1dde21cf8c6e33e632191c5b1c7401edeeb75fda59c9ffca341e728b6"},
+    "2408": {"path": "evidence/product-iteration-2408.json", "sha256": "9e44197dfb26875bff751e342f214a31dad76cf87bc8eea106241f783435e976"},
+    "finish_2407": {"path": "runs/iteration2407-c395/finish-body-r1.md", "sha256": "7368045fdb023c0eca85a85fa5f10d9be6a51ad778e102bc2a3cf5eb33f1d4d3"},
+    "finish_2408": {"path": "runs/iteration2408-c395/finish-body-r2.md", "sha256": "ff1af885e0c6babb0f92bbf0a95993313bfc325ef7f426dd50a40d6d90017527"},
+    "context_test": {"path": "tests/test_c395_destination_context.py", "sha256": "5680597dcdef9942440766f0f25e14d15a8d60aa846a3ffa108253f5767fd279"},
+    "handoff_test": {"path": "tests/test_c393_viewer_handoff.py", "sha256": "b503b9f541b0bdb802b2544d8819accd92a4b720bd1b213c45791dd1c2397e46"},
+    "exact_edge_test": {"path": "tests/test_c393_exact_edge.py", "sha256": "989a0b100c6b6ab0a3ed83120276258e60bb3862dd85931a2b890db94d8752a4"},
+    "travel_test": {"path": "tests/test_travel.py", "sha256": "2e76a347f46b695bee91fa697580084121884a7639f8a0df75c03004b23ec59c"},
+    "travel_reader": {"path": "replay/travel.py", "sha256": "7013d3254f7249acf6936299c816aa6eb0846b0a0b2f25c533d4a779a2a7a731"},
+    "viewer_caller": {"path": "replay/input_play.py", "sha256": "3c28383f2a59330e8a282e7e9843b4aeb1e16024a2090ca512d65a98c1e5a672"}
+  },
+  "review_path": "reviews/review-RE-C395-r2.md",
+  "review_sha256": "9a635b8b16b7da8aa3bfa2312de62293ce82b09c4159c8369116b1c9f81b16c9",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C395/task-plan-r2.md", "sha256": "641322fdb896863f5c19a6482d28b3c5e53998ea260c7e9f0db11ae18905579f"},
+    {"kind": "reports", "path": "reviews/archive/RE-C395/iteration-reports-r2.md", "sha256": "f813a2611aa7d6d9129baeda2a8d2d63de3d63df1931b16b3747c1efce311554"}
+  ],
+  "superseded_revision": {
+    "path": "reviews/archive/RE-C395/revision-r1-to-r2.json",
+    "sha256": "35e5de73968c1e02dc9f274021df3e162514dd63f98405958d4a7d474607839f",
+    "cycle_closed": false
+  },
+  "successor": {
+    "cycle_id": "RE-C396",
+    "revision": 1,
+    "global_milestone": "G2",
+    "type": "Current-area L3_2 placed-dialogue producer and production-widget integration",
+    "N": 3,
+    "baseline_iteration": 2408,
+    "review_baseline": 2408,
+    "next_iteration": 2409,
+    "review_by_iteration": 2411
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

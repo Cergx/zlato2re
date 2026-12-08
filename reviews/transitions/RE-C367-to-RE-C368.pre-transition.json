@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C367-to-RE-C368",
+  "closed_cycle": "RE-C367",
+  "next_cycle": "RE-C368",
+  "decision": "close_partial",
+  "reason": "Ordinary positive play accepted, but fault is tested at the method boundary and the changed route lacks the full progress comparison. No demonstrated forward product defect warrants another proof-only interval. Select playable cave-to-capital walking return.",
+  "source_files": [
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "57c907fc11c1cacd7d8e7c186086f50dea83027bee30a671c35e6bdc2550db20"
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "8bea6e4d9ed6b8d3d3ae96b6bb02ae8589bf39d4d4794d61665e4f50733aee70"
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "50ae68cfb8943f86ca5a649733d5a2341b1a410d23296489dc903e549bea0b98"
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "3d68d7629a79b6abe59e21837734e727f49a60e380a30aa873b596367cb1e2e5"
+    },
+    {
+      "path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+      "sha256": "bd22dc0c8f65a6a0e9f82f61b53d706809bc25f78876fdca3dba8c2760002ce9"
+    },
+    {
+      "path": "evidence/product-iteration-2279.json",
+      "sha256": "0223727c3125112b6249dde84e9f7515b0316e51a144813a9503401b5c0a7055"
+    },
+    {
+      "path": "evidence/product-iteration-2280.json",
+      "sha256": "4d25730e3527cb24423857100ecc944df6049589490929ec9e4371120181b11b"
+    },
+    {
+      "path": "evidence/product-iteration-2281.json",
+      "sha256": "28ba3e3a635330f2b55f6fa1d00046508ab4aa0a9b2e891944190ebb5536a735"
+    },
+    {
+      "path": "runs/iteration2281-c367/finish-body-r3.md",
+      "sha256": "e57950aabde833be19d369ec72e5a12a6edd5379f12d2b777bdf7e2f0162efb9"
+    }
+  ],
+  "planned_archives": [
+    "reviews/archive/RE-C367/task-plan-r1.md",
+    "reviews/archive/RE-C367/iteration-reports.md",
+    "reviews/archive/RE-C367/closure.json"
+  ],
+  "accounting": {
+    "baseline_iteration": 2278,
+    "review_baseline": 2278,
+    "review_budget": 3,
+    "iteration_range": [
+      2279,
+      2281
+    ],
+    "counted_iterations": 3,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 7,
+    "outcomes": {
+      "2279": "partial",
+      "2280": "partial",
+      "2281": "partial"
+    }
+  },
+  "report_reset_after_verified_archives": true,
+  "reporter_required_after_activation": true,
+  "state_edit_by_reviewer": false
+}

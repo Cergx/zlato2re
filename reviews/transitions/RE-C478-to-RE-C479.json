@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C478-to-RE-C479",
+  "closed_cycle": "RE-C478",
+  "next_cycle": "RE-C479",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_iteration_range": [
+    2625,
+    2625
+  ],
+  "closed_cycle_counted_iterations": 1,
+  "closed_cycle_final_interval": [
+    2625
+  ],
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 9,
+  "next_revision": 1,
+  "next_global_milestone": "G3",
+  "next_cycle_type": "P55 merchant stock and purchase source audit",
+  "next_review_budget": 3,
+  "next_baseline_iteration": 2625,
+  "next_review_baseline": 2625,
+  "next_iteration": 2626,
+  "review_by_iteration": 2628,
+  "review_path": "reviews/review-RE-C478.md",
+  "review_sha256": "74d0e1f65ede9efa979a87d250dfe1cc24cbfb048eaf1fa41cd99ca3b917427b",
+  "next_plan_sha256": "c2527123979c13f9fdb3c3b58f98bf7bebee88075442cc2dcb83823cf9bf1af7",
+  "global_plan_sha256": "dd331e3fbaa9ba0938caaac0748b2bde92fa981b450693ad6af90b78f1552df2",
+  "user_actions_sha256": "ded54da6afadbe44fcdcc2d0f039d2f2799216b6b34f9898ec8a6ee3e4c63f5b",
+  "reports_sha256": "ea98464968fe7beeb59b6d38bf7260cedac741d86f58874b739a3237f5b2408a",
+  "closure_path": "reviews/archive/RE-C478/closure.json",
+  "closure_sha256": "40adfed46908510391881197413b7ee5cdb02ba04e9b63510563e45a87828a74",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C478/task-plan-r1.md",
+      "sha256": "13a7d446f1a1f9de4e512970b4efc681768c30eb58136670517faf238bed556a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C478/iteration-reports.md",
+      "sha256": "33cff190c3699140fa81afd1be254f7f0bd080a78724d4d20da95324dbb57d39"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C478/closure.json",
+      "sha256": "40adfed46908510391881197413b7ee5cdb02ba04e9b63510563e45a87828a74"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "553783e1ab336875eb4ef4b2ab00165aa406c059d78c504115fbd7a38fb9d461",
+  "pre_transition_path": "reviews/transitions/RE-C478-to-RE-C479.pre-transition.json",
+  "pre_transition_sha256": "798953252494a2d04b8c0488bed23d4a98d27f853d5bd4a9caa4146695a410b9",
+  "reporter_inputs_path": "reviews/archive/RE-C478/reporter-inputs.json",
+  "reporter_input_sha256": "f6fdba53f20e576fb33cc76bcb022871c92f2a3660abf9b79d215171ef032f37",
+  "closed_cycle_reporter_inputs": "reviews/archive/RE-C478/reporter-inputs.json",
+  "reporter_required": true,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "project_complete": false,
+  "early_review_reason": "The exact packaged l10_1 → RL_24 → RL_40 → L41 walking route is not admitted by the current ordinary port, so the first leg refuses before destination preparation and L41/P262 cannot be reached in the scoped trial.",
+  "pause_after_reporting": true,
+  "parent_required": "Default records the specific pending early review, binds this existing run after independent bridge verification without redispatch, verifies the transition, aligns STATE and activates C479 for the C478 reporting handoff only. Dispatch and acknowledge one verified C478 reporter with fresh parent-clock recorded_utc; then leave the trial paused. Do not begin 2626.",
+  "recommended_state_alignment": "Keep Iteration: 2625, mode, STOP/owner/roles and STATE history/high-water. Record C478 r1 CLOSED PARTIAL at 1/10 with canonical 2625 partial: all three travel commands refused from l10_1; P262, writer and localized Diary row unreached; no gameplay or product change. Sole Current NEXT: Trial paused after C478 closure/reporting; RE-C479 r1/G3/N3 staged, no begin2626. On authorized resumption with a concrete new P55-specific source lead, trace one generated stock row and price writer; exercise one ordinary source-backed purchase only if its item-side action is also bound (PORT_ONLY)."
+}

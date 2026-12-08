@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C304",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Default verifies the specialist and transition, aligns STATE and activates C305. Dispatch one C304 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2172.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C304-r1-close.md",
+      "sha256": "406138d85d153b7b3a56745d94d155747efb8f641f79709224951d48abe920f8"
+    },
+    {
+      "path": "reviews/archive/RE-C304/task-plan-r1.md",
+      "sha256": "65a086148008437f2a6845cb9783d8bb99a08afab9ada95064c609c054ac2153"
+    },
+    {
+      "path": "reviews/archive/RE-C304/iteration-reports.md",
+      "sha256": "24e9c0c7075a650c0f14f1bb2b60dcc47e1443a88928b3d9cac8e3cf9c0a5efb"
+    },
+    {
+      "path": "reviews/archive/RE-C304/closure.json",
+      "sha256": "afe30c4ad548e2a6560655c27e8dea03eae13e9ad3fbcbc2baaa02c730ebcd1c"
+    },
+    {
+      "path": "evidence/product-iteration-2171.json",
+      "sha256": "abfce3b025b28cfb3de0605b455ad320fd16b20462470be0d074d30945d50a3d"
+    },
+    {
+      "path": "runs/c255-acq-20261119T154927Z-15560-206200/save-shots/c304-prefix.json",
+      "sha256": "8b1ec12ccb09f5aea1613167bca2a65ac9f6bac99a82cb5ae5e33362e7d7eef2"
+    },
+    {
+      "path": "runs/c255-acq-20261119T155212Z-14572-888200/save-shots/c304-inventory-recovery.json",
+      "sha256": "be8c5747557aa5f3c32b94dd3eb855de37816eff5f01e9fd2b58abbbf724827c"
+    }
+  ],
+  "required_report_content": [
+    "RE-C304 CLOSED COMPLETED, final r1, one start 2171, PORT_ONLY; cite the final review.",
+    "Actual C285 Load succeeded but a reached packaged name-reader call for item ref812 left Inventory without inspectable old or partial items. Pre-fix ordinary retry refusal is reported; the retained pre-fix artifact is before retry. Fixed ordinary Inventory recovers the same open window with exact control listing and total, selectable detail and unchanged Hero/checkpoint.",
+    "Unchanged-owner activation made zero packaged-name calls; Restart made the view unavailable. One name-reader refusal, not a separate weight fault, native parity or performance comparison."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C304-to-RE-C305.json"
+}

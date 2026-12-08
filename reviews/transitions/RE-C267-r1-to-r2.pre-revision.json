@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C267",
+  "from_revision": 1,
+  "to_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    2080
+  ],
+  "late_begin_iterations": [
+    2080
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2080,
+      "iteration_id": "Iteration2080",
+      "cycle_id": "RE-C267",
+      "started_utc": "2026-11-17T10:32:52.090550+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2080,
+      "iteration_id": "Iteration2080",
+      "cycle_id": "RE-C267",
+      "outcome": "completed",
+      "body_sha256": "38cf004b8d4bc4c93cd6acc5de66c0898b9accbe4c590c8d84c755c0ee7c1379"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C267/task-plan-r1.md",
+      "sha256": "bafec4bb958670ec2872d950bb7a284aea9ae6c1793cac0e57b541048b13753a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C267/iteration-reports-through-2080.md",
+      "sha256": "64d0952960a4c2263273f211c6cd5e2dffb14ed1927dd0479f75d2a204fe6538"
+    },
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C267/global-plan-before-r2.md",
+      "sha256": "f0889293b58c1aa225b1b52f9482bdd7318b785679c6655c8f2a3813536cc52d"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C267/user-actions-before-r2.md",
+      "sha256": "bcb8864a28215cd0945746f2e82c78b03b60cc1c1d11368ddd6234c1680d89d4"
+    }
+  ],
+  "history_preimage_sha256": "45a9e6d229d648d65d0a1dfcb00952d79662b060863709454f4bbe5e66dc1bf7",
+  "history_preimage_bytes": 1178428,
+  "pending_review_preserved": true,
+  "recorded_utc": "2026-11-17T10:35:40.296863+00:00"
+}

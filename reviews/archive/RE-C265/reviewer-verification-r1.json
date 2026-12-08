@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C265",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-17T09:28:47.964991+00:00",
+  "method": "Read-only source/retained JSON and two retained PNGs; no runtime/tests/build/research/agents/git mutation.",
+  "canonical_inputs": [
+    {
+      "path": "replay/input_play.py",
+      "sha256": "20d6a636e4f053dbfe102320ad6c8f30aa5cf7dbcc64f47d4a3a0dc81345bb66"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "3247957557cd9973ce3ff03c0d64249fb86f175fc7783f89aac5f61368a126f3"
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "sha256": "745a4f37481d1ec7d4c4f090e0897cabeb8a20e7d489957ce534129054a53bea"
+    },
+    {
+      "path": "tests/test_onward_l1_1.py",
+      "sha256": "df150657b5efb37eb964b9c5294b1dfcb01447f567feddb96234bb826fc35889"
+    },
+    {
+      "path": "evidence/product-iteration-2077.json",
+      "sha256": "6c965570d7f48ce51b4d1dd1070d31f6d471650813b16af4847f0baf75fbc0a5"
+    },
+    {
+      "path": "runs/c255-acq-20261117T092222Z-12636-63300/save-shots/boundary.json",
+      "sha256": "4f164f890ea87738395ac7b8986b80e39a14eaf9f01d31ca59d9885bf9e4eded"
+    },
+    {
+      "path": "evidence/product-iteration-1928.json",
+      "sha256": "5dd604cc1296bcd8e34b2831e2f76ef082e13cf187fd010a7187fb38625de4b7"
+    }
+  ],
+  "boundary_recorded_utc": "2026-11-17T09:23:30.200130+00:00",
+  "inspect_field_count": 19,
+  "progress_joins": [
+    {
+      "left": "reverse_before",
+      "right": "return_l1_2_state",
+      "equal_fields": [
+        "current_owner",
+        "committed_overrides",
+        "quest_requests",
+        "calculated_diary",
+        "calculated_diary_rows"
+      ]
+    },
+    {
+      "left": "reverse_before",
+      "right": "return_l1_3_state",
+      "equal_fields": [
+        "current_owner",
+        "committed_overrides",
+        "quest_requests",
+        "calculated_diary",
+        "calculated_diary_rows"
+      ]
+    },
+    {
+      "left": "reverse_before",
+      "right": "reverse_after",
+      "equal_fields": [
+        "current_owner",
+        "committed_overrides",
+        "quest_requests",
+        "calculated_diary",
+        "calculated_diary_rows"
+      ]
+    }
+  ],
+  "arrivals": {
+    "return_l1_2_state": {
+      "entry": {
+        "name": "L1_2_e_L1_1",
+        "x": 312,
+        "y": 302,
+        "direction": 1,
+        "source_level": "l1_1",
+        "script_name": "tg_exit_L1_2.scr",
+        "target_level": "L1_2"
+      },
+      "walker": {
+        "level": "l1_2",
+        "x": 3750,
+        "y": 2722,
+        "start": [
+          3354,
+          643
+        ],
+        "step": 12
+      }
+    },
+    "return_l1_3_state": {
+      "entry": {
+        "name": "L1_3_e_L1_2",
+        "x": 8,
+        "y": 324,
+        "direction": 7,
+        "source_level": "l1_2",
+        "script_name": "tg_exit_L1_3.scr",
+        "target_level": "L1_3"
+      },
+      "walker": {
+        "level": "l1_3",
+        "x": 102,
+        "y": 2920,
+        "start": [
+          3354,
+          643
+        ],
+        "step": 12
+      }
+    }
+  },
+  "returned_priest": {
+    "open": "Walker: x=3546 y=586 cell=295,65 blocked=False nearest=L0.P741_priest1@289,59 distance=6 | page=5224",
+    "reply": "Walker: x=3546 y=586 cell=295,65 blocked=False nearest=L0.P741_priest1@289,59 distance=6",
+    "test_guard": "if page= in status at1661 can silently skip; current raw record proves this run only"
+  },
+  "returned_kotar": "Journey actor refused: no cardinal route to L1_3.P1_Kotar under the current footprint",
+  "restart": {
+    "walker": {
+      "level": "l1_3",
+      "x": 3354,
+      "y": 643,
+      "start": [
+        3354,
+        643
+      ],
+      "step": 12
+    },
+    "current_owner": null,
+    "committed_overrides": {},
+    "quest_requests": [],
+    "calculated_diary": null,
+    "calculated_diary_rows": []
+  },
+  "fresh_play": "Walker: x=3354 y=631 cell=279,70 blocked=False nearest=L1_3.P1_Kotar@284,68 distance=5 | page=16546",
+  "criteria": {
+    "1": "SUPPORTED at exercised PORT_ONLY reverse script/entry/XY/pixel scope; no native direction or actual object identity proof",
+    "2": "PARTIAL: returned priest and five-field nonduplication supported; authored returned Kotar result UNMET, post-return Inventory/Journal use not retained",
+    "3": "PARTIAL: pre-real-walk_travel wrapper restores before raise and immediate identical retry works; scene/Player preparation unexercised and selector/object observations absent"
+  },
+  "correction_required": "Append factual2077 correction to STATE: fault never calls real walk_travel, no scene/Player-preparation failure; inspect19 keys/photo/reply IDs not full selector/session/Player identity. Canonical report/evidence/raw unchanged.",
+  "parent_reported_tests": {
+    "gated": "5/5 OK94.817s",
+    "narrow": "9 collected/4 UI skips/5 executed OK29.175s",
+    "full_suite": "unrun"
+  },
+  "images_inspected": [
+    {
+      "path": "runs/c255-acq-20261117T092222Z-12636-63300/save-shots/11c-return-l1_3.png",
+      "sha256": "589fb9fcbb2bd6633605dc315d40619e620c90a6caeacb0a181bf94d77ea17dd"
+    },
+    {
+      "path": "runs/c255-acq-20261117T092222Z-12636-63300/save-shots/11d-return-kotar.png",
+      "sha256": "0f2efc40068f545c15d05f3e424ae1a989d720e7acfa222dbdbd71fe88c7e398"
+    }
+  ],
+  "archive_byte_equality_verified": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C265/task-plan-r1.md",
+      "sha256": "d4ce0ceb4b4f2091f464dc43cba84c4d16a7c91df95749a271a7faa4c99c96cf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C265/iteration-reports.md",
+      "sha256": "d06695bdb676c60884f4bef15cc897d7dfe3fca5b1d53753fc3936bea268418d"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C265/global-plan-before-close.md",
+      "sha256": "e7c96dc2a0a14b66596fa2485584276e07ed9855ac97a4e81cc2e85a998fd3da"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C265/user-actions-before-close.md",
+      "sha256": "fd268f427336d98e5f2ae2a95522e02235bf795e0d215f9a52f53bac0129a620"
+    }
+  ],
+  "history_prepend_suffix_sha256": "edd114b1ab1310606f0e7e903c6233f0ae401a808f0f457e4faa2e22fb9532f2",
+  "successor_basis": "C209 existing8121000→995 with P543 recipient5; current shared journey launcher hardcodes l1_3. C266 adds a NEW graphical paired-payment consumer, not old proof finalization.",
+  "runtime_rerun": false,
+  "optimization": "UNMEASURED",
+  "project_complete": false
+}

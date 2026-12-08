@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C490-to-RE-C491",
+  "closed_cycle": "RE-C490",
+  "next_cycle": "RE-C491",
+  "preimage_observed_utc": "2026-12-02T00:23:16.326123+00:00",
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C490",
+      "reason": "C490 N1 exhausted: sole 2631 reported, test preflight passed, one native readiness timeout with no invocation or event. Operator pause after review/report.",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "accounting_from_active_metadata_and_markers": {
+    "N": 1,
+    "review_baseline": 2630,
+    "authorized_starts": 1,
+    "started": [
+      2631
+    ],
+    "reported": [
+      2631
+    ],
+    "unfinished": [],
+    "unreported": []
+  },
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "3421c6b6e5d0bfde3687d580261ed0e6fe03f6b441b88ffeeef57086c54b8081",
+    "AUTONOMOUS_RE_REPORTS.md": "def9c07dafc42b80fdd9786984b5ed9e964103779fdb21334f62661673e59df2",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "30f197df8c35213d0574e09e277f3eedaf0b73ff2f6623aabba99228d55f06cc",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "f5820b57ea59bc1ff6d7f7eda59b6acc36c1371ac2de6af6e70da11051c5d9d4",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "f3e53850883c7c02381937951a609f02314961631da200e0b71240ea8552655c"
+  },
+  "status_sha256": "77276cfa6023ca66f0bf3b89466c935e71daebebf663ad1844f05571897ce15a",
+  "state_sha256": "6d4b45cc7b628daac3fa755695f78d5961a049601d82a32d3c7586a8de632fd3",
+  "results_sha256": "5729b561d50a10311b44f8de245027b31acb7aeffd35b2c21739fa31fd0d47a3",
+  "history_preimage_length": 1937995,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C490/task-plan-r1.md",
+    "reviews/archive/RE-C490/iteration-reports.md"
+  ],
+  "authorization_path": "runs/iteration2631-c490/review-assignment.md",
+  "authorization_sha256": "059b2545eb5285765fd85d6e19cdb8d72dfee64ca36bc000f7a4efec2f46a187",
+  "activation_performed": false,
+  "reporter_dispatched": false
+}

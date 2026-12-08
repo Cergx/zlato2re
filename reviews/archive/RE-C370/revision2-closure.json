@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C370",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2294,
+  "review_baseline": 2300,
+  "review_budget": 2,
+  "iteration_range": [2295, 2300],
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "outcomes": {
+    "2295": "partial",
+    "2296": "partial",
+    "2297": "partial",
+    "2298": "partial",
+    "2299": "partial",
+    "2300": "partial"
+  },
+  "cycle_started_iteration_ids": [2295, 2296, 2297, 2298, 2299, 2300],
+  "final_interval_iteration_ids": [2299, 2300],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_reports": [
+    {"iteration": 2295, "outcome": "partial", "body_sha256": "221307e0020df3f004a8456e26c3370f4482638e9e625ba0c20fbd1924d9f7b5"},
+    {"iteration": 2296, "outcome": "partial", "body_sha256": "ecbb0bf9aaabbf80d4bef86bef65eac5022bef23ddc5edab94807c39cfce5cc6"},
+    {"iteration": 2297, "outcome": "partial", "body_sha256": "d4bdbcbb98c00f010057572fb862ce143f37f6fb75313efc3bd1124532d1b356"},
+    {"iteration": 2298, "outcome": "partial", "body_sha256": "19456e88b96df7a16015797e0aadc6387a9d91e38e09129e0259ea151cc7f359"},
+    {"iteration": 2299, "outcome": "partial", "body_sha256": "1b00e96e35715ab968422a19d1644bb0a19da98f050ae1c4582530d09c1f0b0c"},
+    {"iteration": 2300, "outcome": "partial", "body_sha256": "444c49d9c1ce553b82dda3cc3787f2cfa7eb372fd24473c770b8d88b4b689d96"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: schema25 terminal Save/fresh/held continuation and codec refusals remain accepted. R2 added production Journey Save/held-Load branches, but the fresh l1_3 launcher and direct l10_1 argv resume are statically defective; no real-Tk acceptance or complete graphical refusal-state/file proof exists.",
+  "criteria": {
+    "schema25_terminal_save_fresh_held_continuation": true,
+    "schema25_codec_refusals": true,
+    "graphical_save_and_held_load_dispatch_present": true,
+    "fresh_l1_3_launcher_resume": false,
+    "direct_l10_1_argv_resume": false,
+    "real_tk_graphical_acceptance": false,
+    "complete_direct_refusal_state_and_file_preservation": false,
+    "native_parity": false
+  },
+  "corrections": "All six starts/reports remain canonical partial outcomes. The 2299/2300 wording that schema25 is wired through graphical entry points describes branch presence, not executable fresh-resume behavior. Static review found duplicate walk_enable and fresh-target mismatch in the l1_3 launcher, and no COMMANDER_CLOSE_PROFILE branch in base PlacedSession.resume for direct l10_1 argv. The five focused tests do not observe these graphical branches. Immutable reports/evidence are not rewritten.",
+  "limits": "PORT_ONLY; no real-Tk acceptance, native/captured parity, installed quest/Diary, commerce, generic persistence, Vega or optimization measurement.",
+  "review_path": "reviews/review-RE-C370-r2.md",
+  "review_sha256": "ca9fcd99d2648e915469f5c4fcd18c1784c3c159d7671bb9b31fb518c0943a24",
+  "successor": {
+    "cycle_id": "RE-C370",
+    "revision": 3,
+    "review_baseline": 2300,
+    "review_budget": 2,
+    "next_iteration": 2301,
+    "review_by_iteration": 2302
+  },
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C370/task-plan-r2.md", "sha256": "9886a416802968985e49b7a983a55c8e397ae22d753bb487d28154eb20be6cc1"},
+    {"kind": "reports", "path": "reviews/archive/RE-C370/iteration-reports-r2.md", "sha256": "b3477650470ac49c525f713a4459846aca33f650b07e8a353d8c6cae3119d1e2"}
+  ]
+}

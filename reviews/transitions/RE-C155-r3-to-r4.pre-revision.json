@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "pending_revision",
+  "transition_id": "RE-C155-r3-to-r4",
+  "cycle_id": "RE-C155",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "preserved_iterations": [
+    1684,
+    1685,
+    1686
+  ],
+  "baseline_iteration": 1683,
+  "old_review_baseline": 1685,
+  "old_interval_starts_consumed": 1,
+  "review_baseline": 1686,
+  "next_iteration": 1687,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C155-r3.md",
+  "original_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "5b84b07ca75ae1c9abb276eb6f5d260adb0cca403f777a18b4d7338ed414514c",
+    "AUTONOMOUS_RE_REPORTS.md": "2390aa2233d56db0e0fff7261a4d1e2bcbfe4aa3b5dde6887cd8db09b75db30a",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "e18f891e39b17aad3135964cfd76b7d662fa7c0a7919fc8d27e1ff0717664818",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "07116cb65788bf86be60656ab14a4f17c9dfe9829ce4bbc922d8087b0f811fb2",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "8c94f95bd472414f4ce2188a5e30e3e7ba603c6419df47b6989137a39340d720"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C155/task-plan-r3.md",
+      "sha256": "5b84b07ca75ae1c9abb276eb6f5d260adb0cca403f777a18b4d7338ed414514c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C155/iteration-reports-before-r4.md",
+      "sha256": "2390aa2233d56db0e0fff7261a4d1e2bcbfe4aa3b5dde6887cd8db09b75db30a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C155/revision3-closure.json",
+      "sha256": "140d9233d80f66d99b68f9bd45414ea7f19e35b0608d7f62a68e1a3d1d2ec428"
+    }
+  ],
+  "protected_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "542efb52bce1b58966501f3d3f6a3b901850552fd6c56e83ba5cc84a87128c05",
+    "reviews/workflow-status.json": "5a9b0e29e55d9d0cec3320aba6ce7b945d81ea8fa5ff24fa1645253f3a581a61",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AGENTS.md": "9e340b99836455033bc70ea8aa303e514d2edd5fcaa3d269294328a54220ec37",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "9ca4fc861aa8838ea8f97bd4717700a0b6961a437754f6dabcdeb942e36afab3",
+    "replay/placed_terminal.py": "e75e4950430c6bedf093cb69f7534c5b94a278fd67fbf50a72e6c33128fcb612",
+    "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+    "tests/test_placed_terminal.py": "7769ee1a13813eb2a1368a8b9ea55ade150902a254a85fbf9ae39db8963774c1",
+    "replay/README.md": "2fcbff6522e5a684cb8f8313d28cb2d63c002a83137c93f1068f4e5f0495671f",
+    "evidence/product-iteration-1686.json": "9914953366d418a3e123b4181a671baf749338d7cb692551165da8da06d8e715",
+    "runs/iteration1686-c155-final/fault_pair_probe.py": "bfe069c4877b2531e219dea88e7ce632b5e199eb557e4d298a30979c707918e0",
+    "runs/iteration1686-c155-final/source_restore_probe.py": "d1ac63b5d8776db90df7b0de92bfbcf904cebc2b04afb84be4adca366c8b49a4",
+    "runs/iteration1686-c155-final/fault-pair.json": "f3bd34f9150f4ac0542ba7b8d1e55a1b7cf6206e43654c14a46d0de3218b15d7",
+    "runs/iteration1686-c155-final/source-restore.json": "951d4a7bee9d8b88c5f22b7b100154469f687f1d39e3cfa4a7e91d0a9d597276",
+    "runs/iteration1686-c155-final/consumer-identities.json": "ec1502f9cab179094a860b76c932a455e16b9434e392454f28f3483e5cbeac2d"
+  },
+  "instruction": "Preserve pending review and all canonical starts/reports if interrupted; finish this same revision. Parent verifies bridge then verify-revision/revise, never closed-cycle activate/report."
+}

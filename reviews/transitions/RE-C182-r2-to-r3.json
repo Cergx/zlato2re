@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C182-r2-to-r3",
+  "cycle_id": "RE-C182",
+  "next_cycle": "RE-C182",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 1844,
+  "old_review_baseline": 1847,
+  "review_baseline": 1848,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1845,
+    1846,
+    1847,
+    1848
+  ],
+  "recorded_late_iterations": [
+    1848
+  ],
+  "cycle_started_iterations": 4,
+  "remaining_ceiling_starts": 6,
+  "iteration_range": [
+    1845,
+    1848
+  ],
+  "outcomes": {
+    "completed": [
+      1845,
+      1846,
+      1847,
+      1848
+    ],
+    "partial": [],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "old_interval_starts_consumed": 1,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1849,
+  "review_after_iteration": 1851,
+  "review_path": "reviews/review-RE-C182-r2.md",
+  "review_sha256": "8276b00f74e541f40d90f2c41bb8335091ff68049680c417fa301d3dd7bcfe76",
+  "disposition_path": "reviews/archive/RE-C182/revision2-closure.json",
+  "disposition_sha256": "454ec2ef4a4d2e6c7fa567f017bdede4ffe7998c0fb77c89babf768d9d844c69",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C182/task-plan-r2.md",
+      "sha256": "7da88c6a5b490ba2d415232250dd6d02f213010ffe8002dfdf1bedd32d521c55"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C182/iteration-reports-before-r3.md",
+      "sha256": "15aed6c70202206dd3011a0198e799ac675d9b6b4efed9cd3a9c377d661be8bb"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C182/revision2-closure.json",
+      "sha256": "454ec2ef4a4d2e6c7fa567f017bdede4ffe7998c0fb77c89babf768d9d844c69"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C182/global-plan-before-r3.md",
+      "sha256": "294d66676b64b3885bf8f21779eaa419542ab4f1927c8639c5851aefb6cf19d0"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C182/user-actions-before-r3.md",
+      "sha256": "5db2272a05567a12cf334171a955bf94b446d340f06e8ed151248ef1cdfe023a"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C182-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "c1dee206ee3b12bced9c0f334ae890bc292230680558fcb3d89f1dbf383de76a",
+  "audit_path": "reviews/archive/RE-C182/reviewer-verification-r2.json",
+  "audit_sha256": "5c64d8b2954c379a202758547963d11acb86e08e80228775a6d656709d95f5a0",
+  "preflight_path": "reviews/archive/RE-C182/revision3-preflight.json",
+  "preflight_sha256": "f3f97ab154153be2999aab42103ca390ca0d3785de651ca08d08bbf6ec852cda",
+  "next_plan_sha256": "889b52dae77e6600a557800a607808174b687f01c109579403845953a5475b35",
+  "global_plan_sha256": "1e21d9657c0f678078f6285474104474d3a788a7cb07100ec40c603e1d6eb614",
+  "user_actions_sha256": "aa2329a5b614a230572c738a1c4c7b18b0507dc936ef6455b46e48718a568917",
+  "reports_sha256": "bbad6a73f379c3777009f09185454d08ce9b37bffa2c7307d4c4c08da1b7ca87",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "preserve_iteration": 1848,
+    "preserve_all_history_and_lesson_high_water": true,
+    "cycle_id": "RE-C182",
+    "revision": 3,
+    "global_milestone": "G3",
+    "N": 3,
+    "baseline_iteration": 1844,
+    "review_baseline": 1848,
+    "cycle_started_iterations": 4,
+    "interval_starts_consumed": 0,
+    "next_iteration": 1849,
+    "review_by_iteration": 1851,
+    "acceptance_met": false,
+    "next_text": "RE-C182 r3/G3/N3; original baseline1844, review baseline1848; cycle4/10 preserving COMPLETED1845–1848 including recorded_late1848, interval0/3; next1849/review by1851 or achieved outcome. BACKGROUND ONLY. Visible route and nontrade-close fix supported, original groups3/4 partial: six proof events omit immediate read/refusal/retry pairs; keep roster/results; bind consumed config/PAK/derived identities, child-installed guard/current controls, and ordered repeat/retry/description joins. Canonical child17800, not evidence11568. One new ordinary envelope, same outcome; no native work, cycle close/reset/reporter.",
+    "application": "Verify authentic specialist bridge, verify-revision, align STATE/NEXT and append factual corrections, then revise; NOT activate. Pending gates remain until parent verification.",
+    "mode_stop_owner_roles": "unchanged; desktop remains terminally paused"
+  },
+  "unresolved_dependency": "Complete original immediate full-model/path-keyed file observations, finite consumed-input reproducibility and child-side sink/control proof; ordered exact retry/description checks.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "modified_paths": [
+    "reviews/review-RE-C182-r2.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "reviews/archive/RE-C182/task-plan-r2.md",
+    "reviews/archive/RE-C182/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C182/global-plan-before-r3.md",
+    "reviews/archive/RE-C182/user-actions-before-r3.md",
+    "reviews/archive/RE-C182/revision2-closure.json",
+    "reviews/archive/RE-C182/reviewer-verification-r2.json",
+    "reviews/archive/RE-C182/revision3-preflight.json",
+    "reviews/transitions/RE-C182-r2-to-r3.pre-revision.json",
+    "reviews/transitions/RE-C182-r2-to-r3.json"
+  ],
+  "recorded_utc": "2026-11-08T02:46:48.717278+00:00"
+}

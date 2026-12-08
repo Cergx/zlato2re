@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C183-r1-to-r2",
+  "cycle_id": "RE-C183",
+  "next_cycle": "RE-C183",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1850,
+  "old_review_baseline": 1850,
+  "review_baseline": 1852,
+  "old_review_budget": 3,
+  "review_budget": 2,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1851,
+    1852
+  ],
+  "cycle_started_iterations": 2,
+  "remaining_ceiling_starts": 8,
+  "iteration_range": [
+    1851,
+    1852
+  ],
+  "outcomes": {
+    "1851": "completed",
+    "1852": "completed"
+  },
+  "old_interval_starts_consumed": 2,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1853,
+  "review_after_iteration": 1854,
+  "review_path": "reviews/review-RE-C183-r1.md",
+  "review_sha256": "1ff3fcd6bef86376e7d7984080bd267b1a5ed843b3923873071d88e0606d4081",
+  "disposition_path": "reviews/archive/RE-C183/revision1-closure.json",
+  "disposition_sha256": "d62591a703ea2327354c82acbcbc436eabfb63fa490ef04b0eb795fc2604d2ff",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C183/task-plan-r1.md",
+      "sha256": "bd1ff898defb6fa965b8934e7c454b5063f0ea651b9a25016ae12998ebd76060"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C183/iteration-reports-before-r2.md",
+      "sha256": "0b196d33d2172ded24f1de14b894703b6c8b00f9ad1391ba4b15971e9ece85c7"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C183/revision1-closure.json",
+      "sha256": "d62591a703ea2327354c82acbcbc436eabfb63fa490ef04b0eb795fc2604d2ff"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C183/global-plan-before-r2.md",
+      "sha256": "f061404768f9ef9797a6aa74f36878cc4136adf47454ef9c2f05cf0a938389bc"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C183/user-actions-before-r2.md",
+      "sha256": "9057a8e2d31f77e6bca854672d0e579f3352a04e335d859beabde0d5dce07ce9"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C183-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "30cca091697888723d55ac2d5f9f3ce0922e71358cf595403c8ed2570115be68",
+  "audit_path": "reviews/archive/RE-C183/reviewer-verification-r1.json",
+  "audit_sha256": "46a85faefc2ae50f9f3600f0ceaaf3e2b9cb3821b6d2ecb341b7fd2028b72653",
+  "preflight_path": "reviews/archive/RE-C183/revision2-preflight.json",
+  "preflight_sha256": "2591831eb5755ddff5a00faf89a3767e56d33acaec0a9eba27ce82f16b79d3d1",
+  "history_sha256": "fc7052dd6ef0bf09067bdf7acaca8183baa347584aa222eb9e262e5dc4d13cd2",
+  "next_plan_sha256": "bed066c2ad87b2078f9adbf8922d4e6e739b93460170b1d9a67779c6598b3d22",
+  "global_plan_sha256": "bb65362fced41e331720ac379e98227d017c3b844a0d74734e7b972313748623",
+  "user_actions_sha256": "ddbdc3ebeb92cb4d60642a2a06eeb5e9ea6de4e5c730787388522752bb2b0738",
+  "reports_sha256": "4003ad0258da8a59d0d2b1d952d20152e8d716431bf508c62306784a021ab9b3",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1852,
+    "cycle": "RE-C183",
+    "revision": 2,
+    "global_milestone": "G6",
+    "N": 2,
+    "baseline_iteration": 1850,
+    "review_baseline": 1852,
+    "cycle_count": 2,
+    "interval_count": 0,
+    "next_iteration": 1853,
+    "review_by": 1854,
+    "next": "Restore ORIGINAL20-row/21-page/trade-page and whole-page preparation, then joined ordinary-child source/body/read-only/refusal/retire/reoffer/reached-preparation-fault/exact-restore/identical-retry proof. Preserve1851/1852 reports, factual history/lesson high-water and desktop pause; no reporter."
+  },
+  "unresolved_dependency": "Original20-row/21-page/trade-page bound and whole-page preparation/consumer proof",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C183-r1.md",
+    "reviews/archive/RE-C183/task-plan-r1.md",
+    "reviews/archive/RE-C183/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C183/global-plan-before-r2.md",
+    "reviews/archive/RE-C183/user-actions-before-r2.md",
+    "reviews/archive/RE-C183/revision1-closure.json",
+    "reviews/transitions/RE-C183-r1-to-r2.pre-revision.json",
+    "reviews/archive/RE-C183/reviewer-verification-r1.json",
+    "reviews/archive/RE-C183/revision2-preflight.json",
+    "reviews/transitions/RE-C183-r1-to-r2.json"
+  ],
+  "intentionally_unchanged": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_LOOP.md",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "evidence/product-iteration-1851.json",
+    "evidence/product-iteration-1852.json",
+    "replay/placed_terminal.py"
+  ],
+  "recorded_utc": "2026-11-08T03:35:21.257739+00:00"
+}

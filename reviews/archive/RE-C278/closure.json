@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C278",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2101,
+  "review_baseline": 2102,
+  "review_budget": 3,
+  "iteration_range": [2102, 2103],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2102, 2103],
+  "final_interval_iteration_ids": [2103],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcome": "COMPLETED at finite PORT_ONLY scope: moving earned-journey snapshot, writer-fault preservation and immediate retry with route completion once, separate Stop/Load and offered priest play, held journey and refusals.",
+  "criteria": {"1": "moving intermediate snapshot, route completion, subsequent Stop/Load and actual offered play supported", "2": "writer fault preserves recorded receiver/token/callback/file and immediate same-action retry completes once", "3": "held travel, readouts, Stop/Restart/fresh play and scoped refusals supported"},
+  "review_path": "reviews/review-RE-C278-r2-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C278/task-plan-r2.md", "sha256": "686fadf2290f25c9961280f1442d522de22a435c8cac5f85ffd7303cb1468ccf"},
+    {"kind": "reports", "path": "reviews/archive/RE-C278/iteration-reports.md", "sha256": "82c0f9a06f2c7ae40cb4ed5414263391952f4168bcf155d2273c2c9a86b7a0d0"}
+  ],
+  "prior_revision_archives_preserved": true,
+  "successor": {"cycle_id": "RE-C279", "revision": 1, "baseline_iteration": 2103, "N": 4, "type": "approach a supported exit before travel"}
+}

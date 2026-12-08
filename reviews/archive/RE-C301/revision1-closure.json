@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C301",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2163,
+  "old_review_baseline": 2163,
+  "old_review_budget": 3,
+  "review_baseline": 2164,
+  "review_budget": 1,
+  "iteration_range": [2164, 2164],
+  "interval_iterations": [2164],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2164],
+  "outcomes": {"2164": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The new persistent Inventory works in the exercised route; the same calculated panel still offers the old List items/Item detail buttons and technical selector, which publish into the shared motion/status surface. Complete the original GUI cutover in C301 rather than close or rename it.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C301/task-plan-r1.md", "sha256": "d25f0d5f6f07dfa3cade77ca68001a17eed5635d57693e97cf78b4b314bb8ae6"},
+    {"kind": "reports", "path": "reviews/archive/RE-C301/iteration-reports-r1.md", "sha256": "0bd5bb29703f6a81b1b910ddc1a46074c5e1b9859e75be82563e620828d4ef3c"}
+  ]
+}

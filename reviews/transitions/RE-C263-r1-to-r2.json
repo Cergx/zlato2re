@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C263-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C263",
+  "next_cycle": "RE-C263",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2073,
+  "review_by_iteration": 2076,
+  "next_iteration": 2074,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2072,
+  "old_review_baseline": 2072,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2073,
+    2073
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2073
+  ],
+  "late_begin_iterations": [
+    2073
+  ],
+  "review_path": "reviews/review-RE-C263-r1.md",
+  "review_sha256": "81fd209cd4aca3ed7c23d1faac62a92f140e673872e3f3917eb35c3ca933438b",
+  "disposition_path": "reviews/archive/RE-C263/revision1-closure.json",
+  "disposition_sha256": "4631447b5e0ab45ab790373d7e712852e2e355172d903d0f7e92b89ff8730e11",
+  "next_plan_sha256": "fa4e57ded04ab311e0f46f720daaab452b1578bdb09389da45f900373249bbac",
+  "global_plan_sha256": "11fa04fde3e1a811b9c8f700a2a87c41915589dd8811e8b61cd8e4f18e3f55cc",
+  "user_actions_sha256": "8597989df0c3b61e698d912f3fc18f36f4489f10fbae239765b000ff23be2d5f",
+  "reports_sha256": "f8f92051ac53d02adc34e2543f2a1a9a6349418fa4c86ffec9fda4a74e7ba9c1",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "973d21fabae49cdf511d7afddb76e9a53b67d3ee01a6ad56e587f74085114e27",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C263/task-plan-r1.md",
+      "sha256": "248e0f55c7c40c653fdb4a324c047783c64ca6ecb4c884a5467c0499779fbf6f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C263/iteration-reports-through-2073.md",
+      "sha256": "723eb7d7c8a05221b1ea646786f103f8ac9b10400cf41e87e5b8ca4cf01156ff"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C263/revision1-closure.json",
+      "sha256": "4631447b5e0ab45ab790373d7e712852e2e355172d903d0f7e92b89ff8730e11"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C263/global-plan-before-r2.md",
+      "sha256": "34955f2692e44863a78b9288b4a53347e4d34305cbce076600b523595daee9c0"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C263/user-actions-before-r2.md",
+      "sha256": "3d8d3bb15c4d5806a90904fe93472deaf0ff23b57dd86f97dfbfc9af83eb56f5"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C263-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "d8cd9e9bb5999e87b8f7d8230cecc8e97b0d9bdaa06da2828ae0989edb35fd2a",
+  "reviewer_verification_path": "reviews/archive/RE-C263/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "596104d8fcdeb1af86c521a11a1bb38fbb792e75688384a1ce20690245983b8c",
+  "acceptance": {
+    "1": "finite selected priest/guardian continuation supported PORT_ONLY; same-Player identity not explicitly joined",
+    "2": "incomplete: failed row preparation swallowed after publication; ambiguity/absent source-only; parent-boundary preservation not joined",
+    "3": "route-plan pre-call fault/retry and fresh Kotar supported, but selector choice/values and same walker identities omitted from print_inspect snapshot"
+  },
+  "parent_required": "Verify bridge exact role/definition identity/success/actual usage/nonempty result; verify-revision; factual STATE/NEXT alignment; revise NOT activate/verify-transition. No reporter or begin before gates pass. This receipt is not role-execution proof.",
+  "recommended_state_alignment": "Keep Iteration2073 COMPLETED, late begin2073, all searchable STATE/lesson high-water and canonical report/evidence/raw bytes. Append correction: selector refresh catches speaker_rows failure AFTER image/photo publication and clears choice/rows; Travel/Load can report success with empty selector. Selected Go has no late rollback after approach/open; these are static review findings, not acquired runtime failures. print_inspect does not cover selector values/choice/walker identity; parent_camera1150 and parent_dialogue1152 Store-only, no selector-boundary comparison. Finite priest/guardian/current effect, open/no-selection stale refusal, pre-call walk_plan exact restoration/retry and Restart/Kotar supported PORT_ONLY. C263 stays OPEN r1->r2, baseline2072/cycle1/10/nine ceiling starts. Pending NEXT names bridge/verify-revision/revise; after apply C263 r2/G2/N3 review_baseline2073, next2074/review by2076 before2077, atomic actor selector preparation/action/consumer route. No activation/REPORTS reset/reporter/new cycle; prior partial verdicts unchanged; project_complete:false/full suite unrun/UNMEASURED.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C263-r1.md",
+    "reviews/archive/RE-C263/task-plan-r1.md",
+    "reviews/archive/RE-C263/iteration-reports-through-2073.md",
+    "reviews/archive/RE-C263/global-plan-before-r2.md",
+    "reviews/archive/RE-C263/user-actions-before-r2.md",
+    "reviews/archive/RE-C263/reviewer-verification-r1.json",
+    "reviews/archive/RE-C263/revision1-closure.json",
+    "reviews/transitions/RE-C263-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C263-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-16T17:40:35.593949+00:00"
+}

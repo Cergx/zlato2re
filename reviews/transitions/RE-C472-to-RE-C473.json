@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C472-to-RE-C473",
+  "closed_cycle": "RE-C472",
+  "next_cycle": "RE-C473",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_iteration_range": [
+    2619,
+    2619
+  ],
+  "closed_cycle_counted_iterations": 1,
+  "closed_cycle_final_interval": [
+    2619
+  ],
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 9,
+  "next_revision": 1,
+  "next_global_milestone": "G1",
+  "next_cycle_type": "Authored weapon acquisition and live owner continuity",
+  "next_review_budget": 3,
+  "next_baseline_iteration": 2619,
+  "next_review_baseline": 2619,
+  "next_iteration": 2620,
+  "review_by_iteration": 2622,
+  "review_path": "reviews/review-RE-C472.md",
+  "review_sha256": "4a2c212df12568c480d8a1f1a04e4941893297090b1cc0b605d85b50f79d5682",
+  "next_plan_sha256": "b3180565668edcd15410a18063bc444c7b9a959e95ec942ae61970191331d95d",
+  "global_plan_sha256": "5c8ce4503055d5f4216443b27466c28eb6410436bd1a2e0f48579ebcbaf53685",
+  "user_actions_sha256": "23baa3934077483536ff38a42d6c6a9803cc7cdcdf716e4cb7363a928c4c4a11",
+  "reports_sha256": "578163b3f2a96a3f75db29aedf006230bc4922b67acb7583a8c86cbaa8257de9",
+  "closure_path": "reviews/archive/RE-C472/closure.json",
+  "closure_sha256": "3dc867b31ca36644f01851c30e7d0648040e069a4917bcc4fef99bed292d4e5a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C472/task-plan-r1.md",
+      "sha256": "65405e15710ac09f75869515ffbc23766275913c3e58c20774c8b3c26f27d96e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C472/iteration-reports.md",
+      "sha256": "03d949e14cf3e0b366d8f84d01b35c5cdfc8787ade0d67686d1dd84a0e3e4141"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C472/closure.json",
+      "sha256": "3dc867b31ca36644f01851c30e7d0648040e069a4917bcc4fef99bed292d4e5a"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "88680b4f2249991fc506d0e63ba40d6d5464dfbc4d7e783a7dbd2e7c0d7a15cb",
+  "pre_transition_path": "reviews/transitions/RE-C472-to-RE-C473.pre-transition.json",
+  "pre_transition_sha256": "b4d2d47ae1b89829c2a3480dabf5e60b3be24f8f6e6a5d786f2784e292e99898",
+  "reporter_inputs_path": "reviews/archive/RE-C472/reporter-inputs.json",
+  "reporter_input_sha256": "d453aa4620c3f0e8e205e992f5f059264a71eb25bfd6c3ef3271b5b814756f12",
+  "closed_cycle_reporter_inputs": "reviews/archive/RE-C472/reporter-inputs.json",
+  "reporter_required": true,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "project_complete": false,
+  "parent_required": "Default records the pending early C472 review and binds this independently verified existing strategist bridge run without redispatch. Verify the transition, align STATE, activate subject to operator pause, and dispatch and acknowledge one verified C472 reporter with fresh parent-clock recorded_utc before any permitted successor start. Do not begin 2620 while paused.",
+  "recommended_state_alignment": "Keep Iteration: 2619, mode, STOP/owner/roles and STATE history/high-water. Record C472 r1 CLOSED PARTIAL at 1/10 (2619 completed), the trigger_33 terminal handoff, reached pre-reread same-command recovery, P333 4648/4649 once with relation record and intact map/bytes, missing Help/resource-pin acceptance and C467 not green. Sole Current NEXT: RE-C473 r1/G1/N3 — next 2620, review by 2622: bind the earned Kotar-paper prerequisite after P382’s real equipment request, then play the authored P382→P618 handoff and read the granted bow/ammunition from the live Hero owner (PORT_ONLY). No seeded paper, no begin while paused or before verified activation/reporting."
+}

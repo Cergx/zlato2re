@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_preimage",
+  "closed_cycle": "RE-C439",
+  "next_cycle": "RE-C440",
+  "state_high_water": 2540,
+  "started_high_water": 2540,
+  "review_status": "completed_pending_parent_verification",
+  "review_agent_id": null,
+  "review_assignment": "runs/iteration2540-c439/review-assignment.md",
+  "review_path": "reviews/review-RE-C439-r2.md",
+  "review_sha256": "98a48f1683e6208cfc9a64bbaba0ff8615a2a2edac5a2419896455190f384367",
+  "decision": "close_partial",
+  "closed_cycle_outcome": "partial",
+  "cycle_closed": true,
+  "ready_receipt_written": false,
+  "next_plan_written": false,
+  "reports_reset": false,
+  "pre_transition_sha256": {
+    "task_plan": "dceb863cf4491243ed4557cefb6d5a321d88a00315f6c8457a52b68fb6c61538",
+    "reports": "c347f620c87a1f58c8f0ef5caaee06f1d9bb5ab497e5fd463fb4d9ff4585a881",
+    "global_plan": "0642ae169223c12ac882898bba3c20d72afa2e86fcdb2452deb594acea97f3cc",
+    "user_actions": "c73f393cb6cf2024e002207e752a5d42bd4662a512b65f07cfcc044f73286b39",
+    "global_plan_history": "9b8560e667824e71408a8adb0f8d088c1178ee92100d4f29f88e2f9baf13653b",
+    "state": "40bfc1159058e7beb7fcb75bed9571066260c2e8ec9f8a841b5d3a6c352ea237",
+    "strict_artifact": "59c2a658190f1318743e0bacd3c89ade895c0cdb47285213bd9fe57f1012b848",
+    "strict_artifact_script": "48556b8d59757b96d502fe05e64a38ec5fa7097cbe946c75e876dfad0f4bc29d",
+    "finish_body_2540": "b9e59de6295797d383ed650557382d47d2e7acf9194a7dbdc6b0b14168e3d834",
+    "evidence_2540": "39efa1d16e935e32edb86a934bc5d5de7ec95b9fb54555a3c0675807f1ebea7c"
+  },
+  "accounting": {
+    "baseline_iteration": 2536,
+    "review_baseline": 2539,
+    "final_interval_iteration_ids": [2540],
+    "iteration_range": [2537, 2540],
+    "counted_iterations": 4,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 6,
+    "cycle_started_iteration_ids": [2537, 2538, 2539, 2540],
+    "reported_iteration_ids": [2537, 2538, 2539, 2540],
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "outcomes": {"2537": "completed", "2538": "completed", "2539": "completed", "2540": "completed"},
+    "canonical_body_sha256": {
+      "2537": "1ff394acdd3c5f7ffd31d4ef89501f9e0c2414037d1c6114baeb23d6173f87f6",
+      "2538": "8751c666621ba7eabb6865a125d20b752efddc8b9d76dc35ef74ba4b77896641",
+      "2539": "417ecc5045110f1f1ce49b0d0eab04c37b68148f6b165f7390e5f2677dda0473",
+      "2540": "df9471034990128024ac17afa60f3073c39a275f0419f78e5d3d27d34140a999"
+    }
+  },
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C439/task-plan-r2.md", "sha256": "dceb863cf4491243ed4557cefb6d5a321d88a00315f6c8457a52b68fb6c61538"},
+    "reports": {"path": "reviews/archive/RE-C439/iteration-reports-r2.md", "sha256": "c347f620c87a1f58c8f0ef5caaee06f1d9bb5ab497e5fd463fb4d9ff4585a881"},
+    "closure": "reviews/archive/RE-C439/closure.json"
+  },
+  "accounting_reconciled": "Iterations2537-2540 each have one canonical completed start/report pair. No failed, interrupted or unfinished ID remains. Six unused ceiling starts do not transfer to RE-C440.",
+  "replacement_instruction": "Archive-before-reset is complete. Write RE-C440 r1/G3/N4 plan, compact GLOBAL_PLAN selected block and G3 status, prepend the full dated C439 close entry to GLOBAL_PLAN_HISTORY, refresh Russian USER_ACTIONS, verify all hashes/accounting, then reset active REPORTS to an empty RE-C440 header. Write reviews/transitions/RE-C439-to-RE-C440.json LAST. Default verifies the authentic specialist receipt, runs verify-transition, aligns STATE/NEXT, activates, then dispatches and acknowledges one RE-C439 reporter before begin2541.",
+  "workflow_note": "No activation, reporter dispatch, RE begin, STATE/status/RESULTS_RU/product/test/evidence edit, game/debugger/input/capture, build/lint/test or git staging/commit is performed by this review."
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C591-to-RE-C592",
+  "closed_cycle": "RE-C591",
+  "next_cycle": "RE-C592",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "observed_accounting": {
+    "baseline_iteration": 2682,
+    "review_baseline": 2682,
+    "N": 1,
+    "started": [2683],
+    "started_utc": "2026-12-04T19:21:15.171890Z",
+    "reported": [2683],
+    "report_outcome": "partial",
+    "unfinished": [],
+    "unreported": [],
+    "consumed_launch_attempts": 0,
+    "consumed_game_sessions": 1,
+    "canonical_report_mtime_utc": "2026-12-04T19:33:30.620670Z",
+    "canonical_report_body_sha256": "ecc4fa40a88f6e628b1aa9957e7193afe5ab72ee94049fd0a03440ccdd8f55e5"
+  },
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C591",
+    "review": {"status": "pending", "cycle_id": "RE-C591", "reason": "RE-C591 N1 spent: combat admitted, observer attach refused on stale DRs, no shots; close partial 1/1", "agent_id": null},
+    "reporting": null,
+    "c591_result_present": false,
+    "c592_result_present": false
+  },
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C591/task-plan-r1.md",
+    "reviews/archive/RE-C591/iteration-reports.md"
+  ],
+  "history_preimage_length": 2127002,
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "46684c3ff37ed7587600b3c903fec89bed4fbd3e909df9ba366352f96993fdab",
+    "AUTONOMOUS_RE_REPORTS.md": "60b0ee4a3a8b0dab23ed3b1a7e5af85deeb28fc43ed376b34de75dad531bd5a3",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "83c5b5641c45a187cf3153772a1ed8451e32ba7df774f0b40d04bd1672753d3f",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "bcd82f6938b6f775ab4e4321992ace6212c64fc6d489efb423376cf114e2ad8f",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "4b11288a5f89d2dd309cea6a6d0bd1dcf29ccd77957ccd7bfb6e1113ef14f437"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "70e87feebb4fb83b5c8a3e9bd411e8fd3b023f980e9f0d61798abd966f5159a8",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "351721e79e8d8cc913f7fbb938ea25c9a0e591bd224a0d7c475afe1593ccd1f1",
+    "reviews/workflow-status.json": "ae5f26b7734c0d3e9c181dc472042e532417bfd70ab1a96de277ffe7e2a3aa89",
+    "evidence/product-iteration-2683.json": "13daf4c253ff90a622e321afa88dc540d5b420d59312e47e1093a739129edac3",
+    "runs/iteration2683-c591/review-assignment.md": "007ff0fbcfee2759219453d36ee2a9c2bb6fca4a97e04196fc5d88503d25be8f",
+    "runs/iteration2683-c591/live/result.json": "11ad8013913a0623aee0cc1487d9432f749cbd7884a1d184e0e29d0585f23ae2",
+    "runs/iteration2683-c591/live/turn-observer/hits.jsonl": "af6243d2b938b54e94fca31261f5b3b5533404f4331f2bcbee9caba4bb9fd414",
+    "runs/iteration2683-c591/offline.log": "63c05d271076ef43ed8714bc88cbda9d3ce2c295f70d0eca7805b3a845b19de8",
+    "runs/iteration2683-c591/build-pins.json": "4977f1c0e42e36af9ff637301f487b7d9273e637c62000d02c1fd9d36261c2f8"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C372",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "production_tk_callback_acceptance_met": false,
+  "real_pointer_or_visual_acceptance_met": false,
+  "native_parity_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2314,
+  "review_baseline": 2317,
+  "review_budget": 2,
+  "iteration_range": [2315, 2319],
+  "counted_iterations": 5,
+  "cycle_started_iteration_ids": [2315, 2316, 2317, 2318, 2319],
+  "final_interval_iteration_ids": [2318, 2319],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2315": "partial",
+    "2316": "partial",
+    "2317": "partial",
+    "2318": "partial",
+    "2319": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2315, "iteration_id": "Iteration2315", "cycle_id": "RE-C372", "outcome": "partial", "body_sha256": "53f654a1f08573556c3a95dae8b031a7a057b097bc733528e73391d421b9d771"},
+    {"iteration": 2316, "iteration_id": "Iteration2316", "cycle_id": "RE-C372", "outcome": "partial", "body_sha256": "5f62a4694c33b04ccf36af9f8448b1442f1f147bddb0a1dbb39a90f2906b4929"},
+    {"iteration": 2317, "iteration_id": "Iteration2317", "cycle_id": "RE-C372", "outcome": "partial", "body_sha256": "37f5d550ad7635c3ee4af89e7a0e8b1b9ab631f17213a55912d06dd3c3080f4e"},
+    {"iteration": 2318, "iteration_id": "Iteration2318", "cycle_id": "RE-C372", "outcome": "partial", "body_sha256": "a32b564851652b2d82eb4aa616662d9ba4bae45a88b436be847b5993a592032e"},
+    {"iteration": 2319, "iteration_id": "Iteration2319", "cycle_id": "RE-C372", "outcome": "partial", "body_sha256": "65a7eee435f08d42d4784f1e279fff2ad7a5634c35ec81fdb3d9710f2fc2f022"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: C372 preserved five partial starts but added no product behavior or production callback acceptance. Foreground remained Orca; callback anchors and the existing fake-mainloop child pattern were located only. No Tk widget run, visible schema25 Save, moved held refusal/retry or distinct fresh graphical continuation was produced.",
+  "criteria": {
+    "schema25_terminal_save_fresh_held_continuation": true,
+    "production_schema25_static_wiring": true,
+    "production_tk_callback_regression": false,
+    "earned_visible_schema25_save": false,
+    "moved_held_refusal_and_same_button_retry": false,
+    "distinct_fresh_graphical_reader": false,
+    "real_pointer_or_visual_acceptance": false,
+    "native_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "All five starts/reports remain canonical partial outcomes. The 2316/2317 prose labels r2/r1 do not create plan revisions; the active plan remained r1 through 2317 and r2 from 2318. C372 added no product behavior or production callback regression. Immutable reports and evidence are not rewritten.",
+  "limits": "PORT_ONLY; no real-Tk input or capture, native/captured parity, new checkpoint schema, installed quest/Diary, commerce, generic persistence, Vega or optimization measurement.",
+  "review_path": "reviews/review-RE-C372.md",
+  "review_sha256": "4868313a25d5ef761bb6b40b52b1bf55b6a0edae3f7331898121717103ad8d61",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C372/task-plan-r2.md", "sha256": "5fa6c2be47ccc1ae1c6cef7ce55732e1c948ad15a626906c56310b082029527e"},
+    {"kind": "reports", "path": "reviews/archive/RE-C372/iteration-reports.md", "sha256": "32c4f1a1681b00d038d1a726e91586c7f8b63f1f27be577c3fccf4647809dbf3"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C373",
+    "revision": 1,
+    "global_milestone": "G5",
+    "type": "Production Journey Load transaction and panel rollback",
+    "N": 3,
+    "baseline_iteration": 2319,
+    "review_baseline": 2319,
+    "next_iteration": 2320,
+    "review_by_iteration": 2322
+  }
+}

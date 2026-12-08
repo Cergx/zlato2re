@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C155",
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "decision": "revise_approach",
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1683,
+  "review_baseline": 1684,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 1,
+  "preserved_iterations": [
+    1684
+  ],
+  "iteration_range": [
+    1684,
+    1684
+  ],
+  "outcomes": {
+    "1684": "completed"
+  },
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 4,
+  "new_review_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1685,
+  "review_after_iteration": 1687,
+  "review_path": "reviews/review-RE-C155-r1.md",
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C155/task-plan-r1.md",
+      "sha256": "03b43d0ef8ebe7473f4244df334e1933d22d0a2deb33a62867242ae7c2999ce5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C155/iteration-reports-before-r2.md",
+      "sha256": "bd0bc6c8ad478b8214ef9716529ee733cd8e8775f05dfb6e4ed681303705e084"
+    }
+  ],
+  "canonical_body_sha256": "e3642de6333cf888419cfe8c43fb0e08819ef833308308d54b8f7a94a0df77e2",
+  "reason": "Connected calculated item grant supported; original actual-child fault/refusal/consumed-input identity acceptance incomplete; terminal mixed-target admission and load-handler gaps remain."
+}

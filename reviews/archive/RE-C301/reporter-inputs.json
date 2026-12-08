@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C301",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Parent verifies specialist execution and transition, aligns STATE and activates C302. Dispatch one C301 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2166.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C301-r2-close.md",
+      "sha256": "b6c2c950340d49c56d415d569a98e9512f6eb587fb1d057a7473375d626277a3"
+    },
+    {
+      "path": "reviews/archive/RE-C301/task-plan-r2.md",
+      "sha256": "1e59980b5f9a7c00aa451ed33fd9f4c0ce68b21e1db7d422da82dd4786645fad"
+    },
+    {
+      "path": "reviews/archive/RE-C301/iteration-reports.md",
+      "sha256": "619c6c4786f18fee7354351c3b5ae66e5f9d3bb7b17049169e860fe0b1c99b5e"
+    },
+    {
+      "path": "reviews/archive/RE-C301/closure.json",
+      "sha256": "43d54f613ed4547e0bdab866ee4b8cb561eab3f1c99121a9e3ba6339255cdd59"
+    },
+    {
+      "path": "evidence/product-iteration-2164.json",
+      "sha256": "80da78152dc60da118670b49721115ab78e13e044583872d5ac597c217a43eff"
+    },
+    {
+      "path": "evidence/product-iteration-2165.json",
+      "sha256": "fbc0acb533e6b3ca893d78b6e7ee383fa9a99ed3ef7388fccb97e6b3b9b41d3b"
+    },
+    {
+      "path": "runs/c255-acq-20261119T105423Z-7224-449900/save-shots/c301-inventory.json",
+      "sha256": "8795639878fecda3d7c63f8437d77fe48a4d51b690c759586e6584ba22fc28d3"
+    },
+    {
+      "path": "runs/c255-acq-20261119T110456Z-8856-610400/save-shots/c301-inventory.json",
+      "sha256": "c07b165551cc1c03d047baea728f8149217a0e2059179adeeed805acac998dda"
+    }
+  ],
+  "required_report_content": [
+    "C301 CLOSED PARTIAL PORT_ONLY, final r2, two completed starts 2164–2165. Cite the final review.",
+    "The journey-owned inventory lists restored rows and carried total and retains selected detail through exit motion; Restart clears stale detail and the same view shows the earned Kotar bracelet 25/1019/1. Journal title/date remain readable and the held checkpoint stays unchanged.",
+    "Both old actions now leave journey status unchanged but the visible buttons and technical entry remain. Same-row fault/retry was observed at the session detail reader, not the packaged description call; migrated older checks have no reported 2165 acquisition. No equipment, commerce, native parity or measured optimization."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C301-to-RE-C302.json"
+}

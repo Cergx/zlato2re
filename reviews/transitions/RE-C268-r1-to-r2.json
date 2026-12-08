@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C268-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C268",
+  "next_cycle": "RE-C268",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2082,
+  "review_by_iteration": 2085,
+  "next_iteration": 2083,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2081,
+  "old_review_baseline": 2081,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2082,
+    2082
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2082
+  ],
+  "late_begin_iterations": [],
+  "review_path": "reviews/review-RE-C268-r1.md",
+  "review_sha256": "696202be295a6e525e61e95fcc5f446d2e11f1010875b3b8f6661e7786df8207",
+  "disposition_path": "reviews/archive/RE-C268/revision1-closure.json",
+  "disposition_sha256": "e67ccc1d1a986537a0704a9680d0024193524a9f2aa973d0a319265a7e489810",
+  "next_plan_sha256": "edbb56c7879367f4b37c6199b85e313e7dc7146e2dd436025776ca02e3244664",
+  "global_plan_sha256": "cdf98c291826ebfdfede6018e611451de895af92f80af53ff387b3dcc1f0a380",
+  "user_actions_sha256": "5d674a673f68e36301281423d504b32023b20a92913a1ac1827406bc1a825a35",
+  "reports_sha256": "f26100ccc2fa10d63fc80e8ead070ae08a589a98074409930b3f85799a9940b1",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "ebb3fdd3ef289f4c8e87a7be068d6afe4f057c9188427e7017b6a20802571d51",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C268/task-plan-r1.md",
+      "sha256": "05070fd7572122b8262e4206c5f5d602f4b490e13d37f08020cd23f779be3847"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C268/iteration-reports-through-2082.md",
+      "sha256": "2e2bde0e3b8f0a187eb55112e9f29b03157073304d5315e0f36fe4a1fd79a638"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C268/revision1-closure.json",
+      "sha256": "e67ccc1d1a986537a0704a9680d0024193524a9f2aa973d0a319265a7e489810"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C268/global-plan-before-r2.md",
+      "sha256": "44b4fa0d0b8f3534486ee5340a0b42bfa87312c294d97f55497c2b72f890b9db"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C268/user-actions-before-r2.md",
+      "sha256": "c6fd0b534de639b416ab82fa745f5f97f05710306bc3c80a4eb11f4cb69ddc28"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C268-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "3b4670271207f2c63ac517591182a637e167c09abb3184da11b3c324cfceb25b",
+  "reviewer_verification_path": "reviews/archive/RE-C268/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "9ec3c6a61f10a1ca098a0aaaf5208df66a8ee387290a525e4b937261fa51f662",
+  "acceptance": {
+    "1": "Supported finite PORT_ONLY explicit context/current actor/code0/live Party",
+    "2": "Supported finite removal/empty inactive policy/open-driven addback/reunion/code1/repeated readout preservation",
+    "3": "Preparation-fault recovery/Restart/fresh offer supported; visible control accessibility incomplete and per-effect acquisition prerequisite unmet"
+  },
+  "parent_required": "Verify specialist bridge exact role/definition identity/success/actual usage/nonempty result; verify-revision; factual STATE/NEXT alignment; revise NOT activate/verify-transition. No reporter/reset/new cycle. Receipt is not specialist execution proof.",
+  "recommended_state_alignment": "Keep Iteration2082/COMPLETED durable start/report/full searchable STATE/lesson high-water. Append C268 review: finite1/2 and preparation-recovery/Restart/fresh892 gameplay supported PORT_ONLY; overall acceptance incomplete because new Party crowds1000px row and clips Restart, while selection/focus and post-focus action/capture checks are not fully per-effect gated. Repair existing gates before any companion desktop rerun; no observed interruption claimed. Correct canonical2082 code0 label to CMD_ALLY_DO_NOT_FIGHT/FLEE, code1 CMD_ALLY_ALL_TARGET/unsupported; acceptance1 stray857 is not an offer consumed. Preserve canonical evidence/report/raw bytes and all prior verdicts. After verified revise, NEXT C268 r2/G1/N3: same companion consumer, minimal control reflow/local existing-guard repair then safely acquired original lifecycle, actual visible control/widget/work-area bounds, immediate same-action fault retry and Restart/fresh play. Original baseline2081/review_baseline2082; cycle1/10/nine ceiling starts; next2083/review by2085 before2086. No report reset/closed cycle/reporter/activation. PORT_ONLY; UNMEASURED; project_complete:false.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C268-r1.md",
+    "reviews/archive/RE-C268/task-plan-r1.md",
+    "reviews/archive/RE-C268/iteration-reports-through-2082.md",
+    "reviews/archive/RE-C268/global-plan-before-r2.md",
+    "reviews/archive/RE-C268/user-actions-before-r2.md",
+    "reviews/archive/RE-C268/reviewer-verification-r1.json",
+    "reviews/archive/RE-C268/revision1-closure.json",
+    "reviews/transitions/RE-C268-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C268-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-17T11:27:36.919806+00:00"
+}

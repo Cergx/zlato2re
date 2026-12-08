@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C299",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Parent verifies specialist execution and transition, aligns STATE and activates C300. Dispatch one C299 reporter with fresh parent-clock recorded_utc and acknowledge before Iteration2162.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C299-r1-close.md",
+      "sha256": "5a52bb4c45841fc7d33fa67f038d729b4ccc12dd34086fcd0ede17708330cdd2"
+    },
+    {
+      "path": "reviews/archive/RE-C299/task-plan-r1.md",
+      "sha256": "25729b9101b5eed0729a02ce6daeb504924a48919ae170fbcbc0e728f3b69a50"
+    },
+    {
+      "path": "reviews/archive/RE-C299/iteration-reports.md",
+      "sha256": "c4d73727fbd73e2bdd1a41534d23a5521268dfc298f5868439cc4b4ba4807c39"
+    },
+    {
+      "path": "reviews/archive/RE-C299/closure.json",
+      "sha256": "f12097f843b980b18071a6a0897cb2e59cb6637cfaa5b36b94d41bf64299f955"
+    },
+    {
+      "path": "evidence/product-iteration-2161.json",
+      "sha256": "10eabf4ce49e2db666b6388c053abc201a65ad70f9ee6cb3ec50434b8beceba4"
+    },
+    {
+      "path": "runs/c255-acq-20261119T100953Z-12152-972600/save-shots/c299-journal.json",
+      "sha256": "57325a78cfd7541d532152870bcfc86774ae2defedfdbafc8682e3ada8e5d9df"
+    }
+  ],
+  "required_report_content": [
+    "C299 closed COMPLETED PORT_ONLY, r1, one completed start 2161; cite the final review. No native Journal/layout, captured admission or whole-G6 claim.",
+    "The ordinary calculated Tk journey Journal is a separate read-only scrollable view of the installed diary. C285 Load shows localized text/date, open Journal stays the same during selected exit movement, and Restart shows the empty diary. The active test stopped before handoff; the Restart sample followed a Journal raise.",
+    "Fresh actual Kotar farewell earns root482/child483; its localized rows appear in the already-open Journal and the held checkpoint stays byte-identical. No new quest progression or measured optimization; focused 16.142 s is a test duration."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C299-to-RE-C300.json"
+}

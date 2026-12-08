@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C345",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2225,
+  "review_baseline": 2225,
+  "review_budget": 4,
+  "iteration_range": [2226, 2226],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2226],
+  "final_interval_iteration_ids": [2226],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "outcomes": {"2226": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: the core P251 amulet-request handoff and first live reopen are playable; the original pre-change refusal trace and complete live preservation observations are not retained.",
+  "criteria": {
+    "1": "Ordinary paid2 CLI takes offered 13497, sees page 9015 and L06=41, closes via 13499 and reopens 13503 with offers 13504/13505. C344 reports the pre-change unsupported command but the retained played-route stdout does not show that refusal.",
+    "2": "Paid2 bytes match; earned and post-action paid state match. A separate session-level page-evaluation fault preserves page, offer, last reply, scalars and requests; same-action retry publishes the two requests once. No fault-time position/owner or pre-branch live CLI inspect. Withdrawal/reopen control is retained.",
+    "3": "Static evidence corrects 0x07000003 to RS_StageComplete and binds the two arguments. Carried requests are not installed quest state; there is no title or area load."
+  },
+  "limits": "No Konal/Vega travel, item transfer, amulet acquisition, quest installation, graphical/captured/native parity or earlier verdict promotion. Optimization unmeasured.",
+  "review_path": "reviews/review-RE-C345.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C345/task-plan-r1.md", "sha256": "49d028a59f371e6ca8e2f67eeec60d7d2ab85246adb80e5b63de4fc209d05b75"},
+    {"kind": "reports", "path": "reviews/archive/RE-C345/iteration-reports.md", "sha256": "12342ad099f9d623aecb83323eb392246f9b11cc62ef79ce0ad0bad3237ffcf1"}
+  ],
+  "successor": {"cycle_id": "RE-C346", "revision": 1, "baseline_iteration": 2226, "N": 4, "type": "Royal exchange item-showing response", "global_milestone": "G4"}
+}

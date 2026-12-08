@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C278",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Parent verifies bridge and transition, aligns STATE and activates; dispatch one verified C278 reporter with fresh parent-clock recorded_utc before C279 work.",
+  "inputs": [
+    {"path": "reviews/review-RE-C278-r2-close.md", "sha256": "a727999c98cba446e944236a25d3dbd257ff757fcb4eb3bed60adbf792b05066"},
+    {"path": "reviews/archive/RE-C278/closure.json", "sha256": "396b8d2f0d49572d7a1678b1f66f9a8d8ef16eacd903cc6b5af7299741664316"},
+    {"path": "reviews/archive/RE-C278/task-plan-r2.md", "sha256": "686fadf2290f25c9961280f1442d522de22a435c8cac5f85ffd7303cb1468ccf"},
+    {"path": "reviews/archive/RE-C278/iteration-reports.md", "sha256": "82c0f9a06f2c7ae40cb4ed5414263391952f4168bcf155d2273c2c9a86b7a0d0"},
+    {"path": "evidence/product-iteration-2102.json", "sha256": "12370720c967759309bc63a9425ada48194ca2162b8c2a7a71f9d828d31395f2"},
+    {"path": "evidence/product-iteration-2103.json", "sha256": "8383cb0cc3518eb4ea3ce88d963c6aac9e6642aa52f18c65d34252444d6419e4"}
+  ],
+  "facts": [
+    "C278 COMPLETED at finite PORT_ONLY scope, two completed starts 2102–2103; r1 revision preserved.",
+    "During active ground motion, the earned l1_2 journey snapshot records presented XY3762,463; writer publication fault preserves sentinel, recorded full receiver, token and callback. Immediate same-action retry succeeds, then the same route reaches3786 once with three steps and one reached event.",
+    "A separate route is stopped before Load restores XY and earned progress; priest page5224 and an offered reply are consumed. Kotar, travel, Inventory/Journal, Restart/fresh play and finite Save refusals retained.",
+    "The document does not persist route/callback; no native world-save or timing parity. C277 remains PARTIAL. Scenario125.593s, affected three163.729s, full suite not rerun; optimization UNMEASURED.",
+    "C279 is distinct explicit exit approach and supported handoff into offered destination play, preserving existing direct exit."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C278-r2-to-RE-C279.receipt.json"
+}

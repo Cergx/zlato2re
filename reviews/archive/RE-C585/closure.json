@@ -1,0 +1,110 @@
+{
+  "cycle_id": "RE-C585",
+  "final_revision": 1,
+  "global_milestone": "G3",
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "outcome": "One authorized launch loaded slot1, then stopped at pre-Space KeyError: life before the retaliation observer attached. Zero keys, shots or retaliation capture. Server-row LIFE fix qualified offline only.",
+  "iteration_outcome": "partial",
+  "acceptance_scope": "Native slot1 load only; the fixed pre-Space source binding and replay/battery are offline only.",
+  "acceptance_met": false,
+  "live_validation": false,
+  "coverage_limit": "No combat entry, live retaliation observer attach, shot or retaliation join. All 47 rebuilt run-file pins match. automation/host_paths.py differs from HEAD with equivalence reported only for the consumed path surface.",
+  "first_blocker": {
+    "stage": "pre-Space confirm before retaliation observer attach",
+    "error": "KeyError: 'life' from reading Ilon LIFE on the Client actor record instead of the Server row."
+  },
+  "baseline_iteration": 2679,
+  "review_baseline": 2679,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "authorized_starts_in_archived_plan": 0,
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2680
+  ],
+  "final_interval_iteration_ids": [
+    2680
+  ],
+  "iteration_range": [
+    2680,
+    2680
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2680,
+      "iteration_id": "Iteration2680",
+      "cycle_id": "RE-C585",
+      "outcome": "partial",
+      "body_sha256": "e59c313536f228819d98d6ccc2418a1b8d96824f9d36f3750fa5a1a15513e6bc"
+    }
+  ],
+  "accounting_note": "The archived headers retain earlier administrative pause metadata; the later single-launch grant and canonical markers account for the one consumed start.",
+  "authorized_game_sessions_in_plan": 0,
+  "operator_grant_game_sessions": 1,
+  "consumed_launch_attempts": 1,
+  "consumed_game_sessions": 1,
+  "menu_load_clicks": 3,
+  "keys_delivered": 0,
+  "shots_delivered": 0,
+  "load_screenshots": 5,
+  "qualified_retaliation_captures": 0,
+  "native_side_effects": "Save census and checked settings unchanged; no HKCU writes recorded. GoldenLand and DXWnd were left open by the driver as ordered; no new process-liveness claim.",
+  "work_timing": {
+    "started_utc": "2026-12-04T11:28:05.249572+00:00",
+    "canonical_report_mtime_utc": "2026-12-04T11:42:01.507754+00:00",
+    "elapsed_s": 836.258,
+    "live_driver_s": 55.789,
+    "basis": "Durable re-start UTC to canonical active REPORTS write (local file mtime), including accounting. Live driver time is within that interval."
+  },
+  "closing_timing_path": "reviews/transitions/RE-C585-to-RE-C586.json",
+  "evidence_path": "evidence/product-iteration-2680.json",
+  "review_path": "reviews/review-RE-C585.md",
+  "assignment_path": "runs/iteration2680-c585/review-assignment.md",
+  "assignment_sha256": "e96b8113f929628e9af04cf01256562a5d555d3b506a50fce29c20a8dedfed88",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C585/task-plan-r1.md",
+      "sha256": "36a9d568a9b5f587dc604aae55bb449ece2e0605229a0cf3932fe2a7a56e3c7a"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C585/iteration-reports.md",
+      "sha256": "ac343ab7e4b602bf49cc225441205ae47f6a91ff8e5e652c7bd0e9c1c0c347bf"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C586",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "baseline_iteration": 2680,
+    "review_baseline": 2680,
+    "N": 1,
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 0,
+    "game_sessions_max": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false,
+    "loop_allowed": false,
+    "retry_allowed": false,
+    "relaunch_allowed": false,
+    "successor_execution_allowed": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "Operator-ordered pause after exactly one C585 result: no second launch, provocation, retry, /loop or successor execution.",
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C585/reporter-inputs.json",
+  "project_complete": false
+}

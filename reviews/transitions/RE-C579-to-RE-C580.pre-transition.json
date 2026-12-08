@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C579-to-RE-C580",
+  "closed_cycle": "RE-C579",
+  "next_cycle": "RE-C580",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2675,
+    "review_baseline": 2675,
+    "N": 1,
+    "authorized_starts": 0,
+    "authorized_game_sessions": 0,
+    "started": [],
+    "reported": [],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C579",
+    "decision": "execute",
+    "review": null,
+    "reporting": null,
+    "note": "Mechanical execute did not authorize a start under the paused C579 plan. Default must register and bind the pending review before activation."
+  },
+  "prior_reporting_observation": {
+    "cycle_id": "RE-C578",
+    "result_blocks": 1,
+    "recorded_utc": "2026-12-04T07:35:00Z",
+    "note": "One complete block; no pending reporting. Preserve it and its timestamp without redispatch."
+  },
+  "assignment_path": "runs/iteration2675-c578/open-c580-assignment.md",
+  "assignment_sha256": "b297d94f580d2a23d28b436f26e229e7ae1bcde2f456fd4e718d5d3dffece928",
+  "history_preimage_length": 2108813,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C579/task-plan-r1.md",
+    "reviews/archive/RE-C579/iteration-reports.md"
+  ],
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f0c4d3e290b4a229de8faae1df93f2a0937d48ab7e4a91246554b6e3282c48ae",
+    "AUTONOMOUS_RE_REPORTS.md": "00af83a071d427c1b561eb92324101a4b4316e43fd167b955e9aa5eaf600a2dd",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "a103ce6673c19e4b1c8c754a20901417c758da684ebd7219619ae061ee064e43",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "9956369cf83fd6f6f98187fcaa10a029b102860b5d6c5e9194cdc4933aa481af",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "eacf35c077bd1a0e07de441e6a6e901772ef88a9da53a79ad4f2a489a1cb37a4"
+  },
+  "pre_edit_preserved_sha256": {
+    "runs/iteration2675-c578/open-c580-assignment.md": "b297d94f580d2a23d28b436f26e229e7ae1bcde2f456fd4e718d5d3dffece928",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "ab98feccbeb6b73ae877a5e9019595529ed3481767be2d066b2ca4f31765d6c2",
+    "reviews/workflow-status.json": "59da40fe28acd7fcd46a7cb2f0de27bd06ad9c1cc8cc2c34448927fc31350fca",
+    "AUTONOMOUS_RE_STATE.md": "2a39271986dce436939bae729c031b0de20c3e92b671439ce0be1644d71089d0",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "reviews/transitions/RE-C578-to-RE-C579.json": "665ff0677c7a2dc356f83fcf55b68efe32f75d5f9c545f10ead8cf73e4c97b2d",
+    "evidence/product-iteration-2675.json": "a8cb9b09f77859521a970b7c5275ff4c3429bf0f9c7db12c846831937e66ec9c"
+  }
+}

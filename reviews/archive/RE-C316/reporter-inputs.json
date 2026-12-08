@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C316",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify specialist execution and transition, align STATE, and activate C317. Dispatch one C316 reporter with a fresh parent-clock recorded_utc; acknowledge before Iteration2191.",
+  "inputs": [
+    {"path": "reviews/review-RE-C316-r5-close.md", "sha256": "b9216ffbe8dcf11605f0d2954c1e7fc4d1220708b72f3891cad1141c457821f9"},
+    {"path": "reviews/archive/RE-C316/task-plan-r5.md", "sha256": "dcdf89be634d54ef8f006ee4219ecb47fb3aab424159c3b422943f89c27a6496"},
+    {"path": "reviews/archive/RE-C316/iteration-reports.md", "sha256": "c7d0142db9a4885e42ddf7986ed68f8a0d6653568ac2cd9e158e25c7e8ca01ab"},
+    {"path": "reviews/archive/RE-C316/closure.json", "sha256": "0e375a9487cc6a894cd8be5525c7b58edcd95af79fd0304d4e027aa003e74691"},
+    {"path": "evidence/product-iteration-2190.json", "sha256": "2600e800968280914d61a5ba3fcad3011e99531d7cdb9adabf4d551ad94e61b3"},
+    {"path": "runs/c255-acq-20261120T090524Z-17640-851400/save-shots/c316-prefix.json", "sha256": "acba1139023738227925403c12dd9a1805884b6d7d21d1da675276ec200b64ce"},
+    {"path": "runs/c255-acq-20261120T092451Z-2872-231700/save-shots/c316-prefix.json", "sha256": "fb7a7804e092b7844b7762edc67ec4ba15f2d2aa7871a1765958f2e25e458862"},
+    {"path": "runs/c255-acq-20261120T092604Z-7796-905000/save-shots/c316-retarget.json", "sha256": "cd42deab0184325eeee637ad56b2f696ee11483d3fa745011f5a9c12d876593a"},
+    {"path": "runs/c255-acq-20261120T093533Z-18780-395400/save-shots/c316-token-prefix.json", "sha256": "dc3466c564a22c4c91a3f10f834794d703c806e472bbbecbadfbff8d97c242a7"},
+    {"path": "runs/c255-acq-20261120T093907Z-23444-885500/save-shots/c316-retarget.json", "sha256": "844c717680f1ffeacbc6e7ff51da57db5f5eadd22ac5f053740267b9076c97ec"}
+  ],
+  "required_report_content": [
+    "RE-C316 final r5 CLOSED PARTIAL PORT_ONLY, five completed starts 2186–2190; late begins 2189/2190 retained. Cite the final review. No new authored gameplay or native/captured or physical-input parity.",
+    "At the reached timer and photo refusals the checked route A state remains usable. Manual stale A dispatch moves MOVING B on r4 but not on fixed r5; this is not a natural Tcl race. Same B click ends after seven steps at [3834,583]/[319,64], and offered Priest 5224/568 keeps checked progress and one bracelet 1019.",
+    "Full refusal-state comparison, B candidate Tcl identity, ordinary A retirement/actual former due bound and exact desktop verification remain incomplete. One route is not one step. Optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C316-to-RE-C317.json"
+}

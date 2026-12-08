@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C397",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2411,
+  "review_baseline": 2412,
+  "review_budget": 3,
+  "iteration_range": [2412, 2412],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2412],
+  "final_interval_iteration_ids": [2412],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2412": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2412, "iteration_id": "Iteration2412", "cycle_id": "RE-C397", "outcome": "partial", "body_sha256": "e82486e3c6ea8e1ed7eb63dcbfd80817c51bb235b4af45700e05577173e0f769"}
+  ],
+  "pre_revision_sha256": {
+    "task_plan": "ea374f4b4adeface63162b49f087dd77bb5f1b9a4b366aef4a451b39162dcc4d",
+    "reports": "a7b19a1af673e28745a5828f466e61ec268ea230dc33ed7f6aeee3e6472a98a0",
+    "global_plan": "28f7c8f90d8f299e4171080c64700010e47896c379e30d7f863d64c6acee6718",
+    "user_actions": "c3bfcf3943e9f4c76eab67fdee3b4648ea631818ffde30d090f3b3ecfee0dd97",
+    "global_plan_history": "72ad7222ad884c27b48c20a355c372c23c9838628aba00827f09797f735d6b86"
+  },
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C397/task-plan-r1.md", "sha256": "ea374f4b4adeface63162b49f087dd77bb5f1b9a4b366aef4a451b39162dcc4d"},
+    {"kind": "reports", "path": "reviews/archive/RE-C397/iteration-reports-r1.md", "sha256": "a7b19a1af673e28745a5828f466e61ec268ea230dc33ed7f6aeee3e6472a98a0"}
+  ],
+  "evidence": {
+    "2412": {"path": "evidence/product-iteration-2412.json", "sha256": "5c082647b1782f15af8b6717ca5a7021861c193a4b22957e8036f370429af025"},
+    "finish_2412": {"path": "runs/iteration2412-c397/finish-body-r1.md", "sha256": "a13568006b0934ced02b48a5d657b08e66f3016c3727ed4afa4f08648669eaee"},
+    "current_test": {"path": "tests/test_c397_native_admission.py", "sha256": "485c6295322feabb23080014539aad773acd578476b85a993dabeb13fdbaf073"},
+    "client_bridge": {"path": "evidence/native-client-tdsc-consumers-20260916.json", "sha256": "e4574694945d7ca912fd1893a5067d87df5e9da2921443aa324b527e7b5e97f0"},
+    "server_map_bridge": {"path": "evidence/product-iteration-784.json", "sha256": "7fd52324e03ccdc280aefb90cd43fcbc0caa2e8d1f5dfb9b2814c699c5c6d3af"},
+    "named_entry_callback": {"path": "evidence/product-iteration-845.json", "sha256": "d06bb7bcc3f5c2b29496d455069cfb71498b4dace3a462f1a23692220478b150"},
+    "entry_key_storage": {"path": "evidence/product-iteration-846.json", "sha256": "b89e905c0fb90377086fa6bbe352bbbf47e8775d62ded875f4b2955e96cfef4d"},
+    "map_transition": {"path": "evidence/product-iteration-861.json", "sha256": "bf12b79a670de01468dc00a79284a980fbf49dac9a0ad1320336e528a78477fa"},
+    "host_dispatch_blocker": {"path": "evidence/product-iteration-962.json", "sha256": "4035431b5954644352dce569a1bace9f1e47ef4a4fded4612dbbb22a6e832f31"},
+    "corrected_landing": {"path": "evidence/product-iteration-1932.json", "sha256": "e73ddc688bf5d4701bf746ce40525323ec6a463426eb5e35baff9717bd991d2b"}
+  },
+  "corrections": "R1 verifies the exact packaged TDSC row and retained evidence hashes, but its adjacent control is all nonmatching rows rather than an immediate neighbor/resource/receiver control, and its unproven substring check does not exercise the named landing gap. Existing products784/845/846/861 already establish key staging, named-entry lookup and the map-target level path; the remaining work is actual provider+0x08 dispatch, exact L3_2 named record/adjustment and controlled Client Player join. Product962's nearby slot+0x08 candidate is refuted, and product1932's corrected landing semantics remain binding. R2 preserves the same cycle/outcome and all accounting while narrowing the source gate before any port mutation.",
+  "successor": {
+    "cycle_id": "RE-C397",
+    "revision": 2,
+    "global_milestone": "G2",
+    "N": 3,
+    "baseline_iteration": 2411,
+    "review_baseline": 2412,
+    "next_iteration": 2413,
+    "review_by_iteration": 2415
+  },
+  "review_path": "reviews/review-RE-C397-r1.md",
+  "review_sha256": "b483c3723e3d7883016be6456aab9742362fa756380d77670e81a0050c707525",
+  "pre_revision_path": "reviews/transitions/RE-C397-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "63a7fa33dba40f2d9f0f1d8620abecf4242941fe0bdcac54c3d9a2a4cb30adb1",
+  "reporter_required": false,
+  "reports_reset": false
+}

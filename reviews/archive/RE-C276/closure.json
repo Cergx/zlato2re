@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C276",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2097,
+  "review_baseline": 2098,
+  "review_budget": 3,
+  "iteration_range": [2098, 2099],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2098, 2099],
+  "final_interval_iteration_ids": [2099],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "outcome": "PARTIAL: incremental ground motion, actual intermediate Stop/retarget, held play and one-shot scheduled walk/presentation recovery supported PORT_ONLY. Original coherent initial publication and scene identity binding remain unimplemented; presentation failure was injected before marker/selector publication.",
+  "criteria": {"1": "bounded motion and intermediate frames supported", "2": "active Stop and retarget supported; finite receiver joins limited", "3": "held play and close wait supported", "4": "partial: one-shot scheduled recovery supported; initial publication and actual scene binding remain open"},
+  "review_path": "reviews/review-RE-C276-r2-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C276/task-plan-r2.md", "sha256": "91af3a7c084f09c1952bef7ee68fa5bf434aafd489f3c88d0d12b91ea3f04e0c"},
+    {"kind": "reports", "path": "reviews/archive/RE-C276/iteration-reports.md", "sha256": "2aabd932a971dd3c9d3314d006c6b3fd840ec412e2646a68bc2682ab0c8126cd"}
+  ],
+  "prior_revision_archives_preserved": true,
+  "successor": {"cycle_id": "RE-C277", "revision": 1, "baseline_iteration": 2099, "N": 4, "type": "incremental selected-actor approach and offered dialogue"}
+}

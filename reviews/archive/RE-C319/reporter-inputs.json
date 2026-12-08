@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C319",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify specialist execution and transition, align STATE and activate C320. Dispatch one C319 reporter with a fresh parent-clock recorded_utc; acknowledge before Iteration2194.",
+  "inputs": [
+    {"path": "reviews/review-RE-C319-r1-close.md", "sha256": "205488bdcdbaf012075a56fba93154d8dbc44bcff35dab012af06a8217e5bd1e"},
+    {"path": "reviews/archive/RE-C319/task-plan-r1.md", "sha256": "f249f34bf2488056567c8dfc7ad0c99c026e4765d503f29d0ca70c43d9a38923"},
+    {"path": "reviews/archive/RE-C319/iteration-reports.md", "sha256": "4b2a5b18ed8a3946b88e05ae58d912a55a236f99e93c1de2d8a381a4215f85d6"},
+    {"path": "reviews/archive/RE-C319/closure.json", "sha256": "c61e66c7da8a7d67ae99da8f691cd179f4de8ac0966e6ba4816cc8bc65d7f843"},
+    {"path": "evidence/product-iteration-2193.json", "sha256": "c41b12070bec5923c8d391dfaf827f838e7de45a0ffea5f12c52311438d972c7"},
+    {"path": "runs/c255-acq-20261120T112814Z-14208-332600/save-shots/c319-prefix.json", "sha256": "9a6515f30d3c99068beaba5ce8242d6ab3d733d3c960d455f31133a7f2dfacbb"},
+    {"path": "runs/c255-acq-20261120T112944Z-11160-320800/save-shots/c319-save-load.json", "sha256": "e4b49b5c2a8022ee678515243b0a64eb2e58f26dd11a48c1d1a7a767173e9d3e"},
+    {"path": "runs/c255-acq-20261120T113109Z-5360-115100/save-shots/c319-graphical-resume.json", "sha256": "e82d29d55c6f99bffb6cb927f35e9588fe57086eb0cfa60cbd87f1efc0e83948"},
+    {"path": "runs/c255-acq-20261120T112944Z-11160-320800/save-shots/c319-farewell.journey", "sha256": "77c0223aa62dda0da04ba847903ff4b09b1acff5d9c63555a84c05a83a7f7dcd"}
+  ],
+  "required_report_content": [
+    "C319 r1 CLOSED PARTIAL PORT_ONLY, one completed Iteration2193. Cite the final review. No native/captured or world-save parity, no performance claim.",
+    "After actual Kotar farewell and movement, old Save refused; new Save writes an earned schema15 at [3342,643]. After Restart, a reached photo refusal retains checked state and same-path retry returns to saved position. The normal graphical route resumes and takes the packaged exit to l1_2; Priest 5224/568 preserves bracelet 1019×1.",
+    "Full writer/live comparison, immediate no-pump rollback/control and product-consumed startup-byte/full first-state checks remain incomplete; exact destination entry token was not sampled in this run."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C319-to-RE-C320.json"
+}

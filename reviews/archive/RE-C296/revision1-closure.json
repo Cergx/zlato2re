@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C296",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2139,
+  "old_review_baseline": 2139,
+  "old_review_budget": 3,
+  "review_baseline": 2140,
+  "review_budget": 2,
+  "iteration_range": [2140, 2140],
+  "interval_iterations": [2140],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2140],
+  "outcomes": {"2140": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The returned Save, interactive Load and offered priest continuation work at the exercised PORT_ONLY scope. The graphical startup allowlist omits schema19, and the schema16 method reads before its existing open-page guard. Repair these and the bounded writer/reader asymmetries within the same outcome, then verify the real consumer and missing progress/file joins.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C296/task-plan-r1.md", "sha256": "99ab7bb434837755026d6f39b0d7b516cbaf84cb40077f23be09e622c7e97928"},
+    {"kind": "reports", "path": "reviews/archive/RE-C296/iteration-reports-r1.md", "sha256": "2f56c1637571f124f3fd5a7ac09befca6fc490e8209aa769853a6e74d10a85eb"}
+  ]
+}

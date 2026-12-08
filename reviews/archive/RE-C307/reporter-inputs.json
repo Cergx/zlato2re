@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C307",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies specialist execution and transition, aligns STATE and activates C308. Dispatch one C307 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2176.",
+  "inputs": [
+    {"path":"reviews/review-RE-C307-r1-close.md","sha256":"4cc7c1722261b93a42f8c87e555cc8457441d5e921f5e2d0cac514fb53e67b3f"},
+    {"path":"reviews/archive/RE-C307/task-plan-r1.md","sha256":"c27104b546202ecf293541fec867bcc0f4fc270414248d8a3a724c21c2590fd4"},
+    {"path":"reviews/archive/RE-C307/iteration-reports.md","sha256":"24b9d2eb1b2774f14c15b62ee9de741b0db7972060d892c7ee073a29c70343f5"},
+    {"path":"reviews/archive/RE-C307/closure.json","sha256":"3a1e430f23dc8b06d8645df593387890c2a72eb45f54439c0e4cea51fed243c1"},
+    {"path":"evidence/product-iteration-2175.json","sha256":"1912d3ccaa0ae783e77bd74c3a6b3fe90f212fb452065eb174a6fbc8b9f440ef"},
+    {"path":"runs/c255-acq-20261119T195205Z-14972-282600/save-shots/c307-prefix.json","sha256":"59555eb394819e0cba1a3060c43f2a647d30cd4880b86e4502bc76ddb9898fff"},
+    {"path":"runs/c255-acq-20261119T195137Z-6908-921300/save-shots/c307-prefix.json","sha256":"a35cd070fcd82c32071e729c216df41b4dc0a9aff0ec715d8bd1dd6b714b4e73"},
+    {"path":"runs/c255-acq-20261119T195137Z-6908-921300/save-shots/c307-nearby.json","sha256":"b254a96c4af38e8146ac8e154f992eb8421eafd76774994f8e2ff8b4993ad2a6"}
+  ],
+  "required_report_content": [
+    "RE-C307 final r1 CLOSED PARTIAL PORT_ONLY; one completed iteration 2175; cite final review.",
+    "Old first-compose refusal on actual nearby Open left hidden Kotar16546 and no reply widgets. The repaired panel stays closed with visible refusal and unchanged checked frame, walker and live progress. Same button without Restart opens16546 and offered13649 reaches12711.",
+    "Generated Return after Restart reached model view16546; its painted page, live controls and offered continuation were not observed. Not physical input or native/captured parity; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C307-to-RE-C308.json"
+}

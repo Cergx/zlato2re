@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C264",
+  "revision": 1,
+  "method": "Read-only source/control-flow, retained JSON/pixels; no new runtime/tests/research",
+  "review_path": "reviews/review-RE-C264-r1.md",
+  "acceptance": {
+    "1": "supported exercised PORT_ONLY",
+    "2": "partial: selector boundary/retirement/no-selection observations incomplete",
+    "3": "partial: incomplete selector restoration and intervening second fault before success"
+  },
+  "progress_equal": {
+    "pre_exit_state__arrival_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "pre_onward_state__onward_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    }
+  },
+  "inspected": [
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "f78a04947c576d394bdca2faa969cb7ea69e9604cc46c703820c7547adaa0809"
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "e179fb27080b57fd03db4af283d6f7225c318e9c6996ffca579f19d7d66acc8d"
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "sha256": "6f6327d3e0a5d2caf4514fb07f6dd426f4e18a9c01fdcc645ccb01a1b09a1b9c"
+    },
+    {
+      "path": "evidence/product-iteration-2075.json",
+      "sha256": "1f71e3628fae6a9294e9656001577acffff2608e03da8972ccba0d90ff711064"
+    },
+    {
+      "path": "runs/c255-acq-20261117T071621Z-20704-202800/save-shots/boundary.json",
+      "sha256": "89f205e6ead12a29f9e39404cdea452cd211364844a931fc3db8270f9d0dd7ad"
+    },
+    {
+      "path": "runs/c255-acq-20261117T071621Z-20704-202800/save-shots/08a-exit-selected.png",
+      "sha256": "7cd83abdecf5bdecb60ace088f0af341f7ce43c80f9d2d1fa483bce710cf7f4c"
+    },
+    {
+      "path": "runs/c255-acq-20261117T071621Z-20704-202800/save-shots/09-onward-l1_1.png",
+      "sha256": "581a55fbe7ca8361923acd58fd36af100aac182ae200a2e1868dacb24d96de73"
+    }
+  ],
+  "source_fault_next_action": "Take with injected compose fault, not immediately successful retry",
+  "selector_boundaries_retained": false,
+  "reported_tests": {
+    "gated": "5/5 88.006s",
+    "narrow": "9 collected/4 skipped/5 executed OK28.382s"
+  },
+  "reviewer_test_runs": 0,
+  "optimization": "UNMEASURED",
+  "project_complete": false,
+  "recorded_utc": "2026-11-17T07:22:11.308839+00:00"
+}

@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C272-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C272",
+  "next_cycle": "RE-C272",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2090,
+  "review_by_iteration": 2093,
+  "next_iteration": 2091,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2089,
+  "old_review_baseline": 2089,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2090,
+    2090
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2090
+  ],
+  "late_begin_iterations": [],
+  "review_path": "reviews/review-RE-C272-r1.md",
+  "review_sha256": "8c74cf0f7a46200d51e44c269818d68988bcb3a2246a48d72ed67f66d0793df9",
+  "disposition_path": "reviews/archive/RE-C272/revision1-closure.json",
+  "disposition_sha256": "07bb60be510a0965a48ec655142b26325c3442f0e484d2a87e3927f176b8c592",
+  "next_plan_sha256": "89709d6b30411ad5449670d4638431fc9c226f80acfdb1f57affe66453db4c46",
+  "global_plan_sha256": "75e6eb1b429c5e48b1e894d88a23c60736b876c58f0af90561e0aa9da215122e",
+  "user_actions_sha256": "bfb639a53e48015c2ea6c598ba74394e104fdf49f4ab97a79cbd1a40005ad5b0",
+  "reports_sha256": "c86148a2f0af40ab57424b22785920daf2ca495e791b4d1b481c2830883c7501",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "f369bbee86e7a4a1b982910c85f9c3a709bf1444a56246d688edb6a1d3fbb3d2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C272/task-plan-r1.md",
+      "sha256": "7d31c319ad4465e6681eefc098481315c5f25da34b645764d15b77ca9c70d0e1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C272/iteration-reports-before-r2.md",
+      "sha256": "4e118ad7d8c0b2ae8883aa8f77cd20efdb013c1a201b5a7fa76f8795e076040f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C272/revision1-closure.json",
+      "sha256": "07bb60be510a0965a48ec655142b26325c3442f0e484d2a87e3927f176b8c592"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "path": "reviews/archive/RE-C272/global-plan-before-r2.md",
+      "sha256": "85f3c6031887c9c7423de5a666c2db816f8f641496f9d988a2b6f2dcb192e962",
+      "kind": "global_plan"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C272-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "9aceb1ddd1c82d4d126bdc306e04aeea3de46b4a21033f9219fd27df08bf084c",
+  "reviewer_verification_path": "reviews/archive/RE-C272/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "46466cf61a52b753603466e34d55047f6e39b4187a56d6d82c4505e9ce206852",
+  "acceptance": {
+    "1": "supported PORT_ONLY",
+    "2": "substantive distinct GUI resume/play/readability supported; report PID corrected factually",
+    "3": "partial: A consumed/B watched, selector/session omissions, Save open-page after-pair and target bytes absent"
+  },
+  "parent_required": "Verify actual bridge exact role/definition/success/actual usage/nonempty result; verify-revision; align factual STATE/NEXT; revise NOT activate/verify-transition. No reporter/reset/new cycle. This receipt does not certify specialist execution.",
+  "recommended_state_alignment": "Keep Iteration2090/full STATE/lesson high-water. Append factual qualification without canonical rewrite: actual child PID13404 not20324; authored7650 adds sword amount2 AFTER choice, not Load. Original1 and substantive2 supported PORT_ONLY; original3 partial because decoder consumed A but watched B, selector/session boundary omitted, open-page Save after-pair and refusal target bytes absent. After verified revise, sole NEXT RE-C272 r2/G5/N3, original baseline2089/review_baseline2090, next2091/review by2093 before2094, consumed2090 cycle1/10/nine remaining; repair original consumed-B/selector/open-page boundary while preserving earned A/B and distinct GUI continuation. No activation/reporter/earlier promotion; UNMEASURED/project_complete:false.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C272-r1.md",
+    "reviews/archive/RE-C272/task-plan-r1.md",
+    "reviews/archive/RE-C272/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C272/revision1-closure.json",
+    "reviews/archive/RE-C272/global-plan-before-r2.md",
+    "reviews/archive/RE-C272/reviewer-verification-r1.json",
+    "reviews/transitions/RE-C272-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C272-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-17T13:18:16.816607+00:00"
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C411",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify and activate RE-C412. Parent supplies a fresh recorded_utc; verify and acknowledge one RE-C411 result before begin2452.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C411-r2.md",
+      "sha256": "b906b4b1e900fa307c8cb8438a3badcb682c493f8141eddb79289d18d806e29f"
+    },
+    {
+      "path": "reviews/archive/RE-C411/task-plan-r2.md",
+      "sha256": "0cfb294d170199ec4b4048484307bc327af5dcfe0900fd25ddc3ed886939dcbb"
+    },
+    {
+      "path": "reviews/archive/RE-C411/iteration-reports-r2.md",
+      "sha256": "4a7ec7ff67e2a54359abdfcad3c3ca6ab9dd770eda01c0611e849e54705d3798"
+    },
+    {
+      "path": "reviews/archive/RE-C411/closure.json",
+      "sha256": "ef481bbbe29da902c47c7df31dc4d1f50367bf8cba9a8318e6151ca6fef2d096"
+    },
+    {
+      "path": "reviews/archive/RE-C411/revision-r1-to-r2.json",
+      "sha256": "92671d4c144c412244c2184cff4ef66ae67e9c50c355cd52e3f5e3a53e9a09b3"
+    },
+    {
+      "path": "evidence/product-iteration-2450.json",
+      "sha256": "5da82945cccf2bf5562d06a4f1c76f8b1306f6643668690da5ed93541e9051f5"
+    },
+    {
+      "path": "evidence/product-iteration-2451.json",
+      "sha256": "a3d4805ebc37ebe0fb1c2138de989eebdf3ccf2533fd640ba7330a80340bb5f8"
+    },
+    {
+      "path": "runs/iteration2450-c411/finish-body.md",
+      "sha256": "37fd8a11a8a55b9508043bbcd9c6108b4ba421d14dd66c11dd897dde265fcc30"
+    },
+    {
+      "path": "runs/iteration2451-c411/finish-body.md",
+      "sha256": "dc56b6a31bbb9565ac5ba8d7c0efb313bab012e23b1ee503bb959aa383c3025e"
+    },
+    {
+      "path": "runs/iteration2451-c411/manifest.json",
+      "sha256": "5024804b3a9a7de75f2a53ccf6e06e92d784abb1b1b3a88f51a4201b617d0667"
+    },
+    {
+      "path": "tests/test_c395_destination_context.py",
+      "sha256": "6c015caa1f063b628227163ba076bf14433bb2ed0f2bdca21f907615b3d734c3"
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "7fde05f7d1fa10bd02f8d4deb0db75621ce73e906446d6f7d9357e7c4b2c2124"
+    },
+    {
+      "path": "reviews/archive/RE-C411/iteration2441-c405-manifest-overwritten-by-2450.json",
+      "sha256": "4132aa4fa9ffb8aee372d5f9aee5fad3ae9db91fc4148526d93d0f01b8b16427"
+    }
+  ],
+  "required_report_content": [
+    "RE-C411 final r2 CLOSED PARTIAL (PORT_ONLY); canonical partial starts/reports2450-2451 count (2/10); link reviews/review-RE-C411-r2.md.",
+    "R1 landed immediate-pre-step rollback. R2's mocked-mainloop caller performed a real second step from (1914,346) to (1926,346), consumed the live blocked predicate, restored the second-call pre-position, retried the same bound approach control, and used bound P/digit handlers through P333 page1283 to544/close4648/reply4649 with shantazhist_povtor=3.0, retained podstrekatel_povtor=3.0 and one set-tribes-relation. Fresh runs/iteration2451-c411/manifest.json retained. Recorded check: 1 OK30.341s; assignment records commit eb9ee9447a.",
+    "First missing predicate: no declared present/absent state snapshot immediately before fault and after rollback; the retained comparison is post-retry/post-dialogue and all six keys are absent. Withdraw the complete refusal no-page/no-effect/no-override-change and continuity wording; retain the narrower placed_view-none and podstrekatel-value assertions. Per-step blocked results and complete page/effect/callback/onward-action joins are absent.",
+    "No native/captured/graphical parity, physical input, new travel/schema/quest/commerce/combat or measured optimization. C405's overwritten manifest original remains unavailable and acknowledged reporting is not repeated. RE-C412 r1/G2/N3 selects ordinary RL_5 one-resolution/one-read identity and post-admission source isolation with a fresh real-terminal artifact; C407 broad lifecycle and C411 proof-artifact tails remain parked. No user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C411-to-RE-C412.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

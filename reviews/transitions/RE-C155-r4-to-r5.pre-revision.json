@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "pending_revision",
+  "transition_id": "RE-C155-r4-to-r5",
+  "cycle_id": "RE-C155",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "preserved_iterations": [
+    1684,
+    1685,
+    1686,
+    1687
+  ],
+  "baseline_iteration": 1683,
+  "old_review_baseline": 1686,
+  "old_interval_starts_consumed": 1,
+  "review_baseline": 1687,
+  "next_iteration": 1688,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C155-r4.md",
+  "original_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "da50dce2c8fc23bf138f3b62c2a3f7f3f424d1e601d83ff3b36edb266eabf346",
+    "AUTONOMOUS_RE_REPORTS.md": "54f87cdf8669c1ad1d7ec2101ea6f0d28029237d1a093ddd6556b941c3087ff4",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "a373f6344d100c09468d3bd4bd0f919b0278c6630277d8d0c2c14ed9038e6541",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "0a8228f04c6a64febdaf5e1143cc7037c246df06deb21994c46be57714fa5e4d",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "d277c8c4145ebe7e871213dabc5da9d81197f478eb3873cbe3c4d82016b1d127"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C155/task-plan-r4.md",
+      "sha256": "da50dce2c8fc23bf138f3b62c2a3f7f3f424d1e601d83ff3b36edb266eabf346"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C155/iteration-reports-before-r5.md",
+      "sha256": "54f87cdf8669c1ad1d7ec2101ea6f0d28029237d1a093ddd6556b941c3087ff4"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C155/revision4-closure.json",
+      "sha256": "266a2148597272f9993711bb0dd05f2bee72f6ba4072277a03d01fc970075d3f"
+    }
+  ],
+  "protected_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "8ef599582bac43080ec6b42942c1616fa13eb7ca388ae1fc34fe903a09c376ce",
+    "reviews/workflow-status.json": "9b9aa7778f81f085c5c74a784eeb31ea1bba50ee7500bbb456d310801f3fa88c",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "replay/placed_terminal.py": "e75e4950430c6bedf093cb69f7534c5b94a278fd67fbf50a72e6c33128fcb612",
+    "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+    "tests/test_placed_terminal.py": "81697e57536bb604f5e1c50a7b674421e2298b5325c705186ea58c659efa3ed9",
+    "replay/README.md": "2fcbff6522e5a684cb8f8313d28cb2d63c002a83137c93f1068f4e5f0495671f",
+    "evidence/product-iteration-1687.json": "2e813801e3bff357a637af7516b7ffe8726677bcbee1b908c9ba4d2ff7f4399f",
+    "runs/iteration1687-c155-final/fault_pair_probe.py": "0da148706f92722dba12d444a6741510734782b2c10422f71c0c965d351afb87",
+    "runs/iteration1687-c155-final/source_restore_probe.py": "a3de014d8b767e554c93d5e8259f5dfc8e4e6c7cc2362aba5b9664b66a66a31e",
+    "runs/iteration1687-c155-final/mixed_stdin_probe.py": "deba05bee2261118a6a29366bea8d176c2f08021c1fee868d58a0821b339b697",
+    "runs/iteration1687-c155-final/load_stdin_probe.py": "df490b4d1a8026719f3310dcab5fe286c7be0b8d28c88d8971a9c3cfdc85f7fc",
+    "runs/iteration1687-c155-final/fault-pair.json": "a70a184f47be92e3735dee8cc401f48b9ad18f51348b3d72d790e6c0ce99d689",
+    "runs/iteration1687-c155-final/source-restore.json": "33ca105576041c9aed1749ab2a249da8a93a5dcf3f31e5a59920ce4e654a828d",
+    "runs/iteration1687-c155-final/mixed-stdin.json": "629a9ea0cfc12ab68917bb7c29f9ca6747f7657101a32e4017771664cea3ec26",
+    "runs/iteration1687-c155-final/load-stdin.json": "ebbec9872482bd8c2e73b33b09c272fbb081d069457c93e5d4887c744ac742d6",
+    "runs/iteration1687-c155-final/consumer-identities.json": "18c06970b9f30ee7fb7e3d3c0b213aed76b38ea6154b4d08e6fad736bd22ef49"
+  },
+  "instruction": "Preserve pending review and all canonical starts/reports if interrupted. Parent verifies bridge, aligns STATE high-water1687 and sole NEXT r5, then verify-revision/revise. No closed-cycle activation/reporter."
+}

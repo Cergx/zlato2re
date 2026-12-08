@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "genuine_cycle_close",
+  "transition_id": "RE-C163-r1-to-RE-C164",
+  "decision": "close_completed",
+  "closed_cycle": "RE-C163",
+  "next_cycle": "RE-C164",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "cycle_remains_open": false,
+  "project_complete": false,
+  "final_revision": 1,
+  "baseline_iteration": 1726,
+  "review_baseline": 1726,
+  "iteration_range": [
+    1727,
+    1728
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    1727,
+    1728
+  ],
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [
+    1727,
+    1728
+  ],
+  "counted": "2/10",
+  "interval": "2/3",
+  "unused_ceiling_starts": 8,
+  "outcomes": {
+    "1727": "completed",
+    "1728": "completed"
+  },
+  "review_path": "reviews/review-RE-C163-r1.md",
+  "review_sha256": "46948824de38c531ac24820964ce4adf59e09f4143d03fa08ed2196caefd35df",
+  "next_plan_sha256": "adf5ee879b50c4d140a96cf92217709ed66f340cc56e0d25b5890c43ba416e54",
+  "global_plan_sha256": "af36c629d958a266e53b4232df734d1fc0531ea57ec9561e24bf5f8011f8a390",
+  "user_actions_sha256": "fab388934cffb553079b2a9a2214e6bf66b29054e51be977e0a2be4e3185b8ce",
+  "reports_sha256": "178460dc98ba2980c0d575022c30ae9bf9d02a0250fc79306139f979c1a2216b",
+  "closure_path": "reviews/archive/RE-C163/closure.json",
+  "closure_sha256": "e8bb803722b3f89bcedbf2299bd90266c12bfdffc2e6f5a0d4d434c2fbbf7d79",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C163/task-plan-r1.md",
+      "sha256": "79d095fcaf5d67f332407d45e7f4d8fd4e4fc6e77b759875120f5aa1d5a6b6bc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C163/iteration-reports.md",
+      "sha256": "85dd398c69644f02633e853da68041f6de8f01d703bb9decf7d6c48a41357f09"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C163/closure.json",
+      "sha256": "e8bb803722b3f89bcedbf2299bd90266c12bfdffc2e6f5a0d4d434c2fbbf7d79"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C163/reporter-inputs.json",
+  "reporter_inputs_sha256": "86e35515361fb638d558c5905fc0d8104eadde4027f7cb0aa1748b9bae1a1b47",
+  "recovery_path": "reviews/transitions/RE-C163-r1-to-RE-C164.pre-transition.json",
+  "recovery_sha256": "d4b7d0de9ae8d474bd6a36642800eecae05c7a58e2dd880619987384e80200b5",
+  "result_path": "runs/iteration1728-c163-boundaries/review-result.md",
+  "result_sha256": "a2b0cd9fb6c1d77268718c8aced3d335b4e02609b04787fc02b9a7cf4a9ded6d",
+  "history_sha256": "8662d7aaf0ff7f1e3804aa5e60b9dc0bc587865aec25883c840e7f7e91867f3c",
+  "next_cycle_metadata": {
+    "cycle_id": "RE-C164",
+    "revision": 1,
+    "status": "active",
+    "type": "travel-aware closed checkpoint for the existing commander to l10_2 P552 journey",
+    "global_milestone": "G5",
+    "baseline_iteration": 1728,
+    "review_baseline": 1728,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C163-r1.md",
+    "cycle_hard_max": 10,
+    "background_only": true
+  },
+  "next_iteration": 1729,
+  "review_by_iteration": 1732,
+  "recommended_state_next": "Retain STATE high-water1728, canonical COMPLETED1727/1728 and all starts/history/lessons. Record RE-C163 CLOSED COMPLETED finalr1,2/10/final interval2/3/eight unused ceiling starts; all four original groups supported. Record four1727 fault children unguarded (empty attempts not measured zero), guarded fresh/EOF and1728 scope only; TOTAL929 includes8 skips and evidence1728 1729-test wording is a typo. C162 CLOSED PARTIAL with missing scale1 full-field GUI envelope; desktop pause terminal for this run; C155/C156/C159/C160/C161 COMPLETED and C157/C158 PARTIAL unchanged. Sole NEXT RE-C164 r1/G5/N4 baseline/review1728 cycle0/10/interval0/4 next1729/review by1732 BACKGROUND ONLY after authentic bridge verification, verify-transition/activate and ONE verified/acknowledged C163 reporter. Mode/STOP/owner/roles/standing authorization unchanged; no user-only prerequisite.",
+  "activation_owner": "Default independently verifies authentic bridge, verify-transition, aligns factual STATE, activates C164, then ONE verified/acknowledged C163 @task reporter before1729. Reviewer acknowledges no gate.",
+  "user_only_blocker": null,
+  "desktop_limit": "No further Tk/game/focus/input/capture/native probes in this run; no automatic retry or mode/STOP/owner/role change.",
+  "optimization": "UNMEASURED",
+  "verification": {
+    "offline_artifact_verification_path": "reviews/archive/RE-C163/reviewer-verification.json",
+    "offline_artifact_verification_sha256": "6e4d03129bb4a84e3ce6f7dd1eb38c394d7547c0f0351310b7a11697e8794de5",
+    "verbatim_final_archives_verified": true,
+    "history_suffix_preserved": true,
+    "successor_accounting_empty": true,
+    "state_and_workflow_status_unchanged": true,
+    "compact_global_bytes": 20057,
+    "tests_build_product_runtime_or_delegation_executed": false,
+    "workflow_verification_next": "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C163-r1-to-RE-C164.receipt.json; never activate as reviewer."
+  },
+  "intentionally_unchanged": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_LOOP.md",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "replay/placed_session.py",
+    "replay/placed_terminal.py",
+    "replay/placed_checkpoint.py",
+    "tests/test_placed_terminal.py",
+    "tests/run_all.py",
+    "evidence/product-iteration-1727.json",
+    "evidence/product-iteration-1728.json",
+    "local/host.json",
+    "runs/opencode-control/owner.json",
+    "runs/opencode-control/STOP"
+  ],
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C163-r1.md",
+    "reviews/archive/RE-C163/task-plan-r1.md",
+    "reviews/archive/RE-C163/iteration-reports.md",
+    "reviews/archive/RE-C163/global-plan-before-close.md",
+    "reviews/archive/RE-C163/user-actions-before-close.md",
+    "reviews/archive/RE-C163/reviewer-verification.json",
+    "reviews/archive/RE-C163/closure.json",
+    "reviews/archive/RE-C163/reporter-inputs.json",
+    "reviews/transitions/RE-C163-r1-to-RE-C164.pre-transition.json",
+    "runs/iteration1728-c163-boundaries/review-result.md",
+    "reviews/transitions/RE-C163-r1-to-RE-C164.receipt.json"
+  ],
+  "recorded_utc": "2026-11-06T22:59:27.975735+00:00"
+}

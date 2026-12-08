@@ -1,0 +1,41 @@
+<!-- re-reports {"cycle_id":"RE-C380","revision":2,"review_baseline":2349,"N":2} -->
+
+# Active autonomous RE iteration reports
+
+RE-C380 r2/G5/N2 — post-8390 closed Commander schema26 ordinary Save and resume.
+Baseline2346; review baseline2349; next2350; review by2351.
+RE-C380 r1 is superseded, not closed: all partial starts/reports2347–2349 remain
+preserved (3/10) in `reviews/archive/RE-C380/iteration-reports-r1.md`.
+R1 review/disposition: `reviews/review-RE-C380-r1.md`,
+`reviews/archive/RE-C380/revision1-closure.json`.
+Same cycle; no reporter, REPORTS reset or closed-cycle activation.
+
+<!-- re-start {"iteration": 2347, "iteration_id": "Iteration2347", "cycle_id": "RE-C380", "started_utc": "2026-11-28T07:42:34.353236+00:00"} -->
+
+<!-- re-report {"iteration": 2347, "iteration_id": "Iteration2347", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "ee480f581091f36d23b2f44b501a73d36c863fe0146124e5c7ddab4f1332f23e"} -->
+RE-C380 r1 located the existing checkpoint profile constants; schema25 COMMANDER_CLOSE remains the latest bounded example at replay/placed_checkpoint.py:3905 and no schema26 profile exists. No post-8390 state was earned and no Save/fresh/held resume was implemented. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2348, "iteration_id": "Iteration2348", "cycle_id": "RE-C380", "started_utc": "2026-11-28T07:43:39.878328+00:00"} -->
+
+<!-- re-report {"iteration": 2348, "iteration_id": "Iteration2348", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "ad13964170d6c151bf176f08b9621ae4fc226b98697e7db4334b98683e2e37f5"} -->
+RE-C380 r2 re-read the updated schema25 skill and earned both closed post-8390 states in-process: 7634→page10433 and 7635→page7648, both with walker (2454,1186), committed L06=41/L12=1/L13=1 and profile commander_close. No schema26 codec or Save/fresh/held resume was added. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2349, "iteration_id": "Iteration2349", "cycle_id": "RE-C380", "started_utc": "2026-11-28T07:46:21.063948+00:00"} -->
+
+<!-- re-report {"iteration": 2349, "iteration_id": "Iteration2349", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "4e1d0154cc359ba66e8036c02c7c1c28b20ace8ea4d64b2dfaac936da68d16e2"} -->
+RE-C380 final interval located the schema26 insertion anchor and earned both closed post-8390 states in-process with profile, walker, committed and page evidence. No schema26 codec, Save, fresh or held resume and no no-regrant proof. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2350, "iteration_id": "Iteration2350", "cycle_id": "RE-C380", "started_utc": "2026-11-28T07:57:57.530465+00:00"} -->
+
+<!-- re-report {"iteration": 2350, "iteration_id": "Iteration2350", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "2732f3ad857a6bb3e9e89c8d7684457577a9da760fbcfcbc7ad6e0a2e48997e5"} -->
+RE-C380 r2 reproduced the schema25 Save blocker: after either post-8390 branch, walk_save_commander_close_position refuses because a page is open; offered next replies leave pages 7640/7641 open. Schema26 must carry the open-page closed branch state. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2351, "iteration_id": "Iteration2351", "cycle_id": "RE-C380", "started_utc": "2026-11-28T07:59:48.135100+00:00"} -->
+
+<!-- re-report {"iteration": 2351, "iteration_id": "Iteration2351", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "f0aede34e3902e553517d875927127e7a769b451b72c276e5784a3dee1fada23"} -->
+RE-C380 final interval located the schema26 anchor, earned both closed post-8390 states and reproduced the schema25 open-page Save blocker. No schema26 codec, Save/fresh/held resume or no-regrant proof. PORT_ONLY.
+<!-- /re-report -->

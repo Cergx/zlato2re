@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C312",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2180,
+  "review_baseline": 2180,
+  "review_budget": 3,
+  "iteration_range": [2181, 2181],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2181],
+  "final_interval_iteration_ids": [2181],
+  "cycle_hard_max": 10,
+  "late_begins": [2181],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2181": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: reached destination photo refusal no longer publishes destination hit rows on the source photo. Same Take installs l1_2 and the rendered priest marker plays 5224/568. Normal scheduled l1_1 handoff observed; several requested boundary joins incomplete.",
+  "criteria": {
+    "1": "Partial: mismatch and recovery reproduced; source RGBA, hit projection, exit Combo, backing choices, XY and named progress retained. Full hit geometry, actor Combo selection and guarded values comparison, row caches and Player identity not independently observed.",
+    "2": "Partial: same Take to l1_2 and actual priest marker 5224/568 with checked progress at played close. Immediate installed progress and complete selector/hit backing-row join not acquired.",
+    "3": "Partial: positive scheduled steps and one l1_1 handoff. Final photo and exact current hit/actor and exit selector populations/selections not joined."
+  },
+  "limits": "Generated/programmatic Tk; per-effect/post-focus desktop gates incomplete. No native/captured parity, l1_3 scheduled approach or prior verdict promotion. Optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C312-r1-close.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C312/task-plan-r1.md",
+      "sha256": "e7c7b9497fb20eb825e25149379235576137c8b814f8dc555fbc90e429541445"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C312/iteration-reports.md",
+      "sha256": "f68ffb8a723c65393534894c35b35018aca7e85c993e68a06a06bf26ed775f66"
+    }
+  ],
+  "successor": {
+    "cycle_id": "RE-C313",
+    "revision": 1,
+    "baseline_iteration": 2181,
+    "N": 3,
+    "type": "Calculated Journey left-click live-row refusal recovery"
+  }
+}

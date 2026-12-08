@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C297",
+  "revision": 6,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 7,
+  "baseline_iteration": 2148,
+  "old_review_baseline": 2153,
+  "old_review_budget": 1,
+  "review_baseline": 2154,
+  "review_budget": 1,
+  "iteration_range": [2149, 2154],
+  "interval_iterations": [2154],
+  "counted_iterations": 6,
+  "cycle_started_iteration_ids": [2149, 2150, 2151, 2152, 2153, 2154],
+  "outcomes": {"2149": "completed", "2150": "completed", "2151": "completed", "2152": "completed", "2153": "completed", "2154": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R6 establishes pre-pump install and removes the misplaced C294 block. Fault bracketing still pumps, callback entry/due observation is absent, and C296's original direct controls were not restored. The distinct isolated held-file method was not executed; authorize it only.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C297/task-plan-r6.md", "sha256": "295f9563dfac0a856d6706c7aaaebebf794603124682a85fb17929f7319118d5"},
+    {"kind": "reports", "path": "reviews/archive/RE-C297/iteration-reports-r6.md", "sha256": "75ec7943a64ac44a443d7056d4f7afd3ccb3a107ec6c930ee74088f5424b4e33"}
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C249",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Original criteria1–3 supported at finite PORT_ONLY strict-interior/inferred-fill-policy in-process ordinary consumer scope.",
+  "project_complete": false,
+  "baseline_iteration": 2036,
+  "review_baseline": 2036,
+  "review_budget": 3,
+  "iteration_range": [
+    2037,
+    2037
+  ],
+  "counted_iterations": 1,
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2037
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2037,
+      "iteration_id": "Iteration2037",
+      "cycle_id": "RE-C249",
+      "started_utc": "2026-11-15T21:43:55+00:00",
+      "late_begin": true,
+      "late_reason": "Substantive C249 work began before the durable start was recorded; disclosed and not backdated to work time."
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2037,
+      "iteration_id": "Iteration2037",
+      "cycle_id": "RE-C249",
+      "outcome": "completed",
+      "body_sha256": "6011736c7f1cc23cfe09ba2ac75db381b35936519882fc9bf7be0c6440f734ab"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "final_interval_iteration_ids": [
+    2037
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "outcome": "Actual per-point authored mask readout and explicit source selection install exact staged L1_2; full earned/arrival/priest-close continuity, emitted568 close and pre-scene-call restoration/immediate identical retry.",
+  "criteria": {
+    "1": "supported: exact authored mask pixel; four edges/hit/skipped-transparent/outside and frozen read state",
+    "2": "supported: explicit hit-only handoff and full five-field progress equality at earned/arrival/close; fresh emitted568 consumed",
+    "3": "supported finite refusal/preparation fault scope; restored exact callable before raise and immediate identical action retry"
+  },
+  "limits": [
+    "PORT_ONLY; c2/native hover/event/landing/timing/world parity UNKNOWN",
+    "Transparent control is skipped index-1; no encoded fill-index0 strict-interior pixel control",
+    "Fault is before real destination scene call/install; not consumed-source or file-byte proof",
+    "Initial query coordinate supplied by test, not discovered from ordinary exit listing",
+    "Domain last-coordinate comment imprecise; accepted actual inequality explicitly recorded",
+    "Wrong-level source revalidation inspected in code, not separately tested",
+    "Parent tests3/3 15.922s and34/34 126.329s; reviewer did not rerun; full suite unrun; optimization UNMEASURED",
+    "Late durable begin preserved verbatim; C248 movement verdict unchanged"
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C249/task-plan-r1.md",
+      "sha256": "49a563f997a34d7b928fd1c6a18e1b0ec22a075dd4d01a8dabf491cc90ca428c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C249/iteration-reports.md",
+      "sha256": "6d3b94df2aa980122c8f92fcc163a9c848e3616e0ca6bee13bf553872fabe9cd"
+    }
+  ],
+  "review_path": "reviews/review-RE-C249-r1-close.md",
+  "reviewer_verification_path": "reviews/archive/RE-C249/reviewer-verification-r1.json",
+  "successor": {
+    "cycle_id": "RE-C250",
+    "revision": 1,
+    "type": "discoverable PORT_ONLY point-exit corridor",
+    "global_milestone": "G4",
+    "baseline_iteration": 2037,
+    "review_baseline": 2037,
+    "N": 3
+  },
+  "successor_next_iteration": 2038,
+  "successor_review_by": 2040,
+  "recorded_utc": "2026-11-15T21:46:40.655912+00:00"
+}

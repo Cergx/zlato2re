@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C268",
+  "final_revision": 2,
+  "recorded_utc": "2026-11-17T11:35:13.195241+00:00",
+  "scope": "Review-owned source/artifact/accounting/hash inspection only; no game, tests, builds, agents or git mutation.",
+  "verdict": "partial",
+  "criteria": {
+    "1": "supported PORT_ONLY",
+    "2": "supported finite acquired scope",
+    "3": "PARTIAL: recovery/restart/layout supported; per-effect acquisition safety and retained usable-work-area rectangles incomplete"
+  },
+  "source_facts": [
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "lines": "2361-2369,2399-2410,2423-2429,2454-2461",
+      "fact": "One pre-focus activity check; no activity recheck after focus/update before action, reply or capture. New actor wrapper calls same gate."
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "lines": "108-134,2607-2624",
+      "fact": "Actor helper unchanged/un-gated internally; root Tk only wrapped, no companion Toplevel factory guard."
+    },
+    {
+      "path": "replay/input_play.py",
+      "lines": "5800-5802,5820-5879",
+      "fact": "Toplevel creation remains; separate action frame fixes Party/Restart row clipping."
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "lines": "2381-2404,2501-2523,2581-2603",
+      "fact": "Invoked static buttons assert viewability/panel containment; real party prep/restored callable/immediate retry; fresh892 consumed."
+    }
+  ],
+  "source_hashes": [
+    {
+      "path": "replay/input_play.py",
+      "sha256": "40b4ef168b9da5fe15b1e4901057ddfd952b4c14ae0ab5995a3f3523de3f5eb9"
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "sha256": "59ea9b80491a63950dc3fb14d971da235393d5b3f8c51630641ad0ae3f23a2b7"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "1c6e4fce6f71f00ea057ca5c223baeabaf42c19fa6316e9298fb44569133afea"
+    }
+  ],
+  "accounting": {
+    "iteration_ids": [
+      2082,
+      2083
+    ],
+    "outcomes": [
+      "completed",
+      "completed"
+    ],
+    "late_begin_iterations": [
+      2083
+    ],
+    "final_interval": [
+      2083
+    ],
+    "final_interval_budget": 3,
+    "cycle_count": 2,
+    "hard_max": 10
+  },
+  "artifacts": {
+    "stages": {
+      "path": "runs/c255-acq-20261117T112846Z-20192-219300/companion-shots/stages.json",
+      "sha256": "6bf73f1a30e3e94d2e7a83afee31770209964479ca1ae96190e15e9b086914ad",
+      "count": 9,
+      "declared_stage_names": [
+        "start",
+        "code0_flee",
+        "removed_empty_inactive",
+        "reunion_addback_before_reply",
+        "changed_code1",
+        "repeated_party_before",
+        "repeated_party_after",
+        "restart_fresh",
+        "fresh_offer_consumed"
+      ]
+    },
+    "repeated_party_equal_fields": [
+      "page",
+      "roster",
+      "party_result",
+      "policy",
+      "committed",
+      "walker",
+      "selectable",
+      "photo",
+      "choices"
+    ],
+    "inspected_images": [
+      {
+        "path": "runs/c255-acq-20261117T112846Z-20192-219300/companion-shots/05-removed-empty-inactive.png",
+        "sha256": "f514206fc1f21b6da13d5343344863f857c2558532656e7cf0a34a129167edcb",
+        "size": [
+          1000,
+          990
+        ]
+      },
+      {
+        "path": "runs/c255-acq-20261117T112846Z-20192-219300/companion-shots/07-changed-code1.png",
+        "sha256": "106aa1b32bb0259f15471759e3a26a95334d861bb2133bdbf1900407ef369a8d",
+        "size": [
+          1000,
+          990
+        ]
+      },
+      {
+        "path": "runs/c255-acq-20261117T112846Z-20192-219300/companion-shots/09-fresh-offer.png",
+        "sha256": "bb9f4b225a10ed8a9fcf6b8dca2bf9ec19996bdc032a456ca7edb2254020c92f",
+        "size": [
+          1000,
+          990
+        ]
+      }
+    ],
+    "pixel_limit": "Bottom of captures includes Windows taskbar; changed actions/current replies above it. No numeric work-area/client/widget rectangle record."
+  },
+  "parent_verification": {
+    "gated": "7/7 OK 137.631s",
+    "narrow": "11 collected/6 UI skips/5 executed OK 29.373s",
+    "full_suite": "unrun"
+  },
+  "optimization": "UNMEASURED",
+  "project_complete": false,
+  "frozen": [
+    "canonical evidence2082/2083",
+    "all canonical starts/reports/raw",
+    "C268 r1 revision artifacts",
+    "earlier cycle verdicts"
+  ],
+  "archive_hashes": [
+    {
+      "path": "reviews/archive/RE-C268/task-plan-r2.md",
+      "sha256": "edbb56c7879367f4b37c6199b85e313e7dc7146e2dd436025776ca02e3244664"
+    },
+    {
+      "path": "reviews/archive/RE-C268/iteration-reports.md",
+      "sha256": "f0f91390b9dd7ba90fbdf2bc0aae8f8d7ec1e4ca90ceda242d7e2d2e96a04f0e"
+    },
+    {
+      "path": "reviews/archive/RE-C268/global-plan-before-close.md",
+      "sha256": "cdf98c291826ebfdfede6018e611451de895af92f80af53ff387b3dcc1f0a380"
+    },
+    {
+      "path": "reviews/archive/RE-C268/user-actions-before-close.md",
+      "sha256": "5d674a673f68e36301281423d504b32023b20a92913a1ac1827406bc1a825a35"
+    }
+  ]
+}

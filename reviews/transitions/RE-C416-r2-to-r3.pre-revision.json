@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_preimage",
+  "cycle_id": "RE-C416",
+  "recorded_utc": "2026-11-29T05:30:39Z",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "state_high_water": 2462,
+  "review_status": null,
+  "review_agent_id": null,
+  "review_assignment": "runs/iteration2462-c416/review-assignment.md",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "pre_revision_sha256": {
+    "task_plan": "36786588ac13fd8be5748c2d384ac89045c74c57872513535509d51a74c4b653",
+    "reports": "49603633b2108d3c1a265c3366a7a4ff22ecc7d6c98009793a8bae6a8065cf7f",
+    "global_plan": "b7cab3a82fa57e10064fe4ba93a7d2b12d85b47b1d3802a3655dd852dbe281de",
+    "user_actions": "0dfb1b09516e0166291b86191da7997f6291619e1d4aa50acfeca84a5f9458ab",
+    "global_plan_history": "5801afe48c6ff389a05a4d0bfd16e077043d46665d57e8d2f8eef6b19e1a59f3"
+  },
+  "planned_archives": {
+    "task_plan": "reviews/archive/RE-C416/task-plan-r2.md",
+    "reports": "reviews/archive/RE-C416/iteration-reports-r2.md",
+    "closure": "reviews/archive/RE-C416/revision-r2-to-r3.json"
+  },
+  "accounting": {
+    "baseline_iteration": 2459,
+    "superseded_review_baseline": 2461,
+    "superseded_review_budget": 1,
+    "final_interval_iteration_ids": [2462],
+    "review_baseline": 2462,
+    "review_budget": 2,
+    "iteration_range": [2460, 2462],
+    "counted_iterations": 3,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 7,
+    "cycle_started_iteration_ids": [2460, 2461, 2462],
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "outcomes": {
+      "2460": "partial",
+      "2461": "partial",
+      "2462": "partial"
+    }
+  },
+  "artifact_correction": {
+    "historical_path": "runs/iteration2459-c415/manifest.json",
+    "historical_expected_sha256": "07f2c7bc042e8fd90dd9914276a6ae4d819b0c452b888ea7b25387d5e9894827",
+    "preserved_current_copy": "reviews/archive/RE-C416/iteration2459-c415-manifest-overwritten-by-2461.json",
+    "original_bytes_available": false,
+    "note": "R1 overwrote C415's manifest. R2 uses the separate runs/iteration2462-c416 path and does not repair or reconstruct the unavailable C415 original. Preserve the existing disclosure and acknowledged-reporting history."
+  },
+  "workflow_note": "reviews/workflow-status.json has review:null and status decision:review_due. The parent must bind and independently verify this specialist execution before applying the revision. No RE start, cycle close, activation, REPORTS reset or reporter is created by this review."
+}

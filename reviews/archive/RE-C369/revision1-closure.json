@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C369",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2284,
+  "old_review_baseline": 2284,
+  "old_review_budget": 3,
+  "review_baseline": 2287,
+  "review_budget": 3,
+  "iteration_range": [2285, 2287],
+  "interval_iterations": [2285, 2286, 2287],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2285, 2286, 2287],
+  "outcomes": {"2285": "partial", "2286": "partial", "2287": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Three partial research-only starts bind the exact earned post-7651 refusal and XY. The same outcome is still actionable through a bounded new walking profile; implement it without widening schema22 or schema23, then prove ordinary persistence and played continuation.",
+  "review_path": "reviews/review-RE-C369-r1.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C369/task-plan-r1.md", "sha256": "373c0ad8a69071696bbc1b380af4c26eb5a6b5a8a191621820f1561419df3780"},
+    {"kind": "reports", "path": "reviews/archive/RE-C369/iteration-reports-r1.md", "sha256": "ef447dd1b8cd9058fbf3531530bfcbf8eb0576879bd4cf99a21e62d7611ed6c7"}
+  ]
+}

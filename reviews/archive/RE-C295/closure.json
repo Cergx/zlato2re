@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C295",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2137,
+  "review_baseline": 2138,
+  "review_budget": 1,
+  "iteration_range": [2138, 2139],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2138, 2139],
+  "final_interval_iteration_ids": [2139],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [2138],
+  "outcomes": {"2138": "completed", "2139": "completed"},
+  "outcome": "COMPLETED PORT_ONLY: scheduled exit first-destination compose refusal retains the reached source and permits the same Approach to hand off once and continue with the offered guardian reply. The unfaulted control and earned progress joins are supported.",
+  "criteria": {
+    "1": "supported: authored selected exit and 214 steps through actual staged travel and first destination compose; retained reverted control gives stale source picture, premature handoff and escaped callback",
+    "2": "supported: reached source and installed photo retained, visible refusal with no active timer or successful handoff; same Approach reaches exact l1_1 entry, publishes one handoff and plays guardian 2237/2238",
+    "3": "supported: no-fault 214-step control and same-run earned/refusal/arrival equality on owner, overrides, ordered requests, diary and rows; only guardian scalar added at reply"
+  },
+  "limits": "PORT_ONLY; r2 test-only. Compose parameters, complete marker/selector/reference pairs and retry step events are not separately serialized. No native, physical input, captured admission, general publication recovery or measured speedup claim.",
+  "review_path": "reviews/review-RE-C295-r2-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C295/task-plan-r2.md","sha256":"51b7b7ed61644c695774f4a158d0c135588d73d26bf0ce25d4debe4e0c4b6df0"},
+    {"kind":"reports","path":"reviews/archive/RE-C295/iteration-reports.md","sha256":"0287de1c8e083961f7bcbd7077fc316948c28dd531fd9a29aafb3d85b078feaf"}
+  ],
+  "successor": {"cycle_id":"RE-C296","revision":1,"baseline_iteration":2139,"N":3,"type":"bounded returned-journey persistence"}
+}

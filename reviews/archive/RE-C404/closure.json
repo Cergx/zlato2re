@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C404",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "outcome": "The L3_3 P333 reply now selects L3_1, and the earned mocked-mainloop production route retains declared owner/ledger/request/Diary/item fields across page1283/reply10721/page544 and page4648/reply4649 while keeping both committed 3.0 overrides and one tribe relation. A fresh source/action manifest was retained. One exact input snapshot is still re-read rather than pinned, and actual bound controls, per-step blocked rollback/retry, UI/lifecycle joins and full consumer acceptance remain unmet.",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2434,
+  "review_baseline": 2434,
+  "review_budget": 2,
+  "final_interval_iteration_ids": [2435, 2436],
+  "iteration_range": [2435, 2436],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2435, 2436],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2435": "partial",
+    "2436": "partial"
+  },
+  "review_path": "reviews/review-RE-C404-r1.md",
+  "archives": {
+    "task_plan": "reviews/archive/RE-C404/task-plan-r1.md",
+    "task_plan_sha256": "6262f5c0f2786421f00adbc64b129a3730fb759ea60c4432783baf913c84fb7b",
+    "reports": "reviews/archive/RE-C404/iteration-reports-r1.md",
+    "reports_sha256": "7144433064bdb19f7d9faaaa047c9e90edb819035b882ea6b74b07ffd20f9f6b"
+  },
+  "first_missing_predicate": "Open and reply now select L3_1, but each re-resolves and re-reads configured save/session inputs; no exact snapshot identity is retained with the placed view or artifact, so same-snapshot reuse is not established.",
+  "reporter_required": true,
+  "reports_reset": true
+}

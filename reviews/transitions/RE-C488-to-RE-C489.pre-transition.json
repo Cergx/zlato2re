@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C488-to-RE-C489",
+  "closed_cycle": "RE-C488",
+  "next_cycle": "RE-C489",
+  "preimage_observed_utc": "2026-12-01T23:42:28.295264+00:00",
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C488",
+      "reason": "RE-C488 N1 static iteration 2630 completed PARTIAL: same-invocation join confirmed, no-row magnitude accumulator traced, actual range high/RNG first missing; operator requires review and report then pause",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "accounting_from_active_metadata_and_markers": {
+    "N": 1,
+    "review_baseline": 2629,
+    "started": [2630],
+    "reported_partial": [2630],
+    "unfinished": [],
+    "unreported": []
+  },
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "d53f83336e24bab2b413846f19fc490aeca59fd66e3a687d74a4bd5f7a655ef7",
+    "AUTONOMOUS_RE_REPORTS.md": "66a8195a849bfc65458f81c3e98b71164fdfe7e67bb6f6e17c07d6fc64f7fb96",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "16e2664a373f6764ae9555dc1a820c60edee14c30d2baa301553b8fd6d4b8826",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "9222dca211d9ff11fbe3b35fefdae739d2d3bd71933f502735ed918592023ec9",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "0ac6c82c3c295f611e039082294626fe57bd585db5d8c6218400021bf189c1bd"
+  },
+  "status_sha256": "c1618c194cb858859596e67b939c36c85147b8eab3697eb34b0f4dde4660b24c",
+  "state_sha256": "3af49604ade1cc73b3a9f33a8de4705c4d1c2707c48b57d02077b55323a90f09",
+  "history_preimage_length": 1934700,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C488/task-plan-r1.md",
+    "reviews/archive/RE-C488/iteration-reports.md"
+  ],
+  "authorization_path": "runs/c488-review/assignment.md",
+  "authorization_sha256": "2d0713a28957ca56a76b1eebc661619558836f0975577866ddc6e3c03bd6b9a5",
+  "activation_performed": false,
+  "reporter_dispatched": false
+}

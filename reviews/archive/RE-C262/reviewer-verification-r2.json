@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C262",
+  "final_revision": 2,
+  "iteration": 2072,
+  "verdict": "partial",
+  "criteria": {
+    "1": "partial: parent isolation not asserted across actual key sequence",
+    "2": "supported finite PORT_ONLY keyboard scope",
+    "3": "supported finite PORT_ONLY real-key fault/restart scope"
+  },
+  "method": "Read-only source/AST, retained boundary and two actual PNGs; no game/tests/build/research/agents/git mutation. Existing parent test results only.",
+  "parent_name_references": {
+    "parent_camera": [
+      {
+        "line": 1119,
+        "context": "Store"
+      }
+    ],
+    "parent_dialogue": [
+      {
+        "line": 1121,
+        "context": "Store"
+      }
+    ],
+    "parent_xy": [
+      {
+        "line": 1153,
+        "context": "Store"
+      },
+      {
+        "line": 1170,
+        "context": "Load"
+      },
+      {
+        "line": 1171,
+        "context": "Load"
+      }
+    ]
+  },
+  "parent_gap": "parent_camera1119 and parent_dialogue1121 Store-only; parent_xy1153 after first arrow/M, checked1170-1171; earlier real open-page arrow1048 outside capture.",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C262/task-plan-r2.md",
+      "sha256": "e2c863b42af4df87f5db52505444257f787731f4aa3edfbfd91e4d6b7a7b7c85",
+      "byte_equal_at_archive": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C262/iteration-reports.md",
+      "sha256": "60ae551791409de88523e12af726b061a075eef8ccbcc5c234cf04eee11b5506",
+      "byte_equal_at_archive": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C262/global-plan-before-close.md",
+      "sha256": "21569fc8f4a42a25b046f3e21354e14e5216585a8acf9ca57ca95d05964a01bf",
+      "byte_equal_at_archive": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C262/user-actions-before-close.md",
+      "sha256": "27a5507ed04b48eea8b05ede0c82806db7e775d1b24cfd53294bfb0bcbd854d0",
+      "byte_equal_at_archive": true
+    }
+  ],
+  "inspected_inputs": [
+    {
+      "path": "replay/input_play.py",
+      "sha256": "de80bdf88bb6783a1d67430551ca7794744006d14e5d9c37fd39493454133ebb"
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "sha256": "92e64de9556bd9ce7369224774644c6f08825e20d756405b5248e7675fc3544c"
+    },
+    {
+      "path": "evidence/product-iteration-2071.json",
+      "sha256": "8b6eed043ea899659a05e7ef52c3fd1364affbfde9940314dbf5c10d06e81eba"
+    },
+    {
+      "path": "evidence/product-iteration-2072.json",
+      "sha256": "f4116bf7b5dd6eb4d39d723d7a0f2ca5ee3e08de479c1548a3d28ac707bea729"
+    },
+    {
+      "path": "runs/c255-acq-20261116T165415Z-9640-67800/save-shots/boundary.json",
+      "sha256": "1c6e022c0af692e882c522ffc2ddd9fa00e71677af6c99ebfb12c3721c4173ae"
+    },
+    {
+      "path": "runs/c255-acq-20261116T165415Z-9640-67800/save-shots/07a2-map-moved.png",
+      "sha256": "934680092fc583da3222c79ca4b0b423dcca97e3a90f35a4d8ec392f5b8781cd"
+    },
+    {
+      "path": "runs/c255-acq-20261116T165415Z-9640-67800/save-shots/10-fresh-play.png",
+      "sha256": "f8bed09c8e77bbbd8564a8f49f0a0d2d18805a58f56239d7e34edfb454c32f1f"
+    }
+  ],
+  "structural_checks": {
+    "global_headings_preserved": true,
+    "deferred_limitations_preserved_verbatim": true,
+    "reports_still_equal_archive_before_reset": true,
+    "canonical_start_report_ids": [
+      2071,
+      2072
+    ],
+    "successor_metadata_valid": true
+  },
+  "parent_reported_verification": {
+    "gated": "5/5 OK 79.764s",
+    "narrow": "9 collected / 4 UI skips / 5 executed OK 29.254s",
+    "full_suite": "unrun",
+    "optimization": "UNMEASURED"
+  },
+  "limits": [
+    "PORT_ONLY Tk keyboard, not native scan/layout/collision/occupancy/navigation parity",
+    "FocusOut reset source-only; no held-key focus-loss/re-entry acquisition",
+    "No canonical evidence/report/raw rewrite; default appends correction",
+    "No prior partial verdict promoted; project_complete:false"
+  ]
+}

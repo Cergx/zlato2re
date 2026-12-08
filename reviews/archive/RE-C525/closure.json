@@ -1,0 +1,60 @@
+{
+  "cycle_id": "RE-C525",
+  "final_revision": 1,
+  "status": "superseded",
+  "decision": "close_superseded",
+  "disposition": "superseded-before-iteration",
+  "outcome": "C525 stayed paused administrative: zero starts, sessions and canonical reports, no iteration range, carry-over or own reporter. C524 reporting is settled. New authorization opens one C526 background observer-READY fix and verification with zero game sessions.",
+  "cycle_closed": true,
+  "execution_status": "paused",
+  "baseline_iteration": 2648,
+  "review_baseline": 2648,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "authorized_starts": 0,
+  "authorized_game_sessions": 0,
+  "counted_iterations": 0,
+  "counted_game_sessions": 0,
+  "cycle_started_iteration_ids": [],
+  "final_interval_iteration_ids": [],
+  "iteration_range": null,
+  "canonical_reports": [],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C525.md",
+  "authorization_path": "runs/c525-c526/assignment.md",
+  "authorization_sha256": "db587d5163f429ef8252339ba518e7fb8a228a863ff4346b004b9acbb1f3e8a7",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C525/task-plan-r1.md",
+      "sha256": "67d6a98b9be8c29e888a7420a2447b045b6f35454abf4d58fba0a81acabea86c"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C525/iteration-reports.md",
+      "sha256": "4ce228b3154ec6384340498853c0d428fc369b7da8bbd2eb0341b75565862262"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C526",
+    "revision": 1,
+    "type": "bounded background observer-READY qualification",
+    "global_milestone": "G3",
+    "execution_status": "bounded",
+    "baseline_iteration": 2648,
+    "review_baseline": 2648,
+    "N": 1,
+    "authorized_starts": 1,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 0,
+    "next_iteration": 2649,
+    "review_by_iteration": 2649,
+    "reporter_required": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C317",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify specialist execution and transition, align STATE, and activate C318. Dispatch one C317 reporter with a fresh parent-clock recorded_utc; acknowledge before Iteration2192.",
+  "inputs": [
+    {"path": "reviews/review-RE-C317-r1-close.md", "sha256": "5b3b999846676b3bbd0d5578acb149801fe61a3fc19deaa9788cd1b1488c306a"},
+    {"path": "reviews/archive/RE-C317/task-plan-r1.md", "sha256": "ff3c56f91f4da0c7992f27d5e36117b650ece73f458299794e43faaaa8454983"},
+    {"path": "reviews/archive/RE-C317/iteration-reports.md", "sha256": "4d902bd80b68ce5115e45059ba95472f944579fd9f8c92517ab1fcccf0e10cb8"},
+    {"path": "reviews/archive/RE-C317/closure.json", "sha256": "d485306c56a789c2056c48a7d8fe848e4590ae58e98a0b903889714b5b6e893c"},
+    {"path": "evidence/product-iteration-2191.json", "sha256": "85c6be8f28650c1e60b0913fcb003afd030e7353d3a6a21fa1e2f36a6c2a68fe"},
+    {"path": "runs/c255-acq-20261120T100029Z-5264-837800/save-shots/c317-prefix.json", "sha256": "aeaa22e40ca8e070f8256eb48ff5aaa3683ee750de6da1b435137425dc5d69ac"},
+    {"path": "runs/c255-acq-20261120T100139Z-19732-360900/save-shots/c317-chunk.json", "sha256": "fca9bbb989d4e7f1a7d4e2803fd2ed0002c37f8d642e59c690591e81eb1cb342"},
+    {"path": "runs/c255-acq-20261120T100226Z-17524-711500/save-shots/c317-normal.json", "sha256": "460654bf316d8acbd0327faa600a6feb9db8572a5ecc415f8427ed6d8d34f58c"},
+    {"path": "runs/c255-acq-20261120T100249Z-6664-764500/save-shots/c309-midroute.json", "sha256": "27b612d2277ce19b2161a541cdf3a8adebfd384ac2ae68ff865455976c90ad7f"}
+  ],
+  "required_report_content": [
+    "RE-C317 r1 CLOSED PARTIAL PORT_ONLY, one completed start 2191. Cite final review. No new authored content or native/captured/physical input parity.",
+    "At reached nonfinal actor compose refusal old history retained steps 6–10; fixed returns to index 5 and [3786,583] with the same photo, unchanged committed steps and no replacement tick. Same Go walks 20 steps to actual Priest 5224/568 with checked progress including bracelet 1019×1. Normal25 and separate C309 next-timer no-rewind control retained.",
+    "Named PhotoImage fault was not exercised; exact receiver/Tcl/input-file/desktop and ordered visible retry joins remain incomplete. Scenario runtimes are not a benchmark; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C317-to-RE-C318.json"
+}

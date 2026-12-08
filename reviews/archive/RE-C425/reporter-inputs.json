@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C425",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the RE-C425-to-RE-C426 transition, aligns STATE and activates RE-C426. Parent supplies a fresh recorded_utc; verify and acknowledge the RE-C425 block before begin2488.",
+  "inputs": [
+    {"path": "reviews/archive/RE-C425/closure.json", "sha256": "8cfb4f417d23845d2ed079666b661a223d99d9dae30e02f959aa78a76bee6494"},
+    {"path": "reviews/review-RE-C425-r1.md", "sha256": "7593f126638b152c2d1974d62eeb13596efe6f2fc7f9d6eb2e83c57acd5508ba"},
+    {"path": "reviews/archive/RE-C425/task-plan-r1.md", "sha256": "86d8ffc2d295379ea49f0bcd761d2572d34f1119d02deabf1ca291b8c0fc20ee"},
+    {"path": "reviews/archive/RE-C425/iteration-reports-r1.md", "sha256": "84860efa6f8b0915d5dc5b1b7f448046288a18e5dc498af2ed38af51263be305"},
+    {"path": "evidence/product-iteration-2486.json", "sha256": "d6ab70a3d78c68a1b0e8e925ff3bf00811883a7c787a43a0cff4d86587a2a694"},
+    {"path": "evidence/product-iteration-2487.json", "sha256": "be658b4588e880018b5376e91d388bec34c2db8932f8c0d10479019269990c60"},
+    {"path": "runs/iteration2486-c425/finish-body.md", "sha256": "02097c2aa01b11f018f5627a88660b44f64a8f8ced75cf55dab92c0cee7b9694"},
+    {"path": "runs/iteration2487-c425/finish-body.md", "sha256": "964338696e0a8b0d4d4fdabfed4192788b59fcc1ad267a15cb5cf9d0690c0153"},
+    {"path": "runs/iteration2487-c425/manifest.json", "sha256": "7ac54f998a79bb4e9c37ec9f6d5edf62a9aff052031c38fb218b0250de8f90ff"},
+    {"path": "runs/iteration2487-c425/test_c395_destination_context/manifest.json", "sha256": "feb7727a8ed4779437107d87092969fc64262079e9c09bb0c94ef9a362ec5a37"},
+    {"path": "runs/iteration2487-c425/test_c415_tk_schema28_w/manifest.json", "sha256": "4993c8a9ab29e10c68fcb0a1a1ae8329848a706d355257dda6ba1fe449aeb5c1"},
+    {"path": "runs/iteration2487-c425/test_c413_ordinary_walk_p333/manifest.json", "sha256": "1d590ecf2a79d620954d617f9a06459ee1253f5c3b658d83c6b4eef2d8d17302"},
+    {"path": "runs/iteration2487-c425/test_c413_ordinary_walk_p333/cli-choose.jsonl", "sha256": "c7c69cf63336eb8d5bb7416380932481dbe8a51ed82c82cbc7c094fbb6e22019"},
+    {"path": "replay/input_play.py", "sha256": "e7b11173b9dd3839e5c7404612411a3da4b740da564147440884d1b54ef529ff"},
+    {"path": "tests/test_c395_destination_context.py", "sha256": "80441064fa00f2b1a91086cadbb577d1498c399d147d35e3286e2d1cd829f40d"},
+    {"path": "tests/test_c415_tk_schema28_w.py", "sha256": "9aaa14b557e0fb7b1169cdff24e214d5eb9a4b36f2f382aa4beb51d97e91f14c"},
+    {"path": "tests/test_c413_ordinary_walk_p333.py", "sha256": "3af57ee75b9f35e54b3f4f844c89bdfa1109ef31ce7a82029b373bc2b2254577"},
+    {"path": "tests/test_c422_selfverifying_acceptance.py", "sha256": "c4d4d5794fef5e769b090250a0238ef4c9a10dd37da4c23ad26618ad024e4482"}
+  ],
+  "required_report_content": [
+    "RE-C425 final r1 CLOSED PARTIAL (PORT_ONLY); canonical partial starts/reports2486-2487 count (2/10); link reviews/review-RE-C425-r1.md.",
+    "Goal: resume the earned L33_P333 schema28 checkpoint through the primary ordinary viewer and prove atomic reply/no-replay on that caller. Actual result: the session-backed ordinary generic exception path now restores a deep-copied session/state/status snapshot. Recorded checks, not rerun: c395 1 OK31.948s, c415 1 OK23.739s, fresh three-consumer harness 1 OK61.458s.",
+    "First missing predicate: no test resumes schema28 through the primary ordinary viewer or enters state['placed_session']. C395 is stateless ordinary play, C415 is Journey and C413 is CLI. The production fault remains a test-only environment early-return; no real preparation helper fails after choose. Exact ordinary calls/returns, same-control retry, no-replay and complete joined provenance remain unproven.",
+    "Fresh runs/iteration2487-c425/manifest.json SHA 7ac54f998a79bb4e9c37ec9f6d5edf62a9aff052031c38fb218b0250de8f90ff verifies nested listed hashes 4/4/5 and exact CLI keys10721/10725/4649. The outer harness has no child PID/return-code fields or required complete hash-key set; nested C395 has PID/argv but no return code/streams.",
+    "No new gameplay route or save schema was added. No physical pointer, native/captured parity, open-page Save, generalized world save, persistent tribe-state model, P55/Vega/Konal, quest/Diary installation, commerce, combat or measured optimization. The C425 checkpoint-resume/session proof tail and C422/C423/C424 proof tails stay parked. RE-C426 r1/G2/N3 next unifies the fresh ordinary P333 route on one retained session transaction and proves real preparation rollback/same-control retry/no-replay while preserving Journey/CLI/Load. No user action; optimization UNMEASURED.",
+    "G1/G2/G5 and the whole project remain PARTIAL/incomplete."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C425-to-RE-C426.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

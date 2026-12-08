@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C290",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Parent verifies specialist bridge and transition, aligns STATE and activates; dispatch one verified C290 reporter with fresh parent-clock recorded_utc before C291 work.",
+  "inputs": [
+    {"path": "reviews/review-RE-C290-r3-close.md", "sha256": "4654bb7786f97af6f7212147c9283d8a95984b132d04f9f9eb4f52fd79150a0b"},
+    {"path": "reviews/archive/RE-C290/closure.json", "sha256": "6b45f83bb51f96de9faf9235ab48105835e0d6684a374c9cd300018aa14dac1a"},
+    {"path": "reviews/archive/RE-C290/task-plan-r3.md", "sha256": "13be648ebb4882cfd47d5849b9877304c032c6e320ea3241f05aac83b67cfbeb"},
+    {"path": "reviews/archive/RE-C290/iteration-reports-before-close.md", "sha256": "fb775d4f386e0f8ff3cddf9d2f3592e3ae22368f89591fc925b5e25e1f1d77f3"},
+    {"path": "evidence/product-iteration-2124.json", "sha256": "caa51b2bb9ccf890f5b3d99d5996069653b681cbe854d81cfbb4f5af8938d784"},
+    {"path": "evidence/product-iteration-2125.json", "sha256": "7a7f96ebea8519ce81efcd02700cd3cfa62e579ad69955d6cf1afce287845cfe"},
+    {"path": "evidence/product-iteration-2126.json", "sha256": "0e4877928a16b3c3d8689af65d463ddaa71b78434a0fb7383079215180f49284"},
+    {"path": "evidence/product-iteration-2127.json", "sha256": "038ddd4e87ea05fbeaaa6500e7281331d0f1f6422d8d2496b4747f43194a7d82"}
+  ],
+  "facts": [
+    "C290 CLOSED PARTIAL at 2127: four partial starts, final r3 interval 2/2; prior revisions preserved.",
+    "The native page appears after accept and the guarded core.scr caller is source-bound; native selection, gate values and call execution were not observed.",
+    "The historical Start admitted Kotar button is absent from the current l1_3 calculated-journey viewer; the iteration2127 probe found zero matches and produced no action screenshots.",
+    "Explicit terminal fresh entry/reply/farewell tests reported 3 OK in 14.065s; no product change. Current admitted/automatic consumer and comparable native startup remain unjoined. PORT_ONLY.",
+    "A single test duration is not a benchmark; optimization UNMEASURED."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C290-to-RE-C291.json"
+}

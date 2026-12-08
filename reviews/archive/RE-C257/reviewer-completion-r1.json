@@ -1,0 +1,112 @@
+{
+  "recorded_utc": "2026-11-16T10:50:15.309170+00:00",
+  "cycle_id": "RE-C257",
+  "iteration_ids": [
+    2061
+  ],
+  "source_commit": "4580f130b2660d450c14875dbd45b64a0612c980",
+  "canonical_reports": [
+    {
+      "iteration": 2061,
+      "outcome": "completed",
+      "declared_sha256": "7bc2ce731f54c8902170213fb8b9201a62a3cc726d1283b5cb66e859d0bcb8b0",
+      "actual_sha256": "7bc2ce731f54c8902170213fb8b9201a62a3cc726d1283b5cb66e859d0bcb8b0"
+    }
+  ],
+  "canonical_hash_normalization": "CRLF to LF, strip surrounding whitespace, UTF-8",
+  "boundary_path": "runs/c255-acq-20261116T104510Z-18376-662100/save-shots/boundary.json",
+  "boundary_sha256": "766bc4ea96dd9dff6d7c4dc9e03abe09181d3f9b7f7c2f58a804202b09ee66a7",
+  "acquisition_recorded_utc": "2026-11-16T10:45:35.041385+00:00",
+  "idle_seconds": [
+    1829.078,
+    1854.64
+  ],
+  "five_field_progress_joins": {
+    "arrival_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "loaded_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "priest_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "pre_onward_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "onward_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    }
+  },
+  "guardian_other_four_fields_equal": {
+    "current_owner": true,
+    "quest_requests": true,
+    "calculated_diary": true,
+    "calculated_diary_rows": true
+  },
+  "guardian_committed_overrides": {
+    "Kotar_povtor": 1.0,
+    "L1_Svetlograd_s1_MainQuest": 1.0,
+    "CryindgGuard_povtor": 3.0
+  },
+  "guardian_page": null,
+  "restart_state": {
+    "current_owner": null,
+    "committed_overrides": {},
+    "quest_requests": [],
+    "calculated_diary": null,
+    "calculated_diary_rows": []
+  },
+  "images": {
+    "02-farewell.png": {
+      "size": [
+        1000,
+        860
+      ],
+      "sha256": "5fdd4bf89386d55a8dbe0c460ed19c286de70b0e15f60d6f672195a8a0975477"
+    },
+    "03-farewell.png": {
+      "size": [
+        1000,
+        860
+      ],
+      "sha256": "e6c23ecad4be526c4902be19407b0735bb5ecbfda240467186cc07c0ed8ca9b3"
+    },
+    "06-priest.png": {
+      "size": [
+        1000,
+        860
+      ],
+      "sha256": "2028471c8724a05ecf834a88f18828b5a49d26dd6423591b1c9153b516dc9636"
+    },
+    "09b-guardian.png": {
+      "size": [
+        1000,
+        860
+      ],
+      "sha256": "10791100f3133fc8a7aba1b577b65597d73b271d7217649d8b3ea88b40c9b5ff"
+    }
+  },
+  "reviewer_runtime_tests_builds": false,
+  "scope": "Stored source/JSON/PNG review only; finite supported pages, not arbitrary-text or native fidelity certification."
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C303",
+  "final_revision": 3,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2167,
+  "review_baseline": 2169,
+  "review_budget": 2,
+  "iteration_range": [2168, 2170],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2168, 2169, 2170],
+  "final_interval_iteration_ids": [2170],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2168": "completed", "2169": "completed", "2170": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: rendered l1_2 exit marker schedules movement, retains the stopped route after a reached timer-registration refusal, retries to one guardian handoff and preserves five carried-progress fields at arrival. The exact fresh l1_3 marker still refuses under the exercised planner; explicit Take reaches the priest. No further C303 proof-only start.",
+  "criteria": {
+    "1": "Finite held l1_2 route supported: positive motion, Stop, one l1_1 handoff, pre-guardian owner/overrides/ordered requests/diary/rows equal, reply2238 result3.0 and bracelet1019/1/root482 retained. Positive-step Player identity and scalar-only post-reply proof are not directly acquired.",
+    "2": "Reached first timer-registration refusal preserves the public STOPPED token and level after the pump; same-marker retry succeeds. Both motion references and late selector restoration are supported by source; the complete no-pump late projection was not captured. Earlier blocked-endpoint selector comparison was exercised.",
+    "3": "PARTIAL: tg_exit_L1_2.scr / exit-select [28,2935] / L1_2_e_L1_3 is an executable walk-exit row, not a missing point. No reachable supported endpoint in the exercised run, no new motion, null choice, and no saved l1_3 start XY. Explicit Take reaches l1_2/priest5224."
+  },
+  "limits": "PORT_ONLY; generated Tk events, no physical/native/captured/admitted parity or native trigger/occupancy/landing claim. Reported final case OK79.487s; optimization UNMEASURED. No earlier verdict promotion.",
+  "review_path": "reviews/review-RE-C303-r3-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C303/task-plan-r3.md","sha256":"fa6bc9f8ecd3619f6c53c6d630787be684c70ce883e10025894e33da5e21d36d"},
+    {"kind":"reports","path":"reviews/archive/RE-C303/iteration-reports.md","sha256":"10a3dabb6795ed1b7f635c87dad229aec8686141c811568a1ca77df18d2afde8"}
+  ],
+  "successor": {"cycle_id":"RE-C304","revision":1,"baseline_iteration":2170,"N":3,"type":"Live carried inventory row/weight recovery"}
+}

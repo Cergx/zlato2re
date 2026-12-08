@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C255",
+  "revision": 6,
+  "recorded_utc": "2026-11-16T10:08:32.415405+00:00",
+  "scope": "Independent read-only completion of prepared preimages; no tests/game/build/git mutation",
+  "prepared_verification_path": "reviews/archive/RE-C255/reviewer-verification-r6.json",
+  "prepared_verification_sha256": "323328892a2ca052e2ec9386d15cb2eaa75db84fa6f311cdb4ed30c52c69e7c9",
+  "preimages_independently_byte_identical": true,
+  "artifact_hashes_independently_matched": [
+    {
+      "path": "runs/c255-acq-20261116T072110Z-18428-38600/journey-save.json",
+      "sha256": "0401d1cc5174b27c992c3200aa1ab0e086b6579281eef059ad44e318c3b0b56c"
+    },
+    {
+      "path": "runs/c255-acq-20261116T072110Z-18428-38600/resume-explicit.json",
+      "sha256": "0401d1cc5174b27c992c3200aa1ab0e086b6579281eef059ad44e318c3b0b56c"
+    },
+    {
+      "path": "runs/c255-acq-20261116T072110Z-18428-38600/save-shots/boundary.json",
+      "sha256": "702dc1573fa6e5b185a2f76800aef3fc43c9f93ebfc6bf3eff34b79ec83cbd91"
+    },
+    {
+      "path": "runs/c255-acq-20261116T072110Z-18428-38600/resume-shots/boundary.json",
+      "sha256": "e927427707802a57ba9e958d33a631acca28e4e60acc71f758cbd68cbc74277b"
+    },
+    {
+      "path": "runs/c255-acq-20261116T072110Z-18428-38600/resume-shots/01-resume-destination.png",
+      "sha256": "9d379d2362c8cdbe0f6be1b9b32cac75f30a634ebde3e0045d725289189f5399"
+    },
+    {
+      "path": "runs/c255-acq-20261116T072110Z-18428-38600/save-shots/10-fresh-play.png",
+      "sha256": "ca9e740e388e2e59b02c88e3d8f8a86edd39dd3b29fc27e54f343c617b5e0846"
+    }
+  ],
+  "canonical_report_hash_normalization": "body.strip().encode(utf-8), matching re_workflow.finish",
+  "canonical_body_hashes_match": true,
+  "all_five_earned_arrival_loaded_priest_joins": true,
+  "reader_passive_and_post_priest_six_field_joins": true,
+  "reader_passive_page_is_null": true,
+  "both_writer_restarts_empty": true,
+  "actual_dead_unlink_absent": true,
+  "pixels_independently_inspected": [
+    "runs/c255-acq-20261116T072110Z-18428-38600/resume-shots/01-resume-destination.png",
+    "runs/c255-acq-20261116T072110Z-18428-38600/save-shots/10-fresh-play.png"
+  ],
+  "limits": [
+    "PORT_ONLY",
+    "callbacks/widgets not physical/native input",
+    "Inventory/Journal text",
+    "distinct fitted launch in same process",
+    "native/world-save parity unknown",
+    "full suite unrun",
+    "optimization UNMEASURED",
+    "project_complete:false"
+  ],
+  "parent_reported_tests": {
+    "gated": "4/4 OK 37.026s",
+    "combined": "13 collected; 3 UI skips; 10 executed OK 70.583s",
+    "reader_alone_prior_2057": "1/1 OK 33.940s"
+  }
+}

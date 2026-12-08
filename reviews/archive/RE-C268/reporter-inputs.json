@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C268",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "recorded_utc": "2026-11-17T11:35:13.195241+00:00",
+  "dispatch_only_after": "Parent verifies exact bridge and transition, aligns STATE, activates NOT revises; ONE verified @task reporter before C269 substantive work. Parent supplies fresh recorded_utc; do not use this archive timestamp in a new result marker.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C268-r2-close.md",
+      "sha256": "52b979675722bfa45bf233363c89d82d111f26bf85db7ffc2cce0ff5b79a48f7"
+    },
+    {
+      "path": "reviews/archive/RE-C268/closure.json",
+      "sha256": "b5da92af1f4949c2023378d8dea24cace166af81a4a405cd31beca2e05970eb0"
+    },
+    {
+      "path": "reviews/archive/RE-C268/task-plan-r2.md",
+      "sha256": "edbb56c7879367f4b37c6199b85e313e7dc7146e2dd436025776ca02e3244664"
+    },
+    {
+      "path": "reviews/archive/RE-C268/iteration-reports.md",
+      "sha256": "f0f91390b9dd7ba90fbdf2bc0aae8f8d7ec1e4ca90ceda242d7e2d2e96a04f0e"
+    },
+    {
+      "path": "reviews/archive/RE-C268/reviewer-verification-r2.json",
+      "sha256": "07fef6cb191ac508767bc9c04703a91362fa9f3ac2b030a51f7009df6e77be97"
+    },
+    {
+      "path": "evidence/product-iteration-2082.json",
+      "sha256": "c831f68667870151cabc0c10fb77affe422ab4941af1580cf15196cdbf6236cb"
+    },
+    {
+      "path": "evidence/product-iteration-2083.json",
+      "sha256": "57c502fa120afefca0e4e2d363267176c320064af56fc323f67165dd297e580e"
+    }
+  ],
+  "facts": [
+    "PARTIAL: one-panel admitted companion code0/removal/open-driven reunion/code1/live Party/fault retry/Restart fresh play supported PORT_ONLY; split row fixes visible Restart. Original r1 per-effect Toplevel/actor/focus/action/capture safety and numeric usable-work-area retention remain incomplete. Close without further revision; no proof-only successor or earlier verdict promotion.",
+    "Two COMPLETED2082–2083 starts/reports preserved verbatim; late2083 begin disclosed. Final interval1/3, cycle2/10/eight unused ceiling starts.",
+    "One existing panel/session/Player, explicit admitted l2_2_1 origin1200,567, current Zemfira Go/Page886/code0flag1; removal empty/result3 retains inactive order; OPEN15090 adds back before reply15088; changed code1flag1; repeated live Party preserves active page/Player/progress/photo/choices.",
+    "Real _apply_party returns empty/result3 before restored-callable fault; unchanged state/presentation and identical900 retry supported. Restart origin/fresh admitted roster/no policy and actual fresh892 consumed.",
+    "Split row visibly fixes full Party/Dismiss/Restart. Evidence2083 overclaims repaired per-effect safety: one pre-focus activity check remains, no after-focus pre-action/reply/capture recheck; unchanged actor helper and unguarded Toplevel. No operator interruption asserted. Numeric usable-work-area/client/widget rectangles unretained; capture bottoms include taskbar, changed controls/replies above it. No unsafe desktop rerun before local guards fixed.",
+    "Canonical2082 code0 label is wrong: code0 DO_NOT_FIGHT/FLEE; code1 ALL_TARGET/unsupported. Stray857 in acceptance1 is erroneous. Append qualification, preserve canonical evidence/reports/raw and earlier verdicts.",
+    "C269 r1/G4/N4 NEW one-panel companion outward/P55 resource-preview/return/changed-order/Restart integration. Baseline2083 first2084 review by2087; local safety repair prerequisite, no C268 proof finalizer or native AI/commerce/new save.",
+    "Parent gated7/7 137.631s; narrow11/6 UI skips/5 executed OK 29.373s; full unrun. Reviewer source/artifacts/three PNGs/workflow/owner hash checks only; no game/tests/build/agents/git mutation. UNMEASURED; project_complete:false; no user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C268-r2-to-RE-C269.receipt.json"
+}

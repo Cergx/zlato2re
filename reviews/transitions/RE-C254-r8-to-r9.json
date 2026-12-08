@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C254-r8-to-r9",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C254",
+  "next_cycle": "RE-C254",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2050,
+  "review_by_iteration": 2052,
+  "next_iteration": 2051,
+  "current_revision": 8,
+  "next_revision": 9,
+  "baseline_iteration": 2042,
+  "old_review_baseline": 2049,
+  "old_review_budget": 3,
+  "iteration_range": [
+    2043,
+    2050
+  ],
+  "revision_iteration_range": [
+    2050,
+    2050
+  ],
+  "cycle_started_iterations": 8,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 2,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2043,
+    2044,
+    2045,
+    2046,
+    2047,
+    2048,
+    2049,
+    2050
+  ],
+  "review_path": "reviews/review-RE-C254-r8.md",
+  "review_sha256": "acccc16489fad0cea2339f71ed8abbbb8a27fc3db449def690f284a761d7b709",
+  "disposition_path": "reviews/archive/RE-C254/revision8-closure.json",
+  "disposition_sha256": "30d3be481a2c42f14c1cff24679f6e2430c5a6e0806c972123efa150dd1434d1",
+  "next_plan_sha256": "75898e2983a38c6a1e1169dad84729a65cb061b599f621b4fb36cf7faf016fea",
+  "global_plan_sha256": "038f039b4cecbdba04123f690141701c7786111ffa81ab5253faac7ef96a459b",
+  "user_actions_sha256": "f4031d1597670c8d36a060d690a0b316b094e68e7da65e285410f80f265dddf5",
+  "reports_sha256": "0b541e8bac7ac4a2c6b201cd22616fd1001cf42db6a4d53cd835ff7b0f485e32",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "4764d6a1b005741ce125c9d0bd0f47f532ba9eb46856a36d64a188ecff85dc96",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C254/task-plan-r8.md",
+      "sha256": "41fc79220ca0e64368dc7cbf3e5c07259f00441db27d79212f2623a4a21562cd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C254/iteration-reports-r8-pre-revision.md",
+      "sha256": "eacaf45780fda2bfb1a1c3663b517df22f1492c1e1900447f8a0c3b25942f314"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C254/revision8-closure.json",
+      "sha256": "30d3be481a2c42f14c1cff24679f6e2430c5a6e0806c972123efa150dd1434d1"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C254/global-plan-r8-pre-revision.md",
+      "sha256": "22f077a6d7f60f8bbb75b3b8e0d58d169c4fe0a8f3a4f81e0aae6fdee567df97"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C254/user-actions-r8-pre-revision.md",
+      "sha256": "65a82f9244125ed857cf99ab37292c1ffd4835efd4e98e9b5a5e0e691acac93a"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C254-r8-to-r9.pre-revision.json",
+  "recovery_sha256": "7b3100a4871ebe328ebdc48a5ddfbdf744e6679beae98abbe9360fb6c45b8417",
+  "reviewer_verification_path": "reviews/archive/RE-C254/reviewer-verification-r8.json",
+  "reviewer_verification_sha256": "c377c98543d6c79df000d965c993ffebca3294b4bc0655c03da3a58efa67b632",
+  "preservation_verified": {
+    "all_eight_starts_and_reports": true,
+    "canonical_tail_verbatim": true,
+    "archives_verbatim": true,
+    "historical_bytes_preserved": true,
+    "new_plan_report_metadata_matches": true,
+    "cycle_closed": false,
+    "report_reset": false,
+    "reporter_required": false
+  },
+  "parent_required": "Independently verify bridge exact role/definition/identity/success/actual usage/nonempty result and verify-revision; align STATE2050/full searchable history/lesson high-water/sole NEXT, then revise NOT activate. No reporter. Receipt is not role-execution proof.",
+  "recommended_next": "RE-C254 r9/G6/N2 next2051/review by2052 before2053: finish original lifecycle no-downstream-effects observations, background-safe actual mocked-STOP play refusal, retire old unregistered helper test and dead local cleanup. Reuse accepted r11 gameplay unless affected. At ten starts close honestly.",
+  "recommended_state_corrections": "Keep Iteration2050 COMPLETED and eight2043–2050/late2043, cycle8/10/two remaining/final r8 interval1/3. Acceptance1/2 and substantive3 PORT_ONLY supported;4 incomplete. Shared constructor/zero-root-focus-state actual refusal/registered unittest root destruction supported; downstream mainloop/action/capture uninstrumented, deterministic refusal live-class-skipped, old unregistered helper test still collected despite removal claim. Append correction without canonical rewrites. R11 acquisition05:37:27Z versus evidence13:45Z. Keep prior finite-field/input/native/full-suite limits.",
+  "limits": [
+    "PORT_ONLY; no physical/native input or native panels",
+    "Harness registered cleanup, not product try/finally",
+    "Downstream absence not observed by existing lifecycle assertions",
+    "Full suite unrun; UNMEASURED; project incomplete"
+  ],
+  "recorded_utc": "2026-11-16T05:43:36.426900+00:00"
+}

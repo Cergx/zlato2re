@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C211-r2-to-r3",
+  "cycle_id": "RE-C211",
+  "next_cycle": "RE-C211",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 1929,
+  "old_review_baseline": 1930,
+  "review_baseline": 1931,
+  "old_review_budget": 4,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1930,
+    1931
+  ],
+  "cycle_started_iterations": 2,
+  "remaining_ceiling_starts": 8,
+  "next_iteration": 1932,
+  "review_by_iteration": 1934,
+  "review_path": "reviews/review-RE-C211-r2.md",
+  "review_sha256": "92c88fc684f36169cf24f6da74702927a6b1e9edbcec3ec0c1804da8bed3604a",
+  "next_plan_sha256": "b7973605db5ad1133967764b7bed5b108b99e0ed0e402c3a85380862f2cdc23c",
+  "global_plan_sha256": "5ad3c53bac35d791e8ba4546ed5d60888d584a97b2520a483d7a19983ee1b432",
+  "user_actions_sha256": "c6bc177d27c27da51a8fef787e8a05a03de0f1c542ca266968c94b7778292bc4",
+  "reports_sha256": "11a177f4fafe4957c89a2957e2c5c307fcf32232a331bfdcadb7960237ef282e",
+  "disposition_path": "reviews/archive/RE-C211/revision2-closure.json",
+  "disposition_sha256": "7e54cfe1962dc8306fb8c7d91e8de5d43a814a88890984d063994d49fc46154f",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C211/task-plan-r2.md",
+      "sha256": "272fe38849ccbd4bc80f1eac09dc64744c9ed0edd09b99119d7695856faf524c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C211/iteration-reports-before-r3.md",
+      "sha256": "d2a627656b97cf42e851f974a95c3b28b48628fa13cbcdc4559d1a81bc8d02c1"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C211/revision2-closure.json",
+      "sha256": "7e54cfe1962dc8306fb8c7d91e8de5d43a814a88890984d063994d49fc46154f"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C211/reviewer-verification-r2.json",
+  "audit_sha256": "7644520d8e644423ead6ecf40321aa72a3b19dfa746e0d62921e6f55f9d6c5d8",
+  "recovery_path": "reviews/transitions/RE-C211-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "f98378b1c4cbd6973024328bed2d7af32e56bdbf86db775b3b5be8694e4056e2",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_next": "RE-C211 r3/G4/N3;baseline1929/review1931,cycle2/10,next1932/review by1934; bind actual landing candidate/predicate/caller/inputs -> supported SAME round-trip consumer. PORT_ONLY round trip observed; source landing unaccepted. Preserve both starts/reports/late begins/premature crossing/history/lessons and raw-directory attribution limits.",
+  "parent_required": "Verify bridge role/definition identity/execution/actual usage/nonempty result, verify-revision, align factual STATE/NEXT, revise NOT activate. No reporter/reset. Durable begin before substantive1932. Desktop terminally paused; mode/STOP/pause/owner/roles/authorization unchanged. This receipt is not role-execution proof.",
+  "recorded_utc": "2026-11-12T03:16:53.546232+00:00"
+}

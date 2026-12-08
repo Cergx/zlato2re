@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C300-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C300",
+  "next_cycle": "RE-C300",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2162,
+  "review_by_iteration": 2163,
+  "next_iteration": 2163,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2161,
+  "iteration_range": [
+    2162,
+    2162
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2162
+  ],
+  "review_path": "reviews/review-RE-C300-r1.md",
+  "review_sha256": "e18a01bdb4cd7e35b48a3b2f2c2bfa2918bd5617a3095b8478aa1c3e4463851a",
+  "disposition_path": "reviews/archive/RE-C300/revision1-closure.json",
+  "disposition_sha256": "90ffcaae1d4b49cecd448605934fd98ca17baa77432fd82ad375ab6a53bf801f",
+  "next_plan_sha256": "7837d1332c0a464b332e8e0a4be4708621f840b1e8625ce93cb1cb7c1eb50654",
+  "global_plan_sha256": "1efe194dea39588b7631a384f9341a9684a744064b4672b95d1ad66be603e79f",
+  "user_actions_sha256": "0bf57c0415a588cdeffaf68a14bdfc1d080a069e05178e5c60890345ab3028c1",
+  "reports_sha256": "a8a178b774cf6df6efa9b5a1cdb868d20e1cb3986ff0e26a1ba514f84810521f",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "972d716232578ba043430220c1513779fe231967df4912ca63f6a4200048b144",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C300/task-plan-r1.md",
+      "sha256": "7053a28a9563540ce71a78253882f8efd6c79ea9cc67db886cf270b3e1feaf7b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C300/iteration-reports-r1.md",
+      "sha256": "5bf3f267ee3768192fa4d65f7a603864091fe373ace1e9265e4be974061aea01"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C300/revision1-closure.json",
+      "sha256": "90ffcaae1d4b49cecd448605934fd98ca17baa77432fd82ad375ab6a53bf801f"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C300-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "844b760e0ca5791fa3d622269798cb526cc2fc89fb51ecbd67a15a387206f8d9",
+  "parent_required": "Verify actual bridge execution, verify-revision, align factual STATE and apply revise. No closed-cycle activation, REPORTS reset or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2162 and its completed start/report including late begin. Correct the approved-work inference: workers showed cursor progress, but the committed backend uses base cwd/DLL and the artifact lacks path provenance. Sole Current NEXT: RE-C300 r2/G6/N1, first and review by2163; correct work-only DARE binding and post-publication voice/Go failure reporting before focused acceptance. PORT_ONLY."
+}

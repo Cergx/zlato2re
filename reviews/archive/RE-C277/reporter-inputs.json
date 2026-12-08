@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C277",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Parent verifies the bridge and transition, aligns STATE and activates; dispatch one verified C277 reporter with fresh parent-clock recorded_utc before C278 work.",
+  "inputs": [
+    {"path": "reviews/review-RE-C277-r2-close.md", "sha256": "7cebd3dae12f117f4526dc8111331187c1adaef4df7fa59d206d8982dddd8ddb"},
+    {"path": "reviews/archive/RE-C277/closure.json", "sha256": "278ed24e4fba3c41c745f99d6202e3b63d3dafd117da1410b265f186476f934a"},
+    {"path": "reviews/archive/RE-C277/task-plan-r2.md", "sha256": "fdc4b8234521da76f26fe61b5c8509124b9379a705bdda9324ca02a5074150e3"},
+    {"path": "reviews/archive/RE-C277/iteration-reports.md", "sha256": "40e57987bc4eecc27722f1cd55cd44cfdcab401ba0defdbc7d469e344c9a5876"},
+    {"path": "evidence/product-iteration-2100.json", "sha256": "194b79c86cd05b654ed8fe02725a3cad6bfe2376b68fb5a17d0384eb249627cf"},
+    {"path": "evidence/product-iteration-2101.json", "sha256": "8747ec03a10e99f7cb009079ff52e9d0decc68fb81c79598a852382e37563a33"}
+  ],
+  "facts": [
+    "C277 PARTIAL, two completed starts 2100–2101; actor approach and offered priest page, actor-to-ground retarget/Stop and held progression work PORT_ONLY.",
+    "The named actor-retarget preparation failure actually clicks ground while an actor route is active, then presses Stop rather than immediately retrying; actual Go actor-replacement fault and same-action retry remain absent.",
+    "Actor Go computes but does not pass previous_motion to publication; old callback survival is a source-inspected risk, not observed double motion. Partial composition and second recovery failure are not isolated.",
+    "C278 is distinct moving-ground snapshot Save and stopped Load into offered play; it does not relabel or promote C277/C276/C275.",
+    "Native admission/timing/proximity/masks/landing/physical input parity unknown. Scenario 115.049s; affected three 163.709s; full suite not rerun; optimization UNMEASURED."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C277-r2-to-RE-C278.receipt.json"
+}

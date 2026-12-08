@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "cycle_id": "RE-C465",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2607,
+  "review_baseline": 2608,
+  "review_budget": 2,
+  "next_iteration": 2609,
+  "review_by_iteration": 2610,
+  "preserved_iterations": [2608],
+  "outcomes": {"2608": "partial"},
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "helper_decision": "execute",
+  "review_at_entry": null,
+  "reporting_at_entry": null,
+  "review_trigger": "Assigned early review after P333 was not offered in returned L3_1. Review corrects the route-order premise: r1 already required the existing L3_3 Approach; returned-player reachability remains untested.",
+  "unfinished_iterations": [],
+  "unreported_highwater": [],
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "83e687a3babd568eb17fe3a629c86692f063ac7e71978baf763823fb4738d2cc",
+    "AUTONOMOUS_RE_REPORTS.md": "429e2aee4ed94aacdecd8e8f2ca94e7033eb444993f9e3a5faeca65c597c0eb1",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "0610a195f9254162b8fb30e351c506984cb4298025d2e7fd15acdce40f13a2f3",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "8d3866898cf633dd341707eeeb19bd60ead89fbd7daaad9cad00afca2cc57c9b",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "187ab235890b6d19773605acc6e6c1f120a3092a0d775ab4553e97681acf7771"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C465/task-plan-r1.md",
+    "reports": "reviews/archive/RE-C465/iteration-reports-r1-to-r2.md"
+  },
+  "review_path": "reviews/review-RE-C465-r1.md",
+  "evidence": [
+    {"path": "evidence/product-iteration-2608.json", "sha256": "96001ecee744f56d702f9779b355f7f16e3511dea860512198a5ee9e5e2f4e93"},
+    {"path": "replay/input_play.py", "sha256": "412675e7d1c5fdb8b277e3ae004c89ddca83f7cf5db4c5e59d0623f7fb93e2cb"},
+    {"path": "tests/test_c464_t38_roundtrip.py", "sha256": "3c1d922b8640dea58dc18abb371ac30ac142e1d5ce645f184035bab40be94031"}
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C436-to-RE-C437",
+  "closed_cycle": "RE-C436",
+  "next_cycle": "RE-C437",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 3,
+  "next_revision": 1,
+  "next_global_milestone": "G4",
+  "next_review_budget": 3,
+  "baseline_iteration": 2527,
+  "review_baseline": 2527,
+  "next_iteration": 2528,
+  "review_by_iteration": 2530,
+  "closed_cycle_iteration_range": [2520, 2527],
+  "closed_cycle_counted_iterations": 8,
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 2,
+  "review_path": "reviews/review-RE-C436.md",
+  "review_sha256": "f450ebff82af0322f9fecfaabfd070aafc10538f6a27700423e987d0b6d10eaf",
+  "next_plan_sha256": "8c33f3d52ccb46f7385abb9a3e36e2e45465e017a46884571bcaffe3b30df870",
+  "global_plan_sha256": "743988c418f59fbaac8388b8a3bd8e917f764ae829b3fe7f5f0a8d9d74ccb828",
+  "user_actions_sha256": "eed8d935c3aaba31962a960cea60a6c784aff33aaf263f973e645baa4027dc4e",
+  "reports_sha256": "1fd376a1819ee024ba1f1399a6869bef15afe3a3e810f6a8255ccbb0f0b45869",
+  "closure_path": "reviews/archive/RE-C436/closure.json",
+  "closure_sha256": "35786f52c8a11c2a244192f0cc87bafd72764cb2cc7bbad1ce14e26cbec2e17c",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C436/task-plan-r3.md",
+      "sha256": "d35e75d3044ef49c1e9718c8e0d4964d4d25cd04c3f09ec9b53b795be7c12414"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C436/iteration-reports-r3.md",
+      "sha256": "1a4976d3de63081cca747e4db4489c543cbda8a03c7f8b00cf34184de2604499"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C436/closure.json",
+      "sha256": "35786f52c8a11c2a244192f0cc87bafd72764cb2cc7bbad1ce14e26cbec2e17c"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "30b0a64907cb8f5412d14b17d0b218444c0bad7d7625c14553aa6d317226f21a",
+  "reporter_inputs_path": "reviews/archive/RE-C436/reporter-inputs.json",
+  "reporter_inputs_sha256": "28e23f6f9aaf2b41ed037957e940cc055034b08aee7e215946d42385172208c3",
+  "reporter_required": true,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and record the pending RE-C436 review in workflow-status. Run python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C436-to-RE-C437.json, align factual STATE/NEXT without rewriting owner edits, then activate with the same receipt. Dispatch and acknowledge one RE-C436 reporter from reviews/archive/RE-C436/reporter-inputs.json with a fresh parent-clock recorded_utc before begin2528. Preserve starts/reports2520-2527, all immutable finish bodies and the r3 archives; every outcome is partial. The two unused C436 ceiling starts do not transfer. Do not revise, reset REPORTS again or start C437 before reporting is acknowledged.",
+  "recommended_state_alignment": "Keep Iteration:2527, mode, STOP/owner/roles and searchable STATE. Record RE-C436 final r3 CLOSED PARTIAL at8/10 (PORT_ONLY), canonical starts/reports2520-2527 all partial, no failed/interrupted/unfinished IDs, acceptance_met:false and project_complete:false. Retain the single Journey inventory Toplevel, retired main-panel controls/preview twin, earlier real Entry/button ordinal1 selection and invalid9:9 refusal/status/session equality/same-row retry (1 OK62.869s at earlier bytes), paid Commander/C301 consumers and fresh C436 process/source-hash manifest (1 OK63.947s). Record product input_play.py unchanged at84e8bb039b7e..., current panel tests5e18e2cc4e58a..., r3 no surviving product change, 2526 pre-root operator-activity refusal and 2527 static compile/validator2855/failures0 only. First missing predicate remains green final-byte test_visible_journey_panel_route; full selector/lifecycle/failed-Load/joined Toplevel acceptance stays parked. Set sole Current NEXT to RE-C437 r1/G4/N3 (baseline/review baseline2527; next2528, review by2530): bind/connect the authored never_7 prerequisite producer and prove ordinary P251 calculated-Diary installation plus negative controls through replay.placed_terminal. Activation and one acknowledged C436 reporter gate begin2528."
+}

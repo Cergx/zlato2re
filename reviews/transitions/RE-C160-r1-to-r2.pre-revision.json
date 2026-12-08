@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "pre-revision-inputs-preserved",
+  "cycle_id": "RE-C160",
+  "from_revision": 1,
+  "to_revision": 2,
+  "cycle_closed": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C160/task-plan-r1.md",
+      "sha256": "c8eb5a59a1c8d95ff9ac1e0f61270f850f5ce00acb9ab77f1ae12cfe14c3fc27"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C160/iteration-reports-before-r2.md",
+      "sha256": "8119899237f352922c0777864553c9ab3510f80f75b4af9ae1246612021c463e"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C160/global-plan-before-r2.md",
+      "sha256": "b23e66acfedb5b4633ac3ad0025c8ba169cd9fc2f02565f4a9741e8c6e16e19e"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C160/user-actions-before-r2.md",
+      "sha256": "c949aa6f3411f0c00222b2490963d8987d448fa09d41da3b9c11aaf7f93653bb"
+    }
+  ],
+  "review_path": "reviews/review-RE-C160-r1.md",
+  "review_sha256": "608beb3a3736ab4d4a071c46047a1721eb80471a205c2ee9388c8263cd283beb",
+  "protected_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "a45bb02d36ea953a553b9cb0219d1e2c17d570ac5ad6e3b7aedbc5c75e898947",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "reviews/workflow-status.json": "8120fb62db0d6584bfaafbb33b82a2fd292350612b5772326fd04fd97f245b7e",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "3b5cf80ab0ea9a47db6ee2160f89c210d439ecbfd113849fa3d5ac7d7b49d47e",
+    "replay/placed_terminal.py": "16af09b0f46d37b36d60430ea1cb423fb7415c3512fb3aeaccd5dd0809311142",
+    "tests/test_placed_terminal.py": "0f54304f7afd8506b3a3cd84efbbb12cb6fa47fc1c90fd9d99b6db0a36cd2119",
+    "local/host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+    "evidence/product-iteration-1719.json": "fe40c010c04f57d8eb9d9a4199091936ed82f1642d5379bef4db80bc42e3cb73",
+    "reviews/archive/RE-C155/closure.json": "b982f8a7b77fde2bbea7886cff8c502a2cc48d30547ef264eb2853a5e0599c9b",
+    "reviews/archive/RE-C156/closure.json": "3137df1cab2266d5681287059ad89de9a2f8105d87c556ed9c09415cc9fd0e3d",
+    "reviews/archive/RE-C157/closure.json": "e8fa6b514619d3609bf7a83e190acc7a9e3f98aa5833750a97b54347c89b7cf0",
+    "reviews/archive/RE-C158/closure.json": "b3cf92b7a9faa0019bbdee961c0657f43a7259aa851b9f289c7a3ebceec212f8"
+  },
+  "prior_history_sha256": "44efc3eab42e2dfc40d618afaf0d4d5727c0ad5bac8160260ab220d9038c734b",
+  "recorded_utc": "2026-11-06T16:21:05.738830+00:00"
+}

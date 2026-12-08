@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C296-r8-to-r9",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C296",
+  "next_cycle": "RE-C296",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2147,
+  "review_by_iteration": 2148,
+  "next_iteration": 2148,
+  "current_revision": 8,
+  "next_revision": 9,
+  "baseline_iteration": 2139,
+  "iteration_range": [
+    2140,
+    2147
+  ],
+  "cycle_started_iterations": 8,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 2,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2140,
+    2141,
+    2142,
+    2143,
+    2144,
+    2145,
+    2146,
+    2147
+  ],
+  "review_path": "reviews/review-RE-C296-r8.md",
+  "review_sha256": "f6a67f67b5edd7661cca6b66c738337e499b82f7778067999b77f21263f08d21",
+  "disposition_path": "reviews/archive/RE-C296/revision8-closure.json",
+  "disposition_sha256": "8883f4e705defbb2ff56677e03ae61dda6c533d8c188710ae066034d67872a91",
+  "next_plan_sha256": "c2dbd93e11aee124cacae6c0f73591144dc50abd9a5fb613681f1cf42c7a3e1a",
+  "global_plan_sha256": "c49ff42bbba037c9b27642010169a42dd0a69ab66357855d46c3d7baaa7bfe89",
+  "user_actions_sha256": "50832ee103ecc28c3a0e6dcf0158d9471d5bc3118a6793610269da53912cce8e",
+  "reports_sha256": "053342b485b9d8be012e9e7ea95f06d42b24eb5cb8cbae974be297212d8240b2",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "901ca7735ec22cfd8ec72de9c9dc7676d5a24b8b9da86927cf43734274c7d2b4",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C296/task-plan-r8.md",
+      "sha256": "934fa5ebf9a9413f4bfd7f07c1219c75a08d701a2aebc254bff48e3919169bc3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C296/iteration-reports-r8.md",
+      "sha256": "f2af29176ace224209bdcb4b8384d18d1147a37d51d8c5d69daee60a95ea3ff9"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C296/revision8-closure.json",
+      "sha256": "8883f4e705defbb2ff56677e03ae61dda6c533d8c188710ae066034d67872a91"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C296-r8-to-r9.pre-revision.json",
+  "recovery_sha256": "f48460296873bc9362a1dae92f73306b18ae04767ad133d59d3d3ef974412d64",
+  "parent_required": "Verify bridge execution and verify-revision, align factual STATE and apply revise. No activate, REPORTS reset or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2147, all eight COMPLETED starts, late begins 2143–2146, and full history/lesson high-water. Qualify r8 SHA as a test pre-read and all 19 progress fields as an exact retained-artifact join; UI Save refusal is generic on valid bytes without same-path retry; closed schema16 count1 is reported but not serialized. Sole NEXT: RE-C296 r9/G5/N1, cycle8/10, first/review by2148; one gated startup acquisition for actual reader→panel, named UI Save/refusal→same-path success and exact schema16 method control. Record begin before substantive work after pending gates clear. PORT_ONLY."
+}

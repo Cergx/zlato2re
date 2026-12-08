@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_preservation",
+  "cycle_id": "RE-C254",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    2043
+  ],
+  "canonical_start_report_tail_byte_identical": true,
+  "archived_preimages_byte_identical": true,
+  "history_preexisting_bytes_preserved_as_suffix": true,
+  "deferred_global_limits_byte_identical": true,
+  "metadata_consistent": true,
+  "no_report_reset": true,
+  "state_highwater": 2043,
+  "parent_pending_review_untouched": true,
+  "verification_scope": "Selective source/test/screenshot review and byte/hash/accounting verification only; no tests/game/build/RE rerun. Parent must verify bridge and apply revision.",
+  "recorded_utc": "2026-11-16T04:27:20.679870+00:00"
+}

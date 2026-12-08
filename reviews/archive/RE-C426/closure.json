@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C426",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2487,
+  "review_baseline": 2487,
+  "review_budget": 3,
+  "iteration_range": [2488, 2490],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "cycle_started_iteration_ids": [2488, 2489, 2490],
+  "final_interval_iteration_ids": [2488, 2489, 2490],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2488": "partial",
+    "2489": "partial",
+    "2490": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2488, "iteration_id": "Iteration2488", "cycle_id": "RE-C426", "outcome": "partial", "body_sha256": "77ac6d3be6c8c8ed521d80662ad4e90e60b8bde934d35d1fb3a2bc51cd9112d9"},
+    {"iteration": 2489, "iteration_id": "Iteration2489", "cycle_id": "RE-C426", "outcome": "partial", "body_sha256": "db27f2c45222185441ffc795f39c1392674700538a0916cc1ff8265fce218f1f"},
+    {"iteration": 2490, "iteration_id": "Iteration2490", "cycle_id": "RE-C426", "outcome": "partial", "body_sha256": "4b7371684e30cdf3eb12e4daa72b5b6cb3ed22a4cd2c4419d44b806566c7aa50"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: C426 attempted two retained-PlacedSession admissions on the fresh ordinary L3_3/P333 route and reverted both. The first changed the post-close reopen offer4649 to10723; the second fixed the offer with committed overrides but left only two wrapped handler calls and an unconsumed preparation fault. Existing stateless ordinary C395, session-backed schema28 Journey C415 and ordinary CLI C413 consumers remain green in a fresh joined run. No unified ordinary session-backed reply, real production preparation failure after choose, or same-bound-control retry was achieved.",
+  "criteria": {
+    "fresh_ordinary_p333_stateless_route": true,
+    "journey_schema28_session_backed_route": true,
+    "ordinary_cli_exact_choose_records": true,
+    "fresh_joined_three_consumer_listed_hashes": true,
+    "fresh_ordinary_retained_placed_session": false,
+    "duplicate_stateless_p333_branch_retired": false,
+    "real_preparation_helper_failure_after_choose": false,
+    "exact_ordinary_session_choose_calls_and_returns": false,
+    "same_bound_control_retry_one_relation": false,
+    "ordinary_no_reply_zero_status_and_committed_deltas": false,
+    "complete_joined_process_provenance": false
+  },
+  "first_missing_predicate": "The fresh ordinary P333 route must retain a compatible PlacedSession and enter its session-backed choose path. Both attempted admissions were incompatible and reverted; the green C395 route remains the duplicate stateless consumer.",
+  "actual_product_change": "None surviving. replay/input_play.py remains at SHA e7b11173b9dd3839e5c7404612411a3da4b740da564147440884d1b54ef529ff, matching the C395/C425 baseline and the final C426 manifests. C425's generic session/state/status rollback remains.",
+  "attempts": [
+    {"iteration": 2488, "result": "retained-session admission changed reopen offer4649->10723; reverted", "recorded_check": "c395 1 OK32.095s"},
+    {"iteration": 2489, "result": "committed overrides fixed reopen offer but only two wrapped handler calls and preparation fault unconsumed; reverted", "recorded_check": "c395 1 OK32.295s"},
+    {"iteration": 2490, "result": "fresh joined existing-consumer acceptance", "recorded_check": "tests.test_c422_selfverifying_acceptance 1 OK61.706s"}
+  ],
+  "artifact_correction": "runs/iteration2490-c426/manifest.json verifies nested listed hashes4/4/5 and exact CLI keys10721/10725/4649. The outer wrapper has no child PID/return-code fields; nested C395 has PID/argv but no return code/streams. The green joined artifact supports existing consumers, not C426's unified ordinary session predicate.",
+  "corrections": "Evidence2488-2490 and immutable finish bodies remain verbatim and partial. The phrase final acceptance in iteration2490 refers only to the existing-consumer joined run; it is not C426 acceptance.",
+  "operational_bottleneck": "C418-C426 consume26 starts on overlapping P333 consumer observability, rollback and reply-result evidence. Two materially different session-admission attempts failed without a surviving product change. Park the fresh-session unification/proof tail and select a distinct live ownership consumer.",
+  "limits": "Production-Tk/CLI PORT_ONLY with real widgets, programmatic events and mocked mainloop. No physical pointer, native/captured parity, new route/save schema, persistent tribe-state model, open-page Save, generalized world save, P55/Vega/Konal, quest/Diary installation, commerce, combat or measured optimization. C301's retired-control proof tail, C426 session-unification tail and native parity stay parked. G1/G2/G5 and the whole project remain PARTIAL.",
+  "evidence": [
+    {"path": "evidence/product-iteration-2488.json", "sha256": "4c20d2e7799e399d0ed385f36c1cf13ad19f04797f841e523ce9106dba3dfd42"},
+    {"path": "evidence/product-iteration-2489.json", "sha256": "8a864f69f3ababb9461634cfc1f8c4cb2223ea9cda1feeb28af4c1d140b5e2ef"},
+    {"path": "evidence/product-iteration-2490.json", "sha256": "3a3f42a7a06c779875103f995c8b35fbd2efdc173b8c9930dd95bde400362833"},
+    {"path": "runs/iteration2488-c426/finish-body.md", "sha256": "bff15669c41fc6c7537f1e324579972af6f3de8d42783e67084bda1df58486a4"},
+    {"path": "runs/iteration2489-c426/finish-body.md", "sha256": "e8c2e92fd09a7d91c2a448021695aec750adc6d65b36ea2f6d57bc0d017b81e7"},
+    {"path": "runs/iteration2490-c426/finish-body.md", "sha256": "acb03c8bdf3d877ade7625a6bd2e723b7cf416d286f84aa3cdde8f2f768abbc0"},
+    {"path": "runs/iteration2490-c426/manifest.json", "sha256": "9213db5c37075f341e44eb6b2e4909b02e566fecdfe5755837cb028f3194f0be"},
+    {"path": "replay/input_play.py", "sha256": "e7b11173b9dd3839e5c7404612411a3da4b740da564147440884d1b54ef529ff"},
+    {"path": "tests/test_c395_destination_context.py", "sha256": "80441064fa00f2b1a91086cadbb577d1498c399d147d35e3286e2d1cd829f40d"},
+    {"path": "tests/test_c415_tk_schema28_w.py", "sha256": "9aaa14b557e0fb7b1169cdff24e214d5eb9a4b36f2f382aa4beb51d97e91f14c"},
+    {"path": "tests/test_c413_ordinary_walk_p333.py", "sha256": "3af57ee75b9f35e54b3f4f844c89bdfa1109ef31ce7a82029b373bc2b2254577"},
+    {"path": "tests/test_c422_selfverifying_acceptance.py", "sha256": "c4d4d5794fef5e769b090250a0238ef4c9a10dd37da4c23ad26618ad024e4482"}
+  ],
+  "review_path": "reviews/review-RE-C426-r1.md",
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C426/task-plan-r1.md", "sha256": "9e39a0caadf8c98c140d74c74ba48b19e18bcceef45e0e3a1f1b1de4413d0fab"},
+    "reports": {"path": "reviews/archive/RE-C426/iteration-reports-r1.md", "sha256": "d7d52dfd621894fd14cf041764d6cdf0c1b024f5e99e7b2f8d2edb9399f3bf84"}
+  },
+  "successor": {
+    "cycle_id": "RE-C427",
+    "revision": 1,
+    "global_milestone": "G1",
+    "baseline_iteration": 2490,
+    "review_baseline": 2490,
+    "review_budget": 2,
+    "next_iteration": 2491,
+    "review_by_iteration": 2492,
+    "outcome": "Extend the existing Journey inventory window into one live Hero+recipient ownership view and prove Commander reward/P543 payment, movement, Load/Restart, source refusal/retry and view lifetime through the actual consumer."
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

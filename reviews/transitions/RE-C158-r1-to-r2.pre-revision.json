@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "pre-revision-recovery",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C158",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "old_revision": 1,
+  "new_revision": 2,
+  "baseline_iteration": 1705,
+  "old_review_baseline": 1705,
+  "review_baseline": 1709,
+  "old_review_budget": 4,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1706,
+    1707,
+    1708,
+    1709
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C158/task-plan-r1.md",
+      "sha256": "09fbe1d7cb62e0907340f2a69abdbda256317f10c4355c53870ea1ddd5128e9a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C158/iteration-reports-before-r2.md",
+      "sha256": "e7cc534b04e0a1d6bb401e78d74eeac0ba9bc5001f74e01bda35cbd9ac1aa3ac"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C158/revision1-closure.json",
+      "sha256": "c2fed94aa96e54f71f81ffa17bc5faa05b2ad5b5ac2984219a41a1f78d7d4efc"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "protected_hashes": {
+    "AGENTS.md": "9e340b99836455033bc70ea8aa303e514d2edd5fcaa3d269294328a54220ec37",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "9ca4fc861aa8838ea8f97bd4717700a0b6961a437754f6dabcdeb942e36afab3",
+    "AUTONOMOUS_RE_STATE.md": "17b365c785ecc7325cc54c816444d6b48f27fbe1e6562a4a0f6bc25c18f52271",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "31338d6524db67b226379b354b0aa1252697ea6c32c5bf43f33374165badf6a4",
+    "reviews/workflow-status.json": "afbe4c95d319ad8238a89ef109ad1be6b2d068c60aacddcd2bb17a74eac11bd5",
+    "replay/cs_dialogue.py": "6e81579fd0a3b5fe5a5da1d91f169336a6a20838f0f5dbbd2fcc1d9590725ede",
+    "replay/placed_terminal.py": "e89863e2b5c650b1c85e1578b88135d368e78ebef084e79b739213b06cb57c48",
+    "tests/test_placed_terminal.py": "63854c81c136744f7e684feac9770fc7426cfbb56f8d4667f066772260dcb07e",
+    "evidence/product-iteration-1706.json": "a090aa21abbe1b546d04e90fc6ce8ecd66579815a07a3eed5b70bb0eab111b46",
+    "evidence/product-iteration-1707.json": "a9045a0395026322a240a9111e3e89d635c0a36369effe35b49a1bbbce4c48f5",
+    "evidence/product-iteration-1708.json": "4a7c68f59f826316f9f486a0f7e06f35e56e1e4bff54cfe93b9c24071d728345",
+    "evidence/product-iteration-1709.json": "5d4d6f53e2d5b6ac1e53229de7a4ddce396625daf78fe1d4f2a058536981ad1f"
+  },
+  "old_global_sha256": "1708e63278a5155911db8faff69580369709f4d5af1635ce26b52b7227ad38cd",
+  "old_user_actions_sha256": "a3925290abcb43b4ca95628b3896554f324c8473288e3ba1f1eadbecd5e12fa2",
+  "instructions": "Restore archived plan/reports if interrupted before ready receipt; retain pending review. Parent alone verifies authentic bridge and aligns STATE then verify-revision/revise. Never activate or dispatch a reporter for this revision."
+}

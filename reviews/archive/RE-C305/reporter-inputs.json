@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C305",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Default verifies specialist execution and transition, aligns STATE and activates C306. Dispatch one C305 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2174.",
+  "inputs": [
+    {"path":"reviews/review-RE-C305-r2-close.md","sha256":"388b1b2d8f34b7e482dd3346d4823a5f9a01c101d8c4b759f7b02826a08371dc"},
+    {"path":"reviews/archive/RE-C305/task-plan-r2.md","sha256":"1aed5d477fbc047425f8c42af42d516a47a2a0c198cbee35cef7c1a2e134b66e"},
+    {"path":"reviews/archive/RE-C305/iteration-reports.md","sha256":"d6289d99b33cc1ce0d75bf7b83c46a0501f1d384779d531209a10348927ad6ea"},
+    {"path":"reviews/archive/RE-C305/closure.json","sha256":"3c1913cc2b9940b605fce11aa903427944e581571354c993512688a68b19b284"},
+    {"path":"evidence/product-iteration-2172.json","sha256":"1a5638b024fa6677088bf3b0bcdd94de094bdfb4ff8ade3261338a5f8fb2e49a"},
+    {"path":"evidence/product-iteration-2173.json","sha256":"c5b5ce5bc76f65616d4968932e97cb18723a5f474898ba9c55ac7fc47313c03f"},
+    {"path":"runs/c255-acq-20261119T163801Z-22868-121400/save-shots/c305-prefix.json","sha256":"0e8def5066dcb73a3d19d8f16bd72a1feac6b56e154aefb26f6e39582eff3feb"},
+    {"path":"runs/c255-acq-20261119T164635Z-14440-482600/save-shots/c305-reentry.json","sha256":"1d0d868cea197abde833f7996cd40d01a2177673882bee6646994fbae517c95a"},
+    {"path":"runs/c255-acq-20261119T165918Z-17228-663100/save-shots/c305-reentry.json","sha256":"c36ede4b992b159d2c8f718d6e5b0682a532f955be738919897de5e0f1008692"}
+  ],
+  "required_report_content": [
+    "RE-C305 final r2 CLOSED COMPLETED PORT_ONLY; both starts 2172–2173; cite the final review.",
+    "Ordinary journey close (Toplevel Destroy) removes owned views and pending motion without later advance or changed checkpoint bytes; the old launcher reopened zero windows. The same launcher now opens one fresh l1_3 with offered Kotar play, and duplicates are blocked while live.",
+    "An old l1_2 marker-box point on the fresh map reaches the ground-input status family, not stale-exit refusal. No positive ground arrival or native/captured parity is claimed.",
+    "A reached first-compose refusal reports failure and leaves the slot empty; the same launcher retries to fresh Kotar. Optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C305-to-RE-C306.json"
+}

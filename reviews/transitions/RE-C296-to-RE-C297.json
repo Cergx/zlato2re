@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C296-r9-to-RE-C297",
+  "closed_cycle": "RE-C296",
+  "next_cycle": "RE-C297",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C296-r9-close.md",
+  "review_sha256": "cfcd3ca0a0fcab9f3e7e0f6cffd710c802cbf61ece5da81f42c618d671130ef9",
+  "next_plan_sha256": "90b488a248c5d954db00b11c20d2b028555b14fb82fcf668008e1729af80d51b",
+  "global_plan_sha256": "fa889d51339bd3e3c0f781d316777290c3e48b1cb66a56e1cb06ba09527c5260",
+  "user_actions_sha256": "011c262ce5bbde637d1858cdb10a335538836d14e9370bb3a6c570a7498f59c3",
+  "reports_sha256": "70379bc1615509e9e74703dc97ac7d135384419bdb683751ed30d287ffc31aae",
+  "closure_path": "reviews/archive/RE-C296/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C296/task-plan-r9.md",
+      "sha256": "c2dbd93e11aee124cacae6c0f73591144dc50abd9a5fb613681f1cf42c7a3e1a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C296/iteration-reports.md",
+      "sha256": "125c63c792da9a8d2ae1753aa8d61d2853377dca3007bafbc9054db71a05cc90"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C296/closure.json",
+      "sha256": "b13030fbc4849a1896f7484315eed1d6cd001ba8717008e7271367d0a9b85ec7"
+    }
+  ],
+  "iteration_range": [
+    2140,
+    2148
+  ],
+  "preserved_iterations": [
+    2140,
+    2141,
+    2142,
+    2143,
+    2144,
+    2145,
+    2146,
+    2147,
+    2148
+  ],
+  "next_iteration": 2149,
+  "next_review_by": 2151,
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "128dd7558b968e4dc7434d9caf85bba49c6653bea99826a9eccb2ad89d96a6f4",
+  "reporter_inputs_path": "reviews/archive/RE-C296/reporter-inputs.json",
+  "reporter_inputs_sha256": "6abee7b4f156f935b5b03d8c1caf49ca8e94a4472a1476e474439b5699baa043",
+  "application": "Parent verifies specialist execution and transition, aligns factual STATE, activates C297, then dispatches one verified C296 reporter with fresh recorded_utc and acknowledges before Iteration2149."
+}

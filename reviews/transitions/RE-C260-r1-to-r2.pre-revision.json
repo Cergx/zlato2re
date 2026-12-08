@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C260",
+  "closed_cycle": null,
+  "cycle_closed": false,
+  "from_revision": 1,
+  "to_revision": 2,
+  "decision": "revise_approach",
+  "baseline_iteration": 2066,
+  "review_baseline": 2067,
+  "review_budget": 3,
+  "preserved_iterations": [
+    2067
+  ],
+  "late_begin_iterations": [
+    2067
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C260/task-plan-r1.md",
+      "sha256": "4492094d651e22c5c3da69394366cc610fd1a44141e888b7247cec06ff3221b3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C260/iteration-reports-through-2067.md",
+      "sha256": "5b8b4ed95fadf357811d2380ec791bba0d791d344d90c82d63a40d18dc153674"
+    },
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C260/global-plan-before-r2.md",
+      "sha256": "a85f357873b796e224967be20378b56e0e56935d2183bf982068d47d597eed56"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C260/user-actions-before-r2.md",
+      "sha256": "e04ca45c938069821fc62a56658f2ee7eb035c057ae840933fa66daf4a99a705"
+    }
+  ],
+  "history_preimage_sha256": "8d235def7e3724e21d3fe96cd15a6be7a4794e4e741b7284324665ffc637b814",
+  "reason": "Both new render-area ImageGrab calls bypass immediate capture gates; finish the same local movement outcome safely, not a new cycle. Preserve exercised behavior and accounting.",
+  "recorded_utc": "2026-11-16T15:07:34.642784+00:00"
+}

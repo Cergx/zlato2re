@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C288",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Parent verifies specialist bridge and transition, aligns STATE and activates; dispatch one verified C288 reporter with fresh parent-clock recorded_utc before C289 work.",
+  "inputs": [
+    {"path": "reviews/review-RE-C288-r2-close.md", "sha256": "76a209afcf3c5d3fff0f75b1d54f9898936fc17e5e404c7dc9f33602c3fa7737"},
+    {"path": "reviews/archive/RE-C288/closure.json", "sha256": "1d9adca9032d1f3f874d2d5dfd11ceb612c8e6920f3f0aca24691ae3c5e35569"},
+    {"path": "reviews/archive/RE-C288/task-plan-r2.md", "sha256": "67e534104231e07e2f3761da0471ed8c6991152e48e7924d51eb42c31672329c"},
+    {"path": "reviews/archive/RE-C288/iteration-reports.md", "sha256": "21212855d079eae7b311876aed8998baafa962115110ee10e51d9c90735e2499"},
+    {"path": "evidence/product-iteration-2121.json", "sha256": "c29c317de51eee5b9e75f3ac3b33b12abd744169e767ae7250d83702e1b45829"},
+    {"path": "evidence/product-iteration-2122.json", "sha256": "7fdf6332285f7f83d32d837a9788453e9382287b453daacbaddf7cfab9b7fbee"}
+  ],
+  "facts": [
+    "C288 CLOSED PARTIAL at 2122: two completed starts, final interval 1/3, finite PORT_ONLY scope.",
+    "Actual Tk widget event at current cell produced zero-step REACHED; old token STOPPED and after_id None. Later three-step route reached endpoint and priest reply was consumed.",
+    "Old callback identity and actual due time were not captured. Post-click now+1.2 upper bound does not establish that the new route started before the actual old deadline. Criterion 1/2 partial; criterion 3 supported at exercised scopes.",
+    "Stage records five events, but test asserts step count against planned steps, not an exact five-event sequence. Pre-fix double progression is source-inferred, not observed; no red/green control.",
+    "502.115s is one scenario duration, not an optimization benchmark. No native movement/trigger/landing/timing parity or general atomicity; optimization UNMEASURED."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C288-to-RE-C289.json"
+}

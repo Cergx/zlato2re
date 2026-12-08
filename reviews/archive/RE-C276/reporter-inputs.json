@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C276",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Parent verifies the specialist bridge and transition, aligns STATE and activates; dispatch one verified C276 reporter before C277 work, with fresh parent-clock recorded_utc.",
+  "inputs": [
+    {"path": "reviews/review-RE-C276-r2-close.md", "sha256": "daeaf79005338518c0d289f99f851512b4bb8323e15ec23531579dcf9d95c04e"},
+    {"path": "reviews/archive/RE-C276/closure.json", "sha256": "989c4d95da59a28eb688256205b83fe77e8b435af2c56541789a5ae8a5e1ff2d"},
+    {"path": "reviews/archive/RE-C276/task-plan-r2.md", "sha256": "91af3a7c084f09c1952bef7ee68fa5bf434aafd489f3c88d0d12b91ea3f04e0c"},
+    {"path": "reviews/archive/RE-C276/iteration-reports.md", "sha256": "2aabd932a971dd3c9d3314d006c6b3fd840ec412e2646a68bc2682ab0c8126cd"},
+    {"path": "evidence/product-iteration-2098.json", "sha256": "1241aa0f282a6ae63bc72f78270f54a60e1a9aa8d20a412ea3baaf3bad85fd35"},
+    {"path": "evidence/product-iteration-2099.json", "sha256": "69491dba79a3c8b1348b94990ee318ea0061914326cd30b71c3cee86a4266fd9"}
+  ],
+  "facts": [
+    "PARTIAL: bounded incremental ground motion, actual intermediate Stop/active retarget, held play and one-shot scheduled walk/compose recovery supported PORT_ONLY.",
+    "Original coherent initial publication and actual scene binding remain unimplemented: initial MOVING/goal precede fallible prepare/callback ownership; token binds level/Player, not scene. The injected compose failure preceded marker/selector publication and best-effort reprepare may fail; these are source-inspected gaps, not observed corruption.",
+    "Both completed 2098–2099 reports preserved; r1 report goal3318 and active Stop/retarget wording corrected by r1 review; actual first goal3306. R1 was a revision, not a separate cycle close.",
+    "C277 is a distinct incremental actor approach and actual offered-dialogue consumer; shared scheduler defects are prerequisites if reused, not retroactive C276 acceptance.",
+    "Native navigation/occupancy/landing/timing/animation/physical input parity unknown; parent changed scenario 71.353s and affected three 74.048s, full suite not rerun; optimization UNMEASURED."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C276-r2-to-RE-C277.receipt.json"
+}

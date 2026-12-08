@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C297",
+  "revision": 4,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 5,
+  "baseline_iteration": 2148,
+  "old_review_baseline": 2151,
+  "old_review_budget": 1,
+  "review_baseline": 2152,
+  "review_budget": 1,
+  "iteration_range": [
+    2149,
+    2152
+  ],
+  "interval_iterations": [
+    2152
+  ],
+  "counted_iterations": 4,
+  "cycle_started_iteration_ids": [
+    2149,
+    2150,
+    2151,
+    2152
+  ],
+  "outcomes": {
+    "2149": "completed",
+    "2150": "completed",
+    "2151": "completed",
+    "2152": "completed"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The test samples retry ID before a pumping gate, measures absence only after invocation, and samples installed progress after a pump. Actual cancellation/entry/due, the stopped-load baseline and displaced C296 controls remain unjoined. Use a separate held-file route with post-gate Tcl prechecks and pre-pump publication observations.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C297/task-plan-r4.md",
+      "sha256": "007b27d5b0cd55e20b6e1a0cd454139bc3516859f58d94e793dce66d629ade8a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C297/iteration-reports-r4.md",
+      "sha256": "f139febf474e2b84a5c95205273987b2a521e0a02c6305f27f6a45df979f9649"
+    }
+  ]
+}

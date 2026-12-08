@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C458-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C458",
+  "next_cycle": "RE-C458",
+  "decision": "extend_budget",
+  "review_budget": 1,
+  "review_baseline": 2591,
+  "baseline_iteration": 2588,
+  "next_iteration": 2592,
+  "review_by_iteration": 2592,
+  "preserved_iterations": [2589, 2590, 2591],
+  "review_path": "reviews/review-RE-C458-r1.md",
+  "review_sha256": "da352e8ec9af74f58911ea79e50c207fa54bfcda091e74304e04d9af9b020b61",
+  "disposition_path": "reviews/archive/RE-C458/revision-r1-to-r2.json",
+  "disposition_sha256": "bbaa663869f4f59ba6918a3d5b70356b9cb42531a02ccb7e8af518cdf81a028a",
+  "pre_revision_path": "reviews/transitions/RE-C458-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "5d192467f2dea6ad5cc20cbcd400ef1be17cafbf60131cabbd453fededc76227",
+  "next_plan_sha256": "67af871510be6854f9a4268dfd56206db14f609395a3f42161f4ff0e6dc7bd81",
+  "global_plan_sha256": "7fea2bfafb024a70e66cca843d249b02b4e024f5bdba555b9ddcb9bafcb1f493",
+  "user_actions_sha256": "de4d94f0c51ebc450d183921e3ca19120cc17d520f2fdad23410d7249bcd344c",
+  "reports_sha256": "9a52dfd8226bee3843ce7082348fb50e4071958e6240ca13105c116ee573af0a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C458/task-plan-r1.md",
+      "sha256": "0a1894e307e90a23c8ae40b8f3b21b5c824be4e682fc7418509c0ce85e52e35d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C458/iteration-reports-r1-to-r2.md",
+      "sha256": "dbbf3b334e5e305b4504c91b19fd61480f603953e8d47c3b833e71d1f76c1bf2"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C458/revision-r1-to-r2.json",
+      "sha256": "bbaa663869f4f59ba6918a3d5b70356b9cb42531a02ccb7e8af518cdf81a028a"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "d5d5923b2569e53c1b3e454c5327c50f79c3b3e443e721715da93cfa2ccbeccf",
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "gameplay_target_met": true,
+  "strict_harness_acceptance_met": false,
+  "full_identity_state_resource_equality_met": false,
+  "project_complete": false,
+  "blocked_reason": null,
+  "first_missing_predicate": "A final green production-Tk/ordinary-CLI consumer run in the post-fix configuration, with a genuinely mutated wrong-terminal document and complete raw process/stream/source/resource/document joins, is absent.",
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty final result; bind its run ID. Record the completed RE-C458 r1 review/pending state, run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C458-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2589-2591, outcomes completed/completed/partial, immutable finish/evidence bytes, r1 artifacts and all recovery preimages.",
+  "recommended_state_alignment": "Keep Iteration:2591, mode, STOP/owner/roles and the full searchable STATE. Record RE-C458 r1 reviewed PARTIAL at3/10 (PORT_ONLY), same cycle open as r2/G5/N1 with baseline2588, review baseline2591, next2592 and review by2592; acceptance_met:false, gameplay_target_met:true only for the strict terminal writer/reader, strict_harness_acceptance_met:false, full_identity_state_resource_equality_met:false, project_complete:false. Preserve canonical starts/reports2589 completed,2590 completed,2591 partial and no failed/interrupted/unfinished IDs. Set sole Current NEXT to: RE-C458 r2/G5/N1 (baseline2588; review baseline2591; next2592, review by2592): complete both post-terminal Commander consumers in a fresh output root with discriminating invalid documents, exact held/fresh Tk inventory and CLI state, no regrant, and raw process/stream/source/resource/document joins. PORT_ONLY. RE-C458 remains OPEN at3/10; no reporter."
+}

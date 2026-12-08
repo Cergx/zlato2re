@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C263",
+  "revision": 1,
+  "recorded_utc": "2026-11-16T17:37:28.956235+00:00",
+  "method": "Read-only source/AST/artifact inspection; no runtime, tests, builds, agents or git mutation",
+  "inspected_sha256": {
+    "replay/input_play.py": "05d79980e44b8c41d47fd5ab65dc02ebde1483312c23ee70766713ba82273e3b",
+    "tests/test_tk_journey_panel.py": "d8beb4b6cd87ea3821c805241bc2b6c96dc2223190bb87abe48a9ecf4031c7c8",
+    "replay/placed_terminal.py": "9f905b38b06e2b70f556281c9712c092e0549ca3283e7e71fe6a81026a6c3c80",
+    "evidence/product-iteration-2073.json": "03bc0fbcd71f22fc821c3b48e23fdf244e8457ae3bbdfe53e115dcead44decc3",
+    "runs/c255-acq-20261116T173320Z-3480-373400/save-shots/boundary.json": "0283c8fa83f452726069d8853489ae850a344fba5a77f935b1f7a6904727a15f"
+  },
+  "observations": {
+    "selector_source_failure": "input_play.py5451-5458 clears actor_choice/actor_rows, catches speaker_rows exception, clears combo and returns; caller receives no failure",
+    "publication_order": "input_play.py5223-5227 installs image/photo/status BEFORE actor row refresh; Travel5309 and Load5613 treat returned preparation as success",
+    "actor_action_late_failure": "input_play.py5517-5528 runs walk_go then nearest/open; catch only writes status. A later failure can leave moved/model state behind the old photo. Static finding, not an acquired runtime fault.",
+    "actual_selection": "_choose_actor83-106 uses real ttk Combobox current()+virtual selection event, not OS pointer/hit-test; actual priest/guardian/fresh Kotar route retained",
+    "parent_join": "parent_camera and parent_dialogue Store-only; no selector-boundary comparisons. Do not promote C262 isolation or claim new C263 isolation proof."
+  },
+  "parent_reported_tests": {
+    "gated": "5/5 OK 82.715s",
+    "narrow": "9 collected/4 UI skips/5 executed OK 29.112s"
+  },
+  "acceptance": {
+    "1": "finite selected priest/guardian continuation supported PORT_ONLY; same-Player identity not explicitly joined",
+    "2": "incomplete: failed row preparation swallowed after publication; ambiguity/absent source-only; parent-boundary preservation not joined",
+    "3": "route-plan pre-call fault/retry and fresh Kotar supported, but selector choice/values and same walker identities omitted from print_inspect snapshot"
+  },
+  "archives_byte_identical": true,
+  "project_complete": false,
+  "parent_ast_contexts": {
+    "parent_camera": [
+      {
+        "line": 1150,
+        "context": "Store"
+      }
+    ],
+    "parent_dialogue": [
+      {
+        "line": 1152,
+        "context": "Store"
+      }
+    ]
+  }
+}

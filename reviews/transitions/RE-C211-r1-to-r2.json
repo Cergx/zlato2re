@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C211-r1-to-r2",
+  "cycle_id": "RE-C211",
+  "next_cycle": "RE-C211",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1929,
+  "old_review_baseline": 1929,
+  "review_baseline": 1930,
+  "old_review_budget": 4,
+  "review_budget": 4,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1930
+  ],
+  "cycle_started_iterations": 1,
+  "remaining_ceiling_starts": 9,
+  "next_iteration": 1931,
+  "review_by_iteration": 1934,
+  "review_path": "reviews/review-RE-C211-r1.md",
+  "review_sha256": "81a13267de75c908171b8e8c423fe0379b76966db67cb12e289b2d4d3c7dbcdd",
+  "next_plan_sha256": "272fe38849ccbd4bc80f1eac09dc64744c9ed0edd09b99119d7695856faf524c",
+  "global_plan_sha256": "579cb166ba207e908a90a3af6daf3991a1d6125ecdba1412931e2e10f65d05da",
+  "user_actions_sha256": "609ffb2b23d5f4984e82ed7171fa353c2aebecb668df3ad398311130b21c49b4",
+  "reports_sha256": "adaba60ff6361c289b166ddfc099809543998f7dc6f9b513537332ad9ea6efda",
+  "disposition_path": "reviews/archive/RE-C211/revision1-closure.json",
+  "disposition_sha256": "2a9702f460eee0b9f11b0f36e5cb66835127b5eb7be46ed98f3db2b446c122b0",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C211/task-plan-r1.md",
+      "sha256": "4cff7caa3cc135a39f7e57c028d3d973f96753d48f6ea234872e6b9d564a025b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C211/iteration-reports-before-r2.md",
+      "sha256": "0e9a2a54d2b08e888e974218caeed6d04f882572d0924fab0617ae61241aa472"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C211/revision1-closure.json",
+      "sha256": "2a9702f460eee0b9f11b0f36e5cb66835127b5eb7be46ed98f3db2b446c122b0"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C211/reviewer-verification-r1.json",
+  "audit_sha256": "9475c7b3bcd809b65b283a449dff3ff341409532c7c104b7ac952458d3677bb2",
+  "recovery_path": "reviews/transitions/RE-C211-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "2b8d7fcae4dfdf2188e6dc8666af42e0c466f02f8709849a50de5c9120e5493b",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_next": "RE-C211 r2/G4/N4;baseline1929/review1930,cycle1/10,next1931/review by1934; source-bound return landing dependency -> SAME walked order/P55/return outcome. Correct achieved/discovery language; preserve1930/late begin/history/lessons.",
+  "parent_required": "Independently verify bridge role/identity/success/actual usage/nonempty result; verify-revision, factual STATE/NEXT alignment, revise NOT activate. No reporter/reset. Desktop terminally paused; mode/STOP/pause/owner/roles/authorization unchanged. Receipt is not role execution proof.",
+  "recorded_utc": "2026-11-12T02:44:29.297078+00:00"
+}

@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C251",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Original criteria1–3 supported at finite PORT_ONLY earned destination persistence, exact same-document CLI continuation and post-decode/pre-Player recovery scope.",
+  "project_complete": false,
+  "baseline_iteration": 2038,
+  "review_baseline": 2039,
+  "review_budget": 3,
+  "iteration_range": [
+    2039,
+    2040
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2039,
+    2040
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2039,
+      "iteration_id": "Iteration2039",
+      "cycle_id": "RE-C251",
+      "started_utc": "2026-11-15T22:21:16.162492+00:00"
+    },
+    {
+      "iteration": 2040,
+      "iteration_id": "Iteration2040",
+      "cycle_id": "RE-C251",
+      "started_utc": "2026-11-15T22:26:04.309063+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2039,
+      "iteration_id": "Iteration2039",
+      "cycle_id": "RE-C251",
+      "outcome": "completed",
+      "body_sha256": "4c191af78e0c1f47ca6e5eb9a088fee00d95f20528bd72c930c77c465135de81"
+    },
+    {
+      "iteration": 2040,
+      "iteration_id": "Iteration2040",
+      "cycle_id": "RE-C251",
+      "outcome": "completed",
+      "body_sha256": "358bcc24bed6a0fd61f595a758a99cc97bd46cd611d5966a5394c973c4e99789"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_disclosed": true,
+  "late_begin_iterations": [
+    2039
+  ],
+  "final_interval_iteration_ids": [
+    2040
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "Earned packaged L1_2 arrival saved as schema16; differing-state Load and same-document distinct CLI restore exact page-free destination and full carried progress through priest568, fresh origin Restart and finite atomic refusals/retry.",
+  "criteria": {
+    "1": "supported finite versioned destination/entry/walker/origin/exact progress document; direct14/15 distinct",
+    "2": "supported writer differing-state Load plus same-document real CLI passive/final full progress, entry/XY and diary continuation; Restart empty/fresh13649",
+    "3": "supported held post-decode/pre-Player fault,33-field and document catch equality, exact restore, immediate identical Load retry then played close; named direct legal-context refusals"
+  },
+  "limits": [
+    "PORT_ONLY; native world-save/actor/RNG/timing/occupancy/c2/hover/event parity UNKNOWN",
+    "Fault after decode/resource/progress validation but PRE real Player construction; no consumed-source/file-byte fault parity",
+    "Writer/fault ordinary in-process session.run; distinct startup/play is actual CLI/main",
+    "33-field journey projection is finite affected-state scope, not complete world/cache/RNG declaration",
+    "Invalid/open/resource/wrong-entry witnesses are direct loader calls from legal contexts, not exhaustive ordinary dispatch/file-map proof",
+    "Child ordinary diary compared to directly rendered loaded-writer body; exact structural rows/root/progress also joined",
+    "Parent reports2/2 20.072s and36/36 143.094s; reviewer did not rerun; raw test/child transcript and temporary documents not retained",
+    "Full suite unrun; optimization UNMEASURED; no whole milestone or project completion",
+    "Late begin2039 disclosed; canonical2039 overclaims corrected explicitly by2040, never rewritten",
+    "C248 movement remains PARTIAL1/3,UNMET2; previous partial verdicts unchanged"
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C251/task-plan-r2.md",
+      "sha256": "1d04c70baf198be6cd7fe2b44a6f0ab0de8d344ba82231f332d13545ac68ebaa"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C251/iteration-reports.md",
+      "sha256": "ce79b1e02d9b2e2624bb64e901277a2a230cc78a0b3d1f70b7d02e4480c0504f"
+    }
+  ],
+  "review_path": "reviews/review-RE-C251-r2-close.md",
+  "successor": {
+    "cycle_id": "RE-C252",
+    "revision": 1,
+    "type": "earned L1_2 onward progression handoff",
+    "global_milestone": "G4",
+    "baseline_iteration": 2040,
+    "review_baseline": 2040,
+    "N": 4
+  },
+  "successor_next_iteration": 2041,
+  "successor_review_by": 2044,
+  "recorded_utc": "2026-11-15T22:34:48.415512+00:00"
+}

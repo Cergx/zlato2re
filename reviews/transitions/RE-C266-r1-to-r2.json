@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C266-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C266",
+  "next_cycle": "RE-C266",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2078,
+  "review_by_iteration": 2081,
+  "next_iteration": 2079,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2077,
+  "old_review_baseline": 2077,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2078,
+    2078
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2078
+  ],
+  "late_begin_iterations": [],
+  "review_path": "reviews/review-RE-C266-r1.md",
+  "review_sha256": "d3428331088f1f70ab747f74aa6bd767498475aef3cb53752598cf99c00324f4",
+  "disposition_path": "reviews/archive/RE-C266/revision1-closure.json",
+  "disposition_sha256": "e50c609b85a8815451d34ae89b50706c4b099d4609a10ebdcf458fae1b2d5a8c",
+  "next_plan_sha256": "a522e4002009d7e2d02fd50bd8636b8d0e1a79997fe2084cfce2f762fb88d7ae",
+  "global_plan_sha256": "ffeac264381b86f1b69ff99467f317f567769deb97394179d3678ea42fd08f68",
+  "user_actions_sha256": "f706ec2e8d42ea0ad82678ce6e36631b84d4c97b62a3ed2208336d72b511a46c",
+  "reports_sha256": "9f16efbd0699517fc68fb54a60feb4b67ba6cacff937523fe3a6e911e645a5d5",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "b19ecb5100727e4b5999bd2eecd6139dd0ab04b920baefd80d3cb6f284dfc6d5",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C266/task-plan-r1.md",
+      "sha256": "f6e81d388417c0460ddd72bc2967059ed8efb45a921624220a64dfef998a537c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C266/iteration-reports-through-2078.md",
+      "sha256": "fa6d94abe8aaf35098410f71345a6d55b41eef947ad5488e0d30b2fd4ee03675"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C266/revision1-closure.json",
+      "sha256": "e50c609b85a8815451d34ae89b50706c4b099d4609a10ebdcf458fae1b2d5a8c"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C266/global-plan-before-r2.md",
+      "sha256": "6f1b76c793b9a993fd44f30ea6b77e5c6d72a967a1cb23f205b5b2f13a2aa08f"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C266/user-actions-before-r2.md",
+      "sha256": "1ffe68665df3b476ecfd22b34adcda7cec67650b9339ba2df0c545774b00646e"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C266-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "27515a02d0beb6f775fcd8b6768f8223ef53bda8e7ba5d11ad1baa60c11ce729",
+  "reviewer_verification_path": "reviews/archive/RE-C266/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "046ffede480f03a83e597f234d439c9d2eea258bc69c000ed0de1e7c2fd5e8e7",
+  "acceptance": {
+    "1": "SUPPORTED at exercised graphical PORT_ONLY scope; explicit admitted context, current commander offered reward, exact packaged handoff/current P543 in one session.",
+    "2": "INCOMPLETE: original checkpoint3 sword Item detail uninvoked and post-read Dismiss re-render lacks paid-state preservation join before Restart; recipient equality aliases live dictionary. No product double-debit observed.",
+    "3": "SUPPORTED for detached inspect owner/ledger/page/replies plus photo/choice IDs: after-real pair preparation fault, pre-raise exact callable restoration and immediate same-button995/1/5 success."
+  },
+  "parent_required": "Verify bridge exact role/definition identity/success/actual usage/nonempty result; verify-revision; factual STATE/NEXT alignment; revise NOT activate/verify-transition. No reporter or begin before gates pass. Receipt is not role-execution proof.",
+  "recommended_state_alignment": "Keep Iteration2078, its COMPLETED durable start/report, full searchable STATE and lesson high-water. Append factual2078 review qualification: actual graphical paired payment and after-real-preparation/preinstall fault with exact pre-raise restoration/immediate same-button success supported PORT_ONLY; original2 remains incomplete because retained sword Item detail was not invoked and post-read Dismiss re-render has no owner/ledger comparison before Restart. Recipient2052/2067 is a live nested-dictionary alias, not detached preservation; no product double-debit observed. Preserve canonical evidence/report/raw bytes. C266 remains OPEN r1->r2, original baseline2077, cycle1/10/nine ceiling starts. Pending NEXT: verify bridge + verify-revision/revise; after apply: C266 r2/G3/N3, review_baseline2078, next2079/review by2081 before2082, same route current sword532 detail + both readouts + actual re-render with detached995/1/5 equality before Restart/fresh offered play. No activation/report reset/new cycle/reporter. Prior verdicts frozen; full suite unrun/UNMEASURED/project_complete:false.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C266-r1.md",
+    "reviews/archive/RE-C266/task-plan-r1.md",
+    "reviews/archive/RE-C266/iteration-reports-through-2078.md",
+    "reviews/archive/RE-C266/global-plan-before-r2.md",
+    "reviews/archive/RE-C266/user-actions-before-r2.md",
+    "reviews/transitions/RE-C266-r1-to-r2.pre-revision.json",
+    "reviews/archive/RE-C266/reviewer-verification-r1.json",
+    "reviews/archive/RE-C266/revision1-closure.json",
+    "reviews/transitions/RE-C266-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-17T09:57:49.863206+00:00"
+}

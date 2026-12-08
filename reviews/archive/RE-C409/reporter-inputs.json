@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C409",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify and activate RE-C410. Parent supplies a fresh recorded_utc; verify and acknowledge one RE-C409 result before begin2449.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C409-r1.md",
+      "sha256": "a6ae427c451320ba6abd407ee37a55e53fce50532124ab365218b5c59a65c80d"
+    },
+    {
+      "path": "reviews/archive/RE-C409/task-plan-r1.md",
+      "sha256": "a70aa706f394438b6e6d30239c5e34d2b0ff6e80379740b90f11c926ec5c617b"
+    },
+    {
+      "path": "reviews/archive/RE-C409/iteration-reports-r1.md",
+      "sha256": "f903687227a5d4ade54f3f2064213922059020d337e68665608d888a5eb7d6a1"
+    },
+    {
+      "path": "reviews/archive/RE-C409/closure.json",
+      "sha256": "c9a9d9e82c3053dc80407ed8b53fdb74808d29d205b0b141b0656762e78983b2"
+    },
+    {
+      "path": "evidence/product-iteration-2448.json",
+      "sha256": "53c810a576b2803642ca843d9a38e3283282c41263230f5a40f170efd6b3a9a6"
+    },
+    {
+      "path": "runs/iteration2448-c409/finish-body.md",
+      "sha256": "56e398bab38a0a47ebb169792aff71e603d127761ec643ece56a30655e089827"
+    },
+    {
+      "path": "runs/iteration2448-c409/stdout.txt",
+      "sha256": "0a78765b08f563b842b178f965912bdb824149bda4f089f536405d1b0375d8a7"
+    },
+    {
+      "path": "runs/iteration2448-c409/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/iteration2448-c409/source-reads.txt",
+      "sha256": "a149901a96cacf82138303aefc4917f0fd8b8a01e60f953f0d8f1e2b0912e024"
+    },
+    {
+      "path": "tests/test_c409_terminal_acceptance.py",
+      "sha256": "cb1dbf36538605400a5569929a9aba0489ac318b0789a92482e79776b49dc583"
+    },
+    {
+      "path": "replay/dialogue_entry.py",
+      "sha256": "3376677882815a2c6c42902b1c8a182b3b700480886244d5bbbf8a4086862d3b"
+    },
+    {
+      "path": "replay/placed_session.py",
+      "sha256": "3cdf78be13d0074e5e07e1a5819ae9693919fab0db2545b134302abcfad16f9e"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "3ba15d371c797740a1ed0d5c969a75747b680953d09ededc979546b0cff7acd3"
+    }
+  ],
+  "required_report_content": [
+    "RE-C409 final r1 CLOSED PARTIAL (PORT_ONLY); one canonical partial start/report2448 counts (1/10); link reviews/review-RE-C409-r1.md.",
+    "The recorded real no-area RL_5 terminal refused injected missing source, then executed P284 page12841 to12843, reply13192 close with L93_Navy_Final=1/result=0/last_reply13192, and ordinary reopen12841. One payload SHA-256 read-log line and accepted stdout/stderr were retained. Recorded check: 1 OK1.736s; assignment records commit83093d9539.",
+    "First missing predicate: exact same-argv/same-stdin retry is absent because the refused child receives quit while the accepted child receives a different lifecycle stdin. Also absent: ambiguous restored retry, configured-resolution count, stable save/file/payload/derived identity joins, post-admission source isolation and a complete real-terminal state/resource artifact. The test hardcodes P284/page/reply keys; no product defect was exposed.",
+    "No native/captured/graphical parity, schema expansion or measured optimization. RE-C410 r1/G2/N3 preserves C408/C409 production and completes exact missing/ambiguous retry, one-resolution/read identities, post-admission source isolation and the joined terminal artifact. C407 L3_3 lifecycle and C405 P333 movement tails remain parked. No user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C409-to-RE-C410.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

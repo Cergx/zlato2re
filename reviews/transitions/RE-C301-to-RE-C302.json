@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C301-r2-to-RE-C302",
+  "closed_cycle": "RE-C301",
+  "next_cycle": "RE-C302",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C301-r2-close.md",
+  "review_sha256": "b6c2c950340d49c56d415d569a98e9512f6eb587fb1d057a7473375d626277a3",
+  "next_plan_sha256": "ee9ef276eac38f2c201beba7e33450024e7e2b3de9dfa295d1bdec6841f2ca77",
+  "global_plan_sha256": "8f412f33e06fc87f09068f4b0ff4519365a286d7e285262947744ef0f6ea4b58",
+  "user_actions_sha256": "a71ca1b6c9af4801f97f46c4046647a8336f2cf6fc25776d0f9fc69572c32660",
+  "reports_sha256": "4e1b308846b6ff60be4b900c6c67d2abba5ae36f71fe0ced4654ae624ea0c43f",
+  "closure_path": "reviews/archive/RE-C301/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C301/task-plan-r2.md",
+      "sha256": "1e59980b5f9a7c00aa451ed33fd9f4c0ce68b21e1db7d422da82dd4786645fad"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C301/iteration-reports.md",
+      "sha256": "619c6c4786f18fee7354351c3b5ae66e5f9d3bb7b17049169e860fe0b1c99b5e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C301/closure.json",
+      "sha256": "43d54f613ed4547e0bdab866ee4b8cb561eab3f1c99121a9e3ba6339255cdd59"
+    }
+  ],
+  "iteration_range": [
+    2164,
+    2165
+  ],
+  "preserved_iterations": [
+    2164,
+    2165
+  ],
+  "next_iteration": 2166,
+  "next_review_by": 2168,
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "d895e3b9b82f5c8eed81bbf504c348724685f2f28e68653abf9eaf301f8e4948",
+  "reporter_inputs_path": "reviews/archive/RE-C301/reporter-inputs.json",
+  "reporter_inputs_sha256": "7ee186574d631e28053dae7bdef5c0e82652915c53fbea9bc4958bc7f107d04d",
+  "application": "Parent verifies specialist execution and transition, aligns factual STATE, activates C302, then dispatches one verified C301 reporter with fresh recorded_utc and acknowledges before Iteration2166."
+}

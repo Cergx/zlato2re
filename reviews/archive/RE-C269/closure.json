@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C269",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2083,
+  "review_baseline": 2084,
+  "review_budget": 3,
+  "iteration_range": [
+    2084,
+    2085
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2084,
+    2085
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2084,
+      "iteration_id": "Iteration2084",
+      "cycle_id": "RE-C269",
+      "started_utc": "2026-11-17T11:41:18.125108+00:00"
+    },
+    {
+      "iteration": 2085,
+      "iteration_id": "Iteration2085",
+      "cycle_id": "RE-C269",
+      "started_utc": "2026-11-17T12:03:21.761986+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2084,
+      "iteration_id": "Iteration2084",
+      "cycle_id": "RE-C269",
+      "outcome": "completed",
+      "body_sha256": "455a36e8872ebc34f59021b8dcff1b811818268ef7757c8152798a1ac4fd54a5"
+    },
+    {
+      "iteration": 2085,
+      "iteration_id": "Iteration2085",
+      "cycle_id": "RE-C269",
+      "outcome": "completed",
+      "body_sha256": "920ac7f32ed37a322afc66b77d2a44ec8f642ac50713ebe6b802945339967a88"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [
+    2085
+  ],
+  "final_interval_iteration_ids": [
+    2085
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "PARTIAL: held companion code0/exact outward/P55 read-only preview/return/no duplicate/code1/real Player-preparation recovery/Restart fresh play supported PORT_ONLY. R2 fixes visible preview overflow and settles expanded value/scene observations. Original Player/internal selector identity proof remains incomplete; close without extension or proof-only successor.",
+  "criteria": {
+    "1": "supported at finite PORT_ONLY gameplay/readout/usable preview scope",
+    "2": "returned route/no duplicate/value continuity supported; full original object-identity observation incomplete",
+    "3": "reached preparation exact restore/immediate same Take retry/Restart/fresh/settled visible controls supported; named Player/internal selector identities incomplete"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C269/task-plan-r2.md",
+      "sha256": "1ac2aa2a779920ae65e52ba65af000d9b4464c07640cf85ec22c181dc6293288"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C269/iteration-reports.md",
+      "sha256": "22c0ed42a5aba9e22cc3f1ab03a7a79cc061ca8cfd3d7dae8137c43fa2f8e0b6"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C269/global-plan-before-close.md",
+      "sha256": "3d7a105b6397da157811748eccc7dae6576f4fa986ea7100a8ef7fe2665c859b"
+    },
+    {
+      "path": "reviews/archive/RE-C269/user-actions-before-close.md",
+      "sha256": "1185851715a56e1ea6dff3d46da4d596499daadbb789d015e562dd42bcebfaa5"
+    }
+  ],
+  "review_path": "reviews/review-RE-C269-r2-close.md",
+  "review_sha256": "9d15b9f718d0c03eef54160c1e4c5f714ca5b9d815a6bac41c448bc07fc075ff",
+  "verification_path": "reviews/archive/RE-C269/reviewer-verification-r2.json",
+  "verification_sha256": "6325572d81072d28a94504fd36f8e76322c3e4794c6c28e5278d626af6eb40e9",
+  "successor": {
+    "cycle_id": "RE-C270",
+    "revision": 1,
+    "type": "graphical companion position persistence and resumed reunion",
+    "global_milestone": "G5",
+    "baseline_iteration": 2085,
+    "review_baseline": 2085,
+    "N": 4,
+    "task_plan": {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "d8849b671714dba3a8e29c59baa891ac3b08b86e4a03b7da162e08ec8b0e1000"
+    }
+  },
+  "successor_next_iteration": 2086,
+  "successor_review_by": 2089,
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-17T12:09:58.080955+00:00"
+}

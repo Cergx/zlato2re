@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C452-to-RE-C453",
+  "closed_cycle": "RE-C452",
+  "next_cycle": "RE-C453",
+  "workflow_observation": {
+    "active_cycle": "RE-C452",
+    "revision": 1,
+    "N": 2,
+    "review_baseline": 2574,
+    "counted_iterations": 2,
+    "iteration_ids": [2575, 2576],
+    "starts_since_review": 2,
+    "remaining_in_cycle": 8,
+    "unfinished": [],
+    "reporting": null,
+    "decision": "review_due",
+    "next_iteration": 2577,
+    "stop_marker_present": false
+  },
+  "preimages": {
+    "task_plan": {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "archive": "reviews/archive/RE-C452/task-plan-r1.md",
+      "sha256": "1436e86d44f2bb590e7d8765a5d69f61c654cd35e7b17f53fc6a384940e783f9",
+      "byte_identical": true
+    },
+    "reports": {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "archive": "reviews/archive/RE-C452/iteration-reports.md",
+      "sha256": "07af14420644935a019a02fc589158e15310c72da7194361749bed660ee54299",
+      "byte_identical": true
+    },
+    "global_plan": {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "86bd8b0e1e223d31fbc94034a6f40b629111dabf1a52de0302820b813800ac0b"
+    },
+    "user_actions": {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "efb69a8b46e80765a2d1dcee2ff8c6ac12f6978c8dd6e9c875eefb6ef55fce60"
+    },
+    "history": {
+      "path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+      "sha256": "f17bc8db57282a215a172315b50e6d4b24307b81e30d715a9e41efb0263c366c"
+    },
+    "state": {
+      "path": "AUTONOMOUS_RE_STATE.md",
+      "sha256": "7392a3bccca6e13fd1236de56543648e6fb8a34a5a54ca46909d2a20b5762f58",
+      "edited_by_strategist": false
+    },
+    "workflow_status": {
+      "path": "reviews/workflow-status.json",
+      "sha256": "b74bf7e087dd081b78ec378a75070811fa3011d1b79612db21f53ffe53914b22",
+      "edited_by_strategist": false
+    }
+  },
+  "archive_verification": "cmp and SHA-256 confirmed byte identity for the final r1 plan and active REPORTS before replacement; both canonical report-body hashes match the stripped UTF-8 finish bodies.",
+  "protected_path_verification": "automation.host_paths.assert_writable_target accepted every planned owner/archive/receipt path inside project_root and outside configured authoritative/legacy roots.",
+  "accounting": {
+    "cycle_started_iteration_ids": [2575, 2576],
+    "outcomes": {"2575": "completed", "2576": "partial"},
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 8
+  },
+  "decision": "close_partial",
+  "acceptance_scope": "Narrow production-Tk Restart clearing, post-Restart refusal preservation, Close/reopen and distinct fresh inventory continuity; valid same-Toplevel post-Restart Load and strict full provenance are not accepted.",
+  "reports_reset_performed": false,
+  "activation_performed": false,
+  "reporter_dispatched": false
+}

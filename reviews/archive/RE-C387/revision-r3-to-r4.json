@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C387",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2377,
+  "review_baseline": 2384,
+  "review_budget": 1,
+  "iteration_range": [2378, 2384],
+  "counted_iterations": 7,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 3,
+  "cycle_started_iteration_ids": [2378, 2379, 2380, 2381, 2382, 2383, 2384],
+  "final_interval_iteration_ids": [2383, 2384],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2378": "partial",
+    "2379": "partial",
+    "2380": "partial",
+    "2381": "partial",
+    "2382": "partial",
+    "2383": "partial",
+    "2384": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2378, "iteration_id": "Iteration2378", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "b286051690b9da41833eddb45c8efb315230588957c2dec1206bc952774d3c3c"},
+    {"iteration": 2379, "iteration_id": "Iteration2379", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "fe07631247db408c6d0c507421c3f01e7703df95244b8e28b24a37bc0d13ab5c"},
+    {"iteration": 2380, "iteration_id": "Iteration2380", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "26e52b346fe8db6bb863533fd772246d89426885a1ad1c12a4721837d4675018"},
+    {"iteration": 2381, "iteration_id": "Iteration2381", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "4c15bc9501fd8556f49d0ee67dc7e217ce5a22affaa881f34d1d93c27b065acf"},
+    {"iteration": 2382, "iteration_id": "Iteration2382", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "e87bce78fd0a9c538d3357056a13c2e65489bc61cc621cd99be6887d28586e6d"},
+    {"iteration": 2383, "iteration_id": "Iteration2383", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "5eda849ca2c45f9f832c64020d697539bee45a6a1c466fe4e03984d4c883c3ef"},
+    {"iteration": 2384, "iteration_id": "Iteration2384", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "32f868d7882c58ddc7b9ef25dcaf9f9da641c581960f96baa7096b1f8a9269de"}
+  ],
+  "pre_revision_sha256": {
+    "task_plan": "489585667e60571c6b46af5a22e9116d50175f5e98c270e344e5786328ba583a",
+    "reports": "03d2c1838070e2e6126d0778b45d491d605e7ca2bb38637e8e9c20ea8065627e",
+    "global_plan": "2ca0d4d8ec57d7eddd92a041579ef4922ad2f512217c4018a0da0113d270044c",
+    "user_actions": "292b7aa46b6945eab96f44aecf8432f6956ef6d63d52e64aa8a69c5a833edd3f",
+    "global_plan_history": "4873b678d1b0ebeb4cfce1d401a8816063fd808d21f74917f9ae877a28441f75"
+  },
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C387/task-plan-r3.md", "sha256": "489585667e60571c6b46af5a22e9116d50175f5e98c270e344e5786328ba583a"},
+    {"kind": "reports", "path": "reviews/archive/RE-C387/iteration-reports-r3.md", "sha256": "03d2c1838070e2e6126d0778b45d491d605e7ca2bb38637e8e9c20ea8065627e"}
+  ],
+  "evidence": {
+    "2383": {"path": "evidence/product-iteration-2383.json", "sha256": "a8c7cca1a64d13eef351adb807c56c3676b34d8064aafd9c0eb6624108273b72"},
+    "2384": {"path": "evidence/product-iteration-2384.json", "sha256": "c7c863a64c1b493bcf14aecfa5451101ccbaf5dede739ebf3bc05e223f7b6f52"},
+    "finish_2383": {"path": "runs/iteration2383-c387/finish-body-r3.md", "sha256": "159fbee6c4976190ad1563d3dcd6716004612d1b316872d9974c8a8131a7587d"},
+    "finish_2384": {"path": "runs/iteration2384-c387/finish-body-r3.md", "sha256": "842281538e0cad73020dfe6a91f6230625488dd94a2835f9d1b47ab014f9007a"},
+    "final_manifest": {"path": "runs/c255-acq-20261128T140333Z-13460-236300/c387-marker-retarget/manifest.json", "sha256": "d9d0b889050eecbf1db42e1d51b934ec2834f0b551e2bd9bef3489469a0c4c68"},
+    "current_test": {"path": "tests/test_c387_marker_retarget.py", "sha256": "c6aaf07e961dbdd5458a848f84e20d019ead048e8c855b0796a7cc1925408c91"}
+  },
+  "corrections": "R3's seven runtime sentinels pass and both recorded regressions pass. Acceptance remains false: retry/close snapshots are only serialized, stale compares only progress/markers, the fault comparison is partial, and the snapshot omits full token events/goal and other declared boundaries. The manifest has four marker-action labels, hardcoded gameplay argv rather than actual child argv, five pre/post source/fixture pairs but no paid2/packaged pre/post pairs, and no stream paths/final manifest path/sentinel counts/explicit restoration record. Start2384 was an integration regression despite its conditional-defect authorization. Canonical reports, evidence and finish bodies remain verbatim.",
+  "successor": {
+    "cycle_id": "RE-C387",
+    "revision": 4,
+    "global_milestone": "G2",
+    "N": 1,
+    "baseline_iteration": 2377,
+    "review_baseline": 2384,
+    "next_iteration": 2385,
+    "review_by_iteration": 2385
+  },
+  "review_path": "reviews/review-RE-C387-r3.md",
+  "review_sha256": "097f9e44c6a61cd18dc8333294a26d9350a01cba7e11bc854c1a980cf2fcf13a",
+  "reporter_required": false,
+  "reports_reset": false
+}

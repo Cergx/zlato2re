@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C584",
+  "transition_receipt": "reviews/transitions/RE-C584-to-RE-C585.json",
+  "dispatch_only_after": "Default independently verifies and binds the strategist bridge, verifies the receipt, aligns the sole STATE NEXT at 2679 and activates C585 for accounting only. Dispatch exactly one C584 reporter with fresh parent-clock recorded_utc; verify and acknowledge it or keep it pending. No C585 result or prior redispatch. Stay paused.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {"path":"reviews/archive/RE-C584/closure.json","sha256":"d03a697e5b6077052a00781216c14173d18d2b3910b49fa0c9cfaeea23fe0954"},
+    {"path":"reviews/review-RE-C584.md","sha256":"653012e1fb8bdd73644a0dec0ab5f4aebf77eeb0d86037bd5a0c2d63362a2b01"},
+    {"path":"reviews/archive/RE-C584/task-plan-r1.md","sha256":"ff0888c72387ccade549e63fb40c441971f3392710e109fcea6ef3e95c2a0ca2"},
+    {"path":"reviews/archive/RE-C584/iteration-reports.md","sha256":"7cf3735ea01a91c58589de36ab5f6a5ad8706a35a0eb9d846a106a7f949c93fa"},
+    {"path":"evidence/product-iteration-2679.json","sha256":"4d1d7d14b755ea2116657e393261230e371ff069af3d3598be24ef6db91ad541"},
+    {"path":"runs/iteration2679-c584/live/result.json","sha256":"1e880387de98c445ff63b41f9f44a8ca0374b7ed9d8067de1f463819244a5421"},
+    {"path":"runs/iteration2679-c584/live/turn-observer/hits.jsonl","sha256":"3abb12db3bc3cf19050d8a52b46a05925ff8a078a8e0df97a0c4ea6f3fce5699"},
+    {"path":"runs/iteration2679-c584/offline.log","sha256":"16cfe378ed4ba08066eb9266eb3f194aaa75ac8f600205008fee4d769f5a351d"},
+    {"path":"runs/iteration2679-c584/build-pins.json","sha256":"50d1a96425ef98dff006ad2ea0c6f2d93c1f206cc4dde3a6fa46b62ba3d2667c"}
+  ],
+  "required_report_content": [
+    "One short Russian result: C584 r1/G3 closed partial at 1/1 (2679); link the review and evidence.",
+    "Game-confirmed separately: one launch, three menu/load clicks and one Space; slot1 load, combat entry and worn frame. Turn observer refused concurrent DebugActiveProcess attach before READY; zero shots and no hero-turn confirmation or retaliation join. Saves and checked settings unchanged; no HKCU writes recorded, game left open per order.",
+    "Offline only: sequential observers, 14 replay branches, battery zero failures, rebuilt run-file pins match. Manifest flags automation/host_paths.py as different from HEAD; do not claim a clean shared tree or live handoff. No new port gameplay, admission, PORT_ONLY behavior, parity or measured speedup.",
+    "Work through canonical finish and closing-to-ready are separate measurements; quote both from the transition receipt. The latter excludes activation and reporting. Use fresh parent-clock recorded_utc from the assignment verbatim.",
+    "Then C585 administrative pause at 2679: both baselines 2679, schema-only N1, no starts, sessions, carry-over, own result, retries, relaunch, provocation, successor execution or /loop. Prior acknowledgements stand."
+  ]
+}

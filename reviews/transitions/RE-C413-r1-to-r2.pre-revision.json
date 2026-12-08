@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_preimage",
+  "cycle_id": "RE-C413",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "state_high_water": 2453,
+  "review_status": null,
+  "review_agent_id": null,
+  "review_assignment": "runs/iteration2453-c413/review-assignment.md",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "pre_revision_sha256": {
+    "task_plan": "07c055d80e25caa9ca8ca6eee7eb3695578cdfa9f44725932f87fc0bae0463cb",
+    "reports": "0a4b733b98a71c75870d75ce3a7a9a921ce3b5bce1d51794a26ce5b530e86cae",
+    "global_plan": "ba82825a9ebb112d996cc99b7f9fe08a871ddde51017f9715c1334c68aad896f",
+    "user_actions": "f05a9476836f47c099ea798978a451b8d083f209e0eb2e584486d6fa8ee05e39",
+    "global_plan_history": "7df6ce2d3dcfc449e49e959900c7a79ca75a91c3af83a474fca6928b7ebb1fd6"
+  },
+  "planned_archives": {
+    "task_plan": "reviews/archive/RE-C413/task-plan-r1.md",
+    "reports": "reviews/archive/RE-C413/iteration-reports-r1.md",
+    "closure": "reviews/archive/RE-C413/revision-r1-to-r2.json"
+  },
+  "accounting": {
+    "baseline_iteration": 2452,
+    "superseded_review_baseline": 2452,
+    "superseded_review_budget": 3,
+    "final_interval_iteration_ids": [2453],
+    "review_baseline": 2453,
+    "review_budget": 2,
+    "iteration_range": [2453, 2453],
+    "counted_iterations": 1,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 9,
+    "cycle_started_iteration_ids": [2453],
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "outcomes": {
+      "2453": "partial"
+    }
+  },
+  "artifact_correction": {
+    "path": "runs/iteration2453-c413/manifest.json",
+    "sha256": "dfd479b18687efd9871cec7f25df1f740abf7c90a6d1263a1c1335722a6d35d0",
+    "correction": "The real child stdout reports the exact entry, 91-step arrival, two page4648 opens and one tribe-effect record on each reply4649 close. The structured observed entry/steps/page/reply/effect fields are hardcoded by the test rather than parsed from the child. The artifact has no refusal-boundary or dialogue before/after state pairs, blocked-entry or Restart evidence, resource hashes, stream hashes or complete product hashes. Preserve the artifact and immutable finish body unchanged."
+  },
+  "workflow_note": "reviews/workflow-status.json currently has review:null and decision:execute. The parent must bind and independently verify this specialist execution before applying the revision; do not infer a pending review from this preimage."
+}

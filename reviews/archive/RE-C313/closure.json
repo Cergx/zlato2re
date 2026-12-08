@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C313",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2181,
+  "review_baseline": 2181,
+  "review_budget": 3,
+  "iteration_range": [
+    2182,
+    2182
+  ],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2182
+  ],
+  "final_interval_iteration_ids": [
+    2182
+  ],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {
+    "2182": "completed"
+  },
+  "outcome": "PARTIAL PORT_ONLY: both initial left-click live-row refusals are contained; identical priest and exit clicks recover through offered play. The two refusal/arrival criteria remain incompletely observed.",
+  "criteria": {
+    "1": "Partial: reached actor refusal, retained checked projection and same-click priest5224/568. Player/photo identity and full hit rows/geometry not compared; source already selects clicked actor.",
+    "2": "Partial: reached exit refusal and same-click positive progress, one l1_1 handoff and guardian2237/2238 with bracelet1019×1 and diary root482. Consumed entry source-bound, not sampled; post-reply diary body and full hit/identity joins unacquired.",
+    "3": "Supported: both initial row calls contained; select-only right-click, stale/ambiguous and live planner/arrival validation unchanged in diff; both retries play."
+  },
+  "limits": "Generated/programmatic Tk on one earned route; immediate post-focus/per-delivery OS checks incomplete. No native/captured/physical parity or earlier promotion. Optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C313-r1-close.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C313/task-plan-r1.md",
+      "sha256": "02d963db3e6760e1d78ed825eb2d333ccb95a5ac3a0e99a267ce1e11bf6f735b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C313/iteration-reports.md",
+      "sha256": "15ed5d2ba1807f59d61499413f17d830a781ae4de93590af781b600e884dff41"
+    }
+  ],
+  "successor": {
+    "cycle_id": "RE-C314",
+    "revision": 1,
+    "baseline_iteration": 2182,
+    "N": 3,
+    "type": "Calculated Journey bounded exit-approach planning"
+  }
+}

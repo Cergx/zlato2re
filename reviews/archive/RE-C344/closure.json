@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C344",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2224,
+  "review_baseline": 2224,
+  "review_budget": 4,
+  "iteration_range": [2225, 2225],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2225],
+  "final_interval_iteration_ids": [2225],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "outcomes": {"2225": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: the ordinary earned-paid CLI reaches P251, selects offered reply 13484 and consumes its committed repeat scalar on page 13500; the full before/after request comparison is not retained and the deeper amulet branch is not delivered.",
+  "criteria": {
+    "1": "Held CLI argv/stdin, exact packaged palace mask, 145-step P251 walk, placement/member and the offered withdraw reply are observed with no P253 interaction or seeded pass. Fixed ordinal with emitted mapping, not dynamic route discovery.",
+    "2": "13484 commits L11_Turbern_King_povtor=1.0 and a same-session Open reaches 13500 [13496,13501]. Paid owner/recipient and Colonel/P551 agree with the earned document; post-route requests are empty, but no pre-route live request sample. Paid2 bytes unchanged.",
+    "3": "Not the fallback verdict for the successful withdraw/reopen route. The distinct amulet leg reportedly refuses 0x07000003 (WD_TitlesAndLoadArea); pinned audience stdout does not include a refusal trace. No amulet or quest install observed."
+  },
+  "limits": "No native/captured or graphical/physical-input coverage, new product code, pass grant, amulet acquisition or general palace/quest progression. Optimization unmeasured.",
+  "review_path": "reviews/review-RE-C344.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C344/task-plan-r1.md", "sha256": "fa77b583714b936057ba41ca7d6516096c1f1cbbed79f7aa0733c0c0bc120e6c"},
+    {"kind": "reports", "path": "reviews/archive/RE-C344/iteration-reports.md", "sha256": "490c9ce9a38325eae89768987ce08ff473c8a5d6851085aadc3274e6434c9743"}
+  ],
+  "successor": {"cycle_id": "RE-C345", "revision": 1, "baseline_iteration": 2225, "N": 4, "type": "Royal amulet branch and authored handoff", "global_milestone": "G4"}
+}

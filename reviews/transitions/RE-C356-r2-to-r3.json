@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C356-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C356",
+  "next_cycle": "RE-C356",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2248,
+  "review_by_iteration": 2249,
+  "next_iteration": 2249,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 2246,
+  "iteration_range": [
+    2247,
+    2248
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2247,
+    2248
+  ],
+  "review_path": "reviews/review-RE-C356-r2.md",
+  "review_sha256": "0184f6c19c2412f7dde3642f9894591e50626be1b2ec4a14f81d46932404208d",
+  "disposition_path": "reviews/archive/RE-C356/revision2-closure.json",
+  "disposition_sha256": "c17fa14370aea0b0e5ab04ce48746cb35612879d033405530e4cbc8787100ad6",
+  "next_plan_sha256": "b946e2d1f603fd22c50d4c41691fdfe649b3ccf144d493b3ce5f6a8416dadd69",
+  "global_plan_sha256": "ebebb8c0b26c69fb2f5385b954beaff8efe0458117677dd9f9a3e9ab47313680",
+  "user_actions_sha256": "149e6f3ee68f3887b5c7ec49b5ad476ce553e0cf96b76eb72ab2e628ecbe22b6",
+  "reports_sha256": "e4271a82f9bf99c57b7cd4116b1848d29b367135837eef3bee3e8adb9d68db22",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "46e976c95bb5e850ccbb7019083870956a8139a585ae570981f02ef7be6d29df",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C356/task-plan-r2.md",
+      "sha256": "f167c2b59cdcd05f51ff636f4372567a55d90f67ecc9b75661f78826298dd33e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C356/iteration-reports-r2.md",
+      "sha256": "56d68c79a9a1199bebe2c0040b6c2028b03dfbc0b65bfc85ab1e4d52eb26251f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C356/revision2-closure.json",
+      "sha256": "c17fa14370aea0b0e5ab04ce48746cb35612879d033405530e4cbc8787100ad6"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C356-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "8f20c430fcf052b149490ca8a61c11e28e097026c7629deefc877a5c3938fd06",
+  "parent_required": "Independently verify and bind the bridge run, run verify-revision, align factual STATE/NEXT, then apply revise. No activation, reset or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2248 and the two completed records. Correct 2248: the second destination SEF read failed during named-entry resolution, not post-entry D551 validation; the earlier refusal and same-handler retry through D551, wrong edges and actual walk refusal remain observed. Sole Current NEXT: RE-C356 r3/G4/N1 — next and review by 2249: fault the D551 destination-validation SEF read after exact entry resolution, then retry the identical command through played D551 (PORT_ONLY)."
+}

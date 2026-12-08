@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C275",
+  "revision": 2,
+  "mode": "read-only retained source/artifact review; no game/debugger/tests/builds/agents/git mutation",
+  "stage_path": "runs/c255-acq-20261117T143411Z-7644-665000/exit-marker-shots/stages.json",
+  "stage_sha256": "0b233326b35bd07298c938239069c34107e32dee0691d683b1585f36725d0d13",
+  "stage_count": 13,
+  "stage_names": [
+    "start",
+    "ground_moved",
+    "after_blocked_ground",
+    "open_ground_refused",
+    "open_after",
+    "earned",
+    "earned_ground_retry",
+    "after_exit_fault",
+    "arrived_l1_2",
+    "ground_l1_2",
+    "arrived_l1_1",
+    "guardian",
+    "fresh"
+  ],
+  "receiver_keys": [
+    "actor_choice",
+    "actor_selector",
+    "calculated_diary",
+    "calculated_diary_rows",
+    "checkpoint_identity",
+    "choice_buttons",
+    "choice_frame_id",
+    "closed_kind",
+    "committed_overrides",
+    "current_owner",
+    "delivery",
+    "exit_choice",
+    "exit_selector",
+    "ground_goal",
+    "identity",
+    "last_reply",
+    "markers_detached",
+    "page",
+    "party",
+    "party_result",
+    "photo_id",
+    "player_id",
+    "published",
+    "quest_requests",
+    "replies",
+    "resumed",
+    "retired_header",
+    "scene_id",
+    "script_owners",
+    "view_id",
+    "walker"
+  ],
+  "retained_comparable_pairs": [
+    {
+      "before": "ground_moved",
+      "after": "after_blocked_ground",
+      "projection": "receiver",
+      "equal": true
+    },
+    {
+      "before": "open_ground_refused",
+      "after": "open_after",
+      "projection": "receiver",
+      "equal": true
+    }
+  ],
+  "earned_receiver": {
+    "current_owner": {
+      "items": [
+        {
+          "amount": 1000,
+          "item_reference": 812,
+          "kind_u32": 18,
+          "raw_flags": 3221225472,
+          "stack_limit": 100000000,
+          "technical_name": "MON_1_0_1"
+        },
+        {
+          "amount": 1,
+          "item_reference": 1019,
+          "kind_u32": 25,
+          "raw_flags": 40,
+          "stack_limit": 1,
+          "technical_name": "QST_1_0_51"
+        }
+      ],
+      "person_name": "Hero",
+      "provenance": "calculated fresh Hero owner from scripts\\inventory\\hero_items.inv; PORT_ONLY seed=12345",
+      "rng_state_after_fill": 1255958651,
+      "world_level": 0
+    },
+    "committed_overrides": {
+      "Kotar_povtor": 1.0,
+      "L1_Svetlograd_s1_MainQuest": 1.0
+    },
+    "quest_requests": [
+      {
+        "command_id": 117440516,
+        "reference": "road"
+      },
+      {
+        "command_id": 117440513,
+        "reference": "road",
+        "stage_reference": "road_1"
+      }
+    ],
+    "calculated_diary": {
+      "pending": [],
+      "roots": [
+        {
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "end_date_words": null,
+          "flag_word": 1,
+          "key": 482,
+          "selector": 255,
+          "value_word": 0
+        }
+      ]
+    },
+    "calculated_diary_rows": [
+      {
+        "date_text": "11.05.1124",
+        "descriptions": [
+          "Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. "
+        ],
+        "key": 482,
+        "partition_word": 0,
+        "title": "Дорога в Марвию"
+      }
+    ]
+  },
+  "source_files": [
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "sha256": "3ecc4a579b49ae588cec5ea4456a44a813191d40694cf2d17da261242482226a"
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "cf27289e2e61a5f9f2d69c35e4bc88120dec0009c1a7f8814d3694400a6f196f"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "d29e3bb9cf42f3e237cfbea7808ce4e98a35e00474ea1a3ecd691b7e175927a5"
+    }
+  ],
+  "live_assertions_source": "tests:5490-5495,5538-5547,5551-5561,5575-5594,5664-5669,5672-5685: detached receiver equality; exact walk_run restoration before raise and immediate identical retry after earned progress",
+  "gaps": [
+    "No marker collection identity: markers() makes a new list and receiver records only item identities/contents.",
+    "Empty choice frame identity is None whenever choices() is empty; actual existing empty frame can be replaced undetected.",
+    "No retained before/after receiver pairs for outside/open-ground/ambiguous/stale or ground fault; local assertion variables not serialized. Recorded earned then earned_ground_retry skips fault boundaries.",
+    "Real plan result/runs and reached callable event are not retained; source proves ordering and parent reports successful scenario."
+  ],
+  "inspected_images": [
+    {
+      "path": "runs/c255-acq-20261117T143411Z-7644-665000/exit-marker-shots/01b-ground-moved.png",
+      "sha256": "5c65dd5f8b86639b28b8bdee3f0d79f1b8997690b84849d0275cc9adcfdef7be"
+    },
+    {
+      "path": "runs/c255-acq-20261117T143411Z-7644-665000/exit-marker-shots/02b-arrived-l1_2-ground.png",
+      "sha256": "550305e2c50dbec6d9e6cd962f16c3e6d029570484022eb6f0457886b36ccb94"
+    }
+  ],
+  "parent_verification": {
+    "changed_scenario_seconds": 22.768,
+    "affected_three_seconds": 73.428,
+    "full_suite": "not rerun"
+  },
+  "optimization": "UNMEASURED"
+}

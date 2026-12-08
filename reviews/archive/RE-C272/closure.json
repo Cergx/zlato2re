@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C272",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2089,
+  "review_baseline": 2090,
+  "review_budget": 3,
+  "iteration_range": [
+    2090,
+    2091
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2090,
+    2091
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2090,
+      "iteration_id": "Iteration2090",
+      "cycle_id": "RE-C272",
+      "started_utc": "2026-11-17T13:13:48.131641+00:00"
+    },
+    {
+      "iteration": 2091,
+      "iteration_id": "Iteration2091",
+      "cycle_id": "RE-C272",
+      "started_utc": "2026-11-17T13:21:13.597377+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2090,
+      "iteration_id": "Iteration2090",
+      "cycle_id": "RE-C272",
+      "outcome": "completed",
+      "body_sha256": "87c92a3b1dccb81b6f2b32e22374a46a401422111c92cc5130c7df6e4f9c98a1"
+    },
+    {
+      "iteration": 2091,
+      "iteration_id": "Iteration2091",
+      "cycle_id": "RE-C272",
+      "outcome": "completed",
+      "body_sha256": "a1fb3fa7ace88814a178b9e477fbeb0068ebf8c61d524a8f4f9e8e680f1ea342"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [
+    2091
+  ],
+  "final_interval_iteration_ids": [
+    2091
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "PARTIAL: earned returned-commander A/B exact restoration and distinct graphical passive resume/continuation/Restart supported PORT_ONLY. Reached live-A/B-decode fault and four finite equal pairs useful; requested decoder input/scalar record, actor actual selection/receipt object-identity boundary and child Inventory after7650 absent. Close now; no extension/proof-only successor.",
+  "criteria": {
+    "1": "supported finite PORT_ONLY",
+    "2": "substantive supported; post7650 actual Inventory agreement unretained",
+    "3": "partial; exact missing record/identity scope in final review"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C272/task-plan-r2.md",
+      "sha256": "89709d6b30411ad5449670d4638431fc9c226f80acfdb1f57affe66453db4c46"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C272/iteration-reports.md",
+      "sha256": "2301029283a402ddd7b30d84689aec3ee133bd35992b94c36da6423a1e90927b"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C272/global-plan-before-close.md",
+      "sha256": "75e6eb1b429c5e48b1e894d88a23c60736b876c58f0af90561e0aa9da215122e"
+    }
+  ],
+  "review_path": "reviews/review-RE-C272-r2-close.md",
+  "review_sha256": "74f582e9327c914889eabcfe701a4088fda3f139d25b1b956968805b499bfed6",
+  "verification_path": "reviews/archive/RE-C272/reviewer-verification-r2.json",
+  "verification_sha256": "f7e46f9e2743027b34968d4300f58560b05369003e9fd58a22652f09afebfffb",
+  "prior_revision_archives_preserved": true,
+  "successor": {
+    "cycle_id": "RE-C273",
+    "revision": 1,
+    "status": "active",
+    "type": "scene-visible shared journey actor interaction",
+    "global_milestone": "G2",
+    "baseline_iteration": 2091,
+    "review_baseline": 2091,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C272-r2-close.md",
+    "next_iteration": 2092,
+    "review_by_iteration": 2095
+  },
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-17T13:27:07.868212+00:00"
+}

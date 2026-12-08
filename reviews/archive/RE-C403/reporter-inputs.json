@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C403",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify and activate RE-C404. Parent supplies a fresh recorded_utc; verify and acknowledge one RE-C403 result before begin2435.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C403-r1.md",
+      "sha256": "9c64d4e05113316b7d7e57ff125f390c49ab8be08eb7367fbd53d9f7a5823556"
+    },
+    {
+      "path": "reviews/archive/RE-C403/task-plan-r1.md",
+      "sha256": "29f7042b5c3f2eae17fb04d2162191df902e4b2f1dce026611964813197484f6"
+    },
+    {
+      "path": "reviews/archive/RE-C403/iteration-reports-r1.md",
+      "sha256": "9528530030405abc37d91d12db99bf87e7f89c9052e87447fc97f191d9f5bc7c"
+    },
+    {
+      "path": "reviews/archive/RE-C403/closure.json",
+      "sha256": "adf710f097a94ad5587dd783a53b1cdd6dc38fdc68478da1c9942a7457099458"
+    },
+    {
+      "path": "evidence/product-iteration-2432.json",
+      "sha256": "e726e1b251d760b4fa00068acb46e9bd298694034c6986c0e30daa98ee5ada0e"
+    },
+    {
+      "path": "evidence/product-iteration-2433.json",
+      "sha256": "6163fc1736b8430d98b86228cc3cce44d62305eaf395c019da75a970d72c8d8f"
+    },
+    {
+      "path": "evidence/product-iteration-2434.json",
+      "sha256": "2a23897cac461553c91dc45d527222a4c8bae4a54df394d97999661a287a1f84"
+    }
+  ],
+  "required_report_content": [
+    "RE-C403 final r1 CLOSED PARTIAL (PORT_ONLY); three canonical partial starts/reports2432–2434 count (3/10); link reviews/review-RE-C403-r1.md.",
+    "In the earned production L3_3 viewer under mocked mainloop, the P333 route opened page1283, chose reply10721 to page544, committed shantazhist_povtor=3.0, reopened page4648 and chose reply4649; the close carried exactly one set-tribes-relation and p344 podstrekatel_povtor=3.0 remained.",
+    "First missing predicate: L3_3 open uses L3_1 save/session inputs but reply uses RL_5, so same-session owner/ledger/request continuity is unproven. Observer callbacks were called directly; exact start/per-step/blocked-rollback, bound controls, title/status, callback/teardown and a fresh joined artifact remain unaccepted.",
+    "No native world/save mutation, native/captured/graphical parity or measured optimization. Next RE-C404 r1/G2/N2 binds one L3_1 input snapshot and drives the actual production controls with complete joins. No user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C403-to-RE-C404.json"
+}

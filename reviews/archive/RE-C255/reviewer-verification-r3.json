@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C255",
+  "revision": 3,
+  "review_iteration": 2055,
+  "recorded_utc": "2026-11-16T06:54:45.851172+00:00",
+  "method": "Read-only source/artifact joins and retained PNG inspection; no game/tests/build/research/agents.",
+  "checks": {
+    "earned_to_arrival_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "earned_to_loaded_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "earned_to_priest_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "passive_join": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true,
+      "walker": true
+    },
+    "post_priest_join": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true,
+      "walker": true
+    },
+    "restart_state": {
+      "page_free": true,
+      "origin": true,
+      "empty": true
+    },
+    "restart_after_save_state": {
+      "page_free": true,
+      "origin": true,
+      "empty": true
+    },
+    "save_fault_equality": {
+      "equal": true
+    },
+    "exit_fault_equality": {
+      "equal": true
+    }
+  },
+  "document_byte_equal": true,
+  "artifact_identities": [
+    {
+      "path": "runs/tk-journey-c255-r3-save/boundary.json",
+      "sha256": "718583cf1801a9a881213495c6035fce84e2e5a68d5dd93db8a31135d36a41a7",
+      "bytes": 29945
+    },
+    {
+      "path": "runs/tk-journey-c255-r3-resume/boundary.json",
+      "sha256": "e927427707802a57ba9e958d33a631acca28e4e60acc71f758cbd68cbc74277b",
+      "bytes": 7264
+    },
+    {
+      "path": "runs/iteration2055-c255/journey-save.json",
+      "sha256": "0401d1cc5174b27c992c3200aa1ab0e086b6579281eef059ad44e318c3b0b56c",
+      "bytes": 2871
+    },
+    {
+      "path": "runs/iteration2055-c255/resume-explicit.json",
+      "sha256": "0401d1cc5174b27c992c3200aa1ab0e086b6579281eef059ad44e318c3b0b56c",
+      "bytes": 2871
+    },
+    {
+      "path": "runs/iteration2055-c255/invalid-profile.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "runs/tk-journey-c255-r3-resume/01-resume-destination.png",
+      "sha256": "16163335ca2d94143ae6871e9aa0049bb415346f379674dc52f7998f4594732a",
+      "bytes": 1298747
+    },
+    {
+      "path": "runs/tk-journey-c255-r3-save/01d-open-page-refused.png",
+      "sha256": "a8430eaaf5a82ae0a01d8c69d08c072fcab9370ff95f1b6fb25ff51b25238892",
+      "bytes": 409576
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "sha256": "575c6adbb17f104d090a0628501a433f4fd489b9e5f609d92d1312315d619596",
+      "bytes": 40755
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "bf4d3ab551f932377c40c5249ff1c87a645ff3a861e2ea93ff2337a44ec32164",
+      "bytes": 389670
+    },
+    {
+      "path": "evidence/product-iteration-2055.json",
+      "sha256": "a2b35b28d6d187e63ae45db893475d9218c915bcbb89fc473bde03e07f4da28e",
+      "bytes": 1941
+    }
+  ],
+  "acquisition": {
+    "recorded_utc": "2026-11-16T06:49:56.409572+00:00",
+    "idle_seconds_initial": 10390.219,
+    "idle_seconds_final": 10412.0
+  },
+  "remaining_gaps": [
+    "Writer test path Entry.delete/insert lines662-663 precedes next fresh gate666; resume named effects repaired.",
+    "Fixed r3 paths/unlink546-547 and664-665 remain destructive on rerun; reader consumes fixed artifacts from test order.",
+    "Invalid-profile refusal asserts state/bytes but not old PhotoImage/offered-choice identities; generic reason only; open-page pair measured jointly."
+  ],
+  "verdict": "revise_approach; same cycle r4/G5/N3; no closure/reset/reporter"
+}

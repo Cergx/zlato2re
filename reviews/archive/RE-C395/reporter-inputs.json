@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C395",
+  "kind": "cycle_result",
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the RE-C395-to-RE-C396 transition, aligns STATE and activates RE-C396. Supply a fresh parent-clock recorded_utc; verify and acknowledge the RE-C395 block before begin2409.",
+  "inputs": [
+    {"path": "reviews/review-RE-C395-r2.md", "sha256": "9a635b8b16b7da8aa3bfa2312de62293ce82b09c4159c8369116b1c9f81b16c9"},
+    {"path": "reviews/archive/RE-C395/task-plan-r2.md", "sha256": "641322fdb896863f5c19a6482d28b3c5e53998ea260c7e9f0db11ae18905579f"},
+    {"path": "reviews/archive/RE-C395/iteration-reports-r2.md", "sha256": "f813a2611aa7d6d9129baeda2a8d2d63de3d63df1931b16b3747c1efce311554"},
+    {"path": "reviews/archive/RE-C395/closure.json", "sha256": "438c8fac678ea7de74ab664334d445e52d44cf31a3ebb7910b87b2c48a69737c"},
+    {"path": "evidence/product-iteration-2407.json", "sha256": "55a823b1dde21cf8c6e33e632191c5b1c7401edeeb75fda59c9ffca341e728b6"},
+    {"path": "evidence/product-iteration-2408.json", "sha256": "9e44197dfb26875bff751e342f214a31dad76cf87bc8eea106241f783435e976"},
+    {"path": "runs/iteration2407-c395/finish-body-r1.md", "sha256": "7368045fdb023c0eca85a85fa5f10d9be6a51ad778e102bc2a3cf5eb33f1d4d3"},
+    {"path": "runs/iteration2408-c395/finish-body-r2.md", "sha256": "ff1af885e0c6babb0f92bbf0a95993313bfc325ef7f426dd50a40d6d90017527"},
+    {"path": "tests/test_c395_destination_context.py", "sha256": "5680597dcdef9942440766f0f25e14d15a8d60aa846a3ffa108253f5767fd279"},
+    {"path": "tests/test_c393_viewer_handoff.py", "sha256": "b503b9f541b0bdb802b2544d8819accd92a4b720bd1b213c45791dd1c2397e46"},
+    {"path": "tests/test_c393_exact_edge.py", "sha256": "989a0b100c6b6ab0a3ed83120276258e60bb3862dd85931a2b890db94d8752a4"},
+    {"path": "tests/test_travel.py", "sha256": "2e76a347f46b695bee91fa697580084121884a7639f8a0df75c03004b23ec59c"},
+    {"path": "replay/travel.py", "sha256": "7013d3254f7249acf6936299c816aa6eb0846b0a0b2f25c533d4a779a2a7a731"},
+    {"path": "replay/input_play.py", "sha256": "3c28383f2a59330e8a282e7e9843b4aeb1e16024a2090ca512d65a98c1e5a672"}
+  ],
+  "required_report_content": [
+    "RE-C395 final r2 CLOSED PARTIAL (PORT_ONLY): canonical partial starts/reports2407–2408 at2/10; final interval2408,1/1; link reviews/review-RE-C395-r2.md. R1 is superseded, not separately closed. No failed, interrupted or unfinished start remains.",
+    "The production T38 callback installed L3_2 scene/Player/entry/callbacks/viewport. The mocked-mainloop consumer stepped the installed Player, panned without moving it, and refused RL_5-pinned placed dialogue before mutation. Stale T38 trigger refusal and same-button valid retry remain; 14 focused tests passed in10.154s.",
+    "Acceptance remains partial: stale L3_1 seed/text/session-input injection with exact pre/post equality, complete declared snapshots/PID/argv/actions/streams/pre-post source-resource hashes, exact unrelated-population preservation and an actual current-area L3_2 page are unproved. person_count > 0 is not exact population preservation.",
+    "Native T38 receiver identity, hit-test, WD_LoadArea, L3_2 arrival and actor landing remain unobserved; no native/port differential was possible. C395 added no native gameplay.",
+    "Canonical report body hashes for2407/2408 are20cdad5f.../67ced2b4..., while current finish-body files hash7368045f.../ff1af885.... Preserve canonical markers verbatim; the closure records current hashes separately.",
+    "RE-C396 r1/G2/N3 is the successor: baseline/review baseline2408, next2409, review by2411. Bind a source-backed current-area L3_2 input producer and observe production movement/approach→one authored page/reply with stale/missing-input pre-mutation refusal, exact preservation, valid retry and complete provenance. Never borrow RL_5 state or invent a save.",
+    "Say explicitly that C395 was PORT_ONLY only: no native/captured/graphical parity, physical pointer, screenshot, generalized travel/save, installed quest/Diary, P55/Vega/Konal, commerce, equipment/combat or whole-game completion. Optimization UNMEASURED. G2/G4 and the whole project remain PARTIAL/incomplete. No user action is required for RE-C396; a future native T38 attempt needs operator confirmation of any actual trusted-tool UAC prompt."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C395-to-RE-C396.json"
+}

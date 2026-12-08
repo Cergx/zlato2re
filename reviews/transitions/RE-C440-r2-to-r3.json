@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C440-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C440",
+  "next_cycle": "RE-C440",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2542,
+  "baseline_iteration": 2540,
+  "next_iteration": 2543,
+  "review_by_iteration": 2545,
+  "preserved_iterations": [2541, 2542],
+  "review_path": "reviews/review-RE-C440-r2.md",
+  "review_sha256": "6b594a37bfd86a1871b12d88185c217253b73adb2f31bd2146659611bcef06c0",
+  "disposition_path": "reviews/archive/RE-C440/revision-r2-to-r3.json",
+  "disposition_sha256": "2effc3cf7dfd3392aa49b2a3bd832e9e4d648cf626f17faacbcbd70d878fd0a3",
+  "pre_revision_path": "reviews/transitions/RE-C440-r2-to-r3.pre-revision.json",
+  "pre_revision_sha256": "990dd9c02885b8b54d496599b522db6c1eb8942b031af6818c44eb08f4b1b4fc",
+  "next_plan_sha256": "b713515437c929e63231672997425d4da51ca2f3163eaa0fa6acc7d7159cd39c",
+  "global_plan_sha256": "969a7fb1a8ab38c3138f40cd08cb9656196a52dc82580b72ef1769526bbabf06",
+  "user_actions_sha256": "6396924d989ede25d78f83f48d100f055f1ac9b4fa07b2d0862b596160e61ccb",
+  "reports_sha256": "6db7a093c8251b3895c27d7f0a8d6ad4afb1022f925e7e78d2f532ba2675f846",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C440/task-plan-r2.md",
+      "sha256": "65a83034cc6c9c11758675e2dd71714415ff5d4df7cae966c003af0a561207ae"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C440/iteration-reports-before-r3.md",
+      "sha256": "a2ce4e148ec3e5afd4bd6e6d26321ecc3c67ffd7ef6744b101412d2b0a0a32db"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C440/revision-r2-to-r3.json",
+      "sha256": "2effc3cf7dfd3392aa49b2a3bd832e9e4d648cf626f17faacbcbd70d878fd0a3"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "cbaaed7e6d1ef171f9bf31875a0d8d8f4aced42041f1e2f13d204da8a410b347",
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID. Workflow status currently has review:null, so record the completed RE-C440 review/pending state before applying this receipt. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C440-r2-to-r3.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2541 and2542, both partial outcomes, all immutable finish bodies and prior archives. Recheck STOP, ownership and live workflow gates before begin2543; review by2545.",
+  "recommended_state_alignment": "Keep Iteration:2542, mode, STOP/owner/roles and full searchable STATE. Record RE-C440 r2 reviewed PARTIAL at2/10 (PORT_ONLY), same cycle open as r3/G3/N3, canonical starts/reports2541 and2542 both partial, no failed/interrupted/unfinished IDs, acceptance_met:false and project_complete:false. Retain the configured slot1 hash and absent-process/attach-only observation, but correct the record: route-bind's direct evaluator omitted existing session inputs; ordinary slot1 P382 page170/reply184 is a later-state farewell; native initial request evidence945/946 used slot0 with GetWeapon0. Note that the configured saved Hero sheet is an explicit PORT_ONLY calculated input, not native fresh-Hero parity, and native provider+28 remains open. Set sole Current NEXT to RE-C440 r3/G3/N3 (baseline2540; review baseline2542; cycle2/10; next2543; review by2545): source-backed calculated fresh P382 context using the configured Hero sheet, exact conserved Hero->P618 QST_1_0_1 transfer, then one ordinary P382->P618 bow713/arrows919 consumer with atomic refusal/retry. PORT_ONLY; C440 remains open."
+}

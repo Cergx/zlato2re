@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C275",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "recorded_utc": "2026-11-17T14:40:32.598089+00:00",
+  "dispatch_only_after": "Parent verifies bridge/transition, aligns factual STATE and activates NOT revises. ONE verified C275 @task reporter BEFORE C276 substantive work; parent supplies fresh recorded_utc, not archive timestamp.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C275-r2-close.md",
+      "sha256": "9321cc14407e6b58450a3fb760e5c1f0957cd5ede05db6f6a2ce133b5bf8a3de"
+    },
+    {
+      "path": "reviews/archive/RE-C275/closure.json",
+      "sha256": "e06d4834cd05f9f7e95c5bf6e9b00edc24419b2f8ee6199fbecb23878aa34223"
+    },
+    {
+      "path": "reviews/archive/RE-C275/task-plan-r2.md",
+      "sha256": "02266c787429105a3180a6e4134a3bd99d168fc36d822747db0e5727835261f5"
+    },
+    {
+      "path": "reviews/archive/RE-C275/iteration-reports.md",
+      "sha256": "68185f958064196dbb7693f59d7a251c8ddc6a5c8e017767cf4616d8077d60e3"
+    },
+    {
+      "path": "reviews/archive/RE-C275/reviewer-verification-r2.json",
+      "sha256": "e4b34d408a7708b1f5d6332d631335d14208b0273afc58414b97e53c8c9809a0"
+    },
+    {
+      "path": "evidence/product-iteration-2096.json",
+      "sha256": "d52ebe6a22bc0c3a45aa5973a2a00d60ed8c98de0891ca5bd49ae0565c7e2eff"
+    },
+    {
+      "path": "evidence/product-iteration-2097.json",
+      "sha256": "04a8e7f69113dada226eae5d0528c31ca009153cc58e4e87064bcee8f8d16076"
+    }
+  ],
+  "facts": [
+    "PARTIAL: original1–2 finite held ground-pointer movement/composition supported PORT_ONLY; detached live refusals and post-earned real-plan pre-execution walk_run recovery supported. Original3–4 actual empty-choice-frame/marker-collection identities and retained receiver pairs/plan observation incomplete. Close now; no extension or renamed proof finalizer.",
+    "Two COMPLETED2096–2097 starts/reports preserved verbatim; final interval1of3/cycle2of10/eight unused ceiling starts. R1 revision not a separate cycle close.",
+    "Ground clicks l1_3 3366,643 then3354,643; after handoff l1_2 3726,463 with new post-click02b pixels; shared planner/Player/walk_run exact endpoint/cell, no teleport or alternate navigation authority.",
+    "One held panel retains Kotar owner812/1000+1019/1, committed/road requests/diary482/date, both pointer exits, priest/guardian3, actual Inventory/Journal and Restart/fresh ground/Kotar12711.",
+    "Live detached receiver equality now asserted outside/open/blocked/ambiguous/stale and after nonempty earned real-plan pre-execution walk_run failure; exact callable restored before raise, product rollback, immediate identical retry. Actual marker collection and empty choice-frame identities plus retained fault/refusal pairs/plan remain missing; no product defect exposed, no canonical rewrite or prior promotion.",
+    "New C276 r1/G2/N4 baseline2097,next2098/review by2101 adds incremental cancellable shared-journey motion/Stop/retarget and held play, not C275 proof finalization.",
+    "Parent changed scenario22.768s/affected three73.428s; full not rerun. Reviewer source/artifacts/13 stages/two available equal receiver comparisons/two images/archive hashes only, no runtime/tests/builds/agents/git mutation. UNMEASURED; project_complete:false; no user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C275-r2-to-RE-C276.receipt.json"
+}

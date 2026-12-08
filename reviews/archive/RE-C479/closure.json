@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C479",
+  "final_revision": 1,
+  "status": "superseded",
+  "decision": "close_superseded",
+  "disposition": "superseded-before-iteration",
+  "outcome": "Unexecuted P55 stock and purchase audit replaced by the operator's strictly bounded L10_1 to RL_24 diagnostic. No RE, product change, purchase, or acceptance. P55 remains parked.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2625,
+  "review_baseline": 2625,
+  "review_budget": 3,
+  "iteration_range": null,
+  "counted_iterations": 0,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 10,
+  "cycle_started_iteration_ids": [],
+  "final_interval_iteration_ids": [],
+  "outcomes": {
+    "completed": [],
+    "partial": [],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "review_path": "reviews/review-RE-C479.md",
+  "reporter_inputs_path": "reviews/archive/RE-C479/reporter-inputs.json",
+  "reporter_required": true,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C479/task-plan-r1.md",
+      "sha256": "c2527123979c13f9fdb3c3b58f98bf7bebee88075442cc2dcb83823cf9bf1af7"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C479/iteration-reports.md",
+      "sha256": "ea98464968fe7beeb59b6d38bf7260cedac741d86f58874b739a3237f5b2408a"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C480",
+    "revision": 1,
+    "global_milestone": "G4",
+    "type": "single-edge walking diagnostic",
+    "baseline_iteration": 2625,
+    "review_baseline": 2625,
+    "N": 1,
+    "next_iteration": 2626,
+    "review_by_iteration": 2626
+  }
+}

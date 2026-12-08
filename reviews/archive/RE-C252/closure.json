@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C252",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Original criteria1–3 supported at finite PORT_ONLY authored onward handoff, held ordinary guardian consumer/full carried progress and pre-scene-call identical retry scope.",
+  "project_complete": false,
+  "baseline_iteration": 2040,
+  "review_baseline": 2040,
+  "review_budget": 4,
+  "iteration_range": [
+    2041,
+    2041
+  ],
+  "counted_iterations": 1,
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2041
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2041,
+      "iteration_id": "Iteration2041",
+      "cycle_id": "RE-C252",
+      "started_utc": "2026-11-15T22:46:19.227858+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2041,
+      "iteration_id": "Iteration2041",
+      "cycle_id": "RE-C252",
+      "outcome": "completed",
+      "body_sha256": "f0d8d8fb653322a2129cf2c2c646ff19fc0500eea27b7f6c0c1ee39e3b80e8d8"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_disclosed": true,
+  "late_begin_iterations": [
+    2041
+  ],
+  "final_interval_iteration_ids": [
+    2041
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "outcome": "Earned L1_2 uses authored tg_exit_L1_1 mask point4028,2645 and exact center438,544 to L1_1; ordinary guardian2237/2238 preserves owner/requests/diary and adds only scalar3; preinstall failure identical retry and original fresh Restart execute.",
+  "criteria": {
+    "1": "supported: exact packaged source mask/point/entry/scene/Player/speaker chain consumed by ordinary emitted action",
+    "2": "supported: ONE held earned route with output-derived guardian2238, exact carried progress plus only authored scalar3, original fresh Restart",
+    "3": "supported: finite31-field pre-scene-call refusal/exact callable restore/immediate identical action then destination play; settled handoff/schema16 narrow checks parent-reported green"
+  },
+  "limits": [
+    "PORT_ONLY explicit point-selected travel, not source walking/native c2/hover/event/landing/timing/world-save parity",
+    "Guardian2238 adds only CryindgGuard_povtor3; MainQuest/road advancement not established",
+    "Scene fault PRE real load_destination_scene call; no consumed-source/file-byte proof",
+    "Finite31-field affected-state equality at next prompt, not complete world/cache/RNG declaration or33-field journey-loader proof",
+    "One held in-process ordinary session.run; not distinct CLI/main or native play",
+    "Parent reports1/1 7.751s and16/16 98.889s; reviewer reran no game/tests/build/research",
+    "Retained run contains report.md only; no independent raw test/child transcript/decoded fixture; evidence timestamp not event-time proof",
+    "Other forward missing scenes parent-reported; no reviewer universal absence claim",
+    "Full suite unrun; optimization UNMEASURED; no whole milestone/project completion",
+    "C248 movement remains PARTIAL1/3,UNMET2; earlier partial verdicts unchanged",
+    "Late begin2041 disclosed and counted; canonical start/report retained verbatim"
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C252/task-plan-r1.md",
+      "sha256": "d447aa28c23ec66c1891e7a8988f84e1c1370903433c0ea23d81f6e09e43322b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C252/iteration-reports.md",
+      "sha256": "68936e86cb22db9ed5cb7a5bacdbf90df53e0a1b0afd455c551c5ec56a051334"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C252/global-plan-before-close.md",
+      "sha256": "c21a348544e0026984dd71eef646173e60a07cce887fd85fa82b2b764b3ef703"
+    },
+    {
+      "path": "reviews/archive/RE-C252/user-actions-before-close.md",
+      "sha256": "3838477e3492ff9a4496e1fccf0224cd1a32e8cd3fa4d8256d5520b75769ce2e"
+    }
+  ],
+  "review_path": "reviews/review-RE-C252-r1-close.md",
+  "successor": {
+    "cycle_id": "RE-C253",
+    "revision": 1,
+    "type": "earned L1_1 local quest progression",
+    "global_milestone": "G4",
+    "baseline_iteration": 2041,
+    "review_baseline": 2041,
+    "N": 4
+  },
+  "successor_next_iteration": 2042,
+  "successor_review_by": 2045,
+  "recorded_utc": "2026-11-15T22:53:20.593191+00:00"
+}

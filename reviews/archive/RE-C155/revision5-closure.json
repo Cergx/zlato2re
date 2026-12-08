@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C155",
+  "superseded_revision": 5,
+  "next_revision": 6,
+  "decision": "revise_approach",
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1683,
+  "review_baseline": 1688,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 5,
+  "preserved_iterations": [
+    1684,
+    1685,
+    1686,
+    1687,
+    1688
+  ],
+  "iteration_range": [
+    1684,
+    1688
+  ],
+  "outcomes": {
+    "1684": "completed",
+    "1685": "completed",
+    "1686": "completed",
+    "1687": "completed",
+    "1688": "completed"
+  },
+  "old_review_baseline": 1687,
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 3,
+  "new_review_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1689,
+  "review_after_iteration": 1691,
+  "review_path": "reviews/review-RE-C155-r5.md",
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C155/task-plan-r5.md",
+      "sha256": "cf1ab70a1e2ceb6d466ff11ea7e703ce0121b8127f3eeada5ffdf433a68949fa"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C155/iteration-reports-before-r6.md",
+      "sha256": "87ee21dd3aef9aaaa192741b1f63246b589bcd2d25f4a6ccc41ae2d41730e841"
+    }
+  ],
+  "canonical_body_sha256": {
+    "1684": "e3642de6333cf888419cfe8c43fb0e08819ef833308308d54b8f7a94a0df77e2",
+    "1685": "1c0c28a0878f2e3d7c789aad2ef556740a48dbe1b0817df5ab0e307f00a12f4e",
+    "1686": "bdaa298d93a7ae8fa9c64b46f7045aa6eded1296620fb3fcd120d58cb82a0fde",
+    "1687": "2599128f8348f5c596d0f28d12c6ea81dc594637b1efc1b644e13c7a01524ce6",
+    "1688": "28db94d1b9feefa960fc8091b6a9b60e78084591cf11c92133bfc4cb14e20595"
+  },
+  "reason": "Exact evaluator restoration and same7629 retry repaired; full after snapshot precedes ordinary handler and new mixed-envelope process/finite identity record is absent."
+}

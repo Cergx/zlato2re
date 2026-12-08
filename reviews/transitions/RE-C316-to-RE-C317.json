@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C316-r5-to-RE-C317",
+  "closed_cycle": "RE-C316",
+  "next_cycle": "RE-C317",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C316-r5-close.md",
+  "review_sha256": "b9216ffbe8dcf11605f0d2954c1e7fc4d1220708b72f3891cad1141c457821f9",
+  "next_plan_sha256": "ff3c56f91f4da0c7992f27d5e36117b650ece73f458299794e43faaaa8454983",
+  "global_plan_sha256": "371ea346946551d52e786c2f5e268e39ca65c6570d3febd92ba263159a719032",
+  "user_actions_sha256": "72ce4f4c41323c3dc5a7dc449aa62f0b72a4fe8b09b2ec93131086571ea4c6d9",
+  "reports_sha256": "89a978626aea9a66e4d317f96eb97e594155dac4f6b9bab5c84dff1a33758e74",
+  "closure_path": "reviews/archive/RE-C316/closure.json",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C316/task-plan-r5.md", "sha256": "dcdf89be634d54ef8f006ee4219ecb47fb3aab424159c3b422943f89c27a6496"},
+    {"kind": "reports", "path": "reviews/archive/RE-C316/iteration-reports.md", "sha256": "c7d0142db9a4885e42ddf7986ed68f8a0d6653568ac2cd9e158e25c7e8ca01ab"},
+    {"kind": "closure", "path": "reviews/archive/RE-C316/closure.json", "sha256": "0e375a9487cc6a894cd8be5525c7b58edcd95af79fd0304d4e027aa003e74691"}
+  ],
+  "iteration_range": [2186, 2190],
+  "preserved_iterations": [2186, 2187, 2188, 2189, 2190],
+  "next_iteration": 2191,
+  "next_review_by": 2193,
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "65fa7e57c1abb99a5f49d11b5b33eb6163054e4771166b16aa5e52811f4d6dc2",
+  "reporter_inputs_path": "reviews/archive/RE-C316/reporter-inputs.json",
+  "reporter_inputs_sha256": "8862480429b13ae3326723c6626832f6569e38c7fbda77c8eb8a1f08e23dfcdc",
+  "application": "Default verifies specialist execution and verify-transition, aligns factual STATE and activates C317, then dispatches one verified C316 reporter with fresh recorded_utc and acknowledges before Iteration2191."
+}

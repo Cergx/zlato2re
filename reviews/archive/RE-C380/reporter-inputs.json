@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C380",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C380→C381 transition, aligns STATE and activates C381. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C380 block before begin 2355.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C380-r3.md",
+      "sha256": "70fbad50e08f118e39eb72eee3b301a8e2b3a34b357d836095250c4f0693032f"
+    },
+    {
+      "path": "reviews/archive/RE-C380/task-plan-r3.md",
+      "sha256": "7e5bf0074006e86f3aabacb5924f0f74e025749dd5aab2123025efeb279938e4"
+    },
+    {
+      "path": "reviews/archive/RE-C380/iteration-reports-r3.md",
+      "sha256": "f81b19db38a9828510e9c518637517210023a9a3363bb095fda05c36a06e7960"
+    },
+    {
+      "path": "reviews/archive/RE-C380/closure.json",
+      "sha256": "fa1eabc682bfa9f96d00a1117304c3fd2be7f67912981eb29bdeb47890182dec"
+    },
+    {
+      "path": "evidence/product-iteration-2352.json",
+      "sha256": "e0475556e3e1e665af3458ae73468fafa4343600efc8be2a24f2b65fa0778fad"
+    },
+    {
+      "path": "evidence/product-iteration-2353.json",
+      "sha256": "bd0814d756be476a51defaf381a56c1c09690b07b5ab68d6d707b0bbbc45d5ba"
+    },
+    {
+      "path": "evidence/product-iteration-2354.json",
+      "sha256": "ea9551de28437f06cbbbfd8a22d6e213c88a02d547afd693386a73401a22d6b1"
+    },
+    {
+      "path": "runs/iteration2352-c380/finish-body-r3.md",
+      "sha256": "e6c03a41731fffd28a52a66aebc1f45fe61db90ab75c31f51f8bcca6eda3228a"
+    },
+    {
+      "path": "runs/iteration2353-c380/finish-body-r3.md",
+      "sha256": "965aa9a7a806f4c19d5241724a8920ba25d6b65e4e2c4ac3f7d02182dd6524b6"
+    },
+    {
+      "path": "runs/iteration2354-c380/finish-body-r3.md",
+      "sha256": "70d4f846225f6d07e9da84d1d4414b94067edadfa41120791c59f659d07acf02"
+    }
+  ],
+  "required_report_content": [
+    "RE-C380 final r3 CLOSED PARTIAL: eight canonical partial starts/reports 2347–2354 at 8/10; final interval 2352–2354, 3/3; link reviews/review-RE-C380-r3.md.",
+    "Both post-8390 states were earned in-process, non-answering dismiss was validated, schema25 open-page and exact-owner Save blockers were reproduced, and codec validators were located. C377's ordinary 7634→10433 and 7635→7648 effects remain accepted PORT_ONLY behavior.",
+    "No schema26 codec, ordinary Save, fresh/held resume, no-regrant proof or product behavior was added. No graphical Save writer, native/captured parity or native round trip exists.",
+    "C380 is not extended or renamed. RE-C381 r1/G3/N3 is a distinct ordinary-terminal integration: make both second-sword grants visible through inventory/item consumers, prove passive Commander reopen without duplicate effect and exact source-refusal retry. Schema26 remains parked.",
+    "Parent-recorded final evidence: HEAD 5a59db12fe, validator failures 0 over 2683 files, canonical stripped-text finish-body SHA 25e426fdc389f6649267cc9ee686a4d31d2a1dc89ad18032592f7087df36e77d.",
+    "Optimization UNMEASURED; G2/G3/G5 and the whole project remain PARTIAL/incomplete. No user action is required."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C380-to-RE-C381.json"
+}

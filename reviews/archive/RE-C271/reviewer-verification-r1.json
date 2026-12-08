@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C271",
+  "revision": 1,
+  "recorded_utc": "2026-11-17T12:48:28.008424+00:00",
+  "method": "read-only current source, accounting, retained JSON and target PNG inspection; no runtime/tests/builds/agents/git mutation",
+  "stage_path": "runs/c255-acq-20261117T124503Z-15656-766000/commander-progression-shots/stages.json",
+  "stage_sha256": "75225ccb5ae064f57ddc7bb2d676b27f0d3c6ef7b074b3d1cfe21e3fab120d79",
+  "stage_count": 8,
+  "panel_bounds_inside_work_area": true,
+  "fault_stage_player_scene_equal": true,
+  "inspected_pngs": [
+    {
+      "path": "runs/c255-acq-20261117T124503Z-15656-766000/commander-progression-shots/03-p552.png",
+      "sha256": "db41f7f6192788c3f83de0e4f5f4ae26189ae86d0be072e0f364b7f2b2d8eaf3"
+    },
+    {
+      "path": "runs/c255-acq-20261117T124503Z-15656-766000/commander-progression-shots/04-return-fault.png",
+      "sha256": "0dba762cabfe407e7cb1bdaa5c6ba5713f13ddb050f21dc3bcdd0e85b10852b6"
+    },
+    {
+      "path": "runs/c255-acq-20261117T124503Z-15656-766000/commander-progression-shots/05-returned-commander.png",
+      "sha256": "8c1f3c5a8608e98fe9312f841eb1006fc0b5f111af7d1e80d635633a187e0329"
+    },
+    {
+      "path": "runs/c255-acq-20261117T124503Z-15656-766000/commander-progression-shots/06-scalar2-repeat.png",
+      "sha256": "b12df5fa75031bde4dfa2bff880058e0acf22ef0c9899e4ce0536d8c3691563d"
+    },
+    {
+      "path": "runs/c255-acq-20261117T124503Z-15656-766000/commander-progression-shots/08-fresh-offer.png",
+      "sha256": "49cbf344328d41d4360188dbed6a31a752dbbfde5963ecdb20e6333fa1c0bd87"
+    }
+  ],
+  "source_pins": {
+    "tests/test_tk_journey_panel.py": "bf6d27eecf1428f28cac68723d356012f09d4f4319b0a7a7b9c793c56952ae0a",
+    "replay/placed_session.py": "f193eb46228e6a567c56dc992df40b0ab9e780c0a444fdaf4b1a27e7f2c27340",
+    "evidence/product-iteration-2088.json": "e41aa6a489c877ecedac3bfd5ceab4ed80ed856b231abb71839256ff17731c84"
+  },
+  "criteria": {
+    "1": "supported PORT_ONLY",
+    "2": "substantive route/readability supported; Recipient owners/Journal agreement not retained",
+    "3": "partial: reached recovery and Restart supported; actor selection boundary and open-page/stale-row refusals missing"
+  },
+  "decision": "revise_approach",
+  "cycle_closed": false
+}

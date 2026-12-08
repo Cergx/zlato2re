@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C298",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Parent verifies specialist execution and transition, aligns STATE and activates C299. Dispatch one verified C298 reporter with fresh parent-clock recorded_utc and acknowledge before Iteration2161.",
+  "inputs": [
+    {"path":"reviews/review-RE-C298-r4-close.md","sha256":"24b9523742cb8b46cec95c9ae64344293d4c3792825489e1abb7f088c020cac0"},
+    {"path":"reviews/archive/RE-C298/closure.json","sha256":"396ab57c35cf643869689c4955d102e5059af46e265934fc694109a5d144639c"},
+    {"path":"reviews/archive/RE-C298/task-plan-r1.md","sha256":"86e45d775867c3d17ae1a97a57ec1a678ea1bf85bca0bd4746b6090ae41a9a6f"},
+    {"path":"reviews/archive/RE-C298/task-plan-r4.md","sha256":"ac168ef18b40312e954cd1f7ff7a0e50930dde0f74511d158449621244d34430"},
+    {"path":"reviews/archive/RE-C298/iteration-reports.md","sha256":"0b4ea9bbd807c7cf3389b4504aec10ac392a9a055df33ab6a80ee2df7f2c2cb1"},
+    {"path":"evidence/product-iteration-2157.json","sha256":"b530f2300fdd29f2d81df9392b0ac0ced30335ffb1aefeee33c08ed52ca33107"},
+    {"path":"evidence/product-iteration-2160.json","sha256":"80d5e697c0018ee32f5af4ddd52ad243c5570ce22a3702bc795e0ac6ae83f42c"}
+  ],
+  "required_report_content": [
+    "C298 closed PARTIAL PORT_ONLY, final r4, four completed starts 2157–2160; cite the final review. No native/captured, whole-G2, or optimization claim.",
+    "On the old build the Restart frame failure reset the earned journey and stopped motion. After the product fix, reached refusal retains inspected state, installed image and the pending route; it advances, and the same Restart retry removes the live timer before pumping and permits a fresh Kotar reply. An earned stopped Restart and open-page refusal were also exercised; held bytes match at the tested refusal/retry/final boundaries.",
+    "Original criteria 2/3 remain partial: no full live selector/choice comparison or complete fresh publication and post-step/event joins. The r4 image match was after a pump; summary flags are not retained boundary pairs. R4 was test-only."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C298-to-RE-C299.json"
+}

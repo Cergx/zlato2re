@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C417",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2463,
+  "review_baseline": 2463,
+  "review_budget": 3,
+  "iteration_range": [2464, 2465],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2464, 2465],
+  "final_interval_iteration_ids": [2464, 2465],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2464": "partial",
+    "2465": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2464, "iteration_id": "Iteration2464", "cycle_id": "RE-C417", "outcome": "partial", "body_sha256": "3a5ed3a97862e46f054ca701567b1e59a617539b90e8d3a0a09122ae9623166f"},
+    {"iteration": 2465, "iteration_id": "Iteration2465", "cycle_id": "RE-C417", "outcome": "partial", "body_sha256": "49968ef72805795eca292612afb87d1f072fb175c498da9edb315b7392424ad7"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: C417 retires the duplicate generic Journey reply control and callback exposure. The real rendered Journey button closes P333 page4648 with last_reply4649, the retained closed_view carries exactly one set-tribes-relation record, and a no-reply actor reopen returns page4648. A fresh iteration2465 manifest records ten events, distinct viewer/OS-child PIDs, child streams/return code, source/saved hashes and four current source hashes. Full acceptance is unmet because the actual choose_journey_reply path discards the session.choose return and does not publish the relation status; the new result/count/status fields are wired only into choose_placed_reply_by_number. The test reads closed_view afterward, asserts only the effect name, compares five populations, and does not assert pre/post saved-byte equality.",
+  "criteria": {
+    "single_journey_reply_convention": true,
+    "rendered_4649_button_closes_and_sets_last_reply": true,
+    "exact_relation_record_asserted_by_test": false,
+    "real_handler_wrapped_and_counted_once": false,
+    "returned_close_retained_by_actual_journey_button": false,
+    "visible_relation_status_on_actual_journey_button": false,
+    "complete_declared_state_allowlist_asserted": false,
+    "saved_and_checkpoint_pre_post_bytes_asserted": false,
+    "no_reply_reopen_executed": true,
+    "no_additional_relation_observed_on_reopen": true,
+    "fresh_manifest_with_distinct_os_child_and_source_hashes": true
+  },
+  "first_missing_predicate": "The actual rendered Journey button must retain and visibly publish the returned close result. choose_journey_reply discards session.choose's return; reply_calls, last_reply_result and the relation status exist only in choose_placed_reply_by_number, which the button does not call. The test reads session.closed_view afterward and does not wrap/count the real handler or assert command_id/visible status.",
+  "artifact_correction": {
+    "manifest": "runs/iteration2465-c417/manifest.json",
+    "sha256": "2c402a4f9e383d48ed541d145fa18d147f4a102d2826314575e4d7cdf92505fa",
+    "viewer_pid": 20192,
+    "os_child_pid": 14208,
+    "source_and_saved_sha256": "a542002569916e6dfc3c6240bc88bddc9387e62777b8ff7f22a6f5c899efb220",
+    "source_hash_count": 4,
+    "note": "The fresh C417 artifact is retained. Evidence2464/2465's returned-result Journey wording is withdrawn; the closed_view relation and no-reply reopen remain observed. Viewer return code0 is hardcoded in the manifest, not an observed viewer-process exit."
+  },
+  "corrections": "No immutable finish body or report marker is rewritten. The independent complete print_inspect diff shows only authored open/close metadata changes, but the test asserts only five populations. The rendered button is selected by a generic '1. ' text prefix, and the relation test checks effect but not command_id. These limits are explicit; no native/captured parity or persistent tribe-state claim is made.",
+  "limits": "Production-Tk PORT_ONLY with real widgets, programmatic invocation and mocked mainloop. No physical pointer, foreground/focus, screenshot, native admission, movement, timing, audio, RNG, native/captured parity, open-page Save, generalized world save, persistent tribe-state model, new save schema, new route planner, P55/Vega/Konal, quest/Diary installation, commerce, combat or measured optimization. G5 and the whole project remain PARTIAL.",
+  "evidence": [
+    {"path": "reviews/review-RE-C417-r1.md", "sha256": "99174694cdb8bd41eb0e65f3f05b642e6886ac2c6dc94cc1b1ff12a5bfcc3c95"},
+    {"path": "evidence/product-iteration-2464.json", "sha256": "b36a0f83442cc93a5a96648b15a36156174e9c291d60a429add7c857da390952"},
+    {"path": "evidence/product-iteration-2465.json", "sha256": "cf21c855b5d7bb6835caafb3cb5ac9ed0805613400a05e083a5636786bffbfd8"},
+    {"path": "runs/iteration2464-c417/finish-body.md", "sha256": "3b7b99cafb4ad46fd7c3a32294898201d76c8b241bd2986caa3acb40bf6ead4d"},
+    {"path": "runs/iteration2465-c417/finish-body.md", "sha256": "a419bc97085969bd0726fd0f92fcb9183c4869f7dcece80ebc66b02d9335c18e"},
+    {"path": "runs/iteration2465-c417/manifest.json", "sha256": "2c402a4f9e383d48ed541d145fa18d147f4a102d2826314575e4d7cdf92505fa"},
+    {"path": "runs/iteration2465-c417/widget-saved.journey", "sha256": "a542002569916e6dfc3c6240bc88bddc9387e62777b8ff7f22a6f5c899efb220"},
+    {"path": "tests/test_c415_tk_schema28_w.py", "sha256": "e297871ad9a8644ae2b729459dae12773d5903676ccee8c19c4513a8dd3ba4e0"},
+    {"path": "replay/input_play.py", "sha256": "dee5e22ab70847aa7d1d1b4458206ecf2630b9138d131ec76fad49b613698c9e"},
+    {"path": "replay/placed_terminal.py", "sha256": "72e3ce72f6ab0df1553abb90297582c60ae8a73a3ed84654cfef6ee614f9e0d9"},
+    {"path": "replay/placed_checkpoint.py", "sha256": "4719e3fc34652fa5755879269fbe1e9c31c99bd43540b741fbc3f32cfc1580d4"}
+  ],
+  "review_path": "reviews/review-RE-C417-r1.md",
+  "review_sha256": "99174694cdb8bd41eb0e65f3f05b642e6886ac2c6dc94cc1b1ff12a5bfcc3c95",
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C417/task-plan-r1.md", "sha256": "6c9899742b920e44e49f6afc841edab35f50d45f7f0f375ef85002bda594f3c6"},
+    "reports": {"path": "reviews/archive/RE-C417/iteration-reports-r1.md", "sha256": "63c380c4b23ed932451de82ba954cc45971d43023b6a5d57403419bd6c6278a1"}
+  },
+  "successor": {
+    "cycle_id": "RE-C418",
+    "revision": 1,
+    "global_milestone": "G5",
+    "type": "Shared returned-result transaction for ordinary placed and Journey replies",
+    "baseline_iteration": 2465,
+    "review_baseline": 2465,
+    "review_budget": 2,
+    "next_iteration": 2466,
+    "review_by_iteration": 2467,
+    "reason": "Repair the shared source/caller defect across both existing reply consumers, not a rename of the remaining P333 artifact edge."
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

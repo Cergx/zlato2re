@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C255",
+  "revision": 4,
+  "successor_revision": 5,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2052,
+  "review_baseline": 2055,
+  "review_budget": 3,
+  "iteration_range": [
+    2053,
+    2056
+  ],
+  "revision_iteration_range": [
+    2056,
+    2056
+  ],
+  "cycle_started_iterations": 4,
+  "cycle_started_iteration_ids": [
+    2053,
+    2054,
+    2055,
+    2056
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2053,
+      "iteration_id": "Iteration2053",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:13:54.185020+00:00"
+    },
+    {
+      "iteration": 2054,
+      "iteration_id": "Iteration2054",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:31:35.962842+00:00"
+    },
+    {
+      "iteration": 2055,
+      "iteration_id": "Iteration2055",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:45:55.412439+00:00"
+    },
+    {
+      "iteration": 2056,
+      "iteration_id": "Iteration2056",
+      "cycle_id": "RE-C255",
+      "started_utc": "2026-11-16T06:58:36.853986+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2053,
+      "iteration_id": "Iteration2053",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "bf6e6b4051d246f9b9b3d8e2e607b858b8693e2ec2280ca889d58e1044e4a97d"
+    },
+    {
+      "iteration": 2054,
+      "iteration_id": "Iteration2054",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "0adf8298cac5557f34882e76f9f471481a5af8bfe9e0023c894eeceb4a377b7b"
+    },
+    {
+      "iteration": 2055,
+      "iteration_id": "Iteration2055",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "b1ee65fe1c8f797a9e4f79df52acef4f6895cb7d4fcc86a0bf0495f87f25750b"
+    },
+    {
+      "iteration": 2056,
+      "iteration_id": "Iteration2056",
+      "cycle_id": "RE-C255",
+      "outcome": "completed",
+      "body_sha256": "4907a962305b6f43ee4f553766f7bae29f7527280db48ee58813d3a3e3c16832"
+    }
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "late_begin_disclosed": [],
+  "final_interval_iteration_ids": [
+    2056
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "next_iteration": 2057,
+  "next_N": 3,
+  "next_review_baseline": 2056,
+  "next_review_by": 2059,
+  "review_path": "reviews/review-RE-C255-r4.md",
+  "reason": "Required explicit paired lifecycle and pre-effect collision refusal remain incomplete; accepted consumer behavior retained",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C255/task-plan-r4.md",
+      "sha256": "3287f9577f4282674e7ac2b399d9a9d52baa880f669ac5e046008416615e68aa"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C255/iteration-reports-r4-pre-revision.md",
+      "sha256": "915716a9358955214a1d366b59c8bf0ed41fc199e9be8153d1e723f3a8096c0c"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C255/global-plan-r4-pre-revision.md",
+      "sha256": "7b9916271ad0fcb9e1cad9a851f4133a4bb345d2ee042729ba25376ec378bae3"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C255/user-actions-r4-pre-revision.md",
+      "sha256": "e58e2177e796fb01b120152a805e372e880e3f08e3066c4c15aba7ca1e86f579"
+    }
+  ],
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-16T07:06:37.627900+00:00"
+}

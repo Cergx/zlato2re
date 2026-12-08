@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C245-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C245",
+  "next_cycle": "RE-C245",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2026,
+  "review_by_iteration": 2029,
+  "next_iteration": 2027,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2024,
+  "old_review_baseline": 2024,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2025,
+    2026
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2025,
+    2026
+  ],
+  "review_path": "reviews/review-RE-C245-r1.md",
+  "review_sha256": "afe2391f35669731c1d85a1e67331fc7f73ac4014ab465f3c1231d52ea0ceb71",
+  "disposition_path": "reviews/archive/RE-C245/revision1-closure.json",
+  "disposition_sha256": "cfdad87072cb53f98ac5dfab1eb935f903861a756c1ef8d0e07c20f2fe30ea75",
+  "next_plan_sha256": "bb508a694d6d7ed15bad0ac62f5f757bd50a380ef5bdc8533e36451c132d1990",
+  "global_plan_sha256": "f530e020a323f67468d230c01e0985c0287131063d043577d69d5c4d9c4d2e56",
+  "user_actions_sha256": "c8a2188b8f58d0b6c267cc3f6e6d9bd909c9f5aed745474638f0432f5731b698",
+  "reports_sha256": "233c48544aff53b58a2e1569026bb3df4cb4b035b3a9fd2afb3a4e5d3acb3c20",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "e6e602d36922faa4813ae78284890212918f8868291288b41a73cafaeb9b5016",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C245/task-plan-r1.md",
+      "sha256": "336f3353c39813c89364f0298dd809597ac02993c9a5157f3399a47c5152c287"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C245/iteration-reports-before-r2.md",
+      "sha256": "7932189482ac0cd720989b94646c3dd5f758afe6cf20ba96414081f291e97041"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C245/revision1-closure.json",
+      "sha256": "cfdad87072cb53f98ac5dfab1eb935f903861a756c1ef8d0e07c20f2fe30ea75"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C245/global-plan-before-r2.md",
+      "sha256": "86d78409057ba17f7b3dc4b6eacbf97db60a7c6e0687773721e3ac44c796db22"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C245/user-actions-before-r2.md",
+      "sha256": "f12bc2ea567745fcaed118e6a816d312c5ee20e59c450a3df9924f2011deb76b"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C245-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "fa54b93e94aa2ceb31635a0fc02d8a66d7f445964904cbce9bee0f98081680e7",
+  "audit_path": "reviews/archive/RE-C245/reviewer-verification-r1.json",
+  "audit_sha256": "a098bf397c9730430f524938d7b1b8aae4e45edc69e0125e1f5c81dff14f40f9",
+  "preservation_verified": {
+    "verbatim_plan_and_report_archives": true,
+    "all_start_report_bytes_preserved": true,
+    "original_acceptance_bytes_preserved": true,
+    "original_boundaries_preserved": true,
+    "global_deferred_history_unchanged": true,
+    "history_prepend_preserves_all_old_bytes": true,
+    "workflow_status_unchanged": true,
+    "same_cycle_baseline_retained": true,
+    "report_plan_revision_budget_match": true,
+    "state_high_water_2026": true,
+    "all_write_paths_guarded": true
+  },
+  "parent_required": "Verify exact bridge role/identity/success/actual usage/nonempty result. Verify-revision, align factual STATE retaining Iteration2026/history/lessons/two starts and append bounded acceptance correction, then revise NOT activate. No close/reset/reporter. This receipt does not verify specialist role execution.",
+  "recommended_next": "RE-C245 r2/G5/N3; next2027, review by2029: extend existing output-driven actual-main driver into earned Save/decoded Load/refusal/retry/exact passive startup and Restart/new parsed offered play. PORT_ONLY; UNMEASURED.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C245-r1.md",
+    "reviews/archive/RE-C245/revision1-closure.json",
+    "reviews/archive/RE-C245/reviewer-verification-r1.json",
+    "reviews/transitions/RE-C245-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C245-r1-to-r2.json",
+    "reviews/archive/RE-C245/task-plan-r1.md",
+    "reviews/archive/RE-C245/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C245/global-plan-before-r2.md",
+    "reviews/archive/RE-C245/user-actions-before-r2.md"
+  ],
+  "recorded_utc": "2026-11-15T13:24:26.807198+00:00"
+}

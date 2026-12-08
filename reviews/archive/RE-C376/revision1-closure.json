@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C376",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "production_tk_fresh_resume_7646_met": false,
+  "production_tk_held_load_7646_met": false,
+  "source_bound_7646_result_met": false,
+  "full_owner_ledger_unrelated_state_audit_met": false,
+  "duplicate_open_graphical_refusal_met": false,
+  "terminal_7646_8390_prior_cycle_met": true,
+  "native_parity_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2331,
+  "review_baseline": 2331,
+  "review_budget": 2,
+  "iteration_range": [2332, 2333],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "outcomes": {
+    "2332": "partial",
+    "2333": "partial"
+  },
+  "cycle_started_iteration_ids": [2332, 2333],
+  "final_interval_iteration_ids": [2332, 2333],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_reports": [
+    {"iteration": 2332, "iteration_id": "Iteration2332", "cycle_id": "RE-C376", "outcome": "partial", "body_sha256": "f3620c6c7e2e7c32dae0271cecd92fdafd384ef5f408d287480c92294841a55d"},
+    {"iteration": 2333, "iteration_id": "Iteration2333", "cycle_id": "RE-C376", "outcome": "partial", "body_sha256": "01f0ab8d84169486e36eda858fa91529d12fd593e9f3fd3c2c05ab9d89e3f9ce"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: r1 reused existing Tk [7645,7646] expectation anchors and re-read the schema25 skill. No distinct window-free real-widget child consumed reply 7646 through fresh resume or held Load, and no full graphical state-retention or duplicate-open proof was produced. Both starts remain partial; the same production-Tk consumer outcome continues as r2 with child-first execution.",
+  "criteria": {
+    "existing_tk_expectations_located": true,
+    "production_tk_fresh_resume_child": false,
+    "production_tk_held_load_child": false,
+    "production_reply_7646_consumed": false,
+    "observed_graphical_8390": false,
+    "packaged_7646_branch_bound_to_graphical_observation": false,
+    "full_owner_ledger_unrelated_state_retention": false,
+    "graphical_duplicate_open_refusal": false,
+    "focused_graphical_regression": false,
+    "native_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "The r1 prose labels do not create plan revisions. Existing Tk expectations and C375's ordinary-terminal 7646→8390 child are not production graphical acceptance. Immutable reports/evidence are not rewritten.",
+  "limits": "PORT_ONLY static expectation research only; no production graphical acceptance, OS pointer, screenshot/visual proof, native/captured parity, new schema, installed quest/Diary, commerce, Vega or optimization measurement.",
+  "review_path": "reviews/review-RE-C376-r1.md",
+  "review_sha256": "e243e4ea55473332c3a916cf031093a3274f5825e5460d5d64a2371affd74914",
+  "successor": {
+    "cycle_id": "RE-C376",
+    "revision": 2,
+    "review_baseline": 2333,
+    "review_budget": 2,
+    "next_iteration": 2334,
+    "review_by_iteration": 2335,
+    "final_interval": true
+  },
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C376/task-plan-r1.md", "sha256": "31f9a70d7d01496ce7e1df9d4d00215c564c3f7acf5f0136e15df4f448135c60"},
+    {"kind": "reports", "path": "reviews/archive/RE-C376/iteration-reports-r1.md", "sha256": "0507d7cdc6e11adf7473788dbeabac5e5e1bc50368afe6ca97577e24dbdf4d64"}
+  ]
+}

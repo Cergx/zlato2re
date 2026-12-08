@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C302",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies the specialist and transition, aligns STATE and activates C303. Dispatch one C302 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2168.",
+  "inputs": [
+    {"path":"reviews/review-RE-C302-r2-close.md","sha256":"02e1cfe4eaa010e260a3cb8782477ac69de4fff3127d16b143e34edf1056f0f8"},
+    {"path":"reviews/archive/RE-C302/task-plan-r2.md","sha256":"5939355b3494887fce70430bc00b0df3883d174e21eb55874346c1e20341adae"},
+    {"path":"reviews/archive/RE-C302/iteration-reports.md","sha256":"3d0af25b5b47d564a44d69f7e34bf3a1b39f22a4804eddcc6519dce5849733ed"},
+    {"path":"reviews/archive/RE-C302/closure.json","sha256":"d7eaf3e36a17f8268e303f5ab16d290c290dbaf5a228d19723b812fac4ef1f14"},
+    {"path":"evidence/product-iteration-2166.json","sha256":"eabeae8bbd48c68e710fe5825549b3a84533975c4b39fee0363da52e607d4da2"},
+    {"path":"evidence/product-iteration-2167.json","sha256":"26d99c4df009850e26f43eb2ae9edd5cc18b7af729f2f99cacb604c8a7c3d4ac"},
+    {"path":"runs/c255-acq-20261119T130634Z-8424-323100/save-shots/c302-trade-preview.json","sha256":"8e8b9cca225cf2ee39aa73a22976fc5d01bd607ae2a8c2ca48f93ec2ca9bbe61"},
+    {"path":"runs/c255-acq-20261119T131434Z-17368-353400/save-shots/c302-trade-preview.json","sha256":"7d8844c6298f07151fd7078e42478b942e04054aa31999f1647f700d091e349d"}
+  ],
+  "required_report_content": [
+    "C302 CLOSED PARTIAL, PORT_ONLY, final r2, completed starts2166–2167, late2166 disclosed. Cite final review.",
+    "Actual P55 reply4293 opens its separate bound read-only resource window, shows 417 rows with exact row417 detail, and same-offer retry after reached resource refusal works. Return/Zemfira and Restart do not keep the stale preview window.",
+    "Page22 refuses without dropping current page/detail and Previous still works. Explicit close stays closed through the shared refresh and Trade preview reopens; the specific successful same-level Step was not exercised. No stock, buying/selling, price or native parity."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C302-to-RE-C303.json"
+}

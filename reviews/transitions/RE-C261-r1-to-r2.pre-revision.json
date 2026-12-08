@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C261",
+  "current_revision": 1,
+  "next_revision": 2,
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "baseline_iteration": 2068,
+  "review_baseline": 2069,
+  "next_N": 3,
+  "preserved_iterations": [
+    2069
+  ],
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C261/task-plan-r1.md",
+      "sha256": "4d818cc034f130e42864fe2b15adbcb46ccf6ff1ee1efe49c11630a46d653cc4"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C261/iteration-reports-through-2069.md",
+      "sha256": "630a98c0684a22e85725fcd55ddbd7643c9632c707c82dc9ad0b9729c02c80d3"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C261/global-plan-before-r2.md",
+      "sha256": "069c866e4e4bd8b46f5165309e27028210c38c34fbc871b6f114192d9f0623f6"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C261/user-actions-before-r2.md",
+      "sha256": "1402c74a3b87483066f987a00fac2cf311e253d4e93fc74e24ef229e8e4f8c1f"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2069,
+      "iteration_id": "Iteration2069",
+      "cycle_id": "RE-C261",
+      "started_utc": "2026-11-16T15:23:21.487426+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2069,
+      "iteration_id": "Iteration2069",
+      "cycle_id": "RE-C261",
+      "outcome": "completed",
+      "body_sha256": "b6555da1295b4f8038452c75bed7a3a8c98cb79866976ce67c9f335666b06862"
+    }
+  ],
+  "reason": "Local map pushes bottom controls and fresh-page reply below taskbar in retained fitted-window captures; finish same consumer layout before closure.",
+  "recorded_utc": "2026-11-16T15:37:20.928862+00:00"
+}

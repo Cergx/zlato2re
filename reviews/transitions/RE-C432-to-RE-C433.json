@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C432-to-RE-C433",
+  "closed_cycle": "RE-C432",
+  "next_cycle": "RE-C433",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 1,
+  "next_revision": 1,
+  "next_global_milestone": "G3",
+  "next_review_budget": 2,
+  "baseline_iteration": 2505,
+  "review_baseline": 2505,
+  "next_iteration": 2506,
+  "review_by_iteration": 2507,
+  "closed_cycle_iteration_range": [2504, 2505],
+  "closed_cycle_counted_iterations": 2,
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 8,
+  "review_path": "reviews/review-RE-C432-r1.md",
+  "review_sha256": "b69fe520f7334bc114bea10bd84e56cf1c909959af75f594745355e16a9b06e4",
+  "next_plan_sha256": "6f6cbad265a25acd86c7bf134752f2c02ea9e20f76ece7ef903ae1fa24f2da14",
+  "global_plan_sha256": "a0ac941859daa97c6560ef16ad4b8f8f21945f5d391dc2e84d572667326c3c79",
+  "user_actions_sha256": "c84eb739c90c1eec22b145e11ecb86ea3832783051d30c1fe0fca83dcf91834d",
+  "reports_sha256": "eae723541d87468b91847fe257396653c528950bd2ee4eec8af46fa3105def10",
+  "closure_path": "reviews/archive/RE-C432/closure.json",
+  "closure_sha256": "a0c2e32ecfd9c44b2e86513f2b1194a3887f94a69b7f672315234a9e3c3a29d5",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C432/task-plan-r1.md",
+      "sha256": "dee94ff983eb7f6a3449344043d39ac937736a693c63cac5ec971d3c8a476b19"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C432/iteration-reports-r1.md",
+      "sha256": "b84fc618dade5f67e896f4777c15aba35c92ae686cefc65140fb956d05eb9e06"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C432/closure.json",
+      "sha256": "a0c2e32ecfd9c44b2e86513f2b1194a3887f94a69b7f672315234a9e3c3a29d5"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "c5c12edf69ebadf12bad20f862fb154f461a815a3cb792484b159b0fe52e406d",
+  "reporter_inputs_path": "reviews/archive/RE-C432/reporter-inputs.json",
+  "reporter_inputs_sha256": "df06fae9e6d71ad598930673f0068f4372cb70fa02d7e41aaf8b9b713b02824a",
+  "reporter_required": true,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and resolve the pending review in workflow-status. Run python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C432-to-RE-C433.json, align STATE/NEXT without rewriting owner edits, then activate with the same receipt. Dispatch and acknowledge one RE-C432 reporter from reviews/archive/RE-C432/reporter-inputs.json with a fresh parent-clock recorded_utc before begin2506. Preserve starts/reports2504-2505 and immutable finish bodies. Both final outcomes are partial; do not overwrite2505. The eight unused C432 ceiling starts do not transfer. The C432 wrapper overwrote runs/iteration2503-c431/manifest.json; do not invent C431 evidence, and require C433 to use a fresh cycle-specific output.",
+  "recommended_state_alignment": "Keep Iteration:2505, mode, STOP/owner/roles and searchable STATE. Record RE-C432 final r1 CLOSED PARTIAL at2/10 (PORT_ONLY), canonical starts/reports2504-2505 both partial, no unfinished IDs, acceptance_met:false and project_complete:false. Retain exact Hero995/sword1/recipient5 rows and real packaged-reader refusal-time empty-detail/status/snapshot/checkpoint-byte atomicity with same-control retry. First missing predicate: independently exact recipient detail and complete carried-total equality. Recipient-only refresh, distinct Load/Restart identity/selection/detail isolation and the complete joined Toplevel artifact remain open. Disclose that the C432 wrapper overwrote the historical C431 manifest path. Set the sole Current NEXT to RE-C433 r1/G3/N2: verify/activate this transition, complete required C432 reporting, then begin2506; review by2507. No new RE start before activation and acknowledged reporting."
+}

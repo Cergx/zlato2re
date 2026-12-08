@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C338",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C339. Supply fresh parent-clock recorded_utc; acknowledge the verified C338 result before begin 2220.",
+  "inputs": [
+    {"path": "reviews/review-RE-C338.md", "sha256": "d90c3469da911eb62b6c6ce4cc36a543f9c09a6a8697f0e0856df08faf0a7065"},
+    {"path": "reviews/archive/RE-C338/task-plan-r1.md", "sha256": "7327411a401dffd9e920e45c479318ab9909028498327289f411c8af6b135d51"},
+    {"path": "reviews/archive/RE-C338/iteration-reports.md", "sha256": "5088d2716304968c0f170fff6c63c206228ab7dd193f048c2c78520d1d31f024"},
+    {"path": "reviews/archive/RE-C338/closure.json", "sha256": "f84c1558804357b25c21c63b5ff34b0e6b2b05118d85c77622d748bac4f3c20c"},
+    {"path": "evidence/product-iteration-2219.json", "sha256": "90c9705f40a08ca78751cebb57fe8786c1782a976ba9fe95c9ae762140de88b3"},
+    {"path": "runs/c255-acq-20261120T230716Z-7200-116300/c338-shots/c338-switch.json", "sha256": "5226ae90c19c91b4d35380cab03d353c6a99886925c3d30641a7a0ea2a11eb92"}
+  ],
+  "required_report_content": [
+    "C338 final r1 CLOSED PARTIAL (PORT_ONLY), one completed iteration 2219 with late begin disclosed. Link the final review.",
+    "One held GUI Journey switched schema22 Commander -> schema21 cave -> schema22 Commander via ordinary Load, Colonel2 -> 1 -> 2, exact owner and P5511 retained; both original documents unchanged at scenario exit.",
+    "Wrong document entry refused; reached marker-preparation refusal retained the inspected cave photo/state and same Load then published the destination. Actual page7649/reply7651 closed without a reward and set Colonel1.",
+    "Restart after reply, full desktop envelope and native parity unverified; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C338-to-RE-C339.json"
+}

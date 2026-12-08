@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C186",
+  "revision": 5,
+  "next_revision": 6,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870,
+    1871,
+    1872,
+    1873
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C186/task-plan-r5.md",
+      "sha256": "8542987e851268f7ac98bcbb739c7fc3cc4aa08c1c5e1371fa0661fbb883b3b1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C186/iteration-reports-before-r6.md",
+      "sha256": "e14c9a3617eb3434ec1448e8ba9d3fdbbe237cd25a799a964b0624f0e8e9deb2"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C186/global-plan-before-r6.md",
+      "sha256": "e1594d43168a705ba05bd1df66774fad15ce24b5e557ce1f55e621d83e0b5ff1"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C186/user-actions-before-r6.md",
+      "sha256": "95b7658a3a34c9210f66d525d97a07eaca4ba2c29f81a09350fa174724ac3721"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C186/revision5-closure.json",
+  "original_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "8542987e851268f7ac98bcbb739c7fc3cc4aa08c1c5e1371fa0661fbb883b3b1",
+    "AUTONOMOUS_RE_REPORTS.md": "e14c9a3617eb3434ec1448e8ba9d3fdbbe237cd25a799a964b0624f0e8e9deb2",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "e1594d43168a705ba05bd1df66774fad15ce24b5e557ce1f55e621d83e0b5ff1",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "95b7658a3a34c9210f66d525d97a07eaca4ba2c29f81a09350fa174724ac3721",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "2ccd3839e6e7f81e2010fd017f43f9781e38a90f5ebc2747d8b321b085f66ea9",
+    "AUTONOMOUS_RE_STATE.md": "dcc04fcdb22958801d15d71a3efcac4495f44560687137d93710f2c20bcff416",
+    "reviews/workflow-status.json": "40943900465117583a62f6e80b6a42402309404c3be59df17085478ea4d0684c",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "replay/placed_session.py": "045f50c0d2102ce42e710380b19e848b0bd0260aedd818c7704bc11cb76f6020",
+    "replay/placed_checkpoint.py": "7cff6fc783ff8c71179962ccf3920f385665b50a40926e3ed2e27a3b37b63e42",
+    "replay/README.md": "b7270069835962da9b2696dff93ae15e8d8c77bd0c053b7924f407deeab623b8",
+    "tests/test_placed_terminal.py": "6b88a1dd2ae8ecd75b82b85cae5c58110452784c79ecaf7d6281af172438cea0"
+  },
+  "sequence_note": "Early review written, raw artifacts audited, all owner preimages byte-verified and disposition/recovery written BEFORE active owner replacement. Nine starts retained,1870 PARTIAL. No reset or reporter.",
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-08T09:36:41.667211+00:00"
+}

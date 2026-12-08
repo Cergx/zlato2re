@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C393",
+  "kind": "cycle_result",
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C393-to-C394 transition, aligns STATE and activates C394. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C393 block before begin2404.",
+  "inputs": [
+    {"path": "reviews/review-RE-C393-r1.md", "sha256": "a40f87220fc57d5ebd3fff7b903a225670259a404c2a2d47f74a74b772e7abd3"},
+    {"path": "reviews/archive/RE-C393/task-plan-r1.md", "sha256": "c7208cc8f9dca5aec34a5309a6fd4c19b99a0168142b5f434f0675139a8207be"},
+    {"path": "reviews/archive/RE-C393/iteration-reports-r1.md", "sha256": "505ff5798cf3462b56969de38ed4bc378fd2d08d88d76a645dfd805995c7a248"},
+    {"path": "reviews/archive/RE-C393/closure.json", "sha256": "4630186e3e9c34cccbff87ea9b7ae2b599e66e8534259f9f5d1a7b09677053c1"},
+    {"path": "evidence/product-iteration-2402.json", "sha256": "dedfc672b5d2a18411f0101524d81c1262b5db38ff071a61577ab2e123e1860c"},
+    {"path": "evidence/product-iteration-2403.json", "sha256": "0b762bfb98af56f3dbcce9434c814cdec7404a7b66dc26a40f9578f11c635f89"},
+    {"path": "runs/iteration2402-c393/finish-body-r1.md", "sha256": "6460c30eaa01625699eda13ecc4b035a794bc7f2c4236e1c7b97c800d9408a15"},
+    {"path": "runs/iteration2403-c393/finish-body-r1.md", "sha256": "939c06c62bdf1f914061d9a8142b2213aac64173b393f392b4e1f8e711986c1f"},
+    {"path": "tests/test_c393_exact_edge.py", "sha256": "989a0b100c6b6ab0a3ed83120276258e60bb3862dd85931a2b890db94d8752a4"},
+    {"path": "tests/test_c393_viewer_handoff.py", "sha256": "275af93fd40dac048ab25087ae728915b0b0989c3d25c81e8fc41f11bd068328"},
+    {"path": "tests/test_c392_t38_receiver.py", "sha256": "c84fd054ad78d7d7ed15a09f5db1028e35ab85150b67a61fda2f8768c85ab991"},
+    {"path": "tests/test_travel.py", "sha256": "2e76a347f46b695bee91fa697580084121884a7639f8a0df75c03004b23ec59c"},
+    {"path": "replay/travel.py", "sha256": "7013d3254f7249acf6936299c816aa6eb0846b0a0b2f25c533d4a779a2a7a731"},
+    {"path": "replay/input_play.py", "sha256": "effe6f89c482a4efe6beef655a6d27abb6afe44cc7f7a8e61d337d5ae003478d"}
+  ],
+  "required_report_content": [
+    "RE-C393 final r1 CLOSED PARTIAL (PORT_ONLY): canonical partial starts/reports2402–2403 at2/10; final interval2402–2403,2/2; link reviews/review-RE-C393-r1.md. No failed, interrupted or unfinished start remains.",
+    "New bounded PORT_ONLY behavior was added: exact_t38_handoff for only l3_1/tg_exit_L3_2.scr/l3_2/L3_2_e_L3_1 validates the exact edge, unique T38 resource/asset38/trigger SHA1f8f2af1..., strict-interior active point, entry (24,154,7) and non-blocked supported Player before mutation; production input_play installs the returned scene/player only on success.",
+    "The real production Tk button under mocked mainloop demonstrated a stale-trigger refusal and same-button valid retry to L3_2 with L3_2_e_L3_1 (24,154), direction7. The recorded focused command covered14 tests and passed6.325s. No native launch, debugger, foreground change, physical pointer or capture occurred.",
+    "Acceptance is partial because the retained viewer verifier checks visible labels, not the production closure's scene/player or unrelated session populations; removing the player assignment would not fail it. The visible NO ACTOR title/status remains stale. Direct viewer actor/session preservation proof and accurate visible actor status are incomplete.",
+    "The static C392 test pins the full TDSC row (5,38,2343,490,17,L3_1_T38_transfer); the new helper's runtime stale check is narrower. Canonical report body hashes 036259cf... and c47c558d... do not match current finish-body files 6460c30e... and 939c06c6...; archives preserve the markers verbatim and hash current files separately.",
+    "Native T38 receiver identity, hit-test, activation, L3_2 arrival and native actor landing remain unobserved. No native/captured/graphical parity, physical pointer, screenshot, generalized travel/save, installed quest/Diary, P55/Vega/Konal, commerce, equipment/combat or whole-game completion. Optimization UNMEASURED. G4 and the whole project remain PARTIAL/incomplete.",
+    "RE-C394 r1/G4/N3 is the successor: baseline/review baseline2403, next2404, review by2406. Correct pre/post-launch gate ordering, authenticate owned slot3 L3_1, observe one source-mapped native T38→L3_2 handoff/actor landing, then directly assert the exact-edge port player/session state and correct visible status. No user action is required."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C393-to-RE-C394.json"
+}

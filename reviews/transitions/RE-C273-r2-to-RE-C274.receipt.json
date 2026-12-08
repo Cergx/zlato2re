@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C273-r2-to-RE-C274",
+  "closed_cycle": "RE-C273",
+  "next_cycle": "RE-C274",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "acceptance_scope": "Original1/exercised3 supported PORT_ONLY; original2 PARTIAL complete post-priest request/quest/full-diary/readout comparison unretained. No extension/renamed proof finalizer.",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C273-r2-close.md",
+  "review_sha256": "0a8168b8dc40c080b5b4df2a44af5fd6b1168c36a4929f5e87a94d515b3c6608",
+  "next_plan_sha256": "40d64c6bbed0f3ec9067a7bf2f62603b15fff103fef43c82ef0727ae72aa4828",
+  "global_plan_sha256": "638512c34c4bf72a7d10de23a75871fb7f4dc9b7d1ab8aedb68bbf4e88e80dfe",
+  "user_actions_sha256": "68cd70f107960c16b0ac89eb088939096f1c5472620a0a231a56a3c1de2715ab",
+  "reports_sha256": "6074a96b6335bb820ae4cf480a0f6eb552d35f4721d346d96a982a2e80ac687d",
+  "closure_path": "reviews/archive/RE-C273/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C273/task-plan-r2.md",
+      "sha256": "a8293c64123c96070a12ea760ec10d371144a8b9342b42dc4f81badc690dfb22"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C273/iteration-reports.md",
+      "sha256": "d59b78fe5acb6659631618fa270d473b6291e80e52a82549d00b1f19edf7aaff"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C273/closure.json",
+      "sha256": "38b765c7b47c57177fa3faf69c0193eaed3e467ba9233d763edbcb891c054ff4"
+    }
+  ],
+  "iteration_range": [
+    2092,
+    2093
+  ],
+  "preserved_iterations": [
+    2092,
+    2093
+  ],
+  "late_begin_iterations": [
+    2093
+  ],
+  "next_iteration": 2094,
+  "next_review_by": 2097,
+  "successor_type": "scene-visible shared journey exit interaction",
+  "successor_N": 4,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "eb20d80f4ee3d5f020d8af8b9350d1443b295fcf597a03faab662f277ef79b5c",
+  "reporter_inputs_path": "reviews/archive/RE-C273/reporter-inputs.json",
+  "reporter_inputs_sha256": "c4cd0fdad48c614e387c4e3a7915ab2ffdfaf43b7950e254570e82b7a3ec7df4",
+  "reporter_input_paths": [
+    "reviews/review-RE-C273-r2-close.md",
+    "reviews/archive/RE-C273/closure.json",
+    "reviews/archive/RE-C273/task-plan-r2.md",
+    "reviews/archive/RE-C273/iteration-reports.md",
+    "reviews/archive/RE-C273/reviewer-verification-r2.json",
+    "evidence/product-iteration-2092.json",
+    "evidence/product-iteration-2093.json"
+  ],
+  "recommended_state_alignment": "Keep Iteration2093/full searchable STATE/lesson high-water. Append C273 CLOSED PARTIAL finalr2/two COMPLETED2092–2093/late2093/final interval1of3/cycle2of10. Visible marker gameplay and pre-click selection refusal recovery supported PORT_ONLY; post-priest owner/committed/root-key arrays equal, but complete request/quest/full diary rows/child/date comparison and post-priest actual Inventory/Journal readout unretained. Qualify canonical2093 complete-comparison claim without rewriting reports/evidence/raw. No earlier PARTIAL promotion. Sole NEXT C274 r1/G4/N4 baseline2093, next2094/review by2097, new scene-visible exact-point exit integration after transition activation and C273 reporting. PORT_ONLY/UNMEASURED/project_complete:false; no user prerequisite.",
+  "application": "Parent verifies actual bridge exact role/definition/success/actual usage/nonempty result; verify-transition; align factual STATE/NEXT; activate NOT revise; ONE verified C273 @task reporter AFTER activation BEFORE C274 substantive work with fresh parent-clock recorded_utc. Receipt is not proof of specialist execution. Reviewer did not edit STATE/status/RESULTS_RU/implementation/evidence or run runtime/tests/builds/agents/git mutation.",
+  "recorded_utc": "2026-11-17T13:51:09.555607+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C297-r8-to-RE-C298",
+  "closed_cycle": "RE-C297",
+  "next_cycle": "RE-C298",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C297-r8-close.md",
+  "review_sha256": "4521a62ff968e316249e64b6f927d1ecaca3889244e82fe68d969022238fa8b6",
+  "next_plan_sha256": "86e45d775867c3d17ae1a97a57ec1a678ea1bf85bca0bd4746b6090ae41a9a6f",
+  "global_plan_sha256": "23b6c44c735e1114aa7c4dbe0e29f8039a6cfef6881224ca52643d34fa58fd16",
+  "user_actions_sha256": "52cf85dce36786f5a15cead854b83b3de867af26bf47f6dfba9e4066c4399b01",
+  "reports_sha256": "e6012f58e15604b0fa3275d1fe58f31b57d04aee21d7cb9ec2f51f85493b44f5",
+  "closure_path": "reviews/archive/RE-C297/closure.json",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C297/task-plan-r8.md","sha256":"9eea4734cdb71c082dd83ef914ab7731734d5e7bc275251c630a7c60e8b0da5a"},
+    {"kind":"reports","path":"reviews/archive/RE-C297/iteration-reports.md","sha256":"0f42cac4cf612c99da26679553386662a3a384a414effed96b9977ca1ae64551"},
+    {"kind":"closure","path":"reviews/archive/RE-C297/closure.json","sha256":"f21c13badc95dddb0a2cb8e38411feab743e5e34f461bc19207e384ef1c2a601"}
+  ],
+  "iteration_range": [2149, 2156],
+  "preserved_iterations": [2149, 2150, 2151, 2152, 2153, 2154, 2155, 2156],
+  "next_iteration": 2157,
+  "next_review_by": 2159,
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "a3b2f2de9474194639dfbf158d4123506d3e9bae464eeee31a0e7ade0d808ec9",
+  "reporter_inputs_path": "reviews/archive/RE-C297/reporter-inputs.json",
+  "reporter_inputs_sha256": "309902f7e956d22e000e2afcd078b3a5377bae4a0ebb26ded37b33995675770e",
+  "application": "Parent verifies specialist execution and transition, aligns factual STATE, activates C298, then dispatches one verified C297 reporter with fresh recorded_utc and acknowledges before Iteration2157."
+}

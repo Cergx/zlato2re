@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C299",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2160,
+  "review_baseline": 2160,
+  "review_budget": 3,
+  "iteration_range": [2161, 2161],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2161],
+  "final_interval_iteration_ids": [2161],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2161":"completed"},
+  "outcome": "COMPLETED PORT_ONLY: the ordinary calculated journey now has a persistent read-only Journal showing its current installed localized diary independently from movement/status; C285 Load/Approach/Stop/Restart and fresh Kotar farewell tested.",
+  "criteria": {
+    "1": "supported: owned non-modal text/scrollbar/raise semantics in source; real empty/close/reopen and parent teardown; no Journal file write or quest action",
+    "2": "supported: loaded C285 text/date, unchanged open Journal during selected Approach step31, Stop before handoff and fresh Restart; on-Load/Restart/travel publication source-inspected, not separate boundary samples",
+    "3": "supported: actual fresh Kotar offered replies13649/15021/13699 close, installed root482/child483 and matching live Journal title/descriptions/date without reopening; held checkpoint bytes unchanged"
+  },
+  "limits": "PORT_ONLY. Restart observation followed a Journal raise; travel stopped before handoff. Retained artifact summarizes observed widget content, not raw bodies or pixels. No native/captured admission, whole-G6 completion or optimization claim. Focused 16.142 s as reported; not rerun by reviewer.",
+  "review_path": "reviews/review-RE-C299-r1-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C299/task-plan-r1.md","sha256":"25729b9101b5eed0729a02ce6daeb504924a48919ae170fbcbc0e728f3b69a50"},
+    {"kind":"reports","path":"reviews/archive/RE-C299/iteration-reports.md","sha256":"c4d73727fbd73e2bdd1a41534d23a5521268dfc298f5868439cc4b4ba4807c39"}
+  ],
+  "successor": {"cycle_id":"RE-C300","revision":1,"baseline_iteration":2161,"N":3,"type":"Authored dialogue voice in the calculated journey"}
+}

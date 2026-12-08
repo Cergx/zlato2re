@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C364",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies strategist execution and transition, aligns STATE and activates C365. Supply a fresh parent-clock recorded_utc; acknowledge the verified C364 result before begin 2270.",
+  "inputs": [
+    {"path": "reviews/review-RE-C364.md", "sha256": "3afa1c4b6b62b6fde2cebda2a21f8c2253e5291407cacccce7f4d676cdc5d73d"},
+    {"path": "reviews/archive/RE-C364/task-plan-r3.md", "sha256": "a8ce3f9539a263da241ea7ecfa90c7abdd22e3fa62fb45695b94a8c4583669c1"},
+    {"path": "reviews/archive/RE-C364/iteration-reports.md", "sha256": "0e1a60a16fa63c5e6e0fa5a9f3a28ee5bb4009e7ff957bad08291771289c9445"},
+    {"path": "reviews/archive/RE-C364/closure.json", "sha256": "590359a066ece2ff54eaff02412da2055f5c967cfd27d6f38ad42e94804b3288"},
+    {"path": "evidence/product-iteration-2269.json", "sha256": "a9be8054d23e2061c5c6371ed189db8e2f0afb6feb9c9296d8d36a347aad966c"}
+  ],
+  "required_report_content": [
+    "C364 final r3 CLOSED PARTIAL: 2267–2269 all three partial research-only starts counted; link final review.",
+    "Server mode1 dual container IDs/raw and scaled loops, generic Client projection and indexed object registration were retained. The +0x10 category mask is from the registration parameter, not a proven selected-entry container selector.",
+    "P55 entry to Server stock source, stock/personal roles and one positive generated item/quantity remain unbound. The 417 rows remain read-only resource browsing (PORT_ONLY); no product change, gameplay, stock, purchase, owner mutation, new graphical acceptance or native/captured parity.",
+    "C365 now targets actual graphical continuation from restored schema24 through the exact nonwalking Grimhild round trip, not a new stock probe or quest settlement. Optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C364-to-RE-C365.json"
+}

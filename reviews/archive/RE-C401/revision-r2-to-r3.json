@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C401",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2421,
+  "superseded_review_baseline": 2423,
+  "superseded_review_budget": 1,
+  "final_interval_iteration_ids": [2424],
+  "review_baseline": 2424,
+  "review_budget": 2,
+  "iteration_range": [2422, 2424],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "cycle_started_iteration_ids": [2422, 2423, 2424],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {"2422": "partial", "2423": "partial", "2424": "partial"},
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C401/task-plan-r2.md", "sha256": "cccebf792c440b293f79d82adb7ee7f50ef5328a2897b822e597e008c066fd3d"},
+    {"kind": "reports", "path": "reviews/archive/RE-C401/iteration-reports-r2.md", "sha256": "5f5095e95a9860c0f3e9c9a0199ec6012b7f6f0f06984ce35e477dee0919a795"}
+  ],
+  "evidence": [
+    {"path": "evidence/product-iteration-2422.json", "sha256": "0d260d621324c0ca244c2bdbd1d0df66a1c0afe8e84752eef0b391935ab33d5b"},
+    {"path": "evidence/product-iteration-2423.json", "sha256": "6b1f1f6d265703c8891879e799401f0c8cbf20d769e04d30a655a16cd35d2b1a"},
+    {"path": "evidence/product-iteration-2424.json", "sha256": "7c1ed21193f23798cfeb8d1a0396a73b2db8e339a10393b36a85457970455fee"}
+  ],
+  "first_missing_predicate": "An active p344 placed page blocks the exact return before member reads; the code checks generic presentation.closed instead and the test only invokes Return after p344 closes.",
+  "product_gap": "Destination context reads follow scene assignment; the reviewed Pak.read fault exercises only a pre-adoption destination .lvl read. The forward handoff also rescans the graph after adoption to arm Return.",
+  "successor": {"cycle_id": "RE-C401", "revision": 3, "global_milestone": "G4", "N": 2, "baseline_iteration": 2421, "review_baseline": 2424, "next_iteration": 2425, "review_by_iteration": 2426},
+  "review_path": "reviews/review-RE-C401-r2.md",
+  "pre_revision_path": "reviews/transitions/RE-C401-r2-to-r3.pre-revision.json",
+  "reporter_required": false,
+  "reports_reset": false
+}

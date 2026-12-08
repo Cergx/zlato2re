@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C385",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2373,
+  "review_baseline": 2373,
+  "review_budget": 3,
+  "iteration_range": [2374, 2375],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2374, 2375],
+  "final_interval_iteration_ids": [2374, 2375],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2374": "partial",
+    "2375": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2374, "iteration_id": "Iteration2374", "cycle_id": "RE-C385", "outcome": "partial", "body_sha256": "45015244f44d0290d14c39046d9e64636404161c11f23d98a416833855cf14d4"},
+    {"iteration": 2375, "iteration_id": "Iteration2375", "cycle_id": "RE-C385", "outcome": "partial", "body_sha256": "4b8e46ced65db816d907e0504a5178a5f0294a415b6815a46f6787e16223e0c1"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: schema26 production Journey wiring and actual-widget visible Save, held wrong-branch refusal, valid same-control retry, fresh argv resume and passive Commander7644 no-regrant behavior are accepted. The retained snapshots prove the complete emitted session state, but not panel selections/controls/adopted path; the manifest also omits streams and placed-session/terminal/checkpoint/resource provenance. No further product defect was reached.",
+  "criteria": {
+    "production_journey_schema26_wiring": true,
+    "direct_fresh_l10_1_target_14_142": true,
+    "actual_production_widgets": true,
+    "visible_schema26_save_4333_bytes": true,
+    "held_wrong_branch_refusal": true,
+    "complete_session_snapshot_preservation": true,
+    "panel_selections_controls_path_preservation": false,
+    "valid_same_control_retry": true,
+    "fresh_argv_reader": true,
+    "commander_7644_no_regrant": true,
+    "stream_hashes": false,
+    "complete_product_test_resource_provenance": false,
+    "native_captured_parity": false,
+    "optimization_measurement": false
+  },
+  "corrections": "Preserve canonical reports, evidence and finish bodies verbatim. reviews/review-RE-C385-r1.md narrows 'complete snapshot preservation' to the complete emitted session snapshot: tests/test_tk_journey_panel.py snapshots only PlacedTerminalSession.print_inspect and does not retain panel selector/control/path state. The manifest contains only input_play.py and test source hashes and no streams or packaged-resource pins.",
+  "limits": "PORT_ONLY mocked-mainloop production widgets. No physical pointer, foreground/capture, screenshot/visual proof, native/captured parity, open-page Save, generalized save, second graphical schema26 branch, Vega/Konal, installed quest/Diary, commerce or optimization measurement.",
+  "evidence": {
+    "2374": {"path": "evidence/product-iteration-2374.json", "sha256": "4f53ab6b7ff0d865f1142de0ddf2a55b8c5c89faa002c2af4ab3f475d9412b65"},
+    "2375": {"path": "evidence/product-iteration-2375.json", "sha256": "f1640e04c23ad44dcb59dfa2e8c0aa51355bc8c660bc864867f1da3d14d4a65c"},
+    "finish_2374": {"path": "runs/iteration2374-c385/finish-body-r1.md", "sha256": "76be74eb695edeb3f4b49d7f59189275197ce071f99da7e7027715af41abb5d9"},
+    "finish_2375": {"path": "runs/iteration2375-c385/finish-body-r1.md", "sha256": "eef2c5f4581d75791c5b3674d2cb015961d7cfc81eae7cf029cf90184c00cf16"},
+    "widget_manifest": {"path": "runs/c255-acq-20261128T120652Z-4892-251900/c385-schema26-widget/manifest.json", "sha256": "92a8dfa0954f9a50dae531435995f145af77ef20318ac3bf6642e17884d7e4b0"}
+  },
+  "review_path": "reviews/review-RE-C385-r1.md",
+  "review_sha256": "e3dd099a46a90cc6c6935190b6a66be9ce0988958eddbe79233af6337582af5e",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C385/task-plan-r1.md", "sha256": "3535e95e01416288f232b96c1090bf0d41d1a6e8989f98b86bc1548b0c4859f0"},
+    {"kind": "reports", "path": "reviews/archive/RE-C385/iteration-reports-r1.md", "sha256": "58e9e3b62c83a8f3f8faee810e631653d8a8d94c08127607d7a5f1d1c18e2acd"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C386",
+    "revision": 1,
+    "global_milestone": "G5",
+    "type": "Schema27 earned production Journey Save/Load and bounded graphical consumer",
+    "N": 2,
+    "baseline_iteration": 2375,
+    "review_baseline": 2375,
+    "next_iteration": 2376,
+    "review_by_iteration": 2377
+  }
+}

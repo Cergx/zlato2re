@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C268-r2-to-RE-C269",
+  "closed_cycle": "RE-C268",
+  "next_cycle": "RE-C269",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "acceptance_scope": "Original1–2 supported finite PORT_ONLY;3 recovery/Restart/layout supported, per-effect acquisition safety and retained numeric usable-work-area delivery incomplete. Close honestly; no extension or proof-only successor.",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C268-r2-close.md",
+  "review_sha256": "52b979675722bfa45bf233363c89d82d111f26bf85db7ffc2cce0ff5b79a48f7",
+  "next_plan_sha256": "7684fd2ebf71e9239afd894dafc73b05199890509812816b0bd6417cc2b79d6f",
+  "global_plan_sha256": "322758137e54679ee49aec991f2a3eeca74261e6c882787ced3c3d215b63cc42",
+  "user_actions_sha256": "966c4c1deaa1aeb1364bfefc17eec88286d4a2fba84d77776b14445e2d5e1752",
+  "reports_sha256": "6622d36e9b615d62ac5959344478c299dca20216a3f782d6b9537f302dce3349",
+  "closure_path": "reviews/archive/RE-C268/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C268/task-plan-r2.md",
+      "sha256": "edbb56c7879367f4b37c6199b85e313e7dc7146e2dd436025776ca02e3244664"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C268/iteration-reports.md",
+      "sha256": "f0f91390b9dd7ba90fbdf2bc0aae8f8d7ec1e4ca90ceda242d7e2d2e96a04f0e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C268/closure.json",
+      "sha256": "b5da92af1f4949c2023378d8dea24cace166af81a4a405cd31beca2e05970eb0"
+    }
+  ],
+  "iteration_range": [
+    2082,
+    2083
+  ],
+  "preserved_iterations": [
+    2082,
+    2083
+  ],
+  "late_begin_iterations": [
+    2083
+  ],
+  "next_iteration": 2084,
+  "next_review_by": 2087,
+  "successor_type": "graphical companion excursion and returned order continuity",
+  "successor_N": 4,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "fac0122da9334c989111d3bc870e84afec27c2341d66056cf2448e053238cbb3",
+  "reporter_inputs_path": "reviews/archive/RE-C268/reporter-inputs.json",
+  "reporter_inputs_sha256": "39bfbace109f82323789906f514014c9a0bdeef7147f8bcbac15ebbe5edc327d",
+  "reporter_input_paths": [
+    "reviews/review-RE-C268-r2-close.md",
+    "reviews/archive/RE-C268/closure.json",
+    "reviews/archive/RE-C268/task-plan-r2.md",
+    "reviews/archive/RE-C268/iteration-reports.md",
+    "reviews/archive/RE-C268/reviewer-verification-r2.json",
+    "evidence/product-iteration-2082.json",
+    "evidence/product-iteration-2083.json"
+  ],
+  "recommended_state_alignment": "Keep Iteration2083/full searchable STATE/lesson high-water. Append C268 CLOSED PARTIAL finalr2: two COMPLETED2082–2083 starts, late2083, final interval1/3, cycle2/10. Criteria1–2 finite PORT_ONLY supported;3 recovery/Restart/layout supported but delivery partial. Existing companion gate still checks activity only before focus/update, unchanged actor helper/Toplevel effects lack per-effect coverage; no post-focus pre-action/reply/capture activity recheck, numeric usable-work-area rectangles unretained. Do not repeat affected desktop acquisition until local guards repaired. Annotate canonical2083 repaired-gates overclaim and2082 code0 label/stray857, never rewrite evidence/reports/raw. After verified activation and ONE C268 reporter, NEXT C269 r1/G4/N4 first2084 review by2087 before2088, same-panel outward/P55-preview/return/changed-order/Restart integration PORT_ONLY; safe acquisition prerequisite. No user-only blocker; UNMEASURED; no prior verdict promotion.",
+  "application": "Parent verifies actual bridge exact role/definition/success/actual usage/nonempty result; verify-transition; factual STATE/NEXT alignment; activate NOT revise; ONE verified C268 @task reporter AFTER activation BEFORE C269 substantive work, with fresh parent-clock recorded_utc. Receipt is not specialist execution proof. No strategist STATE/status/RESULTS_RU/implementation/evidence mutation or runtime/tests/builds/agents/git mutation.",
+  "recorded_utc": "2026-11-17T11:38:50.791594+00:00"
+}

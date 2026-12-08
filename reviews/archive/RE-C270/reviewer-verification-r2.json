@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C270",
+  "final_revision": 2,
+  "recorded_utc": "2026-11-17T12:39:58.064830+00:00",
+  "method": "Read-only source/artifact/accounting/hash review; independently viewed all six retained child PNGs. No game, test, build, agent or git mutation.",
+  "verdict": "partial",
+  "artifacts": [
+    {
+      "path": "runs/c255-acq-20261117T123249Z-9816-557200/companion-a.json",
+      "bytes": 1189,
+      "sha256": "9f3decccdfcbe3ef2d3a0478f32a9d81ecd50fbc7c82134ab4600b717c11ecba"
+    },
+    {
+      "path": "runs/c255-acq-20261117T123249Z-9816-557200/companion-b.json",
+      "bytes": 1194,
+      "sha256": "f24b62112a345a54313cc86fdf8dcf0d9ee0977fd8d6c43875d4fae619c97459"
+    },
+    {
+      "path": "runs/c255-acq-20261117T123249Z-9816-557200/companion-child.json",
+      "bytes": 6367,
+      "sha256": "f606960df488186efba54fb85d148332ff3b3152e7fbfd3198669c0da206ce44"
+    },
+    {
+      "path": "runs/c255-acq-20261117T123249Z-9816-557200/companion-persistence-shots/stages.json",
+      "bytes": 11255,
+      "sha256": "e6f0a5a55562d1649bb63b617c979c926053ec54234c3aacdb694663b175a597"
+    },
+    {
+      "path": "runs/c255-acq-20261117T123249Z-9816-557200/companion-persistence-shots/05-companion-child-changed.png",
+      "bytes": 166279,
+      "sha256": "c38d7f70b378f9a9ec9ae14caa2d134161ec5d1af63c94d83711c99a1b0acd9b"
+    },
+    {
+      "path": "runs/c255-acq-20261117T123249Z-9816-557200/companion-persistence-shots/05-companion-child-fresh.png",
+      "bytes": 166279,
+      "sha256": "c38d7f70b378f9a9ec9ae14caa2d134161ec5d1af63c94d83711c99a1b0acd9b"
+    },
+    {
+      "path": "runs/c255-acq-20261117T123249Z-9816-557200/companion-persistence-shots/05-companion-child-restart.png",
+      "bytes": 166485,
+      "sha256": "5ab90bc3e8df022e259c14f09c152f9eea29640cba7e7d919937193ed9e70d2d"
+    },
+    {
+      "path": "runs/c255-acq-20261117T123249Z-9816-557200/companion-persistence-shots/05-companion-child-retained.png",
+      "bytes": 171098,
+      "sha256": "850c0d71bcdddbe967f15bb7fdad9c81f971899d6d3c3182055ffc18544a89dd"
+    },
+    {
+      "path": "runs/c255-acq-20261117T123249Z-9816-557200/companion-persistence-shots/05-companion-child-reunion.png",
+      "bytes": 112304,
+      "sha256": "c1498de2d440dea9506305a595ebadf1f68f0adff77cf57b718d86174120cb58"
+    },
+    {
+      "path": "runs/c255-acq-20261117T123249Z-9816-557200/companion-persistence-shots/05-companion-child.png",
+      "bytes": 172790,
+      "sha256": "6b2bd594fcf9049e07655896634b84ceb61bdac66e6e968ed883322058225db9"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tests/companion_gui_reader.py",
+      "sha256": "e74197593543ce4a31e1beeedb40b2163251370abcac3330f308563038c20f4f"
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "sha256": "63a26e4b2ddce82b12c94b93560fbb4c92e7d8df09f51c3b544c3afcff8b7d9c"
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "dd3ba2d8b63f7df8eca4ea1cd0ca31d734db5ce9aa5d39fb607465821d5ae11a"
+    },
+    {
+      "path": "evidence/product-iteration-2086.json",
+      "sha256": "bdf768f23122ffb324e4f0808d2ea4c53ea0f2d771a1d2d9a97f883c13f718c5"
+    },
+    {
+      "path": "evidence/product-iteration-2087.json",
+      "sha256": "d4bb7c1f10d6be89266492a3993e51a218ad56ac5d0b1238ac5b9673b96579fa"
+    }
+  ],
+  "observed": {
+    "writer_acquisition_pid": 9816,
+    "reader_pid": 9412,
+    "reader_json_bytes": 6367,
+    "client": [
+      18,
+      41,
+      1000,
+      960
+    ],
+    "work": [
+      0,
+      0,
+      1920,
+      1032
+    ],
+    "capture": [
+      18,
+      10,
+      1000,
+      991
+    ],
+    "actual_panel_pngs": 6,
+    "exact_B_sha256": "f24b62112a345a54313cc86fdf8dcf0d9ee0977fd8d6c43875d4fae619c97459",
+    "passive_before_open": true,
+    "one_member_reunion": true,
+    "code1_continuation": true,
+    "restart_fresh892_consumed": true,
+    "changed_fresh_pngs_identical": true
+  },
+  "original_acceptance": {
+    "1": "supported finite PORT_ONLY A/B Save/Load",
+    "2": "substantive resumed panel/state/continued gameplay supported; required per-effect acquisition incomplete",
+    "3": "partial: writer/real-decode immediate retry and named refusal pairs supported; consumed-A bytes checked only after retry"
+  },
+  "unestablished": [
+    {
+      "predicate": "Consumed A bytes equal at refusal before immediate retry",
+      "source": "tests/test_tk_journey_panel.py:3487-3510",
+      "finding": "First post-fault A byte comparison is after successful retry at3510. No mutation alleged."
+    },
+    {
+      "predicate": "Every acquisition effect receives required immediate gate",
+      "source": "tests/companion_gui_reader.py:54-73,219-222",
+      "finding": "Launch invoke lacks foreground check; geometry and status-scroll have no immediate gate. Later helper guards do not cover those edges. No activity incident observed."
+    }
+  ],
+  "parent_checks_reported_not_rerun": {
+    "changed_scenario": "OK23.180s",
+    "affected_narrow": "5 OK31.125s",
+    "full_suite": "unrun"
+  },
+  "optimization": "UNMEASURED",
+  "project_complete": false
+}

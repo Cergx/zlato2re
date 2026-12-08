@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C580-to-RE-C581",
+  "decision": "close_partial",
+  "closed_cycle": "RE-C580",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_iteration_outcome": "partial",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_authorized_starts": 1,
+  "closed_cycle_counted_iterations": 1,
+  "closed_cycle_final_interval": [
+    2676
+  ],
+  "closed_cycle_iteration_range": [
+    2676,
+    2676
+  ],
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_authorized_game_sessions": 1,
+  "closed_cycle_consumed_game_sessions": 1,
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C580/reporter-inputs.json",
+  "reporter_input_sha256": "324a2a56e3f3d83641729d9bdfc373a80d019b2bb98f7d8b6ea760b7d5953df6",
+  "closure_path": "reviews/archive/RE-C580/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C580/task-plan-r1.md",
+      "sha256": "4c78fe66e912a1d00782e8bde223b5e2259945f5c5500e706f349ac6ec3e83fd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C580/iteration-reports.md",
+      "sha256": "fbbf79f7b5256e583d4377674dd1983d0675838c8f15510c515c9e2dcbe18946"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C580/closure.json",
+      "sha256": "1fbfe8aced905162eaed34a04e45aaa35d389975a6735bda5c5c82550209316d"
+    }
+  ],
+  "review_path": "reviews/review-RE-C580.md",
+  "review_sha256": "8799859a000d402ed88787a447bd28e08f6b2a8e693926242bc42d9342ec003f",
+  "assignment_path": "runs/iteration2676-c580/review-assignment.md",
+  "assignment_sha256": "c67de6c7018408884193a893105479bfa9ecf1d772f4a542bd80077e258cbd6e",
+  "pre_transition_path": "reviews/transitions/RE-C580-to-RE-C581.pre-transition.json",
+  "pre_transition_sha256": "54a4ab69579105b1a1ea2f05ebcd8b84822336b9939e0c7d9d8b7e826e2d9f5b",
+  "next_cycle": "RE-C581",
+  "next_revision": 1,
+  "next_cycle_type": "paused administrative handoff",
+  "next_global_milestone": "G3",
+  "next_review_budget": 1,
+  "next_execution_status": "paused",
+  "next_operator_session_authorization_required": true,
+  "next_baseline_iteration": 2676,
+  "next_review_baseline": 2676,
+  "next_authorized_starts": 0,
+  "next_counted_iterations": 0,
+  "next_authorized_game_sessions": 0,
+  "next_game_launch_allowed": false,
+  "next_planned_game_sessions": 0,
+  "next_game_sessions_max": 0,
+  "next_iteration": null,
+  "review_by_iteration": null,
+  "next_reporter_required": false,
+  "next_loop_allowed": false,
+  "next_retry_allowed": false,
+  "next_relaunch_allowed": false,
+  "next_successor_execution_allowed": false,
+  "next_plan_sha256": "8e7e218170419a5b0d611a7fa7bd31974cf2f1b18dfbfe52098713587b1e8fa2",
+  "global_plan_sha256": "701ffc860b75c55dac209c17b85a08a7182548084a494aa7e0568ebcd90e6a15",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "4bee470739ab6bf42bdbb6bf0eb6c3dba78dde0762bc901e41175d7259ba47fc",
+  "user_actions_sha256": "326fb428bc7788cde7d7ff5011b6316054c5b207f80e4abf520fddb74e513f61",
+  "loop_sha256": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+  "reports_sha256": "212f6ed8f285a3ad939ac7f15d9fa4389aad3cefbc69bfef2e1f37f3c4f78a23",
+  "reports_reset": true,
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "acceptance_met": false,
+  "native_shot_admission_verdict": "unobserved",
+  "project_complete": false,
+  "acceptance_gap": "The operator’s manual LMB attempt coincided with teardown. The acknowledgement wait refused on operator activity; no click reached the scene, shot or same-command Server cost/branch/AP/bolt sample. This was a driver guard refusal, not a game-side shot refusal.",
+  "stop_reason": "The single C580 session grant is spent. One verified C580 result, then stay paused. No retry, relaunch, equipment/save changes, provocation, /loop or successor execution.",
+  "work_timing": {
+    "started_utc": "2026-12-04T07:54:39.899506+00:00",
+    "canonical_report_mtime_utc": "2026-12-04T08:05:23.462003+00:00",
+    "elapsed_s": 643.562,
+    "live_driver_elapsed_s": 83.688,
+    "basis": "Durable re-start UTC to canonical active REPORTS write (local file mtime); includes accounting. Live driver time uses the live ledger timestamps."
+  },
+  "parent_required": "Independently verify and bind the strategist bridge. Verify this receipt, align the sole STATE NEXT at 2676 and activate C581 for accounting only. Dispatch exactly one C580 result using fresh parent-clock recorded_utc; verify and acknowledge it or keep it pending. No C579/C581 result or redispatch of earlier results. Stay paused. Full-grant elapsed and usage through report acceptance are parent-owned; report unavailable measurements as such.",
+  "recommended_state_alignment": "Keep Iteration: 2676, mode, STOP, ownership, routing and factual history. Set sole Current NEXT to PAUSED — RE-C580 r1/G3 closed partial (2676, 1/1). One launch confirmed slot1 load and combat after one released Space. Feet hover null; body hover confirmed live Ilon and attack allowed was signalled. Ack wait refused on operator activity during teardown: no delivered scene click or shot. RE-C581 r1/G3 is accounting only (both baselines 2676, schema-only N1, zero starts, sessions, carry-over or own result). Settle one verified C580 result, then stay paused; otherwise keep it pending. No retry, relaunch, /loop or successor execution.",
+  "closing_timing": {
+    "started_utc": "2026-12-04T08:05:23.609197+00:00",
+    "ready_sample_utc": "2026-12-04T08:09:34.407875+00:00",
+    "elapsed_s": 250.799,
+    "basis": "Pending review status write (local file mtime) to UTC sample immediately before ready receipt publication; excludes activation and reporting."
+  }
+}

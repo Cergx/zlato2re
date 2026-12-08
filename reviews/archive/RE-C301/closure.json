@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C301",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2163,
+  "review_baseline": 2164,
+  "review_budget": 1,
+  "iteration_range": [2164, 2165],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2164, 2165],
+  "final_interval_iteration_ids": [2165],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2164":"completed", "2165":"completed"},
+  "outcome": "PARTIAL PORT_ONLY: a live carried-inventory view supports restored and newly earned rows, carry and exact detail alongside movement and dialogue. The two former status actions now use this view, but the legacy buttons and technical Entry remain visible; the retained focused detail refusal is at the session method, not the packaged source.",
+  "criteria": {
+    "1": "partial: owned read-only view, packaged names/amounts/total and exact detail; unavailable fresh owner; legacy buttons and technical item Entry remain. Status unchanged on tested re-raise; missing and ambiguous exact-row refusals are source-inspected.",
+    "2": "supported at finite C285/Kotar scope: selected exit motion keeps rows/detail, Stop, Restart clears stale detail, same window shows and inspects earned25/1019/1. Journal title/date and root482 observed; child483 is literal in retained JSON. Held byte equality checked.",
+    "3": "partial: same-row session-reader fault and retry observed with owner unchanged and no real audio. The migrated older packaged-source fault and paid sword checks were not shown to run in 2165; focused case does not check status around the fault. Terminal readers unchanged in source."
+  },
+  "limits": "PORT_ONLY; no native/captured parity, inventory layout, equipment, transfer or commerce. Optimization UNMEASURED. No further C301 cutover/proof start; no C269 or earlier promotion.",
+  "review_path": "reviews/review-RE-C301-r2-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C301/task-plan-r2.md","sha256":"1e59980b5f9a7c00aa451ed33fd9f4c0ce68b21e1db7d422da82dd4786645fad"},
+    {"kind":"reports","path":"reviews/archive/RE-C301/iteration-reports.md","sha256":"619c6c4786f18fee7354351c3b5ae66e5f9d3bb7b17049169e860fe0b1c99b5e"}
+  ],
+  "successor": {"cycle_id":"RE-C302","revision":1,"baseline_iteration":2165,"N":3,"type":"Person-bound graphical trade-request handoff and resource browsing"}
+}

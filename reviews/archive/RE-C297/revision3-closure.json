@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C297",
+  "revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 4,
+  "baseline_iteration": 2148,
+  "old_review_baseline": 2150,
+  "old_review_budget": 1,
+  "review_baseline": 2151,
+  "review_budget": 1,
+  "iteration_range": [
+    2149,
+    2151
+  ],
+  "interval_iterations": [
+    2151
+  ],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [
+    2149,
+    2150,
+    2151
+  ],
+  "outcomes": {
+    "2149": "completed",
+    "2150": "completed",
+    "2151": "completed"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The actual retry ID is captured, but the post-pump Tcl absence cannot distinguish cancellation from a harmless STOPPED callback entry. The immediate document data agree; stopped-load display baseline and exact consumer boundaries are missing. Execute the isolated route with real timer tracing and restore displaced C296 controls.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C297/task-plan-r3.md",
+      "sha256": "60de91084dec3ae1e105693e6359029f056d43e6f10bac635932d8339c43d954"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C297/iteration-reports-r3.md",
+      "sha256": "0420ca7d6f3efbc4c3b17a2a879b10b05b42bdd734349e746b67936d51c39ff9"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C410",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify and activate RE-C411. Parent supplies a fresh recorded_utc; verify and acknowledge one RE-C410 result before begin2450.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C410-r1.md",
+      "sha256": "3c29067abbae4d929f2e8e1a52dcb96b1b018d9cf07e6f4b922a8180d0423877"
+    },
+    {
+      "path": "reviews/archive/RE-C410/task-plan-r1.md",
+      "sha256": "9d31a3c29a8b4cd8fde9e051c4878afc16b0f0b6288463f5f51d053db6af7f7a"
+    },
+    {
+      "path": "reviews/archive/RE-C410/iteration-reports-r1.md",
+      "sha256": "ac303033d257f5cdbb5df08d24138b965a570e57e1e23460e0abcdf0326d2ac2"
+    },
+    {
+      "path": "reviews/archive/RE-C410/closure.json",
+      "sha256": "54d4c1332fed713681fa0a110cfa0933c20ce02ff13538c46c4d3339db8745ed"
+    },
+    {
+      "path": "evidence/product-iteration-2449.json",
+      "sha256": "0bdd8e537950df8eaff32b2ab0b765f1591766b2bcd4368f2c69a67eb052cf8c"
+    },
+    {
+      "path": "runs/iteration2449-c410/finish-body.md",
+      "sha256": "4a3353d521895270dbcd1dd742b9991e175ee60fe2ef87e8074ee7b409a6883c"
+    },
+    {
+      "path": "runs/iteration2448-c409/manifest.json",
+      "sha256": "04230cb91d362712c3699dd3400e839b8d14583a811d2988a1f07f5132b737d5"
+    },
+    {
+      "path": "runs/iteration2448-c409/source-reads.txt",
+      "sha256": "a149901a96cacf82138303aefc4917f0fd8b8a01e60f953f0d8f1e2b0912e024"
+    },
+    {
+      "path": "runs/iteration2448-c409/stdout.txt",
+      "sha256": "2bda8fb86300332a847d25f4ddb5f25982b8910d696b7ad8a4818c73f67a5f99"
+    },
+    {
+      "path": "runs/iteration2448-c409/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/test_c409_terminal_acceptance.py",
+      "sha256": "9b0bff5a3f06e5c5f6630375eeb5e3f006888ca57bcf75c76e3180ebc3f1661d"
+    },
+    {
+      "path": "replay/dialogue_entry.py",
+      "sha256": "3376677882815a2c6c42902b1c8a182b3b700480886244d5bbbf8a4086862d3b"
+    },
+    {
+      "path": "replay/placed_session.py",
+      "sha256": "3cdf78be13d0074e5e07e1a5819ae9693919fab0db2545b134302abcfad16f9e"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "3ba15d371c797740a1ed0d5c969a75747b680953d09ededc979546b0cff7acd3"
+    }
+  ],
+  "required_report_content": [
+    "RE-C410 final r1 CLOSED PARTIAL (PORT_ONLY); one canonical partial start/report2449 counts (1/10); link reviews/review-RE-C410-r1.md.",
+    "The real no-area RL_5 missing and ambiguous refusals and restored accepted child received identical lifecycle stdin. The accepted child logged one payload SHA-256, executed P284 page12841 to12843, reply13192 close with L93_Navy_Final=1/result=0/last_reply13192, and ordinary reopen12841. Recorded check: 1 OK2.140s; assignment records commit b63d1f571b.",
+    "First missing predicate: configured-save resolution count and stable save/file/payload/derived identity joins. The sole SHA line counts only the payload read. Post-admission source isolation is absent; the manifest omits refused PIDs/return codes, structured state populations and complete hashes, and the test still hardcodes action keys. The finish/evidence phrase full manifest joined is withdrawn. No new product gameplay, native/captured/graphical parity or measured optimization.",
+    "RE-C411 r1/G2/N3 selects the bounded P333 movement/control tail: non-vacuous mid-path blocked-step rollback/retry, actual bound approach/P/digit controls through page1283 to544 to4648 to4649, one tribe relation and a fresh consumer artifact. C410 source-acceptance and C407 L3_3 lifecycle tails remain parked. No user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C410-to-RE-C411.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

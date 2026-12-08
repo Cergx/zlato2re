@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C305",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2171,
+  "review_baseline": 2172,
+  "review_budget": 2,
+  "iteration_range": [2172, 2173],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2172, 2173],
+  "final_interval_iteration_ids": [2173],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2172": "completed", "2173": "completed"},
+  "outcome": "COMPLETED PORT_ONLY: ordinary close retires journey-owned views and live motion and permits fresh same-launcher play; a first-compose refusal releases the slot for the same retry. Marker history no longer crosses the panel boundary.",
+  "criteria": {
+    "1": "Real launcher, held C285 Load, Inventory/Journal, and selected exit Approach reach pending motion. Own-window Destroy retires panel/children and timer; no later advance and unchanged held bytes. Pre-fix reopening returns zero panels.",
+    "2": "Exactly one new fresh l1_3 panel; generated click at former l1_2 marker box outside present boxes produces the Journey ground status family rather than stale-exit refusal. Fresh Kotar16546 and offered reply; duplicate invocation keeps the same live Toplevel.",
+    "3": "Reached one-shot first-compose fault restores the callable, reports launcher refusal and leaves no Toplevel. Same button retries to fresh l1_3 and Kotar16546."
+  },
+  "limits": "PORT_ONLY. Destroy/action and generated Tk map click, not physical desktop input. No clean-launch same-coordinate pair or direct in-panel stale-box regression retained, no ground arrival or native/captured/admitted parity. Focused OK30.619s and OK30.111s are not a benchmark; optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C305-r2-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C305/task-plan-r2.md","sha256":"1aed5d477fbc047425f8c42af42d516a47a2a0c198cbee35cef7c1a2e134b66e"},
+    {"kind":"reports","path":"reviews/archive/RE-C305/iteration-reports.md","sha256":"d6289d99b33cc1ce0d75bf7b83c46a0501f1d384779d531209a10348927ad6ea"}
+  ],
+  "prior_revision_disposition": "reviews/archive/RE-C305/revision1-closure.json",
+  "successor": {"cycle_id":"RE-C306","revision":1,"baseline_iteration":2173,"N":3,"type":"Calculated journey Dismiss recovery"}
+}

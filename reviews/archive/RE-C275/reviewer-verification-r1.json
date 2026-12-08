@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C275",
+  "revision": 1,
+  "recorded_utc": "2026-11-17T14:29:53.840859+00:00",
+  "method": "Read-only source/artifact/accounting review; no child/runtime/test/build/research execution. Parsed retained stages; inspected 01b ground and 02 pre-ground arrival PNGs.",
+  "stage_path": "runs/c255-acq-20261117T142725Z-14360-773500/exit-marker-shots/stages.json",
+  "stage_sha256": "4cf502df8af57aa2cfb1ef7a70a38fcc6d6ce361ed9f3ac4a004638b4a76458a",
+  "stage_count": 17,
+  "equal_finite_projection_pairs": [
+    {
+      "before": "before_ground_fault",
+      "after": "after_ground_fault",
+      "equal": true
+    },
+    {
+      "before": "before_blocked_ground",
+      "after": "after_blocked_ground",
+      "equal": true
+    },
+    {
+      "before": "open_before",
+      "after": "open_ground_refused",
+      "equal": true
+    },
+    {
+      "before": "open_before",
+      "after": "open_after",
+      "equal": true
+    },
+    {
+      "before": "before_exit_fault",
+      "after": "after_exit_fault",
+      "equal": true
+    }
+  ],
+  "limitations": [
+    "outside/ambiguous/stale compare print_inspect only; no actual selector/presentation stage pairs",
+    "stage requests aliases live quest_requests; marker geometry/ground goal/choice data not uniformly detached",
+    "calculated_diary omits date_words/end_date_words/partition/selector and calculated_diary_rows",
+    "choice frame and marker collection/item identities absent",
+    "02-arrived-l1_2 PNG precedes handoff ground click; no destination post-ground PNG"
+  ],
+  "criteria": {
+    "1": "supported exercised PORT_ONLY current-cell/cardinal movement, visible first-scene goal/status",
+    "2": "supported held consumer composition; destination after-click pixel absent",
+    "3": "partial missing actual receiver pairs",
+    "4": "partial real plan-before-walk_run fault reached, exact restore and immediate retry supported; required full detached boundary absent"
+  },
+  "parent_verification": {
+    "changed_scenario_seconds": 22.181,
+    "affected_three_seconds": 73.744,
+    "full_suite": "not rerun",
+    "optimization": "UNMEASURED"
+  }
+}

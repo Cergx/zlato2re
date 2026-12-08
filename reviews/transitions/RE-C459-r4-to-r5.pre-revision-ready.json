@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "cycle_id": "RE-C459",
+  "superseded_revision": 4,
+  "successor_revision": 5,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2592,
+  "review_baseline": 2597,
+  "review_budget": 1,
+  "next_iteration": 2598,
+  "review_by_iteration": 2598,
+  "preserved_iterations": [2593, 2594, 2595, 2596, 2597],
+  "outcomes": {"2593": "completed", "2594": "partial", "2595": "partial", "2596": "partial", "2597": "partial"},
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "helper_decision": "execute",
+  "pending_review_at_entry": null,
+  "review_trigger": "Material safety invalidation at 1/2 of r4: STOP/owner/session only read before Tk, Inventory return focus lacks a fresh guard, and the HWND 0 negative probe is caught without latching before later delivery. Do not rerun the driver unchanged.",
+  "unfinished_iterations": [],
+  "unreported_highwater": [],
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "499a23d429a1079cdf8a07a4612e8f3762d379fe1523621936d42d44a48ff72d",
+    "AUTONOMOUS_RE_REPORTS.md": "22c442503120a27aac66a7b41382ead0ad597444fa2d4b3739336125e85a0cbf",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "be251b8cad90a6951b7b24553427daf5b322efe92641f02df11b35b874a0ae43",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "efc4642036a7233cf900565c6906593d060c820eff40e30210d4588dafb29eae",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "b767a3cb879eb446c1392535c350d195c8e87db39099f95c143011f4b2364812",
+    "reviews/workflow-status.json": "ef27ed105aebe426ea42e04f926fcae973e97327ac12c931c001d879821bc5e2"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C459/task-plan-r4.md",
+    "reports": "reviews/archive/RE-C459/iteration-reports-r4-to-r5.md"
+  },
+  "archive_verification": "Final r4 plan and pre-revision reports verified byte-for-byte against both live preimages before replacement."
+}

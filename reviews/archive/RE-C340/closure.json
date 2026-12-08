@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C340",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2220,
+  "review_baseline": 2220,
+  "review_budget": 4,
+  "iteration_range": [2221, 2221],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2221],
+  "final_interval_iteration_ids": [2221],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "outcomes": {"2221": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: one actual P543 payment, exact returned-Commander Save, contrasting single-read held Loads and authored nonreward continuation work. Refusal selector/page evidence and full desktop envelope remain incomplete.",
+  "criteria": {
+    "1": "Supported: actual P543 7741/7742/7750 transfers five; exact travel back, reached Commander page, ordinary schema16 Save with entry, origin, reached XY and carried progress.",
+    "2": "Supported: exact consumed bytes once per Load; unpaid clears recipient and P551, paid restores the full pair and map. Actual 7644/7645 retains the pair and authors Colonel2 without adding item commands or requests.",
+    "3": "Partial: amount-only negative reaches the recipient guard and keeps the inspected owner/ledger/progress/XY, photo, markers and negative bytes; the original paid Load succeeds. No direct selector/choice or open-page comparison, or both valid-file comparisons, at refusal."
+  },
+  "limits": "Generated/invoked Tk in one process, incomplete foreground/focus/pump envelope. No separate GUI, physical inputs, native/captured parity, generic commerce, debt-quest or world-save claim. Paid admission is limited to Colonel1/P5511 at this entry. The older returned-consumer regression run failed at stale Restart wording. Optimization unmeasured.",
+  "review_path": "reviews/review-RE-C340.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C340/task-plan-r1.md", "sha256": "dc4effc22a46ca58021a5004d651c54f42b03b223283fb459204733f18174ebf"},
+    {"kind": "reports", "path": "reviews/archive/RE-C340/iteration-reports.md", "sha256": "459bea722b62e2c966bc582be0c6bb791fececb3fe1be33de2e9886ae4de16f8"}
+  ],
+  "successor": {"cycle_id": "RE-C341", "revision": 1, "baseline_iteration": 2221, "N": 4, "type": "Paid cave continuation and persistence", "global_milestone": "G5"}
+}

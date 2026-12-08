@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C221-r1-to-r2",
+  "cycle_id": "RE-C221",
+  "next_cycle": "RE-C221",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1967,
+  "old_review_baseline": 1967,
+  "old_review_budget": 3,
+  "review_baseline": 1968,
+  "review_budget": 2,
+  "preserved_iterations": [
+    1968
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "next_iteration": 1969,
+  "review_by_iteration": 1970,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "review_path": "reviews/review-RE-C221-r1.md",
+  "review_sha256": "a5edba7e1be18f8ee3cefed1432945fd82690249fb706914600e44e415a3577a",
+  "next_plan_sha256": "9a733aee69b201703c74d866c1b69998837ac38b46be702bd3bcacd75bc02484",
+  "global_plan_sha256": "fb18da1b69a82a15e760a63290ee1bde111202cb5c49b4d3d0f26370c37f449e",
+  "user_actions_sha256": "60400daddbae41a1c7b282a2eb739756411f169977c7b80c2ece256c509499f5",
+  "reports_sha256": "51e813bd1b62ec712052e913057d2ccdb8236ba74d7cd3fc456f483f20c051c3",
+  "disposition_path": "reviews/archive/RE-C221/revision1-closure.json",
+  "disposition_sha256": "23b298b7b237a675b2863655528378c8d721a3ccd4a50b7733bdf6546b36ff88",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C221/task-plan-r1.md",
+      "sha256": "d3d44944d0a7e4fec75585e997def3d18e31e54d659584563d9800ee8d4914e5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C221/iteration-reports-before-r2.md",
+      "sha256": "6eecb54352f247d494399b40ab457e7b862206f88468f5673650d8f44f58004f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C221/revision1-closure.json",
+      "sha256": "23b298b7b237a675b2863655528378c8d721a3ccd4a50b7733bdf6546b36ff88"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "supplemental",
+      "path": "reviews/archive/RE-C221/global-plan-before-r2.md",
+      "sha256": "39bd64033fa49a4cf875e21ac26b4be1c2872000ac76362076f41bbf53571541"
+    },
+    {
+      "kind": "supplemental",
+      "path": "reviews/archive/RE-C221/user-actions-before-r2.md",
+      "sha256": "9eb7eef0c5f35c3e450b459739066e60049ae734b4eddeb3093989701e110d64"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C221/reviewer-verification-r1.json",
+  "audit_sha256": "ff7849c24b94db49b2bb5fee44eaa4dd699838e49019561dfa2bf887fab98dc6",
+  "recovery_path": "reviews/transitions/RE-C221-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "7826df99b43cbcfdf6afb75a84f81478d7a5226ef3df0b528c86e8caaadef169",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "577640452745d6b29f8df39673e57ba953a82d11b23045a2d5d1f7e977be19ae",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C221-r1.md",
+    "reviews/archive/RE-C221/task-plan-r1.md",
+    "reviews/archive/RE-C221/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C221/global-plan-before-r2.md",
+    "reviews/archive/RE-C221/user-actions-before-r2.md",
+    "reviews/archive/RE-C221/reviewer-verification-r1.json",
+    "reviews/archive/RE-C221/revision1-closure.json",
+    "reviews/transitions/RE-C221-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C221-r1-to-r2.json"
+  ],
+  "recommended_state_next": "RE-C221 r2/G2/N2 — concrete go executor long-run/blocked-single-step/true-count repair;baseline1967/review1968,cycle1/10,next1969,review by1970. AUTONOMOUS_RE_TASK_PLAN.md; original1–3 PARTIAL. Background only;desktop paused. Preserve Iteration1968/history/lessons/all starts/reports.",
+  "parent_required": "Verify bridge exact role/definition identity/success/actual usage/nonempty final result; verify-revision, align compact sole STATE/NEXT preserving Iteration1968/history/lessons/all accounting, then revise NOT activate. No reporter/reset/close. Actual post-Restart offered choice missing; evidence PENDING_TESTS stale versus199-test OK log. Executor defects source-audited, runtime edge scenarios unacquired. No proof-only extension. Receipt does not attest specialist execution.",
+  "unresolved_blocker": "No user-only blocker. Concrete product executor defects and original finite-envelope/post-Restart choice gaps remain. Desktop pause binding; PORT_ONLY; optimization UNMEASURED.",
+  "preservation_verified": {
+    "archives_byte_equal": true,
+    "start_report_suffix_byte_equal": true,
+    "canonical_body_hash": "b4c47d03cf78978b0b589080f5bec2379904467355ebc3af891fc30481b24322",
+    "preserved_iterations": [
+      1968
+    ],
+    "workflow_status_unchanged": true,
+    "product_tests_evidence_unmodified_by_reviewer": true
+  },
+  "recorded_utc": "2026-11-12T17:26:04.821300+00:00"
+}

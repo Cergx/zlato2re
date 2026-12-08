@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C449",
+  "revision": 1,
+  "review_path": "reviews/review-RE-C449-r1.md",
+  "review_sha256": "b7a13c067a8583d91b54463e0591990f735bd455ec767e312cafac3d50758323",
+  "verdict": "partial_revise_same_cycle_pending_accounting",
+  "acceptance_met": false,
+  "gameplay_target_met": true,
+  "cycle_closed": false,
+  "project_complete": false,
+  "checks": {
+    "continuous_producer_events_exact": true,
+    "producer_fresh_pids_distinct": true,
+    "fresh_handler_calls_one_7645": true,
+    "schema27_document_hash_join": true,
+    "altered_l11_document_hash_join": true,
+    "schema29_document_hash_join": true,
+    "fresh_schema29_hash_join": true,
+    "producer_7651_scalar_delta_only_l12": true,
+    "fresh_7645_scalar_delta_only_l12": true,
+    "retained_owner_request_ledger_snapshots_equal_at_named_boundaries": true,
+    "pre_root_tk_gate_enforced": false,
+    "exact_one_launcher_toplevel_asserted": false,
+    "parent_pid_argv_return_retained": false,
+    "binary_exact_stream_capture": false,
+    "ordered_action_log_retained": false,
+    "run_bound_source_resource_hashes_retained": false,
+    "complete_retry_and_fresh_key_set_allowlist_asserted": false,
+    "packaged_resource_hash_set_retained": false
+  },
+  "observed": {
+    "producer_pid": 10164,
+    "fresh_pid": 11160,
+    "producer_events": ["saved", "refused", "retried", "held-7651", "saved-7651"],
+    "fresh_events": ["restored", "7645"],
+    "handler": {"calls": 1, "returns": [{"key": 7645, "last_reply": 7645}]},
+    "paid2_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d",
+    "schema27_sha256": "57395aa828bd6d0662812cb5eb9f323b60bf88b2eacf5d2039458329060b7535",
+    "altered_l11_sha256": "e78b22d4941b4c062f6c013f8e73a3cd43a33417a08d1dfe7e18bd2576e9b5d2",
+    "schema29_sha256": "c47637f72474d2c9fbaaeb54cf0342e3f86704b235f2f671622e97a1dc281c2c",
+    "empty_stream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "manifest_sha256": "58edbeace06ebca5af2797736d41c8e965a3933f6358e9a2f272fc0844f65fa1",
+    "current_source_sha256": {
+      "tests/test_c386_schema27_journey.py": "deb2d1b9145d40016993ee32d49712a4eb50e4d051684c343cd9ab07ecf141d9",
+      "replay/input_play.py": "bc84a535633ded8f36b01970f8312d100d83865269b308c657c515341ff1e740",
+      "replay/placed_checkpoint.py": "ab7d726b1900764a23293373f3987a084e42a768d90131f44af6ed7c6dd12247",
+      "replay/placed_session.py": "176c6a6909eb369d7aab6b9f47db879ddbe6b59a5501a8ca6f1f73d40d71c8a9",
+      "replay/placed_terminal.py": "933bf585428e263ada76fa6a16f4ff0b1229768193e84cae1b06fa5f4e96bf30"
+    }
+  },
+  "artifacts": [
+    {"path": "runs/iteration2565-c449/manifest.json", "sha256": "58edbeace06ebca5af2797736d41c8e965a3933f6358e9a2f272fc0844f65fa1"},
+    {"path": "runs/iteration2565-c449/producer.json", "sha256": "c56cc1a38cd21eb4f2a9eaa8e9bf44654fac81fe6d3563c8f461e0d1d2dd642c"},
+    {"path": "runs/iteration2565-c449/continuous-fresh.json", "sha256": "47735f5ac0bcc6b59fb7c6bc375351c11fdc119d1178c0296f4c248ac8f886f4"},
+    {"path": "runs/iteration2565-c449/earned-schema27.journey", "sha256": "57395aa828bd6d0662812cb5eb9f323b60bf88b2eacf5d2039458329060b7535"},
+    {"path": "runs/iteration2565-c449/altered-l11.journey", "sha256": "e78b22d4941b4c062f6c013f8e73a3cd43a33417a08d1dfe7e18bd2576e9b5d2"},
+    {"path": "runs/iteration2565-c449/earned-schema29.journey", "sha256": "c47637f72474d2c9fbaaeb54cf0342e3f86704b235f2f671622e97a1dc281c2c"},
+    {"path": "runs/iteration2565-c449/continuous-producer.stdout.log", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"path": "runs/iteration2565-c449/continuous-producer.stderr.log", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"path": "runs/iteration2565-c449/continuous-fresh.stdout.log", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"path": "runs/iteration2565-c449/continuous-fresh.stderr.log", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"path": "runs/iteration2565-c449/finish-body.md", "sha256": "82edaf8aacea6db22bb552c652e726ac6e56003a87cc725235192e2dd58ed301"},
+    {"path": "evidence/product-iteration-2565.json", "sha256": "f38f2ef1338a3bbfc1ce94d238a728922f8a5319dfd8810b1a2800c05ee30ba5"}
+  ],
+  "reported_not_rerun": {
+    "focused_test": "1 OK49.369s",
+    "validate_evidence": "2894 files; failures0"
+  },
+  "accounting_block": {
+    "factual_state_iteration": 2565,
+    "unfinished_iterations": [2566],
+    "workflow_decision": "recover_interrupted_iteration",
+    "ready_receipt_written": false
+  }
+}

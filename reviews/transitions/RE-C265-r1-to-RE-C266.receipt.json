@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C265-r1-to-RE-C266",
+  "closed_cycle": "RE-C265",
+  "next_cycle": "RE-C266",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "acceptance_scope": "Original1 exercised PORT_ONLY reverse-handoff scope supported;2/3 PARTIAL: returned authored Kotar uninvoked, post-return readouts unretained, scene/Player-preparation fault unexercised and selector/object dimensions unobserved.",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C265-r1-close.md",
+  "review_sha256": "3b09deb96a7b95b675b029cb123138e926d0ddd77c37ec698d1e621192fe6084",
+  "next_plan_sha256": "f6e81d388417c0460ddd72bc2967059ed8efb45a921624220a64dfef998a537c",
+  "global_plan_sha256": "6f1b76c793b9a993fd44f30ea6b77e5c6d72a967a1cb23f205b5b2f13a2aa08f",
+  "user_actions_sha256": "1ffe68665df3b476ecfd22b34adcda7cec67650b9339ba2df0c545774b00646e",
+  "reports_sha256": "67c59fbba1ecd9b016c8fc6401cd5358c6191a96df311b7aeb59f7ca9aff0772",
+  "closure_path": "reviews/archive/RE-C265/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C265/task-plan-r1.md",
+      "sha256": "d4ce0ceb4b4f2091f464dc43cba84c4d16a7c91df95749a271a7faa4c99c96cf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C265/iteration-reports.md",
+      "sha256": "d06695bdb676c60884f4bef15cc897d7dfe3fca5b1d53753fc3936bea268418d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C265/closure.json",
+      "sha256": "e66dd7f1537abfb6c7c20c78c8fbe809dc1c4043d86278d56b1fba7762bcad79"
+    }
+  ],
+  "iteration_range": [
+    2077,
+    2077
+  ],
+  "preserved_iterations": [
+    2077
+  ],
+  "next_iteration": 2078,
+  "next_review_by": 2081,
+  "successor_type": "graphical earned paired payment and recipient-owner readout",
+  "successor_N": 4,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "accaaac960164ae28ecf87dce39f1a48d2816ea893c6370bb33142e516098c04",
+  "reporter_inputs_path": "reviews/archive/RE-C265/reporter-inputs.json",
+  "reporter_inputs_sha256": "f17fc04e2c3d674885bb42d168547e5557e1a3d27542903d7216870a22610787",
+  "reporter_input_paths": [
+    "reviews/review-RE-C265-r1-close.md",
+    "reviews/archive/RE-C265/closure.json",
+    "reviews/archive/RE-C265/task-plan-r1.md",
+    "reviews/archive/RE-C265/iteration-reports.md",
+    "reviews/archive/RE-C265/reviewer-verification-r1.json",
+    "evidence/product-iteration-2077.json"
+  ],
+  "recommended_state_alignment": "Keep Iteration2077, full searchable STATE and lesson high-water. Append C265 CLOSED PARTIAL finalr1: ONE COMPLETED2077 start/report, interval1/3, cycle1/10/nine unused ceiling starts. Original1 finite reverse handoffs supported PORT_ONLY;2/3 PARTIAL. Both exact returned entries, returned priest5224/reply and all five progress fields/nonduplication supported; returned authored Kotar result UNMET due exhausted cardinal footprint/start-lattice route, not native/all-game impossibility. Correct2077 broad fault claim: tests1633–1639 restores then raises without calling real walk_travel; no return scene/Player preparation failure. Inspect19/photo/reply-ID equality is not selector/session/Player/scene identity. Post-return Inventory/Journal use not retained; priest if-page guard can silently skip elsewhere. Append factual correction without changing canonical evidence/report/raw; all earlier verdicts frozen. Sole Current NEXT while gates pending: C265 partial closure→verify bridge/transition/activate→ONE verified C265 reporter; after gates C266 r1/G3/N4 first2078/review by2081, graphical earned commander→P543 paired payment and live recipient-owner readout, explicit admitted l10_1 origin, PORT_ONLY/UNMEASURED. No new begin before activation/reporting settles; STOP/mode/owner/roles/LOOP unchanged.",
+  "application": "Parent verifies specialist bridge exact role/definition/success/actual usage/nonempty result; verify-transition; factual STATE/NEXT alignment; activate NOT revise; ONE verified C265 reporter before C266 substantive work. Receipt is not role execution proof. Strategist did not edit STATE/status/RESULTS_RU/implementation/evidence or launch runtime/tests/agents; no commit/staging.",
+  "recorded_utc": "2026-11-17T09:32:04.633281+00:00"
+}

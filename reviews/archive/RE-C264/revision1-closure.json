@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C264",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2074,
+  "review_baseline": 2074,
+  "review_budget": 3,
+  "iteration_range": [
+    2075,
+    2075
+  ],
+  "revision_iteration_range": [
+    2075,
+    2075
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2075
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2075,
+      "iteration_id": "Iteration2075",
+      "cycle_id": "RE-C264",
+      "started_utc": "2026-11-17T06:52:30.394001+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2075,
+      "iteration_id": "Iteration2075",
+      "cycle_id": "RE-C264",
+      "outcome": "completed",
+      "body_sha256": "508be10afa7ef93b62f1d52727757881e674a9e52b1a7a5428600fefbcd54d7b"
+    }
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "late_begin_iterations": [],
+  "final_interval_iteration_ids": [
+    2075
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "next_iteration": 2076,
+  "next_N": 3,
+  "next_review_baseline": 2075,
+  "next_review_by": 2078,
+  "review_path": "reviews/review-RE-C264-r1.md",
+  "review_sha256": "076f21e99a1fef3c6c63e4692220b75c5f99c81630805209e3d281d7fe0448af",
+  "reason": "Same original exit-handoff outcome: complete coherent actor/exit selector state on destination-prepared failure and demonstrate immediate successful identical retry/current-row retirement.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C264/task-plan-r1.md",
+      "sha256": "9b33bffbd46a641b52e4cdd407c30ef0af34c1fcd227ad562a7eb66424206a14"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C264/iteration-reports-through-2075.md",
+      "sha256": "10664f41ba31026a4d6efad06585a14ddd89074fcd52d6b799cf58db45d2ed29"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C264/global-plan-before-r2.md",
+      "sha256": "7ae88d48cbf415cacfe324ad914920c8946b7538430ce01450bad8a0f6ca988b"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C264/user-actions-before-r2.md",
+      "sha256": "92675dd0e89f384cb1dc2f813a9a7d8625832c52ba787281bcad8df105b8dbee"
+    }
+  ],
+  "verification_path": "reviews/archive/RE-C264/reviewer-verification-r1.json",
+  "verification_sha256": "8e5f246e3c93e4271cfe3204eb66f19a63c03d14f57a719fd34c635df9eeab17",
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-17T07:22:11.323979+00:00"
+}

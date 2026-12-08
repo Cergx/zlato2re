@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C489-to-RE-C490",
+  "closed_cycle": "RE-C489",
+  "next_cycle": "RE-C490",
+  "closed_cycle_outcome": "superseded",
+  "closed_cycle_disposition": "superseded-before-iteration",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_iteration_range": null,
+  "closed_cycle_counted_iterations": 0,
+  "closed_cycle_authorized_starts": 0,
+  "closed_cycle_final_interval": [],
+  "closed_cycle_hard_max": 10,
+  "carry_over_starts": 0,
+  "next_revision": 1,
+  "next_global_milestone": "G3",
+  "next_cycle_type": "runtime observation",
+  "next_review_budget": 1,
+  "next_execution_status": "bounded",
+  "next_authorized_starts": 1,
+  "next_baseline_iteration": 2630,
+  "next_review_baseline": 2630,
+  "next_iteration": 2631,
+  "review_by_iteration": 2631,
+  "review_path": "reviews/review-RE-C489.md",
+  "review_sha256": "d3ff3678b917ffe0a64baabbb7abd4341db86c6f0897f38eadbfd410b6e4446a",
+  "next_plan_sha256": "3421c6b6e5d0bfde3687d580261ed0e6fe03f6b441b88ffeeef57086c54b8081",
+  "global_plan_sha256": "30f197df8c35213d0574e09e277f3eedaf0b73ff2f6623aabba99228d55f06cc",
+  "user_actions_sha256": "f5820b57ea59bc1ff6d7f7eda59b6acc36c1371ac2de6af6e70da11051c5d9d4",
+  "reports_sha256": "8ec9ed191555886ace7f53586566fbeb855fb45382458ff32201939fb17a9b10",
+  "closure_path": "reviews/archive/RE-C489/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C489/task-plan-r1.md",
+      "sha256": "b682aa774f05019a8b2f828d69b0540f73369570f05d84b4a30ec1048e9d50d0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C489/iteration-reports.md",
+      "sha256": "edb70e5cc99f1a531ada07e5375470422df965db9d5d74e2f86c821facd2a228"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C489/closure.json",
+      "sha256": "93356f3483e2d823fdd33bdca8978d2000d5a4c90df2910a615c4095bd6abed8"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "f3e53850883c7c02381937951a609f02314961631da200e0b71240ea8552655c",
+  "pre_transition_path": "reviews/transitions/RE-C489-to-RE-C490.pre-transition.json",
+  "pre_transition_sha256": "df888f1cbbc3c77dde6b3f91f9ce89ad43247e086fd0424cdf0d16caa91a0e7a",
+  "authorization_path": "runs/c489-c490-transition/assignment.md",
+  "authorization_sha256": "a266b400ea7fcf1483b4b40f880ba754f7bd1cf98556ed5e8c211a7ab46a6b9f",
+  "reporter_inputs_path": null,
+  "reporter_required": false,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify and bind the specialist result to the C489 pending review (none at entry), verify this receipt, align STATE and activate. Expect activated with reporting:null. Do not dispatch a C489 reporter or repeat C488 reporting. Recheck live gates before the sole durable begin 2631. Require the exact ordered four-slot test-process preflight before any game launch.",
+  "recommended_state_alignment": "Keep Iteration: 2630, mode, owner, STOP, roles and STATE history/high-water. Retain the pause before activation. Once activated and live gates pass, use sole Current NEXT: RE-C490 r1/G3/N1 — durable begin 2631 for one slot0 calculator observation. Prove the exact four-slot schedule in a test process before game launch. With operator Space and one LMB Kotar, join the draw, multiplier, final add and output by thread, calculator frame and event buffer; derive expected magnitude before comparing event[3] or name the exact missing link and stop. No INT3, game code/data writes, synthetic input, turn pass, retry launch, product work or /loop. Finish and review at 2631."
+}

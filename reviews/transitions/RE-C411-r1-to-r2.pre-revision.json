@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_preimage",
+  "cycle_id": "RE-C411",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "state_high_water": 2450,
+  "review_status": "pending",
+  "review_agent_id": null,
+  "review_assignment": "runs/iteration2450-c411/review-assignment.md",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "pre_revision_sha256": {
+    "task_plan": "83b6b689b3b7b483215d8aa3e590204a3c3b80cb594c299361b24eaa62d6ee64",
+    "reports": "a40b7500c14a42a0653caacf71f5b044d471a85a4f5be214c88ae09f9e0d2470",
+    "global_plan": "ebfe6dcd002b67453934253280fc80455a4075d63d40aed657e8c1c63875c5db",
+    "user_actions": "3ac4cfed3f17cef2754fd7e72701871613b87ae9e7efa4fdd9233bf41a4bc228",
+    "global_plan_history": "d2dc1db98cc8eebbd616924332ca50141be760938ebf7f44383f401b7f8aba7e"
+  },
+  "planned_archives": {
+    "task_plan": "reviews/archive/RE-C411/task-plan-r1.md",
+    "reports": "reviews/archive/RE-C411/iteration-reports-r1.md",
+    "closure": "reviews/archive/RE-C411/revision-r1-to-r2.json",
+    "overwritten_prior_manifest": "reviews/archive/RE-C411/iteration2441-c405-manifest-overwritten-by-2450.json"
+  },
+  "accounting": {
+    "baseline_iteration": 2449,
+    "superseded_review_baseline": 2449,
+    "superseded_review_budget": 3,
+    "final_interval_iteration_ids": [2450],
+    "review_baseline": 2450,
+    "review_budget": 2,
+    "iteration_range": [2450, 2450],
+    "counted_iterations": 1,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 9,
+    "cycle_started_iteration_ids": [2450],
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "outcomes": {
+      "2450": "partial"
+    }
+  },
+  "artifact_correction": {
+    "historical_path": "runs/iteration2441-c405/manifest.json",
+    "historical_expected_sha256": "8239a4cf519598487267cafa7db15f148f0096f82c3876795ffdafa6a3f0db15",
+    "observed_current_sha256": "4132aa4fa9ffb8aee372d5f9aee5fad3ae9db91fc4148526d93d0f01b8b16427",
+    "preserved_current_copy": "reviews/archive/RE-C411/iteration2441-c405-manifest-overwritten-by-2450.json",
+    "note": "C411 reran the C395 caller without changing its stale output path and overwrote C405's retained manifest. The original expected bytes are unavailable in the archive; preserve the observed current bytes and disclose the mismatch rather than reconstructing history."
+  }
+}

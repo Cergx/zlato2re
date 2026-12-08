@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C294",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2135,
+  "old_review_baseline": 2135,
+  "review_baseline": 2136,
+  "review_budget": 1,
+  "iteration_range": [2136, 2136],
+  "interval_iterations": [2136],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2136],
+  "outcomes": {"2136": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Criteria 1 and 2 and Kotar effect continuity are supported. Criterion 3 still requires an unfaulted scheduled arrival on the repaired build; the 2135 normal run predates the change and the 2136 success is a zero-step retry.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C294/task-plan-r1.md", "sha256": "ad98fae7ebf29228f16ae0302270ee0a65c54b81302d869c9b0b97f8acd6eb41"},
+    {"kind": "reports", "path": "reviews/archive/RE-C294/iteration-reports-r1.md", "sha256": "56b2999af103d19847864b5b55db53797e68b9f8ad240ec4f34799aa8c849710"}
+  ]
+}

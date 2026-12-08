@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C387-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C387",
+  "next_cycle": "RE-C387",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2384,
+  "baseline_iteration": 2377,
+  "next_iteration": 2385,
+  "review_by_iteration": 2385,
+  "preserved_iterations": [2378, 2379, 2380, 2381, 2382, 2383, 2384],
+  "review_path": "reviews/review-RE-C387-r3.md",
+  "review_sha256": "097f9e44c6a61cd18dc8333294a26d9350a01cba7e11bc854c1a980cf2fcf13a",
+  "disposition_path": "reviews/archive/RE-C387/revision-r3-to-r4.json",
+  "disposition_sha256": "fdd5ff8b3d20a53c6f29134dd42cfdf7bde81acdc954304d8406bac1a6d1bdbc",
+  "next_plan_sha256": "04590622a4d7b9e08db4db68ba1ede64dd756cd144c5e2512d02d88c52fdb6da",
+  "global_plan_sha256": "115332eae0e5fd84fd4ef198fc38eb5884eabd15c99b660c4fd484cf0e8a4752",
+  "user_actions_sha256": "c6673c59ef07ec6a5bfda4724f8aeb0449e2e7577c56dfdf0a75eecdfe8ef0eb",
+  "reports_sha256": "320d845feb4a52ba3a2349149ca6b3f1b4c646b8ff24b906e35e289990f62c3a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C387/task-plan-r3.md",
+      "sha256": "489585667e60571c6b46af5a22e9116d50175f5e98c270e344e5786328ba583a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C387/iteration-reports-r3.md",
+      "sha256": "03d2c1838070e2e6126d0778b45d491d605e7ca2bb38637e8e9c20ea8065627e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C387/revision-r3-to-r4.json",
+      "sha256": "fdd5ff8b3d20a53c6f29134dd42cfdf7bde81acdc954304d8406bac1a6d1bdbc"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "10baeebdc431dcdcad4e631c3cf2fdf24503756fbad41704844f3d4f3978e543",
+  "reporter_required": false,
+  "reports_reset": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result and bind its run ID. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C387-r3-to-r4.json, align factual STATE/NEXT without rewriting owner edits, then revise with the same receipt. Do not activate a closed-cycle transition, reset REPORTS or dispatch a reporter. Recheck live STOP/owner/workflow gates before begin 2385.",
+  "recommended_state_alignment": "Keep Iteration: 2384, mode, STOP, ownership, role mappings, all seven C387 starts/reports and searchable STATE history. Record RE-C387 r3 reviewed and r4/N1 active at cycle7/10: seven zero-call sentinels and both regressions pass, but full fault/retry/stale/close comparisons, complete snapshot keys and actual argv/action/document/resource/restoration provenance remain unmet. Sole Current NEXT: RE-C387 r4/G2/N1 — next 2385, review by 2385: assert the declared full snapshot with allowed deltas at fault/retry/stale/close and complete actual-argv/action/document/resource/restoration provenance on the unchanged production P756->P551 consumer (PORT_ONLY); close partial if the same tail remains unmet."
+}

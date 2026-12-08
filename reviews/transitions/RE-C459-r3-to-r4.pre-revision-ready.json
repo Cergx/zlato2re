@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "cycle_id": "RE-C459",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2592,
+  "review_baseline": 2596,
+  "review_budget": 2,
+  "next_iteration": 2597,
+  "review_by_iteration": 2598,
+  "preserved_iterations": [2593, 2594, 2595, 2596],
+  "outcomes": {"2593": "completed", "2594": "partial", "2595": "partial", "2596": "partial"},
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "helper_decision": "execute",
+  "pending_review_at_entry": null,
+  "review_trigger": "Material safety invalidation of the retained driver at 1/2 of r3: ungated forced foreground, no operator-away preflight or session-pinned recurring control gate, and the required held Inventory path does not execute. Do not run the driver unchanged.",
+  "unfinished_iterations": [],
+  "unreported_highwater": [],
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "4648821928a802e8ab3e3a3eeeb31e8340efd8d83f673cca399e26bbad3be1d0",
+    "AUTONOMOUS_RE_REPORTS.md": "21aaae9e01e0e9ede20edfc5d7b14a157b745761831701f7ace17d4d9fba81c9",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "bf64d9c903ef5b56769c1cd0d5c336141e813b9446252bc00a4534541947e5a7",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "7120644ea002c0e2f45c4d79edd0a7d1837af93aca9dfa9631954273c6d1fe43",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "4e8463364156360aefecd400a2588a3482388d6e6ab48181a7fee91b434b520b",
+    "reviews/workflow-status.json": "ef27ed105aebe426ea42e04f926fcae973e97327ac12c931c001d879821bc5e2"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C459/task-plan-r3.md",
+    "reports": "reviews/archive/RE-C459/iteration-reports-r3-to-r4.md"
+  },
+  "archive_verification": "Both archives were created exclusively and verified byte-for-byte against the live preimages before plan replacement."
+}

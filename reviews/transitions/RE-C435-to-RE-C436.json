@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C435-to-RE-C436",
+  "closed_cycle": "RE-C435",
+  "next_cycle": "RE-C436",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 5,
+  "next_revision": 1,
+  "next_global_milestone": "G3",
+  "next_review_budget": 3,
+  "baseline_iteration": 2519,
+  "review_baseline": 2519,
+  "next_iteration": 2520,
+  "review_by_iteration": 2522,
+  "closed_cycle_iteration_range": [2510, 2519],
+  "closed_cycle_counted_iterations": 10,
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 0,
+  "review_path": "reviews/review-RE-C435-r5.md",
+  "review_sha256": "2cdf7d8a6a5a487a40567e3a4c2b4d77c89bc15e4a4b91d96f54165eee6a66af",
+  "next_plan_sha256": "b2849a18affc8f1e1c44f42407279d8bccd901e00cbe33e20a661ab5aec026bc",
+  "global_plan_sha256": "f7734a4e3eb631357be078f4a550efed89fbe2f598e24d1eaed149d32edce048",
+  "user_actions_sha256": "b360579421ce5d898b749d99ec63f5e73af04004e3d6e0d74c7c88dc71396ecc",
+  "reports_sha256": "efd9c8688a6f5e140ea3bbed5b63203f59ca8f44c2ca6e2f29aa5d8d043b176c",
+  "closure_path": "reviews/archive/RE-C435/closure.json",
+  "closure_sha256": "a817777a0a024ba4af5ee3c1606206ec5dcab021bb5c778ec97158306480a0b5",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C435/task-plan-r5.md",
+      "sha256": "84a9685fefbe7d612a963616c38218f2863f24a08cf1902f73f17a3a18fa3e8e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C435/iteration-reports-r5.md",
+      "sha256": "6ffad066e293cdc47984332748cb0264cd1f28ae020934a7c9f14c07658dbef2"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C435/closure.json",
+      "sha256": "a817777a0a024ba4af5ee3c1606206ec5dcab021bb5c778ec97158306480a0b5"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "958c57adc94532e5add63dd2c4e93c5464c4b0514910a2bbec0239ea7e9b1d19",
+  "reporter_inputs_path": "reviews/archive/RE-C435/reporter-inputs.json",
+  "reporter_inputs_sha256": "6351612abb0e60e374eb91d122f4ce3d9ee569ef32c567739e166cc60982eafd",
+  "reporter_required": true,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and record the pending RE-C435 review in workflow-status. Run python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C435-to-RE-C436.json, align factual STATE/NEXT without rewriting owner edits, then activate with the same receipt. Dispatch and acknowledge one RE-C435 reporter from reviews/archive/RE-C435/reporter-inputs.json with a fresh parent-clock recorded_utc before begin2520. Preserve starts/reports2510-2519, all immutable finish bodies and the r5 archives; every outcome is partial. The ten consumed C435 starts do not transfer. Do not run a revision receipt or another C435 start.",
+  "recommended_state_alignment": "Keep Iteration:2519, mode, STOP/owner/roles and searchable STATE. Record RE-C435 final r5 CLOSED PARTIAL at10/10 (PORT_ONLY), canonical starts/reports2510-2519 all partial, no failed/interrupted/unfinished IDs, acceptance_met:false and project_complete:false. Retain the single Journey inventory Toplevel, in-window ordinal/kind:reference selector, retired main-panel item Entry/List items/Item detail, two migrated callers, removed presented preview twin, C301 post-cutover 1 OK15.609s with pinned C285 schema16 fixture af8bf549... and dead item_var/journey_list_items removal. Record that r5 corrected visible-panel expectations but the final rerun was skipped by the idle gate at53.2s, so no green final run is claimed; focused exact-selector proof is absent; earlier paid/Commander/schema26 results are provenance, not a final r5 rerun. Current source/test hashes are84e8bb039b7e.../049e2bdf9eb5.... Sole Current NEXT: RE-C436 r1/G3/N3 (baseline/review baseline2519; next2520, review by2522): green visible-panel and real Entry/button consumers, prove named selector refusal/retry and state atomicity, establish distinct Load/Restart inventory-view identity with failed-Load preservation, and join the complete paid/C301 Toplevel artifact; then review. PORT_ONLY. Activation and one RE-C435 reporter are required before begin2520. Live recipient-only authored refresh, C426/P333 and native parity remain parked; no user action; optimization UNMEASURED."
+}

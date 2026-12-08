@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C284",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Parent verifies specialist bridge and transition, aligns STATE and activates; dispatch one verified C284 reporter with fresh parent-clock recorded_utc before C285 work.",
+  "inputs": [
+    {"path": "reviews/review-RE-C284-r2-close.md", "sha256": "4dd73a10b94889da7ad0a2f5a5fce52d989047e5984183982ed60f21d12d0d6f"},
+    {"path": "reviews/archive/RE-C284/closure.json", "sha256": "a801b8bfd8d4594777b0f67e8852702c9df64f3355da4fcd91ce03547e991b1c"},
+    {"path": "reviews/archive/RE-C284/task-plan-r2.md", "sha256": "2e580c4ba8429e14fa00dd5e674d05bf176617d877f4f88eb8afde5dede0d943"},
+    {"path": "reviews/archive/RE-C284/iteration-reports.md", "sha256": "f46176a39c5a88799f57b5de47fe42560429655e5f3e50ff78b5493167e98927"},
+    {"path": "evidence/product-iteration-2114.json", "sha256": "0faf870e07c9ec8ffa70da6bf2c45e3f54b7a9febc198090c7e073b22cd06978"},
+    {"path": "evidence/product-iteration-2115.json", "sha256": "57719c067570c453b131cde13016190049c487c4caec44da392b756aae1c438b"}
+  ],
+  "facts": [
+    "C284 CLOSED PARTIAL at2115, two completed starts, final r2 interval1/2, PORT_ONLY.",
+    "Actual closed priest Save snapshots walker3546,487 and packaged entry; changed-position Load restores position/committed/requests and offered reply. No changed-progress challenge.",
+    "Reached os.replace fault preserves sentinel and recorded receiver projection; callable restored before raise and immediate identical Save succeeds.",
+    "Modified profile and entry documents produce generic Load refusals with unchanged receiver; this is not proof of unsupported live Save-context guards or same-entry non-speaker Load refusal. Original criterion1 partial.",
+    "Held scenario 301.490s and returned commander 71.688s are durations, not benchmarks; no native world-save parity or full-suite claim. Optimization UNMEASURED."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C284-to-RE-C285.json"
+}

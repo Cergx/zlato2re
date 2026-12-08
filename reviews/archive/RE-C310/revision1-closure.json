@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C310",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2177,
+  "old_review_baseline": 2177,
+  "old_review_budget": 3,
+  "review_baseline": 2178,
+  "review_budget": 2,
+  "iteration_range": [2178, 2178],
+  "interval_iterations": [2178],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2178],
+  "outcomes": {"2178": "completed"},
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Select-only then explicit Take and priest play work PORT_ONLY. The right-click handler publishes the backing choice and clears cached rows before a second fallible exit_rows read. A refusal can leave that choice at odds with the visible selector. Source-inspected, not an observed fault in 2178. Repair that publication boundary and verify original consumer acceptance, including actual positive left-click movement.",
+  "review_path": "reviews/review-RE-C310-r1.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C310/task-plan-r1.md","sha256":"4e15ecf12e2dd609a7d6233aa482d709fbc28a0525fb0d17bc87fbc24d46d73f"},
+    {"kind":"reports","path":"reviews/archive/RE-C310/iteration-reports-r1.md","sha256":"76371045c39fb84cad185b9767a01b55380ee1d0c1ab8eb03a70e869b75b7a29"}
+  ]
+}

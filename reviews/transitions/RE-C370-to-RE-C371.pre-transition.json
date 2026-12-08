@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C370-to-RE-C371",
+  "closed_cycle": "RE-C370",
+  "next_cycle": "RE-C371",
+  "decision": "close_partial",
+  "reason": "Schema25 terminal continuation, packaged provenance, refusals, held-child retry and production graphical wiring are accepted PORT_ONLY, but earned real-Tk/visual acceptance and native parity remain unproved. At 10/10 close honestly and select native L1_3 Save/Load contract acquisition rather than rename the exhausted graphical task.",
+  "source_files": [
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "54ae72dca966ecec469246bf083935fa796cfdc345b27560755129553ebf5edd"
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "3111a07ead953b78527494eca72271b308e832027a8ff594b38c41e6efe396e5"
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "d2a774a44a28676fbe8eb9f9d923a0be5e7b663261c6b7884101cb126401f6ae"
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "8ebabadd9ad6813ed2aaa654599af64bb6a43d524bbe612ed6b19a18f4fdb253"
+    },
+    {
+      "path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+      "sha256": "6788f99a77a7c327b5cb755971b2bd41dd36dca2234944d092b7e71d9bdc2a68"
+    },
+    {
+      "path": "runs/iteration2304-c370/finish-body-r4.md",
+      "sha256": "72a4b82107fb7266eb872704169e443dc29f69d5f85af44584db6f00bda24cb3"
+    },
+    {
+      "path": "evidence/product-iteration-2304.json",
+      "sha256": "d758bca6070101e7dbb080a8930e6903e5abd72ea3b357448cd95231d5d78b39"
+    }
+  ],
+  "planned_archives": [
+    "reviews/archive/RE-C370/task-plan-r4.md",
+    "reviews/archive/RE-C370/iteration-reports.md",
+    "reviews/archive/RE-C370/closure.json"
+  ],
+  "accounting": {
+    "baseline_iteration": 2294,
+    "review_baseline": 2302,
+    "review_budget": 2,
+    "iteration_range": [2295, 2304],
+    "counted_iterations": 10,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 0,
+    "outcomes": {
+      "2295": "partial",
+      "2296": "partial",
+      "2297": "partial",
+      "2298": "partial",
+      "2299": "partial",
+      "2300": "partial",
+      "2301": "partial",
+      "2302": "partial",
+      "2303": "partial",
+      "2304": "partial"
+    }
+  },
+  "report_reset_after_verified_archives": true,
+  "reporter_required_after_activation": true,
+  "state_edit_by_reviewer": false
+}

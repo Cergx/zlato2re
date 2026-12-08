@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C287",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2118,
+  "review_baseline": 2119,
+  "review_budget": 2,
+  "iteration_range": [2119, 2120],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2119, 2120],
+  "final_interval_iteration_ids": [2120],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcome": "COMPLETED: finite moving-exit to different-ground redirect, fault comparison and moving refusal with offered source-level play, PORT_ONLY.",
+  "criteria": {
+    "1": "supported: new route starts from live [3954,1495], old token retired, [3918,1207] reached on l1_2 with no old event or handoff after arrival plus 1.4 s; priest reply consumed",
+    "2": "supported at publication-preparation scope: exact callable restored, same MOVING token and pre/post callback directly compared, selected receiver fields equal, immediate same-action retry; later stage records scheduled progress",
+    "3": "supported at exercised scopes: same Approach refused while moving and preserves token/callback; Stop, direct exit/destination, Restart/fresh and C285 moving-exit Save/Load retained"
+  },
+  "limits": "No native route/trigger/landing/timing parity or general atomicity. The 2119 callback comparison remains unestablished. The 2120 refusal-stage after#118 at [3954,1207] and later fault-stage after#119 at [3954,1495] are distinct observations; comparison occurs before later stage capture. Optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C287-r2-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C287/task-plan-r2.md", "sha256": "eff80aa21c6573e32dba590ddddd69c11b75b2a48e164560a220b7bb71caa4a4"},
+    {"kind": "reports", "path": "reviews/archive/RE-C287/iteration-reports.md", "sha256": "bb4881622e11df6307a707bc77a6ae5f13c99ca4011bee8cc77b5585afa6e675"}
+  ],
+  "successor": {"cycle_id": "RE-C288", "revision": 1, "baseline_iteration": 2120, "N": 3, "type": "zero-distance ground interruption"}
+}

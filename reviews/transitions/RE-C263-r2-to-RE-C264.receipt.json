@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C263-r2-to-RE-C264",
+  "closed_cycle": "RE-C263",
+  "next_cycle": "RE-C264",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "acceptance_scope": "Original1 finite selected play supported with object-identity proof incomplete;2/3 PARTIAL: selector publication and post-open presentation envelope incomplete. PORT_ONLY.",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C263-r2-close.md",
+  "review_sha256": "8e5c39aaa9131496fb846c97655d3b27ed9e9abd8514bd87d08aae085aa4d93c",
+  "next_plan_sha256": "9b33bffbd46a641b52e4cdd407c30ef0af34c1fcd227ad562a7eb66424206a14",
+  "global_plan_sha256": "7ae88d48cbf415cacfe324ad914920c8946b7538430ce01450bad8a0f6ca988b",
+  "user_actions_sha256": "92675dd0e89f384cb1dc2f813a9a7d8625832c52ba787281bcad8df105b8dbee",
+  "reports_sha256": "df660629effab40a4146dd3bf220309e1d51424c2ddecd4c880abd3562437f78",
+  "closure_path": "reviews/archive/RE-C263/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C263/task-plan-r2.md",
+      "sha256": "fa4e57ded04ab311e0f46f720daaab452b1578bdb09389da45f900373249bbac"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C263/iteration-reports.md",
+      "sha256": "d9662ea3fd6774f483c4cecb6406100c54a48cd51763f6a49a1c96bd987ec4af"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C263/closure.json",
+      "sha256": "97309b095d4e004115b8bcc6115bc7146457448fce407bbf504d8e348454e228"
+    }
+  ],
+  "iteration_range": [
+    2073,
+    2074
+  ],
+  "preserved_iterations": [
+    2073,
+    2074
+  ],
+  "next_iteration": 2075,
+  "next_review_by": 2077,
+  "successor_type": "current-exit widget selection and handoff",
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "d2054bec1cf915dbfba275f0565633afd9a424b8c77cdf54590be0295c7a59d0",
+  "reporter_inputs_path": "reviews/archive/RE-C263/reporter-inputs.json",
+  "reporter_inputs_sha256": "b9106bbc92b23a58e95c93093f9d4560a1c8c8f6e576891186f4c811ce4b5e51",
+  "reporter_input_paths": [
+    "reviews/review-RE-C263-r2-close.md",
+    "reviews/archive/RE-C263/closure.json",
+    "reviews/archive/RE-C263/task-plan-r2.md",
+    "reviews/archive/RE-C263/iteration-reports.md",
+    "reviews/archive/RE-C263/reviewer-verification-r2.json",
+    "evidence/product-iteration-2073.json",
+    "evidence/product-iteration-2074.json"
+  ],
+  "recommended_state_alignment": "Keep Iteration2074, full searchable STATE and lesson high-water; append C263 CLOSED PARTIAL finalr2 with TWO COMPLETED2073-2074 starts/reports, late2073 retained, cycle2/10/eight unused ceiling starts and final interval2074=1/3. Correct broad acceptance claims: refresh_actor_selector5451-5458 still clears choice/rows/values before source success; Go rendering5547 is outside rollback. Acquired row fault is Step, not nonempty-selected destination Travel/Load; walk_open replacement1428-1434 raises before invoking real open, not post-open/presentation. print_inspect snapshot omits selector/walker identity; parent_camera1150 and parent_dialogue1152 are Store-only; duplicate/vanished selected identity unexercised. Keep canonical evidence/reports/raw bytes unchanged. While pending point NEXT at prepared close; after bridge/verify-transition, align NEXT to C264 r1/G4/N3 current-exit widget choice and handoff, baseline2074, first2075/review by2077 before2078; activate NOT revise, then ONE verified C263 reporter before substantive work. Earlier partial verdicts frozen; PORT_ONLY, UNMEASURED, project_complete:false.",
+  "application": "Parent verifies specialist bridge exact role/definition identity/success/actual usage/nonempty result, verify-transition, factual STATE/NEXT alignment, activate NOT revise, then ONE verified C263 reporter before C264 substantive work. This receipt is not role-execution proof. Strategist did not edit STATE/status/RESULTS_RU/implementation/evidence or launch agents/runtime/tests.",
+  "recorded_utc": "2026-11-16T17:54:48.313725+00:00"
+}

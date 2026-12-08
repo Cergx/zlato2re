@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C271",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "recorded_utc": "2026-11-17T13:01:53.965886+00:00",
+  "dispatch_only_after": "Parent verifies actual bridge and transition, aligns STATE, activates NOT revises; ONE verified @task C271 reporter before C272 substantive work. Parent supplies fresh recorded_utc, not this archive timestamp.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C271-r2-close.md",
+      "sha256": "6ab33e5708fd4550e2419efb54efd1039d00122f3664ce37dd5b5260196b4b08"
+    },
+    {
+      "path": "reviews/archive/RE-C271/closure.json",
+      "sha256": "86f5947b4ccfd0d97d7c74b9506c929a1190ab7c760c6d5b8719411e268e33af"
+    },
+    {
+      "path": "reviews/archive/RE-C271/task-plan-r2.md",
+      "sha256": "fd9c1bf0be0de7da140ec46ee945ebc97528083da561f2970f0b95a4c99660d1"
+    },
+    {
+      "path": "reviews/archive/RE-C271/iteration-reports.md",
+      "sha256": "7f00dae648eff90968ea5a2f8bc6649882b4d2e5d88816aec2d834de7e8b608d"
+    },
+    {
+      "path": "reviews/archive/RE-C271/reviewer-verification-r2.json",
+      "sha256": "22a46cff8775dfa207d3e7065190877b46441532798e53dc1337576bedc603c6"
+    },
+    {
+      "path": "evidence/product-iteration-2088.json",
+      "sha256": "e41aa6a489c877ecedac3bfd5ceab4ed80ed856b231abb71839256ff17731c84"
+    },
+    {
+      "path": "evidence/product-iteration-2089.json",
+      "sha256": "e955c4bb6843e56a2d1c7797127744e69109f8a799712ecbaf6fcf236f88bf2e"
+    }
+  ],
+  "facts": [
+    "PARTIAL: held graphical commander owner/scalar1 to P552 to returned scalar2/repeat/Restart/fresh consumption supported PORT_ONLY; return Player-prep recovery, open-page refusal, readout agreement and local reply bounds supported. Cleared-selection Take after handoff does not exercise a genuine old-row/stale-selection rejection required by original criterion3. Freeze gap; no extension/proof-only successor.",
+    "Two COMPLETED2088–2089 starts/reports preserved verbatim; late2089 begin disclosed. Final interval1/3, cycle2/10/eight unused ceiling starts. R1 revision was not closure and gets no separate report.",
+    "Hero812/1000+532/1; scalar1, P5521620/3285 with unchanged owner/scalar, return entry223,66, commander7644/7645 scalar2/repeat7649, Restart2400,1125/empty and fresh7629→8390. Current P552 XY2898,1213 and returned commander2598,1078; no slava47 commitment/native debt/quest/reward/navigation claim.",
+    "R2 records actor values/index(-1)/retained target and exit label/index, Inventory pair/recipient owners none/Journal empty and grouped read-only stage equality; open-page Take stage-equal; reply bounds checked. Fault preserves observed scene/Player IDs and exact callback restoration/immediate Take retry. Do not claim nonempty actor-selector/all internal row identities or genuine stale-row rejection.",
+    "C272 r1/G5/N4 new returned-commander scalar1/2 graphical persistence with exact entry/XY/origin; distinct ordinary GUI passive B reader and continuation/Restart/fresh play. Baseline2089 next2090 review by2093. No C271 stale-row/C214/C270 proof finalizer or earlier acceptance promotion.",
+    "Parent changed scenario OK19.433s; affected narrow2 OK7.186s; full not rerun. Reviewer source/artifacts/four PNGs/accounting/hash/status only. UNMEASURED; project_complete:false; no user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C271-r2-to-RE-C272.receipt.json"
+}

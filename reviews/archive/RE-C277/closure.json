@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C277",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2099,
+  "review_baseline": 2100,
+  "review_budget": 3,
+  "iteration_range": [2100, 2101],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2100, 2101],
+  "final_interval_iteration_ids": [2101],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcome": "PARTIAL: actor approach, Stop, actor-to-ground retarget, held play and reached ground preparation/scheduling boundaries supported PORT_ONLY. Actual Go actor-replacement failure and same-action retry were not exercised; source does not pass the prior token to actor publication. Partial presentation and second recovery failure unisolated.",
+  "criteria": {"1": "bounded actor approach and offered page supported", "2": "actor-to-ground retarget and Stop supported; Go replacement source risk", "3": "held progression and Restart supported", "4": "partial: fault targeted ground replacement and was followed by Stop; actor replacement, same-action retry and complete presentation preservation unestablished"},
+  "review_path": "reviews/review-RE-C277-r2-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C277/task-plan-r2.md", "sha256": "fdc4b8234521da76f26fe61b5c8509124b9379a705bdda9324ca02a5074150e3"},
+    {"kind": "reports", "path": "reviews/archive/RE-C277/iteration-reports.md", "sha256": "40e57987bc4eecc27722f1cd55cd44cfdcab401ba0defdbc7d469e344c9a5876"}
+  ],
+  "prior_revision_archives_preserved": true,
+  "successor": {"cycle_id": "RE-C278", "revision": 1, "baseline_iteration": 2101, "N": 4, "type": "save a moving journey snapshot"}
+}

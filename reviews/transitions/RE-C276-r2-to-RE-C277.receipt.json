@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C276-r2-to-RE-C277",
+  "closed_cycle": "RE-C276",
+  "next_cycle": "RE-C277",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C276-r2-close.md",
+  "review_sha256": "daeaf79005338518c0d289f99f851512b4bb8323e15ec23531579dcf9d95c04e",
+  "next_plan_sha256": "dc816905e93d0556ffe135e743e12958966c59a9dd55927e77fc8f9161993e95",
+  "global_plan_sha256": "36a083fc0f88474dec85b60080290983749926db86576af9145fd51c0c60c6e5",
+  "user_actions_sha256": "457f8b0d8db2d42f3827dd0d93b70d53a835e6d8107c3ca34ea5f7bcd112af4f",
+  "reports_sha256": "75411dfd0b7cbeb85dadfff43b7516a90b40cf92774549c40be0f10c7dafb6c1",
+  "closure_path": "reviews/archive/RE-C276/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C276/task-plan-r2.md",
+      "sha256": "91af3a7c084f09c1952bef7ee68fa5bf434aafd489f3c88d0d12b91ea3f04e0c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C276/iteration-reports.md",
+      "sha256": "2aabd932a971dd3c9d3314d006c6b3fd840ec412e2646a68bc2682ab0c8126cd"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C276/closure.json",
+      "sha256": "989c4d95da59a28eb688256205b83fe77e8b435af2c56541789a5ae8a5e1ff2d"
+    }
+  ],
+  "iteration_range": [
+    2098,
+    2099
+  ],
+  "preserved_iterations": [
+    2098,
+    2099
+  ],
+  "next_iteration": 2100,
+  "next_review_by": 2103,
+  "successor_N": 4,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "b11ecf057bbd0f630619b0c26f7006ac4dabda76939ae68da6b4e200af039b3d",
+  "reporter_inputs_path": "reviews/archive/RE-C276/reporter-inputs.json",
+  "reporter_inputs_sha256": "e48d1864bf33ee655b3ef7a2a85d456fe74e3b8a2348fbbd93b53273ce319fd5",
+  "application": "Parent verifies actual specialist bridge, verify-transition, aligns factual STATE, activates, then dispatches one verified C276 reporter with fresh recorded_utc before C277 work.",
+  "recorded_utc": "2026-11-17T15:18:36.502982+00:00"
+}

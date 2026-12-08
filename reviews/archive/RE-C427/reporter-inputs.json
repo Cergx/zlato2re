@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C427",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the RE-C427-to-RE-C428 transition, aligns STATE and activates RE-C428. Parent supplies a fresh recorded_utc; verify and acknowledge the RE-C427 block before begin2493.",
+  "inputs": [
+    {"path": "reviews/archive/RE-C427/closure.json", "sha256": "d2a0e31415f336b693937f9079e7a6f618937adcaa4f58375f6f255060f74574"},
+    {"path": "reviews/review-RE-C427-r1.md", "sha256": "5f200fab7651143fc94d1113d0a6969de77b1fdf74ef485f5ebd7f53cef48edf"},
+    {"path": "reviews/archive/RE-C427/task-plan-r1.md", "sha256": "aa106df0b822ff2fea719a28f538a2f3ee37ec1fcffae40c7ad40316234df95d"},
+    {"path": "reviews/archive/RE-C427/iteration-reports-r1.md", "sha256": "f99216a9debbd91eb04bffc096ddd515c23cebd3242b338f6b6df37d46ad25b0"},
+    {"path": "evidence/product-iteration-2491.json", "sha256": "23ff91c51bed7ec1af282f9ef57235aca855d1f3cc86d5efa710db6d3b63d1a3"},
+    {"path": "evidence/product-iteration-2492.json", "sha256": "381cc554429c84925f5adf716eb5c7fb71b88484a1981d5d03d0721c5b4c6895"},
+    {"path": "runs/iteration2491-c427/finish-body.md", "sha256": "bf49e1a94df0b37405f9236d6382e6004b5e32cb6e606fbfff03aa7ae829fee0"},
+    {"path": "runs/iteration2492-c427/finish-body.md", "sha256": "fb1b79c5d32ded35e58d639a9d3c3f75095716e8bb434e553090e47b3846258e"},
+    {"path": "runs/iteration2491-c427/c415/manifest.json", "sha256": "3b31a537751ecef69783b691deb3df841b51b4a0ea99d6427b126c9bd1afb492"},
+    {"path": "runs/iteration2492-c427/c415/manifest.json", "sha256": "6e442c73ecd52a276e3e56a3dc8f6b6d966418c8ba3aa06110b6aaf38e2c386f"},
+    {"path": "runs/iteration2492-c427/c395/manifest.json", "sha256": "384141647dd80746420a6c60fe4ae3ae0d76a1714d365d9a455d7848d8b4a214"},
+    {"path": "runs/iteration2492-c427/c413/manifest.json", "sha256": "29f748304dda866f4c6765d5567e8eea617f3224aa8faa45ac59e8c61298f7bd"},
+    {"path": "runs/iteration2492-c427/c413/cli-choose.jsonl", "sha256": "c7c69cf63336eb8d5bb7416380932481dbe8a51ed82c82cbc7c094fbb6e22019"},
+    {"path": "replay/input_play.py", "sha256": "d31562a25608a98d29346d8697d324f449b05c5d8ecac721415f81d9f61fcae8"},
+    {"path": "replay/placed_terminal.py", "sha256": "72e3ce72f6ab0df1553abb90297582c60ae8a73a3ed84654cfef6ee614f9e0d9"},
+    {"path": "tests/test_c415_tk_schema28_w.py", "sha256": "2052dfd43e788494a62cf21f45a94fc7d38de7cad9e8bb09f4f686dc2b3fc749"},
+    {"path": "tests/test_tk_journey_panel.py", "sha256": "d39006d25c3028ab032295bba8702797252f6304e0409ee60ab81cb9fb37404f"},
+    {"path": "tests/test_c395_destination_context.py", "sha256": "80441064fa00f2b1a91086cadbb577d1498c399d147d35e3286e2d1cd829f40d"},
+    {"path": "tests/test_c413_ordinary_walk_p333.py", "sha256": "3af57ee75b9f35e54b3f4f844c89bdfa1109ef31ce7a82029b373bc2b2254577"}
+  ],
+  "required_report_content": [
+    "RE-C427 final r1 CLOSED PARTIAL (PORT_ONLY); canonical partial starts/reports2491-2492 count (2/10); link reviews/review-RE-C427-r1.md.",
+    "Goal: one live Journey ownership view for Hero carried rows and authored recipient moves. Actual result: Recipient owners opens the existing inventory Toplevel, and gated C415 observes one window with Hero inventory and Script owners sections. No new route, owner model, transfer action or save schema was added.",
+    "Recorded checks, not rerun: c415 1 OK24.092s, c395 1 OK32.769s, c413 1 OK4.747s; py_compile passed. The C415 manifest records current_owner:null and script_owners:{}, so it does not prove paid ownership.",
+    "First missing predicate: journey_inventory_signature omits script_owners and prepare_journey_panel does not refresh recipients. Recipient-only changes and Load/Restart can leave stale rows until a forced control invocation. The iteration2491 Session-signature refresh wording is withdrawn as a complete claim.",
+    "Paid Hero812 1000->995, sword532=1 and recipient L10.P543_Anarchists_Agent/MON_1_0_1=5 were not asserted in one open view. Real recipient source refusal/restore/same-control retry, movement readability, Load/Restart isolation and child close/re-entry lifetime remain unproven. Three legacy test assertions still target recipient text in journey status; that caller was not run.",
+    "No physical pointer, native/captured parity, equipment, use/drop/transfer action, commerce, new route/save schema, generalized world save, P333 continuation or measured optimization. C301/C426/C422-C425 proof tails and native parity stay parked.",
+    "RE-C428 r1/G3/N2 next adds selectable Hero/recipient details and one complete session signature in the existing window, then verifies exact paid-profile details, atomic source refusal/retry and clean lifetime. No user action; optimization UNMEASURED. G1/G2/G3/G5 and the whole project remain PARTIAL/incomplete."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C427-to-RE-C428.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C274",
+  "review_revision": 1,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "stage_path": "runs/c255-acq-20261117T135737Z-804-560700/exit-marker-shots/stages.json",
+  "stage_sha256": "bdca53c171982610de89b7deb93b12fa8cdc6bf4d113a25749a5972541143f40",
+  "stage_count": 10,
+  "stage_names": [
+    "start",
+    "open_before",
+    "open_after",
+    "earned",
+    "before_exit_fault",
+    "after_exit_fault",
+    "arrived_l1_2",
+    "arrived_l1_1",
+    "guardian",
+    "fresh"
+  ],
+  "retained_keys": [
+    "actor_choice",
+    "clicks",
+    "committed",
+    "diary",
+    "entry",
+    "exit_choice",
+    "exit_values",
+    "level",
+    "markers",
+    "owner",
+    "page",
+    "stage",
+    "walker",
+    "work_area"
+  ],
+  "equal_pairs": [
+    [
+      "open_before",
+      "open_after"
+    ],
+    [
+      "before_exit_fault",
+      "after_exit_fault"
+    ]
+  ],
+  "pair_projection_exclusions": [
+    "stage",
+    "clicks"
+  ],
+  "images_inspected": [
+    {
+      "path": "runs/c255-acq-20261117T135737Z-804-560700/exit-marker-shots/01-exit-markers.png",
+      "sha256": "0a699baf182358c13e10ca87888bc71320051805884906284e48a2b7421b6550"
+    },
+    {
+      "path": "runs/c255-acq-20261117T135737Z-804-560700/exit-marker-shots/02-arrived-l1_2.png",
+      "sha256": "ce38a8624a9d8ed3027a0c6a8a304305e904f6dca6e9c5cebc3c567f382de302"
+    },
+    {
+      "path": "runs/c255-acq-20261117T135737Z-804-560700/exit-marker-shots/04-guardian.png",
+      "sha256": "bb8d51043d20ee3fb16335b5bdc1f3e5121d9f459cc78f99b44be436507c038e"
+    }
+  ],
+  "criteria": {
+    "1": "supported at exercised PORT_ONLY scope",
+    "2": "supported",
+    "3": "supported at finite readout scope, no C273 promotion",
+    "4": "partial: read-only point fault before travel preparation; missing actual presentation and widget selection observations"
+  },
+  "missing_observations": [
+    "scene/Player/view/photo/choice identities",
+    "request/calculated quest+diary contents",
+    "actual Combobox values/current/get"
+  ],
+  "fault_source": "test_tk_journey_panel.py5360-5363 -> input_play.py5472 -> read-only placed_terminal.py2197-2203; before walk_exit_select/travel",
+  "preserved_iterations": [
+    2094
+  ],
+  "canonical_start_report_bytes_preserved": true,
+  "archive_preimages_byte_equal": true,
+  "parent_checks": {
+    "exit_scenario_seconds": 18.948,
+    "affected_three_seconds": 73.214,
+    "full_suite_rerun": false
+  },
+  "reviewer_runtime_tests_builds_agents_git_mutation": false,
+  "optimization": "UNMEASURED",
+  "recorded_utc": "2026-11-17T14:02:26.981298+00:00"
+}

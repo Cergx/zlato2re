@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C407",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "outcome": "C407 made one configured source snapshot the default for the narrowed L3_3/L3_1 ordinary PlacedSession path, retained payload identity/file name, added a named PlacedSessionRefused source failure, and proved the P333 page1283/reply10721/page544/close/re-open4648/reply4649 chain without the terminal opt-in flag. Acceptance remains partial: default one-read admission is still special-cased to L3_3/L3_1 while the default RL_5 terminal keeps two configured reads; explicit session values, a derived snapshot SHA-256, deep isolation, lifecycle reuse, terminal missing/ambiguous retry/source-change controls, flag retirement and a real joined terminal artifact are absent. The retained manifest is unittest-generated and its action labels are not terminal observations. PORT_ONLY; native parity and the C405 P333 movement tail remain parked.",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2443,
+  "review_baseline": 2443,
+  "review_budget": 3,
+  "final_interval_iteration_ids": [2444, 2445],
+  "iteration_range": [2444, 2445],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2444, 2445],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2444": "partial",
+    "2445": "partial"
+  },
+  "review_path": "reviews/review-RE-C407-r1.md",
+  "review_sha256": "8ee808c70f1f0e9fae899f36131870786f0eaa548c70a54af83cd9688998bac1",
+  "archives": {
+    "task_plan": "reviews/archive/RE-C407/task-plan-r1.md",
+    "task_plan_sha256": "09cfe0f9c1bb8986beec91f9bbea37d4ce5c6568eb40fda6ac8c09af67e033fd",
+    "reports": "reviews/archive/RE-C407/iteration-reports-r1.md",
+    "reports_sha256": "b49a301cb100797eb5971db88917fc74c5734cad5dfc77755fdc681a8f976fad"
+  },
+  "first_missing_predicate": "Default one-read admission remains an L3_3/L3_1 special case: other ordinary PlacedSession constructors still call configured_area_save_inputs and placed_session_inputs separately, the default no-area terminal selects RL_5, and no test counts configured-save resolution or payload reads.",
+  "successor": {
+    "cycle_id": "RE-C408",
+    "revision": 1,
+    "global_milestone": "G2",
+    "N": 3,
+    "baseline_iteration": 2445,
+    "review_baseline": 2445,
+    "next_iteration": 2446,
+    "review_by_iteration": 2448,
+    "distinct_outcome": "Make one immutable configured snapshot the default input of the ordinary no-area RL_5 placed terminal, retire the opt-in flag after caller migration, and prove named missing/ambiguous refusal, same-command retry and post-admission source isolation through a real subprocess artifact with read counts and actual state populations. The C407 L3_3 lifecycle/deep-isolation tail and C405 P333 movement tail remain parked."
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

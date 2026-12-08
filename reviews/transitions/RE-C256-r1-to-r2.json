@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C256-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C256",
+  "next_cycle": "RE-C256",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2059,
+  "review_by_iteration": 2062,
+  "next_iteration": 2060,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2058,
+  "old_review_baseline": 2058,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2059,
+    2059
+  ],
+  "revision_iteration_range": [
+    2059,
+    2059
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2059
+  ],
+  "review_path": "reviews/review-RE-C256-r1.md",
+  "review_sha256": "5e708d38e22ef76a01cdbf254ce31722cca3b80ef9211d2712e15d5bc1366536",
+  "disposition_path": "reviews/archive/RE-C256/revision1-closure.json",
+  "disposition_sha256": "aba57b42a1dfb4f779c39aca26839c4be615f9e9c8426aa8bee191e5cb8dfd3f",
+  "next_plan_sha256": "196d79255a0ca51e5e3ed20acab80208e9457d85a1bd7b9bb7b1b4e5e676ea0b",
+  "global_plan_sha256": "9560f1968815743fdc4e1cc2ea29b4999eba4c176b09082dfac2372d45d3d233",
+  "user_actions_sha256": "a37a930df0c357db5b2131f14cbc38ed453f1dbd21420350d2d56ab98e1d5f23",
+  "reports_sha256": "135f2ba8db9569a0e9ff06c8ad0a9871ff597569357a6a0a34b93c28fc488271",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "bdd56c3f9355072a129fa1594a8bcb1744fe02ab9fb2cef1887cebbfaf67a0a8",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C256/task-plan-r1.md",
+      "sha256": "0073632b813cc64606fe6f5943670f7c23aa73a1046deb3c391986eaa99c6096"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C256/iteration-reports-r1-pre-revision.md",
+      "sha256": "dfd1b665385c725f8a51ff6e8cef0cc6f7bab13aef1ab848d94c91369f70e42d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C256/revision1-closure.json",
+      "sha256": "aba57b42a1dfb4f779c39aca26839c4be615f9e9c8426aa8bee191e5cb8dfd3f"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global",
+      "path": "reviews/archive/RE-C256/global-plan-r1-pre-revision.md",
+      "sha256": "a7e9d7e9e0ddf9a364470661e8b34ab2c9f95e210253d34a2be0650319cb7432"
+    },
+    {
+      "kind": "actions",
+      "path": "reviews/archive/RE-C256/user-actions-r1-pre-revision.md",
+      "sha256": "7a17b392036cd2ddac601fd782e088791f43f21996e281056af0ab8b82fd0a7d"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C256-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "1cb50030af44565f38bff0d395b2d61a3cc8ceb0faebd04f822015191c609a8c",
+  "reviewer_verification_path": "reviews/archive/RE-C256/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "d5dac778f5c141b54869f4c5f434669010cbe5a736c2c8080804c048ce34edd0",
+  "preservation_verified": {
+    "archive_preimages_byte_identical": true,
+    "canonical_start_report_suffix_byte_identical": true,
+    "prior_history_suffix_sha256_verified": true,
+    "plan_report_metadata_agree": true
+  },
+  "parent_required": "Verify bridge exact role/definition identity/success/actual usage/nonempty result; verify-revision; align STATE; revise NOT activate. No reporter; no begin before gates pass. Receipt is not role-execution proof.",
+  "recommended_next": "RE-C256 r2/G4/N3 next2060/review by2062 before2063: SAME earned graphical onward route; retain exact immediate-onward five-field/entry/scene/Player boundary, one stale-selection refusal, output-parsed current exit and offered2238. Existing selected compose recovery/Inventory/Journal/Restart remain.",
+  "recommended_state_alignment": "Keep Iteration2059 COMPLETED, all canonical starts/reports/evidence/history/lesson high-water. Record C256 OPEN r1->r2 at1/10; supported endpoint route and reached compose retry, original immediate-onward detached boundary and stale refusal incomplete. Sole NEXT says revision pending until bridge/revision verified and revise applied, then r2/G4/N3 next2060/review by2062. No C256 closure/reporter or new cycle. C255 COMPLETED/C254 PARTIAL and PORT_ONLY/full-suite-unrun/UNMEASURED/native-world-save limits unchanged.",
+  "recorded_utc": "2026-11-16T10:28:44.523192+00:00"
+}

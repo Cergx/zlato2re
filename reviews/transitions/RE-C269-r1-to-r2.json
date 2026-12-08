@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C269-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C269",
+  "next_cycle": "RE-C269",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2084,
+  "review_by_iteration": 2087,
+  "next_iteration": 2085,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2083,
+  "old_review_baseline": 2083,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2084,
+    2084
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2084
+  ],
+  "late_begin_iterations": [],
+  "review_path": "reviews/review-RE-C269-r1.md",
+  "review_sha256": "b70b0adf75ab97ed1cf021c79ec2f8134b00d39d22ebaae68bdb52a3f3ddbea9",
+  "disposition_path": "reviews/archive/RE-C269/revision1-closure.json",
+  "disposition_sha256": "22df59f9ddd756924dae13e6ca5c2eb612c1049a176e4959f845821014ad3fb4",
+  "next_plan_sha256": "1ac2aa2a779920ae65e52ba65af000d9b4464c07640cf85ec22c181dc6293288",
+  "global_plan_sha256": "3d7a105b6397da157811748eccc7dae6576f4fa986ea7100a8ef7fe2665c859b",
+  "user_actions_sha256": "1185851715a56e1ea6dff3d46da4d596499daadbb789d015e562dd42bcebfaa5",
+  "reports_sha256": "95925fca7a853edba144a73cdcfcd7061b8d838cfc65f0282f3c3d246c85458f",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "c988022edac0de29a073263d6eaf35335b8dda433ae881641b486ce7392dd8d7",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C269/task-plan-r1.md",
+      "sha256": "7684fd2ebf71e9239afd894dafc73b05199890509812816b0bd6417cc2b79d6f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C269/iteration-reports-before-r2.md",
+      "sha256": "91db5647d837989dde79239472cd76543b4cb59fdd5cd9c61c25ad97dfc893b9"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C269/revision1-closure.json",
+      "sha256": "22df59f9ddd756924dae13e6ca5c2eb612c1049a176e4959f845821014ad3fb4"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C269/global-plan-before-r2.md",
+      "sha256": "322758137e54679ee49aec991f2a3eeca74261e6c882787ced3c3d215b63cc42"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C269/user-actions-before-r2.md",
+      "sha256": "966c4c1deaa1aeb1364bfefc17eec88286d4a2fba84d77776b14445e2d5e1752"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C269-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "5fea3adc384cd4b0fb007b54c76d938b8bca6a1bcd0a6de9cc61c60b8a844fdb",
+  "reviewer_verification_path": "reviews/archive/RE-C269/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "555b6af68f19432f0e41e8241ef00a298392c6f8a27aa0753b2e40a2227d862c",
+  "acceptance": {
+    "1": "Substantive code0/outward/P55/read-only preview supported PORT_ONLY; visible preview continuation incomplete, Journal not exercised.",
+    "2": "Return/no duplicate/changed code1 supported; original detached owner/quest/diary/scene/Player and selector continuity incomplete.",
+    "3": "Real destination Player construction before fault, exact restore/immediate same Take retry and Restart/fresh892 supported; full fault identity projection and settled control usability incomplete."
+  },
+  "parent_required": "Verify specialist bridge exact role/definition/success/actual usage/nonempty result; verify-revision; align factual STATE/NEXT; revise NOT activate/verify-transition. No reporter/reset/new cycle. Receipt is not role execution proof.",
+  "recommended_state_alignment": "Keep Iteration2084, full searchable STATE and lesson high-water. Append C269 r1 review qualification: gameplay route/reached preparation recovery/Restart supported PORT_ONLY, full original acceptance incomplete. Preview07 hides all exit/action controls; stage rectangles precede shot gate/update and are stale; harness changes hidden combo/event before Take visibility check. Original detached owner/quest/diary/scene/Player/selector projection incomplete; Journal not invoked. Local C269 per-effect guards repaired for this exercised path, not global old helpers or observed activity-refusal proof. Preserve canonical evidence2084/report/raw. After verified revise, sole NEXT C269 r2/G4/N3: same excursion with usable full preview text and visible reverse selection, settled rectangles/pixels, original named continuity/fault observations, Inventory/Journal, immediate same Take retry and Restart/fresh892. Original baseline2083/review_baseline2084, cycle1/10 with consumed2084 retained/nine ceiling starts, next2085/review by2087 before2088. No closure/report reset/activation/reporter. No user prerequisite; PORT_ONLY/UNMEASURED/project_complete:false; earlier verdicts frozen.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C269-r1.md",
+    "reviews/archive/RE-C269/task-plan-r1.md",
+    "reviews/archive/RE-C269/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C269/global-plan-before-r2.md",
+    "reviews/archive/RE-C269/user-actions-before-r2.md",
+    "reviews/archive/RE-C269/reviewer-verification-r1.json",
+    "reviews/archive/RE-C269/revision1-closure.json",
+    "reviews/transitions/RE-C269-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C269-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-17T11:54:26.634953+00:00"
+}

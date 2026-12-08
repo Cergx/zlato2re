@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C459-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C459",
+  "next_cycle": "RE-C459",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2594,
+  "baseline_iteration": 2592,
+  "next_iteration": 2595,
+  "review_by_iteration": 2595,
+  "preserved_iterations": [2593, 2594],
+  "review_path": "reviews/review-RE-C459-r1.md",
+  "review_sha256": "15322717439c089a2c88727ef45ad1bd20a8701b3897e7b3ae702cb06ede0dd7",
+  "disposition_path": "reviews/archive/RE-C459/revision-r1-to-r2.json",
+  "disposition_sha256": "88aaf5e0d0252a3fbb555ec4965982b90e4101e3f8c6da5560a8049a4c5bf484",
+  "pre_revision_path": "reviews/transitions/RE-C459-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "2a910d0b0e9201d437eed9098b9a240be9441df958802eb2501886edd0ed6069",
+  "next_plan_sha256": "246d38dbd5fb84c80d425038f097a93f11b13f56130e54b309da197d3cdc7dd7",
+  "global_plan_sha256": "17902a9f9922fe0dfe308194b02995d293ff570d861e4e6e4e5a382654e623b6",
+  "user_actions_sha256": "94aa07254443ca019034f8064514cc607ee6b279a6a0d4fd1a0bc5e5abac89f3",
+  "reports_sha256": "44a813066b6c64dc7d9c3fc6aa070efe74bc6b10c6228a0b37ce453e4df87ca8",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C459/task-plan-r1.md",
+      "sha256": "c15525640c3b345c6082d709a6dc04f3f8186d84eba0625f24442962a131f3f2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C459/iteration-reports-r1-to-r2.md",
+      "sha256": "8a9b7f52fe2fb88bdbf3b1da45d385134261cc633a80c0f7fb319598f4fe1228"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C459/revision-r1-to-r2.json",
+      "sha256": "88aaf5e0d0252a3fbb555ec4965982b90e4101e3f8c6da5560a8049a4c5bf484"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "0427793923fa17f11eff37921f2d750cf59a416645f74ba6b3a33b4400d73f4b",
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "blocked_reason": null,
+  "first_missing_predicate": "The physical harness cannot execute its sole scheduled drive callback: fake_mainloop registers root.after(200, drive) and returns without the original mainloop or any event pump.",
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty final result; bind its run ID. Record the completed RE-C459 r1 review/pending state, run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C459-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2593 completed and2594 partial, immutable finish/evidence bytes, r1 artifacts and all recovery preimages.",
+  "recommended_state_alignment": "Keep Iteration:2594, mode, STOP/owner/roles and the full searchable STATE. Record RE-C459 r1 reviewed PARTIAL at2/10 (PORT_ONLY), same cycle open as r2/G5/N1 with baseline2592, review baseline2594, next2595 and review by2595; acceptance_met:false, gameplay_target_met:false, project_complete:false. Preserve canonical start/report2593 completed and2594 partial; no failed/interrupted/unfinished IDs. Correct the r2594 diagnosis: the evidence proves the scheduled drive callback did not run because the shim did not service Tk events, not that the shim itself was never entered. Note the missing Commander7644 sequence, ungated focus calls and absent physical provenance. Set sole Current NEXT to: RE-C459 r2/G5/N1 (baseline2592; review baseline2594; next2595, review by2595): repair the physical harness callback and complete real gated pointer/key branch7634 Inventory/wrong-Load/valid-retry/Commander7644/Save As with complete held-view, raw streams and fresh graphical/CLI reader joins. PORT_ONLY; no reporter or activation."
+}

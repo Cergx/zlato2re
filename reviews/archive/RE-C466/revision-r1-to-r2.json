@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C466",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "outcome": "Ordinary Save at the composed first P333 close refused the extra earned P344 scalar under schema28 and wrote no document. No composed reader or persistence behavior was added.",
+  "baseline_iteration": 2609,
+  "superseded_review_baseline": 2609,
+  "superseded_review_budget": 3,
+  "final_interval_iteration_ids": [2610],
+  "review_baseline": 2610,
+  "review_budget": 2,
+  "next_iteration": 2611,
+  "review_by_iteration": 2612,
+  "iteration_range": [2610, 2610],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2610],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {"2610": "partial"},
+  "canonical_reports": [
+    {"iteration": 2610, "iteration_id": "Iteration2610", "cycle_id": "RE-C466", "outcome": "partial", "body_sha256": "4cc14c0f3372811ab57a979fc2a185ef86b80cc2e5d4af42a5a8ea1d554eeb13"}
+  ],
+  "first_missing_predicate": "Ordinary Save creates a strict composed document from the earned three-key map and reached Player without weakening schema28.",
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C466/task-plan-r1.md", "sha256": "268ba4a199898f5978cef4104afc691368137aa275d742387c8e196f4860cf6a"},
+    "reports": {"path": "reviews/archive/RE-C466/iteration-reports-r1-to-r2.md", "sha256": "89b812284674538cca4e2a989c8d7cb9d5ad75472698fd24ff0a7e6cd8abbdff"}
+  },
+  "review_path": "reviews/review-RE-C466-r1.md",
+  "pre_revision_path": "reviews/transitions/RE-C466-r1-to-r2.pre-revision-ready.json",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C384",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "reporter_required": false,
+  "baseline_iteration": 2365,
+  "review_baseline": 2369,
+  "review_budget_before": 1,
+  "review_budget_after": 1,
+  "iteration_range": [2366, 2369],
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "cycle_started_iteration_ids": [2366, 2367, 2368, 2369],
+  "final_interval_iteration_ids": [2369],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2366": "partial",
+    "2367": "partial",
+    "2368": "partial",
+    "2369": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2366, "iteration_id": "Iteration2366", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "ac5b4ca5e5a581adcadf2c3b437c4667cefe3af9ddbaccd98f4ff213e48b92dc"},
+    {"iteration": 2367, "iteration_id": "Iteration2367", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "f2aaf61d6d0bf42c551f1f5ae4acae149b5c899a01de67cd16130c0d3596ba15"},
+    {"iteration": 2368, "iteration_id": "Iteration2368", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "4e63a88a22acbbb33d655286b73cc521715288fd993f0da7e868f18ad9574254"},
+    {"iteration": 2369, "iteration_id": "Iteration2369", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "a30391182a5f9fd7c59650a7bbe818808656477c4de91cd4bf47123c6d2c03c0"}
+  ],
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C384/task-plan-r2.md", "sha256": "d0361cee70cfe02449edb0b38f65b2be9b0388f19954002961d7063b48477b78"},
+    {"kind": "reports", "path": "reviews/archive/RE-C384/iteration-reports-r2.md", "sha256": "276d569ef6846ad1fc2254deac8780cc005271dfcd6744521b67b50d792ffae2"}
+  ],
+  "accepted_behavior": "Schema26 codec, ordinary paid2 Save, fresh/held happy-path restore, passive Commander no-regrant reopen, and held expected-branch binding with ordinary wrong-branch refusal/same-child valid retry are PORT_ONLY.",
+  "remaining_acceptance": "The other three mutations are codec-only; complete pre/post refusal row equality, same-branch Load from changed live state, and a structured child/command/stream/source/document/snapshot manifest remain absent.",
+  "successor": {
+    "cycle_id": "RE-C384",
+    "revision": 3,
+    "global_milestone": "G5",
+    "N": 1,
+    "baseline_iteration": 2365,
+    "review_baseline": 2369,
+    "next_iteration": 2370,
+    "review_by_iteration": 2370
+  }
+}

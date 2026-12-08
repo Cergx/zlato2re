@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C256",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2058,
+  "review_baseline": 2059,
+  "review_budget": 3,
+  "iteration_range": [
+    2059,
+    2060
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2059,
+    2060
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2059,
+      "iteration_id": "Iteration2059",
+      "cycle_id": "RE-C256",
+      "started_utc": "2026-11-16T10:14:07.728206+00:00"
+    },
+    {
+      "iteration": 2060,
+      "iteration_id": "Iteration2060",
+      "cycle_id": "RE-C256",
+      "started_utc": "2026-11-16T10:29:08.619635+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2059,
+      "iteration_id": "Iteration2059",
+      "cycle_id": "RE-C256",
+      "outcome": "completed",
+      "body_sha256": "a83b9e04c2aa068fe1b5014ecb01ca99bbd7bd488e2c4c522222dce9a21fd312"
+    },
+    {
+      "iteration": 2060,
+      "iteration_id": "Iteration2060",
+      "cycle_id": "RE-C256",
+      "outcome": "completed",
+      "body_sha256": "2276094074dfacee57237f395ba52a3da8dfb424d44297bd423d6c1cd6f784b7"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "final_interval_iteration_ids": [
+    2060
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "COMPLETED: original acceptance1–3 supported at finite graphical explicit onward/guardian PORT_ONLY scope. All five retained progress joins equal; exact one-scalar guardian delta. No native/world-save parity or whole-milestone completion.",
+  "criteria": {
+    "1": "supported PORT_ONLY: current parsed explicit selection and coherent L1_1 entry36,60/dir5/438,544; first handoff usable",
+    "2": "supported PORT_ONLY: independent retained full five-field joins, offered2238 exact3.0 delta, Inventory/Journal/original Restart/fresh",
+    "3": "supported finite scope: reached selected compose exact restoration/unchanged identities/identical retry and stale refusal"
+  },
+  "limits": [
+    "PORT_ONLY widget/callback invocation, not physical input",
+    "Finite inspect/session/photo/choices refusal scope; no exhaustive world/model proof",
+    "Inventory/Journal text",
+    "No native landing/trigger/collision/timing/audio/world-save parity",
+    "No L1_1 persistence expansion",
+    "Full suite unrun; optimization UNMEASURED",
+    "Evidence21:30Z is recording metadata, not10:31:36.840682Z acquisition",
+    "Guardian dialogue clips right; NEW C257 product readability target",
+    "Test onward loop has four field assertions; fifth independently compared in retained JSON"
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C256/task-plan-r2.md",
+      "sha256": "196d79255a0ca51e5e3ed20acab80208e9457d85a1bd7b9bb7b1b4e5e676ea0b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C256/iteration-reports.md",
+      "sha256": "184333c09f5c5795776d39d4dfa6664747c253bcdf87aa37b362e0f8cc461330"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C256/global-plan-r2-before-close.md",
+      "sha256": "9560f1968815743fdc4e1cc2ea29b4999eba4c176b09082dfac2372d45d3d233"
+    },
+    {
+      "path": "reviews/archive/RE-C256/user-actions-r2-before-close.md",
+      "sha256": "a37a930df0c357db5b2131f14cbc38ed453f1dbd21420350d2d56ab98e1d5f23"
+    }
+  ],
+  "review_path": "reviews/review-RE-C256-r2-close.md",
+  "review_sha256": "1903a5568a07c079e852b0393537f6fcb82f16f203de50c23c8e8160d93eb51c",
+  "reviewer_completion_path": "reviews/archive/RE-C256/reviewer-completion-r2.json",
+  "reviewer_completion_sha256": "051b26f2d515ae046b58f5c345a3b55655f1d558230f40efceb626e9d5907a1d",
+  "successor": {
+    "cycle_id": "RE-C257",
+    "revision": 1,
+    "type": "shared graphical journey dialogue readability",
+    "global_milestone": "G6",
+    "baseline_iteration": 2060,
+    "review_baseline": 2060,
+    "N": 3
+  },
+  "successor_next_iteration": 2061,
+  "successor_review_by": 2063,
+  "recorded_utc": "2026-11-16T10:36:18.006849+00:00"
+}

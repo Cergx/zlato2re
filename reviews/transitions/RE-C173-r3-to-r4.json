@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C173-r3-to-r4",
+  "cycle_id": "RE-C173",
+  "next_cycle": "RE-C173",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 3,
+  "next_revision": 4,
+  "baseline_iteration": 1794,
+  "old_review_baseline": 1800,
+  "review_baseline": 1803,
+  "old_review_budget": 4,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1795,
+    1796,
+    1797,
+    1798,
+    1799,
+    1800,
+    1801,
+    1802,
+    1803
+  ],
+  "cycle_started_iterations": 9,
+  "iteration_range": [
+    1795,
+    1803
+  ],
+  "outcomes": {
+    "partial": [
+      1795,
+      1796,
+      1797,
+      1798,
+      1799,
+      1800,
+      1801,
+      1802,
+      1803
+    ]
+  },
+  "old_interval_starts_consumed": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1804,
+  "review_after_iteration": 1804,
+  "review_path": "reviews/review-RE-C173-r3.md",
+  "review_sha256": "455d1dc6537c6d7d48c7a2267a5555f641d0b9d1ae56c1cca690ec98dbdbe2d5",
+  "disposition_path": "reviews/archive/RE-C173/revision3-closure.json",
+  "disposition_sha256": "f46819b1074583449bc1a1ec0446b6334a4fc026d17226eaf804ef825b7071f7",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C173/task-plan-r3.md",
+      "sha256": "95bda531e0ac93ea125d241909bb608ca9b945f7ee84207bea58d8a689d145e1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C173/iteration-reports-before-r4.md",
+      "sha256": "8b158e90acc7e2972ebb12b01418bacebd967248024d19b5b03e56d602056979"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C173/revision3-closure.json",
+      "sha256": "f46819b1074583449bc1a1ec0446b6334a4fc026d17226eaf804ef825b7071f7"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C173/global-plan-before-r4.md",
+      "sha256": "969df72f8e395351b5279732082be2076086bb3a96e581de3451eb7656ee9c46",
+      "bytes": 41114
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C173/user-actions-before-r4.md",
+      "sha256": "ff64ec9f48943bd78d25614c59637759f4812a3861f3d82d9a88a78f62f65f27",
+      "bytes": 2159
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C173-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "3379bb831e169232136579a6996bb5f0d23c58fafa681a8606e070dd4dd21b77",
+  "audit_path": "reviews/archive/RE-C173/reviewer-verification-r3.json",
+  "audit_sha256": "78935a1167fa164cd5737d1a47ff2562a66d168b213d46deff771213e02df395",
+  "next_plan_sha256": "4a53d9de7d92c301f2e3c1707aee51f7406aae4031f7c15ba95f7bc47dfea8e4",
+  "global_plan_sha256": "e5bb1b0354a3286492cae6c563ef8590eaaa1aa4550bd62538b611e9781e4191",
+  "user_actions_sha256": "10b5b907d4201803f65e497009d2545507153d418c272892836c15a184473afd",
+  "reports_sha256": "8a6335aaf86fd6681efbcebe8c6b87595a0701ca24bdf9c08d8e0ae91c9c3265",
+  "history_sha256": "b8b712f353481bf856282f2a72199f7dbe3bad9bfb7a20508954e501d6b9a960",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "Iteration": 1803,
+    "current_next": "RE-C173 final r4/G2/N1; baseline1794/review1803; cycle9/10; interval0/1; next1804/review at1804; BACKGROUND ONLY. Complete original groups3/4 in one connected final acquisition: real pathlib/io save/config reads, full evaluation/input-cache classification, finite pre/post root/config/env identities and ordinary no-page refusal, keeping repaired command-read exact restoration and same-child effect retry. At10 close honestly/reselect, no extension/rename. Preserve all nine canonical PARTIAL1795–1803, history and lessons.",
+    "corrections": [
+      "Pre-command restoration is now supported in1801/1802, unlike1798/1800",
+      "1486 is unique pak-path/member keys, not read-call count; four loose inputs repeat archives and miss Path/io-backed saves/config",
+      "23 declared fields and literal caches[] do not establish full evaluation/input/cache population",
+      "corrected capture has five malformed/range refusals plus publication refusal, no no-page ordinal"
+    ],
+    "unchanged": "mode/STOP/pause/owner/roles/standing authorization, terminal desktop pause, prior verdicts, project incomplete"
+  },
+  "activation_owner": "Default verifies authentic bridge role/definition/success/actual usage/result and verify-revision, aligns STATE then applies revise, NOT activate. Review remains pending until default acts.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "canonical_start_report_bytes_preserved": true,
+    "original_acceptance_verbatim": true,
+    "history_prior_bytes_preserved": true,
+    "archives_verified_before_edits": true,
+    "global_edit_ranges": [
+      [
+        "replace",
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "replace",
+        24,
+        24,
+        24,
+        24
+      ],
+      [
+        "replace",
+        29,
+        29,
+        29,
+        29
+      ],
+      [
+        "replace",
+        41,
+        41,
+        41,
+        41
+      ],
+      [
+        "insert",
+        72,
+        71,
+        72,
+        73
+      ]
+    ],
+    "state_status_results_stable_loop_unchanged": true
+  },
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C173-r3.md",
+    "reviews/archive/RE-C173/task-plan-r3.md",
+    "reviews/archive/RE-C173/iteration-reports-before-r4.md",
+    "reviews/archive/RE-C173/global-plan-before-r4.md",
+    "reviews/archive/RE-C173/user-actions-before-r4.md",
+    "reviews/archive/RE-C173/reviewer-verification-r3.json",
+    "reviews/archive/RE-C173/revision3-closure.json",
+    "reviews/transitions/RE-C173-r3-to-r4.pre-revision.json",
+    "reviews/transitions/RE-C173-r3-to-r4.json"
+  ],
+  "recorded_utc": "2026-11-07T12:58:48.630076+00:00"
+}

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C248-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C248",
+  "next_cycle": "RE-C248",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2035,
+  "review_by_iteration": 2038,
+  "next_iteration": 2036,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2034,
+  "old_review_baseline": 2034,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2035,
+    2035
+  ],
+  "revision_iteration_range": [
+    2035,
+    2035
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2035
+  ],
+  "review_path": "reviews/review-RE-C248-r1.md",
+  "review_sha256": "afd54334b4ae1aa5ab57550e607d8a952e34a7185ce8a0b6dce90de8529078ce",
+  "disposition_path": "reviews/archive/RE-C248/revision1-closure.json",
+  "disposition_sha256": "ec91318a6c759d2aa6a85cc6c0e125f2dadc89eebc3dfa4e9430a390ec415f22",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C248/task-plan-r1.md",
+      "sha256": "e807ebea8a20b415c0fc11f3791c9b80de92cae71f751cb0a6253d9d7bb72e6e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C248/iteration-reports-before-r2.md",
+      "sha256": "842d6234b97a79446c6b2f6cbb9d799aaaedb9893d0f1dbc78a71cc9e13d291c"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C248/revision1-closure.json",
+      "sha256": "ec91318a6c759d2aa6a85cc6c0e125f2dadc89eebc3dfa4e9430a390ec415f22"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C248/global-plan-before-r2.md",
+      "sha256": "3819454c0266c63c0a30486afa776c42131b717783a8330f4d35c06f4e5d1036"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C248/user-actions-before-r2.md",
+      "sha256": "ca9f026bb5dc50d5d734b9a0fc27ca2d3af009a6c91703620436b1028b2d93fc"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C248-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "eaee9ab01f90ef1af48587447810e9db94f38ac4cebd4d92166d423a281522a1",
+  "preservation_verified": {
+    "archives_byte_identical": true,
+    "canonical2035_start_report_tail_byte_identical": true,
+    "previous_history_bytes_retained": true,
+    "deferred_global_limits_unchanged": true,
+    "all_starts_and_reports_preserved": true,
+    "cycle_not_closed": true,
+    "reports_not_reset": true
+  },
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "recommended_next": "Keep Iteration2035/full history/lessons and record r1 acceptance1/3 PARTIAL,2 UNMET; point-footprint block is not native impossibility. Sole NEXT C248 r2/G4/N3 next2036/review by2038, recover exact script-bound native activation domain before goal/caller changes; preserve same intended handoff acceptance. PORT_ONLY; UNMEASURED.",
+  "parent_required": "Independently verify bridge exact role/identity/success/actual usage/nonempty result and verify-revision; align STATE and apply revise NOT activate. No reporter or new cycle. Receipt does not prove specialist execution.",
+  "recorded_utc": "2026-11-15T21:11:30.986021+00:00",
+  "next_plan_sha256": "d68e9019dec22a9dd8bbfee02e8ebbcf2504624d435dcda1470eb14763acc7bd",
+  "global_plan_sha256": "e7bfb7ab35d5dcd6b1634e70477bc2b31244eedf24db5190351e08461e57596b",
+  "user_actions_sha256": "39ef98f9150dd9e60fcd2c2654e11cb46466a6882ff63eea1494693be506a2a2",
+  "reports_sha256": "05d5075d1948b04b313f677c81f61a28b0bab9ab8d02bd0607fa394e387614f6",
+  "history_sha256": "e74885d0b798177b2df20529f125b31c05be6604b2a9347eccb8576370405b25"
+}

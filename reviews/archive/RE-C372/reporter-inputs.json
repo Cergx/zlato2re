@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C372",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C372→C373 transition, aligns STATE and activates C373. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C372 block before begin 2320.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C372.md",
+      "sha256": "4868313a25d5ef761bb6b40b52b1bf55b6a0edae3f7331898121717103ad8d61"
+    },
+    {
+      "path": "reviews/archive/RE-C372/task-plan-r2.md",
+      "sha256": "5fa6c2be47ccc1ae1c6cef7ce55732e1c948ad15a626906c56310b082029527e"
+    },
+    {
+      "path": "reviews/archive/RE-C372/iteration-reports.md",
+      "sha256": "32c4f1a1681b00d038d1a726e91586c7f8b63f1f27be577c3fccf4647809dbf3"
+    },
+    {
+      "path": "reviews/archive/RE-C372/closure.json",
+      "sha256": "d749f57beda730837250dc9a63dd27040f2e6701a24ec110ee8092875a6a90a2"
+    },
+    {
+      "path": "evidence/product-iteration-2315.json",
+      "sha256": "3b60e4620fba189ea22571d6a80a8d43e20a8107e8166b993484b507aef82eb9"
+    },
+    {
+      "path": "evidence/product-iteration-2316.json",
+      "sha256": "1b3db39bfb7ca15e298706f57d322a3a7cf2bae30ab9d444b064d9348f9d1943"
+    },
+    {
+      "path": "evidence/product-iteration-2317.json",
+      "sha256": "816588da41e9b7a48f6ead241c9696b50ffbc551a9245ab01fafcb0588240682"
+    },
+    {
+      "path": "evidence/product-iteration-2318.json",
+      "sha256": "cd7ac939ef9631ce58e018f315480fde5bb9c4b7003ee6fe1649959238dacae6"
+    },
+    {
+      "path": "evidence/product-iteration-2319.json",
+      "sha256": "f1a0b0f4713cee8ae6f9e8d71ad908992b42de8bbfa283084a5e1d7f3dc6e550"
+    },
+    {
+      "path": "runs/iteration2315-c372/finish-body-r1.md",
+      "sha256": "7fe74b57672dfdf3a203ddb2fe61d653084fc8ea4ea3a53d0b5af057a0b78fb6"
+    },
+    {
+      "path": "runs/iteration2316-c372/finish-body-r2.md",
+      "sha256": "23409293959d485dcb58900dedc9ac4123ed0e28376d4beda17a6d2198ab1809"
+    },
+    {
+      "path": "runs/iteration2317-c372/finish-body-r1.md",
+      "sha256": "8243cb5ee6b7cff1d370d4c144d85fcb34cfbdec5dca4ce0142cd4d19761e389"
+    },
+    {
+      "path": "runs/iteration2318-c372/finish-body-r2.md",
+      "sha256": "5981bac5773712cd7836cbe4dc92aae5526b13b4f9dfebfcf75d229b69bfbec4"
+    },
+    {
+      "path": "runs/iteration2319-c372/finish-body-r2.md",
+      "sha256": "3b8eb69321e640548e7d55503fdaee52fe5fff2f60935afbff0b924a72b0f40c"
+    }
+  ],
+  "required_report_content": [
+    "C372 final r2 CLOSED PARTIAL: five canonical partial starts 2315–2319 at 5/10; link reviews/review-RE-C372.md.",
+    "C370's schema25 terminal Save/fresh/held continuation and production graphical wiring remain accepted PORT_ONLY, but C372 added no product behavior or production callback regression.",
+    "Foreground remained Orca. Callback anchors and the existing fake-mainloop child harness pattern were located only; no Tk widget run, visible schema25 Save, moved invalid held Load preservation/same-button retry or distinct fresh graphical continuation was produced.",
+    "Parent-recorded evidence2319 reports validator failures0 over2648 files and finish-body SHA65a7eee435f08d42d4784f1e279fff2ad7a5634c35ec81fdb3d9710f2fc2f022. This is not an optimization measurement.",
+    "C373 r1/G5/N3 targets a distinct source-inspected product-safety repair: reproduce and repair production Journey Load rollback after a reached post-install panel-publication refusal, then prove complete preservation and same-button retry in a distinct window-free child. It does not rename C372 or reopen C371.",
+    "Optimization UNMEASURED; G5 and the whole project remain PARTIAL/incomplete."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C372-to-RE-C373.json"
+}

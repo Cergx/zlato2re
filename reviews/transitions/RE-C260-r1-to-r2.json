@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C260-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C260",
+  "next_cycle": "RE-C260",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2067,
+  "review_by_iteration": 2070,
+  "next_iteration": 2068,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2066,
+  "old_review_baseline": 2066,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2067,
+    2067
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2067
+  ],
+  "review_path": "reviews/review-RE-C260-r1.md",
+  "review_sha256": "9047c72a94b7996d0095b1cdcaaa984f5c59b94df9e6d5d2163bd6217a3d20f2",
+  "disposition_path": "reviews/archive/RE-C260/revision1-closure.json",
+  "disposition_sha256": "6029d967a40277e11a6f535e1c31bcc59c62b99a12ad27e86100a4e01625cd8f",
+  "next_plan_sha256": "dacf1b6a147ed1beb1032c9d23a4bbd092c6186fe71d8baa93dabcd9fbf8477f",
+  "global_plan_sha256": "cb8f5afe1787467b3707227e5aec052baa051a4b9a256c858804c5440d6b8db6",
+  "user_actions_sha256": "021f4dcf3ed3f1a0ebc5a1466e6edba89da09964d7b9ca8a7a2fab78461afd58",
+  "reports_sha256": "62b3af795ea1f0fab67269d0333510a38babdb6d3079877dd6b470d0f13a336c",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "e55fcaaa4f12c6192989e383b1b61d0155e703aae7ae36c11bd9e4def9d69102",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C260/task-plan-r1.md",
+      "sha256": "4492094d651e22c5c3da69394366cc610fd1a44141e888b7247cec06ff3221b3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C260/iteration-reports-through-2067.md",
+      "sha256": "5b8b4ed95fadf357811d2380ec791bba0d791d344d90c82d63a40d18dc153674"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C260/revision1-closure.json",
+      "sha256": "6029d967a40277e11a6f535e1c31bcc59c62b99a12ad27e86100a4e01625cd8f"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C260/global-plan-before-r2.md",
+      "sha256": "a85f357873b796e224967be20378b56e0e56935d2183bf982068d47d597eed56"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C260/user-actions-before-r2.md",
+      "sha256": "e04ca45c938069821fc62a56658f2ee7eb035c057ae840933fa66daf4a99a705"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C260-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "bbad00e8fdf566baf508b91c18a6b21b38122e4d2f5c4e25e806aeaf18faa5d3",
+  "reviewer_verification_path": "reviews/archive/RE-C260/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "5758b3cc98d3e776b0a1c89e3710ae825d0c4cedcb33a8ef8d0f1e03e29e4dba",
+  "acceptance": {
+    "1": "bounded supported PORT_ONLY",
+    "2": "bounded supported PORT_ONLY",
+    "3": "substantive compose recovery/Restart supported; direct immediate full-XY retry witness incomplete",
+    "safety": "two new crop captures require immediate gate before closure"
+  },
+  "parent_required": "Verify bridge exact role/definition identity/success/actual usage/nonempty result; verify-revision; align factual STATE; revise NOT activate. No reporter and no begin before gates pass. Receipt is not role-execution proof.",
+  "recommended_state_alignment": "Keep Iteration2067 COMPLETED/full searchable STATE/lesson high-water/canonical body/late begin. Append C260 OPEN r1->r2, cycle1/10, original1/2 and substantive3 supported PORT_ONLY; both new crop captures need immediate gate, direct vertical retry needs both XY and named success. Append future evidence2067 recorded_utc inconsistency without rewriting evidence/report. While pending sole NEXT names bridge/revision gate; after revise C260 r2/G2/N3 next2068, review by2070 before2071, SAME local movement outcome, baseline2066 unchanged. No reset/closure/new cycle/reporter/user-only blocker. C259/C258/C254 PARTIAL and C255/C256/C257 COMPLETED unchanged; full suite unrun/UNMEASURED/project_complete:false.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C260-r1.md",
+    "reviews/archive/RE-C260/task-plan-r1.md",
+    "reviews/archive/RE-C260/iteration-reports-through-2067.md",
+    "reviews/archive/RE-C260/global-plan-before-r2.md",
+    "reviews/archive/RE-C260/user-actions-before-r2.md",
+    "reviews/transitions/RE-C260-r1-to-r2.pre-revision.json",
+    "reviews/archive/RE-C260/revision1-closure.json",
+    "reviews/archive/RE-C260/reviewer-verification-r1.json",
+    "reviews/transitions/RE-C260-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-16T15:10:53.967504+00:00"
+}

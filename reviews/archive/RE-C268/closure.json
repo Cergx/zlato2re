@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C268",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2081,
+  "review_baseline": 2082,
+  "review_budget": 3,
+  "iteration_range": [
+    2082,
+    2083
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2082,
+    2083
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2082,
+      "iteration_id": "Iteration2082",
+      "cycle_id": "RE-C268",
+      "started_utc": "2026-11-17T11:04:02.301603+00:00"
+    },
+    {
+      "iteration": 2083,
+      "iteration_id": "Iteration2083",
+      "cycle_id": "RE-C268",
+      "started_utc": "2026-11-17T11:31:43.353203+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2082,
+      "iteration_id": "Iteration2082",
+      "cycle_id": "RE-C268",
+      "outcome": "completed",
+      "body_sha256": "cceb3900e491618f87020fa6dbef1228c147e6968788921460526440419513dd"
+    },
+    {
+      "iteration": 2083,
+      "iteration_id": "Iteration2083",
+      "cycle_id": "RE-C268",
+      "outcome": "completed",
+      "body_sha256": "0555e8ed626679d98589ce76ca5d5fe196d6d485908955694dd440701a9e14ab"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [
+    2083
+  ],
+  "final_interval_iteration_ids": [
+    2083
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "PARTIAL: one-panel admitted companion code0/removal/open-driven reunion/code1/live Party/fault retry/Restart fresh play supported PORT_ONLY; split row fixes visible Restart. Original r1 per-effect Toplevel/actor/focus/action/capture safety and numeric usable-work-area retention remain incomplete. Close without further revision; no proof-only successor or earlier verdict promotion.",
+  "criteria": {
+    "1": "supported PORT_ONLY",
+    "2": "supported finite acquired scope",
+    "3": "PARTIAL: recovery/restart/layout supported; per-effect acquisition safety and retained usable-work-area rectangles incomplete"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C268/task-plan-r2.md",
+      "sha256": "edbb56c7879367f4b37c6199b85e313e7dc7146e2dd436025776ca02e3244664"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C268/iteration-reports.md",
+      "sha256": "f0f91390b9dd7ba90fbdf2bc0aae8f8d7ec1e4ca90ceda242d7e2d2e96a04f0e"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C268/global-plan-before-close.md",
+      "sha256": "cdf98c291826ebfdfede6018e611451de895af92f80af53ff387b3dcc1f0a380"
+    },
+    {
+      "path": "reviews/archive/RE-C268/user-actions-before-close.md",
+      "sha256": "5d674a673f68e36301281423d504b32023b20a92913a1ac1827406bc1a825a35"
+    }
+  ],
+  "review_path": "reviews/review-RE-C268-r2-close.md",
+  "review_sha256": "52b979675722bfa45bf233363c89d82d111f26bf85db7ffc2cce0ff5b79a48f7",
+  "verification_path": "reviews/archive/RE-C268/reviewer-verification-r2.json",
+  "verification_sha256": "07fef6cb191ac508767bc9c04703a91362fa9f3ac2b030a51f7009df6e77be97",
+  "successor": {
+    "cycle_id": "RE-C269",
+    "revision": 1,
+    "type": "graphical companion excursion and returned order continuity",
+    "global_milestone": "G4",
+    "baseline_iteration": 2083,
+    "review_baseline": 2083,
+    "N": 4
+  },
+  "successor_next_iteration": 2084,
+  "successor_review_by": 2087,
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-17T11:35:13.195241+00:00"
+}

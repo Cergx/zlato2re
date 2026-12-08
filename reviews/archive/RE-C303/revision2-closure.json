@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C303",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2167,
+  "old_review_baseline": 2168,
+  "old_review_budget": 2,
+  "review_baseline": 2169,
+  "review_budget": 2,
+  "iteration_range": [2168, 2169],
+  "interval_iterations": [2169],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2168, 2169],
+  "outcomes": {"2168": "completed", "2169": "completed"},
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The r2 selector fix was exercised at the early endpoint refusal only. At the reached scheduling exception, the publisher restores the optional live-retarget token rather than the installed before_motion, discarding an existing stopped token on a scene marker retry. Repair and observe that product edge in C303. The exact l1_3 walk-exit row gives a bounded planner refusal; explicit Take/priest survives.",
+  "review_path": "reviews/review-RE-C303-r2.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C303/task-plan-r2.md","sha256":"76774a39bf13943034fd0598e6a91834830e08e6bde39e7f494f48fd28523c2d"},
+    {"kind":"reports","path":"reviews/archive/RE-C303/iteration-reports-r2.md","sha256":"cc807cfdbf8deee8919ae06485ffe88cd48bdb8b79987e3bbe80717e6897ae5f"}
+  ]
+}

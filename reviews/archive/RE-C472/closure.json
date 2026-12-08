@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C472",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "The ordinary terminal walks the earned schema32 session through trigger_33 and closes the reached P333 repeat with the exact carried map and one relation result. Reached pre-reread refusal and same-command retry work; help and the required resource provenance are incomplete.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "narrow_playable_outcome_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2618,
+  "review_baseline": 2618,
+  "review_budget": 3,
+  "iteration_range": [
+    2619,
+    2619
+  ],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [
+    2619
+  ],
+  "final_interval_iteration_ids": [
+    2619
+  ],
+  "outcomes": {
+    "completed": [
+      2619
+    ],
+    "partial": [],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [
+    {
+      "iteration": 2619,
+      "iteration_id": "Iteration2619",
+      "cycle_id": "RE-C472",
+      "outcome": "completed",
+      "body_sha256": "0b896f315ec42df75e8cdfc575e743f8bf75f860a421107ad6da32f05537f8ca"
+    }
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "retained_behavior": "PORT_ONLY: unchanged schema32; trigger_33 walk and one staged handoff; one P333 4648/4649 close with command 50331650 and intact 4.0/3.0/0.0 map; reached one-shot pre-reread refusal with zero-step same-command recovery.",
+  "first_missing_predicate": "Live help still omits the active-mask edge; independent consumed trigger/level/P333 member digests are absent from the retained manifest.",
+  "optimization": "unmeasured",
+  "review_path": "reviews/review-RE-C472.md",
+  "reporter_inputs_path": "reviews/archive/RE-C472/reporter-inputs.json",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C472/task-plan-r1.md",
+      "sha256": "65405e15710ac09f75869515ffbc23766275913c3e58c20774c8b3c26f27d96e"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C472/iteration-reports.md",
+      "sha256": "03d949e14cf3e0b366d8f84d01b35c5cdfc8787ade0d67686d1dd84a0e3e4141"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C473",
+    "revision": 1,
+    "global_milestone": "G1",
+    "type": "Authored weapon acquisition and live owner continuity",
+    "baseline_iteration": 2619,
+    "review_baseline": 2619,
+    "N": 3,
+    "next_iteration": 2620,
+    "review_by_iteration": 2622,
+    "target": "Bind request-earned Kotar-paper provenance after P382, then play the authored P382 to P618 progression and read the grant from the live Hero owner."
+  }
+}

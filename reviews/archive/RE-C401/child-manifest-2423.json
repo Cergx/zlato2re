@@ -1,0 +1,46 @@
+{
+  "pid": 6892,
+  "argv": [
+    "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+    "-m",
+    "unittest",
+    "tests.test_c395_destination_context",
+    "tests.test_c398_fault_provenance",
+    "tests.test_c399_control_boundaries"
+  ],
+  "actions": [
+    "exact_t38",
+    "real_run_control",
+    "p344_page",
+    "reply2803",
+    "commit_podstrekatel_3",
+    "ordinary_reentry_close_3_to_4",
+    "stale_scene_refusal",
+    "missing_input_refusal",
+    "page_preserved_on_missing_input",
+    "valid_retries"
+  ],
+  "stdout": "",
+  "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 22.677s\n\nOK\n",
+  "hashes_before": {
+    "replay/input_play.py": "4cea837531a9600b23594bcee94399050825d5e308cdc0f31aa8a6714013520b",
+    "replay/walk_admission.py": "e64ce300a1c84a22875ee3bc069ffcb8977370c5e8e173212ee92bb50040c090",
+    "replay/dialogue_entry.py": "4154e488b66a71a6bc786a0359065c7ddc50a545bfc3bafb2c1d7ae1d1f2604b",
+    "replay/placed_dialogue.py": "f7b5f0205826cad090e34dc8459583c75d40dc63d11ba7729fa103b5f3d6c234",
+    "tests/test_c395_destination_context.py": "e04e8e02bd2e4de0ef1c3733bc61d5d38c37d45b30c523ad980417f49c7544e5",
+    "tests/test_c398_fault_provenance.py": "8e5bdeef015ad7eb5d15623b55a841be0372081d4ae327e34ceb9815254d7c0a",
+    "tests/test_c399_control_boundaries.py": "1a58e2e36c64870d99cea7c6b05cf4671f75b078fb3c9f1fe0890bf8651ccbeb",
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+  },
+  "hashes_after": {
+    "replay/input_play.py": "4cea837531a9600b23594bcee94399050825d5e308cdc0f31aa8a6714013520b",
+    "replay/walk_admission.py": "e64ce300a1c84a22875ee3bc069ffcb8977370c5e8e173212ee92bb50040c090",
+    "replay/dialogue_entry.py": "4154e488b66a71a6bc786a0359065c7ddc50a545bfc3bafb2c1d7ae1d1f2604b",
+    "replay/placed_dialogue.py": "f7b5f0205826cad090e34dc8459583c75d40dc63d11ba7729fa103b5f3d6c234",
+    "tests/test_c395_destination_context.py": "e04e8e02bd2e4de0ef1c3733bc61d5d38c37d45b30c523ad980417f49c7544e5",
+    "tests/test_c398_fault_provenance.py": "8e5bdeef015ad7eb5d15623b55a841be0372081d4ae327e34ceb9815254d7c0a",
+    "tests/test_c399_control_boundaries.py": "1a58e2e36c64870d99cea7c6b05cf4671f75b078fb3c9f1fe0890bf8651ccbeb",
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+  },
+  "claim": "PORT_ONLY mocked-mainloop OS child; no native launch, focus or pointer input"
+}

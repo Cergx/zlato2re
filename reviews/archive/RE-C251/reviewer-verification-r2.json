@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C251",
+  "final_revision": 2,
+  "verdict": "close_completed",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C251-r2-close.md",
+  "review_sha256": "f458f15f5369e3acd5868523f09295fe216ad9eccd763909cbb2ba18fd6e3894",
+  "archive_hashes_verified": {
+    "reviews/archive/RE-C251/task-plan-r2.md": "1d04c70baf198be6cd7fe2b44a6f0ab0de8d344ba82231f332d13545ac68ebaa",
+    "reviews/archive/RE-C251/iteration-reports.md": "ce79b1e02d9b2e2624bb64e901277a2a230cc78a0b3d1f70b7d02e4480c0504f",
+    "reviews/archive/RE-C251/global-plan-before-close.md": "bbba461137512cb3b0f03d96376df74ba00a29f5a4a1dbc3dcebb796d083061a",
+    "reviews/archive/RE-C251/user-actions-before-close.md": "15ac46dfe0a86fd60f2e2b1220b380cccb3dd42371a84cad2881e2b674418325"
+  },
+  "final_plan_metadata": {
+    "cycle_id": "RE-C251",
+    "revision": 2,
+    "status": "active",
+    "type": "durable PORT_ONLY earned destination journey",
+    "global_milestone": "G5",
+    "baseline_iteration": 2038,
+    "review_baseline": 2039,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C251-r1.md"
+  },
+  "closed_start_ids": [
+    2039,
+    2040
+  ],
+  "closed_report_ids": [
+    2039,
+    2040
+  ],
+  "canonical_report_body_hashes_verified": true,
+  "body_hash_normalization": "re_workflow text(read_text universal newline) then finish .strip(); archives preserve original CRLF bytes",
+  "counted_starts": 2,
+  "final_interval_start_ids": [
+    2040
+  ],
+  "affected_projection_count": 33,
+  "next_plan_metadata": {
+    "cycle_id": "RE-C252",
+    "revision": 1,
+    "status": "active",
+    "type": "earned L1_2 onward progression handoff",
+    "global_milestone": "G4",
+    "baseline_iteration": 2040,
+    "review_baseline": 2040,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C251-r2-close.md"
+  },
+  "empty_successor_reports_verified": {
+    "cycle_id": "RE-C252",
+    "revision": 1,
+    "review_baseline": 2040,
+    "N": 4
+  },
+  "source_inspected_sha256": {
+    "replay/placed_terminal.py": "cca2fd57ad246c1912d840d8034eedaa2cc9854e2a586bad3e60c61e4c8e98e8",
+    "replay/placed_checkpoint.py": "ae0760643a197f3d434d52918cf83953e3034bce60f36ad65ce6198fbaabd867",
+    "replay/placed_session.py": "9c88ef199692cc0228eefe682903d371b453d824f8c5fff19699a646c7bf252b",
+    "tests/test_journey_walk.py": "2eb2cf348562e58e3a81ecced856d4c7737075a90268761c50a11c016931d8e0",
+    "tests/test_farewell_walk_checkpoint.py": "0e3a5a84d2ed22392ba25cbe7b544a7c198928936e36c066276ea7f2f5525bf3",
+    "evidence/product-iteration-2039.json": "c78cc8da925a7723ed49601a13e70504d5ab48c6f8fce376c748dd600efe366d",
+    "evidence/product-iteration-2040.json": "af2925ef31a39c82e4eb55c80a6df599bc851532dff055b9c56bc03b55904285",
+    "runs/iteration2039-c251/report.md": "f6cc578b0700400d9973beca762973d2b6e3da519d80b01a5523b319070e91a7",
+    "runs/iteration2040-c251/report.md": "cf6b073f678bdd5788ddb86bbfcc97b82fb4468230c95596b64efcf2dddda776"
+  },
+  "parent_reported_checks": {
+    "2040": "journey2/2 20.072s; combined36/36 143.094s",
+    "2039": "journey2/2 18.478s; combined46/46 162.914s"
+  },
+  "reviewer_executed": "workflow status; source/retained-report inspection; byte-identical archive/hash/accounting/metadata checks. No product/test/game/build/RE execution. Final verify-transition is run after ready receipt.",
+  "limits": [
+    "PORT_ONLY; native world-save/actor/RNG/timing/occupancy/c2/hover/event parity UNKNOWN",
+    "Fault after decode/resource/progress validation but PRE real Player construction; no consumed-source/file-byte fault parity",
+    "Writer/fault ordinary in-process session.run; distinct startup/play is actual CLI/main",
+    "33-field journey projection is finite affected-state scope, not complete world/cache/RNG declaration",
+    "Invalid/open/resource/wrong-entry witnesses are direct loader calls from legal contexts, not exhaustive ordinary dispatch/file-map proof",
+    "Child ordinary diary compared to directly rendered loaded-writer body; exact structural rows/root/progress also joined",
+    "Parent reports2/2 20.072s and36/36 143.094s; reviewer did not rerun; raw test/child transcript and temporary documents not retained",
+    "Full suite unrun; optimization UNMEASURED; no whole milestone or project completion",
+    "Late begin2039 disclosed; canonical2039 overclaims corrected explicitly by2040, never rewritten",
+    "C248 movement remains PARTIAL1/3,UNMET2; previous partial verdicts unchanged"
+  ],
+  "recorded_utc": "2026-11-15T22:38:18.388493+00:00"
+}

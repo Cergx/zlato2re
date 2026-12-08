@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "kind": "read_only_reviewer_artifact_joins",
+  "cycle_id": "RE-C255",
+  "revision": 2,
+  "recorded_utc": "2026-11-16T06:41:19.717779+00:00",
+  "acquired_utc": "2026-11-16T06:36:22.440077+00:00",
+  "idle_seconds": [
+    9576.469,
+    9598.016
+  ],
+  "document": {
+    "path": "runs/iteration2054-c255/journey-save.json",
+    "bytes": 2871,
+    "sha256": "0401d1cc5174b27c992c3200aa1ab0e086b6579281eef059ad44e318c3b0b56c"
+  },
+  "same_window_full_progress": {
+    "arrival_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "loaded_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    },
+    "priest_state": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true
+    }
+  },
+  "reader_full_progress": {
+    "passive": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true,
+      "walker": true
+    },
+    "post_priest": {
+      "current_owner": true,
+      "committed_overrides": true,
+      "quest_requests": true,
+      "calculated_diary": true,
+      "calculated_diary_rows": true,
+      "walker": true
+    }
+  },
+  "empty_restart": {
+    "restart_after_save_state": {
+      "five_fields": {
+        "current_owner": null,
+        "committed_overrides": {},
+        "quest_requests": [],
+        "calculated_diary": null,
+        "calculated_diary_rows": []
+      },
+      "walker": {
+        "level": "l1_3",
+        "x": 3354,
+        "y": 643,
+        "start": [
+          3354,
+          643
+        ],
+        "step": 12
+      }
+    },
+    "restart_state": {
+      "five_fields": {
+        "current_owner": null,
+        "committed_overrides": {},
+        "quest_requests": [],
+        "calculated_diary": null,
+        "calculated_diary_rows": []
+      },
+      "walker": {
+        "level": "l1_3",
+        "x": 3354,
+        "y": 643,
+        "start": [
+          3354,
+          643
+        ],
+        "step": 12
+      }
+    }
+  },
+  "writer_refusal_projection_equal": true,
+  "viewed_images": [
+    "runs/tk-journey-c255-r2-resume/01-resume-destination.png",
+    "runs/tk-journey-c255-r2-save/05b-load-refused.png",
+    "runs/tk-journey-c255-r2-save/08-journal.png"
+  ],
+  "source_corrections": [
+    "Resume lines243-244 lift/focus,271-272 entry mutations,282 priest invoke lack fresh gates; act() covers only named buttons and capture has a gate.",
+    "Panel path lines5417-5419 ignores checkpoint_path; resume test passes distinct output path but no Save exercises it.",
+    "Open-page Save/Load and invalid-profile UI refusal absent from this test route.",
+    "Acquisition paths changed between revisions but retained path unlink619-620 and fixed per-revision run dirs remain; admitted reruns can destroy canonical evidence."
+  ],
+  "not_executed": [
+    "game",
+    "tests",
+    "build",
+    "research",
+    "agents",
+    "staging",
+    "commit"
+  ],
+  "limits": [
+    "PORT_ONLY",
+    "same-process distinct play() invocation, not main argv or separate OS reader",
+    "widgets/direct callbacks not physical input",
+    "Inventory/Journal text",
+    "native/world-save parity unknown",
+    "UNMEASURED"
+  ]
+}

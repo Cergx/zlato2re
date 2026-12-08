@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C403",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "outcome": "The earned production L3_3 viewer walked to P333 and executed page1283/reply10721/page544 close with shantazhist_povtor=3.0, then page4648/reply4649 with exactly one recorded tribe relation while retaining p344 3.0. Same-area input continuity, bound-control execution, complete step/rollback/state/title/callback/teardown joins and a fresh acceptance artifact remain unmet.",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2431,
+  "review_baseline": 2431,
+  "review_budget": 3,
+  "final_interval_iteration_ids": [2432, 2433, 2434],
+  "iteration_range": [2432, 2434],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "cycle_started_iteration_ids": [2432, 2433, 2434],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2432": "partial",
+    "2433": "partial",
+    "2434": "partial"
+  },
+  "review_path": "reviews/review-RE-C403-r1.md",
+  "archives": {
+    "task_plan": "reviews/archive/RE-C403/task-plan-r1.md",
+    "task_plan_sha256": "29f7042b5c3f2eae17fb04d2162191df902e4b2f1dce026611964813197484f6",
+    "reports": "reviews/archive/RE-C403/iteration-reports-r1.md",
+    "reports_sha256": "9528530030405abc37d91d12db99bf87e7f89c9052e87447fc97f191d9f5bc7c"
+  },
+  "first_missing_predicate": "The L3_3 P333 reply selects RL_5 rows/counts/session inputs while the open selects L3_1, so the required same-session owner/ledger/request continuity is not established.",
+  "reporter_required": true,
+  "reports_reset": true
+}

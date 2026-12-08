@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C256",
+  "revision": 1,
+  "recorded_utc": "2026-11-16T10:26:34.983278+00:00",
+  "method": "Read-only source, retained JSON/hash comparison and three retained PNGs; no game, tests, builds or new acquisition.",
+  "acquisition": "runs/c255-acq-20261116T102041Z-6932-267700/save-shots",
+  "acquired_utc": "2026-11-16T10:21:05.917144+00:00",
+  "idle_seconds": [
+    360.109,
+    385.5
+  ],
+  "source_commit": "034d12f325bb0b33c3c100c6571c5689d0df631a",
+  "canonical_report_body_sha256_verified": true,
+  "progress_join": {
+    "guardian_owner_requests_diary_rows_equal_priest": true,
+    "guardian_scalars_exact": true,
+    "restart_diary_empty": true
+  },
+  "supported": [
+    "Current listing contains exit-select tg_exit_L1_1.scr 4028 2645; actual source re-resolves named script against current output.",
+    "Refusal PNG retains L1_2; destination PNG shows L1_1 at438,544/cell36,60; guardian PNG shows Page2237 and farewell button.",
+    "Reached compose fault restores callable before raise and asserts print_inspect/photo/choice identity equality, followed by identical selection retry.",
+    "One shared session and final carried progress plus exact guardian scalar supported."
+  ],
+  "gaps": [
+    "test_tk_journey_panel.py789 and816 overwrite a local onward_state; neither is retained in observed, and no five-field post-priest -> immediate-onward comparison is asserted. boundary.json has onward status text only; entry direction5/coherent destination identity not detached there.",
+    "No empty/unknown/stale selected-exit action is exercised in the changed route; code rejects noncurrent names but runtime refusal atomicity is unobserved.",
+    "Selected script is a hardcoded name merely checked as substring; guardian button is first offered without checking selectable_keys2238. Bind already emitted command/key, not a new matrix."
+  ],
+  "parent_checks_reported_not_rerun": {
+    "gated": "4/4 OK40.723s",
+    "combined": "13 collected/3 UI skips/10 executed OK71.522s"
+  },
+  "limits": [
+    "PORT_ONLY",
+    "Widget callbacks, not physical input",
+    "Inventory/Journal text",
+    "Guardian dialogue right-side text clipping visible",
+    "No L1_1 persistence/native/world parity",
+    "Full suite unrun",
+    "Optimization UNMEASURED"
+  ],
+  "archives_verified": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C256/task-plan-r1.md",
+      "sha256": "0073632b813cc64606fe6f5943670f7c23aa73a1046deb3c391986eaa99c6096"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C256/iteration-reports-r1-pre-revision.md",
+      "sha256": "dfd1b665385c725f8a51ff6e8cef0cc6f7bab13aef1ab848d94c91369f70e42d"
+    }
+  ],
+  "retained_files": [
+    {
+      "path": "runs/c255-acq-20261116T102041Z-6932-267700/save-shots/boundary.json",
+      "sha256": "363d6461798fe0ff48e0e0d0a474d5b570b37a90092c2e12977d8429d86e6d87"
+    },
+    {
+      "path": "runs/c255-acq-20261116T102041Z-6932-267700/save-shots/08b-onward-refused.png",
+      "sha256": "652bdf6da6685a0c9b2179476fa9a93b137a4435480e72f6b37c9f2aab4fb260"
+    },
+    {
+      "path": "runs/c255-acq-20261116T102041Z-6932-267700/save-shots/09-onward-l1_1.png",
+      "sha256": "cea22c8340d2a416b68be8a0de904d675c17c6724170aad4562339e4ac95575e"
+    },
+    {
+      "path": "runs/c255-acq-20261116T102041Z-6932-267700/save-shots/09b-guardian.png",
+      "sha256": "e0354da4c03ceabd2ebf9cdac205b5873f449d5859cedf41150d92c4e7630166"
+    },
+    {
+      "path": "evidence/product-iteration-2059.json",
+      "sha256": "7aa8725ce9eeba11e9de51c93b659f87fee21e0f9ce327878e0ce206edae833b"
+    }
+  ]
+}

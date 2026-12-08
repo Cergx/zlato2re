@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C370",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C370→C371 transition, aligns STATE and activates C371. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C370 block before begin 2305.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C370.md",
+      "sha256": "7930c0b69e387f0a1065d862e8762ee3feb67d2b723bf78bab22b8361b9f2115"
+    },
+    {
+      "path": "reviews/archive/RE-C370/task-plan-r4.md",
+      "sha256": "54ae72dca966ecec469246bf083935fa796cfdc345b27560755129553ebf5edd"
+    },
+    {
+      "path": "reviews/archive/RE-C370/iteration-reports.md",
+      "sha256": "3111a07ead953b78527494eca72271b308e832027a8ff594b38c41e6efe396e5"
+    },
+    {
+      "path": "reviews/archive/RE-C370/closure.json",
+      "sha256": "f61e55dc9a21e9517a6b8a6fa599e176a770f11e8d06b6a3287f9504edf3d66b"
+    },
+    {
+      "path": "evidence/product-iteration-2295.json",
+      "sha256": "570a254a095cfa55ed3c2f2891d6ba8dc9d2ca118c3ec573d4a5258c335c3a1c"
+    },
+    {
+      "path": "evidence/product-iteration-2296.json",
+      "sha256": "b393e2b24063e7577463e4a4dfcaa71f862a024a8b7c77fae8504a9781c9bc23"
+    },
+    {
+      "path": "evidence/product-iteration-2297.json",
+      "sha256": "dd9137624d9303853264985cc159860b7eb52c9f3597e56c818a74361e5ef929"
+    },
+    {
+      "path": "evidence/product-iteration-2298.json",
+      "sha256": "83a6f4a08781ce3c60ca0fe297ac28352846ca2fcd34ea360956c27cb41d0dad"
+    },
+    {
+      "path": "evidence/product-iteration-2299.json",
+      "sha256": "4f06cdf89ac7246682cc00ed0c281e69308e13239515bbdffbd0bc176854bfb4"
+    },
+    {
+      "path": "evidence/product-iteration-2300.json",
+      "sha256": "74d9ecca7e811eed6e75298f03a9dedd4c04d7b59bd46891665425053f87351f"
+    },
+    {
+      "path": "evidence/product-iteration-2301.json",
+      "sha256": "962b902203edde3c980a03943fdabf99aec3bdccb3d665754b6998a0b76bf5ea"
+    },
+    {
+      "path": "evidence/product-iteration-2302.json",
+      "sha256": "8ee3f04e722c418a1d693f651c1bb0571666baedcaeac97492607ec30cd6d8c8"
+    },
+    {
+      "path": "evidence/product-iteration-2303.json",
+      "sha256": "a32d5d9ccaa8fb6d09d9c3f48beff4417e0d92bdec74f52ab4470e62530e8bf5"
+    },
+    {
+      "path": "evidence/product-iteration-2304.json",
+      "sha256": "d758bca6070101e7dbb080a8930e6903e5abd72ea3b357448cd95231d5d78b39"
+    },
+    {
+      "path": "runs/iteration2303-c370/finish-body-r4.md",
+      "sha256": "f98c9148b3dcd8bf08832c8103b7ae76b05ac24bfe828060dd9d247e8aba799a"
+    },
+    {
+      "path": "runs/iteration2304-c370/finish-body-r4.md",
+      "sha256": "72a4b82107fb7266eb872704169e443dc29f69d5f85af44584db6f00bda24cb3"
+    }
+  ],
+  "required_report_content": [
+    "C370 final r4 CLOSED PARTIAL: ten canonical partial starts 2295–2304 at the 10/10 ceiling; link reviews/review-RE-C370.md.",
+    "Schema25 ordinary terminal Save/fresh/held continuation binds complete P251/return-script provenance, refuses reordered requests/mismatched Restart/changed resources, and plays Commander7644→7645 with only Colonel1→2 while paid owner/ledger/ordered requests remain intact.",
+    "Production Journey Save/held Load and both fresh graphical entry forms contain schema25 wiring; direct l10_1 argv now uses PlacedTerminalSession at fresh (14,142) with one walk_enable.",
+    "The retained same-child test refuses a reordered document and retries the original, but does not move first or assert complete graphical state/path/file preservation. Five focused tests OK in 29.104 s at 2303 as recorded.",
+    "No production callback regression, earned real-Tk writer, visible Save, moved invalid held Load/same-button retry, distinct fresh graphical reader, visual proof, native/captured parity or optimization measurement.",
+    "C371 targets one native L1_3 Save/Load round trip in the disposable runtime and a bounded reader for only proven fields; configured native saves contain no L10_1 slot, so Commander-close native parity is not inferred."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C370-to-RE-C371.json"
+}

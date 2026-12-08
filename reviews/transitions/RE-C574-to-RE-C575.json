@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C574-to-RE-C575",
+  "decision": "close_partial",
+  "closed_cycle": "RE-C574",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_iteration_outcome": "partial",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_authorized_starts": 1,
+  "closed_cycle_counted_iterations": 1,
+  "closed_cycle_final_interval": [
+    2673
+  ],
+  "closed_cycle_iteration_range": [
+    2673,
+    2673
+  ],
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_authorized_game_sessions": 1,
+  "closed_cycle_consumed_game_sessions": 0,
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C574/reporter-inputs.json",
+  "reporter_input_sha256": "dba9029508a5641f41622eed5430cb8ed6d58555047cd8a4eae6bf962e645320",
+  "closure_path": "reviews/archive/RE-C574/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C574/task-plan-r1.md",
+      "sha256": "d3f2f46ff9580aa0007c0c216fd14f4def91fed292a2198b76075f10eadb8fbf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C574/iteration-reports.md",
+      "sha256": "b379ae65d62c47223ac4f1063054a88494e479f2ae0e3cc6ed4fc57c63b59f62"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C574/closure.json",
+      "sha256": "8c127131bf637a90b9c09d030a9b2dc4226cfacb77bdc1aa16957c50751808eb"
+    }
+  ],
+  "review_path": "reviews/review-RE-C574.md",
+  "review_sha256": "9ca6597433df6dfaaa421b63aa8518375757de1b8c5f37eeb0c7fc8e628ed78e",
+  "assignment_path": "runs/iteration2673-c574/review-assignment.md",
+  "assignment_sha256": "45c7661be0e6ac63c9a08ffdf9b5440b6860b4855f8d174707ad0e8396967a55",
+  "pre_transition_path": "reviews/transitions/RE-C574-to-RE-C575.pre-transition.json",
+  "pre_transition_sha256": "3e0dc2126e8c009feb0bb509630112c2a5b3780703c54e88e6e197f97aa457a2",
+  "next_cycle": "RE-C575",
+  "next_revision": 1,
+  "next_cycle_type": "paused administrative handoff",
+  "next_global_milestone": "G3",
+  "next_execution_status": "paused",
+  "next_operator_session_authorization_required": true,
+  "next_baseline_iteration": 2673,
+  "next_review_baseline": 2673,
+  "next_review_budget": 1,
+  "next_authorized_starts": 0,
+  "next_counted_iterations": 0,
+  "next_authorized_game_sessions": 0,
+  "next_game_launch_allowed": false,
+  "next_planned_game_sessions": 0,
+  "next_game_sessions_max": 0,
+  "next_iteration": null,
+  "next_reporter_required": false,
+  "next_loop_allowed": false,
+  "next_retry_allowed": false,
+  "next_relaunch_allowed": false,
+  "next_successor_execution_allowed": false,
+  "review_by_iteration": null,
+  "next_plan_sha256": "c569735bfc810f79d8ce6af0412e4fc73c3201cb626e2ff04f13d64e75d75f04",
+  "global_plan_sha256": "095de4f64514e49731cd02b56210469e771a3c138acfc21b4e5f07a4263ae815",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "b1dd1dfd031cfbd6aec782506f7b4e4adf642474523dc16848c3ecdb4a518d88",
+  "user_actions_sha256": "6a25183feffade5ae0fa46b9df07aaaaea4de1821f49f70dbb1a34624a2247da",
+  "loop_sha256": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+  "reports_sha256": "0b89615e742e3e346faea9909450d6d09b6095dcb0788e4333de16a50b4fad78",
+  "reports_reset": true,
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "acceptance_met": false,
+  "acceptance_gap": "The first blocker was the inherited base/work/backup uniformity requirement, not a game refusal. The ordinary-shot action, numeric cost/AP, actual Server branch and bolt count were not joined live; no turn marker was established.",
+  "native_shot_admission_verdict": "unobserved",
+  "stop_reason": "The one-off grant ended before launch at the pin gate; one C574 result is due, then pause. Zero consumed game sessions do not leave a transferable grant.",
+  "project_complete": false,
+  "work_timing": {
+    "started_utc": "2026-12-04T04:59:05.598761+00:00",
+    "canonical_report_mtime_utc": "2026-12-04T05:24:22.029883+00:00",
+    "elapsed_s": 1516.431,
+    "basis": "Durable re-start UTC to canonical active REPORTS write (local file mtime); includes accounting; not isolated technical-search time."
+  },
+  "parent_required": "Default verifies and binds the strategist execution, verifies the receipt, aligns the sole STATE NEXT at 2673, and activates C575 for accounting only. Dispatch exactly one C574 reporter, verify and acknowledge it or keep it pending, then stay paused. No C573/C575 reporter and no redispatch of acknowledged results. Supply fresh parent-clock recorded_utc. No starts, game sessions, preparation, retry, relaunch or /loop.",
+  "recommended_state_alignment": "Keep Iteration: 2673, mode, STOP, ownership, routing and factual history. Set sole Current NEXT to PAUSED — C574 r1/G3 closed partial at 1/1; capture prepared offline but unexercised after the prelaunch save-pin refusal. Zero live sessions, launches, input, captures or writes; no live cost/AP/branch/bolt or turn result. C575 is accounting-only at 2673, schema-only N1, zero starts, sessions, carry-over or own result. Settle C574 reporting once (or retain it pending); stay paused. No retry, relaunch, /loop or successor execution.",
+  "closing_timing": {
+    "started_utc": "2026-12-04T05:24:22.195159+00:00",
+    "ready_sample_utc": "2026-12-04T05:29:01.926805+00:00",
+    "elapsed_s": 279.732,
+    "basis": "Pending review status write (local file mtime) to UTC sample immediately before ready receipt publication; excludes activation and reporting."
+  }
+}

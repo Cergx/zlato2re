@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C584-to-RE-C585",
+  "closed_cycle": "RE-C584",
+  "next_cycle": "RE-C585",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2678,
+    "review_baseline": 2678,
+    "N": 1,
+    "started": [2679],
+    "reported": [2679],
+    "report_outcome": "partial",
+    "unfinished": [],
+    "unreported": [],
+    "consumed_launch_attempts": 1,
+    "consumed_game_sessions": 1,
+    "note": "The archived header retains the earlier pause metadata. The assignment and canonical markers account for the one authorized live start, now consumed."
+  },
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C584",
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C584",
+      "reason": "C584 N=1 with DebugActiveProcess blocker, zero shots; close proposed PARTIAL, pause after one short result",
+      "agent_id": null
+    },
+    "reporting": null,
+    "pending_review_mtime_utc": "2026-12-04T10:51:24.162502+00:00"
+  },
+  "prior_reporting_observation": "One complete C583 result and no pending reporting; no C584 block yet. Prior acknowledgements stand; no redispatch.",
+  "assignment_path": "runs/iteration2679-c584/review-assignment.md",
+  "assignment_sha256": "472ae3c0fc318ed514350f60af9945662c19e2daccde6e408ad9b1a7a53dbdd5",
+  "history_preimage_length": 2116738,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C584/task-plan-r1.md",
+    "reviews/archive/RE-C584/iteration-reports.md"
+  ],
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "ff0888c72387ccade549e63fb40c441971f3392710e109fcea6ef3e95c2a0ca2",
+    "AUTONOMOUS_RE_REPORTS.md": "7cf3735ea01a91c58589de36ab5f6a5ad8706a35a0eb9d846a106a7f949c93fa",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "ef6e1cb46498aaafee93d084c6f735d14d16db0d60f89b4afcf9cf867b51d907",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "47a8cf7a321c764c99d93193ff8cc05d5fde0b62a76f166968e83883e246999b",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "e8d2656c928214cc88a2d8b7a847e16598d1513d15423672f500f42ee7530817"
+  },
+  "pre_edit_preserved_sha256": {
+    "reviews/workflow-status.json": "1534d3229c33d9a9c1a5b5dbeeeb08927ac9fa4aecd29bddc1a9297c95401f5f",
+    "AUTONOMOUS_RE_STATE.md": "6ff388ee77709ccda0b032e18ddb1000fd8c78e07f3787fa3909ccd23cb8c362",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "9dd4e62bb1abb9efe1c98959f3233a8d9a9bae41a760745e95b67c382665c2b2",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "evidence/product-iteration-2679.json": "4d1d7d14b755ea2116657e393261230e371ff069af3d3598be24ef6db91ad541"
+  }
+}

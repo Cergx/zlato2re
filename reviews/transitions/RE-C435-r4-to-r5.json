@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C435-r4-to-r5",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C435",
+  "next_cycle": "RE-C435",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2518,
+  "baseline_iteration": 2509,
+  "next_iteration": 2519,
+  "review_by_iteration": 2519,
+  "preserved_iterations": [2510, 2511, 2512, 2513, 2514, 2515, 2516, 2517, 2518],
+  "review_path": "reviews/review-RE-C435-r4.md",
+  "review_sha256": "e92fe1c6856b4458a5847e4d12a8cd894deaad51af2e72138f11af76cc9de3a5",
+  "disposition_path": "reviews/archive/RE-C435/revision-r4-to-r5.json",
+  "disposition_sha256": "97e2c01f180ec047a2a6e3426dea9496eb395ddb7edb34ac209d4ab3a07899af",
+  "pre_revision_path": "reviews/transitions/RE-C435-r4-to-r5.pre-revision.json",
+  "pre_revision_sha256": "869eed80494563ad6f830673644cecea58a8e89d423de248adde2ef4462354d1",
+  "next_plan_sha256": "84a9685fefbe7d612a963616c38218f2863f24a08cf1902f73f17a3a18fa3e8e",
+  "global_plan_sha256": "d032c9177011c4642713d4f02cb34f238f9c1d9dd1a5192f622ad5728f424173",
+  "user_actions_sha256": "36e747e3de9269f523e45f39e06f1d28823665d67ae5fc4b68847696cf8b5068",
+  "reports_sha256": "11a0209deb216690aa36fa947c67618f81ac659b3710bf8d1110bcf731a027d3",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "0297456df1c15e52d4d9567def2d2782ba623e50016129d3bd397c1dd91026d5",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C435/task-plan-r4.md",
+      "sha256": "332d8d0282399303aa49e9a58d41dd652be455ad484b12016e041b52e1364bb7"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C435/iteration-reports-r4.md",
+      "sha256": "e870b3a02125d5fe2c53d2c14ffdc6dc8382aa037da42fdd4f436e2d4c6d8678"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C435/revision-r4-to-r5.json",
+      "sha256": "97e2c01f180ec047a2a6e3426dea9496eb395ddb7edb34ac209d4ab3a07899af"
+    }
+  ],
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and record the pending RE-C435 review. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C435-r4-to-r5.json, align STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2510-2518, all immutable finish bodies and the r4 archives. Recheck STOP, ownership and live workflow gates before begin2519. After2519, close honestly at10/10 and select a successor; no further C435 extension.",
+  "recommended_state_alignment": "Keep Iteration:2518, mode, STOP/owner/roles and searchable STATE. Record RE-C435 r4 reviewed PARTIAL at9/10 (PORT_ONLY), canonical starts/reports2510-2518 all partial, no unfinished IDs, acceptance_met:false and project_complete:false. Retain the single in-window exact selector, retired main-panel item Entry/List items/Item detail, two migrated callers, removed presented Journey preview twin, C301 post-cutover 1 OK15.609s with pinned C285 schema16 fixture af8bf549... and dead item_var/journey_list_items removal. Record that the visible-panel route remains red later on an actor-refusal/moving-status expectation, focused duplicate/invalid exact-selector proof is absent, and Commander/paid schema26 results predate the last product edit. Set sole Current NEXT to RE-C435 r5/G3/N1 (9/10; next2519, review by2519): retain/correct the reached visible-panel actor/moving expectation, add focused exact-selector refusal/retry proof, rerun paid/C301/direct lifecycle consumers, then close at the hard maximum. PORT_ONLY. No cycle close, activation, REPORTS reset or reporter."
+}

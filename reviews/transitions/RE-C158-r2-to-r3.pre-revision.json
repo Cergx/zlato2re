@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "pre-revision-recovery",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C158",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "decision": "extend_budget",
+  "old_revision": 2,
+  "new_revision": 3,
+  "baseline_iteration": 1705,
+  "old_review_baseline": 1709,
+  "review_baseline": 1712,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1706,
+    1707,
+    1708,
+    1709,
+    1710,
+    1711,
+    1712
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C158/task-plan-r2.md",
+      "sha256": "d5e33115a3bb32d8500546eacc38efe7d04e4768e0e64dc2f9599b1ddd8415e8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C158/iteration-reports-before-r3.md",
+      "sha256": "75bb8c913cefe13cc129ad6004bbad5d25ef44747a58e1266450b11197854044"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C158/revision2-closure.json",
+      "sha256": "66bc6d4eb9a9e1b1134ea1c506c43cdf2c67c10518f5eb9d44c55c19a3acc26f"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "protected_hashes": {
+    "AGENTS.md": "9e340b99836455033bc70ea8aa303e514d2edd5fcaa3d269294328a54220ec37",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "9ca4fc861aa8838ea8f97bd4717700a0b6961a437754f6dabcdeb942e36afab3",
+    "AUTONOMOUS_RE_STATE.md": "b51d3215fa02af8f2a3d416e4923c0b764dad82d65d28a8af9528f488cf4989b",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "31338d6524db67b226379b354b0aa1252697ea6c32c5bf43f33374165badf6a4",
+    "reviews/workflow-status.json": "d789d2f377c2f49db9713b42aaeaaa5a12a43a5aeba02be07cff175cebcb8ee9",
+    "replay/cs_dialogue.py": "6e81579fd0a3b5fe5a5da1d91f169336a6a20838f0f5dbbd2fcc1d9590725ede",
+    "replay/placed_terminal.py": "62d1e36f82d0b452ccf700cfb3b19516a8bab5def4504c3164fb5c7e80770e7d",
+    "tests/test_placed_terminal.py": "7c3230a237cd268c09874fd8dfcf5ce452149645981f74ed4fc6a0dcfbe7ac44",
+    "evidence/product-iteration-1706.json": "a090aa21abbe1b546d04e90fc6ce8ecd66579815a07a3eed5b70bb0eab111b46",
+    "evidence/product-iteration-1707.json": "a9045a0395026322a240a9111e3e89d635c0a36369effe35b49a1bbbce4c48f5",
+    "evidence/product-iteration-1708.json": "4a7c68f59f826316f9f486a0f7e06f35e56e1e4bff54cfe93b9c24071d728345",
+    "evidence/product-iteration-1709.json": "5d4d6f53e2d5b6ac1e53229de7a4ddce396625daf78fe1d4f2a058536981ad1f",
+    "evidence/product-iteration-1710.json": "cc1c83e910edb3060c93dfe00e715a6d19492d588155a7b956b07cb4bd4a0035",
+    "evidence/product-iteration-1711.json": "865dbecb7c08e51e033e79a36be09592e1d549698e44dc4e39cefd9b50f68c6c",
+    "evidence/product-iteration-1712.json": "dc2aee7aa7d089d062b1ca74c1fc203f555089241e9bd636a22b47e66206deca"
+  },
+  "old_global_sha256": "4c84ed618d255aa1c89e9a072d29d48d5db3e9221786d4e5d0d14f4a0bffe0b3",
+  "old_user_actions_sha256": "fdd1671cfe10de71eb5c875dd5b4245a7780cd66755bfd98b4dbd04573fa36d9",
+  "old_history_sha256": "713fbcfa52996ba90a9f4d9d702d644126c349ce41a6fdf7595534fc56abe99f",
+  "instructions": "Pending review remains. Preserve or restore archived inputs if interrupted before ready receipt. Parent verifies authentic bridge, aligns STATE/NEXT then verify-revision/revise; no closed-cycle activation or reporter."
+}

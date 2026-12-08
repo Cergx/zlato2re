@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C270",
+  "revision_reviewed": 1,
+  "review_path": "reviews/review-RE-C270-r1.md",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "scope": "Read-only source/artifact/image/accounting/hash review; no runtime/tests/builds/agents/git mutation.",
+  "artifacts": [
+    {
+      "path": "runs/c255-acq-20261117T121735Z-9304-803500/companion-a.json",
+      "bytes": 1189,
+      "sha256": "9f3decccdfcbe3ef2d3a0478f32a9d81ecd50fbc7c82134ab4600b717c11ecba"
+    },
+    {
+      "path": "runs/c255-acq-20261117T121735Z-9304-803500/companion-b.json",
+      "bytes": 1194,
+      "sha256": "f24b62112a345a54313cc86fdf8dcf0d9ee0977fd8d6c43875d4fae619c97459"
+    },
+    {
+      "path": "runs/c255-acq-20261117T121735Z-9304-803500/companion-child.json",
+      "bytes": 2958,
+      "sha256": "e698d03d17fc61f491321ec698e21ac965195dabebe7c2ae35eeee2162106c6c"
+    },
+    {
+      "path": "runs/c255-acq-20261117T121735Z-9304-803500/companion-persistence-shots/stages.json",
+      "bytes": 11261,
+      "sha256": "64de763ecc9a176e05c4b2738e20f8ba0cd832ec8f2c7154397d10429ea07964"
+    },
+    {
+      "path": "runs/c255-acq-20261117T121735Z-9304-803500/companion-persistence-shots/02-loaded-A.png",
+      "bytes": 164969,
+      "sha256": "e2f17a7fc3e316586a015cae6a76594f87229f6d735230fab5f50012e8f44ab9"
+    },
+    {
+      "path": "runs/c255-acq-20261117T121735Z-9304-803500/companion-persistence-shots/03-loaded-B-party.png",
+      "bytes": 167641,
+      "sha256": "378147e8bf8e54158cc75c0c5c8076e8d2ae0e926dcb4d6028755b3195319f9b"
+    },
+    {
+      "path": "runs/c255-acq-20261117T121735Z-9304-803500/companion-persistence-shots/05-companion-child.png",
+      "bytes": 73548,
+      "sha256": "71ce70f617a1e852b8e6521883986b138cb8b817d0f1046215464d52c4001a33"
+    }
+  ],
+  "source_checks": [
+    {
+      "path": "replay/input_play.py",
+      "lines": "775-786,5707-5788,5792-5826",
+      "finding": "Schema13 existing producer/reader/startup dispatch; companion rollback fields added; exercised reader fault is before install."
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "lines": "3372-3550,3564-3588",
+      "finding": "Earned A/B/differing Loads/reached immediate retries supported. Open-page Save asserts text only; child screenshot existence only."
+    },
+    {
+      "path": "tests/companion_gui_reader.py",
+      "lines": "51-66,69-155",
+      "finding": "Production play passive B/open/reunion/order/Restart/fresh continuation. No panel placement/work-area/control boxes. Per-effect focus/event guards incomplete."
+    }
+  ],
+  "visual_findings": [
+    {
+      "path": "runs/c255-acq-20261117T121735Z-9304-803500/companion-persistence-shots/05-companion-child.png",
+      "finding": "Parent viewer camera/audio/HUD/launch controls, clipped right/bottom and taskbar; NOT companion panel. Clean child target capture unmet."
+    },
+    {
+      "path": "runs/c255-acq-20261117T121735Z-9304-803500/companion-persistence-shots/03-loaded-B-party.png",
+      "finding": "Companion scene and bounded status/controls visible; status is Journal, not Party."
+    },
+    {
+      "path": "runs/c255-acq-20261117T121735Z-9304-803500/companion-persistence-shots/02-loaded-A.png",
+      "finding": "Companion scene and Load A status/control rows visible."
+    }
+  ],
+  "checked_joins": [
+    "A/B exact size/hash/evaluation/resources inspected",
+    "child exact B hash and passive roster/result/scalar/XY joined",
+    "fresh offered892 consumed with page null",
+    "four preimages byte-identical",
+    "all start/report/body tail bytes unchanged",
+    "history preexisting bytes preserved as suffix"
+  ],
+  "starts": [
+    {
+      "iteration": 2086,
+      "iteration_id": "Iteration2086",
+      "cycle_id": "RE-C270",
+      "started_utc": "2026-11-17T12:21:22.706086+00:00"
+    }
+  ],
+  "reports": [
+    {
+      "iteration": 2086,
+      "iteration_id": "Iteration2086",
+      "cycle_id": "RE-C270",
+      "outcome": "completed",
+      "body_sha256": "8f921dd18f7c1a0d4720f1d00ab423812ce78cf302c473d65e02a52826be2703"
+    }
+  ],
+  "parent_verification": {
+    "gated": "9/9 OK176.288s",
+    "narrow": "13 collected/8 UI skips/5 executed OK29.263s",
+    "full_suite": "unrun"
+  },
+  "performance": "UNMEASURED",
+  "recorded_utc": "2026-11-17T12:26:24.792301+00:00"
+}

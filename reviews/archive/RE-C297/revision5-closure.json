@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C297",
+  "revision": 5,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 6,
+  "baseline_iteration": 2148,
+  "old_review_baseline": 2152,
+  "old_review_budget": 1,
+  "review_baseline": 2153,
+  "review_budget": 1,
+  "iteration_range": [2149, 2153],
+  "interval_iterations": [2153],
+  "counted_iterations": 5,
+  "cycle_started_iteration_ids": [2149, 2150, 2151, 2152, 2153],
+  "outcomes": {"2149": "completed", "2150": "completed", "2151": "completed", "2152": "completed", "2153": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Live retry timer cancellation is confirmed. The claimed C296 restoration is in the C294_NORMAL branch before its locals are assigned; the C297 arm still bypasses the original controls. Isolate the held-file consumer and repair the concrete test regression, retaining the refusal and synchronous install/callback brackets.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C297/task-plan-r5.md", "sha256": "2e99d98839d1dff6fc0a826c30233acc62f10ce655e925b4b37d1829c4e4c92f"},
+    {"kind": "reports", "path": "reviews/archive/RE-C297/iteration-reports-r5.md", "sha256": "6602cb387745b9b3c3cf48bbe743c9cc29fdc13aafac73d8bfc8cb50748f0f2b"}
+  ]
+}

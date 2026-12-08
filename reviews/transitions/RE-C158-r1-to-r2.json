@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C158-r1-to-r2",
+  "cycle_id": "RE-C158",
+  "next_cycle": "RE-C158",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "current_revision": 1,
+  "next_revision": 2,
+  "cycle_hard_max": 10,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "baseline_iteration": 1705,
+  "old_review_baseline": 1705,
+  "review_baseline": 1709,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1706,
+    1707,
+    1708,
+    1709
+  ],
+  "cycle_started_iterations": 4,
+  "iteration_range": [
+    1706,
+    1709
+  ],
+  "outcomes": {
+    "1706": "partial",
+    "1707": "partial",
+    "1708": "partial",
+    "1709": "partial"
+  },
+  "old_interval_starts_consumed": 4,
+  "old_review_budget": 4,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1710,
+  "review_after_iteration": 1712,
+  "review_path": "reviews/review-RE-C158-r1.md",
+  "disposition_path": "reviews/archive/RE-C158/revision1-closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C158/task-plan-r1.md",
+      "sha256": "09fbe1d7cb62e0907340f2a69abdbda256317f10c4355c53870ea1ddd5128e9a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C158/iteration-reports-before-r2.md",
+      "sha256": "e7cc534b04e0a1d6bb401e78d74eeac0ba9bc5001f74e01bda35cbd9ac1aa3ac"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C158/revision1-closure.json",
+      "sha256": "c2fed94aa96e54f71f81ffa17bc5faa05b2ad5b5ac2984219a41a1f78d7d4efc"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C158-r1-to-r2.pre-revision.json",
+  "result_path": "runs/iteration1709-c158-receiver/slow-review-result.md",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "verification": {
+    "all_four_original_acceptance_groups_unchanged": true,
+    "canonical_report_tail_byte_identical": true,
+    "archives_byte_identical": true,
+    "protected_hashes_unchanged": 13,
+    "latest_evidence_current_product_test_hashes_matched": 3,
+    "tests_not_rerun": true,
+    "native_runtime_not_launched": true
+  },
+  "recommended_state_alignment": {
+    "iteration": 1709,
+    "outcome": "PARTIAL",
+    "cycle_id": "RE-C158",
+    "revision": 2,
+    "global_milestone": "G4",
+    "baseline_iteration": 1705,
+    "review_baseline": 1709,
+    "review_budget": 3,
+    "cycle_starts_preserved": [
+      1706,
+      1707,
+      1708,
+      1709
+    ],
+    "interval_starts_after_revision": 0,
+    "next_iteration": 1710,
+    "review_after_iteration": 1712,
+    "compact_stale_loop_control_1705_1706_and_item_move_outcome": true,
+    "preserve_mode_authorization_history_lessons": true
+  },
+  "activation_owner": "default after authentic bridge verification: align STATE/NEXT, verify-revision/revise; NOT closed-cycle activate",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "review_sha256": "22c4c09ad254f49bcca5934a35c7e84fdda602daf58e0a55300b5a58211933d8",
+  "disposition_sha256": "c2fed94aa96e54f71f81ffa17bc5faa05b2ad5b5ac2984219a41a1f78d7d4efc",
+  "recovery_sha256": "0445ec615d63580c167cd6f0ef3e31b7554f11709ee9ff87f994db02984422ae",
+  "result_sha256": "caf032404b8bc37b2c25836a2505377b36cf4e28a7f86be8dbea95dff2226a6a",
+  "next_plan_sha256": "d5e33115a3bb32d8500546eacc38efe7d04e4768e0e64dc2f9599b1ddd8415e8",
+  "global_plan_sha256": "4c84ed618d255aa1c89e9a072d29d48d5db3e9221786d4e5d0d14f4a0bffe0b3",
+  "user_actions_sha256": "fdd1671cfe10de71eb5c875dd5b4245a7780cd66755bfd98b4dbd04573fa36d9",
+  "reports_sha256": "a858b51b34182b2f5c7c36f278ce36aa9ec8822c9d554554f2f454f2c2690474"
+}

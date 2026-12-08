@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C279",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2103,
+  "review_baseline": 2104,
+  "review_budget": 3,
+  "iteration_range": [2104, 2105],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2104, 2105],
+  "final_interval_iteration_ids": [2105],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcome": "COMPLETED at finite PORT_ONLY scope: explicit exit approach, Stop, reached planning-query fault and same-action retry, one existing handoff and offered guardian play.",
+  "criteria": {"1": "held journey intermediate and one handoff to l1_1 with offered guardian reply", "2": "Stop and unsupported refusal; real exit_rows query fault with callable restoration, unchanged receiver and same-action retry", "3": "direct exit and held Kotar, Inventory/Journal, Restart/fresh offered play retained"},
+  "limits": "Footprint-derived endpoint and bounded 40-step search; no native or mask-valid trigger, landing or occupancy parity. Destination-preparation fault not claimed. Optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C279-r2-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C279/task-plan-r2.md", "sha256": "b9805d378845a09b17378b4ec4d49e12dde7de33e02ef3565222887ed7e7281f"},
+    {"kind": "reports", "path": "reviews/archive/RE-C279/iteration-reports.md", "sha256": "f5c72847b479624eea687e1fea6efb95c4acb2d0cbb01c87f7eb859db7bf0d81"}
+  ],
+  "prior_revision_archives_preserved": true,
+  "successor": {"cycle_id": "RE-C280", "revision": 1, "baseline_iteration": 2105, "N": 4, "type": "native exit trigger and arrival contract"}
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C370",
+  "revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2294,
+  "review_baseline": 2300,
+  "review_budget": 2,
+  "iteration_range": [2295, 2302],
+  "counted_iterations": 8,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 2,
+  "outcomes": {
+    "2295": "partial",
+    "2296": "partial",
+    "2297": "partial",
+    "2298": "partial",
+    "2299": "partial",
+    "2300": "partial",
+    "2301": "partial",
+    "2302": "partial"
+  },
+  "cycle_started_iteration_ids": [2295, 2296, 2297, 2298, 2299, 2300, 2301, 2302],
+  "final_interval_iteration_ids": [2301, 2302],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_reports": [
+    {"iteration": 2295, "outcome": "partial", "body_sha256": "221307e0020df3f004a8456e26c3370f4482638e9e625ba0c20fbd1924d9f7b5"},
+    {"iteration": 2296, "outcome": "partial", "body_sha256": "ecbb0bf9aaabbf80d4bef86bef65eac5022bef23ddc5edab94807c39cfce5cc6"},
+    {"iteration": 2297, "outcome": "partial", "body_sha256": "d4bdbcbb98c00f010057572fb862ce143f37f6fb75313efc3bd1124532d1b356"},
+    {"iteration": 2298, "outcome": "partial", "body_sha256": "19456e88b96df7a16015797e0aadc6387a9d91e38e09129e0259ea151cc7f359"},
+    {"iteration": 2299, "outcome": "partial", "body_sha256": "1b00e96e35715ab968422a19d1644bb0a19da98f050ae1c4582530d09c1f0b0c"},
+    {"iteration": 2300, "outcome": "partial", "body_sha256": "444c49d9c1ce553b82dda3cc3787f2cfa7eb372fd24473c770b8d88b4b689d96"},
+    {"iteration": 2301, "outcome": "partial", "body_sha256": "a1504a53e039fe7283b5719d347fa91710ca7ea441eff67c929e146d66a144a1"},
+    {"iteration": 2302, "outcome": "partial", "body_sha256": "567d68b1202d3d560b23d90cf339852dc3acc6edf970d9e1e7825590d40c5f63"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: schema25 terminal Save/fresh/held continuation and codec refusals remain accepted. R3 repaired the l1_3 Journey launcher target and duplicate walk_enable, but direct l10_1 argv remains statically nonfunctional and no production Tk callback regression or real-Tk acceptance exists.",
+  "criteria": {
+    "schema25_terminal_save_fresh_held_continuation": true,
+    "schema25_codec_refusals": true,
+    "production_graphical_save_and_held_load_branches_present": true,
+    "fresh_l1_3_launcher_static_dispatch": true,
+    "direct_l10_1_argv_resume": false,
+    "production_tk_callback_regression": false,
+    "real_tk_graphical_acceptance": false,
+    "complete_direct_refusal_state_and_file_preservation": false,
+    "native_parity": false
+  },
+  "corrections": "All eight starts/reports remain canonical partial outcomes. The 2301/2302 claim that direct --play l10_1 --resume-checkpoint is repaired describes branch presence only: input_play constructs base PlacedSession at (210,125), calls walking methods defined on PlacedTerminalSession, and would still miss the loader's fresh (14,142) predicate after a class change. The five focused tests do not observe graphical admission. Immutable reports/evidence are not rewritten.",
+  "limits": "PORT_ONLY; no real-Tk acceptance, native/captured parity, installed quest/Diary, commerce, generic persistence, Vega or optimization measurement.",
+  "review_path": "reviews/review-RE-C370-r3.md",
+  "review_sha256": "24ac16c18f4e1ef9c9f24cfa2e899f795c954756456d136edcbdf1a2e650e424",
+  "successor": {
+    "cycle_id": "RE-C370",
+    "revision": 4,
+    "review_baseline": 2302,
+    "review_budget": 2,
+    "next_iteration": 2303,
+    "review_by_iteration": 2304,
+    "final_interval": true
+  },
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C370/task-plan-r3.md", "sha256": "955388896aa22a04dd06b44f7052b62142ac3380932e5e992da23f69a1109709"},
+    {"kind": "reports", "path": "reviews/archive/RE-C370/iteration-reports-r3.md", "sha256": "d6f3f496130d1acc98808293f1d54a415c8838bc2f12b6dba0791abb453356b6"}
+  ]
+}

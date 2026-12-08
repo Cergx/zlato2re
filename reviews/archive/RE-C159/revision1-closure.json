@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C159",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1715,
+  "old_review_baseline": 1715,
+  "review_baseline": 1716,
+  "counted_iterations": 1,
+  "preserved_iterations": [
+    1716
+  ],
+  "iteration_range": [
+    1716,
+    1716
+  ],
+  "outcomes": {
+    "1716": "completed"
+  },
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "next_iteration": 1717,
+  "review_after_iteration": 1719,
+  "cycle_hard_max": 10,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C159-r1.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C159/task-plan-r1.md",
+      "sha256": "3f00e41cc100b6759dd56914994d0450de5b4bd423d91d7b79504b943ffaa6c4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C159/iteration-reports-before-r2.md",
+      "sha256": "7f7177e536c3f150c1f9bd776a5d4dd088bef64862216f898dc4c140b47dcc01"
+    }
+  ],
+  "remaining_acceptance": "Original group4 ordinary-child source-fault/state/recovery and finite pre/post execution envelope; group1 independent finite exact text join. Earned/resumed behavior demonstrated; all original acceptance requirements preserved."
+}

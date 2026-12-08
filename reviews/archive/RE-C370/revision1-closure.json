@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C370",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2294,
+  "review_baseline": 2298,
+  "review_budget": 3,
+  "iteration_range": [2295, 2298],
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "outcomes": {
+    "2295": "partial",
+    "2296": "partial",
+    "2297": "partial",
+    "2298": "partial"
+  },
+  "cycle_started_iteration_ids": [2295, 2296, 2297, 2298],
+  "final_interval_iteration_ids": [2295, 2296, 2297, 2298],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_reports": [
+    {"iteration": 2295, "outcome": "partial", "body_sha256": "221307e0020df3f004a8456e26c3370f4482638e9e625ba0c20fbd1924d9f7b5"},
+    {"iteration": 2296, "outcome": "partial", "body_sha256": "ecbb0bf9aaabbf80d4bef86bef65eac5022bef23ddc5edab94807c39cfce5cc6"},
+    {"iteration": 2297, "outcome": "partial", "body_sha256": "d4bdbcbb98c00f010057572fb862ce143f37f6fb75313efc3bd1124532d1b356"},
+    {"iteration": 2298, "outcome": "partial", "body_sha256": "19456e88b96df7a16015797e0aadc6387a9d91e38e09129e0259ea151cc7f359"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: schema25 complete packaged provenance, request/Restart/resource refusals and ordinary terminal Save/fresh/held continuation are implemented. Production graphical wiring and real-Tk acceptance are absent; direct held refusal assertions are narrower than the 2297 prose.",
+  "criteria": {
+    "schema25_source_provenance": true,
+    "codec_request_restart_resource_refusals": true,
+    "ordinary_terminal_save_fresh_and_held_continuation": true,
+    "production_graphical_save_load": false,
+    "real_tk_graphical_acceptance": false,
+    "complete_direct_refusal_state_and_file_preservation": false,
+    "native_parity": false
+  },
+  "corrections": "All four starts/reports remain canonical partial outcomes. Start 2298 located anchors only, contrary to the r1 no-anchor-only boundary; it still counts. The retained held test directly asserts XY/path/committed/requests/closed view, not Restart, full owner/ledger or file bytes. Immutable reports/evidence are not rewritten.",
+  "limits": "PORT_ONLY; no graphical acceptance, native/captured parity, installed quest/Diary, commerce, generic persistence, Vega or optimization measurement.",
+  "review_path": "reviews/review-RE-C370-r1.md",
+  "review_sha256": "c5294b9f9b70dc7505f0416dd8707e8facb43665f3b48fc4288691cfbb2fbc88",
+  "successor": {
+    "cycle_id": "RE-C370",
+    "revision": 2,
+    "review_baseline": 2298,
+    "review_budget": 3,
+    "next_iteration": 2299,
+    "review_by_iteration": 2301
+  },
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C370/task-plan-r1.md", "sha256": "3c996311e9a5d13fb0249f61c36ec8487b6867de73c1bd43512871ebd22248cf"},
+    {"kind": "reports", "path": "reviews/archive/RE-C370/iteration-reports-r1.md", "sha256": "77a55411f52948a13863fd8b6f85c3bf044df080749e944ad55cc34daf5f2447"}
+  ]
+}

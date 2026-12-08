@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C180",
+  "next_cycle": "RE-C180",
+  "current_revision": 2,
+  "next_revision": 3,
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "preserved_iterations": [
+    1836,
+    1837,
+    1838,
+    1839
+  ],
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C180/task-plan-r2.md",
+      "sha256": "e0ae7ba997302fb5865bd66793ee6bb12b9c94c50fcadf3cbe872a9d6c8877ad"
+    },
+    {
+      "path": "reviews/archive/RE-C180/iteration-reports-before-r3.md",
+      "sha256": "f73a5dffb7a356283bf60eeb31d9e02c28344f3f918e6cb4e78e006d270608bb"
+    },
+    {
+      "path": "reviews/archive/RE-C180/global-plan-before-r3.md",
+      "sha256": "0d51dad8b88e7d31eb18f4ffeaceaff2666c8c2093d9e172fbed50923a56f9d9"
+    },
+    {
+      "path": "reviews/archive/RE-C180/user-actions-before-r3.md",
+      "sha256": "80ccc20f8508ae8f505685cb40dfbe85cdc6f55177468a1533046c7b23886ed9"
+    }
+  ],
+  "original_owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "e0ae7ba997302fb5865bd66793ee6bb12b9c94c50fcadf3cbe872a9d6c8877ad",
+    "AUTONOMOUS_RE_REPORTS.md": "f73a5dffb7a356283bf60eeb31d9e02c28344f3f918e6cb4e78e006d270608bb",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "0d51dad8b88e7d31eb18f4ffeaceaff2666c8c2093d9e172fbed50923a56f9d9",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "80ccc20f8508ae8f505685cb40dfbe85cdc6f55177468a1533046c7b23886ed9",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "15784f98630c712ab5f6bbb5f110a930e63f94b1c8afd8cf1156e5eb5fee37e5",
+    "AUTONOMOUS_RE_STATE.md": "3814989f39781d90bd9f4e2385c97086bacefbf1fa47ace93af787a3bfd402a2",
+    "reviews/workflow-status.json": "413fbbe6a8dff23bc8682d6b3fcd444c2d0ea596757e91331f84b8f65a049771",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+  },
+  "disposition_path": "reviews/archive/RE-C180/revision2-closure.json",
+  "review_path": "reviews/review-RE-C180-r2.md",
+  "review_sha256": "285d5f33f47101dce151d42d87e7e501bfd0608941c80159009190f9156a899e",
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-07T23:16:11.875421+00:00"
+}

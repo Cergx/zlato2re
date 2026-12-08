@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery_record",
+  "transition_id": "RE-C449-r1-to-r2",
+  "cycle_id": "RE-C449",
+  "status": "blocked_unfinished_iteration",
+  "recorded_review": "reviews/review-RE-C449-r1.md",
+  "recorded_review_sha256": "b7a13c067a8583d91b54463e0591990f735bd455ec767e312cafac3d50758323",
+  "live_workflow_status": {
+    "cycle_id": "RE-C449",
+    "revision": 1,
+    "N": 2,
+    "review_baseline": 2564,
+    "cycle_hard_max": 10,
+    "counted_iterations": 2,
+    "iteration_ids": [2565, 2566],
+    "starts_since_review": 2,
+    "remaining_in_cycle": 8,
+    "unreported_highwater": [],
+    "unfinished": [2566],
+    "reporting": null,
+    "decision": "recover_interrupted_iteration",
+    "next_iteration": 2567
+  },
+  "factual_state_iteration": 2565,
+  "unfinished_iteration": 2566,
+  "unfinished_started_utc": "2026-11-30T04:00:29.022318+00:00",
+  "preimages": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "91cf2aa956079c5cce5e45ef8fba74edbeb1b865a8a07fce7337831829d60115",
+    "AUTONOMOUS_RE_REPORTS.md": "460e626187d7139a730b84dc9063923d2a92ae682e0b9c3bedaf6bf482a07dfb",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "0bf0556529633e79f17f972e18efe659352fa57db0f77043baf14f21054dbe22",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "90f67a94f45095b28cd3c1802f0d8df7b73d892651b27ba1bacb5e1c7e7e0df0",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "50e7de55e65cbdcbac97079d6164d26dc657885c87f4194d5b18d22a36a43acd"
+  },
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C449/task-plan-r1.md", "sha256": "91cf2aa956079c5cce5e45ef8fba74edbeb1b865a8a07fce7337831829d60115"},
+    "reports": {"path": "reviews/archive/RE-C449/iteration-reports-pre-recovery.md", "sha256": "460e626187d7139a730b84dc9063923d2a92ae682e0b9c3bedaf6bf482a07dfb"}
+  },
+  "required_recovery": "Default owns the2566 final outcome/report and factual STATE. Preserve this preimage and the new final report. A fresh strategist must then archive the post-recovery reports verbatim and issue a ready same-cycle revision receipt with review baseline2566, N1, preserved iterations2565/2566 and next2567. No activation, reporter, reset or second begin."
+}

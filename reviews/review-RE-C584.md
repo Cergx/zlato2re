@@ -1,0 +1,7 @@
+# RE-C584 r1/G3 — Closed partial (2679, 1/1)
+
+**Game-confirmed.** One launch confirmed `slot1` load, combat entry and the worn-equipment frame (three menu/load clicks, one Space). The cost observer reached READY; the turn observer's concurrent [`DebugActiveProcess` attach refused](../runs/iteration2679-c584/live/turn-observer/hits.jsonl) before arming. Zero shots or retaliation join; hero turn unproven. Saves and checked settings unchanged; no HKCU writes recorded. The driver left the game open per order. [Live result](../runs/iteration2679-c584/live/result.json) · [Evidence](../evidence/product-iteration-2679.json).
+
+**Offline only.** Sequential observers avoid the competing attach by design. [Battery](../runs/iteration2679-c584/offline.log): 14 replay branches, zero failures; [rebuilt pins](../runs/iteration2679-c584/build-pins.json) match the run files but flag `automation/host_paths.py` as different from HEAD. No live handoff, new port gameplay, admission, PORT_ONLY behavior, parity or measured speedup. G3/G4 stay partial.
+
+**Timing and disposition.** Work through canonical finish: 1585.957 s (live driver: 65.7 s). Closing-to-ready is measured separately in the [receipt](transitions/RE-C584-to-RE-C585.json), excluding activation and reporting. One C584 result, then C585 administrative pause at 2679: schema-only N1, zero starts, sessions, carry-over or own result; no retry, relaunch, provocation, `/loop` or successor execution. No user action required.

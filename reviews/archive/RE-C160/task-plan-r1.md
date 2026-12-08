@@ -1,0 +1,43 @@
+<!-- re-plan {"cycle_id":"RE-C160","revision":1,"status":"active","type":"same-level placed-speaker handoff retaining earned and restored Hero owner through ordinary CLI","global_milestone":"G2","baseline_iteration":1718,"review_baseline":1718,"N":4,"latest_review":"reviews/review-RE-C159-r3.md"} -->
+
+# RE-C160 r1 — one carried Hero owner across placed speakers
+
+## Coherent outcome and accounting
+
+An ordinary `python -m replay.placed_terminal` player can leave the accepted l10_1(210,125) commander conversation at a closed boundary, select a real second placed speaker on the SAME level, read and answer a supported authored page, inspect the same earned/restored inventory, and return without rebuilding or losing the Hero owner or carried variables. Selection is explicit PORT_ONLY admission, not recovered native proximity/movement. Make the second speaker discoverable from exact packaged placement/person/dialogue identity, not a hidden fixture coordinate.
+
+G2/N4; baseline/review1718, cycle0/10/interval0/4; next1719, review by1722 or earlier on achieved outcome, material invalidity/protected-file need, repeated equivalent failure without a useful in-plan alternative, or immediate safety stop. Every substantive start, including failed/interrupted/research-only, counts. Normally group source+producer+implementation+consumer work, not one query per iteration. N is a maximum, not a quota. Hard max10; no renaming unresolved outcomes to regain starts.
+
+C159 CLOSED COMPLETED finalr3 at3/10/final interval1/3, canonical COMPLETED1716–1718. C155/C156 CLOSED COMPLETED; C157/C158 CLOSED PARTIAL and all original unaccepted groups preserved. This is NOT a renamed authored count-predicate search or quest receiver campaign. Whole project incomplete.
+
+## Concrete reuse and required inputs
+
+- `replay/placed_terminal.py` fixes self.level/self.target at construction and `open` reuses them. It already owns the live Hero, overrides, quests, presentation/delivery, strict checkpoint profile, inventory/details and transactional candidate publication. Extend that ordinary consumer; do not create a second owner/session ledger, another terminal or a launcher that reconstructs progress.
+- `dialogue_entry.placed_person_entry`, `level_person_names` and `placed_dialogue.open_placed_dialogue` resolve real placement/person/script/graph data. Reuse their exact-match/refusal conventions. Bind ONE second l10_1 speaker and an ordinary supported page/reply with retained packaged keys/text before claiming a route. A bounded source check of necessary producers is in-plan; do not require every NPC or a whole scene/navigation subsystem.
+- Real offered7629→8390 earns812/1000 +532/1. C156 schema3 and C159 inventory/details retain that owner after distinct-process resume without replay. Use these accepted producers; no fixture grants/configured-count fallback/direct state injection.
+- Current checkpoint profiles are deliberately narrow: l10_1(210,125)/RL_5 owner and existing guardian. Same-level speaker switching MUST NOT silently broaden save identity, discard session state or write an unrepresentable checkpoint. Preserve strict unsupported-profile Save/Load refusal; return to the accepted original target for ordinary schema3 persistence. No schema expansion required for this cycle.
+- Resolve paths via automation.host_paths; inspect relevant configured legacy subsystem code/resources read-only as leads if it exists. Legacy behavior is not authority. No native/static binary research solely to relabel explicit PORT_ONLY admission.
+
+## Dependent work — one consumer continuation
+
+1. Group the necessary second-speaker placement/person/member/page/reply join with the implementation. Add discoverable same-level speaker selection through existing help/parsing conventions. At a closed boundary, resolve and publish the new target as one candidate transition. Invalid/ambiguous/no-dialogue target, active-page selection or source/publication failure must retain the old target, full owner/overrides/quests and presentation/delivery. Never reinitialize owner or silently clear prior variables to make the second graph succeed. If a required transition/input is unsupported, retain a named refusal and resolve its concrete dependency within this outcome rather than invent semantics.
+2. Run the actual ordinary stdin/stdout CLI: real7629 grant, dismiss, discover/select the second real speaker, read authored text/select one offered supported reply, inspect unchanged carried owner through inventory/details, dismiss and return/open the commander. Join target/person/member/page/reply to packaged identity; returning/opening does not replay7629. The selected supported reply may have no effects; do not invent an item or quest effect to satisfy this navigation outcome.
+3. Exercise the SAME consumer after distinct schema3 resume. Preserve owner/overrides across handoff/return, reject Save/Load at unsupported switched identity without changing files/live state, then use the existing original-profile closed-boundary Save and fresh resume. No auto-save, lost owner, duplicate reward or configured-wallet substitute.
+4. Bundle malformed/absent/active-target refusals, one actual source/publication edge fault, exact callable/source restoration before successful same-command retry in the still-running ordinary child, and exact SAME-path physical required-source refusal/recovery where that source boundary is changed. Reuse unchanged accepted C155/C156/C159 boundaries by identity rather than recertifying them. Retain finite actually executed product/observer/consumed-input/profile prelaunch/postexit identities and full stdin/stdout/stderr/PID/cwd/exit. Observe complete immediate state/file pairs; a final owner-only assertion or helper-only StringIO loop is not consumer acceptance. Local harness/query/finalizer repairs stay in-plan.
+
+## Observable intended-consumer acceptance
+
+1. **Real discoverable target:** exact packaged same-level placement/person/dialogue/page/reply/text joins back the second speaker exposed through ordinary CLI help/list/selection. No fake actor, guessed display label or native admission claim.
+2. **Earned continuity:** one ordinary process executes real7629 owner→second authored speaker/page/reply→return. Target/page transitions are correct; carried owner and earlier variables are not reset; inventory/detail still show812/1000 and532/1 unless a separately supported authored effect legitimately changes them. Reads do not mutate state or replay grant.
+3. **Restored continuity/persistence boundary:** a distinct resumed process performs the same handoff with earned owner and no7629 replay. Unsupported-target Save/Load refuses unchanged; returning to accepted target preserves schema3 Save/fresh resume. No expanded save claim or silent loss of progress.
+4. **Transactional recovery/envelope:** malformed/absent/ambiguous/active selections and real-edge failure are named, with complete state/checkpoint equality. Exact restoration precedes same-child same-command retry. Raw full streams/exit, finite execution identities and packaged joins cover the actual new path. Tests alone, isolated resolver output or a source sweep do not replace this route.
+
+## Boundaries and review
+
+Foreground-free only: no Tk/window/focus/input/capture/game/DXWnd/debugger/audio/live memory. Same level only; no world travel, natural movement/proximity, combat/use/equip/drop/trade, generic NPC simulation, native UI/name/slot/callback claim, quest receiver, authored count-predicate campaign or general checkpoint framework. Do not weaken C158's quest-request Save/Load guards. No STOP/owner/mode/role/driver/policy change, new primary or full game copy. Optimization UNMEASURED.
+
+Missing local inputs/query failures are not automatic reviews; follow real dependencies and repair locally within target. Checkpoint review decides extend/revise/close honestly; never stop merely at N. No new user authorization gate; UA-C023-ATTACH optional/deferred and UA-OMO-VERSION fulfilled.
+
+## Activation handoff
+
+Review reviews/review-RE-C159-r3.md. C159 verbatim final plan/full reports/closure/reporter inputs under reviews/archive/RE-C159/. Ready genuine-close receipt reviews/transitions/RE-C159-r3-to-RE-C160.receipt.json written last. Parent verifies authentic specialist, verify-transition, aligns STATE high-water1718/canonical COMPLETED1716–1718 and sole NEXT to C160r1/G2/N4 baseline/review1718, then activate and ONE verified/acknowledged C159 @task reporter with fresh parent-clock recorded_utc BEFORE1719. No reviewer STATE/status edits, reporting dispatch, git staging or commit. LOOP unchanged.

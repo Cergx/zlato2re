@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C298",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2156,
+  "old_review_baseline": 2156,
+  "old_review_budget": 3,
+  "review_baseline": 2157,
+  "review_budget": 1,
+  "iteration_range": [2157, 2157],
+  "interval_iterations": [2157],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2157],
+  "outcomes": {"2157":"completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The reached Restart failure and fixed route/state behavior are supported at the exercised scope. The retry gate can consume the refusal-time ID before the cancellation check; the named selector, fresh baseline, ordinary controls and end-file comparisons are not established. Change the boundaries of the focused case once without changing the outcome.",
+  "archives": [
+    {"kind":"task_plan", "path":"reviews/archive/RE-C298/task-plan-r1.md", "sha256":"86e45d775867c3d17ae1a97a57ec1a678ea1bf85bca0bd4746b6090ae41a9a6f"},
+    {"kind":"reports", "path":"reviews/archive/RE-C298/iteration-reports-r1.md", "sha256":"d33ef209ae4d6d0335e760828395797c4426e5414af059fa8e27d235672e7c82"}
+  ]
+}

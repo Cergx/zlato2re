@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C339",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C340. Supply fresh parent-clock recorded_utc; acknowledge the verified C339 result before begin 2221.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C339.md",
+      "sha256": "19f389c17e59a184ef9cdaec112c6b6333b05b38b3f93baff46972b2becc9b30"
+    },
+    {
+      "path": "reviews/archive/RE-C339/task-plan-r1.md",
+      "sha256": "6d1a148d209b0f3d7ab0d7d57cf238c4cf1413ef3f7219f245c57018861da100"
+    },
+    {
+      "path": "reviews/archive/RE-C339/iteration-reports.md",
+      "sha256": "b8e7eba2990de95da2976f8de94867832764b739e456d094d47443a0eb011908"
+    },
+    {
+      "path": "reviews/archive/RE-C339/closure.json",
+      "sha256": "7e52b861c6c86bafc54cb60149d56f85a90300c793dd2102f78ecd9050b2b479"
+    },
+    {
+      "path": "evidence/product-iteration-2220.json",
+      "sha256": "3fc38257e987565adcb9f9544f45e889ce657dac2c89a903de5bf9a33cfb3763"
+    },
+    {
+      "path": "runs/c255-acq-20261120T232513Z-15396-811200/c339-shots/c339-post-reply.json",
+      "sha256": "ef5ebfa636a6acdb09de7a0bc56812f7b108b98f8d97b88d38c89df60347fa4b"
+    }
+  ],
+  "required_report_content": [
+    "C339 final r1 CLOSED PARTIAL (PORT_ONLY), one completed iteration 2220. Link the final review.",
+    "Actual cave-side Commander page7649/reply7651 closed at Colonel1/P5511 without duplicating reward; ordinary Save wrote schema22 at exact return entry and reached XY with unchanged owner and distinct RL_5 origin.",
+    "Same-panel Load of the original Colonel2 then new Colonel1 worked; actual 7644/7645 continued nonreward. Colonel3-only negative reached the state guard and kept the inspected state and negative file.",
+    "File rereads are not retained consumed payloads; refusal display/choices and full desktop/native parity remain unverified. Optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C339-to-RE-C340.json"
+}

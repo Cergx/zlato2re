@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C450-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C450",
+  "next_cycle": "RE-C450",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2569,
+  "baseline_iteration": 2568,
+  "next_iteration": 2570,
+  "review_by_iteration": 2571,
+  "preserved_iterations": [2569],
+  "review_path": "reviews/review-RE-C450-r1.md",
+  "review_sha256": "3ac3d74e3a636d396f13305336478522ac1182126c734db1c30048e5a90123c9",
+  "disposition_path": "reviews/archive/RE-C450/revision-r1-to-r2.json",
+  "disposition_sha256": "cd4aa934712dc576f9b6c764c0c947bb68f951d47acd76339afb09985281c775",
+  "pre_revision_path": "reviews/transitions/RE-C450-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "d2301d506c2ff82493c38c5ca0ee4180be5e5299af7469c3d5c68509e0415ccb",
+  "next_plan_sha256": "f5dc3b8576fce74b257eedf4e012a2c6612ec9226f81e6a37532040cb862c50b",
+  "global_plan_sha256": "636161f7553a6f00bcf14818a330be5edc95a4a2e1ce6af2a1f0717a9e0f3b02",
+  "user_actions_sha256": "87dde8031d7b6a82045359515f305788ea638cc3972e92305ac94ed200fff08b",
+  "reports_sha256": "1b3fbf97288640658d2f22fbb59af45dde6f5ee678cbc1ce38d952998e19d149",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C450/task-plan-r1.md",
+      "sha256": "ef4e76c60d4a971cb1200784c357df3043d71d626b64cddbcd2adce3ef1cefe8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C450/iteration-reports-r1-to-r2.md",
+      "sha256": "583c91858965a824edae22a6ddc8af2844f30ce31638d701ba968d414c652bf7"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C450/revision-r1-to-r2.json",
+      "sha256": "cd4aa934712dc576f9b6c764c0c947bb68f951d47acd76339afb09985281c775"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "45a1e37a41a0cba9e3717af67dd43c05dc23d7a18c2c0f3ee8fa0fdbfc1c7b2d",
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "blocked_reason": null,
+  "first_missing_predicate": "The ordinary production Journey Save path does not select POST_8390_PROFILE for the earned closed reward state: post-7651 classification precedes post-8390, and Journey Dismiss clears the branch needed by the post-8390 classifier/writer.",
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty final result; bind its run ID. Record the completed RE-C450 r1 review/pending state, run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C450-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve start/report2569, outcome partial, immutable finish/evidence bytes, r1 artifacts and all recovery preimages.",
+  "recommended_state_alignment": "Keep Iteration:2569, mode, STOP/owner/roles and the full searchable STATE. Record RE-C450 r1 reviewed PARTIAL at1/10 (PORT_ONLY), same cycle open as r2/G5/N2 with review baseline2569, next2570 and review by2571; acceptance_met:false, gameplay_target_met:true, project_complete:false. Preserve canonical start/report2569 partial and no failed/interrupted/unfinished IDs. Correct the reward attribution: sword532 changes1->2 at reply7646; reply7634 makes no observed owner/scalar/request/P543-ledger delta. Existing schema26 already represents the earned state; Save refusal comes from post-7651 classifier precedence plus Journey Dismiss clearing the reward branch. Set sole Current NEXT to: RE-C450 r2/G5/N2 (baseline2568; review baseline2569; next2570, review by2571): repair post-8390 profile precedence and Journey reward-branch lifetime without a new schema, then complete visible schema26 Save, held invalid-Load preservation/valid retry and distinct fresh graphical no-regrant resume. PORT_ONLY. RE-C450 remains OPEN at1/10; no reporter."
+}

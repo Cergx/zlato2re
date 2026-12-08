@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C438-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C438",
+  "next_cycle": "RE-C438",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2532,
+  "baseline_iteration": 2528,
+  "next_iteration": 2533,
+  "review_by_iteration": 2533,
+  "preserved_iterations": [2529, 2530, 2531, 2532],
+  "review_path": "reviews/review-RE-C438-r2.md",
+  "review_sha256": "63a8f81afde6ee8b23440b14126ba26ffc32d73791db2f81cc0b2c231122f94d",
+  "disposition_path": "reviews/archive/RE-C438/revision-r2-to-r3.json",
+  "disposition_sha256": "0162e444264d22e357749a7c69bf685be15a4e2831e38b6465467070328fd297",
+  "pre_revision_path": "reviews/transitions/RE-C438-r2-to-r3.pre-revision.json",
+  "pre_revision_sha256": "52c8f9d1939386995f8354706599a160fc4217d942fec839ae5ccbedd7377960",
+  "next_plan_sha256": "4d20608f8b41c13fbaa26a5bd57c84186cc72558a5dbbb95a44c1c96b4ca15d4",
+  "global_plan_sha256": "742d634cecc23e6fc60ec33f6c8d06955f6835a818b49ac4d5ed4553d2b9def1",
+  "user_actions_sha256": "d8043a21005dc09015fc1da877ac86a53cc0b40aff9f49f051251adc271a6be6",
+  "reports_sha256": "9bfaed91e3915045f9aa70910c1042808c3d9493f16f6d79af3c7b55268b92bf",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C438/task-plan-r2.md",
+      "sha256": "09188ce23451d3cdf539d3a74bf4230c21200d6a341bce849b56bc38ec96d8b0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C438/iteration-reports-r2.md",
+      "sha256": "0c46856172f7fff934b0c91b0385c8dfae042662f6eea7926e2b55b64d553e6f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C438/revision-r2-to-r3.json",
+      "sha256": "0162e444264d22e357749a7c69bf685be15a4e2831e38b6465467070328fd297"
+    }
+  ],
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and record the pending RE-C438 review. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C438-r2-to-r3.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2529-2532, every immutable finish body and all prior archives; all four starts remain counted. Recheck STOP, ownership and live workflow gates before begin2533; review by2533.",
+  "recommended_state_alignment": "Keep Iteration:2532, mode, STOP/owner/roles and searchable STATE. Record RE-C438 r2 reviewed PARTIAL at4/10 (PORT_ONLY), canonical starts/reports2529 partial,2530 partial,2531 completed,2532 partial, no failed/interrupted/unfinished IDs, acceptance_met:false and project_complete:false. Retain ordinary P251 page9015/close13499/reopen13503 with identical root48/child56 records, child55 absent, Diary counts0/0, request counts2/2 and 88 affected tests OK106.050s. Record that the 2532 synthetic allocator/vtable extension aborted on an unmapped fetch at0x1000/EIP0xf1a, produced no native absent-root result and changed no product; native absent-root allocation remains UNOBSERVED, not a pass. Replace the sole Current NEXT with RE-C438 r3/G4/N1 (baseline2528; review baseline2532; starts2529-2532 preserved,4/10; next2533, review by2533): join ordinary P251, existing schema23 cave checkpoint, distinct fresh reader, exact requests/owner/scalars/registration/Diary state, named refusal/retry and complete process/source/checkpoint provenance. PORT_ONLY. RE-C438 remains open; no activation/reporter."
+}

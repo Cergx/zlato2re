@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_preimage",
+  "cycle_id": "RE-C416",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "state_high_water": 2461,
+  "review_status": null,
+  "review_agent_id": null,
+  "review_assignment": "runs/iteration2461-c416/review-assignment.md",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "pre_revision_sha256": {
+    "task_plan": "d932f018afc524d9328d857af6b1e6e745f7b689baafada9d3d66e803b86b89b",
+    "reports": "7ac9eae192fb2d0680a6a12f3cf6bcc99ed69f4aa7432f6cd42dd88151824320",
+    "global_plan": "b2356a8c2a044c79352f85cb4821144c361612e498cbfff398e7e2c473066069",
+    "user_actions": "1f1ed595104e330cb458a4b9fcb2ec29f15880516f42a96e2e9989463f5ea2e4",
+    "global_plan_history": "4045aec1fcdf72f0431267a6781ad87729875ffe5d0feb4eac075a253fc6b457"
+  },
+  "planned_archives": {
+    "task_plan": "reviews/archive/RE-C416/task-plan-r1.md",
+    "reports": "reviews/archive/RE-C416/iteration-reports-r1.md",
+    "closure": "reviews/archive/RE-C416/revision-r1-to-r2.json",
+    "overwritten_prior_manifest": "reviews/archive/RE-C416/iteration2459-c415-manifest-overwritten-by-2461.json"
+  },
+  "accounting": {
+    "baseline_iteration": 2459,
+    "superseded_review_baseline": 2459,
+    "superseded_review_budget": 2,
+    "final_interval_iteration_ids": [2460, 2461],
+    "review_baseline": 2461,
+    "review_budget": 1,
+    "iteration_range": [2460, 2461],
+    "counted_iterations": 2,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 8,
+    "cycle_started_iteration_ids": [2460, 2461],
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "outcomes": {
+      "2460": "partial",
+      "2461": "partial"
+    }
+  },
+  "artifact_correction": {
+    "historical_path": "runs/iteration2459-c415/manifest.json",
+    "historical_expected_sha256": "07f2c7bc042e8fd90dd9914276a6ae4d819b0c452b888ea7b25387d5e9894827",
+    "observed_current_sha256": "0b88453d94a25d72002087c23714077659801d4310ebd941e136879a688783a1",
+    "preserved_current_copy": "reviews/archive/RE-C416/iteration2459-c415-manifest-overwritten-by-2461.json",
+    "note": "The C416 widget test kept C415's output directory and overwrote the historical C415 manifest with the C416 run. The original C415 bytes are unavailable in the archive; preserve the observed current bytes and disclose the stale C415 reporter-input pin. Do not reconstruct the original or redispatch acknowledged reporting."
+  },
+  "workflow_note": "reviews/workflow-status.json currently has review:null and status decision:review_due. The parent must bind and independently verify this specialist execution before applying the revision."
+}

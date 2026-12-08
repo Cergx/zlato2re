@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "pre-revision-inputs-preserved",
+  "cycle_id": "RE-C211",
+  "current_revision": 2,
+  "next_revision": 3,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_started_iterations": 2,
+  "preserved_iterations": [
+    1930,
+    1931
+  ],
+  "baseline_iteration": 1929,
+  "review_baseline": 1931,
+  "N": 3,
+  "next_iteration": 1932,
+  "review_by_iteration": 1934,
+  "preimages": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": {
+      "archive": "reviews/archive/RE-C211/task-plan-r2.md",
+      "sha256": "272fe38849ccbd4bc80f1eac09dc64744c9ed0edd09b99119d7695856faf524c"
+    },
+    "AUTONOMOUS_RE_REPORTS.md": {
+      "archive": "reviews/archive/RE-C211/iteration-reports-before-r3.md",
+      "sha256": "d2a627656b97cf42e851f974a95c3b28b48628fa13cbcdc4559d1a81bc8d02c1"
+    },
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": {
+      "archive": "reviews/archive/RE-C211/global-plan-before-r3.md",
+      "sha256": "579cb166ba207e908a90a3af6daf3991a1d6125ecdba1412931e2e10f65d05da"
+    },
+    "AUTONOMOUS_RE_USER_ACTIONS.md": {
+      "archive": "reviews/archive/RE-C211/user-actions-before-r3.md",
+      "sha256": "609ffb2b23d5f4984e82ed7171fa353c2aebecb668df3ad398311130b21c49b4"
+    }
+  },
+  "history_preimage_sha256": "200fa3cfcd6ef61c5de20693e158621db6ab25cd3bd534a67c20f3227b0e64f2",
+  "workflow_status_sha256": "389c2608baeb85b56ff034c00e2488b93a4dbec33200ce67589cd76c92b51fc3",
+  "canonical_hashes": {
+    "runs\\iteration1930-c211\\canonical\\main.jsonl": "e8208d83567f5e1ed6d865be5e6b770ccafa5d0f081ee8eb33ab85184c1c83b6",
+    "runs\\iteration1930-c211\\canonical\\main.manifest.json": "8ea2274c63d42536f36b35e52e5112a0469decf00e298c66e1bc01323de6c3db",
+    "runs\\iteration1930-c211\\canonical\\main.startup.bin": "87548ffaece96fe852dd24e2e911b31896789eee38138f7aa8ac54678bf9d3e8",
+    "runs\\iteration1930-c211\\canonical\\main.stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs\\iteration1930-c211\\canonical\\main.stdin.bin": "89f31b893b070677f2c495415e4a4a5eb055934b39ed908dcdf864db8bf67e83",
+    "runs\\iteration1930-c211\\canonical\\main.stdout.bin": "eb39aee11a556ff6b7eece51a39730f568424c43ad5ef9747c2f9a23867afe64",
+    "runs\\iteration1930-c211\\canonical\\verify.json": "317608d30c89eb2f1df82a40c6da3a62ee48ea0198cfc88b65aac5286dc03525"
+  },
+  "source_log_sha256": "220f4e9b132490e27c5ed61b9173439851e771311a9749d94979a53ec7df824c",
+  "reason": "Source call order is not adjusted-cell predicate/candidate applicability; all original criteria remain required. r2 raw files occupy r1 paths; do not overwrite again."
+}

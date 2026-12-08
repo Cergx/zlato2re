@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C183",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "old_revision": 2,
+  "next_revision": 3,
+  "preserved_iterations": [
+    1851,
+    1852,
+    1853
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C183/task-plan-r2.md",
+      "sha256": "bed066c2ad87b2078f9adbf8922d4e6e739b93460170b1d9a67779c6598b3d22"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C183/iteration-reports-before-r3.md",
+      "sha256": "19bfa0693abd4ba1ae75810521f4582c03570034ae4651c898dbfed529856a89"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C183/global-plan-before-r3.md",
+      "sha256": "bb65362fced41e331720ac379e98227d017c3b844a0d74734e7b972313748623"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C183/user-actions-before-r3.md",
+      "sha256": "ddbdc3ebeb92cb4d60642a2a06eeb5e9ea6de4e5c730787388522752bb2b0738"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C183/revision2-closure.json",
+  "review_path": "reviews/review-RE-C183-r2.md",
+  "intended_budget": 1,
+  "intended_review_baseline": 1853,
+  "original_baseline": 1850,
+  "report_reset": false,
+  "reporter_required": false,
+  "state_and_workflow_status_owner": "default; unchanged by reviewer",
+  "recorded_utc": "2026-11-08T03:45:56.231805+00:00"
+}

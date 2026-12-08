@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C254",
+  "revision": 8,
+  "decision": "revise_approach",
+  "verification_type": "read_only_artifact_and_source_inspection",
+  "runtime_or_tests_rerun": false,
+  "parent_reported_tests": {
+    "gated": "4/4 20.722s",
+    "combined": "13/13 69.111s includes four default skips"
+  },
+  "viewed": [
+    "runs/tk-journey-r11/01c-control-refused.png",
+    "runs/tk-journey-r11/06-priest.png",
+    "runs/tk-journey-r11/08-journal.png"
+  ],
+  "boundary": {
+    "path": "runs/tk-journey-r11/boundary.json",
+    "sha256": "5ca8102a433e09726b5f9820815812e445e419614d807e6c2de9e31f2c631609",
+    "recorded_utc": "2026-11-16T05:37:27.602001+00:00",
+    "five_field_joins": [
+      "current_owner",
+      "committed_overrides",
+      "quest_requests",
+      "calculated_diary",
+      "calculated_diary_rows"
+    ],
+    "exit_refusal_equal": true,
+    "restart_empty": true
+  },
+  "source_inspection": {
+    "shared_constructor_used": true,
+    "actual_named_refusal_root_focus_state_zero": true,
+    "registered_cleanup_exact_root_destroyed": true,
+    "downstream_mainloop_action_capture_observers": false,
+    "mocked_refusal_outside_live_gate": false,
+    "superseded_unregistered_helper_test_still_collected": true
+  },
+  "preservation_verified": {
+    "all_eight_starts_and_reports": true,
+    "canonical_tail_verbatim": true,
+    "archives_verbatim": true,
+    "historical_bytes_preserved": true,
+    "new_plan_report_metadata_matches": true,
+    "cycle_closed": false,
+    "report_reset": false,
+    "reporter_required": false
+  },
+  "recorded_utc": "2026-11-16T05:43:36.409694+00:00"
+}

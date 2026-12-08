@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C159",
+  "final_revision": 3,
+  "status": "completed",
+  "outcome": "All four original calculated PORT_ONLY earned/restored Hero inventory and selected-owned-item inspection groups accepted through ordinary CLI, exact packaged text joins and read-only fault/recovery execution envelope.",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1715,
+  "review_baseline": 1717,
+  "review_budget": 3,
+  "iteration_range": [
+    1716,
+    1718
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1716,
+    1717,
+    1718
+  ],
+  "counted_iterations": 3,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1718
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "durable_starts": [
+    {
+      "iteration": 1716,
+      "iteration_id": "Iteration1716",
+      "cycle_id": "RE-C159",
+      "started_utc": "2026-11-06T14:06:48.470747+00:00"
+    },
+    {
+      "iteration": 1717,
+      "iteration_id": "Iteration1717",
+      "cycle_id": "RE-C159",
+      "started_utc": "2026-11-06T14:50:00.830307+00:00"
+    },
+    {
+      "iteration": 1718,
+      "iteration_id": "Iteration1718",
+      "cycle_id": "RE-C159",
+      "started_utc": "2026-11-06T15:28:22.139754+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1716,
+      "iteration_id": "Iteration1716",
+      "cycle_id": "RE-C159",
+      "outcome": "completed",
+      "body_sha256": "281ebfaffafa10b92764821cb502141c74d7e806470eb5d9b059e9004feae0e5"
+    },
+    {
+      "iteration": 1717,
+      "iteration_id": "Iteration1717",
+      "cycle_id": "RE-C159",
+      "outcome": "completed",
+      "body_sha256": "98d964470465787aaf8c748e2a702f78ac630ad82342e12941ce3ce77908f691"
+    },
+    {
+      "iteration": 1718,
+      "iteration_id": "Iteration1718",
+      "cycle_id": "RE-C159",
+      "outcome": "completed",
+      "body_sha256": "6307a7d51c458f8f31669aae6bbea57d78ca4f786f6ee11160232f210e6dc51c"
+    }
+  ],
+  "review_path": "reviews/review-RE-C159-r3.md",
+  "review_sha256": "9ff4e7d2b8e3bded81ad1ea6d38617d72a3af8076c7b9e06504862c0b03852b8",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C159/task-plan-r3.md",
+      "sha256": "da9476ee7e489d999bbffecd7c4fa919c9993a24598e87009e57866b0b5b7cd7"
+    },
+    {
+      "path": "reviews/archive/RE-C159/iteration-reports.md",
+      "sha256": "4ba3fb825884d7ae1954300b6d84e3d5b4ce8f9bdfcd32645155a5cdac9030ad"
+    },
+    {
+      "path": "reviews/archive/RE-C159/global-plan-before-close.md",
+      "sha256": "a646d31261c420742f9c4354ed867dc693df181cd5d766b6b9938f5c5ec91d6e"
+    },
+    {
+      "path": "reviews/archive/RE-C159/user-actions-before-close.md",
+      "sha256": "aea9419bea66f9001923f7c7a738be550b6ee04370baea4be824c39b7e5a7345"
+    }
+  ],
+  "accepted_groups": {
+    "source_identity": true,
+    "earned_consumer": true,
+    "restored_consumer": true,
+    "refusal_recovery_envelope": true
+  },
+  "capture_paths": [
+    "evidence/product-iteration-1718.json",
+    "runs/iteration1716-c159-inventory/acceptance.json",
+    "runs/iteration1718-c159-evidence/pipe-fault-result.json",
+    "runs/iteration1718-c159-evidence/text-join.json",
+    "runs/iteration1718-c159-evidence/final-verification.json"
+  ],
+  "unchanged_prior_verdicts": {
+    "RE-C155": "closed_completed",
+    "RE-C156": "closed_completed",
+    "RE-C157": "closed_partial",
+    "RE-C158": "closed_partial"
+  },
+  "limitations": [
+    "Calculated PORT_ONLY, not native inventory/name/layout/slot/equipment/action or native save/RNG.",
+    "C157 authored count-predicate and C158 quest-state receiver remain unaccepted.",
+    "Optimization UNMEASURED; whole project incomplete."
+  ],
+  "verification": "Independent retained-artifact, raw full-state/stream/hash joins and source inspection only; parent focused37/full920 total OK with8 skips; no reviewer tests/build/runtime/research/delegation.",
+  "recorded_utc": "2026-11-06T15:37:04.232669+00:00"
+}

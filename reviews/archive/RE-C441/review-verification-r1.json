@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C441",
+  "review_path": "reviews/review-RE-C441-r1.md",
+  "review_sha256": "685442e5c9f4162c8c1463a7f47f28b867bd2db68def91288454fbd77e292f53",
+  "verification_scope": "Read-only retained evidence/source review plus owner-file archive/hash/accounting/JSON checks. No test, build, formatter, game, debugger, input, capture, agent, activation, reporter or git staging/commit.",
+  "workflow_status_observed": {
+    "cycle_id": "RE-C441",
+    "revision": 1,
+    "N": 3,
+    "review_baseline": 2544,
+    "counted_iterations": 1,
+    "iteration_ids": [2545],
+    "starts_since_review": 1,
+    "remaining_in_cycle": 9,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "decision": "execute",
+    "next_iteration": 2546,
+    "review": null,
+    "note": "The plan's early-review condition was met. Parent must record and independently verify this completed review before applying the revision."
+  },
+  "checks": {
+    "start_2545_has_one_partial_report": true,
+    "no_failed_interrupted_or_unfinished_ids": true,
+    "task_plan_archive_matches_preimage": true,
+    "reports_archive_matches_preimage": true,
+    "canonical_start_report_bytes_preserved": true,
+    "revision_disposition_json_valid": true,
+    "revision_disposition_cycle_closed_false": true,
+    "pre_revision_json_valid": true,
+    "next_plan_metadata_valid": true,
+    "next_reports_metadata_valid": true,
+    "history_prepended_existing_entry_retained": true,
+    "global_plan_selected_c441_r2": true,
+    "g3_status_reconciled": true,
+    "user_actions_russian_current": true,
+    "archive_evidence_hashes_match": true
+  },
+  "archive_sha256": {
+    "reviews/archive/RE-C441/task-plan-r1.md": "286ab6d74b2f64c3333fa2bef474d5fc825d35844961997dc3e45e4994fce78a",
+    "reviews/archive/RE-C441/iteration-reports-before-r2.md": "4ce894dd1c500c3349d191d85548326fca997fcdb93763660617dc39baec3477",
+    "reviews/archive/RE-C441/revision-r1-to-r2.json": "137633125e14ba49c88eef0e2d2c375ca945258ffd2027dcb718282ac769c57b",
+    "reviews/transitions/RE-C441-r1-to-r2.pre-revision.json": "80c706c5a138de27e465edbf66d1934fa58cd3d43fdb002266091fcdf6ed15a5"
+  },
+  "next_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "2d54552e2127fae18be263ef6afe76f011afe1d2832922c88d31ab68be252e95",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "8089b2e30f775cf259f157813f6b68748543bd58cb65a9cf8a809f5931df5cae",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "8a14e6cf47c2a2ffed92717b8795819d510757d6aab14d8eae0c7e92cfd42036",
+    "AUTONOMOUS_RE_REPORTS.md": "b6d661db528866b59ca16f2628e6f2ef0ae32b0c48bdc5e51d0184aec859fe06",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "5873d6ba13e88560ec7d9770ee315615f2a3678d1a9d1a86471a6fe9c0462648"
+  },
+  "first_missing_predicate": "An authored source-side QST_1_0_1 writer and an ordinary displayed Kotar reply chain that reaches one exact transfer into the live Hero owner.",
+  "second_missing_predicate": "Atomic source debit/Hero credit for only the proven paper move, with complete refusal preservation and same-source retry.",
+  "third_missing_predicate": "One distinct ordinary OS child executes the proven displayed path, prints the exact paper owner row once, closes/reopens without duplication and retains complete process/state/source/resource joins.",
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "optimization": "UNMEASURED",
+  "ready_revision_receipt": "reviews/transitions/RE-C441-r1-to-r2.json"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C270",
+  "cycle_closed": false,
+  "from_revision": 1,
+  "to_revision": 2,
+  "preserved_iterations": [
+    2086
+  ],
+  "old_review_baseline": 2085,
+  "new_review_baseline": 2086,
+  "new_N": 3,
+  "preimages": [
+    {
+      "path": "reviews/archive/RE-C270/task-plan-r1.md",
+      "sha256": "d8849b671714dba3a8e29c59baa891ac3b08b86e4a03b7da162e08ec8b0e1000"
+    },
+    {
+      "path": "reviews/archive/RE-C270/iteration-reports-before-r2.md",
+      "sha256": "46cae78c2dbee7a2031fe7c9349576bba5e27489a9a28e124311394b734d981d"
+    },
+    {
+      "path": "reviews/archive/RE-C270/global-plan-before-r2.md",
+      "sha256": "adcdac8f3683257462a77b321601cc554d1f201731d4ad5bb0c481aa0ef4364d"
+    },
+    {
+      "path": "reviews/archive/RE-C270/user-actions-before-r2.md",
+      "sha256": "e7c2bc3962f9c4d7dca9e9f4f27b260938f9453e6ead7f7d9e7625dfdbc1fde4"
+    }
+  ],
+  "recorded_utc": "2026-11-17T12:23:39.881673+00:00",
+  "report_reset": false,
+  "reporter_required": false
+}

@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C267-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C267",
+  "next_cycle": "RE-C267",
+  "decision": "revise_approach",
+  "review_budget": 4,
+  "review_baseline": 2080,
+  "review_by_iteration": 2084,
+  "next_iteration": 2081,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2079,
+  "old_review_baseline": 2079,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2080,
+    2080
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2080
+  ],
+  "late_begin_iterations": [
+    2080
+  ],
+  "review_path": "reviews/review-RE-C267-r1.md",
+  "review_sha256": "5edc29cf8756c76eb0833eaaa247de5be8e266415a1ad587bba7d772f65adb15",
+  "disposition_path": "reviews/archive/RE-C267/revision1-closure.json",
+  "disposition_sha256": "2c3bfdbbc48910493b7003c0d69b8178c87f1ff7ca9e8f993a453f05b6f625b5",
+  "next_plan_sha256": "4a36790c2b306e8ff0ae82f22979f580eb803e4aed112f5d4d91126dc583f0a3",
+  "global_plan_sha256": "6a0478358240197f04f481e47b986c8e483189f10eb706795f97901afc592554",
+  "user_actions_sha256": "4ad5b75d08fa926b3acbce460599ac6a63cb79ad1db07e5c74ef0a4f8a798877",
+  "reports_sha256": "2dbcc2da607149ce970e117035fccb6ca617bde96bed3acc3bf2638afefd6860",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "d5e18e09f60bc3107c8cefd2f497408d8f39cda6b7116eb74561d21c8641ee92",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C267/task-plan-r1.md",
+      "sha256": "bafec4bb958670ec2872d950bb7a284aea9ae6c1793cac0e57b541048b13753a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C267/iteration-reports-through-2080.md",
+      "sha256": "64d0952960a4c2263273f211c6cd5e2dffb14ed1927dd0479f75d2a204fe6538"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C267/revision1-closure.json",
+      "sha256": "2c3bfdbbc48910493b7003c0d69b8178c87f1ff7ca9e8f993a453f05b6f625b5"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C267/global-plan-before-r2.md",
+      "sha256": "f0889293b58c1aa225b1b52f9482bdd7318b785679c6655c8f2a3813536cc52d"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C267/user-actions-before-r2.md",
+      "sha256": "bcb8864a28215cd0945746f2e82c78b03b60cc1c1d11368ddd6234c1680d89d4"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C267-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "c1db60efc9c9e8accaed7940c7d7b7e7e2de8ebb5a44a1906ca7a2e541ed59fb",
+  "reviewer_verification_path": "reviews/archive/RE-C267/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "993a7fd2590fa20047ee76c5f492ec6809ef7b252c52392b0e58519422c55d53",
+  "acceptance": {
+    "1": "PARTIAL: useful paid restore, missing source/evaluation identity and finite unsupported-population guards; restored detail uninvoked",
+    "2": "PARTIAL: distinct passive reader and nonpayment work; fresh commander offer never consumed in either process",
+    "3": "bounded writer/decode immediate recovery supported; local post-install paid rollback omits script_owners, source-risk not runtime repro"
+  },
+  "parent_required": "Verify specialist bridge exact role/definition identity/success/actual usage/nonempty result; verify-revision; factual STATE/NEXT alignment; revise NOT activate/verify-transition. No reporter/reset/new cycle. Receipt is not role execution proof.",
+  "recommended_state_alignment": "Keep Iteration2080/COMPLETED durable start and report, disclose late begin and preserve full searchable STATE/lesson high-water. Append C267 review qualification: earned paid schema18 Save/Load/distinct passive GUI/P543 nonpayment and writer/decode retries useful PORT_ONLY; original1/2 partial: no saved source/evaluation identity, finite unsupported populations incomplete, restored sword detail uninvoked, both processes stop after7807 without fresh offered consumption. Script_owners omitted from local post-install Load rollback is source risk [INFERENCE], not runtime repro; child per-effect safety gating must be repaired before desktop rerun, image13 visibly overlaid. Canonical2080 evidence/report/raw unchanged. C267 remains OPEN r2/G5/N4, original baseline2079, review_baseline2080, cycle1/10, next2081/review by2084 before2085 after verified revise. NEXT finite authority+paired rollback+safe actual graphical continuation, not a new cycle/proof finalizer. No report reset/activation/reporter. C266/C258/prior verdicts frozen; UNMEASURED/project_complete:false.",
+  "modified_paths": [
+    "reviews/archive/RE-C267/task-plan-r1.md",
+    "reviews/archive/RE-C267/iteration-reports-through-2080.md",
+    "reviews/archive/RE-C267/global-plan-before-r2.md",
+    "reviews/archive/RE-C267/user-actions-before-r2.md",
+    "reviews/transitions/RE-C267-r1-to-r2.pre-revision.json",
+    "reviews/review-RE-C267-r1.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/archive/RE-C267/reviewer-verification-r1.json",
+    "reviews/archive/RE-C267/revision1-closure.json",
+    "reviews/transitions/RE-C267-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-17T10:39:03.548306+00:00"
+}

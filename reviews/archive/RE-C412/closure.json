@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C412",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "outcome": "C412 recorded one configured-save resolution and one payload read, exposed stable save/file/payload/derived identity metadata through ordinary PlacedSession/terminal inspect, retained exact same-stdin missing/ambiguous refusal before any page, and executed the real RL_5 P284 page12841 to12843/reply13192 close/reopen lifecycle. Acceptance remains partial because the source-change command only sets an unused environment fault after the page has closed; it changes no selected save/file/resolver/injected snapshot and forces no consumer re-read. The test compares identity metadata only, not admitted rows/counts/session. The manifest omits child return codes/PIDs, accepted stdout, structured state populations, source-change pairs, stream hashes and complete source/resource hashes. No new gameplay or native/captured/graphical parity was obtained.",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2451,
+  "review_baseline": 2451,
+  "review_budget": 3,
+  "final_interval_iteration_ids": [2452],
+  "iteration_range": [2452, 2452],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2452],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2452": "partial"
+  },
+  "review_path": "reviews/review-RE-C412-r1.md",
+  "review_sha256": "2730473ba15f87d17808e462b758f4f2a5d05d20c6208a6e782465ee45882b9a",
+  "archives": {
+    "task_plan": "reviews/archive/RE-C412/task-plan-r1.md",
+    "task_plan_sha256": "8ed9f5846056e518f537c060bf0594e3298fabd5eef1f17e704e7815cd9b72fe",
+    "reports": "reviews/archive/RE-C412/iteration-reports-r1.md",
+    "reports_sha256": "364632614ceb0a90ca93aeb422cb51eb4ef9160a4306fc0dc3ff948505102569"
+  },
+  "first_missing_predicate": "No selected-source or injected-snapshot substitution and no configured-source consumer re-read occurs after accepted open. The source-change command runs after P284 has closed and only sets ZLATO2RE_TEST_SOURCE_FAULT=missing; subsequent open/reply reuse cached rows/counts/session. Equal identity metadata is therefore not post-admission source-isolation proof.",
+  "artifact_correction": {
+    "path": "runs/iteration2452-c412/manifest.json",
+    "sha256": "70e7582ee9c95d8a9b0d2c771a16b764ea41a2f7f414d8d4c708be351f14595b",
+    "correction": "The manifest contains three equal post-close/post-flag/post-reopen identity metadata tuples, not admission/open/reply/reopen state joins. It omits accepted stdout, child return codes and refused/ambiguous PIDs, structured state populations, source-change before/after state, stream hashes and complete product/resource hashes. Preserve the artifact and immutable finish body unchanged."
+  },
+  "successor": {
+    "cycle_id": "RE-C413",
+    "revision": 1,
+    "global_milestone": "G2",
+    "N": 3,
+    "baseline_iteration": 2452,
+    "review_baseline": 2452,
+    "next_iteration": 2453,
+    "review_by_iteration": 2455,
+    "distinct_outcome": "Integrate ordinary terminal walking from the exact packaged L3_3_e_L3_1 entry to P333, then execute the authored page1283 to544 close/reopen4648/reply4649 lifecycle with exactly one set-tribes-relation and a fresh joined ordinary-consumer artifact. Reuse C411's reached Tk route, C406's terminal dialogue and the existing bounded cardinal planner; do not reopen RL_5 source proof."
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

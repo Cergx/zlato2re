@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C295",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Parent verifies specialist execution and transition, aligns STATE and activates C296. Dispatch one verified C295 reporter with fresh parent-clock recorded_utc and acknowledge before Iteration2140.",
+  "inputs": [
+    {"path":"reviews/review-RE-C295-r2-close.md","sha256":"4e6d76d0fa1eb3ae5cd195611059946df63160692de38bb2da9cf1fb5fed3830"},
+    {"path":"reviews/archive/RE-C295/closure.json","sha256":"c948ab9a5a67766aa256244e77c9aa392f2caab829322a8ad6edd10b7161b34c"},
+    {"path":"reviews/archive/RE-C295/task-plan-r2.md","sha256":"51b7b7ed61644c695774f4a158d0c135588d73d26bf0ce25d4debe4e0c4b6df0"},
+    {"path":"reviews/archive/RE-C295/iteration-reports.md","sha256":"0287de1c8e083961f7bcbd7077fc316948c28dd531fd9a29aafb3d85b078feaf"},
+    {"path":"evidence/product-iteration-2138.json","sha256":"37261accfef8ca822ce587045024c91d9f9181de284967d84211d31a3e16829b"},
+    {"path":"evidence/product-iteration-2139.json","sha256":"12b8030a9e99bdc12b3b5f7eec626f978d0ace0973c7f8c77888182b5d422614"}
+  ],
+  "required_report_content": [
+    "C295 completed at finite PORT_ONLY scope, two completed starts 2138–2139; first start recorded late. Cite the final review.",
+    "First destination compose failed after the 214-step scheduled exit: the previous build left a hidden destination, emitted a premature handoff and blocked retry. The repair retains the source endpoint and frame, shows refusal and lets the same Approach hand off once and consume guardian 2238; the normal path also works.",
+    "The earned owner, committed overrides, ordered requests and diary/rows match across refusal and arrival, before the guardian's expected added scalar. R2 test-only; no new authored content, native/captured admission, general publication recovery or measured speedup."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C295-to-RE-C296.json"
+}

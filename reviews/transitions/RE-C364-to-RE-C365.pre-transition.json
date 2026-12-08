@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C364-to-RE-C365",
+  "closed_cycle": "RE-C364",
+  "next_cycle": "RE-C365",
+  "decision": "close_partial",
+  "reason": "The r3 indexed registration does not reach the P55 identity or quantity producer. Park the trade source gap; select the distinct schema24-restored graphical debt-travel continuation.",
+  "source_files": [
+    {"path": "AUTONOMOUS_RE_TASK_PLAN.md", "sha256": "a8ce3f9539a263da241ea7ecfa90c7abdd22e3fa62fb45695b94a8c4583669c1"},
+    {"path": "AUTONOMOUS_RE_REPORTS.md", "sha256": "0e1a60a16fa63c5e6e0fa5a9f3a28ee5bb4009e7ff957bad08291771289c9445"},
+    {"path": "AUTONOMOUS_RE_GLOBAL_PLAN.md", "sha256": "d1b8ba382537c75d0c13c867f1cc3c982ed4cb3eda6f7ca19ecf3d6bad97d592"},
+    {"path": "AUTONOMOUS_RE_USER_ACTIONS.md", "sha256": "fff5220ad62addf1bbecdc5c6bfeedb7622c8ff83ae3e3eb58c057aba3c16173"},
+    {"path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md", "sha256": "a2b8f93f5a981327537ca09122db52034fde444cb97f7ca89582a72821dcb637"},
+    {"path": "evidence/product-iteration-2269.json", "sha256": "a9be8054d23e2061c5c6371ed189db8e2f0afb6feb9c9296d8d36a347aad966c"},
+    {"path": "runs/iteration2269-c364/finish-body-r3.md", "sha256": "d49fb1b6760cb692119c0be044754fc7861b283fd6d4dc732088e42b0c69a646"}
+  ],
+  "planned_archives": ["reviews/archive/RE-C364/task-plan-r3.md", "reviews/archive/RE-C364/iteration-reports.md", "reviews/archive/RE-C364/closure.json"],
+  "accounting": {
+    "baseline_iteration": 2266,
+    "review_baseline": 2268,
+    "review_budget": 3,
+    "iteration_range": [2267, 2269],
+    "counted_iterations": 3,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 7,
+    "outcomes": {"2267": "partial", "2268": "partial", "2269": "partial"}
+  },
+  "report_reset_after_verified_archives": true,
+  "reporter_required_after_activation": true,
+  "state_edit_by_reviewer": false
+}

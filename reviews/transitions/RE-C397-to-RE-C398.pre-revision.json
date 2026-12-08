@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "transition_id": "RE-C397-to-RE-C398",
+  "captured_before_replacement": true,
+  "cycle_id": "RE-C397",
+  "revision": 2,
+  "review_pending": true,
+  "reporting_pending": false,
+  "baseline_iteration": 2411,
+  "review_baseline": 2412,
+  "current_state_iteration": 2413,
+  "current_next": "RE-C397 r2/G2/N3 (start2413, 2/10): provider +0x08 map-completion invocation and Client Player join still unproven; product962 gap explicitly retained. Early review requested. PORT_ONLY.",
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2412, 2413],
+  "canonical_reports": [
+    {"iteration": 2412, "iteration_id": "Iteration2412", "cycle_id": "RE-C397", "outcome": "partial", "body_sha256": "e82486e3c6ea8e1ed7eb63dcbfd80817c51bb235b4af45700e05577173e0f769"},
+    {"iteration": 2413, "iteration_id": "Iteration2413", "cycle_id": "RE-C397", "outcome": "partial", "body_sha256": "564918fe8dddbe28c8a7e2f423ee42c87d306e1ac31f3c6d9df1fe0235ef1416"}
+  ],
+  "pre_revision_sha256": {
+    "task_plan": "3e98c5a27bad999df8a8b4263f33ef482e54368e14faec03cb5b34507b354256",
+    "reports": "0b32f30295dd036118a88345e1c53e0e1c5dbf95652a77a52f2dc27dd53ec882",
+    "global_plan": "effac044a2b62663db5c553059a1e9493f2a310d89e512320517c909b6bbf613",
+    "user_actions": "426cda5f1a97acbda5e4dd56f47e807784e74484879c0c9174a0c1765770c974",
+    "global_plan_history": "a5ecfbe4c3b28d8683c934b5322ac3f534d07d4d84ebedfe5b050458c427a907",
+    "workflow_status": "0ef58bb3516470316a863328a6f00e897205fe90b1e1b55fcd40b6d21a37f43a"
+  },
+  "evidence": {
+    "2412": {"path": "evidence/product-iteration-2412.json", "sha256": "5c082647b1782f15af8b6717ca5a7021861c193a4b22957e8036f370429af025"},
+    "2413": {"path": "evidence/product-iteration-2413.json", "sha256": "d6575304f5ef1f5fd01610064596ac5ad806ceb2b3115ce132d8bff87cd1f09b"},
+    "finish_2412": {"path": "runs/iteration2412-c397/finish-body-r1.md", "sha256": "a13568006b0934ced02b48a5d657b08e66f3016c3727ed4afa4f08648669eaee"},
+    "finish_2413": {"path": "runs/iteration2413-c397/finish-body-r2.md", "sha256": "0169196ac1c90dcec0fdd93a98e76caa080fe49982448d1d533a77ea38d9066e"}
+  },
+  "recovery_rule": "If interrupted before the ready transition receipt, preserve these hashes and both canonical reports; finish the same C397 close/C398 successor revision without creating another begin, cycle or reviewer."
+}

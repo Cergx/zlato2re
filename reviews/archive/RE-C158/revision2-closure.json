@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C158",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 1705,
+  "old_review_baseline": 1709,
+  "review_baseline": 1712,
+  "counted_iterations": 7,
+  "preserved_iterations": [
+    1706,
+    1707,
+    1708,
+    1709,
+    1710,
+    1711,
+    1712
+  ],
+  "iteration_range": [
+    1706,
+    1712
+  ],
+  "outcomes": {
+    "1706": "partial",
+    "1707": "partial",
+    "1708": "partial",
+    "1709": "partial",
+    "1710": "partial",
+    "1711": "partial",
+    "1712": "partial"
+  },
+  "old_interval_starts_consumed": 3,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "next_iteration": 1713,
+  "review_after_iteration": 1715,
+  "cycle_hard_max": 10,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C158-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C158/task-plan-r2.md",
+      "sha256": "d5e33115a3bb32d8500546eacc38efe7d04e4768e0e64dc2f9599b1ddd8415e8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C158/iteration-reports-before-r3.md",
+      "sha256": "75bb8c913cefe13cc129ad6004bbad5d25ef44747a58e1266450b11197854044"
+    }
+  ],
+  "remaining_acceptance": "All four original groups incomplete; receiver/input/writer/reader unsupported; 1710 raw transcript does not show a required-source refusal; supported quest effect/replay and joined child fault/envelope remain absent."
+}

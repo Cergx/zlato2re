@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C260",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2066,
+  "review_baseline": 2067,
+  "review_budget": 3,
+  "iteration_range": [
+    2067,
+    2068
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2067,
+    2068
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2067,
+      "iteration_id": "Iteration2067",
+      "cycle_id": "RE-C260",
+      "started_utc": "2026-11-16T15:05:05.169319+00:00"
+    },
+    {
+      "iteration": 2068,
+      "iteration_id": "Iteration2068",
+      "cycle_id": "RE-C260",
+      "started_utc": "2026-11-16T15:11:29.405268+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2067,
+      "iteration_id": "Iteration2067",
+      "cycle_id": "RE-C260",
+      "outcome": "completed",
+      "body_sha256": "232339c47699e9c5e0511e78ddaf3bb02762bba8bd43c2b4c049186d109b6d0c"
+    },
+    {
+      "iteration": 2068,
+      "iteration_id": "Iteration2068",
+      "cycle_id": "RE-C260",
+      "outcome": "completed",
+      "body_sha256": "31515c27fc6f3671dd2fa39229fc009c4220cae1ae6d67ef4c6a8d0c23398f50"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [
+    2067
+  ],
+  "final_interval_iteration_ids": [
+    2068
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "COMPLETED at finite PORT_ONLY scope: same-walker clear/opposite/rendered steps, real blocked/open-page refusals and carried interaction, reached compose restoration/immediate full-XY retry and Restart/new-walker play.",
+  "criteria": {
+    "1": "supported PORT_ONLY: current session/Player cardinal step, source-bound fitted frame/status and preserved carried fields",
+    "2": "supported PORT_ONLY: real footprint/void and open-priest-page unchanged refusals; offered dialogue/guardian/Inventory/Journal",
+    "3": "supported PORT_ONLY: reached compose restoration/model-photo-choice equality/immediate identical full-XY retry; Restart empty3354,643/new walker/fresh16546"
+  },
+  "limits": [
+    "Tk widget invocation, not physical input or native collision/occupancy/navigation/animation/world-save parity",
+    "Render-label crop change and source binding, not independently calibrated sprite coordinates; fixed baseline bounds reused",
+    "Immediate retry full XY asserted; no separate retained named success status boundary",
+    "Full suite unrun; optimization UNMEASURED; project_complete:false",
+    "Evidence2067 and2068 future recorded_utc discrepancies require factual STATE append, canonical bytes preserved"
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C260/task-plan-r2.md",
+      "sha256": "dacf1b6a147ed1beb1032c9d23a4bbd092c6186fe71d8baa93dabcd9fbf8477f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C260/iteration-reports.md",
+      "sha256": "6a8416c812522f699b8e0766c39563bae5ec489cc2d090e476b359b19d9726d1"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C260/global-plan-final-r2.md",
+      "sha256": "cb8f5afe1787467b3707227e5aec052baa051a4b9a256c858804c5440d6b8db6"
+    },
+    {
+      "path": "reviews/archive/RE-C260/user-actions-final-r2.md",
+      "sha256": "021f4dcf3ed3f1a0ebc5a1466e6edba89da09964d7b9ca8a7a2fab78461afd58"
+    }
+  ],
+  "superseded_revision_dispositions": [
+    "reviews/archive/RE-C260/revision1-closure.json"
+  ],
+  "review_path": "reviews/review-RE-C260-r2-close.md",
+  "review_sha256": "9ae79717f8d48e2c26d202291baa76b469d3077c1c7f5393519c7c7b0f4df5d9",
+  "successor": {
+    "cycle_id": "RE-C261",
+    "revision": 1,
+    "status": "active",
+    "type": "shared journey local footprint guidance",
+    "global_milestone": "G2",
+    "baseline_iteration": 2068,
+    "review_baseline": 2068,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C260-r2-close.md"
+  },
+  "successor_next_iteration": 2069,
+  "successor_review_by": 2071,
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-16T15:18:10.623349+00:00"
+}

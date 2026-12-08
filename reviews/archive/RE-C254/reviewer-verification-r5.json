@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "read_only_strategic_artifact_verification",
+  "cycle_id": "RE-C254",
+  "revision": 5,
+  "decision": "revise_approach",
+  "checked_utc": "2026-11-16T05:18:35.809032+00:00",
+  "verification_scope": "Read-only workflow status, selective source/artifact/pixel review, detached boundary joins, scoped owner hashes/accounting; no game/debugger/research/tests/build/formatter/agents/git mutation.",
+  "checks": {
+    "five_field_earned_arrival_priest_join": true,
+    "exit_refusal_projection_equal": true,
+    "restart_diary_null_rows_empty": true,
+    "five_starts_and_reports": true,
+    "archives_byte_identical": true,
+    "canonical_start_report_tail_byte_identical": true,
+    "old_global_history_bytes_preserved": true,
+    "deferred_global_ledger_unchanged": true,
+    "pending_review_untouched": true,
+    "new_plan_reports_metadata_match": true
+  },
+  "review_path": "reviews/review-RE-C254-r5.md",
+  "review_sha256": "dc622b295a098500f6dc56c7e77c1a2ca66db86655c00b73f3af48ca55ed7222",
+  "boundary_path": "runs/tk-journey-r7/boundary.json",
+  "boundary_sha256": "38d1895d9903026df8225b507a18d2bffdaf09bcf9e630e343142a8031b71542",
+  "boundary_recorded_utc": "2026-11-16T05:11:56.012579+00:00",
+  "source_sha256": {
+    "replay/input_play.py": "ec675432c33c1cae2593fcbf8a4abc7cade5d53e62f3fd8c9694b0162f746a26",
+    "tests/test_tk_journey_panel.py": "0a874b2480be21d6625cb600fbfd64d223980e15df4cf0d32e93a4b84e35497c"
+  },
+  "reviewed_screenshots": {
+    "01c-control-refused.png": "91c76818bedd575d995f25b1b589df84811075bb1e7f6bed8cc6da0da2ab04eb",
+    "06-priest.png": "eb6429be687b5dd08a534f54c447f6a423a0f43fa29c07c9db382b2c11105c1c",
+    "08-journal.png": "a24fd19420ca1e49dbb4c2ec1a792e6aa5855f4194f9e7712808164bc5251b28"
+  },
+  "parent_reported_tests": {
+    "gated_tk": "1/1 21.143s",
+    "narrow": "10/10 73.883s; default UI skip"
+  },
+  "acceptance": {
+    "1": "Supported bounded actual HUD/sink/W/timer consumer observations",
+    "2": "Finite PORT_ONLY route and five-field joins supported",
+    "3": "Restart/early-compose supported; exact Button pre-raise restoration, affected-model bracket and retained callback proof partial",
+    "4": "Partial: root cleanup still deferred until mainloop, post-setup focus not freshly gated, deterministic refusal unobserved"
+  }
+}

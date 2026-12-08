@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C271",
+  "revision": 2,
+  "recorded_utc": "2026-11-17T12:59:35.312066+00:00",
+  "method": "Read-only source/artifact/accounting/hash inspection; four target-panel PNGs visually inspected. No game/tests/builds/agents/git mutation.",
+  "checks": {
+    "stage_digest_matches_evidence": true,
+    "actual_thirteen_stages": true,
+    "all_panel_bounds_inside_work_area": true,
+    "same_player_scene_fault": true,
+    "all_named_readout_refusal_stage_pairs_equal": true,
+    "cleared_selection_not_old_row": true,
+    "two_complete_canonical_starts_reports": true,
+    "final_plan_archive_verbatim": true,
+    "final_reports_archive_verbatim": true
+  },
+  "acceptance": {
+    "1": "supported finite PORT_ONLY",
+    "2": "supported finite route/readout/presentation scope",
+    "3": "PARTIAL: cleared no-selection refusal does not submit a genuine old row; no nonempty actor-selector or all internal row-object identity claim"
+  },
+  "stages": {
+    "path": "runs/c255-acq-20261117T125510Z-10748-183900/commander-progression-shots/stages.json",
+    "sha256": "7d47c409c41caf938cb3be966bf3256b1b4e6dffdc2b3df9483319b4bd9a9963",
+    "count": 13
+  },
+  "observed_stage_pairs": [
+    [
+      "stale_after_handoff_before",
+      "stale_after_handoff_after"
+    ],
+    [
+      "open_page_take_before",
+      "open_page_take_after"
+    ],
+    [
+      "readouts_before",
+      "readouts_after"
+    ]
+  ],
+  "inspected_pngs": [
+    {
+      "path": "runs/c255-acq-20261117T125510Z-10748-183900/commander-progression-shots/03-p552.png",
+      "sha256": "db41f7f6192788c3f83de0e4f5f4ae26189ae86d0be072e0f364b7f2b2d8eaf3"
+    },
+    {
+      "path": "runs/c255-acq-20261117T125510Z-10748-183900/commander-progression-shots/05-returned-commander.png",
+      "sha256": "8c1f3c5a8608e98fe9312f841eb1006fc0b5f111af7d1e80d635633a187e0329"
+    },
+    {
+      "path": "runs/c255-acq-20261117T125510Z-10748-183900/commander-progression-shots/06-scalar2-repeat.png",
+      "sha256": "b12df5fa75031bde4dfa2bff880058e0acf22ef0c9899e4ce0536d8c3691563d"
+    },
+    {
+      "path": "runs/c255-acq-20261117T125510Z-10748-183900/commander-progression-shots/08-fresh-offer.png",
+      "sha256": "49cbf344328d41d4360188dbed6a31a752dbbfde5963ecdb20e6333fa1c0bd87"
+    }
+  ],
+  "source_pins": [
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "sha256": "8f18d44aedc17c9f694564175ea74fca8d60cceddc1f1d477d1c6b694bf7e91e"
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "dd3ba2d8b63f7df8eca4ea1cd0ca31d734db5ce9aa5d39fb607465821d5ae11a"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "1c6e4fce6f71f00ea057ca5c223baeabaf42c19fa6316e9298fb44569133afea"
+    },
+    {
+      "path": "replay/placed_checkpoint.py",
+      "sha256": "e017714c4559e2705b793ffdd9e2e81d952b006722723cdfbe80997ed69e2790"
+    },
+    {
+      "path": "replay/placed_session.py",
+      "sha256": "f193eb46228e6a567c56dc992df40b0ab9e780c0a444fdaf4b1a27e7f2c27340"
+    },
+    {
+      "path": "evidence/product-iteration-2089.json",
+      "sha256": "e955c4bb6843e56a2d1c7797127744e69109f8a799712ecbaf6fcf236f88bf2e"
+    }
+  ],
+  "starts": [
+    {
+      "iteration": 2088,
+      "iteration_id": "Iteration2088",
+      "cycle_id": "RE-C271",
+      "started_utc": "2026-11-17T12:46:47.343363+00:00"
+    },
+    {
+      "iteration": 2089,
+      "iteration_id": "Iteration2089",
+      "cycle_id": "RE-C271",
+      "started_utc": "2026-11-17T12:55:57.336932+00:00"
+    }
+  ],
+  "reports": [
+    {
+      "iteration": 2088,
+      "iteration_id": "Iteration2088",
+      "cycle_id": "RE-C271",
+      "outcome": "completed",
+      "body_sha256": "7bea42a5f71edf29622c78a99995ec51694d6dcee1f44ec73aa6bca45b43005a"
+    },
+    {
+      "iteration": 2089,
+      "iteration_id": "Iteration2089",
+      "cycle_id": "RE-C271",
+      "outcome": "completed",
+      "body_sha256": "f690d297ef9cde4a6275f9a881f6f22a578ce0b2f1cfa7729b7fff25f3758d24"
+    }
+  ],
+  "parent_reported_checks": {
+    "changed": "OK19.433s",
+    "narrow": "2 OK7.186s",
+    "full_suite": "not rerun per scope"
+  },
+  "optimization": "UNMEASURED",
+  "project_complete": false
+}

@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C273-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C273",
+  "next_cycle": "RE-C273",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2092,
+  "review_by_iteration": 2095,
+  "next_iteration": 2093,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2091,
+  "old_review_baseline": 2091,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2092,
+    2092
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2092
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "review_path": "reviews/review-RE-C273-r1.md",
+  "review_sha256": "89a93298dc0a3c2e9c44140dd03fc928922e83a2d529d646156b96ed1a8233d3",
+  "disposition_path": "reviews/archive/RE-C273/revision1-closure.json",
+  "disposition_sha256": "d2fb87a8032540b81d266db17be2c17171a91a91d45f9669661e37cd39ca6f1f",
+  "next_plan_sha256": "a8293c64123c96070a12ea760ec10d371144a8b9342b42dc4f81badc690dfb22",
+  "global_plan_sha256": "73e3b7860ac1e8ce47631427106aea9ddf2a5e2a126caba7175995cbdbeb8023",
+  "user_actions_sha256": "69c520539910267e58f9a4092783b7cf730c46ff1dd4197ba7a4b2d9558dd894",
+  "reports_sha256": "4716ff202aa33c46db62ded50d5bc6a4f0cae6f3a57fa6b11e4ce8acf012c9b4",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "137cc5067f6298042442bdeb76a21ba9491db65ae47e6b7857ee105c788978da",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C273/task-plan-r1.md",
+      "sha256": "3616b8e8ab6f7762e877bd90c343312218a13e926bfca26ce0b3c5c20f0aa33a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C273/iteration-reports-before-r2.md",
+      "sha256": "3fa638793d3c9f5b8e0bc94d1e6f0444016ea33a2cd11b21504981a2afe9f4a9"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C273/revision1-closure.json",
+      "sha256": "d2fb87a8032540b81d266db17be2c17171a91a91d45f9669661e37cd39ca6f1f"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C273/global-plan-before-r2.md",
+      "sha256": "872a4a447ec4367fa65ba23f134fe0643b7c2a4bc7e9149458b5b7eaead752b4"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C273-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "a979b1f669c509ca9940264a5ad8aeeb6074e05cc2763832fa2726170b438009",
+  "reviewer_verification_path": "reviews/archive/RE-C273/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "bf965c47452f0b540c8c0281227b212aada9ba7569cc74fd9d051e8c67447a1e",
+  "parent_required": "Independently verify actual bridge role/definition/success/actual usage/nonempty result; verify-revision then factual STATE/NEXT alignment and revise NOT activate/verify-transition. No reporter or reset. This receipt does not certify specialist execution.",
+  "recommended_state_alignment": "Keep Iteration2092/full STATE/lesson high-water. Append factual qualifications without canonical rewrite: generated widget pointer route supported PORT_ONLY; source-inferred hidden actor_choice mutation outside action rollback; recorded fault projection omits selection; actual delivered geometry/client bounds and complete post-priest earned comparison unretained. Sole NEXT RE-C273 r2/G2/N3 baseline2091/review_baseline2092, next2093/review by2095 before2096, cycle1of10; correct marker refusal selection and retain actual mapping/post-priest state, preserve fresh Restart. UNMEASURED/project_complete:false.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C273-r1.md",
+    "reviews/archive/RE-C273/task-plan-r1.md",
+    "reviews/archive/RE-C273/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C273/global-plan-before-r2.md",
+    "reviews/archive/RE-C273/revision1-closure.json",
+    "reviews/archive/RE-C273/reviewer-verification-r1.json",
+    "reviews/transitions/RE-C273-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C273-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-17T13:40:23.915188+00:00"
+}

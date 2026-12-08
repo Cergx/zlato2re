@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C337",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2217,
+  "review_baseline": 2217,
+  "review_budget": 4,
+  "iteration_range": [2218, 2218],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2218],
+  "final_interval_iteration_ids": [2218],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2218": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: the earned cave-side Commander reply commits scalar2 and preserves owner and P551 progress. Exact schema22 Save/held Load, reached refusal/retry and same-process graphical resume reopen page 7649. Independent GUI startup, complete desktop gating and the focused previous-profile consumer check remain unverified.",
+  "criteria": {
+    "1": "Supported at the bounded PORT_ONLY scope: ordinary live Commander Go and offered 7645 close with both expected scalars and original owner rows.",
+    "2": "Partial: 2694-byte exact document, differing-XY held Load and same-process graphical resume observed; origin stored and installed by source, no Restart check or distinct GUI process.",
+    "3": "Partial: distinguishing wrong-entry refusal and actual Player-preparation refusal followed by same-file success; older l10_2 return branch retained by source only."
+  },
+  "limits": "Generated/invoked Tk. Full foreground/focus/pump/capture envelope incomplete. No physical input, native/captured parity, debt quest, general world save or measured optimization.",
+  "review_path": "reviews/review-RE-C337.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C337/task-plan-r1.md", "sha256": "3784bc87bafb0ddd07d0efbcd552ab8924bba05244621e88afe5f649d547ef4d"},
+    {"kind": "reports", "path": "reviews/archive/RE-C337/iteration-reports.md", "sha256": "3cbc6af348a51a058c5e07b0ef5c5e38c3ae772ef53f2ef6b6b8ad7205de5ef8"}
+  ],
+  "successor": {"cycle_id": "RE-C338", "revision": 1, "baseline_iteration": 2218, "N": 4, "type": "Connected Journey checkpoint switching", "global_milestone": "G5"}
+}

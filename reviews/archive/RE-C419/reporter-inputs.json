@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C419",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the RE-C419-to-RE-C420 transition, aligns STATE and activates RE-C420. Parent supplies a fresh recorded_utc; verify and acknowledge the RE-C419 block before begin2471.",
+  "inputs": [
+    {"path": "reviews/review-RE-C419-r1.md", "sha256": "93bd96e6b3f260ee0beaf6c02f06b430bdd8ac90576166549c27270d9cdd97f6"},
+    {"path": "reviews/archive/RE-C419/task-plan-r1.md", "sha256": "7ead5c3339b0b7fe9a0cda72824c9c396548222262f69a90698a466a3ad45fd5"},
+    {"path": "reviews/archive/RE-C419/iteration-reports-r1.md", "sha256": "7b77b926675d39d405764c95420f5f7d7db2f106560b38a53965b58450d8fe09"},
+    {"path": "reviews/archive/RE-C419/closure.json", "sha256": "052b393c484789558bc0d8b1958787ae600211daf6a11eefdd40aefaefc97a99"},
+    {"path": "evidence/product-iteration-2468.json", "sha256": "845e47d8ed035186e16f6bcdd9e5778c5ca81fa3c5a5f4d2029ea66d7dc05213"},
+    {"path": "evidence/product-iteration-2469.json", "sha256": "2e6da2547e63c281f357ba56a94dcc22814854de583b96a2778870e336512b3a"},
+    {"path": "evidence/product-iteration-2470.json", "sha256": "a42b27b441215089ac3df920faf4b055314dadb4d662da638699ec6acfb17a7b"},
+    {"path": "runs/iteration2468-c419/finish-body.md", "sha256": "1f0b7eb0cf721e0f917e27c873bbaf67a9896aec4cbaa373b82b29fcda05583e"},
+    {"path": "runs/iteration2469-c419/finish-body.md", "sha256": "ebebf0c62a07a1a00cadd37c2843f908ec967a2d672a5599076b6f5124cfb87b"},
+    {"path": "runs/iteration2470-c419/finish-body.md", "sha256": "5a42137b3609e338c5a9485b95c267fe8db05a6e5c81623024c4a1ca2e254bff"},
+    {"path": "runs/iteration2470-c419/manifest.json", "sha256": "8c7bca37a34e77fd89fa6172eca2308f7f5eab27cc97e577f8202e847acd988e"},
+    {"path": "runs/iteration2451-c411/manifest.json", "sha256": "f607a090bce9f72830d963dded65c50679f8397400ddb1760036b58c5195056c"},
+    {"path": "runs/iteration2465-c417/manifest.json", "sha256": "992657a722cbee309a8df0ce1401c1cb3b0ac3abf2eb6529c602fa96268dfee7"},
+    {"path": "runs/iteration2454-c413/manifest.json", "sha256": "19bccc7114ac5073d4cec725a9f4fd4bb77b5084b7eab07a15c3c98e068292c1"},
+    {"path": "replay/input_play.py", "sha256": "59ec8b24c719f0df8a71e1d7a248fc3144c56066ffe9ee9692ab941a096742fc"},
+    {"path": "replay/placed_session.py", "sha256": "8f996e68fc973c5e7522fc4efb9a58f7cf73196ed0fe3c496d79363ec87ac2ee"},
+    {"path": "replay/placed_terminal.py", "sha256": "72e3ce72f6ab0df1553abb90297582c60ae8a73a3ed84654cfef6ee614f9e0d9"},
+    {"path": "tests/test_c395_destination_context.py", "sha256": "f81e11e8a7060912ff237731e21c8cf7254ad694dae0026da3f3ae6d57608d26"},
+    {"path": "tests/test_c415_tk_schema28_w.py", "sha256": "6d6a27cdb2c72dad14ca3faf7c47529f0fd7760c82f21b70dfeca1320852bc28"},
+    {"path": "tests/test_c413_ordinary_walk_p333.py", "sha256": "441eb2e739c1509c8c1262fc4ba7101ccfc5efc3f237a56dece12ffbe94cf153"},
+    {"path": "tests/test_c419_joined_consumers.py", "sha256": "1b4bbafd54d5dffa3ddb245ee31e583d79da2a6f51c868cf3637769d447a7438"}
+  ],
+  "required_report_content": [
+    "RE-C419 final r1 CLOSED PARTIAL (PORT_ONLY); canonical partial starts/reports2468-2470 count (3/10); link reviews/review-RE-C419-r1.md.",
+    "Goal: one returned-result contract across ordinary, Journey and CLI reply consumers. Actual result: ordinary records placed_reply_calls/placed_reply_result and returned-relation status; the ordinary test binds emitted keys10721/4649 and observes the exact close; production Journey uses commit_placed_reply and retains returned close/count/result with preparation rollback; the independent CLI child prints the exact relation. Recorded checks, not rerun: harness 1 OK57.906s; combined focused 3 OK57.060s.",
+    "First missing predicate: no independent assertion proves each actual bound handler ran exactly once and returned the retained record. C395 asserts only product counter >=3; C415 does not assert Journey reply_calls/last_reply_result; C413 observes output without handler cardinality. Complete declared-state field allowlists, saved/checkpoint pre/post bytes and named viewer preparation-refusal/same-control retry also remain unproven.",
+    "Fresh runs/iteration2470-c419/manifest.json SHA 8c7bca37a34e77fd89fa6172eca2308f7f5eab27cc97e577f8202e847acd988e joins three child argv/return codes/stdout/stderr and seven hashes, not the required nested manifests, complete state/byte joins, widget/source-key mapping or exact handler records. C395/C415/C413 still overwrite runs/iteration2451-c411/, runs/iteration2465-c417/ and runs/iteration2454-c413/; current SHA values are f607a090bce9f72830d963dded65c50679f8397400ddb1760036b58c5195056c, 992657a722cbee309a8df0ce1401c1cb3b0ac3abf2eb6529c602fa96268dfee7 and 19bccc7114ac5073d4cec725a9f4fd4bb77b5084b7eab07a15c3c98e068292c1. Preserve current bytes; do not reconstruct history.",
+    "No new gameplay route or save schema was added. No physical pointer, native/captured parity, open-page Save, generalized world save, persistent tribe-state model, P55/Vega/Konal, quest/Diary installation, commerce, combat or measured optimization. C414 broader matrix and native parity stay parked. RE-C420 r1/G5/N3 next proves exact call/result, complete state/byte preservation, named preparation refusal/retry and fresh joined provenance. No user action; optimization UNMEASURED.",
+    "G5 and the whole project remain PARTIAL/incomplete."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C419-to-RE-C420.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

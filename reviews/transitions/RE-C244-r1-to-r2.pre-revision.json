@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C244",
+  "current_revision": 1,
+  "next_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    2018,
+    2019,
+    2020
+  ],
+  "baseline_iteration": 2017,
+  "old_review_baseline": 2017,
+  "review_baseline": 2020,
+  "review_budget": 3,
+  "iteration_range": [
+    2018,
+    2020
+  ],
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C244/task-plan-r1.md",
+      "sha256": "9ce048bd4d1f25876457fd6c3a6952bcb4b4db898caf3797411418d3c0b12683"
+    },
+    {
+      "path": "reviews/archive/RE-C244/iteration-reports-before-r2.md",
+      "sha256": "f1f774003f044838a0e89e8a4636261ef4593696e788891c269818ba76f6d283"
+    },
+    {
+      "path": "reviews/archive/RE-C244/global-plan-before-r2.md",
+      "sha256": "c62eaf6de69e67fe78e2e0d2436a877dc1a2cf672436fdc1853dd849dc64a9b3"
+    },
+    {
+      "path": "reviews/archive/RE-C244/user-actions-before-r2.md",
+      "sha256": "e5f006060ceee5a294668656929e80cba7f1e73913df50590508d016e7a73530"
+    }
+  ],
+  "untouched_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "629460c9561153c2f6f9046ef23daab432e64d889eb19101b90135f27624a97b",
+    "reviews/workflow-status.json": "dfa0bb6ef121a9330cc978e3907f39fb21da166c83e26f871d7aa034fd87071b",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "68980b4bbd187cd2b09c46fcffd597d464100dec0f94df2c12a34220c135c0b5",
+    "replay/placed_session.py": "316588c95a9ec7d5f78bb689c10e71184ca451e4e6425ebe155ed4eee2de6e95",
+    "replay/placed_terminal.py": "fb9d84ddfe4b28f01400354369a25a9179ecdf0632cb27fbe41e122417030b65",
+    "tests/test_native_diary_root_group.py": "b1fc857fdb868dc44ffdd9210a439a03038ce550b60233fe49c679f76facb388",
+    "evidence/product-iteration-2018.json": "ba1307baf0a58d8d751a155058d9d60209d24af4885dc6d1b65706865ea0c529",
+    "evidence/product-iteration-2019.json": "17aab848e92a0978808d91007b6f89c061bcd0364c19b87dbb3cd1becdf7b989",
+    "evidence/product-iteration-2020.json": "5ae19316f2184deed47c7225a45cb8c93e1b1f8534061c7798b95f62de90d967"
+  },
+  "recorded_utc": "2026-11-15T10:58:16.206750+00:00"
+}

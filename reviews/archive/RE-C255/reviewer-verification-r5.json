@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-16T07:16:41.109947+00:00",
+  "scope": "Read-only source/artifact joins and two retained PNGs; no runtime/tests rerun",
+  "acquisition": "runs/c255-acq-20261116T071156Z-11572-964400",
+  "document_bytes": 2871,
+  "document_sha256": "0401d1cc5174b27c992c3200aa1ab0e086b6579281eef059ad44e318c3b0b56c",
+  "explicit_document_identical": true,
+  "joins": {
+    "arrival_state": true,
+    "loaded_state": true,
+    "priest_state": true,
+    "passive": true,
+    "post_priest": true,
+    "writer_refused": true,
+    "restart_after_save_state": true,
+    "restart_state": true
+  },
+  "acquired_utc": "2026-11-16T07:12:17.661116+00:00",
+  "source_findings": {
+    "pairing": "179-183 explicitly invokes writer if pair absent; reader-alone reported1/1; name remains test_zz but no alphabetical execution dependency",
+    "preflight": "405-411 validates boundary/document before play809/root creation; unique exist_ok=False directory",
+    "remaining": "565-566 if exists/os.unlink remains after assertFalse563: unreachable; evidence2057 removal claim false; not a fixed external/canonical input"
+  },
+  "visuals_inspected": [
+    "resume-shots/01-resume-destination.png",
+    "save-shots/10-fresh-play.png"
+  ],
+  "limits": [
+    "PORT_ONLY",
+    "callbacks/widgets not physical input",
+    "same-process second fitted play launch",
+    "Inventory/Journal text",
+    "full suite unrun",
+    "UNMEASURED"
+  ]
+}

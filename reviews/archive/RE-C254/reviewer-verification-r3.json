@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "read_only_strategic_artifact_verification",
+  "cycle_id": "RE-C254",
+  "revision": 3,
+  "decision": "revise_approach",
+  "checked_utc": "2026-11-16T04:58:21.614616+00:00",
+  "verification_scope": "Selective retained source, screenshots, boundary JSON, immutable preimages and revision accounting; no game, debugger, tests, builds, formatter, agents, staging or commits.",
+  "checks": {
+    "archives_byte_identical": true,
+    "canonical_start_report_tail_byte_identical": true,
+    "all_three_starts_reports_preserved": true,
+    "old_global_history_bytes_preserved": true,
+    "deferred_global_ledger_unchanged": true,
+    "new_plan_reports_metadata_match": true,
+    "pending_review_untouched": true,
+    "cycle_not_closed": true,
+    "reporter_not_requested": true,
+    "boundary_five_field_progress_equal": true,
+    "boundary_refusal_projection_equal": true,
+    "restart_diary_null_rows_empty": true
+  },
+  "review_path": "reviews/review-RE-C254-r3.md",
+  "boundary_path": "runs/tk-journey-r3/boundary.json",
+  "boundary_sha256": "843d1977c96a414b3d8b9aae6bfac7a1b4c4214b304b68af133970888f7669e7",
+  "reviewed_screenshots": [
+    "01b-choice-refused.png",
+    "05-refused.png",
+    "05-arrival.png",
+    "06-priest.png",
+    "08-journal.png"
+  ],
+  "parent_reported_tests": {
+    "gated_tk": "1/1 17.247s",
+    "narrow": "10/10 68.889s; default UI skip"
+  },
+  "acceptance": {
+    "1": "partial: parent HUD and clock bypass remain",
+    "2": "finite PORT_ONLY supported",
+    "3": "bounded recovery/restart supported; staging partial",
+    "4": "partial: pre-effect gate ordering/refusal cleanup incomplete"
+  }
+}

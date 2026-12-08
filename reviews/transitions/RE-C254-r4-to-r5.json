@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C254-r4-to-r5",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C254",
+  "next_cycle": "RE-C254",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2046,
+  "review_by_iteration": 2049,
+  "next_iteration": 2047,
+  "current_revision": 4,
+  "next_revision": 5,
+  "baseline_iteration": 2042,
+  "old_review_baseline": 2045,
+  "old_review_budget": 3,
+  "iteration_range": [
+    2043,
+    2046
+  ],
+  "revision_iteration_range": [
+    2046,
+    2046
+  ],
+  "cycle_started_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2043,
+    2044,
+    2045,
+    2046
+  ],
+  "review_path": "reviews/review-RE-C254-r4.md",
+  "review_sha256": "d68326bbbb89bf6d1281ef2d008f14849d28d73589a70a8bdf668c9f662779bc",
+  "disposition_path": "reviews/archive/RE-C254/revision4-closure.json",
+  "disposition_sha256": "0790b6bf50cd31122dcecadcf9d1c8a39d1cf9e599f7049892e21979d54c8458",
+  "next_plan_sha256": "a48a83d4d38fbcaf83f972fa7ed03de7011613f58f7a74d1a634acb576d530cb",
+  "global_plan_sha256": "37d4d9ff213945925b8aff5f4afb13ea2716bb5088b33bc64e63e3a140906c22",
+  "user_actions_sha256": "a7bb7f6d16256725d134a17118e06601bf4a790094289f36514f556e5f9dae41",
+  "reports_sha256": "822c59817c930752dc7c7a036a04dc2d6758e96de567b586cbaa41708bbda151",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "11762f9c9ac59bb538df1b3c74b640251848d8a17a8d5b684e773c2dfa8661cd",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C254/task-plan-r4.md",
+      "sha256": "ccd16e658154b06779dfd98669dd56f255ca23238852d99e7d37c861429e56dd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C254/iteration-reports-before-r5.md",
+      "sha256": "737f180155e8db7b70730f7eac0428a8ccbcbef747ad162026136a9cea6357eb"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C254/revision4-closure.json",
+      "sha256": "0790b6bf50cd31122dcecadcf9d1c8a39d1cf9e599f7049892e21979d54c8458"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "preimage",
+      "path": "reviews/archive/RE-C254/global-plan-before-r5.md",
+      "sha256": "38cb022d2ab436331f4e4ac1c2c878330927a129ccb77378261daca850f45681"
+    },
+    {
+      "kind": "preimage",
+      "path": "reviews/archive/RE-C254/user-actions-before-r5.md",
+      "sha256": "4dfcf7d0a3f6ccdec5fb3b47d9a71348f47018c2d70cd59089fd8fb4617cfff0"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C254-r4-to-r5.pre-revision.json",
+  "recovery_sha256": "b3e26496e4a16a9bee22f5910a11bd582227983e5a81890e7cd7b6445ae06daa",
+  "reviewer_verification_path": "reviews/archive/RE-C254/reviewer-verification-r4.json",
+  "reviewer_verification_sha256": "16fa1d4a584ee6bd05ac3c87fff0f8b5c0e6630a9b27b19cfb470c9931cdb600",
+  "preservation_verified": {
+    "archives_byte_identical": true,
+    "canonical_start_report_tail_byte_identical": true,
+    "all_four_starts_reports_preserved": true,
+    "old_global_history_bytes_preserved": true,
+    "deferred_global_ledger_unchanged": true,
+    "new_plan_reports_metadata_match": true,
+    "pending_review_untouched": true,
+    "cycle_not_closed": true,
+    "reporter_not_requested": true,
+    "boundary_five_field_progress_equal": true,
+    "boundary_refusal_projection_equal": true,
+    "restart_diary_null_rows_empty": true,
+    "current_boundary_differs_from_r3_reviewed_hash": true
+  },
+  "parent_required": "Independently verify specialist bridge exact role/definition/identity/success/actual usage/nonempty result and verify-revision; align factual STATE2046/full searchable history/lesson high-water/sole NEXT and append corrections, then revise NOT activate. No reporter. This receipt does not prove role execution.",
+  "recommended_next": "RE-C254 r5/G6/N3 next2047/review by2049 before2050: finish SAME ordinary acceptance boundary. Repair existing root-to-cleanup gate before desktop launch; actual HUD/old sinks/Player/tick consumer observations and one reached nonempty offered-control preparation refusal/exact restoration/immediate identical played retry, one held fitted route in new directory. No new game content or full suite.",
+  "recommended_state_corrections": "Keep Iteration2046 COMPLETED, not cycle accepted. Four starts2043\u20132046, late2043 disclosed; cycle4/10, six remaining; final r4 interval1/3. Source HUD/sink/clock exclusions and detached choices fixed; caller regression still absent, compose fault before control preparation with empty old exit choices. Root/focus before fresh check, cleanup late, entry mutation ungated. Current r3 boundary05:01:23Z/idle3882.359\u20133899.484 overwrote previously reviewed04:51:43Z body; preserve current bytes and do not invent restoration. boundary.source expectations and evidence11:05Z are not source/acquisition proof. Preserve canonical reports/evidence; append correction.",
+  "limits": [
+    "PORT_ONLY; widgets/direct on_key not physical/native input; Inventory/Journal text readouts",
+    "No native input/landing/collision/timing/audio/world-save parity; no whole milestone/project completion",
+    "Optimization UNMEASURED; reviewer no research/game/debugger/tests/build/formatter/agents/git mutation",
+    "C248/C252/C253 and all prior verdicts unchanged",
+    "No user-only prerequisite; STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP"
+  ],
+  "recorded_utc": "2026-11-16T05:08:04.106682+00:00"
+}

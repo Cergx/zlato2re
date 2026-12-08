@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C392",
+  "kind": "cycle_result",
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C392-to-C393 transition, aligns STATE and activates C393. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C392 block before begin2402.",
+  "inputs": [
+    {"path": "reviews/review-RE-C392-r2.md", "sha256": "ec2624b75b1891a2a98a2da2bf1df66a2e85646b5e616193b862a412636549f3"},
+    {"path": "reviews/archive/RE-C392/task-plan-r2.md", "sha256": "44a20ad5b68835fa557b24f7e110f0390ef4e92ec3a8bb62fa331aac16c553ad"},
+    {"path": "reviews/archive/RE-C392/iteration-reports-r2.md", "sha256": "026e2370900149ee40a2435c781e7c4b3c2c1142907953ed407cf85330728159"},
+    {"path": "reviews/archive/RE-C392/closure.json", "sha256": "5a833dc8fd515c3b0cb105cd0e1b00d178b77ee072e333c281f9d436875f76e1"},
+    {"path": "evidence/product-iteration-2400.json", "sha256": "23b2a019c6bbdf85f6a54f63f524516b73252296519c4ba8dc41fa52cc2e3c18"},
+    {"path": "evidence/product-iteration-2401.json", "sha256": "0042d8c1be5834400bef2f711dba877cfbf1e7dd2bb89c89831cda90a6fe9f51"},
+    {"path": "runs/iteration2400-c392/finish-body-r1.md", "sha256": "1ab41d0507d38216e0ffac281508cfa937f2f7b6b5e340c7d33a7571d720984f"},
+    {"path": "runs/iteration2401-c392/finish-body-r2.md", "sha256": "7a6277067e8ddcbfc25e06bd498e33c5890f5dee93e6ddbadf08db72bebe5381"},
+    {"path": "tests/test_c392_t38_receiver.py", "sha256": "c84fd054ad78d7d7ed15a09f5db1028e35ab85150b67a61fda2f8768c85ab991"},
+    {"path": "tests/test_travel.py", "sha256": "2e76a347f46b695bee91fa697580084121884a7639f8a0df75c03004b23ec59c"},
+    {"path": "replay/travel.py", "sha256": "62ca82a934db3a2bedc8c70de869f81d584aabc37105055c4426b184960c1192"},
+    {"path": "replay/input_play.py", "sha256": "9e68efe5b618c13ce65d661e2e8d44a1fc931b744e502d972e4f85597d67ee93"}
+  ],
+  "required_report_content": [
+    "RE-C392 final r2 CLOSED PARTIAL (PORT_ONLY): canonical partial starts/reports2400–2401 at2/10; final interval2401,1/2; link reviews/review-RE-C392-r2.md. No failed, interrupted or unfinished start remains.",
+    "The exact packaged domain is retained: tg_exit_L3_2.scr → L3_1_T38_transfer → TDSC (5,38,2343,490,17), rectangle [2343,490,88,88], 4159 active strict-interior pixels and trigger_38.csx SHA1f8f2af1.... Parser ordinal29 is not a runtime object ID; the Client bridge remains prior static evidence.",
+    "R1 recorded one focused test OK0.491s. R2/2401 rechecked owner pid7936, no STOP, idle3866s and slot3 SHA b5aaab2d..., but no owned in-tree GoldenLand target was foreground, so no launch, foreground change, pointer movement, input or capture occurred. Live receiver identity, T38 activation, L3_2 arrival and actor landing remain unobserved.",
+    "State the correction explicitly: r2 did not fix the pre-launch gate. Evidence2401 and tests/test_c392_t38_receiver.py:56-63 still require an owned target to be foreground before launch, although target identity/foreground are post-launch predicates. This repeated local harness defect is not native-route absence and needs no user action.",
+    "Production replay/input_play.py:4525-4543 still performs only a resource-level l3_2 scene switch and sets player=None; tests/test_travel.py observes scene/entry/lightmap only. The port arm did not start. Assignment context: HEAD921f18021b; evidence validator0 failures over2730 files.",
+    "Say explicitly that no gameplay was added and no product code changed. PORT_ONLY/static/zero-effect gate evidence only; no native/captured/graphical parity, physical pointer, screenshot, actor-retaining port transition, generalized travel/save, installed quest/Diary, P55/Vega/Konal, commerce, equipment/combat or optimization. Optimization UNMEASURED. G4 and the whole project remain PARTIAL/incomplete.",
+    "RE-C393 r1/G4/N2 is the successor: baseline/review baseline2401, next2402, review by2403. Integrate and verify only the exact PORT_ONLY L3_1→L3_2 consumer with a packaged-mask active point, L3_2_e_L3_1 (24,154,7), non-null supported Player and pre-mutation wrong/unknown/stale/blocked refusals. Native parity remains parked; no native launch/input/capture. No user action is required."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C392-to-RE-C393.json"
+}

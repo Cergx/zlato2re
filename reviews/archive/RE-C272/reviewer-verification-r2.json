@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C272",
+  "revision": 2,
+  "recorded_utc": "2026-11-17T13:23:54.726655+00:00",
+  "method": "Read-only source, retained artifacts, two actual target PNGs, hashes, accounting and workflow status. No game/tests/builds/agents/git mutation.",
+  "artifacts": [
+    {
+      "path": "runs/c255-acq-20261117T131943Z-15948-158100/returned-commander-shots/stages.json",
+      "bytes": 54267,
+      "sha256": "e92740d9119fd7ac3fa7bfcb7c7212f4a08079e1b373b258edcf19982b9dd3bc"
+    },
+    {
+      "path": "runs/c255-acq-20261117T131943Z-15948-158100/returned-child.json",
+      "bytes": 4640,
+      "sha256": "f355e2e6b95d54aa12e64ca6a51cf4a34f3ed351730b7f27770e5aca9237b5ad"
+    },
+    {
+      "path": "runs/c255-acq-20261117T131943Z-15948-158100/returned-a.json",
+      "bytes": 1821,
+      "sha256": "a1d7ba4b01e48911807cdf3996955a9f35822d46c5a71feb23ea49fa478c7963"
+    },
+    {
+      "path": "runs/c255-acq-20261117T131943Z-15948-158100/returned-b.json",
+      "bytes": 1821,
+      "sha256": "1a0af34be5dc6ee636f85fe085459809cf814dc9a138f7b392e7641705fde167"
+    }
+  ],
+  "parent_stage_count": 12,
+  "declared_pairs": [
+    {
+      "before": "before_writer",
+      "after": "after_writer",
+      "equal": true
+    },
+    {
+      "before": "open_page_before",
+      "after": "open_page_after",
+      "equal": true
+    },
+    {
+      "before": "open_page_save_before",
+      "after": "open_page_save_after",
+      "equal": true
+    },
+    {
+      "before": "before_reader",
+      "after": "after_reader",
+      "equal": true
+    }
+  ],
+  "live_before_reader": {
+    "L12_Colonel_povtor": 1.0
+  },
+  "loaded_after_reader": {
+    "L12_Colonel_povtor": 2.0
+  },
+  "child_pid": 1124,
+  "child_stage_projection_equal": true,
+  "retained_limits": [
+    "fail_decode4542-4545 calls real decoder then restores before raise; decoded result discarded and no input bytes/digest or decoded scalar record retained. B path and its immediate bytes are checked in source, not stored in stage JSON.",
+    "actor_selector retains values/index, not get(); selected_actor is derived from session.target, not panel actor_choice. No session/owner/presentation/delivery object identities or closed_view/last_reply/published/last_clear_header receipt observations. Presentation/delivery values are not object identities.",
+    "Child has passive Inventory status and helper owner arrays after7650, but no actual Inventory readout after7650."
+  ],
+  "acceptance": {
+    "1": "supported finite PORT_ONLY",
+    "2": "substantive distinct GUI continuation/readability supported; post-continuation Inventory agreement absent",
+    "3": "PARTIAL: reached B decode/immediate retry and four expanded equal stage pairs supported; specifically requested payload/receipt/selection record incomplete"
+  },
+  "optimization": "UNMEASURED",
+  "project_complete": false
+}

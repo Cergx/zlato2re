@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C274",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "recorded_utc": "2026-11-17T14:11:38.667744+00:00",
+  "dispatch_only_after": "Parent verifies actual bridge/transition, aligns factual STATE and activates NOT revises; ONE verified C274 @task reporter BEFORE C275 substantive work. Parent supplies fresh recorded_utc, not archive timestamp.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C274-r2-close.md",
+      "sha256": "5011f7d886f364001d52f75f8be3c51fc3a9b957cc3614b634dcc0d291a1ff9f"
+    },
+    {
+      "path": "reviews/archive/RE-C274/closure.json",
+      "sha256": "a881ab85179fd2af61ff9842bb639412b59c24cda2de9ff635efeb26fc464ee0"
+    },
+    {
+      "path": "reviews/archive/RE-C274/task-plan-r2.md",
+      "sha256": "ef4b2170d27ce1a25a073473fa68a44fad47ddd5183a51e5d272eca82cf2a6cb"
+    },
+    {
+      "path": "reviews/archive/RE-C274/iteration-reports.md",
+      "sha256": "278226ef0a3efc8a87cc57cfefbb22b4ff2f4c70a1d42245549a962adbabe945"
+    },
+    {
+      "path": "reviews/archive/RE-C274/reviewer-verification-r2.json",
+      "sha256": "91ee1640bea210844198a03385a972c54deab679d4f7e328d23cd37bcad36f01"
+    },
+    {
+      "path": "evidence/product-iteration-2094.json",
+      "sha256": "ee505920d542b706b3e415c3dc6c459adfd29b2a1e8588740d283afdf93ba1fc"
+    },
+    {
+      "path": "evidence/product-iteration-2095.json",
+      "sha256": "c7e3c070b91a7222ef1037b3b816b9fec378e1500c2c6a8a03005260937d8b18"
+    }
+  ],
+  "facts": [
+    "PARTIAL: original1–3 finite pointer-exit journey supported PORT_ONLY, including real destination-Player preparation recovery with nonblank selector and immediate identical retry; original4 actual-selector/presentation comparisons for outside/ambiguous/stale and full diary/identity joins unretained. Close now, no extension or renamed proof finalizer.",
+    "Two COMPLETED2094–2095 starts/reports preserved verbatim; late2095 begin retained; final interval1of3/cycle2of10/eight unused ceiling starts. R1 not separate cycle close.",
+    "Generated Label Button-1 crosses l1_3→l1_2→l1_1, Kotar earned owner/road requests/diary, priest current reply, guardian scalar3; actual Inventory/Journal and Restart/fresh12711 supported PORT_ONLY.",
+    "Real l1_2 Player construction completes body then exact Player.__init__ restored before raise/before install; product rollback preserves genuine nonblank exit index0/value and retained receiver projection; immediate identical pointer retry succeeds.",
+    "Original4 remains partial: outside/ambiguous/stale compare print_inspect only; root summaries omit full diary rows/date; choice frame/marker identities absent; requests live alias. No corruption alleged, no canonical rewrite or prior PARTIAL promotion.",
+    "NEW C275 r1/G2/N4 baseline2095,next2096/review by2099: current-scene ground clicks execute existing bounded cardinal planner/Player/walk_run, then current marker/offered dialogue/readouts/Restart. Not old-proof finalization/native navigation.",
+    "Parent scenario19.396s/affected three73.525s, full not rerun. Reviewer read-only artifacts/source/10 stages/two equal expanded pairs/two PNGs and archive hashes only; no runtime/tests/builds/agents/git mutation. UNMEASURED; project_complete:false; no user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C274-r2-to-RE-C275.receipt.json"
+}

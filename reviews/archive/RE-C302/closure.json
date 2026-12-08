@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C302",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2165,
+  "review_baseline": 2166,
+  "review_budget": 1,
+  "iteration_range": [2166, 2167],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2166, 2167],
+  "final_interval_iteration_ids": [2167],
+  "cycle_hard_max": 10,
+  "late_begins": [2166],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2166": "completed", "2167": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: the actual P55 trade reply auto-opens the person-bound read-only resource. Page22 refusal and dismissal lifetime were repaired; the tested post-close boundary was the shared panel refresh, not the required successful same-level Step. No further C302 proof-only start.",
+  "criteria": {
+    "1": "Supported on the finite P55 route: actual offered 4293 opens its owned window; installed person/reference and visible ranges checked, the exact visible identity header is source-inspected.",
+    "2": "Partial: page1/page21/global417 and page22 refusal with identical detail, Previous to page20, close/shared refresh/explicit reopen and return/Restart supported. The post-close Step was not invoked; exact post-refusal selection/Next are source-supported. No post-reopen status pair.",
+    "3": "Supported at the reached resource-load edge: inspected Hero/policy and live offer preserved, same-offer retry succeeds; full progress comparison not acquired. Two narrow terminal checks passed as reported."
+  },
+  "limits": "PORT_ONLY; graphical 36.869 s and terminal 4.170 s are scoped durations, not a benchmark. No real audio, native/captured parity, stock, prices, purchase/sale or transfer. No earlier verdict promotion.",
+  "review_path": "reviews/review-RE-C302-r2-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C302/task-plan-r2.md","sha256":"5939355b3494887fce70430bc00b0df3883d174e21eb55874346c1e20341adae"},
+    {"kind":"reports","path":"reviews/archive/RE-C302/iteration-reports.md","sha256":"3d0af25b5b47d564a44d69f7e34bf3a1b39f22a4804eddcc6519dce5849733ed"}
+  ],
+  "successor": {"cycle_id":"RE-C303","revision":1,"baseline_iteration":2167,"N":3,"type":"Scene exit-marker approach and travel"}
+}

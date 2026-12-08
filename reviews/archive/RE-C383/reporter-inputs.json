@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C383",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C383→C384 transition, aligns STATE and activates C384. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C383 block before begin 2366.",
+  "inputs": [
+    {"path": "reviews/review-RE-C383-r1.md", "sha256": "682e338d99538cda29147ff1afce25194724f2d1ada339b89a715dc9a81d9132"},
+    {"path": "reviews/archive/RE-C383/task-plan-r1.md", "sha256": "3f39ed72fd8541152a520fd713768b736937e036544b3e6d6cbfae65cf1edfaa"},
+    {"path": "reviews/archive/RE-C383/iteration-reports-r1.md", "sha256": "073f6afa576bf43445b67b03ccd402446aa2742b83648cca9e8e52be82c513ec"},
+    {"path": "reviews/archive/RE-C383/closure.json", "sha256": "f4d40a9d731dc62b087abb08b306b81f09d817b841efee6fc1b3b8db0ee049ba"},
+    {"path": "evidence/product-iteration-2363.json", "sha256": "04c859fcc94ebe7f83bab8dc86bc01ce18220ca794270fa365dba07e0d85c738"},
+    {"path": "evidence/product-iteration-2364.json", "sha256": "0a4f93df09fee51052688f94be31637e7ab72d73b420039d157558683f680e5a"},
+    {"path": "evidence/product-iteration-2365.json", "sha256": "afb94fe8957c7831314f12bf55a2626420a5d431448e67a4af4eb45965e9e0ca"},
+    {"path": "runs/iteration2363-c383/finish-body-r1.md", "sha256": "b36c2caeaaa7bb95d028a6325592a9248f491dcc9bd011a9daec8bb48274de2a"},
+    {"path": "runs/iteration2364-c383/finish-body-r1.md", "sha256": "ca13f980c145da3be74f66a5b1b6d0669ce0626eb4e14eff05302b60127cf600"},
+    {"path": "runs/iteration2365-c383/finish-body-r1.md", "sha256": "763faf3ccfe99325b0243522bdb8ea5a4fe65f11b82b721aa4446567383a5b92"}
+  ],
+  "required_report_content": [
+    "RE-C383 final r1 CLOSED PARTIAL: three canonical partial starts/reports 2363–2365 at 3/10; final interval 2363–2365, 3/3; link reviews/review-RE-C383-r1.md.",
+    "Schema27 binds the exact closed post-12873 palace-cave state L21_2_e_L10_2_1 at (3906,2914), L06=41/L11=2/L12=2/L13=1, Hero 812x995+532x1, sole P543 MON5 and ordered P251 requests; byte-stable round trip and schema23 refusal are proven.",
+    "An ordinary paid2 child saved 3242 bytes; held and distinct fresh readers resumed and played Commander 7649→7651 with only Colonel 2→1. Four document mutations refused while the valid file remained byte-identical.",
+    "Production Journey controls are wired and py_compile plus 32 affected tests passed in 191.451s, but the declared background-safe graphical child was not invoked. Foreground Orca refused real Tk before input; no graphical earned Save/resume/continuation or native/captured parity exists.",
+    "No open-page Save, generalized world save, Vega/Konal, amulet/quest installation, commerce or optimization measurement was added. Optimization is UNMEASURED.",
+    "RE-C384 r1/G5/N3 is a new ordinary-terminal outcome: exact schema26 for both closed post-8390 branches, held/fresh resume and no-regrant Commander continuation. C380 remains CLOSED PARTIAL at 8/10 and its starts do not transfer.",
+    "Parent-recorded final evidence: HEAD ff874627a8, validator failures 0 over 2694 files, canonical stripped-text finish-body SHA 4e7cf534ed28fe253534e2d7b17edff53872c7c9d4a9640e8b7259d3d0848630.",
+    "G5 and the whole project remain PARTIAL/incomplete. No user action is required."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C383-to-RE-C384.json"
+}

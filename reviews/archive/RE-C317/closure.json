@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C317",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2190,
+  "review_baseline": 2190,
+  "review_budget": 3,
+  "iteration_range": [2191, 2191],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2191],
+  "final_interval_iteration_ids": [2191],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2191": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: reached actor chunk compose refusal now retains the last presented position/photo and committed steps, stops cleanly and allows same Go to play Priest 5224/568 with checked earned progress. Named constructor and boundary/ordered-retry joins are incomplete.",
+  "criteria": {
+    "1": "Partial: old nonfinal chunk reproduces XY/index versus step-history disagreement and redraw; one restored compose refusal, not PhotoImage constructor. Fault ID is token field, not verified executing Tcl registration.",
+    "2": "Partial: retained index5, XY, photo identity/RGBA and checked actor choice/progress; one refusal, no reprepare by branch or actor open/escaped callback. Exact Player/scene, offered UI, live Tcl and input bytes not joined; desktop checks incomplete.",
+    "3": "Partial: same Go 20 steps from retained [3786,583], one 5224 and offered 568 with inspected progress and bracelet 1019x1. Normal25 and C309 next-timer control supported; full ordered presented retry events not retained."
+  },
+  "limits": "One earned calculated fixture/route, Tk button invocation/generated selection, PORT_ONLY. No native/captured/physical or whole-G2 claim, new authored content or measured optimization. Reviewer did not rerun.",
+  "review_path": "reviews/review-RE-C317-r1-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C317/task-plan-r1.md", "sha256": "ff3c56f91f4da0c7992f27d5e36117b650ece73f458299794e43faaaa8454983"},
+    {"kind": "reports", "path": "reviews/archive/RE-C317/iteration-reports.md", "sha256": "4d902bd80b68ce5115e45059ba95472f944579fd9f8c92517ab1fcccf0e10cb8"}
+  ],
+  "successor": {"cycle_id": "RE-C318", "revision": 1, "baseline_iteration": 2191, "N": 3, "type": "Calculated Journey Load during scheduled ground or actor motion"}
+}

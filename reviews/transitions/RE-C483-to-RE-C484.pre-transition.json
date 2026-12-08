@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C483-to-RE-C484",
+  "closed_cycle": "RE-C483",
+  "next_cycle": "RE-C484",
+  "preimage_observed_utc": "2026-12-01T18:52:44.508172+00:00",
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C483",
+    "revision": 1,
+    "N": 1,
+    "review_baseline": 2627,
+    "cycle_hard_max": 10,
+    "counted_iterations": 0,
+    "iteration_ids": [],
+    "starts_since_review": 0,
+    "remaining_in_cycle": 10,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "review": null,
+    "reporting": null,
+    "decision": "execute",
+    "next_iteration": 2628,
+    "execution_status_from_plan": "paused",
+    "authorized_starts_from_plan": 0
+  },
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "71bf39be9b849acd2f3c7544a6806108ac0a063da225ae5e95b919453179f53a",
+    "AUTONOMOUS_RE_REPORTS.md": "916e25b651916d2232a267a34a25df7c11d4e203d563f52f1c33c9e8771aa8ea",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "e872c2f7ad0a5ff0d9829684edf487a9e36161aede547179c815b6ecc3fd20f8",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "f1c26b1862f4bb7b0a7fa85fd27702f217a1978768175d18f531f525510f896d",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "57bc68b339e6509a3415c0c06b565dc9a6ce38fe95d550e9f1312d4418788a8d"
+  },
+  "status_sha256": "87b2da4e308482ef76d1cc05328d58d9908e83c52faa3d2f2a34b10e82499e31",
+  "state_sha256": "7441ff5ea385d634a03c728c128edaad24fee4a8ead699b92d113b235b52b95e",
+  "history_preimage_length": 1927253,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C483/task-plan-r1.md",
+    "reviews/archive/RE-C483/iteration-reports.md"
+  ],
+  "prior_transition_path": "reviews/transitions/RE-C482-to-RE-C483.json",
+  "prior_transition_sha256": "5c28bf73f0582d33203684b2ae455f9a2b8db683b027223e3e33330ccd727c5a",
+  "authorization_path": "runs/iteration2627-c482/combat-admission-plan-assignment.md",
+  "authorization_sha256": "db812a8af47c2bf9fb38b55399eb58b6f51f564cf3581c347a291fb134ff5b41",
+  "activation_performed": false,
+  "reporter_dispatched": false
+}

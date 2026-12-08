@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C300",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2161,
+  "review_baseline": 2162,
+  "review_budget": 1,
+  "iteration_range": [2162, 2163],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2162, 2163],
+  "final_interval_iteration_ids": [2163],
+  "cycle_hard_max": 10,
+  "late_begins": [2162],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2162":"completed", "2163":"completed"},
+  "outcome": "PARTIAL PORT_ONLY: the calculated Tk journey dispatches authored Kotar voice after publishing replies. The corrected work-only DARE path measurably advanced both exercised streams; start failures stayed visible through ordinary opening/reply and did not prevent farewell and Journal update. Missing direct no-play/refusal and resource cleanup observations keep the original acceptance partial.",
+  "criteria": {
+    "1": "partial: opening16546 and offered13649 to12711 supported; publication ordering, same-view and empty-ref checks in source. Completed-result counts, not live request counts; no distinct accepted silent-page witness.",
+    "2": "stream and work path supported; cleanup proof partial: both workers rc0, play1, cursor0→176400/900ms, ended=false; C300r2 cwd and absolute DLL bind to work/game in source. Owned worker set empty but no per-run copied-path/deletion proof.",
+    "3": "partial: synchronous opening/reply start-failure diagnostics and offered13699 close with Kotar_povtor1/root482/child483/live Journal supported. No reached refused-before-publication witness. Terminal unchanged; no blanket audio-free Tk claim."
+  },
+  "limits": "The r1 worker ran from baseline, not the approved work cwd/DLL. R2 evidence proves cursor advancement, not device output, audibility, completed playback, native transport, captured parity or optimization. No further C300 proof-only start.",
+  "review_path": "reviews/review-RE-C300-r2-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C300/task-plan-r2.md","sha256":"7837d1332c0a464b332e8e0a4be4708621f840b1e8625ce93cb1cb7c1eb50654"},
+    {"kind":"reports","path":"reviews/archive/RE-C300/iteration-reports.md","sha256":"66bc4eddde7cd52510d959dd385cb2f306d759ab06c187eea079f3e7e57f8062"}
+  ],
+  "successor": {"cycle_id":"RE-C301","revision":1,"baseline_iteration":2163,"N":3,"type":"Live carried-item browsing in the calculated journey"}
+}

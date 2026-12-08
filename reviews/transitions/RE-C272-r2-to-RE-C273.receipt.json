@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C272-r2-to-RE-C273",
+  "closed_cycle": "RE-C272",
+  "next_cycle": "RE-C273",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "acceptance_scope": "Original1 supported finite PORT_ONLY; substantive2 supported but post7650 actual Inventory readout missing; original3 PARTIAL finite payload/selection/receipt identity record. No extension/rename/proof finalizer.",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C272-r2-close.md",
+  "review_sha256": "74f582e9327c914889eabcfe701a4088fda3f139d25b1b956968805b499bfed6",
+  "next_plan_sha256": "3616b8e8ab6f7762e877bd90c343312218a13e926bfca26ce0b3c5c20f0aa33a",
+  "global_plan_sha256": "872a4a447ec4367fa65ba23f134fe0643b7c2a4bc7e9149458b5b7eaead752b4",
+  "user_actions_sha256": "232221592a123739c457c2751c1136e7db892587c09e97df8a10e0f57b077f28",
+  "reports_sha256": "0ec74016338be673a50e55b9c25a0ec02c40261a2e625c2a6bad9e248fdc9cec",
+  "closure_path": "reviews/archive/RE-C272/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C272/task-plan-r2.md",
+      "sha256": "89709d6b30411ad5449670d4638431fc9c226f80acfdb1f57affe66453db4c46"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C272/iteration-reports.md",
+      "sha256": "2301029283a402ddd7b30d84689aec3ee133bd35992b94c36da6423a1e90927b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C272/closure.json",
+      "sha256": "4a8cfa77eb7d55cb52e3e8f0fcc2d5a14b1b17df23b3e3a26e25552ea17f7aa3"
+    }
+  ],
+  "iteration_range": [
+    2090,
+    2091
+  ],
+  "preserved_iterations": [
+    2090,
+    2091
+  ],
+  "late_begin_iterations": [
+    2091
+  ],
+  "next_iteration": 2092,
+  "next_review_by": 2095,
+  "successor_type": "scene-visible shared journey actor interaction",
+  "successor_N": 4,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "ced64b593e329cf8c478d7b2ef3926023f1a10318055ba65e82772b467e3ea7f",
+  "reporter_inputs_path": "reviews/archive/RE-C272/reporter-inputs.json",
+  "reporter_inputs_sha256": "97349aa35b03da777a218328386222d18c4c76665e2aef9581bbf17835f3d697",
+  "reporter_input_paths": [
+    "reviews/review-RE-C272-r2-close.md",
+    "reviews/archive/RE-C272/closure.json",
+    "reviews/archive/RE-C272/task-plan-r2.md",
+    "reviews/archive/RE-C272/iteration-reports.md",
+    "reviews/archive/RE-C272/reviewer-verification-r2.json",
+    "evidence/product-iteration-2090.json",
+    "evidence/product-iteration-2091.json"
+  ],
+  "recommended_state_alignment": "Keep Iteration2091/full searchable STATE/lesson high-water. Append C272 CLOSED PARTIAL finalr2/two COMPLETED2090–2091/late2091/final interval1of3/cycle2of10. Finite returned A/B and latest childPID1124 passive/play/Restart/fresh supported PORT_ONLY. Qualify complete-boundary claims: decoded result discarded/no retained payload bytes/digest/scalar2; actor get()/actual actor_choice and receipt/session/owner/presentation/delivery object identities absent; child Inventory after7650 absent. Existing presentation/delivery fields are values, not object identities. R1 PID13404/not20324 correction stands; authored7650 sword2 occurs after reply, not Load. Do not rewrite canonical evidence/report/raw or prior verdicts. Sole NEXT C273 r1/G2/N4 scene-visible shared journey actor-marker pointer interaction, baseline2091 next2092/review by2095 before2096, after activate and ONE verified C272 reporter. UNMEASURED; project_complete:false; no user prerequisite. STOP/mode/owner/roles/LOOP unchanged.",
+  "application": "Parent independently verifies actual bridge exact role/definition/success/usage/nonempty result; verify-transition; factual STATE/NEXT alignment; activate NOT revise; ONE verified C272 @task reporter AFTER activation BEFORE C273 substantive work with fresh parent-clock recorded_utc. Receipt does not certify specialist execution. Strategist did not edit STATE/status/RESULTS_RU/implementation/evidence or run runtime/tests/builds/agents/git mutation.",
+  "recorded_utc": "2026-11-17T13:27:51.688371+00:00"
+}

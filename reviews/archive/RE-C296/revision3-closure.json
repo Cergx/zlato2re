@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C296",
+  "revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 4,
+  "baseline_iteration": 2139,
+  "old_review_baseline": 2141,
+  "old_review_budget": 2,
+  "review_baseline": 2142,
+  "review_budget": 2,
+  "iteration_range": [2140, 2142],
+  "interval_iterations": [2142],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2140, 2141, 2142],
+  "outcomes": {"2140": "completed", "2141": "completed", "2142": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Real Tk Open calculated journey passed with a direct play() call, not the required graphical argv route. The wrong-entry check compares two reads after the action; targeted legacy and representability controls remain unobserved. Preserve all results and finish the same finite outcome.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C296/task-plan-r3.md", "sha256": "0231e20f175f09fde52770bb1412a8213da5ff38fae27b9cbeb631e98dc88703"},
+    {"kind": "reports", "path": "reviews/archive/RE-C296/iteration-reports-r3.md", "sha256": "0bff982c37ba93d0b48828dd524bf65ce51e076102a4b3b5e508e6d8a96b9ac3"}
+  ]
+}

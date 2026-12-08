@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C394",
+  "kind": "cycle_result",
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the RE-C394-to-RE-C395 transition, aligns STATE and activates RE-C395. Supply a fresh parent-clock recorded_utc; verify and acknowledge the RE-C394 block before begin2407.",
+  "inputs": [
+    {"path": "reviews/review-RE-C394-r2.md", "sha256": "0bf04221cacec16ba441beb29cba77a7d6f69589837f8be5da7731bdbc7f6025"},
+    {"path": "reviews/archive/RE-C394/task-plan-r2.md", "sha256": "c74738f0f9e69ab60a8c7643e7946d6c01cb7c2889b911163b3290694b51099f"},
+    {"path": "reviews/archive/RE-C394/iteration-reports-r2.md", "sha256": "60c016ea327cc91923a3f15126be0c9c08abd26da38d90f7fc638fe66720b717"},
+    {"path": "reviews/archive/RE-C394/closure.json", "sha256": "0ac331adc5d891ff0aae0f6abac58e8c7f272b2994215e2b21f9adb02ae4f0c1"},
+    {"path": "evidence/product-iteration-2404.json", "sha256": "eab3d3a4b6e0683fb561a2a03314734511dac6f64900e8d3315499c8899b43b1"},
+    {"path": "evidence/product-iteration-2405.json", "sha256": "3b08a94f750dc8f54415a57f7a3b001d4703f201cd62d48ec17ac33febb38196"},
+    {"path": "evidence/product-iteration-2406.json", "sha256": "32432efeeeb1138d5eef0a1f47ef7e88346034ca1d69d32a2f3d75b6b87b5d5d"},
+    {"path": "runs/iteration2404-c394/finish-body-r1.md", "sha256": "aef74993f9cdde9f85346d622cba361468e58aa80a0a6e9c14a119347440132f"},
+    {"path": "runs/iteration2405-c394/finish-body-r2.md", "sha256": "a1c2504ad2fec2b87c586fcb1e0cff31df5469fb883ea48d9ef6c810a40c857d"},
+    {"path": "runs/iteration2406-c394/finish-body-r2.md", "sha256": "1d2698740aab9c08c772edcf3d415c8f2981897ff6a648b197ade572c49cf5a1"},
+    {"path": "tests/test_c394_native_preflight.py", "sha256": "967ad1d76c2a87ace8cf7da205732fe8547d24b802d4a53e843b0be52eb263da"},
+    {"path": "tests/test_c392_t38_receiver.py", "sha256": "a7452f04820b3533fc5b0b8850f18ac4ba36bfa78569b06050b56da6e26ab935"},
+    {"path": "tests/test_c393_exact_edge.py", "sha256": "989a0b100c6b6ab0a3ed83120276258e60bb3862dd85931a2b890db94d8752a4"},
+    {"path": "tests/test_c393_viewer_handoff.py", "sha256": "b503b9f541b0bdb802b2544d8819accd92a4b720bd1b213c45791dd1c2397e46"},
+    {"path": "tests/test_travel.py", "sha256": "2e76a347f46b695bee91fa697580084121884a7639f8a0df75c03004b23ec59c"},
+    {"path": "replay/travel.py", "sha256": "7013d3254f7249acf6936299c816aa6eb0846b0a0b2f25c533d4a779a2a7a731"},
+    {"path": "replay/input_play.py", "sha256": "826f1f193b75abf754593a4c420eac2a10579098f8bf0587ec61efc63adb339c"}
+  ],
+  "required_report_content": [
+    "RE-C394 final r2 CLOSED PARTIAL (PORT_ONLY): canonical partial starts/reports2404–2406 at3/10; final interval2405–2406,2/2; link reviews/review-RE-C394-r2.md. R1 is superseded, not separately closed. No failed, interrupted or unfinished start remains.",
+    "R2 replaced the invalid global historical capture_verified absence gate with a fresh monitored run's own awaiting_procmon_uac manifest, run-local PML path and helper. The real trusted-tool UAC prerequisite stopped the native arm before game launch, foreground or input; no bypass occurred. Native receiver identity, hit-test, WD_LoadArea, L3_2 arrival and actor landing remain unobserved, so no native/port differential was possible.",
+    "The exact PORT_ONLY T38 helper and production scene/Player wiring from C393 remain at L3_2_e_L3_1 (24,154,7), and visible title/status now identifies the supported Player. The real Tk button demonstrated stale-trigger refusal and same-button valid retry; the recorded focused result is15 tests OK6.546s.",
+    "Narrow evidence2406 and the canonical report: the viewer test captures exact_t38_handoff's return, not the production closure's scene/player, and nonempty scene.persons is not unrelated-population preservation. Removing the production assignments would not fail that test. Direct production-consumer acceptance remains incomplete.",
+    "Canonical report body hashes for2405/2406 are0bf7fb2b.../417c5ef5..., while current finish-body files hasha1c2504a.../1d269874.... Preserve canonical markers verbatim; the closure records current file hashes separately.",
+    "RE-C395 r1/G2/N2 is the successor: baseline/review baseline2406, next2407, review by2408. Bind post-T38 L3_2 movement/pan and approach/dialogue context to the installed Player, then prove actual production-widget state, stale-context no-cross-area refusal and valid retry. It is background-safe and independent of UAC.",
+    "Say explicitly that R2 added no native gameplay. PORT_ONLY only; no native/captured/graphical parity, physical pointer, screenshot, generalized travel/save, installed quest/Diary, P55/Vega/Konal, commerce, equipment/combat or whole-game completion. Optimization UNMEASURED. G2/G4 and the whole project remain PARTIAL/incomplete. No user action is required for RE-C395; a future native T38 attempt needs operator confirmation of any actual trusted-tool UAC prompt."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C394-to-RE-C395.json"
+}

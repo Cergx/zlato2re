@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C186-r3-to-r4",
+  "cycle_id": "RE-C186",
+  "next_cycle": "RE-C186",
+  "decision": "extend_budget",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 3,
+  "next_revision": 4,
+  "baseline_iteration": 1864,
+  "old_review_baseline": 1869,
+  "review_baseline": 1870,
+  "old_review_budget": 1,
+  "review_budget": 2,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870
+  ],
+  "cycle_started_iterations": 6,
+  "remaining_ceiling_starts": 4,
+  "iteration_range": [
+    1865,
+    1870
+  ],
+  "outcomes": {
+    "1865": "completed",
+    "1866": "completed",
+    "1867": "completed",
+    "1868": "completed",
+    "1869": "completed",
+    "1870": "partial"
+  },
+  "old_interval_starts_consumed": 1,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1871,
+  "review_after_iteration": 1872,
+  "review_path": "reviews/review-RE-C186-r3.md",
+  "disposition_path": "reviews/archive/RE-C186/revision3-closure.json",
+  "recovery_path": "reviews/transitions/RE-C186-r3-to-r4.pre-revision.json",
+  "audit_path": "reviews/archive/RE-C186/reviewer-verification-r3.json",
+  "preservation_path": "reviews/archive/RE-C186/revision3-preservation-verification.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C186/task-plan-r3.md",
+      "sha256": "b12b2391e4f9397f0e42b9a0d26c2745792c8343240e02d4d56964c1d281d99c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C186/iteration-reports-before-r4.md",
+      "sha256": "e9bb86c48a26b9b6d74ce57d733134a6a4c4d990aab69c378a562077bd23719a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C186/revision3-closure.json",
+      "sha256": "94cc517f692ac1dd7e839edf892dd8cbf6465792e6b2301266e00f7b8bf51793"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C186/global-plan-before-r4.md",
+      "sha256": "ea70467183a46eef86a455a2120e1e897dc36c128ecff39d916a9fc6318d9434"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C186/user-actions-before-r4.md",
+      "sha256": "fa282b48af48661048e54d1bf21cda3091a15d3914fc2ee09228d924f9206e0d"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1870,
+    "cycle_id": "RE-C186",
+    "revision": 4,
+    "milestone": "G4",
+    "N": 2,
+    "review_baseline": 1870,
+    "cycle_starts": 6,
+    "interval_starts": 0,
+    "next_iteration": 1871,
+    "review_by_iteration": 1872,
+    "retain": "1870 PARTIAL, all six starts/canonical reports, factual history/close records/corrections/lesson high-water; mode/STOP/pause/owner/roles unchanged",
+    "compact_next": "RE-C186 r4/G4/N2; baseline1864/review1870; cycle6/10; interval0/2; next1871/review by1872; BACKGROUND ONLY. Writer/contracts then DISTINCT reader/full joined consumer; see review-RE-C186-r3.md.",
+    "apply": "After authentic bridge verification: verify-revision, default-owned STATE/NEXT alignment, revise. No activate/verify-transition/reporting."
+  },
+  "group_verdicts": {
+    "1": "supported by earlier measured route; current-tree join not rerun",
+    "2": "partial: source session gates delivered, behavioral preservation/migration and docs not delivered",
+    "3": "supported for earlier two exercised edges only; current-tree join unverified",
+    "4": "partial: retained observation/provenance omissions remain"
+  },
+  "unresolved_dependency": "New guard behavioral contracts/docs; immediate complete model/receiver/raw-file read/refusal assertions in both children; both sink/effective control identities; finite fresh reader-stage consumed resources; current-tree joined writer/distinct-reader run and named retained negative witnesses. Reachable within same outcome; no user prerequisite.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "recorded_utc": "2026-11-08T08:56:28.884557+00:00",
+  "modified_paths": [
+    "reviews/review-RE-C186-r3.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/archive/RE-C186/task-plan-r3.md",
+    "reviews/archive/RE-C186/iteration-reports-before-r4.md",
+    "reviews/archive/RE-C186/global-plan-before-r4.md",
+    "reviews/archive/RE-C186/user-actions-before-r4.md",
+    "reviews/archive/RE-C186/reviewer-verification-r3.json",
+    "reviews/archive/RE-C186/revision3-closure.json",
+    "reviews/transitions/RE-C186-r3-to-r4.pre-revision.json",
+    "reviews/archive/RE-C186/revision3-preservation-verification.json",
+    "reviews/transitions/RE-C186-r3-to-r4.json"
+  ],
+  "intentionally_unchanged": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_LOOP.md",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "replay/placed_session.py",
+    "replay/placed_checkpoint.py",
+    "replay/README.md",
+    "tests/test_placed_terminal.py"
+  ],
+  "verification": {
+    "archives_verbatim": true,
+    "canonical_blocks_byte_identical": true,
+    "all_original_acceptance_groups_verbatim": true,
+    "history_suffix_byte_identical": true,
+    "protected_owner_and_product_files_unchanged": true,
+    "workflow_status_command": "review_pending",
+    "runtime_tests_builds_game_or_delegation_run": false
+  },
+  "review_sha256": "08ddd23a7dff2e6fed26008116f45ae3a455fac962ab9813dfd02e2a57a057e2",
+  "disposition_sha256": "94cc517f692ac1dd7e839edf892dd8cbf6465792e6b2301266e00f7b8bf51793",
+  "recovery_sha256": "e5d031edcfb713e63513e46f1e48a959761746e74f2dd2a4b969b44e3418090a",
+  "audit_sha256": "5eb81d54763fff34aa65db833170bc7cb9f3a3c7f44de4fcd23e15d124dcef74",
+  "preservation_sha256": "1d96f62d96533e2e450c925007bc2cefcd087dd5b1704d537c774e232762cc8d",
+  "next_plan_sha256": "f5b00a248daafb77d1c3184005e14a36b6e5e724e63beed947414b15422c538c",
+  "global_plan_sha256": "aa1323fb4f7459fe4be04a774b23f2e0c627460eae615b2cdb4b379abe81fc4c",
+  "user_actions_sha256": "9e9f00eb875a9ad70cbc3b6009f092f3d80b0424d7fec722512258a65b69803c",
+  "reports_sha256": "dc90f5aa164d81ae162fc2b9f668f7c9d3c52a4bd42a91e1e59248939e41a5ef",
+  "history_sha256": "a8b147cfe0735af846bf0decc53aecd7495da12ff6cd6d117162a7f00f5ebfa0"
+}

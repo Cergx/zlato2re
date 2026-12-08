@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C250",
+  "review": "reviews/review-RE-C250-r1-close.md",
+  "method": "Selective source/report/evidence inspection and exact archive/metadata/boundary/hash verification; no tests/game/build/RE rerun",
+  "criterion_verdicts": {
+    "1": "supported finite walk listing: actual active point, provenance/policy/support distinctions, read-only state",
+    "2": "supported ordinary emitted-command and speaker consumption; full five-field earned/arrival/close equality and fresh568",
+    "3": "supported pre-domain-call refusal-only listing fault, exact restoration, immediate identical retry supplying consumed offer; no cached action authorization"
+  },
+  "archive_bytes_equal": true,
+  "canonical_start_report_ids": [
+    2038
+  ],
+  "late_begin_disclosed": true,
+  "failed_interrupted_ids": [],
+  "frozen_keys_count": 31,
+  "history_previous_bytes_preserved": true,
+  "unrelated_global_blocks_preserved": true,
+  "successor_plan_metadata": {
+    "cycle_id": "RE-C251",
+    "revision": 1,
+    "status": "active",
+    "type": "durable PORT_ONLY earned destination journey",
+    "global_milestone": "G5",
+    "baseline_iteration": 2038,
+    "review_baseline": 2038,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C250-r1-close.md"
+  },
+  "review_sha256": "d644f768037a203de3eb80ef951b61b8f241b732a8197d73ac1a8385268e7d3b",
+  "next_plan_sha256": "056f041f05ad50d56a987b74cba5000b73cf320cd97332738f4ec787600e20fe",
+  "global_plan_sha256": "db8ce29559375657373b14c48da406708ff1b028517cdcb6a2b9d18169437615",
+  "user_actions_sha256": "2f4cf6cbbaa6cdd6a8229fd7aab3585bae9142af0f7660ecefbf23d226dd93bc",
+  "limits": [
+    "PORT_ONLY; inferred fill-key0, runtime c2/native hover/event/landing/timing/world parity UNKNOWN",
+    "Listing fault PRE native_trigger_domain call after entry resolution, not consumed-byte or later-edge partial-publication proof",
+    "Ordinary in-process session.run; no distinct CLI/main-launch or native consumer claimed for C250",
+    "Parent reports3/3 12.137s and44/44 148.472s; reviewer did not rerun; full suite unrun; optimization UNMEASURED",
+    "Retained run report only, not independent raw test transcript",
+    "Late durable begin2038 disclosed; evidence timestamp not independent event-time proof",
+    "Wrong-level stale-offer revalidation source-inspected, not separately exercised",
+    "C248 movement remains PARTIAL1/3 and UNMET2; old verdicts unchanged"
+  ],
+  "recorded_utc": "2026-11-15T22:03:55.713417+00:00"
+}

@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C274-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C274",
+  "next_cycle": "RE-C274",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2094,
+  "review_by_iteration": 2097,
+  "next_iteration": 2095,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2093,
+  "old_review_baseline": 2093,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2094,
+    2094
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2094
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "review_path": "reviews/review-RE-C274-r1.md",
+  "review_sha256": "e5eca11a32f137835a975d33580ae97a4b6879cda0bb5378d1b0139336c83497",
+  "disposition_path": "reviews/archive/RE-C274/revision1-closure.json",
+  "disposition_sha256": "e79c3c4e04c3fdaafd86f559ca8146101c1ebc2d2dd6995d2fa9efefa9416dc1",
+  "next_plan_sha256": "ef4b2170d27ce1a25a073473fa68a44fad47ddd5183a51e5d272eca82cf2a6cb",
+  "global_plan_sha256": "598d3b9d6530049a2e68d9200b4717e8e3796661e93e09e491c650e544cb6313",
+  "user_actions_sha256": "917d5eabbc1abebf30844e66f37ebeca630fdc3b6f967a08452670adbbf35654",
+  "reports_sha256": "f7590e8efe8376e4df43b1762ffa19fd1b1ccd9c3c9b7b163c7f99c322030994",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "a4590cedb0c9396fa8d9dd68ea7547145068fc7eec9a6ba44fb7ba4332fcac16",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C274/task-plan-r1.md",
+      "sha256": "40d64c6bbed0f3ec9067a7bf2f62603b15fff103fef43c82ef0727ae72aa4828"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C274/iteration-reports-before-r2.md",
+      "sha256": "d9a2c68444b2e87b2a19302890aa817736eb07c3e2f47c8657cf6f03649723c4"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C274/revision1-closure.json",
+      "sha256": "e79c3c4e04c3fdaafd86f559ca8146101c1ebc2d2dd6995d2fa9efefa9416dc1"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C274/global-plan-before-r2.md",
+      "sha256": "638512c34c4bf72a7d10de23a75871fb7f4dc9b7d1ab8aedb68bbf4e88e80dfe"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C274-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "7af0268409450ebcb601c61a228cb452b927988764f9e78df5ed3005cfa602c8",
+  "reviewer_verification_path": "reviews/archive/RE-C274/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "41d285e022338633413debec435a1bf782507524a948d83ff7a2922e3e2a1593",
+  "parent_required": "Verify bridge exact role/definition/success/actual usage/nonempty result; verify-revision, align STATE and revise NOT activate. No reporting/reset. Receipt does not prove specialist execution.",
+  "recommended_state_alignment": "Keep Iteration2094/full searchable STATE/lesson high-water. Append original4 qualification without rewriting canonical2094: early read-only point fault/equal finite stage projections supported; actual scene/Player/view/photo/choice identities and Combobox values/current/get and destination preparation fault unacquired. Sole NEXT C274 r2/G4/N3 baseline2093/review_baseline2094, next2095/review by2097 before2098, cycle1of10; acquire original rollback boundary and preserve two-exit Kotar/priest/guardian/readout/Restart play. PORT_ONLY/UNMEASURED/project_complete:false.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C274-r1.md",
+    "reviews/archive/RE-C274/task-plan-r1.md",
+    "reviews/archive/RE-C274/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C274/global-plan-before-r2.md",
+    "reviews/archive/RE-C274/revision1-closure.json",
+    "reviews/archive/RE-C274/reviewer-verification-r1.json",
+    "reviews/transitions/RE-C274-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C274-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-17T14:05:15.947649+00:00"
+}

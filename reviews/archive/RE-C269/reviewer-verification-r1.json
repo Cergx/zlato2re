@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C269",
+  "revision_reviewed": 1,
+  "decision": "revise_approach",
+  "runtime_tests_builds_agents_git_mutations": false,
+  "verified": {
+    "archive_preimages_byte_equal": true,
+    "active_reports_except_metadata_byte_equal": true,
+    "all_start_report_ids_preserved": [
+      2084
+    ],
+    "canonical_report_body_sha256": "455a36e8872ebc34f59021b8dcff1b811818268ef7757c8152798a1ac4fd54a5",
+    "history_old_bytes_preserved_as_suffix": true,
+    "original_acceptance_section_byte_equal": true,
+    "stage_count": 11,
+    "stages_sha256": "f61f36b9998b5a632dc3a1505319cb5fcd1d136305031cdd285026f637bd85ab",
+    "plan_baseline": 2083,
+    "new_review_baseline": 2084,
+    "new_N": 3,
+    "cycle_closed": false,
+    "reporter_required": false
+  },
+  "source_findings": {
+    "settled_preview_png_hides_controls": true,
+    "stage_precedes_capture_gate_and_layout_update": true,
+    "hidden_exit_selection_precedes_action_visibility_check": true,
+    "detached_original_named_continuity_incomplete": true,
+    "local_C269_effect_gates_repaired_not_global_helpers": true,
+    "real_Player_constructor_returns_before_injected_failure": true,
+    "exact_callable_restored_before_raise": true
+  },
+  "inspected_pixels": [
+    "runs/c255-acq-20261117T114448Z-5704-155600/excursion-shots/05-party-unavailable-retained.png",
+    "runs/c255-acq-20261117T114448Z-5704-155600/excursion-shots/06-p55.png",
+    "runs/c255-acq-20261117T114448Z-5704-155600/excursion-shots/07-p55-preview.png",
+    "runs/c255-acq-20261117T114448Z-5704-155600/excursion-shots/09-changed-code1.png"
+  ],
+  "parent_reported_checks": {
+    "gated": "8/8 154.732s",
+    "narrow": "12 collected/7 UI skips/5 executed 29.195s",
+    "full_suite": "unrun"
+  },
+  "optimization": "UNMEASURED",
+  "project_complete": false,
+  "recorded_utc": "2026-11-17T11:53:59.094463+00:00"
+}

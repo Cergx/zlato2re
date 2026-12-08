@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C159",
+  "final_revision": 3,
+  "status": "completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iteration_range": [
+    1716,
+    1718
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1716,
+    1717,
+    1718
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1718
+  ],
+  "unused_ceiling_starts": 7,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C159/task-plan-r3.md",
+  "archived_plan_sha256": "da9476ee7e489d999bbffecd7c4fa919c9993a24598e87009e57866b0b5b7cd7",
+  "archived_reports": "reviews/archive/RE-C159/iteration-reports.md",
+  "archived_reports_sha256": "4ba3fb825884d7ae1954300b6d84e3d5b4ce8f9bdfcd32645155a5cdac9030ad",
+  "canonical_reports": [
+    {
+      "iteration": 1716,
+      "iteration_id": "Iteration1716",
+      "cycle_id": "RE-C159",
+      "outcome": "completed",
+      "body_sha256": "281ebfaffafa10b92764821cb502141c74d7e806470eb5d9b059e9004feae0e5"
+    },
+    {
+      "iteration": 1717,
+      "iteration_id": "Iteration1717",
+      "cycle_id": "RE-C159",
+      "outcome": "completed",
+      "body_sha256": "98d964470465787aaf8c748e2a702f78ac630ad82342e12941ce3ce77908f691"
+    },
+    {
+      "iteration": 1718,
+      "iteration_id": "Iteration1718",
+      "cycle_id": "RE-C159",
+      "outcome": "completed",
+      "body_sha256": "6307a7d51c458f8f31669aae6bbea57d78ca4f786f6ee11160232f210e6dc51c"
+    }
+  ],
+  "review": "reviews/review-RE-C159-r3.md",
+  "review_sha256": "9ff4e7d2b8e3bded81ad1ea6d38617d72a3af8076c7b9e06504862c0b03852b8",
+  "closure": "reviews/archive/RE-C159/closure.json",
+  "closure_sha256": "422a4156d761b05ddd27ca9f47fbf89ff31f975868c60508cb758c87cca08f99",
+  "transition_receipt": "reviews/transitions/RE-C159-r3-to-RE-C160.receipt.json",
+  "capture": [
+    "evidence/product-iteration-1718.json",
+    "runs/iteration1716-c159-inventory/acceptance.json",
+    "runs/iteration1718-c159-evidence/pipe-fault-result.json",
+    "runs/iteration1718-c159-evidence/text-join.json",
+    "runs/iteration1718-c159-evidence/final-verification.json"
+  ],
+  "activation_gate": "Parent authentic bridge verification and verify-transition/activate C160, then ONE verified existing @task C159 reporter and acknowledgement BEFORE1719. Reviewer dispatches nobody.",
+  "recorded_utc_source": "Fresh parent-clock UTC ISO8601 supplied immediately before reporter dispatch; use verbatim, not archive close time.",
+  "ownership": "RESULTS_RU/reporter artifacts only; no STATE/status/plans/code/tests/evidence/runtime/agents.",
+  "required_report_content": [
+    "C159 CLOSED COMPLETED finalr3, all four original calculated read-only inventory groups accepted; canonical COMPLETED1716-1718,3/10/final interval1/3, seven unused ceiling starts.",
+    "New player behavior: ordinary inventory and item <kind> <reference> show real earned812/1000 and532/1 SWR_1_02_1, exact packaged names/descriptions/provenance; no-owner/malformed/unowned responses are read-only. Real offered7629 grant, dismissal/reopen and distinct schema3 resumed-owner details work without replay.",
+    "1718 closes original execution gaps: complete healthy/fault source/profile/product identities and raw streams/quit tail, full healthy/resume/fault state equality, unchanged checkpoint, physical lit_names-only fault consumed before exact SAME-path restoration and successful same-child retry. Independent three-member UID/text-byte joins match output.",
+    "Calculated PORT_ONLY only: no native inventory layout/name/slot/equipment/action, native save/RNG or C157 authored predicate/C158 quest-state acceptance. C155/C156 CLOSED COMPLETED, C157/C158 CLOSED PARTIAL remain; whole project incomplete.",
+    "1716 implemented the affordance;1717/1718 repaired proof, not new item actions. Two earlier subset-finalizer review revisions preserved. Parent focused37/full920 total OK with8 skips, not920 executed passes; reviewer ran no tests/runtime. Optimization UNMEASURED.",
+    "Distinct successor C160 r1/G2/N4 baseline/review1718, next1719/by1722 plans same-level placed-speaker handoff retaining earned/restored owner with strict existing save profiles; NOT implemented yet. No user help required; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled."
+  ],
+  "suggested_user_check": "Optional foreground-free existing CLI: python -m replay.placed_terminal --level l10_1 --x 210 --y 125; choose offered7629, inventory, item 0 532, inspect, quit. This earns the calculated item; it is not native play/equipment. No automatic checkpoint writes."
+}

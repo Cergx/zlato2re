@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C289",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Parent verifies specialist bridge and transition, aligns STATE and activates; dispatch one verified C289 reporter with fresh parent-clock recorded_utc before C290 work.",
+  "inputs": [
+    {"path": "reviews/review-RE-C289-r1-close.md", "sha256": "c875edc6acd46937cb74036c0ee048780add5c6992e98e5c508105721c1560c0"},
+    {"path": "reviews/archive/RE-C289/closure.json", "sha256": "7db07ef3f8ba94ccf82c47662fc079ca5b3f3a9add40313c9d2403e32a1dd074"},
+    {"path": "reviews/archive/RE-C289/task-plan-r1.md", "sha256": "47587e2d70c95a642ef677002a56d5197212d30da7d56dd04a22836b95747964"},
+    {"path": "reviews/archive/RE-C289/iteration-reports.md", "sha256": "6ba1405e96647d0898b13dba5448c3856c6f1bad6b7c0a4217916f41c10d38af"},
+    {"path": "evidence/product-iteration-2123.json", "sha256": "3022651047fd16dd4104884a9f0feef852ca98e45cfdc1e86f61a647f1a4ec18"}
+  ],
+  "facts": [
+    "C289 CLOSED PARTIAL at 2123: one partial start; late begin disclosed; final interval 1/3.",
+    "Native fresh Kotar dialogue and farewell observed, but player id22 remained at 3354,643/grid279,71 through 69 valid samples; no native movement-to-interaction join.",
+    "Port fresh entry/reply/farewell tests 3 OK in 13.818s; no product change or demonstrated port/native movement mismatch. PORT_ONLY.",
+    "Ground inputs changed camera/content without observed player motion; keyboard/right attempts lost the window. These attempts do not prove all movement impossible.",
+    "One test duration is not an optimization benchmark; optimization UNMEASURED."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C289-to-RE-C290.json"
+}

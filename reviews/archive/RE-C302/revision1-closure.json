@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C302",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2165,
+  "old_review_baseline": 2165,
+  "old_review_budget": 3,
+  "review_baseline": 2166,
+  "review_budget": 1,
+  "iteration_range": [
+    2166,
+    2166
+  ],
+  "interval_iterations": [
+    2166
+  ],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2166
+  ],
+  "outcomes": {
+    "2166": "completed"
+  },
+  "late_begins": [
+    2166
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The ordinary P55 preview is playable. Out-of-range direct paging leaves stale detail and disables paging; a successful ordinary panel refresh can recreate an explicitly dismissed preview. Repair both in the same graphical consumer, without reopening C269/C301 or spending a start on proof alone.",
+  "review_path": "reviews/review-RE-C302-r1.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C302/task-plan-r1.md",
+      "sha256": "ee9ef276eac38f2c201beba7e33450024e7e2b3de9dfa295d1bdec6841f2ca77"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C302/iteration-reports-r1.md",
+      "sha256": "3075c6980df73a223740cc13c4c20a3d894f8e5abe442196ba298bed4e2efe03"
+    }
+  ]
+}

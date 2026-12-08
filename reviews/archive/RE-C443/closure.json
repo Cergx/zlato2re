@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C443",
+  "final_revision": 1,
+  "status": "blocked",
+  "outcome": "blocked",
+  "decision": "close_blocked",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2551,
+  "review_baseline": 2551,
+  "review_budget": 3,
+  "iteration_range": [2552, 2552],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2552],
+  "final_interval_iteration_ids": [2552],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {"2552": "partial"},
+  "canonical_reports": [
+    {"iteration": 2552, "iteration_id": "Iteration2552", "cycle_id": "RE-C443", "outcome": "partial", "body_sha256": "123fd38b83c3722746196961737352791f8879f6866e3d463d602e4769109204"}
+  ],
+  "retained_behavior": "No product behavior. Iteration2552 extracted seven exact Kotar->Hero 0x05000001 QST_1_0_1 tuples with tag24 amount1 and four LastPhrase guard tuples from the pinned Kotar member. A depth7 displayed-choice walk from fresh l1_3(284,68) retained seven page records and zero QST_1_0_1 item-command hits. No paper, owner mutation, live transfer, P382 page274 pass, P618 visit or equipment was obtained.",
+  "criteria": {
+    "1": "Unmet: no ordinary source-backed Kotar producer was reached from the supported fresh context.",
+    "2": "Unmet: no exact Kotar->Hero transfer was implemented or executed through the live owner.",
+    "3": "Unmet: no ordinary child passed P382 page274 with earned paper; no close/reopen duplication proof exists.",
+    "4": "Not applicable to acceptance: no product edit or affected-test run occurred. The retained artifact is a bounded PORT_ONLY graph/choice probe."
+  },
+  "artifact_limits": "The script hard-codes seven call nodes and four guard nodes. It does not bind enclosing replies, LastPhrase/LastAnswer writers, the eighth ghost-member node, source-owner availability or a complete authored-entry graph. BFS deduplication uses phrase_key/last_reply/committed only and silently skips choose exceptions. Zero hits covers seven explored views under one fresh context; the page walk is a positive control for enumeration, not a positive transfer control.",
+  "corrections": "The finish/evidence phrase 'producer graph bound' is narrowed to exact tuple/amount extraction plus a bounded displayed-choice walk. 'No ordinary source-backed producer exists' is not claimed universally. No product, native/captured parity or gameplay acceptance is inferred.",
+  "operational_bottleneck": "No concrete new Kotar lead was produced. Continuing the same entry walk would rename an unresolved edge. Close blocked and select the independent native 0x05000001 contract/production-owner repair. Optimization UNMEASURED; no user-only action.",
+  "first_missing_predicate": "An authored source writer/owner state that makes QST_1_0_1 available at the exact Kotar transfer source plus an ordinary displayed-choice path to one live-Hero transfer.",
+  "parked": "Kotar paper and P382 page274; dynamic/generic Kotar source-writer and full entry-reachability questions; P382-to-P618 transfer/grant and bow713/arrows919; equip/unequip; C439 graphical proof; C426/P333; full P251 child55/Diary; native absent-root allocation; native/captured/physical parity and measured optimization.",
+  "successor": {
+    "cycle_id": "RE-C444",
+    "revision": 1,
+    "global_milestone": "G3",
+    "baseline_iteration": 2552,
+    "review_baseline": 2552,
+    "review_budget": 3,
+    "next_iteration": 2553,
+    "review_by_iteration": 2555,
+    "outcome": "Close the native 0x05000001 source/destination, positive partial/zero-source and call-result contract; repair the existing evaluator and Hero/script-owner transaction; prove one ordinary source-backed transfer consumer without seeded items."
+  },
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C443/task-plan-r1.md", "sha256": "1526530d2bbc01b5ed0eb719d6398c731c4ce525433d3335c4437c6a4d0bc5c9"},
+    "reports": {"path": "reviews/archive/RE-C443/iteration-reports-r1.md", "sha256": "2355a1d6056d0ce9cddaab6b98619ec339103ffe7a5174e287643a647bcbadd8"}
+  },
+  "evidence": [
+    {"path": "reviews/review-RE-C443-r1.md", "sha256": "0d7c0aef6484133ba1d680d95310729a13ec562bf404bcd5623c2a8cc3804a49"},
+    {"path": "evidence/product-iteration-2552.json", "sha256": "917221ef1a5d3d853d45dda4b1e0ca433004720a4a8e64a8f378dbc9295c3401"},
+    {"path": "runs/iteration2552-c443/producer-graph.json", "sha256": "54775a94df746c957ede796e84bb8fda90966b7ec1f4860b27f9b0317f635c9b"},
+    {"path": "runs/iteration2552-c443/bind_producer.py", "sha256": "18a89c974ff7516af25cdf53d3be4387f7c419584aba8c0be2408aa91c385d6e"},
+    {"path": "runs/iteration2552-c443/finish-body.md", "sha256": "070c1410548a95fcf09a9bec357a6c3423b955f7d7e911fc573bea5ff3a6e85f"},
+    {"path": "evidence/product-iteration-940.json", "sha256": "a733e59b9462100c91ac6db47f6f2ff0ebe51459a6297b262109721703785ef5"},
+    {"path": "runs/iteration1735-c165-candidate/calls_census.json", "sha256": "268661c3e5c25b28932c259e726441ab3d18ee7a9f993cbdf8b4ff1e962a7ad1"},
+    {"path": "replay/cs_dialogue.py", "sha256": "3c8bf387cd7d1a51efae54756c45c37ddfeef1989b8039438d88665595d3c00c"},
+    {"path": "replay/placed_session.py", "sha256": "950014703e50bf2892316f90ee3baf90fc730c163e78de86d8337e52bb9be890"},
+    {"path": "reviews/transitions/RE-C443-to-RE-C444.pre-transition.json", "sha256": "6bb976bfda3a5bbf3d73345927d8df7cbab6a900a3a950d5b0db196438f19df4"}
+  ],
+  "review_path": "reviews/review-RE-C443-r1.md",
+  "review_sha256": "0d7c0aef6484133ba1d680d95310729a13ec562bf404bcd5623c2a8cc3804a49",
+  "reporter_required": true
+}

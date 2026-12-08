@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C468",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "outcome": "P344 reply context was captured and armed in the reverted experiment. Final Journey opening still showed 16871/[2803] with no override at OPEN2 and no committed 4.0. Only prior-cycle C464/C467 repairs are retained.",
+  "baseline_iteration": 2612,
+  "superseded_review_baseline": 2612,
+  "superseded_review_budget": 3,
+  "final_interval_iteration_ids": [2613],
+  "review_baseline": 2613,
+  "review_budget": 2,
+  "next_iteration": 2614,
+  "review_by_iteration": 2615,
+  "iteration_range": [2613, 2613],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2613],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {"2613": "partial"},
+  "canonical_reports": [
+    {"iteration": 2613, "iteration_id": "Iteration2613", "cycle_id": "RE-C468", "outcome": "partial", "body_sha256": "1206a35471a394a9661fb01bd7ba9619bcdf0454d0f12a4a5a97849b4f996020"}
+  ],
+  "first_missing_predicate": "The exact earned context plus committed 3.0 has not reached the packaged evaluator via the actual second P344 walking Journey action; a page-free effectful result must also survive select_speaker and frame preparation.",
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C468/task-plan-r1.md", "sha256": "81ef50976e87aa3111901c1145fc1824538f2c3ade85a7e6eec913abbdd58427"},
+    "reports": {"path": "reviews/archive/RE-C468/iteration-reports-r1-to-r2.md", "sha256": "292f8f5a12ba3247e98e75867abe889b7bc44c3d71caada1759f558b0a0505dc"}
+  },
+  "review_path": "reviews/review-RE-C468-r1.md",
+  "pre_revision_path": "reviews/transitions/RE-C468-r1-to-r2.pre-revision-ready.json",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false
+}

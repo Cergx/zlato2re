@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C365",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2269,
+  "old_review_baseline": 2272,
+  "old_review_budget": 2,
+  "review_baseline": 2274,
+  "review_budget": 1,
+  "iteration_range": [2270, 2274],
+  "interval_iterations": [2273, 2274],
+  "counted_iterations": 5,
+  "cycle_started_iteration_ids": [2270, 2271, 2272, 2273, 2274],
+  "outcomes": {"2270": "partial", "2271": "partial", "2272": "partial", "2273": "partial", "2274": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Fresh and held schema24 routes play via invoked Tk widgets. Source inspection finds that refused held Load can leak the Admit control before frame preparation completes. The post-adoption Take wrapper raises before preparation and does not check the retained frame. Revise for the actual product boundary, not the unavailable pointer proof.",
+  "review_path": "reviews/review-RE-C365-r2.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C365/task-plan-r2.md", "sha256": "65818480f9d34b8409c8d27e740864a5709877db209195643785449e7367e6b0"},
+    {"kind": "reports", "path": "reviews/archive/RE-C365/iteration-reports-r2.md", "sha256": "d7afe8aa4ee969d7c897b4dcc6523cafa76d8a920e79769bbaf9aadfe8cb0fd1"}
+  ]
+}

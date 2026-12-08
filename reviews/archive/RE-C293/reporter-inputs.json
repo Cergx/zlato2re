@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C293",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Parent verifies specialist execution and transition, aligns STATE and activates C294. Dispatch one verified C293 reporter with fresh parent-clock recorded_utc before any C294 substantive work.",
+  "inputs": [
+    {"path":"reviews/review-RE-C293-r2-close.md","sha256":"6e9592c974637321cc8ecc72c48bc6c32e65b7b5e9316511682481503737e9cb"},
+    {"path":"reviews/archive/RE-C293/closure.json","sha256":"42e2247ee1c8ef012f005122b5ab1a0cfb882ad5b5329abe2ab69cfac43578e8"},
+    {"path":"reviews/archive/RE-C293/task-plan-r2.md","sha256":"45b9d6cc95498f21293a0aa73bc526cc9de2a99e66c45e38cc0dfac0c05df5e2"},
+    {"path":"reviews/archive/RE-C293/iteration-reports.md","sha256":"b5b9583ae20fbfd039cf149dc6d65f1b8180ec85639ff404ed2c5599b5d40e23"},
+    {"path":"evidence/product-iteration-2134.json","sha256":"dad5a48ada28bd8f79adabab6c7c1e7a4d0f48b537d46dc535efd3eddb731f73"},
+    {"path":"evidence/product-iteration-2135.json","sha256":"72aaa20669901ad0183a3c87aff3feaa067fc72a8f87faab5907a2feb3f7d31c"}
+  ],
+  "required_report_content": [
+    "C293 completed at the finite PORT_ONLY scope; two completed starts 2134–2135, late begin at 2134 preserved. Cite the final review.",
+    "Reached Kotar farewell compose failure originally left old controls with a closed model. The repair preserves the visible offer and RGBA image content; the real callable was restored before failure, and identical authored reply13699 commits once on retry.",
+    "One bracelet plus authored quest/diary progress persist in the same held l1_2 handoff and consumed priest reply. R2 was test-only; no new authored content, physical/native/captured parity, or general publication claim. Optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C293-to-RE-C294.json"
+}

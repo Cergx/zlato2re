@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C156",
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "status": "superseded-revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1692,
+  "old_review_baseline": 1692,
+  "review_baseline": 1694,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 2,
+  "preserved_iterations": [
+    1693,
+    1694
+  ],
+  "iteration_range": [
+    1693,
+    1694
+  ],
+  "outcomes": {
+    "1693": "completed",
+    "1694": "completed"
+  },
+  "canonical_body_sha256": {
+    "1693": "d9c8b19830a065b59a78cd5a2811d287ec162dc3d362812c908b816e1ea00459",
+    "1694": "000c9d1dfa3f110af81cb4e572bae69130529342cb3016fa1289b704ee9eb1de"
+  },
+  "old_interval_starts_consumed": 2,
+  "old_review_budget": 4,
+  "new_review_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1695,
+  "review_after_iteration": 1697,
+  "review_path": "reviews/review-RE-C156-r1.md",
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C156/task-plan-r1.md",
+      "sha256": "3b7b9f0d4d152cf12f0b9ec121a040f149a247a08d65cf4a2eac89eb403f00bc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C156/iteration-reports-before-r2.md",
+      "sha256": "334e87d25f9d6c56bed2477906e3b220ef609514086b979dd86113e2fab0dd0d"
+    }
+  ],
+  "reason": "Owner save/fresh resume works; original full-state ordinary-loop fault/load retries, owner-specific required-source recovery and joined execution/input identities remain unproved. Preserve original acceptance and finish together."
+}

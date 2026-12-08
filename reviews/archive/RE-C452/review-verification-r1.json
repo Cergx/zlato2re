@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C452",
+  "revision": 1,
+  "review_path": "reviews/review-RE-C452-r1.md",
+  "review_sha256": "bb183088017e1f6a3566da90be75e479ba3fcb5d3cd83f623b7401c10218cdbc",
+  "method": "Selective source/test/artifact reads, JSON event comparison, SHA-256 recalculation and byte comparison only. No tests, builds, game, debugger, input, capture, activation, reporter, agent or git mutation.",
+  "checks": {
+    "archive_plan_byte_identical": true,
+    "archive_reports_byte_identical": true,
+    "two_canonical_body_hashes_match_stripped_finish_bodies": true,
+    "valid_schema26_hash_match": true,
+    "altered_schema26_hash_match": true,
+    "held_and_fresh_pids_distinct": true,
+    "held_return_zero": true,
+    "restart_same_toplevel": true,
+    "restart_clears_earned_rows_detail_total": true,
+    "restart_document_unchanged": true,
+    "post_restart_valid_and_altered_load_refused": true,
+    "refusal_preserves_view_session_and_files": true,
+    "close_reopen_retains_no_owner": true,
+    "fresh_rows_recipients_detail_equal_held": true,
+    "fresh_choose_calls_zero": true,
+    "fresh_document_unchanged": true,
+    "held_total_exact": true,
+    "manifest_current_test_and_input_play_hashes_match": true,
+    "capital_guard_source_requires_reached_or_fresh_capital": true,
+    "restart_source_does_not_create_fresh_capital_session": true
+  },
+  "artifact_sha256": {
+    "manifest_2575": "d20da5f9b942b828a047bd0707d9787f7d9fe878b90f6c25ff6c4e00d5ce47fa",
+    "inventory_restart_2575": "acc8d90f7a4e51bad4ef6e466da9873eb670f2d8d843a967502edcd5c6abdb2d",
+    "manifest_2576": "48de6eb3d3a32c385201370328791a3fbdfcb3c4eb7a70ca75551c0afb6c9e87",
+    "inventory_restart_2576": "18929f49d48a53f92869921e4b365c5267b77c0bd2522bca6dd2ae357a534c6e",
+    "inventory_fresh_2576": "a8ca386d50b75bf51b136958f118e4f9fc923c402ca229f9742b72ccab3dfd68"
+  },
+  "source_sha256": {
+    "replay/input_play.py": "d2d12cd7a97290ff6649c8770f7e46da4904cb66e0b83f68cdd07cd9bde46643",
+    "replay/placed_terminal.py": "933bf585428e263ada76fa6a16f4ff0b1229768193e84cae1b06fa5f4e96bf30",
+    "replay/placed_checkpoint.py": "5d7d1ccdc2c126076e34650b2ce943c9a8d968ceed9f33b60ed849485b806c6b",
+    "replay/placed_session.py": "c212a90740cd9950ff817b8481ac45428c4e33917edd75f5bc73a5df2ac27c8c",
+    "tests/test_c386_schema27_journey.py": "af6a17d2d2da42d86043a59a250d8fb31eef8551b19d7b775e9d5c1441c23c2e"
+  },
+  "limits": "Valid post-Restart same-Toplevel Load is refused by the real capital-provenance guard. The checked-in test compares complete held/fresh rows and a literal total but does not capture fresh total or assert cross-child recipient/detail equality; exact recipient/detail equality is a reviewer artifact finding. The manifest has only two post-run source hashes, not a prelaunch full source/resource set. No strict-harness, full-resource-census, universal-state-equality, physical/native parity or test-rerun claim."
+}

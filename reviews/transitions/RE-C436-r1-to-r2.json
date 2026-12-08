@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C436-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C436",
+  "next_cycle": "RE-C436",
+  "decision": "extend_budget",
+  "review_budget": 3,
+  "review_baseline": 2522,
+  "baseline_iteration": 2519,
+  "next_iteration": 2523,
+  "review_by_iteration": 2525,
+  "preserved_iterations": [2520, 2521, 2522],
+  "review_path": "reviews/review-RE-C436-r1.md",
+  "review_sha256": "92cf1d1b6c7b3d5e72993a1412f54297152db99b369a8417340eed01d5ca53d9",
+  "disposition_path": "reviews/archive/RE-C436/revision-r1-to-r2.json",
+  "disposition_sha256": "e709e15a19274be2d80fba695bb4660fe99103d62b28c9f4b1822591cfef9005",
+  "pre_revision_path": "reviews/transitions/RE-C436-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "1d55dff869ff91e14a1246453315d61bf164d1abf862881bce0522fdf2cd3003",
+  "next_plan_sha256": "c5aa299554d0a635e009a51c2c8561e5c83438340d1d2a072d43673dd3b06a27",
+  "global_plan_sha256": "5f8236e1790d03080de49be44ab776b7c06853124b68c96e17f2dada13d0be40",
+  "user_actions_sha256": "2b8d8e4df7c5f0b45735a947a7823b8e8b8bd71ef12f58d7b123830c5a917fc8",
+  "reports_sha256": "be7b43e87c2c796ae6cca7313c92356436ee1fc06030e13b287dbe47fa9566ec",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C436/task-plan-r1.md",
+      "sha256": "b2849a18affc8f1e1c44f42407279d8bccd901e00cbe33e20a661ab5aec026bc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C436/iteration-reports-r1.md",
+      "sha256": "9cdb75cc317e0cd8087faaf62720e403a89d03b3c9e1f61272615a4dd3dbfc02"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C436/revision-r1-to-r2.json",
+      "sha256": "e709e15a19274be2d80fba695bb4660fe99103d62b28c9f4b1822591cfef9005"
+    }
+  ],
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and record the pending RE-C436 review. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C436-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2520-2522, every immutable finish body and the r1 archives. Recheck STOP, ownership and live workflow gates before begin2523; review by2525.",
+  "recommended_state_alignment": "Keep Iteration:2522, mode, STOP/owner/roles and searchable STATE. Record RE-C436 r1 reviewed PARTIAL at3/10 (PORT_ONLY), canonical starts/reports2520-2522 all partial, no failed/interrupted/unfinished IDs, acceptance_met:false and project_complete:false. Retain the single Journey inventory Toplevel, retired main-panel controls/preview twin, real Entry/button ordinal1 selection, invalid9:9 named refusal with status/session equality and same-row retry (1 OK62.869s), paid Commander consumer, and fresh C436 parent/child process/return/stream/source-hash manifest (1 OK63.947s). Record that visible-panel was skipped by the idle gate at114.7s; paid63.359s/C30115.696s predate current panel-test bytes; kind:reference, duplicate ordinal, distinct invalid categories/checkpoint preservation, paid/C301 Load/Restart view identity, exact failed-Load inventory-view preservation and the complete joined actual-Toplevel artifact remain unproven. The 2522 manifest does not join paid-child PID19604/checkpoint output or C301 captures/state/actions/resources; the paid child never opens the inventory Toplevel. Set the sole Current NEXT to RE-C436 r2/G3/N3 (baseline2519; review baseline2522; starts2520-2522 preserved,3/10; next2523, review by2525): green final-byte visible-panel and complete exact-selector matrix, prove paid/C301 Load/Restart view identity and failed-Load preservation, then join the complete paid/C301 ownership-Toplevel artifact and review. PORT_ONLY. No activation, REPORTS reset or reporter."
+}

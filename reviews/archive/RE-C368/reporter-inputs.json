@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C368",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and transition, aligns STATE and activates C369. Supply fresh parent-clock recorded_utc; acknowledge the verified C368 block before begin 2285.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C368.md",
+      "sha256": "ffbd14860e2c7b22fc146ab0a4f7001dda2e8ce53df458a389e6a132f537e54d"
+    },
+    {
+      "path": "reviews/archive/RE-C368/task-plan-r1.md",
+      "sha256": "6a03f25f2682875d561381f30088163a98d5c99a8ed0b35ba8876139514af754"
+    },
+    {
+      "path": "reviews/archive/RE-C368/iteration-reports.md",
+      "sha256": "35831190482d9ec78d6d88c8b972c520a8d5fb302c1a7c9175530aa803a94e17"
+    },
+    {
+      "path": "reviews/archive/RE-C368/closure.json",
+      "sha256": "779b583ac8c1e266a85d73683889e557d9a746a3c87238c1e2f731c0b55274ba"
+    },
+    {
+      "path": "evidence/product-iteration-2282.json",
+      "sha256": "6e953f6fcf1d6b2ee3e79d012c87a3c220976b9bb146b50ae5af4cb68a83e61a"
+    },
+    {
+      "path": "evidence/product-iteration-2283.json",
+      "sha256": "bb7173697bc3ee7a33a751ee4adc3db383429fd2e3504db1313c282866f44fd6"
+    },
+    {
+      "path": "evidence/product-iteration-2284.json",
+      "sha256": "b69a8f9e800b8998f1fde628776accaf9d7e38a65d7e6ab94ca752928cdea89c"
+    }
+  ],
+  "required_report_content": [
+    "C368 final r1 CLOSED PARTIAL: three partial starts 2282–2284, not separate revisions; link final review.",
+    "Ordinary walking CLI earned the P251 visit, used three live-mask exit-go legs (158/251/114 steps; four handoff lines including entry to the palace), played Commander 7649/7651 and closed at Colonel1, with P5511/L06=41, paid owner/ledger and ordered requests present.",
+    "Road read fault stopped at (1134,1180) and the same operation resumed with zero extra steps at method boundary only; no full ordinary refusal and preservation pair.",
+    "Four focused tests OK in 20.844 s as recorded; PORT_ONLY, no native/captured or optimization claim.",
+    "C369 targets saving and resuming the request-bearing Commander close, not another travel proof."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C368-to-RE-C369.json"
+}

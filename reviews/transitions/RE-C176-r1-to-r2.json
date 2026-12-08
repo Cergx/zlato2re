@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C176-r1-to-r2",
+  "cycle_id": "RE-C176",
+  "next_cycle": "RE-C176",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1814,
+  "old_review_baseline": 1814,
+  "review_baseline": 1815,
+  "old_review_budget": 4,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1815
+  ],
+  "cycle_started_iterations": 1,
+  "iteration_range": [
+    1815,
+    1815
+  ],
+  "outcomes": {
+    "completed": [],
+    "partial": [
+      1815
+    ],
+    "failed": [],
+    "research-only": [],
+    "interrupted": []
+  },
+  "old_interval_starts_consumed": 1,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1816,
+  "review_after_iteration": 1818,
+  "review_path": "reviews/review-RE-C176-r1.md",
+  "review_sha256": "e0388fa4f7f837b36d157a50cd705566aabd368ef2929ed2d1f3aed77f828ba6",
+  "disposition_path": "reviews/archive/RE-C176/revision1-closure.json",
+  "disposition_sha256": "ce217488be5f2763d6b1683206873e95a078c136bdf58bf3e64572c6305e6324",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C176/task-plan-r1.md",
+      "sha256": "a5643937f7162e5ce4e52c0b5fdf0199b285d9417ff3e4dc3529668e26e017c8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C176/iteration-reports-before-r2.md",
+      "sha256": "8e2b0a6cd0df3d312a6b43f14c8ae43740aac6c85d551612a69b7a2e96b41371"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C176/revision1-closure.json",
+      "sha256": "ce217488be5f2763d6b1683206873e95a078c136bdf58bf3e64572c6305e6324"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C176/global-plan-before-r2.md",
+      "sha256": "8a95e1bb7f8e00ba76519a24dab41d573e737e85ed73eef20cd3a4415fa45a73",
+      "bytes": 48515
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C176/user-actions-before-r2.md",
+      "sha256": "46a890ff07f273db1bc3d6fec9a4623b99cc50c73732aeb1752acf0d7053d847",
+      "bytes": 1745
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C176-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "45f3e11492861fa2ccab9c0aadbfbc543e96584ccd72fe599b67ed15e23e4ba7",
+  "audit_path": "reviews/archive/RE-C176/reviewer-verification-r1.json",
+  "audit_sha256": "0d59dfa06e0fddd9a886d53cc157d043d63225568302c4947993d20176ede099",
+  "next_plan_sha256": "1277531d88a06e39187de34a03ebee893f49e395e0d1e7ddd182598c0308143d",
+  "global_plan_sha256": "35aff1791a46f2ab176674b53ccf6c263fe64db6241719dba3204ba99f7d102e",
+  "user_actions_sha256": "61ba37890e68dc6a73553634f38dd30de31931b6781a1a06e4360e694fe455a7",
+  "reports_sha256": "53df277d79edef708d21eebeeb451868e978a308a74a71f053f86f7dd99320f1",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1815,
+    "cycle_id": "RE-C176",
+    "revision": 2,
+    "global_milestone": "G1",
+    "baseline_iteration": 1814,
+    "review_baseline": 1815,
+    "review_budget": 3,
+    "counted_iterations": 1,
+    "interval_starts_consumed": 0,
+    "next_iteration": 1816,
+    "review_after_iteration": 1818,
+    "acceptance_met": false,
+    "groups": {
+      "1": "partial",
+      "2": "supported for observed offered reply route",
+      "3": "partial",
+      "4": "supported finite immutable-source/derived-input envelope"
+    },
+    "current_next": "Complete SAME authored named-member ally-order integration: reproduce/repair ally-only entry/no-page drops and retained-order Save guard, then ONE ordinary whole-policy-state/model/file refusal-read-reset envelope; existing offered0/1 route remains supported PORT_ONLY.",
+    "corrections": [
+      "Five declared reads omit policy_state/policy_result, so do not claim full read neutrality or policy retention",
+      "No immediate Save/Restart/malformed full model-file pairs; literal checkpoint_files and absent file are not measured boundary proof",
+      "Entry/no-page drops are source observations; order/remove Save bypass is a source-identified risk requiring reproduction, not a runtime finding",
+      "Preserve canonical PARTIAL1815/report, all history/lessons and deferred verdicts; no reset/close/reporter; desktop remains terminally paused"
+    ]
+  },
+  "activation_owner": "Default verifies authentic bridge and verify-revision, aligns STATE, then applies revise NOT activate. Reviewer leaves pending workflow status untouched.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "canonical_start_report_bytes_preserved": true,
+    "original_four_acceptance_groups_unchanged": true,
+    "archives_verified": true,
+    "reviewer_product_tests_builds_controls_desktop_executed": false,
+    "state_untouched": true,
+    "workflow_status_untouched": true
+  },
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C176-r1.md",
+    "reviews/archive/RE-C176/task-plan-r1.md",
+    "reviews/archive/RE-C176/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C176/global-plan-before-r2.md",
+    "reviews/archive/RE-C176/user-actions-before-r2.md",
+    "reviews/archive/RE-C176/reviewer-verification-r1.json",
+    "reviews/archive/RE-C176/revision1-closure.json",
+    "reviews/transitions/RE-C176-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C176-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-07T15:13:21.134379+00:00"
+}

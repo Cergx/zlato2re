@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C428",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the RE-C428-to-RE-C429 transition, aligns STATE and activates RE-C429. Parent supplies a fresh recorded_utc; verify and acknowledge the RE-C428 block before begin2495.",
+  "inputs": [
+    {"path": "reviews/archive/RE-C428/closure.json", "sha256": "02c6a1743a7278bbf87c8fd440398683a109512da3e5043d3d86948adac8daed"},
+    {"path": "reviews/review-RE-C428-r1.md", "sha256": "40b99a8a57997edb72bc34e59df6d3394c4f07c72d8b194eb690a2145779eb74"},
+    {"path": "reviews/archive/RE-C428/task-plan-r1.md", "sha256": "b0195a33c7fb21866073f9cc1b94f9723df6a730db310de6c5d2137524879518"},
+    {"path": "reviews/archive/RE-C428/iteration-reports-r1.md", "sha256": "dade683c3cf0802bfd3734ac0a3f21b890a0fe67fa868db290f6f016e8d5060c"},
+    {"path": "evidence/product-iteration-2493.json", "sha256": "d63b60ec9fc31619f1a894d9132868facec93f8ab1dcc65a7df7983f2c3622ca"},
+    {"path": "evidence/product-iteration-2494.json", "sha256": "e5628d92ab7560a94b3e4dd6edc92999310b10ec5058947599092cce12a93312"},
+    {"path": "runs/iteration2493-c428/finish-body.md", "sha256": "d1d77e0b28913f60edb7c0c603300cd1cca19df059006c2e36cf70d88b907c3b"},
+    {"path": "runs/iteration2494-c428/finish-body.md", "sha256": "4b2ba3848b33ec018a13c97919db9e55360c7f963bb16ec9c9924636b0260be6"},
+    {"path": "runs/iteration2493-c428/c415/manifest.json", "sha256": "83bd7288d824f45b973b0861578c8f51e7b63e8b39bf182742223ab2041fc167"},
+    {"path": "runs/iteration2494-c428/c415/manifest.json", "sha256": "ffe3af9a55682d9ab0c2721cd8ac590625e3f4510a9da870a58f3d9506a7f255"},
+    {"path": "runs/iteration2493-c428/c395/manifest.json", "sha256": "436508cf7f134d424c9bac1239d81fdfc2a8e400c3c5983cb017f246702f8590"},
+    {"path": "runs/iteration2493-c428/c413/manifest.json", "sha256": "56ec49b597e855b473e899529ea3f057774fa38a5a4deec40d15fc8ad44cf060"},
+    {"path": "runs/iteration2493-c428/c413/cli-choose.jsonl", "sha256": "c7c69cf63336eb8d5bb7416380932481dbe8a51ed82c82cbc7c094fbb6e22019"},
+    {"path": "replay/input_play.py", "sha256": "521c06f94e5e0d07290d88f5099a0bb1e143c9d2cb66386ae1b487ceee3b6f45"},
+    {"path": "replay/placed_terminal.py", "sha256": "72e3ce72f6ab0df1553abb90297582c60ae8a73a3ed84654cfef6ee614f9e0d9"},
+    {"path": "tests/test_c415_tk_schema28_w.py", "sha256": "97df46bd7c552fc4a6dcf78f32800806a57e3c7a301bc87b609b4314a36b77cd"},
+    {"path": "tests/test_tk_journey_panel.py", "sha256": "d39006d25c3028ab032295bba8702797252f6304e0409ee60ab81cb9fb37404f"},
+    {"path": "tests/test_c395_destination_context.py", "sha256": "80441064fa00f2b1a91086cadbb577d1498c399d147d35e3286e2d1cd829f40d"},
+    {"path": "tests/test_c413_ordinary_walk_p333.py", "sha256": "3af57ee75b9f35e54b3f4f844c89bdfa1109ef31ce7a82029b373bc2b2254577"}
+  ],
+  "required_report_content": [
+    "RE-C428 final r1 CLOSED PARTIAL (PORT_ONLY); canonical partial starts/reports2493-2494 count (2/10); link reviews/review-RE-C428-r1.md.",
+    "Goal: selectable Hero and recipient details in one existing Journey ownership window. Actual result: the shared signature includes script_owners, panel preparation refreshes recipients, and recipient Listbox selection copies the exact print_owners line into the shared detail pane. No new viewer, owner model, transfer action, route or save schema was added.",
+    "Recorded checks, not rerun: iteration2493 c415 1 OK24.177s, c395 1 OK32.737s, c413 1 OK4.855s and py_compile; iteration2494 c415 1 OK24.082s and py_compile. C415 records current_owner:null and script_owners:{}, so it proves only ownerless shared-window selection.",
+    "First missing predicate: the actual paid Journey consumer was not exercised. Hero812=995, sword532=1 and recipient L10.P543_Anarchists_Agent/MON_1_0_1=5 were not asserted in one open view, and both sections' exact packaged details were not selected. Three paid caller assertions at tests/test_tk_journey_panel.py lines2324-2325,2428,8673 still expect recipient text in journey status; that caller was not run.",
+    "Real recipient source-reader refusal/restore/same-control retry, whole-section rows/detail atomicity, unchanged session/checkpoint bytes, held Load/Restart identity isolation and Journey close/same-launcher re-entry lifetime remain unproven. The complete ownership PID/argv/action/hash/before-refusal-retry artifact is absent.",
+    "No physical pointer, native/captured parity, equipment, item use/drop/transfer action, commerce, new owner semantics, new route/save schema, generalized world save, P333 continuation or measured optimization. C301/C426/C422-C425 proof tails and native parity stay parked.",
+    "RE-C429 r1/G3/N3 next accepts the existing window on the paid Commander->P543 profile: caller cutover and exact rows/details, real source refusal/retry, Load/Restart isolation and clean lifetime. No user action; optimization UNMEASURED. G1/G2/G3/G5 and the whole project remain PARTIAL/incomplete."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C428-to-RE-C429.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

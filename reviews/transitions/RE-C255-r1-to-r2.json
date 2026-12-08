@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C255-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C255",
+  "next_cycle": "RE-C255",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2053,
+  "review_by_iteration": 2056,
+  "next_iteration": 2054,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2052,
+  "old_review_baseline": 2052,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2053,
+    2053
+  ],
+  "revision_iteration_range": [
+    2053,
+    2053
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2053
+  ],
+  "review_path": "reviews/review-RE-C255-r1.md",
+  "review_sha256": "1ebe383935034a4f9626043979f12f3e8cb3814e0c155faee80714e5b1ade8fa",
+  "disposition_path": "reviews/archive/RE-C255/revision1-closure.json",
+  "disposition_sha256": "05b9494210433dac092e24144c1e7cde97a220db471d80694637d2a48dd29679",
+  "next_plan_sha256": "ab26df69506f9abfde995dbd2cf3c634bbaa4fdcaad7b2c949c5457fb1a1d20a",
+  "global_plan_sha256": "af51c444346ef1aba193b2f9b4f77ff5ab6b5d3ad97b23bc226bf3732009a8fc",
+  "user_actions_sha256": "d9a8f3517dea8b215d1356a65e2aadc38b57c425b29334ec99230c4450e03981",
+  "reports_sha256": "1356fed4d5cf8e88895baa83ac4588b1500ae269b1a7577aa972391be36c406b",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "ff78e7d981cbedceb1c24868d36881336563d5ab9232addfee91aa2317e70e4f",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C255/task-plan-r1.md",
+      "sha256": "4b8fa75113c999e50a0245bf5f6646cf21122d016badd4aaeb3c3285a84b5cd9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C255/iteration-reports-r1-pre-revision.md",
+      "sha256": "6925485d4c3440b1e435f2c4d3c7bcb3625b2c98a8601f09d8304e476800f228"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C255/revision1-closure.json",
+      "sha256": "05b9494210433dac092e24144c1e7cde97a220db471d80694637d2a48dd29679"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C255/global-plan-r1-pre-revision.md",
+      "sha256": "2daa879e5f8b8b128883f641751d878981ca0f803c9796177c8c1370da3d5f8c"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C255/user-actions-r1-pre-revision.md",
+      "sha256": "77eba13dead3a2759aa0d4c0ed4ff4892665ee8f99b69c53660eab0316012a44"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C255-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "f4ffc2fbc211cb5ab3609791efaca549f945e57ba24a5ba054db99df0b180929",
+  "reviewer_verification_path": "reviews/archive/RE-C255/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "5f9c35948eca997d0a6b5d375511cdbaa464b64175180df52c09b84f9bd28ca2",
+  "preservation_verified": {
+    "archive_preimages_byte_identical": true,
+    "canonical_start_and_report_suffix_byte_identical": true,
+    "cycle_identity_and_consumed_start_retained": true,
+    "no_report_reset": true
+  },
+  "parent_required": "Verify bridge exact role/definition identity/success/actual usage/nonempty result independently; verify-revision, align STATE2053/history/lesson high-water/sole NEXT, then revise NOT activate. No reporter. Receipt is not role-execution proof. Parent runs focused product checks only after owner work completes.",
+  "recommended_next": "RE-C255 r2/G5/N3 next2054, review by2056 before2057: fit reachable persistence controls; stage Load/refuse faithfully; per-action gated same-document graphical resume/full passive/priest progress and actual panel pixels; exact before-raise new writer/read wrappers/immediate identical UI retry and narrow open-page/profile refusals. No C254 finalizer.",
+  "recommended_state_corrections": "Keep Iteration2053 COMPLETED and canonical report/evidence/history. Append correction: retained same-window five full progress fields independently match; distinct same-process reader has passive XY only and later repr/root/count, resume PNG actually parent; path/Save/Load row clips remaining controls; new faults restore after raise, load-render envelope/narrow refusals incomplete; resume lacks later per-action gates. Do not claim full C255 acceptance, physical/native input, separate OS reader or whole-world save parity. Keep all starts/C254 corrections/late disclosures and UNMEASURED/full-suite-unrun.",
+  "recorded_utc": "2026-11-16T06:30:56.290745+00:00"
+}

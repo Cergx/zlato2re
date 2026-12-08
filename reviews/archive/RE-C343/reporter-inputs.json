@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C343",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C344. Supply a fresh parent-clock recorded_utc; acknowledge the verified C343 result before begin 2225.",
+  "inputs": [
+    {"path": "reviews/review-RE-C343.md", "sha256": "c77a207035f1332fd7102145524d56990b8711c98727f3732fb461b418b55187"},
+    {"path": "reviews/archive/RE-C343/task-plan-r1.md", "sha256": "9b3d5b5af9325526eb577874f185f16b3de79a9c789551bdfe042a6a72c9260d"},
+    {"path": "reviews/archive/RE-C343/iteration-reports.md", "sha256": "81ceeacc9ea42d4a9fc940b3ac0063e535bc1721816579a41b27ebe97635c037"},
+    {"path": "reviews/archive/RE-C343/closure.json", "sha256": "a9a2c0be2dd8910d66e4538280879a19d4dfb384c165aa46bd5f48e4ddc568a1"},
+    {"path": "evidence/product-iteration-2224.json", "sha256": "f67480a9291c4616a12d7290168ccee672ae128a26520bb78937f4261bc88db8"},
+    {"path": "runs/iteration2224-c343/c343-palace.json", "sha256": "646dfa25d24f7743292ef6d3d216fd3b24a9919c52dd50359552c23002d65fc5"}
+  ],
+  "required_report_content": [
+    "C343 final r1 CLOSED PARTIAL, PORT_ONLY; one completed start/report, 2224. Link the final review.",
+    "Earned paid Journey uses the exact l10_2→l10_2_1 mask edge, walks to P253 and takes offered 16080 from page 16079 to 16082, adding hero_has_propusk_to_king=0.0, not a pass or quest grant. The mask return enables walking in l10_2; paid owner 532×1/812×995 and P543 recipient5 remain.",
+    "Reached destination Player preparation refusal preserves the inspected source state; identical mask action succeeds on the same session. Paid2 bytes matched before and after the scenario.",
+    "These are real methods, not ordinary CLI command dispatch or graphical play; full request/source/selector preservation and native/captured parity were not established. Optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C343-to-RE-C344.json"
+}

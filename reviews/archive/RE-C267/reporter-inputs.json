@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C267",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "recorded_utc": "2026-11-17T10:54:40.872248+00:00",
+  "dispatch_only_after": "Parent verifies specialist bridge and transition; aligns STATE; activates NOT revises; ONE verified @task reporter before C268 substantive work. Parent supplies fresh recorded_utc.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C267-r2-close.md",
+      "sha256": "9b317010a830f6fe388882613e475fdfde9ae3a01d98d16d3667d3ba4722e634"
+    },
+    {
+      "path": "reviews/archive/RE-C267/closure.json",
+      "sha256": "74aa25018248e96ced879975f4bbccdc5a6794e3b15c06798e70eabb2ec32f4b"
+    },
+    {
+      "path": "reviews/archive/RE-C267/task-plan-r2.md",
+      "sha256": "4a36790c2b306e8ff0ae82f22979f580eb803e4aed112f5d4d91126dc583f0a3"
+    },
+    {
+      "path": "reviews/archive/RE-C267/iteration-reports.md",
+      "sha256": "d82c15fd04a53d3bfaf7394637c0f728bae3c22782c1aa48c58ee420f4f48b8b"
+    },
+    {
+      "path": "reviews/archive/RE-C267/reviewer-verification-r2.json",
+      "sha256": "787a0d22ff75d9c1a14ed728d986dc82f81490c524f68d3e59109877c3d09ca6"
+    },
+    {
+      "path": "evidence/product-iteration-2080.json",
+      "sha256": "dc017d375a1fe2595ad3f28c70e7f4e4c7b00f0a0b72781a012289ad3413c1b3"
+    },
+    {
+      "path": "evidence/product-iteration-2081.json",
+      "sha256": "40a61dd8366b916ef9d5686999e0afc1f3316dc4ceff168dc31a9e4fc186ec3d"
+    }
+  ],
+  "facts": [
+    "PARTIAL: earned paid schema18 identity-bound Save/Load and distinct passive graphical restore/nonpayment supported PORT_ONLY; same-window loaded detail and fresh offer consumption repaired. Distinct child never consumes fresh offer; finite unsupported population/row/target/lattice validation, per-effect child safety/clean capture and reached post-install rollback exercise remain incomplete. Close honestly; no paid proof successor or prior-cycle promotion.",
+    "Two COMPLETED2080–2081 starts, BOTH late begins; finalr2 interval1/4, cycle2/10/eight unused ceiling starts; canonical bytes and earlier verdicts frozen.",
+    "New paid document2059B feab17d24cca55de839fff75fe19198acdc54c2ec40fa107619b62b6a00f5279 includes evaluation and six resource hashes; restored pair995/sword1/recipient5 and origin2400,1125.",
+    "Distinct PID15196 passive same-document restore/P543 nonpayment/restart demonstrated; only writer consumes fresh commander reward7807->8390. Evidence acceptance2 conflates processes; parent appends qualification without canonical rewrite.",
+    "Child initial/post-focus/final checks are NOT per-effect safety; image13 still overlaid. No unsafe child rerun before repair. Added ledger rollback not runtime exercised by decode-before-install fault.",
+    "C268 r1/G1/N4 NEW graphical Zemfira roster/order/removal/reunion lifecycle; baseline2081 first2082 review by2085. Reuse same panel/session/Player/party authority; open15090 is add-back producer, not reply15088. No native AI, paid-proof finalizer, new save or retrospective C210/C223 acceptance.",
+    "Parent gated6/6 121.850s; narrow10/5 UI skips/5 executed29.521s; full unrun. Reviewer no runtime/tests/build/agents/git mutation. UNMEASURED; project_complete:false; no user prerequisite; unresolved action IDs carried."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C267-r2-to-RE-C268.receipt.json"
+}

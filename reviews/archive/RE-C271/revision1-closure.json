@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C271",
+  "revision": 1,
+  "final_revision": 1,
+  "status": "superseded",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "outcome": "Original held commander/P552/return progression supported PORT_ONLY; finite original selection/refusal/readout agreement incomplete; continue same outcome.",
+  "baseline_iteration": 2087,
+  "old_review_baseline": 2087,
+  "new_review_baseline": 2088,
+  "old_N": 4,
+  "new_N": 3,
+  "iteration_range": [
+    2088,
+    2088
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2088
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2088,
+      "iteration_id": "Iteration2088",
+      "cycle_id": "RE-C271",
+      "started_utc": "2026-11-17T12:46:47.343363+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2088,
+      "iteration_id": "Iteration2088",
+      "cycle_id": "RE-C271",
+      "outcome": "completed",
+      "body_sha256": "7bea42a5f71edf29622c78a99995ec51694d6dcee1f44ec73aa6bca45b43005a"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C271/task-plan-r1.md",
+      "sha256": "28bc89faa6be1c69bfe45b7bc7e03089a646961369d62295c1d87e596f3d9967"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C271/iteration-reports-before-r2.md",
+      "sha256": "770550e7fc48778de76b01bbed481aeb58bfe81537ab2fa29a7efb4ed286cba9"
+    }
+  ],
+  "review_path": "reviews/review-RE-C271-r1.md",
+  "review_sha256": "194372bd9ff650d4e10be875022c70a81019dafa7f6b8dfdeff5a34c98b371f3",
+  "verification_path": "reviews/archive/RE-C271/reviewer-verification-r1.json",
+  "verification_sha256": "33ada1d337fcf8a2fd4b41f318dff9943b69286f65b9a3097cd7cc43a2bd0c83",
+  "successor": {
+    "cycle_id": "RE-C271",
+    "revision": 2,
+    "type": "graphical commander debtor return progression",
+    "global_milestone": "G4",
+    "baseline_iteration": 2087,
+    "review_baseline": 2088,
+    "N": 3,
+    "next_iteration": 2089,
+    "review_by_iteration": 2091
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-17T12:48:28.008424+00:00"
+}

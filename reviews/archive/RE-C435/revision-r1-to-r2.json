@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C435",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "outcome": "R1 retains the in-window exact selector and retired main-panel item Entry/List items/Item detail, with two graphical callers migrated and Commander/paid schema26 consumers green. The disabled calculated-Journey preview twin remains, the visible-panel route retains a stale save-refusal assertion, C301 lacks its schema16 input, and focused duplicate/invalid exact-selector proof is absent. Revise the same cycle to finish the single surface and intended-consumer acceptance without closing or renaming the cycle.",
+  "baseline_iteration": 2509,
+  "superseded_review_baseline": 2509,
+  "superseded_review_budget": 3,
+  "final_interval_iteration_ids": [2510, 2511, 2512],
+  "review_baseline": 2512,
+  "review_budget": 2,
+  "iteration_range": [2510, 2512],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "cycle_started_iteration_ids": [2510, 2511, 2512],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2510": "partial",
+    "2511": "partial",
+    "2512": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2510, "iteration_id": "Iteration2510", "cycle_id": "RE-C435", "outcome": "partial", "body_sha256": "f8575461dfdd1679d995b0748ad96e99b3115c7e41cbba8d9baa9038fc95dbc9"},
+    {"iteration": 2511, "iteration_id": "Iteration2511", "cycle_id": "RE-C435", "outcome": "partial", "body_sha256": "65cea9a4fd71e02e0ddae3724000e0c6a9d866a40b4a027d23ef2c4a379b9ca7"},
+    {"iteration": 2512, "iteration_id": "Iteration2512", "cycle_id": "RE-C435", "outcome": "partial", "body_sha256": "9ebfe24b23c2d6187ce48443780e065b81c8128d4ffaa4e43d7b57d460efd31c"}
+  ],
+  "pre_revision_sha256": {
+    "task_plan": "9c873fee6047cc9b2aa9c83ad4856ed47803033ca3b8a04e47ac3b0d4cbaa751",
+    "reports": "b0674b93db2a708c28c16390ba3582556277170f7da396a5ae4c7a1e742e6eaa",
+    "global_plan": "ae5f8ebd0c17d49389d9255e153e7f3dd3147c9ded67b9aa83b1ba110eb5b45c",
+    "user_actions": "7689376066460341e9a665ee2ae53be8e61c307f3f2bc07952c9f82c5741a777",
+    "global_plan_history": "7214145ce981cb7f5e0fbd7cdd149b8b24ee6c707b8b5cb7d68aa222a1bb4ab3"
+  },
+  "archives": {
+    "task_plan": "reviews/archive/RE-C435/task-plan-r1.md",
+    "task_plan_sha256": "9c873fee6047cc9b2aa9c83ad4856ed47803033ca3b8a04e47ac3b0d4cbaa751",
+    "reports": "reviews/archive/RE-C435/iteration-reports-r1.md",
+    "reports_sha256": "b0674b93db2a708c28c16390ba3582556277170f7da396a5ae4c7a1e742e6eaa"
+  },
+  "evidence": [
+    {"path": "evidence/product-iteration-2510.json", "sha256": "e4bc3ddd136272929f12ace63c76a18b716f01572f3656e1764afc0a04a505a9"},
+    {"path": "evidence/product-iteration-2511.json", "sha256": "db55059a8fd3b8eac59d427ccba34a62bab2e0952839a272cf1d3831e747b7d1"},
+    {"path": "evidence/product-iteration-2512.json", "sha256": "c5d8cd8aa25a8c7f3b7e4912814d0942950312a8890a589b39a2fd02c73ccae6"},
+    {"path": "runs/iteration2510-c435/finish-body.md", "sha256": "c89e277249d8b6b144bea3750560b3e9a0c48ed7edd5ef43d479539a83ab4711"},
+    {"path": "runs/iteration2511-c435/finish-body.md", "sha256": "9b444981d43debbc278b32f93451584027e65c0a2c1591a6bae3efb2c92e235d"},
+    {"path": "runs/iteration2512-c435/finish-body.md", "sha256": "bdc40f350060adf21d0b9d27b681ccd1b3e66c8267a6fa727f18b984e1d9a6e7"},
+    {"path": "replay/input_play.py", "sha256": "ad59a69b6ea15ccd0bd180bb4828091e723884fb3c7e4a072ee6507aa424ac11"},
+    {"path": "tests/test_tk_journey_panel.py", "sha256": "2a3640ae2e0aaad1e0c5bb4126e5ebe113fd6683fbb85af70642dc3d43140490"}
+  ],
+  "corrections": "The visible-panel save assertion is stale relative to the current no-earned-Hero save path; do not infer an inventory regression or invent a new save contract. C301's historical artifact does not replace a fresh post-cutover consumer run. Exact selector code exists but duplicate/invalid selector acceptance is not independently recorded.",
+  "first_missing_predicate": "The calculated Journey still exposes the disabled main-panel inventory-preview twin at replay/input_play.py:9367-9377, required by tests/test_tk_journey_panel.py:1095-1097.",
+  "second_missing_predicate": "C301's earned bracelet25/reference1019 consumer has not run after the cutover because C301_SCHEMA16_DOC is absent.",
+  "third_missing_predicate": "The in-window exact selector lacks focused duplicate-row ordinal, kind:reference and invalid-selector assertions with unchanged owner/status/session/checkpoint bytes.",
+  "successor": {
+    "cycle_id": "RE-C435",
+    "revision": 2,
+    "global_milestone": "G3",
+    "N": 2,
+    "baseline_iteration": 2509,
+    "review_baseline": 2512,
+    "next_iteration": 2513,
+    "review_by_iteration": 2514,
+    "coherent_outcome": "Remove the remaining calculated-Journey preview twin and dead selector remnants, correct the stale visible-panel save expectation, obtain C301's schema16 input through an existing supported producer, add exact-selector proof to the paid caller, and verify the ordinary paid and earned-bracelet consumers through the single Toplevel. Start2514 is reserved for a reached defect or remaining acceptance predicate."
+  },
+  "review_path": "reviews/review-RE-C435-r1.md",
+  "review_sha256": "d590380d7ecf54b2755a74efaf5fbd7d04837b673540b45b1bec650968c73d67",
+  "pre_revision_path": "reviews/transitions/RE-C435-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "e3518ae3616ad83ed9c12774170a4d2c6d28e45f91547c9c081fe7fc9060926d",
+  "reporter_required": false,
+  "reports_reset": false
+}

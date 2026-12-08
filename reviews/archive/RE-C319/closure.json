@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C319",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2192,
+  "review_baseline": 2192,
+  "review_budget": 3,
+  "iteration_range": [2193, 2193],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2193],
+  "final_interval_iteration_ids": [2193],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2193": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: earned direct l1_3 schema15 Save, held Load and graphical resume now work at [3342,643]; reached photo refusal preserves checked state, then same-path retry works. Actual Take and Priest 5224/568 preserve checked progress and bracelet 1019x1. Original same-action, rollback and startup/entry proof joins are incomplete.",
+  "criteria": {
+    "1": "Partial: old earned moved Save refused with no file; new valid 2183-byte schema15 document. Old-run live inspect and fixed file agree on portable identity/origin/XY/owner/scalars/ordered requests/diary root, but the fixed writer run does not retain its full same-action live-to-document projection.",
+    "2": "Partial: reached real PhotoImage refusal restores the callable and preserves checked XY/level/progress/image/file; same-path retry succeeds page-free. The action helper pumps before and after invoke; candidate staging and offered controls were not observed at that boundary. Guards source-inspected.",
+    "3": "Partial: actual graphical main/open resumes saved XY/page-free with owner/root482, and actual Take and Priest 5224/568 preserve checked progress and bracelet. Harness hash is not observed product-consumed bytes; full first-panel identity/progress not joined; entry token literal, not sampled."
+  },
+  "limits": "Generated/invoked Tk, PORT_ONLY; no post-pump foreground/tick join, native/captured/physical input or world-save parity. Optimization UNMEASURED; reviewer did not rerun.",
+  "review_path": "reviews/review-RE-C319-r1-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C319/task-plan-r1.md", "sha256": "f249f34bf2488056567c8dfc7ad0c99c026e4765d503f29d0ca70c43d9a38923"},
+    {"kind": "reports", "path": "reviews/archive/RE-C319/iteration-reports.md", "sha256": "4b2a5b18ed8a3946b88e05ae58d912a55a236f99e93c1de2d8a381a4215f85d6"}
+  ],
+  "successor": {"cycle_id": "RE-C320", "revision": 1, "baseline_iteration": 2193, "N": 3, "type": "Calculated Journey Load across the first exit"}
+}

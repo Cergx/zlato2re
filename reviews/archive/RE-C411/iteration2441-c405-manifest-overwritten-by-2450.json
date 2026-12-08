@@ -1,0 +1,93 @@
+{
+  "pid": 16128,
+  "argv": [
+    "python.exe -m unittest",
+    "tests.test_c395_destination_context"
+  ],
+  "joins": {
+    "snapshot": {
+      "identity": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "file_name": "slot3.sav"
+    },
+    "walk": {
+      "status": "PACKAGED",
+      "steps": 89,
+      "visited": 9840,
+      "limit": false,
+      "start": [
+        1914,
+        346
+      ],
+      "end": [
+        2010,
+        1318
+      ]
+    },
+    "forced_step_failure": {
+      "call": [
+        1,
+        0
+      ],
+      "restored_position": [
+        1902,
+        346
+      ]
+    },
+    "page": {
+      "kind": "placed_close",
+      "state_writes": [
+        [
+          "result",
+          0.0
+        ]
+      ],
+      "tribe_relations": [
+        {
+          "command_id": 50331650,
+          "effect": "set-tribes-relation"
+        }
+      ]
+    },
+    "committed": {
+      "podstrekatel_povtor": 3.0,
+      "shantazhist_povtor": 3.0
+    },
+    "continuity": {
+      "current_owner": "null",
+      "script_owners": "null",
+      "quest_requests": "null",
+      "calculated_diary": "null",
+      "calculated_diary_rows": "null",
+      "hero_item_counts": "null"
+    },
+    "title": "zlato2re port viewer — l3_3 [PORT_ONLY SUPPORTED PLAYER; NATIVE ACTOR UNKNOWN]",
+    "status": "PORT_ONLY: loaded packaged destination l3_3 from tg_exit_L3_3.scr; entry L3_3_e_L3_1 resolves to Server spawn input cell (157,38), direction enum 5. A supported non-null port Player is published at the packaged entry; native actor identity is UNKNOWN. Native occupancy adjustment, player actor creation or repositioning by the game, pixel projection, and persistence are not simulated."
+  },
+  "actions": [
+    "exact_t38",
+    "p344_commit",
+    "return_l3_1",
+    "l3_3_passage",
+    "p333_walk",
+    "page1283",
+    "reply10721",
+    "commit_shantazhist_3",
+    "page4648",
+    "reply4649",
+    "set_tribes_relation",
+    "continuity_joins",
+    "bound_approach_button",
+    "bound_digit_key_events",
+    "blocked_step_rollback",
+    "same_control_retry",
+    "one_source_snapshot",
+    "bound_p_key_open"
+  ],
+  "hashes": {
+    "replay/input_play.py": "7fde05f7d1fa10bd02f8d4deb0db75621ce73e906446d6f7d9357e7c4b2c2124",
+    "replay/walk_admission.py": "e52fc358197396e79077b7b77ae4553083f4e4ede6afd609bbe1e61166e11140",
+    "replay/travel.py": "30fcc95ae483bbd3426ec9e854cb6ed53797bc1339629317fe9bcbed95d1f29a",
+    "tests\\test_c395_destination_context.py": "a38d8e0b1ffb12a0aa9453a1a300c6b6c05a2fd1b3d535ebd02d37a1de6ad953"
+  },
+  "claim": "PORT_ONLY mocked-mainloop viewer"
+}

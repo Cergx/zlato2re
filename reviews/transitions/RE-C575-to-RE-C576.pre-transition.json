@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C575-to-RE-C576",
+  "closed_cycle": "RE-C575",
+  "next_cycle": "RE-C576",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2673,
+    "review_baseline": 2673,
+    "N": 1,
+    "authorized_starts": 0,
+    "authorized_game_sessions": 0,
+    "started": [],
+    "reported": [],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C575",
+    "decision": "execute",
+    "review": null,
+    "reporting": null,
+    "note": "Mechanical execute did not authorize a start under the paused C575 plan. Default must register and bind the pending review before activation."
+  },
+  "prior_reporting_observation": {
+    "cycle_id": "RE-C574",
+    "result_blocks": 1,
+    "recorded_utc": "2026-12-04T05:35:00Z",
+    "bridge_receipt": "runs/opencode-migration/20261204T053002Z-5df87bfc.json",
+    "bridge_receipt_sha256": "8ab21c0123584dd25adac15b55b7124a84ae9fa5dd3f2e6ea4b987b39bedc6d4",
+    "bridge_started_utc": "2026-12-04T05:30:03.127105+00:00",
+    "note": "The persisted marker postdates the bridge start; the pre-dispatch clock provenance is not established by these records. There is no pending reporter. Preserve the existing result and its timestamp; no redispatch."
+  },
+  "assignment_path": "runs/iteration2673-c574/open-c576-assignment.md",
+  "assignment_sha256": "1277aa9a61c4ada2b665e6226b02ccb0b1c1fcc64ab431df6432e54a62355ede",
+  "history_preimage_length": 2102646,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C575/task-plan-r1.md",
+    "reviews/archive/RE-C575/iteration-reports.md"
+  ],
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "c569735bfc810f79d8ce6af0412e4fc73c3201cb626e2ff04f13d64e75d75f04",
+    "AUTONOMOUS_RE_REPORTS.md": "0b89615e742e3e346faea9909450d6d09b6095dcb0788e4333de16a50b4fad78",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "095de4f64514e49731cd02b56210469e771a3c138acfc21b4e5f07a4263ae815",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "b1dd1dfd031cfbd6aec782506f7b4e4adf642474523dc16848c3ecdb4a518d88",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "6a25183feffade5ae0fa46b9df07aaaaea4de1821f49f70dbb1a34624a2247da"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "aed3439e5ac1cf392d5acf47a86e5871f3101d112b7389ba4fb3b6653b63329b",
+    "reviews/workflow-status.json": "1ff3f6e9c83305ed3ca8900c807dbbdfccce0478c31a9d0f5d23b3748aac68af",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "c29260d80dc28869ada4abf33323826f260e61cef8455da3d5a23f9033f15714",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "reviews/transitions/RE-C574-to-RE-C575.json": "740919fc242f256eccf563bd7b8599242af0526d14017c097532f28c5ad7a26b",
+    "evidence/product-iteration-2673.json": "f8de8b87da7c5b6338f814d3ef45c1c76db6c9605dad7a23392689aad9aa7452",
+    "runs/iteration2673-c574/open-c576-assignment.md": "1277aa9a61c4ada2b665e6226b02ccb0b1c1fcc64ab431df6432e54a62355ede"
+  }
+}

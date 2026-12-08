@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "misattributed_iteration_start",
+  "iteration": 2681,
+  "iteration_id": "Iteration2681",
+  "started_utc": "2026-12-04T12:13:23.130806+00:00",
+  "from_cycle": "RE-C586",
+  "to_cycle": "RE-C587",
+  "reason": "Default recorded the one newly authorized start against the still-active administrative C586 header before successor activation. The assigned work belongs to C587. Process reads and run-copy preparation followed; no new game session, input or capture occurred before correction.",
+  "authorization": {
+    "path": "runs/iteration2681-c586/setup-assignment.md",
+    "sha256": "97f9cfe7429c11eaf28d8f2537252d701e06ff8e2b5c4f9ca8e8060b1d17680d"
+  },
+  "archived_reports": {
+    "path": "reviews/archive/RE-C586/iteration-reports.md",
+    "sha256": "831cc317f505f63d694a0587764df427cd6f49113fce0df01b9c195d6267268e"
+  },
+  "prior_activation": {
+    "path": "reviews/transitions/RE-C585-to-RE-C586.json",
+    "sha256": "5a6ba3329252ea81a581e9f656b22861008a580d224db6fe05324063cd72d129",
+    "reports_pre_begin_sha256": "1a3773f27515afff71d1c3b9e275074c72a411cdd0111ff277859134bf1c0311"
+  },
+  "original_marker": "<!-- re-start {\"iteration\": 2681, \"iteration_id\": \"Iteration2681\", \"cycle_id\": \"RE-C586\", \"started_utc\": \"2026-12-04T12:13:23.130806+00:00\"} -->",
+  "original_marker_sha256": "b62d2bb515a8add13d836b36f8420dc0a78094ccf23bc550a27b374af4d0d327",
+  "corrected_marker": "<!-- re-start {\"iteration\": 2681, \"iteration_id\": \"Iteration2681\", \"cycle_id\": \"RE-C587\", \"started_utc\": \"2026-12-04T12:13:23.130806+00:00\"} -->",
+  "corrected_marker_sha256": "d8a263573b2c432bd8453997206e808a01f61391e0bec935db1447f468e02f9c",
+  "marker_hash_basis": "Exact UTF-8 marker bytes excluding line ending. Raw REPORTS archive includes original CRLF bytes.",
+  "changed_field": "cycle_id",
+  "transfer_stage": "append_once_after_verified_activation_before_any_substantive_work",
+  "new_begin_allowed": false,
+  "new_session_consumed": false,
+  "original_start_preserved": true
+}

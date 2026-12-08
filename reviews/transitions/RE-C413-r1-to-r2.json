@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C413-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C413",
+  "next_cycle": "RE-C413",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2453,
+  "baseline_iteration": 2452,
+  "next_iteration": 2454,
+  "review_by_iteration": 2455,
+  "preserved_iterations": [2453],
+  "review_path": "reviews/review-RE-C413-r1.md",
+  "review_sha256": "2a70d233b719b322f3255ad0ebafe4a63990b548e896630e4221ff483dd21ecf",
+  "disposition_path": "reviews/archive/RE-C413/revision-r1-to-r2.json",
+  "disposition_sha256": "cda511ba9f578a342f59dcd300e1db97686ff4b76d20c2cbb71a2281ac0b2071",
+  "pre_revision_path": "reviews/transitions/RE-C413-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "f79d956e7549f9074923d1422b3f86eae6a0c0df0a1b659473e47d1b46814836",
+  "next_plan_sha256": "a7858697c7eab7adfa1b110be48408786a185c044d8bb6cbf06d814d16d69e1d",
+  "global_plan_sha256": "002b26bb9b9faf5dc6ee41ff99436727c7901e69977283e680e3db15436b5e32",
+  "user_actions_sha256": "f75ab57d4feec7d9b3b8cecbe1bb5c48b95b8a414b6c446f9b6bf23bc89e6954",
+  "reports_sha256": "c707299d12cbc82b2e9be11ab4861da6674f3c9cbdfc2cf7fcc6b510e30ce319",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C413/task-plan-r1.md",
+      "sha256": "07c055d80e25caa9ca8ca6eee7eb3695578cdfa9f44725932f87fc0bae0463cb"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C413/iteration-reports-r1.md",
+      "sha256": "0a4b733b98a71c75870d75ce3a7a9a921ce3b5bce1d51794a26ce5b530e86cae"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C413/revision-r1-to-r2.json",
+      "sha256": "cda511ba9f578a342f59dcd300e1db97686ff4b76d20c2cbb71a2281ac0b2071"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "475e3bd61690407b44b33c2f388b75b82309a1edf2c44d8b02f6ee55a1c0ebad",
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the specialist bridge receipt/result, exact role invocation and actual usage; bind the run ID. Current reviews/workflow-status.json has review:null, so record/verify this completed review before applying it. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C413-r1-to-r2.json, align factual STATE/NEXT without rewriting owner files, then run revise. Do not run verify-transition/activate and do not dispatch a reporter. Preserve start/report2453, its immutable finish body, the r1 plan/reports archives and all C413 accounting. Recheck STOP, ownership and workflow gates before begin2454.",
+  "recommended_state_alignment": "Keep Iteration:2453, mode, STOP/owner/roles, searchable STATE and the immutable finish body. Record RE-C413 r1 acceptance PARTIAL at1/10 and the verified r1-to-r2 method revision; no cycle close or reporter. Retain the exact admitted edge, wrong-script pre-install refusal, 91-step P333 arrival, two page4648 opens and one tribe-effect record per reply4649 close. Withdraw exact-context and complete-artifact wording: walk_travel does not require area_key L3_1 or validate L3_3_e_L3_1(157,38,5), the default RL_5/slot1 child misses page1283 to544 and shantazhist_povtor=3.0, and refusal/dialogue state pairs, blocked-entry/Restart evidence and complete hashes are absent. Sole Current NEXT: RE-C413 r2/G2/N2 (1/10; next2454, review by2455): enforce exact L3_1 source/entry admission, then play emitted P333 page1283 to544 close/reopen4648/reply4649 through the real ordinary walk child with non-vacuous refusal/state/artifact joins. PORT_ONLY."
+}

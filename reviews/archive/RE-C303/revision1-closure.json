@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C303",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2167,
+  "old_review_baseline": 2167,
+  "old_review_budget": 3,
+  "review_baseline": 2168,
+  "review_budget": 2,
+  "iteration_range": [2168, 2168],
+  "interval_iterations": [2168],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2168],
+  "outcomes": {"2168": "completed"},
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The earned l1_2 to guardian marker route works PORT_ONLY. A late scheduling refusal can leave the visible selector on the refused row although backing choice was restored. The l1_3 marker refusal remains unbound; point-less diagnostic rows cannot render or pass Tk Take. Repair and observe the same C303 consumer, not a new travel cycle.",
+  "review_path": "reviews/review-RE-C303-r1.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C303/task-plan-r1.md","sha256":"e5eb2634aec822f3c6da0134fd5bf2ea398269abd4e2901fd57e5f7727734fcd"},
+    {"kind":"reports","path":"reviews/archive/RE-C303/iteration-reports-r1.md","sha256":"cee2c93ae9443b485c46547fe02a56879e00dddd3f000e1f87a03f927084d397"}
+  ]
+}

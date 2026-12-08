@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C277",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2099,
+  "old_review_baseline": 2099,
+  "review_baseline": 2100,
+  "review_budget": 3,
+  "iteration_range": [2100, 2100],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2100],
+  "durable_starts": [{"iteration": 2100, "iteration_id": "Iteration2100", "cycle_id": "RE-C277", "started_utc": "2026-11-17T15:53:14.770288+00:00"}],
+  "canonical_reports": [{"iteration": 2100, "iteration_id": "Iteration2100", "cycle_id": "RE-C277", "outcome": "completed", "body_sha256": "c1acf956eceb15595724819c0dd837e9d1d843c26dc806ab5b6616778f9d4603"}],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "canonical_reports_preserved": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C277-r1.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C277/task-plan-r1.md", "sha256": "dc816905e93d0556ffe135e743e12958966c59a9dd55927e77fc8f9161993e95"},
+    {"kind": "reports", "path": "reviews/archive/RE-C277/iteration-reports-before-r2.md", "sha256": "707bf2101c965a9b424f304807a31e7206c4c96dd74abf34d9acedea5499bc07"}
+  ]
+}

@@ -1,0 +1,33 @@
+# RE-C260 r1 review — 2026-11-16 — iteration2067
+
+## Decision
+
+**revise_approach, SAME C260 r2/G2/N3.** Keep baseline2066, advance review_baseline2067; next2068, review by2070 before2071. ONE COMPLETED2067 start/report, late begin disclosed, cycle1/10/nine ceiling starts remain. No cycle closure, REPORTS reset, new cycle or reporter. Early review on claimed achieved outcome is legitimate; review found a bounded safety/consumer-observation gap, not invalid movement or a user prerequisite.
+
+## Actual behavior and original acceptance
+
+Inspected current implementation/test at commit95ef0f438863498bb4042dd47cc122001face08e, evidence2067, retained acquisition `runs/c255-acq-20261116T150317Z-18260-713100/save-shots/boundary.json`, actual moved/blocked PNGs and workflow accounting. No game/debugger/tests/builds/agents or git mutation.
+
+1. **Bounded supported PORT_ONLY.** Four explicit controls obtain the current `journey_panel['session']` at activation, call `session.walk_step` and compose its current `walk_scene`/`walker`; no captured parent Player or timer/pathfinder. Retained clear up3546,487 ->3546,475 and opposite status3546,475 are present. Render-label crop difference excludes status text; actual fitted PNG shows scene/status and all four controls. This is frame change plus source binding, not independent pixel-to-player-coordinate calibration or native animation parity. The five carried fields (owner, committed overrides, requests, installed diary and rows) independently compare equal from retained step_start to pre_onward_state after the movement/refusal sequence.
+2. **Bounded supported PORT_ONLY.** Priest-page Step refuses with exact inspect/photo/choice equality, then the offered priest reply plays. Live geometry search reaches `step outside the decoded level void or frame; position unchanged`, with model/photo/choices preserved. This is the existing footprint/void mover's refusal, not native actor/object collision. Subsequent selected onward exit/guardian2238, Inventory and Journal execute; source and retained boundaries support preserved carried progress. No new equipment/quest/world contract.
+3. **Substantive recovery/Restart supported; direct immediate-retry witness incomplete.** Reached compose failure restores exact callable BEFORE raise; catch preserves inspect snapshot, PhotoImage and choice ids. Same direction is invoked immediately again. However test1019–1020 asserts only X; exercised direction is (0,-1), so this assertion cannot distinguish a failed vertical retry. The subsequent successful opposite/full-walker comparison plus recorded opposite status supports the exercised route, but its conditional branch1022 could silently skip in another acquisition. Record/assert the immediate retry's full XY and success before the optional opposite; do not present X-only equality as the direct retry proof. Restart3354,643/new-walker step and fresh16546 are exercised; test1262–1267 already checks both coordinates.
+
+## Required local correction before closure
+
+`tests/test_tk_journey_panel.py:976,989` adds two `_StepGrab.grab(bbox=render_box)` desktop captures outside the existing immediate `gate(...)` path. `shot(...)` gates its own capture, and `act(...)` gates its own control, but neither guards these later capture effects. Original plan89–91 requires a gate BEFORE EVERY capture. Initial idle582.922/final632.844 and foreground checks at other actions do not prove intervening permission at these two calls. No actual operator interference is alleged. Add the existing gate immediately before each crop capture and derive/recheck current render bounds after settling. Reuse current gate/capture patterns; no new framework, detached liveness campaign or old C254 finalizer.
+
+Finish the SAME supported movement outcome: gate both new captures; assert/retain immediate retry full XY and named success, plus opposite when its clear precondition actually holds. Re-run only the changed intended-consumer scenario under existing operator-away controls, using a fresh unique acquisition; retain clear/refused/blocked/status evidence and current dialogue/Inventory/Journal/Restart route. Existing meaningful tests may be corrected in place; no full suite, new proof matrix or substitute consumer.
+
+## Evidence/accounting/operational limits
+
+Parent reports gated5/5 in75.454s, combined15 collected/4 UI skips/11 executed OK70.724s. Reviewer did not rerun them. Full suite unrun; optimization **UNMEASURED**: no measured product performance baseline or optimization claim. Reuse is appropriately small; repeated bookkeeping/late timestamps and capture/vertical-assertion slips, not research or subsystem size, are the current bottleneck. Correct them locally rather than adding another controller or proof-only cycle.
+
+Exact canonical2067 body SHA256 `232339c47699e9c5e0511e78ddaf3bb02762bba8bd43c2b4c049186d109b6d0c` matches the report marker; one unique start/report. Acquisition boundary records2026-11-16T15:04:06.102532Z, durable late begin15:05:05.169319Z, commit20:05:05+05:00. Evidence2067 `recorded_utc`2026-11-17T03:10:00Z is future/inconsistent with these and review clock; parent appends factual correction without rewriting canonical evidence/report bytes. Record future timestamps from the clock, not literals.
+
+No native occupancy/landing/navigation/input/animation/world-save parity; Tk `.invoke()` is not physical-input proof. C259/C258/C254 PARTIAL and C255/C256/C257 COMPLETED remain unchanged; no historical acceptance promotion. No whole milestone/project completion. No user help needed; UA-C023-ATTACH optional/deferred and UA-OMO-VERSION fulfilled. LOOP/STOP/mode/owner/roles/sole OMP driver unchanged.
+
+## Application / factual STATE alignment
+
+Verbatim r1 plan/pre-revision REPORTS/global/actions archived under `reviews/archive/RE-C260/` before replacement. Revision disposition declares cycle_closed:false. Ready receipt LAST: `reviews/transitions/RE-C260-r1-to-r2.json`. Parent verifies bridge role/definition/success/actual usage/nonempty result, then verify-revision, aligns factual STATE and applies **revise**, not activate. No reporter input: no closed cycle.
+
+Keep Iteration2067 COMPLETED, full searchable STATE/lesson high-water and canonical bodies/late-begin disclosure. Append C260 OPEN r1->r2, one of10 starts, substantive movement/refusals/recovery/Restart supported PORT_ONLY; immediate capture gating and direct full-XY retry observation remain. Append future recorded_utc inconsistency without rewriting evidence. Sole NEXT while pending names bridge/revision gate; after revise names C260 r2/G2/N3, next2068, review by2070 before2071, SAME local movement outcome. No user-only blocker.

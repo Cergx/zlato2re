@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C312-r1-to-RE-C313",
+  "closed_cycle": "RE-C312",
+  "next_cycle": "RE-C313",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C312-r1-close.md",
+  "review_sha256": "70edb41bc88f1edfddfe3fa379d9a365a6b18bd881d86a047b31856ab27e6e33",
+  "next_plan_sha256": "02d963db3e6760e1d78ed825eb2d333ccb95a5ac3a0e99a267ce1e11bf6f735b",
+  "global_plan_sha256": "655a47cbaa94466f34b71b8f19928b91647ea5416d02428bc974320b5abe48ab",
+  "user_actions_sha256": "68bb6dbf58539aff8656b1d0971ddf29bb992215682f1856917fc9339dbd2498",
+  "reports_sha256": "9e316a321caf50510ac022e75c693940b372952e74339a09062a39bb27dc0ea0",
+  "closure_path": "reviews/archive/RE-C312/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C312/task-plan-r1.md",
+      "sha256": "e7c7b9497fb20eb825e25149379235576137c8b814f8dc555fbc90e429541445"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C312/iteration-reports.md",
+      "sha256": "f68ffb8a723c65393534894c35b35018aca7e85c993e68a06a06bf26ed775f66"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C312/closure.json",
+      "sha256": "517e991d4e3a007b61cd88ceb860862b641db10a1a1518d202e9bc4db2e4c358"
+    }
+  ],
+  "iteration_range": [2181, 2181],
+  "preserved_iterations": [2181],
+  "next_iteration": 2182,
+  "next_review_by": 2184,
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "cf33f7e33cd7894f95badc43ee7afc9c3ef44075e4515f8ae5387e59053cde60",
+  "reporter_inputs_path": "reviews/archive/RE-C312/reporter-inputs.json",
+  "reporter_inputs_sha256": "9317ec1818ff64e0482c67d17baacf954678472209145b23148eaaa8738875da",
+  "application": "Default verifies specialist execution and verify-transition, aligns factual STATE and activates C313, then dispatches one verified C312 reporter with fresh recorded_utc and acknowledges before Iteration2182."
+}

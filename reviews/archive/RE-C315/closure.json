@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C315",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2184,
+  "review_baseline": 2184,
+  "review_budget": 3,
+  "iteration_range": [2185, 2185],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2185],
+  "final_interval_iteration_ids": [2185],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2185": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: refused explicit Take restores the stopped l1_3 ground goal; a direct movement plus renderer refresh repaints it, and same-panel Take retry reaches l1_2 and offered Priest play. The original widget, raw proof and desktop requirements are not fully met.",
+  "criteria": {
+    "1": "Partial: real ground target/progress/Stop and reached Take refusal; old frame retained but window goal lost. Prefix omitted a post-redraw pixel sample, read the same window projection twice, and used direct Player.step plus a refresh hook, not the Step control.",
+    "2": "Partial: matching reached PhotoImage fault and visible refusal, retained frame/window goal, and same-coordinate yellow goal after redraw. The raw refusal-boundary motion/selection/XY/progress joins and separate backing-goal observation are incomplete; required post-focus/per-effect desktop gates not established.",
+    "3": "Same-panel retry, destination marker and offered 5224/568 with checked carried progress supported. Handoff count and immediate destination progress not directly acquired; moving Take guard unchanged in source."
+  },
+  "limits": "Generated Tk, one calculated route, PORT_ONLY; no physical/native/captured parity, new destination, whole G4 acceptance or measured optimization. No tests rerun by reviewer.",
+  "review_path": "reviews/review-RE-C315-r1-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C315/task-plan-r1.md", "sha256": "745ff7de17c336435b7bf45005d13e7fb46012e106b32dd08663d4c61e43ec2f"},
+    {"kind": "reports", "path": "reviews/archive/RE-C315/iteration-reports.md", "sha256": "c71427439c19a5cd1e5fe55a3fa3b6f68266c76a395c304c0d3376b8983e7c72"}
+  ],
+  "successor": {"cycle_id": "RE-C316", "revision": 1, "baseline_iteration": 2185, "N": 3, "type": "Calculated Journey ground-retarget initial timer recovery"}
+}

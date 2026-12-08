@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C382",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2359,
+  "review_baseline": 2362,
+  "review_budget": 3,
+  "iteration_range": [2360, 2362],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "cycle_started_iteration_ids": [2360, 2361, 2362],
+  "final_interval_iteration_ids": [2360, 2361, 2362],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2360": "partial",
+    "2361": "partial",
+    "2362": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2360, "iteration_id": "Iteration2360", "cycle_id": "RE-C382", "outcome": "partial", "body_sha256": "e2ad1bd45cb43ea597a856121748b941e0ba0423a59d46806fab4a7102af5ee4"},
+    {"iteration": 2361, "iteration_id": "Iteration2361", "cycle_id": "RE-C382", "outcome": "partial", "body_sha256": "ee7d4e93f1ba91dae9925e0dec8dbd03dd82c4ad648e4832a77814619f94636f"},
+    {"iteration": 2362, "iteration_id": "Iteration2362", "cycle_id": "RE-C382", "outcome": "partial", "body_sha256": "714e6471033815d1d6c20b98388b27f161a456529f6f31a15bf18a4cdca1f675"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: ordinary paid2 child reached P251 page13510, selected emitted reply12873, and source-bound LastAnswer==12873 to D_CLOSE_DIALOG(0). The child retired shared delivery and retained walker, L06/L11/L12/L13, paid owner, sole P543 ledger, ordered requests, script owners, party and Diary. No page/item/scalar/request mutation followed the no-op close.",
+  "criteria": {
+    "distinct_ordinary_child": true,
+    "live_page_13510_offers_13508_12873": true,
+    "reply_12873_executed": true,
+    "exact_member_and_node_closure": true,
+    "positive_controls": true,
+    "closed_without_page_and_delivery_retired": true,
+    "declared_state_preserved": true,
+    "child_argv_commands_stream_source_hashes": true,
+    "first_mutating_consequence": false,
+    "production_change": false,
+    "focused_29_tests": true,
+    "graphical_acceptance": false,
+    "native_captured_parity": false,
+    "save_load_profile": false,
+    "optimization_measurement": false
+  },
+  "corrections": "The cycle target named a first authored consequence. Exact source and live execution show that consequence is the close/no-op itself, not a following page, scalar, item or request. The plan's no-op closure rule therefore applies. No immutable report or evidence is rewritten.",
+  "limits": "PORT_ONLY ordinary terminal; no production code change, graphical/native/captured parity, Save/Load profile, installed quest/Diary, Vega/Konal, amulet, commerce or optimization measurement.",
+  "evidence": {
+    "2360": {"path": "evidence/product-iteration-2360.json", "sha256": "0d5b92370ee0f3497703c07337c2a74ac29e61a858fa37f5505c1148d56aa6b1"},
+    "2361": {"path": "evidence/product-iteration-2361.json", "sha256": "22089a185c56468042127e326b94e4a56e636128def9b92293db920409e869fe"},
+    "2362": {"path": "evidence/product-iteration-2362.json", "sha256": "ffe8fc726780dda030c0eca7b165c98f1e83ed5f769d6884f2e4a4ebe62c720d"},
+    "source_join": {"path": "runs/iteration2361-c382/reply12873-source-join.json", "sha256": "0236087f2414366cb5d40a516a95e4796c9060ed66bca0fd1bf8f8c33a585394"},
+    "stdout": {"path": "runs/iteration2361-c382/reply12873.stdout.log", "sha256": "3a8bb8edeb57863a1e52daf5fbd28b97a0b86074962060d3a8c570f7e2d0c3ea"},
+    "stderr": {"path": "runs/iteration2361-c382/reply12873.stderr.log", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+  },
+  "review_path": "reviews/review-RE-C382-r1.md",
+  "review_sha256": "9433795a08f6ade0503fc1398e72fddcdd648d06935d018e714271f87eabcf2f",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C382/task-plan-r1.md", "sha256": "3a9fdfb3667a01c609c78155aa2146eb1f59254876f1c8b961524c38093bc66f"},
+    {"kind": "reports", "path": "reviews/archive/RE-C382/iteration-reports-r1.md", "sha256": "4bd1698734b89220952ad1991f37361f4306226b18541c361fba2e0c738aa610"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C383",
+    "revision": 1,
+    "global_milestone": "G5",
+    "type": "Post-second-audience palace-cave checkpoint and production Journey continuation",
+    "N": 3,
+    "baseline_iteration": 2362,
+    "review_baseline": 2362,
+    "next_iteration": 2363,
+    "review_by_iteration": 2365
+  }
+}

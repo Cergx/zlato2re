@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "pre-transition-archives-verified",
+  "kind": "genuine_cycle_close",
+  "closed_cycle": "RE-C156",
+  "next_cycle": "RE-C157",
+  "review_pending": true,
+  "source_plan_sha256": "801ec80684dcc164c0fc76f035a17482bce2fb4e991a6b6056957bbac69a576a",
+  "source_reports_sha256": "f7a2c2a95803ba70417a6e5aae93b1e9da52730a94efb9b88788fca1e22343b9",
+  "archive_plan": "reviews/archive/RE-C156/task-plan-r5.md",
+  "archive_reports": "reviews/archive/RE-C156/iteration-reports.md",
+  "closure_path": "reviews/archive/RE-C156/closure.json",
+  "canonical_reports": [
+    {
+      "iteration": 1693,
+      "iteration_id": "Iteration1693",
+      "cycle_id": "RE-C156",
+      "outcome": "completed",
+      "body_sha256": "d9c8b19830a065b59a78cd5a2811d287ec162dc3d362812c908b816e1ea00459"
+    },
+    {
+      "iteration": 1694,
+      "iteration_id": "Iteration1694",
+      "cycle_id": "RE-C156",
+      "outcome": "completed",
+      "body_sha256": "000c9d1dfa3f110af81cb4e572bae69130529342cb3016fa1289b704ee9eb1de"
+    },
+    {
+      "iteration": 1695,
+      "iteration_id": "Iteration1695",
+      "cycle_id": "RE-C156",
+      "outcome": "completed",
+      "body_sha256": "122176e198e862fc7b53e7701b5527582d2ce2278195a4fea2e11ff61d745be6"
+    },
+    {
+      "iteration": 1696,
+      "iteration_id": "Iteration1696",
+      "cycle_id": "RE-C156",
+      "outcome": "completed",
+      "body_sha256": "c1c8eb75858c0ee2041c95b300a872d54251f4954d4affc756634757a36c6440"
+    },
+    {
+      "iteration": 1697,
+      "iteration_id": "Iteration1697",
+      "cycle_id": "RE-C156",
+      "outcome": "completed",
+      "body_sha256": "1836d97e1b050548525a3e5ec326e3cdfe40715e76bf08063942e0d1e875d045"
+    },
+    {
+      "iteration": 1698,
+      "iteration_id": "Iteration1698",
+      "cycle_id": "RE-C156",
+      "outcome": "completed",
+      "body_sha256": "b9dc5da7129a1308b2eca4ea604119ea68cc86ced1a22e08a49fb9c28d466dd5"
+    }
+  ],
+  "preserved_iterations": [
+    1693,
+    1694,
+    1695,
+    1696,
+    1697,
+    1698
+  ],
+  "recorded_utc": "2026-11-06T10:42:49.651359+00:00"
+}

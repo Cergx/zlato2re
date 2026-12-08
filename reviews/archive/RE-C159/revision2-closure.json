@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C159",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 1715,
+  "old_review_baseline": 1716,
+  "review_baseline": 1717,
+  "counted_iterations": 2,
+  "preserved_iterations": [
+    1716,
+    1717
+  ],
+  "iteration_range": [
+    1716,
+    1717
+  ],
+  "outcomes": {
+    "1716": "completed",
+    "1717": "completed"
+  },
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "next_iteration": 1718,
+  "review_after_iteration": 1720,
+  "cycle_hard_max": 10,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C159-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C159/task-plan-r2.md",
+      "sha256": "a411fb20cbfa099a1737397f63abbc118325662d91a1345b4571b066d352e70a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C159/iteration-reports-before-r3.md",
+      "sha256": "da0fc768887b0cb7f117105921a9037f870af1e71cff8373d6e4b7c24a9dbfa2"
+    }
+  ],
+  "remaining_acceptance": "Original finite consumed-source/profile pre/post envelope for actual healthy/fault execution, complete fault stdin/stdout/stderr through exit, and resumed pre/post read-only state/checkpoint join. Pipe-child physical source recovery, full fault inspect equality and independent finite text joins are demonstrated."
+}

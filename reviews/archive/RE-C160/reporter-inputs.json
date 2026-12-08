@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C160",
+  "final_revision": 3,
+  "status": "completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iteration_range": [
+    1719,
+    1721
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1719,
+    1720,
+    1721
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1721
+  ],
+  "unused_ceiling_starts": 7,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C160/task-plan-r3.md",
+  "archived_plan_sha256": "eba23928f40437347351aa12bc21777439a48733f93a9e4156de651a10422003",
+  "archived_reports": "reviews/archive/RE-C160/iteration-reports.md",
+  "archived_reports_sha256": "914a18cbd0764c629e38d50fab45c15c4190f6bd098bdedefd4eff3ff7cdbf4d",
+  "canonical_reports": [
+    {
+      "iteration": 1719,
+      "iteration_id": "Iteration1719",
+      "cycle_id": "RE-C160",
+      "outcome": "completed",
+      "body_sha256": "7271cebac886fad8989e19a94af59a9c50a2cad5c8b4fcb64b38e8701c721155"
+    },
+    {
+      "iteration": 1720,
+      "iteration_id": "Iteration1720",
+      "cycle_id": "RE-C160",
+      "outcome": "completed",
+      "body_sha256": "e9092379a06b92df8da5f82de960e47be969db9416e24b47d505f03e722bbb65"
+    },
+    {
+      "iteration": 1721,
+      "iteration_id": "Iteration1721",
+      "cycle_id": "RE-C160",
+      "outcome": "completed",
+      "body_sha256": "c4863928dbb20ffad9a430f2c2df396830e3e795aa807a1a7d3256c070d78cdd"
+    }
+  ],
+  "review": "reviews/review-RE-C160-r3.md",
+  "review_sha256": "337fe67506b984eea9b68ec7639b574f6b9b845806e4dc88235007ff5e633926",
+  "closure": "reviews/archive/RE-C160/closure.json",
+  "closure_sha256": "cb1faa1f5dd9218a6b737d8ae5f99b9fdebb213a97fe2b4e32a9d1311e71cead",
+  "transition_receipt": "reviews/transitions/RE-C160-r3-to-RE-C161.receipt.json",
+  "capture": [
+    "evidence/product-iteration-1721.json",
+    "runs/iteration1721-c160-evidence/pipe-acceptance-v2.json",
+    "runs/iteration1719-c160-handoff/source-fault-result.json",
+    "runs/iteration1719-c160-handoff/speaker-join.json",
+    "runs/iteration1721-c160-evidence/final-verification.json"
+  ],
+  "activation_gate": "Parent authentic bridge verification and verify-transition/activate C161, then ONE verified existing @task C160 reporter and acknowledgement BEFORE1722. Reviewer dispatches nobody.",
+  "recorded_utc_source": "Fresh parent-clock UTC ISO8601 supplied immediately before reporter dispatch; use verbatim, not archive close time.",
+  "ownership": "RESULTS_RU/reporter artifacts only; no STATE/status/plans/code/tests/evidence/runtime/agents.",
+  "required_report_content": [
+    "C160 CLOSED COMPLETED finalr3; all four original bounded PORT_ONLY same-level speaker-handoff groups accepted; canonical COMPLETED1719–1721,3/10/final interval1/3/seven unused ceiling starts.",
+    "New player behavior: ordinary speakers/speaker command changes from l10_1 commander210,125 to actual P548/Торфинн32,52/page7817, offered8391→1601, inventory/details and return retain real7629-earned812/1000+532/1 owner. No owner reconstruction/reward replay.",
+    "1721 retained every sent command/inspect/quit for current11592, distinct resumed17396 and fresh reader20056; whole selection refusal and switched Save/Load pairs equal, restored return/Save/fresh-reader join supported, checkpoint unchanged. No7629 in resumed/fresh commands. All20 owner snapshots equal; actual variables{} and requests[] retained, not a new nonempty producer.",
+    "Earned supported8391/inventory/return route is current-product physical-fault child4284; healthy11592 does not send speakers/8391/inventory. Reuse already-reviewed discovery and exact packaged placement/person/member/text joins, not an invented unified transcript. P548 codec99 physically consumed; full before=fault state, exact SAME-path source restoration then same-command same-child retry; raw fault/three-child digests and finite maps match.",
+    "Ambiguity: source-inspected coordinate len(rows)==1 contract, actual selected/return success plus found0 refusal control; no observed duplicate-position scenario, injected actor or global census claim.",
+    "PORT_ONLY only; no native admission/proximity/movement/item action/quest-state/native save/RNG/world parity. C155/C156/C159 CLOSED COMPLETED and C157/C158 CLOSED PARTIAL unchanged. Whole project incomplete.",
+    "1719 implements the affordance;1720/1721 repair proof after subset finalizers. Parent focused40/full923 total OK with8 skips, not923 executed passes. Reviewer ran no tests/build/runtime/research; optimization UNMEASURED.",
+    "Distinct successor C161r1/G4/N4 baseline/review1721, next1722/by1725: one real packaged cross-level round trip retaining earned/restored terminal owner and carried state, supported destination speaker, destination Save/Load refusal and original-profile return persistence. Planned, not implemented. No schema/second ledger/native travel claim. No user help needed; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled."
+  ],
+  "suggested_user_check": "Optional foreground-free CLI: python -m replay.placed_terminal --level l10_1 --x 210 --y 125; choose offered7629, dismiss, speakers, speaker 32 52, choose offered8391, inventory, item 0 532, dismiss, speaker 210 125, quit. Explicit PORT_ONLY, no native movement or automatic checkpoint write."
+}

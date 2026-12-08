@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C303",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies the specialist and transition, aligns STATE and activates C304. Dispatch one C303 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2171.",
+  "inputs": [
+    {"path":"reviews/review-RE-C303-r3-close.md","sha256":"8919351ce3a67b6715fb978ceb091614ad8202ca75757b0f23ce9bb63892939c"},
+    {"path":"reviews/archive/RE-C303/task-plan-r3.md","sha256":"fa6bc9f8ecd3619f6c53c6d630787be684c70ce883e10025894e33da5e21d36d"},
+    {"path":"reviews/archive/RE-C303/iteration-reports.md","sha256":"10a3dabb6795ed1b7f635c87dad229aec8686141c811568a1ca77df18d2afde8"},
+    {"path":"reviews/archive/RE-C303/closure.json","sha256":"cca706e4c82c6050c291fb39dfac74820adf4a1fa25337db0c4d926f9da58b4a"},
+    {"path":"evidence/product-iteration-2168.json","sha256":"174ebc167e29d582fa07a6a2bb132651414d0e6e9d03b19666ce18c0c5f70a50"},
+    {"path":"evidence/product-iteration-2169.json","sha256":"c37e4647d7068ee56279796dc5b7a56c17b7b5b6d37e313b15fa9c6b1f678c60"},
+    {"path":"evidence/product-iteration-2170.json","sha256":"405bc8a334ce824ec869e97b15ab1f9255a7a7dcfb7eaa8921a13a7658ceb1a5"},
+    {"path":"runs/c255-acq-20261119T150445Z-19180-801100/save-shots/c303-exit-marker.json","sha256":"5a8669408bb56b36e9061edf327ca29f5df3911bb63365c35c24fb08c62316d0"},
+    {"path":"runs/c255-acq-20261119T151740Z-10804-441400/save-shots/c303-exit-marker.json","sha256":"d2ba937baa33757307448509bcb81f8eb1695dcbc813f004582225eed1eddfed"},
+    {"path":"runs/c255-acq-20261119T152834Z-10732-537700/save-shots/c303-exit-marker.json","sha256":"0b3f841a6a95bc9eba1d7d0bb3207021fb3c2edb122cf63c4149ed269ae0b963"}
+  ],
+  "required_report_content": [
+    "RE-C303 CLOSED PARTIAL, PORT_ONLY, final r3, three completed starts 2168–2170. Cite the final review.",
+    "The rendered l1_2 marker walks, supports Stop and retains the installed stopped route on the reached timer-registration refusal. Same-marker retry hands off once to l1_1; carried progress fields agree at arrival and guardian2238/result3.0 with bracelet1019/1 and diary root482 is retained. Full pre-pump late selector comparison was not acquired.",
+    "The actual l1_3 marker has a walk-exit point [28,2935], not a missing point; the current approach refuses in the observed run. Explicit Take separately reaches l1_2 and priest5224. No native parity or measured optimization."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C303-to-RE-C304.json"
+}

@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C583-to-RE-C584",
+  "decision": "close_completed",
+  "closed_cycle": "RE-C583",
+  "closed_cycle_outcome": "completed",
+  "closed_cycle_iteration_outcome": "completed",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_authorized_starts_in_archived_plan": 0,
+  "closed_cycle_counted_iterations": 1,
+  "closed_cycle_final_interval": [
+    2678
+  ],
+  "closed_cycle_iteration_range": [
+    2678,
+    2678
+  ],
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_authorized_game_sessions_in_plan": 0,
+  "closed_cycle_consumed_launch_attempts": 0,
+  "closed_cycle_consumed_game_sessions": 0,
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C583/reporter-inputs.json",
+  "reporter_input_sha256": "61e2b3103204880edafb0df5e45b21b682b19b459f6f1f4f0daf5d0ab2978265",
+  "closure_path": "reviews/archive/RE-C583/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C583/task-plan-r1.md",
+      "sha256": "83315cb620c5d6b40c1918af867f606348f8874833492b1672a66bfcc6028612"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C583/iteration-reports.md",
+      "sha256": "73b1be6ad703c574eef505e6286379d05d3f3cf962cc5519b79ee33e1f24136d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C583/closure.json",
+      "sha256": "37f74aebc882c13bb856a587419315bdd64f0fe221b17e9a40cf8567f5e7a27f"
+    }
+  ],
+  "review_path": "reviews/review-RE-C583.md",
+  "review_sha256": "bbed27b16951a1dafea478666059a90fd9cac0ca3d3667b5e2b2e8e1b8f65745",
+  "assignment_path": "runs/iteration2678-c583/review-assignment.md",
+  "assignment_sha256": "1a4527ca3107f52f21f3ab286a7cb54c6fb7ab34c8ea08b2b6033d55a1dd4257",
+  "pre_transition_path": "reviews/transitions/RE-C583-to-RE-C584.pre-transition.json",
+  "pre_transition_sha256": "187a7912c253d602afd6cd57d64ec0c76123b5ab8f9e8997ab7cde36bc104570",
+  "next_cycle": "RE-C584",
+  "next_revision": 1,
+  "next_cycle_type": "paused administrative handoff",
+  "next_global_milestone": "G3",
+  "next_review_budget": 1,
+  "next_execution_status": "paused",
+  "next_operator_session_authorization_required": true,
+  "next_baseline_iteration": 2678,
+  "next_review_baseline": 2678,
+  "next_authorized_starts": 0,
+  "next_counted_iterations": 0,
+  "next_authorized_game_sessions": 0,
+  "next_game_launch_allowed": false,
+  "next_planned_game_sessions": 0,
+  "next_game_sessions_max": 0,
+  "next_iteration": null,
+  "review_by_iteration": null,
+  "next_reporter_required": false,
+  "next_loop_allowed": false,
+  "next_retry_allowed": false,
+  "next_relaunch_allowed": false,
+  "next_successor_execution_allowed": false,
+  "next_plan_sha256": "ff0888c72387ccade549e63fb40c441971f3392710e109fcea6ef3e95c2a0ca2",
+  "global_plan_sha256": "ef6e1cb46498aaafee93d084c6f735d14d16db0d60f89b4afcf9cf867b51d907",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "47a8cf7a321c764c99d93193ff8cc05d5fde0b62a76f166968e83883e246999b",
+  "user_actions_sha256": "e8d2656c928214cc88a2d8b7a847e16598d1513d15423672f500f42ee7530817",
+  "loop_sha256": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+  "reports_sha256": "48e60bd2558f359f58563b01eedd05dc0e2ba1cc70e2dc2c1e7d14a8380c453b",
+  "reports_reset": true,
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "acceptance_met": true,
+  "acceptance_scope": "offline only",
+  "live_validation": false,
+  "project_complete": false,
+  "stop_reason": "Operator-ordered pause after exactly one C583 result; no starts, launches, retry, relaunch, /loop or successor execution.",
+  "work_timing": {
+    "started_utc": "2026-12-04T09:02:49.961541+00:00",
+    "canonical_report_mtime_utc": "2026-12-04T09:27:06.309875+00:00",
+    "elapsed_s": 1456.348,
+    "basis": "Durable re-start UTC to canonical active REPORTS write (local file mtime), including accounting."
+  },
+  "parent_required": "Independently verify and bind the strategist bridge. Verify this receipt, align the sole STATE NEXT at 2678 and activate C584 for accounting only. Dispatch exactly one C583 result with fresh parent-clock recorded_utc; verify and acknowledge it or keep it pending. No C584 result or redispatch of earlier results. Stay paused.",
+  "recommended_state_alignment": "Keep Iteration: 2678, mode, STOP, ownership, routing and history. Sole Current NEXT: PAUSED — RE-C583 r1/G3 completed offline (2678, 1/1); held focus, fresh-point recovery, leave-open timeout, no resend, volume tolerance and manual waits qualified offline. No new game confirmation or launch, input, capture, game write or close; C582 shot stands, not repeated. RE-C584 r1/G3 administrative only, both baselines 2678, schema-only N1, zero starts, sessions, carry-over or own result. Settle the one C583 result, then stay paused; otherwise keep it pending. No retry, relaunch, /loop or successor execution.",
+  "closing_timing": {
+    "started_utc": "2026-12-04T09:27:06.458635+00:00",
+    "ready_sample_utc": "2026-12-04T09:32:43.951249+00:00",
+    "elapsed_s": 337.493,
+    "basis": "Pending-review status write (local file mtime) to prepublication UTC sample; excludes parent activation and reporting."
+  }
+}

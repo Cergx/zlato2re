@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C296",
+  "revision": 7,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 8,
+  "baseline_iteration": 2139,
+  "old_review_baseline": 2145,
+  "old_review_budget": 1,
+  "review_baseline": 2146,
+  "review_budget": 1,
+  "iteration_range": [2140, 2146],
+  "interval_iterations": [2146],
+  "counted_iterations": 7,
+  "cycle_started_iteration_ids": [2140, 2141, 2142, 2143, 2144, 2145, 2146],
+  "outcomes": {"2140": "completed", "2141": "completed", "2142": "completed", "2143": "completed", "2144": "completed", "2145": "completed", "2146": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [2143, 2144, 2145, 2146],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 3,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Real graphical argv reaches the returned Tk panel. Bind the earned document bytes and full first-panel progress, replace the sentinel/generic Save assertion with the named refusal and same-path success on valid bytes, and witness closed schema16 read/install without replaying settled held play.",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C296/task-plan-r7.md","sha256":"ded736585e088daded2c1af5d2caa60ab1de08ec9c546a7c06ce00b9be7b698c"},
+    {"kind":"reports","path":"reviews/archive/RE-C296/iteration-reports-r7.md","sha256":"e863c29e3f4a59ea091fa3fbada96b7ab00a1c2d8ffb40e2e30b4ba0597f2d45"}
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C365-to-RE-C366",
+  "closed_cycle": "RE-C365",
+  "next_cycle": "RE-C366",
+  "decision": "close_partial",
+  "reason": "C365 delivered the invoked-Tk route and held-Load cleanup; the recorded faults do not reach actual photo preparation. Close without another proof-only interval and select an independent map retarget action.",
+  "source_files": [
+    {
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "sha256": "38822e427585f2d015f649bca7f27adba35201cfa3aee1571b80ad386d54bc04"
+    },
+    {
+      "path": "AUTONOMOUS_RE_REPORTS.md",
+      "sha256": "68405da720ed8d6f4f5174a91babfdbb611bdef5099f06df513ed9f6c8b8058d"
+    },
+    {
+      "path": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "sha256": "e9b63a3214afcad9502725455fe4a27f794f738f83d44a3e1c4787f3d29d28ec"
+    },
+    {
+      "path": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "sha256": "4267a6a8758f2b48cdb42b3e7f47f624ccbbc80aa82733caf98a5c0f1852ce25"
+    },
+    {
+      "path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+      "sha256": "c4467bb595a7e571f60111b52fd6a113bd4d1efbb15c4faee4f38a3fb4e662f9"
+    },
+    {
+      "path": "evidence/product-iteration-2273.json",
+      "sha256": "0fdc0dbc83123f918529e915210e9b9ddaacca0ddb50e1fc4b5fcd47f381a081"
+    },
+    {
+      "path": "evidence/product-iteration-2274.json",
+      "sha256": "265daf3359c61628024943c897bcd460afe3f65fd3e0b13bed55bfa9c3567731"
+    },
+    {
+      "path": "evidence/product-iteration-2275.json",
+      "sha256": "ef8e00a86d47bfb95e13173ebaa45c275a0ce9dd897710e6c53997048127cd94"
+    },
+    {
+      "path": "runs/iteration2275-c365/finish-body-r3.md",
+      "sha256": "a9f8f15b1b602d37c5dc4e374a82bb947cab0a6afc7c6bc6f586f7cbb3f75415"
+    }
+  ],
+  "planned_archives": [
+    "reviews/archive/RE-C365/task-plan-r3.md",
+    "reviews/archive/RE-C365/iteration-reports.md",
+    "reviews/archive/RE-C365/closure.json"
+  ],
+  "accounting": {
+    "baseline_iteration": 2269,
+    "review_baseline": 2274,
+    "review_budget": 1,
+    "iteration_range": [
+      2270,
+      2275
+    ],
+    "counted_iterations": 6,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 4,
+    "outcomes": {
+      "2270": "partial",
+      "2271": "partial",
+      "2272": "partial",
+      "2273": "partial",
+      "2274": "partial",
+      "2275": "partial"
+    }
+  },
+  "report_reset_after_verified_archives": true,
+  "reporter_required_after_activation": true,
+  "state_edit_by_reviewer": false
+}

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C418",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2465,
+  "review_baseline": 2465,
+  "review_budget": 2,
+  "iteration_range": [2466, 2467],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2466, 2467],
+  "final_interval_iteration_ids": [2466, 2467],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2466": "partial",
+    "2467": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2466, "iteration_id": "Iteration2466", "cycle_id": "RE-C418", "outcome": "partial", "body_sha256": "f1e375848f88dd848de81ee3f4b08278dd0ecfa61f103b2f8a3a8553a6b36eeb"},
+    {"iteration": 2467, "iteration_id": "Iteration2467", "cycle_id": "RE-C418", "outcome": "partial", "body_sha256": "fe5820648223d8dacee5ab9cf3e57ef0aea694a7a3791b818d1405809c44d6cb"}
+  ],
+  "outcome": "PARTIAL PORT_ONLY: C418 adds commit_placed_reply for session-backed replies and routes the production Journey callback through it. Journey retains the returned close, counts the call, asserts one command_id 0x03000002/set-tribes-relation record and visible status, and restores session/count/result on preparation refusal. The required C395 ordinary consumer starts without placed_session and still executes the separate stateless choose_placed_reply/open_placed_dialogue_at branch, so it neither uses the shared transaction nor exposes a handler count/retained return. Complete declared-state/byte/no-replay assertions and a joined fresh consumer artifact remain absent; reused tests overwrite C411/C417 manifests.",
+  "criteria": {
+    "shared_session_journey_transaction": true,
+    "journey_one_real_choose_call_retained_return": "partially evidenced: production helper calls session.choose once and stores its return, but the test does not wrap/count the real method",
+    "journey_exact_relation_and_visible_status": true,
+    "journey_preparation_refusal_restores_result_count_status_offer": "retained by existing production rollback and C293 test; no C418-specific assertion of reply_calls/last_reply_result",
+    "ordinary_consumer_uses_shared_transaction": false,
+    "ordinary_handler_count_and_exact_return_retained": false,
+    "ordinary_exact_relation_command_id_and_visible_status_asserted": false,
+    "complete_declared_state_allowlist_both_consumers": false,
+    "saved_and_checkpoint_pre_post_bytes_both_consumers": false,
+    "no_reply_reopen_both_consumers": true,
+    "fresh_joined_consumer_artifact": false,
+    "prior_cycle_manifests_preserved": false
+  },
+  "first_missing_predicate": "The actual C395 ordinary placed consumer must execute through commit_placed_reply. It has no placed_session, so choose_placed_reply_by_number takes the stateless placed_dialogue.choose_placed_reply/open_placed_dialogue_at branch and bypasses the new helper. commit_placed_reply increments counts only for journey=True. Dual-consumer shared transaction acceptance is therefore unmet before the remaining state/byte/provenance checks.",
+  "artifact_correction": {
+    "fresh_runner_manifest": "runs/iteration2467-c418/manifest.json",
+    "fresh_runner_manifest_sha256": "87e4876a2f9ac59e5a81500605fd3fc2fc0f5e9972e8323a3142b4eb7190cd04",
+    "content": "Two child argv/return codes/streams and six current source/test hashes only; no required consumer/state/process/widget joins.",
+    "overwritten_paths": [
+      {"path": "runs/iteration2451-c411/manifest.json", "current_sha256": "872b61f988eb152f309aec4f7337fa2ca9b424158396629d9945bce74aaa4c4b", "writer": "tests/test_c395_destination_context.py"},
+      {"path": "runs/iteration2465-c417/manifest.json", "current_sha256": "1f2d4c5c45240c8f08cdf1dbf1c32df74be3c3446cddfeef44649e08369fb262", "writer": "tests/test_c415_tk_schema28_w.py"}
+    ],
+    "note": "Preserve current bytes and immutable C418 finish/evidence files. Do not reconstruct overwritten historical manifest bytes or describe the runner manifest as full consumer acceptance."
+  },
+  "corrections": "Evidence2466/2467 and their immutable finish bodies remain verbatim. Their broad shared-path/dual-acceptance wording is limited by this review: only the Journey/session path uses commit_placed_reply. Existing Journey preparation rollback remains valid, but C418 adds no direct assertion of restored reply_calls/last_reply_result. The ordinary test's generic digit events, five/six-population comparisons and travel-status artifact do not satisfy source-key binding, exact reply status or complete declared-state acceptance.",
+  "limits": "Production-Tk PORT_ONLY with real widgets, programmatic events and mocked mainloop. No physical pointer, foreground/focus, screenshot, native/captured parity, open-page Save, generalized world save, persistent tribe-state model, new save schema, new route planner, P55/Vega/Konal, quest/Diary installation, commerce, combat or measured optimization. C414's broader matrix and native parity stay parked. G5 and the whole project remain PARTIAL.",
+  "evidence": [
+    {"path": "reviews/archive/RE-C418/task-plan-r1.md", "sha256": "d368993eeb36dfbba4c28324c150bc86535662c9f89f55530a23d4f51c5c34c5"},
+    {"path": "reviews/archive/RE-C418/iteration-reports-r1.md", "sha256": "b9eaee9d6e8a4d8dcf308d3f9206de2eff6f8aff65d9d8f4d93de6f33178a7db"},
+    {"path": "reviews/review-RE-C418-r1.md", "sha256": "389e2a0c90168f4c4407777b9190e1d4c6ff0bbed3ad04ef0b0f86aed7c26f58"},
+    {"path": "evidence/product-iteration-2466.json", "sha256": "7463f7e88614f56ee16c980725c2662eeac55fe6699bc4214a0c0911ef98edec"},
+    {"path": "evidence/product-iteration-2467.json", "sha256": "49372d97d0d151be003ff927be961bbda049cd0f509bafe6ae37b50db86a823d"},
+    {"path": "runs/iteration2466-c418/finish-body.md", "sha256": "fce193a9ede4c5adefca6383b9d68d11133b05778f3c342a8823df6713b5f223"},
+    {"path": "runs/iteration2467-c418/finish-body.md", "sha256": "958d378869fdf77571f0331de2af076c8a3d8a9382e3b2e18f79ebcd6eda5c9c"},
+    {"path": "runs/iteration2467-c418/manifest.json", "sha256": "87e4876a2f9ac59e5a81500605fd3fc2fc0f5e9972e8323a3142b4eb7190cd04"},
+    {"path": "runs/iteration2465-c417/manifest.json", "sha256": "1f2d4c5c45240c8f08cdf1dbf1c32df74be3c3446cddfeef44649e08369fb262"},
+    {"path": "runs/iteration2451-c411/manifest.json", "sha256": "872b61f988eb152f309aec4f7337fa2ca9b424158396629d9945bce74aaa4c4b"},
+    {"path": "replay/input_play.py", "sha256": "2a1580bb8e0dfa245b9abc1426253369a1237fae963e1888a98db1662445115f"},
+    {"path": "replay/placed_session.py", "sha256": "8f996e68fc973c5e7522fc4efb9a58f7cf73196ed0fe3c496d79363ec87ac2ee"},
+    {"path": "replay/placed_terminal.py", "sha256": "72e3ce72f6ab0df1553abb90297582c60ae8a73a3ed84654cfef6ee614f9e0d9"},
+    {"path": "tests/test_c395_destination_context.py", "sha256": "6c015caa1f063b628227163ba076bf14433bb2ed0f2bdca21f907615b3d734c3"},
+    {"path": "tests/test_c415_tk_schema28_w.py", "sha256": "6d6a27cdb2c72dad14ca3faf7c47529f0fd7760c82f21b70dfeca1320852bc28"},
+    {"path": "tests/test_c418_dual_consumer.py", "sha256": "cbb65fb33ce86f6f62f378b9a4c55b10b77bfe82b84cb7a6d5a8bd84428aba52"}
+  ],
+  "review_path": "reviews/review-RE-C418-r1.md",
+  "review_sha256": "389e2a0c90168f4c4407777b9190e1d4c6ff0bbed3ad04ef0b0f86aed7c26f58",
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C418/task-plan-r1.md", "sha256": "d368993eeb36dfbba4c28324c150bc86535662c9f89f55530a23d4f51c5c34c5"},
+    "reports": {"path": "reviews/archive/RE-C418/iteration-reports-r1.md", "sha256": "b9eaee9d6e8a4d8dcf308d3f9206de2eff6f8aff65d9d8f4d93de6f33178a7db"}
+  },
+  "successor": {
+    "cycle_id": "RE-C419",
+    "revision": 1,
+    "global_milestone": "G5",
+    "type": "One returned-result contract across ordinary, Journey and CLI reply consumers",
+    "baseline_iteration": 2467,
+    "review_baseline": 2467,
+    "N": 3,
+    "next_iteration": 2468,
+    "review_by_iteration": 2470,
+    "reason": "Integrate the actual stateless ordinary caller and independent CLI result consumer behind the existing returned-result boundary; do not spend another cycle on a fixture-only P333 proof tail."
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

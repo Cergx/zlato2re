@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C589-to-RE-C590",
+  "closed_cycle": "RE-C589",
+  "next_cycle": "RE-C590",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "observed_accounting": {
+    "baseline_iteration": 2681,
+    "review_baseline": 2681,
+    "N": 1,
+    "started": [2682],
+    "started_utc": "2026-12-04T13:39:32.376504+00:00",
+    "reported": [2682],
+    "report_outcome": "partial",
+    "unfinished": [],
+    "unreported": [],
+    "consumed_launch_attempts": 0,
+    "consumed_game_sessions": 1,
+    "canonical_report_mtime_utc": "2026-12-04T13:48:45.121158Z",
+    "canonical_report_body_sha256": "33d4805374bf7f3fbd560cd767deab7133bff8a990f166b038b53fd96889a4f4",
+    "body_hash_resolution": "Assignment prints a malformed 62-hex string. The 64-hex canonical re-report marker matches both a digest of its embedded body and a digest of the trimmed finish input. Neither source was edited."
+  },
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C589",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C589",
+      "reason": "RE-C589 N1 spent: two hits fired, bolt-template blocker, no retaliation; close partial 1/1",
+      "agent_id": null
+    },
+    "reporting": null,
+    "c589_result_present": false,
+    "c590_result_present": false
+  },
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C589/task-plan-r1.md",
+    "reviews/archive/RE-C589/iteration-reports.md"
+  ],
+  "history_preimage_length": 2123849,
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "a21d9d39b3fcbd22ba39d98407e1cff73fa6a5988b9b87e55ae61d10a5bfdd7b",
+    "AUTONOMOUS_RE_REPORTS.md": "e81ea5b34ea9a8b3f43b842e6632a16eef3317f22ffafc4dec5f0f0f2ef5a013",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "de126c8b2d9b2dafc89009101a93bcce9dd5e445dae335c39c071051e8a1f936",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "f5088073d688963587eea299804286f7f2104b57a82c43968ee64299bff39fbd",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "6be5db34c36683163a3830e2ca691aa672292701e09253318bd5cb6c791ccb4a"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "e34264e42089758a8cc632d27a2fa71311fc00be614051d9f5659c3d6129fd97",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "98f020ce9dbf9675d5e1692dd69397de526c06adc5d82be96e72835c62c85690",
+    "reviews/workflow-status.json": "8836e64377fc81a5bb6466c057560dc44d429f30fac145d1cecc367f6926c7b5",
+    "evidence/product-iteration-2682.json": "c12f45525e507a932519283caf49d60dbbdeb14e5645cd3cce2256e5d8bae88d",
+    "runs/iteration2682-c589/review-assignment.md": "8504aaa62dc26c81b830f0f1cf1d832fd3623f530c08f6b2b308b240ee82877f",
+    "runs/iteration2682-c589/live/result.json": "9bbc8441ad2f9e2e365494b4190855048c21f3cb2e9ab244edaf39ec011ea8b8",
+    "runs/iteration2682-c589/live/21-hero-post.png": "45b329a2e012e986656458ad3c54c7afed72f581208972f37d9ae941c99e6c1b",
+    "runs/iteration2682-c589/live/turn-observer/hits.jsonl": "350a8eeb0488e5940c76a19e8ce99cefa4ecf13c0cc322f1a122430d9b86058e",
+    "runs/iteration2682-c589/offline.log": "ac3f4bb0e9d08cd37dd611ad231808b048d38535de81a6c9f59d5cbf9a36e8a7",
+    "runs/iteration2682-c589/build-pins.json": "785e218778e4aaa89f601b1e35421b2c7e2b0259a5533efe62143be2e936b330"
+  }
+}

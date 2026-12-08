@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C261",
+  "final_revision": 2,
+  "reviewer_activity": "Read-only source/commit/accounting/retained JSON and three PNG inspection; no runtime/tests/builds/agents/git mutation",
+  "recorded_utc": "2026-11-16T15:50:36.567496+00:00",
+  "preimages": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "archive": "reviews/archive/RE-C261/task-plan-r2.md",
+      "sha256": "89d5ac13425ecdadea27bfffff32eb782e85c8e144ba95965d31b2978b10c850",
+      "byte_equal_before_replacement": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "archive": "reviews/archive/RE-C261/iteration-reports.md",
+      "sha256": "be427347952af89efc36224f714e740e04ec1c434cf5208d9cedf4e68d16171d",
+      "byte_equal_before_replacement": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "archive": "reviews/archive/RE-C261/global-plan-final-r2.md",
+      "sha256": "d982fe5c8d4d71f178a5db961d02f0e341a75cea2fa2cf891dd5d9e253374304",
+      "byte_equal_before_replacement": true
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "archive": "reviews/archive/RE-C261/user-actions-final-r2.md",
+      "sha256": "0d19874aa31e58390afeb0752dca2c9e5eeb79c10876c0e770ef56f351c7ce31",
+      "byte_equal_before_replacement": true
+    }
+  ],
+  "starts": [
+    {
+      "iteration": 2069,
+      "iteration_id": "Iteration2069",
+      "cycle_id": "RE-C261",
+      "started_utc": "2026-11-16T15:23:21.487426+00:00"
+    },
+    {
+      "iteration": 2070,
+      "iteration_id": "Iteration2070",
+      "cycle_id": "RE-C261",
+      "started_utc": "2026-11-16T15:41:41.852739+00:00"
+    }
+  ],
+  "reports": [
+    {
+      "iteration": 2069,
+      "iteration_id": "Iteration2069",
+      "cycle_id": "RE-C261",
+      "outcome": "completed",
+      "body_sha256": "b6555da1295b4f8038452c75bed7a3a8c98cb79866976ce67c9f335666b06862"
+    },
+    {
+      "iteration": 2070,
+      "iteration_id": "Iteration2070",
+      "cycle_id": "RE-C261",
+      "outcome": "completed",
+      "body_sha256": "8d2c0299690de06435df857fcc02962612deb8c5520d4dcfbffc2534da353395"
+    }
+  ],
+  "boundary": {
+    "path": "runs/c255-acq-20261116T154501Z-13148-603300/save-shots/boundary.json",
+    "sha256": "1cd8aea5a74831e83349a3f42d873bea3bb35b73ac16f0ea012b55f6089d460c",
+    "recorded_utc": "2026-11-16T15:45:52.533531+00:00"
+  },
+  "map_checks": {
+    "map_start": {
+      "complete_13x13": true,
+      "center": "@",
+      "header": "Map: level=l1_2 center=3546,487 step=12 x=columns y=rows PORT_ONLY; center_blocked=False",
+      "legend": "Legend: @=current #=blocked footprint .=accepted footprint",
+      "status": "Walker: x=3546 y=487 cell=295,54 blocked=False nearest=L0.P741_priest1@289,59 distance=6"
+    },
+    "map_moved": {
+      "complete_13x13": true,
+      "center": "@",
+      "header": "Map: level=l1_2 center=3546,475 step=12 x=columns y=rows PORT_ONLY; center_blocked=False",
+      "legend": "Legend: @=current #=blocked footprint .=accepted footprint",
+      "status": "Walker: x=3546 y=475 cell=295,52 blocked=False nearest=none"
+    },
+    "map_open_page": {
+      "complete_13x13": true,
+      "center": "@",
+      "header": "Map: level=l1_2 center=3546,487 step=12 x=columns y=rows PORT_ONLY; center_blocked=False",
+      "legend": "Legend: @=current #=blocked footprint .=accepted footprint",
+      "status": "Walker: x=3546 y=487 cell=295,54 blocked=False nearest=L0.P741_priest1@289,59 distance=6"
+    },
+    "restart_map": {
+      "complete_13x13": true,
+      "center": "@",
+      "header": "Map: level=l1_3 center=3354,643 step=12 x=columns y=rows PORT_ONLY; center_blocked=False",
+      "legend": "Legend: @=current #=blocked footprint .=accepted footprint",
+      "status": "Walker: x=3354 y=643 cell=279,71 blocked=False nearest=L1_3.P1_Kotar@284,68 distance=5"
+    },
+    "fresh_map": {
+      "complete_13x13": true,
+      "center": "@",
+      "header": "Map: level=l1_3 center=3354,631 step=12 x=columns y=rows PORT_ONLY; center_blocked=False",
+      "legend": "Legend: @=current #=blocked footprint .=accepted footprint",
+      "status": "Walker: x=3354 y=631 cell=279,70 blocked=False nearest=L1_3.P1_Kotar@284,68 distance=5"
+    }
+  },
+  "visually_inspected": [
+    "06b-map-open-page.png",
+    "09a-map-restart.png",
+    "10b-fresh-map.png"
+  ],
+  "source_commit": "83d440922",
+  "parent_reported_checks": {
+    "gated": "5/5 OK 77.839s",
+    "narrow": "9 collected/4 skipped/5 executed OK29.708s"
+  },
+  "gap": "SPI_GETWORKAREA vertical widget assertions exist, but settled widget/client/work-area rectangles are not retained in the boundary. Original criterion3 evidence clause incomplete.",
+  "physical_input_verified": false,
+  "full_suite_run_by_reviewer": false,
+  "optimization": "UNMEASURED",
+  "project_complete": false
+}

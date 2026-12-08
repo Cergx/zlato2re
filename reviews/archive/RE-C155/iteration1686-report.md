@@ -1,0 +1,5 @@
+RE-C155 r3 Iteration1686: repair of the r2 review gaps in the same calculated-owner task. The ordinary stdin loop now has a paired deep-snapshot publication fault: the exact callable is restored before the same 7629 retry; the guarded missing item-template copy is restored at the same path and the same ordinary reply succeeds; the final consumer run records pre/post identities for consumed paks, members, configured save, session values and product/test inputs, with identical pre/post hashes.
+
+The anchored behavior remains `l10_1` (210,125) page7807 reply7629 -> page8390, owner money812/1000 plus kind0/reference532/amount1 technical SWR_1_02_1; invalid reply999 does not alter it. The mixed/non-Hero admission and ordinary item-bearing load refusal repairs remain in place.
+
+Verification: 23 focused terminal tests; paired fault equality and retry; ordinary source restoration/exit; full suite 906 tests OK, 8 skips. No native l10_1 runtime; the fault/source harness injects a callable/file and is not a production fault switch. Whole project incomplete.

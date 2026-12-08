@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-16T07:06:37.627900+00:00",
+  "scope": "Read-only artifact/source inspection, no tests or runtime rerun",
+  "acquisition": "runs\\c255-acq-20261116T070213Z-20156-371700",
+  "document_bytes": 2871,
+  "document_sha256": "0401d1cc5174b27c992c3200aa1ab0e086b6579281eef059ad44e318c3b0b56c",
+  "explicit_document_identical": true,
+  "joins": {
+    "arrival_state": true,
+    "loaded_state": true,
+    "priest_state": true,
+    "passive": true,
+    "post_priest": true,
+    "writer_refused": true,
+    "restart_after_save": true,
+    "restart": true
+  },
+  "acquired_utc": "2026-11-16T07:02:34.809591+00:00",
+  "source_findings": {
+    "reader_order": "test_zz_resume_saved_document depends on test_visible_journey_panel_route; no explicit paired fixture or orchestrator",
+    "collision": "assertFalse at555-556 occurs after root/panel/actions; unreachable exists/unlink at558-559 remains",
+    "accepted": "Immediate each-action open-page and invalid-profile session/photo/choices/bytes/reason; path edits gated"
+  },
+  "visuals_inspected": [
+    "resume-shots/01-resume-destination.png",
+    "save-shots/10-fresh-play.png"
+  ],
+  "limits": [
+    "PORT_ONLY",
+    "callbacks/widgets, not physical input",
+    "second play invocation same process",
+    "Inventory/Journal text",
+    "UNMEASURED",
+    "full suite unrun"
+  ]
+}

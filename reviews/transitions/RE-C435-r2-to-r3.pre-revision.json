@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_preimage",
+  "cycle_id": "RE-C435",
+  "recorded_utc": "2026-11-29T13:15:57Z",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "state_high_water": 2514,
+  "review_status": null,
+  "review_agent_id": null,
+  "review_assignment": "runs/iteration2514-c435/review-assignment.md",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "pre_revision_sha256": {
+    "task_plan": "645d08a86d3ca0b02b0d951682cbd5781b5722d21e5428fb210fc57ee0a69e02",
+    "reports": "d2a7270d762179136a3a01ed9d7ed19a95c4835c89f98a6912f21da16d6f6ddc",
+    "global_plan": "f61f256ba04c48959a738839b0061e43fcd6e699c0e682c239e2320f2fa0ec63",
+    "user_actions": "86ffa3d907aa813c4cd945d1cce52932659796e170d1f475735d6c3d136e4c16",
+    "global_plan_history": "e081e0bfb059880a37d62f90bbd6ed8ff877a757a3dded8c4a1e3e640ca5f645"
+  },
+  "planned_archives": {
+    "task_plan": "reviews/archive/RE-C435/task-plan-r2.md",
+    "reports": "reviews/archive/RE-C435/iteration-reports-r2.md",
+    "closure": "reviews/archive/RE-C435/revision-r2-to-r3.json"
+  },
+  "accounting": {
+    "baseline_iteration": 2509,
+    "superseded_review_baseline": 2512,
+    "superseded_review_budget": 2,
+    "final_interval_iteration_ids": [2513, 2514],
+    "review_baseline": 2514,
+    "review_budget": 2,
+    "iteration_range": [2510, 2514],
+    "counted_iterations": 5,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 5,
+    "cycle_started_iteration_ids": [2510, 2511, 2512, 2513, 2514],
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "outcomes": {
+      "2510": "partial",
+      "2511": "partial",
+      "2512": "partial",
+      "2513": "partial",
+      "2514": "partial"
+    }
+  },
+  "workflow_note": "reviews/workflow-status.json has review:null and status decision:review_due. The parent must bind and independently verify this specialist execution before applying the revision. No RE start, cycle close, activation, REPORTS reset or reporter is created by this review."
+}

@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C159-r2-to-r3",
+  "cycle_id": "RE-C159",
+  "next_cycle": "RE-C159",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 1715,
+  "old_review_baseline": 1716,
+  "review_baseline": 1717,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1716,
+    1717
+  ],
+  "cycle_started_iterations": 2,
+  "iteration_range": [
+    1716,
+    1717
+  ],
+  "outcomes": {
+    "1716": "completed",
+    "1717": "completed"
+  },
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1718,
+  "review_after_iteration": 1720,
+  "review_path": "reviews/review-RE-C159-r2.md",
+  "review_sha256": "d996a0b190a1ebf4871daec291a8131dac18b7845b2a0a1d290d855dc5640af6",
+  "disposition_path": "reviews/archive/RE-C159/revision2-closure.json",
+  "disposition_sha256": "4aaaa46abce504d43abe105b3615d9038f595bfa2932eff7c7abbd003188082c",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C159/task-plan-r2.md",
+      "sha256": "a411fb20cbfa099a1737397f63abbc118325662d91a1345b4571b066d352e70a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C159/iteration-reports-before-r3.md",
+      "sha256": "da0fc768887b0cb7f117105921a9037f870af1e71cff8373d6e4b7c24a9dbfa2"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C159/revision2-closure.json",
+      "sha256": "4aaaa46abce504d43abe105b3615d9038f595bfa2932eff7c7abbd003188082c"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C159-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "92da4fcdaaa46ff351216700a898f1c11b37cab9bca746b0a016f4f82d0acbe0",
+  "result_path": "runs/iteration1717-c159-fault/slow-review-result.md",
+  "result_sha256": "454e4b3229cd8c1f64295f2bf8322c324beaf356abd18a6d907a465a661cede0",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "next_plan_sha256": "da9476ee7e489d999bbffecd7c4fa919c9993a24598e87009e57866b0b5b7cd7",
+  "global_plan_sha256": "a646d31261c420742f9c4354ed867dc693df181cd5d766b6b9938f5c5ec91d6e",
+  "user_actions_sha256": "aea9419bea66f9001923f7c7a738be550b6ee04370baea4be824c39b7e5a7345",
+  "reports_sha256": "7d3f920c0a441bfba4a9970560972069bf6011be95408aca3de4c8c83a3410db",
+  "history_sha256": "5e0a45a4042be5b7bffbb9669adbd78f741023c165f005d3846f53ff8c146107",
+  "verification": {
+    "fault_full_state_equal": true,
+    "healthy_grant_pair_equal": true,
+    "healthy_reopen_pair_equal": true,
+    "healthy_prepost_product_equal": true,
+    "product_pins_current": true,
+    "fault_checkpoint_current": true,
+    "healthy_raw_streams_match": true,
+    "verbatim_archives_verified": true,
+    "canonical_tail_byte_identical": true,
+    "canonical_body_hashes_match": true,
+    "acceptance_and_boundaries_unchanged": true,
+    "history_old_suffix_byte_identical": true,
+    "protected_hashes_unchanged": true,
+    "packaged_text_hashes_and_output_match": true,
+    "revision_metadata_accounting_valid": true,
+    "changed_lines_only_expected": true
+  },
+  "recommended_state_alignment": {
+    "iteration": 1717,
+    "iteration_outcome": "completed",
+    "preserve_completed_iterations": [
+      1716,
+      1717
+    ],
+    "cycle_id": "RE-C159",
+    "revision": 3,
+    "global_milestone": "G3",
+    "N": 3,
+    "baseline_iteration": 1715,
+    "review_baseline": 1717,
+    "cycle_counted_iterations": 2,
+    "interval_started_iterations": 0,
+    "next_iteration": 1718,
+    "review_after_iteration": 1720,
+    "acceptance_met": false,
+    "compact_stale_loop_control": true,
+    "qualification": "Actual pipe-child source recovery/full inspect equality/text joins demonstrated; complete finite execution envelope and resumed pre-read boundary remain unaccepted. Preserve canonical reports/history/lessons."
+  },
+  "activation_owner": "Default after authentic bridge verification: align STATE/NEXT, verify-revision/revise; NOT activate. No reporter.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C159-r2.md",
+    "reviews/archive/RE-C159/task-plan-r2.md",
+    "reviews/archive/RE-C159/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C159/global-plan-before-r3.md",
+    "reviews/archive/RE-C159/user-actions-before-r3.md",
+    "reviews/archive/RE-C159/revision2-closure.json",
+    "reviews/transitions/RE-C159-r2-to-r3.pre-revision.json",
+    "runs/iteration1717-c159-fault/slow-review-result.md",
+    "reviews/transitions/RE-C159-r2-to-r3.json"
+  ]
+}

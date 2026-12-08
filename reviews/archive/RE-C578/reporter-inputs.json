@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C578",
+  "transition_receipt": "reviews/transitions/RE-C578-to-RE-C579.json",
+  "dispatch_only_after": "Independently verify and bind the strategist bridge. Verify this receipt, align the sole STATE NEXT at 2675, and activate C579 for accounting only. Dispatch exactly one C578 result using fresh parent-clock recorded_utc; verify and acknowledge it or keep it pending. No C577/C579 result or redispatch of earlier results. Stay paused. Full-grant elapsed and usage through report acceptance are parent-owned; report unavailable measurements as such.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C578/closure.json",
+      "sha256": "2e4cb85fc90ee162772b2061a6154ab1eda0132bdf016d3ee8a5c48ba11bb354"
+    },
+    {
+      "path": "reviews/review-RE-C578.md",
+      "sha256": "e15674c8002e11870d066ca0703a0c1015dc5cabbd7dd8c275fa8b8b957f70df"
+    },
+    {
+      "path": "reviews/archive/RE-C578/task-plan-r1.md",
+      "sha256": "0433c19dbeca8b319f00f5e3725ab9a08d52c327e0021765502c19a3939c0316"
+    },
+    {
+      "path": "reviews/archive/RE-C578/iteration-reports.md",
+      "sha256": "c9ed3532378f8dfd76012fb21daffca7f32afed6d878ce40de2e21c22e344daa"
+    },
+    {
+      "path": "evidence/product-iteration-2675.json",
+      "sha256": "a8cb9b09f77859521a970b7c5275ff4c3429bf0f9c7db12c846831937e66ec9c"
+    },
+    {
+      "path": "runs/iteration2675-c578/live/result.json",
+      "sha256": "25a3113195a8f55303f2229d04423fbe127268389d8143be67b818db3c202dd8"
+    },
+    {
+      "path": "runs/iteration2675-c578/offline.log",
+      "sha256": "84c053a5629323542a77777891d2066fc2128df2b2ee6dc7dbc445c2fbb1a08f"
+    },
+    {
+      "path": "runs/iteration2675-c578/build-pins.json",
+      "sha256": "141aabfffd91d5cec5937c325df86479f81c0571caba2a125fe08a8477813a05"
+    },
+    {
+      "path": "runs/iteration2675-c578/live/03-loaded.png",
+      "sha256": "b56f14b6381e7dee6a9456a0eec0232cb686a954c46e5c89629d5d0c65747831"
+    },
+    {
+      "path": "runs/iteration2675-c578/live/04-pre-space.png",
+      "sha256": "b7202b2b46734ed7699048b568fca5b9d05e21c95e63fd27f0a7f449d735c0d2"
+    },
+    {
+      "path": "runs/iteration2675-c578/live/10-hero-aim.png",
+      "sha256": "2fed92f97743ccc9c47ef6dd68cc8e6ca7ea8aa5e30eb34146641246729dd129"
+    }
+  ],
+  "required_report_content": [
+    "One short Russian result: RE-C578 r1/G3 closed partial at 1/1 (2675); link the review and evidence.",
+    "Game-confirmed separately: one launch; live data confirmed slot1, the party and Ilon; after one released Space the session-local bar marked combat at 0.564 s, not hero turn. Landed aim returned hit 0x0 with stable Ilon. No operator-ready signal, shot, or Server cost/branch/AP/bolt join. Three load-menu clicks per the raw log, zero scene/operator clicks, 15 captures per the evidence. Saves, checked settings and scoped HKCU matched at exit; no game/DXWnd remained.",
+    "Offline only: split pins, data-first admission/refusals, session bar and shot/observer/AP/bolt controls. No new gameplay or PORT_ONLY behavior, native/port parity or measured speedup. Black playfield passed the visual guard; not load proof.",
+    "Separate work/accounting and closing-to-ready elapsed from the transition receipt. The latter excludes activation and reporting. Use fresh parent-clock recorded_utc from the reporter assignment verbatim.",
+    "C579 administrative pause: no starts, sessions, carry-over, own result, retry, relaunch, /loop or successor execution. No C577 reporter; earlier acknowledgements stand."
+  ]
+}

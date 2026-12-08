@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C261",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2068,
+  "review_baseline": 2069,
+  "review_budget": 3,
+  "iteration_range": [
+    2069,
+    2070
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2069,
+    2070
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2069,
+      "iteration_id": "Iteration2069",
+      "cycle_id": "RE-C261",
+      "started_utc": "2026-11-16T15:23:21.487426+00:00"
+    },
+    {
+      "iteration": 2070,
+      "iteration_id": "Iteration2070",
+      "cycle_id": "RE-C261",
+      "started_utc": "2026-11-16T15:41:41.852739+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2069,
+      "iteration_id": "Iteration2069",
+      "cycle_id": "RE-C261",
+      "outcome": "completed",
+      "body_sha256": "b6555da1295b4f8038452c75bed7a3a8c98cb79866976ce67c9f335666b06862"
+    },
+    {
+      "iteration": 2070,
+      "iteration_id": "Iteration2070",
+      "cycle_id": "RE-C261",
+      "outcome": "completed",
+      "body_sha256": "8d2c0299690de06435df857fcc02962612deb8c5520d4dcfbffc2534da353395"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "final_interval_iteration_ids": [
+    2070
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "PARTIAL: complete live map, visible fitted controls/replies, map-guided clear/blocked steps, carried play and producer recovery/Restart supported PORT_ONLY; criterion3 settled widget/client/work-area rectangle retention incomplete.",
+  "criteria": {
+    "1": "supported PORT_ONLY",
+    "2": "supported at exercised Tk widget scope; priest reply consumed after map",
+    "3": "partial: recovery/Restart supported, settled numeric widget/client/work-area rectangles not retained"
+  },
+  "limits": [
+    "No physical input or native collision/occupancy/navigation/animation parity",
+    "Fixed1000x990 layout demonstrated only at exercised desktop; no general resize/DPI adaptation",
+    "Fresh post-map reply displayed; priest reply supplies executed post-map continuation",
+    "Full suite unrun; optimization UNMEASURED; project_complete:false",
+    "Canonical2069 coordinate wording preserved; STATE first-step487->475 correction retained"
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C261/task-plan-r2.md",
+      "sha256": "89d5ac13425ecdadea27bfffff32eb782e85c8e144ba95965d31b2978b10c850"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C261/iteration-reports.md",
+      "sha256": "be427347952af89efc36224f714e740e04ec1c434cf5208d9cedf4e68d16171d"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C261/global-plan-final-r2.md",
+      "sha256": "d982fe5c8d4d71f178a5db961d02f0e341a75cea2fa2cf891dd5d9e253374304"
+    },
+    {
+      "path": "reviews/archive/RE-C261/user-actions-final-r2.md",
+      "sha256": "0d19874aa31e58390afeb0752dca2c9e5eeb79c10876c0e770ef56f351c7ce31"
+    }
+  ],
+  "superseded_revision_dispositions": [
+    "reviews/archive/RE-C261/revision1-closure.json"
+  ],
+  "review_path": "reviews/review-RE-C261-r2-close.md",
+  "review_sha256": "4840179cded9de72059d2b8ed27e36129b95d8d2b03dfb7b1e1f14cc4efe718a",
+  "verification_path": "reviews/archive/RE-C261/reviewer-verification-r2.json",
+  "verification_sha256": "3fe16d7dfb146b0cd2e4881b45512ea5b9fd4cd627cdc6efc1ba5f86918112ca",
+  "successor": {
+    "cycle_id": "RE-C262",
+    "revision": 1,
+    "status": "active",
+    "type": "keyboard playable shared journey",
+    "global_milestone": "G2",
+    "baseline_iteration": 2070,
+    "review_baseline": 2070,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C261-r2-close.md"
+  },
+  "successor_next_iteration": 2071,
+  "successor_review_by": 2074,
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-16T15:50:36.645328+00:00"
+}

@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C244-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C244",
+  "next_cycle": "RE-C244",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2021,
+  "review_by_iteration": 2024,
+  "next_iteration": 2022,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 2017,
+  "old_review_baseline": 2020,
+  "old_review_budget": 3,
+  "iteration_range": [
+    2018,
+    2021
+  ],
+  "cycle_started_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "review_path": "reviews/review-RE-C244-r2.md",
+  "review_sha256": "97a507485cc5220a520155d60bb19c191cd3aad10d101e6ccaf5257b46f2c037",
+  "disposition_path": "reviews/archive/RE-C244/revision2-closure.json",
+  "disposition_sha256": "d809089d8049a82374b77ee0dccb5de6056c95e9d80ba1c0153f3475c724e50d",
+  "next_plan_sha256": "8551bbe538ec99b41d73dcdea5f37059cbdcd0fab991138c7b7ad1e83dd460e5",
+  "global_plan_sha256": "fe6ed4dc3bb256b2bb2822ff058a0279bd944285c45a85a91b681dcf08e1e4d0",
+  "user_actions_sha256": "d0682de925d8e5fabbe37a4fc6e839ba46433c07c893869375e73e381ef4fd10",
+  "reports_sha256": "7729df8838a824181892937177a4b716f728accf92227044e82db545ba783471",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "92da003ac7243d40e79a6c850fdfd289d9facc94c65d95536dd5f816eb806408",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C244/task-plan-r2.md",
+      "sha256": "da988ef73d933db051fea4344e5ba21fcf64d262209d67bd6ea4e30869b60f3e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C244/iteration-reports-before-r3.md",
+      "sha256": "7c0ce0ee6ad0f222805a08c4241952de228ef1c6440c357e9907a8ccb11f5bb3"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C244/revision2-closure.json",
+      "sha256": "d809089d8049a82374b77ee0dccb5de6056c95e9d80ba1c0153f3475c724e50d"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C244/global-plan-before-r3.md",
+      "sha256": "ec141d835579add06b8fe06c0a86838fe6b0ee9a895ab698491a18d72b8399f3"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C244/user-actions-before-r3.md",
+      "sha256": "6e9c1efdee4ac1aa742434cf698aed6e45bf76215a673275487fc643d288eb36"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C244-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "13048e2a07077acea02a9c19f84d8648b93275e622c29d9ad1018cca3e45e243",
+  "audit_path": "reviews/archive/RE-C244/reviewer-verification-r2.json",
+  "audit_sha256": "9da310b07d17a1ab6e40f37984b11550e1bd2494fb76aea91f07bfab251886b5",
+  "preservation_verified": {
+    "destinations_contained": true,
+    "four_archives_byte_identical": true,
+    "all_start_report_suffix_bytes_unchanged": true,
+    "canonical_report_body_hashes_valid_after_workflow_newline_normalization": true,
+    "history_prior_bytes_retained_as_suffix": true,
+    "all_unowned_files_unchanged": true,
+    "plan_report_metadata_agrees": true,
+    "preserved_iterations": [
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "iteration_range": [
+      2018,
+      2021
+    ]
+  },
+  "parent_required": "Verify bridge role/identity/success/actual usage/nonempty result; verify-revision; align STATE sole NEXT retaining Iteration2021/history/lessons/four starts/late begins and append pre-fault observer correction; revise NOT activate. No close/reset/reporter. Receipt is not proof of specialist role execution.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/archive/RE-C244/task-plan-r2.md",
+    "reviews/archive/RE-C244/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C244/global-plan-before-r3.md",
+    "reviews/archive/RE-C244/user-actions-before-r3.md",
+    "reviews/review-RE-C244-r2.md",
+    "reviews/archive/RE-C244/revision2-closure.json",
+    "reviews/archive/RE-C244/reviewer-verification-r2.json",
+    "reviews/transitions/RE-C244-r2-to-r3.pre-revision.json",
+    "reviews/transitions/RE-C244-r2-to-r3.json"
+  ],
+  "recorded_utc": "2026-11-15T11:10:02.105119+00:00"
+}

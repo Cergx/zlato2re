@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C284",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2113,
+  "old_review_baseline": 2113,
+  "review_baseline": 2114,
+  "review_budget": 2,
+  "iteration_range": [2114, 2114],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2114],
+  "outcomes": {"2114": "completed"},
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "canonical_reports_preserved": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C284/task-plan-r1.md", "sha256": "5f3e51b796bd94f813e34f02384ccb0cdd7adf95f05e454629147e412bd8f708"},
+    {"kind": "reports", "path": "reviews/archive/RE-C284/iteration-reports-before-r2.md", "sha256": "9ee16a970c9993eccfc172b5241e8697919fa12216712dba112cb034a5937835"}
+  ]
+}

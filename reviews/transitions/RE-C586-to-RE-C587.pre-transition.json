@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C586-to-RE-C587",
+  "closed_cycle": "RE-C586",
+  "next_cycle": "RE-C587",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "factual_state_highwater": 2680,
+  "raw_started": [2681],
+  "raw_reported": [],
+  "raw_unfinished": [2681],
+  "reattributed_to_next_cycle": [2681],
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C586",
+    "decision": "review_pending",
+    "reporting": null,
+    "prior_result": "RE-C585: one complete result, recorded_utc 2026-12-04T12:05:00Z; acknowledged, no redispatch"
+  },
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C586/task-plan-r1.md",
+    "reviews/archive/RE-C586/iteration-reports.md"
+  ],
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "471f7ba9bac2873bf9738891df8dbbc38e67d2d6df5e855db4b775b8f9ef5475",
+    "AUTONOMOUS_RE_REPORTS.md": "831cc317f505f63d694a0587764df427cd6f49113fce0df01b9c195d6267268e",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "6c1e5fa010e8855198e663a4ce5e1d67ff79089803a1055ba4ef71319b274cc2",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "db97318c282491d39dfe1263d39537405c9c215f8a6620aa6d50373766e683ee",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "a4f205e97f4daeb5bc0a43ef3400aaeb1f128ce63065951f9c12489c004e60e6"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "cdc24e3b53044306a73a8530943f59bbb2a7157b48909a161ff6da04a12fe6d0",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "c2f602ed1449594dee324c30e4d4bdbcf4e71cac630ef02f9c5f34c049558c33",
+    "reviews/workflow-status.json": "c9a4bb1db39e1df946d7e0448142f3d4c094eecdd16c9ba01b2f7df0cb52c5cd",
+    "reviews/transitions/RE-C585-to-RE-C586.json": "5a6ba3329252ea81a581e9f656b22861008a580d224db6fe05324063cd72d129",
+    "runs/iteration2681-c586/setup-assignment.md": "97f9cfe7429c11eaf28d8f2537252d701e06ff8e2b5c4f9ca8e8060b1d17680d"
+  },
+  "history_preimage_length": 2119545
+}

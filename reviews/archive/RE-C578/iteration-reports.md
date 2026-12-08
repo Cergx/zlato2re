@@ -1,0 +1,9 @@
+<!-- re-reports {"cycle_id":"RE-C578","revision":1,"baseline_iteration":2674,"review_baseline":2674,"N":1,"execution_status":"bounded","operator_session_authorization_required":false,"authorized_starts":1,"counted_iterations":0,"authorized_game_sessions":1,"game_launch_allowed":true,"game_launch_condition":"C578_exact_build_split_save_pins_and_data_first_replay_qualified_and_live_entry_gates_pass","planned_game_sessions":1,"game_sessions_max":1,"ordinary_shots_max":1,"automated_shots_max":0,"combat_entries_max":1,"manual_turn_passes_max":0,"next_iteration":2675,"review_by_iteration":2675,"carry_over_starts":0,"carry_over_sessions":0,"reporter_required":true,"loop_allowed":false,"retry_allowed":false,"relaunch_allowed":false,"successor_execution_allowed":false} -->
+
+# Active autonomous RE iteration reports
+
+<!-- re-start {"iteration": 2675, "iteration_id": "Iteration2675", "cycle_id": "RE-C578", "started_utc": "2026-12-04T07:10:35.772322+00:00"} -->
+
+<!-- re-report {"iteration": 2675, "iteration_id": "Iteration2675", "cycle_id": "RE-C578", "outcome": "partial", "body_sha256": "b7a3066f7d8c0ee793082ea099964d55de030a20636532f8c03c17762cf1d00d"} -->
+C578 r1/G3: single launch consumed, zero clicks, 2675 partial. Game-data load admission passed on the fresh save (party {1,2,3} flags 66, Ilon record live) without terrain match — the same encounter renders day vs C576 night, confirming terrain must stay unpinned. Session-local AP base worked (bar 0.564 s, flags 2114). Aim placed and cursor landed, but hit read 0x0 with Ilon pointer stable and life 99: empty cursor, first blocker recorded before any click, operator signal never sent. Tip correctly absent (6.846 refused). Only Space pressed; saves/settings/HKCU untouched; no processes left. Weakness noted: black transition frame passes the picker/menu visual. Evidence: `evidence/product-iteration-2675.json`. Close, report once, pause; no relaunch.
+<!-- /re-report -->

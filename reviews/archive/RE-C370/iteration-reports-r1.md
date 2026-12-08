@@ -1,0 +1,38 @@
+<!-- re-reports {"cycle_id":"RE-C370","revision":1,"review_baseline":2294,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+RE-C370 r1/G5/N4 — Production graphical persistence of the earned Commander close.
+Cycle/review baseline 2294; first 2295; review by 2298, before 2299.
+Closed C369 reports: `reviews/archive/RE-C369/iteration-reports.md`.
+No C370 start or report yet.
+
+<!-- re-start {"iteration": 2295, "iteration_id": "Iteration2295", "cycle_id": "RE-C370", "started_utc": "2026-11-28T00:18:51.659806+00:00"} -->
+
+<!-- re-report {"iteration": 2295, "iteration_id": "Iteration2295", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "221307e0020df3f004a8456e26c3370f4482638e9e625ba0c20fbd1924d9f7b5"} -->
+RE-C370 r1 bound the missing schema25 source provenance: the actual packaged P251 dialogue member and every exact road-to-capital exit-script copy are now fingerprinted by schema25 Save and held/fresh Load, leaving schema22/23/24 untouched. The stale r3 byte-size pin was replaced with an actual-bytes check. Four focused tests OK in 23.773s.
+
+Production graphical wiring, deterministic refusal/retry and source-mismatch refusal remain pending. PORT_ONLY terminal.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2296, "iteration_id": "Iteration2296", "cycle_id": "RE-C370", "started_utc": "2026-11-28T00:23:49.196751+00:00"} -->
+
+<!-- re-report {"iteration": 2296, "iteration_id": "Iteration2296", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "ecbb0bf9aaabbf80d4bef86bef65eac5022bef23ddc5edab94807c39cfce5cc6"} -->
+RE-C370 r2 extended the schema25 codec test with a mismatched resource fingerprint derived from actual writer bytes. Decode now refuses that document alongside reordered P251 requests and a mismatched Restart. Ordinary Save/fresh resume/7644→7645 and the closest C368 CLI consumer remain intact: 4 focused tests OK in 24.585s.
+
+Production graphical Save/Load and deterministic held refusal/retry remain pending. PORT_ONLY terminal.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2297, "iteration_id": "Iteration2297", "cycle_id": "RE-C370", "started_utc": "2026-11-28T00:25:45.070979+00:00"} -->
+
+<!-- re-report {"iteration": 2297, "iteration_id": "Iteration2297", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "d4bdbcbb98c00f010057572fb862ce143f37f6fb75313efc3bd1124532d1b356"} -->
+RE-C370 r3 added a deterministic in-process held-child proof: a reordered schema25 document staged from actual writer bytes is refused with the named request diagnostic while geometry, Restart, closed page, paid state, requests and adopted path remain unchanged; the same child then loads the original and consumes 7644→7645 with only Colonel 1→2. With the closest C368 CLI consumer, 5 tests OK in 29.453s.
+
+Production graphical Journey Save/Load and native parity remain pending. PORT_ONLY terminal.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2298, "iteration_id": "Iteration2298", "cycle_id": "RE-C370", "started_utc": "2026-11-28T00:28:29.721283+00:00"} -->
+
+<!-- re-report {"iteration": 2298, "iteration_id": "Iteration2298", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "19456e88b96df7a16015797e0aadc6387a9d91e38e09129e0259ea151cc7f359"} -->
+RE-C370 r1 closes the N interval. Schema25 now binds complete packaged provenance, refuses reordered requests, mismatched Restart and changed resource fingerprints, and has a deterministic held-child refusal/retry proof with same-child Commander 7644→7645 continuation. Five focused tests OK in 29.453s. Production graphical Save/Load anchors in replay/input_play.py are located but not wired. PORT_ONLY terminal; review at N.
+<!-- /re-report -->

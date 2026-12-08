@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C484",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "Joined the retained Client-host-Server selector 2 static route, separated source index from wire target, and identified the conditional zero-mode interaction and unbound ordinary admission, action/resource row and calculator branch. No ordinary target/action, event, LIFE delta, product behavior or native parity established.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "static_deliverable_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2627,
+  "review_baseline": 2627,
+  "review_budget": 1,
+  "authorized_starts": 1,
+  "iteration_range": [2628, 2628],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2628],
+  "final_interval_iteration_ids": [2628],
+  "outcomes": {
+    "completed": [],
+    "partial": [2628],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [
+    {
+      "iteration": 2628,
+      "iteration_id": "Iteration2628",
+      "outcome": "partial",
+      "body_sha256": "e7fcc1aae47bef1688691b618b115c07eed61fc07885e61b2191851769ddb089"
+    }
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "review_path": "reviews/review-RE-C484.md",
+  "reporter_inputs_path": "reviews/archive/RE-C484/reporter-inputs.json",
+  "reporter_required": true,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C484/task-plan-r1.md",
+      "sha256": "94a211672fe8bf073bede1015c2a314310878eb2a0ea70796e28415b554bf626"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C484/iteration-reports.md",
+      "sha256": "47e630fba46953e6a7e0ef8381774f1588e24a3e8aa7c833e5ed4b41a9177bf1"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C485",
+    "revision": 1,
+    "global_milestone": "G3",
+    "type": "paused administrative handoff",
+    "baseline_iteration": 2628,
+    "review_baseline": 2628,
+    "N": 1,
+    "execution_status": "paused",
+    "authorized_starts": 0,
+    "next_iteration": null,
+    "review_by_iteration": null
+  }
+}

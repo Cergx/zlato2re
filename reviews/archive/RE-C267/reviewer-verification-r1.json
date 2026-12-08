@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "kind": "strategic_review_structural_verification",
+  "cycle_id": "RE-C267",
+  "revision": 1,
+  "decision": "revise_approach",
+  "runtime_or_tests_rerun": false,
+  "reviewer_scope": "Source/evidence/report/document/child JSON/four retained images; workflow status and owner structural/hash checks only. No implementation/evidence/STATE/status edits, agents, git mutation, game/tests/builds.",
+  "checks": {
+    "archives_byte_equal_preimages": true,
+    "reports_except_metadata_byte_equal": true,
+    "original_acceptance_text_equal": true,
+    "all_starts_and_reports_preserved": [
+      2080
+    ],
+    "late_begin_preserved": [
+      2080
+    ],
+    "history_old_bytes_exact_suffix": true,
+    "plan_same_cycle_original_baseline_new_interval": true,
+    "same_writer_child_document_hash_and_size_join": true,
+    "distinct_pid_21244_vs_writer_acquisition_16632": true,
+    "passive_xy_committed_join": true,
+    "saved_resource_evaluation_fields_absent": true,
+    "child_restart_empty_pair_progress": true
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C267/task-plan-r1.md",
+      "sha256": "bafec4bb958670ec2872d950bb7a284aea9ae6c1793cac0e57b541048b13753a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C267/iteration-reports-through-2080.md",
+      "sha256": "64d0952960a4c2263273f211c6cd5e2dffb14ed1927dd0479f75d2a204fe6538"
+    },
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C267/global-plan-before-r2.md",
+      "sha256": "f0889293b58c1aa225b1b52f9482bdd7318b785679c6655c8f2a3813536cc52d"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C267/user-actions-before-r2.md",
+      "sha256": "bcb8864a28215cd0945746f2e82c78b03b60cc1c1d11368ddd6234c1680d89d4"
+    }
+  ],
+  "source_pins": [
+    {
+      "path": "replay/placed_checkpoint.py",
+      "sha256": "22468a6e542c4fc1d9dec9a84ffd3cc8100f344d862ed10fce5b880803fdf419"
+    },
+    {
+      "path": "replay/placed_session.py",
+      "sha256": "ec15c333783ba5d1af439dabf8a06884d3cf0504f2e0c05b5b9c343d6c5f41f4"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "e6ea0ed3d94ce194a8f2d3bb0be0a3ac3339c3c537698ab7fb65fbf1232201df"
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "e78e4f2d5dda703f2fb2135a9f62dcb71808dd34cd5a9355f5edf004af00ffbc"
+    },
+    {
+      "path": "tests/test_tk_journey_panel.py",
+      "sha256": "4dd653c2cd7ef3e2039da5e01a00ce3e0ddc78ad616c0c47a9a0229593c3c7c1"
+    },
+    {
+      "path": "tests/paid_gui_reader.py",
+      "sha256": "0eca3e667eefc1998d78a87c9c36f3111909acb47d465c565b9ed4bfd58fb66d"
+    }
+  ],
+  "artifact_pins": [
+    {
+      "path": "runs/c255-acq-20261117T103001Z-16632-290400/paid-l10.json",
+      "sha256": "5dfacec9db192fc474536c61ac47987ae058ac0ae08517227a277add8d27f8e4",
+      "bytes": 1281
+    },
+    {
+      "path": "runs/c255-acq-20261117T103001Z-16632-290400/paid-child.json",
+      "sha256": "f2cfba1e8298fcf88912ea382d8ff1a3a4d85bc23c91f66f86baa49d926b5570",
+      "bytes": 3324
+    },
+    {
+      "path": "runs/full-paid2.log",
+      "sha256": "9898596114c1de38309907d2a056a48dbfc2e33ee010416f985805b3e3c62c3e",
+      "bytes": 827
+    },
+    {
+      "path": "evidence/product-iteration-2080.json",
+      "sha256": "dc017d375a1fe2595ad3f28c70e7f4e4c7b00f0a0b72781a012289ad3413c1b3",
+      "bytes": 2748
+    },
+    {
+      "path": "runs/c255-acq-20261117T103001Z-16632-290400/commander-payment-shots/10-paid-loaded.png",
+      "sha256": "4fdbd3070bfb3c9fac83d8bb53904917e2610d1fa8739fa37fd08fd8618127ca",
+      "bytes": 1099021
+    },
+    {
+      "path": "runs/c255-acq-20261117T103001Z-16632-290400/commander-payment-shots/11-loaded-nonpayment.png",
+      "sha256": "a43a6c232ea796e90b4101cdb0e001c089d8f1cd88ba30e13194645eab811f5f",
+      "bytes": 1093406
+    },
+    {
+      "path": "runs/c255-acq-20261117T103001Z-16632-290400/commander-payment-shots/12-final-fresh-commander.png",
+      "sha256": "c60df01da809649796ad27a2d90274383eec87be9a82219f6c988c50a1847b75",
+      "bytes": 466567
+    },
+    {
+      "path": "runs/c255-acq-20261117T103001Z-16632-290400/commander-payment-shots/13-paid-child.png",
+      "sha256": "7b546c0386264b7bde84048f6c9c010ebe255a992e97fdf35451bf516137c9e4",
+      "bytes": 829434
+    }
+  ],
+  "timing_qualification": {
+    "parent_reported_gated_seconds": 121.471,
+    "retained_full_paid2_log_seconds": 121.458,
+    "narrow_parent_reported": "10 collected/5 UI skips/5 executed OK29.814s",
+    "full_suite": "unrun",
+    "optimization": "UNMEASURED"
+  },
+  "acceptance": {
+    "1": "PARTIAL: useful paid restore, missing source/evaluation identity and finite unsupported-population guards; restored detail uninvoked",
+    "2": "PARTIAL: distinct passive reader and nonpayment work; fresh commander offer never consumed in either process",
+    "3": "bounded writer/decode immediate recovery supported; local post-install paid rollback omits script_owners, source-risk not runtime repro"
+  },
+  "recorded_utc": "2026-11-17T10:39:03.513403+00:00"
+}

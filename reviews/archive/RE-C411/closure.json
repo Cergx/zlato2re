@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C411",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "outcome": "C411 r1 landed immediate-pre-step L3_3 rollback and same-control retry; r2 proved a real second-step mutation followed by the live blocked predicate, restoration to the independently traced second-call pre-position, bound approach/P/digit controls through P333 page1283 to544/close4648/reply4649, committed shantazhist_povtor=3.0 and podstrekatel_povtor=3.0, and one set-tribes-relation. A fresh runs/iteration2451-c411/manifest.json pins the source payload, rollback, retried walk, values, title/status and product/test hashes. Acceptance remains partial because declared state is captured only after retry and compared after dialogue, not immediately before fault and after rollback; all six continuity keys are absent; the trace omits blocked results; and the artifact omits the complete effect/override, page/reply, callback and onward-action joins. PORT_ONLY mocked-mainloop behavior only.",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2449,
+  "review_baseline": 2450,
+  "review_budget": 2,
+  "final_interval_iteration_ids": [2451],
+  "iteration_range": [2450, 2451],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2450, 2451],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2450": "partial",
+    "2451": "partial"
+  },
+  "review_path": "reviews/review-RE-C411-r2.md",
+  "review_sha256": "b906b4b1e900fa307c8cb8438a3badcb682c493f8141eddb79289d18d806e29f",
+  "archives": {
+    "task_plan": "reviews/archive/RE-C411/task-plan-r2.md",
+    "task_plan_sha256": "0cfb294d170199ec4b4048484307bc327af5dcfe0900fd25ddc3ed886939dcbb",
+    "reports": "reviews/archive/RE-C411/iteration-reports-r2.md",
+    "reports_sha256": "4a7ec7ff67e2a54359abdfcad3c3ca6ab9dd770eda01c0611e849e54705d3798"
+  },
+  "first_missing_predicate": "No declared present/absent state projection is captured immediately before the fault and immediately after rollback. held_continuity is sampled after the successful retry and compared after the dialogue; all six keys are absent. The complete refusal no-page/no-effect/no-override-change claim is therefore narrower than the evidence and is withdrawn.",
+  "successor": {
+    "cycle_id": "RE-C412",
+    "revision": 1,
+    "global_milestone": "G2",
+    "N": 3,
+    "baseline_iteration": 2451,
+    "review_baseline": 2451,
+    "next_iteration": 2452,
+    "review_by_iteration": 2454,
+    "distinct_outcome": "Complete the bounded ordinary no-area RL_5 configured-source consumer contract: one configured-save resolution and payload read, stable save/file/payload/derived identity through the accepted P284 lifecycle, and post-admission source-change isolation proved in the real terminal with a fresh joined child/state/resource artifact. Reuse C408/C409/C410 default immutable admission and exact missing/ambiguous refusal/retry; park C407 broad lifecycle and C411 proof-artifact tails."
+  },
+  "artifact_correction": {
+    "path": "runs/iteration2451-c411/manifest.json",
+    "sha256": "5024804b3a9a7de75f2a53ccf6e06e92d784abb1b1b3a88f51a4201b617d0667",
+    "correction": "continuity_before and continuity_after are post-retry/post-dialogue projections, not refusal-boundary snapshots; forced_step_trace omits blocked results; actions are declared labels rather than observed page/reply joins. Preserve the artifact and immutable finish body unchanged."
+  },
+  "prior_revision": {
+    "path": "reviews/archive/RE-C411/revision-r1-to-r2.json",
+    "sha256": "92671d4c144c412244c2184cff4ef66ae67e9c50c355cd52e3f5e3a53e9a09b3",
+    "cycle_closed": false
+  },
+  "c405_overwrite": {
+    "archive": "reviews/archive/RE-C411/iteration2441-c405-manifest-overwritten-by-2450.json",
+    "sha256": "4132aa4fa9ffb8aee372d5f9aee5fad3ae9db91fc4148526d93d0f01b8b16427",
+    "original_bytes_available": false,
+    "disposition": "Retain the disclosed observed bytes; do not reconstruct C405 history or redispatch acknowledged reporting."
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

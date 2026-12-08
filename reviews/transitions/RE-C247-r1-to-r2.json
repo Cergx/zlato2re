@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C247-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C247",
+  "next_cycle": "RE-C247",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2033,
+  "review_by_iteration": 2036,
+  "next_iteration": 2034,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2032,
+  "old_review_baseline": 2032,
+  "old_review_budget": 4,
+  "iteration_range": [
+    2033,
+    2033
+  ],
+  "revision_iteration_range": [
+    2033,
+    2033
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2033
+  ],
+  "review_path": "reviews/review-RE-C247-r1.md",
+  "review_sha256": "73b20ef3429d328b6e51b624785f8e8de4049537a731bec441ac8fa55886179c",
+  "disposition_path": "reviews/archive/RE-C247/revision1-closure.json",
+  "disposition_sha256": "353a283534139fb50b331773f22611cf2fdf568bc454c1487ed37a89a977f7d7",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C247/task-plan-r1.md",
+      "sha256": "2c3ce70fec45c479eb16b048797676298d21c05d28800480e368d49025786150"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C247/iteration-reports-before-r2.md",
+      "sha256": "4f2e7d5bc08ed69d526e3130e7ea9f0136dffb9e4d4b6ec71a024eb46aee31d2"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C247/revision1-closure.json",
+      "sha256": "353a283534139fb50b331773f22611cf2fdf568bc454c1487ed37a89a977f7d7"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C247/global-plan-before-r2.md",
+      "sha256": "0670a73b13c2d0ad4facabfde2487da16e96e7067387476de8f9218c053d4102"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C247/user-actions-before-r2.md",
+      "sha256": "b5fd481d57417f30fe0fc15cf5a0a062bc3d4499f750a577a5f5a54d33e58a00"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C247-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "6a3f7e98de3f4be571b0b75319b76c63f6e72fa2f81cca889c5d1050ed3c0592",
+  "preservation_verified": {
+    "canonical2033_start_report_tail_byte_identical": true,
+    "history_previous_bytes_retained": true,
+    "deferred_global_limits_unchanged": true,
+    "cycle_not_closed": true,
+    "reports_not_reset": true
+  },
+  "recommended_next": "Retain Iteration2033/history/lessons and append predicate correction: successful full ordered requests/root/rows continuity unasserted, fault pre-scene-call, no byte proof. Sole NEXT C247 r2/G4/N3 next2034/review by2036, finish same earned/arrival/close exact progress/coherent arrival comparisons. PORT_ONLY; UNMEASURED.",
+  "parent_required": "Independently verify bridge exact role/identity/success/actual usage/nonempty result, verify-revision; align STATE and apply revise NOT activate. No reporter. Receipt does not prove specialist execution.",
+  "recorded_utc": "2026-11-15T16:51:46.675956+00:00",
+  "next_plan_sha256": "29f877de6178cd0a0ae08f0440c6171646cdbe7aaab7f4a79d05a4c368734b6f",
+  "global_plan_sha256": "7b90a2bfdaebe5b273e0c05eec75a68800404a6dc9e0b016f4bf953ffca87392",
+  "user_actions_sha256": "a2af12fa419353930fef55a85413bbb6b4bc6793174c359a12b5f297081e4b35",
+  "reports_sha256": "993a45cb500b4af37c771175b8da987f4b1317c5b7d76661baeea91424d254db",
+  "history_sha256": "d69754fe4886edb624b66af853897eede4222f6b7eb6243a33629d3f9e085f85",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md"
+}

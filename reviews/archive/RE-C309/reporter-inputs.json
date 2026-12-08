@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C309",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies specialist execution and transition, aligns STATE and activates C310. Dispatch one C309 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2178.",
+  "inputs": [
+    {"path":"reviews/review-RE-C309-r1-close.md","sha256":"983e420ca140f14ab5b67f4eaa0c6bcdc0e0fbb7f3141a7842bef71892aeee32"},
+    {"path":"reviews/archive/RE-C309/task-plan-r1.md","sha256":"7f46ff7e5c281bca5c29f910b7c0e6625210d742a3ba071e01cec4b96831ae71"},
+    {"path":"reviews/archive/RE-C309/iteration-reports.md","sha256":"2c213814ec8b328c7d63c82d3c2cd161232d0911c750a617502439a1156f7e24"},
+    {"path":"reviews/archive/RE-C309/closure.json","sha256":"86b232cae5d0aff221ee7d4632d23ba90a77dc3a83d6c88e6bf10d02ecfd17c6"},
+    {"path":"evidence/product-iteration-2177.json","sha256":"5a290e6fa76b02ab2a2a8e34f1303464a2de3ecda1b19a26ace65e567837c3c5"},
+    {"path":"runs/c255-acq-20261119T204759Z-10848-936000/save-shots/c309-prefix.json","sha256":"7d905a417300b535afd01913a36ace2501e6165a42e7cbee7069ac6f13df8ae9"},
+    {"path":"runs/c255-acq-20261119T205718Z-7192-174200/save-shots/c309-midroute.json","sha256":"27b612d2277ce19b2161a541cdf3a8adebfd384ac2ae68ff865455976c90ad7f"}
+  ],
+  "required_report_content": [
+    "RE-C309 final r1 CLOSED PARTIAL PORT_ONLY, one completed start2177. Cite final review.",
+    "Pre-fix second registration stalled MOVING with expired after#1 at 5/25 steps. The repair leaves STOPPED at [3786,583] and reports refusal; same Go opens priest5224 and actual offered568 closes with the checked earned progress unchanged.",
+    "Criterion1 supported; image/widget/identity observations, direct retry joins and per-effect guards incomplete. No native/captured or other-route coverage; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C309-to-RE-C310.json"
+}

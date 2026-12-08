@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C281",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2108,
+  "review_baseline": 2109,
+  "review_budget": 2,
+  "iteration_range": [2109, 2110],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2109, 2110],
+  "final_interval_iteration_ids": [2110],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcome": "COMPLETED: finite paid journey exact owner multiplicity and controlled duplicate Load refusal, PORT_ONLY.",
+  "criteria": {"1": "met: earned paid Save/Load, exact owner rows, recipient and offered continuation; retained paid position differs from Restart", "2": "met: controlled duplicate reaches actual Load guard, refusal preserves immediate target bytes and inspected presentation/session", "3": "met: same-valid-file retry after decode fault and valid Load after malformed refusal, exact rows after nonpayment, Restart/fresh retained; guard distinction source-inspected, no mutation run"},
+  "limits": "No observed ordinary-user duplicate creation, native save/commerce/world parity or performance measurement. Restart/paid inequality is not directly asserted; retained document and Restart status differ. No earlier-cycle promotion.",
+  "review_path": "reviews/review-RE-C281-r2-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C281/task-plan-r2.md", "sha256": "02c452763278ccb5f551c7f3655ac6f89756889bae48780d284f7ff0ab79f3ff"},
+    {"kind": "reports", "path": "reviews/archive/RE-C281/iteration-reports.md", "sha256": "ca64a82271be1cc67c5d168dba104b51a945e98502abd8a5e6796aa3d6af5947"}
+  ],
+  "prior_revision_archives_preserved": true,
+  "successor": {"cycle_id": "RE-C282", "revision": 1, "baseline_iteration": 2110, "N": 3, "type": "selected-actor motion replacement"}
+}

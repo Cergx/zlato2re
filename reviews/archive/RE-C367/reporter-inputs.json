@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C367",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and transition, aligns STATE and activates C368. Supply fresh parent-clock recorded_utc; acknowledge the verified C367 block before begin 2282.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C367.md",
+      "sha256": "827308c55077f74200a3a47d57ded5dc31ea72f981799ff222c1ea39abfb84ed"
+    },
+    {
+      "path": "reviews/archive/RE-C367/task-plan-r1.md",
+      "sha256": "57c907fc11c1cacd7d8e7c186086f50dea83027bee30a671c35e6bdc2550db20"
+    },
+    {
+      "path": "reviews/archive/RE-C367/iteration-reports.md",
+      "sha256": "8bea6e4d9ed6b8d3d3ae96b6bb02ae8589bf39d4d4794d61665e4f50733aee70"
+    },
+    {
+      "path": "reviews/archive/RE-C367/closure.json",
+      "sha256": "8ebf88a48975d1e8f23ad85486858f8ce1eafa0f7180a016f6e7536dbef4b662"
+    },
+    {
+      "path": "evidence/product-iteration-2279.json",
+      "sha256": "0223727c3125112b6249dde84e9f7515b0316e51a144813a9503401b5c0a7055"
+    },
+    {
+      "path": "evidence/product-iteration-2280.json",
+      "sha256": "4d25730e3527cb24423857100ecc944df6049589490929ec9e4371120181b11b"
+    },
+    {
+      "path": "evidence/product-iteration-2281.json",
+      "sha256": "28ba3e3a635330f2b55f6fa1d00046508ab4aa0a9b2e891944190ebb5536a735"
+    }
+  ],
+  "required_report_content": [
+    "C367 final r1 CLOSED PARTIAL: all three partial starts 2279–2281; link final review. The bodies’ r2/r3 denote starts, not revisions.",
+    "Ordinary terminal play: 158 steps to the active palace cave-exit point (414,1648), exact cave handoff, then 13507 and reopened P251 13510 with L06=41, L11=2, paid owner, ordered requests and sole P543 MON5.",
+    "Reached one-shot mask fault kept the stopped position and sampled owner/requests; zero-step retry was tested at the method boundary, not through ordinary fault output. Full progress/publication joins were not observed.",
+    "Final three targeted checks passed in 17.712 s as recorded, not a speed comparison. PORT_ONLY, no native/captured parity or desktop play.",
+    "C368 targets a continuous cave/road walk-out to the capital Commander, not more proof on the outbound palace edge."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C367-to-RE-C368.json"
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C408",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify and activate RE-C409. Parent supplies a fresh recorded_utc; verify and acknowledge one RE-C408 result before begin2448.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C408-r1.md",
+      "sha256": "f564d2933c0c7f8cb87a5e1f33bab6cd4fead9727e5a88949d4f79aaac386547"
+    },
+    {
+      "path": "reviews/archive/RE-C408/task-plan-r1.md",
+      "sha256": "2009da88c2500f6bebd506e85d93453be297836aa7b970191e1f521a1b3f67ce"
+    },
+    {
+      "path": "reviews/archive/RE-C408/iteration-reports-r1.md",
+      "sha256": "d6b4f54f7007e4323d5291959d6c70a46b0114124fcfcb97e11af070818e0f8c"
+    },
+    {
+      "path": "reviews/archive/RE-C408/closure.json",
+      "sha256": "bd637b0722bd422acf23185ab829aa2c6a75073bb77cd85658c5d735c084523a"
+    },
+    {
+      "path": "evidence/product-iteration-2446.json",
+      "sha256": "ea0ff1646c53d8daf7480a9f6a001c5b9edbd8e107abaa86fa2a38b13d5d4e35"
+    },
+    {
+      "path": "evidence/product-iteration-2447.json",
+      "sha256": "adbb321fbd0deab9c806b61ff0fa0fd3ebdca3621213d3eef648b979fe006f35"
+    },
+    {
+      "path": "runs/iteration2446-c408/finish-body.md",
+      "sha256": "a8a6c10496ae132ee9ee0a49d380ed34e838d1fb466d7a5280dc21f6db5e53b8"
+    },
+    {
+      "path": "runs/iteration2447-c408/finish-body.md",
+      "sha256": "fbd0438470305c5f6201806adbad67535ed79d45b9217c9eb81387a9fec1c0ed"
+    },
+    {
+      "path": "runs/iteration2447-c408/manifest.json",
+      "sha256": "631ac150f39059697552e7f0a21d552edaf286a20ac9cd827b6a3e2cfe6bf925"
+    },
+    {
+      "path": "replay/dialogue_entry.py",
+      "sha256": "dcf57270a9bf99cd21dff029389a5b3575868c85d4935c4ef8ebdb8ff065a835"
+    },
+    {
+      "path": "replay/placed_session.py",
+      "sha256": "3cdf78be13d0074e5e07e1a5819ae9693919fab0db2545b134302abcfad16f9e"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "3ba15d371c797740a1ed0d5c969a75747b680953d09ededc979546b0cff7acd3"
+    },
+    {
+      "path": "tests/test_c406_terminal_snapshot.py",
+      "sha256": "0480df623c41e4f254415856555aa3e7e6693901169aac7aa86c2dc563c1ff6b"
+    },
+    {
+      "path": "tests/test_c407_default_snapshot.py",
+      "sha256": "1fc1219fef14a7c1f6197801bde5366cb2cc0e63e8db6cb5238d08644cffcf29"
+    },
+    {
+      "path": "tests/test_c408_terminal_source_fault.py",
+      "sha256": "1f8723d19b78f07f24536e272093cf065ff768b28c3b5b5ea565267dd6cdddb8"
+    }
+  ],
+  "required_report_content": [
+    "RE-C408 final r1 CLOSED PARTIAL (PORT_ONLY); two canonical partial starts/reports2446–2447 count (2/10); link reviews/review-RE-C408-r1.md.",
+    "New executable port behavior: configured_source_snapshot carries explicit day_night/days_from_beginning/random_seed keys, deep copies, file name, payload SHA-256 and derived SHA-256; ordinary PlacedSession and the no-area RL_5 terminal use it by default; --configured-source-snapshot is retired; missing/ambiguous admission is a named nonzero process refusal. The recorded real child reaches Guardian page10082 with replies10086/568. Recorded checks: 4 OK6.612s; commits 416f284623 and d3a3b0eeba.",
+    "First missing predicate: accepted real-terminal lifecycle and one-read/stable-identity evidence. The clean retry sends inspect rather than the refused quit, so the same-command claim is withdrawn; no offered reply/close/re-open, configured resolution/payload-read counts, identity sequence, post-admission source-change proof or complete state/resource artifact exists. The ambiguous arm has no restored retry. The manifest contains real child streams but hardcoded action labels.",
+    "No native/captured/graphical parity, schema expansion or measured optimization. Next RE-C409 r1/G2/N2 preserves C408 production and proves exact same-argv/same-stdin refusal/retry, accepted reply/close/re-open, one-read identities, source isolation and a complete real-terminal artifact. C407 L3_3 lifecycle and C405 P333 movement tails remain parked. No user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C408-to-RE-C409.json"
+}

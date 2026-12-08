@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C341",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2221,
+  "review_baseline": 2221,
+  "review_budget": 4,
+  "iteration_range": [2222, 2222],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2222],
+  "final_interval_iteration_ids": [2222],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "outcomes": {"2222": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: ordinary schema21 paid cave Save, contrasting one-read held Loads and actual Commander return/play work. Payment-specific source pins, the paid base/startup reader and the full desktop envelope are unverified.",
+  "criteria": {
+    "1": "Supported: actual 7644/7645 and two packaged exits with paid progress intact; walk to 1194,3046 and ordinary schema21 Save with exact owner, ledger, scalars, entry and distinct origin.",
+    "2": "Supported for the held Journey: one read per Load; pinned unpaid restores 1182,3046 and clears the ledger; new paid restores 1194,3046 and the debit/recipient pair. Valid bytes unchanged at recorded checks. Paid base/startup reader not independently exercised.",
+    "3": "Supported at the exercised boundary: amount-only variant reaches the payment guard, retaining inspected live state, exit combobox, photo, markers and negative bytes. No non-default selector contrast or both-valid-file check at refusal. Original paid file loads; exact return and offered 7649/7651 retain paid pair and author Colonel1/P5511 without item commands or requests."
+  },
+  "limits": "PORT_ONLY generated/invoked Tk in one process. Specific payment producer not pinned in schema21; repeated incomplete foreground/focus/pump gates. No physical, native/captured, generic payment/debt or world-save claim. Optimization unmeasured.",
+  "review_path": "reviews/review-RE-C341.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C341/task-plan-r1.md", "sha256": "ca7e0f8cd14318fe040aa8258d31c20f5e35b58783dfd971e5cfec0dcae961fe"},
+    {"kind": "reports", "path": "reviews/archive/RE-C341/iteration-reports.md", "sha256": "6f162633cfce39e44d540629c3827fbf87f06fb84974f3fbc2aec3c868626ec7"}
+  ],
+  "successor": {"cycle_id": "RE-C342", "revision": 1, "baseline_iteration": 2222, "N": 4, "type": "Paid cave-side Commander return persistence", "global_milestone": "G5"}
+}

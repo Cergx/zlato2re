@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C409",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "outcome": "C409 recorded a real no-area RL_5 terminal missing-source refusal and an accepted P284 lifecycle: page12841 offered12842, page12843 offered13192, close committed L93_Navy_Final=1 and result=0 with last_reply13192, and ordinary speaker reopen published12841 again. One payload SHA-256 read-log line and accepted stdout/stderr were retained. Acceptance remains partial because the refused child receives quit while the accepted child receives a different lifecycle stdin; ambiguous restored retry, configured-resolution count, stable source identities, post-admission source isolation and the complete joined terminal artifact are absent. PORT_ONLY; native parity parked.",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2447,
+  "review_baseline": 2447,
+  "review_budget": 2,
+  "final_interval_iteration_ids": [2448],
+  "iteration_range": [2448, 2448],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2448],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2448": "partial"
+  },
+  "review_path": "reviews/review-RE-C409-r1.md",
+  "review_sha256": "a6ae427c451320ba6abd407ee37a55e53fce50532124ab365218b5c59a65c80d",
+  "archives": {
+    "task_plan": "reviews/archive/RE-C409/task-plan-r1.md",
+    "task_plan_sha256": "a70aa706f394438b6e6d30239c5e34d2b0ff6e80379740b90f11c926ec5c617b",
+    "reports": "reviews/archive/RE-C409/iteration-reports-r1.md",
+    "reports_sha256": "f903687227a5d4ade54f3f2064213922059020d337e68665608d888a5eb7d6a1"
+  },
+  "first_missing_predicate": "Exact same-argv/same-stdin refusal/restore/retry is absent: tests/test_c409_terminal_acceptance.py sends quit to the refused child and a different nine-command LIFECYCLE string to the accepted child.",
+  "successor": {
+    "cycle_id": "RE-C410",
+    "revision": 1,
+    "global_milestone": "G2",
+    "N": 3,
+    "baseline_iteration": 2448,
+    "review_baseline": 2448,
+    "next_iteration": 2449,
+    "review_by_iteration": 2451,
+    "distinct_outcome": "Complete the bounded real no-area RL_5 configured-source terminal acceptance: exact same-argv/same-stdin missing and ambiguous refusal/restore/retry, one configured-save resolution and one payload read, stable save/file/payload/derived identities across the accepted P284 lifecycle, post-admission selector/file/injected-object isolation through a guarded project-local seam, and one fresh structured artifact joining actual child streams/PIDs/return codes/read counts/source identities/state populations/resource hashes. Preserve C408/C409 production; repair only defects exposed on this route. No native/graphical parity, schema expansion, general VM, physical input or revival of C407 L3_3/C405 P333 tails."
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C399",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "gameplay_target_met": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2416,
+  "review_baseline": 2418,
+  "review_budget": 2,
+  "iteration_range": [2417, 2418],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2417, 2418],
+  "final_interval_iteration_ids": [2417, 2418],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {"2417": "partial", "2418": "partial"},
+  "canonical_reports": [
+    {"iteration": 2417, "iteration_id": "Iteration2417", "cycle_id": "RE-C399", "outcome": "partial", "body_sha256": "398088eb738d6cd520d8cc6dee670eaf48c36a4cd55b4e11888f0e6134c2058c"},
+    {"iteration": 2418, "iteration_id": "Iteration2418", "cycle_id": "RE-C399", "outcome": "partial", "body_sha256": "c743856a67d84e0ae32f1093e883c5026ab7c9f0a3f57f56f5a0b61e0aa1ecd1"}
+  ],
+  "outcome": "CLOSED PARTIAL (PORT_ONLY): the real Run/Return/R action walks the live T38-installed Player to p344 with Player.step, publishes page16871 and executes reply2803, committing podstrekatel_povtor=3.0 before close. Full fault/retry and continuous-child provenance acceptance is missing; ordinary re-entry does not consume the committed value. No native T38 parity.",
+  "criteria": {
+    "ordinary_production_control_binds_target_path": true,
+    "current_player_step_and_blocked_recheck": true,
+    "production_page16871_and_reply2803": true,
+    "exact_close_write_committed_before_publication": true,
+    "committed_write_consumed_on_ordinary_reentry": false,
+    "stale_scene_and_missing_input_faults_exercised": true,
+    "published_page_preservation_on_missing_input": false,
+    "full_production_fault_and_retry_matrix": false,
+    "child_pid_argv_streams_and_pre_post_hashes_retained": true,
+    "continuous_child_action_events_and_snapshots_retained": false,
+    "native_captured_graphical_parity": false,
+    "optimization_measured": false
+  },
+  "limits": "Initial item=1.0 is evaluator metadata, not a Hero inventory delta. Wrong entry, current position at the widget, target, seed, text and session identity remain uncovered at the production boundary. The child manifest declares actions rather than recording events; before/refusal/retry/arrival snapshots are absent there. Native provider +0x08 invocation, controlled-Client identity and native receiver/hit-test/load/arrival/actor landing remain parked. The eight unused ceiling starts do not transfer. No user action required.",
+  "review_path": "reviews/review-RE-C399-r1.md",
+  "review_sha256": "94fe8f86e6286402f69dadcdd4539893ca25d32e29c5b7d3169f6b59a729d8c4",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C399/task-plan-r1.md", "sha256": "88341fe5866e1295934f0384bd6e2ee6490450f9007138ef42ff975ceb1b0d6f"},
+    {"kind": "reports", "path": "reviews/archive/RE-C399/iteration-reports.md", "sha256": "be1b1b9ad9fc3765059a3480e316702a58899d0f93a054c4b2f1c10b0d102b84"}
+  ],
+  "prior_lf_reports_copy": {"path": "reviews/archive/RE-C399/iteration-reports-r1.md", "sha256": "51ebe7a944ee4f91c29efacf1ef2942e37c40981e0d21c2b8d1ff816694377d2", "note": "Retained unchanged. Same text and canonical bodies; iteration-reports.md preserves the active CRLF bytes exactly."},
+  "evidence": {
+    "2417": {"path": "evidence/product-iteration-2417.json", "sha256": "d450e86b12f246215374243f106ad9b9f318f4983141977ba7a569e24061e129"},
+    "2418": {"path": "evidence/product-iteration-2418.json", "sha256": "ce2eb9b6d6a339b7e1c0715a0f983dc15f37591ccf348578ff5cd9e5ddf567c7"},
+    "finish_2417": {"path": "runs/iteration2417-c399/finish-body-r1.md", "sha256": "264527091f1e0abec3595c1a3d980d35f091054e6097d41ef288c6971edb709d"},
+    "finish_2418": {"path": "runs/iteration2418-c399/finish-body-r2.md", "sha256": "55afa55f15f2b8a9e64f0c100158f309320ba0a5b3c65d790ed571950e3271a8"},
+    "final_manifest": {"path": "runs/iteration2418-c399/manifest.json", "sha256": "25a1bc9ea30882463518a51caf6dc9ba89773bf14bbe3e291cb4c64dd7bc18a7"}
+  },
+  "successor": {
+    "cycle_id": "RE-C400",
+    "revision": 1,
+    "global_milestone": "G2",
+    "type": "Production p344 re-entry consumes committed dialogue state",
+    "N": 3,
+    "baseline_iteration": 2418,
+    "review_baseline": 2418,
+    "next_iteration": 2419,
+    "review_by_iteration": 2420,
+    "budget_due_by_iteration": 2421
+  },
+  "reporter_required": true
+}

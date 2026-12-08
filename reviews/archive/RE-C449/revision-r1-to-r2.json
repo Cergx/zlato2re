@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C449",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "gameplay_target_met": true,
+  "project_complete": false,
+  "outcome": "R1 retained the continuous PORT_ONLY paid2->P251->schema27->Commander7651->schema29 producer and distinct fresh rendered7645 reader, but full planned acceptance remained unmet. Recover accounting is complete:2565 is completed and2566 is partial. Revise the same open cycle to r2/N1 to finish the retained consumer's fail-closed admission, run-bound provenance and declared-state/resource joins. No new route, schema, cycle close or reporter.",
+  "baseline_iteration": 2564,
+  "superseded_review_baseline": 2564,
+  "superseded_review_budget": 2,
+  "final_interval_iteration_ids": [2565, 2566],
+  "review_baseline": 2566,
+  "review_budget": 1,
+  "next_iteration": 2567,
+  "review_by_iteration": 2567,
+  "iteration_range": [2565, 2566],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2565, 2566],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {"2565": "completed", "2566": "partial"},
+  "canonical_reports": [
+    {"iteration": 2565, "iteration_id": "Iteration2565", "cycle_id": "RE-C449", "outcome": "completed", "body_sha256": "d45009fb63269637a9cdaa9c4abfdad9cac888070c4d60aa08954ed4fa02d789"},
+    {"iteration": 2566, "iteration_id": "Iteration2566", "cycle_id": "RE-C449", "outcome": "partial", "body_sha256": "31011c2ed7f0ab8abf438d90971448a6c774e168a26b017f5dd7dd57d4145d17"}
+  ],
+  "first_missing_predicate": "Fail-closed admitted UI topology: run the background-safe gate before tkinter.Tk construction and prove exactly one expected launcher and one Journey Toplevel at both paid2 and post-7651 entry before selection or invocation.",
+  "remaining_acceptance_predicates": [
+    "Binary-exact stdout/stderr plus parent/child PID, argv, return code and ordered widget actions in a fresh run manifest.",
+    "Current test, implementation, packaged-resource and document hashes bound to that run.",
+    "Complete declared-key refusal, valid-retry,7651 and fresh-reader comparisons, including adopted path Entry, selectors, full owner item fields, source snapshot, party, derived registration/Diary, delivery and retired header.",
+    "An authored expected-transition allowlist; only committed L12 changes at reply boundaries."
+  ],
+  "artifact_limits": "The r1 manifest was not bound to parent PID/argv/return/action log/current source or packaged-resource hashes, and streams were text-captured. Root creation was not gated; launcher/Toplevel selection used [0] without exact cardinality. Named owner checks compared reference/amount rather than every item field. Declared-state/resource joins remain incomplete; no universal all-state equality is claimed.",
+  "operational_bottleneck": "No measured slowdown or repeated equivalent runtime failure. Reported focused result1 OK49.369s; optimization UNMEASURED. The recurring gap is consumer verifier/provenance completeness, not route execution.",
+  "limits": "Production-Tk PORT_ONLY with real widgets, programmatic events and mocked mainloop. No physical pointer/screenshot, native/captured/admitted parity, universal all-state/resource equality, P251 child55/Diary installation, item transfer/equipment or whole-game completion.",
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C449/task-plan-r1.md", "sha256": "91cf2aa956079c5cce5e45ef8fba74edbeb1b865a8a07fce7337831829d60115"},
+    "reports": {"path": "reviews/archive/RE-C449/iteration-reports-r1-to-r2.md", "sha256": "e1173ccc0cd891b12ff35bf2e36e42ae63ead8267105eda775e1725b7b79f379"}
+  },
+  "evidence": [
+    {"path": "runs/iteration2565-c449/finish-body.md", "sha256": "82edaf8aacea6db22bb552c652e726ac6e56003a87cc725235192e2dd58ed301"},
+    {"path": "runs/iteration2566-c449/finish-body.md", "sha256": "870755db3b2b64d5fb00dddd8701c280daee011f016cab0e1cf3c376114c8a00"},
+    {"path": "evidence/product-iteration-2565.json", "sha256": "f38f2ef1338a3bbfc1ce94d238a728922f8a5319dfd8810b1a2800c05ee30ba5"},
+    {"path": "evidence/product-iteration-2566.json", "sha256": "a09fe8174c09f59b92c21e3a1b3f3e145384ff8417504878713221971bb7ada5"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C449",
+    "revision": 2,
+    "global_milestone": "G4",
+    "review_baseline": 2566,
+    "N": 1,
+    "next_iteration": 2567,
+    "review_by_iteration": 2567,
+    "target": "Complete the same retained continuous producer/fresh-reader consumer contract with fail-closed root/cardinality admission, run-bound raw provenance and complete declared-state/resource joins."
+  },
+  "review_path": "reviews/review-RE-C449-r1-recovery.md",
+  "review_sha256": "da20f88ec535a950d8d587eb7159101809724e07684c94e7d55fe93f87806890",
+  "prior_review_path": "reviews/review-RE-C449-r1.md",
+  "prior_review_sha256": "b7a13c067a8583d91b54463e0591990f735bd455ec767e312cafac3d50758323",
+  "pre_revision_path": "reviews/transitions/RE-C449-r1-to-r2.pre-revision-ready.json",
+  "reporter_required": false,
+  "reports_reset": false
+}

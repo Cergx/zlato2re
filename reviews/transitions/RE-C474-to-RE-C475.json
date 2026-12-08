@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C474-to-RE-C475",
+  "closed_cycle": "RE-C474",
+  "next_cycle": "RE-C475",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_iteration_range": [
+    2621,
+    2621
+  ],
+  "closed_cycle_counted_iterations": 1,
+  "closed_cycle_final_interval": [
+    2621
+  ],
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 9,
+  "next_revision": 1,
+  "next_global_milestone": "G4",
+  "next_cycle_type": "Foreground-free world-map entry and return",
+  "next_review_budget": 3,
+  "next_baseline_iteration": 2621,
+  "next_review_baseline": 2621,
+  "next_iteration": 2622,
+  "review_by_iteration": 2624,
+  "review_path": "reviews/review-RE-C474.md",
+  "review_sha256": "74bae072125c668c3896a50e614bdcb7447707315d1395e0cc704db855fb2707",
+  "next_plan_sha256": "e461c5cfb1284bcfb57a620247ffcd09e437c594bae9a6d2c27289c9cd42f524",
+  "global_plan_sha256": "fac73fb353fa201bd3ef54fe663f6309ddab31aae588772f3bdbcfa875804d95",
+  "user_actions_sha256": "4c2fdf76313c653e15cb869432aa66df6a5e272707ad309cf8a1c3a61fc7beb3",
+  "reports_sha256": "ee3ae05a35ee814d8de588b3b8ff4a5764ff9401b130db28d76762eb9392a6d0",
+  "closure_path": "reviews/archive/RE-C474/closure.json",
+  "closure_sha256": "689a074b282193ad4290d14fe8e3de5581ef3368988cac8e1032c6f3f6ed590f",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C474/task-plan-r1.md",
+      "sha256": "8c9ddb8c397523c6014f422d2371612ada1b524d54a739d29b2ea2bb4e0213d3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C474/iteration-reports.md",
+      "sha256": "76d4f4882653303cfb13d84191d4fa1e4b734dc211151d104e0305fcc3ddf641"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C474/closure.json",
+      "sha256": "689a074b282193ad4290d14fe8e3de5581ef3368988cac8e1032c6f3f6ed590f"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "260752c5ffaa0634378573d08cb16a59462f32df3c1dd986b09388eaa5c5a86f",
+  "pre_transition_path": "reviews/transitions/RE-C474-to-RE-C475.pre-transition.json",
+  "pre_transition_sha256": "3ea84c8d18b5754f3002f498c1b90f1ca4b66cfb82b3d786bb5637109ea68bac",
+  "reporter_inputs_path": "reviews/archive/RE-C474/reporter-inputs.json",
+  "reporter_input_sha256": "5c6e834157803a29142f6d043e9c29992bed748ad9ece5f965b5b4a142845e14",
+  "closed_cycle_reporter_inputs": "reviews/archive/RE-C474/reporter-inputs.json",
+  "reporter_required": true,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "strict_harness_acceptance_met": false,
+  "project_complete": false,
+  "early_review_reason": "C474 narrow playable terminal circuit achieved; strict source/refusal acceptance partial; select world-map mode as a distinct player outcome.",
+  "parent_required": "Default records the specific pending early C474 review and binds this independently verified existing strategist bridge run without redispatch. Run verify-transition, align STATE, activate, then dispatch and acknowledge one verified C474 reporter using fresh parent-clock recorded_utc before any permitted successor start. Respect the operator pause.",
+  "recommended_state_alignment": "Keep Iteration: 2621, mode, STOP/owner/roles and STATE history/high-water. Record C474 r1 CLOSED PARTIAL at 1/10 with canonical 2621 completed, accepted L3 terminal circuit, and strict fault/source-proof limits. Sole Current NEXT: RE-C475 r1/G4/N3 — next 2622, review by 2624: walk to the authored L10_1 world-map trigger, enter and dismiss map mode, then continue on foot with unchanged paid progress (PORT_ONLY; no destination dispatch). No begin while paused or before verified activation/reporting."
+}

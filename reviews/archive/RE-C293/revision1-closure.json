@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C293",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2133,
+  "old_review_baseline": 2133,
+  "review_baseline": 2134,
+  "review_budget": 1,
+  "iteration_range": [2134, 2134],
+  "interval_iterations": [2134],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2134],
+  "outcomes": {"2134": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Original criteria 1 and 3 are supported. Criterion 2 lacks original compose callable restoration before the raised refusal and equality of installed photo content, not just dimensions. Preserve the outcome and use the focused farewell fault and immediate retry to observe those edges.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C293/task-plan-r1.md", "sha256": "131f0ee080e38427def9db5872636f9e3aca43339745a1d7a15224009d549e8e"},
+    {"kind": "reports", "path": "reviews/archive/RE-C293/iteration-reports-r1.md", "sha256": "f01dca28c14e5297ae4af72d2933e54698a2254bfc76973ac7ac64f9e178f985"}
+  ]
+}

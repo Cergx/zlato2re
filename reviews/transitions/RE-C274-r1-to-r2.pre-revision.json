@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C274",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "preserved_iterations": [
+    2094
+  ],
+  "baseline_iteration": 2093,
+  "review_baseline": 2094,
+  "review_budget": 3,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C274/task-plan-r1.md",
+      "sha256": "40d64c6bbed0f3ec9067a7bf2f62603b15fff103fef43c82ef0727ae72aa4828"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C274/iteration-reports-before-r2.md",
+      "sha256": "d9a2c68444b2e87b2a19302890aa817736eb07c3e2f47c8657cf6f03649723c4"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C274/global-plan-before-r2.md",
+      "sha256": "638512c34c4bf72a7d10de23a75871fb7f4dc9b7d1ab8aedb68bbf4e88e80dfe"
+    }
+  ],
+  "recorded_utc": "2026-11-17T14:02:26.981298+00:00"
+}

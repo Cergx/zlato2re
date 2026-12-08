@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C408",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "outcome": "C408 made one immutable configured source snapshot the default ordinary PlacedSession/no-area RL_5 terminal input, added explicit session keys, deep copies, file/payload/derived identities, retired --configured-source-snapshot, and converted missing/ambiguous admission failures into named nonzero process refusals. The recorded real no-area child reaches Guardian page10082 with replies10086/568. Acceptance remains partial: the clean retry uses inspect rather than the refused quit command; no accepted reply/close/re-open, one-read counts, stable identity sequence, post-admission source-change proof or complete state/resource artifact exists. PORT_ONLY; native parity parked.",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2445,
+  "review_baseline": 2445,
+  "review_budget": 3,
+  "final_interval_iteration_ids": [2446, 2447],
+  "iteration_range": [2446, 2447],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "cycle_started_iteration_ids": [2446, 2447],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2446": "partial",
+    "2447": "partial"
+  },
+  "review_path": "reviews/review-RE-C408-r1.md",
+  "review_sha256": "f564d2933c0c7f8cb87a5e1f33bab6cd4fead9727e5a88949d4f79aaac386547",
+  "archives": {
+    "task_plan": "reviews/archive/RE-C408/task-plan-r1.md",
+    "task_plan_sha256": "2009da88c2500f6bebd506e85d93453be297836aa7b970191e1f521a1b3f67ce",
+    "reports": "reviews/archive/RE-C408/iteration-reports-r1.md",
+    "reports_sha256": "d6b4f54f7007e4323d5291959d6c70a46b0114124fcfcb97e11af070818e0f8c"
+  },
+  "first_missing_predicate": "The required accepted real-terminal lifecycle and one-read/stable-identity join are absent: the clean retry only inspects the initial page, with no offered reply, close/dismiss, re-open, configured-save resolution count, payload-read count or save/file/payload/derived identity sequence.",
+  "successor": {
+    "cycle_id": "RE-C409",
+    "revision": 1,
+    "global_milestone": "G2",
+    "N": 2,
+    "baseline_iteration": 2447,
+    "review_baseline": 2447,
+    "next_iteration": 2448,
+    "review_by_iteration": 2449,
+    "distinct_outcome": "Preserve C408's default immutable RL_5 source-admission implementation and close intended-consumer acceptance through the real no-area terminal: exact same-argv/same-stdin missing and ambiguous refusal/restore/retry, accepted offered reply/close/re-open, one configured resolution and one payload read, stable save/file/payload/derived identities, post-admission selector/file/injected-object isolation, and a fresh joined state/resource artifact. Repair only defects exposed on that route. Native parity, C407 L3_3 lifecycle and C405 P333 movement tails remain parked."
+  },
+  "reporter_required": true,
+  "reports_reset": true
+}

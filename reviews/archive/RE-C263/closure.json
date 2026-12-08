@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C263",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2072,
+  "review_baseline": 2073,
+  "review_budget": 3,
+  "iteration_range": [
+    2073,
+    2074
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2073,
+    2074
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2073,
+      "iteration_id": "Iteration2073",
+      "cycle_id": "RE-C263",
+      "started_utc": "2026-11-16T17:07:01.828257+00:00"
+    },
+    {
+      "iteration": 2074,
+      "iteration_id": "Iteration2074",
+      "cycle_id": "RE-C263",
+      "started_utc": "2026-11-16T17:41:11.254211+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2073,
+      "iteration_id": "Iteration2073",
+      "cycle_id": "RE-C263",
+      "outcome": "completed",
+      "body_sha256": "fd92b6387e0d0a75f4442fefa70f05a01d031d3ffd075167eea1ffba56482671"
+    },
+    {
+      "iteration": 2074,
+      "iteration_id": "Iteration2074",
+      "cycle_id": "RE-C263",
+      "outcome": "completed",
+      "body_sha256": "6daa81353b04e148f6ce93ff477bca52c2c5b8b40cd2db18d952bc69dcae0ae0"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [
+    2073
+  ],
+  "final_interval_iteration_ids": [
+    2074
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "PARTIAL: selected priest/guardian/current replies, retained progress and Step/pre-open rollback work PORT_ONLY. Original selector preservation, destination-row and post-open presentation failure coverage, explicit same-walker and parent-boundary joins, and duplicate/vanished identity refusals incomplete. Close now as assigned, no revise/extend/actor finalizer.",
+  "criteria": {
+    "1": "Finite selected priest/guardian and offered effects supported PORT_ONLY; explicit same-walker identity observation incomplete.",
+    "2": "PARTIAL: named refresh error moved before image, but refresh still clears actor choice/rows/values before source success and session rollback omits UI; parent and duplicate/vanished identity joins unacquired.",
+    "3": "PARTIAL: Step row fault and post-approach/pre-open refusal restore exact callable/XY/model/photo/choices; render remains outside Go rollback, fault does not invoke real walk_open; no nonempty-selection destination-row acquisition."
+  },
+  "limits": [
+    "Virtual Tk widget selection, not OS pointer/native hit-test or AI/collision/occupancy/navigation/animation/world parity.",
+    "Snapshot omits selector state and walker object identity; parent camera/dialogue Store-only.",
+    "Parent reports gated5/5 83.525s; narrow9 collected/4 UI skips/5 executed OK29.189s; reviewer reran no tests/runtime.",
+    "Full suite unrun; optimization UNMEASURED."
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C263/task-plan-r2.md",
+      "sha256": "fa4e57ded04ab311e0f46f720daaab452b1578bdb09389da45f900373249bbac"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C263/iteration-reports.md",
+      "sha256": "d9662ea3fd6774f483c4cecb6406100c54a48cd51763f6a49a1c96bd987ec4af"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C263/global-plan-before-close.md",
+      "sha256": "11fa04fde3e1a811b9c8f700a2a87c41915589dd8811e8b61cd8e4f18e3f55cc"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C263/user-actions-before-close.md",
+      "sha256": "8597989df0c3b61e698d912f3fc18f36f4489f10fbae239765b000ff23be2d5f"
+    }
+  ],
+  "superseded_revision_dispositions": [
+    "reviews/archive/RE-C263/revision1-closure.json"
+  ],
+  "review_path": "reviews/review-RE-C263-r2-close.md",
+  "review_sha256": "8e5c39aaa9131496fb846c97655d3b27ed9e9abd8514bd87d08aae085aa4d93c",
+  "verification_path": "reviews/archive/RE-C263/reviewer-verification-r2.json",
+  "verification_sha256": "af25ce5e96cb33258ed0a3639e828c408f062b55ae0e981f6ae2aa968dac4804",
+  "successor": {
+    "cycle_id": "RE-C264",
+    "revision": 1,
+    "status": "active",
+    "type": "current-exit widget selection and handoff",
+    "global_milestone": "G4",
+    "baseline_iteration": 2074,
+    "review_baseline": 2074,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C263-r2-close.md"
+  },
+  "successor_next_iteration": 2075,
+  "successor_review_by": 2077,
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-16T17:49:24.196131+00:00"
+}

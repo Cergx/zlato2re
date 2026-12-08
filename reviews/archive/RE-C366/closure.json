@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C366",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2275,
+  "review_baseline": 2277,
+  "review_budget": 1,
+  "iteration_range": [
+    2276,
+    2278
+  ],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "outcomes": {
+    "2276": "partial",
+    "2277": "partial",
+    "2278": "partial"
+  },
+  "cycle_started_iteration_ids": [
+    2276,
+    2277,
+    2278
+  ],
+  "final_interval_iteration_ids": [
+    2278
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2276,
+      "iteration_id": "Iteration2276",
+      "cycle_id": "RE-C366",
+      "outcome": "partial",
+      "body_sha256": "b764cb8ca2396519c7520cf686adce8a84fbdc9dfb8124665f95bad71edbed4c"
+    },
+    {
+      "iteration": 2277,
+      "iteration_id": "Iteration2277",
+      "cycle_id": "RE-C366",
+      "outcome": "partial",
+      "body_sha256": "bd11e3d58988c4f756a1debf28e4de1f52b0fa4a8ef5f474470fbc2af7f5ae57"
+    },
+    {
+      "iteration": 2278,
+      "iteration_id": "Iteration2278",
+      "cycle_id": "RE-C366",
+      "outcome": "partial",
+      "body_sha256": "1c1fd7fb304215c8caf0b8f579c4c0cef5cdb7968a5a15315b979655f5358fbf"
+    }
+  ],
+  "outcome": "PARTIAL PORT_ONLY: narrow actor-to-actor marker guard implemented; exact moving l10_5 consumer not exercised.",
+  "criteria": {
+    "marker_guard": "implemented by source; compile and two terminal walk tests recorded",
+    "l10_5_retarget": "not demonstrated",
+    "registration_refusal_retry": "not demonstrated",
+    "p551_5077_568_on_replacement": "not demonstrated",
+    "visible_selector_frame_and_real_pointer": "not demonstrated"
+  },
+  "corrections": "2277 was run under r1; the immutable report labels it r2. Marker misses still dispatch to the existing ground handler.",
+  "limits": "Live desktop gate refused with no input. No existing window-free callback seam found. No native/captured admission or parity; optimization unmeasured.",
+  "review_path": "reviews/review-RE-C366.md",
+  "review_sha256": "3369570232c75a339108702a1ad0146f8d40cb7279858a786b6ac5fd267b1f68",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C366/task-plan-r2.md",
+      "sha256": "a9ee371c3fc800e43c39cef7709ee12c71caf3dee541532a9f4208accf759bbf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C366/iteration-reports.md",
+      "sha256": "bb4ed068d1a88dabf2d0b384e701cad772271bee844af8d90175900ab5b65e9f"
+    }
+  ],
+  "successor": {
+    "cycle_id": "RE-C367",
+    "revision": 1,
+    "global_milestone": "G4",
+    "N": 3,
+    "baseline_iteration": 2278,
+    "review_baseline": 2278,
+    "next_iteration": 2279,
+    "review_by_iteration": 2281
+  }
+}

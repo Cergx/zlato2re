@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C438-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C438",
+  "next_cycle": "RE-C438",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2531,
+  "baseline_iteration": 2528,
+  "next_iteration": 2532,
+  "review_by_iteration": 2533,
+  "preserved_iterations": [2529, 2530, 2531],
+  "review_path": "reviews/review-RE-C438-r1.md",
+  "review_sha256": "56fe4d52da4777e96300653468ba6b6b9661d3fd3aaa64db343a6375c786852b",
+  "disposition_path": "reviews/archive/RE-C438/revision-r1-to-r2.json",
+  "disposition_sha256": "36c05c102af2d3685ad3b89d837e7ef4bd80aad242c01e0e3ed79d952ad157b9",
+  "pre_revision_path": "reviews/transitions/RE-C438-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "9b31a99dfdd8fa57cd22928418f95711d1cd616ad74333d7072170d4bd8855a5",
+  "next_plan_sha256": "09188ce23451d3cdf539d3a74bf4230c21200d6a341bce849b56bc38ec96d8b0",
+  "global_plan_sha256": "4bd4aae97c007f65e6fd143f6aee0efa158aa93b9ce2397e9085e4c74fa3ec7e",
+  "user_actions_sha256": "ebea0b8d67489a61bef2d6d5239fc031ea32bb4a0b34c26f948b11744838fc71",
+  "reports_sha256": "0427ae18bf3b2aaa6e1c9c4ddec6af12b18f1783c160183af122ff8fe9c29410",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C438/task-plan-r1.md",
+      "sha256": "c3d664495a7c286b8b21b74ccc8f2bbd448ab86d4b6077bba205a178f62e531b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C438/iteration-reports-r1.md",
+      "sha256": "27e30b5c071731d0560833988c1864de0f820c859647c70a85192308084c61d1"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C438/revision-r1-to-r2.json",
+      "sha256": "36c05c102af2d3685ad3b89d837e7ef4bd80aad242c01e0e3ed79d952ad157b9"
+    }
+  ],
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and record the pending RE-C438 review. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C438-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2529-2531, every immutable finish body and the r1 archives; all three starts remain counted. Recheck STOP, ownership and live workflow gates before begin2532; review by2533.",
+  "recommended_state_alignment": "Keep Iteration:2531, mode, STOP/owner/roles and searchable STATE. Record RE-C438 r1 reviewed PARTIAL at3/10 (PORT_ONLY), canonical starts/reports2529 partial,2530 partial,2531 completed, no failed/interrupted/unfinished IDs, acceptance_met:false and project_complete:false. Retain ordinary P251 page9015/close13499/reopen13503 with identical root48/child56 records, child55 absent, Diary counts0/0, request counts2/2 and 88 affected tests OK106.050s. Record that the 2529 native artifact explicitly did not exercise absent-root allocation and the 2531 result omits exact requests/owner/scalars, PID/stdout/commands, packaged hashes, native-fixture join and checkpoint registration observations. Replace the sole Current NEXT with RE-C438 r2/G4/N2 (baseline2528; review baseline2531; starts2529-2531 preserved,3/10; next2532, review by2533): execute unchanged native 0x1405A46C absent-root bytes, then join ordinary P251 and cave Save/Load root48/child56/empty-Diary state with exact requests, owner/scalars, refusal/retry and complete process provenance. No activation/reporter; full child55/Diary and native parity remain parked."
+}

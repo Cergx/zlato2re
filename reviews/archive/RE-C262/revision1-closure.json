@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C262",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2070,
+  "review_baseline": 2070,
+  "review_budget": 4,
+  "iteration_range": [
+    2071,
+    2071
+  ],
+  "revision_iteration_range": [
+    2071,
+    2071
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2071
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2071,
+      "iteration_id": "Iteration2071",
+      "cycle_id": "RE-C262",
+      "started_utc": "2026-11-16T16:27:00.969371+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2071,
+      "iteration_id": "Iteration2071",
+      "cycle_id": "RE-C262",
+      "outcome": "completed",
+      "body_sha256": "31f83851c25fb1ebcd5dcd9f2e3ac73529d4129fbf72d3dc6292d2cd1fa06e7b"
+    }
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "late_begin_iterations": [
+    2071
+  ],
+  "final_interval_iteration_ids": [
+    2071
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "next_iteration": 2072,
+  "next_N": 3,
+  "next_review_baseline": 2071,
+  "next_review_by": 2074,
+  "review_path": "reviews/review-RE-C262-r1.md",
+  "review_sha256": "437a18241d6775723f3d3da32bade9875e3aca00d3106d29b4f397a4768f7f1a",
+  "reason": "Finish original real-key refusal/Restart/parent-isolation acceptance: current corresponding edges use Button.invoke or incomplete parent baselines. Same outcome and accounting, no new cycle.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C262/task-plan-r1.md",
+      "sha256": "1b9779e3538afebd9540c5096216006d7869437a8a0466c7eda6b49e52539341"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C262/iteration-reports-through-2071.md",
+      "sha256": "737dc5d3200b50a1964e27d8f16709f08f4b91b1764527a31192098039953ff3"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan_preimage",
+      "path": "reviews/archive/RE-C262/global-plan-before-r2.md",
+      "sha256": "4e35595f9b38ea3d9e7625e6e7b279a17fb855b119e5ea6098e4a63ece4ef5f2"
+    },
+    {
+      "kind": "user_actions_preimage",
+      "path": "reviews/archive/RE-C262/user-actions-before-r2.md",
+      "sha256": "02e4cc55d6761dc42a56a16ed12373f3cb8fbb3e45e943ab459a4465de51ce33"
+    }
+  ],
+  "verification_path": "reviews/archive/RE-C262/reviewer-verification-r1.json",
+  "verification_sha256": "27626b017248396a1e87dac8f598dead82a32718e466608eaf597018b8771733",
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-16T16:31:53.325474+00:00"
+}

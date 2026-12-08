@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C274",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2093,
+  "review_baseline": 2094,
+  "review_budget": 3,
+  "iteration_range": [
+    2094,
+    2095
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2094,
+    2095
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2094,
+      "iteration_id": "Iteration2094",
+      "cycle_id": "RE-C274",
+      "started_utc": "2026-11-17T14:00:59.873217+00:00"
+    },
+    {
+      "iteration": 2095,
+      "iteration_id": "Iteration2095",
+      "cycle_id": "RE-C274",
+      "started_utc": "2026-11-17T14:08:15.906573+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2094,
+      "iteration_id": "Iteration2094",
+      "cycle_id": "RE-C274",
+      "outcome": "completed",
+      "body_sha256": "769e22ff7aa969ff94070f9c3ff8b90c91835bf9f04bdd6f2112ab03936aa581"
+    },
+    {
+      "iteration": 2095,
+      "iteration_id": "Iteration2095",
+      "cycle_id": "RE-C274",
+      "outcome": "completed",
+      "body_sha256": "3200f28ed82bddb61276f028b89c88cf77c2f0b87ab73e6000f91d7a01b7271c"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [
+    2095
+  ],
+  "final_interval_iteration_ids": [
+    2095
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "PARTIAL: original1–3 finite pointer-exit journey supported PORT_ONLY, including real destination-Player preparation recovery with nonblank selector and immediate identical retry; original4 actual-selector/presentation comparisons for outside/ambiguous/stale and full diary/identity joins unretained. Close now, no extension or renamed proof finalizer.",
+  "criteria": {
+    "1": "supported PORT_ONLY",
+    "2": "supported generated-event finite geometry/two-exit route",
+    "3": "supported current offered progression/Inventory/Journal/Restart",
+    "4": "partial; real Player preparation fault supported; other receiver/full diary joins missing"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C274/task-plan-r2.md",
+      "sha256": "ef4b2170d27ce1a25a073473fa68a44fad47ddd5183a51e5d272eca82cf2a6cb"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C274/iteration-reports.md",
+      "sha256": "278226ef0a3efc8a87cc57cfefbb22b4ff2f4c70a1d42245549a962adbabe945"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C274/global-plan-before-close.md",
+      "sha256": "598d3b9d6530049a2e68d9200b4717e8e3796661e93e09e491c650e544cb6313"
+    }
+  ],
+  "review_path": "reviews/review-RE-C274-r2-close.md",
+  "review_sha256": "5011f7d886f364001d52f75f8be3c51fc3a9b957cc3614b634dcc0d291a1ff9f",
+  "verification_path": "reviews/archive/RE-C274/reviewer-verification-r2.json",
+  "verification_sha256": "91ee1640bea210844198a03385a972c54deab679d4f7e328d23cd37bcad36f01",
+  "prior_revision_archives_preserved": true,
+  "successor": {
+    "cycle_id": "RE-C275",
+    "revision": 1,
+    "type": "scene-ground pointer movement in shared journey",
+    "global_milestone": "G2",
+    "N": 4,
+    "baseline_iteration": 2095,
+    "review_baseline": 2095,
+    "next_iteration": 2096,
+    "review_by_iteration": 2099
+  },
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-17T14:11:38.667744+00:00"
+}

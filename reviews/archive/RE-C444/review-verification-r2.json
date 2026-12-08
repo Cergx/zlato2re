@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C444",
+  "review_path": "reviews/review-RE-C444-r2.md",
+  "review_sha256": "f31ce9f655a9a745f41a930c9b8e700182757b3b0a10b3fb2b90ba5cf68a5878",
+  "verification_scope": "Read-only retained evidence/source review plus owner-file archive/hash/accounting checks. No test, build, formatter, game, debugger, input, capture, agent, git staging/commit, activation or reporter.",
+  "workflow_status_observed": {
+    "cycle_id": "RE-C444",
+    "revision": 2,
+    "N": 3,
+    "review_baseline": 2553,
+    "cycle_hard_max": 10,
+    "counted_iterations": 2,
+    "iteration_ids": [2553, 2554],
+    "starts_since_review": 1,
+    "remaining_in_cycle": 8,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "decision": "execute",
+    "next_iteration": 2555
+  },
+  "checks": {
+    "both_starts_have_partial_reports": true,
+    "no_failed_interrupted_or_unfinished_ids": true,
+    "task_plan_archive_byte_identical": true,
+    "reports_archive_byte_identical": true,
+    "closure_json_valid": true,
+    "reporter_inputs_json_valid": true,
+    "pre_transition_json_valid": true,
+    "all_archive_and_evidence_hashes_match": true,
+    "next_plan_metadata_valid": true,
+    "next_reports_header_has_zero_starts": true,
+    "history_prepended_existing_entry_retained": true,
+    "global_plan_selected_c445": true,
+    "user_actions_russian_current": true,
+    "state_unchanged": true
+  },
+  "archive_sha256": {
+    "reviews/archive/RE-C444/task-plan-r2.md": "7e5a348acc4a3ecaa713f74fa3cead412dc693476c6c29d0b5dafa5d2f39c88b",
+    "reviews/archive/RE-C444/iteration-reports-r2.md": "9cdd444ac1c8d5dfb1b0f4ae23cd22e7978cbc747b3ab356c119d3f0cf2b7d8d",
+    "reviews/archive/RE-C444/closure.json": "278d7a9a1eb6bb8e4653ac217a8e6800a03a4b7b054894d412aa34ff5ca1fc32",
+    "reviews/archive/RE-C444/reporter-inputs.json": "2738676f405a7bd1e7a90a582545d8c7bf816ebde618e1945865af0e08c47826",
+    "reviews/transitions/RE-C444-to-RE-C445.pre-transition.json": "dd1051c1510f426b5fe0ce1b80d4b57193be2c17902409a7fef159f4758f62fa"
+  },
+  "next_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "ea59259e8823b0ed10b4d07663dcee0f24e85b5065f0bea68b796c23e2cfcbbc",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "dcd9e33b978ab7e52ee407eae87aa2f47b76c239a763e943e3dfe8cdef869464",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "759ca1e17252e0f5185833f2666ae5c273e0efa06a4231b5e3893dd4b8dbfbe8",
+    "AUTONOMOUS_RE_REPORTS.md": "409ed2d85bdb49e36c830063b04536da7bc06186c2aef116f188b2d1e7341029",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "d7d5193909d7cd8a78473134b5b4a8f1e82db7b0412c7dd46030931d5d556142"
+  },
+  "evidence_sha256": {
+    "evidence/product-iteration-2553.json": "29d19a75bd5a737a7fbdd2560aa040562b366f5005a610456ea67fddba71ada5",
+    "evidence/product-iteration-2554.json": "79d3f8c1f01377c919c8210e27ca31d157f7c1345a2d0e0453e879077371d0e4",
+    "runs/iteration2554-c444/p251-source-binding.json": "ef8da71c4d8a3d63114b5661d01c668fec6f5d68a26c7c0492cc2292232e7794",
+    "runs/iteration2554-c444/finish-body.md": "3d8918e35838a6ef37ab70d0b3a83238a449848104f26e667f2eac800bbb4f33",
+    "runs/iteration940-command-contract/native-item-transfer.json": "b0255d2ce059780162b1dbe7374cb5215f9e21e35d4d36857a6ac9b666840436",
+    "replay/cs_dialogue.py": "3c8bf387cd7d1a51efae54756c45c37ddfeef1989b8039438d88665595d3c00c",
+    "replay/placed_session.py": "950014703e50bf2892316f90ee3baf90fc730c163e78de86d8337e52bb9be890"
+  },
+  "first_missing_predicate": "One ordinary displayed path that acquires QST_1_0_123 for Hero and reaches one exact P251 Hero -> King transfer.",
+  "second_missing_predicate": "Atomic source debit/destination credit with correct 0x05000001 direction and proven call-result mapping in the existing evaluator and PlacedSession owner publication.",
+  "third_missing_predicate": "One distinct ordinary OS child executes the exact transfer once and retains complete owner/result/refusal/retry/no-duplication joins.",
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "optimization": "UNMEASURED",
+  "ready_transition_receipt": "reviews/transitions/RE-C444-to-RE-C445.json"
+}

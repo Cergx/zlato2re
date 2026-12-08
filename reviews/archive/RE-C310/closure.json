@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C310",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2177,
+  "review_baseline": 2178,
+  "review_budget": 2,
+  "iteration_range": [
+    2178,
+    2179
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2178,
+    2179
+  ],
+  "final_interval_iteration_ids": [
+    2179
+  ],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {
+    "2178": "completed",
+    "2179": "completed"
+  },
+  "outcome": "PARTIAL PORT_ONLY: current rendered exit selects the exact row from one read; reached first-read refusal retains prior choice and same gesture retries; explicit Take reaches l1_2 and priest5224/568 with earned progress retained. Final plan boundary coverage is incomplete.",
+  "criteria": {
+    "1": "Partial: exact live row/selector and absent motion/position/progress change supported; mapped hint and direct callback/handoff boundaries not observed.",
+    "2": "Partial: separate Take/priest and earned progress supported; exact installed entry and handoff count not directly retained.",
+    "3": "Partial: invalid hit retains choice, level and motion; left-click motion index advances before Stop, without separate XY comparison.",
+    "reader_refusal": "Partial: first-read refusal retains prior choice and same gesture succeeds with one read; absent direct refusal widget/cache pair, callback exception sink and pre-fix second-read reproduction."
+  },
+  "limits": "PORT_ONLY generated Tk events. Per-effect foreground/activity checks incomplete. No native trigger/landing, captured/admitted claim or C303 promotion. Reported OK30.492s/34.188s not rerun; optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C310-r2-close.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C310/task-plan-r2.md",
+      "sha256": "de05714535eeb13d478dac208df778fed7d8b64834422e713f6167edb37e7508"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C310/iteration-reports.md",
+      "sha256": "e3b2936082d3ae227f93a282811a26b391d6d8c6a8944a67fd6dd0f0e7428ab8"
+    }
+  ],
+  "successor": {
+    "cycle_id": "RE-C311",
+    "revision": 1,
+    "baseline_iteration": 2179,
+    "N": 3,
+    "type": "Calculated Journey scheduled-exit arrival recovery"
+  }
+}

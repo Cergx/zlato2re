@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C416-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C416",
+  "next_cycle": "RE-C416",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2461,
+  "baseline_iteration": 2459,
+  "next_iteration": 2462,
+  "review_by_iteration": 2462,
+  "preserved_iterations": [2460, 2461],
+  "review_path": "reviews/review-RE-C416-r1.md",
+  "review_sha256": "efad61ad3cea41c8e9f9e30773792e4e3e75e82ba02dc332325fefe8b30f1e95",
+  "disposition_path": "reviews/archive/RE-C416/revision-r1-to-r2.json",
+  "disposition_sha256": "9eaf2501586fb95ca21c447cf0b7222cd63db7f4b066dde0627fd82492a04cb7",
+  "pre_revision_path": "reviews/transitions/RE-C416-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "4d1196448175743c7666cc5546032bd4dc0a2d9655ab00760fc59d7010457640",
+  "next_plan_sha256": "36786588ac13fd8be5748c2d384ac89045c74c57872513535509d51a74c4b653",
+  "global_plan_sha256": "b7cab3a82fa57e10064fe4ba93a7d2b12d85b47b1d3802a3655dd852dbe281de",
+  "user_actions_sha256": "0dfb1b09516e0166291b86191da7997f6291619e1d4aa50acfeca84a5f9458ab",
+  "reports_sha256": "1ae3bdd3db4c4b3f1871e838abebac7c5be8f47d1d8c270bd9dc4963c0b5008c",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C416/task-plan-r1.md",
+      "sha256": "d932f018afc524d9328d857af6b1e6e745f7b689baafada9d3d66e803b86b89b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C416/iteration-reports-r1.md",
+      "sha256": "7ac9eae192fb2d0680a6a12f3cf6bcc99ed69f4aa7432f6cd42dd88151824320"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C416/revision-r1-to-r2.json",
+      "sha256": "9eaf2501586fb95ca21c447cf0b7222cd63db7f4b066dde0627fd82492a04cb7"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "5801afe48c6ff389a05a4d0bfd16e077043d46665d57e8d2f8eef6b19e1a59f3",
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the specialist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and resolve the pending review. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C416-r1-to-r2.json, align factual STATE/NEXT without rewriting owner files, then run revise. Do not run verify-transition/activate and do not dispatch a reporter. Preserve starts/reports2460-2461, both immutable finish bodies, r1 plan/reports archives and all C416 accounting. Keep the C415 manifest-overwrite disclosure and observed-byte archive; do not reconstruct the unavailable original or redispatch acknowledged C415 reporting. Recheck STOP, ownership and workflow gates before begin2462.",
+  "recommended_state_alignment": "Keep Iteration:2461, mode, STOP/owner/roles, searchable STATE and both immutable finish bodies. Record RE-C416 r1 acceptance PARTIAL at2/10 and the verified r1-to-r2 method revision; no cycle close or reporter. Retain altered-state production Tk Load, wrong-path refusal/valid retry, distinct OS-process page-free restore and direct production-handler P333 page4648/reply4649 close. Narrow the Tk-event/exact-effect/provenance wording: reply selection bypasses the widget callback, exactly one returned tribe relation and no-effect reopen are unobserved, and C416 overwrote C415's manifest. Sole Current NEXT: RE-C416 r2/G5/N1 (2/10; next2462, review by2462): select emitted reply4649 through the real Journey widget callback, prove one relation effect and no-effect reopen with complete state/provenance in a fresh C416 artifact. PORT_ONLY."
+}

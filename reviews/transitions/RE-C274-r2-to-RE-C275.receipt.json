@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C274-r2-to-RE-C275",
+  "closed_cycle": "RE-C274",
+  "next_cycle": "RE-C275",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "acceptance_scope": "Original1–3 finite PORT_ONLY supported; original4 partial as final review specifies. No extension/renamed proof finalizer.",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C274-r2-close.md",
+  "review_sha256": "5011f7d886f364001d52f75f8be3c51fc3a9b957cc3614b634dcc0d291a1ff9f",
+  "next_plan_sha256": "7526dbc11baefea26755cba2b1a788ff66ec5a4df60b982372527c808ec69d83",
+  "global_plan_sha256": "011b8b2ba1e3ce6d2f9dc1078cefc32ad4766941c64ffd3a9d0b215689ab127a",
+  "user_actions_sha256": "86a13512beb7c4c1ff8a0ce9283093d6250a4138263d300de9a0fb6c7d56380b",
+  "reports_sha256": "1bcee3cff47d91f3545c77b96f6d16439c5c829ad9044e635a94e17b122cc843",
+  "closure_path": "reviews/archive/RE-C274/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C274/task-plan-r2.md",
+      "sha256": "ef4b2170d27ce1a25a073473fa68a44fad47ddd5183a51e5d272eca82cf2a6cb"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C274/iteration-reports.md",
+      "sha256": "278226ef0a3efc8a87cc57cfefbb22b4ff2f4c70a1d42245549a962adbabe945"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C274/closure.json",
+      "sha256": "a881ab85179fd2af61ff9842bb639412b59c24cda2de9ff635efeb26fc464ee0"
+    }
+  ],
+  "iteration_range": [
+    2094,
+    2095
+  ],
+  "preserved_iterations": [
+    2094,
+    2095
+  ],
+  "late_begin_iterations": [
+    2095
+  ],
+  "next_iteration": 2096,
+  "next_review_by": 2099,
+  "successor_type": "scene-ground pointer movement in shared journey",
+  "successor_N": 4,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "a64d1cbc911049f41d3eb03b22372c3e396c9a6547a16af9d051f92a746bed2f",
+  "reporter_inputs_path": "reviews/archive/RE-C274/reporter-inputs.json",
+  "reporter_inputs_sha256": "19d179bde6649a2f884e9fbe1e39a808dc8fabe28baf9460023105becb9da183",
+  "reporter_input_paths": [
+    "reviews/review-RE-C274-r2-close.md",
+    "reviews/archive/RE-C274/closure.json",
+    "reviews/archive/RE-C274/task-plan-r2.md",
+    "reviews/archive/RE-C274/iteration-reports.md",
+    "reviews/archive/RE-C274/reviewer-verification-r2.json",
+    "evidence/product-iteration-2094.json",
+    "evidence/product-iteration-2095.json"
+  ],
+  "recommended_state_alignment": "Keep Iteration2095/full searchable STATE/lesson high-water and both canonical reports. Append C274 CLOSED PARTIAL finalr2/two COMPLETED2094–2095/late2095/final interval1of3/cycle2of10: original1–3 finite PORT_ONLY supported, real destination-Player preparation rollback with nonblank selector/immediate identical retry supported; original4 outside/ambiguous/stale actual selector/presentation pairs and full diary/identity joins incomplete. Qualify stronger canonical2095 wording without rewriting evidence/reports/raw; no corruption alleged or older promotion. Sole NEXT C275 r1/G2/N4 baseline/review_baseline2095, next2096/review by2099: NEW ground-click current-cell movement through existing bounded planner/Player feeding current marker play, only after activation and C274 reporting. PORT_ONLY/UNMEASURED/project_complete:false.",
+  "application": "Parent verifies actual bridge exact role/definition/success/actual usage/nonempty result; verify-transition; align factual STATE/NEXT; activate NOT revise; ONE verified C274 @task reporter AFTER activation BEFORE C275 substantive work with fresh parent-clock recorded_utc. Receipt is not specialist-execution proof. Reviewer did not edit STATE/status/RESULTS_RU/implementation/evidence or run runtime/tests/builds/agents/git mutation.",
+  "recorded_utc": "2026-11-17T14:14:12.755578+00:00"
+}

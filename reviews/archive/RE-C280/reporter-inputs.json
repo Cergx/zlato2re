@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C280",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Parent verifies bridge and transition, aligns STATE and activates; dispatch one verified C280 reporter with fresh parent-clock recorded_utc before C281 work.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C280-r3-close.md",
+      "sha256": "58c202d4682a17e483f467e1f9562d2f668e7ab0e6220ac4b6398146e2549261"
+    },
+    {
+      "path": "reviews/archive/RE-C280/closure.json",
+      "sha256": "a62ca9627506f1d1910a0cf553b5351eacb327e4c59f9873055e170e6fc155be"
+    },
+    {
+      "path": "reviews/archive/RE-C280/task-plan-r3.md",
+      "sha256": "5e3095b4dedae67f45a5bdf1b60cea7e6541a535209827001cba03c5f9f601bd"
+    },
+    {
+      "path": "reviews/archive/RE-C280/iteration-reports.md",
+      "sha256": "a36f14242fea8ef7e1eeb4afc71b5a67ff2f7aa933d08331b331b404eb971bef"
+    },
+    {
+      "path": "evidence/product-iteration-2106.json",
+      "sha256": "17d818a5e951b2d46cebec510d8744379d32f0cb0d1f89e44a2d62a02c7f2840"
+    },
+    {
+      "path": "evidence/product-iteration-2107.json",
+      "sha256": "5b72ac3864773f2c9030837e88418dff678b3670482f260587cde7184e4ed893"
+    },
+    {
+      "path": "evidence/product-iteration-2108.json",
+      "sha256": "d76383630d60a799f05058c72b757aa882f54c78edd40b4edfecf5939ab949a8"
+    }
+  ],
+  "facts": [
+    "C280 PARTIAL: all three partial starts 2106–2108 and both in-cycle revisions preserved; no product change.",
+    "Stored source points and earlier hover do not establish native trigger or arrival. Slot8 inventory has area but no player position.",
+    "Four gated load inputs were delivered; final screenshot stayed on the load screen and 41 post-activation samples had zero entities. C227 fresh-start fallback was not attempted; this is not proof all native routes fail.",
+    "No native position, exit transition, landing or parity established; C279 remains PORT_ONLY. Optimization UNMEASURED.",
+    "C281 is a distinct paid-owner multiplicity integrity target; actual reachability remains unverified; C267 is not promoted."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C280-r3-to-RE-C281.json"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C306",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2173,
+  "review_baseline": 2173,
+  "review_budget": 3,
+  "iteration_range": [2174, 2174],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2174],
+  "final_interval_iteration_ids": [2174],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2174": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: Dismiss preserves the live Kotar offer on reached compose refusal and retries on the same panel without authored farewell. Second Dismiss refuses normally. Fresh offered play is observed after Restart only; direct same-state Kotar continuation is not established at that authored endpoint.",
+  "criteria": {
+    "1": "Met: reached one-shot actual Dismiss compose refusal; old page15151 and control remained painted with no live view.",
+    "2": "Met at the reached compose boundary: page, controls, pixels and inspect projection retained with a visible refusal. Same action clears the live page with inspected owner and committed values unchanged; success retirement, widget clearing and absent farewell/request/diary changes are source-backed.",
+    "3": "Partial: second Dismiss visibly refuses with frame unchanged. Direct post-Dismiss Kotar no-page is reported, not retained in the final test. Restart and actor Go reach fresh16546 and offered13649 to12711, not same-state reopen."
+  },
+  "limits": "PORT_ONLY. No native/captured/admitted cancellation, general atomicity or replay of the retained reply control. Focused OK11.835s is not a benchmark; optimization UNMEASURED.",
+  "review_path": "reviews/review-RE-C306-r1-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C306/task-plan-r1.md","sha256":"3530add6922b83cfc50db83e4e1cd5a075bb4c267c3f8d5f0edcca16bc13e47a"},
+    {"kind":"reports","path":"reviews/archive/RE-C306/iteration-reports.md","sha256":"89a02dd10480823b36bf0615202bc6269c5d893605630e97cea4fd335de45570"}
+  ],
+  "successor": {"cycle_id":"RE-C307","revision":1,"baseline_iteration":2174,"N":3,"type":"Calculated journey nearby dialogue admission"}
+}

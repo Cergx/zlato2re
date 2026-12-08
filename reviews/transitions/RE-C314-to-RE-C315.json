@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C314-r2-to-RE-C315",
+  "closed_cycle": "RE-C314",
+  "next_cycle": "RE-C315",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C314-r2-close.md",
+  "review_sha256": "eba45553322fb82d995fddb0483cc7ebb461dd62d0a7322a334a69cc8fd93c77",
+  "next_plan_sha256": "745ff7de17c336435b7bf45005d13e7fb46012e106b32dd08663d4c61e43ec2f",
+  "global_plan_sha256": "63bbb7a341c5c3635504a2a5d34b28e012711f6268308bff5e8f576392b09769",
+  "user_actions_sha256": "81fe4d63dc7a70d495223dcaf9218e2d142eda82fac0f538c7b2de338280df0a",
+  "reports_sha256": "f1d9e8b183e03aae1511e8b5b1da4948fae17a5a8ab98110e4f38a183c0f1342",
+  "closure_path": "reviews/archive/RE-C314/closure.json",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C314/task-plan-r2.md", "sha256": "12ebe579543e69890420cdc280d8b4c76396c89ca2d56a8877dc988f64a144b5"},
+    {"kind": "reports", "path": "reviews/archive/RE-C314/iteration-reports.md", "sha256": "857a17c88ace121dc610081c58fa47523dbe6e15008bfd0ce0bad88ebddedfcd"},
+    {"kind": "closure", "path": "reviews/archive/RE-C314/closure.json", "sha256": "09b7ac32e88b1b70c47b67440415f80caaf8ee76ec05763898d64ddd31332a9a"}
+  ],
+  "iteration_range": [2183, 2184],
+  "preserved_iterations": [2183, 2184],
+  "next_iteration": 2185,
+  "next_review_by": 2187,
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "ec35e4c04cb9f156ee292aa11e63a1279aebf5357e534718b96f079526551e4f",
+  "reporter_inputs_path": "reviews/archive/RE-C314/reporter-inputs.json",
+  "reporter_inputs_sha256": "40ca563f11d96b9dbf05d6e2950bcac1b854817ae9588ee2fbe5e4814e9ee29e",
+  "application": "Default verifies specialist execution and verify-transition, aligns factual STATE and activates C315, then dispatches one verified C314 reporter with fresh recorded_utc and acknowledges before Iteration2185."
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C298",
+  "final_revision": 4,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2156,
+  "review_baseline": 2159,
+  "review_budget": 1,
+  "iteration_range": [2157, 2160],
+  "counted_iterations": 4,
+  "cycle_started_iteration_ids": [2157, 2158, 2159, 2160],
+  "final_interval_iteration_ids": [2160],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2157":"completed", "2158":"completed", "2159":"completed", "2160":"completed"},
+  "outcome": "PARTIAL PORT_ONLY: earned stopped Restart succeeds; reached moving Restart compose refusal keeps the tested earned receiver, installed image and live route. The callback advances, and retry removes the live Tcl ID, returns to fresh l1_3 and allows a Kotar reply.",
+  "criteria": {
+    "1": "supported: earned C285 Load and scheduled selected exit Approach, actual old Restart loses model and stops route after the reached first-frame fault",
+    "2": "partial: genuine no-pump tested model, image, internal choice and live callback preservation plus same-token index advance; visible selectors/choices and resumed Player/selection/page join unmeasured",
+    "3": "partial: earned-stopped control, pre-pump retry timer removal and one restart stop, post-pump fresh image, Kotar refusal/reply and scoped byte checks; no complete immediate fresh/earned-stopped baseline, detached old-event comparison or checkpoint byte preimage before stopped Restart"
+  },
+  "limits": "No product change after 2157. R4 JSON has summary flags, not retained boundary pairs. No further evidence-only Restart start, native/captured admission, physical input, checkpoint parity, C297 promotion or measured optimization.",
+  "review_path": "reviews/review-RE-C298-r4-close.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C298/task-plan-r4.md","sha256":"ac168ef18b40312e954cd1f7ff7a0e50930dde0f74511d158449621244d34430"},
+    {"kind":"reports","path":"reviews/archive/RE-C298/iteration-reports.md","sha256":"0b4ea9bbd807c7cf3389b4504aec10ac392a9a055df33ab6a80ee2df7f2c2cb1"}
+  ],
+  "successor": {"cycle_id":"RE-C299","revision":1,"baseline_iteration":2160,"N":3,"type":"Readable calculated journey Journal"}
+}

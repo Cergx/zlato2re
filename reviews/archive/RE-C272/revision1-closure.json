@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C272",
+  "revision": 1,
+  "final_revision": 1,
+  "status": "superseded",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "outcome": "Returned persistence A/B and distinct GUI continuation supported PORT_ONLY; original consumed-B/selector/open-page persistence boundary incomplete. Same outcome remains open.",
+  "baseline_iteration": 2089,
+  "old_review_baseline": 2089,
+  "new_review_baseline": 2090,
+  "old_N": 4,
+  "new_N": 3,
+  "iteration_range": [
+    2090,
+    2090
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2090
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2090,
+      "iteration_id": "Iteration2090",
+      "cycle_id": "RE-C272",
+      "started_utc": "2026-11-17T13:13:48.131641+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2090,
+      "iteration_id": "Iteration2090",
+      "cycle_id": "RE-C272",
+      "outcome": "completed",
+      "body_sha256": "87c92a3b1dccb81b6f2b32e22374a46a401422111c92cc5130c7df6e4f9c98a1"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C272/task-plan-r1.md",
+      "sha256": "7d31c319ad4465e6681eefc098481315c5f25da34b645764d15b77ca9c70d0e1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C272/iteration-reports-before-r2.md",
+      "sha256": "4e118ad7d8c0b2ae8883aa8f77cd20efdb013c1a201b5a7fa76f8795e076040f"
+    }
+  ],
+  "review_path": "reviews/review-RE-C272-r1.md",
+  "review_sha256": "8c74cf0f7a46200d51e44c269818d68988bcb3a2246a48d72ed67f66d0793df9",
+  "verification_path": "reviews/archive/RE-C272/reviewer-verification-r1.json",
+  "verification_sha256": "46466cf61a52b753603466e34d55047f6e39b4187a56d6d82c4505e9ce206852",
+  "successor": {
+    "cycle_id": "RE-C272",
+    "revision": 2,
+    "status": "active",
+    "type": "graphical returned commander progression persistence",
+    "global_milestone": "G5",
+    "baseline_iteration": 2089,
+    "review_baseline": 2090,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C272-r1.md",
+    "next_iteration": 2091,
+    "review_by_iteration": 2093
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-17T13:15:13.180369+00:00"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C265",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "recorded_utc": "2026-11-17T09:31:20.860342+00:00",
+  "dispatch_only_after": "Parent verifies bridge+transition, aligns STATE, activates NOT revises; then ONE verified re-results-reporter through existing @task before C266 substantive work. Parent supplies fresh recorded_utc for dispatch, not this archive timestamp.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C265-r1-close.md",
+      "sha256": "3b09deb96a7b95b675b029cb123138e926d0ddd77c37ec698d1e621192fe6084"
+    },
+    {
+      "path": "reviews/archive/RE-C265/closure.json",
+      "sha256": "e66dd7f1537abfb6c7c20c78c8fbe809dc1c4043d86278d56b1fba7762bcad79"
+    },
+    {
+      "path": "reviews/archive/RE-C265/task-plan-r1.md",
+      "sha256": "d4ce0ceb4b4f2091f464dc43cba84c4d16a7c91df95749a271a7faa4c99c96cf"
+    },
+    {
+      "path": "reviews/archive/RE-C265/iteration-reports.md",
+      "sha256": "d06695bdb676c60884f4bef15cc897d7dfe3fca5b1d53753fc3936bea268418d"
+    },
+    {
+      "path": "reviews/archive/RE-C265/reviewer-verification-r1.json",
+      "sha256": "fd0bd38fd3e47d5629e331e3cf798002234935234050e0f883be3e53c2ee7fc6"
+    },
+    {
+      "path": "evidence/product-iteration-2077.json",
+      "sha256": "6c965570d7f48ce51b4d1dd1070d31f6d471650813b16af4847f0baf75fbc0a5"
+    }
+  ],
+  "facts": [
+    "ONE COMPLETED2077 start/report preserved verbatim; C265 CLOSED PARTIAL finalr1, interval1/3, cycle1/10/nine ceiling starts unused. No failed/interrupted/late start recorded.",
+    "Exact reverse L1_1→L1_2 tg_exit_L1_2.scr entry312302 dir1 walker37502722, then L1_2→L1_3 tg_exit_L1_3.scr entry8324 dir7 walker1022920; current priest5224/reply retained, no fresh-start substitution. PORT_ONLY, not native direction/landing parity.",
+    "Independent retained JSON joins all five progress fields reverse_before→both arrivals→reverse_after; bracelet1019 amount1 and guardian3 retained; Restart3354643 empties progress and new offered16546. Inventory/Journal use before reverse only, not retained post-return.",
+    "Kotar selected Go actually attempted, but exhausted cardinal search under current footprint/start lattice refuses BEFORE authored result. No returned NoDialoguePage/trade invocation, no fake commerce/fresh dialogue. No established packaged alternative in retained inputs, not native/all-game impossibility. Original1 finite supported,2/3 PARTIAL.",
+    "Correction2077 required: fail_return_travel restores and raises without calling real walk_travel, so return scene/Player preparation is NOT exercised. Inspect19/photo/reply-ID equality and immediate same-Take success do not prove full selector/session/Player/scene identity. Priest if-page guard can silently skip elsewhere; this raw record proves actual current continuation. Parent appends factual correction, canonical evidence/report/raw unchanged.",
+    "C266 r1/G3/N4 NEW graphical earned paired payment and live recipient-owner consumer. Explicit existing admitted l10_1 commander origin → earned8121000+5321 → packaged l10_2/P5437742→7750 → Hero995/sword1 AND recipientMON_1_0_1=5; inspection/re-render without replay, Restart/fresh commander. Existing terminal authority reused; not item purchase/stock/commerce/native start or old-cycle proof finalizer. First2078/review by2081 after activation/reporting.",
+    "Parent gated5/5 94.817s; narrow9/4 UI skips/5 executed OK29.175s. Reviewer source/retained JSON/hash/two PNGs only; no runtime/tests/build/research/agents/git mutation. Full unrun; UNMEASURED; project_complete:false; no user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only; strategist did not edit RESULTS_RU",
+  "transition_receipt": "reviews/transitions/RE-C265-r1-to-RE-C266.receipt.json"
+}

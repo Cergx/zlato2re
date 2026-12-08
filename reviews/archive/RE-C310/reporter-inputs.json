@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C310",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies specialist execution and transition, aligns STATE and activates C311. Dispatch one C310 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2180.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C310-r2-close.md",
+      "sha256": "65f73faa80de6b7438772606a245c72ad4560427b3c6cdb97f5b9d8fb5092581"
+    },
+    {
+      "path": "reviews/archive/RE-C310/task-plan-r2.md",
+      "sha256": "de05714535eeb13d478dac208df778fed7d8b64834422e713f6167edb37e7508"
+    },
+    {
+      "path": "reviews/archive/RE-C310/iteration-reports.md",
+      "sha256": "e3b2936082d3ae227f93a282811a26b391d6d8c6a8944a67fd6dd0f0e7428ab8"
+    },
+    {
+      "path": "reviews/archive/RE-C310/closure.json",
+      "sha256": "80d53c6b93f3cb245f886a60f35fc32baa3a99fd94f02d4e394e44eccf941732"
+    },
+    {
+      "path": "evidence/product-iteration-2178.json",
+      "sha256": "df0a48ca95233c815970c03b2220f7b2972ce9e8b04cf17084263c6334dfb631"
+    },
+    {
+      "path": "evidence/product-iteration-2179.json",
+      "sha256": "4618ec8ee07d19ccff12e29e4b279908c5526154851c091fbb728072f5fc56ad"
+    },
+    {
+      "path": "runs/c255-acq-20261119T211456Z-20164-931800/save-shots/c310-exit-select.json",
+      "sha256": "3f97d4a763b308fb69175bd10b0aea0b5d9f06d01f9aa0d5149a2592773d905c"
+    },
+    {
+      "path": "runs/c255-acq-20261119T212154Z-19684-131700/save-shots/c310-exit-select.json",
+      "sha256": "8da9b95384a64a7b3f4a9dd2e543b0575f9cf0e9c8f9177737b1540b6672537c"
+    }
+  ],
+  "required_report_content": [
+    "RE-C310 final r2 CLOSED PARTIAL PORT_ONLY; two completed starts 2178–2179. Cite final review.",
+    "Right-click on the earned l1_3 exit selects the exact l1_2 row without travel; first-read refusal retains the prior choice and same-gesture retry succeeds with one read. Separate Take reaches priest5224 and offered568 closes; the compared earned progress is preserved.",
+    "The left-click route in l1_2 advances its index before Stop; separate XY, refusal widget/cache, exact arrival/count and full desktop checks are incomplete. No native/captured claim; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C310-to-RE-C311.json"
+}

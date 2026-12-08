@@ -1,0 +1,662 @@
+{
+  "pid": 7012,
+  "source_sha256": "a542002569916e6dfc3c6240bc88bddc9387e62777b8ff7f22a6f5c899efb220",
+  "saved_sha256": "a542002569916e6dfc3c6240bc88bddc9387e62777b8ff7f22a6f5c899efb220",
+  "argv": [
+    [
+      "--play",
+      "l1_3",
+      "--resume-checkpoint",
+      "C:\\re\\zlato2re\\runs\\iteration2456-c414\\closed.json"
+    ],
+    [
+      "--play",
+      "l1_3",
+      "--resume-checkpoint",
+      "C:\\re\\zlato2re\\runs\\iteration2459-c415\\widget-saved.journey"
+    ]
+  ],
+  "events": [
+    {
+      "name": "saved",
+      "snapshot": {
+        "identity": {
+          "level": "l3_3",
+          "target": [
+            173,
+            152
+          ],
+          "area_key": "RL_5",
+          "seed": 12345,
+          "person_id": null,
+          "entry_point": {
+            "name": "L3_3_e_L3_1",
+            "x": 157,
+            "y": 38,
+            "direction": 5,
+            "source_level": "l3_1",
+            "script_name": "tg_exit_L3_3.scr",
+            "target_level": "L3_3"
+          },
+          "policy": "PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed."
+        },
+        "source_snapshot": {
+          "identity": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+          "derived_identity": "18ed855047dc0946287684d29fb5be45276cb119d75f2e4773ee86361727f8a1",
+          "save_identity": {
+            "number": 3,
+            "file_name": "slot3.sav",
+            "area_key": "L3_1",
+            "user_name": "Cergx",
+            "caption": "Ра-город - Златогорский район",
+            "row_tag": "",
+            "saved_time": [
+              2025,
+              2,
+              3,
+              9,
+              5,
+              37
+            ],
+            "resolution_count": 10
+          },
+          "file_name": "slot3.sav"
+        },
+        "checkpoint_identity": {
+          "level": "l3_3",
+          "target": [
+            173,
+            152
+          ],
+          "area_key": "L3_1",
+          "seed": 12345
+        },
+        "resumed": true,
+        "walker": {
+          "level": "l3_3",
+          "x": 2010,
+          "y": 1318,
+          "start": [
+            2208,
+            576
+          ],
+          "step": 12
+        },
+        "page": null,
+        "replies": [],
+        "committed_overrides": {
+          "result": 0.0,
+          "shantazhist_povtor": 3.0
+        },
+        "quest_requests": [],
+        "current_owner": null,
+        "party": null,
+        "party_result": null,
+        "script_owners": {},
+        "calculated_diary": null,
+        "calculated_diary_rows": [],
+        "last_reply": null,
+        "published": null,
+        "closed_kind": null,
+        "delivery": {
+          "generation": 0,
+          "active": false
+        },
+        "retired_header": null
+      },
+      "status": "Journey saved 2008 bytes to C:\\re\\zlato2re\\runs\\iteration2459-c415\\widget-saved.journey"
+    },
+    {
+      "name": "mutated",
+      "snapshot": {
+        "identity": {
+          "level": "l3_3",
+          "target": [
+            173,
+            152
+          ],
+          "area_key": "RL_5",
+          "seed": 12345,
+          "person_id": null,
+          "entry_point": {
+            "name": "L3_3_e_L3_1",
+            "x": 157,
+            "y": 38,
+            "direction": 5,
+            "source_level": "l3_1",
+            "script_name": "tg_exit_L3_3.scr",
+            "target_level": "L3_3"
+          },
+          "policy": "PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed."
+        },
+        "source_snapshot": {
+          "identity": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+          "derived_identity": "18ed855047dc0946287684d29fb5be45276cb119d75f2e4773ee86361727f8a1",
+          "save_identity": {
+            "number": 3,
+            "file_name": "slot3.sav",
+            "area_key": "L3_1",
+            "user_name": "Cergx",
+            "caption": "Ра-город - Златогорский район",
+            "row_tag": "",
+            "saved_time": [
+              2025,
+              2,
+              3,
+              9,
+              5,
+              37
+            ],
+            "resolution_count": 10
+          },
+          "file_name": "slot3.sav"
+        },
+        "checkpoint_identity": {
+          "level": "l3_3",
+          "target": [
+            173,
+            152
+          ],
+          "area_key": "L3_1",
+          "seed": 12345
+        },
+        "resumed": true,
+        "walker": {
+          "level": "l3_3",
+          "x": 2022,
+          "y": 1318,
+          "start": [
+            2208,
+            576
+          ],
+          "step": 12
+        },
+        "page": null,
+        "replies": [],
+        "committed_overrides": {
+          "result": 0.0,
+          "shantazhist_povtor": 3.0
+        },
+        "quest_requests": [],
+        "current_owner": null,
+        "party": null,
+        "party_result": null,
+        "script_owners": {},
+        "calculated_diary": null,
+        "calculated_diary_rows": [],
+        "last_reply": null,
+        "published": null,
+        "closed_kind": null,
+        "delivery": {
+          "generation": 0,
+          "active": false
+        },
+        "retired_header": null
+      },
+      "status": "Journey step (1,0): Walker: x=2022 y=1318 cell=168,146 blocked=False nearest=L3_1.P333_Shantagist1@173,152 distance=6"
+    },
+    {
+      "name": "wrong_path",
+      "snapshot": {
+        "identity": {
+          "level": "l3_3",
+          "target": [
+            173,
+            152
+          ],
+          "area_key": "RL_5",
+          "seed": 12345,
+          "person_id": null,
+          "entry_point": {
+            "name": "L3_3_e_L3_1",
+            "x": 157,
+            "y": 38,
+            "direction": 5,
+            "source_level": "l3_1",
+            "script_name": "tg_exit_L3_3.scr",
+            "target_level": "L3_3"
+          },
+          "policy": "PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed."
+        },
+        "source_snapshot": {
+          "identity": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+          "derived_identity": "18ed855047dc0946287684d29fb5be45276cb119d75f2e4773ee86361727f8a1",
+          "save_identity": {
+            "number": 3,
+            "file_name": "slot3.sav",
+            "area_key": "L3_1",
+            "user_name": "Cergx",
+            "caption": "Ра-город - Златогорский район",
+            "row_tag": "",
+            "saved_time": [
+              2025,
+              2,
+              3,
+              9,
+              5,
+              37
+            ],
+            "resolution_count": 10
+          },
+          "file_name": "slot3.sav"
+        },
+        "checkpoint_identity": {
+          "level": "l3_3",
+          "target": [
+            173,
+            152
+          ],
+          "area_key": "L3_1",
+          "seed": 12345
+        },
+        "resumed": true,
+        "walker": {
+          "level": "l3_3",
+          "x": 2022,
+          "y": 1318,
+          "start": [
+            2208,
+            576
+          ],
+          "step": 12
+        },
+        "page": null,
+        "replies": [],
+        "committed_overrides": {
+          "result": 0.0,
+          "shantazhist_povtor": 3.0
+        },
+        "quest_requests": [],
+        "current_owner": null,
+        "party": null,
+        "party_result": null,
+        "script_owners": {},
+        "calculated_diary": null,
+        "calculated_diary_rows": [],
+        "last_reply": null,
+        "published": null,
+        "closed_kind": null,
+        "delivery": {
+          "generation": 0,
+          "active": false
+        },
+        "retired_header": null
+      },
+      "status": "Journey load refused: [Errno 2] No such file or directory: 'C:\\\\re\\\\zlato2re\\\\runs\\\\iteration2459-c415\\\\missing.journey'"
+    },
+    {
+      "name": "loaded",
+      "snapshot": {
+        "identity": {
+          "level": "l3_3",
+          "target": [
+            173,
+            152
+          ],
+          "area_key": "RL_5",
+          "seed": 12345,
+          "person_id": null,
+          "entry_point": {
+            "name": "L3_3_e_L3_1",
+            "x": 157,
+            "y": 38,
+            "direction": 5,
+            "source_level": "l3_1",
+            "script_name": "tg_exit_L3_3.scr",
+            "target_level": "L3_3"
+          },
+          "policy": "PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed."
+        },
+        "source_snapshot": {
+          "identity": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+          "derived_identity": "18ed855047dc0946287684d29fb5be45276cb119d75f2e4773ee86361727f8a1",
+          "save_identity": {
+            "number": 3,
+            "file_name": "slot3.sav",
+            "area_key": "L3_1",
+            "user_name": "Cergx",
+            "caption": "Ра-город - Златогорский район",
+            "row_tag": "",
+            "saved_time": [
+              2025,
+              2,
+              3,
+              9,
+              5,
+              37
+            ],
+            "resolution_count": 10
+          },
+          "file_name": "slot3.sav"
+        },
+        "checkpoint_identity": {
+          "level": "l3_3",
+          "target": [
+            173,
+            152
+          ],
+          "area_key": "L3_1",
+          "seed": 12345
+        },
+        "resumed": true,
+        "walker": {
+          "level": "l3_3",
+          "x": 2010,
+          "y": 1318,
+          "start": [
+            2208,
+            576
+          ],
+          "step": 12
+        },
+        "page": null,
+        "replies": [],
+        "committed_overrides": {
+          "result": 0.0,
+          "shantazhist_povtor": 3.0
+        },
+        "quest_requests": [],
+        "current_owner": null,
+        "party": null,
+        "party_result": null,
+        "script_owners": {},
+        "calculated_diary": null,
+        "calculated_diary_rows": [],
+        "last_reply": null,
+        "published": null,
+        "closed_kind": null,
+        "delivery": {
+          "generation": 0,
+          "active": false
+        },
+        "retired_header": null
+      },
+      "status": "Journey loaded from C:\\re\\zlato2re\\runs\\iteration2459-c415\\widget-saved.journey"
+    },
+    {
+      "name": "opened",
+      "snapshot": {
+        "identity": {
+          "level": "l3_3",
+          "target": [
+            173,
+            152
+          ],
+          "area_key": "RL_5",
+          "seed": 12345,
+          "person_id": "L3_1.P333_Shantagist1",
+          "entry_point": {
+            "name": "L3_3_e_L3_1",
+            "x": 157,
+            "y": 38,
+            "direction": 5,
+            "source_level": "l3_1",
+            "script_name": "tg_exit_L3_3.scr",
+            "target_level": "L3_3"
+          },
+          "policy": "PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed."
+        },
+        "source_snapshot": {
+          "identity": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+          "derived_identity": "18ed855047dc0946287684d29fb5be45276cb119d75f2e4773ee86361727f8a1",
+          "save_identity": {
+            "number": 3,
+            "file_name": "slot3.sav",
+            "area_key": "L3_1",
+            "user_name": "Cergx",
+            "caption": "Ра-город - Златогорский район",
+            "row_tag": "",
+            "saved_time": [
+              2025,
+              2,
+              3,
+              9,
+              5,
+              37
+            ],
+            "resolution_count": 10
+          },
+          "file_name": "slot3.sav"
+        },
+        "checkpoint_identity": {
+          "level": "l3_3",
+          "target": [
+            173,
+            152
+          ],
+          "area_key": "L3_1",
+          "seed": 12345
+        },
+        "resumed": true,
+        "walker": {
+          "level": "l3_3",
+          "x": 2010,
+          "y": 1318,
+          "start": [
+            2208,
+            576
+          ],
+          "step": 12
+        },
+        "page": 4648,
+        "replies": [
+          4649,
+          4650
+        ],
+        "committed_overrides": {
+          "result": 0.0,
+          "shantazhist_povtor": 3.0
+        },
+        "quest_requests": [],
+        "current_owner": null,
+        "party": null,
+        "party_result": null,
+        "script_owners": {},
+        "calculated_diary": null,
+        "calculated_diary_rows": [],
+        "last_reply": null,
+        "published": {
+          "phrase_key": 4648,
+          "reply_keys": [
+            4649,
+            4650
+          ]
+        },
+        "closed_kind": null,
+        "delivery": {
+          "generation": 1,
+          "active": true
+        },
+        "retired_header": null
+      },
+      "status": "Journey actor (PORT_ONLY) opened page=4648 person=L3_1.P333_Shantagist1 xy=2010,1318"
+    },
+    {
+      "name": "continued",
+      "snapshot": {
+        "identity": {
+          "level": "l3_3",
+          "target": [
+            173,
+            152
+          ],
+          "area_key": "RL_5",
+          "seed": 12345,
+          "person_id": null,
+          "entry_point": {
+            "name": "L3_3_e_L3_1",
+            "x": 157,
+            "y": 38,
+            "direction": 5,
+            "source_level": "l3_1",
+            "script_name": "tg_exit_L3_3.scr",
+            "target_level": "L3_3"
+          },
+          "policy": "PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed."
+        },
+        "source_snapshot": {
+          "identity": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+          "derived_identity": "18ed855047dc0946287684d29fb5be45276cb119d75f2e4773ee86361727f8a1",
+          "save_identity": {
+            "number": 3,
+            "file_name": "slot3.sav",
+            "area_key": "L3_1",
+            "user_name": "Cergx",
+            "caption": "Ра-город - Златогорский район",
+            "row_tag": "",
+            "saved_time": [
+              2025,
+              2,
+              3,
+              9,
+              5,
+              37
+            ],
+            "resolution_count": 10
+          },
+          "file_name": "slot3.sav"
+        },
+        "checkpoint_identity": {
+          "level": "l3_3",
+          "target": [
+            173,
+            152
+          ],
+          "area_key": "L3_1",
+          "seed": 12345
+        },
+        "resumed": true,
+        "walker": {
+          "level": "l3_3",
+          "x": 2010,
+          "y": 1318,
+          "start": [
+            2208,
+            576
+          ],
+          "step": 12
+        },
+        "page": null,
+        "replies": [],
+        "committed_overrides": {
+          "result": 0.0,
+          "shantazhist_povtor": 3.0
+        },
+        "quest_requests": [],
+        "current_owner": null,
+        "party": null,
+        "party_result": null,
+        "script_owners": {},
+        "calculated_diary": null,
+        "calculated_diary_rows": [],
+        "last_reply": 4649,
+        "published": null,
+        "closed_kind": "placed_close",
+        "delivery": {
+          "generation": 2,
+          "active": false
+        },
+        "retired_header": "020000000000000000000000"
+      },
+      "status": "Journey actor (PORT_ONLY) opened page=4648 person=L3_1.P333_Shantagist1 xy=2010,1318"
+    },
+    {
+      "name": "fresh",
+      "snapshot": {
+        "identity": {
+          "level": "l3_3",
+          "target": [
+            173,
+            152
+          ],
+          "area_key": "RL_5",
+          "seed": 12345,
+          "person_id": null,
+          "entry_point": {
+            "name": "L3_3_e_L3_1",
+            "x": 157,
+            "y": 38,
+            "direction": 5,
+            "source_level": "l3_1",
+            "script_name": "tg_exit_L3_3.scr",
+            "target_level": "L3_3"
+          },
+          "policy": "PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed."
+        },
+        "source_snapshot": {
+          "identity": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+          "derived_identity": "18ed855047dc0946287684d29fb5be45276cb119d75f2e4773ee86361727f8a1",
+          "save_identity": {
+            "number": 3,
+            "file_name": "slot3.sav",
+            "area_key": "L3_1",
+            "user_name": "Cergx",
+            "caption": "Ра-город - Златогорский район",
+            "row_tag": "",
+            "saved_time": [
+              2025,
+              2,
+              3,
+              9,
+              5,
+              37
+            ],
+            "resolution_count": 10
+          },
+          "file_name": "slot3.sav"
+        },
+        "checkpoint_identity": {
+          "level": "l3_3",
+          "target": [
+            173,
+            152
+          ],
+          "area_key": "L3_1",
+          "seed": 12345
+        },
+        "resumed": true,
+        "walker": {
+          "level": "l3_3",
+          "x": 2010,
+          "y": 1318,
+          "start": [
+            2208,
+            576
+          ],
+          "step": 12
+        },
+        "page": null,
+        "replies": [],
+        "committed_overrides": {
+          "result": 0.0,
+          "shantazhist_povtor": 3.0
+        },
+        "quest_requests": [],
+        "current_owner": null,
+        "party": null,
+        "party_result": null,
+        "script_owners": {},
+        "calculated_diary": null,
+        "calculated_diary_rows": [],
+        "last_reply": null,
+        "published": null,
+        "closed_kind": null,
+        "delivery": {
+          "generation": 0,
+          "active": false
+        },
+        "retired_header": null
+      },
+      "status": "zlato2re port viewer — l1_3 [CSCRIPT SLICE / CAPTURED CHECKPOINTS]"
+    },
+    {
+      "name": "os_child",
+      "snapshot": {
+        "pid": 6860,
+        "returncode": 0
+      },
+      "status": "Admission: PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\nargv=['C:\\\\re\\\\zlato2re\\\\replay\\\\placed_terminal.py', '--level', 'l3_3', '--x', '173', '--y', '152', '--area-key', 'L3_1', '--walk', '--resume-checkpoint', 'C:\\\\re\\\\zlato2re\\\\runs\\\\iteration2459-c415\\\\widget-saved.journey'] pid=6860 level=l3_3 target=[173, 152] seed=12345\nCommands: a reply key shown on the page, open, dismiss, inspect, exits, travel <target-level> [<script-name>], speakers, speaker <x> <y>, inventory, item <kind> <reference>, trade-find <technical-key>, trade-page <n>, trade-row <n>, party, owners, atlas, restart, save [<path>], checkpoint-info, diary, quest-requests, load <path>, choose <n>, speaker <person-id>, help, quit. EOF closes the session.\nexits/travel use packaged WD_LoadArea edges; travel <target-level> <script-name> selects only the current-level edge whose exact script token (as exits prints it, case-sensitive) AND target both match and uses that edge's own named entry, and refuses a foreign, unknown or mismatched script before any change; each listed travel line is a standalone command, while its indented entry line is metadata; speaker <person-id> publishes the single current-level placement with that exact packaged ID (ambiguous IDs are refused), and speaker <x> <y> remains the advanced coordinate form; both need a closed boundary.\natlas is read-only: packaged region names plus separately keyed level pins; it never maps a region to a level or changes travel.\ninventory/item are read-only and show the live calculated Hero owner, never configured save counts; inventory also publishes that owner's carried total in the native 0.1 kg unit, resolved from each owned record's packaged weight times its amount before anything is printed; owners resolves every stored non-Hero move to its exact packaged technical key, numeric item reference, literal name/description (or a source-backed unavailable field) and recorded amount, read-only and with no NPC-stock, price or native-owner claim.\nexit-point <script-name> <x> <y> queries one authored map pixel against the exact packaged mask under an explicit PORT_ONLY strict-interior/fill-key policy. It is read-only and does not prove native mouse hover.\nexit-select <script-name> <x> <y> rechecks that same point and, only when it is an active mask pixel, invokes the existing staged destination handoff. The source Player need not enter the mask; no movement or native event parity is claimed.\nexit-go <script-name> plans to the exact stored source goal of one outgoing transition script, walks there, refuses if the player cell does not equal the packaged goal, and only then invokes the staged explicit handoff. On the exact l21_2 tg_exit_L10_5.scr cave edge it instead plans to a reachable active mask anchor, validates the actual endpoint as a mask hit, and then hands off. The TDSC stored position is used as a source coordinate; no native trigger extent or radius is claimed. Coordinate-free travel remains diagnostic.\nchoose <n> selects the displayed current-page choice by its 1..N ordinal (the Choices line maps it to the packaged source key); a bare reply key remains the advanced source-key interface.\ntrade-find <technical-key> prints every row of the CURRENT trade request preview whose exact case-sensitive technical id equals the argument, in source order with its original GLOBAL 1-based ordinal, reference, packaged name and raw tuple. Duplicate ids are separate rows, never merged; an exact unmatched key prints an explicit no-match body, while no current preview refuses. It performs no prefix, casefold or fuzzy match, selects nothing and changes no state.\ntrade-page <n> shows one bounded page of the CURRENT trade request preview: the preview prints page 1 with its range and total, and page numbers and row ordinals stay global across pages. It is stateless and read-only and is refused when no preview is current.\ntrade-row <n> shows one exact row of the CURRENT trade request preview by its 1-based source-order ordinal: person, resource member, ordinal, id, reference, packaged name and description and the raw tuple. It is stateless and read-only, selects nothing and is refused when no preview is current.\nrestart is accepted only at a closed boundary: it discards live progress, accepts a fresh opening at the invocation level/target and leaves the checkpoint path and file bytes untouched.\ndiary (no argument) prints only the installed calculated diary state of the last ordinary close: localized root title, value/flag/partition/selector/date and each child title with completed yes/no; an empty state says so. It is PORT_ONLY, not a native Journal, reads installed state rather than converting the carried requests on demand, and is read-only.\nquest-requests (no argument) prints the CURRENT carried authored quest/stage requests in stored order, with a 1-based ordinal, the exact command id/name and both literal arguments (or an explicit absent second argument). It is PORT_ONLY requests, not a native Journal, active/completed quest state or saved checkpoint, and distinguishes the empty ledger from an unsupported record. It is read-only and legal on an open or closed page; it evaluates no page, executes/mutates/deduplicates/reorders no request, changes no admission/path/resumed/page state and writes no file. Extra arguments and malformed records refuse by name.\ncheckpoint-info [<path>] reads the CURRENT checkpoint_path or the explicit read-only path at the original l10_1 commander context (schema3 owner) or the l10_1_4 P551 context (schema9 requests), validates the exact profile against the actual packaged resources and session inputs, and prints the guarded path, schema/profile, payload bytes/SHA256, saved identity and either every stored owner row or every ordered saved request plus committed value as explicitly SAVED, NOT LIVE. It is read-only: it installs no owner/overrides, adopts no path, does not set resumed, executes no request, opens/retires no page and writes no file. An active page, wrong context, extra argument, or missing, corrupt, unsupported, foreign or inaccessible document refuses by name.\nsave [<path>] writes only at a closed boundary; the new path is adopted only after the write succeeds, and bare save keeps using it. At l10_1_4 it writes the bounded P551 request-bearing profile; other contexts keep their guarded profile. quit/EOF never autosave.\nload <path> consumes the complete remaining pathname (matching outer quotes are removed), so internal spaces are path data; unquoted no-space paths keep working.\nA production launch with only --resume-checkpoint adopts the strictly resumed placement as its fresh Restart invocation; any explicit --level/--x/--y/--area-key preserves the prior explicit/default invocation, and an in-session load never rebases it.\nDismiss closes the open page; open re-evaluates the target from the packaged source. With --walk (l10_1, l10_2, l2_1 or l2_2_1) the session starts outside reach with no page; map prints a 13x13 current-footprint view, route <speaker-id> plans a bounded cardinal walk-command route; go <speaker-id> executes the same plan as explicit product movement; walk <dx> <dy> [count] performs bounded PORT_ONLY Player step (optional count 1..256), status prints player cell/nearest, and open resolves only the nearest packaged speaker from live player XY. Remote speaker selection and travel refuse in walk mode; save requires the closed commander, the journey P552 end, the closed Zemfira companion boundary within reach, or the reached palace cave with the ordered P251 requests, and load re-enters a resumed journey at its packaged entry with no page (a companion document keeps the live walker and opens no page); restart returns to the declared start without opening a page.\nWalker: x=2010 y=1318 cell=167,146 blocked=False nearest=L3_1.P333_Shantagist1@173,152 distance=6\nsession> {\"identity\": {\"level\": \"l3_3\", \"target\": [173, 152], \"area_key\": \"RL_5\", \"seed\": 12345, \"person_id\": null, \"entry_point\": {\"name\": \"L3_3_e_L3_1\", \"x\": 157, \"y\": 38, \"direction\": 5, \"source_level\": \"l3_1\", \"script_name\": \"tg_exit_L3_3.scr\", \"target_level\": \"L3_3\"}, \"policy\": \"PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\"}, \"source_snapshot\": {\"identity\": \"b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4\", \"derived_identity\": \"a6223fbdac3fde6b2935deb371046d1783a346555d108b6f1ec4eba67941dd61\", \"save_identity\": {\"number\": 3, \"file_name\": \"slot3.sav\", \"area_key\": \"L3_1\", \"user_name\": \"Cergx\", \"caption\": \"Ра-город - Златогорский район\", \"row_tag\": \"\", \"saved_time\": [2025, 2, 3, 9, 5, 37], \"resolution_count\": 10}, \"file_name\": \"slot3.sav\"}, \"checkpoint_identity\": {\"level\": \"l3_3\", \"target\": [173, 152], \"area_key\": \"L3_1\", \"seed\": 12345}, \"resumed\": true, \"walker\": {\"level\": \"l3_3\", \"x\": 2010, \"y\": 1318, \"start\": [2208, 576], \"step\": 12}, \"page\": null, \"replies\": [], \"committed_overrides\": {\"result\": 0.0, \"shantazhist_povtor\": 3.0}, \"quest_requests\": [], \"current_owner\": null, \"party\": null, \"party_result\": null, \"script_owners\": {}, \"calculated_diary\": null, \"calculated_diary_rows\": [], \"last_reply\": null, \"published\": null, \"closed_kind\": null, \"delivery\": {\"generation\": 0, \"active\": false}, \"retired_header\": null}\nsession> Session closed.\n"
+    }
+  ],
+  "claim": "PORT_ONLY gated Tk schema28 Save/Load/fresh reader"
+}

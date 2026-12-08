@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C376",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C376→C377 transition, aligns STATE and activates C377. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C376 block before begin 2336.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C376.md",
+      "sha256": "b7d362ee1e30dd6409352eccf76acde597a463111e6fb42a7e3468bdfa0ef65d"
+    },
+    {
+      "path": "reviews/archive/RE-C376/task-plan-r2.md",
+      "sha256": "fdb269691c488d467b2b4121d1b564b3203aa610792245d471ad08a34cafafff"
+    },
+    {
+      "path": "reviews/archive/RE-C376/iteration-reports.md",
+      "sha256": "9a0e98172c9d083b46a400618c051d4f62b9b825500d2a789265da4fb9f64f75"
+    },
+    {
+      "path": "reviews/archive/RE-C376/closure.json",
+      "sha256": "b38346ef74a8e0a71c55d1c4794411fd3530a80cb4cc70e88abd12dc0add9502"
+    },
+    {
+      "path": "evidence/product-iteration-2332.json",
+      "sha256": "04c60ccfc069e1959de37fb582f4edc23b5b2a2f60e7e4790aa0136719e7f9f4"
+    },
+    {
+      "path": "evidence/product-iteration-2333.json",
+      "sha256": "88eb7f3ae642a82c766bd740b8c1600cfc7cc0910136f407ab07dd3ea8af5f10"
+    },
+    {
+      "path": "evidence/product-iteration-2334.json",
+      "sha256": "672f7bcbaba99f963473ccc5080e000648539edb90af3d062f287ebee4fb02c1"
+    },
+    {
+      "path": "evidence/product-iteration-2335.json",
+      "sha256": "4fd4ba2e6415769d4c5c9a1537198a4afb9a6e54635ca9fafd11a90008562176"
+    },
+    {
+      "path": "runs/iteration2332-c376/finish-body-r1.md",
+      "sha256": "e34d978e188fe0a106b492cd9065baad2034098bd4f998d601edf7535590cf3c"
+    },
+    {
+      "path": "runs/iteration2333-c376/finish-body-r1.md",
+      "sha256": "0a89fdc7007bc726f994bcfd7d934f0be5d3b341dcfae9e824392b7a88026f4e"
+    },
+    {
+      "path": "runs/iteration2334-c376/finish-body-r2.md",
+      "sha256": "c94fcc490fd39942a6d9ae7c827c8907c8a34aff7dd576ca119a52d1b94a2824"
+    },
+    {
+      "path": "runs/iteration2335-c376/finish-body-r2.md",
+      "sha256": "2de035739b6c845b342c199c1841dadbc80cddf4d158351cef5f7b8b7b3b250b"
+    }
+  ],
+  "required_report_content": [
+    "C376 final r2 CLOSED PARTIAL: four canonical partial starts/reports 2332–2335 at 4/10; link reviews/review-RE-C376.md.",
+    "R1 reused existing Tk [7645,7646] expectations and the schema25 skill. R2 did not invoke the declared window-free fresh-resume or held-Load real-widget children; both starts recorded foreground Orca.",
+    "No production Tk child consumed reply7646; no graphical state-retention or duplicate-open proof was produced. No new executable port behavior or save schema was added.",
+    "C375's prior ordinary-terminal 7646→8390 [7634,7635] child remains accepted PORT_ONLY behavior, but is not production Tk consumption or a complete owner/ledger/unrelated-scalar audit.",
+    "The declared C365-style child excludes foreground/pointer proof, so the Orca refusal did not exercise that route. This was an operational gate/sequencing failure, not evidence that window-free Tk cannot run.",
+    "Parent-recorded evidence2335 reports FINAL_INTERVAL_COMPLETE_GATE_BLOCKED, validator failures0 over2664 files and canonical finish-body SHA e110128341f5439b1a99f35c64fb017b5a05aa29ce5cd7b0758da577f5a96b8f.",
+    "C377 r1/G2/N3 is a distinct successor: bind and play both Commander8390 continuations7634/7635 through distinct ordinary-terminal children from the earned schema25 boundary, with exact effects and no duplicate progression.",
+    "Optimization UNMEASURED; G2/G5 and the whole project remain PARTIAL/incomplete. No graphical, OS-pointer, screenshot/visual, native/captured parity, new schema, C374 retarget, C373 rollback rework, P55/C362/Vega reopen or user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C376-to-RE-C377.json"
+}

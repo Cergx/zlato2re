@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C272",
+  "revision_reviewed": 1,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-11-17T13:15:13.180369+00:00",
+  "method": "Read-only source, canonical artifacts, two target PNGs, hashes and workflow status; no tests/runtime/research/agents/git mutation.",
+  "status_observed": "review_pending",
+  "checks": {
+    "verbatim_preimages_match": true,
+    "start_report_tail_preserved_byte_for_byte": true,
+    "all_started_and_reported_ids_preserved": [
+      2090
+    ],
+    "new_plan_report_metadata_agree": true,
+    "destinations_inside_resolved_project_outside_protected": true,
+    "child_projection_matches_stages": true
+  },
+  "canonical_artifacts": [
+    {
+      "path": "runs/c255-acq-20261117T131214Z-16280-847100/returned-child.json",
+      "sha256": "a9f26b7e6896f3a6bac7ae0c2304e8d890e2f172ab658815b76e0a36acab2fdb"
+    },
+    {
+      "path": "runs/c255-acq-20261117T131214Z-16280-847100/returned-commander-shots/stages.json",
+      "sha256": "b3d7b13e923e077be222e7a97b1e1c301ff7e3b05b22b50d6bad2c0e6fb8c979"
+    },
+    {
+      "path": "runs/c255-acq-20261117T131214Z-16280-847100/returned-a.json",
+      "sha256": "a1d7ba4b01e48911807cdf3996955a9f35822d46c5a71feb23ea49fa478c7963"
+    },
+    {
+      "path": "runs/c255-acq-20261117T131214Z-16280-847100/returned-b.json",
+      "sha256": "1a0af34be5dc6ee636f85fe085459809cf814dc9a138f7b392e7641705fde167"
+    }
+  ],
+  "actual_child_pid": 13404,
+  "reported_child_pid": 20324,
+  "criteria": {
+    "1": "supported PORT_ONLY",
+    "2": "substantive distinct GUI resume/play/readability supported; report PID corrected factually",
+    "3": "partial: A consumed/B watched, selector/session omissions, Save open-page after-pair and target bytes absent"
+  },
+  "optimization": "UNMEASURED",
+  "project_complete": false
+}

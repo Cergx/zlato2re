@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C270",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2085,
+  "review_baseline": 2086,
+  "review_budget": 3,
+  "iteration_range": [
+    2086,
+    2087
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2086,
+    2087
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2086,
+      "iteration_id": "Iteration2086",
+      "cycle_id": "RE-C270",
+      "started_utc": "2026-11-17T12:21:22.706086+00:00"
+    },
+    {
+      "iteration": 2087,
+      "iteration_id": "Iteration2087",
+      "cycle_id": "RE-C270",
+      "started_utc": "2026-11-17T12:34:16.546582+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2086,
+      "iteration_id": "Iteration2086",
+      "cycle_id": "RE-C270",
+      "outcome": "completed",
+      "body_sha256": "8f921dd18f7c1a0d4720f1d00ab423812ce78cf302c473d65e02a52826be2703"
+    },
+    {
+      "iteration": 2087,
+      "iteration_id": "Iteration2087",
+      "cycle_id": "RE-C270",
+      "outcome": "completed",
+      "body_sha256": "20f7c94089e78ac504dfb1609cb35a25ebaf142cc9fa604d8b2a59af033605a6"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [
+    2087
+  ],
+  "final_interval_iteration_ids": [
+    2087
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "PARTIAL: GUI schema13 earned A/B, differing Loads, exact passive distinct resumed companion panel/Party/bounds/reunion/code1/Restart/fresh play supported PORT_ONLY. R2 fixes wrong surface and open-page Save state/target pair. Consumed-A equality at refusal and child boot/scroll edge gates remain unestablished; close now without extension or proof-only successor.",
+  "criteria": {
+    "1": "supported finite PORT_ONLY A/B Save/Load",
+    "2": "substantive resumed panel/state/continued gameplay supported; required per-effect acquisition incomplete",
+    "3": "partial: writer/real-decode immediate retry and named refusal pairs supported; consumed-A bytes checked only after retry"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C270/task-plan-r2.md",
+      "sha256": "91c362520199d65373228ec6968be9ae8c6b9d0c7d026c9982338fd59da69fda"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C270/iteration-reports.md",
+      "sha256": "97a7f073377cc4a2f8bbb93a5f9db5f601f6956e9b190ffffbb152d9a31f00ad"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "reviews/archive/RE-C270/global-plan-before-close.md",
+      "sha256": "5957e524615396d038ba41b856b0cec79343e563af5a37b569989e849b789818"
+    },
+    {
+      "path": "reviews/archive/RE-C270/user-actions-before-close.md",
+      "sha256": "29f14c4ace4121b1330256dd0027fe5df96f790f8eaba41aca2fc89db266fb9c"
+    }
+  ],
+  "review_path": "reviews/review-RE-C270-r2-close.md",
+  "review_sha256": "022b9495090230fdb7c59c9faa40d60c4d1b4fa75e9d29d2ec177e664ed74e03",
+  "verification_path": "reviews/archive/RE-C270/reviewer-verification-r2.json",
+  "verification_sha256": "608b1a8d8fd906cf60e8f3760e0325ebb9731fd0db811afe6cf458e846e04c62",
+  "successor": {
+    "cycle_id": "RE-C271",
+    "revision": 1,
+    "type": "graphical commander debtor return progression",
+    "global_milestone": "G4",
+    "baseline_iteration": 2087,
+    "review_baseline": 2087,
+    "N": 4,
+    "next_iteration": 2088,
+    "review_by": 2091
+  },
+  "frozen_gaps_not_successor_target": true,
+  "recorded_utc": "2026-11-17T12:39:58.064830+00:00"
+}

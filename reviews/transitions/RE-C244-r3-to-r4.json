@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C244-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C244",
+  "next_cycle": "RE-C244",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2022,
+  "review_by_iteration": 2025,
+  "next_iteration": 2023,
+  "current_revision": 3,
+  "next_revision": 4,
+  "baseline_iteration": 2017,
+  "old_review_baseline": 2021,
+  "old_review_budget": 3,
+  "iteration_range": [
+    2018,
+    2022
+  ],
+  "cycle_started_iterations": 5,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "preserved_iterations": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "review_path": "reviews/review-RE-C244-r3.md",
+  "review_sha256": "4986d89bfca941fa5266a44eeb8be8957f9c2a1930b5e6fe945f946d4ab3bdf4",
+  "disposition_path": "reviews/archive/RE-C244/revision3-closure.json",
+  "disposition_sha256": "df5b948d094ef9c673979988d0932a2b762f539c3689520cfeb73b18298ac861",
+  "next_plan_sha256": "456c1dc0a8d1a9541bc05dda6cbca897a9ee6ae204c6e57b9f5b4e2600c829fe",
+  "global_plan_sha256": "bd5eae81bb54d8c7b2aa530742046078cdfb2fe47d08f74d8c5884ff942373c4",
+  "user_actions_sha256": "4b4628c0227ca94dd199376f8b2d42a21138f8dddb2b46d5b0d2890414c4c0b0",
+  "reports_sha256": "fd67b48537b5b17b40ede4f0d230a9278c827f10ce96c06263977573c2c9cc32",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "80e50bb585ccc01534598f15fb367c680179133bdb8a05f2aea0e37dcf6bd297",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C244/task-plan-r3.md",
+      "sha256": "8551bbe538ec99b41d73dcdea5f37059cbdcd0fab991138c7b7ad1e83dd460e5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C244/iteration-reports-before-r4.md",
+      "sha256": "6cc0e7a6e64ea4ea7613fafc0dd23f72d6b08c580e95507d45ddb176a86e72d8"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C244/revision3-closure.json",
+      "sha256": "df5b948d094ef9c673979988d0932a2b762f539c3689520cfeb73b18298ac861"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C244/global-plan-before-r4.md",
+      "sha256": "fe6ed4dc3bb256b2bb2822ff058a0279bd944285c45a85a91b681dcf08e1e4d0"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C244/user-actions-before-r4.md",
+      "sha256": "d0682de925d8e5fabbe37a4fc6e839ba46433c07c893869375e73e381ef4fd10"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C244-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "52f5793aabd8e32221b7ef8b9dd00659fc15c8c5690b63dc6d415d8c147cdf87",
+  "audit_path": "reviews/archive/RE-C244/reviewer-verification-r3.json",
+  "audit_sha256": "f2f94492f1a64f28b8d0f13ceb6056320e6e53e5a5411c1fd9f86d6dbfaee962",
+  "preservation_verified": {
+    "four_archives_byte_identical": true,
+    "all_five_canonical_start_report_suffix_bytes_preserved": true,
+    "history_prior_bytes_preserved_as_suffix": true,
+    "original_acceptance_and_boundaries_byte_identical": true,
+    "plan_reports_metadata_agree": true,
+    "factual_high_water_matches_2022": true,
+    "unowned_files_unchanged": {
+      "AUTONOMOUS_RE_STATE.md": "b9550f19a8ef45654973c07421677c3b5908d8e52898a4b6f7628d2c13b0557d",
+      "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+      "AUTONOMOUS_RE_RESULTS_RU.md": "68980b4bbd187cd2b09c46fcffd597d464100dec0f94df2c12a34220c135c0b5",
+      "reviews/workflow-status.json": "32d68c8133d6ca904a32d0e03a581fac9d0b0588151c21223b5cc27a6cd2ed8a",
+      "replay/placed_session.py": "12d75046279c90aa44080523ca6509dbfd47f6e5d0e9f67a226e4cae1024eea0",
+      "replay/placed_terminal.py": "2d7ffa6880170beebaf26b56225d64c89ec7ae592f747f3f4796b1fd16dcc9b4",
+      "tests/test_native_diary_root_group.py": "433693764f5bdaa29f661ee1aded25cd37a636d5e9a26cdff789cc6af54e8e20",
+      "evidence/product-iteration-2021.json": "e9bd396f7ee182410649f9edfc1db5b7ca067a32150a6f49217b1101d5f3104d",
+      "evidence/product-iteration-2022.json": "d157a59ac4a79db7c4be5318b6ea229a2a48df12b0445ae2d7b794af851e269a"
+    },
+    "preserved_iterations": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "iteration_range": [
+      2018,
+      2022
+    ]
+  },
+  "parent_required": "Verify bridge exact role/identity/success/actual usage/nonempty result; verify-revision; align factual STATE sole NEXT retaining Iteration2022/history/lessons/five starts/late begins and append corrected 2022 observation/Load limits; revise NOT activate. No close/reset/reporter. Receipt does not verify specialist role execution.",
+  "recommended_next": "RE-C244 r4/G1/N3; review2022; next2023, by2025: one output-driven actual-main diary/refusal/retry/Restart/fresh lifecycle; PORT_ONLY.",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C244-r3.md",
+    "reviews/archive/RE-C244/task-plan-r3.md",
+    "reviews/archive/RE-C244/iteration-reports-before-r4.md",
+    "reviews/archive/RE-C244/global-plan-before-r4.md",
+    "reviews/archive/RE-C244/user-actions-before-r4.md",
+    "reviews/archive/RE-C244/revision3-closure.json",
+    "reviews/transitions/RE-C244-r3-to-r4.pre-revision.json",
+    "reviews/archive/RE-C244/reviewer-verification-r3.json",
+    "reviews/transitions/RE-C244-r3-to-r4.json"
+  ],
+  "recorded_utc": "2026-11-15T11:22:40.681770+00:00"
+}

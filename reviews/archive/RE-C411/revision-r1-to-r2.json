@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C411",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "outcome": "R1 earns immediate-position restoration after one real step followed by a returned-false step, same-bound-control retry, and the P333 page1283 to544/close4648/reply4649 lifecycle with shantazhist_povtor=3.0, retained podstrekatel_povtor=3.0 and one tribe relation. Acceptance remains partial: the failing step does not mutate and short-circuits the live blocked predicate; re-open uses a direct observer callback; state preservation is non-vacuous only for absent keys; the test overwrites C405's manifest and records the wrong restored position. Revise the same cycle to prove the live blocked branch and retain a fresh joined artifact.",
+  "baseline_iteration": 2449,
+  "superseded_review_baseline": 2449,
+  "superseded_review_budget": 3,
+  "final_interval_iteration_ids": [2450],
+  "review_baseline": 2450,
+  "review_budget": 2,
+  "iteration_range": [2450, 2450],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2450],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2450": "partial"
+  },
+  "archives": {
+    "task_plan": "reviews/archive/RE-C411/task-plan-r1.md",
+    "task_plan_sha256": "83b6b689b3b7b483215d8aa3e590204a3c3b80cb594c299361b24eaa62d6ee64",
+    "reports": "reviews/archive/RE-C411/iteration-reports-r1.md",
+    "reports_sha256": "a40b7500c14a42a0653caacf71f5b044d471a85a4f5be214c88ae09f9e0d2470"
+  },
+  "evidence": [
+    {
+      "path": "evidence/product-iteration-2450.json",
+      "sha256": "5da82945cccf2bf5562d06a4f1c76f8b1306f6643668690da5ed93541e9051f5"
+    },
+    {
+      "path": "runs/iteration2450-c411/finish-body.md",
+      "sha256": "37fd8a11a8a55b9508043bbcd9c6108b4ba421d14dd66c11dd897dde265fcc30"
+    },
+    {
+      "path": "replay/input_play.py",
+      "sha256": "7fde05f7d1fa10bd02f8d4deb0db75621ce73e906446d6f7d9357e7c4b2c2124"
+    },
+    {
+      "path": "tests/test_c395_destination_context.py",
+      "sha256": "a38d8e0b1ffb12a0aa9453a1a300c6b6c05a2fd1b3d535ebd02d37a1de6ad953"
+    },
+    {
+      "path": "reviews/archive/RE-C411/iteration2441-c405-manifest-overwritten-by-2450.json",
+      "sha256": "4132aa4fa9ffb8aee372d5f9aee5fad3ae9db91fc4148526d93d0f01b8b16427"
+    }
+  ],
+  "artifact_correction": {
+    "path": "runs/iteration2441-c405/manifest.json",
+    "c405_reporter_expected_sha256": "8239a4cf519598487267cafa7db15f148f0096f82c3876795ffdafa6a3f0db15",
+    "observed_sha256": "4132aa4fa9ffb8aee372d5f9aee5fad3ae9db91fc4148526d93d0f01b8b16427",
+    "original_bytes_available": false,
+    "disposition": "Preserve the observed overwritten bytes under reviews/archive/RE-C411 and disclose the stale C405 reporter-input pin. Do not reconstruct the original or redispatch acknowledged reporting."
+  },
+  "first_missing_predicate": "The second fault call returns False before moving, so the live Player.blocked predicate is not evaluated after a mutating step. The test proves returned-false rollback only.",
+  "successor": {
+    "cycle_id": "RE-C411",
+    "revision": 2,
+    "global_milestone": "G2",
+    "N": 2,
+    "baseline_iteration": 2449,
+    "review_baseline": 2450,
+    "next_iteration": 2451,
+    "review_by_iteration": 2452,
+    "coherent_outcome": "Prove a real second-step mutation followed by the live blocked predicate, immediate pre-step rollback and same-control retry; use bound P re-open; join actual present/absent state and the full movement/dialogue/UI/teardown/provenance artifact at a fresh C411 path; run focused affected checks."
+  },
+  "review_path": "reviews/review-RE-C411-r1.md",
+  "review_sha256": "f3c5f2dc627bc96a844f8caba31c45291c3aecc8c26d9dff737ab5f0f3b65c14",
+  "pre_revision_path": "reviews/transitions/RE-C411-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "067b0bf8103e90713b307035e118528ef868eb7ef6050b263b6c1994a33f4ab5",
+  "reporter_required": false,
+  "reports_reset": false
+}

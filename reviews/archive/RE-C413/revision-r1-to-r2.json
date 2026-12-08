@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C413",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "outcome": "R1 admits the exact l3_1/tg_exit_L3_3.scr -> l3_3 tuple, refuses a wrong script before destination install, walks 91 ordinary steps to P333, opens page4648 twice and prints one tribe-relation record on each reply4649 close. Acceptance remains partial: walk_travel does not require the L3_1 source context or validate the L3_3_e_L3_1(157,38,5) entry triple, and the recorded default RL_5/slot1 child never executes page1283 to544/close with shantazhist_povtor=3.0. The test hardcodes action labels and lacks refusal/dialogue state pairs, blocked-entry and Restart evidence. Revise the same cycle to harden the existing admission boundary and complete the real emitted-page consumer artifact.",
+  "baseline_iteration": 2452,
+  "superseded_review_baseline": 2452,
+  "superseded_review_budget": 3,
+  "final_interval_iteration_ids": [2453],
+  "review_baseline": 2453,
+  "review_budget": 2,
+  "iteration_range": [2453, 2453],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2453],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2453": "partial"
+  },
+  "archives": {
+    "task_plan": "reviews/archive/RE-C413/task-plan-r1.md",
+    "task_plan_sha256": "07c055d80e25caa9ca8ca6eee7eb3695578cdfa9f44725932f87fc0bae0463cb",
+    "reports": "reviews/archive/RE-C413/iteration-reports-r1.md",
+    "reports_sha256": "0a4b733b98a71c75870d75ce3a7a9a921ce3b5bce1d51794a26ce5b530e86cae"
+  },
+  "evidence": [
+    {
+      "path": "evidence/product-iteration-2453.json",
+      "sha256": "ccaac08d28732256d3fca788e45103873c7f8a7da747499972ee62503a4d87ad"
+    },
+    {
+      "path": "runs/iteration2453-c413/finish-body.md",
+      "sha256": "d7788efb26513c61b17fa85884b8f30d7d159f22ada1cfe5d1065d7b8c7c8476"
+    },
+    {
+      "path": "runs/iteration2453-c413/manifest.json",
+      "sha256": "dfd479b18687efd9871cec7f25df1f740abf7c90a6d1263a1c1335722a6d35d0"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "05247510a8e7eac3a243ab98e3f2eba5b235e9d9e1af6f84d2c458e6448cf3a3"
+    },
+    {
+      "path": "replay/travel.py",
+      "sha256": "30fcc95ae483bbd3426ec9e854cb6ed53797bc1339629317fe9bcbed95d1f29a"
+    },
+    {
+      "path": "replay/walk_admission.py",
+      "sha256": "e52fc358197396e79077b7b77ae4553083f4e4ede6afd609bbe1e61166e11140"
+    },
+    {
+      "path": "tests/test_c413_ordinary_walk_p333.py",
+      "sha256": "c994a6dcb9348635862d613cf6bc1a66442821f753077863e48e830cb907f1c4"
+    }
+  ],
+  "artifact_correction": {
+    "path": "runs/iteration2453-c413/manifest.json",
+    "sha256": "dfd479b18687efd9871cec7f25df1f740abf7c90a6d1263a1c1335722a6d35d0",
+    "correction": "The child stdout reports the exact entry, 91-step arrival, two page4648 opens and one tribe-effect record on each reply4649 close. The structured observed entry/steps/page/reply/effect fields are hardcoded by the test rather than parsed from the child. The artifact has no refusal-boundary or dialogue before/after state pairs, blocked-entry or Restart evidence, resource hashes, stream hashes or complete product hashes. Preserve the artifact and immutable finish body unchanged."
+  },
+  "first_missing_predicate": "walk_travel does not require area_key L3_1 or validate the destination entry name/coordinates/direction before mutation. The recorded default RL_5/slot1 child is wrongly admitted for the exact L3_1 incoming context and starts at page4648 because the close is already committed; page1283 to544/close with shantazhist_povtor=3.0 is not executed.",
+  "successor": {
+    "cycle_id": "RE-C413",
+    "revision": 2,
+    "global_milestone": "G2",
+    "N": 2,
+    "baseline_iteration": 2452,
+    "review_baseline": 2453,
+    "next_iteration": 2454,
+    "review_by_iteration": 2455,
+    "coherent_outcome": "Require the L3_1 source context and exact L3_3_e_L3_1(157,38,5) entry at the existing walk-admission boundary, then drive the real ordinary walk child with --area-key L3_1 through emitted page1283 to544 close/reopen4648/reply4649. Prove shantazhist_povtor=3.0, one relation record on the final close, same-receiver wrong-script refusal/valid retry, wrong-area and blocked-entry pre-mutation refusals, page-free Restart at the declared fresh origin, complete present/absent state pairs and a fresh joined child/movement/source/resource artifact. Reuse the existing strict handoff validator and bounded planner; no new pathfinder, teleport, save schema, generalized travel, native arm or source framework."
+  },
+  "review_path": "reviews/review-RE-C413-r1.md",
+  "review_sha256": "2a70d233b719b322f3255ad0ebafe4a63990b548e896630e4221ff483dd21ecf",
+  "pre_revision_path": "reviews/transitions/RE-C413-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "f79d956e7549f9074923d1422b3f86eae6a0c0df0a1b659473e47d1b46814836",
+  "reporter_required": false,
+  "reports_reset": false
+}

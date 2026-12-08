@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C398",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the RE-C398-to-RE-C399 transition, aligns STATE and activates RE-C399. Supply a fresh parent-clock recorded_utc; verify and acknowledge the RE-C398 block before begin2417.",
+  "inputs": [
+    {"path": "reviews/review-RE-C398-r1.md", "sha256": "0490396dd60e0ec2046d6f99df21f854f0de30bd023ee94cd8621da93a497e61"},
+    {"path": "reviews/archive/RE-C398/task-plan-r1.md", "sha256": "3368a6643accf2210d330da3432aed16370c4ba126ed4a6e44b994ede6e4be17"},
+    {"path": "reviews/archive/RE-C398/iteration-reports-r1.md", "sha256": "a67e218a7533e2062a87c80bc19c39ac827abd60282cf31b5df3d7cc71968265"},
+    {"path": "reviews/archive/RE-C398/closure.json", "sha256": "365db43699784636b8c12a6b1007d8372894a80bf452448a77ce168b6522f005"},
+    {"path": "evidence/product-iteration-2414.json", "sha256": "0ea7f77e3bba17e1ac0b93a502d7dcb17b6e18dd5788ea286acd2982c861a7c7"},
+    {"path": "evidence/product-iteration-2415.json", "sha256": "587cd5e19403964dbe397af02a9c92187ed8c8a7f97e49a78902e29160f2923c"},
+    {"path": "evidence/product-iteration-2416.json", "sha256": "a4fd1a01300c870d2ec57a1d5b4dda047dcf37ebfa7c5d947f61855326da54dc"},
+    {"path": "runs/iteration2414-c398/finish-body-r1.md", "sha256": "fdbe8aef8b666dc21c5782505d23c694fbe9cfd432196d2ee0b03ad6fe3d654a"},
+    {"path": "runs/iteration2415-c398/finish-body-r2.md", "sha256": "8582894ceb3b8357d639242ac80c58aade2c9bf6575836dd546fb3057d15e627"},
+    {"path": "runs/iteration2416-c398/finish-body-r3.md", "sha256": "c69425c462eb21a6f9cf2f9620c53619e15ef6717c9eeb06364c3fb82cd674a0"},
+    {"path": "runs/iteration2416-c398/manifest.json", "sha256": "1f1c08e77a444edc7762bfa9fbd11d182aae50095b5d2cf8aa0e6bf43f305730"},
+    {"path": "tests/test_c398_target_path.py", "sha256": "cbe0f8031c465044d67597c000af7011ca9c4d48c44f14a1e68ce9d5faa95cd8"},
+    {"path": "tests/test_c398_fault_provenance.py", "sha256": "06b2cef02966708d9e2f67e2869fb5e3262244f6ad97501f4e76f7e5d0abbf1c"},
+    {"path": "tests/test_c395_destination_context.py", "sha256": "162204e4991a5e6205af54859e2a97533a56105d540f8989b0a464d5a2f12697"},
+    {"path": "tests/test_c396_l3_2_producer.py", "sha256": "6dd48b18591343ef539b630e39418c921f17c465127e0730a8b59064aeb890cf"},
+    {"path": "replay/input_play.py", "sha256": "f86a31e249aa2e4e9cfe8c9172346849046bee2dc558583d2eb02c0adaceaf96"},
+    {"path": "replay/walk_admission.py", "sha256": "50035c2217b23f71e01257a846f90476cbc5ed03dff0ef43c297109797718062"}
+  ],
+  "required_report_content": [
+    "RE-C398 final r1 CLOSED PARTIAL (PORT_ONLY): canonical partial starts/reports2414–2416 at3/10; final interval2414–2416,3/3; link reviews/review-RE-C398-r1.md. No failed, interrupted or unfinished start remains; seven unused ceiling starts do not transfer.",
+    "C398 added replay.walk_admission.l32_target_path: bounded footprint BFS from exact L3_2_e_L3_1 (24,154,7) to named p344 (110,85), with a 127-step path and15436 visited in supplied evidence. Unknown-target and blocked-start controls exist; blocked-goal and adjacent-packaged-target controls are not independently exercised.",
+    "The target-aware function is exposed only via PORT_INSTALL_OBSERVER. The real Run button and Return/R path still invoke the old nearest-placement approach. The callback directly assigns Player coordinates including path[0], so C395's prior step is reset; it does not perform ordinary current-Player movement.",
+    "The callback publishes page16871 and selects reply2803; placed_close records podstrekatel_povtor=3.0. The non-PlacedSession handler does not commit that write to current-area state, and committed_overrides remains null. Initial item=1.0 is evaluator metadata, not a Hero inventory delta.",
+    "Final faults cover stale-scene walk refusal and missing area-input open refusal only. Wrong target/seed/text/session identity, stale-walk same-action retry and published-page missing-input preservation are absent. The manifest has PID/argv/actions/snapshots and one hash set, but no stdout/stderr streams, explicit distinct-child relationship or pre/post hash pairs.",
+    "Recorded focused results: target-path3 tests OK1.276s; C395 widget1 test OK8.474s; C398 fault/provenance1 test OK7.325s. Reviewer ran no tests/build/game/debugger/input/capture. Assignment context HEAD73964a5ce6; evidence validator0 failures over2745 files as supplied.",
+    "RE-C399 r1/G2/N2 is the successor: baseline/review baseline2416, next2417, review by2418. Bind the real production p344 action, plan from the actual current Player, use Player.step with blocked rechecks, atomically commit exact podstrekatel_povtor=3.0, then prove full refusal/retry and child/stream/pre-post provenance acceptance.",
+    "Native T38 provider +0x08 invocation, controlled-Client identity and native/captured/graphical parity remain open and parked. No native launch/debugger/UAC wait, new save schema, generalized travel, second dialogue driver, installed quest/Diary, P55/Vega/Konal, commerce, combat or whole-game completion. Optimization UNMEASURED. No user action is required."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C398-to-RE-C399.json"
+}

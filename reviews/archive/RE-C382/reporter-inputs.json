@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C382",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C382→C383 transition, aligns STATE and activates C383. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C382 block before begin 2363.",
+  "inputs": [
+    {"path": "reviews/review-RE-C382-r1.md", "sha256": "9433795a08f6ade0503fc1398e72fddcdd648d06935d018e714271f87eabcf2f"},
+    {"path": "reviews/archive/RE-C382/task-plan-r1.md", "sha256": "3a9fdfb3667a01c609c78155aa2146eb1f59254876f1c8b961524c38093bc66f"},
+    {"path": "reviews/archive/RE-C382/iteration-reports-r1.md", "sha256": "4bd1698734b89220952ad1991f37361f4306226b18541c361fba2e0c738aa610"},
+    {"path": "reviews/archive/RE-C382/closure.json", "sha256": "cf102bac88a309df447db1e928e1ba1ba0b8daa2f1ba0b07441ae3be3dd554f6"},
+    {"path": "evidence/product-iteration-2360.json", "sha256": "0d5b92370ee0f3497703c07337c2a74ac29e61a858fa37f5505c1148d56aa6b1"},
+    {"path": "evidence/product-iteration-2361.json", "sha256": "22089a185c56468042127e326b94e4a56e636128def9b92293db920409e869fe"},
+    {"path": "evidence/product-iteration-2362.json", "sha256": "ffe8fc726780dda030c0eca7b165c98f1e83ed5f769d6884f2e4a4ebe62c720d"},
+    {"path": "runs/iteration2360-c382/finish-body-r1.md", "sha256": "f406825523d9aa9d0a532f1c2c600f527aabf09c6ae61e6ca60866cf2b1ecf4c"},
+    {"path": "runs/iteration2361-c382/finish-body-r1.md", "sha256": "3bc5e0d929fea7ab154fb56a845cee7ec9ff11a9fcfb56dd280a5ac78f76403e"},
+    {"path": "runs/iteration2362-c382/finish-body-r1.md", "sha256": "537eaf942617a9f5c15e9094ae36c15ba2654e27aaea75159604b3eb2261bc07"},
+    {"path": "runs/iteration2361-c382/reply12873-source-join.json", "sha256": "0236087f2414366cb5d40a516a95e4796c9060ed66bca0fd1bf8f8c33a585394"}
+  ],
+  "required_report_content": [
+    "RE-C382 final r1 CLOSED PARTIAL: three canonical partial starts/reports 2360–2362 at 3/10; final interval 2360–2362, 3/3; link reviews/review-RE-C382-r1.md.",
+    "From earned paid2, an ordinary child reached live P251 page13510 [13508,12873] and executed reply12873. Exact member SHA 5bda4574 binds LastAnswer==12873 nodes657–665 to D_CLOSE_DIALOG(0), with D_SAY13503 and D_PLAY_SOUND positive controls.",
+    "The result was closed_without_page with shared delivery retired and last_reply12873. Walker, L06=41/L11=2/L12=2/L13=1, Hero 812x995+532x1, sole P543 MON5, ordered requests, script owners, party and Diary were retained; no page/item/scalar/request mutation followed.",
+    "No new production gameplay, Save/Load profile, graphical writer, native/captured parity, Vega/Konal, amulet, quest installation or commerce was added. Focused 29 tests passed in 168.257s; optimization UNMEASURED.",
+    "C382 is not extended or renamed. RE-C383 r1/G5/N3 is a distinct persistence outcome: one exact post-12873 palace-cave checkpoint, held/fresh resume and production Journey continuation without duplicate progression.",
+    "Parent-recorded final evidence: HEAD 5a9b390a0a, validator failures 0 over 2691 files, canonical stripped-text finish-body SHA 714e6471033815d1d6c20b98388b27f161a456529f6f31a15bf18a4cdca1f675.",
+    "G4/G5 and the whole project remain PARTIAL/incomplete. No user action is required."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C382-to-RE-C383.json"
+}

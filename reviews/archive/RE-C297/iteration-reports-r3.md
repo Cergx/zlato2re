@@ -1,0 +1,38 @@
+<!-- re-reports {"cycle_id":"RE-C297","revision":3,"review_baseline":2150,"N":1,"latest_review":"reviews/review-RE-C297-r2.md"} -->
+
+# Active autonomous RE iteration reports
+
+RE-C297 r3/G5/N1 — Load during an active selected exit approach;
+baseline2148, review baseline2150, next/review by2151 before2152.
+
+<!-- re-start {"iteration": 2149, "iteration_id": "Iteration2149", "cycle_id": "RE-C297", "started_utc": "2026-11-18T14:51:59.919348+00:00"} -->
+
+<!-- re-report {"iteration": 2149, "iteration_id": "Iteration2149", "cycle_id": "RE-C297", "outcome": "completed", "body_sha256": "bc4ba3db8b747701d71f2a99e09bb1fd615e76a85b72bd548458a749ed0b15cc"} -->
+# Iteration2149 — Load during an active exit approach
+
+A valid schema16 forward l1_2 file was loaded through the panel; `tg_exit_L1_1.scr` Approach reached MOVING index31 at3954,847 with a live callback. The old Load control refused with `stop the active ground route first` and kept the same token (`c297-prefix.json` SHA `79cd52bb…`).
+
+`journey_load` now allows MOVING only for an `exit` token; other kinds keep the refusal. A one-shot compose failure during Load while MOVING restored the real callable before raising, left the status refusal, same token/index31/`after_id`/XY3954,847 and identical file bytes. The untouched token advanced to index62 on its next callback. The identical retry, still MOVING, installed schema16 entry `L1_2_e_L1_3` at Player3846,583, retired that token once with reason `loaded`, and no further step or l1_1 handoff occurred past the old deadline. Actual priest page5224 reply was consumed; owner812/1000+1019/1, Kotar1/MainQuest1, two requests and diary482 remained. Artifact `c297-exit-load.json` SHA `d3b04b8d…`.
+
+Pre-change run OK96.032s; fixed run OK117.024s. PORT_ONLY; C285 fixture reused; no native or whole-G5 claim. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2150, "iteration_id": "Iteration2150", "cycle_id": "RE-C297", "started_utc": "2026-11-18T15:19:34.327928+00:00"} -->
+
+<!-- re-report {"iteration": 2150, "iteration_id": "Iteration2150", "cycle_id": "RE-C297", "outcome": "completed", "body_sha256": "ed69d64328ffbfbc37f6ef595a18e7f14b74f2d0e23851124090a244d3ca914f"} -->
+# Iteration2150 — Refusal frame and callback retirement joins
+
+The exit-approach Load fault now compares the complete inspect snapshot, the RGBA image bytes and the selected exit choice before/after the refusal, along with the same token, `after_id`, index31 and XY3954,847; all are unchanged and the valid file bytes match. After the token advances to index62, the retry loads `L1_2_e_L1_3` at3846,583 and Tk's `after info` for the old id raises `TclError`, proving the pending callback was removed. There is exactly one `stop` event with reason `loaded`, no further index change and no l1_1 handoff. Diary rows include key482, title `Дорога в Марвию`, and child483; owner/committed/requests and priest5224 reply remain.
+
+Artifact `c297-exit-load.json` SHA `a0440f28…`; fixed run OK116.955s. Test-only r2; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2151, "iteration_id": "Iteration2151", "cycle_id": "RE-C297", "started_utc": "2026-11-18T15:30:17.347685+00:00"} -->
+
+<!-- re-report {"iteration": 2151, "iteration_id": "Iteration2151", "cycle_id": "RE-C297", "outcome": "completed", "body_sha256": "5bbd9206fda3b91d04a51f6bd9b1a316185f4998cef61ae106641fd75ca73eda"} -->
+# Iteration2151 — Retry-boundary timer and immediate progress
+
+The pending `after_id` is now captured at the actual retry while the exit route is still MOVING (after its legitimate callback advance), not the already-fired fault timer. After the successful Load, Tk's `after info` for that exact id raises `TclError`; the token has one `stop` event with reason `loaded`. Immediate loaded progress records diary row482/title, child483, two requests, owner/committed; post-priest progress equals that immediate snapshot. The token index advances31→62 then stops with no further step or l1_1 handoff.
+
+Artifact `c297-exit-load.json` SHA `f84c5e80…`; run OK116.621s. Test-only r3; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
+<!-- /re-report -->

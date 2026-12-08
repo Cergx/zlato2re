@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C297",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2148,
+  "old_review_baseline": 2148,
+  "old_review_budget": 3,
+  "review_baseline": 2149,
+  "review_budget": 2,
+  "iteration_range": [2149, 2149],
+  "interval_iterations": [2149],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2149],
+  "outcomes": {"2149":"completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The ordinary moving-exit Load and priest continuation work PORT_ONLY. Original criteria 2–3 still need frame/progress/selection equality at refusal, the immediate full installed progress and rows, and a join from the actual pending Tk timer to its retirement. Isolate the forward fixture route; no guardian/return replay or new checkpoint behavior.",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C297/task-plan-r1.md","sha256":"90b488a248c5d954db00b11c20d2b028555b14fb82fcf668008e1729af80d51b"},
+    {"kind":"reports","path":"reviews/archive/RE-C297/iteration-reports-r1.md","sha256":"c361d2e3fddf83ad54f7cafca3a64b4621ced7e7f0486fc9c3f7a8c11a35663d"}
+  ]
+}

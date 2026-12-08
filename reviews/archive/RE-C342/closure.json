@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C342",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2222,
+  "review_baseline": 2222,
+  "review_budget": 4,
+  "iteration_range": [2223, 2223],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2223],
+  "final_interval_iteration_ids": [2223],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "outcomes": {"2223": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: the exact paid cave-side Commander phases now save, load and play through the matching replies. Held XY restoration lacks a distinguishing position contrast and the required desktop envelope was not established.",
+  "criteria": {
+    "1": "Supported: paid cave return, both closed schema22 Saves with exact identity/XY/origin/owner/recipient and packaged P543/P540 pins, and actual 7651 without another payment or item/quest effect.",
+    "2": "Partial: contrasting one-read held state Loads and the separate real resume installer work through offered play; all held Load XYs are identical, with no position challenge. No production graphical startup proof for the new paid documents.",
+    "3": "Supported at the exercised boundary: amount4 reaches the named guard, preserving sampled state, selector, photo, markers and rejected bytes; original paid2 loads in the same panel."
+  },
+  "limits": "Generated/invoked Tk, same-process GUI; required foreground/focus/pump envelope not met. No physical-input, native/captured availability, generic debt or world-save claim. C341 schema21 limitations remain. Optimization unmeasured.",
+  "review_path": "reviews/review-RE-C342.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C342/task-plan-r1.md", "sha256": "ac1c909e914079326281c71683454eab331cc4a941c4b7ae91952abbf68a363f"},
+    {"kind": "reports", "path": "reviews/archive/RE-C342/iteration-reports.md", "sha256": "9c33bfe1cbcc4857468c36872e7552760fe53519c64d1cef37df0b069ea27c2d"}
+  ],
+  "successor": {"cycle_id": "RE-C343", "revision": 1, "baseline_iteration": 2223, "N": 4, "type": "Playable palace approach and dialogue", "global_milestone": "G4"}
+}

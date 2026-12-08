@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C389",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2388,
+  "old_review_baseline": 2388,
+  "old_review_budget": 3,
+  "review_baseline": 2389,
+  "review_budget": 3,
+  "iteration_range": [2389, 2389],
+  "interval_iterations": [2389],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2389],
+  "outcomes": {"2389": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The exact packaged pass writer is P252, not D551/Grimhild. The ordinary paid2 child reached l10_2_1 but its first P252 cardinal route search exhausted 65536 anchors without proving impossibility. Revise to source-bind P252's placement/pass arm and establish source-valid ordinary reachability before earning and consuming the pass at P253.",
+  "review_path": "reviews/review-RE-C389-r1.md",
+  "review_sha256": "908db608b6f2357688d239a377c726799663d2c2ac163d33536147cee85de78b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C389/task-plan-r1.md",
+      "sha256": "eacc78532ba22a310541b2f138f91aa0e94060a11c99f172a37039cf8c9a1d54"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C389/iteration-reports-r1.md",
+      "sha256": "9bd068bb8f69c791c228fbe3db4ea470c7f12f6dcb93e230369bf2ba05df1104"
+    }
+  ]
+}

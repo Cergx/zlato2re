@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C182",
+  "next_cycle": "RE-C182",
+  "current_revision": 1,
+  "next_revision": 2,
+  "decision": "extend_budget",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "preserved_iterations": [
+    1845,
+    1846,
+    1847
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C182/task-plan-r1.md",
+      "sha256": "f36a30368ec4f6623bcc394439b43c344605783b81ebccc408eab43725ff00d7"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C182/iteration-reports-before-r2.md",
+      "sha256": "099daa573f80624e08b650af0ce9d7074e0bfdf71bfb2fd017cef9874a5001f6"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C182/global-plan-before-r2.md",
+      "sha256": "30819c9d7b2b25ce89f44c14d72eecf82350d6cdd648024609786e687600195b"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C182/user-actions-before-r2.md",
+      "sha256": "2097034aa0d332b30f90714ddeba028c2644b0da47f41e9eac2367c0d866330e"
+    }
+  ],
+  "original_owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f36a30368ec4f6623bcc394439b43c344605783b81ebccc408eab43725ff00d7",
+    "AUTONOMOUS_RE_REPORTS.md": "099daa573f80624e08b650af0ce9d7074e0bfdf71bfb2fd017cef9874a5001f6",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "30819c9d7b2b25ce89f44c14d72eecf82350d6cdd648024609786e687600195b",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "2097034aa0d332b30f90714ddeba028c2644b0da47f41e9eac2367c0d866330e",
+    "AUTONOMOUS_RE_STATE.md": "eb605fc1ba067a3fb2d61c108578e47b996e0eb600e225bb91540e50e4d24c41",
+    "reviews/workflow-status.json": "df0287a16494ac54a7db7919531995ccee5cf8da040cbf034a9dd0d87a5b357f",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+  },
+  "disposition_path": "reviews/archive/RE-C182/revision1-closure.json",
+  "review_path": "reviews/review-RE-C182-r1.md",
+  "review_sha256": "cfbadf628e30c39ba49bce460bf72ed4f98cc80307f134b583113640f498fdc0",
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-08T02:27:14.963880+00:00"
+}

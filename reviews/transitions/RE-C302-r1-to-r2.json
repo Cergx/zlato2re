@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C302-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C302",
+  "next_cycle": "RE-C302",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2166,
+  "review_by_iteration": 2167,
+  "next_iteration": 2167,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2165,
+  "iteration_range": [
+    2166,
+    2166
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2166
+  ],
+  "review_path": "reviews/review-RE-C302-r1.md",
+  "review_sha256": "6d08a077a2ea9f59824ffb2c76e79686e728136e0d96947548804981b10aa4d7",
+  "disposition_path": "reviews/archive/RE-C302/revision1-closure.json",
+  "disposition_sha256": "20330ba6cdcb6e75bffd0e175394ca75b39d23d1fcf50a2d27f23e08509c2f2f",
+  "next_plan_sha256": "5939355b3494887fce70430bc00b0df3883d174e21eb55874346c1e20341adae",
+  "global_plan_sha256": "6bb4f51f47f5abdfa78e715a8e716ecf72b92975b289b1bb3826d9b35d0dc4f6",
+  "user_actions_sha256": "7291b3642f7602e0762a5dacdc4348819a5d25bd0f5f37820fec70481d2e798d",
+  "reports_sha256": "3f4874251fb036ff8c800fd6a95586ec91327bf469cbea2a2fa8aead218e3f4e",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "80775c628d4220721cbe16aa36838be84d98810de6bb1608199309fca9462bff",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C302/task-plan-r1.md",
+      "sha256": "ee9ef276eac38f2c201beba7e33450024e7e2b3de9dfa295d1bdec6841f2ca77"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C302/iteration-reports-r1.md",
+      "sha256": "3075c6980df73a223740cc13c4c20a3d894f8e5abe442196ba298bed4e2efe03"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C302/revision1-closure.json",
+      "sha256": "20330ba6cdcb6e75bffd0e175394ca75b39d23d1fcf50a2d27f23e08509c2f2f"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C302-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "34c16deac5720ba80714880c09c4207d50ab1281138beb94e38cde8023a2adb2",
+  "parent_required": "Verify bridge execution, run verify-revision and revise, and align factual STATE/NEXT before durable begin. No closed-cycle activation, REPORTS reset or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2166 and the completed late-begin record. Sole Current NEXT after revision: RE-C302 r2/G3/N1 — 2167, review by 2167 before 2168: repair out-of-range trade paging and dismissal lifetime in the owned P55 preview; verify on the same route. PORT_ONLY."
+}

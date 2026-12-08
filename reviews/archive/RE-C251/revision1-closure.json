@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C251",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2038,
+  "review_baseline": 2038,
+  "review_budget": 4,
+  "iteration_range": [
+    2039,
+    2039
+  ],
+  "revision_iteration_range": [
+    2039,
+    2039
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2039
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "final_interval_iteration_ids": [
+    2039
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "late_begin_disclosed": true,
+  "durable_starts": [
+    {
+      "iteration": 2039,
+      "iteration_id": "Iteration2039",
+      "cycle_id": "RE-C251",
+      "started_utc": "2026-11-15T22:21:16.162492+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2039,
+      "iteration_id": "Iteration2039",
+      "cycle_id": "RE-C251",
+      "outcome": "completed",
+      "body_sha256": "4c191af78e0c1f47ca6e5eb9a088fee00d95f20528bd72c930c77c465135de81"
+    }
+  ],
+  "next_iteration": 2040,
+  "next_N": 3,
+  "next_review_baseline": 2039,
+  "next_review_by": 2042,
+  "review_path": "reviews/review-RE-C251-r1.md",
+  "review_sha256": "d7f295406a355e563e463757a4c783cf0c939b2013da0a9dd75bb144d0361ece",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C251/task-plan-r1.md",
+      "sha256": "056f041f05ad50d56a987b74cba5000b73cf320cd97332738f4ec787600e20fe"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C251/iteration-reports-before-r2.md",
+      "sha256": "15f2cd3bb3ed7d0e3b8413a3208f22ba3fd43fa9825dc42e6aec7da8711132af"
+    }
+  ],
+  "original_acceptance": {
+    "1": "bounded supported finite schema16 journey",
+    "2": "partial: exact passive startup and full writer/child-close progress/diary join missing",
+    "3": "partial: same-loop retry reached but no played continuation; open-page predicate masked by wrong context and finite named refusals incomplete"
+  },
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-15T22:23:40.241613+00:00"
+}

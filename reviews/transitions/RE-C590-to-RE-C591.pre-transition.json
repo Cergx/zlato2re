@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C590-to-RE-C591",
+  "closed_cycle": "RE-C590",
+  "next_cycle": "RE-C591",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "factual_state_highwater": 2682,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2682,
+    "review_baseline": 2682,
+    "N": 1,
+    "started": [],
+    "reported": [],
+    "unfinished": [],
+    "consumed_game_sessions": 0,
+    "consumed_launch_attempts": 0
+  },
+  "workflow_observation_before_close": {
+    "active_cycle": "RE-C590",
+    "decision": "review_pending",
+    "reporting": null,
+    "prior_result": "One complete RE-C589 result (recorded_utc 2026-12-04T13:56:32Z); no redispatch."
+  },
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C590/task-plan-r1.md",
+    "reviews/archive/RE-C590/iteration-reports.md"
+  ],
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "9afc45e7ab35f84863cd7c5bceb5e07497d66bc73dc5f31b6153318bea99e043",
+    "AUTONOMOUS_RE_REPORTS.md": "d22e98e5eb8c6c68e8e58f3a3da441d82e17417b8770eff234635671d8fc4e1c",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "e3ed41a0ec83350efc9576e175a5d53f8669a2c9908f253ec91f908dbe25c609",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "d28ae09923aa3b0ab6d9cc1ab5b82fe52bba4ff289efb3ea73aa9837a6a5f497",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "4e03ec5d57b316cfddecc279e884bf210881922cddee0d42cbb6cf7b33191c38"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "389b0f8fe49923ba2b3ed9773cf0aad66576ef1fd729553f64f5d62e3953827d",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "351721e79e8d8cc913f7fbb938ea25c9a0e591bd224a0d7c475afe1593ccd1f1",
+    "reviews/workflow-status.json": "c0a6971be7dfcaad4137d4876243abc1f0c17deae9cb2f2480a10f3b9590e111",
+    "runs/iteration2682-c589/setup-c591-assignment.md": "1f021ba13723c1922e5ecb084bf7ca42e73eb7ca0d76cbc7db0ce2cb54efa953"
+  },
+  "history_preimage_length": 2125634
+}

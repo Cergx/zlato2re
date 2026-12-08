@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C400",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies the actual strategist bridge and the transition, aligns STATE/NEXT and activates RE-C401. Supply a fresh parent-clock recorded_utc; verify and acknowledge one RE-C400 result before begin2422.",
+  "inputs": [
+    {"path": "reviews/review-RE-C400-r2.md", "sha256": "9c6566d3e4028df33317292f3ca50b2bdd2ea83e2ea71fb45328a787c19afa30"},
+    {"path": "reviews/archive/RE-C400/task-plan-r2.md", "sha256": "819c953341569867c9d172e07b96ed50d60bed9b27a6b62fcec6c20ca93e8e33"},
+    {"path": "reviews/archive/RE-C400/iteration-reports.md", "sha256": "cd89fb6f471070cb69ecf60a72234a33b57c234e547bf526d8a1e5e8dba8412d"},
+    {"path": "reviews/archive/RE-C400/closure.json", "sha256": "6cdec61addeba16955eba1b8bbac13406525fad2b656445e57a89f0d2596ed16"},
+    {"path": "evidence/product-iteration-2419.json", "sha256": "16c719d47db6057b84a2434800c139b328ae1099b015d450ba26beac12177241"},
+    {"path": "evidence/product-iteration-2420.json", "sha256": "4f1692e6e363dfeef22f86ec8c81e9e88307547b175f9f6ecbb444756d31a1df"},
+    {"path": "evidence/product-iteration-2421.json", "sha256": "9ddfcdc77f510ebeaa1407fb478e89cb526a91416da8e4a32e15ce83b9ffe8aa"},
+    {"path": "reviews/archive/RE-C400/child-manifest-2421.json", "sha256": "4cad82d1d7f165a37713759f0be19c2725308489cdaf0bb388d910a93b297ca1"}
+  ],
+  "required_report_content": [
+    "RE-C400 final r2 CLOSED PARTIAL (PORT_ONLY), canonical partial starts/reports2419–2421, 3/10; link the final review. R1 was superseded, not closed.",
+    "Exact T38 Load plus one production callback sequence reaches p344/page16871/[2803], preserves that page on the named current-area read refusal and retries the same open. Reply2803 commits podstrekatel_povtor=3.0. Re-open produces evaluator write 4.0; 4.0 is not committed, and item=1.0 is not an inventory grant.",
+    "First missing predicate is same-viewer actual Run/Return/R, P and digit control execution: only Load is invoked via its widget, the other calls come from the observer. A distinct child ran five tests (21.106s); actions in its manifest are declared, not observed. Full independent faults, state/read-path provenance and native/captured/graphical parity remain unaccepted.",
+    "Next: RE-C401 binds and implements one playable packaged L3_2 exit after p344, preserving a movable Player and committed 3.0; the reciprocal edge is not presumed. No user action or optimization claim."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C400-to-RE-C401.json"
+}

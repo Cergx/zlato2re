@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C412",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify and activate RE-C413. Parent supplies a fresh recorded_utc; verify and acknowledge one RE-C412 result before begin2453.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C412-r1.md",
+      "sha256": "2730473ba15f87d17808e462b758f4f2a5d05d20c6208a6e782465ee45882b9a"
+    },
+    {
+      "path": "reviews/archive/RE-C412/task-plan-r1.md",
+      "sha256": "8ed9f5846056e518f537c060bf0594e3298fabd5eef1f17e704e7815cd9b72fe"
+    },
+    {
+      "path": "reviews/archive/RE-C412/iteration-reports-r1.md",
+      "sha256": "364632614ceb0a90ca93aeb422cb51eb4ef9160a4306fc0dc3ff948505102569"
+    },
+    {
+      "path": "reviews/archive/RE-C412/closure.json",
+      "sha256": "a2d1a7fd70ee86009a319ca25d50febe502d3bab22f089f4e40ede4dfbfde118"
+    },
+    {
+      "path": "evidence/product-iteration-2452.json",
+      "sha256": "ee0433aa6ff4d2b096f0c7811366c41751c2c4205043923c0c6e83050ce51665"
+    },
+    {
+      "path": "runs/iteration2452-c412/finish-body.md",
+      "sha256": "949976e8076ab9d57aa13c17617194f49a8988516c1d5154b9498b3e1a25355d"
+    },
+    {
+      "path": "runs/iteration2452-c412/manifest.json",
+      "sha256": "70e7582ee9c95d8a9b0d2c771a16b764ea41a2f7f414d8d4c708be351f14595b"
+    },
+    {
+      "path": "runs/iteration2452-c412/stdout.txt",
+      "sha256": "49f0e446335743ce0fc9dd2a31a920d0e77b91dfcfc4ef877cc559ae83e014dc"
+    },
+    {
+      "path": "runs/iteration2452-c412/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/iteration2452-c412/source-reads.txt",
+      "sha256": "a149901a96cacf82138303aefc4917f0fd8b8a01e60f953f0d8f1e2b0912e024"
+    },
+    {
+      "path": "runs/iteration2452-c412/source-resolutions.txt",
+      "sha256": "4593c89b4d60161d78fef3f48312d7833649b876a0c1d762cb5b9d73acaa0a20"
+    },
+    {
+      "path": "tests/test_c409_terminal_acceptance.py",
+      "sha256": "13ace84e26aaea9532eda9b04706af9691e1f288221293923512589ab6368b18"
+    },
+    {
+      "path": "replay/dialogue_entry.py",
+      "sha256": "1df53d41fb09b893d62bfa6329294e7e08f054c0d6741d868423aac627ac2415"
+    },
+    {
+      "path": "replay/placed_session.py",
+      "sha256": "5d91f56cdcda202da0a39c437915e45722078ca8f37f47d7e5a1ba051dbd46ca"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "62e81a4c354e2fec7b6e01cb31cf6decab3a9c6cd43d2a1311487e3cbf33534b"
+    }
+  ],
+  "required_report_content": [
+    "RE-C412 final r1 CLOSED PARTIAL (PORT_ONLY); one canonical partial start/report2452 counts (1/10); link reviews/review-RE-C412-r1.md.",
+    "The real no-area RL_5 terminal logged one configured-save resolution and one payload read, exposed stable save/file/payload/derived identity metadata, refused missing/ambiguous source with identical argv/stdin before any page, and played P284 page12841 to12843/reply13192 close with L93_Navy_Final=1/result=0 then reopened12841. Recorded check: 1 OK2.107s; assignment records commit 8f24216100.",
+    "First missing predicate: source-change runs after P284 has closed and only sets an unused ZLATO2RE_TEST_SOURCE_FAULT=missing flag. It changes no selected save/file/resolver/injected snapshot and forces no configured-source re-read; the test compares identity metadata, not admitted rows/counts/session. Withdraw post-open source-isolation and full-manifest claims. The manifest omits child return codes/PIDs, accepted stdout, structured state/source-change joins, stream hashes and complete product/resource hashes.",
+    "No new gameplay, native/captured/graphical parity, physical input or measured optimization. C407-C412 source-proof fragmentation is parked. RE-C413 r1/G2/N3 selects exact L3_3_e_L3_1 ordinary terminal walking to P333, authored close/reopen4648/reply4649 with one tribe relation and a fresh joined consumer artifact; no native parity, new save schema, generalized travel, P55/Vega/Konal, quest installation, commerce or combat. No user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C412-to-RE-C413.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

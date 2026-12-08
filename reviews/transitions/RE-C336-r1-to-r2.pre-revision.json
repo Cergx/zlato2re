@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_pre_revision_recovery",
+  "cycle_id": "RE-C336",
+  "current_revision": 1,
+  "next_revision": 2,
+  "cycle_closed": false,
+  "review_pending": true,
+  "baseline_iteration": 2215,
+  "review_baseline": 2215,
+  "preserved_iterations": [2216],
+  "task_plan_path": "reviews/archive/RE-C336/task-plan-r1.md",
+  "task_plan_sha256": "fb5382a34640c95b37d8e46fe8673d2626ceec08c394be46369f229d850d798c",
+  "reports_path": "reviews/archive/RE-C336/iteration-reports-r1.md",
+  "reports_sha256": "4b6d631e74bbfc398b3f3bced3d877ef44fa5e3bb405f4318dce5c3c373f1318",
+  "global_plan_sha256": "5adb7b49f4af49007e3b69fd3d226f64519d9f836fa582ffc935e607524c34ef",
+  "user_actions_sha256": "b5e4f1f8fcd96f64ab6b3809a32b90c2d978eb25e66bd49cf0d79dfadd9b0fb2",
+  "history_sha256": "964a0e72d3e458109f46a89dc2eab15e9fbc68ce2bb23b516de854e8a7db5489",
+  "workflow_status_sha256": "b293494b9fc2068ae0b5fbd3bf77af080f06c48e0081a3d506cc724e0c5a5c73"
+}

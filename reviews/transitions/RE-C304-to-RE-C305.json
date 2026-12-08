@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C304-r1-to-RE-C305",
+  "closed_cycle": "RE-C304",
+  "next_cycle": "RE-C305",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C304-r1-close.md",
+  "review_sha256": "406138d85d153b7b3a56745d94d155747efb8f641f79709224951d48abe920f8",
+  "next_plan_sha256": "df14e303763f13fb8a22904dcb405d5cbfd22f6ea68618aebd378fc7aca56b5e",
+  "global_plan_sha256": "712d63a08e8f190e1e438e28089f4a8b8603948999cce5636940e4d3462d1681",
+  "user_actions_sha256": "d05ff869cd377feeb4eda54933f130dffc65413293a3be9c3818e6ebe3b67f3e",
+  "reports_sha256": "a7eefb9cc3ef02dbe31828935e0492b5fa987b3eec56c01c5402de046492c1a6",
+  "closure_path": "reviews/archive/RE-C304/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C304/task-plan-r1.md",
+      "sha256": "65a086148008437f2a6845cb9783d8bb99a08afab9ada95064c609c054ac2153"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C304/iteration-reports.md",
+      "sha256": "24e9c0c7075a650c0f14f1bb2b60dcc47e1443a88928b3d9cac8e3cf9c0a5efb"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C304/closure.json",
+      "sha256": "afe30c4ad548e2a6560655c27e8dea03eae13e9ad3fbcbc2baaa02c730ebcd1c"
+    }
+  ],
+  "iteration_range": [
+    2171,
+    2171
+  ],
+  "preserved_iterations": [
+    2171
+  ],
+  "next_iteration": 2172,
+  "next_review_by": 2174,
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "d6f242ef2807e454a48cc4f876ff98b527ed1bfdfa8e31d0100bc6cb92127d77",
+  "reporter_inputs_path": "reviews/archive/RE-C304/reporter-inputs.json",
+  "reporter_inputs_sha256": "33bb66c29181a0df58437ab9bbbd12cde3c525d6e75ad41525f5fca7a0f1f299",
+  "application": "Default verifies specialist execution and verify-transition, aligns factual STATE, activates C305, then dispatches one verified C304 reporter with fresh recorded_utc and acknowledges before Iteration2172."
+}

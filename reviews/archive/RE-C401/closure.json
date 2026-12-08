@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C401",
+  "final_revision": 6,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "bounded_return_observed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2421,
+  "review_baseline": 2427,
+  "review_budget": 1,
+  "iteration_range": [
+    2422,
+    2428
+  ],
+  "counted_iterations": 7,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 3,
+  "cycle_started_iteration_ids": [
+    2422,
+    2423,
+    2424,
+    2425,
+    2426,
+    2427,
+    2428
+  ],
+  "final_interval_iteration_ids": [
+    2428
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2422": "partial",
+    "2423": "partial",
+    "2424": "partial",
+    "2425": "partial",
+    "2426": "partial",
+    "2427": "partial",
+    "2428": "partial"
+  },
+  "canonical_reports": [
+    {
+      "iteration": 2422,
+      "iteration_id": "Iteration2422",
+      "cycle_id": "RE-C401",
+      "outcome": "partial",
+      "body_sha256": "8571443af3eee9544287e9823fb36608b5ca5021a03600a5e2a306228e125989"
+    },
+    {
+      "iteration": 2423,
+      "iteration_id": "Iteration2423",
+      "cycle_id": "RE-C401",
+      "outcome": "partial",
+      "body_sha256": "8acce6080b5a938d0adf0f1819e093bdb03490af6e00f5ad950856168ebcfd72"
+    },
+    {
+      "iteration": 2424,
+      "iteration_id": "Iteration2424",
+      "cycle_id": "RE-C401",
+      "outcome": "partial",
+      "body_sha256": "750f89f6acd594d17b8c1e0efbd79688d8350a341d81534b1059f439893c82f4"
+    },
+    {
+      "iteration": 2425,
+      "iteration_id": "Iteration2425",
+      "cycle_id": "RE-C401",
+      "outcome": "partial",
+      "body_sha256": "950063f0c2c120e4194df56eb03e339ef18e6d49fdb585cd1eb478c10da83739"
+    },
+    {
+      "iteration": 2426,
+      "iteration_id": "Iteration2426",
+      "cycle_id": "RE-C401",
+      "outcome": "partial",
+      "body_sha256": "99797b4434238f7f2ac6722cd3d6ed64b01de78019e2bd38e475cce2d648325c"
+    },
+    {
+      "iteration": 2427,
+      "iteration_id": "Iteration2427",
+      "cycle_id": "RE-C401",
+      "outcome": "partial",
+      "body_sha256": "67e359087a8c5560a592748907180e1332ac431303d5b995e2bfdea3b7c915ca"
+    },
+    {
+      "iteration": 2428,
+      "iteration_id": "Iteration2428",
+      "cycle_id": "RE-C401",
+      "outcome": "partial",
+      "body_sha256": "5df8178ec3740f82a686dc4ab2a551426b808c02888bae4cb9982bfb530db0e7"
+    }
+  ],
+  "outcome": "CLOSED PARTIAL (PORT_ONLY): same production Return after p344 reaches movable L3_1 at the exact named entry with committed 3.0. Startup graph replaces a post-adoption scan. Action-local packaged context fault, read provenance and live preservation acceptance remain unmet.",
+  "first_missing_predicate": "No fresh, emitted T38 → p344 → exact Return trace joins the LoadArea tuple, trigger_19 and archive/full member reads to action-scoped pre/post source/resource digests.",
+  "criteria": {
+    "startup_graph_arms_return_without_callback_rescan_in_source": true,
+    "bounded_return_after_authored_p344_close": true,
+    "reached_suffix_lvl_refusal_and_widget_retry": true,
+    "action_scoped_source_resource_digest_join": false,
+    "observed_open_page_exit_read_abstention": false,
+    "named_packaged_context_fault_and_same_read_retry": false,
+    "complete_live_refusal_boundaries": false,
+    "native_captured_graphical_parity": false,
+    "optimization_measured": false
+  },
+  "review_path": "reviews/review-RE-C401-r6.md",
+  "review_sha256": "e08346f83e3b7a9a52a45dc27a983f59f9e402321d2e93bde1168ff34c859d12",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C401/task-plan-r6.md",
+      "sha256": "d9b3bc536890c7280e7128bff61737a856b4f2bf00961db3b4b120b42ef76839"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C401/iteration-reports.md",
+      "sha256": "071f47ab408aff1ba71ec157a5127a5d36b611e5120a710cd909563d33f24ecc"
+    }
+  ],
+  "evidence": {
+    "2428": {
+      "path": "evidence/product-iteration-2428.json",
+      "sha256": "d9ef4c6b05dbd02fa5eded0b57741f134f327ebd2e1ea914f7d174df73fdf57c"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C402",
+    "revision": 1,
+    "global_milestone": "G4",
+    "type": "Playable onward passage from returned L3_1 to L3_3",
+    "N": 3,
+    "baseline_iteration": 2428,
+    "review_baseline": 2428,
+    "next_iteration": 2429,
+    "review_by_iteration": 2431
+  },
+  "reporter_required": true
+}

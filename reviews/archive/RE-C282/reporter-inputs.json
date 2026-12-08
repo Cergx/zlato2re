@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C282",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Parent verifies bridge and transition, aligns STATE and activates; dispatch one verified C282 reporter with fresh parent-clock recorded_utc before C283 work.",
+  "inputs": [
+    {"path": "reviews/review-RE-C282-r2-close.md", "sha256": "5601b380c67f4fc2f3c6562cd272415703fe2c91b786e870e29edf5ff25a75a2"},
+    {"path": "reviews/archive/RE-C282/closure.json", "sha256": "b572ff4bd253903e6b6364225af29d63c81e1e6d59c8bf857e8b557b3d07c9e3"},
+    {"path": "reviews/archive/RE-C282/task-plan-r2.md", "sha256": "10883215702a60883ed8c09a42becd6d02b982e67272a6476fe3624526fdaf4c"},
+    {"path": "reviews/archive/RE-C282/iteration-reports.md", "sha256": "a254c6f214286db954061dcc6e03079c0b553a8487fed7f56f5063b32df3a568"},
+    {"path": "evidence/product-iteration-2111.json", "sha256": "340287fd3cdf2c0d321edff175bdd8ec518999d5f68fad02274d4b1c07c888b9"},
+    {"path": "evidence/product-iteration-2112.json", "sha256": "603a274ccbd7cf355cf15f46425224ceb24a7ca918aebe7b9a873f90824f0213"}
+  ],
+  "facts": [
+    "C282 PARTIAL at 2112, two completed starts, finite PORT_ONLY; C277 remains partial.",
+    "A moving priest was retargeted to P386; fault stage has A MOVING after#37 and B selected; identical Go retry shows A STOPPED and B page2159 with one B-token actor_opened event.",
+    "Criterion1 incomplete: no explicit post-deadline A event/index check or complete page-open count; polling stops on first page. Criterion2 incomplete: pre/post callback identity and full presentation are not asserted. Original report/evidence stronger wording is corrected by final review.",
+    "Held Stop, priest/guardian, exits, Inventory/Journal and Restart/fresh retained. Scenario 1 OK 180.353s; affected three OK 163.667s before later test-only edits; full suite not rerun. Optimization UNMEASURED; no native parity."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C282-r2-to-RE-C283.json"
+}

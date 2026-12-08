@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C214-r1-to-r2",
+  "cycle_id": "RE-C214",
+  "next_cycle": "RE-C214",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1934,
+  "old_review_baseline": 1934,
+  "review_baseline": 1935,
+  "old_review_budget": 4,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1935
+  ],
+  "cycle_started_iterations": 1,
+  "remaining_ceiling_starts": 9,
+  "next_iteration": 1936,
+  "review_by_iteration": 1938,
+  "review_path": "reviews/review-RE-C214-r1.md",
+  "review_sha256": "d80f8ffa2e082c24fcf60f01d646db56d12f124b1c3cd320f192aa0f51a8d617",
+  "next_plan_sha256": "2898d3f7740272481f6b968cffb53288bcb2d8f778633d2cc10a00011152a244",
+  "global_plan_sha256": "08bbc60d8b95c01071fded2889b1beedf80633d87871f4c4487fee8343d54545",
+  "user_actions_sha256": "412c25e730fb4919294f0628e3daa0383df88e4c1adda96ebad6dcbb71b05d87",
+  "reports_sha256": "6a326cf55edb02a00d48f68a04e315831e300532a9e8ca2aee13e8b1b9e95ee5",
+  "disposition_path": "reviews/archive/RE-C214/revision1-closure.json",
+  "disposition_sha256": "0db12218cbed4a29aa7accfebde24d60925b9045fc3bbbf118b445dd1024c392",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C214/task-plan-r1.md",
+      "sha256": "e978ab0c4fd4ccff587814a3fabfb23b5978793d508b9a2a9a934a68e3b1b908"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C214/iteration-reports-before-r2.md",
+      "sha256": "f55e4085cd780f28ce49fb814f23db8ab68737b19914ee7b2819f92f0742a972"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C214/revision1-closure.json",
+      "sha256": "0db12218cbed4a29aa7accfebde24d60925b9045fc3bbbf118b445dd1024c392"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C214/global-plan-before-r2.md",
+      "sha256": "daf01ab39ac627e8df7c5226013882d5a2b744d7e829379b510a0d4e2d0cfe42"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C214/user-actions-before-r2.md",
+      "sha256": "60553f25827d817eec34ac48f70d1fffda287a8659f104ddb8f312e063c095a8"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C214/reviewer-verification-r1.json",
+  "audit_sha256": "f5529a25d8d63a8620eba56e4c29d101150085319c36e8b07cefff15fee7b1b4",
+  "recovery_path": "reviews/transitions/RE-C214-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "a449edb388580572fc1fa3e0ab3fdcd627a7953b3a2ad0daa56bce0b0386585b",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "0e6ed6cd38a16abe67b097a3ed92aa785b540235fc7d0873aed40713bab34349",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_next": "RE-C214 r2/G5/N3;baseline1934/review1935,cycle1/10,next1936/review by1938. Repair original atomic walking journey Load and retire discarded receipt, then same-PID decoded+geometry-prepared refusal/identical Load recovery plus distinct walking resume/play. Preserve Iteration1935/start/report/history/lessons and all prior verdicts. Keep source failure consequence labelled INFERENCE until reproduced; actual stale commander receipt at Load283 and inherited postinstall P552 harness rollback are observed.",
+  "parent_required": "Independently verify exact bridge role/definition identity/success/actual usage/nonempty result, run verify-revision, align factual STATE/NEXT then revise NOT activate. No reporter/reset/duplicate review/new cycle. Durable begin before1936. Desktop terminally paused; mode/STOP/pause/owner/roles/authorization unchanged. This receipt is not role-execution proof.",
+  "recorded_utc": "2026-11-12T06:16:42.650800+00:00"
+}

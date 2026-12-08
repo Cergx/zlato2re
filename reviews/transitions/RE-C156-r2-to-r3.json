@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C156-r2-to-r3",
+  "cycle_id": "RE-C156",
+  "next_cycle": "RE-C156",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "current_revision": 2,
+  "next_revision": 3,
+  "cycle_hard_max": 10,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "baseline_iteration": 1692,
+  "old_review_baseline": 1694,
+  "review_baseline": 1695,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1693,
+    1694,
+    1695
+  ],
+  "cycle_started_iterations": 3,
+  "iteration_range": [
+    1693,
+    1695
+  ],
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1696,
+  "review_after_iteration": 1698,
+  "review_path": "reviews/review-RE-C156-r2.md",
+  "review_sha256": "73eab6005988d305866c91dbc56caae979404d0965709e7660406a43d144fb33",
+  "disposition_path": "reviews/archive/RE-C156/revision2-closure.json",
+  "disposition_sha256": "462a3fca86f35261b89d265137c9ca23a8c8c929f25e6ee5f33948437a199ba2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C156/task-plan-r2.md",
+      "sha256": "35d9c53158950dc1788d73c8d47287dbdc2072194504e135495605277d30d7d8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C156/iteration-reports-before-r3.md",
+      "sha256": "b08887be1a5c251366f55f81b2384b7af701d14a508795f00c25a5e3809fafd4"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C156/revision2-closure.json",
+      "sha256": "462a3fca86f35261b89d265137c9ca23a8c8c929f25e6ee5f33948437a199ba2"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C156-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "d49109b69ceaf548b77810c48429ec31fc0d2edab1b34ade0921d739d42beee8",
+  "result_path": "runs/iteration1694-c156-owner/slow-review-result-r2.md",
+  "result_sha256": "8a347cedfce848efe4028713aa19fce38e06080d0dec62b265f059fae9480bcb",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "next_plan_sha256": "f2772e9488e7d954af868c6cd3a5f13a5f0f88383d349603595c04ea51231b90",
+  "global_plan_sha256": "8de6a41fcec5bbc98cf7c47bd17ecb23a5078fbdc4ffd4be2b009d019ca263f4",
+  "user_actions_sha256": "e84a14db82af88c853cdca6748cf9310da7521d24844735ba77c52af65a500fa",
+  "reports_sha256": "0f4a436524dbf83ed5dcdc5417e8255db196e55c527be32cb0d9d188b80a6415",
+  "history_sha256": "67db24fbf5cc2614f0572e7024f482956902292716c186c478336c89095b3d21",
+  "verification": {
+    "verbatim_archives": true,
+    "canonical_report_suffix_preserved": true,
+    "original_acceptance_preserved": true,
+    "history_suffix_preserved": true,
+    "protected_hashes_equal": true,
+    "ordinary_consumer_executed_by_reviewer": false,
+    "tests_rerun_by_reviewer": false
+  },
+  "remaining_original_acceptance": [
+    "Exact original writer callable restored BEFORE same-save retry, not after run returns",
+    "Isolated owner-reader packaged-source same-path byte-exact restoration and distinct fresh-reader recovery",
+    "Bundle restored non-null owner load refusals and original invalid/unoffered/EOF cases"
+  ],
+  "recommended_state_alignment": {
+    "iteration": 1695,
+    "iteration_outcome": "completed",
+    "cycle_id": "RE-C156",
+    "revision": 3,
+    "global_milestone": "G5",
+    "N": 3,
+    "review_baseline": 1695,
+    "cycle_started_iterations": 3,
+    "next_iteration": 1696,
+    "review_after_iteration": 1698,
+    "compact_stale_1692_legacy_pause_wording": true,
+    "preserve_C155_closed_completed": true
+  },
+  "activation_owner": "default after authentic bridge verification: align factual STATE/NEXT, verify-revision/revise; NOT closed-cycle activate",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

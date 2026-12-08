@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C406",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify and activate RE-C407. Parent supplies a fresh recorded_utc; verify and acknowledge one RE-C406 result before begin2444.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C406-r1.md",
+      "sha256": "e3e73401e2957e0330327ed5409706a978fc6922c835d912379181651dcc9284"
+    },
+    {
+      "path": "reviews/archive/RE-C406/task-plan-r1.md",
+      "sha256": "5c753549f3e61d2aa5d7a3ba8f82e1167926a5eec087462d6fc4bc5c2fcee56c"
+    },
+    {
+      "path": "reviews/archive/RE-C406/iteration-reports-r1.md",
+      "sha256": "3603e56e249bf152e76511d6b5eabc86c28d61e586a370c971796b8260a23dc4"
+    },
+    {
+      "path": "reviews/archive/RE-C406/closure.json",
+      "sha256": "a9b6bb8c966cfe0e5b910f2de1d1a293486ab98b775f45687adcf2f6802a18ee"
+    },
+    {
+      "path": "evidence/product-iteration-2442.json",
+      "sha256": "f6d99a2fb31678aeb633bc096608f27ff37ae3e3428558ecac61e43a4ebc2efd"
+    },
+    {
+      "path": "evidence/product-iteration-2443.json",
+      "sha256": "81d75803c464499af568749b77ba701cea3c6ccab68aa59ba4209822fc4d8315"
+    },
+    {
+      "path": "runs/iteration2442-c406/finish-body.md",
+      "sha256": "52beffb429353757ba297b8e249b607a3e7f3a8628203c59ff8956267a78e684"
+    },
+    {
+      "path": "runs/iteration2443-c406/finish-body.md",
+      "sha256": "07ab1e4c4f54f4503f0032339cfdb43966b6b3e27e85bd1a1655f0bc6d1b73eb"
+    },
+    {
+      "path": "runs/iteration2443-c406/stdout.txt",
+      "sha256": "42bd56ebde6caf95b5f00f3a163cbd835860510fe13368d2a06ecd345368d7f4"
+    },
+    {
+      "path": "replay/dialogue_entry.py",
+      "sha256": "624832de89e38e52ef01ce10684b454b73b38ed829c5bd4ff8e622c2340f19ad"
+    },
+    {
+      "path": "replay/placed_session.py",
+      "sha256": "df4ec7d52383481837f64bb2835891868d6a105d80465fb8deb5fa4abcde5ff1"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "c37ea659604fe325bc2da32712810cfbdcefdbc5caab7aba39f83a4634d6ff31"
+    },
+    {
+      "path": "tests/test_c406_placed_session_snapshot.py",
+      "sha256": "a0adde20a4a07142b35de0c320a1ecae33b1f44667d33fa89c9c02a6ccaed64d"
+    },
+    {
+      "path": "tests/test_c406_terminal_snapshot.py",
+      "sha256": "835e2273dded7f7c5e6fe42561ffdb8a93be0257cc80d141782c84c6557f62f4"
+    }
+  ],
+  "required_report_content": [
+    "RE-C406 final r1 CLOSED PARTIAL (PORT_ONLY); two canonical partial starts/reports2442–2443 count (2/10); link reviews/review-RE-C406-r1.md.",
+    "New executable port behavior: ordinary PlacedSession accepts opt-in source_snapshot with identity/file name/rows/counts/session and refuses an incomplete snapshot; the foreground-free placed terminal accepts --configured-source-snapshot. Focused session and subprocess consumers reach P333 page1283, reply10721/page544, commit shantazhist_povtor=3.0, re-open4648 and reply4649 with one set-tribes-relation. Recorded checks: 1 OK1.494s and 1 OK1.435s; commits c14d21e8ee and bc19c00cb3.",
+    "First missing predicate: default ordinary PlacedSession still performs two configured-save reads; the snapshot path is opt-in and no read-count proof exists. Explicit session values, derived snapshot SHA-256, deep isolation, restart/sibling reuse, missing/ambiguous retry, post-open source-change isolation and the required joined terminal artifact remain unaccepted. The retained stdout contains an unrelated open-page refusal and is not the clean accepted sequence described by evidence2443.",
+    "No native/captured/graphical parity, schema expansion or measured optimization. Next RE-C407 r1/G2/N3 makes one generalized immutable snapshot the default ordinary PlacedSession/terminal input and proves fail-closed retry/source isolation; C405 P333 proof tail remains parked. No user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C406-to-RE-C407.json"
+}

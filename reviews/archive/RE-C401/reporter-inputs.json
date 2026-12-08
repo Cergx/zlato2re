@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C401",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify and activate RE-C402. Parent supplies a fresh recorded_utc; verify and acknowledge one RE-C401 result before begin2429.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C401-r6.md",
+      "sha256": "e08346f83e3b7a9a52a45dc27a983f59f9e402321d2e93bde1168ff34c859d12"
+    },
+    {
+      "path": "reviews/archive/RE-C401/task-plan-r6.md",
+      "sha256": "d9b3bc536890c7280e7128bff61737a856b4f2bf00961db3b4b120b42ef76839"
+    },
+    {
+      "path": "reviews/archive/RE-C401/iteration-reports.md",
+      "sha256": "071f47ab408aff1ba71ec157a5127a5d36b611e5120a710cd909563d33f24ecc"
+    },
+    {
+      "path": "reviews/archive/RE-C401/closure.json",
+      "sha256": "6fea2d1cf04afec81ab9ddcb62bd6042fb2350b2c9e420967cbdb194d83246ce"
+    },
+    {
+      "path": "evidence/product-iteration-2428.json",
+      "sha256": "d9ef4c6b05dbd02fa5eded0b57741f134f327ebd2e1ea914f7d174df73fdf57c"
+    }
+  ],
+  "required_report_content": [
+    "RE-C401 final r6 CLOSED PARTIAL (PORT_ONLY); seven canonical partial starts/reports 2422–2428 (7/10); r1–r5 superseded, not closed; link the final review.",
+    "The same production Return under mocked mainloop refuses on open p344; after authored close and retry it installs a movable L3_1 Player at L3_1_e_L3_2 (194,64,3) with committed 3.0. Evaluated 4.0 is not committed. T38 arms Return from the startup graph, without another exit scan in adoption.",
+    "First missing predicate: no fresh action-scoped exact archive/member and digest trace. Two success-only digests, a staged in-memory exception and an early .lvl suffix fault are not a reached packaged context fault, open-page read abstention or full live preservation proof. No native/captured/graphical parity or measured speedup.",
+    "Next: C402 targets one source-proven onward passage from returned L3_1 into L3_3, not C401 proof replay. No user action."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C401-to-RE-C402.json"
+}

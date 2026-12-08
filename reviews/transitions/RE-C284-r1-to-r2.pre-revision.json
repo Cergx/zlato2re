@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C284",
+  "from_revision": 1,
+  "to_revision": 2,
+  "cycle_closed": false,
+  "review_pending": true,
+  "baseline_iteration": 2113,
+  "review_baseline": 2114,
+  "preserved_iterations": [2114],
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C284/task-plan-r1.md", "sha256": "5f3e51b796bd94f813e34f02384ccb0cdd7adf95f05e454629147e412bd8f708"},
+    {"kind": "reports", "path": "reviews/archive/RE-C284/iteration-reports-before-r2.md", "sha256": "9ee16a970c9993eccfc172b5241e8697919fa12216712dba112cb034a5937835"}
+  ],
+  "recovery": "Preserve the pending review and archived inputs; complete this same-cycle revision without resetting reports or activating a cycle close."
+}

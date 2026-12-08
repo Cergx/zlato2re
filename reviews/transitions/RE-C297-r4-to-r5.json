@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C297-r4-to-r5",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C297",
+  "next_cycle": "RE-C297",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2152,
+  "review_by_iteration": 2153,
+  "next_iteration": 2153,
+  "current_revision": 4,
+  "next_revision": 5,
+  "baseline_iteration": 2148,
+  "iteration_range": [
+    2149,
+    2152
+  ],
+  "cycle_started_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2149,
+    2150,
+    2151,
+    2152
+  ],
+  "review_path": "reviews/review-RE-C297-r4.md",
+  "review_sha256": "2e61e9869e45080210c4019b3d938d3a448e0d9e665af7741ae6fb71bbe39730",
+  "disposition_path": "reviews/archive/RE-C297/revision4-closure.json",
+  "disposition_sha256": "036ca03d02d7db3545961a0cc6493386b2a475dea17fa0cdbefd9f85e15eb1a0",
+  "next_plan_sha256": "2e99d98839d1dff6fc0a826c30233acc62f10ce655e925b4b37d1829c4e4c92f",
+  "global_plan_sha256": "b4f5201994d7130757edc7a323b1ad92280ca59a19bec06b1947e95842616845",
+  "user_actions_sha256": "c82ea4f9ae73c32b366ce89b76414692eb9b3e5b0c28db9512628e59e0d614ee",
+  "reports_sha256": "171d804323556fe1d4b5b705aee64f5542db90c9ec178e44b3816f98d94a6e28",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "4c1f12d3b2201f0cf2570affe0e9c2722da6eb967684edc68e1d6745c71b24d8",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C297/task-plan-r4.md",
+      "sha256": "007b27d5b0cd55e20b6e1a0cd454139bc3516859f58d94e793dce66d629ade8a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C297/iteration-reports-r4.md",
+      "sha256": "f139febf474e2b84a5c95205273987b2a521e0a02c6305f27f6a45df979f9649"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C297/revision4-closure.json",
+      "sha256": "036ca03d02d7db3545961a0cc6493386b2a475dea17fa0cdbefd9f85e15eb1a0"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C297-r4-to-r5.pre-revision.json",
+  "recovery_sha256": "519ac873036892a69556864f848b3ebe192d49b43acb3e3acb9960fd26387b42",
+  "parent_required": "Verify bridge execution and verify-revision, align factual STATE, and apply revise before any new start. No activation, REPORTS reset or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2152 and all completed starts. R4 observed absence of the sampled ID before the first post-invoke pump; gate() had already pumped since sampling, and stopped-baseline/pre-pump install were not measured. Load from moving exit and priest play work PORT_ONLY. Sole NEXT: RE-C297 r5/G5/N1; first/review by2153. Isolate the held route, bind the live post-gate ID to real cancellation/non-entry and compare stopped, synchronous and played progress; restore C296 controls. Durably begin after pending and normal gates clear."
+}

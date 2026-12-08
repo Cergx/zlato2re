@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C371",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C371→C372 transition, aligns STATE and activates C372. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C371 block before begin 2315.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C371.md",
+      "sha256": "5f226acc7939159c0bb4669f88088cb73f6ed80abc28155bd7b27bd65c085f11"
+    },
+    {
+      "path": "reviews/archive/RE-C371/task-plan-r4.md",
+      "sha256": "84aac6a86fe7c1876ba8133f59ada54a08e35c270ee5860e3c0b2cebc18d7da2"
+    },
+    {
+      "path": "reviews/archive/RE-C371/iteration-reports.md",
+      "sha256": "f0344ea56498c7eb4b0535dca4ffbccca6df8debe84801c8f124f593a2105f7c"
+    },
+    {
+      "path": "reviews/archive/RE-C371/closure.json",
+      "sha256": "f39bcfec6f6fb8e560304bf535bbce5f1e3fef4e2ba0f62933ea35ea26c1b3de"
+    },
+    {
+      "path": "evidence/product-iteration-2313.json",
+      "sha256": "1d0deae92ef4c6ac9eadea430018d966ddbeccffa2ad6dd83cea9e246e581549"
+    },
+    {
+      "path": "evidence/product-iteration-2314.json",
+      "sha256": "0edd804df1e7fa99f4a1491197355997cf44bafb7fba58d3a9bc6fe3af8691ce"
+    },
+    {
+      "path": "runs/iteration2313-c371/finish-body-r4.md",
+      "sha256": "d43b8773df0cd1173cf7228a686f7c92bf7b0cc7756acc1ea49b3df122e06a02"
+    },
+    {
+      "path": "runs/iteration2314-c371/finish-body-r4.md",
+      "sha256": "c7645be04794f51b997f17ea03f939f1be075d67ef3aaf7bed20f64c94935cfb"
+    }
+  ],
+  "required_report_content": [
+    "C371 final r4 CLOSED PARTIAL: ten canonical partial starts 2305–2314 at the 10/10 ceiling; link reviews/review-RE-C371.md.",
+    "The valid pinned 2005 native fixture now publishes a bounded closed-initial L1_3 PORT_ONLY terminal session. A distinct window-free process opens the authored repeat, selects reply0x321A, reaches closed_repeat, retains item1019 count1 and leaves the fixture byte-identical.",
+    "Parent-recorded final verification: 51 affected tests OK in 53.280s; validator failures0 over2643 files. This is not an optimization measurement.",
+    "Exact wrong-value admission, native checkpoint save/load/restart refusals, --play-native-save/--resume-checkpoint mutual exclusion and complete unsupported-field disclosure remain unimplemented. No earned native Save/reload, graphical proof or native parity exists.",
+    "C371 is not extended or renamed. C372 r1/G5/N3 targets only C370's remaining schema25 production graphical consumer: earned visible Save, moved invalid held Load preservation/same-button retry, and a distinct fresh graphical reader. It does not reopen C371 admission or repeat schema25 research.",
+    "Optimization UNMEASURED; G5 and the whole project remain PARTIAL/incomplete."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C371-to-RE-C372.json"
+}

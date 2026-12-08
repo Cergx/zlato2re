@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C366",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist bridge and transition, aligns STATE and activates C367. Supply fresh parent-clock recorded_utc; acknowledge the verified C366 block before begin 2279.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C366.md",
+      "sha256": "3369570232c75a339108702a1ad0146f8d40cb7279858a786b6ac5fd267b1f68"
+    },
+    {
+      "path": "reviews/archive/RE-C366/task-plan-r2.md",
+      "sha256": "a9ee371c3fc800e43c39cef7709ee12c71caf3dee541532a9f4208accf759bbf"
+    },
+    {
+      "path": "reviews/archive/RE-C366/iteration-reports.md",
+      "sha256": "bb4ed068d1a88dabf2d0b384e701cad772271bee844af8d90175900ab5b65e9f"
+    },
+    {
+      "path": "reviews/archive/RE-C366/closure.json",
+      "sha256": "844a63a3c14bd2ce2c5a2f6c47f2d95353ac29260011fb76bc32100613c7292e"
+    },
+    {
+      "path": "evidence/product-iteration-2276.json",
+      "sha256": "e1a45b9bb0d3f36dbe3c4f4d429c0f655404fd0cf888721d5a8921d966817ea3"
+    },
+    {
+      "path": "evidence/product-iteration-2277.json",
+      "sha256": "e6153c413c48122a426072af895ecc2f3249d541735963bea682941171bd6eb9"
+    },
+    {
+      "path": "evidence/product-iteration-2278.json",
+      "sha256": "7d60599733406381e2cb7ceccf32799678f4d77793a48b0f023f47fb050e4b77"
+    }
+  ],
+  "required_report_content": [
+    "C366 final r2 CLOSED PARTIAL: three partial starts/reports 2276–2278, with 2277 belonging to r1; link final review.",
+    "A narrow product guard now admits only a different current actor marker while an actor is moving; source reuses the existing publisher. No C366 intended-consumer gameplay was demonstrated.",
+    "Compile and two terminal walk checks passed (20.712 s), not the Tk callback. Desktop gate refused with no input, and no existing window-free production callback seam was found.",
+    "Exact l10_5 P756→P551 retarget, B registration refusal/retry and P551 5077/568 with the authored scalar on the replacement route remain unverified. No native/captured parity or optimization claim.",
+    "C367 selects a different outcome: the earned palace-to-cave live mask arrival in the background terminal, not C366 proof work."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C366-to-RE-C367.json"
+}

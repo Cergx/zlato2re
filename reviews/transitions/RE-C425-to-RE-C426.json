@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C425-to-RE-C426",
+  "closed_cycle": "RE-C425",
+  "next_cycle": "RE-C426",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 1,
+  "next_revision": 1,
+  "next_global_milestone": "G2",
+  "next_review_budget": 3,
+  "baseline_iteration": 2487,
+  "review_baseline": 2487,
+  "next_iteration": 2488,
+  "review_by_iteration": 2490,
+  "closed_cycle_iteration_range": [2486, 2487],
+  "closed_cycle_counted_iterations": 2,
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 8,
+  "review_path": "reviews/review-RE-C425-r1.md",
+  "review_sha256": "7593f126638b152c2d1974d62eeb13596efe6f2fc7f9d6eb2e83c57acd5508ba",
+  "next_plan_sha256": "9e39a0caadf8c98c140d74c74ba48b19e18bcceef45e0e3a1f1b1de4413d0fab",
+  "global_plan_sha256": "fd03e86ea227d4e4ae7c64a53aa709730c59cc0c889e3186f1a9c14638ab8c65",
+  "user_actions_sha256": "39a5eb8e9e8a822e660772eabf566bbec26b6ee856e583e686bb7991920b166a",
+  "reports_sha256": "e0bda783e0fc5d9bbcd5644c41b73dd1b8d859c566a2bcef128b4700f9d5ac26",
+  "closure_path": "reviews/archive/RE-C425/closure.json",
+  "closure_sha256": "8cfb4f417d23845d2ed079666b661a223d99d9dae30e02f959aa78a76bee6494",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C425/task-plan-r1.md",
+      "sha256": "86d8ffc2d295379ea49f0bcd761d2572d34f1119d02deabf1ca291b8c0fc20ee"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C425/iteration-reports-r1.md",
+      "sha256": "84860efa6f8b0915d5dc5b1b7f448046288a18e5dc498af2ed38af51263be305"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C425/closure.json",
+      "sha256": "8cfb4f417d23845d2ed079666b661a223d99d9dae30e02f959aa78a76bee6494"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "aa3674940688359e48b1558189aa2d907d8114d3179ecf3d5846f18e02d34d96",
+  "reporter_inputs_path": "reviews/archive/RE-C425/reporter-inputs.json",
+  "reporter_inputs_sha256": "e66f92f97cdad94bf50d13b7a3281a67754c186740217a6e9f1be4e8ef2fae1a",
+  "reporter_required": true,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and resolve the pending review in workflow-status. Run python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C425-to-RE-C426.json, align STATE/NEXT without rewriting owner edits, then activate with the same receipt. Dispatch and acknowledge one RE-C425 reporter using reviews/archive/RE-C425/reporter-inputs.json with a fresh parent-clock recorded_utc before begin2488. Preserve starts/reports2486-2487, immutable finish bodies and all current fresh manifests; do not reconstruct historical bytes or transfer unused ceiling starts.",
+  "recommended_state_alignment": "Keep Iteration:2487, mode, STOP/owner/roles, searchable STATE and immutable finish bodies. Record RE-C425 final r1 CLOSED PARTIAL at2/10 (PORT_ONLY), acceptance_met:false and project_complete:false. Generic session/state/status exception rollback and fresh C395/C415/C413 listed-hash/CLI choose acceptance are retained; no primary ordinary schema28 resume or placed_session reply consumer was exercised, and real preparation failure, same-control retry, no-replay and complete joined provenance remain unmet. Sole Current NEXT after verified transition and acknowledged reporting: RE-C426 r1/G2/N3 — next2488, review by2490: unify the fresh ordinary P333 route on one retained PlacedSession transaction, prove real preparation rollback/same-control retry/no-replay, and preserve Journey/CLI/Load behavior. PORT_ONLY."
+}

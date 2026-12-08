@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C417-to-RE-C418",
+  "closed_cycle": "RE-C417",
+  "next_cycle": "RE-C418",
+  "review_path": "reviews/review-RE-C417-r1.md",
+  "review_sha256": "99174694cdb8bd41eb0e65f3f05b642e6886ac2c6dc94cc1b1ff12a5bfcc3c95",
+  "originals": [
+    {"path": "AUTONOMOUS_RE_TASK_PLAN.md", "sha256": "6c9899742b920e44e49f6afc841edab35f50d45f7f0f375ef85002bda594f3c6", "archive": "reviews/archive/RE-C417/task-plan-r1.md"},
+    {"path": "AUTONOMOUS_RE_REPORTS.md", "sha256": "63c380c4b23ed932451de82ba954cc45971d43023b6a5d57403419bd6c6278a1", "archive": "reviews/archive/RE-C417/iteration-reports-r1.md"}
+  ],
+  "archive_verification": "Both archives were byte-compared with the active originals before replacement.",
+  "accounting": {
+    "baseline_iteration": 2463,
+    "review_baseline": 2463,
+    "review_budget": 3,
+    "counted_iterations": 2,
+    "iteration_ids": [2464, 2465],
+    "failed_iterations": [],
+    "interrupted_iterations": [],
+    "unfinished_iterations": [],
+    "remaining_ceiling_starts": 8
+  },
+  "note": "Recovery record only. The ready transition receipt is written last after successor plan, global plan, user actions, reports reset, closure and reporter inputs are finalized and hashed."
+}

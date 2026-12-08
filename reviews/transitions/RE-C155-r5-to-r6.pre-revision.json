@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "pending_revision",
+  "transition_id": "RE-C155-r5-to-r6",
+  "cycle_id": "RE-C155",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "preserved_iterations": [
+    1684,
+    1685,
+    1686,
+    1687,
+    1688
+  ],
+  "baseline_iteration": 1683,
+  "old_review_baseline": 1687,
+  "old_interval_starts_consumed": 1,
+  "review_baseline": 1688,
+  "next_iteration": 1689,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C155-r5.md",
+  "original_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "cf1ab70a1e2ceb6d466ff11ea7e703ce0121b8127f3eeada5ffdf433a68949fa",
+    "AUTONOMOUS_RE_REPORTS.md": "87ee21dd3aef9aaaa192741b1f63246b589bcd2d25f4a6ccc41ae2d41730e841",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "ff89249e3847b2e76ffda1f0b332269a58d893f5ddbdde4b67c87a1bf2a87a8a",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "8ade6ed29866e16f3fa80373ad1267027efe61e661ba9dea8aef7e7878de64ed",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "b2dc3b38906eecb403bbcf569b1722029c2af5ea80358213a916e1f5bea2edbf"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C155/task-plan-r5.md",
+      "sha256": "cf1ab70a1e2ceb6d466ff11ea7e703ce0121b8127f3eeada5ffdf433a68949fa"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C155/iteration-reports-before-r6.md",
+      "sha256": "87ee21dd3aef9aaaa192741b1f63246b589bcd2d25f4a6ccc41ae2d41730e841"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C155/revision5-closure.json",
+      "sha256": "6bba6ab26101d1ddd933b2535e2060c49bcf065cc11b7e8a315d56b96201cdab"
+    }
+  ],
+  "protected_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "3452097da232a65aa9e3bf212a40f3086f5ebfc17151dad412a62062e45b2467",
+    "reviews/workflow-status.json": "eab66ded211bfe1daaf77f278beae3ff4d786834b41aa4d7603968d1f3075070",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "replay/placed_terminal.py": "e75e4950430c6bedf093cb69f7534c5b94a278fd67fbf50a72e6c33128fcb612",
+    "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+    "tests/test_placed_terminal.py": "81697e57536bb604f5e1c50a7b674421e2298b5325c705186ea58c659efa3ed9",
+    "replay/README.md": "2fcbff6522e5a684cb8f8313d28cb2d63c002a83137c93f1068f4e5f0495671f",
+    "evidence/product-iteration-1688.json": "62542e913dbc58ce1d0d5fae36148b6ae56e86d25e8766f2104f7edc0d37bce9",
+    "runs/iteration1688-c155-final/mixed_pair_probe.py": "98e5cab6c4ee760aaa330a7520fa271e5024c1d788a51317180515bb188c1dfd",
+    "runs/iteration1688-c155-final/mixed-pair.json": "4fbecd5240e70f4c358be0cd80494143a9136e5c89d3deb377ea0ad016d520c9",
+    "runs/iteration1688-c155-final/iteration-report.md": "639566c931b041b6ebe54c4390e307885f57021e3353ecf10be559f6c3f2c9db"
+  },
+  "instruction": "Preserve pending review and canonical starts/reports if interrupted. Parent verifies completed bridge, aligns STATE to completed1688/r6, then verify-revision/revise. No cycle activation/reporter."
+}

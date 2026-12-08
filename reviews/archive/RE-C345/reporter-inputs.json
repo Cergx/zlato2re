@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C345",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C346. Supply a fresh parent-clock recorded_utc; acknowledge the verified C345 result before begin 2227.",
+  "inputs": [
+    {"path": "reviews/review-RE-C345.md", "sha256": "3e84fa5c903b759d73b36351476cf69796378786a3c1cd01777aa97c56b4cf30"},
+    {"path": "reviews/archive/RE-C345/task-plan-r1.md", "sha256": "49d028a59f371e6ca8e2f67eeec60d7d2ab85246adb80e5b63de4fc209d05b75"},
+    {"path": "reviews/archive/RE-C345/iteration-reports.md", "sha256": "12342ad099f9d623aecb83323eb392246f9b11cc62ef79ce0ad0bad3237ffcf1"},
+    {"path": "reviews/archive/RE-C345/closure.json", "sha256": "878c403f5c201a2ae0449c09be70c51c0aeca588d0ac51c9bf77799e0b47c3a9"},
+    {"path": "evidence/product-iteration-2226.json", "sha256": "3d72f50c5fa11d3d346f61aafc7dfc376f35b5a564d358195ac6037ccdefb085"},
+    {"path": "runs/iteration2226-c345/c345-amulet.json", "sha256": "88dd6282d2493e7f932c2eb94a458af109f4ba057bbe4659698e57155a8a14a9"},
+    {"path": "runs/iteration2226-c345/c345-cli.log", "sha256": "524be049d0bb3ce7c2a22af105b30d113debf82ef60845098c4c9591467872ed"},
+    {"path": "runs/iteration2226-c345/c345-refusal.json", "sha256": "4755c05bec51268e483a161282289564f675002c4e29facd2a08a7c74deffdd2"}
+  ],
+  "required_report_content": [
+    "C345 final r1 CLOSED PARTIAL, PORT_ONLY, one completed start/report at 2226. Link the final review.",
+    "Ordinary walking CLI from earned paid2: offered P251 reply 13497 opens 9015, commits L06_MarvCapital_s1_GetAmulet=41.0 and carries ordered StageEnable(never, never_8) / StageComplete(never, never_7). After 13499, same-session reopen shows page 13503 with new offers.",
+    "0x07000003 is RS_StageComplete, not WD_TitlesAndLoadArea. The requests are not installed quest state. No amulet acquisition, Vega/Konal travel, load or graphical/native parity.",
+    "Paid owner/recipient and progress match the earned document; paid2 bytes unchanged. Separate page-evaluation fault retains the offer and sampled progress; retry publishes the handoff once. Pre-change refusal trace and full fault-time preservation were not retained. Optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C345-to-RE-C346.json"
+}

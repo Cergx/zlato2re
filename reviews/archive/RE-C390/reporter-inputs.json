@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C390",
+  "kind": "cycle_result",
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies actual strategist execution and the C390->C391 transition, aligns STATE and activates C391. Supply a fresh parent-clock recorded_utc; verify and acknowledge the C390 block before begin 2399.",
+  "inputs": [
+    {"path": "reviews/review-RE-C390-r2.md", "sha256": "8989addc9df854e81277ccbe8889a58abb9f59909b451c61bb4b04459757061d"},
+    {"path": "reviews/archive/RE-C390/task-plan-r2.md", "sha256": "dfb2c9f1af2d7ca0cfa2d0f2aeaec9a37614172cd05dd38efd6737205191d72f"},
+    {"path": "reviews/archive/RE-C390/iteration-reports-r2.md", "sha256": "ec0917933999ed7b68d9e70fa195c3bcc96f57eb52ba41ccb0081b4a901e485a"},
+    {"path": "reviews/archive/RE-C390/closure.json", "sha256": "939379d4e0cd12ab502bed785a3425d63ffd3a8c55ea3dd5c9ab893818142742"},
+    {"path": "evidence/product-iteration-2396.json", "sha256": "96d829afbc3668ec6533e4bd6ce83903abe6a867db010eb0c847f7d6ec85180e"},
+    {"path": "evidence/product-iteration-2397.json", "sha256": "5a369342ce2c8c0c4fd0e6b69781f2315c02369a379e34d5e75ff01c52f30434"},
+    {"path": "evidence/product-iteration-2398.json", "sha256": "8e64d0ef779241fc7dc403e0b4fbbc0bcc51b7afbdfbf29f87e7b59b8acb8b60"},
+    {"path": "runs/iteration2396-c390/finish-body-r1.md", "sha256": "f3bb22d3ba669bab66799dc9b879be727cb5e4e9339ce04b797766f961fa7732"},
+    {"path": "runs/iteration2397-c390/finish-body-r2.md", "sha256": "5309f98cbfe3d4e26cb4e995ee8e5dbf451e0ddb1abf3dd1b98bc3361eb69d07"},
+    {"path": "runs/iteration2398-c390/finish-body-r2.md", "sha256": "a00c7e42f142b8ffd59e3880cc74f03d1f140e65dbf6098a85916d7028f98c7a"},
+    {"path": "tests/test_c390_pass_admission.py", "sha256": "6a7f364e91ca02db6fdd1a3920e440ceef02baedf12e6ae661eaac25dfefa89e"},
+    {"path": "runs/c255-acq-20261128T165313Z-23312-371000/c390-admission-graph/manifest.json", "sha256": "41bc110b73c8af571a151e9eff059bfebe9fe6923ea4568f47d24303ba12b977"}
+  ],
+  "required_report_content": [
+    "RE-C390 final r2 CLOSED PARTIAL (PORT_ONLY): canonical partial starts/reports 2396–2398 at 3/10; final interval 2398, 1/3; link reviews/review-RE-C390-r2.md. No failed, interrupted or unfinished start remains.",
+    "C390 bound the local P252 LastAnswer14512/GetAmulet40/stage40/pass-writer chain and added exact literal-node and six-LastAnswer-guard assertions. No supported ordinary paid2 producer was found; the alternative native probe refused before launch/foreground/pointer/input. No stage40/pass was seeded or earned and no P253 pass-aware consequence was observed.",
+    "Narrow evidence2398's census wording: the retained manifest is byte-identical to R1's local-graph manifest and does not serialize the full predecessor graph, exact six guard identities or minimum-state fields. The tracked test assertions remain valid within that scope.",
+    "Recorded focused regression: tests.test_c390_pass_admission, 1 test OK0.021s. No product code changed in r2. Assignment-reported context: HEAD 3d1c28c3e1; evidence validator 0 failures over2727 files.",
+    "RE-C391 r1/G4/N3 is the successor: baseline/review baseline2398, next2399, review by2401. Bind and execute P252's already-emitted post-close reply13113 from ordinary paid2, then consume its first source-authored consequence. No pass seeding or native launch.",
+    "Say explicitly that no gameplay was added. PORT_ONLY only; no pass/audience, native/captured/graphical parity, physical pointer, screenshot, generalized travel/save, installed quest/Diary, P55/Vega/Konal, commerce or optimization. Optimization UNMEASURED. G4 and the whole project remain PARTIAL/incomplete. No user action is required."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C390-to-RE-C391.json"
+}

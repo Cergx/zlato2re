@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C580",
+  "transition_receipt": "reviews/transitions/RE-C580-to-RE-C581.json",
+  "dispatch_only_after": "Default independently verifies and binds the strategist bridge, verifies the receipt, aligns the sole STATE NEXT at 2676 and activates C581 for accounting only. Dispatch exactly one C580 reporter using fresh parent-clock recorded_utc; verify content and acknowledge, otherwise retain pending. No C579/C581 report or prior redispatch. Stay paused.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C580/closure.json",
+      "sha256": "1fbfe8aced905162eaed34a04e45aaa35d389975a6735bda5c5c82550209316d"
+    },
+    {
+      "path": "reviews/review-RE-C580.md",
+      "sha256": "8799859a000d402ed88787a447bd28e08f6b2a8e693926242bc42d9342ec003f"
+    },
+    {
+      "path": "reviews/archive/RE-C580/task-plan-r1.md",
+      "sha256": "4c78fe66e912a1d00782e8bde223b5e2259945f5c5500e706f349ac6ec3e83fd"
+    },
+    {
+      "path": "reviews/archive/RE-C580/iteration-reports.md",
+      "sha256": "fbbf79f7b5256e583d4377674dd1983d0675838c8f15510c515c9e2dcbe18946"
+    },
+    {
+      "path": "evidence/product-iteration-2676.json",
+      "sha256": "882eead250ff998350237bae77b20b1e297c858fa089e36b9c3626b91654a160"
+    },
+    {
+      "path": "runs/iteration2676-c580/offline.log",
+      "sha256": "9393d75b552712c9ed4ec52096743e5d3e502ea47482efcc5284c706f59487f4"
+    },
+    {
+      "path": "runs/iteration2676-c580/build-pins.json",
+      "sha256": "6c6331b18fe8190a0155bd3050d703a6ffed0cd93b83679107194144afd102bf"
+    },
+    {
+      "path": "runs/iteration2676-c580/live/result.json",
+      "sha256": "1aca5e94f742183f52e1a596e193b2a2fbc24d9c4804c432583e916ec13117a9"
+    },
+    {
+      "path": "runs/iteration2676-c580/live/10-hero-aim-body.png",
+      "sha256": "0c5367e42956112d1cc6cce64285aeba3bd0bca5fa778be105c06fcafc316329"
+    },
+    {
+      "path": "runs/iteration2676-c580/live/10-hero-aim.png",
+      "sha256": "cc6e789a6531f73f6e2ca04f0c0afbd8742781057f5b94eef1e2ffcc2a9793e7"
+    },
+    {
+      "path": "runs/iteration2676-c580/live/cost-observer/hits.jsonl",
+      "sha256": "0770e2d723cb5d5aee6638dd819081c5483b6ee38aae2efa56d97848ec612a8c"
+    }
+  ],
+  "required_report_content": [
+    "One short Russian summary: C580 r1/G3 closed partial at 1/1 (2676); link the review and evidence.",
+    "Game-confirmed separately: one launch; slot1 loaded and combat entered after one released Space (0.576 s), not proof of hero turn. Feet hover stayed null through 1.5 s; body hover confirmed live Ilon and attack allowed was signalled. The operator’s attempted LMB coincided with teardown; ack wait refused on physical activity and no shot was delivered. Three load-menu clicks only, zero delivered scene clicks. Tooltip 16 vs configured 11 is not a Server cost. No same-shot cost/branch/AP/bolt join. Saves and checked settings unchanged; scoped HKCU restored; no owned process remained.",
+    "Offline only: recorded replay battery and pins passed at their exercised scope; no new gameplay, PORT_ONLY behavior, parity or measured speedup.",
+    "Report work/accounting and closing-to-ready separately from the transition receipt; the latter excludes activation and reporting. Use fresh parent-clock recorded_utc from the reporter assignment verbatim.",
+    "C581 is administrative pause, no starts, sessions, carry-over, own result, retry, relaunch, /loop or successor execution. The conditional driver-click permission arrived after teardown and cannot be used here. C579 had no reporter; prior acknowledgements stand."
+  ]
+}

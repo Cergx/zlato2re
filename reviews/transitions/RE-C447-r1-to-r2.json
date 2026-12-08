@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C447-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C447",
+  "next_cycle": "RE-C447",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2561,
+  "baseline_iteration": 2558,
+  "next_iteration": 2562,
+  "review_by_iteration": 2562,
+  "preserved_iterations": [2559, 2560, 2561],
+  "review_path": "reviews/review-RE-C447-r1.md",
+  "review_sha256": "4ba13ea955c3ff0a807522950835b183c414e439e883a2025efde38427f8d3ff",
+  "disposition_path": "reviews/archive/RE-C447/revision-r1-to-r2.json",
+  "disposition_sha256": "fa20cd893fefc5df3579c14abb1ed87bffee5d373bf299973b23927b4c064f43",
+  "pre_revision_path": "reviews/transitions/RE-C447-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "83a7a046bbd57f46f76ee0ab3018e0538f97fd2dce31f8574bb5f1dc47c2acc6",
+  "next_plan_sha256": "38dec6c330674ae1de9fac633f8d8104c1921777e0fc146cae9f6785d527ded4",
+  "global_plan_sha256": "024f3cc950021508bc193c464661f21b5cbf8c3909a2ba572f1e4dc948f1a213",
+  "user_actions_sha256": "f8f3d95b8e3eca57507a141fc3991b82fdeefcb1580fb99df2ad1ae839c73c21",
+  "reports_sha256": "ea038873b13965ae42ed763a7182cd3b88fac859f522e49529dc26ab2260c3f0",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C447/task-plan-r1.md",
+      "sha256": "daa084cbc0dddd35b5064e39f3cf729ad66feb3cc199a3ad67df3a832b19cfd1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C447/iteration-reports-r1.md",
+      "sha256": "07d3aac4fbd7d091d599e817aebd1acf1d8eba8650e7d6b091b2a5ae77aaa707"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C447/revision-r1-to-r2.json",
+      "sha256": "fa20cd893fefc5df3579c14abb1ed87bffee5d373bf299973b23927b4c064f43"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "d9095c6595b8cae2e2fbf36db2b431d811893d27ac2adbb596288f57128a2d63",
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID. Workflow status currently has review:null, so record the completed RE-C447 r1 review/pending state before applying this receipt. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C447-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve starts/reports2559-2561, their completed/completed/partial outcomes, immutable finish bodies and all archives. Recheck STOP, ownership and live workflow gates before begin2562.",
+  "recommended_state_alignment": "Keep Iteration:2561, mode, STOP/owner/roles and full searchable STATE. Record RE-C447 r1 reviewed PARTIAL at3/10 (PORT_ONLY), same cycle open as r2/G5/N1; canonical starts/reports2559-2561 remain completed/completed/partial, no failed/interrupted/unfinished IDs, acceptance_met:false, gameplay_target_met:false and project_complete:false. Retain strict schema29 document SHA c47637f72474d2c9fbaaeb54cf0342e3f86704b235f2f671622e97a1dc281c2c, codec controls15/15, ordinary children12188/23388 with19/19, Tk producer24216 with11/11 and its audit limits. Fresh graphical reader is unaccepted; source inspection finds missing POST_7651_PROFILE startup dispatch, with exact refusal still to reproduce. Set the sole Current NEXT to RE-C447 r2/G5/N1 (baseline2558; review baseline2561; cycle3/10; next2562; review by2562): reproduce and repair the existing schema29 startup Journey branch, then prove one distinct fresh graphical reader reaches rendered7644->7645 with complete declared-state/raw provenance and only committed L12 1->2. No reporter or cycle close."
+}

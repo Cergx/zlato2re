@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C155",
+  "superseded_revision": 2,
+  "next_revision": 3,
+  "decision": "revise_approach",
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1683,
+  "review_baseline": 1685,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 2,
+  "preserved_iterations": [
+    1684,
+    1685
+  ],
+  "iteration_range": [
+    1684,
+    1685
+  ],
+  "outcomes": {
+    "1684": "completed",
+    "1685": "completed"
+  },
+  "old_review_baseline": 1684,
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 3,
+  "new_review_budget": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1686,
+  "review_after_iteration": 1688,
+  "review_path": "reviews/review-RE-C155-r2.md",
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C155/task-plan-r2.md",
+      "sha256": "3d2dbfef85b9e5c06c32c7c63796fe36635864d7a9870f1aca16948b6b83a044",
+      "kind": "task_plan"
+    },
+    {
+      "path": "reviews/archive/RE-C155/iteration-reports-before-r3.md",
+      "sha256": "c744db15a7a076e3136f4ed9a2d7f7e7aa1be419d8af26f7ef3128061f5d763b",
+      "kind": "reports"
+    }
+  ],
+  "canonical_body_sha256": {
+    "1684": "e3642de6333cf888419cfe8c43fb0e08819ef833308308d54b8f7a94a0df77e2",
+    "1685": "1c0c28a0878f2e3d7c789aad2ef556740a48dbe1b0817df5ab0e307f00a12f4e"
+  },
+  "reason": "Product repairs supported; original full paired fault snapshots, source-refusal command envelope and read-bound pre/post consumed-input identities still absent."
+}

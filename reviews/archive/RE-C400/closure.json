@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C400",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "bounded_reentry_observed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2418,
+  "review_baseline": 2420,
+  "review_budget": 2,
+  "iteration_range": [2419, 2421],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "cycle_started_iteration_ids": [2419, 2420, 2421],
+  "final_interval_iteration_ids": [2421],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {"2419": "partial", "2420": "partial", "2421": "partial"},
+  "canonical_reports": [
+    {"iteration": 2419, "iteration_id": "Iteration2419", "cycle_id": "RE-C400", "outcome": "partial", "body_sha256": "8605cd1a5bbcb6f9ab0e8b2515db55e86a3bf3891fdebb31c7944d00c5c6a5ef"},
+    {"iteration": 2420, "iteration_id": "Iteration2420", "cycle_id": "RE-C400", "outcome": "partial", "body_sha256": "da30ab9dbf4f3d5030cab5b8aa9ea354ded96bab5d6acb0d0c62c5249847c28f"},
+    {"iteration": 2421, "iteration_id": "Iteration2421", "cycle_id": "RE-C400", "outcome": "partial", "body_sha256": "92aba01b6ae1c4a4e0703a084be78710e4175f70180c104e7bdd28059ef5ae45"}
+  ],
+  "outcome": "CLOSED PARTIAL (PORT_ONLY): exact T38 Load and continuous production callbacks reach p344/page16871, preserve it on a named configured-input read failure and retry the same open, commit podstrekatel_povtor=3.0 through reply2803, then publish a close carrying evaluator write 4.0 without committing it. Full widget/key, fault-matrix and provenance acceptance remains unproved.",
+  "first_missing_predicate": "Within the same viewer, use the actual Run/Return/R, P and digit bindings; the retained child invokes Load but obtains approach/open/reply from PORT_INSTALL_OBSERVER and calls them directly.",
+  "criteria": {
+    "continuous_production_callback_reentry": true,
+    "published_page_preservation_and_same_open_retry_on_missing_input": true,
+    "full_route_through_actual_bound_controls": false,
+    "full_production_fault_and_retry_matrix": false,
+    "full_continuous_state_and_read_path_provenance": false,
+    "native_captured_graphical_parity": false,
+    "optimization_measured": false
+  },
+  "review_path": "reviews/review-RE-C400-r2.md",
+  "review_sha256": "9c6566d3e4028df33317292f3ca50b2bdd2ea83e2ea71fb45328a787c19afa30",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C400/task-plan-r2.md", "sha256": "819c953341569867c9d172e07b96ed50d60bed9b27a6b62fcec6c20ca93e8e33"},
+    {"kind": "reports", "path": "reviews/archive/RE-C400/iteration-reports.md", "sha256": "cd89fb6f471070cb69ecf60a72234a33b57c234e547bf526d8a1e5e8dba8412d"}
+  ],
+  "evidence": {
+    "2419": {"path": "evidence/product-iteration-2419.json", "sha256": "16c719d47db6057b84a2434800c139b328ae1099b015d450ba26beac12177241"},
+    "2420": {"path": "evidence/product-iteration-2420.json", "sha256": "4f1692e6e363dfeef22f86ec8c81e9e88307547b175f9f6ecbb444756d31a1df"},
+    "2421": {"path": "evidence/product-iteration-2421.json", "sha256": "9ddfcdc77f510ebeaa1407fb478e89cb526a91416da8e4a32e15ce83b9ffe8aa"},
+    "final_child": {"path": "reviews/archive/RE-C400/child-manifest-2421.json", "sha256": "4cad82d1d7f165a37713759f0be19c2725308489cdaf0bb388d910a93b297ca1"}
+  },
+  "successor": {
+    "cycle_id": "RE-C401",
+    "revision": 1,
+    "global_milestone": "G4",
+    "type": "Playable packaged L3_2 egress",
+    "N": 3,
+    "baseline_iteration": 2421,
+    "review_baseline": 2421,
+    "next_iteration": 2422,
+    "review_by_iteration": 2424
+  },
+  "reporter_required": true
+}

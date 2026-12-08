@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "strategic_review_completion",
+  "cycle_id": "RE-C258",
+  "reviewed_revision": 3,
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "canonical_body_hashes_verified": [
+    2062,
+    2063,
+    2064
+  ],
+  "archive_preimages_byte_identical": true,
+  "historical_bytes_preserved_as_suffix": true,
+  "unchanged_deferred_limits_and_completion_criteria_preserved": true,
+  "archive_before_reset_verified": true,
+  "successor": {
+    "cycle_id": "RE-C259",
+    "revision": 1,
+    "status": "active",
+    "type": "shared journey owned-item detail",
+    "global_milestone": "G3",
+    "baseline_iteration": 2064,
+    "review_baseline": 2064,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C258-r3-close.md"
+  },
+  "acceptance": {
+    "1": "PARTIAL: same-window restore/local five-field+walker comparison supported; no distinct graphical OS process/document handoff or retained full installed identity/entry/origin joins",
+    "2": "PARTIAL: actual panel pixels, reader2188 attempt and Inventory/Journal/Restart/fresh supported; same-window restored interaction and both full close/effect joins absent",
+    "3": "PARTIAL: reached writer immediate Save retry now supported and Load retry retained; distinguishing old target, Save photo/choices and guardian-specific entry/origin/profile/source refusals absent"
+  },
+  "source_commit_read": "d2a4a829eac98ea07a9c2530be64190b90e311de",
+  "source_findings": {
+    "immediate_save_retry_now_present": "tests/test_tk_journey_panel.py:1070-1073",
+    "graphical_reader_same_process_and_writer_fallback": "tests/test_tk_journey_panel.py:377-379,499-509",
+    "reader_committed_only_no_explicit_close": "tests/test_tk_journey_panel.py:451-472",
+    "same_window_no_restored_interaction": "tests/test_tk_journey_panel.py:1094-1105",
+    "load_pre_raise_restore_and_immediate_retry": "tests/test_tk_journey_panel.py:1081-1101",
+    "reader_per_effect_gaps": "tests/test_tk_journey_panel.py:449-482",
+    "new_item_consumer_reuse": "replay/placed_terminal.py:378-466; replay/input_play.py:5533-5534"
+  },
+  "inherited_artifact_read": {
+    "path": "runs/c255-acq-20261116T111518Z-22256-509600/guardian-save.json",
+    "sha256": "49b9d5d3c76985398b7973d2bf9d861d87c89d3cfbb0887067a49045f3c3d2ee",
+    "boundary_path": "runs/c255-acq-20261116T111518Z-22256-509600/save-shots/boundary.json",
+    "actual_png_read": "runs/c255-acq-20261116T111518Z-22256-509600/guardian-resume-shots/01-guardian-resume.png",
+    "scope": "Inherited2063 evidence; not fresh2064 acquisition"
+  },
+  "current_iteration_run": "runs/iteration2064-c258-r3/report.md only in supplied directory",
+  "parent_reported_tests": {
+    "gated": "5/5 53.758s",
+    "combined": "15 collected/4 UI skips/11 executed OK 72.561s"
+  },
+  "reviewer_ran_game_tests_builds_formatters_agents_git_mutation": false,
+  "recorded_utc": "2026-11-16T11:34:57.272649+00:00"
+}

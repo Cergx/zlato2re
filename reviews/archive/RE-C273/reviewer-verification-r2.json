@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C273",
+  "revision": 2,
+  "method": "Read-only source, retained JSON/hash/accounting joins and three actual PNGs. No reviewer tests/runtime/builds/agents/git mutation.",
+  "stage_path": "runs/c255-acq-20261117T134306Z-14016-455700/actor-marker-shots/stages.json",
+  "stage_sha256": "4d57f4f0bb0fb0b134c08a207fd765b989760630d4491746352ca847e1133e4a",
+  "stage_count": 11,
+  "pairs": [
+    {
+      "before": "before_fault",
+      "after": "after_fault",
+      "equal": true
+    },
+    {
+      "before": "open_page_before",
+      "after": "open_page_after",
+      "equal": true
+    }
+  ],
+  "fault_selection": {
+    "actor_choice": null,
+    "actor_selector": {
+      "index": -1,
+      "value": "",
+      "values": [
+        "67,279 Стражник | L1_2.P134_Svetlograd_Guardian | scripts\\dialogs\\zlato_czen_1\\l1_2.p134_svetlograd_guardian.d14.age.cs",
+        "207,44 Полковник Драгош | L1_2.P382_Weaponary_Leader | scripts\\dialogs\\l1_1\\l1_2.p382_weaponary_leader.d382.age.cs",
+        "276,114 Заведующий складом | L1.P618_Svet_1Zav | scripts\\dialogs\\l1_1\\l1.p618_svet_1zav.d618.age.cs",
+        "284,68 Верховный Жрец Котар | L1_3.P1_Kotar | scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs"
+      ]
+    }
+  },
+  "post_priest_retained_comparison": {
+    "owner": true,
+    "committed": true,
+    "diary": true
+  },
+  "earned": {
+    "owner": [
+      [
+        812,
+        1000
+      ],
+      [
+        1019,
+        1
+      ]
+    ],
+    "committed": {
+      "Kotar_povtor": 1.0,
+      "L1_Svetlograd_s1_MainQuest": 1.0
+    },
+    "diary": [
+      482
+    ]
+  },
+  "mapping_targets": [
+    {
+      "client_bounds": [
+        8,
+        31,
+        1000,
+        990
+      ],
+      "event_point": [
+        684,
+        125
+      ],
+      "image_offset": [
+        2,
+        2
+      ],
+      "image_point": [
+        682,
+        123
+      ],
+      "image_size": [
+        835,
+        626
+      ],
+      "label_bounds": [
+        88,
+        31,
+        839,
+        630
+      ],
+      "label_box": [
+        692,
+        117,
+        794,
+        127
+      ],
+      "marker_box": [
+        674,
+        115,
+        690,
+        131
+      ],
+      "person_id": "L1_3.P1_Kotar",
+      "position": [
+        284,
+        68
+      ],
+      "work_area": [
+        0,
+        0,
+        1920,
+        1032
+      ]
+    },
+    {
+      "client_bounds": [
+        8,
+        31,
+        1000,
+        990
+      ],
+      "event_point": [
+        696,
+        109
+      ],
+      "image_offset": [
+        2,
+        2
+      ],
+      "image_point": [
+        694,
+        107
+      ],
+      "image_size": [
+        806,
+        588
+      ],
+      "label_bounds": [
+        103,
+        31,
+        810,
+        592
+      ],
+      "label_box": [
+        704,
+        102,
+        757,
+        111
+      ],
+      "marker_box": [
+        686,
+        99,
+        702,
+        115
+      ],
+      "person_id": "L0.P741_priest1",
+      "position": [
+        289,
+        59
+      ],
+      "work_area": [
+        0,
+        0,
+        1920,
+        1032
+      ]
+    }
+  ],
+  "mapping_limit": "clicks are recorded by the acquisition helper immediately before actual Label event_generate; downstream page16546/5224 and source binding corroborate delivery. Not a callback payload trace or physical input claim.",
+  "missing_original_comparison_fields": [
+    "quest_requests",
+    "calculated_quests",
+    "calculated_diary_rows",
+    "diary full root/child/date contents"
+  ],
+  "readout_limit": "Inventory/Journal invoked and text asserted after Kotar earn only; no retained post-priest readout invocation/body.",
+  "inspected_pngs": [
+    {
+      "path": "runs/c255-acq-20261117T134306Z-14016-455700/actor-marker-shots/01-markers.png",
+      "sha256": "c66988ddb38e0c2cac17f9bae71d1783d41ea1c5e910622b5226eaa0d255ace3"
+    },
+    {
+      "path": "runs/c255-acq-20261117T134306Z-14016-455700/actor-marker-shots/06-priest-reply.png",
+      "sha256": "6011df7232daeabd2dad8918f4c0ef336d9cbb745f98e8fddb4680b3ca8a5a0d"
+    },
+    {
+      "path": "runs/c255-acq-20261117T134306Z-14016-455700/actor-marker-shots/07-fresh-play.png",
+      "sha256": "bc04d9c5f3339ed76cbe883b96a00c4f53ea6d504f8d6ca58ec4a2cd2bd5e3f9"
+    }
+  ],
+  "parent_verification": {
+    "marker_scenario_seconds": 16.396,
+    "affected_C271_C272_seconds": 51.582,
+    "full_suite_rerun": false
+  },
+  "optimization": "UNMEASURED",
+  "starts": [
+    {
+      "iteration": 2092,
+      "iteration_id": "Iteration2092",
+      "cycle_id": "RE-C273",
+      "started_utc": "2026-11-17T13:36:10.277692+00:00"
+    },
+    {
+      "iteration": 2093,
+      "iteration_id": "Iteration2093",
+      "cycle_id": "RE-C273",
+      "started_utc": "2026-11-17T13:44:50.564034+00:00"
+    }
+  ],
+  "reports": [
+    {
+      "iteration": 2092,
+      "iteration_id": "Iteration2092",
+      "cycle_id": "RE-C273",
+      "outcome": "completed",
+      "body_sha256": "9ff047b31575878a5122303dc1f83f9bf96e38962894d6c31a0c25eda455d0dd"
+    },
+    {
+      "iteration": 2093,
+      "iteration_id": "Iteration2093",
+      "cycle_id": "RE-C273",
+      "outcome": "completed",
+      "body_sha256": "ab765d06214d31a2c0d1e883e43d3d6fa36e082fa40e4c2836408656273d2d81"
+    }
+  ],
+  "late_begin_iterations": [
+    2093
+  ],
+  "verdict": "partial",
+  "project_complete": false
+}

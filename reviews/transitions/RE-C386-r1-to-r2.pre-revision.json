@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C386",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "pending_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "reporter_required": false,
+  "baseline_iteration": 2375,
+  "review_baseline_before": 2375,
+  "review_baseline": 2376,
+  "review_budget_before": 2,
+  "review_budget_after": 1,
+  "iteration_range": [2376, 2376],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2376],
+  "final_interval_iteration_ids": [2376],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {"2376": "partial"},
+  "canonical_reports": [
+    {"iteration": 2376, "iteration_id": "Iteration2376", "cycle_id": "RE-C386", "outcome": "partial", "body_sha256": "6bba65d4d4697ca5b94d129af2376d6cefe3aa11284993e385d35c6f0a72b503"}
+  ],
+  "pre_revision_files": {
+    "task_plan": {"path": "AUTONOMOUS_RE_TASK_PLAN.md", "sha256": "31aa790cf8e87837127a8797f62d8513aff55cb858966469c87c6c74a913e6c9"},
+    "reports": {"path": "AUTONOMOUS_RE_REPORTS.md", "sha256": "adeeefb23d0d34a4e61e1f83c7ad19133763b996042fce27ae1a3b8a6fcf465b"},
+    "global_plan": {"path": "AUTONOMOUS_RE_GLOBAL_PLAN.md", "sha256": "6b59206ab162ea1987b9238ae133ced57d0777391f45c9a6978cb95968b52491"},
+    "user_actions": {"path": "AUTONOMOUS_RE_USER_ACTIONS.md", "sha256": "67ddd2e6e5abaf955ccb189832c28dd96ad1dc64a1c4ed4c345dcf3e9660eb4e"},
+    "global_history": {"path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md", "sha256": "d5344f26d9ad3c76d4c4da9b240d8269d81bbe54b0ec1d90c0a458edd5ac6acb"}
+  },
+  "review_pending": {"cycle_id": "RE-C386", "agent_id": null},
+  "state_iteration": 2376,
+  "head": "c116831c61a70b7406d43c166ff8d217c840933c",
+  "note": "Recovery record written before replacing active owner files. Canonical report, evidence and finish body remain unchanged."
+}

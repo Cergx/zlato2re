@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C399",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default independently verifies the completion strategist bridge receipt and RE-C399-to-RE-C400 transition, aligns STATE and activates RE-C400. Supply a fresh parent-clock recorded_utc; verify and acknowledge one RE-C399 result before begin2419.",
+  "inputs": [
+    {"path": "reviews/review-RE-C399-r1.md", "sha256": "94fe8f86e6286402f69dadcdd4539893ca25d32e29c5b7d3169f6b59a729d8c4"},
+    {"path": "reviews/archive/RE-C399/task-plan-r1.md", "sha256": "88341fe5866e1295934f0384bd6e2ee6490450f9007138ef42ff975ceb1b0d6f"},
+    {"path": "reviews/archive/RE-C399/iteration-reports.md", "sha256": "be1b1b9ad9fc3765059a3480e316702a58899d0f93a054c4b2f1c10b0d102b84"},
+    {"path": "reviews/archive/RE-C399/closure.json", "sha256": "33ad633ec7772efa56b84143a431444bfde4d6b95da10ed238e12c3a34ffa623"},
+    {"path": "evidence/product-iteration-2417.json", "sha256": "d450e86b12f246215374243f106ad9b9f318f4983141977ba7a569e24061e129"},
+    {"path": "evidence/product-iteration-2418.json", "sha256": "ce2eb9b6d6a339b7e1c0715a0f983dc15f37591ccf348578ff5cd9e5ddf567c7"},
+    {"path": "runs/iteration2417-c399/finish-body-r1.md", "sha256": "264527091f1e0abec3595c1a3d980d35f091054e6097d41ef288c6971edb709d"},
+    {"path": "runs/iteration2418-c399/finish-body-r2.md", "sha256": "55afa55f15f2b8a9e64f0c100158f309320ba0a5b3c65d790ed571950e3271a8"},
+    {"path": "runs/iteration2418-c399/manifest.json", "sha256": "25a1bc9ea30882463518a51caf6dc9ba89773bf14bbe3e291cb4c64dd7bc18a7"}
+  ],
+  "required_report_content": [
+    "RE-C399 final plan r1 CLOSED PARTIAL (PORT_ONLY), two canonical partial starts/reports2417–2418 (2/10), with review link. The 2418 finish body calls the work r2; it is not an activated plan revision.",
+    "The real Run/Return/R control walks the current installed Player with Player.step to p344; page16871 and reply2803 commit exact podstrekatel_povtor=3.0 before close. Initial item=1.0 is evaluator metadata, not a Hero inventory effect.",
+    "Ordinary re-entry still ignores the committed value. Stale-scene and missing-input faults are exercised, but full named production fault/retry and published-page preservation are not proven. The child retains PID/argv, streams and matching pre/post hashes, but actions are a declared list, not runtime events, and the final manifest lacks the required snapshots.",
+    "Native T38 provider/controlled-Client and native/captured/graphical parity are unproven. Successor RE-C400 will consume the committed value on ordinary source-backed p344 re-entry; no user action is required."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C399-to-RE-C400.json"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C285",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Parent verifies specialist bridge and transition, aligns STATE and activates; dispatch one verified C285 reporter with fresh parent-clock recorded_utc before C286 work.",
+  "inputs": [
+    {"path": "reviews/review-RE-C285-r1-close.md", "sha256": "af56c522685cf10fd318431a39a64839bb86f717d38cd323853eaeb008645412"},
+    {"path": "reviews/archive/RE-C285/closure.json", "sha256": "108f600d84f0429b618ccb9a5c376f9213478884b6e8bf45ea5c766a5aad603c"},
+    {"path": "reviews/archive/RE-C285/task-plan-r1.md", "sha256": "4412b60db9c60ceceb42cb1ad22fb7392e0a63fb3d93aea57bf9a0daafc74c01"},
+    {"path": "reviews/archive/RE-C285/iteration-reports.md", "sha256": "3700da99c0311269aa333262144a151ce57c4502cc345839d582178730f88698"},
+    {"path": "evidence/product-iteration-2116.json", "sha256": "e24ed58d2a701f13bf2ae6ce3843309a12c4f5915a34f2453f8b6232044e8d20"}
+  ],
+  "facts": [
+    "C285 CLOSED COMPLETED at2116, one completed start, interval1/3, PORT_ONLY.",
+    "Moving exit Save captured presented position3954,919 and carried progress; same token handed off once to l1_1 and offered guardian page2237. Save advanced past pre-call position3846,583.",
+    "Reached os.replace fault preserved sentinel, same token/after#93 and compared receiver fields; callable restored before raise and immediate identical Save retry continued the route.",
+    "Restart and Load restored saved position/progress with no page or MOVING token and priest offered reply consumed. No separate timed no-travel observation or changed-progress challenge.",
+    "Held scenario345.981s is a duration, not a benchmark. No native save/world/motion parity or general atomicity; optimization UNMEASURED."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C285-to-RE-C286.json"
+}

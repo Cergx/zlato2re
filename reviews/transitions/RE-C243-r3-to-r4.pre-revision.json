@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C243",
+  "current_revision": 3,
+  "next_revision": 4,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    2014,
+    2015,
+    2016
+  ],
+  "baseline_iteration": 2013,
+  "old_review_baseline": 2015,
+  "review_baseline": 2016,
+  "review_budget": 3,
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C243/task-plan-r3.md",
+      "sha256": "8483b722af7584d4e3848450e5df81ed738299fe48b063fddc4bd57baa840297"
+    },
+    {
+      "path": "reviews/archive/RE-C243/iteration-reports-before-r4.md",
+      "sha256": "21b7adc48b29487892c7d9e09bc4316cb45bda92814c62216371968647715d69"
+    },
+    {
+      "path": "reviews/archive/RE-C243/global-plan-before-r4.md",
+      "sha256": "5e54a6994b3ac0e0440e4e90b13de9b15bbc1577fb18961158b146e78247cc8b"
+    },
+    {
+      "path": "reviews/archive/RE-C243/user-actions-before-r4.md",
+      "sha256": "683f590b7040c551724e8f277e8e5d7db9c30f67f761d778295e54a3164ffc7a"
+    }
+  ],
+  "recorded_utc": "2026-11-15T10:20:15.099446+00:00"
+}

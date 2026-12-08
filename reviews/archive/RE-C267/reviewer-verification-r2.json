@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C267",
+  "final_revision": 2,
+  "recorded_utc": "2026-11-17T10:54:40.872248+00:00",
+  "method": "Read-only source/canonical artifact/three retained PNG inspection; workflow status and strategic owner archive/accounting/hash checks. No runtime/tests/build/agents/git mutation.",
+  "preimages": [
+    {
+      "path": "reviews/archive/RE-C267/task-plan-r2.md",
+      "sha256": "4a36790c2b306e8ff0ae82f22979f580eb803e4aed112f5d4d91126dc583f0a3"
+    },
+    {
+      "path": "reviews/archive/RE-C267/iteration-reports.md",
+      "sha256": "d82c15fd04a53d3bfaf7394637c0f728bae3c22782c1aa48c58ee420f4f48b8b"
+    },
+    {
+      "path": "reviews/archive/RE-C267/global-plan-before-close.md",
+      "sha256": "6a0478358240197f04f481e47b986c8e483189f10eb706795f97901afc592554"
+    },
+    {
+      "path": "reviews/archive/RE-C267/user-actions-before-close.md",
+      "sha256": "4ad5b75d08fa926b3acbce460599ac6a63cb79ad1db07e5c74ef0a4f8a798877"
+    }
+  ],
+  "source_artifact_sha256": {
+    "replay/placed_checkpoint.py": "e017714c4559e2705b793ffdd9e2e81d952b006722723cdfbe80997ed69e2790",
+    "replay/placed_terminal.py": "1c6e4fce6f71f00ea057ca5c223baeabaf42c19fa6316e9298fb44569133afea",
+    "replay/input_play.py": "4ea2e05fc0236c146ff96eac5df23094f1845febbf933f3926dea5fb295dcb2e",
+    "tests/test_tk_journey_panel.py": "ebc3d151fa3eb7363e757d80b326cb18a5a7734c8e7b675ae83814445bf1cc73",
+    "tests/paid_gui_reader.py": "df909fb2f55ff5d3ec453671f30402224e3271f70a488c3b83c02eb79fadae64",
+    "evidence/product-iteration-2080.json": "dc017d375a1fe2595ad3f28c70e7f4e4c7b00f0a0b72781a012289ad3413c1b3",
+    "evidence/product-iteration-2081.json": "40a61dd8366b916ef9d5686999e0afc1f3316dc4ceff168dc31a9e4fc186ec3d",
+    "runs/c255-acq-20261117T104611Z-20360-306300/paid-child.json": "c5ae8ba0f954922ffcf00f62503e661c2de043c5ef6228effe41d31d3e5cd134",
+    "runs/c255-acq-20261117T104611Z-20360-306300/paid-l10.json": "feab17d24cca55de839fff75fe19198acdc54c2ec40fa107619b62b6a00f5279"
+  },
+  "checks": {
+    "verbatim_preimages": true,
+    "archived_plan_report_cycle_and_baseline": true,
+    "all_unique_starts_reported": [
+      2080,
+      2081
+    ],
+    "late_begin_iterations": [
+      2080,
+      2081
+    ],
+    "successor_baseline_N": [
+      2081,
+      4
+    ],
+    "task_plan_edit_boundary_repaired": true
+  },
+  "verdict": "partial",
+  "gaps": [
+    "Distinct child only displays fresh7807; final_owner true, no fresh reply/result.",
+    "Child source has initial control/input, one post-focus foreground and final input checks, not per-effect gates.",
+    "Retained child13 image visibly overlaid.",
+    "Paid SET row validation, target/lattice joins and unsupported live population refusal incomplete.",
+    "Rollback source includes script_owners, but acquired fault is decode-before-install, not late presentation.",
+    "Writer compact detached paid lifecycle JSON absent."
+  ],
+  "reported_checks": {
+    "gated": "6/6 121.850s",
+    "narrow": "10 collected / 5 UI skips / 5 executed 29.521s",
+    "full_suite": "unrun",
+    "optimization": "UNMEASURED"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C296",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2139,
+  "old_review_baseline": 2140,
+  "old_review_budget": 2,
+  "review_baseline": 2141,
+  "review_budget": 2,
+  "iteration_range": [2140, 2141],
+  "interval_iterations": [2141],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2140, 2141],
+  "outcomes": {"2140": "completed", "2141": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "2141 repaired terminal resume and schema16 guard order; the required graphical startup dispatch still rejects schema19 by selecting the incompatible Kotar reader. Preserve the ordinary earned return and both starts; repair the actual graphical consumer and finish finite checkpoint representability and observation joins in the same cycle.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C296/task-plan-r2.md", "sha256": "d7d26be4895076fb19df3a6529ea1eab3c3173bc5ec67fe514263a502107683e"},
+    {"kind": "reports", "path": "reviews/archive/RE-C296/iteration-reports-r2.md", "sha256": "068a430b868d1dbb3ebe2f2ee355b9ce962c9eb057d121cdcf4fc9bd0e7fdc05"}
+  ]
+}

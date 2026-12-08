@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C585",
+  "transition_receipt": "reviews/transitions/RE-C585-to-RE-C586.json",
+  "dispatch_only_after": "Independently verify and bind the strategist bridge. Verify this receipt, align the sole STATE NEXT at 2680 and activate C586 for accounting only. Dispatch exactly one C585 result with fresh parent-clock recorded_utc, verify and acknowledge it or keep it pending. No C586 result or prior redispatch. Stay paused.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C585/closure.json",
+      "sha256": "fdc604c7f9211909867c7759608f6089b0de0544f7cbd7392ab091b857e6afd3"
+    },
+    {
+      "path": "reviews/review-RE-C585.md",
+      "sha256": "e082efd389883364df70030c296b00b8c2b25ca5beb5bc1e5396d4fa7621e5d9"
+    },
+    {
+      "path": "reviews/archive/RE-C585/task-plan-r1.md",
+      "sha256": "36a9d568a9b5f587dc604aae55bb449ece2e0605229a0cf3932fe2a7a56e3c7a"
+    },
+    {
+      "path": "reviews/archive/RE-C585/iteration-reports.md",
+      "sha256": "ac343ab7e4b602bf49cc225441205ae47f6a91ff8e5e652c7bd0e9c1c0c347bf"
+    },
+    {
+      "path": "evidence/product-iteration-2680.json",
+      "sha256": "c0dc465f34a443282b48d5eb9e2dea907393b87c6ca64086f67de51b6dca682b"
+    },
+    {
+      "path": "runs/iteration2680-c585/live/result.json",
+      "sha256": "a0f08211a9d3a582bdd268af563c72afd8ce7e447f3699e768cb4c025c8674db"
+    },
+    {
+      "path": "runs/iteration2680-c585/offline.log",
+      "sha256": "5f6c018fbea233634d51a3f51e1bef016cf61afcbb26f04eba6df0dce002b682"
+    },
+    {
+      "path": "runs/iteration2680-c585/build-pins.json",
+      "sha256": "b12aeb0daf1eae55861bfe5b6065ab5cb2f0d6137baf31bbda79f06ec056c853"
+    }
+  ],
+  "required_report_content": [
+    "One short Russian result: RE-C585 r1/G3 closed partial, canonical iteration 2680 (1/1). Link review and evidence. Separate native and offline-only findings.",
+    "Game-confirmed: one launch loaded slot1 with three menu clicks. Pre-Space KeyError life read Ilon LIFE from the Client actor instead of the Server row, before observer attach. Zero keys, shots or retaliation captures; no combat or retaliation join. Saves/checked settings unchanged, no HKCU writes recorded, GoldenLand and DXWnd left open as ordered.",
+    "Offline only: Server-row fix, 15 replay branches including no-cost and second-shot provocation, battery zero failures and 47 matching rebuilt run-file pins. host_paths.py differs from HEAD with scoped equivalence; no clean-tree or live validation claim. No new port gameplay, admission, PORT_ONLY behavior, parity or measured speedup.",
+    "State measured work-to-canonical-finish and closing-to-ready separately from the transition receipt; closing excludes activation and reporting. Use fresh parent-clock recorded_utc from the assignment verbatim.",
+    "Then C586 administrative pause at 2680, both baselines 2680, schema-only N1, no starts, sessions, carry-over, own result, retries, relaunch, provocation, successor execution or /loop. Prior acknowledgements stand."
+  ]
+}

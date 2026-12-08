@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C440-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C440",
+  "next_cycle": "RE-C440",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2541,
+  "baseline_iteration": 2540,
+  "next_iteration": 2542,
+  "review_by_iteration": 2544,
+  "preserved_iterations": [2541],
+  "review_path": "reviews/review-RE-C440-r1.md",
+  "review_sha256": "f76c2d7965850fb9a043246b4cb416b638efdf37e224391cf05f1cdc1bd57baf",
+  "disposition_path": "reviews/archive/RE-C440/revision-r1-to-r2.json",
+  "disposition_sha256": "fca94d0714b81f64f1ce01bd3b53471f72b125fd3ec5053ce94ff8ca4bac497b",
+  "pre_revision_path": "reviews/transitions/RE-C440-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "fa1ebd9064eeed30e228e0ade5dcaab3c7e6713432dc283ca83b88d14e96cf55",
+  "next_plan_sha256": "65a83034cc6c9c11758675e2dd71714415ff5d4df7cae966c003af0a561207ae",
+  "global_plan_sha256": "0b288b0922c39492b95ef32edf0bef88c6cb581fb27f78d2c6ecbd6b2b3b4909",
+  "user_actions_sha256": "bc1b9761a7146d06f49a85bd08836af163f314f78559de172985049ef5088279",
+  "reports_sha256": "9d962b8b555fc7779df73fe1dca507efc84e60f16fdd207d8f06f06501390b3c",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C440/task-plan-r1.md",
+      "sha256": "9d23b2ee0db38c423807e812c9b3521a7bcecebed417926f893921b6527f0cc8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C440/iteration-reports-before-r2.md",
+      "sha256": "01b386bf8d054f33a672bdf8c749e1489f3335f12b5979dc34110bb0177fe9d6"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C440/revision-r1-to-r2.json",
+      "sha256": "fca94d0714b81f64f1ce01bd3b53471f72b125fd3ec5053ce94ff8ca4bac497b"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "cbaaed7e6d1ef171f9bf31875a0d8d8f4aced42041f1e2f13d204da8a410b347",
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "reports_reset": false,
+  "acceptance_met": false,
+  "gameplay_target_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID. Workflow status currently has review:null, so record the completed RE-C440 review/pending state before applying this receipt. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C440-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then run revise with the same receipt. Do not run verify-transition/activate, reset REPORTS or dispatch a reporter. Preserve start/report2541, all immutable finish bodies and prior archives. Recheck STOP, ownership and live workflow gates before begin2542; review by2544.",
+  "recommended_state_alignment": "Keep Iteration:2541, mode, STOP/owner/roles and full searchable STATE. Record RE-C440 r1 reviewed PARTIAL at1/10 (PORT_ONLY), same cycle open as r2/G3/N3, canonical start/report2541 partial, no failed/interrupted/unfinished IDs, acceptance_met:false and project_complete:false. Retain the corrected P382 placement l1_3 (207,44), ordinary terminal page170/reply184 close, INTELLIGENCE refusal, P618 diagnostic KeyError0 and evidence940 Hero->P618 QST_1_0_1=971 amount1 partial semantics with open provider/notification effects. Note that C009/C012/C013 already exhausted the static producer route and evidence945/946 used slot0 without binding the configured save. Set sole Current NEXT to RE-C440 r2/G3/N3 (baseline2540; review baseline2541; cycle1/10; next2542; review by2544): one bounded native provenance acquisition from the exact configured save, minimum producer/atomic handoff integration, then ordinary P382->P618 bow713/arrows919 consumer acceptance once. PORT_ONLY; no activation or reporter for this revision."
+}

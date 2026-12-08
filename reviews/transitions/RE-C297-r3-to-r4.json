@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C297-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C297",
+  "next_cycle": "RE-C297",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2151,
+  "review_by_iteration": 2152,
+  "next_iteration": 2152,
+  "current_revision": 3,
+  "next_revision": 4,
+  "baseline_iteration": 2148,
+  "iteration_range": [
+    2149,
+    2151
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2149,
+    2150,
+    2151
+  ],
+  "review_path": "reviews/review-RE-C297-r3.md",
+  "review_sha256": "008142cc90d95a1c6a34146815b2e1fb1dec34529b1496654effd8219046030e",
+  "disposition_path": "reviews/archive/RE-C297/revision3-closure.json",
+  "disposition_sha256": "4172721567c083799d75b953645cb0e978610e02ea066c27b1c19223d50dc380",
+  "next_plan_sha256": "007b27d5b0cd55e20b6e1a0cd454139bc3516859f58d94e793dce66d629ade8a",
+  "global_plan_sha256": "c4caf02ecabba339eac9cf7e3e680f4bfe17f6ed60502d8b47da32b86f897f32",
+  "user_actions_sha256": "a88c42fdf2fcf35224b5e0e6aecfc0d636ea622e8f19010133a1ca5f98ce41b7",
+  "reports_sha256": "1f3260bb7c5a7d5860082bb0b92b2d625eba47e7aa4ebe1964806b4f3b2333cc",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "07d7488dc40b50aafc41622da9620be99962d895b6902b76cabbfedd3a6283c7",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C297/task-plan-r3.md",
+      "sha256": "60de91084dec3ae1e105693e6359029f056d43e6f10bac635932d8339c43d954"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C297/iteration-reports-r3.md",
+      "sha256": "0420ca7d6f3efbc4c3b17a2a879b10b05b42bdd734349e746b67936d51c39ff9"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C297/revision3-closure.json",
+      "sha256": "4172721567c083799d75b953645cb0e978610e02ea066c27b1c19223d50dc380"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C297-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "8eb747ebd00506051b186acfa2828aff0db10816abf793a521c0d6f0b4235bad",
+  "parent_required": "Verify bridge execution and verify-revision, align factual STATE, and apply revise before any new start. No activate, REPORTS reset or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2151 and all completed starts. R3 observed the retry ID absent after pumping Tk, not cancellation/non-entry through its actual due bound. Immediate document data and offered priest continuation agree at PORT_ONLY scope. Sole NEXT: RE-C297 r4/G5/N1; first/review by2152. Isolate schema16 and bind cancellation/due and stopped-load/immediate/played projections; restore displaced C296 controls. Durably begin after pending and normal gates clear."
+}

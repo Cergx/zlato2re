@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C245",
+  "current_revision": 3,
+  "next_revision": 4,
+  "status": "preimages_verified",
+  "cycle_closed": false,
+  "preserved_iterations": [2025, 2026, 2027, 2028],
+  "iteration_range": [2025, 2028],
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C245/task-plan-r3.md","sha256":"9bae97517e52c7b07509ea0a08fbbfc250ab255a2cb5f09c7b8a57045c3f9a5d"},
+    {"kind":"reports","path":"reviews/archive/RE-C245/iteration-reports-before-r4.md","sha256":"1aedaa496292271f5ed4961f32a7171fdf81d6b1b751a132a970a396b307c329"},
+    {"kind":"global_plan","path":"reviews/archive/RE-C245/global-plan-before-r4.md","sha256":"ed0f9eb67a930d1eb4461c6ae30506ec7f0cc57cfaca6be8e1dcefe54d1b28f1"},
+    {"kind":"user_actions","path":"reviews/archive/RE-C245/user-actions-before-r4.md","sha256":"09d71413857794b25702ce675b00df26f0acf53eb2130e4a1e17f3ff0fdd8726"}
+  ],
+  "application": "Preserve pending review. Complete r4 owner files, verify preservation, write ready revision receipt last. Parent verifies bridge and verify-revision then revise, never activate. No reporter."
+}
