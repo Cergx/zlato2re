@@ -81,6 +81,13 @@ class DiaryBlocksTest(unittest.TestCase):
         self.assertEqual(texts[81]['tech'], 'L11_rouge_2')
         self.assertTrue(texts[81]['lit'])
 
+    def test_current_quest_texts(self):
+        from replay.diary_blocks import current_quest_texts
+        from replay.quest_tables import load_quest_tables
+        current = current_quest_texts(self.walk, load_quest_tables())
+        self.assertEqual(len(current), 31)
+        self.assertEqual(current[79]['tech'], 'L11_rouge_5')
+        self.assertTrue(current[79]['lit'])
 
 if __name__ == '__main__':
     unittest.main()

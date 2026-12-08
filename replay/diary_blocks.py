@@ -110,3 +110,20 @@ def stage_texts(walk: dict, quest_tables: dict) -> dict:
                         'date': block['date'], 'tech': entry['tech'],
                         'lit': entry['lit']}
     return found
+
+
+def current_quest_texts(walk: dict, quest_tables: dict) -> dict:
+    """group -> {stage, date, tech, lit} for the pending (dateless) stage.
+
+    Groups without a dateless 22-block are absent (completed or stageless).
+    """
+    texts = stage_texts(walk, quest_tables)
+    current = {}
+    for stage, entry in texts.items():
+        if not entry['dated']:
+            group = entry['group']
+            if group in current:
+                raise ValueError('group %d has two pending stages' % group)
+            current[group] = {'stage': stage, 'date': entry['date'],
+                              'tech': entry['tech'], 'lit': entry['lit']}
+    return current
