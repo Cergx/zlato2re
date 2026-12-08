@@ -241,6 +241,7 @@ FLOORS = {
     'test_recipes.py': 5,
     'test_scenario_demo.py': 5,
     'test_diary_blocks.py': 10,
+    'test_diary_meta.py': 4,
     'test_hero_templates.py': 4,
     'test_wear_slots.py': 4,
     'test_date_epoch.py': 5,
