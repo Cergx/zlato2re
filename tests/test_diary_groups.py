@@ -64,6 +64,12 @@ class DiaryGroupsTest(unittest.TestCase):
             self.assertEqual((offer, nxt),
                              (header['offered'], header['offered'] + 1))
 
+    def test_ref_id_collides(self):
+        from collections import Counter
+        ids = Counter(h['ref_id'] for h in self.headers)
+        self.assertEqual((len(self.headers), len(ids)), (41, 40))
+        self.assertEqual(ids[481], 2)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
