@@ -43,6 +43,7 @@ class ScenarioDemoTest(unittest.TestCase):
     def test_rest_and_craft(self):
         demo = play_demo(seed=1)
         self.assertEqual(demo['rested'], (0, 13, True))
+        self.assertEqual(demo['days'], 488)
         self.assertEqual(demo['craftable'], 0)
 
     def test_journal(self):

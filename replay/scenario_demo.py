@@ -20,6 +20,7 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
 
 from replay.chain_runner import play_weapon_chain
 from replay.combat_sim import simulate_battle
+from replay.date_epoch import days_from_beginning
 from replay.diary_blocks import diary_chunk, logical_records, walk_blocks
 from replay.recipes import load_recipes
 from replay.rest_advance import advance_rest
@@ -58,6 +59,7 @@ def play_demo(seed: int = 1) -> dict:
     oracle = gryn_lv1_oracle()
     knife = next(row for row in oracle if row['uid'] == 620)
     rested = advance_rest(21, 5)
+    days = days_from_beginning(1125, 9, 11)
     owned = {ref for ref, _ in items}
     craftable = sum(1 for recipe in load_recipes().values()
                     if set(recipe['inputs']) <= owned)
@@ -72,6 +74,7 @@ def play_demo(seed: int = 1) -> dict:
             'trip': dict(TRIP),
             'knife_price': knife['price'],
             'rested': rested,
+            'days': days,
             'craftable': craftable,
             'journal_groups': journal['count'],
             'journal_records': sum(1 for rec in records
