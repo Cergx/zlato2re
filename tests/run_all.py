@@ -244,11 +244,14 @@ FLOORS = {
 
 
 if __name__ == '__main__':
+    only = [arg for arg in sys.argv[1:] if not arg.startswith('-')]
+    picked = [f for f in FILES
+              if not only or any(part in f for part in only)]
     total = 0
     total_skipped = 0
     skipped_files = []
     bad = []
-    for f in FILES:
+    for f in picked:
         n, ok, out, skipped = run(f)
         total += n
         total_skipped += skipped
