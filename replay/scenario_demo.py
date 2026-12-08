@@ -18,20 +18,30 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
     if entry not in sys.path:
         sys.path.insert(0, entry)
 
+from automation.host_paths import resolve_host_path
 from replay.chain_runner import play_weapon_chain
 from replay.combat_sim import simulate_battle
 from replay.date_epoch import days_from_beginning
 from replay.diary_blocks import diary_chunk, logical_records, walk_blocks
+from replay.hero_record import read_hero_sheet
 from replay.recipes import load_recipes
 from replay.rest_advance import advance_rest
 from replay.shop_oracle import gryn_lv1_oracle
+from replay.spellbook import known_spells
 from replay.xp_level import level_threshold, xp_to_level
+from save_reader import load_world
 
 LOOT_ARROWS = 30  # [INFERENCE] victory loot size; native loot unobserved.
 
 TRIP = {'exit': ('tg_exit_L1_2.scr', (-1, 2933)),
         'arrival': ('L1_2_e_L1_3', (309, 51)),
         'gryn': (238, 266)}
+
+
+def _cergx_sheet():
+    buf = open(str(resolve_host_path('authoritative_zlato2') / 'Saves'
+                   / 'slot1.sav'), 'rb').read()
+    return read_hero_sheet(load_world(buf)[1])
 
 
 def play_demo(seed: int = 1) -> dict:
@@ -79,6 +89,7 @@ def play_demo(seed: int = 1) -> dict:
             'journal_groups': journal['count'],
             'journal_records': sum(1 for rec in records
                                    if rec['size'] == 22),
+            'spells': [s['tech'] for s in known_spells(_cergx_sheet())],
             'victory': victory,
             'rounds': fight['rounds'],
             'loot_arrows': arrows}

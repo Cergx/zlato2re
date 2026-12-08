@@ -51,5 +51,11 @@ class ScenarioDemoTest(unittest.TestCase):
         self.assertEqual(demo['journal_groups'], 42)
         self.assertEqual(demo['journal_records'], 141)
 
+    def test_spellbook(self):
+        demo = play_demo(seed=1)
+        self.assertEqual(demo['spells'],
+                         ['dark_boiling_blood', 'dark_control_last',
+                          'elem_brick_wall'])
+
 if __name__ == '__main__':
     unittest.main()
