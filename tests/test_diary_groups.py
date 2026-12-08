@@ -28,7 +28,7 @@ class DiaryGroupsTest(unittest.TestCase):
     def test_first_header_spot(self):
         self.assertEqual(self.headers[0], {
             'section': 3, 'offered': 6, 'flag': 1, 'ref_id': 216,
-            'date': (1125, 8, 21), 'entry': (6, 7, 1)})
+            'date': (1125, 8, 21), 'chapter': -1, 'entry': (6, 7, 1)})
 
     def test_offered_edges_or_unreached(self):
         edges = set(diary_edges(self.chunk))
@@ -69,6 +69,15 @@ class DiaryGroupsTest(unittest.TestCase):
         ids = Counter(h['ref_id'] for h in self.headers)
         self.assertEqual((len(self.headers), len(ids)), (41, 40))
         self.assertEqual(ids[481], 2)
+
+    def test_chapters_group_hubs(self):
+        from collections import Counter
+        chapters = Counter(h['chapter'] for h in self.headers)
+        self.assertEqual(chapters[-1], 10)
+        self.assertEqual(chapters[15], 5)
+        by_offer = {h['offered']: h['chapter'] for h in self.headers}
+        self.assertEqual(
+            [by_offer[s] for s in (79, 85, 351, 357, 363)], [2, 2, 13, 13, 13])
 
 
 if __name__ == '__main__':

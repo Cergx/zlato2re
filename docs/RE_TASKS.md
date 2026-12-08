@@ -48,7 +48,7 @@
 | К выполнению | Формула цен торговли (статика) | runs/trade-price: trade_panel: 0x1408eb84 + строитель (0x14006544) + хендлер 0x14041558 (флаг +0x5528) + аллокатор строк (0x14028404/0x140286b0). Дальше: геттер цены. |
 | Подтверждено | Мета дневника w6-14 (рантайм-пропуск) | replay/diary_meta.py: 66 видов ни с чем не коррелируют; w7 в .text/кучу; пропуск запинен 125/126; 4 теста OK, floor 4. |
 | Подтверждено | Семантика флагов BT_VARS (14 флипов) | Флаг = write-touch (1 = never written): 11/14 с тем же значением; 8/14 вне диалогов (движок). Значения = состояние; порт value-first уже игнорит. Без кода. |
-| Подтверждено | Заголовки групп дневника (45 w2=offer) | replay/diary_groups.py: section/offered/flag/id/date + entry-echo; 38/41 ребро, 71/383/544 недостигнуты; ref_id коллизия 481×2 (не ключ); 6 тестов OK, floor 6. |
+| Подтверждено | Заголовки групп дневника (45 w2=offer) | replay/diary_groups.py: section/offered/flag/id/date/chapter/entry-echo; 38/41 ребро; w23 = глава-хаб (L11/L4/L5/L3/-1 misc); ref_id коллизия 481×2; 7 тестов OK, floor 7. |
 | К выполнению | Живая: worn tooltip->save join | Тултип носимого + поиск uid в сейве. БЛОК: оператор за машиной. |
 
 Исходная запись для следующей задачи — [live8/hits.jsonl](../runs/task-ilon-retaliation/live8/turn-observer/hits.jsonl). Итог сеанса — [report.md](../runs/task-ilon-retaliation/report.md).

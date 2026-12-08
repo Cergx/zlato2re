@@ -13,7 +13,7 @@ import struct
 
 
 def group_headers(walk: dict, chunk: bytes) -> list[dict]:
-    """45-block headers: section/offered/flag/id/date per group."""
+    """45-block headers: section/offered/flag/id/date/chapter."""
     count = len(chunk) // 4
     words = struct.unpack_from('<%di' % count, chunk[:count * 4])
     headers = []
@@ -27,6 +27,7 @@ def group_headers(walk: dict, chunk: bytes) -> list[dict]:
             'flag': words[a + 5],
             'ref_id': words[a + 6],
             'date': (words[a + 7], words[a + 8], words[a + 9]),
+            'chapter': words[a + 23],
             'entry': (words[a + 24], words[a + 25], words[a + 26]),
         })
     return headers
