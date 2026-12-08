@@ -89,5 +89,38 @@ class GrynTradeWalkTest(unittest.TestCase):
         self.assertEqual(cmds[0]['effect'], 'trade-panel')
 
 
+class InterTraderWalkTest(unittest.TestCase):
+    """P662 one-click trade oracle (second merchant, spread data)."""
+
+    @classmethod
+    def setUpClass(cls):
+        base = os.fspath(resolve_host_path('authoritative_zlato2')) + '\\Data'
+        cls.pak_levels = Pak(os.path.join(base, 'levels.pak'))
+        cls.pak_scripts = Pak(os.path.join(base, 'scripts.pak'))
+        cls.sdb_pak = Pak(os.path.join(base, 'sdb.pak'))
+        _pak, cls.texts = dialogue_phrase_texts()
+
+    def test_one_click_trade(self):
+        from replay.cs_reader import read_cs
+        member = 'scripts\\dialogs\\l1_1\\l0_inter_traider2.age.cs'
+        entry = placed_person_entry(self.pak_levels, self.pak_scripts,
+                                    'l1_2', position=(155, 123))
+        self.assertEqual(entry['display_name'], 'Торговец всякой всячиной')
+        world = _world()
+        start = world.find(b'BT_VARS')
+        rows = load_vars_full(world[start:world.find(b'BT_', start + 8)])
+        nodes = read_cs(self.pak_scripts.read(member))['nodes']
+        params = hero_parameters(world)
+        params['REPUTATION'] = {n: v for n, v, _f in rows}['slava']
+        params.update(VITALS)
+        counts = hero_item_counts(world, self.sdb_pak)
+        base_state = {n: float(v) for n, v, _f in rows}
+        page = _answer(nodes, params, counts, base_state, 10783, 10784)
+        self.assertTrue(page['close_requested'])
+        cmds = [c for c in page['policy_commands']
+                if c.get('command_id') == 0x0700000D]
+        self.assertEqual(len(cmds), 1)
+
+
 if __name__ == '__main__':
     unittest.main()
