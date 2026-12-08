@@ -222,6 +222,7 @@ FLOORS = {
     'test_combat_sim.py': 9,
     'test_terminal_legs_l13.py': 9,
     'test_spells.py': 4,
+    'test_spellbook.py': 4,
     'test_item_labels.py': 3,
     'test_hero_items.py': 9,
     'test_merchant_stock.py': 5,
