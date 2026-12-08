@@ -1,8 +1,9 @@
 """Crafting recipes (RCP_* inputs -> output), headless port.
 
-Recipe .itm tails carry (0,0,price,1,0,0,TIER,0,0,0,-1,1x7,
+Recipe .itm tails carry (0,0,price,1,0,0,LEVEL,0,0,0,-1,1x7,
 in1,in2,out,0): always 2 inputs + 1 output after the -1 separator
-(328/328 uniform; TIER 1 = smithing, 2 = alchemy).
+(328/328 uniform; LEVEL 1-5 = required skill level). The school is
+the tech prefix (RCP_1_* smithing x284, RCP_2_* alchemy x44).
 Grounded: flowers+jaws -> antidote (1393). Skill gates (alchemy
 >= 10, legacy lead) and craft chance stay unported (no live UI).
 """
@@ -36,7 +37,9 @@ def load_recipes() -> dict[int, dict]:
                 or words[11:18] != (1, 1, 1, 1, 1, 1, 1)):
             raise ValueError('recipe shape drift at uid %d: %r'
                              % (uid, words))
-        found[uid] = {'tier': words[6],
+        tech = labels[uid].get('tech') or ''
+        found[uid] = {'level': words[6],
+                      'school': 'smithing' if tech.startswith('RCP_1_') else 'alchemy',
                       'inputs': (words[18], words[19]),
                       'output': words[20]}
     return found

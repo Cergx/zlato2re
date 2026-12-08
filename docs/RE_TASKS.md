@@ -34,7 +34,7 @@
 | Подтверждено | Двери l1_3/l1_2 + триггеры (5/8) | replay/door_triggers.py: BLK_DOOR x TDSC (sklad 3042,928; kuzna 3123,2158); склад-триггеры пинуют live-таргет; 5 тестов OK, floor 5. Проекция OUT. |
 | Подтверждено | Сетка тайлов MHDR (24B/tile) | replay/tile_grid.py: l1_3 174x174 + l1_2 168x164 EXACT, 4x6B сабтайлы; 5 тестов OK, floor 5. Walk-бит парк (нужен live на .lvl). |
 | К выполнению | Живая: писатель effect-блоков (HWBP) | Брейк на consumer 0x1404BF8C (lookup 0x1402914C; якори пинуются, 2 OK); очередь кончается BSS-виртвызовом. Статика закрыта. |
-| Подтверждено | Рецепты крафта (328) | replay/recipes.py: 2 входа + выход за -1 (MAT/RGT->POT/gear; sdb 44 = алхимия, .itm все 328); 5 тестов OK, floor 5. Шанс/гейты OUT. |
+| Подтверждено | Рецепты крафта (328) | replay/recipes.py: 2 входа + выход за -1 (уровень 1-5, школа по префиксу RCP_1/2 = 284/44); 5 тестов OK, floor 5. Шанс/гейты OUT. |
 | Подтверждено | Семьи оружия/боеприпасов (172) | replay/weapon_ammo.py: WPN_* по 1848 .itm (42 лука+3 стрелы, 41 арбалет+3 болта...); 5 тестов OK, floor 5. |
 | Подтверждено | Путь зельевара P662 (backup) | 10783->10784+TRADE + inv019 identity (118, POT_1_00_1); 3 теста OK, floor 3. |
 | Подтверждено | Таблицы квестов + first-record дневника | replay/quest_tables.py: 555 tech/lit; diary FIRST-RECORD-ONLY + observed (bag@510/raw173, 9 чистых пар quest/quest+1, bag twice = history+current); 8 тестов OK, floor 8. Мульти-проход OPEN. |

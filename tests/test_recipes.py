@@ -23,14 +23,16 @@ class RecipesTest(unittest.TestCase):
 
     def test_antidote_spot(self):
         recipe = self.recipes[1393]
-        self.assertEqual(recipe['tier'], 2)
+        self.assertEqual(recipe['level'], 2)
+        self.assertEqual(recipe['school'], 'alchemy')
         self.assertEqual(recipe['inputs'], (445, 440))
         self.assertEqual(recipe['output'], 943)
         self.assertEqual(self.labels[943]['lit'], 'Противоядие')
 
     def test_smith_tier_spot(self):
         recipe = self.recipes[1111]
-        self.assertEqual(recipe['tier'], 1)
+        self.assertEqual(recipe['level'], 1)
+        self.assertEqual(recipe['school'], 'smithing')
         self.assertEqual(recipe['output'], 918)
 
     def test_outputs_are_items(self):
