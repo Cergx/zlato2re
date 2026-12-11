@@ -654,6 +654,255 @@ def decode_owner_checkpoint_info(payload, expected_identity, resource_blobs,
         payload, expected_identity, resource_blobs, expected_session,
         evaluation_digest, items_pak, sdb_pak)
 
+TRADE_PURCHASE_SCHEMA = 33
+TRADE_PURCHASE_PROFILE = 'calculated-placed-trade-purchase-closed-progress-v1'
+
+
+def _trade_requests_block(requests):
+    if isinstance(requests, str) or not isinstance(requests, (list, tuple)):
+        raise PlacedCheckpointError('trade requests must be a sequence')
+    rows = []
+    for request in requests:
+        if not isinstance(request, dict):
+            raise PlacedCheckpointError('a trade request is not an object')
+        keys = set(request)
+        if keys not in ({'command_id', 'reference'},
+                        {'command_id', 'reference', 'stage_reference'}):
+            raise PlacedCheckpointError(
+                'a trade request has an unsupported field set')
+        command_id = request['command_id']
+        if not isinstance(command_id, int) or isinstance(command_id, bool):
+            raise PlacedCheckpointError(
+                'trade request command id is not an integer')
+        reference = request['reference']
+        if not isinstance(reference, str) or not reference:
+            raise PlacedCheckpointError('trade request reference is empty')
+        row = {'command_id': command_id, 'reference': reference}
+        if 'stage_reference' in request:
+            stage = request['stage_reference']
+            if not isinstance(stage, str) or not stage:
+                raise PlacedCheckpointError(
+                    'trade request stage_reference is empty')
+            row['stage_reference'] = stage
+        rows.append(row)
+    return rows
+
+
+def _trade_market_block(market, receipt):
+    from replay.trade_snapshot import TradeSnapshot, TradeSnapshotError
+
+    def party_block(party):
+        return {
+            'owner_key': party.owner_key,
+            'capacity': party.capacity,
+            'inventory_instance_ids': list(party.inventory_ids),
+            'wallet': {'instance_id': party.wallet_id,
+                       'reference': party.wallet_reference,
+                       'amount': party.money},
+            'known_items': [{'instance_id': row.instance_id,
+                             'reference': row.reference,
+                             'amount': row.amount}
+                            for row in party.known_records],
+            'complete_inventory': party.complete_inventory,
+        }
+
+    try:
+        instance_rows = []
+        for item in market.instances:
+            instance_rows.append({
+                'instance_id': item.instance_id, 'reference': item.reference,
+                'kind': item.kind, 'base_price': item.base_price,
+                'raw_flags': item.raw_flags, 'amount': item.amount,
+                'durability': item.durability,
+                'modifier_count': item.modifier_count,
+                'effects': [json.loads(effect) for effect in item.effects],
+                'technical_name': item.technical_name,
+            })
+    except ValueError as exc:
+        raise PlacedCheckpointError(
+            'trade market effects are not JSON') from exc
+    shaped = {
+        'schema': 1,
+        'merchant': {'person_id': market.merchant_person_id,
+                     'position': list(market.merchant_position),
+                     'inventory_reference': market.inventory_reference},
+        'buyer': party_block(market.buyer),
+        'seller': party_block(market.seller),
+        'current_instances': instance_rows,
+        'price_inputs': {'price_skill': market.price_skill,
+                         'addon_mode': market.addon_mode,
+                         'special_perks': market.special_perks},
+        'source_artifacts': dict(market.provenance),
+        'revision': market.revision,
+    }
+    try:
+        _, clean_receipt = TradeSnapshot.from_post_purchase_dict(shaped, receipt)
+    except TradeSnapshotError as exc:
+        raise PlacedCheckpointError('trade market refused: %s' % exc) from exc
+    return shaped, clean_receipt
+
+
+def _check_trade_market_references(market, sdb_pak):
+    """Join every market reference against the packaged technical names.
+
+    The captured instance kind/flags are live container values, not template
+    header bytes (the retained axe capture demonstrably differs), so only the
+    reference/name join is checked here. Persisted Hero rows keep their own
+    template-header validation in the owner codec.
+    """
+    from inventory import technical_item_references
+
+    try:
+        references = technical_item_references(
+            sdb_pak.read(r'sdb\items\tech_names.sdb'))
+    except (KeyError, OSError, ValueError) as error:
+        raise PlacedCheckpointError(
+            'packaged technical item names are unavailable') from error
+    names = {reference: name for name, reference in references.items()}
+    for party in (market.buyer, market.seller):
+        for row in party.known_records:
+            if names.get(row.reference) is None:
+                raise PlacedCheckpointError(
+                    'trade market reference %d has no packaged technical name'
+                    % row.reference)
+    for item in market.instances:
+        if names.get(item.reference) != item.technical_name:
+            raise PlacedCheckpointError(
+                'trade market technical name is unsupported')
+
+
+def encode_trade_purchase_checkpoint(identity, committed, owner, market, receipt,
+                                     requests, resource_blobs, session_values,
+                                     evaluation_digest, items_pak, sdb_pak):
+    """Serialize the post-purchase Gryn document (owner, market, requests)."""
+    _check_trade_market_references(market, sdb_pak)
+    market_block, receipt_block = _trade_market_block(market, receipt)
+    document = {
+        'schema': TRADE_PURCHASE_SCHEMA,
+        'profile': TRADE_PURCHASE_PROFILE,
+        'boundary': 'closed',
+        'identity': _owner_identity_block(identity),
+        'committed': _owner_committed_block(committed),
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': _owner_block(owner, items_pak, sdb_pak),
+        'market': market_block,
+        'receipt': receipt_block,
+        'requests': _trade_requests_block(requests),
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def _decode_trade_purchase_document(payload, expected_identity, resource_blobs,
+                                    expected_session, evaluation_digest,
+                                    items_pak, sdb_pak):
+    """Decode and validate the trade-purchase profile; return its document as decoded."""
+    from replay.trade_snapshot import TradeSnapshot, TradeSnapshotError
+
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256', 'owner',
+                     'market', 'receipt', 'requests'),
+          'checkpoint')
+    if document['schema'] != TRADE_PURCHASE_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != TRADE_PURCHASE_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    if document['identity'] != _owner_identity_block(expected_identity):
+        raise PlacedCheckpointError('checkpoint identity does not match this target')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'checkpoint evaluation snapshot does not match the configured packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'checkpoint resource identity does not match the configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'checkpoint session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'checkpoint session %r does not match this session' % key)
+    committed = document['committed']
+    if not isinstance(committed, dict):
+        raise PlacedCheckpointError('committed overrides must be an object')
+    for name, value in committed.items():
+        if not isinstance(name, str) or not name:
+            raise PlacedCheckpointError('committed override name is invalid')
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            raise PlacedCheckpointError('committed override %r is not a number' % name)
+    owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
+    market_block = document['market']
+    if not isinstance(market_block, dict):
+        raise PlacedCheckpointError('trade market must be an object')
+    expected_market_keys = {'schema', 'merchant', 'buyer', 'seller',
+                            'current_instances', 'price_inputs',
+                            'source_artifacts', 'revision'}
+    if set(market_block) != expected_market_keys:
+        raise PlacedCheckpointError('trade market has an unsupported field set')
+    try:
+        market, receipt = TradeSnapshot.from_post_purchase_dict(
+            market_block, document['receipt'])
+    except TradeSnapshotError as exc:
+        raise PlacedCheckpointError('trade market refused: %s' % exc) from exc
+    _check_trade_market_references(market, sdb_pak)
+    requests = _trade_requests_block(document['requests'])
+    return (document,
+            {name: float(value) for name, value in committed.items()},
+            owner, market, receipt, requests)
+
+
+def read_trade_purchase_identity(payload):
+    """Read the bounded identity of a trade-purchase document without installing state."""
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256', 'owner',
+                     'market', 'receipt', 'requests'),
+          'checkpoint')
+    if document['schema'] != TRADE_PURCHASE_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != TRADE_PURCHASE_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    return _owner_identity_block(document['identity'])
+
+
+def decode_trade_purchase_checkpoint(payload, expected_identity, resource_blobs,
+                                     expected_session, evaluation_digest,
+                                     items_pak, sdb_pak):
+    """Decode the trade-purchase profile; no live state is touched here."""
+    _document, committed, owner, market, receipt, requests = (
+        _decode_trade_purchase_document(
+            payload, expected_identity, resource_blobs, expected_session,
+            evaluation_digest, items_pak, sdb_pak))
+    return committed, owner, market, receipt, requests
+
+
+def save_trade_purchase_checkpoint(path, identity, committed, owner, market,
+                                   receipt, requests, resource_blobs,
+                                   session_values, evaluation_digest,
+                                   items_pak, sdb_pak):
+    """Write the trade-purchase profile atomically."""
+    path = resolve_path(path)
+    payload = encode_trade_purchase_checkpoint(
+        identity, committed, owner, market, receipt, requests, resource_blobs,
+        session_values, evaluation_digest, items_pak, sdb_pak)
+    return _atomic_write(path, payload)
 
 
 _ENTRY_KEYS = ('name', 'x', 'y', 'direction', 'source_level', 'script_name',

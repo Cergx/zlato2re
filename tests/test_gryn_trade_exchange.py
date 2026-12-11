@@ -86,8 +86,9 @@ class GrynTradeExchangeTest(unittest.TestCase):
         out = io.StringIO()
         code = session.run(stdin=io.StringIO(
             'choose 2\nchoose 1\ntrade-quote 325\ntrade-quote 324\n'
+            'save %s\n'
             'trade-buy 325\ntrade-state\ninventory\ntrade-buy 325\n'
-            'save %s\nload %s\nquit\n'
+            'load %s\nquit\n'
             % (checkpoint.relative_to(ROOT), checkpoint.relative_to(ROOT))),
             stdout=out)
         text = out.getvalue()

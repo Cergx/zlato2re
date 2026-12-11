@@ -42,7 +42,12 @@ from item_catalog import (ItemTemplateError, packaged_item_description,  # noqa:
                           packaged_item_name)
 from inventory import (UnsupportedInventory, apply_person_item_moves,
                        technical_item_references)  # noqa: E402
-from replay.trade_snapshot import TradeSnapshot, TradeSnapshotError  # noqa: E402
+from replay.trade_snapshot import (TRADE_BUYER_OWNER_KEY,  # noqa: E402
+                                   TRADE_INVENTORY_REFERENCE,
+                                   TRADE_MERCHANT_PERSON_ID,
+                                   TRADE_MERCHANT_POSITION,
+                                   TRADE_SELLER_OWNER_KEY, TradeSnapshot,
+                                   TradeSnapshotError)
 from game_clock import GameClock  # noqa: E402
 from host_data import pak_data_dir  # noqa: E402
 from quest_registration import (DiaryRegistrations, QuestCatalog,  # noqa: E402
@@ -136,11 +141,11 @@ class PlacedTerminalSession(PlacedSession):
         if not isinstance(snapshot, TradeSnapshot):
             raise PlacedSessionRefused('trade snapshot has an unsupported type')
         if (self.level.casefold() != 'l1_2' or tuple(self.target) != (238, 266)
-                or snapshot.merchant_person_id != 'L1_2.P388_Kojemyaka'
-                or snapshot.merchant_position != (238, 266)
-                or snapshot.inventory_reference != 'inv008_weapon_trader'
-                or snapshot.buyer.owner_key != 171
-                or snapshot.seller.owner_key != 138
+                or snapshot.merchant_person_id != TRADE_MERCHANT_PERSON_ID
+                or snapshot.merchant_position != TRADE_MERCHANT_POSITION
+                or snapshot.inventory_reference != TRADE_INVENTORY_REFERENCE
+                or snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
+                or snapshot.seller.owner_key != TRADE_SELLER_OWNER_KEY
                 or len(snapshot.instances) != 1):
             raise PlacedSessionRefused(
                 'trade snapshot is not the bounded L1_2 Gryn purchase capture')
@@ -267,9 +272,15 @@ class PlacedTerminalSession(PlacedSession):
         market = self.trade_market
         if market is None:
             raise PlacedSessionRefused('no captured trade snapshot is loaded')
-        print('Trade ledger (PORT_ONLY, captured Gryn session; not native live '
-              'stock or checkpointed): revision=%d merchant=%s' %
-              (market.revision, market.merchant_person_id), file=stream)
+        if market.revision == 0:
+            print('Trade ledger (PORT_ONLY, captured Gryn session; not native live '
+                  'stock; pre-purchase state is session-only): revision=%d merchant=%s'
+                  % (market.revision, market.merchant_person_id), file=stream)
+        else:
+            print('Trade ledger (PORT_ONLY, captured Gryn session; not native live '
+                  'stock; purchase persists through the trade checkpoint): revision=%d '
+                  'merchant=%s'
+                  % (market.revision, market.merchant_person_id), file=stream)
         print('  Hero owner=%d wallet=%d inventory=%d/%d ids=%s' %
               (market.buyer.owner_key, market.buyer.money,
                len(market.buyer.inventory_ids), market.buyer.capacity,
@@ -4745,7 +4756,9 @@ class PlacedTerminalSession(PlacedSession):
                         print('Refused: use save [<path>]; state unchanged.',
                               file=stdout)
                         continue
-                if self.trade_market is not None:
+                if self.trade_market is not None and (
+                        self.trade_market.revision == 0
+                        or self.trade_receipt is None):
                     print('Refused: captured trade ledger is session-only and '
                           'cannot be checkpointed; state unchanged.', file=stdout)
                     continue
@@ -5700,6 +5713,8 @@ def main(argv=None):
             elif profile == placed_checkpoint.COMMANDER_CLOSE_PROFILE:
                 stored = placed_checkpoint.read_commander_close_identity(
                     payload)['identity']
+            elif profile == placed_checkpoint.TRADE_PURCHASE_PROFILE:
+                stored = placed_checkpoint.read_trade_purchase_identity(payload)
             else:
                 stored = None
             if stored is not None:

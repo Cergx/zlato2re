@@ -420,6 +420,30 @@ resumed/page state or file bytes. Active-page, wrong-context, missing,
 corrupt, foreign or unsupported-profile documents refuse by name. The schema3
 owner inspection below remains separate.
 
+### Calculated trade-purchase checkpoint (PORT_ONLY)
+
+After the bounded Gryn item-325 purchase in an ordinary non-walk session,
+`save` writes the port's own
+`calculated-placed-trade-purchase-closed-progress-v1` schema-33 JSON
+checkpoint. It carries the closed identity, the committed overrides, the
+earned Hero owner (through the schema3 owner codec), the purchased market
+(buyer/seller instance ids, both wallets, the captured instance, price inputs
+and provenance) with its revision and receipt, and the carried quest/stage
+requests in stored order. The pre-purchase market stays session-only and
+refuses `save`/`load`; only a recorded purchase (revision 1 with a receipt)
+is checkpointable, and `restart` still rewinds the live ledger without
+touching the file.
+
+`--resume-checkpoint <project-local path>` (or an ordinary `load` at the same
+spot) validates the whole document before anything moves, then installs the
+committed overrides, requests, owner and market before the ordinary `open`.
+A fresh process therefore shows both wallets, the axe with the Hero and the
+remaining Gryn instance; re-closing the trade and quoting or buying 325
+refuses as no longer seller-owned with the ledger unchanged. This is
+calculated PORT_ONLY purchase continuity, not a native `.sav`, world restore
+or stock claim: it persists no quest diary, party, script moves or live
+preview, and `checkpoint-info` reports the profile as unsupported.
+
 ### Calculated earned-Hero inventory inspection (PORT_ONLY)
 
 At the ordinary `l10_1` `(210,125)` commander page, the authored reply `7629`

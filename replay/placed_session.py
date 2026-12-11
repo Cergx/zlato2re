@@ -1173,6 +1173,20 @@ class PlacedSession:
 
     def _checkpoint_profile(self, require_owner=False):
         """Select one explicit profile; a mismatch refuses rather than guessing."""
+        market = self.trade_market
+        if (market is not None and market.revision >= 1
+                and self.trade_receipt is not None):
+            if (self.level != 'l1_2' or tuple(self.target) != (238, 266)
+                    or self.area_key != 'RL_5'):
+                raise PlacedSessionRefused(
+                    'the trade-purchase checkpoint supports only l1_2 Gryn at '
+                    '[238, 266] in RL_5, not %s at %s in %s'
+                    % (self.level, list(self.target), self.area_key))
+            if require_owner and (self.hero_owner is None
+                                  or not self.hero_owner.current_owner.items):
+                raise PlacedSessionRefused(
+                    'no earned calculated Hero owner is available to save')
+            return 'trade_purchase'
         if (self.level.casefold() == 'l3_3'
                 and tuple(self.target) == (173, 152)
                 and str(self.area_key).casefold() == 'l3_1'
@@ -1695,14 +1709,16 @@ class PlacedSession:
 
     def save(self, path=None):
         """Explicit save at a CLOSED boundary; refuses on an active page."""
-        if self.trade_market is not None:
+        if self.trade_market is not None and (
+                self.trade_market.revision == 0 or self.trade_receipt is None):
             raise PlacedSessionRefused(
                 'the captured trade ledger is session-only and cannot be saved')
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot save while a page is open; dismiss or answer it first')
         profile = self._checkpoint_profile(require_owner=True)
-        if self.quest_requests and profile not in ('p551', 'farewell', 'debt_repaid'):
+        if self.quest_requests and profile not in ('p551', 'farewell', 'debt_repaid',
+                                                   'trade_purchase'):
             raise PlacedSessionRefused(
                 'the progress checkpoint does not represent committed quest/stage requests')
         # Schema 8 represents stored companion orders; the owner and journey
@@ -1875,6 +1891,18 @@ class PlacedSession:
                 self.party_result, self.resource_blobs(), self.session_values(),
                 evaluation_digest=self.companion_evaluation_digest(),
                 orders=orders)
+        elif profile == 'trade_purchase':
+            if self.script_owners:
+                raise PlacedSessionRefused(
+                    'the trade-purchase checkpoint does not represent script-person '
+                    'item moves')
+            items, sdb = self._owner_paks()
+            size = placed_checkpoint.save_trade_purchase_checkpoint(
+                target, self.identity(), self.committed, self.hero_owner,
+                self.trade_market, self.trade_receipt, self.quest_requests,
+                self.owner_resource_blobs(), self.session_values(),
+                evaluation_digest=self.owner_evaluation_digest(),
+                items_pak=items, sdb_pak=sdb)
         elif profile == 'owner':
             if self.script_owners:
                 raise PlacedSessionRefused(
@@ -2434,6 +2462,38 @@ class PlacedSession:
             self.delivery = DialogueDelivery(self.delivery.generation, False)
             self.party_result = None
             self.policy_result = None
+            return committed
+        if profile == placed_checkpoint.TRADE_PURCHASE_PROFILE:
+            if self.script_owners:
+                raise PlacedSessionRefused(
+                    'the live script-person item moves are not representable '
+                    'by this checkpoint')
+            items, sdb = self._owner_paks()
+            try:
+                committed, owner, market, receipt, requests = (
+                    placed_checkpoint.decode_trade_purchase_checkpoint(
+                        payload, self.identity(), self.owner_resource_blobs(),
+                        self.session_values(),
+                        evaluation_digest=self.owner_evaluation_digest(),
+                        items_pak=items, sdb_pak=sdb))
+            except placed_checkpoint.PlacedCheckpointError as exc:
+                raise PlacedSessionRefused(
+                    'trade purchase checkpoint refused: %s' % exc) from exc
+            self.hero_owner = owner
+            self.committed = committed
+            self.quest_requests = list(requests)
+            self.trade_market = market
+            self.trade_market_initial = None
+            self.trade_receipt = receipt
+            self.checkpoint_path = path
+            self.resumed = True
+            self.closed_view = None
+            self.last_reply = None
+            self.published = None
+            self.last_clear_header = None
+            self.trade_preview = None
+            self.presentation = DialoguePresentation(None)
+            self.delivery = DialogueDelivery(self.delivery.generation, False)
             return committed
         if profile not in (placed_checkpoint.OWNER_PROFILE, placed_checkpoint.PROFILE):
             raise placed_checkpoint.PlacedCheckpointError(
