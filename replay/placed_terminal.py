@@ -130,7 +130,7 @@ class PlacedTerminalSession(PlacedSession):
 
 
     def attach_trade_snapshot(self, snapshot):
-        """Bind one captured Gryn inventory state before ordinary input starts."""
+        """Bind one captured Gryn inventory state pre-input, or at the closed trade boundary."""
 
 
         if not isinstance(snapshot, TradeSnapshot):
@@ -144,9 +144,22 @@ class PlacedTerminalSession(PlacedSession):
                 or len(snapshot.instances) != 1):
             raise PlacedSessionRefused(
                 'trade snapshot is not the bounded L1_2 Gryn purchase capture')
-        if self.view is not None or self.closed_view is not None or self.resumed:
-            raise PlacedSessionRefused(
-                'trade snapshot must be attached before session input or resume')
+        pristine = (self.view is None and self.closed_view is None
+                   and not self.resumed)
+        if not pristine:
+            if (self.view is not None or self.closed_view is None
+                    or self.trade_preview is None):
+                raise PlacedSessionRefused(
+                    'trade snapshot binds only before session input or at a '
+                    'closed Gryn trade boundary with a current preview')
+            try:
+                for item in snapshot.instances:
+                    snapshot.require_preview(self.trade_preview,
+                                             item.instance_id)
+            except TradeSnapshotError as exc:
+                raise PlacedSessionRefused(
+                    'current trade preview does not match the captured '
+                    'Gryn instance: %s' % exc) from exc
         if (self.trade_market_initial is not None
                 or getattr(self, 'walk_mode', False)):
             raise PlacedSessionRefused(
@@ -1443,7 +1456,7 @@ class PlacedTerminalSession(PlacedSession):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level> [<script-name>], speakers, speaker <x> <y>, inventory, '
               'item <kind> <reference>, trade-find <technical-key>, trade-page <n>, trade-row <n>, '
-              'trade-state, trade-quote <captured-instance-id>, '
+              'trade-bind <snapshot-path>, trade-state, trade-quote <captured-instance-id>, '
               'trade-buy <captured-instance-id>, party, owners, atlas, '
               'restart, save [<path>], checkpoint-info, diary, quest-requests, '
               'load <path>, choose <n>, speaker <person-id>, '
@@ -1528,6 +1541,10 @@ class PlacedTerminalSession(PlacedSession):
               'snapshot is not native live stock or checkpoint persistence, '
               'and only the retained Gryn item-325 instance is qualified.',
               file=stream)
+        print('trade-bind <snapshot-path> loads the same captured ledger '
+              'mid-session, but only at the closed Gryn trade boundary with '
+              'a current matching preview; it refuses on an open page, '
+              'without a preview, or in walk mode.', file=stream)
         print('restart is accepted only at a closed boundary: it discards live '
               'progress, accepts a fresh opening at the invocation level/target '
               'and leaves the checkpoint path and file bytes untouched.',
@@ -5042,6 +5059,31 @@ class PlacedTerminalSession(PlacedSession):
                           % exc, file=stdout)
                 except PlacedSessionRefused as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
+                continue
+            if folded == 'trade-bind' or folded.startswith('trade-bind '):
+                path = command[len('trade-bind'):].strip()
+                if len(path) >= 2 and path[0] == path[-1] \
+                        and path[0] in ('"', "'"):
+                    path = path[1:-1]
+                if not path:
+                    print('Refused: use trade-bind <snapshot-path>; state '
+                          'unchanged.', file=stdout)
+                    continue
+                try:
+                    snapshot_path = placed_checkpoint.resolve_path(path)
+                    self.attach_trade_snapshot(
+                        TradeSnapshot.from_path(snapshot_path))
+                except (PlacedSessionRefused, TradeSnapshotError, OSError,
+                        ValueError, KeyError, TypeError) as exc:
+                    print('Refused: trade bind failed: %s; state unchanged.'
+                          % exc, file=stdout)
+                    continue
+                print('Bound captured Gryn ledger: revision=%d merchant=%s '
+                      'buyer_wallet=%d seller_wallet=%d.'
+                      % (self.trade_market.revision,
+                         self.trade_market.merchant_person_id,
+                         self.trade_market.buyer.money,
+                         self.trade_market.seller.money), file=stdout)
                 continue
             if folded == 'trade-state':
                 if len(command.split()) != 1:
