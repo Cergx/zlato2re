@@ -165,7 +165,9 @@ class PlacedTerminalSession(PlacedSession):
         p662_id = registry_id and (generated or save_derived)
         merchant_level = next(
             (entry['level'] for entry in MERCHANT_REGISTRY.values()
-             if entry['person_id'] == snapshot.merchant_person_id), None)
+             if entry['person_id'] == snapshot.merchant_person_id
+             and tuple(entry['position']) == snapshot.merchant_position),
+            None)
         if (self.level.casefold() != merchant_level
                 or tuple(self.target) != snapshot.merchant_position
                 or snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
@@ -174,7 +176,7 @@ class PlacedTerminalSession(PlacedSession):
                         or ((generated or save_derived)
                             and snapshot.instances))):
             raise PlacedSessionRefused(
-                'trade snapshot is not a bounded L1_2 merchant capture')
+                'trade snapshot is not a bounded registry merchant capture')
         pristine = (self.view is None and self.closed_view is None
                    and not self.resumed)
         if not pristine:
@@ -237,7 +239,7 @@ class PlacedTerminalSession(PlacedSession):
                         or ((generated or save_derived)
                             and snapshot.instances))):
             raise PlacedSessionRefused(
-                'trade snapshot is not a bounded L1_2 merchant capture')
+                'trade snapshot is not a bounded registry merchant capture')
         if (self.trade_market_initial is not None
                 or self.trade_snapshot_pending is not None):
             raise PlacedSessionRefused(
@@ -252,7 +254,9 @@ class PlacedTerminalSession(PlacedSession):
             return
         merchant_level = next(
             (entry['level'] for entry in MERCHANT_REGISTRY.values()
-             if entry['person_id'] == pending.merchant_person_id), None)
+             if entry['person_id'] == pending.merchant_person_id
+             and tuple(entry['position'])
+             == pending.merchant_position), None)
         if (self.level.casefold() != merchant_level
                 or tuple(self.target) != pending.merchant_position
                 or self.area_key != 'RL_5'
@@ -312,11 +316,15 @@ class PlacedTerminalSession(PlacedSession):
                 sdb.read(r'sdb\items\tech_names.sdb'))
             expected_before = before.buyer.reference_counts()
             actual = self._trade_owner_reference_counts(owner)
-            if (owner.current_owner.money != before.buyer.money
+            # Excess over the baseline refuses here; a shortfall (e.g.
+            # a fresh Hero owner against a save-derived buyer) is
+            # reconciled by the missing-item moves below and verified
+            # exactly at the end.
+            if (owner.current_owner.money > before.buyer.money
                     or actual.get(before.buyer.wallet_reference, 0)
-                    != before.buyer.money):
+                    > before.buyer.money):
                 raise PlacedSessionRefused(
-                    'Hero wallet does not match the captured buyer baseline')
+                    'Hero wallet exceeds the captured buyer baseline')
             if any(amount > expected_before.get(reference, 0)
                    for reference, amount in actual.items()):
                 raise PlacedSessionRefused(
@@ -1684,8 +1692,9 @@ class PlacedTerminalSession(PlacedSession):
               'applies that quote to the session-only PORT_ONLY Hero projection '
               'and the seller ledger. Load it with --trade-snapshot; the '
               'snapshot is not native live stock or checkpoint persistence, '
-              'and only the qualified captured pair or a generated '
-              'first-entry ledger (seller wallet approximate) is admitted.',
+               'and only the qualified captured pair, a generated '
+               'first-entry ledger (seller wallet approximate) or a '
+               'save-derived merchant ledger is admitted.',
               file=stream)
         print('trade-bind <snapshot-path> [<level> <seed> [<merchant>] | <merchant>] loads the same '
               'captured or generated ledger mid-session, but only at the '

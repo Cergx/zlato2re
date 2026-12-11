@@ -1189,7 +1189,9 @@ class PlacedSession:
             from replay.trade_snapshot import MERCHANT_REGISTRY
             merchant_level = next(
                 (entry['level'] for entry in MERCHANT_REGISTRY.values()
-                 if entry['person_id'] == market.merchant_person_id), None)
+                 if entry['person_id'] == market.merchant_person_id
+                 and tuple(entry['position'])
+                 == tuple(market.merchant_position)), None)
             if (self.level.casefold() != merchant_level
                     or tuple(self.target) != tuple(market.merchant_position)
                     or self.area_key != 'RL_5'):

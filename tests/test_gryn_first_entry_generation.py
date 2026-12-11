@@ -887,6 +887,54 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                       history2)
         self.assertIn('Hero owner=171 wallet=550', history2)
         self.assertIn('merchant owner=145 wallet=1092', history2)
+        # Save-derived arm from slot1: buyer capacity derives from the
+        # BT_HERO wallet (124 items + headroom), buy reconciles the
+        # fresh Hero owner to the captured baseline.
+        from replay.save_merchant import load_trade_snapshot
+        slot1_copy = out_dir / 'slot1-copy.sav'
+        slot1_copy.write_bytes(_save('slot1.sav'))
+        snap1 = load_trade_snapshot(slot1_copy, generation_merchant='p55')
+        self.assertEqual(snap1.seller.money, 4395)
+        self.assertEqual(snap1.buyer.money, 64846)
+        self.assertEqual(snap1.buyer.capacity, 134)
+        self.assertEqual(len(snap1.instances), 17)
+        checkpoint1 = out_dir / 'p55-saved-checkpoint.json'
+        checkpoint1.unlink(missing_ok=True)
+        proc3 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--level', 'l2_1', '--x', '233', '--y', '155',
+             '--trade-snapshot', str(slot1_copy),
+             '--trade-generation-merchant', 'p55'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        script3 = '\n'.join([
+            'choose 1', 'trade-buy 581',
+            'save ' + str(checkpoint1), 'quit', '',
+        ])
+        history3, _ = proc3.communicate(script3, timeout=300)
+        self.assertEqual(proc3.returncode, 0, history3[-3000:])
+        self.assertIn(
+            'Bound captured merchant ledger: revision=0 '
+            'merchant=L2_1.P55_Korchma_Trader1 buyer_wallet=64846 '
+            'seller_wallet=4395.', history3)
+        self.assertIn(
+            'PORT_ONLY captured merchant purchase: instance=581 '
+            'ref=1203 x1 for 625.', history3)
+        self.assertIn('Wallets: Hero 64846->64221; merchant 4395->5020.',
+                      history3)
+        self.assertTrue(checkpoint1.exists())
+        proc4 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--resume-checkpoint', str(checkpoint1)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history4, _ = proc4.communicate('trade-state\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc4.returncode, 0, history4[-3000:])
+        self.assertIn('Hero owner=171 wallet=64221', history4)
+        self.assertIn('merchant owner=145 wallet=5020', history4)
 
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(

@@ -181,7 +181,13 @@ def snapshot_from_save(data, *, merchant_person_id=None,
             'expected the captured Gryn axe pair, found %d' % len(axes))
     (_magic, world), _chunks = load(data)
     hero_items = load_hero_wallet(world).items
-    if not hero_items or len(hero_items) > _BUYER_CAPACITY:
+    # Gryn captured path stays pinned to the bounded capacity 10;
+    # other merchants derive capacity from the actual BT_HERO wallet
+    # size plus the same headroom (builder surface, not a native claim).
+    buyer_capacity = (_BUYER_CAPACITY
+                      if person_id == TRADE_MERCHANT_PERSON_ID
+                      else len(hero_items) + _BUYER_CAPACITY)
+    if not hero_items or len(hero_items) > buyer_capacity:
         raise SaveMerchantError('hero wallet is outside the bounded buyer capacity')
     hero_wallets = [item for item in hero_items if item.kind == 0x12]
     if len(hero_wallets) != 1 or hero_wallets[0].amount < 0:
@@ -210,7 +216,7 @@ def snapshot_from_save(data, *, merchant_person_id=None,
         },
         'buyer': {
             'owner_key': 171,
-            'capacity': _BUYER_CAPACITY,
+            'capacity': buyer_capacity,
             'wallet': {'instance_id': buyer_ids[wallet_index],
                        'reference': 812,
                        'amount': hero_wallets[0].amount},
@@ -364,7 +370,13 @@ def snapshot_from_generated(data, *, level, rng, start_id=1,
     wallet = wallets[0]
     (_magic, world), _chunks = load(data)
     hero_items = load_hero_wallet(world).items
-    if not hero_items or len(hero_items) > _BUYER_CAPACITY:
+    # Gryn captured path stays pinned to the bounded capacity 10;
+    # other merchants derive capacity from the actual BT_HERO wallet
+    # size plus the same headroom (builder surface, not a native claim).
+    buyer_capacity = (_BUYER_CAPACITY
+                      if person_id == TRADE_MERCHANT_PERSON_ID
+                      else len(hero_items) + _BUYER_CAPACITY)
+    if not hero_items or len(hero_items) > buyer_capacity:
         raise SaveMerchantError('hero wallet is outside the bounded buyer capacity')
     hero_wallets = [item for item in hero_items if item.kind == 0x12]
     if len(hero_wallets) != 1 or hero_wallets[0].amount < 0:
@@ -389,7 +401,7 @@ def snapshot_from_generated(data, *, level, rng, start_id=1,
         },
         'buyer': {
             'owner_key': 171,
-            'capacity': _BUYER_CAPACITY,
+            'capacity': buyer_capacity,
             'wallet': {'instance_id': buyer_ids[wallet_index],
                        'reference': 812,
                        'amount': hero_wallets[0].amount},
