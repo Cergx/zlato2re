@@ -47,8 +47,16 @@ def alt_branch_factor(skill6: int, stat5a8: int,
     Each row is the value returned by vtable slot +0x2c and [row+0x84]
     for a non-null +0x28 row; absent rows are simply not supplied.
     skill6, stat5a8 and the +0x2c returns are explicit dependent inputs,
-    as is modifier_result, the 0x14007fb0(id 0x13) return. The
-    accumulator rounds after each arithmetic step under this x87 mode.
+    as is modifier_result, the 0x14007fb0(id 0x13) return. Precision:
+    every x87 result is f32-valued (single-precision control; the
+    f64 accumulator slot at [esp+0x1c] only widens f32 values), so
+    each step rounds through _f32. Row values are fild-signed plus
+    the sign-table correction {0.0, 2^32} at 0x1408db18 (the
+    unsigned read, `row_value & 0xFFFFFFFF`); the accumulator starts
+    at the 0.0 constant 0x1408db10. Audit note: an f64 reinterpretation
+    of the listing diverges from both live captures' argument bits
+    (25.08490562438965 / 25.05660057067871 vs expected), while this
+    f32-step model reproduces them exactly.
     """
     weighted_rows = 0.0
     for modifier, row_value in rows:
