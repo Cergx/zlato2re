@@ -257,10 +257,13 @@ def generated_seller_records(data, *, level, rng, start_id=1):
     records = []
     for index, inst in enumerate(instances):
         uid, h0, h1, _h2, base = info[inst.tech]
-        # 0x200 iff modded: slot8 join 31/31 modded records carry the
-        # bit, 0/39 plain do not; the create clone path (0x1404ea11)
-        # propagates source flags bits 0x200/0x80 from arg2 item.
-        flags = (h1 & ~0x80) | (0x200 if inst.mod_records else 0)
+        # 0x200 iff the mod filter ran (attempts >= 1): unconditional
+        # store at filter finalize 0x140476e3 (`or [item+0xC],200h`);
+        # slot8 join 31/31 modded carry it, 0/39 plain do not, and on
+        # the seed-3 corpus attempted <=> records non-empty (138/138).
+        # The create clone path (0x1404ea11) propagates the same bits
+        # from the source item (arg2 flags+0xC).
+        flags = (h1 & ~0x80) | (0x200 if inst.mod_attempts else 0)
         records.append({
             'save_id': start_id + index,
             'reference': uid,
@@ -284,9 +287,14 @@ def snapshot_from_generated(data, *, level, rng, start_id=1):
     money stacks stay ordinary known items. UNTRACED GAP: generation
     yields several 812 stacks (control seed 3: six stacks
     642/759/1209/1803/1439/1640, sum 7492) while the slot8 save
-    carries a single wallet record; native consolidation semantics
-    are not traced (sub_1404dbec is lookup-by-instance-id, not a
-    stack merge). The first-stack binding is an explicit
+    carries a single wallet record. The spawn insert path IS
+    traced and has no merge-by-reference: registration callback
+    [mgr+0xBC] (0x1404ea60) -> EXE stub 0x42ca30 -> 0x417dbc
+    direct-index insert by instance id (descriptor+0), and
+    sub_1404dbec is lookup-by-instance-id. Residual gap: whether
+    the save writer or person-container membership later
+    consolidates 812 stacks into one wallet record is untraced.
+    The first-stack binding is an explicit
     approximation: seller.money may understate the native wallet
     if the stacks consolidate. current_instances holds only
     amount==1 generated records (TradeSnapshot singleton rule).
