@@ -19,10 +19,15 @@ decoded instruction-level with Zword (store `zword-clean3`):
       at most 9 rolls;
     - otherwise: thresholds 0.45, 0.30, 0.15 (step -0.15f from 0.45f),
       at most 3 rolls.
-  A pass sequence adds one modifier via `sub_14047284(item, attempts)`
-  (leaf, no rolls); the special identity/amount semantics of that call are
-  not decoded, so generated instances carry `mod_attempts` plus
-  `mods_unresolved=True` instead of invented modifier rows.
+  A pass sequence adds modifiers via `sub_14047284(item, attempts)`.
+  That chain is partly ported: candidates come from the item object's
+  special list (clone of the .itm template list), filtered to the
+  manager's kind-valid specials; while more remain than `attempts`, it
+  removes `qty_roll(0, count-1)` picks (order-preserving), consuming
+  one draw per pick while count > 1. Kept special_ids are ported as
+  `specials`. The per-record tier/amount/duration rolls inside the
+  same call (special-template fields, source not wired) are not
+  ported: instances with kept specials carry `mods_unresolved=True`.
 
 The RNG is explicit input state: `MsvcRand(state)` is the MSVC core
 `sub_1406c09f` (`state = state*0x343FD + 0x269EC3`, output bits 16..30).
@@ -46,6 +51,13 @@ ends in `qty_roll(a, b)` with `a = ceil_trunc(min_qty / d)` and
 (An earlier max_qty reduction from a qword misread of the constant is
 withdrawn.) The modifier branch mirrors the first pass
 thresholds/caps (`_mod_attempts` reused).
+
+Header mapping (parser `sub_14047784` stores, template struct):
+`regenerate_chance` -> person+0x40 as `f32(value * 0.01)`;
+`chance_decrease` -> person+0x38 raw f32; `quantity_decrease` ->
+person+0x3C raw f32; `level_offset` -> person+0x44 raw f32.
+`stock_params_from_header` applies exactly this to a `parse_inv`
+header; `generate_stock_from_inv` wires it into a full loader call.
 
 Entry gate (prologue, before both passes): the loader always rolls
 `chance_roll(person40_f32)`; only if it fails **and** arg4 == 0 does it
@@ -126,6 +138,11 @@ class ItemTemplate:
     cap: int | None = None
     flags: int = 0
     existing_mod_field: int = 0
+    # sub_14047284 inputs: item-template special candidates (item+0x4C
+    # list) and the manager's kind-valid special set for filtering.
+    # None = source not wired (selection unresolved, no draws consumed).
+    special_candidates: tuple[int, ...] | None = None
+    valid_specials: frozenset[int] | None = None
 
 
 @dataclass(frozen=True)
@@ -134,7 +151,29 @@ class GeneratedInstance:
     amount: int
     condition: int = 100
     mod_attempts: int = 0
+    specials: tuple[int, ...] = ()
     mods_unresolved: bool = False
+
+
+def _apply_modifiers(rng, template: ItemTemplate, attempts: int):
+    """Selection phase of `sub_14047284` (decoded at `0x14047284`).
+
+    Candidates (item+0x4C list) are kept only when present in the
+    manager's kind-valid list, then `qty_roll(0, count-1)` picks are
+    removed (order-preserving) while more remain than attempts.
+    Returns (kept_special_ids, unresolved); unresolved is True when the
+    candidate sources are not wired or kept specials exist (the native
+    per-record tier/amount/duration rolls are not ported).
+    """
+    if attempts == 0:
+        return (), False
+    if template.special_candidates is None or template.valid_specials is None:
+        return (), True
+    selected = [s for s in template.special_candidates
+                if s in template.valid_specials]
+    while len(selected) > attempts:
+        del selected[qty_roll(rng, 0, len(selected) - 1)]
+    return tuple(selected), bool(selected)
 
 
 def _mod_attempts(flags: int, rng) -> int:
@@ -198,12 +237,17 @@ def generate_first_pass(rows, level: int, rng, templates, *,
                 raise ValueError(
                     f'non-positive amount for {row["id"]!r}: cap={template.cap}')
             attempts = 0
+            specials: tuple[int, ...] = ()
+            unresolved = False
             if (amount == 1 and template.flags & 4
                     and template.existing_mod_field == 0):
                 attempts = _mod_attempts(template.flags, rng)
+                specials, unresolved = _apply_modifiers(
+                    rng, template, attempts)
             out.append(GeneratedInstance(
                 tech=row['id'], amount=amount, condition=condition,
-                mod_attempts=attempts, mods_unresolved=attempts > 0))
+                mod_attempts=attempts, specials=specials,
+                mods_unresolved=unresolved))
             remaining -= amount
     return out
 
@@ -280,12 +324,17 @@ def generate_second_pass(rows, level: int, rng, templates, *,
                 raise ValueError(
                     f'non-positive amount for {row["id"]!r}: cap={template.cap}')
             attempts = 0
+            specials: tuple[int, ...] = ()
+            unresolved = False
             if (amount == 1 and template.flags & 4
                     and template.existing_mod_field == 0):
                 attempts = _mod_attempts(template.flags, rng)
+                specials, unresolved = _apply_modifiers(
+                    rng, template, attempts)
             out.append(GeneratedInstance(
                 tech=row['id'], amount=amount, condition=condition,
-                mod_attempts=attempts, mods_unresolved=attempts > 0))
+                mod_attempts=attempts, specials=specials,
+                mods_unresolved=unresolved))
             remaining -= amount
     return out
 
@@ -311,3 +360,47 @@ def generate_stock(rows, level: int, rng, templates, *,
         level_offset=level_offset, chance_divisor=pass2_chance_divisor,
         qty_divisor=pass2_qty_divisor, condition=condition)
     return first + second
+
+
+@dataclass(frozen=True)
+class StockParams:
+    """Loader person-field scalars derived from an .inv header."""
+    entry_threshold: float
+    pass2_chance_divisor: float
+    pass2_qty_divisor: float
+    level_offset: float = 0.0
+
+
+def _header_one(header, key: str) -> float:
+    values = header.get(key)
+    if not values:
+        raise ValueError(f'inv header missing {key!r}')
+    return float(values[0])
+
+
+def stock_params_from_header(header) -> StockParams:
+    """Parser stores (`sub_14047784`): regenerate_chance is scaled by the
+    f64 constant 0.01 into person+0x40; chance_decrease/quantity_decrease
+    are stored raw into person+0x38/+0x3C; level_offset raw into +0x44
+    (absent key -> 0.0)."""
+    level_offset = 0.0
+    if header.get('level_offset'):
+        level_offset = f32(float(header['level_offset'][0]))
+    return StockParams(
+        entry_threshold=f32(_header_one(header, 'regenerate_chance') * 0.01),
+        pass2_chance_divisor=f32(_header_one(header, 'chance_decrease')),
+        pass2_qty_divisor=f32(_header_one(header, 'quantity_decrease')),
+        level_offset=level_offset)
+
+
+def generate_stock_from_inv(parsed, level: int, rng, templates, *,
+                            entry_bypass: bool = False,
+                            condition: int = 100) -> list[GeneratedInstance]:
+    """Full loader call over a `parse_inv` result (rows + header)."""
+    params = stock_params_from_header(parsed['header'])
+    return generate_stock(
+        parsed['items'], level, rng, templates,
+        entry_threshold=params.entry_threshold, entry_bypass=entry_bypass,
+        level_offset=params.level_offset,
+        pass2_chance_divisor=params.pass2_chance_divisor,
+        pass2_qty_divisor=params.pass2_qty_divisor, condition=condition)

@@ -9,7 +9,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from replay.merchant_generation import (  # noqa: E402
     ItemTemplate, MsvcRand, chance_roll, generate_first_pass,
-    generate_stock, qty_roll)
+    generate_stock, generate_stock_from_inv, qty_roll,
+    stock_params_from_header)
 
 
 class ScriptedRand:
@@ -194,6 +195,49 @@ class MerchantGenerationTest(unittest.TestCase):
                              pass2_qty_divisor=3.0)
         self.assertEqual(out, [])
         self.assertEqual(rng.draws, 1)
+
+    def test_inv008_header_params_and_roll_order(self):
+        from automation.host_paths import resolve_host_path
+        from replay.inv_reader import parse_inv
+        from replay.pak_reader import Pak
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        sp = Pak(os.path.join(base, 'scripts.pak'))
+        parsed = parse_inv(
+            sp.read('scripts\\inventory\\inv008_weapon_trader.inv'))
+        params = stock_params_from_header(parsed['header'])
+        self.assertEqual(
+            (params.entry_threshold, params.pass2_chance_divisor,
+             params.pass2_qty_divisor, params.level_offset),
+            (0.75, 50.0, 3.0, 0.0))
+        axes = [r for r in parsed['items'] if r['id'] == 'AXE_2_1_1']
+        self.assertEqual(len(axes), 1)
+        single = {'header': parsed['header'], 'items': axes}
+        templates = {'AXE_2_1_1': ItemTemplate(cap=None, flags=516)}
+        # prologue thr=0.75 r=0 pass; pass1 chance thr=0.5 r=0 pass;
+        # qty_roll(1,3) r=32767 -> 3; pass2 thr=(50*0.01)/50=0.01 fails.
+        rng = ScriptedRand([0, 0, 32767, 32767])
+        out = generate_stock_from_inv(single, 10, rng, templates)
+        self.assertEqual([(o.tech, o.amount, o.mod_attempts) for o in out],
+                         [('AXE_2_1_1', 3, 0)])
+        self.assertEqual(rng.draws, 4)
+        self.assertEqual(rng.values, [])
+
+    def test_mod_special_selection_removal_draws(self):
+        templates = {'AXE_2_1_1': ItemTemplate(
+            cap=None, flags=4,
+            special_candidates=(9, 36, 51, 77),
+            valid_specials=frozenset({9, 36, 51, 77, 12}))}
+        # chance100 r=0; mod rolls thr 0.45 r=0, 0.30 r=0, 0.15 r=32767
+        # fail -> attempts=2. Selection: qty_roll(0,3) r=0 removes 9,
+        # qty_roll(0,2) r=32767 removes 77 -> kept (36, 51).
+        rng = ScriptedRand([0, 0, 0, 32767, 0, 32767])
+        out = generate_first_pass(
+            [row(nums=(1, 10, 100, 1, 1))], 5, rng, templates)
+        self.assertEqual(out[0].specials, (36, 51))
+        self.assertEqual(out[0].mod_attempts, 2)
+        self.assertTrue(out[0].mods_unresolved)
+        self.assertEqual(rng.draws, 6)
+        self.assertEqual(rng.values, [])
 
 
 if __name__ == '__main__':
