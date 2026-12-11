@@ -51,7 +51,11 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                          [{'special_id': 8, 'amount': 1, 'flags': 65}])
         self.assertTrue(modded[0]['flags'] & 0x200)
         self.assertTrue(all(r['durability'] == 100 for r in records))
-        self.assertTrue(all(r['base_price'] is None for r in records))
+        # base_price = .itm tail dword 2 (slot8 join 70/70).
+        self.assertTrue(all(isinstance(r['base_price'], int)
+                            for r in records))
+        self.assertEqual(records[0]['base_price'], 1)
+        self.assertEqual(modded[0]['base_price'], 440)
 
     def test_rejects_save_with_l1_2_chunk(self):
         with self.assertRaises(SaveMerchantError):

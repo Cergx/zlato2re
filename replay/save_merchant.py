@@ -230,8 +230,8 @@ def generated_seller_records(data, *, level, rng, start_id=1):
     is the explicit caller RNG state at the loader's first roll
     (prologue entry roll consumes draw 1 in generate_stock_from_inv).
     Records mirror the save record shape with synthesized save_ids
-    from `start_id`; base_price is None (native stat-field index in
-    the .itm tail is not yet traced — named gap, not guessed).
+    from `start_id`; base_price is tail dword 2 of the .itm record
+    (slot8 join 70/70; see build_resource_item_templates).
     """
     if len(data) > MAX_SAVE_BYTES:
         raise SaveMerchantError('save exceeds the bounded size')
@@ -256,7 +256,7 @@ def generated_seller_records(data, *, level, rng, start_id=1):
     instances = generate_stock_from_inv(parsed, level, rng, templates)
     records = []
     for index, inst in enumerate(instances):
-        uid, h0, h1, _h2 = info[inst.tech]
+        uid, h0, h1, _h2, base = info[inst.tech]
         flags = (h1 & ~0x80) | (0x200 if inst.mod_records else 0)
         records.append({
             'save_id': start_id + index,
@@ -264,7 +264,7 @@ def generated_seller_records(data, *, level, rng, start_id=1):
             'technical_name': inst.tech,
             'kind': h0,
             'flags': flags,
-            'base_price': None,
+            'base_price': base,
             'amount': inst.amount,
             'durability': inst.condition,
             'effects': [

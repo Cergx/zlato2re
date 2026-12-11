@@ -504,15 +504,19 @@ HDR0_CLASS = {
 
 
 def build_resource_item_templates(parsed, pak_data_dir):
-    """Per-tech ItemTemplate inputs + (uid, hdr0, hdr1, hdr2) info.
+    """Per-tech ItemTemplate inputs + (uid, hdr0, hdr1, hdr2, base) info.
 
     One uid per tech via load_item_labels; flags = hdr1 & ~0x80
     (join-exact 70/70; create clears 0x80 at 0x1404e7a1), cap = hdr2
     (traced: .itm file+16 -> template+0x30 at 0x41e613-619 ->
-    item+0x34 at 0x1404f59c), itemclass from HDR0_CLASS. Raises
-    ValueError unless each tech maps to exactly one uid.
+    item+0x34 at 0x1404f59c), itemclass from HDR0_CLASS. Base price
+    is tail dword index 2 in parse_tag4 coordinates (the first stat
+    read after the paths targets template+0xC at 0x41ea11, copied to
+    item+0x10 at 0x1404f566; slot8 join 70/70). Raises ValueError
+    unless each tech maps to exactly one uid with a full tail.
     """
     import os
+    import struct
     from replay.item_catalog import parse_tag4_item_record
     from replay.item_labels import load_item_labels
     from replay.pak_reader import Pak
@@ -531,12 +535,16 @@ def build_resource_item_templates(parsed, pak_data_dir):
             raise ValueError(
                 'tech %s maps to %d uids, expected one' % (tech, len(uids)))
         uid = uids[0]
-        h0, h1, h2 = parse_tag4_item_record(
-            items_pak.read('items\\data\\%d.itm' % uid)
-        )['unresolved_header']
+        record = parse_tag4_item_record(
+            items_pak.read('items\\data\\%d.itm' % uid))
+        h0, h1, h2 = record['unresolved_header']
+        tail = record['opaque_tail']
+        if len(tail) < 12:
+            raise ValueError('tech %s tail too short for base price' % tech)
+        base = struct.unpack_from('<I', tail, 8)[0]
         templates[tech] = ItemTemplate(
             cap=h2, flags=h1 & ~0x80, itemclass=HDR0_CLASS.get(h0, ''))
-        info[tech] = (uid, h0, h1, h2)
+        info[tech] = (uid, h0, h1, h2, base)
     return templates, info
 
 def filtered_candidate_pool(special_templates, kind_ids) -> tuple[int, ...]:
