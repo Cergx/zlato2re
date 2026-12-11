@@ -278,8 +278,15 @@ def snapshot_from_generated(data, *, level, rng, start_id=1):
 
     Seller wallet binds the first generated reference-812 (MON_1_0_1
     money) stack — the only ref-812 stack treated as wallet; other
-    money stacks stay ordinary known items. current_instances holds
-    only amount==1 generated records (TradeSnapshot singleton rule).
+    money stacks stay ordinary known items. UNTRACED GAP: generation
+    yields several 812 stacks (control seed 3: six stacks
+    642/759/1209/1803/1439/1640, sum 7492) while the slot8 save
+    carries a single wallet record; native consolidation semantics
+    are not traced (sub_1404dbec is lookup-by-instance-id, not a
+    stack merge). The first-stack binding is an explicit
+    approximation: seller.money may understate the native wallet
+    if the stacks consolidate. current_instances holds only
+    amount==1 generated records (TradeSnapshot singleton rule).
     Buyer ids are synthesized after the seller id range.
     """
     from replay.trade_snapshot import (

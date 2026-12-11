@@ -79,6 +79,9 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         snap = snapshot_from_generated(
             _save('slot0.sav'), level=10, rng=MsvcRand(3))
         # Wallet binds first generated ref-812 (MON_1_0_1) stack.
+        # UNTRACED: native consolidation of the six generated 812
+        # stacks (sum 7492 at this control seed) into the single
+        # save wallet record is not traced; 642 pins current model.
         self.assertEqual(snap.seller.money, 642)
         self.assertEqual(len(snap.instances), 94)
         self.assertTrue(all(i.amount == 1 for i in snap.instances))
