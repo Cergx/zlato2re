@@ -474,6 +474,16 @@ and save state, read from the native trade inventory container or proven
 by a native stock-generation rule. Until that input exists, every other
 row stays a preview row, never an offer.
 
+For a visited save the stock input exists in the save itself: slot8's
+`L1_2` chunk carries the Gryn person record followed by 70 item records
+whose fields match the captured runtime container 70/70 (runtime ids are
+allocation-shifted save ids, +33 in that capture, and are never the join
+key). `--trade-snapshot` therefore also accepts a project-local `.sav`
+copy, decoded by `replay/save_merchant.py` into the same snapshot shape.
+What remains missing is stock for levels the save never visited (no chunk
+exists there): first-entry generation from the `.inv` template would be
+needed, and that rule is not traced yet.
+
 ### Calculated earned-Hero inventory inspection (PORT_ONLY)
 
 At the ordinary `l10_1` `(210,125)` commander page, the authored reply `7629`

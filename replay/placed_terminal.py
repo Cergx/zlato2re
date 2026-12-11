@@ -145,8 +145,10 @@ class PlacedTerminalSession(PlacedSession):
                 or snapshot.inventory_reference != TRADE_INVENTORY_REFERENCE
                 or snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
                 or snapshot.seller.owner_key != TRADE_SELLER_OWNER_KEY
-                or {item.instance_id for item in snapshot.instances}
-                != {324, 325}):
+                or len(snapshot.instances) != 2
+                or any(item.reference != 491
+                       or item.technical_name != 'AXE_2_1_1'
+                       for item in snapshot.instances)):
             raise PlacedSessionRefused(
                 'trade snapshot is not the bounded L1_2 Gryn purchase capture')
         pristine = (self.view is None and self.closed_view is None
@@ -191,8 +193,10 @@ class PlacedTerminalSession(PlacedSession):
                 or snapshot.inventory_reference != TRADE_INVENTORY_REFERENCE
                 or snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
                 or snapshot.seller.owner_key != TRADE_SELLER_OWNER_KEY
-                or {item.instance_id for item in snapshot.instances}
-                != {324, 325}):
+                or len(snapshot.instances) != 2
+                or any(item.reference != 491
+                       or item.technical_name != 'AXE_2_1_1'
+                       for item in snapshot.instances)):
             raise PlacedSessionRefused(
                 'trade snapshot is not the bounded L1_2 Gryn purchase capture')
         if (self.trade_market_initial is not None
@@ -5959,8 +5963,8 @@ def main(argv=None):
         session.checkpoint_path = args.checkpoint_path
         if args.trade_snapshot:
             snapshot_path = placed_checkpoint.resolve_path(args.trade_snapshot)
-            session.arm_trade_snapshot(
-                TradeSnapshot.from_path(snapshot_path))
+            from replay.save_merchant import load_trade_snapshot
+            session.arm_trade_snapshot(load_trade_snapshot(snapshot_path))
     except (OSError, ValueError, KeyError, DialogueEntryError,
             PlacedSessionRefused, placed_checkpoint.PlacedCheckpointError) as exc:
         print('Placed terminal refused: %s' % exc, file=sys.stderr)

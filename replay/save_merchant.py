@@ -1,0 +1,237 @@
+"""Save-derived Gryn trade snapshot: instances decoded from a .sav chunk.
+
+Provenance (2026-12-10 captures): slot8's L1_2 chunk carries the
+L1_2.P388_Kojemyaka person record (inv008_weapon_trader) followed by 70
+item records (magic 0x14092248, stride 196 + 20 per modifier) whose
+uid/type/flags/base/amount/condition/modifiers match the captured runtime
+seller container 70/70. The native loader therefore restores merchant
+stock from the save at level load; the trade panel reads that container.
+Runtime instance ids are allocation-dependent (slot8 capture: save ids
+283..352 shown as 316..385), so this decoder joins on save records and
+assigns port-internal buyer ids sequentially after the seller range.
+"""
+from __future__ import annotations
+
+import hashlib
+import struct
+
+from replay.save_reader import SavError, load, load_hero_wallet
+
+MAX_SAVE_BYTES = 8 * 1024 * 1024
+_RECORD_MAGIC = bytes.fromhex('48220914')
+_RECORD_BASE = 196
+_MODIFIER_BYTES = 20
+_MAX_MODIFIERS = 64
+_GRNY_PERSON = 'L1_2.P388_Kojemyaka'
+_GRNY_CHUNK = 'L1_2'
+_GRNY_REFERENCE = 'inv008_weapon_trader'
+_AXE_REFERENCE = 491
+_BUYER_CAPACITY = 10
+
+
+class SaveMerchantError(ValueError):
+    """The save does not carry the bounded Gryn inventory."""
+
+
+def _u32(payload, offset):
+    return struct.unpack_from('<I', payload, offset)[0]
+
+
+def _parse_record(payload, offset):
+    if payload[offset:offset + 4] != _RECORD_MAGIC:
+        return None
+    if offset + _RECORD_BASE > len(payload):
+        raise SaveMerchantError('person inventory record is truncated')
+    modifiers = _u32(payload, offset + 192)
+    if modifiers > _MAX_MODIFIERS:
+        raise SaveMerchantError('person inventory modifier count is unsupported')
+    end = offset + _RECORD_BASE + modifiers * _MODIFIER_BYTES
+    if end > len(payload):
+        raise SaveMerchantError('person inventory record is truncated')
+    record = {
+        'save_id': _u32(payload, offset + 164),
+        'kind': _u32(payload, offset + 8),
+        'flags': _u32(payload, offset + 12),
+        'base_price': _u32(payload, offset + 16),
+        'reference': _u32(payload, offset + 168),
+        'amount': _u32(payload, offset + 176),
+        'durability': _u32(payload, offset + 180),
+        'effects': [
+            {'special_id': _u32(payload, offset + 196 + i * 20),
+             'amount': _u32(payload, offset + 200 + i * 20),
+             'flags': _u32(payload, offset + 204 + i * 20)}
+            for i in range(modifiers)],
+    }
+    if record['save_id'] == 0 or record['reference'] == 0 or record['amount'] == 0:
+        raise SaveMerchantError('person inventory record identity is unsupported')
+    return record, end - offset
+
+
+def load_person_inventory(data, chunk=_GRNY_CHUNK, person_id=_GRNY_PERSON):
+    """Decode one person's item records from a save level chunk.
+
+    Returns (inventory_reference, records) for the unique person occurrence
+    whose header names an inventory resource and whose first record is the
+    currency wallet. Raises SaveMerchantError otherwise.
+    """
+    if len(data) > MAX_SAVE_BYTES:
+        raise SaveMerchantError('save exceeds the bounded size')
+    try:
+        (_magic, _world), chunks = load(data)
+    except SavError as exc:
+        raise SaveMerchantError('save is not a readable Goldenland save') from exc
+    payloads = [payload for name, _a, payload in chunks if name == chunk]
+    if len(payloads) != 1:
+        raise SaveMerchantError(
+            'save carries %d %s chunks, expected one' % (len(payloads), chunk))
+    payload = payloads[0]
+    needle = person_id.encode('utf-8')
+    candidates = []
+    start = 0
+    while True:
+        at = payload.find(needle, start)
+        if at < 0:
+            break
+        start = at + 1
+        header = payload[at:at + 4096]
+        reference = None
+        for known in (_GRNY_REFERENCE,):
+            if known.encode('utf-8') in header:
+                reference = known
+        if reference is None:
+            continue
+        offset = payload.find(_RECORD_MAGIC, at)
+        records = []
+        while offset >= 0:
+            parsed = _parse_record(payload, offset)
+            if parsed is None:
+                break
+            record, stride = parsed
+            records.append(record)
+            offset += stride
+        if records and records[0]['reference'] == 812:
+            candidates.append((reference, tuple(records)))
+    if len(candidates) != 1:
+        raise SaveMerchantError(
+            'person %s inventory is not uniquely carried by the save' % person_id)
+    reference, records = candidates[0]
+    if len({record['save_id'] for record in records}) != len(records):
+        raise SaveMerchantError('person inventory save ids are not unique')
+    return reference, records
+
+
+def _technical_name(reference):
+    from automation.host_paths import resolve_host_path
+    from inventory import technical_item_references
+    from replay.pak_reader import Pak
+    sdb_pak = Pak(str(resolve_host_path('pak_data_dir', must_exist=True)
+                      / 'sdb.pak'))
+    names = {ref: name for name, ref in technical_item_references(
+        sdb_pak.read(r'sdb\items\tech_names.sdb')).items()}
+    name = names.get(reference)
+    if not name:
+        raise SaveMerchantError(
+            'packaged technical name for reference %d is unavailable' % reference)
+    return name
+
+
+def snapshot_from_save(data):
+    """Build the bounded Gryn TradeSnapshot whose instances come from a .sav."""
+    from replay.trade_snapshot import (
+        TRADE_INVENTORY_REFERENCE, TRADE_MERCHANT_PERSON_ID,
+        TRADE_MERCHANT_POSITION, TradeSnapshot)
+    reference, records = load_person_inventory(data)
+    if reference != TRADE_INVENTORY_REFERENCE:
+        raise SaveMerchantError('person inventory reference is not the Gryn stock')
+    wallets = [record for record in records if record['reference'] == 812]
+    if len(wallets) != 1 or wallets[0] is not records[0]:
+        raise SaveMerchantError('seller wallet record is not the first inventory row')
+    axes = [record for record in records if record['reference'] == _AXE_REFERENCE]
+    if len(axes) != 2:
+        raise SaveMerchantError(
+            'expected the captured Gryn axe pair, found %d' % len(axes))
+    (_magic, world), _chunks = load(data)
+    hero_items = load_hero_wallet(world).items
+    if not hero_items or len(hero_items) > _BUYER_CAPACITY:
+        raise SaveMerchantError('hero wallet is outside the bounded buyer capacity')
+    hero_wallets = [item for item in hero_items if item.kind == 0x12]
+    if len(hero_wallets) != 1 or hero_wallets[0].amount < 0:
+        raise SaveMerchantError('hero wallet money record is not unique')
+    next_id = max(record['save_id'] for record in records) + 1
+    buyer_ids = []
+    buyer_known = []
+    for item in hero_items:
+        buyer_ids.append(next_id)
+        buyer_known.append({'instance_id': next_id,
+                            'reference': item.item_reference,
+                            'amount': item.amount})
+        next_id += 1
+    wallet_index = hero_items.index(hero_wallets[0])
+    axe_name = _technical_name(_AXE_REFERENCE)
+    document = {
+        'schema': 1,
+        'merchant': {
+            'person_id': TRADE_MERCHANT_PERSON_ID,
+            'position': list(TRADE_MERCHANT_POSITION),
+            'inventory_reference': TRADE_INVENTORY_REFERENCE,
+        },
+        'buyer': {
+            'owner_key': 171,
+            'capacity': _BUYER_CAPACITY,
+            'wallet': {'instance_id': buyer_ids[wallet_index],
+                       'reference': 812,
+                       'amount': hero_wallets[0].amount},
+            'inventory_instance_ids': buyer_ids,
+            'complete_inventory': True,
+            'known_items': buyer_known,
+        },
+        'seller': {
+            'owner_key': 138,
+            'capacity': len(records),
+            'wallet': {'instance_id': wallets[0]['save_id'],
+                       'reference': 812,
+                       'amount': wallets[0]['amount']},
+            'inventory_instance_ids': [r['save_id'] for r in records],
+            'complete_inventory': True,
+            'known_items': [
+                {'instance_id': r['save_id'], 'reference': r['reference'],
+                 'amount': r['amount']} for r in records],
+        },
+        'current_instances': [
+            {'instance_id': r['save_id'], 'reference': r['reference'],
+             'kind': r['kind'], 'base_price': r['base_price'],
+             'raw_flags': r['flags'], 'amount': r['amount'],
+             'durability': r['durability'],
+             'modifier_count': len(r['effects']),
+             'effects': r['effects'], 'technical_name': axe_name}
+            for r in axes],
+        'price_inputs': {'price_skill': 0, 'addon_mode': False,
+                         'special_perks': 0},
+        'source_artifacts': {
+            'save_person_inventory': (
+                '%s %s records=%d sha256=%s' % (
+                    _GRNY_CHUNK, _GRNY_PERSON, len(records),
+                    hashlib.sha256(data).hexdigest())),
+            'native_price_evaluation': (
+                'runs/20261210T164910Z-gryn-live-container/'
+                'modifier-native-evaluation.json sha256 '
+                '46d12e341fc680c1bb402c9d5c52dc44c06ff9bf873f21edcbc1eddb9dc6ec7e'),
+        },
+    }
+    return TradeSnapshot.from_dict(document)
+
+
+def load_trade_snapshot(path):
+    """Load a captured snapshot from a JSON fixture or a Goldenland .sav."""
+    from pathlib import Path as _Path
+    from replay.trade_snapshot import TradeSnapshot
+    path = _Path(path)
+    with path.open('rb') as stream:
+        head = stream.read(19)
+    if head == b'Goldenland II save ':
+        with path.open('rb') as stream:
+            data = stream.read(MAX_SAVE_BYTES + 1)
+        if len(data) > MAX_SAVE_BYTES:
+            raise SaveMerchantError('save exceeds the bounded size')
+        return snapshot_from_save(data)
+    return TradeSnapshot.from_path(path)
