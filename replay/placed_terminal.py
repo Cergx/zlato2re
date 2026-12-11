@@ -186,9 +186,12 @@ class PlacedTerminalSession(PlacedSession):
                     'trade snapshot binds only before session input or at a '
                     'closed Gryn trade boundary with a current preview')
             try:
-                for item in snapshot.instances:
-                    snapshot.require_preview(self.trade_preview,
-                                             item.instance_id)
+                # Save-derived stock may carry owned records outside
+                # the template preview; presence is enforced per quote.
+                if not save_derived:
+                    for item in snapshot.instances:
+                        snapshot.require_preview(self.trade_preview,
+                                                 item.instance_id)
             except TradeSnapshotError as exc:
                 raise PlacedSessionRefused(
                     'current trade preview does not match the captured '
