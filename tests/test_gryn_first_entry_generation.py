@@ -128,12 +128,14 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
              '--trade-generation-seed', '3'],
             cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT, text=True)
+        checkpoint = out_dir / 'generated-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
         script = '\n'.join([
             'choose 1', 'choose 1', 'choose 1',
             'travel l1_2 tg_exit_L1_2.scr',
             'speaker 238 266', 'choose 2', 'choose 1',
             'trade-quote 106', 'trade-buy 106', 'trade-state',
-            'inventory', 'quit', '',
+            'inventory', 'save ' + str(checkpoint), 'quit', '',
         ])
         history, _ = proc.communicate(script, timeout=180)
         self.assertEqual(proc.returncode, 0, history[-3000:])
@@ -147,6 +149,43 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Gryn wallet approximate', history)
         self.assertIn('reference=824 amount=1', history)
         self.assertIn('technical=CLU_1_3_3', history)
+        # The schema-33 checkpoint carries the generated market with
+        # its provenance: after resume the wallet stays marked
+        # approximate and a second generated buy keeps working.
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True)
+        history2, _ = proc2.communicate(
+            'choose 2\nchoose 1\ntrade-buy 54\nquit\n', timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn(
+            'PORT_ONLY generated Gryn purchase: instance=54 ref=584 x1 '
+            'for 100.', history2)
+        self.assertIn(
+            'Wallets: Hero 888->788; Gryn 754->854.', history2)
+        self.assertIn('Gryn wallet approximate', history2)
+        # trade-bind cannot load a generation source (no level/seed
+        # channel): it refuses with state unchanged, never crashes.
+        proc3 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--level', 'l1_3', '--x', '284', '--y', '68'],
+            cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True)
+        bind_script = '\n'.join([
+            'choose 1', 'choose 1', 'choose 1',
+            'travel l1_2 tg_exit_L1_2.scr',
+            'speaker 238 266', 'choose 2', 'choose 1',
+            'trade-bind ' + str(save_copy), 'trade-state', 'quit', '',
+        ])
+        history3, _ = proc3.communicate(bind_script, timeout=180)
+        self.assertEqual(proc3.returncode, 0, history3[-3000:])
+        self.assertIn('Refused: trade bind failed:', history3)
+        self.assertIn('state unchanged', history3)
+        self.assertIn(
+            'Refused: no captured trade snapshot is loaded', history3)
 
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(
