@@ -314,6 +314,51 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('cannot be combined with --resume-checkpoint',
                       proc.stderr)
 
+    def test_p662_inv019_generation(self):
+        # Second merchant (P662 potion trader, L1_2 (155,123)): the
+        # same first-entry machinery over inv019 (118 rows). Level/
+        # seed are explicit control inputs; seller_owner_key=140 is
+        # an explicit builder input (runtime owner ids are not joined).
+        rng = MsvcRand(3)
+        records = generated_seller_records(
+            _save('slot0.sav'), level=10, rng=rng,
+            stem='inv019_alchemist_trader')
+        self.assertEqual(len(records), 21)
+        self.assertEqual(rng.draws, 200)
+        self.assertEqual(rng.state, 1981476715)
+        self.assertEqual(
+            (records[0]['technical_name'], records[0]['amount'],
+             records[0]['reference'], records[0]['base_price']),
+            ('MON_1_0_1', 642, 812, 1))
+        self.assertTrue(all(not r['effects'] for r in records))
+        snap = snapshot_from_generated(
+            _save('slot0.sav'), level=10, rng=MsvcRand(3),
+            stem='inv019_alchemist_trader',
+            merchant_person_id='L0.P662_potiontraider1',
+            merchant_position=(155, 123),
+            inventory_reference='inv019_alchemist_trader',
+            seller_owner_key=140)
+        self.assertEqual(snap.merchant_person_id,
+                         'L0.P662_potiontraider1')
+        self.assertEqual(snap.merchant_position, (155, 123))
+        self.assertEqual(snap.inventory_reference,
+                         'inv019_alchemist_trader')
+        self.assertEqual(snap.seller.owner_key, 140)
+        self.assertEqual(snap.seller.money, 642)
+        self.assertEqual(len(snap.instances), 1)
+        self.assertIn(
+            'inv019_alchemist_trader level=10 records=21 draws=200',
+            dict(snap.provenance)['generated_first_entry'])
+        with self.assertRaises(SaveMerchantError):
+            generated_seller_records(
+                _save('slot0.sav'), level=10, rng=MsvcRand(3),
+                stem='../evil')
+        with self.assertRaises(SaveMerchantError):
+            snapshot_from_generated(
+                _save('slot0.sav'), level=10, rng=MsvcRand(3),
+                stem='inv019_alchemist_trader',
+                merchant_person_id='L0.P662_potiontraider1')
+
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(
             _save('slot0.sav'), level=10, rng=MsvcRand(3))

@@ -222,9 +222,11 @@ def snapshot_from_save(data):
     return TradeSnapshot.from_dict(document)
 
 
-def generated_seller_records(data, *, level, rng, start_id=1):
-    """First-entry Gryn stock records generated from inv008.
+def generated_seller_records(data, *, level, rng, start_id=1,
+                             stem='inv008_weapon_trader'):
+    """First-entry merchant stock records generated from an .inv stem.
 
+    Default stem is Gryn's inv008; P662 uses inv019_alchemist_trader.
     Fail-closed precondition: the save carries no L1_2 chunk (native
     would restore stock from the save instead of generating). `rng`
     is the explicit caller RNG state at the loader's first roll
@@ -233,6 +235,9 @@ def generated_seller_records(data, *, level, rng, start_id=1):
     from `start_id`; base_price is tail dword 2 of the .itm record
     (slot8 join 70/70; see build_resource_item_templates).
     """
+    if not stem or any(not (c.isalnum() or c == '_') for c in stem):
+        raise SaveMerchantError(
+            'inventory stem must be a plain member name: %r' % (stem,))
     if len(data) > MAX_SAVE_BYTES:
         raise SaveMerchantError('save exceeds the bounded size')
     try:
@@ -251,7 +256,7 @@ def generated_seller_records(data, *, level, rng, start_id=1):
     pak_dir = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
     parsed = parse_inv(
         Pak(os.path.join(pak_dir, 'scripts.pak')).read(
-            'scripts\\inventory\\inv008_weapon_trader.inv'))
+            'scripts\\inventory\\%s.inv' % stem))
     templates, info = build_resource_item_templates(parsed, pak_dir)
     instances = generate_stock_from_inv(parsed, level, rng, templates)
     records = []
@@ -279,7 +284,10 @@ def generated_seller_records(data, *, level, rng, start_id=1):
         })
     return records
 
-def snapshot_from_generated(data, *, level, rng, start_id=1):
+def snapshot_from_generated(data, *, level, rng, start_id=1,
+                            stem='inv008_weapon_trader',
+                            merchant_person_id=None, merchant_position=None,
+                            inventory_reference=None, seller_owner_key=None):
     """TradeSnapshot whose seller stock is generated at first entry.
 
     Seller wallet binds the first generated reference-812 (MON_1_0_1
@@ -303,8 +311,17 @@ def snapshot_from_generated(data, *, level, rng, start_id=1):
     from replay.trade_snapshot import (
         TRADE_INVENTORY_REFERENCE, TRADE_MERCHANT_PERSON_ID,
         TRADE_MERCHANT_POSITION, TradeSnapshot)
+    person_id = merchant_person_id or TRADE_MERCHANT_PERSON_ID
+    position = (list(merchant_position) if merchant_position is not None
+                else list(TRADE_MERCHANT_POSITION))
+    inventory_ref = inventory_reference or TRADE_INVENTORY_REFERENCE
+    if seller_owner_key is None:
+        if person_id != TRADE_MERCHANT_PERSON_ID:
+            raise SaveMerchantError(
+                'seller owner key must be supplied for a non-Gryn merchant')
+        seller_owner_key = 138
     records = generated_seller_records(
-        data, level=level, rng=rng, start_id=start_id)
+        data, level=level, rng=rng, start_id=start_id, stem=stem)
     wallets = [r for r in records if r['reference'] == 812]
     if not wallets:
         raise SaveMerchantError(
@@ -331,9 +348,9 @@ def snapshot_from_generated(data, *, level, rng, start_id=1):
     document = {
         'schema': 1,
         'merchant': {
-            'person_id': TRADE_MERCHANT_PERSON_ID,
-            'position': list(TRADE_MERCHANT_POSITION),
-            'inventory_reference': TRADE_INVENTORY_REFERENCE,
+            'person_id': person_id,
+            'position': position,
+            'inventory_reference': inventory_ref,
         },
         'buyer': {
             'owner_key': 171,
@@ -346,7 +363,7 @@ def snapshot_from_generated(data, *, level, rng, start_id=1):
             'known_items': buyer_known,
         },
         'seller': {
-            'owner_key': 138,
+            'owner_key': seller_owner_key,
             'capacity': len(records),
             'wallet': {'instance_id': wallet['save_id'],
                        'reference': 812,
@@ -370,9 +387,9 @@ def snapshot_from_generated(data, *, level, rng, start_id=1):
                          'special_perks': 0},
         'source_artifacts': {
             'generated_first_entry': (
-                'inv008_weapon_trader level=%d records=%d draws=%d '
+                '%s level=%d records=%d draws=%d '
                 'rng_state=%d sha256=%s' % (
-                    level, len(records), rng.draws, rng.state,
+                    stem, level, len(records), rng.draws, rng.state,
                     hashlib.sha256(data).hexdigest())),
         },
     }
