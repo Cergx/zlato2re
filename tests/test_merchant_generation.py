@@ -1,0 +1,170 @@
+"""Offline port checks: first-pass merchant generation (explicit RNG state)."""
+import os
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
+
+from replay.merchant_generation import (  # noqa: E402
+    ItemTemplate, MsvcRand, chance_roll, generate_first_pass, qty_roll)
+
+
+class ScriptedRand:
+    """rand() source with scripted values; overdraw raises IndexError."""
+
+    def __init__(self, values):
+        self.values = list(values)
+        self.draws = 0
+
+    def rand(self):
+        self.draws += 1
+        return self.values.pop(0)
+
+
+def row(tech='AXE_2_1_1', nums=(1, 10, 50, 1, 3)):
+    return {'id': tech, 'nums': list(nums)}
+
+
+PLAIN = {'AXE_2_1_1': ItemTemplate(cap=None, flags=0)}
+
+
+class MerchantGenerationTest(unittest.TestCase):
+    def test_rand_core_seed1_sequence(self):
+        rng = MsvcRand(1)
+        self.assertEqual([rng.rand() for _ in range(5)],
+                         [41, 18467, 6334, 26500, 19169])
+        self.assertEqual(rng.draws, 5)
+        one = MsvcRand(1)
+        one.rand()
+        self.assertEqual(one.state, 2745024)
+
+    def test_chance_fast_paths_no_draw(self):
+        rng = ScriptedRand([])
+        self.assertFalse(chance_roll(rng, 0.0))
+        self.assertEqual(rng.draws, 0)
+        self.assertTrue(chance_roll(rng, 1.5))
+        self.assertEqual(rng.draws, 0)
+        rng = ScriptedRand([32767])
+        self.assertTrue(chance_roll(rng, 1.0))  # thr == 1 still draws
+        self.assertEqual(rng.draws, 1)
+
+    def test_chance_threshold_strict(self):
+        self.assertTrue(chance_roll(ScriptedRand([0]), 0.5))
+        self.assertFalse(chance_roll(ScriptedRand([32767]), 0.5))
+
+    def test_qty_roll_formula(self):
+        self.assertEqual(qty_roll(ScriptedRand([0]), 1, 3), 1)
+        self.assertEqual(qty_roll(ScriptedRand([32767]), 1, 3), 3)
+        self.assertEqual(qty_roll(ScriptedRand([16384]), 1, 3), 2)
+        rng = ScriptedRand([])
+        self.assertEqual(qty_roll(rng, 5, 5), 5)
+        self.assertEqual(rng.draws, 0)
+
+    def test_level_filter_bounds_no_draws(self):
+        rng = ScriptedRand([])
+        self.assertEqual(generate_first_pass([row()], 0, rng, PLAIN), [])
+        self.assertEqual(rng.draws, 0)
+        rng = ScriptedRand([])
+        self.assertEqual(
+            generate_first_pass([row()], 11, rng, PLAIN, level_offset=0.5), [])
+        self.assertEqual(rng.draws, 0)
+        rng = ScriptedRand([0, 0])
+        out = generate_first_pass([row()], 10, rng, PLAIN, level_offset=0.5)
+        self.assertEqual([(o.amount, o.mod_attempts) for o in out], [(1, 0)])
+        self.assertEqual(rng.draws, 2)
+
+    def test_chance_fail_consumes_one_draw(self):
+        rng = ScriptedRand([32767])
+        self.assertEqual(generate_first_pass([row()], 5, rng, PLAIN), [])
+        self.assertEqual(rng.draws, 1)
+
+    def test_qty_zero_no_spawn(self):
+        rng = ScriptedRand([0])
+        out = generate_first_pass(
+            [row(nums=(1, 10, 100, 0, 0))], 5, rng, PLAIN)
+        self.assertEqual(out, [])
+        self.assertEqual(rng.draws, 1)
+
+    def test_mods_plain_branch(self):
+        templates = {'AXE_2_1_1': ItemTemplate(cap=None, flags=4)}
+        r = row(nums=(1, 10, 100, 1, 1))
+        rng = ScriptedRand([0, 0, 0, 0])
+        out = generate_first_pass([r], 5, rng, templates)
+        self.assertEqual([(o.mod_attempts, o.mods_unresolved) for o in out],
+                         [(3, True)])
+        self.assertEqual(rng.draws, 4)  # chance 0.45/0.30/0.15 all pass
+        rng = ScriptedRand([0, 32767])
+        out = generate_first_pass([r], 5, rng, templates)
+        self.assertEqual(out[0].mod_attempts, 0)
+        self.assertEqual(rng.draws, 2)  # first mod roll 0.45 fails
+        rng = ScriptedRand([0, 0, 32767])
+        out = generate_first_pass([r], 5, rng, templates)
+        self.assertEqual(out[0].mod_attempts, 1)
+        self.assertEqual(rng.draws, 3)  # second roll 0.30 fails
+
+    def test_mods_0x40_branch(self):
+        templates = {'AXE_2_1_1': ItemTemplate(cap=None, flags=4 | 0x40)}
+        r = row(nums=(1, 10, 100, 1, 1))
+        rng = ScriptedRand([0] * 10)
+        out = generate_first_pass([r], 5, rng, templates)
+        self.assertEqual(out[0].mod_attempts, 9)
+        self.assertEqual(rng.draws, 10)  # chance + 9 mod rolls (0.09..0.01)
+        rng = ScriptedRand([0, 32767])
+        out = generate_first_pass([r], 5, rng, templates)
+        self.assertEqual(out[0].mod_attempts, 0)
+        self.assertEqual(rng.draws, 2)
+
+    def test_mods_skipped_existing_field(self):
+        templates = {'AXE_2_1_1': ItemTemplate(
+            cap=None, flags=4, existing_mod_field=1)}
+        rng = ScriptedRand([0])
+        out = generate_first_pass(
+            [row(nums=(1, 10, 100, 1, 1))], 5, rng, templates)
+        self.assertEqual(out[0].mod_attempts, 0)
+        self.assertEqual(rng.draws, 1)
+
+    def test_amount_above_one_skips_mods(self):
+        templates = {'AXE_2_1_1': ItemTemplate(cap=None, flags=4)}
+        rng = ScriptedRand([0, 32767])  # chance pass, qty -> 3
+        out = generate_first_pass([row()], 5, rng, templates)
+        self.assertEqual([(o.amount, o.mod_attempts) for o in out], [(3, 0)])
+        self.assertEqual(rng.draws, 2)
+
+    def test_cap_splits_amount(self):
+        templates = {'AXE_2_1_1': ItemTemplate(cap=2, flags=0)}
+        rng = ScriptedRand([0])
+        out = generate_first_pass(
+            [row(nums=(1, 10, 100, 3, 3))], 5, rng, templates)
+        self.assertEqual([o.amount for o in out], [2, 1])
+        self.assertEqual(rng.draws, 1)
+
+    def test_explicit_state_determinism(self):
+        first = MsvcRand(1)
+        out1 = generate_first_pass([row()], 5, first, PLAIN)
+        self.assertEqual([(o.tech, o.amount) for o in out1],
+                         [('AXE_2_1_1', 2)])
+        self.assertEqual(first.draws, 2)
+        self.assertEqual(first.state, 3357800067)
+        second = MsvcRand(1)
+        out2 = generate_first_pass([row()], 5, second, PLAIN)
+        self.assertEqual(out1, out2)
+
+    def test_real_inv008_axe_row_shape(self):
+        from automation.host_paths import resolve_host_path
+        from replay.inv_reader import parse_inv
+        from replay.pak_reader import Pak
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        sp = Pak(os.path.join(base, 'scripts.pak'))
+        parsed = parse_inv(sp.read('scripts\\inventory\\inv008_weapon_trader.inv'))
+        axes = [r for r in parsed['items'] if r['id'] == 'AXE_2_1_1']
+        self.assertEqual(len(axes), 1)
+        self.assertEqual(axes[0]['nums'], [1, 10, 50, 1, 3])
+        rng = ScriptedRand([0, 0])
+        out = generate_first_pass(axes, 10, rng, PLAIN)
+        self.assertEqual([(o.amount, o.condition) for o in out], [(1, 100)])
+
+
+if __name__ == '__main__':
+    unittest.main()
