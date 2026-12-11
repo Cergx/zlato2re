@@ -6,6 +6,7 @@ are explicit control inputs, not native entry values). Draw 1 from
 seed 3 is the prologue entry roll against threshold 0.75 (inv008
 regenerate_chance 75): rand value 48 passes.
 """
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -16,7 +17,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 from automation.host_paths import resolve_host_path  # noqa: E402
 from replay.merchant_generation import MsvcRand, chance_roll  # noqa: E402
 from replay.save_merchant import (  # noqa: E402
-    SaveMerchantError, generated_seller_records, snapshot_from_generated)
+    SaveMerchantError, generated_seller_records, load_trade_snapshot,
+    snapshot_from_generated)
 
 
 def _save(name):
@@ -103,6 +105,48 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         with self.assertRaises(SaveMerchantError):
             snapshot_from_generated(
                 _save('slot8.sav'), level=10, rng=MsvcRand(3))
+
+    def test_terminal_generated_snapshot_purchase(self):
+        # Product path: generation flags arm the snapshot, it binds at
+        # the closed Gryn boundary, quote uses generated stock, and the
+        # wallet lines carry the approximate marking (first 812 stack).
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        with self.assertRaises(SaveMerchantError):
+            load_trade_snapshot(save_copy, generation_level=10)
+        with self.assertRaises(SaveMerchantError):
+            load_trade_snapshot(
+                ROOT / 'tests' / 'fixtures' / 'gryn_purchase_snapshot.json',
+                generation_level=10, generation_seed=3)
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--level', 'l1_3', '--x', '284', '--y', '68',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3'],
+            cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True)
+        script = '\n'.join([
+            'choose 1', 'choose 1', 'choose 1',
+            'travel l1_2 tg_exit_L1_2.scr',
+            'speaker 238 266', 'choose 2', 'choose 1',
+            'trade-quote 106', 'trade-buy 106', 'trade-state',
+            'inventory', 'quit', '',
+        ])
+        history, _ = proc.communicate(script, timeout=180)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Generated offer (PORT_ONLY): instance=106 ref=824', history)
+        self.assertIn('unit_price=112', history)
+        self.assertIn(
+            'PORT_ONLY generated Gryn purchase: instance=106 ref=824 x1 '
+            'for 112.', history)
+        self.assertIn('Wallets: Hero 1000->888; Gryn 642->754.', history)
+        self.assertIn('Gryn wallet approximate', history)
+        self.assertIn('reference=824 amount=1', history)
+        self.assertIn('technical=CLU_1_3_3', history)
 
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(

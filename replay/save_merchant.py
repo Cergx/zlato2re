@@ -378,10 +378,19 @@ def snapshot_from_generated(data, *, level, rng, start_id=1):
     }
     return TradeSnapshot.from_dict(document)
 
-def load_trade_snapshot(path):
-    """Load a captured snapshot from a JSON fixture or a Goldenland .sav."""
+def load_trade_snapshot(path, *, generation_level=None, generation_seed=None):
+    """Load a snapshot from a JSON fixture, a .sav, or by generation.
+
+    Generation (both level and seed given) builds the first-entry
+    snapshot from a .sav that lacks the merchant chunk; its seller
+    wallet is the first generated 812 stack and stays marked
+    approximate in provenance. JSON inputs require no generation.
+    """
     from pathlib import Path as _Path
     from replay.trade_snapshot import TradeSnapshot
+    if (generation_level is None) != (generation_seed is None):
+        raise SaveMerchantError(
+            'generation level and seed must be given together')
     path = _Path(path)
     with path.open('rb') as stream:
         head = stream.read(19)
@@ -390,5 +399,11 @@ def load_trade_snapshot(path):
             data = stream.read(MAX_SAVE_BYTES + 1)
         if len(data) > MAX_SAVE_BYTES:
             raise SaveMerchantError('save exceeds the bounded size')
+        if generation_level is not None:
+            from replay.merchant_generation import MsvcRand
+            return snapshot_from_generated(
+                data, level=generation_level, rng=MsvcRand(generation_seed))
         return snapshot_from_save(data)
+    if generation_level is not None:
+        raise SaveMerchantError('generation requires a .sav snapshot source')
     return TradeSnapshot.from_path(path)

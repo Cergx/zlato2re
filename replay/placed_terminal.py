@@ -139,16 +139,17 @@ class PlacedTerminalSession(PlacedSession):
 
         if not isinstance(snapshot, TradeSnapshot):
             raise PlacedSessionRefused('trade snapshot has an unsupported type')
+        generated = 'generated_first_entry' in dict(snapshot.provenance)
+        pair_ok = (len(snapshot.instances) == 2 and all(
+            item.reference == 491 and item.technical_name == 'AXE_2_1_1'
+            for item in snapshot.instances))
         if (self.level.casefold() != 'l1_2' or tuple(self.target) != (238, 266)
                 or snapshot.merchant_person_id != TRADE_MERCHANT_PERSON_ID
                 or snapshot.merchant_position != TRADE_MERCHANT_POSITION
                 or snapshot.inventory_reference != TRADE_INVENTORY_REFERENCE
                 or snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
                 or snapshot.seller.owner_key != TRADE_SELLER_OWNER_KEY
-                or len(snapshot.instances) != 2
-                or any(item.reference != 491
-                       or item.technical_name != 'AXE_2_1_1'
-                       for item in snapshot.instances)):
+                or not (pair_ok or (generated and snapshot.instances))):
             raise PlacedSessionRefused(
                 'trade snapshot is not the bounded L1_2 Gryn purchase capture')
         pristine = (self.view is None and self.closed_view is None
@@ -188,15 +189,16 @@ class PlacedTerminalSession(PlacedSession):
         """
         if not isinstance(snapshot, TradeSnapshot):
             raise PlacedSessionRefused('trade snapshot has an unsupported type')
+        generated = 'generated_first_entry' in dict(snapshot.provenance)
+        pair_ok = (len(snapshot.instances) == 2 and all(
+            item.reference == 491 and item.technical_name == 'AXE_2_1_1'
+            for item in snapshot.instances))
         if (snapshot.merchant_person_id != TRADE_MERCHANT_PERSON_ID
                 or snapshot.merchant_position != TRADE_MERCHANT_POSITION
                 or snapshot.inventory_reference != TRADE_INVENTORY_REFERENCE
                 or snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
                 or snapshot.seller.owner_key != TRADE_SELLER_OWNER_KEY
-                or len(snapshot.instances) != 2
-                or any(item.reference != 491
-                       or item.technical_name != 'AXE_2_1_1'
-                       for item in snapshot.instances)):
+                or not (pair_ok or (generated and snapshot.instances))):
             raise PlacedSessionRefused(
                 'trade snapshot is not the bounded L1_2 Gryn purchase capture')
         if (self.trade_market_initial is not None
@@ -254,7 +256,7 @@ class PlacedTerminalSession(PlacedSession):
                 % reference)
         return matches[0]
 
-    def _prepare_trade_hero_owner(self, before, after):
+    def _prepare_trade_hero_owner(self, before, after, instance_id):
         """Prepare the Hero projection privately; install only with both ledgers."""
         if not before.buyer.complete_inventory:
             raise PlacedSessionRefused(
@@ -295,7 +297,7 @@ class PlacedTerminalSession(PlacedSession):
                 raise PlacedSessionRefused(
                     'Hero owner could not be reconciled to the captured baseline')
 
-            item = before.instances[0]
+            item = before.instance(instance_id)
             if names.get(item.technical_name) != item.reference:
                 raise PlacedSessionRefused(
                     'captured item technical key/reference join disagrees')
@@ -360,10 +362,12 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused('no captured trade snapshot is loaded')
         quote = self.trade_market.quote(self.trade_preview, instance_id)
         item = self.trade_market.instance(instance_id)
-        print('Captured offer (PORT_ONLY): instance=%d ref=%d quantity=%d '
+        generated = 'generated_first_entry' in dict(self.trade_market.provenance)
+        print('%s offer (PORT_ONLY): instance=%d ref=%d quantity=%d '
               'base=%d durability=%d price_skill=%d addon=%s perks=%d '
               'unit_price=%d total=%d Hero_wallet=%d' %
-              (quote.instance_id, quote.reference, quote.quantity,
+              (('Generated' if generated else 'Captured'),
+               quote.instance_id, quote.reference, quote.quantity,
                item.base_price, item.durability, self.trade_market.price_skill,
                self.trade_market.addon_mode, self.trade_market.special_perks,
                quote.unit_price, quote.total, quote.buyer_money), file=stream)
@@ -377,10 +381,13 @@ class PlacedTerminalSession(PlacedSession):
         before = self.trade_market
         preview = self.trade_preview
         updated, receipt = before.buy(preview, instance_id)
-        hero_owner = self._prepare_trade_hero_owner(before, updated)
+        hero_owner = self._prepare_trade_hero_owner(
+            before, updated, receipt['instance_id'])
+        generated = 'generated_first_entry' in dict(before.provenance)
         lines = [
-            'PORT_ONLY captured Gryn purchase: instance=%d ref=%d x%d for %d.'
-            % (receipt['instance_id'], receipt['reference'], receipt['quantity'],
+            'PORT_ONLY %s Gryn purchase: instance=%d ref=%d x%d for %d.'
+            % (('generated' if generated else 'captured'),
+               receipt['instance_id'], receipt['reference'], receipt['quantity'],
                receipt['total']),
             'Wallets: Hero %d->%d; Gryn %d->%d.'
             % (receipt['buyer_before'], receipt['buyer_after'],
@@ -389,6 +396,9 @@ class PlacedTerminalSession(PlacedSession):
             % ', '.join('%d@%d x%d' % (row.instance_id, row.reference, row.amount)
                         for row in updated.seller.known_records),
         ]
+        if generated:
+            lines[1] += (' Gryn wallet approximate (first generated 812 '
+                         'stack; consolidation untraced).')
         self.trade_market = updated
         self.hero_owner = hero_owner
         self.trade_receipt = receipt
@@ -5875,11 +5885,26 @@ def main(argv=None):
     parser.add_argument('--trade-snapshot', default=None,
                         help='arm the bounded captured Gryn ledger to bind '
                              'automatically at its closed trade boundary')
+    parser.add_argument('--trade-generation-level', type=int, default=None,
+                        help='generate the armed snapshot stock at first '
+                             'entry with this merchant level (requires '
+                             '--trade-snapshot on a .sav without the chunk)')
+    parser.add_argument('--trade-generation-seed', type=int, default=None,
+                        help='MsvcRand seed for --trade-generation-level')
     parser.add_argument('--walk', action='store_true',
                         help='opt-in PORT_ONLY walking/proximity mode')
     args = parser.parse_args(argv)
     if args.trade_snapshot and args.resume_checkpoint:
         parser.error('--trade-snapshot cannot be combined with --resume-checkpoint')
+    if ((args.trade_generation_level is None)
+            != (args.trade_generation_seed is None)):
+        parser.error('--trade-generation-level and --trade-generation-seed '
+                     'must be given together')
+    if ((args.trade_generation_level is not None
+            or args.trade_generation_seed is not None)
+            and not args.trade_snapshot):
+        parser.error('--trade-generation-level/--trade-generation-seed '
+                     'require --trade-snapshot')
     explicit_context = any(
         value is not None for value in
         (args.level, args.x, args.y, args.area_key))
@@ -5964,7 +5989,10 @@ def main(argv=None):
         if args.trade_snapshot:
             snapshot_path = placed_checkpoint.resolve_path(args.trade_snapshot)
             from replay.save_merchant import load_trade_snapshot
-            session.arm_trade_snapshot(load_trade_snapshot(snapshot_path))
+            session.arm_trade_snapshot(load_trade_snapshot(
+                snapshot_path,
+                generation_level=args.trade_generation_level,
+                generation_seed=args.trade_generation_seed))
     except (OSError, ValueError, KeyError, DialogueEntryError,
             PlacedSessionRefused, placed_checkpoint.PlacedCheckpointError) as exc:
         print('Placed terminal refused: %s' % exc, file=sys.stderr)
