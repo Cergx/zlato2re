@@ -204,6 +204,77 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'for 112.', history3)
         self.assertIn('Gryn wallet approximate', history3)
 
+    def test_terminal_generated_snapshot_walk_purchase(self):
+        # Walk mode: the armed generated snapshot binds only at the
+        # closed Gryn boundary, buys, and the schema-34 walk
+        # checkpoint carries provenance and approximate marking.
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'walk-generated-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        script = '\n'.join([
+            'trade-quote 106',
+            'open', 'choose 1', 'choose 1', 'choose 1',
+            'exit-select tg_exit_L1_2.scr 28 2935',
+            'go L1_2.P388_Kojemyaka',
+            'open', 'choose 2', 'choose 1',
+            'trade-quote 106', 'trade-buy 106', 'trade-state',
+            'inventory',
+            'go L0.P741_priest1',
+            'inventory',
+            'save ' + str(checkpoint),
+            'restart', 'trade-state', 'quit', '',
+        ])
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l1_3', '--x', '284', '--y', '68',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3'],
+            cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True)
+        history, _ = proc.communicate(script, timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertEqual(
+            history.count('no captured trade snapshot is loaded'), 1)
+        self.assertEqual(history.count(
+            'Bound generated Gryn ledger: revision=0 '
+            'merchant=L1_2.P388_Kojemyaka buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).'), 1)
+        self.assertIn('unit_price=112 total=112 Hero_wallet=1000', history)
+        self.assertIn(
+            'PORT_ONLY generated Gryn purchase: instance=106 ref=824 x1 '
+            'for 112.', history)
+        self.assertIn('Wallets: Hero 1000->888; Gryn 642->754.', history)
+        self.assertIn(
+            'Trade ledger (PORT_ONLY, generated Gryn session;', history)
+        self.assertTrue(checkpoint.exists())
+        saved_at = history.index('Saved ')
+        tail = history[saved_at:]
+        self.assertIn('revision=0 merchant=L1_2.P388_Kojemyaka', tail)
+        self.assertIn('wallet=642 inventory=138/138', tail)
+        self.assertIn(
+            'seller wallet approximate (first generated 812 stack).', tail)
+        # Resume of the schema-34 walk checkpoint keeps the purchase
+        # and its approximate marking.
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True)
+        history2, _ = proc2.communicate('trade-state\nquit\n', timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn(
+            'Trade ledger (PORT_ONLY, generated Gryn session;', history2)
+        self.assertIn('revision=1 merchant=L1_2.P388_Kojemyaka', history2)
+        self.assertIn('Hero owner=171 wallet=888', history2)
+        self.assertIn('wallet=754 inventory=137/138', history2)
+        self.assertIn(
+            'seller wallet approximate (first generated 812 stack).',
+            history2)
+
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(
             _save('slot0.sav'), level=10, rng=MsvcRand(3))

@@ -627,12 +627,17 @@ class PlacedTerminalSession(PlacedSession):
                           file=stream)
             if getattr(self, 'trade_auto_bound', False):
                 self.trade_auto_bound = False
-                print('Bound captured Gryn ledger: revision=%d merchant=%s '
-                      'buyer_wallet=%d seller_wallet=%d.'
-                      % (self.trade_market.revision,
+                generated = 'generated_first_entry' in dict(
+                    self.trade_market.provenance)
+                print('Bound %s Gryn ledger: revision=%d merchant=%s '
+                      'buyer_wallet=%d seller_wallet=%d%s.'
+                      % (('generated' if generated else 'captured'),
+                         self.trade_market.revision,
                          self.trade_market.merchant_person_id,
                          self.trade_market.buyer.money,
-                         self.trade_market.seller.money), file=stream)
+                         self.trade_market.seller.money,
+                         ' (seller wallet approximate)' if generated else ''),
+                      file=stream)
             elif getattr(self, 'trade_auto_bind_refusal', None):
                 print('Trade auto-bind refused: %s; captured ledger not '
                       'bound.' % self.trade_auto_bind_refusal, file=stream)
