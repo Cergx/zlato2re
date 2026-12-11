@@ -24,10 +24,14 @@ decoded instruction-level with Zword (store `zword-clean3`):
   special list (clone of the .itm template list), filtered to the
   manager's kind-valid specials; while more remain than `attempts`, it
   removes `qty_roll(0, count-1)` picks (order-preserving), consuming
-  one draw per pick while count > 1. Kept special_ids are ported as
-  `specials`. The per-record tier/amount/duration rolls inside the
-  same call (special-template fields, source not wired) are not
-  ported: instances with kept specials carry `mods_unresolved=True`.
+  one draw per pick while count > 1. Each kept special then builds
+  its 20-byte record (tier pick, amount-range pick, scaled amount
+  roll, adjustment roll — `_build_mod_record`) from an explicit
+  `SpecialTemplate`. The specials.scr -> native-field mapping lives
+  in the EXE specials manager loader (`scripts\item_class_specials\
+  specials.scr`, path string present in GoldenLand.exe) and is the
+  first missing source; without wired templates kept specials carry
+  `mods_unresolved=True`.
 
 The RNG is explicit input state: `MsvcRand(state)` is the MSVC core
 `sub_1406c09f` (`state = state*0x343FD + 0x269EC3`, output bits 16..30).
@@ -143,6 +147,28 @@ class ItemTemplate:
     # None = source not wired (selection unresolved, no draws consumed).
     special_candidates: tuple[int, ...] | None = None
     valid_specials: frozenset[int] | None = None
+    # Native special-template records by special_id (manager
+    # [0x14088df4] vtable+0x1c lookup). None = record source not wired.
+    special_templates: dict[int, 'SpecialTemplate'] | None = None
+
+
+@dataclass(frozen=True)
+class SpecialTemplate:
+    """Native special record layout used by the record builder.
+
+    tier_present: nonzero flags at +0x6C/+0x7C/+0x8C; tier_flags:
+    +0x68/+0x78/+0x88; tier_scale: f32 +0x70/+0x80/+0x90;
+    amount_modes: +0x08/+0x18/+0x28; amount_factors: f32
+    +0x10/+0x20/+0x30; range_present: nonzero +0x0C/+0x1C/+0x2C.
+    Mapping from specials.scr rows to these fields lives in the EXE
+    specials manager loader and is not yet traced.
+    """
+    tier_present: tuple[bool, bool, bool]
+    tier_flags: tuple[int, int, int]
+    tier_scale: tuple[float, float, float]
+    amount_modes: tuple[int, int, int]
+    amount_factors: tuple[float, float, float]
+    range_present: tuple[bool, bool, bool]
 
 
 @dataclass(frozen=True)
@@ -152,28 +178,91 @@ class GeneratedInstance:
     condition: int = 100
     mod_attempts: int = 0
     specials: tuple[int, ...] = ()
+    mod_records: tuple[tuple[int, int, int, int, int], ...] = ()
     mods_unresolved: bool = False
 
 
-def _apply_modifiers(rng, template: ItemTemplate, attempts: int):
-    """Selection phase of `sub_14047284` (decoded at `0x14047284`).
+def _build_mod_record(rng, special_id: int, tmpl: SpecialTemplate,
+                      level: int) -> tuple[int, int, int, int, int]:
+    """One 20-byte record from `sub_14047284` (`0x14047499` loop).
+
+    Roll order: tier pick `qty_roll(0, tiers-1)`, amount-range pick
+    `qty_roll(0, ranges-1)`, amount `qty_roll(lo, hi)` from
+    `scaled = trunc(level * tier_scale * amount_factor)`, then the
+    flags&0x80 / amount==1 adjustment roll. Fields +0xC/+0x10 stay 0
+    (zeroed stack record, never written in the decoded segment).
+    """
+    present = [i for i, p in enumerate(tmpl.tier_present) if p]
+    pick = qty_roll(rng, 0, len(present) - 1)
+    flags = 0
+    scale = 0.0
+    if pick < len(present):
+        tier = present[pick]
+        flags = tmpl.tier_flags[tier]
+        scale = float(f32(tmpl.tier_scale[tier]))
+    eax = qty_roll(rng, 0, sum(tmpl.range_present) - 1)
+    mode = 0
+    for tier in range(3):
+        if not tmpl.range_present[tier]:
+            continue
+        if eax == 0:
+            scale *= float(f32(tmpl.amount_factors[tier]))
+            mode = tmpl.amount_modes[tier]
+            break
+        eax -= 1
+    flags_rec = flags | mode
+    scaled = int(level * scale)
+    if scale < 0.0:
+        lo = scaled >> 1
+        if lo < 0:
+            lo = -1
+        hi = scaled if scaled >= 0 else -1
+        amount = qty_roll(rng, lo, hi)
+        if flags_rec & 0x80:
+            if amount > -3:
+                amount -= qty_roll(rng, 0, 3)
+        elif amount == -1:
+            amount -= qty_roll(rng, 0, 1)
+    else:
+        lo = scaled >> 1
+        if lo <= 0:
+            lo = 1
+        hi = scaled if scaled > 0 else 1
+        amount = qty_roll(rng, lo, hi)
+        if flags_rec & 0x80:
+            if amount < 3:
+                amount += qty_roll(rng, 0, 3)
+        elif amount == 1:
+            amount += qty_roll(rng, 0, 1)
+    return (special_id, amount, flags_rec, 0, 0)
+
+
+def _apply_modifiers(rng, template: ItemTemplate, attempts: int, level: int):
+    """`sub_14047284` selection + record build (decoded `0x14047284`+).
 
     Candidates (item+0x4C list) are kept only when present in the
     manager's kind-valid list, then `qty_roll(0, count-1)` picks are
-    removed (order-preserving) while more remain than attempts.
-    Returns (kept_special_ids, unresolved); unresolved is True when the
-    candidate sources are not wired or kept specials exist (the native
-    per-record tier/amount/duration rolls are not ported).
+    removed (order-preserving) while more remain than attempts; each
+    kept special then builds its record (see `_build_mod_record`).
+    Returns (kept_special_ids, records, unresolved); unresolved is True
+    when candidate/record sources are not wired for a kept special.
     """
     if attempts == 0:
-        return (), False
+        return (), (), False
     if template.special_candidates is None or template.valid_specials is None:
-        return (), True
+        return (), (), True
     selected = [s for s in template.special_candidates
                 if s in template.valid_specials]
     while len(selected) > attempts:
         del selected[qty_roll(rng, 0, len(selected) - 1)]
-    return tuple(selected), bool(selected)
+    if not selected:
+        return (), (), False
+    templates = template.special_templates
+    if templates is None or any(s not in templates for s in selected):
+        return tuple(selected), (), True
+    records = tuple(_build_mod_record(rng, s, templates[s], level)
+                    for s in selected)
+    return tuple(selected), records, False
 
 
 def _mod_attempts(flags: int, rng) -> int:
@@ -238,16 +327,17 @@ def generate_first_pass(rows, level: int, rng, templates, *,
                     f'non-positive amount for {row["id"]!r}: cap={template.cap}')
             attempts = 0
             specials: tuple[int, ...] = ()
+            records: tuple[tuple[int, int, int, int, int], ...] = ()
             unresolved = False
             if (amount == 1 and template.flags & 4
                     and template.existing_mod_field == 0):
                 attempts = _mod_attempts(template.flags, rng)
-                specials, unresolved = _apply_modifiers(
-                    rng, template, attempts)
+                specials, records, unresolved = _apply_modifiers(
+                    rng, template, attempts, level)
             out.append(GeneratedInstance(
                 tech=row['id'], amount=amount, condition=condition,
                 mod_attempts=attempts, specials=specials,
-                mods_unresolved=unresolved))
+                mod_records=records, mods_unresolved=unresolved))
             remaining -= amount
     return out
 
@@ -325,16 +415,17 @@ def generate_second_pass(rows, level: int, rng, templates, *,
                     f'non-positive amount for {row["id"]!r}: cap={template.cap}')
             attempts = 0
             specials: tuple[int, ...] = ()
+            records: tuple[tuple[int, int, int, int, int], ...] = ()
             unresolved = False
             if (amount == 1 and template.flags & 4
                     and template.existing_mod_field == 0):
                 attempts = _mod_attempts(template.flags, rng)
-                specials, unresolved = _apply_modifiers(
-                    rng, template, attempts)
+                specials, records, unresolved = _apply_modifiers(
+                    rng, template, attempts, level)
             out.append(GeneratedInstance(
                 tech=row['id'], amount=amount, condition=condition,
                 mod_attempts=attempts, specials=specials,
-                mods_unresolved=unresolved))
+                mod_records=records, mods_unresolved=unresolved))
             remaining -= amount
     return out
 

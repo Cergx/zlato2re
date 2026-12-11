@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from replay.merchant_generation import (  # noqa: E402
-    ItemTemplate, MsvcRand, chance_roll, generate_first_pass,
-    generate_stock, generate_stock_from_inv, qty_roll,
-    stock_params_from_header)
+    ItemTemplate, MsvcRand, SpecialTemplate, chance_roll,
+    generate_first_pass, generate_stock, generate_stock_from_inv,
+    qty_roll, stock_params_from_header)
 
 
 class ScriptedRand:
@@ -223,20 +223,39 @@ class MerchantGenerationTest(unittest.TestCase):
         self.assertEqual(rng.values, [])
 
     def test_mod_special_selection_removal_draws(self):
-        templates = {'AXE_2_1_1': ItemTemplate(
-            cap=None, flags=4,
-            special_candidates=(9, 36, 51, 77),
-            valid_specials=frozenset({9, 36, 51, 77, 12}))}
-        # chance100 r=0; mod rolls thr 0.45 r=0, 0.30 r=0, 0.15 r=32767
-        # fail -> attempts=2. Selection: qty_roll(0,3) r=0 removes 9,
-        # qty_roll(0,2) r=32767 removes 77 -> kept (36, 51).
-        rng = ScriptedRand([0, 0, 0, 32767, 0, 32767])
-        out = generate_first_pass(
-            [row(nums=(1, 10, 100, 1, 1))], 5, rng, templates)
+        def special(scale):
+            return SpecialTemplate(
+                tier_present=(True, False, False), tier_flags=(64, 0, 0),
+                tier_scale=(scale, 0.0, 0.0), amount_modes=(1, 0, 0),
+                amount_factors=(1.0, 0.0, 0.0),
+                range_present=(True, False, False))
+        templates = {
+            'AXE_2_1_1': ItemTemplate(
+                cap=None, flags=4,
+                special_candidates=(9, 36, 51, 77),
+                valid_specials=frozenset({9, 36, 51, 77, 12}),
+                special_templates={36: special(0.2), 51: special(0.45)}),
+            'PLAIN_1': ItemTemplate(cap=None, flags=0),
+        }
+        rows = [row(nums=(1, 10, 100, 1, 1)),
+                row('PLAIN_1', nums=(1, 10, 100, 1, 1))]
+        # chance100 r=0; mod rolls 0.45 r=0, 0.30 r=0, 0.15 r=32767 fail
+        # -> attempts=2. Removals qty_roll(0,3) r=0 (drop 9),
+        # qty_roll(0,2) r=32767 (drop 77) -> kept (36, 51).
+        # Rec36: tier/range/amount rolls are qty_roll(x, x) no-draws;
+        # adj qty_roll(0,1) r=32767 -> amount 2. Rec51: amount
+        # qty_roll(1,2) r=0 -> 1, adj qty_roll(0,1) r=0 -> 1.
+        # First roll after the records is PLAIN_1's chance r=0.
+        rng = ScriptedRand([0, 0, 0, 32767, 0, 32767, 32767, 0, 0, 0])
+        out = generate_first_pass(rows, 5, rng, templates)
         self.assertEqual(out[0].specials, (36, 51))
         self.assertEqual(out[0].mod_attempts, 2)
-        self.assertTrue(out[0].mods_unresolved)
-        self.assertEqual(rng.draws, 6)
+        self.assertEqual(out[0].mod_records,
+                         ((36, 2, 65, 0, 0), (51, 1, 65, 0, 0)))
+        self.assertFalse(out[0].mods_unresolved)
+        self.assertEqual(out[1].tech, 'PLAIN_1')
+        self.assertEqual(out[1].amount, 1)
+        self.assertEqual(rng.draws, 10)
         self.assertEqual(rng.values, [])
 
 
