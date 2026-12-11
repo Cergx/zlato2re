@@ -28,7 +28,7 @@ decoded instruction-level with Zword (store `zword-clean3`):
   its 20-byte record (tier pick, amount-range pick, scaled amount
   roll, adjustment roll — `_build_mod_record`) from an explicit
   `SpecialTemplate`. The specials.scr -> native-field mapping lives
-  in the EXE specials manager loader (`scripts\item_class_specials\
+  in the EXE specials manager loader (`scripts/item_class_specials/
   specials.scr`, path string present in GoldenLand.exe) and is the
   first missing source; without wired templates kept specials carry
   `mods_unresolved=True`.
@@ -75,7 +75,7 @@ resolved; both are explicit inputs to `generate_stock`.
 from __future__ import annotations
 
 import struct
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 
 def _f32_from_hex(byte_order_hex: str) -> float:
@@ -488,13 +488,43 @@ def stock_params_from_header(header) -> StockParams:
         level_offset=level_offset)
 
 
+def filtered_candidate_pool(special_templates, kind_ids) -> tuple[int, ...]:
+    """Base pool 0..len(templates)-1 filtered by a kind-valid id set,
+    ascending pool order preserved (the order random selection sees)."""
+    valid = frozenset(kind_ids)
+    return tuple(i for i in range(len(special_templates)) if i in valid)
+
+
 def generate_stock_from_inv(parsed, level: int, rng, templates, *,
                             entry_bypass: bool = False,
-                            condition: int = 100) -> list[GeneratedInstance]:
-    """Full loader call over a `parse_inv` result (rows + header)."""
+                            condition: int = 100, kind: str = 'T_AXE',
+                            special_data=None) -> list[GeneratedInstance]:
+    """Full loader call over a `parse_inv` result (rows + header).
+
+    Templates without wired special inputs get loader defaults: the
+    base pool 0..57 filtered by the `kind` itemclass list (ascending
+    order preserved) as candidates, that list as valid_specials, and
+    all parsed special templates. The native per-item candidate clone
+    (item+0x48/+0x4C via the Server create path) is not traced; this
+    default models the inv008 loader pool explicitly.
+    """
     params = stock_params_from_header(parsed['header'])
+    if special_data is None:
+        special_data = load_special_data()
+    all_templates, itemclasses = special_data
+    kind_ids = itemclasses[kind]
+    pool = filtered_candidate_pool(all_templates, kind_ids)
+    effective = {}
+    for tech, tmpl in templates.items():
+        if (tmpl.special_candidates is None and tmpl.valid_specials is None
+                and tmpl.special_templates is None):
+            tmpl = replace(
+                tmpl, special_candidates=pool,
+                valid_specials=frozenset(kind_ids),
+                special_templates=all_templates)
+        effective[tech] = tmpl
     return generate_stock(
-        parsed['items'], level, rng, templates,
+        parsed['items'], level, rng, effective,
         entry_threshold=params.entry_threshold, entry_bypass=entry_bypass,
         level_offset=params.level_offset,
         pass2_chance_divisor=params.pass2_chance_divisor,

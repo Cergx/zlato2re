@@ -9,9 +9,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from replay.merchant_generation import (  # noqa: E402
     ItemTemplate, MsvcRand, SpecialTemplate, chance_roll, f32,
-    generate_first_pass, generate_stock, generate_stock_from_inv,
-    parse_itemclass_specials, parse_special_templates, qty_roll,
-    stock_params_from_header)
+    filtered_candidate_pool, generate_first_pass, generate_stock,
+    generate_stock_from_inv, parse_itemclass_specials,
+    parse_special_templates, qty_roll, stock_params_from_header)
 
 
 class ScriptedRand:
@@ -296,6 +296,57 @@ class MerchantGenerationTest(unittest.TestCase):
         self.assertFalse(out[0].mods_unresolved)
         self.assertEqual(rng.draws, 6)
         self.assertEqual(rng.values, [])
+
+    def test_inv008_default_candidates_fixed_state(self):
+        from automation.host_paths import resolve_host_path
+        from replay.inv_reader import parse_inv
+        from replay.pak_reader import Pak
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        sp = Pak(os.path.join(base, 'scripts.pak'))
+        raw = sp.read(
+            'scripts\\inventory\\inv008_weapon_trader.inv').decode('cp1251')
+        # Explicit-directive branch: no inv resource carries `special`
+        # lines (all 238 packaged .inv files scanned offline).
+        self.assertEqual(
+            [l for l in raw.splitlines()
+             if l.strip().casefold().startswith('special')], [])
+        parsed = parse_inv(raw.encode('cp1251'))
+        source = sp.read(
+            'scripts\\item_class_specials\\specials.scr').decode('cp1251')
+        templates = parse_special_templates(source)
+        classes = parse_itemclass_specials(source)
+        pool = filtered_candidate_pool(templates, classes['T_AXE'])
+        self.assertEqual(
+            pool, tuple(i for i in range(58) if i in set(classes['T_AXE'])))
+        self.assertEqual(list(pool), sorted(pool))
+        self.assertEqual(len(pool), 29)
+        idx = [i for i, r in enumerate(parsed['items'])
+               if r['id'] == 'AXE_2_1_1'][0]
+        axe = parsed['items'][idx]
+        nxt = parsed['items'][idx + 1]
+        self.assertEqual(nxt['id'], 'AXE_2_2_1')
+        rng = MsvcRand(3)
+        out = generate_stock_from_inv(
+            {'header': parsed['header'], 'items': [axe]}, 10, rng,
+            {'AXE_2_1_1': ItemTemplate(cap=None, flags=516)},
+            special_data=(templates, classes))
+        self.assertEqual(out[0].specials, (27, 38))
+        self.assertEqual(out[0].mod_records,
+                         ((27, 2, 65, 0, 0), (38, 2, 65, 0, 0)))
+        self.assertFalse(out[0].mods_unresolved)
+        # Selection preserves ascending pool order.
+        positions = [pool.index(s) for s in out[0].specials]
+        self.assertEqual(positions, sorted(positions))
+        # Fixed RNG state before the next row.
+        self.assertEqual(rng.state, 1951609278)
+        self.assertEqual(rng.draws, 37)
+        out2 = generate_stock_from_inv(
+            {'header': parsed['header'], 'items': [nxt]}, 10, rng,
+            {nxt['id']: ItemTemplate(cap=None, flags=0)},
+            special_data=(templates, classes))
+        self.assertEqual(out2, [])
+        self.assertEqual(rng.state, 3979134027)
+        self.assertEqual(rng.draws, 40)
 
 
 if __name__ == '__main__':
