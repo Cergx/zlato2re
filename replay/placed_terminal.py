@@ -42,7 +42,11 @@ from item_catalog import (ItemTemplateError, packaged_item_description,  # noqa:
                           packaged_item_name)
 from inventory import (UnsupportedInventory, apply_person_item_moves,
                        technical_item_references)  # noqa: E402
-from replay.trade_snapshot import (TRADE_BUYER_OWNER_KEY,  # noqa: E402
+from replay.trade_snapshot import (P662_INVENTORY_REFERENCE,  # noqa: E402
+                                   P662_MERCHANT_PERSON_ID,
+                                   P662_MERCHANT_POSITION,
+                                   P662_SELLER_OWNER_KEY,
+                                   TRADE_BUYER_OWNER_KEY,
                                    TRADE_INVENTORY_REFERENCE,
                                    TRADE_MERCHANT_PERSON_ID,
                                    TRADE_MERCHANT_POSITION,
@@ -143,15 +147,24 @@ class PlacedTerminalSession(PlacedSession):
         pair_ok = (len(snapshot.instances) == 2 and all(
             item.reference == 491 and item.technical_name == 'AXE_2_1_1'
             for item in snapshot.instances))
-        if (self.level.casefold() != 'l1_2' or tuple(self.target) != (238, 266)
-                or snapshot.merchant_person_id != TRADE_MERCHANT_PERSON_ID
-                or snapshot.merchant_position != TRADE_MERCHANT_POSITION
-                or snapshot.inventory_reference != TRADE_INVENTORY_REFERENCE
+        gryn_id = (snapshot.merchant_person_id == TRADE_MERCHANT_PERSON_ID
+                   and snapshot.merchant_position == TRADE_MERCHANT_POSITION
+                   and snapshot.inventory_reference
+                   == TRADE_INVENTORY_REFERENCE
+                   and snapshot.seller.owner_key == TRADE_SELLER_OWNER_KEY)
+        p662_id = (generated
+                   and snapshot.merchant_person_id == P662_MERCHANT_PERSON_ID
+                   and snapshot.merchant_position == P662_MERCHANT_POSITION
+                   and snapshot.inventory_reference
+                   == P662_INVENTORY_REFERENCE
+                   and snapshot.seller.owner_key == P662_SELLER_OWNER_KEY)
+        if (self.level.casefold() != 'l1_2'
+                or tuple(self.target) != snapshot.merchant_position
                 or snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
-                or snapshot.seller.owner_key != TRADE_SELLER_OWNER_KEY
+                or not (gryn_id or p662_id)
                 or not (pair_ok or (generated and snapshot.instances))):
             raise PlacedSessionRefused(
-                'trade snapshot is not the bounded L1_2 Gryn purchase capture')
+                'trade snapshot is not a bounded L1_2 merchant capture')
         pristine = (self.view is None and self.closed_view is None
                    and not self.resumed)
         if not pristine:
@@ -193,14 +206,22 @@ class PlacedTerminalSession(PlacedSession):
         pair_ok = (len(snapshot.instances) == 2 and all(
             item.reference == 491 and item.technical_name == 'AXE_2_1_1'
             for item in snapshot.instances))
-        if (snapshot.merchant_person_id != TRADE_MERCHANT_PERSON_ID
-                or snapshot.merchant_position != TRADE_MERCHANT_POSITION
-                or snapshot.inventory_reference != TRADE_INVENTORY_REFERENCE
-                or snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
-                or snapshot.seller.owner_key != TRADE_SELLER_OWNER_KEY
+        gryn_id = (snapshot.merchant_person_id == TRADE_MERCHANT_PERSON_ID
+                   and snapshot.merchant_position == TRADE_MERCHANT_POSITION
+                   and snapshot.inventory_reference
+                   == TRADE_INVENTORY_REFERENCE
+                   and snapshot.seller.owner_key == TRADE_SELLER_OWNER_KEY)
+        p662_id = (generated
+                   and snapshot.merchant_person_id == P662_MERCHANT_PERSON_ID
+                   and snapshot.merchant_position == P662_MERCHANT_POSITION
+                   and snapshot.inventory_reference
+                   == P662_INVENTORY_REFERENCE
+                   and snapshot.seller.owner_key == P662_SELLER_OWNER_KEY)
+        if (snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
+                or not (gryn_id or p662_id)
                 or not (pair_ok or (generated and snapshot.instances))):
             raise PlacedSessionRefused(
-                'trade snapshot is not the bounded L1_2 Gryn purchase capture')
+                'trade snapshot is not a bounded L1_2 merchant capture')
         if (self.trade_market_initial is not None
                 or self.trade_snapshot_pending is not None):
             raise PlacedSessionRefused(
@@ -214,7 +235,7 @@ class PlacedTerminalSession(PlacedSession):
                 or self.trade_market_initial is not None):
             return
         if (self.level.casefold() != 'l1_2'
-                or tuple(self.target) != TRADE_MERCHANT_POSITION
+                or tuple(self.target) != pending.merchant_position
                 or self.area_key != 'RL_5'
                 or preview.get('person_id') != pending.merchant_person_id
                 or tuple(preview.get('position') or ())
@@ -330,22 +351,24 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused('no captured trade snapshot is loaded')
         generated = 'generated_first_entry' in dict(market.provenance)
         kind = 'generated' if generated else 'captured'
+        noun = ('Gryn' if market.merchant_person_id
+                == TRADE_MERCHANT_PERSON_ID else 'merchant')
         if market.revision == 0:
-            print('Trade ledger (PORT_ONLY, %s Gryn session; not native live '
+            print('Trade ledger (PORT_ONLY, %s %s session; not native live '
                   'stock; pre-purchase state is session-only): revision=%d merchant=%s'
-                  % (kind, market.revision, market.merchant_person_id), file=stream)
+                  % (kind, noun, market.revision, market.merchant_person_id), file=stream)
         else:
-            print('Trade ledger (PORT_ONLY, %s Gryn session; not native live '
+            print('Trade ledger (PORT_ONLY, %s %s session; not native live '
                   'stock; purchase persists through the trade checkpoint): revision=%d '
                   'merchant=%s'
-                  % (kind, market.revision, market.merchant_person_id), file=stream)
+                  % (kind, noun, market.revision, market.merchant_person_id), file=stream)
         print('  Hero owner=%d wallet=%d inventory=%d/%d ids=%s' %
               (market.buyer.owner_key, market.buyer.money,
                len(market.buyer.inventory_ids), market.buyer.capacity,
                ','.join(str(value) for value in market.buyer.inventory_ids)),
               file=stream)
-        print('  Gryn owner=%d wallet=%d inventory=%d/%d known=%s%s' %
-              (market.seller.owner_key, market.seller.money,
+        print('  %s owner=%d wallet=%d inventory=%d/%d known=%s%s' %
+              (noun, market.seller.owner_key, market.seller.money,
                len(market.seller.inventory_ids), market.seller.capacity,
               ','.join('%d@%d x%d' % (row.instance_id, row.reference, row.amount)
                        for row in market.seller.known_records),
@@ -354,10 +377,10 @@ class PlacedTerminalSession(PlacedSession):
         if self.trade_receipt is not None:
             receipt = self.trade_receipt
             print('  last transfer: instance=%d ref=%d x%d price=%d; '
-                  'wallets Hero %d->%d, Gryn %d->%d%s' %
+                  'wallets Hero %d->%d, %s %d->%d%s' %
                   (receipt['instance_id'], receipt['reference'],
                    receipt['quantity'], receipt['total'],
-                   receipt['buyer_before'], receipt['buyer_after'],
+                   receipt['buyer_before'], receipt['buyer_after'], noun,
                    receipt['seller_before'], receipt['seller_after'],
                    ' (seller wallet approximate)' if generated else ''),
                   file=stream)
@@ -389,21 +412,24 @@ class PlacedTerminalSession(PlacedSession):
         hero_owner = self._prepare_trade_hero_owner(
             before, updated, receipt['instance_id'])
         generated = 'generated_first_entry' in dict(before.provenance)
+        noun = ('Gryn' if before.merchant_person_id
+                == TRADE_MERCHANT_PERSON_ID else 'merchant')
+        noun_cap = 'Gryn' if noun == 'Gryn' else 'Merchant'
         lines = [
-            'PORT_ONLY %s Gryn purchase: instance=%d ref=%d x%d for %d.'
-            % (('generated' if generated else 'captured'),
+            'PORT_ONLY %s %s purchase: instance=%d ref=%d x%d for %d.'
+            % (('generated' if generated else 'captured'), noun,
                receipt['instance_id'], receipt['reference'], receipt['quantity'],
                receipt['total']),
-            'Wallets: Hero %d->%d; Gryn %d->%d.'
-            % (receipt['buyer_before'], receipt['buyer_after'],
+            'Wallets: Hero %d->%d; %s %d->%d.'
+            % (receipt['buyer_before'], receipt['buyer_after'], noun,
                receipt['seller_before'], receipt['seller_after']),
             'Seller tracked rows after transfer: %s.'
             % ', '.join('%d@%d x%d' % (row.instance_id, row.reference, row.amount)
                         for row in updated.seller.known_records),
         ]
         if generated:
-            lines[1] += (' Gryn wallet approximate (first generated 812 '
-                         'stack; consolidation untraced).')
+            lines[1] += (' %s wallet approximate (first generated 812 '
+                         'stack; consolidation untraced).' % noun_cap)
         self.trade_market = updated
         self.hero_owner = hero_owner
         self.trade_receipt = receipt
@@ -629,9 +655,11 @@ class PlacedTerminalSession(PlacedSession):
                 self.trade_auto_bound = False
                 generated = 'generated_first_entry' in dict(
                     self.trade_market.provenance)
-                print('Bound %s Gryn ledger: revision=%d merchant=%s '
+                print('Bound %s %s ledger: revision=%d merchant=%s '
                       'buyer_wallet=%d seller_wallet=%d%s.'
                       % (('generated' if generated else 'captured'),
+                         'Gryn' if self.trade_market.merchant_person_id
+                         == TRADE_MERCHANT_PERSON_ID else 'merchant',
                          self.trade_market.revision,
                          self.trade_market.merchant_person_id,
                          self.trade_market.buyer.money,
@@ -5345,9 +5373,11 @@ class PlacedTerminalSession(PlacedSession):
                     continue
                 generated = 'generated_first_entry' in dict(
                     self.trade_market.provenance)
-                print('Bound %s Gryn ledger: revision=%d merchant=%s '
+                print('Bound %s %s ledger: revision=%d merchant=%s '
                       'buyer_wallet=%d seller_wallet=%d%s.'
                       % (('generated' if generated else 'captured'),
+                         'Gryn' if self.trade_market.merchant_person_id
+                         == TRADE_MERCHANT_PERSON_ID else 'merchant',
                          self.trade_market.revision,
                          self.trade_market.merchant_person_id,
                          self.trade_market.buyer.money,
@@ -5929,6 +5959,10 @@ def main(argv=None):
                              '--trade-snapshot on a .sav without the chunk)')
     parser.add_argument('--trade-generation-seed', type=int, default=None,
                         help='MsvcRand seed for --trade-generation-level')
+    parser.add_argument('--trade-generation-merchant',
+                        choices=('gryn', 'p662'), default='gryn',
+                        help='generation merchant identity (default gryn; '
+                             'p662 requires level and seed)')
     parser.add_argument('--walk', action='store_true',
                         help='opt-in PORT_ONLY walking/proximity mode')
     args = parser.parse_args(argv)
@@ -5943,6 +5977,11 @@ def main(argv=None):
             and not args.trade_snapshot):
         parser.error('--trade-generation-level/--trade-generation-seed '
                      'require --trade-snapshot')
+    if (args.trade_generation_merchant != 'gryn'
+            and (args.trade_generation_level is None
+                 or args.trade_generation_seed is None)):
+        parser.error('--trade-generation-merchant p662 requires '
+                     '--trade-generation-level and --trade-generation-seed')
     explicit_context = any(
         value is not None for value in
         (args.level, args.x, args.y, args.area_key))
@@ -6030,7 +6069,8 @@ def main(argv=None):
             session.arm_trade_snapshot(load_trade_snapshot(
                 snapshot_path,
                 generation_level=args.trade_generation_level,
-                generation_seed=args.trade_generation_seed))
+                generation_seed=args.trade_generation_seed,
+                generation_merchant=args.trade_generation_merchant))
     except (OSError, ValueError, KeyError, DialogueEntryError,
             PlacedSessionRefused, placed_checkpoint.PlacedCheckpointError) as exc:
         print('Placed terminal refused: %s' % exc, file=sys.stderr)

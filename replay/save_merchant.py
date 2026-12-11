@@ -395,7 +395,8 @@ def snapshot_from_generated(data, *, level, rng, start_id=1,
     }
     return TradeSnapshot.from_dict(document)
 
-def load_trade_snapshot(path, *, generation_level=None, generation_seed=None):
+def load_trade_snapshot(path, *, generation_level=None, generation_seed=None,
+                        generation_merchant='gryn'):
     """Load a snapshot from a JSON fixture, a .sav, or by generation.
 
     Generation (both level and seed given) builds the first-entry
@@ -408,6 +409,12 @@ def load_trade_snapshot(path, *, generation_level=None, generation_seed=None):
     if (generation_level is None) != (generation_seed is None):
         raise SaveMerchantError(
             'generation level and seed must be given together')
+    if generation_merchant not in ('gryn', 'p662'):
+        raise SaveMerchantError(
+            'unknown generation merchant: %r' % (generation_merchant,))
+    if generation_merchant != 'gryn' and generation_level is None:
+        raise SaveMerchantError(
+            'generation merchant requires generation level and seed')
     path = _Path(path)
     with path.open('rb') as stream:
         head = stream.read(19)
@@ -418,6 +425,18 @@ def load_trade_snapshot(path, *, generation_level=None, generation_seed=None):
             raise SaveMerchantError('save exceeds the bounded size')
         if generation_level is not None:
             from replay.merchant_generation import MsvcRand
+            if generation_merchant == 'p662':
+                from replay.trade_snapshot import (
+                    P662_INVENTORY_REFERENCE, P662_MERCHANT_PERSON_ID,
+                    P662_MERCHANT_POSITION, P662_SELLER_OWNER_KEY)
+                return snapshot_from_generated(
+                    data, level=generation_level,
+                    rng=MsvcRand(generation_seed),
+                    stem=P662_INVENTORY_REFERENCE,
+                    merchant_person_id=P662_MERCHANT_PERSON_ID,
+                    merchant_position=P662_MERCHANT_POSITION,
+                    inventory_reference=P662_INVENTORY_REFERENCE,
+                    seller_owner_key=P662_SELLER_OWNER_KEY)
             return snapshot_from_generated(
                 data, level=generation_level, rng=MsvcRand(generation_seed))
         return snapshot_from_save(data)

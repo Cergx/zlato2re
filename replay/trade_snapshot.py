@@ -115,6 +115,10 @@ TRADE_MERCHANT_POSITION = (238, 266)
 TRADE_INVENTORY_REFERENCE = 'inv008_weapon_trader'
 TRADE_BUYER_OWNER_KEY = 171
 TRADE_SELLER_OWNER_KEY = 138
+P662_MERCHANT_PERSON_ID = 'L0.P662_potiontraider1'
+P662_MERCHANT_POSITION = (155, 123)
+P662_INVENTORY_REFERENCE = 'inv019_alchemist_trader'
+P662_SELLER_OWNER_KEY = 140
 
 
 def _party_from_dict(document, label):
@@ -321,19 +325,26 @@ class TradeSnapshot:
             raise TradeSnapshotError('merchant position must contain two coordinates')
         position = tuple(_uint(value, 'merchant position coordinate')
                          for value in position)
-        if (_text(merchant.get('person_id'), 'merchant person id')
-                != TRADE_MERCHANT_PERSON_ID
-                or position != TRADE_MERCHANT_POSITION
-                or _text(merchant.get('inventory_reference'), 'inventory reference')
-                != TRADE_INVENTORY_REFERENCE):
-            raise TradeSnapshotError(
-                'trade market is not the bounded Gryn purchase capture')
+        person_id = _text(merchant.get('person_id'), 'merchant person id')
+        inventory_ref = _text(merchant.get('inventory_reference'),
+                              'inventory reference')
+        source = _object(document.get('source_artifacts'),
+                         'source artifacts')
         buyer = _party_from_dict(document, 'buyer')
         seller = _party_from_dict(document, 'seller')
+        gryn_id = (person_id == TRADE_MERCHANT_PERSON_ID
+                   and position == TRADE_MERCHANT_POSITION
+                   and inventory_ref == TRADE_INVENTORY_REFERENCE
+                   and seller.owner_key == TRADE_SELLER_OWNER_KEY)
+        p662_id = (person_id == P662_MERCHANT_PERSON_ID
+                   and position == P662_MERCHANT_POSITION
+                   and inventory_ref == P662_INVENTORY_REFERENCE
+                   and seller.owner_key == P662_SELLER_OWNER_KEY
+                   and 'generated_first_entry' in source)
         if buyer.owner_key != TRADE_BUYER_OWNER_KEY \
-                or seller.owner_key != TRADE_SELLER_OWNER_KEY:
+                or not (gryn_id or p662_id):
             raise TradeSnapshotError(
-                'trade market owner keys are not the captured purchase pair')
+                'trade market is not a bounded purchase capture market')
         if set(buyer.inventory_ids) & set(seller.inventory_ids):
             raise TradeSnapshotError('buyer and seller instance ids overlap')
         instances = _current_instances_from_dict(

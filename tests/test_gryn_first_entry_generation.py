@@ -313,6 +313,12 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 2)
         self.assertIn('cannot be combined with --resume-checkpoint',
                       proc.stderr)
+        proc = run(['--trade-snapshot', 'x.json',
+                    '--trade-generation-merchant', 'p662'])
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn(
+            '--trade-generation-merchant p662 requires '
+            '--trade-generation-level', proc.stderr)
 
     def test_p662_inv019_generation(self):
         # Second merchant (P662 potion trader, L1_2 (155,123)): the
@@ -358,6 +364,71 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                 _save('slot0.sav'), level=10, rng=MsvcRand(3),
                 stem='inv019_alchemist_trader',
                 merchant_person_id='L0.P662_potiontraider1')
+
+    def test_terminal_p662_generated_purchase(self):
+        # Second merchant end to end: launch-armed P662 generated
+        # snapshot binds on its one-click close, buys its only
+        # singleton, and the schema-33 checkpoint resumes it.
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'p662-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        script = '\n'.join([
+            'choose 1', 'choose 1', 'choose 1',
+            'travel l1_2 tg_exit_L1_2.scr',
+            'speaker 155 123', 'choose 1',
+            'trade-quote 9', 'trade-buy 9', 'trade-state',
+            'inventory', 'save ' + str(checkpoint), 'quit', '',
+        ])
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--level', 'l1_3', '--x', '284', '--y', '68',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p662'],
+            cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True)
+        history, _ = proc.communicate(script, timeout=180)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P662_potiontraider1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).', history)
+        self.assertIn(
+            'Generated offer (PORT_ONLY): instance=9 ref=939',
+            history)
+        self.assertIn('unit_price=175 total=175 Hero_wallet=1000',
+                      history)
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=939 x1 for 175.', history)
+        self.assertIn('Wallets: Hero 1000->825; merchant 642->817.',
+                      history)
+        self.assertIn('Merchant wallet approximate', history)
+        self.assertIn(
+            'Trade ledger (PORT_ONLY, generated merchant session;',
+            history)
+        self.assertIn('merchant owner=140 wallet=817', history)
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True)
+        history2, _ = proc2.communicate(
+            'trade-state\ninventory\nquit\n', timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn(
+            'Trade ledger (PORT_ONLY, generated merchant session;',
+            history2)
+        self.assertIn('revision=1 merchant=L0.P662_potiontraider1',
+                      history2)
+        self.assertIn('Hero owner=171 wallet=825', history2)
+        self.assertIn('merchant owner=140 wallet=817', history2)
+        self.assertIn('reference=939 amount=1', history2)
 
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(
