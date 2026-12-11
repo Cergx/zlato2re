@@ -135,7 +135,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'travel l1_2 tg_exit_L1_2.scr',
             'speaker 238 266', 'choose 2', 'choose 1',
             'trade-quote 106', 'trade-buy 106', 'trade-state',
-            'inventory', 'save ' + str(checkpoint), 'quit', '',
+            'inventory', 'help', 'save ' + str(checkpoint), 'quit', '',
         ])
         history, _ = proc.communicate(script, timeout=180)
         self.assertEqual(proc.returncode, 0, history[-3000:])
@@ -147,6 +147,11 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'for 112.', history)
         self.assertIn('Wallets: Hero 1000->888; Gryn 642->754.', history)
         self.assertIn('Gryn wallet approximate', history)
+        self.assertIn(
+            'trade-bind <snapshot-path> [<level> <seed>], trade-state',
+            history)
+        self.assertIn(
+            'optional level/seed pair builds first-entry stock', history)
         self.assertIn(
             'Trade ledger (PORT_ONLY, generated Gryn session;', history)
         self.assertIn(
