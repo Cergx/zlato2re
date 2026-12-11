@@ -114,7 +114,16 @@ def placed_person_entry(pak_levels, pak_scripts, level, position=None,
     person_id, placed, _direction, name, scr_dialog, tribe, _mover, inv = rows[0]
     if not scr_dialog:
         raise DialogueEntryError('person record carries no scr_dialog key')
-    member = dialogue_member_for_key(scr_dialog)
+    if '\\' not in scr_dialog:
+        # Bare keys resolve verbatim at the dialogs root when the
+        # packaged member exists there (the universal trader script);
+        # dialogue_member_for_key itself stays scene-qualified only.
+        member = 'scripts\\dialogs\\' + scr_dialog + '.cs'
+        if member not in pak_scripts.by_name:
+            raise DialogueEntryError(
+                'dialogue key is not a scene-qualified path')
+    else:
+        member = dialogue_member_for_key(scr_dialog)
     if member not in pak_scripts.by_name:
         raise DialogueEntryError('authored dialogue member is not packaged')
     return {'person_id': person_id, 'position': list(placed),

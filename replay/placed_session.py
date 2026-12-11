@@ -132,7 +132,8 @@ class PlacedSession:
             from dialogue_entry import configured_source_snapshot
             from dialogue_entry import DialogueEntryError
             try:
-                source_snapshot = configured_source_snapshot(area_key)
+                source_snapshot = configured_source_snapshot(
+                    area_key, random_seed=PORT_ONLY_RANDOM_SEED)
             except (DialogueEntryError, OSError, ValueError) as exc:
                 raise PlacedSessionRefused(
                     'configured source snapshot unavailable: %s' % exc) from exc

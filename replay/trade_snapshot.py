@@ -119,6 +119,28 @@ P662_MERCHANT_PERSON_ID = 'L0.P662_potiontraider1'
 P662_MERCHANT_POSITION = (155, 123)
 P662_INVENTORY_REFERENCE = 'inv019_alchemist_trader'
 P662_SELLER_OWNER_KEY = 140
+P707_MERCHANT_PERSON_ID = 'L0.P707_spelltraider2'
+P707_MERCHANT_POSITION = (140, 135)
+P707_INVENTORY_REFERENCE = 'inv020_caster_trader'
+P707_SELLER_OWNER_KEY = 141
+# Merchant identity registry for generated/save-derived terminal trade.
+# Seller owner keys for non-Gryn merchants are explicit builder inputs
+# (runtime owner ids are unstable and never joined on); the Gryn entry
+# is the captured pair identity. 'gryn' also admits the captured pair.
+MERCHANT_REGISTRY = {
+    'gryn': {'person_id': TRADE_MERCHANT_PERSON_ID,
+             'position': TRADE_MERCHANT_POSITION,
+             'inventory_reference': TRADE_INVENTORY_REFERENCE,
+             'seller_owner_key': TRADE_SELLER_OWNER_KEY},
+    'p662': {'person_id': P662_MERCHANT_PERSON_ID,
+             'position': P662_MERCHANT_POSITION,
+             'inventory_reference': P662_INVENTORY_REFERENCE,
+             'seller_owner_key': P662_SELLER_OWNER_KEY},
+    'p707': {'person_id': P707_MERCHANT_PERSON_ID,
+             'position': P707_MERCHANT_POSITION,
+             'inventory_reference': P707_INVENTORY_REFERENCE,
+             'seller_owner_key': P707_SELLER_OWNER_KEY},
+}
 
 
 def _party_from_dict(document, label):
@@ -336,14 +358,17 @@ class TradeSnapshot:
                    and position == TRADE_MERCHANT_POSITION
                    and inventory_ref == TRADE_INVENTORY_REFERENCE
                    and seller.owner_key == TRADE_SELLER_OWNER_KEY)
-        p662_id = (person_id == P662_MERCHANT_PERSON_ID
-                   and position == P662_MERCHANT_POSITION
-                   and inventory_ref == P662_INVENTORY_REFERENCE
-                   and seller.owner_key == P662_SELLER_OWNER_KEY
-                   and ('generated_first_entry' in source
-                        or 'save_person_inventory' in source))
+        registry_id = any(
+            key != 'gryn'
+            and person_id == entry['person_id']
+            and position == entry['position']
+            and inventory_ref == entry['inventory_reference']
+            and seller.owner_key == entry['seller_owner_key']
+            and ('generated_first_entry' in source
+                 or 'save_person_inventory' in source)
+            for key, entry in MERCHANT_REGISTRY.items())
         if buyer.owner_key != TRADE_BUYER_OWNER_KEY \
-                or not (gryn_id or p662_id):
+                or not (gryn_id or registry_id):
             raise TradeSnapshotError(
                 'trade market is not a bounded purchase capture market')
         if set(buyer.inventory_ids) & set(seller.inventory_ids):

@@ -933,12 +933,12 @@ def _walk_trade_entry_block(entry):
 
 
 def _walk_trade_walker_block(walker):
-    from replay.trade_snapshot import (
-        P662_MERCHANT_POSITION, TRADE_MERCHANT_POSITION)
+    from replay.trade_snapshot import MERCHANT_REGISTRY
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('walk trade walker must be an object')
     _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
-    targets = [list(TRADE_MERCHANT_POSITION), list(P662_MERCHANT_POSITION)]
+    targets = [list(entry['position'])
+               for entry in MERCHANT_REGISTRY.values()]
     if (walker['level'] != 'l1_2'
             or list(walker['target']) not in targets
             or not isinstance(walker['start'], (list, tuple))

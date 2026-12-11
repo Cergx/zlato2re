@@ -42,7 +42,8 @@ from item_catalog import (ItemTemplateError, packaged_item_description,  # noqa:
                           packaged_item_name)
 from inventory import (UnsupportedInventory, apply_person_item_moves,
                        technical_item_references)  # noqa: E402
-from replay.trade_snapshot import (P662_INVENTORY_REFERENCE,  # noqa: E402
+from replay.trade_snapshot import (MERCHANT_REGISTRY,  # noqa: E402
+                                   P662_INVENTORY_REFERENCE,
                                    P662_MERCHANT_PERSON_ID,
                                    P662_MERCHANT_POSITION,
                                    P662_SELLER_OWNER_KEY,
@@ -153,12 +154,15 @@ class PlacedTerminalSession(PlacedSession):
                    == TRADE_INVENTORY_REFERENCE
                    and snapshot.seller.owner_key == TRADE_SELLER_OWNER_KEY)
         save_derived = 'save_person_inventory' in dict(snapshot.provenance)
-        p662_id = ((generated or save_derived)
-                   and snapshot.merchant_person_id == P662_MERCHANT_PERSON_ID
-                   and snapshot.merchant_position == P662_MERCHANT_POSITION
-                   and snapshot.inventory_reference
-                   == P662_INVENTORY_REFERENCE
-                   and snapshot.seller.owner_key == P662_SELLER_OWNER_KEY)
+        registry_id = any(
+            key != 'gryn'
+            and snapshot.merchant_person_id == entry['person_id']
+            and snapshot.merchant_position == entry['position']
+            and snapshot.inventory_reference
+            == entry['inventory_reference']
+            and snapshot.seller.owner_key == entry['seller_owner_key']
+            for key, entry in MERCHANT_REGISTRY.items())
+        p662_id = registry_id and (generated or save_derived)
         if (self.level.casefold() != 'l1_2'
                 or tuple(self.target) != snapshot.merchant_position
                 or snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
@@ -215,12 +219,15 @@ class PlacedTerminalSession(PlacedSession):
                    == TRADE_INVENTORY_REFERENCE
                    and snapshot.seller.owner_key == TRADE_SELLER_OWNER_KEY)
         save_derived = 'save_person_inventory' in dict(snapshot.provenance)
-        p662_id = ((generated or save_derived)
-                   and snapshot.merchant_person_id == P662_MERCHANT_PERSON_ID
-                   and snapshot.merchant_position == P662_MERCHANT_POSITION
-                   and snapshot.inventory_reference
-                   == P662_INVENTORY_REFERENCE
-                   and snapshot.seller.owner_key == P662_SELLER_OWNER_KEY)
+        registry_id = any(
+            key != 'gryn'
+            and snapshot.merchant_person_id == entry['person_id']
+            and snapshot.merchant_position == entry['position']
+            and snapshot.inventory_reference
+            == entry['inventory_reference']
+            and snapshot.seller.owner_key == entry['seller_owner_key']
+            for key, entry in MERCHANT_REGISTRY.items())
+        p662_id = registry_id and (generated or save_derived)
         if (snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
                 or not (gryn_id or p662_id)
                 or not (pair_ok
@@ -5361,14 +5368,14 @@ class PlacedTerminalSession(PlacedSession):
                         except ValueError:
                             parts = []
                         if parts and len(parts) == 4:
-                            if parts[3] in ('gryn', 'p662'):
+                            if parts[3] in MERCHANT_REGISTRY:
                                 generation_merchant = parts[3]
                             else:
                                 parts = []
                         path = parts[0] if parts else ''
                     elif len(parts) == 1:
                         path = parts[0]
-                    elif len(parts) == 2 and parts[1] in ('gryn', 'p662'):
+                    elif len(parts) == 2 and parts[1] in MERCHANT_REGISTRY:
                         generation_merchant = parts[1]
                         path = parts[0]
                     else:
@@ -5980,9 +5987,9 @@ def main(argv=None):
     parser.add_argument('--trade-generation-seed', type=int, default=None,
                         help='MsvcRand seed for --trade-generation-level')
     parser.add_argument('--trade-generation-merchant',
-                        choices=('gryn', 'p662'), default='gryn',
-                        help='generation merchant identity (default gryn; '
-                             'p662 requires level and seed)')
+                        choices=tuple(MERCHANT_REGISTRY), default='gryn',
+                        help='merchant identity for generated or '
+                             'save-derived .sav snapshots (default gryn)')
     parser.add_argument('--walk', action='store_true',
                         help='opt-in PORT_ONLY walking/proximity mode')
     args = parser.parse_args(argv)

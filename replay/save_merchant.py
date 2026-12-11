@@ -26,7 +26,8 @@ _MAX_MODIFIERS = 64
 _GRNY_PERSON = 'L1_2.P388_Kojemyaka'
 _GRNY_CHUNK = 'L1_2'
 _GRNY_REFERENCE = 'inv008_weapon_trader'
-_KNOWN_REFERENCES = (_GRNY_REFERENCE, 'inv019_alchemist_trader')
+_KNOWN_REFERENCES = (_GRNY_REFERENCE, 'inv019_alchemist_trader',
+                     'inv020_caster_trader')
 _AXE_REFERENCE = 491
 _BUYER_CAPACITY = 10
 
@@ -440,7 +441,8 @@ def load_trade_snapshot(path, *, generation_level=None, generation_seed=None,
     if (generation_level is None) != (generation_seed is None):
         raise SaveMerchantError(
             'generation level and seed must be given together')
-    if generation_merchant not in ('gryn', 'p662'):
+    from replay.trade_snapshot import MERCHANT_REGISTRY
+    if generation_merchant not in MERCHANT_REGISTRY:
         raise SaveMerchantError(
             'unknown generation merchant: %r' % (generation_merchant,))
     path = _Path(path)
@@ -451,30 +453,25 @@ def load_trade_snapshot(path, *, generation_level=None, generation_seed=None,
             data = stream.read(MAX_SAVE_BYTES + 1)
         if len(data) > MAX_SAVE_BYTES:
             raise SaveMerchantError('save exceeds the bounded size')
-        if generation_level is None and generation_merchant == 'p662':
-            from replay.trade_snapshot import (
-                P662_INVENTORY_REFERENCE, P662_MERCHANT_PERSON_ID,
-                P662_MERCHANT_POSITION, P662_SELLER_OWNER_KEY)
+        entry = MERCHANT_REGISTRY[generation_merchant]
+        if generation_level is None and generation_merchant != 'gryn':
             return snapshot_from_save(
                 data,
-                merchant_person_id=P662_MERCHANT_PERSON_ID,
-                merchant_position=P662_MERCHANT_POSITION,
-                inventory_reference=P662_INVENTORY_REFERENCE,
-                seller_owner_key=P662_SELLER_OWNER_KEY)
+                merchant_person_id=entry['person_id'],
+                merchant_position=entry['position'],
+                inventory_reference=entry['inventory_reference'],
+                seller_owner_key=entry['seller_owner_key'])
         if generation_level is not None:
             from replay.merchant_generation import MsvcRand
-            if generation_merchant == 'p662':
-                from replay.trade_snapshot import (
-                    P662_INVENTORY_REFERENCE, P662_MERCHANT_PERSON_ID,
-                    P662_MERCHANT_POSITION, P662_SELLER_OWNER_KEY)
+            if generation_merchant != 'gryn':
                 return snapshot_from_generated(
                     data, level=generation_level,
                     rng=MsvcRand(generation_seed),
-                    stem=P662_INVENTORY_REFERENCE,
-                    merchant_person_id=P662_MERCHANT_PERSON_ID,
-                    merchant_position=P662_MERCHANT_POSITION,
-                    inventory_reference=P662_INVENTORY_REFERENCE,
-                    seller_owner_key=P662_SELLER_OWNER_KEY)
+                    stem=entry['inventory_reference'],
+                    merchant_person_id=entry['person_id'],
+                    merchant_position=entry['position'],
+                    inventory_reference=entry['inventory_reference'],
+                    seller_owner_key=entry['seller_owner_key'])
             return snapshot_from_generated(
                 data, level=generation_level, rng=MsvcRand(generation_seed))
         return snapshot_from_save(data)

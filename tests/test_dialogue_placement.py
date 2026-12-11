@@ -46,6 +46,7 @@ ZEMFIRA_POSITION = ((110, 63),)
 
 
 class TestDialoguePlacement(unittest.TestCase):
+    maxDiff = None
 
     @classmethod
     def setUpClass(cls):
@@ -128,9 +129,9 @@ class TestDialoguePlacement(unittest.TestCase):
     def test_every_entry_the_constructor_accepts_has_a_loadable_graph(self):
         """Entry success and a loadable Tier-A graph are the same set.
 
-        Over all 1,427 placed rows the generic entry resolves 863; every one of
+        Over all 1,427 placed rows the generic entry resolves 1239; every one of
         those names a packaged member that parses as Tier A and closes exactly,
-        and every refusal is a bare key (382 rows) or a row with no key at all
+        and every refusal is a bare key (6 rows) or a row with no key at all
         (182 rows). Nothing is accepted and then unloadable, and nothing loadable
         is refused for an unexplained reason.
         """
@@ -162,9 +163,9 @@ class TestDialoguePlacement(unittest.TestCase):
                 raw = self.scripts.read(entry['dialogue_member'])
                 parsed = read_cs(raw)
                 tiers[(parsed['tier'], parsed['end'] == len(raw))] += 1
-        self.assertEqual(accepted, EXPECTED_RESOLVED)
-        self.assertEqual(dict(tiers), {('A', True): EXPECTED_RESOLVED})
-        self.assertEqual(bare_key, 382)
+        self.assertEqual(accepted, 1239)
+        self.assertEqual(dict(tiers), {('A', True): 1239})
+        self.assertEqual(bare_key, 6)
         self.assertEqual(no_key, 182)
         self.assertEqual(other, [])
 
@@ -174,7 +175,7 @@ class TestDialoguePlacement(unittest.TestCase):
         The predicate reads the script variable table; presence in the state
         derived from the save is therefore the rule, and the old seven-name read
         allowlist refused a second NPC's dialogue outright. With the rule fixed,
-        736 of the 863 entry rows evaluate to a page (256 of 358 distinct
+        1038 of the 1239 entry rows evaluate to a page (271 of 376 distinct
         graphs); the rest fail on named evaluator limits, which are pinned here
         so a silent widening or narrowing is visible.
         """
@@ -215,14 +216,14 @@ class TestDialoguePlacement(unittest.TestCase):
                     pages += 1
                 else:
                     reason_rows[graphs[name][1]] += 1
-        self.assertEqual(len(graphs), 358)
-        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 256)
-        self.assertEqual(pages, 736)
+        self.assertEqual(len(graphs), 376)
+        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 271)
+        self.assertEqual(pages, 1038)
         # Without a person-parameter source the getter fails closed, so the
         # dominant hold-out is now that explicit refusal (see the parameter-arm
         # test for what supplying the value unlocks).
-        self.assertEqual(reason_rows['no person parameter source for \'REPUTATION\''], 58)
-        self.assertEqual(sum(reason_rows.values()), 863 - pages)
+        self.assertEqual(reason_rows['no person parameter source for \'REPUTATION\''], 59)
+        self.assertEqual(sum(reason_rows.values()), 1239 - pages)
 
     def test_the_person_parameter_arm_unlocks_the_slava_rows(self):
         """`slava = RS_GetPersonParameterI("Hero","REPUTATION")` now evaluates.
@@ -269,13 +270,13 @@ class TestDialoguePlacement(unittest.TestCase):
                     pages += 1
                 else:
                     reason_rows[graphs[name][1]] += 1
-        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 295)
-        self.assertEqual(pages, 785)
+        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 311)
+        self.assertEqual(pages, 1088)
         # The `slava` hold-out is gone. Without item counts the item arms fail
         # closed, so the dominant hold-out is now that explicit refusal.
         self.assertNotIn("unsupported call result target 'slava'", reason_rows)
-        self.assertEqual(reason_rows["no item count source for 'MON_1_0_1'"], 30)
-        self.assertEqual(sum(reason_rows.values()), 863 - pages)
+        self.assertEqual(reason_rows["no item count source for 'MON_1_0_1'"], 31)
+        self.assertEqual(sum(reason_rows.values()), 1239 - pages)
 
     def test_hero_item_counts_join_the_wallet_to_technical_names(self):
         """`money` in the graphs is the coin item's count, and the join proves it.
@@ -342,13 +343,13 @@ class TestDialoguePlacement(unittest.TestCase):
                     pages += 1
                 else:
                     reason_rows[graphs[name][1]] += 1
-        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 338)
-        self.assertEqual(pages, 838)
+        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 356)
+        self.assertEqual(pages, 1214)
         # Seven rows still carry an operand the evaluator refuses (tag-8,
         # tag-21 and tag-6 operand classes measured in the census); the
         # desperados inline-call rows are no longer among them.
         self.assertEqual(reason_rows['unsupported predicate operands'], 0)
-        self.assertEqual(sum(reason_rows.values()), 863 - pages)
+        self.assertEqual(sum(reason_rows.values()), 1239 - pages)
 
     def test_the_exists_arm_asks_the_levels_placement(self):
         """`RS_IsPersonExistsI(level, person)` is answered by that level's .sef.
@@ -422,10 +423,10 @@ class TestDialoguePlacement(unittest.TestCase):
                         pages += 1
             return (sum(1 for g in graphs.values() if g[0] == 'ok'), pages)
 
-        self.assertEqual(measure(None), (344, 844))
-        self.assertEqual(measure({2: 100.0}), (348, 848))
+        self.assertEqual(measure(None), (362, 1220))
+        self.assertEqual(measure({2: 100.0}), (366, 1224))
         # The native arm normalises a percentage, so 1% and 100% agree.
-        self.assertEqual(measure({2: 1.0}), (348, 848))
+        self.assertEqual(measure({2: 1.0}), (366, 1224))
 
     def test_a_second_npc_page_resolves_to_packaged_text(self):
         """Алфей's page is a real page: phrase and replies have packaged text."""
@@ -455,7 +456,7 @@ class TestDialoguePlacement(unittest.TestCase):
             self.assertTrue(phrase_by_key(phrases, key).strip())
 
     def test_every_evaluated_page_has_packaged_text(self):
-        """832 pages, and every phrase and reply key resolves to real text.
+        """1224 pages, and every phrase and reply key resolves to real text.
 
         This is the evaluator's output checked against the packaged text tables
         rather than against itself: a page naming a key the game does not carry
@@ -514,7 +515,7 @@ class TestDialoguePlacement(unittest.TestCase):
                     text = phrase_by_key(phrases, key)
                     if text is None or not text.strip():
                         missing += 1
-        self.assertEqual(pages, 848)
+        self.assertEqual(pages, 1224)
         self.assertEqual(missing, 0)
 
     def test_session_state_selects_the_page(self):
@@ -563,7 +564,7 @@ class TestDialoguePlacement(unittest.TestCase):
             page(1.0)
 
     def test_the_remaining_outcomes_are_classified(self):
-        """348 graphs page, 6 answer with no page, 4 hit a named limit.
+        """366 graphs page, 6 answer with no page, 4 hit a named limit.
 
         The split matters: "no page" is the graph's own answer for the state it
         was given, while "unsupported" is a recovered-subset limit. Folding them
@@ -614,7 +615,7 @@ class TestDialoguePlacement(unittest.TestCase):
                 except UnsupportedDialogueScript:
                     graphs[name] = 'unsupported'
         counts_by_kind = Counter(graphs.values())
-        self.assertEqual(counts_by_kind['page'], 348)
+        self.assertEqual(counts_by_kind['page'], 366)
         self.assertEqual(counts_by_kind['no-page'], 6)
         self.assertEqual(counts_by_kind['unsupported'], 4)
 
@@ -1078,17 +1079,17 @@ class TestDialoguePlacement(unittest.TestCase):
             return pages, failures
 
         pages, failures = measure()
-        self.assertEqual((pages, len(failures)), (348, 4))
+        self.assertEqual((pages, len(failures)), (366, 4))
         self.assertTrue(all('random stream source' in text for text in failures))
         pages, failures = measure(random_seed=12345, days_from_beginning=410732.0)
-        self.assertEqual((pages, len(failures)), (352, 0))
+        self.assertEqual((pages, len(failures)), (370, 0))
 
 
     def test_the_reply_reentry_split_over_the_placed_corpus(self):
         """Every placed page's replies are re-entered and classified.
 
-        Measured over the 352 placed pages with the session inputs: 607 reply
-        re-entries give 269 further pages, 338 conversations that close, NO
+        Measured over the 370 placed pages with the session inputs: 634 reply
+        re-entries give 277 further pages, 357 conversations that close, NO
         refusals and NO no-page answer — the reply half of the placed corpus is
         refusal-free, so any new refusal is a regression rather than a known
         limit. The last no-page answer became a page in iteration 1624, when a
@@ -1153,11 +1154,11 @@ class TestDialoguePlacement(unittest.TestCase):
                         tally['no-page'] += 1
                     except Exception:                   # noqa: BLE001
                         tally['refused'] += 1
-        self.assertEqual(dict(tally), {'page': 269, 'close': 338})
+        self.assertEqual(dict(tally), {'page': 277, 'close': 357})
 
 
     def test_the_recorded_trade_panel_requests_across_the_corpus(self):
-        """21 placed runs record `RS_PassToTradePanel`, and the viewer shows them.
+        """24 placed runs record `RS_PassToTradePanel`, and the viewer shows them.
 
         The request is an effect with no return value, so it changes no page; what
         matters is that it is not dropped. Measured over both halves (each placed
@@ -1228,7 +1229,7 @@ class TestDialoguePlacement(unittest.TestCase):
                         continue
                     if requests(second):
                         recorded += 1
-        self.assertEqual(recorded, 21)
+        self.assertEqual(recorded, 24)
 
         from sdb_text import walk_sdb as _walk
 
@@ -1289,7 +1290,7 @@ class TestDialoguePlacement(unittest.TestCase):
                     if preview is None:
                         preview = trade_preview_for_dialogue(
                             view, self.scripts, resources, scale=1)
-        self.assertEqual(views, 21)
+        self.assertEqual(views, 24)
         self.assertEqual(preview.size, (1024, 768))
 
         # The viewer's own pixel path returns the close view with the flag.
@@ -1390,14 +1391,14 @@ class TestDialoguePlacement(unittest.TestCase):
         # 464 state writes since iteration 1624: the reply half gained one page
         # (269 instead of 268) once a page's own writes travelled with the
         # re-entry, and that page carries one more write.
-        self.assertEqual(dict(totals), {'state_writes': 464, 'item_commands': 9,
-                                        'policy_commands': 27, 'audio_commands': 69,
-                                        'deferred_commands': 1})
+        self.assertEqual(dict(totals), {'state_writes': 487, 'item_commands': 11,
+                                        'policy_commands': 31, 'audio_commands': 72,
+                                        'deferred_commands': 3})
         self.assertEqual(dict(runs), {
-            ('state_writes', 'page'): 95, ('state_writes', 'reply'): 310,
-            ('item_commands', 'reply'): 6, ('policy_commands', 'reply'): 27,
-            ('audio_commands', 'page'): 35, ('audio_commands', 'reply'): 34,
-            ('deferred_commands', 'reply'): 1,
+            ('state_writes', 'page'): 98, ('state_writes', 'reply'): 328,
+            ('item_commands', 'reply'): 8, ('policy_commands', 'reply'): 31,
+            ('audio_commands', 'page'): 36, ('audio_commands', 'reply'): 36,
+            ('deferred_commands', 'reply'): 2,
         })
 
 
