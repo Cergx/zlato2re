@@ -79,22 +79,20 @@ class KotarGrynWalkPurchaseTest(unittest.TestCase):
             priest_at = out.index(b'Arrived: speaker=L0.P741_priest1')
             self.assertGreater(priest_at, purchase_at)
 
-            # Trade checkpoint save refuses in walk mode; no file written.
-            save_refusal = (b'Refused: trade-purchase checkpoint cannot be '
-                            b'saved from a walking session')
-            self.assertEqual(out.count(save_refusal), 1)
-            self.assertFalse((ROOT / save_rel).exists())
-            refusal_at = out.index(save_refusal)
-            self.assertGreater(refusal_at, priest_at)
+            # Walking save writes the combined walk+trade checkpoint.
+            self.assertTrue((ROOT / save_rel).exists())
+            saved_at = out.index(b'Saved ')
+            self.assertGreater(saved_at, priest_at)
+            self.assertIn(save_rel.encode('utf-8'), out)
 
             # Restart rewinds the ledger to revision 0 / baseline wallets
             # and discards live progress: no earned Hero owner remains
             # until one is earned again, while the market shows the
             # baseline wallets and both captured instances with Gryn.
-            after_refusal = out.index(b'Hero owner=171 wallet=1000',
-                                      refusal_at)
-            self.assertGreater(after_refusal, refusal_at)
-            tail = out[refusal_at:]
+            after_restart = out.index(b'Hero owner=171 wallet=1000',
+                                      saved_at)
+            self.assertGreater(after_restart, saved_at)
+            tail = out[saved_at:]
             self.assertIn(b'revision=0 merchant=L1_2.P388_Kojemyaka', tail)
             self.assertIn(b'wallet=822 inventory=70/70 '
                           b'known=316@812 x822,324@491 x1,325@491 x1', tail)

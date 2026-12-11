@@ -905,6 +905,132 @@ def save_trade_purchase_checkpoint(path, identity, committed, owner, market,
     return _atomic_write(path, payload)
 
 
+WALK_TRADE_PURCHASE_SCHEMA = 34
+WALK_TRADE_PURCHASE_PROFILE = 'calculated-placed-walk-trade-purchase-closed-progress-v1'
+
+def _walk_trade_entry_block(entry):
+    if not isinstance(entry, dict):
+        raise PlacedCheckpointError('walk trade entry must be an object')
+    _keys(entry, _ENTRY_KEYS, 'entry point')
+    for name in ('name', 'source_level', 'script_name', 'target_level'):
+        value = entry[name]
+        if not isinstance(value, str) or not value or '\x00' in value:
+            raise PlacedCheckpointError('entry point %s is invalid' % name)
+    for name in ('x', 'y', 'direction'):
+        _u32(entry[name], 'entry point ' + name)
+    if (entry['name'] != 'L1_2_e_L1_3' or entry['x'] != 309
+            or entry['y'] != 51 or entry['direction'] != 3
+            or entry['source_level'].casefold() != 'l1_3'
+            or entry['script_name'] != 'tg_exit_L1_2.scr'
+            or entry['target_level'].casefold() != 'l1_2'):
+        raise PlacedCheckpointError(
+            'walk trade entry is not the packaged L1_2 entry')
+    return {'name': entry['name'], 'x': int(entry['x']), 'y': int(entry['y']),
+            'direction': int(entry['direction']),
+            'source_level': entry['source_level'],
+            'script_name': entry['script_name'],
+            'target_level': entry['target_level']}
+
+
+def _walk_trade_walker_block(walker):
+    if not isinstance(walker, dict):
+        raise PlacedCheckpointError('walk trade walker must be an object')
+    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    if (walker['level'] != 'l1_2'
+            or list(walker['target']) != [238, 266]
+            or not isinstance(walker['start'], (list, tuple))
+            or len(walker['start']) != 2
+            or not all(isinstance(v, int) and not isinstance(v, bool)
+                       and v >= 0 for v in walker['start'])):
+        raise PlacedCheckpointError('walk trade walker identity is unsupported')
+    x = _u32(walker['x'], 'walk trade walker x')
+    y = _u32(walker['y'], 'walk trade walker y')
+    if _u32(walker['step'], 'walk trade walker step') != 12:
+        raise PlacedCheckpointError('walk trade walker step must be 12')
+    start = [int(walker['start'][0]), int(walker['start'][1])]
+    if ((x - start[0]) % 12 or (y - start[1]) % 12):
+        raise PlacedCheckpointError('walk trade walker is off the 12px lattice')
+    return {'level': 'l1_2', 'target': [238, 266], 'start': start,
+            'x': x, 'y': y, 'step': 12}
+
+
+def _walk_trade_base_payload(document):
+    base = dict(document)
+    base.pop('walker', None)
+    base.pop('entry', None)
+    base['schema'] = TRADE_PURCHASE_SCHEMA
+    base['profile'] = TRADE_PURCHASE_PROFILE
+    return json.dumps(base, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_walk_trade_identity(payload):
+    """Read the bounded identity of a walk trade document without installing state."""
+    document = _json_loads(payload)
+    if (document.get('schema') != WALK_TRADE_PURCHASE_SCHEMA
+            or document.get('profile') != WALK_TRADE_PURCHASE_PROFILE):
+        raise PlacedCheckpointError('checkpoint is not a walk trade document')
+    _walk_trade_walker_block(document.get('walker'))
+    _walk_trade_entry_block(document.get('entry'))
+    return read_trade_purchase_identity(_walk_trade_base_payload(document))
+
+
+def read_walk_trade_entry(payload):
+    """Read the validated packaged entry block of a walk trade document."""
+    document = _json_loads(payload)
+    if (document.get('schema') != WALK_TRADE_PURCHASE_SCHEMA
+            or document.get('profile') != WALK_TRADE_PURCHASE_PROFILE):
+        raise PlacedCheckpointError('checkpoint is not a walk trade document')
+    return _walk_trade_entry_block(document.get('entry'))
+
+
+def encode_walk_trade_purchase_checkpoint(identity, committed, owner, market,
+                                          receipt, requests, walker, entry,
+                                          resource_blobs, session_values,
+                                          evaluation_digest, items_pak, sdb_pak):
+    """Trade-purchase document (schema 33) plus walker anchor and entry (schema 34)."""
+    base = _json_loads(encode_trade_purchase_checkpoint(
+        identity, committed, owner, market, receipt, requests, resource_blobs,
+        session_values, evaluation_digest, items_pak, sdb_pak))
+    base['schema'] = WALK_TRADE_PURCHASE_SCHEMA
+    base['profile'] = WALK_TRADE_PURCHASE_PROFILE
+    base['walker'] = _walk_trade_walker_block(walker)
+    base['entry'] = _walk_trade_entry_block(entry)
+    return json.dumps(base, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def decode_walk_trade_purchase_checkpoint(payload, expected_identity,
+                                          resource_blobs, expected_session,
+                                          evaluation_digest, items_pak, sdb_pak):
+    """Strict schema-34 decode; returns trade state plus the walker anchor."""
+    document = _json_loads(payload)
+    if (document.get('schema') != WALK_TRADE_PURCHASE_SCHEMA
+            or document.get('profile') != WALK_TRADE_PURCHASE_PROFILE):
+        raise PlacedCheckpointError('checkpoint is not a walk trade document')
+    walker = _walk_trade_walker_block(document.get('walker'))
+    entry = _walk_trade_entry_block(document.get('entry'))
+    committed, owner, market, receipt, requests = (
+        decode_trade_purchase_checkpoint(
+            _walk_trade_base_payload(document), expected_identity,
+            resource_blobs, expected_session, evaluation_digest,
+            items_pak, sdb_pak))
+    return committed, owner, market, receipt, requests, walker, entry
+
+
+def save_walk_trade_checkpoint(path, identity, committed, owner, market,
+                               receipt, requests, walker, entry,
+                               resource_blobs, session_values,
+                               evaluation_digest, items_pak, sdb_pak):
+    """Write the walk trade-purchase profile atomically."""
+    path = resolve_path(path)
+    payload = encode_walk_trade_purchase_checkpoint(
+        identity, committed, owner, market, receipt, requests, walker, entry,
+        resource_blobs, session_values, evaluation_digest,
+        items_pak, sdb_pak)
+    return _atomic_write(path, payload)
+
+
 _ENTRY_KEYS = ('name', 'x', 'y', 'direction', 'source_level', 'script_name',
                'target_level')
 

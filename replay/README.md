@@ -447,9 +447,19 @@ preview, and `checkpoint-info` reports the profile as unsupported.
 In a `--walk` session the same ledger binds through `trade-bind` only at
 that closed boundary after walking to Gryn; pre-input attach stays refused
 (including `--trade-snapshot` combined with `--walk`). The purchase itself
-is unchanged, walking continues afterwards, `restart` rewinds the ledger to
-revision 0, and `save` refuses the trade profile in walk mode because it
-does not represent walker position or scene.
+is unchanged, walking continues afterwards, and `restart` rewinds the
+ledger to revision 0. The schema-33 profile alone still cannot be saved
+there because it does not represent walker position or scene.
+
+The walking save combines both codecs instead: after the purchase, `save`
+in a `--walk` session writes the schema-34
+`calculated-placed-walk-trade-purchase-closed-progress-v1` document — the
+schema-33 trade document plus the exact walker anchor (level, target,
+origin start, XY, 12px step). `--walk --resume-checkpoint` (or a held `load`
+in a walking session with no live market) restores the scene position, the
+committed overrides and quest requests, the Hero owner and the purchased
+ledger before any page opens; earlier schema-33 and walker profiles keep
+their existing readers unchanged.
 
 ### Calculated earned-Hero inventory inspection (PORT_ONLY)
 

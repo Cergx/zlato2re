@@ -54,6 +54,7 @@ FLOORS = {
     'test_kotar_gryn_route_purchase.py': 1,
     'test_kotar_gryn_trade_checkpoint.py': 1,
     'test_kotar_gryn_walk_purchase.py': 1,
+    'test_kotar_gryn_walk_trade_checkpoint.py': 1,
     'test_dialogue_presentation.py': 6,
     'test_dialogue_delivery.py': 9,
     'test_global_map.py': 2, 'test_interaction.py': 4, 'test_movement.py': 8,

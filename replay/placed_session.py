@@ -1186,6 +1186,8 @@ class PlacedSession:
                                   or not self.hero_owner.current_owner.items):
                 raise PlacedSessionRefused(
                     'no earned calculated Hero owner is available to save')
+            if getattr(self, 'walk_mode', False):
+                return 'walk_trade_purchase'
             return 'trade_purchase'
         if (self.level.casefold() == 'l3_3'
                 and tuple(self.target) == (173, 152)
@@ -1717,6 +1719,10 @@ class PlacedSession:
             raise PlacedSessionRefused(
                 'cannot save while a page is open; dismiss or answer it first')
         profile = self._checkpoint_profile(require_owner=True)
+        if profile == 'walk_trade_purchase':
+            raise PlacedSessionRefused(
+                'the walk trade-purchase checkpoint is written only through '
+                'the walking save, which also carries the walker position')
         if self.quest_requests and profile not in ('p551', 'farewell', 'debt_repaid',
                                                    'trade_purchase'):
             raise PlacedSessionRefused(

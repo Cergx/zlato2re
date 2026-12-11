@@ -1,0 +1,133 @@
+"""Walk checkpoint carrying the purchased Gryn ledger across processes."""
+import hashlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
+
+SNAPSHOT = 'tests/fixtures/gryn_purchase_snapshot.json'
+
+
+def _run_child(argv, script_lines, timeout=600):
+    script = ('\n'.join(script_lines) + '\n').encode('utf-8')
+    return subprocess.run(
+        [sys.executable, '-B', '-m', 'replay.placed_terminal'] + argv,
+        input=script, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        cwd=str(ROOT), timeout=timeout)
+
+
+def _trade_state_blocks(out):
+    blocks = []
+    for segment in out.split(b'Trade ledger (')[1:]:
+        blocks.append(segment.split(b'\nsession>')[0]
+                      .split(b'\nreply>')[0])
+    return blocks
+
+
+class KotarGrynWalkTradeCheckpointTest(unittest.TestCase):
+    def test_purchased_ledger_and_position_survive_fresh_process(self):
+        tmpdir = tempfile.mkdtemp(prefix='walk-trade-ckpt-',
+                                  dir=str(ROOT / 'runs'))
+        save_rel = (Path(tmpdir).relative_to(ROOT)
+                    / 'walk-post-axe.sav.json').as_posix()
+        try:
+            # Writer: --walk from Kotar, buy at Gryn, walk to the priest, save.
+            writer = _run_child(
+                ['--walk', '--level', 'l1_3', '--x', '284', '--y', '68'],
+                ['open', 'choose 1', 'choose 1', 'choose 1',
+                 'exit-select tg_exit_L1_2.scr 28 2935',
+                 'go L1_2.P388_Kojemyaka',
+                 'open', 'choose 2', 'choose 1',
+                 'trade-bind ' + SNAPSHOT,
+                 'trade-buy 325',
+                 'go L0.P741_priest1',
+                 'save ' + save_rel,
+                 'quit'])
+            wout = writer.stdout
+            self.assertEqual(writer.returncode, 0, writer.stderr[-2000:])
+            self.assertIn(b'Wallets: Hero 1000->720; Gryn 822->1102.', wout)
+            endpoint = re.search(
+                rb'Arrived: speaker=L0\.P741_priest1 source=\d+,\d+ '
+                rb'endpoint=(\d+),(\d+) steps=\d+', wout)
+            self.assertIsNotNone(endpoint, wout[-2000:])
+            ex, ey = endpoint.group(1), endpoint.group(2)
+            save_path = ROOT / save_rel
+            self.assertTrue(save_path.exists())
+            first_bytes = save_path.read_bytes()
+            first_sha = hashlib.sha256(first_bytes).hexdigest()
+
+            # Reader: fresh process, checkpoint-only --walk launch.
+            reader = _run_child(
+                ['--walk', '--resume-checkpoint', save_rel],
+                ['map', 'inspect', 'inventory', 'quest-requests',
+                 'trade-state',
+                 'go L1_2.P388_Kojemyaka',
+                 'open', 'choose 2', 'choose 1',
+                 'trade-state', 'trade-quote 325', 'trade-buy 325',
+                 'trade-state',
+                 'go L0.P741_priest1',
+                 'inventory',
+                 'quit'])
+            rout = reader.stdout
+            self.assertEqual(reader.returncode, 0, reader.stderr[-2000:])
+            self.assertNotIn(b'Traceback', reader.stderr)
+
+            # Map and exact position restored at the priest.
+            self.assertIn(b'Walker: x=' + ex + b' y=' + ey, rout)
+            self.assertIn(b'nearest=L0.P741_priest1@289,59', rout)
+            self.assertIn(b'Map: level=l1_2 center=' + ex + b',' + ey, rout)
+
+            # Quest, bracelet, axe and wallets restored.
+            self.assertIn(b'L1_Svetlograd_s1_MainQuest', rout)
+            self.assertIn(b'RS_StageEnable', rout)
+            self.assertEqual(
+                rout.count(b'  kind=18 reference=812 amount=720'), 2)
+            self.assertEqual(
+                rout.count(b'  kind=25 reference=1019 amount=1'), 2)
+            self.assertEqual(
+                rout.count(b'reference=491 amount=1 raw_flags='), 2)
+            self.assertEqual(rout.count(b'no longer seller-owned'), 2)
+            self.assertEqual(rout.count(b'325@491'), 0)
+
+            # Walking continued in the reader: to Gryn, trade close, refuse,
+            # then back to the priest.
+            self.assertIn(b'Arrived: speaker=L1_2.P388_Kojemyaka', rout)
+            self.assertIn(b'Page 5946 (L1_2.P388_Kojemyaka)', rout)
+            self.assertIn(b'Arrived: speaker=L0.P741_priest1', rout)
+
+            # Ledger identical before and after the refused repeat purchase.
+            blocks = _trade_state_blocks(rout)
+            self.assertEqual(len(blocks), 3)
+            self.assertEqual(blocks[0], blocks[1])
+            self.assertEqual(blocks[1], blocks[2])
+            self.assertIn(b'revision=1 merchant=L1_2.P388_Kojemyaka',
+                          blocks[0])
+            self.assertIn(b'Hero owner=171 wallet=720', blocks[0])
+            self.assertIn(b'Gryn owner=138 wallet=1102', blocks[0])
+            self.assertIn(b'known=316@812 x1102,324@491 x1', blocks[0])
+
+            # The reader did not rewrite the checkpoint.
+            self.assertEqual(hashlib.sha256(save_path.read_bytes())
+                             .hexdigest(), first_sha)
+
+            # Tamper control: truncated document refuses before publication.
+            truncated_rel = (Path(tmpdir).relative_to(ROOT)
+                             / 'tamper-truncated.sav.json').as_posix()
+            (ROOT / truncated_rel).write_bytes(first_bytes[:-1])
+            tampered = _run_child(
+                ['--walk', '--resume-checkpoint', truncated_rel], ['quit\n'])
+            self.assertEqual(tampered.returncode, 2)
+            self.assertIn(b'refused resume', tampered.stderr)
+            self.assertNotIn(b'Walker:', tampered.stdout)
+        finally:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+
+
+if __name__ == '__main__':
+    unittest.main()
