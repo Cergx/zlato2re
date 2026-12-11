@@ -147,6 +147,11 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'for 112.', history)
         self.assertIn('Wallets: Hero 1000->888; Gryn 642->754.', history)
         self.assertIn('Gryn wallet approximate', history)
+        self.assertIn(
+            'Trade ledger (PORT_ONLY, generated Gryn session;', history)
+        self.assertIn(
+            'seller wallet approximate (first generated 812 stack).',
+            history)
         self.assertIn('reference=824 amount=1', history)
         self.assertIn('technical=CLU_1_3_3', history)
         # The schema-33 checkpoint carries the generated market with

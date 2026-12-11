@@ -328,33 +328,38 @@ class PlacedTerminalSession(PlacedSession):
         market = self.trade_market
         if market is None:
             raise PlacedSessionRefused('no captured trade snapshot is loaded')
+        generated = 'generated_first_entry' in dict(market.provenance)
+        kind = 'generated' if generated else 'captured'
         if market.revision == 0:
-            print('Trade ledger (PORT_ONLY, captured Gryn session; not native live '
+            print('Trade ledger (PORT_ONLY, %s Gryn session; not native live '
                   'stock; pre-purchase state is session-only): revision=%d merchant=%s'
-                  % (market.revision, market.merchant_person_id), file=stream)
+                  % (kind, market.revision, market.merchant_person_id), file=stream)
         else:
-            print('Trade ledger (PORT_ONLY, captured Gryn session; not native live '
+            print('Trade ledger (PORT_ONLY, %s Gryn session; not native live '
                   'stock; purchase persists through the trade checkpoint): revision=%d '
                   'merchant=%s'
-                  % (market.revision, market.merchant_person_id), file=stream)
+                  % (kind, market.revision, market.merchant_person_id), file=stream)
         print('  Hero owner=%d wallet=%d inventory=%d/%d ids=%s' %
               (market.buyer.owner_key, market.buyer.money,
                len(market.buyer.inventory_ids), market.buyer.capacity,
                ','.join(str(value) for value in market.buyer.inventory_ids)),
               file=stream)
-        print('  Gryn owner=%d wallet=%d inventory=%d/%d known=%s' %
+        print('  Gryn owner=%d wallet=%d inventory=%d/%d known=%s%s' %
               (market.seller.owner_key, market.seller.money,
                len(market.seller.inventory_ids), market.seller.capacity,
               ','.join('%d@%d x%d' % (row.instance_id, row.reference, row.amount)
-                       for row in market.seller.known_records)), file=stream)
+                       for row in market.seller.known_records),
+              ' seller wallet approximate (first generated 812 stack).'
+              if generated else ''), file=stream)
         if self.trade_receipt is not None:
             receipt = self.trade_receipt
             print('  last transfer: instance=%d ref=%d x%d price=%d; '
-                  'wallets Hero %d->%d, Gryn %d->%d' %
+                  'wallets Hero %d->%d, Gryn %d->%d%s' %
                   (receipt['instance_id'], receipt['reference'],
                    receipt['quantity'], receipt['total'],
                    receipt['buyer_before'], receipt['buyer_after'],
-                   receipt['seller_before'], receipt['seller_after']),
+                   receipt['seller_before'], receipt['seller_after'],
+                   ' (seller wallet approximate)' if generated else ''),
                   file=stream)
 
     def print_trade_quote(self, instance_id, stream):
