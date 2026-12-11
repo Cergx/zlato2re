@@ -1,0 +1,402 @@
+"""Bounded, source-pinned captured trade state for one Gryn transaction.
+
+This is not a native inventory reader or a general merchant-stock model. The
+snapshot binds one observed item INSTANCE to the exact P388 resource preview;
+quote arithmetic reuses the measured Client.dll price helper, and purchase
+returns a new immutable ledger only after every transfer guard succeeds.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, replace
+import json
+from pathlib import Path
+
+
+MAX_SNAPSHOT_BYTES = 65536
+
+
+class TradeSnapshotError(ValueError):
+    """The captured trade document or requested transaction is unsupported."""
+
+
+def _object(value, label):
+    if not isinstance(value, dict):
+        raise TradeSnapshotError('%s must be an object' % label)
+    return value
+
+
+def _uint(value, label, maximum=0xffffffff):
+    if (not isinstance(value, int) or isinstance(value, bool)
+            or not 0 <= value <= maximum):
+        raise TradeSnapshotError('%s must be an unsigned integer' % label)
+    return value
+
+
+def _text(value, label):
+    if not isinstance(value, str) or not value:
+        raise TradeSnapshotError('%s must be non-empty text' % label)
+    return value
+
+
+def _unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise TradeSnapshotError('duplicate JSON key %r' % key)
+        result[key] = value
+    return result
+
+
+@dataclass(frozen=True)
+class TradeOwnedRecord:
+    instance_id: int
+    reference: int
+    amount: int
+
+
+@dataclass(frozen=True)
+class TradeParty:
+    owner_key: int
+    capacity: int
+    inventory_ids: tuple[int, ...]
+    wallet_id: int
+    wallet_reference: int
+    money: int
+    known_records: tuple[TradeOwnedRecord, ...]
+    complete_inventory: bool
+
+    def reference_counts(self):
+        counts = {}
+        for row in self.known_records:
+            counts[row.reference] = counts.get(row.reference, 0) + row.amount
+        return counts
+
+    def with_money(self, amount):
+        wallet = replace(self, money=amount)
+        if amount == 0:
+            return replace(
+                wallet,
+                inventory_ids=tuple(value for value in self.inventory_ids
+                                    if value != self.wallet_id),
+                known_records=tuple(row for row in self.known_records
+                                    if row.instance_id != self.wallet_id))
+        rows = tuple(
+            replace(row, amount=amount) if row.instance_id == self.wallet_id else row
+            for row in self.known_records)
+        return replace(wallet, known_records=rows)
+
+
+@dataclass(frozen=True)
+class TradeItemInstance:
+    instance_id: int
+    reference: int
+    kind: int
+    base_price: int
+    raw_flags: int
+    amount: int
+    durability: int
+    modifier_count: int
+    effects: tuple[str, ...]
+    technical_name: str
+
+
+@dataclass(frozen=True)
+class TradeQuote:
+    instance_id: int
+    reference: int
+    unit_price: int
+    quantity: int
+    total: int
+    buyer_money: int
+
+
+@dataclass(frozen=True)
+class TradeSnapshot:
+    merchant_person_id: str
+    merchant_position: tuple[int, int]
+    inventory_reference: str
+    buyer: TradeParty
+    seller: TradeParty
+    instances: tuple[TradeItemInstance, ...]
+    price_skill: int
+    addon_mode: bool
+    special_perks: int
+    provenance: tuple[tuple[str, str], ...]
+    revision: int = 0
+
+    @classmethod
+    def from_path(cls, path):
+        path = Path(path)
+        with path.open('rb') as stream:
+            payload = stream.read(MAX_SNAPSHOT_BYTES + 1)
+        if len(payload) > MAX_SNAPSHOT_BYTES:
+            raise TradeSnapshotError('trade snapshot exceeds its bounded size')
+        try:
+            document = json.loads(payload.decode('utf-8'),
+                                   object_pairs_hook=_unique_pairs)
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise TradeSnapshotError('trade snapshot is not strict UTF-8 JSON') from exc
+        return cls.from_dict(document)
+
+    @classmethod
+    def from_dict(cls, document):
+        document = _object(document, 'trade snapshot')
+        if _uint(document.get('schema'), 'trade snapshot schema', 1) != 1:
+            raise TradeSnapshotError('trade snapshot schema must be 1')
+
+        merchant = _object(document.get('merchant'), 'merchant')
+        position = merchant.get('position')
+        if (not isinstance(position, list) or len(position) != 2):
+            raise TradeSnapshotError('merchant position must contain two coordinates')
+        position = tuple(_uint(value, 'merchant position coordinate')
+                         for value in position)
+
+        def party(label):
+            data = _object(document.get(label), label)
+            wallet = _object(data.get('wallet'), '%s wallet' % label)
+            ids = data.get('inventory_instance_ids')
+            if not isinstance(ids, list):
+                raise TradeSnapshotError('%s inventory ids must be a list' % label)
+            inventory_ids = tuple(_uint(value, '%s inventory id' % label)
+                                  for value in ids)
+            if (not inventory_ids or len(set(inventory_ids)) != len(inventory_ids)
+                    or any(value == 0 for value in inventory_ids)):
+                raise TradeSnapshotError('%s inventory ids must be non-zero and unique'
+                                         % label)
+            capacity = _uint(data.get('capacity'), '%s capacity' % label, 65535)
+            if capacity == 0 or len(inventory_ids) > capacity:
+                raise TradeSnapshotError('%s occupancy exceeds its capacity' % label)
+            wallet_id = _uint(wallet.get('instance_id'), '%s wallet id' % label)
+            wallet_reference = _uint(wallet.get('reference'),
+                                     '%s wallet reference' % label)
+            money = _uint(wallet.get('amount'), '%s wallet amount' % label)
+            if wallet_id not in inventory_ids or wallet_reference != 812:
+                raise TradeSnapshotError('%s wallet does not bind currency UID 812'
+                                         % label)
+            raw_rows = data.get('known_items')
+            if not isinstance(raw_rows, list):
+                raise TradeSnapshotError('%s known items must be a list' % label)
+            rows = []
+            for index, raw in enumerate(raw_rows):
+                raw = _object(raw, '%s known item %d' % (label, index))
+                row = TradeOwnedRecord(
+                    _uint(raw.get('instance_id'), '%s item id' % label),
+                    _uint(raw.get('reference'), '%s item reference' % label),
+                    _uint(raw.get('amount'), '%s item amount' % label))
+                if row.instance_id == 0 or row.amount == 0:
+                    raise TradeSnapshotError('%s known item id/amount must be non-zero'
+                                             % label)
+                if row.instance_id not in inventory_ids:
+                    raise TradeSnapshotError('%s known item is outside its inventory'
+                                             % label)
+                rows.append(row)
+            if len({row.instance_id for row in rows}) != len(rows):
+                raise TradeSnapshotError('%s known item ids must be unique' % label)
+            wallet_rows = [row for row in rows if row.instance_id == wallet_id]
+            if (len(wallet_rows) != 1 or wallet_rows[0].reference != wallet_reference
+                    or wallet_rows[0].amount != money):
+                raise TradeSnapshotError('%s wallet row disagrees with its balance'
+                                         % label)
+            complete = data.get('complete_inventory')
+            if not isinstance(complete, bool):
+                raise TradeSnapshotError('%s complete_inventory must be boolean'
+                                         % label)
+            if complete and set(row.instance_id for row in rows) != set(inventory_ids):
+                raise TradeSnapshotError('%s complete inventory has unknown rows'
+                                         % label)
+            return TradeParty(
+                _uint(data.get('owner_key'), '%s owner key' % label), capacity,
+                inventory_ids, wallet_id, wallet_reference, money,
+                tuple(rows), complete)
+
+        buyer = party('buyer')
+        seller = party('seller')
+        if set(buyer.inventory_ids) & set(seller.inventory_ids):
+            raise TradeSnapshotError('buyer and seller instance ids overlap')
+
+        raw_instances = document.get('current_instances')
+        if not isinstance(raw_instances, list) or not raw_instances:
+            raise TradeSnapshotError('current_instances must contain a captured instance')
+        instances = []
+        for index, raw in enumerate(raw_instances):
+            raw = _object(raw, 'current instance %d' % index)
+            effects = raw.get('effects')
+            if not isinstance(effects, list):
+                raise TradeSnapshotError('current instance effects must be a list')
+            item = TradeItemInstance(
+                _uint(raw.get('instance_id'), 'current instance id'),
+                _uint(raw.get('reference'), 'current item reference'),
+                _uint(raw.get('kind'), 'current item kind'),
+                _uint(raw.get('base_price'), 'current item base price'),
+                _uint(raw.get('raw_flags'), 'current item raw flags'),
+                _uint(raw.get('amount'), 'current item amount'),
+                _uint(raw.get('durability'), 'current item durability', 100),
+                _uint(raw.get('modifier_count'), 'current item modifier count', 64),
+                tuple(json.dumps(effect, sort_keys=True, ensure_ascii=False)
+                      for effect in effects),
+                _text(raw.get('technical_name'), 'current item technical name'))
+            if item.instance_id == 0 or item.amount != 1:
+                raise TradeSnapshotError(
+                    'only a captured singleton instance is supported')
+            if (item.instance_id not in seller.inventory_ids
+                    or item.instance_id in buyer.inventory_ids):
+                raise TradeSnapshotError(
+                    'current item instance is not exclusively seller-owned')
+            instances.append(item)
+        for item in instances:
+            seller_rows = [row for row in seller.known_records
+                           if row.instance_id == item.instance_id]
+            if (len(seller_rows) != 1
+                    or (seller_rows[0].reference, seller_rows[0].amount)
+                    != (item.reference, item.amount)):
+                raise TradeSnapshotError(
+                    'captured item disagrees with the seller instance record')
+        if len({item.instance_id for item in instances}) != len(instances):
+            raise TradeSnapshotError('current instance ids must be unique')
+
+        price = _object(document.get('price_inputs'), 'price inputs')
+        skill = _uint(price.get('price_skill'), 'price skill', 100)
+        addon = price.get('addon_mode')
+        if not isinstance(addon, bool):
+            raise TradeSnapshotError('addon mode must be boolean')
+        perks = _uint(price.get('special_perks'), 'special perks')
+        source = _object(document.get('source_artifacts'), 'source artifacts')
+        provenance = tuple(sorted(
+            (_text(key, 'source artifact name'), _text(value, 'source artifact path'))
+            for key, value in source.items()))
+        if not provenance:
+            raise TradeSnapshotError('source artifact provenance is required')
+        return cls(
+            _text(merchant.get('person_id'), 'merchant person id'), position,
+            _text(merchant.get('inventory_reference'), 'inventory reference'),
+            buyer, seller, tuple(instances), skill, addon, perks, provenance)
+
+    def require_preview(self, preview, instance_id):
+        if not isinstance(preview, dict):
+            raise TradeSnapshotError('a current P388 trade preview is required')
+        if (preview.get('person_id') != self.merchant_person_id
+                or preview.get('inventory_reference') != self.inventory_reference
+                or tuple(preview.get('position') or ()) != self.merchant_position):
+            raise TradeSnapshotError(
+                'current trade preview does not match the captured merchant')
+        item = self.instance(instance_id)
+        rows = preview.get('rows')
+        if (not isinstance(rows, list)
+                or not any(isinstance(row, dict)
+                           and row.get('item_reference') == item.reference
+                           for row in rows)):
+            raise TradeSnapshotError(
+                'captured instance reference is absent from the current resource preview')
+        return item
+
+    def instance(self, instance_id):
+        for item in self.instances:
+            if item.instance_id == instance_id:
+                return item
+        raise TradeSnapshotError(
+            'instance %s has no captured current-item valuation' % instance_id)
+
+    def quote(self, preview, instance_id):
+        item = self.require_preview(preview, instance_id)
+        if instance_id not in self.seller.inventory_ids:
+            raise TradeSnapshotError('captured instance is no longer seller-owned')
+        if item.modifier_count != 0 or item.effects:
+            raise TradeSnapshotError(
+                'this captured offer path is qualified only for zero-modifier items')
+        from replay.trade_price import (native_trade_price_multiplier,
+                                        native_trade_unit_price)
+        multiplier = native_trade_price_multiplier(
+            self.price_skill, self.addon_mode, self.special_perks)
+        unit = native_trade_unit_price(
+            item.base_price, (), 'buy', multiplier, item.durability,
+            currency=(item.reference == 812))
+        total = unit * item.amount
+        if total > 0xffffffff:
+            raise TradeSnapshotError('offer total exceeds the wallet field')
+        return TradeQuote(instance_id, item.reference, unit, item.amount,
+                          total, self.buyer.money)
+
+    def buy(self, preview, instance_id):
+        quote = self.quote(preview, instance_id)
+        item = self.instance(instance_id)
+        if quote.total > self.buyer.money:
+            raise TradeSnapshotError('buyer wallet is insufficient')
+        if len(self.buyer.inventory_ids) >= self.buyer.capacity:
+            raise TradeSnapshotError('buyer inventory capacity is full')
+        if instance_id in self.buyer.inventory_ids:
+            raise TradeSnapshotError('buyer already owns this instance id')
+        if instance_id not in self.seller.inventory_ids:
+            raise TradeSnapshotError('seller no longer owns this instance id')
+        seller_after = self.seller.money + quote.total
+        if seller_after > 0xffffffff:
+            raise TradeSnapshotError('seller wallet would overflow')
+
+        buyer_wallet = self.buyer.with_money(
+            self.buyer.money - quote.total)
+        buyer = replace(
+            buyer_wallet,
+            inventory_ids=buyer_wallet.inventory_ids + (instance_id,),
+            known_records=buyer_wallet.known_records + (
+                TradeOwnedRecord(item.instance_id, item.reference, item.amount),))
+        seller_wallet = self.seller.with_money(seller_after)
+        seller = replace(
+            seller_wallet,
+            inventory_ids=tuple(value for value in self.seller.inventory_ids
+                                if value != instance_id),
+            known_records=tuple(row for row in seller_wallet.known_records
+                                if row.instance_id != instance_id))
+        updated = replace(self, buyer=buyer, seller=seller,
+                          revision=self.revision + 1)
+        receipt = {
+            'revision': updated.revision,
+            'instance_id': item.instance_id,
+            'reference': item.reference,
+            'quantity': item.amount,
+            'unit_price': quote.unit_price,
+            'total': quote.total,
+            'buyer_before': self.buyer.money,
+            'buyer_after': buyer.money,
+            'seller_before': self.seller.money,
+            'seller_after': seller.money,
+        }
+        return updated, receipt
+
+    @staticmethod
+    def _party_state(party):
+        return {
+            'owner_key': party.owner_key,
+            'capacity': party.capacity,
+            'occupied': len(party.inventory_ids),
+            'wallet_instance_id': party.wallet_id,
+            'wallet_reference': party.wallet_reference,
+            'money': party.money,
+            'inventory_instance_ids': list(party.inventory_ids),
+            'known_items': [
+                {'instance_id': row.instance_id,
+                 'reference': row.reference, 'amount': row.amount}
+                for row in party.known_records],
+        }
+
+    def state(self):
+        return {
+            'scope': ('PORT_ONLY session ledger loaded from one captured Gryn '
+                      'purchase; not a native live inventory or checkpoint'),
+            'merchant_person_id': self.merchant_person_id,
+            'position': list(self.merchant_position),
+            'inventory_reference': self.inventory_reference,
+            'revision': self.revision,
+            'buyer': self._party_state(self.buyer),
+            'seller': self._party_state(self.seller),
+            'current_instances': [
+                {'instance_id': item.instance_id, 'reference': item.reference,
+                 'kind': item.kind, 'base_price': item.base_price,
+                 'raw_flags': item.raw_flags, 'amount': item.amount,
+                 'durability': item.durability,
+                 'modifier_count': item.modifier_count,
+                 'technical_name': item.technical_name}
+                for item in self.instances],
+            'price_inputs': {'price_skill': self.price_skill,
+                             'addon_mode': self.addon_mode,
+                             'special_perks': self.special_perks},
+            'source_artifacts': dict(self.provenance),
+        }

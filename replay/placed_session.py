@@ -188,6 +188,11 @@ class PlacedSession:
         # wherever the closed view is cleared so it cannot migrate to another
         # speaker, level or reset.
         self.trade_preview = None
+        # A captured one-merchant exchange ledger is deliberately session-only:
+        # ordinary checkpoints do not encode the seller side or instance IDs.
+        self.trade_market_initial = None
+        self.trade_market = None
+        self.trade_receipt = None
         self.last_reply = None
         self.published = None          # (phrase_key, reply_keys) after publication
         self.last_clear_header = None  # the Client-shaped retirement record
@@ -1690,6 +1695,9 @@ class PlacedSession:
 
     def save(self, path=None):
         """Explicit save at a CLOSED boundary; refuses on an active page."""
+        if self.trade_market is not None:
+            raise PlacedSessionRefused(
+                'the captured trade ledger is session-only and cannot be saved')
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot save while a page is open; dismiss or answer it first')
@@ -1901,6 +1909,9 @@ class PlacedSession:
 
     def resume(self, path, preparation=None, payload=None):
         """Strict resume BEFORE any page is published."""
+        if self.trade_market is not None:
+            raise PlacedSessionRefused(
+                'the captured trade ledger is session-only and cannot be loaded')
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot load while a page is open; dismiss it first')
@@ -2569,6 +2580,8 @@ class PlacedSession:
         self.view = fresh.view
         self.closed_view = fresh.closed_view
         self.trade_preview = None
+        self.trade_market = self.trade_market_initial
+        self.trade_receipt = None
         self.published = fresh.published
         self.last_clear_header = fresh.last_clear_header
         return self.view if self.view is not None else self.closed_view

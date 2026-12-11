@@ -49,6 +49,8 @@ FLOORS = {
     'test_calc_gate.py': 16,
     'test_physical_damage.py': 5,
     'test_cscript_dialogue_subset.py': 73,
+    # Bounded Gryn P388 purchase consumer; floor travels with its test file.
+    'test_gryn_trade_exchange.py': 4,
     'test_dialogue_presentation.py': 6,
     'test_dialogue_delivery.py': 9,
     'test_global_map.py': 2, 'test_interaction.py': 4, 'test_movement.py': 8,
@@ -234,6 +236,7 @@ FLOORS = {
     'test_diary_graph.py': 9,
     'test_inter_trader_path.py': 3,
     'test_shop_oracle.py': 6,
+    'test_trade_price.py': 5,
     'test_yan_p386_l12.py': 6,
     'test_gryn_trade_walk.py': 4,
     'test_zhrez_oracle.py': 1,

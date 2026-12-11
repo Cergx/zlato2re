@@ -40,7 +40,9 @@ from cs_dialogue import (D_QUEST_COMPLETE, RS_STAGE_COMPLETE,  # noqa: E402
                          UnsupportedDialogueScript)
 from item_catalog import (ItemTemplateError, packaged_item_description,  # noqa: E402
                           packaged_item_name)
-from inventory import technical_item_references  # noqa: E402
+from inventory import (UnsupportedInventory, apply_person_item_moves,
+                       technical_item_references)  # noqa: E402
+from replay.trade_snapshot import TradeSnapshot, TradeSnapshotError  # noqa: E402
 from game_clock import GameClock  # noqa: E402
 from host_data import pak_data_dir  # noqa: E402
 from quest_registration import (DiaryRegistrations, QuestCatalog,  # noqa: E402
@@ -125,6 +127,194 @@ class PlacedTerminalSession(PlacedSession):
         self.calculated_quests = None
         self.calculated_diary = None
         self.calculated_diary_rows = ()
+
+
+    def attach_trade_snapshot(self, snapshot):
+        """Bind one captured Gryn inventory state before ordinary input starts."""
+
+
+        if not isinstance(snapshot, TradeSnapshot):
+            raise PlacedSessionRefused('trade snapshot has an unsupported type')
+        if (self.level.casefold() != 'l1_2' or tuple(self.target) != (238, 266)
+                or snapshot.merchant_person_id != 'L1_2.P388_Kojemyaka'
+                or snapshot.merchant_position != (238, 266)
+                or snapshot.inventory_reference != 'inv008_weapon_trader'
+                or snapshot.buyer.owner_key != 171
+                or snapshot.seller.owner_key != 138
+                or len(snapshot.instances) != 1):
+            raise PlacedSessionRefused(
+                'trade snapshot is not the bounded L1_2 Gryn purchase capture')
+        if self.view is not None or self.closed_view is not None or self.resumed:
+            raise PlacedSessionRefused(
+                'trade snapshot must be attached before session input or resume')
+        if (self.trade_market_initial is not None
+                or getattr(self, 'walk_mode', False)):
+            raise PlacedSessionRefused(
+                'trade snapshot cannot replace a market or walking session')
+        self.trade_market_initial = snapshot
+        self.trade_market = snapshot
+        self.trade_receipt = None
+
+    @staticmethod
+    def _trade_owner_reference_counts(owner):
+        binding = getattr(owner, 'current_owner', None)
+        if binding is None:
+            raise PlacedSessionRefused(
+                'Hero current-owner projection is unavailable')
+        counts = {}
+        for item in binding.items:
+            if item.amount <= 0:
+                raise PlacedSessionRefused(
+                    'Hero current-owner contains a non-positive amount')
+            counts[item.item_reference] = (
+                counts.get(item.item_reference, 0) + item.amount)
+        return counts
+
+    @staticmethod
+    def _trade_technical_name(reference, names, preferred=None):
+        if preferred is not None and names.get(preferred) == reference:
+            return preferred
+        matches = [name for name, value in names.items()
+                   if value == reference]
+        if len(matches) != 1:
+            raise PlacedSessionRefused(
+                'item reference %d has no unique packaged technical key'
+                % reference)
+        return matches[0]
+
+    def _prepare_trade_hero_owner(self, before, after):
+        """Prepare the Hero projection privately; install only with both ledgers."""
+        if not before.buyer.complete_inventory:
+            raise PlacedSessionRefused(
+                'captured buyer inventory is incomplete')
+        try:
+            owner = (self.hero_owner if self.hero_owner is not None
+                     else self._owner_init())
+            if getattr(owner, 'person_name', None) != 'Hero':
+                raise PlacedSessionRefused(
+                    'captured trade requires the calculated Hero owner')
+            items_pak, sdb = self._owner_paks()
+            names = technical_item_references(
+                sdb.read(r'sdb\items\tech_names.sdb'))
+            expected_before = before.buyer.reference_counts()
+            actual = self._trade_owner_reference_counts(owner)
+            if (owner.current_owner.money != before.buyer.money
+                    or actual.get(before.buyer.wallet_reference, 0)
+                    != before.buyer.money):
+                raise PlacedSessionRefused(
+                    'Hero wallet does not match the captured buyer baseline')
+            if any(amount > expected_before.get(reference, 0)
+                   for reference, amount in actual.items()):
+                raise PlacedSessionRefused(
+                    'Hero inventory has records outside the captured buyer baseline')
+            for reference, amount in expected_before.items():
+                missing = amount - actual.get(reference, 0)
+                if missing < 0:
+                    raise PlacedSessionRefused(
+                        'Hero inventory exceeds the captured buyer baseline')
+                if missing:
+                    technical = self._trade_technical_name(reference, names)
+                    owner = apply_person_item_moves(
+                        owner, ({'person': 'Hero', 'reference': technical,
+                                 'amount': missing, 'direction': 'in'},),
+                        sdb, items_pak)
+            if (self._trade_owner_reference_counts(owner) != expected_before
+                    or owner.current_owner.money != before.buyer.money):
+                raise PlacedSessionRefused(
+                    'Hero owner could not be reconciled to the captured baseline')
+
+            item = before.instances[0]
+            if names.get(item.technical_name) != item.reference:
+                raise PlacedSessionRefused(
+                    'captured item technical key/reference join disagrees')
+            wallet_name = self._trade_technical_name(
+                before.buyer.wallet_reference, names)
+            owner = apply_person_item_moves(
+                owner,
+                ({'person': 'Hero', 'reference': wallet_name,
+                  'amount': before.buyer.money - after.buyer.money,
+                  'direction': 'out'},
+                 {'person': 'Hero', 'reference': item.technical_name,
+                  'amount': item.amount, 'direction': 'in'}),
+                sdb, items_pak)
+            if (self._trade_owner_reference_counts(owner)
+                    != after.buyer.reference_counts()
+                    or owner.current_owner.money != after.buyer.money):
+                raise PlacedSessionRefused(
+                    'prepared Hero owner does not match the purchased ledger')
+            return owner
+        except PlacedSessionRefused:
+            raise
+        except (UnsupportedInventory, OSError, KeyError, ValueError,
+                TypeError, PakError) as exc:
+            raise PlacedSessionRefused(
+                'captured trade Hero-owner preparation refused: %s' % exc) from exc
+
+    def print_trade_state(self, stream):
+        market = self.trade_market
+        if market is None:
+            raise PlacedSessionRefused('no captured trade snapshot is loaded')
+        print('Trade ledger (PORT_ONLY, captured Gryn session; not native live '
+              'stock or checkpointed): revision=%d merchant=%s' %
+              (market.revision, market.merchant_person_id), file=stream)
+        print('  Hero owner=%d wallet=%d inventory=%d/%d ids=%s' %
+              (market.buyer.owner_key, market.buyer.money,
+               len(market.buyer.inventory_ids), market.buyer.capacity,
+               ','.join(str(value) for value in market.buyer.inventory_ids)),
+              file=stream)
+        print('  Gryn owner=%d wallet=%d inventory=%d/%d known=%s' %
+              (market.seller.owner_key, market.seller.money,
+               len(market.seller.inventory_ids), market.seller.capacity,
+              ','.join('%d@%d x%d' % (row.instance_id, row.reference, row.amount)
+                       for row in market.seller.known_records)), file=stream)
+        if self.trade_receipt is not None:
+            receipt = self.trade_receipt
+            print('  last transfer: instance=%d ref=%d x%d price=%d; '
+                  'wallets Hero %d->%d, Gryn %d->%d' %
+                  (receipt['instance_id'], receipt['reference'],
+                   receipt['quantity'], receipt['total'],
+                   receipt['buyer_before'], receipt['buyer_after'],
+                   receipt['seller_before'], receipt['seller_after']),
+                  file=stream)
+
+    def print_trade_quote(self, instance_id, stream):
+        if self.trade_market is None:
+            raise PlacedSessionRefused('no captured trade snapshot is loaded')
+        quote = self.trade_market.quote(self.trade_preview, instance_id)
+        item = self.trade_market.instance(instance_id)
+        print('Captured offer (PORT_ONLY): instance=%d ref=%d quantity=%d '
+              'base=%d durability=%d price_skill=%d addon=%s perks=%d '
+              'unit_price=%d total=%d Hero_wallet=%d' %
+              (quote.instance_id, quote.reference, quote.quantity,
+               item.base_price, item.durability, self.trade_market.price_skill,
+               self.trade_market.addon_mode, self.trade_market.special_perks,
+               quote.unit_price, quote.total, quote.buyer_money), file=stream)
+        print('  Valuation is for this captured item instance and current '
+              'Gryn preview only; the .inv row supplies identity, not stock.',
+              file=stream)
+
+    def buy_trade_instance(self, instance_id, stream):
+        if self.trade_market is None:
+            raise PlacedSessionRefused('no captured trade snapshot is loaded')
+        before = self.trade_market
+        preview = self.trade_preview
+        updated, receipt = before.buy(preview, instance_id)
+        hero_owner = self._prepare_trade_hero_owner(before, updated)
+        lines = [
+            'PORT_ONLY captured Gryn purchase: instance=%d ref=%d x%d for %d.'
+            % (receipt['instance_id'], receipt['reference'], receipt['quantity'],
+               receipt['total']),
+            'Wallets: Hero %d->%d; Gryn %d->%d.'
+            % (receipt['buyer_before'], receipt['buyer_after'],
+               receipt['seller_before'], receipt['seller_after']),
+            'Seller tracked rows after transfer: %s.'
+            % ', '.join('%d@%d x%d' % (row.instance_id, row.reference, row.amount)
+                        for row in updated.seller.known_records),
+        ]
+        self.trade_market = updated
+        self.hero_owner = hero_owner
+        self.trade_receipt = receipt
+        print('\n'.join(lines), file=stream)
 
     def _prepare_calculated_close(self, view, requests, previous=None):
         supported = {RS_STORYLINE_ENABLE, RS_STAGE_ENABLE, RS_STAGE_COMPLETE,
@@ -1252,7 +1442,9 @@ class PlacedTerminalSession(PlacedSession):
     def print_help(self, stream):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level> [<script-name>], speakers, speaker <x> <y>, inventory, '
-              'item <kind> <reference>, trade-find <technical-key>, trade-page <n>, trade-row <n>, party, owners, atlas, '
+              'item <kind> <reference>, trade-find <technical-key>, trade-page <n>, trade-row <n>, '
+              'trade-state, trade-quote <captured-instance-id>, '
+              'trade-buy <captured-instance-id>, party, owners, atlas, '
               'restart, save [<path>], checkpoint-info, diary, quest-requests, '
               'load <path>, choose <n>, speaker <person-id>, '
               'help, quit. EOF closes '
@@ -1327,6 +1519,15 @@ class PlacedTerminalSession(PlacedSession):
               'member, ordinal, id, reference, packaged name and description and '
               'the raw tuple. It is stateless and read-only, selects nothing and '
               'is refused when no preview is current.', file=stream)
+        print('trade-state shows the captured Gryn buyer/seller instance ledger '
+              'and last transfer. trade-quote <captured-instance-id> joins one '
+              'captured instance to the current exact P388 page preview and '
+              'prints its measured offer. trade-buy <captured-instance-id> '
+              'applies that quote to the session-only PORT_ONLY Hero projection '
+              'and captured seller ledger. Load it with --trade-snapshot; the '
+              'snapshot is not native live stock or checkpoint persistence, '
+              'and only the retained Gryn item-325 instance is qualified.',
+              file=stream)
         print('restart is accepted only at a closed boundary: it discards live '
               'progress, accepts a fresh opening at the invocation level/target '
               'and leaves the checkpoint path and file bytes untouched.',
@@ -4527,6 +4728,10 @@ class PlacedTerminalSession(PlacedSession):
                         print('Refused: use save [<path>]; state unchanged.',
                               file=stdout)
                         continue
+                if self.trade_market is not None:
+                    print('Refused: captured trade ledger is session-only and '
+                          'cannot be checkpointed; state unchanged.', file=stdout)
+                    continue
                 try:
                     if getattr(self, 'walk_mode', False):
                         profile = self._checkpoint_profile(require_owner=True)
@@ -4614,6 +4819,11 @@ class PlacedTerminalSession(PlacedSession):
                     path = path[1:-1]
                 if not path:
                     print('Refused: use load <checkpoint-path>; state unchanged.',
+                          file=stdout)
+                    continue
+                if self.trade_market is not None:
+                    print('Refused: captured trade ledger is session-only and '
+                          'cannot be checkpoint-loaded; state unchanged.',
                           file=stdout)
                     continue
                 try:
@@ -4832,6 +5042,55 @@ class PlacedTerminalSession(PlacedSession):
                           % exc, file=stdout)
                 except PlacedSessionRefused as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
+                continue
+            if folded == 'trade-state':
+                if len(command.split()) != 1:
+                    print('Refused: use trade-state with no argument; state '
+                          'unchanged.', file=stdout)
+                    continue
+                try:
+                    self.print_trade_state(stdout)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                continue
+            if (folded == 'trade-quote'
+                    or folded.startswith('trade-quote ')):
+                parts = command.split()
+                if (len(parts) != 2 or not parts[1].isascii()
+                        or not parts[1].isdigit() or len(parts[1]) > 10):
+                    print('Refused: use trade-quote <captured-instance-id> as an '
+                          'unsigned 32-bit id; state unchanged.', file=stdout)
+                    continue
+                instance_id = int(parts[1], 10)
+                if instance_id > 0xffffffff:
+                    print('Refused: captured instance id exceeds unsigned 32-bit; '
+                          'state unchanged.', file=stdout)
+                    continue
+                try:
+                    self.print_trade_quote(instance_id, stdout)
+                except (PlacedSessionRefused, TradeSnapshotError, OSError,
+                        ValueError, KeyError, TypeError, PakError) as exc:
+                    print('Refused: trade quote failed: %s; state unchanged.'
+                          % exc, file=stdout)
+                continue
+            if folded == 'trade-buy' or folded.startswith('trade-buy '):
+                parts = command.split()
+                if (len(parts) != 2 or not parts[1].isascii()
+                        or not parts[1].isdigit() or len(parts[1]) > 10):
+                    print('Refused: use trade-buy <captured-instance-id> as an '
+                          'unsigned 32-bit id; state unchanged.', file=stdout)
+                    continue
+                instance_id = int(parts[1], 10)
+                if instance_id > 0xffffffff:
+                    print('Refused: captured instance id exceeds unsigned 32-bit; '
+                          'state unchanged.', file=stdout)
+                    continue
+                try:
+                    self.buy_trade_instance(instance_id, stdout)
+                except (PlacedSessionRefused, TradeSnapshotError, OSError,
+                        ValueError, KeyError, TypeError, PakError) as exc:
+                    print('Refused: trade purchase failed: %s; state unchanged.'
+                          % exc, file=stdout)
                 continue
             if folded == 'trade-find' or folded.startswith('trade-find '):
                 parts = command.split()
@@ -5349,9 +5608,14 @@ def main(argv=None):
                         help='optional project-local scripts.pak for fault injection')
     parser.add_argument('--resume-checkpoint', default=None,
                         help='consume this checkpoint before publishing any page')
+    parser.add_argument('--trade-snapshot', default=None,
+                        help='bind the bounded captured Gryn purchase ledger')
     parser.add_argument('--walk', action='store_true',
                         help='opt-in PORT_ONLY walking/proximity mode')
     args = parser.parse_args(argv)
+    if args.trade_snapshot and (args.resume_checkpoint or args.walk):
+        parser.error('--trade-snapshot cannot be combined with --resume-checkpoint '
+                     'or --walk')
     explicit_context = any(
         value is not None for value in
         (args.level, args.x, args.y, args.area_key))
@@ -5429,8 +5693,12 @@ def main(argv=None):
             sdb_pak=None if args.sdb_pak is None else _ReloadingPak(args.sdb_pak),
             scripts_pak=None if args.scripts_pak is None else _ReloadingPak(args.scripts_pak))
         session.checkpoint_path = args.checkpoint_path
+        if args.trade_snapshot:
+            snapshot_path = placed_checkpoint.resolve_path(args.trade_snapshot)
+            session.attach_trade_snapshot(
+                TradeSnapshot.from_path(snapshot_path))
     except (OSError, ValueError, KeyError, DialogueEntryError,
-            PlacedSessionRefused) as exc:
+            PlacedSessionRefused, placed_checkpoint.PlacedCheckpointError) as exc:
         print('Placed terminal refused: %s' % exc, file=sys.stderr)
         return 2
     resumed_walk = False

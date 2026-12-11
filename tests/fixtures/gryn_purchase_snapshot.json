@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "merchant": {
+    "person_id": "L1_2.P388_Kojemyaka",
+    "position": [238, 266],
+    "inventory_reference": "inv008_weapon_trader"
+  },
+  "buyer": {
+    "owner_key": 171,
+    "capacity": 10,
+    "wallet": {"instance_id": 432, "reference": 812, "amount": 1000},
+    "inventory_instance_ids": [432, 433],
+    "complete_inventory": true,
+    "known_items": [
+      {"instance_id": 432, "reference": 812, "amount": 1000},
+      {"instance_id": 433, "reference": 1019, "amount": 1}
+    ]
+  },
+  "seller": {
+    "owner_key": 138,
+    "capacity": 70,
+    "wallet": {"instance_id": 316, "reference": 812, "amount": 822},
+    "inventory_instance_ids": [
+      316, 317, 318, 319, 320, 321, 322, 323, 324, 325,
+      326, 327, 328, 329, 330, 331, 332, 333, 334, 335,
+      336, 337, 338, 339, 340, 341, 342, 343, 344, 345,
+      346, 347, 348, 349, 350, 351, 352, 353, 354, 355,
+      356, 357, 358, 359, 360, 361, 362, 363, 364, 365,
+      366, 367, 368, 369, 370, 371, 372, 373, 374, 375,
+      376, 377, 378, 379, 380, 381, 382, 383, 384, 385
+    ],
+    "complete_inventory": false,
+    "known_items": [
+      {"instance_id": 316, "reference": 812, "amount": 822},
+      {"instance_id": 324, "reference": 491, "amount": 1},
+      {"instance_id": 325, "reference": 491, "amount": 1}
+    ]
+  },
+  "current_instances": [
+    {
+      "instance_id": 325,
+      "reference": 491,
+      "kind": 1,
+      "base_price": 112,
+      "raw_flags": 4,
+      "amount": 1,
+      "durability": 100,
+      "modifier_count": 0,
+      "effects": [],
+      "technical_name": "AXE_2_1_1"
+    }
+  ],
+  "price_inputs": {
+    "price_skill": 0,
+    "addon_mode": false,
+    "special_perks": 0
+  },
+  "source_artifacts": {
+    "purchase_before": "runs/20261210T164910Z-gryn-live-container/purchase-before.json sha256 3dbe2456c3b3e78f2e63f9415d04b184344074a101aae29bea6a818d90777ad5",
+    "purchase_after": "runs/20261210T164910Z-gryn-live-container/purchase-after.json sha256 4d0f24443c6b4fb46685da66983037e947936fbec5b707c7a8618d4bb69b70c3",
+    "item_join": "runs/20261210T163100Z-gryn-live-slot8/stone-axe-join.json sha256 c9928f76fb037ed17d2923b1a4e993cbb72b7a17cc802ee78436a38d791464d6",
+    "native_price_evaluation": "runs/20261210T164910Z-gryn-live-container/modifier-native-evaluation.json sha256 46d12e341fc680c1bb402c9d5c52dc44c06ff9bf873f21edcbc1eddb9dc6ec7e"
+  }
+}
