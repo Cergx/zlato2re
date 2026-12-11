@@ -123,6 +123,18 @@ P707_MERCHANT_PERSON_ID = 'L0.P707_spelltraider2'
 P707_MERCHANT_POSITION = (140, 135)
 P707_INVENTORY_REFERENCE = 'inv020_caster_trader'
 P707_SELLER_OWNER_KEY = 141
+P655_MERCHANT_PERSON_ID = 'L0.P655_weapontraides1'
+P655_MERCHANT_POSITION = (221, 173)
+P655_INVENTORY_REFERENCE = 'inv009_armor_trader'
+P655_SELLER_OWNER_KEY = 142
+P448_MERCHANT_PERSON_ID = 'L0.P448_Life_Potion_Trader'
+P448_MERCHANT_POSITION = (200, 149)
+P448_INVENTORY_REFERENCE = 'inv019_jeveler'
+P448_SELLER_OWNER_KEY = 143
+P711_MERCHANT_PERSON_ID = 'L0.P711_citizen8'
+P711_MERCHANT_POSITION = (157, 144)
+P711_INVENTORY_REFERENCE = 'inv013_barman'
+P711_SELLER_OWNER_KEY = 144
 # Merchant identity registry for generated/save-derived terminal trade.
 # Seller owner keys for non-Gryn merchants are explicit builder inputs
 # (runtime owner ids are unstable and never joined on); the Gryn entry
@@ -140,6 +152,18 @@ MERCHANT_REGISTRY = {
              'position': P707_MERCHANT_POSITION,
              'inventory_reference': P707_INVENTORY_REFERENCE,
              'seller_owner_key': P707_SELLER_OWNER_KEY},
+    'p655': {'person_id': P655_MERCHANT_PERSON_ID,
+             'position': P655_MERCHANT_POSITION,
+             'inventory_reference': P655_INVENTORY_REFERENCE,
+             'seller_owner_key': P655_SELLER_OWNER_KEY},
+    'p448': {'person_id': P448_MERCHANT_PERSON_ID,
+             'position': P448_MERCHANT_POSITION,
+             'inventory_reference': P448_INVENTORY_REFERENCE,
+             'seller_owner_key': P448_SELLER_OWNER_KEY},
+    'p711': {'person_id': P711_MERCHANT_PERSON_ID,
+             'position': P711_MERCHANT_POSITION,
+             'inventory_reference': P711_INVENTORY_REFERENCE,
+             'seller_owner_key': P711_SELLER_OWNER_KEY},
 }
 
 

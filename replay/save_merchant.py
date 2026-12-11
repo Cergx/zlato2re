@@ -26,8 +26,6 @@ _MAX_MODIFIERS = 64
 _GRNY_PERSON = 'L1_2.P388_Kojemyaka'
 _GRNY_CHUNK = 'L1_2'
 _GRNY_REFERENCE = 'inv008_weapon_trader'
-_KNOWN_REFERENCES = (_GRNY_REFERENCE, 'inv019_alchemist_trader',
-                     'inv020_caster_trader')
 _AXE_REFERENCE = 491
 _BUYER_CAPACITY = 10
 
@@ -71,18 +69,22 @@ def _parse_record(payload, offset):
              'flags': _u32(payload, offset + 204 + i * 20)}
             for i in range(modifiers)],
     }
-    if record['save_id'] == 0 or record['reference'] == 0 or record['amount'] == 0:
+    # reference 0 is a real packaged uid (e.g. BRL_1_01_1), not corruption.
+    if record['save_id'] == 0 or record['amount'] == 0:
         raise SaveMerchantError('person inventory record identity is unsupported')
     return record, end - offset
 
 
-def load_person_inventory(data, chunk=_GRNY_CHUNK, person_id=_GRNY_PERSON):
+def load_person_inventory(data, chunk=_GRNY_CHUNK, person_id=_GRNY_PERSON,
+                          inventory_reference=None):
     """Decode one person's item records from a save level chunk.
 
     Returns (inventory_reference, records) for the unique person occurrence
-    whose header names an inventory resource and whose first record is the
+    whose header names the expected inventory resource (explicit caller
+    input, default the Gryn stem) and whose first record is the
     currency wallet. Raises SaveMerchantError otherwise.
     """
+    expected_reference = inventory_reference or _GRNY_REFERENCE
     if len(data) > MAX_SAVE_BYTES:
         raise SaveMerchantError('save exceeds the bounded size')
     try:
@@ -104,9 +106,8 @@ def load_person_inventory(data, chunk=_GRNY_CHUNK, person_id=_GRNY_PERSON):
         start = at + 1
         header = payload[at:at + 4096]
         reference = None
-        for known in _KNOWN_REFERENCES:
-            if known.encode('utf-8') in header:
-                reference = known
+        if expected_reference.encode('utf-8') in header:
+            reference = expected_reference
         if reference is None:
             continue
         offset = payload.find(_RECORD_MAGIC, at)
@@ -165,7 +166,8 @@ def snapshot_from_save(data, *, merchant_person_id=None,
             raise SaveMerchantError(
                 'seller owner key must be supplied for a non-Gryn merchant')
         seller_owner_key = 138
-    reference, records = load_person_inventory(data, _GRNY_CHUNK, person_id)
+    reference, records = load_person_inventory(
+        data, _GRNY_CHUNK, person_id, inventory_ref)
     if reference != inventory_ref:
         raise SaveMerchantError(
             'person inventory reference is not the expected stock')
