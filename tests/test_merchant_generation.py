@@ -32,10 +32,9 @@ def row(tech='AXE_2_1_1', nums=(1, 10, 50, 1, 3)):
 
 PLAIN = {'AXE_2_1_1': ItemTemplate(cap=None, flags=0)}
 
-# .itm hdr0 (save 'kind') -> scr itemclass name. 0-7 follow scr section
-# order; 11-17 follow lit-name semantics (helm/armour/shield/leggings/
-# bracelet/amulet/ring); hdr0 8/9/10 (ammo/bolts/arrows) and >=18 have
-# no scr class.
+# .itm hdr0 (save 'kind') -> scr itemclass name, EXE registry-traced
+# (0x420208: explicit id pushes for 26 T_* names 0..25; scr sections
+# exist for the 15 weapon/armour/jewellery names only).
 HDR0_CLASS = {
     0: 'T_SWORD', 1: 'T_AXE', 2: 'T_SPEAR', 3: 'T_BOW', 4: 'T_CROSSBOW',
     5: 'T_HANDGUNS', 6: 'T_CROSIER', 7: 'T_MACE', 11: 'T_HELM',
@@ -362,8 +361,10 @@ class MerchantGenerationTest(unittest.TestCase):
     def test_inv008_full_stock_regression(self):
         """Full inv008 run as regression. Per-tech kind comes from the
         .itm hdr0 index (save 'kind' field; native [item+8] passed to
-        the manager filter): scr order for 0-7, lit-name semantics for
-        11-17, no scr class otherwise. Remaining gaps: cap=hdr2 is a
+        the manager filter): EXE registry at 0x420208 assigns explicit
+        ids to 26 T_* names (scr has sections for 15; hdr0 8/9/10 ammo
+        and >=18 money/material/etc. have no scr class).
+        Remaining gaps: cap=hdr2 is a
         hypothesis (61/70 slot8 records sit exactly at hdr2, the rest
         below — not instruction-traced); the per-item candidate clone
         is modelled by the kind pool. level=10 and MsvcRand(3) are
