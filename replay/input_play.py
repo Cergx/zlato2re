@@ -56,8 +56,9 @@ from host_data import pak_data_dir
 from scene_render import (DEBUG_MARK, Player, _composite_persons,
                           load_player_bmp, render_with_player)
 from ui_font import ui_font
-from placed_session import (PlacedSession, PlacedSessionRefused,
-                            dialogue_phrase_texts, placed_session_inputs)
+from placed_session import (PORT_ONLY_RANDOM_SEED, PlacedSession,
+                            PlacedSessionRefused, dialogue_phrase_texts,
+                            placed_session_inputs)
 
 KEYMAP = {
     'right': (1, 0),
@@ -5161,7 +5162,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if area == 'l3_3':
                 snapshot = state.get('l33_input_snapshot')
                 if snapshot is None:
-                    source = dialogue_entry.configured_source_snapshot(area_key)
+                    source = dialogue_entry.configured_source_snapshot(
+                        area_key, random_seed=PORT_ONLY_RANDOM_SEED)
                     rows = source['rows']
                     counts = source['counts']
                     session_inputs = dict(source['session'])

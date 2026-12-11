@@ -4667,9 +4667,15 @@ class PlacedTerminalSession(PlacedSession):
                  entry['direction']), file=stream)
         return entry
 
+    def walk_route_at(self, x, y):
+        """Render the coordinate plan as existing read-only walk commands."""
+        return self._render_walk_route(self.walk_plan_at(x, y))
+
     def walk_route(self, speaker_id):
         """Render the shared plan as existing read-only walk commands."""
-        plan = self.walk_plan(speaker_id)
+        return self._render_walk_route(self.walk_plan(speaker_id))
+
+    def _render_walk_route(self, plan):
         commands = []
         for dx, dy, count in plan['runs']:
             remaining = count
@@ -5693,8 +5699,23 @@ class PlacedTerminalSession(PlacedSession):
                           file=stdout)
                     continue
                 parts = command.split()
+                if len(parts) == 3:
+                    try:
+                        gx, gy = int(parts[1]), int(parts[2])
+                    except ValueError:
+                        print('Refused: use route <speaker-id> or route <x> <y>; '
+                              'state unchanged.', file=stdout)
+                        continue
+                    try:
+                        body = self.walk_route_at(gx, gy)
+                    except PlacedSessionRefused as exc:
+                        print('Refused: %s; state unchanged.' % exc, file=stdout)
+                    else:
+                        print(body, file=stdout)
+                    continue
                 if len(parts) != 2:
-                    print('Refused: use route <speaker-id>; state unchanged.', file=stdout)
+                    print('Refused: use route <speaker-id> or route <x> <y>; '
+                          'state unchanged.', file=stdout)
                     continue
                 try:
                     body = self.walk_route(parts[1])
