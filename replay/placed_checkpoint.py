@@ -918,13 +918,27 @@ def _walk_trade_entry_block(entry):
             raise PlacedCheckpointError('entry point %s is invalid' % name)
     for name in ('x', 'y', 'direction'):
         _u32(entry[name], 'entry point ' + name)
-    if (entry['name'] != 'L1_2_e_L1_3' or entry['x'] != 309
-            or entry['y'] != 51 or entry['direction'] != 3
-            or entry['source_level'].casefold() != 'l1_3'
-            or entry['script_name'] != 'tg_exit_L1_2.scr'
-            or entry['target_level'].casefold() != 'l1_2'):
+    # The entry must be one exact packaged load-area edge carrying its
+    # packaged points_entrance record (any merchant level, not only L1_2).
+    from travel import _levels_pak, entry_point, load_exits
+    levels_pak = _levels_pak()
+    edges = [edge for edge in load_exits(levels_pak)[0]
+             if edge.entry == entry['name']]
+    if len(edges) != 1:
         raise PlacedCheckpointError(
-            'walk trade entry is not the packaged L1_2 entry')
+            'walk trade entry is not a unique packaged entry')
+    edge = edges[0]
+    if (edge.source_level.casefold() != entry['source_level'].casefold()
+            or edge.script_name != entry['script_name']
+            or edge.target_level.casefold()
+            != entry['target_level'].casefold()):
+        raise PlacedCheckpointError(
+            'walk trade entry does not match its packaged edge')
+    record = entry_point(levels_pak, edge.target_level, edge.entry)
+    if (record is None or record.x != entry['x'] or record.y != entry['y']
+            or record.direction != entry['direction']):
+        raise PlacedCheckpointError(
+            'walk trade entry does not match its packaged record')
     return {'name': entry['name'], 'x': int(entry['x']), 'y': int(entry['y']),
             'direction': int(entry['direction']),
             'source_level': entry['source_level'],
@@ -937,14 +951,14 @@ def _walk_trade_walker_block(walker):
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('walk trade walker must be an object')
     _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
-    targets = [list(entry['position'])
-               for entry in MERCHANT_REGISTRY.values()]
-    if (walker['level'] != 'l1_2'
-            or list(walker['target']) not in targets
-            or not isinstance(walker['start'], (list, tuple))
-            or len(walker['start']) != 2
+    targets = {(entry['level'], tuple(entry['position']))
+               for entry in MERCHANT_REGISTRY.values()}
+    if not isinstance(walker['level'], str) \
+            or (walker['level'], tuple(walker['target'])) not in targets \
+            or not isinstance(walker['start'], (list, tuple)) \
+            or len(walker['start']) != 2 \
             or not all(isinstance(v, int) and not isinstance(v, bool)
-                       and v >= 0 for v in walker['start'])):
+                       and v >= 0 for v in walker['start']):
         raise PlacedCheckpointError('walk trade walker identity is unsupported')
     x = _u32(walker['x'], 'walk trade walker x')
     y = _u32(walker['y'], 'walk trade walker y')
@@ -953,7 +967,7 @@ def _walk_trade_walker_block(walker):
     start = [int(walker['start'][0]), int(walker['start'][1])]
     if ((x - start[0]) % 12 or (y - start[1]) % 12):
         raise PlacedCheckpointError('walk trade walker is off the 12px lattice')
-    return {'level': 'l1_2', 'target': list(walker['target']),
+    return {'level': walker['level'], 'target': list(walker['target']),
             'start': start, 'x': x, 'y': y, 'step': 12}
 
 

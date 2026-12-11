@@ -935,6 +935,50 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertEqual(proc4.returncode, 0, history4[-3000:])
         self.assertIn('Hero owner=171 wallet=64221', history4)
         self.assertIn('merchant owner=145 wallet=5020', history4)
+        # Walk arm: l2_2_1 -> exit-select -> l2_1 entry handoff, schema-34
+        # save/resume with the generalized entry/walker validators.
+        walk_checkpoint = out_dir / 'p55-walk-checkpoint.json'
+        walk_checkpoint.unlink(missing_ok=True)
+        proc5 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l2_2_1', '--x', '110', '--y', '85',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p55'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        script5 = '\n'.join([
+            'exit-select tg_exit_L2_1.scr 294 844',
+            'go 233 155', 'open', 'choose 1',
+            'trade-quote 11', 'trade-buy 11',
+            'save ' + str(walk_checkpoint), 'quit', '',
+        ])
+        history5, _ = proc5.communicate(script5, timeout=300)
+        self.assertEqual(proc5.returncode, 0, history5[-3000:])
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L2_1.P55_Korchma_Trader1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).', history5)
+        self.assertIn('Wallets: Hero 1000->550; merchant 642->1092.',
+                      history5)
+        self.assertTrue(walk_checkpoint.exists())
+        proc6 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--resume-checkpoint', str(walk_checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history6, _ = proc6.communicate('trade-state\nstatus\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc6.returncode, 0, history6[-3000:])
+        self.assertIn('revision=1 merchant=L2_1.P55_Korchma_Trader1',
+                      history6)
+        self.assertIn('Hero owner=171 wallet=550', history6)
+        self.assertIn('merchant owner=145 wallet=1092', history6)
+        self.assertIn('nearest=L2_1.P55_Korchma_Trader1@233,155 '
+                      'distance=6', history6)
 
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(

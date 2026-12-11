@@ -2227,7 +2227,7 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused('the live walker position is blocked')
         if self.entry_point is None:
             raise PlacedSessionRefused(
-                'walk trade save requires the packaged L1_2 entry from the '
+                'walk trade save requires a packaged entry from the '
                 'exit handoff')
         # walk_travel never advances walk_start past the invocation origin, so
         # the destination lattice origin is the packaged entry start itself.
