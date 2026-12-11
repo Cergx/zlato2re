@@ -518,8 +518,15 @@ def generate_stock_from_inv(parsed, level: int, rng, templates, *,
     sets template+0x48 count=58 (0x14047fa8), allocates 0xE8 bytes
     into +0x4C and fills [i]=i (0x14047fd1) — identity candidates
     0..57 for every parsed template, read by the mod filter from
-    the template struct. The item+0x48/+0x4C pair copied at create
-    (template+0x44/+0x48 stat dwords) is unrelated.
+    the template struct. This-binding (instruction-level): the
+    caller loads ecx=[ebp-14h] (inline inv template) at
+    0x1404bb33 and pushes item separately as arg1 (esi); the
+    callee does mov ebp,ecx at 0x1404728b, reads count from
+    [ebp+48h], and at 0x140472eb/ed copies eax=ebp then loads
+    edi=[eax+4Ch] (candidate id = [edi+ecx*4] at 0x140472f0);
+    the item arrives as edx=[esp+68h] (0x140472c3) with only
+    [item+8] (kind) read from it. The item+0x48/+0x4C pair copied
+    at create (template+0x44/+0x48 stat dwords) is unrelated.
     """
     params = stock_params_from_header(parsed['header'])
     if special_data is None:
