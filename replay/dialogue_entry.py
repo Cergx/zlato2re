@@ -691,7 +691,7 @@ def configured_area_save_inputs(area_key='RL_5'):
     return rows, hero_item_counts(world, sdb_pak)
 
 
-def configured_source_snapshot(area_key='L3_1', day_night=1.0,
+def configured_source_snapshot(area_key='L3_1', day_night=None,
                                days_from_beginning=None, random_seed=None):
     """One read of one configured save, with a stable payload identity."""
     import copy
@@ -728,11 +728,15 @@ def configured_source_snapshot(area_key='L3_1', day_night=1.0,
     pak_root = resolve_host_path('pak_data_dir', must_exist=True)
     rows = load_vars(world)[1]
     counts = hero_item_counts(world, Pak(str(pak_root / 'sdb.pak')))
-    if days_from_beginning is None:
-        from date_epoch import _days_from_civil
+    if days_from_beginning is None or day_night is None:
+        from date_epoch import _days_from_civil, day_night as _day_night
         from save_reader import load_info_clock
-        _y, _m, _d = load_info_clock(world)[:3]
-        days_from_beginning = float(_days_from_civil(_y, _m, _d))
+        _clock = load_info_clock(world)
+        if days_from_beginning is None:
+            days_from_beginning = float(
+                _days_from_civil(_clock[0], _clock[1], _clock[2]))
+        if day_night is None:
+            day_night = _day_night(_clock[4], _clock[5], _clock[6])
     session = {
             'hero_sheet_parameters': hero_parameters(world),
             'item_grants': packaged_item_grants(
@@ -767,7 +771,7 @@ def configured_source_snapshot(area_key='L3_1', day_night=1.0,
     }
 
 
-def configured_session_inputs(area_key='RL_5', day_night=1.0,
+def configured_session_inputs(area_key='RL_5', day_night=None,
                              days_from_beginning=None, random_seed=None):
     """Every session input one configured save can supply, as call kwargs.
 
@@ -791,11 +795,15 @@ def configured_session_inputs(area_key='RL_5', day_night=1.0,
     payload = path.read_bytes()
     _magic, world = _load_world(payload)
     pak_root = resolve_host_path('pak_data_dir', must_exist=True)
-    if days_from_beginning is None:
-        from date_epoch import _days_from_civil
+    if days_from_beginning is None or day_night is None:
+        from date_epoch import _days_from_civil, day_night as _day_night
         from save_reader import load_info_clock
-        _y, _m, _d = load_info_clock(world)[:3]
-        days_from_beginning = float(_days_from_civil(_y, _m, _d))
+        _clock = load_info_clock(world)
+        if days_from_beginning is None:
+            days_from_beginning = float(
+                _days_from_civil(_clock[0], _clock[1], _clock[2]))
+        if day_night is None:
+            day_night = _day_night(_clock[4], _clock[5], _clock[6])
     return {
         'hero_sheet_parameters': hero_parameters(world),
         'item_grants': packaged_item_grants(Pak(str(pak_root / 'scripts.pak'))),
