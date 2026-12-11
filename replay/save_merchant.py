@@ -26,6 +26,7 @@ _MAX_MODIFIERS = 64
 _GRNY_PERSON = 'L1_2.P388_Kojemyaka'
 _GRNY_CHUNK = 'L1_2'
 _GRNY_REFERENCE = 'inv008_weapon_trader'
+_KNOWN_REFERENCES = (_GRNY_REFERENCE, 'inv019_alchemist_trader')
 _AXE_REFERENCE = 491
 _BUYER_CAPACITY = 10
 
@@ -96,7 +97,7 @@ def load_person_inventory(data, chunk=_GRNY_CHUNK, person_id=_GRNY_PERSON):
         start = at + 1
         header = payload[at:at + 4096]
         reference = None
-        for known in (_GRNY_REFERENCE,):
+        for known in _KNOWN_REFERENCES:
             if known.encode('utf-8') in header:
                 reference = known
         if reference is None:
@@ -136,19 +137,37 @@ def _technical_name(reference):
     return name
 
 
-def snapshot_from_save(data):
-    """Build the bounded Gryn TradeSnapshot whose instances come from a .sav."""
+def snapshot_from_save(data, *, merchant_person_id=None,
+                       merchant_position=None, inventory_reference=None,
+                       seller_owner_key=None):
+    """Build a merchant TradeSnapshot whose instances come from a .sav.
+
+    Defaults are the bounded Gryn capture (axe pair current
+    instances); other merchants carry their amount==1 records with
+    per-record technical names and no native-evaluation artifact.
+    """
     from replay.trade_snapshot import (
         TRADE_INVENTORY_REFERENCE, TRADE_MERCHANT_PERSON_ID,
         TRADE_MERCHANT_POSITION, TradeSnapshot)
-    reference, records = load_person_inventory(data)
-    if reference != TRADE_INVENTORY_REFERENCE:
-        raise SaveMerchantError('person inventory reference is not the Gryn stock')
+    person_id = merchant_person_id or TRADE_MERCHANT_PERSON_ID
+    position = (list(merchant_position) if merchant_position is not None
+                else list(TRADE_MERCHANT_POSITION))
+    inventory_ref = inventory_reference or TRADE_INVENTORY_REFERENCE
+    if seller_owner_key is None:
+        if person_id != TRADE_MERCHANT_PERSON_ID:
+            raise SaveMerchantError(
+                'seller owner key must be supplied for a non-Gryn merchant')
+        seller_owner_key = 138
+    reference, records = load_person_inventory(data, _GRNY_CHUNK, person_id)
+    if reference != inventory_ref:
+        raise SaveMerchantError(
+            'person inventory reference is not the expected stock')
     wallets = [record for record in records if record['reference'] == 812]
     if len(wallets) != 1 or wallets[0] is not records[0]:
         raise SaveMerchantError('seller wallet record is not the first inventory row')
+    gryn = person_id == TRADE_MERCHANT_PERSON_ID
     axes = [record for record in records if record['reference'] == _AXE_REFERENCE]
-    if len(axes) != 2:
+    if gryn and len(axes) != 2:
         raise SaveMerchantError(
             'expected the captured Gryn axe pair, found %d' % len(axes))
     (_magic, world), _chunks = load(data)
@@ -168,13 +187,17 @@ def snapshot_from_save(data):
                             'amount': item.amount})
         next_id += 1
     wallet_index = hero_items.index(hero_wallets[0])
-    axe_name = _technical_name(_AXE_REFERENCE)
+    axe_name = _technical_name(_AXE_REFERENCE) if gryn else None
+    if gryn:
+        instance_records = axes
+    else:
+        instance_records = [r for r in records if r['amount'] == 1]
     document = {
         'schema': 1,
         'merchant': {
-            'person_id': TRADE_MERCHANT_PERSON_ID,
-            'position': list(TRADE_MERCHANT_POSITION),
-            'inventory_reference': TRADE_INVENTORY_REFERENCE,
+            'person_id': person_id,
+            'position': position,
+            'inventory_reference': inventory_ref,
         },
         'buyer': {
             'owner_key': 171,
@@ -187,7 +210,7 @@ def snapshot_from_save(data):
             'known_items': buyer_known,
         },
         'seller': {
-            'owner_key': 138,
+            'owner_key': seller_owner_key,
             'capacity': len(records),
             'wallet': {'instance_id': wallets[0]['save_id'],
                        'reference': 812,
@@ -204,19 +227,21 @@ def snapshot_from_save(data):
              'raw_flags': r['flags'], 'amount': r['amount'],
              'durability': r['durability'],
              'modifier_count': len(r['effects']),
-             'effects': r['effects'], 'technical_name': axe_name}
-            for r in axes],
+             'effects': r['effects'],
+             'technical_name': (axe_name if gryn
+                                else _technical_name(r['reference']))}
+            for r in instance_records],
         'price_inputs': {'price_skill': 0, 'addon_mode': False,
                          'special_perks': 0},
         'source_artifacts': {
             'save_person_inventory': (
                 '%s %s records=%d sha256=%s' % (
-                    _GRNY_CHUNK, _GRNY_PERSON, len(records),
+                    _GRNY_CHUNK, person_id, len(records),
                     hashlib.sha256(data).hexdigest())),
-            'native_price_evaluation': (
+            **({'native_price_evaluation': (
                 'runs/20261210T164910Z-gryn-live-container/'
                 'modifier-native-evaluation.json sha256 '
-                '46d12e341fc680c1bb402c9d5c52dc44c06ff9bf873f21edcbc1eddb9dc6ec7e'),
+                '46d12e341fc680c1bb402c9d5c52dc44c06ff9bf873f21edcbc1eddb9dc6ec7e')} if gryn else {}),
         },
     }
     return TradeSnapshot.from_dict(document)
@@ -412,9 +437,6 @@ def load_trade_snapshot(path, *, generation_level=None, generation_seed=None,
     if generation_merchant not in ('gryn', 'p662'):
         raise SaveMerchantError(
             'unknown generation merchant: %r' % (generation_merchant,))
-    if generation_merchant != 'gryn' and generation_level is None:
-        raise SaveMerchantError(
-            'generation merchant requires generation level and seed')
     path = _Path(path)
     with path.open('rb') as stream:
         head = stream.read(19)
@@ -423,6 +445,16 @@ def load_trade_snapshot(path, *, generation_level=None, generation_seed=None,
             data = stream.read(MAX_SAVE_BYTES + 1)
         if len(data) > MAX_SAVE_BYTES:
             raise SaveMerchantError('save exceeds the bounded size')
+        if generation_level is None and generation_merchant == 'p662':
+            from replay.trade_snapshot import (
+                P662_INVENTORY_REFERENCE, P662_MERCHANT_PERSON_ID,
+                P662_MERCHANT_POSITION, P662_SELLER_OWNER_KEY)
+            return snapshot_from_save(
+                data,
+                merchant_person_id=P662_MERCHANT_PERSON_ID,
+                merchant_position=P662_MERCHANT_POSITION,
+                inventory_reference=P662_INVENTORY_REFERENCE,
+                seller_owner_key=P662_SELLER_OWNER_KEY)
         if generation_level is not None:
             from replay.merchant_generation import MsvcRand
             if generation_merchant == 'p662':
@@ -440,6 +472,6 @@ def load_trade_snapshot(path, *, generation_level=None, generation_seed=None,
             return snapshot_from_generated(
                 data, level=generation_level, rng=MsvcRand(generation_seed))
         return snapshot_from_save(data)
-    if generation_level is not None:
+    if generation_level is not None or generation_merchant != 'gryn':
         raise SaveMerchantError('generation requires a .sav snapshot source')
     return TradeSnapshot.from_path(path)

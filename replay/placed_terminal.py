@@ -152,7 +152,8 @@ class PlacedTerminalSession(PlacedSession):
                    and snapshot.inventory_reference
                    == TRADE_INVENTORY_REFERENCE
                    and snapshot.seller.owner_key == TRADE_SELLER_OWNER_KEY)
-        p662_id = (generated
+        save_derived = 'save_person_inventory' in dict(snapshot.provenance)
+        p662_id = ((generated or save_derived)
                    and snapshot.merchant_person_id == P662_MERCHANT_PERSON_ID
                    and snapshot.merchant_position == P662_MERCHANT_POSITION
                    and snapshot.inventory_reference
@@ -162,7 +163,9 @@ class PlacedTerminalSession(PlacedSession):
                 or tuple(self.target) != snapshot.merchant_position
                 or snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
                 or not (gryn_id or p662_id)
-                or not (pair_ok or (generated and snapshot.instances))):
+                or not (pair_ok
+                        or ((generated or save_derived)
+                            and snapshot.instances))):
             raise PlacedSessionRefused(
                 'trade snapshot is not a bounded L1_2 merchant capture')
         pristine = (self.view is None and self.closed_view is None
@@ -211,7 +214,8 @@ class PlacedTerminalSession(PlacedSession):
                    and snapshot.inventory_reference
                    == TRADE_INVENTORY_REFERENCE
                    and snapshot.seller.owner_key == TRADE_SELLER_OWNER_KEY)
-        p662_id = (generated
+        save_derived = 'save_person_inventory' in dict(snapshot.provenance)
+        p662_id = ((generated or save_derived)
                    and snapshot.merchant_person_id == P662_MERCHANT_PERSON_ID
                    and snapshot.merchant_position == P662_MERCHANT_POSITION
                    and snapshot.inventory_reference
@@ -219,7 +223,9 @@ class PlacedTerminalSession(PlacedSession):
                    and snapshot.seller.owner_key == P662_SELLER_OWNER_KEY)
         if (snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
                 or not (gryn_id or p662_id)
-                or not (pair_ok or (generated and snapshot.instances))):
+                or not (pair_ok
+                        or ((generated or save_derived)
+                            and snapshot.instances))):
             raise PlacedSessionRefused(
                 'trade snapshot is not a bounded L1_2 merchant capture')
         if (self.trade_market_initial is not None
@@ -1581,7 +1587,7 @@ class PlacedTerminalSession(PlacedSession):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level> [<script-name>], speakers, speaker <x> <y>, inventory, '
               'item <kind> <reference>, trade-find <technical-key>, trade-page <n>, trade-row <n>, '
-              'trade-bind <snapshot-path> [<level> <seed> [<merchant>]], trade-state, trade-quote <captured-instance-id>, '
+              'trade-bind <snapshot-path> [<level> <seed> [<merchant>] | <merchant>], trade-state, trade-quote <captured-instance-id>, '
               'trade-buy <captured-instance-id>, party, owners, atlas, '
               'restart, save [<path>], checkpoint-info, diary, quest-requests, '
               'load <path>, choose <n>, speaker <person-id>, '
@@ -1668,7 +1674,7 @@ class PlacedTerminalSession(PlacedSession):
               'and only the qualified captured pair or a generated '
               'first-entry ledger (seller wallet approximate) is admitted.',
               file=stream)
-        print('trade-bind <snapshot-path> [<level> <seed> [<merchant>]] loads the same '
+        print('trade-bind <snapshot-path> [<level> <seed> [<merchant>] | <merchant>] loads the same '
               'captured or generated ledger mid-session, but only at the '
               'closed merchant trade boundary with a current matching preview; '
               'it refuses on an open page or without a preview. The optional '
@@ -5362,12 +5368,15 @@ class PlacedTerminalSession(PlacedSession):
                         path = parts[0] if parts else ''
                     elif len(parts) == 1:
                         path = parts[0]
+                    elif len(parts) == 2 and parts[1] in ('gryn', 'p662'):
+                        generation_merchant = parts[1]
+                        path = parts[0]
                     else:
                         path = ''
                 if not path:
                     print('Refused: use trade-bind <snapshot-path> '
-                          '[<level> <seed> [<merchant>]]; state unchanged.',
-                          file=stdout)
+                          '[<level> <seed> [<merchant>] | <merchant>]; '
+                          'state unchanged.', file=stdout)
                     continue
                 try:
                     snapshot_path = placed_checkpoint.resolve_path(path)
@@ -5989,10 +5998,9 @@ def main(argv=None):
         parser.error('--trade-generation-level/--trade-generation-seed '
                      'require --trade-snapshot')
     if (args.trade_generation_merchant != 'gryn'
-            and (args.trade_generation_level is None
-                 or args.trade_generation_seed is None)):
-        parser.error('--trade-generation-merchant p662 requires '
-                     '--trade-generation-level and --trade-generation-seed')
+            and not args.trade_snapshot):
+        parser.error('--trade-generation-merchant requires '
+                     '--trade-snapshot')
     explicit_context = any(
         value is not None for value in
         (args.level, args.x, args.y, args.area_key))

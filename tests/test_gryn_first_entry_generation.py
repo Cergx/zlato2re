@@ -159,8 +159,8 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Wallets: Hero 1000->888; Gryn 642->754.', history)
         self.assertIn('Gryn wallet approximate', history)
         self.assertIn(
-            'trade-bind <snapshot-path> [<level> <seed> [<merchant>]], '
-            'trade-state', history)
+            'trade-bind <snapshot-path> [<level> <seed> [<merchant>] | '
+            '<merchant>], trade-state', history)
         self.assertIn(
             'optional level/seed pair builds first-entry stock', history)
         self.assertIn('closed merchant trade boundary', history)
@@ -217,8 +217,8 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Refused: trade bind failed:', history3)
         self.assertIn('state unchanged', history3)
         self.assertIn(
-            'use trade-bind <snapshot-path> [<level> <seed> [<merchant>]]',
-            history3)
+            'use trade-bind <snapshot-path> '
+            '[<level> <seed> [<merchant>] | <merchant>]', history3)
         self.assertIn(
             'Bound generated Gryn ledger: revision=0 '
             'merchant=L1_2.P388_Kojemyaka buyer_wallet=1000 '
@@ -321,12 +321,11 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 2)
         self.assertIn('cannot be combined with --resume-checkpoint',
                       proc.stderr)
-        proc = run(['--trade-snapshot', 'x.json',
-                    '--trade-generation-merchant', 'p662'])
+        proc = run(['--trade-generation-merchant', 'p662'])
         self.assertEqual(proc.returncode, 2)
         self.assertIn(
-            '--trade-generation-merchant p662 requires '
-            '--trade-generation-level', proc.stderr)
+            '--trade-generation-merchant requires --trade-snapshot',
+            proc.stderr)
 
     def test_p662_inv019_generation(self):
         # Second merchant (P662 potion trader, L1_2 (155,123)): the
@@ -505,8 +504,8 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         history5, _ = proc5.communicate(bind_script, timeout=180)
         self.assertEqual(proc5.returncode, 0, history5[-3000:])
         self.assertIn(
-            'use trade-bind <snapshot-path> [<level> <seed> [<merchant>]]',
-            history5)
+            'use trade-bind <snapshot-path> '
+            '[<level> <seed> [<merchant>] | <merchant>]', history5)
         self.assertIn(
             'Bound generated merchant ledger: revision=0 '
             'merchant=L0.P662_potiontraider1 buyer_wallet=1000 '
@@ -514,6 +513,84 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn(
             'PORT_ONLY generated merchant purchase: instance=9 '
             'ref=939 x1 for 175.', history5)
+
+    def test_p662_save_derived_snapshot_and_terminal(self):
+        # Visited-level P662 stock from slot8's L1_2 chunk: 17 records,
+        # wallet 815, four singletons. Two POT records carry a
+        # second modifier amount of 0xFFFFFFFF (decoded as-is; their
+        # quotes refuse by the wallet-field guard), the plain recipe
+        # and rag instances quote cleanly.
+        from replay.save_merchant import snapshot_from_save
+        from replay.trade_snapshot import (
+            P662_INVENTORY_REFERENCE, P662_MERCHANT_PERSON_ID,
+            P662_MERCHANT_POSITION, P662_SELLER_OWNER_KEY)
+        snap = snapshot_from_save(
+            _save('slot8.sav'),
+            merchant_person_id=P662_MERCHANT_PERSON_ID,
+            merchant_position=P662_MERCHANT_POSITION,
+            inventory_reference=P662_INVENTORY_REFERENCE,
+            seller_owner_key=P662_SELLER_OWNER_KEY)
+        self.assertEqual(snap.seller.money, 815)
+        self.assertEqual(
+            [(i.instance_id, i.technical_name, i.reference)
+             for i in snap.instances],
+            [(46, 'POT_1_00_3', 929), (47, 'POT_1_00_7', 933),
+             (59, 'RCP_2_0_15', 1407), (60, 'RGT_1_0_1', 437)])
+        self.assertIn(
+            'records=17', dict(snap.provenance)['save_person_inventory'])
+        self.assertNotIn('native_price_evaluation',
+                         dict(snap.provenance))
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot8-copy.sav'
+        save_copy.write_bytes(_save('slot8.sav'))
+        loaded = load_trade_snapshot(
+            save_copy, generation_merchant='p662')
+        self.assertEqual(loaded.seller.money, 815)
+        self.assertEqual(len(loaded.instances), 4)
+        checkpoint = out_dir / 'p662-save-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        script = '\n'.join([
+            'choose 1', 'choose 1', 'choose 1',
+            'travel l1_2 tg_exit_L1_2.scr',
+            'speaker 155 123', 'choose 1',
+            'trade-quote 60', 'trade-buy 60', 'trade-state',
+            'save ' + str(checkpoint), 'quit', '',
+        ])
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--level', 'l1_3', '--x', '284', '--y', '68',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-merchant', 'p662'],
+            cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True)
+        history, _ = proc.communicate(script, timeout=180)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Bound captured merchant ledger: revision=0 '
+            'merchant=L0.P662_potiontraider1 buyer_wallet=1000 '
+            'seller_wallet=815.', history)
+        self.assertIn('unit_price=25 total=25 Hero_wallet=1000', history)
+        self.assertIn(
+            'PORT_ONLY captured merchant purchase: instance=60 '
+            'ref=437 x1 for 25.', history)
+        self.assertIn('Wallets: Hero 1000->975; merchant 815->840.',
+                      history)
+        wallets_line = next(line for line in history.splitlines()
+                            if 'Wallets: Hero 1000->975' in line)
+        self.assertNotIn('approximate', wallets_line)
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True)
+        history2, _ = proc2.communicate('trade-state\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('revision=1 merchant=L0.P662_potiontraider1',
+                      history2)
+        self.assertIn('merchant owner=140 wallet=840', history2)
 
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(

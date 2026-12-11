@@ -340,7 +340,8 @@ class TradeSnapshot:
                    and position == P662_MERCHANT_POSITION
                    and inventory_ref == P662_INVENTORY_REFERENCE
                    and seller.owner_key == P662_SELLER_OWNER_KEY
-                   and 'generated_first_entry' in source)
+                   and ('generated_first_entry' in source
+                        or 'save_person_inventory' in source))
         if buyer.owner_key != TRADE_BUYER_OWNER_KEY \
                 or not (gryn_id or p662_id):
             raise TradeSnapshotError(
