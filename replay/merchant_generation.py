@@ -142,6 +142,10 @@ class ItemTemplate:
     cap: int | None = None
     flags: int = 0
     existing_mod_field: int = 0
+    # Itemclass name for loader-default candidate pools ('' = no scr
+    # class for this item; native kind key is the .itm hdr0 index,
+    # cloned into item+8 and passed to the specials manager).
+    itemclass: str | None = None
     # sub_14047284 inputs: item-template special candidates (item+0x4C
     # list) and the manager's kind-valid special set for filtering.
     # None = source not wired (selection unresolved, no draws consumed).
@@ -502,9 +506,11 @@ def generate_stock_from_inv(parsed, level: int, rng, templates, *,
     """Full loader call over a `parse_inv` result (rows + header).
 
     Templates without wired special inputs get loader defaults: the
-    base pool 0..57 filtered by the `kind` itemclass list (ascending
-    order preserved) as candidates, that list as valid_specials, and
-    all parsed special templates. The native per-item candidate clone
+    base pool 0..57 filtered by the template's itemclass list
+    (ascending order preserved) as candidates, that list as
+    valid_specials, and all parsed special templates. A template's
+    `itemclass` overrides the `kind` parameter; '' means no scr
+    class (empty pool). The native per-item candidate clone
     (item+0x48/+0x4C via the Server create path) is not traced; this
     default models the inv008 loader pool explicitly.
     """
@@ -512,14 +518,16 @@ def generate_stock_from_inv(parsed, level: int, rng, templates, *,
     if special_data is None:
         special_data = load_special_data()
     all_templates, itemclasses = special_data
-    kind_ids = itemclasses[kind]
-    pool = filtered_candidate_pool(all_templates, kind_ids)
     effective = {}
     for tech, tmpl in templates.items():
         if (tmpl.special_candidates is None and tmpl.valid_specials is None
                 and tmpl.special_templates is None):
+            kind_name = tmpl.itemclass if tmpl.itemclass is not None else kind
+            kind_ids = itemclasses.get(kind_name, ()) if kind_name else ()
             tmpl = replace(
-                tmpl, special_candidates=pool,
+                tmpl,
+                special_candidates=filtered_candidate_pool(
+                    all_templates, kind_ids),
                 valid_specials=frozenset(kind_ids),
                 special_templates=all_templates)
         effective[tech] = tmpl

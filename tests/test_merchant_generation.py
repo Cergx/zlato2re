@@ -32,6 +32,17 @@ def row(tech='AXE_2_1_1', nums=(1, 10, 50, 1, 3)):
 
 PLAIN = {'AXE_2_1_1': ItemTemplate(cap=None, flags=0)}
 
+# .itm hdr0 (save 'kind') -> scr itemclass name. 0-7 follow scr section
+# order; 11-17 follow lit-name semantics (helm/armour/shield/leggings/
+# bracelet/amulet/ring); hdr0 8/9/10 (ammo/bolts/arrows) and >=18 have
+# no scr class.
+HDR0_CLASS = {
+    0: 'T_SWORD', 1: 'T_AXE', 2: 'T_SPEAR', 3: 'T_BOW', 4: 'T_CROSSBOW',
+    5: 'T_HANDGUNS', 6: 'T_CROSIER', 7: 'T_MACE', 11: 'T_HELM',
+    12: 'T_ARMOUR', 13: 'T_SHIELD', 14: 'T_ELBARMS', 15: 'T_BRACELET',
+    16: 'T_AMULET', 17: 'T_RING',
+}
+
 
 class MerchantGenerationTest(unittest.TestCase):
     def test_rand_core_seed1_sequence(self):
@@ -349,14 +360,14 @@ class MerchantGenerationTest(unittest.TestCase):
         self.assertEqual(rng.draws, 40)
 
     def test_inv008_full_stock_regression(self):
-        """Full inv008 run as regression. Named gaps (not fully-sourced
-        stock): kind='T_AXE' pool applied to all rows incl. money and
-        materials (per-tech itemclass mapping is the first missing
-        field); cap=hdr2 is a hypothesis (61/70 slot8 records sit
-        exactly at hdr2, the rest below — inequality plus saturation,
-        not an instruction-traced field); flags=hdr1&~0x80 is
-        join-exact 70/70. level=10 and MsvcRand(3) are chosen control
-        inputs, not native entry values."""
+        """Full inv008 run as regression. Per-tech kind comes from the
+        .itm hdr0 index (save 'kind' field; native [item+8] passed to
+        the manager filter): scr order for 0-7, lit-name semantics for
+        11-17, no scr class otherwise. Remaining gaps: cap=hdr2 is a
+        hypothesis (61/70 slot8 records sit exactly at hdr2, the rest
+        below — not instruction-traced); the per-item candidate clone
+        is modelled by the kind pool. level=10 and MsvcRand(3) are
+        chosen control inputs, not native entry values."""
         from automation.host_paths import resolve_host_path
         from replay.inv_reader import parse_inv
         from replay.item_catalog import parse_tag4_item_record
@@ -382,11 +393,13 @@ class MerchantGenerationTest(unittest.TestCase):
                 continue
             uids = tech_to_uid[tech]
             self.assertEqual(len(uids), 1)
-            _h0, h1, h2 = parse_tag4_item_record(
+            h0, h1, h2 = parse_tag4_item_record(
                 items_pak.read('items\\data\\%d.itm' % uids[0])
             )['unresolved_header']
             # flags = hdr1 & ~0x80 (join-exact 70/70); cap = hdr2 (hypothesis).
-            templates[tech] = ItemTemplate(cap=h2, flags=h1 & ~0x80)
+            templates[tech] = ItemTemplate(
+                cap=h2, flags=h1 & ~0x80,
+                itemclass=HDR0_CLASS.get(h0, ''))
         self.assertEqual(len(templates), 568)
         runs = []
         for _ in range(2):
@@ -396,16 +409,65 @@ class MerchantGenerationTest(unittest.TestCase):
             runs.append((out, rng.state, rng.draws))
         self.assertEqual(runs[0], runs[1])
         out, state, draws = runs[0]
-        self.assertEqual(len(out), 143)
-        self.assertEqual(draws, 2286)
-        self.assertEqual(state, 3134532785)
+        self.assertEqual(len(out), 138)
+        self.assertEqual(draws, 2361)
+        self.assertEqual(state, 2761097202)
         self.assertEqual((out[0].tech, out[0].amount), ('MON_1_0_1', 642))
-        self.assertEqual((out[-1].tech, out[-1].amount), ('MON_1_0_1', 649))
+        self.assertEqual((out[-1].tech, out[-1].amount), ('RCP_1_0_227', 1))
         self.assertTrue(all(not o.mods_unresolved for o in out))
         modded = [o for o in out if o.mod_records]
-        self.assertEqual(len(modded), 42)
+        self.assertEqual(len(modded), 44)
         self.assertEqual(modded[0].tech, 'AXE_1_02_1')
         self.assertEqual(modded[0].mod_records, ((8, 1, 65, 0, 0),))
+
+    def test_per_kind_controls_axe_money_material(self):
+        from automation.host_paths import resolve_host_path
+        from replay.inv_reader import parse_inv
+        from replay.item_catalog import parse_tag4_item_record
+        from replay.item_labels import load_item_labels
+        from replay.pak_reader import Pak
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        sp = Pak(os.path.join(base, 'scripts.pak'))
+        items_pak = Pak(os.path.join(base, 'items.pak'))
+        parsed = parse_inv(
+            sp.read('scripts\\inventory\\inv008_weapon_trader.inv'))
+        source = sp.read(
+            'scripts\\item_class_specials\\specials.scr').decode('cp1251')
+        special_data = (parse_special_templates(source),
+                        parse_itemclass_specials(source))
+        tech_to_uid = {}
+        for uid, v in load_item_labels().items():
+            tech_to_uid.setdefault(v['tech'], []).append(uid)
+
+        def resource_template(tech):
+            uid = tech_to_uid[tech][0]
+            h0, h1, h2 = parse_tag4_item_record(
+                items_pak.read('items\\data\\%d.itm' % uid)
+            )['unresolved_header']
+            return ItemTemplate(cap=h2, flags=h1 & ~0x80,
+                                itemclass=HDR0_CLASS.get(h0, ''))
+
+        def single(tech):
+            rowitem = [r for r in parsed['items'] if r['id'] == tech][0]
+            rng = MsvcRand(3)
+            out = generate_stock_from_inv(
+                {'header': parsed['header'], 'items': [rowitem]}, 10, rng,
+                {tech: resource_template(tech)},
+                special_data=special_data)
+            return out, rng
+
+        out, rng = single('AXE_2_1_1')
+        self.assertEqual(out[0].mod_records,
+                         ((27, 2, 65, 0, 0), (38, 2, 65, 0, 0)))
+        self.assertEqual((rng.draws, rng.state), (37, 1951609278))
+        out, rng = single('MON_1_0_1')
+        self.assertEqual(
+            [(o.tech, o.amount, o.mod_records) for o in out],
+            [('MON_1_0_1', 642, ())])
+        self.assertEqual((rng.draws, rng.state), (4, 2743275959))
+        out, rng = single('MAT_1_7_1')
+        self.assertEqual(out, [])
+        self.assertEqual((rng.draws, rng.state), (3, 2756632324))
 
 
 if __name__ == '__main__':
