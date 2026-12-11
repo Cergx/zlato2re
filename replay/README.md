@@ -461,6 +461,18 @@ committed overrides and quest requests, the Hero owner and the purchased
 ledger before any page opens; earlier schema-33 and walker profiles keep
 their existing readers unchanged.
 
+The captured ledger qualifies exactly one instance (325): `--trade-snapshot`
+arms it at launch and it binds automatically at the closed trade boundary
+only when the live scene (`l1_2`/`RL_5`), target and the preview's
+person/position/inventory reference match the snapshot pins. A general
+merchant assortment is still missing its input: the preview's packaged
+`.inv` rows are template rows (identity and numeric ranges), not current
+stock. Qualifying other instances needs the live per-merchant stock state
+— current instance ids, amounts, durability and modifiers for this scene
+and save state, read from the native trade inventory container or proven
+by a native stock-generation rule. Until that input exists, every other
+row stays a preview row, never an offer.
+
 ### Calculated earned-Hero inventory inspection (PORT_ONLY)
 
 At the ordinary `l10_1` `(210,125)` commander page, the authored reply `7629`

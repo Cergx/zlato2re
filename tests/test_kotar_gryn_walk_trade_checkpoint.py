@@ -39,18 +39,24 @@ class KotarGrynWalkTradeCheckpointTest(unittest.TestCase):
         try:
             # Writer: --walk from Kotar, buy at Gryn, walk to the priest, save.
             writer = _run_child(
-                ['--walk', '--level', 'l1_3', '--x', '284', '--y', '68'],
+                ['--walk', '--level', 'l1_3', '--x', '284', '--y', '68',
+                 '--trade-snapshot', SNAPSHOT],
                 ['open', 'choose 1', 'choose 1', 'choose 1',
                  'exit-select tg_exit_L1_2.scr 28 2935',
                  'go L1_2.P388_Kojemyaka',
-                 'open', 'choose 2', 'choose 1',
-                 'trade-bind ' + SNAPSHOT,
+                 'open', 'trade-quote 325', 'choose 2', 'choose 1',
+                 'trade-quote 325',
                  'trade-buy 325',
                  'go L0.P741_priest1',
                  'save ' + save_rel,
                  'quit'])
             wout = writer.stdout
             self.assertEqual(writer.returncode, 0, writer.stderr[-2000:])
+            self.assertEqual(wout.count(b'no captured trade snapshot is loaded'), 1)
+            self.assertIn(b'Bound captured Gryn ledger: revision=0 '
+                          b'merchant=L1_2.P388_Kojemyaka buyer_wallet=1000 '
+                          b'seller_wallet=822.', wout)
+            self.assertIn(b'unit_price=280 total=280 Hero_wallet=1000', wout)
             self.assertIn(b'Wallets: Hero 1000->720; Gryn 822->1102.', wout)
             endpoint = re.search(
                 rb'Arrived: speaker=L0\.P741_priest1 source=\d+,\d+ '

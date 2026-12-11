@@ -193,6 +193,11 @@ class PlacedSession:
         self.trade_market_initial = None
         self.trade_market = None
         self.trade_receipt = None
+        # A CLI-armed captured ledger binds automatically at the first closed
+        # trade boundary whose scene and merchant identity match it.
+        self.trade_snapshot_pending = None
+        self.trade_auto_bound = False
+        self.trade_auto_bind_refusal = None
         self.last_reply = None
         self.published = None          # (phrase_key, reply_keys) after publication
         self.last_clear_header = None  # the Client-shaped retirement record
@@ -360,6 +365,10 @@ class PlacedSession:
             seen[key] = shaped
         return {key: value for key, value in seen.items()
                 if key not in duplicated and value}
+
+    def _after_trade_preview_published(self):
+        """Subclass hook fired after a trade preview is installed."""
+        return None
 
     def _trade_preview(self, candidate):
         """The read-only inventory resource bound to THIS page's placed person.
@@ -2648,6 +2657,8 @@ class PlacedSession:
         self.trade_preview = None
         self.trade_market = self.trade_market_initial
         self.trade_receipt = None
+        self.trade_auto_bound = False
+        self.trade_auto_bind_refusal = None
         self.published = fresh.published
         self.last_clear_header = fresh.last_clear_header
         return self.view if self.view is not None else self.closed_view
@@ -2981,6 +2992,7 @@ class PlacedSession:
             self.policy_result = policy_result
             self.closed_view = candidate
             self.trade_preview = preview
+            self._after_trade_preview_published()
             self._install_calculated_close(calculated)
             return candidate
         if candidate.get('party_commands') or candidate.get('ally_policy_commands'):
@@ -3085,6 +3097,7 @@ class PlacedSession:
             self.view = None
             self.closed_view = candidate
             self.trade_preview = preview
+            self._after_trade_preview_published()
         else:
             self.view = self._publish(candidate)
             self.trade_preview = None

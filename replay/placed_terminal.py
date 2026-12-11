@@ -174,6 +174,52 @@ class PlacedTerminalSession(PlacedSession):
         self.trade_market_initial = snapshot
         self.trade_market = snapshot
         self.trade_receipt = None
+        self.trade_snapshot_pending = None
+
+    def arm_trade_snapshot(self, snapshot):
+        """Arm one captured Gryn ledger to bind at its matching trade boundary.
+
+        The snapshot pins are validated now; the live scene/merchant identity
+        is validated again when the trade preview publishes, so a route that
+        starts elsewhere (Kotar, walking) needs no manual trade-bind.
+        """
+        if not isinstance(snapshot, TradeSnapshot):
+            raise PlacedSessionRefused('trade snapshot has an unsupported type')
+        if (snapshot.merchant_person_id != TRADE_MERCHANT_PERSON_ID
+                or snapshot.merchant_position != TRADE_MERCHANT_POSITION
+                or snapshot.inventory_reference != TRADE_INVENTORY_REFERENCE
+                or snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
+                or snapshot.seller.owner_key != TRADE_SELLER_OWNER_KEY
+                or len(snapshot.instances) != 1):
+            raise PlacedSessionRefused(
+                'trade snapshot is not the bounded L1_2 Gryn purchase capture')
+        if (self.trade_market_initial is not None
+                or self.trade_snapshot_pending is not None):
+            raise PlacedSessionRefused(
+                'trade snapshot cannot replace a market or walking session')
+        self.trade_snapshot_pending = snapshot
+
+    def _after_trade_preview_published(self):
+        pending = self.trade_snapshot_pending
+        preview = self.trade_preview
+        if (pending is None or preview is None
+                or self.trade_market_initial is not None):
+            return
+        if (self.level.casefold() != 'l1_2'
+                or tuple(self.target) != TRADE_MERCHANT_POSITION
+                or self.area_key != 'RL_5'
+                or preview.get('person_id') != pending.merchant_person_id
+                or tuple(preview.get('position') or ())
+                != pending.merchant_position
+                or preview.get('inventory_reference')
+                != pending.inventory_reference):
+            return
+        try:
+            self.attach_trade_snapshot(pending)
+        except PlacedSessionRefused as exc:
+            self.trade_auto_bind_refusal = str(exc)
+            return
+        self.trade_auto_bound = True
 
     @staticmethod
     def _trade_owner_reference_counts(owner):
@@ -558,6 +604,18 @@ class PlacedTerminalSession(PlacedSession):
                 except (OSError, ValueError, KeyError, TypeError) as exc:
                     print('Trade preview failed after the close: %s' % exc,
                           file=stream)
+            if getattr(self, 'trade_auto_bound', False):
+                self.trade_auto_bound = False
+                print('Bound captured Gryn ledger: revision=%d merchant=%s '
+                      'buyer_wallet=%d seller_wallet=%d.'
+                      % (self.trade_market.revision,
+                         self.trade_market.merchant_person_id,
+                         self.trade_market.buyer.money,
+                         self.trade_market.seller.money), file=stream)
+            elif getattr(self, 'trade_auto_bind_refusal', None):
+                print('Trade auto-bind refused: %s; captured ledger not '
+                      'bound.' % self.trade_auto_bind_refusal, file=stream)
+                self.trade_auto_bind_refusal = None
         elif self.view is None:
             print('Closed without a page (%s); the shared delivery is '
                   'retired.' % result.get('kind'), file=stream)
@@ -1559,7 +1617,9 @@ class PlacedTerminalSession(PlacedSession):
               'a current matching preview; it refuses on an open page or '
               'without a preview. In walk mode it binds only at that same '
               'closed boundary (never pre-input); saving there writes the '
-              'walk trade checkpoint carrying walker position and scene.', file=stream)
+              'walk trade checkpoint carrying walker position and scene. '
+              'With --trade-snapshot the same ledger binds automatically at '
+              'that boundary for the pinned L1_2 Gryn identity.', file=stream)
         print('restart is accepted only at a closed boundary: it discards live '
               'progress, accepts a fresh opening at the invocation level/target '
               'and leaves the checkpoint path and file bytes untouched.',
@@ -5807,13 +5867,13 @@ def main(argv=None):
     parser.add_argument('--resume-checkpoint', default=None,
                         help='consume this checkpoint before publishing any page')
     parser.add_argument('--trade-snapshot', default=None,
-                        help='bind the bounded captured Gryn purchase ledger')
+                        help='arm the bounded captured Gryn ledger to bind '
+                             'automatically at its closed trade boundary')
     parser.add_argument('--walk', action='store_true',
                         help='opt-in PORT_ONLY walking/proximity mode')
     args = parser.parse_args(argv)
-    if args.trade_snapshot and (args.resume_checkpoint or args.walk):
-        parser.error('--trade-snapshot cannot be combined with --resume-checkpoint '
-                     'or --walk')
+    if args.trade_snapshot and args.resume_checkpoint:
+        parser.error('--trade-snapshot cannot be combined with --resume-checkpoint')
     explicit_context = any(
         value is not None for value in
         (args.level, args.x, args.y, args.area_key))
@@ -5897,7 +5957,7 @@ def main(argv=None):
         session.checkpoint_path = args.checkpoint_path
         if args.trade_snapshot:
             snapshot_path = placed_checkpoint.resolve_path(args.trade_snapshot)
-            session.attach_trade_snapshot(
+            session.arm_trade_snapshot(
                 TradeSnapshot.from_path(snapshot_path))
     except (OSError, ValueError, KeyError, DialogueEntryError,
             PlacedSessionRefused, placed_checkpoint.PlacedCheckpointError) as exc:

@@ -18,13 +18,12 @@ class KotarGrynWalkPurchaseTest(unittest.TestCase):
         save_rel = (Path(tmpdir).relative_to(ROOT)
                     / 'walk-post-axe.sav.json').as_posix()
         script = '\n'.join([
-            # Pre-input bind in walk mode stays refused (identity first).
-            'trade-bind ' + SNAPSHOT,
+            # Armed at launch; nothing binds before the Gryn trade boundary.
+            'trade-quote 325',
             'open', 'choose 1', 'choose 1', 'choose 1',
             'exit-select tg_exit_L1_2.scr 28 2935',
             'go L1_2.P388_Kojemyaka',
             'open', 'choose 2', 'choose 1',
-            'trade-bind ' + SNAPSHOT,
             'trade-quote 325',
             'trade-buy 325',
             'trade-state',
@@ -40,17 +39,16 @@ class KotarGrynWalkPurchaseTest(unittest.TestCase):
         try:
             child = subprocess.run(
                 [sys.executable, '-B', '-m', 'replay.placed_terminal',
-                 '--walk', '--level', 'l1_3', '--x', '284', '--y', '68'],
+                 '--walk', '--level', 'l1_3', '--x', '284', '--y', '68',
+                 '--trade-snapshot', SNAPSHOT],
                 input=script, stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE, cwd=str(ROOT), timeout=600)
             out = child.stdout
             self.assertEqual(child.returncode, 0, child.stderr[-2000:])
             self.assertNotIn(b'Traceback', child.stderr)
 
-            # Early bind refused; the closed-boundary bind succeeds.
-            self.assertEqual(out.count(b'Refused: trade bind failed'), 1)
-            self.assertIn(b'trade bind failed: trade snapshot is not the '
-                          b'bounded L1_2 Gryn purchase capture', out)
+            # Early quote refused; the closed-boundary auto-bind succeeds.
+            self.assertEqual(out.count(b'no captured trade snapshot is loaded'), 1)
             self.assertIn(b'Exit handoff: L1_2 entry=L1_2_e_L1_3 x=309 y=51 '
                           b'direction=3', out)
             self.assertIn(b'Arrived: speaker=L1_2.P388_Kojemyaka', out)
