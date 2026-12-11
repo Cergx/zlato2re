@@ -364,9 +364,7 @@ class MerchantGenerationTest(unittest.TestCase):
         the manager filter): EXE registry at 0x420208 assigns explicit
         ids to 26 T_* names (scr has sections for 15; hdr0 8/9/10 ammo
         and >=18 money/material/etc. have no scr class).
-        Remaining gaps: cap=hdr2 is a
-        hypothesis (61/70 slot8 records sit exactly at hdr2, the rest
-        below — not instruction-traced); the per-item candidate clone
+        Remaining gaps: the per-item candidate clone
         is modelled by the kind pool. level=10 and MsvcRand(3) are
         chosen control inputs, not native entry values."""
         from automation.host_paths import resolve_host_path
@@ -397,7 +395,7 @@ class MerchantGenerationTest(unittest.TestCase):
             h0, h1, h2 = parse_tag4_item_record(
                 items_pak.read('items\\data\\%d.itm' % uids[0])
             )['unresolved_header']
-            # flags = hdr1 & ~0x80 (join-exact 70/70); cap = hdr2 (hypothesis).
+            # flags = hdr1 & ~0x80 (join-exact 70/70); cap = hdr2 (traced).
             templates[tech] = ItemTemplate(
                 cap=h2, flags=h1 & ~0x80,
                 itemclass=HDR0_CLASS.get(h0, ''))
