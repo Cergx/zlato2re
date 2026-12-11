@@ -318,6 +318,7 @@ class TestC395DestinationContext(unittest.TestCase):
             payload = (resolve_host_path('authoritative_zlato2')
                        / 'Saves' / snapshot['file_name']).read_bytes()
             case.assertEqual(pinned, hashlib.sha256(payload).hexdigest())
+            case.assertEqual(snapshot['session']['random_seed'], 12345)
             case.assertEqual(page['person_id'], 'L3_1.P333_Shantagist1')
             case.assertEqual(page['reply_keys'][1], 10721)
             press_digit(root, '2')

@@ -710,6 +710,29 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertIn('use route <speaker-id>', text)
         self.assertIn('is not present in the current level', text)
 
+    def test_walk_route_and_go_by_coordinates(self):
+        # Coordinate forms plan to the unique packaged speaker at the
+        # cell; rendering is byte-compatible with the id form apart
+        # from the speaker label. Ambiguous-id speakers (P711) are
+        # covered end-to-end in the generation walk loop test.
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.walk_enable()
+        by_id = session.walk_route('L10.P540_Turbernian_Commander')
+        by_cell = session.walk_route_at(210, 125)
+        self.assertEqual(by_cell.splitlines()[1:], by_id.splitlines()[1:])
+        self.assertIn('speaker=L10.P540_Turbernian_Commander@210,125 '
+                      'packaged=210,125', by_cell.splitlines()[0])
+        self.assertIn('PORT_ONLY footprint-only',
+                      by_cell.splitlines()[0])
+        self.assertEqual((session.walker.x, session.walker.y),
+                         (2400, 1125))
+        code, text = _run(session, 'route 210 125\ngo 210 125\n'
+                                  'route 9999 9999\ngo 9999 9999\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Arrived: speaker='
+                      'L10.P540_Turbernian_Commander@210,125', text)
+        self.assertEqual(text.count('no packaged speaker at 9999,9999'), 2)
+
     def test_walk_optional_count_runs_bounded_same_player_steps(self):
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
         session.walk_enable()
