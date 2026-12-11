@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from replay.merchant_generation import (  # noqa: E402
-    ItemTemplate, MsvcRand, chance_roll, generate_first_pass, qty_roll)
+    ItemTemplate, MsvcRand, chance_roll, generate_first_pass,
+    generate_stock, qty_roll)
 
 
 class ScriptedRand:
@@ -164,6 +165,31 @@ class MerchantGenerationTest(unittest.TestCase):
         rng = ScriptedRand([0, 0])
         out = generate_first_pass(axes, 10, rng, PLAIN)
         self.assertEqual([(o.amount, o.condition) for o in out], [(1, 100)])
+
+    def test_generate_stock_roll_order_across_passes(self):
+        templates = {
+            'AXE_2_1_1': ItemTemplate(cap=None, flags=0),
+            'ZERO_1': ItemTemplate(cap=None, flags=4),
+        }
+        rows = [row(nums=(1, 10, 100, 1, 3)),
+                row('ZERO_1', nums=(1, 10, 0, 2, 4))]
+        # Draws in order: prologue thr=0.5 r=0; pass1 AXE chance100 r=0,
+        # qty r=32767 -> 3; pass1 ZERO thr=0 fails with no draw;
+        # pass2 AXE thr=(100*0.01)/50=0.02 r=32767 fails;
+        # pass2 ZERO chance==0 spawns unconditionally, qty=max=4, no rolls.
+        rng = ScriptedRand([0, 0, 32767, 32767])
+        out = generate_stock(rows, 5, rng, templates, entry_threshold=0.5,
+                             entry_bypass=True, pass2_chance_divisor=50.0)
+        self.assertEqual([(o.tech, o.amount, o.mod_attempts) for o in out],
+                         [('AXE_2_1_1', 3, 0), ('ZERO_1', 4, 0)])
+        self.assertEqual(rng.draws, 4)
+        self.assertEqual(rng.values, [])
+        # Failing entry roll without bypass aborts before both passes.
+        rng = ScriptedRand([32767])
+        out = generate_stock(rows, 5, rng, templates, entry_threshold=0.5,
+                             entry_bypass=False, pass2_chance_divisor=50.0)
+        self.assertEqual(out, [])
+        self.assertEqual(rng.draws, 1)
 
 
 if __name__ == '__main__':
