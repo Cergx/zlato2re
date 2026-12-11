@@ -429,6 +429,56 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Hero owner=171 wallet=825', history2)
         self.assertIn('merchant owner=140 wallet=817', history2)
         self.assertIn('reference=939 amount=1', history2)
+        # Walk mode: same merchant binds at its boundary and the
+        # schema-34 walker checkpoint (target = market position)
+        # resumes the purchase.
+        walk_checkpoint = out_dir / 'p662-walk-checkpoint.json'
+        walk_checkpoint.unlink(missing_ok=True)
+        walk_script = '\n'.join([
+            'trade-quote 9',
+            'open', 'choose 1', 'choose 1', 'choose 1',
+            'exit-select tg_exit_L1_2.scr 28 2935',
+            'go L0.P662_potiontraider1',
+            'open', 'choose 1',
+            'trade-quote 9', 'trade-buy 9', 'trade-state',
+            'inventory', 'save ' + str(walk_checkpoint), 'quit', '',
+        ])
+        proc3 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l1_3', '--x', '284', '--y', '68',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p662'],
+            cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True)
+        history3, _ = proc3.communicate(walk_script, timeout=300)
+        self.assertEqual(proc3.returncode, 0, history3[-3000:])
+        self.assertEqual(
+            history3.count('no captured trade snapshot is loaded'), 1)
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P662_potiontraider1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).', history3)
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=939 x1 for 175.', history3)
+        self.assertTrue(walk_checkpoint.exists())
+        proc4 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--resume-checkpoint', str(walk_checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True)
+        history4, _ = proc4.communicate('trade-state\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc4.returncode, 0, history4[-3000:])
+        self.assertIn(
+            'Trade ledger (PORT_ONLY, generated merchant session;',
+            history4)
+        self.assertIn('revision=1 merchant=L0.P662_potiontraider1',
+                      history4)
+        self.assertIn('Hero owner=171 wallet=825', history4)
+        self.assertIn('merchant owner=140 wallet=817', history4)
 
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(

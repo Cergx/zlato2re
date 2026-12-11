@@ -933,11 +933,14 @@ def _walk_trade_entry_block(entry):
 
 
 def _walk_trade_walker_block(walker):
+    from replay.trade_snapshot import (
+        P662_MERCHANT_POSITION, TRADE_MERCHANT_POSITION)
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('walk trade walker must be an object')
     _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    targets = [list(TRADE_MERCHANT_POSITION), list(P662_MERCHANT_POSITION)]
     if (walker['level'] != 'l1_2'
-            or list(walker['target']) != [238, 266]
+            or list(walker['target']) not in targets
             or not isinstance(walker['start'], (list, tuple))
             or len(walker['start']) != 2
             or not all(isinstance(v, int) and not isinstance(v, bool)
@@ -950,8 +953,8 @@ def _walk_trade_walker_block(walker):
     start = [int(walker['start'][0]), int(walker['start'][1])]
     if ((x - start[0]) % 12 or (y - start[1]) % 12):
         raise PlacedCheckpointError('walk trade walker is off the 12px lattice')
-    return {'level': 'l1_2', 'target': [238, 266], 'start': start,
-            'x': x, 'y': y, 'step': 12}
+    return {'level': 'l1_2', 'target': list(walker['target']),
+            'start': start, 'x': x, 'y': y, 'step': 12}
 
 
 def _walk_trade_base_payload(document):
