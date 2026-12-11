@@ -1581,7 +1581,7 @@ class PlacedTerminalSession(PlacedSession):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level> [<script-name>], speakers, speaker <x> <y>, inventory, '
               'item <kind> <reference>, trade-find <technical-key>, trade-page <n>, trade-row <n>, '
-              'trade-bind <snapshot-path> [<level> <seed>], trade-state, trade-quote <captured-instance-id>, '
+              'trade-bind <snapshot-path> [<level> <seed> [<merchant>]], trade-state, trade-quote <captured-instance-id>, '
               'trade-buy <captured-instance-id>, party, owners, atlas, '
               'restart, save [<path>], checkpoint-info, diary, quest-requests, '
               'load <path>, choose <n>, speaker <person-id>, '
@@ -1667,7 +1667,7 @@ class PlacedTerminalSession(PlacedSession):
               'and only the qualified captured pair or a generated '
               'first-entry ledger (seller wallet approximate) is admitted.',
               file=stream)
-        print('trade-bind <snapshot-path> [<level> <seed>] loads the same '
+        print('trade-bind <snapshot-path> [<level> <seed> [<merchant>]] loads the same '
               'captured or generated ledger mid-session, but only at the '
               'closed Gryn trade boundary with a current matching preview; '
               'it refuses on an open page or without a preview. The optional '
@@ -5339,17 +5339,23 @@ class PlacedTerminalSession(PlacedSession):
                 path = command[len('trade-bind'):].strip()
                 generation_level = None
                 generation_seed = None
+                generation_merchant = 'gryn'
                 if len(path) >= 2 and path[0] == path[-1] \
                         and path[0] in ('"', "'"):
                     path = path[1:-1]
                 elif path:
                     parts = path.split()
-                    if len(parts) == 3:
+                    if len(parts) in (3, 4):
                         try:
                             generation_level = int(parts[1], 10)
                             generation_seed = int(parts[2], 10)
                         except ValueError:
                             parts = []
+                        if parts and len(parts) == 4:
+                            if parts[3] in ('gryn', 'p662'):
+                                generation_merchant = parts[3]
+                            else:
+                                parts = []
                         path = parts[0] if parts else ''
                     elif len(parts) == 1:
                         path = parts[0]
@@ -5357,7 +5363,8 @@ class PlacedTerminalSession(PlacedSession):
                         path = ''
                 if not path:
                     print('Refused: use trade-bind <snapshot-path> '
-                          '[<level> <seed>]; state unchanged.', file=stdout)
+                          '[<level> <seed> [<merchant>]]; state unchanged.',
+                          file=stdout)
                     continue
                 try:
                     snapshot_path = placed_checkpoint.resolve_path(path)
@@ -5365,7 +5372,8 @@ class PlacedTerminalSession(PlacedSession):
                     self.attach_trade_snapshot(load_trade_snapshot(
                         snapshot_path,
                         generation_level=generation_level,
-                        generation_seed=generation_seed))
+                        generation_seed=generation_seed,
+                        generation_merchant=generation_merchant))
                 except (PlacedSessionRefused, TradeSnapshotError, OSError,
                         ValueError, KeyError, TypeError) as exc:
                     print('Refused: trade bind failed: %s; state unchanged.'

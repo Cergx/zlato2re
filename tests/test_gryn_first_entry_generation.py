@@ -159,8 +159,8 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Wallets: Hero 1000->888; Gryn 642->754.', history)
         self.assertIn('Gryn wallet approximate', history)
         self.assertIn(
-            'trade-bind <snapshot-path> [<level> <seed>], trade-state',
-            history)
+            'trade-bind <snapshot-path> [<level> <seed> [<merchant>]], '
+            'trade-state', history)
         self.assertIn(
             'optional level/seed pair builds first-entry stock', history)
         self.assertIn(
@@ -209,8 +209,9 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertEqual(proc3.returncode, 0, history3[-3000:])
         self.assertIn('Refused: trade bind failed:', history3)
         self.assertIn('state unchanged', history3)
-        self.assertIn('use trade-bind <snapshot-path> [<level> <seed>]',
-                      history3)
+        self.assertIn(
+            'use trade-bind <snapshot-path> [<level> <seed> [<merchant>]]',
+            history3)
         self.assertIn(
             'Bound generated Gryn ledger: revision=0 '
             'merchant=L1_2.P388_Kojemyaka buyer_wallet=1000 '
@@ -479,6 +480,33 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                       history4)
         self.assertIn('Hero owner=171 wallet=825', history4)
         self.assertIn('merchant owner=140 wallet=817', history4)
+        # Mid-session bind with the merchant token: bogus merchant
+        # refuses by usage, p662 binds at the boundary and buys.
+        proc5 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--level', 'l1_3', '--x', '284', '--y', '68'],
+            cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True)
+        bind_script = '\n'.join([
+            'choose 1', 'choose 1', 'choose 1',
+            'travel l1_2 tg_exit_L1_2.scr',
+            'speaker 155 123', 'choose 1',
+            'trade-bind ' + str(save_copy) + ' 10 3 bogus',
+            'trade-bind ' + str(save_copy) + ' 10 3 p662',
+            'trade-buy 9', 'quit', '',
+        ])
+        history5, _ = proc5.communicate(bind_script, timeout=180)
+        self.assertEqual(proc5.returncode, 0, history5[-3000:])
+        self.assertIn(
+            'use trade-bind <snapshot-path> [<level> <seed> [<merchant>]]',
+            history5)
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P662_potiontraider1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).', history5)
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=939 x1 for 175.', history5)
 
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(
