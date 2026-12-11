@@ -135,10 +135,21 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'travel l1_2 tg_exit_L1_2.scr',
             'speaker 238 266', 'choose 2', 'choose 1',
             'trade-quote 106', 'trade-buy 106', 'trade-state',
-            'inventory', 'help', 'save ' + str(checkpoint), 'quit', '',
+            'inventory', 'help', 'save ' + str(checkpoint),
+            'restart', 'trade-state', 'quit', '',
         ])
         history, _ = proc.communicate(script, timeout=180)
         self.assertEqual(proc.returncode, 0, history[-3000:])
+        # Restart rewinds the generated ledger to revision 0 (the
+        # saved checkpoint file above is untouched by restart).
+        restart_at = history.index('Saved ')
+        self.assertIn('revision=0 merchant=L1_2.P388_Kojemyaka',
+                      history[restart_at:])
+        self.assertIn(
+            'Trade ledger (PORT_ONLY, generated Gryn session;',
+            history[restart_at:])
+        self.assertIn('wallet=642 inventory=138/138',
+                      history[restart_at:])
         self.assertIn(
             'Generated offer (PORT_ONLY): instance=106 ref=824', history)
         self.assertIn('unit_price=112', history)
@@ -279,6 +290,29 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn(
             'seller wallet approximate (first generated 812 stack).',
             history2)
+
+    def test_generation_cli_flags_refuse_misuse(self):
+        # parser.error exits 2 before any session starts: generation
+        # flags require --trade-snapshot, level/seed come together,
+        # and neither combines with --resume-checkpoint.
+        def run(args):
+            return subprocess.run(
+                [sys.executable, '-m', 'replay.placed_terminal', *args],
+                cwd=str(ROOT), capture_output=True, text=True, timeout=120)
+        proc = run(['--trade-generation-level', '10',
+                    '--trade-generation-seed', '3'])
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn('require --trade-snapshot', proc.stderr)
+        proc = run(['--trade-snapshot', 'x.json',
+                    '--trade-generation-level', '10'])
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn('must be given together', proc.stderr)
+        proc = run(['--trade-snapshot', 'x.json',
+                    '--trade-generation-seed', '3',
+                    '--resume-checkpoint', 'y.json'])
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn('cannot be combined with --resume-checkpoint',
+                      proc.stderr)
 
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(
