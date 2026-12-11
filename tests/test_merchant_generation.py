@@ -176,18 +176,22 @@ class MerchantGenerationTest(unittest.TestCase):
         # Draws in order: prologue thr=0.5 r=0; pass1 AXE chance100 r=0,
         # qty r=32767 -> 3; pass1 ZERO thr=0 fails with no draw;
         # pass2 AXE thr=(100*0.01)/50=0.02 r=32767 fails;
-        # pass2 ZERO chance==0 spawns unconditionally, qty=max=4, no rolls.
-        rng = ScriptedRand([0, 0, 32767, 32767])
+        # pass2 ZERO chance==0 spawns, qty=qty_roll(ceil_trunc(2/3),
+        # ceil_trunc(4/3)) = qty_roll(1, 2) r=0 -> 1, then mod roll
+        # thr=0.45 r=32767 fails (amount==1, flags&4).
+        rng = ScriptedRand([0, 0, 32767, 32767, 0, 32767])
         out = generate_stock(rows, 5, rng, templates, entry_threshold=0.5,
-                             entry_bypass=True, pass2_chance_divisor=50.0)
+                             entry_bypass=True, pass2_chance_divisor=50.0,
+                             pass2_qty_divisor=3.0)
         self.assertEqual([(o.tech, o.amount, o.mod_attempts) for o in out],
-                         [('AXE_2_1_1', 3, 0), ('ZERO_1', 4, 0)])
-        self.assertEqual(rng.draws, 4)
+                         [('AXE_2_1_1', 3, 0), ('ZERO_1', 1, 0)])
+        self.assertEqual(rng.draws, 6)
         self.assertEqual(rng.values, [])
         # Failing entry roll without bypass aborts before both passes.
         rng = ScriptedRand([32767])
         out = generate_stock(rows, 5, rng, templates, entry_threshold=0.5,
-                             entry_bypass=False, pass2_chance_divisor=50.0)
+                             entry_bypass=False, pass2_chance_divisor=50.0,
+                             pass2_qty_divisor=3.0)
         self.assertEqual(out, [])
         self.assertEqual(rng.draws, 1)
 

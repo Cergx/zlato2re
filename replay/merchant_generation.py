@@ -37,13 +37,15 @@ only a zero row count returns early. It therefore runs at first
 creation in the same call, not only on update. Mechanics ported in
 `generate_second_pass`: same level gate; row chance == 0.0 spawns
 without a roll; otherwise one roll with
-`thr = f32((chance_f32 * 0.01) / person38_f32)`; quantity is the
-deterministic clamp result of the `0x1404b718` segment (decoded as
-max_qty for min >= 0, max > 0; that segment consumes no draw — it ends
-in `qty_roll(q, q)`) — the exact clamp stack arithmetic past the
-truncation step is not fully pinned, so max_qty is an explicit decoded
-reduction, not a live-verified value. The modifier branch mirrors the
-first pass thresholds/caps (`_mod_attempts` reused).
+`thr = f32((chance_f32 * 0.01) / person38_f32)`. Quantity (segment
+`0x1404b718`, `fld dword` 1.0f at `0x14091EE8` — not a qword load):
+ends in `qty_roll(a, b)` with `a = ceil_trunc(min_qty / d)` and
+`b = ceil_trunc(max_qty / d)`, d = f32 at person+0x3C, where
+`ceil_trunc(x) = trunc(x)` if x is integral else `trunc(x + 1)`
+(unsigned-adjusted dividends for negative ints). It draws iff b > a.
+(An earlier max_qty reduction from a qword misread of the constant is
+withdrawn.) The modifier branch mirrors the first pass
+thresholds/caps (`_mod_attempts` reused).
 
 Entry gate (prologue, before both passes): the loader always rolls
 `chance_roll(person40_f32)`; only if it fails **and** arg4 == 0 does it
@@ -206,14 +208,33 @@ def generate_first_pass(rows, level: int, rng, templates, *,
     return out
 
 
+def _ceil_trunc(x: float) -> int:
+    """Trunc toward zero, or trunc(x + 1) when x is not integral.
+
+    Mirrors the two fist/compare rounds of the `0x1404b718` segment
+    (store trunc(x); if the stored integer differs from x, store
+    trunc(x + 1) instead).
+    """
+    t = int(x)
+    return t if t == x else int(x + 1.0)
+
+
+def _pass2_qty_arg(value: int, divisor: float) -> int:
+    unsigned = value if value >= 0 else value + 2**32
+    return _ceil_trunc(unsigned / divisor)
+
+
 def generate_second_pass(rows, level: int, rng, templates, *,
                          level_offset: float = 0.0, chance_divisor,
+                         qty_divisor,
                          condition: int = 100) -> list[GeneratedInstance]:
     """Second-pass sweep (`0x1404b64c`) in the same loader call.
 
-    chance_divisor is the f32 at person+0x38 (source unresolved; required
-    explicit input — a row reaching the roll with divisor None fails
-    closed). Quantity is max_qty (decoded clamp reduction; no draw).
+    chance_divisor is the f32 at person+0x38 and qty_divisor the f32 at
+    person+0x3C (sources unresolved; required explicit inputs — a row
+    reaching either computation with a divisor of None fails closed).
+    Quantity ends in `qty_roll(_ceil_trunc(min/d), _ceil_trunc(max/d))`
+    (segment `0x1404b718`; draws iff the max arg exceeds the min arg).
     Modifier entry/thresholds mirror the first pass (branch `0x1404b9f5`).
     """
     offset = f32(level_offset)
@@ -236,7 +257,17 @@ def generate_second_pass(rows, level: int, rng, templates, *,
                 thr = f32((f32(chance_pct) * PERCENT_SCALE_F64) / divisor)
             if not chance_roll(rng, thr):
                 continue
-        remaining = max_qty
+        if qty_divisor is None:
+            raise ValueError(
+                'pass2 qty divisor (person+0x3C) is required')
+        qdiv = f32(qty_divisor)
+        if qdiv == 0.0:
+            raise ValueError(
+                'pass2 qty divisor (person+0x3C) is zero; native '
+                'indefinite-value path is not ported')
+        remaining = qty_roll(
+            rng, _pass2_qty_arg(_min_qty, qdiv),
+            _pass2_qty_arg(max_qty, qdiv))
         if remaining <= 0:
             continue
         template = templates[row['id']]
@@ -262,6 +293,7 @@ def generate_second_pass(rows, level: int, rng, templates, *,
 def generate_stock(rows, level: int, rng, templates, *,
                    entry_threshold: float, entry_bypass: bool = False,
                    level_offset: float = 0.0, pass2_chance_divisor,
+                   pass2_qty_divisor,
                    condition: int = 100) -> list[GeneratedInstance]:
     """Full loader call: prologue gate roll, first pass, second pass.
 
@@ -277,5 +309,5 @@ def generate_stock(rows, level: int, rng, templates, *,
     second = generate_second_pass(
         rows, level, rng, templates,
         level_offset=level_offset, chance_divisor=pass2_chance_divisor,
-        condition=condition)
+        qty_divisor=pass2_qty_divisor, condition=condition)
     return first + second
