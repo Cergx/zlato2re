@@ -163,7 +163,10 @@ class PlacedTerminalSession(PlacedSession):
             and snapshot.seller.owner_key == entry['seller_owner_key']
             for key, entry in MERCHANT_REGISTRY.items())
         p662_id = registry_id and (generated or save_derived)
-        if (self.level.casefold() != 'l1_2'
+        merchant_level = next(
+            (entry['level'] for entry in MERCHANT_REGISTRY.values()
+             if entry['person_id'] == snapshot.merchant_person_id), None)
+        if (self.level.casefold() != merchant_level
                 or tuple(self.target) != snapshot.merchant_position
                 or snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
                 or not (gryn_id or p662_id)
@@ -247,7 +250,10 @@ class PlacedTerminalSession(PlacedSession):
         if (pending is None or preview is None
                 or self.trade_market_initial is not None):
             return
-        if (self.level.casefold() != 'l1_2'
+        merchant_level = next(
+            (entry['level'] for entry in MERCHANT_REGISTRY.values()
+             if entry['person_id'] == pending.merchant_person_id), None)
+        if (self.level.casefold() != merchant_level
                 or tuple(self.target) != pending.merchant_position
                 or self.area_key != 'RL_5'
                 or preview.get('person_id') != pending.merchant_person_id

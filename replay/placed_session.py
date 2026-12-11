@@ -1186,13 +1186,17 @@ class PlacedSession:
         market = self.trade_market
         if (market is not None and market.revision >= 1
                 and self.trade_receipt is not None):
-            if (self.level != 'l1_2'
+            from replay.trade_snapshot import MERCHANT_REGISTRY
+            merchant_level = next(
+                (entry['level'] for entry in MERCHANT_REGISTRY.values()
+                 if entry['person_id'] == market.merchant_person_id), None)
+            if (self.level.casefold() != merchant_level
                     or tuple(self.target) != tuple(market.merchant_position)
                     or self.area_key != 'RL_5'):
                 raise PlacedSessionRefused(
-                    'the trade-purchase checkpoint supports only l1_2 '
-                    'merchants at their market position in RL_5, not %s at '
-                    '%s in %s'
+                    'the trade-purchase checkpoint supports only registry '
+                    'merchants at their market position in their level '
+                    'in RL_5, not %s at %s in %s'
                     % (self.level, list(self.target), self.area_key))
             if require_owner and (self.hero_owner is None
                                   or not self.hero_owner.current_owner.items):

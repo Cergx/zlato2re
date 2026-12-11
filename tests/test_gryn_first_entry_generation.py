@@ -830,6 +830,64 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                 'merchant owner=%d wallet=%d'
                 % (entry['seller_owner_key'], merch_after), history2, key)
 
+    def test_terminal_p55_cross_level_generated_purchase(self):
+        # First non-L1_2 merchant: registry chunk/level generalization.
+        # Save-derived decode reads slot1's L2_1 chunk directly (the
+        # slot1 hero exceeds buyer capacity, so the snapshot arm is
+        # generated from slot0 instead).
+        from replay.save_merchant import load_person_inventory
+        reference, records = load_person_inventory(
+            _save('slot1.sav'), 'L2_1', 'L2_1.P55_Korchma_Trader1',
+            'inv009_armor_trader')
+        self.assertEqual(reference, 'inv009_armor_trader')
+        self.assertEqual(len(records), 19)
+        self.assertEqual(records[0]['amount'], 4395)
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'p55-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        script = '\n'.join([
+            'choose 1', 'trade-quote 11', 'trade-buy 11',
+            'save ' + str(checkpoint), 'quit', '',
+        ])
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--level', 'l2_1', '--x', '233', '--y', '155',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p55'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate(script, timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L2_1.P55_Korchma_Trader1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).', history)
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=11 '
+            'ref=261 x1 for 450.', history)
+        self.assertIn('Wallets: Hero 1000->550; merchant 642->1092.',
+                      history)
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history2, _ = proc2.communicate('trade-state\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('revision=1 merchant=L2_1.P55_Korchma_Trader1',
+                      history2)
+        self.assertIn('Hero owner=171 wallet=550', history2)
+        self.assertIn('merchant owner=145 wallet=1092', history2)
+
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(
             _save('slot0.sav'), level=10, rng=MsvcRand(3))

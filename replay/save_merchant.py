@@ -147,7 +147,7 @@ def _technical_name(reference):
 
 def snapshot_from_save(data, *, merchant_person_id=None,
                        merchant_position=None, inventory_reference=None,
-                       seller_owner_key=None):
+                       seller_owner_key=None, chunk=_GRNY_CHUNK):
     """Build a merchant TradeSnapshot whose instances come from a .sav.
 
     Defaults are the bounded Gryn capture (axe pair current
@@ -167,7 +167,7 @@ def snapshot_from_save(data, *, merchant_person_id=None,
                 'seller owner key must be supplied for a non-Gryn merchant')
         seller_owner_key = 138
     reference, records = load_person_inventory(
-        data, _GRNY_CHUNK, person_id, inventory_ref)
+        data, chunk, person_id, inventory_ref)
     if reference != inventory_ref:
         raise SaveMerchantError(
             'person inventory reference is not the expected stock')
@@ -245,7 +245,7 @@ def snapshot_from_save(data, *, merchant_person_id=None,
         'source_artifacts': {
             'save_person_inventory': (
                 '%s %s records=%d sha256=%s' % (
-                    _GRNY_CHUNK, person_id, len(records),
+                    chunk, person_id, len(records),
                     hashlib.sha256(data).hexdigest())),
             **({'native_price_evaluation': (
                 'runs/20261210T164910Z-gryn-live-container/'
@@ -257,7 +257,7 @@ def snapshot_from_save(data, *, merchant_person_id=None,
 
 
 def generated_seller_records(data, *, level, rng, start_id=1,
-                             stem='inv008_weapon_trader'):
+                             stem='inv008_weapon_trader', chunk=_GRNY_CHUNK):
     """First-entry merchant stock records generated from an .inv stem.
 
     Default stem is Gryn's inv008; P662 uses inv019_alchemist_trader.
@@ -278,10 +278,10 @@ def generated_seller_records(data, *, level, rng, start_id=1,
         (_magic, _world), chunks = load(data)
     except SavError as exc:
         raise SaveMerchantError('save is not a readable Goldenland save') from exc
-    if any(name == _GRNY_CHUNK for name, _a, _p in chunks):
+    if any(name == chunk for name, _a, _p in chunks):
         raise SaveMerchantError(
             'save already carries %s chunk; stock is save-derived, '
-            'not generated' % _GRNY_CHUNK)
+            'not generated' % chunk)
     from automation.host_paths import resolve_host_path
     from replay.inv_reader import parse_inv
     from replay.merchant_generation import (
@@ -321,7 +321,8 @@ def generated_seller_records(data, *, level, rng, start_id=1,
 def snapshot_from_generated(data, *, level, rng, start_id=1,
                             stem='inv008_weapon_trader',
                             merchant_person_id=None, merchant_position=None,
-                            inventory_reference=None, seller_owner_key=None):
+                            inventory_reference=None, seller_owner_key=None,
+                            chunk=_GRNY_CHUNK):
     """TradeSnapshot whose seller stock is generated at first entry.
 
     Seller wallet binds the first generated reference-812 (MON_1_0_1
@@ -355,7 +356,7 @@ def snapshot_from_generated(data, *, level, rng, start_id=1,
                 'seller owner key must be supplied for a non-Gryn merchant')
         seller_owner_key = 138
     records = generated_seller_records(
-        data, level=level, rng=rng, start_id=start_id, stem=stem)
+        data, level=level, rng=rng, start_id=start_id, stem=stem, chunk=chunk)
     wallets = [r for r in records if r['reference'] == 812]
     if not wallets:
         raise SaveMerchantError(
@@ -462,7 +463,8 @@ def load_trade_snapshot(path, *, generation_level=None, generation_seed=None,
                 merchant_person_id=entry['person_id'],
                 merchant_position=entry['position'],
                 inventory_reference=entry['inventory_reference'],
-                seller_owner_key=entry['seller_owner_key'])
+                seller_owner_key=entry['seller_owner_key'],
+                chunk=entry.get('chunk', _GRNY_CHUNK))
         if generation_level is not None:
             from replay.merchant_generation import MsvcRand
             if generation_merchant != 'gryn':
@@ -473,7 +475,8 @@ def load_trade_snapshot(path, *, generation_level=None, generation_seed=None,
                     merchant_person_id=entry['person_id'],
                     merchant_position=entry['position'],
                     inventory_reference=entry['inventory_reference'],
-                    seller_owner_key=entry['seller_owner_key'])
+                    seller_owner_key=entry['seller_owner_key'],
+                    chunk=entry.get('chunk', _GRNY_CHUNK))
             return snapshot_from_generated(
                 data, level=generation_level, rng=MsvcRand(generation_seed))
         return snapshot_from_save(data)

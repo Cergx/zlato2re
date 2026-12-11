@@ -135,6 +135,11 @@ P711_MERCHANT_PERSON_ID = 'L0.P711_citizen8'
 P711_MERCHANT_POSITION = (157, 144)
 P711_INVENTORY_REFERENCE = 'inv013_barman'
 P711_SELLER_OWNER_KEY = 144
+P55_MERCHANT_PERSON_ID = 'L2_1.P55_Korchma_Trader1'
+P55_MERCHANT_POSITION = (233, 155)
+P55_INVENTORY_REFERENCE = 'inv009_armor_trader'
+P55_SELLER_OWNER_KEY = 145
+P55_SAVE_CHUNK = 'L2_1'
 # Merchant identity registry for generated/save-derived terminal trade.
 # Seller owner keys for non-Gryn merchants are explicit builder inputs
 # (runtime owner ids are unstable and never joined on); the Gryn entry
@@ -164,7 +169,16 @@ MERCHANT_REGISTRY = {
              'position': P711_MERCHANT_POSITION,
              'inventory_reference': P711_INVENTORY_REFERENCE,
              'seller_owner_key': P711_SELLER_OWNER_KEY},
+    'p55': {'person_id': P55_MERCHANT_PERSON_ID,
+            'position': P55_MERCHANT_POSITION,
+            'inventory_reference': P55_INVENTORY_REFERENCE,
+            'seller_owner_key': P55_SELLER_OWNER_KEY,
+            'chunk': P55_SAVE_CHUNK, 'level': 'l2_1'},
 }
+# Save chunk and session level per merchant (defaults: the L1_2 traders).
+for _entry in MERCHANT_REGISTRY.values():
+    _entry.setdefault('chunk', 'L1_2')
+    _entry.setdefault('level', 'l1_2')
 
 
 def _party_from_dict(document, label):
