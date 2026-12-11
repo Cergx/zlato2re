@@ -4398,11 +4398,24 @@ class PlacedTerminalSession(PlacedSession):
                 'search_eligible_rank': eligible_rank,
                 'search_reached': [list(item) for item in reached]}
 
+    def _walk_goal_cells(self, rows, target_row):
+        from placed_dialogue import nearest_placed_person
+        from dialogue_entry import DialogueEntryError
+        target_cell = (target_row[1][0], target_row[1][1])
+        goal_cells = set()
+        for grid_x in range(target_cell[0] - 6, target_cell[0] + 7):
+            for grid_y in range(target_cell[1] - 6, target_cell[1] + 7):
+                try:
+                    row = nearest_placed_person(rows, (grid_x, grid_y), 6)
+                except DialogueEntryError:
+                    continue
+                if row is not None and row == target_row:
+                    goal_cells.add((grid_x, grid_y))
+        return goal_cells
+
     def walk_plan(self, speaker_id):
         """Structured bounded cardinal plan shared by route rendering and go."""
-        from placed_dialogue import nearest_placed_person
         from sef_text import level_inhabitants
-        from dialogue_entry import DialogueEntryError
         rows = level_inhabitants(self.levels, self.level)
         matches = [row for row in rows if row[0] == speaker_id]
         if not matches:
@@ -4412,21 +4425,33 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'speaker %r is ambiguous in the current level' % speaker_id)
         target_row = matches[0]
-        target_cell = (target_row[1][0], target_row[1][1])
-        goal_cells = set()
-        for grid_x in range(target_cell[0] - 6, target_cell[0] + 7):
-            for grid_y in range(target_cell[1] - 6, target_cell[1] + 7):
-                try:
-                    row = nearest_placed_person(rows, (grid_x, grid_y), 6)
-                except DialogueEntryError:
-                    continue
-                if row is not None and row[0] == speaker_id:
-                    goal_cells.add((grid_x, grid_y))
+        goal_cells = self._walk_goal_cells(rows, target_row)
 
         def goal(x, y):
             return (x // 12, y // 9) in goal_cells
 
-        return self._walk_plan_goal(goal, speaker_id, target_cell)
+        return self._walk_plan_goal(
+            goal, speaker_id, (target_row[1][0], target_row[1][1]))
+
+    def walk_plan_at(self, x, y):
+        """Coordinate form: plan to the unique packaged speaker at (x, y)."""
+        from sef_text import level_inhabitants
+        rows = level_inhabitants(self.levels, self.level)
+        matches = [row for row in rows if row[1] == (x, y)]
+        if not matches:
+            raise PlacedSessionRefused(
+                'no packaged speaker at %d,%d in the current level' % (x, y))
+        if len(matches) > 1:
+            raise PlacedSessionRefused(
+                'speaker at %d,%d is ambiguous in the current level' % (x, y))
+        target_row = matches[0]
+        goal_cells = self._walk_goal_cells(rows, target_row)
+
+        def goal(px, py):
+            return (px // 12, py // 9) in goal_cells
+
+        return self._walk_plan_goal(
+            goal, '%s@%d,%d' % (target_row[0], x, y), (x, y))
 
     def _walk_exit_edge(self, script_name):
         """One exact packaged outgoing edge from the current walk level."""
@@ -4661,7 +4686,14 @@ class PlacedTerminalSession(PlacedSession):
 
     def walk_go(self, speaker_id, stream):
         """Consume the shared plan as explicit bounded product movement."""
-        plan = self.walk_plan(speaker_id)
+        self._walk_consume(self.walk_plan(speaker_id), speaker_id, stream)
+
+    def walk_go_at(self, x, y, stream):
+        """Consume the coordinate plan as bounded product movement."""
+        plan = self.walk_plan_at(x, y)
+        self._walk_consume(plan, plan['speaker'], stream)
+
+    def _walk_consume(self, plan, speaker_id, stream):
         moved = 0
         for dx, dy, count in plan['runs']:
             remaining = count
@@ -5634,8 +5666,21 @@ class PlacedTerminalSession(PlacedSession):
                           file=stdout)
                     continue
                 parts = command.split()
+                if len(parts) == 3:
+                    try:
+                        gx, gy = int(parts[1]), int(parts[2])
+                    except ValueError:
+                        print('Refused: use go <speaker-id> or go <x> <y>; '
+                              'state unchanged.', file=stdout)
+                        continue
+                    try:
+                        self.walk_go_at(gx, gy, stdout)
+                    except PlacedSessionRefused as exc:
+                        print('Refused: %s; state unchanged.' % exc, file=stdout)
+                    continue
                 if len(parts) != 2:
-                    print('Refused: use go <speaker-id>; state unchanged.', file=stdout)
+                    print('Refused: use go <speaker-id> or go <x> <y>; '
+                          'state unchanged.', file=stdout)
                     continue
                 try:
                     self.walk_go(parts[1], stdout)

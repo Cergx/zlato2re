@@ -752,24 +752,24 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             self.assertTrue(checkpoint.exists(), key)
 
     def test_terminal_universal_traders_walk_purchase(self):
-        # Walk mode for the universal-script merchants with a unique
-        # speaker id: early quote refuses once, boundary auto-bind,
-        # buy cheapest singleton, schema-34 save and resume. P711 is
-        # excluded: L0.P711_citizen8 has three placements, so walk
-        # `go <id>` refuses it as ambiguous by design (non-walk
-        # speaker-by-coordinates works and is pinned above).
+        # Walk mode for the universal-script merchants: early quote
+        # refuses once, boundary auto-bind, buy cheapest singleton,
+        # schema-34 save and resume. P711 walks by coordinates
+        # (`go <x> <y>`): its speaker id has three placements and
+        # `go <id>` refuses it as ambiguous.
         from replay.trade_snapshot import MERCHANT_REGISTRY
         cases = [
-            # key, instance, ref, price, hero after, merchant after
-            ('p707', 69, 1583, 125, 875, 767),
-            ('p655', 11, 261, 450, 550, 1092),
-            ('p448', 12, 1, 100, 900, 707),
+            # key, go target, instance, ref, price, hero after, merchant after
+            ('p707', None, 69, 1583, 125, 875, 767),
+            ('p655', None, 11, 261, 450, 550, 1092),
+            ('p448', None, 12, 1, 100, 900, 707),
+            ('p711', (157, 144), 9, 413, 187, 813, 829),
         ]
         out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
         out_dir.mkdir(parents=True, exist_ok=True)
         save_copy = out_dir / 'slot0-generated-copy.sav'
         save_copy.write_bytes(_save('slot0.sav'))
-        for key, inst_id, ref, price, hero_after, merch_after in cases:
+        for key, go_at, inst_id, ref, price, hero_after, merch_after in cases:
             entry = MERCHANT_REGISTRY[key]
             checkpoint = out_dir / ('%s-walk-checkpoint.json' % key)
             checkpoint.unlink(missing_ok=True)
@@ -777,7 +777,8 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                 'trade-quote %d' % inst_id,
                 'open', 'choose 1', 'choose 1', 'choose 1',
                 'exit-select tg_exit_L1_2.scr 28 2935',
-                'go %s' % entry['person_id'],
+                ('go %d %d' % go_at) if go_at else
+                ('go %s' % entry['person_id']),
                 'open', 'choose 1',
                 'trade-quote %d' % inst_id,
                 'trade-buy %d' % inst_id,
@@ -802,13 +803,14 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                 'Bound generated merchant ledger: revision=0 '
                 'merchant=%s buyer_wallet=1000 seller_wallet=%d '
                 '(seller wallet approximate).'
-                % (entry['person_id'], merch_after - price), history)
+                % (entry['person_id'], merch_after - price), history, key)
             self.assertIn(
                 'PORT_ONLY generated merchant purchase: instance=%d '
-                'ref=%d x1 for %d.' % (inst_id, ref, price), history)
+                'ref=%d x1 for %d.' % (inst_id, ref, price), history, key)
             self.assertIn(
                 'Wallets: Hero 1000->%d; merchant %d->%d.'
-                % (hero_after, merch_after - price, merch_after), history)
+                % (hero_after, merch_after - price, merch_after), history,
+                key)
             self.assertTrue(checkpoint.exists(), key)
             proc2 = subprocess.Popen(
                 [sys.executable, '-m', 'replay.placed_terminal',
@@ -820,12 +822,13 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                                             timeout=180)
             self.assertEqual(proc2.returncode, 0, history2[-3000:])
             self.assertIn(
-                'revision=1 merchant=%s' % entry['person_id'], history2)
+                'revision=1 merchant=%s' % entry['person_id'], history2,
+                key)
             self.assertIn('Hero owner=171 wallet=%d' % hero_after,
-                          history2)
+                          history2, key)
             self.assertIn(
                 'merchant owner=%d wallet=%d'
-                % (entry['seller_owner_key'], merch_after), history2)
+                % (entry['seller_owner_key'], merch_after), history2, key)
 
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(
