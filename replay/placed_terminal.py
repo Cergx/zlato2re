@@ -2197,7 +2197,7 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'walk trade checkpoint destination does not match this '
                 'invocation')
-        self.entry_point = dict(entry)
+        self.entry_point = dict(entry) if entry is not None else None
         self.resumed = True
 
     def walk_save_walk_trade_position(self, target):
@@ -2226,14 +2226,18 @@ class PlacedTerminalSession(PlacedSession):
         if self.walker.blocked(x, y):
             raise PlacedSessionRefused('the live walker position is blocked')
         if self.entry_point is None:
-            raise PlacedSessionRefused(
-                'walk trade save requires a packaged entry from the '
-                'exit handoff')
-        # walk_travel never advances walk_start past the invocation origin, so
-        # the destination lattice origin is the packaged entry start itself.
-        from scene_render import PERSON_UNIT
-        start = (self.entry_point['x'] * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
-                 self.entry_point['y'] * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
+            # Direct walk start: lattice origin is the invocation
+            # walk_start itself (stored in the walker block).
+            start = tuple(self.walk_start)
+        else:
+            # walk_travel never advances walk_start past the invocation
+            # origin, so the destination lattice origin is the packaged
+            # entry start itself.
+            from scene_render import PERSON_UNIT
+            start = (self.entry_point['x'] * PERSON_UNIT[0]
+                     + PERSON_UNIT[0] // 2,
+                     self.entry_point['y'] * PERSON_UNIT[1]
+                     + PERSON_UNIT[1] // 2)
         if x % 12 != start[0] % 12 or y % 12 != start[1] % 12:
             raise PlacedSessionRefused(
                 'the live walker position is off the 12px lattice')
@@ -2279,6 +2283,9 @@ class PlacedTerminalSession(PlacedSession):
                 or list(walker['target']) != list(stored['target'])):
             raise PlacedSessionRefused(
                 'checkpoint walker target does not match this invocation')
+        if _entry is None:
+            # Direct-start document: adopt the stored lattice origin.
+            self.walk_start = tuple(walker['start'])
         if tuple(walker['start']) != tuple(self.walk_start):
             raise PlacedSessionRefused(
                 'checkpoint walker origin does not match this invocation')

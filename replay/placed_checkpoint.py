@@ -909,6 +909,10 @@ WALK_TRADE_PURCHASE_SCHEMA = 34
 WALK_TRADE_PURCHASE_PROFILE = 'calculated-placed-walk-trade-purchase-closed-progress-v1'
 
 def _walk_trade_entry_block(entry):
+    if entry is None:
+        # Direct walk start without an exit handoff: no packaged entry;
+        # the walker block's stored start carries the lattice origin.
+        return None
     if not isinstance(entry, dict):
         raise PlacedCheckpointError('walk trade entry must be an object')
     _keys(entry, _ENTRY_KEYS, 'entry point')

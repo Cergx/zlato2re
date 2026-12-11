@@ -979,6 +979,43 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('merchant owner=145 wallet=1092', history6)
         self.assertIn('nearest=L2_1.P55_Korchma_Trader1@233,155 '
                       'distance=6', history6)
+        # Direct-start walk (no exit handoff): entry=None document,
+        # lattice origin adopted from the stored walker start on resume.
+        direct_checkpoint = out_dir / 'p55-direct-walk-checkpoint.json'
+        direct_checkpoint.unlink(missing_ok=True)
+        proc7 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l2_1', '--x', '233', '--y', '155',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p55'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        script7 = '\n'.join([
+            'go 233 155', 'open', 'choose 1',
+            'trade-buy 11',
+            'save ' + str(direct_checkpoint), 'quit', '',
+        ])
+        history7, _ = proc7.communicate(script7, timeout=300)
+        self.assertEqual(proc7.returncode, 0, history7[-3000:])
+        self.assertIn('Wallets: Hero 1000->550; merchant 642->1092.',
+                      history7)
+        self.assertTrue(direct_checkpoint.exists())
+        proc8 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--resume-checkpoint', str(direct_checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history8, _ = proc8.communicate('trade-state\nstatus\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc8.returncode, 0, history8[-3000:])
+        self.assertIn('Hero owner=171 wallet=550', history8)
+        self.assertIn('merchant owner=145 wallet=1092', history8)
+        self.assertIn('nearest=L2_1.P55_Korchma_Trader1@233,155 '
+                      'distance=6', history8)
 
     def test_terminal_p56_p57_korchma_generated(self):
         # Remaining Korchma traders on the generalized l2_1 path.
