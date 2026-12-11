@@ -6,6 +6,7 @@ are explicit control inputs, not native entry values). Draw 1 from
 seed 3 is the prologue entry roll against threshold 0.75 (inv008
 regenerate_chance 75): rand value 48 passes.
 """
+import json
 import subprocess
 import sys
 import unittest
@@ -517,9 +518,9 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
     def test_p662_save_derived_snapshot_and_terminal(self):
         # Visited-level P662 stock from slot8's L1_2 chunk: 17 records,
         # wallet 815, four singletons. Two POT records carry a
-        # second modifier amount of 0xFFFFFFFF (decoded as-is; their
-        # quotes refuse by the wallet-field guard), the plain recipe
-        # and rag instances quote cleanly.
+        # second modifier amount of 0xFFFFFFFF, decoded signed (-1)
+        # per the Client price loop `fild [edx+4]` at 0x1206eac4;
+        # their quotes are 250 with the signed amount.
         from replay.save_merchant import snapshot_from_save
         from replay.trade_snapshot import (
             P662_INVENTORY_REFERENCE, P662_MERCHANT_PERSON_ID,
@@ -536,6 +537,20 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
              for i in snap.instances],
             [(46, 'POT_1_00_3', 929), (47, 'POT_1_00_7', 933),
              (59, 'RCP_2_0_15', 1407), (60, 'RGT_1_0_1', 437)])
+        self.assertEqual(
+            [json.loads(e)['amount'] for e in snap.instances[0].effects],
+            [1, -1])
+        preview = {
+            'person_id': 'L0.P662_potiontraider1',
+            'position': [155, 123],
+            'inventory_reference': 'inv019_alchemist_trader',
+            'rows': [{'item_reference': i.reference,
+                      'id': i.technical_name} for i in snap.instances],
+        }
+        self.assertEqual(snap.quote(preview, 46).unit_price, 250)
+        self.assertEqual(snap.quote(preview, 47).unit_price, 250)
+        self.assertEqual(snap.quote(preview, 59).unit_price, 875)
+        self.assertEqual(snap.quote(preview, 60).unit_price, 25)
         self.assertIn(
             'records=17', dict(snap.provenance)['save_person_inventory'])
         self.assertNotIn('native_price_evaluation',

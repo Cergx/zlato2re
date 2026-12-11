@@ -39,6 +39,10 @@ def _u32(payload, offset):
     return struct.unpack_from('<I', payload, offset)[0]
 
 
+def _i32(payload, offset):
+    return struct.unpack_from('<i', payload, offset)[0]
+
+
 def _parse_record(payload, offset):
     if payload[offset:offset + 4] != _RECORD_MAGIC:
         return None
@@ -60,7 +64,9 @@ def _parse_record(payload, offset):
         'durability': _u32(payload, offset + 180),
         'effects': [
             {'special_id': _u32(payload, offset + 196 + i * 20),
-             'amount': _u32(payload, offset + 200 + i * 20),
+             # Client price loop loads this field with fild (signed):
+             # 0x1206eac4 `fild dword ptr [edx + 4]`.
+             'amount': _i32(payload, offset + 200 + i * 20),
              'flags': _u32(payload, offset + 204 + i * 20)}
             for i in range(modifiers)],
     }
