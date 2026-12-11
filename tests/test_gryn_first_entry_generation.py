@@ -163,6 +163,13 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'trade-state', history)
         self.assertIn(
             'optional level/seed pair builds first-entry stock', history)
+        self.assertIn('closed merchant trade boundary', history)
+        self.assertIn(
+            'merchant token (gryn|p662) selects the generation identity',
+            history)
+        self.assertIn('pinned L1_2 merchant identity', history)
+        self.assertIn(
+            'captured/generated merchant buyer/seller', history)
         self.assertIn(
             'Trade ledger (PORT_ONLY, generated Gryn session;', history)
         self.assertIn(

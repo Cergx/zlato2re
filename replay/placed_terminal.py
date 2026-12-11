@@ -1657,28 +1657,31 @@ class PlacedTerminalSession(PlacedSession):
               'member, ordinal, id, reference, packaged name and description and '
               'the raw tuple. It is stateless and read-only, selects nothing and '
               'is refused when no preview is current.', file=stream)
-        print('trade-state shows the captured Gryn buyer/seller instance ledger '
-              'and last transfer. trade-quote <captured-instance-id> joins one '
-              'captured instance to the current exact P388 page preview and '
+        print('trade-state shows the captured/generated merchant buyer/seller '
+              'instance ledger and last transfer. trade-quote '
+              '<captured-instance-id> joins one admitted instance to the '
+              'current exact merchant page preview and '
               'prints its measured offer. trade-buy <captured-instance-id> '
               'applies that quote to the session-only PORT_ONLY Hero projection '
-              'and captured seller ledger. Load it with --trade-snapshot; the '
+              'and the seller ledger. Load it with --trade-snapshot; the '
               'snapshot is not native live stock or checkpoint persistence, '
               'and only the qualified captured pair or a generated '
               'first-entry ledger (seller wallet approximate) is admitted.',
               file=stream)
         print('trade-bind <snapshot-path> [<level> <seed> [<merchant>]] loads the same '
               'captured or generated ledger mid-session, but only at the '
-              'closed Gryn trade boundary with a current matching preview; '
+              'closed merchant trade boundary with a current matching preview; '
               'it refuses on an open page or without a preview. The optional '
               'level/seed pair builds first-entry stock from a .sav without '
               'the merchant chunk through the same fail-closed loader as '
-              '--trade-generation-*; the bound line marks the seller wallet '
+              '--trade-generation-*; an optional merchant token '
+              '(gryn|p662) selects the generation identity; the bound line '
+              'marks the seller wallet '
               'approximate. In walk mode it binds only at that same '
               'closed boundary (never pre-input); saving there writes the '
               'walk trade checkpoint carrying walker position and scene. '
               'With --trade-snapshot the same ledger binds automatically at '
-              'that boundary for the pinned L1_2 Gryn identity.', file=stream)
+              'that boundary for the pinned L1_2 merchant identity.', file=stream)
         print('restart is accepted only at a closed boundary: it discards live '
               'progress, accepts a fresh opening at the invocation level/target '
               'and leaves the checkpoint path and file bytes untouched.',
@@ -5959,7 +5962,7 @@ def main(argv=None):
     parser.add_argument('--resume-checkpoint', default=None,
                         help='consume this checkpoint before publishing any page')
     parser.add_argument('--trade-snapshot', default=None,
-                        help='arm the bounded captured Gryn ledger to bind '
+                        help='arm the bounded merchant ledger to bind '
                              'automatically at its closed trade boundary')
     parser.add_argument('--trade-generation-level', type=int, default=None,
                         help='generate the armed snapshot stock at first '
