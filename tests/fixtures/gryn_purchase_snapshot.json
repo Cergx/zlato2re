@@ -38,6 +38,21 @@
   },
   "current_instances": [
     {
+      "instance_id": 324,
+      "reference": 491,
+      "kind": 1,
+      "base_price": 112,
+      "raw_flags": 516,
+      "amount": 1,
+      "durability": 100,
+      "modifier_count": 2,
+      "effects": [
+        {"special_id": 9, "amount": 2, "flags": 65},
+        {"special_id": 36, "amount": 1, "flags": 65}
+      ],
+      "technical_name": "AXE_2_1_1"
+    },
+    {
       "instance_id": 325,
       "reference": 491,
       "kind": 1,

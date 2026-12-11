@@ -339,8 +339,6 @@ class TradeSnapshot:
         instances = _current_instances_from_dict(
             document.get('current_instances'), buyer, seller,
             seller_exclusive=False)
-        if len(instances) != 1:
-            raise TradeSnapshotError('only the single captured instance is supported')
         price = _object(document.get('price_inputs'), 'price inputs')
         skill = _uint(price.get('price_skill'), 'price skill', 100)
         addon = price.get('addon_mode')
@@ -357,13 +355,23 @@ class TradeSnapshot:
         if revision == 0:
             raise TradeSnapshotError('trade market revision is not a recorded purchase')
         clean_receipt = _trade_receipt_from_dict(receipt)
-        item = instances[0]
+        purchased = [candidate for candidate in instances
+                     if candidate.instance_id
+                     == clean_receipt['instance_id']]
+        if len(purchased) != 1:
+            raise TradeSnapshotError(
+                'trade receipt instance is not in the captured market')
+        item = purchased[0]
         if (clean_receipt['revision'] != revision
-                or clean_receipt['instance_id'] != item.instance_id
                 or clean_receipt['reference'] != item.reference
                 or clean_receipt['quantity'] != item.amount):
             raise TradeSnapshotError(
                 'trade receipt does not match the purchased instance')
+        buyer_owned = [candidate.instance_id for candidate in instances
+                       if candidate.instance_id in buyer.inventory_ids]
+        if buyer_owned != [item.instance_id]:
+            raise TradeSnapshotError(
+                'trade market buyer ownership does not match the receipt')
         if clean_receipt['total'] != clean_receipt['unit_price'] * clean_receipt['quantity']:
             raise TradeSnapshotError('trade receipt total disagrees with its unit price')
         if (clean_receipt['buyer_after']
@@ -410,16 +418,30 @@ class TradeSnapshot:
         item = self.require_preview(preview, instance_id)
         if instance_id not in self.seller.inventory_ids:
             raise TradeSnapshotError('captured instance is no longer seller-owned')
-        if item.modifier_count != 0 or item.effects:
+        if item.modifier_count != len(item.effects):
             raise TradeSnapshotError(
-                'this captured offer path is qualified only for zero-modifier items')
-        from replay.trade_price import (native_trade_price_multiplier,
-                                        native_trade_unit_price)
+                'captured instance modifiers are not fully recorded')
+        from replay.trade_price import (TradePriceError,
+                                        load_special_price_table,
+                                        native_trade_price_multiplier,
+                                        native_trade_unit_price,
+                                        special_price_contribution)
+        contributions = ()
+        if item.effects:
+            try:
+                table = load_special_price_table()
+                contributions = tuple(
+                    special_price_contribution(json.loads(effect), table)
+                    for effect in item.effects)
+            except (TradePriceError, KeyError, TypeError, ValueError) as exc:
+                raise TradeSnapshotError(
+                    'captured instance price contribution is unsupported'
+                ) from exc
         multiplier = native_trade_price_multiplier(
             self.price_skill, self.addon_mode, self.special_perks)
         unit = native_trade_unit_price(
-            item.base_price, (), 'buy', multiplier, item.durability,
-            currency=(item.reference == 812))
+            item.base_price, contributions, 'buy', multiplier,
+            item.durability, currency=(item.reference == 812))
         total = unit * item.amount
         if total > 0xffffffff:
             raise TradeSnapshotError('offer total exceeds the wallet field')

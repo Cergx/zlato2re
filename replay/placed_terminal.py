@@ -145,7 +145,8 @@ class PlacedTerminalSession(PlacedSession):
                 or snapshot.inventory_reference != TRADE_INVENTORY_REFERENCE
                 or snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
                 or snapshot.seller.owner_key != TRADE_SELLER_OWNER_KEY
-                or len(snapshot.instances) != 1):
+                or {item.instance_id for item in snapshot.instances}
+                != {324, 325}):
             raise PlacedSessionRefused(
                 'trade snapshot is not the bounded L1_2 Gryn purchase capture')
         pristine = (self.view is None and self.closed_view is None
@@ -190,7 +191,8 @@ class PlacedTerminalSession(PlacedSession):
                 or snapshot.inventory_reference != TRADE_INVENTORY_REFERENCE
                 or snapshot.buyer.owner_key != TRADE_BUYER_OWNER_KEY
                 or snapshot.seller.owner_key != TRADE_SELLER_OWNER_KEY
-                or len(snapshot.instances) != 1):
+                or {item.instance_id for item in snapshot.instances}
+                != {324, 325}):
             raise PlacedSessionRefused(
                 'trade snapshot is not the bounded L1_2 Gryn purchase capture')
         if (self.trade_market_initial is not None

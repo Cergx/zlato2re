@@ -39,8 +39,9 @@ class GrynTradeExchangeTest(unittest.TestCase):
     def test_only_exact_current_instance_and_merchant_preview_are_priceable(self):
         snapshot = _snapshot()
         baseline = snapshot.state()
-        with self.assertRaises(TradeSnapshotError):
-            snapshot.quote(PREVIEW, 324)
+        modified = snapshot.quote(PREVIEW, 324)
+        self.assertEqual((modified.unit_price, modified.total,
+                          modified.buyer_money), (855, 855, 1000))
         wrong_person = dict(PREVIEW, person_id='L1_2.P999')
         with self.assertRaises(TradeSnapshotError):
             snapshot.quote(wrong_person, 325)
@@ -99,7 +100,7 @@ class GrynTradeExchangeTest(unittest.TestCase):
         self.assertIn('instance=325 ref=491 x1 price=280', text)
         self.assertIn('Hero owner=171 wallet=720 inventory=3/10', text)
         self.assertIn('Gryn owner=138 wallet=1102 inventory=69/70', text)
-        self.assertIn('Refused: trade quote failed', text)
+        self.assertIn('unit_price=855 total=855 Hero_wallet=1000', text)
         self.assertIn('Refused: trade purchase failed', text)
         self.assertIn('session-only and cannot be checkpointed', text)
         self.assertIn('session-only and cannot be checkpoint-loaded', text)

@@ -461,7 +461,8 @@ committed overrides and quest requests, the Hero owner and the purchased
 ledger before any page opens; earlier schema-33 and walker profiles keep
 their existing readers unchanged.
 
-The captured ledger qualifies exactly one instance (325): `--trade-snapshot`
+The captured ledger qualifies exactly two instances (324 with its captured
+modifiers priced at 855, 325 plain at 280): `--trade-snapshot`
 arms it at launch and it binds automatically at the closed trade boundary
 only when the live scene (`l1_2`/`RL_5`), target and the preview's
 person/position/inventory reference match the snapshot pins. A general
