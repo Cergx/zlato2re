@@ -2186,6 +2186,64 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Hero owner=171 wallet=875', history2)
         self.assertIn('merchant owner=163 wallet=767', history2)
 
+    def test_terminal_p735_l12_1_generated_only(self):
+        # Generated-only placement: no configured save carries the
+        # L12_1 chunk, so the save-derived arm refuses honestly.
+        # (Universal script in l12_1, unlike the custom l7_1 one.)
+        from replay.save_merchant import (SaveMerchantError,
+                                         load_trade_snapshot)
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        slot1_copy = out_dir / 'slot1-copy.sav'
+        slot1_copy.write_bytes(_save('slot1.sav'))
+        with self.assertRaises(SaveMerchantError) as ctx:
+            load_trade_snapshot(str(slot1_copy),
+                                generation_merchant='p735l12')
+        self.assertIn('0 L12_1 chunks', str(ctx.exception))
+        checkpoint = out_dir / 'p735l12-generated-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        script = '\n'.join([
+            'choose 1',
+            'trade-quote 11',
+            'trade-buy 11',
+            'save ' + str(checkpoint), 'quit', '',
+        ])
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--level', 'l12_1', '--x', '107', '--y', '60',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p735l12'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate(script, timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P735_weapontraider3 buyer_wallet=1000 '
+            'seller_wallet=642', history)
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=11 '
+            'ref=261 x1 for 450.', history)
+        self.assertIn('Wallets: Hero 1000->550; merchant 642->1092.',
+                      history)
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history2, _ = proc2.communicate('trade-state\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('Hero owner=171 wallet=550', history2)
+        self.assertIn('merchant owner=164 wallet=1092', history2)
+
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(
             _save('slot0.sav'), level=10, rng=MsvcRand(3))
