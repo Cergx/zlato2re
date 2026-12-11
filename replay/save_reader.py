@@ -11,6 +11,8 @@ import struct
 import zlib
 from typing import NamedTuple
 
+from replay.bt_vars import load_vars_full
+
 HEADER_LEN = 104
 WORLD_OFF = 0x68
 STREAM_OFF = 0x70
@@ -144,6 +146,32 @@ def load_info_fields(world):
         return user_name, caption, area_key.decode('ascii')
     except UnicodeDecodeError as exc:
         raise SavError('BT_INFO area key is not ASCII') from exc
+
+
+def load_info_clock(world):
+    """Game-clock words from the BT_INFO fixed block.
+
+    After the length-prefixed user name: one flag dword, then eight
+    calendar dwords (year, month, day, day-of-week, hour, minute,
+    second, millis) as stored by the native clock snapshot. These are
+    GAME dates (1124..), unlike the file header timestamp.
+    """
+    tag = world.find(b'BT_INFO ')
+    if tag < 0:
+        raise SavError('BT_INFO marker absent')
+    (length,) = struct.unpack_from('<I', world, tag + 8)
+    body = world[tag + 12:tag + 12 + length]
+    _name, off = _read_length_prefixed_bytes(
+        body, 0, len(body), 'BT_INFO user name')
+    if off + 36 > len(body):
+        raise SavError('BT_INFO clock fields are truncated')
+    _flag, year, month, day, dow, hour, minute, second, millis = \
+        struct.unpack_from('<9I', body, off)
+    if not (1000 <= year <= 3000 and 1 <= month <= 12 and 1 <= day <= 31
+            and dow <= 7 and hour < 24 and minute < 60 and second < 62
+            and millis < 1000):
+        raise SavError('BT_INFO clock fields are outside calendar range')
+    return (year, month, day, dow, hour, minute, second, millis)
 
 
 def load_info_area_key(world):
@@ -286,50 +314,22 @@ def iter_records(buf):
         yield name, a, out, off
 
 def load_vars(world):
-    """(count, [(name, value, flags)]) from the BT_VARS chunk of decompressed world bytes.
-
-    Native contract (PROVEN_STATIC evidence/product-iteration-624.json):
-    [u32 count][entries of u32 len + ASCII name + double LE + u32 flags],
-    final entry omitting flags. Raises SavError on any residue or short read.
-    """
+    """Return (count, [(name, value, kind)]) from the decompressed world."""
     tag = world.find(b'BT_VARS ')
     if tag < 0:
         raise SavError('BT_VARS marker absent')
-    off = tag + 8
-    total = struct.unpack_from('<I', world, off)[0]
-    off += 4
-    end = off + total
+    payload = tag + 12
+    if payload > len(world):
+        raise SavError('BT_VARS header truncated')
+    total, = struct.unpack_from('<I', world, tag + 8)
+    end = payload + total
     if end > len(world):
         raise SavError('BT_VARS overruns world')
-    count = struct.unpack_from('<I', world, off)[0]
-    off += 8
-    rows = []
-    for _ in range(count - 1):
-        if off + 4 > end:
-            raise SavError('BT_VARS entry overruns chunk')
-        name_len = struct.unpack_from('<I', world, off)[0]
-        off += 4
-        if name_len > 200 or off + name_len + 12 > end:
-            raise SavError('BT_VARS name overruns chunk')
-        name = world[off:off + name_len].decode('ascii')
-        off += name_len
-        value = struct.unpack_from('<d', world, off)[0]
-        off += 8
-        flags = struct.unpack_from('<I', world, off)[0]
-        off += 4
-        rows.append((name, value, flags))
-    name_len = struct.unpack_from('<I', world, off)[0]
-    off += 4
-    if name_len > 200 or off + name_len + 8 > end:
-        raise SavError('BT_VARS final entry overruns chunk')
-    rows.append((world[off:off + name_len].decode('ascii'),
-                 struct.unpack_from('<d', world, off + name_len)[0], None))
-    off += name_len + 8
-    if off != end:
-        raise SavError('BT_VARS residue %d bytes' % (end - off))
-    if len(rows) != count:
-        raise SavError('BT_VARS count %d != %d rows' % (count, len(rows)))
-    return count, rows
+    try:
+        rows = load_vars_full(memoryview(world)[tag:end])
+    except ValueError as exc:
+        raise SavError(str(exc)) from exc
+    return len(rows), rows
 
 
 def load(buf):

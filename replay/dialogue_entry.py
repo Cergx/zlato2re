@@ -728,6 +728,11 @@ def configured_source_snapshot(area_key='L3_1', day_night=1.0,
     pak_root = resolve_host_path('pak_data_dir', must_exist=True)
     rows = load_vars(world)[1]
     counts = hero_item_counts(world, Pak(str(pak_root / 'sdb.pak')))
+    if days_from_beginning is None:
+        from date_epoch import _days_from_civil
+        from save_reader import load_info_clock
+        _y, _m, _d = load_info_clock(world)[:3]
+        days_from_beginning = float(_days_from_civil(_y, _m, _d))
     session = {
             'hero_sheet_parameters': hero_parameters(world),
             'item_grants': packaged_item_grants(
@@ -786,6 +791,11 @@ def configured_session_inputs(area_key='RL_5', day_night=1.0,
     payload = path.read_bytes()
     _magic, world = _load_world(payload)
     pak_root = resolve_host_path('pak_data_dir', must_exist=True)
+    if days_from_beginning is None:
+        from date_epoch import _days_from_civil
+        from save_reader import load_info_clock
+        _y, _m, _d = load_info_clock(world)[:3]
+        days_from_beginning = float(_days_from_civil(_y, _m, _d))
     return {
         'hero_sheet_parameters': hero_parameters(world),
         'item_grants': packaged_item_grants(Pak(str(pak_root / 'scripts.pak'))),
