@@ -1479,6 +1479,79 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             self.assertIn('merchant owner=152 wallet=%d' % merch_after,
                           history2, label)
 
+    def test_terminal_p735_l7_1_generated_and_saved(self):
+        # Custom-script trader: page 3910, choice 3 reaches the
+        # TRADE close with inv009_armor_trader.
+        from replay.save_merchant import load_person_inventory
+        _r, records = load_person_inventory(
+            _save('slot1.sav'), 'L7_1', 'L0.P735_weapontraider3',
+            'inv009_armor_trader')
+        self.assertEqual(len(records), 19)
+        self.assertEqual(records[0]['amount'], 5612)
+        self.assertEqual(
+            sum(1 for r in records if r['amount'] == 1), 16)
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        slot1_copy = out_dir / 'slot1-copy.sav'
+        slot1_copy.write_bytes(_save('slot1.sav'))
+        cases = [
+            ('generated',
+             ['--trade-generation-level', '10',
+              '--trade-generation-seed', '3'], 11, 261, 450, 550, 1092,
+             'generated'),
+            ('saved', [], 1618, 1258, 625, 64221, 6237, 'captured'),
+        ]
+        for label, extra, inst_id, ref, price, hero_after, merch_after, \
+                verb in cases:
+            source = save_copy if label == 'generated' else slot1_copy
+            checkpoint = out_dir / ('p735-%s-checkpoint.json' % label)
+            checkpoint.unlink(missing_ok=True)
+            script = '\n'.join([
+                'choose 3',
+                'trade-quote %d' % inst_id,
+                'trade-buy %d' % inst_id,
+                'save ' + str(checkpoint), 'quit', '',
+            ])
+            proc = subprocess.Popen(
+                [sys.executable, '-m', 'replay.placed_terminal',
+                 '--level', 'l7_1', '--x', '72', '--y', '140',
+                 '--trade-snapshot', str(source),
+                 '--trade-generation-merchant', 'p735'] + extra,
+                cwd=str(ROOT), stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                text=True)
+            history, _ = proc.communicate(script, timeout=300)
+            self.assertEqual(proc.returncode, 0, history[-3000:])
+            self.assertIn(
+                'Bound %s merchant ledger: revision=0 '
+                'merchant=L0.P735_weapontraider3 buyer_wallet=%d '
+                'seller_wallet=%d'
+                % (verb, 1000 if label == 'generated' else 64846,
+                   642 if label == 'generated' else 5612), history, label)
+            self.assertIn(
+                'PORT_ONLY %s merchant purchase: instance=%d ref=%d x1 '
+                'for %d.' % (verb, inst_id, ref, price), history, label)
+            self.assertIn(
+                'Wallets: Hero %d->%d; merchant %d->%d.'
+                % (hero_after + price, hero_after,
+                   merch_after - price, merch_after), history, label)
+            self.assertTrue(checkpoint.exists(), label)
+            proc2 = subprocess.Popen(
+                [sys.executable, '-m', 'replay.placed_terminal',
+                 '--resume-checkpoint', str(checkpoint)],
+                cwd=str(ROOT), stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                text=True)
+            history2, _ = proc2.communicate('trade-state\nquit\n',
+                                            timeout=180)
+            self.assertEqual(proc2.returncode, 0, history2[-3000:])
+            self.assertIn('Hero owner=171 wallet=%d' % hero_after,
+                          history2, label)
+            self.assertIn('merchant owner=153 wallet=%d' % merch_after,
+                          history2, label)
+
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(
             _save('slot0.sav'), level=10, rng=MsvcRand(3))
