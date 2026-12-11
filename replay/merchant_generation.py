@@ -492,6 +492,53 @@ def stock_params_from_header(header) -> StockParams:
         level_offset=level_offset)
 
 
+# .itm hdr0 (save 'kind') -> scr itemclass name, EXE registry-traced
+# (0x420208: explicit id pushes for 26 T_* names 0..25; scr sections
+# exist for the 15 weapon/armour/jewellery names only).
+HDR0_CLASS = {
+    0: 'T_SWORD', 1: 'T_AXE', 2: 'T_SPEAR', 3: 'T_BOW', 4: 'T_CROSSBOW',
+    5: 'T_HANDGUNS', 6: 'T_CROSIER', 7: 'T_MACE', 11: 'T_HELM',
+    12: 'T_ARMOUR', 13: 'T_SHIELD', 14: 'T_ELBARMS', 15: 'T_BRACELET',
+    16: 'T_AMULET', 17: 'T_RING',
+}
+
+
+def build_resource_item_templates(parsed, pak_data_dir):
+    """Per-tech ItemTemplate inputs + (uid, hdr0, hdr1, hdr2) info.
+
+    One uid per tech via load_item_labels; flags = hdr1 & ~0x80
+    (join-exact 70/70; create clears 0x80 at 0x1404e7a1), cap = hdr2
+    (traced: .itm file+16 -> template+0x30 at 0x41e613-619 ->
+    item+0x34 at 0x1404f59c), itemclass from HDR0_CLASS. Raises
+    ValueError unless each tech maps to exactly one uid.
+    """
+    import os
+    from replay.item_catalog import parse_tag4_item_record
+    from replay.item_labels import load_item_labels
+    from replay.pak_reader import Pak
+    items_pak = Pak(os.path.join(pak_data_dir, 'items.pak'))
+    tech_to_uid = {}
+    for uid, v in load_item_labels().items():
+        tech_to_uid.setdefault(v['tech'], []).append(uid)
+    templates = {}
+    info = {}
+    for item in parsed['items']:
+        tech = item['id']
+        if tech in templates:
+            continue
+        uids = tech_to_uid.get(tech) or []
+        if len(uids) != 1:
+            raise ValueError(
+                'tech %s maps to %d uids, expected one' % (tech, len(uids)))
+        uid = uids[0]
+        h0, h1, h2 = parse_tag4_item_record(
+            items_pak.read('items\\data\\%d.itm' % uid)
+        )['unresolved_header']
+        templates[tech] = ItemTemplate(
+            cap=h2, flags=h1 & ~0x80, itemclass=HDR0_CLASS.get(h0, ''))
+        info[tech] = (uid, h0, h1, h2)
+    return templates, info
+
 def filtered_candidate_pool(special_templates, kind_ids) -> tuple[int, ...]:
     """Base pool 0..len(templates)-1 filtered by a kind-valid id set,
     ascending pool order preserved (the order random selection sees).

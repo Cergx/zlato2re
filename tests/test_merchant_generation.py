@@ -8,8 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from replay.merchant_generation import (  # noqa: E402
-    ItemTemplate, MsvcRand, SpecialTemplate, chance_roll, f32,
-    filtered_candidate_pool, generate_first_pass, generate_stock,
+    HDR0_CLASS, ItemTemplate, MsvcRand, SpecialTemplate, chance_roll,
+    f32, filtered_candidate_pool, generate_first_pass, generate_stock,
     generate_stock_from_inv, parse_itemclass_specials,
     parse_special_templates, qty_roll, stock_params_from_header)
 
@@ -32,15 +32,7 @@ def row(tech='AXE_2_1_1', nums=(1, 10, 50, 1, 3)):
 
 PLAIN = {'AXE_2_1_1': ItemTemplate(cap=None, flags=0)}
 
-# .itm hdr0 (save 'kind') -> scr itemclass name, EXE registry-traced
-# (0x420208: explicit id pushes for 26 T_* names 0..25; scr sections
-# exist for the 15 weapon/armour/jewellery names only).
-HDR0_CLASS = {
-    0: 'T_SWORD', 1: 'T_AXE', 2: 'T_SPEAR', 3: 'T_BOW', 4: 'T_CROSSBOW',
-    5: 'T_HANDGUNS', 6: 'T_CROSIER', 7: 'T_MACE', 11: 'T_HELM',
-    12: 'T_ARMOUR', 13: 'T_SHIELD', 14: 'T_ELBARMS', 15: 'T_BRACELET',
-    16: 'T_AMULET', 17: 'T_RING',
-}
+# HDR0_CLASS is canonical in replay.merchant_generation (imported above).
 
 
 class MerchantGenerationTest(unittest.TestCase):

@@ -13,6 +13,7 @@ assigns port-internal buyer ids sequentially after the seller range.
 from __future__ import annotations
 
 import hashlib
+import os
 import struct
 
 from replay.save_reader import SavError, load, load_hero_wallet
@@ -220,6 +221,57 @@ def snapshot_from_save(data):
     }
     return TradeSnapshot.from_dict(document)
 
+
+def generated_seller_records(data, *, level, rng, start_id=1):
+    """First-entry Gryn stock records generated from inv008.
+
+    Fail-closed precondition: the save carries no L1_2 chunk (native
+    would restore stock from the save instead of generating). `rng`
+    is the explicit caller RNG state at the loader's first roll
+    (prologue entry roll consumes draw 1 in generate_stock_from_inv).
+    Records mirror the save record shape with synthesized save_ids
+    from `start_id`; base_price is None (native stat-field index in
+    the .itm tail is not yet traced — named gap, not guessed).
+    """
+    if len(data) > MAX_SAVE_BYTES:
+        raise SaveMerchantError('save exceeds the bounded size')
+    try:
+        (_magic, _world), chunks = load(data)
+    except SavError as exc:
+        raise SaveMerchantError('save is not a readable Goldenland save') from exc
+    if any(name == _GRNY_CHUNK for name, _a, _p in chunks):
+        raise SaveMerchantError(
+            'save already carries %s chunk; stock is save-derived, '
+            'not generated' % _GRNY_CHUNK)
+    from automation.host_paths import resolve_host_path
+    from replay.inv_reader import parse_inv
+    from replay.merchant_generation import (
+        build_resource_item_templates, generate_stock_from_inv)
+    from replay.pak_reader import Pak
+    pak_dir = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+    parsed = parse_inv(
+        Pak(os.path.join(pak_dir, 'scripts.pak')).read(
+            'scripts\\inventory\\inv008_weapon_trader.inv'))
+    templates, info = build_resource_item_templates(parsed, pak_dir)
+    instances = generate_stock_from_inv(parsed, level, rng, templates)
+    records = []
+    for index, inst in enumerate(instances):
+        uid, h0, h1, _h2 = info[inst.tech]
+        flags = (h1 & ~0x80) | (0x200 if inst.mod_records else 0)
+        records.append({
+            'save_id': start_id + index,
+            'reference': uid,
+            'technical_name': inst.tech,
+            'kind': h0,
+            'flags': flags,
+            'base_price': None,
+            'amount': inst.amount,
+            'durability': inst.condition,
+            'effects': [
+                {'special_id': r[0], 'amount': r[1], 'flags': r[2]}
+                for r in inst.mod_records],
+        })
+    return records
 
 def load_trade_snapshot(path):
     """Load a captured snapshot from a JSON fixture or a Goldenland .sav."""
