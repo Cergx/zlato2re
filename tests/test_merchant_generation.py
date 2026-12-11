@@ -349,6 +349,14 @@ class MerchantGenerationTest(unittest.TestCase):
         self.assertEqual(rng.draws, 40)
 
     def test_inv008_full_stock_regression(self):
+        """Full inv008 run as regression. Named gaps (not fully-sourced
+        stock): kind='T_AXE' pool applied to all rows incl. money and
+        materials (per-tech itemclass mapping is the first missing
+        field); cap=hdr2 is a hypothesis (61/70 slot8 records sit
+        exactly at hdr2, the rest below — inequality plus saturation,
+        not an instruction-traced field); flags=hdr1&~0x80 is
+        join-exact 70/70. level=10 and MsvcRand(3) are chosen control
+        inputs, not native entry values."""
         from automation.host_paths import resolve_host_path
         from replay.inv_reader import parse_inv
         from replay.item_catalog import parse_tag4_item_record
@@ -377,7 +385,7 @@ class MerchantGenerationTest(unittest.TestCase):
             _h0, h1, h2 = parse_tag4_item_record(
                 items_pak.read('items\\data\\%d.itm' % uids[0])
             )['unresolved_header']
-            # Join-derived (slot8 70/70): flags = hdr1 & ~0x80, cap = hdr2.
+            # flags = hdr1 & ~0x80 (join-exact 70/70); cap = hdr2 (hypothesis).
             templates[tech] = ItemTemplate(cap=h2, flags=h1 & ~0x80)
         self.assertEqual(len(templates), 568)
         runs = []
