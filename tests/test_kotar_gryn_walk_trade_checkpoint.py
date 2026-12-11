@@ -73,6 +73,8 @@ class KotarGrynWalkTradeCheckpointTest(unittest.TestCase):
                  'trade-state',
                  'go L0.P741_priest1',
                  'inventory',
+                 'restart',
+                 'map',
                  'quit'])
             rout = reader.stdout
             self.assertEqual(reader.returncode, 0, reader.stderr[-2000:])
@@ -111,6 +113,11 @@ class KotarGrynWalkTradeCheckpointTest(unittest.TestCase):
             self.assertIn(b'Hero owner=171 wallet=720', blocks[0])
             self.assertIn(b'Gryn owner=138 wallet=1102', blocks[0])
             self.assertIn(b'known=316@812 x1102,324@491 x1', blocks[0])
+
+            # Restart after resume returns to the destination entry start
+            # in the reader's own l1_2 scene, never the writer's l1_3 origin.
+            self.assertIn(b'Walker: x=3714 y=463 cell=309,51', rout)
+            self.assertIn(b'Map: level=l1_2 center=3714,463', rout)
 
             # The reader did not rewrite the checkpoint.
             self.assertEqual(hashlib.sha256(save_path.read_bytes())

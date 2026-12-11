@@ -2075,16 +2075,21 @@ class PlacedTerminalSession(PlacedSession):
                 'the live walker position is outside the frame')
         if self.walker.blocked(x, y):
             raise PlacedSessionRefused('the live walker position is blocked')
-        if x % 12 != self.walk_start[0] % 12 or y % 12 != self.walk_start[1] % 12:
-            raise PlacedSessionRefused(
-                'the live walker position is off the 12px lattice')
         if self.entry_point is None:
             raise PlacedSessionRefused(
                 'walk trade save requires the packaged L1_2 entry from the '
                 'exit handoff')
+        # walk_travel never advances walk_start past the invocation origin, so
+        # the destination lattice origin is the packaged entry start itself.
+        from scene_render import PERSON_UNIT
+        start = (self.entry_point['x'] * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
+                 self.entry_point['y'] * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
+        if x % 12 != start[0] % 12 or y % 12 != start[1] % 12:
+            raise PlacedSessionRefused(
+                'the live walker position is off the 12px lattice')
         items, sdb = self._owner_paks()
         walker = {'level': self.level, 'target': list(self.target),
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+                  'start': list(start), 'x': x, 'y': y, 'step': 12}
         return placed_checkpoint.save_walk_trade_checkpoint(
             target, self.identity(), self.committed, self.hero_owner,
             self.trade_market, self.trade_receipt, self.quest_requests,
@@ -2124,6 +2129,9 @@ class PlacedTerminalSession(PlacedSession):
                 or list(walker['target']) != list(stored['target'])):
             raise PlacedSessionRefused(
                 'checkpoint walker target does not match this invocation')
+        if tuple(walker['start']) != tuple(self.walk_start):
+            raise PlacedSessionRefused(
+                'checkpoint walker origin does not match this invocation')
         x, y = walker['x'], walker['y']
         from scene_render import Player as _Player
         prepared = _Player(self.walk_scene, x, y)
@@ -2137,7 +2145,6 @@ class PlacedTerminalSession(PlacedSession):
         self.trade_market_initial = None
         self.trade_receipt = receipt
         self.walker = prepared
-        self.walk_start = tuple(walker['start'])
         self.checkpoint_path = path
         self.resumed = True
         self.closed_view = None
