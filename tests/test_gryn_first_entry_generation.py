@@ -751,6 +751,82 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                 % (hero_after, merch_after - price, merch_after), history)
             self.assertTrue(checkpoint.exists(), key)
 
+    def test_terminal_universal_traders_walk_purchase(self):
+        # Walk mode for the universal-script merchants with a unique
+        # speaker id: early quote refuses once, boundary auto-bind,
+        # buy cheapest singleton, schema-34 save and resume. P711 is
+        # excluded: L0.P711_citizen8 has three placements, so walk
+        # `go <id>` refuses it as ambiguous by design (non-walk
+        # speaker-by-coordinates works and is pinned above).
+        from replay.trade_snapshot import MERCHANT_REGISTRY
+        cases = [
+            # key, instance, ref, price, hero after, merchant after
+            ('p707', 69, 1583, 125, 875, 767),
+            ('p655', 11, 261, 450, 550, 1092),
+            ('p448', 12, 1, 100, 900, 707),
+        ]
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        for key, inst_id, ref, price, hero_after, merch_after in cases:
+            entry = MERCHANT_REGISTRY[key]
+            checkpoint = out_dir / ('%s-walk-checkpoint.json' % key)
+            checkpoint.unlink(missing_ok=True)
+            script = '\n'.join([
+                'trade-quote %d' % inst_id,
+                'open', 'choose 1', 'choose 1', 'choose 1',
+                'exit-select tg_exit_L1_2.scr 28 2935',
+                'go %s' % entry['person_id'],
+                'open', 'choose 1',
+                'trade-quote %d' % inst_id,
+                'trade-buy %d' % inst_id,
+                'save ' + str(checkpoint), 'quit', '',
+            ])
+            proc = subprocess.Popen(
+                [sys.executable, '-m', 'replay.placed_terminal',
+                 '--walk', '--level', 'l1_3', '--x', '284', '--y', '68',
+                 '--trade-snapshot', str(save_copy),
+                 '--trade-generation-level', '10',
+                 '--trade-generation-seed', '3',
+                 '--trade-generation-merchant', key],
+                cwd=str(ROOT), stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                text=True)
+            history, _ = proc.communicate(script, timeout=300)
+            self.assertEqual(proc.returncode, 0, history[-3000:])
+            self.assertEqual(
+                history.count('no captured trade snapshot is loaded'), 1,
+                key)
+            self.assertIn(
+                'Bound generated merchant ledger: revision=0 '
+                'merchant=%s buyer_wallet=1000 seller_wallet=%d '
+                '(seller wallet approximate).'
+                % (entry['person_id'], merch_after - price), history)
+            self.assertIn(
+                'PORT_ONLY generated merchant purchase: instance=%d '
+                'ref=%d x1 for %d.' % (inst_id, ref, price), history)
+            self.assertIn(
+                'Wallets: Hero 1000->%d; merchant %d->%d.'
+                % (hero_after, merch_after - price, merch_after), history)
+            self.assertTrue(checkpoint.exists(), key)
+            proc2 = subprocess.Popen(
+                [sys.executable, '-m', 'replay.placed_terminal',
+                 '--walk', '--resume-checkpoint', str(checkpoint)],
+                cwd=str(ROOT), stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                text=True)
+            history2, _ = proc2.communicate('trade-state\nquit\n',
+                                            timeout=180)
+            self.assertEqual(proc2.returncode, 0, history2[-3000:])
+            self.assertIn(
+                'revision=1 merchant=%s' % entry['person_id'], history2)
+            self.assertIn('Hero owner=171 wallet=%d' % hero_after,
+                          history2)
+            self.assertIn(
+                'merchant owner=%d wallet=%d'
+                % (entry['seller_owner_key'], merch_after), history2)
+
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(
             _save('slot0.sav'), level=10, rng=MsvcRand(3))
