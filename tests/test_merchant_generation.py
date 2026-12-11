@@ -395,7 +395,7 @@ class MerchantGenerationTest(unittest.TestCase):
             h0, h1, h2 = parse_tag4_item_record(
                 items_pak.read('items\\data\\%d.itm' % uids[0])
             )['unresolved_header']
-            # flags = hdr1 & ~0x80 (join-exact 70/70); cap = hdr2 (traced).
+            # flags = hdr1 & ~0x80 (join-exact 70/70); cap = hdr2 -> template+0x30 @41e619 (traced).
             templates[tech] = ItemTemplate(
                 cap=h2, flags=h1 & ~0x80,
                 itemclass=HDR0_CLASS.get(h0, ''))
