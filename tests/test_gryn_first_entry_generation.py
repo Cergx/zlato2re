@@ -167,8 +167,9 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn(
             'Wallets: Hero 888->788; Gryn 754->854.', history2)
         self.assertIn('Gryn wallet approximate', history2)
-        # trade-bind cannot load a generation source (no level/seed
-        # channel): it refuses with state unchanged, never crashes.
+        # trade-bind without generation args cannot load the slot0
+        # source: it refuses with state unchanged, never crashes.
+        # With <level> <seed> it binds at the same closed boundary.
         proc3 = subprocess.Popen(
             [sys.executable, '-m', 'replay.placed_terminal',
              '--level', 'l1_3', '--x', '284', '--y', '68'],
@@ -178,14 +179,25 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'choose 1', 'choose 1', 'choose 1',
             'travel l1_2 tg_exit_L1_2.scr',
             'speaker 238 266', 'choose 2', 'choose 1',
-            'trade-bind ' + str(save_copy), 'trade-state', 'quit', '',
+            'trade-bind ' + str(save_copy),
+            'trade-bind ' + str(save_copy) + ' 10',
+            'trade-bind ' + str(save_copy) + ' 10 3',
+            'trade-buy 106', 'quit', '',
         ])
         history3, _ = proc3.communicate(bind_script, timeout=180)
         self.assertEqual(proc3.returncode, 0, history3[-3000:])
         self.assertIn('Refused: trade bind failed:', history3)
         self.assertIn('state unchanged', history3)
+        self.assertIn('use trade-bind <snapshot-path> [<level> <seed>]',
+                      history3)
         self.assertIn(
-            'Refused: no captured trade snapshot is loaded', history3)
+            'Bound generated Gryn ledger: revision=0 '
+            'merchant=L1_2.P388_Kojemyaka buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).', history3)
+        self.assertIn(
+            'PORT_ONLY generated Gryn purchase: instance=106 ref=824 x1 '
+            'for 112.', history3)
+        self.assertIn('Gryn wallet approximate', history3)
 
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(

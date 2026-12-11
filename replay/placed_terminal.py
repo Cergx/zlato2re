@@ -5294,28 +5294,51 @@ class PlacedTerminalSession(PlacedSession):
                 continue
             if folded == 'trade-bind' or folded.startswith('trade-bind '):
                 path = command[len('trade-bind'):].strip()
+                generation_level = None
+                generation_seed = None
                 if len(path) >= 2 and path[0] == path[-1] \
                         and path[0] in ('"', "'"):
                     path = path[1:-1]
+                elif path:
+                    parts = path.split()
+                    if len(parts) == 3:
+                        try:
+                            generation_level = int(parts[1], 10)
+                            generation_seed = int(parts[2], 10)
+                        except ValueError:
+                            parts = []
+                        path = parts[0] if parts else ''
+                    elif len(parts) == 1:
+                        path = parts[0]
+                    else:
+                        path = ''
                 if not path:
-                    print('Refused: use trade-bind <snapshot-path>; state '
-                          'unchanged.', file=stdout)
+                    print('Refused: use trade-bind <snapshot-path> '
+                          '[<level> <seed>]; state unchanged.', file=stdout)
                     continue
                 try:
                     snapshot_path = placed_checkpoint.resolve_path(path)
-                    self.attach_trade_snapshot(
-                        TradeSnapshot.from_path(snapshot_path))
+                    from replay.save_merchant import load_trade_snapshot
+                    self.attach_trade_snapshot(load_trade_snapshot(
+                        snapshot_path,
+                        generation_level=generation_level,
+                        generation_seed=generation_seed))
                 except (PlacedSessionRefused, TradeSnapshotError, OSError,
                         ValueError, KeyError, TypeError) as exc:
                     print('Refused: trade bind failed: %s; state unchanged.'
                           % exc, file=stdout)
                     continue
-                print('Bound captured Gryn ledger: revision=%d merchant=%s '
-                      'buyer_wallet=%d seller_wallet=%d.'
-                      % (self.trade_market.revision,
+                generated = 'generated_first_entry' in dict(
+                    self.trade_market.provenance)
+                print('Bound %s Gryn ledger: revision=%d merchant=%s '
+                      'buyer_wallet=%d seller_wallet=%d%s.'
+                      % (('generated' if generated else 'captured'),
+                         self.trade_market.revision,
                          self.trade_market.merchant_person_id,
                          self.trade_market.buyer.money,
-                         self.trade_market.seller.money), file=stdout)
+                         self.trade_market.seller.money,
+                         ' (seller wallet approximate)' if generated else ''),
+                      file=stdout)
                 continue
             if folded == 'trade-state':
                 if len(command.split()) != 1:
