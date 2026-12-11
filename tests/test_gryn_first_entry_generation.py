@@ -16,7 +16,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 from automation.host_paths import resolve_host_path  # noqa: E402
 from replay.merchant_generation import MsvcRand, chance_roll  # noqa: E402
 from replay.save_merchant import (  # noqa: E402
-    SaveMerchantError, generated_seller_records)
+    SaveMerchantError, generated_seller_records, snapshot_from_generated)
 
 
 def _save(name):
@@ -56,10 +56,45 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                             for r in records))
         self.assertEqual(records[0]['base_price'], 1)
         self.assertEqual(modded[0]['base_price'], 440)
+        # Cross-check the pin against that record's own .itm tail[2].
+        import os as _os
+        import struct as _struct
+        from replay.item_catalog import parse_tag4_item_record
+        from replay.pak_reader import Pak
+        pak_dir = _os.fspath(
+            resolve_host_path('pak_data_dir', must_exist=True))
+        tail = parse_tag4_item_record(Pak(
+            _os.path.join(pak_dir, 'items.pak')).read(
+                'items\\data\\%d.itm' % modded[0]['reference'])
+            )['opaque_tail']
+        self.assertEqual(_struct.unpack_from('<I', tail, 8)[0],
+                         modded[0]['base_price'])
 
     def test_rejects_save_with_l1_2_chunk(self):
         with self.assertRaises(SaveMerchantError):
             generated_seller_records(
+                _save('slot8.sav'), level=10, rng=MsvcRand(3))
+
+    def test_snapshot_from_generated(self):
+        snap = snapshot_from_generated(
+            _save('slot0.sav'), level=10, rng=MsvcRand(3))
+        # Wallet binds first generated ref-812 (MON_1_0_1) stack.
+        self.assertEqual(snap.seller.money, 642)
+        self.assertEqual(len(snap.instances), 94)
+        self.assertTrue(all(i.amount == 1 for i in snap.instances))
+        modded = [i for i in snap.instances
+                  if i.technical_name == 'AXE_1_02_1' and i.modifier_count]
+        self.assertEqual(len(modded), 1)
+        preview = {
+            'person_id': 'L1_2.P388_Kojemyaka',
+            'position': [238, 266],
+            'inventory_reference': 'inv008_weapon_trader',
+            'rows': [{'item_reference': 454, 'id': 'AXE_1_02_1'}],
+        }
+        self.assertEqual(
+            snap.quote(preview, modded[0].instance_id).unit_price, 1350)
+        with self.assertRaises(SaveMerchantError):
+            snapshot_from_generated(
                 _save('slot8.sav'), level=10, rng=MsvcRand(3))
 
     def test_repeat_is_deterministic(self):

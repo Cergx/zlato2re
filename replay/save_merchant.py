@@ -273,6 +273,93 @@ def generated_seller_records(data, *, level, rng, start_id=1):
         })
     return records
 
+def snapshot_from_generated(data, *, level, rng, start_id=1):
+    """TradeSnapshot whose seller stock is generated at first entry.
+
+    Seller wallet binds the first generated reference-812 (MON_1_0_1
+    money) stack — the only ref-812 stack treated as wallet; other
+    money stacks stay ordinary known items. current_instances holds
+    only amount==1 generated records (TradeSnapshot singleton rule).
+    Buyer ids are synthesized after the seller id range.
+    """
+    from replay.trade_snapshot import (
+        TRADE_INVENTORY_REFERENCE, TRADE_MERCHANT_PERSON_ID,
+        TRADE_MERCHANT_POSITION, TradeSnapshot)
+    records = generated_seller_records(
+        data, level=level, rng=rng, start_id=start_id)
+    wallets = [r for r in records if r['reference'] == 812]
+    if not wallets:
+        raise SaveMerchantError(
+            'generated stock carries no reference-812 wallet stack')
+    wallet = wallets[0]
+    (_magic, world), _chunks = load(data)
+    hero_items = load_hero_wallet(world).items
+    if not hero_items or len(hero_items) > _BUYER_CAPACITY:
+        raise SaveMerchantError('hero wallet is outside the bounded buyer capacity')
+    hero_wallets = [item for item in hero_items if item.kind == 0x12]
+    if len(hero_wallets) != 1 or hero_wallets[0].amount < 0:
+        raise SaveMerchantError('hero wallet money record is not unique')
+    next_id = max(record['save_id'] for record in records) + 1
+    buyer_ids = []
+    buyer_known = []
+    for item in hero_items:
+        buyer_ids.append(next_id)
+        buyer_known.append({'instance_id': next_id,
+                            'reference': item.item_reference,
+                            'amount': item.amount})
+        next_id += 1
+    wallet_index = hero_items.index(hero_wallets[0])
+    singletons = [r for r in records if r['amount'] == 1]
+    document = {
+        'schema': 1,
+        'merchant': {
+            'person_id': TRADE_MERCHANT_PERSON_ID,
+            'position': list(TRADE_MERCHANT_POSITION),
+            'inventory_reference': TRADE_INVENTORY_REFERENCE,
+        },
+        'buyer': {
+            'owner_key': 171,
+            'capacity': _BUYER_CAPACITY,
+            'wallet': {'instance_id': buyer_ids[wallet_index],
+                       'reference': 812,
+                       'amount': hero_wallets[0].amount},
+            'inventory_instance_ids': buyer_ids,
+            'complete_inventory': True,
+            'known_items': buyer_known,
+        },
+        'seller': {
+            'owner_key': 138,
+            'capacity': len(records),
+            'wallet': {'instance_id': wallet['save_id'],
+                       'reference': 812,
+                       'amount': wallet['amount']},
+            'inventory_instance_ids': [r['save_id'] for r in records],
+            'complete_inventory': True,
+            'known_items': [
+                {'instance_id': r['save_id'], 'reference': r['reference'],
+                 'amount': r['amount']} for r in records],
+        },
+        'current_instances': [
+            {'instance_id': r['save_id'], 'reference': r['reference'],
+             'kind': r['kind'], 'base_price': r['base_price'],
+             'raw_flags': r['flags'], 'amount': r['amount'],
+             'durability': r['durability'],
+             'modifier_count': len(r['effects']),
+             'effects': r['effects'],
+             'technical_name': r['technical_name']}
+            for r in singletons],
+        'price_inputs': {'price_skill': 0, 'addon_mode': False,
+                         'special_perks': 0},
+        'source_artifacts': {
+            'generated_first_entry': (
+                'inv008_weapon_trader level=%d records=%d draws=%d '
+                'rng_state=%d sha256=%s' % (
+                    level, len(records), rng.draws, rng.state,
+                    hashlib.sha256(data).hexdigest())),
+        },
+    }
+    return TradeSnapshot.from_dict(document)
+
 def load_trade_snapshot(path):
     """Load a captured snapshot from a JSON fixture or a Goldenland .sav."""
     from pathlib import Path as _Path
