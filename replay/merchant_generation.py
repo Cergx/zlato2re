@@ -494,7 +494,10 @@ def stock_params_from_header(header) -> StockParams:
 
 def filtered_candidate_pool(special_templates, kind_ids) -> tuple[int, ...]:
     """Base pool 0..len(templates)-1 filtered by a kind-valid id set,
-    ascending pool order preserved (the order random selection sees)."""
+    ascending pool order preserved (the order random selection sees).
+    Native origin: the .inv parser epilogue rebuilds the template
+    candidate list as the identity array 0..57 (count 58 hardcoded
+    at 0x14047fa8, alloc 0xE8 bytes, [i]=i fill at 0x14047fd1)."""
     valid = frozenset(kind_ids)
     return tuple(i for i in range(len(special_templates)) if i in valid)
 
@@ -510,9 +513,13 @@ def generate_stock_from_inv(parsed, level: int, rng, templates, *,
     (ascending order preserved) as candidates, that list as
     valid_specials, and all parsed special templates. A template's
     `itemclass` overrides the `kind` parameter; '' means no scr
-    class (empty pool). The native per-item candidate clone
-    (item+0x48/+0x4C via the Server create path) is not traced; this
-    default models the inv008 loader pool explicitly.
+    class (empty pool). Native candidate origin (traced): the .inv
+    parser frees any `special`-directive array (0x14047f89), then
+    sets template+0x48 count=58 (0x14047fa8), allocates 0xE8 bytes
+    into +0x4C and fills [i]=i (0x14047fd1) — identity candidates
+    0..57 for every parsed template, read by the mod filter from
+    the template struct. The item+0x48/+0x4C pair copied at create
+    (template+0x44/+0x48 stat dwords) is unrelated.
     """
     params = stock_params_from_header(parsed['header'])
     if special_data is None:
