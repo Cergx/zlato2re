@@ -137,7 +137,6 @@ class PlacedTerminalSession(PlacedSession):
     def attach_trade_snapshot(self, snapshot):
         """Bind one captured Gryn inventory state pre-input, or at the closed trade boundary."""
 
-
         if not isinstance(snapshot, TradeSnapshot):
             raise PlacedSessionRefused('trade snapshot has an unsupported type')
         if (self.level.casefold() != 'l1_2' or tuple(self.target) != (238, 266)
@@ -165,10 +164,13 @@ class PlacedTerminalSession(PlacedSession):
                 raise PlacedSessionRefused(
                     'current trade preview does not match the captured '
                     'Gryn instance: %s' % exc) from exc
-        if (self.trade_market_initial is not None
-                or getattr(self, 'walk_mode', False)):
+        if self.trade_market_initial is not None:
             raise PlacedSessionRefused(
                 'trade snapshot cannot replace a market or walking session')
+        if pristine and getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused(
+                'trade snapshot binds in a walking session only at a closed '
+                'Gryn trade boundary with a current preview')
         self.trade_market_initial = snapshot
         self.trade_market = snapshot
         self.trade_receipt = None
@@ -1554,8 +1556,10 @@ class PlacedTerminalSession(PlacedSession):
               file=stream)
         print('trade-bind <snapshot-path> loads the same captured ledger '
               'mid-session, but only at the closed Gryn trade boundary with '
-              'a current matching preview; it refuses on an open page, '
-              'without a preview, or in walk mode.', file=stream)
+              'a current matching preview; it refuses on an open page or '
+              'without a preview. In walk mode it binds only at that same '
+              'closed boundary (never pre-input), and the trade checkpoint '
+              'cannot be saved from a walking session.', file=stream)
         print('restart is accepted only at a closed boundary: it discards live '
               'progress, accepts a fresh opening at the invocation level/target '
               'and leaves the checkpoint path and file bytes untouched.',
@@ -4801,6 +4805,11 @@ class PlacedTerminalSession(PlacedSession):
                             saved = {'path': str(target), 'bytes': size,
                                      'committed': dict(self.committed),
                                      'profile': 'commander_close'}
+                        elif profile == 'trade_purchase':
+                            raise PlacedSessionRefused(
+                                'trade-purchase checkpoint cannot be saved '
+                                'from a walking session; the trade profile '
+                                'does not represent walker position or scene')
                         else:
                             self.walk_require_save_context()
                             if profile == 'owner':

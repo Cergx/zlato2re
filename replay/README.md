@@ -444,6 +444,13 @@ calculated PORT_ONLY purchase continuity, not a native `.sav`, world restore
 or stock claim: it persists no quest diary, party, script moves or live
 preview, and `checkpoint-info` reports the profile as unsupported.
 
+In a `--walk` session the same ledger binds through `trade-bind` only at
+that closed boundary after walking to Gryn; pre-input attach stays refused
+(including `--trade-snapshot` combined with `--walk`). The purchase itself
+is unchanged, walking continues afterwards, `restart` rewinds the ledger to
+revision 0, and `save` refuses the trade profile in walk mode because it
+does not represent walker position or scene.
+
 ### Calculated earned-Hero inventory inspection (PORT_ONLY)
 
 At the ordinary `l10_1` `(210,125)` commander page, the authored reply `7629`
