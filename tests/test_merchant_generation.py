@@ -348,6 +348,57 @@ class MerchantGenerationTest(unittest.TestCase):
         self.assertEqual(rng.state, 3979134027)
         self.assertEqual(rng.draws, 40)
 
+    def test_inv008_full_stock_regression(self):
+        from automation.host_paths import resolve_host_path
+        from replay.inv_reader import parse_inv
+        from replay.item_catalog import parse_tag4_item_record
+        from replay.item_labels import load_item_labels
+        from replay.pak_reader import Pak
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        sp = Pak(os.path.join(base, 'scripts.pak'))
+        items_pak = Pak(os.path.join(base, 'items.pak'))
+        parsed = parse_inv(
+            sp.read('scripts\\inventory\\inv008_weapon_trader.inv'))
+        self.assertEqual(len(parsed['items']), 582)
+        source = sp.read(
+            'scripts\\item_class_specials\\specials.scr').decode('cp1251')
+        special_data = (parse_special_templates(source),
+                        parse_itemclass_specials(source))
+        tech_to_uid = {}
+        for uid, v in load_item_labels().items():
+            tech_to_uid.setdefault(v['tech'], []).append(uid)
+        templates = {}
+        for item in parsed['items']:
+            tech = item['id']
+            if tech in templates:
+                continue
+            uids = tech_to_uid[tech]
+            self.assertEqual(len(uids), 1)
+            _h0, h1, h2 = parse_tag4_item_record(
+                items_pak.read('items\\data\\%d.itm' % uids[0])
+            )['unresolved_header']
+            # Join-derived (slot8 70/70): flags = hdr1 & ~0x80, cap = hdr2.
+            templates[tech] = ItemTemplate(cap=h2, flags=h1 & ~0x80)
+        self.assertEqual(len(templates), 568)
+        runs = []
+        for _ in range(2):
+            rng = MsvcRand(3)
+            out = generate_stock_from_inv(
+                parsed, 10, rng, templates, special_data=special_data)
+            runs.append((out, rng.state, rng.draws))
+        self.assertEqual(runs[0], runs[1])
+        out, state, draws = runs[0]
+        self.assertEqual(len(out), 143)
+        self.assertEqual(draws, 2286)
+        self.assertEqual(state, 3134532785)
+        self.assertEqual((out[0].tech, out[0].amount), ('MON_1_0_1', 642))
+        self.assertEqual((out[-1].tech, out[-1].amount), ('MON_1_0_1', 649))
+        self.assertTrue(all(not o.mods_unresolved for o in out))
+        modded = [o for o in out if o.mod_records]
+        self.assertEqual(len(modded), 42)
+        self.assertEqual(modded[0].tech, 'AXE_1_02_1')
+        self.assertEqual(modded[0].mod_records, ((8, 1, 65, 0, 0),))
+
 
 if __name__ == '__main__':
     unittest.main()
