@@ -257,6 +257,9 @@ def generated_seller_records(data, *, level, rng, start_id=1):
     records = []
     for index, inst in enumerate(instances):
         uid, h0, h1, _h2, base = info[inst.tech]
+        # 0x200 iff modded: slot8 join 31/31 modded records carry the
+        # bit, 0/39 plain do not; the create clone path (0x1404ea11)
+        # propagates source flags bits 0x200/0x80 from arg2 item.
         flags = (h1 & ~0x80) | (0x200 if inst.mod_records else 0)
         records.append({
             'save_id': start_id + index,

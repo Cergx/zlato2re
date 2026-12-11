@@ -50,6 +50,10 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertEqual(modded[0]['effects'],
                          [{'special_id': 8, 'amount': 1, 'flags': 65}])
         self.assertTrue(modded[0]['flags'] & 0x200)
+        # Bit rule over all records (slot8 join: 31/31 modded, 0/39 plain).
+        self.assertTrue(all(
+            bool(r['flags'] & 0x200) == bool(r['effects'])
+            for r in records))
         self.assertTrue(all(r['durability'] == 100 for r in records))
         # base_price = .itm tail dword 2 (slot8 join 70/70).
         self.assertTrue(all(isinstance(r['base_price'], int)
