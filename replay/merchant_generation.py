@@ -160,8 +160,12 @@ class SpecialTemplate:
     +0x68/+0x78/+0x88; tier_scale: f32 +0x70/+0x80/+0x90;
     amount_modes: +0x08/+0x18/+0x28; amount_factors: f32
     +0x10/+0x20/+0x30; range_present: nonzero +0x0C/+0x1C/+0x2C.
-    Mapping from specials.scr rows to these fields lives in the EXE
-    specials manager loader and is not yet traced.
+    Semantics (EXE loader `0x4216ac` stores): tier slots are the VALUE
+    rows in file order (flag bit at +0x68.., access at +0x6C..,
+    baseval f32 at +0x70..); amount slots are the first three TIME
+    rows in file order (flag bit at +0x08.., access at +0x0C..,
+    mod_val f32 at +0x10..). Flag bits are registered by `0x42016c`:
+    VALUE 0x40/0x80/0x100, TIME 0x1/0x2/0x4/0x8/0x10/0x20.
     """
     tier_present: tuple[bool, bool, bool]
     tier_flags: tuple[int, int, int]
@@ -495,3 +499,100 @@ def generate_stock_from_inv(parsed, level: int, rng, templates, *,
         level_offset=params.level_offset,
         pass2_chance_divisor=params.pass2_chance_divisor,
         pass2_qty_divisor=params.pass2_qty_divisor, condition=condition)
+
+
+_VALUE_FLAG_BITS = {
+    'SPECF_VALUE_CHANGE_ABSOLUTE': 0x40,
+    'SPECF_VALUE_CHANGE_RELATIVE': 0x80,
+    'SPECF_VALUE_REPLACE': 0x100,
+}
+_TIME_FLAG_BITS = {
+    'SPECF_TIME_PERMANENT': 0x1,
+    'SPECF_TIME_DAY': 0x2,
+    'SPECF_TIME_NIGHT': 0x4,
+    'SPECF_TIME_INTERVAL': 0x8,
+    'SPECF_TIME_IMMEDIATE': 0x10,
+    'SPECF_TIME_DELAYED': 0x20,
+}
+
+
+def parse_special_templates(source: str) -> dict[int, SpecialTemplate]:
+    """Build native-layout templates from specials.scr text.
+
+    Mirrors the EXE loader (`0x4216ac`): VALUE rows fill tier slots in
+    file order, TIME rows fill amount slots in file order (only the
+    first three TIME slots are read by the Server record builder);
+    access '+' marks presence; ids are block order.
+    """
+    import re
+    templates: dict[int, SpecialTemplate] = {}
+    pattern = re.compile(
+        r"\bspecial_desc\s+(IDSPEC_\S+)(?:\s+random_sign)?\s*\{([\s\S]*?)\}",
+        re.I)
+    for match in pattern.finditer(source):
+        value_rows: list[tuple[str, bool, float]] = []
+        time_rows: list[tuple[str, bool, float]] = []
+        for raw in re.sub(r"//.*$", "", match[2], flags=re.M).splitlines():
+            toks = raw.split()
+            if len(toks) < 4:
+                continue
+            name = toks[0].upper()
+            try:
+                value = float(toks[2])
+            except ValueError:
+                continue
+            if name in _VALUE_FLAG_BITS:
+                value_rows.append((name, toks[1] == '+', value))
+            elif name in _TIME_FLAG_BITS:
+                time_rows.append((name, toks[1] == '+', value))
+
+        def slot(rows, i, bits):
+            if i < len(rows):
+                name, present, val = rows[i]
+                return present, bits[name], f32(val)
+            return False, 0, 0.0
+
+        v = [slot(value_rows, i, _VALUE_FLAG_BITS) for i in range(3)]
+        t = [slot(time_rows, i, _TIME_FLAG_BITS) for i in range(3)]
+        templates[len(templates)] = SpecialTemplate(
+            tier_present=tuple(s[0] for s in v),
+            tier_flags=tuple(s[1] for s in v),
+            tier_scale=tuple(s[2] for s in v),
+            amount_modes=tuple(s[1] for s in t),
+            amount_factors=tuple(s[2] for s in t),
+            range_present=tuple(s[0] for s in t))
+    return templates
+
+
+def parse_itemclass_specials(source: str) -> dict[str, tuple[int, ...]]:
+    """Itemclass -> special ids from the trailing sections of
+    specials.scr (`itemclass T_X` then `special IDSPEC_Y` lines)."""
+    import re
+    names = re.findall(
+        r"(?im)^\s*special_desc\s+(IDSPEC_\S+)", source)
+    ids = {name.upper(): i for i, name in enumerate(names)}
+    out: dict[str, list[int]] = {}
+    current = None
+    for raw in source.splitlines():
+        line = re.sub(r"//.*$", "", raw).strip()
+        if not line:
+            continue
+        toks = line.split()
+        if toks[0].casefold() == 'itemclass' and len(toks) > 1:
+            current = toks[1]
+            out.setdefault(current, [])
+        elif (toks[0].casefold() == 'special' and len(toks) > 1
+              and current is not None and toks[1].upper() in ids):
+            out[current].append(ids[toks[1].upper()])
+    return {k: tuple(v) for k, v in out.items()}
+
+
+def load_special_data():
+    """(templates, itemclass_specials) from the packaged specials.scr."""
+    import os
+    from automation.host_paths import resolve_host_path
+    from replay.pak_reader import Pak
+    data = os.fspath(resolve_host_path('authoritative_zlato2')) + '\\Data'
+    source = Pak(os.path.join(data, 'scripts.pak')).read(
+        'scripts\\item_class_specials\\specials.scr').decode('cp1251')
+    return parse_special_templates(source), parse_itemclass_specials(source)

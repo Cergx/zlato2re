@@ -8,9 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from replay.merchant_generation import (  # noqa: E402
-    ItemTemplate, MsvcRand, SpecialTemplate, chance_roll,
+    ItemTemplate, MsvcRand, SpecialTemplate, chance_roll, f32,
     generate_first_pass, generate_stock, generate_stock_from_inv,
-    qty_roll, stock_params_from_header)
+    parse_itemclass_specials, parse_special_templates, qty_roll,
+    stock_params_from_header)
 
 
 class ScriptedRand:
@@ -256,6 +257,44 @@ class MerchantGenerationTest(unittest.TestCase):
         self.assertEqual(out[1].tech, 'PLAIN_1')
         self.assertEqual(out[1].amount, 1)
         self.assertEqual(rng.draws, 10)
+        self.assertEqual(rng.values, [])
+
+    def test_special_templates_scr_and_capture_records(self):
+        from automation.host_paths import resolve_host_path
+        from replay.pak_reader import Pak
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        sp = Pak(os.path.join(base, 'scripts.pak'))
+        source = sp.read(
+            'scripts\\item_class_specials\\specials.scr').decode('cp1251')
+        templates = parse_special_templates(source)
+        t9 = templates[9]
+        self.assertEqual(t9.tier_present, (True, False, False))
+        self.assertEqual(t9.tier_flags, (0x40, 0x80, 0x100))
+        self.assertEqual(t9.tier_scale, (1.0, 1.0, 1.0))
+        self.assertEqual(t9.range_present, (True, False, False))
+        self.assertEqual(t9.amount_modes, (1, 2, 4))
+        self.assertEqual(t9.amount_factors, (f32(0.025),) * 3)
+        t36 = templates[36]
+        self.assertEqual(t36.range_present, (True, False, False))
+        self.assertEqual(t36.amount_factors, (f32(0.2),) * 3)
+        classes = parse_itemclass_specials(source)
+        self.assertEqual(classes['T_AXE'][:3], (0, 1, 2))
+        self.assertIn(9, classes['T_AXE'])
+        self.assertIn(36, classes['T_AXE'])
+        item_templates = {'AXE_2_1_1': ItemTemplate(
+            cap=None, flags=4, special_candidates=(9, 36),
+            valid_specials=frozenset(classes['T_AXE']),
+            special_templates={9: t9, 36: t36})}
+        # chance100 r=0; mods 0.45/0.30 pass, 0.15 fail -> attempts=2,
+        # no removals. Rec9 adj qty_roll(0,1) r=32767 -> amount 2.
+        # Rec36: only PERMANENT present, adj qty_roll(0,1) r=0 -> 1.
+        rng = ScriptedRand([0, 0, 0, 32767, 32767, 0])
+        out = generate_first_pass(
+            [row(nums=(1, 10, 100, 1, 1))], 5, rng, item_templates)
+        self.assertEqual(out[0].mod_records,
+                         ((9, 2, 65, 0, 0), (36, 1, 65, 0, 0)))
+        self.assertFalse(out[0].mods_unresolved)
+        self.assertEqual(rng.draws, 6)
         self.assertEqual(rng.values, [])
 
 
