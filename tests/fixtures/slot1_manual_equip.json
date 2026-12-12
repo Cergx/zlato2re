@@ -1,0 +1,92 @@
+{
+  "capture": "runs/regen-watch/manual-1732.json",
+  "source_fixture": "slot1_equipment_restore.json",
+  "input_sha256": "73c2bcd26b37e8a9fd43600fc98cbc668db2beff027c610edec0d33703651429",
+  "filter": [
+    315,
+    684
+  ],
+  "drags": [
+    [
+      287,
+      729,
+      242,
+      574
+    ],
+    [
+      227,
+      729,
+      43,
+      574
+    ]
+  ],
+  "frames": [
+    {
+      "path": "runs/game-command/b9aea59d-6c10-4aed-b695-66eb198e03b8/frame-3.png",
+      "sha256": "2e515f6c59992f4c9ef5ead07527626a82773e8efa0c22bb6d646f9cd00abaa9",
+      "visible": []
+    },
+    {
+      "path": "runs/game-command/3f5a87a0-f059-427e-9b28-e13ae896601a/frame-3.png",
+      "sha256": "81d5c66a3dd29c5927a8600102b4ccda20e7aee0834566a73b85571af2683c3b",
+      "visible": [
+        381
+      ]
+    },
+    {
+      "path": "runs/game-command/ce318e6f-22db-419e-91c1-b08199ee3d46/frame-3.png",
+      "sha256": "6431033acf880589feedd935f436a2071faaaa869bfd4d7842e3a726a7dd50c5",
+      "visible": [
+        381,
+        297
+      ]
+    }
+  ],
+  "save": "runs/regen-watch/manual-1732-slot15.sav",
+  "save_sha256": "2f9ff1b087f532eca18f6ec29ffcd2668c9f50511feaa811abe5bebad5bc4d0c",
+  "worn_refs": [
+    265,
+    233,
+    6,
+    155,
+    702,
+    922,
+    236,
+    76,
+    381,
+    297
+  ],
+  "rows": [
+    {
+      "group": 2,
+      "index": 8,
+      "ref": 381,
+      "kind": 14,
+      "condition": 96,
+      "mods": [
+        [
+          10,
+          2
+        ],
+        [
+          28,
+          7
+        ]
+      ]
+    },
+    {
+      "group": 2,
+      "index": 9,
+      "ref": 297,
+      "kind": 12,
+      "condition": 97,
+      "mods": [
+        [
+          9,
+          2
+        ]
+      ]
+    }
+  ],
+  "scope": "RL_5 level 20; empty cells only; group comparison by kind, reference and amount."
+}
