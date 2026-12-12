@@ -1,0 +1,18 @@
+{
+  "capture": "runs/regen-watch/541e36-35768.json",
+  "scope": "A/B on slot2 hero str20 (sheet dword0), 541 worn: A e36=20 vs B e36 zeroed (worn idx6 row0). Both read damage crush0 / pierce7-16 / chop9-13: e36 REFUTED as chop-min cause (round(7*1.2)=8 port vs native 9). Vertas auth slot0 sheet: resist (2,2,2) at eff con5 dex5 attn5 worn() - universal pierce5/chop4 base fails this hero (documented deviation, heroes_deviations.json).",
+  "frames": {
+    "A2": {
+      "path": "runs/game-command/6372f0bc-95ef-4258-b865-17530d0dbab4/frame-3.png",
+      "sha256": "0cac251225dd2c78d4af462fe5a9ac7ea87aaf425b388d207ffff8701669ae84"
+    },
+    "B2": {
+      "path": "runs/game-command/f86ea4fa-62d0-4fba-9e01-62a132319900/frame-3.png",
+      "sha256": "0cac251225dd2c78d4af462fe5a9ac7ea87aaf425b388d207ffff8701669ae84"
+    },
+    "vertas": {
+      "path": "runs/game-command/a9b41b6e-0260-411a-8f59-2f89f2c78911/frame-3.png",
+      "sha256": "b5dbad7cc7048b81119fba7cfc4a7b20e2599a3a76bd6200f907726f9a9b583c"
+    }
+  }
+}
