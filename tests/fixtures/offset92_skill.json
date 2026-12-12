@@ -1,0 +1,9 @@
+{
+  "capture": "runs/regen-watch/offset92-37180.json",
+  "scope": "Auth slot1 with BT_HERO core offset92 edited 15->13. Core offset92 is skills[9] (dword20, ranged skill; skills block starts at core+56): damage ranges drop exactly 2 (23-30->21-28 etc.), accuracy stays 90 (cap), crit/AC/immunities unchanged. The 0/15/13 core-diff values are just the three heroes ranged skills, already parsed by hero_core. Second variant (15->0) not loaded: identification complete from first delta.",
+  "sheet_frame": {
+    "path": "runs/game-command/faf00a68-170d-4c20-be81-fd11fa991f5c/frame-3.png",
+    "sha256": "9bf9d4e7a139be38a12bec590b8fc2030ab52f2006b6a7d7aafac6b855dfeb03"
+  },
+  "conclusion": "No unexplained core field at offset92; slot2/Vertas sheet deviations (capacity/AC/crit/immunities) remain hero-intrinsic and unexplained. No port change."
+}
