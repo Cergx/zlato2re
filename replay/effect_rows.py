@@ -171,6 +171,37 @@ def immunity_factor_pct(skills, k, mod_result):
     return 0 if value < 1 else 90 if value > 90 else value
 
 
+STATUS_CAP = 0x32
+
+
+def status_append(records, capacity, record):
+    """FUN_1401792c: append a 5-dword status record at +0x110c.
+
+    No-op when the count reaches capacity or the hard cap 50.
+    Returns the (possibly unchanged) record list; the native
+    writes count+1 at +0x14f4 only on append.
+    """
+    if record is None:
+        return records
+    if len(records) < STATUS_CAP and len(records) < capacity:
+        return [*records, tuple(record)]
+    return records
+
+
+def tail_out_value(effect_id, damage, *, addon=False, draw_rng=None):
+    """caseD_3 *param_5 selection after the damage computation.
+
+    Ids 0x21..0x23 and the add-on path pass the damage through;
+    otherwise a draw over [1, damage] for id 2 or
+    [damage>>1, damage] for other ids.
+    """
+    if effect_id in (0x21, 0x22, 0x23) or addon:
+        return damage
+    if effect_id == 2:
+        return alt_ranged_draw(1, damage, draw_rng)
+    return alt_ranged_draw(damage >> 1, damage, draw_rng)
+
+
 def resist_roll(resist_pct: float, draw: int | None) -> bool:
     """caseD_0 gate (flags 0x400 clear): True when the draw falls
     below the resist percent and the row is resisted. The caller
