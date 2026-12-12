@@ -431,6 +431,15 @@ POOL_C3B0_COEF = struct.unpack('<f', bytes.fromhex('0a d7 23 3c'))[0]
 POOL_C_BASE = struct.unpack('<f', bytes.fromhex('00 00 80 3f'))[0]
 
 
+def cc84_clamp(value):
+    """0x1400cc84: slice field +0x70 clamped to [0, 500000]."""
+    if value < 1:
+        return 0
+    if value > 499999:
+        return 500000
+    return value
+
+
 def pool_tier(cc84_value):
     """0x1400cbc0: triangular tier from the explicit 0x1400cc84
     return. Tier t holds while 50*(t+1)^2 <= value fails to
