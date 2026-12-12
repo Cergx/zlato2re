@@ -1,0 +1,9 @@
+{
+  "capture": "runs/regen-watch/idx31-33900.json",
+  "scope": "Hero maxima deviations native-vs-port: LIFE slot0 0/slot1 0/slot2 0/slot3 +4; ENERGY +1/0/0/+3; AP +1/0/0/+2; capacity -2.0/0/-4.14/?; AC 0/0/+1/+1; crit 0/0/+3/+3; immunities slot2 +5 (slot3 unmeasured). Slot3 stored core+296/300/304 = 42/36/30 = native maxima (sheet may display stored maxima). Probe: slot1 core+180 (skills idx31) 8195->3 changes NOTHING on sheet (crit4 LIFE80 ENERGY50 AP38 AC13 immunities 16/18 all identical) - idx31 refuted as deviation source. Core+8 race edit also refuted earlier. Deviations classified hero-intrinsic constants absorbed into slot1-fitted formulas; no port change.",
+  "sheet_frame": {
+    "path": "runs/game-command/9af29165-7222-4723-bf46-50fe984e70a8/frame-3.png",
+    "sha256": "aa00535b7c2da7b5b29bd5f1ada123e030f6df4726168ed125691c5161ba772f"
+  },
+  "conclusion": "Per-hero intrinsic terms remain unidentified; formulas fit slot1 exactly by construction and slot2 maxima/capacity-adjacent values partially. Documented, not integrated."
+}
