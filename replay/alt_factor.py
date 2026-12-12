@@ -226,6 +226,59 @@ def def_pct(d540, skill6, row, mod29, *, addon=False, skill4=0):
     return 0 if result < 1 else 50 if result > 50 else result
 
 
+# 0x1400bde0 accuracy-percent constants (Server .data1).
+ACC_C_ROWSCALE = struct.unpack('<d', bytes.fromhex('33 33 33 33 33 33 e3 3f'))[0]
+ACC_C_TAIL = struct.unpack('<f', bytes.fromhex('00 00 40 bf'))[0]
+ACC_C_BONUS20 = struct.unpack('<f', bytes.fromhex('00 00 a0 41'))[0]
+ACC_C_BONUS15 = struct.unpack('<f', bytes.fromhex('00 00 70 41'))[0]
+ACC_C_SCALE = struct.unpack('<f', bytes.fromhex('0c 02 ab 3e'))[0]
+ACC_C_D5A8 = struct.unpack('<f', bytes.fromhex('00 00 c0 3f'))[0]
+ACC_C_BASE = struct.unpack('<f', bytes.fromhex('00 00 48 42'))[0]
+_ACC_ROW_SKILL = {0: 12, 1: 13, 2: 10, 6: 8, 7: 7}
+
+
+def accuracy_pct(skills, d458, d5a8, row, mod_ranged, mod_melee, *,
+                 addon=False, flags20=False):
+    """0x1400bde0: accuracy percent from explicit stage inputs.
+
+    skills maps skill id -> 0x1400cb64 value; d458/d5a8 are the
+    explicit 0x1400d458/0x1400d5a8 returns; row is None or
+    (kind, flag10, row28) for the vtable+0x28 weapon row;
+    mod_ranged/mod_melee are the explicit FUN_14007fb0 stages
+    (0x38 for kinds 3/4/5, else 0x32). Asm-verified term order:
+    f32 base sum, double row scaling, then the (d458>>1)*-0.75f
+    tail; clamp [0, 90].
+    """
+    half = d458 >> 1
+    acc = _f32(_f32(_f32(d5a8 * ACC_C_D5A8) + _f32(skills[24] * 2))
+               + _f32(half))
+    acc = _f32(acc * ACC_C_SCALE) + ACC_C_BASE
+    ranged = False
+    if row is None:
+        if skills[14] > 9:
+            acc += ACC_C_BONUS20
+    else:
+        kind, flag10, row28 = row
+        acc = (float(row28) + acc) * ACC_C_ROWSCALE
+        if kind in (3, 4, 5):
+            ranged = True
+            if skills[9] > 9:
+                acc += ACC_C_BONUS15
+            if addon and flags20:
+                acc += ACC_C_BONUS20
+        elif flag10:
+            if skills[11] > 9:
+                acc += ACC_C_BONUS15
+        else:
+            skill_id = _ACC_ROW_SKILL.get(kind)
+            if skill_id is not None and skills[skill_id] > 9:
+                acc += ACC_C_BONUS15
+    acc += _f32(half * ACC_C_TAIL)
+    mod = mod_ranged if ranged else mod_melee
+    result = _native_round(mod(_f32(acc)))
+    return 0 if result < 1 else 90 if result > 90 else result
+
+
 def c280_pair(v34_value, bound):
     """0x1400c280 out-pair from explicit stage inputs.
 

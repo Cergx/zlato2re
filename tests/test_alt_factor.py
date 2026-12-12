@@ -10,7 +10,7 @@ from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                alt_crit_defense, alt_full_strike,
                                alt_ranged_draw, crit_mult, crit_pct,
                                def_pct, stat_getter, skill_value,
-                               c280_pair)
+                               c280_pair, accuracy_pct)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -105,6 +105,32 @@ class AltFactorTests(TestCase):
         self.assertEqual(c280_pair(-3, 999), (0, 999))
         self.assertEqual(c280_pair(1000, 999), (999, 999))
         self.assertEqual(c280_pair(999, 999), (999, 999))
+
+    def test_accuracy_pct(self):
+        ident = lambda value: value
+
+        def skills(overrides=None):
+            out = {i: 0 for i in range(25)}
+            out.update(overrides or {})
+            return out
+
+        # Base-only: ((0*1.5)+0+5)*0.334f+50 = 51.67; tail 5*-0.75.
+        self.assertEqual(accuracy_pct(skills(), 10, 0, None, ident, ident),
+                         48)
+        # No row, skill14 > 9: +20 before the tail.
+        self.assertEqual(
+            accuracy_pct(skills({14: 10}), 10, 0, None, ident, ident), 68)
+        # Ranged row: (20 + 51.67)*0.6 = 43.0; skill9 bonus +15;
+        # tail -3.75 -> 54.25 rounds to 54. Melee mod must not run.
+        boom = lambda value: (_ for _ in ()).throw(AssertionError)
+        self.assertEqual(
+            accuracy_pct(skills({9: 10}), 10, 0, (4, False, 20), ident, boom),
+            54)
+        # Clamp at 90.
+        self.assertEqual(
+            accuracy_pct(skills({24: 100}), 0, 100, (4, False, 1000),
+                         ident, ident),
+            90)
 
     def test_empty_rows_returns_base(self):
         got = alt_branch_factor(10, 0, [], 10.0)
