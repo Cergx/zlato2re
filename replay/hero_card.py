@@ -180,15 +180,16 @@ def _weapon_skill(kind, stats):
     return None
 
 
-def weapon_damage(worn, totals, skills, dex, level):
+def weapon_damage(worn, totals, skills, effective, level):
     """Sheet damage ranges for the first worn modelled weapon.
 
     Fitted to native sheet readings (tests/fixtures/skill_bonus.json,
     weapon_swaps.json, throwing_damage.json): each end =
     round(template*0.72) + weapon skill (capped at 10+level//4: a
     stored 30 displayed as 15 at lv20) + worn damage effect amount.
-    Below the template dexterity requirement the weapon is inactive
-    (unarmed crushing 1-8, accuracy 62).
+    Below any template requirement (attention/strength/level/
+    dexterity words) the weapon is inactive (unarmed crushing
+    1-8, accuracy 62).
     """
     for kind, reference, _amount in worn:
         if kind not in (0, 1) + _RANGED_KINDS:
@@ -201,7 +202,9 @@ def weapon_damage(worn, totals, skills, dex, level):
         damage = stats['damage']
         if damage is None:
             return None
-        if dex < stats['dex_requirement']:
+        req = stats['requirements']
+        if (effective[2] < req['dexterity'] or effective[0] < req['strength']
+                or effective[3] < req['attention'] or level < req['level']):
             return {'reference': reference, 'active': False,
                     'crushing': (1, 8), 'piercing': (0, 0), 'chopping': (0, 0),
                     'accuracy': 62}
@@ -243,7 +246,7 @@ def hero_card(world: bytes) -> dict:
         'derived_stats': derived_stats(effective, totals, level),
         'skills': core['skills'],
         'weapon_damage': weapon_damage(worn, totals, core['skills'],
-                                       effective[2], level),
+                                       effective, level),
         'effect_totals': totals,
         'worn_bonuses': worn_bonuses(totals),
         'grid': core['grid'],

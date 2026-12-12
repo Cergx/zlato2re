@@ -63,6 +63,11 @@ class ItemStatsTest(unittest.TestCase):
         self.assertEqual(load_item_stats(702)['dex_requirement'], 13)
         self.assertEqual(load_item_stats(742)['dex_requirement'], 1)
         self.assertIsNone(load_item_stats(236)['dex_requirement'])
+        self.assertEqual(load_item_stats(754)['requirements'],
+                         {'attention': 16, 'strength': 1, 'level': 15,
+                          'dexterity': 1})
+        self.assertEqual(load_item_stats(1078)['requirements']['strength'], 16)
+        self.assertEqual(load_item_stats(1092)['requirements']['level'], 21)
 
     def test_money_and_paper(self):
         self.assertEqual(load_item_stats(812)['price'], 1)

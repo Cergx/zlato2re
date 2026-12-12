@@ -1,0 +1,111 @@
+{
+  "capture": "runs/regen-watch/crit-21596.json",
+  "manifest": "runs/20261212T203221.235859Z-input-f173a327/manifest.json",
+  "cleanup": "COMPLETED via focus wrapper (after toast host termination pid22044); runner cleanup_errors=[\"game cleanup: owned PID image path changed; refusing termination\"] but WM_CLOSE had ended game, work==base verified, no processes",
+  "scope": "Weapon ref swaps into slot10 kind4 record. Hero baseline str8 con13 dex22 attn14 int11 wis9 luck11 L20.",
+  "cases": [
+    {
+      "weapon": 754,
+      "words11_17": [
+        16,
+        1,
+        1,
+        1,
+        1,
+        15,
+        1
+      ],
+      "at": {
+        "str": 8,
+        "attn": 14
+      },
+      "active": false,
+      "crit": "4%",
+      "frame": {
+        "path": "runs/game-command/7cea67bc-16a7-4766-9721-b961780b48c6/frame-3.png",
+        "sha256": "ac1cd6fc39e9e8a5409be7feff252737af19f7759099b0c982dad2aa36ed442f"
+      }
+    },
+    {
+      "weapon": 754,
+      "at": {
+        "str": 17,
+        "attn": 14
+      },
+      "active": false,
+      "crit": "4%",
+      "frame": {
+        "path": "runs/game-command/159b0ae5-790e-48c7-bcf9-a41f6f316ebd/frame-3.png",
+        "sha256": "e6bfd59f5b476bda3cf326eed573302cda74ef8aff656a1f8be1d2ecca8a0914"
+      }
+    },
+    {
+      "weapon": 754,
+      "at": {
+        "str": 8,
+        "attn": 16
+      },
+      "active": true,
+      "crit": "4%",
+      "frame": {
+        "path": "runs/game-command/620a2d72-8be2-412f-8e0d-d7841ef95a93/frame-3.png",
+        "sha256": "44328c451041b2b1a5266e965fa88f4a5ced814b08346bc42515db3b109ec1b4"
+      }
+    },
+    {
+      "weapon": 1092,
+      "words11_17": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        21,
+        1
+      ],
+      "active": false,
+      "crit": "4%",
+      "frame": {
+        "path": "runs/game-command/07f701a0-9ca6-4ad1-911a-cd7382a5c760/frame-3.png",
+        "sha256": "a4088851177532885bfded9c936c39be4fb00ef7c18f848c96eddf08fb5022ac"
+      }
+    },
+    {
+      "weapon": 1078,
+      "words11_17": [
+        1,
+        16,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "at": {
+        "str": 8
+      },
+      "active": false,
+      "frame": {
+        "path": "runs/game-command/fd865ed4-e738-4fac-9001-ab58b09a48b2/frame-3.png",
+        "sha256": "d1ca7d6adf3725dd9e1d013d50eeace28e84da76f79c25bb649f14fc17f1eb5e"
+      }
+    },
+    {
+      "weapon": 1078,
+      "at": {
+        "str": 20
+      },
+      "active": true,
+      "sheet": {
+        "crushing": "16-20",
+        "chopping": "12-24",
+        "accuracy": "82%"
+      },
+      "frame": {
+        "path": "runs/game-command/de7330f9-5953-4126-85e2-e646c9a9cd94/frame-3.png",
+        "sha256": "c98e9be62fa315a10990333a18175116b0f04d33fdfc14a42f634d1c4b83078a"
+      }
+    }
+  ],
+  "conclusion": "Requirement words: props[11]=attention (754 gates at attn16), props[12]=strength (1078 gates between str8 and str20, value16), props[16]=level (hypothesis: 1092@21 inactive at L20, 754@15 active L20, 742@10 active L14), props[17]=dexterity (earlier). Words 13-15 unidentified. Crit stays 4% (worn+3) in all inactive/active states \u2014 crit base not from props[16]."
+}
