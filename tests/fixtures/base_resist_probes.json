@@ -1,0 +1,26 @@
+{
+  "capture": "runs/regen-watch/baseprobe-12372.json",
+  "scope": "Slot4 hero dex5base and str5base edits: resist stays (2,5,4) - neither stat drives base pierce/chop. Auth slot3 (L8, worn 249/371/742/918): native resist (10,14,10) vs model (6,5,4). Editor strips of 742, then 742+918 (paperdoll-verified) leave (10,14,10) unchanged: excess is hero-intrinsic (slot3 deviates on LIFE/ENERGY/AP/AC/crit too), not item intrinsics. Vertas (2,2,2) likewise hero-intrinsic.",
+  "frames": {
+    "dex5": {
+      "path": "runs/game-command/df20a6a7-48af-4f75-b74c-cceb9226de7f/frame-3.png",
+      "sha256": "751a7218af1db16e3842e22ac0b286c6f60f1a6a63a7d323b833936837787809"
+    },
+    "str5": {
+      "path": "runs/game-command/74abb5a0-1765-4ff1-8aa3-abeedcca354f/frame-3.png",
+      "sha256": "8be2f187dfe578527c87bc45e10c3bdbf0c9f279c9fdacf6566a6c80c05ca7e3"
+    },
+    "slot3auth": {
+      "path": "runs/game-command/854a276b-18d7-4329-a44f-97c8dda5bbbd/frame-3.png",
+      "sha256": "a9dc4cc39cc074b251c1926b4c1256d87aebb8e3c56a91a0b59525a6a6b1fe48"
+    },
+    "slot3minus742": {
+      "path": "runs/game-command/100144c9-7d1a-4a36-8843-84108d3dd77b/frame-3.png",
+      "sha256": "8ad08fb462030f17fe801f69f9c71248e3da9af2abb14e0c51f3cb9b0a94e63b"
+    },
+    "slot3minusboth": {
+      "path": "runs/game-command/3fe08fd1-d47f-4238-be6b-49c3fe387df6/frame-3.png",
+      "sha256": "0312a7b2c04ceea7fc5a9d3d5c0f5fa6aacbbd2642fd459d08e833fcc8122f0c"
+    }
+  }
+}

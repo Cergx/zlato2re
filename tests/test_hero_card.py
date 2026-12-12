@@ -82,6 +82,8 @@ class CardTests(unittest.TestCase):
     # +4/+3/+2 above (LIFE/ENERGY/AP) and crit native 4 vs 1 here -
     # hero-intrinsic deviations (heroes_deviations.json). Damage,
     # accuracy 79 and AC-adjacent fields match native sheet reads.
+    # Native resist (10,14,10) vs pinned (6,5,4) is the same class
+    # of hero-intrinsic deviation (base_resist_probes.json).
     def test_slot3_card(self):
         self.assertEqual(card_of('slot3.sav'), {
             'name': 'Cergx', 'level': 8, 'xp': 2889, 'xppts': 18,
