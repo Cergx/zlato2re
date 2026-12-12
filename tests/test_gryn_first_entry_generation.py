@@ -3818,6 +3818,22 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p716l5-walk-checkpoint.json', 900, 707, 177, 'merchant',
             'nearest=L0.P716_traider1@131,43 distance=6')
 
+    def test_walk_p654l6_l6_1_generated_anchor(self):
+        # l6_1 fresh anchor at packaged entry L6_1_e_L6_1_1 (167,29);
+        # partner entry e_L6_2 origin is blocked. l6_2 anchor refused:
+        # no cardinal route from any entry origin to P707@164,9.
+        self._walk_anchor_run(
+            'l6_1', 167, 29, [],
+            'p654l6', '156 124', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P654_spelltraider1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=939 x1 for 175.',
+            'Wallets: Hero 1000->825; merchant 642->817.',
+            'p654l6-walk-checkpoint.json', 825, 817, 175, 'merchant',
+            'nearest=L0.P654_spelltraider1@156,124 distance=6')
+
     def test_walk_p736_l10_2_generated(self):
         # Walk arm into a WALK_DESTINATIONS level: l10_1 fresh anchor ->
         # tg_exit_L10_2 edge into l10_2 (mask pixel 2538,374 is the
