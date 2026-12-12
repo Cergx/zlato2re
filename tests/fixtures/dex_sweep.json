@@ -1,0 +1,75 @@
+{
+  "capture": "runs/regen-watch/dex-4824.json",
+  "manifest": "runs/20261212T173212.752366Z-input-963835d8/manifest.json",
+  "cleanup": "COMPLETED no errors via focus wrapper",
+  "scope": "Slot10-base L20 dex sweep sheet idx2, effective = sheet+2. Others: str8 con13 attn14 int11 wis9.",
+  "points": [
+    {
+      "dex": 5,
+      "life_max": 71,
+      "energy_max": 50,
+      "ap_max": 21,
+      "capacity_max": 48.4,
+      "frame": {
+        "path": "runs/game-command/ad5ecce9-f5ae-429c-917b-60539ac0f293/frame-3.png",
+        "sha256": "aea7c8050aa8c19df9a385d0c39e9c1aecb294bc5626eb405c7490fe04a49bbf"
+      }
+    },
+    {
+      "dex": 10,
+      "life_max": 71,
+      "energy_max": 50,
+      "ap_max": 26,
+      "capacity_max": 48.4,
+      "frame": {
+        "path": "runs/game-command/cbfce173-ede7-42cb-931f-efbcb2745b89/frame-3.png",
+        "sha256": "21f11d67410bca024614a29bacc7e8c5ea48974e605274b4f2c205f8471daa7d"
+      }
+    },
+    {
+      "dex": 15,
+      "life_max": 71,
+      "energy_max": 50,
+      "ap_max": 31,
+      "capacity_max": 48.4,
+      "frame": {
+        "path": "runs/game-command/968c61b3-7327-4bca-9dc0-39ad2ec12651/frame-3.png",
+        "sha256": "162a0116c6d1f9c7a0de7a98f3a64df4570e1e69a0c05a6c9a7acbe6508880c5"
+      }
+    },
+    {
+      "dex": 20,
+      "life_max": 71,
+      "energy_max": 50,
+      "ap_max": 36,
+      "capacity_max": 48.4,
+      "frame": {
+        "path": "runs/game-command/567353e6-0f1e-4e97-8e9b-fee2dcb87b7c/frame-3.png",
+        "sha256": "c984fbbba59aa0a07e706a644f225517b00133017a3b57cd9e97f7ea86feca31"
+      }
+    },
+    {
+      "dex": 25,
+      "life_max": 71,
+      "energy_max": 50,
+      "ap_max": 41,
+      "capacity_max": 48.4,
+      "frame": {
+        "path": "runs/game-command/a7a0970f-a206-4ac9-af70-9ca67e1bf1bd/frame-3.png",
+        "sha256": "35780516f846d48d7412374aed0a26b37982a1bbc27026b469968ef94d7921cb"
+      }
+    },
+    {
+      "dex": 30,
+      "life_max": 71,
+      "energy_max": 50,
+      "ap_max": 46,
+      "capacity_max": 48.4,
+      "frame": {
+        "path": "runs/game-command/1da25e3d-db30-4c28-9be2-d8f4674b4769/frame-3.png",
+        "sha256": "038cb7e69ac87007741971c2aaa9e54051b1f07810b2aef95cf68f8baa0365bd"
+      }
+    }
+  ],
+  "conclusion": "Dexterity affects ONLY AP (+1 per dex). LIFE/ENERGY/capacity dex terms in prior fit were level terms: LIFE level adj L1=-11,L14=-2,L20=0; ENERGY L1=-5; AP L1=-2 (attn//2+dex+9-2[con<12]); capacity L1=-4.1."
+}
