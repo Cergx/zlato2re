@@ -1,0 +1,9 @@
+{
+  "capture": "runs/regen-watch/w14-33580.json",
+  "scope": "Weapon280 (kind11 ammo template, words [1,1,1,17,1,1,1]) swapped into kind4 worn record of slot10 base; load crashes game loader (Runtime Error dialog).",
+  "crash_frame": {
+    "path": "runs/game-command/b39f4152-b9ab-4421-a6bb-02a9551e66e5/frame-5.png",
+    "sha256": "3d0ff55a5eb348bafda8a4a1bbc2922dca0fbc54065ca6c9ff728f1a4cc1730b"
+  },
+  "conclusion": "Kind11 (and kind16 earlier) refs in a kind4 weapon record crash the loader; word14/15 identification via swap is blocked for kinds 11/12/13 (the only kinds with word14>=17). Words14/15 remain unidentified; candidates con/int/luck (two of three)."
+}
