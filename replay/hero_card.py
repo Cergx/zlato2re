@@ -13,7 +13,13 @@ template rows when non-empty, else saved rows; other kinds use saved rows.
 `worn_bonuses` names the proven non-attribute totals (damage dealt,
 resistances, immunities, maxima, armor class, crit, AP, fame); base
 sheet values for those fields are not stored in the save, so only the
-worn bonuses are published, never invented totals.
+worn bonuses are published. Derived sheet maxima (LIFE/ENERGY/AP/
+capacity) are computed by `derived_stats` from effective attributes
+using formulas fitted to native single-attribute sheet sweeps
+(tests/fixtures/con_sweep_life.json, str_int_sweep.json,
+wis_attn_sweep.json, vertas_sheet.json); dexterity terms are fitted
+on the three observed heroes and the capacity dexterity slope on
+the Vertas point alone, so other heroes may deviate.
 """
 from __future__ import annotations
 
@@ -57,7 +63,8 @@ def effect_totals(worn_mods, template_rows_of=_template_rows):
 
 # effect -> worn bonus field name; each pinned by a native one-dword
 # experiment (see RE_TASKS row 2 fixtures). Capacity (30) stays in raw
-# amount units: its display scaling (amt5 -> +0.6 shown) is unrecovered.
+# amount units here; its display scaling (amt5 -> +0.6 shown) is applied
+# only inside derived_stats (single measured point).
 _BONUS_FIELDS = {
     1: 'damage_cold', 33: 'damage_chopping', 34: 'damage_crushing',
     35: 'damage_piercing',
@@ -87,19 +94,44 @@ def effective_stats(stats, worn_mods, template_rows_of=_template_rows):
     return tuple(out)
 
 
+def derived_stats(effective, totals):
+    """Sheet maxima from effective (str, const, dex, attn, int, wis, luck).
+
+    Fitted to the native sweep fixtures named in the module docstring:
+    LIFE exact on every measured point (incl. Vertas and slot2);
+    ENERGY/AP exact on the L20 sweeps and Vertas; capacity exact on
+    the sweeps, +0.24/dex below dex 22 from the single Vertas point.
+    Effect 30 adds 0.12 per amount (one measured point: amt5 -> +0.6).
+    """
+    strength, const, dex, attn, intel, wis, _luck = effective
+    return {
+        'life_max': (4 * const + 2 * strength + 3 + (const - 9) // 5
+                     + (strength - 4) // 8 + (2 * dex) // 3 - 14),
+        'energy_max': (30 + intel + wis + (8 * (wis - 9)) // 3
+                       + 5 * (intel >= 14) - 3 * (const < 12)
+                       + (dex - 22) // 4),
+        'action_points_max': (31 + attn // 2 - 2 * (const < 12)
+                              + ((dex - 22) * 11) // 10),
+        'capacity_max': round(2.2 * (strength + const + 1)
+                              + 0.24 * (dex - 22) + 0.12 * totals.get(30, 0), 2),
+    }
+
+
 def hero_card(world: bytes) -> dict:
     """Full hero card from decompressed world bytes."""
     name, info = parse_bt_info(world)
     core = parse_hero_core(world)
     worn_mods = load_hero_worn_mods(world)
     totals = effect_totals(worn_mods)
+    effective = effective_stats(core['stats'], worn_mods)
     return {
         'name': name,
         'level': xp_to_level(core['xp']),
         'xp': core['xp'],
         'xppts': core['xppts'],
         'stats': core['stats'],
-        'effective_stats': effective_stats(core['stats'], worn_mods),
+        'effective_stats': effective,
+        'derived_stats': derived_stats(effective, totals),
         'effect_totals': totals,
         'worn_bonuses': worn_bonuses(totals),
         'grid': core['grid'],

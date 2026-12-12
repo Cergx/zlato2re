@@ -21,6 +21,8 @@ class CardTests(unittest.TestCase):
         self.assertEqual(card_of('slot0.sav'), {
             'name': 'Вертас', 'level': 1, 'xp': 0, 'xppts': 300,
             'stats': (5, 5, 5, 5, 5, 5, 5), 'effective_stats': (5, 5, 5, 5, 5, 5, 5),
+            'derived_stats': {'life_max': 21, 'energy_max': 21,
+                              'action_points_max': 12, 'capacity_max': 20.12},
             'effect_totals': {},
             'worn_bonuses': {},
             'grid': (279, 71),
@@ -32,6 +34,8 @@ class CardTests(unittest.TestCase):
             'name': 'Cergx', 'level': 20, 'xp': 19389, 'xppts': 91,
             'stats': (8, 11, 20, 13, 9, 7, 11),
             'effective_stats': (8, 15, 22, 14, 11, 9, 11),
+            'derived_stats': {'life_max': 80, 'energy_max': 50,
+                              'action_points_max': 38, 'capacity_max': 52.8},
             'effect_totals': {7: 4, 52: 18, 51: 3, 29: 5, 42: 25, 47: 25,
                               44: 50, 28: -3, 8: 1, 43: 2, 18: 6, 45: 8,
                               1: 4, 9: 2, 10: 2, 24: 40, 27: 3, 15: 50,
@@ -47,6 +51,11 @@ class CardTests(unittest.TestCase):
             'worn': ((11, 265, 1), (17, 233, 1), (15, 6, 1), (16, 155, 1),
                      (4, 702, 1), (9, 922, 50), (12, 297, 1), (14, 381, 1),
                      (17, 236, 1), (15, 76, 1))})
+
+
+    def test_slot2_derived_life(self):
+        # Native sheet: LIFE-max 65 at effective con12/str8/dex19 (slot2 fixture).
+        self.assertEqual(card_of('slot2.sav')['derived_stats']['life_max'], 65)
 
 
 class EffectiveStatsTests(unittest.TestCase):
