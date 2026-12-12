@@ -17,9 +17,9 @@ worn bonuses are published. Derived sheet maxima (LIFE/ENERGY/AP/
 capacity) are computed by `derived_stats` from effective attributes
 using formulas fitted to native single-attribute sheet sweeps
 (tests/fixtures/con_sweep_life.json, str_int_sweep.json,
-wis_attn_sweep.json, vertas_sheet.json); dexterity terms are fitted
-on the three observed heroes and the capacity dexterity slope on
-the Vertas point alone, so other heroes may deviate.
+wis_attn_sweep.json, vertas_sheet.json, dex_sweep.json); level
+terms are fitted on the three observed heroes, so other levels
+may deviate.
 """
 from __future__ import annotations
 
@@ -94,26 +94,30 @@ def effective_stats(stats, worn_mods, template_rows_of=_template_rows):
     return tuple(out)
 
 
-def derived_stats(effective, totals):
+def derived_stats(effective, totals, level):
     """Sheet maxima from effective (str, const, dex, attn, int, wis, luck).
 
-    Fitted to the native sweep fixtures named in the module docstring:
-    LIFE exact on every measured point (incl. Vertas and slot2);
-    ENERGY/AP exact on the L20 sweeps and Vertas; capacity exact on
-    the sweeps, +0.24/dex below dex 22 from the single Vertas point.
-    Effect 30 adds 0.12 per amount (one measured point: amt5 -> +0.6).
+    Fitted to the native sweep fixtures named in the module docstring.
+    A dexterity sweep (dex_sweep.json) showed dexterity moves only AP
+    (+1 each); the remaining cross-hero differences are level terms:
+    LIFE adj -11 at lv1, -2 at lv14, 0 at lv20; ENERGY (level-20)//4;
+    AP (level-20)//10; capacity slope 4.1/19 per level (lv1 vs lv20
+    points only). Effect 30 adds 0.12 per amount (one measured
+    point: amt5 -> +0.6).
     """
     strength, const, dex, attn, intel, wis, _luck = effective
+    life_level = -11 if level == 1 else (level - 20) // 3
     return {
         'life_max': (4 * const + 2 * strength + 3 + (const - 9) // 5
-                     + (strength - 4) // 8 + (2 * dex) // 3 - 14),
+                     + (strength - 4) // 8 + life_level),
         'energy_max': (30 + intel + wis + (8 * (wis - 9)) // 3
                        + 5 * (intel >= 14) - 3 * (const < 12)
-                       + (dex - 22) // 4),
-        'action_points_max': (31 + attn // 2 - 2 * (const < 12)
-                              + ((dex - 22) * 11) // 10),
+                       + (level - 20) // 4),
+        'action_points_max': (9 + attn // 2 + dex - 2 * (const < 12)
+                              + (level - 20) // 10),
         'capacity_max': round(2.2 * (strength + const + 1)
-                              + 0.24 * (dex - 22) + 0.12 * totals.get(30, 0), 2),
+                              + 0.12 * totals.get(30, 0)
+                              + (level - 20) * 4.1 / 19, 2),
     }
 
 
@@ -131,7 +135,7 @@ def hero_card(world: bytes) -> dict:
         'xppts': core['xppts'],
         'stats': core['stats'],
         'effective_stats': effective,
-        'derived_stats': derived_stats(effective, totals),
+        'derived_stats': derived_stats(effective, totals, xp_to_level(core['xp'])),
         'effect_totals': totals,
         'worn_bonuses': worn_bonuses(totals),
         'grid': core['grid'],

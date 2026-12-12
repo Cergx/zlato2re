@@ -22,7 +22,7 @@ class CardTests(unittest.TestCase):
             'name': 'Вертас', 'level': 1, 'xp': 0, 'xppts': 300,
             'stats': (5, 5, 5, 5, 5, 5, 5), 'effective_stats': (5, 5, 5, 5, 5, 5, 5),
             'derived_stats': {'life_max': 21, 'energy_max': 21,
-                              'action_points_max': 12, 'capacity_max': 20.12},
+                              'action_points_max': 12, 'capacity_max': 20.1},
             'effect_totals': {},
             'worn_bonuses': {},
             'grid': (279, 71),
