@@ -374,6 +374,56 @@ def accuracy_pct(skills, d458, d5a8, row, mod_ranged, mod_melee, *,
     return 0 if result < 1 else 90 if result > 90 else result
 
 
+# 0x140094cc range-scale constants (f64, Server .data1).
+RANGE94_C_V0 = struct.unpack('<d', bytes.fromhex('9a 99 99 99 99 99 b9 3f'))[0]
+RANGE94_C_D678 = struct.unpack('<d', bytes.fromhex('7b 14 ae 47 e1 7a 84 3f'))[0]
+RANGE94_C_BASE = struct.unpack('<d', bytes.fromhex('00 00 00 00 00 00 f0 3f'))[0]
+RANGE94_C_BONUS = struct.unpack('<f', bytes.fromhex('66 66 86 3f'))[0]
+
+
+def range_scale_94c(d678, skill26, vtable0_value, *, addon=False,
+                    slice_flags=0, row_kind=None):
+    """0x140094cc: range scale from explicit stage inputs.
+
+    acc = d678*0.01 + 1.0 (f64); skill26 > 14 multiplies by
+    (min(vtable0, 10)*0.1 + 1.0); add-on kind-matched flags
+    (slice bit 4 with kind 0, bit 0x40 with kind 1) multiply
+    by 1.05f each.
+    """
+    acc = d678 * RANGE94_C_D678 + RANGE94_C_BASE
+    if skill26 > 14:
+        value = vtable0_value
+        if value > 10:
+            value = 10
+        acc = (value * RANGE94_C_V0 + RANGE94_C_BASE) * acc
+    if addon and row_kind is not None:
+        if slice_flags & 4 and row_kind == 0:
+            acc *= RANGE94_C_BONUS
+        if slice_flags & 0x40 and row_kind == 1:
+            acc *= RANGE94_C_BONUS
+    return acc
+
+
+_G7C8_ROW_SKILL = {0: 12, 1: 13, 2: 10, 6: 8, 7: 7}
+
+
+def weapon_skill_value(skills, row_kind, row_flag10):
+    """0x14007cc8: weapon-skill addend for range resolvers.
+
+    No row returns skill14*2; kinds 3/4/5 return skill9; the
+    flag-0x10 row returns skill11; other kinds map 0/1/2/6/7 to
+    skills 12/13/10/8/7; unlisted kinds return 0.0.
+    """
+    if row_kind is None:
+        return float(skills[14] * 2)
+    if row_kind in (3, 4, 5):
+        return float(skills[9])
+    if row_flag10:
+        return float(skills[11])
+    skill_id = _G7C8_ROW_SKILL.get(row_kind)
+    return float(skills[skill_id]) if skill_id is not None else 0.0
+
+
 def c280_pair(v34_value, bound):
     """0x1400c280 out-pair from explicit stage inputs.
 

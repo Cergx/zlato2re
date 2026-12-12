@@ -12,7 +12,8 @@ from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                def_pct, stat_getter, skill_value,
                                c280_pair, accuracy_pct, alt_range_c704,
                                AltRange, alt85_branch_factor,
-                               alt_range_c88c, alt40_branch_factor)
+                               alt_range_c88c, alt40_branch_factor,
+                               range_scale_94c, weapon_skill_value)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -171,6 +172,35 @@ class AltFactorTests(TestCase):
         got = alt40_branch_factor(0, 0, [(0, 100)], 16.649999618530273)
         self.assertEqual(got.argument, 16.649999618530273)
         self.assertEqual(got.percent, 17)
+
+    def test_range_scale_and_weapon_skill(self):
+        self.assertEqual(range_scale_94c(100, 0, 0), 2.0)
+        self.assertEqual(range_scale_94c(100, 14, 99), 2.0)
+        # skill26 > 14: (min(99,10)*0.1+1) * 2.0 = 4.0.
+        self.assertEqual(range_scale_94c(100, 15, 99), 4.0)
+        self.assertEqual(range_scale_94c(100, 15, 5), 3.0)
+        self.assertAlmostEqual(
+            range_scale_94c(100, 0, 0, addon=True, slice_flags=4,
+                            row_kind=0),
+            2.1, places=6)
+        self.assertEqual(
+            range_scale_94c(100, 0, 0, addon=True, slice_flags=4,
+                            row_kind=1),
+            2.0)
+
+        def skills(overrides=None):
+            out = {i: 0 for i in range(25)}
+            out.update(overrides or {})
+            return out
+
+        self.assertEqual(weapon_skill_value(skills({14: 7}), None, False),
+                         14.0)
+        self.assertEqual(weapon_skill_value(skills({9: 6}), 4, False), 6.0)
+        self.assertEqual(
+            weapon_skill_value(skills({11: 5}), 0, True), 5.0)
+        self.assertEqual(weapon_skill_value(skills({12: 4}), 0, False), 4.0)
+        self.assertEqual(weapon_skill_value(skills({7: 3}), 7, False), 3.0)
+        self.assertEqual(weapon_skill_value(skills(), 9, False), 0.0)
 
     def test_empty_rows_returns_base(self):
         got = alt_branch_factor(10, 0, [], 10.0)
