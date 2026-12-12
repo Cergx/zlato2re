@@ -1,0 +1,71 @@
+{
+  "capture": "runs/regen-watch/cloth-33680.json",
+  "manifest": "runs/20261212T150016.909080Z-input-99acfc76/manifest.json",
+  "control": {
+    "slot": 10,
+    "frame": "runs/game-command/5fd6be19-e6e8-4095-ace6-d1dd6df723f2/frame-3.png",
+    "sha256": "d05948e127a0214a807646df60b5611bb94349a5528102dbea6ffdee15884db4",
+    "stats": [
+      8,
+      15,
+      22,
+      14,
+      9,
+      11,
+      11
+    ],
+    "life": 43,
+    "maximum": 80,
+    "level": 20,
+    "xp": 19389,
+    "save_sha256": "a3307c789f3b14321a7cf91e33011fda76192945760a6f16f3d51ac1a2a0930c",
+    "zeroed": []
+  },
+  "scope": "Slot1 lvl20 XP19389. Control stats [8,15,22,14,9,11,11] fame47 energy50 AP38 (worn_life sheets[0] frame). Zero one saved amount at a time.",
+  "cases": [
+    {
+      "item": 297,
+      "row": 0,
+      "zeroed": {
+        "effect": 9,
+        "amount_before": 2
+      },
+      "agility": 20,
+      "frame": {
+        "path": "runs/game-command/0dd44aa3-b0d5-44e1-949c-dc32584086a4/frame-5.png",
+        "sha256": "7ec5b2c616efe8e3e7786ae283a694f57a21da8fae594bc4b3858f071be4944c"
+      },
+      "input_sha256": "d7b7a60370c78254c1e34fca0effc313be6420bc66be3feb1f791c26ec7cbdf7"
+    },
+    {
+      "item": 381,
+      "row": 0,
+      "zeroed": {
+        "effect": 10,
+        "amount_before": 2
+      },
+      "intellect": 9,
+      "energy_max": 47,
+      "frame": {
+        "path": "runs/game-command/61f44945-25e2-49cf-a2b4-3f36b5b76fcb/frame-5.png",
+        "sha256": "14c8617665d23cd4d242fc77c98c4eab1cf0fb427c1c242f6276b959f05bdef6"
+      },
+      "input_sha256": "bfa85835c5bf0854071018d232d57d63d5a14ad509b1ecada0f12f0918e91474"
+    },
+    {
+      "item": 381,
+      "row": 1,
+      "zeroed": {
+        "effect": 28,
+        "amount_before": 7
+      },
+      "fame": 40,
+      "frame": {
+        "path": "runs/game-command/2fb526a5-9394-4f14-8873-300f5cf2f523/frame-5.png",
+        "sha256": "e58ea363c6e8c3135ad6576b45dbb0dd04fd175ff0775735484dbc0e218e424a"
+      },
+      "input_sha256": "492d79868eb66dac08c026d16118804d3a4d45c20958e6678f9137f9e7ce3e4d"
+    }
+  ],
+  "conclusion": "Clothing saved rows apply like generated accessory rows: e9 agility, e10 intellect (+energy max), e28 fame. No template-row override observed for 297/381."
+}

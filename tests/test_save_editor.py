@@ -208,6 +208,14 @@ class SaveEditorTest(unittest.TestCase):
             save.zero_worn_mod_amounts(target=(2, row))
             self.assertEqual(hashlib.sha256(save.rebuild()).hexdigest(), case['input_sha256'])
 
+    def test_generated_clothing_rows_match_native_inputs(self):
+        proof = json.loads((ROOT / 'tests/fixtures/slot1_clothing_generated.json').read_bytes())
+        for case in proof['cases']:
+            save = save_editor.NativeSave((BASE / 'slot1.sav').read_bytes())
+            ordinal = {297: 6, 381: 7}[case['item']]
+            save.zero_worn_mod_amounts(target=(ordinal, case['row']))
+            self.assertEqual(hashlib.sha256(save.rebuild()).hexdigest(), case['input_sha256'])
+
     def test_accessory_transfers_match_loaded_native_inputs(self):
         proof = json.loads((ROOT / 'tests/fixtures/accessory_from_bag.json').read_bytes())
         low, below, threshold, bracelets = proof['loads']
