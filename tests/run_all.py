@@ -57,7 +57,7 @@ FLOORS = {
     'test_kotar_gryn_walk_trade_checkpoint.py': 1,
     'test_gryn_two_instance_trade.py': 4,  # +1 terminal sell-back of 325
     'test_gryn_save_snapshot.py': 2,
-    'test_container_diff.py': 4,
+    'test_container_diff.py': 8,
     'test_gryn_first_entry_generation.py': 99,  # +1 P300 l4_1 anchor walk pin; +1 generated sell-back
     # +1 p300l4 terminal generated+saved (custom d300.age script)
     # +1 p472l10 terminal generated-only (universal trader script)
