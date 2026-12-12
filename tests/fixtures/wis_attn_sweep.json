@@ -1,0 +1,97 @@
+{
+  "capture": "runs/regen-watch/wisattn-15020.json",
+  "manifest": "runs/20261212T171233.565477Z-input-a5031335/manifest.json",
+  "cleanup": "COMPLETED no errors via focus wrapper runs/regen-watch/focus_launch.py (AttachThreadInput forced GX foreground; Orca Chrome window held foreground)",
+  "scope": "Slot10-base L20 sweeps: int17, wis 6/12/15, attn 10/18, con 18/22 (sheet idx4 int, idx5 wis, idx3 attn, idx1 con).",
+  "points": [
+    {
+      "case": "int17",
+      "life_max": 71,
+      "energy_max": 61,
+      "ap_max": 38,
+      "capacity_max": 48.4,
+      "frame": {
+        "path": "runs/game-command/81aa02d4-a497-4ee9-b0d2-34f5317362e7/frame-3.png",
+        "sha256": "c6f5a97caf2560cbc5108350006c047281bbd814b2c2e43c06d7c56dadac3488"
+      }
+    },
+    {
+      "case": "wis6",
+      "life_max": 71,
+      "energy_max": 40,
+      "ap_max": 38,
+      "capacity_max": 48.4,
+      "frame": {
+        "path": "runs/game-command/50ac84c6-0074-4c69-8d24-7d4b994cc12a/frame-3.png",
+        "sha256": "ab9821a39af4e05b07980a2e5bf07b4f3ff23afa9d81854f4efedb3691d8c81c"
+      }
+    },
+    {
+      "case": "wis12",
+      "life_max": 71,
+      "energy_max": 61,
+      "ap_max": 38,
+      "capacity_max": 48.4,
+      "frame": {
+        "path": "runs/game-command/2ffd625a-a0b4-4d56-93f6-34e16f5445dc/frame-3.png",
+        "sha256": "e7e925dbf743c3a5d0b986f463d172243317d2bf1d4ceec8ca2c42bcf865678e"
+      }
+    },
+    {
+      "case": "wis15",
+      "life_max": 71,
+      "energy_max": 72,
+      "ap_max": 38,
+      "capacity_max": 48.4,
+      "frame": {
+        "path": "runs/game-command/8e75d1d7-88bb-4a23-be01-489c82d9145e/frame-3.png",
+        "sha256": "8b2342ce4a2804360916ac7eebd406aafc23eae5b7a3f54092ed51810af026d9"
+      }
+    },
+    {
+      "case": "attn10",
+      "life_max": 71,
+      "energy_max": 50,
+      "ap_max": 36,
+      "capacity_max": 48.4,
+      "frame": {
+        "path": "runs/game-command/11c51cac-5f04-4e72-a615-185dcd5d983f/frame-3.png",
+        "sha256": "3761ba0e05fea1e54b2e2498979c73efa60ad99de114058b49cbb0ecc6e5bfa7"
+      }
+    },
+    {
+      "case": "attn18",
+      "life_max": 71,
+      "energy_max": 50,
+      "ap_max": 40,
+      "capacity_max": 48.4,
+      "frame": {
+        "path": "runs/game-command/ec0ddf46-c556-4c10-a8e4-806aceb06309/frame-3.png",
+        "sha256": "8fe333ad46d76a92f052e21fe8f818193dc3386748fb6cf278a2e2265d088b8c"
+      }
+    },
+    {
+      "case": "con18",
+      "life_max": 92,
+      "energy_max": 50,
+      "ap_max": 38,
+      "capacity_max": 59.4,
+      "frame": {
+        "path": "runs/game-command/ff7e52cd-57cb-4dd6-a192-c3bc9a0a2e5f/frame-3.png",
+        "sha256": "849d875d7c09abf9c36347ba25e853a62a80afbbe613d6fd081d5d71819148bc"
+      }
+    },
+    {
+      "case": "con22",
+      "life_max": 109,
+      "energy_max": 50,
+      "ap_max": 38,
+      "capacity_max": 68.2,
+      "frame": {
+        "path": "runs/game-command/34b18228-f69d-4461-852c-2a71ac3a60b6/frame-3.png",
+        "sha256": "e489f776c4d7a6209e51fd1b3f2f63fce748191cc7813e0e30664e3c1d9af927"
+      }
+    }
+  ],
+  "conclusion": "LIFE Tc=floor((con-9)/5) confirmed at con18/22 (92/109). ENERGY: int14+ tier +5 (int17=61); wis slope ~11/3 (40/50/61/72 at wis6/9/12/15, int11); AP=31+attn//2 at L20 (36/38/40 at attn10/14/18)."
+}
