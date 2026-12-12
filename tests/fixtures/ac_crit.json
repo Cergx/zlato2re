@@ -1,0 +1,95 @@
+{
+  "scope": "AC/crit rows mined from con/dex/level sweep frames (worn e29=+5, e51=+3 on Cergx base).",
+  "ac_points": [
+    {
+      "case": "con6 dex22 L20",
+      "ac_total": 12,
+      "ac_base": 7
+    },
+    {
+      "case": "con10 dex22 L20",
+      "ac_total": 12,
+      "ac_base": 7
+    },
+    {
+      "case": "con12 dex22 L20",
+      "ac_total": 12,
+      "ac_base": 7
+    },
+    {
+      "case": "con13 dex22 L20",
+      "ac_total": 13,
+      "ac_base": 8
+    },
+    {
+      "case": "con19 dex22 L20",
+      "ac_total": 13,
+      "ac_base": 8
+    },
+    {
+      "case": "dex5 con13 L20",
+      "ac_total": 7,
+      "ac_base": 2
+    },
+    {
+      "case": "dex10 con13 L20",
+      "ac_total": 9,
+      "ac_base": 4
+    },
+    {
+      "case": "dex15 con13 L20",
+      "ac_total": 10,
+      "ac_base": 5
+    },
+    {
+      "case": "dex20 con13 L20",
+      "ac_total": 12,
+      "ac_base": 7
+    },
+    {
+      "case": "dex25 con13 L20",
+      "ac_total": 14,
+      "ac_base": 9
+    },
+    {
+      "case": "dex30 con13 L20",
+      "ac_total": 15,
+      "ac_base": 10
+    },
+    {
+      "case": "L1 dex20 con13",
+      "ac_total": 12,
+      "ac_base": 7
+    },
+    {
+      "case": "L10 dex22 con13",
+      "ac_total": 13,
+      "ac_base": 8
+    },
+    {
+      "case": "Vertas L1 dex5 con5",
+      "ac_total": 2,
+      "ac_base": 2
+    },
+    {
+      "case": "slot2 L14 dex19 con12 no worn",
+      "ac_total": 7,
+      "ac_base": 7
+    }
+  ],
+  "crit_points": [
+    {
+      "case": "Cergx L20 ranged15 worn e51+3",
+      "crit": 4
+    },
+    {
+      "case": "slot2 L14 ranged13 worn0",
+      "crit": 4
+    },
+    {
+      "case": "Vertas L1 ranged0 worn0",
+      "crit": 0
+    }
+  ],
+  "conclusion": "AC base = (dex+2)//3 -1 if 6<=con<13 else (dex+2)//3; fits all Cergx-family points + Vertas; slot2 native 7 vs formula 6 (clothing intrinsic suspected). Crit base unresolved (4/4/0 points)."
+}

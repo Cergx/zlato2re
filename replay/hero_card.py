@@ -122,6 +122,11 @@ def derived_stats(effective, totals, level):
         'capacity_max': round(2.2 * (strength + const + 1)
                               + 0.12 * totals.get(30, 0)
                               + 0.11 * (level - 20), 2),
+        # AC base from dex sweep: (dex+2)//3, -1 for const 6..12
+        # (ac_crit.json; slot2 native is 1 higher, suspected clothing).
+        'armor_class': ((dex + 2) // 3
+                        - (1 if 6 <= const < 13 else 0)
+                        + totals.get(29, 0)),
     }
 
 
