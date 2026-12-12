@@ -202,6 +202,34 @@ def tail_out_value(effect_id, damage, *, addon=False, draw_rng=None):
     return alt_ranged_draw(damage >> 1, damage, draw_rng)
 
 
+SUMMON_TECHS = {
+    0x4A: 'SUMMONED_L0_M59_Demishadow',
+    0x4B: 'SUMMONED_L0_M60_Beast',
+    0x4C: 'SUMMONED_L0_M32_Winged_Demon02',
+    0x4D: 'SUMMONED_L0_M10_Violia',
+}
+
+
+def summon_case(effect_id):
+    """Cases 0x4a..0x4d: summon tech name, or None for other ids.
+
+    The native spawns the creature at the target position and
+    logs it; *out stays at the caller's initial 0. Spawn and
+    logging internals are not modeled.
+    """
+    return SUMMON_TECHS.get(effect_id)
+
+
+def status_clear(records):
+    """Case 0x47: status count at +0x14f4 reset to 0."""
+    return []
+
+
+def global_flag_case(effect_id):
+    """Case 0x48: sets the global at DAT_1407fb70+0x8c to 1."""
+    return effect_id == 0x48
+
+
 def resist_roll(resist_pct: float, draw: int | None) -> bool:
     """caseD_0 gate (flags 0x400 clear): True when the draw falls
     below the resist percent and the row is resisted. The caller

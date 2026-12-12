@@ -11,7 +11,8 @@ from replay.effect_rows import (entry_allowed, expand_amount,
                                 resist_roll, row_damage,
                                 physical_resist_pct, immunity_resist_pct,
                                 immunity_factor_pct, status_append,
-                                tail_out_value)
+                                tail_out_value, summon_case, status_clear,
+                                global_flag_case)
 
 
 class EffectRowsTests(TestCase):
@@ -97,6 +98,14 @@ class EffectRowsTests(TestCase):
         self.assertEqual(tail_out_value(2, 17, draw_rng=0), 1)
         self.assertEqual(tail_out_value(5, 17, draw_rng=0), 8)
         self.assertEqual(tail_out_value(5, 17, addon=True), 17)
+
+    def test_summon_clear_flag(self):
+        self.assertEqual(summon_case(0x4A), 'SUMMONED_L0_M59_Demishadow')
+        self.assertEqual(summon_case(0x4D), 'SUMMONED_L0_M10_Violia')
+        self.assertIsNone(summon_case(0x21))
+        self.assertEqual(status_clear([(1, 2, 3, 4, 5)]), [])
+        self.assertTrue(global_flag_case(0x48))
+        self.assertFalse(global_flag_case(0x47))
 
     def test_resist_roll(self):
         self.assertTrue(resist_roll(50.0, 49))
