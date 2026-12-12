@@ -17,7 +17,7 @@ from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                stat_getter_d3d8, stat_getter_d4c0,
                                effect_scale_9ebc, load_slice_words,
                                SLICE_SKILLS, SLICE_D458, pool_bound_c304,
-                               pool_bound_c3b0)
+                               pool_bound_c3b0, pool_tier)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -230,6 +230,16 @@ class AltFactorTests(TestCase):
         self.assertEqual(words[SLICE_D458], 6)
         self.assertEqual(words[SLICE_SKILLS], 11)
         self.assertEqual(load_slice_words([1, 2]), [1, 2] + [0] * 69)
+
+    def test_pool_tier(self):
+        self.assertEqual(pool_tier(0), 1)
+        self.assertEqual(pool_tier(99), 1)
+        self.assertEqual(pool_tier(100), 2)
+        self.assertEqual(pool_tier(299), 2)
+        self.assertEqual(pool_tier(300), 3)
+        self.assertEqual(pool_tier(599), 3)
+        self.assertEqual(pool_tier(600), 4)
+        self.assertEqual(pool_tier(10 ** 9), 99)
 
     def test_pool_bounds(self):
         ident = lambda value: value

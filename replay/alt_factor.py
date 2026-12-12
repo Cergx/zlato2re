@@ -431,6 +431,23 @@ POOL_C3B0_COEF = struct.unpack('<f', bytes.fromhex('0a d7 23 3c'))[0]
 POOL_C_BASE = struct.unpack('<f', bytes.fromhex('00 00 80 3f'))[0]
 
 
+def pool_tier(cc84_value):
+    """0x1400cbc0: triangular tier from the explicit 0x1400cc84
+    return. Tier t holds while 50*(t+1)^2 <= value fails to
+    advance; clamped to [1, 99]."""
+    tier = 1
+    if cc84_value > 99:
+        step = 0x32
+        while tier * step + step <= cc84_value:
+            step += 0x32
+            tier += 1
+    if tier < 2:
+        return 1
+    if tier > 0x62:
+        return 99
+    return tier
+
+
 def pool_bound_c304(d678, d610, cbc0, mod22):
     """0x1400c304: pool bound from explicit stage inputs.
 
