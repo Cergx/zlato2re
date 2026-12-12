@@ -1,0 +1,45 @@
+{
+  "capture": "runs/regen-watch/dexgate-8084.json",
+  "manifest": "runs/20261212T182334.200467Z-input-21423c20/manifest.json",
+  "cleanup": "COMPLETED no errors via focus wrapper",
+  "scope": "Slot10 base (weapon 702), sheet dex sweep eff 11/12/13. Damage rows only.",
+  "points": [
+    {
+      "effective_dex": 11,
+      "active": false,
+      "crushing": "1-9",
+      "piercing": 0,
+      "chopping": 0,
+      "accuracy": "62%",
+      "frame": {
+        "path": "runs/game-command/ffb28180-bdcb-4108-a240-ff1076678635/frame-3.png",
+        "sha256": "e77f4b13e9dd708aba7f2a8533cebcd3a9283e8de17bfd5be5245b0294a8c149"
+      }
+    },
+    {
+      "effective_dex": 12,
+      "active": false,
+      "crushing": "1-9",
+      "piercing": 0,
+      "chopping": 0,
+      "accuracy": "62%",
+      "frame": {
+        "path": "runs/game-command/5ef7853b-ad9d-4acf-b21d-c091a09ad488/frame-3.png",
+        "sha256": "b5d802f9f8da2f6c1b1f3c235c7e09f6ae215c3ec4f432931eb096196577a702"
+      }
+    },
+    {
+      "effective_dex": 13,
+      "active": true,
+      "crushing": "23-30",
+      "piercing": "24-36",
+      "chopping": "19-27",
+      "accuracy": "90%",
+      "frame": {
+        "path": "runs/game-command/f1e600dd-8117-40fc-b6d2-28dbd945a17d/frame-3.png",
+        "sha256": "3b70aeef0f59a66bf51c11514f8ef8eb97931c7cd201a9a857dfe12f6d6c7e7a"
+      }
+    }
+  ],
+  "conclusion": "Weapon 702 dexterity requirement is exactly 13 = nativeProperties[17] of 702.itm (props[17]=13). Hypothesis: props[17]=dex req, props[11]=str req (742: 8/1)."
+}
