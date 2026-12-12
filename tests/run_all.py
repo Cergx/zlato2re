@@ -175,7 +175,7 @@ FLOORS = {
     'test_tier_b_decode.py': 4,
     'test_xp_level.py': 4,
     'test_save_info.py': 4,
-    'test_save_editor.py': 8,
+    'test_save_editor.py': 9,
     'test_life_regen.py': 5,
     'test_hero_core.py': 2,
     'test_c386_schema27_journey.py': 16,

@@ -13,6 +13,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from automation.host_paths import assert_writable_target, resolve_host_path
 from replay import save_editor, save_reader as sav
+from replay.hero_core import parse_hero_core
+from replay.xp_level import xp_to_level
 
 BASE = resolve_host_path('runtime_base') / 'game' / 'Saves'
 
@@ -76,6 +78,36 @@ class SaveEditorTest(unittest.TestCase):
                     lambda: setattr(save, 'energy', -1)):
             with self.assertRaises(sav.SavError):
                 bad()
+
+    def test_slot1_injured_pair_only_worn_amounts_differ(self):
+        raw = (BASE / 'slot1.sav').read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         'a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c')
+        control = save_editor.NativeSave(raw)
+        self.assertEqual((control.area, control.life), ('RL_5', 80))
+        control.life = 40
+        baseline = control.rebuild()
+        variant = save_editor.NativeSave(baseline)
+        self.assertEqual(variant.zero_worn_mod_amounts(), 23)
+        edited = variant.rebuild()
+        self.assertEqual(edited[:104], baseline[:104])
+        self.assertEqual(tail(edited), tail(baseline))
+        before, after = (sav.load_world(blob)[1] for blob in (baseline, edited))
+        core = parse_hero_core(before)
+        self.assertEqual((core['grid'], core['xp'], xp_to_level(core['xp'])),
+                         ((73, 81), 19389, 20))
+        self.assertEqual(parse_hero_core(after), core)
+        self.assertEqual(sav.load_hero_inventory(after), sav.load_hero_inventory(before))
+        self.assertEqual(sav.load_hero_root_state(after).current_life, 40)
+        # Independently pinned world offsets, not the editor's change log.
+        expected = bytearray(before)
+        for offset in (886907, 886927, 887143, 887163, 887183, 887203, 887223,
+                       887243, 887459, 887479, 887499, 887715, 887735, 887951,
+                       888363, 888579, 888599, 888815, 888835, 889051, 889071,
+                       889091, 889111):
+            self.assertNotEqual(struct.unpack_from('<i', before, offset)[0], 0)
+            struct.pack_into('<i', expected, offset, 0)
+        self.assertEqual(after, expected)
 
     def test_slot1_isolated_negative_modifier(self):
         raw = (BASE / 'slot1.sav').read_bytes()
