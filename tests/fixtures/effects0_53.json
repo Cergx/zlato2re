@@ -1,0 +1,86 @@
+{
+  "capture": "runs/regen-watch/rem-8728.json",
+  "manifest": "runs/20261212T162553.202571Z-input-497de2c1/manifest.json",
+  "controls": {
+    "skills": {
+      "path": "runs/game-command/fbb5fb79-935e-4a8b-8a7b-431c0166a8dd/frame-2.png",
+      "sha256": "a60ae71b3166f0ce1f8d7dad84125800d529eff467361cc8440358a6fc21a9f3"
+    },
+    "characteristics": {
+      "slot": 10,
+      "frame": "runs/game-command/5fd6be19-e6e8-4095-ace6-d1dd6df723f2/frame-3.png",
+      "sha256": "d05948e127a0214a807646df60b5611bb94349a5528102dbea6ffdee15884db4",
+      "stats": [
+        8,
+        15,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "life": 43,
+      "maximum": 80,
+      "level": 20,
+      "xp": 19389,
+      "save_sha256": "a3307c789f3b14321a7cf91e33011fda76192945760a6f16f3d51ac1a2a0930c",
+      "zeroed": []
+    }
+  },
+  "scope": "Slot1 bracelet6 row0 synth amt5, both pages. Baseline AC13 crit4%.",
+  "cases": [
+    {
+      "effect": 0,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/74b8cca4-fa31-4a90-b1bd-d3191f686efe/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/e37a02ce-60fa-4d70-bb5c-ddefe09fde3d/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "bf8c2cc0f12d55d631df3cb36e51b8deaaab6f445464656582a7f9ef66212abf"
+    },
+    {
+      "effect": 29,
+      "observed": "armor class 13->18",
+      "characteristics": {
+        "path": "runs/game-command/7e0c3f17-d1ff-409d-ade2-f6c15e616fb0/frame-3.png",
+        "sha256": "2a79e79e08e737a29a0294d4f9ee89886e17bbf9d75ebae25480653be7331e76"
+      },
+      "skills": {
+        "path": "runs/game-command/ed95f690-1ce9-4c33-84c9-e740f507fa22/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "4a2a2305734c7a2ca1a037164ee9be49e7c318227ea59c58e82cc86d1667b95c"
+    },
+    {
+      "effect": 51,
+      "observed": "crit chance 4%->9%",
+      "characteristics": {
+        "path": "runs/game-command/6e5e6538-a057-4e12-8933-d87f191f658c/frame-3.png",
+        "sha256": "d434c12143a760933292d5cde619817e0e29764c6e0394e3a656c9a082ffc638"
+      },
+      "skills": {
+        "path": "runs/game-command/80921576-0ed0-427d-8453-632545955bbb/frame-5.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "e5c722abc73021187d8e6348acad789713777aab2e3595ae0e89043755202423"
+    },
+    {
+      "effect": 53,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/62b2aa01-65b7-434a-b119-abe0272e77dd/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/0ab29c9d-8212-4e52-852d-e63c20ecc689/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "ce1ea4fb1dc6d00894f56f4f3e835dab258cd6a53a4096e8e290f4002cf05c1b"
+    }
+  ],
+  "conclusion": "29=armor class +amount, 51=crit chance % +amount. 0/53 amt5: nothing displayed."
+}
