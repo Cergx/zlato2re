@@ -57,7 +57,7 @@ FLOORS = {
     'test_kotar_gryn_walk_trade_checkpoint.py': 1,
     'test_gryn_two_instance_trade.py': 3,
     'test_gryn_save_snapshot.py': 2,
-    'test_gryn_first_entry_generation.py': 57,  # +1 chained l3_3 walk pin
+    'test_gryn_first_entry_generation.py': 59,  # +2 chained l14 walk pins
     # First-pass merchant generation port (explicit RNG state); floor travels with its test file.
     'test_merchant_generation.py': 21,
     'test_dialogue_presentation.py': 6,

@@ -37,6 +37,18 @@ class GlobalMapExit(NamedTuple):
     script_name: str
 
 
+# Sub-areas whose geometry/pack parent is not derivable by rsplit('_'):
+# l41 has no own .lvl; its SEF transition resources RL_31_T0_GM /
+# RL_31_T3_exit are BLK_TDSC records of rl_31.lvl with masks under
+# pack/rl_31 (verified against the packaged members).
+SUBLEVEL_GEOMETRY_PARENTS = {'l41': 'rl_31'}
+
+
+def geometry_parent_level(level_name):
+    name = str(level_name).casefold()
+    return SUBLEVEL_GEOMETRY_PARENTS.get(name, name.rsplit('_', 1)[0])
+
+
 # All tg_exit_GM.scr copies are byte-identical and call RS_GlobalMap()
 # with no destination argument: the global map is a mode, not a
 # directed exit, so GlobalMapExit carries no target.
@@ -132,21 +144,12 @@ def exits_from(source_level, loadarea_exits):
     return tuple(e for e in loadarea_exits if e.source_level.lower() == want)
 
 
-def entry_point(levels_pak, level, name):
-    """Resolve one exact named points_entrance record for a level."""
-    target = level.casefold()
-    sep = chr(92)
-    wanted = sep.join(('levels', 'single', target, target + '.sef')).casefold()
-    sef_key = next((key for key in levels_pak.by_name
-                    if key.casefold() == wanted), None)
-    if sef_key is None:
-        return None
-
+def _entry_in_sef(data, name):
     import sys
     sys.path.insert(0, os.path.join(os.path.dirname(
         os.path.abspath(__file__)), '..', 'replay'))
     from script_parser import Lexer, PointsEntrance, parse_points_entrance
-    lexer = Lexer(levels_pak.read(sef_key))
+    lexer = Lexer(data)
     while True:
         token = lexer.token()
         if not token:
@@ -159,6 +162,28 @@ def entry_point(levels_pak, level, name):
                 for record in entrances.records
                 if record.name == name
             ), None)
+
+
+def entry_point(levels_pak, level, name):
+    """Resolve one exact named points_entrance record for a level.
+
+    The single-player SEF is authoritative; levels whose entrance records
+    live only in the multiplayer SEF (rl_24, rl_40, l41, l14_1) fall back
+    to that packaged copy.
+    """
+    target = level.casefold()
+    sep = chr(92)
+    for tree in ('single', 'multiplayer'):
+        wanted = sep.join(('levels', tree, target,
+                           target + '.sef')).casefold()
+        sef_key = next((key for key in levels_pak.by_name
+                        if key.casefold() == wanted), None)
+        if sef_key is None:
+            continue
+        found = _entry_in_sef(levels_pak.read(sef_key), name)
+        if found is not None:
+            return found
+    return None
 
 
 def destination_entry_point(levels_pak, exit_record):
@@ -189,7 +214,7 @@ def load_destination_scene(levels_pak, exit_record, scripts_pak=None,
         # Sub-area without its own .lvl member: scene_render.load_scene
         # binds the parent geometry; refuse only when neither exists.
         parent_key = chr(92).join(
-            ('levels', 'lvl', target.rsplit('_', 1)[0] + '.lvl'))
+            ('levels', 'lvl', geometry_parent_level(target) + '.lvl'))
         if parent_key not in levels_pak.by_name:
             raise KeyError(level_key)
     from scene_render import load_scene
@@ -222,6 +247,9 @@ def exit_source_goal(levels_pak, source_level, script_name):
                        % (script_name, source_level))
     x, y = positions[script_name]
     level_key = 'levels\\lvl\\' + source_level.casefold() + '.lvl'
+    if level_key not in levels_pak.by_name:
+        level_key = ('levels\\lvl\\'
+                     + geometry_parent_level(source_level) + '.lvl')
     level = load_level(levels_pak, level_key)
     size = level.first('BLK_MPSZ')
     if size is None or len(size.data) < 8:
@@ -270,14 +298,22 @@ def native_trigger_domain(levels_pak, source_level, script_name):
         raise KeyError('expected one transition resource for %s in %s, found %d'
                        % (script_name, source_level, len(resources)))
     resource_name = resources.pop()
-    level = load_level(levels_pak, 'levels\\lvl\\' + source_level.casefold() + '.lvl')
+    level_key = 'levels\\lvl\\' + source_level.casefold() + '.lvl'
+    if level_key not in levels_pak.by_name:
+        level_key = ('levels\\lvl\\'
+                     + geometry_parent_level(source_level) + '.lvl')
+    level = load_level(levels_pak, level_key)
     records = [rec for rec in read_tdsc(level) if rec[5] == resource_name]
     if len(records) != 1:
         raise KeyError('expected one BLK_TDSC record for %s in %s, found %d'
                        % (resource_name, source_level, len(records)))
     _param1, asset_index, left, top, _number, _name = records[0]
+    pack_level = source_level.casefold()
+    if ('levels\\pack\\%s\\bitmaps\\triggers\\trigger_%d.csx'
+            % (pack_level, asset_index)) not in levels_pak.by_name:
+        pack_level = geometry_parent_level(source_level)
     resource = ('levels\\pack\\%s\\bitmaps\\triggers\\trigger_%d.csx'
-                % (source_level.casefold(), asset_index))
+                % (pack_level, asset_index))
     mask = decode(levels_pak.read(resource))
     fill_index = next((i for i, color in enumerate(mask.palette)
                        if color == mask.fill), None)
@@ -563,6 +599,9 @@ def exit_positions(levels_pak, source_level):
         if not resource_to_script:
             continue
         lvl_key = 'levels\\lvl\\' + level + '.lvl'
+        if lvl_key not in pak.by_name:
+            lvl_key = ('levels\\lvl\\' + geometry_parent_level(level)
+                       + '.lvl')
         try:
             records = read_tdsc(load_level(pak, lvl_key))
         except (LvlError, KeyError):

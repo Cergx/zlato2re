@@ -605,8 +605,9 @@ def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
         # Sub-area without its own .lvl member (e.g. l10_1_1 inside
         # l10_1): bind the parent level geometry under the requested
         # name, the same binding PlacedSession.resource_blobs uses.
+        from travel import geometry_parent_level
         parent_key = ('levels' + back + 'lvl' + back
-                      + level_name.rsplit('_', 1)[0] + '.lvl')
+                      + geometry_parent_level(level_name) + '.lvl')
         if parent_key in pak_levels:
             key = parent_key
         else:
@@ -683,8 +684,9 @@ def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
     if img_key not in pak_pack:
         # Sub-area bound to parent geometry above: reuse the parent
         # lightmap when the sub-area has none of its own.
+        from travel import geometry_parent_level
         parent_img_key = ('levels' + back + 'pack' + back
-                          + level_name.rsplit('_', 1)[0] + back
+                          + geometry_parent_level(level_name) + back
                           + 'bitmaps' + back + 'layer.jpg')
         if parent_img_key in pak_pack:
             img_key = parent_img_key

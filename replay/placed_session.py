@@ -30,7 +30,8 @@ from party import (AllyPolicyState, HeroParty, PartyError, UnsupportedPolicy,
                    admitted_party, apply_policy_command, native_party_result,
                    party_size)
 from sef_text import level_inhabitants  # noqa: E402
-from travel import (destination_entry_point, exits_from, load_exits)  # noqa: E402
+from travel import (destination_entry_point, exits_from,  # noqa: E402
+                    geometry_parent_level, load_exits)
 import placed_checkpoint  # noqa: E402
 import placed_dialogue  # noqa: E402
 from quest_registration import (DiaryRegistrations, QuestCatalog,  # noqa: E402
@@ -762,7 +763,8 @@ class PlacedSession:
         if level_member not in self.levels.by_name:
             # Sub-area without its own .lvl member (e.g. l4_2_2 inside
             # l4_2): bind the parent level blob as the consumed source.
-            parent_member = 'levels\\lvl\\%s.lvl' % self.level.rsplit('_', 1)[0]
+            parent_member = ('levels\\lvl\\%s.lvl'
+                             % geometry_parent_level(self.level))
             if parent_member in self.levels.by_name:
                 level_member = parent_member
         blobs = {
@@ -2754,7 +2756,7 @@ class PlacedSession:
             # load_destination_scene; admission to such an edge is already
             # gated by WALK_EDGE_DESTINATIONS in walk_travel.
             parent_key = ('levels\\lvl\\'
-                          + edge.target_level.casefold().rsplit('_', 1)[0]
+                          + geometry_parent_level(edge.target_level)
                           + '.lvl')
             walk_parent = (contract is None
                            and getattr(self, 'walk_mode', False)

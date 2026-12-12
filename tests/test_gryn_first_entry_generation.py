@@ -3556,6 +3556,85 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('nearest=L0.P662_potiontraider1@111,74 '
                       'distance=6', history2)
 
+    def _walk_chain_run(self, merchant, extra_hops, go_target, buy_id,
+                        bound_line, purchase_line, wallets_line,
+                        checkpoint_name, hero_wallet, merch_wallet,
+                        merch_owner, merch_label, nearest_line):
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / checkpoint_name
+        checkpoint.unlink(missing_ok=True)
+        lines = ['exit-select tg_exit_RL_24.scr 2586 1974',
+                 'exit-select tg_exit_RL_40.scr 923 0',
+                 'exit-select tg_exit_L41.scr 1704 0',
+                 'exit-select tg_exit_L14_1.scr 1946 1007']
+        lines += extra_hops
+        lines += ['go %s' % go_target, 'open', 'choose 1',
+                  'trade-quote %d' % buy_id, 'trade-buy %d' % buy_id,
+                  'save ' + str(checkpoint), 'quit', '']
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l10_1', '--x', '210', '--y', '125',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', merchant],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate('\n'.join(lines), timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(bound_line, history)
+        self.assertIn(purchase_line, history)
+        self.assertIn(wallets_line, history)
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history2, _ = proc2.communicate('trade-state\nstatus\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('Hero owner=171 wallet=%d' % hero_wallet, history2)
+        self.assertIn('%s owner=%d wallet=%d'
+                      % (merch_label, merch_owner, merch_wallet), history2)
+        self.assertIn(nearest_line, history2)
+
+    def test_walk_p736l14_l14_1_generated_chained(self):
+        # 4-hop chain l10_1 -> RL_24 -> RL_40 -> L41 -> L14_1; L41
+        # geometry binds rl_31 (no own .lvl), entries for rl_24/rl_40/
+        # l41/l14_1 resolve from the multiplayer SEFs.
+        self._walk_chain_run(
+            'p736l14', [], '159 193', 69,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P736_spelltraider2 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=69 '
+            'ref=1583 x1 for 125.',
+            'Wallets: Hero 1000->875; merchant 642->767.',
+            'p736l14-walk-checkpoint.json', 875, 767, 166,
+            'merchant',
+            'nearest=L0.P736_spelltraider2@159,193 distance=6')
+
+    def test_walk_p388l14_l14_2_generated_chained(self):
+        # 5-hop chain, one more tg_exit_L14_2 hop into l14_2 (Gryn
+        # person_id placement with inv009).
+        self._walk_chain_run(
+            'p388l14', ['exit-select tg_exit_L14_2.scr 1468 0'],
+            '95 193', 11,
+            'Bound generated Gryn ledger: revision=0 '
+            'merchant=L1_2.P388_Kojemyaka buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated Gryn purchase: instance=11 '
+            'ref=261 x1 for 450.',
+            'Wallets: Hero 1000->550; Gryn 642->1092.',
+            'p388l14-walk-checkpoint.json', 550, 1092, 167, 'Gryn',
+            'nearest=L1_2.P388_Kojemyaka@95,193 distance=6')
+
     def test_walk_p736_l10_2_generated(self):
         # Walk arm into a WALK_DESTINATIONS level: l10_1 fresh anchor ->
         # tg_exit_L10_2 edge into l10_2 (mask pixel 2538,374 is the
