@@ -63,3 +63,21 @@ def hero_slice_inputs(save_bytes: bytes) -> dict:
 
 
 SLICE_STAT_BONUS_COUNT = 7
+
+
+def fighter_fields(inputs):
+    """Fighter keyword fields carrying the slice stage inputs."""
+    return {
+        'skills': tuple(inputs['skills']),
+        'modifier_rows': tuple(inputs['modifier_rows']),
+        'slice_words': tuple(inputs['words']),
+    }
+
+
+def applicable_for(inputs):
+    """dec0 predicate bound to the adapter's level/sublevel/
+    condition context."""
+    from replay.modifier_eval import row_applicable
+    return lambda row: row_applicable(row[2], row[3], inputs['level'],
+                                      inputs['sublevel'],
+                                      inputs['condition'])

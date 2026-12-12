@@ -18,6 +18,9 @@ class Fighter:
     life: int
     max_life: int | None = None
     ap: int | None = None
+    skills: tuple = ()
+    modifier_rows: tuple = ()
+    slice_words: tuple | None = None
 
 
 @dataclass

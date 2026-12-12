@@ -6,7 +6,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from automation.host_paths import resolve_host_path
-from replay.slice_inputs import hero_slice_inputs
+from replay.combat_state import Fighter
+from replay.modifier_eval import modifier_apply
+from replay.slice_inputs import (hero_slice_inputs, fighter_fields,
+                                 applicable_for)
 
 
 def inputs_of(slot):
@@ -40,6 +43,24 @@ class SliceInputsTests(TestCase):
             (27, 3, 65, 0), (15, 50, 68, 0), (44, 25, 68, 0),
             (11, 2, 65, 0), (26, -30, 129, 0)])
         self.assertEqual(got['level'], 20)
+
+    def test_fighter_fields_and_modifier(self):
+        inputs = inputs_of('slot1.sav')
+        fighter = Fighter(1, 'Cergx', 80, **fighter_fields(inputs))
+        self.assertEqual(fighter.skills[9], 15)
+        self.assertEqual(len(fighter.modifier_rows), 23)
+        # Con modifier 7 over base 11: flat rows (7,2,65)x2 apply.
+        self.assertEqual(
+            modifier_apply(11.0, 7, fighter.modifier_rows,
+                           applicable_for(inputs)),
+            15.0)
+        # Crit modifier 51: flat (51,3,129) -> subtype bit 0x80 set
+        # in flags 129: percent branch in modifier_apply sees
+        # 0x80 set (129 = 0x81): flat? 129&0x40==0, percent yes:
+        # 3*0.01*10=0.3 -> 10.3 in f32 steps.
+        got = modifier_apply(10.0, 51, fighter.modifier_rows,
+                             applicable_for(inputs))
+        self.assertEqual(got, 10.300000190734863)
 
     def test_vertas_empty(self):
         got = inputs_of('slot0.sav')
