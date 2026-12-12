@@ -1,0 +1,131 @@
+{
+  "capture": "runs/regen-watch/bag-28056.json",
+  "scope": "Experimental pre-load transfers, not manual equip. Ring 236 tooltip requires level 18, +3 AP. Only sheet dword 8 differs between adjacent XP controls.",
+  "tooltip": {
+    "path": "runs/game-command/b1d49143-ae49-493e-ade7-f824332d5207/frame-3.png",
+    "sha256": "4f8edc9df3a953feced61c392e1b3a4f7d13c3db257b79d88bdaf56ef7c9221f"
+  },
+  "loads": [
+    {
+      "slot": 2,
+      "sha256": "952a3773e934e4c03e59de2b5fab77a4e29f92c168efd035b6cea5a51c5e6f4b",
+      "xp": 9315,
+      "level": 14,
+      "ap": 32,
+      "visible_added": [],
+      "frame": {
+        "path": "runs/game-command/ac884cdc-273d-415b-b374-d41bf824c296/frame-5.png",
+        "sha256": "a3c58611e0745957300adbe48f18404aa5b2216f70e939efc21c45e91a3eb231"
+      }
+    },
+    {
+      "slot": 2,
+      "sha256": "bb1a3c36b2da05aba9a22d6e1e13173cc07bad8de298968d322f210a12b4ed80",
+      "xp": 15299,
+      "level": 17,
+      "ap": 32,
+      "visible_added": [],
+      "frame": {
+        "path": "runs/game-command/72cc1473-c19d-4549-890e-b89211598984/frame-5.png",
+        "sha256": "507752dbd9f31b456d3ef69e9569c056fdef15b5ba05f1628dbb02a4bc2bbddf"
+      }
+    },
+    {
+      "slot": 2,
+      "sha256": "68df9f5fd9625956497a5921b7641ef79038ac9c1c78c30036224cce1f377007",
+      "xp": 15300,
+      "level": 18,
+      "ap": 35,
+      "visible_added": [
+        236
+      ],
+      "frame": {
+        "path": "runs/game-command/2ef8d203-e17f-488c-9b09-49db1511a0ca/frame-5.png",
+        "sha256": "864a93d4f1ed081c6f9ce8f51d5433b62aeac0d6517885288d01ba0b349e0082"
+      }
+    },
+    {
+      "slot": 3,
+      "sha256": "9edc178d4b57592f2980a52223da76a884ec32c2957696049b6ae6875e1a2174",
+      "xp": 2889,
+      "level": 8,
+      "ap": 31,
+      "visible_added": [
+        6,
+        9
+      ],
+      "frame": {
+        "path": "runs/game-command/4dd6b35f-7d0c-4fe8-9e35-bb3143b28c23/frame-5.png",
+        "sha256": "eba7d1978d218960a3001ca2f175b59b1521c297e7004f6edf03016f69f2e4c7"
+      }
+    }
+  ],
+  "resaves": [
+    {
+      "path": "runs/regen-watch/bag-28056-slot15.sav",
+      "sha256": "7de856533a6d6fa399969b9a2830274ba8cd751e8fb4428aa0cd620be4ec1eab",
+      "rows": [
+        [
+          1,
+          78,
+          236,
+          "0x8000002c"
+        ],
+        [
+          2,
+          1,
+          215,
+          "0x8002020c"
+        ],
+        [
+          2,
+          2,
+          6,
+          "0x8020c"
+        ]
+      ]
+    },
+    {
+      "path": "runs/regen-watch/bag-28056-slot16.sav",
+      "sha256": "c369f3ae27094189185f3440e7aa2c818847db6c5f4e5ed57d664935120c3c30",
+      "rows": [
+        [
+          2,
+          1,
+          215,
+          "0x8002020c"
+        ],
+        [
+          2,
+          2,
+          6,
+          "0x8020c"
+        ],
+        [
+          2,
+          7,
+          236,
+          "0x8001002c"
+        ]
+      ]
+    },
+    {
+      "path": "runs/regen-watch/bag-28056-slot17.sav",
+      "sha256": "c71558f893b99b82a3ff2520e7201591eb080ef9f9f41bc6d12e426858177224",
+      "rows": [
+        [
+          2,
+          4,
+          6,
+          "0x4020c"
+        ],
+        [
+          2,
+          5,
+          9,
+          "0x8000c"
+        ]
+      ]
+    }
+  ]
+}

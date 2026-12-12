@@ -173,6 +173,41 @@ class SaveEditorTest(unittest.TestCase):
         self.assertEqual(body, before)
         self.assertEqual(save.describe()['pair_swaps'], [])
 
+    def test_accessory_transfers_match_loaded_native_inputs(self):
+        proof = json.loads((ROOT / 'tests/fixtures/accessory_from_bag.json').read_bytes())
+        low, below, threshold, bracelets = proof['loads']
+        for trial in (low, below, threshold):
+            save = save_editor.NativeSave((BASE / 'slot2.sav').read_bytes())
+            save.set_sheet_dword(8, trial['xp'])
+            save.move_item(1, 29, 236)
+            self.assertEqual(hashlib.sha256(save.rebuild()).hexdigest(), trial['sha256'])
+            save.move_item(2, 7, 236)
+            self.assertEqual(save.describe()['item_moves'][-1]['flags_after'], 0x8000002c)
+        save = save_editor.NativeSave((BASE / 'slot3.sav').read_bytes())
+        save.move_item(1, 29, 6)
+        save.move_item(1, 54, 9)
+        self.assertEqual(hashlib.sha256(save.rebuild()).hexdigest(), bracelets['sha256'])
+        save.move_item(2, 4, 6)
+        save.move_item(2, 4, 9)
+        self.assertEqual([m['flags_after'] for m in save.describe()['item_moves']],
+                         [0x4020c, 0x8000c, 0x20c, 0xc])
+
+    def test_accessory_right_fallback_and_full_pair_refusal(self):
+        save = save_editor.NativeSave((BASE / 'slot2.sav').read_bytes())
+        save.swap_worn_pair('rings')
+        save.move_item(1, 29, 236)
+        self.assertEqual(save.describe()['item_moves'][0]['flags_after'], 0x8002002c)
+        # Model a third ring while both cells are occupied.
+        body = memoryview(save._world)[save._life_offset - sav.HERO_ROOT_LIFE_OFFSET:]
+        off = next(o for g, i, o, _, _ in sav._owner_records(body) if (g, i) == (1, 0))
+        struct.pack_into('<II', body, off + 8, 17, 0x2c)
+        struct.pack_into('<I', body, off + 168, 236)
+        before = bytes(body)
+        with self.assertRaisesRegex(sav.SavError, 'both paired cells are occupied'):
+            save.move_item(1, 0, 236)
+        self.assertEqual(body, before)
+        self.assertEqual(len(save.describe()['item_moves']), 1)
+
     def test_manual_equip_order_and_lossless_record_moves(self):
         raw = (BASE / 'slot1.sav').read_bytes()
         save = save_editor.NativeSave(raw)

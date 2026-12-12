@@ -140,8 +140,9 @@ class NativeSave:
 
         Use current ordinals. Keep both groups populated: empty-group framing
         is outside the measured transfer. Move before editing modifier offsets.
-        Only torso and leg clothing have verified cell flags. Other kinds
-        move as raw records, not as a simulation of equipping.
+        Rings and bracelets use the first free cell (screen left first by
+        editor convention). Except for these and torso/leg clothing, records
+        move raw. The game may return ineligible items to the backpack.
         """
         if (type(group) is not int or group not in (1, 2)
                 or type(index) is not int or index < 0 or type(reference) is not int):
@@ -175,6 +176,19 @@ class NativeSave:
         # See tests/fixtures/slot1_editor_flags.json (matched native reloads).
         kind, flags = struct.unpack_from('<II', body, first + 8)
         cell = {12: 0x100000, 14: 0x200000}.get(kind, 0)
+        for accessory, left, right in _PAIRED_CELLS.values():
+            if kind != accessory:
+                continue
+            cell = flags & (left | right)
+            if dest == 2:
+                if cell:
+                    raise sav.SavError('backpack item already has a paired cell')
+                if occupied & left and occupied & right:
+                    raise sav.SavError('both paired cells are occupied')
+                cell = right if occupied & left else left
+            elif cell not in (left, right):
+                raise sav.SavError('ambiguous paired cell flags')
+            break
         if dest == 2 and occupied & cell:
             raise sav.SavError('clothing cell already occupied')
         updated = flags | cell if dest == 2 else flags & ~cell
@@ -286,7 +300,8 @@ def main():
     parser.add_argument('--move-item', type=int, nargs=3, action='append',
                         metavar=('GROUP', 'INDEX', 'REF'),
                         help='transfer between backpack (1) and worn (2), current zero-based '
-                             'index; updates torso/leg cell flags only, other kinds raw; '
+                             'index; torso/legs or first free ring/bracelet cell (left first), '
+                             'other kinds raw; '
                              'repeatable, before modifier edits, no stat checks')
     worn = parser.add_mutually_exclusive_group()
     worn.add_argument('--zero-worn', action='store_true', help='zero all worn modifier amounts')
