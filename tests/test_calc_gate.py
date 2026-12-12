@@ -9,7 +9,8 @@ from unittest import TestCase
 from replay.calc_gate import (decide_call, dispatch_branch, observed_branch,
                               p_miss_event, p_roll, percent_to_prob,
                               precheck_base_percent, precheck_outcome,
-                              precheck_percent, q_reject, resolve_mask)
+                              precheck_percent, q_reject, resolve_mask,
+                              ap_cost)
 
 
 class CalcGateTests(TestCase):
@@ -30,6 +31,45 @@ class CalcGateTests(TestCase):
         self.assertEqual(resolve_mask(0x1C0, 0x1C0, True), 0x40)
         # Non-dispatch bits pass through.
         self.assertEqual(resolve_mask(0x101, 0x101, True), 0x101)
+
+    def test_ap_cost(self):
+        def skills(overrides=None):
+            out = {i: 0 for i in range(27)}
+            out.update(overrides or {})
+            return out
+
+        self.assertEqual(ap_cost(skills(), None), 10)
+        # Unarmed trained discount: 10 - round(30*10*0.01f)=10-3.
+        self.assertEqual(ap_cost(skills({14: 15}), None), 7)
+        row = (4, False, 12)
+        self.assertEqual(ap_cost(skills(), row), 12)
+        # Kind 4 uses skill9: 12 - round(30*12*0.01f)=12-4.
+        self.assertEqual(ap_cost(skills({9: 15}), row), 8)
+        # Flag-0x10 non-ranged rows use skill11 instead of the switch.
+        self.assertEqual(ap_cost(skills({9: 15}), (0, True, 12)), 12)
+        self.assertEqual(ap_cost(skills({11: 15}), (0, True, 12)), 8)
+        # Skill26 branch: (min(99,10)*-0.05+1)*12 = 6.
+        self.assertEqual(ap_cost(skills({26: 10}), row, 99), 6)
+        # Add-on: flags 0x88 doubles non-kind-6, 0x10 adds 7, 0x20 +6.
+        self.assertEqual(
+            ap_cost(skills(), row, addon=True, slice_flags=0x88), 24)
+        self.assertEqual(
+            ap_cost(skills(), (6, False, 12), addon=True, slice_flags=0x88),
+            12)
+        self.assertEqual(
+            ap_cost(skills(), row, addon=True, slice_flags=0x10), 19)
+        # 0x20/0x100 bonuses exclude ranged kinds 3/4/5.
+        self.assertEqual(
+            ap_cost(skills(), row, addon=True, slice_flags=0x20), 12)
+        self.assertEqual(
+            ap_cost(skills(), (0, False, 12), addon=True, slice_flags=0x20),
+            18)
+        self.assertEqual(
+            ap_cost(skills(), (0, False, 12), addon=True, slice_flags=0x100),
+            18)
+        self.assertEqual(
+            ap_cost(skills(), (0, True, 12), addon=True, slice_flags=0x100),
+            12)
 
     def test_p_rejects_on_boundary_draw(self):
         self.assertFalse(p_roll(0.22, 7209))

@@ -66,6 +66,70 @@ def resolve_mask(input_mask: int, row_mask: int, slice_present: bool):
     return (mask & ~0x1E0) | cand
 
 
+# 0x1400a014 AP-cost constants (Server .data1).
+APC_C_DISCOUNT = struct.unpack('<f', bytes.fromhex('0a d7 23 3c'))[0]
+APC_C_S26 = struct.unpack('<d', bytes.fromhex('9a 99 99 99 99 99 a9 bf'))[0]
+APC_C_BASE = struct.unpack('<d', bytes.fromhex('00 00 00 00 00 00 f0 3f'))[0]
+_APC_ROW_SKILL = {0: 12, 1: 13, 2: 10, 3: 9, 4: 9, 5: 9, 6: 8, 7: 7}
+
+
+def ap_cost(skills, row, vtable0_value=0, *, addon=False, slice_flags=0):
+    """0x1400a014: attack AP cost from explicit stage inputs.
+
+    skills maps skill id -> 0x1400cb64 value; row is None or
+    (kind, flag10, ap_value) for the vtable+0x28 weapon row
+    ([row+0x18] is the base cost, 10 without a row); vtable0 is
+    the explicit vtable+0x00 return capped at 10 in the skill26
+    branch. Trained-skill discount: weapon skill > 14 removes
+    round(30 * base * 0.01f). Add-on flag branches (+7, x2, +6)
+    follow the native order at 0x1400a21d.
+    """
+    if row is None:
+        kind, flag10, base = None, False, 10
+    else:
+        kind, flag10, base = row
+    trained = False
+    if row is None:
+        trained = skills[14] > 14
+    elif flag10 and kind not in (3, 4, 5):
+        trained = skills[11] > 14
+    else:
+        skill_id = _APC_ROW_SKILL.get(kind)
+        trained = skill_id is not None and skills[skill_id] > 14
+    if trained:
+        discount = _native_round(_f32(_f32(30 * base) * APC_C_DISCOUNT))
+        if discount != 0:
+            base -= discount
+    if skills[26] > 9:
+        value = vtable0_value
+        if value > 10:
+            value = 10
+        base = _native_round((value * APC_C_S26 + APC_C_BASE) * base)
+    if not addon:
+        return base
+    flags = slice_flags
+    if flags & 0x88:
+        if row is None:
+            return _ap_cost_tail(base, row, flags)
+        if kind != 6:
+            base *= 2
+    if flags & 0x10:
+        base += 7
+    return _ap_cost_tail(base, row, flags)
+
+
+def _ap_cost_tail(base, row, flags):
+    if row is None:
+        return base
+    kind, flag10, _ap = row
+    if flags & 0x20:
+        if kind in (0, 1, 6, 7) or (flag10 and kind not in (3, 4, 5)):
+            base += 6
+    if (flags & 0x100) and not flag10 and kind not in (3, 4, 5):
+        base += 6
+    return base
+
+
 def q_reject(field244: int) -> bool:
     """0x14056112: [target+0x5e0] points to the record with field +0x244."""
     return field244 == 1
