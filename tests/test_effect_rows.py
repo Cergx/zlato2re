@@ -8,7 +8,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 from replay.effect_rows import (entry_allowed, expand_amount,
                                 pool_drain_energy, pool_drain_life,
                                 pool_read_delta, pool_write_back,
-                                resist_roll, row_damage)
+                                resist_roll, row_damage,
+                                physical_resist_pct)
 
 
 class EffectRowsTests(TestCase):
@@ -51,6 +52,23 @@ class EffectRowsTests(TestCase):
         self.assertEqual(pool_read_delta(20, 5, 0x40), -5)
         self.assertEqual(pool_write_back(20, 5, 0x40), 25)
         self.assertEqual(pool_write_back(20, 5, 0x100), 5)
+
+    def test_physical_resist_pct(self):
+        def skills(overrides=None):
+            out = {i: 0 for i in range(27)}
+            out.update(overrides or {})
+            return out
+
+        self.assertEqual(physical_resist_pct(skills(), 20, 7.0), 7)
+        self.assertEqual(
+            physical_resist_pct(skills({17: 5, 1: 5, 20: 5}), 20, 7.0), 37)
+        self.assertEqual(
+            physical_resist_pct(skills({17: 4, 1: 4, 20: 4}), 20, 7.0), 7)
+        self.assertEqual(
+            physical_resist_pct(skills({1: 15}), 20, 7.0, addon=True), 47)
+        self.assertEqual(
+            physical_resist_pct(skills({1: 15}), 20, 7.0), 17)
+        self.assertEqual(physical_resist_pct(skills(), 20, 95.0), 90)
 
     def test_resist_roll(self):
         self.assertTrue(resist_roll(50.0, 49))

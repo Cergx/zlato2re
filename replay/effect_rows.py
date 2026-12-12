@@ -132,6 +132,22 @@ RD_C_BASE = struct.unpack('<f', bytes.fromhex('00 00 80 3f'))[0]
 RD_C_SCALE80 = struct.unpack('<f', bytes.fromhex('0a d7 23 3c'))[0]
 
 
+def physical_resist_pct(skills, base_skill, mod_result, *, addon=False):
+    """0x1400a2b8/0xa378/0xa438: physical resist percent builders.
+
+    Base is round(mod_result) over the family skill (20/25/22 for
+    ids 0/1/2, modifiers 3/4/5); each of skills 17, 1, 20 above 4
+    adds 10; add-on skill 1 above 14 adds 30. Clamp [0, 90].
+    """
+    value = _native_round(mod_result)
+    for skill_id in (17, 1, 20):
+        if skills[skill_id] > 4:
+            value += 10
+    if addon and skills[1] > 14:
+        value += 30
+    return 0 if value < 1 else 90 if value > 90 else value
+
+
 def resist_roll(resist_pct: float, draw: int | None) -> bool:
     """caseD_0 gate (flags 0x400 clear): True when the draw falls
     below the resist percent and the row is resisted. The caller
