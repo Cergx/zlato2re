@@ -1,0 +1,86 @@
+{
+  "capture": "runs/regen-watch/eff55-10008.json",
+  "manifest": "runs/20261212T163402.357311Z-input-0a49cf53/manifest.json",
+  "controls": {
+    "skills": {
+      "path": "runs/game-command/fbb5fb79-935e-4a8b-8a7b-431c0166a8dd/frame-2.png",
+      "sha256": "a60ae71b3166f0ce1f8d7dad84125800d529eff467361cc8440358a6fc21a9f3"
+    },
+    "characteristics": {
+      "slot": 10,
+      "frame": "runs/game-command/5fd6be19-e6e8-4095-ace6-d1dd6df723f2/frame-3.png",
+      "sha256": "d05948e127a0214a807646df60b5611bb94349a5528102dbea6ffdee15884db4",
+      "stats": [
+        8,
+        15,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "life": 43,
+      "maximum": 80,
+      "level": 20,
+      "xp": 19389,
+      "save_sha256": "a3307c789f3b14321a7cf91e33011fda76192945760a6f16f3d51ac1a2a0930c",
+      "zeroed": []
+    }
+  },
+  "scope": "Slot1 bracelet6 row0 synth amt5, both pages.",
+  "cases": [
+    {
+      "effect": 55,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/dd17ca3b-f0e1-49dc-ac46-0fdd26ebe2e7/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/a00e5b59-01b6-49c2-9479-59745d1361ae/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "3a3a32ef61cf9ec882cac70e6ab7222cdd0531d408937c890839ce4d0851acc0"
+    },
+    {
+      "effect": 56,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/3770959c-c16a-4860-9df8-0c895ad6f546/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/1a935dba-f6b1-42f8-ae6f-e14d03d7a5a9/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "df4424d5688c40c8d09695241f7b8b5007cb206eecd3ba4fb02aeb7888f3e000"
+    },
+    {
+      "effect": 57,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/14992cd5-62e1-41d2-82a1-5087d24390f8/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/5798a87d-5f87-4072-b448-e44de921ae83/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "1b4c7fe5ad794dbab52c29e369cc41d3af4862806eecc0b7a881b959bb694b75"
+    },
+    {
+      "effect": 58,
+      "observed": "extra status icon appears in bottom strip (7 vs 6 icons); semantics unhovered/unresolved",
+      "characteristics": {
+        "path": "runs/game-command/f3a016d5-8407-44a3-a6af-d1b7e4263a54/frame-3.png",
+        "sha256": "feb33a8e542b0c7139985b05f1c001df6b0f4581e97b28980cc4e0a7511cd9f4"
+      },
+      "skills": {
+        "path": "runs/game-command/a73cacd3-962e-4e68-9400-12dbfc867e68/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "8980d5f20b6f05249fe1f48055ce8d5bbe67b455311e9ed5f8e641d7b495ab4d"
+    }
+  ],
+  "conclusion": "55-57 amt5: nothing displayed. 58 adds a status-strip icon; field otherwise unchanged."
+}
