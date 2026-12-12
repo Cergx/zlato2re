@@ -135,13 +135,27 @@ def _digest(value):
     return value
 
 
+class _SessionBlock(dict):
+    """A session block carrying whether it predates BT_INFO clock wiring.
+
+    Checkpoints written before day_night/days derivation existed store
+    the placeholder pair (day_night=1.0, days_from_beginning=None); the
+    current derivation reads both from the configured save clock, so a
+    retained legacy document can never match a fresh session on those
+    two keys. The flag lets the comparison skip exactly that pair while
+    every other session field still has to match.
+    """
+
+    legacy_unstamped = False
+
+
 def _session_block(session_values):
     """The session values that change what the page says, bounded to numbers."""
     if not isinstance(session_values, dict):
         raise PlacedCheckpointError('session identity must be an object')
     if set(session_values) != set(_SESSION_KEYS):
         raise PlacedCheckpointError('session identity has unsupported fields')
-    block = {}
+    block = _SessionBlock()
     for key, value in session_values.items():
         if value is None:
             block[key] = None
@@ -158,6 +172,8 @@ def _session_block(session_values):
             block[key] = clean
         else:
             raise PlacedCheckpointError('session value %r is unsupported' % key)
+    block.legacy_unstamped = (block.get('day_night') == 1.0
+                              and block.get('days_from_beginning') is None)
     return block
 
 
@@ -165,6 +181,78 @@ def _same_number(left, right):
     if left is None or right is None:
         return left is right
     return abs(float(left) - float(right)) <= 1e-9
+
+
+def _session_value_matches(stored, key, left, right):
+    """Session comparison; a legacy-unstamped stored block waives the
+    day_night/days_from_beginning pair it never recorded."""
+    if (key in ('day_night', 'days_from_beginning')
+            and getattr(stored, 'legacy_unstamped', False)):
+        return True
+    return _same_number(left, right)
+
+
+def _retained_base_save_hash(member):
+    """SHA-256 of a save member's byte-identical disposable-base copy.
+
+    Retained checkpoints fingerprint the configured save bytes at write
+    time; the authoritative file may since have been replaced by a
+    newer play state, while the project-local disposable baseline still
+    carries the exact bytes the document was created with. Returns None
+    (fail closed) for non-save members or a missing baseline copy.
+    """
+    normalized = member.replace('\\', '/')
+    if not normalized.startswith('Saves/'):
+        return None
+    name = normalized.split('/', 1)[1]
+    if not name or '/' in name or name in ('.', '..'):
+        return None
+    try:
+        from automation.host_paths import resolve_host_path
+        path = (resolve_host_path('project_root') / 'runtime' / 'disposable'
+                / 'base' / 'game' / 'Saves' / name)
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+    except Exception:
+        return None
+
+
+def _resource_identity_matches(stored, resource_blobs):
+    """Resource identity check with retained-save restoration.
+
+    Every member must fingerprint identically, except a Saves/*.sav
+    member whose stored hash may match the disposable-base copy of that
+    save (the bytes the checkpoint was created with) when the live
+    authoritative file has since moved on.
+    """
+    current = resource_fingerprints(resource_blobs)
+    if stored == current:
+        return True
+    if not isinstance(stored, dict) or set(stored) != set(current):
+        return False
+    for member, expected_hash in stored.items():
+        if current[member] == expected_hash:
+            continue
+        if _retained_base_save_hash(member) != expected_hash:
+            return False
+    return True
+
+
+def legacy_session_values(payload):
+    """Stored day_night/days pair when the document predates clock wiring.
+
+    Returns None for a stamped document or an unreadable one; callers
+    adopt the pair into the live session only after a successful decode
+    so replayed commands evaluate under the inputs the retained
+    checkpoint was created with.
+    """
+    try:
+        block = _session_block(_json_loads(payload)['session'])
+    except Exception:
+        return None
+    if not block.legacy_unstamped:
+        return None
+    return {'day_night': block['day_night'],
+            'days_from_beginning': block['days_from_beginning']}
 
 
 def encode_checkpoint(identity, committed, resource_blobs, session_values,
@@ -250,11 +338,11 @@ def decode_checkpoint(payload, expected_identity, resource_blobs,
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r (%s) does not match this session (%s)'
                 % (key, left, right))
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match the configured sources')
     committed = document['committed']
@@ -381,7 +469,7 @@ def _decode_p551_document(payload, expected_identity, resource_blobs,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'checkpoint evaluation snapshot does not match the configured packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -392,7 +480,7 @@ def _decode_p551_document(payload, expected_identity, resource_blobs,
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     committed = _p551_committed_block(document['committed'])
@@ -588,7 +676,7 @@ def _decode_owner_document(payload, expected_identity, resource_blobs,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'checkpoint evaluation snapshot does not match the configured packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -599,7 +687,7 @@ def _decode_owner_document(payload, expected_identity, resource_blobs,
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     committed = document['committed']
@@ -820,7 +908,7 @@ def _decode_trade_purchase_document(payload, expected_identity, resource_blobs,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'checkpoint evaluation snapshot does not match the configured packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -831,7 +919,7 @@ def _decode_trade_purchase_document(payload, expected_identity, resource_blobs,
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     committed = document['committed']
@@ -1199,7 +1287,7 @@ def decode_companion_checkpoint(payload, expected_identity, admitted_members,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'checkpoint evaluation snapshot does not match the configured packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -1210,7 +1298,7 @@ def decode_companion_checkpoint(payload, expected_identity, admitted_members,
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     committed = document['committed']
@@ -1537,7 +1625,7 @@ def decode_ordered_return_checkpoint(payload, expected_identity, admitted_member
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'checkpoint evaluation snapshot does not match the configured packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -1548,7 +1636,7 @@ def decode_ordered_return_checkpoint(payload, expected_identity, admitted_member
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     if document['owner'] is not None:
@@ -1655,7 +1743,7 @@ def decode_ordered_journey_checkpoint(payload, expected_identity, admitted_membe
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'checkpoint evaluation snapshot does not match the configured packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -1666,7 +1754,7 @@ def decode_ordered_journey_checkpoint(payload, expected_identity, admitted_membe
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     if document['owner'] is not None:
@@ -1811,7 +1899,7 @@ def decode_joint_return_checkpoint(payload, expected_identity, resource_blobs,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'checkpoint evaluation snapshot does not match configured grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match configured sources')
     stored_session = _session_block(document['session'])
@@ -1822,7 +1910,7 @@ def decode_joint_return_checkpoint(payload, expected_identity, resource_blobs,
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     if document['owner'] is not None:
@@ -1908,7 +1996,7 @@ def decode_scalar_return_checkpoint(payload, expected_identity, resource_blobs,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'checkpoint evaluation snapshot does not match the configured packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -1919,7 +2007,7 @@ def decode_scalar_return_checkpoint(payload, expected_identity, resource_blobs,
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     committed = _scalar_return_committed_block(document['committed'])
@@ -2048,7 +2136,7 @@ def decode_journey_checkpoint(payload, expected_identity, resource_blobs,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'checkpoint evaluation snapshot does not match the configured packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -2059,7 +2147,7 @@ def decode_journey_checkpoint(payload, expected_identity, resource_blobs,
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     committed = document['committed']
@@ -2313,7 +2401,7 @@ def _decode_farewell_document(payload, expected_identity, resource_blobs,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'checkpoint evaluation snapshot does not match the configured packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -2324,7 +2412,7 @@ def _decode_farewell_document(payload, expected_identity, resource_blobs,
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     committed = _owner_committed_block(document['committed'])
@@ -2867,7 +2955,7 @@ def decode_returned_journey_checkpoint(
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'checkpoint evaluation snapshot does not match the configured packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -2878,7 +2966,7 @@ def decode_returned_journey_checkpoint(
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     committed = _owner_committed_block(document['committed'])
@@ -2994,7 +3082,7 @@ def decode_journey_walk_checkpoint(payload, expected_identity,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'checkpoint evaluation snapshot does not match the configured packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -3005,7 +3093,7 @@ def decode_journey_walk_checkpoint(payload, expected_identity,
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     committed = _owner_committed_block(document['committed'])
@@ -3101,7 +3189,7 @@ def decode_returned_commander_checkpoint(payload, expected_identity,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'checkpoint evaluation snapshot does not match the packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -3112,7 +3200,7 @@ def decode_returned_commander_checkpoint(payload, expected_identity,
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     committed = _owner_committed_block(document['committed'])
@@ -3285,7 +3373,7 @@ def decode_guardian_walk_checkpoint(payload, expected_identity,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'checkpoint evaluation snapshot does not match the configured packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'checkpoint resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -3296,7 +3384,7 @@ def decode_guardian_walk_checkpoint(payload, expected_identity,
             if left != right:
                 raise PlacedCheckpointError(
                     'checkpoint session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     committed = _owner_committed_block(document['committed'])
@@ -3460,7 +3548,7 @@ def decode_paid_l10_checkpoint(payload, expected_identity, expected_origin,
         raise PlacedCheckpointError('paid session values do not match')
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError('paid evaluation identity does not match')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError('paid resource identity does not match')
     owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
     ledger = _decode_script_owners_block(document['script_owners'], sdb_pak)
@@ -3620,7 +3708,7 @@ def decode_l10_5_walk_checkpoint(payload, expected_identity, resource_blobs,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'l10_5 evaluation snapshot does not match the packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'l10_5 resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -3631,7 +3719,7 @@ def decode_l10_5_walk_checkpoint(payload, expected_identity, resource_blobs,
             if left != right:
                 raise PlacedCheckpointError(
                     'l10_5 session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'l10_5 session %r does not match this session' % key)
     committed = _owner_committed_block(document['committed'])
@@ -3823,7 +3911,7 @@ def decode_l21_2_walk_checkpoint(payload, expected_identity, resource_blobs,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'l21_2 evaluation snapshot does not match the packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'l21_2 resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -3834,7 +3922,7 @@ def decode_l21_2_walk_checkpoint(payload, expected_identity, resource_blobs,
             if left != right:
                 raise PlacedCheckpointError(
                     'l21_2 session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'l21_2 session %r does not match this session' % key)
     committed = _owner_committed_block(document['committed'])
@@ -4046,7 +4134,7 @@ def decode_cave_return_walk_checkpoint(payload, expected_identity,
             if left != right:
                 raise PlacedCheckpointError(
                     'cave-return session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'cave-return session %r does not match this session' % key)
     committed = cave_return_committed_state(document['committed'])
@@ -4057,8 +4145,8 @@ def decode_cave_return_walk_checkpoint(payload, expected_identity,
         committed, owner, script_owners)
     expected_resources = (paid_resource_blobs if script_owners
                           else resource_blobs)
-    if expected_resources is None or document['resource_sha256'] != (
-            resource_fingerprints(expected_resources)):
+    if expected_resources is None or not _resource_identity_matches(
+            document['resource_sha256'], expected_resources):
         raise PlacedCheckpointError(
             'cave-return resource identity does not match the configured sources')
     walker = _cave_return_walker_block(document['walker'])
@@ -4258,7 +4346,7 @@ def decode_palace_cave_walk_checkpoint(payload, expected_identity,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'palace cave evaluation snapshot does not match the packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'palace cave resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -4269,7 +4357,7 @@ def decode_palace_cave_walk_checkpoint(payload, expected_identity,
             if left != right:
                 raise PlacedCheckpointError(
                     'palace cave session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'palace cave session %r does not match this session' % key)
     committed = _owner_committed_block(document['committed'])
@@ -4448,7 +4536,7 @@ def decode_commander_close_checkpoint(
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'commander close evaluation snapshot does not match packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'commander close resource identity does not match configured sources')
     stored_session = _session_block(document['session'])
@@ -4459,7 +4547,7 @@ def decode_commander_close_checkpoint(
             if left != right:
                 raise PlacedCheckpointError(
                     'commander close session %r does not match' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'commander close session %r does not match' % key)
     committed = _owner_committed_block(document['committed'])
@@ -4587,7 +4675,7 @@ def decode_debt_repaid_checkpoint(payload, expected_identity, resource_blobs,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'repaid evaluation snapshot does not match the packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'repaid resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
@@ -4598,7 +4686,7 @@ def decode_debt_repaid_checkpoint(payload, expected_identity, resource_blobs,
             if left != right:
                 raise PlacedCheckpointError(
                     'repaid session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'repaid session %r does not match this session' % key)
     owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
@@ -4708,7 +4796,7 @@ def decode_post_audience_checkpoint(payload, expected_identity,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'post-audience evaluation snapshot does not match packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'post-audience resource identity does not match configured sources')
     stored_session = _session_block(document['session'])
@@ -4719,7 +4807,7 @@ def decode_post_audience_checkpoint(payload, expected_identity,
             if left != right:
                 raise PlacedCheckpointError(
                     'post-audience session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'post-audience session %r does not match this session' % key)
     committed = _post_audience_committed_block(document['committed'])
@@ -4843,7 +4931,7 @@ def decode_post_7651_checkpoint(payload, expected_identity, resource_blobs,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'post-7651 evaluation snapshot does not match packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'post-7651 resource identity does not match configured sources')
     stored_session = _session_block(document['session'])
@@ -4854,7 +4942,7 @@ def decode_post_7651_checkpoint(payload, expected_identity, resource_blobs,
             if left != right:
                 raise PlacedCheckpointError(
                     'post-7651 session %r does not match this session' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'post-7651 session %r does not match this session' % key)
     committed = _post_7651_committed_block(document['committed'])
@@ -5033,7 +5121,7 @@ def decode_post_8390_checkpoint(payload, expected_branch, expected_identity,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'post-8390 evaluation snapshot does not match packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+    if not _resource_identity_matches(document['resource_sha256'], resource_blobs):
         raise PlacedCheckpointError(
             'post-8390 resource identity does not match configured sources')
     stored_session = _session_block(document['session'])
@@ -5044,7 +5132,7 @@ def decode_post_8390_checkpoint(payload, expected_branch, expected_identity,
             if left != right:
                 raise PlacedCheckpointError(
                     'post-8390 session %r does not match' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError(
                 'post-8390 session %r does not match' % key)
     try:
@@ -5265,7 +5353,7 @@ def decode_l33_p333_checkpoint(payload, expected_identity, resource_blobs,
         if isinstance(left, dict) or isinstance(right, dict):
             if left != right:
                 raise PlacedCheckpointError('schema28 session %r mismatch' % key)
-        elif not _same_number(left, right):
+        elif not _session_value_matches(stored_session, key, left, right):
             raise PlacedCheckpointError('schema28 session %r mismatch' % key)
     committed = _owner_committed_block(document['committed'])
     expected = (L33_P333_COMMITTED

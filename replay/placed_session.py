@@ -1975,6 +1975,24 @@ class PlacedSession:
 
     def resume(self, path, preparation=None, payload=None):
         """Strict resume BEFORE any page is published."""
+        committed = self._resume_dispatch(path, preparation, payload)
+        # Only after a complete validation does the live session adopt a
+        # legacy-unstamped checkpoint's placeholder clock pair; refused
+        # loads above leave the live session untouched.
+        try:
+            raw = payload
+            if raw is None:
+                raw = placed_checkpoint.read_payload(
+                    placed_checkpoint.resolve_path(path))
+            legacy = placed_checkpoint.legacy_session_values(raw)
+        except Exception:
+            legacy = None
+        if legacy:
+            self.session.update(legacy)
+        return committed
+
+    def _resume_dispatch(self, path, preparation=None, payload=None):
+        """Strict resume BEFORE any page is published."""
         if self.trade_market is not None:
             raise PlacedSessionRefused(
                 'the captured trade ledger is session-only and cannot be loaded')
