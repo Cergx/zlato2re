@@ -8,13 +8,47 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                alt_crit_defense, alt_full_strike,
-                               alt_ranged_draw)
+                               alt_ranged_draw, crit_mult)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
 
 
 class AltFactorTests(TestCase):
+    def test_crit_mult_base_and_bonuses(self):
+        ident = lambda value: value
+
+        def skills(overrides=None):
+            out = {i: 0 for i in range(25)}
+            out.update(overrides or {})
+            return out
+        # (0 + 10>>1) * 0.1f rounds to 0.5 in f32, no bonuses.
+        self.assertEqual(crit_mult(skills(), 10, 0, False, ident), 0.5)
+        # skill6 >= 10 adds 1.0 before mod52.
+        self.assertEqual(crit_mult(skills({6: 10}), 10, 0, False, ident),
+                         1.5)
+        # mod52 sits between the skill6 bonus and the skill24 bonus:
+        # (16+5)*0.1f + 1 = 3.1f, doubled 6.2, then +10.
+        self.assertEqual(
+            crit_mult(skills({6: 10, 24: 16}), 10, 0, False,
+                      lambda v: v * 2),
+            16.200000286102295)
+        # No weapon row: skill14 >= 5 adds 3.0.
+        self.assertEqual(crit_mult(skills({14: 5}), 10, None, False, ident),
+                         3.5)
+        self.assertEqual(crit_mult(skills({14: 4}), 10, None, False, ident),
+                         0.5)
+        # Row flag 0x10: skill11 branch.
+        self.assertEqual(crit_mult(skills({11: 5}), 10, 2, True, ident),
+                         1.5)
+        # Row kind switch: kind3 -> skill9, kind6 -> skill8, kind8 none.
+        self.assertEqual(crit_mult(skills({9: 5}), 10, 3, False, ident),
+                         1.5)
+        self.assertEqual(crit_mult(skills({8: 5}), 10, 6, False, ident),
+                         1.5)
+        self.assertEqual(crit_mult(skills({9: 9}), 10, 8, False, ident),
+                         0.5)
+
     def test_empty_rows_returns_base(self):
         got = alt_branch_factor(10, 0, [], 10.0)
         self.assertEqual(got.argument, 10.0)

@@ -132,6 +132,46 @@ def alt_ranged_draw(low: int, high: int, rng: int | None = None) -> int:
 CRIT_C_PCT = struct.unpack('<d', bytes.fromhex('7b 14 ae 47 e1 7a 84 3f'))[0]
 DEF_C_PCT = struct.unpack('<d', bytes.fromhex('7b 14 ae 47 e1 7a 74 3f'))[0]
 
+# 0x1400bbf4 crit-multiplier constants (f32, Server .data1).
+CRITM_C_NONE = struct.unpack('<f', bytes.fromhex('00 00 40 40'))[0]
+CRITM_C_HIGH = struct.unpack('<f', bytes.fromhex('00 00 20 41'))[0]
+CRITM_C_BONUS = struct.unpack('<f', bytes.fromhex('00 00 80 3f'))[0]
+CRITM_C_SCALE = struct.unpack('<f', bytes.fromhex('cd cc cc 3d'))[0]
+# Weapon-row kind -> weapon-skill id tested for the +1 bonus (switch
+# at 0x1400bcb2; kinds 3/4/5 share skill 9).
+_CRITM_ROW_SKILL = {0: 12, 1: 13, 2: 10, 3: 9, 4: 9, 5: 9, 6: 8, 7: 7}
+
+
+def crit_mult(skills, d678, row_kind, row_flag10, mod52):
+    """0x1400bbf4: crit damage multiplier from explicit stage inputs.
+
+    skills maps skill id -> attacker-slice value (0x1400cb64 reads);
+    d678 is the explicit 0x1400d678 return; row_kind/row_flag10 are
+    the weapon row's +4 kind and +8 bit-0x10 flag (row_kind None =
+    no row); mod52 is the explicit FUN_14007fb0(·, 0x34) stage.
+    The accumulator is f32 at the scale multiply (fild/fmuls/
+    fstpl), double afterwards. Bonus thresholds are the unsigned
+    compares at 0x1400bc3f (skill6 >= 10), 0x1400bc79 (skill24 >=
+    16) and 0x1400bcd1.. (row skills >= 5).
+    """
+    acc = _f32((skills[24] + (d678 >> 1)) * CRITM_C_SCALE)
+    if skills[6] >= 10:
+        acc += CRITM_C_BONUS
+    acc = float(mod52(_f32(acc)))
+    if skills[24] >= 16:
+        acc += CRITM_C_HIGH
+    if row_kind is None:
+        if skills[14] >= 5:
+            acc += CRITM_C_NONE
+    elif row_flag10:
+        if skills[11] >= 5:
+            acc += CRITM_C_BONUS
+    else:
+        skill_id = _CRITM_ROW_SKILL.get(row_kind)
+        if skill_id is not None and skills[skill_id] >= 5:
+            acc += CRITM_C_BONUS
+    return acc
+
 
 @dataclass(frozen=True)
 class AltStrike:
