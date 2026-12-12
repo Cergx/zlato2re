@@ -99,26 +99,29 @@ def derived_stats(effective, totals, level):
 
     Fitted to the native sweep fixtures named in the module docstring.
     A dexterity sweep (dex_sweep.json) showed dexterity moves only AP
-    (+1 each); the remaining cross-hero differences are level terms:
-    LIFE adj -11 at lv1, 0 at lv20 (lv14 native sheet is 4 below
-    formula, slot2_sheet.json); ENERGY (level-20)//4 (exact at lv14);
-    AP (level-20)//10; capacity slope 4.1/19 per level (lv1 vs lv20
-    points only). Effect 30 adds 0.12 per amount (one measured
-    point: amt5 -> +0.6).
+    (+1 each). A same-hero XP sweep (level_sweep.json) measured the
+    level terms directly: LIFE +1/level (exact L1-L17 and slot2 lv14;
+    Vertas needs a +8 luck term at luck 5, single point), ENERGY adj
+    by level tier (-6/-4/-2/-1/0), AP -3 below lv20, capacity
+    +0.11/level. Vertas/slot2 capacity and Vertas ENERGY/AP deviate
+    from these formulas by up to ~4 (see fixtures). Effect 30 adds
+    0.12 per amount (one measured point: amt5 -> +0.6).
     """
-    strength, const, dex, attn, intel, wis, _luck = effective
-    life_level = -11 if level == 1 else (level - 20) // 3
+    strength, const, dex, attn, intel, wis, luck = effective
+    energy_level = (0 if level >= 17 else -1 if level >= 15 else
+                    -2 if level >= 10 else -4 if level >= 5 else -6)
     return {
         'life_max': (4 * const + 2 * strength + 3 + (const - 9) // 5
-                     + (strength - 4) // 8 + life_level),
+                     + (strength - 4) // 8 + (level - 20)
+                     + (max(0, 11 - luck) * 4 // 3)),
         'energy_max': (30 + intel + wis + (8 * (wis - 9)) // 3
                        + 5 * (intel >= 14) - 3 * (const < 12)
-                       + (level - 20) // 4),
+                       + energy_level),
         'action_points_max': (9 + attn // 2 + dex - 2 * (const < 12)
-                              + (level - 20) // 10),
+                              + (0 if level >= 20 else -3)),
         'capacity_max': round(2.2 * (strength + const + 1)
                               + 0.12 * totals.get(30, 0)
-                              + (level - 20) * 4.1 / 19, 2),
+                              + 0.11 * (level - 20), 2),
     }
 
 

@@ -1,0 +1,109 @@
+{
+  "capture": "runs/regen-watch/lvl-12912.json",
+  "manifest": "runs/20261212T175436.045390Z-input-5109d6fe/manifest.json",
+  "cleanup": "COMPLETED no errors via focus wrapper",
+  "scope": "Staged slot10 base, sheet xp dword8 set for levels 1/5/10/15/17. Displayed attrs vary: worn dex/attn bonuses inactive at L1/L5, wis bonus inactive below L20 (level-gated worn items).",
+  "points": [
+    {
+      "level": 1,
+      "displayed_stats": [
+        8,
+        13,
+        20,
+        13,
+        11,
+        7,
+        11
+      ],
+      "life_max": 52,
+      "energy_max": 36,
+      "ap_max": 32,
+      "capacity_max": 46.3,
+      "frame": {
+        "path": "runs/game-command/57a8b48d-803d-4432-907c-5b3ad5b77101/frame-3.png",
+        "sha256": "2456d2dda49870617e226d2b78407748fc5aafacbbfc55af5cce93d251b40ede"
+      }
+    },
+    {
+      "level": 5,
+      "displayed_stats": [
+        8,
+        13,
+        20,
+        13,
+        11,
+        7,
+        11
+      ],
+      "life_max": 56,
+      "energy_max": 38,
+      "ap_max": 32,
+      "capacity_max": 46.8,
+      "frame": {
+        "path": "runs/game-command/5edda21a-bf2b-48fa-8cbd-7ec6caebc0fa/frame-3.png",
+        "sha256": "88475f785813d42517d3076ff3307daf45c4e92763253848662498d138354665"
+      }
+    },
+    {
+      "level": 10,
+      "displayed_stats": [
+        8,
+        13,
+        22,
+        14,
+        11,
+        7,
+        11
+      ],
+      "life_max": 61,
+      "energy_max": 40,
+      "ap_max": 35,
+      "capacity_max": 47.3,
+      "frame": {
+        "path": "runs/game-command/607b2750-d57d-40a7-bf22-cdbf927397ae/frame-3.png",
+        "sha256": "dd9e1002b4c54f5d97cbeb62b96caef8224b2d76eb2155b4333d0d376aa46f81"
+      }
+    },
+    {
+      "level": 15,
+      "displayed_stats": [
+        8,
+        13,
+        22,
+        14,
+        11,
+        7,
+        11
+      ],
+      "life_max": 66,
+      "energy_max": 41,
+      "ap_max": 35,
+      "capacity_max": 47.9,
+      "frame": {
+        "path": "runs/game-command/a71877ae-4339-4d3e-9bad-8717a3607912/frame-3.png",
+        "sha256": "556248a3f2c6940405a72e9b64f6e8a43f79caf024156c8710879dfebd52b9b7"
+      }
+    },
+    {
+      "level": 17,
+      "displayed_stats": [
+        8,
+        13,
+        22,
+        14,
+        11,
+        7,
+        11
+      ],
+      "life_max": 68,
+      "energy_max": 42,
+      "ap_max": 35,
+      "capacity_max": 48.1,
+      "frame": {
+        "path": "runs/game-command/10ed02cb-f04e-4d06-b312-4b7d02c4d783/frame-3.png",
+        "sha256": "eb6d4cb1babad0f8cec856a671811f690c499c855ecc2b9f4f9692914e44161c"
+      }
+    }
+  ],
+  "conclusion": "Same-hero level terms: LIFE +1/level (level-20, exact L1-L17 and slot2 L14=61; Vertas needs +8 luck term at luck5, single point). ENERGY adj: L1 -6, L5 -4, L10 -2, L15 -1, L17+ 0 (vs wis-adjusted base). AP adj -3 below L20 (Vertas off by 1). Capacity adj 0.11*(level-20) on this hero; Vertas/slot2 still deviate (-2.0/-4.1)."
+}

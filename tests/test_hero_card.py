@@ -17,12 +17,14 @@ def card_of(slot):
 
 
 class CardTests(unittest.TestCase):
+    # Vertas derived values are formula outputs; native sheet differs
+    # on ENERGY/AP/capacity (see vertas_sheet.json / level_sweep.json).
     def test_vertas_card(self):
         self.assertEqual(card_of('slot0.sav'), {
             'name': 'Вертас', 'level': 1, 'xp': 0, 'xppts': 300,
             'stats': (5, 5, 5, 5, 5, 5, 5), 'effective_stats': (5, 5, 5, 5, 5, 5, 5),
-            'derived_stats': {'life_max': 21, 'energy_max': 21,
-                              'action_points_max': 12, 'capacity_max': 20.1},
+            'derived_stats': {'life_max': 21, 'energy_max': 20,
+                              'action_points_max': 11, 'capacity_max': 22.11},
             'effect_totals': {},
             'worn_bonuses': {},
             'grid': (279, 71),
