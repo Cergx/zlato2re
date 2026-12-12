@@ -1,0 +1,86 @@
+{
+  "capture": "runs/regen-watch/resist2-31532.json",
+  "manifest": "runs/20261212T153738.683160Z-input-e5dba620/manifest.json",
+  "controls": {
+    "skills": {
+      "path": "runs/game-command/fbb5fb79-935e-4a8b-8a7b-431c0166a8dd/frame-2.png",
+      "sha256": "a60ae71b3166f0ce1f8d7dad84125800d529eff467361cc8440358a6fc21a9f3"
+    },
+    "characteristics": {
+      "slot": 10,
+      "frame": "runs/game-command/5fd6be19-e6e8-4095-ace6-d1dd6df723f2/frame-3.png",
+      "sha256": "d05948e127a0214a807646df60b5611bb94349a5528102dbea6ffdee15884db4",
+      "stats": [
+        8,
+        15,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "life": 43,
+      "maximum": 80,
+      "level": 20,
+      "xp": 19389,
+      "save_sha256": "a3307c789f3b14321a7cf91e33011fda76192945760a6f16f3d51ac1a2a0930c",
+      "zeroed": []
+    }
+  },
+  "scope": "Slot1 bracelet6 row0 synth amt5. Baseline const13 life71 energy50 (e7 replaced).",
+  "cases": [
+    {
+      "effect": 22,
+      "observed": "LIFE max 71->76",
+      "characteristics": {
+        "path": "runs/game-command/2aa6697c-5ecc-47da-8681-d75a160cebb3/frame-5.png",
+        "sha256": "28c64d6d36508b892f0ac735d037eb6242e9e4c1385678dff4e021ff1b14232c"
+      },
+      "skills": {
+        "path": "runs/game-command/77fc4de8-9894-46f4-ab64-9e88c4699385/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "c5ccb67393307c437d1d9885bb55dddba13c7abd4ec8f959c428a3548b1e57aa"
+    },
+    {
+      "effect": 23,
+      "observed": "ENERGY max 50->55 (current 52)",
+      "characteristics": {
+        "path": "runs/game-command/9818a042-b327-461a-a907-121dbfbd9e2e/frame-3.png",
+        "sha256": "58046cf668807d8a6a8983c4a8a40aa8953fc5711239aa0a71d238e59d1f249c"
+      },
+      "skills": {
+        "path": "runs/game-command/8f25484a-97fa-41ae-9b03-2a706f276bbb/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "558f2241df1acfda6400b7d03e66cd6e61dc36cab838b7b0b623ed9193ceadcb"
+    },
+    {
+      "effect": 24,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/88a95c45-d26d-4447-9a0c-055008b3a6f8/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/a15d296b-cfb5-422b-a3b9-61e9d8727ed9/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "e1e4f74c45a76529f5fc39b4f0008f889249cd9ac76c8d8d876c73e13dc335f7"
+    },
+    {
+      "effect": 25,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/fb3492f0-fa99-4ea3-83b5-d2d0435511d5/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/daf97d8c-0105-44e1-ab20-9b9122efe49e/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "298c4d91fa1dfca6db51286f06a7d048b2f6e771d77c0ea6c7fd603ed444f720"
+    }
+  ],
+  "conclusion": "22=+LIFE max per amount, 23=+ENERGY max per amount. 24/25 amt5: nothing displayed."
+}
