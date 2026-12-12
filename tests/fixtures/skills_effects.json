@@ -1,0 +1,36 @@
+{
+  "capture": "runs/regen-watch/skills-32688.json",
+  "manifest": "runs/20261212T152138.288008Z-input-5aa44c4e/manifest.json",
+  "skills_tab_click": [
+    877,
+    40
+  ],
+  "control": {
+    "path": "runs/game-command/fbb5fb79-935e-4a8b-8a7b-431c0166a8dd/frame-2.png",
+    "sha256": "a60ae71b3166f0ce1f8d7dad84125800d529eff467361cc8440358a6fc21a9f3"
+  },
+  "cases": [
+    {
+      "effect": 52,
+      "method": "zero saved amt18 on helm265",
+      "observed": "skills+page1 identical (0 diff px on skills page)",
+      "frame": {
+        "path": "runs/game-command/cd91e9da-7627-427d-a486-d73359c2094f/frame-2.png",
+        "sha256": "a60ae71b3166f0ce1f8d7dad84125800d529eff467361cc8440358a6fc21a9f3"
+      },
+      "input_sha256": "91d870716fe9c3025f5b66a60d7063c447ae9006e00b3f91d90492b3c14d2d11"
+    },
+    {
+      "effect": 54,
+      "method": "synth: bracelet6 row0 effect 7->54 amt2",
+      "observed": "only constitution 15->13 digit diff on skills page (15px); no skill change",
+      "frame": {
+        "path": "runs/game-command/ae76fcaa-b016-43f6-8388-0711f6d32918/frame-5.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "62869c0b93c1dab0aa66b203753b89da9457cb1fed647fbdb79976e0cb8af8c3"
+    }
+  ],
+  "dropped": "original e54 zero on slot2 helm249 not loaded: picker row492 selected wrong save twice",
+  "conclusion": "52 and 54 have no integer skill/attribute field on either sheet page (amt18/2). Skills page: Warrior/Mage/Pathfinder integer skills; tab click (877,40)."
+}
