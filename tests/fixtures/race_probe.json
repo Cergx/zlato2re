@@ -1,0 +1,9 @@
+{
+  "capture": "runs/regen-watch/race-21532.json",
+  "scope": "Auth slot1 with BT_HERO core offset8 edited 2->1 and 2->7 (core diff showed 7/2/1 across Vertas/slot1/slot2). Both variant sheets identical to control: damage 23-30/24-36/19-27, acc90, crit4, AC13, immunities 16/18/41/41, LIFE31/80. Core offset8 does not drive sheet values. Capacity formula verified exact at L1-L17 on level_sweep (race2 hero), so slot2/Vertas capacity deviations are not level terms either. Remaining deviation source unknown (candidate: core offset92 = 0/15/13 across the three heroes, semantics unmeasured).",
+  "sheet_frame": {
+    "path": "runs/game-command/667ee673-db59-4304-b016-3bc884a513b1/frame-5.png",
+    "sha256": "94c844b4e0a473a46c594c0cfa4c2ab5646091f1f22b0e9e51f61daffa76782a"
+  },
+  "conclusion": "Race-by-offset8 hypothesis refuted for sheet fields; no port change. Slot2/Vertas deviations stay documented hero-intrinsic."
+}
