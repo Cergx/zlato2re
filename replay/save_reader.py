@@ -245,7 +245,20 @@ class SavedWallet(NamedTuple):
 
 
 def load_hero_wallet(world):
-    """Decode the BT_HERO root actor's +0x10 owned-item wallet.
+    """Decode the BT_HERO root actor's +0x10 owned-item wallet."""
+    return SavedWallet(_load_hero_owner_items(world, 1))
+
+
+def load_hero_worn(world):
+    """Return item records from the BT_HERO root actor's +0x109c worn owner.
+
+    Order is the saved container order, not a mapping to body or hand slots.
+    """
+    return _load_hero_owner_items(world, 2)
+
+
+def _load_hero_owner_items(world, selected_group):
+    """Decode one owner while validating all three inline groups.
 
     Iteration864 pins the native writer/reader pair: three dwords, 0x11c
     bytes, three dwords, 0x600 bytes, then three inline owner groups for
@@ -261,7 +274,7 @@ def load_hero_wallet(world):
     except struct.error as exc:
         raise SavError('BT_HERO header is truncated') from exc
     off = 3 * 4 + 0x11c + 3 * 4 + 0x600
-    wallet_items = []
+    items = []
 
     def word():
         nonlocal off
@@ -280,8 +293,8 @@ def load_hero_wallet(world):
         for _ in range(count):
             if off + 0xc0 > len(body):
                 raise SavError('BT_HERO item record is truncated')
-            if group == 1:
-                wallet_items.append(SavedWalletItem(
+            if group == selected_group:
+                items.append(SavedWalletItem(
                     struct.unpack_from('<I', body, off + 8)[0],
                     struct.unpack_from('<I', body, off + 0xa8)[0],
                     struct.unpack_from('<i', body, off + 0xb0)[0]))
@@ -290,7 +303,7 @@ def load_hero_wallet(world):
             if extra_count > (len(body) - off) // 0x14:
                 raise SavError('BT_HERO item extras exceed payload')
             off += extra_count * 0x14
-    return SavedWallet(tuple(wallet_items))
+    return tuple(items)
 
 
 

@@ -265,8 +265,8 @@ class TestSaveCorpus(unittest.TestCase):
         with self.assertRaises(SavError):
             load_hero_root_state(world)
 
-    def test_wallet_uses_owned_second_group_and_skips_item_extras(self):
-        from save_reader import SavedWalletItem, load_hero_wallet
+    def test_wallet_and_worn_are_separate_and_skip_item_extras(self):
+        from save_reader import SavedWalletItem, load_hero_wallet, load_hero_worn
 
         extra = bytearray(0xc0 + 8)
         struct.pack_into('<I', extra, 8, 0x12)
@@ -275,12 +275,14 @@ class TestSaveCorpus(unittest.TestCase):
             [(0x12, 4000, b'')],
             [(0x12, 17, bytes(extra)), (0x19, 200, b''),
              (0x12, 23, b'')],
-            [(0x12, 8000, b'')]))
+            [(4, 1, bytes(20), 702), (9, 50, b'', 922)]))
         wallet = load_hero_wallet(world)
         self.assertEqual(wallet.items, (
             SavedWalletItem(0x12, 0, 17), SavedWalletItem(0x19, 0, 200),
             SavedWalletItem(0x12, 0, 23)))
         self.assertEqual(wallet.money, 40)
+        self.assertEqual(load_hero_worn(world), (
+            SavedWalletItem(4, 702, 1), SavedWalletItem(9, 922, 50)))
 
     def test_wallet_zero_for_absent_or_empty_owner(self):
         from save_reader import load_hero_wallet
@@ -315,8 +317,8 @@ class TestSaveCorpus(unittest.TestCase):
                    (0x19, 2, b'', 812)], None)))
         self.assertEqual(wrapped.count_reference(812), -0x7fffffff)
 
-    def test_wallet_rejects_truncated_groups_and_overrunning_counts(self):
-        from save_reader import load_hero_wallet
+    def test_wallet_and_worn_reject_truncated_groups_and_overrunning_counts(self):
+        from save_reader import load_hero_wallet, load_hero_worn
 
         prefix = 3 * 4 + 0x11c + 3 * 4 + 0x600
         valid = wallet_world((None, [(0x12, 17, b'')], None))
@@ -327,10 +329,11 @@ class TestSaveCorpus(unittest.TestCase):
             valid[12:12 + prefix + 12 + 0xc0]
             + struct.pack('<I', 0xffffffff)]
         for body in bodies:
-            with self.subTest(length=len(body)):
-                world = b'BT_HERO ' + struct.pack('<I', len(body)) + body
-                with self.assertRaises(SavError):
-                    load_hero_wallet(world)
+            world = b'BT_HERO ' + struct.pack('<I', len(body)) + body
+            for reader in (load_hero_wallet, load_hero_worn):
+                with self.subTest(length=len(body), reader=reader.__name__):
+                    with self.assertRaises(SavError):
+                        reader(world)
 
     def test_wallet_reads_current_item_fields_not_saved_pointer_values(self):
         from save_reader import load_hero_wallet, load_world

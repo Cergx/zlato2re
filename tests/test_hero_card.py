@@ -21,13 +21,17 @@ class CardTests(unittest.TestCase):
         self.assertEqual(card_of('slot0.sav'), {
             'name': 'Вертас', 'level': 1, 'xp': 0, 'xppts': 300,
             'stats': (5, 5, 5, 5, 5, 5, 5), 'grid': (279, 71),
-            'date': (1124, 5, 11), 'time': (6, 52), 'combat': False})
+            'date': (1124, 5, 11), 'time': (6, 52), 'combat': False,
+            'worn': ()})
 
     def test_cergx_card(self):
         self.assertEqual(card_of('slot1.sav'), {
             'name': 'Cergx', 'level': 20, 'xp': 19389, 'xppts': 91,
             'stats': (8, 11, 20, 13, 9, 7, 11), 'grid': (56, 86),
-            'date': (1125, 9, 11), 'time': (21, 5), 'combat': True})
+            'date': (1125, 9, 11), 'time': (21, 5), 'combat': True,
+            'worn': ((11, 265, 1), (17, 233, 1), (15, 6, 1), (16, 155, 1),
+                     (4, 702, 1), (9, 922, 50), (12, 297, 1), (14, 381, 1),
+                     (17, 236, 1), (15, 76, 1))})
 
 
 if __name__ == '__main__':
