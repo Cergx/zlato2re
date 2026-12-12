@@ -64,8 +64,9 @@ class ItemStatsTest(unittest.TestCase):
         self.assertEqual(load_item_stats(742)['dex_requirement'], 1)
         self.assertIsNone(load_item_stats(236)['dex_requirement'])
         self.assertEqual(load_item_stats(754)['requirements'],
-                         {'attention': 16, 'strength': 1, 'level': 15,
-                          'dexterity': 1})
+                         {'attention': 16, 'strength': 1, 'wisdom': 1,
+                          'level': 15, 'dexterity': 1})
+        self.assertEqual(load_item_stats(799)['requirements']['wisdom'], 16)
         self.assertEqual(load_item_stats(1078)['requirements']['strength'], 16)
         self.assertEqual(load_item_stats(1092)['requirements']['level'], 21)
 

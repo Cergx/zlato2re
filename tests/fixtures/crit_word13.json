@@ -1,0 +1,59 @@
+{
+  "capture": "runs/regen-watch/critw13-32536.json",
+  "manifest": "runs/20261212T204058.914961Z-input-ec6f6516/manifest.json",
+  "cleanup": "COMPLETED no errors via focus wrapper (after toast host termination pid22044)",
+  "scope": "Slot10 base. Weapon799 (kind6, words [1,1,16,1,1,1,1]) swaps with attr raises; luck sweep sheet idx6 -> crit (worn e51=+3 const).",
+  "cases": [
+    {
+      "weapon": 799,
+      "at": "baseline str8 con13 int11 wis9",
+      "active": false,
+      "crit": "4%",
+      "frame": {
+        "path": "runs/game-command/7d5e556e-5135-4393-af57-45563846a3b7/frame-3.png",
+        "sha256": "38198d1b492718076dd6dd3214cd47c3f5b1f4c5cff1c72bb34b57ba43c22994"
+      }
+    },
+    {
+      "weapon": 799,
+      "at": "con22 (sheet20)",
+      "active": false,
+      "frame": {
+        "path": "runs/game-command/b488608b-3c24-44f4-8635-16f9386cb071/frame-3.png",
+        "sha256": "decf5a36945fc9928a676d0d79a926f4d303a5a6fa5455b2f29a6f65974b9b44"
+      }
+    },
+    {
+      "weapon": 799,
+      "at": "wis22 (sheet20)",
+      "active": true,
+      "sheet": {
+        "crushing": "16-30",
+        "accuracy": "90%"
+      },
+      "frame": {
+        "path": "runs/game-command/26091ac5-7436-4bc8-8c2b-2f119a03dd74/frame-3.png",
+        "sha256": "c2f1669bcb0bf91afa6bdd03c11fcd93cb21dae91cfa4be3de89a5893b938c01"
+      }
+    },
+    {
+      "weapon": 702,
+      "luck_eff": 3,
+      "crit": "2%",
+      "frame": {
+        "path": "runs/game-command/acf46542-a2a9-4d66-9670-8a9824401d99/frame-5.png",
+        "sha256": "7a875a7048560c0b3bfb7d406c4d9d17fefef29a42e867c1376961be7eb0f2b5"
+      }
+    },
+    {
+      "weapon": 702,
+      "luck_eff": 27,
+      "crit": "6%",
+      "frame": {
+        "path": "runs/game-command/1b174523-2790-47fc-8e24-884dbf491510/frame-3.png",
+        "sha256": "aa6f4fd26178190567f3f53c60e4b16d166e381721e5de0c96cd8ceb72b25c3e"
+      }
+    }
+  ],
+  "conclusion": "props[13] = WISDOM requirement (799 gates at wis16: wis22 activates, con22/int22 (observed in-session crops) do not). Crit: total = weapon_base(1 armed/0 unarmed) + worn_e51 + clamp((luck-11)//4,-2,2), floored at 0 \u2014 fits luck3/11/27 (2/4/6%), Vertas 0%; slot2 native 4% vs pred 1% deviates."
+}

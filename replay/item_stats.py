@@ -81,12 +81,14 @@ def load_item_stats(uid: int) -> dict:
                       'pricking': (at(22), at(23))}
     # Requirement words props[11..17]: [11]=attention (754 gates at 16),
     # [12]=strength (1078 gates between 8 and 20, value 16),
+    # [13]=wisdom (799 gates at 16: wis22 activates, con/int22 do not),
     # [16]=level (hypothesis: 1092@21 inactive at lv20), [17]=dexterity
-    # (702 gates exactly at 13). Words 13..15 unidentified. Evidence:
-    # weapon_requirements.json, weapon_dex_gate13.json.
+    # (702 gates exactly at 13). Words 14,15 unidentified. Evidence:
+    # weapon_requirements.json, crit_word13.json, weapon_dex_gate13.json.
     requirements = None
     if damage is not None:
         requirements = {'attention': at(11), 'strength': at(12),
+                        'wisdom': at(13),
                         'level': at(16), 'dexterity': at(17)}
     return {'uid': uid, 'template_id': rec['template_id'],
             'weight_units': rec['weight_units'], 'price': at(2),

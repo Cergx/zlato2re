@@ -204,7 +204,8 @@ def weapon_damage(worn, totals, skills, effective, level):
             return None
         req = stats['requirements']
         if (effective[2] < req['dexterity'] or effective[0] < req['strength']
-                or effective[3] < req['attention'] or level < req['level']):
+                or effective[3] < req['attention'] or effective[5] < req['wisdom']
+                or level < req['level']):
             return {'reference': reference, 'active': False,
                     'crushing': (1, 8), 'piercing': (0, 0), 'chopping': (0, 0),
                     'accuracy': 62}
@@ -236,6 +237,12 @@ def hero_card(world: bytes) -> dict:
     effective = effective_stats(core['stats'], worn_mods)
     level = xp_to_level(core['xp'])
     worn = load_hero_worn(world)
+    weapon = weapon_damage(worn, totals, core['skills'], effective, level)
+    # Crit: armed base 1 + worn effect 51 + luck term clamped [-2,2]
+    # (crit_word13.json; slot2 native deviates, see ac_crit.json).
+    luck_term = max(-2, min(2, (effective[6] - 11) // 4))
+    crit = max(0, (1 if weapon and weapon['active'] else 0)
+               + totals.get(51, 0) + luck_term)
     return {
         'name': name,
         'level': level,
@@ -245,8 +252,8 @@ def hero_card(world: bytes) -> dict:
         'effective_stats': effective,
         'derived_stats': derived_stats(effective, totals, level),
         'skills': core['skills'],
-        'weapon_damage': weapon_damage(worn, totals, core['skills'],
-                                       effective, level),
+        'weapon_damage': weapon,
+        'crit_chance': crit,
         'effect_totals': totals,
         'worn_bonuses': worn_bonuses(totals),
         'grid': core['grid'],
