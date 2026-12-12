@@ -7,8 +7,8 @@ Grounded on both live sheets: Vertas lv1 (XP 0, pts 300, all-5s,
 8/11/20/13/9/7/11, 56,86, 11.09.1125 21:05, combat). Fame, derived AC
 and equipment bonuses are sheet-only (not stored) and stay out. Worn items
 retain kind, template reference and amount; they are not assigned to UI slots.
-Effective stats add proven attribute effects (7 const, 8 attn, 9 dex,
-10 int, 11 wis) from worn rows: rings/bracelets (kinds 15/17) use their
+Effective stats add proven attribute effects (6 str, 7 const, 8 attn,
+9 dex, 10 int, 11 wis, 12 luck) from worn rows: rings/bracelets (kinds 15/17) use their
 template rows when non-empty, else saved rows; other kinds use saved rows.
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ from replay.xp_level import xp_to_level
 
 # effect -> sheet-order stat index (str, const, dex, attn, int, wis, luck);
 # each pinned by a one-dword native zeroing experiment (see RE_TASKS row 2).
-_EFFECT_STAT = {7: 1, 8: 3, 9: 2, 10: 4, 11: 5}
+_EFFECT_STAT = {6: 0, 7: 1, 8: 3, 9: 2, 10: 4, 11: 5, 12: 6}
 
 
 def _template_rows(reference):

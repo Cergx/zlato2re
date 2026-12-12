@@ -1,0 +1,54 @@
+{
+  "capture": "runs/regen-watch/effid-5604.json",
+  "manifest": "runs/20261212T150955.321323Z-input-386e7157/manifest.json",
+  "control": {
+    "sha256": "717b9fc89779649aa2d9873570d27d8bb2bb9cbb146d5f22f44293f0869596e6",
+    "zeroed": [],
+    "frame": {
+      "path": "runs/game-command/a4356998-8e00-4f38-8c67-f25748314d1a/frame-5.png",
+      "sha256": "40d716e302a9bba805b1c4ded6032a56e5484771b351df244e1354c229830b4e"
+    },
+    "ap": 32,
+    "ring_worn": false
+  },
+  "scope": "Slot2 XP15300 ring215 row0 (7,2) effect id changed to 6/12/13, one dword at world 867833. Control str8 const12 luck11 life65.",
+  "cases": [
+    {
+      "effect": 6,
+      "strength": 10,
+      "constitution": 10,
+      "luck": 11,
+      "life_max": 61,
+      "frame": {
+        "path": "runs/game-command/ab5656c0-21a8-40d4-9680-39b2ab79b00f/frame-5.png",
+        "sha256": "1abd74a18ae047eb41f69d6c3469ed2dc13c25b145a59960c9776c388ee39ad6"
+      },
+      "input_sha256": "77c32bf3934d39c16e299c2ef93d54cc92770223361ce5e00cdfdebe793e4f7d"
+    },
+    {
+      "effect": 12,
+      "strength": 8,
+      "constitution": 10,
+      "luck": 13,
+      "life_max": 57,
+      "frame": {
+        "path": "runs/game-command/b76d5843-4033-4cfc-9039-411c6c29a70b/frame-5.png",
+        "sha256": "04212a2aa7aeae0672f7ecc76c909a7eb32444b55a3a46c66186b95fe5f913e2"
+      },
+      "input_sha256": "faf3d326f19430f29a4157ad1652402ff0786791a724c003ec2022f268eb6169"
+    },
+    {
+      "effect": 13,
+      "strength": 8,
+      "constitution": 10,
+      "luck": 11,
+      "life_max": 57,
+      "frame": {
+        "path": "runs/game-command/155784b5-95e3-4674-a986-4fc23b3b503a/frame-5.png",
+        "sha256": "950c344323f98ede8171152546c0b3e5837f451e853c89ec4df7e006ddc76e8f"
+      },
+      "input_sha256": "5e227390ffe3f96c49f410e3ba032a21a386dc5a90f9f6c080951695f2758343"
+    }
+  ],
+  "conclusion": "Attribute effects are ids 6..12: 6 strength, 7 constitution, 8 attention, 9 agility, 10 intellect, 11 wisdom, 12 luck. 13 changes no attribute."
+}

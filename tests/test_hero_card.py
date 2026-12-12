@@ -45,6 +45,12 @@ class EffectiveStatsTests(unittest.TestCase):
                                 template_rows_of=lambda ref: templates.get(ref))
         self.assertEqual(stats, (8, 13, 22, 13, 9, 9, 11))
 
+    def test_strength_and_luck_effects(self):
+        worn = ((12, 297, ((6, 2), (12, 3), (13, 9))),)
+        self.assertEqual(effective_stats((1, 2, 3, 4, 5, 6, 7), worn,
+                                         template_rows_of=lambda ref: None),
+                         (3, 2, 3, 4, 5, 6, 10))
+
     def test_unmapped_effects_ignored(self):
         worn = ((16, 155, ((18, 6), (45, 8), (28, 7))),)
         self.assertEqual(effective_stats((1, 2, 3, 4, 5, 6, 7), worn,
