@@ -1,0 +1,86 @@
+{
+  "capture": "runs/regen-watch/mr-6580.json",
+  "manifest": "runs/20261212T155239.658031Z-input-dee6c120/manifest.json",
+  "controls": {
+    "skills": {
+      "path": "runs/game-command/fbb5fb79-935e-4a8b-8a7b-431c0166a8dd/frame-2.png",
+      "sha256": "a60ae71b3166f0ce1f8d7dad84125800d529eff467361cc8440358a6fc21a9f3"
+    },
+    "characteristics": {
+      "slot": 10,
+      "frame": "runs/game-command/5fd6be19-e6e8-4095-ace6-d1dd6df723f2/frame-3.png",
+      "sha256": "d05948e127a0214a807646df60b5611bb94349a5528102dbea6ffdee15884db4",
+      "stats": [
+        8,
+        15,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "life": 43,
+      "maximum": 80,
+      "level": 20,
+      "xp": 19389,
+      "save_sha256": "a3307c789f3b14321a7cf91e33011fda76192945760a6f16f3d51ac1a2a0930c",
+      "zeroed": []
+    }
+  },
+  "scope": "Slot1 bracelet6 row0 synth amt5, both pages.",
+  "cases": [
+    {
+      "effect": 49,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/59276f2c-e7ae-4709-ad90-9a15981a1548/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/af7975b4-5131-4e5a-aec7-8abd92b42795/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "e16fc00017935719e3e1801fe648fd3695030264e002f217aff84e7663c8034a"
+    },
+    {
+      "effect": 50,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/c95ca141-7004-40ee-82c2-d7dde4c6d633/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/132c45a6-9cf5-4cda-8c48-4798e9e9dd07/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "2fefbea66d6911d4ca5e65be7d27043109f756a8064bdcdbec10290cb4b07280"
+    },
+    {
+      "effect": 30,
+      "observed": "capacity max 48.4->49 (current/max field bottom center)",
+      "characteristics": {
+        "path": "runs/game-command/c9c0f9c2-52df-4706-bcd5-a5dd5f1e6c27/frame-3.png",
+        "sha256": "f4f56796378370d7e42e9a5d9d2b873f1b715e982f53264db14cd0eabb8e07f7"
+      },
+      "skills": {
+        "path": "runs/game-command/486d0ec5-5bfe-40d9-a15c-fbc968caa2c9/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "060767029cb0a10621503aeb4e8aea9c73672f764a11898d8b7eaf74763be3ea"
+    },
+    {
+      "effect": 31,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/6d2432ad-26ad-4455-837d-ceecf21cd35a/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/3835fae7-2ec7-4e43-bf49-a82898080888/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "d01e6e390f04a0de065514cbe0638a7a677e979af37cc778649e8fe1aa729397"
+    }
+  ],
+  "conclusion": "30 raises displayed carrying capacity max. 49/50/31 amt5: nothing displayed."
+}
