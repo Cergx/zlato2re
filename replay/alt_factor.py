@@ -226,6 +226,25 @@ def def_pct(d540, skill6, row, mod29, *, addon=False, skill4=0):
     return 0 if result < 1 else 50 if result > 50 else result
 
 
+def stat_getter(raw, mod, bonus, has_bonus, cap):
+    """Shared 0x1400d458/0x1400d540/0x1400d678 stat-getter shape.
+
+    value = round(mod(float(raw))); if has_bonus (actor +0xc != 0)
+    value += bonus; then clamp: below 2 -> 1, at/above cap -> cap.
+    mod is the explicit FUN_14007fb0 stage for the variant's
+    modifier id (d458: 0x0c on +0x68/bonus +0x184; d540: 9 on
+    +0x58/bonus +0x174; d678: 6 on +0x50/bonus +0x16c).
+    """
+    value = _native_round(mod(_f32(raw)))
+    if has_bonus:
+        value += bonus
+    if value < 2:
+        return 1
+    if cap <= value:
+        return cap
+    return value
+
+
 @dataclass(frozen=True)
 class AltStrike:
     value: int

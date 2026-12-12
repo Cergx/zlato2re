@@ -9,7 +9,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                alt_crit_defense, alt_full_strike,
                                alt_ranged_draw, crit_mult, crit_pct,
-                               def_pct)
+                               def_pct, stat_getter)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -70,6 +70,19 @@ class AltFactorTests(TestCase):
                                  skill4=15), 9)
         self.assertEqual(def_pct(10, 5, (100, 2), ident, addon=True,
                                  skill4=14), 7)
+
+    def test_stat_getter_clamps(self):
+        ident = lambda value: value
+        self.assertEqual(stat_getter(0, ident, 0, False, 99), 1)
+        self.assertEqual(stat_getter(1, ident, 0, False, 99), 1)
+        self.assertEqual(stat_getter(2, ident, 0, False, 99), 2)
+        self.assertEqual(stat_getter(50, ident, 0, False, 99), 50)
+        self.assertEqual(stat_getter(150, ident, 0, False, 99), 99)
+        self.assertEqual(stat_getter(99, ident, 0, False, 99), 99)
+        # Bonus field applies only under the +0xc flag.
+        self.assertEqual(stat_getter(10, ident, 5, True, 99), 15)
+        self.assertEqual(stat_getter(10, ident, 5, False, 99), 10)
+        self.assertEqual(stat_getter(10, lambda v: v * 2, 0, False, 99), 20)
 
     def test_empty_rows_returns_base(self):
         got = alt_branch_factor(10, 0, [], 10.0)
