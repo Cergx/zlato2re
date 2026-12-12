@@ -3688,6 +3688,78 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('nearest=L0.P707_spelltraider2@81,153 '
                       'distance=6', history2)
 
+    def _walk_anchor_run(self, level, x, y, hops, merchant, go_target,
+                         buy_id, bound_line, purchase_line, wallets_line,
+                         checkpoint_name, hero_wallet, merch_wallet,
+                         merch_owner, merch_label, nearest_line):
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / checkpoint_name
+        checkpoint.unlink(missing_ok=True)
+        lines = list(hops)
+        lines += ['go %s' % go_target, 'open', 'choose 1',
+                  'trade-quote %d' % buy_id, 'trade-buy %d' % buy_id,
+                  'save ' + str(checkpoint), 'quit', '']
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', level, '--x', str(x), '--y', str(y),
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', merchant],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate('\n'.join(lines), timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(bound_line, history)
+        self.assertIn(purchase_line, history)
+        self.assertIn(wallets_line, history)
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history2, _ = proc2.communicate('trade-state\nstatus\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('Hero owner=171 wallet=%d' % hero_wallet, history2)
+        self.assertIn('%s owner=%d wallet=%d'
+                      % (merch_label, merch_owner, merch_wallet), history2)
+        self.assertIn(nearest_line, history2)
+
+    def test_walk_p725l11_l11_2_generated_chained(self):
+        # l11_1 fresh anchor -> tg_exit_L11_2 (2548,0) into l11_2.
+        self._walk_anchor_run(
+            'l11_1', 194, 128, ['exit-select tg_exit_L11_2.scr 2548 0'],
+            'p725l11', '56 116', 107,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P725_weapontraider2 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=107 '
+            'ref=824 x1 for 37.',
+            'Wallets: Hero 1000->963; merchant 642->679.',
+            'p725l11-walk-checkpoint.json', 963, 679, 161, 'merchant',
+            'nearest=L0.P725_weapontraider2@56,116 distance=6')
+
+    def test_walk_p735l12_l12_1_generated_anchor(self):
+        # l12_1 fresh anchor at packaged entry L12_1_e_L12_2 (37,43).
+        self._walk_anchor_run(
+            'l12_1', 37, 43, [],
+            'p735l12', '107 60', 11,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P735_weapontraider3 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=11 '
+            'ref=261 x1 for 450.',
+            'Wallets: Hero 1000->550; merchant 642->1092.',
+            'p735l12-walk-checkpoint.json', 550, 1092, 164, 'merchant',
+            'nearest=L0.P735_weapontraider3@107,60 distance=6')
+
     def test_walk_p736_l10_2_generated(self):
         # Walk arm into a WALK_DESTINATIONS level: l10_1 fresh anchor ->
         # tg_exit_L10_2 edge into l10_2 (mask pixel 2538,374 is the
