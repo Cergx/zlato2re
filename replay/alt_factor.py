@@ -226,6 +226,25 @@ def def_pct(d540, skill6, row, mod29, *, addon=False, skill4=0):
     return 0 if result < 1 else 50 if result > 50 else result
 
 
+def skill_value(base, bonus, skill_id, has_bonus, cap):
+    """0x1400cb64: effective skill by id from explicit stage inputs.
+
+    Ids above 26 return 0 (checked before any slice load); the
+    bonus array (+0x198) adds only under the +0xc flag; clamp
+    [0, cap] with the cap taken from DAT_1407fb68+0x8c.
+    """
+    if skill_id > 26:
+        return 0
+    value = base[skill_id]
+    if has_bonus:
+        value += bonus[skill_id]
+    if value < 1:
+        return 0
+    if cap <= value:
+        return cap
+    return value
+
+
 def stat_getter(raw, mod, bonus, has_bonus, cap):
     """Shared 0x1400d458/0x1400d540/0x1400d678 stat-getter shape.
 

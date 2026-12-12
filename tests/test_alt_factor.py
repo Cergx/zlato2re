@@ -9,7 +9,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                alt_crit_defense, alt_full_strike,
                                alt_ranged_draw, crit_mult, crit_pct,
-                               def_pct, stat_getter)
+                               def_pct, stat_getter, skill_value)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -83,6 +83,20 @@ class AltFactorTests(TestCase):
         self.assertEqual(stat_getter(10, ident, 5, True, 99), 15)
         self.assertEqual(stat_getter(10, ident, 5, False, 99), 10)
         self.assertEqual(stat_getter(10, lambda v: v * 2, 0, False, 99), 20)
+
+    def test_skill_value_bounds(self):
+        base = [0] * 27
+        bonus = [0] * 27
+        base[6] = 10
+        bonus[6] = 3
+        self.assertEqual(skill_value(base, bonus, 6, False, 99), 10)
+        self.assertEqual(skill_value(base, bonus, 6, True, 99), 13)
+        self.assertEqual(skill_value(base, bonus, 27, True, 99), 0)
+        self.assertEqual(skill_value(base, bonus, 26, True, 99), 0)
+        base[6] = -5
+        self.assertEqual(skill_value(base, bonus, 6, False, 99), 0)
+        base[6] = 150
+        self.assertEqual(skill_value(base, bonus, 6, True, 99), 99)
 
     def test_empty_rows_returns_base(self):
         got = alt_branch_factor(10, 0, [], 10.0)
