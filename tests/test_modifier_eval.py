@@ -6,7 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from replay.modifier_eval import (modifier_apply, row_applicable,
-                                  row_transform)
+                                  row_transform, status_rows,
+                                  worn_template_rows)
 
 
 def applicable(level=10, sublevel=0, condition=0.0):
@@ -52,6 +53,17 @@ class ModifierEvalTests(TestCase):
         self.assertEqual(row_transform(10.0, 5, 0x40 | 0x80),
                          15.749999983236194)
         self.assertEqual(row_transform(10.0, 5, 0xC0 | 0x100), 5.0)
+
+    def test_materialization_copies(self):
+        statuses = [(3, 5, 0x40, 0, -1), (4, 6, 0x20, 0, -1),
+                    (5, 7, 0x20, 9, -1)]
+        self.assertEqual(status_rows(statuses),
+                         [(3, 5, 0x40, 0, -1), (5, 7, 0x20, 9, -1)])
+        items = [(True, False, [(1, 2, 0x40, 0, 0)]),
+                 (False, False, [(9, 9, 0x40, 0, 0)]),
+                 (True, True, [(8, 8, 0x40, 0, 0)]),
+                 (True, False, [])]
+        self.assertEqual(worn_template_rows(items), [(1, 2, 0x40, 0, 0)])
 
     def test_level_range(self):
         packed = (12 << 24) | (2 << 16) | (3 << 8) | 1

@@ -71,6 +71,36 @@ def row_transform(value, amount, flags):
     return result
 
 
+def status_rows(statuses):
+    """FUN_14050dd0 copy rule: actor status records (+0x110c)
+    become slice modifier rows unless timed-out.
+
+    A record copies verbatim unless flags&0x20 is set with the
+    packed low word zero (expired timed status)."""
+    copied = []
+    for record in statuses:
+        _type, _amount, flags, packed, _last = record
+        if flags & 0x20 and (packed & 0xFFFF) == 0:
+            continue
+        copied.append(tuple(record))
+    return copied
+
+
+def worn_template_rows(items):
+    """FUN_14050a38 worn-item copy rule.
+
+    items are (template_present, template_flag80, rows) per worn
+    container slot; templates that are absent, flag-0x80 set, or
+    rowless contribute nothing. Surviving rows concatenate in
+    container order."""
+    copied = []
+    for present, flag80, rows in items:
+        if not present or flag80 or not rows:
+            continue
+        copied.extend(tuple(row) for row in rows)
+    return copied
+
+
 def modifier_apply(value, modifier_id, rows, applicable):
     """FUN_14007fb0(value, modifier_id) over explicit occupied rows.
 
