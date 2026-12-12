@@ -8,7 +8,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from automation.host_paths import resolve_host_path
 from save_reader import load_world
-from replay.hero_card import effective_stats, hero_card
+from replay.hero_card import effective_stats, effect_totals, hero_card
 
 
 def card_of(slot):
@@ -21,6 +21,7 @@ class CardTests(unittest.TestCase):
         self.assertEqual(card_of('slot0.sav'), {
             'name': 'Вертас', 'level': 1, 'xp': 0, 'xppts': 300,
             'stats': (5, 5, 5, 5, 5, 5, 5), 'effective_stats': (5, 5, 5, 5, 5, 5, 5),
+            'effect_totals': {},
             'grid': (279, 71),
             'date': (1124, 5, 11), 'time': (6, 52), 'combat': False,
             'worn': ()})
@@ -29,7 +30,12 @@ class CardTests(unittest.TestCase):
         self.assertEqual(card_of('slot1.sav'), {
             'name': 'Cergx', 'level': 20, 'xp': 19389, 'xppts': 91,
             'stats': (8, 11, 20, 13, 9, 7, 11),
-            'effective_stats': (8, 15, 22, 14, 11, 9, 11), 'grid': (56, 86),
+            'effective_stats': (8, 15, 22, 14, 11, 9, 11),
+            'effect_totals': {7: 4, 52: 18, 51: 3, 29: 5, 42: 25, 47: 25,
+                              44: 50, 28: -3, 8: 1, 43: 2, 18: 6, 45: 8,
+                              1: 4, 9: 2, 10: 2, 24: 40, 27: 3, 15: 50,
+                              11: 2, 26: -30},
+            'grid': (56, 86),
             'date': (1125, 9, 11), 'time': (21, 5), 'combat': True,
             'worn': ((11, 265, 1), (17, 233, 1), (15, 6, 1), (16, 155, 1),
                      (4, 702, 1), (9, 922, 50), (12, 297, 1), (14, 381, 1),

@@ -1,0 +1,77 @@
+{
+  "capture": "runs/regen-watch/nonattr-15272.json",
+  "manifest": "runs/20261212T151500.266317Z-input-45e07a74/manifest.json",
+  "control": {
+    "slot": 10,
+    "frame": "runs/game-command/5fd6be19-e6e8-4095-ace6-d1dd6df723f2/frame-3.png",
+    "sha256": "d05948e127a0214a807646df60b5611bb94349a5528102dbea6ffdee15884db4",
+    "stats": [
+      8,
+      15,
+      22,
+      14,
+      9,
+      11,
+      11
+    ],
+    "life": 43,
+    "maximum": 80,
+    "level": 20,
+    "xp": 19389,
+    "save_sha256": "a3307c789f3b14321a7cf91e33011fda76192945760a6f16f3d51ac1a2a0930c",
+    "zeroed": []
+  },
+  "scope": "Slot1 lvl20. Zero one saved amount at a time; control worn_life sheets[0] (life differs, common diff excluded).",
+  "cases": [
+    {
+      "effect": 52,
+      "item": 265,
+      "row": 1,
+      "amount_before": 18,
+      "observed": "no sheet-page-1 change",
+      "frame": {
+        "path": "runs/game-command/2b4b1c56-6b62-4d33-be22-13d25ad4acd9/frame-5.png",
+        "sha256": "e2c9c40af9e97d60d183c2317348cc0e109411b5f99eb1fe2504d46bb5f31dd2"
+      },
+      "input_sha256": "91d870716fe9c3025f5b66a60d7063c447ae9006e00b3f91d90492b3c14d2d11"
+    },
+    {
+      "effect": 18,
+      "item": 155,
+      "row": 0,
+      "amount_before": 6,
+      "observed": "nature immunity 17%->11%",
+      "frame": {
+        "path": "runs/game-command/c440eb7f-c33e-402f-ba10-a473ea16c881/frame-5.png",
+        "sha256": "cb18d1816d8e160d3f9abcf47f554aecaff70cc08daabba3bbaf187d987f28b5"
+      },
+      "input_sha256": "be5abc860462180469f89b5b95821231297615502da3d565a1d28f806f8e40db"
+    },
+    {
+      "effect": 45,
+      "item": 155,
+      "row": 1,
+      "amount_before": 8,
+      "observed": "darkness immunity 24%->16%",
+      "frame": {
+        "path": "runs/game-command/479e46b2-2dd6-4375-9f2c-b5480dcc8e25/frame-5.png",
+        "sha256": "85e8fa311be6cef61961bf6acc47bc6d8d21c865297bab76102f2f8c5c160478"
+      },
+      "input_sha256": "7a7d12cae9500a79f06fa7375d60873a89691a8162a4e44afcb4aed5c0dc0ab0"
+    },
+    {
+      "effect": 1,
+      "item": 702,
+      "row": 0,
+      "amount_before": 4,
+      "observed": "cold damage 1-4 -> 0",
+      "frame": {
+        "path": "runs/game-command/34f72e2a-8398-466b-8da3-30cd089dbbcf/frame-5.png",
+        "sha256": "da6b85f9f04ac989bb54cd30700089a2ca77c74de954ab31b86414277ef59bc1"
+      },
+      "input_sha256": "db326446c22f1bbcf6bbfa7b2a88e1f3f4ad79e8c213f8f9780bbd96b0d12a0e"
+    }
+  ],
+  "dropped": "effect54 (slot2 helm249): picker selected wrong save (Vertas slot0); case not loaded, retry later",
+  "conclusion": "18=nature immunity %, 45=darkness immunity %, 1=cold damage. 52 no visible sheet-1 field."
+}

@@ -35,17 +35,29 @@ def _template_rows(reference):
     return tuple((effect, amount) for effect, amount, _flags, _zero in rows)
 
 
-def effective_stats(stats, worn_mods, template_rows_of=_template_rows):
-    """Base stats plus worn attribute effects (see module docstring)."""
-    out = list(stats)
+def _effective_rows(worn_mods, template_rows_of):
     for kind, reference, saved in worn_mods:
         rows = saved
         if kind in (15, 17):
             rows = template_rows_of(reference) or saved
-        for effect, amount in rows:
-            index = _EFFECT_STAT.get(effect)
-            if index is not None:
-                out[index] += amount
+        yield from rows
+
+
+def effect_totals(worn_mods, template_rows_of=_template_rows):
+    """Summed worn amounts by effect id (same row selection as stats)."""
+    totals = {}
+    for effect, amount in _effective_rows(worn_mods, template_rows_of):
+        totals[effect] = totals.get(effect, 0) + amount
+    return totals
+
+
+def effective_stats(stats, worn_mods, template_rows_of=_template_rows):
+    """Base stats plus worn attribute effects (see module docstring)."""
+    out = list(stats)
+    for effect, amount in _effective_rows(worn_mods, template_rows_of):
+        index = _EFFECT_STAT.get(effect)
+        if index is not None:
+            out[index] += amount
     return tuple(out)
 
 
@@ -53,13 +65,15 @@ def hero_card(world: bytes) -> dict:
     """Full hero card from decompressed world bytes."""
     name, info = parse_bt_info(world)
     core = parse_hero_core(world)
+    worn_mods = load_hero_worn_mods(world)
     return {
         'name': name,
         'level': xp_to_level(core['xp']),
         'xp': core['xp'],
         'xppts': core['xppts'],
         'stats': core['stats'],
-        'effective_stats': effective_stats(core['stats'], load_hero_worn_mods(world)),
+        'effective_stats': effective_stats(core['stats'], worn_mods),
+        'effect_totals': effect_totals(worn_mods),
         'grid': core['grid'],
         'date': current_date(info),
         'time': save_time(info),
