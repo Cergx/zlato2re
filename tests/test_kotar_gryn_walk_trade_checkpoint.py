@@ -36,6 +36,8 @@ class KotarGrynWalkTradeCheckpointTest(unittest.TestCase):
                                   dir=str(ROOT / 'runs'))
         save_rel = (Path(tmpdir).relative_to(ROOT)
                     / 'walk-post-axe.sav.json').as_posix()
+        save2_rel = (Path(tmpdir).relative_to(ROOT)
+                     / 'walk-post-sale.sav.json').as_posix()
         try:
             # Writer: --walk from Kotar, buy at Gryn, walk to the priest, save.
             writer = _run_child(
@@ -80,6 +82,10 @@ class KotarGrynWalkTradeCheckpointTest(unittest.TestCase):
                  'go L0.P741_priest1',
                  'inventory',
                  'open', 'choose 1',
+                 'go L1_2.P388_Kojemyaka',
+                 'open', 'choose 2', 'choose 1',
+                 'trade-sell 325',
+                 'save ' + save2_rel,
                  'restart',
                  'map',
                  'quit'])
@@ -102,7 +108,9 @@ class KotarGrynWalkTradeCheckpointTest(unittest.TestCase):
             self.assertEqual(
                 rout.count(b'reference=491 amount=1 raw_flags='), 2)
             self.assertEqual(rout.count(b'no longer seller-owned'), 2)
-            self.assertEqual(rout.count(b'325@491'), 0)
+            # Exactly one seller-row mention: the post-sale transfer line
+            # (the bought axe is seller-owned again after trade-sell).
+            self.assertEqual(rout.count(b'325@491'), 1)
 
             # First action at the priest after load: packaged page 5224,
             # its single authored reply 568 (*уйти*) closes the delivery.
@@ -136,6 +144,23 @@ class KotarGrynWalkTradeCheckpointTest(unittest.TestCase):
             # in the reader's own l1_2 scene, never the writer's l1_3 origin.
             self.assertIn(b'Walker: x=3714 y=463 cell=309,51', rout)
             self.assertIn(b'Map: level=l1_2 center=3714,463', rout)
+
+            # Sell-back at the counter-price, then checkpointed at Gryn.
+            self.assertIn(b'instance=325 ref=491 x1 for 44', rout)
+            self.assertIn(b'Hero 720->764; Gryn 1102->1058', rout)
+            self.assertTrue((ROOT / save2_rel).exists())
+
+            # Fresh process resumes the post-sale ledger at Gryn.
+            seller = _run_child(
+                ['--walk', '--resume-checkpoint', save2_rel],
+                ['trade-state', 'map', 'quit'])
+            self.assertEqual(seller.returncode, 0, seller.stderr[-2000:])
+            sout = seller.stdout
+            self.assertIn(b'revision=2', sout)
+            self.assertIn(b'Hero owner=171 wallet=764', sout)
+            self.assertIn(b'Gryn owner=138 wallet=1058', sout)
+            self.assertIn(b'325@491 x1', sout)
+            self.assertIn(b'nearest=L1_2.P388_Kojemyaka@238,266', sout)
 
             # The reader did not rewrite the checkpoint.
             self.assertEqual(hashlib.sha256(save_path.read_bytes())
