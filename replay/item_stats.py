@@ -79,9 +79,14 @@ def load_item_stats(uid: int) -> dict:
             damage = {'crushing': (at(18), at(19)),
                       'hacking': (at(20), at(21)),
                       'pricking': (at(22), at(23))}
+    # nativeProperties[17] is the dexterity requirement: weapon 702 is
+    # inactive below dex 13 and active at 13 (weapon_dex_gate13.json);
+    # 632 (props[17]=18) is active at dex 22 (weapon_swaps.json).
+    dex_requirement = at(17) if damage is not None else None
     return {'uid': uid, 'template_id': rec['template_id'],
             'weight_units': rec['weight_units'], 'price': at(2),
             'ap_cost': at(5), 'attack_distance': at(7),
             'hit_chance': at(9), 'damage': damage,
+            'dex_requirement': dex_requirement,
             'template_mods': template_mods,
             'header': rec['unresolved_header']}

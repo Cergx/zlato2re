@@ -1,0 +1,36 @@
+{
+  "capture": "runs/regen-watch/strgate2-37716.json",
+  "manifest": "runs/20261212T190913.396646Z-input-033b4bed/manifest.json",
+  "cleanup": "COMPLETED no errors via focus wrapper (after terminating stuck ShellExperienceHost toast pid35096 per windows-toast-foreground-recovery skill)",
+  "scope": "Weapon swaps in slot10 base kind4 record: 697 (props11=12,props17=12) at str8; 632 again with skills page. Prior session: 187 swap crashed game loader (Runtime Error dialog, runner TIMED_OUT).",
+  "cases": [
+    {
+      "weapon": 697,
+      "str": 8,
+      "active": true,
+      "sheet": {
+        "crushing": "22-28",
+        "piercing": "23-33",
+        "chopping": "19-24",
+        "accuracy": "90%"
+      },
+      "frame": {
+        "path": "runs/game-command/4f06fd47-5048-4aa3-8636-4012c0e2eaf7/frame-3.png",
+        "sha256": "612629b669d072825cb36914d6a91012eb4f6dab410f2fb2ea252fd51702da09"
+      }
+    },
+    {
+      "weapon": 632,
+      "skills": {
+        "ranged": 15,
+        "art_of_war": 5,
+        "others_warrior": 0
+      },
+      "frame": {
+        "path": "runs/game-command/d699cb9d-6cde-4294-9176-a458ab77349c/frame-3.png",
+        "sha256": "e6dc97bee43ca4784ddfe702643e3a41e74d32a7b82b9a741f243f4abe158690"
+      }
+    }
+  ],
+  "conclusion": "props[11] is NOT a strength requirement >=12 (697 active at str8). 187 swap crashes loader (template kind mismatch suspected). 632 x0.72 pierce factor correlates with zero melee skills (ranged 15 on hero) \u2014 skill bonus model unresolved."
+}

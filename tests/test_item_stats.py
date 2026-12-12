@@ -58,6 +58,12 @@ class ItemStatsTest(unittest.TestCase):
         self.assertEqual(load_item_stats(6)['template_mods'], ())
         self.assertIsNone(load_item_stats(713)['template_mods'])
 
+    def test_dex_requirement(self):
+        # props[17]: 702 gates at dex 13 natively; 742 requires 1.
+        self.assertEqual(load_item_stats(702)['dex_requirement'], 13)
+        self.assertEqual(load_item_stats(742)['dex_requirement'], 1)
+        self.assertIsNone(load_item_stats(236)['dex_requirement'])
+
     def test_money_and_paper(self):
         self.assertEqual(load_item_stats(812)['price'], 1)
         paper = load_item_stats(971)
