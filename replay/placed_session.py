@@ -759,6 +759,12 @@ class PlacedSession:
             entry_key = entry['dialogue_member']
         name = self.level + '.lvl'
         level_member = 'levels\\lvl\\%s' % name
+        if level_member not in self.levels.by_name:
+            # Sub-area without its own .lvl member (e.g. l4_2_2 inside
+            # l4_2): bind the parent level blob as the consumed source.
+            parent_member = 'levels\\lvl\\%s.lvl' % self.level.rsplit('_', 1)[0]
+            if parent_member in self.levels.by_name:
+                level_member = parent_member
         blobs = {
             level_member: self.levels.read(level_member),
             entry_key: self.scripts.read(entry_key),
