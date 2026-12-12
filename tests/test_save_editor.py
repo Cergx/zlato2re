@@ -1,0 +1,96 @@
+import hashlib
+import json
+from pathlib import Path
+import struct
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import zlib
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
+
+from automation.host_paths import assert_writable_target, resolve_host_path
+from replay import save_editor, save_reader as sav
+
+BASE = resolve_host_path('runtime_base') / 'game' / 'Saves'
+
+
+def tail(data):
+    return data[112 + struct.unpack_from('<I', data, 108)[0]:]
+
+
+class SaveEditorTest(unittest.TestCase):
+    def setUp(self):
+        self.raw = (BASE / 'slot4.sav').read_bytes()
+
+    def test_roundtrip_all_base_slots(self):
+        for number in range(10):
+            with self.subTest(slot=number):
+                raw = (BASE / ('slot%d.sav' % number)).read_bytes()
+                rebuilt = save_editor.NativeSave(raw).rebuild()
+                self.assertEqual(raw[:104], rebuilt[:104])
+                self.assertEqual(tail(raw), tail(rebuilt))
+                self.assertEqual(sav.load(raw), sav.load(rebuilt))
+
+    def test_only_hero_life_changed(self):
+        save = save_editor.NativeSave(self.raw)
+        self.assertEqual((save.area, save.life), ('L1_2_10', 36))
+        save.life = 3
+        raw = save.rebuild()
+        original = sav.load_world(self.raw)[1]
+        expected = bytearray(original)
+        struct.pack_into('<i', expected, original.index(b'BT_HERO ') + 12 + 0x128, 3)
+        self.assertEqual(sav.load_world(raw)[1], expected)
+        self.assertEqual(sav.load_hero_root_state(expected).current_life, 3)
+        self.assertEqual(raw[:104], self.raw[:104])
+        self.assertEqual(tail(raw), tail(self.raw))
+        for bad in (True, 0, -1, 2**31, 1.5):
+            with self.assertRaises(sav.SavError):
+                save.life = bad
+            self.assertEqual(save.life, 3)
+
+    def test_reject_bad_stream_checksum_slack_and_truncation(self):
+        end = len(self.raw) - len(tail(self.raw))
+        bad = bytearray(self.raw)
+        bad[end - 1] ^= 1
+        slack = bytearray(self.raw)
+        slack.insert(end, 0)
+        struct.pack_into('<I', slack, 108, end - 112 + 1)
+        for data in (bad, slack, self.raw[:108], self.raw[:-1], self.raw + b'x'):
+            with self.assertRaises(sav.SavError):
+                save_editor.NativeSave(bytes(data))
+
+    def test_embedded_hero_marker_not_a_chunk(self):
+        world = bytearray(sav.load_world(self.raw)[1])
+        hero = world.index(b'BT_HERO ')
+        world[hero:hero + 8] = b'BT_OTHER'
+        struct.pack_into('<8sI', world, hero + 12, b'BT_HERO ', len(world) - hero - 24)
+        stream = zlib.compress(world)
+        raw = self.raw[:104] + struct.pack('<II', len(world), len(stream)) + stream + tail(self.raw)
+        with self.assertRaisesRegex(sav.SavError, 'top-level BT_HERO'):
+            save_editor.NativeSave(raw)
+
+    def test_install_exclusive_marked_copy(self):
+        save = save_editor.NativeSave(self.raw)
+        save.life = 3
+        work = assert_writable_target(resolve_host_path('runtime_work'))
+        with tempfile.TemporaryDirectory(dir=work) as tmp, patch.object(
+                save_editor, 'resolve_host_path', return_value=Path(tmp)):
+            directory = Path(tmp) / 'Saves'
+            directory.mkdir()
+            path = directory / 'slot10.sav'
+            save.install(10)
+            with self.assertRaises(sav.SavError):
+                save.install(10)
+            blob = path.read_bytes()
+            doc = json.loads(path.with_suffix('.experimental.json').read_text())
+            self.assertTrue(doc['experimental'])
+            self.assertEqual(doc['sha256'], hashlib.sha256(blob).hexdigest())
+            self.assertEqual(doc['source_sha256'], hashlib.sha256(self.raw).hexdigest())
+            self.assertEqual(save_editor.NativeSave(blob).life, 3)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
