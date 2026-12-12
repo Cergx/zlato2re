@@ -347,14 +347,46 @@ def grid_spawn_probe(center, visited, stride, width, height, blocked):
 
 def frontier_expand(frontier, center):
     """FUN_140029dc pop-frontier semantics: advance the mutable
-    center to the next prepared cell; False when exhausted."""
+    center to the next prepared cell; False when exhausted.
+    Frontier entries are (key, cell) pairs from frontier_insert
+    (plain cells are also accepted)."""
     def expand():
         if not frontier:
             return False
-        center[0], center[1] = frontier.pop(0)
+        entry = frontier.pop(0)
+        cell = entry[1] if (isinstance(entry, tuple) and len(entry) == 2
+                            and isinstance(entry[1], (tuple, list))) \
+            else entry
+        center[0], center[1] = cell
         return True
 
     return expand
+
+
+FRONTIER_C_DIAG = struct.unpack('<f', bytes.fromhex('00 00 c0 3e'))[0]
+
+
+def frontier_key(cell, origin, base, mode):
+    """FUN_140025cc priority key: ROUND(min*0.375f + max) scaled
+    by 12 (mode 0, ascending) or negated by 0x60 from 0xe100
+    (mode nonzero), plus the explicit base addend."""
+    dx = abs(origin[0] - cell[0])
+    dy = abs(origin[1] - cell[1])
+    dist = _native_round(min(dx, dy) * FRONTIER_C_DIAG + max(dx, dy))
+    if mode == 0:
+        return base + dist * 0xC
+    return base + 0xE100 - dist * 0x60
+
+
+def frontier_insert(frontier, cell, origin, base=0, mode=0):
+    """FUN_140025cc: insert (key, cell) keeping ascending key
+    order (stable for equal keys). Returns the new key."""
+    key = frontier_key(cell, origin, base, mode)
+    index = 0
+    while index < len(frontier) and frontier[index][0] < key:
+        index += 1
+    frontier.insert(index, (key, cell))
+    return key
 
 
 def resist_roll(resist_pct: float, draw: int | None) -> bool:

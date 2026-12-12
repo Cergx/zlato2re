@@ -14,7 +14,8 @@ from replay.effect_rows import (entry_allowed, expand_amount,
                                 tail_out_value, summon_case, status_clear,
                                 global_flag_case, effect_battery,
                                 spawn_search, grid_spawn_probe,
-                                frontier_expand)
+                                frontier_expand, frontier_insert,
+                                frontier_key)
 
 
 class EffectRowsTests(TestCase):
@@ -184,6 +185,19 @@ class EffectRowsTests(TestCase):
         # Out-of-bounds candidate is rejected.
         center[0], center[1] = 0, 0
         self.assertIsNone(probe(-1, 0))
+
+    def test_frontier_insert(self):
+        frontier = []
+        frontier_insert(frontier, (3, 0), (0, 0))
+        frontier_insert(frontier, (1, 0), (0, 0))
+        frontier_insert(frontier, (2, 2), (0, 0))
+        # Keys: (1,0):1*12=12; (2,2): round(2*.375+2)=3 ->36;
+        # (3,0): 3*12=36 (stable after (2,2)).
+        self.assertEqual([cell for _k, cell in frontier],
+                         [(1, 0), (2, 2), (3, 0)])
+        self.assertEqual(frontier_key((1, 1), (0, 0), 100, 0), 112)
+        self.assertEqual(frontier_key((1, 1), (0, 0), 100, 1),
+                         100 + 0xE100 - 0x60)
 
     def test_resist_roll(self):
         self.assertTrue(resist_roll(50.0, 49))
