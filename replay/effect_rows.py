@@ -1,0 +1,183 @@
+"""Server.dll FUN_1404f980: damage-tail effect-row application.
+
+One call applies one target effect row [id, amount_field, flags,
+packed, ?] after a calculator hit. Entry gates on the row flags
+against the global phase float (0x14088e14 vtable+0xc): bit 0x02
+requires phase 0.0, bit 0x04 requires phase 1.0. The amount field
+expands through FUN_140061e4 unless its range bits are the empty
+pattern. Cases ported here: pool drains 0x1f/0x20 (via the
+FUN_1400888c row transform and the c280/c1fc pool pairs), the
+read-only 0x30 and write-back 0x31 pool rows, and the caseD_0
+resist roll plus damage formula shared by ids 0,1,2 and
+0x21..0x29 (factor and immunity getters stay explicit inputs).
+Summon cases 0x4a..0x4d and the status tail (caseD_3) are not
+modeled.
+"""
+from __future__ import annotations
+
+import struct
+
+from replay.alt_factor import alt_ranged_draw
+from replay.modifier_eval import row_transform
+
+
+def _f32(value: float) -> float:
+    return struct.unpack('<f', struct.pack('<f', value))[0]
+
+
+def _i32(value: int) -> int:
+    return struct.unpack('<i', struct.pack('<I', value & 0xFFFFFFFF))[0]
+
+
+def _native_round(value: float) -> int:
+    return int(_f32(value + (0.5 if value > 0 else -0.5)))
+
+
+def entry_allowed(flags: int, phase: float) -> bool:
+    """FUN_1404f980 head gates: bit 0x02 needs phase 0.0, bit 0x04
+    needs phase 1.0 (constants 0x140922dc = 0.0f, 0x140922e0 = 1.0f)."""
+    if flags & 0x02 and phase != 0.0:
+        return False
+    if flags & 0x04 and phase != 1.0:
+        return False
+    return True
+
+
+def expand_amount(amount_field: int, draw: int | None) -> int:
+    """Entry amount expansion: lo16/hi16 signed range draw unless
+    the range bits (12..27) are the empty pattern for the sign bit."""
+    field = amount_field & 0xFFFFFFFF
+    lo = struct.unpack('<h', struct.pack('<H', field & 0xFFFF))[0]
+    hi = struct.unpack('<h', struct.pack('<H', (field >> 16) & 0xFFFF))[0]
+    middle = field & 0xFFFF000
+    if field & 0x8000:
+        needed = middle != 0xFFFF0000
+    else:
+        needed = middle != 0
+    if needed:
+        return alt_ranged_draw(lo, hi, draw)
+    return _i32(field)
+
+
+def _clamp_drain(delta: int, current: int) -> int:
+    if delta < 1:
+        delta = 1
+    if current < delta:
+        delta = current
+    return delta
+
+
+def pool_drain_energy(attacker_pair, target_energy, amount, flags):
+    """Case 0x1f: drain target energy (+0x14fc) into the attacker.
+
+    attacker_pair is the explicit FUN_1400c280 pair (current, max)
+    or None when the getter fails; returns (applied, new_energy)
+    with new_energy None when the drain is zero or the getter
+    failed.
+    """
+    transformed = _native_round(row_transform(float(target_energy),
+                                              amount, flags))
+    delta = _clamp_drain(transformed - target_energy, target_energy)
+    new_energy = None
+    if delta != 0 and attacker_pair is not None:
+        current, maximum = attacker_pair
+        new_energy = delta + current
+        if maximum <= new_energy:
+            new_energy = maximum
+    return delta, new_energy
+
+
+def pool_drain_life(attacker_pair, target_current, amount, flags):
+    """Case 0x20: drain target life (+0x1500) into the attacker.
+
+    attacker_pair/target pair come from the explicit FUN_1400c1fc
+    getter; either None fails the case with no writes. Returns
+    (new_attacker, new_target) or None.
+    """
+    if attacker_pair is None:
+        return None
+    transformed = _native_round(row_transform(float(target_current),
+                                              amount, flags))
+    delta = _clamp_drain(transformed - target_current, target_current)
+    if delta == 0:
+        return None
+    atk_current, atk_max = attacker_pair
+    new_attacker = delta + atk_current
+    if atk_max <= new_attacker:
+        new_attacker = atk_max
+    if new_attacker < 0:
+        new_attacker = 0
+    return new_attacker, target_current - delta
+
+
+def pool_read_delta(current, amount, flags):
+    """Case 0x30: *out = current - round(row_transform(current))."""
+    transformed = _native_round(row_transform(float(current), amount, flags))
+    return current - transformed
+
+
+def pool_write_back(current, amount, flags):
+    """Case 0x31: pool becomes round(row_transform(current))."""
+    return _native_round(row_transform(float(current), amount, flags))
+
+
+# caseD_0 constants (Server .data1).
+RD_C_DEFSCALE = struct.unpack('<d', bytes.fromhex(
+    '00 00 00 00 00 00 e0 3f'))[0]
+RD_C_SKILLBONUS = struct.unpack('<f', bytes.fromhex('9a 99 99 3f'))[0]
+RD_C_VARLO = struct.unpack('<f', bytes.fromhex('cd cc 4c 3f'))[0]
+RD_C_VARHI = struct.unpack('<f', bytes.fromhex('cd cc 8c 3f'))[0]
+RD_C_FACTOR = struct.unpack('<f', bytes.fromhex('0a d7 23 bc'))[0]
+RD_C_BASE = struct.unpack('<f', bytes.fromhex('00 00 80 3f'))[0]
+RD_C_SCALE80 = struct.unpack('<f', bytes.fromhex('0a d7 23 3c'))[0]
+
+
+def resist_roll(resist_pct: float, draw: int | None) -> bool:
+    """caseD_0 gate (flags 0x400 clear): True when the draw falls
+    below the resist percent and the row is resisted. The caller
+    supplies draw as the explicit FUN_140061e4(0,100) result."""
+    if draw is None:
+        raise ValueError('resist draw required')
+    return float(draw) < resist_pct
+
+
+def row_damage(factor_pct, amount, flags, base_damage, *, addon=False,
+               draw_rng=None, effect_id=0, attacker_skill3=0,
+               attacker_skill2=0):
+    """caseD_0 damage from the explicit factor percent.
+
+    Dispatch on flags & 0x1c0: 0x40/0x100 use the amount alone,
+    0x80 uses amount*base_damage*0.01f; other bit patterns deal
+    0 (then clamped to the 1 minimum). Add-on variance draws
+    between the 0.8/1.1 scaled bounds. The skill bonus multiplies
+    by 1.2f for id 0x27 (attacker skill 3 > 14) and id 0x26
+    (attacker skill 2 > 14) under add-on.
+    """
+    bits = flags & 0x1C0
+    damage = 0
+    if bits in (0x40, 0x100):
+        scaled = _f32(_f32(_f32(factor_pct * RD_C_FACTOR) + RD_C_BASE)
+                      * _f32(amount))
+        if not addon:
+            damage = _native_round(scaled)
+        else:
+            damage = alt_ranged_draw(
+                _native_round(_f32(scaled * RD_C_VARLO)),
+                _native_round(_f32(scaled * RD_C_VARHI)), draw_rng)
+    elif bits == 0x80:
+        scaled = _f32(_f32(_f32(factor_pct * RD_C_FACTOR) + RD_C_BASE)
+                      * _f32(_i32(amount * base_damage)) * RD_C_SCALE80)
+        if not addon:
+            damage = _native_round(scaled)
+        else:
+            damage = alt_ranged_draw(
+                _native_round(_f32(scaled * RD_C_VARLO)),
+                _native_round(_f32(scaled * RD_C_VARHI)), draw_rng)
+    if addon:
+        if effect_id == 0x27 and attacker_skill3 > 14:
+            damage = _native_round(_f32(damage * RD_C_SKILLBONUS))
+        if effect_id == 0x26 and attacker_skill2 > 14:
+            damage = _native_round(_f32(damage * RD_C_SKILLBONUS))
+    if damage < 1:
+        damage = 1
+    return damage

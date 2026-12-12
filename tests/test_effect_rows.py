@@ -1,0 +1,80 @@
+import sys
+from pathlib import Path
+from unittest import TestCase
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
+
+from replay.effect_rows import (entry_allowed, expand_amount,
+                                pool_drain_energy, pool_drain_life,
+                                pool_read_delta, pool_write_back,
+                                resist_roll, row_damage)
+
+
+class EffectRowsTests(TestCase):
+    def test_entry_gates(self):
+        self.assertTrue(entry_allowed(0, 0.5))
+        self.assertFalse(entry_allowed(0x02, 1.0))
+        self.assertTrue(entry_allowed(0x02, 0.0))
+        self.assertFalse(entry_allowed(0x04, 0.0))
+        self.assertTrue(entry_allowed(0x04, 1.0))
+        self.assertFalse(entry_allowed(0x06, 0.5))
+
+    def test_expand_amount(self):
+        # Plain small value: no range bits, returned as-is.
+        self.assertEqual(expand_amount(42, None), 42)
+        # Range pattern lo=10 hi=20 (bits 12..27 nonzero): draws.
+        field = (20 << 16) | 10
+        self.assertEqual(expand_amount(field, 0), 10)
+        self.assertEqual(expand_amount(field, 16384), 15)
+        # Range bits set with sign bit: draws over [-11, -1].
+        self.assertEqual(expand_amount(0xFFFFFFF5, 0), -11)
+
+    def test_pool_drain_energy(self):
+        # Flat +5 on target 20: transformed 25, delta 5.
+        self.assertEqual(pool_drain_energy((0, 50), 20, 5, 0x40), (5, 5))
+        # Attacker capped at max.
+        self.assertEqual(pool_drain_energy((48, 50), 20, 5, 0x40), (5, 50))
+        # Getter failure: delta reported, no write.
+        self.assertEqual(pool_drain_energy(None, 20, 5, 0x40), (5, None))
+        # Percent transform shrinks: delta clamped to minimum 1... but
+        # capped by current: target 0 -> delta 0.
+        self.assertEqual(pool_drain_energy((0, 50), 0, 5, 0x40), (0, None))
+
+    def test_pool_drain_life(self):
+        self.assertEqual(pool_drain_life((0, 100), 30, 5, 0x40), (5, 25))
+        self.assertEqual(pool_drain_life((98, 100), 30, 5, 0x40), (100, 25))
+        self.assertIsNone(pool_drain_life(None, 30, 5, 0x40))
+        self.assertIsNone(pool_drain_life((0, 100), 0, 5, 0x40))
+
+    def test_pool_read_and_write(self):
+        self.assertEqual(pool_read_delta(20, 5, 0x40), -5)
+        self.assertEqual(pool_write_back(20, 5, 0x40), 25)
+        self.assertEqual(pool_write_back(20, 5, 0x100), 5)
+
+    def test_resist_roll(self):
+        self.assertTrue(resist_roll(50.0, 49))
+        self.assertFalse(resist_roll(50.0, 50))
+        self.assertFalse(resist_roll(0.0, 0))
+
+    def test_row_damage(self):
+        # factor 0: (0*-0.01+1)*amount = amount (0x40 branch).
+        self.assertEqual(row_damage(0, 10, 0x40, 999), 10)
+        # factor 50: (50*-0.01f+1)*10 = 5.
+        self.assertEqual(row_damage(50, 10, 0x40, 999), 5)
+        # 0x80 branch scales by base damage * 0.01f: 10*100*0.01=10.
+        self.assertEqual(row_damage(0, 10, 0x80, 100), 10)
+        # Unknown dispatch bits deal the 1 minimum.
+        self.assertEqual(row_damage(0, 10, 0x20, 100), 1)
+        # Add-on variance between 0.8 and 1.1 bounds.
+        got = row_damage(0, 100, 0x40, 0, addon=True, draw_rng=16384)
+        self.assertEqual(got, 95)
+        # Skill bonus id 0x27 with attacker skill3 > 14: x1.2f.
+        self.assertEqual(
+            row_damage(0, 10, 0x40, 0, addon=True, effect_id=0x27,
+                       attacker_skill3=15, draw_rng=0),
+            10)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
