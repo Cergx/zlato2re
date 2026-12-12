@@ -1,0 +1,67 @@
+{
+  "capture": "runs/regen-watch/wpnswap-4600.json",
+  "manifest": "runs/20261212T184549.803939Z-input-6ad5c911/manifest.json",
+  "cleanup": "COMPLETED no errors via focus wrapper",
+  "scope": "Slot10 base worn weapon kind4 ref swapped 702->742 / 702->632 (instance record kept). Hero str8 dex22 con13 L20.",
+  "swaps": [
+    {
+      "weapon": 742,
+      "props17_dex_req": 1,
+      "props11": 8,
+      "template": {
+        "crushing": [
+          9,
+          12
+        ],
+        "chopping": [
+          6,
+          9
+        ],
+        "piercing": [
+          6,
+          20
+        ]
+      },
+      "sheet": {
+        "crushing": "22-24",
+        "piercing": "19-29",
+        "chopping": "19-22",
+        "accuracy": "90%"
+      },
+      "frame": {
+        "path": "runs/game-command/59c1a6b5-6f2c-441a-8c78-beed14dfd693/frame-3.png",
+        "sha256": "e3817a902052d40a9d640723905adc262f021c9ddfa2664b10c9e54142549aac"
+      }
+    },
+    {
+      "weapon": 632,
+      "props17_dex_req": 18,
+      "props11": 1,
+      "template": {
+        "crushing": [
+          0,
+          0
+        ],
+        "chopping": [
+          0,
+          0
+        ],
+        "piercing": [
+          29,
+          53
+        ]
+      },
+      "sheet": {
+        "crushing": 0,
+        "piercing": "21-38",
+        "chopping": 0,
+        "accuracy": "85%"
+      },
+      "frame": {
+        "path": "runs/game-command/3228a399-de87-45e6-9a4a-18df3cde646c/frame-3.png",
+        "sha256": "e6dc97bee43ca4784ddfe702643e3a41e74d32a7b82b9a741f243f4abe158690"
+      }
+    }
+  ],
+  "conclusion": "742 (idx11=8) active at str8: props[11] consistent with strength requirement. 632 active at dex22>=18: props[17]=dex requirement validated on 2nd weapon. 632 piercing scales x0.72 (skill factor unresolved); zero template types show 0 not unarmed."
+}
