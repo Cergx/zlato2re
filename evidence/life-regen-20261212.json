@@ -1,7 +1,22 @@
 {
   "title": "Native passive LIFE regeneration: formula, gate, dose points",
   "date": "2026-12-12",
-  "claim": "Per-actor tick heals LIFE by elapsed_game_seconds // edi when the type-20 parameter sum is non-zero. edi = int(clamp(6.0 - 0.1*(clamp(constitution,1,30) + skill20) [*0.5 if skill20>=10], 1.0, 20.0) * 60). Resting credits elapsed at 0.85x. ENERGY does not gate. The getter's x0.85/x0.55 global-flag branches were inactive in all guardhouse measurements.",
+  "claim": "Per-actor tick heals LIFE by elapsed_game_seconds // edi when the type-20 parameter sum is non-zero. edi = int(clamp(6.0 - 0.1*(clamp(constitution,1,30) + skill20) [*0.5 if skill20>=10], 1.0, 20.0) * 60). Skill 20 is Знахарство (Healing), NOT Атлетизм (native skill 26). Resting quantizes elapsed into ~120 game-second world ticks and discards the remainder at each heal (spacing ceil(edi/120)*120); the earlier 0.85x credit fit is REFUTED. ENERGY does not gate. The getter's x0.85/x0.55 global-flag branches were inactive in all guardhouse measurements.",
+  "skill20_name": {
+    "game_name": "Знахарство",
+    "native_id": 20,
+    "sheet_dword": 31,
+    "group": "Навыки Следопыта, entry #3 (Тактика 18, Следопыт 19, Знахарство 20, Красноречие 21, Торговля 22, Воровство 23, Естествознание 24, Кузнечное дело 25, Атлетизм 26)",
+    "resource": "sdb.pak sdb\\user_interface.sdb keys 49..75 in native-id order (Атлетизм = key 75)",
+    "live_proof": "hero with only sheet d31=7: skills panel shows 7 at Знахарство, 0 at Атлетизм (frame preserved at runs/regen-watch/panel-skill20-znaharstvo.png)",
+    "athleticism_hypothesis": "REFUTED: Атлетизм = native skill 26 = sheet dword 37; only-d37=1 did not restore regeneration (runs/regen-watch/exp-only37.json)"
+  },
+  "maximum_life": {
+    "getter": "Server 0x1400c304 via 0x1400c280 outMax: clamp(round((3*(A//2)+3*B)*(1+0.02*L)),1,999), A=clamp(strength,1,30) via 0x1400d678 (modifier 6), B=clamp(constitution,1,30) via 0x1400d610 (modifier 7), L=level via 0x1400cbc0/0x1400cc84 (XP = param dword 8, clamp 500000); float->int 0x1400619c rounds half away from zero; final modifier 22 via 0x14007fb0",
+    "verified_obs": {"slot4_const20_variant": 78, "slot4_const50_variant": 110, "slot4": 36, "slot8": 21, "slot3": 42},
+    "port": "maximum_life_from_sheet in replay/life_regen.py (identity modifiers 6/7/22, no second param bank); equipped slot1 hero computes 63 vs observed 80",
+    "level_note": "port xp_to_level (50*n*(n-1)) fits observed maxima (slot4 L4); the raw 0x1400cbc0 loop thresholds as read give one level less at xp 740 — unresolved, possibly a misread loop increment; maxima are the ground truth used"
+  },
   "static": {
     "tick": "Server 0x1405719c (caller 0x1402a402 passes actor+4 key); heal block 0x1405750f-0x140575bd: gate 0x1400cb64(key,20)==0 skips; divisor edi=int(stat*60.0) with 60.0 at 0x14092774; amount=idiv(esi=elapsed,edi) capped by stat room via 0x1400c280 pair",
     "getter": "Server 0x14009598: base=0x1400d610(key)=clamp(int(modifier7(param[1]))+(flag?param[72]:0),1,cap); sum20=0x1400cb64(key,20); value=(base+sum20)*(-0.1 at 0x1408da88)+6.0 (0x1408da8c); modifier 25 via 0x14007fb0; sum20>=10 -> *0.5 (double at 0x1408da70); global-flag branches *0.85 (0x1408da84) and type5>=15 *0.55 (0x1408da80); clamp via 0x1400dfb8(value,1.0,20.0)",
@@ -20,14 +35,18 @@
     {"variant": "only sheet d31=2", "mean_interval_game_s": 307.2, "artifact": "runs/regen-watch/expA-d31eq2.json"},
     {"variant": "d31=2 + d16=15 (type5 branch probe)", "mean_interval_game_s": 307.5, "artifact": "runs/regen-watch/expC-d16eq15.json"},
     {"variant": "ENERGY 0, baseline otherwise", "mean_interval_game_s": 306.8, "artifact": "runs/regen-watch/exp-energy0.json"},
-    {"variant": "rest 1h, baseline hero", "mean_interval_game_s": 359.6, "comment": "306/0.85=360.0", "artifact": "runs/experimental-rest/result.json"}
+    {"variant": "rest 1h, baseline hero (edi 306)", "mean_interval_game_s": 359.6, "comment": "120s ticks discarding remainder: heal every 3rd tick", "artifact": "runs/experimental-rest/result.json"},
+    {"variant": "rest 1h, constitution 20 (edi 228)", "mean_interval_game_s": 240, "comment": "13 rate-60 events observed (variable native ticks); nominal model 15/hour", "artifact": "runs/regen-watch/rest-const20.json"},
+    {"variant": "rest 1h, constitution 50 (edi 168)", "mean_interval_game_s": 240, "comment": "15 rate-60 events; preserved-remainder model would give 21/hour with mixed 120/240 spacings — refuted", "artifact": "runs/regen-watch/rest-const50.json"},
+    {"variant": "rest 1h, skill20 15 (edi 114)", "mean_interval_game_s": 120, "comment": "heal every 120s tick", "artifact": "runs/regen-watch/rest-d31eq15.json"}
   ],
-  "port": "replay/life_regen.py; wired into replay/kotar_terminal.py rest (native_save sessions only; LIFE is not in the Kotar checkpoint schema, unchanged). Regression: tests/test_life_regen.py (3 tests).",
+  "port": "replay/life_regen.py; wired into replay/kotar_terminal.py rest (native_save sessions only; LIFE is not in the Kotar checkpoint schema, unchanged). Regression: tests/test_life_regen.py (5 tests).",
   "save_editor": "replay/save_editor.py NativeSave.set_sheet_dword/sheet_dword/energy/zero_skills/zero_worn_mod_amounts; variants installed only into runtime/disposable/work free slots with .experimental.json markers; base==work hash-verified after every session.",
   "open": [
     "identity/semantics of the getter global mode flag (0x1407fc64+0x8c) gating x0.85/x0.55 branches",
     "second param bank (block[82+type], added when this+0xc) source: equipment modifier rows of matching type presumably; slot4 hero worn rows carry no modifiers, untested",
     "modifier 7 (base) and 25 (post) table effects when present on other heroes/items",
-    "rest 0.85 factor mechanism inside native rest tick (empirical only)"
+    "exact native rest tick length (nominal 120 game-seconds; frame-time variable)",
+    "maximum LIFE: modifier 22 and second-bank contributions for equipped heroes (slot1 63 computed vs 80 observed)"
   ]
 }

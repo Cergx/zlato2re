@@ -175,7 +175,7 @@ FLOORS = {
     'test_xp_level.py': 4,
     'test_save_info.py': 4,
     'test_save_editor.py': 6,
-    'test_life_regen.py': 3,
+    'test_life_regen.py': 5,
     'test_hero_core.py': 2,
     'test_c386_schema27_journey.py': 16,
     'test_c387_marker_retarget.py': 1,

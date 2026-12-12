@@ -22,10 +22,19 @@ controlled save_editor variants; see runs/regen-watch/exp*.json):
 - The type-20 sum is native skill 20, i.e. hero-sheet dword 31 (skills start
   at dword 11). Sheet dword 1 is constitution. Both were proven by
   single-parameter save edits: only d31=2 alone restored regeneration.
-- Resting heals at 0.85x credit: the rest trace of the same hero shows
-  356-364 game-second intervals against 303-309 idle. The mechanism inside
-  the getter does not explain the direction (its x0.85 would speed healing),
-  so the rest factor is applied to credited elapsed time empirically.
+  Native skill 20's game name is Знахарство (Healing), Scout group entry
+  #3 of 27 skills (sdb user_interface keys 49..75 in native-id order;
+  proven live: a hero with only d31=7 shows 7 under Знахарство and 0
+  under Атлетизм, which is native skill 26 = sheet dword 37).
+- Resting is NOT a 0.85x credit factor (an early fit from one coarse trace).
+  During accelerated rest the world clock advances in ~120 game-second
+  ticks and each heal resets the pending elapsed (remainder past the
+  divisor is discarded): spacing is ceil(edi/120)*120 game seconds.
+  Measured: edi 306 -> 360 (10/hour), 228 -> ~240, 168 -> 240 (15/hour),
+  114 -> ~120. A preserved-remainder model predicts mixed 120/240
+  spacings and 21/hour at edi 168; observed uniform 240 and 15/hour.
+  Native tick lengths vary with frame time, so counts per hour vary
+  slightly (const20 measured 13-15); the port uses exact 120s quanta.
 
 Measured intervals (game seconds per +1 LIFE, slot4 hero):
 constitution 7 / skill20 2 -> 306; constitution 20 -> 228;
@@ -34,10 +43,14 @@ skill20 15 -> 114 (x0.5 branch); skill20 0 -> never.
 """
 from __future__ import annotations
 
+from xp_level import xp_to_level
+
+STRENGTH_DWORD = 0
 CONSTITUTION_DWORD = 1
+EXPERIENCE_DWORD = 8
 SKILL20_DWORD = 31
 BASE_CAP = 30
-REST_CREDIT_FACTOR = 0.85
+REST_TICK_SECONDS = 120
 
 
 def regen_interval_seconds(constitution, skill20):
@@ -51,6 +64,28 @@ def regen_interval_seconds(constitution, skill20):
         value *= 0.5
     value = min(max(value, 1.0), 20.0)
     return int(value * 60.0)
+
+
+def maximum_life_from_sheet(dwords):
+    """Maximum LIFE from a hero sheet, Server 0x1400c304 with identity mods.
+
+    Native: int(round((3*(A//2) + 3*B) * (1 + 0.02*L))) clamped [1, 999],
+    where A = clamp(strength, 1, 30) (modifier 6), B = clamp(constitution,
+    1, 30) (modifier 7), L = level from experience. Modifier application
+    (6/7/22) and the second parameter bank are omitted: they need runtime
+    equipment state a save sheet does not carry. Verified against observed
+    maxima of the naked base heroes (slot4 36, slot0/slot8 21, slot3 42);
+    the equipped slot1 hero measures 63 here against an observed 80.
+    The native level loop (0x1400cbc0) thresholds differ from the port
+    xp_to_level (50*n*(n-1)) by one level in places; observed maxima fit
+    the port level, left unresolved.
+    """
+    a = min(max(int(dwords[STRENGTH_DWORD]), 1), BASE_CAP)
+    b = min(max(int(dwords[CONSTITUTION_DWORD]), 1), BASE_CAP)
+    level = xp_to_level(int(dwords[EXPERIENCE_DWORD]))
+    total = 3 * (a // 2) + 3 * b
+    value = int(total * (1.0 + 0.02 * level) + 0.5)
+    return min(max(value, 1), 999)
 
 
 def regen_interval_from_sheet(dwords):
@@ -77,25 +112,15 @@ class LifeRegen:
 
     @classmethod
     def from_sheet(cls, dwords, life=0, maximum_life=None):
+        if maximum_life is None:
+            maximum_life = maximum_life_from_sheet(dwords)
         return cls(dwords[CONSTITUTION_DWORD], dwords[SKILL20_DWORD],
                    life=life, maximum_life=maximum_life)
 
     def interval(self):
         return regen_interval_seconds(self.constitution, self.skill20)
 
-    def advance(self, elapsed_game_seconds, resting=False):
-        """Credit elapsed game time; return LIFE actually healed."""
-        if elapsed_game_seconds < 0:
-            raise ValueError('elapsed game seconds must not be negative')
-        interval = self.interval()
-        if interval is None or interval <= 0:
-            return 0
-        factor = REST_CREDIT_FACTOR if resting else 1.0
-        self.credit += elapsed_game_seconds * factor
-        healed = int(self.credit // interval)
-        if healed <= 0:
-            return 0
-        self.credit -= healed * interval
+    def _apply_heal(self, healed):
         if self.maximum_life is not None:
             room = max(0, self.maximum_life - self.life)
             healed = min(healed, room)
@@ -105,8 +130,43 @@ class LifeRegen:
         self.life += healed
         return healed
 
+    def advance(self, elapsed_game_seconds):
+        """Credit idle elapsed game time; return LIFE actually healed."""
+        if elapsed_game_seconds < 0:
+            raise ValueError('elapsed game seconds must not be negative')
+        interval = self.interval()
+        if interval is None or interval <= 0:
+            return 0
+        self.credit += elapsed_game_seconds
+        healed = int(self.credit // interval)
+        if healed <= 0:
+            return 0
+        self.credit -= healed * interval
+        return self._apply_heal(healed)
+
+    def advance_rest_seconds(self, elapsed_game_seconds):
+        """Credit accelerated-rest time in native ~120s world ticks.
+
+        Each tick adds REST_TICK_SECONDS of pending elapsed; reaching the
+        divisor heals pending//interval and discards the remainder.
+        """
+        if elapsed_game_seconds < 0:
+            raise ValueError('elapsed game seconds must not be negative')
+        interval = self.interval()
+        if interval is None or interval <= 0:
+            return 0
+        healed = 0
+        ticks = int(elapsed_game_seconds // REST_TICK_SECONDS)
+        for _ in range(ticks):
+            self.credit += REST_TICK_SECONDS
+            if self.credit >= interval:
+                healed += int(self.credit // interval)
+                self.credit = 0.0
+        self.credit += elapsed_game_seconds - ticks * REST_TICK_SECONDS
+        return self._apply_heal(healed)
+
     def advance_rest_hours(self, hours):
-        """Credit a port rest of whole hours at the native rest factor."""
+        """Credit a port rest of whole hours under the native tick model."""
         if hours < 0:
             raise ValueError('rest hours must not be negative')
-        return self.advance(hours * 3600.0, resting=True)
+        return self.advance_rest_seconds(hours * 3600.0)
