@@ -94,6 +94,26 @@ def effective_stats(stats, worn_mods, template_rows_of=_template_rows):
     return tuple(out)
 
 
+_RESIST_A = {
+    'crushing': {4: 2, 6: 3, 10: 12, 12: 22, 13: 23, 14: 24, 16: 24, 19: 25},
+    'piercing': {4: 8, 6: 8, 10: 12, 12: 19, 13: 19, 16: 19, 19: 19},
+    'chopping': {4: 5, 6: 6, 10: 11, 12: 17, 13: 17, 16: 17, 19: 17},
+}
+_RESIST_B = {'crushing': 5, 'piercing': 6, 'chopping': 8}
+
+
+def _interp_table(table, x):
+    points = sorted(table.items())
+    if x <= points[0][0]:
+        return points[0][1]
+    if x >= points[-1][0]:
+        return points[-1][1]
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        if x0 <= x <= x1:
+            return (y0 * (x1 - x) + y1 * (x - x0)) // (x1 - x0)
+    return points[-1][1]
+
+
 def derived_stats(effective, totals, level):
     """Sheet maxima from effective (str, const, dex, attn, int, wis, luck).
 
@@ -127,6 +147,14 @@ def derived_stats(effective, totals, level):
         'armor_class': ((dex + 2) // 3
                         - (1 if 6 <= const < 13 else 0)
                         + totals.get(29, 0)),
+        # Physical resist bases: A(const) tables + B when const>=13
+        # and level>=10 (resist_2d.json); magic resist base from wis
+        # (combat_bases.json). Worn resist_chopping (19) adds on top.
+        'resist': {name: (_interp_table(table, const)
+                          + (_RESIST_B[name] if const >= 13 and level >= 10 else 0)
+                          + (totals.get(19, 0) if name == 'chopping' else 0))
+                   for name, table in _RESIST_A.items()},
+        'magic_resist_base': wis + (2 if wis >= 7 else 0),
     }
 
 

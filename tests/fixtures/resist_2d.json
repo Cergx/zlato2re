@@ -1,0 +1,90 @@
+{
+  "capture": "runs/regen-watch/resist2d-19380.json",
+  "manifest": "runs/20261212T202640.055305Z-input-4913b0e9/manifest.json",
+  "cleanup": "COMPLETED no errors via focus wrapper",
+  "scope": "Slot10 base, sheet con + xp set per variant. Displayed con recorded (worn gating at low level).",
+  "grid": [
+    {
+      "displayed_con": 4,
+      "level": 1,
+      "resist": {
+        "crushing": 2,
+        "piercing": 8,
+        "chopping": 5
+      },
+      "frame": {
+        "path": "runs/game-command/e62cbab2-f166-4ed8-9b9f-95ac6ab02c09/frame-3.png",
+        "sha256": "9f7e28b83b430dd8394ea0b2560fd3306f3d6299a5fc5a5eafd6ca843ee5fd60"
+      }
+    },
+    {
+      "displayed_con": 4,
+      "level": 10,
+      "resist": {
+        "crushing": 2,
+        "piercing": 8,
+        "chopping": 6
+      },
+      "frame": {
+        "path": "runs/game-command/a73ad155-9171-412f-9624-9b7e1877b61e/frame-3.png",
+        "sha256": "7b084506471d092c1581dd8bc32d721b5c525b74825cb37a2f18447838431bde"
+      }
+    },
+    {
+      "displayed_con": 10,
+      "level": 1,
+      "resist": {
+        "crushing": 12,
+        "piercing": 12,
+        "chopping": 11
+      },
+      "frame": {
+        "path": "runs/game-command/d3212ec7-843e-47c6-998e-77f89797cc9d/frame-3.png",
+        "sha256": "9ad8b10d8821fdc9509839868b4c0187c7f4321c0d3f4bc3d8a1baeb7296a20d"
+      }
+    },
+    {
+      "displayed_con": 16,
+      "level": 1,
+      "resist": {
+        "crushing": 24,
+        "piercing": 19,
+        "chopping": 17
+      },
+      "frame": {
+        "path": "runs/game-command/31e517f0-35ca-4fba-b69c-f423614fbc8d/frame-3.png",
+        "sha256": "25450fc6344a5cc5155c533eaeac62eb61d4d244d0f4394ea1712c11530d1a4d"
+      }
+    },
+    {
+      "displayed_con": 16,
+      "level": 10,
+      "resist": {
+        "crushing": 29,
+        "piercing": 25,
+        "chopping": 25
+      },
+      "frame": {
+        "path": "runs/game-command/5939881c-bbe8-4a07-b67a-4edb07365e65/frame-3.png",
+        "sha256": "a2e77a42aaf856903b1f0edaf843a26aed2bf2fae9a428b6f40c4b9a32ff394a"
+      }
+    },
+    {
+      "displayed_con": 16,
+      "level": 20,
+      "resist": {
+        "crushing": 29,
+        "piercing": 25,
+        "chopping": 25
+      },
+      "frame": {
+        "path": "runs/game-command/c76d2379-3210-41e5-9b8b-7d69d5dd63b8/frame-3.png",
+        "sha256": "61b4eff302feabf2fe2e8936b238f09b3d57776524e069a88214a0416e870cc0"
+      }
+    }
+  ],
+  "prior_points": {
+    "con_sweep_L20": "con6 3/8/6, con10 12/12/11, con12 22/19/17, con13 28/25/25, con14 29/25/25, con15 29/25/25, con19 30/25/25; level sweep con13 L1 23/19/17 L10 28/25/25"
+  },
+  "conclusion": "Resist = A(con) + B(con>=13 and level>=10), B: crush+5 pierce+6 chop+8. A tables: crush 4:2 6:3 10:12 12:22 13:23 14:24 16:24 19:25; pierce 4:8 6:8 10:12 12:19 13:19 16:19 19:19; chop 4:5 6:6 10:11 12:17 13:17 16:17 19:17. Vertas (con5,L1) native 2/2/2 deviates from A interp (2/8/5)."
+}
