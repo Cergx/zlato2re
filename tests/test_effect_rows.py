@@ -13,7 +13,8 @@ from replay.effect_rows import (entry_allowed, expand_amount,
                                 immunity_factor_pct, status_append,
                                 tail_out_value, summon_case, status_clear,
                                 global_flag_case, effect_battery,
-                                spawn_search)
+                                spawn_search, grid_spawn_probe,
+                                frontier_expand)
 
 
 class EffectRowsTests(TestCase):
@@ -164,6 +165,25 @@ class EffectRowsTests(TestCase):
                 else None
 
         self.assertEqual(spawn_search((0, 0), probe2, expand), (7, 8))
+
+    def test_grid_spawn_probe(self):
+        center = [5, 5]
+        visited = [0] * 100
+        probe = grid_spawn_probe(center, visited, 10, 10, 10,
+                                 lambda x, y: (x, y) == (4, 5))
+        # (-1,0) is blocked by the predicate and gets marked.
+        self.assertIsNone(probe(-1, 0))
+        self.assertEqual(visited[4 + 10 * 5], 2)
+        # (0,-1) is free.
+        self.assertEqual(probe(0, -1), (5, 4))
+        # Moving the center via the frontier changes the probe base.
+        expand = frontier_expand([(8, 9)], center)
+        self.assertTrue(expand())
+        self.assertEqual(probe(0, 0), (8, 9))
+        self.assertFalse(expand())
+        # Out-of-bounds candidate is rejected.
+        center[0], center[1] = 0, 0
+        self.assertIsNone(probe(-1, 0))
 
     def test_resist_roll(self):
         self.assertTrue(resist_roll(50.0, 49))

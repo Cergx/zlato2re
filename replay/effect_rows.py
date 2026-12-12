@@ -323,6 +323,40 @@ def spawn_search(origin, probe, expand):
             return origin
 
 
+def grid_spawn_probe(center, visited, stride, width, height, blocked):
+    """FUN_1400fb6c probe bound to a mutable center cell.
+
+    Candidate = center + (dx, dy); rejected (and marked visited)
+    when already visited, out of bounds, or blocked by the
+    explicit occupancy predicate. Returns the probe callable
+    consumed by spawn_search.
+    """
+    def probe(dx, dy):
+        x, y = center[0] + dx, center[1] + dy
+        index = x + stride * y
+        if 0 <= index < len(visited) and visited[index]:
+            return None
+        if not (0 <= x < width and 0 <= y < height) or blocked(x, y):
+            if 0 <= index < len(visited):
+                visited[index] = 2
+            return None
+        return (x, y)
+
+    return probe
+
+
+def frontier_expand(frontier, center):
+    """FUN_140029dc pop-frontier semantics: advance the mutable
+    center to the next prepared cell; False when exhausted."""
+    def expand():
+        if not frontier:
+            return False
+        center[0], center[1] = frontier.pop(0)
+        return True
+
+    return expand
+
+
 def resist_roll(resist_pct: float, draw: int | None) -> bool:
     """caseD_0 gate (flags 0x400 clear): True when the draw falls
     below the resist percent and the row is resisted. The caller
