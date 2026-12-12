@@ -3691,7 +3691,8 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
     def _walk_anchor_run(self, level, x, y, hops, merchant, go_target,
                          buy_id, bound_line, purchase_line, wallets_line,
                          checkpoint_name, hero_wallet, merch_wallet,
-                         merch_owner, merch_label, nearest_line):
+                         merch_owner, merch_label, nearest_line,
+                         choice='1'):
         out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
         out_dir.mkdir(parents=True, exist_ok=True)
         save_copy = out_dir / 'slot0-generated-copy.sav'
@@ -3699,7 +3700,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         checkpoint = out_dir / checkpoint_name
         checkpoint.unlink(missing_ok=True)
         lines = list(hops)
-        lines += ['go %s' % go_target, 'open', 'choose 1',
+        lines += ['go %s' % go_target, 'open', 'choose %s' % choice,
                   'trade-quote %d' % buy_id, 'trade-buy %d' % buy_id,
                   'save ' + str(checkpoint), 'quit', '']
         proc = subprocess.Popen(
@@ -3895,6 +3896,35 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'Wallets: Hero 1000->550; merchant 642->1092.',
             'p725l42-walk-checkpoint.json', 550, 1092, 171, 'merchant',
             'nearest=L0.P725_weapontraider2@35,54 distance=6')
+
+    def test_walk_p736l7_l7_1_generated_custom(self):
+        # Custom-script arm: page 10143, choice 3 reaches TRADE.
+        self._walk_anchor_run(
+            'l7_1', 19, 152, [],
+            'p736l7', '98 168', 69,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P736_spelltraider2 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=69 '
+            'ref=1583 x1 for 125.',
+            'Wallets: Hero 1000->875; merchant 642->767.',
+            'p736l7-walk-checkpoint.json', 875, 767, 173, 'merchant',
+            'nearest=L0.P736_spelltraider2@98,168 distance=6',
+            choice='3')
+
+    def test_walk_p654l4_l4_1_generated_anchor(self):
+        # Second l4_1 merchant from the fresh anchor (nearest 5).
+        self._walk_anchor_run(
+            'l4_1', 170, 41, [],
+            'p654l4', '49 113', 69,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P654_spelltraider1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=69 '
+            'ref=1583 x1 for 125.',
+            'Wallets: Hero 1000->875; merchant 642->767.',
+            'p654l4-walk-checkpoint.json', 875, 767, 155, 'merchant',
+            'nearest=L0.P654_spelltraider1@49,113 distance=5')
 
     def test_walk_p736_l10_2_generated(self):
         # Walk arm into a WALK_DESTINATIONS level: l10_1 fresh anchor ->
