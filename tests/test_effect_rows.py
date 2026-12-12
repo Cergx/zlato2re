@@ -12,7 +12,7 @@ from replay.effect_rows import (entry_allowed, expand_amount,
                                 physical_resist_pct, immunity_resist_pct,
                                 immunity_factor_pct, status_append,
                                 tail_out_value, summon_case, status_clear,
-                                global_flag_case)
+                                global_flag_case, effect_battery)
 
 
 class EffectRowsTests(TestCase):
@@ -106,6 +106,36 @@ class EffectRowsTests(TestCase):
         self.assertEqual(status_clear([(1, 2, 3, 4, 5)]), [])
         self.assertTrue(global_flag_case(0x48))
         self.assertFalse(global_flag_case(0x47))
+
+    def test_effect_battery(self):
+        # f980 handles everything with out=0: flags gain 0x800 (no
+        # positive), total 0, no statuses.
+        handled = lambda rec, base: (True, 0)
+        flags, total, statuses = effect_battery(
+            [(0x21, 1, 2, 0, 0, 0)], 1.0, handled, resist_draw=None)
+        self.assertEqual((flags, total, statuses), (0x420 | 0x800, 0, []))
+        # Positive handled row: no 0x800.
+        flags, total, _ = effect_battery(
+            [(0x21, 1, 2, 0, 0, 0)], 1.0, lambda r, b: (True, 7),
+            resist_draw=None)
+        self.assertEqual((flags, total), (0x420, 7))
+        # Unhandled row appends a status record (amount scaled).
+        flags, total, statuses = effect_battery(
+            [(5, 3, 4, 0, 0, 0)], 2.0, lambda r, b: (False, 0),
+            resist_draw=None)
+        self.assertEqual(statuses, [(5, 11, 0x400, 0, -1)])
+        self.assertEqual(flags, 0x420 | 0x800)
+        # Timed unhandled row (flags 0x38) packs duration and marks.
+        flags, total, statuses = effect_battery(
+            [(5, 0, 0, 10, 20, 0x38)], 1.0, lambda r, b: (False, 0),
+            resist_draw=None, atk_type=2)
+        self.assertEqual(statuses[0][3], (30 % 60) * 0x100 | (30 // 60))
+        self.assertEqual(statuses[1][0], 0x44)
+        # Pre-gate resist roll fires: early exit, total 0.
+        flags, total, statuses = effect_battery(
+            [(5, 0, 0, 0, 0, 0)], 1.0, handled, resist_pct=100,
+            resist_draw=0)
+        self.assertEqual((flags, total), (0x420 | 0x800, 0))
 
     def test_resist_roll(self):
         self.assertTrue(resist_roll(50.0, 49))

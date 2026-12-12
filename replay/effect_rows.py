@@ -230,6 +230,77 @@ def global_flag_case(effect_id):
     return effect_id == 0x48
 
 
+BATTERY_C_PCT = struct.unpack('<f', bytes.fromhex('0a d7 23 3c'))[0]
+_BATTERY_MARKERS = {0x27: 0x3E, 8: 0x3F, 0x2C: 0x43, 2: 0x44, 6: 0x45,
+                    0x22: 0x46}
+
+
+def effect_battery(rows, scale, f980, *, resist_pct=0, resist_draw=None,
+                   target_field244=0, atk_flags=0, atk_type=None,
+                   target_present=True):
+    """FUN_140549a0: post-hit effect battery over 0x18-stride rows.
+
+    rows are (id, f4, f8, fc, f10, flags) tuples; scale is the
+    explicit FUN_14009ebc return; f980(rec, base_damage) is the
+    explicit FUN_1404f980 stage returning (handled, out_value).
+    Returns (out_flags, total, statuses). Preset flags 0x420;
+    the immunity pre-gate (resist_pct*0.01f roll, or target
+    field244 == 1) exits with total 0 and bit 0x800. Unhandled
+    rows append status records through status_append semantics
+    (capacity 50 modeled by the caller-visible list length) and
+    the first timed row also appends its type marker.
+    """
+    from replay.calc_gate import p_roll
+
+    flags = 0x420
+    if not target_present:
+        return flags, 0, []
+    resist = 0 if (atk_flags & 0x02) else resist_pct
+    if p_roll(_f32(resist * BATTERY_C_PCT), resist_draw) \
+            or target_field244 == 1:
+        flags |= 0x800
+        if atk_flags & 0x01:
+            flags |= 0x1000
+        return flags, 0, []
+    total = 0
+    statuses = []
+    any_unhandled = False
+    any_positive = False
+    marker_done = False
+    for row_id, f4, f8, fc, f10, row_flags in rows:
+        amount = _native_round(f4 + f8 * scale)
+        packed = 0
+        rec_flags = row_flags | 0x400
+        base_damage = 0
+        if row_id in (0x4A, 0x4B, 0x4C, 0x4D):
+            base_damage = _native_round(f10 * scale + fc)
+        rec = (row_id, amount, rec_flags, packed, -1)
+        handled, out_value = f980(rec, base_damage)
+        if not handled:
+            if rec_flags & 0x38:
+                timed = _native_round(f10 * scale + fc)
+                packed = (timed % 0x3C) * 0x100 | (timed // 0x3C)
+                rec = (row_id, amount, rec_flags, packed, -1)
+            any_unhandled = True
+            statuses = status_append(statuses, STATUS_CAP, rec)
+            if not marker_done and packed != 0:
+                marker_done = True
+                marker = _BATTERY_MARKERS.get(atk_type)
+                if marker is not None:
+                    statuses = status_append(
+                        statuses, STATUS_CAP,
+                        (marker, amount, rec_flags, packed, -1))
+        else:
+            total += out_value
+            if out_value > 0:
+                any_positive = True
+    if not any_positive:
+        flags |= 0x800
+    if (any_unhandled or any_positive) and (atk_flags & 0x01):
+        flags |= 0x1000
+    return flags, total, statuses
+
+
 def resist_roll(resist_pct: float, draw: int | None) -> bool:
     """caseD_0 gate (flags 0x400 clear): True when the draw falls
     below the resist percent and the row is resisted. The caller
