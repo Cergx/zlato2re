@@ -1,0 +1,28 @@
+{
+  "capture": "runs/regen-watch/meta-14712.json",
+  "manifest": "runs/20261212T201412.551668Z-input-7157a686/manifest.json",
+  "cleanup": "COMPLETED no errors via focus wrapper (after toast host termination pid22044)",
+  "scope": "Weapon632 (header 0,16,25), \u041c\u0435\u0442\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 skill dword22 set 10 vs baseline 0.",
+  "points": [
+    {
+      "throwing": 0,
+      "sheet": {
+        "piercing": "21-38",
+        "accuracy": "85%"
+      },
+      "note": "from weapon_swaps.json baseline"
+    },
+    {
+      "throwing": 10,
+      "sheet": {
+        "piercing": "31-48",
+        "accuracy": "90%"
+      },
+      "frame": {
+        "path": "runs/game-command/a6240e89-3241-466c-b519-910b58a9882b/frame-3.png",
+        "sha256": "2bbc06d1ad38b4d518afb9666895a339d272d6175afeb88cf3cb4abcd682cac7"
+      }
+    }
+  ],
+  "conclusion": "632 damage skill is \u041c\u0435\u0442\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 (dword22): round(29*.72)+10=31, round(53*.72)+10=48, accuracy min(90,80+10+5)=90. Same formula as ranged."
+}

@@ -129,21 +129,37 @@ _RANGED_KINDS = (3, 4, 5)
 _DAMAGE_EFFECT = {'crushing': 34, 'hacking': 33, 'pricking': 35}
 
 
+def _weapon_skill_index(kind, stats):
+    """Skills-tuple index for a weapon's damage skill, or None if unmodelled.
+
+    Kinds 3/4/5 (bows/crossbows) use ranged (dword 20 -> index 9);
+    kind-0 throwing weapons (header 0,16,25) use throwing (dword 22 ->
+    index 11). Other melee kinds are unmapped (see spear_hunt.json).
+    """
+    if kind in _RANGED_KINDS:
+        return 9
+    if kind == 0 and tuple(stats['header']) == (0, 16, 25):
+        return 11
+    return None
+
+
 def weapon_damage(worn, totals, skills, dex, level):
-    """Sheet damage ranges for the first worn ranged weapon (kinds 3/4/5).
+    """Sheet damage ranges for the first worn modelled weapon.
 
     Fitted to native sheet readings (tests/fixtures/skill_bonus.json,
-    weapon_swaps.json): each end = round(template*0.72) + ranged skill
-    (sheet dword 20, capped at 10+level//4: a stored 30 displayed as
-    15 at lv20) + worn damage effect amount. Below the template
-    dexterity requirement the weapon is inactive (unarmed crushing
-    1-8, accuracy 62). Melee weapons are not modelled (their skill
-    dwords are unmapped).
+    weapon_swaps.json, throwing_damage.json): each end =
+    round(template*0.72) + weapon skill (capped at 10+level//4: a
+    stored 30 displayed as 15 at lv20) + worn damage effect amount.
+    Below the template dexterity requirement the weapon is inactive
+    (unarmed crushing 1-8, accuracy 62).
     """
     for kind, reference, _amount in worn:
-        if kind not in _RANGED_KINDS:
+        if kind not in (0,) + _RANGED_KINDS:
             continue
         stats = load_item_stats(reference)
+        skill_index = _weapon_skill_index(kind, stats)
+        if skill_index is None:
+            continue
         damage = stats['damage']
         if damage is None:
             return None
@@ -151,9 +167,12 @@ def weapon_damage(worn, totals, skills, dex, level):
             return {'reference': reference, 'active': False,
                     'crushing': (1, 8), 'piercing': (0, 0), 'chopping': (0, 0),
                     'accuracy': 62}
-        skill = min(skills[9], 10 + level // 4)
+        skill = min(skills[skill_index], 10 + level // 4)
         ranges = {}
         for name, template in damage.items():
+            if template == (0, 0):
+                ranges[name] = (0, 0)
+                continue
             bonus = totals.get(_DAMAGE_EFFECT[name], 0)
             ranges[name] = tuple((72 * end + 50) // 100 + skill + bonus
                                   for end in template)

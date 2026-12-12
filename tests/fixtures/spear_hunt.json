@@ -1,0 +1,36 @@
+{
+  "capture": "runs/regen-watch/spear-22636.json",
+  "manifest": "runs/20261212T200124.053669Z-input-846d6ae4/manifest.json",
+  "cleanup": "TIMED_OUT at 600s; reset clean",
+  "scope": "Slot10 base weapon632. Sheet dword set=10 per variant, skills page read.",
+  "identified": {
+    "dword18": "\u0414\u0440\u043e\u0431\u044f\u0449\u0435\u0435",
+    "dword19": "\u041f\u043e\u0441\u043e\u0445\u0438",
+    "dword21": "\u041a\u043e\u043f\u044c\u044f (spears)",
+    "dword22": "\u041c\u0435\u0442\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 (throwing)",
+    "dword23": "\u041c\u0435\u0447\u0438 (swords)",
+    "dword24": "\u0422\u043e\u043f\u043e\u0440\u044b (axes)"
+  },
+  "by_elimination": {
+    "dword25": "\u0420\u0443\u043a\u043e\u043f\u0430\u0448\u043d\u044b\u0439 \u0431\u043e\u0439 (unarmed) \u2014 untested, only remaining warrior dword"
+  },
+  "frames": {
+    "idx21_spear10": {
+      "path": "runs/game-command/45925d4e-4d11-4c2c-b917-6378a94e20d2/frame-3.png",
+      "sha256": "b52b97cc13b9cc5c1168b1388d100b2332163bfdd51e878ae95da7cce9f0e9b7"
+    },
+    "idx22_meta10": {
+      "path": "runs/game-command/750fbfff-d27a-4faa-aa4b-73355ba54e0b/frame-3.png",
+      "sha256": "9868e57dfdb1a35a23c9e30ec56fa0dde5bd1c9652e7c043c87120b29de98f09"
+    },
+    "idx23_swords10": {
+      "path": "runs/game-command/a6b5a829-b8d2-45fd-9154-592e5be31bf6/frame-3.png",
+      "sha256": "8eb59c7bd5e0f4d1daeaf8dc860cf4861587b63c62a55cc78b4ca1f6e5a3120e"
+    },
+    "idx24_axes10": {
+      "path": "runs/game-command/67ebc154-f95a-4de2-bfdf-125119b2d2e3/frame-5.png",
+      "sha256": "a629fbe18d8f14207d067d76d03feb3771401a961518563f8fbc2e53d4f6c3e2"
+    }
+  },
+  "conclusion": "Spear skill 10 does NOT change 632 pierce damage (21-38, acc85% unchanged from spear0). 632 relevant skill likely \u041c\u0435\u0442\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 (idx22, same header as throwing knife 620); damage capture pending tab-click fix."
+}
