@@ -1,0 +1,15 @@
+{
+  "capture": "runs/regen-watch/grynflagiso3-19760.json",
+  "scope": "Slot0 native route temple->town (drag/tap march with minimap jump unsticking door hero; camera static, edge clicks camera-dependent). Snapshots: S1 town entry idle, S2 Gryn dialogue open, S3 after key3, S5 trade panel open (after key1). Stock holder owner163 this session (prior session 151; numbering varies). Diffs via tools/container_diff.py: S1->S2 zero changes; S2->S3 zero changes; S3->S5: 41 rows changed, all owner163, every row clears flag 0x80, subset gains 0x200 (patterns 0x85->0x5 x10, 0x84->0x4 x7, 0x95->0x215 x5, 0x85->0x205 x3, high-bit variants x9). No rows added/removed (393 rows both). Event isolated: trade panel opening on key1 reply, not dialogue open (key3 path) and not town entry.",
+  "panel_frame": {
+    "path": "runs/game-command/75f1c11e-c1e4-4df5-b500-383b3c2a462f/frame-2.png",
+    "sha256": "dd74c81e6dfd12ee064d2599bd782a66603d55b4f5735d166a26115d3bdb4bf6"
+  },
+  "snapshots": [
+    "containers-flagiso3-s1-entry.json",
+    "containers-flagiso3-s2-dialogue.json",
+    "containers-flagiso3-s3-after3.json",
+    "containers-flagiso3-s5-panel.json"
+  ],
+  "conclusion": "Stock flags (0x80 cleared, some 0x200 gained) flip exactly at trade-panel open. Port implication: merchant stock container exists from level entry; panel-open event toggles sale-ready bits."
+}
