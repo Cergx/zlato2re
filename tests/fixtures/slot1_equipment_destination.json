@@ -1,0 +1,179 @@
+{
+  "capture": "runs/regen-watch/equipment-destination-5516.json",
+  "input_fixture": "slot1_constitution_threshold.json",
+  "scope": "After native load and menu save without opening inventory; exact trigger time unknown. Effective constitution from previous matching input SHA. Ordered group comparison uses kind, reference, amount.",
+  "before": [
+    {
+      "group": 2,
+      "index": 6,
+      "ref": 297,
+      "kind": 12,
+      "condition": 97,
+      "mods": [
+        [
+          9,
+          2
+        ]
+      ]
+    },
+    {
+      "group": 2,
+      "index": 7,
+      "ref": 381,
+      "kind": 14,
+      "condition": 96,
+      "mods": [
+        [
+          10,
+          2
+        ],
+        [
+          28,
+          7
+        ]
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "src": 13,
+      "slot": 15,
+      "sha256": "cfe0e3369f83f2cecd41cc7b84cb6631b3481ba48ba7b2194d9f4b4290052384",
+      "path": "runs/regen-watch/5516-slot15.sav",
+      "rows": [
+        {
+          "group": 1,
+          "index": 124,
+          "ref": 297,
+          "kind": 12,
+          "condition": 97,
+          "mods": [
+            [
+              9,
+              2
+            ]
+          ]
+        },
+        {
+          "group": 1,
+          "index": 125,
+          "ref": 381,
+          "kind": 14,
+          "condition": 96,
+          "mods": [
+            [
+              10,
+              2
+            ],
+            [
+              28,
+              7
+            ]
+          ]
+        }
+      ],
+      "sheet_dword_1": 7,
+      "mtime": 1797083897634808700,
+      "input_sha256": "2f7bd7c10be7d5d30809798dfeaa672e79ed1704ea0263eba7670034df9292ef",
+      "constitution": 11,
+      "backpack_count": 126,
+      "worn_count": 8,
+      "appended_refs": [
+        297,
+        381
+      ]
+    },
+    {
+      "src": 12,
+      "slot": 16,
+      "sha256": "5b10f77640f91ae312617dcc53fe563d8522d9d1a8949774218d37122f71fe30",
+      "path": "runs/regen-watch/5516-slot16.sav",
+      "rows": [
+        {
+          "group": 1,
+          "index": 124,
+          "ref": 297,
+          "kind": 12,
+          "condition": 97,
+          "mods": [
+            [
+              9,
+              2
+            ]
+          ]
+        },
+        {
+          "group": 2,
+          "index": 6,
+          "ref": 381,
+          "kind": 14,
+          "condition": 96,
+          "mods": [
+            [
+              10,
+              2
+            ],
+            [
+              28,
+              7
+            ]
+          ]
+        }
+      ],
+      "sheet_dword_1": 8,
+      "mtime": 1797083942266222400,
+      "input_sha256": "e33c3bcc62df508bb7e9ca4613cb7d601c7f898e15db186fbf2b8d3ad9dd9e04",
+      "constitution": 12,
+      "backpack_count": 125,
+      "worn_count": 9,
+      "appended_refs": [
+        297
+      ]
+    },
+    {
+      "src": 14,
+      "slot": 17,
+      "sha256": "aee5a5c67f47d5e930a1d023c16272c40b8159ea5f5e7b179e6b02d7e9023774",
+      "path": "runs/regen-watch/5516-slot17.sav",
+      "rows": [
+        {
+          "group": 2,
+          "index": 6,
+          "ref": 297,
+          "kind": 12,
+          "condition": 97,
+          "mods": [
+            [
+              9,
+              2
+            ]
+          ]
+        },
+        {
+          "group": 2,
+          "index": 7,
+          "ref": 381,
+          "kind": 14,
+          "condition": 96,
+          "mods": [
+            [
+              10,
+              2
+            ],
+            [
+              28,
+              7
+            ]
+          ]
+        }
+      ],
+      "sheet_dword_1": 9,
+      "mtime": 1797083996932618800,
+      "input_sha256": "c1a8ae1eee5712885fae4133b562160fb3bdba0874af89e031356536aaebf5b1",
+      "constitution": 13,
+      "backpack_count": 124,
+      "worn_count": 10,
+      "appended_refs": []
+    }
+  ]
+}
