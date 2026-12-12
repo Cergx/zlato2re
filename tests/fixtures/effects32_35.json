@@ -1,0 +1,86 @@
+{
+  "capture": "runs/regen-watch/eff32-22012.json",
+  "manifest": "runs/20261212T160530.988096Z-input-a4211b07/manifest.json",
+  "controls": {
+    "skills": {
+      "path": "runs/game-command/fbb5fb79-935e-4a8b-8a7b-431c0166a8dd/frame-2.png",
+      "sha256": "a60ae71b3166f0ce1f8d7dad84125800d529eff467361cc8440358a6fc21a9f3"
+    },
+    "characteristics": {
+      "slot": 10,
+      "frame": "runs/game-command/5fd6be19-e6e8-4095-ace6-d1dd6df723f2/frame-3.png",
+      "sha256": "d05948e127a0214a807646df60b5611bb94349a5528102dbea6ffdee15884db4",
+      "stats": [
+        8,
+        15,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "life": 43,
+      "maximum": 80,
+      "level": 20,
+      "xp": 19389,
+      "save_sha256": "a3307c789f3b14321a7cf91e33011fda76192945760a6f16f3d51ac1a2a0930c",
+      "zeroed": []
+    }
+  },
+  "scope": "Slot1 bracelet6 row0 synth amt5. Baseline const13 life71 crush23-30 pierce24-36 chop19-27. Skills diffs all const-digit only.",
+  "cases": [
+    {
+      "effect": 32,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/c4ae71c8-08a2-4a38-b3f7-e1b6b163ab05/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/b0083bc9-4465-42ec-b471-460459bbe885/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "e16fc00017935719e3e1801fe648fd3695030264e002f217aff84e7663c8034a"
+    },
+    {
+      "effect": 33,
+      "observed": "chopping damage 19-27 -> 24-32",
+      "characteristics": {
+        "path": "runs/game-command/b24fcb68-38bc-4309-ae0d-8af008056acb/frame-3.png",
+        "sha256": "7291669ad5a2f234db9498250900f9827cf31181eb1fe30bf3581a9fccaa09b8"
+      },
+      "skills": {
+        "path": "runs/game-command/1f5bdb57-f9f5-4dfc-91fc-e4f4f7261ded/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "2fefbea66d6911d4ca5e65be7d27043109f756a8064bdcdbec10290cb4b07280"
+    },
+    {
+      "effect": 34,
+      "observed": "crushing damage 23-30 -> 28-35",
+      "characteristics": {
+        "path": "runs/game-command/4abee829-17b7-4285-a68b-0f8c9793e140/frame-3.png",
+        "sha256": "41d185c00b1622df8ad29a242e87f38060e9405c727ea79448d8314a03c9a1cf"
+      },
+      "skills": {
+        "path": "runs/game-command/56485cd3-c1d7-4df7-be94-4855947ff8a6/frame-5.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "060767029cb0a10621503aeb4e8aea9c73672f764a11898d8b7eaf74763be3ea"
+    },
+    {
+      "effect": 35,
+      "observed": "piercing damage 24-36 -> 29-41",
+      "characteristics": {
+        "path": "runs/game-command/333727fa-800d-4a12-b101-e7e1b6dd40f2/frame-3.png",
+        "sha256": "cef96d9eb253d3e85e17f3d6a17021be12aaaadbd1d5382a88f14e2cc764e3c9"
+      },
+      "skills": {
+        "path": "runs/game-command/49c2fc28-dcdf-461f-ac74-3c4da6bdc93b/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "d01e6e390f04a0de065514cbe0638a7a677e979af37cc778649e8fe1aa729397"
+    }
+  ],
+  "conclusion": "33/34/35 = chopping/crushing/piercing damage +amount to both range ends. 32 amt5: nothing displayed."
+}
