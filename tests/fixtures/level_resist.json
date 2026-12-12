@@ -1,0 +1,14 @@
+{
+  "capture": "runs/regen-watch/lvlres-12656.json",
+  "scope": "Slot4 hero xp-edited L1 (xp0) and L8 (xp2889): resist (2,5,4) at both levels, same as authentic L4. Level term for pierce/chop refuted. Vertas (2,2,2) and slot3 excess (10,14,10) are per-hero intrinsic constants; candidate sources refuted: level, dex, str, item intrinsics (strips), core idx31, core+8 race.",
+  "frames": {
+    "L1": {
+      "path": "runs/game-command/fb2b7a2c-1360-48a0-829e-e32724247f31/frame-3.png",
+      "sha256": "2595853c5ea61f0bf2755a784a7ba5fc5f985ee40be67deedb09d2da98d853a6"
+    },
+    "L8": {
+      "path": "runs/game-command/670c94d9-e5ca-4f4d-9397-9dc46c67de3c/frame-3.png",
+      "sha256": "3e32beaacca236d87a3336050466713d328868abd63a282253221a653881218b"
+    }
+  }
+}
