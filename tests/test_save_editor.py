@@ -138,7 +138,12 @@ class SaveEditorTest(unittest.TestCase):
         save.move_item(2, 6, 297)
         save.move_item(2, 6, 381)
         remaining = worn[:6] + worn[8:]
-        self.assertEqual(records(save.rebuild()), [bag + worn[6:8], remaining])
+        proof = json.loads((ROOT / 'tests/fixtures/slot1_editor_flags.json').read_bytes())
+        removed = []
+        for record, flags in zip(worn[6:8], reversed(proof['flags']), strict=True):
+            self.assertEqual(struct.unpack_from('<I', record, 12)[0], flags['after'])
+            removed.append(record[:12] + struct.pack('<I', flags['before']) + record[16:])
+        self.assertEqual(records(save.rebuild()), [bag + removed, remaining])
         save.move_item(1, 125, 381)
         save.move_item(1, 124, 297)
         rebuilt = save.rebuild()
@@ -148,6 +153,20 @@ class SaveEditorTest(unittest.TestCase):
         self.assertEqual(tail(rebuilt), tail(raw))
         self.assertEqual([m['appended_index'] for m in save.describe()['item_moves']],
                          [124, 125, 8, 9])
+
+    def test_occupied_clothing_cell_refuses_before_mutation(self):
+        save = save_editor.NativeSave((BASE / 'slot1.sav').read_bytes())
+        save.move_item(2, 6, 297)
+        # Model a second occupant in the saved flag word.
+        start = save._life_offset - sav.HERO_ROOT_LIFE_OFFSET
+        body = memoryview(save._world)[start:]
+        first = next(off for g, _, off, _, _ in sav._owner_records(body) if g == 2)
+        struct.pack_into('<I', body, first + 12, 0x100000)
+        before = bytes(body)
+        with self.assertRaisesRegex(sav.SavError, 'already occupied'):
+            save.move_item(1, 124, 297)
+        self.assertEqual(body, before)
+        self.assertEqual(len(save.describe()['item_moves']), 1)
 
     def test_move_refusals_preserve_world_and_log(self):
         save = save_editor.NativeSave((BASE / 'slot1.sav').read_bytes())

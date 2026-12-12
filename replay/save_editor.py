@@ -105,6 +105,8 @@ class NativeSave:
 
         Use current ordinals. Keep both groups populated: empty-group framing
         is outside the measured transfer. Move before editing modifier offsets.
+        Only torso and leg clothing have verified cell flags. Other kinds
+        move as raw records, not as a simulation of equipping.
         """
         if (type(group) is not int or group not in (1, 2)
                 or type(index) is not int or index < 0 or type(reference) is not int):
@@ -115,10 +117,13 @@ class NativeSave:
         counts = [0, 0, 0]
         headers = {}
         selected = None
+        occupied = 0
         for owner, ordinal, item, extras, count in sav._owner_records(body):
             if ordinal == 0:
                 headers[owner] = item - 8  # presence and count
             counts[owner] += 1
+            if owner == 2:
+                occupied |= struct.unpack_from('<I', body, item + 12)[0]
             end = extras + count * 0x14
             if (owner, ordinal) == (group, index):
                 selected = item, end
@@ -131,21 +136,34 @@ class NativeSave:
         if counts[group] < 2 or not counts[dest]:
             raise sav.SavError('both groups must remain populated')
 
+        # A group-only transfer applies bonuses but leaves both icons floating.
+        # See tests/fixtures/slot1_editor_flags.json (matched native reloads).
+        kind, flags = struct.unpack_from('<II', body, first + 8)
+        cell = {12: 0x100000, 14: 0x200000}.get(kind, 0)
+        if dest == 2 and occupied & cell:
+            raise sav.SavError('clothing cell already occupied')
+        updated = flags | cell if dest == 2 else flags & ~cell
+
         # Rotate only the affected span, including the worn header. The
         # backpack header and everything following the worn list stay put.
         worn = headers[2]
         if group == 1:
             body[first:end] = b''.join((body[last:end], body[first:last]))
             worn -= last - first
+            appended = end - (last - first)
         else:
             body[worn:last] = b''.join((body[first:last], body[worn:first]))
+            appended = worn
             worn += last - first
+        if updated != flags:
+            struct.pack_into('<I', body, appended + 12, updated)
         counts[group] -= 1
         counts[dest] += 1
         struct.pack_into('<I', body, headers[1] + 4, counts[1])
         struct.pack_into('<I', body, worn + 4, counts[2])
         self._moves.append(dict(group=group, index=index, reference=reference,
-                                destination=dest, appended_index=counts[dest] - 1))
+                                destination=dest, appended_index=counts[dest] - 1,
+                                cell_mask=cell, flags_before=flags, flags_after=updated))
 
     def zero_worn_mod_amounts(self, *, target=None):
         """Zero all worn amounts or one (item ordinal, extra ordinal), both zero-based."""
@@ -230,7 +248,8 @@ def main():
     parser.add_argument('--move-item', type=int, nargs=3, action='append',
                         metavar=('GROUP', 'INDEX', 'REF'),
                         help='transfer between backpack (1) and worn (2), current zero-based '
-                             'index; repeatable, before modifier edits, no equip checks')
+                             'index; updates torso/leg cell flags only, other kinds raw; '
+                             'repeatable, before modifier edits, no stat checks')
     worn = parser.add_mutually_exclusive_group()
     worn.add_argument('--zero-worn', action='store_true', help='zero all worn modifier amounts')
     worn.add_argument('--zero-worn-mod', type=int, nargs=2, metavar=('ITEM', 'EXTRA'),

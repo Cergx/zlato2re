@@ -1,0 +1,56 @@
+{
+  "capture": "runs/regen-watch/editor-load-36968.json",
+  "source_sha256": "73c2bcd26b37e8a9fd43600fc98cbc668db2beff027c610edec0d33703651429",
+  "moves": [
+    {
+      "group": 1,
+      "index": 125,
+      "reference": 381,
+      "destination": 2,
+      "appended_index": 8
+    },
+    {
+      "group": 1,
+      "index": 124,
+      "reference": 297,
+      "destination": 2,
+      "appended_index": 9
+    }
+  ],
+  "manual_fixture": "slot1_manual_equip.json",
+  "manual_sha256": "2f9ff1b087f532eca18f6ec29ffcd2668c9f50511feaa811abe5bebad5bc4d0c",
+  "control_sha256": "d67cebff73f17f94f5cef9fdc8aadead40daa1fefbb549c1d123256d3bb86bd2",
+  "corrected_sha256": "491902232d3e996792069d47e52a2368159a207a4cf1874001805ef5ef1982a6",
+  "saved": "runs/regen-watch/editor-load-36968-slot15.sav",
+  "saved_sha256": "b645a4dced07e091bf2d29c4fd5812d9aed4d21b30e776a2ffc4d635edf0e56d",
+  "frames": [
+    {
+      "path": "runs/game-command/f0b8ab0c-7763-47fb-aec9-bf379e756475/frame-5.png",
+      "sha256": "6b7dbb017ac700915dc1e9bb141c08f3ee648ae335759a1d972b22aa06647f13",
+      "matching_sheet": 0
+    },
+    {
+      "path": "runs/game-command/f6648eab-15e9-4957-973c-d0766c43075e/frame-2.png",
+      "sha256": "6b7dbb017ac700915dc1e9bb141c08f3ee648ae335759a1d972b22aa06647f13",
+      "matching_sheet": 0
+    },
+    {
+      "path": "runs/game-command/75c9e002-4b50-4d4d-823d-02ad55060410/frame-5.png",
+      "sha256": "8cea3f91c610e6e3a87997233daf843c2f8a49194fe49dc3622370a2bb97ee39",
+      "matching_sheet": 2
+    }
+  ],
+  "scope": "RL_5 restored slot10, both records in worn group. Only item +0x0c changed between loads. Empty/filled cells compared to slot1_equipment_restore sheets 0/2. Full native records differ.",
+  "flags": [
+    {
+      "index": 8,
+      "before": 3221225988,
+      "after": 3223323140
+    },
+    {
+      "index": 9,
+      "before": 1073742596,
+      "after": 1074791172
+    }
+  ]
+}
