@@ -1,0 +1,9 @@
+{
+  "capture": "runs/regen-watch/word14bolts-31280.json",
+  "scope": "Auth slot1 with worn bolts265 (kind11) swapped same-kind to 280 (kind11, word14=17, words [1,1,1,17,1,1,1]): loader accepts (contrast kind11 into kind4 record crash). Sheet damage/accuracy/crit unchanged (23-30/24-36/19-27, 90%, 4%): ammo template pairs do not feed sheet ranges and ammo requirement does not gate the primary weapon display. Word14 readout via ammo sheet is dead.",
+  "sheet_frame": {
+    "path": "runs/game-command/2eb16e5e-35bf-4b10-bb30-7015f76c3f70/frame-3.png",
+    "sha256": "67720cbc3458fa1a01f2f8e45218c8aa0e19a76ceaac037189846553d58cbfd2"
+  },
+  "conclusion": "Words14/15 remain unidentified; same-kind ammo swap is safe but unreadable on sheet."
+}

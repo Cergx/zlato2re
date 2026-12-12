@@ -1,0 +1,4 @@
+{
+  "scope": "Offline BT_HERO core dword diff slot0(Vertas)/slot1/slot2 first 400 bytes. Offset8: 7/2/1 (race/class id). Offset92: 0/15/13. Stored maxima at 296/300/304 (LIFE/ENERGY/AP) match natives. Slot2 deviations from slot1-fitted formulas: capacity -4.1, AC +1, crit +3, immunities +5 (at corrected magic base 8). Vertas (race7) also deviates capacity/ENERGY/AP by up to ~4. Hypothesis: race/class term at core offset8; single hero per race in saves, coefficients unmeasured. No port change.",
+  "conclusion": "Slot2/Vertas deviations documented as race-term candidates; slot1 (race2) sweeps remain the fitted reference."
+}
