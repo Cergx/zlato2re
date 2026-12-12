@@ -139,13 +139,18 @@ def derived_stats(effective, totals, level):
     strength, const, dex, attn, intel, wis, luck = effective
     energy_level = (0 if level >= 17 else -1 if level >= 15 else
                     -2 if level >= 10 else -4 if level >= 5 else -6)
-    magic_base = wis + (2 if wis >= 7 else 0)
+    # Magic resist base vs wisdom points (5->5, 7->8, 9->11;
+    # e54_slot2.json re-read slot2 at wis7: 8, not the old flat +2).
+    magic_base = wis + max(0, (wis - 5) // 2)
     # Immunities (immunity_sum.json): base + worn sum + extra, where
-    # extra = max(0, base-7) + (level>=10). Fits slot1 at L1-L20 and
-    # Vertas L1; elemental worn appears excluded below level 10
-    # (slot1 L1/L5 elemental 15 vs 17 predicted). Slot2 natives sit
-    # +3 above this on every immunity (unexplained, like its AC/crit).
-    immunity_extra = max(0, magic_base - 7) + (1 if level >= 10 else 0)
+    # extra = max(0, base-7 + (level>=10) + (attn>=14) - 1). The attn
+    # term is pinned by the e54 synth (attn 14->13 dropped slot1
+    # shadow/elemental 16/18 -> 15/17). Elemental worn appears
+    # excluded below level 10 (slot1 L1/L5 elemental 15 vs 17).
+    # Slot2 natives sit above this on every immunity (unexplained
+    # hero-intrinsic, like its AC/crit deviations).
+    immunity_extra = max(0, magic_base - 7 + (1 if level >= 10 else 0)
+                         + (1 if attn >= 14 else 0) - 1)
     immunities = {
         'shadow': magic_base + totals.get(46, 0) + immunity_extra,
         'elemental': (magic_base + immunity_extra

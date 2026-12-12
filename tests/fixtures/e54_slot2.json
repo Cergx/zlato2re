@@ -1,0 +1,14 @@
+{
+  "capture": "runs/regen-watch/e54-26796.json",
+  "scope": "Auth slot2 native sheet re-read (immunities 15/17/15/15, magic resists base 8 at wis7, crit 4%, AC 7) and two synth variants on auth slot1: bracelet6 row (8,1)->(54,5) and bolts265 row (52,18)->(54,5). Neither raises crit (stays 4%): effect 54 is not a crit bonus on sheet. Bracelet synth drops attn 14->13 and shadow/elemental immunities 16/18->15/17: immunity extra carries an attn>=14 term.",
+  "sheet_frame": {
+    "path": "runs/game-command/e4839311-db8a-406a-a8b1-6abdd3aa961d/frame-5.png",
+    "sha256": "94c844b4e0a473a46c594c0cfa4c2ab5646091f1f22b0e9e51f61daffa76782a"
+  },
+  "magic_base_points": {
+    "wis5": 5,
+    "wis7": 8,
+    "wis9": 11
+  },
+  "conclusion": "magic_resist_base = wis + max(0,(wis-5)//2) fits wis5/7/9 (was wis+2 flat >=7, wrong at wis7). Immunity extra = max(0, base-7 + (level>=10) + (attn>=14) - 1). Slot2 immunities still deviate (pred 10 vs native 15 at base8) - unexplained hero-intrinsic, same class as its AC/crit/capacity deviations."
+}
