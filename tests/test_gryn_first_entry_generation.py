@@ -4337,6 +4337,20 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p655l9-walk-checkpoint.json', 963, 679, 170, 'merchant',
             'nearest=L0.P655_weapontraides1@67,224 distance=6')
 
+    def test_walk_p447l9_l9_2_generated_chained(self):
+        # Second l9_2 merchant via the l9_1 anchor chain.
+        self._walk_anchor_run(
+            'l9_1', 199, 76, ['exit-select tg_exit_L9_2.scr 2596 627'],
+            'p447l9', '82 212', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L9_2.P447_Trash_Trader buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=939 x1 for 175.',
+            'Wallets: Hero 1000->825; merchant 642->817.',
+            'p447l9-walk-checkpoint.json', 825, 817, 187, 'merchant',
+            'nearest=L9_2.P447_Trash_Trader@82,212 distance=6')
+
     def test_walk_p662l4_l4_1_generated_anchor(self):
         # l4_1 fresh anchor at packaged entry L4_1_e_L4_2 (170,41):
         # the L4 cluster is isolated in the LoadArea graph, so no
