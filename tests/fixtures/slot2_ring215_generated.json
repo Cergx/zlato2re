@@ -1,0 +1,46 @@
+{
+  "capture": "runs/regen-watch/ring215gen-14980.json",
+  "manifest": "runs/20261212T145236.746123Z-input-38262e74/manifest.json",
+  "control": {
+    "sha256": "717b9fc89779649aa2d9873570d27d8bb2bb9cbb146d5f22f44293f0869596e6",
+    "zeroed": [],
+    "frame": {
+      "path": "runs/game-command/a4356998-8e00-4f38-8c67-f25748314d1a/frame-5.png",
+      "sha256": "40d716e302a9bba805b1c4ded6032a56e5484771b351df244e1354c229830b4e"
+    },
+    "ap": 32,
+    "ring_worn": false
+  },
+  "scope": "Slot2 XP15300, ring236 in bag. Control (slot2_ring_ap loads[0]): const12 fame34 life65/65 AP32. Variants zero one saved amount of worn ring215 only.",
+  "cases": [
+    {
+      "zeroed": {
+        "effect": 7,
+        "amount_before": 2
+      },
+      "constitution": 10,
+      "fame": 34,
+      "life_max": 57,
+      "frame": {
+        "path": "runs/game-command/dbf1e49d-cf68-4552-aca5-213f0bebb8e6/frame-5.png",
+        "sha256": "973c64233477a97945bb8ea6ae506a1b4b9c56a7a19b83778ab6409c0c0b6ae9"
+      },
+      "input_sha256": "928210131cf15c6feb75aeaad8e49d86e8ac9ee4a8f3240ce27d331e19410ff0"
+    },
+    {
+      "zeroed": {
+        "effect": 28,
+        "amount_before": 5
+      },
+      "constitution": 12,
+      "fame": 29,
+      "life_max": 65,
+      "frame": {
+        "path": "runs/game-command/0563ea7a-f7fe-484d-afdb-9632ba5f0981/frame-5.png",
+        "sha256": "305c26f7dce440973a0d9ea53c36dad41c843a7e67752a56682858a9b4c0925e"
+      },
+      "input_sha256": "ce907544a02e1c50dccbf05acf5ae9ae01e3d4fdf92ad87a9406a3a1cc7d8dba"
+    }
+  ],
+  "conclusion": "Generated instance rows apply: effect7 +2 constitution (and LIFE max), effect28 +5 fame. Unlike 236 intrinsic rows, saved amounts of 215 drive stats."
+}

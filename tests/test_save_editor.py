@@ -191,6 +191,15 @@ class SaveEditorTest(unittest.TestCase):
             self.assertEqual(marker['xp'], 15300)
             self.assertEqual(marker['worn_changes'], proof['loads'][3]['zeroed'])
 
+    def test_generated_ring215_rows_match_native_inputs(self):
+        proof = json.loads((ROOT / 'tests/fixtures/slot2_ring215_generated.json').read_bytes())
+        for case in proof['cases']:
+            save = save_editor.NativeSave((BASE / 'slot2.sav').read_bytes())
+            save.set_sheet_dword(8, 15300)
+            row = 0 if case['zeroed']['effect'] == 7 else 1
+            save.zero_worn_mod_amounts(target=(1, row))
+            self.assertEqual(hashlib.sha256(save.rebuild()).hexdigest(), case['input_sha256'])
+
     def test_accessory_transfers_match_loaded_native_inputs(self):
         proof = json.loads((ROOT / 'tests/fixtures/accessory_from_bag.json').read_bytes())
         low, below, threshold, bracelets = proof['loads']
