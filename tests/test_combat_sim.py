@@ -99,6 +99,21 @@ class CombatSimTest(unittest.TestCase):
                       'tech', '').startswith('BLT_')}
         self.assertEqual(set(BOLT_UIDS), census)
 
+    def test_worn_ammo_spends_before_backpack(self):
+        # Same-session slot1 capture: worn BLT stack 50->49 on one
+        # crossbow shot; backpack stacks of uid 922 untouched.
+        from replay.combat_sim import BOLT_UIDS, worn_first_ammo
+        worn = ((9, 922, 50), (4, 702, 1))
+        backpack = ((9, 922, 50), (9, 922, 50), (9, 922, 44),
+                    (18, 812, 64846))
+        stacks = worn_first_ammo(worn, backpack, BOLT_UIDS)
+        self.assertEqual(stacks, ((922, 50), (922, 50), (922, 50),
+                                  (922, 44)))
+        result = simulate_battle(1, max_rounds=1,
+                                 zem_ammo=((922, 1),) + stacks[1:])
+        self.assertEqual(result['ammo_left']['zem'],
+                         ((922, 0), (922, 50), (922, 50), (922, 44)))
+
     def test_zem_ammo_depletes_and_refuses(self):
         result = simulate_battle(1, zem_ammo=((924, 1),))
         zem_shots = [e for e in result['events'] if e.get('src') == 'zem']

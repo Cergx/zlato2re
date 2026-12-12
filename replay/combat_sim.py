@@ -74,6 +74,22 @@ def _ilon_hero_strike(rng: random.Random) -> tuple[bool, int, bool]:
     return True, out.event[3], out.crit
 
 
+def worn_first_ammo(worn, backpack, quiver):
+    """(uid, amount) stacks in native spend order: worn before backpack.
+
+    ``worn``/``backpack`` are (kind, uid, amount) records as returned by
+    save_reader.load_hero_worn / load_hero_wallet items. Same-session
+    capture (slot1, pid1752): one crossbow shot decremented only the
+    worn BLT_1_0_5 stack (runtime key 129, 50->49) while backpack
+    stacks of the same uid (keys 94/95 x50, 106 x44) stayed unchanged.
+    """
+    stacks = []
+    for _kind, uid, amount in tuple(worn) + tuple(backpack):
+        if uid in quiver and amount > 0:
+            stacks.append((uid, amount))
+    return tuple(stacks)
+
+
 def simulate_battle(seed: int, max_rounds: int = 60,
                     hero_ammo: tuple[tuple[int, int], ...] = ((919, 50),
                                                               (920, 50)),
@@ -83,8 +99,9 @@ def simulate_battle(seed: int, max_rounds: int = 60,
 
     Hero fires arrows from explicit (uid, count) stacks in order
     (slot1: 919x50 + 920x50); Zemfira fires bolts (slot1: 924x50).
-    At zero the shot is skipped ([INFERENCE] no-ammo behavior;
-    native refusal unobserved).
+    Stacks are spent in the order given; pass worn stacks first via
+    worn_first_ammo. At zero the shot is skipped ([INFERENCE] no-ammo
+    behavior; native refusal unobserved).
     """
     rng = random.Random(seed)
     life = dict(MAX_LIFE)
@@ -133,4 +150,6 @@ def simulate_battle(seed: int, max_rounds: int = 60,
         if outcome != 'undecided':
             break
     return {'outcome': outcome, 'rounds': rnd, 'life': life,
-            'events': events}
+            'events': events,
+            'ammo_left': {src: tuple((uid, left) for uid, left in stacks)
+                          for src, stacks in ammo.items()}}
