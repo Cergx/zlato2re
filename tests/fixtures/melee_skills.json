@@ -1,0 +1,35 @@
+{
+  "capture": "runs/regen-watch/melee-18616.json",
+  "manifest": "runs/20261212T194604.793305Z-input-f592c2ff/manifest.json",
+  "cleanup": "TIMED_OUT at 600s during idx21 load; reset clean. Two prior toast recoveries (ShellExperienceHost terminated).",
+  "scope": "Slot10 base with weapon632. Sheet dword sets read via skills page.",
+  "identified": {
+    "dword18": "\u0414\u0440\u043e\u0431\u044f\u0449\u0435\u0435 (crushing)",
+    "dword19": "\u041f\u043e\u0441\u043e\u0445\u0438 (staves)",
+    "dword20": "\u0421\u0442\u0440\u0435\u043b\u043a\u043e\u0432\u043e\u0435 (ranged)",
+    "dword31": "\u0417\u043d\u0430\u0445\u0430\u0440\u0441\u0442\u0432\u043e (healing)",
+    "dword35": "\u0418\u0441\u043a\u0443\u0441\u0441\u0442\u0432\u043e \u0431\u043e\u044f (art of war)"
+  },
+  "excluded": {
+    "dword27": "not art/trade/healing (zeroing changed nothing displayed)"
+  },
+  "frames": {
+    "idx31_zero": {
+      "path": "runs/game-command/cebff2a2-adba-4105-94dc-f308f73e5108/frame-3.png",
+      "sha256": "cc22c9adf70f6c0609b9a0255ab98b7179924026e17d4abef8def26bf2bd966c"
+    },
+    "idx35_zero": {
+      "path": "runs/game-command/eebef205-2a00-4c80-a560-e558d1eb4abc/frame-3.png",
+      "sha256": "beaafaf0fd0e573eb9f8e85c2f24a313c93cb285020ac667e9437f3d41ecc2e9"
+    },
+    "idx18_10": {
+      "path": "runs/game-command/ce917859-e7db-4e10-a318-e8191e567fa8/frame-3.png",
+      "sha256": "528e935f6ebea3db33a32b78a86254e29c9e518fed3b648e07cb45274e29ab04"
+    },
+    "idx19_10": {
+      "path": "runs/game-command/bbf255c7-d3f0-403c-a755-28297c380341/frame-5.png",
+      "sha256": "8774c699aff147af76d24042539c9a3cd08d56a75275339c0783367850aca39e"
+    }
+  },
+  "conclusion": "Art of war 5->0 does not change 632 pierce damage (21-38 both). Spear (\u041a\u043e\u043f\u044c\u044f) dword among 21-24 untested (session timed out)."
+}
