@@ -1,0 +1,9 @@
+{
+  "capture": "runs/regen-watch/melee-30632.json",
+  "scope": "Auth slot2 (L14) with bag melee 541 (kind0, ends crush0/hack7-11/pierce6-13, str req13) moved to worn and 742 moved to bag. Str8: sheet inactive (1-9, acc62) - strength gate. Str sheet20: ranges 0 / 7-16 / 9-13, acc82 (=hit75+7 melee branch fits). Ends fit no single round(t*f): pierce(6,13)->(7,16) and chop(7,11)->(9,13) under sheet order crush/pierce/chop; diffs +1/+3/+2/+2 suggest melee factor ~1.15-1.2 at L14 or strength-scaled term, unlike ranged 0.79 tier. Melee at L20 fitted 0.72 previously (melee_weapons).",
+  "sheet_frame": {
+    "path": "runs/game-command/950a1f86-75cb-43b9-8e61-b417c9cb8877/frame-5.png",
+    "sha256": "62dbab9aca6670ed28f6a65bc146503617ab8a162c8cf87d8be689643d0e0024"
+  },
+  "conclusion": "Melee damage factor at L14 unresolved (approx 1.2x or str term); port melee branch (0.72 tier factor, skill0) will mispredict low-level melee. Documented, no port change."
+}
