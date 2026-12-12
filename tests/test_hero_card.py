@@ -8,7 +8,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from automation.host_paths import resolve_host_path
 from save_reader import load_world
-from replay.hero_card import hero_card
+from replay.hero_card import effective_stats, hero_card
 
 
 def card_of(slot):
@@ -20,18 +20,36 @@ class CardTests(unittest.TestCase):
     def test_vertas_card(self):
         self.assertEqual(card_of('slot0.sav'), {
             'name': 'Вертас', 'level': 1, 'xp': 0, 'xppts': 300,
-            'stats': (5, 5, 5, 5, 5, 5, 5), 'grid': (279, 71),
+            'stats': (5, 5, 5, 5, 5, 5, 5), 'effective_stats': (5, 5, 5, 5, 5, 5, 5),
+            'grid': (279, 71),
             'date': (1124, 5, 11), 'time': (6, 52), 'combat': False,
             'worn': ()})
 
     def test_cergx_card(self):
         self.assertEqual(card_of('slot1.sav'), {
             'name': 'Cergx', 'level': 20, 'xp': 19389, 'xppts': 91,
-            'stats': (8, 11, 20, 13, 9, 7, 11), 'grid': (56, 86),
+            'stats': (8, 11, 20, 13, 9, 7, 11),
+            'effective_stats': (8, 15, 22, 14, 11, 9, 11), 'grid': (56, 86),
             'date': (1125, 9, 11), 'time': (21, 5), 'combat': True,
             'worn': ((11, 265, 1), (17, 233, 1), (15, 6, 1), (16, 155, 1),
                      (4, 702, 1), (9, 922, 50), (12, 297, 1), (14, 381, 1),
                      (17, 236, 1), (15, 76, 1))})
+
+
+class EffectiveStatsTests(unittest.TestCase):
+    def test_template_rows_replace_saved_for_accessories(self):
+        worn = ((17, 236, ((27, 0),)), (17, 215, ((7, 2),)),
+                (12, 297, ((9, 2),)), (15, 76, ((11, 0),)))
+        templates = {236: ((27, 3),), 76: ((11, 2),)}
+        stats = effective_stats((8, 11, 20, 13, 9, 7, 11), worn,
+                                template_rows_of=lambda ref: templates.get(ref))
+        self.assertEqual(stats, (8, 13, 22, 13, 9, 9, 11))
+
+    def test_unmapped_effects_ignored(self):
+        worn = ((16, 155, ((18, 6), (45, 8), (28, 7))),)
+        self.assertEqual(effective_stats((1, 2, 3, 4, 5, 6, 7), worn,
+                                         template_rows_of=lambda ref: None),
+                         (1, 2, 3, 4, 5, 6, 7))
 
 
 if __name__ == '__main__':

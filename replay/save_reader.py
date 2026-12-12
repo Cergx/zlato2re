@@ -259,6 +259,24 @@ def load_hero_worn(world):
     return worn
 
 
+def load_hero_worn_mods(world):
+    """Worn (kind, reference, ((effect, amount), ...)) in saved container order."""
+    try:
+        _length, body = load_hero(world)
+    except struct.error as exc:
+        raise SavError('BT_HERO header is truncated') from exc
+    worn = []
+    for group, _, off, extras, count in _owner_records(body):
+        if group != 2:
+            continue
+        worn.append((
+            struct.unpack_from('<I', body, off + 8)[0],
+            struct.unpack_from('<I', body, off + 0xa8)[0],
+            tuple(struct.unpack_from('<Ii', body, extras + row * 0x14)
+                  for row in range(count))))
+    return tuple(worn)
+
+
 def load_hero_inventory(world):
     """Return (wallet, worn records) from one walk of the root owner groups."""
     wallet, worn = _load_hero_owner_items(world, (1, 2))

@@ -1,0 +1,16 @@
+{
+  "capture": "runs/regen-watch/eff11-36980.json",
+  "manifest": "runs/20261212T150513.868862Z-input-ade4d860/manifest.json",
+  "scope": "Slot1 zero saved (11,2) of bracelet76 (worn idx9 row2).",
+  "frame": {
+    "path": "runs/game-command/bf80e694-374d-49cf-a4c7-d75c9f2b19ec/frame-5.png",
+    "sha256": "5cdb3d21516f4a04a3da31750f90b6db8d279ca174cf2959afa79df920fe2018"
+  },
+  "input_sha256": "0c7e02bdea2e3ed2921ccde89be624e69bfd4fe92ec06c6dbe476299b162b8c6",
+  "observed": {
+    "wisdom": 9,
+    "intellect": 11,
+    "energy_max": 50
+  },
+  "conclusion": "Saved e11 amount ignored like other bracelet76 template rows; wisdom +2 comes from 76.itm intrinsic row (11,2,65,0)."
+}

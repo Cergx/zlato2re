@@ -7,13 +7,46 @@ Grounded on both live sheets: Vertas lv1 (XP 0, pts 300, all-5s,
 8/11/20/13/9/7/11, 56,86, 11.09.1125 21:05, combat). Fame, derived AC
 and equipment bonuses are sheet-only (not stored) and stay out. Worn items
 retain kind, template reference and amount; they are not assigned to UI slots.
+Effective stats add proven attribute effects (7 const, 8 attn, 9 dex,
+10 int, 11 wis) from worn rows: rings/bracelets (kinds 15/17) use their
+template rows when non-empty, else saved rows; other kinds use saved rows.
 """
 from __future__ import annotations
 
 from replay.hero_core import parse_hero_core
 from replay.save_info import current_date, is_combat_save, parse_bt_info, save_time
-from replay.save_reader import load_hero_worn
+from replay.item_stats import load_item_stats
+from replay.save_reader import load_hero_worn, load_hero_worn_mods
 from replay.xp_level import xp_to_level
+
+
+# effect -> sheet-order stat index (str, const, dex, attn, int, wis, luck);
+# each pinned by a one-dword native zeroing experiment (see RE_TASKS row 2).
+_EFFECT_STAT = {7: 1, 8: 3, 9: 2, 10: 4, 11: 5}
+
+
+def _template_rows(reference):
+    try:
+        rows = load_item_stats(reference)['template_mods']
+    except (KeyError, OSError, ValueError):
+        return None
+    if not rows:
+        return None
+    return tuple((effect, amount) for effect, amount, _flags, _zero in rows)
+
+
+def effective_stats(stats, worn_mods, template_rows_of=_template_rows):
+    """Base stats plus worn attribute effects (see module docstring)."""
+    out = list(stats)
+    for kind, reference, saved in worn_mods:
+        rows = saved
+        if kind in (15, 17):
+            rows = template_rows_of(reference) or saved
+        for effect, amount in rows:
+            index = _EFFECT_STAT.get(effect)
+            if index is not None:
+                out[index] += amount
+    return tuple(out)
 
 
 def hero_card(world: bytes) -> dict:
@@ -26,6 +59,7 @@ def hero_card(world: bytes) -> dict:
         'xp': core['xp'],
         'xppts': core['xppts'],
         'stats': core['stats'],
+        'effective_stats': effective_stats(core['stats'], load_hero_worn_mods(world)),
         'grid': core['grid'],
         'date': current_date(info),
         'time': save_time(info),
