@@ -1496,6 +1496,44 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertEqual(final['script_owners'], before['script_owners'])
 
 
+    def _write_palace_cave(self, saved_path):
+        import subprocess
+
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        setup = [
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'go L10_2_1.P251_King', 'open',
+            'choose 1', 'choose 1', 'choose 2', 'choose 1',
+            'choose 1', 'choose 2', 'choose 1', 'choose 1',
+            'exit-select tg_exit_L21_2.scr 417 1644',
+            'walk 0 1 1', 'save ' + saved_path, 'quit',
+        ]
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', paid_path], cwd=ROOT,
+            input='\n'.join(setup) + '\n', capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertNotIn('Refused:', run.stdout)
+        self.assertIn('Saved %d bytes to %s' % (os.path.getsize(saved_path), saved_path),
+                      run.stdout)
+        return run
+
+    def _c353_input(self):
+        import tempfile
+
+        folder = tempfile.mkdtemp(dir=os.path.join(ROOT, 'runs'))
+        path = os.path.join(folder, 'c353-palace-cave.journey')
+        self._write_palace_cave(path)
+        with open(path, 'rb') as stream:
+            payload = stream.read()
+        document = json.loads(payload)
+        self.assertEqual(document['schema'], 23)
+        self.assertEqual(document['resource_sha256'][r'Saves\slot1.sav'],
+                         'a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c')
+        return path, payload
+
     def test_palace_cave_checkpoint_cli(self):
         import subprocess
 
@@ -1531,18 +1569,7 @@ class TestPalaceWalk(unittest.TestCase):
                 argv, cwd=ROOT, input='\n'.join(commands) + '\n',
                 capture_output=True, text=True, timeout=300)
 
-        setup = [
-            'travel l10_2 tg_exit_L10_2.scr',
-            'exit-select tg_exit_L10_2_1.scr 426 472',
-            'go L10_2_1.P251_King', 'open',
-            'choose 1', 'choose 1', 'choose 2', 'choose 1',
-            'choose 1', 'choose 2', 'choose 1', 'choose 1',
-            'exit-select tg_exit_L21_2.scr 417 1644',
-            'walk 0 1 1', 'save ' + saved_path, 'quit',
-        ]
-        setup_run = run(setup)
-        self.assertEqual(setup_run.returncode, 0, setup_run.stderr)
-        self.assertIn('Saved ', setup_run.stdout)
+        setup_run = self._write_palace_cave(saved_path)
         with open(saved_path, 'rb') as stream:
             saved_bytes = stream.read()
         saved_sha = hashlib.sha256(saved_bytes).hexdigest()
@@ -1727,12 +1754,7 @@ class TestPalaceWalk(unittest.TestCase):
 
     def test_c353_cave_exit_go_active_mask_fault_retry_and_commander(self):
         """C353: active mask arrival, walked refusal, same-child retry, return."""
-        paid_path = 'runs/iteration2235-c349/c349-palace-cave.journey'
-        with open(paid_path, 'rb') as stream:
-            paid_bytes = stream.read()
-        self.assertEqual(
-            hashlib.sha256(paid_bytes).hexdigest(),
-            'd77889d89cd57d4876eb0e2894038e2b5a383cfe0d1b84a00ed8549a31fbbbee')
+        paid_path, paid_bytes = self._c353_input()
         session = placed_terminal.PlacedTerminalSession('l21_2', (325, 322))
         session.walk_load_palace_cave_position(paid_path, startup=True)
         before = {
@@ -1897,12 +1919,7 @@ class TestPalaceWalk(unittest.TestCase):
 
     def test_c353_cave_exit_go_destination_fault_retry(self):
         """C353: post-walk destination failure reports the real stopped point."""
-        paid_path = 'runs/iteration2235-c349/c349-palace-cave.journey'
-        with open(paid_path, 'rb') as stream:
-            paid_bytes = stream.read()
-        self.assertEqual(
-            hashlib.sha256(paid_bytes).hexdigest(),
-            'd77889d89cd57d4876eb0e2894038e2b5a383cfe0d1b84a00ed8549a31fbbbee')
+        paid_path, paid_bytes = self._c353_input()
         session = placed_terminal.PlacedTerminalSession('l21_2', (325, 322))
         session.walk_load_palace_cave_position(paid_path, startup=True)
         before = {

@@ -135,6 +135,19 @@ def walk_target_supported(source_level, script_name, target_level):
             in WALK_EDGE_DESTINATIONS)
 
 
+def _with_checkpoint_source(load):
+    """Use the same bounded payload for source selection and walker validation."""
+    from functools import wraps
+
+    @wraps(load)
+    def bound(self, path, payload=None, *args, **kwargs):
+        if payload is None:
+            payload = placed_checkpoint.read_payload(path)
+        with self._checkpoint_source(payload):
+            return load(self, path, payload, *args, **kwargs)
+    return bound
+
+
 class PlacedTerminalSession(PlacedSession):
     """Line consumer with an unconditional Tk-import refusal."""
 
@@ -483,6 +496,7 @@ class PlacedTerminalSession(PlacedSession):
     def _prepare_calculated_close(self, view, requests, previous=None):
         supported = {RS_STORYLINE_ENABLE, RS_STAGE_ENABLE, RS_STAGE_COMPLETE,
                      D_QUEST_COMPLETE}
+        replay_from_start = previous == []
         previous = self.quest_requests if previous is None else previous
         if requests[:len(previous)] != previous:
             raise PlacedSessionRefused(
@@ -497,8 +511,10 @@ class PlacedTerminalSession(PlacedSession):
                 or request.get('command_id') not in supported
                 for request in delta):
             return None
-        base_quests = self.calculated_quests or QuestRegistrations()
-        base_diary = self.calculated_diary or DiaryRegistrations()
+        base_quests = (QuestRegistrations() if replay_from_start
+                       else self.calculated_quests or QuestRegistrations())
+        base_diary = (DiaryRegistrations() if replay_from_start
+                      else self.calculated_diary or DiaryRegistrations())
         try:
             catalog = QuestCatalog.from_pak(
                 Pak(os.path.join(pak_data_dir(), 'sdb.pak')))
@@ -512,6 +528,23 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'calculated diary preparation refused: %s' % exc) from exc
         return quests, diary, rows
+
+    def _commander_registration(self, quests, requests):
+        # Stage-first P251 requests install a server root, not a diary header.
+        # Replay against an empty ledger, never the state being replaced.
+        if quests is None:
+            return None, None, ()
+        prepared = self._prepare_calculated_close(None, requests, previous=[])
+        if prepared is None or prepared[0] != quests:
+            raise PlacedSessionRefused('installed quests do not match the P251 requests')
+        return quests, prepared[1], prepared[2]
+
+    def _commander_save_quests(self):
+        quests, diary, rows = self._commander_registration(
+            self.calculated_quests, self.quest_requests)
+        if (diary, rows) != (self.calculated_diary, self.calculated_diary_rows):
+            raise PlacedSessionRefused('installed diary does not match the P251 requests')
+        return quests
 
     def _install_calculated_close(self, prepared):
         if prepared is None:
@@ -547,9 +580,8 @@ class PlacedTerminalSession(PlacedSession):
 
     def resume(self, *args, **kwargs):
         self._loaded_farewell = False
-        self._loaded_post_8390 = False
         result = super().resume(*args, **kwargs)
-        if not self._loaded_farewell and not self._loaded_post_8390:
+        if not self._loaded_farewell:
             self.calculated_quests = None
             self.calculated_diary = None
             self.calculated_diary_rows = ()
@@ -2063,6 +2095,7 @@ class PlacedTerminalSession(PlacedSession):
             evaluation_digest=self.owner_evaluation_digest(),
             items_pak=items, sdb_pak=sdb)
 
+    @_with_checkpoint_source
     def walk_load_position(self, path, payload=None):
         """Decode schema 12/15 and install exact XY only after full preparation.
 
@@ -2464,6 +2497,7 @@ class PlacedTerminalSession(PlacedSession):
             items_pak=items, sdb_pak=sdb,
             requests=self.quest_requests, diary=diary)
 
+    @_with_checkpoint_source
     def walk_load_guardian_position(self, path, payload=None):
         if self.view is not None:
             raise PlacedSessionRefused(
@@ -2834,6 +2868,7 @@ class PlacedTerminalSession(PlacedSession):
             self.owner_evaluation_digest(), items, sdb,
             script_owners=self.script_owners)
 
+    @_with_checkpoint_source
     def walk_load_l10_5_position(self, path, payload=None, startup=False):
         """Install the bounded l10_5 closed visit after preparing its scene."""
         if self.view is not None:
@@ -2966,6 +3001,7 @@ class PlacedTerminalSession(PlacedSession):
             self.owner_evaluation_digest(), items, sdb,
             script_owners=script_owners)
 
+    @_with_checkpoint_source
     def walk_load_l21_2_position(self, path, payload=None, startup=False):
         """Install the closed cave visit after preparing l21_2 and its origin."""
         if self.view is not None:
@@ -3110,6 +3146,7 @@ class PlacedTerminalSession(PlacedSession):
             self.owner_evaluation_digest(), items, sdb,
             script_owners=self.script_owners)
 
+    @_with_checkpoint_source
     def walk_load_palace_cave_position(self, path, payload=None, startup=False):
         """Install the saved walked palace cave XY and ordered P251 requests."""
         if self.view is not None:
@@ -3219,10 +3256,7 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'the commander close save requires L10_1_e_L10_5 at the '
                 'exact reached capital entry')
-        if (getattr(self, 'calculated_quests', None) is not None
-                or getattr(self, 'calculated_diary', None) is not None):
-            raise PlacedSessionRefused(
-                'the commander close checkpoint cannot carry installed quests')
+        quests = self._commander_save_quests()
         try:
             placed_checkpoint.commander_close_state(
                 self.committed, self.hero_owner, self.script_owners,
@@ -3243,12 +3277,14 @@ class PlacedTerminalSession(PlacedSession):
                   'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
         items, sdb = self._owner_paks()
         blobs = self.commander_close_resource_blobs(identity)
+        blobs.update(self.save_blobs(self.area_key))
         return placed_checkpoint.save_commander_close_checkpoint(
             target, identity, self.committed, self.hero_owner, walker,
             origin, self.quest_requests, blobs, self.session_values(),
             self.owner_evaluation_digest(), items, sdb,
-            script_owners=self.script_owners)
+            script_owners=self.script_owners, calculated_quests=quests)
 
+    @_with_checkpoint_source
     def walk_load_commander_close_position(self, path, payload=None,
                                            startup=False):
         """Install the exact post-7651 XY, requests and paid state."""
@@ -3279,6 +3315,7 @@ class PlacedTerminalSession(PlacedSession):
                 'capital boundary nor a fresh capital launch')
         items, sdb = self._owner_paks()
         blobs = self.commander_close_resource_blobs(identity)
+        self._bind_commander_save(blobs, payload)
         try:
             committed, owner, script_owners, requests, walker, stored_origin = (
                 placed_checkpoint.decode_commander_close_checkpoint(
@@ -3287,6 +3324,7 @@ class PlacedTerminalSession(PlacedSession):
         except placed_checkpoint.PlacedCheckpointError as exc:
             raise PlacedSessionRefused(
                 'commander close checkpoint refused: %s' % exc) from exc
+        registration = self._commander_registration(stored['calculated_quests'], requests)
         from scene_render import Player as _Player, load_scene
         scene = self.walk_scene if at_capital else load_scene(
             self.levels, 'l10_1', self.levels, self.scripts, None)
@@ -3313,9 +3351,7 @@ class PlacedTerminalSession(PlacedSession):
         self.committed = committed
         self.script_owners = dict(script_owners)
         self.quest_requests = [dict(request) for request in requests]
-        self.calculated_quests = None
-        self.calculated_diary = None
-        self.calculated_diary_rows = ()
+        self._install_calculated_close(registration)
         self.checkpoint_path = path
         self.resumed = True
         self.closed_view = None
@@ -3390,6 +3426,7 @@ class PlacedTerminalSession(PlacedSession):
             self.owner_evaluation_digest(), items, sdb,
             script_owners=self.script_owners)
 
+    @_with_checkpoint_source
     def walk_load_post_7651_position(self, path, payload=None,
                                      startup=False):
         """Install the exact post-7651 walker, requests and paid state."""
@@ -3528,6 +3565,7 @@ class PlacedTerminalSession(PlacedSession):
             self.owner_evaluation_digest(), items, sdb,
             script_owners=self.script_owners)
 
+    @_with_checkpoint_source
     def walk_load_post_audience_position(self, path, payload=None,
                                          startup=False):
         """Install the exact post-audience cave XY, requests and paid state."""
@@ -3643,11 +3681,7 @@ class PlacedTerminalSession(PlacedSession):
         else:
             terminal_reply = None
             branch = self.last_reply
-        installed = (getattr(self, 'calculated_quests', None) is not None
-                     or getattr(self, 'calculated_diary', None) is not None)
-        if installed and getattr(self, 'calculated_quests', None) is None:
-            raise PlacedSessionRefused(
-                'the post-8390 checkpoint cannot carry installed quests')
+        quests = self._commander_save_quests()
         try:
             placed_checkpoint.post_8390_state(
                 self.committed, self.hero_owner, self.script_owners,
@@ -3668,14 +3702,21 @@ class PlacedTerminalSession(PlacedSession):
                   'start': list(origin['start']), 'x': x, 'y': y, 'step': 12}
         items, sdb = self._owner_paks()
         blobs = self.commander_reward_resource_blobs(identity)
+        blobs.update(self.save_blobs(self.area_key))
         return placed_checkpoint.save_post_8390_checkpoint(
             target, identity, branch, self.committed, self.hero_owner,
             walker, origin, self.quest_requests, blobs, self.session_values(),
             self.owner_evaluation_digest(), items, sdb,
             script_owners=self.script_owners,
             terminal_reply=terminal_reply,
-            calculated_quests=getattr(self, 'calculated_quests', None))
+            calculated_quests=quests)
 
+    def _bind_commander_save(self, blobs, payload):
+        # Originally schemas 25/26 fingerprinted only packaged resources.
+        if 'Saves\\' + self.source_snapshot['file_name'] in placed_checkpoint.checkpoint_resources(payload):
+            blobs.update(self.save_blobs(self.area_key))
+
+    @_with_checkpoint_source
     def walk_load_post_8390_position(self, path, payload=None, startup=False):
         """Install the exact dismissed branch, owner and Restart boundary."""
         if self.view is not None:
@@ -3702,6 +3743,7 @@ class PlacedTerminalSession(PlacedSession):
                 'boundary nor a fresh capital launch')
         items, sdb = self._owner_paks()
         blobs = self.commander_reward_resource_blobs(identity)
+        self._bind_commander_save(blobs, payload)
         expected_branch = (
             self.last_reply if at_capital
             and self.last_reply in placed_checkpoint.POST_8390_BRANCHES
@@ -3715,6 +3757,7 @@ class PlacedTerminalSession(PlacedSession):
         except placed_checkpoint.PlacedCheckpointError as exc:
             raise PlacedSessionRefused(
                 'post-8390 checkpoint refused: %s' % exc) from exc
+        registration = self._commander_registration(stored['calculated_quests'], requests)
         x, y = walker['x'], walker['y']
         from scene_render import Player as _Player, load_scene
         if at_capital:
@@ -3744,21 +3787,7 @@ class PlacedTerminalSession(PlacedSession):
         self.committed = committed
         self.script_owners = dict(script_owners)
         self.quest_requests = [dict(request) for request in requests]
-        restored_quests = placed_checkpoint.read_post_8390_calculated_quests(
-            payload)
-        if restored_quests is not None:
-            from quest_registration import DiaryRegistrations, QuestCatalog
-            self.calculated_quests = restored_quests
-            self.calculated_diary = DiaryRegistrations(restored_quests.roots)
-            catalog = QuestCatalog.from_pak(sdb)
-            self.calculated_diary_rows = (
-                self.calculated_diary.storyline_rows(catalog)
-                if restored_quests.roots else ())
-            self._loaded_post_8390 = True
-        else:
-            self.calculated_quests = None
-            self.calculated_diary = None
-            self.calculated_diary_rows = ()
+        self._install_calculated_close(registration)
         self.checkpoint_path = path
         self.resumed = True
         self.closed_view = None
@@ -3867,6 +3896,7 @@ class PlacedTerminalSession(PlacedSession):
             self.session_values(), self.owner_evaluation_digest(), items, sdb,
             script_owners=script_owners)
 
+    @_with_checkpoint_source
     def walk_load_cave_returned_commander_position(self, path, payload=None,
                                                    startup=False):
         """Install the closed scalar2 Commander state reached via l10_5."""
@@ -3992,6 +4022,7 @@ class PlacedTerminalSession(PlacedSession):
             self.session_values(), self.owner_evaluation_digest(),
             items, sdb, script_owners=script_owners)
 
+    @_with_checkpoint_source
     def walk_load_returned_commander_position(self, path, payload=None,
                                               startup=False):
         """Decode and install the earned returned commander state."""
@@ -4049,6 +4080,7 @@ class PlacedTerminalSession(PlacedSession):
         self.delivery = DialogueDelivery(self.delivery.generation, False)
         return committed
 
+    @_with_checkpoint_source
     def walk_load_returned_journey_position(self, path, payload=None):
         """Decode the earned L1_2_e_L1_1 return and install it."""
         if self.view is not None:
@@ -4159,6 +4191,7 @@ class PlacedTerminalSession(PlacedSession):
         self._journey_origin_start = tuple(stored_origin['start'])
         return committed
 
+    @_with_checkpoint_source
     def walk_load_journey_position(self, path, payload=None):
         """Decode schema16 and install exact destination only after preparation."""
         if self.view is not None:

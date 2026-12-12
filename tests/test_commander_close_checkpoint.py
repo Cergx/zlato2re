@@ -63,6 +63,8 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
             session.session_values(), session.owner_evaluation_digest(),
             items, sdb, session.script_owners)
         read = pc.read_commander_close_identity(payload)
+        self.assertNotIn('calculated_quests', json.loads(payload))
+        self.assertIsNone(read['calculated_quests'])
         self.assertEqual(read['walker'], pc.COMMANDER_CLOSE_WALKER | {
             'level': 'l10_1', 'target': [14, 142]})
         decoded = pc.decode_commander_close_checkpoint(
@@ -155,6 +157,17 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
                 if '{"identity"' in line]
         self.assertTrue(rows)
         first, last = rows[0], rows[-1]
+        writer, = [json.loads(line[line.index('{"identity"'):])
+                   for line in run.stdout.splitlines() if '{"identity"' in line]
+        quests = writer['calculated_quest_registration']
+        self.assertEqual([(r['key'], r['children']) for r in quests['roots']],
+                         [(48, [56])])
+        self.assertEqual(json.loads(payload)['calculated_quests'], quests)
+        self.assertEqual(writer['calculated_diary'], {'roots': [], 'pending': []})
+        for row in rows:
+            self.assertEqual(row['calculated_quest_registration'], quests)
+            self.assertEqual(row['calculated_diary'], writer['calculated_diary'])
+            self.assertEqual(row['source_snapshot'], writer['source_snapshot'])
         self.assertEqual(first['walker']['x'], 2454)
         self.assertEqual(first['walker']['y'], 1186)
         self.assertEqual(first['committed_overrides'], pc.COMMANDER_COMMITTED)

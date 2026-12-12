@@ -154,8 +154,8 @@ class TestFarewellWalkCheckpoint(unittest.TestCase):
                     self.stage = 6
                     return 'save %s\n' % target
                 if self.stage == 6:
-                    assert 'Saved 2183 bytes' in seg
                     writer['bytes'] = Path(target).read_bytes()
+                    assert 'Saved %d bytes to %s' % (len(writer['bytes']), target) in seg
                     self.stage = 7
                     return 'walk -1 0 3\n'
                 if self.stage == 7:

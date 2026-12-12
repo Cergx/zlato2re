@@ -29,6 +29,41 @@ ROUTE = [
 
 
 class TestPost8390Checkpoint(unittest.TestCase):
+    def test_paid_resume_uses_fingerprinted_slot_for_evaluation(self):
+        import hashlib
+        from pathlib import Path
+        from automation.host_paths import resolve_host_path
+        from date_epoch import day_night
+        from save_reader import load_info_clock, load_vars, load_world
+        from placed_session import PlacedSessionRefused
+
+        member = r'Saves\slot1.sav'
+        paid = Path(ROOT, PAID_PATH).read_bytes()
+        doc = json.loads(paid)
+        base = Path(ROOT, 'runtime/disposable/base/game/Saves/slot1.sav').read_bytes()
+        current = (resolve_host_path('authoritative_zlato2') / 'Saves' / 'slot1.sav').read_bytes()
+        digest = hashlib.sha256(base).hexdigest()
+        self.assertEqual(doc['resource_sha256'][member], digest)
+        self.assertNotEqual(hashlib.sha256(current).hexdigest(), digest)
+        world = load_world(base)[1]
+        clock = load_info_clock(world)
+        current_clock = load_info_clock(load_world(current)[1])
+        self.assertNotEqual(day_night(*clock[4:7]), day_night(*current_clock[4:7]))
+
+        session = PlacedTerminalSession('l10_1', (210, 125))
+        before = session.source_snapshot, session.rows, session.counts, session.session
+        bad = next(key for key in doc['resource_sha256'] if key != member)
+        doc['resource_sha256'][bad] = '0' * 64
+        with self.assertRaisesRegex(PlacedSessionRefused, 'resource identity'):
+            session.resume(PAID_PATH, payload=json.dumps(doc).encode())
+        self.assertEqual(before, (session.source_snapshot, session.rows,
+                                  session.counts, session.session))
+        session.resume(PAID_PATH, payload=paid)
+        self.assertEqual(session.source_snapshot['identity'], digest)
+        self.assertEqual(session.save_blobs('RL_5')[member], base)
+        self.assertEqual(session.rows, load_vars(world)[1])
+        self.assertEqual(session.session['day_night'], day_night(*clock[4:7]))
+
     def _earned(self, branch):
         choice = {7634: 1, 7635: 2}[branch]
         session = PlacedTerminalSession('l10_1', (210, 125))
@@ -114,6 +149,10 @@ class TestPost8390Checkpoint(unittest.TestCase):
         out_dir = os.path.join(ROOT, 'runs', 'iteration2367-c384')
         os.makedirs(out_dir, exist_ok=True)
         paths = {}
+        written = {}
+        earned = {}
+        with open(PAID_PATH, 'rb') as stream:
+            slot = json.load(stream)['resource_sha256'][r'Saves\slot1.sav']
 
         def run(checkpoint, commands):
             return subprocess.run(
@@ -127,12 +166,23 @@ class TestPost8390Checkpoint(unittest.TestCase):
             saved = os.path.join(out_dir, 'branch%d.journey' % branch)
             paths[branch] = saved
             producer = run(PAID_PATH, ROUTE + [
-                'choose %d' % choice, 'dismiss', 'save ' + saved, 'quit'])
+                'choose %d' % choice, 'dismiss', 'inspect', 'save ' + saved, 'quit'])
             self.assertEqual(producer.returncode, 0, producer.stderr)
             self.assertNotIn('Refused:', producer.stdout)
             with open(saved, 'rb') as stream:
                 payload = stream.read()
+            written[branch] = hashlib.sha256(payload).hexdigest()
             document = json_module.loads(payload)
+            writer, = [json_module.loads(line[line.index('{"identity"'):])
+                       for line in producer.stdout.splitlines() if '{"identity"' in line]
+            earned[branch] = writer['calculated_quest_registration']
+            self.assertEqual([(r['key'], r['children'], r['completed_children'])
+                              for r in earned[branch]['roots']], [(48, [56], [])])
+            self.assertEqual(earned[branch]['pending'], [])
+            self.assertEqual(writer['calculated_diary'], {'roots': [], 'pending': []})
+            self.assertEqual(document['calculated_quests'], earned[branch])
+            self.assertEqual(document['resource_sha256'][r'Saves\slot1.sav'], slot)
+            self.assertEqual(writer['source_snapshot']['identity'], slot)
             self.assertEqual(document['schema'], 26)
             self.assertEqual(document['branch'], branch)
             self.assertEqual(
@@ -142,14 +192,21 @@ class TestPost8390Checkpoint(unittest.TestCase):
 
         for branch in pc.POST_8390_BRANCHES:
             fresh = run(paths[branch], [
-                'inspect', 'open', 'inspect', 'quit'])
+                'inspect', 'open', 'choose 2', 'inspect',
+                'choose %d' % {7634: 1, 7635: 2}[branch], 'inspect', 'quit'])
             self.assertEqual(fresh.returncode, 0, fresh.stderr)
             self.assertNotIn('Refused:', fresh.stdout)
             rows = [json_module.loads(line[line.index('{"identity"'):])
                     for line in fresh.stdout.splitlines()
                     if '{"identity"' in line]
-            self.assertEqual(len(rows), 2)
+            self.assertEqual([r['page'] for r in rows],
+                             [None, 8390, {7634: 10433, 7635: 7648}[branch]])
+            self.assertEqual(rows[-1]['last_reply'], branch)
             for row in rows:
+                self.assertEqual(row['source_snapshot']['identity'], slot)
+                self.assertEqual(row['calculated_quest_registration'], earned[branch])
+                self.assertEqual(row['calculated_diary'], {'roots': [], 'pending': []})
+                self.assertEqual(row['calculated_diary_rows'], [])
                 self.assertEqual(
                     [(item['item_reference'], item['amount'])
                      for item in row['current_owner']['items']],
@@ -175,9 +232,7 @@ class TestPost8390Checkpoint(unittest.TestCase):
             [(812, 995), (532, 2)])
         self.assertEqual(restored['committed_overrides'],
                          pc.COMMANDER_COMMITTED)
-        for branch, expected in (
-                (7634, 'd755e2c4ab0d12ef16f8dea9648d31a57c02795ec49f182d87e694cfeeb5aad6'),
-                (7635, '2f93710b5c18b6ffb1afc7bc68287e9665d530dfc55539541acddd6b2929711a')):
+        for branch, expected in written.items():
             with open(paths[branch], 'rb') as stream:
                 self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
                                  expected)
@@ -372,9 +427,9 @@ class TestPost8390Checkpoint(unittest.TestCase):
         expected['identity']['target'] = [14, 142]
         expected['checkpoint_identity']['target'] = [14, 142]
         expected['retired_header'] = None
-        # Restored diary roots come from the carried calculated quests.
-        expected['calculated_diary'] = copy.deepcopy(
-            rows[9]['calculated_diary'])
+        self.assertEqual(expected['calculated_diary'], {'roots': [], 'pending': []})
+        self.assertEqual(expected['calculated_quest_registration'],
+                         original['calculated_quests'])
         self.assertEqual(set(rows[9]), set(expected))
         self.assertEqual(rows[9], expected)
         self.assertEqual((rows[8]['walker']['x'], rows[8]['walker']['y']),

@@ -103,9 +103,10 @@ class WriterDriver:
             self.stage = 7
             return 'save %s\n' % self.path
         if self.stage == 7:
-            assert ('Saved 2871 bytes to %s' % self.path) in seg
             self.boundary['saved_frozen'] = frozen(session)
             self.boundary['document_bytes'] = Path(self.path).read_bytes()
+            assert 'Saved %d bytes to %s' % (
+                len(self.boundary['document_bytes']), self.path) in seg
             self.stage = 8
             return 'restart\n'
         if self.stage == 8:

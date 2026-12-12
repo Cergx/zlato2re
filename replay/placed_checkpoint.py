@@ -192,67 +192,15 @@ def _session_value_matches(stored, key, left, right):
     return _same_number(left, right)
 
 
-def _retained_base_save_hash(member):
-    """SHA-256 of a save member's byte-identical disposable-base copy.
-
-    Retained checkpoints fingerprint the configured save bytes at write
-    time; the authoritative file may since have been replaced by a
-    newer play state, while the project-local disposable baseline still
-    carries the exact bytes the document was created with. Returns None
-    (fail closed) for non-save members or a missing baseline copy.
-    """
-    normalized = member.replace('\\', '/')
-    if not normalized.startswith('Saves/'):
-        return None
-    name = normalized.split('/', 1)[1]
-    if not name or '/' in name or name in ('.', '..'):
-        return None
-    try:
-        from automation.host_paths import resolve_host_path
-        path = (resolve_host_path('project_root') / 'runtime' / 'disposable'
-                / 'base' / 'game' / 'Saves' / name)
-        return hashlib.sha256(path.read_bytes()).hexdigest()
-    except Exception:
-        return None
-
-
 def _resource_identity_matches(stored, resource_blobs):
-    """Resource identity check with retained-save restoration.
-
-    Every member must fingerprint identically, except a Saves/*.sav
-    member whose stored hash may match the disposable-base copy of that
-    save (the bytes the checkpoint was created with) when the live
-    authoritative file has since moved on.
-    """
-    current = resource_fingerprints(resource_blobs)
-    if stored == current:
-        return True
-    if not isinstance(stored, dict) or set(stored) != set(current):
-        return False
-    for member, expected_hash in stored.items():
-        if current[member] == expected_hash:
-            continue
-        if _retained_base_save_hash(member) != expected_hash:
-            return False
-    return True
+    return stored == resource_fingerprints(resource_blobs)
 
 
-def legacy_session_values(payload):
-    """Stored day_night/days pair when the document predates clock wiring.
-
-    Returns None for a stamped document or an unreadable one; callers
-    adopt the pair into the live session only after a successful decode
-    so replayed commands evaluate under the inputs the retained
-    checkpoint was created with.
-    """
-    try:
-        block = _session_block(_json_loads(payload)['session'])
-    except Exception:
-        return None
-    if not block.legacy_unstamped:
-        return None
-    return {'day_night': block['day_night'],
-            'days_from_beginning': block['days_from_beginning']}
+def checkpoint_resources(payload):
+    """Source selection hint only; the decoder still checks the entire map."""
+    document = _json_loads(payload)
+    resources = document.get('resource_sha256') if isinstance(document, dict) else None
+    return resources if isinstance(resources, dict) else {}
 
 
 def encode_checkpoint(identity, committed, resource_blobs, session_values,
@@ -4464,7 +4412,7 @@ def _commander_close_origin_block(origin):
 def encode_commander_close_checkpoint(
         identity, committed, owner, walker, origin, requests, resource_blobs,
         session_values, evaluation_digest, items_pak, sdb_pak,
-        script_owners=None):
+        script_owners=None, calculated_quests=None):
     script_owners = _script_owners_block(script_owners or {}, sdb_pak)
     if not isinstance(committed, dict):
         raise PlacedCheckpointError('committed overrides must be an object')
@@ -4491,39 +4439,35 @@ def encode_commander_close_checkpoint(
         'requests': request_block,
         'walker': _commander_close_walker_block(walker),
     }
-    return json.dumps(document, sort_keys=True,
-                      ensure_ascii=False).encode('utf-8')
+    return _encode_commander_document(document, calculated_quests)
 
 
-def read_commander_close_identity(payload):
+def _commander_close_document(payload):
     document = _json_loads(payload)
-    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
-                     'committed', 'session', 'evaluation_sha256',
-                     'resource_sha256', 'owner', 'script_owners', 'requests',
-                     'walker'), 'checkpoint')
+    expected = ('schema', 'profile', 'boundary', 'identity', 'origin',
+                'committed', 'session', 'evaluation_sha256',
+                'resource_sha256', 'owner', 'script_owners', 'requests', 'walker')
+    _validate_commander_fields(document, expected)
     if (document['schema'] != COMMANDER_CLOSE_SCHEMA
             or document['profile'] != COMMANDER_CLOSE_PROFILE
             or document['boundary'] != 'closed'):
         raise PlacedCheckpointError(
             'checkpoint is not a commander close request document')
+    return document
+
+
+def read_commander_close_identity(payload):
+    document = _commander_close_document(payload)
     return {'identity': _commander_close_identity_block(document['identity']),
             'origin': _commander_close_origin_block(document['origin']),
+            'calculated_quests': document.get('calculated_quests'),
             'walker': _commander_close_walker_block(document['walker'])}
 
 
 def decode_commander_close_checkpoint(
         payload, expected_identity, resource_blobs, expected_session,
         evaluation_digest, items_pak, sdb_pak):
-    document = _json_loads(payload)
-    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
-                     'committed', 'session', 'evaluation_sha256',
-                     'resource_sha256', 'owner', 'script_owners', 'requests',
-                     'walker'), 'checkpoint')
-    if (document['schema'] != COMMANDER_CLOSE_SCHEMA
-            or document['profile'] != COMMANDER_CLOSE_PROFILE
-            or document['boundary'] != 'closed'):
-        raise PlacedCheckpointError(
-            'checkpoint is not a commander close request document')
+    document = _commander_close_document(payload)
     if document['identity'] != _commander_close_identity_block(expected_identity):
         raise PlacedCheckpointError(
             'commander close identity does not match the earned capital entry')
@@ -4564,12 +4508,12 @@ def decode_commander_close_checkpoint(
 def save_commander_close_checkpoint(
         path, identity, committed, owner, walker, origin, requests,
         resource_blobs, session_values, evaluation_digest, items_pak, sdb_pak,
-        script_owners=None):
+        script_owners=None, calculated_quests=None):
     path = resolve_path(path)
     payload = encode_commander_close_checkpoint(
         identity, committed, owner, walker, origin, requests, resource_blobs,
         session_values, evaluation_digest, items_pak, sdb_pak,
-        script_owners=script_owners)
+        script_owners=script_owners, calculated_quests=calculated_quests)
     return _atomic_write(path, payload)
 
 # A closed, nonwalking repaid P552 visit at l10_2.  Neither schema5 (no
@@ -5039,7 +4983,7 @@ def _cq_dates(value, label):
 
 
 def _calculated_quests_block(quests):
-    """Bounded dict form of QuestRegistrations for the schema-26 document.
+    """Bounded dict form of QuestRegistrations for Commander documents.
 
     Old documents without the key decode as None (no installed quests);
     the block is written only when roots or pending requests exist.
@@ -5143,6 +5087,14 @@ def _decode_calculated_quests_block(block):
     return QuestRegistrations(tuple(roots), tuple(pending))
 
 
+def _validate_commander_fields(document, expected):
+    if isinstance(document, dict) and 'calculated_quests' in document:
+        expected += ('calculated_quests',)
+        document['calculated_quests'] = _decode_calculated_quests_block(
+            document['calculated_quests'])
+    _keys(document, expected, 'checkpoint')
+
+
 def _post_8390_document(payload):
     document = _json_loads(payload)
     expected = ('schema', 'profile', 'boundary', 'branch', 'identity',
@@ -5152,7 +5104,7 @@ def _post_8390_document(payload):
     terminal = document.get('terminal_reply')
     if 'terminal_reply' in document:
         expected += ('terminal_reply',)
-    _keys(document, expected, 'checkpoint')
+    _validate_commander_fields(document, expected)
     if (document['schema'] != POST_8390_SCHEMA
             or document['profile'] != POST_8390_PROFILE):
         raise PlacedCheckpointError(
@@ -5175,7 +5127,7 @@ def encode_post_8390_checkpoint(identity, branch, committed, owner, walker,
                                 origin, requests, resource_blobs,
                                 session_values, evaluation_digest, items_pak,
                                 sdb_pak, script_owners=None,
-                                terminal_reply=None):
+                                terminal_reply=None, calculated_quests=None):
     script_owners = _script_owners_block(script_owners or {}, sdb_pak)
     if not isinstance(committed, dict):
         raise PlacedCheckpointError('committed overrides must be an object')
@@ -5210,6 +5162,10 @@ def encode_post_8390_checkpoint(identity, branch, committed, owner, walker,
         'requests': request_block,
         'walker': walker_block,
     }
+    return _encode_commander_document(document, calculated_quests)
+
+
+def _encode_commander_document(document, calculated_quests):
     if calculated_quests is not None:
         block = _calculated_quests_block(calculated_quests)
         if block['roots'] or block['pending']:
@@ -5218,19 +5174,10 @@ def encode_post_8390_checkpoint(identity, branch, committed, owner, walker,
                       ensure_ascii=False).encode('utf-8')
 
 
-def read_post_8390_calculated_quests(payload):
-    """Installed quests carried by a schema-26 document, or None for a
-    pre-carry (legacy) document that was written without the key."""
-    document = _post_8390_document(payload)
-    block = document.get('calculated_quests')
-    if block is None:
-        return None
-    return _decode_calculated_quests_block(block)
-
-
 def read_post_8390_identity(payload):
     document = _post_8390_document(payload)
     return {
+        'calculated_quests': document.get('calculated_quests'),
         'branch': document['branch'],
         'terminal_reply': document.get('terminal_reply'),
         'identity': _commander_close_identity_block(document['identity']),
@@ -5294,12 +5241,13 @@ def save_post_8390_checkpoint(path, identity, branch, committed, owner,
                               walker, origin, requests, resource_blobs,
                               session_values, evaluation_digest, items_pak,
                               sdb_pak, script_owners=None,
-                              terminal_reply=None):
+                              terminal_reply=None, calculated_quests=None):
     path = resolve_path(path)
     payload = encode_post_8390_checkpoint(
         identity, branch, committed, owner, walker, origin, requests,
-        resource_blobs, session_values, evaluation_digest, items_pak, sdb_pak,
-        script_owners=script_owners, terminal_reply=terminal_reply)
+        resource_blobs, session_values, evaluation_digest, items_pak,
+        sdb_pak, script_owners=script_owners, terminal_reply=terminal_reply,
+        calculated_quests=calculated_quests)
     return _atomic_write(path, payload)
 L33_P333_SCHEMA = 28
 L33_P333_COMPOSED_SCHEMA = 30

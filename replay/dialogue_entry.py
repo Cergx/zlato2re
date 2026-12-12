@@ -692,7 +692,8 @@ def configured_area_save_inputs(area_key='RL_5'):
 
 
 def configured_source_snapshot(area_key='L3_1', day_night=None,
-                               days_from_beginning=None, random_seed=None):
+                               days_from_beginning=None, random_seed=None,
+                               *, save_dir=None):
     """One read of one configured save, with a stable payload identity."""
     import copy
     import hashlib
@@ -707,7 +708,8 @@ def configured_source_snapshot(area_key='L3_1', day_night=None,
         raise DialogueEntryError('injected missing configured source')
     if fault == 'ambiguous':
         raise DialogueEntryError('injected ambiguous configured source')
-    resolved = configured_save_slots()
+    resolved = (configured_save_slots() if save_dir is None
+                else configured_save_slots(save_dir))
     matches = [slot for slot in resolved
                if slot.saved_area_key == area_key]
     resolution_log = os.environ.get('ZLATO2RE_SOURCE_RESOLUTION_LOG')
@@ -717,9 +719,9 @@ def configured_source_snapshot(area_key='L3_1', day_night=None,
     if len(matches) != 1:
         raise DialogueEntryError(
             'expected one configured %s save, found %d' % (area_key, len(matches)))
-    path = (resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves'
-            / matches[0].file_name)
-    payload = path.read_bytes()
+    if save_dir is None:
+        save_dir = resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves'
+    payload = (save_dir / matches[0].file_name).read_bytes()
     log = os.environ.get('ZLATO2RE_SOURCE_READ_LOG')
     if log:
         with open(log, 'a', encoding='utf-8') as stream:
@@ -756,10 +758,11 @@ def configured_source_snapshot(area_key='L3_1', day_night=None,
         'resolution_count': len(resolved),
     }
     identity = hashlib.sha256(payload).hexdigest()
+    # The grants and level-person sets have process-randomized iteration order.
     derived = hashlib.sha256(json.dumps(
         {'save_identity': save_identity, 'identity': identity, 'rows': rows,
          'counts': counts, 'session': session}, sort_keys=True,
-        ensure_ascii=False, default=str).encode('utf-8')).hexdigest()
+        ensure_ascii=False, default=sorted).encode('utf-8')).hexdigest()
     return {
         'identity': identity,
         'derived_identity': derived,

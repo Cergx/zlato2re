@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import math
+from contextlib import contextmanager
 import os
 import sys
 
@@ -129,6 +130,7 @@ class PlacedSession:
             self.text_blobs[member] = _sdb.read(member)
         except Exception:                          # noqa: BLE001
             self.text_blobs = {}
+        self._save_dir = None
         if source_snapshot is None:
             from dialogue_entry import configured_source_snapshot
             from dialogue_entry import DialogueEntryError
@@ -463,8 +465,8 @@ class PlacedSession:
         # unrelated additive Hero item effect is never suppressed.
         post_reward = (
             getattr(self, 'resumed', False)
-            and self.last_reply in placed_checkpoint.POST_8390_BRANCHES
-            and float(self.committed.get('L11_Turbern_King_povtor', 0)) == 2.0
+            and (self.last_reply in placed_checkpoint.POST_8390_BRANCHES
+                 or self.last_reply in placed_checkpoint.POST_8390_TERMINAL)
             and candidate.get('phrase_key') == 8390
             and candidate.get('dialogue_member') == (
                 'scripts\\dialogs\\l10_1\\'
@@ -855,15 +857,61 @@ class PlacedSession:
         from automation.host_paths import resolve_host_path
         from save_browser import configured_save_slots
 
-        matches = [slot for slot in configured_save_slots()
-                   if slot.saved_area_key == area_key]
+        import hashlib
+        slots = (configured_save_slots() if self._save_dir is None
+                 else configured_save_slots(self._save_dir))
+        matches = [slot for slot in slots if slot.saved_area_key == area_key]
         if len(matches) != 1:
             raise PlacedSessionRefused(
                 'expected one configured %s save, found %d'
                 % (area_key, len(matches)))
-        path = (resolve_host_path('authoritative_zlato2', must_exist=True)
-                / 'Saves' / matches[0].file_name)
-        return {'Saves\\' + matches[0].file_name: path.read_bytes()}
+        directory = self._save_dir or (
+            resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves')
+        name = matches[0].file_name
+        payload = (directory / name).read_bytes()
+        if self.source_snapshot and area_key == self.area_key and (
+                name != self.source_snapshot['file_name']
+                or hashlib.sha256(payload).hexdigest() != self.source_snapshot['identity']):
+            raise PlacedSessionRefused('configured save changed since session creation')
+        return {'Saves\\' + name: payload}
+
+    @contextmanager
+    def _checkpoint_source(self, payload):
+        """Switch all evaluator inputs together; roll back a refused load."""
+        from automation.host_paths import resolve_host_path
+        from dialogue_entry import configured_source_snapshot
+
+        resources = placed_checkpoint.checkpoint_resources(payload)
+        name = self.source_snapshot['file_name']
+        member = 'Saves\\' + name
+        if member not in resources or resources[member] == self.source_snapshot['identity']:
+            yield resources
+            return
+        # Resolve the area in a trusted directory, never a document-supplied path.
+        directory = (resolve_host_path('project_root') / 'runtime' / 'disposable'
+                     / 'base' / 'game' / 'Saves') if self._save_dir is None else None
+        try:
+            snapshot = configured_source_snapshot(
+                self.area_key, random_seed=self.seed, save_dir=directory)
+        except (DialogueEntryError, OSError, ValueError) as exc:
+            raise PlacedSessionRefused('checkpoint save unavailable: %s' % exc) from exc
+        if snapshot['file_name'] != name or snapshot['identity'] != resources[member]:
+            raise placed_checkpoint.PlacedCheckpointError(
+                'checkpoint resource identity does not match the configured sources')
+        previous = self._save_dir, self.source_snapshot, self.rows, self.counts, self.session
+        self._save_dir = directory
+        self.rows = snapshot.pop('rows')
+        self.counts = snapshot.pop('counts')
+        self.session = snapshot.pop('session')
+        self.source_snapshot = snapshot
+        accepted = False
+        try:
+            yield resources
+            accepted = True
+        finally:
+            if not accepted:
+                (self._save_dir, self.source_snapshot, self.rows,
+                 self.counts, self.session) = previous
 
     def identity(self):
         return {'level': self.level, 'target': list(self.target),
@@ -1975,23 +2023,12 @@ class PlacedSession:
 
     def resume(self, path, preparation=None, payload=None):
         """Strict resume BEFORE any page is published."""
-        committed = self._resume_dispatch(path, preparation, payload)
-        # Only after a complete validation does the live session adopt a
-        # legacy-unstamped checkpoint's placeholder clock pair; refused
-        # loads above leave the live session untouched.
-        try:
-            raw = payload
-            if raw is None:
-                raw = placed_checkpoint.read_payload(
-                    placed_checkpoint.resolve_path(path))
-            legacy = placed_checkpoint.legacy_session_values(raw)
-        except Exception:
-            legacy = None
-        if legacy:
-            self.session.update(legacy)
-        return committed
+        if payload is None:
+            payload = placed_checkpoint.read_payload(placed_checkpoint.resolve_path(path))
+        with self._checkpoint_source(payload):
+            return self._resume_dispatch(path, preparation, payload)
 
-    def _resume_dispatch(self, path, preparation=None, payload=None):
+    def _resume_dispatch(self, path, preparation, payload):
         """Strict resume BEFORE any page is published."""
         if self.trade_market is not None:
             raise PlacedSessionRefused(
@@ -2000,12 +2037,6 @@ class PlacedSession:
             raise PlacedSessionRefused(
                 'cannot load while a page is open; dismiss it first')
         path = placed_checkpoint.resolve_path(path)
-        if payload is None:
-            payload = placed_checkpoint.read_payload(path)
-        elif (not isinstance(payload, (bytes, bytearray))
-              or len(payload) > placed_checkpoint.MAX_CHECKPOINT_BYTES):
-            raise PlacedSessionRefused(
-                'checkpoint payload exceeds the bounded size')
         profile = placed_checkpoint.document_profile(payload)
         if self.quest_requests and profile not in (
                 placed_checkpoint.P551_REQUEST_PROFILE,
@@ -2590,6 +2621,8 @@ class PlacedSession:
                 self.entry_point = None
                 self.rows, self.counts = sibling.rows, sibling.counts
                 self.session = sibling.session
+                self.source_snapshot = sibling.source_snapshot
+                self._save_dir = sibling._save_dir
                 self.persons = sibling.persons
                 self.party = sibling.party
                 self.policy_state = AllyPolicyState()

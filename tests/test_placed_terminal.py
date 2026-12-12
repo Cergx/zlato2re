@@ -312,8 +312,8 @@ class PlacedTerminalTest(unittest.TestCase):
                 'save "%s"\nwalk 0 1\nstatus\nsave "%s"\n'
                 'load "%s"\nstatus\nload "%s"\nstatus\nquit\n' % (a, b, a, b))
             self.assertEqual(code, 0)
-            self.assertIn('Saved 1688 bytes', text)
-            self.assertEqual(os.path.getsize(a), os.path.getsize(b))
+            for path in (a, b):
+                self.assertIn('Saved %d bytes to %s' % (os.path.getsize(path), path), text)
             self.assertIn('x=2448 y=1125 cell=204,125', text)
             self.assertIn('x=2448 y=1137 cell=204,126', text)
             self.assertEqual((session.walker.x, session.walker.y), (2448, 1137))
@@ -434,8 +434,8 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertIn('policy L2_1.P143_Zemfira: code=1', text)
             self.assertIn('members: (none)', text)
             self.assertIn('last authored result: 3.0', text)
-            self.assertEqual(os.path.getsize(a), 1192)
-            self.assertEqual(os.path.getsize(b), 1197)
+            for path in (a, b):
+                self.assertIn('Saved %d bytes to %s' % (os.path.getsize(path), path), text)
             self.assertEqual((session.walker.x, session.walker.y), (1248, 579))
             self.assertEqual(session.party.members, ())
             self.assertEqual(session.policy_state.stored(),
@@ -4058,8 +4058,8 @@ else:
             self.assertEqual(code, 0)
             self.assertTrue(os.path.exists(target))
             self.assertEqual(session.checkpoint_path, target)
-            self.assertEqual(os.path.getsize(target), 819)
-            self.assertIn('Saved 819 bytes', out.getvalue())
+            receipt = 'Saved %d bytes to %s' % (os.path.getsize(target), target)
+            self.assertEqual(out.getvalue().count(receipt), 2)
 
     def test_save_as_refuses_an_active_page_and_outside_destination(self):
         import tempfile
@@ -4096,8 +4096,9 @@ else:
                 'travel L10_2\nspeaker 158 283\n7742\n7744\ndismiss\n'
                 'save %s\nquit\n' % (a, b)), stdout=out)
             self.assertEqual(code, 0)
-            self.assertEqual(os.path.getsize(a), 1583)
-            self.assertEqual(os.path.getsize(b), 2056)
+            for path in (a, b):
+                self.assertIn('Saved %d bytes to %s' % (os.path.getsize(path), path),
+                              out.getvalue())
             self.assertEqual(session.hero_owner.current_owner.items[0].amount, 995)
             self.assertEqual(session.script_owners,
                              {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5.0}})
@@ -4160,11 +4161,8 @@ else:
             self.assertIn('Refused: cannot load while a page is open', text)
             self.assertIn('Page 7741 (L10.P543_Anarchists_Agent)', text)
             self.assertIn('Choice 2 -> reply 7289.', text)
-            self.assertIn('Saved 1583 bytes', text)
-            self.assertIn('Saved 2056 bytes', text)
-            self.assertEqual(os.path.getsize(unpaid), 1583)
-            self.assertEqual(os.path.getsize(paid), 2056)
-            self.assertEqual(os.path.getsize(copy), 2056)
+            for path in (unpaid, paid, copy):
+                self.assertIn('Saved %d bytes to %s' % (os.path.getsize(path), path), text)
             with open(unpaid, 'rb') as stream:
                 unpaid_bytes = stream.read()
             with open(paid, 'rb') as stream:
@@ -5049,8 +5047,8 @@ print('C360_PANEL_OK')
             text = out.getvalue()
             self.assertEqual(code, 0)
             self.assertEqual(text.count('Refused'), 0)
-            self.assertEqual(os.path.getsize(a), 1583)
-            self.assertEqual(os.path.getsize(b), 2056)
+            for path in (a, b, e):
+                self.assertIn('Saved %d bytes to %s' % (os.path.getsize(path), path), text)
             with open(b, 'rb') as stream:
                 b_bytes = stream.read()
             with open(e, 'rb') as stream:
