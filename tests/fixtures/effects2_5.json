@@ -1,0 +1,86 @@
+{
+  "capture": "runs/regen-watch/el-33052.json",
+  "manifest": "runs/20261212T161743.684188Z-input-e8745703/manifest.json",
+  "controls": {
+    "skills": {
+      "path": "runs/game-command/fbb5fb79-935e-4a8b-8a7b-431c0166a8dd/frame-2.png",
+      "sha256": "a60ae71b3166f0ce1f8d7dad84125800d529eff467361cc8440358a6fc21a9f3"
+    },
+    "characteristics": {
+      "slot": 10,
+      "frame": "runs/game-command/5fd6be19-e6e8-4095-ace6-d1dd6df723f2/frame-3.png",
+      "sha256": "d05948e127a0214a807646df60b5611bb94349a5528102dbea6ffdee15884db4",
+      "stats": [
+        8,
+        15,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "life": 43,
+      "maximum": 80,
+      "level": 20,
+      "xp": 19389,
+      "save_sha256": "a3307c789f3b14321a7cf91e33011fda76192945760a6f16f3d51ac1a2a0930c",
+      "zeroed": []
+    }
+  },
+  "scope": "Slot1 bracelet6 row0 synth amt5, both pages.",
+  "cases": [
+    {
+      "effect": 2,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/a0192189-9429-4fcb-80c0-fbf4eb0095b8/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/cab82670-fdbb-49ef-a86d-fc72fc33a698/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "a64e42883b32f787957e613bc6735aeb69c0f4c426d1d488c82ea47a80ce4737"
+    },
+    {
+      "effect": 3,
+      "observed": "poison resistance 15%->20%",
+      "characteristics": {
+        "path": "runs/game-command/302910b4-db88-4ed2-bc7f-e438f7ebe3b4/frame-3.png",
+        "sha256": "4dff6b33c27bd4acb5f919fe2a723457139114ea837235382efb76dccc02cb08"
+      },
+      "skills": {
+        "path": "runs/game-command/e06160bd-4a38-4cb0-ae5c-be03e14e999c/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "8148717d252c336562693ae33b3163d48ca3fa63c37707fe68c09309f9049477"
+    },
+    {
+      "effect": 4,
+      "observed": "cold resistance 11%->16%",
+      "characteristics": {
+        "path": "runs/game-command/0c0652b3-aa49-43c7-8902-e2a1351d987f/frame-3.png",
+        "sha256": "3237b39f72c724cd6c841012f7f52d3603191b90012eb5da2669ee925ceafb55"
+      },
+      "skills": {
+        "path": "runs/game-command/a5952fbf-5e1a-42cb-bc2d-d93d157ec37f/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "23e76a67176d4b04e3adb03339453ae75bdc7f266432b1e463325aa6a6f05ce4"
+    },
+    {
+      "effect": 5,
+      "observed": "fire resistance 11%->16%",
+      "characteristics": {
+        "path": "runs/game-command/ca670f22-27be-4ed6-a2a3-7afac4f6b639/frame-3.png",
+        "sha256": "8142e49c6fde8c176bfd3b0592758f0ed1f29e8372743768ee70e473bb3c7eff"
+      },
+      "skills": {
+        "path": "runs/game-command/5f55dc88-7629-4ad7-92a4-7d9d40670893/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "dd39e03ae01940dec4551f0e1349e83418a7f246e5fa6b25964e399ea41e48a5"
+    }
+  ],
+  "conclusion": "3=poison resist %, 4=cold resist %, 5=fire resist %. 2 amt5: nothing displayed (maybe electric, no grid row)."
+}
