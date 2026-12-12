@@ -424,6 +424,48 @@ def weapon_skill_value(skills, row_kind, row_flag10):
     return float(skills[skill_id]) if skill_id is not None else 0.0
 
 
+# Pool-bound constants (f32, Server .data1): c304 uses
+# 0x1408dbd4/0x1408dbd8, c3b0 uses 0x1408dbdc/0x1408dbe0.
+POOL_C304_COEF = struct.unpack('<f', bytes.fromhex('0a d7 a3 3c'))[0]
+POOL_C3B0_COEF = struct.unpack('<f', bytes.fromhex('0a d7 23 3c'))[0]
+POOL_C_BASE = struct.unpack('<f', bytes.fromhex('00 00 80 3f'))[0]
+
+
+def pool_bound_c304(d678, d610, cbc0, mod22):
+    """0x1400c304: pool bound from explicit stage inputs.
+
+    round(mod22(((d678>>1)*3 + d610*3) * (cbc0*0.02f + 1.0))),
+    clamped: below 2 -> 1, above 999 -> 999. d678/d610/cbc0 are
+    the explicit 0x1400d678/0x1400d610/0x1400cbc0 returns; mod22
+    is the explicit FUN_14007fb0(id 0x16) stage.
+    """
+    inner = _f32(_f32(_f32(cbc0 * POOL_C304_COEF) + POOL_C_BASE)
+                 * _f32((d678 >> 1) * 3 + d610 * 3))
+    value = _native_round(mod22(inner))
+    if value < 2:
+        return 1
+    if value > 999:
+        return 999
+    return value
+
+
+def pool_bound_c3b0(d4c0, d3d8, cbc0, mod23):
+    """0x1400c3b0: pool bound from explicit stage inputs.
+
+    round(mod23(((d4c0>>1)*3 + d3d8*3) * (cbc0*0.01f + 1.0))),
+    clamped: below 1 -> 0, above 999 -> 999. mod23 is the
+    explicit FUN_14007fb0(id 0x17) stage.
+    """
+    inner = _f32(_f32(_f32(cbc0 * POOL_C3B0_COEF) + POOL_C_BASE)
+                 * _f32((d4c0 >> 1) * 3 + d3d8 * 3))
+    value = _native_round(mod23(inner))
+    if value < 1:
+        return 0
+    if value > 999:
+        return 999
+    return value
+
+
 def c280_pair(v34_value, bound):
     """0x1400c280 out-pair from explicit stage inputs.
 
