@@ -1,0 +1,33 @@
+{
+  "capture": "runs/regen-watch/icon58-19684.json",
+  "manifest": "runs/20261212T164117.504863Z-input-9d79fe32/manifest.json",
+  "scope": "Slot1 synth bracelet6 row0 amt5. Hover status-strip icons 2.6s.",
+  "cases": [
+    {
+      "effect": 58,
+      "icon_xy": [
+        365,
+        655
+      ],
+      "tooltip": "Сломана Левая Нога",
+      "frame": {
+        "path": "runs/game-command/d6ab037a-d5cb-4ddd-aa51-1f187c4076c5/frame-3.png",
+        "sha256": "3efd838ba9c56772759a919568a116bbd5601d62f1610fa1415859ddea6c7395"
+      }
+    },
+    {
+      "effect": 55,
+      "icon_xy": [
+        380,
+        655
+      ],
+      "tooltip": "Ускорение",
+      "note": "baseline first strip icon (haste buff)",
+      "frame": {
+        "path": "runs/game-command/21393df1-53b5-4c79-93eb-aee2a2d9c435/frame-3.png",
+        "sha256": "de975e8ee038762af140b7d195bdac1bbe2edb89d75326e51370aebd47d68e65"
+      }
+    }
+  ],
+  "conclusion": "Effect 58 (amt5) inflicts broken-left-leg status; strip icons are active statuses."
+}
