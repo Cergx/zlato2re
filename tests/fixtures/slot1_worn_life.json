@@ -1,0 +1,220 @@
+{
+  "source_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+  "source": "disposable base slot1",
+  "input_life": 40,
+  "capture": "runs/regen-watch/slot1-pair-34180.json",
+  "sheets": [
+    {
+      "slot": 10,
+      "frame": "runs/game-command/5fd6be19-e6e8-4095-ace6-d1dd6df723f2/frame-3.png",
+      "sha256": "d05948e127a0214a807646df60b5611bb94349a5528102dbea6ffdee15884db4",
+      "stats": [
+        8,
+        15,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "life": 43,
+      "maximum": 80,
+      "level": 20,
+      "xp": 19389,
+      "save_sha256": "a3307c789f3b14321a7cf91e33011fda76192945760a6f16f3d51ac1a2a0930c",
+      "zeroed": []
+    },
+    {
+      "slot": 11,
+      "frame": "runs/game-command/c84b2b52-d11f-4c61-80c2-c6b739c57120/frame-3.png",
+      "sha256": "dcfed5b875934ee47510818f277a1bfeab49adf4c35b1b1cfa6f4522ac5ad289",
+      "stats": [
+        8,
+        11,
+        20,
+        13,
+        9,
+        9,
+        11
+      ],
+      "life": 43,
+      "maximum": 63,
+      "level": 20,
+      "xp": 19389,
+      "save_sha256": "2645c5a13f8a0dca6b0a9cfb219d840821ac524079f0cb4c922cba1a027c44d1",
+      "zeroed": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": 12,
+      "frame": "runs/game-command/5941258d-4a1c-49c2-b97f-069418eb68ac/frame-5.png",
+      "sha256": "4abd0bb5b46c2c5797af31d2d715db916e2e7b9a30120d89b348bb7cc614987f",
+      "stats": [
+        8,
+        13,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "life": 42,
+      "maximum": 71,
+      "level": 20,
+      "xp": 19389,
+      "save_sha256": "e956a689be3713b3fb54786a9c51a89bbb072c6b906efe2190ba355848660ee4",
+      "zeroed": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "slot": 13,
+      "frame": "runs/game-command/55fc1406-d076-4f75-8e57-2bdd532fade9/frame-5.png",
+      "sha256": "4abd0bb5b46c2c5797af31d2d715db916e2e7b9a30120d89b348bb7cc614987f",
+      "stats": [
+        8,
+        13,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "life": 42,
+      "maximum": 71,
+      "level": 20,
+      "xp": 19389,
+      "save_sha256": "4e578cc9473a257c1467eec723fb259afc392f829061cf50f7db098ac159b586",
+      "zeroed": [
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "slot": 14,
+      "frame": "runs/game-command/db5002df-cb45-4601-ba8f-57720b4aec59/frame-5.png",
+      "sha256": "e7d72736b941e8c66601448179680c3f55725fb95a9f2979488556f08b5cf320",
+      "stats": [
+        8,
+        11,
+        20,
+        14,
+        9,
+        9,
+        11
+      ],
+      "life": 42,
+      "maximum": 63,
+      "level": 20,
+      "xp": 19389,
+      "save_sha256": "b4fe7aeb1fe1fe4df0bf9a095de94dc2257bb7f1acaaeb281dde9ddddae9a184",
+      "zeroed": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    }
+  ]
+}
