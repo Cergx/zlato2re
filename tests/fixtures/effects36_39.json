@@ -1,0 +1,86 @@
+{
+  "capture": "runs/regen-watch/eff36-22080.json",
+  "manifest": "runs/20261212T161213.167739Z-input-48406b21/manifest.json",
+  "controls": {
+    "skills": {
+      "path": "runs/game-command/fbb5fb79-935e-4a8b-8a7b-431c0166a8dd/frame-2.png",
+      "sha256": "a60ae71b3166f0ce1f8d7dad84125800d529eff467361cc8440358a6fc21a9f3"
+    },
+    "characteristics": {
+      "slot": 10,
+      "frame": "runs/game-command/5fd6be19-e6e8-4095-ace6-d1dd6df723f2/frame-3.png",
+      "sha256": "d05948e127a0214a807646df60b5611bb94349a5528102dbea6ffdee15884db4",
+      "stats": [
+        8,
+        15,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "life": 43,
+      "maximum": 80,
+      "level": 20,
+      "xp": 19389,
+      "save_sha256": "a3307c789f3b14321a7cf91e33011fda76192945760a6f16f3d51ac1a2a0930c",
+      "zeroed": []
+    }
+  },
+  "scope": "Slot1 bracelet6 row0 synth amt5, both pages. All page1 diffs 242px = const/life baseline; skills 15px const digit only.",
+  "cases": [
+    {
+      "effect": 36,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/fbe463a8-309d-4391-a94e-9de743a015c4/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/403c3508-bcda-4955-967f-fc57bb04b97f/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "f5cbb2fea44d3212fe9e3d37d45a2769c0b221f846740520df09ffbc74b02718"
+    },
+    {
+      "effect": 37,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/727ae102-8034-4351-895a-86fd46e0b744/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/72185978-841e-4892-9410-9c475b071171/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "c0b97c00b3f71b7afcae0e43657012462576a93ce9e896992c6cac87a656f40d"
+    },
+    {
+      "effect": 38,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/156a906a-9716-4869-a3cf-69294edb9313/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/9269fecb-5628-43a7-9c2a-6c9200828aef/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "f8d08cecfa6112778997a318d8e3ca50ef8225c285979ac9471002e85c6f29de"
+    },
+    {
+      "effect": 39,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/8c0b3ad8-870c-4472-a207-bc246c1ea93d/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/dcfe3aa2-9d33-4d73-b024-e7e8b8f1c78b/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "72cb52a6c7975c481129d381551400a4441f3d7444263adc85bdaf3c019ce78f"
+    }
+  ],
+  "conclusion": "Effects 36-39 amt5: nothing displayed on either sheet page."
+}
