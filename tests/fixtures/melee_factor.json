@@ -1,0 +1,13 @@
+{
+  "capture": "runs/regen-watch/melee2-34680.json",
+  "scope": "Auth slot1 with bag kind0 548 moved to worn (editor) and 702 moved to bag, str sheet20: sheet ranges pierce(9,21)->(11,25), chop(11,18)->(13,22), acc82 at BOTH L20 (xp native) and L14 (xp9315) - round(t*1.2) fits all ends. Earlier melee_weapons.json (531/491 ref-swapped into kind4 record) read 0.72 tier - factor follows RECORD kind, not template. 541 chop-min anomaly (+1 vs round(1.2t)) may come from its template row36 (melee_l14.json).",
+  "l20_frame": {
+    "path": "runs/game-command/05994622-b04b-4b79-9dca-f195e1411313/frame-3.png",
+    "sha256": "9eae2654e5f754f52ed98a4f7b3d0dcc0e99d910447e08d12963f3222e4313a2"
+  },
+  "l14_frame": {
+    "path": "runs/game-command/e17b66d6-5d38-46dd-bb5a-e6c70c3a0859/frame-3.png",
+    "sha256": "4eeef0794e5b759d7bafce67fcf8b098311119c954576fa83dea7c95ca75295c"
+  },
+  "conclusion": "Port: melee records (kind0/1, no skill) use flat factor 1.2; ranged/throwing keep level tiers."
+}

@@ -246,7 +246,12 @@ def weapon_damage(worn, totals, skills, effective, level):
                     'accuracy': 62}
         skill = (0 if skill_index is None
                  else min(skills[skill_index], 15))
-        factor = 1.03 if level < 10 else 0.79 if level < 15 else 0.72
+        # Melee records (kind 0/1, no skill) scale by a flat 1.2 at
+        # both L14 and L20 (melee_factor.json); the level tiers above
+        # are for ranged/throwing records. Ref-swapped templates in a
+        # kind4 record still take the ranged tier (melee_weapons.json).
+        factor = (1.2 if skill_index is None else
+                  1.03 if level < 10 else 0.79 if level < 15 else 0.72)
         ranges = {}
         for name, template in damage.items():
             if template == (0, 0):
