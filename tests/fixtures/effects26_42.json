@@ -1,0 +1,86 @@
+{
+  "capture": "runs/regen-watch/imm-34620.json",
+  "manifest": "runs/20261212T154241.388417Z-input-743cdb22/manifest.json",
+  "controls": {
+    "skills": {
+      "path": "runs/game-command/fbb5fb79-935e-4a8b-8a7b-431c0166a8dd/frame-2.png",
+      "sha256": "a60ae71b3166f0ce1f8d7dad84125800d529eff467361cc8440358a6fc21a9f3"
+    },
+    "characteristics": {
+      "slot": 10,
+      "frame": "runs/game-command/5fd6be19-e6e8-4095-ace6-d1dd6df723f2/frame-3.png",
+      "sha256": "d05948e127a0214a807646df60b5611bb94349a5528102dbea6ffdee15884db4",
+      "stats": [
+        8,
+        15,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "life": 43,
+      "maximum": 80,
+      "level": 20,
+      "xp": 19389,
+      "save_sha256": "a3307c789f3b14321a7cf91e33011fda76192945760a6f16f3d51ac1a2a0930c",
+      "zeroed": []
+    }
+  },
+  "scope": "Slot1 bracelet6 row0 synth amt5, both pages.",
+  "cases": [
+    {
+      "effect": 26,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/7227abed-95c3-4215-9e03-e7f7d7bf6881/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/12112770-fc4d-466a-81b0-40a4dfac8967/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "921e6c798fc0bbfe7a0080585e9cfa8c3bfa9c752afbefc5f8c9eb8585c183db"
+    },
+    {
+      "effect": 40,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/a22bc4f3-4fbd-4477-a338-300f98793316/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/e46a0a17-47c7-4fbe-8443-9a1b2bc4dc89/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "1829df367a8526be33aabde7a770e857824897e29cfa5446b598b6fffd6f5494"
+    },
+    {
+      "effect": 41,
+      "observed": "no displayed change",
+      "characteristics": {
+        "path": "runs/game-command/21777168-2371-4905-b188-5e65469bb5e7/frame-3.png",
+        "sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+      },
+      "skills": {
+        "path": "runs/game-command/69c18c8c-291a-4c88-af39-ec91660f7359/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "ea1ccf3d81b13ef92cca854d47b6a57c90b012b8f0d81162af1632e02e347f75"
+    },
+    {
+      "effect": 42,
+      "observed": "gods immunity 41%->46%",
+      "characteristics": {
+        "path": "runs/game-command/32822024-bbe6-4318-a35d-06452e690afc/frame-3.png",
+        "sha256": "806a10904603349054f3e69b7128f2bcf9ad7f0c22e40f8390f50198062e7ee5"
+      },
+      "skills": {
+        "path": "runs/game-command/ec045aff-19b3-4012-a86f-0a5432516ba7/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "f4f58b2534440d0af720bba51b115ff4f742a240b54078ff0b3012fcb178f6ee"
+    }
+  ],
+  "conclusion": "42=gods immunity %. 26/40/41 amt5: nothing displayed."
+}
