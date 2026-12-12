@@ -479,6 +479,21 @@ def stat_getter(raw, mod, bonus, has_bonus, cap):
     return value
 
 
+def stat_getter_d3d8(raw, mod, bonus, has_bonus, skill21, cap):
+    """0x1400d3d8: stat_getter shape (mod 0x0b on +100, bonus
+    +0x180) plus +1 when skill 21 exceeds 4, before the clamp."""
+    value = _native_round(mod(_f32(raw)))
+    if has_bonus:
+        value += bonus
+    if skill21 > 4:
+        value += 1
+    if value < 2:
+        return 1
+    if cap <= value:
+        return cap
+    return value
+
+
 @dataclass(frozen=True)
 class AltStrike:
     value: int

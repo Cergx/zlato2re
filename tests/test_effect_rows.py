@@ -9,7 +9,8 @@ from replay.effect_rows import (entry_allowed, expand_amount,
                                 pool_drain_energy, pool_drain_life,
                                 pool_read_delta, pool_write_back,
                                 resist_roll, row_damage,
-                                physical_resist_pct)
+                                physical_resist_pct, immunity_resist_pct,
+                                immunity_factor_pct)
 
 
 class EffectRowsTests(TestCase):
@@ -69,6 +70,21 @@ class EffectRowsTests(TestCase):
         self.assertEqual(
             physical_resist_pct(skills({1: 15}), 20, 7.0), 17)
         self.assertEqual(physical_resist_pct(skills(), 20, 95.0), 90)
+
+    def test_immunity_getters(self):
+        def skills(overrides=None):
+            out = {i: 0 for i in range(27)}
+            out.update(overrides or {})
+            return out
+
+        self.assertEqual(immunity_resist_pct(skills(), 0, 12.0), 12)
+        self.assertEqual(
+            immunity_resist_pct(skills({2: 15}), 2, 12.0, addon=True), 32)
+        self.assertEqual(
+            immunity_resist_pct(skills({2: 15}), 2, 12.0), 12)
+        self.assertEqual(immunity_resist_pct(skills(), 5, 95.0), 90)
+        self.assertEqual(immunity_factor_pct(skills(), 3, 44.0), 44)
+        self.assertEqual(immunity_factor_pct(skills(), 3, 0.0), 0)
 
     def test_resist_roll(self):
         self.assertTrue(resist_roll(50.0, 49))

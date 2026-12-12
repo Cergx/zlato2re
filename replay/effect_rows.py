@@ -148,6 +148,29 @@ def physical_resist_pct(skills, base_skill, mod_result, *, addon=False):
     return 0 if value < 1 else 90 if value > 90 else value
 
 
+def immunity_resist_pct(skills, k, mod_result, *, addon=False):
+    """0x1400ccb8..0x1400d000 (ids 0x24..0x29): elemental resist pct.
+
+    mod_result is the explicit FUN_14007fb0(id 0x2a+k) return over
+    (d5a8 + skill_k + skill_17); add-on skill k above 14 adds 20;
+    clamp [0, 90].
+    """
+    value = _native_round(mod_result)
+    if addon and skills[k] > 14:
+        value += 20
+    return 0 if value < 1 else 90 if value > 90 else value
+
+
+def immunity_factor_pct(skills, k, mod_result):
+    """0x1400d0a8..0x1400d350: elemental factor pct (damage side).
+
+    mod_result is the explicit FUN_14007fb0(id 0x0d+k) return over
+    (d3d8 + skill_k + skill_17); clamp [0, 90], no add-on bonus.
+    """
+    value = _native_round(mod_result)
+    return 0 if value < 1 else 90 if value > 90 else value
+
+
 def resist_roll(resist_pct: float, draw: int | None) -> bool:
     """caseD_0 gate (flags 0x400 clear): True when the draw falls
     below the resist percent and the row is resisted. The caller
