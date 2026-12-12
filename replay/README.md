@@ -299,7 +299,8 @@ Iteration1419 C093 attempt6 returned harness PASS, but its center-only row check
 
 ### Calculated placed Hero-owner checkpoint (PORT_ONLY)
 
-With `--walk` (l10_1, l10_2, l2_1 or l2_2_1) the same terminal starts at the declared
+With `--walk` (l10_1, l10_2, l11_1, l1_1, l1_2, l1_3, l2_1, l2_2_1, l3_1; derived in
+help from `WALK_DESTINATIONS` ∪ `WALK_ANCHORS`) the same terminal starts at the declared
 PORT_ONLY outside-reach player position with no page: `status` prints player
 pixel/cell and the nearest packaged speaker, `walk <dx> <dy> [count]` performs
 1..256 bounded `scene_render.Player` steps over the decoded level frame/void mask

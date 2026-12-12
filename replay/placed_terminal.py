@@ -1766,8 +1766,11 @@ class PlacedTerminalSession(PlacedSession):
               'any explicit --level/--x/--y/--area-key preserves the prior '
               'explicit/default invocation, and an in-session load never '
               'rebases it.', file=stream)
+        walk_levels = ', '.join(sorted(
+            set(WALK_DESTINATIONS) | set(self.WALK_ANCHORS)))
         print('Dismiss closes the open page; open re-evaluates the target from '
-              'the packaged source. With --walk (l10_1, l10_2, l2_1 or l2_2_1) the session starts '
+              'the packaged source. With --walk (%s) the session starts '
+              % walk_levels +
               'outside reach with no page; map prints a 13x13 current-footprint view, '
               'route <speaker-id> plans a bounded cardinal walk-command route; go <speaker-id> '
               'executes the same plan as explicit product movement; '
