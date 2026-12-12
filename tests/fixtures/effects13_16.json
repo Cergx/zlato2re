@@ -1,0 +1,52 @@
+{
+  "capture": "runs/regen-watch/eff13-35628.json",
+  "manifest": "runs/20261212T152739.827794Z-input-da5b6f51/manifest.json",
+  "control_skills": {
+    "path": "runs/game-command/fbb5fb79-935e-4a8b-8a7b-431c0166a8dd/frame-2.png",
+    "sha256": "a60ae71b3166f0ce1f8d7dad84125800d529eff467361cc8440358a6fc21a9f3"
+  },
+  "scope": "Slot1 bracelet6 row0 effect 7->13/14/15/16 amount2->5 (synth). Skills page diff vs control; e16 also characteristics page vs worn_life control. 13-15 characteristics page not captured.",
+  "cases": [
+    {
+      "effect": 13,
+      "frame": {
+        "path": "runs/game-command/ad0ad143-1e03-4347-a35d-5a57f006f6df/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "14135ba58d6dcb36309e93bb2ce3edfeff7afb4d33b8ce6997038c99848248d3",
+      "observed": "skills diff only constitution digit (15px)"
+    },
+    {
+      "effect": 14,
+      "frame": {
+        "path": "runs/game-command/ec655e8a-f02b-4b05-8fd0-78b48ff49e0a/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "65c5aa3b2b3fc157d32304962c079c89cfda26f1feabc764aa1fd30638bf8d22",
+      "observed": "skills diff only constitution digit (15px)"
+    },
+    {
+      "effect": 15,
+      "frame": {
+        "path": "runs/game-command/594eb9a0-cf50-4469-93db-a7ab8d47b76f/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "43166391b27941f9c1af78f541c6e6e0c17aa64fc3921aa28bbbeabc0be6f68c",
+      "observed": "skills diff only constitution digit (15px)"
+    },
+    {
+      "effect": 16,
+      "frame": {
+        "path": "runs/game-command/31260b45-6a0f-4033-bf20-b8303d7d5da4/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "1504d0dbef62dfb023d40fb5526c529a0e4f28959f9d92ad01b139b063397693",
+      "observed": "skills diff only constitution digit (15px)"
+    }
+  ],
+  "e16_characteristics": {
+    "path": "runs/game-command/142bcbe9-0b46-4610-abc8-becb88dccd39/frame-3.png",
+    "sha256": "482c0b42c4f011c2204a6455b27af2af71e78c85c5f54ae9fc650f757213a5c0"
+  },
+  "conclusion": "Effects 13-16 (amt5) change no integer skill; e16 also no resist/damage/attribute change beyond constitution/life consequences on page 1."
+}
