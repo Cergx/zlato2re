@@ -1785,7 +1785,7 @@ class PlacedTerminalSession(PlacedSession):
     # -- opt-in PORT_ONLY walking mode ------------------------------------
     COMMANDER = (210, 125)
     WALK_ANCHORS = {'l10_1': (210, 125), 'l2_2_1': (110, 63),
-                    'l3_1': (194, 64)}
+                    'l3_1': (194, 64), 'l11_1': (194, 128)}
 
     def walk_enable(self):
         """Attach one bounded debug mover at the declared outside-reach start.
