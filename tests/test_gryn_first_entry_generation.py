@@ -10,12 +10,13 @@ import json
 import subprocess
 import sys
 import unittest
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
-from automation.host_paths import resolve_host_path  # noqa: E402
+from automation.host_paths import assert_writable_target, resolve_host_path  # noqa: E402
 from replay.merchant_generation import MsvcRand, chance_roll  # noqa: E402
 from replay.save_merchant import (  # noqa: E402
     SaveMerchantError, generated_seller_records, load_trade_snapshot,
@@ -3531,6 +3532,90 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertEqual(proc2.returncode, 0, history2[-3000:])
         self.assertIn('Hero owner=171 wallet=825', history2)
         self.assertIn('merchant owner=187 wallet=817', history2)
+
+    def _check_p779_trade(self, level, target, key, seller, template, *,
+                          generated_item, saved_item=None):
+        def terminal(args, script):
+            result = subprocess.run(
+                [sys.executable, '-m', 'replay.placed_terminal', *args],
+                cwd=ROOT, input=script, stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT, text=True, timeout=60)
+            self.assertEqual(result.returncode, 0, result.stdout[-3000:])
+            return result.stdout
+
+        runs = assert_writable_target(ROOT / 'runs')
+        runs.mkdir(exist_ok=True)
+        with TemporaryDirectory(prefix=f'{key}-', dir=runs) as directory:
+            slot0, slot1 = (Path(directory) / f'slot{i}.sav' for i in (0, 1))
+            for path in (slot0, slot1):
+                path.write_bytes(_save(path.name))
+            cases = [('generated', slot0, generated_item, 1000, 642,
+                      ['--trade-generation-level', '10',
+                       '--trade-generation-seed', '3'])]
+            if saved_item is None:
+                with self.assertRaisesRegex(
+                        SaveMerchantError, f'0 {level.upper()} chunks'):
+                    load_trade_snapshot(str(slot1), generation_merchant=key)
+            else:
+                cases.append(('captured', slot1, saved_item, 64846, 5516, []))
+            x, y = target
+            for arm, source, item, buyer_before, seller_before, args in cases:
+                with self.subTest(arm=arm):
+                    instance, ref, price = item
+                    buyer_after = buyer_before - price
+                    seller_after = seller_before + price
+                    checkpoint = str(Path(directory) / f'{arm}.json')
+                    history = terminal(
+                        ['--level', level, '--x', str(x), '--y', str(y),
+                         '--trade-snapshot', str(source),
+                         '--trade-generation-merchant', key, *args],
+                        f'choose 1\ntrade-quote {instance}\n'
+                        f'trade-buy {instance}\nsave {checkpoint}\nquit\n')
+                    self.assertIn('Choice 1 -> reply 4456.', history)
+                    self.assertIn(
+                        f'(L0.P779_smith3) -> scripts\\inventory\\{template}.inv',
+                        history)
+                    wallet_note = (' (seller wallet approximate)'
+                                   if arm == 'generated' else '')
+                    self.assertIn(
+                        f'Bound {arm} merchant ledger: revision=0 '
+                        f'merchant=L0.P779_smith3 buyer_wallet={buyer_before} '
+                        f'seller_wallet={seller_before}{wallet_note}.', history)
+                    self.assertIn(f'unit_price={price} total={price} ', history)
+                    self.assertIn(
+                        f'PORT_ONLY {arm} merchant purchase: instance={instance} '
+                        f'ref={ref} x1 for {price}.', history)
+                    document = json.loads(Path(checkpoint).read_bytes())
+                    self.assertEqual(document['schema'], 33)
+                    self.assertEqual(
+                        (document['identity']['level'], document['identity']['target']),
+                        (level, [x, y]))
+                    restored = terminal(['--resume-checkpoint', checkpoint],
+                                        'trade-state\nquit\n')
+                    self.assertIn('revision=1 merchant=L0.P779_smith3', restored)
+                    self.assertIn(f'Hero owner=171 wallet={buyer_after} ', restored)
+                    self.assertIn(f'merchant owner={seller} wallet={seller_after} ',
+                                  restored)
+                    self.assertIn(
+                        f'last transfer: instance={instance} ref={ref} x1 '
+                        f'price={price}; wallets Hero {buyer_before}->{buyer_after}, '
+                        f'merchant {seller_before}->{seller_after}{wallet_note}',
+                        restored)
+
+    def test_terminal_p779_l12_3_generated_only(self):
+        self._check_p779_trade(
+            'l12_3', (95, 155), 'p779l123', 188, 'inv008_weapon_trader',
+            generated_item=(107, 824, 37))
+
+    def test_terminal_p779_l5_2_generated_and_saved(self):
+        self._check_p779_trade(
+            'l5_2', (180, 123), 'p779l52', 189, 'inv009_armor_trader',
+            generated_item=(11, 261, 450), saved_item=(286, 264, 2157))
+
+    def test_terminal_p779_l6_2_generated_only(self):
+        self._check_p779_trade(
+            'l6_2', (207, 25), 'p779l62', 190, 'inv009_armor_trader',
+            generated_item=(11, 261, 450))
 
     def test_terminal_p661_l6_1_generated_only(self):
         # No configured save carries an L6_1 chunk: save-derived refuses.

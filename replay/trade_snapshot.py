@@ -308,6 +308,18 @@ P447L9_MERCHANT_PERSON_ID = 'L9_2.P447_Trash_Trader'
 P447L9_MERCHANT_POSITION = (82, 212)
 P447L9_INVENTORY_REFERENCE = 'inv019_alchemist_trader'
 P447L9_SELLER_OWNER_KEY = 187
+P779L123_MERCHANT_PERSON_ID = 'L0.P779_smith3'
+P779L123_MERCHANT_POSITION = (95, 155)
+P779L123_INVENTORY_REFERENCE = 'inv008_weapon_trader'
+P779L123_SELLER_OWNER_KEY = 188
+P779L52_MERCHANT_PERSON_ID = 'L0.P779_smith3'
+P779L52_MERCHANT_POSITION = (180, 123)
+P779L52_INVENTORY_REFERENCE = 'inv009_armor_trader'
+P779L52_SELLER_OWNER_KEY = 189
+P779L62_MERCHANT_PERSON_ID = 'L0.P779_smith3'
+P779L62_MERCHANT_POSITION = (207, 25)
+P779L62_INVENTORY_REFERENCE = 'inv009_armor_trader'
+P779L62_SELLER_OWNER_KEY = 190
 # Merchant identity registry for generated/save-derived terminal trade.
 # Seller owner keys for non-Gryn merchants are explicit builder inputs
 # (runtime owner ids are unstable and never joined on); the Gryn entry
@@ -552,6 +564,21 @@ MERCHANT_REGISTRY = {
                'inventory_reference': P447L9_INVENTORY_REFERENCE,
                'seller_owner_key': P447L9_SELLER_OWNER_KEY,
                'chunk': 'L9_2', 'level': 'l9_2'},
+    'p779l123': {'person_id': P779L123_MERCHANT_PERSON_ID,
+                 'position': P779L123_MERCHANT_POSITION,
+                 'inventory_reference': P779L123_INVENTORY_REFERENCE,
+                 'seller_owner_key': P779L123_SELLER_OWNER_KEY,
+                 'chunk': 'L12_3', 'level': 'l12_3'},
+    'p779l52': {'person_id': P779L52_MERCHANT_PERSON_ID,
+                'position': P779L52_MERCHANT_POSITION,
+                'inventory_reference': P779L52_INVENTORY_REFERENCE,
+                'seller_owner_key': P779L52_SELLER_OWNER_KEY,
+                'chunk': 'L5_2', 'level': 'l5_2'},
+    'p779l62': {'person_id': P779L62_MERCHANT_PERSON_ID,
+                'position': P779L62_MERCHANT_POSITION,
+                'inventory_reference': P779L62_INVENTORY_REFERENCE,
+                'seller_owner_key': P779L62_SELLER_OWNER_KEY,
+                'chunk': 'L6_2', 'level': 'l6_2'},
 }
 # Save chunk and session level per merchant (defaults: the L1_2 traders).
 for _entry in MERCHANT_REGISTRY.values():
