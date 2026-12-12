@@ -1,0 +1,86 @@
+{
+  "capture": "runs/regen-watch/resist-25120.json",
+  "manifest": "runs/20261212T153239.273965Z-input-84d792a8/manifest.json",
+  "controls": {
+    "skills": {
+      "path": "runs/game-command/fbb5fb79-935e-4a8b-8a7b-431c0166a8dd/frame-2.png",
+      "sha256": "a60ae71b3166f0ce1f8d7dad84125800d529eff467361cc8440358a6fc21a9f3"
+    },
+    "characteristics": {
+      "slot": 10,
+      "frame": "runs/game-command/5fd6be19-e6e8-4095-ace6-d1dd6df723f2/frame-3.png",
+      "sha256": "d05948e127a0214a807646df60b5611bb94349a5528102dbea6ffdee15884db4",
+      "stats": [
+        8,
+        15,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "life": 43,
+      "maximum": 80,
+      "level": 20,
+      "xp": 19389,
+      "save_sha256": "a3307c789f3b14321a7cf91e33011fda76192945760a6f16f3d51ac1a2a0930c",
+      "zeroed": []
+    }
+  },
+  "scope": "Slot1 bracelet6 row0 synth effect=X amt5 (from 7/2). Both pages captured. Skills diffs all = constitution digit only (15px).",
+  "cases": [
+    {
+      "effect": 17,
+      "observed": "shadow magic resistance 11%->16%",
+      "characteristics": {
+        "path": "runs/game-command/b164890a-0548-4ffa-aeed-235d235faa82/frame-5.png",
+        "sha256": "e5703d7b32fab9c00aa1dc0a212f9cdbb4668b8114d79a753dd928788344c9eb"
+      },
+      "skills": {
+        "path": "runs/game-command/5db67e71-91e3-4201-8cbe-660ffbe18eaa/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "92c59a461e50e7db2930ba20174f93da34fdb70a80944fc219f3a4531f8df431"
+    },
+    {
+      "effect": 19,
+      "observed": "chopping resistance 25%->30%",
+      "characteristics": {
+        "path": "runs/game-command/1d6014a5-0211-4563-b45c-8bddf5209479/frame-3.png",
+        "sha256": "238ffee9485edc86267a30f12c0531ac669f7abe208599c3d492ef2faf710e68"
+      },
+      "skills": {
+        "path": "runs/game-command/0a1d3207-b9de-4924-a74b-d537103d58e2/frame-5.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "ede7312cbfd137e39b5555a8bbfdc31b70c53136c8549912aa0c336e29fb775f"
+    },
+    {
+      "effect": 20,
+      "observed": "no displayed change either page",
+      "characteristics": {
+        "path": "runs/game-command/d92b8b52-3746-4efc-930e-01b62f817c34/frame-5.png",
+        "sha256": "076c7d81666d3c8c36be001cc50c7009bdc16c32c24239164ceec183793b0e07"
+      },
+      "skills": {
+        "path": "runs/game-command/1e3205d1-4b70-4169-a427-bf8ac68e1f0d/frame-3.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "f4ad54008273cce24f2b553e78c08bd0c5fb9d7e140c5314ab7bb9671986b581"
+    },
+    {
+      "effect": 21,
+      "observed": "no displayed change either page",
+      "characteristics": {
+        "path": "runs/game-command/93227966-1d80-4643-a8f4-4778d835b3db/frame-3.png",
+        "sha256": "55e6c203ef13f297d142ad6e6dafa8de23d3d85b689eadcaf9789a5ef295b02b"
+      },
+      "skills": {
+        "path": "runs/game-command/a6ee7384-fb40-455f-96e9-734fe23acc66/frame-5.png",
+        "sha256": "398d84ca6aac7823a423a3edefbb217c6546a1ecea8432600bc1205ea5df9d2d"
+      },
+      "input_sha256": "8a4c920c7b0419eafbf2ffbd9d09cc483ba67503bd8f5f5dfdd2bd67e563b4c3"
+    }
+  ],
+  "conclusion": "17=shadow-magic resistance %, 19=chopping resistance %. 20/21 amt5: nothing displayed."
+}
