@@ -78,6 +78,41 @@ class GrynTradeExchangeTest(unittest.TestCase):
             full.buy(PREVIEW, 325)
         self.assertEqual(snapshot.state(), original)
 
+    def test_sell_back_at_counter_price_moves_instance_and_wallets(self):
+        snapshot = _snapshot()
+        # Not buyer-owned yet.
+        with self.assertRaises(TradeSnapshotError):
+            snapshot.sell(PREVIEW, 325)
+        bought, _receipt = snapshot.buy(PREVIEW, 325)
+        quote = bought.sell_quote(PREVIEW, 325)
+        # Live counter-price: plain axe base 112 sold back for 44.
+        self.assertEqual((quote.unit_price, quote.total), (44, 44))
+        updated, receipt = bought.sell(PREVIEW, 325)
+        self.assertEqual(receipt, {
+            'direction': 'sell',
+            'revision': 2, 'instance_id': 325, 'reference': 491,
+            'quantity': 1, 'unit_price': 44, 'total': 44,
+            'buyer_before': 720, 'buyer_after': 764,
+            'seller_before': 1102, 'seller_after': 1058,
+        })
+        self.assertIn(325, updated.seller.inventory_ids)
+        self.assertNotIn(325, updated.buyer.inventory_ids)
+        self.assertEqual(updated.buyer.reference_counts(), {812: 764, 1019: 1})
+        self.assertEqual(updated.seller.reference_counts(), {812: 1058, 491: 2})
+        # Selling again refuses; a seller too poor for the quote refuses.
+        with self.assertRaises(TradeSnapshotError):
+            updated.sell(PREVIEW, 325)
+        poor_seller = replace(bought, seller=replace(bought.seller, money=43))
+        with self.assertRaises(TradeSnapshotError):
+            poor_seller.sell(PREVIEW, 325)
+        self.assertEqual(bought.buyer.money, 720)
+        # The sell receipt survives the checkpoint market codec validation.
+        from replay.placed_checkpoint import _trade_market_block
+        _shaped, clean = _trade_market_block(updated, receipt)
+        self.assertEqual(clean['direction'], 'sell')
+        self.assertEqual((clean['buyer_after'], clean['seller_after']),
+                         (764, 1058))
+
     def test_terminal_command_transfers_and_refuses_checkpoint_persistence(self):
         session = PlacedTerminalSession(
             level='l1_2', target=(238, 266), area_key='RL_5')
@@ -89,6 +124,7 @@ class GrynTradeExchangeTest(unittest.TestCase):
             'choose 2\nchoose 1\ntrade-quote 325\ntrade-quote 324\n'
             'save %s\n'
             'trade-buy 325\ntrade-state\ninventory\ntrade-buy 325\n'
+            'trade-sell 325\ntrade-state\ninventory\n'
             'load %s\nquit\n'
             % (checkpoint.relative_to(ROOT), checkpoint.relative_to(ROOT))),
             stdout=out)
@@ -105,14 +141,17 @@ class GrynTradeExchangeTest(unittest.TestCase):
         self.assertIn('session-only and cannot be checkpointed', text)
         self.assertIn('session-only and cannot be checkpoint-loaded', text)
         self.assertFalse(checkpoint.exists())
+        self.assertIn('instance=325 ref=491 x1 for 44', text)
+        self.assertIn('Hero 720->764; Gryn 1102->1058', text)
+        self.assertIn('Hero owner=171 wallet=764 inventory=2/10', text)
         self.assertEqual(session._trade_owner_reference_counts(session.hero_owner),
-                         {812: 720, 1019: 1, 491: 1})
-        self.assertIn(325, session.trade_market.buyer.inventory_ids)
-        self.assertNotIn(325, session.trade_market.seller.inventory_ids)
+                         {812: 764, 1019: 1})
+        self.assertNotIn(325, session.trade_market.buyer.inventory_ids)
+        self.assertIn(325, session.trade_market.seller.inventory_ids)
         self.assertIn(324, session.trade_market.seller.inventory_ids)
         self.assertEqual((session.trade_market.buyer.money,
-                          session.trade_market.seller.money), (720, 1102))
-        self.assertEqual(session.trade_market.revision, 1)
+                          session.trade_market.seller.money), (764, 1058))
+        self.assertEqual(session.trade_market.revision, 2)
         self.assertIsNotNone(session.trade_receipt)
         session.restart(open_page=False)
         self.assertEqual(session.trade_market.revision, 0)

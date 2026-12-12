@@ -715,10 +715,16 @@ def _trade_receipt_from_dict(receipt):
     fields = ('revision', 'instance_id', 'reference', 'quantity', 'unit_price',
               'total', 'buyer_before', 'buyer_after', 'seller_before',
               'seller_after')
-    if set(receipt) != set(fields):
+    direction = receipt.get('direction', 'buy')
+    if direction not in ('buy', 'sell'):
+        raise TradeSnapshotError('trade receipt direction is unsupported')
+    if set(receipt) != set(fields) | ({'direction'} if 'direction' in receipt else set()):
         raise TradeSnapshotError('trade receipt has an unsupported field set')
-    return {name: _uint(receipt.get(name), 'trade receipt %s' % name)
-            for name in fields}
+    clean = {name: _uint(receipt.get(name), 'trade receipt %s' % name)
+             for name in fields}
+    if direction == 'sell':
+        clean['direction'] = 'sell'
+    return clean
 
 @dataclass(frozen=True)
 class TradeSnapshot:
@@ -856,19 +862,30 @@ class TradeSnapshot:
                 or clean_receipt['quantity'] != item.amount):
             raise TradeSnapshotError(
                 'trade receipt does not match the purchased instance')
-        buyer_owned = [candidate.instance_id for candidate in instances
-                       if candidate.instance_id in buyer.inventory_ids]
-        if buyer_owned != [item.instance_id]:
-            raise TradeSnapshotError(
-                'trade market buyer ownership does not match the receipt')
+        if clean_receipt.get('direction', 'buy') == 'sell':
+            if clean_receipt['instance_id'] not in seller.inventory_ids:
+                raise TradeSnapshotError(
+                    'trade market seller ownership does not match the receipt')
+            if clean_receipt['instance_id'] in buyer.inventory_ids:
+                raise TradeSnapshotError('trade receipt instance is buyer-owned')
+        else:
+            buyer_owned = [candidate.instance_id for candidate in instances
+                           if candidate.instance_id in buyer.inventory_ids]
+            if buyer_owned != [item.instance_id]:
+                raise TradeSnapshotError(
+                    'trade market buyer ownership does not match the receipt')
         if clean_receipt['total'] != clean_receipt['unit_price'] * clean_receipt['quantity']:
             raise TradeSnapshotError('trade receipt total disagrees with its unit price')
+        wallet_delta = (-clean_receipt['total']
+                        if clean_receipt.get('direction', 'buy') == 'buy'
+                        else clean_receipt['total'])
         if (clean_receipt['buyer_after']
-                != clean_receipt['buyer_before'] - clean_receipt['total']
+                != clean_receipt['buyer_before'] + wallet_delta
                 or clean_receipt['seller_after']
-                != clean_receipt['seller_before'] + clean_receipt['total']):
+                != clean_receipt['seller_before'] - wallet_delta):
             raise TradeSnapshotError('trade receipt wallets disagree with its total')
-        if clean_receipt['instance_id'] not in buyer.inventory_ids:
+        if (clean_receipt.get('direction', 'buy') == 'buy'
+                and clean_receipt['instance_id'] not in buyer.inventory_ids):
             raise TradeSnapshotError('trade receipt instance is not buyer-owned')
         return (cls(_text(merchant.get('person_id'), 'merchant person id'),
                     position,
@@ -903,10 +920,14 @@ class TradeSnapshot:
         raise TradeSnapshotError(
             'instance %s has no captured current-item valuation' % instance_id)
 
-    def quote(self, preview, instance_id):
+    def quote(self, preview, instance_id, direction='buy'):
+        if direction not in ('buy', 'sell'):
+            raise TradeSnapshotError('trade direction must be buy or sell')
         item = self.require_preview(preview, instance_id)
-        if instance_id not in self.seller.inventory_ids:
+        if direction == 'buy' and instance_id not in self.seller.inventory_ids:
             raise TradeSnapshotError('captured instance is no longer seller-owned')
+        if direction == 'sell' and instance_id not in self.buyer.inventory_ids:
+            raise TradeSnapshotError('captured instance is not buyer-owned')
         if item.modifier_count != len(item.effects):
             raise TradeSnapshotError(
                 'captured instance modifiers are not fully recorded')
@@ -929,7 +950,7 @@ class TradeSnapshot:
         multiplier = native_trade_price_multiplier(
             self.price_skill, self.addon_mode, self.special_perks)
         unit = native_trade_unit_price(
-            item.base_price, contributions, 'buy', multiplier,
+            item.base_price, contributions, direction, multiplier,
             item.durability, currency=(item.reference == 812))
         total = unit * item.amount
         if total > 0xffffffff:
@@ -969,6 +990,57 @@ class TradeSnapshot:
         updated = replace(self, buyer=buyer, seller=seller,
                           revision=self.revision + 1)
         receipt = {
+            'revision': updated.revision,
+            'instance_id': item.instance_id,
+            'reference': item.reference,
+            'quantity': item.amount,
+            'unit_price': quote.unit_price,
+            'total': quote.total,
+            'buyer_before': self.buyer.money,
+            'buyer_after': buyer.money,
+            'seller_before': self.seller.money,
+            'seller_after': seller.money,
+        }
+        return updated, receipt
+
+    def sell_quote(self, preview, instance_id):
+        return self.quote(preview, instance_id, direction='sell')
+
+    def sell(self, preview, instance_id):
+        quote = self.sell_quote(preview, instance_id)
+        item = self.instance(instance_id)
+        if item.reference == self.buyer.wallet_reference:
+            raise TradeSnapshotError('the wallet currency cannot be sold')
+        if quote.total > self.seller.money:
+            raise TradeSnapshotError('seller wallet is insufficient')
+        if len(self.seller.inventory_ids) >= self.seller.capacity:
+            raise TradeSnapshotError('seller inventory capacity is full')
+        if instance_id in self.seller.inventory_ids:
+            raise TradeSnapshotError('seller already owns this instance id')
+        if instance_id not in self.buyer.inventory_ids:
+            raise TradeSnapshotError('buyer no longer owns this instance id')
+        buyer_after = self.buyer.money + quote.total
+        if buyer_after > 0xffffffff:
+            raise TradeSnapshotError('buyer wallet would overflow')
+
+        buyer_wallet = self.buyer.with_money(buyer_after)
+        buyer = replace(
+            buyer_wallet,
+            inventory_ids=tuple(value for value in self.buyer.inventory_ids
+                                if value != instance_id),
+            known_records=tuple(row for row in buyer_wallet.known_records
+                                if row.instance_id != instance_id))
+        seller_wallet = self.seller.with_money(
+            self.seller.money - quote.total)
+        seller = replace(
+            seller_wallet,
+            inventory_ids=seller_wallet.inventory_ids + (instance_id,),
+            known_records=seller_wallet.known_records + (
+                TradeOwnedRecord(item.instance_id, item.reference, item.amount),))
+        updated = replace(self, buyer=buyer, seller=seller,
+                          revision=self.revision + 1)
+        receipt = {
+            'direction': 'sell',
             'revision': updated.revision,
             'instance_id': item.instance_id,
             'reference': item.reference,

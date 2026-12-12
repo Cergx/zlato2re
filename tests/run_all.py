@@ -50,7 +50,7 @@ FLOORS = {
     'test_physical_damage.py': 5,
     'test_cscript_dialogue_subset.py': 73,
     # Bounded Gryn P388 purchase consumer; floor travels with its test file.
-    'test_gryn_trade_exchange.py': 4,
+    'test_gryn_trade_exchange.py': 5,
     'test_kotar_gryn_route_purchase.py': 1,
     'test_kotar_gryn_trade_checkpoint.py': 1,
     'test_kotar_gryn_walk_purchase.py': 1,

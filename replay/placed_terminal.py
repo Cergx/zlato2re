@@ -382,14 +382,19 @@ class PlacedTerminalSession(PlacedSession):
                     'captured item technical key/reference join disagrees')
             wallet_name = self._trade_technical_name(
                 before.buyer.wallet_reference, names)
-            owner = apply_person_item_moves(
-                owner,
-                ({'person': 'Hero', 'reference': wallet_name,
-                  'amount': before.buyer.money - after.buyer.money,
-                  'direction': 'out'},
-                 {'person': 'Hero', 'reference': item.technical_name,
-                  'amount': item.amount, 'direction': 'in'}),
-                sdb, items_pak)
+            if after.buyer.money >= before.buyer.money:
+                moves = ({'person': 'Hero', 'reference': item.technical_name,
+                          'amount': item.amount, 'direction': 'out'},
+                         {'person': 'Hero', 'reference': wallet_name,
+                          'amount': after.buyer.money - before.buyer.money,
+                          'direction': 'in'})
+            else:
+                moves = ({'person': 'Hero', 'reference': wallet_name,
+                          'amount': before.buyer.money - after.buyer.money,
+                          'direction': 'out'},
+                         {'person': 'Hero', 'reference': item.technical_name,
+                          'amount': item.amount, 'direction': 'in'})
+            owner = apply_person_item_moves(owner, moves, sdb, items_pak)
             if (self._trade_owner_reference_counts(owner)
                     != after.buyer.reference_counts()
                     or owner.current_owner.money != after.buyer.money):
@@ -475,6 +480,38 @@ class PlacedTerminalSession(PlacedSession):
         noun_cap = 'Gryn' if noun == 'Gryn' else 'Merchant'
         lines = [
             'PORT_ONLY %s %s purchase: instance=%d ref=%d x%d for %d.'
+            % (('generated' if generated else 'captured'), noun,
+               receipt['instance_id'], receipt['reference'], receipt['quantity'],
+               receipt['total']),
+            'Wallets: Hero %d->%d; %s %d->%d.'
+            % (receipt['buyer_before'], receipt['buyer_after'], noun,
+               receipt['seller_before'], receipt['seller_after']),
+            'Seller tracked rows after transfer: %s.'
+            % ', '.join('%d@%d x%d' % (row.instance_id, row.reference, row.amount)
+                        for row in updated.seller.known_records),
+        ]
+        if generated:
+            lines[1] += (' %s wallet approximate (first generated 812 '
+                         'stack; consolidation untraced).' % noun_cap)
+        self.trade_market = updated
+        self.hero_owner = hero_owner
+        self.trade_receipt = receipt
+        print('\n'.join(lines), file=stream)
+
+    def sell_trade_instance(self, instance_id, stream):
+        if self.trade_market is None:
+            raise PlacedSessionRefused('no captured trade snapshot is loaded')
+        before = self.trade_market
+        preview = self.trade_preview
+        updated, receipt = before.sell(preview, instance_id)
+        hero_owner = self._prepare_trade_hero_owner(
+            before, updated, receipt['instance_id'])
+        generated = 'generated_first_entry' in dict(before.provenance)
+        noun = ('Gryn' if before.merchant_person_id
+                == TRADE_MERCHANT_PERSON_ID else 'merchant')
+        noun_cap = 'Gryn' if noun == 'Gryn' else 'Merchant'
+        lines = [
+            'PORT_ONLY %s %s sale: instance=%d ref=%d x%d for %d.'
             % (('generated' if generated else 'captured'), noun,
                receipt['instance_id'], receipt['reference'], receipt['quantity'],
                receipt['total']),
@@ -1660,7 +1697,7 @@ class PlacedTerminalSession(PlacedSession):
               'exits, travel <target-level> [<script-name>], speakers, speaker <x> <y>, inventory, '
               'item <kind> <reference>, trade-find <technical-key>, trade-page <n>, trade-row <n>, '
               'trade-bind <snapshot-path> [<level> <seed> [<merchant>] | <merchant>], trade-state, trade-quote <captured-instance-id>, '
-              'trade-buy <captured-instance-id>, party, owners, atlas, '
+              'trade-buy <captured-instance-id>, trade-sell <captured-instance-id>, party, owners, atlas, '
               'restart, save [<path>], checkpoint-info, diary, quest-requests, '
               'load <path>, choose <n>, speaker <person-id>, '
               'help, quit. EOF closes '
@@ -1741,7 +1778,9 @@ class PlacedTerminalSession(PlacedSession):
               'current exact merchant page preview and '
               'prints its measured offer. trade-buy <captured-instance-id> '
               'applies that quote to the session-only PORT_ONLY Hero projection '
-              'and the seller ledger. Load it with --trade-snapshot; the '
+              'and the seller ledger; trade-sell <captured-instance-id> sells a '
+              'buyer-owned captured instance back at the native counter-price '
+              '(adjusted / multiplier). Load it with --trade-snapshot; the '
               'snapshot is not native live stock or checkpoint persistence, '
                'and only the qualified captured pair, a generated '
                'first-entry ledger (seller wallet approximate) or a '
@@ -5590,6 +5629,25 @@ class PlacedTerminalSession(PlacedSession):
                 except (PlacedSessionRefused, TradeSnapshotError, OSError,
                         ValueError, KeyError, TypeError, PakError) as exc:
                     print('Refused: trade purchase failed: %s; state unchanged.'
+                          % exc, file=stdout)
+                continue
+            if folded == 'trade-sell' or folded.startswith('trade-sell '):
+                parts = command.split()
+                if (len(parts) != 2 or not parts[1].isascii()
+                        or not parts[1].isdigit() or len(parts[1]) > 10):
+                    print('Refused: use trade-sell <captured-instance-id> as an '
+                          'unsigned 32-bit id; state unchanged.', file=stdout)
+                    continue
+                instance_id = int(parts[1], 10)
+                if instance_id > 0xffffffff:
+                    print('Refused: captured instance id exceeds unsigned 32-bit; '
+                          'state unchanged.', file=stdout)
+                    continue
+                try:
+                    self.sell_trade_instance(instance_id, stdout)
+                except (PlacedSessionRefused, TradeSnapshotError, OSError,
+                        ValueError, KeyError, TypeError, PakError) as exc:
+                    print('Refused: trade sale failed: %s; state unchanged.'
                           % exc, file=stdout)
                 continue
             if folded == 'trade-find' or folded.startswith('trade-find '):
