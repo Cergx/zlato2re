@@ -114,7 +114,7 @@ _RESIST_BASE = {'piercing': 5, 'chopping': 4}
 # cross-hero estimates. Each additional intrinsic-bearing item beyond
 # the first subtracts _RESIST_PENALTY (non-additive pair 297+381).
 _CLOTHING_INTRINSIC = {
-    297: (14, 13, 16), 381: (17, 14, 13), 380: (7, 14, 13), 371: (4, 0, 0),
+    297: (14, 13, 16), 381: (17, 14, 13), 380: (7, 12, 13), 371: (4, 0, 0),
 }
 _RESIST_PENALTY = (8, 7, 8)
 

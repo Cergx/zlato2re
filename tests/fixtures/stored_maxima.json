@@ -1,9 +1,19 @@
 {
   "capture": "runs/regen-watch/maxima-28256.json",
-  "scope": "Auth slot1 with core+296 (LIFE current) and core+304 edited (304: 38->20): sheet shows LIFE 31/80 and AP 38/38 - maxima recomputed on load, not read from stored core fields. Stored-maxima hypothesis refuted; slot3 deviations (+4 LIFE/+3 ENERGY/+2 AP) live in recompute inputs not yet identified.",
+  "scope": "Auth slot1 with core+296 (LIFE current) and core+304 edited (304: 38->20): sheet shows LIFE 31/80 and AP 38/38 - maxima recomputed on load, not read from stored core fields. Stored-maxima hypothesis refuted; slot3 deviations (+4 LIFE/+3 ENERGY/+2 AP) live in recompute inputs not yet identified. Addendum (storedmax-23336): auth slot2 sheet AP 32/32 while stored dword77=9 (saved current AP, refilled on load); auth slot4 sheet ENERGY 33/34 with stored dword76=33 (current). Triple = (life_current, energy_current, ap_current); all maxima recomputed at load. Slot2 native pierce resist direct read 17 (not 19): I380 pierce corrected 14->12.",
   "sheet_frame": {
     "path": "runs/game-command/faef1fe2-d9c2-40c9-b80e-bd28e837253b/frame-3.png",
     "sha256": "94c844b4e0a473a46c594c0cfa4c2ab5646091f1f22b0e9e51f61daffa76782a"
   },
-  "conclusion": "Engine recomputes maxima at load; hero-intrinsic deviation source remains unidentified. No port change."
+  "conclusion": "Engine recomputes maxima at load; hero-intrinsic deviation source remains unidentified. No port change.",
+  "addendum_frames": {
+    "slot2": {
+      "path": "runs/game-command/be3373aa-fbd4-486d-83d8-71e0d8b166c3/frame-3.png",
+      "sha256": "c607b5b2bc872eaab66233754ade2cd57267893ace2afde7d7310c1957397586"
+    },
+    "slot4": {
+      "path": "runs/game-command/088bcf68-55f2-480a-9908-af26f514f964/frame-3.png",
+      "sha256": "eaab20da5f342c071c1fd89a8a2dc8a093252642ada5cbcf5e6e9f247b9325b9"
+    }
+  }
 }
