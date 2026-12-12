@@ -1,0 +1,78 @@
+{
+  "scope": "Right-column sheet values mined from existing sweep frames (no new sessions).",
+  "physical_resist_vs_con": {
+    "con6_L20": {
+      "crushing": 3,
+      "piercing": 8,
+      "chopping": 6
+    },
+    "con10_L20": {
+      "crushing": 12,
+      "piercing": 12,
+      "chopping": 11
+    },
+    "con12_L20": {
+      "crushing": 22,
+      "piercing": 19,
+      "chopping": 17
+    },
+    "con13_L20": {
+      "crushing": 28,
+      "piercing": 25,
+      "chopping": 25
+    },
+    "con14_L20": {
+      "crushing": 29,
+      "piercing": 25,
+      "chopping": 25
+    },
+    "con15_L20": {
+      "crushing": 29,
+      "piercing": 25,
+      "chopping": 25
+    },
+    "con19_L20": {
+      "crushing": 30,
+      "piercing": 25,
+      "chopping": 25
+    }
+  },
+  "physical_resist_vs_level": {
+    "L1_con13": {
+      "crushing": 23,
+      "piercing": 19,
+      "chopping": 17
+    },
+    "L10_con13": {
+      "crushing": 28,
+      "piercing": 25,
+      "chopping": 25
+    },
+    "L17_con13": {
+      "crushing": 28,
+      "piercing": 25,
+      "chopping": 25
+    },
+    "vertas_L1_con5": {
+      "crushing": 2,
+      "piercing": 2,
+      "chopping": 2
+    },
+    "slot2_L14_con12": {
+      "crushing": 12,
+      "piercing": 17,
+      "chopping": 17
+    }
+  },
+  "magic_resist_base_vs_wis": {
+    "wis5": 5,
+    "wis7": 9,
+    "wis9": 11,
+    "note": "shadow/gods/elemental/light/dark bases; level-independent (level sweep wis7 const 9% L1-L17); formula wis+2 if wis>=7 else wis fits measured"
+  },
+  "other_bases": {
+    "fire_cold_poison_note": "Cergx worn hero 11/11/15 const across levels; Vertas 0/0/0; slot2 1/1/2 \u2014 worn/template entangled, unresolved",
+    "immunity_base": "Vertas 5% all; Cergx displayed = 5 + resist_base + worn (shadow16, elemental18, nature41 fit; light41 implies worn 25 not totals 50 \u2014 unresolved)"
+  },
+  "conclusion": "Physical resist % saturates with con (cap ~25 pierce/chop at con13, crush 30 at con19) and with level (full by L10 at con13). No exact 2D fit attempted; not integrated."
+}
