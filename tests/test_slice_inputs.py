@@ -1,0 +1,52 @@
+import sys
+from pathlib import Path
+from unittest import TestCase
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
+
+from automation.host_paths import resolve_host_path
+from replay.slice_inputs import hero_slice_inputs
+
+
+def inputs_of(slot):
+    base = resolve_host_path('authoritative_zlato2')
+    return hero_slice_inputs((base / 'Saves' / slot).read_bytes())
+
+
+class SliceInputsTests(TestCase):
+    def test_slot1_matches_live_dump(self):
+        got = inputs_of('slot1.sav')
+        # Live dump (slice_dump_slot1.json): stats, a=51, xp, c=13,
+        # xppts and all 32 skills exact.
+        self.assertEqual(got['words'][:7], [8, 11, 20, 13, 9, 7, 11])
+        self.assertEqual(got['words'][7], 51)
+        self.assertEqual(got['words'][8], 19389)
+        self.assertEqual(got['words'][9], 13)
+        self.assertEqual(got['words'][10], 91)
+        self.assertEqual(got['skills'][9], 15)
+        self.assertEqual(got['skills'][31], 8195)
+        self.assertEqual(len(got['words']), 71)
+        self.assertFalse(got['has_bonus'])
+        self.assertEqual(got['stat_bonuses'], [0] * 7)
+        # Slice buffer rows observed live, exact 23-row sequence.
+        self.assertEqual(got['modifier_rows'], [
+            (7, 2, 65, 0), (52, 18, 129, 0), (51, 3, 129, 0),
+            (29, 5, 65, 0), (42, 25, 65, 0), (47, 25, 65, 0),
+            (44, 25, 65, 0), (28, -10, 65, 0), (7, 2, 65, 0),
+            (8, 1, 65, 0), (43, 2, 65, 0), (18, 6, 65, 0),
+            (45, 8, 65, 0), (1, 4, 65, 0), (9, 2, 65, 0),
+            (10, 2, 65, 0), (28, 7, 65, 0), (24, 40, 65, 0),
+            (27, 3, 65, 0), (15, 50, 68, 0), (44, 25, 68, 0),
+            (11, 2, 65, 0), (26, -30, 129, 0)])
+        self.assertEqual(got['level'], 20)
+
+    def test_vertas_empty(self):
+        got = inputs_of('slot0.sav')
+        self.assertEqual(got['words'][:7], [5, 5, 5, 5, 5, 5, 5])
+        self.assertEqual(got['modifier_rows'], [])
+        self.assertEqual(got['level'], 1)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

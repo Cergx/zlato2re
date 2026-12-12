@@ -1,0 +1,8 @@
+{
+  "capture": "runs/regen-watch/slicedump-3500.json",
+  "scope": "Live slice dump slot1 hero (key1): words0-6 base stats (8,11,20,13,9,7,11), idx8=XP 19389, idx10=xppts 91, idx9=13 (not level 20), idx11-42 skills exact vs save. Slice+0xc flag 0: bonus arrays (idx75-81 stats, idx98+ skills) all zero. Modifier buffer at slice+0x44: count 30, 23 valid template rows (e.g. (7,2,65)x2, (52,18,129), (51,3,129), flags-68 rows present) then stale garbage. Slice ptr ASLR 0x3fdd680, Server base 0x14000000 this process.",
+  "sheet_frame": {
+    "path": "runs/game-command/a8834ac9-67dd-42c1-8871-78c04f83cead/frame-3.png",
+    "sha256": "d576a7d6c48781fe15671751c6599325c39759fd29dafc3906af626b234aaa15"
+  }
+}
