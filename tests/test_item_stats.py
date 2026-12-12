@@ -48,6 +48,16 @@ class ItemStatsTest(unittest.TestCase):
         self.assertEqual(stats['damage']['pricking'], (2, 6))
         self.assertEqual(stats['damage']['crushing'], (0, 0))
 
+    def test_accessory_template_mods(self):
+        ring = load_item_stats(236)
+        self.assertEqual(ring['template_mods'], ((24, 40, 65, 0), (27, 3, 65, 0)))
+        self.assertIsNone(ring['damage'])
+        self.assertEqual(load_item_stats(233)['template_mods'][0], (51, 3, 129, 0))
+        self.assertEqual(load_item_stats(76)['template_mods'][0], (15, 50, 68, 0))
+        self.assertEqual(load_item_stats(215)['template_mods'], ())
+        self.assertEqual(load_item_stats(6)['template_mods'], ())
+        self.assertIsNone(load_item_stats(713)['template_mods'])
+
     def test_money_and_paper(self):
         self.assertEqual(load_item_stats(812)['price'], 1)
         paper = load_item_stats(971)

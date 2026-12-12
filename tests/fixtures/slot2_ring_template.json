@@ -1,0 +1,67 @@
+{
+  "capture": "runs/regen-watch/ring-tmpl-29808.json",
+  "manifest": "runs/20261212T144825.199170Z-input-bbc115a7/manifest.json",
+  "scope": "Slot2 XP15300 lvl18. Worn236 left cell base AP35 (slot2_ring_ap.json). Variants change one dword only.",
+  "source_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+  "boxes": [
+    [
+      570,
+      268,
+      625,
+      284
+    ],
+    [
+      17,
+      371,
+      37,
+      390
+    ],
+    [
+      470,
+      135,
+      625,
+      152
+    ]
+  ],
+  "cases": [
+    {
+      "ref": 215,
+      "effect": 27,
+      "ap": 32,
+      "frame": {
+        "path": "runs/game-command/a7281395-0565-4b88-9f54-1f90c851dfbc/frame-5.png",
+        "sha256": "a8cda31aabfc1c3fdf7bd194baf443fdf353a34aa6a13488767362dd5cc67e96"
+      },
+      "tooltip": {
+        "path": "runs/game-command/a3152275-80cd-417c-b305-35e5a9d46e00/frame-3.png",
+        "sha256": "26f1c3b87494c94073109e0b17109f586e28b1e6a8c2c6d54d2cec9f50278609"
+      },
+      "matches_original": [
+        false,
+        false,
+        true
+      ],
+      "input_sha256": "233a89cf7643223e3597137ae84da0c758c9001d07b9e2196f1f5bd80490bf0d"
+    },
+    {
+      "ref": 236,
+      "effect": 0,
+      "ap": 35,
+      "frame": {
+        "path": "runs/game-command/72023503-e80f-481d-8e59-77d549795a5b/frame-5.png",
+        "sha256": "6a83764a7574bb58ce097e7e5d559f15dc49e97ccc969aed4d9a692ed1296cdc"
+      },
+      "tooltip": {
+        "path": "runs/game-command/d78c7f12-be81-4122-9aa9-8d01aa23fa7d/frame-3.png",
+        "sha256": "ac0e3cd7fd74de1f813fea1881f3ec02a65abe9047e8a39a51b2bc0b073b6361"
+      },
+      "matches_original": [
+        true,
+        true,
+        true
+      ],
+      "input_sha256": "55e4118169ff70f85ad69df3ed9f7159a1494f7c90b57c52ac897a285a541a95"
+    }
+  ],
+  "conclusion": "Reference drives template tooltip/AP: ref215 drops AP35->32 and shows 215 tooltip despite saved rows unchanged; effect0 keeps AP35 and +3 tooltip. Saved instance row is not the bonus source for 236."
+}

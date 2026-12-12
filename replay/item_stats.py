@@ -40,6 +40,25 @@ def _native_properties(uid: int, tail: bytes) -> list[int]:
     return list(words)
 
 
+def _accessory_template_mods(props):
+    """Intrinsic (effect, amount, flags, zero) rows for rings/bracelets.
+
+    Tail layout at words[18]: count, then count rows of four words.
+    Verified against slot2_ring_template.json: 236.itm rows
+    (24,40,65,0),(27,3,65,0) drive the +3 AP tooltip/bonus while the
+    saved instance row is ignored. None outside the exact shape.
+    """
+    if len(props) < 19:
+        return None
+    count = props[18]
+    if count < 0 or len(props) != 19 + 4 * count:
+        return None
+    rows = tuple(tuple(props[19 + 4 * i:23 + 4 * i]) for i in range(count))
+    if any(row[3] != 0 for row in rows):
+        return None
+    return rows
+
+
 def load_item_stats(uid: int) -> dict:
     """Read one items\\data\\<uid>.itm template + decoded stats."""
     base = os.fspath(resolve_host_path('authoritative_zlato2')) + '\\Data'
@@ -52,12 +71,17 @@ def load_item_stats(uid: int) -> dict:
         return props[index] if 0 <= index < len(props) else None
 
     damage = None
-    if len(props) >= 24:
-        damage = {'crushing': (at(18), at(19)),
-                  'hacking': (at(20), at(21)),
-                  'pricking': (at(22), at(23))}
+    if rec['unresolved_header'][0] in (15, 17):
+        template_mods = _accessory_template_mods(props)
+    else:
+        template_mods = None
+        if len(props) >= 24:
+            damage = {'crushing': (at(18), at(19)),
+                      'hacking': (at(20), at(21)),
+                      'pricking': (at(22), at(23))}
     return {'uid': uid, 'template_id': rec['template_id'],
             'weight_units': rec['weight_units'], 'price': at(2),
             'ap_cost': at(5), 'attack_distance': at(7),
             'hit_chance': at(9), 'damage': damage,
+            'template_mods': template_mods,
             'header': rec['unresolved_header']}
