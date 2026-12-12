@@ -1200,9 +1200,15 @@ class PlacedSession:
                  if entry['person_id'] == market.merchant_person_id
                  and tuple(entry['position'])
                  == tuple(market.merchant_position)), None)
+            p300_context = (
+                self.level.casefold() == 'l4_1'
+                and tuple(self.target) == (98, 141)
+                and self.area_key == 'L3_1'
+                and market.merchant_person_id
+                == 'L4_1.P300_Marvian_Trader')
             if (self.level.casefold() != merchant_level
                     or tuple(self.target) != tuple(market.merchant_position)
-                    or self.area_key != 'RL_5'):
+                    or (self.area_key != 'RL_5' and not p300_context)):
                 raise PlacedSessionRefused(
                     'the trade-purchase checkpoint supports only registry '
                     'merchants at their market position in their level '

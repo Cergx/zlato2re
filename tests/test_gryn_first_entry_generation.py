@@ -3185,15 +3185,22 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                 'Wallets: Hero %d->%d; merchant %d->%d.'
                 % (hero_before, hero_after, merch_before, merch_after),
                 history, label)
-            # Save must refuse: the entry gate forces --area-key L3_1
-            # (slot3 vars) while the trade-purchase checkpoint profile
-            # admits only RL_5 area sessions. Pinned honestly; no resume.
-            self.assertIn(
-                'Refused: the trade-purchase checkpoint supports only '
-                'registry merchants at their market position in their '
-                'level in RL_5, not l4_1 at [98, 141] in L3_1',
-                history, label)
-            self.assertFalse(checkpoint.exists(), label)
+            # Save/resume: exact P300 context (l4_1 @98,141 in L3_1)
+            # admitted to the trade-purchase profile.
+            self.assertTrue(checkpoint.exists(), label)
+            proc2 = subprocess.Popen(
+                [sys.executable, '-m', 'replay.placed_terminal',
+                 '--resume-checkpoint', str(checkpoint)],
+                cwd=str(ROOT), stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                text=True)
+            history2, _ = proc2.communicate('trade-state\nquit\n',
+                                            timeout=180)
+            self.assertEqual(proc2.returncode, 0, history2[-3000:])
+            self.assertIn('Hero owner=171 wallet=%d' % hero_after,
+                          history2, label)
+            self.assertIn('merchant owner=182 wallet=%d' % merch_after,
+                          history2, label)
 
     def test_terminal_p662_l11_1_generated_only(self):
         # No configured save carries an L11_1 chunk: save-derived refuses.
