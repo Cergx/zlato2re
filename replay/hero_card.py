@@ -100,7 +100,8 @@ def derived_stats(effective, totals, level):
     Fitted to the native sweep fixtures named in the module docstring.
     A dexterity sweep (dex_sweep.json) showed dexterity moves only AP
     (+1 each); the remaining cross-hero differences are level terms:
-    LIFE adj -11 at lv1, -2 at lv14, 0 at lv20; ENERGY (level-20)//4;
+    LIFE adj -11 at lv1, 0 at lv20 (lv14 native sheet is 4 below
+    formula, slot2_sheet.json); ENERGY (level-20)//4 (exact at lv14);
     AP (level-20)//10; capacity slope 4.1/19 per level (lv1 vs lv20
     points only). Effect 30 adds 0.12 per amount (one measured
     point: amt5 -> +0.6).

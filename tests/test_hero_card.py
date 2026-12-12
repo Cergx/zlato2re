@@ -53,11 +53,6 @@ class CardTests(unittest.TestCase):
                      (17, 236, 1), (15, 76, 1))})
 
 
-    def test_slot2_derived_life(self):
-        # Native sheet: LIFE-max 65 at effective con12/str8/dex19 (slot2 fixture).
-        self.assertEqual(card_of('slot2.sav')['derived_stats']['life_max'], 65)
-
-
 class EffectiveStatsTests(unittest.TestCase):
     def test_template_rows_replace_saved_for_accessories(self):
         worn = ((17, 236, ((27, 0),)), (17, 215, ((7, 2),)),

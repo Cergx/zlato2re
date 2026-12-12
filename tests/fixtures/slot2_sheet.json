@@ -1,0 +1,33 @@
+{
+  "capture": "runs/regen-watch/slot2lvl-33008.json",
+  "manifest": "runs/20261212T174925.306547Z-input-25d44a7a/manifest.json",
+  "cleanup": "COMPLETED no errors via focus wrapper",
+  "scope": "Authoritative slot2.sav copied to disposable slot10 (picker-known row), Cergx L14 native sheet.",
+  "native": {
+    "level": 14,
+    "effective_stats": [
+      8,
+      12,
+      19,
+      14,
+      9,
+      7,
+      11
+    ],
+    "life_max": 61,
+    "energy_max": 38,
+    "ap_max": 32,
+    "capacity_max": 41.4,
+    "frame": {
+      "path": "runs/game-command/bbadbc40-74d1-4db0-a897-d30898c97b9a/frame-3.png",
+      "sha256": "7eaf53a219e0f769e755add651183be8c8d18c847c4f7e66fff75910969abfc9"
+    }
+  },
+  "formula_prediction": {
+    "life_max": 65,
+    "energy_max": 38,
+    "action_points_max": 34,
+    "capacity_max": 44.91
+  },
+  "conclusion": "ENERGY formula exact at L14 (38). LIFE formula over by 4 (65 vs 61), AP over by 2 (34 vs 32), capacity over by 3.5 (44.9 vs 41.4): cross-hero level/attr terms unresolved beyond lv1/lv20 anchors."
+}
