@@ -215,9 +215,12 @@ def weapon_damage(worn, totals, skills, effective, level):
     """Sheet damage ranges for the first worn modelled weapon.
 
     Fitted to native sheet readings (tests/fixtures/skill_bonus.json,
-    weapon_swaps.json, throwing_damage.json): each end =
-    round(template*0.72) + weapon skill (capped at 10+level//4: a
-    stored 30 displayed as 15 at lv20) + worn damage effect amount.
+    weapon_swaps.json, throwing_damage.json, slot3_damage.json):
+    each end = round(template*factor) + weapon skill (capped at 15:
+    a stored 30 displayed as 15 at lv20, and skill 15 at lv8 adds
+    the full 15) + worn damage effect amount. Factor by level:
+    max(0.72, 1-(level-8)/30) - lv8 reads 1.0, lv14 reads ~0.8,
+    lv20 reads 0.72 (slot3_damage.json; lv15-17 unmeasured).
     Below any template requirement (attention/strength/wisdom/
     constitution/dexterity words) the weapon is inactive (unarmed
     crushing 1-8, accuracy 62).
@@ -242,14 +245,15 @@ def weapon_damage(worn, totals, skills, effective, level):
                     'crushing': (1, 8), 'piercing': (0, 0), 'chopping': (0, 0),
                     'accuracy': 62}
         skill = (0 if skill_index is None
-                 else min(skills[skill_index], 10 + level // 4))
+                 else min(skills[skill_index], 15))
+        factor = max(0.72, 1.0 - max(0, level - 8) / 30)
         ranges = {}
         for name, template in damage.items():
             if template == (0, 0):
                 ranges[name] = (0, 0)
                 continue
             bonus = totals.get(_DAMAGE_EFFECT[name], 0)
-            ranges[name] = tuple((72 * end + 50) // 100 + skill + bonus
+            ranges[name] = tuple(int(end * factor + 0.5) + skill + bonus
                                   for end in template)
         return {'reference': reference, 'active': True,
                 'crushing': ranges['crushing'], 'piercing': ranges['pricking'],

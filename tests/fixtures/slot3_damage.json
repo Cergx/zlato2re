@@ -1,0 +1,17 @@
+{
+  "capture": "runs/regen-watch/slot3dmg-25220.json",
+  "scope": "Auth slot3 (L8, 742 crossbow ends crush9-12/pierce6-20/chop6-9) native sheets at ranged skill 8/15/0 (core+92 edits): ranges (17-20,14-29,14-17) acc79 / (24-27,21-36,21-24) acc90 / (9-12,6-21,6-9) acc79. Damage end = round(t*factor)+skill: factor 1.0 at L8 (pierce max +1 anomaly at t=20), ~0.8 at L14 (slot2 sheet), 0.72 at L20 (slot1). Skill adds uncapped to 15 at L8 (flat cap 15 fits L20 stored-30 case; old 10+L//4 cap refuted). Accuracy at skill0/8 both 79 vs port hit+skill+5 (75/83) - unresolved, left as-is.",
+  "skill8_frame": {
+    "path": "runs/game-command/44548849-af53-4dd8-928c-480a4930fc01/frame-3.png",
+    "sha256": "e219514f387c26f05af8806d86e1db5145d50324526524b4dc37e302570d3653"
+  },
+  "skill15_frame": {
+    "path": "runs/game-command/37879dd9-451a-4d2d-b9ff-a811be145b11/frame-3.png",
+    "sha256": "52196b5f124e53d6aaeb9bee71d1c6d3de71301070f28d0da856bf07d244913f"
+  },
+  "skill0_frame": {
+    "path": "runs/game-command/fbbb31c5-f915-4e80-8653-77d45b814e8e/frame-3.png",
+    "sha256": "b0eb232726ac0cd468b9e4c871e13db41f59bf00b73c0afbb37db34b3bac944e"
+  },
+  "conclusion": "hero_card.weapon_damage: factor=max(0.72, 1-(level-8)/30), skill cap 15 flat. Slot1 pins unchanged; slot2 ranges now (20-23,18-29,18-20) vs native (20-22,18-29,18-20) - crush max off by 1 (factor 0.79 would fit, unmeasured tier)."
+}
