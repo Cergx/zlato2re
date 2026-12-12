@@ -255,10 +255,21 @@ def weapon_damage(worn, totals, skills, effective, level):
             bonus = totals.get(_DAMAGE_EFFECT[name], 0)
             ranges[name] = tuple(int(end * factor + 0.5) + skill + bonus
                                   for end in template)
+        if skill_index is None:
+            accuracy = min(90, stats['hit_chance'] + acc_add)
+        elif skills[skill_index] >= 10:
+            # Accuracy (accuracy.json, slot3 ranged8/9/12/15 + attn
+            # 10/13/25): hit + skill + level + (attn-13)//3, cap 90.
+            accuracy = min(90, stats['hit_chance'] + skill + level
+                           + (effective[3] - 13) // 3)
+        else:
+            # Below skill 10 the skill term floors at 9.
+            accuracy = min(90, stats['hit_chance'] + max(skill, 9)
+                           + (effective[3] - 13) // 3)
         return {'reference': reference, 'active': True,
                 'crushing': ranges['crushing'], 'piercing': ranges['pricking'],
                 'chopping': ranges['hacking'],
-                'accuracy': min(90, stats['hit_chance'] + skill + acc_add)}
+                'accuracy': accuracy}
     return {'reference': None, 'active': False,
             'crushing': (1, 8), 'piercing': (0, 0), 'chopping': (0, 0),
             'accuracy': 53}

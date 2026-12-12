@@ -1,0 +1,27 @@
+{
+  "capture": "runs/regen-watch/acc-23304.json",
+  "scope": "Auth slot3 (742 hit70, L8) accuracy sweeps: ranged skill 0/8/9 -> 79%%, 12 -> 90%%, 15 -> 90%% (cap); attn 10/13/25 at skill8 -> 78/79/83%%; dex 5/18/30 at skill8 -> 79%% (dex irrelevant). Model: skill<10: hit+max(skill,9)+(attn-13)//3; skill>=10: hit+skill+level+(attn-13)//3; cap 90. Fits slot3 all points, slot1 (cap90) and slot2 (90). Melee branch unchanged (hit+7).",
+  "frames": {
+    "dex30": {
+      "path": "runs/game-command/3b873525-242b-4d1e-a183-318083b92226/frame-3.png",
+      "sha256": "7a9c97e823ff9d7dd75ea06b94136d1ada03722d1a91a902a667cb355c862823"
+    },
+    "attn10": {
+      "path": "runs/game-command/b2886410-ce40-4c83-ac4a-cb6272ae8fdf/frame-3.png",
+      "sha256": "7e4714159761c91a0b6ebfd054ab52f33ad24514ef0f84d4ddd2553f297cfba7"
+    },
+    "attn25_real": {
+      "path": "runs/game-command/10cbf913-a548-497f-8912-e3b2c7c9671e/frame-5.png",
+      "sha256": "c723365fa3a67425e369bc3b44705aab5e6ed04a48978a6bee6bccb0983f8190"
+    },
+    "skill9": {
+      "path": "runs/game-command/9a229bdb-1957-472b-b9e3-aa6e340b089f/frame-4.png",
+      "sha256": "832664aaa7c13b29f93efa6f3021ee940814e0fe2a37b741aa748b22cb186953"
+    },
+    "skill12": {
+      "path": "runs/game-command/ca4393c3-7407-4663-a86b-22b7cb81ab42/frame-3.png",
+      "sha256": "0316420447009dfb0378622892d72a4d4e141afa0b70192f121b14389e340701"
+    }
+  },
+  "conclusion": "hero_card ranged accuracy replaced; slot3 pin still blocked by pierce-max +1 anomaly at factor 1.0 (native 29 vs model 28)."
+}
