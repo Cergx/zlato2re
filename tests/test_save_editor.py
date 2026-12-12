@@ -137,11 +137,30 @@ class SaveEditorTest(unittest.TestCase):
             save.swap_worn_pair(pair)
             self.assertEqual(hashlib.sha256(save.rebuild()).hexdigest(), control['sha256'])
 
-    def test_incomplete_or_duplicate_pair_is_atomic(self):
-        save = save_editor.NativeSave((BASE / 'slot2.sav').read_bytes())
+    def test_single_accessory_changes_only_native_cell_byte(self):
+        raw = (BASE / 'slot2.sav').read_bytes()
+        proof = json.loads((ROOT / 'tests/fixtures/slot2_single_cells.json').read_bytes())
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), proof['source_sha256'])
+        control, rings, bracelets = proof['loads']
+        for pair, trial, index in [('rings', rings, 1), ('bracelets', bracelets, 2)]:
+            save = save_editor.NativeSave(raw)
+            save.swap_worn_pair(pair)
+            edited = save.rebuild()
+            self.assertEqual(hashlib.sha256(edited).hexdigest(), trial['sha256'])
+            before, after = (sav.load_world(blob)[1] for blob in (raw, edited))
+            self.assertEqual([i for i, (a, b) in enumerate(zip(before, after, strict=True))
+                              if a != b], trial['changed_world_bytes'])
+            save.swap_worn_pair(pair)
+            self.assertEqual(hashlib.sha256(save.rebuild()).hexdigest(), control['sha256'])
+            self.assertEqual(save.describe()['pair_swaps'], [
+                dict(pair=pair, left_before=None, right_before=index),
+                dict(pair=pair, left_before=index, right_before=None)])
+
+    def test_empty_or_duplicate_pair_is_atomic(self):
+        save = save_editor.NativeSave((BASE / 'slot3.sav').read_bytes())
         before = bytes(save._world)
         for pair in ('rings', 'bracelets'):
-            with self.assertRaisesRegex(sav.SavError, 'both paired'):
+            with self.assertRaisesRegex(sav.SavError, 'both paired cells are empty'):
                 save.swap_worn_pair(pair)
             self.assertEqual(save._world, before)
         save = save_editor.NativeSave((BASE / 'slot1.sav').read_bytes())

@@ -1,0 +1,105 @@
+{
+  "capture": "runs/regen-watch/single-21796.json",
+  "source_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+  "scope": "L106 inventory after load. Cells in screen order: ring left/right, bracelet left/right. No manual equip.",
+  "boxes": [
+    [
+      17,
+      371,
+      37,
+      390
+    ],
+    [
+      250,
+      371,
+      270,
+      390
+    ],
+    [
+      17,
+      415,
+      45,
+      443
+    ],
+    [
+      242,
+      415,
+      270,
+      443
+    ]
+  ],
+  "columns": [
+    "index",
+    "ref",
+    "flags_before",
+    "flags_after"
+  ],
+  "loads": [
+    {
+      "pair": "control",
+      "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "changes": [],
+      "frame": {
+        "path": "runs/game-command/f6fc30be-1110-4011-9fcb-146c3e8dc693/frame-5.png",
+        "sha256": "a3c58611e0745957300adbe48f18404aa5b2216f70e939efc21c45e91a3eb231"
+      },
+      "screen_refs": [
+        null,
+        215,
+        null,
+        6
+      ],
+      "changed_world_bytes": []
+    },
+    {
+      "pair": "rings",
+      "sha256": "93016f1e55b56ea6b75c6adf37c528c9746577fa5d10031595c37001e9394a55",
+      "changes": [
+        [
+          1,
+          215,
+          2147615244,
+          2147549708
+        ]
+      ],
+      "frame": {
+        "path": "runs/game-command/f4a21acc-69a5-48f4-a05f-da5825c60aa8/frame-5.png",
+        "sha256": "64395f17767e98977c7cd69f37d06f142e572cf2bde396bf4ef8e8aef2f3e2aa"
+      },
+      "screen_refs": [
+        215,
+        null,
+        null,
+        6
+      ],
+      "changed_world_bytes": [
+        867651
+      ]
+    },
+    {
+      "pair": "bracelets",
+      "sha256": "498f80c6ffab49c22ee460464df47350ee63228b5d1909fe7916000d62cb1b8e",
+      "changes": [
+        [
+          2,
+          6,
+          524812,
+          262668
+        ]
+      ],
+      "frame": {
+        "path": "runs/game-command/68810725-0bf0-47d2-b5fd-c18ac586c6bf/frame-5.png",
+        "sha256": "81a9eff8c4e8d97354421e233f4ef2a884ce1b22dab7276661d1f2b0c8d37841"
+      },
+      "screen_refs": [
+        null,
+        215,
+        6,
+        null
+      ],
+      "changed_world_bytes": [
+        867887
+      ]
+    }
+  ]
+}

@@ -108,7 +108,7 @@ class NativeSave:
             self.set_sheet_dword(index, 0)
 
     def swap_worn_pair(self, pair):
-        """Exchange occupied cells without reordering records or touching extras."""
+        """Exchange sides of one or two worn items without reordering records."""
         if pair not in _PAIRED_CELLS:
             raise sav.SavError('expected rings or bracelets')
         if self._moves:
@@ -127,12 +127,13 @@ class NativeSave:
             if actual != kind or side not in (left, right) or side in cells:
                 raise sav.SavError('ambiguous paired cell flags')
             cells[side] = (index, item + 12, flags)
-        if len(cells) != 2:
-            raise sav.SavError('both paired cells must be occupied')
+        if not cells:
+            raise sav.SavError('both paired cells are empty')
         for _, offset, flags in cells.values():
             struct.pack_into('<I', body, offset, flags ^ mask)
-        self._swaps.append(dict(pair=pair, left_before=cells[left][0],
-                                right_before=cells[right][0]))
+        self._swaps.append(dict(pair=pair,
+                                left_before=cells[left][0] if left in cells else None,
+                                right_before=cells[right][0] if right in cells else None))
 
     def move_item(self, group, index, reference):
         """Append a complete record to the opposite group, without gameplay checks.
@@ -281,7 +282,7 @@ def main():
     source.add_argument('--source', type=Path, help='read-only source .sav')
     parser.add_argument('--life', type=int, help='current LIFE, not maximum LIFE')
     parser.add_argument('--swap-worn-pair', choices=_PAIRED_CELLS, action='append',
-                        help='swap occupied left/right cells before item moves; repeatable')
+                        help='exchange sides of one or two worn items before moves; repeatable')
     parser.add_argument('--move-item', type=int, nargs=3, action='append',
                         metavar=('GROUP', 'INDEX', 'REF'),
                         help='transfer between backpack (1) and worn (2), current zero-based '
