@@ -301,6 +301,28 @@ def effect_battery(rows, scale, f980, *, resist_pct=0, resist_draw=None,
     return flags, total, statuses
 
 
+_SPAWN_DIRECTIONS = ((-1, 0), (0, -1), (1, 0), (0, 1),
+                     (1, 1), (1, -1), (-1, 1), (-1, -1))
+
+
+def spawn_search(origin, probe, expand):
+    """FUN_1400fccc: spiral placement search around origin.
+
+    probe(dx, dy) returns a free (x, y) or None for that
+    direction step; expand() advances the search ring and
+    returns False when exhausted, falling back to origin.
+    Directions probe in native order (-1,0),(0,-1),(1,0),(0,1),
+    (1,1),(1,-1),(-1,1),(-1,-1) per ring.
+    """
+    while True:
+        for dx, dy in _SPAWN_DIRECTIONS:
+            found = probe(dx, dy)
+            if found is not None:
+                return found
+        if not expand():
+            return origin
+
+
 def resist_roll(resist_pct: float, draw: int | None) -> bool:
     """caseD_0 gate (flags 0x400 clear): True when the draw falls
     below the resist percent and the row is resisted. The caller

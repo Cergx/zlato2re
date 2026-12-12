@@ -12,7 +12,8 @@ from replay.effect_rows import (entry_allowed, expand_amount,
                                 physical_resist_pct, immunity_resist_pct,
                                 immunity_factor_pct, status_append,
                                 tail_out_value, summon_case, status_clear,
-                                global_flag_case, effect_battery)
+                                global_flag_case, effect_battery,
+                                spawn_search)
 
 
 class EffectRowsTests(TestCase):
@@ -136,6 +137,33 @@ class EffectRowsTests(TestCase):
             [(5, 0, 0, 0, 0, 0)], 1.0, handled, resist_pct=100,
             resist_draw=0)
         self.assertEqual((flags, total), (0x420 | 0x800, 0))
+
+    def test_spawn_search(self):
+        calls = []
+
+        def probe(dx, dy):
+            calls.append((dx, dy))
+            return (10, 20) if (dx, dy) == (0, 1) else None
+
+        self.assertEqual(spawn_search((0, 0), probe, lambda: True),
+                         (10, 20))
+        self.assertEqual(calls, [(-1, 0), (0, -1), (1, 0), (0, 1)])
+        # Exhausted expansion falls back to the origin.
+        self.assertEqual(
+            spawn_search((3, 4), lambda dx, dy: None, lambda: False),
+            (3, 4))
+
+        state = {'rings': 0}
+
+        def expand():
+            state['rings'] += 1
+            return state['rings'] < 2
+
+        def probe2(dx, dy):
+            return (7, 8) if state['rings'] >= 1 and (dx, dy) == (-1, 0) \
+                else None
+
+        self.assertEqual(spawn_search((0, 0), probe2, expand), (7, 8))
 
     def test_resist_roll(self):
         self.assertTrue(resist_roll(50.0, 49))
