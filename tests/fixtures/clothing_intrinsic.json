@@ -1,0 +1,23 @@
+{
+  "capture": "runs/regen-watch/intrinsic-33516.json",
+  "scope": "Slot1 hero (con15 L20) editor strip variants: naked (6,5,4); +297 only (20,18,20); +381 only (23,19,17); auth both (29,25,25). Intrinsics I297=(14,13,16), I381=(17,14,13) are NON-ADDITIVE: both-intrinsic sum (23,20,21) is ~8 less per type than sum of singles (31,27,29). Naked base equals slot4-hero naked at con>=13 (6,5,4): universal base(con) with crush step at con13, no level term (slot1 L20 naked = slot4 L4-derived base; both-worn equals L10 sweep hero values). 380 intrinsic ~(8,14,13) cross-hero (slot2 con12); 371 ~(4,0,0) cross-hero (slot5 con7). .itm pair fields props[18:24] do not match intrinsics directly.",
+  "frames": {
+    "naked": {
+      "path": "runs/game-command/d14e271b-8736-4dac-a096-b403755a47c9/frame-3.png",
+      "sha256": "7379ead01b4bffed380e1bb99ebabcd4d81b5591d9391d2d30909ec6f5bff8c1"
+    },
+    "only297": {
+      "path": "runs/game-command/81cae565-7c40-4247-b210-ab72b32c9547/frame-3.png",
+      "sha256": "417e246f4c143fba2bc20be4263a92e7e80945dca132d890f5e444a90d713373"
+    },
+    "only381": {
+      "path": "runs/game-command/58c32e57-e2aa-41e4-aa3f-6798de8df8d5/frame-3.png",
+      "sha256": "acd999d3e4a0a9870edff7c2616a2121b2ac76761013011751f178d77493438f"
+    },
+    "auth": {
+      "path": "runs/game-command/b4d5b590-1b3b-4bb2-ac35-8f47e565ea66/frame-3.png",
+      "sha256": "94c844b4e0a473a46c594c0cfa4c2ab5646091f1f22b0e9e51f61daffa76782a"
+    }
+  },
+  "conclusion": "Resist = universal base(con) + clothing intrinsics with diminishing combination (2nd item ~0.4x). Source field of intrinsic in .itm unidentified; per-item measured table for 297/381/380/371 only."
+}

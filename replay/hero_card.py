@@ -103,12 +103,20 @@ def effective_stats(stats, worn_mods, template_rows_of=_template_rows):
     return tuple(out)
 
 
-_RESIST_A = {
-    'crushing': {4: 2, 6: 3, 10: 12, 12: 22, 13: 23, 14: 24, 16: 24, 19: 25},
-    'piercing': {4: 8, 6: 8, 10: 12, 12: 19, 13: 19, 16: 19, 19: 19},
-    'chopping': {4: 5, 6: 6, 10: 11, 12: 17, 13: 17, 16: 17, 19: 17},
+# Naked base resists (naked_resist.json, clothing_intrinsic.json):
+# piercing/chopping flat, crushing steps up at const>=13. The old
+# A(const)+B tables conflated the sweep hero's clothing (its items
+# drop below const gates 12/13, faking const/level terms).
+_RESIST_BASE_CRUSH = {4: 3, 6: 2, 7: 2, 10: 3, 13: 6, 16: 6, 19: 6}
+_RESIST_BASE = {'piercing': 5, 'chopping': 4}
+# Clothing intrinsics (crushing, piercing, chopping) measured on one
+# hero by editor strip/re-wear (clothing_intrinsic.json); 380/371 are
+# cross-hero estimates. Each additional intrinsic-bearing item beyond
+# the first subtracts _RESIST_PENALTY (non-additive pair 297+381).
+_CLOTHING_INTRINSIC = {
+    297: (14, 13, 16), 381: (17, 14, 13), 380: (7, 14, 13), 371: (4, 0, 0),
 }
-_RESIST_B = {'crushing': 5, 'piercing': 6, 'chopping': 8}
+_RESIST_PENALTY = (8, 7, 8)
 
 
 def _interp_table(table, x):
@@ -123,7 +131,7 @@ def _interp_table(table, x):
     return points[-1][1]
 
 
-def derived_stats(effective, totals, level):
+def derived_stats(effective, totals, level, worn_refs=()):
     """Sheet maxima from effective (str, const, dex, attn, int, wis, luck).
 
     Fitted to the native sweep fixtures named in the module docstring.
@@ -177,16 +185,27 @@ def derived_stats(effective, totals, level):
         'armor_class': ((dex + 2) // 3
                         - (1 if 6 <= const < 13 else 0)
                         + totals.get(29, 0)),
-        # Physical resist bases: A(const) tables + B when const>=13
-        # and level>=10 (resist_2d.json); magic resist base from wis
-        # (combat_bases.json). Worn resist_chopping (19) adds on top.
-        'resist': {name: (_interp_table(table, const)
-                          + (_RESIST_B[name] if const >= 13 and level >= 10 else 0)
-                          + (totals.get(19, 0) if name == 'chopping' else 0))
-                   for name, table in _RESIST_A.items()},
+        # Physical resists: naked base(const) + clothing intrinsics
+        # (diminishing per extra item) + worn resist_chopping (19).
+        'resist': _physical_resists(const, totals, worn_refs),
         'magic_resist_base': magic_base,
         'immunities': immunities,
     }
+
+
+def _physical_resists(const, totals, worn_refs):
+    values = {
+        'crushing': _interp_table(_RESIST_BASE_CRUSH, const),
+        'piercing': _RESIST_BASE['piercing'],
+        'chopping': _RESIST_BASE['chopping'] + totals.get(19, 0),
+    }
+    items = [_CLOTHING_INTRINSIC[ref] for ref in worn_refs
+             if ref in _CLOTHING_INTRINSIC]
+    for index, name in enumerate(('crushing', 'piercing', 'chopping')):
+        values[name] += sum(item[index] for item in items)
+        if len(items) > 1:
+            values[name] -= _RESIST_PENALTY[index] * (len(items) - 1)
+    return values
 
 
 _RANGED_KINDS = (3, 4, 5)
@@ -303,7 +322,8 @@ def hero_card(world: bytes) -> dict:
         'xppts': core['xppts'],
         'stats': core['stats'],
         'effective_stats': effective,
-        'derived_stats': derived_stats(effective, totals, level),
+        'derived_stats': derived_stats(effective, totals, level,
+                                       [ref for _kind, ref, _amount in worn]),
         'skills': core['skills'],
         'weapon_damage': weapon,
         'crit_chance': crit,
