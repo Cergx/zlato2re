@@ -3760,6 +3760,35 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p735l12-walk-checkpoint.json', 550, 1092, 164, 'merchant',
             'nearest=L0.P735_weapontraider3@107,60 distance=6')
 
+    def test_walk_p707l13_l13_1_generated_anchor(self):
+        # l13_1 fresh anchor at packaged entry L13_1_e_L13_1_2 (34,33);
+        # partner entries e_L13_1_1/e_L13_2 have blocked origins.
+        self._walk_anchor_run(
+            'l13_1', 34, 33, [],
+            'p707l13', '68 46', 69,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P707_spelltraider2 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=69 '
+            'ref=1583 x1 for 125.',
+            'Wallets: Hero 1000->875; merchant 642->767.',
+            'p707l13-walk-checkpoint.json', 875, 767, 163, 'merchant',
+            'nearest=L0.P707_spelltraider2@68,46 distance=6')
+
+    def test_walk_p448l9_l9_1_generated_anchor(self):
+        # l9_1 fresh anchor at packaged entry L9_1_e_L9_2 (199,76).
+        self._walk_anchor_run(
+            'l9_1', 199, 76, [],
+            'p448l9', '168 32', 12,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P448_Life_Potion_Trader buyer_wallet=1000 '
+            'seller_wallet=607 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=12 '
+            'ref=1 x1 for 100.',
+            'Wallets: Hero 1000->900; merchant 607->707.',
+            'p448l9-walk-checkpoint.json', 900, 707, 169, 'merchant',
+            'nearest=L0.P448_Life_Potion_Trader@168,32 distance=6')
+
     def test_walk_p736_l10_2_generated(self):
         # Walk arm into a WALK_DESTINATIONS level: l10_1 fresh anchor ->
         # tg_exit_L10_2 edge into l10_2 (mask pixel 2538,374 is the
