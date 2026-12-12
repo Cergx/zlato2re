@@ -1,0 +1,9 @@
+{
+  "capture": "runs/regen-watch/grynflagiso2-23940.json",
+  "scope": "Gryn owner151 flag isolation attempt: slot0 load, S0 snapshot taken (151 absent in temple interior, 40 owners). Scouted route (door 425,475 -> minimap 810,160 -> street 400,300 -> 80,560 -> 30,560 x2) NOT reproduced: hero pathfinded to temple WEST guard door and wedged in guard dialogue (replies greet/demand/leave; demand advances flavor text, door stays shut); later reached south street plaza + west warehouse door, west ground clicks ignored (invalid targets). No S1/S3/S4 snapshots taken.",
+  "sheet_frame": {
+    "path": "runs/game-command/676cfdc6-d63a-4768-8fd7-5eb5a9ba4a73/frame-3.png",
+    "sha256": "bdd8148413124e9ef2f6c4a87550abb5222158bb231af65b27806c64abb6dfb9"
+  },
+  "conclusion": "Route blocker: tap-click walking is camera-position dependent and hero wedges at guard door. Next pass: use drag-walk town skills (goldenland-town-drag-walk / town-tap-march) for temple->town transit, then S1 entry + S3 last-replica + S4 panel snapshots."
+}
