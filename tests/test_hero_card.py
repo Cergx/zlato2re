@@ -8,7 +8,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from automation.host_paths import resolve_host_path
 from save_reader import load_world
-from replay.hero_card import effective_stats, effect_totals, hero_card
+from replay.hero_card import effective_stats, effect_totals, worn_bonuses, hero_card
 
 
 def card_of(slot):
@@ -22,6 +22,7 @@ class CardTests(unittest.TestCase):
             'name': 'Вертас', 'level': 1, 'xp': 0, 'xppts': 300,
             'stats': (5, 5, 5, 5, 5, 5, 5), 'effective_stats': (5, 5, 5, 5, 5, 5, 5),
             'effect_totals': {},
+            'worn_bonuses': {},
             'grid': (279, 71),
             'date': (1124, 5, 11), 'time': (6, 52), 'combat': False,
             'worn': ()})
@@ -35,6 +36,12 @@ class CardTests(unittest.TestCase):
                               44: 50, 28: -3, 8: 1, 43: 2, 18: 6, 45: 8,
                               1: 4, 9: 2, 10: 2, 24: 40, 27: 3, 15: 50,
                               11: 2, 26: -30},
+            'worn_bonuses': {
+                'damage_cold': 4, 'resist_nature_magic': 6,
+                'immunity_gods': 25, 'immunity_elemental': 2,
+                'immunity_light': 50, 'immunity_darkness': 8,
+                'immunity_nature': 25, 'armor_class': 5,
+                'crit_chance': 3, 'action_points': 3, 'fame': -3},
             'grid': (56, 86),
             'date': (1125, 9, 11), 'time': (21, 5), 'combat': True,
             'worn': ((11, 265, 1), (17, 233, 1), (15, 6, 1), (16, 155, 1),
@@ -56,6 +63,11 @@ class EffectiveStatsTests(unittest.TestCase):
         self.assertEqual(effective_stats((1, 2, 3, 4, 5, 6, 7), worn,
                                          template_rows_of=lambda ref: None),
                          (3, 2, 3, 4, 5, 6, 10))
+
+    def test_worn_bonuses_names_only_proven_fields(self):
+        self.assertEqual(worn_bonuses({1: 4, 22: 5, 30: 5, 52: 18, 7: 4}),
+                         {'damage_cold': 4, 'life_max': 5,
+                          'capacity_max_raw': 5})
 
     def test_unmapped_effects_ignored(self):
         worn = ((16, 155, ((18, 6), (45, 8), (28, 7))),)

@@ -10,6 +10,10 @@ retain kind, template reference and amount; they are not assigned to UI slots.
 Effective stats add proven attribute effects (6 str, 7 const, 8 attn,
 9 dex, 10 int, 11 wis, 12 luck) from worn rows: rings/bracelets (kinds 15/17) use their
 template rows when non-empty, else saved rows; other kinds use saved rows.
+`worn_bonuses` names the proven non-attribute totals (damage dealt,
+resistances, immunities, maxima, armor class, crit, AP, fame); base
+sheet values for those fields are not stored in the save, so only the
+worn bonuses are published, never invented totals.
 """
 from __future__ import annotations
 
@@ -51,6 +55,28 @@ def effect_totals(worn_mods, template_rows_of=_template_rows):
     return totals
 
 
+# effect -> worn bonus field name; each pinned by a native one-dword
+# experiment (see RE_TASKS row 2 fixtures). Capacity (30) stays in raw
+# amount units: its display scaling (amt5 -> +0.6 shown) is unrecovered.
+_BONUS_FIELDS = {
+    1: 'damage_cold', 33: 'damage_chopping', 34: 'damage_crushing',
+    35: 'damage_piercing',
+    3: 'resist_poison', 4: 'resist_cold', 5: 'resist_fire',
+    17: 'resist_shadow_magic', 18: 'resist_nature_magic',
+    19: 'resist_chopping',
+    42: 'immunity_gods', 43: 'immunity_elemental', 44: 'immunity_light',
+    45: 'immunity_darkness', 46: 'immunity_shadow', 47: 'immunity_nature',
+    22: 'life_max', 23: 'energy_max', 30: 'capacity_max_raw',
+    29: 'armor_class', 51: 'crit_chance', 27: 'action_points', 28: 'fame',
+}
+
+
+def worn_bonuses(totals):
+    """Named worn bonuses from effect totals (proven fields only)."""
+    return {name: totals[effect] for effect, name in _BONUS_FIELDS.items()
+            if effect in totals}
+
+
 def effective_stats(stats, worn_mods, template_rows_of=_template_rows):
     """Base stats plus worn attribute effects (see module docstring)."""
     out = list(stats)
@@ -66,6 +92,7 @@ def hero_card(world: bytes) -> dict:
     name, info = parse_bt_info(world)
     core = parse_hero_core(world)
     worn_mods = load_hero_worn_mods(world)
+    totals = effect_totals(worn_mods)
     return {
         'name': name,
         'level': xp_to_level(core['xp']),
@@ -73,7 +100,8 @@ def hero_card(world: bytes) -> dict:
         'xppts': core['xppts'],
         'stats': core['stats'],
         'effective_stats': effective_stats(core['stats'], worn_mods),
-        'effect_totals': effect_totals(worn_mods),
+        'effect_totals': totals,
+        'worn_bonuses': worn_bonuses(totals),
         'grid': core['grid'],
         'date': current_date(info),
         'time': save_time(info),
