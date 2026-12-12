@@ -86,13 +86,16 @@ def load_item_stats(uid: int) -> dict:
     # worn at eff con22; word14_con.json), [16]=attention too (742
     # word16=10: active at attn13/L8/luck5/dex5, inactive at attn5;
     # not level/luck/dex/skill; word16_attn.json), [17]=dexterity
-    # (702 gates exactly at 13). Word 15 unidentified. Evidence:
-    # weapon_requirements.json, crit_word13.json, weapon_dex_gate13.json.
+    # (702 gates exactly at 13). [15]=intellect (802 word15=17 moved
+    # bag->worn on slot3: dropped at int9, stays worn at int20;
+    # word15_int.json). Evidence: weapon_requirements.json,
+    # crit_word13.json, weapon_dex_gate13.json.
     requirements = None
     if damage is not None:
         requirements = {'attention': max(at(11), at(16)),
                         'strength': at(12), 'wisdom': at(13),
-                        'constitution': at(14), 'dexterity': at(17)}
+                        'constitution': at(14), 'intellect': at(15),
+                        'dexterity': at(17)}
     return {'uid': uid, 'template_id': rec['template_id'],
             'weight_units': rec['weight_units'], 'price': at(2),
             'ap_cost': at(5), 'attack_distance': at(7),

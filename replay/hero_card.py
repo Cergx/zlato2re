@@ -236,7 +236,8 @@ def weapon_damage(worn, totals, skills, effective, level):
         req = stats['requirements']
         if (effective[2] < req['dexterity'] or effective[0] < req['strength']
                 or effective[3] < req['attention'] or effective[5] < req['wisdom']
-                or effective[1] < req['constitution']):
+                or effective[1] < req['constitution']
+                or effective[4] < req['intellect']):
             return {'reference': reference, 'active': False,
                     'crushing': (1, 8), 'piercing': (0, 0), 'chopping': (0, 0),
                     'accuracy': 62}

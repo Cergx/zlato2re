@@ -1,0 +1,17 @@
+{
+  "capture": "runs/regen-watch/word15int-13028.json",
+  "scope": "Auth slot3 (hero int9 luck11) with bag kind6 769 moved to worn (editor move_item) and ref-swapped same-kind to 802 (word15=17, words [1,1,1,1,17,1,1]). Readout: native load + in-game resave to slot8.sav, then record group of 802 via save_reader. Baseline: 802 back in BAG (group1) after resave - requirement failed. Int sheet20 variant: 802 stays WORN (group2). Sheet damage ranges stay 742-sourced in both (primary-weapon precedence hides 802), so resave group is the readout. Word15 = intellect.",
+  "baseline_sheet": {
+    "path": "runs/game-command/84dc3985-dcd9-4ace-a768-ef9ef7edfd18/frame-3.png",
+    "sha256": "fe85143d3d1a7a0495c17a0a68165e07cdb232d88b053678f5199aad9b791cd1"
+  },
+  "int20_sheet": {
+    "path": "runs/game-command/50fe9cb0-f1fd-46df-9275-c01636c016ba/frame-4.png",
+    "sha256": "8b297ae1d093a21edcf6de706ad262cc3f583b441101a33edc72de0297cf9c96"
+  },
+  "variant_sha256": {
+    "baseline": "900191e1c5e628ed21003de57c35d98709c3d2b18e86640d1fa275522bbb6ea9",
+    "int20": "70d49a923c5adf30dea1cd8b9e116f709b85440a5b0ca366e8a07dbe48acadab"
+  },
+  "conclusion": "requirements.intellect = props[15]; weapon gate includes effective intellect. Words 11..17 now: attention/strength/wisdom/constitution/intellect/attention(max)/dexterity."
+}
