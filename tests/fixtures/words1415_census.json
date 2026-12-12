@@ -1,0 +1,13 @@
+{
+  "scope": "Offline census of requirement words props[11..17] across all 954 damage-bearing templates; no session this probe.",
+  "distribution": {
+    "word11_attn": "max30",
+    "word12_str": "max22",
+    "word13_wis": "max18",
+    "word14": "max22, >=17 only kinds 11/12/13 (ammo/staffs)",
+    "word15": "max17",
+    "word16_level_hypothesis": "max21",
+    "word17_dex": "max20"
+  },
+  "conclusion": "Words 14/15 never reach gating values on kinds 0/1/3/4/5 weapons reachable by swap (kind11/12/13 candidates only; kind-mismatched swap crashed loader with 187). Remaining attr candidates for 14/15: constitution/intellect/luck (two of three). Deferred: kind11 swap probe (280, word14=17) with crash-risk budget."
+}
