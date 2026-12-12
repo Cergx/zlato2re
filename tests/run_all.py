@@ -57,7 +57,7 @@ FLOORS = {
     'test_kotar_gryn_walk_trade_checkpoint.py': 1,
     'test_gryn_two_instance_trade.py': 3,
     'test_gryn_save_snapshot.py': 2,
-    'test_gryn_first_entry_generation.py': 80,  # +2 l11_2 second-merchant chain walk pins
+    'test_gryn_first_entry_generation.py': 81,  # +2 l11_2 second-merchant chain walk pins
     # +1 p300l4 terminal generated+saved (custom d300.age script)
     # +1 p472l10 terminal generated-only (universal trader script)
     # First-pass merchant generation port (explicit RNG state); floor travels with its test file.
