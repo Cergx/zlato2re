@@ -3116,6 +3116,84 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             self.assertIn('merchant owner=178 wallet=%d' % merch_after,
                           history2, label)
 
+    def test_terminal_p300_l4_1_generated_and_saved(self):
+        # Custom-script trader (d300.age): entry gate vars are 0 in the
+        # slot0/slot2 sources, so the session runs under --area-key L3_1
+        # (unique configured save carrying both gate vars at 0).
+        from replay.save_merchant import load_person_inventory
+        _r, records = load_person_inventory(
+            _save('slot2.sav'), 'L4_1', 'L4_1.P300_Marvian_Trader',
+            'inv009_armor_trader')
+        self.assertEqual(len(records), 36)
+        self.assertEqual(records[0]['amount'], 1101)
+        self.assertEqual(records[0]['reference'], 812)
+        self.assertEqual(
+            sum(1 for r in records if r['amount'] == 1), 34)
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        slot2_copy = out_dir / 'slot2-copy.sav'
+        slot2_copy.write_bytes(_save('slot2.sav'))
+        cases = [
+            ('generated', save_copy,
+             ['--trade-generation-level', '10',
+              '--trade-generation-seed', '3'], '10 3 p300l4',
+             11, 261, 450, 1000, 550, 642, 1092, 'generated'),
+            ('saved', slot2_copy, [], 'p300l4',
+             2199, 251, 975, 19964, 18989, 1101, 2076, 'captured'),
+        ]
+        for label, source, extra, bind_args, inst_id, ref, price, \
+                hero_before, hero_after, merch_before, merch_after, \
+                verb in cases:
+            checkpoint = out_dir / ('p300l4-%s-checkpoint.json' % label)
+            checkpoint.unlink(missing_ok=True)
+            script = '\n'.join([
+                'choose 1',
+                'choose 1',
+                'trade-bind %s %s' % (source, bind_args),
+                'trade-quote %d' % inst_id,
+                'trade-buy %d' % inst_id,
+                'save ' + str(checkpoint), 'quit', '',
+            ])
+            proc = subprocess.Popen(
+                [sys.executable, '-m', 'replay.placed_terminal',
+                 '--level', 'l4_1', '--x', '98', '--y', '141',
+                 '--area-key', 'L3_1',
+                 '--trade-snapshot', str(source),
+                 '--trade-generation-merchant', 'p300l4'] + extra,
+                cwd=str(ROOT), stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                text=True)
+            history, _ = proc.communicate(script, timeout=300)
+            self.assertEqual(proc.returncode, 0, history[-3000:])
+            self.assertIn(
+                'Trade request from Абдульхак ибн Акбар '
+                '(L4_1.P300_Marvian_Trader) -> '
+                'scripts\\inventory\\inv009_armor_trader.inv', history,
+                label)
+            self.assertIn(
+                'Bound %s merchant ledger: revision=0 '
+                'merchant=L4_1.P300_Marvian_Trader buyer_wallet=%d '
+                'seller_wallet=%d'
+                % (verb, hero_before, merch_before), history, label)
+            self.assertIn(
+                'PORT_ONLY %s merchant purchase: instance=%d ref=%d x1 '
+                'for %d.' % (verb, inst_id, ref, price), history, label)
+            self.assertIn(
+                'Wallets: Hero %d->%d; merchant %d->%d.'
+                % (hero_before, hero_after, merch_before, merch_after),
+                history, label)
+            # Save must refuse: the entry gate forces --area-key L3_1
+            # (slot3 vars) while the trade-purchase checkpoint profile
+            # admits only RL_5 area sessions. Pinned honestly; no resume.
+            self.assertIn(
+                'Refused: the trade-purchase checkpoint supports only '
+                'registry merchants at their market position in their '
+                'level in RL_5, not l4_1 at [98, 141] in L3_1',
+                history, label)
+            self.assertFalse(checkpoint.exists(), label)
+
     def test_terminal_p662_l11_1_generated_only(self):
         # No configured save carries an L11_1 chunk: save-derived refuses.
         from replay.save_merchant import (SaveMerchantError,
