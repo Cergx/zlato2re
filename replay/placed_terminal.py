@@ -119,6 +119,8 @@ WALK_EDGE_DESTINATIONS = {
     ('l14_1', 'tg_exit_L14_2.scr', 'l14_2'),
     ('l11_1', 'tg_exit_L11_2.scr', 'l11_2'),
     ('l9_1', 'tg_exit_L9_2.scr', 'l9_2'),
+    ('l4_1', 'tg_exit_L4_2.scr', 'l4_2'),
+    ('l4_2', 'tg_exit_L4_2_2.scr', 'l4_2_2'),
 }
 
 
@@ -1794,7 +1796,7 @@ class PlacedTerminalSession(PlacedSession):
                     'l12_1': (37, 43), 'l13_1': (34, 33),
                     'l9_1': (199, 76), 'l7_2': (287, 142),
                     'l5_1': (141, 31), 'l6_1': (167, 29),
-                    'l7_1': (19, 152)}
+                    'l7_1': (19, 152), 'l4_1': (170, 41)}
 
     def walk_enable(self):
         """Attach one bounded debug mover at the declared outside-reach start.

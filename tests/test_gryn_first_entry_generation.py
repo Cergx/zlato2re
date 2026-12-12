@@ -3863,6 +3863,39 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p655l9-walk-checkpoint.json', 963, 679, 170, 'merchant',
             'nearest=L0.P655_weapontraides1@67,224 distance=6')
 
+    def test_walk_p662l4_l4_1_generated_anchor(self):
+        # l4_1 fresh anchor at packaged entry L4_1_e_L4_2 (170,41):
+        # the L4 cluster is isolated in the LoadArea graph, so no
+        # tg_exit chain from the original anchors reaches it.
+        self._walk_anchor_run(
+            'l4_1', 170, 41, [],
+            'p662l4', '86 97', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P662_potiontraider1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=939 x1 for 175.',
+            'Wallets: Hero 1000->825; merchant 642->817.',
+            'p662l4-walk-checkpoint.json', 825, 817, 152, 'merchant',
+            'nearest=L0.P662_potiontraider1@86,97 distance=6')
+
+    def test_walk_p725l42_l4_2_2_generated_chained(self):
+        # l4_1 fresh anchor -> tg_exit_L4_2 (2027,310) -> tg_exit_L4_2_2
+        # (720,289) into the l4_2_2 sub-area (parent l4_2 geometry).
+        self._walk_anchor_run(
+            'l4_1', 170, 41,
+            ['exit-select tg_exit_L4_2.scr 2027 310',
+             'exit-select tg_exit_L4_2_2.scr 720 289'],
+            'p725l42', '35 54', 11,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P725_weapontraider2 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=11 '
+            'ref=261 x1 for 450.',
+            'Wallets: Hero 1000->550; merchant 642->1092.',
+            'p725l42-walk-checkpoint.json', 550, 1092, 171, 'merchant',
+            'nearest=L0.P725_weapontraider2@35,54 distance=6')
+
     def test_walk_p736_l10_2_generated(self):
         # Walk arm into a WALK_DESTINATIONS level: l10_1 fresh anchor ->
         # tg_exit_L10_2 edge into l10_2 (mask pixel 2538,374 is the
