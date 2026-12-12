@@ -26,5 +26,9 @@ def parse_hero_core(world: bytes) -> dict:
     length, gx, gy, q = struct.unpack_from('<4i', world, off)
     stats = struct.unpack_from('<7i', world, off + 16)
     a, xp, c, pts = struct.unpack_from('<4i', world, off + 16 + 28)
+    # Sheet dwords 11..42 (skills region): proven by save_editor
+    # sheet_dword experiments (dword 20 = ranged skill, see
+    # tests/fixtures/skill_bonus.json).
+    skills = struct.unpack_from('<32i', world, off + 16 + 44)
     return {'length': length, 'grid': (gx, gy), 'stats': stats,
-            'a': a, 'xp': xp, 'c': c, 'xppts': pts}
+            'a': a, 'xp': xp, 'c': c, 'xppts': pts, 'skills': skills}

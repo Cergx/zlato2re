@@ -1,0 +1,40 @@
+{
+  "capture": "runs/regen-watch/skill-29284.json",
+  "manifest": "runs/20261212T192034.054369Z-input-43d2bdc0/manifest.json",
+  "cleanup": "TIMED_OUT at 600s (picker probing overran); reset clean (verify eqfiles asserted)",
+  "scope": "Slot10 base weapon702. Sheet dword20 = \u0421\u0442\u0440\u0435\u043b\u043a\u043e\u0432\u043e\u0435 (ranged) skill (0->display0, 30->display15 clamped).",
+  "points": [
+    {
+      "ranged": 0,
+      "sheet": {
+        "crushing": "8-15",
+        "piercing": "9-21",
+        "chopping": "4-12",
+        "accuracy": "85%"
+      },
+      "frame": {
+        "path": "runs/game-command/bb1a05f8-bfb8-4cbd-8b0a-837a830a7ad8/frame-3.png",
+        "sha256": "23c9aab53311fd0c952ae9c78641dc77b4e059be846383cbdb5c07f19c52b466"
+      }
+    },
+    {
+      "ranged": 30,
+      "displayed": 15,
+      "note": "skill clamped to 15 by native on load",
+      "frame": {
+        "path": "runs/game-command/225dee3c-a912-464e-882b-ad41b72b345c/frame-3.png",
+        "sha256": "3bdd4b936e2344188d7d103ec77b56a1e375c41a37ff481be6ecb4662b46e3a1"
+      }
+    }
+  ],
+  "baseline": {
+    "ranged": 15,
+    "sheet": {
+      "crushing": "23-30",
+      "piercing": "24-36",
+      "chopping": "19-27",
+      "accuracy": "90%"
+    }
+  },
+  "conclusion": "Sheet damage = round(template*0.72) + relevant_skill (+worn damage effects). 702@ranged0/15 and 632@melee0 (21-38 = round(29-53*.72)) and 742@ranged15 all fit. Accuracy = min(90, hit_chance + skill + 5) fits 702/742/632; unarmed 53 special. Skill30 clamps to 15 on this hero (cap mechanism unresolved)."
+}

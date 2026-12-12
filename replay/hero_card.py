@@ -125,6 +125,47 @@ def derived_stats(effective, totals, level):
     }
 
 
+_RANGED_KINDS = (3, 4, 5)
+_DAMAGE_EFFECT = {'crushing': 34, 'hacking': 33, 'pricking': 35}
+
+
+def weapon_damage(worn, totals, skills, dex, level):
+    """Sheet damage ranges for the first worn ranged weapon (kinds 3/4/5).
+
+    Fitted to native sheet readings (tests/fixtures/skill_bonus.json,
+    weapon_swaps.json): each end = round(template*0.72) + ranged skill
+    (sheet dword 20, capped at 10+level//4: a stored 30 displayed as
+    15 at lv20) + worn damage effect amount. Below the template
+    dexterity requirement the weapon is inactive (unarmed crushing
+    1-8, accuracy 62). Melee weapons are not modelled (their skill
+    dwords are unmapped).
+    """
+    for kind, reference, _amount in worn:
+        if kind not in _RANGED_KINDS:
+            continue
+        stats = load_item_stats(reference)
+        damage = stats['damage']
+        if damage is None:
+            return None
+        if dex < stats['dex_requirement']:
+            return {'reference': reference, 'active': False,
+                    'crushing': (1, 8), 'piercing': (0, 0), 'chopping': (0, 0),
+                    'accuracy': 62}
+        skill = min(skills[9], 10 + level // 4)
+        ranges = {}
+        for name, template in damage.items():
+            bonus = totals.get(_DAMAGE_EFFECT[name], 0)
+            ranges[name] = tuple((72 * end + 50) // 100 + skill + bonus
+                                  for end in template)
+        return {'reference': reference, 'active': True,
+                'crushing': ranges['crushing'], 'piercing': ranges['pricking'],
+                'chopping': ranges['hacking'],
+                'accuracy': min(90, stats['hit_chance'] + skill + 5)}
+    return {'reference': None, 'active': False,
+            'crushing': (1, 8), 'piercing': (0, 0), 'chopping': (0, 0),
+            'accuracy': 53}
+
+
 def hero_card(world: bytes) -> dict:
     """Full hero card from decompressed world bytes."""
     name, info = parse_bt_info(world)
@@ -132,19 +173,24 @@ def hero_card(world: bytes) -> dict:
     worn_mods = load_hero_worn_mods(world)
     totals = effect_totals(worn_mods)
     effective = effective_stats(core['stats'], worn_mods)
+    level = xp_to_level(core['xp'])
+    worn = load_hero_worn(world)
     return {
         'name': name,
-        'level': xp_to_level(core['xp']),
+        'level': level,
         'xp': core['xp'],
         'xppts': core['xppts'],
         'stats': core['stats'],
         'effective_stats': effective,
-        'derived_stats': derived_stats(effective, totals, xp_to_level(core['xp'])),
+        'derived_stats': derived_stats(effective, totals, level),
+        'skills': core['skills'],
+        'weapon_damage': weapon_damage(worn, totals, core['skills'],
+                                       effective[2], level),
         'effect_totals': totals,
         'worn_bonuses': worn_bonuses(totals),
         'grid': core['grid'],
         'date': current_date(info),
         'time': save_time(info),
         'combat': is_combat_save(info),
-        'worn': load_hero_worn(world),
+        'worn': worn,
     }
