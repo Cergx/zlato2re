@@ -43,12 +43,13 @@ def _template_rows(reference):
     if not rows:
         return None
     # Template row flags carry an activation subtype in the low bits
-    # (65/129 -> 1, 66 -> 2, 68/132 -> 4). Subtype-4 rows are inactive
-    # on the native sheet: bracelet 76's (44, 25, flags 68) adds no
-    # light immunity in either bracelet slot (immunity_sum.json,
-    # bracelet_swap.json), while its (11, 2, flags 65) wisdom applies.
+    # (65/129 -> 1, 66 -> 2, 68/132 -> 4). Only subtype 1 applies on
+    # the native sheet: bracelet 76's (44, 25, flags 68) adds no light
+    # immunity in either bracelet slot (bracelet_swap.json), and ring
+    # 239's subtype-2/4 rows (stats +1s, fire -50, light -50) change
+    # nothing when swapped in (subtype239.json).
     return tuple((effect, amount) for effect, amount, flags, _zero in rows
-                 if (flags & 63) != 4)
+                 if (flags & 63) == 1)
 
 
 def _effective_rows(worn_mods, template_rows_of):

@@ -1,0 +1,9 @@
+{
+  "capture": "runs/regen-watch/subtype239-26832.json",
+  "scope": "Auth slot1 with ring236 swapped to cursed ring239 (template rows: 68-subtype stats +1 x4, 66-subtype fire-50/light-50/e15-50, 132-subtype e25-40). Native sheet unchanged: stats (dex22 attn14 con via LIFE80), fire resist 11%, light immunity 41%, AP 35 (236 e27 removed). Only subtype-1 template rows (flags 65/129) apply on the sheet; subtypes 2 and 4 inactive.",
+  "sheet_frame": {
+    "path": "runs/game-command/d5ebd4c4-fc7c-4b49-bf2f-7ae7ea6b4385/frame-5.png",
+    "sha256": "65b83fdd55dae3f2022dad8b8d21e67dab528361aa756532eaa88632c0f1fb29"
+  },
+  "conclusion": "hero_card._template_rows keeps only (flags & 63) == 1 rows."
+}
