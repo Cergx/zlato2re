@@ -59,6 +59,7 @@ FLOORS = {
     'test_gryn_save_snapshot.py': 2,
     'test_gryn_first_entry_generation.py': 80,  # +2 l11_2 second-merchant chain walk pins
     # +1 p300l4 terminal generated+saved (custom d300.age script)
+    # +1 p472l10 terminal generated-only (universal trader script)
     # First-pass merchant generation port (explicit RNG state); floor travels with its test file.
     'test_merchant_generation.py': 21,
     'test_dialogue_presentation.py': 6,
