@@ -1,0 +1,33 @@
+{
+  "title": "Native passive LIFE regeneration: formula, gate, dose points",
+  "date": "2026-12-12",
+  "claim": "Per-actor tick heals LIFE by elapsed_game_seconds // edi when the type-20 parameter sum is non-zero. edi = int(clamp(6.0 - 0.1*(clamp(constitution,1,30) + skill20) [*0.5 if skill20>=10], 1.0, 20.0) * 60). Resting credits elapsed at 0.85x. ENERGY does not gate. The getter's x0.85/x0.55 global-flag branches were inactive in all guardhouse measurements.",
+  "static": {
+    "tick": "Server 0x1405719c (caller 0x1402a402 passes actor+4 key); heal block 0x1405750f-0x140575bd: gate 0x1400cb64(key,20)==0 skips; divisor edi=int(stat*60.0) with 60.0 at 0x14092774; amount=idiv(esi=elapsed,edi) capped by stat room via 0x1400c280 pair",
+    "getter": "Server 0x14009598: base=0x1400d610(key)=clamp(int(modifier7(param[1]))+(flag?param[72]:0),1,cap); sum20=0x1400cb64(key,20); value=(base+sum20)*(-0.1 at 0x1408da88)+6.0 (0x1408da8c); modifier 25 via 0x14007fb0; sum20>=10 -> *0.5 (double at 0x1408da70); global-flag branches *0.85 (0x1408da84) and type5>=15 *0.55 (0x1408da80); clamp via 0x1400dfb8(value,1.0,20.0)",
+    "param_block": "0x14007e20 copies 71 dwords of the actor subrecord to this+0x50; 0x1400cb64(key,type)=block[11+type]+(flag?block[82+type]:0) clamped [0,cap], type<27; type20 = native skill 20 = hero-sheet dword 31; param[1] = hero-sheet dword 1 (constitution)"
+  },
+  "measurements": [
+    {"variant": "slot4 baseline (const 7, skill20 2)", "mean_interval_game_s": 306.8, "artifact": "runs/regen-watch/exp-energy0.json (same hero params; ENERGY 0)"},
+    {"variant": "constitution 50", "mean_interval_game_s": 168.4, "artifact": "runs/regen-watch/exp-const50.json"},
+    {"variant": "constitution 99", "mean_interval_game_s": 168.8, "artifact": "runs/regen-watch/exp-const99.json"},
+    {"variant": "constitution 20", "mean_interval_game_s": 228.4, "artifact": "runs/regen-watch/exp-const20.json"},
+    {"variant": "constitution 1, skill20 2 only", "mean_interval_game_s": 342.2, "artifact": "runs/regen-watch/expD-const1.json"},
+    {"variant": "skill20 15 only (others 0)", "mean_interval_game_s": 114.6, "artifact": "runs/regen-watch/expB-d31eq15.json"},
+    {"variant": "skill20 0 (all skills zeroed)", "mean_interval_game_s": null, "artifact": "runs/regen-watch/exp-skills0.json (0 events in 62s)"},
+    {"variant": "only sheet d20=5", "mean_interval_game_s": null, "artifact": "runs/regen-watch/exp-only20.json"},
+    {"variant": "only sheet d37=1", "mean_interval_game_s": null, "artifact": "runs/regen-watch/exp-only37.json"},
+    {"variant": "only sheet d31=2", "mean_interval_game_s": 307.2, "artifact": "runs/regen-watch/expA-d31eq2.json"},
+    {"variant": "d31=2 + d16=15 (type5 branch probe)", "mean_interval_game_s": 307.5, "artifact": "runs/regen-watch/expC-d16eq15.json"},
+    {"variant": "ENERGY 0, baseline otherwise", "mean_interval_game_s": 306.8, "artifact": "runs/regen-watch/exp-energy0.json"},
+    {"variant": "rest 1h, baseline hero", "mean_interval_game_s": 359.6, "comment": "306/0.85=360.0", "artifact": "runs/experimental-rest/result.json"}
+  ],
+  "port": "replay/life_regen.py; wired into replay/kotar_terminal.py rest (native_save sessions only; LIFE is not in the Kotar checkpoint schema, unchanged). Regression: tests/test_life_regen.py (3 tests).",
+  "save_editor": "replay/save_editor.py NativeSave.set_sheet_dword/sheet_dword/energy/zero_skills/zero_worn_mod_amounts; variants installed only into runtime/disposable/work free slots with .experimental.json markers; base==work hash-verified after every session.",
+  "open": [
+    "identity/semantics of the getter global mode flag (0x1407fc64+0x8c) gating x0.85/x0.55 branches",
+    "second param bank (block[82+type], added when this+0xc) source: equipment modifier rows of matching type presumably; slot4 hero worn rows carry no modifiers, untested",
+    "modifier 7 (base) and 25 (post) table effects when present on other heroes/items",
+    "rest 0.85 factor mechanism inside native rest tick (empirical only)"
+  ]
+}

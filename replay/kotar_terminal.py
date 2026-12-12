@@ -19,6 +19,8 @@ import item_catalog
 
 from dialogue_delivery import DialogueDelivery
 from game_clock import GameClock
+from hero_record import read_hero_sheet
+from life_regen import LifeRegen
 from host_data import pak_data_dir
 from input_play import (
     _anchor_calculated_kotar_page, _calculated_kotar_early_farewell_choice,
@@ -40,6 +42,7 @@ from inventory import (CurrentInventory, CurrentItem,
 from quest_registration import DiaryRegistrations, QuestCatalog, QuestRegistrations
 
 _LEVEL = 'l1_3'
+_REST_HOURS = ('1', '3', '6', '12', '24')
 _DEFAULT_CHECKPOINT_PATH = os.path.join(
     _REPO, 'runs', 'port-checkpoints', 'kotar-l1_3-v1.json')
 
@@ -76,6 +79,7 @@ def read_native_l1_3_state(path, expected_sha256=None):
         raise ValueError('native save lacks required variable(s): %s'
                          % ', '.join(missing))
     life = save_reader.load_hero_root_state(world).current_life
+    life_regen = LifeRegen.from_sheet(read_hero_sheet(world), life=life)
     wallet = save_reader.load_hero_wallet(world)
     if declared['Kotar_povtor'][0] != 1.0:
         raise ValueError('native save lacks the supported Kotar closed-initial phase')
@@ -88,6 +92,7 @@ def read_native_l1_3_state(path, expected_sha256=None):
         'script_state': dict((name, declared[name][0])
                              for name in _NATIVE_L1_3_VARIABLES),
         'life': life,
+        'life_regen': life_regen,
         'wallet': wallet,
         'phase': phase,
         'repeat_supported': repeat_supported,
@@ -125,6 +130,7 @@ class KotarTerminalSession:
         self.page = None
         self.dialogue_index = None
         self.resumed = False
+        self.life_regen = None
 
         if resume_path is None:
             self._start_fresh()
@@ -230,6 +236,7 @@ class KotarTerminalSession:
         """Publish a bounded native-fixture session; unsupported fields stay omitted."""
         candidate = self._native_candidate(state)
         self._apply_checkpoint(candidate)
+        self.life_regen = state.get('life_regen')
         self.admission = 'native_partial'
         print('Native L1_3 save published as PORT_ONLY partial session: sha256=%s; '
               'phase=%s; omitted=%s.'
@@ -264,6 +271,7 @@ class KotarTerminalSession:
         self.admission = 'initial'
         self.phase = 'initial'
         self.resumed = False
+        self.life_regen = None
         print('Restarted fresh calculated scenario (PORT_ONLY); the '
               'configured checkpoint path is unchanged and unwritten.',
               file=stream)
@@ -285,6 +293,7 @@ class KotarTerminalSession:
         self.page = None
         self.dialogue_index = None
         self.resumed = True
+        self.life_regen = None
 
 
 
@@ -388,9 +397,37 @@ class KotarTerminalSession:
         self._clock_status(stream)
         return True
 
+    def _rest(self, command, stream):
+        parts = command.split()
+        if len(parts) != 2 or parts[1] not in _REST_HOURS:
+            print('Refused: use rest <%s>; state unchanged.'
+                  % '|'.join(_REST_HOURS), file=stream)
+            return
+        if self.phase not in ('closed_initial', 'closed_repeat'):
+            print('Refused: rest requires a settled dialogue close; '
+                  'state unchanged.', file=stream)
+            return
+        if not self.clock.active:
+            print('Refused: resume the calculated clock before resting; '
+                  'state unchanged.', file=stream)
+            return
+        try:
+            rested = self.clock.finish_rest(int(parts[1]), _tick_ms())
+        except (OSError, ValueError) as error:
+            print('Refused: rest failed (%s); state unchanged.' % error, file=stream)
+            return
+        self.clock = rested
+        self._clock_status(stream)
+        if self.life_regen is not None:
+            healed = self.life_regen.advance_rest_hours(int(parts[1]))
+            if healed > 0:
+                print('LIFE regen (PORT_ONLY): +%d (now %d).'
+                      % (healed, self.life_regen.life), file=stream)
+
     def _print_help(self, stream):
         print('Commands: a selectable row number, inspect [owned-reference], '
               'journal, dismiss, reenter, save, load, restart, clock, clock hold, clock resume, '
+              'rest <' + '|'.join(_REST_HOURS) + '>, '
               'help, quit.', file=stream)
         print('Dismiss is PORT_ONLY and only available on the unanswered, effect-free initial page; '
               'reenter is available only after that dismissal.', file=stream)
@@ -404,6 +441,8 @@ class KotarTerminalSession:
         print('Use restart explicitly at a settled closed boundary to start '
               'a fresh calculated scenario in the same process; the earned '
               'checkpoint path is never overwritten by restart.', file=stream)
+        print('Rest resolves at the nominal calendar deadline after a supported '
+              'dialogue close with a running clock (PORT_ONLY).', file=stream)
         print('Checkpoint path: %s' % self.checkpoint_path, file=stream)
         print('All dialogue and state are PORT_ONLY/calculated; audio is disabled.',
               file=stream)
@@ -883,6 +922,8 @@ class KotarTerminalSession:
                 self._clock_hold(stdout)
             elif command.casefold() == 'clock resume':
                 self._clock_resume(stdout)
+            elif command.split(maxsplit=1)[0].casefold() == 'rest':
+                self._rest(command, stdout)
             elif command.casefold() == 'save':
                 self._save_checkpoint(stdout)
             elif command.split(maxsplit=1)[0].casefold() == 'load':

@@ -51,6 +51,32 @@ class SaveEditorTest(unittest.TestCase):
                 save.life = bad
             self.assertEqual(save.life, 3)
 
+    def test_sheet_energy_and_worn_controls(self):
+        save = save_editor.NativeSave(self.raw)
+        self.assertEqual((save.sheet_dword(0), save.sheet_dword(1), save.energy), (8, 7, 33))
+        save.set_sheet_dword(1, 50)
+        save.energy = 0
+        raw1 = (BASE / 'slot1.sav').read_bytes()
+        save1 = save_editor.NativeSave(raw1)
+        touched = save1.zero_worn_mod_amounts()
+        self.assertGreater(touched, 0)
+        worn1 = sav.load_hero_worn(sav.load_world(save1.rebuild())[1])
+        self.assertTrue(worn1)
+        self.assertEqual(save.zero_worn_mod_amounts(), 0)  # slot4 worn rows carry no mods
+        rebuilt = save_editor.NativeSave(save.rebuild())
+        self.assertEqual((rebuilt.sheet_dword(1), rebuilt.energy), (50, 0))
+        self.assertEqual(rebuilt.zero_skills(), None)
+        self.assertTrue(all(rebuilt.sheet_dword(i) == 0 for i in range(11, 43)))
+        worn = sav.load_hero_worn(sav.load_world(save1.rebuild())[1])
+        original = sav.load_hero_worn(sav.load_world(raw1)[1])
+        self.assertEqual([(w.kind, w.item_reference) for w in worn],
+                         [(w.kind, w.item_reference) for w in original])
+        for bad in (lambda: save.set_sheet_dword(71, 1),
+                    lambda: save.set_sheet_dword(0, True),
+                    lambda: setattr(save, 'energy', -1)):
+            with self.assertRaises(sav.SavError):
+                bad()
+
     def test_reject_bad_stream_checksum_slack_and_truncation(self):
         end = len(self.raw) - len(tail(self.raw))
         bad = bytearray(self.raw)
