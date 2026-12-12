@@ -1,0 +1,8 @@
+{
+  "capture": "runs/regen-watch/critstrip-20792.json",
+  "scope": "Slot4 hero with 713 moved to bag (damage 1-9 inactive): crit still 5%. Weapon-kind crit hypothesis refuted; crit base deviation (+4 on slot4, +3 slot2/slot3) is hero-intrinsic like other maxima deviations. No save field identified (idx31/core+8 refuted earlier).",
+  "sheet_frame": {
+    "path": "runs/game-command/bb41bd75-0ad8-468e-9ead-e57a71af281b/frame-3.png",
+    "sha256": "762e08701d7de05cd67fd6419d3ea8be4d327b2b50e700b6a3d9131081cbca93"
+  }
+}
