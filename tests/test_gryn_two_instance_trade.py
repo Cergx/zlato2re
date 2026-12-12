@@ -79,6 +79,21 @@ class GrynTwoInstanceTradeTest(unittest.TestCase):
         self.assertEqual(
             out.count(b'  kind=18 reference=812 amount=720'), 1)
 
+    def test_selling_325_back_returns_it_at_counter_price(self):
+        proc = _run(['trade-buy 325', 'trade-sell 325', 'trade-state',
+                     'inventory'])
+        out = proc.stdout
+        self.assertEqual(proc.returncode, 0, proc.stderr[-2000:])
+        self.assertIn(b'instance=325 ref=491 x1 for 280', out)
+        self.assertIn(b'PORT_ONLY captured Gryn sale: instance=325 '
+                      b'ref=491 x1 for 44.', out)
+        self.assertIn(b'Wallets: Hero 720->764; Gryn 1102->1058.', out)
+        self.assertIn(b'revision=2', out)
+        self.assertIn(b'Hero owner=171 wallet=764 inventory=2/10 '
+                      b'ids=432,433', out)
+        self.assertIn(b'Gryn owner=138 wallet=1058 inventory=70/70 '
+                      b'known=316@812 x1058,324@491 x1,325@491 x1', out)
+
 
 if __name__ == '__main__':
     unittest.main()
