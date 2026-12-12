@@ -4448,6 +4448,61 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p779l123-walk-checkpoint.json', 963, 679, 188, 'merchant',
             'nearest=L0.P779_smith3@95,155 distance=3')
 
+    def test_walk_p300l4_l4_1_generated_anchor(self):
+        # Walk arm for the custom-script P300 trader from the l4_1
+        # fresh anchor (170,41): entry gate needs --area-key L3_1
+        # vars, so binding is explicit trade-bind (auto-bind is
+        # gated to RL_5).
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'p300l4-walk-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        script = '\n'.join([
+            'go 98 141', 'open', 'choose 1', 'choose 1',
+            'trade-bind %s 10 3 p300l4' % save_copy,
+            'trade-quote 11', 'trade-buy 11',
+            'save ' + str(checkpoint), 'quit', '',
+        ])
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l4_1', '--x', '170', '--y', '41',
+             '--area-key', 'L3_1',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p300l4'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate(script, timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L4_1.P300_Marvian_Trader buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).', history)
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=11 '
+            'ref=261 x1 for 450.', history)
+        self.assertIn('Wallets: Hero 1000->550; merchant 642->1092.',
+                      history)
+        self.assertTrue(checkpoint.exists(), history[-3000:])
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history2, _ = proc2.communicate('trade-state\nstatus\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('Hero owner=171 wallet=550', history2)
+        self.assertIn('merchant owner=182 wallet=1092', history2)
+        self.assertIn(
+            'nearest=L4_1.P300_Marvian_Trader@98,141 distance=4',
+            history2)
+
     def test_walk_p662l4_l4_1_generated_anchor(self):
         # l4_1 fresh anchor at packaged entry L4_1_e_L4_2 (170,41):
         # the L4 cluster is isolated in the LoadArea graph, so no
