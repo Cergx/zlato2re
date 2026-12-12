@@ -1,0 +1,17 @@
+{
+  "capture": "runs/regen-watch/f15-3996.json",
+  "scope": "Auth slot1 at XP11000 (L15) and XP12500 (L16): damage ranges identical to L20 (23-30/24-36/19-27) -> factor 0.72 at both levels (0.75 guess removed). LIFE at L15 = 75 = formula; at L16 = 75 vs formula 76 (single-level anomaly, sweep L15/L17 exact). Auth slot3 with core+308..400 block copied from slot1: maxima unchanged (42/36/30) - block refuted as deviation source.",
+  "l15_frame": {
+    "path": "runs/game-command/3e32f90b-d329-438d-81f4-9400b47e0416/frame-3.png",
+    "sha256": "beeeb3d7347721a244087b393abe50e68077202b599a7a81900e6e2672d3f4c7"
+  },
+  "l16_frame": {
+    "path": "runs/game-command/0e78bba6-51ce-4f0c-bdb7-0c0469c854d9/frame-3.png",
+    "sha256": "0d2b3adca6133fdf0cb05bba61cfb19b49e455d68e7eb68c1669b1dd1c72ffcb"
+  },
+  "blockcopy_frame": {
+    "path": "runs/game-command/b5ab3c52-d7df-452b-a22b-330bf7fab92b/frame-3.png",
+    "sha256": "e219514f387c26f05af8806d86e1db5145d50324526524b4dc37e302570d3653"
+  },
+  "conclusion": "Factor tiers: <10:1.03, 10-14:0.79, >=15:0.72. Core block 308-400 not the maxima deviation source."
+}
