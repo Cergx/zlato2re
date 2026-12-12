@@ -53,6 +53,24 @@ def row_applicable(flags, packed, level, sublevel, condition):
     return True
 
 
+def row_transform(value, amount, flags):
+    """FUN_1400888c: one effect row applied to a value, sequential.
+
+    Flat (0x40) adds the amount, percent (0x80) scales by
+    amount*0.01f + 1.0, maximum (0x100) replaces with the amount.
+    All set bits apply in that order (register-only x87, so plain
+    double arithmetic on the widened f32 constant).
+    """
+    result = float(value)
+    if flags & FLAG_FLAT:
+        result += amount
+    if flags & FLAG_PERCENT:
+        result = (amount * PERCENT_SCALE + 1.0) * result
+    if flags & FLAG_MAXIMUM:
+        result = float(amount)
+    return result
+
+
 def modifier_apply(value, modifier_id, rows, applicable):
     """FUN_14007fb0(value, modifier_id) over explicit occupied rows.
 

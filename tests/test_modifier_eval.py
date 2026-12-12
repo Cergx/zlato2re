@@ -5,7 +5,8 @@ from unittest import TestCase
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
-from replay.modifier_eval import modifier_apply, row_applicable
+from replay.modifier_eval import (modifier_apply, row_applicable,
+                                  row_transform)
 
 
 def applicable(level=10, sublevel=0, condition=0.0):
@@ -41,6 +42,16 @@ class ModifierEvalTests(TestCase):
             modifier_apply(10.0, 0x13, rows, applicable(condition=0.0)), 10.0)
         self.assertEqual(
             modifier_apply(10.0, 0x13, rows, applicable(condition=1.0)), 15.0)
+
+    def test_row_transform(self):
+        self.assertEqual(row_transform(10.0, 5, 0), 10.0)
+        self.assertEqual(row_transform(10.0, 5, 0x40), 15.0)
+        self.assertEqual(row_transform(10.0, 50, 0x80), 14.999999888241291)
+        self.assertEqual(row_transform(10.0, 5, 0x100), 5.0)
+        # Sequential: +5 flat, then x(5*0.01f+1) percent, then max.
+        self.assertEqual(row_transform(10.0, 5, 0x40 | 0x80),
+                         15.749999983236194)
+        self.assertEqual(row_transform(10.0, 5, 0xC0 | 0x100), 5.0)
 
     def test_level_range(self):
         packed = (12 << 24) | (2 << 16) | (3 << 8) | 1
