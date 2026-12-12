@@ -1,0 +1,17 @@
+{
+  "capture": "runs/regen-watch/thr-16304.json",
+  "scope": "Factor follows RECORD kind: throwing 632 (29,53 pierce, hit80) swapped into slot1 kind4 record at L14 and L8 reads pierce 21-38 both (=round(t*0.72), skill0) - kind4 record flat 0.72 like native 702. Bow 713 in kind3 record (auth slot4, L4, ends crush2-4/hack5-7/pierce4-8, ranged skill5): ranges 7-9/9-13/10-12 = round(t*1.03)+5 - level tier like kind5. Melee kind0 records: flat 1.2 (melee_factor.json).",
+  "l14_frame": {
+    "path": "runs/game-command/268ee2ff-2c3d-4941-ae51-dc24a58a0419/frame-3.png",
+    "sha256": "5efca2d9442595b3590aff3baf252ec8d49f9ae6255d3fe4509748668dcc73f8"
+  },
+  "l8_frame": {
+    "path": "runs/game-command/51e192f6-f48c-479b-a626-c64efd0725c9/frame-3.png",
+    "sha256": "c605a20f869c43e141106cebf8b139040b231003f50d4ea2c38abf6e43404994"
+  },
+  "bow_frame": {
+    "path": "runs/game-command/0884ebbe-a418-4b54-abf1-d6144891f1c3/frame-5.png",
+    "sha256": "a46c14c71c8d3b842376ed4f46bfc72f7f69880df3714c3b6b5cf04034bcc924"
+  },
+  "conclusion": "Port factor by record kind: melee(no skill)=1.2, kind4=0.72 flat, kind3/kind5/throwing=native tiers 1.03/0.79/0.72. Throwing in a native kind0 record unmeasured (tier assumed)."
+}
