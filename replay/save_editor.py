@@ -3,6 +3,7 @@
     python -m replay.save_editor --slot 4
     python -m replay.save_editor --slot 4 --life 3 --install 10
     python -m replay.save_editor --slot 1 --move-item 2 6 297 --move-item 2 6 381
+    python -m replay.save_editor --slot 1 --swap-worn-pair rings
 
 Install after the disposable runner resets work, before opening the load menu.
 Only a vacant work slot is allowed. The adjacent experimental JSON is the
@@ -17,6 +18,11 @@ import zlib
 
 from automation.host_paths import assert_writable_target, resolve_host_path
 from replay import save_reader as sav
+
+
+# kind, screen-left and screen-right flags; see slot1_paired_cells.json.
+_PAIRED_CELLS = {'rings': (17, 0x10000, 0x20000),
+                 'bracelets': (15, 0x40000, 0x80000)}
 
 
 class NativeSave:
@@ -57,6 +63,7 @@ class NativeSave:
         self._source = data
         self._worn_changes = []
         self._moves = []
+        self._swaps = []
         self._tail = end
         self._world = bytearray(world)
 
@@ -99,6 +106,33 @@ class NativeSave:
         """Zero the skills region (sheet dwords 11..42) for controlled trials."""
         for index in range(11, 43):
             self.set_sheet_dword(index, 0)
+
+    def swap_worn_pair(self, pair):
+        """Exchange occupied cells without reordering records or touching extras."""
+        if pair not in _PAIRED_CELLS:
+            raise sav.SavError('expected rings or bracelets')
+        if self._moves:
+            raise sav.SavError('swap pairs before moving records')
+        kind, left, right = _PAIRED_CELLS[pair]
+        mask = left | right
+        body = memoryview(self._world)[self._life_offset - sav.HERO_ROOT_LIFE_OFFSET:]
+        cells = {}
+        for group, index, item, _, _ in sav._owner_records(body):
+            if group != 2:
+                continue
+            actual, flags = struct.unpack_from('<II', body, item + 8)
+            side = flags & mask
+            if actual != kind and not side:
+                continue
+            if actual != kind or side not in (left, right) or side in cells:
+                raise sav.SavError('ambiguous paired cell flags')
+            cells[side] = (index, item + 12, flags)
+        if len(cells) != 2:
+            raise sav.SavError('both paired cells must be occupied')
+        for _, offset, flags in cells.values():
+            struct.pack_into('<I', body, offset, flags ^ mask)
+        self._swaps.append(dict(pair=pair, left_before=cells[left][0],
+                                right_before=cells[right][0]))
 
     def move_item(self, group, index, reference):
         """Append a complete record to the opposite group, without gameplay checks.
@@ -204,6 +238,7 @@ class NativeSave:
                 'life': self.life, 'world_life_offset': self._life_offset,
                 'worn_changes': [change.copy() for change in self._worn_changes],
                 'item_moves': [move.copy() for move in self._moves],
+                'pair_swaps': [swap.copy() for swap in self._swaps],
                 'source_sha256': hashlib.sha256(self._source).hexdigest()}
 
     def install(self, slot: int):
@@ -245,6 +280,8 @@ def main():
     source.add_argument('--slot', type=int, help='source slot in disposable base')
     source.add_argument('--source', type=Path, help='read-only source .sav')
     parser.add_argument('--life', type=int, help='current LIFE, not maximum LIFE')
+    parser.add_argument('--swap-worn-pair', choices=_PAIRED_CELLS, action='append',
+                        help='swap occupied left/right cells before item moves; repeatable')
     parser.add_argument('--move-item', type=int, nargs=3, action='append',
                         metavar=('GROUP', 'INDEX', 'REF'),
                         help='transfer between backpack (1) and worn (2), current zero-based '
@@ -263,6 +300,8 @@ def main():
         save = NativeSave(path.read_bytes())
         if args.life is not None:
             save.life = args.life
+        for pair in args.swap_worn_pair or ():
+            save.swap_worn_pair(pair)
         for move in args.move_item or ():
             save.move_item(*move)
         if args.zero_worn or args.zero_worn_mod is not None:

@@ -123,6 +123,37 @@ class SaveEditorTest(unittest.TestCase):
             dict(item=1, modifier=5, reference=233, effect=28,
                  before=-10, after=0, world_offset=887243)])
 
+    def test_paired_swaps_match_native_inputs_and_reverse_exactly(self):
+        raw = (BASE / 'slot1.sav').read_bytes()
+        proof = json.loads((ROOT / 'tests/fixtures/slot1_paired_cells.json').read_bytes())
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), proof['source_sha256'])
+        control, rings, bracelets = proof['loads']
+        for pair, trial, sides in [('rings', rings, (8, 1)), ('bracelets', bracelets, (9, 2))]:
+            save = save_editor.NativeSave(raw)
+            save.swap_worn_pair(pair)
+            self.assertEqual(hashlib.sha256(save.rebuild()).hexdigest(), trial['sha256'])
+            self.assertEqual(save.describe()['pair_swaps'], [
+                dict(pair=pair, left_before=sides[0], right_before=sides[1])])
+            save.swap_worn_pair(pair)
+            self.assertEqual(hashlib.sha256(save.rebuild()).hexdigest(), control['sha256'])
+
+    def test_incomplete_or_duplicate_pair_is_atomic(self):
+        save = save_editor.NativeSave((BASE / 'slot2.sav').read_bytes())
+        before = bytes(save._world)
+        for pair in ('rings', 'bracelets'):
+            with self.assertRaisesRegex(sav.SavError, 'both paired'):
+                save.swap_worn_pair(pair)
+            self.assertEqual(save._world, before)
+        save = save_editor.NativeSave((BASE / 'slot1.sav').read_bytes())
+        body = memoryview(save._world)[save._life_offset - sav.HERO_ROOT_LIFE_OFFSET:]
+        off = next(o for g, i, o, _, _ in sav._owner_records(body) if (g, i) == (2, 8))
+        struct.pack_into('<I', body, off + 12, 0x8002002c)
+        before = bytes(body)
+        with self.assertRaisesRegex(sav.SavError, 'ambiguous'):
+            save.swap_worn_pair('rings')
+        self.assertEqual(body, before)
+        self.assertEqual(save.describe()['pair_swaps'], [])
+
     def test_manual_equip_order_and_lossless_record_moves(self):
         raw = (BASE / 'slot1.sav').read_bytes()
         save = save_editor.NativeSave(raw)

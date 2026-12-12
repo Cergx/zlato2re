@@ -1,0 +1,128 @@
+{
+  "capture": "runs/regen-watch/paired-37472.json",
+  "source_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+  "scope": "Slot1 inventory, screen left/right. Fixed worn order. Only indicated flags at item +12 exchanged. No manual removal.",
+  "boxes": [
+    [
+      17,
+      371,
+      37,
+      390
+    ],
+    [
+      250,
+      371,
+      270,
+      390
+    ],
+    [
+      17,
+      415,
+      45,
+      443
+    ],
+    [
+      242,
+      415,
+      270,
+      443
+    ]
+  ],
+  "columns": [
+    "index",
+    "ref",
+    "flags_before",
+    "flags_after"
+  ],
+  "loads": [
+    {
+      "pair": "control",
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "changes": [],
+      "frame": {
+        "path": "runs/game-command/266c509c-b81c-49d6-aa51-a5eeb6d9d2d9/frame-5.png",
+        "sha256": "e2c9c40af9e97d60d183c2317348cc0e109411b5f99eb1fe2504d46bb5f31dd2"
+      },
+      "screen_refs": [
+        236,
+        233,
+        76,
+        6
+      ]
+    },
+    {
+      "pair": "rings",
+      "sha256": "983b1819c736efe9181fff73e559bcdb8bad40773f55f0304a5e4f49c49ebaf5",
+      "changes": [
+        [
+          1,
+          233,
+          2147614828,
+          2147549292
+        ],
+        [
+          8,
+          236,
+          2147549228,
+          2147614764
+        ]
+      ],
+      "frame": {
+        "path": "runs/game-command/eae60f4e-f730-4b27-89a6-dbdd06a923a2/frame-5.png",
+        "sha256": "f15313548ee4629a34591b9a1ec5c5a73fc1880f8d08f3a984ac451d18d001cb"
+      },
+      "screen_refs": [
+        233,
+        236,
+        76,
+        6
+      ]
+    },
+    {
+      "pair": "bracelets",
+      "sha256": "a0eb53eb51eb9ced9349c8b41c53c39ca61e48e46cf9ff953c78fb834a724ece",
+      "changes": [
+        [
+          2,
+          6,
+          524812,
+          262668
+        ],
+        [
+          9,
+          76,
+          262188,
+          524332
+        ]
+      ],
+      "frame": {
+        "path": "runs/game-command/54bb3ad1-af47-4df8-a85a-c6e9a81ae2a3/frame-5.png",
+        "sha256": "0ebc5959ba3181041c9d707b80d7f4da5affbc11e72a0913fae5f2895b047830"
+      },
+      "screen_refs": [
+        236,
+        233,
+        6,
+        76
+      ]
+    }
+  ],
+  "left_tooltips": [
+    {
+      "frame": {
+        "path": "runs/game-command/294f0d34-7c1e-4f41-ba9a-449345726024/frame-3.png",
+        "sha256": "5a666effbeaeca62b01192e2ab224ff6c9354be2456f78cbd5f880ed144b098e"
+      },
+      "reference": 76,
+      "name": "Браслет Жреца Драх-Шу"
+    },
+    {
+      "frame": {
+        "path": "runs/game-command/0f9faeaa-0c2b-4b68-9683-2f3eab609b83/frame-3.png",
+        "sha256": "fcc5a14307867ee1a677ae1819144da7c16dc324fae36e407d6a3b6557603aca"
+      },
+      "reference": 236,
+      "name": "Кольцо Времени"
+    }
+  ]
+}
