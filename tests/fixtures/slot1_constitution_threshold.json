@@ -1,0 +1,156 @@
+{
+  "source_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+  "source": "disposable base slot1",
+  "input_life": 40,
+  "capture": "runs/regen-watch/threshold-24752.json",
+  "level": 20,
+  "xp": 19389,
+  "sheets": [
+    {
+      "frame": "runs/game-command/e2ee320e-4fcb-40b9-bfb2-7f2f6217e3d6/frame-5.png",
+      "sha256": "efa05119a936e84fa84da9e967959838c7ba30b09e119446c41089254aa1dc53",
+      "slot": 10,
+      "save_sha256": "dc244f222ad119011d04d9a7f97b2113e0cf8359f5f7c1c8f4645d79f315518b",
+      "sheet_dword_1": 12,
+      "zeroed": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "stats": [
+        8,
+        12,
+        20,
+        14,
+        9,
+        11,
+        11
+      ],
+      "fame": 47,
+      "life": 41,
+      "maximum": 67,
+      "torso_visible": false,
+      "legs_visible": true
+    },
+    {
+      "frame": "runs/game-command/30c90518-7a23-4850-8a53-eb26931a00fa/frame-5.png",
+      "sha256": "4abd0bb5b46c2c5797af31d2d715db916e2e7b9a30120d89b348bb7cc614987f",
+      "slot": 11,
+      "save_sha256": "0a4b263e2e978fa7c52554d7115a05c8db33a0db6e0506d44de7024e797366f3",
+      "sheet_dword_1": 13,
+      "zeroed": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "stats": [
+        8,
+        13,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "fame": 47,
+      "life": 42,
+      "maximum": 71,
+      "torso_visible": true,
+      "legs_visible": true
+    },
+    {
+      "frame": "runs/game-command/d16b16d9-c73a-4291-abce-2d57b080deb9/frame-5.png",
+      "sha256": "0445048077998433289a33f412568ef3e93d484fc9577ed920b2e0420799332a",
+      "slot": 12,
+      "save_sha256": "e33c3bcc62df508bb7e9ca4613cb7d601c7f898e15db186fbf2b8d3ad9dd9e04",
+      "sheet_dword_1": 8,
+      "zeroed": [],
+      "stats": [
+        8,
+        12,
+        20,
+        14,
+        9,
+        11,
+        11
+      ],
+      "fame": 47,
+      "life": 42,
+      "maximum": 67,
+      "torso_visible": false,
+      "legs_visible": true
+    },
+    {
+      "frame": "runs/game-command/8b771a55-679a-42ba-9bca-d18f8ef394f1/frame-5.png",
+      "sha256": "ccabd0adf95cfe9813a5b7099b152dbf83654e19cf8605f2a475a3698383218a",
+      "slot": 13,
+      "save_sha256": "2f7bd7c10be7d5d30809798dfeaa672e79ed1704ea0263eba7670034df9292ef",
+      "sheet_dword_1": 7,
+      "zeroed": [],
+      "stats": [
+        8,
+        11,
+        20,
+        14,
+        9,
+        9,
+        11
+      ],
+      "fame": 40,
+      "life": 42,
+      "maximum": 63,
+      "torso_visible": false,
+      "legs_visible": false
+    },
+    {
+      "frame": "runs/game-command/2a702031-c3b7-4bf7-b8f6-2bb5bec1f020/frame-5.png",
+      "sha256": "4abd0bb5b46c2c5797af31d2d715db916e2e7b9a30120d89b348bb7cc614987f",
+      "slot": 14,
+      "save_sha256": "c1a8ae1eee5712885fae4133b562160fb3bdba0874af89e031356536aaebf5b1",
+      "sheet_dword_1": 9,
+      "zeroed": [],
+      "stats": [
+        8,
+        13,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "fame": 47,
+      "life": 42,
+      "maximum": 71,
+      "torso_visible": true,
+      "legs_visible": true
+    }
+  ],
+  "tooltips": [
+    {
+      "frame": "runs/game-command/4712dbf7-1b84-4930-91c0-d04562651803/frame-1.png",
+      "sha256": "4d48119fba5b1f5b141fa370365f8fd10663f4d14b4eda2ca9626c588227f153",
+      "cell": "torso",
+      "constitution": 13,
+      "level": 10,
+      "dexterity_bonus": 2
+    },
+    {
+      "frame": "runs/game-command/8fdfc239-ea91-4460-946e-69d716ddc505/frame-1.png",
+      "sha256": "d929539e6639d66ec56ff6230c61671c7d2b705739718b36c1f7828fbd533486",
+      "cell": "legs",
+      "constitution": 12,
+      "intelligence_bonus": 2,
+      "fame_bonus": 7
+    }
+  ]
+}
