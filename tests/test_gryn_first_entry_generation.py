@@ -108,6 +108,47 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             snapshot_from_generated(
                 _save('slot8.sav'), level=10, rng=MsvcRand(3))
 
+    def test_generated_snapshot_sell_back(self):
+        # Buy a plain generated instance, sell it back at the counter-price.
+        from replay.trade_price import (native_trade_price_multiplier,
+                                       native_trade_unit_price)
+        snap = snapshot_from_generated(
+            _save('slot0.sav'), level=10, rng=MsvcRand(3))
+        preview = {
+            'person_id': 'L1_2.P388_Kojemyaka',
+            'position': [238, 266],
+            'inventory_reference': 'inv008_weapon_trader',
+            'rows': [{'item_reference': r, 'id': 'x'} for r in
+                     sorted({i.reference for i in snap.instances})],
+        }
+        mult = native_trade_price_multiplier(
+            snap.price_skill, snap.addon_mode, snap.special_perks)
+        chosen = None
+        for item in snap.instances:
+            if item.modifier_count:
+                continue
+            quote = snap.quote(preview, item.instance_id)
+            if 0 < quote.total <= snap.buyer.money:
+                chosen = (item, quote)
+                break
+        self.assertIsNotNone(chosen)
+        item, buy_quote = chosen
+        expected_sell = native_trade_unit_price(
+            item.base_price, (), 'sell', mult, item.durability)
+        bought, buy_receipt = snap.buy(preview, item.instance_id)
+        self.assertEqual(bought.sell_quote(preview, item.instance_id).unit_price,
+                         expected_sell)
+        updated, receipt = bought.sell(preview, item.instance_id)
+        self.assertEqual(receipt['direction'], 'sell')
+        self.assertEqual(receipt['total'], expected_sell * item.amount)
+        self.assertEqual(receipt['buyer_after'],
+                         buy_receipt['buyer_after'] + receipt['total'])
+        self.assertEqual(receipt['seller_after'],
+                         buy_receipt['seller_after'] - receipt['total'])
+        self.assertIn(item.instance_id, updated.seller.inventory_ids)
+        self.assertNotIn(item.instance_id, updated.buyer.inventory_ids)
+        self.assertEqual(updated.revision, 2)
+
     def test_terminal_generated_snapshot_purchase(self):
         # Product path: generation flags arm the snapshot, it binds at
         # the closed Gryn boundary, quote uses generated stock, and the
