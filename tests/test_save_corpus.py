@@ -266,7 +266,7 @@ class TestSaveCorpus(unittest.TestCase):
             load_hero_root_state(world)
 
     def test_wallet_and_worn_are_separate_and_skip_item_extras(self):
-        from save_reader import SavedWalletItem, load_hero_wallet, load_hero_worn
+        from save_reader import SavedWalletItem, load_hero_inventory
 
         extra = bytearray(0xc0 + 8)
         struct.pack_into('<I', extra, 8, 0x12)
@@ -276,12 +276,12 @@ class TestSaveCorpus(unittest.TestCase):
             [(0x12, 17, bytes(extra)), (0x19, 200, b''),
              (0x12, 23, b'')],
             [(4, 1, bytes(20), 702), (9, 50, b'', 922)]))
-        wallet = load_hero_wallet(world)
+        wallet, worn = load_hero_inventory(world)
         self.assertEqual(wallet.items, (
             SavedWalletItem(0x12, 0, 17), SavedWalletItem(0x19, 0, 200),
             SavedWalletItem(0x12, 0, 23)))
         self.assertEqual(wallet.money, 40)
-        self.assertEqual(load_hero_worn(world), (
+        self.assertEqual(worn, (
             SavedWalletItem(4, 702, 1), SavedWalletItem(9, 922, 50)))
 
     def test_wallet_zero_for_absent_or_empty_owner(self):

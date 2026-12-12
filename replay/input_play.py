@@ -1081,7 +1081,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'fresh_restart_pending': False,
         'kotar_restart_inputs': None,
         'saved_wallet': None, 'saved_wallet_slot': None,
-        'saved_hero_root_state': None,
+        'saved_worn': (), 'saved_hero_root_state': None,
         'saved_owner_items_window': None, 'saved_owner_items_photos': [],
         'global_map_window': None, 'global_map_photo': None,
         'scene_overview_window': None, 'scene_overview_photo': None,
@@ -2055,8 +2055,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'levels.pak resource can enter the active PORT_ONLY debug mover '
             'only after you supply source-pixel start coordinates. This does '
             'not restore actor identity, position, or world state. Only the '
-            'selected BT_HERO wallet/owner rows are read-only previews; native '
-            'save writing is not implemented.')
+            'selected BT_HERO wallet and worn equipment are read-only '
+            'previews; native save writing is not implemented.')
 
         tkinter.Label(
             window, text=disclaimer, justify='left',
@@ -2107,7 +2107,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             command=lambda: preview_resource_scene(), state='disabled')
         preview_button.pack(anchor='w', padx=(8, 0), pady=(0, 4))
         wallet_button = tkinter.Button(
-            detail, text='Load wallet into inventory (BT_HERO only)',
+            detail, text='Preview wallet and worn equipment (BT_HERO only)',
             command=lambda: load_selected_wallet(), state='disabled')
         wallet_button.pack(anchor='w', padx=(8, 0), pady=(0, 4))
         tkinter.Label(
@@ -2144,7 +2144,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 return
             from automation.host_paths import resolve_host_path
             from save_reader import (
-                SavError, load_hero_root_state, load_hero_wallet, load_world)
+                SavError, load_hero_inventory, load_hero_root_state, load_world)
 
             slot = by_file[selected[0]]
             path = (resolve_host_path(
@@ -2152,14 +2152,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 / slot.file_name)
             try:
                 _tag, world = load_world(path.read_bytes())
-                wallet = load_hero_wallet(world)
+                wallet, worn = load_hero_inventory(world)
                 root_state = load_hero_root_state(world)
             except (OSError, SavError) as exc:
                 scene_status_label.configure(
-                    text='Saved root/wallet load failed: %s' % exc)
+                    text='Saved root/inventory preview failed: %s' % exc)
                 return
             close_saved_owner_items()
             state['saved_wallet'] = wallet
+            state['saved_worn'] = worn
             state['saved_hero_root_state'] = root_state
             state['saved_wallet_slot'] = slot.file_name
             saved_owner_items_button.configure(state='normal')
@@ -2304,6 +2305,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             close_save_browser()
             state['saved_wallet'] = None
             state['saved_wallet_slot'] = None
+            state['saved_worn'] = ()
             state['saved_hero_root_state'] = None
             saved_owner_items_button.configure(state='disabled')
             if state['inventory_visible']:
@@ -2468,18 +2470,36 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         from PIL import Image, ImageTk
         from item_catalog import ItemTemplateError, resolve_item_icon
         from pak_reader import Pak
+        from sdb_text import walk_sdb_auto
 
-        items_pak = Pak(os.path.join(pak_data_dir(), 'items.pak'))
+        data = pak_data_dir()
+        items_pak = Pak(os.path.join(data, 'items.pak'))
+        worn = state['saved_worn']
+        worn_names = {}
+        name_failure = False
+        if worn:
+            wanted = {item.item_reference for item in worn}
+            try:
+                texts = sdb_pak if sdb_pak is not None else Pak(
+                    os.path.join(data, 'sdb.pak'))
+                records, _key = walk_sdb_auto(
+                    texts.read(r'sdb\items\lit_names.sdb'))
+                for uid, name in records:
+                    if uid in wanted:
+                        worn_names[uid] = (None if uid in worn_names
+                                           else name.strip() or None)
+            except (KeyError, OSError, ValueError):
+                name_failure = True
+
         window = tkinter.Toplevel(root)
         window.title('Saved BT_HERO owner records — %s'
                      % state['saved_wallet_slot'])
         disclaimer = (
-            'READ_ONLY saved snapshot: BT_HERO root owner group +0x10. '
-            'Each +0xa8 reference resolves to its data-driven numeric '
-            'items\\data\\<reference>.itm template; image art is shown '
-            'only where that template names an existing safe resource. '
-            'Rows expose raw kind/reference/amount, not item names, native '
-            'slot positions, equipment, tooltip parity, or a restored world.')
+            'READ_ONLY saved snapshot: worn equipment (+0x109c) is separate '
+            'from the backpack (+0x10). Worn labels are packaged template '
+            'names, not native tooltips or assigned body slots. '
+            'Backpack icons come from numeric item templates. '
+            'No actor or world is restored.')
         tkinter.Label(
             window, text=disclaimer, justify='left',
             wraplength=760).pack(anchor='w', padx=8, pady=8)
@@ -2492,6 +2512,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         text.configure(yscrollcommand=scrollbar.set)
         text.pack(side='left', fill='both', expand=True)
         scrollbar.pack(side='left', fill='y')
+        text.insert('end', 'Worn equipment — %d saved records\n' % len(worn))
+        if not worn:
+            text.insert('end', '(none equipped in this save)\n')
+        elif name_failure:
+            text.insert('end', '(packaged names unavailable)\n')
+        for item in worn:
+            text.insert(
+                'end', '%s  reference=%d  amount=%d\n'
+                % (worn_names.get(item.item_reference) or '[unnamed template]',
+                   item.item_reference, item.amount))
+        text.insert('end', '\nBackpack — %d saved records\n' % len(wallet.items))
         icon_cache = {}
         photos = []
         icon_count = 0
@@ -2520,8 +2551,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text.insert('end', '(no saved owner-item records)\n')
         text.configure(state='disabled')
         tkinter.Label(
-            window, text='%d saved records; %d template icons resolved.'
-            % (len(wallet.items), icon_count), anchor='w').pack(
+            window, text='%d worn; %d backpack records; %d backpack icons.'
+            % (len(worn), len(wallet.items), icon_count), anchor='w').pack(
                 fill='x', padx=8, pady=(0, 4))
         tkinter.Button(
             window, text='Close saved owner-item view',
