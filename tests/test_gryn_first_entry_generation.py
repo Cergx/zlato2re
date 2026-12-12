@@ -3448,8 +3448,8 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         # Walk arm beyond l2_1: l3_1 fresh anchor -> exact tg_exit_L3_2
         # edge into l3_2 (pinned entry L3_2_e_L3_1 24,154,7; mask pixel
         # 2355,529 is the nearest active point to the stored trigger).
-        # The l3_1->l3_3 edge needs a configured l3_1 save (absent), so
-        # l3_3 merchants have no walk arm yet.
+        # The direct l3_1->l3_3 edge needs a configured l3_1 save (absent);
+        # l3_3 walk arm chains via l3_2 (test_walk_p662l33..._chained).
         out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
         out_dir.mkdir(parents=True, exist_ok=True)
         save_copy = out_dir / 'slot0-generated-copy.sav'
@@ -3498,6 +3498,62 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Hero owner=171 wallet=825', history2)
         self.assertIn('merchant owner=157 wallet=817', history2)
         self.assertIn('nearest=L0.P662_potiontraider1@152,201 '
+                      'distance=6', history2)
+
+    def test_walk_p662l33_l3_3_generated_chained(self):
+        # Chained walk arm into l3_3: fresh l3_1 anchor -> exit-select
+        # tg_exit_L3_2 (2355,529) into l3_2 -> exit-select tg_exit_L3_3
+        # (2425,1865, nearest active point to stored trigger 2378,1811)
+        # into l3_3 (entry L3_3_e_L3_2). No configured l3_1 save needed.
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'p662l33-walk-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        script = '\n'.join([
+            'exit-select tg_exit_L3_2.scr 2355 529',
+            'exit-select tg_exit_L3_3.scr 2425 1865',
+            'go 111 74', 'open', 'choose 1',
+            'trade-quote 9', 'trade-buy 9',
+            'save ' + str(checkpoint), 'quit', '',
+        ])
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l3_1', '--x', '187', '--y', '93',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p662l33'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate(script, timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P662_potiontraider1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).', history)
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=9 ref=413 '
+            'x1 for 187.', history)
+        self.assertIn('Wallets: Hero 1000->813; merchant 642->829.',
+                      history)
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history2, _ = proc2.communicate('trade-state\nstatus\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('revision=1 merchant=L0.P662_potiontraider1',
+                      history2)
+        self.assertIn('Hero owner=171 wallet=813', history2)
+        self.assertIn('merchant owner=176 wallet=829', history2)
+        self.assertIn('nearest=L0.P662_potiontraider1@111,74 '
                       'distance=6', history2)
 
     def test_walk_p736_l10_2_generated(self):
