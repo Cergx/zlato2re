@@ -79,6 +79,7 @@ class KotarGrynWalkTradeCheckpointTest(unittest.TestCase):
                  'trade-state',
                  'go L0.P741_priest1',
                  'inventory',
+                 'open', 'choose 1',
                  'restart',
                  'map',
                  'quit'])
@@ -102,6 +103,17 @@ class KotarGrynWalkTradeCheckpointTest(unittest.TestCase):
                 rout.count(b'reference=491 amount=1 raw_flags='), 2)
             self.assertEqual(rout.count(b'no longer seller-owned'), 2)
             self.assertEqual(rout.count(b'325@491'), 0)
+
+            # First action at the priest after load: packaged page 5224,
+            # its single authored reply 568 (*уйти*) closes the delivery.
+            self.assertIn(b'Page 5224 (L0.P741_priest1)', rout)
+            self.assertIn('Удачного пути тебе, послушник.'.encode('utf-8'),
+                          rout)
+            self.assertIn(b'Replies: 568', rout)
+            self.assertIn(b'Choice 1 -> reply 568.', rout)
+            self.assertIn(
+                b'Closed without a page (closed_without_page); '
+                b'the shared delivery is retired.', rout)
 
             # Walking continued in the reader: to Gryn, trade close, refuse,
             # then back to the priest.
