@@ -4455,6 +4455,21 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p661l6-walk-checkpoint.json', 900, 707, 180, 'merchant',
             'nearest=L0.P661_spelltraider2@181,34 distance=6')
 
+    def test_walk_p195l6_l6_1_generated_anchor(self):
+        # Third l6_1 merchant from the fresh anchor; custom d195.age
+        # script (page 15738, choice 1) reaches TRADE.
+        self._walk_anchor_run(
+            'l6_1', 167, 29, [],
+            'p195l6', '147 168', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L6_2.P195_Capital_Trader buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=413 x1 for 187.',
+            'Wallets: Hero 1000->813; merchant 642->829.',
+            'p195l6-walk-checkpoint.json', 813, 829, 186, 'merchant',
+            'nearest=L6_2.P195_Capital_Trader@147,168 distance=6')
+
     def test_walk_p662l11_l11_2_generated_chained(self):
         # Second l11_2 merchant via the l11_1 anchor chain.
         self._walk_anchor_run(
