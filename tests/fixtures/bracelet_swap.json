@@ -1,0 +1,9 @@
+{
+  "capture": "runs/regen-watch/immunity-swap-16952.json",
+  "scope": "Auth slot1 with bracelet pair swapped (76 and 6 exchange slots); native light immunity stays 41% (not 66). Bracelet76 template row (44,25,flags68) is inactive in both bracelet slots; its (11,2,flags65) row applies. Template row flag low bits are an activation subtype: 65/129->1 active, 68/132->4 inactive on sheet (132 and subtype2=66 unmeasured).",
+  "sheet_frame": {
+    "path": "runs/game-command/2452b22b-9a94-4709-889b-9e35cf51736d/frame-5.png",
+    "sha256": "dbe993e91b26fad8a8fc4b36c1f387451e16dab8ae143f374e60f673796c90fc"
+  },
+  "conclusion": "hero_card._template_rows excludes subtype-4 rows; slot1 light immunity then 11+25+5=41 native. Swap-to-ref14 (51%) from immunity_sum.json remains the sum proof for active rows."
+}

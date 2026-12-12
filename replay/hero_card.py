@@ -42,14 +42,22 @@ def _template_rows(reference):
         return None
     if not rows:
         return None
-    return tuple((effect, amount) for effect, amount, _flags, _zero in rows)
+    # Template row flags carry an activation subtype in the low bits
+    # (65/129 -> 1, 66 -> 2, 68/132 -> 4). Subtype-4 rows are inactive
+    # on the native sheet: bracelet 76's (44, 25, flags 68) adds no
+    # light immunity in either bracelet slot (immunity_sum.json,
+    # bracelet_swap.json), while its (11, 2, flags 65) wisdom applies.
+    return tuple((effect, amount) for effect, amount, flags, _zero in rows
+                 if (flags & 63) != 4)
 
 
 def _effective_rows(worn_mods, template_rows_of):
     for kind, reference, saved in worn_mods:
         rows = saved
         if kind in (15, 17):
-            rows = template_rows_of(reference) or saved
+            rows = template_rows_of(reference)
+            if rows is None:
+                rows = saved
         yield from rows
 
 
@@ -130,6 +138,22 @@ def derived_stats(effective, totals, level):
     strength, const, dex, attn, intel, wis, luck = effective
     energy_level = (0 if level >= 17 else -1 if level >= 15 else
                     -2 if level >= 10 else -4 if level >= 5 else -6)
+    magic_base = wis + (2 if wis >= 7 else 0)
+    # Immunities (immunity_sum.json): base + worn sum + extra, where
+    # extra = max(0, base-7) + (level>=10). Fits slot1 at L1-L20 and
+    # Vertas L1; elemental worn appears excluded below level 10
+    # (slot1 L1/L5 elemental 15 vs 17 predicted). Slot2 natives sit
+    # +3 above this on every immunity (unexplained, like its AC/crit).
+    immunity_extra = max(0, magic_base - 7) + (1 if level >= 10 else 0)
+    immunities = {
+        'shadow': magic_base + totals.get(46, 0) + immunity_extra,
+        'elemental': (magic_base + immunity_extra
+                      + (totals.get(43, 0) if level >= 10 else 0)),
+        'nature': magic_base + totals.get(47, 0) + immunity_extra,
+        'light': magic_base + totals.get(44, 0) + immunity_extra,
+        'gods': magic_base + totals.get(42, 0) + immunity_extra,
+        'darkness': magic_base + totals.get(45, 0) + immunity_extra,
+    }
     return {
         'life_max': (4 * const + 2 * strength + 3 + (const - 9) // 5
                      + (strength - 4) // 8 + (level - 20)
@@ -154,7 +178,8 @@ def derived_stats(effective, totals, level):
                           + (_RESIST_B[name] if const >= 13 and level >= 10 else 0)
                           + (totals.get(19, 0) if name == 'chopping' else 0))
                    for name, table in _RESIST_A.items()},
-        'magic_resist_base': wis + (2 if wis >= 7 else 0),
+        'magic_resist_base': magic_base,
+        'immunities': immunities,
     }
 
 

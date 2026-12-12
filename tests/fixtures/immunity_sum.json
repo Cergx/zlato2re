@@ -1,0 +1,46 @@
+{
+  "capture": "runs/regen-watch/immunity-16996.json",
+  "scope": "Slot1-base variant with bracelet76 (effect44 template 25) swapped to ref14 (effect44 template 10); ring233 keeps effect44 25. Native light immunity 51% = 5+11+25+10 proves worn immunity effects SUM (not max). Other immunities unchanged: shadow16 elemental18 nature41 (base magic_resist 11 at wis9, level20).",
+  "sum_proof_frame": {
+    "path": "runs/game-command/b607aa1f-139b-4f42-95e4-8dbebb7df0d8/frame-5.png",
+    "sha256": "02164fda63db0f698c17691e6e6e0c8509aed49c7831a0b0b29f2b4382cc2fbb"
+  },
+  "points": {
+    "slot1_L20": {
+      "magic_base": 11,
+      "shadow": 16,
+      "elemental": 18,
+      "nature": 41,
+      "light": 41
+    },
+    "slot1_swap14_L20": {
+      "light": 51
+    },
+    "slot1_L1_L5": {
+      "magic_base": 11,
+      "shadow": 15,
+      "elemental": 15,
+      "nature": 40,
+      "light": 40
+    },
+    "slot1_L10": {
+      "shadow": 16,
+      "elemental": 18,
+      "nature": 41,
+      "light": 41
+    },
+    "vertas_L1": {
+      "magic_base": 5,
+      "all": 5
+    },
+    "slot2_L14": {
+      "magic_base": 9,
+      "shadow": 15,
+      "elemental": 17,
+      "nature": 15,
+      "light": 15
+    }
+  },
+  "formula": "immunity_X = magic_resist_base + sum(worn effect X) + extra; extra = max(0, magic_base-7) + (1 if level>=10 else 0). Fits slot1 all levels and Vertas L1 except elemental worn (+2 bracelet6) appears excluded below level10 (slot1 L1/L5 elemental 15 vs formula 17). Slot2 deviates +3 on all immunities (same hero as AC/crit deviations; unexplained). Worn sums use only active template rows (subtype 4 excluded, bracelet_swap.json): original slot1 light sources ring233 (44,25,flags65) active + bracelet76 (44,25,flags68) inactive -> 41.",
+  "cleanup": "Session COMPLETED clean; stray root save copies removed, dxwnd.ini restored, work tree equals base verified."
+}
