@@ -54,6 +54,7 @@ class NativeSave:
             raise sav.SavError('expected final top-level BT_HERO')
         self._life_offset = pos + sav.HERO_ROOT_LIFE_OFFSET
         self._source = data
+        self._worn_changes = []
         self._tail = end
         self._world = bytearray(world)
 
@@ -97,32 +98,32 @@ class NativeSave:
         for index in range(11, 43):
             self.set_sheet_dword(index, 0)
 
-    def zero_worn_mod_amounts(self):
-        """Zero modifier amounts on worn-group records (equip-effect control).
-
-        Walks the three root-owner groups exactly as the reader does and
-        zeroes the amount dword of every modifier extra of group 2.
-        Returns the number of modifier rows touched.
-        """
-        off = self._life_offset - 0x128 + 3 * 4 + 0x11c + 3 * 4 + 0x600
-        touched = 0
-        for group in range(3):
-            present = struct.unpack_from('<I', self._world, off)[0]
-            off += 4
-            if not present:
+    def zero_worn_mod_amounts(self, *, target=None):
+        """Zero all worn amounts or one (item ordinal, extra ordinal), both zero-based."""
+        if target is not None and (not isinstance(target, tuple) or len(target) != 2
+                                   or any(type(i) is not int or i < 0 for i in target)):
+            raise sav.SavError('expected non-negative worn item and modifier indices')
+        start = self._life_offset - sav.HERO_ROOT_LIFE_OFFSET
+        body = memoryview(self._world)[start:]
+        # Exhaust the validated walk before writing even a single selected row.
+        changes = []
+        for group, index, item, extras, count in sav._owner_records(body):
+            if group != 2 or not count:
                 continue
-            count = struct.unpack_from('<I', self._world, off)[0]
-            off += 4
-            for _ in range(count):
-                off += 0xc0
-                extra = struct.unpack_from('<I', self._world, off)[0]
-                off += 4
-                if group == 2:
-                    for row in range(extra):
-                        struct.pack_into('<i', self._world, off + row * 0x14 + 4, 0)
-                        touched += 1
-                off += extra * 0x14
-        return touched
+            for row in range(count):
+                if target is not None and target != (index, row):
+                    continue
+                offset = extras + row * 0x14
+                effect, amount = struct.unpack_from('<Ii', body, offset)
+                changes.append(dict(item=index, modifier=row, effect=effect,
+                                    reference=struct.unpack_from('<I', body, item + 0xa8)[0],
+                                    before=amount, after=0, world_offset=start + offset + 4))
+        if target is not None and not changes:
+            raise sav.SavError('worn modifier not found')
+        for change in changes:
+            struct.pack_into('<i', self._world, change['world_offset'], 0)
+        self._worn_changes.extend(changes)
+        return len(changes)
 
     def rebuild(self) -> bytes:
         """Recompress even an unchanged world; zlib writes its Adler-32."""
@@ -134,6 +135,7 @@ class NativeSave:
     def describe(self):
         return {'area': self.area, 'original_life': self.original_life,
                 'life': self.life, 'world_life_offset': self._life_offset,
+                'worn_changes': [change.copy() for change in self._worn_changes],
                 'source_sha256': hashlib.sha256(self._source).hexdigest()}
 
     def install(self, slot: int):
@@ -175,6 +177,10 @@ def main():
     source.add_argument('--slot', type=int, help='source slot in disposable base')
     source.add_argument('--source', type=Path, help='read-only source .sav')
     parser.add_argument('--life', type=int, help='current LIFE, not maximum LIFE')
+    worn = parser.add_mutually_exclusive_group()
+    worn.add_argument('--zero-worn', action='store_true', help='zero all worn modifier amounts')
+    worn.add_argument('--zero-worn-mod', type=int, nargs=2, metavar=('ITEM', 'EXTRA'),
+                      help='zero one worn modifier by zero-based saved ordinals')
     parser.add_argument('--install', type=int, metavar='FREE_SLOT',
                         help='write a new experimental save in disposable work')
     args = parser.parse_args()
@@ -184,6 +190,10 @@ def main():
         save = NativeSave(path.read_bytes())
         if args.life is not None:
             save.life = args.life
+        if args.zero_worn or args.zero_worn_mod is not None:
+            target = None if args.zero_worn else tuple(args.zero_worn_mod)
+            if not save.zero_worn_mod_amounts(target=target):
+                raise sav.SavError('no worn modifiers')
         if args.install is None:
             result = dict(save.describe(), dry_run=True)
         else:

@@ -281,8 +281,20 @@ def _load_hero_owner_items(world, selected_groups):
         _length, body = load_hero(world)
     except struct.error as exc:
         raise SavError('BT_HERO header is truncated') from exc
-    off = 3 * 4 + 0x11c + 3 * 4 + 0x600
     owners = {i: [] for i in selected_groups}
+    for group, _, off, _, _ in _owner_records(body):
+        items = owners.get(group)
+        if items is not None:
+            items.append(SavedWalletItem(
+                struct.unpack_from('<I', body, off + 8)[0],
+                struct.unpack_from('<I', body, off + 0xa8)[0],
+                struct.unpack_from('<i', body, off + 0xb0)[0]))
+    return tuple(tuple(items) for items in owners.values())
+
+
+def _owner_records(body):
+    """Yield group, ordinal, item offset, extras offset and count within BT_HERO."""
+    off = 3 * 4 + 0x11c + 3 * 4 + 0x600
 
     def word():
         nonlocal off
@@ -296,23 +308,18 @@ def _load_hero_owner_items(world, selected_groups):
         if not word():
             continue
         count = word()
-        items = owners.get(group)
         if count > (len(body) - off) // (0xc0 + 4):
             raise SavError('BT_HERO inventory item count exceeds payload')
-        for _ in range(count):
+        for ordinal in range(count):
             if off + 0xc0 > len(body):
                 raise SavError('BT_HERO item record is truncated')
-            if items is not None:
-                items.append(SavedWalletItem(
-                    struct.unpack_from('<I', body, off + 8)[0],
-                    struct.unpack_from('<I', body, off + 0xa8)[0],
-                    struct.unpack_from('<i', body, off + 0xb0)[0]))
+            item = off
             off += 0xc0
             extra_count = word()
             if extra_count > (len(body) - off) // 0x14:
                 raise SavError('BT_HERO item extras exceed payload')
+            yield group, ordinal, item, off, extra_count
             off += extra_count * 0x14
-    return tuple(tuple(items) for items in owners.values())
 
 
 

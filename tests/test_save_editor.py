@@ -77,6 +77,33 @@ class SaveEditorTest(unittest.TestCase):
             with self.assertRaises(sav.SavError):
                 bad()
 
+    def test_slot1_isolated_negative_modifier(self):
+        raw = (BASE / 'slot1.sav').read_bytes()
+        save = save_editor.NativeSave(raw)
+        expected = bytearray(sav.load_world(raw)[1])
+        self.assertEqual(struct.unpack_from('<Ii', expected, 887239), (28, -10))
+        struct.pack_into('<i', expected, 887243, 0)
+        self.assertEqual(save.zero_worn_mod_amounts(target=(1, 5)), 1)
+        rebuilt = save.rebuild()
+        self.assertEqual(sav.load_world(rebuilt)[1], expected)
+        self.assertEqual(tail(rebuilt), tail(raw))
+        self.assertEqual(save.describe()['worn_changes'], [
+            dict(item=1, modifier=5, reference=233, effect=28,
+                 before=-10, after=0, world_offset=887243)])
+
+    def test_invalid_or_truncated_worn_target_is_atomic(self):
+        raw = (BASE / 'slot1.sav').read_bytes()
+        save = save_editor.NativeSave(raw)
+        for target in ((5, 0), (1, 6), (-1, 0), (True, 0)):
+            with self.assertRaises(sav.SavError):
+                save.zero_worn_mod_amounts(target=target)
+        struct.pack_into('<I', save._world, 889043, 0xffffffff)
+        before = bytes(save._world)
+        with self.assertRaisesRegex(sav.SavError, 'extras exceed'):
+            save.zero_worn_mod_amounts(target=(0, 0))
+        self.assertEqual(save._world, before)
+        self.assertEqual(save.describe()['worn_changes'], [])
+
     def test_reject_bad_stream_checksum_slack_and_truncation(self):
         end = len(self.raw) - len(tail(self.raw))
         bad = bytearray(self.raw)
