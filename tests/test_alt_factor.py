@@ -12,7 +12,7 @@ from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                def_pct, stat_getter, skill_value,
                                c280_pair, accuracy_pct, alt_range_c704,
                                AltRange, alt85_branch_factor,
-                               alt_range_c88c)
+                               alt_range_c88c, alt40_branch_factor)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -166,6 +166,11 @@ class AltFactorTests(TestCase):
         got = alt_range_c88c(5, (0, 20), v2c=100, f94=2.0, g7c8=3.0,
                              mod_lo=0.0, mod_hi=40.0)
         self.assertEqual((got.term_lo, got.term_hi), (0.0, 40.0))
+
+    def test_alt40_factor_matches_a4f8_math(self):
+        got = alt40_branch_factor(0, 0, [(0, 100)], 16.649999618530273)
+        self.assertEqual(got.argument, 16.649999618530273)
+        self.assertEqual(got.percent, 17)
 
     def test_empty_rows_returns_base(self):
         got = alt_branch_factor(10, 0, [], 10.0)

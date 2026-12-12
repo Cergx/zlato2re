@@ -84,6 +84,20 @@ def alt85_branch_factor(skill6: int, stat540: int,
     return alt_branch_factor(skill6, stat540, rows, modifier_result)
 
 
+def alt40_branch_factor(skill6: int, stat610: int,
+                        rows: Iterable[tuple[int, int]],
+                        modifier_result: float) -> AltFactor:
+    """0x1400a870: the 0x40 branch factor, same arithmetic as
+    alt_branch_factor with its own explicit inputs.
+
+    Constants at 0x1408db38/3c/40/44 equal the 0x1400a4f8 ones
+    (0.005f/0.5/0.0/0.334f); rows carry [row+0x7c]; stat610 is
+    the explicit 0x1400d610 return and modifier_result the
+    explicit 0x14007fb0(id 0x14) return.
+    """
+    return alt_branch_factor(skill6, stat610, rows, modifier_result)
+
+
 # 0x1400c57c / 0x140061e4 constants from the Server image (.data1).
 RNG_C_SCALE = struct.unpack('<d', bytes.fromhex('80 00 40 00 20 00 00 3f'))[0]
 RNG_C_SPAN = struct.unpack('<d', bytes.fromhex('1d 77 4a 07 eb ff ef 3f'))[0]
@@ -403,7 +417,7 @@ def stat_getter(raw, mod, bonus, has_bonus, cap):
     mod is the explicit FUN_14007fb0 stage for the variant's
     modifier id (d458: 0x0c on +0x68/bonus +0x184; d540: 9 on
     +0x58/bonus +0x174; d678: 6 on +0x50/bonus +0x16c; d5a8: 8 on
-    +0x5c/bonus +0x178).
+    +0x5c/bonus +0x178; d610: 7 on +0x54/bonus +0x170).
     """
     value = _native_round(mod(_f32(raw)))
     if has_bonus:
