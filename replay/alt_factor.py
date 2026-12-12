@@ -442,6 +442,31 @@ def c280_pair(v34_value, bound):
     return value, bound
 
 
+SLICE_WORDS = 0x47
+# Slice dword indexes (byte offsets from +0x50): stat fields used
+# by the getters above.
+SLICE_D678 = 0
+SLICE_D610 = 1
+SLICE_D540 = 2
+SLICE_D5A8 = 3
+SLICE_D4C0 = 4
+SLICE_D3D8 = 5
+SLICE_D458 = 6
+SLICE_SKILLS = 11
+
+
+def load_slice_words(record_words):
+    """0x14007e20 copy semantics: 71 dwords from the vtable+4
+    record into the slice at +0x50, or all-zero when absent.
+    The vtable+0xc/+0x10 materialization hooks (bonus arrays,
+    modifier rows) stay explicit caller inputs."""
+    if record_words is None:
+        return [0] * SLICE_WORDS
+    words = list(record_words[:SLICE_WORDS])
+    words.extend([0] * (SLICE_WORDS - len(words)))
+    return words
+
+
 def skill_value(base, bonus, skill_id, has_bonus, cap):
     """0x1400cb64: effective skill by id from explicit stage inputs.
 
