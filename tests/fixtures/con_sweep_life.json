@@ -1,0 +1,98 @@
+{
+  "capture": "runs/regen-watch/consweep-30716.json",
+  "manifest": "runs/20261212T164741.980726Z-input-22b7a8d0/manifest.json",
+  "cleanup": "COMPLETED; one transient dxwnd.dll access-denied during reset copy, final work==base verified, no processes",
+  "scope": "Slot10-base (str8eff) sheet con sweep idx1, effective con = sheet+2 worn. Level20.",
+  "points": [
+    {
+      "effective_con": 6,
+      "life_max": 42,
+      "energy_max": 47,
+      "ap": 36,
+      "capacity_max": 33.0,
+      "note": "first load of session: worn con bonus absent (displayed con = sheet)",
+      "frame": {
+        "path": "runs/game-command/f76f88a3-0281-4aaa-b0bb-9fa546916568/frame-2.png",
+        "sha256": "745ddba5ec133f9ace95e7eeb2aaae8d64cc1c42af4f6d32020f49a090dfe6c0"
+      }
+    },
+    {
+      "effective_con": 10,
+      "life_max": 59,
+      "energy_max": 47,
+      "ap": 36,
+      "capacity_max": 41.8,
+      "frame": {
+        "path": "runs/game-command/a028d9b3-c3db-4146-a4b7-fb3e9f0297e4/frame-4.png",
+        "sha256": "dcd99fa96bf53b90d54d227dba4d4aadae9e4f8f0f08d00617cd5e16832de794"
+      }
+    },
+    {
+      "effective_con": 12,
+      "life_max": 67,
+      "energy_max": 50,
+      "ap": 38,
+      "capacity_max": 46.2,
+      "frame": {
+        "path": "runs/game-command/b9a05c18-9b52-4114-bf88-ecf6d210358c/frame-5.png",
+        "sha256": "0b5f733877fbfe1bdd0e8855428ef611deeb22d80ce1757ee0b1af765c3e0346"
+      }
+    },
+    {
+      "effective_con": 13,
+      "life_max": 71,
+      "energy_max": 50,
+      "ap": 38,
+      "capacity_max": 48.4,
+      "frame": {
+        "path": "runs/game-command/3577af4c-a481-498b-a5bd-aa3ae8919528/frame-3.png",
+        "sha256": "b827c0ee5a9a52269a23c2718eff328ca00247b63cd53fd523879b9a595ffc65"
+      }
+    },
+    {
+      "effective_con": 14,
+      "life_max": 76,
+      "energy_max": 50,
+      "ap": 38,
+      "capacity_max": 50.6,
+      "frame": {
+        "path": "runs/game-command/4e6812bd-c9b8-4e97-af7a-8b56f0208cc9/frame-3.png",
+        "sha256": "84e960cacd3ade20dd844d7d9425b03bc7fc585eb0afb4fa421eb59ffc52bd34"
+      }
+    },
+    {
+      "effective_con": 15,
+      "life_max": 80,
+      "energy_max": 50,
+      "ap": 38,
+      "capacity_max": 52.8,
+      "frame": {
+        "path": "runs/game-command/5ec9c191-ee58-4361-9115-9d49b62e32c0/frame-3.png",
+        "sha256": "2d519b0b66471832311dad3fc9b25561cd5346d7d94eda14c54f9ec49cc343f0"
+      }
+    },
+    {
+      "effective_con": 17,
+      "life_max": 88,
+      "energy_max": 50,
+      "ap": 38,
+      "capacity_max": null,
+      "frame": {
+        "path": "runs/game-command/8bea4255-b04f-4193-8dff-00232c2e7f7e/frame-3.png",
+        "sha256": "5fa74b69bfe0fbb4d783f1fb3e7358f1922b9197ad9d27d932410ec5af545440"
+      }
+    },
+    {
+      "effective_con": 19,
+      "life_max": 97,
+      "energy_max": 50,
+      "ap": 38,
+      "capacity_max": 61.6,
+      "frame": {
+        "path": "runs/game-command/abd235ff-dc8d-478d-8889-bc0b3b881acd/frame-3.png",
+        "sha256": "ef3defc69b59f9fcb7526fb385cc8a935ec611b7f4a465cae54b74ef073d7857"
+      }
+    }
+  ],
+  "conclusion": "LIFE_max = 19 + 4*con + E(con) at L20, E(10..13)=0,E(14,15,17)=1,E(19)=2 (floor((con-9)/5) and floor((con-10)/4) both fit; con18 discriminates). Capacity_max = 19.8 + 2.2*con at str8eff (str term unmeasured). ENERGY 47@con10 -> 50@con>=12; AP 36@con<=10 -> 38@con>=12 (int/wis/attn terms unmeasured)."
+}
