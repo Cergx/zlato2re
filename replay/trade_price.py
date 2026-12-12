@@ -86,7 +86,12 @@ def native_durability_price_factor(durability: int) -> float:
 def native_trade_unit_price(base_price: int, contributions, direction: str,
                             multiplier: float, durability: int = 100,
                             currency: bool = False) -> int:
-    """Truncating per-effect unit price from Client.dll 0x1206e967..0x1206ec49."""
+    """Truncating per-effect unit price from Client.dll 0x1206e967..0x1206ec49.
+
+    Sell divides by the multiplier (live-measured 44 for base 112 at
+    multiplier 2.5, gryn-sell-quote-20261212.md); the decompiler's
+    apparent 0.75 inversion numerator is a symbol-alias artifact.
+    """
     if direction not in ('buy', 'sell'):
         raise TradePriceError('direction must be buy or sell')
     if currency:
