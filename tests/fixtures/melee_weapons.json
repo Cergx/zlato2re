@@ -1,0 +1,89 @@
+{
+  "capture": "runs/regen-watch/meleeWpn-27444.json",
+  "manifest": "runs/20261212T201753.903995Z-input-8c033af2/manifest.json",
+  "cleanup": "COMPLETED no errors via focus wrapper",
+  "scope": "Slot10 base with ref swaps into kind4 record: sword531 (0,132,1), axe491 (1,132,1). Hero str8 dex22 L20 unless noted.",
+  "cases": [
+    {
+      "weapon": 531,
+      "swords": 10,
+      "sheet": {
+        "piercing": "3-7",
+        "chopping": "4-6",
+        "crushing": 0,
+        "accuracy": "82%"
+      },
+      "frame": {
+        "path": "runs/game-command/7a8dcef7-87c5-43c5-b09f-1a3527bab758/frame-3.png",
+        "sha256": "b625a29c691e11930363013dd0059a720aa6fbc2d0215c3948122b97560aff00"
+      }
+    },
+    {
+      "weapon": 531,
+      "swords": 0,
+      "sheet": {
+        "piercing": "3-7",
+        "chopping": "4-6",
+        "accuracy": "82%"
+      },
+      "frame": {
+        "path": "runs/game-command/15d8766a-c793-437f-a913-1e42cc458b82/frame-3.png",
+        "sha256": "b625a29c691e11930363013dd0059a720aa6fbc2d0215c3948122b97560aff00"
+      }
+    },
+    {
+      "weapon": 491,
+      "axes": 10,
+      "sheet": {
+        "crushing": "1-5",
+        "chopping": "4-7",
+        "piercing": 0,
+        "accuracy": "82%"
+      },
+      "frame": {
+        "path": "runs/game-command/9b8d4763-3b6d-4a9a-8f4b-3bc11fdd7ebb/frame-3.png",
+        "sha256": "96aa5f0cc6c36e5fd72e3566c1eeec06111a519529713fa84efedbeb58f14c41"
+      }
+    },
+    {
+      "weapon": 491,
+      "axes": 0,
+      "sheet": {
+        "crushing": "1-5",
+        "chopping": "4-7",
+        "accuracy": "82%"
+      },
+      "frame": {
+        "path": "runs/game-command/97fc0c0e-261f-4034-b917-802cf721fa3d/frame-3.png",
+        "sha256": "96aa5f0cc6c36e5fd72e3566c1eeec06111a519529713fa84efedbeb58f14c41"
+      }
+    },
+    {
+      "weapon": 531,
+      "unarmed_skill_dword25": 10,
+      "sheet": {
+        "piercing": "3-7",
+        "chopping": "4-6",
+        "accuracy": "82%"
+      },
+      "frame": {
+        "path": "runs/game-command/cdffb6f8-c29e-4ce2-9946-b144e50da70a/frame-3.png",
+        "sha256": "b625a29c691e11930363013dd0059a720aa6fbc2d0215c3948122b97560aff00"
+      }
+    },
+    {
+      "weapon": 531,
+      "str": 20,
+      "sheet": {
+        "piercing": "3-8",
+        "chopping": "4-6",
+        "accuracy": "82%"
+      },
+      "frame": {
+        "path": "runs/game-command/d3efabed-a6af-471f-9d67-c446a7baef6f/frame-3.png",
+        "sha256": "f9a856a489107f913453ca3b14491dd68b6b7145048cff985a1bbbe94165e503"
+      }
+    }
+  ],
+  "conclusion": "Melee sword/axe sheet damage = round(template*0.72) with NO skill bonus (\u041c\u0435\u0447\u0438/\u0422\u043e\u043f\u043e\u0440\u044b/\u0420\u0443\u043a\u043e\u043f\u0430\u0448\u043d\u044b\u0439 10 all no-effect; str20 adds +1 pierce max only). Accuracy = hit+7 (75->82). Dword25 = \u0420\u0443\u043a\u043e\u043f\u0430\u0448\u043d\u044b\u0439 \u0431\u043e\u0439 identified by display."
+}

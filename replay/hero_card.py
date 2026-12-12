@@ -129,17 +129,21 @@ _RANGED_KINDS = (3, 4, 5)
 _DAMAGE_EFFECT = {'crushing': 34, 'hacking': 33, 'pricking': 35}
 
 
-def _weapon_skill_index(kind, stats):
-    """Skills-tuple index for a weapon's damage skill, or None if unmodelled.
+def _weapon_skill(kind, stats):
+    """(skills index or None, accuracy addend) for a weapon, or None.
 
-    Kinds 3/4/5 (bows/crossbows) use ranged (dword 20 -> index 9);
-    kind-0 throwing weapons (header 0,16,25) use throwing (dword 22 ->
-    index 11). Other melee kinds are unmapped (see spear_hunt.json).
+    Kinds 3/4/5 (bows/crossbows) use ranged (dword 20 -> index 9) with
+    hit+skill+5 accuracy; kind-0 throwing weapons (header 0,16,25) use
+    throwing (dword 22 -> index 11) likewise. Other melee kinds (sword,
+    axe) add no skill to sheet damage and use hit+7 accuracy
+    (melee_weapons.json). Unlisted kinds are unmodelled.
     """
     if kind in _RANGED_KINDS:
-        return 9
+        return 9, 5
     if kind == 0 and tuple(stats['header']) == (0, 16, 25):
-        return 11
+        return 11, 5
+    if kind in (0, 1):
+        return None, 7
     return None
 
 
@@ -154,12 +158,13 @@ def weapon_damage(worn, totals, skills, dex, level):
     (unarmed crushing 1-8, accuracy 62).
     """
     for kind, reference, _amount in worn:
-        if kind not in (0,) + _RANGED_KINDS:
+        if kind not in (0, 1) + _RANGED_KINDS:
             continue
         stats = load_item_stats(reference)
-        skill_index = _weapon_skill_index(kind, stats)
-        if skill_index is None:
+        selected = _weapon_skill(kind, stats)
+        if selected is None:
             continue
+        skill_index, acc_add = selected
         damage = stats['damage']
         if damage is None:
             return None
@@ -167,7 +172,8 @@ def weapon_damage(worn, totals, skills, dex, level):
             return {'reference': reference, 'active': False,
                     'crushing': (1, 8), 'piercing': (0, 0), 'chopping': (0, 0),
                     'accuracy': 62}
-        skill = min(skills[skill_index], 10 + level // 4)
+        skill = (0 if skill_index is None
+                 else min(skills[skill_index], 10 + level // 4))
         ranges = {}
         for name, template in damage.items():
             if template == (0, 0):
@@ -179,7 +185,7 @@ def weapon_damage(worn, totals, skills, dex, level):
         return {'reference': reference, 'active': True,
                 'crushing': ranges['crushing'], 'piercing': ranges['pricking'],
                 'chopping': ranges['hacking'],
-                'accuracy': min(90, stats['hit_chance'] + skill + 5)}
+                'accuracy': min(90, stats['hit_chance'] + skill + acc_add)}
     return {'reference': None, 'active': False,
             'crushing': (1, 8), 'piercing': (0, 0), 'chopping': (0, 0),
             'accuracy': 53}
