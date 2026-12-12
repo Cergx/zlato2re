@@ -1,6 +1,6 @@
 """Compare recorded registry slots from two read_containers.py dumps of one session.
 
-Only recorded rows are compared. A missing slot may be a failed capture read.
+Legacy snapshots without occupancy evidence compare recorded rows only.
 PID and manager equality are necessary, not proof against process or slot reuse.
 """
 import argparse
@@ -34,6 +34,16 @@ def _index(snapshot):
     bound = snapshot.get('bound')
     if not _word(bound) or not bound:
         raise ValueError('invalid slot bound')
+    bitmap = None
+    if 'occupied_hex' in snapshot or 'read_errors' in snapshot:
+        if snapshot.get('read_errors') != []:
+            raise ValueError(f"unverified row reads: {snapshot.get('read_errors')}")
+        encoded = snapshot.get('occupied_hex')
+        if not isinstance(encoded, str) or len(encoded) != 2 * ((bound + 7) // 8):
+            raise ValueError('invalid occupancy bitmap')
+        bitmap = bytes.fromhex(encoded)
+        if len(bitmap) != (bound + 7) // 8:
+            raise ValueError('invalid occupancy bitmap')
     if not isinstance(snapshot.get('owners'), dict):
         raise ValueError('invalid owners')
     for owner, rows in snapshot['owners'].items():
@@ -58,6 +68,10 @@ def _index(snapshot):
             if key in slots:
                 raise ValueError(f'duplicate slot {key}')
             slots[key] = row
+    if bitmap is not None:
+        for key in range(bound):
+            if bool(bitmap[key >> 3] & (1 << (key & 7))) != (key in slots):
+                raise ValueError(f'occupancy mismatch in slot {key}')
     if not slots:
         raise ValueError('no recorded slots')
     return slots
@@ -71,6 +85,8 @@ def compare(before, after):
                 or not _word(after.get(field)) or before[field] != after[field]):
             raise ValueError(f'incompatible {field}')
     left, right = _index(before), _index(after)
+    if ('occupied_hex' in before) != ('occupied_hex' in after):
+        raise ValueError('incompatible occupancy evidence')
     changed = []
     for key in sorted(left.keys() & right.keys()):
         a, b = left[key], right[key]
@@ -86,6 +102,7 @@ def compare(before, after):
             entry.update(cleared=hex(old & ~new), gained=hex(new & ~old))
         changed.append(entry)
     return {'pid': before['pid'], 'manager': before['manager'],
+            'coverage': 'bitmap' if 'occupied_hex' in before else 'recorded_only',
             'before_count': len(left), 'after_count': len(right),
             'only_before': sorted(left.keys() - right.keys()),
             'only_after': sorted(right.keys() - left.keys()), 'changed': changed}

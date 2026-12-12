@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from tools.container_capture import collect_slots
 from tools.container_diff import _unique_object, compare
 
 
@@ -63,6 +64,36 @@ class ContainerDiffTest(unittest.TestCase):
     def test_duplicate_owner_cannot_overwrite_first_group(self):
         with self.assertRaisesRegex(ValueError, 'duplicate JSON key: 151'):
             _unique_object([('151', [1]), ('151', [2])])
+
+    def test_read_error_and_null_row_preserve_other_slots(self):
+        def read(key, ptr):
+            if key == 1:
+                raise OSError('short read')
+            return capture(key)['owners']['151'][0]
+
+        snap = dict(pid=12, manager=34, **collect_slots(
+            [0, 20, 30, 40], bytes([0x0b]), read))
+        self.assertEqual(snap['read_errors'], [
+            {'item_id': 0, 'row': 0, 'error': 'null occupied row'},
+            {'item_id': 1, 'row': 20, 'error': 'short read'}])
+        self.assertEqual([r['item_id'] for r in snap['owners']['151']], [3])
+        with self.assertRaisesRegex(ValueError, 'unverified row reads'):
+            compare(snap, snap)
+
+    def test_bitmap_detects_symmetric_loss_and_replacement(self):
+        snap = dict(pid=12, manager=34, **collect_slots(
+            [10] * 9, bytes([0x80, 1]), lambda key, ptr: capture(key)['owners']['151'][0]))
+        self.assertEqual(compare(snap, snap)['coverage'], 'bitmap')
+        self.assertEqual(compare(capture(7), capture(7))['coverage'], 'recorded_only')
+        with self.assertRaisesRegex(ValueError, 'incompatible occupancy'):
+            compare(snap, capture(7, 8))
+        rows = snap['owners']['151']
+        rows.pop()
+        with self.assertRaisesRegex(ValueError, 'occupancy mismatch in slot 8'):
+            compare(snap, snap)
+        rows.append(capture(6)['owners']['151'][0])
+        with self.assertRaisesRegex(ValueError, 'occupancy mismatch in slot 6'):
+            compare(snap, snap)
 
     def test_mismatched_session_refused(self):
         for field in ('pid', 'manager'):
