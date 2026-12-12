@@ -173,6 +173,59 @@ def crit_mult(skills, d678, row_kind, row_flag10, mod52):
     return acc
 
 
+# 0x1400bb04 crit-percent constants (f32, Server .data1).
+CRITP_C_RATIO = struct.unpack('<f', bytes.fromhex('9a 99 19 3e'))[0]
+CRITP_C_HALF = struct.unpack('<f', bytes.fromhex('00 00 00 3f'))[0]
+CRITP_C_D458 = struct.unpack('<f', bytes.fromhex('0c 02 ab 3e'))[0]
+CRITP_C_S24 = struct.unpack('<f', bytes.fromhex('83 c0 2a 3f'))[0]
+
+
+def crit_pct(skill24, d458, mod51, *, addon=False, flags44=False,
+             c280_pair=None):
+    """0x1400bb04: crit percent from explicit stage inputs.
+
+    d458 is the explicit 0x1400d458 return; mod51 is the explicit
+    FUN_14007fb0(·, 0x33) stage; c280_pair is the explicit
+    FUN_1400c280 out-pair (local_20, local_24), read only under the
+    add-on + flags-0x44 branch. Clamp [0, 10] precedes the ×5.
+    """
+    if skill24 == 0:
+        return 0
+    inner = _f32(_f32(d458 * CRITP_C_D458) + _f32(skill24 * CRITP_C_S24))
+    value = _native_round(mod51(_f32(inner * CRITP_C_HALF)))
+    value = 0 if value < 1 else 10 if value > 9 else value
+    if addon and flags44 and c280_pair is not None:
+        if c280_pair[0] < _f32(c280_pair[1] * CRITP_C_RATIO):
+            value *= 5
+    return value
+
+
+# 0x1400ca4c defense-percent constants (f32, Server .data1).
+DEFP_C_ADDON = struct.unpack('<f', bytes.fromhex('cd cc ac 3f'))[0]
+DEFP_C_ROW = struct.unpack('<f', bytes.fromhex('0a d7 a3 3b'))[0]
+DEFP_C_HALF = struct.unpack('<f', bytes.fromhex('00 00 00 3f'))[0]
+DEFP_C_SCALE = struct.unpack('<f', bytes.fromhex('0c 02 ab 3e'))[0]
+
+
+def def_pct(d540, skill6, row, mod29, *, addon=False, skill4=0):
+    """0x1400ca4c: defense percent from explicit stage inputs.
+
+    d540 is the explicit 0x1400d540 return; row is None or the
+    explicit (vtable+0x2c value, row+0x24 value) pair; mod29 is
+    the explicit FUN_14007fb0(·, 0x1d) stage, applied before the
+    add-on skill4 multiplier. Clamp [0, 50].
+    """
+    value = _f32((d540 + skill6) * DEFP_C_SCALE)
+    if row is not None:
+        value = _f32(_f32(_f32(row[0] * DEFP_C_ROW) + DEFP_C_HALF)
+                     * row[1]) + value
+    value = float(mod29(_f32(value)))
+    if addon and skill4 > 14:
+        value = _f32(value * DEFP_C_ADDON)
+    result = _native_round(value)
+    return 0 if result < 1 else 50 if result > 50 else result
+
+
 @dataclass(frozen=True)
 class AltStrike:
     value: int

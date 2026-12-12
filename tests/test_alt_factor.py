@@ -8,7 +8,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                alt_crit_defense, alt_full_strike,
-                               alt_ranged_draw, crit_mult)
+                               alt_ranged_draw, crit_mult, crit_pct,
+                               def_pct)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -48,6 +49,27 @@ class AltFactorTests(TestCase):
                          1.5)
         self.assertEqual(crit_mult(skills({9: 9}), 10, 8, False, ident),
                          0.5)
+
+    def test_crit_pct_and_def_pct(self):
+        ident = lambda value: value
+        self.assertEqual(crit_pct(0, 10, ident), 0)
+        # ((10*0.334f)+(10*0.667f))*0.5f rounds to 5.
+        self.assertEqual(crit_pct(10, 10, ident), 5)
+        # Add-on ×5 branch: 0 < 100*0.15f.
+        self.assertEqual(crit_pct(10, 10, ident, addon=True, flags44=True,
+                                  c280_pair=(0, 100)), 25)
+        self.assertEqual(crit_pct(10, 10, ident, addon=True, flags44=True,
+                                  c280_pair=(100, 100)), 5)
+        self.assertEqual(crit_pct(10, 10, ident, addon=True,
+                                  c280_pair=(0, 100)), 5)
+        # (10+5)*0.334f rounds to 5; row adds ((100*0.005f)+0.5)*2 = 2.
+        self.assertEqual(def_pct(10, 5, None, ident), 5)
+        self.assertEqual(def_pct(10, 5, (100, 2), ident), 7)
+        # Add-on multiplier 1.35 after mod29 when skill4 > 14.
+        self.assertEqual(def_pct(10, 5, (100, 2), ident, addon=True,
+                                 skill4=15), 9)
+        self.assertEqual(def_pct(10, 5, (100, 2), ident, addon=True,
+                                 skill4=14), 7)
 
     def test_empty_rows_returns_base(self):
         got = alt_branch_factor(10, 0, [], 10.0)
