@@ -1,0 +1,86 @@
+{
+  "scope": "Middle-column sheet damage ranges from str/dex sweep frames (slot10 base, con13eff).",
+  "dex_gate": [
+    {
+      "dex": 5,
+      "crushing": "1-9",
+      "piercing": 0,
+      "chopping": 0,
+      "cold": 0,
+      "accuracy": "62%",
+      "frame": {
+        "path": "runs/game-command/ad5ecce9-f5ae-429c-917b-60539ac0f293/frame-3.png",
+        "sha256": "aea7c8050aa8c19df9a385d0c39e9c1aecb294bc5626eb405c7490fe04a49bbf"
+      }
+    },
+    {
+      "dex": 10,
+      "crushing": "1-9",
+      "piercing": 0,
+      "chopping": 0,
+      "cold": 0,
+      "accuracy": "62%",
+      "frame": {
+        "path": "runs/game-command/cbfce173-ede7-42cb-931f-efbcb2745b89/frame-3.png",
+        "sha256": "21f11d67410bca024614a29bacc7e8c5ea48974e605274b4f2c205f8471daa7d"
+      }
+    },
+    {
+      "dex": 15,
+      "crushing": "23-30",
+      "piercing": "24-36",
+      "chopping": "19-27",
+      "cold": "1-4",
+      "accuracy": "90%",
+      "frame": {
+        "path": "runs/game-command/968c61b3-7327-4bca-9dc0-39ad2ec12651/frame-3.png",
+        "sha256": "162a0116c6d1f9c7a0de7a98f3a64df4570e1e69a0c05a6c9a7acbe6508880c5"
+      }
+    },
+    {
+      "dex": 30,
+      "crushing": "23-30",
+      "piercing": "24-36",
+      "chopping": "19-27",
+      "cold": "1-4",
+      "accuracy": "90%",
+      "frame": {
+        "path": "runs/game-command/1da25e3d-db30-4c28-9be2-d8f4674b4769/frame-3.png",
+        "sha256": "038cb7e69ac87007741971c2aaa9e54051b1f07810b2aef95cf68f8baa0365bd"
+      }
+    }
+  ],
+  "str_damage_ranges": [
+    {
+      "str": 4,
+      "crushing": "23-30",
+      "piercing": "24-35",
+      "chopping": "19-26"
+    },
+    {
+      "str": 8,
+      "crushing": "23-30",
+      "piercing": "24-36",
+      "chopping": "19-27"
+    },
+    {
+      "str": 12,
+      "crushing": "23-31",
+      "piercing": "25-37",
+      "chopping": "20-27"
+    },
+    {
+      "str": 16,
+      "crushing": "24-31",
+      "piercing": "25-38",
+      "chopping": "20-27"
+    },
+    {
+      "str": 20,
+      "crushing": "24-32",
+      "piercing": "25-38",
+      "chopping": "20-28"
+    }
+  ],
+  "conclusion": "Below dex~15 weapons inactive (damage collapses, accuracy 62%); at/above, ranges const vs dex. Range growth vs str ~ +1 max per +4-8 str. Weapon requirement fields not yet parsed from templates."
+}
