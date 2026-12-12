@@ -78,6 +78,37 @@ class CardTests(unittest.TestCase):
                      (17, 236, 1), (15, 76, 1))})
 
 
+    # Slot3 (Cergx lv8): formula outputs pinned; native maxima sit
+    # +4/+3/+2 above (LIFE/ENERGY/AP) and crit native 4 vs 1 here -
+    # hero-intrinsic deviations (heroes_deviations.json). Damage,
+    # accuracy 79 and AC-adjacent fields match native sheet reads.
+    def test_slot3_card(self):
+        self.assertEqual(card_of('slot3.sav'), {
+            'name': 'Cergx', 'level': 8, 'xp': 2889, 'xppts': 18,
+            'stats': (8, 8, 18, 13, 9, 7, 11),
+            'effective_stats': (8, 8, 18, 13, 9, 7, 11),
+            'derived_stats': {'life_max': 38, 'energy_max': 33,
+                              'action_points_max': 28, 'capacity_max': 36.08,
+                              'armor_class': 5,
+                              'resist': {'crushing': 7, 'piercing': 10,
+                                         'chopping': 8},
+                              'magic_resist_base': 8,
+                              'immunities': {'shadow': 8, 'elemental': 8,
+                                             'nature': 8, 'light': 8,
+                                             'gods': 8, 'darkness': 8}},
+            'skills': (0, 0, 0, 0, 0, 0, 1, 0, 0, 8, 0, 0, 0, 0, 0, 2, 1, 1,
+                       1, 2, 2, 1, 1, 1, 5, 1, 1, 0, 0, 0, 0, 3),
+            'weapon_damage': {'reference': 742, 'active': True,
+                              'crushing': (17, 20), 'piercing': (14, 29),
+                              'chopping': (14, 17), 'accuracy': 79},
+            'crit_chance': 1,
+            'effect_totals': {54: 3},
+            'worn_bonuses': {},
+            'grid': (85, 74),
+            'date': (1124, 8, 6), 'time': (14, 54), 'combat': False,
+            'worn': ((11, 249, 1), (14, 371, 1), (5, 742, 1), (8, 918, 20))})
+
+
 class EffectiveStatsTests(unittest.TestCase):
     def test_template_rows_replace_saved_for_accessories(self):
         worn = ((17, 236, ((27, 0),)), (17, 215, ((7, 2),)),
