@@ -1,0 +1,47 @@
+{
+  "capture": "runs/regen-watch/ring-amt-20192.json",
+  "manifest": "runs/20261212T144357.943938Z-input-6807ed62/manifest.json",
+  "scope": "Slot2 XP15300 lvl18 ring236 worn idx7. Saved rows (24,40,65,0,-1),(27,3,65,0,-1). Cases vary only row27 amount/flags. Prior bag control AP32 and amount3 worn AP35 in slot2_ring_ap.json.",
+  "cases": [
+    {
+      "amount": 5,
+      "flags": 65,
+      "frame": {
+        "path": "runs/game-command/42ea39e0-5d40-4d05-9e0e-29ea864721a7/frame-5.png",
+        "sha256": "6a83764a7574bb58ce097e7e5d559f15dc49e97ccc969aed4d9a692ed1296cdc"
+      },
+      "ap": 35,
+      "ring_worn": true
+    },
+    {
+      "amount": -3,
+      "flags": 65,
+      "frame": {
+        "path": "runs/game-command/8a2f19c0-bb77-4382-adea-b391b0ce0a38/frame-5.png",
+        "sha256": "6a83764a7574bb58ce097e7e5d559f15dc49e97ccc969aed4d9a692ed1296cdc"
+      },
+      "ap": 35,
+      "ring_worn": true
+    },
+    {
+      "amount": 0,
+      "flags": 0,
+      "frame": {
+        "path": "runs/game-command/397017df-eaac-47fd-bdf5-ef50f9402201/frame-5.png",
+        "sha256": "6a83764a7574bb58ce097e7e5d559f15dc49e97ccc969aed4d9a692ed1296cdc"
+      },
+      "ap": 35,
+      "ring_worn": true
+    }
+  ],
+  "tooltip_amount5": {
+    "path": "runs/game-command/90a7951c-939b-4266-b97c-e7cb05daceab/frame-3.png",
+    "sha256": "ac0e3cd7fd74de1f813fea1881f3ec02a65abe9047e8a39a51b2bc0b073b6361"
+  },
+  "input_sha256": [
+    "fbd31f0ff8b77d76f009de5e8929f8d2375b35c31cde5b5d57c69b483dd2a69f",
+    "eb178030e5c5c470e1840ddbc255747f21248b598f2fd9d392602d918b0ab374",
+    "6c09209c3fbca983460dcafd088044c51006ed29debd463d9fd6be3ba15e679c"
+  ],
+  "conclusion": "Saved amount (5/-3/0) and flags word (65/0) of effect27 do not change AP35 or +3 tooltip. Bonus is not sourced from those saved fields; template property list for 236.itm contains same (27,3,65,0,-1) row."
+}
