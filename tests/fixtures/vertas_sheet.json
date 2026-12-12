@@ -1,0 +1,27 @@
+{
+  "capture": "runs/regen-watch/levelprobe-13400.json",
+  "manifest": "runs/20261212T172145.169054Z-input-4c767495/manifest.json",
+  "cleanup": "COMPLETED no errors via focus wrapper",
+  "scope": "Authoritative slot0 Vertas L1 all-5 sheet (picker row0). Slot2 L14 sheet not reached (picker rows duplicate Vertas).",
+  "vertas": {
+    "level": 1,
+    "stats": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "life_max": 21,
+    "energy_max": 21,
+    "ap_max": 12,
+    "capacity_max": 20.1,
+    "frame": {
+      "path": "runs/game-command/062d44bb-05b6-4b65-ace4-aa1b1134f032/frame-3.png",
+      "sha256": "fe2f9ec170ea667dfc0b4ebc171feb380cfddcd806525d5da501fd62b8aad256"
+    }
+  },
+  "conclusion": "L20 sweep formulas miss Vertas by LIFE-11 (dex term), ENERGY-5, AP-19, capacity-4.1: derived stats also depend on dexterity (or level; inseparable with 3 heroes). LIFE exact-fit incl dex term floor(2dex/3)-14 across Vertas/slot2/Cergx."
+}
