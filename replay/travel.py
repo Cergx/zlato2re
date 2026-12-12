@@ -186,7 +186,12 @@ def load_destination_scene(levels_pak, exit_record, scripts_pak=None,
     target = exit_record.target_level.casefold()
     level_key = chr(92).join(('levels', 'lvl', target + '.lvl'))
     if level_key not in levels_pak.by_name:
-        raise KeyError(level_key)
+        # Sub-area without its own .lvl member: scene_render.load_scene
+        # binds the parent geometry; refuse only when neither exists.
+        parent_key = chr(92).join(
+            ('levels', 'lvl', target.rsplit('_', 1)[0] + '.lvl'))
+        if parent_key not in levels_pak.by_name:
+            raise KeyError(level_key)
     from scene_render import load_scene
     scene = load_scene(
         levels_pak, target, levels_pak,

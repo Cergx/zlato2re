@@ -602,7 +602,15 @@ def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
     back = chr(92)
     key = 'levels' + back + 'lvl' + back + level_name + '.lvl'
     if key not in pak_levels:
-        raise KeyError(key)
+        # Sub-area without its own .lvl member (e.g. l10_1_1 inside
+        # l10_1): bind the parent level geometry under the requested
+        # name, the same binding PlacedSession.resource_blobs uses.
+        parent_key = ('levels' + back + 'lvl' + back
+                      + level_name.rsplit('_', 1)[0] + '.lvl')
+        if parent_key in pak_levels:
+            key = parent_key
+        else:
+            raise KeyError(key)
     lvl = Level(pak_levels.read(key))
     mpsz = lvl.first('BLK_MPSZ')
     if mpsz is None:
@@ -672,6 +680,14 @@ def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
             scene.placements.append({'flag': f0, 'id': f1, 'x': f2, 'y': f3})
 
     img_key = 'levels' + back + 'pack' + back + level_name + back + 'bitmaps' + back + 'layer.jpg'
+    if img_key not in pak_pack:
+        # Sub-area bound to parent geometry above: reuse the parent
+        # lightmap when the sub-area has none of its own.
+        parent_img_key = ('levels' + back + 'pack' + back
+                          + level_name.rsplit('_', 1)[0] + back
+                          + 'bitmaps' + back + 'layer.jpg')
+        if parent_img_key in pak_pack:
+            img_key = parent_img_key
     scene.lightmap_bytes = pak_pack.read(img_key) if img_key in pak_pack else None
 
     # Void mask: the black surround outside the level, derived from layer.jpg.

@@ -2749,10 +2749,25 @@ class PlacedSession:
             contract = SEF_ONLY_TRAVEL.get((
                 self.level.casefold(), edge.script_name,
                 edge.target_level.casefold(), edge.entry))
-            if (getattr(self, 'walk_mode', False) or contract is None):
+            # Walk destinations without their own .lvl member (sub-areas
+            # such as l10_1_1 inside l10_1) bind the parent geometry in
+            # load_destination_scene; admission to such an edge is already
+            # gated by WALK_EDGE_DESTINATIONS in walk_travel.
+            parent_key = ('levels\\lvl\\'
+                          + edge.target_level.casefold().rsplit('_', 1)[0]
+                          + '.lvl')
+            walk_parent = (contract is None
+                           and getattr(self, 'walk_mode', False)
+                           and parent_key in self.levels.by_name)
+            if contract is not None:
+                if getattr(self, 'walk_mode', False):
+                    raise PlacedSessionRefused(
+                        'destination level resource %s is unavailable'
+                        % level_key)
+                self._validate_sef_only_travel(edge, entry, contract)
+            elif not walk_parent:
                 raise PlacedSessionRefused(
                     'destination level resource %s is unavailable' % level_key)
-            self._validate_sef_only_travel(edge, entry, contract)
         destination_party = admitted_party(self.levels, edge.target_level.casefold())
         # A successful cross-level travel ends the source conversation. Retire
         # the source closed receipt/resource preview through the existing
