@@ -69,6 +69,21 @@ def alt_branch_factor(skill6: int, stat5a8: int,
                      max(0, min(90, _native_round(_f32(modifier_result)))))
 
 
+def alt85_branch_factor(skill6: int, stat540: int,
+                        rows: Iterable[tuple[int, int]],
+                        modifier_result: float) -> AltFactor:
+    """0x1400a6b4: the 0x80 branch factor, same arithmetic as
+    alt_branch_factor with its own explicit inputs.
+
+    Constants at 0x1408db20/24/28/2c equal the 0x1400a4f8 ones
+    (0.005f/0.5/0.0/0.334f, asm-verified at 0x1400a6f2); rows carry
+    [row+0x8c] instead of [row+0x84]; stat540 is the explicit
+    0x1400d540 return and modifier_result the explicit
+    0x14007fb0(id 0x15) return.
+    """
+    return alt_branch_factor(skill6, stat540, rows, modifier_result)
+
+
 # 0x1400c57c / 0x140061e4 constants from the Server image (.data1).
 RNG_C_SCALE = struct.unpack('<d', bytes.fromhex('80 00 40 00 20 00 00 3f'))[0]
 RNG_C_SPAN = struct.unpack('<d', bytes.fromhex('1d 77 4a 07 eb ff ef 3f'))[0]
@@ -134,6 +149,42 @@ def alt_range_c704(handle: int, row_fields: tuple[int, int] | None = None,
         raise ValueError('dependent returns required for a present row')
     if mod_lo is None or mod_hi is None:
         raise ValueError('modifier 0x23 results required for a present row')
+    r1, r2 = row_fields
+    scale = _f32(_f32(_f32(v2c * ALT_C_COEF) + ALT_C_HALF) * f94)
+    g = 0.0 if r1 == 0 else g7c8
+    term_lo = _f32(_f32(r1 & 0xFFFFFFFF) * scale) + g
+    term_hi = _f32(_f32(r2 & 0xFFFFFFFF) * scale) + g
+    return AltRange(True, _native_round(_f32(mod_lo)),
+                    _native_round(_f32(mod_hi)), term_lo, term_hi)
+
+
+def alt_range_c88c(handle: int, row_fields: tuple[int, int] | None = None,
+                   *, v2c: int | None = None, f94: float | None = None,
+                   g7c8: float | None = None, mod_lo: float | None = None,
+                   mod_hi: float | None = None) -> AltRange:
+    """0x1400c88c: the 0x40 branch range resolver.
+
+    row_fields holds [row+0x7c] and [row+0x80]. Unlike the other
+    resolvers, handle -1 still builds bounds from the explicit
+    +0x2c-independent returns: lo term f94+g7c8, hi term
+    8*f94+g7c8 (0x1408dc3c = 8.0f). A valid handle without a row
+    fails untouched. mod_lo/mod_hi are the explicit
+    0x14007fb0(id 0x22) returns, one per bound.
+    """
+    if handle == -1:
+        if f94 is None or g7c8 is None:
+            raise ValueError('dependent returns required for handle -1')
+        if mod_lo is None or mod_hi is None:
+            raise ValueError('modifier 0x22 results required for handle -1')
+        return AltRange(True, _native_round(_f32(mod_lo)),
+                        _native_round(_f32(mod_hi)),
+                        _f32(f94) + g7c8, _f32(8.0 * f94) + g7c8)
+    if row_fields is None:
+        return AltRange(False, None, None)
+    if v2c is None or f94 is None or g7c8 is None:
+        raise ValueError('dependent returns required for a present row')
+    if mod_lo is None or mod_hi is None:
+        raise ValueError('modifier 0x22 results required for a present row')
     r1, r2 = row_fields
     scale = _f32(_f32(_f32(v2c * ALT_C_COEF) + ALT_C_HALF) * f94)
     g = 0.0 if r1 == 0 else g7c8

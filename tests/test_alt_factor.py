@@ -11,7 +11,8 @@ from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                alt_ranged_draw, crit_mult, crit_pct,
                                def_pct, stat_getter, skill_value,
                                c280_pair, accuracy_pct, alt_range_c704,
-                               AltRange)
+                               AltRange, alt85_branch_factor,
+                               alt_range_c88c)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -143,6 +144,26 @@ class AltFactorTests(TestCase):
         self.assertEqual((got.term_lo, got.term_hi), (23.0, 43.0))
         # r1 == 0 drops the g7c8 addend on both bounds.
         got = alt_range_c704(5, (0, 20), v2c=100, f94=2.0, g7c8=3.0,
+                             mod_lo=0.0, mod_hi=40.0)
+        self.assertEqual((got.term_lo, got.term_hi), (0.0, 40.0))
+
+    def test_alt85_factor_matches_a4f8_math(self):
+        got = alt85_branch_factor(0, 0, [(0, 100)], 16.649999618530273)
+        self.assertEqual(got.argument, 16.649999618530273)
+        self.assertEqual(got.percent, 17)
+        got = alt85_branch_factor(10, 0, [], 10.0)
+        self.assertEqual((got.argument, got.percent), (10.0, 10))
+
+    def test_range_c88c(self):
+        self.assertEqual(alt_range_c88c(5), AltRange(False, None, None))
+        got = alt_range_c88c(-1, f94=2.0, g7c8=3.0, mod_lo=5.0, mod_hi=19.0)
+        self.assertEqual((got.low, got.high), (5, 19))
+        self.assertEqual((got.term_lo, got.term_hi), (5.0, 19.0))
+        got = alt_range_c88c(5, (10, 20), v2c=100, f94=2.0, g7c8=3.0,
+                             mod_lo=23.0, mod_hi=43.0)
+        self.assertEqual((got.low, got.high), (23, 43))
+        self.assertEqual((got.term_lo, got.term_hi), (23.0, 43.0))
+        got = alt_range_c88c(5, (0, 20), v2c=100, f94=2.0, g7c8=3.0,
                              mod_lo=0.0, mod_hi=40.0)
         self.assertEqual((got.term_lo, got.term_hi), (0.0, 40.0))
 
