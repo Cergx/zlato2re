@@ -312,6 +312,17 @@ def _person_parameter_value(parameter, person_parameters):
 WRITE_NAME = re.compile(r'[A-Za-z_][A-Za-z0-9_]*\Z')
 
 
+def script_assigns_state(nodes, name):
+    """Whether this graph names a variable as an assignment target."""
+    if not isinstance(name, str) or not WRITE_NAME.fullmatch(name):
+        return False
+    encoded = name.encode('ascii')
+    targets = {('node', index) for index, node in enumerate(nodes)
+               if node.tag == 23 and node.s == encoded}
+    return bool(targets) and any(
+        node.tag == 50 and node.dword.get(0x10) in targets for node in nodes)
+
+
 def _check_write_name(name, state):
     """A script write may create a variable, as the native manager does.
 

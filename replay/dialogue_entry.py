@@ -411,7 +411,7 @@ def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
     packaged member, the save supplies the script variable table, and
     `person_parameters` supplies what `RS_GetPersonParameterI` returns.
     """
-    from cs_dialogue import evaluate_supported_dialogue
+    from cs_dialogue import evaluate_supported_dialogue, script_assigns_state
     from cs_reader import read_cs
 
     member = entry['dialogue_member'] if isinstance(entry, dict) else entry
@@ -426,7 +426,7 @@ def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
     state['LastPhrase'] = 0.0
     state['LastAnswer'] = 0.0
     for name, value in (state_overrides or {}).items():
-        if name not in state:
+        if name not in state and not script_assigns_state(parsed['nodes'], name):
             raise DialogueEntryError('session state override %r is not an '
                                      'entry input' % name)
         state[name] = float(value)

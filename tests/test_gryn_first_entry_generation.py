@@ -4004,7 +4004,8 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
     def _walk_chain_run(self, merchant, extra_hops, go_target, buy_id,
                         bound_line, purchase_line, wallets_line,
                         checkpoint_name, hero_wallet, merch_wallet,
-                        merch_owner, merch_label, nearest_line):
+                        merch_owner, merch_label, nearest_line, *,
+                        expected_committed=None):
         out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
         out_dir.mkdir(parents=True, exist_ok=True)
         save_copy = out_dir / 'slot0-generated-copy.sav'
@@ -4034,20 +4035,32 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn(bound_line, history)
         self.assertIn(purchase_line, history)
         self.assertIn(wallets_line, history)
-        self.assertTrue(checkpoint.exists())
+        self.assertTrue(checkpoint.exists(), history[-3000:])
+        if expected_committed is not None:
+            payload = checkpoint.read_bytes()
+            document = json.loads(payload)
+            self.assertEqual(document['schema'], 34)
+            self.assertEqual(document['committed'], expected_committed)
+            roundtrip = out_dir / f'{checkpoint.stem}-roundtrip.json'
+            roundtrip.unlink(missing_ok=True)
+            next_commands = f'trade-state\nstatus\nsave {roundtrip}\nquit\n'
+        else:
+            next_commands = 'trade-state\nstatus\nquit\n'
         proc2 = subprocess.Popen(
             [sys.executable, '-m', 'replay.placed_terminal',
              '--walk', '--resume-checkpoint', str(checkpoint)],
             cwd=str(ROOT), stdin=subprocess.PIPE,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             text=True)
-        history2, _ = proc2.communicate('trade-state\nstatus\nquit\n',
-                                        timeout=180)
+        history2, _ = proc2.communicate(next_commands, timeout=180)
         self.assertEqual(proc2.returncode, 0, history2[-3000:])
         self.assertIn('Hero owner=171 wallet=%d' % hero_wallet, history2)
         self.assertIn('%s owner=%d wallet=%d'
                       % (merch_label, merch_owner, merch_wallet), history2)
         self.assertIn(nearest_line, history2)
+        if expected_committed is not None:
+            self.assertTrue(roundtrip.exists(), history2[-3000:])
+            self.assertEqual(roundtrip.read_bytes(), payload)
 
     def test_walk_p736l14_l14_1_generated_chained(self):
         # 4-hop chain l10_1 -> RL_24 -> RL_40 -> L41 -> L14_1; L41
@@ -4064,6 +4077,21 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p736l14-walk-checkpoint.json', 875, 767, 166,
             'merchant',
             'nearest=L0.P736_spelltraider2@159,193 distance=6')
+
+    def test_walk_p526l14_l14_1_generated_chained(self):
+        # The repeated P526 ID in l11_1_2 is a quest NPC, not this trader.
+        self._walk_chain_run(
+            'p526l14', [], '118 205', 107,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L11.P526_Literate_Smith buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=107 '
+            'ref=824 x1 for 37.',
+            'Wallets: Hero 1000->963; merchant 642->679.',
+            'p526l14-walk-checkpoint.json', 963, 679, 191,
+            'merchant',
+            'nearest=L11.P526_Literate_Smith@118,205 distance=6',
+            expected_committed={'L10_smith_povtor': 1.0})
 
     def test_walk_p388l14_l14_2_generated_chained(self):
         # 5-hop chain, one more tg_exit_L14_2 hop into l14_2 (Gryn

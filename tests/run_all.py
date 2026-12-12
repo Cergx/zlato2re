@@ -57,7 +57,7 @@ FLOORS = {
     'test_kotar_gryn_walk_trade_checkpoint.py': 1,
     'test_gryn_two_instance_trade.py': 3,
     'test_gryn_save_snapshot.py': 2,
-    'test_gryn_first_entry_generation.py': 88,  # +3 P779 smith placement pins
+    'test_gryn_first_entry_generation.py': 89,  # +1 P526 l14_1 chained walk pin
     # +1 p300l4 terminal generated+saved (custom d300.age script)
     # +1 p472l10 terminal generated-only (universal trader script)
     # +2 p517l13/p517l14 terminal generated-only (both P517 placements)
@@ -115,7 +115,7 @@ FLOORS = {
     'test_command_table.py': 3,
     # Iteration1554: a second NPC's dialogue through the viewer's own
     # DialogueDelivery/DialoguePresentation path (open, reply, re-entry, close).
-    'test_placed_dialogue.py': 37,
+    'test_placed_dialogue.py': 38,  # P526 flag must not seed a foreign graph
     # Iteration1662: the ordinary foreground-free placed terminal (authored
     # page, committed write, inspect join, refusals, publication-fault retry).
     # Iteration1727 adds the fallible-retirement transaction: a refused clear

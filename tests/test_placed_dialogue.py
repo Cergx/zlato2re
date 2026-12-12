@@ -66,6 +66,11 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             item_counts=self.counts, level_persons=self.persons,
             dialog_enabled={2: 100.0}, state_overrides=overrides)
 
+    def test_a_variable_assigned_only_by_another_graph_is_not_an_entry_input(self):
+        with self.assertRaisesRegex(DialogueEntryError,
+                                    'L10_smith_povtor.*not an entry input'):
+            self.open({'L10_smith_povtor': 1.0})
+
     def test_control_the_text_table_is_populated(self):
         """A blind text map would fail every page and prove nothing."""
         self.assertGreater(len(self.texts), 1000)
