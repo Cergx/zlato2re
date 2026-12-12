@@ -123,6 +123,45 @@ class SaveEditorTest(unittest.TestCase):
             dict(item=1, modifier=5, reference=233, effect=28,
                  before=-10, after=0, world_offset=887243)])
 
+    def test_manual_equip_order_and_lossless_record_moves(self):
+        raw = (BASE / 'slot1.sav').read_bytes()
+        save = save_editor.NativeSave(raw)
+        native = json.loads((ROOT / 'tests/fixtures/slot1_manual_equip.json').read_bytes())
+
+        def records(data):
+            _, body = sav.load_hero(sav.load_world(data)[1])
+            return [[body[item:extras + count * 20]
+                     for group, _, item, extras, count in sav._owner_records(body)
+                     if group == owner] for owner in (1, 2)]
+
+        bag, worn = records(raw)
+        save.move_item(2, 6, 297)
+        save.move_item(2, 6, 381)
+        remaining = worn[:6] + worn[8:]
+        self.assertEqual(records(save.rebuild()), [bag + worn[6:8], remaining])
+        save.move_item(1, 125, 381)
+        save.move_item(1, 124, 297)
+        rebuilt = save.rebuild()
+        self.assertEqual(records(rebuilt), [bag, remaining + worn[6:8][::-1]])
+        self.assertEqual([it.item_reference for it in sav.load_hero_worn(
+            sav.load_world(rebuilt)[1])], native['worn_refs'])
+        self.assertEqual(tail(rebuilt), tail(raw))
+        self.assertEqual([m['appended_index'] for m in save.describe()['item_moves']],
+                         [124, 125, 8, 9])
+
+    def test_move_refusals_preserve_world_and_log(self):
+        save = save_editor.NativeSave((BASE / 'slot1.sav').read_bytes())
+        for args in ((2, 6, 381), (2, 10, 297), (0, 0, 297), (True, 0, 297)):
+            with self.assertRaises(sav.SavError):
+                save.move_item(*args)
+        self.assertEqual(save.describe()['item_moves'], [])
+        struct.pack_into('<I', save._world, 889043, 0xffffffff)
+        before = bytes(save._world)
+        with self.assertRaisesRegex(sav.SavError, 'extras exceed'):
+            save.move_item(2, 6, 297)
+        self.assertEqual(save._world, before)
+        self.assertEqual(save.describe()['item_moves'], [])
+
     def test_invalid_or_truncated_worn_target_is_atomic(self):
         raw = (BASE / 'slot1.sav').read_bytes()
         save = save_editor.NativeSave(raw)

@@ -2,6 +2,7 @@
 
     python -m replay.save_editor --slot 4
     python -m replay.save_editor --slot 4 --life 3 --install 10
+    python -m replay.save_editor --slot 1 --move-item 2 6 297 --move-item 2 6 381
 
 Install after the disposable runner resets work, before opening the load menu.
 Only a vacant work slot is allowed. The adjacent experimental JSON is the
@@ -55,6 +56,7 @@ class NativeSave:
         self._life_offset = pos + sav.HERO_ROOT_LIFE_OFFSET
         self._source = data
         self._worn_changes = []
+        self._moves = []
         self._tail = end
         self._world = bytearray(world)
 
@@ -98,6 +100,53 @@ class NativeSave:
         for index in range(11, 43):
             self.set_sheet_dword(index, 0)
 
+    def move_item(self, group, index, reference):
+        """Append a complete record to the opposite group, without gameplay checks.
+
+        Use current ordinals. Keep both groups populated: empty-group framing
+        is outside the measured transfer. Move before editing modifier offsets.
+        """
+        if (type(group) is not int or group not in (1, 2)
+                or type(index) is not int or index < 0 or type(reference) is not int):
+            raise sav.SavError('expected group 1 or 2, non-negative index and reference')
+        if self._worn_changes:
+            raise sav.SavError('move items before editing modifiers')
+        body = memoryview(self._world)[self._life_offset - sav.HERO_ROOT_LIFE_OFFSET:]
+        counts = [0, 0, 0]
+        headers = {}
+        selected = None
+        for owner, ordinal, item, extras, count in sav._owner_records(body):
+            if ordinal == 0:
+                headers[owner] = item - 8  # presence and count
+            counts[owner] += 1
+            end = extras + count * 0x14
+            if (owner, ordinal) == (group, index):
+                selected = item, end
+        if selected is None:
+            raise sav.SavError('item ordinal not found')
+        first, last = selected
+        if struct.unpack_from('<I', body, first + 0xa8)[0] != reference:
+            raise sav.SavError('item reference mismatch')
+        dest = 3 - group
+        if counts[group] < 2 or not counts[dest]:
+            raise sav.SavError('both groups must remain populated')
+
+        # Rotate only the affected span, including the worn header. The
+        # backpack header and everything following the worn list stay put.
+        worn = headers[2]
+        if group == 1:
+            body[first:end] = b''.join((body[last:end], body[first:last]))
+            worn -= last - first
+        else:
+            body[worn:last] = b''.join((body[first:last], body[worn:first]))
+            worn += last - first
+        counts[group] -= 1
+        counts[dest] += 1
+        struct.pack_into('<I', body, headers[1] + 4, counts[1])
+        struct.pack_into('<I', body, worn + 4, counts[2])
+        self._moves.append(dict(group=group, index=index, reference=reference,
+                                destination=dest, appended_index=counts[dest] - 1))
+
     def zero_worn_mod_amounts(self, *, target=None):
         """Zero all worn amounts or one (item ordinal, extra ordinal), both zero-based."""
         if target is not None and (not isinstance(target, tuple) or len(target) != 2
@@ -136,6 +185,7 @@ class NativeSave:
         return {'area': self.area, 'original_life': self.original_life,
                 'life': self.life, 'world_life_offset': self._life_offset,
                 'worn_changes': [change.copy() for change in self._worn_changes],
+                'item_moves': [move.copy() for move in self._moves],
                 'source_sha256': hashlib.sha256(self._source).hexdigest()}
 
     def install(self, slot: int):
@@ -177,6 +227,10 @@ def main():
     source.add_argument('--slot', type=int, help='source slot in disposable base')
     source.add_argument('--source', type=Path, help='read-only source .sav')
     parser.add_argument('--life', type=int, help='current LIFE, not maximum LIFE')
+    parser.add_argument('--move-item', type=int, nargs=3, action='append',
+                        metavar=('GROUP', 'INDEX', 'REF'),
+                        help='transfer between backpack (1) and worn (2), current zero-based '
+                             'index; repeatable, before modifier edits, no equip checks')
     worn = parser.add_mutually_exclusive_group()
     worn.add_argument('--zero-worn', action='store_true', help='zero all worn modifier amounts')
     worn.add_argument('--zero-worn-mod', type=int, nargs=2, metavar=('ITEM', 'EXTRA'),
@@ -190,6 +244,8 @@ def main():
         save = NativeSave(path.read_bytes())
         if args.life is not None:
             save.life = args.life
+        for move in args.move_item or ():
+            save.move_item(*move)
         if args.zero_worn or args.zero_worn_mod is not None:
             target = None if args.zero_worn else tuple(args.zero_worn_mod)
             if not save.zero_worn_mod_amounts(target=target):
