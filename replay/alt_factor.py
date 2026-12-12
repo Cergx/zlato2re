@@ -496,6 +496,31 @@ def stat_getter_d3d8(raw, mod, bonus, has_bonus, skill21, cap):
     return value
 
 
+def stat_getter_d4c0(raw, mod, bonus, has_bonus, skill21, cap):
+    """0x1400d4c0: stat_getter shape (mod 10 on +0x60, bonus
+    +0x17c) plus +2 when skill 21 exceeds 9, before the clamp."""
+    value = _native_round(mod(_f32(raw)))
+    if has_bonus:
+        value += bonus
+    if skill21 > 9:
+        value += 2
+    if value < 2:
+        return 1
+    if cap <= value:
+        return cap
+    return value
+
+
+# 0x14009ebc scale constants (f32, Server .data1).
+SCALE9_C_K = struct.unpack('<f', bytes.fromhex('0a d7 23 3c'))[0]
+SCALE9_C_BASE = struct.unpack('<f', bytes.fromhex('00 00 80 3f'))[0]
+
+
+def effect_scale_9ebc(d4c0_value, skill17):
+    """0x14009ebc: (d4c0 + skill17*2) * 0.01f + 1.0."""
+    return float(d4c0_value + skill17 * 2) * SCALE9_C_K + SCALE9_C_BASE
+
+
 @dataclass(frozen=True)
 class AltStrike:
     value: int

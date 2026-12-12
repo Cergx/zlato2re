@@ -14,7 +14,8 @@ from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                AltRange, alt85_branch_factor,
                                alt_range_c88c, alt40_branch_factor,
                                range_scale_94c, weapon_skill_value,
-                               stat_getter_d3d8)
+                               stat_getter_d3d8, stat_getter_d4c0,
+                               effect_scale_9ebc)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -209,6 +210,16 @@ class AltFactorTests(TestCase):
         self.assertEqual(stat_getter_d3d8(10, ident, 0, False, 5, 99), 11)
         self.assertEqual(stat_getter_d3d8(10, ident, 5, True, 5, 99), 16)
         self.assertEqual(stat_getter_d3d8(0, ident, 0, False, 5, 99), 1)
+
+    def test_stat_getter_d4c0_and_scale(self):
+        ident = lambda value: value
+        self.assertEqual(stat_getter_d4c0(10, ident, 0, False, 0, 99), 10)
+        self.assertEqual(stat_getter_d4c0(10, ident, 0, False, 10, 99), 12)
+        self.assertEqual(stat_getter_d4c0(10, ident, 5, True, 10, 99), 17)
+        self.assertEqual(stat_getter_d4c0(0, ident, 0, False, 0, 99), 1)
+        self.assertEqual(effect_scale_9ebc(0, 0), 1.0)
+        self.assertEqual(effect_scale_9ebc(100, 0), 1.9999999776482582)
+        self.assertEqual(effect_scale_9ebc(0, 50), 1.9999999776482582)
 
     def test_empty_rows_returns_base(self):
         got = alt_branch_factor(10, 0, [], 10.0)
