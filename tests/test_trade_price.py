@@ -36,6 +36,9 @@ class TradePriceTest(unittest.TestCase):
         mult = native_trade_price_multiplier(0, False, 0)
         self.assertEqual(native_trade_unit_price(112, (200, 30), 'buy', mult, 100), 855)
         self.assertEqual(native_trade_unit_price(112, (), 'buy', mult, 100), 280)
+        # Live counter-price: same plain axe sold back to Gryn 2026-12-12
+        # (slot8 panel, difference field 44; runs/regen-watch/gryn-sell-attempt-20261212.md).
+        self.assertEqual(native_trade_unit_price(112, (), 'sell', mult, 100), 44)
 
     def test_rounding_floor_and_sell(self):
         self.assertEqual(native_durability_price_factor(0), 0.75)
