@@ -1,0 +1,82 @@
+{
+  "capture": "runs/regen-watch/equipment-restore-19640.json",
+  "source_fixture": "slot1_equipment_destination.json",
+  "edit": {
+    "sheet_dword_1": 11
+  },
+  "scope": "First inventory sheet after load; no equip action. Separate native saves, not identical worlds.",
+  "sheets": [
+    {
+      "slot": 10,
+      "source_sha256": "cfe0e3369f83f2cecd41cc7b84cb6631b3481ba48ba7b2194d9f4b4290052384",
+      "save_sha256": "73c2bcd26b37e8a9fd43600fc98cbc668db2beff027c610edec0d33703651429",
+      "frame": "runs/game-command/419a0bc0-3cbe-4f63-ae47-9cdb2e0e354b/frame-5.png",
+      "sha256": "891ce13768ebd08f611139966c89d39c1af17d773ae5d817d170f8d863096e60",
+      "stats": [
+        8,
+        15,
+        20,
+        14,
+        9,
+        9,
+        11
+      ],
+      "fame": 40,
+      "life": 47,
+      "maximum": 80,
+      "energy_max": 47,
+      "ap_max": 36,
+      "armor_class": 12,
+      "torso_visible": false,
+      "legs_visible": false
+    },
+    {
+      "slot": 11,
+      "source_sha256": "5b10f77640f91ae312617dcc53fe563d8522d9d1a8949774218d37122f71fe30",
+      "save_sha256": "08fb87268ebec77c9556692ef68b15abfde6c5ca430a6b44ad67673cbf181158",
+      "frame": "runs/game-command/ad288df5-2a9d-4efd-b0fd-fb56f8dcb891/frame-5.png",
+      "sha256": "8286799c15f77a2b1a56888c7c45f3bb58c208cc0cb8a096376e42e93c6ed2ec",
+      "stats": [
+        8,
+        15,
+        20,
+        14,
+        9,
+        11,
+        11
+      ],
+      "fame": 47,
+      "life": 47,
+      "maximum": 80,
+      "energy_max": 50,
+      "ap_max": 36,
+      "armor_class": 12,
+      "torso_visible": false,
+      "legs_visible": true
+    },
+    {
+      "slot": 12,
+      "source_sha256": "aee5a5c67f47d5e930a1d023c16272c40b8159ea5f5e7b179e6b02d7e9023774",
+      "save_sha256": "918b07a7def5cd07c09e162c900e239c1e9daa77379637e865e19b2afdc847c9",
+      "frame": "runs/game-command/99901fd7-7938-44f3-b8fc-456f141f81c0/frame-5.png",
+      "sha256": "757ac55c6288be2947d9656df385e722d039c0754357f4a7f8222f8538c73952",
+      "stats": [
+        8,
+        15,
+        22,
+        14,
+        9,
+        11,
+        11
+      ],
+      "fame": 47,
+      "life": 48,
+      "maximum": 80,
+      "energy_max": 50,
+      "ap_max": 38,
+      "armor_class": 13,
+      "torso_visible": true,
+      "legs_visible": true
+    }
+  ]
+}
