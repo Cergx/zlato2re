@@ -4351,6 +4351,48 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p447l9-walk-checkpoint.json', 825, 817, 187, 'merchant',
             'nearest=L9_2.P447_Trash_Trader@82,212 distance=6')
 
+    def test_walk_p472l10_l10_2_generated_chained(self):
+        # Third l10_2 merchant over the l10_1 anchor edge.
+        self._walk_anchor_run(
+            'l10_1', 210, 125, ['exit-select tg_exit_L10_2.scr 2538 374'],
+            'p472l10', '174 266', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L6_2.P472_Marvian_Potion_Trader buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=939 x1 for 175.',
+            'Wallets: Hero 1000->825; merchant 642->817.',
+            'p472l10-walk-checkpoint.json', 825, 817, 183, 'merchant',
+            'nearest=L6_2.P472_Marvian_Potion_Trader@174,266 distance=6')
+
+    def test_walk_p517l13_l13_1_generated_anchor(self):
+        # Second l13_1 merchant from the fresh anchor (34,33).
+        self._walk_anchor_run(
+            'l13_1', 34, 33, [],
+            'p517l13', '81 46', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L13_1.P517_Boat_Trader buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=413 x1 for 187.',
+            'Wallets: Hero 1000->813; merchant 642->829.',
+            'p517l13-walk-checkpoint.json', 813, 829, 184, 'merchant',
+            'nearest=L13_1.P517_Boat_Trader@81,46 distance=6')
+
+    def test_walk_p517l14_l14_2_generated_chained(self):
+        # Second l14_2 merchant via the L14_1 chain plus L14_2 hop.
+        self._walk_chain_run(
+            'p517l14', ['exit-select tg_exit_L14_2.scr 1468 0'],
+            '115 150', 12,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L13_1.P517_Boat_Trader buyer_wallet=1000 '
+            'seller_wallet=607 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=12 '
+            'ref=1 x1 for 100.',
+            'Wallets: Hero 1000->900; merchant 607->707.',
+            'p517l14-walk-checkpoint.json', 900, 707, 185, 'merchant',
+            'nearest=L13_1.P517_Boat_Trader@115,150 distance=6')
+
     def test_walk_p662l4_l4_1_generated_anchor(self):
         # l4_1 fresh anchor at packaged entry L4_1_e_L4_2 (170,41):
         # the L4 cluster is isolated in the LoadArea graph, so no
