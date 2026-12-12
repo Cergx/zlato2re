@@ -57,7 +57,7 @@ FLOORS = {
     'test_kotar_gryn_walk_trade_checkpoint.py': 1,
     'test_gryn_two_instance_trade.py': 3,
     'test_gryn_save_snapshot.py': 2,
-    'test_gryn_first_entry_generation.py': 94,  # +3 P472/P517 walk pins
+    'test_gryn_first_entry_generation.py': 95,  # +1 P779 l5_2 chained walk pin
     # +1 p300l4 terminal generated+saved (custom d300.age script)
     # +1 p472l10 terminal generated-only (universal trader script)
     # +2 p517l13/p517l14 terminal generated-only (both P517 placements)
