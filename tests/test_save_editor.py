@@ -200,6 +200,14 @@ class SaveEditorTest(unittest.TestCase):
             save.zero_worn_mod_amounts(target=(1, row))
             self.assertEqual(hashlib.sha256(save.rebuild()).hexdigest(), case['input_sha256'])
 
+    def test_generated_bracelet6_rows_match_native_inputs(self):
+        proof = json.loads((ROOT / 'tests/fixtures/slot2_bracelet6_generated.json').read_bytes())
+        for row, case in enumerate(proof['cases']):
+            save = save_editor.NativeSave((BASE / 'slot2.sav').read_bytes())
+            save.set_sheet_dword(8, 15300)
+            save.zero_worn_mod_amounts(target=(2, row))
+            self.assertEqual(hashlib.sha256(save.rebuild()).hexdigest(), case['input_sha256'])
+
     def test_accessory_transfers_match_loaded_native_inputs(self):
         proof = json.loads((ROOT / 'tests/fixtures/accessory_from_bag.json').read_bytes())
         low, below, threshold, bracelets = proof['loads']

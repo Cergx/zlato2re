@@ -1,0 +1,67 @@
+{
+  "capture": "runs/regen-watch/bracelet6-31044.json",
+  "manifest": "runs/20261212T145610.392998Z-input-34c4c506/manifest.json",
+  "cleanup_note": "manifest cleanup_errors=[WinError 5 game cleanup] race; hashes base=work=orig, no markers/processes verified separately",
+  "control": {
+    "sha256": "717b9fc89779649aa2d9873570d27d8bb2bb9cbb146d5f22f44293f0869596e6",
+    "zeroed": [],
+    "frame": {
+      "path": "runs/game-command/a4356998-8e00-4f38-8c67-f25748314d1a/frame-5.png",
+      "sha256": "40d716e302a9bba805b1c4ded6032a56e5484771b351df244e1354c229830b4e"
+    },
+    "ap": 32,
+    "ring_worn": false
+  },
+  "scope": "Slot2 XP15300. Zero one saved amount of worn bracelet6 (index2) at a time. Control const12 attn14 AP32 elemental17%.",
+  "cases": [
+    {
+      "zeroed": {
+        "effect": 7,
+        "amount_before": 2
+      },
+      "constitution": 10,
+      "attention": 14,
+      "ap": 32,
+      "life_max": 57,
+      "elemental": 17,
+      "frame": {
+        "path": "runs/game-command/3193e3bd-3811-4acd-b271-3f83b3dabdaf/frame-5.png",
+        "sha256": "973c64233477a97945bb8ea6ae506a1b4b9c56a7a19b83778ab6409c0c0b6ae9"
+      },
+      "input_sha256": "13177be0c3025858d582677b43ef01131ed606da1480e49bd63093271607415e"
+    },
+    {
+      "zeroed": {
+        "effect": 8,
+        "amount_before": 1
+      },
+      "constitution": 12,
+      "attention": 13,
+      "ap": 31,
+      "life_max": 65,
+      "elemental": 17,
+      "frame": {
+        "path": "runs/game-command/a148fdcd-7a3b-4ff9-9fc6-03249a6e8f41/frame-5.png",
+        "sha256": "8a5cae427d42c41f20a90b4839bc3869bc0ff5ba461fab5b1cc95e7e5bbb2bab"
+      },
+      "input_sha256": "6c7e05ac354848b46458dfcf3da7dde5ee6f061c659d4862e0cd23c978325151"
+    },
+    {
+      "zeroed": {
+        "effect": 43,
+        "amount_before": 2
+      },
+      "constitution": 12,
+      "attention": 14,
+      "ap": 32,
+      "life_max": 65,
+      "elemental": 15,
+      "frame": {
+        "path": "runs/game-command/a2f6431d-8431-4ec0-afe2-c33e51f39d00/frame-5.png",
+        "sha256": "a8c578a8fc680a0d4f246d60eb7c0fdc17dcc9f21371d8fc10dbee6bc790970b"
+      },
+      "input_sha256": "10f4f78f9297c10e10a9138bb4bc0f17cb05afe99e92e4f968285c42a4b9b686"
+    }
+  ],
+  "conclusion": "Bracelet6 generated rows apply: e7 constitution, e8 attention (AP also -1 with attention), e43 elemental immunity percent."
+}
