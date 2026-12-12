@@ -430,7 +430,9 @@ def c280_pair(v34_value, bound):
     v34_value is the explicit vtable+0x34 return; bound is the
     explicit 0x1400c304 return. The clamped value is written back
     through vtable+0x40 by the native; here only the pair
-    (clamped, bound) consumed by crit_pct is modeled.
+    (clamped, bound) consumed by crit_pct is modeled. Twin
+    FUN_1400c1fc (vtable+0x38/+0x44, bound 0x1400c3b0) has the
+    identical clamp shape for the +0x1500 pool.
     """
     value = v34_value
     if value < 1:
