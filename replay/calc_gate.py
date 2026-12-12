@@ -33,6 +33,39 @@ def p_roll(prob: float, draw: int | None) -> bool:
     return _f32(draw * DRAW_SCALE) < prob
 
 
+def resolve_mask(input_mask: int, row_mask: int, slice_present: bool):
+    """0x14055xxx mask normalization: input & weapon-row mask.
+
+    Empty intersection refuses (None). A missing target slice
+    (DAT_14088df8 lookup zero) forces 0x40 outright. With a slice,
+    zero dispatch bits (0x1e0) refuses; multiple dispatch bits
+    resolve by sequential overwrite priority 0x20 > 0x40 > 0x100
+    > 0x80 (the 0x40 test is cancelled when 0x20 wins). Other
+    bits pass through unchanged.
+    """
+    mask = input_mask & row_mask
+    if mask == 0:
+        return None
+    if not slice_present:
+        return 0x40
+    cand = mask & 0x1E0
+    count = sum(1 for bit in (0x20, 0x40, 0x80, 0x100) if cand & bit)
+    if count == 0:
+        return None
+    if count > 1:
+        has40 = bool(mask & 0x40)
+        if mask & 0x20:
+            cand = 0x20
+            has40 = False
+        if has40:
+            cand = 0x40
+        if cand & 0x100:
+            cand = 0x100
+        if cand & 0x80:
+            cand = 0x80
+    return (mask & ~0x1E0) | cand
+
+
 def q_reject(field244: int) -> bool:
     """0x14056112: [target+0x5e0] points to the record with field +0x244."""
     return field244 == 1

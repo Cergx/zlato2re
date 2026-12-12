@@ -9,10 +9,28 @@ from unittest import TestCase
 from replay.calc_gate import (decide_call, dispatch_branch, observed_branch,
                               p_miss_event, p_roll, percent_to_prob,
                               precheck_base_percent, precheck_outcome,
-                              precheck_percent, q_reject)
+                              precheck_percent, q_reject, resolve_mask)
 
 
 class CalcGateTests(TestCase):
+    def test_resolve_mask(self):
+        self.assertIsNone(resolve_mask(0x100, 0x40, True))
+        self.assertIsNone(resolve_mask(0x100, 0x00, True))
+        # Missing slice forces 0x40 outright.
+        self.assertEqual(resolve_mask(0x100, 0x100, False), 0x40)
+        # No dispatch bits refuses even with a slice.
+        self.assertIsNone(resolve_mask(0x1, 0x1, True))
+        self.assertEqual(resolve_mask(0x100, 0x100, True), 0x100)
+        self.assertEqual(resolve_mask(0x40, 0x40, True), 0x40)
+        # Priority 0x20 > 0x40 > 0x100 > 0x80.
+        self.assertEqual(resolve_mask(0x120, 0x120, True), 0x20)
+        self.assertEqual(resolve_mask(0x140, 0x140, True), 0x40)
+        self.assertEqual(resolve_mask(0x180, 0x180, True), 0x100)
+        self.assertEqual(resolve_mask(0xF0, 0xF0, True), 0x30)
+        self.assertEqual(resolve_mask(0x1C0, 0x1C0, True), 0x40)
+        # Non-dispatch bits pass through.
+        self.assertEqual(resolve_mask(0x101, 0x101, True), 0x101)
+
     def test_p_rejects_on_boundary_draw(self):
         self.assertFalse(p_roll(0.22, 7209))
         self.assertEqual(decide_call(0.22, 7209, 0, 256),
