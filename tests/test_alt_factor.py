@@ -10,7 +10,8 @@ from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                alt_crit_defense, alt_full_strike,
                                alt_ranged_draw, crit_mult, crit_pct,
                                def_pct, stat_getter, skill_value,
-                               c280_pair, accuracy_pct)
+                               c280_pair, accuracy_pct, alt_range_c704,
+                               AltRange)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -131,6 +132,19 @@ class AltFactorTests(TestCase):
             accuracy_pct(skills({24: 100}), 0, 100, (4, False, 1000),
                          ident, ident),
             90)
+
+    def test_range_c704(self):
+        self.assertEqual(alt_range_c704(-1), AltRange(True, 0, 0))
+        self.assertEqual(alt_range_c704(5), AltRange(False, None, None))
+        got = alt_range_c704(5, (10, 20), v2c=100, f94=2.0, g7c8=3.0,
+                             mod_lo=13.0, mod_hi=23.0)
+        # scale = ((100*0.005f)+0.5)*2 = 2.0; terms 10*2+3, 20*2+3.
+        self.assertEqual((got.low, got.high), (13, 23))
+        self.assertEqual((got.term_lo, got.term_hi), (23.0, 43.0))
+        # r1 == 0 drops the g7c8 addend on both bounds.
+        got = alt_range_c704(5, (0, 20), v2c=100, f94=2.0, g7c8=3.0,
+                             mod_lo=0.0, mod_hi=40.0)
+        self.assertEqual((got.term_lo, got.term_hi), (0.0, 40.0))
 
     def test_empty_rows_returns_base(self):
         got = alt_branch_factor(10, 0, [], 10.0)

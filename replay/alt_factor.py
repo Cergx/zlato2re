@@ -113,6 +113,36 @@ def alt_branch_range(handle: int, row_fields: tuple[int, int] | None = None,
                     _native_round(_f32(mod_hi)), term_lo, term_hi)
 
 
+def alt_range_c704(handle: int, row_fields: tuple[int, int] | None = None,
+                   *, v2c: int | None = None, f94: float | None = None,
+                   g7c8: float | None = None, mod_lo: float | None = None,
+                   mod_hi: float | None = None) -> AltRange:
+    """0x1400c704: second damage-range resolver (calculator main).
+
+    row_fields holds [row+0x8c] and [row+0x90] for a non-null +0x28
+    row. handle -1 zeroes both bounds and returns ok; a valid
+    handle without a row fails untouched. v2c/f94/g7c8 are the
+    explicit +0x2c / 0x140094cc / 0x14007cc8 returns (g7c8 is
+    replaced by 0.0 when [row+0x8c] is 0); mod_lo/mod_hi are the
+    explicit 0x14007fb0(id 0x23) returns, one per bound.
+    """
+    if handle == -1:
+        return AltRange(True, 0, 0)
+    if row_fields is None:
+        return AltRange(False, None, None)
+    if v2c is None or f94 is None or g7c8 is None:
+        raise ValueError('dependent returns required for a present row')
+    if mod_lo is None or mod_hi is None:
+        raise ValueError('modifier 0x23 results required for a present row')
+    r1, r2 = row_fields
+    scale = _f32(_f32(_f32(v2c * ALT_C_COEF) + ALT_C_HALF) * f94)
+    g = 0.0 if r1 == 0 else g7c8
+    term_lo = _f32(_f32(r1 & 0xFFFFFFFF) * scale) + g
+    term_hi = _f32(_f32(r2 & 0xFFFFFFFF) * scale) + g
+    return AltRange(True, _native_round(_f32(mod_lo)),
+                    _native_round(_f32(mod_hi)), term_lo, term_hi)
+
+
 def alt_ranged_draw(low: int, high: int, rng: int | None = None) -> int:
     """0x140061e4: low plus the truncated scaled RNG draw.
 
@@ -321,7 +351,8 @@ def stat_getter(raw, mod, bonus, has_bonus, cap):
     value += bonus; then clamp: below 2 -> 1, at/above cap -> cap.
     mod is the explicit FUN_14007fb0 stage for the variant's
     modifier id (d458: 0x0c on +0x68/bonus +0x184; d540: 9 on
-    +0x58/bonus +0x174; d678: 6 on +0x50/bonus +0x16c).
+    +0x58/bonus +0x174; d678: 6 on +0x50/bonus +0x16c; d5a8: 8 on
+    +0x5c/bonus +0x178).
     """
     value = _native_round(mod(_f32(raw)))
     if has_bonus:
