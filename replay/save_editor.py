@@ -4,6 +4,7 @@
     python -m replay.save_editor --slot 4 --life 3 --install 10
     python -m replay.save_editor --slot 1 --move-item 2 6 297 --move-item 2 6 381
     python -m replay.save_editor --slot 1 --swap-worn-pair rings
+    python -m replay.save_editor --slot 2 --xp 15300 --move-item 1 29 236 --zero-worn-mod 7 0 --zero-worn-mod 7 1
 
 Install after the disposable runner resets work, before opening the load menu.
 Only a vacant work slot is allowed. The adjacent experimental JSON is the
@@ -254,6 +255,7 @@ class NativeSave:
                 'worn_changes': [change.copy() for change in self._worn_changes],
                 'item_moves': [move.copy() for move in self._moves],
                 'pair_swaps': [swap.copy() for swap in self._swaps],
+                'xp': self.sheet_dword(8),
                 'source_sha256': hashlib.sha256(self._source).hexdigest()}
 
     def install(self, slot: int):
@@ -295,6 +297,7 @@ def main():
     source.add_argument('--slot', type=int, help='source slot in disposable base')
     source.add_argument('--source', type=Path, help='read-only source .sav')
     parser.add_argument('--life', type=int, help='current LIFE, not maximum LIFE')
+    parser.add_argument('--xp', type=int, help='set Hero XP without allocating level-up points')
     parser.add_argument('--swap-worn-pair', choices=_PAIRED_CELLS, action='append',
                         help='exchange sides of one or two worn items before moves; repeatable')
     parser.add_argument('--move-item', type=int, nargs=3, action='append',
@@ -305,8 +308,10 @@ def main():
                              'repeatable, before modifier edits, no stat checks')
     worn = parser.add_mutually_exclusive_group()
     worn.add_argument('--zero-worn', action='store_true', help='zero all worn modifier amounts')
-    worn.add_argument('--zero-worn-mod', type=int, nargs=2, metavar=('ITEM', 'EXTRA'),
-                      help='zero one worn modifier by zero-based saved ordinals')
+    worn.add_argument('--zero-worn-mod', type=int, nargs=2, action='append',
+                      metavar=('ITEM', 'EXTRA'),
+                      help='zero stored amount by zero-based ordinals after moves; repeatable, '
+                           'does not guarantee removal of the in-game bonus')
     parser.add_argument('--install', type=int, metavar='FREE_SLOT',
                         help='write a new experimental save in disposable work')
     args = parser.parse_args()
@@ -316,14 +321,18 @@ def main():
         save = NativeSave(path.read_bytes())
         if args.life is not None:
             save.life = args.life
+        if args.xp is not None:
+            if args.xp < 0:
+                raise sav.SavError('XP must be non-negative')
+            save.set_sheet_dword(8, args.xp)
         for pair in args.swap_worn_pair or ():
             save.swap_worn_pair(pair)
         for move in args.move_item or ():
             save.move_item(*move)
-        if args.zero_worn or args.zero_worn_mod is not None:
-            target = None if args.zero_worn else tuple(args.zero_worn_mod)
-            if not save.zero_worn_mod_amounts(target=target):
-                raise sav.SavError('no worn modifiers')
+        if args.zero_worn and not save.zero_worn_mod_amounts():
+            raise sav.SavError('no worn modifiers')
+        for target in args.zero_worn_mod or ():
+            save.zero_worn_mod_amounts(target=tuple(target))
         if args.install is None:
             result = dict(save.describe(), dry_run=True)
         else:

@@ -1,0 +1,166 @@
+{
+  "capture": "runs/regen-watch/ring-ap-15104.json",
+  "scope": "Slot2 level 18, XP 15300. First inventory sheet, not combat. Worn AP stays 35 even with both stored amounts zero; actual bonus source unresolved.",
+  "original": {
+    "slot": 2,
+    "sha256": "68df9f5fd9625956497a5921b7641ef79038ac9c1c78c30036224cce1f377007",
+    "xp": 15300,
+    "level": 18,
+    "ap": 35,
+    "visible_added": [
+      236
+    ],
+    "frame": {
+      "path": "runs/game-command/2ef8d203-e17f-488c-9b09-49db1511a0ca/frame-5.png",
+      "sha256": "864a93d4f1ed081c6f9ce8f51d5433b62aeac0d6517885288d01ba0b349e0082"
+    }
+  },
+  "source_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+  "boxes_ap_ring_xp": [
+    [
+      570,
+      268,
+      625,
+      284
+    ],
+    [
+      17,
+      371,
+      37,
+      390
+    ],
+    [
+      470,
+      135,
+      625,
+      152
+    ]
+  ],
+  "tooltip_zero27": {
+    "path": "runs/game-command/11babcbb-d314-423e-8080-4555d5ee785e/frame-3.png",
+    "sha256": "ac0e3cd7fd74de1f813fea1881f3ec02a65abe9047e8a39a51b2bc0b073b6361"
+  },
+  "loads": [
+    {
+      "sha256": "717b9fc89779649aa2d9873570d27d8bb2bb9cbb146d5f22f44293f0869596e6",
+      "zeroed": [],
+      "frame": {
+        "path": "runs/game-command/a4356998-8e00-4f38-8c67-f25748314d1a/frame-5.png",
+        "sha256": "40d716e302a9bba805b1c4ded6032a56e5484771b351df244e1354c229830b4e"
+      },
+      "ap": 32,
+      "ring_worn": false
+    },
+    {
+      "sha256": "0f761efe7df5799783d37df417ba8b41170764a73288bfdba1a24105a0038a22",
+      "zeroed": [
+        {
+          "item": 7,
+          "modifier": 1,
+          "effect": 27,
+          "reference": 236,
+          "before": 3,
+          "after": 0,
+          "world_offset": 868937
+        }
+      ],
+      "frame": {
+        "path": "runs/game-command/922db9de-314e-4c5c-bb27-8e37e23f9679/frame-5.png",
+        "sha256": "6a83764a7574bb58ce097e7e5d559f15dc49e97ccc969aed4d9a692ed1296cdc"
+      },
+      "ap": 35,
+      "ring_worn": true
+    },
+    {
+      "sha256": "93cf485a55899df3b87c7e141ee04518016c5eea4d78d8a6d6d8e9399ad5d9ba",
+      "zeroed": [
+        {
+          "item": 7,
+          "modifier": 0,
+          "effect": 24,
+          "reference": 236,
+          "before": 40,
+          "after": 0,
+          "world_offset": 868917
+        }
+      ],
+      "frame": {
+        "path": "runs/game-command/0018fd88-f9ac-4190-ad88-49626bb81595/frame-5.png",
+        "sha256": "6a83764a7574bb58ce097e7e5d559f15dc49e97ccc969aed4d9a692ed1296cdc"
+      },
+      "ap": 35,
+      "ring_worn": true
+    },
+    {
+      "sha256": "77aee8c0aa16a704addb8bf23b4c84bacb6c241ec7b3c8a7705140dc94da0423",
+      "zeroed": [
+        {
+          "item": 7,
+          "modifier": 0,
+          "effect": 24,
+          "reference": 236,
+          "before": 40,
+          "after": 0,
+          "world_offset": 868917
+        },
+        {
+          "item": 7,
+          "modifier": 1,
+          "effect": 27,
+          "reference": 236,
+          "before": 3,
+          "after": 0,
+          "world_offset": 868937
+        }
+      ],
+      "frame": {
+        "path": "runs/game-command/f5d50802-2344-4369-aa77-8af8d03c836e/frame-5.png",
+        "sha256": "6a83764a7574bb58ce097e7e5d559f15dc49e97ccc969aed4d9a692ed1296cdc"
+      },
+      "ap": 35,
+      "ring_worn": true
+    }
+  ],
+  "resaves": [
+    {
+      "path": "runs/regen-watch/ring-ap-15104-slot15.sav",
+      "sha256": "2a8a20b84768a1c379858dc350fe1c7b3c59792f418c1808e73f1d35d8a66597",
+      "rows": [
+        [
+          24,
+          40,
+          65,
+          0,
+          4294967295
+        ],
+        [
+          27,
+          0,
+          65,
+          0,
+          4294967295
+        ]
+      ]
+    },
+    {
+      "path": "runs/regen-watch/ring-ap-15104-slot16.sav",
+      "sha256": "5d6d956b828ee90c3e37b70aaeab5fd00890258ead2daaef9fd5b83411e2b48d",
+      "rows": [
+        [
+          24,
+          0,
+          65,
+          0,
+          4294967295
+        ],
+        [
+          27,
+          0,
+          65,
+          0,
+          4294967295
+        ]
+      ]
+    }
+  ]
+}

@@ -173,6 +173,24 @@ class SaveEditorTest(unittest.TestCase):
         self.assertEqual(body, before)
         self.assertEqual(save.describe()['pair_swaps'], [])
 
+    def test_cli_reproduces_native_both_zero_ring_control(self):
+        proof = json.loads((ROOT / 'tests/fixtures/slot2_ring_ap.json').read_bytes())
+        work = assert_writable_target(resolve_host_path('runtime_work'))
+        args = ['save_editor', '--source', str(BASE / 'slot2.sav'), '--xp', '15300',
+                '--move-item', '1', '29', '236', '--zero-worn-mod', '7', '0',
+                '--zero-worn-mod', '7', '1', '--install', '10']
+        with tempfile.TemporaryDirectory(dir=work) as tmp, patch.object(
+                save_editor, 'resolve_host_path', return_value=Path(tmp)), patch.object(
+                sys, 'argv', args), patch('builtins.print'):
+            directory = Path(tmp) / 'Saves'
+            directory.mkdir()
+            save_editor.main()
+            data = (directory / 'slot10.sav').read_bytes()
+            marker = json.loads((directory / 'slot10.experimental.json').read_bytes())
+            self.assertEqual(hashlib.sha256(data).hexdigest(), proof['loads'][3]['sha256'])
+            self.assertEqual(marker['xp'], 15300)
+            self.assertEqual(marker['worn_changes'], proof['loads'][3]['zeroed'])
+
     def test_accessory_transfers_match_loaded_native_inputs(self):
         proof = json.loads((ROOT / 'tests/fixtures/accessory_from_bag.json').read_bytes())
         low, below, threshold, bracelets = proof['loads']
