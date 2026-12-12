@@ -226,6 +226,22 @@ def def_pct(d540, skill6, row, mod29, *, addon=False, skill4=0):
     return 0 if result < 1 else 50 if result > 50 else result
 
 
+def c280_pair(v34_value, bound):
+    """0x1400c280 out-pair from explicit stage inputs.
+
+    v34_value is the explicit vtable+0x34 return; bound is the
+    explicit 0x1400c304 return. The clamped value is written back
+    through vtable+0x40 by the native; here only the pair
+    (clamped, bound) consumed by crit_pct is modeled.
+    """
+    value = v34_value
+    if value < 1:
+        value = 0
+    elif bound <= value:
+        value = bound
+    return value, bound
+
+
 def skill_value(base, bonus, skill_id, has_bonus, cap):
     """0x1400cb64: effective skill by id from explicit stage inputs.
 
