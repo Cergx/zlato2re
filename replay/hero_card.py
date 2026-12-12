@@ -218,9 +218,10 @@ def weapon_damage(worn, totals, skills, effective, level):
     weapon_swaps.json, throwing_damage.json, slot3_damage.json):
     each end = round(template*factor) + weapon skill (capped at 15:
     a stored 30 displayed as 15 at lv20, and skill 15 at lv8 adds
-    the full 15) + worn damage effect amount. Factor by level:
-    max(0.72, 1-(level-8)/30) - lv8 reads 1.0, lv14 reads ~0.8,
-    lv20 reads 0.72 (slot3_damage.json; lv15-17 unmeasured).
+    the full 15) + worn damage effect amount. Factor by level tier
+    (slot3_damage.json): lv8 reads 1.03 (all ends fit), lv14 reads
+    0.79 (all ends fit), lv20 reads 0.72; lv15-16 tier is a 0.75
+    guess between the measured tiers.
     Below any template requirement (attention/strength/wisdom/
     constitution/dexterity words) the weapon is inactive (unarmed
     crushing 1-8, accuracy 62).
@@ -246,7 +247,8 @@ def weapon_damage(worn, totals, skills, effective, level):
                     'accuracy': 62}
         skill = (0 if skill_index is None
                  else min(skills[skill_index], 15))
-        factor = max(0.72, 1.0 - max(0, level - 8) / 30)
+        factor = (1.03 if level < 10 else 0.79 if level < 15 else
+                  0.75 if level < 17 else 0.72)
         ranges = {}
         for name, template in damage.items():
             if template == (0, 0):

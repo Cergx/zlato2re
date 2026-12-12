@@ -13,5 +13,5 @@
     "path": "runs/game-command/fbbb31c5-f915-4e80-8653-77d45b814e8e/frame-3.png",
     "sha256": "b0eb232726ac0cd468b9e4c871e13db41f59bf00b73c0afbb37db34b3bac944e"
   },
-  "conclusion": "hero_card.weapon_damage: factor=max(0.72, 1-(level-8)/30), skill cap 15 flat. Slot1 pins unchanged; slot2 ranges now (20-23,18-29,18-20) vs native (20-22,18-29,18-20) - crush max off by 1 (factor 0.79 would fit, unmeasured tier)."
+  "conclusion": "hero_card.weapon_damage: factor by level tier (1.03 <10, 0.79 10-14, 0.75 15-16 guess, 0.72 >=17), skill cap 15 flat. All damage ends now exact for slot1 (L20), slot2 (L14) and slot3 (L8) natives; no pierce anomaly remains (1.03 explains t=20 max). Slot3 maxima deviate (LIFE 42 vs 38, ENERGY 36 vs 33, AP 30 vs 28) - hero-intrinsic class, unpinned."
 }
