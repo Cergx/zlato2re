@@ -1,6 +1,6 @@
 {
   "capture": "runs/regen-watch/f15-3996.json",
-  "scope": "Auth slot1 at XP11000 (L15) and XP12500 (L16): damage ranges identical to L20 (23-30/24-36/19-27) -> factor 0.72 at both levels (0.75 guess removed). LIFE at L15 = 75 = formula; at L16 = 75 vs formula 76 (single-level anomaly, sweep L15/L17 exact). Auth slot3 with core+308..400 block copied from slot1: maxima unchanged (42/36/30) - block refuted as deviation source.",
+  "scope": "Auth slot1 at XP11000 (L15) and XP12500 (L16): damage ranges identical to L20 (23-30/24-36/19-27) -> factor 0.72 at both levels (0.75 guess removed). Maxima at L15: LIFE 74 (formula 75), ENERGY 41 (formula 49), AP 35 (formula 35). At L16: LIFE 75 (formula 76), ENERGY 42 (formula 50), AP 35. ENERGY cross-term (wis x level) misfits: port fitted wis7 sweep + wis9 L20, intermediate levels deviate -8. Auth slot3 with core+308..400 block copied from slot1: maxima unchanged (42/36/30) - block refuted as deviation source.",
   "l15_frame": {
     "path": "runs/game-command/3e32f90b-d329-438d-81f4-9400b47e0416/frame-3.png",
     "sha256": "beeeb3d7347721a244087b393abe50e68077202b599a7a81900e6e2672d3f4c7"
