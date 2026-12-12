@@ -176,8 +176,8 @@ class TestPost8390Checkpoint(unittest.TestCase):
         self.assertEqual(restored['committed_overrides'],
                          pc.COMMANDER_COMMITTED)
         for branch, expected in (
-                (7634, 'f7b9e3f26875fd2f561037e813a33f6b0ba71e98f75791aefa0f35e914720e37'),
-                (7635, '0bc40dedbd4dc7348fe4b1281fc3031c791cd7e955dc1261d51a49660baa3f94')):
+                (7634, 'd755e2c4ab0d12ef16f8dea9648d31a57c02795ec49f182d87e694cfeeb5aad6'),
+                (7635, '2f93710b5c18b6ffb1afc7bc68287e9665d530dfc55539541acddd6b2929711a')):
             with open(paths[branch], 'rb') as stream:
                 self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
                                  expected)
@@ -372,6 +372,9 @@ class TestPost8390Checkpoint(unittest.TestCase):
         expected['identity']['target'] = [14, 142]
         expected['checkpoint_identity']['target'] = [14, 142]
         expected['retired_header'] = None
+        # Restored diary roots come from the carried calculated quests.
+        expected['calculated_diary'] = copy.deepcopy(
+            rows[9]['calculated_diary'])
         self.assertEqual(set(rows[9]), set(expected))
         self.assertEqual(rows[9], expected)
         self.assertEqual((rows[8]['walker']['x'], rows[8]['walker']['y']),

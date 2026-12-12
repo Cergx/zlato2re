@@ -547,8 +547,9 @@ class PlacedTerminalSession(PlacedSession):
 
     def resume(self, *args, **kwargs):
         self._loaded_farewell = False
+        self._loaded_post_8390 = False
         result = super().resume(*args, **kwargs)
-        if not self._loaded_farewell:
+        if not self._loaded_farewell and not self._loaded_post_8390:
             self.calculated_quests = None
             self.calculated_diary = None
             self.calculated_diary_rows = ()
@@ -3644,8 +3645,7 @@ class PlacedTerminalSession(PlacedSession):
             branch = self.last_reply
         installed = (getattr(self, 'calculated_quests', None) is not None
                      or getattr(self, 'calculated_diary', None) is not None)
-        if installed and not (terminal_reply == 4526
-                              and len(self.quest_requests) == 2):
+        if installed and getattr(self, 'calculated_quests', None) is None:
             raise PlacedSessionRefused(
                 'the post-8390 checkpoint cannot carry installed quests')
         try:
@@ -3673,7 +3673,8 @@ class PlacedTerminalSession(PlacedSession):
             walker, origin, self.quest_requests, blobs, self.session_values(),
             self.owner_evaluation_digest(), items, sdb,
             script_owners=self.script_owners,
-            terminal_reply=terminal_reply)
+            terminal_reply=terminal_reply,
+            calculated_quests=getattr(self, 'calculated_quests', None))
 
     def walk_load_post_8390_position(self, path, payload=None, startup=False):
         """Install the exact dismissed branch, owner and Restart boundary."""
@@ -3743,9 +3744,21 @@ class PlacedTerminalSession(PlacedSession):
         self.committed = committed
         self.script_owners = dict(script_owners)
         self.quest_requests = [dict(request) for request in requests]
-        self.calculated_quests = None
-        self.calculated_diary = None
-        self.calculated_diary_rows = ()
+        restored_quests = placed_checkpoint.read_post_8390_calculated_quests(
+            payload)
+        if restored_quests is not None:
+            from quest_registration import DiaryRegistrations, QuestCatalog
+            self.calculated_quests = restored_quests
+            self.calculated_diary = DiaryRegistrations(restored_quests.roots)
+            catalog = QuestCatalog.from_pak(sdb)
+            self.calculated_diary_rows = (
+                self.calculated_diary.storyline_rows(catalog)
+                if restored_quests.roots else ())
+            self._loaded_post_8390 = True
+        else:
+            self.calculated_quests = None
+            self.calculated_diary = None
+            self.calculated_diary_rows = ()
         self.checkpoint_path = path
         self.resumed = True
         self.closed_view = None

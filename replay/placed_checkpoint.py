@@ -5015,6 +5015,134 @@ def post_8390_state(committed, owner, ledger, requests):
     return block, _palace_cave_requests_block(requests), dict(ledger)
 
 
+def _cq_word(value, label):
+    if (not isinstance(value, int) or isinstance(value, bool)
+            or not 0 <= value <= 0xffffffff):
+        raise PlacedCheckpointError(
+            'calculated quest %s is not a bounded word' % label)
+    return value
+
+
+def _cq_key(value, label):
+    if (not isinstance(value, int) or isinstance(value, bool)
+            or not 0 <= value < 0x800):
+        raise PlacedCheckpointError(
+            'calculated quest %s is not a bounded key' % label)
+    return value
+
+
+def _cq_dates(value, label):
+    if not isinstance(value, (list, tuple)) or len(value) != 3:
+        raise PlacedCheckpointError(
+            'calculated quest %s is not a date triple' % label)
+    return tuple(_cq_word(word, label) for word in value)
+
+
+def _calculated_quests_block(quests):
+    """Bounded dict form of QuestRegistrations for the schema-26 document.
+
+    Old documents without the key decode as None (no installed quests);
+    the block is written only when roots or pending requests exist.
+    """
+    from quest_registration import QuestRegistrations
+    if not isinstance(quests, QuestRegistrations):
+        raise PlacedCheckpointError(
+            'calculated quests are not a QuestRegistrations value')
+    if len(quests.roots) > 256 or len(quests.pending) > 4096:
+        raise PlacedCheckpointError(
+            'calculated quest roots/pending exceed native capacity')
+    roots = []
+    for root in quests.roots:
+        if len(root.children) > 15 or len(root.completed_children) > 15:
+            raise PlacedCheckpointError(
+                'calculated quest child block exceeds native capacity')
+        roots.append({
+            'key': _cq_key(root.key, 'root key'),
+            'value_word': _cq_word(root.value_word, 'root value'),
+            'flag_word': _cq_word(root.flag_word, 'root flag'),
+            'selector': root.selector if 0 <= root.selector <= 0xff else
+                        (_ for _ in ()).throw(PlacedCheckpointError(
+                            'calculated quest selector out of range')),
+            'date_words': list(_cq_dates(root.date_words, 'root dates')),
+            'children': [_cq_key(c, 'child key') for c in root.children],
+            'completed_children': [_cq_key(c, 'completed child key')
+                                   for c in root.completed_children],
+            'end_date_words': (None if root.end_date_words is None
+                               else list(_cq_dates(
+                                   root.end_date_words, 'root end dates'))),
+        })
+    pending = []
+    for request in quests.pending:
+        child = request.child_key
+        if child != -1:
+            child = _cq_key(child, 'pending child key')
+        pending.append({
+            'key': _cq_key(request.key, 'pending key'),
+            'child_key': child,
+            'value_word': _cq_word(request.value_word, 'pending value'),
+            'flag_word': _cq_word(request.flag_word, 'pending flag'),
+            'date_words': list(_cq_dates(request.date_words,
+                                         'pending dates')),
+            'end_date_words': (None if request.end_date_words is None
+                               else list(_cq_dates(
+                                   request.end_date_words,
+                                   'pending end dates'))),
+        })
+    return {'roots': roots, 'pending': pending}
+
+
+def _decode_calculated_quests_block(block):
+    from quest_registration import (QuestRegistrations, QuestRequest,
+                                     RegisteredQuest)
+    _keys(block, ('roots', 'pending'), 'calculated quests')
+    if (not isinstance(block['roots'], list)
+            or not isinstance(block['pending'], list)
+            or len(block['roots']) > 256 or len(block['pending']) > 4096):
+        raise PlacedCheckpointError(
+            'calculated quest roots/pending are malformed')
+    roots = []
+    for row in block['roots']:
+        _keys(row, ('key', 'value_word', 'flag_word', 'selector',
+                    'date_words', 'children', 'completed_children',
+                    'end_date_words'), 'calculated quest root')
+        if (not isinstance(row['selector'], int)
+                or isinstance(row['selector'], bool)
+                or not 0 <= row['selector'] <= 0xff
+                or not isinstance(row['children'], list)
+                or not isinstance(row['completed_children'], list)
+                or len(row['children']) > 15
+                or len(row['completed_children']) > 15):
+            raise PlacedCheckpointError(
+                'calculated quest root fields are malformed')
+        roots.append(RegisteredQuest(
+            _cq_key(row['key'], 'root key'),
+            _cq_word(row['value_word'], 'root value'),
+            _cq_word(row['flag_word'], 'root flag'),
+            row['selector'],
+            _cq_dates(row['date_words'], 'root dates'),
+            tuple(_cq_key(c, 'child key') for c in row['children']),
+            tuple(_cq_key(c, 'completed child key')
+                  for c in row['completed_children']),
+            (None if row['end_date_words'] is None
+             else _cq_dates(row['end_date_words'], 'root end dates'))))
+    pending = []
+    for row in block['pending']:
+        _keys(row, ('key', 'child_key', 'value_word', 'flag_word',
+                    'date_words', 'end_date_words'),
+              'calculated quest pending request')
+        child = row['child_key']
+        if child != -1:
+            child = _cq_key(child, 'pending child key')
+        pending.append(QuestRequest(
+            _cq_key(row['key'], 'pending key'), child,
+            _cq_word(row['value_word'], 'pending value'),
+            _cq_word(row['flag_word'], 'pending flag'),
+            _cq_dates(row['date_words'], 'pending dates'),
+            (None if row['end_date_words'] is None
+             else _cq_dates(row['end_date_words'], 'pending end dates'))))
+    return QuestRegistrations(tuple(roots), tuple(pending))
+
+
 def _post_8390_document(payload):
     document = _json_loads(payload)
     expected = ('schema', 'profile', 'boundary', 'branch', 'identity',
@@ -5082,8 +5210,22 @@ def encode_post_8390_checkpoint(identity, branch, committed, owner, walker,
         'requests': request_block,
         'walker': walker_block,
     }
+    if calculated_quests is not None:
+        block = _calculated_quests_block(calculated_quests)
+        if block['roots'] or block['pending']:
+            document['calculated_quests'] = block
     return json.dumps(document, sort_keys=True,
                       ensure_ascii=False).encode('utf-8')
+
+
+def read_post_8390_calculated_quests(payload):
+    """Installed quests carried by a schema-26 document, or None for a
+    pre-carry (legacy) document that was written without the key."""
+    document = _post_8390_document(payload)
+    block = document.get('calculated_quests')
+    if block is None:
+        return None
+    return _decode_calculated_quests_block(block)
 
 
 def read_post_8390_identity(payload):
