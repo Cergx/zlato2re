@@ -1,0 +1,13 @@
+{
+  "capture": "runs/regen-watch/word16attn-21700.json",
+  "scope": "Auth slot1 with worn clothing 297 (kind12) ref-swapped same-kind to 310 (kind12, words [1,1,1,17,1,1,1]). Baseline (eff con15): dex row 20 (instance e9 +2 lost, item dropped at load). Con sheet20 (eff22): dex 22 (worn). Word14 = constitution.",
+  "baseline_frame": {
+    "path": "runs/game-command/d78b501c-2a2f-4cdd-896e-fa42915e0d3b/frame-3.png",
+    "sha256": "afc89b57c424f4a9c9cadee96b6d9318353870f7239398f1d0c08409414e61ad"
+  },
+  "con20_frame": {
+    "path": "runs/game-command/98c801e8-97cd-4b45-9a41-511a62292dc3/frame-3.png",
+    "sha256": "2864a3234115879e14827328fa8426e6768644f019022b35a68c434d97eb3cf1"
+  },
+  "conclusion": "Requirement word14 gates constitution. Port: requirements.constitution = props[14], weapon gate includes it."
+}

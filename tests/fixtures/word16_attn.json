@@ -1,0 +1,21 @@
+{
+  "capture": "runs/regen-watch/word16attn-21700.json",
+  "scope": "Auth slot3 (hero L8, 742 word16=10) native sheets: baseline 742 ACTIVE (ranges 17-20/14-29/14-17, acc79) at level8 - refutes level gate; luck sheet5 still active - not luck; dex sheet5 still active - not dexterity; ranged skill is 8 natively (<10) yet active - not skill; attention sheet5 INACTIVE (1-9, acc58). Word16 gates attention (merged with word11 as max in port requirements).",
+  "slot3base_frame": {
+    "path": "runs/game-command/b79d824a-55f6-49bc-9668-f0129c3b8d6a/frame-5.png",
+    "sha256": "fe85143d3d1a7a0495c17a0a68165e07cdb232d88b053678f5199aad9b791cd1"
+  },
+  "luck5_frame": {
+    "path": "runs/game-command/75b70c67-881f-4dce-9fce-073d49f2bd2a/frame-5.png",
+    "sha256": "93187c12162e34c77a5e1b4de523e2719ba8e1e45ca09268ce7f176928713d4e"
+  },
+  "dex5_frame": {
+    "path": "runs/game-command/d26b527c-a73e-46eb-a8f4-2f8e1a161b49/frame-5.png",
+    "sha256": "b009202f8dbf556d231625937c9ccff7de4cbb4a918aaf0090b9d4e211a317f9"
+  },
+  "attn5_frame": {
+    "path": "runs/game-command/6bfa1a47-2199-47cc-9764-6f06858988b6/frame-5.png",
+    "sha256": "ae15fb2fbef524d1ad7b649f5dc7c3ed6e8ecf84e91a2d165c8833bcfaf0277a"
+  },
+  "conclusion": "requirements.attention = max(props[11], props[16]); level word removed from gate. Word15 remains unidentified (int candidate by elimination)."
+}

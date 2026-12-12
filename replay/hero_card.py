@@ -218,9 +218,9 @@ def weapon_damage(worn, totals, skills, effective, level):
     weapon_swaps.json, throwing_damage.json): each end =
     round(template*0.72) + weapon skill (capped at 10+level//4: a
     stored 30 displayed as 15 at lv20) + worn damage effect amount.
-    Below any template requirement (attention/strength/level/
-    dexterity words) the weapon is inactive (unarmed crushing
-    1-8, accuracy 62).
+    Below any template requirement (attention/strength/wisdom/
+    constitution/dexterity words) the weapon is inactive (unarmed
+    crushing 1-8, accuracy 62).
     """
     for kind, reference, _amount in worn:
         if kind not in (0, 1) + _RANGED_KINDS:
@@ -236,7 +236,7 @@ def weapon_damage(worn, totals, skills, effective, level):
         req = stats['requirements']
         if (effective[2] < req['dexterity'] or effective[0] < req['strength']
                 or effective[3] < req['attention'] or effective[5] < req['wisdom']
-                or level < req['level']):
+                or effective[1] < req['constitution']):
             return {'reference': reference, 'active': False,
                     'crushing': (1, 8), 'piercing': (0, 0), 'chopping': (0, 0),
                     'accuracy': 62}
