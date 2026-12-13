@@ -356,17 +356,34 @@ def _owner_records(body):
     yield from records
 
 
+class SavedChildActor(NamedTuple):
+    """One placed-actor container child (native FUN_1401e758 record).
+
+    name: placement tech name (e.g. 'L2_1.P143_Zemfira').
+    position_pair: the FUN_140011ac dword pair.
+    life/ep/ap: pool dwords at actor+0x14fc/+0x1500/+0x1504.
+    """
+
+    name: str
+    position_pair: tuple
+    life: int
+    ep: int
+    ap: int
+
+
 class SavedHeroTail(NamedTuple):
     """BT_HERO tail after the owner groups (native FUN_1401e690 tail +
-    FUN_1401d84c + FUN_1401e340 container header).
+    FUN_1401d84c + FUN_1401e340 container header + placed children).
 
     pre_dwords: the two FUN_1400126c dwords after the groups.
     stamps: the 128-byte regen stamp region (actor+0xf5c..+0xfbc).
     status_records: count x 5 signed dwords (actor+0x110c, stride 0x14;
     field0 = IDSPEC id).
-    container_header: FUN_1401e340 leading dword.
-    trailing_children_len: bytes after the container header (child actor
-    serializations; 0 in clean saves, >0 in combat saves).
+    container_header: FUN_1401e340 leading dword (child count in saves
+    observed: 0 clean, 2 combat).
+    children: placed-actor records parsed to exact chunk end.
+    trailing_children_len: bytes after the container header (kept for
+    span reporting; children are parsed from it).
     """
 
     pre_dwords: tuple
@@ -374,6 +391,7 @@ class SavedHeroTail(NamedTuple):
     status_records: tuple
     container_header: int
     trailing_children_len: int
+    children: tuple = ()
 
 
 def load_hero_tail(world):
@@ -406,8 +424,91 @@ def load_hero_tail(world):
     need(4, 'container header')
     (container_header,) = struct.unpack_from('<i', body, off)
     off += 4
+    children = _parse_child_actors(body, off)
     return SavedHeroTail(pre_dwords, stamps, status_records,
-                          container_header, len(body) - off)
+                          container_header, len(body) - off, children)
+
+
+def _parse_child_actors(body, off):
+    """Parse placed-actor children (FUN_1401e758 sequence) to exact end.
+
+    Grammar per child: string, 2 dwords, pair, 3 dwords, 0x20 block,
+    dword, dword, string, 3 dwords, string, string, dword, 0x11c block,
+    discard dword, LIFE/EP/AP dwords, dword, 3 containers (presence
+    dword; if nonzero: count dword, items of 0xc0 + count*0x14), then
+    tail (128B stamps, status count, count*0x14 records).
+    """
+    children = []
+    end = len(body)
+
+    def dword():
+        nonlocal off
+        if off + 4 > end:
+            raise SavError('BT_HERO child record truncated')
+        value = struct.unpack_from('<i', body, off)[0]
+        off += 4
+        return value
+
+    def text():
+        nonlocal off
+        if off + 4 > end:
+            raise SavError('BT_HERO child string truncated')
+        (nbytes,) = struct.unpack_from('<I', body, off)
+        off += 4
+        if nbytes > end - off:
+            raise SavError('BT_HERO child string truncated')
+        out = bytes(body[off:off + nbytes])
+        off += nbytes
+        return out.decode('cp1251')
+
+    def skip(nbytes):
+        nonlocal off
+        if nbytes < 0 or off + nbytes > end:
+            raise SavError('BT_HERO child record truncated')
+        off += nbytes
+
+    def container():
+        if dword() == 0:
+            return
+        for _ in range(dword()):
+            skip(0xc0)
+            skip(dword() * 0x14)
+
+    while off < end:
+        name = text()
+        dword()
+        dword()
+        pair = (dword(), dword())
+        dword()
+        dword()
+        dword()
+        skip(0x20)
+        dword()
+        dword()
+        text()
+        dword()
+        dword()
+        dword()
+        dword()
+        text()
+        text()
+        dword()
+        skip(0x11c)
+        dword()
+        life = dword()
+        ep = dword()
+        ap = dword()
+        dword()
+        container()
+        container()
+        container()
+        skip(128)
+        scount = dword()
+        if scount < 0:
+            raise SavError('BT_HERO child status count negative')
+        skip(scount * 0x14)
+        children.append(SavedChildActor(name, pair, life, ep, ap))
+    return tuple(children)
 
 
 

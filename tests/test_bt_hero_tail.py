@@ -73,6 +73,42 @@ class TestBtHeroTail(unittest.TestCase):
     def test_slot1_children_span_positive(self):
         tail = load_hero_tail(read_world(1))
         self.assertGreater(tail.trailing_children_len, 0)
+        self.assertEqual(len(tail.children), 2)
+        zem, ghost = tail.children
+        self.assertEqual(zem.name, 'L2_1.P143_Zemfira')
+        self.assertEqual((zem.life, zem.ep), (44, 86))
+        self.assertEqual(ghost.name, 'L0.P357_Evil_Ghost')
+        self.assertEqual((ghost.life, ghost.ep), (99, 59))
+
+    def test_synthetic_child_exact(self):
+        def text(s):
+            b = s.encode('cp1251')
+            return struct.pack('<I', len(b)) + b
+        child = bytearray()
+        child += text('L2_1.P143_Zemfira')
+        child += struct.pack('<2i', 46, 2)
+        child += struct.pack('<2i', 70, 81)
+        child += struct.pack('<3i', 1, 2, 3)
+        child += bytes(0x20)
+        child += struct.pack('<2i', 4, 5)
+        child += text('')
+        child += struct.pack('<4i', 6, 7, 8, 9)
+        child += text('a.age')
+        child += text('party\\zemfira')
+        child += struct.pack('<i', 10)
+        child += bytes(0x11c)
+        child += struct.pack('<5i', 0, 44, 86, 0, 12)  # discard, LIFE, EP, AP, +0x1630
+        child += struct.pack('<4i', 1, 0, 0, 0)   # containers: (pres,count), absent, absent
+        child += bytes(128)
+        child += struct.pack('<i', 1)
+        child += struct.pack('<5i', 0, 3, 80, 14087, -1)
+        world = synthetic_world(children=bytes(child))
+        tail = load_hero_tail(world)
+        self.assertEqual(len(tail.children), 1)
+        got = tail.children[0]
+        self.assertEqual(got.name, 'L2_1.P143_Zemfira')
+        self.assertEqual(got.position_pair, (70, 81))
+        self.assertEqual((got.life, got.ep, got.ap), (44, 86, 0))
 
 
 if __name__ == '__main__':
