@@ -1,0 +1,7 @@
+{
+  "title": "Snapshot pair [0xc,0xd] via FUN_1201f5e0: computed pair (mod34) from sub-getters FUN_1201c3f4+FUN_1201aedc; identity partial",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/pairf5e0-20261214 (passed+posctrl), FUN_1201f5e0 head (34+ lines shown of body 1201f5e0-1201f79d)",
+  "finding": "Not a vtable pool-apply like eb00/ea7c: computes f6=FUN_1201c3f4(this,actor,itemid), f7=FUN_1201aedc(this,actor,itemid) (itemid via vtable+0x14 getter, -1 = none); branch iVar3==-1: outA=round(mod34(f6+f7)), outB=round(mod34(_DAT_12123efc*f6+f7)); item-present branch continues via vtable+0x28. Mod34 has no port name yet (known mods: 22 life,23 energy,27 AP,30 capacity,50/56 rating,51 crit). Remaining 5 snapshot pairs (f458/f2d0/f134/edfc/ef98) presumably same computed-pair family — identities open",
+  "status": "PARTIAL (structure+mod bound). OPEN: pair semantic names"
+}
