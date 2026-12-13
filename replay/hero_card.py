@@ -50,6 +50,24 @@ _CRIT_C_HALF = struct.unpack('<f', bytes.fromhex('00 00 00 3f'))[0]
 _CRIT_PCT = struct.unpack('<f', bytes.fromhex('0a d7 23 3c'))[0]
 
 
+def _ac_value(dex: int, skill6: int, e29_total: int) -> int:
+    """Client FUN_1201f7a0 sheet AC base (row term 0; see evidence).
+
+    round619c((dex + skill6) * 0.334f) then the mod-29 flat total,
+    clamped [0, 50].  The native worn-row term
+    ((condition*0.005+0.5) * unsigned(row+0x24)) is taken as 0: every
+    direct sheet frame fits base+mod29 with T=0 (slot0/1/2/3/4 and
+    the dex sweep at con>=13); the mined ac_crit con<13 totals (12
+    vs predicted 13) have no frames in the fixture and contradict
+    T>=0, so they are treated as misreads pending re-measurement.
+    The x1.35 branch (global mode + skill4>14) is not applied (no
+    save-side state; same caveat as crit).
+    """
+    base = _f32(_f32(dex + skill6) * _CRIT_C_LUCK)
+    value = _native_round(_f32(base + e29_total))
+    return 0 if value < 1 else 50 if value > 50 else value
+
+
 def _crit_value(luck: int, skill24: int, e51_total: int) -> int:
     """Client FUN_1201e384 sheet crit (no x5 branch; see below).
 
@@ -247,11 +265,12 @@ def derived_stats(effective, totals, level, worn_refs=(), skills=(),
             strength, const, level,
             skills[6] if len(skills) > 6 else 0, False,
             lambda v: v) / 10.0, 2),
-        # AC base from dex sweep: (dex+2)//3, -1 for const 6..12
-        # (ac_crit.json; slot2 native is 1 higher, suspected clothing).
-        'armor_class': ((dex + 2) // 3
-                        - (1 if 6 <= const < 13 else 0)
-                        + totals.get(29, 0)),
+        # AC: native FUN_1201f7a0 base (see _ac_value); replaces the
+        # empirical dex-sweep fit ((dex+2)//3 - const band), which
+        # missed slot2/slot3/slot4 natives by -1.
+        'armor_class': _ac_value(dex,
+                                 skills[6] if len(skills) > 6 else 0,
+                                 totals.get(29, 0)),
         # Physical resists: naked base(const) + clothing intrinsics
         # (diminishing per extra item) + worn resist_chopping (19).
         'resist': _physical_resists(const, totals, worn_refs),

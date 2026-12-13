@@ -105,7 +105,7 @@ class CardTests(unittest.TestCase):
             'effective_stats': (8, 8, 18, 13, 9, 7, 11),
             'derived_stats': {'life_max': 42, 'energy_max': 36,
                               'action_points_max': 30, 'capacity_max': 32.8,
-                              'armor_class': 5,
+                              'armor_class': 6,
                               'resist': {'crushing': 6, 'piercing': 5,
                                          'chopping': 4},
                               'magic_resist_base': 8,
