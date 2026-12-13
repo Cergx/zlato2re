@@ -1,0 +1,7 @@
+{
+  "title": "f40 filler resolved: spawn-record +0x214 is UNSET STACK on FUN_1403665c path (asm-verified, no write before FUN_14018990 call)",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 run runs/spawn3665c-list-20261214 (ListingAt FUN_1403665c, passed+posctrl): frame SUB ESP 0x5ac, record base [EBP-0x5ac]; zeroed fields +0x0/+0x108/+0x230/+0x348/+0x450; packed scalars +0x218(id)/+0x21c/+0x220=0/+0x224/+0x228/+0x22c; CALL FUN_14018990 at 14036727 — no store to [EBP-0x398] (record+0x214) and no string copy into record+0x10c anywhere in the wrapper listing",
+  "finding": "record+0x214 ([EBP-0x398]) and the res_name buffer (+0x10c, only its first byte zeroed) are unset stack on this spawn path. Fresh-spawn actor+0x40 therefore inherits indeterminate stack dword natively; deterministic 46/49 values in saves arrive via the stream loader path (FUN_1401e758 overwrites from file). Supersedes both candidates in evidence/f40-filler-narrowed-20261214.json: NOT a dropped string copy — the asm has no such call",
+  "status": "PROVEN_STATIC (verified listing). OPEN minor: FUN_14018990 res_name source on this path (empty-buffer lookup observed)"
+}
