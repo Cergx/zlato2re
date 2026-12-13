@@ -1,0 +1,7 @@
+{
+  "title": "Resist modifier approximation exact on all saves: zero worn rows with effects 19/20/21 (mod 0x13/0x14/0x15) in any slot",
+  "date": "2026-12-14",
+  "sources": "Offline in-session: replay/hero_card.hero_card per work slot0-9 worn records x _template_rows census",
+  "result": "slot0 worn0, slot1 worn10, slot2 worn7, slot3 worn4, slot4 worn2, slot5 worn4, slot6 worn4, slot7-9 worn0 — resist-mod template rows (effects 19/20/21) count = 0 in every slot. hero_card._physical_resists flat-total approximation therefore exact for all shipped saves; SET/PCT harvest channels unreachable from save-derived worn sets (generated-item specials remain the only theoretical source)",
+  "status": "PROVEN_OFFLINE (10-slot census). Audit-map AC/resist P narrowed to generated-item channel only"
+}
