@@ -1,0 +1,8 @@
+{
+  "title": "L3_3 sublevel walk edges admitted (l3_3_3/4/5 stored-cell); l3_3_1 excluded (destination entry footprint blocked)",
+  "date": "2026-12-14",
+  "changes": "replay/placed_terminal.py WALK_EDGE_DESTINATIONS + ('l3_3','tg_exit_L3_3_3.scr','l3_3_3') + ('l3_3','tg_exit_L3_3_4.scr','l3_3_4') + ('l3_3','tg_exit_L3_3_5.scr','l3_3_5'). tests/test_walk_edge_l33_sub.py (2 tests, 3 drive subTests) + FLOORS 2",
+  "census": "Offline from walker (1890,346) on l3_3: all four goals centers unblocked; domains asset 9/11/8/29 anchors 23/11/16/17 all unblocked. Drives: l3_3_3/l3_3_4/l3_3_5 arrive clean; l3_3_1 refuses 'destination entry L3_3_1_e_L3_3 has a blocked/out-of-frame debug footprint' (destination-side, admission reverted)",
+  "verification": "After last behavior edit: tests.test_walk_edge_l33_sub + test_walk_edge_l33_l32 + test_c474_terminal = 5 tests OK (FLOORS registry corrected after; no behavior change)",
+  "status": "PROVEN_LIVE_TERMINAL (3 legs) + NEGATIVE_RECORDED (l3_3_1 destination-side)"
+}
