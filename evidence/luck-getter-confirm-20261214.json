@@ -1,0 +1,7 @@
+{
+  "title": "FUN_12020400 bound as LUCK getter: crit getter coefficient chain 0.334/0.667/0.5 file-proven; low-life x5 branch already port-documented",
+  "date": "2026-12-14",
+  "sources": "Saved verified cli_p decomp runs/crit1201-20261214 (FUN_1201e384); Client.dll f32 reads RVA 0x123e20=0.15, 0x123e24=0.5, 0x123e28=0.334, 0x123e2c=0.667; port replay/hero_card.py:75-98 _crit_value",
+  "finding": "Crit: round(mod51((FUN_12020400*0.334 + skill24*0.667)*0.5)) clamp[0,10] — FUN_12020400 term matches port luck coefficient exactly, confirming mod12/+0x68 getter = LUCK (upgrades PROBABLE in evidence/stat-cache-map-20261214.json). Low-life branch (settings gate + flags&0x44 + LIFE<15%*max -> x5, const 0.15) already documented/ported-as-omitted in hero_card with save evidence (slot1 crit 4 not 20). DEX/PERC (mod9/mod8) remain probable by cache position",
+  "status": "PROVEN_STATIC (crit chain) + PROVEN_OFFLINE (constants)"
+}
