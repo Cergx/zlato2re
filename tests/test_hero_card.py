@@ -8,8 +8,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from automation.host_paths import resolve_host_path
 from save_reader import load_world
-from replay.hero_card import (derived_stats, effective_stats, effect_totals,
-                              worn_bonuses, hero_card)
+from replay.hero_card import (_crit_value, derived_stats, effective_stats,
+                              effect_totals, worn_bonuses, hero_card)
 
 
 def card_of(slot):
@@ -90,8 +90,9 @@ class CardTests(unittest.TestCase):
                      (17, 236, 1), (15, 76, 1))})
 
 
-    # Slot3 (Cergx lv8): formula outputs pinned; crit native 4 vs 1 -
-    # hero-intrinsic deviations (heroes_deviations.json). LIFE now
+    # Slot3 (Cergx lv8): formula outputs pinned; crit is the native
+    # FUN_1201e384 value 4 (heroes_deviations.json +3 deviation of the
+    # old empirical fit, now explained by skill24). LIFE now
     # uses the native c304 bound and matches the native 42 (was 38
     # under the empirical fit). Damage, accuracy 79 and AC-adjacent
     # fields match native sheet reads. Native resist (10,14,10) vs
@@ -116,12 +117,24 @@ class CardTests(unittest.TestCase):
             'weapon_damage': {'reference': 742, 'active': True,
                               'crushing': (17, 20), 'piercing': (14, 29),
                               'chopping': (14, 17), 'accuracy': 79},
-            'crit_chance': 1,
+            'crit_chance': 4,
             'effect_totals': {54: 3},
             'worn_bonuses': {},
             'grid': (85, 74),
             'date': (1124, 8, 6), 'time': (14, 54), 'combat': False,
             'worn': ((11, 249, 1), (14, 371, 1), (5, 742, 1), (8, 918, 20))})
+
+
+    def test_crit_native_formula(self):
+        # FUN_1201e384: gate skill24==0 -> 0; slot1/slot2/slot3 inputs
+        # (luck 11, skill24 5) -> 4 (slot1 with e51 percent +3 also 4);
+        # luck sweep points from crit_word13.json (skill24 5, e51 +3).
+        self.assertEqual(_crit_value(11, 0, 0), 0)
+        self.assertEqual(_crit_value(11, 5, 0), 4)
+        self.assertEqual(_crit_value(11, 5, 3), 4)
+        self.assertEqual(_crit_value(3, 5, 3), 2)
+        self.assertEqual(_crit_value(27, 5, 3), 6)
+        self.assertEqual(card_of('slot2.sav')['crit_chance'], 4)
 
 
 class EffectiveStatsTests(unittest.TestCase):

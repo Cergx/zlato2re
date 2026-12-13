@@ -262,7 +262,7 @@ FLOORS = {
     'test_c463_l33_persistence.py': 1,
     'test_c464_t38_roundtrip.py': 1,
     'test_c415_held_load_repair.py': 1,
-    'test_hero_card.py': 8,
+    'test_hero_card.py': 9,
     'test_combat_sim.py': 12,
     'test_terminal_legs_l13.py': 9,
     'test_spells.py': 4,

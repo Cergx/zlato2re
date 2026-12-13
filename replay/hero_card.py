@@ -26,11 +26,55 @@ from __future__ import annotations
 from replay.alt_factor import (ap_value, capacity_value, encumbrance_term,
                                magic_resist_value, pool_bound_c304,
                                pool_bound_c3b0)
+import struct
+
 from replay.hero_core import parse_hero_core
 from replay.save_info import current_date, is_combat_save, parse_bt_info, save_time
 from replay.item_stats import load_item_stats
 from replay.save_reader import load_hero_worn, load_hero_worn_mods
 from replay.xp_level import xp_to_level
+
+
+def _f32(value: float) -> float:
+    return struct.unpack('<f', struct.pack('<f', value))[0]
+
+
+def _native_round(value: float) -> int:
+    return int(_f32(value + (0.5 if value > 0 else -0.5)))
+
+
+# Client FUN_1201e384 crit constants (DAT_12123e24/e28/e2c, f32).
+_CRIT_C_LUCK = struct.unpack('<f', bytes.fromhex('0c 02 ab 3e'))[0]
+_CRIT_C_SKILL = struct.unpack('<f', bytes.fromhex('83 c0 2a 3f'))[0]
+_CRIT_C_HALF = struct.unpack('<f', bytes.fromhex('00 00 00 3f'))[0]
+_CRIT_PCT = struct.unpack('<f', bytes.fromhex('0a d7 23 3c'))[0]
+
+
+def _crit_value(luck: int, skill24: int, e51_total: int) -> int:
+    """Client FUN_1201e384 sheet crit (no x5 branch; see below).
+
+    Gate: fab4 type-24 sum zero -> 0.  Base
+    round619c((luck*0.334f + skill24*0.667f) * 0.5f) with the mod-51
+    percent term from the e51 total (percent reading verified by the
+    luck sweep: flat +3 would give 9 at luck 27, observed 6; slot1's
+    e51 template row flags=129 is percent).  Clamp: <1 -> 0, >9 -> 10.
+    skill24 is the sheet skill (bonus bank excluded: slot1's +40
+    type-24 template row would clamp crit to 10, native is 4).
+    The native x5 branch (global mode + flags&0x44 + LIFE<15% max,
+    const 0.15f) is not applied: no save-side state for it, and the
+    slot1 combat save reads 4, not 20.  Slot4 anomaly: sheet skill24
+    is 0 (gate -> 0) but crit_strip.json recorded 5% live -- that
+    fixture's hero provenance is unverified (capture has no variant
+    record); documented deviation, same class as before.
+    """
+    if skill24 == 0:
+        return 0
+    base = _f32(_f32(_f32(luck * _CRIT_C_LUCK)
+                     + _f32(skill24 * _CRIT_C_SKILL)) * _CRIT_C_HALF)
+    if e51_total:
+        base = _f32(base + _f32(_f32(e51_total * _CRIT_PCT) * base))
+    value = _native_round(base)
+    return 0 if value < 1 else 10 if value > 9 else value
 
 
 # effect -> sheet-order stat index (str, const, dex, attn, int, wis, luck);
@@ -353,11 +397,12 @@ def hero_card(world: bytes) -> dict:
     level = xp_to_level(core['xp'])
     worn = load_hero_worn(world)
     weapon = weapon_damage(worn, totals, core['skills'], effective, level)
-    # Crit: armed base 1 + worn effect 51 + luck term clamped [-2,2]
-    # (crit_word13.json; slot2 native deviates, see ac_crit.json).
-    luck_term = max(-2, min(2, (effective[6] - 11) // 4))
-    crit = max(0, (1 if weapon and weapon['active'] else 0)
-               + totals.get(51, 0) + luck_term)
+    # Crit: native Client FUN_1201e384 formula (see _crit_value);
+    # replaces the empirical armed+e51+luck fit, which missed the
+    # slot2/slot3 natives by -3 (heroes_deviations.json).
+    crit = _crit_value(effective[6],
+                       core['skills'][24] if len(core['skills']) > 24 else 0,
+                       totals.get(51, 0))
     return {
         'name': name,
         'level': level,
