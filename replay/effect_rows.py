@@ -199,6 +199,98 @@ def status_append(records, capacity, record):
     return records
 
 
+def status_remove_at(records, index):
+    """FUN_1401798c: remove the record at index, shifting left.
+
+    No-op when index is out of range. The native leaves the
+    vacated tail slot's bytes in place (count at +0x14f4 drops);
+    the port returns a fresh list without the record.
+    """
+    if 0 <= index < len(records):
+        return [*records[:index], *records[index + 1:]]
+    return list(records)
+
+
+def has_silence(records):
+    """FUN_14016b94: True when any record's field0 is 0x49.
+
+    Field0 is the IDSPEC id (registration FUN_0041fd20), so 0x49 is
+    IDSPEC_SILENCE — the cast-blocking status check.
+    """
+    return any(record[0] == 0x49 for record in records)
+
+
+def tick_poison(records, elapsed, addon_global):
+    """FUN_1401757c record loop: field0==0 (IDSPEC_POISON_DMG)
+    records tick as a damage pool.
+
+    Per record: field1 is the remaining damage pool. In decrement
+    mode (global add-on off, or record flags field2 & 0x10 clear)
+    taken = min(field1, elapsed) is subtracted from field1 and
+    accumulated; in multiplicative mode (add-on on and flags&0x10)
+    accumulated += field1 * elapsed with field1 unchanged. Records
+    with field0 == 0 and field1 <= 0 then expire (removed, order
+    preserved). Returns (records, damage); the caller applies
+    damage through the FUN_14019674 set_life setter as
+    LIFE - damage when damage > 0 (native subtracts from +0x14fc).
+    """
+    damage = 0
+    out = []
+    for record in records:
+        rec = list(record)
+        if rec[0] == 0:
+            if not addon_global or (rec[2] & 0x10) == 0:
+                taken = rec[1] if rec[1] < elapsed else elapsed
+                rec[1] -= taken
+                damage += taken
+            else:
+                damage += rec[1] * elapsed
+        out.append(tuple(rec))
+    out = [rec for rec in out if not (rec[0] == 0 and rec[1] <= 0)]
+    return out, damage
+
+
+def tick_elapsed(f0, f2, f3, f4, rate):
+    """FUN_1401757c elapsed: (((f0*24 + f2)*60 + f3)*60 + f4)/rate.
+
+    f0/f2/f3/f4 are the time-diff struct fields the native passes
+    through its vcall+4 diff (semantics of those slots not fully
+    bound); rate is the global DAT_1407fbdc+0x8c divisor clamped
+    to >= 1. C-style truncation toward zero.
+    """
+    if rate < 1:
+        rate = 1
+    total = ((f0 * 0x18 + f2) * 0x3C + f3) * 0x3C + f4
+    quotient = abs(total) // rate
+    return quotient if total >= 0 else -quotient
+
+
+def tick_timed_durations(records, elapsed):
+    """FUN_1405719c record loop (duration part only): records with
+    flags field2 & 0x10 carry a packed duration in field3.
+
+    Packed form: seconds_total = (field3 >> 8 & 0xff) +
+    (field3 & 0xff) * 60 (high byte seconds, low byte minutes).
+    While elapsed < duration the field is decremented and
+    repacked; on expiry the record is removed (FUN_1401798c).
+    Pool application while such records are active lives in the
+    elided remainder of FUN_1405719c and is not modeled here.
+    """
+    out = []
+    for record in records:
+        rec = list(record)
+        if rec[2] & 0x10:
+            duration = (rec[3] >> 8 & 0xFF) + (rec[3] & 0xFF) * 0x3C
+            if elapsed < duration:
+                left = duration - elapsed
+                rec[3] = (left % 0x3C) * 0x100 | (left // 0x3C)
+                out.append(tuple(rec))
+            # else: expired, dropped
+        else:
+            out.append(tuple(rec))
+    return out
+
+
 def tail_out_value(effect_id, damage, *, addon=False, draw_rng=None):
     """caseD_3 *param_5 selection after the damage computation.
 

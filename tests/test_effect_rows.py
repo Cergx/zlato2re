@@ -11,6 +11,8 @@ from replay.effect_rows import (entry_allowed, expand_amount,
                                 resist_roll, row_damage,
                                 physical_resist_pct, immunity_resist_pct,
                                 immunity_factor_pct, status_append,
+                                status_remove_at, has_silence, tick_poison,
+                                tick_elapsed, tick_timed_durations,
                                 tail_out_value, summon_case, status_clear,
                                 global_flag_case, effect_battery,
                                 spawn_search, grid_spawn_probe,
@@ -262,6 +264,57 @@ class EffectRowsTests(TestCase):
             row_damage(0, 10, 0x40, 0, addon=True, effect_id=0x27,
                        attacker_skill3=15, draw_rng=0),
             10)
+
+    def test_status_remove_at(self):
+        recs = [(0, 1, 2, 3, 4), (5, 6, 7, 8, 9), (10, 11, 12, 13, 14)]
+        self.assertEqual(status_remove_at(recs, 1), [recs[0], recs[2]])
+        self.assertEqual(status_remove_at(recs, 3), recs)
+        self.assertEqual(status_remove_at(recs, -1), recs)
+
+    def test_has_silence(self):
+        self.assertTrue(has_silence([(0x49, 1, 2, 3, 4)]))
+        self.assertFalse(has_silence([(0x48, 1, 2, 3, 4), (0, 9, 9, 9, 9)]))
+        self.assertFalse(has_silence([]))
+
+    def test_tick_poison_decrement_and_expiry(self):
+        # field0==0 records tick down by elapsed (taken capped by
+        # the remaining pool); expired records are removed and
+        # other ids are untouched regardless of pool.
+        recs = [(0, 10, 0x50, 8, -1), (0x21, 7, 0, 0, 0),
+                (0, 3, 0x50, 8, -1)]
+        out, damage = tick_poison(recs, 4, False)
+        self.assertEqual(damage, 7)
+        self.assertEqual(out, [(0, 6, 0x50, 8, -1), (0x21, 7, 0, 0, 0)])
+        # Exact exhaustion removes the record.
+        out, damage = tick_poison([(0, 4, 0, 0, 0)], 4, False)
+        self.assertEqual((out, damage), ([], 4))
+
+    def test_tick_poison_multiplicative_addon(self):
+        # Add-on on + flags&0x10: damage += pool * elapsed, pool
+        # unchanged (record survives); flags&0x10 clear decrements.
+        recs = [(0, 10, 0x50, 8, -1), (0, 5, 0x40, 8, -1)]
+        out, damage = tick_poison(recs, 3, True)
+        self.assertEqual(damage, 10 * 3 + 3)
+        self.assertEqual(out, [(0, 10, 0x50, 8, -1), (0, 2, 0x40, 8, -1)])
+
+    def test_tick_elapsed(self):
+        # (((1*24 + 2)*60 + 3)*60 + 4) / 2 = 93784/2.
+        self.assertEqual(tick_elapsed(1, 2, 3, 4, 2), 46892)
+        self.assertEqual(tick_elapsed(1, 2, 3, 4, 0), 93784)
+        self.assertEqual(tick_elapsed(0, 0, 0, 5, 2), 2)
+
+    def test_tick_timed_durations(self):
+        # Packed duration 90s: high=30 (sec), low=1 (min).
+        packed = (30 << 8) | 1
+        recs = [(0x1B, -1, 0x50, packed, -1), (0, 5, 0x40, packed, -1)]
+        out = tick_timed_durations(recs, 80)
+        # 90-80=10s left repacked (10%60)<<8 | 0 = 2560; flags&0x10
+        # clear record untouched.
+        self.assertEqual(out, [(0x1B, -1, 0x50, 2560, -1),
+                               (0, 5, 0x40, packed, -1)])
+        # elapsed >= duration expires the flagged record.
+        self.assertEqual(tick_timed_durations(recs, 90),
+                         [(0, 5, 0x40, packed, -1)])
 
 
 if __name__ == '__main__':
