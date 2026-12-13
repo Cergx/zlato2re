@@ -79,7 +79,16 @@ def read_native_l1_3_state(path, expected_sha256=None):
         raise ValueError('native save lacks required variable(s): %s'
                          % ', '.join(missing))
     life = save_reader.load_hero_root_state(world).current_life
-    life_regen = LifeRegen.from_sheet(read_hero_sheet(world), life=life)
+    # Equipment modifier rows feed the native c304 maximum-LIFE bound
+    # (identity rows would cap an equipped hero at 63 instead of the
+    # live-observed 80 for slot1; the admitted L1_3 hero is naked, 21
+    # either way). Same slice adapter the combat model uses.
+    from replay.slice_inputs import applicable_for, hero_slice_inputs
+    slice_inputs = hero_slice_inputs(raw)
+    life_regen = LifeRegen.from_sheet(
+        read_hero_sheet(world), life=life,
+        modifier_rows=slice_inputs['modifier_rows'],
+        applicable=applicable_for(slice_inputs))
     wallet = save_reader.load_hero_wallet(world)
     if declared['Kotar_povtor'][0] != 1.0:
         raise ValueError('native save lacks the supported Kotar closed-initial phase')

@@ -126,6 +126,18 @@ class LifeRegen:
         return cls(dwords[CONSTITUTION_DWORD], dwords[SKILL20_DWORD],
                    life=life, maximum_life=maximum_life)
 
+    def __eq__(self, other):
+        if not isinstance(other, LifeRegen):
+            return NotImplemented
+        return (self.constitution, self.skill20, self.life,
+                self.maximum_life, self.credit) == \
+            (other.constitution, other.skill20, other.life,
+             other.maximum_life, other.credit)
+
+    def __hash__(self):
+        return hash((self.constitution, self.skill20, self.life,
+                     self.maximum_life, self.credit))
+
     def interval(self):
         return regen_interval_seconds(self.constitution, self.skill20)
 
