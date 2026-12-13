@@ -299,20 +299,42 @@ FLOORS = {
 
 
 if __name__ == '__main__':
-    only = [arg for arg in sys.argv[1:] if not arg.startswith('-')]
+    argv = []
+    jobs = int(os.environ.get('ZLATO2RE_RUN_ALL_JOBS') or 1)
+    i = 1
+    while i < len(sys.argv):
+        arg = sys.argv[i]
+        if arg.startswith('--jobs='):
+            jobs = int(arg.split('=', 1)[1])
+        elif arg == '--jobs' and i + 1 < len(sys.argv):
+            i += 1
+            jobs = int(sys.argv[i])
+        else:
+            argv.append(arg)
+        i += 1
+    only = [arg for arg in argv if not arg.startswith('-')]
     after = ''
-    for arg in sys.argv[1:]:
+    for arg in argv:
         if arg.startswith('--after='):
             after = arg.split('=', 1)[1]
     picked = [f for f in FILES
               if (not only or any(part in f for part in only))
               and f > after]
+    if jobs > 1 and len(picked) > 1:
+        # Per-file subprocesses are independent; run them concurrently
+        # but report in the original picked order. Default stays 1
+        # (sequential) because some suites share fixed fixture paths
+        # under runs/ and concurrent writers are not audited file by file.
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            results = list(pool.map(run, picked))
+    else:
+        results = [run(f) for f in picked]
     total = 0
     total_skipped = 0
     skipped_files = []
     bad = []
-    for f in picked:
-        n, ok, out, skipped = run(f)
+    for f, (n, ok, out, skipped) in zip(picked, results):
         total += n
         total_skipped += skipped
         if skipped:
