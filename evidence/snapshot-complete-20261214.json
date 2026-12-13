@@ -1,0 +1,8 @@
+{
+  "title": "Snapshot map COMPLETE [0x00..0x2d]: attn-checks [0x2a..0x2d] mods42-45; all 46 slots bound",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p runs runs/single4-121fc6-20261214, runs/single4-121fd8-20261214, runs/single4-121fdb-20261214, runs/single4-121fe58-20261214 (complete bodies, passed+posctrl); builder runs/sheet1205-20261214",
+  "singles": "fc60[0x2a]: PERC+skill0+skill17 mod42; fd08[0x2b]: skill1 mod43; fdb0[0x2c]: skill2 mod44; fe58[0x2d]: skill3 mod45; all +20 if settings&skillK>14, clamp[0,90] (prediction of mods 44/45/48/49 wrong on ids, family/skills right)",
+  "map": "Full snapshot FUN_1205e0cc: [0..6] stats STR/CON/mod9DEX/mod8PERC/WIS/INT/mod12LUCK getters; [7,8] LIFE pair eb00; [9,10] EP pair ea7c; [0xb] AP ecd8; [0xc..0x11] damage pairs mod34/35/33; [0x12..0x17] effect-row pairs; [0x18] combat rating e660; [0x19] crit e384; [0x1a] mod29 f7a0; [0x1b] e92c second-out; [0x1c..0x1e] physical resists; [0x1f..0x21] resist trio; [0x22..0x27] WIS checks mods13-18; [0x28..0x2d] PERC checks mods42-47",
+  "status": "PROVEN_STATIC (all slots)"
+}
