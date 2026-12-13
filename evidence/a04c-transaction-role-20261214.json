@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1404a04c scoped: item-transaction processor (639 lines, 12x1024B text buffers); reputation decrement is step at lines 580-581",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 run runs/pctdec-20261214 (passed+posctrl), FUN_1404a04c body 1404a04c-1404b0bc",
+  "finding": "String anchors: 'Error: Undefined item transaction' (s_Error___Undefined_item_transacti_140920b4) + unused-element warning. Callees include FUN_1400aa18 (reputation setter, dispatcher-bound) and FUN_1400cc0c (reputation getter): line580-581 read reputation then write back (value-1) — the percent-channel 'decrement' is a reputation step inside transaction processing, not a standalone decay tick. 25 distinct callees, self-recursive. Full transaction semantics deferred (large); port trade paths already functional — native reference for per-transaction reputation -1 effect",
+  "status": "SCOPED (role+key step bound). OPEN: full transaction semantics (639-line body)"
+}
