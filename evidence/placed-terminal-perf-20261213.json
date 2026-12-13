@@ -1,0 +1,37 @@
+{
+  "task": "P1#6 placed_terminal subprocess perf: shared Pak data across children (digest-keyed temp cache) -- 496s -> target <120s",
+  "baseline_2026-12-13": "tests/test_placed_terminal.py: 219 tests OK in 498.1s (matches audit 496s)",
+  "hotspots_profiled": [
+    "packaged_item_grants census: every session construction decoded all 555 dialogue .cs graphs (1.78s of 2.8s profiled construct); in-process memo existed but subprocess children re-paid it",
+    "level_person_names: no cache at all, re-parsed 522 level .sef files per snapshot (~0.55s x2 calls)",
+    "Pak.__init__ re-read whole archives per construction (levels.pak 402MB; snapshot + session + _levels_pak each built fresh Pak objects)",
+    "scene_render.load_scene rebuilt per journey panel prepare (17 calls / 7.4s cum in one panel child)",
+    "csx.decode re-decoded the same lightmaps (226 calls / 4.5s tottime in one child)",
+    "travel.load_exits full .sef sweep per call (32 calls / 1.9s cum in one child)",
+    "tests: four panel tests each spawned the c361 debt-panel child (~7-13s each) producing byte-identical fixtures"
+  ],
+  "changes": [
+    "replay/pak_reader.py: shared_pak(path) process-wide instance cache keyed (realpath,size,mtime_ns); ZLATO2RE_DISABLE_PAK_CACHE bypass; _ReloadingPak untouched",
+    "replay/dialogue_entry.py: digest-keyed temp-dir cache (%TEMP%/zlato2re-pak-cache/<kind>-<sha256>.json, stamp revalidated) for packaged_item_grants and level_person_names; in-process memo added for level_person_names with copy-on-return",
+    "replay/placed_session.py + dialogue_entry snapshots: hot Pak constructions switched to shared_pak",
+    "replay/scene_render.py: load_scene memoized for real Pak instances only (identity key, references held, cap 8); fault wrappers bypass via isinstance guard",
+    "replay/csx.py: decode memoized by (sha256(data), side-effect flag), cap 64",
+    "replay/sef_text.py: parse_persons memoized by content hash, copy-on-return, cap 1024",
+    "replay/travel.py: load_exits memoized by pak identity (cap 4); _levels_pak default via shared_pak",
+    "tests/test_placed_terminal.py: _c361_earned_fixture() generates the c361 production once per code digest (child + driven replay modules), asserts the pinned checkpoint sha256 on every use, copies into each consumer's temp dir; the producing test itself still spawns the child directly"
+  ],
+  "results_2026-12-13": {
+    "after_grants_names_cache": "340.1s / 219 OK",
+    "after_shared_pak": "205.2s / 219 OK",
+    "after_scene_csx_exits_persons_memo": "132.9s / 219 OK",
+    "after_c361_fixture_sharing": "110.7s / 219 OK (target <120s met)",
+    "panel_child_c361": "20.9s profiled -> 7.2s wall",
+    "top4_panel_tests_sum": "84s -> 24.8s",
+    "regressions": "test_travel 9 OK, test_scene_geometry 6 OK, test_compositor 6 OK, test_placed_travel_script 11 OK, pak_reader self-check OK"
+  },
+  "semantics_preserved": [
+    "cache keys are content stamps (path+size+mtime_ns or sha256 of bytes/code); mutated fault copies at other paths miss",
+    "_ReloadingPak fault injection still re-reads per access in placed_terminal and bypasses shared_pak/load_scene caches",
+    "mutable results are copy-on-return (person names dict, parse_persons records); csx Csx and Scene are read-only for all found consumers (no external mutation sites)"
+  ]
+}

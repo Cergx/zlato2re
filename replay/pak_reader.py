@@ -77,6 +77,34 @@ def extract(data, entry):
     return out
 
 
+_SHARED_PAKS = {}
+
+
+def shared_pak(path):
+    """Process-wide Pak instance cache keyed by (realpath, size, mtime_ns).
+
+    Session construction otherwise re-reads the full archive (levels.pak
+    is 402 MB) on every instance. Fault injection uses _ReloadingPak,
+    which bypasses this helper and still re-reads per access.
+    """
+    import os
+    if os.environ.get('ZLATO2RE_DISABLE_PAK_CACHE'):
+        return Pak(path)
+    try:
+        st = os.stat(path)
+        key = (os.path.realpath(path), st.st_size, st.st_mtime_ns)
+    except Exception:
+        return Pak(path)
+    cached = _SHARED_PAKS.get(key)
+    if cached is not None:
+        return cached
+    if len(_SHARED_PAKS) >= 8:
+        _SHARED_PAKS.clear()
+    pak = Pak(path)
+    _SHARED_PAKS[key] = pak
+    return pak
+
+
 class Pak:
     def __init__(self, path):
         self.path = path

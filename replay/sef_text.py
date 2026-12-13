@@ -44,7 +44,24 @@ def strip_comments(text):
     return out
 
 
+_PARSE_PERSONS_CACHE = {}
+
+
 def parse_persons(text):
+    """Memoized parse; copies protect cached records from mutation."""
+    import hashlib
+    key = hashlib.sha256(text.encode('utf-8', 'replace')).digest()
+    cached = _PARSE_PERSONS_CACHE.get(key)
+    if cached is not None:
+        return [dict(p) for p in cached]
+    result = _parse_persons_uncached(text)
+    if len(_PARSE_PERSONS_CACHE) >= 1024:
+        _PARSE_PERSONS_CACHE.clear()
+    _PARSE_PERSONS_CACHE[key] = result
+    return [dict(p) for p in result]
+
+
+def _parse_persons_uncached(text):
     """[(person dict, ...)] from a .sef body.
 
     A person block is: name: "<resource>" { key value ... }. Keys are read as

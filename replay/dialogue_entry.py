@@ -221,6 +221,65 @@ RS_PERSON_ADD_ITEM = 0x05000004
 
 
 _GRANTS_CACHE = {}
+_PERSON_NAMES_CACHE = {}
+
+
+def _cache_stamp(key):
+    return {'kind': key[0], 'path': key[1] if len(key) > 1 else None,
+            'size': key[2] if len(key) > 2 else None,
+            'mtime_ns': key[3] if len(key) > 3 else None}
+
+
+def _pak_cache_file(key, kind):
+    """Digest-keyed temp cache file shared across child processes.
+
+    Children spawn fresh interpreters per acceptance run and would
+    otherwise re-census every packaged script and re-parse every
+    level .sef; the pak files are immutable inputs, and the stamp
+    (realpath+size+mtime_ns) is revalidated on load, so a mutated or
+    fault-injected copy at another path simply misses.
+    """
+    import hashlib
+    import os
+    import tempfile
+    if os.environ.get('ZLATO2RE_DISABLE_PAK_CACHE'):
+        return None
+    digest = hashlib.sha256(
+        ('%s:%r' % (kind, key)).encode('utf-8')).hexdigest()
+    return os.path.join(tempfile.gettempdir(), 'zlato2re-pak-cache',
+                        '%s-%s.json' % (kind, digest))
+
+
+def _pak_cache_load(key, kind):
+    path = _pak_cache_file(key, kind)
+    if path is None:
+        return None
+    try:
+        import json
+        with open(path, encoding='utf-8') as stream:
+            document = json.load(stream)
+        if document.get('stamp') != _cache_stamp(key):
+            return None
+        return document['payload']
+    except Exception:
+        return None
+
+
+def _pak_cache_store(key, kind, payload):
+    path = _pak_cache_file(key, kind)
+    if path is None:
+        return
+    try:
+        import json
+        import os
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp = path + '.tmp%d' % os.getpid()
+        with open(tmp, 'w', encoding='utf-8') as stream:
+            json.dump({'stamp': _cache_stamp(key), 'payload': payload},
+                      stream, ensure_ascii=False)
+        os.replace(tmp, path)
+    except Exception:
+        pass
 
 
 def _pak_cache_key(pak):
@@ -245,7 +304,13 @@ def packaged_item_grants(pak_scripts):
         return _GRANTS_CACHE[key]
     if len(_GRANTS_CACHE) >= 4:
         _GRANTS_CACHE.clear()
+    cached = _pak_cache_load(key, 'grants')
+    if cached is not None:
+        result = set(map(tuple, cached))
+        _GRANTS_CACHE[key] = result
+        return result
     result = _packaged_item_grants_uncached(pak_scripts)
+    _pak_cache_store(key, 'grants', sorted(map(list, result)))
     _GRANTS_CACHE[key] = result
     return result
 
@@ -484,6 +549,18 @@ def level_person_names(pak_levels, levels=None):
     """
     from sef_text import level_inhabitants
 
+    key = (_pak_cache_key(pak_levels),
+           None if levels is None else frozenset(levels))
+    if key in _PERSON_NAMES_CACHE:
+        return dict(_PERSON_NAMES_CACHE[key])
+    cached = _pak_cache_load(key, 'person-names')
+    if cached is not None:
+        names = {level: frozenset(members)
+                 for level, members in cached.items()}
+        if len(_PERSON_NAMES_CACHE) >= 4:
+            _PERSON_NAMES_CACHE.clear()
+        _PERSON_NAMES_CACHE[key] = names
+        return dict(names)
     names = {}
     for member in pak_levels.by_name:
         if not member.lower().endswith('.sef'):
@@ -497,7 +574,13 @@ def level_person_names(pak_levels, levels=None):
         except Exception:
             continue
         names[level.upper()] = frozenset(row[0].upper() for row in rows)
-    return names
+    _pak_cache_store(key, 'person-names',
+                     {level: sorted(members)
+                      for level, members in names.items()})
+    if len(_PERSON_NAMES_CACHE) >= 4:
+        _PERSON_NAMES_CACHE.clear()
+    _PERSON_NAMES_CACHE[key] = names
+    return dict(names)
 
 
 def person_script_member(person_id):
@@ -730,7 +813,7 @@ def configured_source_snapshot(area_key='L3_1', day_night=None,
     import json
     from save_browser import configured_save_slots
     from save_reader import load_vars
-    from pak_reader import Pak
+    from pak_reader import Pak, shared_pak
 
     import os
     fault = os.environ.get('ZLATO2RE_TEST_SOURCE_FAULT')
@@ -759,7 +842,7 @@ def configured_source_snapshot(area_key='L3_1', day_night=None,
     _magic, world = _load_world(payload)
     pak_root = resolve_host_path('pak_data_dir', must_exist=True)
     rows = load_vars(world)[1]
-    counts = hero_item_counts(world, Pak(str(pak_root / 'sdb.pak')))
+    counts = hero_item_counts(world, shared_pak(str(pak_root / 'sdb.pak')))
     if days_from_beginning is None or day_night is None:
         from date_epoch import _days_from_civil, day_night as _day_night
         from save_reader import load_info_clock
@@ -772,9 +855,9 @@ def configured_source_snapshot(area_key='L3_1', day_night=None,
     session = {
             'hero_sheet_parameters': hero_parameters(world),
             'item_grants': packaged_item_grants(
-                Pak(str(pak_root / 'scripts.pak'))),
+                shared_pak(str(pak_root / 'scripts.pak'))),
             'level_persons': level_person_names(
-                Pak(str(pak_root / 'levels.pak'))),
+                shared_pak(str(pak_root / 'levels.pak'))),
             'dialog_enabled': {2: 100.0},
         'day_night': day_night,
         'days_from_beginning': days_from_beginning,
@@ -816,7 +899,7 @@ def configured_session_inputs(area_key='RL_5', day_night=None,
     cannot silently fall back to refusals the port has already solved.
     """
     from save_browser import configured_save_slots
-    from pak_reader import Pak
+    from pak_reader import Pak, shared_pak
 
     matches = [slot for slot in configured_save_slots()
                if slot.saved_area_key == area_key]
@@ -839,8 +922,8 @@ def configured_session_inputs(area_key='RL_5', day_night=None,
             day_night = _day_night(_clock[4], _clock[5], _clock[6])
     return {
         'hero_sheet_parameters': hero_parameters(world),
-        'item_grants': packaged_item_grants(Pak(str(pak_root / 'scripts.pak'))),
-        'level_persons': level_person_names(Pak(str(pak_root / 'levels.pak'))),
+        'item_grants': packaged_item_grants(shared_pak(str(pak_root / 'scripts.pak'))),
+        'level_persons': level_person_names(shared_pak(str(pak_root / 'levels.pak'))),
         'dialog_enabled': {2: 100.0},
         'day_night': day_night,
         'days_from_beginning': days_from_beginning,

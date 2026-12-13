@@ -60,9 +60,9 @@ def _levels_pak(levels_pak=None):
     import sys
     sys.path.insert(0, os.path.join(os.path.dirname(
         os.path.abspath(__file__)), '..', 'replay'))
-    from pak_reader import Pak
+    from pak_reader import shared_pak
     base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
-    return Pak(os.path.join(base, 'levels.pak'))
+    return shared_pak(os.path.join(base, 'levels.pak'))
 
 
 _LOADAREA_RE = re.compile(r'WD_LoadArea\(\s*"([^"]+)"\s*,\s*"([^"]+)"')
@@ -86,14 +86,31 @@ def _resolve_copy(pak, cands, same_level, level):
     return cands[0] if cands else None
 
 
+_EXITS_CACHE = {}
+
+
 def load_exits(levels_pak=None):
+    """Memoized exits scan: the full levels-pak .sef sweep otherwise
+    repeats on every journey panel prepare."""
+    pak = _levels_pak(levels_pak)
+    key = id(pak)
+    cached = _EXITS_CACHE.get(key)
+    if cached is not None and cached[0] is pak:
+        return cached[1]
+    result = _load_exits_uncached(pak)
+    if len(_EXITS_CACHE) >= 4:
+        _EXITS_CACHE.clear()
+    _EXITS_CACHE[key] = (pak, result)
+    return result
+
+
+def _load_exits_uncached(pak):
     """Return (loadarea_exits, globalmap_exits) over the levels pak."""
     import sys
     sys.path.insert(0, os.path.join(os.path.dirname(
         os.path.abspath(__file__)), '..', 'replay'))
     from sef_text import parse_persons
 
-    pak = _levels_pak(levels_pak)
     low = defaultdict(list)
     for key in pak.by_name:
         if key.endswith('.scr'):

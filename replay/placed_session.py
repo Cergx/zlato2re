@@ -26,7 +26,7 @@ from host_data import pak_data_dir  # noqa: E402
 from inventory import (bind_fresh_hero_current_owner,  # noqa: E402
                        initialize_fresh_hero_inventory,
                        apply_person_item_moves, technical_item_references)
-from pak_reader import Pak  # noqa: E402
+from pak_reader import Pak, shared_pak  # noqa: E402
 from party import (AllyPolicyState, HeroParty, PartyError, UnsupportedPolicy,
                    admitted_party, apply_policy_command, native_party_result,
                    party_size)
@@ -117,10 +117,10 @@ class PlacedSession:
         data = pak_dir or pak_data_dir()
         self.level = level
         self.target = tuple(target)
-        self.levels = levels_pak or Pak(os.path.join(data, 'levels.pak'))
+        self.levels = levels_pak or shared_pak(os.path.join(data, 'levels.pak'))
         # The paks are injectable so a test can prove the missing-source refusal
         # without touching the configured archives.
-        self.scripts = scripts_pak or Pak(os.path.join(data, 'scripts.pak'))
+        self.scripts = scripts_pak or shared_pak(os.path.join(data, 'scripts.pak'))
         self.sdb = sdb_pak
         self.items = items_pak
         _sdb, self.texts = dialogue_phrase_texts()
@@ -316,9 +316,9 @@ class PlacedSession:
         if self.hero_owner is not None:
             return self.hero_owner
         if self.sdb is None:
-            self.sdb = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+            self.sdb = shared_pak(os.path.join(pak_data_dir(), 'sdb.pak'))
         if self.items is None:
-            self.items = Pak(os.path.join(pak_data_dir(), 'items.pak'))
+            self.items = shared_pak(os.path.join(pak_data_dir(), 'items.pak'))
         return bind_fresh_hero_current_owner(
             initialize_fresh_hero_inventory(
                 self.scripts, self.sdb, self.items,
@@ -939,9 +939,9 @@ class PlacedSession:
 
     def _owner_paks(self):
         if self.sdb is None:
-            self.sdb = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+            self.sdb = shared_pak(os.path.join(pak_data_dir(), 'sdb.pak'))
         if self.items is None:
-            self.items = Pak(os.path.join(pak_data_dir(), 'items.pak'))
+            self.items = shared_pak(os.path.join(pak_data_dir(), 'items.pak'))
         return self.items, self.sdb
 
     def journey_resource_blobs(self, identity):
@@ -1663,10 +1663,10 @@ class PlacedSession:
         """Open the owner paks without replacing the session's live receivers."""
         items = self.items
         if items is None:
-            items = Pak(os.path.join(pak_data_dir(), 'items.pak'))
+            items = shared_pak(os.path.join(pak_data_dir(), 'items.pak'))
         sdb = self.sdb
         if sdb is None:
-            sdb = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+            sdb = shared_pak(os.path.join(pak_data_dir(), 'sdb.pak'))
         return items, sdb
 
     def checkpoint_info(self, path=None):

@@ -589,7 +589,37 @@ def person_frame(pak, res_name, anim=None, cell=None):
     return im
 
 
+_SCENE_CACHE = {}
+
+
 def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
+               persons_pak=None):
+    """Memoized scene build: journey panels reload the same level scene
+    on every prepare. Only real Pak instances are cached (keyed by
+    identity, with references held); fault-injection wrappers that
+    re-read per access bypass the cache."""
+    from pak_reader import Pak
+    cacheable = (
+        isinstance(pak_levels, Pak) and isinstance(pak_pack, Pak)
+        and (scripts_pak is None or isinstance(scripts_pak, Pak))
+        and (persons_pak is None or isinstance(persons_pak, Pak)))
+    if not cacheable:
+        return _load_scene_uncached(pak_levels, level_name, pak_pack,
+                                    scripts_pak, persons_pak)
+    key = (id(pak_levels), level_name, id(pak_pack),
+           id(scripts_pak), id(persons_pak))
+    cached = _SCENE_CACHE.get(key)
+    if cached is not None and cached[0] is pak_levels and cached[1] is pak_pack:
+        return cached[2]
+    scene = _load_scene_uncached(pak_levels, level_name, pak_pack,
+                                 scripts_pak, persons_pak)
+    if len(_SCENE_CACHE) >= 8:
+        _SCENE_CACHE.clear()
+    _SCENE_CACHE[key] = (pak_levels, pak_pack, scene)
+    return scene
+
+
+def _load_scene_uncached(pak_levels, level_name, pak_pack, scripts_pak=None,
                persons_pak=None):
     """Build a Scene from the archives. level_name e.g. 'l1_3'.
 

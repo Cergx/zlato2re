@@ -51,6 +51,47 @@ def _c354_paid_fixture():
     return path
 
 
+def _c361_earned_fixture(base):
+    """The c361 child production (debt-earned checkpoint + result),
+    generated once per code digest and copied into the caller's temp
+    dir. The digest covers the child and the replay modules it drives,
+    so any relevant change regenerates; the pinned checkpoint sha256
+    is re-asserted on every use, exactly as the consuming tests do.
+    """
+    import hashlib
+    import shutil
+    import subprocess
+
+    digest = hashlib.sha256()
+    for rel in ('tests/c361_debt_panel_child.py', 'replay/input_play.py',
+                'replay/placed_terminal.py', 'replay/placed_session.py',
+                'replay/dialogue_entry.py', 'replay/placed_checkpoint.py'):
+        with open(os.path.join(ROOT, rel), 'rb') as stream:
+            digest.update(stream.read())
+    cache_dir = os.path.join(ROOT, 'runs', 'tmp-c361-fixture',
+                             digest.hexdigest())
+    saved = os.path.join(cache_dir, 'debt-earned.json')
+    result = os.path.join(cache_dir, 'debt-result.json')
+    if not (os.path.exists(saved) and os.path.exists(result)):
+        os.makedirs(cache_dir, exist_ok=True)
+        child = subprocess.run(
+            [sys.executable, os.path.join('tests', 'c361_debt_panel_child.py'),
+             ROOT, saved, result],
+            cwd=ROOT, capture_output=True, text=True, timeout=300)
+        if child.returncode != 0:
+            raise AssertionError(child.stderr)
+    with open(saved, 'rb') as stream:
+        got = hashlib.sha256(stream.read()).hexdigest()
+    if got != ('23faf8e098096218d1395f7d745017caca2be221'
+               'b6b3ef72085c893396058361'):
+        raise AssertionError('unexpected c361 earned fixture hash %s' % got)
+    saved_copy = os.path.join(base, 'debt-earned.json')
+    result_copy = os.path.join(base, 'debt-result.json')
+    shutil.copyfile(saved, saved_copy)
+    shutil.copyfile(result, result_copy)
+    return saved_copy, result_copy
+
+
 def _transition_snapshot(session):
     """Freeze supported mutable state, not aliases to the live containers."""
     return json.loads(json.dumps({
@@ -4745,13 +4786,7 @@ print('C360_PANEL_OK')
         import tempfile
 
         with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
-            saved = os.path.join(base, 'debt-earned.json')
-            result_path = os.path.join(base, 'debt-result.json')
-            child = subprocess.run(
-                [sys.executable, os.path.join('tests', 'c361_debt_panel_child.py'),
-                 ROOT, saved, result_path],
-                cwd=ROOT, capture_output=True, text=True, timeout=300)
-            self.assertEqual(child.returncode, 0, child.stderr)
+            saved, result_path = _c361_earned_fixture(base)
             with open(saved, 'rb') as stream:
                 self.assertEqual(
                     __import__('hashlib').sha256(stream.read()).hexdigest(),
@@ -4799,13 +4834,7 @@ print('C360_PANEL_OK')
         import tempfile
 
         with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
-            saved = os.path.join(base, 'debt-earned.json')
-            earned_result = os.path.join(base, 'earned-result.json')
-            child = subprocess.run(
-                [sys.executable, os.path.join('tests', 'c361_debt_panel_child.py'),
-                 ROOT, saved, earned_result],
-                cwd=ROOT, capture_output=True, text=True, timeout=300)
-            self.assertEqual(child.returncode, 0, child.stderr)
+            saved, _earned = _c361_earned_fixture(base)
 
             result_path = os.path.join(base, 'panel-result.json')
             panel = subprocess.run(
@@ -4828,13 +4857,7 @@ print('C360_PANEL_OK')
         import tempfile
 
         with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
-            saved = os.path.join(base, 'debt-earned.json')
-            earned_result = os.path.join(base, 'earned-result.json')
-            child = subprocess.run(
-                [sys.executable, os.path.join('tests', 'c361_debt_panel_child.py'),
-                 ROOT, saved, earned_result],
-                cwd=ROOT, capture_output=True, text=True, timeout=300)
-            self.assertEqual(child.returncode, 0, child.stderr)
+            saved, _earned = _c361_earned_fixture(base)
 
             result_path = os.path.join(base, 'held-result.json')
             panel = subprocess.run(

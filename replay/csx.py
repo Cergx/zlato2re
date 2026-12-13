@@ -55,7 +55,26 @@ class Csx:
         return (r, g, b, 255 - a)
 
 
+_DECODE_CACHE = {}
+
+
 def decode(data: bytes, previous_pixel_side_effect: bool = False) -> Csx:
+    """Memoized decode: scene loading re-decodes the same packaged
+    lightmaps on every panel prepare; the bytes are immutable inputs
+    and consumers only read the palette/pixels."""
+    import hashlib
+    key = (hashlib.sha256(data).digest(), previous_pixel_side_effect)
+    cached = _DECODE_CACHE.get(key)
+    if cached is not None:
+        return cached
+    result = _decode_uncached(data, previous_pixel_side_effect)
+    if len(_DECODE_CACHE) >= 64:
+        _DECODE_CACHE.clear()
+    _DECODE_CACHE[key] = result
+    return result
+
+
+def _decode_uncached(data: bytes, previous_pixel_side_effect: bool = False) -> Csx:
     if len(data) < 12:
         raise CsxError("too short")
     (count,) = struct.unpack_from("<i", data, 0)
