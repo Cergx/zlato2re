@@ -1,0 +1,7 @@
+{
+  "title": "Diary block roles bound: 22=internal stage records, 45=cross (proven), 8=dateless internal pending, 14=non-edge records (w2 const 1697628)",
+  "date": "2026-12-14",
+  "sources": "Offline in-session census: slot1 BT_DIARY block walk (sizes 22x126/45x41/14x15/8x15) joined against diary_edges internal/cross sets (quest_tables stem rule) + date-triple scan",
+  "roles": "22-blocks: all 126 (w1,w2) pairs in internal set (126/141 internal edges; dated 96/126 by triple scan). 8-blocks: 12/15 pairs internal, 2 neither are date-valued (1125,1),(1125,6) — dateless/pending stage forms with date-first layout; 3 dated by scan. 14-blocks: 3/15 internal, 11 neither with w2=1697628 constant (0x19E57C) and varying w1 (39,197,360,484,844,1660,1935,2270...) — non-edge record type (group-header candidate), 9/15 dated. Remaining 3 internal edges appear only in head/first-record marker pairs (diary_edges scan) not as block pairs",
+  "status": "PROVEN_OFFLINE (joins). OPEN: 14-block record type name; head count@3 root term"
+}
