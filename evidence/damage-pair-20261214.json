@@ -1,0 +1,7 @@
+{
+  "title": "Snapshot [0xc,0xd] bound as damage min/max pair: STR term (0.01/level-ish) + weapon-skill term, mod34, outB scale x8 on STR term",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p runs runs/mod34sub-121c3f4-20261214 (FUN_1201c3f4) and runs/mod34sub-121aedc-20261214 (FUN_1201aedc), passed+posctrl; Client.dll constants RVA 0x123d10=0.1f64, 0x123d18=0.01f64, 0x123d20=1.0f64, 0x123d28=1.05f32, 0x123efc=8.0f32; pair fn runs/pairf5e0-20261214",
+  "finding": "f6 (c3f4) = STR*0.01 + 1.0, scaled by (min(vtable[0],10)*0.1+1.0) when skill26>14, x1.05 flag bonuses (this[0x3e] bits 4/0x40 by weapon kind 0/1). f7 (aedc) = weapon-kind skill value (kind->skill map identical to e660; unarmed = skill14*2). Pair outs (no-weapon branch): A=round(mod34(f6+f7)), B=round(mod34(8*f6+f7)) — min/max damage shape (B>A when f6>0). Semantic name 'damage pair' STRONG-PROBABLE (structure+constants); vtable[0] getter in c3f4 unidentified (level candidate)",
+  "status": "PROVEN_STATIC (formula+constants). PROBABLE (damage name)"
+}
