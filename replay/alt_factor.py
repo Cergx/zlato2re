@@ -671,19 +671,28 @@ def alt_full_strike(src_key: int, tgt_key: int, tail_word: int,
                     crit_bundle: dict | None = None, hit_config: int,
                     defense_bundle: dict | None = None,
                     factor_bundle: dict | None = None,
-                    damage_bundle: dict | None = None) -> AltOutcome:
-    """0x100 chain from range construction to the calculator output event.
+                    damage_bundle: dict | None = None,
+                    mask: int = ALT_MASK) -> AltOutcome:
+    """Calculator chain from range construction to the output event.
 
-    Reuses the ported stages: range, draw, crit-defense, factor and
-    the shared damage section. Each bundle carries the explicit
-    inputs of its stage; final_addend rides in damage_bundle as
-    addend. A failed range misses with status 0 and no event; a
-    fired defense roll returns status 1 with bit 0x10 and the
-    computed value preserved. Late bundles may be None on paths
-    that never reach them. Event handling and LIFE changes stop
-    past the returned record.
+    Mask 0x100 by default; masks 0x40/0x80 share the damage
+    section and early-exit flag assembly (verified against the
+    live15 0x40 event 0x441). range_bundle/factor_bundle may carry
+    'range_fn'/'factor_fn' callables selecting the branch stages
+    (alt_range_c88c/alt_range_c704, alt40/alt85_branch_factor);
+    defaults are the 0x100 stages. Reuses the ported stages:
+    range, draw, crit-defense, factor and the shared damage
+    section. Each bundle carries the explicit inputs of its
+    stage; final_addend rides in damage_bundle as addend. A
+    failed range misses with status 0 and no event; a fired
+    defense roll returns status 1 with bit 0x10 and the computed
+    value preserved. Late bundles may be None on paths that never
+    reach them. Event handling and LIFE changes stop past the
+    returned record.
     """
-    rng = alt_branch_range(**range_bundle)
+    range_bundle = dict(range_bundle)
+    range_fn = range_bundle.pop('range_fn', alt_branch_range)
+    rng = range_fn(**range_bundle)
     if not rng.ok:
         return AltOutcome(0, None, False, None)
     if crit_bundle is None:
@@ -692,14 +701,16 @@ def alt_full_strike(src_key: int, tgt_key: int, tail_word: int,
     strike = alt_crit_defense(draw, hit_config=hit_config, **crit_bundle,
                               **(defense_bundle or {}))
     if strike.early:
-        flags = ALT_MASK | (0x2 if strike.crit else 0) | 0x10
+        flags = mask | (0x2 if strike.crit else 0) | 0x10
         return AltOutcome(1, [src_key, tgt_key, flags, strike.value,
                               tail_word], strike.crit, None)
     if factor_bundle is None or damage_bundle is None:
         raise ValueError('factor and damage bundles required past defense')
-    factor = alt_branch_factor(**factor_bundle)
+    factor_bundle = dict(factor_bundle)
+    factor_fn = factor_bundle.pop('factor_fn', alt_branch_factor)
+    factor = factor_fn(**factor_bundle)
     damage = physical_damage_after_defense(strike.value, factor.percent,
                                            **damage_bundle)
-    flags = ALT_MASK | ALT_OUT_BASE | (0x2 if strike.crit else 0)
+    flags = mask | ALT_OUT_BASE | (0x2 if strike.crit else 0)
     return AltOutcome(1, [src_key, tgt_key, flags, damage.total,
                           tail_word], strike.crit, factor.percent)

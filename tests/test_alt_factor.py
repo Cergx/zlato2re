@@ -259,6 +259,38 @@ class AltFactorTests(TestCase):
         self.assertEqual(pool_bound_c304(1000, 1000, 0, ident), 999)
         self.assertEqual(pool_bound_c3b0(1000, 1000, 0, ident), 999)
 
+    def test_full_strike_branches(self):
+        from replay.alt_factor import alt_range_c704
+        # 0x40 branch: c88c range, a870 factor, shared damage.
+        got = alt_full_strike(
+            1, 2, 0,
+            {'range_fn': alt_range_c88c, 'handle': -1, 'f94': 2.0,
+             'g7c8': 3.0, 'mod_lo': 5.0, 'mod_hi': 19.0},
+            draw_rng=0,
+            crit_bundle={'crit_pct': 0, 'crit_draw': 5},
+            hit_config=1,
+            factor_bundle={'factor_fn': alt40_branch_factor,
+                           'skill6': 10, 'stat610': 0, 'rows': [],
+                           'modifier_result': 10.0},
+            damage_bundle={'addend': 0},
+            mask=0x40)
+        self.assertEqual(got.status, 1)
+        self.assertEqual(got.event, [1, 2, 0x441, 5, 0])
+        self.assertEqual(got.percent, 10)
+        # 0x80 branch: defense roll fires early, value preserved.
+        got = alt_full_strike(
+            1, 2, 0,
+            {'range_fn': alt_range_c704, 'handle': 5,
+             'row_fields': (10, 20), 'v2c': 100, 'f94': 2.0,
+             'g7c8': 3.0, 'mod_lo': 23.0, 'mod_hi': 43.0},
+            draw_rng=0,
+            crit_bundle={'crit_pct': 0, 'crit_draw': 5},
+            hit_config=0,
+            defense_bundle={'def_pct': 50, 'def_draw': 0},
+            mask=0x80)
+        self.assertEqual(got.event, [1, 2, 0x90, 23, 0])
+        self.assertEqual(got.status, 1)
+
     def test_empty_rows_returns_base(self):
         got = alt_branch_factor(10, 0, [], 10.0)
         self.assertEqual(got.argument, 10.0)
