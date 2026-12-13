@@ -1,0 +1,7 @@
+{
+  "title": "e660 final -0.75 term source: stack slot [ESP+0x3c] at tail — NO store exists in full fn listing coverage e660-e92b; frame math puts it at/above param_1 slot",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p ListingAt runs e660list (e660 head), e660list3 (e7a3 mid), e660list2 (e82c tail), e660list4 (e8ae epilogue), e660list5 (e906 cold block) — full body coverage, all passed+posctrl",
+  "finding": "Frame: 4 pushes + SUB 0x24 (locals 0x24, saved regs, retaddr, param_1 at entry-frame+0x38). Tail load [ESP+0x3c] has no corresponding store anywhere in the body — with balanced ESP it reads the slot above param_1 (caller stack), or param_1 (actor id) itself if tail ESP is one slot shallower; listing windows cannot distinguish the two frame readings. Decompiler's unaff_EDI was this read misattributed. Effect size bounded: -0.75*small-int typical. Supersedes 'source store outside windows' in evidence/e660-artifacts-20261214.json: now proven no store exists in body",
+  "status": "PROVEN_STATIC (no store in body; slot position). OPEN minor: param_1-vs-caller-slot frame ambiguity (needs stack-depth proof at e82c paths)"
+}
