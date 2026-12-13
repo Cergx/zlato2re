@@ -268,17 +268,20 @@ def effect_battery(rows, scale, f980, *, resist_pct=0, resist_draw=None,
     any_positive = False
     marker_done = False
     for row_id, f4, f8, fc, f10, row_flags in rows:
-        amount = _native_round(f4 + f8 * scale)
+        # Resolver fistpl sites (0x14054c5c/0x14054c9f/0x14054ced) run
+        # under CW chop (orl $0xc00): truncation toward zero, unlike
+        # the explicit FUN_1400619c round used by the pool cases.
+        amount = int(f4 + f8 * scale)
         packed = 0
         rec_flags = row_flags | 0x400
         base_damage = 0
         if row_id in (0x4A, 0x4B, 0x4C, 0x4D):
-            base_damage = _native_round(f10 * scale + fc)
+            base_damage = int(f10 * scale + fc)
         rec = (row_id, amount, rec_flags, packed, -1)
         handled, out_value = f980(rec, base_damage)
         if not handled:
             if rec_flags & 0x38:
-                timed = _native_round(f10 * scale + fc)
+                timed = int(f10 * scale + fc)
                 packed = (timed % 0x3C) * 0x100 | (timed // 0x3C)
                 rec = (row_id, amount, rec_flags, packed, -1)
             any_unhandled = True

@@ -135,6 +135,27 @@ class EffectRowsTests(TestCase):
             resist_draw=None, atk_type=2)
         self.assertEqual(statuses[0][3], (30 % 60) * 0x100 | (30 // 60))
         self.assertEqual(statuses[1][0], 0x44)
+        # Resolver fistpl sites are CW-chop trunc, not 619c round:
+        # amount trunc(0 + 7*0.5) = 3 (round would give 4), and
+        # trunc toward zero for negatives: trunc(-3.5) = -3.
+        _, _, statuses = effect_battery(
+            [(5, 0, 7, 0, 0, 0)], 0.5, lambda r, b: (False, 0),
+            resist_draw=None)
+        self.assertEqual(statuses, [(5, 3, 0x400, 0, -1)])
+        _, _, statuses = effect_battery(
+            [(5, -3, -1, 0, 0, 0)], 0.5, lambda r, b: (False, 0),
+            resist_draw=None)
+        self.assertEqual(statuses[0][1], -3)
+        # Summon base_damage likewise trunc: int(7*0.5 + 1) = 4.
+        seen = []
+
+        def capture(rec, base):
+            seen.append(base)
+            return True, 0
+
+        effect_battery([(0x4A, 0, 0, 1, 7, 0)], 0.5, capture,
+                       resist_draw=None)
+        self.assertEqual(seen, [4])
         # Pre-gate resist roll fires: early exit, total 0.
         flags, total, statuses = effect_battery(
             [(5, 0, 0, 0, 0, 0)], 1.0, handled, resist_pct=100,
