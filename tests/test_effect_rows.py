@@ -15,6 +15,7 @@ from replay.effect_rows import (entry_allowed, expand_amount,
                                 tick_elapsed, tick_timed_durations,
                                 tail_out_value, summon_case, status_clear,
                                 global_flag_case, effect_battery,
+                                idspec_id01_records,
                                 spawn_search, grid_spawn_probe,
                                 frontier_expand, frontier_insert,
                                 frontier_key, summon_descriptor,
@@ -163,6 +164,66 @@ class EffectRowsTests(TestCase):
             [(5, 0, 0, 0, 0, 0)], 1.0, handled, resist_pct=100,
             resist_draw=0)
         self.assertEqual((flags, total), (0x420 | 0x800, 0))
+
+    def test_idspec_id01_records(self):
+        roll4 = lambda lo, hi: 4
+        # id0 live mode: Mirror-of-Pain live shape (s39/s40)
+        recs, out, early = idspec_id01_records(
+            0, 0, 12, mode_global=0, roll=roll4, rate=1)
+        self.assertEqual(recs, [(0, 4, 0x50, 8, -1)])
+        self.assertIsNone(out)
+        self.assertFalse(early)
+        # id0 battery mode: value direct, flags bit0 selects 0x41
+        recs, out, early = idspec_id01_records(
+            0, 1, 9, mode_global=1, roll=roll4, rate=1)
+        self.assertEqual(recs, [(0, 9, 0x41, 8, -1)])
+        recs, _, _ = idspec_id01_records(
+            0, 0, 9, mode_global=1, roll=roll4, rate=1)
+        self.assertEqual(recs, [(0, 9, 0x50, 8, -1)])
+        # id0 early return: mode set + flags & 0x10 -> no append
+        recs, out, early = idspec_id01_records(
+            0, 0x10, 9, mode_global=1, roll=roll4, rate=1)
+        self.assertEqual((recs, out, early), ([], None, True))
+        # id1 live mode: status record + 0x40 marker, packed hours/min
+        recs, out, early = idspec_id01_records(
+            1, 0, 5000, mode_global=0, roll=lambda lo, hi: 5000, rate=1)
+        self.assertEqual(recs, [(0x1B, -1, 0x50, 5889, -1),
+                                (0x40, -1, 0x50, 5889, -1)])
+        self.assertIsNone(out)
+        # id1 battery mode: packed raw = rate*5, out = value
+        recs, out, early = idspec_id01_records(
+            1, 0, 30, mode_global=1, roll=roll4, rate=2)
+        self.assertEqual(recs, [(0x1B, -1, 0x50, 0, -1),
+                                (0x40, -1, 0x50, 0, -1)])
+        self.assertEqual(out, 30)
+        # Other ids: no appends
+        self.assertEqual(idspec_id01_records(
+            2, 0, 5, mode_global=0, roll=roll4, rate=1), ([], None, False))
+
+    def test_battery_id01_wiring(self):
+        handled99 = lambda rec, base: (True, 99)
+        # id0 live mode: native append, f980 out preserved (out01 None)
+        flags, total, statuses = effect_battery(
+            [(0, 0, 0, 0, 0, 0)], 1.0, handled99, resist_draw=None,
+            id01={'values': {0: 12}, 'mode_global': 0,
+                  'roll': lambda lo, hi: 4, 'rate': 1})
+        self.assertEqual(statuses, [(0, 4, 0x50, 8, -1)])
+        self.assertEqual(total, 99)
+        # id1 battery mode: out overrides f980 out
+        flags, total, statuses = effect_battery(
+            [(1, 0, 0, 0, 0, 0)], 1.0, handled99, resist_draw=None,
+            id01={'values': {0: 30}, 'mode_global': 1,
+                  'roll': lambda lo, hi: 4, 'rate': 2})
+        self.assertEqual(statuses, [(0x1B, -1, 0x50, 0, -1),
+                                    (0x40, -1, 0x50, 0, -1)])
+        self.assertEqual(total, 30)
+        # id0 early return: no append, out zeroed
+        flags, total, statuses = effect_battery(
+            [(0, 0, 0, 0, 0, 0x10)], 1.0, handled99, resist_draw=None,
+            id01={'values': {0: 12}, 'mode_global': 1,
+                  'roll': lambda lo, hi: 4, 'rate': 1})
+        self.assertEqual(statuses, [])
+        self.assertEqual(total, 0)
 
     def test_spawn_search(self):
         calls = []

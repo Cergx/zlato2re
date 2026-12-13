@@ -211,6 +211,40 @@ def status_remove_at(records, index):
     return list(records)
 
 
+def idspec_id01_records(row_id, row_flags, value, *, mode_global, roll, rate):
+    """FUN_1404f980 id0/id1 in-dispatcher record appends.
+
+    value is the native iVar6 base computed inside f980 before the
+    append switch; roll(lo, hi) is the explicit FUN_140061e4 stage;
+    rate is the DAT_1407fbdc+0x8c return; mode_global is the
+    DAT_1407fc64+0x8c flag (0 = live random mode). Returns
+    (records, out_value, early): out_value None means the native
+    leaves *param_5 untouched; early is the id0 return-0 path
+    (mode_global set and row flags & 0x10: log only, no append).
+    Live shape check (Mirror of Pain, s39/s40): id0 appends
+    (0, roll(1, value), 0x50, 8, -1).
+    """
+    if row_id == 0:
+        if mode_global == 0:
+            return ([(0, roll(1, value), 0x50, 8, -1)], None, False)
+        if row_flags & 0x10:
+            return ([], None, True)
+        rec_flags = 0x41 if row_flags & 1 else 0x50
+        return ([(0, value, rec_flags, 8, -1)], None, False)
+    if row_id == 1:
+        if mode_global == 0:
+            packed_raw = rate * roll(1, value)
+            out = None
+        else:
+            packed_raw = rate * 5
+            out = value
+        packed = ((packed_raw // 0x3C // 0x3C) & 0xFF) | \
+            (((packed_raw // 0x3C) % 0x3C & 0xFF) << 8)
+        return ([(0x1B, -1, 0x50, packed, -1),
+                 (0x40, -1, 0x50, packed, -1)], out, False)
+    return ([], None, False)
+
+
 def has_silence(records):
     """FUN_14016b94: True when any record's field0 is 0x49.
 
@@ -398,7 +432,7 @@ _BATTERY_MARKERS = {0x27: 0x3E, 8: 0x3F, 0x2C: 0x43, 2: 0x44, 6: 0x45,
 
 def effect_battery(rows, scale, f980, *, resist_pct=0, resist_draw=None,
                    target_field244=0, atk_flags=0, atk_type=None,
-                   target_present=True):
+                   target_present=True, id01=None):
     """FUN_140549a0: post-hit effect battery over 0x18-stride rows.
 
     rows are (id, f4, f8, fc, f10, flags) tuples; scale is the
@@ -409,7 +443,10 @@ def effect_battery(rows, scale, f980, *, resist_pct=0, resist_draw=None,
     field244 == 1) exits with total 0 and bit 0x800. Unhandled
     rows append status records through status_append semantics
     (capacity 50 modeled by the caller-visible list length) and
-    the first timed row also appends its type marker.
+    the first timed row also appends its type marker. With id01
+    given ({'values': {row_index: value}, 'mode_global', 'roll',
+    'rate'}), handled id0/id1 rows instead append the native
+    in-dispatcher records from idspec_id01_records.
     """
     from replay.calc_gate import p_roll
 
@@ -428,7 +465,7 @@ def effect_battery(rows, scale, f980, *, resist_pct=0, resist_draw=None,
     any_unhandled = False
     any_positive = False
     marker_done = False
-    for row_id, f4, f8, fc, f10, row_flags in rows:
+    for row_index, (row_id, f4, f8, fc, f10, row_flags) in enumerate(rows):
         # Resolver fistpl sites (0x14054c5c/0x14054c9f/0x14054ced) run
         # under CW chop (orl $0xc00): truncation toward zero, unlike
         # the explicit FUN_1400619c round used by the pool cases.
@@ -455,6 +492,17 @@ def effect_battery(rows, scale, f980, *, resist_pct=0, resist_draw=None,
                         statuses, STATUS_CAP,
                         (marker, amount, rec_flags, packed, -1))
         else:
+            if id01 is not None and row_id in (0, 1):
+                recs, out01, early = idspec_id01_records(
+                    row_id, row_flags, id01['values'][row_index],
+                    mode_global=id01.get('mode_global', 0),
+                    roll=id01.get('roll'), rate=id01.get('rate', 1))
+                for one in recs:
+                    statuses = status_append(statuses, STATUS_CAP, one)
+                if early:
+                    out_value = 0
+                elif out01 is not None:
+                    out_value = out01
             total += out_value
             if out_value > 0:
                 any_positive = True
