@@ -1,0 +1,8 @@
+{
+  "title": "cc0c pool identity REFUTED as LIFE: slice bounds [-50,+50] ([-100,+100] with gv_addon) set in calculator base ctor FUN_1400d7e4 — symmetric percent channel",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 runs (passed+posctrl): runs/calcvt-refs-20261214 (vtable 0x140928C0 exactly 2 DATA refs: FUN_140584f4/FUN_14058510); runs/calcctor-20261214 (FUN_14058510 installs vtable + FUN_1400de2c reset); runs/calcctor2-20261214 (FUN_140584f4 calls FUN_1400d7e4, param[3]=0); runs/calcbase-20261214 (FUN_1400d7e4 334 lines: zero/-1 init, lines320-331 bounds)",
+  "bounds": "FUN_1400d7e4 lines320-331: slice[4]=0 (+0x10), slice[5]=-1 (+0x14 selected-key sentinel), slice[6]=1 (+0x18); if gv_addon(*(DAT_1407fc64+0x8c))==0: slice[1]=+4 bound-min = 0xffffffce (-50), slice[2]=+8 bound-max = 0x32 (50); else min=-100 (0xffffff9c), max=100. Symmetric percent-scale bounds — incompatible with LIFE [0,max] semantics",
+  "correction": "evidence/cc0c-clamped-getter-20261214.json 'LIFE probable' and the display-LIFE=0 explanation are WITHDRAWN. cc0c/aa18 = clamped percent channel (mod 0x1c) with skill2-heal/skill3-damage delta scaling in aa18 — percent adjustments, death-branch use = corpse percent tweak by actor+0xf50. Post-death display LIFE=0 site remains open (sheet getter clamp candidates FUN_1400cc0c-family refuted for LIFE)",
+  "status": "PROVEN_STATIC (bounds in ctor body). LIFE identity REFUTED with evidence"
+}
