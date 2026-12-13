@@ -40,6 +40,8 @@ from __future__ import annotations
 
 import struct
 
+from replay.effect_rows import pool_read_delta
+
 SCHOOL_NAMES = {0: 'GOD', 1: 'LIGHT', 2: 'NATURE', 3: 'ELEMENTALS',
                 4: 'SHADOW', 5: 'DARK'}
 SCHOOL_SKILL = {0: 0, 1: 2, 2: 5, 3: 1, 4: 4, 5: 3}
@@ -67,6 +69,33 @@ def special_value(base_value: int, k_value: int, scale: float) -> int:
     duration-like value; other ids pass 0 there.
     """
     return int(base_value + k_value * scale)
+
+
+# IDSPEC ids (host registration FUN_0041fd20) and SPECF row-flag bits
+# (FUN_0042016c).  VALUE_CHANGE_RELATIVE (0x80) is the row_transform
+# percent mode, ABSOLUTE (0x40) flat, REPLACE (0x100) maximum.
+IDSPEC_HEALTH_CURRENT = 0x30
+IDSPEC_ENERGY_CURRENT = 0x31
+SPECF_TIME_PERMANENT = 0x01
+SPECF_VALUE_CHANGE_ABSOLUTE = 0x40
+SPECF_VALUE_CHANGE_RELATIVE = 0x80
+SPECF_VALUE_REPLACE = 0x100
+
+
+def health_current_damage(current_life: int, amount: int, flags: int) -> int:
+    """FUN_1404f980 case 0x30 (IDSPEC_HEALTH_CURRENT) out-delta.
+
+    The applier reads the target LIFE pair (FUN_1400c280) and sets
+    *out = current - round619c(row_transform(current, amount,
+    flags)); it does not write the pool itself -- the resolver
+    accumulates *out into the event damage total, applied by the
+    generic damage pipeline.  Delegates to the ported case
+    (effect_rows.pool_read_delta).  For dark_boiling_blood
+    (amount -25, flags PERMANENT|RELATIVE = 0x81) the relative
+    mode makes the magnitude percent-of-current: at LIFE 80 the
+    delta is 80 - round(80 * (1 - 25*0.01f)) = 20.
+    """
+    return pool_read_delta(current_life, amount, flags)
 
 
 def spell_ep_cost(base_ep: int, k_ep: int, school: int, school_skill: int,

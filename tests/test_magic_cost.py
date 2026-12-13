@@ -5,8 +5,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
-from replay.magic_cost import (SCHOOL_NAMES, SCHOOL_SKILL, special_value,
-                               spell_ap_cost, spell_ep_cost, spell_scale)
+from replay.magic_cost import (SCHOOL_NAMES, SCHOOL_SKILL, SPECF_TIME_PERMANENT,
+                               SPECF_VALUE_CHANGE_ABSOLUTE,
+                               SPECF_VALUE_CHANGE_RELATIVE, health_current_damage,
+                               special_value, spell_ap_cost, spell_ep_cost,
+                               spell_scale)
 
 # Hand-derived from the asm (see replay/magic_cost.py): truncation toward
 # zero (CW chop + fistpl), sarl halving, thresholds EP>=10 / AP>=15.
@@ -86,6 +89,21 @@ class MagicCostTest(unittest.TestCase):
         self.assertEqual(special_value(-25, 10, spell_scale(11, 1)), -13)
         # 5 + 10*1.0999999978 = 15.999999978 -> trunc 15 (round would be 16).
         self.assertEqual(special_value(5, 10, spell_scale(10, 0)), 15)
+
+
+    def test_health_current_relative_percent(self):
+        # dark_boiling_blood: amount -25 (k 0), flags PERMANENT|RELATIVE.
+        # Relative = percent mode: delta = LIFE - round(LIFE*(1-25*0.01f)).
+        flags = SPECF_TIME_PERMANENT | SPECF_VALUE_CHANGE_RELATIVE
+        amount = special_value(-25, 0, spell_scale(11, 1))
+        self.assertEqual(health_current_damage(80, amount, flags), 20)
+        self.assertEqual(health_current_damage(71, amount, flags), 18)
+
+    def test_health_current_absolute_flat(self):
+        # ABSOLUTE (0x40) is flat: delta = 25 regardless of current.
+        flags = SPECF_TIME_PERMANENT | SPECF_VALUE_CHANGE_ABSOLUTE
+        self.assertEqual(health_current_damage(80, -25, flags), 25)
+        self.assertEqual(health_current_damage(71, -25, flags), 25)
 
 
 if __name__ == '__main__':
