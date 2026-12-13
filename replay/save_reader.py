@@ -225,6 +225,8 @@ class SavedWalletItem(NamedTuple):
     kind: int
     item_reference: int
     amount: int
+    condition: int = 100
+    flags: int = 0
 
 
 class SavedWallet(NamedTuple):
@@ -306,7 +308,9 @@ def _load_hero_owner_items(world, selected_groups):
             items.append(SavedWalletItem(
                 struct.unpack_from('<I', body, off + 8)[0],
                 struct.unpack_from('<I', body, off + 0xa8)[0],
-                struct.unpack_from('<i', body, off + 0xb0)[0]))
+                struct.unpack_from('<i', body, off + 0xb0)[0],
+                struct.unpack_from('<i', body, off + 0xb4)[0],
+                struct.unpack_from('<I', body, off + 0xc)[0]))
     return tuple(tuple(items) for items in owners.values())
 
 

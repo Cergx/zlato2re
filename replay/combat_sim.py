@@ -84,7 +84,7 @@ def worn_first_ammo(worn, backpack, quiver):
     stacks of the same uid (keys 94/95 x50, 106 x44) stayed unchanged.
     """
     stacks = []
-    for _kind, uid, amount in tuple(worn) + tuple(backpack):
+    for _kind, uid, amount, *_rest in tuple(worn) + tuple(backpack):
         if uid in quiver and amount > 0:
             stacks.append((uid, amount))
     return tuple(stacks)

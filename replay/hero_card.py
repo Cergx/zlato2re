@@ -231,35 +231,15 @@ def effective_stats(stats, worn_mods, template_rows_of=_template_rows):
     return tuple(out)
 
 
-# Naked base resists (naked_resist.json, clothing_intrinsic.json):
-# piercing/chopping flat, crushing steps up at const>=13. The old
-# A(const)+B tables conflated the sweep hero's clothing (its items
-# drop below const gates 12/13, faking const/level terms).
-_RESIST_BASE_CRUSH = {4: 3, 6: 2, 7: 2, 10: 3, 13: 6, 16: 6, 19: 6}
-_RESIST_BASE = {'piercing': 5, 'chopping': 4}
-# Clothing intrinsics (crushing, piercing, chopping) measured on one
-# hero by editor strip/re-wear (clothing_intrinsic.json); 380/371 are
-# cross-hero estimates. Each additional intrinsic-bearing item beyond
-# the first subtracts _RESIST_PENALTY (non-additive pair 297+381).
-_CLOTHING_INTRINSIC = {
-    297: (14, 13, 16), 381: (17, 14, 13), 380: (7, 12, 13), 371: (4, 0, 0),
-}
-_RESIST_PENALTY = (8, 7, 8)
+# Physical-resist sheet getters (Client FUN_1201d244/d088/cecc,
+# snapshot slots 0x1c/0x1d/0x1e): three worn-slot objects scanned by
+# predicate (class or flags bit), each contributing
+# (cond*0.005+0.5)*template_tail_field; cond = save record +0xb4
+# durability. See evidence/resist-getters-20261213.json.
+_RESIST_SLOTS = ((12, 0x100000), (11, 0x4000), (14, 0x200000))
 
 
-def _interp_table(table, x):
-    points = sorted(table.items())
-    if x <= points[0][0]:
-        return points[0][1]
-    if x >= points[-1][0]:
-        return points[-1][1]
-    for (x0, y0), (x1, y1) in zip(points, points[1:]):
-        if x0 <= x <= x1:
-            return (y0 * (x1 - x) + y1 * (x - x0)) // (x1 - x0)
-    return points[-1][1]
-
-
-def derived_stats(effective, totals, level, worn_refs=(), skills=(),
+def derived_stats(effective, totals, level, worn_items=(), skills=(),
                   encumbrance=0):
     """Sheet maxima from effective (str, const, dex, attn, int, wis, luck).
 
@@ -335,27 +315,56 @@ def derived_stats(effective, totals, level, worn_refs=(), skills=(),
         'armor_class': _ac_value(dex,
                                  skills[6] if len(skills) > 6 else 0,
                                  totals.get(29, 0)),
-        # Physical resists: naked base(const) + clothing intrinsics
-        # (diminishing per extra item) + worn resist_chopping (19).
-        'resist': _physical_resists(const, totals, worn_refs),
+        # Physical resists: native getter formula (see
+        # _physical_resists); replaces the empirical base+intrinsic
+        # fit, which missed naked/low-CON heroes.
+        'resist': _physical_resists(effective, skills, worn_items,
+                                     totals),
         'magic_resist_base': magic_base,
         'immunities': immunities,
     }
 
 
-def _physical_resists(const, totals, worn_refs):
-    values = {
-        'crushing': _interp_table(_RESIST_BASE_CRUSH, const),
-        'piercing': _RESIST_BASE['piercing'],
-        'chopping': _RESIST_BASE['chopping'] + totals.get(19, 0),
-    }
-    items = [_CLOTHING_INTRINSIC[ref] for ref in worn_refs
-             if ref in _CLOTHING_INTRINSIC]
-    for index, name in enumerate(('crushing', 'piercing', 'chopping')):
-        values[name] += sum(item[index] for item in items)
-        if len(items) > 1:
-            values[name] -= _RESIST_PENALTY[index] * (len(items) - 1)
-    return values
+def _physical_resists(effective, skills, worn_items, totals):
+    """Native resist getter formula (FUN_1201d244/d088/cecc, x87 flow).
+
+    base[ESP+0x14] = fab4(key,6) + ATTR*0.334 (fab4 = sheet[6] +
+    bonus[6]; bonus allocation has no known save persistence, read
+    as 0). acc sums (cond*0.005+0.5)*field over the first worn entry
+    matching each slot predicate (class 12/11/14 or flags bits
+    0x100000/0x4000/0x200000); field = template damage pair first
+    (crushing/hacking/pricking). Result = modifier(base + acc*0.334)
+    rounded, clamped [0,90] (0x59<->90). The modifier's SET/PCT
+    harvest channels are approximated by the flat effect total
+    (ADD channel): no base hero carries mod 0x13/0x14/0x15 rows
+    (verified slot0/slot1 worn sets), so identity+total matches;
+    SET/PCT-flagged rows would need the row list, not totals.
+    """
+    _str, const, dex, attn, _int, _wis, _luck = effective
+    skills6 = skills[6] if len(skills) > 6 else 0
+    specs = (
+        ('crushing', const, 'crushing', 0x14),
+        ('piercing', dex, 'pricking', 0x15),
+        ('chopping', attn, 'hacking', 0x13),
+    )
+    out = {}
+    for name, attr, field_key, mod_id in specs:
+        acc = 0.0
+        for cls, bit in _RESIST_SLOTS:
+            item = next((it for it in worn_items
+                         if it.kind == cls or it.flags & bit), None)
+            if item is None:
+                continue
+            field = 0
+            dmg = load_item_stats(item.item_reference).get('damage')
+            if dmg and dmg.get(field_key):
+                field = dmg[field_key][0] or 0
+            acc += (item.condition * 0.005 + 0.5) * field
+        base = skills6 + _f32(attr * 0.334)
+        value = _f32(base + _f32(acc) * 0.334) + totals.get(mod_id, 0)
+        rounded = _native_round(value)
+        out[name] = 0 if rounded < 1 else 90 if rounded > 89 else rounded
+    return out
 
 
 _RANGED_KINDS = (3, 4, 5)
@@ -394,7 +403,7 @@ def weapon_damage(worn, totals, skills, effective, level):
     constitution/dexterity words) the weapon is inactive (unarmed
     crushing 1-8, accuracy 62).
     """
-    for kind, reference, _amount in worn:
+    for kind, reference, _amount, *_rest in worn:
         if kind not in (0, 1) + _RANGED_KINDS:
             continue
         stats = load_item_stats(reference)
@@ -495,8 +504,9 @@ def hero_card(world: bytes) -> dict:
         'stats': core['stats'],
         'effective_stats': effective,
         'derived_stats': derived_stats(effective, totals, level,
-                                       [ref for _kind, ref, _amount in worn
-                                        if ref not in dropped_refs],
+                                       [it for it in worn
+                                        if it.item_reference
+                                        not in dropped_refs],
                                        core['skills'],
                                        _encumbrance(world, effective,
                                                     level, core['skills'])),

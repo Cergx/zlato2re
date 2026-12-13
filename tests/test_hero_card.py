@@ -38,7 +38,9 @@ class CardTests(unittest.TestCase):
             'derived_stats': {'life_max': 21, 'energy_max': 21,
                               'action_points_max': 12, 'capacity_max': 20.1,
                               'armor_class': 2,
-                              'resist': {'crushing': 2, 'piercing': 5, 'chopping': 4},
+                              # Native (2,2,2) per naked_resist.json;
+                              # formula: skills6=0 + attr5*0.334 -> 2.
+                              'resist': {'crushing': 2, 'piercing': 2, 'chopping': 2},
                               'magic_resist_base': 5,
                               'immunities': {'shadow': 5, 'elemental': 5,
                                              'nature': 5, 'light': 5,
@@ -85,9 +87,14 @@ class CardTests(unittest.TestCase):
                 'crit_chance': 3, 'action_points': 3, 'fame': -3},
             'grid': (56, 86),
             'date': (1125, 9, 11), 'time': (21, 5), 'combat': True,
-            'worn': ((11, 265, 1), (17, 233, 1), (15, 6, 1), (16, 155, 1),
-                     (4, 702, 1), (9, 922, 50), (12, 297, 1), (14, 381, 1),
-                     (17, 236, 1), (15, 76, 1))})
+            'worn': ((11, 265, 1, 100, 1073758724),
+                     (17, 233, 1, 100, 2147614828), (15, 6, 1, 100, 524812),
+                     (16, 155, 1, 100, 33292), (4, 702, 1, 34, 4629),
+                     (9, 922, 50, 100, 3225420056),
+                     (12, 297, 1, 97, 1074791172),
+                     (14, 381, 1, 96, 3223323140),
+                     (17, 236, 1, 100, 2147549228),
+                     (15, 76, 1, 100, 262188))})
 
 
     # Slot3 (Cergx lv8): formula outputs pinned; crit is the native
@@ -95,9 +102,9 @@ class CardTests(unittest.TestCase):
     # old empirical fit, now explained by skill24). LIFE now
     # uses the native c304 bound and matches the native 42 (was 38
     # under the empirical fit). Damage, accuracy 79 and AC-adjacent
-    # fields match native sheet reads. Native resist (10,14,10) vs
-    # pinned (6,5,4) is the same class of hero-intrinsic deviation
-    # (base_resist_probes.json).
+    # fields match native sheet reads. Resist is the native getter
+    # formula value (10,14,10) (base_resist_probes.json); the old
+    # empirical fit pinned (6,5,4).
     def test_slot3_card(self):
         self.assertEqual(card_of('slot3.sav'), {
             'name': 'Cergx', 'level': 8, 'xp': 2889, 'xppts': 18,
@@ -106,8 +113,8 @@ class CardTests(unittest.TestCase):
             'derived_stats': {'life_max': 42, 'energy_max': 36,
                               'action_points_max': 30, 'capacity_max': 32.8,
                               'armor_class': 6,
-                              'resist': {'crushing': 6, 'piercing': 5,
-                                         'chopping': 4},
+                              'resist': {'crushing': 10, 'piercing': 14,
+                                         'chopping': 10},
                               'magic_resist_base': 8,
                               'immunities': {'shadow': 8, 'elemental': 8,
                                              'nature': 8, 'light': 8,
@@ -122,7 +129,9 @@ class CardTests(unittest.TestCase):
             'worn_bonuses': {},
             'grid': (85, 74),
             'date': (1124, 8, 6), 'time': (14, 54), 'combat': False,
-            'worn': ((11, 249, 1), (14, 371, 1), (5, 742, 1), (8, 918, 20))})
+            'worn': ((11, 249, 1, 100, 16900), (14, 371, 1, 100, 3223322756),
+                 (5, 742, 1, 92, 1073746181),
+                 (8, 918, 20, 100, 3225420040))})
 
 
     def test_crit_native_formula(self):

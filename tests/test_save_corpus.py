@@ -278,11 +278,13 @@ class TestSaveCorpus(unittest.TestCase):
             [(4, 1, bytes(20), 702), (9, 50, b'', 922)]))
         wallet, worn = load_hero_inventory(world)
         self.assertEqual(wallet.items, (
-            SavedWalletItem(0x12, 0, 17), SavedWalletItem(0x19, 0, 200),
-            SavedWalletItem(0x12, 0, 23)))
+            SavedWalletItem(0x12, 0, 17, 0, 0),
+            SavedWalletItem(0x19, 0, 200, 0, 0),
+            SavedWalletItem(0x12, 0, 23, 0, 0)))
         self.assertEqual(wallet.money, 40)
         self.assertEqual(worn, (
-            SavedWalletItem(4, 702, 1), SavedWalletItem(9, 922, 50)))
+            SavedWalletItem(4, 702, 1, 0, 0),
+            SavedWalletItem(9, 922, 50, 0, 0)))
 
     def test_wallet_zero_for_absent_or_empty_owner(self):
         from save_reader import load_hero_wallet
