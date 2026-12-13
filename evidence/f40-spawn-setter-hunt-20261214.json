@@ -1,0 +1,7 @@
+{
+  "title": "f40 (+0x40) setter hunt: placement FUN_140222d0 and ctor chain refuted; save-load path = stream via loader; fresh-spawn setter narrowed to 6 factory callers",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 runs (passed+posctrl): runs/place222d0-20261214 (FUN_140222d0: cell->world x=param1*12+6 y=param2*9+4, +0x604/+0x608 cells, float mirrors — NO +0x40 store); runs/spawnfactory-20261214 (FUN_1405c83c 69 lines: ctor FUN_14018f7c then stage ctors FUN_14022cec/14023e74/14024a30/14024858); runs/spawninit1..4-20261214 (all four stages = tiny vtable-swap ctors 0x1408f3f0/0x1408f530/0x1408f778/0x1408f6c8, NO +0x40 store); runs/ctorcallers-20261214 (FUN_14018f7c sole caller = factory); runs/factorycallers-20261214 (factory callers x8); runs/lvlchunk-20261214 (FUN_1403210c root loader: BT_VARS..BT_HERO, hero factory(2)+FUN_1401e424, children factory(2)+vtable+4 loader FUN_1401e758 + [0xaf0]=1,[0x3ca]=0 + register FUN_140368d4)",
+  "finding": "Save-load: +0x40 overwritten from stream by FUN_1401e758 (no template setter on this path). Fresh SEF spawn: setter must be in one of the remaining factory callers (FUN_14036978, FUN_14028af8, FUN_14034064, FUN_140315f4, FUN_1403665c, FUN_140325fc) as post-factory template-apply; ctor chain leaves +0x40=-1. Port impact: none (f40 is spawn-constant 46/49 per template, already recorded from saves)",
+  "status": "REFUTED (placement + 5 ctors) / PROVEN_STATIC (save-load stream path). OPEN minor: fresh-spawn template-apply site among 6 callers"
+}
