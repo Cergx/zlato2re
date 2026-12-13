@@ -1,0 +1,8 @@
+{
+  "title": "P1#6 placed_terminal perf already met: placed suite 292 tests in 84.8s (roadmap 496s estimate stale after memoization/shared_pak)",
+  "date": "2026-12-13",
+  "sources": "In-session measurements (script mode, this host): tests/test_placed_terminal.py 219 tests Ran in 70.7-79.5s across two runs; tests/test_placed_checkpoint.py 24 in 3.1s; tests/test_placed_dialogue.py 38 in 7.9s; tests/test_placed_travel_script.py 11 in 1.5s; total wall 84.8s, all rc=0. Micro-costs: Pak cold init scripts.pak 0.01s / magic.pak 0.01s / levels.pak 0.14s (index only); PlacedSession() construction 0.51s cold",
+  "analysis": "Roadmap P1#6 (placed_terminal subprocess perf 496s -> target <120s via shared Pak across children) predates the corpus-memoization + shared_pak work (skills zlato2re-corpus-memoization, pak_reader.shared_pak process cache keyed by realpath+size+mtime). Current placed suite total 84.8s < 120s target with no cross-process cache. Dominant remaining cost is in-process per-test dialogue evaluation (~0.32s/test in test_placed_terminal), not Pak loading (<=0.14s cold, amortized) — cross-process Pak temp cache would save at most ~0.1-0.5s per subprocess child (11 subprocess.run sites in test_placed_terminal) and is not proportionate",
+  "recommendation": "Close P1#6 as already-met. Remaining suite-level lever is run_all parallel sharding (GLOBAL_AUDIT tooling #1, ~35min sequential -> <10min) — separate infra task, not Pak caching",
+  "status": "MEASURED (all four placed test files green in-session with timings above)"
+}
