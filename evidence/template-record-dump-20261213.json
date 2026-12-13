@@ -1,0 +1,23 @@
+{
+  "title": "Live EXE template records dumped: alignment resolved, resist/AC template fields inert for clothing",
+  "date": "2026-12-13",
+  "session": "runs/template-dump-297/ (slot1 load via iteration671 slot1move flow, COMPLETED_SLOT1MOVE, cleanup_ok=true, authoritative unchanged); scan template-scan.json: pid 29136, 232189952 bytes scanned in 1.15s, 8 candidates",
+  "method": "Read-only ReadProcessMemory scan of the disposable GoldenLand.exe process for the loader record signature rec+4==h0 && rec+8==h1 (anchors from items.pak via parse_tag4_item_record), full 0xa0 record dumped per candidate; positives: refs 297 (h0=12,h1=0x40000064), 381/380 (h0=14,h1=0xC0000064), plus an unidentified h0=14 ref with tail[2]=693",
+  "record_layout_measured": {
+    "297_rec_dwords_0_19": [6, 12, 1073742084, 300, 88, 40, 0, 5, 0, 0, 0, 7, 1, 10, 1, 13, 1, 1, 1, 1],
+    "381_rec_dwords_0_19": [2, 14, 3221225604, 1359, 50, 38, 0, 6, 0, 0, 0, 8, 1, 1, 1, 12, 1, 1, 1, 1],
+    "mapping": "rec[1]=h0, rec[2]=h1, rec[12]=h2 (rec+0x30); rec[3..11]=tail[2..10] (9-dword block); rec[13..19]=tail[11..17] (7-dword block, evidence permutation +0x34/+0x38/+0x40/+0x3c/+0x4c/+0x44/+0x48 consistent); rec[20..30]=blob pointers (puppet/icon/tech strings) with zero gaps; rec[31..36]=tail[18..23] (class arm six); tail[24] and tail[0..1] unread by loader for clothing. rec[0] varies across copies (6/2 vs heap pointer): per-container clones, 3 copies of 297 and 2 each of 381/380 found with identical core fields",
+    "arm_297": [18, 0, 25, 0, 15, 0],
+    "arm_381": [29, 0, 17, 0, 20, 0],
+    "arm_380": [14, 0, 23, 0, 17, 0]
+  },
+  "alignment_contradiction_RESOLVED": "The loader contradiction in ac-getter-hunt (28 reads vs 25 tail words; fields (18,25,15) vs required ~(42,39,48)) dissolves: B-triple fields are rec[32/34/36] = tail[19/21/23] depending on row base (+4 offset), which are ZERO for clothing; the (18,25,15) words land at rec[31/33/35] and are not B-triple inputs under the template+4 row base. Offline census: all 80 clothing refs (h0 in {12,14}) have tail[9]==tail[19]==tail[21]==tail[23]==0.",
+  "consequences": [
+    "AC row term T=(cond*0.005+0.5)*unsigned(row+0x24): row+0x24 = template+0x28 = rec[10] = tail[9] = 0 for every clothing ref => T=0 structurally for clothing, matching all direct frames (the port's T=0 is now derived, not empirical).",
+    "B-triple resist contributions from template fields are ZERO for clothing under either row base (zeros at rec[32/34/36]; at rec[31/33/35] under template base the values (18,25,15) still cannot produce measured intrinsics (14,13,16)). The measured clothing intrinsics (tests/fixtures/clothing_intrinsic.json: 297=(14,13,16), non-additive pair) therefore do NOT come from template fields; hero_card's empirical _CLOTHING_INTRINSIC table remains the behavior model, mechanism (instance effect rows vs Server sheet path) unbound.",
+    "Loader read-count puzzle closed: 9+7+6 tail words = tail[2..23]; the remaining reads are header dwords and string blobs whose payloads become the rec[20..30] pointers, not tail words."
+  ],
+  "supersedes": "ac-getter-hunt-20261213.json loader_20261213 ALIGNMENT CONTRADICTION and IDENTITY UNBOUND paragraphs (both resolved above); decision/row_term_intervals T>=0 observation now structurally explained for clothing.",
+  "remaining": "Intrinsic mechanism for clothing resists (instance mods vs server path); B-triple fields for non-clothing classes (class 6 nine-word arm may carry nonzero fields); AC con<13 mined sweep re-measure still open.",
+  "artifacts": "runs/template-dump-297/template-scan.json, runs/template-dump-297/runtime-observation.json, runs/template-dump-297/dump_templates.py"
+}
