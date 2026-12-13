@@ -220,7 +220,24 @@ RS_PERSON_TRANSFER_ALL_ITEMS = 0x05000003
 RS_PERSON_ADD_ITEM = 0x05000004
 
 
+_GRANTS_CACHE = {}
+
+
 def packaged_item_grants(pak_scripts):
+    """Memoized wrapper: corpus evaluations call this per entry with
+    the same Pak object, and the census re-reads every packaged .cs
+    script each time (quadratic). Pak contents are immutable."""
+    entry = _GRANTS_CACHE.get(id(pak_scripts))
+    if entry is not None and entry[0] is pak_scripts:
+        return entry[1]
+    if len(_GRANTS_CACHE) >= 4:
+        _GRANTS_CACHE.clear()
+    result = _packaged_item_grants_uncached(pak_scripts)
+    _GRANTS_CACHE[id(pak_scripts)] = (pak_scripts, result)
+    return result
+
+
+def _packaged_item_grants_uncached(pak_scripts):
     """The (owner, item) pairs packaged scripts hand to a NON-hero actor.
 
     The four transfer commands take the destination as their second argument

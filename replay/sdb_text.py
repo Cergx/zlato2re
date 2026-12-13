@@ -53,8 +53,13 @@ def is_cyrillic(text):
 XOR_KEY = 0xAA
 
 
+_XOR_TABLE = bytes(b ^ XOR_KEY for b in range(256))
+
+
 def _decode_text(raw, xor_key):
-    if xor_key:
+    if xor_key == XOR_KEY:
+        raw = raw.translate(_XOR_TABLE)
+    elif xor_key:
         raw = bytes(b ^ xor_key for b in raw)
     return raw.decode('cp1251', 'replace')
 
@@ -124,17 +129,31 @@ def walk_sdb_auto(payload):
     return candidates[0][2], candidates[0][1]
 
 
+_PHRASE_CACHE = {}
+
+
 def phrase_by_key(payload, key):
     """Text of one SDB record by integer key, or None.
 
     Thin lookup over walk_sdb, so the exact-closure walk remains the proof.
     No selection/link semantics claimed: which key the game shows for a
     given dialogue state is resolved by the consumer, not here.
+
+    The walked dict is memoized per payload object (strong reference
+    kept, so id() cannot be recycled): corpus checks resolve
+    thousands of keys against one payload, and re-walking the whole
+    member per key is quadratic. Payloads are immutable bytes.
     """
-    for k, text in walk_sdb(payload):
-        if k == key:
-            return text
-    return None
+    entry = _PHRASE_CACHE.get(id(payload))
+    if entry is None or entry[0] is not payload:
+        if len(_PHRASE_CACHE) >= 4:
+            _PHRASE_CACHE.clear()
+        phrases = {}
+        for k, text in walk_sdb(payload):
+            phrases.setdefault(k, text)
+        entry = (payload, phrases)
+        _PHRASE_CACHE[id(payload)] = entry
+    return entry[1].get(key)
 
 
 def is_sentence(s):
