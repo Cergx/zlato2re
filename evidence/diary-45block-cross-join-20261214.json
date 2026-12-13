@@ -1,0 +1,8 @@
+{
+  "title": "Diary 45-blocks proven to carry cross-family edges exactly (41/41 set equality); head count@3=42 inference strengthened",
+  "date": "2026-12-14",
+  "sources": "Offline in-session: replay/diary_blocks.diary_chunk(slot1) block walk + replay/diary_graph.diary_edges + replay/quest_tables.load_quest_tables stem rule (test_diary_graph classification: internal 141 / cross 41)",
+  "join": "Size-45 blocks' (w1,w2) pair set == cross-family edge set exactly (41==41, both differences empty). Size-22 blocks carry internal stage records (126 blocks, 95 dated; w1=group 39 distinct, w2=stage). Head count@3=42 remains [INFERENCE: 41 cross + tower root] per diary_graph docstring — now backed by block-type binding",
+  "change": "replay/diary_blocks.py docstring updated with proven join (comment only)",
+  "status": "PROVEN_OFFLINE (set equality). OPEN: count@3 root term + 14/8-block roles"
+}

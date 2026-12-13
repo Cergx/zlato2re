@@ -4,7 +4,10 @@ slot1's diary tiles EXACTLY: a 48-dword head (magic/len/count@3=42 +
 first-entry header) + 197 marker blocks (gap 22 x126 / 45 x41 /
 8 x15 / 14 x15) + a 2-dword end marker [0x14004F33, 0]. Blocks 22/45/14
 carry a date triple; block-8 is dateless. Payload word meanings stay
-open; the walk pins shape, count and exact tiling.
+open; the walk pins shape, count and exact tiling. Proven join
+(2026-12-14): the 41 size-45 blocks' (w1,w2) pairs are exactly the
+cross-family diary edges (diary_graph internal/cross split 141/41);
+count@3=42 = 41 cross + root [INFERENCE stands].
 """
 from __future__ import annotations
 
