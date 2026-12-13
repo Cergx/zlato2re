@@ -1,0 +1,7 @@
+{
+  "title": "EntityPresentation combat wiring: best-effort combat sheet preload + fail-closed action selection in update()",
+  "date": "2026-12-14",
+  "changes": "replay/entity_presentation.py: load() refactored to decode_anim(required) helper — idle/walk remain mandatory (identical errors), COMBAT_ANIMS (cast/suffer/die/hits0/hits1/ss_attack/tb_fun/rt_fun) preloaded best-effort when sheet+record+geometry agree; update(..., action=None) selects a decoded combat sheet, raising PresentationResourceError for undecoded actions (no fallback). Default behavior unchanged for existing callers (input_play passes no action). tests/test_entity_presentation.py +2 tests (preload census, action select + fail-closed); FLOORS 18->20",
+  "verification": "After last edit: tests.test_entity_presentation + test_scene_geometry 26/26 OK",
+  "status": "PROVEN_TEST. OPEN: caller-side combat event plumbing (strike/cast -> action) in viewer remains unscoped"
+}

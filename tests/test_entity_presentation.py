@@ -537,6 +537,16 @@ class TestPresentation(unittest.TestCase):
         self.assertEqual(pres.geometry('cast')['cols'], 12)
         self.assertEqual(pres.geometry('cast')['frame_w'], 80)
 
+    def test_combat_sheets_preloaded_for_family(self):
+        have = set(self.presentation.geometry())
+        self.assertTrue({'cast', 'die', 'suffer', 'hits1'} <= have, have)
+
+    def test_update_action_selects_combat_sheet(self):
+        self.presentation.update(False, False, 1, 100, action='cast')
+        self.assertEqual(self.presentation.state()['anim'], 'cast')
+        with self.assertRaises(PresentationResourceError):
+            self.presentation.update(False, False, 1, 200, action='hits0')
+
     def test_the_producer_publishes_its_binding_provenance(self):
         provenance = self.presentation.binding_provenance()
         self.assertTrue(provenance['resolved'])

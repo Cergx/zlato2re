@@ -74,6 +74,10 @@ from dataclasses import dataclass
 
 ANIM_IDLE = 'tb_stay'
 ANIM_WALK = 'tb_go'
+# Combat sheets preloaded best-effort at load (family-variant subsets);
+# see ANIM_ACTION in scene_render for the .pad flag map.
+COMBAT_ANIMS = ('cast', 'suffer', 'die', 'hits0', 'hits1', 'ss_attack',
+                'tb_fun', 'rt_fun')
 
 # The native direction vocabulary actually produced by GroundMovement:
 #   idle heading  0..7   (arrival maps the 16-value walk heading through the
@@ -276,25 +280,43 @@ class EntityPresentation:
         self.res_name = self._resolved['family']
         from csx import decode as csx_decode
         import scene_render as sr
-        for anim in (self.binding.idle_state, self.binding.walk_state):
+        def decode_anim(anim, required):
             key = sheet_key(self.res_name, anim)
             if key not in persons_pak.by_name:
-                raise PresentationResourceError('missing animation sheet %r' % key)
+                if required:
+                    raise PresentationResourceError(
+                        'missing animation sheet %r' % key)
+                return False
             record = sr.pad_record(persons_pak, self.res_name, anim)
             if record is None:
-                raise PresentationResourceError(
-                    'missing .pad action record for %s/%s' % (self.res_name, anim))
+                if required:
+                    raise PresentationResourceError(
+                        'missing .pad action record for %s/%s'
+                        % (self.res_name, anim))
+                return False
             cols, rows, frame_w, frame_h, duration_ms = record
             sheet = csx_decode(persons_pak.read(key))
             grid = sr.person_grid(persons_pak, self.res_name, anim, sheet)
             if grid is None or tuple(grid) != (cols, rows, frame_w, frame_h):
-                raise PresentationResourceError(
-                    'sheet geometry disagrees with its .pad record for %s/%s: '
-                    '%r vs %r' % (self.res_name, anim, grid, record))
+                if required:
+                    raise PresentationResourceError(
+                        'sheet geometry disagrees with its .pad record '
+                        'for %s/%s: %r vs %r'
+                        % (self.res_name, anim, grid, record))
+                return False
             self._sheets[anim] = sheet
             self._records[anim] = {'cols': cols, 'rows': rows,
                                    'frame_w': frame_w, 'frame_h': frame_h,
                                    'duration_ms': duration_ms}
+            return True
+        for anim in (self.binding.idle_state, self.binding.walk_state):
+            decode_anim(anim, required=True)
+        # Combat sheets are family-variant (hits0 vs hits1, ss_attack only
+        # on some families): preload every one the family actually ships,
+        # skip the rest. update(action=...) selects among decoded records.
+        for anim in COMBAT_ANIMS:
+            if anim not in self._records:
+                decode_anim(anim, required=False)
         self._pak = persons_pak
         return self
 
@@ -304,16 +326,26 @@ class EntityPresentation:
         return dict(self._records[anim])
 
     # -- observation side --------------------------------------------------
-    def update(self, moving, turning, heading, tick_ms):
+    def update(self, moving, turning, heading, tick_ms, action=None):
         """Advance presentation from the mover's calculated state.
 
         Returns True when the produced frame changed. `tick_ms` is the mover's
-        own processed clock; no world tick is invented here.
+        own processed clock; no world tick is invented here. `action`
+        optionally selects a preloaded combat sheet (cast/suffer/die/...)
+        instead of walk/idle; requesting an action the family does not
+        ship raises PresentationResourceError (fail-closed, no fallback).
         """
         if self._pak is None:
             raise PresentationResourceError('load() must run before update()')
-        anim = (self.binding.walk_state if (moving or turning)
-                else self.binding.idle_state)
+        if action is not None:
+            if action not in self._records:
+                raise PresentationResourceError(
+                    'combat action %r not decoded for %s (have %s)'
+                    % (action, self.res_name, sorted(self._records)))
+            anim = action
+        else:
+            anim = (self.binding.walk_state if (moving or turning)
+                    else self.binding.idle_state)
         cols = self._records[anim]['cols']
         rows = self._records[anim]['rows']
         pace_ms = self._records[anim]['duration_ms']
