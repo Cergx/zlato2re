@@ -12,7 +12,8 @@ if _ROOT not in sys.path:
 from PIL import Image, ImageDraw  # noqa: E402
 
 from automation.native_state_gates import (  # noqa: E402
-    context_gate, dark_reply_point, diff_gate, owner_multiset, target_gate)
+    context_gate, dark_reply_point, diff_gate, owner_multiset, target_gate,
+    server_dialog_state)
 
 
 def _row(kind, ref, amount):
@@ -24,6 +25,15 @@ def _row(kind, ref, amount):
             'kind_u32_at_0x08': kind,
             'item_reference_u32_at_0xA8': ref,
             'amount_signed_i32_at_0xB0': amount}
+
+
+
+def _u32_reader(memory):
+    def read(address):
+        if address not in memory:
+            raise OSError('unmapped address %#x' % address)
+        return memory[address]
+    return read
 
 
 class TestNativeStateGates(unittest.TestCase):
@@ -56,6 +66,70 @@ class TestNativeStateGates(unittest.TestCase):
         self.assertFalse(context_gate({'active': 1, 'generation': 2, 'caller': 22},
                                       expected))
         self.assertFalse(context_gate({'active': 0, 'generation': 3, 'caller': 4294967295}))
+
+
+    def test_server_dialog_state_resolves_phrase_and_reply_keys(self):
+        memory = {
+            0x14088DE8: 0x100000,
+            0x1002CC: 1, 0x1002C0: 7, 0x1002D4: 22,
+            0x105528: 0, 0x1002C4: 0x200000,
+            0x200000: 0x200100, 0x200004: 16546,
+            0x200100: 0, 0x200104: 13649,
+        }
+        state = server_dialog_state(_u32_reader(memory))
+        self.assertEqual(state['status'], 'ok')
+        self.assertEqual(state['generation'], 7)
+        self.assertEqual(state['caller'], 22)
+        self.assertEqual(state['phrase_key'], 16546)
+        self.assertEqual(state['reply_keys'], [13649])
+
+    def test_server_dialog_state_distinguishes_empty_no_context_and_read_error(self):
+        empty = {
+            0x14088DE8: 0x100000,
+            0x1002CC: 1, 0x1002C0: 7, 0x1002D4: 22,
+            0x105528: 0, 0x1002C4: 0,
+        }
+        self.assertEqual(server_dialog_state(_u32_reader(empty))['status'],
+                         'empty')
+        self.assertEqual(server_dialog_state(lambda address: 0)['status'],
+                         'no_server_context')
+        broken = dict(empty)
+        broken[0x1002C4] = 0x200000
+        state = server_dialog_state(_u32_reader(broken))
+        self.assertEqual(state['status'], 'read_error')
+        self.assertEqual(state['read_error']['address'], '0x200000')
+
+    def test_server_dialog_state_detects_cycles_and_node_limit(self):
+        memory = {
+            0x14088DE8: 0x100000,
+            0x1002CC: 1, 0x1002C0: 7, 0x1002D4: 22,
+            0x105528: 0, 0x1002C4: 0x200000,
+            0x200000: 0x200100, 0x200004: 16546,
+            0x200100: 0x200000, 0x200104: 13649,
+        }
+        cycle = server_dialog_state(_u32_reader(memory))
+        self.assertEqual(cycle['status'], 'cycle')
+        self.assertEqual(cycle['reply_keys'], [13649])
+        memory[0x200100] = 0
+        limited = server_dialog_state(_u32_reader(memory), max_nodes=1)
+        self.assertEqual(limited['status'], 'node_limit')
+        with self.assertRaises(ValueError):
+            server_dialog_state(_u32_reader(memory), max_nodes=0)
+
+    def test_server_dialog_state_keeps_partial_keys_on_read_error(self):
+        memory = {
+            0x14088DE8: 0x100000,
+            0x1002CC: 1, 0x1002C0: 7, 0x1002D4: 22,
+            0x105528: 0, 0x1002C4: 0x200000,
+            0x200000: 0x200100, 0x200004: 16546,
+            0x200100: 0,
+        }
+        state = server_dialog_state(_u32_reader(memory))
+        self.assertEqual(state['status'], 'read_error')
+        self.assertEqual(state['read_error']['address'], '0x200104')
+        self.assertEqual(state['node_count'], 1)
+        self.assertEqual(state['phrase_key'], 16546)
+
 
     def test_owner_multiset_preserves_multiplicity_and_rejects_mismatch(self):
         one = _row(25, 1019, 1)

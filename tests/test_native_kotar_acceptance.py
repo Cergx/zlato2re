@@ -48,6 +48,21 @@ def _fixture():
         },
     }
 
+def _observe_only_fixture():
+    info = _page()['info']
+    info['context'].update({
+        'status': 'empty', 'server_pointer': '0x3f90068', 'head': '0x0',
+        'nodes': [], 'node_count': 0, 'keys': [], 'phrase_key': None,
+        'reply_keys': [], 'max_nodes': 16,
+    })
+    return {
+        'status': 'OBSERVED_ONLY',
+        'stop_reason': 'first gated page captured; no reply input sent',
+        'events': [],
+        'stage0': {'info': info},
+    }
+
+
 
 class TestNativeKotarAcceptance(unittest.TestCase):
     def test_h1_requires_no_owner_delta_and_keeps_unobserved_distinct(self):
@@ -103,11 +118,34 @@ class TestNativeKotarAcceptance(unittest.TestCase):
         self.assertEqual(route_exit_code('H2_ITEM_DELTA'), 0)
         self.assertEqual(route_exit_code('STOPPED'), 1)
         self.assertEqual(route_exit_code('REFUSED'), 1)
+        self.assertEqual(route_exit_code('OBSERVED_ONLY'), 0)
+
+    def test_observe_only_requires_page_and_no_reply_input(self):
+        route = _observe_only_fixture()
+        verdict = classify_route(route)
+        self.assertEqual(verdict['verdict'], 'OBSERVED_ONLY')
+        self.assertEqual(verdict['server_dialog']['status'], 'empty')
+        self.assertFalse(verdict['reply_input_sent'])
+
+        route['events'] = [{'key': 'DIK_1'}]
+        self.assertEqual(classify_route(route)['verdict'], 'REFUSED')
+
+        route = _observe_only_fixture()
+        route['stage0']['info']['text_match']['match'] = False
+        self.assertEqual(classify_route(route)['verdict'], 'REFUSED')
 
     def test_runner_check_observation_exit_codes(self):
         runner = os.path.join(_ROOT, 'tools', 'native_kotar_route.py')
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, 'observation.json')
+            with open(path, 'w', encoding='utf-8') as handle:
+                json.dump({'state_visual_route': _observe_only_fixture()}, handle)
+            observed = subprocess.run(
+                [sys.executable, runner, '--check-observation', path],
+                capture_output=True, text=True)
+            self.assertEqual(observed.returncode, 0, observed.stderr)
+            self.assertEqual(json.loads(observed.stdout)['verdict'], 'OBSERVED_ONLY')
+
             with open(path, 'w', encoding='utf-8') as handle:
                 json.dump({'state_visual_route': _fixture()}, handle)
             ok = subprocess.run([sys.executable, runner, '--check-observation', path],

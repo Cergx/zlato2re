@@ -68,10 +68,38 @@ def _page_identified(route, name):
     info = (route.get(name) or {}).get('info') or {}
     return page_input_allowed(info)
 
+def _classify_observed_only(route):
+    """Validate a captured stage0 page without pretending a reply was sent."""
+    stage0 = route.get('stage0') or {}
+    info = stage0.get('info') or {}
+    context = info.get('context') or {}
+    required = ('status', 'server_pointer', 'head', 'nodes', 'node_count',
+                'keys', 'phrase_key', 'reply_keys', 'max_nodes')
+    valid = (
+        route.get('stop_reason') == 'first gated page captured; no reply input sent'
+        and route.get('events') == []
+        and page_input_allowed(info)
+        and context.get('status') in {
+            'ok', 'empty', 'no_server_context', 'read_error', 'cycle',
+            'node_limit',
+        }
+        and all(key in context for key in required)
+    )
+    return {
+        'verdict': 'OBSERVED_ONLY' if valid else 'REFUSED',
+        'reason': ('matched initial Kotar page; no reply input sent' if valid
+                   else 'observe-only page/state gate not met'),
+        'server_dialog': context,
+        'reply_input_sent': bool(route.get('events')),
+    }
+
+
 
 def route_exit_code(status):
-    """H1/H2 are completed observations; all other statuses fail the command."""
-    return 0 if status in ('H1_NO_ITEM_DELTA', 'H2_ITEM_DELTA') else 1
+    """Completed owner observations and a validated no-input capture succeed."""
+    return 0 if status in (
+        'H1_NO_ITEM_DELTA', 'H2_ITEM_DELTA', 'OBSERVED_ONLY',
+    ) else 1
 
 
 def classify_route(route):
@@ -82,6 +110,9 @@ def classify_route(route):
     ``executed_reply_id`` and ``Kotar_povtor`` remain UNOBSERVED regardless of
     the owner result.
     """
+    if route.get('status') == 'OBSERVED_ONLY':
+        return _classify_observed_only(route)
+
     initial = {
         'accepted': False,
         'before': _rows(route, 'owner_before'),

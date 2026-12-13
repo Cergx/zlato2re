@@ -39,11 +39,15 @@ def _parse_args():
                         help="hash, reference and transform check; no launch or input")
     parser.add_argument("--execute", action="store_true",
                         help="launch the disposable game and send the bounded route")
+    parser.add_argument("--observe-only", action="store_true",
+                        help="open and snapshot the initial Kotar page; send no reply input")
     parser.add_argument("--check-observation", type=Path,
                         help="classify an existing item-observation.json; no launch")
     args = parser.parse_args()
-    if not any((args.validate_only, args.execute, args.check_observation)):
-        parser.error("choose --validate-only, --execute or --check-observation")
+    if sum(bool(value) for value in (
+            args.validate_only, args.execute, args.observe_only,
+            args.check_observation)) != 1:
+        parser.error("choose exactly one of --validate-only, --execute, --observe-only or --check-observation")
     if args.validate_only:
         out = ROOT / "runs" / "native-kotar-route-validate"
     elif args.output is not None:
@@ -115,6 +119,8 @@ source = source.replace(old_route, new_route, 1)
 
 probe = r'''
 
+OBSERVE_ONLY_DIALOG = False
+
 CLIENT_RECORD_ADDRESS = 0x1AF184
 
 
@@ -123,6 +129,14 @@ def state_visual_route(g, hwnd, original_drag):
     import struct
     C, W, U, K = g['C'], g['W'], g['U'], g['K']
     obs, save = g['OBSERVATION'], g['save_observation']
+    if OBSERVE_ONLY_DIALOG:
+        obs['named_contract'] = (
+            'read-only Kotar first-page Server D_Say/D_Answer head and bounded node list')
+        obs['interpretation_limit'] = (
+            'An empty Server list does not prove that no visible page or reply exists; '
+            'the entry row requires the packaged CScript graph and visual confirmation. '
+            'This observation sends no reply input.')
+
     capture = g['capture_snapshot']
     menu = g['menu']
     u32 = g['u32']
@@ -214,12 +228,9 @@ def state_visual_route(g, hwnd, original_drag):
         return all(point is not None for point in points), checks, points
 
     def context():
-        ptr = u32(handle, 0x14088DE8)
-        if not ptr:
-            return {'active': None, 'generation': None, 'caller': None}
-        return {'active': u32(handle, ptr + 0x2CC),
-                'generation': u32(handle, ptr + 0x2C0),
-                'caller': u32(handle, ptr + 0x2D4)}
+        from automation.native_state_gates import server_dialog_state
+        return server_dialog_state(lambda address: u32(handle, address))
+
 
     def owner_rows(snap):
         rows = []
@@ -328,6 +339,12 @@ def state_visual_route(g, hwnd, original_drag):
     try:
         image, info, point0 = wait_page('stage0')
         step['stage0'] = {'info': info, 'context': context()}
+        if OBSERVE_ONLY_DIALOG:
+            step['status'] = 'OBSERVED_ONLY'
+            step['stop_reason'] = 'first gated page captured; no reply input sent'
+            save()
+            return
+
         if context()['active'] != 1:
             raise RuntimeError('stage0 context is not active')
         _, snap0 = capture(hwnd, 'visual-initial', 'visual-initial.png')
@@ -462,6 +479,12 @@ def state_visual_route(g, hwnd, original_drag):
 
 
 '''
+if probe.count('OBSERVE_ONLY_DIALOG = False') != 1:
+    raise RuntimeError("observe-only mode marker changed")
+probe = probe.replace(
+    'OBSERVE_ONLY_DIALOG = False',
+    'OBSERVE_ONLY_DIALOG = %s' % bool(ARGS.observe_only), 1)
+
 
 anchor = "def gated_drag(hwnd, x, y, **kwargs):"
 if source.count(anchor) != 1:
@@ -493,7 +516,8 @@ def _bounded_save(self, fp, format=None, **params):
 Image.Image.save = _bounded_save
 
 compile(source, str(BASE), 'exec')
-for marker in ('state_visual_route', 'DRAG@847:724', 'REFERENCE'):
+for marker in ('state_visual_route', 'DRAG@847:724', 'REFERENCE',
+               'OBSERVE_ONLY_DIALOG'):
     if marker not in source:
         raise RuntimeError('transformed observer lacks marker: ' + marker)
 for reference in REFS:
@@ -547,7 +571,11 @@ if not ARGS.check_observation:
             route_status = (data.get('state_visual_route') or {}).get('status')
         except Exception:
             route_status = None
-    code = route_exit_code(route_status)
+    if ARGS.observe_only and route_status == 'OBSERVED_ONLY':
+        code = 0
+        print('native-kotar-route observation-only: first Kotar page captured without a reply')
+    else:
+        code = route_exit_code(route_status)
     if code:
         print('native-kotar-route failed: route status %r' % (route_status,))
     raise SystemExit(code)

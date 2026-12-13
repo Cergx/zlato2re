@@ -1022,6 +1022,48 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             # matches the held one, and quit never autosaves.
             self.assertEqual(held_lines[3], held_lines[4])
             self.assertFalse(os.path.exists(checkpoint))
+
+    def test_rest_admission_choices_and_fresh_checkpoint_round_trip(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-rest-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            with patch.object(terminal, '_tick_ms', return_value=100):
+                session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+                result = session.run(io.StringIO(
+                    'clock\nrest 24\nclock\n1\n1\n1\n'
+                    'clock hold\nrest 3\nclock\nclock resume\nrest 2\nrest\n'
+                    'rest 1\nrest 3\nrest 6\nrest 12\nrest 24\nsave\nquit\n'),
+                    output)
+            self.assertEqual(result, 0)
+            text = output.getvalue()
+            clocks = [line[line.index('Clock:'):] for line in text.splitlines()
+                      if 'Clock:' in line]
+            self.assertIn('rest requires a settled dialogue close', text)
+            self.assertIn('resume the calculated clock before resting', text)
+            self.assertEqual(text.count('Refused: use rest <1|3|6|12|24>'), 2)
+            self.assertEqual(clocks[0], clocks[1])
+            self.assertEqual(clocks[2], clocks[3])
+            self.assertEqual([line.split()[1:3] for line in clocks[5:]], [
+                ['1124-05-11', '07:12:00.000'], ['1124-05-11', '10:12:00.000'],
+                ['1124-05-11', '16:12:00.000'], ['1124-05-12', '04:12:00.000'],
+                ['1124-05-13', '04:12:00.000']])
+            saved = _checkpoint_session(checkpoint)
+            self.assertEqual(saved['diary']['roots'][0]['date_words'], [1124, 5, 11])
+            resumed = _run_terminal('clock\nrest 24\nsave\nquit\n',
+                                    '--resume-checkpoint', checkpoint)
+            self.assertEqual(resumed.returncode, 0, resumed.stdout + resumed.stderr)
+            self.assertEqual(resumed.stderr, '')
+            self.assertIn(clocks[-1], resumed.stdout)
+            after = _checkpoint_session(checkpoint)
+            self.assertEqual((after['clock']['year'], after['clock']['month'],
+                              after['clock']['day']), (1124, 5, 14))
+            self.assertEqual(after['diary'], saved['diary'])
+            self.assertEqual(after['owner'], saved['owner'])
+
     def test_held_earn_refuses_save_resumes_uncharged_and_repeats(self):
         import replay.kotar_terminal as terminal
 

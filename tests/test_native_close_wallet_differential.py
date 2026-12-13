@@ -22,8 +22,8 @@ class TestNativeCloseWalletDifferential(unittest.TestCase):
 
     def _decode(self, path):
         world = load_world(path.read_bytes())[1]
-        rows = {name: (value, flags)
-                for name, value, flags in load_vars(world)[1]}
+        rows = {name: (value, kind)
+                for name, value, kind in load_vars(world)[1]}
         body = load_hero(world)[1]
         rec = REF1019_RECORD_OFFSET
         item = {
@@ -43,7 +43,7 @@ class TestNativeCloseWalletDifferential(unittest.TestCase):
                 self.assertEqual(world[name_off:name_off + name_len], b'L1_Svetlograd_s1_MainQuest')
                 value_off = name_off + name_len
                 self.assertEqual(struct.unpack_from('<d', world, value_off)[0], 1.0)
-                self.assertEqual(struct.unpack_from('<I', world, value_off + 8)[0], 0)
+                self.assertEqual(struct.unpack_from('<i', world, MAIN_QUEST_ENTRY_OFFSET - 4)[0], 0)
                 self.assertEqual(rows['L1_Svetlograd_s1_MainQuest'], (1.0, 0))
                 self.assertEqual(rows['ZLATO_state'], (1.0, 0))
                 self.assertEqual(item, {'kind': 25, 'reference': 1019, 'amount': 1})
@@ -58,8 +58,9 @@ class TestNativeCloseWalletDifferential(unittest.TestCase):
                              baseline[1]['L1_Svetlograd_s1_MainQuest'])
             self.assertEqual(rows['ZLATO_state'], baseline[1]['ZLATO_state'])
             self.assertEqual(item, baseline[3])
-            self.assertEqual(world[MAIN_QUEST_ENTRY_OFFSET:MAIN_QUEST_ENTRY_OFFSET + 40],
-                             baseline[0][MAIN_QUEST_ENTRY_OFFSET:MAIN_QUEST_ENTRY_OFFSET + 40])
+            start = MAIN_QUEST_ENTRY_OFFSET - 4
+            end = MAIN_QUEST_ENTRY_OFFSET + 40
+            self.assertEqual(world[start:end], baseline[0][start:end])
 
 
 if __name__ == '__main__':

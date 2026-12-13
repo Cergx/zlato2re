@@ -73,6 +73,96 @@ def context_gate(context, expected=None, active=1, caller=22):
     return True
 
 
+def server_dialog_state(read_u32, max_nodes=16):
+    """Read the live Server dialogue list through a read-only u32 callback.
+
+    The list at ``Server+0x2C4`` is bounded and cycle-checked. Its first key
+    is the phrase; later keys are available replies. Pointer, generation,
+    active/caller fields and the close flag are sampled from the same Server
+    object. A failed read is distinct from an empty list.
+    """
+    if not isinstance(max_nodes, int) or max_nodes < 1:
+        raise ValueError('max_nodes must be a positive integer')
+    result = {
+        'status': 'read_error', 'server_pointer': None, 'active': None,
+        'generation': None, 'caller': None, 'head': None, 'close_flag': None,
+        'nodes': [], 'node_count': 0, 'keys': [], 'phrase_key': None,
+        'reply_keys': [], 'max_nodes': max_nodes,
+    }
+
+    def failed(address, exc):
+        result['status'] = 'read_error'
+        result['node_count'] = len(result['nodes'])
+        result['phrase_key'] = result['keys'][0] if result['keys'] else None
+        result['reply_keys'] = result['keys'][1:]
+
+        result['read_error'] = {
+            'address': hex(address),
+            'error': '%s: %s' % (type(exc).__name__, exc),
+        }
+        return result
+
+    address = 0x14088DE8
+    try:
+        server = read_u32(address)
+    except (OSError, ValueError) as exc:
+        return failed(address, exc)
+    if not server:
+        result.update(status='no_server_context', server_pointer='0x0')
+        return result
+    result['server_pointer'] = hex(server)
+
+    for field, offset in (
+        ('active', 0x2CC), ('generation', 0x2C0),
+        ('caller', 0x2D4), ('close_flag', 0x5528),
+    ):
+        address = server + offset
+        try:
+            result[field] = read_u32(address)
+        except (OSError, ValueError) as exc:
+            return failed(address, exc)
+
+    address = server + 0x2C4
+    try:
+        current = read_u32(address)
+    except (OSError, ValueError) as exc:
+        return failed(address, exc)
+    result['head'] = hex(current) if current else '0x0'
+    if not current:
+        result['status'] = 'empty'
+        return result
+
+    seen = set()
+    status = 'ok'
+    while current and len(result['nodes']) < max_nodes:
+        if current in seen:
+            status = 'cycle'
+            break
+        seen.add(current)
+        address = current
+        try:
+            next_node = read_u32(address)
+            address += 4
+            key = read_u32(address)
+        except (OSError, ValueError) as exc:
+            return failed(address, exc)
+        result['nodes'].append({
+            'address': hex(current),
+            'next': hex(next_node) if next_node else '0x0',
+            'key': key,
+        })
+        result['keys'].append(key)
+        current = next_node
+
+    if status == 'ok' and current:
+        status = 'node_limit'
+    result['status'] = status
+    result['node_count'] = len(result['nodes'])
+    result['phrase_key'] = result['keys'][0] if result['keys'] else None
+    result['reply_keys'] = result['keys'][1:]
+    return result
+
+
 def owner_multiset(snapshot):
     """Return sorted occupied owner rows after raw/parsed agreement.
 
