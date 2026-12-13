@@ -1,0 +1,8 @@
+{
+  "title": "L4_2/L9_2 sublevel walk edges admitted (l4 active assets 18/16; l9_2_3/l9_3 stored-cell); l9_2_1/l9_2_4 excluded",
+  "date": "2026-12-14",
+  "changes": "replay/placed_terminal.py: set + ('l4_2','tg_exit_L4_2_1.scr','l4_2_1') + ('l4_2','tg_exit_L4_2_3.scr','l4_2_3') + ('l9_2','tg_exit_L9_2_3.scr','l9_2_3') + ('l9_2','tg_exit_L9_3.scr','l9_3'); l42_l421_edge/l42_l423_edge active branches with asset 18/16 asserts. tests/test_walk_edge_l4_l9_sub.py (2 tests, 4 drive subTests) + FLOORS 2",
+  "census": "l4_2 subs: centers free but stored-cell BFS no-route (lattice); domains asset18 repr[2408,503] 15/15 anchors free, asset16 repr[2192,1554] 13/13. l9_2 subs: domains all raise palette-absent; centers: _1 free but BFS no-route (undrivable, reverted), _3 free drives, _4 blocked (excluded), L9_3 free drives",
+  "verification": "After last edit: tests.test_walk_edge_l4_l9_sub 2/2 OK (4 drives exact targets); regression l42+l33_sub+c474 OK (7 tests one run)",
+  "status": "PROVEN_LIVE_TERMINAL (4 legs) + NEGATIVES_RECORDED (l9_2_1 no-route, l9_2_4 blocked)"
+}

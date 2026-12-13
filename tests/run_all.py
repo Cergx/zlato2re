@@ -123,6 +123,7 @@ FLOORS = {
     'test_walk_edge_l7_chain.py': 2,
     'test_walk_edge_l10_1_4.py': 2,
     'test_walk_edge_l33_sub.py': 2,
+    'test_walk_edge_l4_l9_sub.py': 2,
     'test_commander_close_checkpoint.py': 10,
     'test_game_clock.py': 8,
     'test_save_vars.py': 5,
