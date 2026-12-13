@@ -1,0 +1,7 @@
+{
+  "title": "RL chain census: l10_1->rl_24 drives; rl_24->rl_40 undrivable (domain asset0 repr[923,0], 96/96 anchors footprint-blocked) — chain stops at rl_24 in terminal",
+  "date": "2026-12-14",
+  "sources": "In-session terminal drive (anchor l10_1 (210,125): exit-go tg_exit_RL_24.scr arrived rl_24 @(138,652); exit-go tg_exit_RL_40.scr refused goal cell (77,0) stored [919,-1] blocked) + offline census (native_trigger_domain + active_trigger_anchors + Player.blocked per anchor)",
+  "finding": "rl_24->rl_40 (already admitted) joins the undrivable border set (l11_1->L11_2, l5_1, l6_1): representative point on y=0 border, every lattice anchor footprint-blocked. Downstream admitted edges (rl_40->l41->l14_1->l14_2) unreachable by terminal drive; reverse admissions in this chain not attempted (no arrival path)",
+  "status": "NEGATIVE_RECORDED. No code change"
+}
