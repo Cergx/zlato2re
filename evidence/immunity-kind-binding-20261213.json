@@ -1,0 +1,7 @@
+{
+  "title": "Worn effects 42/44/47 bound: immunity_gods/light/nature = immunity-resist family k=0/2/5 (FUN_14007fb0 ids 0x2a/0x2c/0x2f, builders 0x1400ccb8..0x1400d000 ids 0x24..0x29)",
+  "date": "2026-12-13",
+  "sources": "Port code read in-session: replay/hero_card.py _BONUS_FIELDS (42 immunity_gods, 43 immunity_elemental, 44 immunity_light, 45 immunity_darkness, 46 immunity_shadow, 47 immunity_nature); replay/effect_rows.py immunity_resist_pct docstring (builders 0x1400ccb8..0x1400d000 ids 0x24..0x29; mod_result = FUN_14007fb0(id 0x2a+k) over d5a8+skill_k+skill_17; addon skill k>14 adds 20) and immunity_factor_pct (FUN_14007fb0 id 0x0d+k damage-side family, ids 13..18 — distinct space)",
+  "binding": "uid233 worn rows (42,+25),(44,+25),(47,+25) = immunity_gods/light/nature worn bonuses; native pct = round(FUN_14007fb0(0x2a+k, d5a8+skill_k+skill_17)) (+20 if addon and skill k>14), clamp [0,90]. School-skill dependence via cb64 (FUN_1400cb64) skill_k + skill17 — closes the worn school itemization: 3 rows, kinds gods/light/nature, k=0/2/5",
+  "status": "PROVEN_OFFLINE (ported bindings cross-checked between _BONUS_FIELDS and effect_rows FUN addresses). OPEN minor: which school skill id each k maps to in the skill table (cb64 by school)"
+}
