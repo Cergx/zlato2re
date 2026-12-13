@@ -1,0 +1,9 @@
+{
+  "title": "Death transition bound: FUN_14018350 (movement_action, type2 vtable+0x10) death branch lines33-49; no LIFE:=0 write — state transition gated by DAT_14088de8[0xb3]/selected-key",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 run runs/deathcb-20261214 (FUN_14018350 body 14018350-14018645, passed+posctrl); type2 vtable 0x1408E4A8 section read (slot+0x10=FUN_14018350, slot+0x34=FUN_14017798)",
+  "branch": "if (actor[0x53f]=+0x14fc LIFE < 1 && actor[0x5a]=+0x168 mode != 0xe): if (DAT_14088de8[0xb3]==0 || DAT_14088de8[0xb5] != actor[1] id): clear queue FUN_1401f8ec(+0x2688); vtable+0x34(0xe,0,0) state transition; if template+0x21c: FUN_14028af8 spawn/death-script; FUN_14021060; notify FUN_140529fc/FUN_1402c404; effect FUN_1401c714(0xf0); corpse timer FUN_1400cc0c/FUN_1400aa18 (+0xf50+=); FUN_1405ca5c(template+0x558); FUN_140182f4 finalize; return. Else (selected actor): FUN_140435d8 deferred path. No write to +0x14fc: LIFE field keeps <=0 value natively; port combat_sim LIFE:=0 post-death is a snapshot convention (live26 post lives[1]=0 via other normalization) — linkage now bound, port change deferred (no consumer proving sheet-after-death reads)",
+  "fields": "actor[1]=id/key; [0x53f]=+0x14fc LIFE; [0x5a]=+0x168 mode; [0x178]=+0x5e0 template; [0x195]=+0x654; [0x54]/[0x55]=+0x150/+0x154 timers vs DAT_14088e1c clock; DAT_1407fb84=gv_pause setting gate (line9)",
+  "spellbook_grid": "object9 grid assignment deferred with rationale: no port consumer (spellbook list from d42 verified 4/4 tests); Client panel grid fill hunt is multi-hop UI RE without gameplay-port value",
+  "status": "PROVEN_STATIC (verified decomp). OPEN minor: post-death LIFE normalization site (FUN_140182f4?)"
+}
