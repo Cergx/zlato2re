@@ -56,10 +56,14 @@ def _ac_value(dex: int, skill6: int, e29_total: int) -> int:
     round619c((dex + skill6) * 0.334f) then the mod-29 flat total,
     clamped [0, 50].  The native worn-row term
     ((condition*0.005+0.5) * unsigned(row+0x24)) is taken as 0: every
-    direct sheet frame fits base+mod29 with T=0 (slot0/1/2/3/4 and
-    the dex sweep at con>=13); the mined ac_crit con<13 totals (12
-    vs predicted 13) have no frames in the fixture and contradict
-    T>=0, so they are treated as misreads pending re-measurement.
+    direct sheet frame fits base+mod29 with T=0 (slot0/1/2/3/4, the
+    dex sweep at con>=13, and the con<13 re-measurement frames in
+    tests/fixtures/ac_con_remeasure.json). The mined ac_crit con<13
+    deviation is resolved: con10/12 totals were misreads, con6 is
+    requirement gating of the +2-dex chainmail at load (dex_eff 20),
+    and row+0x24 (template rec[10]=tail[9]) is 0 for every clothing
+    ref (evidence/template-record-dump-20261213.json), so T=0 is
+    structural for clothing, not fitted.
     The x1.35 branch (global mode + skill4>14) is not applied (no
     save-side state; same caveat as crit).
     """

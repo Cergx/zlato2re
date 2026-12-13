@@ -1,0 +1,47 @@
+{
+  "scope": "Direct-frame re-measurement of the mined ac_crit con<13 points. Cergx (level 20, skill6=1, worn e29 armor_class=+5) sheet variants staged from disposable base slot1 (a52e2e80...) via replay.save_editor.NativeSave.set_sheet_dword(1, con); dex sheet fixed 20. Each variant loaded in disposable runtime, sheet frame captured after held scan-I press post-load (runs/ac-remeasure/).",
+  "points": [
+    {
+      "sheet_con": 6, "displayed": {"str": 8, "con": 10, "dex": 20, "attn": 14, "wis": 9, "int": 9, "luck": 11},
+      "level": 20, "life_max": 59, "energy": "47/47", "ap": "30/36",
+      "ac_total": 12, "ac_base": 7, "native_base_pred": 7,
+      "worn_381_chainmail": "dropped (paper doll unarmored)", "worn_297_greaves": "dropped",
+      "resists": {"crushing": 12, "piercing": 12, "chopping": 11},
+      "frame": "runs/ac-remeasure/runs/con6-r1/afterI1-con6-r1.png",
+      "frame_sha256": "40cc7f0133f051aca183723941e7e7ff7d1288aed9cc81b9fd7f3faf829be052",
+      "mined_ac_crit": {"ac_total": 12, "ac_base": 7, "verdict": "total CORRECT; mechanism = 381 dropped -> dex_eff 20 -> round(21*0.334)=7, not a con term in AC"}
+    },
+    {
+      "sheet_con": 10, "displayed": {"str": 8, "con": 14, "dex": 22, "attn": 14, "wis": 9, "int": 11, "luck": 11},
+      "level": 20, "life_max": 76, "energy": "50/50", "ap": "38/38",
+      "ac_total": 13, "ac_base": 8, "native_base_pred": 8,
+      "worn_381_chainmail": "worn", "worn_297_greaves": "worn",
+      "resists": {"crushing": 29, "piercing": 25, "chopping": 25},
+      "frame": "runs/ac-remeasure/runs/con10-r1/afterI1-con10-r1.png",
+      "frame_sha256": "f28b82d012224fabb6cc668c2b01950220cbcc7d4b2e986f9b7a69ce6895a52b",
+      "mined_ac_crit": {"ac_total": 12, "ac_base": 7, "verdict": "REFUTED by direct frame (13/8); mined total was a misread"}
+    },
+    {
+      "sheet_con": 12, "displayed": {"str": 8, "con": 16, "dex": 22, "attn": 14, "wis": 9, "int": 11, "luck": 11},
+      "level": 20, "life_max": 84, "energy": "50/50", "ap": "38/38",
+      "ac_total": 13, "ac_base": 8, "native_base_pred": 8,
+      "worn_381_chainmail": "worn", "worn_297_greaves": "worn",
+      "resists": {"crushing": 29, "piercing": 25, "chopping": 25},
+      "frame": "runs/ac-remeasure/runs/con12-r3/afterI1-con12-r3.png",
+      "frame_sha256": "58fc9ae0243fc51dc9b81fc16e6ad44f658fea19c59b71aaeb00bc9c5d680ede",
+      "mined_ac_crit": {"ac_total": 12, "ac_base": 7, "verdict": "REFUTED by direct frame (13/8); mined total was a misread"}
+    },
+    {
+      "sheet_con": 13, "displayed": {"str": 8, "con": 17, "dex": 22, "attn": 14, "wis": 9, "int": 11, "luck": 11},
+      "level": 20, "life_max": 88, "energy": "50/50", "ap": "38/38",
+      "ac_total": 13, "ac_base": 8, "native_base_pred": 8,
+      "worn_381_chainmail": "worn", "worn_297_greaves": "worn",
+      "resists": {"crushing": 30, "piercing": 25, "chopping": 25},
+      "frame": "runs/ac-remeasure/runs/con13-r1/afterI1-con13-r1.png",
+      "frame_sha256": "ecb05e28a1f96ccc747460db9b773acd0430afcb82790c51435aba5f1537b4e3",
+      "mined_ac_crit": {"ac_total": 13, "ac_base": 8, "verdict": "CONFIRMED"}
+    }
+  ],
+  "conclusion": "Native AC base round((dex_eff+skill6)*0.334) (FUN_1201f7a0, T=0) fits all four direct frames with DISPLAYED dex. The mined con<13 '(dex+2)//3 -1' term dissolves: sheet-con10/12 totals were frame misreads (381 worn, dex22, base8), and sheet-con6 is ordinary requirement gating (381+297 dropped at load, dex_eff 20, base7). No con term exists in AC; hero_card._ac_value already implements the native base and needs no change. Remaining micro-gap (inside the equipment-gating board item, not AC): exact sheet-con threshold where 381 drops lies in 7..10 (worn at 10, dropped at 6). Displayed con = sheet+4 and displayed dex = sheet+2 (381) across worn variants.",
+  "delivery_note": "Sheet opened only with a focus ground-click first, then held (0.3s) scan-code I presses as separate down/up SendInput events; instant down+up taps in one batch were missed by DI polling (two failed attempts, runs/ac-remeasure/runs/con12{,-r2}). All runs COMPLETED_SLOT1MOVE with cleanup_ok=true."
+}
