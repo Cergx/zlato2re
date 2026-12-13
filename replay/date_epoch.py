@@ -34,7 +34,7 @@ _MONTHS = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 
 
 def _days_from_civil(year: int, month: int, day: int) -> int:
-    days = year * 365 + year // 4
+    days = year * 365 + (year - 1) // 4
     days += sum(_MONTHS[:month - 1])
     if month > 2 and _leap(year):
         days += 1

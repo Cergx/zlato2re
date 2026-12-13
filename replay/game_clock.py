@@ -57,6 +57,16 @@ class GameClock:
         return replace(self.advance((tick - self.last_tick) & 0xffffffff),
                        last_tick=tick)
 
+    def finish_rest(self, hours, tick_ms):
+        """Resolve a PORT_ONLY rest at its nominal calendar deadline."""
+        clock = self.update(tick_ms)
+        days, hour = divmod(clock.hour + hours, 24)
+        ordinal = date(clock.year, clock.month, clock.day).toordinal() - 1 + days
+        deadline = date.fromordinal(ordinal + 1)
+        return replace(clock, year=deadline.year, month=deadline.month,
+                       day=deadline.day, weekday=(ordinal + clock.weekday_bias) % 7,
+                       hour=hour)
+
     def advance(self, elapsed_ms):
         if not 0 <= elapsed_ms <= 0xffffffff:
             raise ValueError('elapsed tick delta must be an unsigned dword')

@@ -58,6 +58,20 @@ class GameClockTests(unittest.TestCase):
         self.assertEqual(clock.advance(1_000_000_000).snapshot(),
                          (1125, 4, 14, 2, 16, 52, 0, 0))
 
+    def test_rest_uses_calendar_deadline_not_default_rate_duration(self):
+        for start, hours, expected in (
+                ((1124, 2, 28), 24, (1124, 2, 29, 23)),
+                ((1124, 12, 31), 1, (1125, 1, 1, 0))):
+            with self.subTest(start=start, hours=hours):
+                clock = replace(GameClock.fresh(tick_ms=100),
+                                year=start[0], month=start[1], day=start[2],
+                                hour=23, minute=12, second=30, millisecond=120)
+                rested = clock.finish_rest(hours, 110)
+                self.assertEqual(rested.snapshot()[:3] + (rested.hour,), expected)
+                self.assertEqual(rested.snapshot()[5:], (12, 30, 720))
+                self.assertEqual(rested.weekday, (clock.update(110).weekday + 1) % 7)
+                self.assertEqual(rested.update(115).snapshot()[5:], (12, 31, 20))
+
     def test_journal_wire_narrowing_and_unsigned_field_order(self):
         self.assertEqual(journal_date((0x10464, 0x105, 0x10b)), '11.05.1124')
         self.assertEqual(journal_date(GameClock.fresh(1).snapshot()), '10.12.1126')

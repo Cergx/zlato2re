@@ -25,6 +25,10 @@ class DateEpochTest(unittest.TestCase):
 
     def test_slot0_is_day_zero(self):
         self.assertEqual(days_from_beginning(1124, 5, 11), 0)
+
+    def test_elapsed_days_crossing_leap_year(self):
+        self.assertEqual(days_from_beginning(1125, 5, 11), 365)
+        self.assertEqual(days_from_beginning(1125, 9, 11), 488)
     def test_day_night(self):
         self.assertEqual(day_night(6), 0.0)
         self.assertEqual(day_night(7), 0.0)

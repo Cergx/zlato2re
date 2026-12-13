@@ -20,8 +20,9 @@ HEAD_DWORDS = 48
 def diary_chunk(slot: int) -> bytes:
     """Raw BT_DIARY chunk bytes for a disposable save slot."""
     base = os.fspath(resolve_host_path('authoritative_zlato2'))
-    payload = open(os.path.join(base, 'Saves', 'slot%d.sav' % slot),
-                   'rb').read()
+    path = os.path.join(base, 'Saves', 'slot%d.sav' % slot)
+    with open(path, 'rb') as stream:
+        payload = stream.read()
     from save_reader import load_world
     world = load_world(payload)[1]
     start = world.find(b'BT_DIARY')

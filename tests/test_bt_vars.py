@@ -1,4 +1,5 @@
 """BT_VARS table tests."""
+import struct
 import sys
 import unittest
 from pathlib import Path
@@ -9,15 +10,16 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
         sys.path.insert(0, entry)
 
 from save_reader import load_world
-from replay.bt_vars import load_vars
+from replay.bt_vars import load_vars, load_vars_full
 
 
 def _chunk(slot):
-    path = (ROOT / 'runtime' / 'disposable' / 'work' / 'game' / 'Saves'
+    path = (ROOT / 'runtime' / 'disposable' / 'base' / 'game' / 'Saves'
             / slot)
     world = load_world(path.read_bytes())[1]
-    start = world.find(b'BT_VARS')
-    return world[start:world.find(b'BT_', start + 8)]
+    start = world.index(b'BT_VARS ')
+    size, = struct.unpack_from('<I', world, start + 8)
+    return world[start:start + 12 + size]
 
 
 class BtVarsTest(unittest.TestCase):
@@ -36,44 +38,28 @@ class BtVarsTest(unittest.TestCase):
         self.assertEqual(variables['L1_Svetlograd_n1_GetWeapon'], 0.0)
         self.assertEqual(variables['L23_IvlisHome_HelpIvlis'], 0.0)
 
-    def test_last_record_no_pad(self):
-        variables = load_vars(_chunk('slot1.sav'))
-        self.assertEqual(variables['svet_tipmoney_time_now'], 410732.0)
+    def test_final_record_has_its_own_kind(self):
+        self.assertEqual(load_vars_full(_chunk('slot1.sav'))[-1],
+                         ('svet_tipmoney_time_now', 410732.0, 0))
 
-    def test_flags_static_kinds(self):
-        from replay.bt_vars import load_vars_full
-        by_name = {name: flag
-                   for name, _value, flag in
-                   load_vars_full(_chunk('slot1.sav'))}
-        self.assertEqual(by_name['Kotar_povtor'], 2)
-        self.assertEqual(by_name['alk'], 2)
-        self.assertEqual(by_name['L1_Svetlograd_n1_GetWeapon'], 0)
-        self.assertEqual(by_name['voevoda_povtor'], 0)
-        self.assertEqual(by_name['problem_ustran_povtor'], 1)
-        self.assertEqual(by_name['svet_tipmoney_time_now'], -1)
-        kinds = {flag for flag in by_name.values()}
-        self.assertEqual(kinds, {-1, 0, 1, 2})
+    def test_kind_precedes_name_and_value(self):
+        rows = load_vars_full(_chunk('slot1.sav'))
+        by_name = {name: kind for name, _value, kind in rows}
+        self.assertEqual(by_name['LastPhrase'], 1)
+        self.assertEqual(by_name['fTest'], 2)
+        self.assertEqual(by_name['alk'], 0)
+        self.assertEqual(by_name['Kotar_povtor'], 0)
+        self.assertEqual({kind for kind in by_name.values()}, {0, 1, 2})
 
-    def test_flags_identical_across_saves(self):
-        from replay.bt_vars import load_vars_full
-        flags = {}
-        for slot in ('slot0.sav', 'slot1.sav'):
-            flags[slot] = {name: flag
-                           for name, _value, flag in
-                           load_vars_full(_chunk(slot))}
-        shared = set(flags['slot0.sav']) & set(flags['slot1.sav'])
+    def test_kind_is_independent_of_entry_order_across_saves(self):
+        slot0 = load_vars_full(_chunk('slot0.sav'))
+        slot1 = load_vars_full(_chunk('slot1.sav'))
+        a = {name: kind for name, _value, kind in slot0}
+        b = {name: kind for name, _value, kind in slot1}
+        shared = a.keys() & b.keys()
         self.assertGreater(len(shared), 800)
-        mismatched = sorted(
-            name for name in shared
-            if flags['slot0.sav'][name] != flags['slot1.sav'][name])
-        self.assertEqual(mismatched, [
-            'L14_1_state', 'L19.P373_Jena_Raba_Life', 'L27_state',
-            'L9_1_state', 'bStateDoor', 'core_19', 'core_59', 'dialog2',
-            'item2', 'item3', 'item5', 'paperguard_povtor',
-            'piratcapitan_life', 'rebel_fighter_povtor'])
-        for name in mismatched:
-            self.assertEqual((flags['slot0.sav'][name],
-                              flags['slot1.sav'][name]), (1, 0))
+        self.assertEqual({name: a[name] for name in shared},
+                         {name: b[name] for name in shared})
 
 
 if __name__ == '__main__':
