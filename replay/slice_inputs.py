@@ -74,14 +74,23 @@ def fighter_fields(inputs):
     identity-only evaluation of the same sheet gives 63). Slice
     words 0/1/8 are strength/constitution/XP, matching the hero
     sheet dwords maximum_life_from_sheet reads."""
+    from replay.alt_factor import ap_value
     from replay.life_regen import maximum_life_from_sheet
+    rows = inputs['modifier_rows']
+    app = applicable_for(inputs)
     return {
         'skills': tuple(inputs['skills']),
         'modifier_rows': tuple(inputs['modifier_rows']),
         'slice_words': tuple(inputs['words']),
         'max_life': maximum_life_from_sheet(
-            inputs['words'], inputs['modifier_rows'],
-            applicable_for(inputs)),
+            inputs['words'], rows, app),
+        # Native FUN_1400c458 over the slice rows (slot1: 38, the
+        # live-observed sheet AP). Encumbrance term 0: the sheet
+        # reads that match carry no walking-load deduction.
+        'ap': ap_value(
+            _skill(inputs, 26, 999), _stat(inputs, 2, 9, 77, 999),
+            _stat(inputs, 3, 8, 78, 999), _skill(inputs, 6, 999), 0,
+            lambda v: modifier_apply(v, 0x1B, rows, app)),
     }
 
 

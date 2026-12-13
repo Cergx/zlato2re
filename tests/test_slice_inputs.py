@@ -101,6 +101,8 @@ class SliceInputsTests(TestCase):
         # max_life comes from the native c304 bound over the slice
         # rows, matching the live-observed sheet maximum for slot1.
         self.assertEqual(attacker.max_life, 80)
+        # AP likewise from FUN_1400c458 over the slice rows.
+        self.assertEqual(attacker.ap, 38)
 
     def test_vertas_empty(self):
         got = inputs_of('slot0.sav')
