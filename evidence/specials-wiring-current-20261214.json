@@ -1,0 +1,8 @@
+{
+  "title": "Merchant specials wiring current-state verified (58 templates wired by default); stale docstring corrected",
+  "date": "2026-12-14",
+  "sources": "Offline in-session: replay/merchant_generation.load_special_data() -> 58 SpecialTemplates + 15 itemclass entries from scripts.pak scripts/item_class_specials/specials.scr; MERCHANT_REGISTRY 53 merchants; generation entry auto-loads special_data when None",
+  "finding": "Audit-map 'general merchant generation beyond pinned templates' P item is narrower than stated: specials source is wired (docstring claimed missing — corrected). mods_unresolved now only marks caller-constructed templates without wired source. Remaining generation gaps (if any) are per-template pin coverage in tests, not source wiring",
+  "verification": "After docstring edit: tests.test_merchant_generation 21/21 OK",
+  "status": "PROVEN_OFFLINE (census) + docstring corrected"
+}

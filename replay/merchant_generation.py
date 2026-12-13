@@ -27,11 +27,11 @@ decoded instruction-level with Zword (store `zword-clean3`):
   one draw per pick while count > 1. Each kept special then builds
   its 20-byte record (tier pick, amount-range pick, scaled amount
   roll, adjustment roll — `_build_mod_record`) from an explicit
-  `SpecialTemplate`. The specials.scr -> native-field mapping lives
-  in the EXE specials manager loader (`scripts/item_class_specials/
-  specials.scr`, path string present in GoldenLand.exe) and is the
-  first missing source; without wired templates kept specials carry
-  `mods_unresolved=True`.
+  `SpecialTemplate`. The specials.scr -> native-field mapping is
+  wired (`load_special_data`: 58 templates, 15 itemclasses from
+  `scripts/item_class_specials/specials.scr`); generation loads it by
+  default, and `mods_unresolved` now marks only templates constructed
+  without a wired source.
 
 The RNG is explicit input state: `MsvcRand(state)` is the MSVC core
 `sub_1406c09f` (`state = state*0x343FD + 0x269EC3`, output bits 16..30).
