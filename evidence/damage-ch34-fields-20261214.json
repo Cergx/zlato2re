@@ -1,0 +1,7 @@
+{
+  "title": "Damage channel mod34 item fields bound: +0x7c/+0x80 (f5e0 tail); three channels = template pairs at +0x7c/80, +0x84/88, +0x8c/90",
+  "date": "2026-12-14",
+  "sources": "Saved verified cli_p decomp runs/pairf5e0-20261214 lines 33-59 (FUN_1201f5e0 tail); sibling runs/pairnext-121f458-20261214 / runs/pairnext-121f2d-20261214",
+  "finding": "f5e0 item branch: scale=(vtable+0x2c stat * DAT_12123ef4 + DAT_12123ef8) * c3f4-STR-term; skill term = aedc weapon-skill or fallback DAT_12123ef0 when field+0x7c==0; outs round(mod34(field*scale+skill)) for fields +0x7c (outA) and +0x80 (outB). Damage template pairs stride-8: (+0x7c,+0x80)=ch34, (+0x84,+0x88)=ch33, (+0x8c,+0x90)=ch35. Supersedes 'f5e0 item fields open' in evidence/damage-pairs-3ch-20261214.json",
+  "status": "PROVEN_STATIC (fields/structure)"
+}
