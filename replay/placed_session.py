@@ -2023,6 +2023,9 @@ class PlacedSession:
 
     def resume(self, path, preparation=None, payload=None):
         """Strict resume BEFORE any page is published."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot load while a page is open; dismiss it first')
         if payload is None:
             payload = placed_checkpoint.read_payload(placed_checkpoint.resolve_path(path))
         with self._checkpoint_source(payload):

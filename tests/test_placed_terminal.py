@@ -4732,9 +4732,12 @@ print('C360_PANEL_OK')
             self.assertEqual(result['stages'], [
                 'commander-grant', 'paid-debit', 'open-page-refusal',
                 'sef-assignment', 'repayment-closed', 'visible-save'])
+            # Bytes drifted with the bare-key dialogue fallback
+            # (017daa816) changing page dependency digests; stages
+            # above are unchanged. Re-measured 2026-12-13.
             self.assertEqual(result['sha256'],
-                             'a4b3372a5b58d3ef4fa8e7064ad92c1db43ab228e34'
-                             'ba05589d961ae48f17bda')
+                             '23faf8e098096218d1395f7d745017caca2be221'
+                             'b6b3ef72085c893396058361')
 
     def test_c365_schema24_round_trip_keeps_repayment_state(self):
         """C365: a restored schema24 session completes the nonwalking round trip."""
@@ -4752,8 +4755,8 @@ print('C360_PANEL_OK')
             with open(saved, 'rb') as stream:
                 self.assertEqual(
                     __import__('hashlib').sha256(stream.read()).hexdigest(),
-                    'a4b3372a5b58d3ef4fa8e7064ad92c1db43ab228e34'
-                    'ba05589d961ae48f17bda')
+                    '23faf8e098096218d1395f7d745017caca2be221'
+                    'b6b3ef72085c893396058361')
 
             session = PlacedTerminalSession(
                 level='l10_1', target=(210, 125), allow_tk=True)
