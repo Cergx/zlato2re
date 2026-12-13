@@ -1,0 +1,7 @@
+{
+  "title": "Diary marker is record TAIL (record[21]) not head: port marker-walk is off-by-one shifted; gaps 45/14/8 are blob-boundary artifacts",
+  "date": "2026-12-14",
+  "sources": "Offline census over slot1 diary_chunk with loader-exact blob grid (runs/diaryload2-20261214 structure): 198 marker occurrences (0x14004F33); offset from preceding record start: 21x183, 7x12, 13x3; marker-headed records = 0 of 225",
+  "finding": "Port block [marker][w1][w2] = native [rec[21]][rec_next[0]][rec_next[1]] — the 41/41 edge proof holds because native edge records carry quest/stage at [0]/[1]. Gap sizes: 22 = consecutive records; 45 = rec + size-preset dword + ... across blob boundary (preset+key region); 14/8 = partial crossings. Native record[21]=0x14004F33 tail-tags edge records (183/225); offsets 7/13 occurrences are coincidental in-record values. Port diary_blocks marker-walk left unchanged (pinned consumers); loader-exact framing recorded for future reparse",
+  "status": "PROVEN_OFFLINE (census). No port change this slice"
+}
