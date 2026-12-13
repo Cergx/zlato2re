@@ -46,7 +46,7 @@ def run(path):
 FLOORS = {
     'test_compositor.py': 6, 'test_dialogue.py': 13, 'test_dialogue_corpus.py': 6,
     'test_alt_factor.py': 56,
-    'test_calc_gate.py': 16,
+    'test_calc_gate.py': 18,
     'test_effect_rows.py': 17,
     'test_modifier_eval.py': 8,
     'test_slice_inputs.py': 6,
