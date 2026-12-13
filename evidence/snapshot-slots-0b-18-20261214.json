@@ -1,0 +1,7 @@
+{
+  "title": "Snapshot slots bound: [0xb]=action points (FUN_1201ecd8, exact twin of Server c458/ap_value), [0x18]=combat rating w/ weapon-kind branches (partial)",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p runs runs/slotcli-121ecd8-20261214 (FUN_1201ecd8) and runs/slotcli-121e66-20261214 (FUN_1201e660), passed+posctrl; snapshot builder runs/sheet1205-20261214",
+  "slots": "FUN_1201ecd8(manager,actor,0): encumbrance=((w-cap)/10 via FUN_1201e92c pair, floored 0; param_2!=0 zeroes term); base=skill26*DAT_12123ea4 + (DEX_FUN_120204e8 + (attn_FUN_12020550>>1)) + (DAT_12123ea8 - encumbrance); skill6>14 -> +DAT_12123ea8; mod27; clamp[<6->5, >59->60]. Identical structure to Server FUN_1400c458 (port ap_value) = snapshot[0xb] action_points_max. FUN_1201e660 (slot[0x18]): (luck>>1 + skill24*2 + attn*DAT_12123e78)*DAT_12123e74 + DAT_12123e7c, then weapon-kind branches (item vtable+0x28 kind 3/4/5 -> skill9>9 bonus DAT_12123e70; settings+flags0x20 -> +DAT_12123e6c; no-item skill14>9 -> +DAT_12123e6c) — combat/attack rating, tail not fully read",
+  "status": "PROVEN_STATIC ([0xb] AP). PARTIAL ([0x18] head+branches bound, tail open)"
+}
