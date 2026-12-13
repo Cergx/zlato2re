@@ -1,0 +1,7 @@
+{
+  "title": "Pool-max scale constants file-proven: LIFE level*0.02+1.0, EP level*0.01+1.0 — matches port pool_bound_c304/c3b0 exactly",
+  "date": "2026-12-14",
+  "sources": "Section-mapped f32 reads from authoritative Server.dll (runs/_pe_doubles.py): RVA 0x8dbd4=0.02, 0x8dbd8=1.0, 0x8dbdc=0.01, 0x8dbe0=1.0",
+  "finding": "Independent file-byte confirmation of port constants in replay/alt_factor.py (POOL_C304_COEF/POOL_C3B0_COEF/POOL_C_BASE, pool_bound_c304/c3b0). Port mod-name table (hero_card.py:213: 22='life_max', 23='energy_max') + c280_pair docstring ('+0x1500 pool' twin = EP, actor+0x1500=EP per ENERGY dispatcher write) upgrade LIFE/EP pool assignment from probable to cross-confirmed. Supersedes 'scale constants open' in evidence/poolmax-formulas-20261214.json",
+  "status": "PROVEN_OFFLINE (constants) + cross-confirmed assignment"
+}
