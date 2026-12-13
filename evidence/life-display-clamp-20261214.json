@@ -1,0 +1,7 @@
+{
+  "title": "Display LIFE clamp FOUND: Client snapshot builder FUN_1205e0cc fills pools via FUN_1201eb00/ea7c applies (clamp [0,computed-max] + write-back)",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra cli_p runs runs/sheet1205-20261214 (FUN_1205e0cc 89 lines), runs/poolpair-121eb-20261214 (FUN_1201eb00), runs/poolpair-121ea7c-20261214 (FUN_1201ea7c) — all passed+posctrl. Supersedes BLOCKED in evidence/life-display-clamp-blocked-20261214.json",
+  "finding": "FUN_1205e0cc builds sheet snapshot param_1[0..0x2d] from ~30 getters incl. resist slots 0x1c/0x1d/0x1e (FUN_1201d244/d088/cecc — matches hero_card). Pool outs [7]/[8] via FUN_1201eb00 and [9]/[10] via FUN_1201ea7c: Client twins of Server FUN_1400c280/FUN_1400c1fc (identical vtable+0x34/+0x40 and +0x38/+0x44 slots; ceilings via FUN_1201eb84 / FUN_1201ec30 twins of c304/c3b0). Snapshot read APPLIES the pool: desired clamped [0, computed-max] (iVar2<1->0; ceiling<=desired -> ceiling) and written back — so displayed LIFE/EP are always within [0,max] by construction, even if stored values were out of range",
+  "status": "PROVEN_STATIC (snapshot clamp). XrefDump run failed verification but emitted callers; all cited bodies from passed runs"
+}
