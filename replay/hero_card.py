@@ -23,7 +23,8 @@ may deviate.
 """
 from __future__ import annotations
 
-from replay.alt_factor import ap_value, pool_bound_c304, pool_bound_c3b0
+from replay.alt_factor import (ap_value, capacity_value, pool_bound_c304,
+                               pool_bound_c3b0)
 from replay.hero_core import parse_hero_core
 from replay.save_info import current_date, is_combat_save, parse_bt_info, save_time
 from replay.item_stats import load_item_stats
@@ -186,9 +187,17 @@ def derived_stats(effective, totals, level, worn_refs=(), skills=()):
             skills[26] if len(skills) > 26 else 0, dex, attn,
             skills[6] if len(skills) > 6 else 0, 0,
             lambda v: v + totals.get(27, 0)),
-        'capacity_max': round(2.2 * (strength + const + 1)
-                              + 0.12 * totals.get(30, 0)
-                              + 0.11 * (level - 20), 2),
+        # Native FUN_1400c0ac capacity bound /10 (sheet decimals):
+        # Vertas 20.1 and slot2 41.4 match town sheet reads exactly.
+        # Combat-scene sheet reads (slot1 52.8, slot3 36.08) carry
+        # the actor-flag x1.1 branch, which no save field records;
+        # the skill6>4 x1.5 branch uses the sheet skill. Modifier
+        # 0x1e stays identity (no base hero carries type-0x1e rows;
+        # effect-30 totals remain published in worn_bonuses).
+        'capacity_max': round(capacity_value(
+            strength, const, level,
+            skills[6] if len(skills) > 6 else 0, False,
+            lambda v: v) / 10.0, 2),
         # AC base from dex sweep: (dex+2)//3, -1 for const 6..12
         # (ac_crit.json; slot2 native is 1 higher, suspected clothing).
         'armor_class': ((dex + 2) // 3
