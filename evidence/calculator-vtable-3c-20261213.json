@@ -1,0 +1,18 @@
+{
+  "title": "Calculator vtable 0x140928c0 recovered; slot +0x3c = carried-weight getter FUN_14051358 (AP encumbrance input is weight, not spent AP)",
+  "date": "2026-12-13",
+  "sources": "Verified Ghidra srv_p3 runs (status passed, positive control true): runs/calc88e00-refs-20261213 (GlobalDataRefs 0x14088e00, 161 refs, 2 writes), runs/calcinit-20261213 (FUN_1402fdc0 init: alloc 0x288 + ctor FUN_140584f4 -> DAT_14088e00), runs/calcctor2-20261213 (FUN_140584f4 ctor: base ctor FUN_1400d7e4, vptr=&PTR_FUN_140928c0, +0xc=0), runs/calc3c-20261213 (FUN_14051358 body 14051358-14051601). Vtable bytes read from Server.dll (C:/re/zlato2game/Server.dll) via PE section map (.data1 rva 0x8c000 @ file 0x80000; VA 0x140928c0 -> file 0x868c0)",
+  "calculator_singleton": "DAT_14088e00, allocated size 0x288 in FUN_1402fdc0 alongside DAT_14088da8 (0x58, ctor FUN_14012cc0) and DAT_14088db8 (0x1830, ctor FUN_140161b4); destroyed via DAT_14088e00=0 in FUN_14030278. 161 read refs image-wide — the shared stat/combat calculator",
+  "vtable_census_0x140928c0": {
+    "+0x00": "0x14050f9c", "+0x04": "0x140508cc", "+0x08": "0x14050984", "+0x0c": "0x14050a38",
+    "+0x10": "0x14050dd0 (modifier copy rule; port replay/modifier_eval.py)", "+0x14": "0x14053e08 (global-mode predicate read as *(this vtable+0x14)() in FUN_140265b4)",
+    "+0x18": "0x14054234", "+0x1c": "0x14051604", "+0x20": "0x14054624", "+0x24": "0x14051980",
+    "+0x28": "0x14051060", "+0x2c": "0x14058598", "+0x30": "0x14051114",
+    "+0x34": "0x140511d0 (LIFE pair getter; port alt_factor c280_pair docstring)", "+0x38": "0x14051294",
+    "+0x3c": "0x14051358 (carried-weight getter, decompiled below)", "+0x40": "0x14051cfc (EP pair getter FUN_1400c1fc)",
+    "+0x44": "0x14051dc0 (EP setter; CallersOf: sole DATA ref 0x14092904 = this vtable slot)", "+0x48": "0x14051e84", "+0x4c": "0x14058570"
+  },
+  "slot_3c_FUN_14051358": "Resolves actor via world registry (DAT_14088dc4), requires (actor+0x14 & 2)!=0 and actor+0x5a8 in {0,1}; iterates the actor's THREE item containers in order: head at actor+0x10 (then +0x109c, then +0xc — FUN_1404bf8c container-next chain, max 3 heads); per occupied slot adds *(item+0xb0) * *(item+0x14) to the accumulator. item+0xb0 = unit weight, item+0x14 = amount. Returns total carried weight across bag/extra/worn containers. This is the local_38 input of FUN_1400c0ac (round() applied by caller) — weight, definitively NOT a spent-AP accumulator",
+  "consequence_for_ap_model": "FUN_1400c458 AP formula inputs are now all named: skill26, d540/d5a8 stat getters (slice_inputs: words[2] mod9 etc.), skill6, encumbrance=(weight-capacity)/10, mod 0x1b. None encodes spent AP. The live s29/s31 observation (AP 23->13, single FUN_140182c0 write ~0.45s before burst) therefore cannot be a formula-value change unless a mirror stat field (calculator+0x50/0x54/words feeding d540/d5a8) is mutated by the cast path before the refresh tick. Remaining protocol (live): HWBP FUN_140182c0 entry in s31 harness; at the cast-window hit, read calculator mirror fields and FUN_1400c458 stack inputs (skill26/d540/d5a8/encumbrance) before vs after cast to find which input moved. Port ap_value in replay/alt_factor.py is already input-explicit and needs no change",
+  "status": "PROVEN_STATIC (verified dumps + direct file section-mapped slot reads); OPEN (which FUN_1400c458 input moves at cast — live protocol defined)"
+}
