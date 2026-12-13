@@ -1,0 +1,7 @@
+{
+  "title": "f40 (+0x40) fresh-spawn setter BOUND: SEF spawn initializer FUN_14018990 line114 copies spawn-record dword[0x85] (+0x214) into actor+0x40",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 runs (passed+posctrl): runs/cand3665c-20261214 (FUN_1403665c: factory(2) + FUN_14018990(this,&spawn_record) + register array +0x2564); runs/cand325fc-20261214 (FUN_140325fc BT_ENTS loader = stream path, refuted as spawn setter); runs/spawn18990-20261214 (FUN_14018990 body 14018990-14018e3a, 175 lines: '__Person__ %s' log, template fetch by res_name param_1+0x43 -> actor+0x5e0, template+0x244 flag -> +0x6d0, FUN_14021658 + FUN_140222d0 placement from param[0x89..0x8b])",
+  "bind": "FUN_14018990 line114: *(int*)(this+0x40) = param_1[0x85] (spawn record byte +0x214). Neighbors: param[0x86] -> FUN_14021658 arg; param[0x89]/[0x8a] -> +0x5f8/+0x5fc and placement cells. So f40 (Zemfira 46 / Ghost 49) is a field of the native SEF person record as parsed into the spawn struct — template-static because the .sef record is static per placement. Ctor chain leaves -1, spawn init overwrites, save loader overwrites from stream (writer persists +0x40). Full origin chain closed except the .sef parser offset that fills record+0x214 (port tuple level_inhabitants lacks this field; native record is the raw parsed block)",
+  "status": "PROVEN_STATIC (verified spawn-init decompile). OPEN minor: .sef binary offset of the +0x214 field"
+}
