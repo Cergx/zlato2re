@@ -1,0 +1,7 @@
+{
+  "title": "Viewer combat plumbing boundary recorded: EntityPresentation serves RL_5 walk actor only; no strike/cast event surface feeds update(action=)",
+  "date": "2026-12-14",
+  "sources": "replay/input_play.py read: EntityPresentation instantiated via _prepare_rl5_entity_presentation for the controlled RL_5 movement actor; sole update() call in movement_tick passes movement state only (line ~5799); no strike/cast/combat event hooks into presentation (grep defs strike/anim absent)",
+  "finding": "Presentation-side wiring complete (preload + fail-closed action selection, previous slice). Caller-side plumbing has no consumer: RL_5 walk mode has no combat events; calculated-journey combat resolves as text/sim results without animated actor presentation. Wiring action selection requires a combat playback surface (strike/cast events driving a presented actor) that does not exist in the viewer today",
+  "status": "BOUNDARY_RECORDED. OPEN: combat playback surface design (viewer-level feature, not presentation-local)"
+}
