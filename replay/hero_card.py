@@ -100,7 +100,67 @@ def _crit_value(luck: int, skill24: int, e51_total: int) -> int:
 
 # effect -> sheet-order stat index (str, const, dex, attn, int, wis, luck);
 # each pinned by a one-dword native zeroing experiment (see RE_TASKS row 2).
-_EFFECT_STAT = {6: 0, 7: 1, 8: 3, 9: 2, 10: 4, 11: 5, 12: 6}
+# Effects 9/10 corrected 2026-12-13: direct sheet frames with only one
+# of greaves 297 (saved row (9,2)) / chainmail 381 (saved row (10,2))
+# worn show 9 -> intelligence and 10 -> dexterity
+# (tests/fixtures/ac_con_remeasure.json con8/con9 frames); the former
+# mapping was masked by both items being worn in every base fixture.
+_EFFECT_STAT = {6: 0, 7: 1, 8: 3, 9: 4, 10: 2, 11: 5, 12: 6}
+
+
+def _clothing_requirement(reference):
+    """(is_clothing, tail10 word) for a worn reference."""
+    try:
+        stats = load_item_stats(reference)
+    except Exception:
+        return False, None
+    if stats['header'][0] not in (12, 14):
+        return False, None
+    return True, stats.get('con_requirement_word')
+
+
+def _displayed_con(sheet_stats, worn_mods, exclude_reference):
+    total = sheet_stats[1]
+    for kind, reference, saved in worn_mods:
+        if reference == exclude_reference:
+            continue
+        rows = saved
+        if kind in (15, 17):
+            rows = _template_rows(reference)
+            if rows is None:
+                rows = saved
+        for effect, amount in rows:
+            if _EFFECT_STAT.get(effect) == 1:
+                total += amount
+    return total
+
+
+def _gated_worn_mods(worn_mods, sheet_stats, level):
+    """Drop clothing rows failing the native load-time con gate.
+
+    Measured (tests/fixtures/ac_con_remeasure.json, 12 sheet frames):
+    a clothing item (header class 12/14) is worn at load only when the
+    displayed constitution reaches tail[10] + level//4; below that the
+    native returns it to the backpack, so neither its modifier rows
+    nor its resist intrinsics apply. The candidate's own con modifiers
+    are excluded from its test (no measured clothing instance carries
+    one). Meets-gate clothing is untouched.
+    """
+    dropped = set()
+    checked = set()
+    for _kind, reference, _rows in worn_mods:
+        if reference in checked:
+            continue
+        checked.add(reference)
+        is_clothing, word = _clothing_requirement(reference)
+        if not is_clothing or word is None:
+            continue
+        if _displayed_con(sheet_stats, worn_mods,
+                          reference) < word + level // 4:
+            dropped.add(reference)
+    if not dropped:
+        return worn_mods, dropped
+    return (tuple(m for m in worn_mods if m[1] not in dropped), dropped)
 
 
 def _template_rows(reference):
@@ -414,9 +474,11 @@ def hero_card(world: bytes) -> dict:
     name, info = parse_bt_info(world)
     core = parse_hero_core(world)
     worn_mods = load_hero_worn_mods(world)
+    level = xp_to_level(core['xp'])
+    worn_mods, dropped_refs = _gated_worn_mods(worn_mods, core['stats'],
+                                               level)
     totals = effect_totals(worn_mods)
     effective = effective_stats(core['stats'], worn_mods)
-    level = xp_to_level(core['xp'])
     worn = load_hero_worn(world)
     weapon = weapon_damage(worn, totals, core['skills'], effective, level)
     # Crit: native Client FUN_1201e384 formula (see _crit_value);
@@ -433,7 +495,8 @@ def hero_card(world: bytes) -> dict:
         'stats': core['stats'],
         'effective_stats': effective,
         'derived_stats': derived_stats(effective, totals, level,
-                                       [ref for _kind, ref, _amount in worn],
+                                       [ref for _kind, ref, _amount in worn
+                                        if ref not in dropped_refs],
                                        core['skills'],
                                        _encumbrance(world, effective,
                                                     level, core['skills'])),

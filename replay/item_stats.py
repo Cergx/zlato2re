@@ -98,6 +98,9 @@ def load_item_stats(uid: int) -> dict:
                         'dexterity': at(17)}
     return {'uid': uid, 'template_id': rec['template_id'],
             'weight_units': rec['weight_units'], 'price': at(2),
+            # Clothing constitution-gate word (tail[10]); measured at
+            # load in tests/fixtures/ac_con_remeasure.json.
+            'con_requirement_word': at(10),
             'ap_cost': at(5), 'attack_distance': at(7),
             'hit_chance': at(9), 'damage': damage,
             'dex_requirement': at(17) if damage is not None else None,

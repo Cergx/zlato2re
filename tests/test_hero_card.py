@@ -144,7 +144,30 @@ class EffectiveStatsTests(unittest.TestCase):
         templates = {236: ((27, 3),), 76: ((11, 2),)}
         stats = effective_stats((8, 11, 20, 13, 9, 7, 11), worn,
                                 template_rows_of=lambda ref: templates.get(ref))
-        self.assertEqual(stats, (8, 13, 22, 13, 9, 9, 11))
+        # Effect 9 -> intelligence (corrected 2026-12-13 from direct
+        # sheet frames, tests/fixtures/ac_con_remeasure.json; the old
+        # dexterity reading was masked by both items being worn).
+        self.assertEqual(stats, (8, 13, 20, 13, 11, 9, 11))
+
+    def test_clothing_con_gate_and_effect9_intelligence(self):
+        # Native load-time gate (ac_con_remeasure.json frames): at
+        # level 20, 297 needs displayed con>=12 and 381 >=13. Sheet
+        # con8 + two (7,2) accessories = displayed 12: 297 stays
+        # (its (9,2) row is intelligence), 381 drops entirely.
+        from replay.hero_card import _gated_worn_mods
+        worn = ((11, 265, ((7, 2),)), (11, 215, ((7, 2),)),
+                (12, 297, ((9, 2),)), (14, 381, ((10, 2), (28, 7))))
+        gated, dropped = _gated_worn_mods(
+            worn, (8, 8, 20, 13, 9, 7, 11), 20)
+        self.assertEqual(dropped, {381})
+        self.assertEqual(
+            effective_stats((8, 8, 20, 13, 9, 7, 11), gated,
+                            template_rows_of=lambda ref: None),
+            (8, 12, 20, 13, 11, 7, 11))
+        kept, dropped_open = _gated_worn_mods(
+            worn, (8, 10, 20, 13, 9, 7, 11), 20)
+        self.assertEqual(dropped_open, set())
+        self.assertEqual(kept, worn)
 
     def test_strength_and_luck_effects(self):
         worn = ((12, 297, ((6, 2), (12, 3), (13, 9))),)
