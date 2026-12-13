@@ -96,6 +96,7 @@ FLOORS = {
     'test_dialogue_viewer_pages.py': 2,
     'test_quest_progress.py': 4,
     'test_quest_registration.py': 13,
+    'test_tk_journey_panel.py': 64,
     'test_palace_walk.py': 19,
     'test_post_8390_checkpoint.py': 6,
     'test_post_audience_checkpoint.py': 3,

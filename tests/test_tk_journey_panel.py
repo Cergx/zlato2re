@@ -18966,6 +18966,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+    @unittest.skipUnless(GATE, 'real-Tk C315 requires ZLATO2RE_TK_UI=1')
     def test_zzzzzzzzzzzzzz_c315_stopped_goal_take(self):
         from unittest import mock
         import tkinter
@@ -20673,6 +20674,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+    @unittest.skipUnless(GATE, 'real-Tk C319 requires ZLATO2RE_TK_UI=1')
     def test_zzzzzzzzzzzzzz_c319_farewell_save_load(self):
         from unittest import mock
         import tkinter
@@ -21154,6 +21156,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
             tkinter.Tk.mainloop = original
         self.assertEqual(len(created), 1)
 
+    @unittest.skipUnless(GATE, 'real-Tk C320 requires ZLATO2RE_TK_UI=1')
     def test_zzzzzzzzzzzzzz_c320_forward_farewell_load(self):
         from unittest import mock
         import tkinter
@@ -21605,6 +21608,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+    @unittest.skipUnless(GATE, 'real-Tk C321 requires ZLATO2RE_TK_UI=1')
     def test_zzzzzzzzzzzzzz_c321_one_load_snapshot(self):
         from unittest import mock
         import tkinter
@@ -22013,6 +22017,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                        'fresh_xy': b_xy}, stream,
                       ensure_ascii=False, sort_keys=True, indent=2)
             stream.write('\n')
+    @unittest.skipUnless(GATE, 'real-Tk C322 requires ZLATO2RE_TK_UI=1')
     def test_zzzzzzzzzzzzzz_c322_context_bound_resume(self):
         from unittest import mock
         import tkinter
@@ -22322,6 +22327,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
             json.dump(artifact, stream, ensure_ascii=False,
                       sort_keys=True, indent=2)
             stream.write('\n')
+    @unittest.skipUnless(GATE, 'real-Tk C323 requires ZLATO2RE_TK_UI=1')
     def test_zzzzzzzzzzzzzz_c323_paid_snapshot(self):
         from unittest import mock
         from collections import Counter
@@ -22708,6 +22714,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                        'fresh_xy': b_xy}, stream,
                       ensure_ascii=False, sort_keys=True, indent=2)
             stream.write('\n')
+    @unittest.skipUnless(GATE, 'real-Tk C324 requires ZLATO2RE_TK_UI=1')
     def test_zzzzzzzzzzzzzz_c324_returned_snapshot(self):
         from unittest import mock
         import tkinter
@@ -22879,6 +22886,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
         with open(os.path.join(out_dir, 'c324-refusal.json'), encoding='utf-8') as stream:
             refused = json.load(stream)
         self.assertEqual(refused['panel_count'], 0)
+    @unittest.skipUnless(GATE, 'real-Tk C324 requires ZLATO2RE_TK_UI=1')
     def test_zzzzzzzzzzzzzz_c324_chapter_route(self):
         from unittest import mock
         import tkinter
