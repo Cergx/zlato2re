@@ -1,0 +1,7 @@
+{
+  "title": "Actor+0x40 (child f40) defaults to -1 in root ctor FUN_1405cb04; ctor chain root(0x14092cb8) -> FUN_14022368(0x1408e470) -> FUN_14018f7c type2(0x1408e4a8)",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 runs (passed+posctrl): runs/actorvt-refs-20261214 (GlobalDataRefs 0x1408E4A8: exactly 2 DATA refs — FUN_14019480 MOV [EAX],vtbl and FUN_14018f7c MOV [EBX],vtbl); runs/actorctor-20261214 (FUN_14018f7c body 14018f7c-1401947e: calls FUN_14022368, installs vtbl 0x1408e4a8 first); runs/actorbase-20261214 (FUN_14022368: calls FUN_1405cb04, installs vtbl 0x1408e470, inits +0x160.. fields); runs/actorroot-20261214 (FUN_1405cb04 body 1405cb04-1405cb68 full 30 lines)",
+  "chain": "Root ctor FUN_1405cb04: vtable 0x14092cb8; param[1..4]=0xffffffff; param[0x10] (+0x40, f40) = 0xffffffff; param[0x11] (+0x44, f44) = 0xffffffff; param[0x12] (+0x48)=0; byte +0x4c=0; [0x54]/[0x55] (+0x150/+0x154 mode flags)=0. FUN_14022368 (parent, vtbl 0x1408e470): param[0x16a]=2, timers 6000/15000, calls root first. FUN_14018f7c (type-2, vtbl 0x1408e4a8): calls parent, then pair defaults param[0x347]=99 etc. Loader FUN_1401e758 stream-overwrites +0x40 on save-load; fresh spawn assigns template-static 46/49 by an unlocated setter (placement path) — f40 origin chain: ctor -1 -> spawn/loader assignment",
+  "status": "PROVEN_STATIC (verified refs census + 3 ctor chains). OPEN minor: fresh-spawn setter of +0x40 (SEF placement path)"
+}
