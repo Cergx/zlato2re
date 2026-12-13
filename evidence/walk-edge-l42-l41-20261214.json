@@ -1,0 +1,8 @@
+{
+  "title": "Walk edge l4_2 -> l4_1 admitted via active anchors (trigger_5); l4_2_2 reverse impossible (no TDSC record)",
+  "date": "2026-12-14",
+  "changes": "replay/placed_terminal.py: WALK_EDGE_DESTINATIONS + ('l4_2','tg_exit_L4_1.scr','l4_1'); l42_l41_edge active branch with asset_index==5 assert. tests/test_walk_edge_l42_l41.py (2 tests) + FLOORS 2",
+  "census": "Forward l4_1->l4_2->l4_2_2 drives clean from anchor (170,41). Reverse l4_2->l4_1: stored goal cell (0,215) stored [-1,1937] center blocked; domain asset 5 repr [42,1945], 54/131 anchors unblocked -> active path. Reverse l4_2_2->l4_2 (tg_exit_L4_2.scr): exit_source_goal raises 'no packaged TDSC position'; native_trigger_domain raises KeyError 'expected one BLK_TDSC record for TL6_T4_exit in l4_2_2, found 0' — marker has no TDSC geometry, undrivable/unadmittable by current machinery",
+  "verification": "After last edit: tests.test_walk_edge_l42_l41 2/2 OK (drive l4_1->l4_2->l4_1 exact levels); regression l123+l122+l33 pins + c474 OK (9 tests one run)",
+  "status": "PROVEN_LIVE_TERMINAL (l42 reverse) + NEGATIVE_RECORDED (l4_2_2 reverse)"
+}
