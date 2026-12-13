@@ -95,10 +95,14 @@ FLOORS = {
     'test_dialogue_presentation_sequence.py': 1,
     'test_dialogue_viewer_pages.py': 2,
     'test_quest_progress.py': 4,
-    'test_quest_registration.py': 11,
+    'test_quest_registration.py': 13,
+    'test_palace_walk.py': 19,
+    'test_post_8390_checkpoint.py': 6,
+    'test_post_audience_checkpoint.py': 3,
+    'test_c475_worldmap.py': 1,
     'test_game_clock.py': 8,
     'test_save_vars.py': 5,
-    'test_re_workflow.py': 18,
+    'test_re_workflow.py': 19,
     # Iteration845 replaced obsolete assertions for the previously swapped
     # cell_groups/points_entrance layouts; the corrected contract set is 25.
     'test_script_parser_contract.py': 25,
