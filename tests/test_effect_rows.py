@@ -316,6 +316,29 @@ class EffectRowsTests(TestCase):
         self.assertEqual(tick_timed_durations(recs, 90),
                          [(0, 5, 0x40, packed, -1)])
 
+    def test_tick_timed_durations_two_halves(self):
+        packed90 = (30 << 8) | 1
+        # 0x20 with zero low halfword: high-halfword duration.
+        recs = [(0x21, 1, 0x20, 1 << 16, 0)]
+        self.assertEqual(tick_timed_durations(recs, 10),
+                         [(0x21, 1, 0x20, 50 << 24, 0)])
+        self.assertEqual(tick_timed_durations(recs, 60), [])
+        # 0x20 with nonzero low halfword: decrement preserves the
+        # high halfword; expiry clears only the low halfword.
+        recs = [(0x21, 1, 0x20, 0xABCD0000 | packed90, 0)]
+        self.assertEqual(tick_timed_durations(recs, 80),
+                         [(0x21, 1, 0x20, 0xABCD0000 | 2560, 0)])
+        self.assertEqual(tick_timed_durations(recs, 90),
+                         [(0x21, 1, 0x20, 0xABCD0000, 0)])
+        # 0x10 removal at index 1 re-applies the 0x20 branch to
+        # the previous record this tick (native index dance):
+        # rec0 decrements 90->40, rec1 (dur10) expires, rec0's
+        # 0x20 branch runs again with elapsed 50 >= 40: cleared.
+        recs = [(0x21, 1, 0x20, packed90, 0),
+                (0x22, 1, 0x10, (10 << 8), 0)]
+        self.assertEqual(tick_timed_durations(recs, 50),
+                         [(0x21, 1, 0x20, 0, 0)])
+
 
 if __name__ == '__main__':
     import unittest

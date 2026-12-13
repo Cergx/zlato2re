@@ -47,7 +47,7 @@ FLOORS = {
     'test_compositor.py': 6, 'test_dialogue.py': 13, 'test_dialogue_corpus.py': 6,
     'test_alt_factor.py': 56,
     'test_calc_gate.py': 18,
-    'test_effect_rows.py': 23,
+    'test_effect_rows.py': 24,
     'test_modifier_eval.py': 8,
     'test_slice_inputs.py': 6,
     'test_physical_damage.py': 5,

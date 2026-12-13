@@ -265,30 +265,88 @@ def tick_elapsed(f0, f2, f3, f4, rate):
     return quotient if total >= 0 else -quotient
 
 
-def tick_timed_durations(records, elapsed):
-    """FUN_1405719c record loop (duration part only): records with
-    flags field2 & 0x10 carry a packed duration in field3.
+def _packed_low_duration(field3):
+    return (field3 >> 8 & 0xFF) + (field3 & 0xFF) * 0x3C
 
-    Packed form: seconds_total = (field3 >> 8 & 0xff) +
-    (field3 & 0xff) * 60 (high byte seconds, low byte minutes).
-    While elapsed < duration the field is decremented and
-    repacked; on expiry the record is removed (FUN_1401798c).
-    Pool application while such records are active lives in the
-    elided remainder of FUN_1405719c and is not modeled here.
+
+def _pack_low(left):
+    return (left % 0x3C) * 0x100 | (left // 0x3C)
+
+
+def tick_timed_durations(records, elapsed):
+    """FUN_1405719c record loop (duration part): two packed
+    durations can live in field3, driven by flags field2 bits.
+
+    Bit 0x10 (low halfword): seconds = (f3>>8 & 0xff) +
+    (f3 & 0xff)*60. Decrement repacks the WHOLE field3
+    (high halfword zeroed); expiry removes the record.
+    Bit 0x20 (checked on the possibly shifted record after a
+    0x10 removal): if the low halfword is zero, the high
+    halfword carries the duration (f3>>24) + ((f3>>16)&0xff)*60
+    with the same repack into the high halfword; expiry removes
+    the record. Otherwise the low halfword is the duration:
+    decrement preserves the high halfword; expiry clears only
+    the low halfword (record stays).
+
+    The native index dance is replicated: after a 0x10-branch
+    removal the 0x20 branch re-applies to the PREVIOUS record
+    (the native index decrements onto it) and the shifted-in
+    record is then processed fully; after a 0x20-high-branch
+    removal the shifted record is likewise processed fully.
+    Removal at index 0 wraps the native
+    unsigned index (reads before the array); the port skips
+    the garbage 0x20 read in that corner and resumes at 0.
+
+    elapsed is the FUN_1405719c record-tick elapsed
+    ((f0*24 + f2)*60 + f3, zero->1 when the seconds field
+    changed) — the caller computes it; no pool application for
+    active records exists in FUN_1405719c beyond duration
+    advance/expiry (regen above the loop is life_regen's stage).
     """
-    out = []
-    for record in records:
-        rec = list(record)
+    out = [list(record) for record in records]
+    index = 0
+    while index < len(out):
+        current = index
+        rec = out[index]
         if rec[2] & 0x10:
-            duration = (rec[3] >> 8 & 0xFF) + (rec[3] & 0xFF) * 0x3C
+            duration = _packed_low_duration(rec[3])
             if elapsed < duration:
-                left = duration - elapsed
-                rec[3] = (left % 0x3C) * 0x100 | (left // 0x3C)
-                out.append(tuple(rec))
-            # else: expired, dropped
-        else:
-            out.append(tuple(rec))
-    return out
+                rec[3] = _pack_low(duration - elapsed)
+            else:
+                del out[index]
+                current = index - 1
+                if current < 0:
+                    # Native unsigned wrap reads before the array
+                    # for its 0x20 check, then resumes at index 0
+                    # (the shifted record) next iteration.
+                    index = 0
+                    continue
+                rec = out[current]
+        index = current
+        if rec[2] & 0x20:
+            field3 = rec[3]
+            if (field3 & 0xFFFF) == 0:
+                duration = (field3 >> 24) + ((field3 >> 16) & 0xFF) * 0x3C
+                if elapsed < duration:
+                    left = duration - elapsed
+                    rec[3] = ((left % 0x3C) * 0x1000000
+                              | (left // 0x3C) * 0x10000)
+                else:
+                    del out[current]
+                    # Native: index = current-1 in-branch, then
+                    # loop-bottom +1 lands back on current, so the
+                    # shifted record is processed fully next.
+                    index = current
+                    continue
+            else:
+                duration = _packed_low_duration(field3)
+                if elapsed < duration:
+                    left = duration - elapsed
+                    rec[3] = (field3 & 0xFFFF0000) | _pack_low(left)
+                else:
+                    rec[3] = field3 & 0xFFFF0000
+        index += 1
+    return [tuple(record) for record in out]
 
 
 def tail_out_value(effect_id, damage, *, addon=False, draw_rng=None):
