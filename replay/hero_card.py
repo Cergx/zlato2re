@@ -23,7 +23,7 @@ may deviate.
 """
 from __future__ import annotations
 
-from replay.alt_factor import pool_bound_c304
+from replay.alt_factor import ap_value, pool_bound_c304, pool_bound_c3b0
 from replay.hero_core import parse_hero_core
 from replay.save_info import current_date, is_combat_save, parse_bt_info, save_time
 from replay.item_stats import load_item_stats
@@ -132,7 +132,7 @@ def _interp_table(table, x):
     return points[-1][1]
 
 
-def derived_stats(effective, totals, level, worn_refs=()):
+def derived_stats(effective, totals, level, worn_refs=(), skills=()):
     """Sheet maxima from effective (str, const, dex, attn, int, wis, luck).
 
     Fitted to the native sweep fixtures named in the module docstring.
@@ -146,8 +146,6 @@ def derived_stats(effective, totals, level, worn_refs=()):
     0.12 per amount (one measured point: amt5 -> +0.6).
     """
     strength, const, dex, attn, intel, wis, luck = effective
-    energy_level = (0 if level >= 17 else -1 if level >= 15 else
-                    -2 if level >= 10 else -4 if level >= 5 else -6)
     # Magic resist base vs wisdom points (5->5, 7->8, 9->11;
     # e54_slot2.json re-read slot2 at wis7: 8, not the old flat +2).
     magic_base = wis + max(0, (wis - 5) // 2)
@@ -176,11 +174,18 @@ def derived_stats(effective, totals, level, worn_refs=()):
         # hero carries type-0x16 rows, and the sheet-side life effect
         # total (16) is published separately in worn_bonuses.
         'life_max': pool_bound_c304(strength, const, level, lambda v: v),
-        'energy_max': (30 + intel + wis + (8 * (wis - 9)) // 3
-                       + 5 * (intel >= 14) - 3 * (const < 12)
-                       + energy_level),
-        'action_points_max': (9 + attn // 2 + dex - 2 * (const < 12)
-                              + (0 if level >= 20 else -3)),
+        # Native Server 0x1400c3b0 pool bound on effective intel/wis
+        # (was an empirical fit missing Vertas 21 and slot3 36).
+        # Modifier 0x17 stays identity: no base hero carries
+        # type-0x17 rows.
+        'energy_max': pool_bound_c3b0(intel, wis, level, lambda v: v),
+        # Native FUN_1400c458 on effective dex/attn and sheet skills
+        # 26/6; encumbrance term 0 and modifier 0x1b as the flat
+        # effect-27 total (percent rows would need the row list).
+        'action_points_max': ap_value(
+            skills[26] if len(skills) > 26 else 0, dex, attn,
+            skills[6] if len(skills) > 6 else 0, 0,
+            lambda v: v + totals.get(27, 0)),
         'capacity_max': round(2.2 * (strength + const + 1)
                               + 0.12 * totals.get(30, 0)
                               + 0.11 * (level - 20), 2),
@@ -327,7 +332,8 @@ def hero_card(world: bytes) -> dict:
         'stats': core['stats'],
         'effective_stats': effective,
         'derived_stats': derived_stats(effective, totals, level,
-                                       [ref for _kind, ref, _amount in worn]),
+                                       [ref for _kind, ref, _amount in worn],
+                                       core['skills']),
         'skills': core['skills'],
         'weapon_damage': weapon,
         'crit_chance': crit,

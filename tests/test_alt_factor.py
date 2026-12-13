@@ -17,7 +17,8 @@ from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                stat_getter_d3d8, stat_getter_d4c0,
                                effect_scale_9ebc, load_slice_words,
                                SLICE_SKILLS, SLICE_D458, pool_bound_c304,
-                               pool_bound_c3b0, pool_tier, cc84_clamp)
+                               pool_bound_c3b0, pool_tier, cc84_clamp,
+                               ap_value)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -258,6 +259,21 @@ class AltFactorTests(TestCase):
         self.assertEqual(pool_bound_c3b0(0, 0, 0, ident), 0)
         self.assertEqual(pool_bound_c304(1000, 1000, 0, ident), 999)
         self.assertEqual(pool_bound_c3b0(1000, 1000, 0, ident), 999)
+
+    def test_ap_value(self):
+        ident = lambda value: value
+        # Vertas: 0 + (5 + 5>>1) + 5 = 12 (native sheet ap_max).
+        self.assertEqual(ap_value(0, 5, 5, 0, 0, ident), 12)
+        # Slot1 inputs: 1*2/3 + (22 + 14>>1) + 5 = 34.667; the worn
+        # mod27 flat +3 row takes it to the native 38.
+        self.assertEqual(ap_value(1, 22, 14, 1, 0, lambda v: v + 3), 38)
+        self.assertEqual(ap_value(1, 22, 14, 1, 0, ident), 35)
+        # skill6 > 14 adds a second +5; encumbrance subtracts.
+        self.assertEqual(ap_value(0, 5, 5, 15, 0, ident), 17)
+        self.assertEqual(ap_value(0, 5, 5, 0, 3, ident), 9)
+        # Clamps: below 6 -> 5, above 59 -> 60.
+        self.assertEqual(ap_value(0, 0, 0, 0, 99, ident), 5)
+        self.assertEqual(ap_value(0, 100, 100, 0, 0, ident), 60)
 
     def test_full_strike_branches(self):
         from replay.alt_factor import alt_range_c704

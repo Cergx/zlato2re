@@ -18,13 +18,15 @@ def card_of(slot):
 
 class CardTests(unittest.TestCase):
     # Vertas derived values are formula outputs; native sheet differs
-    # on ENERGY/AP/capacity (see vertas_sheet.json / level_sweep.json).
+    # on capacity (see vertas_sheet.json / level_sweep.json).
+    # LIFE/ENERGY/AP use the native c304/c3b0/c458 bounds and match
+    # the fixture (21/21/12).
     def test_vertas_card(self):
         self.assertEqual(card_of('slot0.sav'), {
             'name': 'Вертас', 'level': 1, 'xp': 0, 'xppts': 300,
             'stats': (5, 5, 5, 5, 5, 5, 5), 'effective_stats': (5, 5, 5, 5, 5, 5, 5),
-            'derived_stats': {'life_max': 21, 'energy_max': 20,
-                              'action_points_max': 11, 'capacity_max': 22.11,
+            'derived_stats': {'life_max': 21, 'energy_max': 21,
+                              'action_points_max': 12, 'capacity_max': 22.11,
                               'armor_class': 2,
                               'resist': {'crushing': 2, 'piercing': 5, 'chopping': 4},
                               'magic_resist_base': 5,
@@ -78,8 +80,7 @@ class CardTests(unittest.TestCase):
                      (17, 236, 1), (15, 76, 1))})
 
 
-    # Slot3 (Cergx lv8): formula outputs pinned; native maxima sit
-    # +3/+2 above (ENERGY/AP) and crit native 4 vs 1 here -
+    # Slot3 (Cergx lv8): formula outputs pinned; crit native 4 vs 1 -
     # hero-intrinsic deviations (heroes_deviations.json). LIFE now
     # uses the native c304 bound and matches the native 42 (was 38
     # under the empirical fit). Damage, accuracy 79 and AC-adjacent
@@ -91,8 +92,8 @@ class CardTests(unittest.TestCase):
             'name': 'Cergx', 'level': 8, 'xp': 2889, 'xppts': 18,
             'stats': (8, 8, 18, 13, 9, 7, 11),
             'effective_stats': (8, 8, 18, 13, 9, 7, 11),
-            'derived_stats': {'life_max': 42, 'energy_max': 33,
-                              'action_points_max': 28, 'capacity_max': 36.08,
+            'derived_stats': {'life_max': 42, 'energy_max': 36,
+                              'action_points_max': 30, 'capacity_max': 36.08,
                               'armor_class': 5,
                               'resist': {'crushing': 6, 'piercing': 5,
                                          'chopping': 4},

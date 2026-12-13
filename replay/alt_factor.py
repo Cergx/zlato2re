@@ -475,6 +475,34 @@ def pool_bound_c304(d678, d610, cbc0, mod22):
     return value
 
 
+AP_SKILL_COEF = struct.unpack('<f', bytes.fromhex('ab aa 2a 3f'))[0]
+AP_BASE = struct.unpack('<f', bytes.fromhex('00 00 a0 40'))[0]
+
+
+def ap_value(skill26, d540, d5a8, skill6, encumbrance_term, mod27):
+    """FUN_1400c458 action-points value from explicit stage inputs.
+
+    round(mod27(skill26*2/3f + (d540 + (d5a8>>1))
+                + (5.0 - encumbrance_term)
+                + (5.0 if skill6 > 14 else 0))),
+    clamped: below 6 -> 5, above 59 -> 60. encumbrance_term is the
+    FUN_1400c0ac pair difference // 10 (0 when the native param_2
+    branch zeroes it); mod27 is FUN_14007fb0(id 0x1b). Constants
+    read from Server.dll .data1 at 0x1408dbe4/0x1408dbe8.
+    """
+    inner = _f32(skill26 * AP_SKILL_COEF)
+    inner = _f32(inner + _f32(d540 + (d5a8 >> 1)))
+    inner = _f32(inner + _f32(AP_BASE - encumbrance_term))
+    if skill6 > 14:
+        inner = _f32(inner + AP_BASE)
+    value = _native_round(mod27(inner))
+    if value < 6:
+        return 5
+    if value > 59:
+        return 60
+    return value
+
+
 def pool_bound_c3b0(d4c0, d3d8, cbc0, mod23):
     """0x1400c3b0: pool bound from explicit stage inputs.
 
