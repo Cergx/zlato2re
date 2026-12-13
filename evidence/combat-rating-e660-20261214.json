@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1201e660 (snapshot[0x18]) formula mostly bound: base50 + skill-threshold weapon bonuses (kind->skill map), final mod50/56 clamp[0,90]; two terms unresolved (decompiler artifacts)",
+  "date": "2026-12-14",
+  "sources": "Saved verified cli_p decomp runs/slotcli-121e66-20261214 (98 lines complete); Client.dll f32 reads RVA 0x123e68=-0.75, 0x123e6c=20.0, 0x123e70=15.0, 0x123e74=0.334, 0x123e78=1.5, 0x123e7c=50.0, 0x123e88=0.0 (0x123e60 bytes 0x33333333... unresolved)",
+  "formula": "base = ((luck>>1) + skill24*2 + attn*1.5)*0.334 + 50. With weapon item (vtable+0x28 getter): base += rounded(item+0x28 float)*E60(unresolved); kind=item+4: kind 3/4/5 -> skill9>9:+15 and settings&flags0x20:+20; itemflags+8&0x10 -> skill11>9:+15; else kind0->skill12, 1->skill13, 2->skill10, 6->skill8, 7->skill7 (each >9:+15). No weapon: skill14>9:+20. Final: +(roundadj)*(-0.75) term UNRESOLVED (unaff_EDI artifact — likely re-cast of base); mod 56 if kind in {3,4,5} else mod 50; clamp [0,90]",
+  "status": "PROVEN_STATIC (structure+constants). OPEN minor: E60 multiplier + final -0.75 term semantics (decompiler artifacts, need asm)"
+}
