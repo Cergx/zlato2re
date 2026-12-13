@@ -1,0 +1,7 @@
+{
+  "title": "Snapshot singles [0x26,0x27] prediction verified (WIS+skill2/3 mod15/16); [0x28,0x29] attn-mirror family (PERC+skill4/5 mod46/47 +20)",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p runs runs/single3-12216-20261214 (FUN_12020160), runs/single3-1221e8-20261214 (FUN_120201e8), runs/single3-121ff-20261214 (FUN_1201ff00), runs/single3-121ffa8-20261214 (FUN_1201ffa8) — complete bodies, passed+posctrl",
+  "singles": "20160[0x26]: round(mod15(WIS+skill2+skill17)) clamp[0,90] — predicted pattern exact. 201e8[0x27]: mod16(WIS+skill3+skill17). ff00[0x28]: round(mod46(PERC_FUN_12020550+skill4+skill17)) +20 if settings&skill4>14, clamp[0,90]. ffa8[0x29]: mod47(PERC+skill5+skill17) +20 analog. Remaining singles [0x2a..0x2d] (fc60/fd08/fdb0/fe58) presumably PERC+skill0/1/2/3 mods 44/45/48/49 — unverified",
+  "status": "PROVEN_STATIC (formulas)"
+}
