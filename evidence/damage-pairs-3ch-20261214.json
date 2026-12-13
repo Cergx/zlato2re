@@ -1,0 +1,8 @@
+{
+  "title": "Snapshot damage pairs are a 3-channel family: [0xc,0xd] mod34 (f5e0), [0xe,0xf] mod35 fields +0x8c/+0x90 (f458), [0x10,0x11] mod33 fields +0x84/+0x88 (f2d0)",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p runs runs/pairnext-121f458-20261214 (FUN_1201f458) and runs/pairnext-121f2d-20261214 (FUN_1201f2d0), complete 56-line bodies, passed+posctrl; runs/pairf5e0-20261214 head",
+  "structure": "All three: item via vtable+0x14(-1) then vtable+0x28; no-item -> outs 0 (f458/f2d0) or STR+skill formula (f5e0). Scale fVar1 = (weaponstat(vtable+0x2c)*coefA + coefB) * c3f4-return; term fVar2 = aedc weapon-skill (or const fallback DAT_12123ed8/ec4 when item field+0x8c/+0x84 == 0). Outs: round(modN(fieldA*scale + skill)), round(modN(fieldB*scale + skill)) with N=35 (f458: fields +0x8c/+0x90), N=33 (f2d0: +0x84/+0x88), N=34 (f5e0 item branch beyond head)",
+  "finding": "Three consecutive mod ids (33/34/35) = three damage channels over item-template damage-field pairs at +0x84/88, +0x8c/90, +third pair in f5e0 tail. Channel semantic names (melee/ranged/...) not bound — item-field semantics open. f5e0 no-item branch (STR term + skill, x8 second out) suggests f5e0 channel is the one usable unarmed",
+  "status": "PROVEN_STATIC (structure/mods/fields). OPEN: channel names, f5e0 item fields"
+}
