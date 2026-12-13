@@ -140,9 +140,13 @@ def simulate_battle(seed: int, max_rounds: int = 60,
                            'life': dict(life)})
             if life[tgt] <= 0:
                 alive[tgt] = False
-                # [INFERENCE] Generalize the single Cergx live trace (a
-                # negative hit snapshot followed by LIFE=0) to other deaths
-                # in this scripted sim; the native death contract is open.
+                # Native contract (FUN_14018350): LIFE<1 keeps the
+                # negative hit snapshot; zeroing is finalized by the
+                # movement tick - immediately for non-selected actors
+                # (death processing) or at the pending-death timestamp
+                # (actor+0x654/+0x658) for the selected actor. This
+                # scripted sim has no reads in between, so zeroing at
+                # the death event is observably equivalent here.
                 life[tgt] = 0
                 events.append({'round': rnd, 'death': tgt})
             if not alive['ilon']:
