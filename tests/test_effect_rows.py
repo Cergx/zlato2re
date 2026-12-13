@@ -16,7 +16,7 @@ from replay.effect_rows import (entry_allowed, expand_amount,
                                 spawn_search, grid_spawn_probe,
                                 frontier_expand, frontier_insert,
                                 frontier_key, summon_descriptor,
-                                summon_enqueue)
+                                summon_enqueue, summon_copy)
 
 
 class EffectRowsTests(TestCase):
@@ -213,6 +213,11 @@ class EffectRowsTests(TestCase):
         self.assertTrue(summon_enqueue(queue, 1, desc))
         self.assertFalse(summon_enqueue(queue, 1, desc))
         self.assertEqual(queue, [desc])
+
+    def test_summon_copy(self):
+        self.assertEqual(summon_copy([1, 2, 3])[:3], [1, 2, 3])
+        self.assertEqual(len(summon_copy([1, 2, 3])), 0x578 // 4)
+        self.assertEqual(summon_copy([]), [0] * (0x578 // 4))
 
     def test_resist_roll(self):
         self.assertTrue(resist_roll(50.0, 49))

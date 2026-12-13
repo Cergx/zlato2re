@@ -415,6 +415,20 @@ def summon_enqueue(queue, capacity, descriptor):
     return False
 
 
+SUMMON_DESCRIPTOR_WORDS = 0x578 // 4
+
+
+def summon_copy(source_words):
+    """FUN_1404307c: blockwise copy of the 0x578-byte spawn
+    descriptor into its queue slot. The block offsets tile the
+    source and destination identically (five 0x42-dword string
+    blocks with scalar runs between), so the copy is verbatim;
+    short sources zero-pad to the full slot."""
+    words = list(source_words[:SUMMON_DESCRIPTOR_WORDS])
+    words.extend([0] * (SUMMON_DESCRIPTOR_WORDS - len(words)))
+    return words
+
+
 def resist_roll(resist_pct: float, draw: int | None) -> bool:
     """caseD_0 gate (flags 0x400 clear): True when the draw falls
     below the resist percent and the row is resisted. The caller
