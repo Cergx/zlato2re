@@ -1,0 +1,8 @@
+{
+  "title": "Placed-actor writer FUN_1401ec40 (vtable slot0) mirrors loader field-for-field; f40 = actor+0x40, position pair = actor+0x604/+0x608",
+  "date": "2026-12-13",
+  "sources": "Server.dll section-mapped vtable read (0x1408E4A8: slot0 FUN_1401ec40 writer, slot+4 FUN_1401e758 loader, slot+0x24 FUN_140182c0 AP recompute, ends +0x34). Verified Ghidra srv_p3 runs (passed+posctrl): runs/childwr-20261213 (FUN_1401ec40 body 1401ec40-1401edb1), runs/childwr-list-20261213 (ListingAt asm)",
+  "symmetry": "Writer sequence == loader FUN_1401e758 inverse field-for-field: string +0x4c | 7 dwords (+0x40,+0x44,+0x604,+0x608 pair,+0x5f8,+0x5fc,+0x654) | block 0x20 @+0x658 | FUN_14020e64 update | 2 dwords (discard,+0x151c) | string +0x1528 | 4 dwords (+0x1520,+0x2668,+0x266c,+0x150c) | strings +0x2680,+0x2ab0 | dword +0x6cc | sheet 0x11c @+0xff0 | 5 dwords (discard,LIFE+0x14fc,EP+0x1500,AP+0x1504,+0x1630) | containers +0xc/+0x10/+0x109c via FUN_1405c9d8 | tail FUN_1401d84c. Grammar doubly verified (port parser matches both directions)",
+  "f40_field": "Asm: PUSH dword ptr [ESI+0x40] immediately before first FUN_1400126c — f40 is the persistent actor+0x40 field (template-static across saves because spawn initializes it from template/provider; initializer site not in this slice). Position pair fields actor+0x604/+0x608 (PUSH [ESI+0x604]/[ESI+0x608]) — loader's FUN_140011ac pair + FUN_140222d0 placement presumably stores there. FUN_1400126c preset mechanism confirmed: caller PUSHes the value, thunk writes stack dword (decompiler hides PUSHes at call sites in most dumps)",
+  "status": "PROVEN_STATIC (verified writer decomp + asm listing + section-mapped vtable). OPEN minor: spawn-time initializer of actor+0x40"
+}
