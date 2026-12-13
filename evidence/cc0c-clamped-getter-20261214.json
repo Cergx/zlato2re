@@ -1,0 +1,8 @@
+{
+  "title": "FUN_1400cc0c = clamped current-pool getter on calculator slice (cache +0x6c, bounds +4/+8, FUN_14007fb0 mod 0x1c); LIFE identity probable via FUN_1400aa18 setter pairing",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 run runs/cc0c-20261214 (FUN_1400cc0c body 1400cc0c-1400cc83, all 29 lines, passed+posctrl); death branch FUN_14018350 lines45-46 (FUN_1400aa18(DAT_14088e00, id, FUN_1400cc0c(...) + actor[0x3d4]))",
+  "semantics": "Slice fields: +0x14 selected key (reload via FUN_14007e20), +0x6c cached current value, +4/+8 bounds. Lines8-20 clamp cache into bounds (write-back), line21-22 apply FUN_14007fb0(value, 0x1c=28) + round619c, lines23-26 clamp result again. If +4 bound is 0 (reload-set), negative LIFE displays as 0 — consistent with live26 post lives[1]=0 vs hit snapshot -27",
+  "identity": "LIFE probable: paired setter FUN_1400aa18 sits in the 0x1400aa..0x1400b8 setter neighborhood (aabc family per stat-training census) and death branch writes cc0c()+actor+0xf50 back through it. Not discriminated vs EP in this slice — record as PROBABLE, discriminator = aa18 decompile (setter target field)",
+  "status": "PROVEN_STATIC (getter semantics). OPEN minor: LIFE-vs-EP identity (aa18 target)"
+}
