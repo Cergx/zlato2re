@@ -24,7 +24,7 @@ from replay.calc_gate import DRAW_MAX, p_roll
 ILON_HERO_RANGE = {'handle': 233, 'row_fields': (17, 27), 'v2c': 100,
                    'f94': 1.190000057220459, 'g7c8': 0.0,
                    'mod_lo': 20.2300014, 'mod_hi': 32.13}
-ILON_HERO_CRIT = {'crit_pct': 6, 'crit_mult': 1.8}
+ILON_HERO_CRIT = {'crit_pct': 6, 'crit_mult': 1.8000000715255737}
 ILON_HERO_DEFENSE = {'def_pct': 13}
 ILON_HERO_FACTOR = {'skill6': 1, 'stat5a8': 14,
                     'rows': [(97, 25), (99, 17), (96, 17)],
@@ -140,6 +140,10 @@ def simulate_battle(seed: int, max_rounds: int = 60,
                            'life': dict(life)})
             if life[tgt] <= 0:
                 alive[tgt] = False
+                # [INFERENCE] Generalize the single Cergx live trace (a
+                # negative hit snapshot followed by LIFE=0) to other deaths
+                # in this scripted sim; the native death contract is open.
+                life[tgt] = 0
                 events.append({'round': rnd, 'death': tgt})
             if not alive['ilon']:
                 outcome = 'victory'

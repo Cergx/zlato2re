@@ -1,6 +1,11 @@
 {
-  "_note": "live-formula26 call 3: Ilon->Cergx [3,1,256] full-chain 0x100 CRIT for 42, direct LIFE. P-pass, crit-hit, def-miss draws are minimal outcome-consistent boundary draws (native draws unsampled). crit_mult 1.8 is outcome-consistent in [1.7834, 1.8166] (0x1400bbf4 computes it from skills+mod52; unsampled). Pool post unsampled: direct route by same-shape precedent with live-formula4 (pool observed untouched there). Exact life -27 is port arithmetic; natively only death observed.",
+  "_note": "live-formula26 call 3: Ilon->Cergx [3,1,256] full-chain 0x100 CRIT for 42. P-pass, crit-hit and def-miss draws remain outcome-consistent boundary draws (native draws unsampled). ATTACK_SCALAR at 0x14056958 directly sampled raw ST0=00000000006766E6FF3F, exactly 1.8000000715255737 for this call only; 0x1400bbf4 is dynamic. POST_APPLY saw LIFE=0xFFFFFFE5 (-27), pool=50 immediately; result.json post state shows final Cergx LIFE=0 after death handling. Fixture LIFE -27 is the direct-hit intermediate, not final death state.",
   "_trace": "runs/formula-100/live-formula26/turn-observer/hits.jsonl",
+  "_native_scalar": {
+    "call_idx": 3,
+    "pc": 335898968,
+    "st0_ext80": "00000000006766E6FF3F"
+  },
   "fighters": {
     "1": {"name": "Cergx", "life": 15}
   },
@@ -13,7 +18,7 @@
   "expect_range": {"ok": true, "low": 20, "high": 32, "term_lo_bits": 1101125387, "term_hi_bits": 1107330335},
   "draw_rng": 26272,
   "expect_draw": 30,
-  "crit": {"crit_pct": 6, "crit_draw": 1966, "crit_mult": 1.8},
+  "crit": {"crit_pct": 6, "crit_draw": 1966, "crit_mult": 1.8000000715255737},
   "hit_config": 0,
   "defense": {"def_pct": 13, "def_draw": 2130},
   "expect_strike": {"value": 54, "crit": true, "early": false},

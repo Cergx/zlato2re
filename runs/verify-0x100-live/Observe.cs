@@ -17,7 +17,7 @@ static class Observe
         F5=0x1400a8d6, F6=0x1400a8ec, F7=0x1400a904, F8=0x1400a936, F9=0x1400a95e,
         F10=0x1400a982, F11=0x1400a9ae, F12=0x1400a9dc, F13=0x1400a9ee, F14=0x1400a9f3,
         BranchQ=0x14056103, BranchE=0x14056096, BranchAlt=0x140569c9,
-        PArg=0x1405608c, PTest=0x14056094, EbpSample=0x1400be70, Mod32Ret=0x1400c00e,
+        PArg=0x1405608c, PTest=0x14056094, EbpSample=0x1400be70, Mod32Ret=0x1400c00e, Mod34Ret=0x1400bc6b,
         Hv20=0x1400a54a, Hv1c=0x1400a554, Hv24=0x1400a55e,
         RgHandle=0x1400c5ac, RgF=0x1400c5b7, RgRow=0x1400c5fb, RgV=0x1400c60d,
         RgG=0x1400c632, RgModLo=0x1400c684, RgModHi=0x1400c6d1, RngRet=0x140568df,
@@ -421,12 +421,24 @@ static class Observe
                         name="DRAW_RETURN"; fields=Data("result",unchecked((int)c.Eax),"tls",tls,"state_after",tls==0?(uint?)null:U(tls,0x14)); break;
                     case AttackGate:
                         if(isBranch) rollWindow=0;
-                        if(c.Eax!=0) next[3]=Scalar;
+                        if(c.Eax!=0) next[3]=Mod34Ret;
                         else if(isBranch) { next[0]=HitCfg; next[3]=0; }
                         name="ATTACK_GATE"; fields=Data("result",c.Eax); break;
                     case Scalar:
                         if(isBranch) next[0]=CritVal;
                         name="ATTACK_SCALAR"; fields=Data("st0_ext80",St0(c)); break;
+                    case Mod34Ret:
+                    {
+                        next[3]=Scalar;
+                        byte[] argBytes=Read(c.Esp,4), accBytes=Read(c.Esp+8,8);
+                        name="MOD34_RET"; fields=Data("selector_u32",U(c.Esp,4),
+                            "st0_ext80",St0(c),
+                            "f32_arg_bits",BitConverter.ToUInt32(argBytes,0),
+                            "f32_arg",BitConverter.ToSingle(argBytes,0),
+                            "accumulator_before_f64",BitConverter.ToDouble(accBytes,0),
+                            "esi_at_return",unchecked((int)c.Esi),
+                            "edi_at_return",unchecked((int)c.Edi)); break;
+                    }
                     case BranchQ:
                         qSeen=true; next[2]=BranchAlt; next[3]=RgHandle;
                         name="BRANCH_Q"; fields=Data(); break;
@@ -685,7 +697,7 @@ static class Observe
             pc==Hv20||pc==Hv1c||pc==Hv24||
             pc==RgHandle||pc==RgF||pc==RgRow||pc==RgV||pc==RgG||pc==RgModLo||pc==RgModHi||pc==RollDraw||
             pc==Sk6||pc==St5a8||pc==Row1||pc==Coef1||pc==Row2||pc==Coef2||pc==Row3||pc==Coef3||pc==Mod13||
-            pc==DistA||pc==DistC||pc==PostApply||pc==EbpSample||pc==Mod32Ret;
+            pc==DistA||pc==DistC||pc==PostApply||pc==EbpSample||pc==Mod32Ret||pc==Mod34Ret;
     }
 
     static uint[] ReadyActors()
@@ -740,8 +752,8 @@ static class Observe
                         if(mode=="game" && !signaledLoad)
                         {
                             signaledLoad=true;
-                            Note("LOAD_SLOT0","pid",pid);
-                            Console.WriteLine("C490_LOAD: manually load the disposable slot0; wait for C490_READY before attacking.");
+                            Note("SCENE_CONFIRMATION_REQUIRED","pid",pid);
+                            Console.WriteLine("C490_SCENE: confirm the intended disposable scene; wait for C490_READY before input.");
                         }
                         var actors=(mode=="game"||mode=="short")?ReadyActors():new uint[]{0};
                         if(actors!=null && previous!=null && actors.SequenceEqual(previous))

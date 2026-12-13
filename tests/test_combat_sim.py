@@ -28,7 +28,12 @@ class CombatSimTest(unittest.TestCase):
             if 'life' not in event:
                 continue
             for name, value in event['life'].items():
-                self.assertLessEqual(value, prev[name])
+                if prev[name] < 0:
+                    # The prior hit snapshot can overkill; death resolution
+                    # normalizes that fighter's later LIFE state to zero.
+                    self.assertEqual(value, 0)
+                else:
+                    self.assertLessEqual(value, prev[name])
                 self.assertLessEqual(value, MAX_LIFE[name])
             prev = event['life']
 
@@ -47,15 +52,15 @@ class CombatSimTest(unittest.TestCase):
     def test_victory_means_ilon_dead(self):
         result = simulate_battle(1)
         self.assertEqual(result['outcome'], 'victory')
-        self.assertLessEqual(result['life']['ilon'], 0)
+        self.assertEqual(result['life']['ilon'], 0)
         deaths = [e.get('death') for e in result['events'] if 'death' in e]
         self.assertIn('ilon', deaths)
 
     def test_defeat_seed(self):
         result = simulate_battle(11)
         self.assertEqual(result['outcome'], 'defeat')
-        self.assertLessEqual(result['life']['hero'], 0)
-        self.assertLessEqual(result['life']['zem'], 0)
+        self.assertEqual(result['life']['hero'], 0)
+        self.assertEqual(result['life']['zem'], 0)
         self.assertGreater(result['life']['ilon'], 0)
 
     def test_hero_ammo_depletes_and_refuses(self):

@@ -10,6 +10,12 @@ observed input.
 """
 from __future__ import annotations
 
+if not __debug__:
+    raise RuntimeError(
+        "0x100 harness requires assertions enabled; run Python without -O"
+    )
+
+
 import json
 import struct
 import sys
