@@ -1,0 +1,7 @@
+{
+  "title": "DEX/PERC assignments confirmed: FUN_1400d540(+0x58/mod9)=DEX, FUN_1400d5a8(+0x5c/mod8)=attn/PERC via port AP arg binding",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 runs runs/apget-14d54-20261214 (FUN_1400d540: field+0x58 mod9 bonus+0x174) and runs/apget-14d5a8-20261214 (FUN_1400d5a8: +0x5c mod8 bonus+0x178), passed+posctrl; port call replay/hero_card.py:297-298 ap_value(skills26, dex, attn, ...)",
+  "finding": "ap_value signature (alt_factor.py) takes (skill26, d540, d5a8, skill6, ...) with inner term (d540 + (d5a8>>1)); hero_card passes dex into d540 position and attn into d5a8 — bound against native AP sheet fits (dexterity sweep: dex moves only AP). Combined with cache-position consistency (STR/CON/INT/WIS/LUCK all proven), DEX=mod9/+0x58 and PERC=mod8/+0x5c upgraded from PROBABLE to cross-confirmed. Stat cache map now complete with no probable assignments",
+  "status": "CROSS-CONFIRMED (Server twins + port AP binding)"
+}
