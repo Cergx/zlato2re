@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1400cc84 bound: raw manager exp field +0x70 clamped [0,500000], no mod stage (supersedes 'cc84 identity open')",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 run runs/expget-20261214 (passed+posctrl), FUN_1400cc84 body 1400cc84-1400ccb4 complete (15 lines)",
+  "finding": "Manager (selected-actor cache) layout gains +0x70=exp alongside stat fields +0x50/+0x54 (mod6/7) and +0x60/+0x64 (mod10/11) — stride-4 sheet cache. Level getter FUN_1400cbc0 consumes clamp[0,500000] raw exp with triangular thresholds, level clamp [1,99]. No percent-mod on exp read",
+  "status": "PROVEN_STATIC (exp field+clamp)"
+}
