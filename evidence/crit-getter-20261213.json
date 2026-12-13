@@ -18,5 +18,6 @@
     "fab4 bonus-bank composition for type24 (which worn rows contribute, if any) -- slot1 +40 row excluded by outcome, mechanism unproven",
     "mod51 flat vs percent per-row flags in hero_card path (needs row flags, currently totals only)",
     "x5 branch state (global mode + flags&0x44 + LIFE<15%): find a fixture where it fires or leave unapplied"
-  ]
+  ],
+  "fab4_bonus_open_20261213": "fab4 + bonus census (2026-12-13, runs/fab4-20261213): FUN_1201fab4 bound - type>0x1a returns 0; reload-on-key-mismatch; sum = sheet[type] (this+0x7c+type*4 = record dword 11+type after FUN_1201b034 row copy to this+0x50) + bonus[type] (this+0x198+type*4) iff *(this+0xc)!=0; clamp [0, cap]. Bonus-block WRITER UNLOCATED: Server full-disassembly census finds ZERO stores to +0x198 displacement (only read at 0x1400cb8d in getter FUN_1400cb64); worn rebuild FUN_14050a38 tail copies worn template rows (entry+0xc&0x80==0, count entry+0x78, stride 0x14) into harvest array but never writes +0x198; no decompiled run in runs/ writes calculator+0x198 (other +0x198 hits are unrelated objects). Hypothesis: Client rebuild analog accumulates bonus (Server block may stay zero; slot1 type24 row (24,40,flags=65) excluded from bonus by outcome - flags&0x80 clear / harvest-ineligible candidate gates). P1#5 deviation itself remains EXPLAINED (skill24 term); open narrowed to bonus composition mechanism."
 }
