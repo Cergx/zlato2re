@@ -1,0 +1,7 @@
+{
+  "title": "Immunity resist builders k=0..5 use cb64 school skill id = k (plus skill 17); FUN_14007fb0 id 0x2a+k",
+  "date": "2026-12-13",
+  "sources": "Verified Ghidra srv_p3 runs (passed+posctrl): runs/immunbuild-20261213 (decompile FUN_1400ccb8 k=0: cb64(0), cb64(0x11), FUN_14007fb0(sum,0x2a), addon gate DAT_1407fc64+0x8c & skill0>14 -> +20, clamp [0,90]); runs/immunbuild-list3-20261213 (ListingAt 0x1400cd60 k=1: PUSH 0x1 -> cb64, PUSH 0x11, [ESP+4]=0x2b); runs/immunbuild-list5-20261213 (ListingAt 0x1400d000 k=5: PUSH 0x5 -> cb64, PUSH 0x11, [ESP+4]=0x2f); builders stride 0xa8 (ccb8, cd60, ce08, ceb0, cf58, d000)",
+  "table": "k=0 gods skill0 mod0x2a; k=1 elemental skill1 mod0x2b; k=2 light skill2 mod0x2c; k=3 darkness skill3 mod0x2d; k=4 shadow skill4 mod0x2e; k=5 nature skill5 mod0x2f. Anchors k=0/1/5 asm-verified; k=2..4 by uniform pattern. Worn uid233 effects 42/44/47 = k=0/2/5 school skills 0/2/5 (+skill17 term) — worn school itemization fully closed",
+  "status": "PROVEN_STATIC (verified decomp + 2 listings). OPEN minor: k=2..4 entries not individually listed (pattern-interpolated)"
+}
