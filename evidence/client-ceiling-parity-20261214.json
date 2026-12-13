@@ -1,0 +1,7 @@
+{
+  "title": "Client ceiling twins at full parity with Server: FUN_1201eb84/ec30 identical formulas, mods 0x16/0x17, clamps [1,999]/[0,999], constants 0.02/1.0/0.01/1.0 byte-equal",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra cli_p runs runs/ceilcli-121eb84-20261214 + runs/ceilcli-121ec3-20261214 (passed+posctrl); Client.dll f32 reads at RVA 0x123e94/98/9c/a0 = 0.02/1.0/0.01/1.0 (runs/_pe_doubles_cli.py)",
+  "finding": "FUN_1201eb84: ((FUN_12020620>>1)*3 + FUN_120205b8*3) * (level(FUN_1201fb10)*0.02 + 1.0), mod22, clamp[1,999] — exact twin of Server FUN_1400c304 (sub-getters = snapshot slots [0]/[1]). FUN_1201ec30: getters FUN_12020468/FUN_12020380 (slots [5]/[4]), mod23, clamp[0,999] — twin of FUN_1400c3b0. Constants byte-identical across DLLs. Display path and authoritative path compute ceilings identically; no divergence risk between sheet display and server apply",
+  "status": "PROVEN_STATIC (formulas) + PROVEN_OFFLINE (constants)"
+}
