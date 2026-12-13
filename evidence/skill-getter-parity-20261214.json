@@ -1,0 +1,7 @@
+{
+  "title": "Skill getters at exact parity: FUN_1400cb64 (Server) == FUN_1201fab4 (Client) — skills[27] at +0x7c, bonuses +0x198, clamp [0,settings-cap], no mod stage",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra runs runs/skillsrv-20261214 (srv_p3 FUN_1400cb64) and runs/skillcli-20261214 (cli_p FUN_1201fab4), both passed+posctrl, bodies complete 21 lines each",
+  "finding": "Identical logic modulo select-helper (FUN_14007e20/FUN_1201b034) and settings global (DAT_1407fb68/DAT_12106ac4 +0x8c cap). Manager cache layout completed: stats +0x50..0x68, exp +0x70, skills +0x7c[27], stat bonuses +0x16c.., skill bonuses +0x198.. — all gated by this+0xc (hero/bonus-enabled flag). Skill ids 0..26 (0x1a bounds check returns 0)",
+  "status": "PROVEN_STATIC (parity)"
+}
