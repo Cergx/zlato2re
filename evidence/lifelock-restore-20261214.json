@@ -1,0 +1,7 @@
+{
+  "title": "LIFE-lock save/restore is fully conditional (esi-tested both ways); second apply under lock is FUN_1400c1fc, not c280",
+  "date": "2026-12-14",
+  "sources": "Offline disassembly evidence/native-server-full-disassembly-20260916.txt lines 140573d6-14057434 (read 2026-12-14)",
+  "finding": "Save: esi=+0xf58; test esi; je skip-clear (140573ee-f0); clear only if set (140573f2). Restore: test esi (14057430); je skip (14057432); set 1 only if originally set (14057434). Proper scoped lock across the apply pair. Second call target corrected: 1405742b calls FUN_1400c1fc (sibling of FUN_1400c280, 0x84 bytes earlier) — first call 14057411 is FUN_1400c280. Supersedes 'restore conditionality open' in evidence/f58-life-lock-20261214.json and refines evidence/c280-pool-apply-20261214.json pair claim",
+  "status": "PROVEN_STATIC (disassembly artifact). OPEN minor: FUN_1400c1fc vs c280 pool assignment (LIFE/EP order)"
+}
