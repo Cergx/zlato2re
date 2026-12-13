@@ -1,0 +1,6 @@
+{
+  "title": "Resist-trio slot names [0x1f..0x21]: INVESTIGATED-BLOCKED (no skill id->name table in port text; needs SDB skill-table join)",
+  "date": "2026-12-14",
+  "attempts": "Snapshot trio formulas bound (skills 20/22/25, mods 3/5/4 — evidence/snapshot-singles-20261214.json). Port has no static skill-name table (grep SKILL_NAMES empty; hero_templates.py parses SKILL_* names from hero.scr without ids; hero_card worn effects 3/4/5=resist_poison/cold/fire are worn-effect ids, not sheet singles). Naming requires decoding SDB skill table and joining ids 20/22/25 — disproportionate for naming minor; formulas already portable as-is",
+  "status": "BLOCKED (scope). Formulas bound; names open"
+}
