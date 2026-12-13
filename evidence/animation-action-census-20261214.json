@@ -1,0 +1,8 @@
+{
+  "title": "Animation action census: 5 actions corpus-wide (attack_0..3, cast); port drives walk/idle only — combat anim selection unmodeled",
+  "date": "2026-12-14",
+  "sources": "Offline in-session census of scripts.pak scripts/persons_res/*.prs (277 templates): frame_apply block parse; replay/entity_presentation.py read (update() selects binding.walk_state/idle_state only)",
+  "census": "276/277 templates carry frame_apply. Actions: attack_0 x169, cast x86, attack_1 x55, attack_3 x39, attack_2 x25. No other action names exist in packaged data — combat anim vocabulary is closed at 5",
+  "gap": "entity_presentation.update(moving, turning, heading, tick_ms) has no combat-state input: attack_N/cast sheets are never selected by the port viewer. Binding attack index to weapon kind / cast events is the missing selector (native side: frame_apply values are .pad frame indices per action). No code change: trigger-point design (strike/cast event plumbing into presentation) needs scoping against input_play combat playback",
+  "status": "PROVEN_OFFLINE (census) + GAP_RECORDED (combat anim selection)"
+}
