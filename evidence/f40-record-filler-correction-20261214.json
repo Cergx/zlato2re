@@ -1,0 +1,7 @@
+{
+  "title": "f40 chain correction: spawn record is stack-synthesized (not raw .sef block); FUN_14035368 [0x85] writes are player-info copies, separate struct",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 runs (passed+posctrl): runs/sefbuild-20261214 (FUN_14035368 'create player': puVar3=player-info slot from this+0x1cf4[param_2]; piStack_644=spawned actor from registry +0x2564; lines63-64 puVar3[0x85]=actor[6] (+0x18 placement X), puVar3[0x86]=actor[7] (+0x1c) — player-info fields, NOT the f40 chain); runs/cand3665c-20261214 head (FUN_1403665c: record = stack local_5b0 region, res_name buffer at record+0x10c (gap local_4a4..local_398), packed scalars at local_38c/388/394/384/390 = record[0x89]/[0x8a]/[0x87]/[0x8b]/[0x88]; record+0x214 (local_39c) sits in the string-buffer gap with no explicit write in FUN_1403665c/FUN_14035368)",
+  "correction": "evidence/f40-sef-field-bind-20261214.json bound f40 to 'SEF spawn-record dword[0x85]' — the FUN_14018990 line114 copy (actor+0x40 = param_1[0x85]) stands, but the record is a SYNTHESIZED stack struct in FUN_1403665c, not a raw .sef block; no .sef binary offset exists for this field on this path. Filler of record+0x214 unresolved (string-region candidate); save-path f40 46/49 arrives via stream loader regardless. FUN_14035368 [0x85]/[0x86] player-info copies (actor+0x18/+0x1c mirrors) are a distinct, now-bound pair",
+  "status": "CORRECTION_RECORDED (supersedes .sef-offset framing). OPEN minor: record+0x214 filler in FUN_1403665c path"
+}
