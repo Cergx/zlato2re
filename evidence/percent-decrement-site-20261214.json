@@ -1,0 +1,7 @@
+{
+  "title": "Percent decrement site bound: FUN_1404a04c lines579-582 (pct-1 via aa18 under local flag); full 639-line handler semantics deferred",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 run runs/pctconsumer-20261214 (FUN_1404a04c body 1404a04c-1404b0bc, 639 decompiled lines, passed+posctrl); cc0c context window lines572-588 read",
+  "site": "if (local_30 != 0) { iVar6 = FUN_1400cc0c(DAT_14088e00,param_1); FUN_1400aa18(DAT_14088e00,param_1,iVar6-1); } then gv_addon gate: FUN_1400dfe8(...) bit 0x100 clear -> FUN_140520e0(...,10). Percent channel thus decrements by 1 per FUN_1404a04c invocation under local_30 condition (handler also emits 0xaa event FUN_140528d8 in nearby branch)",
+  "status": "PROVEN_STATIC (decrement site). OPEN minor: FUN_1404a04c full semantics (large handler, no port consumer identified)"
+}
