@@ -1,0 +1,8 @@
+{
+  "title": "Percent channel role bound: effect-flag adjustment channel on calculator slice (FUN_14009b38 flags 0x4:-5 / 0x400:+5 via cc0c/aa18); 7 cc0c callers censused",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 runs (passed+posctrl): runs/cc0c-callers-20261214 (CallersOf FUN_1400cc0c = 7: FUN_1400aa18, FUN_14009b38 x2, FUN_14018350 movement, FUN_1404a04c, +2 UNKNOWN dispatcher sites 1404090a/1402c582); runs/epconsumer-20261214 (FUN_14009b38 body 14009b38-14009ebb effect-flag dispatcher)",
+  "role": "FUN_14009b38 dispatches effect-record flags (param_2) onto slice adjustment fields: 0x1/0x2/0x4/0x8/0x10/0x100/0x200/0x400/0x800/0x1000 adjust counters slice+0x50/+0x54/+0x5c/+0x60/+0x68 by +-1/-2, and the percent channel (slice+0x6c via cc0c getter + aa18 setter with skill2/3 delta scaling) by -5 (flag 0x4) / +5 (flag 0x400). Channel bounds +-50 (+-100 gv_addon) from base ctor. Value consumers: FUN_1404a04c + parameter dispatcher UNKNOWN sites — percent application site not decompiled here",
+  "port": "No port consumer models this channel (effect_rows flag adjustments cover other slice fields); recorded as known-unmodeled minor, no port change",
+  "status": "PROVEN_STATIC (callers census + dispatcher body). OPEN minor: percent application consumer FUN_1404a04c"
+}
