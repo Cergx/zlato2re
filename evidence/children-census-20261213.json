@@ -1,0 +1,8 @@
+{
+  "title": "Children census across 10 authoritative saves: only slot1 has children (2); pair = live position, f40/f44 template-static, container header = child count",
+  "date": "2026-12-13",
+  "sources": "Offline in-session: replay/save_reader load_hero_tail on all authoritative Saves/slot0-9.sav via automation.host_paths; head-dword probe (manual grammar walk) on authoritative vs work slot1; packaged templates scripts\\persons\\l2_1.p143_zemfira.scr (level10) + l0.p357_evil_ghost.scr (level27) via replay/pak_reader",
+  "census": "slot0/7/8/9: pre=(0,1), status=0, header=0, children=[] (exact end). slot2/3/4/5/6: pre=(0,3), header=0, children=[]. slot1: pre=(0,3), header=2, children=[L2_1.P143_Zemfira LIFE44/EP86, L0.P357_Evil_Ghost LIFE99/EP59] (authoritative pools == work copy pools)",
+  "correlations": "position_pair differs auth vs work (Zemfira (53,97) vs (70,81); Ghost (43,88) vs (73,78)) while f40/f44 identical (46/2, 49/2) — pair = saved live cell position (FUN_140011ac pair), f40/f44 template-static. f44=2 both -> actor type-2 tag candidate. f40 (46/49) != template level (10/27), != radius_see/hear (50/40 both), != experience_value (10/27): candidate = person-template registry index (unverified). Container header equals child count in all 10 slots (2 only where children exist) — consistent with FUN_1401e340 preset count at this+0xf44 reaching the stream via FUN_1400126c stack slot. pre_dwords[1]=3 in slots1-6 vs 1 in slots0/7/8/9: candidate combat-mode save flag (slots1-6 are combat saves per corpus), unverified",
+  "status": "PROVEN_OFFLINE for census/correlation facts; OPEN minor (f40 identity, pre[1] semantics)"
+}
