@@ -1,0 +1,8 @@
+{
+  "title": "BT_DIARY loader FUN_140588c8 bound: fixed 22-dword records (0x58) in array +0x10, presence bitmap +0x18; file head count@3=42 distinct from record total",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 run runs/diarywr-20261214 (FUN_140588c8 body 140588c8-14058b19, passed+posctrl); offline diary census in-session (replay/diary_blocks.diary_chunk+walk over work slot0/1/8)",
+  "layout": "Loader: reset FUN_14058d68; loop1 reads count then count-sized bulk via FUN_14001324 into 0x580-alloc chunks appended by FUN_14004d00(this+4); loop2 reads 0x58-byte stack records, sets bitmap bit (this+0x18)[i>>3] |= 1<<(i&7), stores 22 dwords at (this+0x10)+i*0x58. Memory record = fixed 22 dwords (matches port block-22 shape w1/w2 group/stage + w6-14 runtime meta). File-side marker tiling (22/45/14/8 gaps) is the serialized form — FUN_14001324 stream framing reconciles (block reader); exact size-selection writer logic not in this function",
+  "census": "slot0/slot8: empty diary (50 words, head count@3=1, end marker only). slot1: 4997 words, head count@3=42, blocks 22x126/45x41/14x15/8x15 + end, dated22=95/126 (31 pending-form incl. w15!=year variants). count@3=42 != record total 197 — head word semantics open (group count candidate)",
+  "status": "PROVEN_STATIC (loader layout) + PROVEN_OFFLINE (census). OPEN: writer size selection + head count@3 semantics"
+}
