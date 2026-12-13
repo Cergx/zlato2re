@@ -18,7 +18,7 @@ import java.util.Map;
 
 /** Find direct x86 base+displacement operands for selected Server object fields. */
 public class CoreFieldRefs extends GhidraScript {
-    private static final long[] OFFSETS = {0x1a64L, 0x1a48L};
+    private static final long[] OFFSETS = {0x1a64L, 0x1a48L, 0x198L};
 
     @Override
     public void run() throws Exception {
