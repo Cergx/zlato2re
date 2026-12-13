@@ -1,0 +1,8 @@
+{
+  "title": "L7 chain admitted: l7_1->l7_2 active (asset0, 281 anchors) + l7_2->l7_1 stored-cell; round trip drives",
+  "date": "2026-12-14",
+  "changes": "replay/placed_terminal.py: WALK_EDGE_DESTINATIONS + both l7 edges; l71_l72_edge active branch (asset 0, no assert — cave/l33_l32 precedent). tests/test_walk_edge_l7_chain.py (2 tests) + FLOORS 2",
+  "census": "Forward: stored cell (0,130) [-2,1171] center blocked; domain asset0 repr [121,1173], 281/520 anchors unblocked. Reverse: stored cell (291,86) [3495,777] center (3498,778) free from arrival (3450,1282); domain asset0 repr [3598,780] unused. Packaged exits verified (l7_1 tg_exit_L7_2.scr entry L7_2_e_L7_1; l7_2 tg_exit_L7_1.scr entry L7_1_e_L7_2)",
+  "verification": "After last edit: tests.test_walk_edge_l7_chain 2/2 OK (drive levels [l7_1,l7_2,l7_1]); regression l10_grand+l10_chain+l42+c474 OK (9 tests one run)",
+  "status": "PROVEN_LIVE_TERMINAL (round trip) + PROVEN_OFFLINE (goal/domain/anchor census)"
+}

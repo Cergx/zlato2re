@@ -120,6 +120,7 @@ FLOORS = {
     'test_walk_edge_l42_l41.py': 2,
     'test_walk_edge_l10_chain.py': 2,
     'test_walk_edge_l10_grand.py': 2,
+    'test_walk_edge_l7_chain.py': 2,
     'test_commander_close_checkpoint.py': 10,
     'test_game_clock.py': 8,
     'test_save_vars.py': 5,

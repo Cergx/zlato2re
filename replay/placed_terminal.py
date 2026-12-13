@@ -127,6 +127,8 @@ WALK_EDGE_DESTINATIONS = {
     ('l4_2', 'tg_exit_L4_1.scr', 'l4_1'),
     ('l5_1', 'tg_exit_L5_2.scr', 'l5_2'),
     ('l6_1', 'tg_exit_L6_2.scr', 'l6_2'),
+    ('l7_1', 'tg_exit_L7_2.scr', 'l7_2'),
+    ('l7_2', 'tg_exit_L7_1.scr', 'l7_1'),
     ('l12_1', 'tg_exit_L12_2.scr', 'l12_2'),
     ('l12_2', 'tg_exit_L12_3.scr', 'l12_3'),
     ('l12_3', 'tg_exit_L12_2.scr', 'l12_2'),
@@ -4681,11 +4683,14 @@ class PlacedTerminalSession(PlacedSession):
         l102_l101_edge = (self.level.casefold() == 'l10_2'
                           and script_name == 'tg_exit_L10_1.scr'
                           and edge.target_level == 'L10_1')
+        l71_l72_edge = (self.level.casefold() == 'l7_1'
+                        and script_name == 'tg_exit_L7_2.scr'
+                        and edge.target_level == 'L7_2')
         active_edge = (cave_edge or p344_edge or l31_l33_edge
                        or l33_return or l38_edge or l33_l32_edge
                        or l122_l123_edge or l42_l41_edge
                        or l101_l105_edge or l105_l212_edge
-                       or l102_l101_edge)
+                       or l102_l101_edge or l71_l72_edge)
         if not active_edge and self.walker.blocked(*center):
             raise PlacedSessionRefused(
                 'source exit goal cell %s (stored %s) is blocked under the port '
