@@ -1,0 +1,8 @@
+{
+  "title": "Batch2 walk admissions: 8 legs l3_1/l3_2/l13_1 (3 stored-cell + 5 active table); exclusions l2 subs + l3_1_2",
+  "date": "2026-12-14",
+  "changes": "replay/placed_terminal.py: WALK_EDGE_DESTINATIONS +8 edges; sub_active table +5 entries (l3_1_4 asset37, l3_2_3 asset30, l13_1_1 asset14, l13_2 asset12, l13_1_2 asset13). tests/test_walk_edge_batch2.py (2 tests, 8 drive subTests) + FLOORS 2",
+  "census": "Stored OK: l3_1_3, l3_2_1, l3_2_2 (centres free). Active after BFS no-route: l3_1_4 (37, 4/4 anchors), l3_2_3 (30, 19/19), l13_1_1 (14, 18/18); active after centre-blocked: l13_2 (12, 4/85 free), l13_1_2 (13, 10/12 free). Excluded: l2_2_2 (blocked, 0/5), l2_2_3 (blocked, 0/21), l3_1_2 (blocked, 0/8); l4_2_2 reverse KeyError (known). Walker starts captured by anchor drives: l2_2_1 (1200,567), l13_1 (288,297), l3_1 (2208,576)",
+  "verification": "After last edit: tests.test_walk_edge_batch2 2/2 OK (8 drives exact); regression batch_sub+l33_sub+c474 OK (7 tests one run)",
+  "status": "PROVEN_LIVE_TERMINAL (8 legs) + NEGATIVES_RECORDED (3 exclusions)"
+}
