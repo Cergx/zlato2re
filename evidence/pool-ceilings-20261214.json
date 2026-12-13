@@ -1,0 +1,8 @@
+{
+  "title": "CORRECTION: FUN_1400c304/FUN_1400c3b0 are computed pool MAXIMA (mod 0x16/0x17), not currents — apply pair clamps to [0,max], bidirectional",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 runs runs/poolget-20261214 (FUN_1400c304) and runs/poolget2-20261214 (FUN_1400c3b0), both passed+posctrl. Supersedes clamp claims in evidence/c280-pool-apply-20261214.json",
+  "getters": "FUN_1400c304: FUN_14007fb0(((d678>>1)*3 + d610*3) * (cbc0*DAT_1408dbd4 + DAT_1408dbd8), 0x16), clamp [1,999] (min 1). FUN_1400c3b0: same shape with d4c0/d3d8, scale DAT_1408dbdc/dbe0, mod 0x17, clamp [0,999] (min 0). Both share factor getter FUN_1400cbc0(this,param_1); saturate >1000 -> 999",
+  "finding": "Apply clamp ceiling iVar1 in FUN_1400c280/FUN_1400c1fc = computed pool maximum (and the param_3 out = that maximum, not prev current). Min-clamp asymmetry (LIFE-max>=1 vs EP-max>=0, mods 22 vs 23) supports c304=LIFE-max, c3b0=EP-max assignment — probable, not proven (sub-getter identities d678/d610/d4c0/d3d8 open). Apply writes are therefore bidirectional [0,max] clamps via vtable+0x40 (LIFE side) / +0x44 (EP side), desired from vtable+0x34/+0x38",
+  "status": "PROVEN_STATIC (getter shapes+clamps). PROBABLE (LIFE/EP assignment). OPEN minor: sub-getter identities"
+}
