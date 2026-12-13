@@ -1,0 +1,8 @@
+{
+  "title": "BT_HERO pre-dwords resolved by asm: body[0..1]=position pair (+0x604/+0x608), body[2]=FUN_14020e64 stance, tail pre = actor+0x2bb4/+0x2bb8",
+  "date": "2026-12-13",
+  "sources": "Verified Ghidra srv_p3 run runs/hero690-list-20261213 (ListingAt FUN_1401e690, passed+posctrl); offline body reads in-session on work Saves slot0/1/2/6/8 via replay/save_reader",
+  "asm_sources": "FUN_1401e690 entry: PUSH [EDI+0x604] CALL FUN_1400126c; PUSH [EDI+0x608] CALL; CALL FUN_14020e64; PUSH EAX CALL (stance return IS serialized as 3rd body dword — decompilation dropped the use); sheet block 0x11c; PUSH [EDI+0x14fc/+0x1500/+0x1504] pools; 0x600 block; groups; PUSH [EDI+0x2bb4] CALL; PUSH [EDI+0x2bb8] CALL; FUN_1401d84c tail. FUN_1400126c preset mechanism = caller PUSH (asm-proven)",
+  "values": "Body pair+stance: slot0 (279,71,7), slot1 (56,86,2), slot2 (37,33,1), slot6 (309,274,1), slot8 (149,170,2) — position cells + stance enum 0..7 (FUN_14020e64 over actor+0x28 state). Tail pre_dwords (actor+0x2bb4/+0x2bb8): (0,1) slots0/7/8/9 clean, (0,3) slots1-6 combat saves (10-slot census, evidence/children-census-20261213.json) — +0x2bb8 is a mode-enum candidate (1 exploration / 3 combat), +0x2bb4 always 0 in samples; fields sit immediately after the s4 string buffer (+0x2aac+0x108)",
+  "status": "PROVEN_STATIC (verified listing) + PROVEN_OFFLINE (10-slot value census). OPEN minor: +0x2bb4/+0x2bb8 field names"
+}
