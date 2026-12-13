@@ -1,0 +1,8 @@
+{
+  "title": "actor+0xf58 bound: LIFE-protection lock flag (9 accesses total; protects positive LIFE from forced zeroing, cleared during damage calc)",
+  "date": "2026-12-14",
+  "sources": "Offline census of evidence/native-server-full-disassembly-20260916.txt (positive control +0x14fc lines=41): exactly 9 lines contain 0xf58. Readers: 14018544, 14019678 (LIFE setter), 140573d6. Writers: 1400f520, 140190c3 (init/copy), 14041614/14041620 (set 1/0 by host-command nameptr), 140573f2 (clear), 14057434 (set 1)",
+  "contexts": "(1) 14018544 death-adjacent fn: vcall+8 nonzero -> if +0xf58==0: LIFE(+0x14fc):=0 unconditionally (14018564); else if LIFE<=0: LIFE:=0 (14018558) — positive LIFE preserved only under lock. (2) 140573d6 damage-calc apply: save flag, if set clear to 0, call FUN_1400c280 twice, then set (14057434) — lock released exactly during hit calculation. (3) 14041614 host wrapper: +0xf58 := (nameptr!=0) after actor lookup FUN_1402914c. (4) LIFE setter raise-only iff lock set (FUN_14019674)",
+  "finding": "+0xf58 = life-lock: while set, LIFE cannot be lowered/zeroed by ordinary paths (setter raise-only; forced-zero preserves positive LIFE); damage calculation temporarily clears it so hits apply, then restores. Supersedes '+0xf58 identity open' in evidence/life-setter-body-20261214.json",
+  "status": "PROVEN_STATIC (census+contexts, disassembly artifact). OPEN minor: restore conditionality at 14057434 (set-1 unconditional in listing window)"
+}
