@@ -1,0 +1,7 @@
+{
+  "title": "L10 chain walk fixed: l10_1->l10_5 and l10_5->l21_2 via active anchors (trigger_1 each); full round trip drives",
+  "date": "2026-12-14",
+  "fix": "replay/placed_terminal.py walk_exit_plan: l101_l105_edge and l105_l212_edge added to active set with asset_index==1 asserts (edges already admitted in WALK_EDGE_DESTINATIONS; planner-only change). Stored-cell goals were footprint-blocked: l10_1 cell (0,119) stored [-4,1075] (16/253 anchors unblocked, first free (84,1209)); l10_5 cell (36,21) stored [435,185] (123/125 anchors unblocked)",
+  "verification": "In-session drives: forward l10_1->l10_5->l21_2 clean; reverse l21_2->l10_5 (cave) and l10_5->l10_1 (cave, WALK_DESTINATIONS) clean — full round trip levels exact. After last edit: tests.test_walk_edge_l10_chain 2/2 OK; regression l42/l123/l33 pins + c474 OK (9 tests one run)",
+  "status": "PROVEN_LIVE_TERMINAL (round trip) + PROVEN_OFFLINE (domain/anchor census)"
+}
