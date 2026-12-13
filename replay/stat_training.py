@@ -39,9 +39,17 @@ runs the equivalent per-step loop.
 
 Explicit-input stage: ``slots`` maps calculator field offsets to
 ints and is never mutated; ``reload(key)`` returns the fresh slots
-FUN_14007e20 would install.  No direct caller of the mode-0 path
-exists in the census -- it is ported because the clones contain it,
-not as a claim about a level-up UI.
+FUN_14007e20 would install.  Library-only for now (audit gate: a
+progression-UI / save-editor-training consumer is not yet scoped;
+like the other staged ports this pins the contained semantics for a
+future consumer).  Mode 0 reachability: the census shows exactly one
+direct call per clone, all from the dispatcher with mode=1, and a
+whole-image scan for stored little-endian pointers to all seven
+entries finds none (positive control: known calculator-vtable
+targets 0x14053e08/0x140557d0 each appear once) -- so in the shipped
+image the mode-0 buy/refund branch is unreachable.  It is ported
+because the clones contain it; its tests pin contained semantics,
+not reachable native behavior.
 """
 from __future__ import annotations
 

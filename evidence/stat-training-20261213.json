@@ -12,7 +12,7 @@
     "LUCK":           {"address": "0x1400aabc", "base_offset": "0x68", "delta_offset": "0x184", "dispatcher_name_va": "0x140917ec"}
   },
   "shared_slots": {"spill_mode1": "0x16c", "bank": "0x194", "afford_gate": "0x78", "selected_key": "0x14"},
-  "caller_census": "evidence/native-server-full-disassembly-20260916.txt: exactly one direct call site per clone, all inside FUN_140409d4 with mode=1 (e.g. LUCK at 0x14040c77). No direct mode=0 caller in the census; mode 0 is ported as contained in the clones, not as a level-up UI claim.",
+  "caller_census": "evidence/native-server-full-disassembly-20260916.txt: exactly one direct call site per clone, all inside FUN_140409d4 with mode=1 (e.g. LUCK at 0x14040c77). Indirect-entry check (2026-12-13 follow-up): whole-image little-endian pointer scan of Server.dll for all seven entry VAs finds ZERO stored references in .data1/.rdata/.text; positive control fires (calculator vtable targets 0x14053e08 and 0x140557d0 each stored exactly once). Therefore the mode=0 buy/refund branch is unreachable in the shipped image: no table/vtable entry exists and the sole caller passes mode=1. Mode-0 tests pin contained semantics only, not reachable behavior. Designation: library-only staged port (audit consumer gate unmet: no progression-UI/save-editor consumer scoped yet); wiring a consumer remains an open audit item, not claimed here.",
   "asm_spot_checks": [
     "LUCK mode-1 spill: 0x1400ac79 addl %ebp, 0x16c(%ebx) (ebp = target - top)",
     "CONSTITUTION mode-1 spill: 0x1400b7a5 addl %ebp, 0x16c(%ebx); buy/refund stores go to own delta +0x170 and bank +0x194",
@@ -28,7 +28,7 @@
     "neighbour": "tests/run_all.py test_stat_training test_xp_level: 19 tests OK"
   },
   "open": [
-    "no consumer wired (level-up/training UI or save-side application); mode=0 reachability beyond the dispatcher is unproven (possible vtable/indirect entry not censused)",
+    "no consumer wired (level-up/training UI or save-side application) -- library-only by designation; mode=0 indirect entry RESOLVED NEGATIVE by pointer scan (see caller_census), so a consumer would be new code reaching contained semantics, not restoration of a reachable path",
     "identity of gate slot +0x78 (person-row dword 10) and bank +0x194 provenance (who credits the bank) not traced",
     "whether FUN_140409d4's mode=1 spill to +0x16c for non-STRENGTH stats is an original bug or compensated elsewhere (e.g. a later redistribution) -- static bytes only; a live script-set of CONSTITUTION would be the discriminating observation"
   ]
