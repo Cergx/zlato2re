@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1201e92c bound: (carried weight | 13 gate) + capacity out (mod30 STR*20+CON*20+level, x1.5 skill6, x1.1 flags, clamp[1,9999])",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/e92c-20261214 (FUN_1201e92c complete 48 lines, passed+posctrl); constants RVA 0x123e80=f64 1.5, 0x123e90=f32 1.1 file-proven",
+  "finding": "Out1 (weight): settings DAT_12106ab8+0x8c==0 -> round(vtable+0x3c getter); gate on -> 13. Out2 (capacity, snapshot[0x1b]): round(mod30(STR*20+CON*20+level)); x1.5 (f64) if skill6>4; x1.1 if DAT_12106bc0 gate off and flags&0x2000; clamp [1,9999] (0x270e). Matches port capacity_value shape (alt_factor.py:513 d678*20+d610*20+cbc0 mod30). AP encumbrance=(weight-capacity)/10 floored 0 via this pair (ecd8)",
+  "status": "PROVEN_STATIC (pair) + PROVEN_OFFLINE (constants)"
+}
