@@ -338,9 +338,22 @@ if __name__ == '__main__':
         # but report in the original picked order. Default stays 1
         # (sequential) because some suites share fixed fixture paths
         # under runs/ and concurrent writers are not audited file by file.
+        # The c47x terminal family is additionally load-sensitive: under
+        # jobs=4 cluster load its subprocess walks time out (measured
+        # 2026-12-14, evidence/runall-parallel-unsafe-20261214.json), so
+        # those files always run serially first.
+        serial = {'test_c471_terminal.py', 'test_c472_terminal.py',
+                  'test_c474_terminal.py'}
+        by_name = {}
+        for f in picked:
+            if f in serial:
+                by_name[f] = run(f)
+        rest = [f for f in picked if f not in by_name]
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(max_workers=jobs) as pool:
-            results = list(pool.map(run, picked))
+            for f, result in zip(rest, pool.map(run, rest)):
+                by_name[f] = result
+        results = [by_name[f] for f in picked]
     else:
         results = [run(f) for f in picked]
     total = 0

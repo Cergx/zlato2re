@@ -1,0 +1,8 @@
+{
+  "title": "run_all parallel safe with serial carve-out: c471/c472/c474 run serially first, cluster jobs=4 all-OK 181s (vs 318s seq, 165s unsafe)",
+  "date": "2026-12-14",
+  "change": "tests/run_all.py jobs>1 branch: serial set {test_c471_terminal.py, test_c472_terminal.py, test_c474_terminal.py} runs sequentially first; remainder via ThreadPoolExecutor; report order preserved. Default jobs stays 1",
+  "diagnosis": "c47x trio run concurrently in isolation all PASS (6-8s each) — failure under jobs=4 cluster load is load-sensitive subprocess timeouts in walk-heavy terminal suites, not file races (per-file OUT_DIRs unique, shared literals are read fixtures)",
+  "verification": "After edit: shared-dir cluster (15 files, 129 tests) --jobs=4 wall=181.2s rc=0, all files OK incl c471/c472/c474 (previously FAIL)",
+  "status": "PROVEN_MEASURED (cluster all-OK with speedup retained 1.75x)"
+}
