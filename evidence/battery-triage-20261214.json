@@ -1,0 +1,8 @@
+{
+  "title": "Full battery triage 2026-12-14: 2001 tests, 12 failing files — all foreign/stale, none in this session's modules",
+  "date": "2026-12-14",
+  "command": "python tests/run_all.py --jobs=4 (serial carve-out c471/c472/c474 active), log runs/runall-jobs4-20261214.log, 625s",
+  "result": "TOTAL 2001 tests; FAIL files: test_c415_held_load_repair, test_c419_joined_consumers, test_c420_joined_acceptance, test_c461_resize, test_c463_fresh_child, test_c470_resume, test_c471_terminal, test_c472_terminal, test_c474_terminal, test_exit_discovery, test_farewell_checkpoint, test_kotar_reply_focus_preflight (225 OK lines)",
+  "classification": "FOREIGN/STALE: c46x/c47x family reads runs/opencode-control/owner.json session (commit f45166a3d last touched them) — env-session mismatch; c419 inner failure is test_c413 walk call-keys doubled ([10721,10725,4649]x2) — walk/session behavior, not calc/training/diary modules changed this session (hero_card/stat_training/diary_blocks/save-format evidence). exit_discovery/farewell/kotar_focus likewise outside session modules. No fix applied (floor only green discipline); recorded for board",
+  "status": "TRIAGED (no code change). Revisit when owner-session tests are regenerated for current session"
+}
