@@ -1,0 +1,8 @@
+{
+  "title": "Town walk legs admitted: l2_1->l2_1_2 (active asset48), l2_1_4 + l57 stored; l1_3->l1_2 refusal pinned",
+  "date": "2026-12-14",
+  "changes": "replay/placed_terminal.py: set + ('l2_1','tg_exit_L2_1_2.scr','l2_1_2') + ('l2_1','tg_exit_L2_1_4.scr','l2_1_4') + ('l2_1','tg_exit_L57.scr','l57'); sub_active table + l2_1_2 asset48. tests/test_walk_edge_town.py (3 tests) + FLOORS 3",
+  "census": "Fresh starts (--walk --level): l1_3/l2_1/l2_2_1 OK via packaged claims; l1_2/l1_1 refuse. l2_1 exits from walker (594,751): L2_1_2 centre free BFS-fail -> active asset48 (5/5 anchors); L2_1_4 centre free drives; L57 centre free drives (asset37 651/651 unused); L2_2_1 (pre-supported via WALK_DESTINATIONS) drives; L69 centre blocked 0/129 excluded. l1_3->L1_2: centre blocked [-2,1171] cell, 0/33 anchors — undrivable, refusal pinned"
+  , "verification": "After last edit: tests.test_walk_edge_town 3/3 OK (4 drives + refusal pin); regression batch2+l10_grand+c474 OK (8 tests one run)",
+  "status": "PROVEN_LIVE_TERMINAL (4 legs) + NEGATIVES_RECORDED (l69, l1_3 leg, l1_1/l1_2 starts)"
+}
