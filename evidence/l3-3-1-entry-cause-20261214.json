@@ -1,0 +1,7 @@
+{
+  "title": "L3_3_1 entry cause refined: entry coords are CELLS; scaled centre lands in ~200px wall band (nearest free ~240px west)",
+  "date": "2026-12-14",
+  "sources": "Offline in-session: destination_entry_point for l3_3_1/3/4/5 + Player.blocked census on load_scene(sublevel) at raw and cell-scaled (x*12+6, y*9+4) points",
+  "finding": "Units resolved: working siblings (l3_3_3 entry cell (50,67)) are blocked at raw coords but FREE at scaled centre (606,607) — matches driven arrival walker (606,607). l3_3_1 entry cell (120,121): scaled centre (1446,1093) blocked on own 2137x1298 scene, but 815 footprint-free lattice cells within ±240px (nearest column x=1206) — authored entry cell sits in a wall band ~200px wide. Supersedes coordinate-mismatch framing in evidence/l3-3-1-entry-block-20261214.json (raw-coords scan); the drive refusal itself stands (install checks scaled footprint)",
+  "status": "PROVEN_OFFLINE (units + band census). OPEN: native entry-spawn tolerance (does native ignore footprint at entry?)"
+}
