@@ -25,7 +25,7 @@ parser.add_argument(
 )
 parser.add_argument(
     "--script-name",
-    choices=("DispatchDump.java", "FuncAt.java", "CoreFieldRefs.java", "VtableSlotDump.java", "ServerCallbackProviderRefs.java", "GlobalDataRefs.java", "MaskSlotCallers.java", "CallersOf.java", "CreateAndDump.java", "ListingAt.java"),
+    choices=("DispatchDump.java", "FuncAt.java", "CoreFieldRefs.java", "VtableSlotDump.java", "ServerCallbackProviderRefs.java", "GlobalDataRefs.java", "MaskSlotCallers.java", "CallersOf.java", "CreateAndDump.java", "ListingAt.java", "FindVirtCall.java", "FindVtableSlots.java", "FindCmpPair.java", "XrefDump.java"),
     default="DispatchDump.java",
 )
 parser.add_argument("--run-id", default="iteration862-tooling-recovery")
