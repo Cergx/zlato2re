@@ -466,7 +466,16 @@ def magic_resist_value(wis, skill5, skill17, mod18):
     carries a flat +6 row that the native sheet base (11) does not
     reflect, while immunities built on 11 match the live sheet.
     The combat-path getter includes it; callers pass the stage
-    explicitly."""
+    explicitly.
+
+    This is the last of six sibling getters in Server.dll
+    0x1400d0a8..0x1400d3b8, one per element immunity, all of this
+    shape (wis + skill_i + skill17 through mod 13+i, clamp
+    [0, 90]): skill0/mod13 0x1400d0a8, skill1/mod14 0x1400d130,
+    skill2/mod15 0x1400d1b8, skill3/mod16 0x1400d240,
+    skill4/mod17 0x1400d2c8, skill5/mod18 0x1400d350. Which element
+    name each skill index belongs to is unmeasured: every base hero
+    carries equal skills 0..5, so hero_card keeps one sheet base."""
     value = _native_round(mod18(_f32(wis + skill5 + skill17)))
     if value < 1:
         return 0
