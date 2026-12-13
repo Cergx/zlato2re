@@ -114,6 +114,7 @@ FLOORS = {
     'test_c471_terminal.py': 1,
     'test_c472_terminal.py': 1,
     'test_c474_terminal.py': 1,
+    'test_walk_edge_l33_l32.py': 2,
     'test_commander_close_checkpoint.py': 10,
     'test_game_clock.py': 8,
     'test_save_vars.py': 5,

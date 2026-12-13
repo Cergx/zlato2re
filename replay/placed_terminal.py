@@ -112,6 +112,7 @@ WALK_EDGE_DESTINATIONS = {
     ('l3_2', 'tg_exit_L3_1.scr', 'l3_1'),
     ('l3_2', 'tg_exit_L3_3.scr', 'l3_3'),
     ('l3_3', 'tg_exit_L3_1.scr', 'l3_1'),
+    ('l3_3', 'tg_exit_L3_2.scr', 'l3_2'),
     ('l10_1', 'tg_exit_RL_24.scr', 'rl_24'),
     ('rl_24', 'tg_exit_RL_40.scr', 'rl_40'),
     ('rl_40', 'tg_exit_L41.scr', 'l41'),
@@ -1738,7 +1739,8 @@ class PlacedTerminalSession(PlacedSession):
               'active-mask anchor on the exact pinned l3_2 tg_exit_L3_1.scr '
               '(trigger_19), l3_1 tg_exit_L3_3.scr (trigger_33), l3_3 '
               'tg_exit_L3_1.scr (trigger_4), l3_1 tg_exit_L3_2.scr '
-              '(trigger_38) and l21_2 cave edges; other edges use the '
+              '(trigger_38), l3_3 tg_exit_L3_2.scr and l21_2 cave edges; '
+              'other edges use the '
               'packaged stored-cell goal. It walks there, rereads the actual '
               'endpoint as a mask hit, then invokes the staged handoff. The '
               'TDSC stored position is a source coordinate; no native trigger '
@@ -4657,8 +4659,11 @@ class PlacedTerminalSession(PlacedSession):
         l38_edge = (self.level.casefold() == 'l3_1'
                     and script_name == 'tg_exit_L3_2.scr'
                     and edge.target_level == 'L3_2')
+        l33_l32_edge = (self.level.casefold() == 'l3_3'
+                        and script_name == 'tg_exit_L3_2.scr'
+                        and edge.target_level == 'L3_2')
         active_edge = (cave_edge or p344_edge or l31_l33_edge
-                       or l33_return or l38_edge)
+                       or l33_return or l38_edge or l33_l32_edge)
         if not active_edge and self.walker.blocked(*center):
             raise PlacedSessionRefused(
                 'source exit goal cell %s (stored %s) is blocked under the port '

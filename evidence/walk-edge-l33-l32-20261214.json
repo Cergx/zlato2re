@@ -1,0 +1,8 @@
+{
+  "title": "Walk edge l3_3 -> l3_2 (tg_exit_L3_2.scr) admitted to placed_terminal; completes L3 triangle",
+  "date": "2026-12-14",
+  "changes": "replay/placed_terminal.py: WALK_EDGE_DESTINATIONS + ('l3_3','tg_exit_L3_2.scr','l3_2'); walk_exit_plan gains l33_l32_edge in the active-anchor set (cave-edge precedent, no asset-index assert: packaged domain asset_index=0, representative point [3965,219]); exit-go help text updated. tests/test_walk_edge_l33_l32.py (2 tests) + run_all FLOORS entry (2)",
+  "why_active": "Stored-cell goal unreachable on the STEP=12 lattice: goal cell (323,24) y-band [216,224] contains no lattice y from arrival (1890,346) (y=226/214 step over it) — first pin attempt refused 'no cardinal route'. Active anchors near representative point exist (offline active_trigger_anchors census: many lattice points from (3966,226)...), so the edge uses the strict-interior anchor path like l33_return",
+  "verification": "After last edit: tests.test_walk_edge_l33_l32 2/2 OK (supported-set + packaged exit L3_2_e_L3_3 + live terminal drive l3_2->l3_1->l3_3->l3_2 levels sequence exact); regression tests.test_c474_terminal + test_c472_terminal 2/2 OK. Packaged graph: l3_3 exits include tg_exit_L3_2.scr -> L3_2 entry L3_2_e_L3_3 (travel.load_exits census in-session)",
+  "status": "PROVEN_LIVE_TERMINAL (subprocess drive) + PROVEN_OFFLINE (graph + anchors census)"
+}
