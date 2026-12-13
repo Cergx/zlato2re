@@ -457,6 +457,24 @@ def pool_tier(cc84_value):
     return tier
 
 
+def magic_resist_value(wis, skill5, skill17, mod18):
+    """FUN_1400d350 magic resist from explicit stage inputs:
+    round(mod18(wis + skill5 + skill17)), clamped below 1 -> 0,
+    above 89 -> 90. mod18 is FUN_14007fb0(id 0x12).
+
+    The sheet base (hero_card) excludes worn type-0x12 rows: slot1
+    carries a flat +6 row that the native sheet base (11) does not
+    reflect, while immunities built on 11 match the live sheet.
+    The combat-path getter includes it; callers pass the stage
+    explicitly."""
+    value = _native_round(mod18(_f32(wis + skill5 + skill17)))
+    if value < 1:
+        return 0
+    if value > 89:
+        return 90
+    return value
+
+
 CAPACITY_SKILL6_MULT = 1.5
 CAPACITY_FLAG_MULT = struct.unpack('<f', bytes.fromhex('cd cc 8c 3f'))[0]
 

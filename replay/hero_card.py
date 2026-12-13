@@ -23,8 +23,8 @@ may deviate.
 """
 from __future__ import annotations
 
-from replay.alt_factor import (ap_value, capacity_value, pool_bound_c304,
-                               pool_bound_c3b0)
+from replay.alt_factor import (ap_value, capacity_value, magic_resist_value,
+                               pool_bound_c304, pool_bound_c3b0)
 from replay.hero_core import parse_hero_core
 from replay.save_info import current_date, is_combat_save, parse_bt_info, save_time
 from replay.item_stats import load_item_stats
@@ -147,9 +147,12 @@ def derived_stats(effective, totals, level, worn_refs=(), skills=()):
     0.12 per amount (one measured point: amt5 -> +0.6).
     """
     strength, const, dex, attn, intel, wis, luck = effective
-    # Magic resist base vs wisdom points (5->5, 7->8, 9->11;
-    # e54_slot2.json re-read slot2 at wis7: 8, not the old flat +2).
-    magic_base = wis + max(0, (wis - 5) // 2)
+    # Magic resist base: native FUN_1400d350 (wis + skill5 +
+    # skill17) with identity mod18 — the worn type-0x12 row is not
+    # reflected in the sheet base (see magic_resist_value).
+    magic_base = magic_resist_value(
+        wis, skills[5] if len(skills) > 5 else 0,
+        skills[17] if len(skills) > 17 else 0, lambda v: v)
     # Immunities (immunity_sum.json): base + worn sum + extra, where
     # extra = max(0, base-7 + (level>=10) + (attn>=14) - 1). The attn
     # term is pinned by the e54 synth (attn 14->13 dropped slot1

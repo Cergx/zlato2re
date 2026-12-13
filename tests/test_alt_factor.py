@@ -18,7 +18,8 @@ from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                effect_scale_9ebc, load_slice_words,
                                SLICE_SKILLS, SLICE_D458, pool_bound_c304,
                                pool_bound_c3b0, pool_tier, cc84_clamp,
-                               ap_value, capacity_value)
+                               ap_value, capacity_value,
+                               magic_resist_value)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -287,6 +288,18 @@ class AltFactorTests(TestCase):
         self.assertEqual(capacity_value(0, 0, 0, 0, False, ident), 1)
         self.assertEqual(capacity_value(999, 999, 99, 0, False, ident),
                          9999)
+
+    def test_magic_resist_value(self):
+        ident = lambda value: value
+        # Vertas/slot1/slot3 sheet bases: wis + skill5 + skill17.
+        self.assertEqual(magic_resist_value(5, 0, 0, ident), 5)
+        self.assertEqual(magic_resist_value(9, 1, 1, ident), 11)
+        self.assertEqual(magic_resist_value(7, 0, 1, ident), 8)
+        # The worn type-0x12 flat row slot1 carries takes the
+        # combat-path value to 17 (not the sheet base).
+        self.assertEqual(magic_resist_value(9, 1, 1, lambda v: v + 6), 17)
+        self.assertEqual(magic_resist_value(0, 0, 0, ident), 0)
+        self.assertEqual(magic_resist_value(100, 0, 0, ident), 90)
 
     def test_full_strike_branches(self):
         from replay.alt_factor import alt_range_c704
