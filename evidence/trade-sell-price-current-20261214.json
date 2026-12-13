@@ -1,0 +1,7 @@
+{
+  "title": "Gryn counter-price (sell) implemented and live-measured in port; board row79 'open' tail is stale",
+  "date": "2026-12-14",
+  "sources": "replay/trade_price.py read in-session (native_trade_unit_price sell branch + native_trade_unit_price_multiplier 2.5-0.1*alchemy, addon perk transforms; durability factor 0.75+0.0025*durability)",
+  "finding": "Sell direction: price = trunc(adjusted / multiplier), live-measured 44 for base 112 at multiplier 2.5 (gryn-sell-quote-20261212.md cited in code). Buy: adjusted * multiplier. Board row 'Цена Грына ... Встречная цена остаётся открытой' predates the sell measurement; code+measurement close it. Board text not edited this slice (foreign uncommitted changes in docs/RE_TASKS.md)",
+  "status": "PROVEN_CODE+MEASUREMENT (in-code live citation). Board row update deferred to owner of dirty board edits"
+}
