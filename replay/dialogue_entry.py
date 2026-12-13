@@ -230,6 +230,13 @@ def _cache_stamp(key):
             'mtime_ns': key[3] if len(key) > 3 else None}
 
 
+_CACHE_LOGIC_VERSION = 'v1'
+_CACHE_PRODUCERS = {
+    'grants': ('cs_reader.py', 'dialogue_entry.py'),
+    'person-names': ('sef_text.py', 'dialogue_entry.py'),
+}
+
+
 def _pak_cache_file(key, kind):
     """Digest-keyed temp cache file shared across child processes.
 
@@ -237,17 +244,26 @@ def _pak_cache_file(key, kind):
     otherwise re-census every packaged script and re-parse every
     level .sef; the pak files are immutable inputs, and the stamp
     (realpath+size+mtime_ns) is revalidated on load, so a mutated or
-    fault-injected copy at another path simply misses.
+    fault-injected copy at another path simply misses. The digest also
+    covers the producer modules' bytes and a logic version, so a
+    parser change can never be masked by a stale census.
     """
     import hashlib
     import os
     import tempfile
     if os.environ.get('ZLATO2RE_DISABLE_PAK_CACHE'):
         return None
-    digest = hashlib.sha256(
-        ('%s:%r' % (kind, key)).encode('utf-8')).hexdigest()
+    material = '%s-%s:%r' % (kind, _CACHE_LOGIC_VERSION, key)
+    here = os.path.dirname(os.path.abspath(__file__))
+    for module in _CACHE_PRODUCERS.get(kind, ()):
+        try:
+            with open(os.path.join(here, module), 'rb') as stream:
+                material += hashlib.sha256(stream.read()).hexdigest()
+        except OSError:
+            material += ':missing:' + module
+    digest = hashlib.sha256(material.encode('utf-8')).hexdigest()
     return os.path.join(tempfile.gettempdir(), 'zlato2re-pak-cache',
-                        '%s-%s.json' % (kind, digest))
+                        '%s-%s-%s.json' % (kind, _CACHE_LOGIC_VERSION, digest))
 
 
 def _pak_cache_load(key, kind):

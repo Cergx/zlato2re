@@ -1,5 +1,6 @@
 """The ordinary placed terminal: authored page, committed write, refusals, reentry."""
 import contextlib
+import glob
 import io
 import json
 import os
@@ -63,10 +64,15 @@ def _c361_earned_fixture(base):
     import subprocess
 
     digest = hashlib.sha256()
-    for rel in ('tests/c361_debt_panel_child.py', 'replay/input_play.py',
-                'replay/placed_terminal.py', 'replay/placed_session.py',
-                'replay/dialogue_entry.py', 'replay/placed_checkpoint.py'):
-        with open(os.path.join(ROOT, rel), 'rb') as stream:
+    # Hash every replay module plus the child: the production drives
+    # most of the replay package indirectly, and a narrow list would
+    # let an unlisted parser/renderer change silently reuse stale
+    # fixture bytes.
+    child = os.path.join(ROOT, 'tests', 'c361_debt_panel_child.py')
+    with open(child, 'rb') as stream:
+        digest.update(stream.read())
+    for path in sorted(glob.glob(os.path.join(ROOT, 'replay', '*.py'))):
+        with open(path, 'rb') as stream:
             digest.update(stream.read())
     cache_dir = os.path.join(ROOT, 'runs', 'tmp-c361-fixture',
                              digest.hexdigest())
@@ -85,6 +91,12 @@ def _c361_earned_fixture(base):
     if got != ('23faf8e098096218d1395f7d745017caca2be221'
                'b6b3ef72085c893396058361'):
         raise AssertionError('unexpected c361 earned fixture hash %s' % got)
+    with open(result, 'rb') as stream:
+        got_result = hashlib.sha256(stream.read()).hexdigest()
+    if got_result != ('8b034f0a6d4f1cf65d30366b3f6675665875c4a69b60a9c65be2'
+                      '95865f8d9c34'):
+        raise AssertionError(
+            'unexpected c361 result fixture hash %s' % got_result)
     saved_copy = os.path.join(base, 'debt-earned.json')
     result_copy = os.path.join(base, 'debt-result.json')
     shutil.copyfile(saved, saved_copy)

@@ -610,13 +610,37 @@ def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
            id(scripts_pak), id(persons_pak))
     cached = _SCENE_CACHE.get(key)
     if cached is not None and cached[0] is pak_levels and cached[1] is pak_pack:
-        return cached[2]
+        return _scene_copy(cached[2])
     scene = _load_scene_uncached(pak_levels, level_name, pak_pack,
                                  scripts_pak, persons_pak)
     if len(_SCENE_CACHE) >= 8:
         _SCENE_CACHE.clear()
     _SCENE_CACHE[key] = (pak_levels, pak_pack, scene)
-    return scene
+    return _scene_copy(scene)
+
+
+def _scene_copy(scene):
+    """Fresh Scene shell over the cached template's immutable bulk.
+
+    Callers mutate the returned Scene (travel sets entry_point; tests
+    replace persons), so mutable containers are copied: persons and
+    placements (list + dicts), absent/failed lists, void_mask rows and
+    the cells_index outer dict. Cell dicts, units lists and
+    lightmap_bytes (bytes) are shared: no consumer outside this module
+    writes cells_index at all (verified by grep), and bytes are
+    immutable. A full deepcopy cost ~0.19s per call and pushed the
+    terminal suite back over its time budget; this copy is ~ms.
+    """
+    out = object.__new__(Scene)
+    out.__dict__ = dict(scene.__dict__)
+    out.persons = [dict(p) for p in scene.persons]
+    out.placements = [dict(p) for p in scene.placements]
+    out.persons_absent = list(scene.persons_absent)
+    out.persons_failed = list(scene.persons_failed)
+    out.cells_index = dict(scene.cells_index)
+    if scene.void_mask is not None:
+        out.void_mask = [list(row) for row in scene.void_mask]
+    return out
 
 
 def _load_scene_uncached(pak_levels, level_name, pak_pack, scripts_pak=None,
