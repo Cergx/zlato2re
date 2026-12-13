@@ -46,3 +46,13 @@ inside project-local writable locations.
 4. Savegame and progression fixture matrix.
 5. Runtime behavior traces across dialogue, combat, trade, travel, audio, UI, and rendering.
 6. Clean-room replay and implementation only after native evidence.
+
+## Audit (2026-12-13)
+
+Current subsystem map, instruction-contradiction resolutions, and forward
+roadmap: `docs/GLOBAL_AUDIT_2026-12-13.md`. Note: that audit records that
+the launcher prescription above is superseded in practice by
+`tools/_native_menu_input.py` launching `dxwnd.exe` with the private
+profile after disposable prepare/reset; all verified live work uses that
+route. Task-local budgets (e.g. a drive.run() budget.json) do not bound
+other tasks.
