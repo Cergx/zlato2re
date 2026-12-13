@@ -1,0 +1,8 @@
+{
+  "title": "Diary group keying RESOLVED by loader simulation: 42 groups, key = blob first dword, 42 distinct keys; loop2 empty in slot1",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 runs runs/diaryload-20261214 (whole-save loader, diary via FUN_140588c8 line144) and runs/diaryload2-20261214 (FUN_140588c8 full); offline simulation over slot1 diary_chunk",
+  "loader": "FUN_140588c8 loop1: count=FUN_1400129c; per group: preset=FUN_1400129c (=blob record count), read preset*0x58 bytes into alloc(0x580), insert FUN_14004d00(map=this+4, key=*blob /*first dword*/, value=blob). loop2: count, then 0x58 records copied into (this+0x10)+i*0x58 with bitmap bits at this+0x18",
+  "simulation": "slot1 chunk 4997 words: header [magic,magic,19976] then count=42 at word3; loop1 consumes words 4..4995 exactly (Σblob records=225, sizes 2..11); loop2 count at word4996 = 0 (no present records in slot1); total consumed 4997/4997 EXACT. 42 distinct blob-first-dword keys: 0,6,71,79,85,156,175,252,261,271,276,286,... Supersedes 'keying open (42 vs 40/61)' in evidence/diary-writer-structure-20261214.json: port marker-walk w1 values are blob-internal record fields, not group keys",
+  "status": "PROVEN_STATIC (loader) + PROVEN_OFFLINE (exact-end simulation)"
+}
