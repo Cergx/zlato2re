@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1201f7a0 (snapshot[0x1a]) bound as armor-class getter: (DEX+skill6)*0.334 + weapon term, mod29, x1.35 skill4; constants file-proven, port _ac_value matches",
+  "date": "2026-12-14",
+  "sources": "Saved verified cli_p decomp runs/single-121f7a-20261214; Client.dll f32 RVA 0x123f08=1.35, 0x123f0c=0.005, 0x123f10=0.5, 0x123f14=0.334; port replay/hero_card.py:56,214,315 (mod29='armor_class', _ac_value docstring (dex+skill6)*0.334 then mod-29 flat total, sheet fits slot0-4)",
+  "finding": "Formula: base=(DEX(FUN_120204e8)+skill6)*0.334; if weapon: +((vtable+0x2c stat*0.005+0.5) * item+0x24 field); mod29 (armor_class worn effect); x1.35 if settings&skill4>14 (pre-round!); round, clamp[0,50]. Port _ac_value already implements with sheet-frame fits — cross-confirmed. Supersedes 'magic-range candidate' in evidence/snapshot-singles-20261214.json",
+  "status": "PROVEN_STATIC + PROVEN_OFFLINE (constants), cross-confirmed by port"
+}
