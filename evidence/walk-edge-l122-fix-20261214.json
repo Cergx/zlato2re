@@ -1,0 +1,8 @@
+{
+  "title": "l12_2->l12_3 walk fixed via active anchors (trigger_14); l11/l5/l6 border edges proven undrivable (all anchors footprint-blocked)",
+  "date": "2026-12-14",
+  "fix": "replay/placed_terminal.py walk_exit_plan: l122_l123_edge added to active set with asset_index==14 assert (no set-membership change; edge was already admitted). Stored-cell goal cell (0,90) stored [-1,808] was footprint-blocked; trigger domain representative [0,818] yields 96 anchors, drive l12_1->l12_2->l12_3 now clean. Pin tests/test_walk_edge_l122_l123.py (2 tests) + FLOORS 2",
+  "negatives": "Same treatment attempted in-session for l11_1->L11_2 (asset21, repr [2548,0], 180 anchors), l5_1->L5_2 (asset10, repr [1955,-1], 218 anchors), l6_1->L6_2 (asset1, repr [350,0], 211 anchors): ALL anchors footprint-blocked under Player radius (border strips) — offline eligibility census unblocked=0 for each; branches reverted, edges keep stored-cell refusal semantics. Census method: active_trigger_anchors + Player.blocked per anchor from actual walker starts",
+  "verification": "After last edit: tests.test_walk_edge_l122_l123 2/2 OK; regression test_walk_edge_l33_l32 + test_c474_terminal OK (5 tests total OK in one run)",
+  "status": "PROVEN_LIVE_TERMINAL (l12 fix) + NEGATIVE_RECORDED (l11/l5/l6 undrivable by design of border triggers)"
+}
