@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from replay.effect_rows import (entry_allowed, expand_amount,
-                                pool_drain_energy, pool_drain_life,
+                                transfer_health, transfer_energy,
                                 pool_read_delta, pool_write_back,
                                 resist_roll, row_damage,
                                 physical_resist_pct, immunity_resist_pct,
@@ -38,22 +38,22 @@ class EffectRowsTests(TestCase):
         # Range bits set with sign bit: draws over [-11, -1].
         self.assertEqual(expand_amount(0xFFFFFFF5, 0), -11)
 
-    def test_pool_drain_energy(self):
+    def test_transfer_health(self):
         # Flat +5 on target 20: transformed 25, delta 5.
-        self.assertEqual(pool_drain_energy((0, 50), 20, 5, 0x40), (5, 5))
+        self.assertEqual(transfer_health((0, 50), 20, 5, 0x40), (5, 5))
         # Attacker capped at max.
-        self.assertEqual(pool_drain_energy((48, 50), 20, 5, 0x40), (5, 50))
+        self.assertEqual(transfer_health((48, 50), 20, 5, 0x40), (5, 50))
         # Getter failure: delta reported, no write.
-        self.assertEqual(pool_drain_energy(None, 20, 5, 0x40), (5, None))
+        self.assertEqual(transfer_health(None, 20, 5, 0x40), (5, None))
         # Percent transform shrinks: delta clamped to minimum 1... but
         # capped by current: target 0 -> delta 0.
-        self.assertEqual(pool_drain_energy((0, 50), 0, 5, 0x40), (0, None))
+        self.assertEqual(transfer_health((0, 50), 0, 5, 0x40), (0, None))
 
-    def test_pool_drain_life(self):
-        self.assertEqual(pool_drain_life((0, 100), 30, 5, 0x40), (5, 25))
-        self.assertEqual(pool_drain_life((98, 100), 30, 5, 0x40), (100, 25))
-        self.assertIsNone(pool_drain_life(None, 30, 5, 0x40))
-        self.assertIsNone(pool_drain_life((0, 100), 0, 5, 0x40))
+    def test_transfer_energy(self):
+        self.assertEqual(transfer_energy((0, 100), 30, 5, 0x40), (5, 25))
+        self.assertEqual(transfer_energy((98, 100), 30, 5, 0x40), (100, 25))
+        self.assertIsNone(transfer_energy(None, 30, 5, 0x40))
+        self.assertIsNone(transfer_energy((0, 100), 0, 5, 0x40))
 
     def test_pool_read_and_write(self):
         self.assertEqual(pool_read_delta(20, 5, 0x40), -5)

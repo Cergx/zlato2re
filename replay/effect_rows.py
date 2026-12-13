@@ -67,38 +67,49 @@ def _clamp_drain(delta: int, current: int) -> int:
     return delta
 
 
-def pool_drain_energy(attacker_pair, target_energy, amount, flags):
-    """Case 0x1f: drain target energy (+0x14fc) into the attacker.
+def transfer_health(attacker_pair, target_life, amount, flags):
+    """Case 0x1f (IDSPEC_TRANSFER_HEALTH): drain target LIFE into
+    the attacker.
 
-    attacker_pair is the explicit FUN_1400c280 pair (current, max)
-    or None when the getter fails; returns (applied, new_energy)
-    with new_energy None when the drain is zero or the getter
-    failed.
+    The native arm reads the target's current LIFE directly from
+    actor+0x14fc (not via the pool pair), transforms it with the
+    row, clamps the delta to [1, current], and writes the attacker's
+    LIFE through the FUN_14019674 setter from its FUN_1400c280
+    (current, max) pair, capped at max. attacker_pair is that
+    explicit pair or None when the getter fails; returns
+    (delta, new_life) with new_life None when the drain is zero or
+    the getter failed. (Renamed 2026-12-13: formerly
+    pool_drain_energy, which swapped the pool names; registration
+    FUN_0041fd20 binds 0x1f to TRANSFER_HEALTH.)
     """
-    transformed = _native_round(row_transform(float(target_energy),
+    transformed = _native_round(row_transform(float(target_life),
                                               amount, flags))
-    delta = _clamp_drain(transformed - target_energy, target_energy)
-    new_energy = None
+    delta = _clamp_drain(transformed - target_life, target_life)
+    new_life = None
     if delta != 0 and attacker_pair is not None:
         current, maximum = attacker_pair
-        new_energy = delta + current
-        if maximum <= new_energy:
-            new_energy = maximum
-    return delta, new_energy
+        new_life = delta + current
+        if maximum <= new_life:
+            new_life = maximum
+    return delta, new_life
 
 
-def pool_drain_life(attacker_pair, target_current, amount, flags):
-    """Case 0x20: drain target life (+0x1500) into the attacker.
+def transfer_energy(attacker_pair, target_energy, amount, flags):
+    """Case 0x20 (IDSPEC_TRANSFER_ENERGY): drain target ENERGY into
+    the attacker.
 
-    attacker_pair/target pair come from the explicit FUN_1400c1fc
-    getter; either None fails the case with no writes. Returns
-    (new_attacker, new_target) or None.
+    Both pairs come from the explicit FUN_1400c1fc getter; either
+    None fails the case with no writes. Writes are direct field
+    stores: attacker+0x1500 = min(max, current+delta) clamped >= 0,
+    target+0x1500 = target_current - delta. Returns
+    (new_attacker, new_target) or None. (Renamed 2026-12-13 from
+    pool_drain_life; registration binds 0x20 to TRANSFER_ENERGY.)
     """
     if attacker_pair is None:
         return None
-    transformed = _native_round(row_transform(float(target_current),
+    transformed = _native_round(row_transform(float(target_energy),
                                               amount, flags))
-    delta = _clamp_drain(transformed - target_current, target_current)
+    delta = _clamp_drain(transformed - target_energy, target_energy)
     if delta == 0:
         return None
     atk_current, atk_max = attacker_pair
@@ -107,7 +118,7 @@ def pool_drain_life(attacker_pair, target_current, amount, flags):
         new_attacker = atk_max
     if new_attacker < 0:
         new_attacker = 0
-    return new_attacker, target_current - delta
+    return new_attacker, target_energy - delta
 
 
 def pool_read_delta(current, amount, flags):
