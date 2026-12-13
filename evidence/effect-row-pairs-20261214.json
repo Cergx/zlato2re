@@ -1,0 +1,8 @@
+{
+  "title": "Snapshot effect-row pairs bound: [0x12,0x13] type0/skill5, [0x14,0x15] type2/skill0, [0x16,0x17] type1/skill4; outs (0.8S, 1.1S) over template effect-row sums",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p runs runs/pairlast-121edfc-20261214, runs/pairlast-121f134-20261214, runs/pairlast-121ef98-20261214 (complete 75-line bodies, passed+posctrl); constants RVA 0x123eac..0x123ec0 = 1.1/0.8 alternating file-proven",
+  "structure": "S = sum of row.amount (template+0x78 array stride 20B, count@+0x74) over rows with row.type==K; +5 if skill>4 (edfc K0 skill5, f134 K2 skill0, ef98 K1 skill4). Outs: S==0 -> (0,0); settings DAT_12106bc0+0x8c==0 -> (1,S); else (max(1,round(0.8S)), max(1,round(1.1S))) — constants identical family-wide (0.8/1.1 file-proven at 0x123eac-b0, b4-b8, bc-c0)",
+  "finding": "Three typed effect pairs over weapon-template rows (types 0/1/2 — damage-kind semantics probable, row type names open). Completes all six snapshot pairs: 3 damage channels (mod33/34/35) + 3 effect-row pairs. Remaining snapshot singles [0x1a],[0x1f..0x2d] unmapped",
+  "status": "PROVEN_STATIC (structure) + PROVEN_OFFLINE (constants)"
+}
