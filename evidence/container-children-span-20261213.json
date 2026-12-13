@@ -1,0 +1,9 @@
+{
+  "title": "slot1 container span head: placed-actor records [namelen][name]... — child format differs from root FUN_1401e690 body (parse not completed)",
+  "date": "2026-12-13",
+  "sources": "Offline probe in-session on runtime/disposable/work/game/Saves/slot1.sav via replay/save_reader (load_hero_tail span start 29356, len 22003); recursive FUN_1401e690-body walk fails at child 0 (count explodes) proving different child framing. Native loader twin FUN_1401e758 candidate in runs/f5ccensus-20261213 (name/dword reads at its lines 160-166)",
+  "span_head": "Bytes: 11 00 00 00 | 'L2_1.P143_Zemfira' (17 chars) | 00 00 00 | 02 00 00 00 | 46 00 00 00 (70) | 51 00 00 00 (81) | 46 | 51 | 0 | 63 00 00 00 (99) | 20 00 00 00 (32) | 0 | 0 | 99 ... then sheet-like values. So child record = [u32 name_len=17][name bytes][pad/fields...]. Level-prefixed person tech name 'L2_1.P143_Zemfira' = SEF placement id (level L2_1, person P143)",
+  "header_hypothesis": "Container header dword (FUN_1401e340 leading FUN_1400126c) = 0 in slot0/8 (no children, span 0) and 2 in slot1 — consistent with child COUNT preset by caller stack slot (children list count at hero+0xf44). Two glorified placed actors in slot1 combat save (22003 bytes total span)",
+  "not_concluded": "Full child record grammar not decoded this slice: recursive root-body walk refuted; child serializer is the placed-actor writer (vtable[0] of actor class, loader twin FUN_1401e758 reads name string + LIFE/EP/AP dwords with FUN_1400129c defaults). Port load_hero_tail deliberately stops at span (documented in code); extending to children needs the FUN_1401e758 read sequence as spec — next slice candidate",
+  "status": "PROVEN_OFFLINE for span head + header-as-count consistency; OPEN (child record grammar)"
+}
