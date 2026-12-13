@@ -1,0 +1,12 @@
+{
+  "title": "Physical resist sheet getters identified (Client FUN_1201cecc/d088/d244); empirical port fits remain",
+  "date": "2026-12-13",
+  "ac_status": "RESOLVED earlier: Client FUN_1201f7a0 sheet AC bound and ported in replay/hero_card.py (_ac_value, worn-row term structurally 0 for clothing refs). Audit P1#4 AC half closed.",
+  "resist_getters": {
+    "snapshot_builder": "Client FUN_1205e0cc (runs/sheetsnap-20261213): slot 0x1c=FUN_1201d244, 0x1d=FUN_1201d088, 0x1e=FUN_1201cecc; slot 0x19=crit FUN_1201e384, 0x1a=AC FUN_1201f7a0, 0x18=FUN_1201e660.",
+    "getter_shape": "Near-identical triplets (runs/resist-0x1201*-20261213): pre-call primary-attr getter (d244<-FUN_120205b8=snapshot slot1, d088<-FUN_120204e8=slot2, cecc<-FUN_12020550=slot3); base from vtable+0x24; three contributions (obj from vtable+0x20, obj from vtable+0x1c, fab4 type-6 sum FUN_1201fab4(this,key,6)) each: (read_via_vtable+0x2c * 0.005 + 0.5) * (int)template_field + running, template fields d244:+0x7c, d088:+0x8c, cecc:+0x84 (sign-magic int->double); final: FUN_1201b1c4(base + total*0.334, mod_id) cecc:0x13 d244:0x14 d088:0x15; round FUN_12004794; clamp <1->0, >0x59->0x5a (0..90 percent).",
+    "constants": "Client .data 0x12123dc4..0x12123e0c read section-mapped: scale 0.333 (cecc) / 0.334 (d088,d244), A=0.005, B=0.5, C=0.0 per getter (stride 0x18), sign tables (0.0, 2^32) at 0x12123dd8/df0/e08.",
+    "open": "Kind assignment (which getter = crushing/piercing/chopping) needs sheet-frame join vs empirical _RESIST_BASE/_interp_table(CON) fits in hero_card._physical_resists; object semantics of Client calculator vtable +0x1c/+0x20/+0x24/+0x28/+0x2c unbound (likely worn containers/items + template reads). Empirical port values stand until bound; replacement criterion: ported getter reproduces fixture sheet resists for slot0/1/4 frames."
+  },
+  "server_vtable_note": "Server calculator vtable 0x140928c0 ends at slot+0x58 (0x14053c60); slots +0x28/+0x30 (FUN_14051060/FUN_14051114) are container-manager lookups (DAT_14088df8), NOT AC/resist getters - audit P1#4 'vtable-method hunt' answered: sheet getters are Client-side FUN_1201xxxx."
+}
