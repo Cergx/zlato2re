@@ -1,0 +1,7 @@
+{
+  "title": "Correction: calculator vtable+0xc/+0x10 in FUN_14007e20 reload are worn-row/status EXPORTS into slice+0x40, not bounds computes; cc0c pool identity still open",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 runs (passed+posctrl): runs/calc0c-20261214 (FUN_14050a38 = calculator vtable+0xc, 179 lines: iterates worn container FUN_1404bf8c(actor+0x109c), exports 0x14-stride effect records into slice+0x40 block with bitmap growth FUN_14058654); runs/calc10-20261214 (FUN_14050dd0 = vtable+0x10: exports actor status records actor+0x110c[count +0x14f4] into slice+0x40); calculator vtable 0x140928C0 section read (+0xc=FUN_14050a38, +0x10=FUN_14050dd0, +0x34=aa18-notify family slots beyond)",
+  "correction": "evidence/cc0c-aa18-pair-20261214.json described reload vcalls as 'bounds computes' — wrong: +0xc exports worn effect rows, +0x10 exports status records, both into the slice+0x40 export block {records@+4, count@+8, bitmap@+0xc relative}. Slice bounds +4/+8 (cc0c clamp) writers not in reload; pool identity (LIFE vs EP) remains PROBABLE-LIFE only via aa18 skill2/3 asymmetry + death-branch use. Discriminator now = slice+4/+8 writer census (generic offsets, deferred)",
+  "status": "CORRECTION_RECORDED. OPEN minor: cc0c pool name"
+}
