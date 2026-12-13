@@ -1,0 +1,156 @@
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
+
+from replay.stat_training import (BANK_OFFSET, GATE_OFFSET, SPILL_OFFSET,
+                                  STAT_SETTERS, set_stat_target)
+
+# Default LUCK-shaped calculator slots (offsets are the native fields):
+# base +0x68 = 10, own delta +0x184 = 2 (effective 12), spill +0x16c = 4.
+def luck_slots(bank=100, gate=0, over=None):
+    slots = {0x68: 10, 0x184: 2, SPILL_OFFSET: 4,
+             BANK_OFFSET: bank, GATE_OFFSET: gate}
+    slots.update(over or {})
+    return slots
+
+
+def call(stat='LUCK', slots=None, **kw):
+    kw.setdefault('key', 7)
+    kw.setdefault('selected_key', 7)
+    kw.setdefault('cap', 20)
+    kw.setdefault('target', 12)
+    kw.setdefault('mode', 0)
+    return set_stat_target(stat, luck_slots() if slots is None else slots, **kw)
+
+
+def boom(key):
+    raise AssertionError('reload must not be called')
+
+
+class StatTrainingTest(unittest.TestCase):
+    def test_family_table_offsets(self):
+        # Decompiled clones + asm spot-checks (see replay/stat_training.py).
+        expected = {
+            'STRENGTH': (0x1400b824, 0x50, 0x16c),
+            'CONSTITUTION': (0x1400b5e8, 0x54, 0x170),
+            'DEXTERITY': (0x1400b3ac, 0x58, 0x174),
+            'PERCEPTION': (0x1400b170, 0x5c, 0x178),
+            'INTELLIGENCE': (0x1400acf8, 0x60, 0x17c),
+            'WISDOM': (0x1400af34, 0x64, 0x180),
+            'LUCK': (0x1400aabc, 0x68, 0x184),
+        }
+        self.assertEqual(
+            {k: (v.address, v.base_offset, v.delta_offset)
+             for k, v in STAT_SETTERS.items()}, expected)
+
+    def test_cap_and_target_guards_precede_reload(self):
+        slots = luck_slots()
+        for target in (0, 21):
+            with self.subTest(target=target):
+                r = call(slots=slots, key=9, selected_key=3, target=target,
+                         reload=boom)
+                self.assertFalse(r.ok)
+                self.assertFalse(r.reloaded)
+                self.assertEqual(r.slots, slots)
+        # target == cap is admitted (mode 1: spill 4 + (20 - 12)).
+        r = call(target=20, mode=1, reload=boom)
+        self.assertTrue(r.ok)
+        self.assertEqual(r.slots[SPILL_OFFSET], 12)
+
+    def test_reload_supplies_fields_and_persists_on_noop(self):
+        calls = []
+
+        def reload(key):
+            calls.append(key)
+            return luck_slots(bank=55)   # effective 12
+
+        stale = luck_slots(bank=1, over={0x184: 0})  # stale effective 10
+        r = call(slots=stale, key=9, selected_key=3, target=12, reload=reload)
+        self.assertTrue(r.ok)            # target == reloaded top: no-op
+        self.assertTrue(r.reloaded)
+        self.assertEqual(calls, [9])
+        self.assertEqual(r.slots, luck_slots(bank=55))  # reload persisted
+
+    def test_reload_required_only_on_mismatch(self):
+        with self.assertRaises(ValueError):
+            call(key=9, selected_key=3, target=13)
+        r = call(key=9, selected_key=9, target=13, reload=boom)
+        self.assertTrue(r.ok)
+
+    def test_mode1_spill_lands_on_16c_for_non_strength(self):
+        r = call(target=15, mode=1)
+        self.assertTrue(r.ok)
+        self.assertEqual(r.slots[SPILL_OFFSET], 7)   # 4 + (15 - 12)
+        self.assertEqual(r.slots[0x184], 2)          # own LUCK delta untouched
+        self.assertEqual(r.slots[BANK_OFFSET], 100)
+        con = {0x54: 10, 0x170: 2, SPILL_OFFSET: 4, BANK_OFFSET: 100,
+               GATE_OFFSET: 0}
+        r = call('CONSTITUTION', slots=con, target=15, mode=1)
+        self.assertEqual(r.slots[SPILL_OFFSET], 7)
+        self.assertEqual(r.slots[0x170], 2)
+
+    def test_mode1_strength_spill_is_own_delta(self):
+        slots = {0x50: 10, SPILL_OFFSET: 4, BANK_OFFSET: 100, GATE_OFFSET: 0}
+        r = call('STRENGTH', slots=slots, target=15, mode=1)
+        self.assertEqual(r.slots[SPILL_OFFSET], 5)   # top 14, +1
+
+    def test_mode1_negative_spill_below_base(self):
+        # Mode 1 has no target<base guard; dispatcher passes mode=1 always.
+        r = call(target=5, mode=1)
+        self.assertTrue(r.ok)
+        self.assertEqual(r.slots[SPILL_OFFSET], -3)  # 4 + (5 - 12)
+        self.assertEqual(r.slots[0x184], 2)
+
+    def test_mode0_buy_exact_costs(self):
+        r = call(target=15)
+        self.assertTrue(r.ok)
+        self.assertEqual(r.slots[0x184], 5)
+        self.assertEqual(r.slots[BANK_OFFSET], 58)   # 100 - (13+14+15)
+        self.assertEqual(r.slots[SPILL_OFFSET], 4)   # untouched in mode 0
+
+    def test_mode0_buy_partial_when_unaffordable(self):
+        r = call(slots=luck_slots(bank=20), target=15)
+        self.assertTrue(r.ok)                        # partial buy still ok
+        self.assertEqual((r.slots[0x184], r.slots[BANK_OFFSET]), (3, 7))
+
+    def test_mode0_buy_gate_counts_but_is_not_deducted(self):
+        # bank 7 + gate 6 affords step 13; bank goes to -6, gate intact.
+        r = call(slots=luck_slots(bank=7, gate=6), target=15)
+        self.assertEqual((r.slots[0x184], r.slots[BANK_OFFSET]), (3, -6))
+        self.assertEqual(r.slots[GATE_OFFSET], 6)
+
+    def test_mode0_buy_equality_boundary(self):
+        r = call(slots=luck_slots(bank=13), target=13)
+        self.assertEqual((r.slots[0x184], r.slots[BANK_OFFSET]), (3, 0))
+
+    def test_mode0_refund(self):
+        slots = luck_slots(bank=58, over={0x184: 5})    # effective 15
+        r = call(slots=slots, target=12)
+        self.assertEqual((r.slots[0x184], r.slots[BANK_OFFSET]), (2, 100))
+
+    def test_mode0_target_below_base_refuses(self):
+        slots = luck_slots()
+        r = call(slots=slots, target=9)
+        self.assertFalse(r.ok)
+        self.assertEqual(r.slots, slots)
+
+    def test_long_buy_and_refund_across_unrolled_groups(self):
+        # 8 steps crosses the native unrolled groups (4 buy / 5 refund).
+        r = call(slots=luck_slots(bank=1000, over={0x184: 0}), target=18)
+        self.assertEqual((r.slots[0x184], r.slots[BANK_OFFSET]), (8, 884))
+        r = call(slots=r.slots, target=10)           # refund down to base
+        self.assertEqual((r.slots[0x184], r.slots[BANK_OFFSET]), (0, 1000))
+
+    def test_input_slots_not_mutated(self):
+        slots = luck_slots()
+        snapshot = dict(slots)
+        call(slots=slots, target=15)
+        call(slots=slots, target=15, mode=1)
+        self.assertEqual(slots, snapshot)
+
+
+if __name__ == '__main__':
+    unittest.main()

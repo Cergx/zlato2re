@@ -1,0 +1,35 @@
+{
+  "title": "Bonus-bank stat setters: FUN_1400aabc family (7 clones) ported",
+  "date": "2026-12-13",
+  "claim": "The seven Server calculator stat setters share one template: set effective stat (base field of the copied person row + own delta slot) to target. Mode 1 (the only mode used by the sole direct caller, the parameter dispatcher FUN_140409d4, which matches name strings ENERGY/LIFE/.../STRENGTH/CONSTITUTION/DEXTERITY/LUCK/PERCEPTION/INTELLIGENCE/WISDOM) adds (target - effective) to slot +0x16c in EVERY clone. For STRENGTH +0x16c is its own delta; for the other six stats the spill lands on the STRENGTH delta slot while their own delta slots (confirmed by their getters, e.g. CONSTITUTION getter 0x1400d610 adds +0x170, LUCK getter 0x1400d458 adds +0x184) stay unchanged. Mode 0 buys/refunds steps against the shared bank slot +0x194 at cost k per step to k, gated by slot +0x78 (counts for affordability, never deducted; bank may go negative to -gate), partial buys kept, refund returns sum of step costs. Cap check (target<1 or target>*(DAT_1407fb64+0x8c)) precedes the FUN_14007e20 reload on key mismatch; reload side effect persists on no-op/refusal paths below it.",
+  "clones": {
+    "STRENGTH":       {"address": "0x1400b824", "base_offset": "0x50", "delta_offset": "0x16c", "dispatcher_name_va": "0x14091810"},
+    "CONSTITUTION":   {"address": "0x1400b5e8", "base_offset": "0x54", "delta_offset": "0x170", "dispatcher_name_va": "0x14091800"},
+    "DEXTERITY":      {"address": "0x1400b3ac", "base_offset": "0x58", "delta_offset": "0x174", "dispatcher_name_va": "0x140917f4"},
+    "PERCEPTION":     {"address": "0x1400b170", "base_offset": "0x5c", "delta_offset": "0x178", "dispatcher_name_va": "0x140917e0"},
+    "INTELLIGENCE":   {"address": "0x1400acf8", "base_offset": "0x60", "delta_offset": "0x17c", "dispatcher_name_va": "0x14091824"},
+    "WISDOM":         {"address": "0x1400af34", "base_offset": "0x64", "delta_offset": "0x180", "dispatcher_name_va": "0x1409181c"},
+    "LUCK":           {"address": "0x1400aabc", "base_offset": "0x68", "delta_offset": "0x184", "dispatcher_name_va": "0x140917ec"}
+  },
+  "shared_slots": {"spill_mode1": "0x16c", "bank": "0x194", "afford_gate": "0x78", "selected_key": "0x14"},
+  "caller_census": "evidence/native-server-full-disassembly-20260916.txt: exactly one direct call site per clone, all inside FUN_140409d4 with mode=1 (e.g. LUCK at 0x14040c77). No direct mode=0 caller in the census; mode 0 is ported as contained in the clones, not as a level-up UI claim.",
+  "asm_spot_checks": [
+    "LUCK mode-1 spill: 0x1400ac79 addl %ebp, 0x16c(%ebx) (ebp = target - top)",
+    "CONSTITUTION mode-1 spill: 0x1400b7a5 addl %ebp, 0x16c(%ebx); buy/refund stores go to own delta +0x170 and bank +0x194",
+    "DEX/PERC/INT/WIS mode-1 spill: same addl 0x16c form at 0x1400b569 / 0x1400b32d / 0x1400aeb5 / 0x1400b0f1",
+    "buy loop traced at 0x1400ab79-0x1400ac66: next-step affordability checks in after-deduction arithmetic are exactly bank+gate>=k per step; group-of-4 repeat while k <= target-5, then single-step tail",
+    "refund loop traced at 0x1400ab1f-0x1400ab74: group-of-5 adds 5k+10, then single steps"
+  ],
+  "decompile_artifacts": "runs/levelup-20261213/decomp-0x14040c77.txt (dispatcher), decomp-0x1400*.txt (clones), decompiled.txt (LUCK)",
+  "port": "replay/stat_training.py: set_stat_target(stat, slots, key=, selected_key=, cap=, target=, mode=, reload=) -> StatTrainingResult(ok, reloaded, slots-copy); input mapping never mutated",
+  "verification": {
+    "unit": "tests/test_stat_training.py: 15 tests OK (run_all floor 15)",
+    "oracle": "runs/levelup-20261213/oracle_check.py: port vs independent transcription of the asm group loops (buy x4 / refund x5) on 40000 randomized cases (seed 20261213) -- all match; the oracle shares my asm trace, so it proves the loop cleanup, not the trace itself",
+    "neighbour": "tests/run_all.py test_stat_training test_xp_level: 19 tests OK"
+  },
+  "open": [
+    "no consumer wired (level-up/training UI or save-side application); mode=0 reachability beyond the dispatcher is unproven (possible vtable/indirect entry not censused)",
+    "identity of gate slot +0x78 (person-row dword 10) and bank +0x194 provenance (who credits the bank) not traced",
+    "whether FUN_140409d4's mode=1 spill to +0x16c for non-STRENGTH stats is an original bug or compensated elsewhere (e.g. a later redistribution) -- static bytes only; a live script-set of CONSTITUTION would be the discriminating observation"
+  ]
+}
