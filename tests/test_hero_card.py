@@ -8,7 +8,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from automation.host_paths import resolve_host_path
 from save_reader import load_world
-from replay.hero_card import effective_stats, effect_totals, worn_bonuses, hero_card
+from replay.hero_card import (derived_stats, effective_stats, effect_totals,
+                              worn_bonuses, hero_card)
 
 
 def card_of(slot):
@@ -17,6 +18,16 @@ def card_of(slot):
 
 
 class CardTests(unittest.TestCase):
+    def test_derived_stats_encumbrance(self):
+        # Overload term subtracts from the native AP bound.
+        base = derived_stats((8, 15, 22, 14, 11, 9, 11), {27: 3}, 20,
+                             skills=tuple([0] * 6 + [1] + [0] * 19
+                                          + [1]))
+        over = derived_stats((8, 15, 22, 14, 11, 9, 11), {27: 3}, 20,
+                             skills=tuple([0] * 6 + [1] + [0] * 19
+                                          + [1]), encumbrance=3)
+        self.assertEqual(base['action_points_max'], 38)
+        self.assertEqual(over['action_points_max'], 35)
     # Vertas derived values are formula outputs.
     # LIFE/ENERGY/AP/capacity use the native bounds and match the
     # fixture (21/21/12/20.1).

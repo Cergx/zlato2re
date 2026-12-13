@@ -23,8 +23,9 @@ may deviate.
 """
 from __future__ import annotations
 
-from replay.alt_factor import (ap_value, capacity_value, magic_resist_value,
-                               pool_bound_c304, pool_bound_c3b0)
+from replay.alt_factor import (ap_value, capacity_value, encumbrance_term,
+                               magic_resist_value, pool_bound_c304,
+                               pool_bound_c3b0)
 from replay.hero_core import parse_hero_core
 from replay.save_info import current_date, is_combat_save, parse_bt_info, save_time
 from replay.item_stats import load_item_stats
@@ -133,7 +134,8 @@ def _interp_table(table, x):
     return points[-1][1]
 
 
-def derived_stats(effective, totals, level, worn_refs=(), skills=()):
+def derived_stats(effective, totals, level, worn_refs=(), skills=(),
+                  encumbrance=0):
     """Sheet maxima from effective (str, const, dex, attn, int, wis, luck).
 
     Fitted to the native sweep fixtures named in the module docstring.
@@ -184,11 +186,12 @@ def derived_stats(effective, totals, level, worn_refs=(), skills=()):
         # type-0x17 rows.
         'energy_max': pool_bound_c3b0(intel, wis, level, lambda v: v),
         # Native FUN_1400c458 on effective dex/attn and sheet skills
-        # 26/6; encumbrance term 0 and modifier 0x1b as the flat
-        # effect-27 total (percent rows would need the row list).
+        # 26/6; modifier 0x1b as the flat effect-27 total (percent
+        # rows would need the row list). Encumbrance term comes
+        # from the caller (carried weight vs capacity bound).
         'action_points_max': ap_value(
             skills[26] if len(skills) > 26 else 0, dex, attn,
-            skills[6] if len(skills) > 6 else 0, 0,
+            skills[6] if len(skills) > 6 else 0, encumbrance,
             lambda v: v + totals.get(27, 0)),
         # Native FUN_1400c0ac capacity bound /10 (sheet decimals):
         # Vertas 20.1 and slot2 41.4 match town sheet reads exactly.
@@ -321,6 +324,25 @@ def weapon_damage(worn, totals, skills, effective, level):
             'accuracy': 53}
 
 
+def _encumbrance(world, effective, level, skills):
+    """AP overload term from carried template weights vs the
+    no-flag capacity bound (same units as FUN_1400c0ac output)."""
+    from replay.item_stats import load_item_stats
+    from replay.save_reader import load_hero_inventory
+    wallet, worn = load_hero_inventory(world)
+    weight = 0
+    for item in list(wallet.items) + list(worn):
+        try:
+            weight += load_item_stats(
+                item.item_reference)['weight_units'] * item.amount
+        except Exception:
+            continue
+    capacity = capacity_value(effective[0], effective[1], level,
+                              skills[6] if len(skills) > 6 else 0,
+                              False, lambda v: v)
+    return encumbrance_term(weight, capacity)
+
+
 def hero_card(world: bytes) -> dict:
     """Full hero card from decompressed world bytes."""
     name, info = parse_bt_info(world)
@@ -345,7 +367,9 @@ def hero_card(world: bytes) -> dict:
         'effective_stats': effective,
         'derived_stats': derived_stats(effective, totals, level,
                                        [ref for _kind, ref, _amount in worn],
-                                       core['skills']),
+                                       core['skills'],
+                                       _encumbrance(world, effective,
+                                                    level, core['skills'])),
         'skills': core['skills'],
         'weapon_damage': weapon,
         'crit_chance': crit,
