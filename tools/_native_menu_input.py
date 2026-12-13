@@ -3,9 +3,9 @@
 Launches the project-local disposable DXWnd/game and focuses the GX-Class window.
 Optionally starts clicking the client center only after the content-ready gate,
 then clicks every 0.25 s until the main-menu visual gate. Point clicks use the
-verified move-and-hold sequence. Numbered-key injection is available, but a
-game-side reply transition must be visibly confirmed.
-Restores HKCU and the disposable tree.
+verified move-and-hold sequence. An optional bounded interactive hold keeps the
+owned game available until it closes. Cleanup restores HKCU and the disposable
+tree.
 """
 from __future__ import annotations
 
@@ -41,6 +41,8 @@ VK_SHIFTED = {"UP": 0x38, "DOWN": 0x50, "LEFT": 0x4B, "RIGHT": 0x4D, "ENTER": 0x
 
 BURST_COUNT_LIMIT = 15
 BURST_RATE_HZ = 3.0
+INTERACTIVE_SESSION_MAX_SECONDS = 1800.0
+
 
 
 def _burst_plan(count=BURST_COUNT_LIMIT, rate=BURST_RATE_HZ):
@@ -56,6 +58,25 @@ def _burst_plan(count=BURST_COUNT_LIMIT, rate=BURST_RATE_HZ):
 
 def _utc():
     return dt.datetime.now(dt.timezone.utc).isoformat()
+
+def _wait_for_window_close(is_alive, timeout_s, poll_s=0.25,
+                           monotonic=time.monotonic, sleep=time.sleep):
+    """Wait for an owned window to close, without exceeding a finite bound."""
+    if timeout_s < 0:
+        raise ValueError("interactive timeout must be non-negative")
+    if poll_s <= 0:
+        raise ValueError("poll interval must be positive")
+    started = monotonic()
+    deadline = started + timeout_s
+    alive = bool(is_alive())
+    while alive:
+        remaining = deadline - monotonic()
+        if remaining <= 0:
+            break
+        sleep(min(poll_s, remaining))
+        alive = bool(is_alive())
+    return {"window_closed": not alive, "timed_out": alive,
+            "elapsed_s": round(max(0.0, monotonic() - started), 3)}
 
 
 def _content_predicate(threshold=0.05):
@@ -87,7 +108,7 @@ def _grab(hwnd):
 
 def _stats(image):
     probe = image.convert("RGB").resize((64, 48))
-    pixels = list(probe.getdata())
+    pixels = probe.get_flattened_data()
     black = sum(pixel == (0, 0, 0) for pixel in pixels)
     bright = [max(pixel) for pixel in pixels]
     return {"sampled_pixels": len(pixels), "distinct_colors": len(set(pixels)),
@@ -667,13 +688,102 @@ def _parse_step(token):
         raise ValueError(f"step count must be positive: {token}")
     return name.strip().upper(), count, target
 
+def _recover_shell_toast_focus(game_hwnd, game_pid, user32):
+    """Restart only a verified notification host, then restore the owned game HWND."""
+    user32.GetWindowThreadProcessId.argtypes = [W.HWND, C.POINTER(W.DWORD)]
+    user32.GetWindowThreadProcessId.restype = W.DWORD
+    foreground = user32.GetForegroundWindow()
+    owner_pid = W.DWORD()
+    user32.GetWindowThreadProcessId(foreground, C.byref(owner_pid))
+    game_owner = W.DWORD()
+    user32.GetWindowThreadProcessId(game_hwnd, C.byref(game_owner))
+    title = _window_title(foreground) if foreground else ""
+    result = {"attempted": False, "foreground_hwnd": int(foreground or 0),
+              "foreground_pid": owner_pid.value, "foreground_title": title,
+              "game_hwnd_owner_pid": game_owner.value}
+    if game_owner.value != game_pid:
+        result["reason"] = "game HWND owner changed"
+        return result
+    if title not in ("Новое уведомление", "New notification"):
+        result["reason"] = "foreground is not a notification window"
+        return result
+
+    kernel32 = C.WinDLL("kernel32", use_last_error=True)
+    kernel32.OpenProcess.argtypes = [W.DWORD, W.BOOL, W.DWORD]
+    kernel32.OpenProcess.restype = W.HANDLE
+    handle = kernel32.OpenProcess(0x0001 | 0x1000, False, owner_pid.value)
+    if not handle:
+        result.update(attempted=True, error=f"OpenProcess: {C.get_last_error()}")
+        return result
+    try:
+        size = W.DWORD(32768)
+        image = C.create_unicode_buffer(size.value)
+        query = kernel32.QueryFullProcessImageNameW
+        query.argtypes = [W.HANDLE, W.DWORD, W.LPWSTR, C.POINTER(W.DWORD)]
+        query.restype = W.BOOL
+        if not query(handle, 0, image, C.byref(size)):
+            result.update(attempted=True,
+                          error=f"QueryFullProcessImageNameW: {C.get_last_error()}")
+            return result
+        parts = [part.casefold() for part in Path(image.value).parts]
+        verified_host = (Path(image.value).name.casefold() == "shellexperiencehost.exe"
+                         and "systemapps" in parts
+                         and any(part.startswith("shellexperiencehost_") for part in parts))
+        result.update(attempted=True, image_path=image.value,
+                      verified_shell_experience_host=verified_host)
+        if not verified_host:
+            result["reason"] = "foreground owner is not a verified ShellExperienceHost"
+            return result
+
+        kernel32.TerminateProcess.argtypes = [W.HANDLE, W.UINT]
+        kernel32.TerminateProcess.restype = W.BOOL
+        if not kernel32.TerminateProcess(handle, 0):
+            result["error"] = f"TerminateProcess: {C.get_last_error()}"
+            return result
+        kernel32.GetExitCodeProcess.argtypes = [W.HANDLE, C.POINTER(W.DWORD)]
+        kernel32.GetExitCodeProcess.restype = W.BOOL
+        user32.IsWindow.argtypes = [W.HWND]
+        user32.IsWindow.restype = W.BOOL
+        deadline = time.monotonic() + 2.0
+        exit_code = W.DWORD(259)
+        old_window_valid = True
+        while time.monotonic() < deadline:
+            kernel32.GetExitCodeProcess(handle, C.byref(exit_code))
+            old_window_valid = bool(user32.IsWindow(foreground))
+            if exit_code.value != 259 and not old_window_valid:
+                break
+            time.sleep(0.05)
+        result.update(terminated=True, process_exit_code=exit_code.value,
+                      old_window_invalid=not old_window_valid)
+        if exit_code.value == 259 or old_window_valid:
+            result["error"] = "notification host or HWND remained live after bounded wait"
+            return result
+    finally:
+        kernel32.CloseHandle(handle)
+
+    user32.ShowWindow.argtypes = [W.HWND, C.c_int]
+    user32.ShowWindow.restype = W.BOOL
+    user32.SetForegroundWindow.argtypes = [W.HWND]
+    user32.SetForegroundWindow.restype = W.BOOL
+    result["show_window"] = bool(user32.ShowWindow(game_hwnd, 9))
+    result["set_foreground_window"] = bool(user32.SetForegroundWindow(game_hwnd))
+    result["focus_helper_returned"] = bool(focus(game_hwnd))
+    result["foreground_after"] = int(user32.GetForegroundWindow() or 0)
+    result["focused"] = result["foreground_after"] == int(game_hwnd)
+    return result
+
+
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--steps", default="DOWN,ENTER",
+    parser.add_argument("--steps", default=None,
                         help="comma-separated steps: KEY, SCAN:KEY, CLICK@x:y*count, BURST@x:y*15 (exact dialogue scroll), HOVER@x:y, or DOUBLE@x:y; DRAG remains accepted")
     parser.add_argument("--click-x", type=int, default=768)
     parser.add_argument("--click-y", type=int, default=147)
     parser.add_argument("--wait-seconds", type=float, default=150.0)
+    parser.add_argument("--interactive-seconds", type=float, default=0.0,
+                        help="after scripted steps, wait for the owned window to close (max 1800 s); with no --steps, send no input")
     parser.add_argument("--settle-seconds", type=float, default=1.0,
                         help="wait after each action before its screenshot; 0 captures immediately")
     parser.add_argument("--startup-center-clicks", action="store_true",
@@ -685,9 +795,15 @@ def main():
     parser.add_argument("--content-threshold", type=float, default=0.05)
     parser.add_argument("--alt-f4-control", action="store_true",
                         help="press Alt+F4 at the end; profile maps it to altf4=0x73, so a closed window proves input delivery")
+    parser.add_argument("--recover-shell-toast", action="store_true",
+                        help="restart only a verified ShellExperienceHost notification that blocks the owned game window")
     args = parser.parse_args()
+    if not 0 <= args.interactive_seconds <= INTERACTIVE_SESSION_MAX_SECONDS:
+        parser.error(f"--interactive-seconds must be between 0 and {INTERACTIVE_SESSION_MAX_SECONDS:g}")
+    step_text = args.steps if args.steps is not None else (
+        "" if args.interactive_seconds else "DOWN,ENTER")
+    steps = [_parse_step(token.strip()) for token in step_text.split(",") if token.strip()]
 
-    steps = [_parse_step(token.strip()) for token in args.steps.split(",") if token.strip()]
 
     run_dir = ROOT / "runs" / (dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
                                + "-input-" + uuid.uuid4().hex[:8])
@@ -703,9 +819,10 @@ def main():
         ],
         "content_threshold": args.content_threshold,
         "settle_seconds": args.settle_seconds,
+        "interactive_seconds": args.interactive_seconds,
         "startup_clicks": None,
         "steps": [],
-        "note": "menu readiness uses a distinct-color gate; --settle-seconds is post-action and 0 captures immediately",
+        "note": "menu readiness uses a distinct-color gate; interactive hold is bounded and closes with the owned window",
     }
     save = lambda: (manifest.update(updated_utc=_utc()),
                     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8"))
@@ -756,12 +873,51 @@ def main():
         hwnd = matches[0]["hwnd"]
         manifest["goldenland"] = {"pid": game_pid, "hwnd": hwnd, "title": matches[0]["title"],
                                   "client_dll": client, "validation": evidence}
-        if not focus(hwnd):
-            raise RuntimeError("could not focus the GX-Class window")
         user32 = C.WinDLL("user32", use_last_error=True)
         user32.GetForegroundWindow.restype = W.HWND
-        if user32.GetForegroundWindow() != hwnd:
-            raise RuntimeError("target window lost foreground after focus attempt")
+        user32.AllowSetForegroundWindow.argtypes = [W.DWORD]
+        user32.AllowSetForegroundWindow.restype = W.BOOL
+        user32.BringWindowToTop.argtypes = [W.HWND]
+        user32.BringWindowToTop.restype = W.BOOL
+        user32.SetForegroundWindow.argtypes = [W.HWND]
+        user32.SetForegroundWindow.restype = W.BOOL
+        initial_foreground = user32.GetForegroundWindow()
+        already_foreground = initial_foreground == hwnd
+        allowed, focused = None, already_foreground
+        brought_to_top = set_foreground = None
+        if not already_foreground:
+            allowed = bool(user32.AllowSetForegroundWindow(game_pid))
+            focused = focus(hwnd)
+            if not focused:
+                brought_to_top = bool(user32.BringWindowToTop(hwnd))
+                set_foreground = bool(user32.SetForegroundWindow(hwnd))
+            for _ in range(10):
+                if user32.GetForegroundWindow() == hwnd:
+                    break
+                time.sleep(0.1)
+        foreground_hwnd = user32.GetForegroundWindow()
+        manifest["focus_attempt"] = {
+            "initial_foreground_hwnd": int(initial_foreground or 0),
+            "already_foreground": already_foreground,
+            "allow_set_foreground_window": allowed,
+            "focus_helper_returned": focused,
+            "bring_window_to_top": brought_to_top,
+            "set_foreground_window": set_foreground,
+            "foreground_hwnd": int(foreground_hwnd or 0),
+            "confirmed": foreground_hwnd == hwnd,
+        }
+        if foreground_hwnd != hwnd and args.recover_shell_toast:
+            focus_recovery = _recover_shell_toast_focus(hwnd, game_pid, user32)
+            manifest["focus_recovery"] = focus_recovery
+            foreground_hwnd = user32.GetForegroundWindow()
+            manifest["focus_attempt"]["foreground_hwnd_after_recovery"] = int(
+                foreground_hwnd or 0)
+            manifest["focus_attempt"]["confirmed_after_recovery"] = foreground_hwnd == hwnd
+            save()
+        if foreground_hwnd != hwnd:
+            save()
+            raise RuntimeError(
+                f"could not focus GX-Class HWND {hwnd}; foreground is HWND {foreground_hwnd}")
         manifest["focused"] = True
         save()
 
@@ -1005,14 +1161,34 @@ def main():
             manifest["alt_f4_control"] = {"events": sent_count, "window_alive_after": alive,
                                           "proof": "injected keyboard reaches the game" if not alive
                                           else "injected keyboard did NOT close the window"}
-            manifest["steps"].append({"index": len(manifest["steps"]), "input": {"key": "ALT_F4"},
-                                      "monotonic_s": round(time.perf_counter() - started, 3),
-                                      "window_alive": alive, **_stats(_grab(hwnd))})
+            control_step = {"index": len(manifest["steps"]), "input": {"key": "ALT_F4"},
+                            "monotonic_s": round(time.perf_counter() - started, 3),
+                            "window_alive": alive}
+            if alive:
+                control_step.update(_stats(_grab(hwnd)))
+            else:
+                control_step["capture_skipped_window_closed"] = True
+            manifest["steps"].append(control_step)
             save()
         manifest["result"] = {"steps": len(manifest["steps"]) - 1,
                               "changed_steps": [s["index"] for s in manifest["steps"][1:]
                                                 if s.get("delta_from_previous_step", {"changed_ratio": 0})["changed_ratio"] > 0.01]}
-        manifest["status"] = "COMPLETED"
+        if args.interactive_seconds > 0:
+            if _window_alive(hwnd):
+                print(json.dumps({"event": "GAME_WINDOW_READY", "pid": game_pid,
+                                  "hwnd": int(hwnd)}), flush=True)
+            session = _wait_for_window_close(
+                lambda: _window_alive(hwnd), args.interactive_seconds)
+            manifest["interactive_session"] = session
+            save()
+            if session["timed_out"]:
+                manifest["status"] = "TIMED_OUT"
+                manifest["error"] = (
+                    f"interactive session exceeded {args.interactive_seconds:g} seconds")
+            else:
+                manifest["status"] = "COMPLETED"
+        else:
+            manifest["status"] = "COMPLETED"
     except Exception as exc:
         manifest["status"] = "FAILED"
         manifest["error"] = f"{type(exc).__name__}: {exc}"

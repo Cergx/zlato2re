@@ -22,11 +22,40 @@ cannot clear it.
 
 `tools/_native_menu_input.py` starts from the main-menu visual gate. Use
 `CLICK@x:y` for the verified move-and-hold mouse click, and
-`CLICK@x:y*count` to repeat an advance click before one capture. `1`–`9` and
-`SCAN:1` inject virtual-key or scan-code events; neither produced an observable
-dialogue transition in the 2026-10-26 native smoke runs, so do not rely on
-keyboard reply selection until a game-side transition is verified. The default
-settle is one second after each action; use `--settle-seconds 0` for an
+`CLICK@x:y*count` to repeat an advance click before one capture. `1`–`9`
+inject virtual-key events; `SCAN:n` injects scan-code events. The old
+2026-10-26 failure note is superseded: Iteration1246 confirmed native top-row
+`DIK_1`/`DIK_2` (scan codes `0x02`/`0x03`) on Kotar pages. Each was one
+press/release, gated on the live game HWND being foreground, the current
+screenshot/page, same-session Kotar identity, and read-only `LastPhrase`/
+`LastAnswer` samples. Recheck the page before every next key. This proves only
+the tested top-row Kotar path, not numpad or all dialogues. If foreground or
+page identity cannot be confirmed, send no key; never blindly retry an
+input with unknown outcome.
+
+For current phrase/reply keys, first use the read-only Server D_Say/D_Answer
+list probe. `tools/native_kotar_route.py --observe-only` opens the fresh Kotar
+dialogue and records its first gated `server_dialog` context, then stops before
+any reply input. The context includes the dynamically read Server pointer,
+active/generation/caller, D_Say head, close flag, and a cycle-checked list of
+at most 16 `{next,key}` nodes. `phrase_key` is the first key and `reply_keys`
+are the remaining keys. `empty`, `no_server_context`, `read_error`, `cycle`,
+and `node_limit` are distinct; only a terminated nonempty list is `ok`. Join
+keys to localized text with
+`replay.dialogue_entry.page_text(pak_sdb, phrase_key, reply_keys)`.
+`--check-observation` classifies this as `OBSERVED_ONLY` only when the page,
+named Server-list fields, and empty event list all pass; it does not treat an
+empty D_Say list as a claim that the screen is not a dialogue page.
+
+For keyboard selection, use the top-row DIK mapping only after rechecking the
+same foreground window, screenshot/page, Kotar identity, and named state; the
+existing `--execute` route uses mouse reply selection and is not that path.
+An empty list does not prove that no visible dialogue page exists; use the
+named runtime-variable `LastPhrase`/`LastAnswer` probe and supported CScript
+evaluator to bind such a page. A bounded text scan confirms text, not reply
+IDs. See the `goldenland-server-dialog-state-probe` and
+`zlato2re-runtime-vars-memory-decode` instructions.
+The default settle is one second after each action; use `--settle-seconds 0` for an
 immediate screenshot after the action.
 
 The `DRAG@x:y` spelling remains accepted for older recorded sequences; it does
