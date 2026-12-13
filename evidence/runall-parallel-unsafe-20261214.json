@@ -1,0 +1,7 @@
+{
+  "title": "run_all --jobs=4 proven UNSAFE for c47x terminal family (3 FAILs vs sequential all-OK); default remains sequential",
+  "date": "2026-12-14",
+  "measurement": "In-session: shared-dir cluster (c386,c387,c388,c389,c391,commander_close,palace_walk,post_8390,post_audience,tk_journey,c470,c471,c472,c474 filters, 15 files/129 tests): jobs=1 wall=318.4s rc=0 all OK; jobs=4 wall=164.9s rc=1 with test_c471_terminal/test_c472_terminal/test_c474_terminal FAIL (all walk-heavy terminal subprocess suites sharing the c470 checkpoint fixture). Per-file OUT_DIRs are unique (iteration2618/2619/2621); failure mode consistent with load-sensitive subprocess timeouts/contention in walk BFS under 4-way CPU pressure rather than proven file races — either way jobs>1 default is unsafe",
+  "audit_notes": "Static census: per-file out_dirs unique (iterationNNNN-cNNN, c386 env tempdirs, tk _ACQ_DIR exist_ok=False creation); shared literals are read fixtures (c470 checkpoint, c255-acq dirs). Static uniqueness does NOT imply parallel safety (empirical FAIL above)",
+  "status": "NEGATIVE_RECORDED. Default stays 1; --jobs remains opt-in"
+}
