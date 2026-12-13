@@ -1,0 +1,7 @@
+{
+  "title": "Damage channel constants uniform across mod33/34/35: scale coef 0.005/0.5, zero-field fallback 0.0 (file-proven)",
+  "date": "2026-12-14",
+  "sources": "Client.dll f32 reads RVA 0x123ef0=0.0, 0x123ef4=0.005, 0x123ef8=0.5 (f5e0 ch34); 0x123ed8=0.0, 0x123edc=0.005, 0x123ee0=0.5 (f458 ch35); 0x123ec4=0.0, 0x123ec8=0.005, 0x123ecc=0.5 (f2d0 ch33)",
+  "finding": "All three channels share scale=(weaponstat*0.005+0.5)*STRterm and fallback skill-term 0.0 when damage field is 0. Channels differ only in template field pairs (+0x7c/80, +0x84/88, +0x8c/90) and mod ids (34/33/35). Port has no template-field names at these offsets (grep empty) — channel semantic names remain open",
+  "status": "PROVEN_OFFLINE (constants). OPEN minor: channel names"
+}
