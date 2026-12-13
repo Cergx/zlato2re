@@ -136,6 +136,8 @@ WALK_EDGE_DESTINATIONS = {
     ('l9_1', 'tg_exit_L9_2.scr', 'l9_2'),
     ('l9_2', 'tg_exit_L9_2_3.scr', 'l9_2_3'),
     ('l9_2', 'tg_exit_L9_3.scr', 'l9_3'),
+    ('l9_3', 'tg_exit_L9_3_2.scr', 'l9_3_2'),
+    ('l9_3', 'tg_exit_L9_3_4.scr', 'l9_3_4'),
     ('l4_1', 'tg_exit_L4_2.scr', 'l4_2'),
     ('l4_2', 'tg_exit_L4_2_2.scr', 'l4_2_2'),
     ('l4_2', 'tg_exit_L4_1.scr', 'l4_1'),
@@ -4735,6 +4737,7 @@ class PlacedTerminalSession(PlacedSession):
             ('l13_1', 'tg_exit_L13_1_1.scr', 'L13_1_1', 14),
             ('l13_1', 'tg_exit_L13_2.scr', 'L13_2', 12),
             ('l13_1', 'tg_exit_L13_1_2.scr', 'L13_1_2', 13),
+            ('l9_3', 'tg_exit_L9_3_2.scr', 'L9_3_2', 32),
         )
         sub_edge = next((asset for lvl, scr, tgt, asset in sub_active
                          if self.level.casefold() == lvl

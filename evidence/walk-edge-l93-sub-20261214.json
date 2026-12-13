@@ -1,0 +1,8 @@
+{
+  "title": "L9_3 sublevel walk edges admitted; sublevel-internal reverses class-closed (TDSC-less), forward l10_2->l10_2_1 verified",
+  "date": "2026-12-14",
+  "changes": "replay/placed_terminal.py: set + ('l9_3','tg_exit_L9_3_2.scr','l9_3_2') + ('l9_3','tg_exit_L9_3_4.scr','l9_3_4'); sub_active table + l9_3_2 asset32 (stored BFS no-route; domain 21/21 anchors free). tests/test_walk_edge_l93_sub.py (2 tests) + FLOORS 2",
+  "reverse_class": "Sampled arrivals (l3_3_3, l7_2_3, l12_3_1) + known l4_2_2/l10_1_4/l10_1_1: sublevel reverse exits raise KeyError on BOTH exit_source_goal (no TDSC position) and native_trigger_domain (no BLK_TDSC record) — class undrivable by construction. Sole TDSC-bearing reverse l9_3->l9_2: centre blocked [-1,1150], 0/54 anchors free — also undrivable. All 28 sublevels list exactly one reverse exit (l9_3 excepted: reverse + 2 subs)",
+  "verification": "After last edit: tests.test_walk_edge_l93_sub 2/2 OK (drives l9_3_2 active, l9_3_4 stored, l10_2->l10_2_1 forward exact); regression batch2+l10_grand+c474 OK (7 tests one run)",
+  "status": "PROVEN_LIVE_TERMINAL (2 legs + forward) + CLASS_NEGATIVE_RECORDED (sublevel reverses)"
+}
