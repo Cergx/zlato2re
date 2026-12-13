@@ -287,10 +287,15 @@ def tick_poison(records, elapsed, addon_global):
 def tick_elapsed(f0, f2, f3, f4, rate):
     """FUN_1401757c elapsed: (((f0*24 + f2)*60 + f3)*60 + f4)/rate.
 
-    f0/f2/f3/f4 are the time-diff struct fields the native passes
-    through its vcall+4 diff (semantics of those slots not fully
-    bound); rate is the global DAT_1407fbdc+0x8c divisor clamped
-    to >= 1. C-style truncation toward zero.
+    The stamp tuple is [year, month, day, weekday, hour, minute,
+    second, millisecond] (bound from save tails: slot0 block
+    (1124,5,11,0,6,52,50,280) == BT_INFO date/time; evidence/
+    stamp-tuple-fields-20261213.json). After the provider+4 HMS
+    subtraction the composition reads idx2=day (f0), idx4=hour
+    (f2), idx5=minute (f3), idx6=second (f4); the provider getter
+    copy bumps idx1 (month) and idx2 (day) by 1 (0-based storage
+    to 1-based calendar). rate is the global DAT_1407fbdc+0x8c
+    divisor clamped to >= 1. C-style truncation toward zero.
     """
     if rate < 1:
         rate = 1

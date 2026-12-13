@@ -1,0 +1,8 @@
+{
+  "title": "Stamp tuple fields bound: [year, month, day, weekday, hour, minute, second, ms] — provider getter bumps month/day +1 (0-based storage)",
+  "date": "2026-12-13",
+  "sources": "Offline in-session: replay/save_reader load_hero_tail stamp blocks on work Saves slot0/1/8 vs replay/hero_card date/time (BT_INFO decode): slot0 (1124,5,11)/(6,52) block2=(1124,5,11,0,6,52,50,280); slot8 (1124,5,13)/(13,10) block2 idx3=2 (weekday advances +2 over 2 days from slot0 idx3=0); slot1 (1125,9,11)/(21,5) blocks idx4=21 all, minutes 2/3/5/5 ascending by pool (+0xf5c LIFE 21:02:55.680, +0xf7c EP 21:03:41.760, +0xf9c 21:05:34.380, +0xfbc tick 21:05:10.800)",
+  "fields": "idx0=year, idx1=month (1-based in saved blocks), idx2=day, idx3=weekday (0-based, slot0 1124-05-11=0, slot8 05-13=2 consistent), idx4=hour, idx5=minute, idx6=second, idx7=millisecond (borrow base 1000 in FUN_1405b278 delta). FUN_1405719c/FUN_1401757c composition ((idx2*24+idx4)*60+idx5)*60+idx6 matches native locals. Provider getter FUN_1405bb84 bumps out[1] and out[2] by 1 on copy — provider-internal storage is 0-based month/day, getter returns 1-based calendar (saved blocks are getter output at save time)",
+  "port": "replay/effect_rows.tick_elapsed docstring updated with bound semantics (no behavior change); tests/test_effect_rows.py 26/26 OK after edit (script mode)",
+  "status": "PROVEN_OFFLINE (save-tail correlation across 3 slots + weekday consistency + native composition locals)"
+}
