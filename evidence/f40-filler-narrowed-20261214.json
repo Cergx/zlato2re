@@ -1,0 +1,7 @@
+{
+  "title": "f40 spawn-record filler narrowed: no explicit write to record+0x214 (frame gap) in FUN_1403665c; likely decompiler-dropped string copy or unset stack",
+  "date": "2026-12-14",
+  "sources": "runs/cand3665c-20261214 decomp re-read in-session (FUN_1403665c 125 lines): record base local_5b0; declared locals 5b0/5ac/4a8/4a4/398/394/390/38c/388/384/380/37c; record+0x214 = frame local_39c inside undeclared gap (local_4a4..local_398) with res_name string buffer at record+0x10c; zero explicit writes to gap in decomp (only local_5b0/5ac/4a8/4a4/380/37c zeroed + packed scalars at 38c/388/394/384/390)",
+  "finding": "Filler candidates: (a) string-copy call writing res_name into record+0x10c whose trailing dword lands at +0x214 (decompiler dropped gap write), (b) unset stack (fresh-spawn f40 indeterminate on this path; save-path values 46/49 arrive via stream loader regardless — writer persists actor+0x40 verbatim). Bind requires ListingAt asm of FUN_1403665c entry region",
+  "status": "OPEN (narrowed). No code impact: port reads f40 from saves; fresh-spawn value unused by consumers"
+}
