@@ -1,0 +1,6 @@
+{
+  "title": "Damage channel names (mod33/34/35): INVESTIGATED-BLOCKED — port has no item-template damage-field layer; naming needs items.pak template-object census",
+  "date": "2026-12-14",
+  "attempts": "replay/hero_templates.py = hero creation presets (not items). hero_card template rows = effect rows only; no +0x7c..+0x90 damage fields anywhere in port (grep empty). Native side: Client item template object fields +0x7c/80 (ch34), +0x84/88 (ch33), +0x8c/90 (ch35) proven (evidence/damage-ch34-fields-20261214.json); naming requires joining template damage fields to item kinds (melee/bow/crossbow?) from items.pak binary templates — census disproportionate for naming minor, no consumer defect (port combat uses own damage stages)",
+  "status": "BLOCKED (scope). Retry if template-object census undertaken"
+}
