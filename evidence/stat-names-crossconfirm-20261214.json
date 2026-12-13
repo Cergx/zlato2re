@@ -1,0 +1,7 @@
+{
+  "title": "Pool-max stat names cross-confirmed: d678=strength(mod6), d610=const(mod7), d4c0=intel(mod10), d3d8=wis(mod11)",
+  "date": "2026-12-14",
+  "sources": "Code read replay/hero_card.py:287,292 derived_stats calls pool_bound_c304(strength,const,...) and pool_bound_c3b0(intel,wis,...) with comments citing pinned native sheet fits (slot3/slot4 life 42/36, Vertas energy 21, slot3 36) that the empirical fits missed; capacity_value (alt_factor.py:513) uses d678*20+d610*20+level",
+  "finding": "Upgrades PROBABLE stat-name assignments in evidence/poolmax-formulas-20261214.json to cross-confirmed: port binds the same getter returns to named stats and validates against native sheets across slots. Modifier-id ordering (6,7,10,11) consistent",
+  "status": "CROSS-CONFIRMED (port native-sheet fits)"
+}
