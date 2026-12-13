@@ -1,0 +1,34 @@
+{
+  "title": "P0#1 native draw capture: formal closure as permanently boundary-drawn",
+  "date": "2026-12-13",
+  "decision": "GLOBAL_AUDIT P0#1 accepted alternative outcome taken: the 0x100 chain is closed as permanently boundary-drawn. Every random draw in the chain is an explicit pure input (raw 15-bit integer) to a bit-exact ported stage; stages are verified against live outcomes given those inputs. Sampling the raw draw integers in a live trace would identify the native RNG stream (seed/state sequence), which is orthogonal to stage semantics and claimed by no consumer: replay/combat_sim.py intentionally generates its own uniform draws. Criterion as written (one same-call trace with sampled draws replacing boundary draws in fixtures) is declined on that basis, not for lack of access.",
+  "draw_census": [
+    {
+      "site": "P precheck roll (gate helper 0x14006288 via 0x14056933; branch points BRANCH_P 0x14056103 / BRANCH_E 0x14056096 / BRANCH_ALT 0x140569c9)",
+      "port": "replay/calc_gate.py: p_roll / precheck_outcome / decide_call (draw: int|None explicit; prob==0 decided without a draw)",
+      "sampled_live": "Branch orders and gate returns: live9 (first Ilon 0x100 call exits via E, event [3,2,260,0,0]); live10 capture spec verified offline (9 orders); formula26 call3 ATTACK_GATE=1 with DRAW_RETURN=30 and pct 6 sampled. The raw 15-bit draw integer itself was never sampled.",
+      "verified": "calc_gate branch semantics from asm (0x14055fc3/0x1405600e EDX sources, R/P/Q stages) + live branch traces; test_calc_gate 18 OK."
+    },
+    {
+      "site": "Range draw (0x140061e4 via 0x1400c57c)",
+      "port": "replay/alt_factor.py: alt_ranged_draw (high<=low returns low without reading RNG; otherwise explicit rng 0..32767)",
+      "sampled_live": "live15 range 20..20 degenerate (no draw read, port branch matches); non-degenerate range draws never sampled live.",
+      "verified": "Stage vs live15 call2 (range-bound inputs, event [3,1,1089,17,0], LIFE 54->37) and formula36 event damage 21; range-bound helper (handle -1 zeroes bounds, missing row refuses) ported from asm."
+    },
+    {
+      "site": "Crit roll (0x1405691e sequence; pct via 0x1400bb04, multiplier via 0x1400bbf4)",
+      "port": "replay/alt_factor.py: alt_crit_defense crit_draw explicit; crit_mult explicit input read only when the roll fires",
+      "sampled_live": "formula26 call3 (same-call join): CRIT_VALUE=54, ATTACK_SCALAR ST(0) bytes 00000000006766E6FF3F (=1.8000000715255737) bit-exact, event [3,1,1283,42,0], POST_APPLY LIFE 15->-27. Raw crit_draw integer unsampled; fire outcome and multiplier path sampled bit-exactly.",
+      "verified": "alt100_live_crit fixture carries native bytes + exact multiplier; frozen combat_sim bundle uses that call-local value as explicit input."
+    },
+    {
+      "site": "Defense roll (pct via 0x1400ca4c, hit_config-gated at 0x140569ae)",
+      "port": "replay/alt_factor.py: alt_crit_defense def_draw explicit; fired roll returns early bit 0x10 with factor not run",
+      "sampled_live": "Outcomes sampled in live15 (damage 17 with addend 3, lifesteal) and formula36 (MOD32_RET observed, ATTACK_GATE=0 event damage 21, LIFE 80->59); raw def_draw unsampled.",
+      "verified": "Early-exit semantics from asm + live events; selector-0x34 return remains an explicit input (MOD34_RET point exists in Observe.cs points-100 for a future budget, not needed for closure)."
+    }
+  ],
+  "remaining_risk_recorded": "If native RNG consumption between calls were data-dependent in a way that correlates later draws with earlier outcomes, long-horizon native-stream replay parity would require RNG stream identification. No ported consumer claims stream parity (combat_sim draws from its own seeded Random; fixtures pin stage outputs given explicit draws). Reopening condition: a consumer scoped to native RNG stream reproduction, or a same-call trace contradicting a stage given sampled draws.",
+  "verification_2026-12-13": "tests/test_alt_factor.py 56 OK; tests/test_calc_gate.py 18 OK; tests/test_physical_damage.py 5 OK (no code changed by this closure).",
+  "supersedes": "GLOBAL_AUDIT_2026-12-13 roadmap P0#1 (live same-call draw trace) — closed by the audit's own accepted alternative. Board 0x100 rows unchanged except the closure pointer."
+}
