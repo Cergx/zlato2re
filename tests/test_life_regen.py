@@ -40,9 +40,18 @@ class LifeRegenTest(unittest.TestCase):
             with self.subTest(slot=slot):
                 world = load_world((BASE / (slot + '.sav')).read_bytes())[1]
                 self.assertEqual(maximum_life_from_sheet(read_hero_sheet(world)), observed)
-        # Equipped slot1 hero: modifiers/banks omitted, documented underestimate.
-        world = load_world((BASE / 'slot1.sav').read_bytes())[1]
-        self.assertEqual(maximum_life_from_sheet(read_hero_sheet(world)), 63)
+        # Equipped slot1 hero: identity modifiers underestimate (63);
+        # with the worn modifier rows the native c304 composition
+        # gives the live-observed sheet maximum 80.
+        raw = (BASE / 'slot1.sav').read_bytes()
+        world = load_world(raw)[1]
+        sheet1 = read_hero_sheet(world)
+        self.assertEqual(maximum_life_from_sheet(sheet1), 63)
+        from replay.slice_inputs import applicable_for, hero_slice_inputs
+        inputs = hero_slice_inputs(raw)
+        self.assertEqual(
+            maximum_life_from_sheet(sheet1, inputs['modifier_rows'],
+                                    applicable_for(inputs)), 80)
         # from_sheet now caps by default (terminal overheal regression).
         world = load_world((BASE / 'slot4.sav').read_bytes())[1]
         regen = LifeRegen.from_sheet(read_hero_sheet(world), life=36)

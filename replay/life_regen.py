@@ -43,8 +43,6 @@ skill20 15 -> 114 (x0.5 branch); skill20 0 -> never.
 """
 from __future__ import annotations
 
-from xp_level import xp_to_level
-
 STRENGTH_DWORD = 0
 CONSTITUTION_DWORD = 1
 EXPERIENCE_DWORD = 8
@@ -66,26 +64,35 @@ def regen_interval_seconds(constitution, skill20):
     return int(value * 60.0)
 
 
-def maximum_life_from_sheet(dwords):
-    """Maximum LIFE from a hero sheet, Server 0x1400c304 with identity mods.
+def maximum_life_from_sheet(dwords, modifier_rows=(), applicable=None):
+    """Maximum LIFE from a hero sheet: the native Server 0x1400c304
+    composition (stat getters for strength/constitution, the
+    0x1400cbc0 tier loop, modifier 0x16), ported in
+    replay.alt_factor.pool_bound_c304.
 
-    Native: int(round((3*(A//2) + 3*B) * (1 + 0.02*L))) clamped [1, 999],
-    where A = clamp(strength, 1, 30) (modifier 6), B = clamp(constitution,
-    1, 30) (modifier 7), L = level from experience. Modifier application
-    (6/7/22) and the second parameter bank are omitted: they need runtime
-    equipment state a save sheet does not carry. Verified against observed
-    maxima of the naked base heroes (slot4 36, slot0/slot8 21, slot3 42);
-    the equipped slot1 hero measures 63 here against an observed 80.
-    The native level loop (0x1400cbc0) thresholds differ from the port
-    xp_to_level (50*n*(n-1)) by one level in places; observed maxima fit
-    the port level, left unresolved.
+    With no rows the modifiers are identity: correct for the naked
+    base heroes (slot4 36, slot0/slot8 21, slot3 42, all live-observed).
+    An equipped hero needs its worn modifier rows: slot1 then gives
+    80 (live-observed sheet maximum) instead of the identity-only 63.
+    The second parameter bank (bonus array) is absent from a save
+    sheet and stays unapplied, as on the native sheet read.
     """
-    a = min(max(int(dwords[STRENGTH_DWORD]), 1), BASE_CAP)
-    b = min(max(int(dwords[CONSTITUTION_DWORD]), 1), BASE_CAP)
-    level = xp_to_level(int(dwords[EXPERIENCE_DWORD]))
-    total = 3 * (a // 2) + 3 * b
-    value = int(total * (1.0 + 0.02 * level) + 0.5)
-    return min(max(value, 1), 999)
+    from replay.alt_factor import (cc84_clamp, pool_bound_c304, pool_tier,
+                                   stat_getter)
+    from replay.modifier_eval import modifier_apply
+
+    app = applicable if applicable is not None else (lambda row: True)
+
+    def mod(modifier_id):
+        return lambda value: modifier_apply(value, modifier_id,
+                                            modifier_rows, app)
+
+    strength = stat_getter(int(dwords[STRENGTH_DWORD]), mod(6), 0, False,
+                           BASE_CAP)
+    constitution = stat_getter(int(dwords[CONSTITUTION_DWORD]), mod(7), 0,
+                               False, BASE_CAP)
+    tier = pool_tier(cc84_clamp(int(dwords[EXPERIENCE_DWORD])))
+    return pool_bound_c304(strength, constitution, tier, mod(0x16))
 
 
 def regen_interval_from_sheet(dwords):
@@ -111,9 +118,11 @@ class LifeRegen:
         self.credit = 0.0
 
     @classmethod
-    def from_sheet(cls, dwords, life=0, maximum_life=None):
+    def from_sheet(cls, dwords, life=0, maximum_life=None,
+                   modifier_rows=(), applicable=None):
         if maximum_life is None:
-            maximum_life = maximum_life_from_sheet(dwords)
+            maximum_life = maximum_life_from_sheet(
+                dwords, modifier_rows, applicable)
         return cls(dwords[CONSTITUTION_DWORD], dwords[SKILL20_DWORD],
                    life=life, maximum_life=maximum_life)
 

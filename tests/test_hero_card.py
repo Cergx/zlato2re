@@ -79,17 +79,19 @@ class CardTests(unittest.TestCase):
 
 
     # Slot3 (Cergx lv8): formula outputs pinned; native maxima sit
-    # +4/+3/+2 above (LIFE/ENERGY/AP) and crit native 4 vs 1 here -
-    # hero-intrinsic deviations (heroes_deviations.json). Damage,
-    # accuracy 79 and AC-adjacent fields match native sheet reads.
-    # Native resist (10,14,10) vs pinned (6,5,4) is the same class
-    # of hero-intrinsic deviation (base_resist_probes.json).
+    # +3/+2 above (ENERGY/AP) and crit native 4 vs 1 here -
+    # hero-intrinsic deviations (heroes_deviations.json). LIFE now
+    # uses the native c304 bound and matches the native 42 (was 38
+    # under the empirical fit). Damage, accuracy 79 and AC-adjacent
+    # fields match native sheet reads. Native resist (10,14,10) vs
+    # pinned (6,5,4) is the same class of hero-intrinsic deviation
+    # (base_resist_probes.json).
     def test_slot3_card(self):
         self.assertEqual(card_of('slot3.sav'), {
             'name': 'Cergx', 'level': 8, 'xp': 2889, 'xppts': 18,
             'stats': (8, 8, 18, 13, 9, 7, 11),
             'effective_stats': (8, 8, 18, 13, 9, 7, 11),
-            'derived_stats': {'life_max': 38, 'energy_max': 33,
+            'derived_stats': {'life_max': 42, 'energy_max': 33,
                               'action_points_max': 28, 'capacity_max': 36.08,
                               'armor_class': 5,
                               'resist': {'crushing': 6, 'piercing': 5,

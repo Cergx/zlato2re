@@ -23,6 +23,7 @@ may deviate.
 """
 from __future__ import annotations
 
+from replay.alt_factor import pool_bound_c304
 from replay.hero_core import parse_hero_core
 from replay.save_info import current_date, is_combat_save, parse_bt_info, save_time
 from replay.item_stats import load_item_stats
@@ -169,9 +170,12 @@ def derived_stats(effective, totals, level, worn_refs=()):
         'darkness': magic_base + totals.get(45, 0) + immunity_extra,
     }
     return {
-        'life_max': (4 * const + 2 * strength + 3 + (const - 9) // 5
-                     + (strength - 4) // 8 + (level - 20)
-                     + (max(0, 11 - luck) * 4 // 3)),
+        # Native Server 0x1400c304 pool bound on the effective stats
+        # (was an empirical sweep fit: it missed slot3/slot4 natives
+        # 42/36 by -4/-6). Modifier 0x16 stays identity here; no base
+        # hero carries type-0x16 rows, and the sheet-side life effect
+        # total (16) is published separately in worn_bonuses.
+        'life_max': pool_bound_c304(strength, const, level, lambda v: v),
         'energy_max': (30 + intel + wis + (8 * (wis - 9)) // 3
                        + 5 * (intel >= 14) - 3 * (const < 12)
                        + energy_level),

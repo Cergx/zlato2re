@@ -67,11 +67,21 @@ SLICE_STAT_BONUS_COUNT = 7
 
 
 def fighter_fields(inputs):
-    """Fighter keyword fields carrying the slice stage inputs."""
+    """Fighter keyword fields carrying the slice stage inputs.
+
+    max_life is the native Server 0x1400c304 bound over the slice
+    modifier rows (slot1 Cergx: 80, the live-observed sheet maximum;
+    identity-only evaluation of the same sheet gives 63). Slice
+    words 0/1/8 are strength/constitution/XP, matching the hero
+    sheet dwords maximum_life_from_sheet reads."""
+    from replay.life_regen import maximum_life_from_sheet
     return {
         'skills': tuple(inputs['skills']),
         'modifier_rows': tuple(inputs['modifier_rows']),
         'slice_words': tuple(inputs['words']),
+        'max_life': maximum_life_from_sheet(
+            inputs['words'], inputs['modifier_rows'],
+            applicable_for(inputs)),
     }
 
 
