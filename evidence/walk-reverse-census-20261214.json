@@ -1,0 +1,8 @@
+{
+  "title": "Reverse-edge census: l11/l5/l6/l12 forward legs stored-cell-broken in terminal drives; l9 reverse goal-blocked + domain palette-absent — no drivability, nothing admitted",
+  "date": "2026-12-14",
+  "sources": "In-session terminal subprocess drives (anchor starts --walk --level/--x/--y) + packaged graph census (travel.load_exits/exit_positions/native_trigger_domain)",
+  "forward_drives": "l9_1->l9_2 DRIVES CLEAN (arrival l9_2 @(198,1903)); l12_1->l12_2 drives clean, l12_2->l12_3 REFUSES goal cell (0,90) stored [-1,808] blocked; l11_1->l11_2 REFUSES goal (212,0) stored [2547,-1]; l5_1->l5_2 REFUSES goal (163,0) stored [1951,-2]; l6_1->l6_2 REFUSES goal (29,0) stored [348,-2]. Several already-admitted edges are thus travel-handoff-pinned only, not terminal-drivable — negative stored coords (edge-of-map sentinels) make stored-cell goals footprint-blocked",
+  "l9_reverse": "l9_2->l9_1 (tg_exit_L9_1.scr, packaged entry L9_1_e_L9_2): goal cell (0,207) stored [-1,1866], center (6,1867) footprint-blocked -> refused (admission tried in-session, reverted); lattice parity OK (x=6,y=1867 reachable bands) but blocked check pre-refuses; active-anchor path unavailable: native_trigger_domain raises 'mask fill colour is absent from its palette' for this exit",
+  "status": "NEGATIVE_RECORDED. Admission candidates exhausted for terminal-drive pattern until edge-of-map goal handling (sentinel coords) is addressed"
+}
