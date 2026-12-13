@@ -22,7 +22,7 @@
   "port": "replay/magic_cost.py: spell_scale, spell_ep_cost, spell_ap_cost, special_value, health_current_damage (explicit inputs; IDSPEC/SPECF constants). tests/test_magic_cost.py: 15 tests OK, floor 15; neighbour test_effect_rows 17 OK.",
   "open": [
     "FUN_1404f980 arms beyond HEALTH_CURRENT (0x30 traced; ENERGY_CURRENT 0x31 writes +0x1500 via FUN_1400c1fc pair, already ported as pool_write_back) and the generic damage pipeline's LIFE-pool subtraction of the resolver total (aa18 clamp path known from death contract, not re-verified for spells)",
-    "resist roll FUN_14006288 exact percent semantics (vs calc_gate.p_roll) and DAT_140925d4=0.01f confirmed",
+    "resist roll FUN_14006288 VERIFIED vs calc_gate.p_roll (2026-12-13): prob<=0 -> 0, prob>1.0 -> 1 without draw, else rand()*f32(1/32767) < prob in x87 extended (asm fild+fmuls+fcompp at 0x14006288; constants 0x1408d7cc=0.0, 0x1408d7c8=1.0, 0x1408d7c4=1/32767). Port fix: product no longer _f32-rounded (boundary: draw 32767 at prob 1.0 passes, exact product 1073741823/1073741824 < 1); test_calc_gate repinned. DAT_140925d4=0.01f confirmed",
     "Client cast command path (vk_staff_current_spell / vk_magicbook_current_spell -> host kind -> action queue) not traced; live cast in disposable not attempted this pass",
     "special parser FUN_00429398 row fields beyond +0x14 flags (duration fields for ids 0x4a-0x4d) not decoded"
   ],

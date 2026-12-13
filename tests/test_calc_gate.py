@@ -104,7 +104,9 @@ class CalcGateTests(TestCase):
         self.assertFalse(p_roll(0.0, None))
         self.assertTrue(p_roll(1.25, None))
         self.assertTrue(p_roll(1.0, 32766))
-        self.assertFalse(p_roll(1.0, 32767))
+        # Extended product 32767 * f32(1/32767) = 1073741823/1073741824 < 1
+        # (asm fild+fmuls, no f32 rounding of the product): max draw passes.
+        self.assertTrue(p_roll(1.0, 32767))
         with self.assertRaises(ValueError):
             p_roll(1.0, None)
 

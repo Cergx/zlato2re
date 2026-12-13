@@ -30,7 +30,10 @@ def p_roll(prob: float, draw: int | None) -> bool:
         return True
     if draw is None or not 0 <= draw <= DRAW_MAX:
         raise ValueError(f'draw outside the 15-bit contract: {draw}')
-    return _f32(draw * DRAW_SCALE) < prob
+    # Asm: fild draw + fmuls scale, fcompp vs the f32 prob widened --
+    # the product stays in x87 extended precision (exact here: <=39-bit
+    # mantissas), so compare unrounded, not _f32(product).
+    return float(draw) * DRAW_SCALE < prob
 
 
 def resolve_mask(input_mask: int, row_mask: int, slice_present: bool):
