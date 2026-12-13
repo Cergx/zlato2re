@@ -1,0 +1,7 @@
+{
+  "title": "Worn cb64 school-skill itemization (slot1): 0 physical-resist rows; only uid233 effects 42/44/47 (+25) are school-scaled candidates",
+  "date": "2026-12-13",
+  "sources": "Offline in-session: replay/hero_card.hero_card(load_world(slot1)) worn records (10) + _template_rows per ref; replay/effect_rows physical_resist_pct (skills 17/1/20 thresholds) / immunity_resist_pct (skill k + skill17)",
+  "census": "10 worn template rows total: uid233 -> (51,+3),(29,+5),(42,+25),(47,+25),(44,+25),(28,-10); uid236 -> (24,+40),(27,+3); uid76 -> (11,+2),(26,-30); remaining worn records (bolts/gear) carry no template rows. Physical-resist family (effects 0-5, modifiers 3/4/5 pair): 0 rows. School-skill (cb64 FUN_1400cb64 by school id, >=10/15 discount thresholds in magic_cost) dependence candidates: the three +25 rows effects 42/44/47 on uid233 — the only worn rows plausibly in the immunity/resist-percent family whose native formula reads skills[k]+skill17. Exact mod-id->kind binding for 42/44/47 not established here; bounded count = 3 rows / 1 item (<10 as scoped)",
+  "status": "PROVEN_OFFLINE (census counts); OPEN minor: 42/44/47 kind binding"
+}
