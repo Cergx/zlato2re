@@ -1,0 +1,8 @@
+{
+  "title": "FUN_14019674 body: gated raise-only LIFE setter (actor+0x14fc), unconditional only when actor+0xf58==0; no clamp to max inside",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 run runs/lifeset-20261214 (passed+posctrl), FUN_14019674 body 14019674-1401969b complete (11 lines)",
+  "body": "if (*(int*)(this+0xf58)==0) *(int*)(this+0x14fc)=param_1; else if (*(int*)(this+0x14fc)<=param_1) *(int*)(this+0x14fc)=param_1;",
+  "finding": "actor+0x14fc = current LIFE (same field death callback FUN_14018350 tests <=0). Host LIFE command therefore heals/raises only when +0xf58!=0; arbitrary set (incl. lowering) only when +0xf58==0. No max clamp in this setter — over-max values possible here, clamp (if any) lives in display/refresh path. Supersedes 'body semantics open' in evidence/life-setter-name-20261214.json. OPEN minor: identity of gate field +0xf58 (adjacent to reputation +0xf50)",
+  "status": "PROVEN_STATIC (setter semantics). OPEN minor: +0xf58 identity"
+}
