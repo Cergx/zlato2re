@@ -1,0 +1,9 @@
+{
+  "title": "cc0c/aa18 pair semantics bound: clamped pool getter/setter with skill2-heal / skill3-damage delta scaling; slice reload structure mapped",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 runs (passed+posctrl): runs/aa18-20261214 (FUN_1400aa18 body 1400aa18-1400aabb full), runs/reload7e20-20261214 (FUN_14007e20 body 14007e20-14007faf full)",
+  "aa18": "FUN_1400aa18(ci,key,target): clamp target to slice bounds [+4,+8]; delta = target - FUN_1400cc0c(current); if delta>0 and cb64(skill2)>4: delta*=2; if gv_addon(DAT_1407fc64+0x8c)!=0 and slice+0xf8 flag 0x400000: delta>>=1; if delta<0 and cb64(skill3)>4: delta*=2; vtable+0x4c(key) pre-notify (if delta!=0); cache slice+0x6c += delta; vtable+8(key) post-notify; return 1",
+  "reload": "FUN_14007e20(ci,key): provider vtable+4(key) -> copy 0x47 dwords to slice+0x50 (sheet copy; slice+0x6c = sheet[7] slot within copy); vtable+0xc() compute; vtable+0x10(ci+0x40) sets header fields (+4/+8 bounds, +0x14 key, +0x6c cache adjustments). Null-provider branch zeroes slice+0x50..+0x168",
+  "identity": "LIFE probable (upgraded): heal-positive scaling by skill2 and damage-negative scaling by skill3 fit LIFE semantics; death branch writes cc0c()+actor+0xf50 through aa18. EP not excluded by any direct field read — slice+0x6c source is sheet[7]/vtable+0x10 compute, pool name not literal in these bodies",
+  "status": "PROVEN_STATIC (pair semantics + reload structure). OPEN minor: pool name (LIFE vs EP) — discriminator would be vtable+0x10 compute body"
+}
