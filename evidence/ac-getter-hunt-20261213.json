@@ -1,0 +1,28 @@
+{
+  "title": "AC / physical-resist native getter hunt: candidates identified, empirical fits retained",
+  "date": "2026-12-13",
+  "scope_decided": "GLOBAL_AUDIT P1#4 allows formal acceptance of empirical fits. This hunt maps the Client sheet getters; it does not replace hero_card formulas, whose fixture fit is currently better than the unbound native terms.",
+  "client_sheet_snapshot": "FUN_1205e0cc (Client.dll) fills a 46-dword sheet struct; FUN_120661cc re-calls the same getters for display. Slots: 0-6 stats (20620 STR, 205b8 CON, 204e8 DEX, 20550 PERC, 20380 WIS, 20468 INT, 20400 LUCK), 0x18=1201e660 (weapon accuracy, clamp [0,90], mods 0x32/0x38), 0x19=1201e384 (crit-like, clamp [0,10], mod 0x33, x5 flag), 0x1a=1201f7a0 (AC candidate, below), 0x1b=capacity pair out, 0x1c-0x21 two resist triples (below), 0x22-0x27 wis-resist six (20050..202f8), 0x28-0x2d attn-resist six (1fc60..1ffa8 immunities).",
+  "ac_candidate": {
+    "getter": "Client FUN_1201f7a0, snapshot slot 0x1a, displayed in FUN_120661cc at (0x246, 0x235)",
+    "base_term": "round(mod_0x1d((dex_eff + skill6) * f32(0.334))) with constants from Client PE .data1-context: DAT_12123f14=0.33399999141693115, DAT_12123f0c=0.005, DAT_12123f10=0.5, DAT_12123f08=1.35; clamp [0,50]; *1.35 if global DAT_12106bc0+0x8c!=0 and skill4>14",
+    "row_term_unbound": "if vtable+0x28(vtable+0x18(key,-1)) row non-null: += ((row_via_+0x2c * 0.005 + 0.5) * (float)row[+0x24]); which worn slot vtable+0x18(key,-1) selects and the +0x24/+0x2c fields in save records are NOT yet bound",
+    "fit_skill6_1": "tests/fixtures/ac_crit.json (skill6=1 hero): native base matches 11/15 points; misses are exactly con6/10/12 dex22 (native 8 vs obs 7: row term -1) and slot3-equivalent dex18 (native 6 vs obs 5)",
+    "empirical_fit": "hero_card (dex+2)//3 - (1 if 6<=const<13) + effect29 total matches 14/15 ac_crit points; sole miss slot2 dex19/con12 (emp 6 vs obs 7, the known +1 hero deviation already noted in hero_card)"
+  },
+  "physical_resist_candidates": {
+    "triple_B_worn_row_weighted": {
+      "getters": ["1201cecc (row+0x84, mod 0x13)", "1201d088 (row+0x8c, mod 0x15)", "1201d244 (row+0x7c, mod 0x14)"],
+      "shape": "clamp [0,90]; accumulator = skill6 getter return and two more getter returns, plus three worn-row terms ((rowval_+0x2c * 0.005 + 0.5) * (float)row[field] + 0.0) with per-getter .rdata constants (cecc: DAT_12123dc4=0.333, dc8=0.005, dcc=0.5, dd0=0.0; d088: de0=0.005, de4=0.5, de8=0.0, dec=0.334); displayed right column y=0x67/0x88/0xa8 in FUN_120661cc",
+      "status": "formula family verified by decompile; per-type mapping to crushing/piercing/chopping (display order d244, d088, cecc) and the three initial getter returns (decompiler register reuse garbles them) are NOT bound to save fields; clothing intrinsics in hero_card are the empirical shadow of the row terms"
+    },
+    "triple_A_skill_only": {
+      "getters": ["1201cc8c (skill20, mod 3)", "1201cd4c (skill25, mod 4)", "1201ce0c (skill22, mod 5)"],
+      "shape": "round(mod_spec(skill)) + 10 per each of skill17>4, skill1>4, skill20>4; +30 if global flag and skill1>14; clamp [0,90]; displayed y=0x1ae/0x1c8/0x1e2",
+      "status": "decompiled; identity (presumably elemental resists poison/cold/fire) inferred from position between magic-resist six and immunities, NOT label-verified"
+    }
+  },
+  "decision": "Keep hero_card empirical AC and physical-resist formulas (they fit every current fixture except the already-documented slot2 +1 deviation). Replacing AC base with FUN_1201f7a0 alone would break slot3 (6 vs native 5) and the con<13 sweep points; the missing piece in both models is the worn-row term.",
+  "next_discriminating_step": "Bind vtable+0x18(key,-1) selection and row+0x24/+0x2c from .itm/save worn records; then check the four discriminating points (sweep con6/10/12 dex22, slot3 dex18) and slot2 (dex19 con12, obs 7). For resists, bind the three initial getter returns in the B triple (asm, not decompile) and map d244/d088/cecc to crushing/piercing/chopping via one strip-one-clothing-item native sweep.",
+  "artifacts": "runs/levelup-20261213/decomp-cli-1201baa0.txt, decomp-cli-1205e0cc.txt, decomp-cli-120661cc.txt, decomp-cli-1201*.txt (client getters)"
+}
