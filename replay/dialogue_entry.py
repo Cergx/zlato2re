@@ -223,17 +223,30 @@ RS_PERSON_ADD_ITEM = 0x05000004
 _GRANTS_CACHE = {}
 
 
+def _pak_cache_key(pak):
+    """Content key for Pak caches: sessions construct a fresh Pak per
+    snapshot, so identity misses every time; path+size+mtime is
+    stable within a run (pak files are immutable inputs)."""
+    import os
+    try:
+        st = os.stat(pak.path)
+        return ('path', os.path.realpath(pak.path), st.st_size,
+                st.st_mtime_ns)
+    except Exception:
+        return ('id', id(pak))
+
+
 def packaged_item_grants(pak_scripts):
-    """Memoized wrapper: corpus evaluations call this per entry with
-    the same Pak object, and the census re-reads every packaged .cs
-    script each time (quadratic). Pak contents are immutable."""
-    entry = _GRANTS_CACHE.get(id(pak_scripts))
-    if entry is not None and entry[0] is pak_scripts:
-        return entry[1]
+    """Memoized wrapper: corpus evaluations call this per entry, and
+    the census re-reads every packaged .cs script each time
+    (quadratic). Pak contents are immutable."""
+    key = _pak_cache_key(pak_scripts)
+    if key in _GRANTS_CACHE:
+        return _GRANTS_CACHE[key]
     if len(_GRANTS_CACHE) >= 4:
         _GRANTS_CACHE.clear()
     result = _packaged_item_grants_uncached(pak_scripts)
-    _GRANTS_CACHE[id(pak_scripts)] = (pak_scripts, result)
+    _GRANTS_CACHE[key] = result
     return result
 
 

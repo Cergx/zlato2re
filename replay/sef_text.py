@@ -76,18 +76,31 @@ def parse_persons(text):
     return persons
 
 
+_PERSONS_CACHE = {}
+
+
 def persons_of(pak, level):
     """Persons for one level, or [] when it has no .sef.
 
     Reads levels\\<mode>\\<level>\\<level>.sef for single and multiplayer.
     """
+    from dialogue_entry import _pak_cache_key
+    key = (_pak_cache_key(pak), level)
+    entry = _PERSONS_CACHE.get(key)
+    if entry is not None:
+        return [dict(p) for p in entry[1]]
     back = chr(92)
+    result = []
     for prefix in ('levels' + back + 'single' + back,
                    'levels' + back + 'multiplayer' + back):
         name = prefix + level + back + level + '.sef'
         if name in pak.by_name:
-            return parse_persons(pak.read(name).decode('cp1251', 'replace'))
-    return []
+            result = parse_persons(pak.read(name).decode('cp1251', 'replace'))
+            break
+    if len(_PERSONS_CACHE) >= 16:
+        _PERSONS_CACHE.clear()
+    _PERSONS_CACHE[key] = (pak, result)
+    return [dict(p) for p in result]
 
 def level_inhabitants(pak, level, sef_name=None):
     """[(resource, position, direction, display_name, scr_dialog, tribe,

@@ -164,6 +164,9 @@ def is_sentence(s):
     """
     return len(s) >= 40 and is_cyrillic(s) >= 25
 
+_LEVEL_STRINGS_CACHE = {}
+
+
 def level_strings(pak, level, mode='single', sef_name=None):
     """The level's OWN string table: [(ordinal, text), ...].
 
@@ -187,8 +190,17 @@ def level_strings(pak, level, mode='single', sef_name=None):
     else:
         name = ('levels' + back + mode + back + level + back
                 + level + '.sdb')
+    from dialogue_entry import _pak_cache_key
+    cache_key = (_pak_cache_key(pak), name)
+    entry = _LEVEL_STRINGS_CACHE.get(cache_key)
+    if entry is not None:
+        return list(entry[1])
     if name not in pak.by_name:
         return []
-    return walk_sdb(pak.read(name))
+    result = walk_sdb(pak.read(name))
+    if len(_LEVEL_STRINGS_CACHE) >= 16:
+        _LEVEL_STRINGS_CACHE.clear()
+    _LEVEL_STRINGS_CACHE[cache_key] = (pak, result)
+    return list(result)
 
 
