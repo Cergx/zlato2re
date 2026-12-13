@@ -22,5 +22,6 @@
     "No-arm buff/status application path (timed effect tick consumer) — the largest unmapped segment",
     "Cast send (Client vk0x38/0x39 -> host kind) still unbound; live trace next per magic-cast-command evidence"
   ],
-  "verification": "Renames are behavior-identical (tests/test_effect_rows.py 17 tests incl. transfer cases; floor 17 unchanged). No numeric behavior changed 2026-12-13."
+  "verification": "Renames are behavior-identical (tests/test_effect_rows.py 17 tests incl. transfer cases; floor 17 unchanged). No numeric behavior changed 2026-12-13.",
+  "addendum_pricing_20261213": "Server-side cast admission/pricing mapped (runs/pricing-20261213/decomp.txt): FUN_1401a878 = AI random affordable-spell pick: iterates known-spell pointer array (actor+0xe28, count +0xec8), prices each via FUN_14009768 EP / FUN_14009918 AP (both ported in magic_cost), requires energy+0x1500>=EP and AP+0x1504>=AP, radius_damage (+0x114, flags&8 -> +5) target scan over living type-2 actors within Chebyshev-ish range with LOS FUN_14016998, then random affordable pick FUN_140061e4(0,n-1), copies 0x42-dword action record, returns index with *param_2=EP *param_3=AP (-1 none). FUN_1401a15c = same affordability scan over the +0xed0 spell list (count +0xf20) restricted to type_flags&4 (ally-targeted) entries, first affordable wins. Cast-send from Client still unbound (host kind), but Server admission is fully staged: affordability = ported calculators, silence gate = has_silence, selection = these two scans."
 }
