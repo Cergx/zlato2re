@@ -241,11 +241,15 @@ def _check_capture_digests(capture):
     import hashlib
     from automation.host_paths import resolve_host_path
 
+    # The captures were read from the disposable runtime seeded by
+    # runtime_base (its slot1 is a resave of the authoritative
+    # slot1: identical hero state, different bytes), so the save
+    # digest is checked against the base copy, not authoritative.
     expected = {
         'client_dll_sha256': resolve_host_path('authoritative_zlato2',
                                                must_exist=True) / 'Client.dll',
-        'save_sha256': (resolve_host_path('authoritative_zlato2',
-                                          must_exist=True) / 'Saves'
+        'save_sha256': (resolve_host_path('runtime_base',
+                                          must_exist=True) / 'game' / 'Saves'
                         / ('slot%s.sav' % capture.get('slot'))),
     }
     for name, path in expected.items():
