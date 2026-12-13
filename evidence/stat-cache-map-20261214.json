@@ -1,0 +1,8 @@
+{
+  "title": "Stat cache map complete: 7 fields +0x50..+0x68 (mods 6,7,9,8,10,11,12; bonuses +0x16c..+0x184); snapshot slots bound",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra cli_p runs runs/statcli-1224e8-20261214 (FUN_120204e8), runs/statcli-12255-20261214 (FUN_12020550), runs/statcli-1224-20261214 (FUN_12020400), all passed+posctrl; snapshot builder runs/sheet1205-20261214; port order replay/hero_card.py:244 (str,const,dex,attn,int,wis,luck)",
+  "map": "Cache field/mod/bonus/snapshot-slot: +0x50/6/+0x16c/slot0getter12020620=STR(proven), +0x54/7/+0x170/slot1=CON(proven), +0x58/9/+0x174/slot2=FUN_120204e8, +0x5c/8/+0x178/slot3=FUN_12020550, +0x60/10/+0x17c/slot5=INT(proven), +0x64/11/+0x180/slot4=WIS(proven), +0x68/12/+0x184/slot6=FUN_12020400. All getters: mod-apply FUN_1201b1c4(field,mod), round, +bonus if this+0xc, clamp [1,settings-cap]",
+  "finding": "Remaining three by cache-position = sheet-order hypothesis: DEX=mod9/+0x58/slot2, PERC(attn)=mod8/+0x5c/slot3, LUCK=mod12/+0x68/slot6 — PROBABLE (anchors STR/CON/INT/WIS at cache positions 0/1/4/5 all fit sheet order; mod ids non-monotonic 9-before-8). Snapshot slots [4]=WIS,[5]=INT order differs from sheet order — snapshot order is its own layout, noted",
+  "status": "PROVEN_STATIC (fields/mods/bonuses/slots). PROBABLE (DEX/PERC/LUCK names)"
+}
