@@ -342,13 +342,18 @@ def _physical_resists(effective, skills, worn_items, totals):
     """
     _str, const, dex, attn, _int, _wis, _luck = effective
     skills6 = skills[6] if len(skills) > 6 else 0
+    # acc coefficients are the f32 constants at the getter tails
+    # (Client.dll .data1): chopping 0.3330000042915344 (0x12123dc4),
+    # piercing/crushing 0.33399999141693115 (0x12123dec/e04); the attr
+    # coefficient stays 0.334 for all kinds (prep-call slots 0x12123dd4
+    # pattern). See evidence/resist-kind-mapping-20261213.json.
     specs = (
-        ('crushing', const, 'crushing', 0x14),
-        ('piercing', dex, 'pricking', 0x15),
-        ('chopping', attn, 'hacking', 0x13),
+        ('crushing', const, 'crushing', 0x14, 0.33399999141693115),
+        ('piercing', dex, 'pricking', 0x15, 0.33399999141693115),
+        ('chopping', attn, 'hacking', 0x13, 0.3330000042915344),
     )
     out = {}
-    for name, attr, field_key, mod_id in specs:
+    for name, attr, field_key, mod_id, acc_coef in specs:
         acc = 0.0
         for cls, bit in _RESIST_SLOTS:
             item = next((it for it in worn_items
@@ -361,7 +366,7 @@ def _physical_resists(effective, skills, worn_items, totals):
                 field = dmg[field_key][0] or 0
             acc += (item.condition * 0.005 + 0.5) * field
         base = skills6 + _f32(attr * 0.334)
-        value = _f32(base + _f32(acc) * 0.334) + totals.get(mod_id, 0)
+        value = _f32(base + _f32(acc) * acc_coef) + totals.get(mod_id, 0)
         rounded = _native_round(value)
         out[name] = 0 if rounded < 1 else 90 if rounded > 89 else rounded
     return out

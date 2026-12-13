@@ -1,0 +1,7 @@
+{
+  "title": "Per-kind acc coefficient fix: chopping (FUN_1201cecc) uses f32 0.3330000042915344, piercing/crushing 0.33399999141693115",
+  "date": "2026-12-13",
+  "sources": "Client.dll .data1 section-mapped float reads in-session: 0x12123dc4=0.3330000042915344 (cecc acc), 0x12123dec=0.33399999141693115 (d088 acc), 0x12123e04=0.33399999141693115 (d244 acc), 0x12123dd4=0.33399999141693115 (cecc attr slot in prep triplet). Offline numeric check: slot1 chopping acc=58.285 -> raw 25.143@0.334 vs 25.085@0.333, both round 25 (no fixture change). Tests after edit: tests/test_hero_card.py 10/10 OK (script mode)",
+  "change": "replay/hero_card.py resist specs gain per-kind acc_coef (crushing/piercing 0.33399999141693115, chopping 0.3330000042915344); attr coefficient remains 0.334 for all kinds. Behavior change: chopping value shifts by acc*0.001 before rounding (only boundary cases can flip)",
+  "status": "PROVEN (constants read direct; tests green after last edit)"
+}
