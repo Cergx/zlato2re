@@ -1,0 +1,7 @@
+{
+  "title": "NativeSave round-trip byte-exact on all 10 work slots (parse->rebuild == original)",
+  "date": "2026-12-14",
+  "sources": "Offline in-session: replay/save_editor.NativeSave(data).rebuild() vs original bytes for runtime/disposable/work/game/Saves/slot0..slot9.sav",
+  "result": "slot0 EXACT 159522B; slot1 EXACT 615252B; slot2 EXACT 485433B; slot3 EXACT 510851B; slot4 EXACT 200091B; slot5 EXACT 296462B; slot6 EXACT 417845B; slot7 EXACT 52716B; slot8 EXACT 341782B; slot9 EXACT 160032B. Zero differing bytes, zero length drift. Mutated-variant parity previously proven on slot4 editor variants (10/10 byte-identical builds, board record)",
+  "status": "PROVEN_OFFLINE (10/10 exact). Audit-map 'writer parity P' item closed for save round-trip scope"
+}
