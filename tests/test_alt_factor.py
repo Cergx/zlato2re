@@ -18,7 +18,7 @@ from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                effect_scale_9ebc, load_slice_words,
                                SLICE_SKILLS, SLICE_D458, pool_bound_c304,
                                pool_bound_c3b0, pool_tier, cc84_clamp,
-                               ap_value)
+                               ap_value, capacity_value)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -274,6 +274,19 @@ class AltFactorTests(TestCase):
         # Clamps: below 6 -> 5, above 59 -> 60.
         self.assertEqual(ap_value(0, 0, 0, 0, 99, ident), 5)
         self.assertEqual(ap_value(0, 100, 100, 0, 0, ident), 60)
+
+    def test_capacity_value(self):
+        ident = lambda value: value
+        # Vertas: 5*20 + 5*20 + 1 = 201 (sheet shows 20.1).
+        self.assertEqual(capacity_value(5, 5, 1, 0, False, ident), 201)
+        # Slot1: 8*20 + 15*20 + 20 = 480; flag branch x1.1f -> 528.
+        self.assertEqual(capacity_value(8, 15, 20, 1, True, ident), 528)
+        self.assertEqual(capacity_value(8, 15, 20, 1, False, ident), 480)
+        # skill6 > 4 multiplies by 1.5 (double constant).
+        self.assertEqual(capacity_value(5, 5, 1, 5, False, ident), 302)
+        self.assertEqual(capacity_value(0, 0, 0, 0, False, ident), 1)
+        self.assertEqual(capacity_value(999, 999, 99, 0, False, ident),
+                         9999)
 
     def test_full_strike_branches(self):
         from replay.alt_factor import alt_range_c704

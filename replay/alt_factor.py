@@ -457,6 +457,32 @@ def pool_tier(cc84_value):
     return tier
 
 
+CAPACITY_SKILL6_MULT = 1.5
+CAPACITY_FLAG_MULT = struct.unpack('<f', bytes.fromhex('cd cc 8c 3f'))[0]
+
+
+def capacity_value(d678, d610, cbc0, skill6, flag_0x2000, mod30):
+    """FUN_1400c0ac third output (capacity bound) from explicit
+    stage inputs: round(mod30(float(d678*20 + d610*20 + cbc0))
+    * (1.5 if skill6 > 4) * (1.1f if the actor 0x2000 flag branch
+    applies)), clamped below 2 -> 1, above 9998 -> 9999. Constants
+    are the .data1 double 1.5 at 0x1408dbc0 and float 1.1 at
+    0x1408dbd0. The sheet displays this bound /10 with one decimal
+    (Vertas 201 -> 20.1); the flag branch is runtime actor state,
+    not a save field, so hero_card keeps its fitted formula."""
+    value = float(mod30(_f32(d678 * 20 + d610 * 20 + cbc0)))
+    if skill6 > 4:
+        value *= CAPACITY_SKILL6_MULT
+    if flag_0x2000:
+        value *= float(CAPACITY_FLAG_MULT)
+    result = _native_round(value)
+    if result < 2:
+        return 1
+    if result > 9998:
+        return 9999
+    return result
+
+
 def pool_bound_c304(d678, d610, cbc0, mod22):
     """0x1400c304: pool bound from explicit stage inputs.
 
