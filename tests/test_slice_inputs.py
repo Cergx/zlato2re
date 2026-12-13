@@ -9,7 +9,8 @@ from automation.host_paths import resolve_host_path
 from replay.combat_state import Fighter
 from replay.modifier_eval import modifier_apply
 from replay.slice_inputs import (hero_slice_inputs, fighter_fields,
-                                 applicable_for, crit_kwargs)
+                                 applicable_for, crit_kwargs,
+                                 element_resists)
 
 
 def inputs_of(slot):
@@ -103,6 +104,16 @@ class SliceInputsTests(TestCase):
         self.assertEqual(attacker.max_life, 80)
         # AP likewise from FUN_1400c458 over the slice rows.
         self.assertEqual(attacker.ap, 38)
+
+    def test_element_resists_slot2(self):
+        # Live sheet immunities for slot2 (set): 15/17/15/23/15/15
+        # with skill1->elemental 17 and skill3->darkness 23.
+        got = element_resists(inputs_of('slot2.sav'))
+        self.assertEqual(got[1], 17)
+        self.assertEqual(got[3], 23)
+        self.assertEqual(sorted(got.values()), [15, 15, 15, 15, 17, 23])
+        vertas = element_resists(inputs_of('slot0.sav'))
+        self.assertEqual(sorted(set(vertas.values())), [5])
 
     def test_vertas_empty(self):
         got = inputs_of('slot0.sav')

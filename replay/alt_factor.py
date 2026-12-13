@@ -457,6 +457,28 @@ def pool_tier(cc84_value):
     return tier
 
 
+def attn_resist_value(attn, skill_i, skill17, mod, global_on=False):
+    """FUN_1400d000-family element immunity from explicit stage
+    inputs: round(mod(attn + skill_i + skill17)), plus 20 when the
+    runtime global gate (DAT_1407fc64+0x8c) is on and skill_i > 14;
+    clamped below 1 -> 0, above 89 -> 90. Six siblings at
+    0x1400ccb8..0x1400d000 pair skill0..5 with modifiers 42..47.
+
+    These getters produce the sheet immunities (slot2 set matches
+    the live sheet exactly: 15/17/15/23/15/15). Measured element
+    mapping: skill4 -> shadow, skill1 -> elemental, skill3 ->
+    darkness; skill0/2/5 are nature/light/gods in unmeasured order
+    (every base hero reads 41/15/15 there)."""
+    value = _native_round(mod(_f32(attn + skill_i + skill17)))
+    if global_on and skill_i > 14:
+        value += 20
+    if value < 1:
+        return 0
+    if value > 89:
+        return 90
+    return value
+
+
 def magic_resist_value(wis, skill5, skill17, mod18):
     """FUN_1400d350 magic resist from explicit stage inputs:
     round(mod18(wis + skill5 + skill17)), clamped below 1 -> 0,

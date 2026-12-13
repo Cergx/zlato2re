@@ -146,6 +146,23 @@ def crit_kwargs(inputs, row_kind, row_flag10, *, cap, crit_draw=None,
     }
 
 
+def element_resists(inputs):
+    """Sheet element immunities by skill index 0..5 from the slice
+    rows (FUN_1400ccb8..0x1400d000 family): attn stat getter plus
+    skill_i plus skill17 through modifier 42+i. The runtime global
+    gate for the +20 branch is off in the observed scenes."""
+    from replay.alt_factor import attn_resist_value
+    rows = inputs['modifier_rows']
+    app = applicable_for(inputs)
+    attn = _stat(inputs, 3, 8, 78, 999)
+    return {
+        i: attn_resist_value(
+            attn, _skill(inputs, i, 999), _skill(inputs, 17, 999),
+            lambda v, mid=42 + i: modifier_apply(v, mid, rows, app))
+        for i in range(6)
+    }
+
+
 def applicable_for(inputs):
     """dec0 predicate bound to the adapter's level/sublevel/
     condition context."""

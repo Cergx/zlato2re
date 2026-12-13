@@ -19,7 +19,7 @@ from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                SLICE_SKILLS, SLICE_D458, pool_bound_c304,
                                pool_bound_c3b0, pool_tier, cc84_clamp,
                                ap_value, capacity_value,
-                               magic_resist_value)
+                               magic_resist_value, attn_resist_value)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -288,6 +288,19 @@ class AltFactorTests(TestCase):
         self.assertEqual(capacity_value(0, 0, 0, 0, False, ident), 1)
         self.assertEqual(capacity_value(999, 999, 99, 0, False, ident),
                          9999)
+
+    def test_attn_resist_value(self):
+        ident = lambda value: value
+        # Vertas: attn 5, skills 0 -> 5 on every element.
+        self.assertEqual(attn_resist_value(5, 0, 0, ident), 5)
+        # Slot1 elemental (skill1): 14+1+1 + worn flat 2 = 18.
+        self.assertEqual(attn_resist_value(14, 1, 1, lambda v: v + 2), 18)
+        # Global gate branch: +20 when skill_i > 14.
+        self.assertEqual(attn_resist_value(5, 15, 0, ident,
+                                           global_on=True), 40)
+        self.assertEqual(attn_resist_value(5, 15, 0, ident), 20)
+        self.assertEqual(attn_resist_value(100, 0, 0, ident), 90)
+        self.assertEqual(attn_resist_value(0, 0, 0, ident), 0)
 
     def test_magic_resist_value(self):
         ident = lambda value: value
