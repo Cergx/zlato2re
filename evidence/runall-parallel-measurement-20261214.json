@@ -1,0 +1,7 @@
+{
+  "title": "run_all --jobs parallel already implemented; measured 89.5s->33.5s (jobs=4) on 15-file subset with identical OK set; default stays sequential pending write-path audit",
+  "date": "2026-12-14",
+  "measurement": "In-session run_all subsets (walk_edge+c474+placed_travel filters, 15 files, 38 tests): jobs=1 wall 89.5s, jobs=4 wall 33.5s, jobs=8 wall 35.2s; rc=0 all, identical per-file OK lines. Machinery: tests/run_all.py --jobs/N env ZLATO2RE_RUN_ALL_JOBS, ThreadPoolExecutor over per-file subprocesses, order-preserving report (pre-existing)",
+  "path_audit_partial": "Literal census over tests/*.py: 127 'runs' literals, only 4 shared across files — iteration2616-c470 closed-save.journey (read fixture, 7 files), two c255-acq acquisition dirs (read-mostly, 10+2 files), branch7634-writer (2 files). Shared literals are predominantly read fixtures; per-file OUT_DIRs are distinct. Full write-target audit (which literals are written, subdir uniqueness inside shared dirs) NOT completed — default remains 1 per in-code rationale; flip requires that audit",
+  "status": "MEASURED (parallel benefit proven on subset). OPEN: write-path audit before default flip"
+}
