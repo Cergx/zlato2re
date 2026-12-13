@@ -1,0 +1,8 @@
+{
+  "title": "FUN_140409d4 host set-stat dispatcher mapped: name->setter table incl. FUN_1400aa18=reputation (percent channel) and FUN_14019674 (presumably LIFE)",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 run runs/traindisp-20261214 (passed+posctrl), FUN_140409d4 body 140409d4-14040cf6",
+  "map": "Gate FUN_14038c6c(3)!=0; actor = FUN_1402914c(DAT_14088dc4, DAT_14089740); name slot DAT_14089748, value DAT_14089750. ENERGY -> actor+0x1500=value (EP). LIFE (string 0x140917c8) -> FUN_14019674(actor,value). REPUTATION -> FUN_1400aa18(DAT_14088e00, actor+4 id, value). STRENGTH/CONSTITUTION/DEXTERITY/LUCK/PERCEPTION/INTELLIGENCE/WISDOM -> FUN_1400b824/b5e8/b3ac/aabc/b170/acf8/af34(manager, id, value, mode=1)",
+  "finding": "1) mode=1 setters' only direct caller = this host-command dispatcher (trainer/debug channel, kind 3), confirming stat_training port needs no gameplay consumer — training-UI purchase path (mode=0) remains caller-less in census. 2) FUN_1400aa18 bound as reputation setter — the calc percent channel (cc0c/aa18) is reputation, NOT life (consistent with [[percent channel NOT life]]). 3) LIFE-name hypothesis for FUN_14019674 rests on adjacent string addresses (ENERGY 0x140917c0, next 0x140917c8) — mark probable, not proven",
+  "status": "PROVEN_STATIC (dispatcher table). LIFE-setter name probable"
+}
