@@ -1,0 +1,8 @@
+{
+  "title": "Walk edge l57->l2_1 admitted (active asset0); l2_2_1->l2_1 confirmed undrivable (0/95 anchors)",
+  "date": "2026-12-14",
+  "changes": "replay/placed_terminal.py: set + ('l57','tg_exit_L2_1.scr','l2_1'); sub_active table + l57 asset0 (falsy-asset safe: 'is not None' checks). tests/test_walk_edge_town.py +round-trip test (FLOORS 3->4)",
+  "census": "l57 single exit tg_exit_L2_1.scr: centre (1630,89) blocked, domain asset0 repr [1722,90], 14/199 anchors free from arrival (1554,328) -> active drives round trip l2_1->l57->l2_1. l2_2_1->l2_1 from arrival (390,850): centre (251,841) blocked, asset7, 0/95 anchors free — undrivable (pre-admitted edge remains travel-pin only)",
+  "verification": "After last edit: tests.test_walk_edge_town 4/4 OK (incl. round trip levels [l57,l2_1]); regression batch2+c474 OK (7 tests one run)",
+  "status": "PROVEN_LIVE_TERMINAL (round trip) + NEGATIVE_RECORDED (l2_2_1 return)"
+}
