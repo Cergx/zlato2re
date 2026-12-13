@@ -1,0 +1,8 @@
+{
+  "title": "FUN_1400c280 bound: generic pool damage-apply (clamp [0,current], write via vtable+0x40); the two calls under life-lock clear at 14057411/14057428 are its LIFE/EP applications",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 run runs/c280-20261214 (passed+posctrl), FUN_1400c280 body 1400c280-1400c302 complete (27 lines)",
+  "body": "iVar1=FUN_1400c304(this,param_1) [current pool]; if param_2: iVar2=vtable+0x34(param_1) [desired]; clamp: <1->0, iVar1<=iVar2 -> iVar2=iVar1; vtable+0x40(param_1,iVar2) [write]; *param_2=iVar2. if param_3: *param_3=iVar1 [prev current]. Pool-index cache check vs this+0x14 via FUN_14007e20 first",
+  "finding": "Apply path can only lower pools (desired clamped to current) — damage/heal-out semantics live in vtable+0x34 desired-value calculators per pool. FUN_1400c304 already bound as current-pool getter (max sibling FUN_1400c3b0). No new port surface needed: combat_sim apply mirrors clamp; vtable+0x34 desired calculators are the per-pool hit stages already ported (0x100 chain etc.)",
+  "status": "PROVEN_STATIC (apply contract). OPEN minor: which pools the 14057411/28 pair instances (LIFE vs EP order)"
+}
