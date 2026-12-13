@@ -172,14 +172,15 @@ class TravelScriptSelectionTest(unittest.TestCase):
                     session.travel_to(target, script)
                 self.assertEqual(_state(session), before)
 
-        # Walking keeps its destination-scene requirement: the exact edge is
-        # still refused before any live level/target moves.
+        # Walking binds the parent l10_1 geometry for this SEF-only sublevel
+        # (admitted 2026-12-14): the exact edge travels in walk mode; the
+        # SEF contract still governs the nonwalking path below.
         session.walk_mode = True
-        with self.assertRaises(PlacedSessionRefused) as raised:
-            session.travel_to('l10_1_4', 'tg_exit_L10_1_4.scr')
-        self.assertIn('destination level resource', str(raised.exception))
+        walked = session.travel_to('l10_1_4', 'tg_exit_L10_1_4.scr')
+        self.assertEqual(walked['name'], 'L10_1_4_e_L10_2')
+        self.assertEqual(session.level, 'l10_1_4')
+        session = PlacedTerminalSession(level='l10_2', target=(158, 283))
         self.assertEqual(_state(session), before)
-        del session.walk_mode
 
         class FlakySef:
             def __init__(self, pak):

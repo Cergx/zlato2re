@@ -1,0 +1,8 @@
+{
+  "title": "Walk edge l10_2->l10_1_4 admitted: walk parent binding now precedes SEF_ONLY_TRAVEL contract refusal (contract still governs nonwalking path)",
+  "date": "2026-12-14",
+  "changes": "replay/placed_terminal.py: WALK_EDGE_DESTINATIONS + ('l10_2','tg_exit_L10_1_4.scr','l10_1_4') (stored-cell goal cell (39,147) center free; domain asset30 unused). replay/placed_session.py travel install: walk_parent (walk_mode + parent .lvl present) now binds geometry regardless of SEF_ONLY_TRAVEL contract presence; contract validation unchanged for nonwalking mode. tests/test_walk_edge_l10_1_4.py (2 tests) + FLOORS 2; tests/test_placed_travel_script.py c356 walk-refusal pin updated to admission (superseded behavior)",
+  "diagnosis": "l10_1_4 has no levels\\lvl\\l10_1_4.lvl (parent l10_1). Sole SEF_ONLY_TRAVEL entry blocked walk mode ('destination level resource unavailable') by design before this change; c356 pinned that refusal explicitly",
+  "verification": "After last edit: tests.test_walk_edge_l10_1_4 2/2 OK (drive chain to l10_1_4 exact levels); full regression run tests.test_walk_edge_l10_1_4 + test_walk_edge_l10_grand + test_placed_travel_script (updated c356) + test_placed_terminal = 234 tests OK",
+  "status": "PROVEN_LIVE_TERMINAL (drive) + PROVEN_REGRESSION (234 tests incl. contract path)"
+}

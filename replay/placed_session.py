@@ -2818,16 +2818,13 @@ class PlacedSession:
             parent_key = ('levels\\lvl\\'
                           + geometry_parent_level(edge.target_level)
                           + '.lvl')
-            walk_parent = (contract is None
-                           and getattr(self, 'walk_mode', False)
+            walk_parent = (getattr(self, 'walk_mode', False)
                            and parent_key in self.levels.by_name)
-            if contract is not None:
-                if getattr(self, 'walk_mode', False):
-                    raise PlacedSessionRefused(
-                        'destination level resource %s is unavailable'
-                        % level_key)
+            if walk_parent:
+                pass
+            elif contract is not None:
                 self._validate_sef_only_travel(edge, entry, contract)
-            elif not walk_parent:
+            else:
                 raise PlacedSessionRefused(
                     'destination level resource %s is unavailable' % level_key)
         destination_party = admitted_party(self.levels, edge.target_level.casefold())
