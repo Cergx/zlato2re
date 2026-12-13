@@ -1,0 +1,7 @@
+{
+  "title": "L3_3_1 destination entry deep-blocked: zero footprint-free cells within ±240px of entry (120,121) on sublevel scene",
+  "date": "2026-12-14",
+  "sources": "Offline in-session: travel.destination_entry_point(l3_3->l3_3_1) = L3_3_1_e_L3_3 @(120,121) dir1; scene_render Player.blocked census ±240px grid step12 on load_scene('l3_3_1') (2137x1298)",
+  "finding": "Entry point itself blocked and NO free lattice cell within ±240px (41x41 grid all blocked) — entry sits deep inside solid geometry on the destination scene, not a border-radius effect. Likely coordinate-space mismatch (entry authored in parent l3_3 space vs sublevel scene) or interior spawn pocket with no walkable mask. Fixes would need sublevel entry-geometry rebind research; sibling sublevels l3_3_3/4/5 entries are free and admitted",
+  "status": "NEGATIVE_RECORDED. OPEN: sublevel entry geometry rebind (research item)"
+}
