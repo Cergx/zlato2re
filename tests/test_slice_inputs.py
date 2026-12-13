@@ -72,6 +72,33 @@ class SliceInputsTests(TestCase):
         # mod29 flat +5 -> 13.
         self.assertEqual(got['def_pct'], 13)
 
+    def test_end_to_end_strike(self):
+        from replay.alt_factor import alt_full_strike, alt_range_c88c
+        from replay.combat_state import CombatState, apply_alt_direct_hit
+
+        inputs = inputs_of('slot1.sav')
+        attacker = Fighter(1, 'Cergx', 80, **fighter_fields(inputs))
+        target = Fighter(3, 'Ilon', 99)
+        kwargs = crit_kwargs(inputs, 4, False, cap=999, crit_draw=9999,
+                             def_draw=0)
+        out = alt_full_strike(
+            1, 3, 0,
+            {'range_fn': alt_range_c88c, 'handle': -1, 'f94': 2.0,
+             'g7c8': 3.0, 'mod_lo': 5.0, 'mod_hi': 19.0},
+            draw_rng=0,
+            crit_bundle={'crit_pct': kwargs['crit_pct'],
+                         'crit_draw': kwargs['crit_draw'],
+                         'crit_mult': kwargs['crit_mult']},
+            hit_config=1,
+            factor_bundle={'skill6': 10, 'stat5a8': 13, 'rows': [],
+                           'modifier_result': 10.0},
+            damage_bundle={'addend': 0},
+            mask=0x40)
+        self.assertEqual(out.event[2], 0x441)
+        state = CombatState({1: attacker, 3: target})
+        apply_alt_direct_hit(state, out.event)
+        self.assertLess(target.life, 99)
+
     def test_vertas_empty(self):
         got = inputs_of('slot0.sav')
         self.assertEqual(got['words'][:7], [5, 5, 5, 5, 5, 5, 5])
