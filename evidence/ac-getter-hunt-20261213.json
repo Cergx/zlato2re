@@ -22,7 +22,7 @@
       "status": "decompiled; identity (presumably elemental resists poison/cold/fire) inferred from position between magic-resist six and immunities, NOT label-verified"
     }
   },
-  "decision": "Keep hero_card empirical AC and physical-resist formulas (they fit every current fixture except the already-documented slot2 +1 deviation). Replacing AC base with FUN_1201f7a0 alone would break slot3 (6 vs native 5) and the con<13 sweep points; the missing piece in both models is the worn-row term.",
+  "decision": "Keep hero_card empirical AC and physical-resist formulas (they fit every current fixture except the already-documented slot2 +1 deviation). Replacing AC base with FUN_1201f7a0 alone would break slot3 (6 vs native 5) and the con<13 sweep points; the missing piece in both models is the worn-row term. UPDATE 2026-12-13: slot4 sheet frame (runs/game-command/bb41bd75-0ad8-468e-9ead-e57a71af281b/frame-3.png) shows AC 5 at dex15/const7/skill6=0 -- native base round(15*0.334)=5 fits, empirical const-band gives 4. Native base now fits slot0/slot1/slot2/slot4; remaining misses are slot3 (row -1) and con<13 sweep (row -1). Row-term binding remains the blocker for switching.",
   "next_discriminating_step": "Bind vtable+0x18(key,-1) selection and row+0x24/+0x2c from .itm/save worn records; then check the four discriminating points (sweep con6/10/12 dex22, slot3 dex18) and slot2 (dex19 con12, obs 7). For resists, bind the three initial getter returns in the B triple (asm, not decompile) and map d244/d088/cecc to crushing/piercing/chopping via one strip-one-clothing-item native sweep.",
   "artifacts": "runs/levelup-20261213/decomp-cli-1201baa0.txt, decomp-cli-1205e0cc.txt, decomp-cli-120661cc.txt, decomp-cli-1201*.txt (client getters)"
 }

@@ -62,10 +62,9 @@ def _crit_value(luck: int, skill24: int, e51_total: int) -> int:
     type-24 template row would clamp crit to 10, native is 4).
     The native x5 branch (global mode + flags&0x44 + LIFE<15% max,
     const 0.15f) is not applied: no save-side state for it, and the
-    slot1 combat save reads 4, not 20.  Slot4 anomaly: sheet skill24
-    is 0 (gate -> 0) but crit_strip.json recorded 5% live -- that
-    fixture's hero provenance is unverified (capture has no variant
-    record); documented deviation, same class as before.
+    slot1 combat save reads 4, not 20.  Slot4 reads 0 by the gate,
+    matching its live sheet frame (crit_strip.json's '5%' was AC
+    misread as crit; see evidence/crit-getter-20261213.json).
     """
     if skill24 == 0:
         return 0

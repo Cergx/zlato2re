@@ -9,12 +9,12 @@
     "slot2_slot3": "luck 11, skill24 5, e51 0 -> 4; native 4 (heroes_deviations +3 vs old empirical 1) OK -- deviation explained by skill24 term, no hero-intrinsic constant needed",
     "luck_sweep": "crit_word13.json luck 3/11/27 with e51 +3: native formula (skill24 5) gives 2/4/6 = observed; old empirical also fit sweep but not slot2/3",
     "bonus_bank_excluded": "slot1 type24 template row (24,40,flags=65) would make fab4=45 and clamp crit to 10; native is 4, so bonus bank does not add that row as flat +40 (or fab4 bonus path differs for this type) -- port uses sheet skill24 only",
-    "slot4_anomaly": "authoritative+work slot4 identical (sha 4334c6caea95), sheet35=0, no type24 worn/template rows -> getter predicts 0, but crit_strip.json recorded 5% live (weapon inactive) and old port gave 1. Capture runs/regen-watch/critstrip-20792.json has no variant/provenance record; possibly a prepared variant hero or a different display path. Recorded as open anomaly; port now gives 0 for slot4 (was 1, both wrong vs fixture)."
+    "slot4_anomaly": "RESOLVED 2026-12-13 by reading the fixture's own cited frame (runs/game-command/bb41bd75-0ad8-468e-9ead-e57a71af281b/frame-3.png): sheet shows 'Шанс критического удара 0%' -- crit_strip.json's '5%' was a misread of 'Класс брони 5' (AC) on the same panel. Authoritative+work slot4 identical (sha 4334c6caea95), sheet35=0, no type24 rows -> getter gate 0 matches the frame. Bonus: that frame's AC=5 (dex15/const7) matches native FUN_1201f7a0 base round((15+0)*0.334)=5 and refutes the empirical const-band -1 for this hero (port AC gives 4) -- see ac-getter-hunt evidence."
   },
   "port": "replay/hero_card.py _crit_value(luck, skill24, e51_total) replacing empirical armed+e51+luck-term. e51 applied as percent term on the total (percent reading verified by sweep flat-refutation; flat-row e51 sources would differ -- flags are not available in the hero_card totals path, slice path could refine). x5 branch not applied (no save-side state; slot1 combat save reads 4 not 20).",
   "tests": "tests/test_hero_card.py: slot3 crit pin 1->4, new test_crit_native_formula (gate, slot1/2/3 inputs, sweep points, slot2 card) -- 9 tests OK, floor 9. No other test pins crit_chance.",
   "open": [
-    "slot4 5% anomaly: re-measure crit on a verified-identical slot4 load (frame + sheet dump in one capture) to decide fixture artifact vs second display path",
+    "slot4 anomaly CLOSED (fixture misread, see verification.slot4_anomaly)",
     "fab4 bonus-bank composition for type24 (which worn rows contribute, if any) -- slot1 +40 row excluded by outcome, mechanism unproven",
     "mod51 flat vs percent per-row flags in hero_card path (needs row flags, currently totals only)",
     "x5 branch state (global mode + flags&0x44 + LIFE<15%): find a fixture where it fires or leave unapplied"
