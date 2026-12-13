@@ -1,0 +1,7 @@
+{
+  "title": "Child f40 (Zemfira 46 / Ghost 49): pak-index and .prs-literal hypotheses refuted; template-static origin open",
+  "date": "2026-12-13",
+  "sources": "Offline in-session: replay/pak_reader read_index(scripts.pak) persons_res order (277 entries): l0.m14_ghost_guard.prs idx18, l0.p1044_zemfira.prs idx113; .prs raw scans (dword-aligned ==target: none; u16 first64: none — files are text); child head values from evidence/children-census-20261213.json (f40 46/49 identical auth/work)",
+  "negatives": "f40 != persons_res pak index (18/113 vs 49/46); f40 != any aligned dword or early u16 literal in the .prs template text; f40 != template level (10/27), radius_see/hear (50/40), experience_value (10/27), stat sums (77/96). f40 is read from the stream (FUN_1401e758 line58) right after template fetch by res_name, so its writer-side source is an actor runtime field initialized at spawn from the template/provider — candidates: provider template-table registration index (global counter across resource kinds), template struct id field. Not bindable from packaged bytes alone; would need runtime template-table dump or writer-side decompile (placed-actor serializer vtable[0] twin of FUN_1401e758)",
+  "status": "NEGATIVE_RECORDED (two hypotheses refuted with controls); OPEN (f40 origin)"
+}
