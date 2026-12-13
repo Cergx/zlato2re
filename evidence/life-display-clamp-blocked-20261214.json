@@ -1,0 +1,6 @@
+{
+  "title": "Display LIFE clamp site: INVESTIGATED-BLOCKED (no Client disassembly artifact; zword IO failed for Client.dll path)",
+  "date": "2026-12-14",
+  "attempts": "evidence/ has client-disassembly-ranges.json only (no full text). zword mcp__zword_mcp_find_string 'LIFE' on C:\\re\\zlato2game\\Client.dll -> 'local data I/O failed' (store/import-root unavailable this session). Port hero_card has no display clamp (life current and life_max published separately; no consumer-visible defect known). Server-side setter FUN_14019674 already bound unclamped; apply pair clamps to [0,max] (evidence/pool-ceilings-20261214.json) so stored LIFE exceeding max is the only display-relevant case",
+  "status": "BLOCKED (tooling). Retry when zword store or cli_p listing available"
+}
