@@ -1,0 +1,7 @@
+{
+  "title": "L13_2 return census negative: tg_exit_L13_1 centre blocked, 0/87 anchors free — undrivable (no admission)",
+  "date": "2026-12-14",
+  "sources": "In-session drive capture (l13_1 anchor -> tg_exit_L13_2 arrival walker (906,454)) + offline census (exit_source_goal/native_trigger_domain/active_trigger_anchors + Player.blocked)",
+  "finding": "l13_2 (own .lvl member) single exit tg_exit_L13_1.scr -> L13_1 entry L13_1_e_L13_2: goal [941,307] centre blocked; domain asset3 repr [1006,309]; 0/87 anchors unblocked from arrival. Joins undrivable set (border forwards l11/l5/l6/rl_24, l2_2_1 return, l9_3 return TDSC-bearing case)",
+  "status": "NEGATIVE_RECORDED. No code change"
+}
