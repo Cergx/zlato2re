@@ -1,0 +1,6 @@
+{
+  "title": "Addendum: skill-name hunt — sdb.pak has no skills-names member; skills_gui.scr is layout-only (0 SKILL_ hits)",
+  "date": "2026-12-14",
+  "attempts": "sdb.pak 45 members: skills/body_parts_lit+tech and recipe_alchemy/smith only. scripts/ui/skills_gui.scr (scripts.pak, 8370B) = GUI OBJECT layout, 0 SKILL_ occurrences in cp866/cp1251. engineres skill members are BMPs. Skill id-to-name table not located in Data paks by name scan",
+  "status": "BLOCKED stands (evidence/resist-trio-names-blocked-20261214.json)"
+}
