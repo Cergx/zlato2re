@@ -1,0 +1,8 @@
+{
+  "title": "Sound shader census: attack_0..3/die/suffer/tb_fun/rt_fun + 7 step surfaces per template; port resolver exists, viewer playback triggers absent",
+  "date": "2026-12-14",
+  "sources": "Offline in-session census of scripts.pak persons_res/*.prs snd_shader blocks (277 templates) + replay/sound_map.py anim_sfx read + input_play.py grep",
+  "census": "Actions: die x273, suffer x268, attack_0 x165, rt_fun x161, attack_1 x57, attack_3 x39, attack_2 x25, tb_fun x278 (incl. step-surface lines), typos attack0/attack2 x1 each. Moved-step surfaces per template: grass/ground/sand/snow/stone/water/wood x276 each",
+  "port": "replay/sound_map.anim_sfx(sounds_pak, creature, anim) resolves sounds\\persons\\<creature>\\<anim>_<n>.wav keys; dare backend exists (replay/dare_audio.py, measured floor). No anim_sfx callers in input_play (grep: only dare probe imports) — viewer playback triggers absent",
+  "status": "PROVEN_OFFLINE (census). OPEN: viewer audio trigger wiring (device-dependent, deferred)"
+}
