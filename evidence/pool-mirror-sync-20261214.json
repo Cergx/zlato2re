@@ -1,0 +1,8 @@
+{
+  "title": "FUN_140182f4 = pool-mirror sync (refuted as LIFE clamp site); FUN_1400c3b0 bound as sibling max getter (+0x3c)",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 run runs/deathfin-20261214 (FUN_140182f4 body 140182f4-1401834f, all 21 lines read, passed+posctrl)",
+  "body": "FUN_140182f4(actor): +0x24 <- +0x5f4 (or DAT_14079108 if +0x5f4==0xff); +0x2c <- +0x14fc LIFE; +0x30 <- +0x1500 EP; +0x34 <- +0x1504 AP; +0x38 <- FUN_1400c304(DAT_14088e00, actor+4) (max LIFE getter, previously bound); +0x3c <- FUN_1400c3b0(DAT_14088e00, actor+4) (sibling max getter, EP by position). No write to +0x14fc/+0x1500/+0x1504 — mirrors only. Called from movement_action FUN_14018350 on multiple exits (age/timer/death branches) = per-tick pool publication sync",
+  "negative": "Post-death LIFE normalization (live26 post lives[1]=0 vs hit snapshot -27) is NOT in FUN_140182f4. Remaining candidates: sheet/display getter clamp (FUN_1400cc0c family) or observer post-context recompute. Port combat_sim LIFE:=0 convention unaffected",
+  "status": "PROVEN_STATIC (verified full body) + NEGATIVE (clamp not here). OPEN minor: display-side clamp site"
+}
