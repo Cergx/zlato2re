@@ -1,0 +1,8 @@
+{
+  "title": "Walk edge l12_3 -> l12_2 (tg_exit_L12_2.scr) admitted via stored-cell path; l12 chain now bidirectional",
+  "date": "2026-12-14",
+  "changes": "replay/placed_terminal.py WALK_EDGE_DESTINATIONS + ('l12_3','tg_exit_L12_2.scr','l12_2') (set membership only; no planner branch — stored-cell goal cell (156,154) stored [1875,1385] center footprint-free, lattice parity from arrival (1938,1453) hits band). tests/test_walk_edge_l123_l122.py (2 tests) + FLOORS 2",
+  "census": "Packaged: l12_3 exits include tg_exit_L12_2.scr -> L12_2 entry L12_2_e_L12_3 (travel.load_exits); domain asset 12 repr [2134,1409] (unused by stored-cell path; 178/280 anchors unblocked as fallback evidence)",
+  "verification": "After last edit: tests.test_walk_edge_l123_l122 2/2 OK (supported-set + packaged exit + live drive l12_1->l12_2->l12_3->l12_2 exact levels); regression l122 pin + l33 pin + c474 OK (7 tests one run)",
+  "status": "PROVEN_LIVE_TERMINAL + PROVEN_OFFLINE (graph/domain/anchors census)"
+}
