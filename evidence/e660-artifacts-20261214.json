@@ -1,0 +1,7 @@
+{
+  "title": "e660 artifacts: E60 multiplier resolved = f64 0.6 (FMUL double ptr asm); final -0.75 term = -0.75*float(int@[ESP+0x3c]) (source store outside listing windows)",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p ListingAt runs runs/e660list-20261214 (head) + runs/e660list2-20261214 (tail @1201e82c), passed+posctrl; Client.dll f64 read RVA 0x123e60 = 0.6 (bytes 333333333333e33f)",
+  "finding": "1) 1201e70a FMUL double ptr [0x12123e60]: weapon-term multiplier is f64 0.6 (decompiler read it as float -> garbage 4.17e-08; file f64 = 0.6 exactly). Rounding terms at 1201e6fc/1201e83b are the [EDX*4+0x12123e88] sign-indexed magic-round table (decompiler 'unaff_EDI' artifact explained). 2) Tail: FILD int@[ESP+0x3c], magic-round, FMUL [0x12123e68]=-0.75f, FADD accumulated base (1201e82c-84a). Identity of [ESP+0x3c] int unresolved: store lies before both listing windows (candidates: item+0x28 int reload, truncated base). Supersedes unresolved terms in evidence/combat-rating-e660-20261214.json (E60 closed; -0.75 term shape closed, source open)",
+  "status": "PROVEN_STATIC (E60=0.6, tail shape). OPEN minor: [ESP+0x3c] source identity"
+}
