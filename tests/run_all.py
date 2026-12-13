@@ -45,8 +45,11 @@ def run(path):
 # because a lost test is not a failure. These floors turn that into a failure.
 FLOORS = {
     'test_compositor.py': 6, 'test_dialogue.py': 13, 'test_dialogue_corpus.py': 6,
-    'test_alt_factor.py': 33,
+    'test_alt_factor.py': 51,
     'test_calc_gate.py': 16,
+    'test_effect_rows.py': 17,
+    'test_modifier_eval.py': 8,
+    'test_slice_inputs.py': 5,
     'test_physical_damage.py': 5,
     'test_cscript_dialogue_subset.py': 73,
     # Bounded Gryn P388 purchase consumer; floor travels with its test file.
@@ -237,7 +240,7 @@ FLOORS = {
     'test_c463_l33_persistence.py': 1,
     'test_c464_t38_roundtrip.py': 1,
     'test_c415_held_load_repair.py': 1,
-    'test_hero_card.py': 2,
+    'test_hero_card.py': 7,
     'test_combat_sim.py': 12,
     'test_terminal_legs_l13.py': 9,
     'test_spells.py': 4,

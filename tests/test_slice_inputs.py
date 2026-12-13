@@ -98,6 +98,9 @@ class SliceInputsTests(TestCase):
         state = CombatState({1: attacker, 3: target})
         apply_alt_direct_hit(state, out.event)
         self.assertLess(target.life, 99)
+        # max_life comes from the native c304 bound over the slice
+        # rows, matching the live-observed sheet maximum for slot1.
+        self.assertEqual(attacker.max_life, 80)
 
     def test_vertas_empty(self):
         got = inputs_of('slot0.sav')
@@ -107,4 +110,5 @@ class SliceInputsTests(TestCase):
 
 
 if __name__ == '__main__':
+    import unittest
     unittest.main(verbosity=2)
