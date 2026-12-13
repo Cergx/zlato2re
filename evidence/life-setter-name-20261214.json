@@ -1,0 +1,7 @@
+{
+  "title": "FUN_14019674 name bound: dispatcher string at RVA 0x917c8 = 'LIFE' (section-mapped file bytes)",
+  "date": "2026-12-14",
+  "sources": "Offline PE parse of authoritative Server.dll (runs/_pe_strings.py): .data1 VA 0x8c000 raw 0x80000; RVA 0x917c0='ENERGY', 0x917c8='LIFE', 0x917e0='PERCEPTION', 0x917f4='DEXTERITY', 0x91800='CONSTITUTION', 0x91810='STRENGTH', 0x91824='INTELLIGENCE', 0x91834='REPUTATION'",
+  "finding": "Supersedes 'probable' in evidence/training-dispatcher-map-20261214.json: the FUN_14019674 branch of FUN_140409d4 is keyed by literal command name LIFE. FUN_14019674 semantics (direct actor LIFE write vs clamped setter) not decompiled — name only bound",
+  "status": "PROVEN_OFFLINE (name). OPEN minor: FUN_14019674 body semantics"
+}
