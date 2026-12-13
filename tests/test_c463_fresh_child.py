@@ -15,7 +15,7 @@ class C463FreshChildTest(unittest.TestCase):
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
         env = dict(os.environ, ZLATO2RE_TK_UI='1',
                    ZLATO2RE_JOURNEY_AUDIO='0',
-                   ZLATO2RE_EXPECT_SESSION='01a11dde-38fe-7171-beb2-a6b56a148bee')
+                   ZLATO2RE_EXPECT_SESSION=json.load(open(os.path.join(ROOT, 'runs', 'opencode-control', 'owner.json'), encoding='utf-8'))['session_id'])
         child = subprocess.run(
             [sys.executable, os.path.join('tests', 'c463_fresh_child.py'),
              SAVED, OUT],

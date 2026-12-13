@@ -48,7 +48,7 @@ class C469ResumeTest(unittest.TestCase):
     def test_fresh_resume_repeat(self):
         env = dict(os.environ, ZLATO2RE_TK_UI='1',
                    ZLATO2RE_JOURNEY_AUDIO='0',
-                   ZLATO2RE_EXPECT_SESSION='01a11dde-38fe-7171-beb2-a6b56a148bee')
+                   ZLATO2RE_EXPECT_SESSION=json.load(open(os.path.join(ROOT, 'runs', 'opencode-control', 'owner.json'), encoding='utf-8'))['session_id'])
         broken = json.load(open(PENDING, encoding='utf-8'))
         broken['continuation']['person_id'] = 'L3_2.P7_Other'
         bad = os.path.join(ROOT, 'runs', 'iteration2615-c469',
