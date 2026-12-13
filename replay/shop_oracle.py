@@ -1,12 +1,8 @@
-"""Shop price oracle for the Gryn live trip, headless port.
+"""Packaged base prices for Gryn's level-one weapon candidates.
 
-Joins inv008 lv1-reachable weapon rows (min_level <= 1, Vertas lv1)
-to uid (item_labels) to .itm price (item_stats): 51 rows. The live
-trip confirms panel price == oracle price per item (markup unknown,
-expected 1.0x). Candidate formula inputs (all unconfirmed; no trade
-skill among the 16 SKILL_*): level bands, REPUTATION, fame, luck.
-Stock presence is RNG (chance 50), so absence proves nothing; only
-shown prices confirm.
+Joins the authored inventory list to item templates. It does not read the
+merchant's current stock or quote a trade; native valuation uses live item
+and hero fields that are not supplied by this list.
 """
 from __future__ import annotations
 
@@ -18,7 +14,7 @@ WEAPON_PREFIXES = ('SWR', 'BOW', 'AXE', 'SPR', 'CLU', 'DAG', 'ARW', 'BLT')
 
 
 def gryn_lv1_oracle() -> list[dict]:
-    """lv1 weapon rows with uid + oracle price, sorted by tech."""
+    """Return candidate weapon rows with template base prices, sorted by tech."""
     stock = load_merchant_stock('inv008_weapon_trader')
     labels = load_item_labels()
     by_tech = {entry['tech']: uid for uid, entry in labels.items()}
@@ -31,7 +27,7 @@ def gryn_lv1_oracle() -> list[dict]:
             continue
         uid = by_tech.get(tech)
         oracle.append({'tech': tech, 'uid': uid,
-                       'price': load_item_stats(uid)['price'],
+                       'base_price': load_item_stats(uid)['price'],
                        'qty': (row['nums']['min_qty'],
                                row['nums']['max_qty'])})
     return sorted(oracle, key=lambda entry: entry['tech'])

@@ -1,47 +1,27 @@
-"""Hero inventory (uid, amount) list from BT_HERO, headless port.
-
-Layout (10/10 saves): item records are 49 dwords (196 bytes), starting
-at dword 510; the uid sits at record+0, the amount at record+2. Money
-(uid 812) is always record 0. The walk stops at the first uid outside
-1..1847. Amounts grounded: fresh money 1000 matches hero_items.inv,
-plus 12 sane stack sizes (quest x1, arrows x50, food x3).
-record+1 is a per-hero constant (Vertas 39, Cergx 2; owner-ish,
-parked); record+3 is 100 everywhere (parked). Worn equipment lives
-elsewhere. Labels join via replay/item_labels.
-"""
+"""Saved item references from the BT_HERO root actor's +0x10 owner."""
 from __future__ import annotations
 
-import struct
+from replay.save_reader import load_hero_wallet
 
-RECORD_DWORDS = 49
-FIRST_RECORD = 510
 MAX_UID = 1848
 
 
-def inventory_uids(hero: bytes) -> list[int]:
-    """Walk the record stride; return the uid of each valid record."""
-    return [uid for uid, _amount in inventory_items(hero)]
+def inventory_uids(world: bytes) -> list[int]:
+    """Return recognized item references from the saved root owner wallet."""
+    return [uid for uid, _amount in inventory_items(world)]
 
 
-def inventory_items(hero: bytes, start: int = FIRST_RECORD,
-                    ) -> list[tuple[int, int]]:
-    """Walk the record stride from `start`; (uid, amount) per record.
+def inventory_items(world: bytes) -> list[tuple[int, int]]:
+    """Return (UID, amount) rows from the saved root actor's +0x10 wallet.
 
-    Hero blocks repeat every 500 dwords (Cergx 510, Zemfira 1010 in
-    slot1); block 2+ validity is NOT guaranteed (slot4 block2 is
-    other data), so callers pass start explicitly per hero.
+    `world` is the decompressed save world containing its exactly framed
+    BT_HERO chunk. The native wallet reader follows the stored item count and
+    variable-sized extra records; a fixed 49-dword stride desynchronizes when
+    an item has extras. Only references in the loaded item-label UID range are
+    returned.
     """
-    found = []
-    index = start
-    n = len(hero) // 4
-    while index + 2 < n:
-        uid = struct.unpack_from('<i', hero, index * 4)[0]
-        if not 1 <= uid < MAX_UID:
-            break
-        amount = struct.unpack_from('<i', hero, (index + 2) * 4)[0]
-        if amount < 0:
-            raise ValueError('negative amount %d at record dword %d'
-                             % (amount, index))
-        found.append((uid, amount))
-        index += RECORD_DWORDS
-    return found
+    return [
+        (item.item_reference, item.amount)
+        for item in load_hero_wallet(world).items
+        if 1 <= item.item_reference < MAX_UID
+    ]

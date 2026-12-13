@@ -1,4 +1,4 @@
-"""Hero inventory uid-walk tests (row 22)."""
+"""Saved hero-wallet UID tests (board row 22)."""
 import sys
 import unittest
 from pathlib import Path
@@ -9,58 +9,40 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
         sys.path.insert(0, entry)
 
 from save_reader import load_world
-from replay.hero_items import inventory_uids
+from replay.hero_items import inventory_items, inventory_uids
 from replay.item_labels import load_item_labels
 
 
-def _hero(slot):
+def _world(slot):
     path = (ROOT / 'runtime' / 'disposable' / 'work' / 'game' / 'Saves'
             / slot)
-    world = load_world(path.read_bytes())[1]
-    start = world.find(b'BT_HERO ')
-    return world[start:world.find(b'BT_', start + 8)]
+    return load_world(path.read_bytes())[1]
 
 
 class HeroItemsTest(unittest.TestCase):
     def test_vertas_two_records(self):
-        self.assertEqual(inventory_uids(_hero('slot0.sav')), [812, 1019])
+        world = _world('slot0.sav')
+        self.assertEqual(inventory_items(world), [(812, 1000), (1019, 1)])
+        self.assertEqual(inventory_uids(world), [812, 1019])
 
-    def test_cergx_ten_records(self):
-        self.assertEqual(inventory_uids(_hero('slot1.sav')),
-                         [812, 920, 1035, 1507, 919, 407, 439, 1028, 1029,
-                          938])
+    def test_cergx_variable_extra_records(self):
+        items = inventory_items(_world('slot1.sav'))
+        self.assertEqual(len(items), 124)
+        self.assertEqual(items[:11], [
+            (812, 64846), (920, 50), (1035, 1), (1507, 1), (919, 50),
+            (407, 3), (439, 3), (1028, 1), (1029, 1), (938, 1),
+            (1068, 1),
+        ])
+        self.assertEqual(inventory_uids(_world('slot1.sav'))[10], 1068)
 
-    def test_slot2_stops_at_zero(self):
-        self.assertEqual(inventory_uids(_hero('slot2.sav')), [812, 414, 16])
-
-    def test_vertas_amounts(self):
-        from replay.hero_items import inventory_items
-        self.assertEqual(inventory_items(_hero('slot0.sav')),
-                         [(812, 1000), (1019, 1)])
-
-    def test_cergx_amounts(self):
-        from replay.hero_items import inventory_items
-        items = dict(inventory_items(_hero('slot1.sav')))
-        self.assertEqual(items[812], 64846)
-        self.assertEqual(items[920], 50)
-        self.assertEqual(items[919], 50)
-        self.assertEqual(items[407], 3)
-        self.assertEqual(items[938], 1)
-
-    def test_zemfira_block(self):
-        from replay.hero_items import inventory_items
-        self.assertEqual(inventory_items(_hero('slot1.sav'), start=1010),
-                         [(1068, 1), (924, 50), (438, 1), (1486, 1),
-                          (46, 1)])
-
-    def test_slot4_block2_refused(self):
-        from replay.hero_items import inventory_items
-        with self.assertRaises(ValueError):
-            inventory_items(_hero('slot4.sav'), start=1010)
+    def test_slot2_variable_extra_records(self):
+        items = inventory_items(_world('slot2.sav'))
+        self.assertEqual(len(items), 79)
+        self.assertEqual(items[:3], [(812, 19964), (414, 1), (412, 2)])
 
     def test_money_always_first(self):
         for slot in ('slot%d.sav' % n for n in range(10)):
-            self.assertEqual(inventory_uids(_hero(slot))[0], 812)
+            self.assertEqual(inventory_uids(_world(slot))[0], 812)
 
     def test_labels_join(self):
         labels = load_item_labels()

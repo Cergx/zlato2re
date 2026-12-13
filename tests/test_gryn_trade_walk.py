@@ -27,14 +27,13 @@ MEMBER = 'scripts\\dialogs\\l1_1\\l1_2.p388_kojemyaka.d388.age.cs'
 VITALS = {'EXPERIENCE': 300, 'MAXIMUM LIFE': 21, 'LIFE': 21, 'ENERGY': 21}
 
 
-def _world():
-    base = os.fspath(resolve_host_path('authoritative_zlato2'))
-    return load_world(open(os.path.join(base, 'Saves', 'slot0.sav'),
-                           'rb').read())[1]
+def _world(slot='slot0'):
+    path = resolve_host_path('authoritative_zlato2') / 'Saves' / (slot + '.sav')
+    return load_world(path.read_bytes())[1]
 
 
-def _inputs(pak_scripts, sdb_pak):
-    world = _world()
+def _inputs(pak_scripts, sdb_pak, slot='slot0'):
+    world = _world(slot)
     start = world.find(b'BT_VARS')
     rows = load_vars_full(world[start:world.find(b'BT_', start + 8)])
     nodes = read_cs(pak_scripts.read(MEMBER))['nodes']
@@ -71,6 +70,19 @@ class GrynTradeWalkTest(unittest.TestCase):
                                     'l1_2', position=(238, 266))
         self.assertEqual(entry['display_name'], 'Кузнец Грын')
         self.assertEqual(entry['dialogue_member'], MEMBER)
+
+    def test_slot8_opening_matches_native_keyboard_order(self):
+        nodes, params, counts, state = _inputs(self.pak_scripts, self.sdb_pak,
+                                               slot='slot8')
+        # The saved LastPhrase/LastAnswer are from Kotar. Gryn starts afresh.
+        self.assertEqual((state['LastPhrase'], state['LastAnswer']), (15151, 13699))
+        for answer in (-1, 0):
+            with self.subTest(entry_answer=answer):
+                page = _answer(nodes, params, counts, state, 0, answer)
+                self.assertEqual(page['phrase_key'], 2195)
+                self.assertEqual(tuple(page['reply_keys']), (2196, 16308, 5945))
+                self.assertEqual(self.texts[page['reply_keys'][2]],
+                                 'Я хочу посмотреть на твои изделия.')
 
     def test_trade_ask_leads_to_5946(self):
         page = _answer(self.nodes, self.params, self.counts,

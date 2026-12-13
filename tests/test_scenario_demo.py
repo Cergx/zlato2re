@@ -19,7 +19,11 @@ class ScenarioDemoTest(unittest.TestCase):
         self.assertTrue(demo['bow'])
         self.assertTrue(demo['arrows'])
         self.assertTrue(demo['victory'])
-        self.assertEqual(demo['loot_arrows'], 80)
+        self.assertEqual(demo['arrows_before'], 50)
+        self.assertGreater(demo['arrows_spent'], 0)
+        self.assertGreaterEqual(demo['arrows_remaining'], 0)
+        self.assertEqual(demo['arrows_before'],
+                         demo['arrows_spent'] + demo['arrows_remaining'])
         self.assertEqual(demo['xp'], 40.0)
         self.assertEqual(demo['level'], 1)
         self.assertEqual(demo['xp_next'], 60)
@@ -29,7 +33,10 @@ class ScenarioDemoTest(unittest.TestCase):
         self.assertEqual(demo['gw'], 4.0)
         self.assertTrue(demo['bow'])
         self.assertFalse(demo['victory'])
-        self.assertEqual(demo['loot_arrows'], 50)
+        self.assertEqual(demo['arrows_before'], 50)
+        self.assertGreaterEqual(demo['arrows_remaining'], 0)
+        self.assertEqual(demo['arrows_before'],
+                         demo['arrows_spent'] + demo['arrows_remaining'])
 
     def test_trip_plan(self):
         demo = play_demo(seed=1)
@@ -49,11 +56,18 @@ class ScenarioDemoTest(unittest.TestCase):
                           (2900, 850), (2400, 1200), (1900, 1400),
                           (1450, 1750), (1200, 2300), (950, 2650),
                           (700, 2900)])
+        self.assertEqual(demo['knife_base_price'], 5)
+        self.assertNotIn('knife_price', demo)
 
     def test_rest_and_craft(self):
         demo = play_demo(seed=1)
-        self.assertEqual(demo['rested'], (0, 13, True))
+        self.assertEqual(demo['rested'], (22, 5, False))
         self.assertEqual(demo['days'], 488)
+        self.assertEqual(demo['craftable'], 0)
+
+    def test_projects_selected_rest_without_changing_crafting(self):
+        demo = play_demo(seed=1, rest_hours=24)
+        self.assertEqual(demo['rested'], (21, 5, True))
         self.assertEqual(demo['craftable'], 0)
 
     def test_journal(self):

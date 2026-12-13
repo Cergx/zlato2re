@@ -1,4 +1,4 @@
-"""Shop oracle tests (Gryn live trip checklist)."""
+"""Packaged template price checks for Gryn's weapon candidates."""
 import sys
 import unittest
 from pathlib import Path
@@ -22,27 +22,23 @@ class ShopOracleTest(unittest.TestCase):
 
     def test_knife_spot(self):
         row = self.by_tech['SWR_3_1_1']
-        self.assertEqual((row['uid'], row['price']), (620, 5))
+        self.assertEqual((row['uid'], row['base_price']), (620, 5))
 
     def test_ammo_one_coin(self):
         for tech in ('ARW_1_0_2', 'ARW_1_0_3', 'BLT_1_0_7'):
-            self.assertEqual(self.by_tech[tech]['price'], 1)
+            self.assertEqual(self.by_tech[tech]['base_price'], 1)
 
     def test_club_spot(self):
         row = self.by_tech['CLU_1_3_3']
-        self.assertEqual((row['uid'], row['price']), (824, 15))
-        self.assertEqual(self.by_tech['CLU_1_1_1']['price'], 42)
+        self.assertEqual((row['uid'], row['base_price']), (824, 15))
+        self.assertEqual(self.by_tech['CLU_1_1_1']['base_price'], 42)
 
     def test_bow_spot(self):
         row = self.by_tech['BOW_1_04_1']
-        self.assertEqual((row['uid'], row['price']), (716, 255))
+        self.assertEqual((row['uid'], row['base_price']), (716, 255))
 
-    def test_neutral_price_equals_base(self):
-        from replay.item_stats import load_item_stats
-        for row in gryn_lv1_oracle():
-            base = load_item_stats(row['uid'])['price']
-            self.assertEqual(row['price'], base,
-                             'uid %d' % row['uid'])
+    def test_excludes_currency_from_weapon_candidates(self):
+        self.assertNotIn('MON_1_0_1', self.by_tech)
 
 
 if __name__ == '__main__':

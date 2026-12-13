@@ -1,15 +1,15 @@
-"""Playable-scenario demo: chain -> trip -> fight -> loot, headless.
+"""Headless scenario projection: chain -> trip plan -> simulated fight.
 
-Wires the confirmed ports into one scripted run: the placed-terminal
-full chain (gw0->4, bow+arrows granted), the l1_3->l1_2 trip plan
-(west exit -> arrival -> Gryn -> oracle prices), then the combat sim
-seeded fight (Ilon vs hero+Zem). Victory loots arrows into the
-chain owner. All inputs are packaged saves + recorded chains; no
-live game, no RNG beyond the sim seed.
+Wires the confirmed ports into one scripted view: the placed-terminal
+full chain (gw0->4, bow+arrows granted), an l1_3->l1_2 route plan,
+nominal rest/calendar/diary metrics, a packaged item base price, and a
+seeded combat simulation. This does not execute travel, trade, combat,
+or loot in the live game. Hero ammunition comes from the post-chain
+inventory; the battle's Zemfira bolt stack remains a simulation input.
 """
 from __future__ import annotations
 
-import dataclasses
+import argparse
 import sys
 from pathlib import Path
 
@@ -20,18 +20,17 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
 
 from automation.host_paths import resolve_host_path
 from replay.chain_runner import play_weapon_chain
-from replay.combat_sim import simulate_battle
+from replay.combat_sim import ARROW_UIDS, simulate_battle
 from replay.date_epoch import days_from_beginning
 from replay.diary_blocks import diary_chunk, logical_records, walk_blocks
 from replay.hero_record import read_hero_sheet
 from replay.recipes import load_recipes
-from replay.rest_advance import advance_rest
+from replay.rest_advance import REST_HOUR_CHOICES, advance_rest
 from replay.shop_oracle import gryn_lv1_oracle
 from replay.spellbook import known_spells
 from replay.xp_level import level_threshold, xp_to_level
 from save_reader import load_world
 
-LOOT_ARROWS = 30  # [INFERENCE] victory loot size; native loot unobserved.
 
 TRIP = {'exit': ('tg_exit_L1_2.scr', (-1, 2933)),
         'arrival': ('L1_2_e_L1_3', (309, 51)),
@@ -55,13 +54,15 @@ TRIP_TEMPLE = [(3408, 612), (3265, 680), (3100, 780), (2900, 850),
 
 
 def _cergx_sheet():
-    buf = open(str(resolve_host_path('authoritative_zlato2') / 'Saves'
-                   / 'slot1.sav'), 'rb').read()
+    path = resolve_host_path('authoritative_zlato2') / 'Saves' / 'slot1.sav'
+    with open(path, 'rb') as stream:
+        buf = stream.read()
     return read_hero_sheet(load_world(buf)[1])
 
 
-def play_demo(seed: int = 1) -> dict:
-    """Chain then fight; returns {gw, bow, arrows, victory, rounds}."""
+def play_demo(seed: int = 1, *, rest_hours: int = 1) -> dict:
+    """Chain then simulate a fight; project the selected rest duration."""
+    rested = advance_rest(21, 5, hours=rest_hours)
     xp = []
     session = play_weapon_chain(sink=xp.append)
     xp_total = sum(cmd.get('amount', 0) for view in xp
@@ -72,19 +73,18 @@ def play_demo(seed: int = 1) -> dict:
     xp_next = level_threshold(level + 1) - int(xp_total)
     owner = session.hero_owner.current_owner
     items = [(item.item_reference, item.amount) for item in owner.items]
-    fight = simulate_battle(seed=seed)
+    hero_ammo = tuple((ref, amount) for ref, amount in items
+                      if ref in ARROW_UIDS)
+    arrows_before = sum(amount for _, amount in hero_ammo)
+    fight = simulate_battle(seed=seed, hero_ammo=hero_ammo)
     victory = fight['outcome'] == 'victory'
-    arrows = sum(amount for ref, amount in items if ref == 919)
-    if victory:
-        arrow = next(item for item in owner.items
-                     if item.item_reference == 919)
-        owner = dataclasses.replace(
-            owner, items=owner.items + (dataclasses.replace(arrow, amount=LOOT_ARROWS),))
-        arrows = sum(item.amount for item in owner.items
-                     if item.item_reference == 919)
+    # Every non-refused hero shot spends one arrow, even if it misses.
+    arrows_spent = sum(
+        1 for event in fight['events']
+        if event.get('src') == 'hero' and 'refused' not in event)
+    arrows_remaining = arrows_before - arrows_spent
     oracle = gryn_lv1_oracle()
     knife = next(row for row in oracle if row['uid'] == 620)
-    rested = advance_rest(21, 5)
     days = days_from_beginning(1125, 9, 11)
     owned = {ref for ref, _ in items}
     craftable = sum(1 for recipe in load_recipes().values()
@@ -101,7 +101,7 @@ def play_demo(seed: int = 1) -> dict:
             'trip_px': dict(TRIP_PX),
             'trip_lane': list(TRIP_LANE),
             'trip_temple': list(TRIP_TEMPLE),
-            'knife_price': knife['price'],
+            'knife_base_price': knife['base_price'],
             'rested': rested,
             'days': days,
             'craftable': craftable,
@@ -111,8 +111,13 @@ def play_demo(seed: int = 1) -> dict:
             'spells': [s['tech'] for s in known_spells(_cergx_sheet())],
             'victory': victory,
             'rounds': fight['rounds'],
-            'loot_arrows': arrows}
+            'arrows_before': arrows_before,
+            'arrows_spent': arrows_spent,
+            'arrows_remaining': arrows_remaining}
 
 
 if __name__ == '__main__':
-    print(play_demo())
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--rest-hours', type=int, choices=REST_HOUR_CHOICES,
+                        default=1, help='hours to project from the rest panel')
+    print(play_demo(rest_hours=parser.parse_args().rest_hours))
