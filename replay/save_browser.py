@@ -9,6 +9,11 @@ from save_reader import SavError, load, load_header, load_info_area_key
 
 _SLOT_RE = re.compile(r"slot([0-9]+)\.sav\Z", re.IGNORECASE)
 
+# Per-file SaveSlot memo for the pure-read path (no baseline/capture/retry):
+# keyed by (path, size, mtime_ns) so any rewrite invalidates. Summaries are
+# immutable NamedTuples, safe to share across calls in one process.
+_SLOT_SUMMARY_CACHE = {}
+
 
 class SaveSlot(NamedTuple):
     number: int
@@ -130,6 +135,18 @@ def configured_save_slots(save_dir=None, *, baseline_dir=None,
     for number, path in sorted(paths, key=lambda item: (item[0], item[1].name)):
         baseline_path = (Path(baseline_dir) / path.name
                          if baseline_dir is not None else None)
+        cache_key = None
+        if (baseline_dir is None and capture_point is None
+                and retry_seconds == 0):
+            try:
+                stat = path.stat()
+                cache_key = (str(path), stat.st_size, stat.st_mtime_ns)
+            except OSError:
+                cache_key = None
+            if (cache_key is not None
+                    and cache_key in _SLOT_SUMMARY_CACHE):
+                summaries.append(_SLOT_SUMMARY_CACHE[cache_key])
+                continue
         data = _capture_bytes(path, baseline_path, capture_point, retry_seconds)
         try:
             (world_tag, world), records = load(data)
@@ -159,10 +176,15 @@ def configured_save_slots(save_dir=None, *, baseline_dir=None,
         except SavError as exc:
             raise SavError('%s has no usable header row fields: %s'
                            % (path.name, exc)) from exc
-        summaries.append(SaveSlot(
+        slot = SaveSlot(
             number, path.name, world_tag.decode('ascii'), tuple(names),
             area_key, user_name, caption,
             header.row_tag.rstrip(b'\0').decode('ascii'),
             (header.year, header.month, header.day,
-             header.hour, header.minute, header.second)))
+             header.hour, header.minute, header.second))
+        summaries.append(slot)
+        if cache_key is not None:
+            if len(_SLOT_SUMMARY_CACHE) >= 64:
+                _SLOT_SUMMARY_CACHE.clear()
+            _SLOT_SUMMARY_CACHE[cache_key] = slot
     return tuple(summaries)
