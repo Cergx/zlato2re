@@ -1,0 +1,14 @@
+{
+  "title": "Provider DAT_14088e14 identified: 0x48B timer+block object, vtable 0x14092b98; slot +0x18 = 8-dword block getter with [1]/[2] increments",
+  "date": "2026-12-13",
+  "sources": "Verified Ghidra srv_p3 runs (status passed, positive control true): runs/prov88e14-20261213 (GlobalDataRefs 0x14088e14: 69 refs, writes only FUN_1402fdc0 init + FUN_14030278 teardown), runs/provctor-20261213 (FUN_1405bfdc ctor body 1405bfdc-1405c034), runs/prov18-20261213 (FUN_1405bb84 body 1405bb84-1405bbc3). Vtable slots read directly from Server.dll (C:/re/zlato2game/Server.dll) via PE section map (.data1). Init alloc read from runs/calcinit-20261213/decomp.txt (alloc 0x48 + FUN_1405bfdc at FUN_1402fdc0 lines 106-114)",
+  "object": "Alloc 0x48 bytes in FUN_1402fdc0, ctor FUN_1405bfdc: vptr = &PTR_LAB_14092b98 (0x14092b98); +0x8 = 1.0f (0x3f800000 time scale); +0xc = timeGetTime() tick stamp; +0x38 = 1, +0x3c = 1; +0x10..+0x2c zeroed (its 8-dword block); +0x14..+0x1c etc zero. A combined clock + global-block provider singleton",
+  "vtable_census_0x14092b98": {
+    "+0x00": "0x1405b38c", "+0x04": "0x1405b278", "+0x08": "0x1405b490", "+0x0c": "0x1405bb0c (float time getter; FUN_1405719c line 100 calls (*DAT_14088e14+0xc)() for elapsed)",
+    "+0x10": "0x1405c084", "+0x14": "0x1405c068", "+0x18": "0x1405bb84 (8-dword block getter, below)", "+0x1c": "0x1405bbc4 (called in FUN_1402fdc0 init line 169 with &local_34)",
+    "+0x20": "0x1405bc84", "+0x24": "0x1405bfb8", "+0x28": "0x1405c040 (called in init line 170)", "+0x2c": "0x1405b11c",
+    "+0x30": "0x1405aff0", "+0x34": "0x1405b098"
+  },
+  "slot18_FUN_1405bb84": "Copy provider fields +0x10,+0x14,+0x18,+0x1c,+0x20,+0x24,+0x28,+0x2c into out[0..7]; then out[2] += 1; out[1] += 1. Returns the provider's global 8-dword block with indices 1 and 2 raised by one. Consumers: FUN_14057a2c (fills local_24[8] then installs into actor vectors +0xf5c/+0xf7c on zero-crossing activation), root serializer FUN_14031b64 BT_INFO block (0x20 bytes via FUN_1400127c). So the actor +0xf5c-family vectors are seeded from THIS provider block (with the [1]/[2] bumps), not computed per-actor",
+  "status": "PROVEN_STATIC (verified dumps + direct slot reads). OPEN: semantic names of block indices 0..7 and reason for [1]/[2] increments (permanent-bonus slots?); per-vector naming (which actor vector gets which provider-derived block) still open"
+}
