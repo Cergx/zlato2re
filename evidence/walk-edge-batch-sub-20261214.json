@@ -1,0 +1,8 @@
+{
+  "title": "Batch sublevel walk admissions: 14 legs (l7_1 x3, l7_2 x5, l12_2 x3+reverse, l12_3 x2); exclusions recorded",
+  "date": "2026-12-14",
+  "changes": "replay/placed_terminal.py: WALK_EDGE_DESTINATIONS +14 edges; table-driven sub_active branch (7 legs: assets 2/11/10/8/17/13/14 with single assert) alongside stored-cell legs. tests/test_walk_edge_batch_sub.py (2 tests, 14 drive subTests) + FLOORS 2",
+  "census": "Offline census (goal center blocked?, domain asset, anchors unblocked/total): stored-cell OK legs l7_1_2(asset4,3/3), l7_2_1(3,7/7), l7_2_5(9,5/5), l7_2_2(27,5/5), l12_2_4(15,4/4), l12_2_3(16,4/4), l12_3_1(13,21/21); active legs after BFS no-route: l7_2_9(2,8/8), l7_2_3(11,7/7), l7_2_10(10,6/6), l7_2_4(8,8/8), l12_2_1(17,5/5), l12_2->l12_1(13,188/248), l12_3_2(14,5/5). Excluded: l12_3->l12_2_2 (center blocked, 0/11 anchors free); l10_1_4->l10_2 and l10_1_1->l10_1 (exit_source_goal KeyError, no TDSC — targets remain destination-supported but undrivable)",
+  "verification": "After last edit: tests.test_walk_edge_batch_sub 2/2 OK (14 drives exact targets); regression l7_chain+l123+c474 OK (7 tests one run)",
+  "status": "PROVEN_LIVE_TERMINAL (14 legs) + NEGATIVES_RECORDED (3 exclusions)"
+}

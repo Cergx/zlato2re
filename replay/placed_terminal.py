@@ -137,9 +137,23 @@ WALK_EDGE_DESTINATIONS = {
     ('l6_1', 'tg_exit_L6_2.scr', 'l6_2'),
     ('l7_1', 'tg_exit_L7_2.scr', 'l7_2'),
     ('l7_2', 'tg_exit_L7_1.scr', 'l7_1'),
+    ('l7_1', 'tg_exit_L7_2_9.scr', 'l7_2_9'),
+    ('l7_1', 'tg_exit_L7_1_2.scr', 'l7_1_2'),
+    ('l7_1', 'tg_exit_L7_2_1.scr', 'l7_2_1'),
+    ('l7_2', 'tg_exit_L7_2_3.scr', 'l7_2_3'),
+    ('l7_2', 'tg_exit_L7_2_10.scr', 'l7_2_10'),
+    ('l7_2', 'tg_exit_L7_2_4.scr', 'l7_2_4'),
+    ('l7_2', 'tg_exit_L7_2_5.scr', 'l7_2_5'),
+    ('l7_2', 'tg_exit_L7_2_2.scr', 'l7_2_2'),
     ('l12_1', 'tg_exit_L12_2.scr', 'l12_2'),
     ('l12_2', 'tg_exit_L12_3.scr', 'l12_3'),
     ('l12_3', 'tg_exit_L12_2.scr', 'l12_2'),
+    ('l12_2', 'tg_exit_L12_2_4.scr', 'l12_2_4'),
+    ('l12_2', 'tg_exit_L12_2_1.scr', 'l12_2_1'),
+    ('l12_2', 'tg_exit_L12_2_3.scr', 'l12_2_3'),
+    ('l12_2', 'tg_exit_L12_1.scr', 'l12_1'),
+    ('l12_3', 'tg_exit_L12_3_1.scr', 'l12_3_1'),
+    ('l12_3', 'tg_exit_L12_3_2.scr', 'l12_3_2'),
 }
 
 
@@ -4700,12 +4714,26 @@ class PlacedTerminalSession(PlacedSession):
         l42_l423_edge = (self.level.casefold() == 'l4_2'
                          and script_name == 'tg_exit_L4_2_3.scr'
                          and edge.target_level == 'L4_2_3')
+        sub_active = (
+            ('l7_1', 'tg_exit_L7_2_9.scr', 'L7_2_9', 2),
+            ('l7_2', 'tg_exit_L7_2_3.scr', 'L7_2_3', 11),
+            ('l7_2', 'tg_exit_L7_2_10.scr', 'L7_2_10', 10),
+            ('l7_2', 'tg_exit_L7_2_4.scr', 'L7_2_4', 8),
+            ('l12_2', 'tg_exit_L12_2_1.scr', 'L12_2_1', 17),
+            ('l12_2', 'tg_exit_L12_1.scr', 'L12_1', 13),
+            ('l12_3', 'tg_exit_L12_3_2.scr', 'L12_3_2', 14),
+        )
+        sub_edge = next((asset for lvl, scr, tgt, asset in sub_active
+                         if self.level.casefold() == lvl
+                         and script_name == scr
+                         and edge.target_level == tgt), None)
         active_edge = (cave_edge or p344_edge or l31_l33_edge
                        or l33_return or l38_edge or l33_l32_edge
                        or l122_l123_edge or l42_l41_edge
                        or l101_l105_edge or l105_l212_edge
                        or l102_l101_edge or l71_l72_edge
-                       or l42_l421_edge or l42_l423_edge)
+                       or l42_l421_edge or l42_l423_edge
+                       or sub_edge is not None)
         if not active_edge and self.walker.blocked(*center):
             raise PlacedSessionRefused(
                 'source exit goal cell %s (stored %s) is blocked under the port '
@@ -4749,6 +4777,9 @@ class PlacedTerminalSession(PlacedSession):
             if l42_l423_edge and domain['asset_index'] != 16:
                 raise PlacedSessionRefused(
                     'L4_2_3 exit is not packaged trigger_16')
+            if sub_edge is not None and domain['asset_index'] != sub_edge:
+                raise PlacedSessionRefused(
+                    'sublevel exit is not packaged trigger_%d' % sub_edge)
             active = active_trigger_anchors(
                 self.levels, self.level, script_name,
                 domain['representative_point'],
