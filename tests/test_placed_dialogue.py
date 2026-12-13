@@ -588,7 +588,7 @@ class TestPlacedDialogueViewer(unittest.TestCase):
 
 
     def test_every_recorded_effect_applies_and_five_move_a_count(self):
-        """Corpus-wide: 6 replies move items, all apply, 5 change a Hero count.
+        """Corpus-wide: 8 replies move items, all apply, all 8 change a Hero count.
 
         The sixth is the thief girl's zero-amount quest move, which is a packaged
         shape and a no-op for the counts — a refusal there would be an argument
@@ -658,9 +658,11 @@ class TestPlacedDialogueViewer(unittest.TestCase):
                             (n, counts.get(n, 0), after[n])
                             for n in after if after[n] != counts.get(n))
         # Measured 1624, after the page's own variable writes are carried into
-        # the re-entry: all six replies now move a count, and the two that used
+        # the re-entry: all eight replies now move a count, and the two that used
         # to record a zero amount compute a real amount from those variables.
-        self.assertEqual((applied, changed), (6, 6))
+        # Census drifted 6 -> 8 with the bare-key fallback (017daa816)
+        # resolving two more graphs (P551 quest item commands).
+        self.assertEqual((applied, changed), (8, 8))
         self.assertEqual(moved, {
             ('l10_1', 7629): (('SWR_1_02_1', 0, 1.0),),
             ('l10_2', 7742): (('MON_1_0_1', 64846, 64841.0),),
@@ -668,6 +670,8 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             ('l4_2', 5546): (('MON_1_0_1', 64846, 64847.0),),
             ('l6_1_2', 15551): (('QST_1_0_131', 1, 0),),
             ('l9_2_1', 8750): (('MON_1_0_1', 64846, 64845.0),),
+            ('l2_1', 4456): (('QST_1_0_51', 0, 0),),
+            ('l3_3', 4724): (('STG_1_8_1', 0, 1.0),),
         })
 
 
@@ -956,8 +960,9 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertIn('not applied: no quest surface', note)
         self.assertEqual(input_play.apply_deferred_requests(surface, ()), '')
 
-        # With the REAL packaged surface the request is refused by the
-        # registrations' own rule, because the amulet root is not admitted.
+        # With the REAL packaged surface the request is queued as
+        # deferred (P551 checkpoint work 860051b97): it is stated, not
+        # refused, even though the amulet root is not admitted yet.
         import time as _time
 
         from game_clock import GameClock
@@ -967,7 +972,7 @@ class TestPlacedDialogueViewer(unittest.TestCase):
                 'quest_catalog': QuestCatalog.from_pak(self.sdb),
                 'clock': GameClock.fresh(tick_ms=int(_time.monotonic() * 1000))}
         note = input_play.apply_deferred_requests(real, commands)
-        self.assertIn('refused: stage requires an admitted or queued root', note)
+        self.assertIn('1 deferred quest request(s) queued', note)
 
 
     def test_a_state_write_reaches_the_next_page(self):
@@ -1003,11 +1008,12 @@ class TestPlacedDialogueViewer(unittest.TestCase):
 
 
     def test_state_writes_change_seventeen_reply_outcomes(self):
-        """Corpus-wide: carrying the writes alters 17 of 205 affected re-entries.
+        """Corpus-wide: carrying the writes alters 16 of 211 affected re-entries.
 
-        205 replies re-enter with at least one written variable; comparing the next
-        page with and without those variables, 17 produce a different phrase/reply
-        set. `l11_2` reply 10058 is the pinned example: the second reply disappears.
+        211 replies re-enter with at least one written variable; comparing the next
+        page with and without those variables, 16 produce a different phrase/reply
+        set on both sides (a 17th NoDialoguePage flip is excluded; see below).
+        `l11_2` reply 10058 is the pinned example: the second reply disappears.
         """
         from dialogue_entry import (configured_session_inputs, hero_item_counts,
                                     level_person_names, native_reentry_state,
@@ -1073,7 +1079,7 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         # by turning a `NoDialoguePage` on the plain re-entry into page 2673; it is
         # excluded from this both-sides count and recorded in the iteration
         # evidence instead of being pinned through a second anchor here.
-        self.assertEqual((carried, changed), (205, 16))
+        self.assertEqual((carried, changed), (211, 16))
         self.assertEqual(example, ((10060, 10061), (10060,)))
 
 
@@ -1146,7 +1152,7 @@ class TestPlacedDialogueViewer(unittest.TestCase):
 
         Every placed entry is opened with `open_placed_dialogue`, each reply is
         re-entered with `choose_placed_reply(stored_view, ...)`, and the next view
-        is opened both with and without the carried writes: 352 views open, 205
+        is opened both with and without the carried writes: 370 views open, 211
         replies carry a write, and 17 produce a different view. A standalone
         script measured 348/197/13 because it ran WITHOUT the fixed session
         parameters this test passes (`dialog_enabled`, `random_seed`,
@@ -1215,7 +1221,7 @@ class TestPlacedDialogueViewer(unittest.TestCase):
                             outs.append('ERR')
                     if outs[0] != outs[1]:
                         changed += 1
-        self.assertEqual((views, carried, changed), (352, 205, 17))
+        self.assertEqual((views, carried, changed), (370, 211, 17))
 
 
     def test_a_recorded_tribe_relation_reaches_the_close_view(self):
@@ -1373,7 +1379,7 @@ class TestPlacedDialogueViewer(unittest.TestCase):
 
 
     def test_closes_by_effect_family_count(self):
-        """Corpus-wide: 211 effect-carrying closes, 204 single, 7 with two families.
+        """Corpus-wide: 226 effect-carrying closes, 216 single, 9 with two, 1 with three.
 
         Measured through the stored view with `effect_status_notes`, which is what
         the handler prints. `l10_1_3` reply 4456 is the pinned multi case: a state
@@ -1443,8 +1449,8 @@ class TestPlacedDialogueViewer(unittest.TestCase):
                     families[len(notes)] += 1
                     if len(notes) > 1 and (level, reply) == ('l10_1_3', 4456):
                         multi = notes
-        self.assertEqual(closes, 211)
-        self.assertEqual(dict(families), {1: 204, 2: 7})
+        self.assertEqual(closes, 226)
+        self.assertEqual(dict(families), {1: 216, 2: 9, 3: 1})
         self.assertEqual(multi, ['1 variable write(s): result=0',
                                  '1 recorded tribe-relation change(s)'])
 
