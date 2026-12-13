@@ -1,0 +1,8 @@
+{
+  "title": "Pool-max formulas decomposed: stat getters (mod6/+0x50/+0x16c, mod7/+0x54/+0x170, mod10/+0x60/+0x17c, mod11/+0x64/+0x180), level getter curve, settings cap shared",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 runs runs/subget-14d678-20261214, runs/subget-14d61-20261214, runs/subget-14cbc-20261214, runs/subget2-14d4c-20261214, runs/subget2-14d3d8-20261214 (all passed+posctrl)",
+  "getters": "Pattern (all): select actor via FUN_14007e20 when param_1 != this+0x14; value = FUN_14007fb0(float(field), modid) rounded FUN_1400619c; if this+0xc!=0 add bonus field; clamp >=1 and <= *(DAT_1407fb64+0x8c) settings cap. d678: field+0x50 mod6 bonus+0x16c. d610: +0x54 mod7 bonus+0x170. d4c0: +0x60 mod10 bonus+0x17c, +2 if skill21 (FUN_1400cb64 id 0x15)>9. d3d8: +0x64 mod11 bonus+0x180, +1 if skill21>4. cbc0 (level): from FUN_1400cc84 exp, thresholds triangular (100,300,...) via loop, clamp [1,99]",
+  "formulas": "LIFE-max (FUN_1400c304) = mod22( ((STRg>>1)*3 + CONg*3) * (level*DAT_1408dbd4 + DAT_1408dbd8) ) clamp[1,999]. EP-max (FUN_1400c3b0) = mod23( ((INTg>>1)*3 + WISg*3) * (level*DAT_1408dbdc + DAT_1408dbe0) ) clamp[0,999]. Stat-name assignments (mod6=STR,7=CON,10=INT,11=WIS) PROBABLE by ordering+bonus-bank adjacency (+0x16c STR bank per stat_training); field/mod/bonus/threshold structure PROVEN",
+  "status": "PROVEN_STATIC (structure). PROBABLE (stat names). OPEN minor: scale constants DAT_1408dbd4/d8/dc/e0 values; cc84 exp field identity"
+}
