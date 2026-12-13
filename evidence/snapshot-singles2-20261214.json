@@ -1,0 +1,8 @@
+{
+  "title": "Snapshot singles [0x22..0x25] bound: WIS+skillK+skill17 sums, mods 17/18/13/14, clamp[0,90]",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p runs runs/single2-12227-20261214 (FUN_12020270), runs/single2-1222f8-20261214 (FUN_120202f8), runs/single2-1225-20261214 (FUN_12020050), runs/single2-122d8-20261214 (FUN_120200d8) — complete 22-line bodies, passed+posctrl",
+  "singles": "Shared shape: round(modM(WIS_FUN_12020380 + skillK + skill17)), clamp[0,90]. [0x22] FUN_12020270: K=4 M=0x11. [0x23] FUN_120202f8: K=5 M=0x12. [0x24] FUN_12020050: K=0 M=0xd. [0x25] FUN_120200d8: K=1 M=0xe. Mod ids 13/14/17/18 = derived-check channels over skills 0/1/4/5 with common skill17 term",
+  "finding": "Pattern predicts [0x26]=FUN_12020160 (skill2, mod15) and [0x27]=FUN_120201e8 (skill3, mod16) — to verify next slice. Semantic names (trait checks?) open",
+  "status": "PROVEN_STATIC (formulas)"
+}
