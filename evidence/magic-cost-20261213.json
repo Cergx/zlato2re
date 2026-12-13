@@ -1,0 +1,30 @@
+{
+  "title": "Magic casting: entry layout, AP/EP cost calculators ported, resolver mapped",
+  "date": "2026-12-13",
+  "observable_role": "In combat the action queue prices every action (weapon shot or spell) in AP; casting a spell additionally spends EP. Costs gate whether the queued action proceeds (same affordability pattern as weapon actions). One spell traced end-to-end at the cost/effect-value level: dark_boiling_blood (hero spellbook id 0, slot1 Cergx knows ids {0,1,13}).",
+  "authored_data": "build/native-stage/scripts/magic.scr (97 entries; evidence/native-magic-targeting-flags.json parses flags/costs). dark_boiling_blood: time_apply 1000, aimed_cast 1, type_flags FMT_TARGET_ENEMY, school DARK, base_AP 20, k_AP 0, base_EP 0, k_EP 12, special IDSPEC_HEALTH_CURRENT {base_value -25, k_value 0, flags PERMANENT|RELATIVE}.",
+  "loader": "GoldenLand.exe FUN_00428928 loads scripts\\magic.scr (string VA 0x483340; xrefs at 0x428970 and in FUN_0041d618); per-entry parser FUN_00428cb8 fills a 0x4ccc-byte record: name +0x00, time_apply +0x108, flags +0x10c (enclosed_space bit0, aimed_cast 0x20, rt_mode/play_mode/need_trace bits), type_flags +0x110, radius_damage +0x114, school +0x118 (FUN_004282bc: GOD0 LIGHT1 NATURE2 ELEMENTALS3 SHADOW4 DARK5; string VAs verified in PE), speed_correcting +0x11c, source_y +0x120, destination_y +0x124, base_AP +0x4cb0, k_AP +0x4cb4, base_EP +0x4cb8, k_EP +0x4cbc, specials ptr +0x4cc4 (rows 0x18 bytes via FUN_00429398), count +0x4cc8; five 0x3c6-byte sub-records from magic:%s.mdf files.",
+  "server_mirror": "Server.dll reads the same offsets (fild 0x4cb8/0x4cbc at 0x14009781, 0x4cb0/0x4cb4 at 0x14009940, specials +0x4cc4/+0x4cc8 at 0x14054c1c), so entries are handed to the Server calculator action system.",
+  "cost_calculators": {
+    "scale_FUN_14009ebc": "(intel_getter_1400d4c0 + 2*cb64_type17) * f32(0.01) + 1.0 (x87 fmuls/fadds, extended result)",
+    "ep_FUN_14009768": "trunc(base_EP + k_EP*scale); school skill >=10 -> sarl halving; global mode: flags_f8&0x44 -> *2, &8+LIGHT or &0x80+DARK -> trunc(cost*0.8f); min 1. Rounding is CW-chop fistpl (orl $0xc00 at 0x14009798), NOT round-half-up.",
+    "ap_FUN_14009918": "global off: trunc(base_AP + k_AP*scale), school skill >=15 -> sarl, min 1. Global on: trunc(base_AP + int32(k_AP*intel)*0.1f) (imull first, asm 0x14009985), flags&0x10 -> +7, &0x100 and school!=SHADOW -> +6, min 5, no school discount.",
+    "school_skill_table": "GOD->cb64(0), LIGHT->cb64(2), NATURE->cb64(5), ELEMENTALS->cb64(1), SHADOW->cb64(4), DARK->cb64(3) -- identical pushes in both calculators (asm-verified)",
+    "callers": "FUN_1401a878 (2 sites each), FUN_1401a15c, FUN_140265b4 -- the combat action functions; costs are reachable whenever a spell action is queued/priced.",
+    "constants": "0x1408dab8=0.01f, 0x1408dabc=1.0f, 0x1408dab0=0.8f, 0x1408dab4=0.1f (PE bytes in replay/magic_cost.py)"
+  },
+  "resolver_FUN_140549a0": {
+    "callers": "FUN_14022524 (0x14022674), FUN_14022848 (0x14022a0b, 0x14022c3c)",
+    "resist_gate": "target must be type2 ((actor+0x14 & 0x3e)==2); school immunity getter by school (ccb8/ce08/d000/cd60/cf58/ceb0 attn-resist family), zeroed if type_flags&2; roll FUN_14006288(immunity * f32(0.01) @0x140925d4) != 0 or target+0x5e0+0x244==1 -> fully resisted (result bits 0x800, log event 0xfc via FUN_140528d8)",
+    "specials_loop": "per special row (stride 0x18): value = trunc(base_value + k_value * caster_scale) [row+4, row+8; ids 0x4a-0x4d also trunc(row[0x10]*scale + row[0xc]) as second value, else 0]; FUN_1404f980(this, source, target, &id, value2, &accum) applies the effect; on success FUN_1401792c(target, &id) and timed packing (value2%60)*0x100 + value2/60 when flags&0x38",
+    "dark_boiling_blood_example": "AP 20, EP trunc(12*scale)=13 for Cergx-like intel11/skill17=1 (scale 1.13), special HEALTH_CURRENT value trunc(-25 + 0*scale) = -25 passed to FUN_1404f980 -- the applier's LIFE write itself is NOT traced in this pass"
+  },
+  "port": "replay/magic_cost.py: spell_scale, spell_ep_cost, spell_ap_cost, special_value (explicit inputs). tests/test_magic_cost.py: 13 tests OK, floor 13.",
+  "open": [
+    "FUN_1404f980 effect-applier semantics per IDSPEC id (HEALTH_CURRENT relative/permanent write path) -- next stage for true end-to-end",
+    "resist roll FUN_14006288 exact percent semantics (vs calc_gate.p_roll) and DAT_140925d4=0.01f confirmed",
+    "Client cast command path (vk_staff_current_spell / vk_magicbook_current_spell -> host kind -> action queue) not traced; live cast in disposable not attempted this pass",
+    "special parser FUN_00429398 row fields beyond +0x14 flags (duration fields for ids 0x4a-0x4d) not decoded"
+  ],
+  "artifacts": "runs/levelup-20261213/decomp-exe-428cb8.txt, decomp-exe-428928.txt, decomp-srv-9ebc.txt, decomp-srv-14009768.txt, decomp-srv-14009918.txt, decomp-srv-549a0.txt"
+}
