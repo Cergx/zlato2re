@@ -1,0 +1,8 @@
+{
+  "title": "Snapshot singles bound: [0x1f/0x20/0x21] skill-trio (skills 20/22/25, mods 3/5/4, shared +10/+30 bonuses, clamp[0,90]); [0x1a] mod29 DEX+weapon single clamp[0,50]",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p runs runs/single-121cc8c-20261214, runs/single-121cec-20261214, runs/single-121cd4c-20261214, runs/single-121f7a-20261214 (complete bodies, passed+posctrl)",
+  "singles": "Shared shape (cc8c/ce0c/cd4c): base=round(modM(skillK)); +10 if skill17>4; +10 if skill1>4; +10 if skillK>4; +30 if settings(DAT_12106bc0+0x8c)!=0 and skill1>14; clamp[0,90]. cc8c[0x1f]: K=20,M=3. ce0c[0x20]: K=22,M=5. cd4c[0x21]: K=25,M=4. f7a0[0x1a]: (DEX+skill6)*DAT_12123f14 + weapon(vtable+0x2c*DAT_12123f0c+DAT_12123f10)*item+0x24field; mod29; xDAT_12123f08 if settings&skill4>14; clamp[0,50]",
+  "finding": "Trio sits directly after physical-resist slots [0x1c..0x1e] in snapshot — elemental/magic resist trio probable (names open; skills 20/22/25 are the resist-feeding skills per structure). f7a0 [0x1a] is a DEX+weapon-skill single (magic-range candidate, constants unread)",
+  "status": "PROVEN_STATIC (formulas). PROBABLE (resist-trio names)"
+}
