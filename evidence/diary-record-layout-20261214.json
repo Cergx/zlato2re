@@ -1,0 +1,8 @@
+{
+  "title": "Native diary record layout bound: blob header record ([0]=group key, [1]=count-1) + entry records ([0]=quest, [1]=stage, [21]=tail tag)",
+  "date": "2026-12-14",
+  "sources": "Offline census over slot1 diary_chunk loader-exact grid (42 blobs, 225 records): untagged records = 42 = exactly the first record of every blob; header [1]==size-1 in 42/42 blobs",
+  "layout": "Header record per blob: [0]=group key (0,6,71,79,85,156,...), [1]=entry count-1 (size-1), [21]=small link value (2,5,9,...; -1 for first groups). Entry records (183): [0]=quest id (42 distinct, range 0..544), [1]=stage id (183 distinct), [2]=small flag (0/1...), [21]=0x14004F33 tail tag. Nonzero profile shows dense fields [5..20] (dates/text refs) in both kinds",
+  "finding": "Completes diary file semantics: BT_DIARY = 42 groups; each blob = header + (n-1) quest-stage entries. Port marker-walk reads entry [0]/[1] shifted via previous record's tail tag — edge extraction valid, framing legacy. Supersedes open record-kind question from evidence/diary-marker-offset-20261214.json",
+  "status": "PROVEN_OFFLINE (census + loader structure)"
+}
