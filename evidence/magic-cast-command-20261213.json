@@ -1,0 +1,14 @@
+{
+  "title": "Client cast command path: vk ids and virtual dispatch located, host kind unbound",
+  "date": "2026-12-13",
+  "vk_registration": "Client FUN_120022d4 registers vk_staff_current_spell -> 0x38 (global write at 0x120033f2) and vk_magicbook_current_spell -> 0x39 (0x12003407) via vtable+0x10(name, id, 10). The globals have no readers in Ghidra refs; dispatch is by numeric id.",
+  "dispatch_sites": "tools/ghidra/FindCmpPair.java (new): CMP pair (0x38,0x39) clusters in Client at 0x12044c4f..0x12044e0c, 0x12047690.., 0x12048da8.., 0x12049436.., 0x1204a500.., 0x1204b6fc.., 0x12083326.. -- repeated per-context handler blocks, none inside a Ghidra-created function in cli_p (analysis gap).",
+  "verified_block": "At 0x12044d35: if [EBX+0xc0] != 2 skip; CMP EBP,0x38; equal -> PUSH 0x38, CALL [EAX+0x68] with ECX=EBX (virtual dispatch on the panel object, vk id as argument), return 0. Next compare at 0x12044d51 is CMP EBP,0x39 (same shape). [EBX+0xc0]==2 is a mode gate (combat context presumed, NOT label-verified).",
+  "not_bound": [
+    "concrete class/vtable behind +0x68 and its cast implementation (which spell entry it selects: staff-charged vs magicbook slot)",
+    "host command kind sent to Server and the Server arm that queues the spell action (FUN_1401a878/FUN_14017798 region pricing was verified from the Server side; the Client->host-kind link is the missing segment)",
+    "handler function entry/boundaries in cli_p (uncreated function; repeated blocks suggest one large dispatcher)"
+  ],
+  "next_step": "Create/disassemble the handler region 0x12044xxx in Ghidra (function recovery from the RET 0xc epilogues), identify the +0x68 vtable owner class, then follow its cast method to the host command send.",
+  "artifacts": "runs/levelup-20261213/decomp-cli-vktable.txt, findcmp.log, funcat-vk38.log; tools/ghidra/FindCmpPair.java"
+}
