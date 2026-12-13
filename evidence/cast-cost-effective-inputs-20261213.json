@@ -1,0 +1,8 @@
+{
+  "title": "Effective-input refinement: worn-adjusted INT=11 still predicts EP5/AP10; live debits bound effective dark-skill <10",
+  "date": "2026-12-13",
+  "sources": "Offline port computation in-session: replay/hero_card.hero_card(load_world(slot1.sav)[1]) -> stats (8,11,20,13,9,7,11), effective_stats (8,15,22,14,11,9,11) (worn-adjusted), skills tuple; replay/alt_factor.skill_value (cb64: base+bonus-array only under +0xc flag; slice_inputs: bonus arrays zero, has_bonus False in slot1); replay/magic_cost spell_ep_cost/spell_ap_cost. Prior: evidence/cast-cost-numeric-20261213.json (base-input prediction 5/10)",
+  "refinement": "Effective INT = 11 (base stats[4]=9 plus worn rows per hero_card effective_stats). scale = (11 + 2*1)*0.01 + 1 = 1.13. dark_death_mirror (base_AP10,k_AP0,base_EP0,k_EP5, school DARK=5): EP = trunc(5*1.13) = 5 (school skill idx3=1 <10, no halving); AP = trunc(10 + 0*scale) = 10 (skill <15, no halving). Identical in global mode with flags=0. Matches live debits EP 50->45, AP 23->13 (s29/s50/s52-s55)",
+  "robustness_bounds": "EP=5 holds for effective INT in [0,16) at skill17=1 (scale<1.2): the prediction is insensitive to worn-row INT bonuses in the observed range. Inversely, live EP=5/AP=10 bound the EFFECTIVE dark school skill: <10 (else EP halving would give 2) and <15 (else AP halving would give 5). Base dark skill=1 and bonus-array-off (skill_value) are consistent; worn-row contributions to cb64 school skill, if any, stay below both thresholds in slot1",
+  "status": "PROVEN_OFFLINE (port computation from packaged save; matches live debits from s29/s50/s52-s55). OPEN minor: exact worn-row contribution path into cb64 school-skill getter (bounded above, not itemized)"
+}
