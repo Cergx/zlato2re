@@ -1,0 +1,8 @@
+{
+  "title": "L10 grand tour admitted: l21_2->l10_2_1, l10_2_1->l10_2 (stored-cell), l10_2->l10_1 (active trigger_2); full loop drives",
+  "date": "2026-12-14",
+  "changes": "replay/placed_terminal.py: WALK_EDGE_DESTINATIONS + ('l21_2','tg_exit_L10_2_1.scr','l10_2_1') + ('l10_2_1','tg_exit_L10_2.scr','l10_2'); l102_l101_edge active branch with asset_index==2 assert (l10_2->l10_1 was already destination-supported). tests/test_walk_edge_l10_grand.py (2 tests) + FLOORS 2. Note l10_1->l10_1_1 already drove clean pre-change (verified in-session)",
+  "census": "l21_2->l10_2_1: goal cell (312,326) stored [3741,2937], center (3750,2938) unblocked (domain asset3 unused). l10_2_1->l10_2: cell (146,304) stored [1752,2736] center unblocked (asset9 unused). l10_2->l10_1: cell (0,264) stored [-1,2380] blocked; domain asset2 repr [0,2450], 376/498 anchors unblocked -> active path",
+  "verification": "After last edit: tests.test_walk_edge_l10_grand 2/2 OK (drive levels [l10_1,l10_5,l21_2,l10_2_1,l10_2,l10_1] exact); regression l10_chain+l42+l123+c474 OK (9 tests one run)",
+  "status": "PROVEN_LIVE_TERMINAL (full loop) + PROVEN_OFFLINE (goal/domain/anchor census)"
+}

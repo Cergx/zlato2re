@@ -107,6 +107,8 @@ WALK_EDGE_DESTINATIONS = {
     ('l10_2', 'tg_exit_L10_2_1.scr', 'l10_2_1'),
     ('l10_1', 'tg_exit_L10_1_1.scr', 'l10_1_1'),
     ('l10_2_1', 'tg_exit_L21_2.scr', 'l21_2'),
+    ('l21_2', 'tg_exit_L10_2_1.scr', 'l10_2_1'),
+    ('l10_2_1', 'tg_exit_L10_2.scr', 'l10_2'),
     ('l3_1', 'tg_exit_L3_3.scr', 'l3_3'),
     ('l3_1', 'tg_exit_L3_2.scr', 'l3_2'),
     ('l3_2', 'tg_exit_L3_1.scr', 'l3_1'),
@@ -4676,10 +4678,14 @@ class PlacedTerminalSession(PlacedSession):
         l105_l212_edge = (self.level.casefold() == 'l10_5'
                           and script_name == 'tg_exit_L21_2.scr'
                           and edge.target_level == 'L21_2')
+        l102_l101_edge = (self.level.casefold() == 'l10_2'
+                          and script_name == 'tg_exit_L10_1.scr'
+                          and edge.target_level == 'L10_1')
         active_edge = (cave_edge or p344_edge or l31_l33_edge
                        or l33_return or l38_edge or l33_l32_edge
                        or l122_l123_edge or l42_l41_edge
-                       or l101_l105_edge or l105_l212_edge)
+                       or l101_l105_edge or l105_l212_edge
+                       or l102_l101_edge)
         if not active_edge and self.walker.blocked(*center):
             raise PlacedSessionRefused(
                 'source exit goal cell %s (stored %s) is blocked under the port '
@@ -4714,6 +4720,9 @@ class PlacedTerminalSession(PlacedSession):
             if l105_l212_edge and domain['asset_index'] != 1:
                 raise PlacedSessionRefused(
                     'L10_5 cave exit is not packaged trigger_1')
+            if l102_l101_edge and domain['asset_index'] != 2:
+                raise PlacedSessionRefused(
+                    'L10_2 return exit is not packaged trigger_2')
             active = active_trigger_anchors(
                 self.levels, self.level, script_name,
                 domain['representative_point'],
