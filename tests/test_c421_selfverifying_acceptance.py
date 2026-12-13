@@ -19,6 +19,11 @@ def digest(path):
         return hashlib.sha256(stream.read()).hexdigest()
 
 
+GATE = os.environ.get('ZLATO2RE_TK_UI') == '1'
+
+
+@unittest.skipUnless(GATE, 'C421 acceptance requires ZLATO2RE_TK_UI=1 '
+                           '(attended Tk harness; children run real Tk)')
 class TestC421SelfVerifyingAcceptance(unittest.TestCase):
     def test_fresh_artifacts_match_current_sources(self):
         os.makedirs(OUT, exist_ok=True)

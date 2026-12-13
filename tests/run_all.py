@@ -101,6 +101,8 @@ FLOORS = {
     'test_post_8390_checkpoint.py': 6,
     'test_post_audience_checkpoint.py': 3,
     'test_c475_worldmap.py': 1,
+    'test_c421_selfverifying_acceptance.py': 1,
+    'test_c431_joined_artifact.py': 1,
     'test_game_clock.py': 8,
     'test_save_vars.py': 5,
     'test_re_workflow.py': 19,

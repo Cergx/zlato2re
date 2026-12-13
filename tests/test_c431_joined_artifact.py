@@ -20,6 +20,11 @@ def digest(path):
         return hashlib.sha256(stream.read()).hexdigest()
 
 
+GATE = os.environ.get('ZLATO2RE_TK_UI') == '1'
+
+
+@unittest.skipUnless(GATE, 'C431 joined artifact requires ZLATO2RE_TK_UI=1 '
+                           '(attended Tk harness; child runs real Tk)')
 class TestC431JoinedArtifact(unittest.TestCase):
     def test_ordinary_paid_ownership_joined_artifact(self):
         os.makedirs(OUT, exist_ok=True)
