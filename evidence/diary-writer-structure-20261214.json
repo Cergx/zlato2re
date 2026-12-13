@@ -1,0 +1,8 @@
+{
+  "title": "Diary writer FUN_14058768 bound: group blobs (count@3 = manager group count 42) + present-record verbatim loop; w1-distinct (61) != group count",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 runs (passed+posctrl): runs/btdiary-refs-20261214 (BT_DIARY string 0x1408FF94: exactly 2 refs — loader FUN_1403210c + root serializer FUN_14031b64), runs/diaryw2-20261214 (FUN_14058768 body 14058768-140588c5 full); offline w1 census slot1 in-session",
+  "structure": "FUN_14058768(this=diary manager DAT_14088e04, stream): loop1 — iVar3=FUN_14004b00(this+4,&iter) group count written first (head count@3; slot1=42); per group: write iterator key dword, then stream-write blob of (*(group+4)*0x58+0x58) bytes via stream vtable[0]. loop2 — write *(this+0x14) preset, FUN_14030f98(this+0xc) reset, then for each bitmap-present record (this+0x18 bit) write 0x58-byte record verbatim from (this+0x10)+i*0x58. Marker blocks in file = records/blobs framing inside group blobs (loader mirrors with FUN_14001324 block reads)",
+  "counts": "slot1 distinct w1 across all blocks = 61 (22:39, 45:10, 14:13, 8:11 distinct per size) != 42 — manager groups keyed differently from block w1 values (family_stages stem groups = 40 by port rule; exact keying open). Head words slot1: [magic, magic, 19976 (byte len-12), 42, 4, 0, 3, 0]",
+  "status": "PROVEN_STATIC (writer structure) + PROVEN_OFFLINE (census). OPEN minor: manager group keying (42 vs stems 40)"
+}
