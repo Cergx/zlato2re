@@ -1,0 +1,9 @@
+{
+  "title": ".pad combat action flags bound globally (geometry-exact on 2 families); ANIM_ACTION extended; cast rejection test premise corrected",
+  "date": "2026-12-14",
+  "sources": "Offline in-session: persons.pak .pad record walks + csx sheet grids (person_grid) for l0.p1044_zemfira (7 records) and l0.p1035_siger (11 records); pad_record positive controls after extension",
+  "map": "1 rt_stay, 2 rt_fun, 4 tb_stay, 8 tb_fun, 16 tb_go, 32 rt_go, 64 cast, 128 suffer, 256 die, 1024 ss_attack, 65536 hits0, 131072 hits1. Zemfira: cast(56x92)=64, die(94x104)=256, hits0(84x103)=65536, suffer(53x86)=128, tb_fun(42x86)=8. Siger: cast(80x113)=64, ss_attack(70x94)=1024, hits1(134x118)=131072, rt_fun(68x89)=2 — all exact (cols,rows,w,h) matches",
+  "change": "replay/scene_render.py ANIM_ACTION extended with 8 combat entries (comment cites proof). tests/test_entity_presentation.py: test_a_state_without_a_pad_record_is_rejected premise was false (cast has record) — rewritten to bogus_anim rejection + new test_cast_state_resolves_its_pad_record; FLOORS 17->18",
+  "verification": "pad_record combat values match grids (Zemfira cast (12,5,56,92,90) etc.); after last edit tests.test_entity_presentation+test_scene_geometry 24/24 OK",
+  "status": "PROVEN_OFFLINE (geometry joins) + PROVEN_TEST (24/24). OPEN: presentation combat-state selection wiring (update() still walk/idle)"
+}

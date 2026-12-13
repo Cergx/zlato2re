@@ -307,8 +307,15 @@ def pad_grid(pak, res_name, width, height):
     return cols, rows, width // cols, height // rows
 
 
-ANIM_ACTION = {'rt_stay': 0x1, 'tb_stay': 0x4, 'tb_go': 0x10,
-               'rt_go': 0x20}
+# Global .pad action-flag -> animation-sheet map. Locomotion flags
+# (rt_stay/rt_go/tb_stay/tb_go) were the original four; combat flags
+# bound 2026-12-14 by exact sheet-geometry matches on two families
+# (Zemfira 7/7, Siger 11/11 records): 2 rt_fun, 8 tb_fun, 64 cast,
+# 128 suffer, 256 die, 1024 ss_attack, 65536 hits0, 131072 hits1.
+ANIM_ACTION = {'rt_stay': 0x1, 'rt_fun': 0x2, 'tb_stay': 0x4,
+               'tb_fun': 0x8, 'tb_go': 0x10, 'rt_go': 0x20,
+               'cast': 0x40, 'suffer': 0x80, 'die': 0x100,
+               'ss_attack': 0x400, 'hits0': 0x10000, 'hits1': 0x20000}
 
 
 def pad_record(pak, res_name, anim):

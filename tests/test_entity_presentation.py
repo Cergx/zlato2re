@@ -518,12 +518,24 @@ class TestPresentation(unittest.TestCase):
         self.assertIn('person script', str(ctx.exception))
 
     def test_a_state_without_a_pad_record_is_rejected(self):
-        """`cast` ships a sheet but carries no .pad action record."""
+        """An anim with no sheet and no .pad record is rejected at load.
+
+        (`cast` previously served here under the false premise that it
+        carries no .pad record; flag 0x40 proven 2026-12-14 and `cast`
+        now resolves — see test_cast_state_resolves_its_pad_record.)
+        """
         bad = AppearanceBinding(person_id=CONTROLLED_ACTOR_BINDING.person_id,
-                                res_name=RES, walk_state='cast')
+                                res_name=RES, walk_state='bogus_anim')
         with self.assertRaises(PresentationResourceError) as ctx:
             EntityPresentation(bad).load(self.pak, self.scripts)
-        self.assertIn('missing .pad action record', str(ctx.exception))
+        self.assertIn('missing walk animation sheet', str(ctx.exception))
+
+    def test_cast_state_resolves_its_pad_record(self):
+        cast = AppearanceBinding(person_id=CONTROLLED_ACTOR_BINDING.person_id,
+                                 res_name=RES, walk_state='cast')
+        pres = EntityPresentation(cast).load(self.pak, self.scripts)
+        self.assertEqual(pres.geometry('cast')['cols'], 12)
+        self.assertEqual(pres.geometry('cast')['frame_w'], 80)
 
     def test_the_producer_publishes_its_binding_provenance(self):
         provenance = self.presentation.binding_provenance()

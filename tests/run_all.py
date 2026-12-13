@@ -185,7 +185,7 @@ FLOORS = {
     'test_kotar_terminal_checkpoint.py': 50,
     'test_kotar_reply_focus_preflight.py': 7,
     'test_scenario_oracle.py': 6, 'test_server_dialogue.py': 4,
-    'test_entity_presentation.py': 17,
+    'test_entity_presentation.py': 18,
     'test_zemfira_entry.py': 23,
     'test_rl5_checkpoint.py': 19,
     'test_rl5_checkpoint_boundary.py': 4,
