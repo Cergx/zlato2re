@@ -1,0 +1,8 @@
+{
+  "title": "Driver-cast spell identified: dark_death_mirror (Mirror of Pain) — Zemfira status record field0=0 = IDSPEC_POISON_DMG",
+  "date": "2026-12-13",
+  "sources": "Live s52 scan (runs/cast-watch-20261213/session52): Zemfira (idx2) turn1 effn=1 rec0=[0, 3, 80, 14087, 4294967295]. Port replay/effect_rows.py idspec_id01_records docstring (live shape check Mirror of Pain s39/s40: appends (0, roll(1,value), 0x50, 8, -1)); field0=IDSPEC id per has_silence docstring. Packaged: scripts\\magic.scr dark_death_mirror entry (IDSPEC_POISON_DMG base0/k10 PERMANENT|ABSOLUTE; base_AP10/k_EP5). Prior: evidence/cast-cost-numeric-20261213.json (profile match, boiling refuted)",
+  "identification": "Status record (5 dwords): field0=0 -> IDSPEC_POISON_DMG (id 0; CRUSHING_DMG would be 0x22); field1=3 (rolled pool value in [1,value]); field2=80=0x50 (record flags, permanent mode shape); field3=14087=0x3707 packed timer (55*256+7); field4=-1. Matches death_mirror special exactly. Combined with debits EP5/AP10 = (base_AP10,k_EP5) profile (evidence/cast-cost-numeric-20261213.json), the aimed cast in sessions s29/s44/s50/s52-s55 is dark_death_mirror, NOT dark_boiling_blood and NOT dark_plotnostup (would append field0=0x22)",
+  "grid_mapping": "Driver clicks dark-tab cell (110,592). Spellbook grid position for death_mirror (id2 in sdb order) at that cell remains unmapped geometrically (known-spell ordering/grid layout per school tab not yet decoded) — identity is settled by record+cost evidence, cell geometry open",
+  "status": "PROVEN_LIVE (s52 record bytes) + PROVEN_STATIC (port record grammar + packaged entry); OPEN minor (spellbook grid geometry)"
+}
