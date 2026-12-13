@@ -314,9 +314,14 @@ def _load_hero_owner_items(world, selected_groups):
     return tuple(tuple(items) for items in owners.values())
 
 
-def _owner_records(body):
-    """Yield group, ordinal, item offset, extras offset and count within BT_HERO."""
+def _walk_owner_groups(body):
+    """Walk the three inline owner groups; return (records, end_offset).
+
+    Records are (group, ordinal, item offset, extras offset, count).
+    Raises SavError with the same messages _owner_records always did.
+    """
     off = 3 * 4 + 0x11c + 3 * 4 + 0x600
+    records = []
 
     def word():
         nonlocal off
@@ -340,8 +345,69 @@ def _owner_records(body):
             extra_count = word()
             if extra_count > (len(body) - off) // 0x14:
                 raise SavError('BT_HERO item extras exceed payload')
-            yield group, ordinal, item, off, extra_count
+            records.append((group, ordinal, item, off, extra_count))
             off += extra_count * 0x14
+    return records, off
+
+
+def _owner_records(body):
+    """Yield group, ordinal, item offset, extras offset and count within BT_HERO."""
+    records, _end = _walk_owner_groups(body)
+    yield from records
+
+
+class SavedHeroTail(NamedTuple):
+    """BT_HERO tail after the owner groups (native FUN_1401e690 tail +
+    FUN_1401d84c + FUN_1401e340 container header).
+
+    pre_dwords: the two FUN_1400126c dwords after the groups.
+    stamps: the 128-byte regen stamp region (actor+0xf5c..+0xfbc).
+    status_records: count x 5 signed dwords (actor+0x110c, stride 0x14;
+    field0 = IDSPEC id).
+    container_header: FUN_1401e340 leading dword.
+    trailing_children_len: bytes after the container header (child actor
+    serializations; 0 in clean saves, >0 in combat saves).
+    """
+
+    pre_dwords: tuple
+    stamps: bytes
+    status_records: tuple
+    container_header: int
+    trailing_children_len: int
+
+
+def load_hero_tail(world):
+    """Parse the BT_HERO tail exactly (evidence/bt-hero-tail-parity-20261213).
+
+    Raises SavError on truncation or a status count exceeding payload.
+    """
+    try:
+        _length, body = load_hero(world)
+    except struct.error as exc:
+        raise SavError('BT_HERO header is truncated') from exc
+    _records, off = _walk_owner_groups(body)
+
+    def need(nbytes, what):
+        if off + nbytes > len(body):
+            raise SavError('BT_HERO tail truncated at %s' % what)
+
+    need(8 + 128 + 4, 'stamps')
+    pre_dwords = struct.unpack_from('<2i', body, off)
+    stamps = bytes(body[off + 8:off + 8 + 128])
+    off += 8 + 128
+    (count,) = struct.unpack_from('<i', body, off)
+    off += 4
+    if count < 0 or count > (len(body) - off) // 0x14:
+        raise SavError('BT_HERO status count exceeds payload')
+    status_records = tuple(
+        struct.unpack_from('<5i', body, off + row * 0x14)
+        for row in range(count))
+    off += count * 0x14
+    need(4, 'container header')
+    (container_header,) = struct.unpack_from('<i', body, off)
+    off += 4
+    return SavedHeroTail(pre_dwords, stamps, status_records,
+                          container_header, len(body) - off)
 
 
 

@@ -78,7 +78,7 @@ FLOORS = {
     'test_render_player.py': 4,
     'test_scene_geometry.py': 6, 'test_save_corpus.py': 22,
     'test_save_identity.py': 9, 'test_save_r2_legs.py': 3,
-    'test_travel.py': 9,
+    'test_travel.py': 9, 'test_bt_hero_tail.py': 4,
     'test_progress.py': 6,
     'test_native_movement.py': 4, 'test_native_interaction.py': 3,
     'test_native_state_gates.py': 9,

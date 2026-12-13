@@ -1,0 +1,8 @@
+{
+  "title": "Port BT_HERO tail parser implemented: load_hero_tail exact-consumption (slot0/8 children_len=0, slot1 span 22003)",
+  "date": "2026-12-13",
+  "sources": "Code: replay/save_reader.py (_walk_owner_groups refactor preserving _owner_records API/errors; SavedHeroTail NamedTuple; load_hero_tail). Tests: tests/test_bt_hero_tail.py (4 tests, floor registered in tests/run_all.py) run in-session: test_bt_hero_tail 4/4 OK, test_save_corpus 22/22 OK, test_save_editor 22/22 OK (script mode). Native layout: evidence/bt-hero-tail-parity-20261213.json",
+  "behavior": "load_hero_tail(world) walks owner groups via _walk_owner_groups (same SavError messages as _owner_records), then reads 2 pre dwords, 128B stamps, signed status count (refuses negative/over-payload), count x 5i32 status records (stride 20, field0=IDSPEC id), container header dword, and reports trailing_children_len = remaining bytes (child actor serializations, unparsed). slot0/slot8 authoritative: pre (0,1), status (), container 0, children 0 (exact end). slot1: pre (0,3), container 2, children 22003",
+  "refactor_safety": "_owner_records now yields from _walk_owner_groups materialized list — identical records/errors; save_editor/slice_inputs callers unaffected (test_save_editor 22/22, test_save_corpus 22/22 green after change)",
+  "status": "PROVEN (tests green in-session; exact-end on clean saves). OPEN minor: container child-actor layout inside trailing span (combat saves)"
+}
