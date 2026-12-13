@@ -30,7 +30,10 @@ Two modes, selected by param_3:
 
 Common prologue, in native order: cap check first
 (``target < 1 or target > cap`` -> 0, where cap is the explicit input
-standing for ``*(DAT_1407fb64 + 0x8c)``), then, if the key differs
+standing for ``*(DAT_1407fb64 + 0x8c)`` — the ``ch_max_primary_value``
+setting entry (default 30,0x25 flags; Server settings registry
+FUN_14003884 line 106, evidence/training-cap-setting-20261214.json);
+callers pass the current setting value, default 30), then, if the key differs
 from the selected slot +0x14, FUN_14007e20 reloads the calculator
 row for that key (that side effect persists even when the rest is a
 no-op or a refusal below).  The unrolled native loops (groups of

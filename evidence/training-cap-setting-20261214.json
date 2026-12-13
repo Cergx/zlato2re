@@ -1,0 +1,7 @@
+{
+  "title": "Training cap = ch_max_primary_value setting (default 30); DAT_1407fb64 is its settings-entry pointer, value at +0x8c",
+  "date": "2026-12-14",
+  "sources": "Verified Ghidra srv_p3 runs (passed+posctrl): runs/globalfb64-20261214 (GlobalDataRefs 0x1407fb64: 34 refs, sole WRITE in FUN_14003884, readers = 7 stat setters FUN_1400aabc family + getters); runs/globalfb64-init-20261214 (decompile FUN_14003884 settings registry: line105 ch_max_skill_value default 0xf flags 0x25 -> DAT_1407fb68; line106 ch_max_primary_value default 0x1e flags 0x25 -> DAT_1407fb64; line3 gv_addon -> DAT_1407fc64)",
+  "binding": "DAT_1407fb64 holds a pointer to the ch_max_primary_value settings entry created via provider vtable+0x10(name, default=30, flags=0x25); setters read entry+0x8c as the current value (settings entries carry value at +0x8c — same offset read for gv_addon gate in immunity builders). Training cap default = 30, overridable through the settings system (config/console). Port stat_training keeps cap as explicit input (correct); docstring updated with default. Sibling: ch_max_skill_value default 15 (skill cap candidate for skill setters, same entry layout)",
+  "status": "PROVEN_STATIC (verified refs census + registry decompile). OPEN minor: +0x8c value-field offset within settings entry (inferred from uniform reads; entry ctor not decompiled)"
+}
