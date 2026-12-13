@@ -9,7 +9,7 @@ from automation.host_paths import resolve_host_path
 from replay.combat_state import Fighter
 from replay.modifier_eval import modifier_apply
 from replay.slice_inputs import (hero_slice_inputs, fighter_fields,
-                                 applicable_for)
+                                 applicable_for, crit_kwargs)
 
 
 def inputs_of(slot):
@@ -61,6 +61,16 @@ class SliceInputsTests(TestCase):
         got = modifier_apply(10.0, 51, fighter.modifier_rows,
                              applicable_for(inputs))
         self.assertEqual(got, 10.300000190734863)
+
+    def test_crit_kwargs_slot1(self):
+        inputs = inputs_of('slot1.sav')
+        got = crit_kwargs(inputs, 4, False, cap=999, crit_draw=0,
+                          def_draw=0)
+        # Sheet crit for slot1 is 4 (bb04 with mod51 percent row).
+        self.assertEqual(got['crit_pct'], 4)
+        # def: d540 = dex20+2 flat (mod9), +skill6=1, *0.334,
+        # mod29 flat +5 -> 13.
+        self.assertEqual(got['def_pct'], 13)
 
     def test_vertas_empty(self):
         got = inputs_of('slot0.sav')

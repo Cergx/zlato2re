@@ -19,6 +19,7 @@ import struct
 from replay import save_reader as _sav
 from replay.alt_factor import load_slice_words
 from replay.hero_core import parse_hero_core
+from replay.modifier_eval import modifier_apply
 from replay.save_editor import NativeSave
 from replay.xp_level import xp_to_level
 
@@ -71,6 +72,58 @@ def fighter_fields(inputs):
         'skills': tuple(inputs['skills']),
         'modifier_rows': tuple(inputs['modifier_rows']),
         'slice_words': tuple(inputs['words']),
+    }
+
+
+def _skill(inputs, skill_id, cap):
+    from replay.alt_factor import skill_value
+    return skill_value(inputs['skills'], inputs['skill_bonuses'],
+                       skill_id, inputs['has_bonus'], cap)
+
+
+def _stat(inputs, word_index, mod_id, bonus_index, cap):
+    from replay.alt_factor import stat_getter
+    rows = inputs['modifier_rows']
+    app = applicable_for(inputs)
+    bonus = inputs['stat_bonuses'][bonus_index - 75] \
+        if inputs['has_bonus'] else 0
+    return stat_getter(inputs['words'][word_index],
+                       lambda v: modifier_apply(v, mod_id, rows, app),
+                       bonus, inputs['has_bonus'], cap)
+
+
+def crit_kwargs(inputs, row_kind, row_flag10, *, cap, crit_draw=None,
+                def_draw=None, addon=False, flags44=False,
+                c280_pair=None, def_row=None):
+    """alt_crit_defense kwargs bound from slice inputs.
+
+    d458 = stat_getter(words[6], mod 0x0c, bonus word 81);
+    d678 = stat_getter(words[0], mod 6, bonus word 75);
+    d540 = stat_getter(words[2], mod 9, bonus word 77).
+    Caps are the runtime globals at DAT_1407fb64/68+0x8c, passed
+    explicitly (unread offline; values above all observed stats
+    leave the results unchanged)."""
+    from replay.alt_factor import (crit_mult, crit_pct, def_pct)
+    rows = inputs['modifier_rows']
+    app = applicable_for(inputs)
+
+    def mod(mid):
+        return lambda v: modifier_apply(v, mid, rows, app)
+
+    skills = {i: _skill(inputs, i, cap) for i in range(27)}
+    return {
+        'crit_pct': crit_pct(skills[24],
+                             _stat(inputs, 6, 0x0C, 81, cap), mod(0x33),
+                             addon=addon, flags44=flags44,
+                             c280_pair=c280_pair),
+        'crit_draw': crit_draw,
+        'crit_mult': crit_mult(skills,
+                               _stat(inputs, 0, 6, 75, cap),
+                               row_kind, row_flag10, mod(0x34)),
+        'def_draw': def_draw,
+        'def_pct': def_pct(_stat(inputs, 2, 9, 77, cap), skills[6],
+                           def_row, mod(0x1D), addon=addon,
+                           skill4=skills[4]),
     }
 
 
