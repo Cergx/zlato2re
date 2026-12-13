@@ -389,6 +389,32 @@ def frontier_insert(frontier, cell, origin, base=0, mode=0):
     return key
 
 
+def summon_descriptor(tech, x, y, draw, time8=()):
+    """FUN_1405241c descriptor: five string slots (tech, empty,
+    'hero', empty, empty), kind 0x11, value 9000, coords, draw,
+    and the caller's 8-dword time block (zero-padded)."""
+    padded = tuple(time8)[:8] + (0,) * max(0, 8 - len(time8))
+    return {
+        'strings': (tech, '', 'hero', '', ''),
+        'kind': 0x11,
+        'value': 9000,
+        'x': x,
+        'y': y,
+        'draw': draw,
+        'block2_kind': 2,
+        'time8': padded,
+    }
+
+
+def summon_enqueue(queue, capacity, descriptor):
+    """FUN_1405241c queue append at DAT_14088dc4+0x2794: copies
+    into the next slot only while count < capacity."""
+    if len(queue) < capacity:
+        queue.append(descriptor)
+        return True
+    return False
+
+
 def resist_roll(resist_pct: float, draw: int | None) -> bool:
     """caseD_0 gate (flags 0x400 clear): True when the draw falls
     below the resist percent and the row is resisted. The caller

@@ -15,7 +15,8 @@ from replay.effect_rows import (entry_allowed, expand_amount,
                                 global_flag_case, effect_battery,
                                 spawn_search, grid_spawn_probe,
                                 frontier_expand, frontier_insert,
-                                frontier_key)
+                                frontier_key, summon_descriptor,
+                                summon_enqueue)
 
 
 class EffectRowsTests(TestCase):
@@ -198,6 +199,20 @@ class EffectRowsTests(TestCase):
         self.assertEqual(frontier_key((1, 1), (0, 0), 100, 0), 112)
         self.assertEqual(frontier_key((1, 1), (0, 0), 100, 1),
                          100 + 0xE100 - 0x60)
+
+    def test_summon_descriptor(self):
+        desc = summon_descriptor('SUMMONED_L0_M60_Beast', 10, 20, 3,
+                                 (1, 2, 3))
+        self.assertEqual(desc['strings'],
+                         ('SUMMONED_L0_M60_Beast', '', 'hero', '', ''))
+        self.assertEqual(desc['kind'], 0x11)
+        self.assertEqual(desc['value'], 9000)
+        self.assertEqual((desc['x'], desc['y'], desc['draw']), (10, 20, 3))
+        self.assertEqual(desc['time8'], (1, 2, 3, 0, 0, 0, 0, 0))
+        queue = []
+        self.assertTrue(summon_enqueue(queue, 1, desc))
+        self.assertFalse(summon_enqueue(queue, 1, desc))
+        self.assertEqual(queue, [desc])
 
     def test_resist_roll(self):
         self.assertTrue(resist_roll(50.0, 49))
