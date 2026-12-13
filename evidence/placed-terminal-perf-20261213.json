@@ -29,6 +29,7 @@
     "top4_panel_tests_sum": "84s -> 24.8s",
     "regressions": "test_travel 9 OK, test_scene_geometry 6 OK, test_compositor 6 OK, test_placed_travel_script 11 OK, pak_reader self-check OK"
   },
+  "followup_read_cs_memo_2026-12-13": "replay/cs_reader.py read_cs memoized by sha256(buf) (cap 512, clear-all); no Node field assignment sites exist in replay/ consumers. Regression: test_dialogue_corpus 6 OK 2.7s, test_placed_dialogue 38 OK, test_dialogue 13 OK, test_cscript_dialogue_subset 73 OK, test_person_script_corpus 2 OK, test_dialogue_placement 30 OK, plus 17 more dialogue tests OK; placed_terminal smoke (fresh-process p551 + c365 schema24) OK in 2.5s.",
   "semantics_preserved": [
     "cache keys are content stamps (path+size+mtime_ns or sha256 of bytes/code); mutated fault copies at other paths miss",
     "_ReloadingPak fault injection still re-reads per access in placed_terminal and bypasses shared_pak/load_scene caches",

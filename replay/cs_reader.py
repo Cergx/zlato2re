@@ -315,7 +315,26 @@ def decode_tier_b(buf):
         b ^ ((0x59 + i) & 0xFF) for i, b in enumerate(buf[4:]))
 
 
+_READ_CS_CACHE = {}
+
+
 def read_cs(buf):
+    """Memoized decode by content hash: session-heavy paths re-decode
+    the same packaged graphs on every evaluation. Consumers only read
+    the nodes (no field assignment sites in replay/)."""
+    import hashlib
+    key = hashlib.sha256(bytes(buf)).digest()
+    cached = _READ_CS_CACHE.get(key)
+    if cached is not None:
+        return cached
+    result = _read_cs_uncached(buf)
+    if len(_READ_CS_CACHE) >= 512:
+        _READ_CS_CACHE.clear()
+    _READ_CS_CACHE[key] = result
+    return result
+
+
+def _read_cs_uncached(buf):
     size, first = check_header(buf)
     if classify(buf) == 'B':
         return read_cs(decode_tier_b(buf))
