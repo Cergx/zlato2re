@@ -43,7 +43,7 @@ def _saved_worn_rows(save_bytes):
 def hero_slice_inputs(save_bytes: bytes) -> dict:
     """Stage inputs for one saved hero: slice words, skills,
     zero bonus arrays, modifier rows, and dec0 context."""
-    from replay.save_reader import load_world
+    from replay.save_reader import load_world, load_hero_inventory
     world = load_world(save_bytes)[1]
     core = parse_hero_core(world)
     record = [*core['stats'], core['a'], core['xp'], core['c'],
@@ -60,7 +60,25 @@ def hero_slice_inputs(save_bytes: bytes) -> dict:
         'level': xp_to_level(core['xp']),
         'sublevel': 0,
         'condition': 0.0,
+        'carried_weight': _carried_weight(world),
     }
+
+
+def _carried_weight(world):
+    """Total carried weight in template weight_units over the
+    wallet and worn records (the FUN_1400c0ac vtable+0x3c sum on
+    the native side; coins carry zero weight)."""
+    from replay.item_stats import load_item_stats
+    from replay.save_reader import load_hero_inventory
+    wallet, worn = load_hero_inventory(world)
+    total = 0
+    for item in list(wallet.items) + list(worn):
+        try:
+            total += load_item_stats(
+                item.item_reference)['weight_units'] * item.amount
+        except Exception:
+            continue
+    return total
 
 
 SLICE_STAT_BONUS_COUNT = 7
@@ -74,10 +92,19 @@ def fighter_fields(inputs):
     identity-only evaluation of the same sheet gives 63). Slice
     words 0/1/8 are strength/constitution/XP, matching the hero
     sheet dwords maximum_life_from_sheet reads."""
-    from replay.alt_factor import ap_value
+    from replay.alt_factor import (ap_value, capacity_value,
+                                   encumbrance_term, pool_tier,
+                                   cc84_clamp)
     from replay.life_regen import maximum_life_from_sheet
     rows = inputs['modifier_rows']
     app = applicable_for(inputs)
+    capacity_raw = capacity_value(
+        _stat(inputs, 0, 6, 75, 999), _stat(inputs, 1, 7, 76, 999),
+        pool_tier(cc84_clamp(inputs['words'][8])),
+        _skill(inputs, 6, 999), False,
+        lambda v: modifier_apply(v, 0x1E, rows, app))
+    overload = encumbrance_term(inputs.get('carried_weight', 0),
+                                capacity_raw)
     return {
         'skills': tuple(inputs['skills']),
         'modifier_rows': tuple(inputs['modifier_rows']),
@@ -85,11 +112,12 @@ def fighter_fields(inputs):
         'max_life': maximum_life_from_sheet(
             inputs['words'], rows, app),
         # Native FUN_1400c458 over the slice rows (slot1: 38, the
-        # live-observed sheet AP). Encumbrance term 0: the sheet
-        # reads that match carry no walking-load deduction.
+        # live-observed sheet AP) with the FUN_1400c0ac overload
+        # term from carried weight vs the capacity bound.
         'ap': ap_value(
             _skill(inputs, 26, 999), _stat(inputs, 2, 9, 77, 999),
-            _stat(inputs, 3, 8, 78, 999), _skill(inputs, 6, 999), 0,
+            _stat(inputs, 3, 8, 78, 999), _skill(inputs, 6, 999),
+            overload,
             lambda v: modifier_apply(v, 0x1B, rows, app)),
     }
 

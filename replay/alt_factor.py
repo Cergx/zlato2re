@@ -554,6 +554,17 @@ AP_SKILL_COEF = struct.unpack('<f', bytes.fromhex('ab aa 2a 3f'))[0]
 AP_BASE = struct.unpack('<f', bytes.fromhex('00 00 a0 40'))[0]
 
 
+def encumbrance_term(weight_units, capacity_raw):
+    """FUN_1400c458 overload term: (carried weight - capacity
+    bound) // 10 with C++ truncation toward zero, floored at 0
+    when below 1. Weight and capacity share the ×10 units the
+    sheet displays divided by 10 (slot1: weight 482, capacity
+    480 -> term 0, AP unchanged)."""
+    diff = weight_units - capacity_raw
+    term = diff // 10 if diff >= 0 else -((-diff) // 10)
+    return term if term >= 1 else 0
+
+
 def ap_value(skill26, d540, d5a8, skill6, encumbrance_term, mod27):
     """FUN_1400c458 action-points value from explicit stage inputs.
 

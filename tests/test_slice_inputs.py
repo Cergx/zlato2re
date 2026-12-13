@@ -104,6 +104,13 @@ class SliceInputsTests(TestCase):
         self.assertEqual(attacker.max_life, 80)
         # AP likewise from FUN_1400c458 over the slice rows.
         self.assertEqual(attacker.ap, 38)
+        # Slot2 carried weight 350 < capacity 414: overload term 0,
+        # AP matches the live sheet read (32).
+        inputs2 = inputs_of('slot2.sav')
+        self.assertEqual(inputs2['carried_weight'], 350)
+        fighter2 = Fighter(2, 'Cergx', 61, **fighter_fields(inputs2))
+        self.assertEqual(fighter2.ap, 32)
+        self.assertEqual(fighter2.max_life, 61)
 
     def test_element_resists_slot2(self):
         # Live sheet immunities for slot2 (set): 15/17/15/23/15/15

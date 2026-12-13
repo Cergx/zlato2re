@@ -19,7 +19,8 @@ from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                SLICE_SKILLS, SLICE_D458, pool_bound_c304,
                                pool_bound_c3b0, pool_tier, cc84_clamp,
                                ap_value, capacity_value,
-                               magic_resist_value, attn_resist_value)
+                               magic_resist_value, attn_resist_value,
+                               encumbrance_term)
 from replay.physical_damage import physical_damage_after_defense
 from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
                                  apply_alt_distributed_hit, set_life)
@@ -288,6 +289,13 @@ class AltFactorTests(TestCase):
         self.assertEqual(capacity_value(0, 0, 0, 0, False, ident), 1)
         self.assertEqual(capacity_value(999, 999, 99, 0, False, ident),
                          9999)
+
+    def test_encumbrance_term(self):
+        self.assertEqual(encumbrance_term(482, 480), 0)
+        self.assertEqual(encumbrance_term(489, 480), 0)
+        self.assertEqual(encumbrance_term(490, 480), 1)
+        self.assertEqual(encumbrance_term(530, 480), 5)
+        self.assertEqual(encumbrance_term(100, 480), 0)
 
     def test_attn_resist_value(self):
         ident = lambda value: value
