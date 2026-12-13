@@ -1,0 +1,8 @@
+{
+  "title": "reputation_delta census (782 person templates): 0x507, -1x186, +1x44, sparse tail to +50; bound to death branch template+0x558 / actor+0xf50 percent adjust",
+  "date": "2026-12-14",
+  "sources": "Offline in-session census: scripts.pak scripts\\persons\\*.scr (826 members, 782 with field 'reputation_delta: <int>'); death branch reads from verified run runs/deathcb-20261214 (FUN_14018350 lines45-47)",
+  "census": "Values: 0:507, -1:186, +1:44, -2:13, +3:8, -10:7, -3:6, +2:6, -5:2, +4:1, +10:1, +50:1. Nonzero 275. Pirates/bandits sampled: p635_freebandit1 +1, p636_headcutter1 +1, p638_pirate1 +1, p640/641_children -10. Audit's 'mostly 0' confirmed; '≤4 LIFE edge on 13 templates' phrasing not reproduced as stated (magnitude ≤4 covers 768/782; outliers +10/+50/-10 exist) — census supersedes",
+  "bind": "Death branch: FUN_1400aa18(ci, id, FUN_1400cc0c()+actor[0x3d4]=+0xf50) adjusts percent channel by actor+0xf50 reputation_delta copy; FUN_1405ca5c(actor, *(template+0x558)) applies template-side value. Actor+0xf50 spawn copy not in FUN_14018990 visible lines (writer unlocated); template struct +0x558 = parsed reputation_delta field (loader offset unverified)",
+  "status": "PROVEN_OFFLINE (census) + PROVEN_STATIC (death-branch reads). OPEN minor: template+0x558 loader offset + actor+0xf50 copy site"
+}
