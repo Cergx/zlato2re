@@ -1,0 +1,7 @@
+{
+  "title": "Damage channels 33/34/35 structure bound (three range resolvers, Server twins c57c/c88c/c704; masks 0x40/0x80/0x100); kind-name assignment per branch OPEN. Effect-pair f134: type-2 row sum S -> (0.8S, 1.1S)",
+  "date": "2026-12-14",
+  "sources": "Saved cli_p runs pairnext-121f2d-20261214 (FUN_1201f2d0 mod0x21), pairlast-121f134-20261214 (FUN_1201f134); port replay/alt_factor.py alt_branch_range/alt_range_c704/alt_range_c88c + replay/physical_damage.py (masks 0x40/0x80/0x100); Client.dll f32 0x12123ebc=1.1, ec0=0.8, ec4=0.0, ec8=0.005, ecc=0.5",
+  "finding": "mod33 pair: weapon fields +0x84/+0x88 (f2d0, unarmed->0/0). mod34 pair: +0x7c/+0x80 (f5e0, unarmed 8x term). mod35 pair: +0x8c/+0x90 (Server twin c704; Client getter not dumped). All scaled by (vcall+0x2c stat*0.005+0.5)*hidden-factor + addend term, then mod-id flat via b1c4/07fb0. f134 effect pair: sum over weapon rows (stride 0x14, +0x74 count/+0x78 table) with type==2 of amount(+4), +5 if skill0>4; outs min=round(0.8*S)>=1, max=round(1.1*S); settings+0x8c==0 -> (1,S). Which branch is crushing/chopping/piercing NOT bound in evidence searched",
+  "status": "PROVEN_STATIC (structure+constants). Kind-name per branch OPEN"
+}
