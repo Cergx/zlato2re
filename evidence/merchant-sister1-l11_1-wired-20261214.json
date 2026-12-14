@@ -1,0 +1,7 @@
+{
+  "title": "Sister1 L0.P777_sister1 (l11_1 (62,167), inv013_barman) wired as merchant p777l11 (owner key 199, generated-only): headless probe TRADE via universal-traider reply 803+close; terminal buy instance=9 ref=413 for 187, wallets 1000->813 / 642->829, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 2: evidence/merchant-l2_1-pair-wired-20261214.json (runs/trader-probe-20261214/probe3.py: l11_1 sister1 TRADE via reply 803, slot8 inputs); save-decode refusal pinned ('save carries 0 L11_1 chunks, expected one'); generated stock level=10 seed=3 inv013 identical to p696l21 (20 records, sole singleton instance9 ref413); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p777l11-checkpoint.json); test test_terminal_p777_l11_1_generated_only OK",
+  "finding": "Registry now 61 merchants / 61 covered placements of 99 (38 uncovered). Sister1 wired generated-only. Remaining round-2 qualified-but-unwired: l14_1 P543_Anarchists_Agent (120,89) inv019_alchemist, l3_3 P654_spelltraider1 second placement (190,265) inv019_jeveler (skill trap: same person_id+chunk as wired p654 (191,342) — decode uniqueness must be probed before wiring), l3_3 lekar5 (234,330) inv019_alchemist, l42 P231_Old_Man (102,43) inv019_jeveler, l6_2 Karav_4Caravaner2 (185,36) inv008_weapon",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken (l11_1 is not a walk anchor)"
+}
