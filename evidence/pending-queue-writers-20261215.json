@@ -1,0 +1,7 @@
+{
+  "title": "Pending-queue writers census (+0x4b0): free-slot scan + store code — 0x6 from FUN_14017aa4/FUN_14025c48/FUN_140265b4(cast debit), 0xa from FUN_14025a78/FUN_14025b8c, variable EBX in FUN_14025f84; drained by slot+0x74 as type0x18",
+  "date": "2026-12-15",
+  "sources": "Verified srv_p3 run runs/dispref-20261214/q4b0 (FindDispRefs 0x4b0 census, indexed stores [reg+EAX*4+0x4b0])",
+  "finding": "Writer idiom: read slots +0x4b0/+0x4b4/+0x4b8/+0x4bc for first zero, store event code there (payload at +0x4c0+i*4). Codes bound: 6 = cast-debit associated (FUN_140265b4 x3 sites + FUN_14017aa4/FUN_14025c48), 10 = FUN_14025a78/FUN_14025b8c events, variable code in FUN_14025f84. Queue = per-actor notification FIFO (depth 4) consumed by EXE poller slot+0x74",
+  "status": "PROVEN_STATIC census"
+}
