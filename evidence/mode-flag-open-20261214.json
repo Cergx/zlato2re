@@ -1,0 +1,7 @@
+{
+  "title": "this+0x18 mode flag (8b78 toggles around getter calls): NOT consumed in cb64/07fb0/c458/7e20 bodies read (negative scope); worn-inclusion toggle presumed in deeper modifier-row evaluation — OPEN",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs runs/physresdec-20261214/q4-q7 (c458 36 lines, cb64 21 lines, 07fb0 341 lines, 7e20 — zero '+ 0x18' occurrences in all); cb64 body: skill=record[0x7c+id*4] + (record+0xc? record[0x198+id*4]:0) clamp[0,settings], record+0xc=hero-bonus enable",
+  "finding": "8b78 compare checks (0xb,0xc,0xe-f,0x10-17,0x18-none) set *(this+0x18)=0 then 1 (0xc first pass uses caller-set value) and compare getter outputs — semantics must be base-vs-worn-modified values, consumed below 07fb0 row evaluation or in cached-field rebuild not traced. cb64/c458/07fb0/7e20 negative. Also binds cb64 exact shape (bonus array +0x198 gated by record+0xc, cap settings DAT_1407fb68+0x8c)",
+  "status": "OPEN (consumer below read scope)"
+}
