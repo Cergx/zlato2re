@@ -271,7 +271,7 @@ def _lightmap_base(scene):
     hit = _LIGHTMAP_CACHE.get(key)
     if hit is not None and hit[0] is data:
         return hit[1].copy()
-    img = Image.open(io.BytesIO(data)).convert('RGB')
+    img = Image.open(io.BytesIO(data)).convert('RGBA')
     img.load()
     if len(_LIGHTMAP_CACHE) >= 4:
         _LIGHTMAP_CACHE.clear()

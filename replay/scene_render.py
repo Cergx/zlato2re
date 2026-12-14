@@ -924,7 +924,8 @@ def _composite_persons(out, scene, player=None, scale=None):
     # and moving the player changed nothing. The player is not a person and
     # does not depend on there being any.
     if player is not None or (DRAW_PERSONS and scene.persons):
-        out = out.convert('RGBA')
+        if out.mode != 'RGBA':
+            out = out.convert('RGBA')
         # Draw the REAL sprite when one resolves, else the neutral marker.
         # Composited 1:1 - the existing out.resize() at the end handles the
         # downscale, so the sprite must NOT be pre-resized or upscaled.
@@ -965,7 +966,9 @@ def _composite_persons(out, scene, player=None, scale=None):
             if p.get('_is_player'):
                 # Handled BEFORE the sub-cell path: the player is already in
                 # pixel space and must NOT be multiplied by PERSON_UNIT.
-                sp = p['_sprite'].convert('RGBA')
+                sp = p['_sprite']
+                if sp.mode != 'RGBA':
+                    sp = sp.convert('RGBA')
                 out.alpha_composite(sp, (p['x'] - sp.width // 2,
                                          p['y'] - sp.height))
                 continue
@@ -1008,7 +1011,7 @@ def _composite_persons(out, scene, player=None, scale=None):
                 out.alpha_composite(
                     _sh_im, (max(px - _sw, 0), max(py - _sh * 2, 0)))
                 out.alpha_composite(
-                    sprite.convert('RGBA'),
+                    sprite if sprite.mode == 'RGBA' else sprite.convert('RGBA'),
                     (max(px - sprite.width // 2, 0),
                      max(py - sprite.height, 0)))
             else:
