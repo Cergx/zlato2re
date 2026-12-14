@@ -1,0 +1,7 @@
+{
+  "title": "Pending-action codes bound: FUN_1402b6f8 maps item class (+8) 0x15->30, 0x1a->33, 0x16->34, 0x14->31, 0x13->32 into actor+0x508; API slot+0x54 (FUN_1402b840) consume-and-clears",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs runs/dispref-20261214/qj1-qj3 (FUN_1402b840 [[1402b840,1402b86d]] take-and-clear; FUN_1402b6f8 [[1402b6f8,1402b83c]] classifier; FindDispRefs 0x508 census: writers 1402b6f8 x5 + FUN_140358d4); EXE poller FUN_00414f04 packet 0x1b",
+  "finding": "Dispatcher cmd0xc calls FUN_1402b6f8(this, actor_idx, item_ref) before attack slot54: resolves item via world registry DAT_14088df8, class=item+8: 21->30, 26->33, 22->34, 20->31, 19->32 written to actor record+0x508. Host poller consumes via API slot+0x54 (FUN_1402b840 returns old, sets -1) and emits packet type 0x1b + (char)code. Second writer FUN_140358d4 [ECX+0x508]=EDX (generic setter, context open). Codes 30-34 = per-weapon-class action kinds (names open)",
+  "status": "PROVEN_STATIC. Code names OPEN"
+}
