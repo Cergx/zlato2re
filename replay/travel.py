@@ -41,7 +41,30 @@ class GlobalMapExit(NamedTuple):
 # l41 has no own .lvl; its SEF transition resources RL_31_T0_GM /
 # RL_31_T3_exit are BLK_TDSC records of rl_31.lvl with masks under
 # pack/rl_31 (verified against the packaged members).
-SUBLEVEL_GEOMETRY_PARENTS = {'l41': 'rl_31'}
+# General class (2026-12-14 census): every level with neither its own
+# .lvl nor an rsplit-parent .lvl declares its pack in its SEF header
+# (`pack: "X"`) and every SEF trigger name carries the X_ prefix; the
+# pack .lvl exists for all of them. These bindings replace a KeyError
+# (no checkpoint identity existed for these levels before). Levels
+# whose rsplit parent DOES have a .lvl keep the rsplit binding here;
+# whether their consumed geometry is the SEF pack instead (pack !=
+# rsplit parent for all 83 such levels, e.g. interiors tl*) is an
+# open scoped question — changing it would rebind every existing
+# checkpoint identity and viewer render for those levels.
+SUBLEVEL_GEOMETRY_PARENTS = {
+    'l41': 'rl_31',
+    'l53': 'l94',
+    'l100': 'rl_15', 'l101': 'rl_8', 'l102': 'rl_13', 'l103': 'rl_4',
+    'l105': 'rl_9', 'l106': 'rl_61', 'l24': 'rl_29', 'l25_1': 'l43_1',
+    'l26': 'rl_6', 'l29_1': 'rl_30', 'l31_2': 'l78',
+    'l32_1_1': 'tl17', 'l32_1_2': 'tl4', 'l32_1_3': 'tl16',
+    'l32_1_4': 'tl4', 'l33_2': 'tl7', 'l36_1_1': 'tl17',
+    'l36_1_2': 'tl20', 'l40_2': 'l99_2', 'l43_2': 'l99_2',
+    'l48': 'rl_20', 'l49': 'rl_32', 'l52_2': 'l99_2', 'l54': 'rl_10',
+    'l65': 'rl_42', 'l65_1': 'rl_62', 'l68': 'rl_7', 'l75': 'rl_23',
+    'l83': 'rl_26', 'l91_1_1': 'tl4', 'l96': 'l43_1', 'l97': 'rl_31',
+    'l99_1': 'rl_35',
+}
 
 
 def geometry_parent_level(level_name):

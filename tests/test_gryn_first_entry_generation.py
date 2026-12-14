@@ -4853,9 +4853,9 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         # Smith_Hermit (l53 (24,69), inv008_weapon, custom d167):
         # slot1 save-derived refuses 'not uniquely carried' (pinned).
         # Generated buy verified headless first (probe5: slot1-gated
-        # entry, TRADE via reply 357 = choose 2). Checkpoint save at
-        # l53 currently refuses KeyError levels\lvl\l53.lvl (no such
-        # member; geometry parent unbound) — pinned buy-only here.
+        # entry, TRADE via reply 357 = choose 2). l53 has no own .lvl;
+        # its geometry parent binds via the SEF pack (L94 -> l94.lvl),
+        # so the checkpoint save/resume round-trips here.
         from replay.save_merchant import (SaveMerchantError,
                                           load_trade_snapshot)
         out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
@@ -4868,9 +4868,11 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             load_trade_snapshot(
                 str(slot1_copy), generation_merchant='p167l53')
         self.assertIn('not uniquely carried', str(ctx.exception))
+        checkpoint = out_dir / 'p167l53-generated-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
         script = '\n'.join([
             'choose 2', 'trade-quote 107', 'trade-buy 107',
-            'trade-state', 'quit', '',
+            'save ' + str(checkpoint), 'quit', '',
         ])
         proc = subprocess.Popen(
             [sys.executable, '-m', 'replay.placed_terminal',
@@ -4893,7 +4895,18 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'ref=824 x1 for 37.', history)
         self.assertIn('Wallets: Hero 1000->963; merchant 642->679.',
                       history)
-        self.assertIn('merchant owner=218 wallet=679', history)
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history2, _ = proc2.communicate('trade-state\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('Hero owner=171 wallet=963', history2)
+        self.assertIn('merchant owner=218 wallet=679', history2)
 
     def test_terminal_p418_l12_2_2_generated_only(self):
         # Prolem_Ustranitel (l12_2_2 (146,117), inv013_barman,
