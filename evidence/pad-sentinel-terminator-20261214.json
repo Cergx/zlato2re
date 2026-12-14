@@ -1,0 +1,7 @@
+{
+  "title": "Pad sentinel terminator: l0.p1081_interwizards07.pad has 11 valid records then flag=0x9/size=0xFFFFFFFF sentinel at off 18412 with 2692B trailing table to end — only such pad in 276-file census; scene_render walker already tolerant (size<40 break)",
+  "date": "2026-12-14",
+  "sources": "Offline walk over persons.pak (276 pads): single failure persons\\l0.p1081_interwizards07\\l0.p1081_interwizards07.pad len21188 end21112; records 0-10 flags 0x1,0x4,0x2,0x8,0x10,0x20,0x40,0x80,0x100,0x400,0x20000 then sentinel",
+  "finding": "Record walk terminator variant: size==0xFFFFFFFF (flag 0x9) followed by 0xFF-run + trailing u16-pair table to declared end. pad_record() in replay/scene_render.py breaks on size<40, so animations among first 11 records still resolve; missing anims return None correctly. No code change needed",
+  "status": "PROVEN_OFFLINE"
+}
