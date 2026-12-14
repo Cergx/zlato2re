@@ -10,12 +10,16 @@ other pairs use p_roll + fixed measured means (their
 factor rows were never isolated): Ilon->Zem P0.64 (measured), hero/
 Zem->Ilon P0.85 ([INFERENCE] symmetric). LIFE 80/44/99 from live
 sheets; death ends that fighter; Ilon dead is victory, party wiped is
-defeat. No ticker, movement, range gating, spells, 0x40 or AI.
+defeat. Ilon turns run modelled resolver arming (replay/ai_arm.py):
+RNG weapon pick + d598 keep branch; the frozen chain fires only on
+a ranged (0x100) pick, melee picks take the mean path. No ticker,
+movement, range gating, or spells.
 """
 from __future__ import annotations
 
 import random
 
+from replay.ai_arm import MASK_RANGED, ILON_WEAPON_MASKS, arm_enemy_attack
 from replay.alt_factor import alt_full_strike
 from replay.calc_gate import DRAW_MAX, p_roll
 
@@ -36,6 +40,7 @@ PAIR_P = {
     ('hero', 'ilon'): 0.85,   # [INFERENCE] symmetric
     ('zem', 'ilon'): 0.85,    # [INFERENCE] symmetric
     ('ilon', 'zem'): 0.64,    # measured f28c2
+    ('ilon', 'hero'): 0.85,   # [INFERENCE] melee-pick mean path (ai_arm)
 }
 MEAN_DAMAGE = {'hero': 20, 'zem': 18, 'ilon': 24}
 # Bow 713 .itm base totals 11-19 (mean 15); the sim keeps flat 20
@@ -104,6 +109,10 @@ def simulate_battle(seed: int, max_rounds: int = 60,
     behavior; native refusal unobserved).
     """
     rng = random.Random(seed)
+    # Native arming RNG (FUN_140061e4) is its own stream; keep it
+    # separate from the strike draws so arming provenance does not
+    # perturb the frozen chain's draw sequence.
+    arm_rng = random.Random(seed ^ 0xA11CE)
     life = dict(MAX_LIFE)
     alive = dict.fromkeys(life, True)
     ammo = {'hero': [[uid, left] for uid, left in hero_ammo],
@@ -126,7 +135,16 @@ def simulate_battle(seed: int, max_rounds: int = 60,
                                    'life': dict(life)})
                     continue
                 stack[1] -= 1
-            if (src, tgt) == ('ilon', 'hero'):
+            arm = None
+            if src == 'ilon':
+                # Resolver arming (replay/ai_arm.py): RNG pick from
+                # Ilon's live-observed mask list, d598 keep branch
+                # (no override write observed live). Final mask
+                # gates the frozen ranged chain vs the mean path.
+                arm = arm_enemy_attack(ILON_WEAPON_MASKS, arm_rng,
+                                       b228_ok=False, selector=3)
+            if ((src, tgt) == ('ilon', 'hero')
+                    and arm['final_mask'] == MASK_RANGED):
                 hit, dmg, crit = _ilon_hero_strike(rng)
                 via = 'chain'
             else:
@@ -137,7 +155,7 @@ def simulate_battle(seed: int, max_rounds: int = 60,
             life[tgt] -= dmg
             events.append({'round': rnd, 'src': src, 'tgt': tgt, 'via': via,
                            'hit': hit, 'dmg': dmg, 'crit': crit,
-                           'life': dict(life)})
+                           'arm': arm, 'life': dict(life)})
             if life[tgt] <= 0:
                 alive[tgt] = False
                 # Native contract (FUN_14018350): LIFE<1 keeps the
