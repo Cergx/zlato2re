@@ -22,10 +22,11 @@ RS_PASS_TO_TRADE_PANEL = 0x0700000D
 #: `RS_SetPersonParameterI` (0x04000001, handler 0x140409D4): three arguments
 #: (owner, parameter, value). The handler's gate (`push 3; push 3`) passes for the
 #: packaged shape and returns 0.0 at 0x140913F8 when it fails; the body then
-#: compares the parameter name against the same literal table the reader uses and
-#: writes the value through the person manager. The port writes it into the same
-#: caller-supplied parameter table the reader consults, so a later read in the same
-#: run sees the new value.
+#: compares the parameter name and routes each name to its native writer
+#: (ENERGY pool, LIFE set_life, REPUTATION helper, the seven primary-stat
+#: clones in mode=1; EXPERIENCE/MAXIMUM LIFE fall through). The port applies
+#: ``_write_person_parameter`` to the same caller-supplied parameter table the
+#: reader consults, so a later read in the same run sees the native result.
 RS_SET_PERSON_PARAMETER_I = 0x04000001
 #: `RS_SetTribesRelation` (0x03000002, handler 0x14040078): the gate wants three
 #: arguments, and the packaged calls pass three strings. The body then reads three
@@ -207,6 +208,53 @@ PERSON_PARAMETERS = ('EXPERIENCE', 'REPUTATION', 'INTELLIGENCE', 'WISDOM',
 #: The person the getter can resolve in this port: only the hero's sheet
 #: parameters are packaged.
 PERSON_PARAMETER_OWNER = 'HERO'
+#: Primary stats the native setter routes to the calculator clones
+#: (FUN_1400b824/b5e8/b3ac/aabc/b170/acf8/af34, mode=1). The clones'
+#: contained semantics live in replay/stat_training.py.
+PERSON_STAT_PARAMETERS = frozenset((
+    'INTELLIGENCE', 'WISDOM', 'STRENGTH', 'CONSTITUTION', 'DEXTERITY',
+    'LUCK', 'PERCEPTION'))
+#: Cap standing for ``*(DAT_1407fb64 + 0x8c)`` — the ``ch_max_primary_value``
+#: settings entry (default 30; evidence/training-cap-setting-20261214.json).
+#: The native clones refuse any target outside [1, cap] before writing.
+PERSON_STAT_CAP = 30
+#: Names the native setter's comparison chain never matches (getter-only):
+#: EXPERIENCE and MAXIMUM LIFE fall through with no write.
+PERSON_PARAMETER_GETTER_ONLY = frozenset(('EXPERIENCE', 'MAXIMUM LIFE'))
+
+
+def _write_person_parameter(person_parameters, parameter, value):
+    """Apply one hero write with the native dispatcher FUN_140409d4 semantics.
+
+    ENERGY writes the pool field directly and REPUTATION goes through
+    FUN_1400aa18; both are plain assigns in effective-value terms. LIFE goes
+    through set_life FUN_14019674 (unconditional when the actor lock flag
+    +0xf58 is 0, raise-only when set); the port models the default unlocked
+    branch, the script-toggled lock being unmodelled. The seven primary
+    stats call the calculator clones in mode=1 (delta=0 folding of the
+    staged slots model in replay/stat_training.py): a refused cap writes
+    nothing, STRENGTH assigns, and every other stat's difference spills
+    into the STRENGTH delta slot +0x16c — the stat's own effective value
+    is unchanged. No packaged script writes the seven stats, ENERGY or
+    MAXIMUM LIFE (census 2026-12-14: 236 calls are REPUTATION x227, LIFE
+    x7, EXPERIENCE x2); an unseeded stat folds nothing rather than
+    inventing a base the sheet never supplied.
+    """
+    if parameter in PERSON_PARAMETER_GETTER_ONLY:
+        return
+    if parameter in PERSON_STAT_PARAMETERS:
+        target = int(value)
+        if target < 1 or target > PERSON_STAT_CAP:
+            return
+        if parameter == 'STRENGTH':
+            person_parameters['STRENGTH'] = float(target)
+        elif (parameter in person_parameters
+                and 'STRENGTH' in person_parameters):
+            person_parameters['STRENGTH'] = (
+                float(person_parameters['STRENGTH'])
+                + (target - int(float(person_parameters[parameter]))))
+        return
+    person_parameters[parameter] = float(value)
 #: Names the evaluator may WRITE even when the caller's state does not carry them.
 #: A write is allowed when the name is in this set OR already present in the
 #: state, which is the native script variable table (BT_VARS) plus the seeded
@@ -981,7 +1029,8 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                         raise UnsupportedDialogueScript(
                             'person parameter value is not finite')
                     if is_hero:
-                        person_parameters[parameter] = float(value)
+                        _write_person_parameter(person_parameters, parameter,
+                                                float(value))
                     # A non-hero owner (packaged: circus killing artist3 with
                     # LIFE=0) is recorded for the world consumer; only the
                     # hero's sheet is applied in this port.

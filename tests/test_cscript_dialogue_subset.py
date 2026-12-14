@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from automation.host_paths import resolve_host_path
-from cs_dialogue import UnsupportedDialogueScript, evaluate_supported_dialogue
+from cs_dialogue import (
+    UnsupportedDialogueScript, _write_person_parameter,
+    evaluate_supported_dialogue)
 from dialogue_delivery import DialogueDelivery
 from game_clock import GameClock
 from kotar_session import (
@@ -1663,6 +1665,48 @@ class TestSetPersonParameter(unittest.TestCase):
             person_parameters={'REPUTATION': 7.0})
         self.assertEqual(result['phrase_key'], 803)
         self.assertEqual(result['policy_commands'], ())
+
+
+class TestWritePersonParameter(unittest.TestCase):
+    """Native dispatcher FUN_140409d4 write routing (mode=1 clone fold)."""
+
+    def test_getter_only_names_write_nothing(self):
+        params = {'EXPERIENCE': 40.0, 'MAXIMUM LIFE': 80.0}
+        _write_person_parameter(params, 'EXPERIENCE', 999.0)
+        _write_person_parameter(params, 'MAXIMUM LIFE', 10.0)
+        self.assertEqual(params, {'EXPERIENCE': 40.0, 'MAXIMUM LIFE': 80.0})
+
+    def test_strength_assigns_but_other_stats_spill_into_strength(self):
+        params = {'STRENGTH': 10.0, 'DEXTERITY': 12.0, 'LUCK': 8.0}
+        _write_person_parameter(params, 'DEXTERITY', 15.0)
+        # +3 spills into the STRENGTH delta slot; DEXTERITY itself is unchanged.
+        self.assertEqual(params['STRENGTH'], 13.0)
+        self.assertEqual(params['DEXTERITY'], 12.0)
+        _write_person_parameter(params, 'STRENGTH', 20.0)
+        self.assertEqual(params['STRENGTH'], 20.0)
+        _write_person_parameter(params, 'LUCK', 5.0)
+        self.assertEqual(params['STRENGTH'], 17.0)   # -3 spill
+        self.assertEqual(params['LUCK'], 8.0)
+
+    def test_cap_refuses_out_of_range_targets(self):
+        params = {'STRENGTH': 10.0, 'DEXTERITY': 12.0}
+        _write_person_parameter(params, 'STRENGTH', 31.0)
+        _write_person_parameter(params, 'DEXTERITY', 0.0)
+        _write_person_parameter(params, 'LUCK', 99.0)
+        self.assertEqual(params, {'STRENGTH': 10.0, 'DEXTERITY': 12.0})
+
+    def test_unseeded_stat_folds_nothing(self):
+        params = {'STRENGTH': 10.0}
+        _write_person_parameter(params, 'WISDOM', 15.0)
+        self.assertEqual(params, {'STRENGTH': 10.0})
+
+    def test_energy_life_reputation_assign(self):
+        params = {'ENERGY': 30.0, 'LIFE': 80.0, 'REPUTATION': 7.0}
+        _write_person_parameter(params, 'ENERGY', 12.0)
+        _write_person_parameter(params, 'LIFE', 0.0)
+        _write_person_parameter(params, 'REPUTATION', 55.0)
+        self.assertEqual(params, {'ENERGY': 12.0, 'LIFE': 0.0,
+                                  'REPUTATION': 55.0})
 
 
 class TestScriptCreatedVariables(unittest.TestCase):
