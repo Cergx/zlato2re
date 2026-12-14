@@ -1,0 +1,7 @@
+{
+  "title": "ServerAPI slot+0x4c FUN_14036258: bitmap-resolve actor, copy 0x42 dwords record + out[0x42]=record[0]; slot+0x18 FUN_14037b90: cursor scan over person bitmap this+0x2568/+0x256c (dirty-list.hunt)",
+  "date": "2026-12-14",
+  "sources": "Server.dll vtable byte-reads (+0x4c=0x14036258,+0x18=0x14037b90); verified srv_p3 runs runs/dispref-20261214/q14036258 (22 lines), q14037b90 (55 lines head)",
+  "finding": "FUN_14036258(this,idx,out): if bitmap(this+0x1cf8,count+0x1cfc) valid: rec=*(this+0x1cf4+idx*4); copy 0x42 dwords rec->out; out[0x42]=rec[0]; return 1 else 0. Record head size 0x108. FUN_14037b90(this,buf): scans this+0x2568 bitmap (count+0x256c) from cursor for valid person ids (feeds type0x12 dirty list in FUN_0041947c). EXE type5 string-from-out[0] semantics [INFERENCE record starts inline-name]",
+  "status": "PROVEN_STATIC (heads)"
+}
