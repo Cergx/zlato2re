@@ -1,0 +1,7 @@
+{
+  "title": "Volkodlak_Human L62.P114_Volkodlak_Human (l19_2 (52,41), inv013_barman, custom d114) wired as merchant p114l192 (owner key 220, generated-only): headless probe TRADE via reply 312 (terminal rows: choose 3 of (8966,13876,312)); slot1 save-derived refuses 'not uniquely carried' (pinned); generated buy instance=9 ref=413 for 187 + schema-33 resume pinned (committed L19_Volkodlak_povtor=1)",
+  "date": "2026-12-14",
+  "sources": "Probe round 5: evidence/merchant-p418-l12_2_2-wired-20261214.json (runs/trader-probe-20261214/probe6.py slava-seeded: l19_2 P114 TRADE via reply 312 on slot8 rows); terminal discrepancy measured: session rows (slot1-class) show three replies (8966,13876,312) vs probe's two — reply 312 is choose 3 in terminal; slot1 load_trade_snapshot REFUSES 'not uniquely carried' (pinned); generated stock level=10 seed=3 inv013 identical to p696l21 (20 records, sole singleton instance9 ref413); terminal pipe probe (choose 3) + schema-33 resume verified in-session (runs/trader-probe-20261214/p114l192-checkpoint.json); test test_terminal_p114_l19_2_generated_only OK",
+  "finding": "Registry now 82 merchants / 82 covered placements of 99 (17 uncovered). P114 wired generated-only. Round-5 qualified-but-unwired: Marvia l1_2_2 (39,51) inv013 barman TRADE via 9895, P74 Piven l2_2_1 (134,58) inv013 TRADE via 13628, P88 Ra_Town_Jeveler l3_1_2 (53,40) inv019jev TRADE via 13382",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken"
+}
