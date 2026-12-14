@@ -1,0 +1,7 @@
+{
+  "title": "ClientAPI EXE object: FUN_0042ca7c allocs obj, *obj=&PTR_LAB_00481060, DAT_0046c368=obj; vtable 0x481060 = 10 fn slots (0x40d59c/62c/5e4/358/260/168/450/57c/558/538) then RTTI data; slot+0x30 entry=0x4810a8 (non-code) — Client (*DAT_121109a4+0x30) calls unresolved [OPEN]",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/dispref-20261214/q46c368 (refs), q42ca7c (FUN_0042ca7c [[0042ca7c,0042d7da]] line19 *local=&PTR_LAB_00481060, lines137-142 DAT_0046c368=local_40); PE byte-read GoldenLand.exe vtable 0x481060 dwords",
+  "finding": "EXE host block field +0x14 (DAT_0046c214) = DAT_0046c368 object allocated in FUN_0042ca7c (FUN_00402fdc(0x14,1,0,0)), vtable 0x481060 with 10 code slots then non-code entries (0x19930520,1,0x4810a8...). Client-side (*DAT_121109a4+0x30)(0xdb/0xdc) calls from FUN_120c2fb0 do not resolve to a code pointer in this table [OPEN: secondary interface vtable at obj+off, or different object instance]",
+  "status": "PROVEN_STATIC vtable dump. Slot+0x30 OPEN"
+}
