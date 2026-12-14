@@ -1,0 +1,7 @@
+{
+  "title": "Kor_AferistFriend L2.P589_Kor_AferistFriend (l2_1 (149,126), inv019_jeveler, custom d589) wired as merchant p589l21 (owner key 216, generated-only): headless probe TRADE via reply 10575 (choose 3)+close; slot1 save-derived refuses 'not uniquely carried' (pinned); generated buy instance=12 ref=1 for 100 + schema-33 resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 4: evidence/merchant-p174-l9_2_1-wired-20261214.json (runs/trader-probe-20261214/probe5.py: l2_1 P589 TRADE via reply 10575 on slot8 inputs; reply 5314-class branch in sibling P324 probe also hit REPUTATION-seeding failures on some branches); decode probe: slot1 load_person_inventory/load_trade_snapshot REFUSE 'not uniquely carried' for L2_1 chunk (pinned); generated stock level=10 seed=3 inv019_jeveler identical to p318l121 (116 records, wallet instance2 812x607); terminal pipe probe (choose 3) + schema-33 resume verified in-session (runs/trader-probe-20261214/p589l21-checkpoint.json, committed: none); test test_terminal_p589_l2_1_generated_only OK",
+  "finding": "Registry now 78 merchants / 78 covered placements of 99 (21 uncovered). P589 wired generated-only. Round-4 qualified-but-unwired: P324 l19 (253,120) inv019jev TRADE via 6666, P167 l53 (24,69) inv008 slot1-gated TRADE via 357; P448 l9_2 trade-on-nonclose-page pattern and P526 l11_1_2 REPUTATION-seeding remain open probes",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken"
+}
