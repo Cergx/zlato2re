@@ -1,0 +1,7 @@
+{
+  "title": "Fallback FUN_12059dd8 complete: gated id->string ladder over DAT_120f83c0 (17 entries step2, iVar 0..0x20); hit this+0x284=string,this+0x288=param; miss this+0x284=0xffff,+0x288=0",
+  "date": "2026-12-15",
+  "sources": "Verified cli_p run runs/dispref-20261214/q12059dd8 (FUN_12059dd8 [[12059dd8,12059f50]] complete 28 lines)",
+  "finding": "FUN_12059dd8 __thiscall(this,param_1): early return if (*(DAT_12106af0+0x8c)==0 || *(DAT_12110ed4+0x13c)!=0 || *DAT_12110924!=0 || param_1==*(this+0x288)). Ladder compares param_1 vs DAT_120f83c0,+8,+16,... stepping iVar1 0,2,4,...,0x20 (17 slots stride 8 = id/string pairs); hit: *(this+0x284)=(&DAT_120f83c4)[iVar1] (paired string ptr), *(this+0x288)=param_1. Miss: *(this+0x284)=0xffff, +0x288=0",
+  "status": "PROVEN_STATIC complete"
+}
