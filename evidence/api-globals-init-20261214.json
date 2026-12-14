@@ -1,0 +1,7 @@
+{
+  "title": "EXE API init FUN_0042c624: LoadLibrary×2 -> GetProcAddress GetServerAPI/GetClientAPI -> factories fill block DAT_0046d820.. (DAT_0046d830=ServerAPI obj ptr used by pump; DAT_0046d824/d844 called; table DAT_0046c208 copied to d8a0..)",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q42c624 (FUN_0042c624 [[0042c624,0042c86c]] lines6-66)",
+  "finding": "FUN_0042c624: DAT_0046c2d4/d8 = LoadLibraryA(dll1/dll2) with 'Can't attached %s' error path; DAT_0046c2dc=GetProcAddress(h1,'GetServerAPI'), DAT_0046c2e0=GetProcAddress(h2,'GetClientAPI'); calls factories then (*DAT_0046d824)(), (*DAT_0046d844)(); copies DAT_0046c208[0..5] -> _DAT_0046d8a0... Pump DAT_0046d830 is ServerAPI object pointer within factory-filled block (d820 base)",
+  "status": "PROVEN_STATIC"
+}
