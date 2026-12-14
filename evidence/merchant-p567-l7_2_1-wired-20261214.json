@@ -1,0 +1,7 @@
+{
+  "title": "Baloon_Trader L9.P567_Baloon_Trader (l7_2_1 (34,54), inv013_barman, custom d568) wired as merchant p567l721 (owner key 225, generated-only): slot1 save-derived refuses 'not uniquely carried' (pinned); generated buy via choose 2 (slot1 reply 5586+close; slot8 probe reply 16038) instance=9 ref=413 for 187 + schema-33 resume pinned (committed L7_barmen_povtor1=2)",
+  "date": "2026-12-14",
+  "sources": "Probe round 6: evidence/merchant-p231-l42_1-wired-20261214.json (runs/trader-probe-20261214/probe7.py slava-seeded slot8: TRADE via reply 16038); row-dependent replies measured: slot1 page 9822 replies (3255,5586) TRADE via 5586+close (BFS), slot8 page 9825 replies (16038,2466); slot1 load_trade_snapshot REFUSES 'not uniquely carried' (pinned); generated stock level=10 seed=3 inv013 identical to p696l21 (20 records, sole singleton instance9 ref413); terminal pipe probe (choose 2) + schema-33 resume verified in-session (runs/trader-probe-20261214/p567l721-checkpoint.json); test test_terminal_p567_l7_2_1_generated_only OK",
+  "finding": "Registry now 87 merchants / 87 covered placements of 99 (12 uncovered). Baloon l7_2_1 wired generated-only. Last round-6 qualified: P567 second placement l9_2 (185,160) inv020 TRADE via 3498",
+  "status": "PROVEN_OFFLINE (probe + refusal + pipe pins green); walk pin not taken"
+}
