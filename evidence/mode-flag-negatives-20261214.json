@@ -1,0 +1,7 @@
+{
+  "title": "Mode-flag (this+0x18) consumer: consolidated negatives — FUN_14007fb0/FUN_1400d7e4(ctor) zero field refs; dbc0/dbd0 are mid-function offsets in srv_p3 (CREATE FAILED); slot6 candidates RET-stub/destructor/writer. Consumer OPEN (likely slot target in getter class vtable not yet identified)",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs runs/dispref-20261214/q14007fb0 (341 lines 0 hits), q1400d7e4 (334 lines 0 hits, ctor vptrs 0x1408dd00/60), q14019780/q14019788/q1401edc4 (stub/dtor/writer), q1400dbc0 (CREATE FAILED, inside FUN_1400d7e4)",
+  "finding": "this+0x18 mode flag toggled by FUN_14008b78 around getter pairs (evidence/mode-flag-open-20261214.json) is NOT read in: 07fb0 modifier eval, cb64, c458, 7e20 (prior), ca4c/bde0 bodies (vtable-dispatched), d7e4 ctor. Getter-class vtable slot targets (+0x14/+0x18/+0x28) unidentified — consumer presumably there [OPEN]",
+  "status": "PROVEN_STATIC negatives. Consumer OPEN"
+}
