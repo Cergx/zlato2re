@@ -3397,9 +3397,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         refresh_calculated_clock_controls()
         refresh_checkpoint_button()
 
+    def play_ui_click(control):
+        # Native PLAY_ON_CLICK (ui_panel control declaration) via the DARE
+        # Sample route; fail-soft so a missing backend/resource can never
+        # break the panel toggle.
+        ref = control.get('PLAY_ON_CLICK') if control else None
+        backend = state.get('audio_backend')
+        if ref and backend is not None:
+            try:
+                backend.play_sample_ref(ref)
+            except Exception:
+                pass
+
     def open_quest_journal():
         if state['current_quests'] is None:
             return
+        try:
+            play_ui_click(journal_control)
+        except NameError:
+            pass
         window = state['quest_window']
         if window is not None:
             window.deiconify()
@@ -4583,6 +4599,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if state['walking']:
             return
         show = not state['inventory_visible']
+        try:
+            play_ui_click(inventory_control)
+        except NameError:
+            pass
         if show:
             state['inventory_visible'] = True
             inventory_preview_image()
