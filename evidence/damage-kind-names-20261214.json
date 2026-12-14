@@ -1,0 +1,7 @@
+{
+  "title": "Damage kind names per branch CONFIRMED via port dictionaries: mod33=chopping(hacking), mod34=crushing, mod35=piercing(pricking); unarmed fixture crushing(1,8) others(0,0) matches f5e0/f2d0 getters",
+  "date": "2026-12-14",
+  "sources": "replay/hero_card.py:206-207 (33 damage_chopping, 34 damage_crushing, 35 damage_piercing), :376 _DAMAGE_EFFECT {crushing:34, hacking:33, pricking:35}, :428-463 fixtures; getters FUN_1201f5e0 (mod34, unarmed 8x term) + FUN_1201f2d0 (mod33, unarmed 0/0)",
+  "finding": "Closes 'kind names open' in evidence/damage-channels-20261214.json: mod34/FUN_1201f5e0 fields +0x7c/+0x80 = crushing; mod33/FUN_1201f2d0 +0x84/+0x88 = chopping(hacking); mod35 +0x8c/+0x90 = piercing(pricking). Unarmed: crushing (1,8) via 8.0 multiplier, chopping/piercing (0,0) — consistent both sides",
+  "status": "PROVEN_OFFLINE (port dicts + fixtures cross-check getters)"
+}
