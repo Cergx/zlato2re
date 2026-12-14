@@ -1,0 +1,7 @@
+{
+  "title": "Packet-queue producers census (FUN_00417b08 callers=3): FUN_00416c84 type10 (name sub+0x208), FUN_00416e74 type10 (name literal 0x417284, field 0xec, sets record+0x100=2), thunk site 0x42ca26 enclosing function UNRECOVERED [OPEN candidate for types11/12/13]",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/dispref-20261214/q417b08c (CallersOf=3), q416e74 lines183-225 (record+0x100=2, local_164=10/=2/0xec, s_client_connect_004816c4 log string), q42ca26 (ListingAt: thunk CALL;RET, function=none), q42c9a0 (CreateAndDump no function)",
+  "finding": "Both recovered producers emit queued type10 structs only (respawn/reposition family). FUN_00416e74 additionally: FUN_00413428(iVar5+0x418,0x2000), *(iVar5+0x2418)=1, +0x2428/+0x242c=puVar11[1], *(iVar5+0x6684)=ROUND((float)puVar11[1]) FPU rounding, +0x6680=-1. Third producer site 0x42ca26 thunk tail-call; containing function not recovered by CreateAndDump at 0x42c9a0 [OPEN]",
+  "status": "PROVEN_STATIC census; third producer OPEN"
+}
