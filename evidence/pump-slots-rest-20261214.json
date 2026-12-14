@@ -1,0 +1,7 @@
+{
+  "title": "Pump slots rest: +0xb8 FUN_1402c5ac (gate DAT_14088de8+0x2cc), +0xbc FUN_1402c6a4 (fallback FUN_14044000), +0xc8 FUN_140309f8 (*(DAT_14088de8+4)=0 token-clear), +0xe8 FUN_1402d7e8 (len/0x11 chunks), +0xec FUN_1402daf0",
+  "date": "2026-12-14",
+  "sources": "Server.dll vtable byte-reads (+0xb8=0x1402c5ac,+0xbc=0x1402c6a4,+0xc8=0x140309f8,+0xe8=0x1402d7e8,+0xec=0x1402daf0); verified srv_p3 runs runs/dispref-20261214/q1402c5ac/q1402c6a4/q140309f8/q1402d7e8/q1402daf0 heads",
+  "finding": "FUN_1402c5ac(this,idx,out): null-out guard, DAT_14088de8+0x2cc!=0 gate, bitmap resolve. FUN_1402c6a4: bitmap-invalid -> FUN_14044000(DAT_14088de8) + return 0. FUN_140309f8: *(DAT_14088de8+4)=0 (case7 token-match clear). FUN_1402d7e8(this,idx,len,buf): bitmap + len!=0, processes len/0x11 chunks. FUN_1402daf0(this,idx,len,...): len==0 -> return 0 early",
+  "status": "PROVEN_STATIC (heads)"
+}
