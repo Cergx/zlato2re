@@ -4843,6 +4843,59 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                       history)
         self.assertIn('merchant owner=218 wallet=679', history)
 
+    def test_terminal_p418_l12_2_2_generated_only(self):
+        # Prolem_Ustranitel (l12_2_2 (146,117), inv013_barman,
+        # generic barman dialogue): no configured save carries an
+        # L12_2_2 chunk, so the save-derived arm refuses; generated
+        # arm verified headless first (probe6: TRADE via reply 9895).
+        from replay.save_merchant import (SaveMerchantError,
+                                          load_trade_snapshot)
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        slot1_copy = out_dir / 'slot1-copy.sav'
+        slot1_copy.write_bytes(_save('slot1.sav'))
+        with self.assertRaises(SaveMerchantError) as ctx:
+            load_trade_snapshot(
+                str(slot1_copy), generation_merchant='p418l122')
+        self.assertIn('0 L12_2_2 chunks', str(ctx.exception))
+        checkpoint = out_dir / 'p418l122-generated-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        script = '\n'.join([
+            'choose 1', 'trade-quote 9', 'trade-buy 9',
+            'save ' + str(checkpoint), 'quit', '',
+        ])
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--level', 'l12_2_2', '--x', '146', '--y', '117',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p418l122'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate(script, timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=9 ref=413 '
+            'x1 for 187.', history)
+        self.assertIn('Wallets: Hero 1000->813; merchant 642->829.',
+                      history)
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history2, _ = proc2.communicate('trade-state\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('Hero owner=171 wallet=813', history2)
+        self.assertIn('merchant owner=219 wallet=829', history2)
+
     def test_terminal_p517_l13_1_generated_only(self):
         # No configured save carries an L13_1 chunk: save-derived refuses.
         # Custom d517.age script: page 8868, choice 1 reaches TRADE.
