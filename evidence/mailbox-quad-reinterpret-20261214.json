@@ -1,0 +1,7 @@
+{
+  "title": "Mailbox quad reinterpreted: DAT_12110f28+0x424..430 = panel mode latch + UI surfaces (render FUN_120811c0 mode enum +0x438 selects surfaces +0x418/41c/420/424/428/42c via FUN_12015d38), written by FUN_120c7358/FUN_12081a8c ctor, read as mode by FUN_120c86b8 (==0x13); NOT a drained command queue — type3 pump writer still OPEN",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p runs qdisp424c (26 refs), qdisp428/qdisp42c/qdisp430 censuses, q120811c0 (76 lines complete), q12080dc8 (150 head), q12081a8c (92 head), q120c86b8 (210 lines, line153)",
+  "finding": "FindDispRefs 0x424/428/42c/430 in Client.dll: writers FUN_120c7358 (all 4 fields) + FUN_12081a8c ctor (zeroes, vtable PTR_LAB_121298c8); readers FUN_120811c0 render (this+0x438 mode: 3->draw surfaces +0x424,+0x428@0x1df/0x62; 4->+0x42c; 0->+0x418; 1->+0x41c; 2->+0x420 via FUN_12015d38), FUN_12080dc8 main_interface (*(this+0x430) handle vtable+0x60/+0x6c), FUN_12081530/12081998 (+0x430 ==-1 set -1), FUN_120c86b8 tick (*(param+0x424)==0x13 mode compare; also +0x418 computed, +0x588/58c pos, mailbox type1 enqueue). Quad fields therefore = last-command latch overlaid with panel surface handles on the DAT_12110f28 singleton panel object [dual-use exact split OPEN]. No consumer forwards quad into EXE pump stream; EXE-side type3 emitter remains OPEN (next: putByte census on host+0x11c owners)",
+  "status": "PROVEN_STATIC (censuses+heads); type3 writer OPEN"
+}
