@@ -1,7 +1,0 @@
-{
-  "title": "Calculator FUN_14055c58 sole caller FUN_1401bbcc (type2 slot12) at 0x1401bd41+0x1401be01; attack issuance chain closed: dispatcher slot12 -> FUN_1401bbcc -> FUN_14055c58",
-  "date": "2026-12-15",
-  "sources": "Verified srv_p3 run runs/dispref-20261214/q14055c58call (CALLER COUNT=2, both in FUN_1401bbcc)",
-  "finding": "No other Server.dll caller invokes the calculator entry. All attacks (player/enemy) flow through FUN_1401bbcc slot12 admission (AP/proximity/mode checks) into FUN_14055c58. Remaining OPEN: Client/EXE producers that arm slot12 (pair set + trigger) for enemy actors",
-  "status": "PROVEN_STATIC"
-}

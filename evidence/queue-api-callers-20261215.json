@@ -1,7 +1,0 @@
-{
-  "title": "Queue API FUN_14025f84 callers=12: item delegates FUN_140455c0 equip (7 sites), FUN_14044b20 transfer (2), FUN_140447c8 worn-swap (2), FUN_1402382c (1) — pending events are item-transfer notifications",
-  "date": "2026-12-15",
-  "sources": "Verified srv_p3 run runs/dispref-20261214/q14025f84c (CallersOf FUN_14025f84 = 12); delegate identities evidence/a04c (equip 455c0, transfer 44b20, worn-swap 447c8)",
-  "finding": "All direct callers are a04c item-operation delegates + FUN_1402382c: equip/transfer/worn-swap enqueue notifications (code,payload) to actor pending queue, drained by EXE poller as type0x18 packets. Inline-idiom writers (cast debit code6, FUN_14025a78/b8c code10) bypass the API function but share layout",
-  "status": "PROVEN_STATIC census"
-}

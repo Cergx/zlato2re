@@ -1,7 +1,0 @@
-{
-  "title": "Poller FUN_00414f04 slots: +0x58 FUN_14025cf4 shadow-compare actor+0x268/+0x26c; +0x78 FUN_1402c130 consume pending triple (+0x504 flag->*out=+0x500, clear); +0xac FUN_14030a6c returns *(DAT_14088e18+0xc); +0x74 FUN_1402bfd4 list (actor+0x4b0 gate)",
-  "date": "2026-12-15",
-  "sources": "Server.dll vtable byte-reads (+0x54=0x1402b840,+0x58=0x14025cf4,+0x74=0x1402bfd4,+0x78=0x1402c130,+0xac=0x14030a6c); verified EXE run q414f04 (FUN_00414f04 [[00414f04,004158f2]] lines3-50), srv_p3 runs q14025cf4/q1402bfd4/q1402c130/q14030a6c heads",
-  "finding": "FUN_00414f04(host,record) polls ServerAPI per frame into record+0x2658 mailbox: +0x78!=0 -> type0x19; +0x58 shadow-change -> type0x1a+idx; +0x54 consume-clear !=-1 -> type0x1b+val; +0xac global !=-1 -> type10+val; +0x74 list -> type0x18 pairs. Slot semantics: 58=sync shadow+0x26c:=+0x268,out=+0x268; 78=if +0x504 {+0x504=0; *out=+0x500; return1}; ac=global getter DAT_14088e18+0xc; 74=bitmap+actor+0x4b0-gated list fill (46 lines)",
-  "status": "PROVEN_STATIC (heads)"
-}

@@ -1,0 +1,7 @@
+{
+  "title": "MHDR sub-cell field census (l1_2/l1_3): 6B sub-cell = [u16 tex id (175-186 distinct)][enum byte 0..5: l1_2 {0,1,4,5}, l1_3 {0,4}][0 const][byte][0/255 flag]; enum+flag independent (cross-tab full) — surface-enum and walk-bit candidates, binding OPEN",
+  "date": "2026-12-14",
+  "sources": "Offline census via replay.tile_grid.load_grid (l1_2 168x164, l1_3 174x174): per-offset distinct counts 0..23, histograms off2/off5, cross-tab (off2,off5), u16@0 top values",
+  "finding": "Sub-cell layout (x4 per 24B tile): +0 u16 texture/tile id (top: l1_3 0xff84 x19998, l1_2 0x0000 x11489), +2 enum byte (l1_2: 4x18847/0x8499/1x201/5x5; l1_3: 0x24792/4x5484), +3 zero const, +4 byte (14-53 distinct), +5 binary 0/255 (~30/70). off2 enum (6-value range) matches 7-name sfx surface set size; off5 binary matches walk-bit cardinality. Value->surface naming needs ground-truth join (rendered tile art / live position) [OPEN]",
+  "status": "PROVEN_OFFLINE census. Bindings OPEN"
+}

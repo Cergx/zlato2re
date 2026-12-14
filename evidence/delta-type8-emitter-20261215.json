@@ -1,7 +1,0 @@
-{
-  "title": "Delta emitter FUN_00418d34(host,record,stream): type8 header (putByte8, word host+0x9160 tick, word prevTag record+0x414, byte ServerAPI slot+0x14) then FUN_00418dc4 ring-diff prev->cur snapshot (record slots (tag&0xf)*0x10, reset if stale >0xf)",
-  "date": "2026-12-15",
-  "sources": "Verified EXE run runs/dispref-20261214/q418d34 (FUN_00418d34 [[00418d34,00418dc0]] 21 lines); frame tick evidence/frame-tick-assembly-20261214.json",
-  "finding": "curSlot=host+0x9160&0xf; prevTag=*(record+0x414); stale if prevTag==-1 || curFull-prevTag>0xf (full counter diff) -> prevPtr=NULL,prevTag=-1; else prevPtr=record+(prevTag&0xf)*0x10. Emit + FUN_00418dc4(this,extraout_EDX,prevPtr,record+curSlot*0x10,stream). Per-record 16-slot snapshot ring at record base, tag at +0x414",
-  "status": "PROVEN_STATIC"
-}

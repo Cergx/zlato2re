@@ -1,7 +1,0 @@
-{
-  "title": "Pending-queue API FUN_14025f84(manager,idx,code,payload): bitmap-scan actors, first valid gets free slot pi[300+i]=code, pi[0x130+i]=payload (+0x4b0/+0x4c0); full queue -> drop silently",
-  "date": "2026-12-15",
-  "sources": "Verified srv_p3 run runs/dispref-20261214/q14025f84 (FUN_14025f84 [[14025f84,1402617b]] lines30-59)",
-  "finding": "FUN_14025f84 __thiscall(manager,actorIdx,code,payload): resolve actor via this+0x1cf4 bitmap registry; slot=first i in 0..3 with actor[300+i]==0 (if all full return); actor[300+slot]=code; actor[0x130+slot]=payload. Inline copies of same idiom in FUN_140265b4 (code6), FUN_14025a78/b8c (code10), FUN_14017aa4/FUN_14025c48 (code6)",
-  "status": "PROVEN_STATIC"
-}

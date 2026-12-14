@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1205625c (698 lines) identified: Client command dispatcher — opcode switch param_1[1] (0x27/0x48/0x4f/0x56...), actor bitmap DAT_12110f28+0x3dc/+0x3d8 table; 6 mailbox enqueues are reply/forward paths, not standalone enemy AI",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1205625c (FUN_1205625c [[1205625c,12057634]] lines3-45)",
+  "finding": "Entry: if opcode 0x27 && state+0x6f0==0x10 -> clear state fields; FUN_120c4dfc/FUN_120c54dc actor lookup via bitmap (+0x3dc ptr, +0x3e0 count) and table (+0x3d8); opcode 0x48 -> FUN_1204f264, 0x4f -> FUN_1204bf94, other -> reset this+0x248/+0x254/+0x284 fields. Enemy decision producer still OPEN (this dispatcher forwards both sides)",
+  "status": "PROVEN_STATIC head (45/698 lines)"
+}

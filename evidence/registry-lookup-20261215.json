@@ -1,7 +1,0 @@
-{
-  "title": "Registry lookup FUN_1203fbd4: dual sorted lists this+0xbc/+0xc4; FUN_12003600 presence + FUN_12003a1c value; listing 0x1203fc07 MOV EAX,[ESP] proves return=entry value ptr (decompiler return-0 artifact), miss->0",
-  "date": "2026-12-15",
-  "sources": "Verified cli_p run runs/dispref-20261214/q1203fbd4 (decomp) + q1203fbd4list (ListingAt 0x1203fbf5-0x1203fc0e)",
-  "finding": "FUN_1203fbd4(this,id): if FUN_12003600(this+0xbc,id)!=0: FUN_12003a1c(this+0xbc,id,&tmp) hit -> return tmp (listing MOV EAX,[ESP] at 0x1203fc07; RET 4). Miss -> try list this+0xc4 same way. Both miss -> 0x1203fc3d zero return. Caller FUN_12044478 reads *(returnedRec+0xc0) as kind; NULL/0 -> -1",
-  "status": "PROVEN_STATIC (decomp+listing)"
-}

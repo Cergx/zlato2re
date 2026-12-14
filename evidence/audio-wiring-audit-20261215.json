@@ -1,7 +1,0 @@
-{
-  "title": "Audio audit: dialogue VO wired in viewer (DareAudioBackend.play_dialogue_ref via play_view_audio/play_placed_audio); UI PLAY_ON_CLICK wav parsed+resolved but never played (backend OGG-only, no click call site); anim-sfx wav joins exist, triggers absent with combat events",
-  "date": "2026-12-15",
-  "sources": "replay/input_play.py:1011 (backend init), 6110/10679 (play calls), 9702 (close); replay/dare_audio.py:110 play_dialogue_ref only; replay/ui_panel.py PLAY_ON_CLICK parse; replay/sound_map.py:205 click resolve",
-  "finding": "Three audio classes: (1) dialogue VO OGG — fully wired PORT_ONLY through DARE (measured duration floor ~2s/88200 samples in dare_audio.py). (2) UI click WAV (PLAY_ON_CLICK inventory/journal) — parsed by ui_panel and resolved by sound_map.resolve, zero playback call sites in input_play; DareAudioBackend exposes no wav/click method. (3) anim sfx WAV (sounds\\persons\\<creature>\\<anim>_<n>.wav) — joins in sound_map, no triggers (same combat-event gap as viewer anims)",
-  "status": "PROVEN_STATIC audit. Click/sfx playback OPEN"
-}

@@ -1,7 +1,0 @@
-{
-  "title": "Refresh walk2: pvVar5 nested bitmap resolve (idx2 via +0x1c table, rec2 via +0xc), FUN_120a5f60 gate, kind19/flag2 filter -> append into this+0x214 container (grow FUN_12020fc8+10) with bitmap +0x21c",
-  "date": "2026-12-15",
-  "sources": "Verified cli_p run runs/dispref-20261214/q120525bc lines113-185",
-  "finding": "FUN_120525bc: for set bits idx in pvVar5 (+0x20 count/+0x24 bits): idx2=*( *(pvVar5+0x1c) + idx*4 ); gate idx2<*(pvVar5+0x10) && bitmap(pvVar5+0x14)[idx2] (throw-guards); rec2=*( *(pvVar5+0xc) + idx2*4 ); iVar6=FUN_120a5f60(pvVar5,rec2); if iVar6: if *(DAT_12106bc0+0x8c)==0: admit if *(iVar6+8)!=0x19; else admit if kind!=0x19 || (*(iVar6+0xc)&2)==0. Admit: if outIdx>=*(this+0x218) FUN_12020fc8(this+0x210,outIdx+10); set bit *(this+0x21c), *( *(this+0x214) + outIdx*4 )=rec2, outIdx++",
-  "status": "PROVEN_STATIC (lines 113-185/455)"
-}

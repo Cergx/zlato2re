@@ -1,0 +1,7 @@
+{
+  "title": "dare.dll exports=89: Stream* (file) + Sample* (short sfx: Create@16/Load@24/Play@4/PlayEx@24/Play3DEx@32/GetInfo/SetVAMParams) + Channel*/Music*/CD*; native Client backend FUN_120bf928 dispatches via entry table this+0x4014 (stride0x10, +8 handle/+0xc channel); SampleCreate(0,0,0,0) probe returned 0 (args unknown)",
+  "date": "2026-12-14",
+  "sources": "PE export directory read of runtime/disposable/base/game/dare.dll (89 names); verified cli_p runs runs/dispref-20261214/q120bf928 (FUN_120bf928 [[120bf928,120bfb5d]]), q120bf8c4 (stop-prepare); live probe runs/dare-wav-probe/probe_sample.py (init=1 start=1 sample=0 load=0 play=0)",
+  "finding": "Native short-sfx route exists in DARE (Sample API) and Client backend FUN_120bf928(this,id,...9 args): idx=FUN_120c0dcc(this,id); handle=*(this+0x4014+8+idx*0x10); branches SamplePlayEx/SamplePlay3DEx/SampleSetVAMParams(handle,6,0)/StreamPlay by entry state. SampleCreate argument contract not recovered (zero-args probe fails); creator callers in Client not yet censused [OPEN]",
+  "status": "PROVEN_STATIC census + PROVEN_LIVE probe-negative. SampleCreate contract OPEN"
+}

@@ -1,7 +1,0 @@
-{
-  "title": "ServerAPI slot+0x40 FUN_14037d58: cursor-scan person bitmap (this+0x2568/+0x256c), fills outTable stride 0x3c with person+4 blocks; EXE FUN_00416854 refreshes global DAT_00465e00 person list per frame tick (init 0x100x0xf-dword entries)",
-  "date": "2026-12-15",
-  "sources": "Server.dll vtable byte-read (+0x40=0x14037d58); verified srv_p3 run runs/dispref-20261215/q14037d58 (75 lines); EXE run q416854 (FUN_00416854 [[00416854,00416c82]] lines3-45)",
-  "finding": "FUN_14037d58(this,idx,out): scan bitmap from 0, per valid person: dst=out+count*0x3c; copy *(person+4) block dwords [0],[1],... (puVar1=person+4 or NULL); count++ ... FUN_00416854(host,record): slot=(host+0x9160&0xf), record+slot*0x10 fields set from host+0x917c counter; DAT_00469a00=slot+0x40(recordIdx,&DAT_00465e00); modulo host+0x917c%host+0x9178 scheduling. Frame-tick step1=person-list refresh, not AI decision",
-  "status": "PROVEN_STATIC"
-}

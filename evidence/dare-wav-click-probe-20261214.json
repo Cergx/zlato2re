@@ -1,0 +1,7 @@
+{
+  "title": "DARE WAV click probe: StreamCreateFile accepts RIFF wav (inventory 60884B) but stream ends before any position report (sub-second click below ~2s DARE cursor floor) — file-stream route unfit for UI clicks; native short-sfx path OPEN",
+  "date": "2026-12-14",
+  "sources": "Disposable experiment runs/dare-wav-probe/probe.py (work-tree run dir, x86 PowerShell worker via DareAudioBackend._worker_command); stdout empty, stderr 'DARE stream ended before reporting any position', rc=1",
+  "finding": "sounds\\ui\\panel\\inventory resolves to 60884-byte RIFF wav; journal 103632-byte RIFF. Worker: Init/Start ok, StreamCreateFile token valid (no throw there), StreamPlay issued, then StreamGetFilePosition=-1 (slot empty) with sawNonzero=false -> throw. Same signature as sub-2s OGG resources (measured floor): short clicks cannot report cursor advance via file stream. Native UI click path likely sample/memory play [OPEN]",
+  "status": "PROVEN_LIVE (probe). Click route OPEN"
+}

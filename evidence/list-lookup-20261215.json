@@ -1,7 +1,0 @@
-{
-  "title": "List lookup FUN_12003a1c(list,key,out*): FUN_120034d0 search hit -> *out=*(list+4)[1] (entry+4), return 1; miss -> *out=0, return 0",
-  "date": "2026-12-15",
-  "sources": "Verified cli_p run runs/dispref-20261214/q12003a1c (FUN_12003a1c [[12003a1c,12003a6b]] complete 15 lines)",
-  "finding": "FUN_12003a1c(this=list,param_1=key,param_2=outPtr): iVar1=FUN_120034d0(this,key,&stackTmp); if hit && out!=NULL: *out=*(undefined4*)(*(int*)(this+4)+4) — value field at entry+4 of node array *(this+4); return 1. Miss: *out=0 (if out), return 0. Used by opcode-0x4f handler against this+0x194/+0x198/+0x19c lists",
-  "status": "PROVEN_STATIC complete"
-}

@@ -1,0 +1,7 @@
+{
+  "title": "Pending code6 writers: FUN_14025c48 pure queue helper (code6+payload param_1 to first actor); FUN_14017aa4 big pair-action handler (278 lines, queues code6 x2 sites, flag param[0xaef] by *(rec+0x220)==0x10); cast debit FUN_140265b4 also code6",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs runs/dispref-20261214/q14025c48 (14 lines), q14017aa4 (278 lines head); census evidence/pending-queue-writers-20261215.json",
+  "finding": "FUN_14025c48(this,payload): actor=**(this+0x1cf4); first free slot: [300+i]=6, [0x130+i]=payload. FUN_14017aa4(this,other): gated (other[5]&0x3e)==2; resolves via DAT_14088dc4+0x14 getter + FUN_14026354/FUN_140357a4; sets this[0xaef] by resolved+0x220==0x10; queues code6 at two sites (census 14017d18/14017da6)",
+  "status": "PROVEN_STATIC"
+}

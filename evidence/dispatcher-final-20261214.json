@@ -1,0 +1,7 @@
+{
+  "title": "Dispatcher final: 0x27/0x29 FUN_1205ad98, 0x28/0x2a FUN_1205ae30, 0x2b two-phase timer (FUN_1203f6c8 + FUN_12098f90 remaining->this+0x28c), close this+0x2ec=0; fallthrough FUN_1203f6c8(2,1,0x38,0x39). FUN_1205625c fully read 698 lines",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1205625c lines660-697 (complete)",
+  "finding": "FUN_1205625c close: cases 0x27/0x29 op(0x3f|0x50)->FUN_1205ad98(this); 0x28/0x2a->FUN_1205ae30(this); 0x2b op0x3a: FUN_1203f6c8(this+400,0x2b,10,&DAT_12110964,0); rem=FUN_12098f90(DAT_12110d9c); this+0x28c = rem < *(this+0x2c4)+DAT_12110964 ? 0 : rem-(...); FUN_1203f6c8(...,0x2b,9,DAT_12110964,0). Switch exit: *(this+0x2ec)=0. Outer path (actor-null early): FUN_1203f6c8(this+400,2,1,0x38,0x39); type3&&op27 -> FUN_12089f94(DAT_12110bec,1)",
+  "status": "PROVEN_STATIC complete (698 lines)"
+}

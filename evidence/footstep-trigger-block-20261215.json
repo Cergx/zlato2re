@@ -1,7 +1,0 @@
-{
-  "title": "Footstep-sfx trigger blocked upstream: tile surface field undecoded (replay/tile_grid.py raw 24B tiles, walkability/surface semantics parked pending live .lvl capture); step events exist (presentation col advance in movement_tick) but surface index unknown",
-  "date": "2026-12-15",
-  "sources": "replay/tile_grid.py (MHDR 24B/tile raw, 'Walkability is NOT decoded'); sounds census evidence/anim-sfx-census-20261215.json (surface sets grass/sand/snow/stone/water/wood/ground ~16 keys each)",
-  "finding": "Footstep chain needs: (1) step event — available (EntityPresentation frame advance while moving in input_play movement_tick); (2) surface type at hero tile — NOT available: MHDR sub-cell fields undecoded, no surface enum in port. Route ready (anim_sfx + play_sample_ref). Unblock requires tile-field semantics from live capture (parked task in tile_grid docstring)",
-  "status": "PROVEN_STATIC audit. Trigger OPEN upstream-blocked"
-}

@@ -1,0 +1,7 @@
+{
+  "title": "UI click wiring: input_play play_ui_click() plays gpanel PLAY_ON_CLICK (inventory/journal) via DareAudioBackend.play_sample_ref on accepted toggle/open; fail-soft; py_compile OK, test_ui_panel 25/25 OK",
+  "date": "2026-12-14",
+  "sources": "replay/input_play.py:3400-3418 (helper + journal), 4601-4605 (inventory toggle); replay/ui_panel.py gpanel_*_control PLAY_ON_CLICK declarations; backend evidence/dare-sample-route-20261215.json (live handle/channel)",
+  "finding": "play_ui_click(control): ref=control PLAY_ON_CLICK; backend=state['audio_backend']; backend.play_sample_ref(ref) guarded try/except (missing backend/resource never breaks toggle). Called in toggle_inventory after walking/journey gates and in open_quest_journal after current_quests gate; NameError-guarded control lookup for HUD-less scenes. Covers keyboard/button/HUD-click paths (all funnel through the two toggles)",
+  "status": "PROVEN_STATIC + tests green (25/25). Audibility not measurable headless"
+}

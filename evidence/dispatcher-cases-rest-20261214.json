@@ -1,0 +1,7 @@
+{
+  "title": "Cases: 0x12 kind6 sets counter+0x234/+0x238=3 by selector; 0x13 FUN_120501b4; 0x18-0x20 slot table DAT_12110bf4+0x13314 stride0x18 -> +0x133f0 idx/+0x133f4 val, op0x36 +0x133ec; 0x26 toggle DAT_12106b0c+0x8c FUN_12002244",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1205625c lines588-660",
+  "finding": "FUN_1205625c: case0x12 actor kind==6 -> *(state+0x6e4)==0: this+0x234=3; ==1: this+0x238=3; FUN_12050df0(this). case0x13 (op0x27||this+0x2ec): FUN_12059dac+FUN_120501b4(). cases 0x18..0x20: idx=type-0x18 (slot table stride 0x18 at DAT_12110bf4+0x13314): op27/2ec -> reset, if *(+0x13314+idx*0x18)!=-1: *(+0x133f0)=idx, *(+0x133f4)=value; op0x5b same-if + FUN_120501b4(); op0x36: *(+0x133ec)=idx. case0x26 op0x27: *(DAT_12106b0c+0x8c)==0 -> FUN_12002244(DAT_12106b0c,1)+FUN_1205b928(this); else FUN_12002244(...,0)+FUN_1205b948(this)+FUN_1205a594(this,2)",
+  "status": "PROVEN_STATIC (lines 588-660/698)"
+}

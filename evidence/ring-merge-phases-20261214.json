@@ -1,0 +1,7 @@
+{
+  "title": "Merge-diff phases: A(0x3c ring +0x9174) equal->FUN_004128fc(prev,cur,0), cur-only->FUN_004128fc(secondary host+0x9164[id],cur,1) gated bitmap +0x9168, prev-only silent skip; terminator byte0+dword-1; B(0x28 ring +0x9190) equal->FUN_00412b7c mask-v2",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q418dc4 lines48-115",
+  "finding": "Phase A descriptor fields param[0]=count,param[1]=start; phase B param[2]=count,param[3]=start (same snapshot heads carry both rings). Insert form reads baseline entry from host+0x9164 array indexed by id (0 if bitmap host+0x9168 bit clear) with force flag 1. Phase separator: putByte(0)+putDword(0xffffffff)",
+  "status": "PROVEN_STATIC"
+}

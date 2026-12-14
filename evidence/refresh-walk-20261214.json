@@ -1,0 +1,7 @@
+{
+  "title": "Refresh walk: set-bit entries -> FUN_120039d4 + FUN_1203f6c8(0,0x25,0x1b,0x1b) + FUN_120548e4; actor class nibble (rec+0xc>>12) 1..9 -> table DAT_120f830c + refresh pair; mode!=0/4 zeroes bitmap +0x21c and walks pvVar5 +0x20/+0x24",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q120525bc lines43-115",
+  "finding": "FUN_120525bc walk: entry=*(iVar6+0xc+idx*4); FUN_120039d4(this+0x19c,entry,&tmp)!=0 -> FUN_1203f6c8(reg,0,0x25,0x1b,0x1b), FUN_120548e4(this,entry); actor=DAT_12110edc bitmap fetch entry; if actor: FUN_1203f6c8(reg,0,0x5c,*(actor+0xa8),0); cls=(*(actor+0xc)&0xf000)>>12; if cls-1<9: FUN_1203f6c8(reg,0,3,*(DAT_120f830c+cls*4),0x2e2), FUN_1203f6c8(reg,0,1,0x34,0x34), FUN_1203f6c8(reg,0,1,0x32,0x32). Mode this+0xc notin{0,4} && pvVar5: zero bitmap *(this+0x21c) sized *(this+0x218)+7, FUN_120a5a14(pvVar5), walk pvVar5 count+0x20/bits+0x24",
+  "status": "PROVEN_STATIC (lines 43-115/455)"
+}

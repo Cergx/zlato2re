@@ -1,7 +1,0 @@
-{
-  "title": "Anim-sfx census: 580 sounds\\persons\\ keys over 55 creature dirs (attack/die/suffer/fun + footstep surfaces grass/sand/snow/stone/water/wood); sound_map.anim_sfx joins resolve per creature+anim; playback route now exists (play_sample_ref), triggers await combat/footstep events",
-  "date": "2026-12-15",
-  "sources": "Offline census over sounds.pak via replay.sound_map.anim_sfx (55 creatures; e.g. alive_tree attack1/die2/suffer2, aspid attack2/suffer2)",
-  "finding": "Join coverage proven: anim_sfx(pak,creature,anim) returns sorted `<anim>_<n>` keys mirroring sprite states. Footstep surface sets (~16 keys each for grass/sand/snow/stone/water/wood/ground) suggest per-surface step variants. Remaining gap is event triggers only (combat anims + movement steps in viewer), route ready via play_sample_ref",
-  "status": "PROVEN_OFFLINE join. Triggers OPEN (combat-event gap)"
-}

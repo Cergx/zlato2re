@@ -1,7 +1,0 @@
-{
-  "title": "Pending code10 = gv_pause notification: FUN_14025a78/FUN_14025b8c log 'gv_pause_1' via DAT_14088e2c+0x10, queue code10+payload, set this+8=1 (pause flag)",
-  "date": "2026-12-15",
-  "sources": "Verified srv_p3 runs runs/dispref-20261214/q14025a78 (64 lines), q14025b8c (21 lines); string s_gv_pause_1_1408fbc0",
-  "finding": "Both writers: actor=**(this+0x1cf4); if actor && *actor!=-1: (**(DAT_14088e2c+0x10))('gv_pause_1',1); first-free pending slot :=10, payload slot := caller arg (unaff_EDI artifact); *(this+8)=1. FUN_14025b8c additionally *(this+0xc)=return-addr artifact, +0x10/+0x114 bytes=0. Code10 events notify pause-state changes to EXE poller (type0x18)",
-  "status": "PROVEN_STATIC"
-}

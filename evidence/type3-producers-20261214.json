@@ -1,0 +1,7 @@
+{
+  "title": "Type3 producer census: Client mailbox FUN_120c7358 (quad +0x424) has 39 call sites in 20 distinct functions — generic Client->Server command enqueue; enemy/player commands originate Client-side",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q120c7358call (CALLER COUNT=39)",
+  "finding": "Distinct callers: FUN_12036b98, FUN_1203bdd8, FUN_1204c7ac, FUN_1204cb68, FUN_1205625c(6 sites), FUN_1205b298, FUN_1205b30c, FUN_1206dbb0, FUN_1206e85c, FUN_12070dac, FUN_12099500, FUN_12099ef4, FUN_1209fcd0, FUN_120c7f30, FUN_120c80a4, FUN_120c8278, FUN_120c8364, FUN_120c83cc, FUN_120c8434, FUN_120c86b8. FUN_1205625c (6 enqueue sites) largest single producer — prime enemy-AI candidate [OPEN]",
+  "status": "PROVEN_STATIC census"
+}

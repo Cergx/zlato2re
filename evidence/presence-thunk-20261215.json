@@ -1,7 +1,0 @@
-{
-  "title": "Presence thunk FUN_12003600 complete: tail-calls FUN_120034d0(this,id,NULL) discarding index — sorted-search presence test used by FUN_1203fbd4",
-  "date": "2026-12-15",
-  "sources": "Verified cli_p run runs/dispref-20261214/q12003600 (FUN_12003600 [[12003600,1200360d]] complete 7 lines); search semantics evidence/sorted-search-20261215.json",
-  "finding": "FUN_12003600 __thiscall(this,param_1=id) { FUN_120034d0(this,param_1,(uint*)0x0); return; } — decompiler renders void but EAX carries FUN_120034d0 bool (1 hit/0 miss) to caller FUN_1203fbd4 which branches on it before FUN_12003a1c value fetch",
-  "status": "PROVEN_STATIC complete"
-}

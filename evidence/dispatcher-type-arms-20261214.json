@@ -1,0 +1,7 @@
+{
+  "title": "Dispatcher type arms on *param_1: 0xb counter+0x18-1, 0xc +0x18+1 window210, 9 +0x1c-1, 10 +0x1c+1 window220, 0x14 mode3? FUN_120a2ac8(...,1); all step arms end FUN_120525bc()",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1205625c lines310-380",
+  "finding": "FUN_1205625c type switch (*param_1): 0xb & op(0x27|0x50): this+0x18==0?0:this+0x18-1, FUN_120525bc(). 0xc & op: increment +0x18 by1 clamped FUN_1205b9cc(this+0x210)-7/>=0. 9 & op0x27: +0x1c decrement. 10 & op0x27: +0x1c increment clamped FUN_1205b9cc(this+0x220)-7. 0x14 & op0x27: this+0xc==3 -> FUN_120a2ac8(DAT_12110edc,*(this+0x208),*(this+0x20c),1); else FUN_120a2ac8(...,same args,flag at line380 cut)",
+  "status": "PROVEN_STATIC (lines 310-380/698)"
+}

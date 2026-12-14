@@ -1,0 +1,7 @@
+{
+  "title": "MHDR enum color join inconclusive: lightmap is luminance-only (borders black, interior 0-23) not albedo; tex-id correlation noted (enum4 samples tex 0x0000/0x0001, enum0 tex 0xff84) — surface naming still OPEN pending composited-render join",
+  "date": "2026-12-14",
+  "sources": "Offline: l1_3 lightmap via scene_render.load_scene(levels,levels,scripts_pak,persons_pak) 4176x3132 JPEG (tilepx 24x18), luminance samples enum4-center23/enum4path0/enum0north0/enum0south12",
+  "finding": "Lightmap carries lighting, not floor albedo, so enum->surface-name cannot be read from it. Texture-id association at samples: enum4 tiles carry tex 0x0000-0x0001, enum0 tiles 0xff84 (dominant l1_3 tex). Naming join requires composited scene render or native tile-art lookup [OPEN]",
+  "status": "PROVEN_OFFLINE inconclusive. Naming OPEN"
+}

@@ -1,7 +1,0 @@
-{
-  "title": "Action FUN_120a44c4 head: registry bitmap gate (+0x18/+0x1c/+0x14 table), rec=table[id], param_2!=*(rec+0xac)->return0, presence FUN_12003600(this+8,param_2)",
-  "date": "2026-12-15",
-  "sources": "Verified cli_p run runs/dispref-20261214/q120a44c4 (FUN_120a44c4 [[120a44c4,120a47bd]] lines3-45); caller evidence/dispatcher-mode123-17-20261215.json passes *(actor+0xac)",
-  "finding": "FUN_120a44c4(this,param_1=id,param_2,param_3,param_4): if id<*(this+0x18) && bitmap(this+0x1c)[id] (throw-guard on invalid): rec=**(this+0x14)+id*4; if param_2 != *(rec+0xac) return 0; iVar5=FUN_12003600(this+8,param_2) list-presence; re-fetch rec under same bitmap gate (lines22-45 shown, 122 total)",
-  "status": "PROVEN_STATIC head (45/122 lines)"
-}

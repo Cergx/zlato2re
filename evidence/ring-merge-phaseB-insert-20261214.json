@@ -1,0 +1,7 @@
+{
+  "title": "Merge phase B insert: bitmap host+0x918c (count+0x9188) -> baseline host+0x9184[id*0x28] FUN_00412b7c(...,1); else zeroed 11-dword baseline; entry fields [7][8][9][1][2] harvested after emit",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q418dc4 lines112-150",
+  "finding": "Phase B cur-only branch mirrors A: if id<*(host+0x9188) && bitmap(host+0x918c)[id]: FUN_00412b7c(stream, host+0x9184+id*0x28, cur, 1, &mask) (throw-on-invalid unused-element guard); else FUN_00412b7c(stream, zeroedLocal+1, cur, 1, &mask). Post-emit harvests cur[7],[8],[9],[1],[2] into locals (snapshot bookkeeping)",
+  "status": "PROVEN_STATIC"
+}

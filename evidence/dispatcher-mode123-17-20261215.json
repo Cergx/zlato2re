@@ -1,7 +1,0 @@
-{
-  "title": "Mode123 0x4b: kind 0x15/0x1a/0x13/0x14 -> FUN_120976a8 gate -> FUN_120a44c4(DAT_12110edc,id,actor+0xac,hero,0); type0x17: 0x51 this+0x18-=3 saturate, 0x52 window FUN_1205b9cc(this+0x210) adjust +/-3 clamp",
-  "date": "2026-12-15",
-  "sources": "Verified cli_p run runs/dispref-20261214/q1205625c lines178-240",
-  "finding": "FUN_1205625c: mode1/2/3 0x4b resolved actor kind *(actor+8) in {0x15,0x1a,0x13,0x14} and FUN_120976a8(local_c38)!=0 -> FUN_120a44c4(DAT_12110edc,local_c38,*(actor+0xac),heroId,0). Then *param_1==0x17: opcode 0x51 -> this+0x18 = max(this+0x18-3,0) (if <3 set 0), FUN_120525bc(); opcode 0x52 -> iVar4=FUN_1205b9cc(this+0x210); if iVar4<8 keep else this+0x18+=3; clamp this+0x18 <= iVar4-7 and >=0",
-  "status": "PROVEN_STATIC (lines 178-240/698)"
-}

@@ -1,0 +1,7 @@
+{
+  "title": "MHDR enum spatial map (l1_3): value 4 forms coherent road/path network + temple-area blob on value-0 background — enum byte = surface type (4=road/path [INFERENCE]); l1_2 adds rare 1 (201) and 5 (5)",
+  "date": "2026-12-14",
+  "sources": "Offline coarse map (step tx2/ty4) of subcell0 off2 over l1_3 174x174 via replay.tile_grid; census evidence/mhdr-field-census-20261215.json",
+  "finding": "Enum4 regions: NE diagonal path, central temple-complex blob, SW winding road — contiguous walkable-looking network, not noise. Enum0 background everywhere else. Consistent with surface-type enum where 4 = paved road surface (sfx set includes stone/ground candidates); exact name mapping (stone vs ground) still needs ground-truth join [INFERENCE]",
+  "status": "PROVEN_OFFLINE structure. Name binding OPEN"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "API slot+0x74 FUN_1402bfd4: consume 4 pending slots actor+0x4b0..0x4bc (+payloads +0x4c0..0x4cc init -1) -> outA/outB arrays + count; slots cleared (0/-1) — EXE poller emits type0x18 per entry",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/dispref-20261214/q1402bfd4 (FUN_1402bfd4 [[1402bfd4,1402c12e]] lines14-44); EXE poller runs/dispref-20261214/q414f04 lines36-50",
+  "finding": "FUN_1402bfd4(this,idx,outA,outB): bitmap-resolve actor; for slot i in 0..3: field=+0x4b0+i*4, payload=+0x4c0+i*4; if field!=0 {outA[n]=field; outB[n]=payload; n++}; then all fields:=0, payloads:=-1; return n (byte). EXE FUN_00414f04 loop: per entry putByte(0x18), putByte(outA[i] char), FUN_0041286c(outB[i])",
+  "status": "PROVEN_STATIC"
+}

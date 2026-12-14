@@ -1,0 +1,7 @@
+{
+  "title": "Opcode 0x4f handler FUN_1204bf94(this,id): gates DAT_12110924/DAT_121103c4+0x108==1, this+600=id; id==0x10 -> hero fetch via ClientAPI DAT_12110efc+0x14 (this+0x248=1,+0x24c=heroId); else FUN_12003a1c(this+0x194,id) then this+0x198 fallback target resolution",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1204bf94 (FUN_1204bf94 [[1204bf94,1204c394]] lines3-40)",
+  "finding": "FUN_1204bf94 __thiscall(this,uint param_1): if *DAT_12110924!=0 -> FUN_12059dac(this) return; zero this+0x250/+0x254, store param to this+600; FUN_120c4dfc(DAT_12110f28)==0 -> reset +0x248/+0x24c=-1 return; *(DAT_121103c4+0x108)!=1 -> FUN_12059dac return; param==0x10: heroId=FUN_120c54dc via slot+0x14, set +0x248=1,+0x24c=heroId; else resolve param in this+0x194 list (FUN_12003a1c) fallback this+0x198",
+  "status": "PROVEN_STATIC head (40/123 lines)"
+}

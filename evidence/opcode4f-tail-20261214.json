@@ -1,0 +1,7 @@
+{
+  "title": "Opcode 0x4f tail: triple list resolution (+0x194/+0x198/+0x19c) sets this+0x248=1/+0x24c=id; this+0xc==3 -> FUN_1201fab4(hero,0x12)<5 sets +0x250=1; special ids 0x13 field DAT_12110bf4+0x133f4, 0x18-0x20 table FUN_1208d060(id-0x18), 0x12 hero via slot+0x14+bitmap DAT_12110edc",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1204bf94 lines38-90",
+  "finding": "FUN_1204bf94 param_1 namespaces: 0x10/0x12 hero paths, 0x13 DAT_12110bf4+0x133f4, 0x18..0x20 ordered table (FUN_1208d060 returns entry*, *entry != -1 required), else FUN_12003a1c lookup in this+0x194, fallback +0x198, fallback +0x19c; success sets this+0x248=1, this+0x24c=resolvedId. this+0xc==3 with FUN_1201fab4(ClientAPI,hero,0x12)<5 sets this+0x250=1 (proximity/range flag candidate)",
+  "status": "PROVEN_STATIC (lines 38-90/123)"
+}

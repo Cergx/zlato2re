@@ -1,0 +1,7 @@
+{
+  "title": "Type2 slots 5/7/8/9: [5] FUN_14018e3c release keys (+0xc/+0x10/+0x109c region-release, +0x1510 link free); [7] FUN_1401d360 reset (FUN_1401f854+0x2788, fields, vcall+0x24); [8] FUN_1401d400 movement-queue reset (ring+0x2788, +0x2990=0); [9] FUN_140182c0 AP refill (*(rec+0x1504)=max(FUN_1400c458,0))",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs runs/dispref-20261214/q14018e3c (46 lines), q1401d360 (21), q1401d400 (29), q140182c0 (14); vtable evidence/type2-vtable-map-20261215.json",
+  "finding": "Slot5: free rec+0x1510 via FUN_1400579c; for keys +0xc/+0x10/+0x109c: if FUN_1404bf8c(region)!=0 {FUN_1404bb9c(release); key=-1}. Slot7: FUN_140173ec+FUN_1401f8ec/FUN_1401f854(rec+0x2788,1,6,0,0), [0x17b]=FUN_140061e4([0x179],[0x17a])+[0x18c], [0x1b5/6]=-1, vcall slot+0x24. Slot8: ring-select by +0x2988&0x1f type4 check, FUN_1401f854(...,1,7,0,0), +0x2990=0. Slot9: turn AP reset via getter FUN_1400c458 clamped >=0, +0x614/+0x698=0",
+  "status": "PROVEN_STATIC"
+}

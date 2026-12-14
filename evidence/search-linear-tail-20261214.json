@@ -1,0 +1,7 @@
+{
+  "title": "Search linear tail FUN_120034d0 count<=4: forward scan entries[i].key==param -> *out=i return1; exhaustion -> *out=0 return0",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q120034d0 lines38-52",
+  "finding": "FUN_120034d0 small-count branch: uVar5=0; do { if (param_1 == *(entries+uVar5*8)) { *out=uVar5; return 1; } uVar5++ } while (uVar5<count); *out=0; return 0. Same out-contract as binary branch",
+  "status": "PROVEN_STATIC complete"
+}

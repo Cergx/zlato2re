@@ -1,0 +1,7 @@
+{
+  "title": "Selection reset FUN_12059dac complete: +0x24c=-1, +0x284=0xffff, +0x248=0, +0x254=0, +0x288=0 — shared gate-exit reset for opcode-0x4f handler",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q12059dac (FUN_12059dac [[12059dac,12059dd4]] complete 11 lines)",
+  "finding": "FUN_12059dac __fastcall(param_1=this): *(this+0x24c)=-1; *(this+0x284)=0xffff; *(this+0x248)=0; *(this+0x254)=0; *(this+0x288)=0; return. Called by FUN_1204bf94 on gate failures (*DAT_12110924!=0, *(DAT_121103c4+0x108)!=1)",
+  "status": "PROVEN_STATIC complete"
+}

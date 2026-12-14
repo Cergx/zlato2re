@@ -1,0 +1,7 @@
+{
+  "title": "Refresh FUN_120525bc (455 lines) head: resolve actors this+0x208/+0x20c/+0x1a0 via FUN_120a4b24; kind6 registry entries (FUN_1203f0d0/+0xc0==6) -> FUN_1203f6c8(id,1,0x32,0x33)/(1,0x34,0x35) refresh pair; bitmap walk +0x19c resolve",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q120525bc (FUN_120525bc [[120525bc,120534c4]] lines3-45)",
+  "finding": "FUN_120525bc(void; this in stack frame): FUN_120e6610(); pvVar5=FUN_120a4b24(DAT_12110edc,*(this+0x20c)); this=FUN_120a4b24(...,*(this+0x208)); iVar6=FUN_120a4b24(...,*(this+0x1a0)); n=FUN_1203f13c(*(this+400)); loop i<n: rec=FUN_1203f0d0(*(this+400),i); if *(rec+0xc0)==6: id=FUN_12047ccc(rec); FUN_1203f6c8(reg,id,1,0x32,0x33); FUN_1203f6c8(reg,id,1,0x34,0x35). Then if iVar6 && *(this+0x264): bitmap walk iVar6 count+0x10/bits+0x14/table+0xc -> FUN_120039d4(this+0x19c,entry)",
+  "status": "PROVEN_STATIC head (45/455 lines)"
+}

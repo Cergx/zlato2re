@@ -1,0 +1,7 @@
+{
+  "title": "Opcode 0x4f final: id0x12 hero actor *(table+0x14+id*4), *(actor+8)==6 -> this+0x248=0/+0x254=1/+0x24c=actor+0x98/+0x250=1; fail path +0x24c=-1 then FUN_12059dd8/FUN_12059f54 fallbacks",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1204bf94 lines80-122",
+  "finding": "FUN_1204bf94 close: 0x12 branch resolves hero actor ptr *( *(DAT_12110edc+0x14) + heroId*4 ) after bitmap gate (DAT_12110edc+0x18 count/+0x1c bits, throw-guard copy); if actor && *(actor+8)==6: this+0x248=0, this+0x254=1, this+0x24c=*(actor+0x98), this+0x250=1, return. Exhausted paths: this+0x24c=-1,+0x248=0,+0x254=0 then FUN_12059dd8(this,param_1) and FUN_12059f54(this,param_1) fallback resolutions; list hits return with +0x248=1,+0x24c=resolved",
+  "status": "PROVEN_STATIC complete"
+}

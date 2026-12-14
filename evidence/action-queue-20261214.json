@@ -1,0 +1,7 @@
+{
+  "title": "Action queue FUN_120a44c4 tail: kind0x15 FUN_1208becc(rec+0x80) / kind0x1a FUN_1208f668(DAT_12110ce0,rec+0xa8) stage this+0x70..0x80 (+0x6c mode 0/1); else if this+0x6c nonzero enqueue stride0x14 entry {id,param4,0,param2,param3} into container+0x3c bitmap-alloc, return1",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q120a44c4 lines46-120",
+  "finding": "FUN_120a44c4 close: rec=bitmap fetch; iVar5=FUN_12003600(this+8,param_2) presence; if rec==0 -> iVar5=*(this+0x6c). kind*(rec+8)==0x15: FUN_1208becc(*(rec+0x80))!=0 -> stage *(this+0x70)=param_1(id),+0x74=param_4,+0x78=0,+0x7c=param_2,+0x80=param_3, this+0x6c=0,iVar5=0. kind==0x1a: FUN_1208f668(DAT_12110ce0,*(rec+0xa8))!=0 -> same stage, this+0x6c=1,iVar5=1. Else iVar5=*(this+0x6c). If iVar5 not in {0,1}: find free bit in bitmap this+0x48 (count+0x44), grow container this+0x3c via FUN_120b39b8(+10) if needed, set bit, entry stride 0x14 at *(this+0x40): [0]=id,[1]=param_4,[2]=0,[3]=param_2,[4]=param_3; return 1. Else return 0",
+  "status": "PROVEN_STATIC complete"
+}

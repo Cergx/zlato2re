@@ -1,7 +1,0 @@
-{
-  "title": "DAT_120f83c0 is id->code pairs not strings: (1,7)(2,6)(3,9)(4,8)(5,13)(6,11)(7,12)(8,10)(0x22,4)(0x23,4)(0x24,5)(0x25,5)(0xe,0xe)(0x11,0xffff)(0x13,0xffff)(0x10,0xffff)(0x12,0xffff); FUN_12059dd8 stores code at this+0x284",
-  "date": "2026-12-15",
-  "sources": "Authoritative Client.dll PE parse (imagebase 0x12000000, table VA 0x120f83c0 -> .data off 1016768), 17 dwords pairs read directly",
-  "finding": "Table corrects prior string interpretation: FUN_12059dd8 param_1 matches first-column ids {1,2,3,4,5,6,7,8,0x22,0x23,0x24,0x25,0xe,0x11,0x13,0x10,0x12}; hit stores paired code {7,6,9,8,13,11,12,10,4,4,5,5,14,0xffff,0xffff,0xffff,0xffff} at this+0x284 and param at this+0x288; miss stores 0xffff/0. Code semantics (anim/action category) OPEN",
-  "status": "PROVEN_STATIC (direct PE read)"
-}

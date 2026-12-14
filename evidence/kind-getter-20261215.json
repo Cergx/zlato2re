@@ -1,7 +1,0 @@
-{
-  "title": "Kind getter FUN_12044478 complete: rec=FUN_1203fbd4(this,id); NULL->-1; else return *(rec+0xc0) — dispatcher 0x4b/0x43 gate compares ==6",
-  "date": "2026-12-15",
-  "sources": "Verified cli_p run runs/dispref-20261214/q12044478 (FUN_12044478 [[12044478,12044495]] complete 9 lines); caller evidence/dispatcher-arms2-20261215.json",
-  "finding": "FUN_12044478(this,param_1=id): iVar1=FUN_1203fbd4(this,param_1) registry record lookup; if 0 return 0xffffffff; return *(undefined4*)(iVar1+0xc0). Note dispatcher also reads kind at *(actor+8) via DAT_12110edc bitmap fetch — two bases (+0xc0 registry record vs +8 actor proxy) for same kind concept [OPEN identity]",
-  "status": "PROVEN_STATIC complete"
-}

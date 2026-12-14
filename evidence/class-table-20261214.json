@@ -1,0 +1,7 @@
+{
+  "title": "Class table DAT_120f830c read: idx0=451, idx1..9=219,248,277,306,335,364,393,422,451 step+29; idx9 duplicates idx0 — refresh maps actor class nibble 1..9 to these codes",
+  "date": "2026-12-14",
+  "sources": "Authoritative Client.dll PE parse (table VA 0x120f830c -> off 1016588, 10 dwords); caller evidence/refresh-walk-20261215.json",
+  "finding": "DAT_120f830c = [451,219,248,277,306,335,364,393,422,451]. Refresh uses classes 1..9 (cls-1<9 guard) indexing this table, values stride +29 (219+29k), class9 wraps to 451 same as idx0. Code semantics (string-id/anim?) OPEN",
+  "status": "PROVEN_STATIC (direct PE read)"
+}
