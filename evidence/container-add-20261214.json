@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1404cd28 bound as container-add with stacking (not payment): resolves person via vcall, walks slot bitmap, stacks onto template-matching (+0xa8) record up to capacity +0x34 vs count +0xb0",
+  "date": "2026-12-14",
+  "sources": "Verified headless run runs/notifydec-20261214 (FUN_1404cd28 body [[1404cd28,1404d04a]]); a04c case0/1 call sites FUN_1404cd28(local_3c,msg,param_6)",
+  "finding": "param_2==0 -> -1. Walks this+0xc slots/+0x10 count/+0x14 bitmap; world registry DAT_14088df8 (+0x18 table,+0x1c count,+0x20 bitmap). Stack match item+0xa8==hidden template arg; free = *(+0x34) - *(+0xb0); transfers min(free,param_2). So a04c 'notify' calls are the actual container move/add step. Money payment for buy NOT in a04c case1 visible path — caller-side, still open",
+  "status": "PROVEN_STATIC (partial body read). Payment location open"
+}
