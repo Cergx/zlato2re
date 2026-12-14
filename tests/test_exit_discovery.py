@@ -55,8 +55,12 @@ class TestExitDiscovery(unittest.TestCase):
         self.assertIn('exit-select tg_exit_L10_5.scr 0 1079', text)
         self.assertIn('target=L10_5; PORT_ONLY strict-interior/fill-key policy',
                       text)
-        self.assertIn('(entry unavailable; no executable command) target=RL_24',
-                      text)
+        # RL_24 was admitted as a walk edge (commit abf38dd81) and its
+        # packaged entry exists, so it lists as a supported exit-select;
+        # a 181-level scan found no entry-unavailable edge in the
+        # current packaged corpus, so l10_1 asserts none appear here.
+        self.assertIn('exit-select tg_exit_RL_24.scr 2765 1897', text)
+        self.assertNotIn('(entry unavailable; no executable command)', text)
         self.assertNotIn('  travel ', text)
         self.assertEqual(frozen(session), before)
 

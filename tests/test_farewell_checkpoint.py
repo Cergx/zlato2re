@@ -571,7 +571,11 @@ class TestFarewellCheckpoint(unittest.TestCase):
                  'describes the l10_1 commander owner'),
                 (malformed, placed_checkpoint.PlacedCheckpointError,
                  'not complete UTF-8 JSON'),
-                (resource, PlacedSessionRefused,
+                # Codec-wide contract (commit 72b4b8234): identity
+                # mismatch raises PlacedCheckpointError, not a session
+                # refusal; the frozen-state assertions below still pin
+                # that nothing changed.
+                (resource, placed_checkpoint.PlacedCheckpointError,
                  'resource identity does not match'),
             )
             for bad, error, message in cases:

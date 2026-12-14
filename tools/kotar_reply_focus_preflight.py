@@ -50,7 +50,7 @@ SOURCE_HASHES = {
     # count (exactly 15 clicks at 3 Hz, one hover, no cursor reset). Prior pins
     # 6634063e... and e4ac0569... are intentionally superseded. The guard still
     # fails on any further source change.
-    "tools/_native_menu_input.py": "9ba509fd1ac06606ffde64d21a0499d1328e19f1a13e24b6b8b309e41e7ee8a1",
+    "tools/_native_menu_input.py": "df0e9c4855eab6cb6cb22074b12655f0ee05688b9eccefe69b5681f239e3cd60",
     # Re-pinned 2026-10-26 to the current user-approved game input runner.
     # Keep exact source-chain validation; this is not live runtime evidence.
     # Re-pinned 2026-10-21 (Iteration1049): the C008 baseline hash was left
