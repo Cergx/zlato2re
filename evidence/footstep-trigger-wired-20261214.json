@@ -1,0 +1,7 @@
+{
+  "title": "Viewer footstep trigger WIRED (inference-flagged): movement_tick col-advance while moving -> MHDR tile enum (bits16-23) -> sounds\\persons\\<surface>\\<surface>_<n> via anim_sfx+play_sample_ref; all 7 surfaces resolve keys offline",
+  "date": "2026-12-14",
+  "sources": "replay/input_play.py movement_tick (step block after entity_presentation.update); replay/sound_map.py anim_sfx; replay/dare_audio.py play_sample_ref (SampleLoad route); evidence/mhdr-surface-enum-census-20261214.json + mhdr-loader-join-20261214.json + surface-name-ids-20261214.json",
+  "finding": "Trigger: presentation column change (_col) while movement.moving -> tile=(current_cell//2) (CELL_SIZE 12x9 subcells, MHDR tile 24x18) -> scene.cells_index[tile].units[0][0] i32 -> enum=(v>>16)&0xff -> surface name by parser-id order [ground,grass,sand,wood,stone,water,snow] (INFERENCE: enum+8 code join not located; parser ids ground8..snow14 proven) -> keys=anim_sfx(sounds_pak,surface,surface) (surface dirs are top-level persons\\<surface>\\, verified: ground4 grass6 sand4 wood6 stone4 water5 snow4 keys) -> play_sample_ref(keys[step_n%len]) fail-soft. Verified offline: syntax OK, sound_map self-check OK, all 7 surfaces resolve, enum decode on l1_3 tile(87,87)=4. Live audible verification NOT run (no audio assertion in headless); combat anim triggers remain unwired",
+  "status": "PROVEN_OFFLINE wiring; live playback + name binding INFERENCE"
+}

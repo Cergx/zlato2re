@@ -52,6 +52,7 @@ if _REPLAY not in sys.path:
     sys.path.insert(0, _REPLAY)
 
 from entity_presentation import CONTROLLED_ACTOR_BINDING, EntityPresentation
+from sound_map import anim_sfx
 from host_data import pak_data_dir
 from scene_render import (DEBUG_MARK, Player, _composite_persons,
                           load_player_bmp, render_with_player)
@@ -5819,6 +5820,30 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             presentation_changed = entity_presentation.update(
                 movement.moving, movement.turning, movement.heading,
                 0 if clock_ms is None else clock_ms)
+            # Footstep trigger: presentation column advance while moving.
+            # Surface enum = MHDR tile candidate bits16-23 (loader join);
+            # enum->name order follows the native surface-name parser ids
+            # ground8..snow14 (INFERENCE: enum+8 code join not located).
+            if movement.moving and audio_backend is not None:
+                col = entity_presentation._col
+                if col != state.get('step_col'):
+                    state['step_col'] = col
+                    state['step_n'] = state.get('step_n', 0) + 1
+                    try:
+                        _tile = (movement.current_cell[0] // 2,
+                                 movement.current_cell[1] // 2)
+                        _cell = scene.cells_index.get(_tile)
+                        _enum = ((_cell['units'][0][0] >> 16) & 0xff
+                                 if _cell else 0)
+                        _names = ('ground', 'grass', 'sand', 'wood',
+                                  'stone', 'water', 'snow')
+                        _surface = _names[_enum] if 0 <= _enum < 7 else 'ground'
+                        _keys = anim_sfx(sounds_pak, _surface, _surface)
+                        if _keys:
+                            audio_backend.play_sample_ref(
+                                _keys[state['step_n'] % len(_keys)])
+                    except Exception:
+                        pass
         if changed or camera_changed or presentation_changed:
             refresh()
         if not state['done'] and root_alive():
