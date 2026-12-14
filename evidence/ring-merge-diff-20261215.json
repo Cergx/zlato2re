@@ -1,0 +1,7 @@
+{
+  "title": "Ring merge-diff FUN_00418dc4(host,prevHead,curHead,stream): two-pointer merge over ring host+0x9174 (stride 0x3c, count+0x9178) by entry id — equal=FUN_004128fc mask serialize, cur-only=add, prev-only=remove (bitmap host+0x916c check)",
+  "date": "2026-12-15",
+  "sources": "Verified EXE run runs/dispref-20261214/q418dc4 (FUN_00418dc4 [[00418dc4,00419337]] lines3-50); caller evidence/delta-type8-emitter-20261215.json",
+  "finding": "Heads: param_3/param_4 = snapshot descriptors {count, startOffset}; entries accessed ring[(start+i)%count]*0x3c; id=entry[0]. NULL prev -> empty old list. Merge: id equality -> mask-serialize prev->cur via FUN_004128fc(stream,prev,cur,0,&mask); uVar6<uVar3 or old exhausted -> insertion branch; reverse -> deletion branch gated by *(host+0x916c) registry bitmap",
+  "status": "PROVEN_STATIC (head 50/184 lines)"
+}
