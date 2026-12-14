@@ -1,0 +1,7 @@
+{
+  "title": "ServerAPI slot+0x10 FUN_140289ec: consume-clear pair (out[0]=actor+0x214; actor+0x214:=-1; out[1]=actor+0x218); slot+0x1c FUN_14035834: resolve person -> FUN_14019674(person,0)",
+  "date": "2026-12-14",
+  "sources": "Server.dll vtable byte-reads (+0x10=0x140289ec,+0x1c=0x14035834); verified srv_p3 runs runs/dispref-20261214/q140289ec (12 lines), q14035834 (24 lines); EXE callers FUN_00415d14 (slot+0x10/frame), FUN_00416c84 (slot+0x1c on record+0x100==3)",
+  "finding": "FUN_140289ec(this,out,idx): rec=*(this+0x1cf4+idx*4); out[0]=rec+0x214 then rec+0x214:=-1 (consume-clear pending code); out[1]=rec+0x218. Per-frame EXE call drains pending pair. FUN_14035834(this,idx): person via +0x2564 bitmap chain; FUN_14019674(person,0) (LIFE-setter family per notebook; exact arg semantics [INFERENCE])",
+  "status": "PROVEN_STATIC (+0x10 full; +0x1c head)"
+}
