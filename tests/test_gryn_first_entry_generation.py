@@ -3433,17 +3433,19 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('0 L11_1 chunks', str(ctx.exception))
         checkpoint = out_dir / 'p724l11-generated-checkpoint.json'
         checkpoint.unlink(missing_ok=True)
+        # Generation level follows the all-merchant convention (10, the
+        # traced first-entry control); first version used 11 — corrected.
         script = '\n'.join([
             'choose 1',
-            'trade-quote 35',
-            'trade-buy 35',
+            'trade-quote 59',
+            'trade-buy 59',
             'save ' + str(checkpoint), 'quit', '',
         ])
         proc = subprocess.Popen(
             [sys.executable, '-m', 'replay.placed_terminal',
              '--level', 'l11_1', '--x', '80', '--y', '164',
              '--trade-snapshot', str(save_copy),
-             '--trade-generation-level', '11',
+             '--trade-generation-level', '10',
              '--trade-generation-seed', '3',
              '--trade-generation-merchant', 'p724l11'],
             cwd=str(ROOT), stdin=subprocess.PIPE,
@@ -3454,11 +3456,11 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn(
             'Bound generated merchant ledger: revision=0 '
             'merchant=L0.P724_smith1 buyer_wallet=1000 '
-            'seller_wallet=1264 (seller wallet approximate).', history)
+            'seller_wallet=642 (seller wallet approximate).', history)
         self.assertIn(
-            'PORT_ONLY generated merchant purchase: instance=35 ref=425 '
-            'x1 for 112.', history)
-        self.assertIn('Wallets: Hero 1000->888; merchant 1264->1376.',
+            'PORT_ONLY generated merchant purchase: instance=59 ref=436 '
+            'x1 for 562.', history)
+        self.assertIn('Wallets: Hero 1000->438; merchant 642->1204.',
                       history)
         self.assertTrue(checkpoint.exists())
         proc2 = subprocess.Popen(
@@ -3470,8 +3472,8 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         history2, _ = proc2.communicate('trade-state\nquit\n',
                                         timeout=180)
         self.assertEqual(proc2.returncode, 0, history2[-3000:])
-        self.assertIn('Hero owner=171 wallet=888', history2)
-        self.assertIn('merchant owner=193 wallet=1376', history2)
+        self.assertIn('Hero owner=171 wallet=438', history2)
+        self.assertIn('merchant owner=193 wallet=1204', history2)
 
     def test_terminal_p517_l13_1_generated_only(self):
         # No configured save carries an L13_1 chunk: save-derived refuses.
