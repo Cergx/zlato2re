@@ -76,8 +76,8 @@ ANIM_IDLE = 'tb_stay'
 ANIM_WALK = 'tb_go'
 # Combat sheets preloaded best-effort at load (family-variant subsets);
 # see ANIM_ACTION in scene_render for the .pad flag map.
-COMBAT_ANIMS = ('cast', 'suffer', 'die', 'hits0', 'hits1', 'ss_attack',
-                'tb_fun', 'rt_fun')
+COMBAT_ANIMS = ('cast', 'suffer', 'die', 'hits0', 'hits1', 'hits2',
+                'hits3', 'ss_attack', 'tb_fun', 'rt_fun')
 
 # The native direction vocabulary actually produced by GroundMovement:
 #   idle heading  0..7   (arrival maps the 16-value walk heading through the

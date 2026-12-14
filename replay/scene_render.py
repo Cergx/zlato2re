@@ -315,7 +315,8 @@ def pad_grid(pak, res_name, width, height):
 ANIM_ACTION = {'rt_stay': 0x1, 'rt_fun': 0x2, 'tb_stay': 0x4,
                'tb_fun': 0x8, 'tb_go': 0x10, 'rt_go': 0x20,
                'cast': 0x40, 'suffer': 0x80, 'die': 0x100,
-               'ss_attack': 0x400, 'hits0': 0x10000, 'hits1': 0x20000}
+               'ss_attack': 0x400, 'hits0': 0x10000, 'hits1': 0x20000,
+               'hits2': 0x40000, 'hits3': 0x80000}
 
 
 def pad_record(pak, res_name, anim):

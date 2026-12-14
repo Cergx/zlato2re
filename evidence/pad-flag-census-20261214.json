@@ -1,0 +1,7 @@
+{
+  "title": "Pad flag census complete (276 pads, 2450 records): 14 flags total; UNKNOWN 0x40000=hits2 (25 recs) and 0x80000=hits3 (39 recs) bound by exact sheet geometry on 2 families each; ANIM_ACTION + COMBAT_ANIMS extended; test_entity_presentation 20/20 OK",
+  "date": "2026-12-14",
+  "sources": "Offline census over persons.pak via replay.scene_render._appearance_paks()[1] (276 .pad files, 2450 records, 1 bad file); geometry EXACT pairs: hits2 golden_bull (12,152,113,5)->1824x565, spider (12,65,55,5)->780x275; hits3 alive_bush/rare (12,124,120,5)->1488x600; pad_record resolves all 4 post-change; tests/test_entity_presentation.py 20 OK",
+  "finding": "Full shipped flag set: 0x1 rt_stay,0x2 rt_fun,0x4 tb_stay,0x8 tb_fun,0x10 tb_go,0x20 rt_go,0x40 cast,0x80 suffer,0x100 die,0x400 ss_attack,0x10000 hits0,0x20000 hits1,0x40000 hits2,0x80000 hits3. Only gaps were hits2/hits3 (monster families with hits2/hits3.csx). replay/scene_render.py ANIM_ACTION and replay/entity_presentation.py COMBAT_ANIMS extended",
+  "status": "PROVEN_OFFLINE (census+geometry) + tests green"
+}
