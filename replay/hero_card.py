@@ -48,9 +48,14 @@ _CRIT_C_LUCK = struct.unpack('<f', bytes.fromhex('0c 02 ab 3e'))[0]
 _CRIT_C_SKILL = struct.unpack('<f', bytes.fromhex('83 c0 2a 3f'))[0]
 _CRIT_C_HALF = struct.unpack('<f', bytes.fromhex('00 00 00 3f'))[0]
 _CRIT_PCT = struct.unpack('<f', bytes.fromhex('0a d7 23 3c'))[0]
+# AC global branch constant (Client .data 0x12123f08) and crit
+# low-life threshold (0x12123e20), both file-read this pass.
+_AC_C_GLOBAL = struct.unpack('<f', bytes.fromhex('cd cc ac 3f'))[0]
+_CRIT_C_LOW = struct.unpack('<f', bytes.fromhex('9a 99 19 3e'))[0]
 
 
-def _ac_value(dex: int, skill6: int, e29_total: int) -> int:
+def _ac_value(dex: int, skill6: int, e29_total: int, *,
+              global_mode: bool = False, skill4: int = 0) -> int:
     """Client FUN_1201f7a0 sheet AC base (row term 0; see evidence).
 
     round619c((dex + skill6) * 0.334f) then the mod-29 flat total,
@@ -64,15 +69,22 @@ def _ac_value(dex: int, skill6: int, e29_total: int) -> int:
     and row+0x24 (template rec[10]=tail[9]) is 0 for every clothing
     ref (evidence/template-record-dump-20261213.json), so T=0 is
     structural for clothing, not fitted.
-    The x1.35 branch (global mode + skill4>14) is not applied (no
-    save-side state; same caveat as crit).
+    The x1.35 branch (global mode setting DAT_12106bc0+0x8c != 0 and
+    skill4 > 14, applied to the mod-29 result BEFORE rounding) is
+    an explicit input: save-side callers pass nothing (no save-side
+    state for the setting), preserving prior outputs.
     """
     base = _f32(_f32(dex + skill6) * _CRIT_C_LUCK)
-    value = _native_round(_f32(base + e29_total))
+    total = _f32(base + e29_total)
+    if global_mode and skill4 > 14:
+        total = _f32(total * _AC_C_GLOBAL)
+    value = _native_round(total)
     return 0 if value < 1 else 50 if value > 50 else value
 
 
-def _crit_value(luck: int, skill24: int, e51_total: int) -> int:
+def _crit_value(luck: int, skill24: int, e51_total: int, *,
+                global_mode: bool = False, flags_f8: int = 0,
+                life_current=None, life_max=None) -> int:
     """Client FUN_1201e384 sheet crit (no x5 branch; see below).
 
     Gate: fab4 type-24 sum zero -> 0.  Base
@@ -82,11 +94,13 @@ def _crit_value(luck: int, skill24: int, e51_total: int) -> int:
     e51 template row flags=129 is percent).  Clamp: <1 -> 0, >9 -> 10.
     skill24 is the sheet skill (bonus bank excluded: slot1's +40
     type-24 template row would clamp crit to 10, native is 4).
-    The native x5 branch (global mode + flags&0x44 + LIFE<15% max,
-    const 0.15f) is not applied: no save-side state for it, and the
-    slot1 combat save reads 4, not 20.  Slot4 reads 0 by the gate,
-    matching its live sheet frame (crit_strip.json's '5%' was AC
-    misread as crit; see evidence/crit-getter-20261213.json).
+    The native x5 branch (global mode setting + flags&0x44 +
+    LIFE_current < LIFE_max*0.15f) is an explicit input applied
+    AFTER the [0,10] clamp with no re-clamp (native FUN_1201e384
+    tail); save-side callers pass nothing, preserving prior
+    outputs (slot1 combat save reads 4, not 20).  Slot4 reads 0
+    by the gate, matching its live sheet frame (crit_strip.json's
+    '5%' was AC misread as crit; see evidence/crit-getter-20261213.json).
     """
     if skill24 == 0:
         return 0
@@ -95,7 +109,12 @@ def _crit_value(luck: int, skill24: int, e51_total: int) -> int:
     if e51_total:
         base = _f32(base + _f32(_f32(e51_total * _CRIT_PCT) * base))
     value = _native_round(base)
-    return 0 if value < 1 else 10 if value > 9 else value
+    value = 0 if value < 1 else 10 if value > 9 else value
+    if (global_mode and (flags_f8 & 0x44)
+            and life_current is not None and life_max is not None
+            and _f32(life_current) < _f32(life_max * _CRIT_C_LOW)):
+        value *= 5
+    return value
 
 
 # effect -> sheet-order stat index (str, const, dex, attn, int, wis, luck);

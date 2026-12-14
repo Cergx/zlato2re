@@ -8,8 +8,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from automation.host_paths import resolve_host_path
 from save_reader import load_world
-from replay.hero_card import (_crit_value, derived_stats, effective_stats,
-                              effect_totals, worn_bonuses, hero_card)
+from replay.hero_card import (_ac_value, _crit_value, derived_stats,
+                              effective_stats, effect_totals, worn_bonuses,
+                              hero_card)
 
 
 def card_of(slot):
@@ -144,6 +145,31 @@ class CardTests(unittest.TestCase):
         self.assertEqual(_crit_value(3, 5, 3), 2)
         self.assertEqual(_crit_value(27, 5, 3), 6)
         self.assertEqual(card_of('slot2.sav')['crit_chance'], 4)
+
+    def test_ac_global_branch(self):
+        # FUN_1201f7a0: global setting + skill4>14 scales the mod-29
+        # result by 1.35f BEFORE rounding; default inputs unchanged.
+        self.assertEqual(_ac_value(20, 0, 0), 7)
+        self.assertEqual(_ac_value(20, 0, 0, global_mode=True,
+                                   skill4=15), 9)
+        self.assertEqual(_ac_value(20, 0, 0, global_mode=True,
+                                   skill4=14), 7)
+        self.assertEqual(_ac_value(20, 0, 0, global_mode=False,
+                                   skill4=15), 7)
+
+    def test_crit_global_low_life_branch(self):
+        # FUN_1201e384 tail: global + flags&0x44 + LIFE<15% max
+        # multiplies the CLAMPED value by 5 (no re-clamp).
+        self.assertEqual(_crit_value(27, 5, 3, global_mode=True,
+                                     flags_f8=0x44, life_current=10,
+                                     life_max=150), 30)
+        self.assertEqual(_crit_value(27, 5, 3, global_mode=True,
+                                     flags_f8=0, life_current=10,
+                                     life_max=150), 6)
+        self.assertEqual(_crit_value(27, 5, 3, global_mode=True,
+                                     flags_f8=0x44, life_current=100,
+                                     life_max=150), 6)
+        self.assertEqual(_crit_value(27, 5, 3), 6)
 
 
 class EffectiveStatsTests(unittest.TestCase):
