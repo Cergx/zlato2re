@@ -1,0 +1,7 @@
+{
+  "title": "CORRECTION: trio a2b8/a378/a438 (snapshot 0x1f-21) are poison/fire/cold resist channels by mod-id identity, NOT physical (physical trio = a4f8/a870/a6b4, slots 0x1c-1e); script check 0xc compares trio sums mode0>mode1",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs runs/physresdec-20261214 (FUN_1400a2b8 skill20/mod3 clamp90; CallersOf=1404f980+14008b78; FUN_14008b78 check dispatch 0xc trio-sum, 0x10/0x11 physical trio a4f8/a870/a6b4, 0x12/0x13 immunities ccb8-d000); port replay/effect_rows.py physical_resist_pct docstring naming (formulas identical, name disputed); hero_card _BONUS_FIELDS mod3/4/5 worn names from live experiments",
+  "finding": "Mod3 flat bonus in a2b8 comes from worn rows of effect3=resist_poison (live-pinned in hero_card) — channel fed by poison items is poison channel. Physical resists are the separate a4f8/a870/a6b4 trio (snapshot 0x1c-1e, script checks 0x10/0x11). Port function name physical_resist_pct for a2b8 family is a misnomer (placement-based); formulas/behavior unchanged. Script predicate FUN_14008b78: check12 = (sum trio mode0 > sum trio mode1) with this+0x18 mode toggle; check0x10 reverse-direction compare of physical trio; 0x11 forward; 0x12/0x13 six-immunity sums",
+  "status": "PROVEN_STATIC. Supersedes naming in effect_rows docstring + strengthens evidence/resist-trio-channels-20261214.json"
+}
