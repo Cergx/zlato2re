@@ -1,0 +1,7 @@
+{
+  "title": "Frame tick FUN_00415d14 assembly order: lock buf, FUN_00416854 updates, FUN_00414f04 poller, FUN_00418d34 delta, ServerAPI slot+0x10, optional type29 (0x1d)+2 dwords (in+0x20e4/-8), FUN_0041947c type0x12, FUN_004196ec(-1), raw putBytes(record+0x418,len+0x2420) if +0x2419==0, drainer type30, FUN_004135a8 flush",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q415d14 (FUN_00415d14 [[00415d14,00415e84]] lines3-28); pump switch runs/cmdvt-20261214/q00415e88 lines116-142 (cases to 0x13, default FUN_00416c84)",
+  "finding": "FUN_00415d14(host,record): FUN_00413428(buf,0x2000); FUN_00416854; FUN_00414f04; FUN_00418d34(delta); ServerAPI slot+0x10(); if in+0x20e4!=-1 {putByte(0x1d); putDword(0x20e4); putDword(0x20e8)}; FUN_0041947c type0x12 emitter; FUN_004196ec(-1); if *(record+0x2419)==0 putBytes(record+0x418, *(record+0x2420)); FUN_00413418(record+0x418) unlock; FUN_004178b0 type30 drain; FUN_004135a8() [flush/wrap INFERENCE]; stamp *(record+0x2478+idx*4)=CONCAT(...,1). Pump outer switch lacks visible 29/30 cases in 144-line decomp [OPEN: truncated switch or wrapper]",
+  "status": "PROVEN_STATIC assembly. Pump 29/30 dispatch OPEN"
+}
