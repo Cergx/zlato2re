@@ -1,0 +1,7 @@
+{
+  "title": "FUN_14027494 bound as per-actor tick loop: death-loot (state13 -> FUN_14053644), state15 cleanup FUN_14048160, +0x268:=+0x694 notify copy, packed pair -> +0x500/+0x504, IDENTIFY(23) application via FUN_1404c2d0 x3",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/dispref-20261214/qj7 (FUN_14027494 [[14027494,14027cef]] 243 lines, lines40-110 read)",
+  "finding": "Iterates actor table param_1[0x73d] (bitmap param_1[0x73e], count param_1[0x73f]): alive gate flags+0x14&2 && LIFE(+0x14fc)>0 (FUN_1402b228 target resolve). State field +0x21c: ==13 -> loot transfer FUN_14053644 (death), ==15 -> FUN_14048160(item+0x4d4). Sets actor+0x268 := src+0x694 (feeds slot+0x58 change-notify). Two vcall+0x50(DAT_14088e00) gets modes 0/1 packed lo|hi<<16; if changed vs +0x500: +0x504:=1, +0x500:=packed. Then skill23=cb64 IDENTIFY passed to FUN_1404c2d0 for items at +0x10/+0xc/+0x109c (identify/equip application)",
+  "status": "PROVEN_STATIC (structure). +0x21c state names +0x694 field OPEN"
+}
