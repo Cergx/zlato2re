@@ -1,0 +1,7 @@
+{
+  "title": "DAT_121109a4 object = EXE keyed store (0x20B, ctor FUN_00408eb0, vtable 0x47f808); slot+0x30 = FUN_00408fb8 get-by-key -> FUN_00408684 lookup (Client FUN_120c2fb0 reads keys 0xdb/0xdc)",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q408eb0 (FUN_00408eb0 ctor vtable PTR_FUN_0047f808), q408fb8 (FUN_00408fb8 [[00408fb8,00408fd2]]); PE byte-read vtable 0x47f808 (+0x30=0x408fb8); EXE init q42ca7c (DAT_0046c368 alloc 0x20 via FUN_00408eb0(_,8))",
+  "finding": "FUN_00408eb0(this,8): *this=0x47f808; this+8=8; this+4=1<<8=0x100 alloc-words via DAT_00454810 slot+4; zeroed array at this+0xc; this+0x10/14/18/1c=0. FUN_00408fb8(this,key): p=FUN_00408684(this,key,0,0); return p?*p:0. Client (*DAT_121109a4+0x30)(0xdb) = fetch host value by key 219 (0xdc=220 second key)",
+  "status": "PROVEN_STATIC"
+}
