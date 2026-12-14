@@ -1,0 +1,7 @@
+{
+  "title": "Walk pins batch 2: SilkManufacturer chained (l11_1->l11_2 2548 0, buy 750, owner194), Bugs_Trader anchor (l12_1 37,43, buy 100, owner195), richwoman5 + lekar5-l7_2 anchor pair (l7_2 287,142, buys 100/175, owners 212/205) — schema-34 round-trips",
+  "date": "2026-12-14",
+  "sources": "Direct-start wiring: merchant-silk-l11_2-wired, merchant-bugs-l12_1-wired, merchant-richwoman-l7_2-wired, merchant-lekar5-l7_2-wired (all 20261214); walk probes in-session (p617-walk.log Arrived steps=89 d6 buy750; p318-walk.log steps=94 d6 buy100; p708-walk.log steps=127 d6 buy100 bound 607; p78772-walk.log steps=198 d6 buy175); bound-line wallets verified from probe logs (inv019jev=607, inv020/inv019alch=642); tests test_walk_p617_l11_2_generated_chained + test_walk_p318_l12_1_generated_anchor + test_walk_p708_l7_2_generated_anchor + test_walk_p787l72_l7_2_generated_anchor OK via _walk_anchor_run",
+  "finding": "Eleven Dec14 merchants now walk-pinned (Varuh, l2_1 trio+P74, smith1, sister1, silk, bugs, richwoman, lekar5-l7_2). Remaining wired-but-not-walk-pinned Dec14 merchants are in non-anchor/non-destination levels (l19_4, l42/l42_1, l14_1, l19, l19_2, l5_2, l6_2 x3, l9_1/l9_2 x3, l12_2_2, l3_3 x3 blocked on l3_1 source save, l53 buy-only, l3_1_2, l1_2_2) — mostly direct-start only by walk admission rules",
+  "status": "PROVEN_OFFLINE (walk pipe + resume pins green)"
+}

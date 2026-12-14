@@ -6260,6 +6260,62 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p777l11-walk-checkpoint.json', 813, 829, 199, 'merchant',
             'nearest=L0.P777_sister1@62,167 distance=6')
 
+    def test_walk_p617_l11_2_generated_chained(self):
+        # SilkManufacturer (l11_2 (61,161)) via the l11_1 anchor chain.
+        self._walk_anchor_run(
+            'l11_1', 194, 128, ['exit-select tg_exit_L11_2.scr 2548 0'],
+            'p617l112', '61 161', 12,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L3.P617_SilkManufacturer buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=12 '
+            'ref=766 x1 for 750.',
+            'Wallets: Hero 1000->250; merchant 642->1392.',
+            'p617l112-walk-checkpoint.json', 250, 1392, 194, 'merchant',
+            'nearest=L3.P617_SilkManufacturer@61,161 distance=6')
+
+    def test_walk_p318_l12_1_generated_anchor(self):
+        # Bugs_Trader inside the l12_1 fresh anchor (37,43).
+        self._walk_anchor_run(
+            'l12_1', 37, 43, [],
+            'p318l121', '36 170', 12,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L3_3.P318_Bugs_Trader buyer_wallet=1000 '
+            'seller_wallet=607 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=12 '
+            'ref=1 x1 for 100.',
+            'Wallets: Hero 1000->900; merchant 607->707.',
+            'p318l121-walk-checkpoint.json', 900, 707, 195, 'merchant',
+            'nearest=L3_3.P318_Bugs_Trader@36,170 distance=6')
+
+    def test_walk_p708_l7_2_generated_anchor(self):
+        # Richwoman5 inside the l7_2 fresh anchor (287,142).
+        self._walk_anchor_run(
+            'l7_2', 287, 142, [],
+            'p708l72', '203 226', 12,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P708_richwoman5 buyer_wallet=1000 '
+            'seller_wallet=607 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=12 '
+            'ref=1 x1 for 100.',
+            'Wallets: Hero 1000->900; merchant 607->707.',
+            'p708l72-walk-checkpoint.json', 900, 707, 212, 'merchant',
+            'nearest=L0.P708_richwoman5@203,226 distance=6')
+
+    def test_walk_p787l72_l7_2_generated_anchor(self):
+        # Lekar5 second placement inside the l7_2 fresh anchor.
+        self._walk_anchor_run(
+            'l7_2', 287, 142, [],
+            'p787l72', '154 255', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P787_lekar5 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=939 x1 for 175.',
+            'Wallets: Hero 1000->825; merchant 642->817.',
+            'p787l72-walk-checkpoint.json', 825, 817, 205, 'merchant',
+            'nearest=L0.P787_lekar5@154,255 distance=6')
+
     def test_walk_p725l11_l11_2_generated_chained(self):
         # l11_1 fresh anchor -> tg_exit_L11_2 (2548,0) into l11_2.
         self._walk_anchor_run(
