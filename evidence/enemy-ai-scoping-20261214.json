@@ -1,0 +1,7 @@
+{
+  "title": "Enemy-AI scoping: attack execution FUN_1401bbcc is vtable-dispatched (sole DATA ref 0x1408e4d8, no direct callers); calculator FUN_14055c58 sole caller 1401bbcc; AI decision layer above vtable entry — OPEN",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs runs/physresdec-20261214/q8-q12 (CallersOf c704=9, 55c58=2 in 1401bbcc, 1401bbcc=1 DATA; head of 1401bbcc current-actor resolve via record+0x2660/DAT_14088dc4)",
+  "finding": "Chain: FUN_1400c704 (range resolver) <- FUN_14055c58 (calculator main, 8 sites) + FUN_14024af0 (debug dump, not AI) <- FUN_1401bbcc (attack command, 2 sites) <- vtable slot (DATA 0x1408e4d8). So Server exposes attack execution as a virtual command; who decides enemy target/weapon/spell (turn driver) sits above the vtable — likely Client combat turn handler or Server message dispatch, untraced. Port combat_sim currently scripts Ilon/Zemfira only (audit P2#8 stands). Next step: identify vtable owner class at 0x1408e4d8 and its turn-advance caller in Client.dll",
+  "status": "PROVEN_STATIC (chain+census). AI decision OPEN"
+}
