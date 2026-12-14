@@ -6348,6 +6348,21 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p570l42-walk-checkpoint.json', 438, 1204, 207, 'merchant',
             'nearest=L0.P570_Marvia_civil2@70,61 distance=6')
 
+    def test_walk_p348_l42_1_generated_chained(self):
+        # Marvian_Tipograf3 (l42_1 (79,63)) via the fresh l42 anchor
+        # and tg_exit_L42_1; universal traider dialogue trade reply.
+        self._walk_anchor_run(
+            'l42', 50, 69, ['exit-select tg_exit_L42_1.scr 569 537'],
+            'p348l421', '79 63', 12,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L3_2.P348_Marvian_Tipograf3 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=12 '
+            'ref=766 x1 for 750.',
+            'Wallets: Hero 1000->250; merchant 642->1392.',
+            'p348l421-walk-checkpoint.json', 250, 1392, 208, 'merchant',
+            'nearest=L3_2.P348_Marvian_Tipograf3@79,63 distance=6')
+
     def test_walk_p74_l2_2_1_generated_anchor(self):
         # Piven inside the l2_2_1 fresh anchor itself (no hop);
         # slot1-rows trade reply 13632 is choose 2.
