@@ -1,0 +1,7 @@
+{
+  "title": "Item class table COMPLETE (0-28) from EXE FUN_00420208: pending codes 30-34 = use-item kinds (book/food/potion/recipe/rolls); CORRECTION: a04c buy-skip class 0x19 = QUEST_ITEM not money (money=18)",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/qk2 (FUN_00420208 [[00420208,004203c1]] registration 0-28); loader bind file+8->item+8 (evidence/host-reassembly-buffer-20261003.json); classifier FUN_1402b6f8 (evidence/pending-action-codes-20261214.json)",
+  "finding": "Classes: 0 SWORD,1 AXE,2 SPEAR,3 BOW,4 CROSSBOW,5 HANDGUNS,6 CROSIER,7 MACE,8 AMMO,9 BOLTS,10 ARROWS,11 HELM,12 ARMOUR,13 SHIELD,14 ELBARMS,15 BRACELET,16 AMULET,17 RING,18 MONEY,19 POTIONS,20 FOOD,21 BOOK,22 ROLLS,23 MATERIAL,24 REAGENT,25 QUEST_ITEM,26 RECIPE,27 GARBAGE,28 STONE. Pending-action classifier maps consumable classes: BOOK21->30, FOOD20->31, POTIONS19->32, RECIPE26->33, ROLLS22->34 (use-item action kinds set at actor+0x508 before slot54 execution in cmd0xc). CORRECTION to evidence/a04c-callers-20261214.json wording: FUN_14048518 buy loop skips class 0x19=25 QUEST_ITEM (not money; money class is 18=0x12)",
+  "status": "PROVEN_STATIC (registration dump). Supersedes money-class wording"
+}
