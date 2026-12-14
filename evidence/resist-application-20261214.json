@@ -1,0 +1,7 @@
+{
+  "title": "Damage-tail resist application bound (FUN_1404f980): kind0/1/2 -> poison/cold/fire resist getters a2b8/a378/a438; kinds 0x21-23 physical trio; 0x24-29 magic immunities; dmg=amount*(1-resist/100), addon spreads [0.8,1.1]x",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/dmgapp-20261214 (FUN_1404f980 [[1404f980,1405063f]] lines185-260); Server.dll f32 0x140922cc=0.8, d0=1.1, d4=-0.01, e0=1.0; IDSPEC table evidence/id-spec-table-20261214.json (kind ids = IDSPEC DMG ids)",
+  "finding": "Kind dispatch on local_c4: 0->FUN_1400a2b8 (mod3 poison_res) for IDSPEC_POISON_DMG; 1->a378 (mod4 cold_res) COLD_DMG; 2->a438 (mod5 fire_res) FIRE_DMG; 0x21/22/23 -> a4f8/a870/a6b4 physical trio for HACKING/CRUSHING/PRICKING_DMG; 0x24-29 -> d0a8..d350 six magic immunities. Immunity kinds first roll: FUN_140061e4(0,100) < immunity_pct -> negated (return 1). Application for masks (flags&0x1c0)==0x40|0x100: settings off: round(amount*(1-0.01*resist)); settings on: ranged draw between round(0.8x) and round(1.1x) of that value. Confirms trio channel assignment end-to-end in damage path",
+  "status": "PROVEN_STATIC (decomp+constants)"
+}
