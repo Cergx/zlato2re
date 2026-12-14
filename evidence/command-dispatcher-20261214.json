@@ -1,0 +1,7 @@
+{
+  "title": "Server command dispatcher FUN_140294a0 bound (vtable-only at 0x14092edc): cmd8-11=cast via FUN_140265b4 debit, cmd0xc=attack via slot+0x54 with ammo-spend event 0xbe; AI decision = cmd0xc sender above interface — OPEN",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs runs/physresdec-20261214/q13-q15 (ListingAt func id, FUN_140294a0 [[140294a0,1402a2a3]] 444 lines, CallersOf=1 DATA); full-disassembly artifact slot-call census (7 sites +0x54); Server.dll bytes at 0x14092ebc-0x14092efc",
+  "finding": "FUN_140294a0(this world, idx, cmd byte, a3, a4, a5): resolves actor via this+0x1cf4[idx]; switch cmd: 1 (FUN_1401618c gate), 2, 4, 5, 6, 7, 8-11 -> FUN_140265b4 cast debit (P0#2 fn), 0xc -> alive-gate FUN_1401618c + FUN_1402b6f8 pre-attack + vcall (*DAT_14088e00+0x54)(actor, a5=target/item, a3=mask) + on success event 0xbe (%d %d) and FUN_1404dd6c cleanup of spent item (ammo), 0xd-0x14 other commands. Dispatcher itself vtable-only (command interface table around 0x14092edc with 0x1402xxxx handlers). Enemy AI = whoever issues cmd0xc through this interface (Client turn driver or Server-internal sender via vtable) — next trace target",
+  "status": "PROVEN_STATIC (dispatcher). AI sender OPEN"
+}
