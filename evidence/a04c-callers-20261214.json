@@ -1,0 +1,7 @@
+{
+  "title": "a04c caller census (10 sites/6 functions): buy entry FUN_14048518 mode1 (skips money-class 0x19), loot FUN_14053644 (type0, classes3/4/5 bits0x1000/0x2000), FUN_14048790 type0 wrapper; payment NOT in 48518/a04c visible paths",
+  "date": "2026-12-14",
+  "sources": "Verified runs runs/a04ccallers-20261214 (CallersOf 1404a04c = 10; decomp 14053644 [[14053644,14053c5d]], 14052cc8, 14048518 [[14048518,1404878c]], 14048790)",
+  "finding": "FUN_14048518(this,src,dst,mode): mode==1 -> per-item a04c(type1) skipping item+8==0x19 (money class), buyer record via FUN_1402617c(glob,dst); fail aborts return 0. mode!=1 -> bulk a04c(type=mode) all items. FUN_14053644: death/loot transfer of classes 3/4/5 with owner bits 0x1000/0x2000 to local_40/local_3c persons, type0. FUN_14052cc8/FUN_14048790: type0 sites. Remaining unqueried callers FUN_1402d7e8/1402f0a8/1402fbe4. No money movement in 48518 body or a04c case1 -> payment inside FUN_1404cd28 observer vcall (+0x2c) or wallet fn, still open",
+  "status": "PROVEN_STATIC (census). Payment sink open"
+}
