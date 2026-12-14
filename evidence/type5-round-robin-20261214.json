@@ -1,0 +1,7 @@
+{
+  "title": "Round-robin type5 emitter FUN_004196ec: scans record array this+0x2130 (stride 0x6688, count DAT_00469bc0+0x8c) from cursor record+0x6680 for next record+0x100!=0, emits FUN_004197cc(stream,idx) type5 packet; one per frame tick, space guard stream+0x2008<0x1801",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q4196ec (FUN_004196ec [[004196ec,004197c8]] lines4-34); FUN_004197cc type5 runs/dispref-20261214/q4197cc; frame tick runs/dispref-20261214/q415d14 line15",
+  "finding": "FUN_004196ec(this,record,stream,forcedIdx=-1): cursor=record+0x6680 clamped to [0,count); if forcedIdx!=-1 use it; else advance until *(array+idx*0x6688+0x100)!=0 (wrap); FUN_004197cc(stream,idx) writes type5+idx byte; cursor:=idx+1 wrap. Complements FUN_00416c84 immediate type5 emit (negative idx byte on this+0x714c) — two type5 paths [INFERENCE distinction by stream owner]",
+  "status": "PROVEN_STATIC"
+}
