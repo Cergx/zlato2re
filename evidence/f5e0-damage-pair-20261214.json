@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1201f5e0 = snapshot damage-pair getter (mod34=0x22): constants ef0=0.0, ef4=0.005, ef8=0.5, efc=8.0 file-proven; unarmed max=8*fVar6+fVar7, armed scales weapon dmg fields +0x7c/+0x80 by (stat*0.005+0.5)",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/f5e0dec-20261214 (FUN_1201f5e0 [[1201f5e0,1201f79d]]); Client.dll f32 0x12123ef0=0.0, ef4=0.005, ef8=0.5, efc=8.0, f00=0.0 (rounding adj table)",
+  "finding": "Out-params param_1=max, param_2=min (via unaff_EDI second). Unarmed (weapon idx -1): min=round34(f6+f7), max=round34(8.0*f6+f7). Armed: f1=(vcall+0x2c stat*0.005+0.5)*dStack_30(hidden arg, likely item+0x24 float as in AC getter [INFERENCE]); min=round34((wpn+0x7c)*f1 + (wpn+0x7c?0:f6)), max=round34((wpn+0x80)*f1+f2). FUN_1201b1c4 applies mod34 flat. This binds damage channel 34 as primary melee pair min/max",
+  "status": "PROVEN_STATIC (constants+body). dStack_30 source INFERENCE"
+}
