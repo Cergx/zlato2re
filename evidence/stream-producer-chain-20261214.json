@@ -1,0 +1,7 @@
+{
+  "title": "Stream producer chain bound in EXE: FUN_00418dc4 ring-buffer delta (0x3c records) -> FUN_004128fc change-mask serializer -> FUN_00412820 stream allocate; Client writes no stream fields",
+  "date": "2026-12-14",
+  "sources": "New script tools/ghidra/FindDispRefs.java (disp census, positive control FUN_00412e6c readers hit); verified EXE runs runs/dispref-20261214 (0x200c/0x2008 in EXE+Client; writers FUN_00412820 reserve, FUN_00413418 reset; FUN_004128fc [[004128fc,00412b7a]] mask bits 1/2/4/8/0x10 by field compare; FUN_00418dc4 [[00418dc4,00419337]] ring diff stride 0x3c count +0x9178)",
+  "finding": "Writers live in EXE host stream cluster 0x4127ec-0x412f4c (readers 12e48-12ef8, writers 12820/12854/1286c/12894/128fc/12b7c, reset 13418/13a04). FUN_00418dc4 merges two ring buffers key-by-key, serializing changed 0x3c records via FUN_004128fc into pump stream. Client.dll census for 0x2008: only unrelated LEA — Client does not write stream fields. So pump stream is EXE-host replication channel; enemy-AI decision = producer of source records feeding ring buffers (above FUN_00418dc4 callers) — still open but chain now Server-API-boundary to EXE serializer",
+  "status": "PROVEN_STATIC (chain). Record producer OPEN"
+}
