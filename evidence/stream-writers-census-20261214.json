@@ -1,0 +1,7 @@
+{
+  "title": "Stream-writer FUN_00412820 callers census (19): FUN_00412894 string writer, FUN_004128fc+FUN_00412b7c two change-mask record serializers, FUN_00412854/6c scalars, FUN_004133e0/f0; case0xa-0xd type-byte producer not among them [OPEN]",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/dispref-20261214/q412820c (CallersOf=19), q412b7c (FUN_00412b7c [[00412b7c,00412e45]] mask variant fields+0x10/14/18 vs [4..6]), q412894 (string writer, DAT_0047f460 null marker)",
+  "finding": "EXE-side stream emission fully via FUN_00412820 allocator in: FUN_00412854 (dword), FUN_0041286c (byte?), FUN_00412894 (string), FUN_004128fc (record mask v1), FUN_00412b7c (record mask v2), FUN_004133e0/FUN_004133f0 (untriaged). No EXE caller writes literal type bytes 10/0xb/0xc/0xd in inspected heads — producer candidates: FUN_004133e0/f0 pair or Client.dll direct stream writes [OPEN]",
+  "status": "PROVEN_STATIC census; producer OPEN"
+}
