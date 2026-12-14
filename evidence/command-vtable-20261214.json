@@ -1,0 +1,7 @@
+{
+  "title": "Command vtable located: Server API object (ctor FUN_1405cd78 <- GetServerAPI) vtable 0x14092ea0, dispatcher FUN_140294a0 = slot15 (+0x3c); enemy-AI sender therefore Client-side",
+  "date": "2026-12-14",
+  "sources": "Server.dll byte scan (64-slot code-pointer run 0x14092ea0..0x14092f9c idx15=0x140294a0); verified srv_p3 runs/cmdvt-20261214 (XrefDump base -> ctor 1405cd78 writes *param_1=&PTR_FUN_14092ea0; CallersOf ctor = GetServerAPI only)",
+  "finding": "GetServerAPI constructs the API/command object whose vtable (0x14092ea0, 64 slots) exposes FUN_140294a0 at +0x3c. Client obtains this object from Server.dll export and issues combat commands (cmd0xc attack, cmd8-11 cast) through it. Enemy turn decisions (target/weapon/spell choice) are therefore made in Client.dll logic above this interface — Server-side trace complete to the API boundary. Next: Client.dll callers of API slot+0x3c with cmd 0xc/8-11 during enemy turns",
+  "status": "PROVEN_STATIC (boundary). Client AI driver OPEN"
+}
