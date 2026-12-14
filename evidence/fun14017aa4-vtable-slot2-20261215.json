@@ -1,0 +1,7 @@
+{
+  "title": "FUN_14017aa4 = type-2 actor vtable slot+8 (DATA 0x1408e4b0 = 0x1408e4a8+8): pair-action virtual, queues pending code6",
+  "date": "2026-12-15",
+  "sources": "Verified srv_p3 run runs/dispref-20261214/q14017aa4c (CallersOf = 1 DATA at 0x1408e4b0); vtable bytes evidence/code9-vtable-slot-20261215.json family (0x1408e4a8 type2)",
+  "finding": "No direct callers: invoked via type-2 actor vtable slot2. Handler gates (other[5]&0x3e)==2, resolves partner via DAT_14088dc4+0x14, sets this[0xaef] by partner+0x220==0x10, queues pending code6 (x2 sites). Virtual entry for pair interactions (talk/attack adjacency class [INFERENCE])",
+  "status": "PROVEN_STATIC"
+}
