@@ -1,0 +1,7 @@
+{
+  "title": "Pending code 9: FUN_1402382c(record) gate +0x14&0x100, iterates DAT_14088dc4 list, queues FUN_14025f84(mgr, actorKey, 9, 0) per entry — third pending kind besides 6 (cast) and 10",
+  "date": "2026-12-15",
+  "sources": "Verified srv_p3 run runs/dispref-20261214/q1402382c (FUN_1402382c [[1402382c,14023a9e]] lines7-41)",
+  "finding": "FUN_1402382c __fastcall(record): if !(record+0x14 & 0x100) return; loop via (*(DAT_14088dc4 vtable+0xf8))() iterator over entries; per valid entry queues code=9 payload=0 to actor *(entry+4). Pending code census now: 6=cast-debit class, 9=FUN_1402382c class, 10=FUN_14025a78/b8c class, variable=item delegates",
+  "status": "PROVEN_STATIC"
+}
