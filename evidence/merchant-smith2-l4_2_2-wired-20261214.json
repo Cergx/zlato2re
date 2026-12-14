@@ -1,0 +1,7 @@
+{
+  "title": "Smith2 L0.P729_smith2 (l4_2_2 (28,48), sub-level inside l4_2, inv008_weapon_trader) wired as merchant p729l422 (owner key 206, generated-only): headless probe TRADE via universal-traider reply 803+close; slot1 save-derived refuses 'not uniquely carried' (pinned); generated buy instance=107 ref=824 for 37 + schema-33 save/resume pinned (parent-.lvl fallback exercised)",
+  "date": "2026-12-14",
+  "sources": "Probe round 3: evidence/merchant-lekar5-l7_2-wired-20261214.json (runs/trader-probe-20261214/probe4.py: l4_2_2 smith2 TRADE via reply 803, slot8 inputs); decode probe: slot1 load_person_inventory/load_trade_snapshot REFUSE 'not uniquely carried' for L4_2_2 chunk (pinned); generated stock level=10 seed=3 inv008 identical to p584l62 (138 records, singleton instance107 ref824); terminal pipe probe + sub-level schema-33 save/resume verified in-session (runs/trader-probe-20261214/p729l422-checkpoint.json); test test_terminal_p729_l4_2_2_generated_only OK",
+  "finding": "Registry now 68 merchants / 68 covered placements of 99 (31 uncovered). Smith2 wired generated-only; sub-level (no own .lvl member) checkpoint save+resume works via parent geometry binding. Round-3 qualified-but-unwired: l42 Marvia (70,61) inv009, l42_1 Tipograf3 (79,63) inv020, l5_2 citizen3 (156,139) inv019alch, l6_2 citizen1 (223,52) inv019jev, l6_2 monk1 (114,211) inv019alch, l7_2 richwoman5 (203,226) inv019jev, l9_1 monk1 (81,35) inv019alch, l9_2 caravaner2 (16,92) inv013",
+  "status": "PROVEN_OFFLINE (probe + refusal + pipe pins green); walk pin not taken"
+}
