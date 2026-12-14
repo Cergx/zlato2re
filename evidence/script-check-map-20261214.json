@@ -1,0 +1,7 @@
+{
+  "title": "FUN_14008b78 script predicate map complete: checks 0-8/0xd/0x19-1b = presence of rows ids 58-70; 0xa = any type-0 row; 0xb/0xe-f/0x16-17/0x18 = getter mode compares; 0xc trio sums, 0x10-11 physical trio, 0x12-13 + 0x14-15 immunity sixes",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/physresdec-20261214/q2 (FUN_14008b78 [[14008b78,14009491]] full body read)",
+  "finding": "Mode flag this+0x18 toggled 0/1 around getter calls (include/exclude modifiers internally). Presence checks scan table this+0x44 (stride 0x14, count +0x48, bitmap +0x4c) for row[0]==id: cases0-8->58-66, 0xd->67, 0x19->68, 0x1a->69, 0x1b->70 (status-effect presence predicates). Check9: vcall+0x48 passthrough. Check0xa: vcall+0x10 list, any row type0 ->1. Compares: 0xb FUN_1400c458 (one-way), 0xe/0xf FUN_1400ca4c (both dirs), 0x16/0x17 FUN_1400bde0, 0x18 FUN_1400c0ac pair (out1>out2). Sum compares: 0xc a2b8+a378+a438 (poison/fire/cold), 0x10/0x11 a4f8+a870+a6b4 (physical), 0x12/0x13 ccb8+cd60+ce08+ceb0+cf58+d000, 0x14/0x15 d0a8+d130+d1b8+d240+d2c8+d350 (each six-group; immunities per port effect_rows naming)",
+  "status": "PROVEN_STATIC. Getter identities c458/ca4c/bde0/c0ac + presence-id names 58-70 OPEN"
+}
