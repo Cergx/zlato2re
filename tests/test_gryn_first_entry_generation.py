@@ -6482,6 +6482,23 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p570l122-walk-checkpoint.json', 813, 829, 221, 'merchant',
             'nearest=L0.P570_Marvia_civil2@39,51 distance=5')
 
+    def test_walk_p167_l53_generated_anchor(self):
+        # Smith_Hermit (l53 (24,69)) at the fresh l53 anchor itself
+        # (sole GM entrance (32,130); l53 geometry binds parent l94);
+        # custom d167 trade reply is choose 2.
+        self._walk_anchor_run(
+            'l53', 32, 130, [],
+            'p167l53', '24 69', 107,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L53_2.P167_Smith_Hermit buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=107 '
+            'ref=824 x1 for 37.',
+            'Wallets: Hero 1000->963; merchant 642->679.',
+            'p167l53-walk-checkpoint.json', 963, 679, 218, 'merchant',
+            'nearest=L53_2.P167_Smith_Hermit@24,69 distance=6',
+            choice='2')
+
     def test_walk_p74_l2_2_1_generated_anchor(self):
         # Piven inside the l2_2_1 fresh anchor itself (no hop);
         # slot1-rows trade reply 13632 is choose 2.
