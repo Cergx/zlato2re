@@ -1,0 +1,7 @@
+{
+  "title": "Native game loads timed-record variant: synthetic slot1+2records save (slot8 overwrite) loaded in disposable runtime to RL_5 world (hero 80/80, party portraits, minimap) with no crash — native loader FUN_1401d933 grammar confirmed live; harness cleanup restored work tree byte-identical to base",
+  "date": "2026-12-14",
+  "sources": "Live disposable session 2026-12-14: cold launch via tools/_native_menu_input.py (gate idle>1200s), variant runs/timedrt-20261214/slot1-timed.sav copied to work slot8 after launch (overwrite trick), picker page II row 07:17 04.12.2026 selected (preview Случайная встреча 21:05 11.09.1125 = variant), load click (618,693) -> world frame runs/game-command/aeeb37d8-258c-454c-91f6-c005f24bf52e/frame-3.png (RL_5 rendered, LIFE 80/80 ENERGY 50/50); post-session: window_count=0, no golden/dxwnd processes, work slot8 == base slot8 byte-identical",
+  "finding": "Closes the last timed-record item: the native loader accepts a BT_HERO tail with status count=2 (records (0,12,30,0,900) + (43,0,5,2,120) spliced by the port editor) and enters the world normally — port splice framing (count field, 5-dword stride, chunk length update) is native-compatible. Records themselves are inert test values (poison-shaped field0=0 may tick during play; session was closed before any long dwell). Work tree restoration verified byte-identical after harness cleanup",
+  "status": "PROVEN_LIVE native load; cleanup verified"
+}
