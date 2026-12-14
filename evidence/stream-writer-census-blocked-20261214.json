@@ -1,0 +1,7 @@
+{
+  "title": "Stream writer census BLOCKED on tooling: CoreFieldRefs offsets hardcoded (Server fields); EXE/Client field-relative census needs script variant or full EXE listing",
+  "date": "2026-12-14",
+  "sources": "tools/ghidra/CoreFieldRefs.java (OFFSETS={0x1a64,...} hardcoded, arg=positive-control only); legacy Client.full.dis absent on this host (evidence/client-command-registry-20261003.json derived_from G:\\ws\\zlato2\\.tmp)",
+  "finding": "Producer of pump stream bytes writes fields at host+0x2124 (limit) / +0x2128?? (pos; pump guard +0x2124<+0x2128) — wait pump guard: *(base+0x2124) < *(base+0x2128) with reader pos at stream+0x200c(=base+0x2128 if stream=base+0x11c) and limit stream+0x2008(=base+0x2124). Census needs displacement search for writes to [reg+0x2124]/[reg+0x2128] in EXE and Client projects. FindVirtCall only matches CALLs; a MOV-displacement variant would work. Not attempted (script addition deferred)",
+  "status": "BLOCKED (tooling variant needed). Producer still OPEN"
+}
