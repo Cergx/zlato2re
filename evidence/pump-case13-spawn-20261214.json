@@ -1,0 +1,7 @@
+{
+  "title": "Pump case0x13 FUN_0041b4a4 = client-spawn confirm: sub+0x100==2 gate, stream token FUN_00412ef8==host+0x2138, state:=3, ServerAPI slot+0x50(idx)->FUN_004176f8 install, log 'client spawn %d'",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q41b4a4 (FUN_0041b4a4 [[0041b4a4,0041b55c]] 24 lines, s_client_spawn__d_00482540); pump case0x13 runs/cmdvt-20261214/q00415e88 lines135-136",
+  "finding": "FUN_0041b4a4(host@ECX): sub=*(host+0x91ac); if sub && *(sub+0x100)==2: tok=FUN_00412ef8(host+0x11c); if tok!=*(host+0x2138) return; *(sub+0x100)=3; rec=ServerAPI slot+0x50((sub-*(host+0x2130))/0x6688); FUN_004176f8(host,rec) install (same helper as pump case0xe); log via DAT_00454800 slot+0x10 'client spawn %d'. State machine 2->3 on token match (spawn handshake)",
+  "status": "PROVEN_STATIC"
+}
