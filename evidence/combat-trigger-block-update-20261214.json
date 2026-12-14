@@ -1,0 +1,7 @@
+{
+  "title": "Viewer combat anim triggers BLOCKED on missing event surface: EntityPresentation.update(action=cast/suffer/die/hits*) API+preload ready (tests pass), but input_play has NO combat event caller (combat_sim detached, not imported); footstep wired separately",
+  "date": "2026-12-14",
+  "sources": "replay/entity_presentation.py:312-366 (COMBAT_ANIMS preload, update action=), tests/test_entity_presentation.py:542-548 (action=cast/hits0 exercised); replay/input_play.py grep: zero action= callsites, zero combat_sim imports; replay/combat_sim.py simulate_battle detached",
+  "finding": "Presentation side complete: load() preloads every shipped COMBAT_ANIMS sheet (cast/suffer/die/hits0-2/ss_attack family-variant), update(...,action=X) selects among decoded records fail-closed. Viewer side absent: input_play movement_tick is the only update() caller (walk/idle only); no strike-resolution event reaches the Tk viewer (combat_sim.simulate_battle is a detached research simulator, not imported by input_play; calculated-journey outcomes apply state without presentation hooks). Wiring combat triggers requires first adding a viewer combat-event surface (strike application point emitting anim+sfx) — architectural gap, not a trigger tweak. Footstep trigger wired 2026-12-14 is independent (movement col-advance)",
+  "status": "PROVEN_STATIC audit; combat triggers BLOCKED on viewer event surface"
+}
