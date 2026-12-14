@@ -1,0 +1,7 @@
+{
+  "title": "Ring b=cmd producer FOUND: FUN_1401d690 enqueues (a=1, b=FUN_14054ff0(actorId,0x20),0,0) when actor state in {DAT_14088dbc, DAT_14079108}; consumer switch key = rec.b (not a) — correction to imm-scan framing",
+  "date": "2026-12-14",
+  "sources": "runs/code9-20261214/q1401d690.c.txt (31 lines, state5f4 census), q1401f48c.c.txt head (rec decode b->iVar2@cont+0x20c), q14054ff0.c.txt head (getter-class method, FUN_14007e20 select)",
+  "finding": "CORRECTION: ring consumer FUN_1401f48c switches on rec field+4 (b), decoded to iVar2/cont+0x20c — enqueue a=param_1 is the minor field (0/1/2 seen), b=param_2 is the command. Producer FUN_1401d690(this=actor,param_1=targetRec): if *(actor+0x5f4) notin {DAT_14088dbc, DAT_14079108} return; *DAT_14088db8=now; actor+0x63c=0,+0x638=0; FUN_1401f8ec(actor+0x2788) clear ring; FUN_1401bb70(actor,target+0x18,target+0x1c) [+0x600=dbc]; *(actor+0xf54)=0x20; iVar2=FUN_14054ff0(*(actor+4),0x20); FUN_1401f854(actor+0x2788,1,iVar2,0,0); *(actor+0x2990)=0; *(actor+0x2660)=*(target+4); FUN_14016224; if *(actor+0x5f0) FUN_140053f8(). FUN_14054ff0 = getter-class (DAT_14088e00 this via in_stack, FUN_14007e20 select by actorId) stat lookup with index param_2=0x20 — its return for given actor becomes cmd b (0xc when returns 12). Other producers from imm scan: @1401d39a (1,6), @1401d450 (1,7), @1401cfc5 (1,0xd), @1401cfd3 (1,eax) — same (1,cmd) shape in FUN_1401d5xx family. FUN_14054ff0 return semantics OPEN",
+  "status": "PROVEN_STATIC producer; lookup return semantics OPEN"
+}
