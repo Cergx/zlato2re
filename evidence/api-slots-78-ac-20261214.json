@@ -1,0 +1,7 @@
+{
+  "title": "API slots bound: +0x78 (FUN_1402c130) pending-pair take (actor+0x500 value gated by +0x504 flag, cleared on take); +0xac (FUN_14030a6c) global value getter *(DAT_14088e18+0xc)",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs runs/dispref-20261214/q1402c130 (19 lines), q14030a6c (6 lines); vtable byte-reads slot+0x78=0x1402c130, +0xac=0x14030a6c; EXE poller FUN_00414f04 consumption (packet 0x19 for +0x78, sentinel -1 check for +0xac)",
+  "finding": "Pending cluster at actor+0x500/+0x504/+0x508: +0x508=action code (classifier/notifier writers), +0x500/+0x504 = message value+ready flag: slot+0x78 returns value and clears flag. Slot+0xac is a 3-line global getter (DAT_14088e18+0xc dword) polled with -1 sentinel. Poller packets: 0x19 (+0x78 pair), 0x1a (+0x58 change), 0x1b (+0x54 pending code)",
+  "status": "PROVEN_STATIC. +0x500 value semantics OPEN"
+}
