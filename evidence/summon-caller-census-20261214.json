@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1405241c sole caller = FUN_1404f980 summon cases (census complete): packet-spawn path is summon-only; level-load spawns use a different path",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/summondec-20261214/qc (CallersOf 1405241c = 1 site at 1404fbc7 in FUN_1404f980)",
+  "finding": "Single call site confirms summon-specific spawn route (IDSPEC_SUMMON_* effect rows 74-77 in damage tail). Placed-actor spawning at level load (SEF) does not use this builder — separate loader path (port: levels.pak inhabitants), consistent with actor ctor chain binds (FUN_14018990 spawn-record copy family)",
+  "status": "PROVEN_STATIC (census)"
+}
