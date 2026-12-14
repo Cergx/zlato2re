@@ -1,0 +1,7 @@
+{
+  "title": "FUN_14054ff0 = weapon-class cmd classifier: actor+0x164 flag bits 0x10000/0x20000/0x40000/0x80000 -> cmds 8/9/10/0xb (priority by param_2&0x1e0 branch); NEVER returns 0xc — b=0xc ring producer elsewhere",
+  "date": "2026-12-14",
+  "sources": "runs/code9-20261214/q14054ff0.c.txt (338 lines): unique returns {8x10,9x12,10x11,0xbx10}; branches param_2&0x1e0 == 0x20/0x40/0x80...; first branch (getter vcall+0x14==-1): flags order 0x10000->8, 0x20000->9, 0x40000->10, 0x80000->0xb",
+  "finding": "FUN_14054ff0(getterThis via in_stack, actorId, selector): FUN_14007e20 select actor; resolve rec (world +0x2564 table, flag+0x14&2); classify on *(rec+0x164) bits: 0x00010000->8, 0x00020000->9, 0x00040000->10, 0x00080000->0xb. No-match paths throw (strings @0x140929c8/9e8). selector&0x1e0 selects priority permutation (0x20: 0x80000 first; 0x40: 0x10000 first; 0x80: 0x40000 first...). Exhaustive return census: only {8,9,10,11} — dispatcher cmds 8..0xb -> states 0xb,0xc,0xd,0xe. Therefore ring records b=0xc (->state6->slot12 pair action) come from a DIFFERENT producer with variable cmd (not FUN_1401d690/FUN_14054ff0); FUN_1401d690 enqueues weapon-class cmds 8-11 only",
+  "status": "PROVEN_STATIC classifier; b=0xc producer OPEN"
+}
