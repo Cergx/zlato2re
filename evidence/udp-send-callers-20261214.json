@@ -1,0 +1,7 @@
+{
+  "title": "Sender callers complete: FUN_004147c4 sole callers FUN_004135a8 flush (ships pending stream buffer) + FUN_00413444 raw send (hdr -1 + putBytes payload); transport send path closed, type3 content writer still OPEN",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs q4147c4call (COUNT=2), q413444 (complete 14 lines), q4135a8 (169 lines, call context 151-167)",
+  "finding": "FUN_00413444 complete: FUN_00435ff0(); if in_stack_2110==NULL return; FUN_00413428(&pkt,0x2000) init; FUN_0041286c(&pkt,0xffffffff) header dword; FUN_004133f0(&pkt,payload,len) putBytes; FUN_004147c4(transport,slot,&pkt). FUN_004135a8 flush tail: per-record loop appends header dwords (FUN_0041286c seq/flags incl |8 bit at [uVar10*0x400]), DAT_00469b9c+0x8c gated trailer; FUN_004147c4(this+0x14, *(this+4), &pkt). Outgoing: emitters -> stream pending buffer -> flush FUN_004135a8 -> FUN_004147c4 -> UDP/loopback -> peer FUN_00414324/FUN_00414afc -> peer stream (+0x2008=len) -> pumps. Type3 bytes inside pending buffer still unattributed [OPEN: ClientAPI slot1 FUN_120c9cc0 / slot3 FUN_120ca210 tail or live capture]",
+  "status": "PROVEN_STATIC"
+}
