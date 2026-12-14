@@ -6297,6 +6297,23 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'nearest=L3.P88_Ra_Town_Jeveler@53,40 distance=6',
             choice='2')
 
+    def test_walk_p174_l9_2_1_generated_chained(self):
+        # Documents_Maker (l9_2_1 (149,120)) via the l9_1 anchor chain
+        # through l9_2; generic barman dialogue trade reply is choose 1.
+        self._walk_anchor_run(
+            'l9_1', 199, 76,
+            ['exit-select tg_exit_L9_2.scr 2596 627',
+             'exit-select tg_exit_L9_2_1.scr 597 1198'],
+            'p174l921', '149 120', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L7_2.P174_Documents_Maker buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=413 x1 for 187.',
+            'Wallets: Hero 1000->813; merchant 642->829.',
+            'p174l921-walk-checkpoint.json', 813, 829, 215, 'merchant',
+            'nearest=L7_2.P174_Documents_Maker@149,120 distance=6')
+
     def test_walk_p74_l2_2_1_generated_anchor(self):
         # Piven inside the l2_2_1 fresh anchor itself (no hop);
         # slot1-rows trade reply 13632 is choose 2.

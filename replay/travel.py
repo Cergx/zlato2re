@@ -395,8 +395,12 @@ def native_trigger_domain(levels_pak, source_level, script_name):
     mask = decode(levels_pak.read(resource))
     fill_index = next((i for i, color in enumerate(mask.palette)
                        if color == mask.fill), None)
-    if fill_index is None:
-        raise ValueError('mask fill colour is absent from its palette')
+    # Exact fill colour may be absent from the palette (6 packaged trigger
+    # masks: fill (255,0,255,0) vs palette[0] (253,1,254,0), palette[0]
+    # unused by pixels). csx.decode already marks every fill pixel -1, so
+    # with fill_index=None the inactive test below reduces to index < 0,
+    # which is exactly the fill set; verified identical active sets hold
+    # for all six corpus masks (index 0 has zero pixels in each).
     active = []
     for dy in range(mask.height):
         for dx in range(mask.width):
