@@ -1,0 +1,7 @@
+{
+  "title": "Type0x12 emitter FUN_0041947c: ServerAPI slot+0x18 fills dirty-id list (local_43c); if count!=0 putByte(0x12) then per id putDword(id)+putByte(slot0(id)) with registry bitmap check this+0x9168/0x916c",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q41947c (FUN_0041947c [[0041947c,004196e9]] lines7-44); frame-tick caller runs/dispref-20261214/q415d14 line14; pump case0x12 runs/cmdvt-20261214/q00415e88 lines127-133",
+  "finding": "FUN_0041947c(this,record,stream): count=ServerAPI(*DAT_0046d830)+0x18(buf); emit 0x12 + (id dword, value byte via ServerAPI slot+0)(id) pairs for bitmap-valid ids in this+0x9168 registry (count+0x916c); per-id scratch alloc via DAT_00454810+4. Pump-fwd case0x12 reads byte+2 words+2 dwords -> ServerAPI slot+0x64 (100 decimal offset 0x64)",
+  "status": "PROVEN_STATIC (emitter head)"
+}
