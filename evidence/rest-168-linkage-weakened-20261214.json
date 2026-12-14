@@ -1,0 +1,7 @@
+{
+  "title": "Rest +0x168 linkage WEAKENED: FUN_14022848 sits at vtable 0x1408f3f0 slot+0x10 (11-slot interface, stub neighbors), but FindVirtCall census finds ZERO slot+0x10 calls from rest-graph functions (FUN_14016d98/173ec/182f4/1f8ec/17798/18350/1b560/1c0f8/29807/34f14) — oracle +0x168 store likely came from broader emulated tick context, not rest-begin",
+  "date": "2026-12-14",
+  "sources": "PE section-mapped scan of Server.dll around VA 0x1408f400 (base 0x1408f3f0, 11 code-pointer slots, FUN_14022848 at +0x10, neighbors 1401977c/780/784 stubs + 14022e08); srv_p3 FindVirtCall disp=0x10 run runs/rest168virt-20261214 (DONE-FINDVIRTCALL emitted; runner marker failed/positive_control=false noted — census lines parsed directly, same caveat class as prior FindVirtCall runs)",
+  "finding": "Refines evidence/rest-168-timer-site-probable-20261214.json: the probable site's vtable identity is now pinned (0x1408f3f0, slot+0x10, small 11-slot interface with stub slots — not the actor main vtable), but no rest-begin graph function calls slot+0x10 virtually, so the oracle's offset-360 zero store during rest emulation most likely arose from tick-context execution around the stubbed rest path rather than from FUN_14016d98 itself. FUN_14022848 timer semantics (+0x168 duration vs DAT_14088e1c tick clock, +0x15c stamp) remain the best mechanistic match for a +0x168 clear; direct rest linkage downgraded to speculative. Port impact: none (nominal rest model)",
+  "status": "PROVEN_STATIC vtable pin + negative caller census; linkage SPECULATIVE"
+}
