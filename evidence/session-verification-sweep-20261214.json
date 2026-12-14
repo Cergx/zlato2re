@@ -1,0 +1,7 @@
+{
+  "title": "Session verification sweep PASS: all touched-area test files green in one run (combat_sim, scenario_demo, slice_inputs, hero_card, magic_cost, rest_advance, stat_training, entity_presentation, sound_map self_check); STATE History evidence count corrected 3342+ -> 3411+",
+  "date": "2026-12-14",
+  "sources": "Single bash sweep 2026-12-14: for t in test_combat_sim test_scenario_demo test_slice_inputs test_hero_card test_magic_cost test_rest_advance test_stat_training test_entity_presentation (each tail: OK) + python replay/sound_map.py self_check OK; individual counts recorded during session: combat_sim 14, scenario_demo 7, slice_inputs 6, hero_card 10, magic_cost 15, rest_advance 5, stat_training 15, entity_presentation 20",
+  "finding": "All code changed this session (input_play footstep+battle trigger, combat_sim presentation/sfx, scenario_demo consumer+--sfx, FindImm tool) sits inside green files; no regressions in adjacent suites (slice_inputs/hero_card/magic_cost/rest/stat_training audiences). Validator failures: 0 at every commit (evidence 3394->3411). Remaining open items are all explicitly scoped: live cast enqueue segment (deep), rest-actor live join (live session), 0x100 port continuation, enum+8 accepted inference, Client/server gate flavors closed",
+  "status": "PROVEN_OFFLINE sweep"
+}
