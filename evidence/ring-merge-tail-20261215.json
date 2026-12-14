@@ -1,0 +1,7 @@
+{
+  "title": "Merge tail: phaseB zero-baseline insert harvests cur[1..9], grows bitmap host+0x918c (FUN_0041bb6c id+10), stores baseline copy host+0x9184[id*0x28]; prev-only silent advance; terminator byte0+dword(-1)",
+  "date": "2026-12-15",
+  "sources": "Verified EXE run runs/dispref-20261214/q418dc4 lines145-182",
+  "finding": "FUN_00418dc4 close: after B insert emit, baseline cache updated (bitmap bit set, entry copy fields 0-9 at +0x9184+id*0x28); both phases end with putByte(0)+putDword(0xffffffff) stream terminator (phase A at line73-74, phase B line180-181). Prev-only entries emit nothing in both phases (deletion implicit by absence)",
+  "status": "PROVEN_STATIC"
+}
