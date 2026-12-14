@@ -1,0 +1,7 @@
+{
+  "title": "Viewer combat event surface (model layer): replay/combat_sim.presentation_events maps simulate_battle log to EntityPresentation actions (ss_attack/suffer/die, crit flag carried, miss/refused silent, killing hit die-replaces-suffer); Tk consumption still future work",
+  "date": "2026-12-14",
+  "sources": "replay/combat_sim.py presentation_events (new); tests/test_combat_sim.py test_presentation_events_mapping (new, 13 tests OK); replay/entity_presentation.py COMBAT_ANIMS + update(action=) API; replay/scene_render.py ANIM_ACTION flag map (ss_attack=0x400, suffer=0x80, die=0x100)",
+  "finding": "simulate_battle events (src/tgt/hit/dmg/crit/life + death markers) now have a pure deterministic presentation mapping: hit -> [{actor:src, action:ss_attack}, {actor:tgt, action:suffer|die, crit}] in round order; death markers folded into killing hit (die replaces suffer, incl. negative overkill snapshots); misses/no-ammo refusals emit nothing. Crit does NOT guess a hitsN sheet — flag carried for viewer binding. Verified: tests/test_combat_sim.py 13 tests OK (mapping determinism, 2-events-per-hit count, die count == death count, pairing/round coherence across seed1). Remaining: Tk viewer consumption (per-actor EntityPresentation instances for non-hero fighters + anim_sfx playback wiring) — presentation API already supports action= selection fail-closed",
+  "status": "PROVEN_OFFLINE model surface; viewer consumption OPEN"
+}

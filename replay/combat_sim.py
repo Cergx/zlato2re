@@ -161,3 +161,30 @@ def simulate_battle(seed: int, max_rounds: int = 60,
             'events': events,
             'ammo_left': {src: tuple((uid, left) for uid, left in stacks)
                           for src, stacks in ammo.items()}}
+
+
+def presentation_events(result: dict) -> list[dict]:
+    """Map a simulate_battle result to viewer presentation events.
+
+    Model-layer event surface for EntityPresentation.update(action=...)
+    (ss_attack/suffer/die sheets) + anim_sfx playback: a hit emits
+    attacker 'ss_attack' then target 'suffer' (carrying the crit flag;
+    crit->hitsN sheet selection is the viewer's binding, not guessed
+    here); a killing hit emits target 'die' instead of 'suffer'; a
+    miss or refused shot emits nothing. Pure/deterministic: no pak or
+    Tk dependency, so headless tests pin the mapping exactly.
+    """
+    events = []
+    for ev in result['events']:
+        if 'death' in ev:
+            continue  # folded into the killing hit below
+        if not ev.get('hit'):
+            continue
+        events.append({'actor': ev['src'], 'action': 'ss_attack',
+                       'round': ev['round']})
+        died = ev['life'][ev['tgt']] <= 0
+        events.append({'actor': ev['tgt'],
+                       'action': 'die' if died else 'suffer',
+                       'crit': bool(ev.get('crit')),
+                       'round': ev['round']})
+    return events

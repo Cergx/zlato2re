@@ -8,7 +8,7 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
     if entry not in sys.path:
         sys.path.insert(0, entry)
 
-from replay.combat_sim import MAX_LIFE, simulate_battle
+from replay.combat_sim import MAX_LIFE, presentation_events, simulate_battle
 
 
 class CombatSimTest(unittest.TestCase):
@@ -36,6 +36,24 @@ class CombatSimTest(unittest.TestCase):
                     self.assertLessEqual(value, prev[name])
                 self.assertLessEqual(value, MAX_LIFE[name])
             prev = event['life']
+
+    def test_presentation_events_mapping(self):
+        result = simulate_battle(1)
+        events = presentation_events(result)
+        self.assertEqual(events, presentation_events(result))
+        hits = [e for e in result['events'] if e.get('hit')]
+        # one attacker + one target event per hit; misses emit nothing
+        self.assertEqual(len(events), 2 * len(hits))
+        deaths = [e for e in result['events'] if 'death' in e]
+        dies = [e for e in events if e['action'] == 'die']
+        self.assertEqual(len(dies), len(deaths))
+        for ev in events:
+            self.assertIn(ev['action'], ('ss_attack', 'suffer', 'die'))
+        # pairing: attacker event immediately precedes target event
+        for i in range(0, len(events), 2):
+            self.assertEqual(events[i]['action'], 'ss_attack')
+            self.assertIn(events[i + 1]['action'], ('suffer', 'die'))
+            self.assertEqual(events[i]['round'], events[i + 1]['round'])
 
     def test_ilon_hero_chain_crits_and_varies(self):
         result = simulate_battle(1)
