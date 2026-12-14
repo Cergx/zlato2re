@@ -47,7 +47,7 @@ flowchart LR
 | Id→code | DAT_120f83c0 17 pairs + id0xf→0x29 (FUN_12059dd8/f54) | id-code-table/fallback-*-20261214 |
 | Price | FUN_1206e8d0 seller formula; join 280 exact | (client price series) |
 | Live traces | 0x14019d24 writer Ilon+0xf54=0x100; 0x14019fc2 CALL 0x1401d598; 0x1401bd41 calc site | runs/mask-source-live, RE_TASKS formula-100 row, product-iteration-2628/2629 |
-| Cast chain | dispatcher kinds 0x8-0xb -> applier FUN_140265b4 (sub 8/a point, 9 actor, 0xb priced debit); commit sites: resolver FUN_14019b84 (mask 0x200, flag +0x698) + self-cast FUN_1401a15c; enqueue FUN_1401d750 code 0xc | host-dispatch-kinds8-b-applier, applier-subkind-semantics, cast-enqueue-segment-closed, cast-commit-sites-census (all 20261214) |
+| Cast chain | dispatcher kinds 0x8-0xb -> applier FUN_140265b4 (sub 8/a point, 9 actor, 0xb priced debit); commit sites: resolver FUN_14019b84 (mask 0x200, flag +0x698; AI-only — sole caller tick FUN_1401c0f8) + self-cast FUN_1401a15c; enqueue FUN_1401d750 code 0xc; EP setter = calculator slot+0x44 FUN_14051dc0 (table 0x140928c0 idx17) | host-dispatch-kinds8-b-applier, applier-subkind-semantics, cast-enqueue-segment-closed, cast-commit-sites-census, client-ui-kind-cast-scoped-20261215 |
 | Rest chain | kind16 caseD_10 -> FUN_14016d98 (cancel FUN_140173ec + ring clear + queue +0x2990=0 + mirror FUN_140182f4 snapshots/maxima) | rest-begin-chain-bound-20261214 |
 | Mode/gates | mode +0x18 consumer = FUN_14007fb0 guard (0 -> identity); bonus gate +0xc construction flavor: Client ctor FUN_120b3784 =1, Server FUN_140584f4 =0; writers Client FUN_1201f8b8 ledger / Server FUN_1400b3ac scalar | mode-consumer-07fb0-found, client-derived-ctor-gate1, gate-c1-class-hunt-closed (20261214) |
 | Viewer triggers | footstep (MHDR enum, inference-flagged) + demo battle button (presentation actions + DARE sfx), live click smoke PASS | footstep-trigger-wired, tk-battle-trigger-wired, tk-battle-click-smoke-pass (20261214) |
@@ -58,7 +58,7 @@ flowchart LR
 - Types 11–13 closed: eac8 producer + pump cases 0xb/c/d → ServerAPI+0xa0/+0x98/+0x9c (evidence/types1113-closed-20261214.json).
 - Refresh tail closed (evidence/refresh-tail-closed-20261214.json); `FUN_120534c8` keep-mask arg HARDWIRED 0 at both sole callsites — purge phase dead from refresh, compaction identity (evidence/refresh-flags-semantics-20261214.json CORRECTED).
 - MHDR surface naming: enum->name code join censused negative in all modules; enum+8 accepted inference (evidence/enum-slot-census-negative-20261214.json).
-- Client UI->kind selection for casts (live-trace-only; Server side fully bounded — see Cast chain row).
+- Client UI->kind selection for casts (scoped 20261215: player entry = applier kinds 8-b; EP setter slot bound; remaining live links = spell-arming click packet + host pricing caller via FUN_14051dc0 entry ret-address).
 - SampleCreate contract bound (evidence/samplecreate-contract-bound-20261214.json): native FUN_120c0e78 kinds 0/1/2, flags 0x20000|param bits; port mode-0 file route measured-equivalent.
 
 ## Transition criterion
