@@ -1,0 +1,7 @@
+{
+  "title": "Phase-gate consumer audit: entry_allowed has no production caller in port (test-only); corrected mapping has no downstream impact",
+  "date": "2026-12-14",
+  "sources": "grep entry_allowed/phase across replay/*.py + tests (2026-12-14): only def in replay/effect_rows.py + tests/test_effect_rows.py; combat_sim/alt_factor have no phase usage",
+  "finding": "The swapped-bit fix (commit 2351944da4) is contained: no production path consumes phase gates yet (damage-tail application wiring in port passes getters as explicit inputs). Native phase source is vcall DAT_14088e14+0xc (global phase float) — port callers must pass that value unchanged when wiring effects",
+  "status": "PROVEN_OFFLINE (grep audit)"
+}
