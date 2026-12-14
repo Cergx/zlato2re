@@ -1,0 +1,7 @@
+{
+  "title": "Type3 emitter FOUND: FUN_0040fee4 writes putByte(3)+kind+2 dwords (+extra dword for kinds {1,2,8,9,10,11,12,14,15}) from ClientAPI slot+0x38() command struct; frame-send tail @0x40fbc0: state+0x2134==4 && ClientAPI vtable+0xe0() pending -> FUN_0040eac8 + FUN_0040fee4 -> flush FUN_004135a8",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs q40fee4 (complete 23 lines), q40fee4call (sole caller @0x40fc23 undefined-func), q40fc23fa FuncAt + capstone disasm 0x40fbc0-0x40fc40 of authoritative GoldenLand.exe",
+  "finding": "FUN_0040fee4(this=host,stream) complete: cmd=ClientAPI(*DAT_0046d858 +0x38)(); if *cmd!=0: putByte(3); putByte((char)cmd[0]=kind); putDword54(cmd[1]); putDword54(cmd[2]); if kind in {8,9,10,11,12,14,1,2,15}: putDword6c(cmd[3]). Then if *(host+0x2134)==4: putByte(5); putDword6c(*(host+0x63e0)). Frame-send tail (capstone): state=*(ebx+0x2134); state==1||2 -> cleanup FUN_0040fc94 ret; vcall ClientAPI+0xe0() (pending-check?)==0 -> flush FUN_004135a8(stream ebx+0x236c) -> cleanup; if pending && state==4 -> FUN_0040eac8(esp) ; FUN_0040fee4(ebx,esp) @0x40fc23 (sole caller, undefined function) -> jmp flush. ClientAPI+0x38 target identity OPEN (GetClientAPI out[0xe] remap unresolved; struct layout proven). Enemy-AI: commands enter via this same ClientAPI pending-struct path — producer of cmd struct in Client.dll [OPEN]",
+  "status": "PROVEN_STATIC (emitter+frame-send); cmd-struct producer OPEN"
+}
