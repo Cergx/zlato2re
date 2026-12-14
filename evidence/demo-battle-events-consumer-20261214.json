@@ -1,0 +1,7 @@
+{
+  "title": "First consumer of combat presentation events: scenario_demo.play_demo returns battle_events (combat_sfx_keys over sounds.pak, hero res) — headless chain->fight projection now carries ss_attack/suffer/die events with resolved sfx; Tk playback remains open",
+  "date": "2026-12-14",
+  "sources": "replay/scenario_demo.py play_demo battle_events wiring (Pak via resolve_host_path authoritative_zlato2/Data/sounds.pak); tests/test_scenario_demo.py seed1 assertions (7 tests OK: events non-empty, sfx key present, hero ss_attack sfx non-empty, die present on victory seed)",
+  "finding": "play_demo(seed) result gains 'battle_events': combat_sfx_keys(sounds_pak, fight, {'hero':'hero'}) — the full chain->fight headless projection now exposes per-event {actor, action, round, crit?, sfx[]} ready for any consumer (demo print, future Tk battle panel). Deterministic per seed (test-pinned seed1 victory incl. die event; seed11 defeat path untouched). No Tk code added: input_play journey still has no battle trigger UI, so playback wiring stays honestly open rather than dead code",
+  "status": "PROVEN_OFFLINE consumer wired; Tk trigger/playback OPEN"
+}

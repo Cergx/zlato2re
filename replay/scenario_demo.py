@@ -20,7 +20,7 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
 
 from automation.host_paths import resolve_host_path
 from replay.chain_runner import play_weapon_chain
-from replay.combat_sim import ARROW_UIDS, simulate_battle
+from replay.combat_sim import ARROW_UIDS, combat_sfx_keys, simulate_battle
 from replay.date_epoch import days_from_beginning
 from replay.diary_blocks import diary_chunk, logical_records, walk_blocks
 from replay.hero_record import read_hero_sheet
@@ -83,6 +83,10 @@ def play_demo(seed: int = 1, *, rest_hours: int = 1) -> dict:
         1 for event in fight['events']
         if event.get('src') == 'hero' and 'refused' not in event)
     arrows_remaining = arrows_before - arrows_spent
+    from replay.pak_reader import Pak
+    sounds_pak = Pak(str(resolve_host_path('authoritative_zlato2') / 'Data'
+                         / 'sounds.pak'))
+    battle_events = combat_sfx_keys(sounds_pak, fight, {'hero': 'hero'})
     oracle = gryn_lv1_oracle()
     knife = next(row for row in oracle if row['uid'] == 620)
     days = days_from_beginning(1125, 9, 11)
@@ -110,6 +114,7 @@ def play_demo(seed: int = 1, *, rest_hours: int = 1) -> dict:
                                    if rec['size'] == 22),
             'spells': [s['tech'] for s in known_spells(_cergx_sheet())],
             'victory': victory,
+            'battle_events': battle_events,
             'rounds': fight['rounds'],
             'arrows_before': arrows_before,
             'arrows_spent': arrows_spent,

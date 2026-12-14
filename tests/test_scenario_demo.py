@@ -27,6 +27,14 @@ class ScenarioDemoTest(unittest.TestCase):
         self.assertEqual(demo['xp'], 40.0)
         self.assertEqual(demo['level'], 1)
         self.assertEqual(demo['xp_next'], 60)
+        events = demo['battle_events']
+        self.assertTrue(events)
+        self.assertTrue(all('sfx' in e for e in events))
+        hero_attacks = [e for e in events
+                        if e['actor'] == 'hero' and e['action'] == 'ss_attack']
+        self.assertTrue(hero_attacks)
+        self.assertTrue(all(e['sfx'] for e in hero_attacks))
+        self.assertTrue(any(e['action'] == 'die' for e in events))
 
     def test_seed11_defeat_keeps_chain(self):
         demo = play_demo(seed=11)
