@@ -1,0 +1,7 @@
+{
+  "title": "Code9 sweep FUN_1402382c is vtable-only (DATA 0x1408f540): table base candidate 0x1408f530 slot4 (+0x10), slots 1402335c/140233d4/14019784/1401977c-stubs/14023e44/14023aa0/14023f94 — manager/settings-class virtual",
+  "date": "2026-12-15",
+  "sources": "Verified srv_p3 run runs/dispref-20261214/q1402382cc (CallersOf FUN_1402382c = 1 DATA); Server.dll byte-read dump 0x1408f500-0x1408f55c",
+  "finding": "No direct callers: FUN_1402382c invoked via vtable slot at 0x1408f540. Neighbors: 0x1408f53c/54c/550/554 = 0x1401977c repeated stub; string '%s\\' at 0x1408f55c terminates table. Base 0x1408f530 [INFERENCE from alignment+string end]",
+  "status": "PROVEN_STATIC (DATA-only + dump). Base [INFERENCE]"
+}
