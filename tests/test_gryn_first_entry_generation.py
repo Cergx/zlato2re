@@ -3653,6 +3653,120 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Hero owner=171 wallet=438', history2)
         self.assertIn('merchant owner=196 wallet=1204', history2)
 
+    def test_terminal_p876_l2_1_generated_and_saved(self):
+        # Old_wizard (l2_1 (185,157), inv020_caster_trader, universal
+        # traider): slot1 carries L2_1 uniquely — decode + save-derived
+        # snapshot pins, plus the generated first-entry pipe (level 10).
+        from replay.save_merchant import (load_person_inventory,
+                                          load_trade_snapshot)
+        reference, records = load_person_inventory(
+            _save('slot1.sav'), 'L2_1', 'L0.P876_Old_wizard',
+            'inv020_caster_trader')
+        self.assertEqual(reference, 'inv020_caster_trader')
+        self.assertEqual(len(records), 52)
+        self.assertEqual(records[0]['amount'], 5785)
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        slot1_copy = out_dir / 'slot1-copy.sav'
+        slot1_copy.write_bytes(_save('slot1.sav'))
+        snap = load_trade_snapshot(slot1_copy, generation_merchant='p876l21')
+        self.assertEqual(snap.seller.money, 5785)
+        self.assertEqual(len(snap.instances), 21)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'p876l21-generated-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        script = '\n'.join([
+            'choose 1', 'trade-quote 12', 'trade-buy 12',
+            'save ' + str(checkpoint), 'quit', '',
+        ])
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--level', 'l2_1', '--x', '185', '--y', '157',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p876l21'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate(script, timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=12 ref=766 '
+            'x1 for 750.', history)
+        self.assertIn('Wallets: Hero 1000->250; merchant 642->1392.',
+                      history)
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history2, _ = proc2.communicate('trade-state\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('Hero owner=171 wallet=250', history2)
+        self.assertIn('merchant owner=197 wallet=1392', history2)
+
+    def test_terminal_p696_l2_1_generated_and_saved(self):
+        # Citizen9 (l2_1 (264,197), inv013_barman, universal traider):
+        # slot1 carries L2_1 uniquely — decode + save-derived snapshot
+        # pins (14 records, single save singleton), plus generated pipe.
+        from replay.save_merchant import (load_person_inventory,
+                                          load_trade_snapshot)
+        reference, records = load_person_inventory(
+            _save('slot1.sav'), 'L2_1', 'L0.P696_citizen9',
+            'inv013_barman')
+        self.assertEqual(reference, 'inv013_barman')
+        self.assertEqual(len(records), 14)
+        self.assertEqual(records[0]['amount'], 3374)
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        slot1_copy = out_dir / 'slot1-copy.sav'
+        slot1_copy.write_bytes(_save('slot1.sav'))
+        snap = load_trade_snapshot(slot1_copy, generation_merchant='p696l21')
+        self.assertEqual(snap.seller.money, 3374)
+        self.assertEqual(len(snap.instances), 1)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'p696l21-generated-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        script = '\n'.join([
+            'choose 1', 'trade-quote 9', 'trade-buy 9',
+            'save ' + str(checkpoint), 'quit', '',
+        ])
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--level', 'l2_1', '--x', '264', '--y', '197',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p696l21'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate(script, timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=9 ref=413 '
+            'x1 for 187.', history)
+        self.assertIn('Wallets: Hero 1000->813; merchant 642->829.',
+                      history)
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history2, _ = proc2.communicate('trade-state\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('Hero owner=171 wallet=813', history2)
+        self.assertIn('merchant owner=198 wallet=829', history2)
+
     def test_terminal_p517_l13_1_generated_only(self):
         # No configured save carries an L13_1 chunk: save-derived refuses.
         # Custom d517.age script: page 8868, choice 1 reaches TRADE.
