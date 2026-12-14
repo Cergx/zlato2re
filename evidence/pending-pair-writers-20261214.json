@@ -1,0 +1,7 @@
+{
+  "title": "Pending-pair writers bound: FUN_14027494 sets target+0x500=value/+0x504=1 in combat path; FUN_140358d4 notifier writes +0x504/+0x508; FUN_14035368 writes +0x504=ESI",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs runs/dispref-20261214/qj5 (FindDispRefs 0x504 census: LEA getters 14020c08/0c64/0cc4, writers 14027494/14035368/140358d4, take 1402c130), qj6 ListingAt 140276fa (MOV [EDX+0x500],EAX; MOV [EDX+0x504],1; cb64 skill 0x17 call follows)",
+  "finding": "Actor pending-message triple: +0x500 value, +0x504 ready flag, +0x508 action/event code. Writers: FUN_14027494 (combat resolution: target+0x500:=EAX, +0x504:=1, then skill23 cb64 check), FUN_140358d4 notifier (+0x504:=EAX, +0x508:=EDX adjacent stores), FUN_14035368 (+0x504:=ESI). Reader API slot+0x78 take-and-clear. LEA [reg+0x504] sites in 14020c08/0c64/0cc4 = field-address accessor inlines (getters by pointer)",
+  "status": "PROVEN_STATIC (census+listing)"
+}
