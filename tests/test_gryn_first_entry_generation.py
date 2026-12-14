@@ -6232,6 +6232,34 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'nearest=L2_2.P74_Piven@134,58 distance=3',
             choice='2')
 
+    def test_walk_p724_l11_1_generated_anchor(self):
+        # Smith1 inside the l11_1 fresh anchor (arrival distance=4).
+        self._walk_anchor_run(
+            'l11_1', 194, 128, [],
+            'p724l11', '80 164', 59,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P724_smith1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=59 '
+            'ref=436 x1 for 562.',
+            'Wallets: Hero 1000->438; merchant 642->1204.',
+            'p724l11-walk-checkpoint.json', 438, 1204, 193, 'merchant',
+            'nearest=L0.P724_smith1@80,164 distance=4')
+
+    def test_walk_p777_l11_1_generated_anchor(self):
+        # Sister1 inside the l11_1 fresh anchor.
+        self._walk_anchor_run(
+            'l11_1', 194, 128, [],
+            'p777l11', '62 167', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P777_sister1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=413 x1 for 187.',
+            'Wallets: Hero 1000->813; merchant 642->829.',
+            'p777l11-walk-checkpoint.json', 813, 829, 199, 'merchant',
+            'nearest=L0.P777_sister1@62,167 distance=6')
+
     def test_walk_p725l11_l11_2_generated_chained(self):
         # l11_1 fresh anchor -> tg_exit_L11_2 (2548,0) into l11_2.
         self._walk_anchor_run(

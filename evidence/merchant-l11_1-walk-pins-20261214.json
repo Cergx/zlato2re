@@ -1,0 +1,7 @@
+{
+  "title": "Walk pins for smith1 + sister1 (l11_1 anchor-internal): anchor (194,128) -> go (80,164) distance=4 / (62,167) distance=6 -> choose 1 -> buys 562/187 -> schema-34 walk checkpoint round-trips (owners 193/199)",
+  "date": "2026-12-14",
+  "sources": "Direct-start wiring: evidence/merchant-smith1-l11_1-wired-20261214.json + evidence/merchant-sister1-l11_1-wired-20261214.json; walk probes in-session (runs/trader-probe-20261214/p724-walk.log: Arrived steps=124 distance=4 buy 562; p777-walk.log: Arrived steps=141 distance=6 buy 187) from l11_1 fresh anchor (194,128) as in test_walk_p662l111; tests test_walk_p724_l11_1_generated_anchor + test_walk_p777_l11_1_generated_anchor OK via _walk_anchor_run",
+  "finding": "Both l11_1 Dec14 merchants are walk-reachable end-to-end from the fresh anchor with schema-34 round-trips. Remaining walk-pin candidates: silk (l11_1->l11_2 chain 2548 0), bugs (l12_1 anchor 37,43), richwoman+lekar5-l7_2 (l7_2 anchor 287,142)",
+  "status": "PROVEN_OFFLINE (walk pipe + resume pins green)"
+}
