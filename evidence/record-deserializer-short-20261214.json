@@ -1,0 +1,7 @@
+{
+  "title": "Short record deserializer FUN_00417800 (pump case0xf/additive): 7 bytes[0..6], dwords[9][10], bytes[0xb..0x25], FUN_00412e48 loop [0x2f..0x37]; skips [7][8][0x26..0x2e] vs FUN_004176f8",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q417800 (FUN_00417800 [[00417800,004178ae]] 37 lines); sibling FUN_004176f8 evidence/record-deserializer-20261214.json",
+  "finding": "FUN_00417800 __thiscall(host,out): stream host+0x11c; FUN_00412e6c byte x7 -> out[0..6]; FUN_00412e90 dword x2 -> out[9],[10]; byte loop out[0xb..0x25]; FUN_00412e48 loop out[0x2f..0x37]. Shorter additive-delta wire record for pump case0xf -> ServerAPI slot+0x90 FUN_14057a2c",
+  "status": "PROVEN_STATIC"
+}
