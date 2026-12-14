@@ -60,6 +60,29 @@ class AiArmTest(unittest.TestCase):
             self.assertEqual(arm['final_mask'], arm['pick_mask'])
             self.assertFalse(arm['overridden'])
 
+    def test_arm_weapon_code_unbound_by_default(self):
+        arm = arm_enemy_attack((MASK_MELEE,), random.Random(5),
+                               b228_ok=True, selector=0)
+        self.assertIsNone(arm['weapon_code'])
+
+    def test_arm_weapon_code_bound_stage(self):
+        # Override to ranged (selector 0); no weapon effect selected:
+        # fixed bit order over record+0x164 picks 0x80000 -> 11.
+        arm = arm_enemy_attack((MASK_MELEE,), random.Random(5),
+                               b228_ok=True, selector=0,
+                               weapon_record164=0x80000,
+                               weapon_selector_id=-1)
+        self.assertEqual(arm['final_mask'], MASK_RANGED)
+        self.assertEqual(arm['weapon_code'], 11)
+        # Present-key switch branch: type 6, masked 0x40 -> 10.
+        arm = arm_enemy_attack((MASK_MELEE,), random.Random(5),
+                               b228_ok=False, selector=0,
+                               weapon_record164=0,
+                               weapon_selector_id=7,
+                               weapon_getter_record=(6, 0),
+                               weapon_key_present=True)
+        self.assertEqual(arm['weapon_code'], 10)
+
     def test_arm_override_replaces_pick(self):
         arm = arm_enemy_attack((MASK_MELEE,), random.Random(5),
                                b228_ok=True, selector=0)

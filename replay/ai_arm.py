@@ -61,6 +61,7 @@ import struct
 from replay.magic_cost import (IDSPEC_HEALTH_CURRENT, health_current_damage,
                                special_value, spell_ap_cost, spell_ep_cost,
                                spell_scale)
+from replay.weapon_code import weapon_code as _weapon_code_lookup
 
 MASK_MELEE = 0x40
 MASK_SPECIAL = 0x80
@@ -104,12 +105,28 @@ def d598_resolve(mask: int, b228_ok: bool, selector: int) -> tuple[int, bool]:
 
 
 def arm_enemy_attack(masks, rng: random.Random, b228_ok: bool,
-                     selector: int) -> dict:
-    """Full resolver arming: RNG pick, then d598 override-or-keep."""
+                     selector: int, weapon_record164=None,
+                     weapon_selector_id=-1, weapon_getter_record=None,
+                     weapon_key_present=True) -> dict:
+    """Full resolver arming: RNG pick, then d598 override-or-keep.
+
+    When ``weapon_record164`` is supplied, the FUN_14054ff0
+    attack-kind code for the final mask is computed into
+    ``weapon_code`` (native stores it at actor+0x6b4 for the
+    kind-1 enqueue); otherwise ``weapon_code`` is None (unbound
+    stage input, the pre-existing behaviour).
+    """
     index, picked = rng_weapon_pick(masks, rng)
     final, overridden = d598_resolve(picked, b228_ok, selector)
+    code = None
+    if weapon_record164 is not None:
+        code = _weapon_code_lookup(final, weapon_record164,
+                                   weapon_selector_id,
+                                   weapon_getter_record,
+                                   weapon_key_present)
     return {'pick_index': index, 'pick_mask': picked,
-            'final_mask': final, 'overridden': overridden}
+            'final_mask': final, 'overridden': overridden,
+            'weapon_code': code}
 
 
 # --- Cast branch (resolver head, FUN_14019b84 cast arm) ---
