@@ -1,0 +1,7 @@
+{
+  "title": "0x100 port row audit: alt_factor chain complete and green (56 tests OK, grown from board's 33); board tail records P0#1 draw-capture formally closed 13.12 with boundary-drawn alternative accepted — remaining gap is only fresh-PID live reproduction (deferred row), not port stages",
+  "date": "2026-12-14",
+  "sources": "tests/test_alt_factor.py run 2026-12-14: Ran 56 tests OK; docs/RE_TASKS.md row 15 tail (factor stages 50d29b97f4/d0d337916a/d3e6516e54/1e46bd036e/7addc6b092 committed; f32-per-step model bit-exact vs live captures; common-section constants dbf4=1.15f etc. audit no-discrepancy; P0#1 closed evidence/alt100-draws-closure-20261213.json)",
+  "finding": "No port-stage work remains open on the 0x100 row: factor coefficient, ranged draw, crit/defense, common damage section and full-strike assembly are all ported, pinned by live-trace fixtures, and audited constant-by-constant. The four 15-bit draws are explicit stage inputs (boundary-drawn alternative accepted 13.12: sampling raw draws would only identify the native RNG stream, which the port deliberately does not reproduce). Genuinely open: fresh-PID live reproduction of the selector-0x34 path (separate deferred board row, live-session work) and any future consumer needing the native RNG stream. Board status 'В работе' is stale relative to its own tail",
+  "status": "PROVEN_OFFLINE audit; port stages closed, live reproduction deferred"
+}
