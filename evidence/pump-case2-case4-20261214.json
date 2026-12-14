@@ -1,0 +1,7 @@
+{
+  "title": "Pump case2: FUN_00412f40 reads NUL-string (cap 0x7ff) into DAT_00454a80 -> DAT_00454800 slot+0x10; case4 FUN_0041993c: mask byte, ServerAPI slot+0xc(idx) rec, mask&1->[0][1], mask&2->[3][2] dword pairs",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/dispref-20261214/q412f40 (13 lines), q41993c (27 lines); pump lines18-34",
+  "finding": "FUN_00412f40(stream): loop FUN_00412e6c until 0/-1 or 0x7ff cap into DAT_00454a80, NUL-terminate, return buffer. FUN_0041993c(this,recordPtr): mask=FUN_00412e6c(this+0x11c); rec=ServerAPI(*DAT_0046d830)+0xc((record-*(this+0x2130))/0x6688); if mask&1 {rec[0]=dword; rec[1]=dword} if mask&2 {rec[3]=dword; rec[2]=dword} (note reversed [3]/[2] store order)",
+  "status": "PROVEN_STATIC"
+}
