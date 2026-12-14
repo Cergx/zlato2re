@@ -1,0 +1,7 @@
+{
+  "title": "855 JOIN CLOSED: provider raw records agree with scr (special9 baseprice100, special36 baseprice30) x amounts (2,1) = +230 -> 342; seller skill16=0 addon off -> x2.5 = 855 exact; cross-checks 280 (no mods); port trade_price reproduces 855 from scr table",
+  "date": "2026-12-14",
+  "sources": "runs/20261210T164910Z-gryn-live-container/modifier-panel-inputs.json (raw provider records + sheet); replay/save_merchant.py decode of authoritative slot8.sav (item324 effects [(9,2,65),(36,1,65)]); replay/trade_price.py port semantics; evidence/client-price-855-open-20261214.json (superseded)",
+  "finding": "Provider record (stride 0x98, 38 dwords): TIME slots +8.. (flag,access,modval,modprice), VALUE slots +0x68.. (flag,access,baseval,baseprice). Special9: VALUE0 flag64 access1 baseval1.0 baseprice100.0; TIME0 flag1 access1 modval0.025 modprice1.0. Special36: VALUE0 baseprice30.0 (runtime record AND scr table via replay/trade_price.load_special_price_table agree: value tuple (30.0,1.0,1.0)); TIME0 modval0.2 modprice1.0. Item324 mods raw entries [9,2,65,0,-1],[36,1,65,0,-1]: amount@+4=(2,1), packed@+8=65 -> cat0x40 tier0, id1 TIME0. Contributions: 2*100*1=200, 1*30*1=30. Durable trunc(112*1.0)=112; adjusted 342 (per-row trunc, port native_trade_unit_price); seller: sheet skill16=0, addon_mode=0 -> m=2.5-0=2.5; buy trunc(342*2.5)=855 EXACT. Item325 no mods: 112*2.5=280 ✓. Join closed; port native_trade_unit_price(112,[200,30],'buy',2.5)=855 verified",
+  "status": "PROVEN_LIVE_JOIN (855 + 280)"
+}
