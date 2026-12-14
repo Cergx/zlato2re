@@ -1,0 +1,7 @@
+{
+  "title": "Host frame tick FUN_00415d14 bound: update steps FUN_00416854/FUN_00414f04 -> delta FUN_00418d34 (type8 packet + ServerAPI slot+0x14) -> serializers 41947c/4196ec/4178b0 -> stream reset; sole caller 0x418450 (unanalyzed)",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/dispref-20261214/qh1-qh5 (CallersOf 418dc4=418d34 only; 418d34=415d14 only; 415d14=0x418450 UNKNOWN only; decomp FUN_00418d34 [[00418d34,00418dc0]], FUN_00415d14 [[00415d14,00415e84]])",
+  "finding": "Per-frame: FUN_00435ff0 sync; FUN_00413428(stream,0x2000) begin; FUN_00416854+FUN_00414f04 game updates (AI decision candidates — untraced internals); FUN_00418d34 writes type8 header (writers 4133e0/41286c, type word from ServerAPI slot+0x14) + ring delta; ServerAPI slot+0x10 call; optional type29 packet if field != -1; more serializers; FUN_00413418 reset; FUN_004135a8 end-frame. Enemy-AI decisions, if any in host, live inside 416854/414f04 — next trace targets; chain from Server API boundary to frame tick otherwise complete",
+  "status": "PROVEN_STATIC (chain). Update internals OPEN"
+}
