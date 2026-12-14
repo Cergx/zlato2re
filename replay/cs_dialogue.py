@@ -222,10 +222,12 @@ PERSON_STAT_CAP = 30
 #: routes its write to FUN_1400aa18 and its read to FUN_1400cc0c. The base
 #: ctor FUN_1400d7e4 bounds the channel [-50, 50] under the default
 #: ``gv_addon`` setting (0; [-100, 100] otherwise, registry default 0 in
-#: runs/gvaddon-20261214). The port models the default branch only; the
-#: addon branch (wider bounds, delta halving under flag +0xf8&0x400000)
-#: stays an explicit-input divergence.
+#: runs/gvaddon-20261214; decompile-verified 20261215:
+#: evidence/reputation-addon-branch-20261215.json). The addon branch
+#: (wider bounds, positive-delta halving under flag +0xf8&0x400000) is
+#: modelled behind explicit inputs, defaulting to the shipped branch.
 REPUTATION_BOUND = 50
+REPUTATION_BOUND_ADDON = 100
 #: ``ch_max_skill_value`` default (settings registry, FUN_14003884) capping
 #: the FUN_1400cb64 slot reads the REPUTATION delta scaling consults.
 REPUTATION_SKILL_CAP = 15
@@ -257,7 +259,8 @@ def _reputation_skill_doubles(skills, slot):
     return value > 4
 
 
-def _write_person_parameter(person_parameters, parameter, value):
+def _write_person_parameter(person_parameters, parameter, value, *,
+                            addon=False, person_flags=0):
     """Apply one hero write with the native dispatcher FUN_140409d4 semantics.
 
     ENERGY writes the pool field directly. REPUTATION goes through
@@ -269,9 +272,11 @@ def _write_person_parameter(person_parameters, parameter, value):
     field unclamped (the next getter read clamps again). Skill slots ride
     the optional ``REPUTATION_SKILLS`` entry of the same dict (saved Hero
     BT_HERO core slots, zero bonus arrays); without it no scaling fires.
-    Remaining divergences: the gv_addon branch ([-100, 100] bounds and
-    delta halving under person flag +0xf8&0x400000) and the getter's
-    modifier 0x1c (identity on current modifier tables). See
+    The gv_addon branch is modelled behind the addon/person_flags inputs
+    ([-100, 100] bounds; positive-delta halving after skill doubling when
+    person flag +0xf8&0x400000 is set; default shipped addon=0).
+    Remaining divergence: the getter's modifier 0x1c (identity on
+    current modifier tables). See
     evidence/reputation-delta-modeled-20261214.json. LIFE goes
     through set_life FUN_14019674 (unconditional when the actor lock flag
     +0xf58 is 0, raise-only when set); the port models the default unlocked
@@ -306,14 +311,16 @@ def _write_person_parameter(person_parameters, parameter, value):
             current = int(stored)
         else:
             current = 0
-        current = max(-REPUTATION_BOUND,
-                      min(REPUTATION_BOUND, current))
-        target = max(-REPUTATION_BOUND,
-                     min(REPUTATION_BOUND, int(value)))
+        bound = REPUTATION_BOUND_ADDON if addon else REPUTATION_BOUND
+        current = max(-bound, min(bound, current))
+        target = max(-bound, min(bound, int(value)))
         delta = target - current
         skills = person_parameters.get('REPUTATION_SKILLS')
-        if delta > 0 and _reputation_skill_doubles(skills, 2):
-            delta *= 2
+        if delta > 0:
+            if _reputation_skill_doubles(skills, 2):
+                delta *= 2
+            if addon and (person_flags & 0x400000):
+                delta >>= 1
         elif delta < 0 and _reputation_skill_doubles(skills, 3):
             delta *= 2
         person_parameters['REPUTATION'] = float(current + delta)

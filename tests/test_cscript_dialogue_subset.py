@@ -1649,6 +1649,22 @@ class TestSetPersonParameter(unittest.TestCase):
         _write_person_parameter(params, 'REPUTATION', 10.0)
         self.assertEqual(params['REPUTATION'], -20.0)
 
+    def test_reputation_addon_widens_bounds_and_halves_positive(self):
+        params = {'REPUTATION': 7.0}
+        _write_person_parameter(params, 'REPUTATION', 100.0, addon=True)
+        self.assertEqual(params['REPUTATION'], 100.0)
+        params = {'REPUTATION': 7.0}
+        _write_person_parameter(params, 'REPUTATION', 100.0, addon=True,
+                                person_flags=0x400000)
+        # delta 93 halved (no skill doubling): 7 + 46 = 53.0
+        self.assertEqual(params['REPUTATION'], 53.0)
+
+    def test_reputation_addon_never_halves_negative_delta(self):
+        params = {'REPUTATION': 7.0}
+        _write_person_parameter(params, 'REPUTATION', -100.0, addon=True,
+                                person_flags=0x400000)
+        self.assertEqual(params['REPUTATION'], -100.0)
+
     def test_reputation_getter_clamps_and_writes_back(self):
         params = {'REPUTATION': 7.0, 'REPUTATION_SKILLS': (0, 0, 10, 0)}
         _write_person_parameter(params, 'REPUTATION', 100.0)
