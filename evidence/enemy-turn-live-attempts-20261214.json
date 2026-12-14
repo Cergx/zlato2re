@@ -1,0 +1,7 @@
+{
+  "title": "Enemy-turn live attempts (3 runs): pump point arms + step-over works, graceful stop.request exit 0, but WOW64 guest dies after detach (DR residue on late threads) every time; attack drive never landed (tuple bug, >5-step refusal, figure coords unverified) — srcIdx census NOT obtained",
+  "date": "2026-12-14",
+  "sources": "Live disposable slot1 combat runs runs/pumpcap-20261214/turn-observer4 (tuple bug in memread drive), turn-observer5 (steps>5 refused, census only startup tuple (0,19,65,109,-1) x659); observer runs/pumpcap-20261214/capture_enemy.py, capture_census.py",
+  "finding": "Run A (pid22444-equivalent restart): pump point armed, PUMP3 step-over pairs correct, game died post-detach. Run B (pid36768): memread.target_record returns tuple (rec,stats) — drive crashed before attack; census = startup tuple only x1015; graceful exit 0 but window gone after. Run C (pid31916): game_command steps>5 refused — no attack; census startup tuple x659; window gone after graceful stop despite ClearOtherThreads in finally. Conclusion: guest death correlates with custom-point arming itself (DR0 exec on pump thread + detach residue on threads created during window not in threads dict); stock short-mode attaches did NOT kill guest (pid22444 survived first stock run). Live census blocked on observer DR-clear completeness [OPEN tooling]; static exhaustion stands (enemy-ai-static-exhaustion-20261214)",
+  "status": "BLOCKED (tooling); enemy-AI OPEN"
+}
