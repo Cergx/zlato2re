@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1404e3a4 bound as create-or-stack item primitive: increments compatible stack (+0xb0<+0x34) else allocates fresh record from world pool (DAT_14088df8 bitmap, FUN_14030f98) initialized from template",
+  "date": "2026-12-14",
+  "sources": "Verified headless run runs/stackdec-20261214 (FUN_1404e3a4 body [[1404e3a4,1404ec2a]], 353 lines); caller FUN_1404cd28 tail loop",
+  "finding": "Head: free-slot scan in world registry bitmap (+0x20/@+0x1c count), pool alloc FUN_14030f98(DAT_14088df8+0x24), template resolve via (*DAT_14088dfc+0x2c) vcall. Body: if compatible stack exists and count(+0xb0)<capacity(+0x34): count+=1 (lines119-120). Else fresh record init from template fields. Returns item ref (348) or -1 on failure. Used by container-add (4cd28) to materialize stacks in capacity-sized chunks",
+  "status": "PROVEN_STATIC (structure; full init field-copy list not enumerated)"
+}
