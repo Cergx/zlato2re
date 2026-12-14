@@ -1,0 +1,7 @@
+{
+  "title": "Buy payment NOT in Server a04c chain: FUN_14048518/a04c-case1/FUN_1404cd45 bodies contain no money movement (negative over read bodies); payment = separate money-item (class 0x19) transaction by trade-UI caller",
+  "date": "2026-12-14",
+  "sources": "Bodies read: FUN_14048518 full (runs/a04ccallers-20261214), a04c case1 lines456-553 (runs/pctdec-20261214), FUN_1404cd28 full incl tail FUN_1404e3a4 create-stack loop (runs/notifydec-20261214)",
+  "finding": "48518 mode1 skips class-0x19 items in buy loop — money moves as its own item transaction, consistent with Client trade UI issuing a second a04c call for the money stack. Server a04c case1 = acceptance roll (06288) + exp award + container add only. Exact Client-side amount computation (template price field +0x14? haggle factor reuse?) open — Client trade handler not yet decompiled",
+  "status": "PROVEN_STATIC negative (scoped to read bodies). Client payment computation open"
+}
