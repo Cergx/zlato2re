@@ -22,9 +22,11 @@ Corrected static model (evidence/enemy-ai-arming-closed-20261214.json):
    &8]) are excluded; uniform RNG pick over survivors
    (FUN_140061e4: lo + ROUND((hi-lo+0.99999)*rand()/32767)).
    Debit inline in resolver: +0x1500 -= cost1, +0x1504 -= cost2
-   (clamped at 0). The AoE-danger scan itself (world actor
-   enumeration + FUN_14016998 distance) is not ported; the model
-   takes per-spell danger flags as input.
+   (clamped at 0). The AoE-danger scan (world actor enumeration +
+   FUN_14016998 matrix gate + octile-to-target range test) is ported
+   as spell_dangerous(); resolve_enemy_cast computes it from an
+   explicit ``world`` input when supplied, else falls back to the
+   per-spell aoe_danger boolean.
    FUN_1402b228 (d598 keep gate (a)) = actor key present in the
    world table (records +0x1cf4 / bitmap +0x1cf8 / count +0x1cfc);
    absent -> keep RNG mask. Selector FUN_1402b518 returns record
@@ -54,6 +56,7 @@ is unknown.
 from __future__ import annotations
 
 import random
+import struct
 
 from replay.magic_cost import (IDSPEC_HEALTH_CURRENT, health_current_damage,
                                special_value, spell_ap_cost, spell_ep_cost,
@@ -156,17 +159,82 @@ def pick_cast_spell(spells, pool_primary: int, pool_secondary: int,
     return index, cost1, cost2
 
 
+# --- AoE-danger scan (FUN_1401a878 picker danger branch) ---
+
+_DANGER_COEF = 0.375  # _DAT_1408e600 f32 (bytes 0000c03e), file-read.
+
+
+def _f32(value: float) -> float:
+    return struct.unpack('<f', struct.pack('<f', value))[0]
+
+
+def _round0619c(value: float) -> int:
+    """FUN_1400619c rounding (same semantics as hero_card._native_round)."""
+    return int(_f32(value + (0.5 if value > 0 else -0.5)))
+
+
+def octile_range_distance(dx: int, dy: int,
+                          coef: float = _DANGER_COEF) -> int:
+    """ROUND(min(|dx|,|dy|)*coef + max(|dx|,|dy|)) (picker danger metric)."""
+    lo, hi = sorted((abs(dx), abs(dy)))
+    return _round0619c(_f32(_f32(lo) * coef) + _f32(hi))
+
+
+def spell_dangerous(spell_range: int, spell_flags: int, caster_grid: int,
+                    target: dict, actors, matrix) -> bool:
+    """FUN_1401a878 AoE-danger scan for one spell.
+
+    ``target`` and each actor are dicts with keys id/x604/y608 (actors
+    also flags14/field150/life/grid150c and optional present).
+    ``matrix(caster_grid, actor_grid)`` is the FUN_14016998 value
+    (signed char from the DAT_14089fc0 matrix, 2 when out of bounds);
+    the scan requires it > 1. Danger = any present living type-2
+    actor (flags14 & 0x3e == 2, field150 == 0, life > 0, not the
+    target itself) passing the matrix gate whose octile distance to
+    the TARGET is strictly inside the spell range (spell+0x114,
+    +5 when spell+0x10c & 8). Range 0 never dangers. The native
+    FUN_1405cd34 side effect on detection is a trace hook and is not
+    modeled.
+    """
+    if not spell_range:
+        return False
+    reach = spell_range + (5 if spell_flags & 8 else 0)
+    for actor in actors:
+        if not actor.get('present', True):
+            continue
+        if (actor['flags14'] & 0x3E) != 2:
+            continue
+        if actor['field150'] != 0:
+            continue
+        if actor['id'] == target['id']:
+            continue
+        if actor['life'] <= 0:
+            continue
+        if not matrix(caster_grid, actor['grid150c']) > 1:
+            continue
+        dist = octile_range_distance(actor['x604'] - target['x604'],
+                                     actor['y608'] - target['y608'])
+        if dist < reach:
+            return True
+    return False
+
+
 def resolve_enemy_cast(*, spells, pool_ep: int, pool_ap: int, intel: int,
                        skill17: int, global_mode: bool, flags_f8: int,
                        silenced: bool, cooldown_ok: bool,
-                       target_life: int, rng: random.Random) -> dict:
+                       target_life: int, world=None,
+                       rng: random.Random) -> dict:
     """Resolver cast arm end-to-end (staged): gate -> price -> pick
     -> inline debit -> mask 0x200 + enqueue 0xc -> health-current
     effect for IDSPEC_HEALTH_CURRENT specials.
 
     ``spells`` entries are dicts with base_ep/k_ep/base_ap/k_ap/
     school/school_skill/special_id/special_base/special_k/
-    special_flags/aoe_danger. Pools are actor+0x1500 (EP, debited
+    special_flags/aoe_danger. When ``world`` is supplied
+    ({caster_grid, target, actors, matrix}; see spell_dangerous),
+    each spell's danger is computed from its range (+0x114) and
+    flags (+0x10c) instead of the aoe_danger boolean. Pools are
+    actor+0x1500 (EP, debited
     unclamped — picker affordability keeps it >= 0) and +0x1504
     (AP, clamped at 0 in the resolver). Other special ids record
     their magnitude via special_value but apply no pool delta in
@@ -174,13 +242,22 @@ def resolve_enemy_cast(*, spells, pool_ep: int, pool_ap: int, intel: int,
     """
     if not cast_gate(len(spells), silenced, cooldown_ok):
         return {'cast': False, 'reason': 'gate'}
-    priced = [(spell_ep_cost(s['base_ep'], s['k_ep'], s['school'],
-                             s['school_skill'], intel, skill17,
-                             global_mode, flags_f8),
-               spell_ap_cost(s['base_ap'], s['k_ap'], s['school'],
-                             s['school_skill'], intel, skill17,
-                             global_mode, flags_f8),
-               bool(s.get('aoe_danger', False))) for s in spells]
+    priced = []
+    for s in spells:
+        if world is not None:
+            danger = spell_dangerous(
+                s.get('range', 0), s.get('flags_10c', 0),
+                world['caster_grid'], world['target'], world['actors'],
+                world['matrix'])
+        else:
+            danger = bool(s.get('aoe_danger', False))
+        priced.append((spell_ep_cost(
+            s['base_ep'], s['k_ep'], s['school'], s['school_skill'],
+            intel, skill17, global_mode, flags_f8),
+            spell_ap_cost(
+                s['base_ap'], s['k_ap'], s['school'], s['school_skill'],
+                intel, skill17, global_mode, flags_f8),
+            danger))
     pick = pick_cast_spell(priced, pool_ep, pool_ap, rng)
     if pick is None:
         return {'cast': False, 'reason': 'no-affordable-spell'}

@@ -18,8 +18,9 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
 from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_MELEE,
                            MASK_RANGED, MASK_SPECIAL, arm_enemy_attack,
                            cast_gate, chance_roll, d598_resolve,
-                           is_silenced, pick_cast_spell, resolve_enemy_cast,
-                           rng_weapon_pick)
+                           is_silenced, octile_range_distance,
+                           pick_cast_spell, resolve_enemy_cast,
+                           rng_weapon_pick, spell_dangerous)
 from replay.combat_sim import presentation_events, simulate_battle
 
 
@@ -195,6 +196,83 @@ class CastArmTest(unittest.TestCase):
         self.assertEqual(self._cast(spells=[spell]),
                          {'cast': False, 'reason': 'no-affordable-spell'})
 
+
+class AoeDangerTest(unittest.TestCase):
+    TARGET = {'id': 99, 'x604': 100, 'y608': 100}
+
+    def _actor(self, **kw):
+        base = {'id': 7, 'present': True, 'flags14': 2, 'field150': 0,
+                'life': 50, 'grid150c': 5, 'x604': 100, 'y608': 100}
+        base.update(kw)
+        return base
+
+    @staticmethod
+    def _matrix(value):
+        return lambda a, b: value
+
+    def test_octile_metric(self):
+        self.assertEqual(octile_range_distance(0, 0), 0)
+        self.assertEqual(octile_range_distance(10, 0), 10)
+        self.assertEqual(octile_range_distance(10, 10), 14)
+        self.assertEqual(octile_range_distance(3, 7), 8)
+        self.assertEqual(octile_range_distance(-7, 3), 8)
+
+    def test_range_zero_never_dangerous(self):
+        m = self._matrix(2)
+        self.assertFalse(spell_dangerous(
+            0, 0, 1, self.TARGET, [self._actor()], m))
+        self.assertFalse(spell_dangerous(
+            0, 8, 1, self.TARGET, [self._actor()], m))
+
+    def test_danger_filters(self):
+        m = self._matrix(2)
+        self.assertTrue(spell_dangerous(
+            10, 0, 1, self.TARGET, [self._actor()], m))
+        self.assertFalse(spell_dangerous(
+            10, 0, 1, self.TARGET, [self._actor(id=99)], m))
+        self.assertFalse(spell_dangerous(
+            10, 0, 1, self.TARGET, [self._actor(life=0)], m))
+        self.assertFalse(spell_dangerous(
+            10, 0, 1, self.TARGET, [self._actor(field150=1)], m))
+        self.assertFalse(spell_dangerous(
+            10, 0, 1, self.TARGET, [self._actor(flags14=0)], m))
+        self.assertFalse(spell_dangerous(
+            10, 0, 1, self.TARGET, [self._actor(present=False)], m))
+        self.assertFalse(spell_dangerous(
+            10, 0, 1, self.TARGET, [self._actor()], self._matrix(1)))
+        self.assertTrue(spell_dangerous(
+            10, 0, 1, self.TARGET, [self._actor()], self._matrix(2)))
+
+    def test_danger_range_band_strict_and_flag8(self):
+        m = self._matrix(2)
+        self.assertTrue(spell_dangerous(
+            10, 0, 1, self.TARGET, [self._actor(x604=109)], m))
+        self.assertFalse(spell_dangerous(
+            10, 0, 1, self.TARGET, [self._actor(x604=110)], m))
+        self.assertFalse(spell_dangerous(
+            10, 0, 1, self.TARGET, [self._actor(x604=114)], m))
+        self.assertTrue(spell_dangerous(
+            10, 8, 1, self.TARGET, [self._actor(x604=114)], m))
+
+    def test_resolve_world_danger_excludes_spell(self):
+        world = {'caster_grid': 1, 'target': dict(self.TARGET),
+                 'actors': [self._actor(x604=104)],
+                 'matrix': self._matrix(2)}
+        kwargs = dict(pool_ep=30, pool_ap=20, intel=11, skill17=1,
+                      global_mode=False, flags_f8=0, silenced=False,
+                      cooldown_ok=True, target_life=80, world=world,
+                      rng=random.Random(0))
+        s0 = dict(CastArmTest.SPELL, range=10, flags_10c=0,
+                  aoe_danger=False)
+        s1 = dict(CastArmTest.SPELL, range=2, flags_10c=0,
+                  aoe_danger=False)
+        result = resolve_enemy_cast(spells=[s0, s1], **kwargs)
+        self.assertTrue(result['cast'])
+        self.assertEqual(result['spell_index'], 1)
+        s1d = dict(s1, range=10)
+        self.assertEqual(
+            resolve_enemy_cast(spells=[s0, s1d], **kwargs),
+            {'cast': False, 'reason': 'no-affordable-spell'})
 
 if __name__ == '__main__':
     unittest.main()
