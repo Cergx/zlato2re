@@ -19,12 +19,14 @@ import java.util.Map;
 /** Find direct x86 base+displacement operands for selected Server object fields. */
 public class CoreFieldRefs extends GhidraScript {
     private static final long[] OFFSETS = {0x1a64L, 0x1a48L, 0x198L, 0x1500L, 0x1504L, 0x614L, 0x618L, 0xf5cL, 0xf7cL, 0xf9cL, 0xfbcL, 0x4b0L, 0x4c0L, 0x420L, 0x5f4L, 0x600L, 0x204L, 0xcL, 0x174L};
+    private long[] activeOffsets = OFFSETS;
 
     @Override
     public void run() throws Exception {
         String[] args = getScriptArgs();
         if (args.length == 0) throw new IllegalArgumentException("supply a positive-control address");
         long controlAddress = Long.decode(args[0]);
+        if (args.length > 1) activeOffsets = new long[]{Long.decode(args[1])};
         FunctionManager fm = currentProgram.getFunctionManager();
         Address controlEntry = toAddr(controlAddress);
         Function control = fm.getFunctionAt(controlEntry);
@@ -99,7 +101,7 @@ public class CoreFieldRefs extends GhidraScript {
                 if (object instanceof Scalar) scalarValue = ((Scalar) object).getUnsignedValue() & 0xffffffffL;
             }
             if (!hasRegister) continue;
-            for (long target : OFFSETS) if (scalarValue == target) return target;
+            for (long target : activeOffsets) if (scalarValue == target) return target;
         }
         return 0;
     }
