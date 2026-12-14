@@ -1,0 +1,7 @@
+{
+  "title": "Client quote tail FUN_1206e8d0: per-row price=ROUND(price+rowVal*catF*typeF) (stride 0x14), floor base/3, seller factor f=skill16*(-0.1)+2.5 with mode branches (&0x10: (f-1)*0.75+1; &0x400: (f-1)*0.85+1), clamp>=1.0, sell-invert 1/f, final=max(ROUND(f*price),1)*item+0xb0",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1206e8d0 lines55-91; Client.dll double consts DAT_12128fd0=0.85, fd8=-1.0, fe0=1.0, fe8=-0.1, ff0=2.5 (byte-reads)",
+  "finding": "Modifier loop rows at item+0x7c stride 0x14 count item+0x78: price=ROUND(price + (double)row[1](+4) * catFactor * typeFactor). Floor price=max(price, base/3 intdiv). Seller: skill=FUN_1201fab4(DAT_12110efc, FUN_120c54dc(DAT_12110f28), 0x10=TRADE16); f=skill*(-0.1)+2.5. If *(DAT_12106bc0+0x8c)!=0: fl=FUN_12020f54(...): fl&0x10 -> f=(f-1)*0.75+1.0; fl&0x400 -> f=(f-1)*0.85+1.0 (both apply sequentially if both bits). f=max(f,1.0); if param_2!=0 f=1.0/f; ret=max(ROUND(f*price),1)*item+0xb0",
+  "status": "PROVEN_STATIC"
+}
