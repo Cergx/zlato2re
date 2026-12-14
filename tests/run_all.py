@@ -329,12 +329,29 @@ if __name__ == '__main__':
         i += 1
     only = [arg for arg in argv if not arg.startswith('-')]
     after = ''
+    rerun_failed = '--rerun-failed' in argv
     for arg in argv:
         if arg.startswith('--after='):
             after = arg.split('=', 1)[1]
-    picked = [f for f in FILES
-              if (not only or any(part in f for part in only))
-              and f > after]
+    battery_dir = os.path.normpath(os.path.join(HERE, '..', 'runs',
+                                                'test-battery'))
+    failed_path = os.path.join(battery_dir, 'failed.json')
+    if rerun_failed:
+        if not os.path.exists(failed_path):
+            print('NO FAILED RECORD at %s; run the full battery first'
+                  % failed_path)
+            sys.exit(2)
+        import json as _json
+        with open(failed_path, encoding='utf-8') as _stream:
+            previous_bad = set(_json.load(_stream))
+        picked = [f for f in FILES
+                  if f in previous_bad
+                  and (not only or any(part in f for part in only))
+                  and f > after]
+    else:
+        picked = [f for f in FILES
+                  if (not only or any(part in f for part in only))
+                  and f > after]
     if jobs > 1 and len(picked) > 1:
         # Per-file subprocesses are independent; run them concurrently
         # but report in the original picked order. Default stays 1
@@ -362,7 +379,11 @@ if __name__ == '__main__':
     total_skipped = 0
     skipped_files = []
     bad = []
+    log_parts = ['argv: %s\npicked: %d file(s)\n' % (' '.join(sys.argv),
+                                                      len(picked))]
     for f, (n, ok, out, skipped) in zip(picked, results):
+        log_parts.append('\n===== %s (%d tests, %s) =====\n%s\n'
+                         % (f, n, 'OK' if ok else 'FAIL', out))
         total += n
         total_skipped += skipped
         if skipped:
@@ -388,11 +409,29 @@ if __name__ == '__main__':
             bad.append(f)
         if not ok:
             bad.append(f)
-            print(out[-2500:])
+            # Console shows a bounded diagnostic fragment; the full
+            # per-file output is preserved in the battery log below.
+            fragment = out
+            for marker in ('\nFAIL:', '\nERROR:'):
+                pos = out.find(marker)
+                if pos >= 0:
+                    fragment = out[pos + 1:]
+                    break
+            print(fragment[:1500])
+    os.makedirs(battery_dir, exist_ok=True)
+    log_path = os.path.join(battery_dir, 'latest.log')
+    with open(log_path, 'w', encoding='utf-8', errors='replace') as _stream:
+        _stream.write(''.join(log_parts))
+    import json as _json
+    with open(failed_path, 'w', encoding='utf-8') as _stream:
+        _json.dump(bad, _stream, indent=1)
     print('-' * 46)
     if total_skipped:
         print('%-28s skipped=%d (%s)'
               % ('SKIPPED', total_skipped, ', '.join(skipped_files)))
     print('%-28s %3d tests  %s' % ('TOTAL', total,
                                    'OK' if not bad else 'FAIL: %s' % bad))
+    print('LOG    %s' % log_path)
+    print('FAILED %s (%d file(s); rerun: python tests/run_all.py --rerun-failed)'
+          % (failed_path, len(bad)))
     sys.exit(1 if bad else 0)
