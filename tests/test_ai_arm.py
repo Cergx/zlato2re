@@ -21,7 +21,8 @@ from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_FLEE,
                            d598_resolve, flee_action, is_silenced,
                            octile_range_distance, pick_cast_spell,
                            resolve_enemy_cast, rng_weapon_pick,
-                           spell_dangerous, tick_override)
+                           pick_hate_destination, spell_dangerous,
+                           tick_override)
 from replay.combat_sim import presentation_events, simulate_battle
 
 
@@ -111,6 +112,26 @@ class FleeTickTest(unittest.TestCase):
                           weapon_getter_record=(3, 0),
                           weapon_key_present=False)
         self.assertEqual(got['weapon_code'], 11)
+
+    def test_hate_destination_first_ally_shaped(self):
+        records = {9: (0x2, 0, 40, 50), 10: (0x2, 0, 60, 70)}
+        # priority >= 2 entries are skipped even when ally-shaped
+        self.assertEqual(
+            pick_hate_destination([(9, 2), (10, 1)], records), (60, 70))
+        # first match wins
+        self.assertEqual(
+            pick_hate_destination([(9, 0), (10, 0)], records), (40, 50))
+
+    def test_hate_destination_skips_non_ally_and_missing(self):
+        records = {9: (0x4, 0, 40, 50),          # flags&0x3e == 4 != 2
+                   10: (0x2, 7, 60, 70),          # field150 set
+                   11: (0x2, 0, 80, 90)}
+        entries = [(8, 0), (9, 0), (10, 1), (11, 1)]
+        self.assertEqual(pick_hate_destination(entries, records),
+                         (80, 90))
+        self.assertEqual(pick_hate_destination([], records), (0, 0))
+        self.assertEqual(
+            pick_hate_destination([(9, 0)], records), (0, 0))
 
     def test_tick_override_branches(self):
         self.assertEqual(tick_override(4, (5, 6), True),

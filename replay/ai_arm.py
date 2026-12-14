@@ -326,6 +326,32 @@ def flee_action(*, gate_ok: bool, target_pos, target_key,
             'enqueue': 1}
 
 
+def pick_hate_destination(entries, records):
+    """FUN_1401ae8c hate-list destination pick over explicit inputs.
+
+    ``entries`` is the actor's hate list in order as ``(key,
+    priority)`` pairs (native stride 0x10 at actor+0x1658, count
+    at +0x2658); ``records`` maps key -> ``(flags_at_+0x14,
+    field_at_+0x150, grid_x_at_+0x604, grid_y_at_+0x608)`` or None
+    for an absent world record.  The first entry with priority < 2
+    whose record is ally-shaped — ``(flags & 0x3e) == 2`` and
+    field+0x150 == 0 — yields its grid position; exhaustion yields
+    (0, 0).  (Native dereferences the record after the bitmap
+    gate without a null recheck; absent records are skipped here
+    instead of dereferencing null.)
+    """
+    for key, priority in entries:
+        if priority >= 2:
+            continue
+        record = records.get(key)
+        if record is None:
+            continue
+        flags14, field150, gx, gy = record
+        if (flags14 & 0x3e) == 2 and field150 == 0:
+            return (gx, gy)
+    return (0, 0)
+
+
 def tick_override(ap: int, dest, path_ok: bool) -> dict:
     """FUN_14019acc contained decision.
 
