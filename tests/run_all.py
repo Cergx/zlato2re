@@ -49,6 +49,7 @@ FLOORS = {
     'test_calc_gate.py': 18,
     'test_effect_rows.py': 24,
     'test_modifier_eval.py': 8,
+    'test_pathcost.py': 8,  # FUN_140025ac/25cc/27c4/029dc/02ae0 leaves
     'test_slice_inputs.py': 6,
     'test_physical_damage.py': 5,
     'test_cscript_dialogue_subset.py': 73,
