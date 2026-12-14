@@ -1,0 +1,7 @@
+{
+  "title": "Client command staging FUN_120c7358(this,a,b,c,d): writes 4 dwords to this+0x424..0x430 mailbox (DAT_12110f28); trade FUN_1206dbb0 stages kind=14; EXE host polls mailbox -> type3 packet [producer link OPEN]",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p (runs/castsend-20261213) runs runs/dispref-20261214/q120c7358 (FUN_120c7358 [[120c7358,120c7382]]), q1206dbb0 (FUN_1206dbb0 [[1206dbb0,1206dce9]] FUN_120c7358(...,0xe,1,0,len) x2)",
+  "finding": "FUN_120c7358 __thiscall(obj,key,p2,p3,p4): *(obj+0x424)=key; +0x428=p2; +0x42c=p3; +0x430=p4. Trade confirm FUN_1206dbb0(param_1+0x254!=0): stages (0xe=14,1,0, heroMoney-field diff) twice (before/after via DAT_121109a4+0x30 getter). Mailbox DAT_12110f28+0x424 quad is Client->host command channel (board kinds 14 trade / 16 rest); EXE-side poller/emitter to type3 stream OPEN",
+  "status": "PROVEN_STATIC staging side"
+}
