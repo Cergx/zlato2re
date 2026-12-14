@@ -1,0 +1,7 @@
+{
+  "title": "Client quote ROUND = round-half-even (x87): synthetic per_modifier_rounding (deltas 20,20; factors 0.5/0.25) -> 102.5->102, 104.5->104, final 260; 34/34 emulation cases pass",
+  "date": "2026-12-14",
+  "sources": "runs/20261210T161559Z-client-trade-quote/probe_quote.py cases table + emulation-first.json rows (34/34 pass_, two CW values 0x7f/0x37f)",
+  "finding": "per_modifier_rounding: base price100 cond100 -> 100; rows add 20*0.5*0.25=2.5 each with per-row ROUND: 102.5->102 (half-even), 104.5->104; seller f=2.5 (skill0) -> ROUND(104*2.5)=260 expected=actual. modifier_floor delta-1000 -> 82 (base/3 floor 33... final ROUND(33*2.5)=82 (82.5->82 half-even) ✓ consistent)",
+  "status": "PROVEN_OFFLINE (emulation) + PROVEN_STATIC formula"
+}
