@@ -1,0 +1,7 @@
+{
+  "title": "Dispatcher chunk4: 0x15 confirm chain; DAT_12110ed4+0x13c block types 0x2c/0x2d/0x2e actions; 0xf party-membership mailbox type6/7; switch case1 reset, case2 FUN_1203f6c8==0x38 branch",
+  "date": "2026-12-15",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1205625c lines378-450",
+  "finding": "FUN_1205625c: 0x14 else FUN_120a2ac8(...,0). Type 0x15 op0x27: this+0xc==3&&this+0x26c!=0 -> (**(*DAT_121109a4+0x30))(0xde) + slot+8 call, then FUN_1204c7ac/FUN_120506e0/FUN_120525bc. Gate *(DAT_12110ed4+0x13c)!=0: type0x2c op(0x3f|0x50)->FUN_120a1440(DAT_12110ed4); 0x2d->FUN_120a13a0; 0x2e op0x3a->FUN_120a0f6c(DAT_12110ed4,param_1[3]); 0xf op0x27: sel=*(DAT_12110ed4+0x144) in {state+0x6a0,+0x6a4,+0x6a8,+0x6ac}\\\\-1 -> mailbox FUN_120c7358(DAT_12110f28,6,sel,0,0) else type7; FUN_120506e0/FUN_120525bc; return. switch: case1 op0x27||this+0x2ec -> FUN_12059dac+FUN_1205060c; case2 op0x3f&&this+0x260==0: FUN_1203f6c8(this+400,2,2,0x38,0)==0x38?FUN_1204c4a8:FUN_1204c7ac, FUN_12059d50(this,1), FUN_120506e0, FUN_120525bc",
+  "status": "PROVEN_STATIC (lines 378-450/698)"
+}
