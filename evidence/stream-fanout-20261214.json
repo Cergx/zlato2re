@@ -1,0 +1,7 @@
+{
+  "title": "Stream fan-out FUN_00419338(this,flags): copies staging stream this+0x714c (len+0x9154) into per-record mailboxes rec+0x418 (state3 & !flag0x80) or rec+0x2658 (flag0x80), records in this+0x2130 array stride 0x6688 gated rec+0x100 not in {0,1}; unlocks staging stream",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q419338 (FUN_00419338 [[00419338,004193f8]] 31 lines); callers FUN_00416c84/FUN_00412498 with 0x81",
+  "finding": "FUN_00419338 __thiscall(host,flags byte): for idx in [0,settings(DAT_00469bc0+0x8c)): rec=host+0x2130+idx*0x6688; st=rec+0x100; if st!=0 && st!=1: if st==3 && !(flags&0x80): putBytes(rec+0x418, host+0x714c, *(host+0x9154)); elif flags&0x80: putBytes(rec+0x2658, ...). End: FUN_00413418(host+0x714c) unlock. Emitters stage packets on +0x714c then fan-out (0x81 -> secondary mailbox)",
+  "status": "PROVEN_STATIC"
+}
