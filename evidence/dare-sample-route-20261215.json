@@ -1,0 +1,7 @@
+{
+  "title": "DARE Sample route implemented (DareAudioBackend.play_sample_ref): SampleLoad(0,path,0,0,8,0)->handle, SamplePlayEx->channel (native FUN_120c0e78 creator uses mode1+buffer; Client imports lack SampleCreate); live-verified inventory click handle=536870913 channel=536870914 rc0; mode1+string probe crashed 0xC0000005",
+  "date": "2026-12-15",
+  "sources": "Client.dll IAT census (SampleLoad@0x120f5034 sole caller FUN_120c0e78; no SampleCreate import); verified cli_p run q120c0e78 (SampleLoad(1,iVar7,0,uVar5,8,uVar8) line70, StreamCreateFile branch); probes runs/dare-wav-probe/probe_sample2.py (mode1 AV) probe_sample3.py (mode0 ok); backend verification play_sample_ref live rc0 + missing-ref raises; tests/test_sound_map.py 11 OK",
+  "finding": "Native creator FUN_120c0e78: mode0?/ESI0 branch SampleLoad(1, buffer, 0, size, 8, flags) -> handle stored entry+4 (stride 0x94); ESI1 branch StreamCreateFile. Client never imports SampleCreate — SampleLoad creates. Port file-mode (0,path,0,0,8,0) proven live; PlayEx(handle,0,0,0,0,0) channel nonzero, SetVAMParams(handle,6,0) retry mirrors FUN_120bf928. replay/dare_audio.py play_sample_ref added (RIFF/OggS exact paths)",
+  "status": "PROVEN_STATIC + PROVEN_LIVE + tests green"
+}

@@ -153,6 +153,58 @@ class DareAudioBackend:
             'resource_bytes': len(raw),
         }
 
+    def play_sample_ref(self, reference):
+        """Play a short packaged sound (UI click / animation sfx) via the
+        DARE Sample API (`SampleLoad` file mode + `SamplePlayEx`).
+
+        Measured 2026-12-15: the file-stream route ends sub-second WAV
+        clicks before any cursor report (same ~2 s floor as OGG lines),
+        while `SampleLoad(0, path, 0, 0, 8, 0)` returns a handle and
+        `SamplePlayEx(handle, 0, 0, 0, 0, 0)` returns a channel for the
+        inventory click WAV. The native Client creator passes mode 1 with
+        a memory buffer pointer instead (FUN_120c0e78); file mode 0 here
+        is the port's equivalent proven route. Exact `sounds\\...` paths
+        only; no dialogue join.
+        """
+        raw = resolve(self._sounds_pak, reference)
+        if raw is None:
+            raise AudioPlaybackError('no exact sound resource for %r' % reference)
+        if raw.startswith(b'OggS'):
+            suffix = '.ogg'
+        elif raw.startswith(b'RIFF'):
+            suffix = '.wav'
+        else:
+            raise AudioPlaybackError(
+                'DARE sample backend supports OGG/WAV resources only')
+        run_dir = self._new_run_dir()
+        audio_path = run_dir / ('resource' + suffix)
+        assert_writable_target(audio_path, label='DARE audio resource copy')
+        try:
+            audio_path.write_bytes(raw)
+            command = self._sample_worker_command(audio_path)
+            process = subprocess.Popen(
+                [os.fspath(self._powershell), '-NoProfile', '-NonInteractive',
+                 '-EncodedCommand', command],
+                cwd=os.fspath(self._game_dir),
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
+            )
+        except Exception:
+            self._remove_run_dir(run_dir)
+            raise
+        with self._lock:
+            self._processes.add(process)
+        threading.Thread(
+            target=self._collect_worker, args=(process, run_dir), daemon=True
+        ).start()
+        return {
+            'reference': reference,
+            'status': 'STARTED_PORT_ONLY_DARE_SAMPLE',
+            'worker_pid': process.pid,
+            'resource_bytes': len(raw),
+        }
+
     @property
     def results(self):
         with self._lock:
@@ -200,6 +252,57 @@ class DareAudioBackend:
             self._processes.discard(process)
             self._results.append(result)
         self._remove_run_dir(run_dir)
+
+    def _sample_worker_command(self, audio_path):
+        dll_literal = json.dumps(os.fspath(self._dare), ensure_ascii=True)
+        audio_literal = "'" + os.fspath(audio_path).replace("'", "''") + "'"
+        native = f'''using System;
+using System.Runtime.InteropServices;
+public static class ZlatoDareSample {{
+  [DllImport({dll_literal}, EntryPoint="_DARE_Init@16", CallingConvention=CallingConvention.StdCall)]
+  public static extern int Init(int device, int rate, int channels, int flags);
+  [DllImport({dll_literal}, EntryPoint="_DARE_Start@0", CallingConvention=CallingConvention.StdCall)]
+  public static extern int Start();
+  [DllImport({dll_literal}, EntryPoint="_DARE_SampleLoad@24", CallingConvention=CallingConvention.StdCall)]
+  public static extern int SampleLoad(int mode, string fileName, int a3, int a4, int a5, int flags);
+  [DllImport({dll_literal}, EntryPoint="_DARE_SamplePlayEx@24", CallingConvention=CallingConvention.StdCall)]
+  public static extern int SamplePlayEx(int sample, int a2, int a3, int a4, int a5, int a6);
+  [DllImport({dll_literal}, EntryPoint="_DARE_SampleSetVAMParams@12", CallingConvention=CallingConvention.StdCall)]
+  public static extern int SampleSetVAMParams(int sample, int a2, int a3);
+  [DllImport({dll_literal}, EntryPoint="_DARE_SampleFree@4", CallingConvention=CallingConvention.StdCall)]
+  public static extern int SampleFree(int sample);
+  [DllImport({dll_literal}, EntryPoint="_DARE_Stop@0", CallingConvention=CallingConvention.StdCall)]
+  public static extern int Stop();
+  [DllImport({dll_literal}, EntryPoint="_DARE_Free@0", CallingConvention=CallingConvention.StdCall)]
+  public static extern int Free();
+}}'''
+        script = f'''$ErrorActionPreference = 'Stop'
+Add-Type -TypeDefinition @'
+{native}
+'@
+$initialized = $false
+$handle = 0
+try {{
+  $init = [ZlatoDareSample]::Init(-1, 44100, 4, 0)
+  if ($init -eq 0) {{ throw 'DARE_Init failed' }}
+  $initialized = $true
+  $start = [ZlatoDareSample]::Start()
+  if ($start -eq 0) {{ throw 'DARE_Start failed' }}
+  $handle = [ZlatoDareSample]::SampleLoad(0, {audio_literal}, 0, 0, 8, 0)
+  if ($handle -eq 0) {{ throw 'DARE_SampleLoad failed' }}
+  $channel = [ZlatoDareSample]::SamplePlayEx($handle, 0, 0, 0, 0, 0)
+  if ($channel -eq 0) {{
+    [void][ZlatoDareSample]::SampleSetVAMParams($handle, 6, 0)
+    $channel = [ZlatoDareSample]::SamplePlayEx($handle, 0, 0, 0, 0, 0)
+  }}
+  if ($channel -eq 0) {{ throw 'DARE_SamplePlayEx failed' }}
+  Start-Sleep -Milliseconds 2000
+  [pscustomobject]@{{ init=$init; start=$start; handle=$handle; channel=$channel }} | ConvertTo-Json -Compress
+}} finally {{
+  if ($handle -ne 0) {{ [void][ZlatoDareSample]::SampleFree($handle) }}
+  if ($initialized) {{ [void][ZlatoDareSample]::Stop(); [void][ZlatoDareSample]::Free() }}
+}}'''
+        return base64.b64encode(script.encode('utf-16le')).decode('ascii')
 
     def _worker_command(self, audio_path):
         # json.dumps produces a valid escaped C# string literal for DllImport.
