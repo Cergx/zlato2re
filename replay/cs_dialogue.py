@@ -218,28 +218,61 @@ PERSON_STAT_PARAMETERS = frozenset((
 #: settings entry (default 30; evidence/training-cap-setting-20261214.json).
 #: The native clones refuse any target outside [1, cap] before writing.
 PERSON_STAT_CAP = 30
+#: REPUTATION is the calculator percent channel (slice+0x6c): FUN_140409d4
+#: routes its write to FUN_1400aa18 and its read to FUN_1400cc0c. The base
+#: ctor FUN_1400d7e4 bounds the channel [-50, 50] under the default
+#: ``gv_addon`` setting (0; [-100, 100] otherwise, registry default 0 in
+#: runs/gvaddon-20261214). The port models the default branch only; the
+#: addon branch (wider bounds, delta halving under flag +0xf8&0x400000)
+#: stays an explicit-input divergence.
+REPUTATION_BOUND = 50
+#: ``ch_max_skill_value`` default (settings registry, FUN_14003884) capping
+#: the FUN_1400cb64 slot reads the REPUTATION delta scaling consults.
+REPUTATION_SKILL_CAP = 15
 #: Names the native setter's comparison chain never matches (getter-only):
 #: EXPERIENCE and MAXIMUM LIFE fall through with no write.
 PERSON_PARAMETER_GETTER_ONLY = frozenset(('EXPERIENCE', 'MAXIMUM LIFE'))
+
+
+def _reputation_skill_doubles(skills, slot):
+    """One FUN_1400cb64 slot read for the REPUTATION delta scaling.
+
+    Native FUN_1400aa18 doubles a positive delta when slot 2 exceeds 4 and
+    a negative delta when slot 3 exceeds 4. The port reads the saved Hero
+    skill slots with zero bonus arrays (the hero_slice_inputs stance):
+    value clamped to [0, REPUTATION_SKILL_CAP], ``< 1`` reads as 0. A
+    missing or malformed slot source never doubles.
+    """
+    if not isinstance(skills, (list, tuple)) or slot >= len(skills):
+        return False
+    value = skills[slot]
+    if isinstance(value, bool) or not isinstance(value, (int, float)) \
+            or not math.isfinite(value):
+        return False
+    value = int(value)
+    if value < 1:
+        value = 0
+    elif value > REPUTATION_SKILL_CAP:
+        value = REPUTATION_SKILL_CAP
+    return value > 4
 
 
 def _write_person_parameter(person_parameters, parameter, value):
     """Apply one hero write with the native dispatcher FUN_140409d4 semantics.
 
     ENERGY writes the pool field directly. REPUTATION goes through
-    FUN_1400aa18, which is NOT a plain assign: it clamps the target to the
-    calculator bounds (this+4..this+8), takes the delta against the
-    FUN_1400cc0c getter (clamped +0x6c through modifier 0x1c, clamped
-    again), doubles a positive delta when calculator slot 2 (FUN_1400cb64
-    index 2) exceeds 4 and a negative delta when slot 3 exceeds 4, halves a
-    positive delta when the DAT_1407fc64+0x8c gate and person flag
-    +0xf8&0x400000 both hold, then adds the delta to +0x6c. The port keeps
-    the plain assign as a DOCUMENTED DIVERGENCE: the bounds' init source
-    and the slot-2/3 skill identities are unidentified, hero skill values
-    are not carried in person_parameters, and the halving gate has no port
-    source (evidence/reputation-write-delta-divergence-20261214.json).
-    The assign is therefore exact only when no clamp binds and no scaling
-    fires. LIFE goes
+    FUN_1400aa18 (percent channel slice+0x6c, bounds [-50, 50] under the
+    default gv_addon=0): the getter FUN_1400cc0c first clamps the stored
+    field (writing the clamp back), the target clamps to the same bounds,
+    the delta doubles when FUN_1400cb64 slot 2 (positive) or slot 3
+    (negative) exceeds 4, and the scaled delta is added to the stored
+    field unclamped (the next getter read clamps again). Skill slots ride
+    the optional ``REPUTATION_SKILLS`` entry of the same dict (saved Hero
+    BT_HERO core slots, zero bonus arrays); without it no scaling fires.
+    Remaining divergences: the gv_addon branch ([-100, 100] bounds and
+    delta halving under person flag +0xf8&0x400000) and the getter's
+    modifier 0x1c (identity on current modifier tables). See
+    evidence/reputation-delta-modeled-20261214.json. LIFE goes
     through set_life FUN_14019674 (unconditional when the actor lock flag
     +0xf58 is 0, raise-only when set); the port models the default unlocked
     branch, the script-toggled lock being unmodelled. The seven primary
@@ -265,6 +298,25 @@ def _write_person_parameter(person_parameters, parameter, value):
             person_parameters['STRENGTH'] = (
                 float(person_parameters['STRENGTH'])
                 + (target - int(float(person_parameters[parameter]))))
+        return
+    if parameter == 'REPUTATION':
+        stored = person_parameters.get('REPUTATION')
+        if isinstance(stored, (int, float)) \
+                and not isinstance(stored, bool) and math.isfinite(stored):
+            current = int(stored)
+        else:
+            current = 0
+        current = max(-REPUTATION_BOUND,
+                      min(REPUTATION_BOUND, current))
+        target = max(-REPUTATION_BOUND,
+                     min(REPUTATION_BOUND, int(value)))
+        delta = target - current
+        skills = person_parameters.get('REPUTATION_SKILLS')
+        if delta > 0 and _reputation_skill_doubles(skills, 2):
+            delta *= 2
+        elif delta < 0 and _reputation_skill_doubles(skills, 3):
+            delta *= 2
+        person_parameters['REPUTATION'] = float(current + delta)
         return
     person_parameters[parameter] = float(value)
 #: Names the evaluator may WRITE even when the caller's state does not carry them.
@@ -366,6 +418,13 @@ def _person_parameter_value(parameter, person_parameters):
             or isinstance(value, bool) or not math.isfinite(value):
         raise UnsupportedDialogueScript(
             'person parameter %r is not a finite number' % parameter)
+    if parameter == 'REPUTATION':
+        # FUN_1400cc0c stores the clamped field back on every read, so
+        # the port does the same; modifier 0x1c is identity here.
+        clamped = max(-REPUTATION_BOUND,
+                      min(REPUTATION_BOUND, int(float(value))))
+        person_parameters[parameter] = float(clamped)
+        return float(clamped)
     return float(value)
 
 

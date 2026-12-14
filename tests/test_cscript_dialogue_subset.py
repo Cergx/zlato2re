@@ -12,8 +12,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from automation.host_paths import resolve_host_path
 from cs_dialogue import (
-    UnsupportedDialogueScript, _write_person_parameter,
-    evaluate_supported_dialogue)
+    UnsupportedDialogueScript, _person_parameter_value,
+    _write_person_parameter, evaluate_supported_dialogue)
 from dialogue_delivery import DialogueDelivery
 from game_clock import GameClock
 from kotar_session import (
@@ -1603,7 +1603,7 @@ class TestSetPersonParameter(unittest.TestCase):
         reader = node(48, float(0x04000000),
                       links={0x18: ('node', node(22, text=b'Hero')),
                              0x1C: ('node', node(22, text=b'REPUTATION'))})
-        threshold = node(24, 100.0)
+        threshold = node(24, 50.0)
         compare = node(7)                       # equality, the supported kind
         then_say = node(50)
         else_say = node(50)
@@ -1628,10 +1628,34 @@ class TestSetPersonParameter(unittest.TestCase):
         result = evaluate_supported_dialogue(
             nodes, {'LastPhrase': 0.0, 'LastAnswer': 0.0},
             person_parameters={'REPUTATION': 7.0})
-        self.assertEqual(result['phrase_key'], 801)   # 100.0 == 100.0
+        # Native FUN_1400aa18 clamps the REPUTATION target to the channel
+        # bound 50 (gv_addon default), so the operand 100.0 reads back 50.0.
+        self.assertEqual(result['phrase_key'], 801)   # 50.0 == 50.0
         self.assertIn({'command_id': 0x04000001, 'effect': 'set-person-parameter',
                        'person': 'Hero', 'parameter': 'REPUTATION', 'value': 100.0},
                       result['policy_commands'])
+
+    def test_reputation_write_clamps_to_native_bounds(self):
+        params = {'REPUTATION': 7.0}
+        _write_person_parameter(params, 'REPUTATION', 100.0)
+        self.assertEqual(
+            _person_parameter_value('REPUTATION', params), 50.0)
+
+    def test_reputation_delta_scales_with_skill_slots(self):
+        params = {'REPUTATION': 7.0, 'REPUTATION_SKILLS': (0, 0, 10, 0)}
+        _write_person_parameter(params, 'REPUTATION', 20.0)
+        self.assertEqual(params['REPUTATION'], 33.0)
+        params = {'REPUTATION': 40.0, 'REPUTATION_SKILLS': (0, 0, 0, 10)}
+        _write_person_parameter(params, 'REPUTATION', 10.0)
+        self.assertEqual(params['REPUTATION'], -20.0)
+
+    def test_reputation_getter_clamps_and_writes_back(self):
+        params = {'REPUTATION': 7.0, 'REPUTATION_SKILLS': (0, 0, 10, 0)}
+        _write_person_parameter(params, 'REPUTATION', 100.0)
+        self.assertEqual(params['REPUTATION'], 93.0)
+        self.assertEqual(
+            _person_parameter_value('REPUTATION', params), 50.0)
+        self.assertEqual(params['REPUTATION'], 50.0)
 
     def test_an_unknown_parameter_name_writes_nothing(self):
         nodes = []
@@ -1705,8 +1729,10 @@ class TestWritePersonParameter(unittest.TestCase):
         _write_person_parameter(params, 'ENERGY', 12.0)
         _write_person_parameter(params, 'LIFE', 0.0)
         _write_person_parameter(params, 'REPUTATION', 55.0)
+        # REPUTATION is the percent channel: the target clamps to the
+        # native bound 50 (FUN_1400aa18), it does not assign 55.
         self.assertEqual(params, {'ENERGY': 12.0, 'LIFE': 0.0,
-                                  'REPUTATION': 55.0})
+                                  'REPUTATION': 50.0})
 
 
 class TestScriptCreatedVariables(unittest.TestCase):

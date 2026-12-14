@@ -144,7 +144,8 @@ def _pan_viewport_offset(image_size, offset, dx, dy):
 def placed_view_at_player_pixels(levels_pak, scripts_pak, texts, scene_name,
                                  position_px, save_rows, item_counts,
                                  people_by_level, max_distance=6,
-                                 random_seed=None, session_inputs=None):
+                                 random_seed=None, session_inputs=None,
+                                 hero_skills=None):
     """The placed-dialogue view at a player PIXEL position, or None.
 
     The viewer stores the player in pixels while a level record stores cells, so
@@ -166,10 +167,13 @@ def placed_view_at_player_pixels(levels_pak, scripts_pak, texts, scene_name,
     session.setdefault('level_persons', people_by_level)
     session.setdefault('dialog_enabled', {2: 100.0})
     session.setdefault('random_seed', random_seed)
+    parameters = {'REPUTATION': float(values['slava'])}
+    if hero_skills is not None:
+        parameters['REPUTATION_SKILLS'] = hero_skills
     return placed_dialogue.open_placed_dialogue_at(
         levels_pak, scripts_pak, texts, scene_name, position, save_rows,
         max_distance=max_distance,
-        person_parameters={'REPUTATION': float(values['slava'])},
+        person_parameters=parameters,
         item_counts=item_counts,
         **session)
 
@@ -5199,6 +5203,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         import dialogue_entry
         import hashlib
         from dialogue_entry import (DialogueEntryError,
+                                    configured_area_hero_skills,
                                     configured_area_save_inputs,
                                     configured_session_inputs,
                                     level_person_names)
@@ -5312,13 +5317,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     rows = source['rows']
                     counts = source['counts']
                     session_inputs = dict(source['session'])
+                    hero_skills = source.get('hero_skills')
                     state['l33_input_snapshot'] = source
                 else:
                     rows = snapshot['rows']
                     counts = snapshot['counts']
                     session_inputs = dict(snapshot['session'])
+                    hero_skills = snapshot.get('hero_skills')
             else:
                 rows, counts = configured_area_save_inputs(area_key)
+                hero_skills = configured_area_hero_skills(area_key)
                 session_inputs = dict(configured_session_inputs(area_key))
             if state_overrides is not None:
                 session_inputs['state_overrides'] = state_overrides
@@ -5326,7 +5334,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 levels_pak, scripts_pak, phrase_texts(), scene.name,
                 (player.x, player.y), rows, counts,
                 level_person_names(levels_pak),
-                session_inputs=session_inputs)
+                session_inputs=session_inputs, hero_skills=hero_skills)
         except (DialogueEntryError, KeyError) as exc:
             state['placed_view'] = previous_view
             state['placed_error'] = str(exc)
@@ -5476,14 +5484,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     raise RuntimeError('missing pinned L3_3 input snapshot')
                 rows, counts = snapshot['rows'], snapshot['counts']
                 session = dict(snapshot['session'])
+                hero_skills = snapshot.get('hero_skills')
             else:
                 rows, counts = configured_area_save_inputs(area_key)
                 session = configured_session_inputs(area_key)
+                hero_skills = configured_area_hero_skills(area_key)
+            parameters = {'REPUTATION': float(
+                {n: v for n, v, _f in rows}['slava'])}
+            if hero_skills is not None:
+                parameters['REPUTATION_SKILLS'] = hero_skills
             next_view = placed_dialogue.open_placed_dialogue_at(
                 levels_pak, scripts_pak, phrase_texts(), scene.name,
                 (player.x // PERSON_UNIT[0], player.y // PERSON_UNIT[1]), rows,
                 max_distance=6,
-                person_parameters={'REPUTATION': float({n: v for n, v, _f in rows}['slava'])},
+                person_parameters=parameters,
                 item_counts=counts, state_overrides=reentry, **session)
         except Exception as exc:                       # noqa: BLE001
             state['placed_error'] = str(exc)
@@ -11985,9 +11999,10 @@ def slice_check(pak_scripts, level, scene, out_dir=OUT_DIR):
         sdb = Pak(str(data / 'sdb.pak'))
         texts = dict(walk_sdb(sdb.read(r'sdb\dialogs\dialogsphrases.sdb')))
         rows, counts = configured_area_save_inputs('RL_5')
+        hero_skills = configured_area_hero_skills('RL_5')
         view = placed_view_at_player_pixels(
             levels, pak_scripts, texts, level, (hit['x'], hit['y']), rows,
-            counts, level_person_names(levels))
+            counts, level_person_names(levels), hero_skills=hero_skills)
         if view is None:
             print('placed dialogue at the candidate: nobody placed within reach')
         else:
@@ -12004,7 +12019,8 @@ def slice_check(pak_scripts, level, scene, out_dir=OUT_DIR):
             pixels = (row[1][0] * PERSON_UNIT[0], row[1][1] * PERSON_UNIT[1])
             try:
                 person_view = placed_view_at_player_pixels(
-                    levels, pak_scripts, texts, level, pixels, rows, counts, people)
+                    levels, pak_scripts, texts, level, pixels, rows, counts, people,
+                    hero_skills=hero_skills)
             except Exception:                       # noqa: BLE001
                 continue
             if person_view is None:

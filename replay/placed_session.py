@@ -16,6 +16,7 @@ if _REPLAY not in sys.path:
 
 from dialogue_delivery import DialogueDelivery  # noqa: E402
 from dialogue_entry import (DialogueEntryError,  # noqa: E402
+                            configured_area_hero_skills,
                             configured_area_save_inputs,
                             kotar_initial_world_inputs, level_person_names,
                             placed_person_entry)
@@ -149,12 +150,17 @@ class PlacedSession:
             self.rows = copy.deepcopy(source_snapshot['rows'])
             self.counts = copy.deepcopy(source_snapshot['counts'])
             self.session = copy.deepcopy(source_snapshot['session'])
+            self._hero_skills = source_snapshot.get('hero_skills')
             self.source_snapshot = {
                 key: copy.deepcopy(source_snapshot[key])
                 for key in ('identity', 'derived_identity', 'save_identity',
                             'file_name') if key in source_snapshot}
         else:
             self.rows, self.counts = configured_area_save_inputs(area_key)
+            try:
+                self._hero_skills = configured_area_hero_skills(area_key)
+            except Exception:
+                self._hero_skills = None
             self.session = placed_session_inputs(area_key)
             self.source_snapshot = None
         self.area_key = area_key
@@ -682,11 +688,14 @@ class PlacedSession:
             # The native reads the roster count; the configured save value is
             # only the initial positive control, not the live authority.
             live['HeroHasParty'] = float(party_size(self.party.members))
+        parameters = {'REPUTATION': float(
+            {name: value for name, value, _flags in self.rows}['slava'])}
+        if self._hero_skills is not None:
+            parameters['REPUTATION_SKILLS'] = self._hero_skills
         return placed_dialogue.open_placed_dialogue(
             self.levels, self.scripts, self.texts, self.level, self.target,
             self.rows,
-            person_parameters={'REPUTATION': float(
-                {name: value for name, value, _flags in self.rows}['slava'])},
+            person_parameters=parameters,
             item_counts=self._live_item_counts(),
             state_overrides=live or None,
             party_members=self.party_members_input(),

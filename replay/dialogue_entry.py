@@ -794,6 +794,35 @@ def configured_area_save_rows(area_key='RL_5'):
     return _save_rows_from_bytes(path.read_bytes())
 
 
+def _hero_skills(world):
+    """Saved Hero skill slots (BT_HERO core dwords 11..42) or None."""
+    try:
+        from hero_core import parse_hero_core
+        return tuple(int(v) for v in parse_hero_core(world)['skills'])
+    except Exception:
+        return None
+
+
+def configured_area_hero_skills(area_key='RL_5'):
+    """The saved Hero skill slots of one area's configured save.
+
+    The REPUTATION writer's delta scaling (FUN_1400aa18 via FUN_1400cb64
+    slots 2/3) reads these; a save without a readable hero core yields
+    None and the writer simply does not scale.
+    """
+    from save_browser import configured_save_slots
+
+    matches = [slot for slot in configured_save_slots()
+               if slot.saved_area_key == area_key]
+    if len(matches) != 1:
+        raise DialogueEntryError(
+            'expected one configured %s save, found %d' % (area_key, len(matches)))
+    path = (resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves'
+            / matches[0].file_name)
+    _magic, world = _load_world(path.read_bytes())
+    return _hero_skills(world)
+
+
 def configured_area_save_inputs(area_key='RL_5'):
     """The persisted variables AND the hero's item counts of one area's save.
 
@@ -900,6 +929,7 @@ def configured_source_snapshot(area_key='L3_1', day_night=None,
         'rows': copy.deepcopy(rows),
         'counts': copy.deepcopy(counts),
         'session': copy.deepcopy(session),
+        'hero_skills': _hero_skills(world),
     }
 
 
