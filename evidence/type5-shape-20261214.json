@@ -1,0 +1,7 @@
+{
+  "title": "Type5 shape FUN_004197cc(stream,idx): ServerAPI slot+0x4c(idx,&out{name[128],trailer=-1}) fill; emit byte5, byte idx, string(name), byte trailer; silent return on fill fail",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q4197cc (FUN_004197cc [[004197cc,0041988f]] lines11-19); caller FUN_004196ec; pump case5 runs/cmdvt-20261214/q00415e88 lines35-38",
+  "finding": "FUN_004197cc(param_1=stream,param_2=idx): ok=ServerAPI slot+0x4c(idx,&local_12c) where out struct has name buffer local_128 (128+ bytes) and trailer local_24 init 0xff; if !ok return; putByte(5), putByte((char)idx), writeString(name) via FUN_00412894, putByte(trailer). Record-announce packet consumed by pump case5 (FUN_00412ef8 read -> in+0x414)",
+  "status": "PROVEN_STATIC"
+}
