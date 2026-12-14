@@ -226,8 +226,20 @@ PERSON_PARAMETER_GETTER_ONLY = frozenset(('EXPERIENCE', 'MAXIMUM LIFE'))
 def _write_person_parameter(person_parameters, parameter, value):
     """Apply one hero write with the native dispatcher FUN_140409d4 semantics.
 
-    ENERGY writes the pool field directly and REPUTATION goes through
-    FUN_1400aa18; both are plain assigns in effective-value terms. LIFE goes
+    ENERGY writes the pool field directly. REPUTATION goes through
+    FUN_1400aa18, which is NOT a plain assign: it clamps the target to the
+    calculator bounds (this+4..this+8), takes the delta against the
+    FUN_1400cc0c getter (clamped +0x6c through modifier 0x1c, clamped
+    again), doubles a positive delta when calculator slot 2 (FUN_1400cb64
+    index 2) exceeds 4 and a negative delta when slot 3 exceeds 4, halves a
+    positive delta when the DAT_1407fc64+0x8c gate and person flag
+    +0xf8&0x400000 both hold, then adds the delta to +0x6c. The port keeps
+    the plain assign as a DOCUMENTED DIVERGENCE: the bounds' init source
+    and the slot-2/3 skill identities are unidentified, hero skill values
+    are not carried in person_parameters, and the halving gate has no port
+    source (evidence/reputation-write-delta-divergence-20261214.json).
+    The assign is therefore exact only when no clamp binds and no scaling
+    fires. LIFE goes
     through set_life FUN_14019674 (unconditional when the actor lock flag
     +0xf58 is 0, raise-only when set); the port models the default unlocked
     branch, the script-toggled lock being unmodelled. The seven primary
