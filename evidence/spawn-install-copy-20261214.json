@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1404307c bound as spawn packet->actor record block copy (0x42-dword blocks to +0x0/+0x108/+0x230/+0x348, stamp8 at +0x210, tail4 at +0x338)",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/summondec-20261214/q3 (FUN_1404307c [[1404307c,140431d1]], 60 lines, no external calls)",
+  "finding": "Pure struct copy this(record):=param_1(packet): dword blocks of 0x42 (264B) from packet+0x0->record+0x0, +0x108->+0x108, +0x230->+0x230, +0x348->+0x348...; stamp tuple packet[0x84..0x8b] -> record+0x210..0x22c; packet[0xce..0xd1] -> record+0x338..0x344. Record stride 0x578 (FUN_1405241c install site) vs packet size ~0x578+. No initialization logic — installment only; actor activation elsewhere",
+  "status": "PROVEN_STATIC"
+}
