@@ -1,0 +1,7 @@
+{
+  "title": "Type10 packet producer = FUN_00416c84 tail: 0x108B struct {type=10, f1=2, f?=0xed, name from *(this+0x91ac)+0x208 trunc 0x103} queued via FUN_00417b08 (ring this+0x91cc, cap 0x7f, stride 0x124); head also emits type5 byte=-(recordIdx) on this+0x714c and ServerAPI slot+0x1c notify when record+0x100==3",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/dispref-20261214/q416c84 lines12-61 (state3 notify idx=(rec-this+0x2130)/0x6688, putByte5/putByte(-idx), struct build local_250=10/local_24c=2/local_23c=0xed), q417b08 (FUN_00417b08 [[00417b08,00417b7b]] queue copy 0x42 dwords)",
+  "finding": "FUN_00416c84(this,record 0x6688-stride in this+0x2130 array): (1) if record+0x100==3: ServerAPI slot+0x1c(recordIdx), clear +0x100; (2) stream this+0x714c: type5 packet byte=-(char)recordIdx; (3) FUN_00419338(this,0x81); (4) if sub-object this+0x91ac present: build queued packet struct (type10, field1=2, field=0xed, name string capped 0x103 from sub+0x208, 0x42-dword copy from local_12c block) -> FUN_00417b08 ring (this+0x91cc+idx*0x124, count+0x123b4<0x7f). Pump case10 -> slot+0xa4 respawn matches producer role [INFERENCE link]",
+  "status": "PROVEN_STATIC producer+queue. Pump-case10=[INFERENCE]"
+}
