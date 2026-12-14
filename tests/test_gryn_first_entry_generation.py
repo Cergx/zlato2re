@@ -6314,6 +6314,24 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p174l921-walk-checkpoint.json', 813, 829, 215, 'merchant',
             'nearest=L7_2.P174_Documents_Maker@149,120 distance=6')
 
+    def test_walk_p418_l12_2_2_generated_chained(self):
+        # Prolem_Ustranitel (l12_2_2 (146,117)) via the l12_1 anchor
+        # chain through l12_2 and l12_3; generic barman dialogue.
+        self._walk_anchor_run(
+            'l12_1', 37, 43,
+            ['exit-select tg_exit_L12_2.scr 387 323',
+             'exit-select tg_exit_L12_3.scr 0 818',
+             'exit-select tg_exit_L12_2_2.scr 1784 94'],
+            'p418l122', '146 117', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L7_2.P418_Prolem_Ustranitel buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=413 x1 for 187.',
+            'Wallets: Hero 1000->813; merchant 642->829.',
+            'p418l122-walk-checkpoint.json', 813, 829, 219, 'merchant',
+            'nearest=L7_2.P418_Prolem_Ustranitel@146,117 distance=6')
+
     def test_walk_p74_l2_2_1_generated_anchor(self):
         # Piven inside the l2_2_1 fresh anchor itself (no hop);
         # slot1-rows trade reply 13632 is choose 2.
