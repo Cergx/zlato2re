@@ -1,0 +1,7 @@
+{
+  "title": "Enemy-AI hunt 2: sibling dispatchers driven only by Client input handlers (FUN_12070dac/FUN_12060258/FUN_12090c00/FUN_1204cb68/FUN_1205b068 tap-driver); EXE poller FUN_00414f04 is outbound emitter (types 0x18-0x1b/10 into rec+0x2658), not type3 producer; FUN_0041069c sole caller FUN_004100ec",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p runs q1207c41ccall/q120697eccall/q120971e4call/q1205625ccall/q12070dac/q12060258/q12090c00/q1204cb68/q1205b068; EXE runs q414f04 (304 lines head), q41069ccall (COUNT=1)",
+  "finding": "Dispatcher drivers (all input-event handlers, param_1=panel this): FUN_1207c41c <- FUN_12070dac (gate *DAT_12110924, FUN_1208ee00 mode, DAT_12110edc+0x6c 0/1->2, mailbox type0xe pre-dispatch, FUN_1203e3a8); FUN_120697ec <- FUN_12060258 (mode ->3 variant); FUN_120971e4 <- FUN_12090c00 (gates state+0x29c/+0x5a4, synthetic cmd array path); FUN_1205625c <- FUN_1204cb68 (this+0x18c=1 arm) + FUN_1205b068 (complete: 200ms timeGetTime debounce, this+0x2ec=1 tap flag, FUN_1203f6c8(reg,id,0x27,0,0), synthetic {id,0x27,0,0,0} cmd). No autonomous driver among them. EXE poller FUN_00414f04(this,rec): stream rec+0x2658; if rec+0x4660<0x1555: ServerAPI+0x78()->type0x19, +0x58(idx)->0x1a+idx, +0x54(idx)!=-1 ->0x1b+val, +0xac()!=-1 ->type10+val, +0x74(idx,...) pending4 -> repeated 0x18+byte+dword — outbound Server->Client emitter. FUN_0041069c sole caller FUN_004100ec@0x41028a [OPEN: inbound type3 forwarder candidate]",
+  "status": "PROVEN_STATIC (heads); enemy-AI OPEN"
+}
