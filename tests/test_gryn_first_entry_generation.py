@@ -6281,6 +6281,22 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'nearest=L2.P589_Kor_AferistFriend@149,126 distance=6',
             choice='3')
 
+    def test_walk_p88_l3_1_2_generated_chained(self):
+        # Ra_Town_Jeveler (l3_1_2 (53,40)) via the l3_1 anchor chain;
+        # custom d88 trade reply is choose 2.
+        self._walk_anchor_run(
+            'l3_1', 194, 64, ['exit-select tg_exit_L3_1_2.scr 777 135'],
+            'p88l312', '53 40', 12,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L3.P88_Ra_Town_Jeveler buyer_wallet=1000 '
+            'seller_wallet=607 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=12 '
+            'ref=1 x1 for 100.',
+            'Wallets: Hero 1000->900; merchant 607->707.',
+            'p88l312-walk-checkpoint.json', 900, 707, 223, 'merchant',
+            'nearest=L3.P88_Ra_Town_Jeveler@53,40 distance=6',
+            choice='2')
+
     def test_walk_p74_l2_2_1_generated_anchor(self):
         # Piven inside the l2_2_1 fresh anchor itself (no hop);
         # slot1-rows trade reply 13632 is choose 2.
