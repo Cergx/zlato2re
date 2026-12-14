@@ -1,0 +1,7 @@
+{
+  "title": "Caravaner2 L0.P671_caravaner2 (l9_2 (16,92), inv013_barman) wired as merchant p671l92 (owner key 214, generated-only): headless probe TRADE via universal-traider reply 803+close; terminal buy instance=9 ref=413 for 187, wallets 1000->813 / 642->829, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 3: evidence/merchant-monk-l9_1-wired-20261214.json (runs/trader-probe-20261214/probe4.py: l9_2 caravaner2 TRADE via reply 803, slot8 inputs); save-decode refusal pinned ('save carries 0 L9_2 chunks, expected one'); generated stock level=10 seed=3 inv013 identical to p696l21 (20 records, sole singleton instance9 ref413); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p671l92-checkpoint.json); test test_terminal_p671_l9_2_generated_only OK",
+  "finding": "Registry now 76 merchants / 76 covered placements of 99 (23 uncovered). Round-3 universal-carrier queue exhausted (10/10 wired). Remaining uncovered are custom-dialogue placements needing individual probes (P419 santa l102, P526 second l11_1_2, P324 l19, P114 l19_2, P71 Ivlis l23, P589 l2_1, P74 l2_2_1, P684 l32, P320 l3_1, P88 l3_1_2, P80 l3_3_3, P231 l42_1 d231, P168 l4_2, P167 l53, P567 x2, P448 l9_2, barman-generic x3, Kolbasen/P321 honest negatives)",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken"
+}
