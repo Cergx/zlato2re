@@ -1,0 +1,7 @@
+{
+  "title": "EXE command pump FUN_00415e88 CONFIRMED Server API receiver: DAT_0046d830 = ServerAPI struct(0x46d820)+0x10 field; case3 forwards to slot+0x3c dispatcher. DAT_0046d858 REFUTED (ClientAPI struct 0x46d840+0x18)",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/cmdvt-20261214/qx5-qx7 (init listing: GetClientAPI(0x46c200,0x46d840), GetServerAPI(0x46c200,0x46d820); FUN_00415e88 [[00415e88,00416852]] pump switch cases1-8 with Server slots +0x3c/+0xb8/+0xbc/+0xc8); supersedes candidate status in evidence/exe-slot3c-candidates-20261214.json + evidence/exe-receiver-join-open-20261214.json",
+  "finding": "Host EXE FUN_0042c624 init: LoadLibrary Server.dll/Client.dll, GetProcAddress GetServerAPI->DAT_0046c2dc, GetClientAPI->DAT_0046c2e0; calls GetClientAPI(host=0x46c200,out=0x46d840), GetServerAPI(host=0x46c200,out=0x46d820). Pump FUN_00415e88 reads packet queue (base+0x11c) via FUN_00412e6c, switch: case3 (subtypes 8,9,10,11,12,14,1,2,15) -> ServerAPI slot+0x3c (dispatcher FUN_140294a0); case6/7 -> slots +0xb8/+0xbc/+0xc8. FUN_0041069c receiver DAT_0046d858 = ClientAPI+0x18 object — different interface, not Server dispatcher. Enemy-AI generator = whoever enqueues case3/cmd0xc packets into pump queue — still open",
+  "status": "PROVEN_STATIC (init+pump). Packet producer OPEN"
+}
