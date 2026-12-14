@@ -213,14 +213,70 @@ def journey_map_marker_hit(markers, image_x, image_y):
     return None, None
 
 
+_PLAYER_SPRITE_CACHE = {}
+
+
 def _player_sprite(engine_resources=None):
-    """The port's player cutout from the configured engine-resource archive."""
+    """The port's player cutout from the configured engine-resource archive.
+
+    Memoized per Pak identity: the decoded sprite is pasted, never
+    mutated, by compositing; the cache holds a Pak reference so the
+    identity key cannot be recycled by a freed fs wrapper.
+    """
     from pak_reader import Pak
     if engine_resources is None:
-        base = pak_data_dir()
-        engine_resources = Pak(os.path.join(base, 'engineres.pak'))
-    return load_player_bmp(
+        engine_resources = _player_sprite_cache_pak()
+    if not isinstance(engine_resources, Pak):
+        # Fault-injection wrappers re-read per access by design.
+        return load_player_bmp(
+            engine_resources.read('engineres\\hero_generator\\main.bmp'))
+    key = id(engine_resources)
+    hit = _PLAYER_SPRITE_CACHE.get(key)
+    if hit is not None and hit[0] is engine_resources:
+        return hit[1]
+    sprite = load_player_bmp(
         engine_resources.read('engineres\\hero_generator\\main.bmp'))
+    if len(_PLAYER_SPRITE_CACHE) >= 4:
+        _PLAYER_SPRITE_CACHE.clear()
+    _PLAYER_SPRITE_CACHE[key] = (engine_resources, sprite)
+    return sprite
+
+
+_DEFAULT_ENGINE_PAK = []
+
+
+def _player_sprite_cache_pak():
+    if not _DEFAULT_ENGINE_PAK:
+        from pak_reader import Pak
+        _DEFAULT_ENGINE_PAK.append(
+            Pak(os.path.join(pak_data_dir(), 'engineres.pak')))
+    return _DEFAULT_ENGINE_PAK[0]
+
+
+_LIGHTMAP_CACHE = {}
+
+
+def _lightmap_base(scene):
+    """Pristine decoded lightmap, cached by bytes-object identity.
+
+    Scene shells from load_scene share one immutable bytes object per
+    level, so the identity key is stable across journey prepares; the
+    cache holds a bytes reference so ids cannot recycle. Callers get a
+    copy: compositing draws in place.
+    """
+    import io
+    from PIL import Image
+    data = scene.lightmap_bytes
+    key = id(data)
+    hit = _LIGHTMAP_CACHE.get(key)
+    if hit is not None and hit[0] is data:
+        return hit[1].copy()
+    img = Image.open(io.BytesIO(data)).convert('RGB')
+    img.load()
+    if len(_LIGHTMAP_CACHE) >= 4:
+        _LIGHTMAP_CACHE.clear()
+    _LIGHTMAP_CACHE[key] = (data, img)
+    return img.copy()
 
 
 def compose(scene, player, sprite, scale=1, debug=False,
@@ -228,7 +284,7 @@ def compose(scene, player, sprite, scale=1, debug=False,
     """Compose world actors and an optional port sprite, then crop the view."""
     import io
     from PIL import Image, ImageDraw
-    base = Image.open(io.BytesIO(scene.lightmap_bytes)).convert('RGB')
+    base = _lightmap_base(scene)
     if debug:
         draw = ImageDraw.Draw(base)
         for p in scene.placements:
