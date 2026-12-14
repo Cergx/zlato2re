@@ -1,0 +1,7 @@
+{
+  "title": "Panel+0x420 latch consumer NOT bound (Client census 50 hits are other classes' +0x420 fields; FUN_1203755c proves +0x420 string-ring on a different this); Client bonus writer FUN_1201f8b8 indexed +-1 on +0x198 found (Server analog still open)",
+  "date": "2026-12-14",
+  "sources": "runs/latch420-20261214/decomp.txt (cli_p CoreFieldRefs, control FUN_1201fab4, SUMMARY 282795 instr truncated=false); panel ctor FUN_120c6870 FUN_120c5fcc case9 store @0x120c5ffe",
+  "finding": "+0x420 hits (50): panel-relevant store is code9 case9 MOV [EBP+0x420],1 @0x120c5ffe (inside FUN_120c5fcc) only. Other non-ESP hits belong to different objects sharing offset: FUN_1203755c copies strings into this+idx*0x108+0x420 ring (count this+0xa50, shift-at-6) — a log/chat manager, NOT panel; FUN_1204cb68/FUN_120811c0/FUN_12081a8c/FUN_120c86b8/FUN_120c92f8 bases unverified/different classes. Panel layout around latch: +0x420 flag dword (code9), +0x424 mailbox quad {type,a,b,c} (FUN_120c7324 returns this+0x424), +0x29c/+0x5a4 state fields read by FUN_1204cb68 dispatcher driver. No panel-this reader of +0x420 located in census — latch consumer OPEN (maybe read via computed base panel+0x420 in unlisted form). Bonus +0x198 Client hits (110): writer FUN_1201f8b8 indexed ADD [EDI+EBX*4+0x198],+-1 (8 sites) = Client bonus-array adjuster; reader FUN_1201fab4 ADD EAX,[ESI+EBP*4+0x198]. Server getter-class analog writer remains unlocated (srv census negative disp/LEA forms)",
+  "status": "PROVEN_STATIC census; latch consumer + Server bonus writer OPEN"
+}
