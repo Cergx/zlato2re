@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1201e660 [ESP+0x3c] RESOLVED: hidden 2nd stack arg (int); snapshot builder passes 0 (PUSH 0 at 1205e201) so -0.75 term is zero in sheet context; formula constants complete (50 + 0.334*(stat0/2+2*skill24+1.5*stat) + weapon terms +20/+15 bonuses, clamp [0,90] via mod50/56)",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p runs runs/e660list-20261214 (ListingAt 1201e660 frame PUSHx4+SUB 0x24, MOV EDX,[ESP+0x3c] at 1201e82c converge, FMUL [0x12123e68]=-0.75; builder listing PUSH 0x0/PUSH ESI/CALL at 1205e201-204; XrefDump 6 callsites); Client.dll f32 e60(f64 mult), e68=-0.75, e6c=20.0, e70=15.0, e74=0.334, e78=1.5, e7c=50.0; decomp runs/e660list q2",
+  "finding": "Post-prologue [ESP+0x3c]=entry+8=arg2. Term=(arg2+sign-roundadj)*(-0.75) added before mod50 (classes3/4/5 -> mod56=0x38) and clamp[0,90]. Builder FUN_1205e0cc passes arg2=0 -> no effect on snapshot slot[0x18]. Other callers (1206d3a0,120c86b8,1201baa0x2,120661cc) arg2 values not dumped (window walk stuck at chunk boundary 1201bc7c) — semantics likely external penalty/bonus int, open. Supersedes '[ESP+0x3c] source open' in snapshot census",
+  "status": "PROVEN_STATIC (frame+builder). Other-caller arg2 OPEN"
+}
