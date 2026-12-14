@@ -61,7 +61,7 @@ FLOORS = {
     'test_gryn_two_instance_trade.py': 4,  # +1 terminal sell-back of 325
     'test_gryn_save_snapshot.py': 2,
     'test_container_diff.py': 10,
-    'test_gryn_first_entry_generation.py': 112,  # +1 P300 l4_1 anchor walk pin; +1 generated sell-back; +1 P166 Varuh l10_2 generated-only; +1 P724 smith1 l11_1 generated-only; +1 P617 silk l11_2 generated-only; +1 P318 bugs l12_1 generated-only; +1 P166 Varuh l19_4 generated-only; +2 P876/P696 l2_1 generated+saved; +1 P777 sister1 l11_1 generated-only; +1 P584 caravaner l6_2 generated-only; +1 P543 agent l14_1 generated-only; +1 P787 lekar5 l3_3 generated+saved; +1 P231 oldman l42 generated-only; +1 P654 second l3_3 generated-only
+    'test_gryn_first_entry_generation.py': 113,  # +1 P300 l4_1 anchor walk pin; +1 generated sell-back; +1 P166 Varuh l10_2 generated-only; +1 P724 smith1 l11_1 generated-only; +1 P617 silk l11_2 generated-only; +1 P318 bugs l12_1 generated-only; +1 P166 Varuh l19_4 generated-only; +2 P876/P696 l2_1 generated+saved; +1 P777 sister1 l11_1 generated-only; +1 P584 caravaner l6_2 generated-only; +1 P543 agent l14_1 generated-only; +1 P787 lekar5 l3_3 generated+saved; +1 P231 oldman l42 generated-only; +1 P654 second l3_3 generated-only; +1 P787 lekar5 l7_2 generated+saved
     # +1 p300l4 terminal generated+saved (custom d300.age script)
     # +1 p472l10 terminal generated-only (universal trader script)
     # +2 p517l13/p517l14 terminal generated-only (both P517 placements)

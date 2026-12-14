@@ -1,0 +1,7 @@
+{
+  "title": "Lekar5 second placement L0.P787_lekar5 (l7_2 (154,255), inv019_alchemist_trader) wired as merchant p787l72 (owner key 205, generated+save-derived): decode pin 24 rec/1357, snapshot instances 4; generated buy instance=9 ref=939 for 175, wallets 1000->825 / 642->817, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 3 (runs/trader-probe-20261214/probe4.py: l7_2 lekar5 TRADE via universal-traider reply 803+close, slot8 inputs; same batch qualified 9 more universal carriers); slot1 decode: load_person_inventory L7_2 unique (24 records, wallet 1357), load_trade_snapshot seller 1357 instances 4; generated level=10 seed=3 inv019 identical to p472l10/p787l33 (21 records, singleton instance9 ref939); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p787l72-checkpoint.json); test test_terminal_p787_l7_2_generated_and_saved OK",
+  "finding": "Registry now 67 merchants / 67 covered placements of 99 (32 uncovered). Round-3 qualified-but-unwired universal carriers: l42 Marvia (70,61) inv009, l42_1 Tipograf3 (79,63) inv020, l4_2_2 smith2 (28,48) inv008 (sub-level, parent .lvl fallback verified pattern), l5_2 citizen3 (156,139) inv019alch, l6_2 citizen1 (223,52) inv019jev, l6_2 monk1 (114,211) inv019alch, l7_2 richwoman5 (203,226) inv019jev, l9_1 monk1 (81,35) inv019alch, l9_2 caravaner2 (16,92) inv013",
+  "status": "PROVEN_OFFLINE (decode + snapshot + pipe pins green); walk pin not taken"
+}
