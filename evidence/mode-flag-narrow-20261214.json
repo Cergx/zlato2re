@@ -1,0 +1,7 @@
+{
+  "title": "Mode-flag consumer narrowed: FUN_14007fb0 (341 lines) has ZERO +0x18 refs; getters ca4c/bde0 dispatch via vtable slots (+0x18/+0x14/+0x28 calls); candidate slot6 0x14019780 = RET stub. Consumer still OPEN (deeper slot targets)",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs runs/dispref-20261214/q14007fb0 (341 lines, 0 hits for '0x18'), q1400ca4c (slot+0x18 call), q1400bde0 (slot+0x14 call), q14019780 (RET stub [[14019780,14019782]]); Server.dll vtable byte-reads 0x1408e484/0x1408e470/0x1408e4a8 slots 5/6/10",
+  "finding": "FUN_14007fb0 modifier evaluation does not read this+0x18 field (full-body grep 0). Getter FUN_1400ca4c: if param!=*(this+0x14) FUN_14007e20 cache-refresh; uVar2=(*(this vtable+0x18))(param,-1); then slot+0x28. FUN_1400bde0 analogous slot+0x14. Actor vtable slot6 candidates: 0x14019780=RET stub (e470), 0x1406b0ce misaligned (e484), 0x1401edc4 (e4a8 type2). Flag consumer likely inside slot target for the specific getter class [OPEN]",
+  "status": "PROVEN_STATIC negatives. Consumer OPEN"
+}
