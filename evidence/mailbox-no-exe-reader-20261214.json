@@ -1,0 +1,7 @@
+{
+  "title": "EXE has NO direct readers of Client mailbox +0x424 (FindDispRefs census: 6 hits, all stack-relative/unrelated) — Client->host command transfer must go through ClientAPI getter interface [OPEN]",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q424 (FindDispRefs 0x424 census=6: FUN_00414324 stack arrays x3, NO-FUNC stack, FUN_00428040 byte store)",
+  "finding": "No EXE instruction reads [reg+0x424] object mailbox fields. Transfer path candidates: ClientAPI vtable getter (DAT_121109a4+0x30 family seen Client-side) polled by EXE host-command dispatcher, or shared-memory queue object with different base offset. EXE type3 emitter + poller remains OPEN",
+  "status": "PROVEN_STATIC negative census"
+}
