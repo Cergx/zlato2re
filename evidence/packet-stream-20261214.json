@@ -1,0 +1,7 @@
+{
+  "title": "Pump packet stream bound: byte cursor (pos +0x200c, limit +0x2008, FUN_00412e6c read-byte, -1 EOF); producer writes into host-object stream (Client-side via host struct 0x46c200) — producer OPEN",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/cmdvt-20261214/qp (FUN_00412e6c [[00412e6c,00412e8f]]); pump FUN_00415e88 switch consumption pattern (type byte -> subtype byte -> payload reads FUN_00412e90/12ef8)",
+  "finding": "Stream reader: if pos+1<=limit: return buffer[pos++] else -1. Pump loop guard base+0x2124<base+0x2128 (pos<limit in pump frame). Case3 reads subtype then optional FUN_00412ef8 extra field for subtypes {8,9,10,11,12,14,1,2,15} before Server slot+0x3c forward. Buffer lives in EXE host object (struct passed as arg1 0x46c200 to both GetClientAPI/GetServerAPI at init) — producer candidates: Client.dll combat logic (has host ptr) or Server AI writing back. Enemy-AI decision code still untraced; stream format now bound for whoever writes it",
+  "status": "PROVEN_STATIC (reader). Producer OPEN"
+}
