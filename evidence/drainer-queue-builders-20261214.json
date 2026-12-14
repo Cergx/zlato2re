@@ -1,0 +1,7 @@
+{
+  "title": "Drainer FUN_004178b0 complete (44 lines) + queue ring: enqueue FUN_00417b08 sole live callers FUN_00416c84/FUN_00416e74 build ONLY type10 {10,2,0xec|0xed,name} structs; thunk 0x42ca26 dead; types 11-13 have NO live builder (dead/reserved, pump cases fed only by peer stream)",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs q4178b0 (complete), q417b08 (complete), q417b08call (COUNT=3), qdisp123b4 (count writers), q416c84 (65 lines head), q416e74 (230 head)",
+  "finding": "Drainer FUN_004178b0(this,recIdx,stream): if *(stream+0x2008)>0x1800 return; count=*(this+0x123b4); if 0 return; putByte(0x1e); loop stride 0x124 entries base this+0x91b4: owner=entry[0x120] filter ==recIdx||-1; emit entry[1] byte, entry[0] byte; mask=entry[0]: bit0 -> dwords entry[3],entry[4] (FUN_00412854); bit1 -> entry[5]; bit2 -> entry[2]; bit3 -> name string entry+0x1c (FUN_00412894); terminator 0xff. Enqueue FUN_00417b08 complete: count<0x7f && count<cap(+0x123b8): copy src[0..5] + 0x42 dwords (name 0x108B) + owner src[0x48] at entry+0x120; count+0x123b4++. Count writers census: FUN_00417b08 (+1), 0x417fac/0x4183fc NO-FUNC zero stores (ring clear in FUN_00417dbc), FUN_0041b560 zero. Builders: FUN_00416c84 stack struct local_250=10, f1=2, f3=0xed, name from *(this+0x91ac)+0x208; FUN_00416e74 server-start (230 lines) same family. No other enqueue path; thunk 0x42ca26 has zero callers (dead). Types 11/12/13 builders: NONE live [resolved-negative]",
+  "status": "PROVEN_STATIC"
+}
