@@ -1,0 +1,7 @@
+{
+  "title": "Panel+0x420 latch reader FOUND: FUN_120c86b8 gates on *(panel+0x420)==0 (called sole-direct by panel frame entry @0x1203ccbd); clearer FUN_120c92f8 writes +0x420=0 in panel reset block (zero direct callers, vtable/indirect)",
+  "date": "2026-12-14",
+  "sources": "runs/latch420-20261214/decomp.txt bundled bodies FUN_120c86b8/FUN_120c92f8; E8 caller census Client.dll (120c86b8<-[0x1203ccbd], 120c92f8<-none); runs/code9-20261214/q1203ccbd.c.txt fragment",
+  "finding": "FUN_120c86b8(panel this): gate at decomp line 97-98: if ((*(panel+0x41c)==0 || FUN_120c44d0(panel)!=0) && *(panel+0x420)==0) { ... FUN_1204c568(DAT_1211099c) checks, FUN_12034f30/FUN_12035168, else FUN_1202e308(&DAT_12111360, *(panel+0x588), *(panel+0x58c)) -> *(panel+0x418) ... } — code9 latch (+0x420=1) BLOCKS this path until cleared. Sole direct caller @0x1203ccbd = panel frame entry fragment (FUN_120c86b8 first call, then DAT_12110ef8 vcall+0x20, FUN_120cc260, stream/state checks). Clearer FUN_120c92f8(panel): zeroes packet fields +0x3c0..+0x3d4, +0x29c, +0x5a4, +0x5a8, byte +0x198=0, +0x598=1, +0x420=0 — panel reset/init block; zero E8 callers in Client.dll (vtable slot or indirect). Panel layout confirmed: +0x418 result, +0x41c flag, +0x420 latch, +0x424 mailbox quad (adjacent, distinct fields)",
+  "status": "PROVEN_STATIC latch reader+clearer; slot12 arming beyond latch OPEN"
+}
