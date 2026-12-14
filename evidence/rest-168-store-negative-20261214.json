@@ -1,0 +1,7 @@
+{
+  "title": "Rest path +0x168=0 store: NOT in setState FUN_140200d0, velocity setter FUN_1401fef8, or movement_action FUN_14017798 (all three bodies read this pass) — oracle offset-360 store site remains unlocated minor; rest-begin chain evidence otherwise stands",
+  "date": "2026-12-14",
+  "sources": "Passed srv_p3 runs: runs/setstate-20261214 (FUN_140200d0 67 lines: writes +0x16c state ptr, +0x5ac/+0x55c from state row, +0x594/+0x28, +0x5f4=param_1 state id; zero +0x168 writes), runs/rest1fef8-20261214 (FUN_1401fef8: float writes +0x584/+0x158/+0x588 only), runs/mvact-20261214 (movement_action_14017798 67 lines: zero +0x168 writes; AP-gate branch ring-clears + FUN_14015e64 gate selector call)",
+  "finding": "Supersedes the '+0x168 store inside setState path' attribution in evidence/rest-begin-chain-bound-20261214.json: setState writes state id to +0x5f4 (the field mirror FUN_140182f4 later copies to +0x24) but never touches +0x168. The oracle's offset-360 zero store must come from another rest-path callee (FUN_140173ec/FUN_1401f8ec/FUN_140182f4 bodies already read clean of +0x168; vtable+0x34 target class may differ per actor type). Bounded negative for the three named candidates; +0x168 writer OPEN minor, no port impact (port rest_advance is nominal-clock only)",
+  "status": "PROVEN_STATIC negatives (3 bodies); +0x168 site OPEN minor"
+}
