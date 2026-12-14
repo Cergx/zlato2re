@@ -1,0 +1,7 @@
+{
+  "title": "FUN_140358d4 bound as generic combat-event notifier: sets actor+0x508=EDX (pending code) then strlen-capped (0x104) message format (455-line body)",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs runs/dispref-20261214/qk3 (FUN_140358d4 [[140358d4,14036255]]), qk5 ListingAt at 14035f64 (MOV [ECX+0x508],EDX then strlen/strncpy-cap sequence)",
+  "finding": "Second +0x508 writer: generic path — caller-supplied event code in EDX stored to selected actor record+0x508, followed by message-string formatting (cap 0x103/0x104, same idiom as summon packet builder). Contrasts FUN_1402b6f8 use-item classifier (fixed codes 30-34 by item class). Event-code space caller-defined here",
+  "status": "PROVEN_STATIC (write+format idiom). Caller event-code mapping open"
+}
