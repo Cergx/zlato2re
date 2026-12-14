@@ -1,0 +1,7 @@
+{
+  "title": "Type3 writer census: literal push3->putByte in EXE = 0 hits; putByte-callers(30) x +0x11c-touchers(22) intersection = {FUN_0040f43c connect,type2; FUN_004110a4 chat type2->stream+0x23b0; FUN_00414f04 poller outbound; FUN_00415c20 type4} — no EXE type3 emitter; Client.dll direct stream write via ClientAPI objects is remaining candidate",
+  "date": "2026-12-14",
+  "sources": "Authoritative GoldenLand.exe PE byte-scan (push imm8/32 3 + CALL rel32 == 0x4133e0 over .text/.text1) + EXE runs q4133e0call (30 caller funcs), qdisp11c (22 funcs), q4110a4 (complete 75 lines)",
+  "finding": "Literal scan: 0 sites push 3 -> FUN_004133e0 (also 0 for putBytes 0x4133f0). Intersection census arbitrated: FUN_0040f43c = type2 connect; FUN_004110a4 complete: gate this+0x2134 in{3,4}, builds wide-string list (param+0x880 count, stride 0x88, FUN_00402b0c reinterp) -> putByte(2)+FUN_00412894 string into stream this+0x23b0 (chat) — not +0x11c; FUN_00414f04 poller stream rec+0x2658 outbound; FUN_00415c20 type4 known. No EXE function writes type3 to host+0x11c. Remaining hypothesis: in-process Client.dll writes pump stream via ClientAPI out[7..0xb] objects (FUN_120ca88c GetClientAPI) [OPEN — next passage]",
+  "status": "PROVEN_STATIC negative (EXE-local emitter absent)"
+}
