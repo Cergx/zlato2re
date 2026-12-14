@@ -1,0 +1,7 @@
+{
+  "title": "Selector2 single entry: FUN_140294a0 sole DATA ref ServerAPI vtable 0x14092ea0+0x3c; EXE FindDispRefs 0x3c CALLs = pump FUN_00415e88@0x4167fb (DAT_0046d830 ServerAPI, listing-verified) + FUN_0041069c@0x4107eb (DAT_0046d858 ClientAPI — refuted, different table); enemy commands must enter as type3 packets via Client dispatchers",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/dispref-20261214/q140294a0call (COUNT=1 DATA 0x14092edc); EXE runs qdisp3c (219 DISP, 2 CALL [reg+0x3c]), q41069c (complete 45 lines), q4167fb (ListingAt pump receiver DAT_0046d830)",
+  "finding": "FUN_140294a0 CallersOf = 1 DATA ref at 0x14092edc = ServerAPI vtable 0x14092ea0+0x3c. EXE census of CALL [reg+0x3c]: (1) pump FUN_00415e88 @0x4167fb receiver *DAT_0046d830 (ServerAPI) — case3 command forward, the ONLY selector2 entry; (2) FUN_0041069c @0x4107eb receiver *DAT_0046d858 (ClientAPI, different table): stream parse (FUN_00413018/FUN_0041304c record readers on param+0x11c), ClientAPI+0x50(&rec), two u16 FUN_00412ef8 reads -> ClientAPI+0x3c(rec,u1,u2) — secondary stream consumer, NOT selector2. Conclusion: enemy-AI orders enter Server exclusively as type3 mailbox packets forwarded by pump case3; branch candidates = 4 sibling Client dispatchers driven with enemy panel `this` [OPEN identity/activation]",
+  "status": "PROVEN_STATIC"
+}
