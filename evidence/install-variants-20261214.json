@@ -1,0 +1,7 @@
+{
+  "title": "Install variants: FUN_14057954 overwrites person+0xff0 block (0x47 dwords) vs FUN_14057a2c adds rec fields into person+0xff0.. (both gated person+0x14&2, person via DAT_14088dc4+0x2564)",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs runs/dispref-20261214/q14057954 (32 lines), q14057a2c (82 lines head); slots evidence/install-slots-20261214.json",
+  "finding": "FUN_14057954(this,key,rec): person=bitmap-resolve(DAT_14088dc4+0x2568/+0x256c, table+0x2564); if person && person+0x14&2: memcpy-like 0x47 dwords rec->person+0xff0 (full overwrite). FUN_14057a2c: same gate; person+0xff0+=rec[0], +0xff4+=rec[1], +0xff8+=rec[2], +0xffc+=rec[3], +0x1000+=rec[4], +0x1004+=rec[5] (additive delta; [4]/[5] order swapped vs copy). Pump case0xe=overwrite, case0xf=additive [INFERENCE mapping by slot order]",
+  "status": "PROVEN_STATIC"
+}
