@@ -1,0 +1,7 @@
+{
+  "title": "DAT_0046d858 identity join INCOMPLETE: sole EXE writer FUN_0042c870 only zeroes the global; assignment site untraced (init path open)",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/cmdvt-20261214/qx2 (XrefDump 0x46d858: 1 WRITE in FUN_0042c870, many READs), qx3 (FUN_0042c870 [[0042c870,..]] lines19/39: DAT_0046d858=0, DAT_0046d830=0)",
+  "finding": "FUN_0042c870 is a cleanup/null-init routine for both candidate globals (d858+d830). Real assignment (likely EXE startup storing GetServerAPI return) not found via xref census — may be struct-field copy or in unanalyzed region. FUN_0041069c remains candidate only; receiver-as-Server-API still unproven. Next step if pursued: startup/init chain listing walk from WinMain or GetProcAddress('GetServerAPI') callsite census in EXE",
+  "status": "OPEN (writer census complete, assignment untraced)"
+}
