@@ -6415,6 +6415,56 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'nearest=L62.P114_Volkodlak_Human@52,41 distance=6',
             choice='3')
 
+    def test_walk_gryn_l1_1_anchor_generated(self):
+        # Gryn (l1_2 (238,266)) via the fresh l1_1 anchor (partner
+        # entry L1_1_e_L1_2 (36,60)) and tg_exit_L1_2 (supported by
+        # WALK_DESTINATIONS); Gryn dialogue needs choose 2 then 1.
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'gryn-l1_1walk-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        script = '\n'.join([
+            'exit-select tg_exit_L1_2.scr 408 443',
+            'go L1_2.P388_Kojemyaka',
+            'open', 'choose 2', 'choose 1',
+            'trade-quote 106', 'trade-buy 106', 'trade-state',
+            'save ' + str(checkpoint), 'quit', '',
+        ])
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l1_1', '--x', '36', '--y', '60',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        history, _ = proc.communicate(script, timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertEqual(history.count(
+            'Bound generated Gryn ledger: revision=0 '
+            'merchant=L1_2.P388_Kojemyaka buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).'), 1)
+        self.assertIn(
+            'PORT_ONLY generated Gryn purchase: instance=106 ref=824 x1 '
+            'for 112.', history)
+        self.assertIn('Wallets: Hero 1000->888; Gryn 642->754.', history)
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        history2, _ = proc2.communicate('trade-state\nquit\n', timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('revision=1 merchant=L1_2.P388_Kojemyaka', history2)
+        self.assertIn('Hero owner=171 wallet=888', history2)
+        self.assertIn('Gryn owner=138 wallet=754', history2)
+        self.assertIn(
+            'seller wallet approximate (first generated 812 stack).',
+            history2)
+
     def test_walk_p74_l2_2_1_generated_anchor(self):
         # Piven inside the l2_2_1 fresh anchor itself (no hop);
         # slot1-rows trade reply 13632 is choose 2.
