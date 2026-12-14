@@ -1,0 +1,7 @@
+{
+  "title": "a04c delegates bound: 455c0=equip-by-class engine (types2-5, switch class0..0x1c+, skill23 gate), 44f80=wrapper for types7-8 (9 calls to 455c0), 44b20=type6 skill23-gated transfer, 447c8=type9 worn-swap classes 0xf/0x11",
+  "date": "2026-12-14",
+  "sources": "Verified headless runs runs/delegdec-20261214 (455c0 [[140455c0,140471ca]] 1042 lines, 44b20 [[14044b20,14044f7e]], 44f80 [[14044f80,140455bc]], 447c8 [[140447c8,14044b1d]])",
+  "finding": "Common gate in 455c0/44b20/447c8: skill23=FUN_1400cb64(world,person,0x17); if <10 and forbidden -> FUN_14025f84(glob,person,6,0xb1) refusal (msg cat6 id177). 455c0: switch on item class (0..0x1c+) with per-class container moves FUN_1404d2e0+FUN_1404d04c pairs (8x), 7 refusal sites. 447c8: item+8 in {0xf,0x11} only; owner bits12-23 swap 0x10000<->0x20000, 0x40000<->0x80000 (worn slot pairs). 44b20: d2e0/d04c moves + FUN_1404cd28(param_4,...,count+0xb0) add. 44f80: calls 455c0 9x (no other FUN calls) — equip-sequence wrapper, exact type7 vs 8 split open",
+  "status": "PROVEN_STATIC (structure). Per-class equip slot mapping inside 455c0 open"
+}
