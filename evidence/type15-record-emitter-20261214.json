@@ -1,0 +1,7 @@
+{
+  "title": "Type15 emitter FUN_00417a2c: putByte(0xf) + FUN_004128fc(mask-serialize rec vs zero baseline) + slot+0x30/0x34 bytes; disconnect FUN_0040fd90 emits type2 ('Client: Disconnecting from %s' gated host+0x2134 in {3,4}). Type3 producer still OPEN",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/dispref-20261214/q417a2c (FUN_00417a2c [[00417a2c,00417b04]] lines19-25), q40fd90 (FUN_0040fd90 [[0040fd90,0040fe65]] lines5-12, s_Client___Disconnecting_from__s_00481744)",
+  "finding": "FUN_00417a2c(param_1=rec15dwords,param_2=stream): zeroed local record; putByte(0xf); FUN_004128fc(stream,&zero,rec,1,&mask) full-record mask emit; FUN_0041286c(ServerAPI slot+0x30(rec[0])); FUN_0041286c(ServerAPI slot+0x34(rec[0])). FUN_0040fd90(): if *(host+0x2134) in {3,4}: log via DAT_0046d874 'Client: Disconnecting from %s'(host+0x2144); *(host+0x2248)=0; putByte(stackStream,2)",
+  "status": "PROVEN_STATIC. Type3 producer OPEN"
+}
