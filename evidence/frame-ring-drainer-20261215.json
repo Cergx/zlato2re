@@ -1,0 +1,7 @@
+{
+  "title": "Frame ring drainer FUN_00416854: two ServerAPI list channels into host rings — A: slot+0x40 person-list (0x3c stride) into ring host+0x9174 (cursor+0x917c mod +0x9178); B: slot+0xd8 FUN_1402c808 container list (0x28 stride) into ring host+0x9190 (cursor+0x9198 mod +0x9194); per-record counts at record+slot*0x10",
+  "date": "2026-12-15",
+  "sources": "Verified EXE run runs/dispref-20261214/q416854 (FUN_00416854 [[00416854,00416c82]] 160 lines); Server.dll vtable byte-read (+0xd8=0x1402c808); srv_p3 run q1402c808 (552 lines head: container grow FUN_14030b38, bitmap zero, actor resolve)",
+  "finding": "Each channel: fetch list via ServerAPI into staging, copy min(remaining, ring-space) segments with wrap (counter % ringcount), advance cursor+counts. Channel B container param_2=&local_844 (PTR_LAB_00482088 vtable) freed via DAT_00454810+8 after drain. Still not AI decision — data distribution rings feeding delta serializer FUN_00418d34",
+  "status": "PROVEN_STATIC"
+}
