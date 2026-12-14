@@ -125,4 +125,24 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--rest-hours', type=int, choices=REST_HOUR_CHOICES,
                         default=1, help='hours to project from the rest panel')
-    print(play_demo(rest_hours=parser.parse_args().rest_hours))
+    parser.add_argument('--sfx', action='store_true',
+                        help='play the first resolved battle sfx via DARE')
+    args = parser.parse_args()
+    demo = play_demo(rest_hours=args.rest_hours)
+    print(demo)
+    if args.sfx:
+        key = next((e['sfx'][0] for e in demo['battle_events'] if e['sfx']),
+                   None)
+        if key is None:
+            print('sfx: no resolved battle key')
+        else:
+            from replay.dare_audio import DareAudioBackend
+            from replay.pak_reader import Pak
+            backend = DareAudioBackend(
+                Pak(str(resolve_host_path('authoritative_zlato2') / 'Data'
+                        / 'sounds.pak')))
+            try:
+                backend.play_sample_ref(key)
+                print('sfx played:', key)
+            finally:
+                backend.close()

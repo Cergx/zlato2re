@@ -1,0 +1,7 @@
+{
+  "title": "Battle events -> audible consumption proven headless: scenario_demo --sfx plays first resolved battle key via DareAudioBackend.play_sample_ref (sounds\\persons\\hero\\attack_sounds\\hand\\1.wav, no exception, clean close)",
+  "date": "2026-12-14",
+  "sources": "replay/scenario_demo.py --sfx flag (first non-empty battle_events sfx -> DareAudioBackend.play_sample_ref, finally close); live run 2026-12-14: python replay/scenario_demo.py --sfx -> 'sfx played: sounds\\persons\\hero\\attack_sounds\\hand\\1.wav' exit clean in ~1.6s total; backend replay/dare_audio.py SampleLoad route (work-tree dare.dll identity-checked in ctor)",
+  "finding": "End-to-end chain now exercised: play_weapon_chain session -> simulate_battle -> presentation_events -> combat_sfx_keys (sounds.pak) -> DARE Sample playback of packaged hero attack WAV. This is the first AUDIBLE-path consumer of the combat event surface; audibility itself is not asserted (backend success = handle/channel obtained via measured Sample route, per dare_audio docstring). Tk battle panel trigger remains the open viewer step — no dead Tk wiring added",
+  "status": "PROVEN_LIVE invocation (handle/code path); audibility not asserted"
+}
