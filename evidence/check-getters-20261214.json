@@ -1,0 +1,7 @@
+{
+  "title": "8b78 compare getters bound: c458=AP value, ca4c=defense%, bde0=accuracy%, c0ac=(carried weight, capacity) pair — check0x18 = overloaded predicate (weight>capacity)",
+  "date": "2026-12-14",
+  "sources": "Port replay/alt_factor.py:306 (ca4c defense percent), :337 (bde0 accuracy percent), :558-569 (c458 AP + overload term), replay/hero_card.py:293, replay/prob_100.py; verified srv_p3 run runs/physresdec-20261214/q3 (FUN_1400c0ac [[1400c0ac,1400c1fa]])",
+  "finding": "FUN_1400c0ac outs: param_2 = settings-gated weight (vcall+0x3c rounded, or flat 13 when DAT_1407fb5c+0x8c set); param_3 = capacity = round619c(mod30(d678*20+d610*20+level) * (skill6>4?dbc0:1) * (flags&0x2000&&!settings?dbd0:1)) clamp[1,9999] (e92c twin shape). 8b78 check0x18 returns out1>out2 = overloaded. Checks 0xb/0xe-f/0x16-17 compare AP/defense/accuracy between mode0/mode1 (this+0x18 flag)",
+  "status": "PROVEN_STATIC + PROVEN_OFFLINE (port binds)"
+}
