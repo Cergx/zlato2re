@@ -1,0 +1,7 @@
+{
+  "title": "855 modified-axe join OPEN: retained fixtures lack item324 modifier-row values (only count=2/base112 in summaries); formula structure proven by synthetic emulation (34 cases) + 280 live join, numeric 855 decomposition unverifiable from retained data",
+  "date": "2026-12-14",
+  "sources": "runs/20261210T164910Z-gryn-live-container/live-join.json (item324 mods=2 base112; screen_prices [855,280]; widget266 dwords = UI record not item record), purchase-before.json (no 855/record rows), runs/20261210T161559Z-client-trade-quote/emulation-first.json (34 synthetic cases pass)",
+  "finding": "Implied pre-seller price for 855 at f=2.5 (TRADE0): ROUND(f*P)=855 -> P=342 (vs base112, +230 over 2 modifier rows via price=ROUND(price+rowVal*catF*typeF) stride 0x14). Row values/templates absent from retained fixtures — decomposition not verifiable offline [OPEN: needs live record dump or synthetic row inputs from probe_quote rows]",
+  "status": "OPEN (data absent). Formula PROVEN_STATIC"
+}
