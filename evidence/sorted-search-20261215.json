@@ -1,0 +1,7 @@
+{
+  "title": "Sorted-array search FUN_120034d0(list,key,outIdx*): {count+0,entries+4 stride8 key/value}; count>4 binary search, else linear; hit *out=idx return1, miss *out=0 return0",
+  "date": "2026-12-15",
+  "sources": "Verified cli_p run runs/dispref-20261214/q120034d0 (FUN_120034d0 [[120034d0,120035af]] lines3-40)",
+  "finding": "FUN_120034d0(this,param_1=key,param_2=outIdx): entries=*(this+4), count=*(uint*)this; NULL entries -> *out=0 return0; count>4: binary search lo=0,hi=count-1, mid entry key at *(entries+mid*8), compare (key-midKey)<0; hit stores mid index; count<=4 linear tail (lines40+ not read). Entries sorted ascending by key, value at +4 (read via FUN_12003a1c *(entries)+4)",
+  "status": "PROVEN_STATIC head (40/54 lines)"
+}
