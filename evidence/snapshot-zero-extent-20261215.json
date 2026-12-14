@@ -1,0 +1,7 @@
+{
+  "title": "Snapshot miss-zero extent: FUN_1201b034 zeroes this+0x50..+0x168 = exactly 0x47 dwords, mirroring hit copy loop",
+  "date": "2026-12-15",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1201b034 lines38-88",
+  "finding": "FUN_1201b034 miss branch writes 0 to *(this+0x50),+0x54,...,+0x168 contiguous (0x47 dwords: (0x168-0x50)/4+1=71=0x47), matching hit-side copy count 0x47 from record to this+0x50. Block end +0x16c exclusive",
+  "status": "PROVEN_STATIC complete"
+}
