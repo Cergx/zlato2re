@@ -1,0 +1,7 @@
+{
+  "title": "Direct queue writer FUN_00412498: builds 0x42-dword struct at this+0x4b408+idx*0x108 (name<=0x103), bypassing FUN_00417b08; gated type0x1f emit on DAT_00469a08+0x714c stream when *(host+0x7144)==2 (2 strings + FUN_00419338(host,0x81))",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q412498 (FUN_00412498 [[00412498,004126ef]] lines80-104)",
+  "finding": "FUN_00412498(this,bytes,name): copies 0x42-dword block (incl strncpy name cap 0x103) into this+0x4b408 array stride 0x108; if DAT_00469a08!=0 && *(DAT_00469a08+0x7144)==2: putByte(0x1f) on (DAT_00469a08+0x714c), writeString(this+idx*0x108+0x4300c), writeString(structDwords+1), FUN_00419338(host,0x81). Second queue-write path besides FUN_00417b08 ring push — types11/12/13 may use direct writes [INFERENCE]",
+  "status": "PROVEN_STATIC"
+}
