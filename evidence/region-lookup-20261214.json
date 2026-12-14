@@ -1,0 +1,7 @@
+{
+  "title": "Region lookup FUN_1404bf8c(this,key): FUN_14004f14(this+0xc, key, &out) keyed-table get; caller FUN_140499ac scans returned region objects",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/dispref-20261214/q1404bf8c (FUN_1404bf8c [[1404bf8c,1404bfb4]] 9 lines); caller context evidence/anchor-lookup-20261214.json",
+  "finding": "FUN_1404bf8c delegates to FUN_14004f14(manager+0xc, key, &stackOut): keyed hash/table lookup (person+0x109c spawn key -> region object). Decompiler shows both branches return 0 (out-param/register artifact [INFERENCE]); caller FUN_140499ac treats nonzero region as object table {count+0x10, array+0xc, bitmap+0x14}",
+  "status": "PROVEN_STATIC (head); out-param detail [INFERENCE]"
+}
