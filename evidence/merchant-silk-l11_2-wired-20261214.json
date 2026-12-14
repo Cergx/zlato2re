@@ -1,0 +1,7 @@
+{
+  "title": "SilkManufacturer L3.P617_SilkManufacturer (l11_2 (61,161), inv020_caster_trader) wired as merchant p617l112 (owner key 194, generated-only): headless probe TRADE via universal-traider reply 803+close; terminal buy instance=12 ref=766 for 750, wallets 1000->250 / 642->1392, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Census + headless probe: evidence/merchant-varuh-l10_2-wired-20261214.json (runs/trader-probe-20261214/probe2.py: l11_2 silk TRADE via reply 803, slot8 inputs); save-decode refusal pinned ('0 L11_2 chunks'); generated stock level=10 seed=3 inv020: 72 records, first 812 stack 642; quote scan of singletons 7..37 this session (cheapest instance=12 ref=766 unit 750); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p617l112-checkpoint.json); test test_terminal_p617_l11_2_generated_only OK",
+  "finding": "Registry now 56 merchants / 56 covered placements of 99 (43 uncovered). Silk wired generated-only: direct-start at l11_2 (61,161), bound ledger seller_wallet=642, buy Hero 1000->250 merchant 642->1392, checkpoint saves/resumes owner=194. Remaining qualified-but-unwired from the Dec14 probe: l12_1 L3_3.P318_Bugs_Trader (36,170) inv019, l19_4 L50.P166_Varuh (19,50) inv009 d166-custom",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken (l11_2 is not a walk destination)"
+}
