@@ -24,6 +24,7 @@ flowchart LR
 
 | Link | Binding | Evidence |
 |---|---|---|
+| Second pump | FUN_004100ec ParseServerMessage cases 1..0x20 (Server->Client, ClientAPI receivers); case0xf=FUN_0041069c | parse-server-message-map-20261214 |
 | Pump cases | FUN_00415e88 host+0x11c stream, full case table | pump-branch-table-20261214 |
 | Emitters | types 2/4/5/7/8/0xf/0x12/0x1f/0x20/29/30 | delta-*/api-slot*-20261214 |
 | Type3 producer | mailbox FUN_120c7358, 39 sites / 20 Client fns | type3-producers-20261214 |
