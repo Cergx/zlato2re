@@ -11,6 +11,25 @@ Corrected static model (evidence/enemy-ai-arming-closed-20261214.json):
    (FUN_1402b228 gate == 0, or selector FUN_1402b518 result > 2) or
    overwrites +0xf54: selector 0 -> 0x100, 1 -> 0x40, 2 -> 0x80.
 3. CAST branch is separate: +0xf54 = 0x200 directly (0x14019c12).
+   Gate: spell count (+0xec8) > 0, not silenced (FUN_14016b94:
+   any effect record == 0x49 at actor+0x110c stride 0x14), and the
+   cooldown roll FUN_14006288(+0x6b8) passes (Bernoulli(p) over CRT
+   rand()/32767, clamped: p<=0 never, p>1 always; constants at
+   .data 0x1408d7c4/c8/cc = 1/32767, 1.0, 0.0). Spell picker
+   FUN_1401a878: unaffordable spells (cost1 > +0x1500 or cost2 >
+   +0x1504, costs via FUN_14009768/FUN_14009918) and AoE-danger
+   spells (ally within range band, range +0x114 [+5 if flags+0x10c
+   &8]) are excluded; uniform RNG pick over survivors
+   (FUN_140061e4: lo + ROUND((hi-lo+0.99999)*rand()/32767)).
+   Debit inline in resolver: +0x1500 -= cost1, +0x1504 -= cost2
+   (clamped at 0). The AoE-danger scan itself (world actor
+   enumeration + FUN_14016998 distance) is not ported; the model
+   takes per-spell danger flags as input.
+   FUN_1402b228 (d598 keep gate (a)) = actor key present in the
+   world table (records +0x1cf4 / bitmap +0x1cf8 / count +0x1cfc);
+   absent -> keep RNG mask. Selector FUN_1402b518 returns record
+   field +0x264 (0 when absent). Which keep sub-branch a given
+   actor takes remains live-only (table is runtime-built).
 
 Live trace runs/mask-source-live/live-short: every +0xf54 write on
 Ilon came from the RNG store 0x14019d24, alternating 0x40/0x100, and
@@ -71,3 +90,50 @@ def arm_enemy_attack(masks, rng: random.Random, b228_ok: bool,
     final, overridden = d598_resolve(picked, b228_ok, selector)
     return {'pick_index': index, 'pick_mask': picked,
             'final_mask': final, 'overridden': overridden}
+
+
+# --- Cast branch (resolver head, FUN_14019b84 cast arm) ---
+
+SILENCE_EFFECT_ID = 0x49
+
+
+def is_silenced(effect_ids) -> bool:
+    """FUN_14016b94: any effect record id == 0x49 blocks casting."""
+    return any(int(effect) == SILENCE_EFFECT_ID for effect in effect_ids)
+
+
+def chance_roll(p: float, rng: random.Random) -> bool:
+    """FUN_14006288(p): Bernoulli over rand()/32767, clamped."""
+    if p <= 0.0:
+        return False
+    if p > 1.0:
+        return True
+    return rng.random() < p
+
+
+def cast_gate(spell_count: int, silenced: bool, cooldown_ok: bool) -> bool:
+    """Resolver cast-arm preconditions: spells known, not silenced,
+    cooldown roll passed. (The +0x698 sub-branch only changes how
+    the cooldown value is derived; both paths end at this gate.)"""
+    return spell_count > 0 and not silenced and cooldown_ok
+
+
+def pick_cast_spell(spells, pool_primary: int, pool_secondary: int,
+                    rng: random.Random):
+    """FUN_1401a878 picker core.
+
+    ``spells`` is a sequence of (cost_primary, cost_secondary,
+    aoe_danger). Unaffordable and AoE-danger spells are excluded;
+    the pick is uniform over survivors (FUN_140061e4 semantics).
+    Returns (index, cost_primary, cost_secondary) or None when no
+    spell survives (native return -1).
+    """
+    candidates = [i for i, (cost1, cost2, danger) in enumerate(spells)
+                  if not danger
+                  and pool_primary >= cost1
+                  and pool_secondary >= cost2]
+    if not candidates:
+        return None
+    index = candidates[rng.randrange(len(candidates))]
+    cost1, cost2, _danger = spells[index]
+    return index, cost1, cost2
