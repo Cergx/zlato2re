@@ -1,0 +1,7 @@
+{
+  "title": "Trade price layers consolidated: Client FUN_1206e8d0 quote (value*(0.75+0.0025*cond), 0x14 modifier rows, floor 1/3, skill18 factor 2.5-0.1*skill modes, addon bits) + Server a04c case1 acceptance roll + coin move as separate class-0x19 item transaction [INFERENCE for coin leg]",
+  "date": "2026-12-14",
+  "sources": "runs/20261210T161559Z-client-trade-quote/outcome.md (Capstone+Unicorn probe of Client.dll 0x1206e8d0, 34/34 cases); Server FUN_14048518/a04c binds (evidence/a04c-callers-20261214.json, evidence/buy-payment-location-20261214.json); port replay/trade_price.py specials.scr coefficient layer",
+  "finding": "Three distinct mechanisms, previously recorded separately, now joined: (1) displayed quote computed client-side by 0x1206e8d0 from instance row (+0x10 value,+0xb4 condition,+0xb0 amount, +0x78/+0x7c modifier rows stride 0x14) — probed end-to-end offline; (2) specials.scr value/time coefficients feed modifier-row amounts (port trade_price.py); (3) Server a04c type1 gates acceptance by skill18-based Bernoulli roll and awards exp, with no money movement in its body — coin leg must be a separate money-item (class 0x19) transaction issued by trade UI [INFERENCE, not directly observed]. Live Gryn-panel join (displayed price vs row fields) remains the discriminating observation per 2026-12-10 outcome",
+  "status": "PROVEN_OFFLINE (quote probe) + INFERENCE (coin leg). Live panel join open"
+}
