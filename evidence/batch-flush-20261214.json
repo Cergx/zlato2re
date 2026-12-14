@@ -1,0 +1,7 @@
+{
+  "title": "Batch flush FUN_004135a8: double-buffer commit (pending +0x44/+0x204c -> active +0x2054/+0x405c) gated by cursors +0x30<+0x3c or pending!=0; flag +0x2045 early-out via FUN_004148f0",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q4135a8 (FUN_004135a8 [[004135a8,00413a02]] lines3-45); caller FUN_00415d14 tail",
+  "finding": "FUN_004135a8(host): if *(host+0x2045)!=0 {*host=1; FUN_004148f0(host+0x14); return} (busy/skip path); deliver if cursor pair +0x30<+0x3c OR (+0x405c==0 && +0x204c!=0); copy pending bytes host+0x44 -> host+0x2054 (len +0x204c), clear pending, set active len +0x405c. Stream double-buffer between frame-tick assembly (FUN_00415d14 stack stream) and pump consumption",
+  "status": "PROVEN_STATIC (head); delivery loop tail OPEN"
+}
