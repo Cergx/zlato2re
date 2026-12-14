@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1400fccc bound as nearby-free-cell placement search: 8-neighbor spiral via FUN_1400fb6c, anchor walk via FUN_140029dc, fallback to original anchor; used by summon spawn in FUN_1404f980",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/summondec-20261214 (FUN_1400fccc [[1400fccc,1400ff25]] full body)",
+  "finding": "Zeroes visited bitmap (this+0x14, size this+0xc); FUN_140025ac seed check on (this+0x44 grid, param_3,param_4); tries offsets (-1,0),(0,-1),(1,0),(0,1),(1,1),(1,-1),(-1,1),(-1,-1) through FUN_1400fb6c(this,anchor_rec,x,y,out,dx,dy); first success writes (out,out2) to param_1[0..1]; all fail -> FUN_140029dc(grid,&anchor) advances anchor, loop; anchor exhausted -> returns original (param_3,param_4). param_2+0x20:=-1 set at entry (spawn owner marker). Generic placement (summons/drops), not summon-specific",
+  "status": "PROVEN_STATIC"
+}
