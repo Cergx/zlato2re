@@ -1,0 +1,7 @@
+{
+  "title": "Keyed-store lookup FUN_00408684(this,key,outIdx,flag): FUN_00408524 hash->bucket[1], chain walk at this+0xc (node+4=key,node+8=next), match returns node+index else 0",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q408684 (FUN_00408684 [[00408684,004086e2]] 26 lines); ctor evidence/clientapi-slot30-getbykey-20261214.json",
+  "finding": "FUN_00408684: bucket=FUN_00408524(this,key,param_3); if bucket: head=*(this+0xc + bucket[1]*4); walk: if node+4==key {if outIdx *outIdx=index; return node}; node=node+8 next; miss: *outIdx=0, return 0. Hash-chained map core behind slot+0x30 get-by-key (keys 0xdb/0xdc = host values 219/220)",
+  "status": "PROVEN_STATIC"
+}
