@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1405241c bound as summon spawn-packet builder: fills 10x0x118 string struct from globals + (x,y,variant) params + 8-dword stamp, installs via FUN_1404307c into 0x578-stride actor slot table",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/summondec-20261214/q2 (FUN_1405241c [[1405241c,14052823]], 190 lines)",
+  "finding": "Packet local_ac0: ten 0x118-byte string buffers filled by _strncpy from DAT_1408c854/DAT_1408dfb8 globals (template-name driven), magic fields local_8a0=2, local_784=4, local_8a4/8a8=-1; params stored at +0x124/+0x128/+0x12c (pos x/y + variant from 4f980 call); param_5 stamp tuple 8 dwords copied at +0x558. Install: FUN_1404307c(base+0x2794 + idx*0x578, &packet) — actor records stride 0x578 in DAT_14088dc4 table region. Called from FUN_1404f980 summon cases 0x4a-4d with template strings",
+  "status": "PROVEN_STATIC (structure). Packet field semantics beyond x/y/variant/stamp open"
+}
