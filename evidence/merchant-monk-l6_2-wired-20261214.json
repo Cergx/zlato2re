@@ -1,0 +1,7 @@
+{
+  "title": "Monk1 L0.P648_monk1 (l6_2 (114,211), inv019_alchemist_trader) wired as merchant p648l62 (owner key 211, generated-only): headless probe TRADE via universal-traider reply 803+close; terminal buy instance=9 ref=939 for 175, wallets 1000->825 / 642->817, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 3: evidence/merchant-citizen1-l6_2-wired-20261214.json (runs/trader-probe-20261214/probe4.py: l6_2 monk1 TRADE via reply 803, slot8 inputs); save-decode refusal pinned ('save carries 0 L6_2 chunks, expected one'); generated stock level=10 seed=3 inv019 identical to p472l10 (21 records, singleton instance9 ref939); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p648l62-checkpoint.json); test test_terminal_p648_l6_2_generated_only OK",
+  "finding": "Registry now 73 merchants / 73 covered placements of 99 (26 uncovered). Monk wired generated-only. Round-3 qualified-but-unwired: l7_2 richwoman5 (203,226) inv019jev, l9_1 monk1 second placement (81,35) inv019alch, l9_2 caravaner2 (16,92) inv013",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken"
+}
