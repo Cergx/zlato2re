@@ -566,6 +566,13 @@ def person_frame(pak, res_name, anim=None, cell=None):
     # runtime would be silently ignored.
     anim = PERSON_ANIM if anim is None else anim
     cell = PERSON_CELL if cell is None else cell
+    from pak_reader import Pak as _Pak
+    cacheable = isinstance(pak, _Pak)
+    ckey = (id(pak), res_name, anim, cell) if cacheable else None
+    if cacheable:
+        hit = _PERSON_FRAME_CACHE.get(ckey)
+        if hit is not None and hit[0] is pak:
+            return hit[1].copy() if hit[1] is not None else None
     back = chr(92)
     key = ('persons' + back + res_name + back + 'animation' + back
            + anim + '.csx')
@@ -594,8 +601,15 @@ def person_frame(pak, res_name, anim=None, cell=None):
                 continue
             pal = c.palette[v]
             px[x, y] = (pal[2], pal[1], pal[0], 255 - pal[3])
+    if cacheable:
+        if len(_PERSON_FRAME_CACHE) >= 64:
+            _PERSON_FRAME_CACHE.clear()
+        _PERSON_FRAME_CACHE[ckey] = (pak, im)
+        return im.copy()
     return im
 
+
+_PERSON_FRAME_CACHE = {}
 
 _SCENE_CACHE = {}
 
