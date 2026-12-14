@@ -1,0 +1,7 @@
+{
+  "title": "Server API slot+0x58 (FUN_14025cf4) bound: change-notify getter for actor field +0x268 (shadow +0x26c sync, out-param, returns changed flag)",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/dispref-20261214/qj4 (FUN_14025cf4 [[14025cf4,14025dbd]]); vtable byte-read slot+0x58=0x14025cf4; EXE poller FUN_00414f04 packet 0x1a consumption",
+  "finding": "Resolve actor via this+0x1cf4 bitmap registry; if record+0x268 != +0x26c: +0x26c:=+0x268, *param_2:=+0x268, return 1 else 0. Poller emits type 0x1a + actor index byte on change. Field +0x268 semantic name open (state/action value with shadow-copy dirty detection)",
+  "status": "PROVEN_STATIC. Field name OPEN"
+}
