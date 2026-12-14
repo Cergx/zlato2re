@@ -1,0 +1,7 @@
+{
+  "title": "GetClientAPI FUN_120ca88c(host,outTable): zero 0x16 slots, fill fn-ptrs [1]=120c9cc0 [2]=120ca0d0 [3]=120ca210 [4]=120ca75c [5]=120cbd3c [0xc..0x15]; copies host fields to globals (DAT_121109a4=*(host+0x14)); out[6]=mailbox DAT_12110f28, [7..0xb] obj ptrs; *(host+8)=DAT_1210fd04+0x4740",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q120ca88c (GetClientAPI [[120ca88c,120caabd]] lines6-87); refs run q121109a4 (sole writer GetClientAPI)",
+  "finding": "Flat dispatch table (not vtable): slots are bare function pointers written by factory into EXE-supplied buffer (DAT_0046d820 block). Mailbox object DAT_12110f28 exported at table[6] (d838); ClientAPI self-object DAT_121109a4=*(hostBlock+0x14). EXE poller of table[6]+0x424 still OPEN (no EXE [reg+0x424] readers); likely Client-side FUN_120c2fb0 (heavy DAT_121109a4 reader) drives conversion [INFERENCE]",
+  "status": "PROVEN_STATIC factory. Poller OPEN"
+}
