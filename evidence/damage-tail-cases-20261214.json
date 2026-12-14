@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1404f980 case structure complete: 0x30 LIFE-pool preview, 0x31 EP write-back, 0x47 dispell clears statuses, 0x48 map-walker global, 0x4a-4d summons spawn; caseD_0 immunity roll (physical: defense%*0.5, magic: immunity%) then resist application",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/dmgapp-20261214 lines95-260; Server.dll f64 0x140922c0=0.5, f32 0x140922dc=0.0; port replay/effect_rows.py (0x30/0x31 modeled, summons+status tail noted unmodeled)",
+  "finding": "Summon cases 0x4a-4d (IDSPEC_SUMMON_*): template strings SUMMONED_L0_M59_Demishadow/M60_Beast/M32_Winged_Demon02/M10_Violia, spawn via FUN_1400fccc(DAT_14088da8, template, record+0x5b0, +0x604, +0x608) + FUN_1405241c with FUN_140061e4(0,7) variant roll and param_4 ms stamp decomposed (/0x5a0,/0x3c). caseD_0: gate param_3[2]&0x80 -> return 0; if row flags&0x400==0: threshold dStack = 0.0 default | defense%(FUN_1400ca4c)*0.5 for kinds 0x21-23 | immunity% (ccb8..d000) for 0x24-29; roll FUN_140061e4(0,100) < dStack -> return 1 negated. Then application switch (evidence/resist-application-20261214.json). Case 0x47 (IDSPEC_DISPELL): status count record+0x14f4:=0 + FUN_1400e020. Case 0x48 (IDSPEC_MAP_WALKER): global *(DAT_1407fb70+0x8c):=1",
+  "status": "PROVEN_STATIC (structure). Summon spawn internals (fccc/5241c) open"
+}
