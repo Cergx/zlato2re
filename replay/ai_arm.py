@@ -295,3 +295,46 @@ def resolve_enemy_cast(*, spells, pool_ep: int, pool_ap: int, intel: int,
         result['life_damage_out'] = out
         result['target_life_after'] = target_life - out
     return result
+
+
+# --- Flee branch (FUN_1401d690) and tick override (FUN_14019acc) ---
+
+def flee_action(*, gate_ok: bool, target_pos, target_key,
+                weapon_record164=None, weapon_selector_id=-1,
+                weapon_getter_record=None, weapon_key_present=True):
+    """FUN_1401d690 contained decision (None when the +0x5f4 gate fails).
+
+    Native order: clear +0x63c/+0x638, ring-clear the action queue,
+    FUN_1401bb70 move-away toward the target fields (+0x18/+0x1c),
+    mask +0xf54 = MASK_FLEE (0x20), FUN_14054ff0 lookup for the
+    kind-1 enqueue, +0x2990 = 0, target key to +0x2660.  The weapon
+    code is computed through the contained lookup when
+    ``weapon_record164`` is bound, else None (unbound stage, as in
+    arm_enemy_attack).  ``target_pos``/``target_key`` are the
+    caller's decoded *(param_1+0x18/+0x1c) and *(param_1+4).
+    """
+    if not gate_ok:
+        return None
+    code = None
+    if weapon_record164 is not None:
+        code = _weapon_code_lookup(MASK_FLEE, weapon_record164,
+                                   weapon_selector_id,
+                                   weapon_getter_record,
+                                   weapon_key_present)
+    return {'mask': MASK_FLEE, 'move_target': target_pos,
+            'target_key': target_key, 'weapon_code': code,
+            'enqueue': 1}
+
+
+def tick_override(ap: int, dest, path_ok: bool) -> dict:
+    """FUN_14019acc contained decision.
+
+    AP > 3 with a path (FUN_1400ff28 over the stored current->
+    destination bracket) enqueues the move (FUN_1401d4b4) and keeps
+    AP; AP <= 3, or path failure, zeroes +0x1504 (end turn).  The
+    destination itself (FUN_1401ae8c hate-list pick, else (0, 0))
+    is a caller world input.
+    """
+    if ap > 3 and path_ok:
+        return {'action': 'move', 'dest': dest, 'ap_after': ap}
+    return {'action': 'end_turn', 'dest': None, 'ap_after': 0}

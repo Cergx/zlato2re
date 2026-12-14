@@ -15,12 +15,13 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
     if entry not in sys.path:
         sys.path.insert(0, entry)
 
-from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_MELEE,
-                           MASK_RANGED, MASK_SPECIAL, arm_enemy_attack,
-                           cast_gate, chance_roll, d598_resolve,
-                           is_silenced, octile_range_distance,
-                           pick_cast_spell, resolve_enemy_cast,
-                           rng_weapon_pick, spell_dangerous)
+from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_FLEE,
+                           MASK_MELEE, MASK_RANGED, MASK_SPECIAL,
+                           arm_enemy_attack, cast_gate, chance_roll,
+                           d598_resolve, flee_action, is_silenced,
+                           octile_range_distance, pick_cast_spell,
+                           resolve_enemy_cast, rng_weapon_pick,
+                           spell_dangerous, tick_override)
 from replay.combat_sim import presentation_events, simulate_battle
 
 
@@ -89,6 +90,37 @@ class AiArmTest(unittest.TestCase):
         self.assertEqual(arm['pick_mask'], MASK_MELEE)
         self.assertEqual(arm['final_mask'], MASK_RANGED)
         self.assertTrue(arm['overridden'])
+
+
+class FleeTickTest(unittest.TestCase):
+    def test_flee_gate_blocks(self):
+        self.assertIsNone(flee_action(gate_ok=False, target_pos=(1, 2),
+                                      target_key=9))
+
+    def test_flee_unbound_weapon_code(self):
+        got = flee_action(gate_ok=True, target_pos=(3, 4), target_key=9)
+        self.assertEqual(got['mask'], MASK_FLEE)
+        self.assertEqual(got['move_target'], (3, 4))
+        self.assertEqual(got['target_key'], 9)
+        self.assertIsNone(got['weapon_code'])
+
+    def test_flee_bound_weapon_code_absent_order(self):
+        # Masked 0x20 absent-key order: 0x80000 bit first -> 11.
+        got = flee_action(gate_ok=True, target_pos=(0, 0), target_key=1,
+                          weapon_record164=0xF0000, weapon_selector_id=7,
+                          weapon_getter_record=(3, 0),
+                          weapon_key_present=False)
+        self.assertEqual(got['weapon_code'], 11)
+
+    def test_tick_override_branches(self):
+        self.assertEqual(tick_override(4, (5, 6), True),
+                         {'action': 'move', 'dest': (5, 6),
+                          'ap_after': 4})
+        self.assertEqual(tick_override(3, (5, 6), True)['action'],
+                         'end_turn')
+        self.assertEqual(tick_override(9, (5, 6), False),
+                         {'action': 'end_turn', 'dest': None,
+                          'ap_after': 0})
 
 
 class AiArmScenarioTest(unittest.TestCase):
