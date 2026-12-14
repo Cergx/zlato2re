@@ -1,0 +1,7 @@
+{
+  "title": "Pump slots: +0x5c FUN_14026510 pair-setter actor+0x220/+0x224; +0x68 FUN_1403089c forwarder to buy FUN_14048518; +0x64 FUN_1402ded8 large trade handler (546 lines; calls buy x2, region FUN_1404bf8c x8, FUN_1404dd6c x7, skill FUN_1400cb64 x2)",
+  "date": "2026-12-14",
+  "sources": "Server.dll vtable byte-reads (+0x5c=0x14026510,+0x64=0x1402ded8,+0x68=0x1403089c); verified srv_p3 runs runs/dispref-20261214/q14026510 (18 lines), q1403089c (8 lines), q1402ded8 (546 lines, call census)",
+  "finding": "FUN_14026510(this,idx,v1,v2): bitmap-resolve; actor+0x220:=v1; actor+0x224:=v2 (pump case0x10). FUN_1403089c(a,b,c)=FUN_14048518(DAT_14088df8,a,b,c) buy forwarder (pump case0x11). FUN_1402ded8(idx,args) 546-line handler (pump case0x12): buy calls + region lookups + FUN_1404dd6c + skill calc cb64 — trade/exchange executor [INFERENCE role]",
+  "status": "PROVEN_STATIC (heads/census)"
+}
