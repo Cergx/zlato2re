@@ -1,0 +1,7 @@
+{
+  "title": "Pump branch table (FUN_00415e88 switch): 6={4B,slot+b8,slot+bc if in+0x2cc==0} 7={slot+b8,4B token==in+0x10 ->slot+c8} 8={u16len+bytes->slot+e8} 9={u16len+bytes->slot+ec} 10={slot+a4} 0xb={byte->slot+a0} 0xc={byte->slot+98} 0xd={byte->slot+9c} 0xe={FUN_004176f8->slot+8c} 0xf={FUN_00417800->slot+90} 0x10={byte,word->slot+5c} 0x11={byte,word,word->slot+68} 0x12={byte,2word,2dword->slot+64} 0x13={FUN_0041b4a4}",
+  "date": "2026-12-14",
+  "sources": "Verified EXE dump runs/cmdvt-20261214/q00415e88 lines39-142 (full switch); slot targets evidence/pump-slots-5c-64-68-20261214.json, evidence/install-slots-20261214.json, evidence/pump-state-forward-20261214.json, evidence/api-setter-slots-20261214.json",
+  "finding": "Decimal/hex mixed switch on stream byte (host+0x11c): case6 reads 4 bytes then slot+0xb8 (+0xbc gated in_stack+0x2cc==0); case7 slot+0xb8 then 4-byte token compare vs in+0x10 -> slot+0xc8 (200); case8/9 length-prefixed byte strings (u16 via FUN_00412ec4) to stack buffers -> slots +0xe8/+0xec (only if len!=0); cases10-0x13 as previously bound. Default: FUN_00416c84+return (tick emit)",
+  "status": "PROVEN_STATIC (branch shapes; slot+0xb8/+0xbc/+0xc8/+0xe8/+0xec targets OPEN)"
+}
