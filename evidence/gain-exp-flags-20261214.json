@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1400dfe8 = person flags getter (record+0xf8); FUN_140520e0 = gain_experience(person,amount): exp+=amount (*1.07 if flags&0x10), event 0xbb, level-up bonus roll p=1-min(1,lvl/12)",
+  "date": "2026-12-14",
+  "sources": "Verified headless runs runs/xpdec-20261214 (dfe8 [[1400dfe8,1400e005]], 520e0 [[140520e0,14052419]]); Server.dll f32 0x1409253c=1.0, 0x14092540=1/12, 0x14092544=1.07; exp field +0x70 matches snapshot census",
+  "finding": "dfe8: ensure-selected then return record+0xf8 flags (bit0x100 used by a04c haggle cap/XP30, bit0x10 = exp-bonus flag here). 520e0: amount*=1.07 if settings+0x8c && flags&0x10; old=FUN_1400cbc0(level); record+0x70+=amount; FUN_140528d8(0xbb) notify; if level rose and person type(+0x14&0x3e)==2 and +0x5a8==1: roll FUN_14006288(1-min(1,oldlvl/12)). In a04c case1 successful buy awards gain_exp(10, or 30 if flags&0x100) when settings+0x8c!=0",
+  "status": "PROVEN_STATIC (decomp+constants). +0x5a8 selector semantics (1 roll / 2 other) partial"
+}
