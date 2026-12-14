@@ -1,0 +1,7 @@
+{
+  "title": "Marvia civil2 second placement L0.P570_Marvia_civil2 (l1_2_2 (39,51), inv013_barman, generic barman dialogue) wired as merchant p570l122 (owner key 221, generated-only): headless probe TRADE via reply 9895+close; slot1 save-derived refuses 'not uniquely carried' (pinned); generated buy instance=9 ref=413 for 187 + schema-33 resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 5: evidence/merchant-p114-l19_2-wired-20261214.json (runs/trader-probe-20261214/probe6.py slava-seeded: l1_2_2 Marvia TRADE via reply 9895 on slot8 inputs); slot1 load_trade_snapshot REFUSES 'not uniquely carried' (pinned); generated stock level=10 seed=3 inv013 identical to p696l21 (20 records, sole singleton instance9 ref413); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p570l122-checkpoint.json, committed: none); test test_terminal_p570_l1_2_2_generated_only OK",
+  "finding": "Registry now 83 merchants / 83 covered placements of 99 (16 uncovered). Marvia second placement wired generated-only (first placement p570l42 l42 both differs in stem/level). Round-5 qualified-but-unwired: P74 Piven l2_2_1 (134,58) inv013 TRADE via 13628, P88 Ra_Town_Jeveler l3_1_2 (53,40) inv019jev TRADE via 13382",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken"
+}
