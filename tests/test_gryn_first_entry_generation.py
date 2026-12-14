@@ -6397,6 +6397,24 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'nearest=L50.P166_Varuh@19,50 distance=6',
             choice='2')
 
+    def test_walk_p114_l19_2_generated_chained(self):
+        # Volkodlak_Human (l19_2 (52,41)) via the fresh l19 anchor and
+        # tg_exit_L19_2; the destination entry origin is blocked and
+        # the arrival adjustment lands at offset (+7,-8); custom d114
+        # trade reply is choose 3.
+        self._walk_anchor_run(
+            'l19', 186, 98, ['exit-select tg_exit_L19_2.scr 2252 784'],
+            'p114l192', '52 41', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L62.P114_Volkodlak_Human buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=413 x1 for 187.',
+            'Wallets: Hero 1000->813; merchant 642->829.',
+            'p114l192-walk-checkpoint.json', 813, 829, 220, 'merchant',
+            'nearest=L62.P114_Volkodlak_Human@52,41 distance=6',
+            choice='3')
+
     def test_walk_p74_l2_2_1_generated_anchor(self):
         # Piven inside the l2_2_1 fresh anchor itself (no hop);
         # slot1-rows trade reply 13632 is choose 2.

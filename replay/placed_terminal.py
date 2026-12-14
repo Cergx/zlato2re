@@ -173,6 +173,7 @@ WALK_EDGE_DESTINATIONS = {
     ('l12_3', 'tg_exit_L12_2_2.scr', 'l12_2_2'),
     ('l42', 'tg_exit_L42_1.scr', 'l42_1'),
     ('l19', 'tg_exit_L19_4.scr', 'l19_4'),
+    ('l19', 'tg_exit_L19_2.scr', 'l19_2'),
 }
 
 
@@ -1971,9 +1972,33 @@ class PlacedTerminalSession(PlacedSession):
                                  entry['x'] * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
                                  entry['y'] * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
             if live_player.blocked(live_player.x, live_player.y):
-                raise PlacedSessionRefused(
-                    'resumed entry %s has a blocked/out-of-frame debug footprint'
-                    % entry['name'])
+                # Mirror the exit-select arrival adjustment: first unblocked
+                # anchor cell in Chebyshev rings up to 12 cells (native spawn
+                # applies a nearby-cell adjustment; deterministic order).
+                placed = None
+                for dist in range(1, 13):
+                    for dy in range(-dist, dist + 1):
+                        for dx in range(-dist, dist + 1):
+                            if max(abs(dx), abs(dy)) != dist:
+                                continue
+                            cx = (entry['x'] + dx) * PERSON_UNIT[0] \
+                                + PERSON_UNIT[0] // 2
+                            cy = (entry['y'] + dy) * PERSON_UNIT[1] \
+                                + PERSON_UNIT[1] // 2
+                            if not live_player.blocked(cx, cy):
+                                placed = (cx, cy)
+                                break
+                        if placed is not None:
+                            break
+                    if placed is not None:
+                        break
+                if placed is None:
+                    raise PlacedSessionRefused(
+                        'resumed entry %s has a blocked/out-of-frame debug footprint'
+                        % entry['name'])
+                # Validation only: the resumed walker is restored from the
+                # checkpoint XY by the loader, and walk_start must stay the
+                # exact entry centre for checkpoint origin equality.
         packaged = None
         if entry is None and origin_level not in self.WALK_ANCHORS:
             from walk_admission import producer_rows
