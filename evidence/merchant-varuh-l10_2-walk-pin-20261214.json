@@ -1,0 +1,7 @@
+{
+  "title": "Varuh l10_2 walk pin: l10_1 anchor (210,125) -> exit-select tg_exit_L10_2.scr 2538 374 -> go 278 269 (arrival distance=3, 254 steps) -> choose 1 -> buy instance=59 ref=436 for 562 -> schema-34 walk checkpoint save+resume (owner=192, nearest distance=3)",
+  "date": "2026-12-14",
+  "sources": "Direct-start wiring: evidence/merchant-varuh-l10_2-wired-20261214.json; walk probe in-session (runs/trader-probe-20261214/p166-walk-probe.log: Arrived speaker=L50.P166_Varuh@278,269 steps=254 nearest distance=3; buy 562; Saved 17183 bytes) + resume probe (Hero 438 / merchant 192 wallet 1204, distance=3); test test_walk_p166_l10_2_generated OK (mirror of test_walk_p448_l10_2_generated over same edge/pixel)",
+  "finding": "Varuh is now reachable end-to-end in walk mode from the l10_1 fresh anchor through the exact tg_exit_L10_2 edge, with schema-34 walk checkpoint round-trip. Remaining walk-pin candidates among Dec14 wirings: l2_1 pair + P589 (edge l2_2_1 tg_exit_L2_1.scr 294 844), P74 anchor-internal (l2_2_1 fresh anchor start), l11_1 smith1/sister1 (l11_1 anchor chain), l11_2 silk (via l11_1 tg_exit_L11_2.scr 2548 0), l12_1 bugs (l12_1 anchor start), l3_3 pair (blocked: no configured l3_1 source save for the edge), l7_2 richwoman/lekar5 (l7_2 anchor start per p716l7 pattern)",
+  "status": "PROVEN_OFFLINE (walk pipe + resume pin green)"
+}

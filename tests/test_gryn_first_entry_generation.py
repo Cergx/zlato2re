@@ -6730,6 +6730,59 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('nearest=L0.P448_Life_Potion_Trader@256,252 '
                       'distance=6', history2)
 
+    def test_walk_p166_l10_2_generated(self):
+        # Varuh (l10_2 (278,269)) over the same l10_1 anchor edge:
+        # tg_exit_L10_2 (mask pixel 2538,374) into l10_2, go 278 269
+        # (arrival distance=3), universal-traider choose 1.
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'p166l10-walk-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        script = '\n'.join([
+            'exit-select tg_exit_L10_2.scr 2538 374',
+            'go 278 269', 'open', 'choose 1',
+            'trade-quote 59', 'trade-buy 59',
+            'save ' + str(checkpoint), 'quit', '',
+        ])
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l10_1', '--x', '210', '--y', '125',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p166l10'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate(script, timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L50.P166_Varuh buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).', history)
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=59 '
+            'ref=436 x1 for 562.', history)
+        self.assertIn('Wallets: Hero 1000->438; merchant 642->1204.',
+                      history)
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history2, _ = proc2.communicate('trade-state\nstatus\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('revision=1 merchant=L50.P166_Varuh', history2)
+        self.assertIn('Hero owner=171 wallet=438', history2)
+        self.assertIn('merchant owner=192 wallet=1204', history2)
+        self.assertIn('nearest=L50.P166_Varuh@278,269 distance=3',
+                      history2)
+
     def test_walk_p725_l10_1_1_generated(self):
         # Walk arm into a sub-area without its own .lvl: l10_1 anchor ->
         # tg_exit_L10_1_1 (mask pixel 338,1711); parent geometry/lightmap
