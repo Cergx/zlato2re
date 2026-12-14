@@ -1,0 +1,7 @@
+{
+  "title": "Actor tick FUN_14027494 (243 lines) issues NO attacks: call census has no calculator FUN_14055c58 / attack FUN_1401bbcc — attacks enter only via command dispatcher (pump case3); AI decision remains Client/EXE-side [OPEN]",
+  "date": "2026-12-15",
+  "sources": "Verified srv_p3 run runs/dispref-20261214/q14027494 (FUN_14027494 [[14027494,14027cef]] call census: 1404bf8c x3, 1404c2d0 x3, 14053644, 14048160, 1400cb64, 1402b228, 1405c088/8c/b80c/b6c4)",
+  "finding": "Tick duties remain: death-loot (state13), cleanup (state15), notify copy, IDENTIFY checks, region lookups. Enemy decision logic not in Server tick; candidates narrow to Client.dll command emission (mailbox quad FUN_120c7358 producers) or EXE direct queue writers (types11-13 builders)",
+  "status": "PROVEN_STATIC negative census. AI decision OPEN"
+}
