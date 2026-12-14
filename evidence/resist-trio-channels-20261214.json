@@ -1,0 +1,7 @@
+{
+  "title": "Resist-trio slot channels bound by modifier id space: [0x1f]=mod3 resist_poison, [0x20]=mod5 resist_fire, [0x21]=mod4 resist_cold (skill names 20/22/25 still open)",
+  "date": "2026-12-14",
+  "sources": "Singles formulas evidence/snapshot-singles-20261214.json (cc8c K20M3, ce0c K22M5, cd4c K25M4); builder slot map runs/builderdec-20261214; port replay/hero_card.py _BONUS_FIELDS (3 resist_poison, 4 resist_cold, 5 resist_fire) with id-space identity proven at mod29 AC/33-35 damage/22-23 pool max",
+  "finding": "b1c4 modifier ids share the worn-effect id space (mod34=damage_crushing in f5e0, mod29=armor_class, mod22/23=life/energy max ceilings). Trio slots therefore are the poison/fire/cold resist display channels: base=round(skillK + worn resist bonus). Skill identities 20/22/25 not named (hero.scr lists only 18 creation skills in unknown id order; skill20 also feeds LIFE regen per replay/life_regen.py — dual role noted, unresolved). Closes channel-name part of evidence/resist-trio-names-blocked-20261214.json; skill-name part stands",
+  "status": "PROVEN_OFFLINE (id-space identity). Skill names OPEN"
+}
