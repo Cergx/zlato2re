@@ -1,0 +1,7 @@
+{
+  "title": "FUN_120c2fb0 REFUTED as mailbox poller: input/identity handler (gate param2+0x14&0x3e==2, compares mailbox-obj fields +0x6a0..0x6ac, ClientAPI slot+0x30(0xdb/0xdc) calls); no +0x424 mailbox-quad reads in 192 lines",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q120c2fb0 (FUN_120c2fb0 [[120c2fb0,120c33d5]] lines5-171 grep 0x424/12110f28)",
+  "finding": "FUN_120c2fb0(this,p1,param_2): if param_2==0 || (param_2+0x14 &0x3e)!=2 return; identity = FUN_120c54dc(this) vs DAT_12110f28+0x6a0/6a4/6a8/6ac chain; repeated (*DAT_121109a4+0x30)(0xdb)/(0xdc) virtual calls (key/action codes 219/220 [INFERENCE]). Mailbox quad +0x424 never read here",
+  "status": "PROVEN_STATIC refutation (pollers role)"
+}
