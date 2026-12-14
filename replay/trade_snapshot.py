@@ -236,6 +236,10 @@ P448L9_MERCHANT_PERSON_ID = 'L0.P448_Life_Potion_Trader'
 P448L9_MERCHANT_POSITION = (168, 32)
 P448L9_INVENTORY_REFERENCE = 'inv019_jeveler'
 P448L9_SELLER_OWNER_KEY = 169
+P448L92_MERCHANT_PERSON_ID = 'L0.P448_Life_Potion_Trader'
+P448L92_MERCHANT_POSITION = (140, 226)
+P448L92_INVENTORY_REFERENCE = 'inv009_armor_trader'
+P448L92_SELLER_OWNER_KEY = 227
 P655L9_MERCHANT_PERSON_ID = 'L0.P655_weapontraides1'
 P655L9_MERCHANT_POSITION = (67, 224)
 P655L9_INVENTORY_REFERENCE = 'inv008_weapon_trader'
@@ -618,6 +622,11 @@ MERCHANT_REGISTRY = {
                'inventory_reference': P448L9_INVENTORY_REFERENCE,
                'seller_owner_key': P448L9_SELLER_OWNER_KEY,
                'chunk': 'L9_1', 'level': 'l9_1'},
+    'p448l92': {'person_id': P448L92_MERCHANT_PERSON_ID,
+                'position': P448L92_MERCHANT_POSITION,
+                'inventory_reference': P448L92_INVENTORY_REFERENCE,
+                'seller_owner_key': P448L92_SELLER_OWNER_KEY,
+                'chunk': 'L9_2', 'level': 'l9_2'},
     'p655l9': {'person_id': P655L9_MERCHANT_PERSON_ID,
                'position': P655L9_MERCHANT_POSITION,
                'inventory_reference': P655L9_INVENTORY_REFERENCE,

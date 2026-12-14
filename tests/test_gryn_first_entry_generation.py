@@ -2573,6 +2573,58 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Hero owner=171 wallet=900', history2)
         self.assertIn('merchant owner=169 wallet=707', history2)
 
+    def test_terminal_p448_l9_2_mid_dialogue_trade(self):
+        # Mid-dialogue PassToTradePanel: reply 4871 opens page 5252 with
+        # the trade request but no close; the farewell (2426) closes after.
+        # The preview-time bind must make quote/buy work on the open page.
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'p448l92-generated-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        script = '\n'.join([
+            'choose 2',
+            'trade-quote 59',
+            'trade-buy 59',
+            'choose 1',
+            'save ' + str(checkpoint), 'quit', '',
+        ])
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--level', 'l9_2', '--x', '140', '--y', '226',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p448l92'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate(script, timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn('Page 5252 (L0.P448_Life_Potion_Trader)', history)
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P448_Life_Potion_Trader buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).', history)
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=59 '
+            'ref=436 x1 for 562.', history)
+        self.assertIn('Wallets: Hero 1000->438; merchant 642->1204.',
+                      history)
+        self.assertTrue(checkpoint.exists())
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history2, _ = proc2.communicate('trade-state\nquit\n',
+                                        timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('Hero owner=171 wallet=438', history2)
+        self.assertIn('merchant owner=227 wallet=1204', history2)
+
     def test_terminal_p655_l9_2_generated_only(self):
         # Generated-only placement: no configured save carries the
         # L9_2 chunk, so the save-derived arm refuses honestly.

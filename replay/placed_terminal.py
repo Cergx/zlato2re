@@ -251,8 +251,21 @@ class PlacedTerminalSession(PlacedSession):
         pristine = (self.view is None and self.closed_view is None
                    and not self.resumed)
         if not pristine:
-            if (self.view is not None or self.closed_view is None
-                    or self.trade_preview is None):
+            # A mid-dialogue PassToTradePanel page (native: the panel opens
+            # before the farewell close) binds the same way when its own
+            # current preview names this exact merchant capture.
+            preview_open = (self.view is not None
+                            and self.closed_view is None
+                            and self.trade_preview is not None
+                            and self.trade_preview.get('person_id')
+                            == snapshot.merchant_person_id
+                            and tuple(self.trade_preview.get('position') or ())
+                            == snapshot.merchant_position
+                            and self.trade_preview.get('inventory_reference')
+                            == snapshot.inventory_reference)
+            if ((self.view is not None and not preview_open)
+                    or (self.view is None and (self.closed_view is None
+                                               or self.trade_preview is None))):
                 raise PlacedSessionRefused(
                     'trade snapshot binds only before session input or at a '
                     'closed Gryn trade boundary with a current preview')
@@ -785,6 +798,29 @@ class PlacedTerminalSession(PlacedSession):
                        row['direction'], row['target']))
         stream.write('\n'.join(lines) + '\n')
 
+    def _print_trade_auto_bind(self, stream):
+        """Report a hook bind/refusal from the latest preview publication."""
+        if getattr(self, 'trade_auto_bound', False):
+            self.trade_auto_bound = False
+            generated = 'generated_first_entry' in dict(
+                self.trade_market.provenance)
+            print('Bound %s %s ledger: revision=%d merchant=%s '
+                  'buyer_wallet=%d seller_wallet=%d%s.'
+                  % (('generated' if generated else 'captured'),
+                     'Gryn' if self.trade_market.merchant_person_id
+                     == TRADE_MERCHANT_PERSON_ID else 'merchant',
+                     self.trade_market.revision,
+                     self.trade_market.merchant_person_id,
+                     self.trade_market.buyer.money,
+                     self.trade_market.seller.money,
+                     ' (seller wallet approximate)' if generated else ''),
+                  file=stream)
+        elif getattr(self, 'trade_auto_bind_refusal', None):
+            print('Trade auto-bind refused: %s; captured ledger not '
+                  'bound.' % self.trade_auto_bind_refusal, file=stream)
+            self.trade_auto_bind_refusal = None
+
+
     def _print_reply_result(self, result, stream):
         """One consumer completion authority for raw-key and ordinal replies."""
         if result is None:
@@ -809,30 +845,19 @@ class PlacedTerminalSession(PlacedSession):
                 except (OSError, ValueError, KeyError, TypeError) as exc:
                     print('Trade preview failed after the close: %s' % exc,
                           file=stream)
-            if getattr(self, 'trade_auto_bound', False):
-                self.trade_auto_bound = False
-                generated = 'generated_first_entry' in dict(
-                    self.trade_market.provenance)
-                print('Bound %s %s ledger: revision=%d merchant=%s '
-                      'buyer_wallet=%d seller_wallet=%d%s.'
-                      % (('generated' if generated else 'captured'),
-                         'Gryn' if self.trade_market.merchant_person_id
-                         == TRADE_MERCHANT_PERSON_ID else 'merchant',
-                         self.trade_market.revision,
-                         self.trade_market.merchant_person_id,
-                         self.trade_market.buyer.money,
-                         self.trade_market.seller.money,
-                         ' (seller wallet approximate)' if generated else ''),
-                      file=stream)
-            elif getattr(self, 'trade_auto_bind_refusal', None):
-                print('Trade auto-bind refused: %s; captured ledger not '
-                      'bound.' % self.trade_auto_bind_refusal, file=stream)
-                self.trade_auto_bind_refusal = None
+            self._print_trade_auto_bind(stream)
         elif self.view is None:
             print('Closed without a page (%s); the shared delivery is '
                   'retired.' % result.get('kind'), file=stream)
         else:
             self._print_page(stream)
+            if self.trade_preview is not None:
+                try:
+                    self.print_trade_preview(stream, self.trade_preview)
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    print('Trade preview failed after the page: %s' % exc,
+                          file=stream)
+            self._print_trade_auto_bind(stream)
 
     def print_speakers(self, stream):
         rows = self.speaker_rows()

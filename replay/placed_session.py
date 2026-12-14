@@ -3097,6 +3097,8 @@ class PlacedSession:
             # An entry page may carry the native per-tick roster or ally-order
             # effect, so its effects commit with the publication.
             committed, requests = self._effects_after(candidate)
+            preview = (self._trade_preview(candidate)
+                       if candidate.get('trade_panel_requested') else None)
             view = self._publish(candidate)
             self.committed = committed
             self.quest_requests = requests
@@ -3106,10 +3108,15 @@ class PlacedSession:
             self.policy_result = policy_result
             self.view = view
             self.closed_view = None
+            self.trade_preview = preview
+            self._after_trade_preview_published()
             return self.view
+        preview = (self._trade_preview(candidate)
+                   if candidate.get('trade_panel_requested') else None)
         self.view = self._publish(candidate)
         self.closed_view = None
-        self.trade_preview = None
+        self.trade_preview = preview
+        self._after_trade_preview_published()
         return self.view
 
     def select_ordinal(self, token):
@@ -3188,8 +3195,7 @@ class PlacedSession:
         calculated = (self._prepare_calculated_close(candidate, requests)
                       if candidate.get('kind') == 'placed_close' else None)
         preview = (self._trade_preview(candidate)
-                   if candidate.get('kind') == 'placed_close'
-                   and candidate.get('trade_panel_requested') else None)
+                   if candidate.get('trade_panel_requested') else None)
         if candidate.get('kind') == 'placed_close':
             self._retire()
             self.view = None
@@ -3198,7 +3204,8 @@ class PlacedSession:
             self._after_trade_preview_published()
         else:
             self.view = self._publish(candidate)
-            self.trade_preview = None
+            self.trade_preview = preview
+            self._after_trade_preview_published()
         self.committed = committed
         self.quest_requests = requests
         self.hero_owner = owner
