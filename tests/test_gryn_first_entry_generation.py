@@ -6200,6 +6200,38 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p696l21-walk-checkpoint.json', 813, 829, 198, 'merchant',
             'nearest=L0.P696_citizen9@264,197 distance=6')
 
+    def test_walk_p589_l2_1_generated_chained(self):
+        # Kor_AferistFriend (l2_1 (149,126)) via the l2_2_1 anchor
+        # chain; custom d589 trade reply is choose 3.
+        self._walk_anchor_run(
+            'l2_2_1', 110, 85, ['exit-select tg_exit_L2_1.scr 294 844'],
+            'p589l21', '149 126', 12,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L2.P589_Kor_AferistFriend buyer_wallet=1000 '
+            'seller_wallet=607 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=12 '
+            'ref=1 x1 for 100.',
+            'Wallets: Hero 1000->900; merchant 607->707.',
+            'p589l21-walk-checkpoint.json', 900, 707, 216, 'merchant',
+            'nearest=L2.P589_Kor_AferistFriend@149,126 distance=6',
+            choice='3')
+
+    def test_walk_p74_l2_2_1_generated_anchor(self):
+        # Piven inside the l2_2_1 fresh anchor itself (no hop);
+        # slot1-rows trade reply 13632 is choose 2.
+        self._walk_anchor_run(
+            'l2_2_1', 110, 85, [],
+            'p74l221', '134 58', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L2_2.P74_Piven buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=413 x1 for 187.',
+            'Wallets: Hero 1000->813; merchant 642->829.',
+            'p74l221-walk-checkpoint.json', 813, 829, 222, 'merchant',
+            'nearest=L2_2.P74_Piven@134,58 distance=3',
+            choice='2')
+
     def test_walk_p725l11_l11_2_generated_chained(self):
         # l11_1 fresh anchor -> tg_exit_L11_2 (2548,0) into l11_2.
         self._walk_anchor_run(

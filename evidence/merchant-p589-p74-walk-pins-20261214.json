@@ -1,0 +1,7 @@
+{
+  "title": "Walk pins for Kor_AferistFriend (l2_1 chained, choose 3, buy 100, owner 216) + Piven (l2_2_1 anchor-internal, choose 2, buy 187, owner 222): schema-34 walk checkpoint round-trips over the l2_2_1 anchor",
+  "date": "2026-12-14",
+  "sources": "Direct-start wiring: evidence/merchant-p589-l2_1-wired-20261214.json + evidence/merchant-p74-l2_2_1-wired-20261214.json; walk probes in-session (runs/trader-probe-20261214/p589-walk.log: Arrived steps=122 distance=6 buy 100 Saved 33052B committed none; p74-walk.log: Arrived steps=33 distance=3 buy 187 Saved 4486B) over tg_exit_L2_1.scr 294 844 (P589) / anchor-internal (P74); tests test_walk_p589_l2_1_generated_chained + test_walk_p74_l2_2_1_generated_anchor OK via _walk_anchor_run",
+  "finding": "All four l2_1/l2_2_1 Dec14 merchants (Old_wizard, citizen9, Kor_AferistFriend, Piven) are now walk-reachable end-to-end from the l2_2_1 fresh anchor with schema-34 round-trips. Remaining walk-pin candidates: smith1/sister1 (l11_1 anchor), silk (l11_1->l11_2 chain), bugs (l12_1 anchor), richwoman+lekar5-l7_2 (l7_2 anchor)",
+  "status": "PROVEN_OFFLINE (walk pipe + resume pins green)"
+}
