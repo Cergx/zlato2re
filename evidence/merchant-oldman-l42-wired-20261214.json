@@ -1,0 +1,7 @@
+{
+  "title": "Old_Man L42.P231_Old_Man (l42 (102,43), inv019_jeveler) wired as merchant p231l42 (owner key 203, generated-only): headless probe TRADE via universal-traider reply 803+close; terminal buy instance=12 ref=1 for 100, wallets 1000->900 / 607->707, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 2: evidence/merchant-l2_1-pair-wired-20261214.json (runs/trader-probe-20261214/probe3.py: l42 Old_Man TRADE via reply 803, slot8 inputs); save-decode refusal pinned ('save carries 0 L42 chunks, expected one'); generated stock level=10 seed=3 inv019_jeveler identical to p318l121 (116 records, wallet binds instance2 812x607); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p231l42-checkpoint.json); test test_terminal_p231_l42_generated_only OK",
+  "finding": "Registry now 65 merchants / 65 covered placements of 99 (34 uncovered). Old_Man wired generated-only. Last round-2 qualified candidate: l3_3 P654 second placement (190,265) inv019_jeveler — same person_id+chunk L3_3 as wired p654 (191,342); save-decode uniqueness for this placement must be probed before wiring (skill trap)",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken (l42 is not a walk destination)"
+}
