@@ -1,0 +1,7 @@
+{
+  "title": "DAT_12111360 trio refuted as type3 writers: FUN_1202f8a4 = segment appender (stride 0x14 {x1,y1,x2,y2,color}, cap 0x5db, camera +0x9590/+0x95bc), FUN_1202f928/1202fa98 = arc tessellators (fcos/fsin 5deg steps); ClientAPI slots [0xe]/[0xf]/[0x10] expose EXE draw primitives — type3 writer NOT in ClientAPI",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p runs q1202f8a4 (complete 19), q1202f928 (25), q1202fa98 (40); slot binds evidence/clientapi-slots-complete-20261214.json",
+  "finding": "FUN_1202f8a4(this,p1..p5) complete: if *(int*)this>0x5db return; base=this+count*0x14+4: [0]=param_5(color), [+4]=(p1-*(this+0x9590))+*(this+0x95bc), [+8]=(p2-*(this+0x9594))+*(this+0x95c0), [+0xc]=(p3-camX)+offX, [+0x10]=(p4-camY)+offY; count++. FUN_1202f928: arc fan iVar3=5..0x168 step5: (ROUND(cos*r+p1), ROUND(sin*r*f+p2)) segments via FUN_1202f8a4 + closing segment. FUN_1202fa98: arc-range [param_4..param_5] step5deg similarly with f-variants by param_7. Conclusion: all 16 ClientAPI slots now sampled — none emits pump type3; writer must be EXE-side bulk (putBytes/memcpy) or direct stream-struct writes [OPEN — next: FindDispRefs 0x2008 write-pos census in EXE]",
+  "status": "PROVEN_STATIC complete (trio); type3 writer OPEN"
+}
