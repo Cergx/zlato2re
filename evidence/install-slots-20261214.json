@@ -1,0 +1,7 @@
+{
+  "title": "Install slots: +0x8c FUN_1402b9f4->FUN_14057954(manager,key,rec), +0x90 FUN_1402ba9c->FUN_14057a2c; +0x50 FUN_14030a90 returns actor+0x394 (spawn-record out-ptr for FUN_004176f8 deserializer)",
+  "date": "2026-12-14",
+  "sources": "Server.dll vtable byte-reads (+0x8c=0x1402b9f4,+0x90=0x1402ba9c,+0x50=0x14030a90); verified srv_p3 runs runs/dispref-20261214/q1402b9f4/q1402ba9c (18 lines each), q14030a90 (6 lines)",
+  "finding": "FUN_1402b9f4/FUN_1402ba9c: bitmap(this+0x1cf8/+0x1cfc)-resolve actor key **(this+0x1cf4+idx*4), delegate FUN_14057954 / FUN_14057a2c (DAT_14088e00,key,recStruct) — two record-install variants (pump cases 0xe/0xf). FUN_14030a90(this,idx) returns *(this+0x1cf4+idx*4)+0x394 unchecked — sub-record pointer filled by EXE deserializer FUN_004176f8 in spawn-confirm",
+  "status": "PROVEN_STATIC"
+}
