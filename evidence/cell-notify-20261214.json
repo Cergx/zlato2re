@@ -1,0 +1,7 @@
+{
+  "title": "Cell notify FUN_14020ee8(person,cell): refreshes +0x170=cell+0x190,+0x174=cell+0x214,+0x178/+0x164 from person+0x5e0 cell record, +0x5e4=3000,+0x5e8=10000, mirrors +0x5c4/+0x5c8, vtable slot+0x34 callback",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/dispref-20261214/q14020ee8 (FUN_14020ee8 [[14020ee8,14020f55]] 18 lines); caller FUN_14017a1c installer",
+  "finding": "FUN_14020ee8(this,cell): derives position-state fields from cell record (param cell and mirror cell person+0x5e0): +0x170=cell+400, +0x174=cell+0x214, +0x178=cellRec+0x210, +0x164=cellRec+0x18c, +0x5c4=cell+0x214, +0x5c8=cellRec+0x210; constants +0x5e4=3000, +0x5e8=10000 (timers/ranges [INFERENCE]); then vtable-this slot+0x34(DAT_14088dc0,0,0) virtual notify. Called by anchor installer after cell assignment",
+  "status": "PROVEN_STATIC (constants meaning [INFERENCE])"
+}
