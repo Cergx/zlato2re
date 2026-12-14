@@ -1,0 +1,7 @@
+{
+  "title": "280 join verified: FUN_1206e8d0 base=ROUND((cond(item+0xb4)*0.0025+0.75)*price(item+0x10)); axe325 cond100 price112 -> 112; seller TRADE16=0 -> f=2.5; ROUND(2.5*112)=280 * qty(item+0xb0)=1",
+  "date": "2026-12-14",
+  "sources": "Synthetic probe layout runs/20261210T161559Z-client-trade-quote/probe_quote.py (ITEM+0x10=price, +0xB0=quantity, +0xB4=condition default100); live fixture runs/20261210T164910Z-gryn-live-container/live-join.json (item325 base112 amount1 condition100 mods0, screen price 280); formula evidence/client-price-formula-20261214.json + tail",
+  "finding": "Field map corrected: item+0x10 = base price (112), item+0xb4 = condition % (100), item+0xb0 = quantity. Base = ROUND((100*0.0025+0.75)*112)=ROUND(1.0*112)=112. No modifiers (count+0x78=0), floor 112/3=37 passed. Seller factor: TRADE skill16=0 (Vertas) -> f=0*(-0.1)+2.5=2.5, mode DAT_12106bc0+0x8c branches per FUN_12020f54 flags (none/absent in join) -> ROUND(2.5*112)=280, *qty1 = 280 ✓ matches screen price",
+  "status": "PROVEN_STATIC + PROVEN_LIVE (fixture join)"
+}
