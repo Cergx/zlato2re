@@ -1,0 +1,7 @@
+{
+  "title": "Baloon_Trader second placement L9.P567_Baloon_Trader (l9_2 (185,160), inv020_caster_trader, custom d447) wired as merchant p567l92 (owner key 226, generated-only): headless probe TRADE via reply 3498 (choose 1 in terminal rows too)+close; terminal buy instance=12 ref=766 for 750, wallets 1000->250 / 642->1392, schema-33 save+resume pinned (committed trash_povtor=1)",
+  "date": "2026-12-14",
+  "sources": "Probe round 6: evidence/merchant-p567-l7_2_1-wired-20261214.json (runs/trader-probe-20261214/probe7.py slava-seeded slot8: TRADE via reply 3498; terminal Choices verified choose 1=3498 same page 9432); save-decode refusal pinned ('save carries 0 L9_2 chunks, expected one'); generated stock level=10 seed=3 inv020 identical to p617l112 (72 records, singleton instance12 ref766); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p567l92-checkpoint.json); test test_terminal_p567_l9_2_generated_only OK",
+  "finding": "Registry now 88 merchants / 88 covered placements of 99 (11 uncovered, all accounted: 10 probed negatives P419/Kolbasen/P320/P321/P526-l11_1_2/P424/P71/P684/P80/P168 + P448-l9_2 pattern-negative = 99 total). Round-6 queue exhausted (3 wired: P231 l42_1, P567 x2; 2 negatives P80/P168). SEF trader-template census is now fully dispositioned",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken"
+}
