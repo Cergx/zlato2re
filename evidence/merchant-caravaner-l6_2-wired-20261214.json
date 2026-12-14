@@ -1,0 +1,7 @@
+{
+  "title": "Caravaner2 L7.P584_Karav_4Caravaner2 (l6_2 (185,36), inv008_weapon_trader) wired as merchant p584l62 (owner key 200, generated-only): headless probe TRADE via universal-traider reply 803+close; terminal buy instance=107 ref=824 for 37, wallets 1000->963 / 642->679, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 2: evidence/merchant-l2_1-pair-wired-20261214.json (runs/trader-probe-20261214/probe3.py: l6_2 caravaner TRADE via reply 803, slot8 inputs); save-decode refusal pinned ('save carries 0 L6_2 chunks, expected one'); generated stock level=10 seed=3 inv008: 138 records, first 812 stack 642; quote scan over 94 singletons this session (cheapest instance=107 ref=824 unit 37); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p584l62-checkpoint.json); test test_terminal_p584_l6_2_generated_only OK",
+  "finding": "Registry now 62 merchants / 62 covered placements of 99 (37 uncovered). Caravaner wired generated-only. Remaining round-2 qualified-but-unwired: l14_1 P543_Anarchists_Agent (120,89) inv019_alchemist, l3_3 P654 second placement (190,265) inv019_jeveler (uniqueness trap vs wired (191,342)), l3_3 lekar5 (234,330) inv019_alchemist, l42 P231_Old_Man (102,43) inv019_jeveler",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken (l6_2 direct-start only)"
+}
