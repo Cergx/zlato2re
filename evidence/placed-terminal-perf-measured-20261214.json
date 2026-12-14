@@ -1,0 +1,7 @@
+{
+  "title": "placed_terminal subprocess perf MEASURED current: c471 5.0s, c472 5.5s, c474 6.1s, walk_edge_batch2 9.9s standalone — GLOBAL_AUDIT P1.6 (496s -> <120s) figure is stale; no further optimization scoped",
+  "date": "2026-12-14",
+  "sources": "Timed standalone subprocess runs this session: python tests/test_c471_terminal.py 5.0s rc=0; test_c472_terminal.py 5.5s; test_c474_terminal.py 6.1s; test_walk_edge_batch2.py 9.9s (all after battery stabilization fixture guards; full suite 2012 tests in ~30 min dominated by Tk producer/session tests, not terminal walks)",
+  "finding": "Roadmap P1.6 (shared Pak data across placed_terminal children, 496s -> <120s) measured closed by prior work (Pak decode caching + checkpoint fixture determinism): the heaviest terminal consumer files run in 5-10s each standalone. Residual suite time is Tk session/producer tests, which are environment-gated and mostly skip attended. No cache-masking risk introduced by this measurement; no code change",
+  "status": "MEASURED closed (stale audit figure)"
+}
