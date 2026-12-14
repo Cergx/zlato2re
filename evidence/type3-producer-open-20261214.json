@@ -1,0 +1,7 @@
+{
+  "title": "Type3 command-packet producer NOT in sampled EXE emitters (types bound: 2 disconnect/connect, 4, 5, 7, 8-delta, 0xf, 0x12, 0x1f, 0x20, 29, 30-batch); FUN_0040f43c = connect handler emitting type2+'new %s'. Type3 assumed Client.dll-side [OPEN]",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/dispref-20261214/q40f43c (FUN_0040f43c [[0040f43c,0040fb84]] lines51-66 type2+new-string), q40fd90, q417a2c, emitters census evidence/packet-emitters-census-20261214.json",
+  "finding": "FUN_0040f43c(): if *(host+0x2134)==3 register path (FUN_004376db) return; else session=*(host+0x224c); FUN_0041351c(host+0x236c,0,+0x110,+0x114,+0x118,session); putByte(session+0x23b0,2); writeString('new %s'); session+0x2134=3. Sampled EXE emitter heads (15+ functions) emit no type3 literal — producer candidates narrow to Client.dll host-command path (board: host command 3/kind14/16) [OPEN]",
+  "status": "PROVEN_STATIC sampled census. Type3 producer OPEN"
+}
