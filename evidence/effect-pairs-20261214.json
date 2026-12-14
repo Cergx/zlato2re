@@ -1,0 +1,7 @@
+{
+  "title": "Effect-pair getters bound by builder slot order: edfc[0x12,13]=type0 rows skill5>4; f134[0x14,15]=type2 skill0>4; ef98[0x16,17]=type1 skill4>4; all (0.8S,1.1S), +5 skill bonus. f458[0xe,f]=mod35 piercing fields +0x8c/+0x90 CONFIRMED",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p runs runs/builderdec-20261214 (FUN_1205e0cc slot map), runs/pairsdec-20261214 (edfc/ef98/f458), runs/pairlast-121f134-20261214; Client.dll f32 eac=1.1, eb0=0.8, eb4=1.1, eb8=0.8",
+  "finding": "Builder FUN_1205e0cc full slot map: [0-6]stats, [7,8]LIFE pair, [9,10]EP pair, [0xb]AP, [0xc,d]f5e0 crushing, [0xe,f]f458 piercing(mod0x23,+0x8c/90), [0x10,11]f2d0 chopping(mod0x21), [0x12,13]edfc type0, [0x14,15]f134 type2, [0x16,17]ef98 type1, [0x18]rating e660, [0x19]crit e384, [0x1a]AC f7a0, [0x1b]capacity e92c, [0x1c-1e]phys resists, [0x1f-21]trio, [0x22-27]WIS checks, [0x28-2d]PERC checks. Effect rows stride 0x14 (+0x74 count,+0x78 table): type field +0, amount +4; sum S, +5 if gate-skill>4 (FUN_1201fab4 ids 5/0/4); outs min=round(0.8S) clamp>=1, max=round(1.1S); settings+0x8c==0 -> (1,S). Type semantic names open",
+  "status": "PROVEN_STATIC (getters+slots+constants). Type names OPEN"
+}
