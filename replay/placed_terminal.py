@@ -1944,7 +1944,7 @@ class PlacedTerminalSession(PlacedSession):
                     'l12_1': (37, 43), 'l13_1': (34, 33),
                     'l9_1': (199, 76), 'l7_2': (287, 142),
                     'l5_1': (141, 31), 'l6_1': (167, 29),
-                    'l7_1': (19, 152), 'l4_1': (170, 41)}
+                    'l7_1': (19, 152), 'l4_1': (170, 41), 'l42': (50, 69)}
 
     def walk_enable(self):
         """Attach one bounded debug mover at the declared outside-reach start.
