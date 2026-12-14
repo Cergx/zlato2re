@@ -1,0 +1,7 @@
+{
+  "title": "Viewer combat-animation triggers deferred: EntityPresentation.update(action=) ready+tested (cast/hits0), combat sheets preloaded fail-closed, but Tk viewer (input_play movement_tick) never passes action= and has no combat event source (no combat_sim/damage events in input_play)",
+  "date": "2026-12-15",
+  "sources": "replay/input_play.py:5799-5802 (update call without action), replay/entity_presentation.py:317-348 (preload + action select fail-closed), tests/test_entity_presentation.py:545-548 (action='cast'/'hits0' unit coverage)",
+  "finding": "Gap is upstream: Tk viewer journey/combat integration does not exist yet (combat lives in replay/combat_sim.py headless/terminal paths). Wiring action triggers requires first surfacing combat events (cast/hit/death) into input_play tick — product-scope work, not a display-layer fix. No code change made",
+  "status": "PROVEN_STATIC (gap). Wiring OPEN pending combat-in-viewer"
+}
