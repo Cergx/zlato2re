@@ -1,0 +1,7 @@
+{
+  "title": "Anchor installer FUN_14017a1c(person,params): DAT_140891bc+0x98 slot+0xc resolves cell->person+8 (+mirror person+0x5e0), cell2->person+0x6b0, releases old cells slot+0x18, FUN_14020ee8(person,cell) re-register",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/dispref-20261214/q14017a1c (FUN_14017a1c [[14017a1c,14017aa3]] 19 lines); caller FUN_1402aa24 respawn (evidence/api-slot-a4-respawn-20261214.json)",
+  "finding": "FUN_14017a1c(this,anchorBlock): old1=person+8, old2=person+0x6b0; cell1 = iface(DAT_140891bc+0x98)+0xc(anchorBlock, person+8) -> person+0x5e0 mirror; cell2 likewise -> person+0x6b0 (second-arg shown as unaff_retaddr = decompiler artifact, likely adjacent sub-block); old cells != -1 released via slot+0x18; FUN_14020ee8(this, person+0x5e0) re-registration/notify. Anchor block = cell-resolution parameter struct (primary/secondary spawn points from FUN_140499ac)",
+  "status": "PROVEN_STATIC (cell2 source [INFERENCE adjacent sub-block])"
+}
