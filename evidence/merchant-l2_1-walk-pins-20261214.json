@@ -1,0 +1,7 @@
+{
+  "title": "Walk pins for Old_wizard + citizen9 (l2_1): l2_2_1 anchor (110,85) -> exit-select tg_exit_L2_1.scr 294 844 -> go (185,157)/(264,197) arrival distance=6 -> choose 1 -> buys 750/187 -> schema-34 walk checkpoint round-trips (owners 197/198)",
+  "date": "2026-12-14",
+  "sources": "Direct-start wiring: evidence/merchant-l2_1-pair-wired-20261214.json; walk probes in-session (runs/trader-probe-20261214/p876-walk.log: Arrived steps=181 distance=6 buy 750 Saved 14418B; p696-walk.log: Arrived steps=290 distance=6 buy 187 Saved 4536B) over the same l2_2_1->l2_1 edge/pixel as test_walk_p56/p57; tests test_walk_p876_l2_1_generated_chained + test_walk_p696_l2_1_generated_chained OK via _walk_anchor_run",
+  "finding": "Both l2_1 merchants are now reachable end-to-end in walk mode from the l2_2_1 fresh anchor with schema-34 round-trips. Remaining walk-pin candidates among Dec14 wirings: P74 anchor-internal (l2_2_1 start), smith1/sister1 (l11_1 anchor), silk (l11_1->l11_2 chain), bugs (l12_1 anchor), richwoman+lekar5 l7_2 (anchor start), P589 l2_1 (same edge, choose 3)",
+  "status": "PROVEN_OFFLINE (walk pipe + resume pins green)"
+}

@@ -6172,6 +6172,34 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                       % (merch_label, merch_owner, merch_wallet), history2)
         self.assertIn(nearest_line, history2)
 
+    def test_walk_p876_l2_1_generated_chained(self):
+        # Old_wizard (l2_1 (185,157)) via the l2_2_1 anchor chain.
+        self._walk_anchor_run(
+            'l2_2_1', 110, 85, ['exit-select tg_exit_L2_1.scr 294 844'],
+            'p876l21', '185 157', 12,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P876_Old_wizard buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=12 '
+            'ref=766 x1 for 750.',
+            'Wallets: Hero 1000->250; merchant 642->1392.',
+            'p876l21-walk-checkpoint.json', 250, 1392, 197, 'merchant',
+            'nearest=L0.P876_Old_wizard@185,157 distance=6')
+
+    def test_walk_p696_l2_1_generated_chained(self):
+        # Citizen9 (l2_1 (264,197)) via the l2_2_1 anchor chain.
+        self._walk_anchor_run(
+            'l2_2_1', 110, 85, ['exit-select tg_exit_L2_1.scr 294 844'],
+            'p696l21', '264 197', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P696_citizen9 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=413 x1 for 187.',
+            'Wallets: Hero 1000->813; merchant 642->829.',
+            'p696l21-walk-checkpoint.json', 813, 829, 198, 'merchant',
+            'nearest=L0.P696_citizen9@264,197 distance=6')
+
     def test_walk_p725l11_l11_2_generated_chained(self):
         # l11_1 fresh anchor -> tg_exit_L11_2 (2548,0) into l11_2.
         self._walk_anchor_run(
