@@ -1,0 +1,7 @@
+{
+  "title": "Bugs_Trader L3_3.P318_Bugs_Trader (l12_1 (36,170), inv019_jeveler) wired as merchant p318l121 (owner key 195, generated-only): headless probe TRADE via universal-traider reply 803+close; terminal buy instance=12 ref=1 for 100, wallets 1000->900 / 607->707, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Census + headless probe: evidence/merchant-varuh-l10_2-wired-20261214.json (runs/trader-probe-20261214/probe2.py: l12_1 bugs TRADE via reply 803, slot8 inputs); save-decode refusal pinned ('0 L12_1 chunks'); generated stock level=10 seed=3 inv019: 116 records, seller wallet binds first 812 stack 607 (instance 2; instance 1 is ref439 singleton); quote scan over 116 singletons this session (cheapest instance=12 ref=1 unit 100); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p318l121-checkpoint.json); test test_terminal_p318_l12_1_generated_only OK",
+  "finding": "Registry now 57 merchants / 57 covered placements of 99 (42 uncovered). Bugs_Trader wired generated-only: direct-start at l12_1 (36,170), bound ledger seller_wallet=607, buy Hero 1000->900 merchant 607->707, checkpoint saves/resumes owner=195. Remaining qualified-but-unwired from the Dec14 probe: l19_4 L50.P166_Varuh (19,50) inv009 d166-custom (TRADE via reply 313)",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken (l12_1 is not a walk destination)"
+}
