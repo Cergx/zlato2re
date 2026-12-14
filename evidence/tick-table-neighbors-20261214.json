@@ -1,0 +1,7 @@
+{
+  "title": "Tick-table neighbors refuted: FUN_14023aa0/FUN_140233d4 = script-string loaders (inventory path building), FUN_1401977c = nop stub; code10 caller @0x14040034 = settings-gated gv_pause leaf (FUN_14038c6c gate -> enqueue code10 -> fld constant)",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs q14023aa0 (258 lines head), q140233d4 (153 head), q1401977c (complete stub), q1404006afa FuncAt + capstone32 disasm Server.dll 0x14040034-0x140400b0 (machine 0x14c)",
+  "finding": "FUN_14023aa0(this,param_1,mode): FUN_14006c4c split-quote parse -> this+0x48 name copy (0x42 dwords), FUN_14006778, 'scripts/inventory/%s_inv' via FUN_1406ad5a + FUN_140489ec — inventory script loader. FUN_140233d4: FUN_14001214 + strncpy cap 0x103 loader variant. FUN_1401977c: void ret (empty vtable slot). Region 0x1408f530 table = script-loader handler table, sweep FUN_1402382c lives among loaders (trigger-zone class family). Code10 @0x14040034 leaf: eax=3; FUN_14038c6c(-1,3,3,0); if 0 -> fld [0x14091380] ret; else push [0x14089750/48/40]; ecx=[0x14088dc4]; CALL FUN_14025a78; fld [0x14091380] ret — settings-gated pause enqueue. Sibling @0x14040078 similar via FUN_140162e4. Enemy decision core remains OPEN (not in tick table, not pending writers, not quad, not selector2-internal)",
+  "status": "PROVEN_STATIC (heads+disasm); decision core OPEN"
+}
