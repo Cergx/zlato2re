@@ -1,0 +1,7 @@
+{
+  "title": "855 provider lookup complete: FUN_004203f4 linear search object+0xc4 stride0x98 first-dword id; buy handler FUN_1206e85c (money FUN_1206da08 < slot price +0x268 -> keyed error 0x81, else quad type0xf itemRef+0x264); join still data-blocked (item324 modifier ids/rows from packaged templates needed)",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run q4203f4 (complete 48 lines); cli_p runs q1206e85c (complete 15), q1206e8d0 (91 head); fixtures runs/20261210T164910Z-gryn-live-container/live-join.json + modifier-native-evaluation.json + modifier-ambiguity.json; prior evidence/client-price-855-open-20261214.json",
+  "finding": "FUN_004203f4(obj,id) complete: count=*(obj+0xc8), arr=*(obj+0xc4); unrolled x5 stride-0x98 scan *(rec+0)==id -> rec ptr; tail linear; miss 0. FUN_1206e85c(this,idx) complete: money=FUN_1206da08(*(this+400)); price=*(this+idx*0x10c+0x268); if money<price: keyed-string 0x81 via DAT_121109a4+0x30 -> print via DAT_12110cd0+4, return; else FUN_120c7358(panel,0xf,*(this+idx*0x10c+0x264),0,price). Fixture evaluation: item324 (uid491, flags516, base112, mods2, cond100) screen 855 with provider visits 0x20100010 x2; synthetic deltas [920,920]/[0,1840] both yield 855 (underdetermined). Missing for join: item324 template modifier id list (record+0x7c entries id&0x3f/cat&0x1c0) + provider rows (+0x68/+0x78/+0x88 fields) from packaged templates [OPEN: sdb/itm hunt next]",
+  "status": "PROVEN_STATIC (lookup+buy); 855 join OPEN (packaged rows)"
+}
