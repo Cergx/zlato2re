@@ -1,0 +1,7 @@
+{
+  "title": "Smith1 L0.P724_smith1 (l11_1 (80,164), inv009_armor_trader) wired as merchant p724l11 (owner key 193, generated-only): headless probe TRADE via universal-traider reply 803+close; terminal buy instance=35 ref=425 for 112, wallets 1000->888 / 1264->1376, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Census + headless probe: evidence/merchant-varuh-l10_2-wired-20261214.json (runs/trader-probe-20261214/probe2.py: l11_1 smith1 TRADE via reply 803, slot8 inputs); save-decode refusal pinned ('0 L11_1 chunks', no configured save carries L11_1); generated stock level=11 seed=3 inv009: 38 records, first 812 stack 1264; terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p724l11-checkpoint.json); test test_terminal_p724_l11_1_generated_only OK; adjacent test_merchant_generation 21 OK",
+  "finding": "Registry now 55 merchants / 55 covered placements of 99 (44 uncovered). Smith1 wired generated-only following the p472l10/p166l10 pattern: direct-start at l11_1 (80,164), bound ledger seller_wallet=1264 (first generated 812 stack, approximate), quote instance=35 ref=425 unit 112, buy Hero 1000->888 merchant 1264->1376, checkpoint saves/resumes owner=193. Remaining qualified-but-unwired from the Dec14 probe: l11_2 L3.P617_SilkManufacturer (61,161) inv020, l12_1 L3_3.P318_Bugs_Trader (36,170) inv019, l19_4 L50.P166_Varuh (19,50) inv009 d166-custom",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pins green); walk pin not taken (l11_1 is not a walk anchor/destination)"
+}

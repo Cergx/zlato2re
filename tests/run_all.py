@@ -61,7 +61,7 @@ FLOORS = {
     'test_gryn_two_instance_trade.py': 4,  # +1 terminal sell-back of 325
     'test_gryn_save_snapshot.py': 2,
     'test_container_diff.py': 10,
-    'test_gryn_first_entry_generation.py': 100,  # +1 P300 l4_1 anchor walk pin; +1 generated sell-back; +1 P166 Varuh l10_2 generated-only
+    'test_gryn_first_entry_generation.py': 101,  # +1 P300 l4_1 anchor walk pin; +1 generated sell-back; +1 P166 Varuh l10_2 generated-only; +1 P724 smith1 l11_1 generated-only
     # +1 p300l4 terminal generated+saved (custom d300.age script)
     # +1 p472l10 terminal generated-only (universal trader script)
     # +2 p517l13/p517l14 terminal generated-only (both P517 placements)
