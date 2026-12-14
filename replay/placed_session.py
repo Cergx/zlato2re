@@ -775,7 +775,7 @@ class PlacedSession:
             # Sub-area without its own .lvl member (e.g. l4_2_2 inside
             # l4_2): bind the parent level blob as the consumed source.
             parent_member = ('levels\\lvl\\%s.lvl'
-                             % geometry_parent_level(self.level))
+                             % geometry_parent_level(self.level, self.levels))
             if parent_member in self.levels.by_name:
                 level_member = parent_member
         blobs = {
@@ -2824,6 +2824,9 @@ class PlacedSession:
             # such as l10_1_1 inside l10_1) bind the parent geometry in
             # load_destination_scene; admission to such an edge is already
             # gated by WALK_EDGE_DESTINATIONS in walk_travel.
+            # Existence check only (pack resolution happens in the scene
+            # binder): dict/rsplit resolution avoids an extra SEF read
+            # here, which fault-injection counts on this edge rely on.
             parent_key = ('levels\\lvl\\'
                           + geometry_parent_level(edge.target_level)
                           + '.lvl')

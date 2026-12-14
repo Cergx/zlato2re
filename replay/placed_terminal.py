@@ -5172,9 +5172,32 @@ class PlacedTerminalSession(PlacedSession):
                         entry.x * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
                         entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
         if player.blocked(player.x, player.y):
-            raise PlacedSessionRefused(
-                'destination entry %s has a blocked/out-of-frame debug footprint; '
-                'session/scene/player unchanged' % entry.name)
+            # Native spawn applies a nearby-cell adjustment (unmodelled
+            # radius/mode in load_destination_scene); the PORT_ONLY debug
+            # walker mirrors it boundedly: first unblocked anchor cell in
+            # Chebyshev rings up to 12 cells, deterministic order.
+            placed = None
+            for dist in range(1, 13):
+                for dy in range(-dist, dist + 1):
+                    for dx in range(-dist, dist + 1):
+                        if max(abs(dx), abs(dy)) != dist:
+                            continue
+                        cx = (entry.x + dx) * PERSON_UNIT[0] \
+                            + PERSON_UNIT[0] // 2
+                        cy = (entry.y + dy) * PERSON_UNIT[1] \
+                            + PERSON_UNIT[1] // 2
+                        if not player.blocked(cx, cy):
+                            placed = (cx, cy)
+                            break
+                    if placed is not None:
+                        break
+                if placed is not None:
+                    break
+            if placed is None:
+                raise PlacedSessionRefused(
+                    'destination entry %s has a blocked/out-of-frame debug footprint; '
+                    'session/scene/player unchanged' % entry.name)
+            player.x, player.y = placed
         entry_result = self.travel_to(target, script_name)
         self.walk_scene = scene
         self.walker = player

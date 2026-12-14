@@ -683,7 +683,7 @@ def _load_scene_uncached(pak_levels, level_name, pak_pack, scripts_pak=None,
         # name, the same binding PlacedSession.resource_blobs uses.
         from travel import geometry_parent_level
         parent_key = ('levels' + back + 'lvl' + back
-                      + geometry_parent_level(level_name) + '.lvl')
+                      + geometry_parent_level(level_name, pak_levels) + '.lvl')
         if parent_key in pak_levels:
             key = parent_key
         else:
@@ -762,7 +762,7 @@ def _load_scene_uncached(pak_levels, level_name, pak_pack, scripts_pak=None,
         # lightmap when the sub-area has none of its own.
         from travel import geometry_parent_level
         parent_img_key = ('levels' + back + 'pack' + back
-                          + geometry_parent_level(level_name) + back
+                          + geometry_parent_level(level_name, pak_levels) + back
                           + 'bitmaps' + back + 'layer.jpg')
         if parent_img_key in pak_pack:
             img_key = parent_img_key

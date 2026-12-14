@@ -46,11 +46,15 @@ class GlobalMapExit(NamedTuple):
 # (`pack: "X"`) and every SEF trigger name carries the X_ prefix; the
 # pack .lvl exists for all of them. These bindings replace a KeyError
 # (no checkpoint identity existed for these levels before). Levels
-# whose rsplit parent DOES have a .lvl keep the rsplit binding here;
-# whether their consumed geometry is the SEF pack instead (pack !=
-# rsplit parent for all 83 such levels, e.g. interiors tl*) is an
-# open scoped question — changing it would rebind every existing
-# checkpoint identity and viewer render for those levels.
+# RESOLVED 2026-12-14 (pack-vs-rsplit census): for levels whose
+# rsplit parent DOES have a .lvl the SEF pack still wins — all 128
+# SEF transition resources of lvl-less levels live in the pack .lvl
+# BLK_TDSC and none in the rsplit parent .lvl. geometry_parent_level
+# therefore resolves the SEF pack header dynamically when a pak is
+# supplied (dict above short-circuits), falling back to rsplit only
+# when no pak/SEF is available. This rebinds checkpoint identities
+# for the 83 underscored interiors (previously bound to rsplit
+# geometry that contains none of their triggers).
 SUBLEVEL_GEOMETRY_PARENTS = {
     'l41': 'rl_31',
     'l53': 'l94',
@@ -67,9 +71,43 @@ SUBLEVEL_GEOMETRY_PARENTS = {
 }
 
 
-def geometry_parent_level(level_name):
+def _sef_pack_level(levels_pak, level_name):
+    """The SEF header `pack:` value for one level, or None."""
+    import re
+    wanted = ('levels\\single\\%s\\%s.sef'
+              % (level_name, level_name)).casefold()
+    for key in levels_pak.by_name:
+        if key.casefold() == wanted:
+            try:
+                src = levels_pak.read(key).decode('cp1251', 'replace')
+            except Exception:
+                # A source fault here must surface at the caller's own
+                # SEF read (wrapped/refused there), not abort geometry
+                # resolution; degrade to the rsplit fallback.
+                return None
+            match = re.search(r'pack:\s*"([^"]+)"', src)
+            return match.group(1).casefold() if match else None
+    return None
+
+
+def geometry_parent_level(level_name, levels_pak=None):
+    """Consumed geometry .lvl stem for a level without its own .lvl.
+
+    Order: explicit dict override, own .lvl (identity), SEF pack
+    header (native-consumed geometry, TDSC-verified), rsplit parent
+    fallback for pak-less callers.
+    """
     name = str(level_name).casefold()
-    return SUBLEVEL_GEOMETRY_PARENTS.get(name, name.rsplit('_', 1)[0])
+    parent = SUBLEVEL_GEOMETRY_PARENTS.get(name)
+    if parent is not None:
+        return parent
+    if levels_pak is not None:
+        if ('levels\\lvl\\' + name + '.lvl') in levels_pak.by_name:
+            return name
+        pack = _sef_pack_level(levels_pak, name)
+        if pack and ('levels\\lvl\\' + pack + '.lvl') in levels_pak.by_name:
+            return pack
+    return name.rsplit('_', 1)[0]
 
 
 # All tg_exit_GM.scr copies are byte-identical and call RS_GlobalMap()
@@ -254,7 +292,7 @@ def load_destination_scene(levels_pak, exit_record, scripts_pak=None,
         # Sub-area without its own .lvl member: scene_render.load_scene
         # binds the parent geometry; refuse only when neither exists.
         parent_key = chr(92).join(
-            ('levels', 'lvl', geometry_parent_level(target) + '.lvl'))
+            ('levels', 'lvl', geometry_parent_level(target, levels_pak) + '.lvl'))
         if parent_key not in levels_pak.by_name:
             raise KeyError(level_key)
     from scene_render import load_scene
@@ -289,7 +327,7 @@ def exit_source_goal(levels_pak, source_level, script_name):
     level_key = 'levels\\lvl\\' + source_level.casefold() + '.lvl'
     if level_key not in levels_pak.by_name:
         level_key = ('levels\\lvl\\'
-                     + geometry_parent_level(source_level) + '.lvl')
+                     + geometry_parent_level(source_level, levels_pak) + '.lvl')
     level = load_level(levels_pak, level_key)
     size = level.first('BLK_MPSZ')
     if size is None or len(size.data) < 8:
@@ -341,7 +379,7 @@ def native_trigger_domain(levels_pak, source_level, script_name):
     level_key = 'levels\\lvl\\' + source_level.casefold() + '.lvl'
     if level_key not in levels_pak.by_name:
         level_key = ('levels\\lvl\\'
-                     + geometry_parent_level(source_level) + '.lvl')
+                     + geometry_parent_level(source_level, levels_pak) + '.lvl')
     level = load_level(levels_pak, level_key)
     records = [rec for rec in read_tdsc(level) if rec[5] == resource_name]
     if len(records) != 1:
@@ -351,7 +389,7 @@ def native_trigger_domain(levels_pak, source_level, script_name):
     pack_level = source_level.casefold()
     if ('levels\\pack\\%s\\bitmaps\\triggers\\trigger_%d.csx'
             % (pack_level, asset_index)) not in levels_pak.by_name:
-        pack_level = geometry_parent_level(source_level)
+        pack_level = geometry_parent_level(source_level, levels_pak)
     resource = ('levels\\pack\\%s\\bitmaps\\triggers\\trigger_%d.csx'
                 % (pack_level, asset_index))
     mask = decode(levels_pak.read(resource))
@@ -640,7 +678,7 @@ def exit_positions(levels_pak, source_level):
             continue
         lvl_key = 'levels\\lvl\\' + level + '.lvl'
         if lvl_key not in pak.by_name:
-            lvl_key = ('levels\\lvl\\' + geometry_parent_level(level)
+            lvl_key = ('levels\\lvl\\' + geometry_parent_level(level, pak)
                        + '.lvl')
         try:
             records = read_tdsc(load_level(pak, lvl_key))
