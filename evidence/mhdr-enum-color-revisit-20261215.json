@@ -1,0 +1,7 @@
+{
+  "title": "Correction: layer.jpg IS finished scene albedo (scene_render.render uses it directly as base), but values are scene-dark (RGB 9-37 range; enum4 slightly warmer/brighter than enum0) — naming still unprovable from color; tex-id correlation (enum4=tex0/1, enum0=tex0xff84) stands",
+  "date": "2026-12-15",
+  "sources": "replay/scene_render.py:1019-1028 (base=lightmap_bytes convert RGB, 'layer image already contains finished scene'); offline samples l1_3: enum4 (80,110)=(28,22,12) tex0x0, (90,80)=(37,28,13); enum0 (60,60)=(9,6,2) tex0xff84, (40,160)=(16,11,4)",
+  "finding": "Prior evidence/mhdr-color-join-inconclusive-20261215.json mislabeled layer.jpg as luminance-only; it is the composited scene (dark grade). Color discrimination enum4 vs enum0 is weak (warmth/brightness delta only, no albedo hue separation) — surface naming (grass/stone/ground) remains OPEN. Supersedes the luminance claim only",
+  "status": "PROVEN_OFFLINE correction. Naming OPEN"
+}
