@@ -1,0 +1,7 @@
+{
+  "title": "Richwoman5 L0.P708_richwoman5 (l7_2 (203,226), inv019_jeveler) wired as merchant p708l72 (owner key 212, generated+save-derived): decode pin 26 rec/4216, snapshot instances 25; generated buy instance=12 ref=1 for 100, wallets 1000->900 / 607->707, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 3: evidence/merchant-monk-l6_2-wired-20261214.json (runs/trader-probe-20261214/probe4.py: l7_2 richwoman TRADE via reply 803, slot8 inputs); slot1 decode: load_person_inventory L7_2 unique (26 records, wallet 4216), load_trade_snapshot seller 4216 instances 25; generated level=10 seed=3 inv019_jeveler identical to p318l121 (116 records, wallet instance2 812x607); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p708l72-checkpoint.json); test test_terminal_p708_l7_2_generated_and_saved OK",
+  "finding": "Registry now 74 merchants / 74 covered placements of 99 (25 uncovered). Richwoman carries both arms. Round-3 qualified-but-unwired: l9_1 monk1 second placement (81,35) inv019alch, l9_2 caravaner2 (16,92) inv013",
+  "status": "PROVEN_OFFLINE (decode + snapshot + pipe pins green); walk pin not taken"
+}
