@@ -1,0 +1,7 @@
+{
+  "title": "Pump stream owner bound: host+0x11c (FUN_00415e88 iVar1=in+0x11c; FUN_00415c20 emitter same sub-object); frame-tick gate in+0x2124<+0x2128 -> FUN_00416c84 type5; type4 emit gated by this+0x2134 in FUN_0041856c sole caller",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/cmdvt-20261214/q00415e88 lines6-11 (owner+0x11c, tick gate), runs/dispref-20261214/q415c20c (CallersOf FUN_00415c20=1 FUN_0041856c), q41856c (FUN_0041856c [[0041856c,004185fe]])",
+  "finding": "Pump FUN_00415e88 reads host+0x11c byte-stream; emitters on same sub-object: FUN_00415c20 type4 (lock FUN_00413418), gated caller FUN_0041856c (this+0x2134!=0) which also may call ServerAPI slot+0x2c directly (settings DAT_00469c90+0x8c) and zero-fills this+0x2130 buffer sized settings*0x6688. Pump tick: if in+0x2124<in+0x2128 emit FUN_00416c84 (type5 on this+0x714c sub-stream) and return. Types10/11/12/13 emitters on +0x11c remain OPEN (no literal putByte sites in EXE)",
+  "status": "PROVEN_STATIC (owner/gates). Type10-13 emitters OPEN"
+}
