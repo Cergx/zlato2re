@@ -1,0 +1,7 @@
+{
+  "title": "Queue drainer FUN_004178b0(this,record,stream): emits outer type30 (0x1e), per matching queued struct (filter field+0x120==recordIdx|-1) writes sub-byte struct[1], type-byte struct[0], mask-conditional [3][4](bit1)/[5](bit2)/[2](bit4)/name(bit8), terminator 0xff; space guard stream+0x2008>0x1800",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/dispref-20261214/q123b4 (FindDispRefs 0x123b4: drainer FUN_004178b0 reader + 3 zero-writers), q4178b0 (FUN_004178b0 [[004178b0,00417a29]] 44 lines)",
+  "finding": "FUN_004178b0 serializes this+0x91cc ring (stride 0x124, count+0x123b4) into stream param_2: putByte(30); each struct with owner-filter (struct+0x120==recordIdx||-1): putByte([1] sub-type), putByte([0] type), then by type-mask bits: 1->[3],[4] dwords; 2->[5]; 4->[2]; 8->name string @struct+0x1c (pcVar5 this+0x91d0 rel); end putByte(0xff). Type10 struct (1010b): [5]=0xed + name ✓. Pump case30 inner-loop consumes this batch (types10/11/12/13 = struct[0] values)",
+  "status": "PROVEN_STATIC"
+}
