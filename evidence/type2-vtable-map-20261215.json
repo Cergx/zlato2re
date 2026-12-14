@@ -1,0 +1,7 @@
+{
+  "title": "Type2 vtable 0x1408e4a8 map: [0]=writer 1401ec40 [1]=loader 1401e758 [2]=pair-action 14017aa4 [3]=name getter 14018648 (rec+0x1528 inline string) [4]=death 14018350 [5]=14018e3c [6]=1401edc4 [7]=1401d360 [8]=1401d400 [9]=140182c0 [10]=dtor 14019788 [11]=state getter 14016e68 [12]=1401bbcc [13]=movement_action 14017798 (AP-cost admission codes 8-11)",
+  "date": "2026-12-15",
+  "sources": "Server.dll byte-read vtable 0x1408e4a8 (14 slots); verified srv_p3 runs q14018648 (66 lines), q14017798 (50 lines, Ghidra name movement_action_14017798)",
+  "finding": "Slot13 FUN_14017798(record,code): if 7<code<12: cost=FUN_1400a014(mgr,record+4); if AP(+0x1504)<cost {FUN_1401f8ec(record+0x2788); record+0x2990=0; FUN_14015e64(DAT_14088db8,0); return 1}; further branches by record+0x5a8. Slot3 name getter reads inline C-string at +0x1528 capped 0x103. Slots 5/7/8/9 heads not queried [OPEN]",
+  "status": "PROVEN_STATIC (map + 2 heads)"
+}
