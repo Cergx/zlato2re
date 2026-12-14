@@ -361,30 +361,55 @@ def native_trigger_domain(levels_pak, source_level, script_name):
 
     from sef_text import parse_persons
     want = source_level.casefold()
+    sep = chr(92)
     resources = set()
-    for key in levels_pak.by_name:
-        if not key.endswith('.sef') or key.split(chr(92))[-2].casefold() != want:
-            continue
-        src = levels_pak.read(key).decode('cp1251', 'replace')
-        if 'triggers:' not in src:
-            continue
-        for person in parse_persons(src.split('triggers:')[-1]):
-            if (person.get('is_transition') and person.get('script_name') == script_name
-                    and person.get('resource')):
-                resources.add(person['resource'])
-    if len(resources) != 1:
+    # Single-player SEF is authoritative (mirrors entry_point): the
+    # multiplayer tree carries its own transition resources for the
+    # same scripts (l14_3 tg_exit_L14_1: single L14_3_T10_perehod vs
+    # multiplayer L14_3_T3_perehod, the latter with no TDSC record in
+    # the single-player level). Fall back to multiplayer only when
+    # the single tree yields no resource for this script.
+    for tree in ('single', 'multiplayer'):
+        for key in levels_pak.by_name:
+            parts = key.split(sep)
+            if (not key.endswith('.sef') or len(parts) < 3
+                    or parts[-3].casefold() != tree
+                    or parts[-2].casefold() != want):
+                continue
+            src = levels_pak.read(key).decode('cp1251', 'replace')
+            if 'triggers:' not in src:
+                continue
+            for person in parse_persons(src.split('triggers:')[-1]):
+                if (person.get('is_transition') and person.get('script_name') == script_name
+                        and person.get('resource')):
+                    resources.add(person['resource'])
+        if resources:
+            break
+    if not resources:
         raise KeyError('expected one transition resource for %s in %s, found %d'
                        % (script_name, source_level, len(resources)))
-    resource_name = resources.pop()
     level_key = 'levels\\lvl\\' + source_level.casefold() + '.lvl'
     if level_key not in levels_pak.by_name:
         level_key = ('levels\\lvl\\'
                      + geometry_parent_level(source_level, levels_pak) + '.lvl')
     level = load_level(levels_pak, level_key)
-    records = [rec for rec in read_tdsc(level) if rec[5] == resource_name]
-    if len(records) != 1:
-        raise KeyError('expected one BLK_TDSC record for %s in %s, found %d'
-                       % (resource_name, source_level, len(records)))
+    # A resource is usable only with exactly one BLK_TDSC record (the
+    # domain geometry comes from that record). Resources with zero or
+    # several records cannot name a domain; when exactly one resource
+    # is usable it is unambiguous even if sibling resources exist
+    # (l6_1 tg_exit_L6_1_2: L6_1_T4_enter_3 has one record while the
+    # sibling __NOT_DEFINED__ resource has two).
+    all_records = [rec for rec in read_tdsc(level) if rec[5] in resources]
+    counts = {}
+    for rec in all_records:
+        counts[rec[5]] = counts.get(rec[5], 0) + 1
+    usable = [name for name, c in counts.items() if c == 1]
+    if len(usable) != 1:
+        raise KeyError('expected one unambiguous transition resource for %s in %s, found %d usable of %d resources (record counts %s)'
+                       % (script_name, source_level, len(usable),
+                          len(resources), counts))
+    resource_name = usable[0]
+    records = [rec for rec in all_records if rec[5] == resource_name]
     _param1, asset_index, left, top, _number, _name = records[0]
     pack_level = source_level.casefold()
     if ('levels\\pack\\%s\\bitmaps\\triggers\\trigger_%d.csx'
