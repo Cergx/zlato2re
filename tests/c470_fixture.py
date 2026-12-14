@@ -138,12 +138,29 @@ def ensure_closed_save() -> str:
 
 
 def _earned_valid() -> bool:
+    # Semantic validation through the real codec (not just the
+    # schema field): document shape via _l33_p333_document plus the
+    # exact profile/committed/walker/identity the c463 consumers
+    # assert after resume.
     try:
-        with open(EARNED, encoding='utf-8') as stream:
-            doc = json.load(stream)
-    except (OSError, ValueError):
+        with open(EARNED, 'rb') as stream:
+            payload = stream.read()
+        doc = placed_checkpoint._l33_p333_document(payload)
+    except Exception:
         return False
-    return doc.get('schema') == 28
+    if doc is None:
+        return False
+    identity = doc.get('identity') or {}
+    entry = identity.get('entry_point') or {}
+    return (doc.get('schema') == placed_checkpoint.L33_P333_SCHEMA
+            and doc.get('profile') == placed_checkpoint.L33_P333_PROFILE
+            and doc.get('committed')
+            == placed_checkpoint.L33_P333_COMMITTED
+            and doc.get('walker') == placed_checkpoint.L33_P333_WALKER
+            and doc.get('boundary') == 'closed'
+            and identity.get('level') == 'l3_3'
+            and identity.get('target') == [173, 152]
+            and entry.get('name') == 'L3_3_e_L3_1')
 
 
 def ensure_earned_save() -> str:
