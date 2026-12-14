@@ -1,6 +1,6 @@
 # Command-stream architecture map (EXE ↔ Client ↔ Server)
 
-Compact map, updated 2026-12-14. Evidence under `evidence/` (3342+ files, validator-clean).
+Compact map, updated 2026-12-14. Evidence under `evidence/` (3429+ files, validator-clean).
 Full pre-compaction Current NEXT history: `docs/archive/CURRENT_NEXT_history_to_2026-12-14.md`.
 
 ## Flow
@@ -14,6 +14,9 @@ flowchart LR
   SA --> SD["Server dispatcher<br/>selector FUN_140294a0"]
   SD --> SLOT["actor vtable slots<br/>type2 0x1408e4a8 [0..13]"]
   SLOT --> ATK["slot12 FUN_1401bbcc<br/>-> calculator FUN_14055c58"]
+  SD --> APPL["targeted applier FUN_140265b4<br/>kinds 0x8-0xb: range/afford/debit"]
+  APPL --> RES["resolver FUN_14019b84 cast branch<br/>mask 0x200 -> enqueue 0xc"]
+  SD --> REST["rest kind16 caseD_10<br/>-> FUN_14016d98 reset+mirror"]
   SD --> Q["pending queue slot+0x74"]
   Q --> DR["drain FUN_1402bfd4"]
   TICK["frame tick FUN_00415d14<br/>rings FUN_00416854 poller FUN_00414f04"] --> EXE
@@ -43,15 +46,18 @@ flowchart LR
 | Id→code | DAT_120f83c0 17 pairs + id0xf→0x29 (FUN_12059dd8/f54) | id-code-table/fallback-*-20261214 |
 | Price | FUN_1206e8d0 seller formula; join 280 exact | (client price series) |
 | Live traces | 0x14019d24 writer Ilon+0xf54=0x100; 0x14019fc2 CALL 0x1401d598; 0x1401bd41 calc site | runs/mask-source-live, RE_TASKS formula-100 row, product-iteration-2628/2629 |
+| Cast chain | dispatcher kinds 0x8-0xb -> applier FUN_140265b4 (sub 8/a point, 9 actor, 0xb priced debit); commit sites: resolver FUN_14019b84 (mask 0x200, flag +0x698) + self-cast FUN_1401a15c; enqueue FUN_1401d750 code 0xc | host-dispatch-kinds8-b-applier, applier-subkind-semantics, cast-enqueue-segment-closed, cast-commit-sites-census (all 20261214) |
+| Rest chain | kind16 caseD_10 -> FUN_14016d98 (cancel FUN_140173ec + ring clear + queue +0x2990=0 + mirror FUN_140182f4 snapshots/maxima) | rest-begin-chain-bound-20261214 |
+| Mode/gates | mode +0x18 consumer = FUN_14007fb0 guard (0 -> identity); bonus gate +0xc construction flavor: Client ctor FUN_120b3784 =1, Server FUN_140584f4 =0; writers Client FUN_1201f8b8 ledger / Server FUN_1400b3ac scalar | mode-consumer-07fb0-found, client-derived-ctor-gate1, gate-c1-class-hunt-closed (20261214) |
+| Viewer triggers | footstep (MHDR enum, inference-flagged) + demo battle button (presentation actions + DARE sfx), live click smoke PASS | footstep-trigger-wired, tk-battle-trigger-wired, tk-battle-click-smoke-pass (20261214) |
 
 ## Open gaps
 
 - Enemy-AI decision producer: who arms slot12/pair for enemy actors (Client-side, unresolved).
 - Types 11–13 closed: eac8 producer + pump cases 0xb/c/d → ServerAPI+0xa0/+0x98/+0x9c (evidence/types1113-closed-20261214.json).
 - Refresh tail closed (evidence/refresh-tail-closed-20261214.json); `FUN_120534c8` flags arg at refresh callsite open (minor).
-- Mode-flag `this+0x18`→`this+0xc` sync point + `+0x198` bonus-array writer (writer FUN_14008b78 + vtable 0x140928c0 bound; evidence/mode-flag-consumer-20261214.json).
-- MHDR surface naming (enum 0..5 decoded spatially, names open).
-- Viewer combat triggers (anim-sfx/footstep joins ready, triggers absent in Tk path).
+- MHDR surface naming: enum->name code join censused negative in all modules; enum+8 accepted inference (evidence/enum-slot-census-negative-20261214.json).
+- Client UI->kind selection for casts (live-trace-only; Server side fully bounded — see Cast chain row).
 - SampleCreate contract in dare.dll (SampleLoad path works).
 
 ## Transition criterion

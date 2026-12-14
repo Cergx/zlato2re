@@ -1,0 +1,7 @@
+{
+  "title": "COMMAND_ARCH_MAP updated with this session's closures: cast chain (dispatcher->applier->resolver->enqueue), rest chain, mode/gate flavors, viewer triggers; stale open gaps pruned (mode sync, viewer triggers), evidence count 3342+ -> 3429+",
+  "date": "2026-12-14",
+  "sources": "docs/COMMAND_ARCH_MAP.md edits (flow nodes APPL/RES/REST + 4 Established rows + Open gaps prune); underlying evidences: host-dispatch-kinds8-b-applier-20261214, applier-subkind-semantics-20261214, cast-enqueue-segment-closed-20261214, cast-commit-sites-census-20261214, rest-begin-chain-bound-20261214, mode-consumer-07fb0-found-20261214, client-derived-ctor-gate1-20261214, gate-c1-class-hunt-closed-20261214, footstep-trigger-wired-20261214, tk-battle-click-smoke-pass-20261214, enum-slot-census-negative-20261214",
+  "finding": "Map hygiene passage: the architecture map had grown stale (mode-sync and viewer-trigger gaps listed open after closure; cast/rest subsystems absent; evidence count off by ~90). Updated flow diagram (applier/resolver/rest nodes off the FUN_140294a0 dispatcher), added Established rows for cast chain, rest chain, mode/gates and viewer triggers with evidence stems, pruned closed gaps, and left genuinely open items (enemy-AI producer, Client UI->kind live segment, refresh flags minor, SampleCreate contract). No mechanism claims changed — documentation catch-up only",
+  "status": "PROVEN documentation update"
+}
