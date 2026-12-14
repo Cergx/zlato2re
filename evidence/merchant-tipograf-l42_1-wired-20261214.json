@@ -1,0 +1,7 @@
+{
+  "title": "Tipograf3 L3_2.P348_Marvian_Tipograf3 (l42_1 (79,63), inv020_caster_trader) wired as merchant p348l421 (owner key 208, generated-only): headless probe TRADE via universal-traider reply 803+close; terminal buy instance=12 ref=766 for 750, wallets 1000->250 / 642->1392, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 3: evidence/merchant-marvia-l42-wired-20261214.json (runs/trader-probe-20261214/probe4.py: l42_1 Tipograf TRADE via reply 803, slot8 inputs); save-decode refusal pinned ('save carries 0 L42_1 chunks, expected one'); generated stock level=10 seed=3 inv020 identical to p617l112/p876l21 (72 records, singleton instance12 ref766); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p348l421-checkpoint.json); test test_terminal_p348_l42_1_generated_only OK",
+  "finding": "Registry now 70 merchants / 70 covered placements of 99 (29 uncovered). Tipograf wired generated-only. Round-3 qualified-but-unwired: l5_2 citizen3 (156,139) inv019alch, l6_2 citizen1 (223,52) inv019jev, l6_2 monk1 (114,211) inv019alch, l7_2 richwoman5 (203,226) inv019jev, l9_1 monk1 (81,35) inv019alch, l9_2 caravaner2 (16,92) inv013",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken"
+}
