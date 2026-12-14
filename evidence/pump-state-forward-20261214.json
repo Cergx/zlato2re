@@ -1,0 +1,7 @@
+{
+  "title": "Pump case0xb forwards state transitions: read byte -> ServerAPI slot+0xa0 (FUN_1402abd8); FUN_0040eac8 +0xa0 call REFUTED (ClientAPI receiver DAT_0046d858)",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/dispref-20261214/qk6 (FindVirtCall 0xa0 = 2 sites), qk7 (FUN_0040eac8 [[0040eac8,0040efdc]] line34 (*DAT_0046d858+0xa0), line5 +0x6c gate); pump decomp runs/cmdvt-20261214/q00415e88 lines93-107 (case10->+0xa4, case0xb byte->+0xa0, case0xc byte->+0x98, case0xd byte->+0x9c)",
+  "finding": "Host pump FUN_00415e88 case 0xb: FUN_00412e6c reads state byte from stream, then ServerAPI slot+0xa0 state setter. Neighboring cases: 0xa->slot+0xa4, 0xc->slot+0x98, 0xd->slot+0x9c (byte-read forwards, targets in command vtable idx38/39/41). FUN_0040eac8's +0xa0 call is on ClientAPI object (DAT_0046d858) — different interface, refuted as state-setter issuer. Packet producer for case0xb still open",
+  "status": "PROVEN_STATIC. Producer OPEN"
+}
