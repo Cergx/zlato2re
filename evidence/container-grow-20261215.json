@@ -1,0 +1,7 @@
+{
+  "title": "Container grow FUN_0041bb6c(this,newCount): {entries+4,count+8,bitmap+0xc} stride 0x28; 0 frees both via DAT_00454810+8; else realloc entries+bitmap, copy min(old,new), zero bitmap tail",
+  "date": "2026-12-15",
+  "sources": "Verified EXE run runs/dispref-20261214/q41bb6c (FUN_0041bb6c [[0041bb6c,0041bc82]] lines3-45); caller evidence/ring-merge-tail-20261215.json",
+  "finding": "FUN_0041bb6c __thiscall(container,param_1=newCount): param==0 -> free entries+bitmap, count=0, return. Else alloc entries newCount*0x28 via (*DAT_00454810+4), bitmap (unaff_ESI+7)>>3 bytes zeroed, copy dword-blocks min(oldCount,newCount)*10 entries + bitmap words, (tail beyond head not read). Same container shape as Server slot+0x74 FUN_14030b38 grow",
+  "status": "PROVEN_STATIC (head 45/65 lines)"
+}
