@@ -25,10 +25,10 @@ from replay.effect_rows import (entry_allowed, expand_amount,
 class EffectRowsTests(TestCase):
     def test_entry_gates(self):
         self.assertTrue(entry_allowed(0, 0.5))
-        self.assertFalse(entry_allowed(0x02, 1.0))
-        self.assertTrue(entry_allowed(0x02, 0.0))
-        self.assertFalse(entry_allowed(0x04, 0.0))
-        self.assertTrue(entry_allowed(0x04, 1.0))
+        self.assertTrue(entry_allowed(0x02, 1.0))
+        self.assertFalse(entry_allowed(0x02, 0.0))
+        self.assertTrue(entry_allowed(0x04, 0.0))
+        self.assertFalse(entry_allowed(0x04, 1.0))
         self.assertFalse(entry_allowed(0x06, 0.5))
 
     def test_expand_amount(self):

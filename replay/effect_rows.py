@@ -3,7 +3,7 @@
 One call applies one target effect row [id, amount_field, flags,
 packed, ?] after a calculator hit. Entry gates on the row flags
 against the global phase float (0x14088e14 vtable+0xc): bit 0x02
-requires phase 0.0, bit 0x04 requires phase 1.0. The amount field
+requires phase 1.0, bit 0x04 requires phase 0.0. The amount field
 expands through FUN_140061e4 unless its range bits are the empty
 pattern. Cases ported here: pool drains 0x1f/0x20 (via the
 FUN_1400888c row transform and the c280/c1fc pool pairs), the
@@ -34,11 +34,13 @@ def _native_round(value: float) -> int:
 
 
 def entry_allowed(flags: int, phase: float) -> bool:
-    """FUN_1404f980 head gates: bit 0x02 needs phase 0.0, bit 0x04
-    needs phase 1.0 (constants 0x140922dc = 0.0f, 0x140922e0 = 1.0f)."""
-    if flags & 0x02 and phase != 0.0:
+    """FUN_1404f980 head gates: bit 0x02 needs phase 1.0, bit 0x04
+    needs phase 0.0 (constants 0x140922e0 = 1.0f for bit 0x02,
+    0x140922dc = 0.0f for bit 0x04; corrected 2026-12-14, was
+    swapped — evidence/entry-gate-correction-20261214.json)."""
+    if flags & 0x02 and phase != 1.0:
         return False
-    if flags & 0x04 and phase != 1.0:
+    if flags & 0x04 and phase != 0.0:
         return False
     return True
 

@@ -1,0 +1,7 @@
+{
+  "title": "CORRECTION: FUN_1404f980 entry gates bit-swapped vs port — native flags&2 requires phase==1.0, flags&4 requires phase==0.0 (port entry_allowed reversed); head structure bound",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/dmgapp-20261214 lines7-30 (bit2 compare vs _DAT_140922e0, bit4 vs _DAT_140922dc); Server.dll f32 0x140922e0=1.0, 0x140922dc=0.0 (pe_map, twice); port replay/effect_rows.py entry_allowed + tests/test_effect_rows.py:27-32 pinning reversed behavior",
+  "finding": "Native: if(flags&2 && phase!=1.0) return 0; if(flags&4 && phase!=0.0) return 0 (phase = vcall DAT_14088e14+0xc). Port entry_allowed implements opposite mapping and its test pins it — swapped in this commit. Head rest: row=param_3[5] (id, packed amount lo16/hi16 range-draw via FUN_140061e4 when middle bits pattern nonempty, flags, ...); ids 0,1,2,0x24-29 goto caseD_0; 0x1f LIFE drain (transform-life clamp[1,life], attacker gain via FUN_1400c280 pair + FUN_14019674), 0x20 EP drain (FUN_1400c1fc pair, clamp>=0) — both ported in effect_rows",
+  "status": "PROVEN_STATIC. Port fix+test update in same commit as this evidence"
+}
