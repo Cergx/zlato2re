@@ -1,0 +1,7 @@
+{
+  "title": "Actor vtable anchored at Server.dll 0x1408e484 (death bind +0x34): attack FUN_1401bbcc = slot21 (+0x54), writer FUN_1401ec40 = slot9 (+0x24), loader FUN_1401e758 = slot10 (+0x28), death FUN_14018350 = slot13 (+0x34)",
+  "date": "2026-12-14",
+  "sources": "Server.dll file bytes via pe_map at 0x1408e438-0x1408e4e4 (dword run of code VAs bounded by zeros/text); death offset +0x34 from prior runtime bind (notebook: FUN_14018350 vtable+0x34 code0xe); loader/writer binds from BT_HERO tail work",
+  "finding": "Code-pointer run ends at 0x1408e4dc (next dword is string data). Death slot FUN_14018350 at 0x1408e4b8; anchored by death-at-+0x34 bind, table base = 0x1408e484. From base: writer @+0x24, loader @+0x28, death @+0x34, attack FUN_1401bbcc @+0x54 (idx21), last slot @+0x58 = FUN_14017798. Dwords before 0x1408e484 (0x14019784/80/7c thunk cluster) belong to an adjacent preceding table. Class name not read (header dword at base-4 points to code, no RTTI name)",
+  "status": "PROVEN_STATIC (file bytes). Base anchored by death-offset bind"
+}
