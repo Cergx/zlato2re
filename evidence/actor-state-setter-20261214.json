@@ -1,0 +1,7 @@
+{
+  "title": "Actor state field +0x21c bound: setter FUN_1402abd8 (old->new, state13=death blocks exit hook FUN_14016d98, exits from 14/18 adjust AP+0x1504); writers also notifier FUN_140358d4 and spawn copy FUN_1404307c (packet[0x87])",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 runs runs/dispref-20261214/qj8 (FindDispRefs 0x21c census 15 sites), qj9 (FUN_1402abd8 [[1402abd8,1402af24]] lines6-45)",
+  "finding": "FUN_1402abd8(this,idx,param_2): bitmap-resolve actor; old=+0x21c; +0x21c:=param_2; resolve person record via +0x2564 table; if param_2!=13 && DAT_14088de8+0x2cc gate: FUN_14016d98(person,0) exit hook; if old in {14,18} && *(DAT_1407fb34+0x8c)==0 && this+0x605c!=0: AP(+0x1504) -= FUN_14009494(manager,idx) (exit cost/refund). Tick FUN_14027494 branches: state13 -> death loot FUN_14053644, state15 -> FUN_14048160 cleanup. Readers: death handler FUN_14018350, vtable slot FUN_14016e68, spawn FUN_14018990",
+  "status": "PROVEN_STATIC. State value names beyond 13=death OPEN"
+}
