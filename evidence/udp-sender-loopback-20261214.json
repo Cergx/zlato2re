@@ -1,0 +1,7 @@
+{
+  "title": "UDP sender found: FUN_004147c4 sendto fragmenter (0x400 chunks, len at pkt+0x802, WSAEWOULDBLOCK retry) with loopback mode FUN_00414bb0 (peer param^1 ring DAT_00457ae0 stress-drop); FUN_00414e88 sockaddr builder; SP transport = in-process loopback queue",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs q414e88 (complete 9), q4147c4 (48 lines head), q414bb0 (98 lines head)",
+  "finding": "FUN_00414e88(this=out,param=src) complete: *(u32*)this=2 (AF_INET); addr=*(src+4); port=*(u16*)(src+2). FUN_004147c4(this,slot,param_2=pkt): if *(int*)this==0 -> FUN_00414bb0(slot,pkt) loopback; if 0<mode<3 && socket (&DAT_0047d908)[slot]!=0: FUN_004149d4(this,&sockaddr); len_total=pkt[0x802]; frags=ceil(len/0x400); loop sendto(sock, pkt+off, fraglen, 0, &sockaddr, 0x10); -1 -> WSAGetLastError()==0x2733 retry. FUN_00414bb0(slot,pkt) head: peer=slot^1; stress gates *(DAT_00469b98+0x8c) + FUN_004375ac() random drop (callback DAT_0046d874 'STRESS packet intentionally dro...'); slot1 reversing-messages stress (DAT_00465be0 %5+1); memcpy pkt -> ring &DAT_00457ae0+slot*0x2004 (len pkt[0x802]). Transport abstraction: mode field selects real UDP vs in-process loopback ring consumed by FUN_00414afc/FUN_00414324",
+  "status": "PROVEN_STATIC (heads)"
+}
