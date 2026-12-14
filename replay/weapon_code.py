@@ -166,9 +166,11 @@ def select_weapon_effect(effects, *, record_valid=True,
     callers filter those).  ``record_valid`` folds the actor-record
     null / ``(record+0x14 & 2) == 0`` and null-owner -1 returns.
     ``kind260_nonzero`` is FUN_1402b048(actor) != 0 (record+0x260);
-    ``mode`` is the selector's param_2; ``vcall58_zero`` is the
-    manager vcall+0x58 result being 0 (consulted only when the
-    gate is armed).  Returns the selected effect id or -1.
+    ``mode`` is the selector's param_2 (the FUN_14054ff0 call site
+    passes -1, leaving probe polarity to the kind predicate);
+    ``vcall58_zero`` is the manager vcall+0x58 result being 0
+    (consulted only when the gate is armed).  Returns the
+    selected effect id or -1.
 
     Native flow: probe bit is 0x1000 when the kind predicate fires
     or mode==1, else 0x2000 (mode==0 forces 0x2000).  Scanning in
