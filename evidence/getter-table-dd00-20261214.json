@@ -1,0 +1,7 @@
+{
+  "title": "PTR_LAB_1408dd00 is NOT a fn-pointer vtable: 12 identical entries 0x1406b0ce (mid-instruction, function=none) — decompiler vptr misread; dd60 = 2 code ptrs + string data. Getter-class vtable still unidentified [OPEN]",
+  "date": "2026-12-14",
+  "sources": "Server.dll byte-reads (0x1408dd00 all 0x1406b0ce; 0x1408dd60 [0]=0x1400e0dc,[1]=0x1400e0bc then ASCII); verified srv_p3 run runs/dispref-20261214/q1406b0ce (ListingAt function=none, DATA xrefs from dd00..)",
+  "finding": "FUN_1400d7e4 ctor assigns *param_1=0x1408dd00 and param_1[0x10]=0x1408dd60, but dd00 entries are repeated non-code address 0x1406b0ce (likely .rdata string/table region) — assignments are field inits, not vtables. ca4c/bde0 `this` class vtable (+0x14/+0x18/+0x28 slots) remains unidentified; mode-flag consumer OPEN",
+  "status": "PROVEN_STATIC refutation"
+}
