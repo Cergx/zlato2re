@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1404a04c item-transaction processor decoded: type dispatch (0x34 move / 0x32 destroy / 0x33 owner-tag / switch 0 remove, 1 buy-with-price, 2-5 FUN_140455c0, 6 FUN_14044b20, 7-8 FUN_14044f80, 9 FUN_140447c8, default throw)",
+  "date": "2026-12-14",
+  "sources": "Saved verified srv_p3 decomp runs/pctdec-20261214 (lines 70-610 read); Server.dll f32/f64 at 0x14091e80=0.5, e88=0.01, e90=0.1, e98=0.9(f32), e9c=0.25(f32), ea0=0.5(f32), ea4=0.0; ed0/ed4 double-rounding magic",
+  "finding": "Params: this=world, param_1=buyer person, param_2=item ref, param_3=source person, param_4=dest person(-1=drop), param_5=type, param_6=count (neg=all). Item record: +0xc owner-bits12-23, +0xb0 stack count. Case1 (buy): skill18=FUN_1400cb64(world,param_1,0x12); unit=(skill18<10)?base(item+0x14)*0.1:0; if skill18<15 factor=((skill18*3+FUN_1400d5a8*0.5+FUN_1400d540-count*unit*0.5)-(item+0x20*3+round))*0.01, capped 0.9 (+0.25 if settings+0x8c && flags&0x100); else factor=0.9 AND local_30=1 -> after FUN_14006288(factor) success, reputation(param_1)-=1 via FUN_1400aa18(cc0c-1). Settings+0x8c gate also awards FUN_140520e0(world,param_1,10|30 by flags&0x100). FUN_14006288 fail -> FUN_1401c840+event 0xaa, return 0. Types 0x34/0x32/0/1 all decrement+0xb0, notify FUN_1404cd28/ec2c, cleanup FUN_1404dd6c at 0. Default throws 'Error: Undefined item transaction type' (0x140920b4)",
+  "status": "PROVEN_STATIC (decomp+constants). FUN_1400d540/d5a8 stat identity and FUN_14006288/455c0/44b20/44f80/447c8 internals open"
+}
