@@ -1,0 +1,7 @@
+{
+  "title": "Queue thunk 0x42ca26 (CALL FUN_00417b08;RET) has ZERO references: CallersOf=0, PE dword scan hits=0 — unreachable third producer candidate REFUTED as EXE producer; types11/12/13 queued-struct builders still OPEN",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/dispref-20261214/q42ca26c (CallersOf 0x42ca26 = 0), q42ca04 (neighbor FUN_0042ca04 init stub registered at [0x46c2c8], body [[0042ca04,0042ca1a]]), q42c98c (FUN_0042c98c [[0042c98c,0042ca03]] FUN_004376db register); PE scan GoldenLand.exe dword 0x0042ca26 count=0",
+  "finding": "Third FUN_00417b08 call site is a tail-call thunk with no static references in EXE (callers 0, data pointer absent). Enclosing region: FUN_0042c98c (FUN_004376db(&DAT_0046c6e0,0x110,0x10,FUN_00411e80) registration) and FUN_0042ca04 (stores own addr to [0x46c2c8], calls [DAT_0046d860]+4, FUN_00412054(DAT_00454a60)). Queued types 11/12/13 builders not in EXE literal producers [OPEN: Client-side or computed]",
+  "status": "PROVEN_STATIC refutation (thunk). Type11-13 builders OPEN"
+}
