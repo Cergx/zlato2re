@@ -1,0 +1,7 @@
+{
+  "title": "Dispatcher mailbox: opcode 0x4b kind*(actor+8) 0x13/0x14 -> FUN_120c7358(DAT_12110f28,0xc,heroId,0,resolvedId); kind0x16 -> state+0x6f0=1/+0x6f4=id FUN_12044498; opcode 0x43 kinds -> +0x6f0=8/1",
+  "date": "2026-12-15",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1205625c lines110-160",
+  "finding": "FUN_1205625c: iVar4=*(actor+8) kind. opcode==0x4b: kind 0x13||0x14 -> FUN_120c7358(DAT_12110f28,0xc,FUN_120c54dc(...),0,local_830) mailbox enqueue type 0xc; kind==0x16 -> *(DAT_12110f28+0x6f4)=resolvedId, +0x6f0=1, FUN_12044498(*(this+400)). opcode 0x43 (else at line131): kind 0x13/0x14 -> +0x6f0=8; kind 0x16 -> +0x6f0=1; both +0x6f4=resolvedId then FUN_12044498. Mode 1/2/3 + 0x4b: resolve this+0x194 (fallback +0x198 unless mode3), bitmap-gated DAT_12110edc actor fetch",
+  "status": "PROVEN_STATIC (lines 110-160/698)"
+}
