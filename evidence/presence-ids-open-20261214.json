@@ -1,0 +1,7 @@
+{
+  "title": "Presence-check ids 58-70 (0x3a-0x46) names OPEN: IDSPEC registration table (GoldenLand.exe FUN_0041fd20) is the name source; port binds only IDSPEC_SILENCE=0x49, IDSPEC_POISON_DMG=0",
+  "date": "2026-12-14",
+  "sources": "FUN_14008b78 presence scan (runs/physresdec-20261214/q2); port replay/effect_rows.py has_silence (0x49 IDSPEC_SILENCE, registration FUN_0041fd20), tick_poison (field0==0 IDSPEC_POISON_DMG), status records 5-dword at +0x110c cap 0x32",
+  "finding": "8b78 presence table (this+0x44, stride 0x14, count +0x48) vs port status records (+0x110c) — same array via different base or sibling table unresolved. Ids 58-70 likely IDSPEC status ids (silence 73 just above range). Naming requires dumping EXE registration FUN_0041fd20 name table — next step identified, not done",
+  "status": "OPEN (source identified)"
+}
