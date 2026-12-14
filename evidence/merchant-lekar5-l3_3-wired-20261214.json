@@ -1,0 +1,7 @@
+{
+  "title": "Lekar5 L0.P787_lekar5 (l3_3 (234,330), inv019_alchemist_trader) wired as merchant p787l33 (owner key 202, generated+save-derived): decode pin 28 rec/3548, snapshot instances 4; generated buy instance=9 ref=939 for 175, wallets 1000->825 / 642->817, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 2: evidence/merchant-l2_1-pair-wired-20261214.json (runs/trader-probe-20261214/probe3.py: l3_3 lekar5 TRADE via reply 803, slot8 inputs); slot1 decode: load_person_inventory L3_3 unique (28 records, wallet 3548), load_trade_snapshot seller 3548 buyer 64846 cap 134 instances 4 (slot2 also OK seller 2070; slot3/slot6 refuse 'current_instances must contain a captured instance'); generated level=10 seed=3 inv019 identical to p472l10 (21 records, singleton instance9 ref939); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p787l33-checkpoint.json); test test_terminal_p787_l3_3_generated_and_saved OK",
+  "finding": "Registry now 64 merchants / 64 covered placements of 99 (35 uncovered). Lekar5 carries both arms. Remaining round-2 qualified-but-unwired: l3_3 P654 second placement (190,265) inv019_jeveler (uniqueness trap vs wired (191,342) — probe before wiring), l42 P231_Old_Man (102,43) inv019_jeveler",
+  "status": "PROVEN_OFFLINE (decode + snapshot + pipe pins green); walk pin not taken (l3_3 walk blocked on missing configured l3_1 source save)"
+}
