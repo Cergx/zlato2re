@@ -6363,6 +6363,24 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p348l421-walk-checkpoint.json', 250, 1392, 208, 'merchant',
             'nearest=L3_2.P348_Marvian_Tipograf3@79,63 distance=6')
 
+    def test_walk_p324_l19_generated_anchor(self):
+        # Bugs_Traders_Concurent1 (l19 (253,120)) at the fresh l19
+        # anchor itself (partner entry L19_e_L19_2 (186,98); all four
+        # l19 entrance origins are unblocked); custom d89_1 trade
+        # reply is choose 4.
+        self._walk_anchor_run(
+            'l19', 186, 98, [],
+            'p324l19', '253 120', 12,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P324_Bugs_Traders_Concurent1 buyer_wallet=1000 '
+            'seller_wallet=607 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=12 '
+            'ref=1 x1 for 100.',
+            'Wallets: Hero 1000->900; merchant 607->707.',
+            'p324l19-walk-checkpoint.json', 900, 707, 217, 'merchant',
+            'nearest=L0.P324_Bugs_Traders_Concurent1@253,120 distance=6',
+            choice='4')
+
     def test_walk_p74_l2_2_1_generated_anchor(self):
         # Piven inside the l2_2_1 fresh anchor itself (no hop);
         # slot1-rows trade reply 13632 is choose 2.
