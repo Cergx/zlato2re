@@ -1,0 +1,7 @@
+{
+  "title": "Actor snapshot FUN_1201b034(api,actorId): rec=vtable[+4](actorId); this+0x14=actorId; copy 0x47 dwords rec->this+0x50; vtable[+0xc](),vtable[+0x10](this+0x40); miss zeroes +0x50 block",
+  "date": "2026-12-15",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1201b034 (FUN_1201b034 [[1201b034,1201b1c3]] lines3-40)",
+  "finding": "FUN_1201b034 __thiscall(this,param_1=actorId): puVar1=(**(this+0+4))(param_1) actor record ptr; if nonnull: *(this+0x14)=param_1; loop 0x47 dwords copy puVar1->(this+0x50); then (**( *(int*)this +0xc))() and (**(...+0x10))(this+0x40) recompute hooks; return. Miss: zero *(this+0x50..+0xa8...) dword block (lines22-40 shown, 90 total)",
+  "status": "PROVEN_STATIC head (40/90 lines)"
+}
