@@ -1,0 +1,7 @@
+{
+  "title": "Physical-resist SET/PCT approximation in hero_card._physical_resists is EXACT on the whole save corpus: zero worn modifier rows with ids 0x13/0x14/0x15 across slot0/1/2/3/4/6/8 (measured via slice_inputs._saved_worn_rows); board 'физ-резисты эмпирика' is stale — native getter formula already ported",
+  "date": "2026-12-14",
+  "sources": "replay/hero_card.py _physical_resists (FUN_1201d244/d088/cecc formula, f32 coefficients from Client .data1); corpus census 2026-12-14 over authoritative Saves slot0/1/2/3/4/6/8 worn rows (23+8+1+1 rows, 0 hits for mods 0x13/0x14/0x15); tests/test_hero_card.py OK (10 tests), tests/test_magic_cost.py OK (15 tests)",
+  "finding": "_physical_resists approximates the modifier SET/PCT harvest channels by the flat ADD total. That approximation is observably exact iff no applicable worn row carries mod 0x13 (chopping), 0x14 (crushing) or 0x15 (piercing) — census: none exist in any corpus save's worn set (slot1's 23 rows included, previously verified by docstring claim; now extended to slot0/2/3/4/6/8). Board row calling physical resists 'по-прежнему эмпирика' is stale relative to the ported native formula (evidence/resist-getters-20261213.json). Deferred plumbing (pass modifier rows into _physical_resists for SET/PCT) is justified only when a save/gameplay source with such rows appears; until then identity+total is not an approximation on any observable input. No code change",
+  "status": "PROVEN_OFFLINE corpus audit; no code change"
+}
