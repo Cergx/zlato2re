@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1400d540 = DEX getter (mod9 on record+0x58), FUN_1400d5a8 = PERC getter (mod8 on record+0x5c); both clamp [1, settings+0x8c], hero-bonus fields +0x174/+0x178",
+  "date": "2026-12-14",
+  "sources": "Verified headless runs runs/statdec-20261214 (d540 body [[1400d540,1400d5a7]], d5a8 [[1400d5a8,1400d60f]]); mod-id names DEX=9/PERC=8 from Client sheet snapshot evidence (stats cache slots, mods6/7/9DEX/8PERC/10INT/11WIS/12LUCK); a04c haggle use (DEX + PERC*0.5)",
+  "finding": "Shape (both): if param_1!=record+0x14 select via FUN_14007e20; v=round619c(FUN_14007fb0(field,mod)); if record+0xc!=0 v+=bonus(+0x174/+0x178); clamp min1, cap *(DAT_1407fb64+0x8c). d540: field+0x58 mod9 (DEX). d5a8: field+0x5c mod8 (PERC). Fields adjacent in 7-stat block +0x50..68. Haggle formula uses DEX + 0.5*PERC + 3*skill18",
+  "status": "PROVEN_STATIC (bodies) + mod names cross-bound from snapshot census"
+}
