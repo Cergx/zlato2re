@@ -9,7 +9,12 @@ runs/pathfind-port-20261216):
   (FUN_140025ac), runs ffd4. ffd4 nonzero -> fail (0). Else back-walk
   parents (+0x10 stride-8 table) from the last current cell (+0x2c/+0x30)
   until the start pair (pair[0], pair[1]); path length at +0x40; return 1.
-  The mode=0 twin FUN_14010d38 inlines the same loop; not ported.
+  The mode=0 twin FUN_14010d38 (find_path_to_dest) inlines the same
+  blocks but pops until the dest cell itself surfaces (no budget cut),
+  with an expansion counter abort past 0x834 gated on pair+0x10 and
+  the gv_addon setting, then LOS-smooths the back-walked path
+  (FUN_14014d70 when this+0x4c==0, else FUN_14012d4c; both take an
+  explicit los predicate here).
 - ffd4 loop per round: visited[current] = 2; then eight unrolled
   direction blocks in fixed order (dx,dy,cost): (+1,0,10), (-1,0,10),
   (0,+1,10), (0,-1,10), (+1,-1,14), (+1,+1,14), (-1,-1,14), (-1,+1,14).
@@ -48,6 +53,48 @@ _DIRECTIONS = (
 )
 
 
+def _expand_round(width, height, pass_grid, collision, mgr_w, mgr_h,
+                  footprint, blocked_id, visited, parent, cost, cur):
+    """One ffd4 round of direction blocks from cur (visited set by caller)."""
+    for dx, dy, step in _DIRECTIONS:
+        cand0x = cur[0] + dx
+        cand0y = cur[1] + dy
+        if cand0x == 0 or cand0y == 0:
+            continue
+        if cand0x >= mgr_w or cand0y >= mgr_h:
+            continue
+        if collision(cand0x, cand0y):
+            continue
+        for fx, fy in footprint:
+            cx = fx + cur[0] + dx
+            cy = fy + cur[1] + dy
+            if cx < 0 or cy < 0 or cx >= width or cy >= height:
+                continue
+            gv = pass_grid[cy * width + cx]
+            if gv == -1 or gv == blocked_id:
+                continue
+            idx = cy * width + cx
+            st = visited[idx]
+            if st == 1:
+                if cost.improve(cx, cy, step):
+                    parent[idx] = cur
+                st = visited[idx]
+            if st == 0:
+                visited[idx] = 1
+                parent[idx] = cur
+                cost.insert(cx, cy, step)
+
+
+def _back_walk(parent, width, cur, start):
+    path = []
+    node = cur
+    while node != (start[0], start[1]):
+        path.append(node)
+        node = parent[node[1] * width + node[0]]
+    path.append(node)
+    return path
+
+
 def find_path(width, height, pass_grid, collision, mgr_w, mgr_h,
                     start, dest, footprint, blocked_id=-1, budget=400, mode=1):
     cost = PathCost(width)
@@ -57,44 +104,62 @@ def find_path(width, height, pass_grid, collision, mgr_w, mgr_h,
     cur = (start[0], start[1])
     while True:
         visited[cur[1] * width + cur[0]] = 2
-        for dx, dy, step in _DIRECTIONS:
-            cand0x = cur[0] + dx
-            cand0y = cur[1] + dy
-            if cand0x == 0 or cand0y == 0:
-                continue
-            if cand0x >= mgr_w or cand0y >= mgr_h:
-                continue
-            if collision(cand0x, cand0y):
-                continue
-            for fx, fy in footprint:
-                cx = fx + cur[0] + dx
-                cy = fy + cur[1] + dy
-                if cx < 0 or cy < 0 or cx >= width or cy >= height:
-                    continue
-                gv = pass_grid[cy * width + cx]
-                if gv == -1 or gv == blocked_id:
-                    continue
-                idx = cy * width + cx
-                st = visited[idx]
-                if st == 1:
-                    if cost.improve(cx, cy, step):
-                        parent[idx] = cur
-                    st = visited[idx]
-                if st == 0:
-                    visited[idx] = 1
-                    parent[idx] = cur
-                    cost.insert(cx, cy, step)
+        _expand_round(width, height, pass_grid, collision, mgr_w, mgr_h,
+                      footprint, blocked_id, visited, parent, cost, cur)
         budget_now = cost.budget_g()
         nxt = cost.pop()
         if nxt is None:
             return (False, [], None)
         cur = nxt
         if budget <= budget_now:
-            # ff28 back-walk from cur to start via parents
-            path = []
-            node = cur
-            while node != (start[0], start[1]):
-                path.append(node)
-                node = parent[node[1] * width + node[0]]
-            path.append(node)
-            return (True, path, cur)
+            return (True, _back_walk(parent, width, cur, start), cur)
+
+
+def _smooth(raw, los):
+    """Twin smoothing loop: from the last raw point (start), repeatedly
+    take the first raw point (scanning from raw[0]) the LOS predicate
+    accepts; stops when the kept point equals raw[0]. Native rescans
+    from index 0 after every kept point; an exhausted scan retries
+    (callers must supply a predicate true for adjacent/self pairs,
+    as both native predicates are for the path's own consecutive
+    cells)."""
+    out = []
+    kept = raw[-1]
+    while kept != raw[0]:
+        for cand in raw:
+            if los(kept, cand):
+                break
+        out.append(cand)
+        kept = cand
+    return out
+
+
+def find_path_to_dest(width, height, pass_grid, collision, mgr_w, mgr_h,
+                      start, dest, footprint, blocked_id=-1,
+                      los=lambda a, b: True, abort_check=None):
+    """FUN_14010d38 twin: mode-0 seed, pop until dest popped (no budget
+    cut), then back-walk + LOS smoothing. Returns (found, smoothed,
+    raw). abort_check mirrors the counter>0x834 world callback gate:
+    invoked per non-dest pop past 2100 expansions when provided;
+    returning False aborts (native return 0)."""
+    cost = PathCost(width)
+    cost.seed(dest[0], dest[1], 0)
+    visited = [0] * (width * height)
+    parent = [None] * (width * height)
+    cur = (start[0], start[1])
+    expansions = 0
+    while True:
+        visited[cur[1] * width + cur[0]] = 2
+        _expand_round(width, height, pass_grid, collision, mgr_w, mgr_h,
+                      footprint, blocked_id, visited, parent, cost, cur)
+        nxt = cost.pop()
+        if nxt is None:
+            return (False, [], [])
+        cur = nxt
+        if cur == (dest[0], dest[1]):
+            raw = _back_walk(parent, width, cur, start)
+            return (True, _smooth(raw, los), raw)
+        over = expansions > 0x834
+        expansions += 1
+        if over and abort_check is not None and not abort_check():
+            return (False, [], [])

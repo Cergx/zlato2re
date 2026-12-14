@@ -50,7 +50,7 @@ FLOORS = {
     'test_effect_rows.py': 24,
     'test_modifier_eval.py': 8,
     'test_pathcost.py': 8,  # FUN_140025ac/25cc/27c4/029dc/02ae0 leaves
-    'test_pathfind.py': 9,  # FUN_1400ff28/ffd4 driver (EXE mgr slots bound)
+    'test_pathfind.py': 13,  # FUN_1400ff28/ffd4 + FUN_14010d38 twin
     'test_slice_inputs.py': 6,
     'test_physical_damage.py': 5,
     'test_cscript_dialogue_subset.py': 73,

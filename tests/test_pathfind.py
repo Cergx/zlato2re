@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
-from replay.pathfind import find_path
+from replay.pathfind import find_path, find_path_to_dest
 
 
 def open_grid(w, h, blocked=()):
@@ -101,6 +101,43 @@ class PathfindTest(unittest.TestCase):
             footprint=[(0, 0), (1, 0)], budget=10))
         self.assertTrue(found)
         self.assertEqual(path[-1], (1, 1))
+
+
+class TwinTest(unittest.TestCase):
+    def kw(self, **over):
+        base = dict(width=5, height=5, pass_grid=open_grid(5, 5),
+                    collision=lambda x, y: False, mgr_w=5, mgr_h=5,
+                    start=(1, 1), dest=(3, 1), footprint=[(0, 0)],
+                    blocked_id=-1)
+        base.update(over)
+        return base
+
+    def test_dest_pop_found_and_raw_chain(self):
+        found, smoothed, raw = find_path_to_dest(**self.kw())
+        self.assertTrue(found)
+        self.assertEqual(raw[0], (3, 1))
+        self.assertEqual(raw[-1], (1, 1))
+        self.assertTrue(king_steps(raw))
+
+    def test_smooth_always_true_los(self):
+        found, smoothed, raw = find_path_to_dest(
+            **self.kw(los=lambda a, b: True))
+        self.assertTrue(found)
+        self.assertEqual(smoothed, [(3, 1)])
+
+    def test_smooth_adjacent_only_los(self):
+        def los(a, b):
+            return max(abs(a[0] - b[0]), abs(a[1] - b[1])) <= 1
+        found, smoothed, raw = find_path_to_dest(**self.kw(los=los))
+        self.assertTrue(found)
+        self.assertEqual(smoothed, list(reversed(raw))[1:])
+
+    def test_unreachable_dest_fails(self):
+        ring = [(2, 2), (3, 2), (4, 2), (2, 3), (4, 3), (2, 4), (3, 4), (4, 4)]
+        found, smoothed, raw = find_path_to_dest(**self.kw(
+            pass_grid=open_grid(5, 5, ring), dest=(3, 3)))
+        self.assertFalse(found)
+        self.assertEqual(raw, [])
 
 
 if __name__ == '__main__':
