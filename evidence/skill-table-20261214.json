@@ -1,0 +1,7 @@
+{
+  "title": "Skill registration table COMPLETE (0-26) from EXE FUN_0042e0e8: trio skills 20=HEALING, 22=SMITH, 25=ALCHEMY; effect-row types named (0=NATRMAG-gated nature, 1=SHADMAG shadow, 2=GODSMAG gods); haggle roll skill18=STEAL, Client quote skill16=TRADE",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/id-spec-20261214/qs (FUN_0042e0e8 [[0042e0e8,0042e342]], xref from SKILL_GODSMAG 0x485e6c); cross-checks: crit gate skill24=CRITICAL_HIT, ranged skill9=WPN_DIST, capacity/AC skill6=ATHLETIC, equip gate skill23=IDENTIFY, Client quote selector 0x10 (runs/20261210T161559Z-client-trade-quote/outcome.md)",
+  "finding": "Skills: 0 GODSMAG,1 ELEMMAG,2 LGHTMAG,3 DARKMAG,4 SHADMAG,5 NATRMAG,6 ATHLETIC,7 WPN_CRUSH,8 WPN_STAFF,9 WPN_DIST,10 WPN_SPEAR,11 WPN_THROW,12 WPN_SWORD,13 WPN_AXE,14 WPN_HAND,15 SCOUT,16 TRADE,17 MAGICUSE,18 STEAL,19 HACK,20 HEALING,21 TALKING,22 SMITH,23 IDENTIFY,24 CRITICAL_HIT,25 ALCHEMY,26 TACTIC. Trio: poison channel fed by HEALING(20), fire by SMITH(22), cold by ALCHEMY(25) — skill names now bound (channels from evidence/resist-trio-channels-20261214.json stand). Effect-row types: type0 gate NATRMAG, type1 SHADMAG, type2 GODSMAG = magic-damage bonus categories. a04c acceptance roll uses STEAL(18) (fencing), Client quote discount uses TRADE(16) — distinct skills, both bound",
+  "status": "PROVEN_STATIC (full registration dump + cross-checks)"
+}
