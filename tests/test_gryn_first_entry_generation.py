@@ -6381,6 +6381,22 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'nearest=L0.P324_Bugs_Traders_Concurent1@253,120 distance=6',
             choice='4')
 
+    def test_walk_p166_l19_4_generated_chained(self):
+        # Varuh (l19_4 (19,50)) via the fresh l19 anchor and
+        # tg_exit_L19_4; custom d166 trade reply is choose 2.
+        self._walk_anchor_run(
+            'l19', 186, 98, ['exit-select tg_exit_L19_4.scr 1431 461'],
+            'p166l194', '19 50', 59,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L50.P166_Varuh buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=59 '
+            'ref=436 x1 for 562.',
+            'Wallets: Hero 1000->438; merchant 642->1204.',
+            'p166l194-walk-checkpoint.json', 438, 1204, 196, 'merchant',
+            'nearest=L50.P166_Varuh@19,50 distance=6',
+            choice='2')
+
     def test_walk_p74_l2_2_1_generated_anchor(self):
         # Piven inside the l2_2_1 fresh anchor itself (no hop);
         # slot1-rows trade reply 13632 is choose 2.
