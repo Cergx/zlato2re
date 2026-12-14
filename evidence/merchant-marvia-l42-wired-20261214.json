@@ -1,0 +1,7 @@
+{
+  "title": "Marvia civil2 L0.P570_Marvia_civil2 (l42 (70,61), inv009_armor_trader) wired as merchant p570l42 (owner key 207, generated-only): headless probe TRADE via universal-traider reply 803+close; terminal buy instance=59 ref=436 for 562, wallets 1000->438 / 642->1204, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 3: evidence/merchant-smith2-l4_2_2-wired-20261214.json (runs/trader-probe-20261214/probe4.py: l42 Marvia TRADE via reply 803, slot8 inputs); save-decode refusal pinned ('save carries 0 L42 chunks, expected one'); generated stock level=10 seed=3 inv009 identical to p166l10/p724l11 (59 records, singleton instance59 ref436); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p570l42-checkpoint.json); test test_terminal_p570_l42_generated_only OK",
+  "finding": "Registry now 69 merchants / 69 covered placements of 99 (30 uncovered). Marvia wired generated-only. Round-3 qualified-but-unwired: l42_1 Tipograf3 (79,63) inv020, l5_2 citizen3 (156,139) inv019alch, l6_2 citizen1 (223,52) inv019jev, l6_2 monk1 (114,211) inv019alch, l7_2 richwoman5 (203,226) inv019jev, l9_1 monk1 (81,35) inv019alch, l9_2 caravaner2 (16,92) inv013",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken"
+}
