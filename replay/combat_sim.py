@@ -188,3 +188,24 @@ def presentation_events(result: dict) -> list[dict]:
                        'crit': bool(ev.get('crit')),
                        'round': ev['round']})
     return events
+
+
+_SFX_ANIM = {'ss_attack': 'attack', 'suffer': 'suffer', 'die': 'die'}
+
+
+def combat_sfx_keys(sounds_pak, result: dict, res_by_fighter: dict) -> list:
+    """Resolve presentation events to packaged sfx keys (fail-soft []).
+
+    res_by_fighter maps sim fighter keys to persons\\ res dirs; fighters
+    without a dir (zem/ilon have none in sounds.pak) resolve to [] —
+    silence, never a guessed fuzzy pick (same discipline as
+    sound_map.vo_for_sef_resource). 'ss_attack' presentation action maps
+    to the 'attack' sfx anim prefix.
+    """
+    from replay.sound_map import anim_sfx
+    resolved = []
+    for ev in presentation_events(result):
+        res = res_by_fighter.get(ev['actor'])
+        keys = anim_sfx(sounds_pak, res, _SFX_ANIM[ev['action']]) if res else []
+        resolved.append({**ev, 'sfx': keys})
+    return resolved

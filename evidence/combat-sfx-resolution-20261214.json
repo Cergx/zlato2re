@@ -1,0 +1,7 @@
+{
+  "title": "Combat presentation events resolve to packaged sfx keys: combat_sim.combat_sfx_keys maps ss_attack->attack/suffer/die via anim_sfx; hero attack resolves 46 keys persons\\hero\\attack_sounds\\*, zem/ilon honestly [] (no res dirs in sounds.pak)",
+  "date": "2026-12-14",
+  "sources": "replay/combat_sim.py combat_sfx_keys (new); tests/test_combat_sim.py test_combat_sfx_keys_resolve_hero_attack_only (new, 14 tests OK); offline pak census 2026-12-14 (anim_sfx hero/attack=46, aspid attack=2 suffer=2; hero flat suffer1.wav/die.wav naming variants not matched by suffer_/die_ prefixes)",
+  "finding": "presentation_events -> sfx resolution is fail-soft per fighter: res_by_fighter supplies persons\\ dirs; only 'hero' exists among sim fighters (zem/ilon dirs absent in sounds.pak — verified census), hero ss_attack resolves the 46-key attack_sounds tree, hero suffer/die resolve [] because packaged names are suffer1.wav/die.wav (no underscore) — documented naming gap, not patched by guessing variants. Tk playback consumption (play_sample_ref per event) remains the open viewer step; model+resource layers now complete and test-pinned",
+  "status": "PROVEN_OFFLINE resolution; Tk playback OPEN"
+}

@@ -8,7 +8,8 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
     if entry not in sys.path:
         sys.path.insert(0, entry)
 
-from replay.combat_sim import MAX_LIFE, presentation_events, simulate_battle
+from replay.combat_sim import (MAX_LIFE, combat_sfx_keys, presentation_events,
+                               simulate_battle)
 
 
 class CombatSimTest(unittest.TestCase):
@@ -54,6 +55,26 @@ class CombatSimTest(unittest.TestCase):
             self.assertEqual(events[i]['action'], 'ss_attack')
             self.assertIn(events[i + 1]['action'], ('suffer', 'die'))
             self.assertEqual(events[i]['round'], events[i + 1]['round'])
+
+    def test_combat_sfx_keys_resolve_hero_attack_only(self):
+        import os
+        from automation.host_paths import resolve_host_path
+        from replay.pak_reader import Pak
+        base = os.fspath(resolve_host_path('authoritative_zlato2')) + '\\Data'
+        pak = Pak(os.path.join(base, 'sounds.pak'))
+        result = simulate_battle(1)
+        resolved = combat_sfx_keys(pak, result, {'hero': 'hero'})
+        self.assertEqual(len(resolved), len(presentation_events(result)))
+        hero_attacks = [e for e in resolved
+                        if e['actor'] == 'hero' and e['action'] == 'ss_attack']
+        self.assertTrue(hero_attacks)
+        for ev in hero_attacks:
+            self.assertTrue(ev['sfx'])
+            self.assertTrue(all(k.startswith('sounds\\persons\\hero\\')
+                                for k in ev['sfx']))
+        # zem/ilon have no persons\\ res dir: honest silence, not guesses
+        others = [e for e in resolved if e['actor'] != 'hero']
+        self.assertTrue(all(e['sfx'] == [] for e in others))
 
     def test_ilon_hero_chain_crits_and_varies(self):
         result = simulate_battle(1)
