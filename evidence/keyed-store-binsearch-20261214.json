@@ -1,0 +1,7 @@
+{
+  "title": "FUN_00408524 = binary search over sorted key index (this+0x1c stride8, count+0x18): entry[0]=key, entry[1]=chain bucket; returns entry+mid index or NULL",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q408524 (FUN_00408524 [[00408524,004085d5]] 31 lines)",
+  "finding": "FUN_00408524(this,key,outIdx): if *(this+0x18)==0 return NULL; binary search lo/hi over count *(this+0x18) entries at this+0x1c (8-byte stride): mid entry ptr; key==entry[0] -> *outIdx=mid, return entry; key<entry[0] hi=mid-1 else lo=mid+1; miss -> *outIdx=0 return NULL. Two-level store: sorted index -> bucket# (entry[1]) -> chain at this+0xc",
+  "status": "PROVEN_STATIC"
+}
