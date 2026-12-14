@@ -1,0 +1,7 @@
+{
+  "title": "FUN_1404d04c = insert-item-into-container (remove from prev owner via d2e0, first-free-slot bitmap +0x14/+0xc, parallel index array +0x138/+0x130, item+0xac:=container+4, dirty flag +0x18); FUN_1404d2e0 = remove-from-container primitive",
+  "date": "2026-12-14",
+  "sources": "Verified headless runs runs/movedec-20261214 (d04c [[1404d04c,1404d2df]], d2e0 [[1404d2e0,1404d723]]); equip/transfer pair usage in 455c0/44b20",
+  "finding": "d04c(this,param_1=item_ref): if FUN_1404bf8c(world,item+0xac)!=0 then FUN_1404d2e0(param_1,prev...) removes from old owner. Scan bitmap bytes (+0x14) for !=0xff -> first free slot idx; grow slots (+0xc) via FUN_1404c048(this+8,idx+10) when idx>=count(+0x10); set bit, slots[idx]=param_1. Parallel array +0x130 (bitmap +0x138, count +0x134): slots2[j]=idx. item+0xac=*(this+4); this+0x18: 0->1 else 2 (dirty). d2e0(container,item_ref,...): find slot==ref in +0xc table, clear, same +0x18 dirty marking",
+  "status": "PROVEN_STATIC (bodies)"
+}
