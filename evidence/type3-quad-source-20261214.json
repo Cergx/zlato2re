@@ -1,0 +1,7 @@
+{
+  "title": "Quad identity resolved: FUN_120c7358 quad {type,a,b,c}@panel+0x424 IS the type3 command struct read by FUN_0040fee4 via ClientAPI slot+0x38 getter (field-for-field match); FUN_0040eac8 = sibling chat-stream emitter (types 0x12/0x10/0xb/0xc/0xd/10 via slots +0x6c/+0x64/+0x94/+0x98/+0x9c/+0xa0)",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs q40eac8 (167 lines head), q40fee4; cli_p quad writers evidence/mailbox-quad-reinterpret-20261214.json (FUN_120c7358 4-field stores)",
+  "finding": "FUN_0040eac8(this=stack frame): if ClientAPI+0x6c()!=0: emit 0x12+byte+dword(unaff_EBX)+dword(unaff_EBP→54)+dword(unaff_ESI→54) into stream host+0x23b0; ClientAPI+0x64(100)(); emit 0x10+byte(ESI)+dword(EBP) into in_stack_4344 stream; +0x9c()!=-1 -> 0xb+byte; +0x94()!=-1 -> 0xc+byte; +0x98()!=-1 -> 0xd+byte; +0xa0()!=0 -> type10. Quad match: FUN_120c7358 writes [panel+0x424]=EDX(type) [428] [42c] [430]=EAX — exactly FUN_0040fee4's piVar2[0..3] reads (kind,a,b,extra). Single-slot mailbox: 39 dispatcher sites write quad, frame-send drains via slot+0x38 getter + FUN_0040fee4 serialization (extra dword only for kinds {1,2,8,9,10,11,12,14,15}). Slot+0x38 target fn identity in Client.dll [OPEN — vtable slot ≠ GetClientAPI out[0xe] draw thunk; EXE table DAT_0046d820 block remapped in FUN_0042c624 via (*+0x24)()/(*+4)() init calls]",
+  "status": "PROVEN_STATIC (quad identity); slot target OPEN"
+}
