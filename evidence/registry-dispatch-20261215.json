@@ -1,0 +1,7 @@
+{
+  "title": "Registry dispatch FUN_1203f6c8 complete: scan dual lists +0xbc/+0xc4 for entry field+0x98==id -> vcall+0x6c(p2,p3,p4); miss & p2==0x2c lazy-create (FUN_12040cf4/FUN_12047c4c/FUN_120037c0 insert), else -1",
+  "date": "2026-12-15",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1203f6c8 (FUN_1203f6c8 [[1203f6c8,1203f7e0]] complete 43 lines)",
+  "finding": "FUN_1203f6c8(this,param_1=id,param_2,param_3,param_4): for list in {this+0xbc,this+0xc4}: n=FUN_120035b0(list,&base); for i<n: rec=*(base+4+i*8) (entry value ptr); if rec[0x26] (+0x98) == id: return (**(rec+0x6c vtable slot))(param_2,param_3,param_4). Miss: if param_2==0x2c && !FUN_12003600(+0xc4,id): FUN_12040cf4(this,6); FUN_12047c4c(*(this+0x8c),id); *(rec+4)=this; FUN_120037c0(+0xc4,id,rec) insert; fallthrough return 0xffffffff",
+  "status": "PROVEN_STATIC complete"
+}
