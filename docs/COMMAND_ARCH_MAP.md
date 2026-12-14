@@ -58,7 +58,7 @@ flowchart LR
 - Refresh tail closed (evidence/refresh-tail-closed-20261214.json); `FUN_120534c8` flags = modifier-category keep-mask bound (evidence/refresh-flags-semantics-20261214.json; value provenance minor open).
 - MHDR surface naming: enum->name code join censused negative in all modules; enum+8 accepted inference (evidence/enum-slot-census-negative-20261214.json).
 - Client UI->kind selection for casts (live-trace-only; Server side fully bounded — see Cast chain row).
-- SampleCreate contract in dare.dll (SampleLoad path works).
+- SampleCreate contract bound (evidence/samplecreate-contract-bound-20261214.json): native FUN_120c0e78 kinds 0/1/2, flags 0x20000|param bits; port mode-0 file route measured-equivalent.
 
 ## Transition criterion
 
