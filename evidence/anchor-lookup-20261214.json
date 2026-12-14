@@ -1,0 +1,7 @@
+{
+  "title": "Anchor lookup FUN_140499ac: FUN_1404bf8c region by key, scans objects; type-mask (obj+0xc & 0xfff000) fills 6-dword primary/secondary anchor blocks (0x100000->[3]both, 0x4000->[4]both, 0x200000->[2]both, 0x1000->[1]prim, 0x2000->[1]sec, 0x400000/0x800000 && obj+8==13 ->[5]); field0 resolved via DAT_140891bc+0x88",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/dispref-20261214/q140499ac (FUN_140499ac [[140499ac,14049d8f]] lines 3-125: mask branches 67-113, finalize 117-124)",
+  "finding": "FUN_140499ac(this,key,outP,outS): region=FUN_1404bf8c; both outputs -1-init 6 dwords; iterate region cell objects (count+0x10, array+0xc -> entries via this+0x18 bitmap-checked); by (obj+0xc & 0xfff000) copy obj+0xa8 (cell id) into slots: shared [2][3][4] both, [1] split by 0x1000/0x2000, [5] type-13 (obj+8==13) split by 0x400000/0x800000. Finalize field0 = interface(DAT_140891bc+0x88) resolve(block). Each side = spawn-anchor parameter block consumed by FUN_14017a1c",
+  "status": "PROVEN_STATIC. Line123 *param_2 write [INFERENCE decompiler alias]"
+}
