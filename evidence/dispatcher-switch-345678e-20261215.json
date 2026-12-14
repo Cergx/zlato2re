@@ -1,0 +1,7 @@
+{
+  "title": "Switch cases 3-8,0xe: 3 FUN_12089f94; 4 mailbox0x12+FUN_120993a0; 5 FUN_120505f4; 6 flag DAT_12106b54+0x8c; 7 stat-gated vcall(0x12,-1); 8 vcall(0x11,-1); 0xe mailbox4/5 by this+0x260/op40",
+  "date": "2026-12-15",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1205625c lines453-520",
+  "finding": "FUN_1205625c switch(*param_1): case3 op0x27->FUN_12089f94(DAT_12110bec,1). case4 (op27||this+0x2ec)&&FUN_120c2d80(state)==0&&reset&&this+0x260==0 -> FUN_120c7358(state,0x12,0,0,0)+FUN_120993a0(DAT_12110eb0). case5 (op27||+0x2ec)->reset+FUN_120505f4(this). case6 op0x3f: FUN_1203f6c8(this+400,6,2,0x38,0)==0x38 -> *(DAT_12106b54+0x8c)=1 else 0. case7 (op27||+0x2ec): reset; *(DAT_12106a90+0x8c)==0&&this+0x260!=0 -> FUN_120c44d0(state), clamp *(state+0x5bc)<=0x3c, FUN_1201c3bc(ClientAPI,hero) compare (iVar4<that break); (**(*DAT_12110954+8))(0x12,-1). case8 similar +DAT_12110f04!=0 -> vcall(0x11,-1). case0xe: this+0x260==0&&op27 -> mailbox type4; elif op0x40 -> type5; FUN_120506e0/FUN_120525bc each",
+  "status": "PROVEN_STATIC (lines 453-520/698)"
+}
