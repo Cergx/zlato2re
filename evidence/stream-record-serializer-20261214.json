@@ -1,0 +1,7 @@
+{
+  "title": "Stream record serializer FUN_004128fc: field-compare change-mask (bits incl 0x200/0x400, +0x80 second mask byte) then changed fields only via FUN_00412820 writer; case10/0xb/0xc/0xd packet producer remains outside this serializer",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q4128fc (FUN_004128fc [[004128fc,00412b7a]] lines41-100)",
+  "finding": "FUN_004128fc(this,oldRec,newRec15dwords,&maskOut): per-field compares set mask bits (0x1/0x2/0x4 bytes param_2[8]/[9]/[7], 0x8 pair param_2[5,6], 0x10 param_2[10], 0x200 fields+4/8/c, 0x400 +0x34/0x38); writes mask byte (second byte if any bit>=0x100 via 0x80 flag), id via FUN_00412854, then only masked fields. Zero-mask with param_3=0 writes single 0 byte (no-change marker). This is the delta-record emitter; state/respawn pump packets (cases 0xa-0xd) use separate producer [OPEN, possibly Client.dll stream writes]",
+  "status": "PROVEN_STATIC. Producer of cases0xa-0xd OPEN"
+}
