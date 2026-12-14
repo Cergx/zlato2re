@@ -1,0 +1,7 @@
+{
+  "title": "API setter slots bound: +0x98 (FUN_1402af28) actor+0x260:=val, +0x9c (FUN_1402b3f8) actor+0x264:=val, +0xa4 (FUN_1402aa24) reset-init (7 fields -1); pump cases 0xc/0xd/0xa forward byte values",
+  "date": "2026-12-14",
+  "sources": "Server.dll vtable byte-reads (0x14092ea0+0x98=0x1402af28, +0x9c=0x1402b3f8, +0xa4=0x1402aa24); verified srv_p3 runs runs/dispref-20261214/q1402af28/q1402b3f8 (35 lines each, bitmap-resolve + single-field store + person hook), q1402aa24 (58 lines, -1 inits); pump FUN_00415e88 cases 0xa/0xc/0xd",
+  "finding": "Three sibling setters mirror state setter FUN_1402abd8 (+0xa0): resolve actor via this+0x1cf4 bitmap registry, store param_2 to +0x260/+0x264, then person-record hook via +0x2564 table (same tail shape as abd8). Slot+0xa4 (pump case10, no byte read) initializes seven locals to -1 — reset/clear operation (exact fields beyond head open). Sync-field cluster actor+0x260/+0x264/+0x268(+shadow+0x26c)/+0x21c state",
+  "status": "PROVEN_STATIC (heads). +0xa4 tail OPEN"
+}
