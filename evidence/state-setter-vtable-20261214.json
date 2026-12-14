@@ -1,0 +1,7 @@
+{
+  "title": "State setter FUN_1402abd8 is Server-API vtable slot+0xa0 (DATA 0x14092f40, offset from 0x14092ea0 base): state transitions issued from host/Client side",
+  "date": "2026-12-14",
+  "sources": "Verified srv_p3 run runs/dispref-20261214/qj10 (CallersOf FUN_1402abd8 = 1 DATA ref at 0x14092f40); command vtable base 0x14092ea0 (evidence/command-vtable-20261214.json)",
+  "finding": "No direct callers: transitions (incl. death state13 entry) enter via API slot40 (+0xa0) — host EXE/Client issued. Internal writers of +0x21c remain notifier FUN_140358d4 and spawn copy FUN_1404307c. Death entry path: API slot+0xa0(idx,13) -> setter (exit hook skipped) -> tick FUN_14027494 loot branch",
+  "status": "PROVEN_STATIC (census)"
+}
