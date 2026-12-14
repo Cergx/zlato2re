@@ -1,0 +1,7 @@
+{
+  "title": "CORRECTION to a04c buy factor: FUN_14006288(p) is a Bernoulli roll (p>1 certain, p<=0 never, else rand()/32767<p) — computed value is haggle SUCCESS PROBABILITY, not price; 0 = merchant refuses (FUN_1401c840+event 0xaa)",
+  "date": "2026-12-14",
+  "sources": "Verified headless run runs/paydec-20261214 (FUN_14006288 body [[14006288,140062dc]]); Server.dll f32 0x1408d7c4=1/32767, 0x1408d7c8=1.0, 0x1408d7cc=0.0; a04c case1 lines 470-546 (runs/pctdec-20261214)",
+  "finding": "FUN_14006288(p): if p>0 { if p>1 return 1; return rand()*(1/32767)<p } return 0. In a04c case1 the skill18-based value (cap 0.9 at skill>=15, +0.25 perk bonus) is this probability: success -> sale proceeds (rep-1 set only in skill>=15 branch), failure -> FUN_1401c840(pvVar4,param_1,0)+FUN_140528d8(0xaa) aggression event, return 0. Money amount itself not moved in visible case1 path (count decrement + FUN_1404cd28 notify with param_6); payment side-effect lives in notify/caller — open. Supersedes 'price fraction' wording in evidence/a04c-transactions-20261214.json (constants/formula unchanged)",
+  "status": "PROVEN_STATIC (decomp+constants). Payment location open"
+}
