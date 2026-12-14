@@ -1,0 +1,7 @@
+{
+  "title": "ServerAPI slot+0xc target FUN_1403630c = stub (XOR EAX,EAX; RET 4) returning NULL — case4 FUN_0041993c writes through it would fault; instance slot may be patched by ctor [OPEN]",
+  "date": "2026-12-14",
+  "sources": "Server.dll vtable byte-read (+0xc=0x1403630c); verified srv_p3 runs runs/dispref-20261214/q1403630c (decomp return 0), q1403630c2 ListingAt (XOR EAX,EAX; RET 0x4; xref DATA 0x14092eac)",
+  "finding": "FUN_1403630c [[1403630c,14036310]]: 2 instructions, always returns 0. EXE case4 handler FUN_0041993c dereferences slot+0xc result as record pointer (writes [0..3]) — inconsistent with stub unless DAT_0046d830 instance vtable differs from template 0x14092ea0 (ctor FUN_1405cd78 patch [INFERENCE]) or case4 unreachable in practice",
+  "status": "PROVEN_STATIC stub. Runtime slot value OPEN"
+}
