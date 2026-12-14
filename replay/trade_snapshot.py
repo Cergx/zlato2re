@@ -452,6 +452,10 @@ P88L312_MERCHANT_PERSON_ID = 'L3.P88_Ra_Town_Jeveler'
 P88L312_MERCHANT_POSITION = (53, 40)
 P88L312_INVENTORY_REFERENCE = 'inv019_jeveler'
 P88L312_SELLER_OWNER_KEY = 223
+P231L421_MERCHANT_PERSON_ID = 'L42.P231_Old_Man'
+P231L421_MERCHANT_POSITION = (47, 45)
+P231L421_INVENTORY_REFERENCE = 'inv013_barman'
+P231L421_SELLER_OWNER_KEY = 224
 # Merchant identity registry for generated/save-derived terminal trade.
 # Seller owner keys for non-Gryn merchants are explicit builder inputs
 # (runtime owner ids are unstable and never joined on); the Gryn entry
@@ -876,6 +880,11 @@ MERCHANT_REGISTRY = {
                 'inventory_reference': P88L312_INVENTORY_REFERENCE,
                 'seller_owner_key': P88L312_SELLER_OWNER_KEY,
                 'chunk': 'L3_1_2', 'level': 'l3_1_2'},
+    'p231l421': {'person_id': P231L421_MERCHANT_PERSON_ID,
+                 'position': P231L421_MERCHANT_POSITION,
+                 'inventory_reference': P231L421_INVENTORY_REFERENCE,
+                 'seller_owner_key': P231L421_SELLER_OWNER_KEY,
+                 'chunk': 'L42_1', 'level': 'l42_1'},
 }
 # Save chunk and session level per merchant (defaults: the L1_2 traders).
 for _entry in MERCHANT_REGISTRY.values():

@@ -1,0 +1,7 @@
+{
+  "title": "Old_Man second placement L42.P231_Old_Man (l42_1 (47,45), inv013_barman, custom d231) wired as merchant p231l421 (owner key 224, generated-only): headless probe TRADE via reply 16024 (choose 1)+close; terminal buy instance=9 ref=413 for 187, wallets 1000->813 / 642->829, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 6 (runs/trader-probe-20261214/probe7.py slava-seeded: l42_1 P231 TRADE via reply 16024 slot8; P567 l7_2_1 via 16038 and P567 l9_2 via 3498 also qualified; P80/P168 honest negatives); save-decode refusal pinned ('save carries 0 L42_1 chunks, expected one'); generated stock level=10 seed=3 inv013 identical to p696l21 (20 records, sole singleton instance9 ref413); terminal Choices verified (choose 1=16024) + pipe buy + schema-33 resume in-session (runs/trader-probe-20261214/p231l421-checkpoint.json, committed: none); test test_terminal_p231_l42_1_generated_only OK",
+  "finding": "Registry now 86 merchants / 86 covered placements of 99 (13 uncovered). P231 second placement wired generated-only (distinct stem inv013 vs l42 placement inv019jev). Round-6 qualified-but-unwired: P567_Baloon_Trader l7_2_1 (34,54) inv013 TRADE via 16038, P567 second l9_2 (185,160) inv020 TRADE via 3498",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken"
+}
