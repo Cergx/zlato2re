@@ -1,0 +1,7 @@
+{
+  "title": "EXE slot+0x3c call sites censused (2): FUN_0041069c (DAT_0046d858, packet-arg call) and FUN_00415e88 (DAT_0046d830) — receiver identity as Server API UNPROVEN; AI driver still open",
+  "date": "2026-12-14",
+  "sources": "Verified runs runs/cmdvt-20261214/qe (FindVirtCall 0x3c in EXE = 2 sites), q0041069c (FUN_0041069c [[0041069c,004107f3]]: zeroed packet, +0x50 call then +0x3c(pkt,uVar1,uVar2) both from FUN_00412ef8), q00415e88 (line30 no-arg +0x3c via DAT_0046d830)",
+  "finding": "0041069c pattern (build packet -> slot+0x50 -> slot+0x3c) resembles command issue but first arg is packet pointer, not dispatcher index — receiver may be a different interface (Client/host API at DAT_0046d858) sharing slot offset coincidentally. 00415e88 call shows no args in decomp (hidden pushes possible). Neither confirmed as Server API (vtable 0x14092ea0) receiver: globals DAT_0046d858/DAT_0046d830 not joined to GetServerAPI return. Negative: Client.dll +0x3c census sites near combat region were UI-label code (FUN_1204ad50)",
+  "status": "OPEN (candidates only)"
+}
