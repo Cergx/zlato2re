@@ -1,0 +1,7 @@
+{
+  "title": "Packet emitters census (EXE, sampled): type4 FUN_00415c20 (stream this+0x11c) & FUN_004193fc (*(this+0x91ac)+0x2658), type5 FUN_00416c84 (this+0x714c) & FUN_004197cc, type7 FUN_00419a24, type0x12 FUN_0041947c, type0x1f FUN_00419b08, type0x20 FUN_00419da0; 0xd appears as sub-byte. Pump types10/11/12/13 producer still OPEN",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/dispref-20261214/q416c84 (putByte5 @this+0x714c), q4193fc (putByte4), q41947c (putByte0x12), q4197cc (putByte5+params), q419b08 (putByte0x1f,0xd subs), q419a24 (putByte7,0xd), q419da0 (putByte0x20,0xd subs), q415c20 (type4)",
+  "finding": "Typed emitters pattern: lock stream-owner sub-object (FUN_00413418) -> putByte(type) -> payload. Stream owners differ per emitter family: this+0x11c (pump-adjacent, type4), this+0x714c (type5), *(this+0x91ac)+0x2658 (types 4/7/0x1f/0x20, sub-byte 0xd). Sampled 8 of 167 putByte callers; pump case types 10/0xb/0xc/0xd not yet matched to an emitter [OPEN: unsampled callers or Client.dll]",
+  "status": "PROVEN_STATIC sampled census. Pump-type producers OPEN"
+}
