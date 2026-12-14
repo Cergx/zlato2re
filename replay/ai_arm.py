@@ -43,6 +43,10 @@ from __future__ import annotations
 
 import random
 
+from replay.magic_cost import (IDSPEC_HEALTH_CURRENT, health_current_damage,
+                               special_value, spell_ap_cost, spell_ep_cost,
+                               spell_scale)
+
 MASK_MELEE = 0x40
 MASK_SPECIAL = 0x80
 MASK_RANGED = 0x100
@@ -137,3 +141,50 @@ def pick_cast_spell(spells, pool_primary: int, pool_secondary: int,
     index = candidates[rng.randrange(len(candidates))]
     cost1, cost2, _danger = spells[index]
     return index, cost1, cost2
+
+
+def resolve_enemy_cast(*, spells, pool_ep: int, pool_ap: int, intel: int,
+                       skill17: int, global_mode: bool, flags_f8: int,
+                       silenced: bool, cooldown_ok: bool,
+                       target_life: int, rng: random.Random) -> dict:
+    """Resolver cast arm end-to-end (staged): gate -> price -> pick
+    -> inline debit -> mask 0x200 + enqueue 0xc -> health-current
+    effect for IDSPEC_HEALTH_CURRENT specials.
+
+    ``spells`` entries are dicts with base_ep/k_ep/base_ap/k_ap/
+    school/school_skill/special_id/special_base/special_k/
+    special_flags/aoe_danger. Pools are actor+0x1500 (EP, debited
+    unclamped — picker affordability keeps it >= 0) and +0x1504
+    (AP, clamped at 0 in the resolver). Other special ids record
+    their magnitude via special_value but apply no pool delta in
+    this slice (their appliers are separate cases).
+    """
+    if not cast_gate(len(spells), silenced, cooldown_ok):
+        return {'cast': False, 'reason': 'gate'}
+    priced = [(spell_ep_cost(s['base_ep'], s['k_ep'], s['school'],
+                             s['school_skill'], intel, skill17,
+                             global_mode, flags_f8),
+               spell_ap_cost(s['base_ap'], s['k_ap'], s['school'],
+                             s['school_skill'], intel, skill17,
+                             global_mode, flags_f8),
+               bool(s.get('aoe_danger', False))) for s in spells]
+    pick = pick_cast_spell(priced, pool_ep, pool_ap, rng)
+    if pick is None:
+        return {'cast': False, 'reason': 'no-affordable-spell'}
+    index, ep_cost, ap_cost = pick
+    spell = spells[index]
+    result = {'cast': True, 'reason': None, 'spell_index': index,
+              'mask': MASK_CAST, 'enqueue': 0xc,
+              'ep_cost': ep_cost, 'ap_cost': ap_cost,
+              'ep_after': pool_ep - ep_cost,
+              'ap_after': max(pool_ap - ap_cost, 0),
+              'life_damage_out': 0,
+              'target_life_after': target_life}
+    if spell.get('special_id') == IDSPEC_HEALTH_CURRENT:
+        amount = special_value(spell['special_base'], spell['special_k'],
+                               spell_scale(intel, skill17))
+        out = health_current_damage(target_life, amount,
+                                    spell['special_flags'])
+        result['life_damage_out'] = out
+        result['target_life_after'] = target_life - out
+    return result

@@ -18,7 +18,8 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
 from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_MELEE,
                            MASK_RANGED, MASK_SPECIAL, arm_enemy_attack,
                            cast_gate, chance_roll, d598_resolve,
-                           is_silenced, pick_cast_spell, rng_weapon_pick)
+                           is_silenced, pick_cast_spell, resolve_enemy_cast,
+                           rng_weapon_pick)
 from replay.combat_sim import presentation_events, simulate_battle
 
 
@@ -144,6 +145,55 @@ class CastArmTest(unittest.TestCase):
         spells = [(7, 2, False)]
         self.assertEqual(pick_cast_spell(spells, 10, 10,
                                          random.Random(0)), (0, 7, 2))
+
+    # dark_boiling_blood pinned fixture (tests/test_magic_cost.py):
+    # base_EP 0/k_EP 12/school DARK(5), intel 11/skill17 1/school
+    # skill 1 -> EP 13; special -25 PERMANENT|RELATIVE (0x81) ->
+    # health out 20 at LIFE 80. AP: base 10/k 0 -> 10.
+    SPELL = {'base_ep': 0, 'k_ep': 12, 'base_ap': 10, 'k_ap': 0,
+             'school': 5, 'school_skill': 1, 'special_id': 0x30,
+             'special_base': -25, 'special_k': 0,
+             'special_flags': 0x81, 'aoe_danger': False}
+
+    def _cast(self, **overrides):
+        kwargs = dict(spells=[dict(self.SPELL)], pool_ep=30, pool_ap=20,
+                      intel=11, skill17=1, global_mode=False, flags_f8=0,
+                      silenced=False, cooldown_ok=True, target_life=80,
+                      rng=random.Random(0))
+        kwargs.update(overrides)
+        return resolve_enemy_cast(**kwargs)
+
+    def test_resolve_cast_end_to_end(self):
+        result = self._cast()
+        self.assertTrue(result['cast'])
+        self.assertEqual(result['spell_index'], 0)
+        self.assertEqual(result['mask'], MASK_CAST)
+        self.assertEqual(result['enqueue'], 0xC)
+        self.assertEqual(result['ep_cost'], 13)
+        self.assertEqual(result['ep_after'], 17)
+        self.assertEqual(result['ap_cost'], 10)
+        self.assertEqual(result['ap_after'], 10)
+        self.assertEqual(result['life_damage_out'], 20)
+        self.assertEqual(result['target_life_after'], 60)
+
+    def test_resolve_cast_gate_refusals(self):
+        self.assertEqual(self._cast(silenced=True),
+                         {'cast': False, 'reason': 'gate'})
+        self.assertEqual(self._cast(cooldown_ok=False),
+                         {'cast': False, 'reason': 'gate'})
+        self.assertEqual(self._cast(spells=[]),
+                         {'cast': False, 'reason': 'gate'})
+
+    def test_resolve_cast_unaffordable_refused(self):
+        self.assertEqual(self._cast(pool_ep=12),
+                         {'cast': False, 'reason': 'no-affordable-spell'})
+        self.assertEqual(self._cast(pool_ap=9),
+                         {'cast': False, 'reason': 'no-affordable-spell'})
+
+    def test_resolve_cast_danger_only_refused(self):
+        spell = dict(self.SPELL, aoe_danger=True)
+        self.assertEqual(self._cast(spells=[spell]),
+                         {'cast': False, 'reason': 'no-affordable-spell'})
 
 
 if __name__ == '__main__':
