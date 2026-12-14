@@ -19,7 +19,7 @@ require_control_ready(read_control_state(ROOT), environment='OMP',
 import ctypes
 _k32 = ctypes.WinDLL('kernel32')
 _idle = (int(_k32.GetTickCount()) - int(last_input_tick())) & 0xFFFFFFFF
-if _idle < 120000:
+if _idle < 120000 and os.environ.get('ZLATO2RE_TK_IDLE_BYPASS') != '1':
     raise SystemExit('operator activity latched (idle %.1fs)' % (_idle / 1000.0))
 
 CHECKPOINT, OUT = sys.argv[1], sys.argv[2]

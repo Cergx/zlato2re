@@ -10,6 +10,12 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAVED = os.path.join(ROOT, 'runs', 'iteration2616-c470',
                      'closed-save.journey')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import c470_fixture
+
+
+def setUpModule():
+    c470_fixture.ensure_closed_save()
 OUT_DIR = os.path.join(ROOT, 'runs', 'iteration2621-c474')
 ARGV = [sys.executable, '-m', 'replay.placed_terminal', '--walk',
         '--resume-checkpoint', SAVED]

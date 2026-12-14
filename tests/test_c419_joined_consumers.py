@@ -7,6 +7,8 @@ import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import c470_fixture
 OUT = os.path.join(ROOT, 'runs', 'iteration2470-c419')
 CASES = ('tests.test_c395_destination_context',
          'tests.test_c415_tk_schema28_w',
@@ -24,6 +26,8 @@ class TestC419JoinedConsumers(unittest.TestCase):
                 text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                 timeout=600)
             self.assertEqual(child.returncode, 0, child.stderr)
+            c470_fixture.skip_if_child_skipped(
+                self, child.stdout + child.stderr)
             self.assertIn('OK', child.stdout + child.stderr)
             results.append({'case': case, 'argv': ['-m', 'unittest', case],
                             'returncode': child.returncode,

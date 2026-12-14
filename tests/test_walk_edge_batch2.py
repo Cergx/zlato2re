@@ -18,6 +18,12 @@ for path in (ROOT, os.path.join(ROOT, 'replay')):
         sys.path.insert(0, path)
 
 SAVED = os.path.join(ROOT, 'runs', 'iteration2616-c470', 'closed-save.journey')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import c470_fixture
+
+
+def setUpModule():
+    c470_fixture.ensure_closed_save()
 CASES = (
     (['--walk', '--level', 'l3_1', '--x', '194', '--y', '64'],
      ['tg_exit_L3_1_3.scr'], 'l3_1_3'),

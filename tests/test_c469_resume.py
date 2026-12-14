@@ -13,6 +13,9 @@ for path in (ROOT, os.path.join(ROOT, 'replay')):
 
 import placed_checkpoint
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import c470_fixture
+
 PENDING = os.path.join(ROOT, 'runs', 'iteration2615-c469', 'pending.journey')
 OLD30 = os.path.join(ROOT, 'runs', 'iteration2610-c466', 'composed.journey')
 OUT = os.path.join(ROOT, 'runs', 'iteration2615-c469', 'fresh3.json')
@@ -46,6 +49,7 @@ class C469CodecTest(unittest.TestCase):
 
 class C469ResumeTest(unittest.TestCase):
     def test_fresh_resume_repeat(self):
+        c470_fixture.skip_unless_operator_away(self)
         env = dict(os.environ, ZLATO2RE_TK_UI='1',
                    ZLATO2RE_JOURNEY_AUDIO='0',
                    ZLATO2RE_EXPECT_SESSION=json.load(open(os.path.join(ROOT, 'runs', 'opencode-control', 'owner.json'), encoding='utf-8'))['session_id'])

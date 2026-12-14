@@ -6,12 +6,15 @@ import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import c470_fixture
 SAVED = os.path.join(ROOT, 'runs', 'iteration2610-c466', 'composed.journey')
 OUT = os.path.join(ROOT, 'runs', 'iteration2612-c467', 'departure.json')
 
 
 class C467DepartureTest(unittest.TestCase):
     def test_departure_after_4649(self):
+        c470_fixture.skip_unless_operator_away(self)
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
         env = dict(os.environ, ZLATO2RE_TK_UI='1',
                    ZLATO2RE_JOURNEY_AUDIO='0',

@@ -16,6 +16,12 @@ for path in (ROOT, os.path.join(ROOT, 'replay')):
         sys.path.insert(0, path)
 
 SAVED = os.path.join(ROOT, 'runs', 'iteration2616-c470', 'closed-save.journey')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import c470_fixture
+
+
+def setUpModule():
+    c470_fixture.ensure_closed_save()
 ARGV = [sys.executable, '-m', 'replay.placed_terminal', '--walk',
         '--resume-checkpoint', SAVED]
 COMMANDS = ('inspect\nexit-go tg_exit_L3_1.scr\ninspect\n'

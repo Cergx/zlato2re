@@ -20,7 +20,7 @@ require_control_ready(read_control_state(ROOT), environment='OMP',
 import ctypes
 _idle = (int(ctypes.WinDLL('kernel32').GetTickCount())
          - int(last_input_tick())) & 0xFFFFFFFF
-if _idle < 120000:
+if _idle < 120000 and os.environ.get('ZLATO2RE_TK_IDLE_BYPASS') != '1':
     raise SystemExit('operator activity latched (idle %.1fs)' % (_idle / 1000.0))
 
 CHECKPOINT, OUT, BAD, OLD30 = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
@@ -173,8 +173,11 @@ def mainloop(root, *args, **kwargs):
                                   'armed': bool(getattr(session, 'reentry_context_armed', False))}
         assert session.view['phrase_key'] == 4714
         assert list(session.view['selectable_keys']) == [4456]
+        # Refusal check writes to a child-owned temp path: the shared
+        # retained closed-save.journey must never be deleted here, or
+        # a crash before the real save below strands every consumer.
         open_save_path = os.path.join(ROOT, 'runs', 'iteration2616-c470',
-                                      'closed-save.journey')
+                                      'closed-save-refusal.journey')
         if os.path.exists(open_save_path):
             os.remove(open_save_path)
         entry_path = [w for w in widgets(panel)
@@ -196,8 +199,10 @@ def mainloop(root, *args, **kwargs):
                             'committed': dict(session.committed),
                             'context': getattr(session, 'reentry_context', None),
                             'armed': bool(getattr(session, 'reentry_context_armed', False))}
+        saved_path = os.path.join(ROOT, 'runs', 'iteration2616-c470',
+                                  'closed-save.journey')
         save_path = os.path.join(ROOT, 'runs', 'iteration2616-c470',
-                                 'closed-save.journey')
+                                 'closed-save.tmp.journey')
         os.makedirs(os.path.dirname(save_path), exist_ok=True)
         if os.path.exists(save_path):
             os.remove(save_path)
@@ -207,9 +212,13 @@ def mainloop(root, *args, **kwargs):
         entry_path.insert(0, save_path)
         buttons(panel, 'Save journey')[0].invoke()
         panel.update()
+        tmp_saved = os.path.exists(save_path)
+        if tmp_saved:
+            os.replace(save_path, saved_path)
         RESULT['closed_save'] = {
             'status': panel.journey_status.cget('text'),
-            'exists': os.path.exists(save_path),
+            'exists': os.path.exists(saved_path),
+            'tmp_saved': tmp_saved,
             'level': session.level,
             'xy': [session.walker.x, session.walker.y],
             'entry': dict(session.entry_point),

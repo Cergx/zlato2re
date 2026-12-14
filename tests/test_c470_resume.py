@@ -13,6 +13,9 @@ for path in (ROOT, os.path.join(ROOT, 'replay')):
 
 import placed_checkpoint
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import c470_fixture
+
 PENDING = os.path.join(ROOT, 'runs', 'iteration2615-c469', 'pending.journey')
 BAD31 = os.path.join(ROOT, 'runs', 'iteration2615-c469', 'pending-bad.journey')
 OLD30 = os.path.join(ROOT, 'runs', 'iteration2610-c466', 'composed.journey')
@@ -22,6 +25,7 @@ OUT = os.path.join(ROOT, 'runs', 'iteration2616-c470', 'fresh.json')
 
 class C470CodecTest(unittest.TestCase):
     def test_schema32_and_legacy(self):
+        c470_fixture.ensure_closed_save()
         payload = open(SAVED, 'rb').read()
         block = placed_checkpoint.read_p344_closed_identity(payload)
         self.assertEqual(block['identity']['target'], [110, 85])
@@ -43,11 +47,13 @@ class C470CodecTest(unittest.TestCase):
 
 class C470ProducerTest(unittest.TestCase):
     def test_producer_saves_schema32(self):
+        c470_fixture.skip_unless_operator_away(self)
         env = dict(os.environ, ZLATO2RE_TK_UI='1',
                    ZLATO2RE_JOURNEY_AUDIO='0',
                    ZLATO2RE_EXPECT_SESSION=json.load(open(os.path.join(ROOT, 'runs', 'opencode-control', 'owner.json'), encoding='utf-8'))['session_id'])
-        if os.path.exists(SAVED):
-            os.remove(SAVED)
+        # No pre-delete of SAVED: the child saves to a temp path and
+        # atomically replaces the retained file, so consumers never
+        # observe a missing checkpoint.
         out = os.path.join(ROOT, 'runs', 'iteration2616-c470', 'producer.json')
         child = subprocess.run(
             [sys.executable, os.path.join('tests', 'c469_resume_child.py'),
@@ -68,6 +74,7 @@ class C470ProducerTest(unittest.TestCase):
 
 class C470ResumeTest(unittest.TestCase):
     def test_fresh_resume_reverse(self):
+        c470_fixture.skip_unless_operator_away(self)
         env = dict(os.environ, ZLATO2RE_TK_UI='1',
                    ZLATO2RE_JOURNEY_AUDIO='0',
                    ZLATO2RE_EXPECT_SESSION=json.load(open(os.path.join(ROOT, 'runs', 'opencode-control', 'owner.json'), encoding='utf-8'))['session_id'])

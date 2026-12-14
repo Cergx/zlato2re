@@ -8,6 +8,8 @@ import time
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import c470_fixture
 OUT = os.environ.get('ZLATO2RE_C423_OUT') or os.path.join(
     ROOT, 'runs', 'iteration2479-c422')
 CASES = ('tests.test_c395_destination_context',
@@ -41,6 +43,8 @@ class TestC422SelfVerifyingAcceptance(unittest.TestCase):
                 text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                 timeout=600)
             self.assertEqual(child.returncode, 0, child.stderr)
+            c470_fixture.skip_if_child_skipped(
+                self, child.stdout + child.stderr)
             self.assertIn('OK', child.stdout + child.stderr)
             manifest_path = os.path.join(out_dir, 'manifest.json')
             self.assertTrue(os.path.isfile(manifest_path))

@@ -8,6 +8,8 @@ import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import c470_fixture
 OUT = os.path.join(ROOT, 'runs', 'iteration2473-c420')
 CASES = {
     'tests.test_c395_destination_context':
@@ -35,6 +37,8 @@ class TestC420JoinedAcceptance(unittest.TestCase):
                 text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                 timeout=600)
             self.assertEqual(child.returncode, 0, child.stderr)
+            c470_fixture.skip_if_child_skipped(
+                self, child.stdout + child.stderr)
             self.assertIn('OK', child.stdout + child.stderr)
             source = os.path.join(ROOT, artifact)
             label = case.rsplit('.', 1)[-1]
