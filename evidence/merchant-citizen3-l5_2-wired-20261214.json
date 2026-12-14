@@ -1,0 +1,7 @@
+{
+  "title": "Citizen3 L0.P677_citizen3 (l5_2 (156,139), inv019_alchemist_trader) wired as merchant p677l52 (owner key 209, generated+save-derived): decode pin 21 rec/5121, snapshot instances 1; generated buy instance=9 ref=939 for 175, wallets 1000->825 / 642->817, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 3: evidence/merchant-tipograf-l42_1-wired-20261214.json (runs/trader-probe-20261214/probe4.py: l5_2 citizen3 TRADE via reply 803, slot8 inputs); slot1 decode: load_person_inventory L5_2 unique (21 records, wallet 5121), load_trade_snapshot seller 5121 instances 1; generated level=10 seed=3 inv019 identical to p472l10 (21 records, singleton instance9 ref939); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p677l52-checkpoint.json); test test_terminal_p677_l5_2_generated_and_saved OK",
+  "finding": "Registry now 71 merchants / 71 covered placements of 99 (28 uncovered). Citizen3 carries both arms. Round-3 qualified-but-unwired: l6_2 citizen1 (223,52) inv019jev, l6_2 monk1 (114,211) inv019alch, l7_2 richwoman5 (203,226) inv019jev, l9_1 monk1 (81,35) inv019alch, l9_2 caravaner2 (16,92) inv013",
+  "status": "PROVEN_OFFLINE (decode + snapshot + pipe pins green); walk pin not taken"
+}
