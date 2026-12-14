@@ -1,0 +1,7 @@
+{
+  "title": "Fallback FUN_12059f54 complete: gated special id 0xf -> code 0x29 at this+0x284, param stored +0x288 (complements DAT_120f83c0 ladder)",
+  "date": "2026-12-15",
+  "sources": "Verified cli_p run runs/dispref-20261214/q12059f54 (FUN_12059f54 [[12059f54,12059f87]] complete 11 lines)",
+  "finding": "FUN_12059f54 __thiscall(this,param_1): if ((*(DAT_12106af0+0x8c)!=0) && param_1!=*(this+0x288) && param_1==0xf) { *(this+0x284)=0x29; *(this+0x288)=0xf; } return. Id 0xf maps to code 0x29 outside the 17-pair table",
+  "status": "PROVEN_STATIC complete"
+}
