@@ -30,6 +30,18 @@ Corrected static model (evidence/enemy-ai-arming-closed-20261214.json):
    absent -> keep RNG mask. Selector FUN_1402b518 returns record
    field +0x264 (0 when absent). Which keep sub-branch a given
    actor takes remains live-only (table is runtime-built).
+4. FLEE action FUN_1401d690 (resolver weapon-branch 0.8-roll fail
+   exit): same +0x5f4 gate as d598, ring clear FUN_1401f8ec(+0x2788),
+   FUN_1401bb70 move-away toward target fields (+0x18/+0x1c),
+   mask +0xf54 = 0x20 (MASK_FLEE), lookup FUN_14054ff0, ring
+   enqueue FUN_1401f854(+0x2788,1,code,0,0), queue +0x2990=0,
+   target key +0x2660.
+5. Tick override mode (+0x6d0==1, FUN_14019acc): AP>3 required;
+   destination = first hate-list actor position via FUN_1401ae8c
+   (entry priority field <2, live ally-shaped actor, else (0,0));
+   move bracketed by FUN_14020c08/FUN_14020c64, gated by
+   FUN_1400ff28(world,&dest,400), enqueued via FUN_1401d4b4;
+   AP<=3 zeroes +0x1504 (end turn).
 
 Live trace runs/mask-source-live/live-short: every +0xf54 write on
 Ilon came from the RNG store 0x14019d24, alternating 0x40/0x100, and
@@ -51,6 +63,7 @@ MASK_MELEE = 0x40
 MASK_SPECIAL = 0x80
 MASK_RANGED = 0x100
 MASK_CAST = 0x200
+MASK_FLEE = 0x20
 
 # Live-short observed Ilon +0xf54 writes: 0x40 and 0x100 only.
 ILON_WEAPON_MASKS = (MASK_RANGED, MASK_MELEE)
