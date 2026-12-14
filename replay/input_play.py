@@ -3410,6 +3410,43 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             except Exception:
                 pass
 
+    def run_demo_battle():
+        # PORT_ONLY demo trigger: scripted battle (combat_sim) stepped
+        # through the controlled entity's presentation actions + sfx.
+        # Model events/sfx resolution is pinned by tests; this only
+        # consumes them in the viewer. Fail-soft throughout.
+        try:
+            from replay.combat_sim import combat_sfx_keys, simulate_battle
+            result = simulate_battle(seed=1)
+            try:
+                events = combat_sfx_keys(sounds_pak, result, {'hero': 'hero'})
+            except NameError:
+                events = []
+            backend = state.get('audio_backend')
+            tick = 0
+            for ev in events:
+                if ev['actor'] == 'hero' and entity_presentation is not None:
+                    if ev['action'] in ('ss_attack', 'suffer', 'die'):
+                        tick += 250
+                        try:
+                            entity_presentation.update(
+                                False, False, movement.heading, tick,
+                                action=ev['action'])
+                        except Exception:
+                            pass
+                if backend is not None and ev.get('sfx'):
+                    try:
+                        backend.play_sample_ref(ev['sfx'][0])
+                    except Exception:
+                        pass
+            label = state.get('battle_label')
+            if label is not None:
+                label.configure(
+                    text='Demo battle: %s in %d rounds (%d events)'
+                    % (result['outcome'], result['rounds'], len(events)))
+        except Exception:
+            pass
+
     def open_quest_journal():
         if state['current_quests'] is None:
             return
@@ -9688,6 +9725,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             command=open_quest_journal)
         pack_content(quest_button,
                      side='left' if display_fit_mode else 'top')
+    battle_button = tkinter.Button(
+        details_parent, text='Run demo battle (PORT_ONLY)',
+        command=run_demo_battle)
+    battle_button.pack()
+    state['battle_label'] = tkinter.Label(details_parent, text='')
+    state['battle_label'].pack()
     if (dialogue_pages and display_fit_mode
             and not calculated_journey_available):
         calculated_clock_status_label = tkinter.Label(

@@ -1,0 +1,7 @@
+{
+  "title": "Tk battle panel trigger WIRED (PORT_ONLY): 'Run demo battle' button in input_play runs simulate_battle(seed=1), steps hero presentation_events through EntityPresentation.update(action=ss_attack/suffer/die) and plays resolved sfx via audio_backend; fail-soft throughout, syntax+logic smoke verified (20 events seed1, 3 hero attack sfx)",
+  "date": "2026-12-14",
+  "sources": "replay/input_play.py run_demo_battle (after play_ui_click) + battle_button/battle_label (after quest_button pack); offline smoke 2026-12-14 replicating core logic (simulate_battle+combat_sfx_keys on real sounds.pak via resolve_host_path); model pins tests/test_combat_sim.py (14 OK) + tests/test_scenario_demo.py (7 OK)",
+  "finding": "Viewer consumption completed: clicking the button (1) simulates the scripted battle deterministically, (2) for each hero event calls entity_presentation.update(False,False,heading,tick+=250,action=...) selecting combat sheets fail-closed (missing sheet -> caught, no fallback, no crash), (3) plays ev.sfx[0] via the existing DARE Sample backend when present (hero ss_attack resolves 46-key tree; suffer/die keys empty due to suffer1.wav/die.wav naming — documented gap), (4) updates battle_label with outcome/rounds/event count. All paths fail-soft (NameError for unbound sounds_pak/movement, missing backend/presentation). Not live-Tk-click-verified in this pass (headless host): wiring verified by syntax parse + offline logic replication; interactive click remains operator smoke",
+  "status": "PROVEN_OFFLINE wiring+logic; live click smoke OPEN"
+}
