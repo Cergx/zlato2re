@@ -1,0 +1,7 @@
+{
+  "title": "Client quote FUN_1206e8d0: bitmap-resolve item (DAT_12110edc), base=ROUND((cv(z)(item+0xb4)*0.0025+0.75)*cv(z)(item+0x10 amount)) with int64-magic converts (DAT_1212900c/10 table), then modifier-row factor tiers (templatizers via DAT_12110ed8+0x1c; cat +0x68/+0x78/+0x88, type +8..+0x58; factors +0x14/+0x74 idx*0x10)",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p run runs/dispref-20261214/q1206e8d0 (FUN_1206e8d0 [[1206e8d0,1206ec95]] lines4-55); Client.dll byte-reads DAT_12128ff8 double=0.0025, DAT_12129000 double=0.75, DAT_12129008=0.0, DAT_12129014=0x4f800000 (int64 magic)",
+  "finding": "FUN_1206e8d0(widgetIdx): iVar9=container(DAT_12110edc) bitmap-resolve or 0; if item: local=ROUND(((dbl)(int)item+0xb4 * 0.0025 + 0.75) * (dbl)(int)item+0x10) — (float) casts of double consts; int->double via DAT_12129010+(x>>31)*-4 magic table. If !(item+0xc&0x80) && item+0x78!=0: iterate modifier rows at item+0x7c: tmpl=(*DAT_12110ed8+0x1c)(rowKey); category match rowCode&0x1c0 vs tmpl+0x68/+0x78/+0x88 -> factor tmpl+0x74+idx*0x10 (default _DAT_12129008=0.0); type match rowCode&0x3f vs tmpl+0x8+i*0x10 -> factor tmpl+0x14+i*0x10",
+  "status": "PROVEN_STATIC (head 55/91 lines). Exact 280 arithmetic join via retained live fixture"
+}
