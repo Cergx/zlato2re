@@ -1,0 +1,7 @@
+{
+  "title": "IDSPEC registration table COMPLETE (0-77) from GoldenLand.exe FUN_0041fd20: presence ids 58-70 = broken limbs/blindness/stonecurse/freeze/oglushenie/rage/sanctity/death_mirror/imbecility/elemental_shield; validates all mod-id binds",
+  "date": "2026-12-14",
+  "sources": "Verified EXE headless run runs/id-spec-20261214 (FUN_0041fd20 [[0041fd20,0042016a]], project host_action_full); port cross-checks replay/hero_card.py _BONUS_FIELDS + replay/effect_rows.py (silence 0x49, poison 0)",
+  "finding": "Registration via vcall+0x1c(name,id) sequential 0..0x4d. Key ranges: 0 poison_dmg,1 cold_dmg,2 fire_dmg,3 poison_res,4 cold_res,5 fire_res,6-12 stats(STR..LUCK),13-18 magic resists,19 hacking_res,20 crushing_res,21 pricking_res,22 max_health,23 max_energy,24 initiative,25-26 regen times,27 action_points,28 reputation,29 armor_class,30 max_weight,31-32 transfer health/energy,33-41 dmg kinds+magic,42-47 immunities,48-49 current pools,50 cht_hit,51 cht_critical_hit,52 mod_critical_hit,53 cht_critical_miss,54 cht_dialog_level,55 cht_run_from_evil,56-57 throwing,58 broken_left_foot,59 broken_right_foot,60 broken_left_hand,61 broken_right_hand,62 blindness,63 stonecurse,64 freeze,65 oglushenie,66 rage,67 sanctity,68 death_mirror,69 imbecility,70 elemental_shield,71 dispell,72 map_walker,73 silence,74-77 summons. Presence checks (8b78 cases0-8,0xd,0x19-1b) map to ids58-70 above. All prior mod-id binds (29 AC, 33/34/35, 22/23, 27, 28, 30, 51, 42-47, trio 3/4/5) CONFIRMED against table",
+  "status": "PROVEN_STATIC (full registration dump)"
+}
