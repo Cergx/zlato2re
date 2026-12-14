@@ -49,8 +49,7 @@ flowchart LR
 - Enemy-AI decision producer: who arms slot12/pair for enemy actors (Client-side, unresolved).
 - Types 11–13 queued builders (thunk 0x42ca26 dead; drainer exists).
 - FUN_120525bc tail lines 330–455; FUN_120548e4 tail.
-- Server mode-flag `this+0x18` consumer (getter class unidentified).
-- Price join 855 (row values absent in fixtures).
+- Mode-flag `this+0x18`→`this+0xc` sync point + `+0x198` bonus-array writer (writer FUN_14008b78 + vtable 0x140928c0 bound; evidence/mode-flag-consumer-20261214.json).
 - MHDR surface naming (enum 0..5 decoded spatially, names open).
 - Viewer combat triggers (anim-sfx/footstep joins ready, triggers absent in Tk path).
 - SampleCreate contract in dare.dll (SampleLoad path works).
