@@ -1,0 +1,7 @@
+{
+  "title": "FUN_120534c8 flags arg CLOSED: both Client.dll callsites (0x12052fa3, 0x12053254 inside FUN_120525bc) push 0 — kind-filter phase1 unreachable via refresh (compaction only); no other direct callers in Client.dll",
+  "date": "2026-12-14",
+  "sources": "Client.dll capstone E8 scan (2 callers of 0x120534c8) + disasm around both sites; evidence/refresh-tail-closed-20261214.json for 534c8 phase semantics",
+  "finding": "Callsite 1 @0x12052fa3: push 0; mov edx,[esp+0x24] (container); push edx; mov ecx,ebp (panel this); call FUN_120534c8. Callsite 2 @0x12053254: mov ebx,[esp+0x1c]; mov ebp,[esp+0x18]; push 0; push ebx; mov ecx,ebp; call. Signature __thiscall(this=panel, container, flags=0). E8 census over Client.dll .text: exactly 2 direct callers, both in FUN_120525bc, both flags=0. Therefore phase1 kind-group filtering (bits0-5) never executes from refresh; FUN_120534c8 as called = compaction only (two passes + FUN_12054400 between). Phase1 reachable only via indirect/non-Client caller (none found; not in GetClientAPI table)",
+  "status": "PROVEN_STATIC callsite census"
+}
