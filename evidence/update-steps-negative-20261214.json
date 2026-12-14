@@ -1,0 +1,7 @@
+{
+  "title": "Update steps refuted as AI: FUN_00414f04 = Server-state poller (typed packets 0x19/1a/1b from API slots), FUN_00416854 = table zero-init; enemy decision must be Server-internal behind API slots or Client-side generator",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/dispref-20261214/qi1 (FUN_00414f04 [[00414f04,004158f2]] 304 lines: polls DAT_0046d830 slots +0x78/+0x58/+0x54/+0xac, writes via FUN_004133e0 x44/FUN_00412854 x14), qi2 (FUN_00416854 [[00416854,00416c82]]: zeroes 0x100 dwords at DAT_00465e00 gated DAT_00469a04&1, no external calls)",
+  "finding": "Host tick update steps are telemetry/sync only. Enemy turn generation therefore happens behind Server API (Server computes internally; host polls changed state via 414f04 and forwards commands via pump) or in Client logic feeding packets — neither traced to a decision function. AI hunt next candidates: Server API slot implementations behind +0x54/+0x58/+0x78 (turn-advance getters) on Server side",
+  "status": "PROVEN_STATIC (negative scope). AI decision OPEN"
+}
