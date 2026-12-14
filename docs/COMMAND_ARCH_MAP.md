@@ -40,8 +40,9 @@ flowchart LR
 | Target resolution | FUN_1204bf94 (0x4f): hero 0x10/0x12, field 0x13, table 0x18-0x20, lists +0x194/+0x198/+0x19c | opcode4f-*-20261214 |
 | Sorted lists | FUN_120034d0/FUN_12003a1c/FUN_120035b0/FUN_12003600 {count+0,entries+4,stride8} | sorted-search/list-*-20261214 |
 | Registry | dispatch FUN_1203f6c8 (+0x98→vcall+0x6c), kind FUN_12044478 (rec+0xc0), lookup FUN_1203fbd4 | registry-*-20261214, kind-getter-20261214 |
-| Action queue | FUN_120a44c4: staged kinds 0x15/0x1a, pending stride 0x14 | action-*-20261214 |
-| Refresh | FUN_120525bc (330/455) + FUN_120a5f60/FUN_12020fc8/FUN_120039d4/FUN_120a5a14 | client-refresh-subsystem-20261214 |
+| Action queue | FUN_120a44c4: staged kinds 0x15/0x1a, pending stride 0x14; callers = dispatcher msg0x43/0x4b + 3 panel msg0x4b handlers (kinds {0x13,0x14,0x15,0x1a} via FUN_120976a8 gate), player-only — no Client AI producer | action-*-20261214, action-enqueue-callers-census-20261214 |
+| Stance select | FUN_12054a20 modes 0-4 -> mgr+0x68 {1:1,2:3,3:0,4:2}; dispatcher slot-walk stride 0x40 (msg0x41 mode4) + FUN_1205b30c digit keys 0x31-0x35 skill-gated (18/22/25 via FUN_1201fab4); FUN_12044498 clears panel +0x98/+0xa8/+0xac | action-enqueue-callers-census-20261214 |
+| Refresh | FUN_120525bc (455/455 complete) + FUN_120a5f60/FUN_12020fc8/FUN_120039d4/FUN_120a5a14 | client-refresh-subsystem-20261214, refresh-tail-closed-20261214, client-refresh-close-20261214 |
 | Stats/snapshot | FUN_1201fab4 (+0x7c/+0x198, cap), FUN_1201b034 (0x47 dwords →+0x50) | stat-accessor/actor-snapshot-20261214 |
 | Id→code | DAT_120f83c0 17 pairs + id0xf→0x29 (FUN_12059dd8/f54) | id-code-table/fallback-*-20261214 |
 | Price | FUN_1206e8d0 seller formula; join 280 exact | (client price series) |
