@@ -1,0 +1,7 @@
+{
+  "title": "Packet writers: FUN_004133e0=putByte, FUN_004133f0=putBytes primitives (167 putByte callsites); FUN_00415c20 emits type4 packets (putByte(4)+string+putByte(2|3)); literal push-imm 10/11/12/13 -> putByte sites = 0 (producer of pump cases0xa-0xd still OPEN, value computed or Client-side)",
+  "date": "2026-12-14",
+  "sources": "Verified EXE runs runs/dispref-20261214/q4133e0/q4133f0 (primitives), q4133e0c (CallersOf=167), q415c20 (FUN_00415c20 [[00415c20,00415d11]] type4 emitter); PE byte scan of GoldenLand.exe (push imm8;call rel32 to 0x4133e0) imm10/11/12/13 matched=0 each",
+  "finding": "Stream primitives: FUN_004133e0(this,byte) single-byte write, FUN_004133f0(this,ptr,len) bulk write, FUN_00412894 string write, FUN_00412820 allocator. Type-keyed emitters lock via FUN_00413418 then putByte(type)+payload (type4 example FUN_00415c20). Cases 0xa(resawn)/0xb(state)/0xc/0xd producers NOT literal-immediate putByte callers in EXE — computed-value or Client.dll emission [OPEN]",
+  "status": "PROVEN_STATIC census + negative scan (literal class). Producer OPEN"
+}
