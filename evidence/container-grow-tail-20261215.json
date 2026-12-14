@@ -1,0 +1,7 @@
+{
+  "title": "Container grow tail: bitmap copy (words+tail bytes), free old entries/bitmap via DAT_00454810+8, install new ptrs, count=newCount — standard realloc-swap close",
+  "date": "2026-12-15",
+  "sources": "Verified EXE run runs/dispref-20261214/q41bb6c lines42-63",
+  "finding": "FUN_0041bb6c close: copy min(old,new) bitmap dwords + tail bytes ((n+7)>>5 words, (n+7)>>3&3 bytes); free old *(this+4) and *(this+0xc) if nonzero; *(this+4)=newEntries, *(this+0xc)=newBitmap, *(this+8)=newCount (unaff_ESI)",
+  "status": "PROVEN_STATIC"
+}
