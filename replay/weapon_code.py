@@ -31,6 +31,13 @@ Library-only for now: no consumer binds DAT_14088df8-style effect
 records to port actors yet (combat_sim reads final_mask only), so
 this pins the contained semantics for a future consumer.  Throw
 paths return None.
+
+The FUN_14053e08 weapon-effect selector is ported below as
+``select_weapon_effect`` over explicit inputs (evidence/
+weaponcode-vcalls-bound-20261215.json): present effect records in
+owner order, the FUN_1402b048 record+0x260 kind predicate result,
+the mode parameter, and the manager vcall+0x58 gate result.  Its
+result feeds ``weapon_code`` as ``selector_id``.
 """
 from __future__ import annotations
 
@@ -143,3 +150,65 @@ def weapon_code(mask, record164, selector_id, getter_record, key_present):
             return 11
         return None
     return None
+
+
+_WEAPON_TYPES = frozenset((0, 1, 2, 3, 4, 5, 6, 7, 0x1C))
+
+
+def select_weapon_effect(effects, *, record_valid=True,
+                         kind260_nonzero=False, mode=0,
+                         vcall58_zero=False):
+    """FUN_14053e08 weapon-effect selector over explicit inputs.
+
+    ``effects`` is the owner's present, non-null effect records in
+    owner order as ``(effect_id, type_at_+0x8, flags_at_+0xc)``
+    triples (the native skips null and -4 sentinel record slots;
+    callers filter those).  ``record_valid`` folds the actor-record
+    null / ``(record+0x14 & 2) == 0`` and null-owner -1 returns.
+    ``kind260_nonzero`` is FUN_1402b048(actor) != 0 (record+0x260);
+    ``mode`` is the selector's param_2; ``vcall58_zero`` is the
+    manager vcall+0x58 result being 0 (consulted only when the
+    gate is armed).  Returns the selected effect id or -1.
+
+    Native flow: probe bit is 0x1000 when the kind predicate fires
+    or mode==1, else 0x2000 (mode==0 forces 0x2000).  Scanning in
+    order, an effect whose probe bit is clear but whose 0x3000
+    mask is nonzero is an immediate candidate: it returns at once
+    unless the vcall+0x58 gate is armed (no 0x40 flag seen) and
+    reports zero.  Otherwise (probe clear and 0x3000 mask clear)
+    allowlisted types 0..7/0x1c are remembered (last one wins);
+    effects with the probe bit set are skipped entirely.  At
+    exhaustion the remembered id (or -1) is returned under the
+    same gate.
+    """
+    if not record_valid:
+        return -1
+    probe = 0x2000
+    if kind260_nonzero:
+        probe = 0x1000
+    if mode == 1:
+        probe = 0x1000
+    elif mode == 0:
+        probe = 0x2000
+    gate_armed = True
+    remembered = -1
+    for effect_id, eff_type, eff_flags in effects:
+        if eff_flags & probe:
+            continue
+        if eff_flags & 0x3000:
+            if eff_flags & 0x40:
+                gate_armed = False
+            if effect_id == -1:
+                return -1
+            if gate_armed and vcall58_zero:
+                return -1
+            return effect_id
+        if eff_type in _WEAPON_TYPES:
+            if eff_flags & 0x40:
+                gate_armed = False
+            remembered = effect_id
+    if remembered == -1:
+        return -1
+    if gate_armed and vcall58_zero:
+        return -1
+    return remembered

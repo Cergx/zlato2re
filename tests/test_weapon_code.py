@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
-from replay.weapon_code import weapon_code
+from replay.weapon_code import select_weapon_effect, weapon_code
 
 
 def wc(mask=0x40, bits=0, selector=5, record=(0, 0), present=True):
@@ -70,6 +70,61 @@ class WeaponCodeTest(unittest.TestCase):
         self.assertEqual(wc(mask=0x40, record=(0x1C, 0)), 8)
         self.assertEqual(wc(mask=0x20, record=(0x1C, 0)), 11)
         self.assertIsNone(wc(mask=0x40, record=(99, 0)))
+
+
+class SelectWeaponEffectTest(unittest.TestCase):
+    def test_invalid_record_returns_minus_one(self):
+        self.assertEqual(select_weapon_effect(
+            [(7, 0, 0)], record_valid=False), -1)
+
+    def test_no_effects_returns_minus_one(self):
+        self.assertEqual(select_weapon_effect([]), -1)
+
+    def test_probe_bit_selects_by_kind_and_mode(self):
+        # kind260 flips probe to 0x1000 when mode is neither 0 nor 1:
+        # flags 0x2000 effect is now a candidate (probe clear,
+        # 0x3000 set) and returns at once.
+        got = select_weapon_effect([(5, 9, 0x2000)],
+                                   kind260_nonzero=True, mode=2)
+        self.assertEqual(got, 5)
+        # mode 0 forces probe 0x2000 despite kind260 (probe bit set
+        # on the effect -> skipped entirely).
+        got = select_weapon_effect([(5, 9, 0x2000)],
+                                   kind260_nonzero=True, mode=0)
+        self.assertEqual(got, -1)
+        # mode 1 forces probe 0x1000.
+        got = select_weapon_effect([(5, 9, 0x2000)], mode=1)
+        self.assertEqual(got, 5)
+
+    def test_candidate_returns_immediately(self):
+        # Probe 0x1000 (mode 1): flags 0x2000 has probe clear but
+        # 0x3000 nonzero -> immediate candidate return.
+        got = select_weapon_effect([(3, 0, 0), (9, 9, 0x2000)],
+                                   mode=1)
+        self.assertEqual(got, 9)
+
+    def test_candidate_vcall58_gate(self):
+        # No 0x40 flag: gate armed, zero result vetoes.
+        got = select_weapon_effect([(9, 9, 0x2000)], mode=1,
+                                   vcall58_zero=True)
+        self.assertEqual(got, -1)
+        # 0x40 flag disarms the gate.
+        got = select_weapon_effect([(9, 9, 0x2040)], mode=1,
+                                   vcall58_zero=True)
+        self.assertEqual(got, 9)
+
+    def test_switch_remembers_last_allowlisted(self):
+        got = select_weapon_effect([(3, 0, 0), (4, 1, 0), (6, 9, 0)])
+        self.assertEqual(got, 4)
+        self.assertEqual(select_weapon_effect([(6, 9, 0)]), -1)
+        # Probe-set effects are skipped even when allowlisted.
+        self.assertEqual(select_weapon_effect([(3, 0, 0x2000)]), -1)
+
+    def test_exhaustion_gate_disarmed_by_40_flag(self):
+        got = select_weapon_effect([(4, 1, 0x40)], vcall58_zero=True)
+        self.assertEqual(got, 4)
+        got = select_weapon_effect([(4, 1, 0)], vcall58_zero=True)
+        self.assertEqual(got, -1)
 
 
 if __name__ == '__main__':
