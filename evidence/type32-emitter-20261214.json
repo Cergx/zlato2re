@@ -1,0 +1,7 @@
+{
+  "title": "Type32 emitter FUN_00412190: registers entry this+0x108[idx*0x10c] (+0x104 id,+0x108=1,count+0x43000++); if FUN_00414ec8()==1 emits type0x20 on host+0x714c + FUN_00412098 name + fan-out 0x81. EXE sampled emitter types now 4/5/7/8/0x12/0x1f/0x20/29/30; type3 producer still OPEN (Client likely)",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q412190 (FUN_00412190 [[00412190,00412497]] lines7-97)",
+  "finding": "FUN_00412190(this,...): iVar3=FUN_00411fbc(this,*(this+0x43004)+1,...) slot search; writes this+iVar3*0x10c+0x108=1, +0x104=iVar5(id); count++ at +0x43000; gate FUN_00414ec8()==1 -> putByte(0x20) on DAT_00469a08+0x714c staging, FUN_00412098(this,iVar3,&nameStruct), writeString(name), FUN_00419338(host,0x81) fan-out; returns id at +0x104",
+  "status": "PROVEN_STATIC"
+}
