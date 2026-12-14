@@ -1,0 +1,7 @@
+{
+  "title": "Record deserializer FUN_004176f8(this,out): fixed-layout stream read from this+0x11c (8 bytes, word, 2 dwords, 0x1b bytes->0x26, dword, 3 bytes, word, ...); pump case0xe/0xf + spawn-confirm fill record structs then ServerAPI install slots",
+  "date": "2026-12-14",
+  "sources": "Verified EXE run runs/dispref-20261214/q4176f8 (FUN_004176f8 [[004176f8,004177fe]] lines4-51); callers pump cases 0xe/0xf/0x13",
+  "finding": "FUN_004176f8 __thiscall(host,out15+ dwords): iVar2=host+0x11c; sequential FUN_00412e6c (byte) x8 -> out[0..7] (out[7] sign-extended char), FUN_00412ef8 (word) -> out[8], FUN_00412e90 (dword) x2 -> out[9],[10], bytes -> out[0xb..0x25], dword -> out[0x26], bytes -> [0x27..0x29], word -> [0x2a], loop from out+0x2f. Fixed spawn-record wire layout mirror of slot+0x4c copy (0x42 dwords)",
+  "status": "PROVEN_STATIC (head 51 lines)"
+}
