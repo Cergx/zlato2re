@@ -1,0 +1,7 @@
+{
+  "title": "Citizen1 L0.P675_citizen1 (l6_2 (223,52), inv019_jeveler) wired as merchant p675l62 (owner key 210, generated-only): headless probe TRADE via universal-traider reply 803+close; terminal buy instance=12 ref=1 for 100, wallets 1000->900 / 607->707, schema-33 save+resume pinned",
+  "date": "2026-12-14",
+  "sources": "Probe round 3: evidence/merchant-citizen3-l5_2-wired-20261214.json (runs/trader-probe-20261214/probe4.py: l6_2 citizen1 TRADE via reply 803, slot8 inputs); save-decode refusal pinned ('save carries 0 L6_2 chunks, expected one'); generated stock level=10 seed=3 inv019_jeveler identical to p318l121 (116 records, wallet instance2 812x607); terminal pipe probe + schema-33 resume verified in-session (runs/trader-probe-20261214/p675l62-checkpoint.json); test test_terminal_p675_l6_2_generated_only OK",
+  "finding": "Registry now 72 merchants / 72 covered placements of 99 (27 uncovered). Citizen1 wired generated-only. Round-3 qualified-but-unwired: l6_2 monk1 (114,211) inv019alch, l7_2 richwoman5 (203,226) inv019jev, l9_1 monk1 (81,35) inv019alch, l9_2 caravaner2 (16,92) inv013",
+  "status": "PROVEN_OFFLINE (headless probe + targeted pin green); walk pin not taken"
+}
