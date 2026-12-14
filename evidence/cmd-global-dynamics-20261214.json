@@ -1,0 +1,7 @@
+{
+  "title": "DAT_14088dc0 dynamics BOUND: boolean command global {0,1} only (writers FUN_14028d10 =0/=1 paired DAT_14079108=5 default-state, FUN_140334d8 =0) — selector2 enemy branch arms movement_action cmd∈{0,1} -> setState(0|2), NOT state6; cmd=0xc state6 arming caller still open",
+  "date": "2026-12-14",
+  "sources": "runs/code9-20261214/q14028d10.c.txt (132 lines), q140334d8.c.txt (323); FuncAt owners for writer sites 14028d5c/14028f45/1403351e; disasm census of 14088dc0 (3 writers, 20+ push readers)",
+  "finding": "All writers: FUN_14028d10(worldThis,param_1): if param_1!=0 {*(this+0x2110)=1; iVar2=1} else iVar2=*(this+0x2110); if iVar2!=*(this+0x605c) (mode changed): branch iVar2==0 -> DAT_14079108=5 (default state idx), DAT_14088dc0=0, DAT_14088dbc=0, iterate actors (+0x256c count/+0x2568 bitmap); other branch -> DAT_14088dc0=1 (@line76, disasm 14028f45 mov eax). FUN_140334d8 (world reset?): DAT_14079108=5; DAT_14088dc0=0; DAT_14088dbc=0. No other values written anywhere (census: mov$1, mov eax(1-path), mov edx(=0 path in 140334d8 disasm 1403351e)). Readers push *(DAT_14088dc0) as movement_action cmd at 20+ slot+0x34 sites (FSM completions, selector2 enemy branch, cleanup). Dispatcher mapping: cmd0->state0, cmd1->state2 (both AP-regen/idle FSM branches). Therefore selector2 enemy arming sets enemy state 0/2 — state6 (slot12 pair-action) arming requires cmd=0xc from a DIFFERENT caller (not yet isolated among virtcall+0x34 sites); DAT_14088dc0 is NOT that source",
+  "status": "PROVEN_STATIC global values {0,1}; state6 cmd=0xc caller OPEN"
+}
