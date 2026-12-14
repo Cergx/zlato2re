@@ -1,0 +1,7 @@
+{
+  "title": "ClientAPI slots complete: [0xc]->FUN_12026824 getter +0x4774; [5] FUN_12086268 fwd; [0xd] string-set FUN_12035424; [0xe]/[0xf]/[0x10] thunks -> FUN_1202f8a4/FUN_1202f928/FUN_1202fa98 on DAT_12111360 (5/5/7 args, prime type3 candidates); [0x13] FUN_1202b608; [0x14] mode-resolve; [0x15] reset FUN_1204c464",
+  "date": "2026-12-14",
+  "sources": "Verified cli_p runs q12026824 (complete 5), q120cbd3c, q120ca724, q120cbd18, q120cbcf4, q120cbcc8, q120cbcbc (complete thunks 8-10 lines), q120c9c14 (26 head), q12098fec (complete); map evidence/getclientapi-map-20261214.json",
+  "finding": "FUN_12026824 complete: return *(undefined4*)(param_1+0x4774) — DAT_1210fd04 field getter, not stream writer. [5] FUN_120cbd3c: if DAT_12110bdc FUN_12086268(DAT_12110bdc,param). [0xd] FUN_120ca724: FUN_120e75f4 string copy + FUN_12035424(DAT_12110924,...). [0xe] FUN_120cbd18 -> FUN_1202f8a4(&DAT_12111360,p1..p5); [0xf] FUN_120cbcf4 -> FUN_1202f928(&DAT_12111360,p1..p5); [0x10] FUN_120cbcc8 -> FUN_1202fa98(&DAT_12111360,p1,p2,p3,f4,f5,p6,p7). [0x13] FUN_120cbcbc -> FUN_1202b608(DAT_121103e0). [0x14] FUN_120c9c14 head: *(DAT_12110954+0x10)==0xd -> FUN_12022dc4(DAT_1210fd04,...) else FUN_12022838/FUN_1202688c resolve + FUN_12089e64. [0x15] FUN_12098fec complete: *(DAT_1211099c+0x221c)=0; FUN_1204c464(this,1). DAT_12111360-forwarding trio are the remaining type3-writer candidates [OPEN — next passage dumps FUN_1202f8a4/2f928/2fa98]",
+  "status": "PROVEN_STATIC (all ClientAPI slots sampled)"
+}
