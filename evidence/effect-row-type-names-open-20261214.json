@@ -1,0 +1,7 @@
+{
+  "title": "Effect-row type names 0/1/2 OPEN: runtime rows are category-tagged (stride 0x14, type+0/amount+4) distinct from template 4-word (effect,amount,flags,0) rows; gate skills 5/0/4 bound, category semantics unbound",
+  "date": "2026-12-14",
+  "sources": "Getters runs/pairsdec-20261214 + pairlast (type compares + skill gates 5/0/4); port replay/item_stats.py:44-59 template rows (effect,amount,flags,zero) 4 words; hero_card effect-id dict (worn effects 1..56, different id space)",
+  "finding": "Row[0] compared ==0/1/2 is a category, not worn-effect id (ids there run 1..56 named). Snapshot slot order type0,type2,type1 interleaved after chopping pair does not match crushing/piercing/chopping order, so kind-mapping is not forced. Template->runtime row expansion (4-word to 5-word stride category rows) not traced; category names need .itm loader or runtime row writer bind",
+  "status": "OPEN (structure bound). Names need loader/writer trace"
+}
