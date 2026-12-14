@@ -55,7 +55,7 @@ flowchart LR
 
 - Enemy-AI arming CORRECTED (evidence/enemy-ai-arming-closed-20261214.json): tick FUN_1401c0f8 AI-branch only (vslot+0x14!=0, +0x2658>0, +0x6d0==0) -> target FUN_1401ab74 -> resolver FUN_14019b84 RNG weapon pick (+0x67c list -> +0xf54 @14019d24/1401a0ec) -> FUN_1401d598 override-or-keep (0x100/0x40/0x80, else RNG kept) + ring enqueue FUN_1401f854(+0x2788); cast branch separate (+0xf54=0x200, FUN_1401d750 0xc). Player path separate (UI/packet).
 - Types 11–13 closed: eac8 producer + pump cases 0xb/c/d → ServerAPI+0xa0/+0x98/+0x9c (evidence/types1113-closed-20261214.json).
-- Refresh tail closed (evidence/refresh-tail-closed-20261214.json); `FUN_120534c8` flags = modifier-category keep-mask bound (evidence/refresh-flags-semantics-20261214.json; value provenance minor open).
+- Refresh tail closed (evidence/refresh-tail-closed-20261214.json); `FUN_120534c8` keep-mask arg HARDWIRED 0 at both sole callsites — purge phase dead from refresh, compaction identity (evidence/refresh-flags-semantics-20261214.json CORRECTED).
 - MHDR surface naming: enum->name code join censused negative in all modules; enum+8 accepted inference (evidence/enum-slot-census-negative-20261214.json).
 - Client UI->kind selection for casts (live-trace-only; Server side fully bounded — see Cast chain row).
 - SampleCreate contract bound (evidence/samplecreate-contract-bound-20261214.json): native FUN_120c0e78 kinds 0/1/2, flags 0x20000|param bits; port mode-0 file route measured-equivalent.
