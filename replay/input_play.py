@@ -1143,6 +1143,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'kotar_restart_inputs': None,
         'saved_wallet': None, 'saved_wallet_slot': None,
         'saved_worn': (), 'saved_hero_root_state': None,
+        'saved_cast': None,
         'saved_owner_items_window': None, 'saved_owner_items_photos': [],
         'global_map_window': None, 'global_map_photo': None,
         'scene_overview_window': None, 'scene_overview_photo': None,
@@ -2205,7 +2206,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 return
             from automation.host_paths import resolve_host_path
             from save_reader import (
-                SavError, load_hero_inventory, load_hero_root_state, load_world)
+                SavError, load_hero_inventory, load_hero_root_pools,
+                load_hero_root_state, load_world)
 
             slot = by_file[selected[0]]
             path = (resolve_host_path(
@@ -2224,6 +2226,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['saved_worn'] = worn
             state['saved_hero_root_state'] = root_state
             state['saved_wallet_slot'] = slot.file_name
+            try:
+                from hero_card import hero_card
+                _card = hero_card(world)
+                state['saved_cast'] = (
+                    load_hero_root_pools(world),
+                    _card['effective_stats'][4], _card['skills'][17],
+                    _card['skills'])
+            except Exception:
+                state['saved_cast'] = None
             saved_owner_items_button.configure(state='normal')
             close_save_browser()
             if state['inventory_visible']:
@@ -2368,6 +2379,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['saved_wallet_slot'] = None
             state['saved_worn'] = ()
             state['saved_hero_root_state'] = None
+            state['saved_cast'] = None
             saved_owner_items_button.configure(state='disabled')
             if state['inventory_visible']:
                 state['inventory_visible'] = False
@@ -3529,6 +3541,35 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     % (result['outcome'], result['rounds'], len(events)))
         except Exception:
             pass
+
+    def run_demo_cast():
+        # PORT_ONLY demo cast: dark_boiling_blood self-cast through
+        # scenario_demo.spell_cast_projection with the loaded save's
+        # pools/sheet bound at save-load time. Fail-soft like the
+        # demo battle: never breaks the panel.
+        label = state.get('battle_label')
+        if label is None:
+            return
+        cast_inputs = state.get('saved_cast')
+        if cast_inputs is None:
+            label.configure(
+                text='Demo cast unavailable: load a save slot first')
+            return
+        try:
+            from scenario_demo import spell_cast_projection
+            result = spell_cast_projection(*cast_inputs)
+        except Exception:
+            return
+        if result.get('cast'):
+            label.configure(
+                text=('Demo cast dark_boiling_blood: EP %d AP %d '
+                      'delta %d (EP->%d AP->%d LIFE->%d)'
+                      % (result['ep_cost'], result['ap_cost'],
+                         result['delta'], result['caster_ep'],
+                         result['caster_ap'], result['target_life'])))
+        else:
+            label.configure(
+                text='Demo cast refused: %s' % result.get('reason'))
 
     def open_quest_journal():
         if state['current_quests'] is None:
@@ -9823,6 +9864,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         details_parent, text='Run demo battle (PORT_ONLY)',
         command=run_demo_battle)
     battle_button.pack()
+    cast_button = tkinter.Button(
+        details_parent, text='Cast demo spell (PORT_ONLY)',
+        command=run_demo_cast)
+    cast_button.pack()
     state['battle_label'] = tkinter.Label(details_parent, text='')
     state['battle_label'].pack()
     if (dialogue_pages and display_fit_mode

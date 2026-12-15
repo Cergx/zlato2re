@@ -41,6 +41,22 @@ class ScenarioDemoTest(unittest.TestCase):
         self.assertTrue(all(e['sfx'] for e in hero_attacks))
         self.assertTrue(any(e['action'] == 'die' for e in events))
 
+    def test_spell_cast_projection_direct(self):
+        # Viewer-button logic core: same contained join, direct call.
+        from replay.scenario_demo import spell_cast_projection
+        skills = [0] * 32
+        skills[3] = 1
+        skills[17] = 1
+        self.assertEqual(
+            spell_cast_projection((80, 50, 38), 11, 1, skills),
+            {'cast': True, 'reason': None,
+             'idspec': 'IDSPEC_HEALTH_CURRENT', 'ep_cost': 13,
+             'ap_cost': 20, 'delta': 20, 'caster_ep': 37,
+             'caster_ap': 18, 'target_life': 60})
+        refused = spell_cast_projection((80, 10, 38), 11, 1, skills)
+        self.assertFalse(refused['cast'])
+        self.assertEqual(refused['reason'], 'unaffordable')
+
     def test_seed11_defeat_keeps_chain(self):
         demo = play_demo(seed=11)
         self.assertEqual(demo['gw'], 4.0)

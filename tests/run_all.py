@@ -308,7 +308,7 @@ FLOORS = {
     'test_tile_grid.py': 5,
     'test_weapon_ammo.py': 5,
     'test_recipes.py': 5,
-    'test_scenario_demo.py': 7,
+    'test_scenario_demo.py': 8,
     'test_diary_blocks.py': 10,
     'test_diary_meta.py': 4,
     'test_diary_groups.py': 7,

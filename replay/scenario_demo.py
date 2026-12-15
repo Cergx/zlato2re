@@ -62,6 +62,25 @@ def _cergx_sheet():
     return read_hero_sheet(load_world(buf)[1])
 
 
+def spell_cast_projection(pools, intel, skill17, skills):
+    """Contained cast projection: dark_boiling_blood self-cast.
+
+    ``pools`` is the save_reader (life, ep, ap) triple; the caster
+    targets himself (native self-sacrifice shape). Returns the
+    resolve_entry_cast outcome subset consumed by the demo dict
+    and the viewer cast button.
+    """
+    life, ep, ap = pools
+    cast = resolve_entry_cast(
+        load_magic_entries()['dark_boiling_blood'],
+        caster_ep=ep, caster_ap=ap, caster_life=life,
+        caster_life_max=life, target_life=life, target_energy=ep,
+        intel=intel, skill17=skill17, school_skill=skills[3])
+    return {k: cast.get(k) for k in (
+        'cast', 'reason', 'idspec', 'ep_cost', 'ap_cost', 'delta',
+        'caster_ep', 'caster_ap', 'target_life')}
+
+
 def play_demo(seed: int = 1, *, rest_hours: int = 1) -> dict:
     """Chain then simulate a fight; project the selected rest duration."""
     rested = advance_rest(21, 5, hours=rest_hours)
@@ -104,17 +123,10 @@ def play_demo(seed: int = 1, *, rest_hours: int = 1) -> dict:
     _buf = (resolve_host_path('authoritative_zlato2') / 'Saves'
             / 'slot1.sav').read_bytes()
     _world = load_world(_buf)[1]
-    _life, _ep, _ap = load_hero_root_pools(_world)
     _card = hero_card(_world)
-    _cast = resolve_entry_cast(
-        load_magic_entries()['dark_boiling_blood'],
-        caster_ep=_ep, caster_ap=_ap, caster_life=_life,
-        caster_life_max=_life, target_life=_life, target_energy=_ep,
-        intel=_card['effective_stats'][4],
-        skill17=_card['skills'][17], school_skill=_card['skills'][3])
-    spell_cast = {k: _cast.get(k) for k in (
-        'cast', 'reason', 'idspec', 'ep_cost', 'ap_cost', 'delta',
-        'caster_ep', 'caster_ap', 'target_life')}
+    spell_cast = spell_cast_projection(
+        load_hero_root_pools(_world), _card['effective_stats'][4],
+        _card['skills'][17], _card['skills'])
     return {'gw': session.committed['L1_Svetlograd_n1_GetWeapon'],
             'bow': (713, 1) in items,
             'arrows': (919, 50) in items,
