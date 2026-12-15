@@ -1,0 +1,12 @@
+{
+  "title": "FUN_14034ae8 semantics corrected: returns BLOCKING combat actor along the line (or 0); resolver gate passes on nonzero + matrix vs that actor — reach_clear is NOT its port",
+  "date": "2026-12-15",
+  "sources": "srv_p3 decompiles: FUN_14034ae8 (full), FUN_14034228 (second 1245c caller, same blocked->occupant pattern), FUN_1401d690 (resolver tail on gate fail); retained resolver dump runs/aicheck-20261215 q-console.log:149 call site.",
+  "findings": [
+    "FUN_14034ae8(world, A, B): cells via px/12, px/9 trunc; admitted=*(A+4). Runs FUN_1401245c(A->B). If predicate FAILS (blocked cell C written to param_5), looks up occupant(C) via FUN_14012d2c; if occupant is a registered actor with (flags+0x14 & 0x3e)==2, returns that actor ptr; otherwise 0. If predicate SUCCEEDS (clear line), returns 0.",
+    "Resolver FUN_14019b84 flagged branch: `if (roll08==0 || (ret=FUN_14034ae8(world,this,target), ret==0) || !FUN_140197c8(this,ret)) -> FUN_1401d690 tail`. The matrix gate consumes the RETURNED actor, not the param target. So the gate is: line blocked by a combat-flagged actor AND relation-matrix(this, that actor) passes. Sept's 'reach check' naming (and ai_arm's reach_ok doc) is misleading; the explicit-input architecture in ai_arm.resolver_weapon_branch remains correct, but reach_ok must be read as 'blocker-acquisition gate', NOT line-clear.",
+    "FUN_14034228 uses the same predicate->occupant pattern (snap/approach destination logic), corroborating blocker-acquisition semantics.",
+    "Consequence for binding: reach_clear (FUN_1401245c port) alone cannot derive reach_ok; binding additionally needs the occupancy->actor registry, combat-flag mask 0x3e==2 test, and matrix FUN_140197c8 inputs — all absent from the battle model. Named dependency, not a silent approximation."
+  ],
+  "action": "No ai_arm code change this slice (avoid inverting semantics). reach_ok docstring in ai_arm.py already says 'reach check (FUN_14034ae8)' — corrected interpretation recorded here and in STATE; docstring fix accompanies the future binding slice."
+}
