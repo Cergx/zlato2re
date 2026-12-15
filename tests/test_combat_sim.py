@@ -121,6 +121,53 @@ class CombatSimTest(unittest.TestCase):
             self.assertEqual(hero_ev['ap_after'], 26)
             self.assertEqual(st['pools']['hero'], [50, 26])
 
+    def test_skirmish_out_of_range_refuses(self):
+        # Range gate (FUN_14019b84 dist-3<=range): dist 100 cells
+        # vs range 10 refuses before AP/ammo costs; turn not passed.
+        sk = new_skirmish(positions={'hero': (0, 0), 'ilon': (100, 0)},
+                          weapon_range={'hero': 10}, seed=1)
+        st = sk['state']
+        events = skirmish_turn(sk)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]['refused'], 'out-of-range')
+        self.assertEqual(events[0]['dist'], 100)
+        self.assertEqual(st['ammo']['hero'], [[919, 50], [920, 50]])
+        self.assertEqual(st['pools']['hero'], [50, 38])
+        self.assertEqual(sk['round'], 1)
+
+    def test_skirmish_in_range_dist_formula(self):
+        # Native octile dist ROUND(max+0.375*min): (3,4) -> 5.
+        # range 2 admits (5-3<=2) and stamps dist on the event;
+        # range 1 refuses (5-3>1) with the same dist pin.
+        sk = new_skirmish(positions={'hero': (0, 0), 'ilon': (3, 4)},
+                          weapon_range={'hero': 2}, seed=1)
+        events = skirmish_turn(sk)
+        hero_ev = [e for e in events if e.get('src') == 'hero'][0]
+        self.assertNotIn('refused', hero_ev)
+        self.assertEqual(hero_ev['dist'], 5)
+        self.assertEqual(sk['state']['pools']['hero'], [50, 26])
+        sk2 = new_skirmish(positions={'hero': (0, 0), 'ilon': (3, 4)},
+                           weapon_range={'hero': 1}, seed=1)
+        refused = skirmish_turn(sk2)
+        self.assertEqual(refused[0]['refused'], 'out-of-range')
+        self.assertEqual(refused[0]['dist'], 5)
+
+    def test_skirmish_zem_participation(self):
+        # Optional party cycle: hero -> Zemfira -> Ilon; zem ammo
+        # spends from the caller-supplied stacks only.
+        sk = new_skirmish(include_zem=True, zem_ammo=((924, 7),),
+                          seed=1)
+        st = sk['state']
+        events = skirmish_turn(sk)
+        self.assertEqual([e.get('src') for e in events],
+                         ['hero', 'zem', 'ilon'])
+        self.assertEqual(st['ammo']['zem'], [[924, 6]])
+        self.assertEqual(sk['round'], 2)
+        # Without the flag Zemfira never acts (viewer default).
+        sk2 = new_skirmish(seed=1)
+        self.assertNotIn('zem',
+                         [e.get('src') for e in skirmish_turn(sk2)])
+
     def test_hero_spell_boiling_blood(self):
         # Opt-in spell join with native AP semantics: AP recomputes
         # at each hero turn start, so the EP13/AP20 cast is

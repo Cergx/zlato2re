@@ -21,7 +21,8 @@ from __future__ import annotations
 
 import random
 
-from replay.ai_arm import MASK_RANGED, ILON_WEAPON_MASKS, arm_enemy_attack
+from replay.ai_arm import (MASK_RANGED, ILON_WEAPON_MASKS, arm_enemy_attack,
+                           octile_range_distance)
 from replay.alt_factor import alt_full_strike
 from replay.calc_gate import DRAW_MAX, p_roll
 
@@ -121,7 +122,8 @@ HERO_WEAPON_COST = 12
 def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
                      zem_ammo=((924, 50),), hero_pools=(50, 38),
                      hero_spell: str | None = None, max_life=None,
-                     hero_weapon_cost=HERO_WEAPON_COST, turn_ap=None):
+                     hero_weapon_cost=HERO_WEAPON_COST, turn_ap=None,
+                     positions=None, weapon_range=None):
     """Explicit battle state for step_attack (viewer skirmish + demo).
 
     Life/alive/ammo/pools/records are plain mutable containers the
@@ -138,6 +140,17 @@ def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
     hero is modeled by default: Zemfira/Ilon weapon costs and
     turn-AP values are not bound in retained evidence, so their
     actions stay ungated/unmetered (documented limit, not zeros).
+
+    Range (optional, explicit): positions maps actor -> grid cell
+    (+0x604/+0x608 cells; px = cell*12+6 / *9+4 per FUN_140222d0);
+    weapon_range maps actor -> range in the resolver's units.
+    When both are modeled for an action, step_attack refuses
+    'out-of-range' when octile dist - 3 > range (FUN_14019b84
+    weapon branch compare; dist = ROUND(max+0.375*min) cells via
+    ai_arm.octile_range_distance). The +0x224 range field's units
+    vs .itm attack_distance are NOT bound (80 for bow 713 cannot
+    be cells if dist is cells) — callers pass range in dist units
+    explicitly; default None = ungated (frozen demo unchanged).
     """
     life = dict(max_life or MAX_LIFE)
     spell_entry = None
@@ -156,6 +169,8 @@ def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
             'quivers': {'hero': ARROW_UIDS, 'zem': BOLT_UIDS},
             'pools': {'hero': list(hero_pools)},
             'weapon_cost': weapon_cost, 'turn_ap': dict(turn_ap),
+            'positions': dict(positions or {}),
+            'weapon_range': dict(weapon_range or {}),
             'records': {name: [] for name in life},
             'spell_entry': spell_entry, 'hero_spell': hero_spell,
             'spell_args': {'intel': 11, 'skill17': 1, 'school_skill': 1,
@@ -214,6 +229,22 @@ def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
                 life[tgt] = 0
                 events.append({'round': rnd, 'death': tgt})
             return events
+    # Range gate (only when positions+range are modeled for src):
+    # resolver compare dist-3 <= weapon_range (FUN_14019b84).
+    # Refusal precedes AP/ammo costs and consumes no draws.
+    dist = None
+    src_range = (state.get('weapon_range') or {}).get(src)
+    positions = state.get('positions') or {}
+    if (src_range is not None and src in positions
+            and tgt in positions):
+        sp, tp = positions[src], positions[tgt]
+        dist = octile_range_distance(tp[0] - sp[0], tp[1] - sp[1])
+        if dist - 3 > src_range:
+            events.append({'round': rnd, 'src': src, 'tgt': tgt,
+                           'via': 'mean', 'hit': False, 'dmg': 0,
+                           'crit': False, 'refused': 'out-of-range',
+                           'dist': dist, 'life': dict(life)})
+            return events
     # AP admission (FUN_1400a014 <= actor+0x1504 compare, RE-C572):
     # insufficient AP refuses before any ammo spend or RNG draw.
     ap_cost = (state.get('weapon_cost') or {}).get(src)
@@ -262,6 +293,8 @@ def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
     if src_pools is not None:
         event['ap_cost'] = ap_cost
         event['ap_after'] = src_pools[1]
+    if dist is not None:
+        event['dist'] = dist
     events.append(event)
     if life[tgt] <= 0:
         alive[tgt] = False
@@ -283,23 +316,29 @@ def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
 
 def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
                  hero_life=80, seed=1, hero_spell=None,
-                 hero_weapon_cost=HERO_WEAPON_COST, turn_ap=None):
+                 hero_weapon_cost=HERO_WEAPON_COST, turn_ap=None,
+                 positions=None, weapon_range=None,
+                 zem_ammo=((924, 50),), include_zem=False):
     """Viewer skirmish session over a persistent battle state.
 
-    One hero action plus Ilon retaliation per turn (skirmish_turn);
-    state (life/ammo/pools/records) persists across turns so later
-    actions account for earlier ones. No movement/range gating in
-    this PORT_ONLY slice (see evidence/viewer-battle-audit).
-    hero_weapon_cost/turn_ap pass through to new_battle_state
-    (defaults: live C582 slot1 bow cost 12; turn AP = hero_pools AP).
+    One party cycle per skirmish_turn: hero action, optional
+    Zemfira action (include_zem, caller-supplied zem_ammo — no
+    demo substitution in the viewer), then Ilon retaliation;
+    state (life/ammo/pools/records/positions) persists across
+    turns so later actions account for earlier ones.
+    hero_weapon_cost/turn_ap/positions/weapon_range pass through
+    to new_battle_state (defaults: live C582 slot1 bow cost 12;
+    turn AP = hero_pools AP; range ungated unless modeled).
     """
-    st = new_battle_state(hero_ammo=hero_ammo, hero_pools=hero_pools,
-                          hero_spell=hero_spell,
+    st = new_battle_state(hero_ammo=hero_ammo, zem_ammo=zem_ammo,
+                          hero_pools=hero_pools, hero_spell=hero_spell,
                           hero_weapon_cost=hero_weapon_cost,
-                          turn_ap=turn_ap)
+                          turn_ap=turn_ap, positions=positions,
+                          weapon_range=weapon_range)
     st['life']['hero'] = hero_life
     return {'state': st, 'rng': random.Random(seed),
-            'arm_rng': random.Random(seed ^ 0xA11CE), 'round': 1}
+            'arm_rng': random.Random(seed ^ 0xA11CE), 'round': 1,
+            'include_zem': bool(include_zem)}
 
 
 def skirmish_turn(sk) -> list:
@@ -323,6 +362,11 @@ def skirmish_turn(sk) -> list:
     if any(e.get('refused') for e in hero_events):
         return events
     sk['round'] = rnd + 1
+    if sk.get('include_zem') and st['alive']['ilon'] \
+            and st['alive'].get('zem'):
+        begin_turn(st, 'zem')
+        events += step_attack(st, 'zem', 'ilon', sk['rng'],
+                              sk['arm_rng'], rnd)
     if st['alive']['ilon']:
         begin_turn(st, 'ilon')
         events += step_attack(st, 'ilon', 'hero', sk['rng'],

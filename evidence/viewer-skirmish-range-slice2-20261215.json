@@ -1,0 +1,13 @@
+{
+  "title": "Skirmish slice 2: native range gate (model layer) + optional Zemfira party cycle; hero cell wired from viewer movement",
+  "date": "2026-12-15",
+  "native_basis": "FUN_14019b84 (runs/cast19b84-20261214/q14019b84.c.txt:66-98): actor+0x604/+0x608 are GRID CELLS (FUN_140222d0 cell->world x*12+6/y*9+4; BT_HERO body[0..1]); dist = ROUND(max(|dx|,|dy|) + 0.375*min) cells (_DAT_1408e5ac=0.375 f32); weapon branch admits when dist-3 <= *(weapon+0x224). ai_arm.octile_range_distance already ports this metric (danger picker). Range-vs-.itm identity UNBOUND: bow 713 attack_distance(at7)=80 cannot be cells (knife 620 at7=50 likewise); +0x224 field of the runtime weapon object is not yet joined to .itm words, so units are NOT guessed — callers pass range in dist units explicitly.",
+  "change": "combat_sim: new_battle_state(positions, weapon_range); step_attack range gate before AP admission (refused 'out-of-range' + dist stamp, no costs/draws; successful modeled strikes stamp dist); new_skirmish(positions, weapon_range, zem_ammo, include_zem=False); skirmish_turn party cycle hero -> [Zemfira] -> Ilon (refused hero action still passes nothing). Viewer: hero grid cell (movement.current_cell) refreshed into skirmish state each turn; no Ilon position exists in the viewer scene, so the gate stays inert there until Ilon placement is modeled (documented). Defaults ungated: simulate_battle outputs unchanged.",
+  "verification": "Probe: dist100/range10 -> out-of-range, ammo/AP untouched, round held; (3,4) dist=5 admits at range2 (AP 38->26) and refuses at range1; zem cycle emits hero/zem/ilon with zem bolt 7->6. Targeted runner test_combat_sim 26 + test_scenario_demo 9 + test_ai_arm 39 = 74 OK; simulate seeds 1/11 outcomes unchanged (victory r5 / defeat r5); input_play imports clean. No full battery (targeted policy).",
+  "approximations": [
+    "Weapon range values unbound (+0x224 vs .itm attack_distance arbitration open); gate formula/compare native, inputs explicit.",
+    "Spell branch ungated by range (single-target spell ranges unmodeled).",
+    "LOS not yet gated (FUN_140197c8 matrix/FUN_14034ae8 reach semantics unported into step path); checkpoint persistence of ammo/records/Ilon LIFE still session-only via saved_cast pool mirror."
+  ],
+  "next": "LOS explicit-input gate after planner-fixture arbitration; Ilon placement/position in viewer scene; skirmish checkpoint persistence (ammo/records) into journey checkpoint codec."
+}

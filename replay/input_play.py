@@ -3657,6 +3657,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 label.configure(text='Skirmish over: Ilon down '
                                      '(LIFE hero %d)' % st['life']['hero'])
                 return
+            # Shared world state: hero grid cell tracks the viewer
+            # movement cell each turn (range gate activates when an
+            # Ilon position is modeled; none exists in this scene).
+            try:
+                st.setdefault('positions', {})['hero'] = tuple(
+                    int(v) for v in movement.current_cell)
+            except Exception:
+                pass
             events = skirmish_turn(sk)
             tick = 0
             for ev in events:
