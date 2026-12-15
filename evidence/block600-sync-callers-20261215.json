@@ -1,0 +1,11 @@
+{
+  "title": "0x600-block sync function = manager vtable slot +0x7c (FUN_1402c1fc); zero in-module virtual callers",
+  "date": "2026-12-15",
+  "sources": [
+    "Asm prologue at 0x1402c1fc (push ebp/mov ebp,esp); sync body 0x1402c30e (A/B compare, B:=A writeback), ret $0xc at 0x1402c30b in the sibling-phone entry path",
+    "CallersOf FUN_1402c1fc: single DATA ref at 0x14092f1c = manager vtable (PTR_FUN_14092ea0) + 0x7c; FindVirtCall 0x7c: sites 0x14031314 (FUN_140312c0) and 0x1403270a (FUN_140325fc)",
+    "Both virt sites load ecx from DAT_14088e30 (host-interface global copied in GetServerAPI), push ONE arg - host interface slot +0x7c, NOT the manager sync (3 args). Whole-module scan: only two `call *0x7c(` sites exist."
+  ],
+  "finding": "The 0x600-block A/B sync function (compare 128 dwords, export divergent (idx,A,C) u16 pairs to caller buffers, B:=A) is manager-vtable slot +0x7c. It has NO in-module virtual callers: the only two +0x7c indirect calls in Server.dll go through the HOST interface object (DAT_14088e30) with one argument - a different slot on a different vtable. FindVirtCall by displacement alone conflates them (recorded trap). The sync consumer is therefore EXE/Client-driven through the host API surface (exact host slot unbound), consistent with save-diff being a host-coordinated operation. Delta/bank save-source remains open; sync-caller hunt via in-module census is exhausted.",
+  "status": "BOUND (negative): sync consumer is out-of-module (host API); in-module caller census exhausted"
+}
