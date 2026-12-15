@@ -1,0 +1,9 @@
+{
+  "title": "Direction-row partial bound: idle tick row constant 3 (FUN_1207dc60); movement slot selection not yet located",
+  "date": "2026-12-15",
+  "sources": [
+    "cli_p headless decompiles: FUN_1207dc60 (idle tick), FUN_1207dd84 (phase/update+blit), FUN_1207d894 (.pad loader), FUN_12080dc8 (render wrapper, sole caller of FUN_1207dd84) - runs/dirrow-20261215/"
+  ],
+  "finding": "FUN_1207dc60 (anim tick) computes blit rect as x=frame_w*frame_idx, y=frame_h*3 for ALL slot families it handles (slot0 tb_stay at this+0x3c base, slot1 tb_fun at +0x1c, slot2 hits at +0x38): row multiplier is the constant 3 in every branch - idle-family sheets display row 3 regardless of heading. FUN_1207dd84 advances phase via FUN_1207dc60 while elapsed>slot duration (record+8 copied to slot+0x18 by loader FUN_1207db14), then blits current slot (this+0xa4 index, stride 0x1c) via FUN_12015d38. FUN_12080dc8 (sole caller) contains NO writes to slot index +0xa4 in its decompile - heading->slot selection happens in an unlocated setter (likely movement-state entry). Movement sheets (9 rows) presumably select row via slot-group bases, but the heading->row/slot table remains unrecovered; port's PORT_ONLY monotone bucket stands. Next step if pursued: FindDispRefs census on +0xa4 writers in Client (displacement 0xa4 is common - needs struct-base proof per displacement-census skill controls).",
+  "status": "PARTIAL: idle row=3 constant bound; movement heading->slot selection open"
+}
