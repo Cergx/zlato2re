@@ -443,6 +443,22 @@ class MagicEntriesTest(unittest.TestCase):
             resist_draw=50, **kw)
         self.assertEqual(noskills['reason'], 'missing-target-skills')
 
+    def test_resolve_entry_cast_cold_append_float_time_scale(self):
+        # IDSPEC_COLD_DMG shared-tail appends pack an integer
+        # duration from the native dword time_scale; a float
+        # caller value coerces (int) instead of crashing the pack.
+        e = self.entries['elem_icetouch']
+        kw = dict(caster_ep=999, caster_ap=999, caster_life=80,
+                  caster_life_max=80, target_life=80, target_energy=50,
+                  intel=10, skill17=5, school_skill=5,
+                  caster_energy=50, caster_energy_max=50,
+                  factor_pct=50, draw_rng=100, amount_draw=100,
+                  effect_records=[], effect_capacity=10)
+        as_float = resolve_entry_cast(e, time_scale=2.0, **kw)
+        as_int = resolve_entry_cast(e, time_scale=2, **kw)
+        self.assertTrue(as_float['cast'])
+        self.assertEqual(as_float, as_int)
+
     def test_header_example_excluded(self):
         # The FORMAT example in the file header is commented out and
         # must not become a parsed entry.

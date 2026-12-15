@@ -548,6 +548,9 @@ def dmg_record_appends(effect_id, damage, flags, *, addon=False,
     if effect_id == 1:
         if time_scale is None:
             raise ValueError('COLD append requires time_scale')
+        # Native time_scale is a dword stack slot; the pack below
+        # is integer math (C trunc division on dur >= 0).
+        time_scale = int(time_scale)
         if addon:
             dur = time_scale * 5
             out_value = damage
