@@ -6590,6 +6590,26 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'nearest=L0.P324_Bugs_Traders_Concurent1@253,120 distance=6',
             choice='4')
 
+    def test_walk_p324_l19_loopback_generated(self):
+        # Loopback: l19 anchor -> tg_exit_L19_2 (2252,784) ->
+        # l19_2 -> return tg_exit_L19 (208,562) via the exact
+        # admitted edge ('l19_2','tg_exit_L19.scr','l19') to entry
+        # L19_e_L19_2 -> p324l19 purchase (choose 4) + resume.
+        self._walk_anchor_run(
+            'l19', 186, 98,
+            ['exit-select tg_exit_L19_2.scr 2252 784',
+             'exit-select tg_exit_L19.scr 208 562'],
+            'p324l19', '253 120', 12,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P324_Bugs_Traders_Concurent1 buyer_wallet=1000 '
+            'seller_wallet=607 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=12 '
+            'ref=1 x1 for 100.',
+            'Wallets: Hero 1000->900; merchant 607->707.',
+            'p324l19-loopback-checkpoint.json', 900, 707, 217, 'merchant',
+            'nearest=L0.P324_Bugs_Traders_Concurent1@253,120 distance=6',
+            choice='4')
+
     def test_walk_p166_l19_4_generated_chained(self):
         # Varuh (l19_4 (19,50)) via the fresh l19 anchor and
         # tg_exit_L19_4; custom d166 trade reply is choose 2.
