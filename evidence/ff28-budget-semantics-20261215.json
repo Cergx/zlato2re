@@ -1,0 +1,6 @@
+{
+  "title": "ff28 budget-mode semantics pinned in harness: budget hit = success with partial chain; unreachable budget = frontier-exhaustion failure",
+  "date": "2026-12-15",
+  "finding": "FUN_1400ff28/find_path has NO dest-pop exit: success is declared only when budget <= head.g (checked before pop); if the frontier exhausts first (budget above all reachable g), the port returns failure — faithful to the native loop. In game, AP-derived budgets (default 400 in FUN_14019acc) are always crossed first on full-size grids. Corridor pins (30x5): budget=200 past dest -> success, valid chain; budget=50 -> success cut before dest (final.x<28, path[0]==final); walled dest -> frontier exhaustion False.",
+  "verification": "tests/test_route_equivalence.py 4 tests OK (0.4s), incl. all previous native-buffer legs unchanged."
+}

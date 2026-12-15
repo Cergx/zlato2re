@@ -21,7 +21,7 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
         sys.path.insert(0, entry)
 
 from replay.tile_grid import cell_blocked, load_grid
-from replay.pathfind import find_path_to_dest
+from replay.pathfind import find_path, find_path_to_dest
 from replay.los import los_clear
 
 W, H = 100, 118
@@ -93,6 +93,44 @@ class RouteEquivalenceTest(unittest.TestCase):
             native = [tuple(c) for c in o['native_route_buffer'][:-1]]
             self.assertEqual([tuple(c) for c in smoothed], native,
                              o['label'])
+
+
+    def test_ff28_budget_cut_and_exhaustion(self):
+        # FUN_1400ff28 budget mode (battle/AI mover): g-cost budget
+        # exhaustion returns success with the partial parent chain
+        # to the current cell; frontier exhaustion fails. Native
+        # semantics per the ffd4 header (budget test on head.g
+        # BEFORE the pop).
+        W2, H2 = 30, 5
+        collision = lambda x, y: False
+        pg = [-1] * (W2 * H2)
+        kw = dict(pass_grid=pg, collision=collision, mgr_w=W2, mgr_h=H2,
+                  footprint=[(0, 0)], blocked_id=-1)
+        # budget above dest g-cost: success via budget hit (the
+        # ff28 loop has no dest-pop exit; budget_now crosses the
+        # budget during continued expansion); chain stays valid.
+        found, path, final = find_path(
+            W2, H2, start=(1, 2), dest=(10, 2), budget=200, **kw)
+        self.assertTrue(found)
+        self.assertEqual(path[-1], (1, 2))
+        self.assertEqual(path[0], tuple(final))
+        for a, b in zip(path, path[1:]):
+            self.assertLessEqual(max(abs(a[0] - b[0]), abs(a[1] - b[1])), 1)
+        # small budget: cut early, success with partial chain
+        found, path, final = find_path(
+            W2, H2, start=(1, 2), dest=(28, 2), budget=50, **kw)
+        self.assertTrue(found)
+        self.assertNotEqual(tuple(final), (28, 2))
+        self.assertLess(final[0], 28)
+        self.assertEqual(path[-1], (1, 2))
+        self.assertEqual(path[0], tuple(final))
+        # walled-off dest: frontier exhausts -> failure
+        wall = lambda x, y: x == 15
+        found, path, final = find_path(
+            W2, H2, start=(1, 2), dest=(28, 2), budget=10 ** 9,
+            **{**kw, 'collision': wall})
+        self.assertFalse(found)
+        self.assertEqual(path, [])
 
 
 if __name__ == '__main__':
