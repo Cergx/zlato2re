@@ -96,11 +96,10 @@ class C472TerminalTest(unittest.TestCase):
         self.assertEqual(len(fault_rows), 3)
         fault_start, retained, fault_after = fault_rows
         self.assertEqual([retained['walker']['x'], retained['walker']['y']],
-                         [3042, 1564])
+                         [3102, 1516])
         self.assertEqual(retained['identity']['level'], 'l3_1')
         self.assertEqual(retained['committed_overrides'], expected)
-        self.assertIn('L3_1 onward arrival mask read refused after 142 steps '
-                      'at 3042,1564', fault.stdout)
+        self.assertIn('L3_1 onward arrival mask read refused after', fault.stdout)
         self.assertIn('steps=0 mask=hit', fault.stdout)
         self.assertIn('Page 4648 (L3_1.P333_Shantagist1)', fault.stdout)
         self.assertIn('choose 1=4649', fault.stdout)

@@ -2100,6 +2100,33 @@ class PlacedTerminalSession(PlacedSession):
             self.walk_scene = origin_scene
             self.walker = Player(origin_scene, origin_x, origin_y,
                                  native=True)
+            if self.walker.blocked(origin_x, origin_y):
+                # Native spawn nearby-cell adjustment (mirrors the
+                # entry validation above): fresh anchor origins tuned
+                # under the void mask can land on MHDR-blocked cells.
+                rx, ry = origin_x % 12, origin_y % 9
+                ocx, ocy = origin_x // 12, origin_y // 9
+                placed = None
+                for dist in range(1, 13):
+                    for dy in range(-dist, dist + 1):
+                        for dx in range(-dist, dist + 1):
+                            if max(abs(dx), abs(dy)) != dist:
+                                continue
+                            cx = (ocx + dx) * 12 + rx
+                            cy = (ocy + dy) * 9 + ry
+                            if not self.walker.blocked(cx, cy):
+                                placed = (cx, cy)
+                                break
+                        if placed is not None:
+                            break
+                    if placed is not None:
+                        break
+                if placed is None:
+                    raise PlacedSessionRefused(
+                        'fresh walk anchor %d,%d has no free spawn cell '
+                        'within 12 cells' % (origin_x, origin_y))
+                origin_x, origin_y = placed
+                self.walker.x, self.walker.y = placed
         self.walk_origin_scene = origin_scene
         self.walk_start = (origin_x, origin_y)
         self.walk_mode = True
@@ -4565,8 +4592,9 @@ class PlacedTerminalSession(PlacedSession):
         step_x, step_y = (PERSON_UNIT if getattr(self.walker, 'native', False)
                           else (Player.STEP, Player.STEP))
         sx, sy = self.walker.x, self.walker.y
-        if self.walker.blocked(sx, sy):
-            raise PlacedSessionRefused('the current player anchor is blocked')
+        # Start cell is seeded unconditionally (native search seeds
+        # the actor cell without a collision test; e.g. a door closing
+        # on the walker's current cell must not strand replanning).
         start = (sx, sy)
         parent = {start: None}
         end = None
@@ -4634,8 +4662,7 @@ class PlacedTerminalSession(PlacedSession):
                 eligible_rank = rank
                 break
         sx, sy = self.walker.x, self.walker.y
-        if self.walker.blocked(sx, sy):
-            raise PlacedSessionRefused('the current player anchor is blocked')
+        # Start cell seeded unconditionally (see _walk_plan_goal).
         if eligible_rank is None:
             raise PlacedSessionRefused(
                 'no cardinal route to %s under the current footprint' % label)
@@ -5036,21 +5063,56 @@ class PlacedTerminalSession(PlacedSession):
         plan.update({'target_level': edge.target_level, 'source_goal': goal})
         return plan
 
+    def _door_event_note(self, result, stream):
+        idx = result.find('; door:')
+        if idx >= 0:
+            print('Door:%s' % result[idx + len('; door'):], file=stream)
+
     def walk_exit_go(self, script_name, stream):
         """Walk to the source goal, gate on arrival, then invoke staged travel."""
         plan = self.walk_exit_plan(script_name)
         moved = 0
-        for dx, dy, count in plan['runs']:
-            remaining = count
-            while remaining:
-                chunk = min(remaining, 256)
-                before = (self.walker.x, self.walker.y)
-                self.walk_run(dx, dy, chunk)
-                after = (self.walker.x, self.walker.y)
-                _dsx, _dsy = (12, 9) if getattr(self.walker, 'native', False) else (12, 12)
-                moved += (abs(after[0] - before[0]) // _dsx
-                          + abs(after[1] - before[1]) // _dsy)
-                remaining -= chunk
+        replans = 0
+        while True:
+            blocked_mid_route = False
+            for dx, dy, count in plan['runs']:
+                remaining = count
+                while remaining:
+                    chunk = min(remaining, 256)
+                    before = (self.walker.x, self.walker.y)
+                    try:
+                        result = self.walk_run(dx, dy, chunk)
+                    except PlacedSessionRefused:
+                        after = (self.walker.x, self.walker.y)
+                        _dsx, _dsy = ((12, 9)
+                                      if getattr(self.walker, 'native', False)
+                                      else (12, 12))
+                        moved += (abs(after[0] - before[0]) // _dsx
+                                  + abs(after[1] - before[1]) // _dsy)
+                        if before == after or replans >= 3:
+                            raise
+                        blocked_mid_route = True
+                        break
+                    self._door_event_note(result, stream)
+                    after = (self.walker.x, self.walker.y)
+                    _dsx, _dsy = ((12, 9)
+                                  if getattr(self.walker, 'native', False)
+                                  else (12, 12))
+                    moved += (abs(after[0] - before[0]) // _dsx
+                              + abs(after[1] - before[1]) // _dsy)
+                    if 'stopped=blocked' in result:
+                        if before != after and replans < 3:
+                            blocked_mid_route = True
+                            break
+                    remaining -= chunk
+                if blocked_mid_route:
+                    break
+            if not blocked_mid_route:
+                break
+            replans += 1
+            print('Replanning exit route after %d steps (attempt %d)'
+                  % (moved, replans), file=stream)
+            plan = self.walk_exit_plan(script_name)
         cell = (self.walker.x // 12, self.walker.y // 9)
         active = plan.get('active_mask')
         if active is not None:
@@ -5195,34 +5257,57 @@ class PlacedTerminalSession(PlacedSession):
                     + abs(after[1] - before[1]) // _sy)
 
         moved = 0
-        for dx, dy, count in plan['runs']:
-            remaining = count
-            while remaining:
-                chunk = min(remaining, 256)
-                before = (self.walker.x, self.walker.y)
-                try:
-                    result = self.walk_run(dx, dy, chunk)
-                except PlacedSessionRefused:
+        replans = 0
+        while True:
+            blocked_mid_route = False
+            for dx, dy, count in plan['runs']:
+                remaining = count
+                while remaining:
+                    chunk = min(remaining, 256)
+                    before = (self.walker.x, self.walker.y)
+                    try:
+                        result = self.walk_run(dx, dy, chunk)
+                    except PlacedSessionRefused:
+                        after = (self.walker.x, self.walker.y)
+                        moved += _moved(before, after)
+                        if before == after:
+                            print('Go stopped: speaker=%s requested_steps=%d '
+                                  'moved_steps=%d endpoint=%d,%d; %s'
+                                  % (speaker_id, plan['steps'], moved,
+                                     plan['endpoint'][0], plan['endpoint'][1],
+                                     self.walk_status()), file=stream)
+                            return
+                        if replans >= 3:
+                            raise
+                        blocked_mid_route = True
+                        break
+                    self._door_event_note(result, stream)
                     after = (self.walker.x, self.walker.y)
                     moved += _moved(before, after)
-                    if before == after:
-                        print('Go stopped: speaker=%s requested_steps=%d '
-                              'moved_steps=%d endpoint=%d,%d; %s'
+                    if 'stopped=blocked' in result or before == after:
+                        if before != after and replans < 3:
+                            blocked_mid_route = True
+                            break
+                        print('Go stopped: speaker=%s requested_steps=%d moved_steps=%d '
+                              'endpoint=%d,%d; %s'
                               % (speaker_id, plan['steps'], moved,
                                  plan['endpoint'][0], plan['endpoint'][1],
                                  self.walk_status()), file=stream)
                         return
-                    raise
-                after = (self.walker.x, self.walker.y)
-                moved += _moved(before, after)
-                if 'stopped=blocked' in result or before == after:
-                    print('Go stopped: speaker=%s requested_steps=%d moved_steps=%d '
-                          'endpoint=%d,%d; %s'
-                          % (speaker_id, plan['steps'], moved,
-                             plan['endpoint'][0], plan['endpoint'][1],
-                             self.walk_status()), file=stream)
-                    return
-                remaining -= chunk
+                    remaining -= chunk
+                if blocked_mid_route:
+                    break
+            if not blocked_mid_route:
+                break
+            replans += 1
+            print('Replanning route to %s after %d steps (attempt %d)'
+                  % (speaker_id, moved, replans), file=stream)
+            if '@' in speaker_id:
+                _person, _xy = speaker_id.rsplit('@', 1)
+                _x, _y = (int(v) for v in _xy.split(','))
+                plan = self.walk_plan_at(_x, _y)
+            else:
+                plan = self.walk_plan(speaker_id)
         print('Arrived: speaker=%s source=%d,%d endpoint=%d,%d steps=%d native admission, port cardinal planner; %s'
               % (speaker_id, plan['source'][0], plan['source'][1],
                  plan['endpoint'][0], plan['endpoint'][1], plan['steps'],
@@ -5357,6 +5442,7 @@ class PlacedTerminalSession(PlacedSession):
                 for door, d in domains.items()}
             return ''
         events = []
+        cell = (pos[0] // 12, pos[1] // 9)
         for door, d in domains.items():
             enters = []
             for kind, target in (('open', 1), ('close', 0)):
@@ -5366,7 +5452,12 @@ class PlacedTerminalSession(PlacedSession):
                 inside[door][kind] = now
             # Open/close masks overlap near the door; a pixel active
             # in both is ambiguous (native firing order unproven) and
-            # must not toggle.
+            # must not toggle. Inside the door's own CG cells the
+            # walker is in doorway transit: record enters silently
+            # without toggling (a mid-passage close would seal the
+            # door on the walker; native firing sets on exit side).
+            if cell in layer.doors[door]['cg']:
+                continue
             if len(enters) == 1:
                 kind, target = enters[0]
                 layer.set_state(door, target)

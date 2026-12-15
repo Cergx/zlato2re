@@ -80,16 +80,16 @@ class C475WorldMapTest(unittest.TestCase):
         self.assertTrue(mapped['world_map_mode'])
         self.assertEqual(mapped['world_map_regions'], 21)
         self.assertEqual([mapped['walker']['x'], mapped['walker']['y']],
-                         [2766, 1906])
+                         [2766, 1903])
         self.assertEqual(mapped['committed_overrides'], expected_scalars)
         self.assertEqual(mapped['current_owner'], owner)
         self.assertIsNone(mapped['page'])
         self.assertFalse(dismissed['world_map_mode'])
         self.assertEqual([dismissed['walker']['x'], dismissed['walker']['y']],
-                         [2766, 1906])
+                         [2766, 1903])
         self.assertEqual(dismissed['committed_overrides'], expected_scalars)
         self.assertEqual([stepped['walker']['x'], stepped['walker']['y']],
-                         [2778, 1906])
+                         [2778, 1903])
         self.assertEqual(stepped['committed_overrides'], expected_scalars)
         self.assertIsNone(stepped['page'])
 
@@ -122,13 +122,13 @@ class C475WorldMapTest(unittest.TestCase):
         retained, recovered, fault_dismissed, fault_step = fault_rows
         self.assertFalse(retained['world_map_mode'])
         self.assertEqual([retained['walker']['x'], retained['walker']['y']],
-                         [2766, 1906])
+                         [2766, 1903])
         self.assertEqual(retained['committed_overrides'], expected_scalars)
         self.assertTrue(recovered['world_map_mode'])
         self.assertEqual(recovered['world_map_regions'], 21)
         self.assertFalse(fault_dismissed['world_map_mode'])
         self.assertEqual([fault_step['walker']['x'], fault_step['walker']['y']],
-                         [2778, 1906])
+                         [2778, 1903])
         self.assertEqual(fault_step['committed_overrides'], expected_scalars)
 
         after = hashlib.sha256(open(PAID, 'rb').read()).hexdigest()

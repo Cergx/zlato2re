@@ -72,7 +72,7 @@ class TestC389PassProducer(unittest.TestCase):
                       'present in the current level', run.stdout)
         self.assertIn('L10_2_1 entry=L10_2_1_e_L10_2', run.stdout)
         self.assertIn("Arrived: speaker=L10_2_1.P252_Canceler "
-                      'source=1830,2740 endpoint=3162,364 steps=309',
+                      'source=1830,2740 endpoint=3210,364 steps=733',
                       run.stdout)
         self.assertIn('Page 14529 (L10_2_1.P252_Canceler)', run.stdout)
         self.assertIn('Replies: 14530, 12933', run.stdout)

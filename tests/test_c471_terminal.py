@@ -58,7 +58,7 @@ class C471TerminalTest(unittest.TestCase):
                          'L3_2_e_L3_1')
         self.assertEqual(first['identity']['target'], [110, 85])
         self.assertEqual([first['walker']['x'], first['walker']['y']],
-                         [1254, 826])
+                         [1254, 823])
         expected = {'podstrekatel_povtor': 4.0,
                     'shantazhist_povtor': 3.0, 'result': 0.0}
         self.assertEqual(first['committed_overrides'], expected)
@@ -87,10 +87,10 @@ class C471TerminalTest(unittest.TestCase):
         self.assertEqual(len(fault_rows), 4)
         start, reached, fault_arrived, fault_step = fault_rows
         self.assertEqual([reached['walker']['x'], reached['walker']['y']],
-                         [78, 1390])
+                         [54, 1390])
         self.assertEqual(reached['identity']['level'], 'l3_2')
         self.assertEqual(reached['committed_overrides'], expected)
-        self.assertIn('P344 reverse arrival mask read refused after 145 steps',
+        self.assertIn('P344 reverse arrival mask read refused after 163 steps',
                       fault.stdout)
         self.assertIn('steps=0 mask=hit', fault.stdout)
         self.assertEqual([fault_arrived['walker']['x'],
@@ -114,10 +114,10 @@ class C471TerminalTest(unittest.TestCase):
         self.assertIn('schema32 pinned P344 member digest does not match',
                       held.stdout)
         self.assertEqual([bad_row['walker']['x'], bad_row['walker']['y']],
-                         [1242, 826])
+                         [1242, 823])
         self.assertEqual(bad_row['committed_overrides'], expected)
         self.assertEqual([restored_row['walker']['x'],
-                          restored_row['walker']['y']], [1254, 826])
+                          restored_row['walker']['y']], [1254, 823])
         self.assertEqual(restored_row['committed_overrides'], expected)
 
         unwalk = run([sys.executable, '-m', 'replay.placed_terminal',

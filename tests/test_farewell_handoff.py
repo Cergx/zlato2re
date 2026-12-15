@@ -178,7 +178,7 @@ class TestFarewellHandoff(unittest.TestCase):
         self.assertTrue(installed_context['new_scene'])
         self.assertEqual(session.level, 'l1_2')
         self.assertEqual(session.entry_point['name'], 'L1_2_e_L1_3')
-        self.assertEqual((session.walker.x, session.walker.y), (3546, 487))
+        self.assertEqual((session.walker.x, session.walker.y), (3546, 481))
         self.assertEqual(session.committed, {
             'Kotar_povtor': 1.0, 'L1_Svetlograd_s1_MainQuest': 1.0})
         self.assertEqual(len(session.quest_requests), 2)
