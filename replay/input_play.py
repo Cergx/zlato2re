@@ -2727,6 +2727,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'and world-state changes are not implemented.')
         tkinter.Label(window, text=notice, wraplength=480).pack(
             padx=8, pady=6)
+        try:
+            from magic_entries import load_magic_entries
+            entry = load_magic_entries().get('dark_boiling_blood')
+            if entry is not None:
+                sp = entry['specials'][0] if entry['specials'] else {}
+                tkinter.Label(window, text=(
+                    'magic.scr entry (parsed): school=%s base_EP=%s k_EP=%s '
+                    'base_AP=%s k_AP=%s special=%s base=%s k=%s flags=%s'
+                    % (entry['school'], entry['base_ep'], entry['k_ep'],
+                       entry['base_ap'], entry['k_ap'],
+                       sp.get('idspec', '-'), sp.get('base_value', '-'),
+                       sp.get('k_value', '-'), sp.get('flags', '-'))
+                ), wraplength=480).pack(padx=8, pady=2)
+        except Exception:
+            pass
         image_label = tkinter.Label(window)
         image_label.pack()
         frame_status = tkinter.Label(window)

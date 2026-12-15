@@ -1,0 +1,175 @@
+"""Magic entry table from scripts.pak `scripts\\magic.scr`, headless port.
+
+The .scr text format is documented in the file header itself
+(evidence/native-magic-table-contracts.json: 97 entries, 78 with a
+school). Each entry carries EP/AP cost fields (base/k) and one or
+more `special:` blocks (IDSPEC name + base/k value + SPECF flags).
+This loader preserves every parsed field; numeric IDSPEC ids are
+resolved only for the four arms ported in replay/magic_cost
+(0x1f/0x20/0x30/0x31) and SPECF bits only for the four known names —
+unknown names stay visible instead of being guessed.
+"""
+from __future__ import annotations
+
+import os
+import re
+
+from automation.host_paths import resolve_host_path
+from replay.magic_cost import (
+    IDSPEC_ENERGY_CURRENT, IDSPEC_HEALTH_CURRENT, IDSPEC_TRANSFER_ENERGY,
+    IDSPEC_TRANSFER_HEALTH, SCHOOL_NAMES, SPECF_TIME_PERMANENT,
+    SPECF_VALUE_CHANGE_ABSOLUTE, SPECF_VALUE_CHANGE_RELATIVE,
+    SPECF_VALUE_REPLACE, spell_ap_cost, spell_ep_cost)
+from replay.pak_reader import Pak
+
+IDSPEC_IDS = {
+    'IDSPEC_TRANSFER_HEALTH': IDSPEC_TRANSFER_HEALTH,
+    'IDSPEC_TRANSFER_ENERGY': IDSPEC_TRANSFER_ENERGY,
+    'IDSPEC_HEALTH_CURRENT': IDSPEC_HEALTH_CURRENT,
+    'IDSPEC_ENERGY_CURRENT': IDSPEC_ENERGY_CURRENT,
+}
+SPECF_BITS = {
+    'SPECF_TIME_PERMANENT': SPECF_TIME_PERMANENT,
+    'SPECF_VALUE_CHANGE_ABSOLUTE': SPECF_VALUE_CHANGE_ABSOLUTE,
+    'SPECF_VALUE_CHANGE_RELATIVE': SPECF_VALUE_CHANGE_RELATIVE,
+    'SPECF_VALUE_REPLACE': SPECF_VALUE_REPLACE,
+}
+SCHOOL_IDS = {name: sid for sid, name in SCHOOL_NAMES.items()}
+
+_ENTRY_RE = re.compile(r'magic:\s*"([^"]+)"\s*\{')
+_SPECIAL_RE = re.compile(r'special:\s*([A-Za-z_0-9]+)\s*\{([^}]*)\}')
+_FIELD_RE = re.compile(r'^([A-Za-z_0-9]+)\s+(.+?)\s*$')
+_INT_RE = re.compile(r'^-?\d+$')
+
+
+def _strip_comments(text: str) -> str:
+    out = []
+    for line in text.splitlines():
+        buf = []
+        in_str = False
+        i = 0
+        while i < len(line):
+            ch = line[i]
+            if ch == '"':
+                in_str = not in_str
+            elif not in_str and ch == '/' and line[i:i + 2] == '//':
+                break
+            buf.append(ch)
+            i += 1
+        out.append(''.join(buf))
+    return '\n'.join(out)
+
+
+def _value(raw: str):
+    raw = raw.strip()
+    if len(raw) >= 2 and raw[0] == '"' and raw[-1] == '"':
+        return raw[1:-1]
+    if _INT_RE.match(raw):
+        return int(raw)
+    if '|' in raw or re.fullmatch(r'[A-Za-z_0-9]+(\s*\|\s*[A-Za-z_0-9]+)*', raw):
+        return [part.strip() for part in raw.split('|') if part.strip()]
+    return raw
+
+
+def _fields(body: str) -> dict:
+    fields = {}
+    for line in body.splitlines():
+        m = _FIELD_RE.match(line.strip())
+        if m:
+            fields[m.group(1)] = _value(m.group(2))
+    return fields
+
+
+def _special(name: str, body: str) -> dict:
+    f = _fields(body)
+    flag_names = f.get('flags') or []
+    if isinstance(flag_names, str):
+        flag_names = [flag_names]
+    bits = 0
+    unknown = []
+    for flag in flag_names:
+        if flag in SPECF_BITS:
+            bits |= SPECF_BITS[flag]
+        else:
+            unknown.append(flag)
+    return {
+        'idspec': name,
+        'idspec_id': IDSPEC_IDS.get(name),
+        'base_value': f.get('base_value'),
+        'k_value': f.get('k_value'),
+        'flags': None if unknown else bits,
+        'flag_names': flag_names,
+        'unknown_flags': unknown,
+    }
+
+
+def parse_magic_scr(text: str) -> dict[str, dict]:
+    """Parse magic.scr text into entries keyed by tech name."""
+    text = _strip_comments(text)
+    entries = {}
+    pos = 0
+    while True:
+        m = _ENTRY_RE.search(text, pos)
+        if m is None:
+            break
+        depth = 0
+        i = m.end() - 1  # at '{'
+        start = i + 1
+        while i < len(text):
+            if text[i] == '{':
+                depth += 1
+            elif text[i] == '}':
+                depth -= 1
+                if depth == 0:
+                    break
+            i += 1
+        body = text[start:i]
+        pos = i + 1
+        specials = [_special(name, sbody)
+                    for name, sbody in _SPECIAL_RE.findall(body)]
+        f = _fields(_SPECIAL_RE.sub('', body))
+        school = f.get('school') if isinstance(f.get('school'), str) else None
+        entries[m.group(1)] = {
+            'name': m.group(1),
+            'school': school,
+            'school_id': SCHOOL_IDS.get(school) if school else None,
+            'base_ap': f.get('base_AP'),
+            'k_ap': f.get('k_AP'),
+            'base_ep': f.get('base_EP'),
+            'k_ep': f.get('k_EP'),
+            'aimed_cast': f.get('aimed_cast'),
+            'rt_mode': f.get('rt_mode'),
+            'enclosed_space': f.get('enclosed_space'),
+            'radius_damage': f.get('radius_damage'),
+            'type_flags': f.get('type_flags') or [],
+            'specials': specials,
+        }
+    return entries
+
+
+_CACHE: dict[str, dict[str, dict]] = {}
+
+
+def load_magic_entries(pak_path: str | None = None) -> dict[str, dict]:
+    """Entries from authoritative scripts.pak (cached per path)."""
+    if pak_path is None:
+        base = os.fspath(resolve_host_path('authoritative_zlato2')) + '\\Data'
+        pak_path = os.path.join(base, 'scripts.pak')
+    if pak_path not in _CACHE:
+        text = Pak(pak_path).read('scripts\\magic.scr').decode('cp1251')
+        _CACHE[pak_path] = parse_magic_scr(text)
+    return _CACHE[pak_path]
+
+
+def cast_costs(entry: dict, intel: int, skill17: int, school_skill: int,
+               global_mode: bool = False, flags_f8: int = 0):
+    """(ep_cost, ap_cost) for an entry, or None without cost fields."""
+    if (entry.get('school_id') is None or entry.get('base_ep') is None
+            or entry.get('base_ap') is None):
+        return None
+    return (
+        spell_ep_cost(entry['base_ep'], entry['k_ep'], entry['school_id'],
+                      school_skill, intel, skill17, global_mode, flags_f8),
+        spell_ap_cost(entry['base_ap'], entry['k_ap'], entry['school_id'],
+                      school_skill, intel, skill17, global_mode, flags_f8),
+    )
