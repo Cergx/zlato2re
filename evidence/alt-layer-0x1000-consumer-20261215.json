@@ -1,0 +1,13 @@
+{
+  "title": "Bit layer 0x1000 consumer = battle reach predicate FUN_1401245c (via FUN_1400fb1c); ALT group (+0x36c) is a nearest-cell query set, not collision",
+  "date": "2026-12-15",
+  "sources": "srv_p3 headless: FindVirtCall 0x64 census (58 sites: pathfind family + 6 singles), CreateAndDump of singles + FUN_1401245c + FUN_1400fb1c, CallersOf, FindDispRefs 0x36c (runs/altlayer-20261215).",
+  "findings": [
+    "Layer map of tile dword0 byte1: low nibble bits (0x100<<sub) = static MHDR + door-closed CG, tested by ffd4/10d38 expansion and LOS FUN_14014d70/FUN_14012d4c. High nibble bits (0x1000<<sub) = second layer, tested ONLY by FUN_1400fb1c(x,y,admitted): occupancy grid DAT_14088dac[y*w+x] must be -1 or == admitted AND 0x1000 bit clear.",
+    "FUN_1400fb1c's sole caller family is FUN_1401245c (8 sites): a THIRD DDA line-walk predicate (octant branches, slope this+0x34, accumulator this+0x38, counter this+0x28; ROUND minor via _DAT_1408e188), distinct from the ported 14d70/12d4c smoothing pair. Its callers: FUN_14034ae8 (resolver reach check) and FUN_14034228 — i.e. the 0x1000 layer gates BATTLE/AI reachability, while ordinary movement routes on 0x100. Door setter sets/clears BOTH bits on CG cells, so a closed door blocks both route planning and battle reach.",
+    "ALT group: door object +0x36c holds a group STRUCT (cells stride 8, count +0x190); FUN_14024510 uses it for nearest-cell-to-point queries (spawn/stand placement), cleared to -1 when null. It is NOT applied to collision by the setter (which uses CG index +0x368). Whether +0x36c resolves from ALT name or CG name is unresolved (init FUN_14023fb4 shows one visible name copy; second writer FUN_14024858).",
+    "Single-site +0x64 testers with bits=0x100 (for completeness): FUN_1400fb6c, FUN_14015b48, FUN_1401c334, FUN_14021754, FUN_1403823c — static-bit point queries outside pathfind."
+  ],
+  "next": "Port FUN_1401245c predicate (asm-verify branch constants like the los.py arbitration) and bind ai_arm's reach check (FUN_14034ae8 explicit input) to it with the 0x1000 layer from DoorLayer state; resolve +0x36c name source (FUN_14028a20/FUN_14024858).",
+  "status": "Layers and consumers PROVEN statically; 1245c port + ai_arm binding is the next slice."
+}
