@@ -1,6 +1,6 @@
 """Native LOS predicate FUN_14014d70 (Server.dll query object method),
 exact port used by the FUN_14010d38 twin smoothing (this+0x4c==0
-branch; FUN_14012d4c remains scoped).
+branch; los_clear_alt ports FUN_14012d4c else-branch).
 
 Structure recovered from the full decompile (runs/pathfind-port-
 20261216/q37) with PE-verified constants (slope numerator 1.0f at
@@ -91,4 +91,123 @@ def los_clear(p1, p2, *, width, height, pass_grid, collision,
                 gv = pass_grid[py * width + px]
                 if gv != -1 and gv != blocked_id:
                     return False
+    return True
+
+
+def _cell_blocked(cx, cy, *, width, height, pass_grid, collision,
+                  mgr_w, mgr_h, footprint, blocked_id):
+    if cx == 0 or cy == 0 or cx >= mgr_w or cy >= mgr_h:
+        return True
+    if collision(cx, cy):
+        return True
+    for fx, fy in footprint:
+        px = cx + fx
+        py = cy + fy
+        if 0 <= px < width and 0 <= py < height:
+            gv = pass_grid[py * width + px]
+            if gv != -1 and gv != blocked_id:
+                return True
+    return False
+
+
+def los_clear_alt(p1, p2, *, width, height, pass_grid, collision,
+                  mgr_w, mgr_h, footprint, blocked_id=-1):
+    """FUN_14012d4c (twin this+0x4c!=0 branch) exact port.
+
+    Differences from FUN_14014d70 (evidence/los12d4c-scoped-20261216):
+    two point params; per-branch deltas adjusted by +-1 (slope uses
+    adjusted values, steps run 1..|raw major| — endpoint included in
+    all main branches); dual accumulators with a CONDITIONAL
+    sub-check at step>1 when ROUND(prevAcc) != ROUND(newAcc) on the
+    previous major cell with minor = ROUND(base -/+ prevAcc -/+ slope)
+    (f32 op order per branch, B1 asm-verified at 0x14012eaa; B4
+    conditional major cell inferred as previous-major-cell symmetry,
+    flagged in evidence). Zero-delta-axis specials differ: west
+    dy==0 includes endpoint only when |dx|>1 (guard dx!=-1), east
+    dy==0 / south dx==0 exclude endpoint (steps 1..n-1, guard n>1).
+    """
+    kw = dict(width=width, height=height, pass_grid=pass_grid,
+              collision=collision, mgr_w=mgr_w, mgr_h=mgr_h,
+              footprint=footprint, blocked_id=blocked_id)
+    dx0 = p2[0] - p1[0]
+    dy0 = p2[1] - p1[1]
+
+    def special_horiz(sign, include_end):
+        n = abs(dx0)
+        last = n if include_end else n - 1
+        if include_end and n == 1:
+            return True  # west guard: dx != -1 fails, loop skipped
+        for k in range(1, last + 1):
+            if _cell_blocked(p1[0] + k * sign, p1[1], **kw):
+                return False
+        return True
+
+    # branch table: (major_x, adj_num, adj_den, acc_sub, minor_sub,
+    #                cond_minus_slope)
+    if dx0 < 0:
+        if dy0 < 0:
+            dx, dy = dx0 - 1, dy0 - 1
+            if dx < dy:
+                br = (True, dy, dx, False, True, False)    # B1
+            else:
+                br = (False, dx, dy, False, True, False)   # B2
+        elif dy0 == 0:
+            return special_horiz(-1, True)
+        elif dx0 < -dy0:
+            dx, dy = dx0 - 1, dy0 + 1
+            br = (True, dy, dx, True, False, False)        # B3
+        else:
+            dx, dy = dx0 - 1, dy0 + 1
+            br = (False, dx, dy, True, True, False)        # B4
+    elif dy0 < 0:
+        dx, dy = dx0 + 1, dy0 - 1
+        if -dy0 < dx0:
+            br = (True, dy, dx, True, True, True)          # B5
+        else:
+            br = (False, dx, dy, True, False, False)       # B6
+    elif dy0 < dx0:
+        if dy0 == 0:
+            if dx0 <= 1:
+                return True
+            return special_horiz(1, False)
+        dx, dy = dx0 + 1, dy0 + 1
+        br = (True, dy, dx, False, False, True)            # B7
+    else:
+        if dx0 == 0:
+            if dy0 <= 1:
+                return True
+            for k in range(1, dy0):
+                if _cell_blocked(p1[0], p1[1] + k, **kw):
+                    return False
+            return True
+        dx, dy = dx0 + 1, dy0 + 1
+        br = (False, dx, dy, False, False, True)           # B8
+
+    major_x, num, den, acc_sub, minor_sub, cond_minus = br
+    slope = _f32(_f32(1.0 / _f32(float(den))) * _f32(float(num)))
+    steps = abs(dx0 if major_x else dy0)
+    sign_major = 1 if (dx0 if major_x else dy0) > 0 else -1
+    acc = _f32(0.0)
+    prev = _f32(0.0)
+    p1_major = p1[0] if major_x else p1[1]
+    p1_minor = p1[1] if major_x else p1[0]
+    for k in range(1, steps + 1):
+        acc = _f32(acc - slope) if acc_sub else _f32(acc + slope)
+        if k > 1 and round(prev) != round(acc):
+            base = _f32(float(p1_minor))
+            signed = _f32(base - prev) if minor_sub else _f32(base + prev)
+            v = _f32(signed - slope) if cond_minus else _f32(signed + slope)
+            cmin = round(v)
+            cmaj = p1_major + (k - 1) * sign_major
+            cx, cy = (cmaj, cmin) if major_x else (cmin, cmaj)
+            if _cell_blocked(cx, cy, **kw):
+                return False
+        base = _f32(float(p1_minor))
+        v = _f32(base - acc) if minor_sub else _f32(base + acc)
+        cmin = round(v)
+        cmaj = p1_major + k * sign_major
+        cx, cy = (cmaj, cmin) if major_x else (cmin, cmaj)
+        if _cell_blocked(cx, cy, **kw):
+            return False
+        prev = acc
     return True

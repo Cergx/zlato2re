@@ -7,7 +7,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from functools import partial
 
-from replay.los import los_clear
+from replay.los import los_clear, los_clear_alt
 from replay.pathfind import find_path_to_dest
 
 
@@ -89,6 +89,72 @@ class TwinIntegrationTest(unittest.TestCase):
                 [(0, 0)], los=los)
             self.assertTrue(found, dest)
             self.assertEqual(smoothed, [dest], dest)
+
+
+class LosAltTest(unittest.TestCase):
+    def test_all_octants_clear_on_open_grid(self):
+        cases = [(-4, -1), (-1, -4), (-4, 1), (-1, 4),
+                 (4, -1), (1, -4), (4, 1), (1, 4)]
+        for dx, dy in cases:
+            self.assertTrue(
+                los_clear_alt((10, 10), (10 + dx, 10 + dy), **kw()),
+                (dx, dy))
+
+    def test_adjusted_slope_last_cells(self):
+        # adjusted deltas shift the walk off p2: B1 last cell (6,8) not
+        # (6,9); B7 last cell (14,12) not (14,11) — pins +1 adjustment
+        self.assertFalse(los_clear_alt(
+            (10, 10), (6, 9),
+            **kw(collision=lambda x, y: (x, y) == (6, 8))))
+        self.assertTrue(los_clear_alt(
+            (10, 10), (6, 9),
+            **kw(collision=lambda x, y: (x, y) == (6, 9))))
+        self.assertFalse(los_clear_alt(
+            (10, 10), (14, 11),
+            **kw(collision=lambda x, y: (x, y) == (14, 12))))
+        self.assertTrue(los_clear_alt(
+            (10, 10), (14, 11),
+            **kw(collision=lambda x, y: (x, y) == (14, 11))))
+
+    def test_conditional_subcheck_unique_cell(self):
+        # B7 slope 0.9: conditional cell (11,10) at step2 is unique
+        self.assertFalse(los_clear_alt(
+            (10, 10), (19, 18),
+            **kw(collision=lambda x, y: (x, y) == (11, 10))))
+        self.assertTrue(los_clear_alt(
+            (10, 10), (19, 18),
+            **kw(collision=lambda x, y: (x, y) == (11, 9))))
+
+    def test_zero_specials(self):
+        # west dx=-1 dy=0: guard skips loop entirely
+        self.assertTrue(los_clear_alt(
+            (10, 10), (9, 10),
+            **kw(collision=lambda x, y: (x, y) == (9, 10))))
+        # east dx=1 dy=0: no steps
+        self.assertTrue(los_clear_alt(
+            (10, 10), (11, 10),
+            **kw(collision=lambda x, y: (x, y) == (11, 10))))
+        # east dx=3 dy=0: steps 1..2, endpoint excluded
+        self.assertFalse(los_clear_alt(
+            (10, 10), (13, 10),
+            **kw(collision=lambda x, y: (x, y) == (12, 10))))
+        self.assertTrue(los_clear_alt(
+            (10, 10), (13, 10),
+            **kw(collision=lambda x, y: (x, y) == (13, 10))))
+        # south dx=0 dy=3: steps 1..2, endpoint excluded
+        self.assertTrue(los_clear_alt(
+            (10, 10), (10, 13),
+            **kw(collision=lambda x, y: (x, y) == (10, 13))))
+        self.assertFalse(los_clear_alt(
+            (10, 10), (10, 13),
+            **kw(collision=lambda x, y: (x, y) == (10, 11))))
+
+    def test_footprint_polarity_native(self):
+        self.assertFalse(los_clear_alt(
+            (10, 10), (6, 9), **kw(footprint=[(0, 0)])))
+        self.assertTrue(los_clear_alt(
+            (10, 10), (6, 9),
+            **kw(footprint=[(0, 0)], pass_grid=[-1] * 400)))
 
 
 if __name__ == '__main__':
