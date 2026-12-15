@@ -1,0 +1,12 @@
+{
+  "title": "Door spawn chain proven: SEF loader FUN_140312c0 -> generic spawn FUN_140315f4 -> factory FUN_1405c83c(0x20) -> text ctor FUN_14024584; kelya doors have no evidenced spawn (SEF-only publication)",
+  "date": "2026-12-15",
+  "findings": [
+    "Level loader FUN_140312c0 opens levels\\single\\<level>\\<level>.sef, dispatches sections by key: persons->spawn(type 2), points_entrance, cell_groups, ... doors->spawn(type 0x20) via FUN_140315f4.",
+    "Generic spawn FUN_140315f4(this, stream, type): on each `name` key allocates via factory FUN_1405c83c(type), constructs via vtable+0x18 (door text factory FUN_14024584), registers into world arrays (+0x2564 by id from FUN_14003718, bitmap +0x2568). Sole caller = the SEF loader (3 sites).",
+    "Factory FUN_1405c83c(type): 0x20 -> alloc 0x374 + door ctor FUN_14024858 (vtable 0x1408f6c8, fields zeroed, +0x368 group=-1). Other direct factory callers pass types 2/4/8/0x10 (persons etc.); save-load FUN_140325fc creates by record type from BT_ENTS via vtable+4 binary ctor (FUN_140242f4) — the persistence path for door state.",
+    "Consequence: in a fresh level, Server door objects exist ONLY for doors listed in the SEF doors: section (l1_3: door_mainkelya, door_sklad). door_kelya1-3 have no evidenced spawn/publication in fresh load; their CG groups are never applied by a setter unless created later (trigger-time creation not located). DoorLayer closed-default for kelya remains a documented modeling assumption — the alternative (no object => passage statically free) is equally consistent with the static census and is the named runtime-arbitration question.",
+    "Sept iteration1383 independently left the native door runtime contract unmet (no identity/initial-state observation); nothing this pass contradicts that."
+  ],
+  "status": "Spawn chain PROVEN; kelya runtime existence/state is the precise remaining unknown (live probe: fresh l1_3, read CG_kelya1 cell bits at spawn and after T15 trigger)."
+}
