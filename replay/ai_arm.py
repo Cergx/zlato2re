@@ -61,6 +61,7 @@ import struct
 from replay.magic_cost import (IDSPEC_HEALTH_CURRENT, health_current_damage,
                                special_value, spell_ap_cost, spell_ep_cost,
                                spell_scale)
+from replay.los import reach_walk
 from replay.pathfind import find_path
 from replay.weapon_code import weapon_code as _weapon_code_lookup
 
@@ -468,6 +469,38 @@ RESOLVER_MOVE_COEF = -0.5  # _DAT_1408e5a4 (bytes 00 00 00 bf), file-read
 RESOLVER_CAST_P_MIN = 0.5  # _DAT_1408e5b0 (bytes 00 00 00 3f), file-read
 
 
+def acquire_blocker(a_cell, b_cell, *, width, height, pass_grid,
+                    blocked1000, admitted_id, registry, flags_of):
+    """FUN_14034ae8 port: blocking-actor acquisition along A->B.
+
+    Walks the FUN_1401245c predicate (admitted = attacker's id);
+    on the first blocked cell, looks up its occupant in the
+    occupancy grid (FUN_14012d2c). Returns the registered actor
+    iff the occupant is registered and (flags & 0x3e) == 2
+    (native actor+0x14 mask); a clear line, a wall (occupant -1),
+    an unregistered occupant, or a flags mismatch all return
+    None. The resolver gate passes iff this returns an actor
+    (then FUN_140197c8 matrices against THAT actor) — it is not
+    a line-clear test (evidence/reach-wrapper-semantics-20261215).
+    registry: {occupant_id: actor}; flags_of(actor) -> int.
+    """
+    clear, cell = reach_walk(a_cell, b_cell, width=width, height=height,
+                             pass_grid=pass_grid, blocked1000=blocked1000,
+                             blocked_id=admitted_id)
+    if clear or cell is None:
+        return None
+    cx, cy = cell
+    if not (0 <= cx < width and 0 <= cy < height):
+        return None
+    occ = pass_grid[cy * width + cx]
+    if occ == admitted_id or occ not in registry:
+        return None
+    actor = registry[occ]
+    if actor is None:
+        return None
+    return actor if (flags_of(actor) & 0x3E) == 2 else None
+
+
 def resolver_weapon_branch(*, flagged20, dist, weapon_range, ap, ap_cost,
                            masks, rng, roll08_ok=None, reach_ok=None,
                            gate_ok=None):
@@ -476,12 +509,14 @@ def resolver_weapon_branch(*, flagged20, dist, weapon_range, ap, ap_cost,
     Not flagged20 (actor+0x678 & 0x20 clear): uniform RNG pick.
     Flagged: in range (dist-3 <= weapon_range) picks directly;
     otherwise AP below the weapon cost (FUN_1400a014) ends the turn;
-    a failed 0.8 roll (FUN_14006288(0.8)), reach check
-    (FUN_14034ae8) or matrix gate (FUN_140197c8) flees
-    (FUN_1401d690); an empty mask list moves toward the target
-    (FUN_1401d50c param 6); else pick. Returns ('pick', mask) /
-    ('flee', None) / ('move_only', 6) / ('end_turn', 0); the three
-    gate results are explicit caller inputs.
+    a failed 0.8 roll (FUN_14006288(0.8)), blocker-acquisition
+    gate (FUN_14034ae8 via acquire_blocker: reach_ok means a
+    registered combat-flagged actor blocks the line) or matrix
+    gate (FUN_140197c8 vs that actor) flees (FUN_1401d690); an
+    empty mask list moves toward the target (FUN_1401d50c
+    param 6); else pick. Returns ('pick', mask) / ('flee', None) /
+    ('move_only', 6) / ('end_turn', 0); the three gate results
+    are explicit caller inputs.
     """
     if not flagged20:
         return ('pick', rng_weapon_pick(masks, rng)[1])

@@ -1,0 +1,8 @@
+{
+  "title": "FUN_14034ae8 blocker-acquisition ported (ai_arm.acquire_blocker over los.reach_walk); resolver reach_ok derivation bound",
+  "date": "2026-12-15",
+  "change": "replay/los.py: reach_walk() exposes the native param_5 out-cell (first blocked cell); reach_clear delegates (unchanged semantics). replay/ai_arm.py: acquire_blocker(a,b,*,width,height,pass_grid,blocked1000,admitted_id,registry,flags_of) mirroring FUN_14034ae8 — walk fails -> occupant of blocking cell -> registered actor with (flags & 0x3e)==2 else None; clear/wall/unregistered/flags-mismatch/admitted-occupant all None. resolver_weapon_branch docstring corrected: reach_ok = blocker-acquisition gate passed (matrix then applies vs that actor via gate_ok).",
+  "verification": "tests/test_ai_arm.py 40 OK (new test_acquire_blocker_34ae8_semantics: hit, flags mismatch, unregistered, None-actor, clear, wall, admitted-on-0x1000); test_los 16 + test_combat_sim 29 unchanged-passing. Targeted total 85 OK, 1.3s.",
+  "limits": "Registry/flags/matrix remain explicit caller inputs (world state the battle model does not carry); FUN_14012d2c occupancy lookup approximated by direct pass_grid read (native resolves DAT_14088dac[y*w+x], same indexing); OOB blocker cell -> None (native undefined, port fail-closed).",
+  "basis": "evidence/reach-wrapper-semantics-20261215.json (decompiles). ai_arm binding dependency from that record: now discharged at model layer."
+}

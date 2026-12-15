@@ -228,6 +228,20 @@ def los_clear_alt(p1, p2, *, width, height, pass_grid, collision,
     return True
 
 
+def reach_walk(p1, p2, *, width, height, pass_grid, blocked1000,
+               blocked_id=-1):
+    """FUN_1401245c with the native out-cell: (clear, blocker_cell).
+
+    On failure the second element is the first blocked cell (the
+    param_5 out-cell FUN_14034ae8 consumes); on success None.
+    """
+    ok, cell = _reach_walk_impl(p1, p2, width=width, height=height,
+                                pass_grid=pass_grid,
+                                blocked1000=blocked1000,
+                                blocked_id=blocked_id)
+    return ok, cell
+
+
 def reach_clear(p1, p2, *, width, height, pass_grid, blocked1000,
                 blocked_id=-1):
     """FUN_1401245c battle-reach predicate, exact port.
@@ -248,6 +262,15 @@ def reach_clear(p1, p2, *, width, height, pass_grid, blocked1000,
     fails closed (blocked) outside the grid, a caller-contract
     divergence documented here.
     """
+    ok, _cell = _reach_walk_impl(p1, p2, width=width, height=height,
+                                 pass_grid=pass_grid,
+                                 blocked1000=blocked1000,
+                                 blocked_id=blocked_id)
+    return ok
+
+
+def _reach_walk_impl(p1, p2, *, width, height, pass_grid, blocked1000,
+                     blocked_id=-1):
     dx = p2[0] - p1[0]
     dy = p2[1] - p1[1]
     # (major_x, acc_subtract, minor_subtract) per quadrant block;
@@ -278,7 +301,7 @@ def reach_clear(p1, p2, *, width, height, pass_grid, blocked1000,
     minor = dy if major_x else dx
     steps = abs(major) - 1
     if steps < 1:
-        return True
+        return True, None
     slope = _f32(_f32(1.0 / _f32(float(major))) * _f32(float(minor)))
     sign_major = 1 if major > 0 else -1
     acc = _f32(0.0)
@@ -293,10 +316,10 @@ def reach_clear(p1, p2, *, width, height, pass_grid, blocked1000,
             v = (float(p1[0]) - acc) if minor_sub else (float(p1[0]) + acc)
             cx = int(v + 0.5)
         if not (0 <= cx < width and 0 <= cy < height):
-            return False
+            return False, (cx, cy)
         gv = pass_grid[cy * width + cx]
         if gv != -1 and gv != blocked_id:
-            return False
+            return False, (cx, cy)
         if blocked1000(cx, cy):
-            return False
-    return True
+            return False, (cx, cy)
+    return True, None

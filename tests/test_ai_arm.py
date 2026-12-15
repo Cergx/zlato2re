@@ -27,7 +27,7 @@ from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_FLEE,
                            resolver_weapon_branch,
                            resolver_weapon_tail, weapon_ap_cost,
                            tick_override,
-                           tick_override_with_path)
+                           tick_override_with_path, acquire_blocker)
 from replay.combat_sim import presentation_events, simulate_battle
 
 
@@ -226,6 +226,35 @@ class CastArmTest(unittest.TestCase):
         rng = random.Random(0)
         self.assertEqual([chance_roll(0.5, rng) for _ in range(3)],
                          [False, False, True])
+
+    def test_acquire_blocker_34ae8_semantics(self):
+        # FUN_14034ae8: registered combat-flagged occupant at the
+        # first blocked intermediate cell; everything else None.
+        # Line (2,2)->(18,10): k=6 cell is (8,5).
+        W = 20
+        base = dict(width=W, height=W, blocked1000=lambda x, y: False,
+                    admitted_id=1, registry={7: 'actor7'},
+                    flags_of=lambda a: 2)
+
+        def run(pg_cells=(), **over):
+            pg = [-1] * (W * W)
+            for (x, y, v) in pg_cells:
+                pg[y * W + x] = v
+            kw = dict(base)
+            kw.update(over)
+            return acquire_blocker((2, 2), (18, 10), pass_grid=pg, **kw)
+
+        self.assertEqual(run(((8, 5, 7),)), 'actor7')
+        self.assertIsNone(run(((8, 5, 7),), flags_of=lambda a: 0x40))
+        self.assertIsNone(run(((8, 5, 7),), registry={}))
+        self.assertIsNone(run(((8, 5, 7),), registry={7: None}))
+        self.assertIsNone(run())  # clear line
+        # wall: 0x1000-blocked empty cell -> occupant -1 -> None
+        self.assertIsNone(run(
+            blocked1000=lambda x, y: (x, y) == (8, 5)))
+        # admitted occupant on a 0x1000 cell -> native skips (None)
+        self.assertIsNone(run(
+            ((8, 5, 1),), blocked1000=lambda x, y: (x, y) == (8, 5)))
 
     def test_resolver_weapon_branch_flagged20(self):
         # FUN_14019b84: unflagged always picks; flagged picks in
