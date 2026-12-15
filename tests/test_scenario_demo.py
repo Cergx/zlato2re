@@ -24,6 +24,11 @@ class ScenarioDemoTest(unittest.TestCase):
         self.assertGreaterEqual(demo['arrows_remaining'], 0)
         self.assertEqual(demo['arrows_before'],
                          demo['arrows_spent'] + demo['arrows_remaining'])
+        self.assertEqual(demo['spell_cast'], {
+            'cast': True, 'reason': None,
+            'idspec': 'IDSPEC_HEALTH_CURRENT', 'ep_cost': 13,
+            'ap_cost': 20, 'delta': 20, 'caster_ep': 37,
+            'caster_ap': 18, 'target_life': 60})
         self.assertEqual(demo['xp'], 40.0)
         self.assertEqual(demo['level'], 1)
         self.assertEqual(demo['xp_next'], 60)

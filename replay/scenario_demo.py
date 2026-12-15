@@ -27,9 +27,11 @@ from replay.hero_record import read_hero_sheet
 from replay.recipes import load_recipes
 from replay.rest_advance import REST_HOUR_CHOICES, advance_rest
 from replay.shop_oracle import gryn_lv1_oracle
+from replay.hero_card import hero_card
+from replay.magic_entries import load_magic_entries, resolve_entry_cast
 from replay.spellbook import known_spells
 from replay.xp_level import level_threshold, xp_to_level
-from save_reader import load_world
+from save_reader import load_hero_root_pools, load_world
 
 
 TRIP = {'exit': ('tg_exit_L1_2.scr', (-1, 2933)),
@@ -95,6 +97,24 @@ def play_demo(seed: int = 1, *, rest_hours: int = 1) -> dict:
                     if set(recipe['inputs']) <= owned)
     journal = walk_blocks(diary_chunk(1))
     records = logical_records(journal)
+    # Contained cast consumer: Cergx casts dark_boiling_blood on
+    # himself through resolve_entry_cast with slot1 sheet/root
+    # pools bound (HEALTH_CURRENT arm; delta 20 at LIFE 80 is the
+    # live-verified pin from the resolver unit tests).
+    _buf = (resolve_host_path('authoritative_zlato2') / 'Saves'
+            / 'slot1.sav').read_bytes()
+    _world = load_world(_buf)[1]
+    _life, _ep, _ap = load_hero_root_pools(_world)
+    _card = hero_card(_world)
+    _cast = resolve_entry_cast(
+        load_magic_entries()['dark_boiling_blood'],
+        caster_ep=_ep, caster_ap=_ap, caster_life=_life,
+        caster_life_max=_life, target_life=_life, target_energy=_ep,
+        intel=_card['effective_stats'][4],
+        skill17=_card['skills'][17], school_skill=_card['skills'][3])
+    spell_cast = {k: _cast.get(k) for k in (
+        'cast', 'reason', 'idspec', 'ep_cost', 'ap_cost', 'delta',
+        'caster_ep', 'caster_ap', 'target_life')}
     return {'gw': session.committed['L1_Svetlograd_n1_GetWeapon'],
             'bow': (713, 1) in items,
             'arrows': (919, 50) in items,
@@ -113,6 +133,7 @@ def play_demo(seed: int = 1, *, rest_hours: int = 1) -> dict:
             'journal_records': sum(1 for rec in records
                                    if rec['size'] == 22),
             'spells': [s['tech'] for s in known_spells(_cergx_sheet())],
+            'spell_cast': spell_cast,
             'victory': victory,
             'battle_events': battle_events,
             'rounds': fight['rounds'],
