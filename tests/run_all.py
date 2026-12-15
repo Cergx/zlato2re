@@ -315,6 +315,7 @@ FLOORS = {
     'test_scenario_demo.py': 8,
     'test_diary_blocks.py': 12,  # +2 native framing roundtrip/refusal tests
     'test_tribe_chunk.py': 3,
+    'test_hstry_chunk.py': 3,
     'test_diary_meta.py': 4,
     'test_diary_groups.py': 7,
     'test_hero_templates.py': 4,
