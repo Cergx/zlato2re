@@ -12,8 +12,9 @@ Zem->Ilon P0.85 ([INFERENCE] symmetric). LIFE 80/44/99 from live
 sheets; death ends that fighter; Ilon dead is victory, party wiped is
 defeat. Ilon turns run modelled resolver arming (replay/ai_arm.py):
 RNG weapon pick + d598 keep branch; the frozen chain fires only on
-a ranged (0x100) pick, melee picks take the mean path. No movement
-or range gating. Spells are opt-in (hero_spell): the hero casts via
+a ranged (0x100) pick, melee picks take the mean path. Range gating
+is modeled when positions+weapon_range are explicit (slice 2).
+Spells are opt-in (hero_spell): the hero casts via
 the contained resolve_cast join with effect records ticking at
 round end; the frozen demo path stays spell-free.
 """
@@ -98,18 +99,46 @@ def worn_first_ammo(worn, backpack, quiver):
     return tuple(stacks)
 
 
-def demo_hero_ammo(worn, wallet) -> tuple[tuple[int, int], ...]:
-    """Hero arrow stacks for the viewer demo battle from a loaded save.
+# Ammo binding is by EQUIPPED WEAPON family, not actor role: a bow
+# template and its arrows share WPN_arrow, a crossbow and its bolts
+# share WPN_bolt (replay/weapon_ammo census). Live proof: slot1 hero
+# wearing crossbow 702 spent worn bolt uid922 (C582/C589; commit
+# 212e391243 key129 stack 50->49). FAMILY_AMMO pins the ammo uids
+# per ranged family (census-tested); melee families have no entry.
+FAMILY_AMMO = {'WPN_arrow': ARROW_UIDS, 'WPN_bolt': BOLT_UIDS}
+
+
+def worn_ranged_family(worn, templates, labels):
+    """Ammo family of the first worn ranged weapon, or None.
+
+    ``worn`` records are (kind, uid, amount, ...); ``templates`` is
+    load_weapon_templates() (uid -> WPN_* family) and ``labels``
+    load_item_labels() (uid -> {'tech': ...}). Ranged weapons are
+    BOW_*/CBW_* techs; ammo records (ARW_*/BLT_*) never qualify.
+    """
+    for _kind, uid, _amount, *_rest in tuple(worn or ()):
+        tech = (labels.get(uid) or {}).get('tech') or ''
+        if tech.startswith(('BOW_', 'CBW_')):
+            family = templates.get(uid)
+            if family in FAMILY_AMMO:
+                return family
+    return None
+
+
+def demo_hero_ammo(worn, wallet,
+                   quiver=ARROW_UIDS) -> tuple[tuple[int, int], ...]:
+    """Hero ammo stacks for the viewer from a loaded save.
 
     ``worn`` is a load_hero_inventory worn tuple; ``wallet`` is the
     SavedWallet (its ``.items`` are the backpack records) or a plain
     iterable of the same records, or None when no save owner is
     loaded. Native spend order (worn before backpack) via
-    worn_first_ammo. Empty when the hero carries no arrows; callers
-    fall back to the scripted default stacks.
+    worn_first_ammo. ``quiver`` is the equipped weapon's ammo set
+    (FAMILY_AMMO by worn_ranged_family; default arrows for the
+    explicit demo battle). Empty when the hero carries none.
     """
     backpack = getattr(wallet, 'items', wallet) or ()
-    return worn_first_ammo(worn or (), backpack, ARROW_UIDS)
+    return worn_first_ammo(worn or (), backpack, quiver)
 
 
 # Live slot1 hero bow shot (C582, runs/iteration2677-c582): AP
@@ -123,7 +152,9 @@ def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
                      zem_ammo=((924, 50),), hero_pools=(50, 38),
                      hero_spell: str | None = None, max_life=None,
                      hero_weapon_cost=HERO_WEAPON_COST, turn_ap=None,
-                     positions=None, weapon_range=None):
+                     positions=None, weapon_range=None,
+                     hero_ammo_family='WPN_arrow',
+                     zem_ammo_family='WPN_bolt'):
     """Explicit battle state for step_attack (viewer skirmish + demo).
 
     Life/alive/ammo/pools/records are plain mutable containers the
@@ -162,11 +193,19 @@ def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
         weapon_cost['hero'] = hero_weapon_cost
     if turn_ap is None:
         turn_ap = {'hero': hero_pools[1]}
+    # Quivers follow each actor's EQUIPPED weapon family (bow ->
+    # arrows, crossbow -> bolts, whoever holds it); melee/unknown
+    # families get no quiver entry (no ammo spend modeled).
+    quivers = {}
+    for actor, family in (('hero', hero_ammo_family),
+                          ('zem', zem_ammo_family)):
+        if family in FAMILY_AMMO:
+            quivers[actor] = FAMILY_AMMO[family]
     return {'life': life, 'max_life': dict(life),
             'alive': dict.fromkeys(life, True),
             'ammo': {'hero': [[uid, left] for uid, left in hero_ammo],
                      'zem': [[uid, left] for uid, left in zem_ammo]},
-            'quivers': {'hero': ARROW_UIDS, 'zem': BOLT_UIDS},
+            'quivers': quivers,
             'pools': {'hero': list(hero_pools)},
             'weapon_cost': weapon_cost, 'turn_ap': dict(turn_ap),
             'positions': dict(positions or {}),
@@ -184,6 +223,22 @@ def begin_turn(state, actor):
     turn_ap = state.get('turn_ap') or {}
     if actor in turn_ap and actor in state.get('pools', {}):
         state['pools'][actor][1] = turn_ap[actor]
+
+
+def set_life(state, actor, value):
+    """Single LIFE write path: clamp to [0, max_life] and sync
+    alive (alive := LIFE > 0). Death resolution in step_attack
+    writes through here implicitly (life 0 + alive False)."""
+    clamped = max(0, min(int(value), state['max_life'][actor]))
+    state['life'][actor] = clamped
+    state['alive'][actor] = clamped > 0
+    return clamped
+
+
+def battle_over(state) -> bool:
+    """Solo-skirmish end condition: Ilon dead (victory side) or
+    hero dead. Zemfira's death alone does not end the solo loop."""
+    return not state['alive'].get('ilon') or not state['alive'].get('hero')
 
 
 def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
@@ -318,59 +373,88 @@ def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
                  hero_life=80, seed=1, hero_spell=None,
                  hero_weapon_cost=HERO_WEAPON_COST, turn_ap=None,
                  positions=None, weapon_range=None,
-                 zem_ammo=((924, 50),), include_zem=False):
+                 zem_ammo=((924, 50),), include_zem=False,
+                 hero_ammo_family='WPN_arrow',
+                 zem_ammo_family='WPN_bolt', turn_order=None):
     """Viewer skirmish session over a persistent battle state.
 
-    One party cycle per skirmish_turn: hero action, optional
-    Zemfira action (include_zem, caller-supplied zem_ammo — no
-    demo substitution in the viewer), then Ilon retaliation;
-    state (life/ammo/pools/records/positions) persists across
-    turns so later actions account for earlier ones.
-    hero_weapon_cost/turn_ap/positions/weapon_range pass through
-    to new_battle_state (defaults: live C582 slot1 bow cost 12;
-    turn AP = hero_pools AP; range ungated unless modeled).
+    Native turn structure (C589/C582 live): a combatant's TURN
+    admits repeated ACTIONS debiting the turn AP pool (hero shots
+    38->26->14 in one turn); the turn ends only when the player
+    passes (Space = vk_skip_turn) or the actor is done; AI actors
+    execute their turn when reached. A ROUND is one full cycle
+    through turn_order back to the first (hero) participant.
+    turn_order is an explicit caller input (default hero-first;
+    native initiative ordering is not bound in retained evidence).
+
+    skirmish_action = ONE hero action in the current turn (never
+    passes); skirmish_end_turn = pass (Space): AI participants act
+    once each in order, then control returns to the hero with AP
+    recomputed and round incremented. State (life/ammo/pools/
+    records/positions) persists across actions and turns.
+    hero_life goes through set_life (clamp + alive sync: a hero
+    created at LIFE 0 is dead and cannot act).
     """
     st = new_battle_state(hero_ammo=hero_ammo, zem_ammo=zem_ammo,
                           hero_pools=hero_pools, hero_spell=hero_spell,
                           hero_weapon_cost=hero_weapon_cost,
                           turn_ap=turn_ap, positions=positions,
-                          weapon_range=weapon_range)
-    st['life']['hero'] = hero_life
+                          weapon_range=weapon_range,
+                          hero_ammo_family=hero_ammo_family,
+                          zem_ammo_family=zem_ammo_family)
+    set_life(st, 'hero', hero_life)
+    if turn_order is None:
+        turn_order = ('hero', 'zem', 'ilon') if include_zem \
+            else ('hero', 'ilon')
     return {'state': st, 'rng': random.Random(seed),
             'arm_rng': random.Random(seed ^ 0xA11CE), 'round': 1,
-            'include_zem': bool(include_zem)}
+            'include_zem': bool(include_zem),
+            'turn_order': tuple(turn_order), 'current': 'hero'}
 
 
-def skirmish_turn(sk) -> list:
-    """One full turn cycle: hero action, then Ilon retaliation.
+def skirmish_action(sk) -> list:
+    """ONE action by the current (hero) actor this turn.
 
-    Turn-start AP recompute (begin_turn) precedes the hero action.
-    A REFUSED hero action (no-ap/no-ammo) does not pass the turn:
-    no Ilon retaliation and no round advance (native player
-    refusals leave the turn with the player; Ilon acts only after
-    the hero's turn completes). Returns the events produced.
+    Never passes the turn, on success or refusal (native: the
+    player may act repeatedly until Space; refusals cost nothing).
+    No-op [] when the battle is over or it is not the hero's turn.
     """
     st = sk['state']
-    rnd = sk['round']
+    if battle_over(st) or sk.get('current') != 'hero':
+        return []
+    return step_attack(st, 'hero', 'ilon', sk['rng'], sk['arm_rng'],
+                       sk['round'])
+
+
+def skirmish_end_turn(sk) -> list:
+    """Pass the turn (Space): AI participants act once each in
+    turn_order, then control returns to the first participant
+    (hero) with begin_turn recompute and round incremented.
+    Stops early when the battle ends. No-op [] when over."""
+    st = sk['state']
+    if battle_over(st):
+        return []
     events = []
-    if not (st['alive'].get('hero') and st['alive'].get('ilon')):
-        return events
-    begin_turn(st, 'hero')
-    hero_events = step_attack(st, 'hero', 'ilon', sk['rng'],
-                              sk['arm_rng'], rnd)
-    events += hero_events
-    if any(e.get('refused') for e in hero_events):
-        return events
-    sk['round'] = rnd + 1
-    if sk.get('include_zem') and st['alive']['ilon'] \
-            and st['alive'].get('zem'):
-        begin_turn(st, 'zem')
-        events += step_attack(st, 'zem', 'ilon', sk['rng'],
-                              sk['arm_rng'], rnd)
-    if st['alive']['ilon']:
-        begin_turn(st, 'ilon')
-        events += step_attack(st, 'ilon', 'hero', sk['rng'],
-                              sk['arm_rng'], rnd)
+    order = sk['turn_order']
+    idx = order.index(sk.get('current', 'hero'))
+    while True:
+        idx = (idx + 1) % len(order)
+        nxt = order[idx]
+        if idx == 0:
+            sk['round'] += 1
+        if nxt == 'hero':
+            begin_turn(st, 'hero')
+            sk['current'] = 'hero'
+            break
+        if not st['alive'].get(nxt):
+            continue
+        begin_turn(st, nxt)
+        sk['current'] = nxt
+        tgt = 'ilon' if nxt == 'zem' else 'hero'
+        events += step_attack(st, nxt, tgt, sk['rng'], sk['arm_rng'],
+                              sk['round'])
+        if battle_over(st):
+            break
     return events
 
 

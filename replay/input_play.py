@@ -3600,7 +3600,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if sk is not None:
                 st['pools']['hero'] = [result['caster_ep'],
                                        result['caster_ap']]
-                st['life']['hero'] = result['target_life']
+                if result.get('target_life') is not None:
+                    # LIFE write keeps the alive invariant synced.
+                    hero_life = max(0, result['target_life'])
+                    st['life']['hero'] = hero_life
+                    st['alive']['hero'] = hero_life > 0
             label.configure(
                 text=('Demo cast %s: EP %d AP %d '
                       'delta %d (EP->%d AP->%d LIFE->%d)'
@@ -3612,92 +3616,146 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Demo cast %s refused: %s'
                      % (tech, result.get('reason')))
 
+    def _ensure_skirmish(label):
+        # Build the shared battle state from the loaded save ONLY:
+        # pools from saved_cast, ammo family from the WORN ranged
+        # weapon (bow->arrows, crossbow->bolts, whoever wears it),
+        # ammo stacks via demo_hero_ammo. No demo substitution
+        # (explicit demo battle button is the only demo mode).
+        # Returns None after labeling the refusal.
+        from combat_sim import (FAMILY_AMMO, demo_hero_ammo,
+                               new_skirmish, worn_ranged_family)
+        sk = state.get('skirmish')
+        if sk is not None:
+            return sk
+        cast = state.get('saved_cast')
+        if cast is None:
+            label.configure(
+                text='Skirmish unavailable: load a save slot first')
+            return None
+        pools = cast[0]
+        try:
+            from item_labels import load_item_labels
+            from weapon_ammo import load_weapon_templates
+            family = worn_ranged_family(
+                state.get('saved_worn'), load_weapon_templates(),
+                load_item_labels())
+        except Exception:
+            family = None
+        if family is None:
+            label.configure(
+                text='Skirmish refused: no ranged weapon '
+                     '(bow/crossbow) worn in the loaded save')
+            return None
+        ammo = demo_hero_ammo(state.get('saved_worn'),
+                               state.get('saved_wallet'),
+                               FAMILY_AMMO[family])
+        if not ammo:
+            label.configure(
+                text='Skirmish refused: no ammo for the worn '
+                     'weapon in the loaded save')
+            return None
+        sk = new_skirmish(
+            hero_ammo=ammo, hero_ammo_family=family,
+            hero_pools=(pools[1], pools[2]), hero_life=pools[0])
+        state['skirmish'] = sk
+        return sk
+
+    def _skirmish_finish(sk, events):
+        # Flash hero hits, mirror pools/LIFE into saved_cast, and
+        # label the shared state (round/turn/AP/ammo).
+        label = state.get('battle_label')
+        st = sk['state']
+        tick = 0
+        for ev in events:
+            if ev.get('src') == 'hero' and ev.get('hit') \
+                    and entity_presentation is not None:
+                tick += 250
+                try:
+                    entity_presentation.update(
+                        False, False, movement.heading, tick,
+                        action='ss_attack')
+                except Exception:
+                    pass
+        cast = state.get('saved_cast')
+        if cast is not None:
+            state['saved_cast'] = (
+                (st['life']['hero'], st['pools']['hero'][0],
+                 st['pools']['hero'][1]),) + tuple(cast[1:])
+        if label is None:
+            return
+        if not st['alive'].get('hero'):
+            label.configure(text='Skirmish over: hero down '
+                                 '(LIFE ilon %d)' % st['life']['ilon'])
+            return
+        if not st['alive'].get('ilon'):
+            label.configure(text='Skirmish over: Ilon down '
+                                 '(LIFE hero %d)' % st['life']['hero'])
+            return
+        refused = next((e.get('refused') for e in events
+                        if e.get('refused')), None)
+        ammo_left = sum(left for _uid, left in st['ammo']['hero'])
+        if refused is not None:
+            label.configure(
+                text=('Skirmish refused: %s (r%d %s turn: hero '
+                      'LIFE %d AP %d | Ilon LIFE %d)'
+                      % (refused, sk['round'], sk.get('current'),
+                         st['life']['hero'], st['pools']['hero'][1],
+                         st['life']['ilon'])))
+            return
+        label.configure(
+            text=('Skirmish r%d turn=%s: hero LIFE %d EP %d AP %d '
+                  '| Ilon LIFE %d | ammo %d'
+                  % (sk['round'], sk.get('current'),
+                     st['life']['hero'], st['pools']['hero'][0],
+                     st['pools']['hero'][1], st['life']['ilon'],
+                     ammo_left)))
+
     def run_skirmish_attack():
-        # PORT_ONLY skirmish slice (evidence/viewer-battle-audit-
-        # 20261215): persistent hero-vs-Ilon turn loop over
-        # combat_sim.new_skirmish/skirmish_turn. Hero pools/ammo
-        # come ONLY from the loaded save (saved_cast/saved_worn/
-        # wallet); no demo substitution outside the explicit demo
-        # battle button. LIFE/EP/AP write back into saved_cast so
-        # later actions (including demo cast) account for earlier
-        # ones. No movement/range gating yet; frozen f26c3 bundles.
-        # Fail-soft.
+        # PORT_ONLY skirmish ACTION (one hero action this turn,
+        # native C589 shape: repeated actions debit turn AP until
+        # the player passes with End turn). Fail-soft.
         label = state.get('battle_label')
         if label is None:
             return
         try:
-            from combat_sim import (demo_hero_ammo, new_skirmish,
-                                    skirmish_turn)
-            sk = state.get('skirmish')
+            from combat_sim import skirmish_action
+            sk = _ensure_skirmish(label)
             if sk is None:
-                cast = state.get('saved_cast')
-                if cast is None:
-                    label.configure(
-                        text='Skirmish unavailable: load a save '
-                             'slot first')
-                    return
-                pools = cast[0]
-                ammo = demo_hero_ammo(state.get('saved_worn'),
-                                       state.get('saved_wallet'))
-                if not ammo:
-                    label.configure(
-                        text='Skirmish refused: no arrows in the '
-                             'loaded save')
-                    return
-                sk = new_skirmish(
-                    hero_ammo=ammo,
-                    hero_pools=(pools[1], pools[2]), hero_life=pools[0])
-                state['skirmish'] = sk
+                return
             st = sk['state']
             if not st['alive'].get('hero'):
                 label.configure(text='Skirmish over: hero down '
-                                     '(LIFE ilon %d)' % st['life']['ilon'])
+                                     '(LIFE ilon %d)'
+                                 % st['life']['ilon'])
                 return
             if not st['alive'].get('ilon'):
                 label.configure(text='Skirmish over: Ilon down '
-                                     '(LIFE hero %d)' % st['life']['hero'])
+                                     '(LIFE hero %d)'
+                                 % st['life']['hero'])
                 return
-            # Shared world state: hero grid cell tracks the viewer
-            # movement cell each turn (range gate activates when an
-            # Ilon position is modeled; none exists in this scene).
             try:
                 st.setdefault('positions', {})['hero'] = tuple(
                     int(v) for v in movement.current_cell)
             except Exception:
                 pass
-            events = skirmish_turn(sk)
-            tick = 0
-            for ev in events:
-                if ev.get('src') == 'hero' and ev.get('hit') \
-                        and entity_presentation is not None:
-                    tick += 250
-                    try:
-                        entity_presentation.update(
-                            False, False, movement.heading, tick,
-                            action='ss_attack')
-                    except Exception:
-                        pass
-            cast = state.get('saved_cast')
-            if cast is not None:
-                state['saved_cast'] = (
-                    (st['life']['hero'], st['pools']['hero'][0],
-                     st['pools']['hero'][1]),) + tuple(cast[1:])
-            refused = next((e.get('refused') for e in events
-                            if e.get('refused')), None)
-            if refused is not None:
-                label.configure(
-                    text=('Skirmish refused: %s (hero LIFE %d | '
-                          'Ilon LIFE %d; turn not passed)'
-                          % (refused, st['life']['hero'],
-                             st['life']['ilon'])))
+            _skirmish_finish(sk, skirmish_action(sk))
+        except Exception:
+            return
+
+    def run_skirmish_end_turn():
+        # PORT_ONLY skirmish PASS (native Space): AI participants
+        # act once each, then the hero turn resumes next round
+        # with recomputed AP. Fail-soft.
+        label = state.get('battle_label')
+        if label is None:
+            return
+        try:
+            from combat_sim import skirmish_end_turn
+            sk = _ensure_skirmish(label)
+            if sk is None:
                 return
-            ammo_left = sum(left for _uid, left in st['ammo']['hero'])
-            label.configure(
-                text=('Skirmish r%d: hero LIFE %d EP %d AP %d | '
-                      'Ilon LIFE %d | arrows %d'
-                      % (sk['round'] - 1, st['life']['hero'],
-                         st['pools']['hero'][0], st['pools']['hero'][1],
-                         st['life']['ilon'], ammo_left)))
+            _skirmish_finish(sk, skirmish_end_turn(sk))
         except Exception:
             return
 
@@ -10002,6 +10060,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         details_parent, text='Skirmish attack vs Ilon (PORT_ONLY)',
         command=run_skirmish_attack)
     skirmish_button.pack()
+    skirmish_end_button = tkinter.Button(
+        details_parent, text='Skirmish end turn (PORT_ONLY)',
+        command=run_skirmish_end_turn)
+    skirmish_end_button.pack()
     state['battle_label'] = tkinter.Label(details_parent, text='')
     state['battle_label'].pack()
     if (dialogue_pages and display_fit_mode

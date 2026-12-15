@@ -8,10 +8,12 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
     if entry not in sys.path:
         sys.path.insert(0, entry)
 
-from replay.combat_sim import (MAX_LIFE, ORDER, begin_turn,
+from replay.combat_sim import (MAX_LIFE, ORDER, FAMILY_AMMO, begin_turn,
                                combat_sfx_keys, new_battle_state,
                                new_skirmish, presentation_events,
-                               simulate_battle, skirmish_turn, step_attack)
+                               simulate_battle, skirmish_action,
+                               skirmish_end_turn, step_attack,
+                               worn_ranged_family)
 
 
 class CombatSimTest(unittest.TestCase):
@@ -50,9 +52,9 @@ class CombatSimTest(unittest.TestCase):
                 want['ammo_left'])
 
     def test_skirmish_turns_persist(self):
-        # Viewer skirmish loop: state persists across turns — ammo
-        # spends, LIFE moves both ways, round advances; a dead
-        # Ilon stops retaliation and further turns are no-ops.
+        # Action/turn/round separation: actions persist ammo/LIFE
+        # within the hero turn; end_turn (Space) runs AI turns and
+        # wraps the round; a dead Ilon ends the battle (no-ops).
         sk = new_skirmish(hero_ammo=((919, 3),), hero_pools=(50, 38),
                           hero_life=80, seed=1)
         st = sk['state']
@@ -61,79 +63,96 @@ class CombatSimTest(unittest.TestCase):
             left for _u, left in st['ammo']['hero'])
         for turn in range(3):
             before = total_arrows()
-            events = skirmish_turn(sk)
+            events = skirmish_action(sk)
             self.assertLessEqual(total_arrows(), before)
-            self.assertEqual(sk['round'], turn + 2)
+            self.assertEqual(sk['round'], turn + 1)
+            self.assertEqual(sk['current'], 'hero')
             self.assertTrue(events)
-        # Force the endgame: Ilon near death, one turn kills him;
-        # the next turn must be a no-op (no retaliation draws).
+            passed = skirmish_end_turn(sk)
+            self.assertTrue(passed)
+            self.assertEqual(sk['round'], turn + 2)
+            self.assertEqual(sk['current'], 'hero')
+        # 3 arrows spent: hero action refuses no-ammo; Ilon cannot
+        # die this turn and the turn stays with the hero.
         st['life']['ilon'] = 1
-        events = skirmish_turn(sk)
-        # 3 arrows spent: a 4th hero action refuses no-ammo, the
-        # turn does NOT pass and Ilon cannot die this turn.
+        events = skirmish_action(sk)
         self.assertEqual([e.get('refused') for e in events], ['no-ammo'])
         self.assertTrue(st['alive']['ilon'])
-        self.assertEqual(skirmish_turn(sk), events)
-        # Restock and kill: retaliation stops after death.
+        self.assertEqual(skirmish_action(sk), events)
+        # Restock and kill: battle over, further calls are no-ops.
         st['ammo']['hero'].append([919, 5])
-        skirmish_turn(sk)
+        skirmish_action(sk)
         if not st['alive']['ilon']:
             life_hero = st['life']['hero']
-            self.assertEqual(skirmish_turn(sk), [])
+            self.assertEqual(skirmish_action(sk), [])
+            self.assertEqual(skirmish_end_turn(sk), [])
             self.assertEqual(st['life']['hero'], life_hero)
 
     def test_skirmish_ap_zero_refuses_without_costs(self):
-        # AP admission (FUN_1400a014 <= +0x1504): hero_pools AP 0
-        # refuses with no damage, no ammo spend, no Ilon action,
-        # no round advance (RE-C572 affordability_rule).
+        # AP admission (FUN_1400a014 <= +0x1504): turn AP 0 refuses
+        # with no damage/ammo spend; the hero keeps the turn and
+        # may still pass it explicitly (Space).
         sk = new_skirmish(hero_pools=(50, 0), seed=1)
         st = sk['state']
-        events = skirmish_turn(sk)
+        events = skirmish_action(sk)
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0]['refused'], 'no-ap')
         self.assertEqual(events[0]['ap_cost'], 12)
         self.assertEqual(st['life']['ilon'], 99)
         self.assertEqual(st['ammo']['hero'], [[919, 50], [920, 50]])
         self.assertEqual(sk['round'], 1)
+        self.assertEqual(sk['current'], 'hero')
+        passed = skirmish_end_turn(sk)
+        self.assertEqual([e.get('src') for e in passed], ['ilon'])
+        self.assertEqual(sk['round'], 2)
 
     def test_skirmish_no_ammo_no_retaliation(self):
         # A refused hero action (no-ammo) does not pass the turn:
-        # Ilon does not act and the round does not advance.
+        # Ilon acts only after an explicit end_turn.
         sk = new_skirmish(hero_ammo=(), seed=1)
         st = sk['state']
-        events = skirmish_turn(sk)
+        events = skirmish_action(sk)
         self.assertEqual([e.get('src') for e in events], ['hero'])
         self.assertEqual(events[0]['refused'], 'no-ammo')
         self.assertEqual(st['life']['hero'], 80)
         self.assertEqual(sk['round'], 1)
+        passed = skirmish_end_turn(sk)
+        self.assertEqual([e.get('src') for e in passed], ['ilon'])
+        self.assertLess(st['life']['hero'], 80)
 
     def test_skirmish_ap_debit_and_turn_reset(self):
-        # Ordinary hero attack debits weapon AP (C582 live slot1
-        # bow: AP 38 -> 26, cost 12); next turn recomputes AP at
-        # turn start (FUN_140182c0), so the debit does not
-        # accumulate across turns. EP never moves on weapon shots.
+        # C589 native shape: repeated hero actions in ONE turn
+        # debit AP 38->26->14 (cost 12); end_turn recomputes AP
+        # at the next hero turn (FUN_140182c0). EP never moves.
         sk = new_skirmish(hero_pools=(50, 38), seed=1)
         st = sk['state']
-        for _ in range(2):
-            events = skirmish_turn(sk)
-            hero_ev = [e for e in events if e.get('src') == 'hero'][0]
-            self.assertEqual(hero_ev['ap_cost'], 12)
-            self.assertEqual(hero_ev['ap_after'], 26)
-            self.assertEqual(st['pools']['hero'], [50, 26])
+        ev1 = skirmish_action(sk)[0]
+        self.assertEqual((ev1['ap_cost'], ev1['ap_after']), (12, 26))
+        ev2 = skirmish_action(sk)[0]
+        self.assertEqual((ev2['ap_cost'], ev2['ap_after']), (12, 14))
+        self.assertEqual(st['pools']['hero'], [50, 14])
+        self.assertEqual(sk['round'], 1)
+        skirmish_end_turn(sk)
+        self.assertEqual(sk['round'], 2)
+        self.assertEqual(st['pools']['hero'], [50, 38])
+        ev3 = skirmish_action(sk)[0]
+        self.assertEqual(ev3['ap_after'], 26)
+        self.assertEqual(st['pools']['hero'], [50, 26])
 
     def test_skirmish_out_of_range_refuses(self):
         # Range gate (FUN_14019b84 dist-3<=range): dist 100 cells
-        # vs range 10 refuses before AP/ammo costs; turn not passed.
+        # vs range 10 refuses before AP/ammo costs; turn held.
         sk = new_skirmish(positions={'hero': (0, 0), 'ilon': (100, 0)},
                           weapon_range={'hero': 10}, seed=1)
         st = sk['state']
-        events = skirmish_turn(sk)
+        events = skirmish_action(sk)
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0]['refused'], 'out-of-range')
         self.assertEqual(events[0]['dist'], 100)
         self.assertEqual(st['ammo']['hero'], [[919, 50], [920, 50]])
         self.assertEqual(st['pools']['hero'], [50, 38])
         self.assertEqual(sk['round'], 1)
+        self.assertEqual(sk['current'], 'hero')
 
     def test_skirmish_in_range_dist_formula(self):
         # Native octile dist ROUND(max+0.375*min): (3,4) -> 5.
@@ -141,32 +160,79 @@ class CombatSimTest(unittest.TestCase):
         # range 1 refuses (5-3>1) with the same dist pin.
         sk = new_skirmish(positions={'hero': (0, 0), 'ilon': (3, 4)},
                           weapon_range={'hero': 2}, seed=1)
-        events = skirmish_turn(sk)
-        hero_ev = [e for e in events if e.get('src') == 'hero'][0]
+        hero_ev = skirmish_action(sk)[0]
         self.assertNotIn('refused', hero_ev)
         self.assertEqual(hero_ev['dist'], 5)
         self.assertEqual(sk['state']['pools']['hero'], [50, 26])
         sk2 = new_skirmish(positions={'hero': (0, 0), 'ilon': (3, 4)},
                            weapon_range={'hero': 1}, seed=1)
-        refused = skirmish_turn(sk2)
+        refused = skirmish_action(sk2)
         self.assertEqual(refused[0]['refused'], 'out-of-range')
         self.assertEqual(refused[0]['dist'], 5)
 
     def test_skirmish_zem_participation(self):
-        # Optional party cycle: hero -> Zemfira -> Ilon; zem ammo
-        # spends from the caller-supplied stacks only.
+        # Party cycle: hero action, then end_turn runs Zemfira
+        # once before Ilon; zem ammo from caller stacks only.
         sk = new_skirmish(include_zem=True, zem_ammo=((924, 7),),
                           seed=1)
         st = sk['state']
-        events = skirmish_turn(sk)
-        self.assertEqual([e.get('src') for e in events],
-                         ['hero', 'zem', 'ilon'])
+        skirmish_action(sk)
+        passed = skirmish_end_turn(sk)
+        self.assertEqual([e.get('src') for e in passed],
+                         ['zem', 'ilon'])
         self.assertEqual(st['ammo']['zem'], [[924, 6]])
         self.assertEqual(sk['round'], 2)
+        self.assertEqual(sk['current'], 'hero')
         # Without the flag Zemfira never acts (viewer default).
         sk2 = new_skirmish(seed=1)
+        skirmish_action(sk2)
         self.assertNotIn('zem',
-                         [e.get('src') for e in skirmish_turn(sk2)])
+                         [e.get('src') for e in skirmish_end_turn(sk2)])
+
+    def test_skirmish_hero_life_zero_dead_at_creation(self):
+        # Invariant: hero_life goes through set_life — LIFE 0 at
+        # creation means dead (alive synced), no actions/turns.
+        sk = new_skirmish(hero_life=0, seed=1)
+        st = sk['state']
+        self.assertEqual(st['life']['hero'], 0)
+        self.assertFalse(st['alive']['hero'])
+        self.assertEqual(skirmish_action(sk), [])
+        self.assertEqual(skirmish_end_turn(sk), [])
+        # Over-max LIFE clamps to the modeled maximum.
+        sk2 = new_skirmish(hero_life=9999, seed=1)
+        self.assertEqual(sk2['state']['life']['hero'], 80)
+        self.assertTrue(sk2['state']['alive']['hero'])
+
+    def test_hero_ammo_family_from_equipped_weapon(self):
+        # Ammo binding follows the equipped weapon family, not the
+        # actor: crossbow family spends bolts (live C589 hero with
+        # crossbow 702 spent uid922); bow family refuses bolts.
+        sk = new_skirmish(hero_ammo=((922, 50),),
+                          hero_ammo_family='WPN_bolt', seed=1)
+        events = skirmish_action(sk)
+        self.assertNotIn('refused', events[0])
+        self.assertEqual(sk['state']['ammo']['hero'], [[922, 49]])
+        sk2 = new_skirmish(hero_ammo=((922, 50),), seed=1)
+        self.assertEqual(skirmish_action(sk2)[0]['refused'], 'no-ammo')
+        # Family resolution from worn records (synthetic census):
+        templates = {713: 'WPN_arrow', 702: 'WPN_bolt', 919: 'WPN_arrow',
+                     922: 'WPN_bolt', 620: 'WPN_axe'}
+        labels = {713: {'tech': 'BOW_1_01_1'},
+                  702: {'tech': 'CBW_2_08_1'},
+                  919: {'tech': 'ARW_1_0_1'},
+                  922: {'tech': 'BLT_1_0_5'},
+                  620: {'tech': 'AXE_1_01_1'}}
+        self.assertEqual(
+            worn_ranged_family(((4, 702, 1), (9, 922, 50)),
+                               templates, labels), 'WPN_bolt')
+        self.assertEqual(
+            worn_ranged_family(((4, 713, 1),), templates, labels),
+            'WPN_arrow')
+        self.assertIsNone(
+            worn_ranged_family(((9, 922, 50),), templates, labels))
+        self.assertIsNone(
+            worn_ranged_family(((4, 620, 1),), templates, labels))
+        self.assertEqual(set(FAMILY_AMMO['WPN_bolt']), {922, 923, 924})
 
     def test_hero_spell_boiling_blood(self):
         # Opt-in spell join with native AP semantics: AP recomputes

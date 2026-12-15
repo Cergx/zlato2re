@@ -1,0 +1,17 @@
+{
+  "title": "Action/turn/round separation (C589 native shape), LIFE/alive invariants, weapon-family ammo binding",
+  "date": "2026-12-15",
+  "controls_at_HEAD_2607332de4": "(1) new_skirmish(hero_life=0) kept alive[hero]=True and attacked; (2) skirmish_turn passed control after ONE hero action (C589 live: hero shots AP 38->26 then 26->14 in the same turn; turn hand-off is a separate Space/vk_skip_turn — runs/iteration2682-c589 hero_shot/provoke_shots spend 12/12, Ilon 99->77->61, no intervening participant action); (3) hero_ammo=((922,50),) refused no-ammo (role-hardcoded quivers), while live C582/C589 slot1 hero wearing crossbow 702 spent worn bolt uid922 (commit 212e391243 key129 50->49).",
+  "native_semantics_applied": [
+    "Turn: repeated actions debit the turn AP pool until the player passes (Space = vk_skip_turn); refusals cost nothing and keep the turn. AI participants execute once when their turn is reached. Round = full cycle through the participant order back to the first (hero) participant, with begin_turn AP recompute (FUN_140182c0). turn_order is an explicit caller input (default hero-first); no retained trace binds an initiative sort, so none is invented.",
+    "LIFE/alive invariant: set_life() is the single LIFE write path (clamp [0,max], alive := LIFE>0); new_skirmish hero_life and the viewer demo-cast write-back go through it. Battle end: Ilon dead or hero dead (solo loop); actions/turns no-op afterwards.",
+    "Ammo binding: equipped-weapon family (bow WPN_arrow -> ARW_ uids 919-921; crossbow WPN_bolt -> BLT_ uids 922-924; template census replay/weapon_ammo: weapon and ammo share the family string). Hero with crossbow spends bolts (C589). Model: hero_ammo_family/zem_ammo_family explicit params (defaults preserve frozen demo); worn_ranged_family() resolves from worn BOW_*/CBW_* records via templates+labels; viewer refuses init without a worn ranged weapon."
+  ],
+  "changes": "combat_sim: set_life + battle_over; new_battle_state(hero_ammo_family, zem_ammo_family) derives quivers; worn_ranged_family + FAMILY_AMMO; demo_hero_ammo(quiver); new_skirmish(hero_ammo_family, zem_ammo_family, turn_order) with current/turn_order; skirmish_action (one hero action, never passes) and skirmish_end_turn (Space: AI acts once each in order, hero begin_turn + round++ on wrap); skirmish_turn bundle removed. Viewer: attack/end-turn buttons, _ensure_skirmish derives family+ammo from the loaded save only, _skirmish_finish mirrors state+label (round/turn/AP/ammo), demo cast LIFE write syncs alive.",
+  "verification": "Controls re-run: hero_life=0 -> LIFE 0/alive False, action/end_turn []; two actions in one turn AP 38->26->14 (Ilon 99->59), end_turn -> Ilon acts, round 2, AP recomputed 38; bolt family spends 922 50->49, default bow family refuses 922 no-ammo. Targeted runner: test_combat_sim 28 (2 new: life-zero invariant, ammo-family) + test_scenario_demo 9 + test_ai_arm 39 = 76 OK; input_play imports clean. simulate_battle untouched (scripted demo; defaults preserve families). No full battery (targeted policy).",
+  "approximations": [
+    "AI participants act exactly once per their turn in end_turn (native AI may move+attack in one resolver execution; multi-action AI turns unproven). Scripted simulate_battle keeps its one-action-per-turn demo loop by design.",
+    "Turn order default hero->(zem)->ilon is the slot1 participant order, not a bound initiative sort.",
+    "Viewer Tk glue fail-soft per existing pattern; turn/ammo/invariant logic unit-tested headless."
+  ]
+}
