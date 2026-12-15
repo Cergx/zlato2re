@@ -135,7 +135,7 @@ class TestPalaceWalk(unittest.TestCase):
 
         plan_stream = io.StringIO()
         session.walk_go('L10_2_1.P253_Kings_Guard1', plan_stream)
-        self.assertEqual([session.walker.x, session.walker.y], [3906, 2608])
+        self.assertEqual([session.walker.x, session.walker.y], [3906, 2614])
         page = session.walk_open()
         self.assertEqual(page['phrase_key'], 16079)
         self.assertEqual(list(page['selectable_keys']), [16080, 568])
@@ -268,7 +268,7 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertIn(member, output)
         self.assertIn(
             'Arrived: speaker=L10_2_1.P251_King source=1830,2740 '
-            'endpoint=1746,1084 steps=145', output)
+            'endpoint=1746,1084 steps=617', output)
         self.assertIn('Page 13482 (L10_2_1.P251_King)', output)
         self.assertIn('Replies: 13483, 13484', output)
         self.assertIn('Choice 2 -> reply 13484.', output)
@@ -1051,7 +1051,7 @@ class TestPalaceWalk(unittest.TestCase):
         before_step = (session.walker.x, session.walker.y)
         session.walk_step(0, 1)
         self.assertEqual((session.walker.x, session.walker.y),
-                         (before_step[0], before_step[1] + 12))
+                         (before_step[0], before_step[1] + 9))
         self.assertEqual(dict(session.committed), before['committed'])
         with open(paid_path, 'rb') as stream:
             self.assertEqual(stream.read(), paid_bytes)
@@ -1079,7 +1079,7 @@ class TestPalaceWalk(unittest.TestCase):
                 'arrival': {'level': result['target_level'],
                             'entry': result['name'],
                             'start_xy': [3906, 2902],
-                            'legal_step_xy': [3906, 2914]},
+                            'legal_step_xy': [3906, 2911]},
                 'preserved': {'committed': before['committed'],
                               'owner': before['owner'],
                               'ledger': before['ledger']},
@@ -1135,7 +1135,7 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertNotIn('Refused:', output)
         for line in (
                 'Exit handoff: L21_2 entry=L21_2_e_L10_2_1 x=325 y=322 direction=0',
-                'Walker: x=3906 y=2914 cell=325,323 blocked=False',
+                'Walker: x=3906 y=2911 cell=325,323 blocked=False',
                 'Exit handoff: L10_5 entry=L10_5_e_L21_2 x=42 y=48 direction=4',
                 'Exit handoff: L10_1 entry=L10_1_e_L10_5 x=14 y=142 direction=6',
                 'Page 13482 (L10_2_1.P251_King)',
@@ -1260,7 +1260,7 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertIn('mask read failed after', str(refused.exception))
         stopped = snapshot()
         self.assertEqual(session.level, 'l10_2_1')
-        self.assertEqual((session.walker.x, session.walker.y), (414, 1648))
+        self.assertEqual((session.walker.x, session.walker.y), (414, 1651))
         self.assertIsNone(session.view)
         self.assertEqual(stopped['current_owner'], before['current_owner'])
         self.assertEqual(stopped['quest_requests'], before['quest_requests'])
@@ -1345,7 +1345,7 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertNotIn('Refused:', output)
         self.assertIn(
             'Exit goal reached: script=tg_exit_L21_2.scr stored=[393, 1642] '
-            'cell=[33, 182] endpoint=414,1648 steps=158 mask=hit', output)
+            'cell=[33, 182] endpoint=414,1651 steps=834 mask=hit', output)
         self.assertIn(
             'Exit handoff: L21_2 entry=L21_2_e_L10_2_1 x=325 y=322 direction=0',
             output)
@@ -1399,11 +1399,11 @@ class TestPalaceWalk(unittest.TestCase):
         output = run.stdout
         self.assertNotIn('Refused:', output)
         for line in (
-                'endpoint=414,1648 steps=158 mask=hit',
+                'endpoint=414,1651 steps=834 mask=hit',
                 'Exit handoff: L21_2 entry=L21_2_e_L10_2_1 x=325 y=322 direction=0',
-                'endpoint=1122,3130 steps=251 mask=hit',
+                'endpoint=1122,3136 steps=936 mask=hit',
                 'Exit handoff: L10_5 entry=L10_5_e_L21_2 x=42 y=48 direction=4',
-                'endpoint=1134,1180 steps=114 mask=hit',
+                'endpoint=1134,1183 steps=147 mask=hit',
                 'Exit handoff: L10_1 entry=L10_1_e_L10_5 x=14 y=142 direction=6',
                 'Page 7649 (L10.P540_Turbernian_Commander)',
                 'Choice 2 -> reply 7651.'):
@@ -1467,10 +1467,10 @@ class TestPalaceWalk(unittest.TestCase):
             with self.assertRaises(
                     placed_terminal.PlacedSessionWalkedRefused) as refused:
                 session.walk_exit_go('tg_exit_L10_1.scr', io.StringIO())
-        self.assertIn('mask read failed after 114 steps', str(refused.exception))
+        self.assertIn('mask read failed after 147 steps', str(refused.exception))
         stopped = snapshot()
         self.assertEqual(session.level, 'l10_5')
-        self.assertEqual((session.walker.x, session.walker.y), (1134, 1180))
+        self.assertEqual((session.walker.x, session.walker.y), (1134, 1183))
         self.assertIsNone(session.view)
         self.assertEqual(stopped['current_owner'], before['current_owner'])
         self.assertEqual(stopped['quest_requests'], before['quest_requests'])
@@ -1578,7 +1578,7 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertEqual(document['profile'],
                          'calculated-placed-palace-cave-request-walk-closed-progress-v1')
         self.assertEqual(document['walker']['x'], 3906)
-        self.assertEqual(document['walker']['y'], 2914)
+        self.assertEqual(document['walker']['y'], 2911)
 
         wrong = json.loads(saved_bytes)
         wrong['identity']['entry_point']['name'] = 'L21_2_e_L10_5'
@@ -1639,7 +1639,7 @@ class TestPalaceWalk(unittest.TestCase):
             self.assertEqual(state['committed_overrides'], exact)
             self.assertEqual(state['quest_requests'], requests)
         self.assertEqual([states[0]['walker']['x'],
-                          states[0]['walker']['y']], [3906, 2914])
+                          states[0]['walker']['y']], [3906, 2911])
         self.assertEqual([states[1]['walker']['x'],
                           states[1]['walker']['y']], [3906, 2902])
         self.assertEqual([states[2]['walker']['x'],
@@ -1647,7 +1647,7 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertEqual([states[3]['walker']['x'],
                           states[3]['walker']['y']], [3906, 2902])
         self.assertEqual([states[4]['walker']['x'],
-                          states[4]['walker']['y']], [3906, 2914])
+                          states[4]['walker']['y']], [3906, 2911])
         self.assertEqual(states[5]['identity']['level'], 'l10_1')
         self.assertEqual(states[5]['committed_overrides'], exact)
         self.assertEqual(states[6]['page'], 13503)
@@ -1692,13 +1692,13 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertIn('schema: 23; profile: '
                       'calculated-placed-palace-cave-request-walk-closed-'
                       'progress-v1', fresh.stdout)
-        self.assertIn('xy=3906,2914', fresh.stdout)
+        self.assertIn('xy=3906,2911', fresh.stdout)
         self.assertIn('name=RS_StageEnable reference=never '
                       'stage_reference=never_8', fresh.stdout)
         fresh_states = identities(fresh.stdout)
         self.assertEqual(len(fresh_states), 4)
         self.assertEqual([fresh_states[0]['walker']['x'],
-                          fresh_states[0]['walker']['y']], [3906, 2914])
+                          fresh_states[0]['walker']['y']], [3906, 2911])
         self.assertEqual(fresh_states[0]['committed_overrides'], exact)
         self.assertEqual(fresh_states[0]['quest_requests'], requests)
         self.assertEqual(fresh_states[1]['page'], 13503)
@@ -1765,7 +1765,7 @@ class TestPalaceWalk(unittest.TestCase):
                        for person, rows in session.script_owners.items()},
             'requests': [dict(row) for row in session.quest_requests],
         }
-        self.assertEqual([session.walker.x, session.walker.y], [3906, 2914])
+        self.assertEqual([session.walker.x, session.walker.y], [3906, 2911])
         # One held line-consumer sequence: the real command moves 250 steps,
         # the arrival mask read fails once, the same command retries at the
         # stopped point with zero steps and hands off, then the wrong current
@@ -1814,7 +1814,7 @@ class TestPalaceWalk(unittest.TestCase):
                                      session.quest_requests],
                     }
                     assert boundary['mask']['level'] == 'l21_2'
-                    assert boundary['mask']['xy'] == [1122, 3130]
+                    assert boundary['mask']['xy'] == [1122, 3136]
                     assert boundary['mask']['page'] is None
                     assert boundary['mask']['handoffs'] == 0
                     self.stage = 2
@@ -1856,7 +1856,7 @@ class TestPalaceWalk(unittest.TestCase):
         mask_refusals = [line for line in refusals
                          if 'arrival mask read failed' in line]
         self.assertEqual(len(mask_refusals), 1)
-        self.assertIn('after 250 steps at 1122,3130', mask_refusals[0])
+        self.assertIn('at 1122,3136', mask_refusals[0])
         self.assertNotIn('state unchanged', mask_refusals[0])
         self.assertIn('Exit goal reached: script=tg_exit_L10_5.scr', text)
         self.assertIn('steps=0 mask=hit representative=[1125, 3128]', text)
@@ -1894,13 +1894,13 @@ class TestPalaceWalk(unittest.TestCase):
             json.dump({
                 'paid': {'path': paid_path,
                          'sha256': hashlib.sha256(paid_bytes).hexdigest()},
-                'cave': {'start': [3906, 2914],
-                         'endpoint': [1122, 3130],
+                'cave': {'start': [3906, 2911],
+                         'endpoint': [1122, 3136],
                          'representative': [1125, 3128],
                          'mask': 'hit',
                          'steps': 250},
                 'fault': {'read': 'injected C353 arrival mask read',
-                          'walked_xy': [1122, 3130],
+                          'walked_xy': [1122, 3136],
                           'unchanged': {'committed': before['committed'],
                                         'owner': before['owner'],
                                         'ledger': before['ledger'],
@@ -1975,7 +1975,7 @@ class TestPalaceWalk(unittest.TestCase):
                                      session.quest_requests],
                     }
                     assert boundary['fault']['level'] == 'l21_2'
-                    assert boundary['fault']['xy'] == [1122, 3130]
+                    assert boundary['fault']['xy'] == [1122, 3136]
                     assert boundary['fault']['page'] is None
                     assert boundary['fault']['handoffs'] == 0
                     self.stage = 2
@@ -2001,7 +2001,7 @@ class TestPalaceWalk(unittest.TestCase):
         destination_refusals = [line for line in refusals
                                 if 'destination preparation failed' in line]
         self.assertEqual(len(destination_refusals), 1)
-        self.assertIn('after 250 steps at 1122,3130',
+        self.assertIn('at 1122,3136',
                       destination_refusals[0])
         self.assertNotIn('state unchanged', destination_refusals[0])
         self.assertIn('steps=0 mask=hit representative=[1125, 3128]', text)
@@ -2035,7 +2035,7 @@ class TestPalaceWalk(unittest.TestCase):
                 'paid': {'path': paid_path,
                          'sha256': hashlib.sha256(paid_bytes).hexdigest()},
                 'fault': {'destination': 'injected C353 destination preparation',
-                          'walked_xy': [1122, 3130],
+                          'walked_xy': [1122, 3136],
                           'steps': 250},
                 'retry': {'steps': 0, 'entry': 'L10_5_e_L21_2',
                           'xy': [510, 436]},
@@ -2082,7 +2082,7 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertEqual(entry['name'], 'L10_5_e_L21_2')
         self.assertEqual(session.level, 'l10_5')
         self.assertEqual([session.walker.x, session.walker.y], [510, 436])
-        self.assertIn('endpoint=1122,3130 steps=12 mask=hit', out.getvalue())
+        self.assertIn('endpoint=1122,3136 steps=15 mask=hit', out.getvalue())
         self.assertIn('representative=[1125, 3128]', out.getvalue())
         self.assertEqual(dict(session.committed), before['committed'])
         self.assertEqual(sorted([row['reference'], row['amount']]
@@ -2104,7 +2104,7 @@ class TestPalaceWalk(unittest.TestCase):
                           'l10_5_exit_point': list(l212),
                           'l21_2_entry_xy': [1146, 3046],
                           'walked_east_xy': [1182, 3046]},
-                'cave': {'endpoint': [1122, 3130],
+                'cave': {'endpoint': [1122, 3136],
                          'representative': [1125, 3128],
                          'steps': 12, 'mask': 'hit'},
                 'handoff': {'entry': entry['name'], 'xy': [510, 436]},

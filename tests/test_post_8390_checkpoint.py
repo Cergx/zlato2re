@@ -137,7 +137,7 @@ class TestPost8390Checkpoint(unittest.TestCase):
                 self.assertEqual(ledger, session.script_owners)
                 self.assertEqual(requests, list(pc.PALACE_CAVE_REQUESTS))
                 self.assertEqual((got_walker['x'], got_walker['y']),
-                                 (2454, 1186))
+                                 (2454, 1183))
                 self.assertEqual(got_origin, origin)
 
 
@@ -216,7 +216,7 @@ class TestPost8390Checkpoint(unittest.TestCase):
                 self.assertEqual(row['quest_requests'],
                                  list(pc.PALACE_CAVE_REQUESTS))
                 self.assertEqual((row['walker']['x'], row['walker']['y']),
-                                 (2454, 1186))
+                                 (2454, 1183))
 
         held = run(PAID_PATH, ROUTE + [
             'choose 1', 'dismiss', 'load ' + paths[7634], 'inspect', 'quit'])
@@ -324,7 +324,7 @@ class TestPost8390Checkpoint(unittest.TestCase):
         self.assertEqual(rows[0], rows[1])
         self.assertEqual(declared(rows[0]), declared(rows[2]))
         self.assertEqual(rows[0]['walker']['x'], 2454)
-        self.assertEqual(rows[0]['walker']['y'], 1186)
+        self.assertEqual(rows[0]['walker']['y'], 1183)
         self.assertEqual(rows[0]['committed_overrides'],
                          pc.COMMANDER_COMMITTED)
         self.assertEqual(
@@ -433,9 +433,9 @@ class TestPost8390Checkpoint(unittest.TestCase):
         self.assertEqual(set(rows[9]), set(expected))
         self.assertEqual(rows[9], expected)
         self.assertEqual((rows[8]['walker']['x'], rows[8]['walker']['y']),
-                         (2466, 1186))
+                         (2466, 1183))
         self.assertEqual((rows[9]['walker']['x'], rows[9]['walker']['y']),
-                         (2454, 1186))
+                         (2454, 1183))
         self.assertEqual(rows[9]['last_reply'], 7634)
         after_digests = {label: file_sha(path)
                          for label, path in documents.items()}

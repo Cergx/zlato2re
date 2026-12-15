@@ -51,19 +51,12 @@ class WalkEdgeL93SubTest(unittest.TestCase):
         self.assertEqual(
             drive(l9, ['tg_exit_L9_2.scr', 'tg_exit_L9_3.scr',
                        'tg_exit_L9_3_4.scr'])[-1], 'l9_3_4')
-        # l9_3 -> l9_2 exit-GO leg refuses on the blocked centre
-        # (stored goal cell (0,128) blocked under port footprint);
-        # the edge is driven via exit-select instead — pinned by
-        # test_walk_p655l9_l9_2_loopback_generated purchase test.
-        refused = subprocess.run(
-            [sys.executable, '-m', 'replay.placed_terminal'] + l9,
-            cwd=ROOT, text=True,
-            input=('exit-go tg_exit_L9_2.scr\n'
-                   'exit-go tg_exit_L9_3.scr\n'
-                   'exit-go tg_exit_L9_2.scr\nquit\n'),
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=300)
-        self.assertEqual(refused.returncode, 0, refused.stderr)
-        self.assertIn('source exit goal cell (0, 128)', refused.stdout)
+        # l9_3 -> l9_2 stored goal cell (0,128) is admission-blocked;
+        # under native admission the leg drives via the PORT approach
+        # rule (free neighbors of the goal/mask).
+        self.assertEqual(
+            drive(l9, ['tg_exit_L9_2.scr', 'tg_exit_L9_3.scr',
+                       'tg_exit_L9_2.scr'])[-1], 'l9_2')
         l10 = ['--walk', '--level', 'l10_1', '--x', '210', '--y', '125']
         self.assertEqual(
             drive(l10, ['tg_exit_L10_5.scr', 'tg_exit_L21_2.scr',

@@ -35,7 +35,7 @@ class TestPostAudienceCheckpoint(unittest.TestCase):
         self.assertEqual(session.level, 'l21_2')
         self.assertEqual(tuple(session.target), (325, 322))
         self.assertEqual(session.entry_point['name'], 'L21_2_e_L10_2_1')
-        self.assertEqual((session.walker.x, session.walker.y), (3906, 2914))
+        self.assertEqual((session.walker.x, session.walker.y), (3906, 2911))
         self.assertEqual(len(session.quest_requests), 2)
         return session
 
@@ -71,7 +71,7 @@ class TestPostAudienceCheckpoint(unittest.TestCase):
         self.assertEqual(document['boundary'], 'closed')
         self.assertEqual(document['committed'], pc.POST_AUDIENCE_COMMITTED)
         self.assertEqual(document['walker']['x'], 3906)
-        self.assertEqual(document['walker']['y'], 2914)
+        self.assertEqual(document['walker']['y'], 2911)
         self.assertEqual(document['requests'], list(pc.PALACE_CAVE_REQUESTS))
         self.assertNotIn('LastAnswer', json.dumps(document))
         self.assertEqual(
@@ -88,7 +88,7 @@ class TestPostAudienceCheckpoint(unittest.TestCase):
         self.assertEqual(owner, session.hero_owner)
         self.assertEqual(script_owners, session.script_owners)
         self.assertEqual(requests, list(pc.PALACE_CAVE_REQUESTS))
-        self.assertEqual((got_walker['x'], got_walker['y']), (3906, 2914))
+        self.assertEqual((got_walker['x'], got_walker['y']), (3906, 2911))
         self.assertEqual(got_origin, origin)
 
 
@@ -116,7 +116,7 @@ class TestPostAudienceCheckpoint(unittest.TestCase):
         document = json_module.loads(payload)
         self.assertEqual(document['profile'], pc.POST_AUDIENCE_PROFILE)
         self.assertEqual((document['walker']['x'], document['walker']['y']),
-                         (3906, 2914))
+                         (3906, 2911))
         saved_hash = hashlib.sha256(payload).hexdigest()
 
         continuation = [
@@ -154,7 +154,7 @@ class TestPostAudienceCheckpoint(unittest.TestCase):
                      if '{"identity"' in line]
         restored = held_rows[-1]
         self.assertEqual((restored['walker']['x'], restored['walker']['y']),
-                         (3906, 2914))
+                         (3906, 2911))
         self.assertEqual(restored['committed_overrides'],
                          pc.POST_AUDIENCE_COMMITTED)
         self.assertEqual(restored['quest_requests'],
