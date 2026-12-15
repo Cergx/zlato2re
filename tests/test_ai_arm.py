@@ -22,7 +22,8 @@ from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_FLEE,
                            octile_range_distance, pick_cast_spell,
                            resolve_enemy_cast, rng_weapon_pick,
                            pick_hate_destination, spell_dangerous,
-                           resolver_cast_exhausted, weapon_masks_from_flags,
+                           resolver_cast_exhausted, weapon_flags_word,
+                           weapon_masks_from_flags,
                            resolver_weapon_branch,
                            resolver_weapon_tail, weapon_ap_cost,
                            tick_override,
@@ -376,6 +377,32 @@ class CastArmTest(unittest.TestCase):
                                     weapon_record164=0)
         self.assertEqual(open_arm['final_mask'], MASK_RANGED)
         self.assertTrue(open_arm['mode_gate'])
+
+    def test_weapon_flags_word_derivation(self):
+        # FUN_140557d0: no record -> melee; main types from record
+        # fields; 3/4/5 world/kind rules; type6 skill gate.
+        self.assertEqual(weapon_flags_word(), MASK_MELEE)
+        self.assertEqual(weapon_flags_word(
+            record_type=0, record_flags8=0x10, has_melee=True,
+            has_ranged=True), 0x20 | MASK_MELEE | MASK_RANGED)
+        self.assertEqual(weapon_flags_word(
+            record_type=2, has_special=True), MASK_SPECIAL)
+        self.assertEqual(weapon_flags_word(record_type=9), 0)
+        self.assertEqual(weapon_flags_word(
+            record_type=3, world_present=False), 0x20)
+        self.assertEqual(weapon_flags_word(
+            record_type=4, type345_kind=9), 0x20)
+        self.assertEqual(weapon_flags_word(
+            record_type=5, type345_kind=10), 0)
+        self.assertEqual(weapon_flags_word(
+            record_type=6, type6_skill8_ok=True, has_melee=True),
+            0x20 | MASK_MELEE)
+        # Builder chain: flags -> masks (Ilon-like bits 0x140).
+        self.assertEqual(
+            weapon_masks_from_flags(
+                weapon_flags_word(record_type=0, has_melee=True,
+                                  has_ranged=True), 8),
+            [MASK_MELEE, MASK_RANGED])
 
     def test_cast_gate_truth_table(self):
         self.assertTrue(cast_gate(1, False, True))

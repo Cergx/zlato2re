@@ -91,6 +91,50 @@ def weapon_masks_from_flags(flags: int, capacity: int) -> list:
     return masks
 
 
+def weapon_flags_word(*, record_type=None, record_flags8=0,
+                      has_melee=False, has_special=False,
+                      has_ranged=False, type345_kind=None,
+                      world_present=True, type6_skill8_ok=False):
+    """FUN_140557d0 attack-flags derivation (actor+0x678).
+
+    No weapon record (``record_type is None``): 0x40. Types
+    0/1/2/7/0x1c: 0x20 from record+8 & 0x10, 0x40/0x80/0x100 from
+    the record's nonzero damage-field pairs (melee +0x7c/+0x80,
+    special +0x8c/+0x90, ranged +0x84/+0x88 — caller booleans).
+    Types 3/4/5: 0x20 when the actor is absent from the world
+    table or the resolved effect record kind equals 10/9/8
+    respectively (``type345_kind``); mask bits stay clear.
+    Type 6: 0x20 when the slot+0x30 getter and skill 8 are
+    positive (``type6_skill8_ok``), mask bits as the main case.
+    Other types: 0. Called by the mask builder FUN_14018648 via
+    manager vtable slot+0x50 before the list is built.
+    """
+    if record_type is None:
+        return MASK_MELEE
+    if record_type in (0, 1, 2, 7, 0x1C):
+        flags = 0x20 if record_flags8 & 0x10 else 0
+        if has_melee:
+            flags |= MASK_MELEE
+        if has_special:
+            flags |= MASK_SPECIAL
+        if has_ranged:
+            flags |= MASK_RANGED
+        return flags
+    if record_type in (3, 4, 5):
+        want = {3: 10, 4: 9, 5: 8}[record_type]
+        return 0x20 if not world_present or type345_kind == want else 0
+    if record_type == 6:
+        flags = 0x20 if type6_skill8_ok else 0
+        if has_melee:
+            flags |= MASK_MELEE
+        if has_special:
+            flags |= MASK_SPECIAL
+        if has_ranged:
+            flags |= MASK_RANGED
+        return flags
+    return 0
+
+
 def rng_weapon_pick(masks, rng: random.Random) -> tuple[int, int]:
     """Native FUN_140061e4(0, count-1) pick over actor+0x67c list.
 
