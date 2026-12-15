@@ -7315,6 +7315,66 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'merchant',
             'nearest=L0.P654_spelltraider1@156,124 distance=6')
 
+    def test_walk_p654l7_l7_1_2_loopback_generated(self):
+        # Loopback via sub-level: l7_1 anchor (19,152) -> forward
+        # exit -> return via the exact admitted tuple, then the
+        # same p654l7 purchase as the direct anchor pin.
+        self._walk_anchor_run(
+            'l7_1', 19, 152,
+            [
+             'exit-select tg_exit_L7_1_2.scr 1885 524',
+             'exit-select tg_exit_L7_1_2.scr 804 603',
+            ],
+            'p654l7', '139 212', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P654_spelltraider1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=939 x1 for 175.',
+            'Wallets: Hero 1000->825; merchant 642->817.',
+            'p654l7-l7_1_2-loopback-walk-checkpoint.json', 825, 817, 174, 'merchant',
+            'nearest=L0.P654_spelltraider1@139,212 distance=6')
+
+    def test_walk_p654l7_l7_2_1_loopback_generated(self):
+        # Loopback via sub-level: l7_1 anchor (19,152) -> forward
+        # exit -> return via the exact admitted tuple, then the
+        # same p654l7 purchase as the direct anchor pin.
+        self._walk_anchor_run(
+            'l7_1', 19, 152,
+            [
+             'exit-select tg_exit_L7_2_1.scr 360 829',
+             'exit-select tg_exit_L7_1.scr 287 654',
+            ],
+            'p654l7', '139 212', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P654_spelltraider1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=939 x1 for 175.',
+            'Wallets: Hero 1000->825; merchant 642->817.',
+            'p654l7-l7_2_1-loopback-walk-checkpoint.json', 825, 817, 174, 'merchant',
+            'nearest=L0.P654_spelltraider1@139,212 distance=6')
+
+    def test_walk_p654l7_l7_2_9_loopback_generated(self):
+        # Loopback via sub-level: l7_1 anchor (19,152) -> forward
+        # exit -> return via the exact admitted tuple, then the
+        # same p654l7 purchase as the direct anchor pin.
+        self._walk_anchor_run(
+            'l7_1', 19, 152,
+            [
+             'exit-select tg_exit_L7_2_9.scr 619 2085',
+             'exit-select tg_exit_L7_1.scr 1148 583',
+            ],
+            'p654l7', '139 212', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P654_spelltraider1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=939 x1 for 175.',
+            'Wallets: Hero 1000->825; merchant 642->817.',
+            'p654l7-l7_2_9-loopback-walk-checkpoint.json', 825, 817, 174, 'merchant',
+            'nearest=L0.P654_spelltraider1@139,212 distance=6')
+
     def test_walk_p654l7_l7_1_generated_anchor(self):
         # l7_1 fresh anchor at packaged entry L7_1_e_L7_2 (19,152).
         # (P736 in l7_1 uses the custom page-10143 script, not this arm.)
