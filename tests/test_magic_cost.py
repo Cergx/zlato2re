@@ -13,7 +13,9 @@ from replay.magic_cost import (IDSPEC_DISPELL, IDSPEC_ENERGY_CURRENT,
                                SPECF_RESIST_GATE_BYPASS, SPECF_TIME_PERMANENT,
                                SPECF_VALUE_CHANGE_ABSOLUTE,
                                SPECF_VALUE_CHANGE_RELATIVE, health_current_damage,
-                               resolve_cast, special_value, spell_ap_cost,
+                               resolve_cast, round_half_619c,
+                               school_resist_getter, school_resist_roll,
+                               special_value, spell_ap_cost,
                                spell_ep_cost, spell_scale)
 
 # Hand-derived from the asm (see replay/magic_cost.py): truncation toward
@@ -254,6 +256,90 @@ class ResolveCastTest(unittest.TestCase):
         out = self.cast(idspec=4, amount=15, flags=0x50,
                         duration_base=8, duration_k=3)
         self.assertEqual(out['effect_row'], (4, 15, 0x450, 0xB00))
+
+    def test_round_half_619c(self):
+        # FUN_1400619c: trunc(x +/- 0.5) with sign by x > 0.0f.
+        self.assertEqual(round_half_619c(2.5), 3)
+        self.assertEqual(round_half_619c(-2.5), -3)
+        self.assertEqual(round_half_619c(0.49), 0)
+        self.assertEqual(round_half_619c(-0.49), 0)
+        self.assertEqual(round_half_619c(0.0), 0)
+
+    def test_school_resist_getter(self):
+        # FUN_1400ccb8 body: round(modified), +0x14 when settings
+        # on and school stat > 0xe, clamp (<1 -> 0, >0x59 -> 0x5a).
+        self.assertEqual(school_resist_getter(
+            0, modified=20.4, school_skill_stat=15, settings_on=True), 40)
+        self.assertEqual(school_resist_getter(
+            0, modified=20.4, school_skill_stat=15, settings_on=False), 20)
+        self.assertEqual(school_resist_getter(
+            0, modified=20.4, school_skill_stat=14, settings_on=True), 20)
+        self.assertEqual(school_resist_getter(
+            5, modified=95.0, school_skill_stat=0, settings_on=False), 0x5A)
+        self.assertEqual(school_resist_getter(
+            5, modified=0.4, school_skill_stat=0, settings_on=False), 0)
+        with self.assertRaises(ValueError):
+            school_resist_getter(
+                9, modified=1.0, school_skill_stat=0, settings_on=False)
+
+    def test_school_resist_roll(self):
+        # FUN_14006288(pct*0.01f): pct 0 -> 0 and pct > 100 -> 1
+        # without a draw; else draw/32767 < p (x87 exact).
+        self.assertEqual(school_resist_roll(0, None), 0)
+        self.assertEqual(school_resist_roll(150, None), 1)
+        self.assertEqual(school_resist_roll(50, 16383), 1)
+        self.assertEqual(school_resist_roll(50, 16384), 0)
+        with self.assertRaises(ValueError):
+            school_resist_roll(50, None)
+
+    def test_pre_roll_resisted(self):
+        # FUN_140549a0 pre-roll: roll 1 -> delta 0, flags 0x800,
+        # msg 0xfc, debits stand, no effect row.
+        out = self.cast(idspec=4, amount=15, flags=0x50,
+                        pre_roll=True, school_resist=90, school_draw=0)
+        self.assertEqual(out['delta'], 0)
+        self.assertTrue(out['resisted'])
+        self.assertEqual(out['result_flags'], 0x800)
+        self.assertEqual(out['resist_msg'], 0xFC)
+        self.assertEqual((out['caster_ep'], out['caster_ap']), (37, 10))
+        self.assertNotIn('effect_row', out)
+
+    def test_pre_roll_pass_and_zeroed(self):
+        # Roll 0 passes to the arm; bit1 of spell flags zeroes
+        # the percent (no draw needed, school_resist may be None).
+        out = self.cast(idspec=4, amount=15, flags=0x50,
+                        pre_roll=True, school_resist=50,
+                        school_draw=32767, duration_base=8)
+        self.assertNotIn('resisted', out)
+        self.assertEqual(out['effect_row'], (4, 15, 0x450, 0x800))
+        zeroed = self.cast(idspec=4, amount=15, flags=0x50,
+                           pre_roll=True, spell_flags_110=2,
+                           duration_base=8)
+        self.assertEqual(zeroed['effect_row'], (4, 15, 0x450, 0x800))
+
+    def test_pre_roll_weapon_immune(self):
+        # Target weapon word +0x244 == 1 forces the resist even
+        # at pct 0; spell bit0 widens flags to 0x1800.
+        out = self.cast(idspec=4, amount=15, flags=0x50,
+                        pre_roll=True, school_resist=0,
+                        weapon_immune=True, spell_flags_110=1)
+        self.assertTrue(out['resisted'])
+        self.assertEqual(out['result_flags'], 0x1800)
+
+    def test_side_row_appended(self):
+        # First-append side row: same amount/flags/time, side id
+        # by param_1+0x4cac key; only when packed time != 0.
+        out = self.cast(idspec=4, amount=15, flags=0x50,
+                        duration_base=8, side_row_key=0x27)
+        self.assertEqual(out['side_row'], (0x3E, 15, 0x450, 0x800))
+        self.assertEqual(out['side_msg'], 0xEA)
+        out2 = self.cast(idspec=4, amount=15, flags=0x50,
+                         duration_base=8, side_row_key=2)
+        self.assertEqual(out2['side_row'], (0x44, 15, 0x450, 0x800))
+        self.assertIsNone(out2['side_msg'])
+        out3 = self.cast(idspec=4, amount=15, flags=0x41,
+                         duration_base=8, side_row_key=0x27)
+        self.assertNotIn('side_row', out3)
 
     def test_map_walker_sets_global_flag(self):
         # Case 0x48: *(DAT_1407fb70+0x8c) := 1; no pool effects.

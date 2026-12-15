@@ -408,7 +408,10 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
                        resist_scale=None, imm_resist_mod_result=None,
                        imm_factor_mod_result=None,
                        target_skills=None, elem_factor_mod_result=None,
-                       time_scale=None) -> dict:
+                       time_scale=None, pre_roll=False,
+                       school_resist=None, school_draw=None,
+                       weapon_immune=False, spell_flags_110=0,
+                       side_row_key=None) -> dict:
     """Resolve one cast of a parsed entry through resolve_cast.
 
     Contained consumer join: entry cost fields -> affordability ->
@@ -419,6 +422,9 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
     a resolved IDSPEC id), 'unknown-spec-flags' (SPECF names with
     no ported bit), 'missing-factor-pct' / 'missing-resist-inputs'
     (shared-tail DMG arms without explicit percent/draw inputs).
+    The resolver pre-roll (pre_roll/school_resist/school_draw/
+    weapon_immune/spell_flags_110) and side_row_key pass through
+    to resolve_cast unchanged.
     Pools/stats stay explicit caller inputs, as in
     resolve_cast — EP/AP are runtime actor fields, not save state.
     """
@@ -531,7 +537,10 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
         target_reload_ok=target_reload_ok, summon_pos=summon_pos,
         summon_draw=summon_draw, time_scale=time_scale,
         duration_base=special.get('base_duration') or 0,
-        duration_k=special.get('k_duration') or 0)
+        duration_k=special.get('k_duration') or 0,
+        pre_roll=pre_roll, school_resist=school_resist,
+        school_draw=school_draw, weapon_immune=weapon_immune,
+        spell_flags_110=spell_flags_110, side_row_key=side_row_key)
 
     if result is None:  # affordability re-check inside resolve_cast
         return {'cast': False, 'reason': 'unaffordable', **base, **priced}

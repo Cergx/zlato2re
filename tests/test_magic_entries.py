@@ -126,6 +126,22 @@ class MagicEntriesTest(unittest.TestCase):
         self.assertEqual(out['idspec'], 'IDSPEC_POISON_RES')
         self.assertEqual(out['effect_row'], (3, 16, 0x450, 0x800))
 
+    def test_resolve_entry_cast_pre_roll_resisted(self):
+        # FUN_140549a0 pre-roll pass-through: pct 90 with draw 0
+        # resists the whole cast (delta 0, flags 0x800, msg 0xfc,
+        # no effect row; debits stand).
+        e = self.entries['gods_ice_blood']
+        out = resolve_entry_cast(
+            e, caster_ep=33, caster_ap=27, caster_life=80,
+            caster_life_max=80, target_life=80, target_energy=50,
+            intel=11, skill17=1, school_skill=0,
+            pre_roll=True, school_resist=90, school_draw=0)
+        self.assertTrue(out['cast'])
+        self.assertTrue(out['resisted'])
+        self.assertEqual(out['result_flags'], 0x800)
+        self.assertEqual(out['delta'], 0)
+        self.assertNotIn('effect_row', out)
+
     def test_resolve_entry_cast_refusals(self):
         e = self.entries['dark_boiling_blood']
         kw = dict(caster_ep=33, caster_ap=27, caster_life=80,
