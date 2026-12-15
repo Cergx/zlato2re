@@ -104,6 +104,41 @@ class MagicEntriesTest(unittest.TestCase):
         wpn = resolve_entry_cast(self.entries['wpn_arrow'], **kw)
         self.assertEqual(wpn['reason'], 'no-cost-fields')
 
+    def test_targeting_fields_census_matches_evidence(self):
+        # Cross-check every parsed targeting field against the
+        # independent Dec13 census (native-magic-targeting-flags).
+        import json
+        census = json.loads((ROOT / 'evidence'
+                             / 'native-magic-targeting-flags.json')
+                            .read_text(encoding='utf-8'))
+        by_name = {e['name']: e for e in census['entries']}
+        self.assertEqual(set(by_name), set(self.entries))
+        for name, ref in by_name.items():
+            got = self.entries[name]
+            self.assertEqual(sorted(got['type_flags']),
+                             sorted(ref['flags']), name)
+            for field in ('time_apply', 'enclosed_space', 'aimed_cast',
+                          'rt_mode', 'speed_correcting', 'play_mode',
+                          'radius_damage', 'source_y', 'destination_y',
+                          'need_trace', 'ai_one_apply'):
+                self.assertEqual(got[field], ref[field],
+                                 '%s.%s' % (name, field))
+            self.assertEqual([s['idspec'] for s in got['specials']],
+                             ref['special'], name)
+
+    def test_targeting_gate(self):
+        e = self.entries['dark_boiling_blood']  # ENEMY, aimed_cast=1
+        kw = dict(caster_ep=33, caster_ap=27, caster_life=80,
+                  caster_life_max=80, target_life=80, target_energy=50,
+                  intel=11, skill17=1, school_skill=1)
+        ally = resolve_entry_cast(e, target_kind='ally', **kw)
+        self.assertEqual(ally['reason'], 'target-kind-mismatch')
+        self.assertFalse(ally['cast'])
+        none = resolve_entry_cast(e, target_present=False, **kw)
+        self.assertEqual(none['reason'], 'needs-target')
+        foe = resolve_entry_cast(e, target_kind='enemy', **kw)
+        self.assertTrue(foe['cast'])
+
     def test_header_example_excluded(self):
         # The FORMAT example in the file header is commented out and
         # must not become a parsed entry.

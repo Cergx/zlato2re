@@ -142,6 +142,13 @@ def parse_magic_scr(text: str) -> dict[str, dict]:
             'rt_mode': f.get('rt_mode'),
             'enclosed_space': f.get('enclosed_space'),
             'radius_damage': f.get('radius_damage'),
+            'time_apply': f.get('time_apply'),
+            'speed_correcting': f.get('speed_correcting'),
+            'play_mode': f.get('play_mode'),
+            'source_y': f.get('source_y'),
+            'destination_y': f.get('destination_y'),
+            'need_trace': f.get('need_trace'),
+            'ai_one_apply': f.get('ai_one_apply'),
             'type_flags': f.get('type_flags') or [],
             'specials': specials,
         }
@@ -176,11 +183,36 @@ def cast_costs(entry: dict, intel: int, skill17: int, school_skill: int,
     )
 
 
+def targeting_ok(entry: dict, target_kind, target_present=True):
+    """Scr-field targeting gate: (ok, reason|None).
+
+    Literal contract from the magic.scr fields only (runtime
+    targeting consumption is unbound — evidence
+    native-magic-targeting-flags.json is a static census):
+    FMT_TARGET_ENEMY/FMT_TARGET_ALLY restrict the declared target
+    kind; aimed_cast=1 requires an explicit target. target_kind
+    None skips the kind check (legacy calls already chose pools).
+    """
+    if entry.get('aimed_cast') == 1 and not target_present:
+        return False, 'needs-target'
+    if target_kind is not None:
+        flags = entry.get('type_flags') or []
+        allowed = set()
+        if 'FMT_TARGET_ENEMY' in flags:
+            allowed.add('enemy')
+        if 'FMT_TARGET_ALLY' in flags:
+            allowed.add('ally')
+        if target_kind not in allowed:
+            return False, 'target-kind-mismatch'
+    return True, None
+
+
 def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
                        caster_life_max, target_life, target_energy,
                        intel, skill17, school_skill, global_mode=False,
                        flags_f8=0, caster_energy=None, caster_energy_max=None,
-                       target_locked=False) -> dict:
+                       target_locked=False, target_kind=None,
+                       target_present=True) -> dict:
     """Resolve one cast of a parsed entry through resolve_cast.
 
     Contained consumer join: entry cost fields -> affordability ->
@@ -201,6 +233,9 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
     priced = {'ep_cost': ep_cost, 'ap_cost': ap_cost}
     if ep_cost > caster_ep or ap_cost > caster_ap:
         return {'cast': False, 'reason': 'unaffordable', **base, **priced}
+    ok, reason = targeting_ok(entry, target_kind, target_present)
+    if not ok:
+        return {'cast': False, 'reason': reason, **base, **priced}
     special = next((s for s in entry.get('specials') or ()
                     if s.get('idspec_id') is not None), None)
     if special is None:

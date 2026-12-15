@@ -280,7 +280,7 @@ FLOORS = {
     'test_c415_held_load_repair.py': 1,
     'test_hero_card.py': 12,
     'test_combat_sim.py': 14,
-    'test_magic_entries.py': 9,
+    'test_magic_entries.py': 11,
     'test_ai_arm.py': 32,  # +5 AoE-danger scan (octile metric, filters, range band, world pick); +8 audited 2026-12-15
     'test_terminal_legs_l13.py': 9,
     'test_spells.py': 4,
