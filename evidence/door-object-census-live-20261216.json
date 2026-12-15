@@ -1,0 +1,11 @@
+{
+  "title": "Live census: exactly 2 door objects at fresh L1_3 load (mainkelya open grp9, sklad closed grp8); kelya doors do not exist as objects",
+  "date": "2026-12-16",
+  "method": "Disposable load (slot7 L1_3), read-only heap scan for Server door vtable 0x1408f6c8 (server_base+0x8f6c8), validated state in {0,1} and group index in [-1,31] (runs/kelya-probe-20261216/probe2.py). First attempt used EXE base (wrong module, 0 candidates); fixed to Server base.",
+  "results": [
+    "obj 0x10889cb0: +0x24 state=1 (open), +0x368 group=9 = CG_mainkelya (CGRP registration order), +0x36c alt struct ptr set.",
+    "obj 0x1088a038: +0x24 state=0 (closed), +0x368 group=8 = CG_sklad.",
+    "Total door-class instances in heap: 2 — exactly the SEF doors: section population. No kelya1/2/3 objects exist at load; combined with bit-level probe (live==static), their passages are governed by static MHDR bits only in a fresh game."
+  ],
+  "conclusion": "DoorLayer absent-state (None) for SEF-absent doors is live-confirmed. Trigger-time creation remains unexercised but no creation site exists in any census (factory callers: SEF loader + save-load only)."
+}
