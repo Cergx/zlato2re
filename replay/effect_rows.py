@@ -494,6 +494,27 @@ SUMMON_TECHS = {
 }
 
 
+SUMMON_NEIGHBOR_ORDER = ((-1, 0), (0, -1), (1, 0), (0, 1),
+                         (1, 1), (1, -1), (-1, 1), (-1, -1))
+
+
+def summon_search_cell(center, accept):
+    """FUN_1400fccc neighbour search (first ring, native order).
+
+    Tries the 8 neighbor offsets in native order and returns the
+    first cell where accept(x, y) is true (the FUN_1400fb6c
+    predicate: unvisited, in bounds, footprint cells walkable);
+    falls back to the center. Native ring expansion
+    (FUN_140029dc) beyond the first ring is not modeled here —
+    callers needing it supply summon_pos directly.
+    """
+    cx, cy = center
+    for dx, dy in SUMMON_NEIGHBOR_ORDER:
+        if accept(cx + dx, cy + dy):
+            return (cx + dx, cy + dy)
+    return (cx, cy)
+
+
 def summon_case(effect_id):
     """Cases 0x4a..0x4d: summon tech name, or None for other ids.
 

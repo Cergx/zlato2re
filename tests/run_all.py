@@ -217,7 +217,7 @@ FLOORS = {
     'test_save_editor.py': 22,
     'test_life_regen.py': 5,
     'test_stat_training.py': 18,
-    'test_magic_cost.py': 24,
+    'test_magic_cost.py': 33,
     'test_hero_core.py': 2,
     'test_c386_schema27_journey.py': 16,
     'test_c387_marker_retarget.py': 1,

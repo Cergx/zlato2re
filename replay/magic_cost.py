@@ -41,6 +41,7 @@ from __future__ import annotations
 import struct
 
 from replay.effect_rows import (dmg_record_appends, pool_read_delta,
+                               summon_search_cell,
                                pool_write_back, resist_roll, row_damage,
                                tail_out_value, transfer_energy,
                                transfer_health)
@@ -144,7 +145,8 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
                  addon=False, draw_rng=None, attacker_skill2=0,
                  attacker_skill3=0, resist_pct=None, resist_draw=None,
                  target_status_count=None, target_reload_ok=None,
-                 summon_pos=None, summon_draw=None, time_scale=None):
+                 summon_pos=None, summon_draw=None, time_scale=None,
+                 summon_center=None, summon_accept=None):
     """Joined contained cast chain: costs -> debit -> one IDSpec arm.
 
     Costs come from spell_ep_cost/spell_ap_cost; an unaffordable
@@ -296,12 +298,19 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
         out['delta'] = 0
         out['map_walker'] = True
     elif idspec in IDSPEC_SUMMON_TECH:
-        # Spawn at the FUN_1400fccc-resolved neighbour cell (the
-        # occupancy search stays caller territory); draw is the
-        # explicit FUN_140061e4(0,7) result; duration is the native
-        # param_4 (amount minutes) split /1440, /60, %60 with C
-        # trunc division. Spawn+log internals (FUN_1405241c) are
-        # recorded as a request, not modeled.
+        # Spawn at the FUN_1400fccc-resolved neighbour cell: either
+        # an explicit summon_pos, or derived here from
+        # summon_center + the caller's accept(x, y) predicate via
+        # summon_search_cell (first ring, native order); draw is
+        # the explicit FUN_140061e4(0,7) result; duration is the
+        # native param_4 (amount minutes) split /1440, /60, %60
+        # with C trunc division. Spawn record internals
+        # (FUN_1405241c: constants 2/4/-1/0x11/9000, capacity gate,
+        # 0x578 slot stride) are recorded as a request, not modeled
+        # (evidence/summon-spawn-20261215.json).
+        if summon_pos is None and summon_center is not None \
+                and summon_accept is not None:
+            summon_pos = summon_search_cell(summon_center, summon_accept)
         if summon_pos is None or summon_draw is None:
             raise ValueError('SUMMON arm requires summon_pos and '
                              'summon_draw')

@@ -259,6 +259,27 @@ class ResolveCastTest(unittest.TestCase):
             self.cast(idspec=0x4b, amount=10,
                       flags=SPECF_VALUE_CHANGE_ABSOLUTE)
 
+    def test_summon_pos_derived_first_ring_order(self):
+        # FUN_1400fccc order: (-1,0),(0,-1),(1,0),(0,1),(1,1),
+        # (1,-1),(-1,1),(-1,-1); only (1,1) accepted -> picked.
+        out = self.cast(idspec=0x4b, amount=60,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        summon_center=(10, 20), summon_draw=5,
+                        summon_accept=lambda x, y: (x, y) == (11, 21))
+        self.assertEqual(out['summon']['pos'], (11, 21))
+        # First-ring immediate accept wins in native order.
+        out = self.cast(idspec=0x4b, amount=60,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        summon_center=(10, 20), summon_draw=5,
+                        summon_accept=lambda x, y: (x, y) == (9, 20))
+        self.assertEqual(out['summon']['pos'], (9, 20))
+        # No accept -> center fallback (expansion unmodeled).
+        out = self.cast(idspec=0x4b, amount=60,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        summon_center=(10, 20), summon_draw=5,
+                        summon_accept=lambda x, y: False)
+        self.assertEqual(out['summon']['pos'], (10, 20))
+
     def test_gate_ids012_never_resisted_and_024_resists(self):
         # Ids 0/1/2: gate percent is the _DAT_140922dc global
         # (file 0.0f) — never fires, no resist inputs required.
