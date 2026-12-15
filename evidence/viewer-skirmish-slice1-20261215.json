@@ -1,0 +1,11 @@
+{
+  "title": "Integrated viewer battle slice 1: persistent skirmish loop (step_attack extract + viewer button)",
+  "date": "2026-12-15",
+  "change": "combat_sim: new_battle_state/step_attack extracted from simulate_battle loop (draw order frozen: spell->ammo->arm->strike; frozen seed outputs byte-identical sha d6eada82/a383efd1/65b4940d before/after). new_skirmish/skirmish_turn add the viewer turn loop (hero action + Ilon retaliation, persistent life/ammo/pools/records). input_play: 'Skirmish attack vs Ilon (PORT_ONLY)' button; state['skirmish'] built from loaded save (saved_cast pools + demo_hero_ammo worn-first stacks, slot1 defaults otherwise), reset on save load; LIFE/EP/AP written back into saved_cast after each turn so demo cast and later turns account for earlier actions; hero presentation flash on hits; death states end with explicit labels.",
+  "verification": "tests/test_combat_sim.py 20/20 OK (step equivalence on seeds 1/11 vs simulate_battle events/life/ammo; skirmish persistence across turns + death no-op; floor 19->20... recorded 16->20 across this pass); test_scenario_demo 9/9 OK via runner targeted (29 total); replay.input_play imports clean. No full battery (targeted per test-mode policy; combat_sim refactor guarded by byte-identical frozen outputs).",
+  "approximations": [
+    "No movement/range gating yet (next slice: .itm weapon dist + ground_routes approach).",
+    "Ilon stats/bundles frozen slot1/f26c3; mean-path damages remain documented [INFERENCE] constants.",
+    "Session-only state; checkpoint codec untouched. Viewer glue follows the existing fail-soft button pattern (logic core unit-tested headless)."
+  ]
+}

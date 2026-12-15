@@ -111,6 +111,155 @@ def demo_hero_ammo(worn, wallet) -> tuple[tuple[int, int], ...]:
     return worn_first_ammo(worn or (), backpack, ARROW_UIDS)
 
 
+def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
+                     zem_ammo=((924, 50),), hero_pools=(50, 38),
+                     hero_spell: str | None = None, max_life=None):
+    """Explicit battle state for step_attack (viewer skirmish + demo).
+
+    Life/alive/ammo/pools/records are plain mutable containers the
+    caller keeps across actions. spell_args defaults reproduce the
+    frozen demo's slot1-Cergx-like cast inputs exactly.
+    """
+    life = dict(max_life or MAX_LIFE)
+    spell_entry = None
+    if hero_spell is not None:
+        from replay.magic_entries import load_magic_entries
+        spell_entry = load_magic_entries()[hero_spell]
+    return {'life': life, 'max_life': dict(life),
+            'alive': dict.fromkeys(life, True),
+            'ammo': {'hero': [[uid, left] for uid, left in hero_ammo],
+                     'zem': [[uid, left] for uid, left in zem_ammo]},
+            'quivers': {'hero': ARROW_UIDS, 'zem': BOLT_UIDS},
+            'pools': {'hero': list(hero_pools)},
+            'records': {name: [] for name in life},
+            'spell_entry': spell_entry, 'hero_spell': hero_spell,
+            'spell_args': {'intel': 11, 'skill17': 1, 'school_skill': 1,
+                           'target_energy': 50}}
+
+
+def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
+    """Resolve ONE action (spell cast, shot, or arming+strike).
+
+    Mutates state (life/alive/ammo/pools/records); returns the
+    event dicts it produced (action event + optional death event).
+    Draw order per action is frozen-demo identical: spell (no
+    draws) -> ammo spend -> Ilon arming (arm_rng) -> chain/mean
+    strike (rng). Outcome checks stay with the caller.
+    """
+    life, alive = state['life'], state['alive']
+    ammo, records, pools = state['ammo'], state['records'], state['pools']
+    spell_entry = state.get('spell_entry')
+    if not alive.get(src) or not alive.get(tgt):
+        return []
+    events = []
+    if src == 'hero' and spell_entry is not None:
+        from replay.magic_entries import resolve_entry_cast
+        sa = state.get('spell_args') or {}
+        cast = resolve_entry_cast(
+            spell_entry, caster_ep=pools['hero'][0],
+            caster_ap=pools['hero'][1], caster_life=life['hero'],
+            caster_life_max=state['max_life']['hero'],
+            target_life=life[tgt],
+            target_energy=sa.get('target_energy', 50),
+            intel=sa.get('intel', 11), skill17=sa.get('skill17', 1),
+            school_skill=sa.get('school_skill', 1), amount_draw=0,
+            effect_records=records[tgt])
+        if cast['cast']:
+            pools['hero'] = [cast['caster_ep'], cast['caster_ap']]
+            if 'effect_records' in cast:
+                records[tgt] = cast['effect_records']
+            if 'target_life' in cast:
+                life[tgt] = cast['target_life']
+            dmg = cast.get('delta') or 0
+            events.append({'round': rnd, 'src': src, 'tgt': tgt,
+                           'via': 'spell', 'spell': state.get('hero_spell'),
+                           'hit': True, 'dmg': dmg, 'crit': False,
+                           'arm': None, 'life': dict(life)})
+            if life[tgt] <= 0:
+                alive[tgt] = False
+                life[tgt] = 0
+                events.append({'round': rnd, 'death': tgt})
+            return events
+    if src in state['quivers']:
+        quiver = state['quivers'][src]
+        stack = next((entry for entry in ammo[src]
+                      if entry[0] in quiver and entry[1] > 0), None)
+        if stack is None:
+            events.append({'round': rnd, 'src': src, 'tgt': tgt,
+                           'via': 'mean', 'hit': False, 'dmg': 0,
+                           'crit': False, 'refused': 'no-ammo',
+                           'life': dict(life)})
+            return events
+        stack[1] -= 1
+    arm = None
+    if src == 'ilon':
+        # Resolver arming (replay/ai_arm.py): RNG pick from
+        # Ilon's live-observed mask list, d598 keep branch
+        # (no override write observed live). Final mask
+        # gates the frozen ranged chain vs the mean path.
+        arm = arm_enemy_attack(ILON_WEAPON_MASKS, arm_rng,
+                               b228_ok=False, selector=3)
+    if ((src, tgt) == ('ilon', 'hero')
+            and arm['final_mask'] == MASK_RANGED):
+        hit, dmg, crit = _ilon_hero_strike(rng)
+        via = 'chain'
+    else:
+        draw = rng.randrange(DRAW_MAX + 1)
+        hit = p_roll(PAIR_P[(src, tgt)], draw)
+        dmg, crit = (MEAN_DAMAGE[src] if hit else 0), False
+        via = 'mean'
+    life[tgt] -= dmg
+    events.append({'round': rnd, 'src': src, 'tgt': tgt, 'via': via,
+                   'hit': hit, 'dmg': dmg, 'crit': crit,
+                   'arm': arm, 'life': dict(life)})
+    if life[tgt] <= 0:
+        alive[tgt] = False
+        # Native contract (FUN_14018350): the death branch
+        # (LIFE<1 and kind actor+0x168 != 0xe) sets mode 0xe
+        # via vcall slot+0x34 and returns WITHOUT zeroing
+        # LIFE; zeroing happens on a later tick in the
+        # fallthrough block (actor+0x654!=0, provider
+        # DAT_14088e14 slot+8!=0, then lock +0xf58==0 or
+        # LIFE<1 -> LIFE:=0). Kind 0xe skips the death
+        # branch entirely (evidence/dur168-kind-field-
+        # 20261215.json). This scripted sim has no reads in
+        # between, so zeroing at the death event matches the
+        # gated native outcome here.
+        life[tgt] = 0
+        events.append({'round': rnd, 'death': tgt})
+    return events
+
+
+def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
+                 hero_life=80, seed=1):
+    """Viewer skirmish session over a persistent battle state.
+
+    One hero action plus Ilon retaliation per turn (skirmish_turn);
+    state (life/ammo/pools/records) persists across turns so later
+    actions account for earlier ones. No movement/range gating in
+    this PORT_ONLY slice (see evidence/viewer-battle-audit).
+    """
+    st = new_battle_state(hero_ammo=hero_ammo, hero_pools=hero_pools)
+    st['life']['hero'] = hero_life
+    return {'state': st, 'rng': random.Random(seed),
+            'arm_rng': random.Random(seed ^ 0xA11CE), 'round': 1}
+
+
+def skirmish_turn(sk) -> list:
+    """Hero step_attack vs Ilon, then Ilon retaliation if alive."""
+    st = sk['state']
+    rnd = sk['round']
+    events = []
+    if st['alive'].get('hero') and st['alive'].get('ilon'):
+        events += step_attack(st, 'hero', 'ilon', sk['rng'],
+                              sk['arm_rng'], rnd)
+        if st['alive']['ilon']:
+            events += step_attack(st, 'ilon', 'hero', sk['rng'],
+                                  sk['arm_rng'], rnd)
+    sk['round'] = rnd + 1
+    return events
+
+
 def simulate_battle(seed: int, max_rounds: int = 60,
                     hero_ammo: tuple[tuple[int, int], ...] = ((919, 50),
                                                               (920, 50)),
@@ -141,101 +290,29 @@ def simulate_battle(seed: int, max_rounds: int = 60,
     # separate from the strike draws so arming provenance does not
     # perturb the frozen chain's draw sequence.
     arm_rng = random.Random(seed ^ 0xA11CE)
-    life = dict(MAX_LIFE)
-    alive = dict.fromkeys(life, True)
-    ammo = {'hero': [[uid, left] for uid, left in hero_ammo],
-            'zem': [[uid, left] for uid, left in zem_ammo]}
-    quivers = {'hero': ARROW_UIDS, 'zem': BOLT_UIDS}
+    state = new_battle_state(
+        hero_ammo=hero_ammo, zem_ammo=zem_ammo, hero_pools=hero_pools,
+        hero_spell=hero_spell)
+    life, alive, ammo = state['life'], state['alive'], state['ammo']
+    records, pools = state['records'], state['pools']
+    spell_entry = state['spell_entry']
     events = []
     outcome = 'undecided'
-    pools = {'hero': list(hero_pools)}  # [EP, AP]
-    records = {name: [] for name in life}
-    spell_entry = None
-    if hero_spell is not None:
-        from replay.magic_entries import load_magic_entries
-        spell_entry = load_magic_entries()[hero_spell]
     for rnd in range(1, max_rounds + 1):
         for src, tgt in ORDER:
             if not alive[src] or not alive[tgt]:
                 continue
             if src == 'hero' and spell_entry is not None:
-                from replay.magic_entries import resolve_entry_cast
-                cast = resolve_entry_cast(
-                    spell_entry, caster_ep=pools['hero'][0],
-                    caster_ap=pools['hero'][1], caster_life=life['hero'],
-                    caster_life_max=MAX_LIFE['hero'], target_life=life[tgt],
-                    target_energy=50, intel=11, skill17=1,
-                    school_skill=1, amount_draw=0,
-                    effect_records=records[tgt])
-                if cast['cast']:
-                    pools['hero'] = [cast['caster_ep'], cast['caster_ap']]
-                    if 'effect_records' in cast:
-                        records[tgt] = cast['effect_records']
-                    if 'target_life' in cast:
-                        life[tgt] = cast['target_life']
-                    dmg = cast.get('delta') or 0
-                    events.append({'round': rnd, 'src': src, 'tgt': tgt,
-                                   'via': 'spell', 'spell': hero_spell,
-                                   'hit': True, 'dmg': dmg, 'crit': False,
-                                   'arm': None, 'life': dict(life)})
-                    if life[tgt] <= 0:
-                        alive[tgt] = False
-                        life[tgt] = 0
-                        events.append({'round': rnd, 'death': tgt})
-                    if not alive['ilon']:
-                        outcome = 'victory'
-                        break
-                    if not alive['hero'] and not alive['zem']:
-                        outcome = 'defeat'
-                        break
-                    continue
-            if src in quivers:
-                stack = next((entry for entry in ammo[src]
-                              if entry[0] in quivers[src] and entry[1] > 0),
-                             None)
-                if stack is None:
-                    events.append({'round': rnd, 'src': src, 'tgt': tgt,
-                                   'via': 'mean', 'hit': False, 'dmg': 0,
-                                   'crit': False, 'refused': 'no-ammo',
-                                   'life': dict(life)})
-                    continue
-                stack[1] -= 1
-            arm = None
-            if src == 'ilon':
-                # Resolver arming (replay/ai_arm.py): RNG pick from
-                # Ilon's live-observed mask list, d598 keep branch
-                # (no override write observed live). Final mask
-                # gates the frozen ranged chain vs the mean path.
-                arm = arm_enemy_attack(ILON_WEAPON_MASKS, arm_rng,
-                                       b228_ok=False, selector=3)
-            if ((src, tgt) == ('ilon', 'hero')
-                    and arm['final_mask'] == MASK_RANGED):
-                hit, dmg, crit = _ilon_hero_strike(rng)
-                via = 'chain'
-            else:
-                draw = rng.randrange(DRAW_MAX + 1)
-                hit = p_roll(PAIR_P[(src, tgt)], draw)
-                dmg, crit = (MEAN_DAMAGE[src] if hit else 0), False
-                via = 'mean'
-            life[tgt] -= dmg
-            events.append({'round': rnd, 'src': src, 'tgt': tgt, 'via': via,
-                           'hit': hit, 'dmg': dmg, 'crit': crit,
-                           'arm': arm, 'life': dict(life)})
-            if life[tgt] <= 0:
-                alive[tgt] = False
-                # Native contract (FUN_14018350): the death branch
-                # (LIFE<1 and kind actor+0x168 != 0xe) sets mode 0xe
-                # via vcall slot+0x34 and returns WITHOUT zeroing
-                # LIFE; zeroing happens on a later tick in the
-                # fallthrough block (actor+0x654!=0, provider
-                # DAT_14088e14 slot+8!=0, then lock +0xf58==0 or
-                # LIFE<1 -> LIFE:=0). Kind 0xe skips the death
-                # branch entirely (evidence/dur168-kind-field-
-                # 20261215.json). This scripted sim has no reads in
-                # between, so zeroing at the death event matches the
-                # gated native outcome here.
-                life[tgt] = 0
-                events.append({'round': rnd, 'death': tgt})
+                events.extend(step_attack(state, src, tgt, rng, arm_rng,
+                                          rnd))
+                if not alive['ilon']:
+                    outcome = 'victory'
+                    break
+                if not alive['hero'] and not alive['zem']:
+                    outcome = 'defeat'
+                    break
+                continue
+            events.extend(step_attack(state, src, tgt, rng, arm_rng, rnd))
             if not alive['ilon']:
                 outcome = 'victory'
                 break

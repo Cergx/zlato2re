@@ -1143,7 +1143,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'kotar_restart_inputs': None,
         'saved_wallet': None, 'saved_wallet_slot': None,
         'saved_worn': (), 'saved_hero_root_state': None,
-        'saved_cast': None, 'cast_index': 0,
+        'saved_cast': None, 'cast_index': 0, 'skirmish': None,
         'saved_owner_items_window': None, 'saved_owner_items_photos': [],
         'global_map_window': None, 'global_map_photo': None,
         'scene_overview_window': None, 'scene_overview_photo': None,
@@ -2243,6 +2243,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 state['cast_index'] = 0
             except Exception:
                 state['saved_cast'] = None
+            state['skirmish'] = None
             saved_owner_items_button.configure(state='normal')
             close_save_browser()
             if state['inventory_visible']:
@@ -3592,6 +3593,68 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             label.configure(
                 text='Demo cast %s refused: %s'
                      % (tech, result.get('reason')))
+
+    def run_skirmish_attack():
+        # PORT_ONLY skirmish slice (evidence/viewer-battle-audit-
+        # 20261215): persistent hero-vs-Ilon turn loop over
+        # combat_sim.new_skirmish/skirmish_turn. Hero pools/ammo
+        # come from the loaded save (saved_cast/saved_worn/wallet
+        # when present, else slot1-like defaults); LIFE/EP/AP
+        # write back into saved_cast so later actions (including
+        # demo cast) account for earlier ones. No movement/range
+        # gating yet; frozen f26c3 bundles. Fail-soft.
+        label = state.get('battle_label')
+        if label is None:
+            return
+        try:
+            from combat_sim import (demo_hero_ammo, new_skirmish,
+                                    skirmish_turn)
+            sk = state.get('skirmish')
+            if sk is None:
+                cast = state.get('saved_cast')
+                pools = cast[0] if cast else (80, 50, 38)
+                ammo = demo_hero_ammo(state.get('saved_worn'),
+                                       state.get('saved_wallet')) \
+                    or ((919, 50), (920, 50))
+                sk = new_skirmish(
+                    hero_ammo=ammo,
+                    hero_pools=(pools[1], pools[2]), hero_life=pools[0])
+                state['skirmish'] = sk
+            st = sk['state']
+            if not st['alive'].get('hero'):
+                label.configure(text='Skirmish over: hero down '
+                                     '(LIFE ilon %d)' % st['life']['ilon'])
+                return
+            if not st['alive'].get('ilon'):
+                label.configure(text='Skirmish over: Ilon down '
+                                     '(LIFE hero %d)' % st['life']['hero'])
+                return
+            events = skirmish_turn(sk)
+            tick = 0
+            for ev in events:
+                if ev.get('src') == 'hero' and ev.get('hit') \
+                        and entity_presentation is not None:
+                    tick += 250
+                    try:
+                        entity_presentation.update(
+                            False, False, movement.heading, tick,
+                            action='ss_attack')
+                    except Exception:
+                        pass
+            cast = state.get('saved_cast')
+            if cast is not None:
+                state['saved_cast'] = (
+                    (st['life']['hero'], st['pools']['hero'][0],
+                     st['pools']['hero'][1]),) + tuple(cast[1:])
+            ammo_left = sum(left for _uid, left in st['ammo']['hero'])
+            label.configure(
+                text=('Skirmish r%d: hero LIFE %d EP %d AP %d | '
+                      'Ilon LIFE %d | arrows %d'
+                      % (sk['round'] - 1, st['life']['hero'],
+                         st['pools']['hero'][0], st['pools']['hero'][1],
+                         st['life']['ilon'], ammo_left)))
+        except Exception:
+            return
 
     def open_quest_journal():
         if state['current_quests'] is None:
@@ -9890,6 +9953,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         details_parent, text='Cast demo spell (PORT_ONLY)',
         command=run_demo_cast)
     cast_button.pack()
+    skirmish_button = tkinter.Button(
+        details_parent, text='Skirmish attack vs Ilon (PORT_ONLY)',
+        command=run_skirmish_attack)
+    skirmish_button.pack()
     state['battle_label'] = tkinter.Label(details_parent, text='')
     state['battle_label'].pack()
     if (dialogue_pages and display_fit_mode

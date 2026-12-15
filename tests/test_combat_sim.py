@@ -8,11 +8,71 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
     if entry not in sys.path:
         sys.path.insert(0, entry)
 
-from replay.combat_sim import (MAX_LIFE, combat_sfx_keys, presentation_events,
-                               simulate_battle)
+from replay.combat_sim import (MAX_LIFE, ORDER, combat_sfx_keys,
+                               new_battle_state, new_skirmish,
+                               presentation_events, simulate_battle,
+                               skirmish_turn, step_attack)
 
 
 class CombatSimTest(unittest.TestCase):
+    def test_step_attack_equivalence(self):
+        # Viewer skirmish drives step_attack one action at a time;
+        # stepping the frozen ORDER with the same seeds/RNG streams
+        # must reproduce simulate_battle events/life/ammo exactly
+        # (spell path excluded: round-end ticks live in the caller,
+        # exercised by the spell tests below via simulate_battle).
+        import random
+        for seed in (1, 11):
+            want = simulate_battle(seed)
+            state = new_battle_state()
+            rng = random.Random(seed)
+            arm_rng = random.Random(seed ^ 0xA11CE)
+            events = []
+            for rnd in range(1, want['rounds'] + 1):
+                for src, tgt in ORDER:
+                    if not state['alive'][src] or not state['alive'][tgt]:
+                        continue
+                    events.extend(step_attack(state, src, tgt, rng,
+                                               arm_rng, rnd))
+                    if not state['alive']['ilon']:
+                        break
+                    if not state['alive']['hero'] and not state['alive']['zem']:
+                        break
+                else:
+                    continue
+                break
+            self.assertEqual(events, want['events'], 'seed %d' % seed)
+            self.assertEqual(state['life'], want['life'])
+            self.assertEqual(
+                {s: tuple((u, l) for u, l in stacks)
+                 for s, stacks in state['ammo'].items()},
+                want['ammo_left'])
+
+    def test_skirmish_turns_persist(self):
+        # Viewer skirmish loop: state persists across turns — ammo
+        # spends, LIFE moves both ways, round advances; a dead
+        # Ilon stops retaliation and further turns are no-ops.
+        sk = new_skirmish(hero_ammo=((919, 3),), hero_pools=(50, 38),
+                          hero_life=80, seed=1)
+        st = sk['state']
+        self.assertEqual(st['life'], {'hero': 80, 'zem': 44, 'ilon': 99})
+        total_arrows = lambda: sum(
+            left for _u, left in st['ammo']['hero'])
+        for turn in range(3):
+            before = total_arrows()
+            events = skirmish_turn(sk)
+            self.assertLessEqual(total_arrows(), before)
+            self.assertEqual(sk['round'], turn + 2)
+            self.assertTrue(events)
+        # Force the endgame: Ilon near death, one turn kills him;
+        # the next turn must be a no-op (no retaliation draws).
+        st['life']['ilon'] = 1
+        events = skirmish_turn(sk)
+        if not st['alive']['ilon']:
+            life_hero = st['life']['hero']
+            self.assertEqual(skirmish_turn(sk), [])
+            self.assertEqual(st['life']['hero'], life_hero)
+
     def test_hero_spell_boiling_blood(self):
         # Opt-in spell join: round-1 cast debits EP13/AP20 and hits
         # for 25 (HEALTH_CURRENT -25 relative at LIFE 99); round 2
