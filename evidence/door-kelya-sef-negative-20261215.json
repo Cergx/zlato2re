@@ -1,0 +1,6 @@
+{
+  "title": "door_kelya1-3 have no SEF door descriptors (bounded negative); default-closed stands as the only evidenced initial state",
+  "date": "2026-12-15",
+  "census": "l1_3.sef (6964 bytes): 'door_' occurs 2x (door_mainkelya, door_sklad in doors: section); 'kelya' 1x (inside door_mainkelya). No kelya1/2/3 records anywhere in the file. Cross-level: l1_2.sef doors section has is_opened x4; l10_1.sef doors section present with is_opened x0 — SEF doors sections vary per level and do not cover every BLK_DOOR door.",
+  "conclusion": "kelya1-3 door objects are created outside the SEF doors section (candidate: TDSC static records L1_3_static_0..2 from BLK_DOOR field6, or script spawn) with no is_opened key evidenced anywhere — DoorLayer closed default (0) remains the only supported value; per-door extraction needs the TDSC-static spawn trace (named next step, not pursued this pass)."
+}
