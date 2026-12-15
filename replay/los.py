@@ -10,7 +10,13 @@ selected by (sign dx, sign dy, |dx| vs |dy|), each a DDA walk:
 - dominant axis steps by sign; minor coordinate accumulates the
   float slope (minorDelta * (1.0f/majorDelta), f32 arithmetic with
   per-step rounded accumulation into the this+0x38 slot) and takes
-  ROUND(p1.minor -/+ acc) per branch (x87 round-half-even).
+  ROUND(p1.minor -/+ acc + 0.5) per branch: the added constant is
+  f64 0.5 at 0x1408e1a8 (faddl sites, PE-read 2026-12-15; the f32
+  read 0.0 in earlier scoping was the low half of the f64). The
+  fistp rounding mode is truncation (fixture-arbitrated
+  2026-12-15: trunc(v+0.5) matches all 8 RL5 fixture legs;
+  half-even does not — leg3/direct-ray counterexamples in
+  evidence/pathfind-ground-integration-20261215.json).
 - endpoint inclusion differs by branch (verified per branch):
   included B1(dx<0,dy<0,x) B2(dx<0,dy<0,y) B3(dx<0,dy>=0,x)
   B6(dx>=0,dy<0,y); excluded (final step skipped, loop guards
@@ -74,14 +80,14 @@ def los_clear(p1, p2, *, width, height, pass_grid, collision,
         acc = _f32(acc - slope) if acc_sub else _f32(acc + slope)
         if major_x:
             cx = p1[0] + k * sign_major
-            base = _f32(float(p1[1]))
-            v = _f32(base - acc) if minor_sub else _f32(base + acc)
-            cy = round(v)
+            base = float(p1[1])
+            v = (base - acc) if minor_sub else (base + acc)
+            cy = int(v + 0.5)
         else:
             cy = p1[1] + k * sign_major
-            base = _f32(float(p1[0]))
-            v = _f32(base - acc) if minor_sub else _f32(base + acc)
-            cx = round(v)
+            base = float(p1[0])
+            v = (base - acc) if minor_sub else (base + acc)
+            cx = int(v + 0.5)
         if cx == 0 or cy == 0 or cx >= mgr_w or cy >= mgr_h:
             return False
         if collision(cx, cy):
@@ -199,18 +205,21 @@ def los_clear_alt(p1, p2, *, width, height, pass_grid, collision,
     p1_minor = p1[1] if major_x else p1[0]
     for k in range(1, steps + 1):
         acc = _f32(acc - slope) if acc_sub else _f32(acc + slope)
-        if k > 1 and round(prev) != round(acc):
-            base = _f32(float(p1_minor))
-            signed = _f32(base - slope) if cond_sub_slope else _f32(base + slope)
-            v = _f32(signed - prev) if cond_sub_prev else _f32(signed + prev)
-            cmin = round(v)
+        if k > 1 and int(prev) != int(acc):
+            base = float(p1_minor)
+            signed = (base - slope) if cond_sub_slope else (base + slope)
+            # f64 const 0.5 at 0x1408e198 (faddl) sits between the
+            # slope op and the prev-acc op in every decompiled form:
+            # ROUND(((base -/+ slope) + 0.5) -/+ prev).
+            v = (signed + 0.5 - prev) if cond_sub_prev else (signed + 0.5 + prev)
+            cmin = int(v)
             cmaj = p1_major + (k - 1) * sign_major
             cx, cy = (cmaj, cmin) if major_x else (cmin, cmaj)
             if _cell_blocked(cx, cy, **kw):
                 return False
-        base = _f32(float(p1_minor))
-        v = _f32(base - acc) if minor_sub else _f32(base + acc)
-        cmin = round(v)
+        base = float(p1_minor)
+        v = (base - acc) if minor_sub else (base + acc)
+        cmin = int(v + 0.5)
         cmaj = p1_major + k * sign_major
         cx, cy = (cmaj, cmin) if major_x else (cmin, cmaj)
         if _cell_blocked(cx, cy, **kw):

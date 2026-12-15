@@ -32,8 +32,10 @@ class LosTest(unittest.TestCase):
         self.assertTrue(los_clear((10, 10), (10, 10), **kw()))
 
     def test_b7_traced_cells_and_endpoint_exclusion(self):
-        # (10,10)->(14,11): slope 0.25; cells (11,10),(12,10),(13,11)
-        for cell in ((11, 10), (12, 10), (13, 11)):
+        # (10,10)->(14,11): slope 0.25; cells trunc(minor+acc+0.5):
+        # (11,10),(12,11),(13,11) — f64 0.5 const + fistp trunc,
+        # fixture-arbitrated 2026-12-15 (half-even read was wrong)
+        for cell in ((11, 10), (12, 11), (13, 11)):
             self.assertFalse(los_clear(
                 (10, 10), (14, 11),
                 **kw(collision=lambda x, y, c=cell: (x, y) == c)), cell)
