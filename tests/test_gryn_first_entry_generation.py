@@ -6538,6 +6538,25 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p570l42-walk-checkpoint.json', 438, 1204, 207, 'merchant',
             'nearest=L0.P570_Marvia_civil2@70,61 distance=6')
 
+    def test_walk_p570_l42_loopback_generated(self):
+        # Loopback: l42 anchor -> tg_exit_L42_1 (569,537) -> l42_1
+        # -> return tg_exit_L42 (287,654) via the exact admitted
+        # edge ('l42_1','tg_exit_L42.scr','l42') to entry
+        # L42_e_L42_1 -> p570l42 purchase + schema-34 resume.
+        self._walk_anchor_run(
+            'l42', 50, 69,
+            ['exit-select tg_exit_L42_1.scr 569 537',
+             'exit-select tg_exit_L42.scr 287 654'],
+            'p570l42', '70 61', 59,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P570_Marvia_civil2 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=59 '
+            'ref=436 x1 for 562.',
+            'Wallets: Hero 1000->438; merchant 642->1204.',
+            'p570l42-loopback-checkpoint.json', 438, 1204, 207, 'merchant',
+            'nearest=L0.P570_Marvia_civil2@70,61 distance=6')
+
     def test_walk_p348_l42_1_generated_chained(self):
         # Marvian_Tipograf3 (l42_1 (79,63)) via the fresh l42 anchor
         # and tg_exit_L42_1; universal traider dialogue trade reply.
