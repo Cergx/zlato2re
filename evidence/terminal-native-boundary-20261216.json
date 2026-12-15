@@ -1,0 +1,6 @@
+{
+  "title": "placed_terminal probe-flip reverted: native migration there requires lattice rewrite, not predicate swap",
+  "date": "2026-12-16",
+  "experiment": "Flipped all 19 _Player prepared probes in placed_terminal.py + 2 in placed_session.py to native=True, ran test_farewell_walk_checkpoint: 2 FAIL (checkpoint resume refused: stored walker positions produced by void-lattice walks are native-blocked at the center cell). Reverted; test green again, diff empty.",
+  "boundary": "placed_terminal walk execution is STEP-lattice based throughout: _walk_plan_goal/_walk_plan_candidates BFS in px with Player.STEP=12 both axes (lines 4553/4631), _walk_consume steps the walker (5101/5143), checkpoint lattice invariants x%12/y%12 and stored 'step' field. Native migration = rewrite those to PERSON_UNIT cell steps + checkpoint schema/lattice update + fixture revalidation (large slice). walk_admission and travel.py are already native (self-consistent, proven). Player(native=True) API remains available for the terminal slice."
+}
