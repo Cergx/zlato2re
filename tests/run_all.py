@@ -366,8 +366,19 @@ if __name__ == '__main__':
         # jobs=4 cluster load its subprocess walks time out (measured
         # 2026-12-14, evidence/runall-parallel-unsafe-20261214.json), so
         # those files always run serially first.
+        # The c413-c463 chain shares retained artifacts under runs/
+        # (c414 produces iteration2456-c414/closed.json consumed by
+        # c415; c413/c420 append shared call logs; measured 2026-12-15
+        # battery#4 jobs=4: doubled calls + missing closed.json, all
+        # green serially), so they run serially first in FILES order.
         serial = {'test_c471_terminal.py', 'test_c472_terminal.py',
-                  'test_c474_terminal.py'}
+                  'test_c474_terminal.py',
+                  'test_c413_ordinary_walk_p333.py',
+                  'test_c414_l33_p333_checkpoint.py',
+                  'test_c414_l33_p333_consumer.py',
+                  'test_c415_held_load_repair.py',
+                  'test_c420_joined_acceptance.py',
+                  'test_c463_fresh_child.py'}
         by_name = {}
         for f in picked:
             if f in serial:
