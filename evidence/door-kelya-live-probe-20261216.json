@@ -1,0 +1,13 @@
+{
+  "title": "Live probe: kelya doors have NO native objects in fresh L1_3 (bits == static); sklad closed-applied, mainkelya open-applied clearing static bits",
+  "date": "2026-12-16",
+  "method": "Disposable cold launch (tools/_native_menu_input.py), picker row1 = slot7 (L1_3, header-matched), read-only RPM scan for level object (vtable 0x484a00, +0x328/+0x32c == 348 validation), dword0 bits read at CG cells of all 5 doors (runs/kelya-probe-20261216/probe.py). Runner cleanup verified (no GoldenLand pids after).",
+  "results": [
+    "CG_sklad: live100=8/8 (static 1), live1000=8/8 (static 0) — closed door applied at spawn (setter bits 0x100|0x1000).",
+    "CG_mainkelya: live100=0/8 (static 2), live1000=0 — open door applied; setter-clear removes even statically-set bits.",
+    "CG_kelya1: live == static == 0/7 both layers. CG_kelya2: live1000=3 == static1000=3. CG_kelya3: 0 == 0. — No door objects, no setter application in fresh load (consistent with SEF-only spawn chain; kelya absent from SEF doors:)."
+  ],
+  "change": "replay/door_layer.py: SEF-absent doors now state=None (no native object, layer no-op) instead of closed default; _sef_door_opened returns every SEF-listed door (key absent = 0 closed, e.g. sklad); initial_open overrides SEF; open doors clear static bits on their CG cells in both layers (mainkelya evidence). Tests updated (test_sef_initial_states asserts absent + static-clear).",
+  "verification": "tests/test_door_layer.py 7 OK; test_scene_geometry 6 + test_tile_grid 7 OK (targeted run after fix; one precedence bug found+fixed: initial_open now overrides SEF).",
+  "limits": "Probe read one loaded save (slot7) at spawn+load_idle; trigger-time creation of kelya doors (T15 walk-over) not exercised — if a door object materializes on trigger, its CG application would appear only after interaction. Fresh-load state is proven."
+}

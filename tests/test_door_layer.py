@@ -90,10 +90,25 @@ class DoorLayerTest(unittest.TestCase):
 
     def test_sef_initial_states(self):
         # SEF doors section: door_mainkelya is_opened 1 (starts
-        # open), door_sklad key absent (starts closed).
+        # open), door_sklad key absent (starts closed), kelya1-3
+        # absent from SEF entirely (no native door object: live
+        # probe 2026-12-16 showed CG bits == static bits).
+        from replay.tile_grid import cell_blocked
         layer = DoorLayer('l1_3')
         self.assertTrue(layer.is_open('door_mainkelya'))
         self.assertFalse(layer.is_open('door_sklad'))
+        self.assertIsNone(layer.doors['door_kelya1']['state'])
+        self.assertFalse(layer.is_open('door_kelya1'))
+        # absent door contributes nothing: blocked == static
+        cell = (167, 38)  # CG_kelya1 cell, statically free
+        self.assertEqual(layer.blocked(*cell), cell_blocked(layer.grid, *cell))
+        # open mainkelya clears even statically-blocked CG cells
+        # (live probe: static100=2 -> live100=0)
+        statics = [c for c in layer.doors['door_mainkelya']['cg']
+                   if cell_blocked(layer.grid, *c)]
+        self.assertTrue(statics)
+        for c in statics:
+            self.assertFalse(layer.blocked(*c))
 
 
 if __name__ == '__main__':
