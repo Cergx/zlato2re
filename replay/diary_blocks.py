@@ -116,6 +116,77 @@ def stage_texts(walk: dict, quest_tables: dict) -> dict:
     return found
 
 
+RECORD_WORDS = 22  # 0x58-byte diary record (FUN_14058768/140588c8)
+
+
+def read_diary_chunk(chunk: bytes) -> dict:
+    """Native reader framing (FUN_140588c8), fail-closed exact-EOF.
+
+    Layout: tag(2 words) + byte-length word + group count, then
+    per group [record count][count x 22-word records], then a
+    bitmap-record count and that many bare 22-word records (the
+    reader assigns them dense bitmap indices 0..n-1). Verified
+    EOF-exact on slot0/slot1 chunks (2026-12-15).
+    """
+    if len(chunk) % 4:
+        raise ValueError('diary chunk not dword-aligned')
+    words = struct.unpack('<%di' % (len(chunk) // 4), chunk)
+    if len(words) < 4 or words[0] != 1147098178 or words[1] != 1498562889:
+        raise ValueError('diary magic drift')
+    if words[2] != (len(words) - 3) * 4:
+        raise ValueError('diary length word mismatch')
+    pos = 3
+
+    def take(count):
+        nonlocal pos
+        if pos + count > len(words):
+            raise ValueError('diary chunk truncated')
+        out = words[pos:pos + count]
+        pos += count
+        return out
+
+    def take_u32():
+        return take(1)[0] & 0xFFFFFFFF
+
+    groups = []
+    for _ in range(take_u32()):
+        sc = take_u32()
+        groups.append([take(RECORD_WORDS) for _ in range(sc)])
+    records = [take(RECORD_WORDS) for _ in range(take_u32())]
+    if pos != len(words):
+        raise ValueError('diary chunk does not end at EOF')
+    return {'groups': groups, 'records': records}
+
+
+def write_diary_chunk(groups, records) -> bytes:
+    """Native writer framing (FUN_14058768 + caller tag/length).
+
+    ``groups``: iterable of record iterables (each record exactly
+    22 words); ``records``: the dense bitmap records in index
+    order. Emits tag + byte-length + counts + payloads; the read
+    back of slot0/slot1 chunks is byte-identical (tested).
+    """
+    body = []
+
+    def put_record(record):
+        record = tuple(record)
+        if len(record) != RECORD_WORDS:
+            raise ValueError('diary record must be 22 words')
+        body.extend(record)
+
+    body.append(len(groups))
+    for group in groups:
+        group = list(group)
+        body.append(len(group))
+        for record in group:
+            put_record(record)
+    body.append(len(records))
+    for record in records:
+        put_record(record)
+    words = [1147098178, 1498562889, len(body) * 4] + body
+    return struct.pack('<%di' % len(words), *words)
+
+
 def current_quest_texts(walk: dict, quest_tables: dict) -> dict:
     """group -> {stage, date, tech, lit} for the pending (dateless) stage.
 

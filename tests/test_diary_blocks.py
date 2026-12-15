@@ -9,7 +9,8 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
     if entry not in sys.path:
         sys.path.insert(0, entry)
 
-from replay.diary_blocks import MARKER, diary_chunk, walk_blocks
+from replay.diary_blocks import (MARKER, diary_chunk, read_diary_chunk,
+                                 walk_blocks, write_diary_chunk)
 
 
 class DiaryBlocksTest(unittest.TestCase):
@@ -34,6 +35,29 @@ class DiaryBlocksTest(unittest.TestCase):
         words = struct.unpack('<%di' % (len(chunk) // 4), chunk)
         for block in self.walk['blocks']:
             self.assertEqual(words[block['offset']], MARKER)
+
+    def test_native_framing_roundtrip(self):
+        # FUN_140588c8/FUN_14058768 framing is EOF-exact and the
+        # writer reproduces both packaged chunks byte-identically.
+        for slot in (0, 1):
+            chunk = diary_chunk(slot)
+            parsed = read_diary_chunk(chunk)
+            self.assertEqual(write_diary_chunk(parsed['groups'],
+                                               parsed['records']), chunk)
+        slot1 = read_diary_chunk(diary_chunk(1))
+        self.assertEqual(len(slot1['groups']), 42)
+        self.assertEqual(slot1['records'], [])
+
+    def test_native_framing_synthetic_and_refusals(self):
+        rec = tuple(range(22))
+        blob = write_diary_chunk([[rec, rec]], [rec])
+        parsed = read_diary_chunk(blob)
+        self.assertEqual(parsed['groups'], [[rec, rec]])
+        self.assertEqual(parsed['records'], [rec])
+        with self.assertRaises(ValueError):
+            read_diary_chunk(blob[:-4])
+        with self.assertRaises(ValueError):
+            write_diary_chunk([[tuple(range(21))]], [])
 
     def test_slot0_single_entry(self):
         walk = walk_blocks(diary_chunk(0))
