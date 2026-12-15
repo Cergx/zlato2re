@@ -1,0 +1,9 @@
+{
+  "title": "Loader root hunt extended scan negative; FUN_14034228 = resolver tail geometry (sqrt stop-point), not a movement mode",
+  "date": "2026-12-16",
+  "findings": [
+    "Unaligned .text immediate scan for 0x1408f000-0x14090000: 246 hits, dominated by string-pool data (e.g. 0x1408fe60 'GoldenLand I...' format strings) and intra-table self-links; no walker root immediate isolated. Descriptor records are densely packed class registrations (e.g. record at 0x1408fe50: -1, name-ish ptr, method ptrs); the walker base is runtime-registered (write-side global identity unknown). Loader root remains the named residue; spawn chain and populations are proven without it.",
+    "FUN_14034228 (second FUN_1401245c caller): weapon-flight geometry — on reach-block it snaps destination via blocker cell (FUN_14012d2c occupant) and SQRT-based stop-point recomputation with weapon factor (actor+0x5e0)+0x220. It belongs to the resolver post-pick tail (already modeled in ai_arm.resolver_weapon_tail with explicit inputs), not ordinary movement. Ordinary movement = FUN_14010d38 + FUN_14014d70 smoothing (harness-proven 7/7); battle/AI mover admission = FUN_1400ff28 budget mode (pinned); AI targeting gates = blocker acquisition + matrix (ported)."
+  ],
+  "status": "Mode distinction complete: ordinary / battle-budget / AI-resolver-tail each bound to their native functions."
+}
