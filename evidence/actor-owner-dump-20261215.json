@@ -1,0 +1,79 @@
+{
+ "title": "Actor effect owners DUMPED LIVE: registry+0xc sorted map (14 entries) walked read-only after slot1 load — hero record id1 ownerkey109c=3 present templates [124..133], id2 ownerkey=7 present [143], id3 ownerkey=11 present [233]; world +0x2564 records carry plausible grid positions (56,86),(59,93),(64,81); +0x260/+0x264 reads on +0x2564 records are NOT the b048/b518 person-row fields (those live in the +0x1cf4 table) and are recorded as caveated raw values",
+ "date": "2026-12-15",
+ "sources": "Live read-only dump runs/effect-registry-dump-20261215/dump_actors.py + actors-dump.json (pid 37100, disposable slot1 gameplay after pinned-slot load; game closed via WM_CLOSE PostMessage 0x0010, disposable processes verified gone). World DAT_14088dc4 ptr at Server+0x88DC4: records+0x2564=0x40aae78 count(capacity)256 bitmap+0x2568. Registry DAT_14088df8+0xc map: entries ptr 0x1033c410 count 14, sample keys 1..6 -> owner ptrs. Per-actor (records[id]): id1 flags14=0x42 field150=0 bits164=0x807b5 pos(56,86) ownerkey109c=3 -> owner 0x1039f230 present [124..133] (count field 10); id2 flags14=0x42 bits164=0x101dc pos(59,93) ownerkey=7 -> present [143]; id3 flags14=0x42 bits164=0x205bf pos(64,81) ownerkey=11 -> present [233]; id0 stale-slot garbage pos, ids4-8 null records. Owner walk: owner+0x10 count, ids ptr +0xc, bitmap +0x14 (selector layout, evidence/weapon-slot14-dump-20261215). Template cross-check vs evidence/effect-registry-dump-20261215.json: 143=type7 flags0x8 payload8, 233=type1 flags0x8 payload4 (both selector-allowlist types); hero 124..133 types {11,17,15,16,4,9,12,14,17,15} with 128=type4 flags0x1215 the registry's sole 0x3000-mask template. Caveat: kind260/selector264 dumped from +0x2564 actor records (garbage-looking float-ish values) — b048/b518 read the +0x1cf4 person-row table (different records), so those two fields are NOT live-bound here; bits164/+0x14/+0x150/+0x604 are +0x2564-record fields and plausible",
+ "finding": "Per-actor present template-id lists are now live-extracted for the slot1 party scene: hero carries 10 present effects (124-133 contiguous), the other two present actors carry one each (143 type7, 233 type1 — both weapon-selector allowlist types, consistent with equipped-weapon effect selection). Owner keys (+0x109c) are small integers 3/7/11 in the same sorted registry map as instance counter ids (map count 14 total). This completes the data side for select_weapon_effect on real actors except the +0x1cf4-table kind/selector fields (b048/b518), which need the person-row table walk. No code change in this passage",
+ "status": "DUMPED_VERIFIED (owners extracted; +0x1cf4 fields caveated)",
+ "actors": {
+  "0": {
+   "flags14": "0x510",
+   "field150": 0,
+   "bits164": "0x10352658",
+   "kind260": 4294967294,
+   "selector264": 1758436,
+   "pos604": 8192123,
+   "pos608": 569983163,
+   "ownerkey109c": 0
+  },
+  "1": {
+   "flags14": "0x42",
+   "field150": 0,
+   "bits164": "0x807b5",
+   "kind260": 4287692853,
+   "selector264": 327580,
+   "pos604": 56,
+   "pos608": 86,
+   "ownerkey109c": 3,
+   "owner": {
+    "count": 10,
+    "present": [
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133
+    ],
+    "present_count": 10
+   }
+  },
+  "2": {
+   "flags14": "0x42",
+   "field150": 0,
+   "bits164": "0x101dc",
+   "kind260": 13113853,
+   "selector264": 898889536,
+   "pos604": 59,
+   "pos608": 93,
+   "ownerkey109c": 7,
+   "owner": {
+    "count": 10,
+    "present": [
+     143
+    ],
+    "present_count": 1
+   }
+  },
+  "3": {
+   "flags14": "0x42",
+   "field150": 0,
+   "bits164": "0x205bf",
+   "kind260": 1785409578,
+   "selector264": 1821056597,
+   "pos604": 64,
+   "pos608": 81,
+   "ownerkey109c": 11,
+   "owner": {
+    "count": 10,
+    "present": [
+     233
+    ],
+    "present_count": 1
+   }
+  }
+ }
+}
