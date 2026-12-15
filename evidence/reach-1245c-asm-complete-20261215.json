@@ -1,0 +1,13 @@
+{
+  "title": "FUN_1401245c asm verification COMPLETE: all 8 branches match reach_clear port",
+  "date": "2026-12-15",
+  "addendum_to": "evidence/reach-1245c-asm-verification-20261215.json",
+  "findings": [
+    "(dx<0,dy>=0,x) site 14012637: FLD slope; FSUBR acc -> acc-=slope; minor FILD y1 + FADD acc. Matches port (acc_sub, minor_sub=False).",
+    "(dx<0,dy>=0,y) site 140126de: acc_new=slope+acc via FXCH/FADD/FST; minor=x+acc via FADDP. Matches port.",
+    "(dx<0,dy<0,x) site 1401278f: acc+=slope; minor = FILD y1; FSUB acc -> y-acc. Matches port (minor_sub=True).",
+    "(dx<0,dy<0,y) site 1401282f: acc_new=slope+acc; minor = x1-acc_new via FSUBP. Matches port.",
+    "Combined with the dx>=0 half (entry dispatch + sites 140124eb/14012580/140128e9/14012994), all 8 quadrant branches of FUN_1401245c are asm-verified against replay/los.reach_clear. No port change required."
+  ],
+  "status": "CLOSED (asm-exact)."
+}
