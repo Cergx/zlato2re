@@ -1,0 +1,7 @@
+{
+  "title": "Walk edge l10_2 -> tg_exit_L10_1.scr -> l10_1 admitted (78 admitted). Destination l10_1 has no registered merchant, so the pin is reachability-only: test_walk_edge_l4_l9_sub.test_terminal_drives_l10_loopback drives exit-go tg_exit_L10_2 then tg_exit_L10_1 from anchor l10_1 (210,125) asserting final identity level l10_1 with zero refusals (probe confirmed both exit-go and exit-select routes; exit-go chosen). Remaining in-universe gap: 5 edges, all into merchant-empty levels (l10_5->l10_1, rl_24->l10_1, l14_1->l41, l41->rl_40, rl_40->rl_24) — each admittable with the same reachability-only pattern when a consumer needs the route, none purchase-pinnable",
+  "date": "2026-12-15",
+  "sources": "Code: replay/placed_terminal.py WALK_EDGE_DESTINATIONS +1; tests/test_walk_edge_l4_l9_sub.py supported assert + loopback drive test (3 tests OK); floor 2->3; representative point [0,2450] via travel.native_trigger_domain (exit-select route also probed working). Census context evidence/walk-edge-l10_1-l10_2-20261215.json",
+  "finding": "Purchase-pinnable reciprocal admissions are now exhausted (all 9 in-universe gap edges with merchant destinations admitted across this session: l10_1->l10_2, l9_3->l9_2, l9_2->l9_1, l10_2->l10_1). The remaining 5 merchant-empty edges can be admitted on demand with reachability pins; no standing consumer requires them today (chains already route around via admitted hubs).",
+  "status": "EDGE ADMITTED + PINNED (78 admitted)"
+}

@@ -5,6 +5,8 @@ l4_2_1/l4_2_3 stored goals are lattice-unreachable; trigger domains
 l9_2_3/l9_3 stored goals drive directly; their trigger domains raise
 (palette colour absent) so no active fallback exists. l9_2_1 (no route,
 no domain) and l9_2_4 (goal centre blocked, no domain) stay excluded.
+The l10_2 -> l10_1 reciprocal (admitted 2026-12-15, merchant-empty
+destination pinned by reachability only) drives here too.
 """
 import json
 import os
@@ -51,6 +53,14 @@ class WalkEdgeL4L9SubTest(unittest.TestCase):
         # l9_2_1 admitted with the walk-breadth session (P174 pin);
         # l9_2_4 remains unsupported.
         self.assertFalse(walk_target_supported('l9_2', 'tg_exit_L9_2_4.scr', 'l9_2_4'))
+        self.assertTrue(walk_target_supported('l10_2', 'tg_exit_L10_1.scr', 'l10_1'))
+
+    def test_terminal_drives_l10_loopback(self):
+        # Reachability-only pin (l10_1 has no registered merchant):
+        # anchor l10_1 -> tg_exit_L10_2 -> tg_exit_L10_1 exit-go.
+        self.assertEqual(
+            drive('l10_1', 210, 125,
+                  ['tg_exit_L10_2.scr', 'tg_exit_L10_1.scr'])[-1], 'l10_1')
 
     def test_terminal_drives_each_sublevel(self):
         cases = (
