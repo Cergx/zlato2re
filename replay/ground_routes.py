@@ -20,9 +20,6 @@ class UnsupportedRoute(ValueError):
 
 
 class NativeRouteWorld:
-    NEIGHBORS = ((1, 0, 10), (-1, 0, 10), (0, 1, 10), (0, -1, 10),
-                 (1, -1, 14), (1, 1, 14), (-1, -1, 14), (-1, 1, 14))
-
     def __init__(self, data, frozen_data=None, native_data=None):
         if frozen_data is not None and native_data is not None:
             raise ValueError('choose frozen or captured native occupancy, not both')
@@ -261,12 +258,6 @@ class NativeRouteWorld:
                 return False
         return True
 
-    @staticmethod
-    def _priority(cell, destination, cost):
-        dx, dy = (abs(a - b) for a, b in zip(cell, destination))
-        # 0.375 is the mapped 1408C500/504 float, not octile distance.
-        return cost + int(max(dx, dy) + _float32(min(dx, dy) * 0.375)) * 12
-
     def plan(self, start, destination, conservative=False):
         if start == destination:
             # A route from a cell to itself has no waypoint to walk: the
@@ -278,66 +269,63 @@ class NativeRouteWorld:
             return None
         if conservative and (destination[0] > start[0] or destination[1] > start[1]):
             raise UnsupportedRoute('replanning outside recovered southwest/axis slice')
-        parents = {}
-        costs = {start: 0}
-        closed = set()
-        queue = []
-        priorities = {}
-        current = start
-        while current != destination:
-            closed.add(current)
-            for dx, dy, edge_cost in self.NEIGHBORS:
-                cell = current[0] + dx, current[1] + dy
-                if cell in closed or not self.clear(cell):
-                    continue
-                cost = costs[current] + edge_cost
-                priority = self._priority(cell, destination, cost)
-                if cell in costs:
-                    if priority >= priorities[cell]:
-                        continue
-                    costs[cell] = cost
-                    parents[cell] = current
-                    priorities[cell] = priority
-                    index = queue.index(cell)
-                    # Native decrease-key keeps an improved head or tail in
-                    # place. Other nodes move AFTER the backward-scan stop.
-                    if 0 < index < len(queue) - 1:
-                        stop = index - 1
-                        while stop > 0 and priority < priorities[queue[stop]]:
-                            stop -= 1
-                        queue.pop(index)
-                        queue.insert(stop + 1, cell)
-                    continue
-                costs[cell] = cost
-                parents[cell] = current
-                priorities[cell] = priority
-                index = len(queue)
-                while index and priority < priorities[queue[index - 1]]:
-                    index -= 1
-                queue.insert(index, cell)  # Equal priorities retain insertion order.
-            if not queue:
-                return None
-            current = queue.pop(0)
-        reverse = [destination]
-        while reverse[-1] != start:
-            reverse.append(parents[reverse[-1]])
-        origin = start
-        route = []
-        while origin != destination:
-            for candidate in reverse:
-                if candidate == origin:
-                    raise UnsupportedRoute('native compression cannot advance in supported slice')
-                if self.visible(origin, candidate, conservative):
-                    route.append(candidate)
-                    origin = candidate
-                    break
-            else:
-                raise UnsupportedRoute('native compression cannot advance in supported slice')
-            if len(route) > 110:
-                raise UnsupportedRoute('native fixed route buffer capacity exceeded')
+        # Native twin FUN_14010d38 over this world's bound inputs
+        # (fixture-arbitrated exact on all four captured detour
+        # buffers, 2026-12-15): occupancy grid with the controlled
+        # actor's own footprint cells cleared (FUN_14020c08/12d00),
+        # collision = terrain-bitfield cells plus outside-patch
+        # unknowns (port evidence bound), pair+0x20 admitted occupant
+        # = first occupant at the destination footprint
+        # (FUN_14020d88), footprint = template offsets, LOS =
+        # FUN_14014d70 (los_clear) or the conservative visible slice.
+        import sys
+        _root = str(Path(__file__).resolve().parents[1])
+        if _root not in sys.path:
+            sys.path.insert(0, _root)
+        from replay.los import los_clear
+        from replay.pathfind import find_path_to_dest
+        width, height = self.dimensions
+        footprint = list(self.footprint) if self.footprint else [(0, 0)]
+        occ = [-1] * (width * height)
+        for (x, y), eid in self.occupancy.items():
+            if eid != self.ignored_entity_id and 0 <= x < width and 0 <= y < height:
+                occ[y * width + x] = eid
+        admitted = -1
+        for dx, dy in footprint:
+            px, py = destination[0] + dx, destination[1] + dy
+            if (0 <= px < width and 0 <= py < height
+                    and occ[py * width + px] != -1):
+                admitted = occ[py * width + px]
+                break
+
+        def collision(x, y):
+            return not self.known((x, y)) or (x, y) in self.terrain
+
+        if conservative:
+            def los(a, b):
+                return a == b or self.visible(a, b, True)
+        else:
+            def los(a, b):
+                return a == b or los_clear(
+                    a, b, width=width, height=height, pass_grid=occ,
+                    collision=collision, mgr_w=width, mgr_h=height,
+                    footprint=footprint, blocked_id=admitted)
+
+        try:
+            found, smoothed, _raw = find_path_to_dest(
+                width, height, occ, collision, width, height,
+                start, destination, footprint, blocked_id=admitted, los=los)
+        except UnsupportedRoute:
+            raise
+        except ValueError as exc:
+            raise UnsupportedRoute(str(exc)) from exc
+        if not found:
+            return None
+        if len(smoothed) > 110:
+            raise UnsupportedRoute('native fixed route buffer capacity exceeded')
         # 10D38 writes its final destination without incrementing the count;
         # 20444 treats that count as the last index. Preserve the duplicate.
-        return route + [destination]
+        return smoothed + [destination]
 
     def plan_bounded(self, start, destination):
         """Use the native planner only within independently backed slices.
