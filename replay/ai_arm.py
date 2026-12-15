@@ -389,3 +389,73 @@ def tick_override_with_path(ap: int, dest, cur, width, height, pass_grid,
         width, height, pass_grid, collision, mgr_w, mgr_h,
         cur, dest, footprint, blocked_id=blocked_id, budget=budget)
     return tick_override(ap, dest, found)
+
+
+# --- Weapon branch + post-pick tail (FUN_14019b84 middle/tail) ---
+
+RESOLVER_MOVE_COEF = -0.5  # _DAT_1408e5a4 (bytes 00 00 00 bf), file-read
+RESOLVER_CAST_P_MIN = 0.5  # _DAT_1408e5b0 (bytes 00 00 00 3f), file-read
+
+
+def resolver_weapon_branch(*, flagged20, dist, weapon_range, ap, ap_cost,
+                           masks, rng, roll08_ok=None, reach_ok=None,
+                           gate_ok=None):
+    """FUN_14019b84 weapon-branch mask decision (pre-tail).
+
+    Not flagged20 (actor+0x678 & 0x20 clear): uniform RNG pick.
+    Flagged: in range (dist-3 <= weapon_range) picks directly;
+    otherwise AP below the weapon cost (FUN_1400a014) ends the turn;
+    a failed 0.8 roll (FUN_14006288(0.8)), reach check
+    (FUN_14034ae8) or matrix gate (FUN_140197c8) flees
+    (FUN_1401d690); an empty mask list moves toward the target
+    (FUN_1401d50c param 6); else pick. Returns ('pick', mask) /
+    ('flee', None) / ('move_only', 6) / ('end_turn', 0); the three
+    gate results are explicit caller inputs.
+    """
+    if not flagged20:
+        return ('pick', rng_weapon_pick(masks, rng)[1])
+    if masks and dist - 3 <= weapon_range:
+        return ('pick', rng_weapon_pick(masks, rng)[1])
+    if ap < ap_cost:
+        return ('end_turn', 0)
+    if not roll08_ok or not reach_ok or not gate_ok:
+        return ('flee', None)
+    if not masks:
+        return ('move_only', 6)
+    return ('pick', rng_weapon_pick(masks, rng)[1])
+
+
+def resolver_weapon_tail(*, ap, ap_cost, weapon_range, dist, path_cost,
+                         path_found):
+    """FUN_14019b84 post-pick AP gate (after fallback retargets).
+
+    No path (FUN_14021754 -1 after fallbacks): end turn, AP 0.
+    In range (weapon_range >= dist): move cost 0. Out of range:
+    move = ROUND(weapon_range * -0.5f + path_cost) via
+    _round0619c. Affordable (ap_cost + move <= ap): execute
+    (FUN_1401d598). Else out of range moves toward the target
+    (FUN_1401d50c with weapon_range); in-range-but-unaffordable
+    ends the turn with AP 0.
+    """
+    if not path_found:
+        return {'action': 'end_turn', 'ap_after': 0}
+    move = 0 if weapon_range >= dist else _round0619c(
+        _f32(weapon_range) * RESOLVER_MOVE_COEF + path_cost)
+    if ap_cost + move <= ap:
+        return {'action': 'execute', 'ap_after': ap, 'move_cost': move}
+    if weapon_range < dist:
+        return {'action': 'move_only', 'ap_after': ap,
+                'range': weapon_range}
+    return {'action': 'end_turn', 'ap_after': 0}
+
+
+def resolver_cast_exhausted(*, already_cast, silenced, spell_count,
+                            cooldown_p, picker_found):
+    """FUN_14019b84 middle tail: an already-cast actor whose second
+    cast attempt finds no spell (FUN_1401a878 picker -1) at
+    cooldown p >= _DAT_1408e5b0 (0.5f) ends the turn; the caller
+    zeroes +0x1504. silenced/spell_count mirror the native guards.
+    """
+    return bool(already_cast and not silenced and spell_count
+                and cooldown_p >= RESOLVER_CAST_P_MIN
+                and not picker_found)

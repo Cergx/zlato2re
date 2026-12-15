@@ -22,7 +22,9 @@ from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_FLEE,
                            octile_range_distance, pick_cast_spell,
                            resolve_enemy_cast, rng_weapon_pick,
                            pick_hate_destination, spell_dangerous,
-                           tick_override, tick_override_with_path)
+                           resolver_cast_exhausted, resolver_weapon_branch,
+                           resolver_weapon_tail, tick_override,
+                           tick_override_with_path)
 from replay.combat_sim import presentation_events, simulate_battle
 
 
@@ -221,6 +223,85 @@ class CastArmTest(unittest.TestCase):
         rng = random.Random(0)
         self.assertEqual([chance_roll(0.5, rng) for _ in range(3)],
                          [False, False, True])
+
+    def test_resolver_weapon_branch_flagged20(self):
+        # FUN_14019b84: unflagged always picks; flagged picks in
+        # range (dist-3<=range) without gate inputs; far + AP<cost
+        # ends turn; failed 0.8/reach/gate flees; empty masks (after
+        # AP+gate checks) move_only 6.
+        masks = [MASK_MELEE, MASK_RANGED]
+        kind, mask = resolver_weapon_branch(
+            flagged20=False, dist=99, weapon_range=1, ap=0, ap_cost=9,
+            masks=masks, rng=random.Random(3))
+        self.assertEqual(kind, 'pick')
+        self.assertIn(mask, masks)
+        kind, mask = resolver_weapon_branch(
+            flagged20=True, dist=8, weapon_range=5, ap=0, ap_cost=9,
+            masks=masks, rng=random.Random(3))
+        self.assertEqual(kind, 'pick')  # 8-3<=5 in range, AP ignored
+        self.assertEqual(
+            resolver_weapon_branch(
+                flagged20=True, dist=20, weapon_range=5, ap=4, ap_cost=9,
+                masks=masks, rng=random.Random(3)),
+            ('end_turn', 0))
+        for gates in (dict(roll08_ok=False, reach_ok=True, gate_ok=True),
+                      dict(roll08_ok=True, reach_ok=False, gate_ok=True),
+                      dict(roll08_ok=True, reach_ok=True, gate_ok=False)):
+            self.assertEqual(
+                resolver_weapon_branch(
+                    flagged20=True, dist=20, weapon_range=5, ap=30,
+                    ap_cost=9, masks=masks, rng=random.Random(3), **gates),
+                ('flee', None))
+        self.assertEqual(
+            resolver_weapon_branch(
+                flagged20=True, dist=20, weapon_range=5, ap=30, ap_cost=9,
+                masks=[], rng=random.Random(3), roll08_ok=True,
+                reach_ok=True, gate_ok=True),
+            ('move_only', 6))
+        kind, mask = resolver_weapon_branch(
+            flagged20=True, dist=20, weapon_range=5, ap=30, ap_cost=9,
+            masks=masks, rng=random.Random(3), roll08_ok=True,
+            reach_ok=True, gate_ok=True)
+        self.assertEqual(kind, 'pick')
+
+    def test_resolver_weapon_tail_and_cast_exhausted(self):
+        # Tail: no path -> end turn AP0; in-range execute move 0;
+        # out-of-range move = ROUND(range*-0.5 + path) = 15 for
+        # range 10 path 20; unaffordable out-of-range moves only;
+        # in-range unaffordable ends turn.
+        self.assertEqual(
+            resolver_weapon_tail(ap=30, ap_cost=5, weapon_range=10,
+                                 dist=3, path_cost=20, path_found=False),
+            {'action': 'end_turn', 'ap_after': 0})
+        self.assertEqual(
+            resolver_weapon_tail(ap=30, ap_cost=5, weapon_range=10,
+                                 dist=3, path_cost=20, path_found=True),
+            {'action': 'execute', 'ap_after': 30, 'move_cost': 0})
+        self.assertEqual(
+            resolver_weapon_tail(ap=30, ap_cost=5, weapon_range=10,
+                                 dist=25, path_cost=20, path_found=True),
+            {'action': 'execute', 'ap_after': 30, 'move_cost': 15})
+        self.assertEqual(
+            resolver_weapon_tail(ap=10, ap_cost=5, weapon_range=10,
+                                 dist=25, path_cost=20, path_found=True),
+            {'action': 'move_only', 'ap_after': 10, 'range': 10})
+        self.assertEqual(
+            resolver_weapon_tail(ap=3, ap_cost=5, weapon_range=10,
+                                 dist=3, path_cost=20, path_found=True),
+            {'action': 'end_turn', 'ap_after': 0})
+        # Cast tail: already-cast + p>=0.5 + picker miss -> AP0.
+        self.assertTrue(resolver_cast_exhausted(
+            already_cast=True, silenced=False, spell_count=2,
+            cooldown_p=0.5, picker_found=False))
+        self.assertFalse(resolver_cast_exhausted(
+            already_cast=True, silenced=False, spell_count=2,
+            cooldown_p=0.49, picker_found=False))
+        self.assertFalse(resolver_cast_exhausted(
+            already_cast=False, silenced=False, spell_count=2,
+            cooldown_p=0.9, picker_found=False))
+        self.assertFalse(resolver_cast_exhausted(
+            already_cast=True, silenced=True, spell_count=2,
+            cooldown_p=0.9, picker_found=False))
 
     def test_cast_gate_truth_table(self):
         self.assertTrue(cast_gate(1, False, True))
