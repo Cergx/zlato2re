@@ -45,8 +45,10 @@ SUB_X, SUB_Y = 24, 18
 PERSON_UNIT = (12, 9)
 
 # Native hero footprint (pairStruct template list, RL_5 live): 3x3 cells
-# around the control cell. Admission is per-cell (center + footprint),
-# not sprite-box. See ffd4 cand0 + occupancy bits in evidence.
+# around the control cell. Collision is tested on the CONTROL cell only;
+# footprint cells are tested against occupancy (pass_grid), not collision
+# (pathfind._expand_round). Kept for occupancy consumers; walk Player
+# admission is center-cell (see Player._blocked_native).
 HERO_FOOTPRINT = tuple((dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1))
 DRAW_PERSONS = True
 # Back-to-front compositing by feet row. STRONG_INFERENCE, not native proof:
@@ -253,16 +255,17 @@ class Player:
         self.native = native
 
     def _blocked_native(self, x, y):
+        # Native admission (FUN_140100d8 twin, pathfind._expand_round):
+        # the CONTROL cell (cand0) is tested against the collision
+        # bitfield; footprint cells are tested against OCCUPANCY only
+        # (pass_grid), never against collision. Walk Player carries no
+        # occupancy grid (same scope as the void-mask contract), so
+        # footprint cells impose no constraint here.
         cx, cy = x // PERSON_UNIT[0], y // PERSON_UNIT[1]
         doors = getattr(self.scene, 'door_layer', None)
-        for dx, dy in HERO_FOOTPRINT:
-            X, Y = cx + dx, cy + dy
-            if doors is not None:
-                if doors.blocked(X, Y):
-                    return True
-            elif self.scene.cell_blocked(X, Y):
-                return True
-        return False
+        if doors is not None:
+            return doors.blocked(cx, cy)
+        return self.scene.cell_blocked(cx, cy)
 
     def blocked(self, x, y):
         if self.native:
@@ -294,12 +297,18 @@ class Player:
         return False
 
     def step(self, dx, dy):
-        """Move one step, axis by axis, refusing out-of-frame positions."""
+        """Move one step, axis by axis, refusing out-of-frame positions.
+
+        Native mode steps cell-aligned (PERSON_UNIT), matching the
+        native cell-grid executor; intermediate unaligned px samples
+        would test footprint sets the native mover never occupies.
+        """
+        sx, sy = PERSON_UNIT if self.native else (self.STEP, self.STEP)
         moved = []
         for ax, ay in ((dx, 0), (0, dy)):
             if not ax and not ay:
                 continue
-            nx, ny = self.x + ax * self.STEP, self.y + ay * self.STEP
+            nx, ny = self.x + ax * sx, self.y + ay * sy
             if not self.blocked(nx, ny):
                 self.x, self.y = nx, ny
                 moved.append((self.x, self.y))

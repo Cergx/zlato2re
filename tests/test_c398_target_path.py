@@ -30,9 +30,11 @@ class TestC398TargetPath(unittest.TestCase):
         self.assertEqual(len(result['path']), result['steps'] + 1)
         self.assertEqual(tuple(result['path'][0]), (294, 1390))
         self.assertLess(result['visited'], 65536)
-        step = scene_render.Player.STEP
+        # Native cell-aligned steps: each move is exactly one
+        # PERSON_UNIT cell step (12 px x / 9 px y), axis-aligned.
         for (x0, y0), (x1, y1) in zip(result['path'], result['path'][1:]):
-            self.assertEqual(abs(x1 - x0) + abs(y1 - y0), step)
+            self.assertIn(abs(x1 - x0) + abs(y1 - y0),
+                          scene_render.PERSON_UNIT)
         # Final point is within the port REACH of the named target, not an
         # unrelated placement or a hand-picked anchor.
         last = result['path'][-1]

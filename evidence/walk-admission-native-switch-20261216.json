@@ -1,0 +1,11 @@
+{
+  "title": "walk_admission switched to native Player; admission model corrected to center-cell collision (footprint vs occupancy only)",
+  "date": "2026-12-16",
+  "findings": [
+    "First native attempt (footprint cells vs collision) made l32_target_path UNREACHABLE: pathfind._expand_round tests collision on cand0 (control cell) only and footprint cells against pass_grid occupancy. Player._blocked_native now mirrors that: center cell vs door_layer/cell_blocked; footprint imposes no walk constraint (no occupancy grid in walk Player, same scope as void contract).",
+    "Native search steps are cell-aligned PERSON_UNIT (12x9); _search/_search_path use (sx,sy) by player.native. 4-dir connectivity suffices under the correct model (l3_2 visited 7007).",
+    "walk_admission Player sites (entry rows, l32/l33 target paths) now native=True. test_c398_target_path step pin updated to cell-step geometry (behavior change, verified PACKAGED + exact entry/target pins unchanged).",
+    "Targeted: test_c398_target_path 3 OK, test_c413_ordinary_walk_p333 1 OK, test_door_layer 8 OK."
+  ],
+  "remaining": "placed_terminal/placed_session prepared-Player sites still void-mask; switching them + checkpoint fixture re-verification is the next slice. travel.py entry sites likewise pending."
+}

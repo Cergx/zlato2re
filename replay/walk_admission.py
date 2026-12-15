@@ -58,7 +58,9 @@ def _goal(rows, speaker_id):
 
 def _search(player, goal):
     """(reachable, steps, visited, limit) for one accepted start."""
-    from scene_render import Player
+    from scene_render import PERSON_UNIT, Player
+    sx, sy = PERSON_UNIT if player.native else (Player.STEP, Player.STEP)
+    dirs = (0, -1), (1, 0), (0, 1), (-1, 0)
     start = (player.x, player.y)
     if player.blocked(*start):
         return False, None, 0, False
@@ -70,8 +72,8 @@ def _search(player, goal):
     end = None
     while queue:
         x, y = queue.popleft()
-        for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
-            nxt = (x + dx * Player.STEP, y + dy * Player.STEP)
+        for dx, dy in dirs:
+            nxt = (x + dx * sx, y + dy * sy)
             if nxt in parent:
                 continue
             if len(parent) >= SEARCH_LIMIT:
@@ -123,7 +125,8 @@ def _entry_rows(levels_pak, scripts_pak, level, speaker, origin):
             continue
         record.update(x=entry.x, y=entry.y, direction=entry.direction)
         player = Player(scene, entry.x * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
-                        entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
+                        entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2,
+                        native=True)
         if player.blocked(player.x, player.y):
             record.update(status='ENTRY_BLOCKED')
             out.append(record)
@@ -173,7 +176,9 @@ L32_ENTRY_TRIPLE = (24, 154, 7)
 
 def _search_path(player, goal):
     """One bounded ordinary path to `goal`, or an explicit refusal record."""
-    from scene_render import Player
+    from scene_render import PERSON_UNIT, Player
+    sx, sy = PERSON_UNIT if player.native else (Player.STEP, Player.STEP)
+    dirs = (0, -1), (1, 0), (0, 1), (-1, 0)
     start = (player.x, player.y)
     if player.blocked(*start):
         return {'status': 'BLOCKED_START', 'steps': None,
@@ -187,8 +192,8 @@ def _search_path(player, goal):
     limit = False
     while queue:
         x, y = queue.popleft()
-        for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
-            nxt = (x + dx * Player.STEP, y + dy * Player.STEP)
+        for dx, dy in dirs:
+            nxt = (x + dx * sx, y + dy * sy)
             if nxt in parent:
                 continue
             if len(parent) >= SEARCH_LIMIT:
@@ -239,7 +244,8 @@ def l32_target_path(levels_pak, target=L32_TARGET):
         return {'status': 'WRONG_ENTRY', 'path': []}
     scene = load_scene(levels_pak, 'l3_2', levels_pak)
     player = Player(scene, entry.x * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
-                    entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
+                    entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2,
+                    native=True)
     result = _search_path(player, _goal(rows, target))
     result.update({'target': target, 'position': list(matches[0][1]),
                    'entry': list(L32_ENTRY_TRIPLE),
@@ -259,7 +265,7 @@ def l32_target_path_from_current(levels_pak, start_px, target=L32_TARGET):
                 'matches': len(matches), 'path': []}
     start = (int(start_px[0]), int(start_px[1]))
     scene = load_scene(levels_pak, 'l3_2', levels_pak)
-    player = Player(scene, *start)
+    player = Player(scene, *start, native=True)
     result = _search_path(player, _goal(rows, target))
     result.update({'target': target, 'position': list(matches[0][1]),
                    'start': list(start)})
@@ -279,7 +285,8 @@ def l33_target_path_from_current(levels_pak, start_px, target=L33_TARGET):
         return {'status': 'UNKNOWN_TARGET', 'target': target,
                 'matches': len(matches), 'path': []}
     start = (int(start_px[0]), int(start_px[1]))
-    player = Player(load_scene(levels_pak, 'l3_3', levels_pak), *start)
+    player = Player(load_scene(levels_pak, 'l3_3', levels_pak), *start,
+                    native=True)
     result = _search_path(player, _goal(rows, target))
     result.update({'target': target, 'position': list(matches[0][1]),
                    'start': list(start)})
