@@ -56,24 +56,26 @@ Legend: **C** confirmed vs original · **P** partial/approximate ·
 ## Roadmap (priority order)
 
 P0 — decisions/discovery with unblocking value:
-1. **Native draw capture** (0x100 P/crit/def draws): needs a *new* task
-   budget + hostile-Ilon scene (slot1 loads Ilon as companion; retaliation
-   requires drive.observe_strike_capture provoke flow). Criterion: one
-   same-call trace with sampled draws replacing boundary draws in
-   alt100 fixtures. Alternative accepted outcome: formally close as
-   permanently boundary-drawn (stages already verified vs outcomes).
-2. **Magic casting mechanics**: map one spell end-to-end (cast → effect →
-   LIFE/ENERGY/pool writes) from spellbook entries. Criterion: staged
-   function + live or fixture verification of one cast.
+1. **Native draw capture** (0x100 P/crit/def draws): FORMALLY CLOSED
+   2026-12-15 by the accepted alternative (ebd7d8364a): every draw site
+   in the 0x100 chain is an explicit input to the ported stages, no PRNG
+   runs between boundary and break, p_roll fail-closed; stage arithmetic
+   verified vs live outcomes (25/42 dmg). Reopen only with a same-call
+   trace carrying native draw values under a new task budget.
+2. **Magic casting mechanics**: PARTIALLY CLOSED 2026-12-15 — player
+   cast EP/AP debit bound live (FUN_140265b4; s54/s55 data-WP) and
+   poison tick ported with live trajectory (attempt71); remaining:
+   full spellbook cast→effect→pool-write chain per spell entry.
 3. **Level-up training port** (FUN_1400aabc family): port when a consumer
    (progression UI or save editor training) is scoped. Criterion: exact
    cost-curve tests vs decompiled loops + asm spot-checks.
 
 P1 — correctness tails:
-4. AC / physical-resist native getters (vtable-method hunt outside the
-   d3xx–d6xx clusters) or formal acceptance of empirical fits.
-5. Crit deviation field (slot2–5): client sheet getter or runtime slice
-   field; core scan already negative.
+4. AC / physical-resist native getters: CLOSED 2026-12-15 — native
+   getters FUN_1201f7a0 (AC) / FUN_1201d244 (resist) ported in hero_card
+   with structural proofs; empirical fits retired.
+5. Crit deviation field (slot2–5): crit getter FUN_1201e384 ported;
+   per-slot deviation field semantics remain unbound (core scan negative).
 6. placed_terminal subprocess perf: CLOSED by measurement 2026-12-13
    (suite 84.8s < 120s target, commit 551386ef3). The 496s figure once
    cited here was unattributed at birth (audit a7f6b2e2c names no
