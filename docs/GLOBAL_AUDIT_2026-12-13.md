@@ -74,8 +74,11 @@ P1 — correctness tails:
    d3xx–d6xx clusters) or formal acceptance of empirical fits.
 5. Crit deviation field (slot2–5): client sheet getter or runtime slice
    field; core scan already negative.
-6. placed_terminal subprocess perf: shared Pak data across children
-   (digest-keyed temp cache) — 496s → target <120s.
+6. placed_terminal subprocess perf: CLOSED by measurement 2026-12-13
+   (suite 84.8s < 120s target, commit 551386ef3). The 496s figure once
+   cited here was unattributed at birth (audit a7f6b2e2c names no
+   producing run; correction ff485508d7). Dec15 suite: 62.4s after
+   walk_sdb/producer_rows memoization (8a6e014d3a). Do not cite 496s.
 
 P2 — breadth business-as-usual:
 7. Per-edge walk admissions, merchant template qualifications, sublevel

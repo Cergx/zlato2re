@@ -3,7 +3,7 @@ exact port used by the FUN_14010d38 twin smoothing (this+0x4c==0
 branch; los_clear_alt ports FUN_14012d4c else-branch).
 
 Structure recovered from the full decompile (runs/pathfind-port-
-20261216/q37) with PE-verified constants (slope numerator 1.0f at
+20261215/q37) with PE-verified constants (slope numerator 1.0f at
 0x1408e1b0, round offset 0.0f at 0x1408e1a8): eight octant branches
 selected by (sign dx, sign dy, |dx| vs |dy|), each a DDA walk:
 
@@ -114,7 +114,7 @@ def los_clear_alt(p1, p2, *, width, height, pass_grid, collision,
                   mgr_w, mgr_h, footprint, blocked_id=-1):
     """FUN_14012d4c (twin this+0x4c!=0 branch) exact port.
 
-    Differences from FUN_14014d70 (evidence/los12d4c-scoped-20261216):
+    Differences from FUN_14014d70 (evidence/los12d4c-scoped-20261215):
     two point params; per-branch deltas adjusted by +-1 (slope uses
     adjusted values, steps run 1..|raw major| — endpoint included in
     all main branches); dual accumulators with a CONDITIONAL

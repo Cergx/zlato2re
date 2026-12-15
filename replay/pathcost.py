@@ -2,7 +2,7 @@
 029dc/02ae0 leaf family on the Server.dll +0x44 grid object (the object
 owned by the FUN_1400ff28/FUN_1400ffd4 path query, DAT_14088da8+0x44).
 
-Decompiled semantics (srv_p3, runs/pathfind-port-20261216 + retained
+Decompiled semantics (srv_p3, runs/pathfind-port-20261215 + retained
 astar-ffd4/pathquery-ff28 dumps):
 
 - FUN_140025ac(obj, destx, desty, mode): seed. head(+0x20)=tail(+0x24)=0,

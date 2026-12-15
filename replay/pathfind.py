@@ -2,7 +2,7 @@
 (Server.dll, query object DAT_14088da8; cost leaves in replay/pathcost.py).
 
 Bound semantics (srv_p3 + EXE host_action_full decompiles,
-runs/pathfind-port-20261216):
+runs/pathfind-port-20261215):
 
 - ff28(this, pairStruct, budget): zeroes visited (w*h dwords at +0x14),
   seeds the cost manager with dest=(pair[+8], pair[+0xc]) and mode=1

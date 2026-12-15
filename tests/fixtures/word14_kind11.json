@@ -1,5 +1,5 @@
 {
-  "capture": "runs/word14-kind11-20261216/ (pid 19324, disposable slot1-derived variants)",
+  "capture": "runs/word14-kind11-20261215/ (pid 19324, disposable slot1-derived variants)",
   "scope": "Requirement word14 on kind11: worn bolts record (kind11) ref-swapped same-kind 265->280 (words [1,1,1,17,1,1,1], word14=17) in slot1 base; variants sweepW14b slot12 baseline / slot13 sheet idx1=20 (constitution) / slot14 idx4=20 (intellect) / slot15 idx6=20 (luck). Each: staged to work Saves/slot8.sav after launch, picker page II row (header 07:17 04.12.2026) load, in-game resave to same slot, record group of ref280 read via save_reader (group2 worn / group1 bag). Native rewrite verified by file mtime + LIFE change per cycle.",
   "results": {
     "baseline_con11_eff15": "bag (group1) — requirement failed",

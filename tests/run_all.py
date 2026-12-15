@@ -47,13 +47,13 @@ FLOORS = {
     'test_compositor.py': 6, 'test_dialogue.py': 13, 'test_dialogue_corpus.py': 6,
     'test_alt_factor.py': 56,
     'test_calc_gate.py': 18,
-    'test_effect_rows.py': 24,
+    'test_effect_rows.py': 26,
     'test_modifier_eval.py': 8,
     'test_pathcost.py': 8,  # FUN_140025ac/25cc/27c4/029dc/02ae0 leaves
     'test_pathfind.py': 13,  # FUN_1400ff28/ffd4 + FUN_14010d38 twin
     'test_slice_inputs.py': 6,
     'test_physical_damage.py': 5,
-    'test_cscript_dialogue_subset.py': 73,
+    'test_cscript_dialogue_subset.py': 83,
     # Bounded Gryn P388 purchase consumer; floor travels with its test file.
     'test_gryn_trade_exchange.py': 5,
     'test_kotar_gryn_route_purchase.py': 1,
@@ -182,7 +182,7 @@ FLOORS = {
     # (real subprocess, not a fixture), and admits only the foreground owner.
     'test_viewer_input_consumer.py': 15,
     'test_inventory.py': 12,
-    'test_kotar_restart.py': 4,
+    'test_kotar_restart.py': 6,
     'test_kotar_session_checkpoint.py': 9,
     'test_kotar_terminal_checkpoint.py': 50,
     'test_kotar_reply_focus_preflight.py': 7,
@@ -214,7 +214,7 @@ FLOORS = {
     'test_tier_b_decode.py': 4,
     'test_xp_level.py': 4,
     'test_save_info.py': 4,
-    'test_save_editor.py': 9,
+    'test_save_editor.py': 22,
     'test_life_regen.py': 5,
     'test_stat_training.py': 15,
     'test_magic_cost.py': 15,
@@ -280,7 +280,7 @@ FLOORS = {
     'test_c415_held_load_repair.py': 1,
     'test_hero_card.py': 12,
     'test_combat_sim.py': 14,
-    'test_ai_arm.py': 24,  # +5 AoE-danger scan (octile metric, filters, range band, world pick)
+    'test_ai_arm.py': 32,  # +5 AoE-danger scan (octile metric, filters, range band, world pick); +8 audited 2026-12-15
     'test_terminal_legs_l13.py': 9,
     'test_spells.py': 4,
     'test_spellbook.py': 4,
@@ -288,7 +288,9 @@ FLOORS = {
     'test_hero_items.py': 5,
     'test_merchant_stock.py': 5,
     'test_rest_advance.py': 5,
-    'test_item_stats.py': 5,
+    'test_item_stats.py': 7,
+    'test_los.py': 15,  # LOS predicates scoped port; floor added 2026-12-15 (was missing)
+    'test_weapon_code.py': 14,  # weapon code contained port; floor added 2026-12-15 (was missing)
     'test_tanner_trade_path.py': 3,
     'test_quest_tables.py': 8,
     'test_bt_vars.py': 5,
