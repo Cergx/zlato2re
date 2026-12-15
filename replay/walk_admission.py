@@ -9,7 +9,18 @@ It does not implement native landing, occupancy or a nearby-cell adjustment.
 An entry that is blocked under the port footprint stays blocked; an absent or
 unreachable row is reported rather than replaced by a manual anchor.
 """
+import copy
+import os
 from collections import deque
+
+
+_PRODUCER_ROWS_CACHE = {}
+
+
+def _pak_identity(pak):
+    path = os.fspath(pak.path)
+    st = os.stat(path)
+    return (path, st.st_size, st.st_mtime_ns)
 
 
 EXERCISED = (
@@ -128,6 +139,10 @@ def _entry_rows(levels_pak, scripts_pak, level, speaker, origin):
 
 def producer_rows(levels_pak, scripts_pak):
     """One row per exercised context, including every incoming candidate."""
+    cache_key = (_pak_identity(levels_pak), _pak_identity(scripts_pak))
+    cached = _PRODUCER_ROWS_CACHE.get(cache_key)
+    if cached is not None:
+        return copy.deepcopy(cached)
     out = []
     for context, level, speaker, origin, note in EXERCISED:
         entries = (_entry_rows(levels_pak, scripts_pak, level, speaker, origin)
@@ -146,6 +161,7 @@ def producer_rows(levels_pak, scripts_pak):
             'best': best,
             'entries': entries,
         })
+    _PRODUCER_ROWS_CACHE[cache_key] = copy.deepcopy(out)
     return out
 
 

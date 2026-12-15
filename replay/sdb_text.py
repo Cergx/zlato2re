@@ -31,8 +31,17 @@ interchangeable:
 An earlier figure of 6,686 came from a further lossy filter that kept only
 short label lines, so it undercounts and must not be compared with the others.
 """
+import hashlib
 import os
 import struct
+
+
+def _content_key(payload, xor_key):
+    return (len(payload), hashlib.sha256(payload).digest()[:16], xor_key)
+
+
+_WALK_CACHE = {}
+_WALK_AUTO_CACHE = {}
 
 MAGIC = b'SDB '
 
@@ -86,6 +95,10 @@ def walk_sdb(payload, xor_key=0):
     """
     if not payload:
         return []                      # empty entry, not a layout failure
+    cache_key = _content_key(payload, xor_key)
+    cached = _WALK_CACHE.get(cache_key)
+    if cached is not None:
+        return list(cached)
     # The magic is OPTIONAL DECORATION, not a tier marker. Measured over the
     # whole corpus: 290 files carry SDB  and walk to EOF with zero desyncs,
     # and 25 files have no magic and ALSO walk to EOF with zero desyncs from
@@ -105,7 +118,8 @@ def walk_sdb(payload, xor_key=0):
                              % (cur, ln, n - cur))
         out.append((key, _decode_text(payload[cur:cur + ln], xor_key)))
         cur += ln
-    return out
+    _WALK_CACHE[cache_key] = out
+    return list(out)
 
 
 def walk_sdb_auto(payload):
@@ -115,6 +129,10 @@ def walk_sdb_auto(payload):
     exact EOF; when only one does, that one is returned. When both do, the
     higher _readability score wins, so a wrong key cannot silently pass.
     """
+    auto_key = _content_key(payload, -1)
+    cached = _WALK_AUTO_CACHE.get(auto_key)
+    if cached is not None:
+        return list(cached[0]), cached[1]
     candidates = []
     for key in (0, XOR_KEY):
         try:
@@ -126,7 +144,10 @@ def walk_sdb_auto(payload):
     if not candidates:
         raise ValueError('payload walks to EOF under neither key')
     candidates.sort(key=lambda item: item[0], reverse=True)
-    return candidates[0][2], candidates[0][1]
+    result = (candidates[0][2], candidates[0][1])
+    auto_key = _content_key(payload, -1)
+    _WALK_AUTO_CACHE[auto_key] = result
+    return list(result[0]), result[1]
 
 
 _PHRASE_CACHE = {}
