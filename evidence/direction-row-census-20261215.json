@@ -1,0 +1,9 @@
+{
+  "title": "Direction-row setter hunt exhausted statically: +0xa4 displacement census (215 hits, control passes) finds only idle-family writers",
+  "date": "2026-12-15",
+  "sources": [
+    "cli_p FindDispRefs 0xa4 full census: 215 hits (runs/dirrow2-20261215/a4-script.log cleaned); positive control FUN_1207dc60/FUN_1207dd84 reads present",
+    "Decompiles: FUN_1207d850 (anim reset), FUN_1207d170 (init); ListingAt 0x120755b0 in FUN_12074c04"
+  ],
+  "finding": "Anim-struct (+0xa4 slot index, stride 0x1c slots at +0x3c) writers in Client.dll: FUN_1207dc60 itself (0=stay/1=fun/2=hits transitions), FUN_1207d850 reset (=0, frees slot textures +0x3c..+0x54 stride, zeroes +0xa4/+0x1cc/+0x1d0), FUN_1207d170 init. The only other multi-writer candidate FUN_12074c04 (11 sites) is EXCLUDED by ListingAt: bulk zero-fill of contiguous +0xa4..+0x100 on a stack buffer (EDX=ESP+0x864 local). No heading->slot setter writes +0xa4 directly anywhere in Client: movement direction selection must use a computed pointer (base+slot*0x1c arithmetic invisible to displacement census) or EXE-side state. Port PORT_ONLY monotone bucket remains the honest approximation; idle row=3 constant bound stands."
+}
