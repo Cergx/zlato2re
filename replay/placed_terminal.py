@@ -192,6 +192,8 @@ WALK_EDGE_DESTINATIONS = {
     ('l9_2_1', 'tg_exit_L9_2.scr', 'l9_2'),
     ('l3_3_3', 'tg_exit_L3_3.scr', 'l3_3'),
     ('l12_3_1', 'tg_exit_L12_3.scr', 'l12_3'),
+    ('l3_3_4', 'tg_exit_L3_3.scr', 'l3_3'),
+    ('l12_3_2', 'tg_exit_L12_3.scr', 'l12_3'),
 }
 
 
