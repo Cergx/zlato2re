@@ -312,7 +312,7 @@ FLOORS = {
     'test_tile_grid.py': 5,
     'test_weapon_ammo.py': 5,
     'test_recipes.py': 5,
-    'test_scenario_demo.py': 8,
+    'test_scenario_demo.py': 9,
     'test_diary_blocks.py': 12,  # +2 native framing roundtrip/refusal tests
     'test_tribe_chunk.py': 3,
     'test_hstry_chunk.py': 3,

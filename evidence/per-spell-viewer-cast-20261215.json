@@ -1,0 +1,7 @@
+{
+  "title": "Per-spell viewer scenario: run_demo_cast rotates the loaded save's spellbook through spell_cast_projection(entry_key)",
+  "date": "2026-12-15",
+  "change": "scenario_demo.spell_cast_projection gains entry_key (default dark_boiling_blood, legacy pin unchanged); school skill = skills[SCHOOL_RESIST_GETTERS[school][1]] (magic_cost census: stat idx equals SCHOOL_SKILL[school]; DARK5->3 preserves legacy skills[3], ELEMENTALS3->1). input_play save-load binding appends spellbook techs (known_spells(read_hero_sheet(world)) filtered to load_magic_entries keys; slot1 -> [dark_boiling_blood, dark_control_last, elem_brick_wall]) as 5th saved_cast element; run_demo_cast rotates cast_index per click, label names the entry, fail-closed refusals shown verbatim, empty spellbook -> honest unavailable label.",
+  "verification": "tests/test_scenario_demo.py 9/9 OK (new test_spell_cast_projection_per_entry pins elem_brick_wall EP5/AP10/delta0 and unaffordable refusal; legacy direct test unchanged); tests/test_magic_entries.py 26/26 OK; replay.input_play imports clean. Floor test_scenario_demo 8->9.",
+  "boundary": "Self-target projection only (native self-sacrifice shape); enemy/aimed entries refuse or project via explicit pool inputs — no target actor fabricated in the viewer. PORT_ONLY label semantics unchanged."
+}

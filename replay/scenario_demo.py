@@ -28,6 +28,7 @@ from replay.recipes import load_recipes
 from replay.rest_advance import REST_HOUR_CHOICES, advance_rest
 from replay.shop_oracle import gryn_lv1_oracle
 from replay.hero_card import hero_card
+from replay.magic_cost import SCHOOL_RESIST_GETTERS
 from replay.magic_entries import load_magic_entries, resolve_entry_cast
 from replay.spellbook import known_spells
 from replay.xp_level import level_threshold, xp_to_level
@@ -62,20 +63,28 @@ def _cergx_sheet():
     return read_hero_sheet(load_world(buf)[1])
 
 
-def spell_cast_projection(pools, intel, skill17, skills):
-    """Contained cast projection: dark_boiling_blood self-cast.
+def spell_cast_projection(pools, intel, skill17, skills,
+                          entry_key='dark_boiling_blood'):
+    """Contained cast projection: one spellbook entry self-cast.
 
     ``pools`` is the save_reader (life, ep, ap) triple; the caster
-    targets himself (native self-sacrifice shape). Returns the
-    resolve_entry_cast outcome subset consumed by the demo dict
-    and the viewer cast button.
+    targets himself (native self-sacrifice shape). The entry's
+    school skill is skills[SCHOOL_RESIST_GETTERS[school][1]]
+    (stat idx equals SCHOOL_SKILL[school] per magic_cost census;
+    DARK 5 -> 3, preserving the legacy dark_boiling_blood pin).
+    Returns the resolve_entry_cast outcome subset consumed by the
+    demo dict and the viewer cast button; fail-closed refusals
+    (unaffordable, missing-factor-pct, ...) pass through.
     """
     life, ep, ap = pools
+    entry = load_magic_entries()[entry_key]
+    _getter = SCHOOL_RESIST_GETTERS.get(entry.get('school_id') or 0)
+    school_skill = skills[_getter[1]] if _getter else 0
     cast = resolve_entry_cast(
-        load_magic_entries()['dark_boiling_blood'],
+        entry,
         caster_ep=ep, caster_ap=ap, caster_life=life,
         caster_life_max=life, target_life=life, target_energy=ep,
-        intel=intel, skill17=skill17, school_skill=skills[3],
+        intel=intel, skill17=skill17, school_skill=school_skill,
         # Deterministic projection: native draws _rand() per cast
         # (f980 head range decode); draw 0 pins the lo endpoint.
         amount_draw=0)

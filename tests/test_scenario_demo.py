@@ -57,6 +57,33 @@ class ScenarioDemoTest(unittest.TestCase):
         self.assertFalse(refused['cast'])
         self.assertEqual(refused['reason'], 'unaffordable')
 
+    def test_spell_cast_projection_per_entry(self):
+        # Viewer per-spell scenario core: entry_key selects the
+        # spellbook entry; school skill resolves via
+        # SCHOOL_RESIST_GETTERS stat idx (ELEMENTALS 3 -> skills[1],
+        # DARK 5 -> skills[3]). elem_brick_wall pinned values from
+        # tests/test_magic_entries.py (EP 5/AP 10 at intel 11,
+        # skill17 1, school_skill 1).
+        from replay.scenario_demo import spell_cast_projection
+        skills = [0] * 32
+        skills[1] = 1
+        skills[3] = 1
+        skills[17] = 1
+        wall = spell_cast_projection(
+            (80, 50, 38), 11, 1, skills, 'elem_brick_wall')
+        self.assertEqual(
+            wall,
+            {'cast': True, 'reason': None,
+             'idspec': 'IDSPEC_HACKING_RES', 'ep_cost': 5,
+             'ap_cost': 10, 'delta': 0, 'caster_ep': 45,
+             'caster_ap': 28, 'target_life': 80})
+        refused = spell_cast_projection(
+            (80, 1, 38), 11, 1, skills, 'elem_brick_wall')
+        self.assertFalse(refused['cast'])
+        self.assertEqual(refused['reason'], 'unaffordable')
+        self.assertEqual((refused['ep_cost'], refused['ap_cost']),
+                         (5, 10))
+
     def test_seed11_defeat_keeps_chain(self):
         demo = play_demo(seed=11)
         self.assertEqual(demo['gw'], 4.0)

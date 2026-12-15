@@ -1143,7 +1143,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'kotar_restart_inputs': None,
         'saved_wallet': None, 'saved_wallet_slot': None,
         'saved_worn': (), 'saved_hero_root_state': None,
-        'saved_cast': None,
+        'saved_cast': None, 'cast_index': 0,
         'saved_owner_items_window': None, 'saved_owner_items_photos': [],
         'global_map_window': None, 'global_map_photo': None,
         'scene_overview_window': None, 'scene_overview_photo': None,
@@ -2228,11 +2228,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['saved_wallet_slot'] = slot.file_name
             try:
                 from hero_card import hero_card
+                from hero_record import read_hero_sheet
+                from magic_entries import load_magic_entries
+                from spellbook import known_spells
                 _card = hero_card(world)
+                _entries = load_magic_entries()
+                _techs = [s['tech'] for s in
+                          known_spells(read_hero_sheet(world))
+                          if s.get('tech') in _entries]
                 state['saved_cast'] = (
                     load_hero_root_pools(world),
                     _card['effective_stats'][4], _card['skills'][17],
-                    _card['skills'])
+                    _card['skills'], _techs)
+                state['cast_index'] = 0
             except Exception:
                 state['saved_cast'] = None
             saved_owner_items_button.configure(state='normal')
@@ -3543,10 +3551,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             pass
 
     def run_demo_cast():
-        # PORT_ONLY demo cast: dark_boiling_blood self-cast through
-        # scenario_demo.spell_cast_projection with the loaded save's
-        # pools/sheet bound at save-load time. Fail-soft like the
-        # demo battle: never breaks the panel.
+        # PORT_ONLY demo cast: each click casts the next spellbook
+        # entry of the loaded save (self-target projection through
+        # scenario_demo.spell_cast_projection; schools resolved via
+        # SCHOOL_RESIST_GETTERS stat idx). Fail-closed refusals are
+        # shown verbatim. Fail-soft like the demo battle: never
+        # breaks the panel.
         label = state.get('battle_label')
         if label is None:
             return
@@ -3555,21 +3565,33 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             label.configure(
                 text='Demo cast unavailable: load a save slot first')
             return
+        techs = cast_inputs[4] if len(cast_inputs) > 4 else []
+        if not techs:
+            label.configure(
+                text='Demo cast unavailable: no known spells '
+                     'in the loaded spellbook')
+            return
+        index = state.get('cast_index', 0) % len(techs)
+        state['cast_index'] = index + 1
+        tech = techs[index]
         try:
             from scenario_demo import spell_cast_projection
-            result = spell_cast_projection(*cast_inputs)
+            result = spell_cast_projection(
+                cast_inputs[0], cast_inputs[1], cast_inputs[2],
+                cast_inputs[3], tech)
         except Exception:
             return
         if result.get('cast'):
             label.configure(
-                text=('Demo cast dark_boiling_blood: EP %d AP %d '
+                text=('Demo cast %s: EP %d AP %d '
                       'delta %d (EP->%d AP->%d LIFE->%d)'
-                      % (result['ep_cost'], result['ap_cost'],
+                      % (tech, result['ep_cost'], result['ap_cost'],
                          result['delta'], result['caster_ep'],
                          result['caster_ap'], result['target_life'])))
         else:
             label.configure(
-                text='Demo cast refused: %s' % result.get('reason'))
+                text='Demo cast %s refused: %s'
+                     % (tech, result.get('reason')))
 
     def open_quest_journal():
         if state['current_quests'] is None:
