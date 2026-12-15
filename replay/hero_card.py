@@ -31,7 +31,10 @@ import struct
 from replay.hero_core import parse_hero_core
 from replay.save_info import current_date, is_combat_save, parse_bt_info, save_time
 from replay.item_stats import load_item_stats
-from replay.save_reader import load_hero_worn, load_hero_worn_mods
+from replay.date_epoch import day_night
+from replay.effect_rows import ctx_effect_records, modifier_value
+from replay.save_reader import (load_hero_tail, load_hero_worn,
+                                load_hero_worn_mods, load_info_clock)
 from replay.xp_level import xp_to_level
 
 
@@ -209,11 +212,30 @@ def _effective_rows(worn_mods, template_rows_of):
         yield from rows
 
 
-def effect_totals(worn_mods, template_rows_of=_template_rows):
-    """Summed worn amounts by effect id (same row selection as stats)."""
+def effect_totals(worn_mods, template_rows_of=_template_rows,
+                  status_records=(), phase=0.0, hour=0, minute=0):
+    """Summed worn amounts by effect id (same row selection as stats).
+
+    With status_records (BT_HERO tail, FUN_14050dd0-filtered): ids
+    present in active status rows are recomputed over the combined
+    worn+status row list via FUN_14007fb0 modifier_value (base 0),
+    matching the native ctx-list aggregation (REPLACE dominates,
+    RELATIVE prescales by base 0 -> contributes 0, gates apply).
+    Worn rows enter as absolute (flags 0x40) in the combined list.
+    """
     totals = {}
-    for effect, amount in _effective_rows(worn_mods, template_rows_of):
+    worn_rows = list(_effective_rows(worn_mods, template_rows_of))
+    for effect, amount in worn_rows:
         totals[effect] = totals.get(effect, 0) + amount
+    active = ctx_effect_records(status_records)
+    if active:
+        for effect_id in {r[0] for r in active}:
+            combined = [(e, a, 0x40, 0, 0) for (e, a) in worn_rows
+                        if e == effect_id]
+            combined += [r for r in active if r[0] == effect_id]
+            totals[effect_id] = int(modifier_value(
+                0.0, combined, effect_id, phase=phase,
+                hour=hour, minute=minute))
     return totals
 
 
@@ -240,13 +262,34 @@ def worn_bonuses(totals):
             if effect in totals}
 
 
-def effective_stats(stats, worn_mods, template_rows_of=_template_rows):
-    """Base stats plus worn attribute effects (see module docstring)."""
+def effective_stats(stats, worn_mods, template_rows_of=_template_rows,
+                    status_records=(), phase=0.0, hour=0, minute=0):
+    """Base stats plus worn attribute effects (see module docstring).
+
+    Stat effects present in active status records are recomputed
+    over the combined worn+status rows via modifier_value with the
+    sheet stat as base (FUN_14007fb0 semantics); other stats keep
+    the proven worn-sum path.
+    """
     out = list(stats)
-    for effect, amount in _effective_rows(worn_mods, template_rows_of):
+    worn_rows = list(_effective_rows(worn_mods, template_rows_of))
+    for effect, amount in worn_rows:
         index = _EFFECT_STAT.get(effect)
         if index is not None:
             out[index] += amount
+    active = ctx_effect_records(status_records)
+    if active:
+        stat_ids = {r[0] for r in active}
+        for effect_id in stat_ids:
+            index = _EFFECT_STAT.get(effect_id)
+            if index is None:
+                continue
+            combined = [(e, a, 0x40, 0, 0) for (e, a) in worn_rows
+                        if e == effect_id]
+            combined += [r for r in active if r[0] == effect_id]
+            out[index] = int(modifier_value(
+                float(stats[index]), combined, effect_id,
+                phase=phase, hour=hour, minute=minute))
     return tuple(out)
 
 
@@ -510,8 +553,21 @@ def hero_card(world: bytes) -> dict:
     level = xp_to_level(core['xp'])
     worn_mods, dropped_refs = _gated_worn_mods(worn_mods, core['stats'],
                                                level)
-    totals = effect_totals(worn_mods)
-    effective = effective_stats(core['stats'], worn_mods)
+    try:
+        _clock = load_info_clock(world)
+        _phase = day_night(_clock[4], _clock[5], _clock[6])
+        _hour, _minute = _clock[4], _clock[5]
+    except Exception:
+        _phase, _hour, _minute = 0.0, 0, 0
+    try:
+        _status = load_hero_tail(world).status_records
+    except Exception:
+        _status = ()
+    totals = effect_totals(worn_mods, status_records=_status,
+                           phase=_phase, hour=_hour, minute=_minute)
+    effective = effective_stats(core['stats'], worn_mods,
+                                status_records=_status, phase=_phase,
+                                hour=_hour, minute=_minute)
     worn = load_hero_worn(world)
     weapon = weapon_damage(worn, totals, core['skills'], effective, level)
     # Crit: native Client FUN_1201e384 formula (see _crit_value);

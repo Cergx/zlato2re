@@ -215,6 +215,43 @@ class EffectiveStatsTests(unittest.TestCase):
                          {'damage_cold': 4, 'life_max': 5,
                           'capacity_max_raw': 5})
 
+    def test_status_records_application(self):
+        # FUN_14050dd0 filter + FUN_14007fb0 aggregation over
+        # combined worn+status rows (evidence/modifier-sum-20261215).
+        worn = ((12, 297, ((6, 2),)),)
+        stats = (10, 2, 3, 4, 5, 6, 7)
+        # No status: worn sum path unchanged.
+        self.assertEqual(
+            effective_stats(stats, worn, template_rows_of=lambda ref: None),
+            (12, 2, 3, 4, 5, 6, 7))
+        # Absolute status row adds over base+worn.
+        status = ((6, 3, 0x40, 0, 0),)
+        self.assertEqual(
+            effective_stats(stats, worn, template_rows_of=lambda ref: None,
+                            status_records=status),
+            (15, 2, 3, 4, 5, 6, 7))
+        self.assertEqual(
+            effect_totals(worn, template_rows_of=lambda ref: None,
+                          status_records=status)[6], 5)
+        # REPLACE status row dominates (value = replace amount).
+        status = ((6, 99, 0x100, 0, 0),)
+        self.assertEqual(
+            effective_stats(stats, worn, template_rows_of=lambda ref: None,
+                            status_records=status)[0], 99)
+        # Day-gated row excluded at night phase 0.0.
+        status = ((6, 3, 0x42, 0, 0),)
+        self.assertEqual(
+            effective_stats(stats, worn, template_rows_of=lambda ref: None,
+                            status_records=status, phase=0.0)[0], 12)
+        self.assertEqual(
+            effective_stats(stats, worn, template_rows_of=lambda ref: None,
+                            status_records=status, phase=1.0)[0], 15)
+        # ctx filter: flags&0x20 with nonzero low halfword skipped.
+        status = ((6, 3, 0x60, 5, 0),)
+        self.assertEqual(
+            effective_stats(stats, worn, template_rows_of=lambda ref: None,
+                            status_records=status)[0], 12)
+
     def test_unmapped_effects_ignored(self):
         worn = ((16, 155, ((18, 6), (45, 8), (28, 7))),)
         self.assertEqual(effective_stats((1, 2, 3, 4, 5, 6, 7), worn,

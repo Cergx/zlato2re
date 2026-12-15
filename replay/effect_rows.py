@@ -461,6 +461,17 @@ def _row_gate(flags, packed, phase, hour, minute):
     return True
 
 
+def ctx_effect_records(records):
+    """FUN_14050dd0 active-record filter for the ctx row list.
+
+    Skips records with flags&0x20 set AND nonzero low halfword of
+    field3 (the still-running low duration under the 0x20 branch);
+    all other records are copied verbatim (5-dword rows).
+    """
+    return tuple(r for r in records
+                 if not (r[2] & 0x20 and (r[3] & 0xFFFF) != 0))
+
+
 MOD_RELATIVE_SCALE = _f32(0.01)  # _DAT_1408d9c4 (file bytes)
 
 

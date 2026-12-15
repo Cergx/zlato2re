@@ -278,7 +278,7 @@ FLOORS = {
     'test_c463_l33_persistence.py': 1,
     'test_c464_t38_roundtrip.py': 1,
     'test_c415_held_load_repair.py': 1,
-    'test_hero_card.py': 12,
+    'test_hero_card.py': 13,
     'test_combat_sim.py': 14,
     'test_magic_entries.py': 22,  # +1 immunity getter-fed wire test
     'test_ai_arm.py': 39,  # +1 weapon_flags_word derivation (FUN_140557d0); +1 d598 mode gate; +1 mask builder; +1 weapon_ap_cost; +2 branch/tail; +5 AoE scan
