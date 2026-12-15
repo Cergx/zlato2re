@@ -74,6 +74,23 @@ MASK_FLEE = 0x20
 ILON_WEAPON_MASKS = (MASK_RANGED, MASK_MELEE)
 
 
+def weapon_masks_from_flags(flags: int, capacity: int) -> list:
+    """FUN_14018648 mask-list build over actor+0x67c.
+
+    Appends MASK_MELEE (0x40), then MASK_RANGED (0x100), then
+    MASK_SPECIAL (0x80) for each set bit in +0x678 while the count
+    (+0x68c) is below capacity (+0x690). Note the native append
+    order is melee-first; ILON_WEAPON_MASKS keeps its live-trace
+    order (ranged, melee) — seeded combat_sim picks are model-
+    internal and unchanged by this builder.
+    """
+    masks = []
+    for bit in (MASK_MELEE, MASK_RANGED, MASK_SPECIAL):
+        if flags & bit and len(masks) < capacity:
+            masks.append(bit)
+    return masks
+
+
 def rng_weapon_pick(masks, rng: random.Random) -> tuple[int, int]:
     """Native FUN_140061e4(0, count-1) pick over actor+0x67c list.
 

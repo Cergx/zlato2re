@@ -22,7 +22,8 @@ from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_FLEE,
                            octile_range_distance, pick_cast_spell,
                            resolve_enemy_cast, rng_weapon_pick,
                            pick_hate_destination, spell_dangerous,
-                           resolver_cast_exhausted, resolver_weapon_branch,
+                           resolver_cast_exhausted, weapon_masks_from_flags,
+                           resolver_weapon_branch,
                            resolver_weapon_tail, weapon_ap_cost,
                            tick_override,
                            tick_override_with_path)
@@ -346,6 +347,18 @@ class CastArmTest(unittest.TestCase):
             global_mode=True, flags_f8=0x88), 10)
         self.assertEqual(weapon_ap_cost(
             skills=skills(s14=15), global_mode=True, flags_f8=0x1B8), 7)
+
+    def test_weapon_masks_from_flags(self):
+        # FUN_14018648: append order melee/ranged/special, capacity cap.
+        self.assertEqual(weapon_masks_from_flags(0x1C0, 8),
+                         [MASK_MELEE, MASK_RANGED, MASK_SPECIAL])
+        self.assertEqual(weapon_masks_from_flags(0x1C0, 2),
+                         [MASK_MELEE, MASK_RANGED])
+        self.assertEqual(weapon_masks_from_flags(0x140, 8),
+                         [MASK_MELEE, MASK_RANGED])
+        self.assertEqual(weapon_masks_from_flags(0x80, 8), [MASK_SPECIAL])
+        self.assertEqual(weapon_masks_from_flags(0, 8), [])
+        self.assertEqual(weapon_masks_from_flags(0x20, 8), [])
 
     def test_cast_gate_truth_table(self):
         self.assertTrue(cast_gate(1, False, True))
