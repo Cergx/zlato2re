@@ -152,7 +152,12 @@ def chance_roll(p: float, rng: random.Random) -> bool:
 def cast_gate(spell_count: int, silenced: bool, cooldown_ok: bool) -> bool:
     """Resolver cast-arm preconditions: spells known, not silenced,
     cooldown roll passed. (The +0x698 sub-branch only changes how
-    the cooldown value is derived; both paths end at this gate.)"""
+    the cooldown value is derived; both paths end at this gate.)
+    Latch lifecycle (2026-12-15 census): set :=1 by the AI cast
+    executor FUN_14019b84; cleared :=0 by turn-start reset
+    FUN_140182c0 together with the AP refill (+0x1504 :=
+    max(0, FUN_1400c458(...))) — only 4 module hits for +0x698.
+    """
     return spell_count > 0 and not silenced and cooldown_ok
 
 
