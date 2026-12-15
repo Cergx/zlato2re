@@ -20,8 +20,9 @@ from automation.host_paths import resolve_host_path
 from replay.effect_rows import dmg_factor_pct
 from replay.magic_cost import (
     IDSPEC_CRUSHING_DMG, IDSPEC_ENERGY_CURRENT, IDSPEC_HACKING_DMG,
-    IDSPEC_HEALTH_CURRENT, IDSPEC_PRICKING_DMG, IDSPEC_TRANSFER_ENERGY,
-    IDSPEC_TRANSFER_HEALTH, SCHOOL_NAMES, SPECF_TIME_PERMANENT,
+    IDSPEC_DMG_DRAW, IDSPEC_HEALTH_CURRENT, IDSPEC_PRICKING_DMG,
+    IDSPEC_TRANSFER_ENERGY, IDSPEC_TRANSFER_HEALTH, SCHOOL_NAMES,
+    SPECF_RESIST_GATE_BYPASS, SPECF_TIME_PERMANENT,
     SPECF_VALUE_CHANGE_ABSOLUTE, SPECF_VALUE_CHANGE_RELATIVE,
     SPECF_VALUE_REPLACE, resolve_cast, special_value, spell_ap_cost,
     spell_ep_cost, spell_scale)
@@ -75,7 +76,7 @@ IDSPEC_IDS = {
 PORTED_IDSPEC_IDS = frozenset({
     IDSPEC_TRANSFER_HEALTH, IDSPEC_TRANSFER_ENERGY,
     IDSPEC_HACKING_DMG, IDSPEC_CRUSHING_DMG, IDSPEC_PRICKING_DMG,
-    IDSPEC_HEALTH_CURRENT, IDSPEC_ENERGY_CURRENT})
+    IDSPEC_HEALTH_CURRENT, IDSPEC_ENERGY_CURRENT}) | IDSPEC_DMG_DRAW
 # SPECF registration FUN_0042016c (decomp-exe-42016c.txt): ten bits.
 SPECF_BITS = {
     'SPECF_TIME_PERMANENT': SPECF_TIME_PERMANENT,
@@ -388,7 +389,8 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
                        target_locked=False, target_kind=None,
                        target_present=True, factor_pct=None, base_damage=0,
                        addon=False, draw_rng=None, attacker_skill2=0,
-                       attacker_skill3=0, dmg_mod_result=None) -> dict:
+                       attacker_skill3=0, dmg_mod_result=None,
+                       resist_pct=None, resist_draw=None) -> dict:
     """Resolve one cast of a parsed entry through resolve_cast.
 
     Contained consumer join: entry cost fields -> affordability ->
@@ -397,7 +399,9 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
     (no writes implied): 'no-cost-fields' (weapon/no-school
     entries), 'unaffordable', 'no-ported-special' (no special with
     a resolved IDSPEC id), 'unknown-spec-flags' (SPECF names with
-    no ported bit). Pools/stats stay explicit caller inputs, as in
+    no ported bit), 'missing-factor-pct' / 'missing-resist-inputs'
+    (shared-tail DMG arms without explicit percent/draw inputs).
+    Pools/stats stay explicit caller inputs, as in
     resolve_cast — EP/AP are runtime actor fields, not save state.
     """
     base = {'entry': entry.get('name')}
@@ -420,15 +424,25 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
     if special.get('flags') is None:
         return {'cast': False, 'reason': 'unknown-spec-flags', **base,
                 **priced, 'unknown_flags': special.get('unknown_flags') or []}
-    if special['idspec_id'] in (IDSPEC_IDS['IDSPEC_HACKING_DMG'],
-                                IDSPEC_IDS['IDSPEC_CRUSHING_DMG'],
-                                IDSPEC_IDS['IDSPEC_PRICKING_DMG']):
+    _trio = (IDSPEC_IDS['IDSPEC_HACKING_DMG'],
+             IDSPEC_IDS['IDSPEC_CRUSHING_DMG'],
+             IDSPEC_IDS['IDSPEC_PRICKING_DMG'])
+    if special['idspec_id'] in _trio:
         if factor_pct is None and dmg_mod_result is not None:
             factor_pct = dmg_factor_pct(special['idspec_id'],
                                         dmg_mod_result)
         if factor_pct is None:
             return {'cast': False, 'reason': 'missing-factor-pct',
                     **base, **priced}
+    elif special['idspec_id'] in IDSPEC_DMG_DRAW and factor_pct is None:
+        return {'cast': False, 'reason': 'missing-factor-pct',
+                **base, **priced}
+    if (special['idspec_id'] in _trio
+            or special['idspec_id'] in IDSPEC_DMG_DRAW):
+        if not special['flags'] & SPECF_RESIST_GATE_BYPASS:
+            if resist_pct is None or resist_draw is None:
+                return {'cast': False, 'reason': 'missing-resist-inputs',
+                        **base, **priced}
     amount = special_value(special['base_value'], special['k_value'],
                            spell_scale(intel, skill17))
     result = resolve_cast(
@@ -443,7 +457,8 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
         idspec=special['idspec_id'], amount=amount, flags=special['flags'],
         factor_pct=factor_pct, base_damage=base_damage, addon=addon,
         draw_rng=draw_rng, attacker_skill2=attacker_skill2,
-        attacker_skill3=attacker_skill3)
+        attacker_skill3=attacker_skill3, resist_pct=resist_pct,
+        resist_draw=resist_draw)
     if result is None:  # affordability re-check inside resolve_cast
         return {'cast': False, 'reason': 'unaffordable', **base, **priced}
     return {'cast': True, 'idspec': special['idspec'], **base, **result}

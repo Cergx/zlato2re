@@ -41,8 +41,8 @@ from __future__ import annotations
 import struct
 
 from replay.effect_rows import (pool_read_delta, pool_write_back,
-                               row_damage, tail_out_value, transfer_energy,
-                               transfer_health)
+                               resist_roll, row_damage, tail_out_value,
+                               transfer_energy, transfer_health)
 
 SCHOOL_NAMES = {0: 'GOD', 1: 'LIGHT', 2: 'NATURE', 3: 'ELEMENTALS',
                 4: 'SHADOW', 5: 'DARK'}
@@ -83,10 +83,26 @@ IDSPEC_CRUSHING_DMG = 0x22
 IDSPEC_PRICKING_DMG = 0x23
 IDSPEC_HEALTH_CURRENT = 0x30
 IDSPEC_ENERGY_CURRENT = 0x31
+IDSPEC_POISON_DMG = 0
+IDSPEC_COLD_DMG = 1
+IDSPEC_FIRE_DMG = 2
+#: ids 0x24..0x29 (GODS..NATURE magic DMG): shared-tail draw arms.
+IDSPEC_MAGIC_DMG_FIRST = 0x24
+IDSPEC_MAGIC_DMG_LAST = 0x29
+#: Shared-tail non-passthrough arms (FUN_1404f980 tail draw):
+#: ids 0/1/2 and 0x24-0x29. The 0x21-0x23 trio above passes the
+#: computed damage through unchanged instead.
+IDSPEC_DMG_DRAW = frozenset(
+    (IDSPEC_POISON_DMG, IDSPEC_COLD_DMG, IDSPEC_FIRE_DMG)
+    + tuple(range(IDSPEC_MAGIC_DMG_FIRST, IDSPEC_MAGIC_DMG_LAST + 1)))
 #: Shared-tail passthrough damage arms (FUN_1404f980: *out = computed
 #: damage, accumulated by the resolver into event damage).
 IDSPEC_DMG_PASSTHROUGH = frozenset((
     IDSPEC_HACKING_DMG, IDSPEC_CRUSHING_DMG, IDSPEC_PRICKING_DMG))
+#: flags bit 0x400: when clear, shared-tail DMG arms run the resist
+#: pre-gate (FUN_140061e4(0,100) roll below the getter percent ->
+#: no effect); the resolver battery always sets it (Dec13 census).
+SPECF_RESIST_GATE_BYPASS = 0x400
 SPECF_TIME_PERMANENT = 0x01
 SPECF_VALUE_CHANGE_ABSOLUTE = 0x40
 SPECF_VALUE_CHANGE_RELATIVE = 0x80
@@ -116,7 +132,7 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
                  intel, skill17, global_mode, flags_f8,
                  idspec, amount, flags, factor_pct=None, base_damage=0,
                  addon=False, draw_rng=None, attacker_skill2=0,
-                 attacker_skill3=0):
+                 attacker_skill3=0, resist_pct=None, resist_draw=None):
     """Joined contained cast chain: costs -> debit -> one IDSpec arm.
 
     Costs come from spell_ep_cost/spell_ap_cost; an unaffordable
@@ -130,8 +146,11 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
     transfers), 0x30 HEALTH_CURRENT (damage through the
     FUN_14019674 setter rule: a locked target (+0xf58) keeps its
     LIFE when the new value would decrease it), 0x31
-    ENERGY_CURRENT (pool_write_back direct store). Other IDSpec
-    ids raise ValueError (fail-closed; not ported here). Returns
+    ENERGY_CURRENT (pool_write_back direct store), the 0x21-0x23
+    DMG trio (passthrough tail) and the shared-tail draw arms
+    0/1/2 + 0x24-0x29 (resist pre-gate when flags&0x400 is clear,
+    then row_damage, then the tail draw). Other IDSpec ids raise
+    ValueError (fail-closed; not ported here). Returns
     the post-cast pools plus ep_cost/ap_cost/delta.
     """
     ep_cost = spell_ep_cost(base_ep, k_ep, school, school_skill,
@@ -148,6 +167,17 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
         'target_life': target_life, 'target_energy': target_energy,
         'delta': None,
     }
+
+    def _resisted() -> bool:
+        # Shared-tail resist pre-gate (flags&0x400 clear): the
+        # caller supplies the getter percent and the FUN_140061e4
+        # draw; resist_roll raises when the draw is missing.
+        if flags & SPECF_RESIST_GATE_BYPASS:
+            return False
+        if resist_pct is None:
+            raise ValueError('resist gate requires resist_pct')
+        return resist_roll(resist_pct, resist_draw)
+
     if idspec == IDSPEC_TRANSFER_HEALTH:
         delta, new_life = transfer_health(
             (caster_life, caster_life_max), target_life, amount, flags)
@@ -180,13 +210,32 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
         # 1400a4f8/a870/a6b4 getter percent) is an explicit input.
         if factor_pct is None:
             raise ValueError('DMG arm requires factor_pct')
-        damage = row_damage(
-            factor_pct, amount, flags, base_damage, addon=addon,
-            draw_rng=draw_rng, effect_id=idspec,
-            attacker_skill2=attacker_skill2,
-            attacker_skill3=attacker_skill3)
-        out['delta'] = tail_out_value(idspec, damage, addon=addon,
-                                      draw_rng=draw_rng)
+        if _resisted():
+            out['delta'] = 0
+        else:
+            damage = row_damage(
+                factor_pct, amount, flags, base_damage, addon=addon,
+                draw_rng=draw_rng, effect_id=idspec,
+                attacker_skill2=attacker_skill2,
+                attacker_skill3=attacker_skill3)
+            out['delta'] = tail_out_value(idspec, damage, addon=addon,
+                                          draw_rng=draw_rng)
+    elif idspec in IDSPEC_DMG_DRAW:
+        # Shared tail, non-passthrough (ids 0/1/2, 0x24-0x29):
+        # resist pre-gate, row_damage, then the tail draw (id 2:
+        # [1, damage]; the rest [damage>>1, damage]).
+        if factor_pct is None:
+            raise ValueError('shared-tail DMG arm requires factor_pct')
+        if _resisted():
+            out['delta'] = 0
+        else:
+            damage = row_damage(
+                factor_pct, amount, flags, base_damage, addon=addon,
+                draw_rng=draw_rng, effect_id=idspec,
+                attacker_skill2=attacker_skill2,
+                attacker_skill3=attacker_skill3)
+            out['delta'] = tail_out_value(idspec, damage, addon=addon,
+                                          draw_rng=draw_rng)
     else:
         raise ValueError('unsupported IDSpec arm for resolve_cast: %#x' % idspec)
     return out

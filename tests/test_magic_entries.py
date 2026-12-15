@@ -224,7 +224,8 @@ class MagicEntriesTest(unittest.TestCase):
         kw = dict(caster_ep=999, caster_ap=999, caster_life=80,
                   caster_life_max=80, target_life=80, target_energy=50,
                   intel=11, skill17=1, school_skill=0)
-        out = resolve_entry_cast(e, factor_pct=0, **kw)
+        out = resolve_entry_cast(e, factor_pct=0, resist_pct=0,
+                                 resist_draw=99, **kw)
         self.assertTrue(out['cast'])
         self.assertEqual(out['idspec'], 'IDSPEC_CRUSHING_DMG')
         self.assertEqual(out['delta'], 13)
@@ -233,9 +234,40 @@ class MagicEntriesTest(unittest.TestCase):
         self.assertEqual(refused['reason'], 'missing-factor-pct')
         # Getter-fed path: mod_result 13.0 -> factor 13 ->
         # row_damage(13, 13, 0x41): (13*-0.01+1)*13 = 11.31 -> 11.
-        fed = resolve_entry_cast(e, dmg_mod_result=13.0, **kw)
+        fed = resolve_entry_cast(e, dmg_mod_result=13.0, resist_pct=0,
+                                 resist_draw=99, **kw)
         self.assertTrue(fed['cast'])
         self.assertEqual(fed['delta'], 11)
+
+    def test_resolve_entry_cast_shared_tail_poison(self):
+        # First ported special IDSPEC_POISON_DMG (id 0): factor 0 ->
+        # row_damage == amount; tail draw over [amount>>1, amount]
+        # with draw_rng=0. Entry found data-driven (first special).
+        from replay.effect_rows import row_damage, tail_out_value
+        from replay.magic_cost import special_value, spell_scale
+        e = next(x for x in self.entries.values()
+                 if x['specials']
+                 and x['specials'][0]['idspec'] == 'IDSPEC_POISON_DMG')
+        s = e['specials'][0]
+        kw = dict(caster_ep=999, caster_ap=999, caster_life=80,
+                  caster_life_max=80, target_life=80, target_energy=50,
+                  intel=11, skill17=1, school_skill=0)
+        amount = special_value(s['base_value'], s['k_value'],
+                               spell_scale(11, 1))
+        expected = tail_out_value(
+            0, row_damage(0, amount, s['flags'], 0, draw_rng=0),
+            draw_rng=0)
+        out = resolve_entry_cast(e, factor_pct=0, resist_pct=0,
+                                 resist_draw=99, draw_rng=0, **kw)
+        self.assertTrue(out['cast'])
+        self.assertEqual(out['idspec'], 'IDSPEC_POISON_DMG')
+        self.assertEqual(out['delta'], expected)
+        refused = resolve_entry_cast(e, factor_pct=0, **kw)
+        self.assertEqual(refused['reason'], 'missing-resist-inputs')
+        resisted = resolve_entry_cast(e, factor_pct=0, resist_pct=50,
+                                      resist_draw=20, draw_rng=0, **kw)
+        self.assertTrue(resisted['cast'])
+        self.assertEqual(resisted['delta'], 0)
 
     def test_header_example_excluded(self):
         # The FORMAT example in the file header is commented out and

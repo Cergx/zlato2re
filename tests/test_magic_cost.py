@@ -5,10 +5,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
-from replay.magic_cost import (IDSPEC_ENERGY_CURRENT, IDSPEC_HEALTH_CURRENT,
+from replay.magic_cost import (IDSPEC_ENERGY_CURRENT, IDSPEC_FIRE_DMG,
+                               IDSPEC_HEALTH_CURRENT, IDSPEC_POISON_DMG,
                                IDSPEC_TRANSFER_ENERGY, IDSPEC_TRANSFER_HEALTH,
                                SCHOOL_NAMES, SCHOOL_SKILL,
-                               SPECF_TIME_PERMANENT,
+                               SPECF_RESIST_GATE_BYPASS, SPECF_TIME_PERMANENT,
                                SPECF_VALUE_CHANGE_ABSOLUTE,
                                SPECF_VALUE_CHANGE_RELATIVE, health_current_damage,
                                resolve_cast, special_value, spell_ap_cost,
@@ -169,12 +170,42 @@ class ResolveCastTest(unittest.TestCase):
         # pools untouched here, debits still happen.
         # row_damage(50, 10, 0x40, 999) == 5 (test_effect_rows pin).
         out = self.cast(idspec=0x22, amount=10,
-                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        flags=(SPECF_VALUE_CHANGE_ABSOLUTE
+                               | SPECF_RESIST_GATE_BYPASS),
                         factor_pct=50, base_damage=999)
         self.assertEqual(out['delta'], 5)
         self.assertEqual(out['target_life'], 80)
         self.assertEqual(out['target_energy'], 50)
         self.assertEqual((out['caster_ep'], out['caster_ap']), (37, 10))
+
+    def test_shared_tail_fire_draw(self):
+        # id 2 (FIRE_DMG): row_damage(50, 10, 0x40) == 5, then the
+        # tail draw over [1, 5] with draw_rng=0 -> 1 (effect_rows pin).
+        out = self.cast(idspec=IDSPEC_FIRE_DMG, amount=10,
+                        flags=(SPECF_VALUE_CHANGE_ABSOLUTE
+                               | SPECF_RESIST_GATE_BYPASS),
+                        factor_pct=50, draw_rng=0)
+        self.assertEqual(out['delta'], 1)
+        self.assertEqual(out['target_life'], 80)
+
+    def test_shared_tail_resisted_no_effect(self):
+        # flags&0x400 clear: draw 20 < resist_pct 50 -> native
+        # return 1, delta 0; debits still applied.
+        out = self.cast(idspec=IDSPEC_POISON_DMG, amount=10,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        factor_pct=0, resist_pct=50, resist_draw=20)
+        self.assertEqual(out['delta'], 0)
+        self.assertEqual((out['caster_ep'], out['caster_ap']), (37, 10))
+
+    def test_shared_tail_missing_inputs_refuse(self):
+        with self.assertRaises(ValueError):
+            self.cast(idspec=IDSPEC_FIRE_DMG, amount=10,
+                      flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                      factor_pct=50)
+        with self.assertRaises(ValueError):
+            self.cast(idspec=IDSPEC_FIRE_DMG, amount=10,
+                      flags=(SPECF_VALUE_CHANGE_ABSOLUTE
+                             | SPECF_RESIST_GATE_BYPASS))
 
     def test_dmg_arm_requires_factor_pct(self):
         with self.assertRaises(ValueError):
