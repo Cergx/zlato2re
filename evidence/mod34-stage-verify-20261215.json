@@ -1,0 +1,11 @@
+{
+  "title": "FUN_1400c88c (modifier id 0x22/34 stage) + getters FUN_140094cc/FUN_14007cc8/FUN_1400d678 independent asm+decomp re-verification vs ports",
+  "date": "2026-12-15",
+  "sources": [
+    "evidence/native-server-full-disassembly-20260916.txt (FUN_1400c88c body 0x1400c88c-0x1400ca49; FUN_14007cc8 0x14007cc8-0x14007e1e)",
+    "srv_p3 headless CreateAndDump 0x1400c88c / 0x140094cc / 0x14007cc8 / 0x1400d678; CallersOf 0x1400c88c (runs/mod34-20261215/)",
+    "tools/pe_map constants from Server.dll image: 0x1408da50 f64=0.1, 0x1408da58 f64=0.01, 0x1408da60 f64=1.0, 0x1408da68 f32=1.05, 0x1408dc34 f32=0.005, 0x1408dc38 f32=0.5, 0x1408dc3c f32=8.0, signtab 0x1408dc40={0.0,2^32}, 0x1408dc28={0.0,2^32}, 0x1408d9c0 f32=0.0"
+  ],
+  "finding": "FUN_1400c88c is the id-0x22 range resolver ported as alt_range_c88c (replay/alt_factor.py): handle -1 -> lo=f94+g7c8, hi=8*f94+g7c8 (0x1408dc3c=8.0f); row branch scale=(v2c*0.005+0.5)*f94(f64->f32 store), g=(row+0x7c==0)?0:g7c8, terms=(signed(field)+signtab)*scale+g with fields row+0x7c/row+0x80. TRAP CAUGHT: Ghidra renders the sign table as &dc40+(i>>31)*-4 (neg->dc3c=8.0); asm is logical shrl (1400c9b1/c1 ea 1f) idx0->dc40=0.0, idx1->dc44=2^32, so signed+2^32 = unsigned read - the port's `field & 0xFFFFFFFF` is correct for both c88c and sibling c704, and the decompiler reading would have introduced a bug. Getters re-verified vs ports: FUN_140094cc = range_scale_94c (d678*0.01+1.0 f64; skill26>14 -> *(min(v0,10)*0.1+1.0); settings gate *(DAT_1407fc64+0x8c)!=0 with +0xf8 flags bit4/kind0 and bit0x40/kind1 -> *1.05f32 each, independent ifs). FUN_14007cc8 = weapon_skill_value (no row skill14*2; kinds 3/4/5 skill9 BEFORE flag test; row+8&0x10 skill11; kinds 0/1/2/6/7 -> 12/13/10/8/7; else 0.0 const 0x1408d9c0). FUN_1400d678 = stat_getter shape (mod id6 on field+0x50, bonus +0x16c gated by +0xc!=0, clamp <2->1, >=cap->cap). Callers of FUN_1400c88c: FUN_14055c58 x8 (calculator main) + FUN_14024af0 x1. RANGE94_* constant bytes in port match image bytes exactly; tests/test_alt_factor.py 56 OK. No code change needed - ports confirmed.",
+  "status": "VERIFIED (record-only pass): c88c/94cc/7cc8/d678 ports match asm; remaining 0x34 gap is the live fresh-PID single-call join (board deferred row), not arithmetic"
+}
