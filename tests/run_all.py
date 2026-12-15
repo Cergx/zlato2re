@@ -278,7 +278,7 @@ FLOORS = {
     'test_c463_l33_persistence.py': 1,
     'test_c464_t38_roundtrip.py': 1,
     'test_c415_held_load_repair.py': 1,
-    'test_hero_card.py': 13,
+    'test_hero_card.py': 14,
     'test_persons_template.py': 3,
     'test_combat_sim.py': 14,
     'test_magic_entries.py': 22,  # +1 immunity getter-fed wire test

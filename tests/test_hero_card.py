@@ -29,6 +29,32 @@ class CardTests(unittest.TestCase):
                                           + [1]), encumbrance=3)
         self.assertEqual(base['action_points_max'], 38)
         self.assertEqual(over['action_points_max'], 35)
+    def test_life_max_native_sweeps(self):
+        # Native disposable sweeps (RE_TASKS board item): derived
+        # life_max must reproduce every measured maximum exactly.
+        # slot1_constitution_threshold + slot1_worn_life sheets carry
+        # full stat tuples at level 20; con_sweep points are str-8
+        # level-20 sweeps over effective constitution.
+        import json
+        for name in ('slot1_constitution_threshold.json',
+                     'slot1_worn_life.json'):
+            fixture = json.loads((ROOT / 'tests' / 'fixtures'
+                                  / name).read_text(encoding='utf-8'))
+            for sheet in fixture['sheets']:
+                derived = derived_stats(
+                    tuple(sheet['stats']), {},
+                    sheet.get('level', fixture.get('level')))
+                self.assertEqual(derived['life_max'], sheet['maximum'],
+                                 '%s str/con=%s' % (name, sheet['stats'][:2]))
+        sweep = json.loads((ROOT / 'tests' / 'fixtures'
+                            / 'con_sweep_life.json').read_text(
+                                encoding='utf-8'))
+        for point in sweep['points']:
+            derived = derived_stats(
+                (8, point['effective_con'], 0, 0, 0, 0, 0), {}, 20)
+            self.assertEqual(derived['life_max'], point['life_max'],
+                             'con=%s' % point['effective_con'])
+
     # Vertas derived values are formula outputs.
     # LIFE/ENERGY/AP/capacity use the native bounds and match the
     # fixture (21/21/12/20.1).
