@@ -239,9 +239,14 @@ class TestPresentation(unittest.TestCase):
                 heading = _heading_for_row(rows, WALK_DIRECTIONS if moving
                                            else IDLE_DIRECTIONS, row)
                 for col in probe_cols:
-                    self.presentation.update(moving, False, heading,
-                                             base + col * pace)
-                    state = self.presentation.state()
+                    # Fresh producer per probe; native strict gate
+                    # advances one frame per pace+1 step.
+                    presentation = self._producer()
+                    presentation.update(moving, False, heading, base)
+                    for step in range(1, col + 1):
+                        presentation.update(moving, False, heading,
+                                            base + step * (pace + 1))
+                    state = presentation.state()
                     self.assertEqual(state['anim'], anim)
                     self.assertEqual(state['row'], row)
                     self.assertEqual(state['col'], col)
@@ -249,7 +254,7 @@ class TestPresentation(unittest.TestCase):
                     want = sr.person_frame(self.pak, RES, anim=anim,
                                            cell=state['cell'])
                     self.assertIsNotNone(want)
-                    got = self.presentation.frame()
+                    got = presentation.frame()
                     self.assertEqual((got.width, got.height), (want.width, want.height))
                     self.assertEqual(got.tobytes(), want.tobytes(),
                                      '%s cell %d drifted from person_frame'
@@ -314,7 +319,7 @@ class TestPresentation(unittest.TestCase):
         col0 = self.presentation.state()['col']
         position0 = world.controlled.world_position
         guard = 0
-        while world.tick_clock - clock0 < geometry['duration_ms']:
+        while world.tick_clock - clock0 <= geometry['duration_ms']:
             now += 71
             world.advance(now)
             guard += 1
@@ -339,8 +344,12 @@ class TestPresentation(unittest.TestCase):
         self.assertTrue(self.presentation.update(False, False, 1, 1000))
         self.assertEqual(self.presentation.state()['col'], 0)
         self.assertFalse(self.presentation.update(False, False, 1, 1000))
+        # Native gate is strict: elapsed == pace does not advance.
+        self.assertFalse(self.presentation.update(False, False, 1,
+                                                 1000 + idle_pace))
+        self.assertEqual(self.presentation.state()['col'], 0)
         self.assertTrue(self.presentation.update(False, False, 1,
-                                                1000 + idle_pace))
+                                                1000 + idle_pace + 1))
         self.assertEqual(self.presentation.state()['col'], 1)
 
         # turning counts as the movement state: tb_go while it is true
@@ -350,12 +359,16 @@ class TestPresentation(unittest.TestCase):
 
         row_a = self.presentation.state()['row']
         self.presentation.update(True, False, 22, 2000 + 2 * walk_pace)
-        self.assertEqual(self.presentation.state()['col'], 2)
+        # Native gate advances ONE frame and discards the remainder
+        # (epoch restamps to now), never a carried multi-frame jump.
+        self.assertEqual(self.presentation.state()['col'], 1)
         row_b = self.presentation.state()['row']
         self.assertNotEqual(row_a, row_b)
-        self.assertEqual(self.presentation.state()['epoch_ms'], 2000,
-                         'a row change alone must not restart the phase')
-        self.assertEqual(self.presentation.state()['col'], 2)
+        self.assertEqual(self.presentation.state()['epoch_ms'],
+                         2000 + 2 * walk_pace,
+                         'advance restamps the epoch; row change alone '
+                         'does not restart the phase')
+        self.assertEqual(self.presentation.state()['col'], 1)
 
         # arriving back on the idle rows restarts from the mapped direction
         self.assertTrue(self.presentation.update(False, False,
@@ -391,7 +404,8 @@ class TestPresentation(unittest.TestCase):
         for step in range(1, cols):
             live = self._producer()
             live.update(True, False, 10, 7000)
-            self.assertTrue(live.update(True, False, 10, 7000 + step * pace))
+            self.assertTrue(live.update(True, False, 10,
+                                        7000 + step * pace + 1))
             if live.frame().tobytes() != frozen:
                 changed = True
         self.assertTrue(changed, 'a live producer must advance visibly')

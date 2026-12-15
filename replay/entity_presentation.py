@@ -54,10 +54,16 @@ What is explicitly PORT_ONLY (asserted nowhere as native)
   sheet's own row order is NOT established. Only the row COUNT is source-backed
   (5 idle rows, 9 movement rows). A monotone bucket is used so a direction
   change is visible; it is not a recovered compass-to-row table.
-* `phase_clock`: one frame per elapsed `.pad` duration-field milliseconds,
-  restarting when the animation state changes. Whether that record field is a
-  per-frame interval or a whole-animation duration is UNVERIFIED, so the
-  per-frame reading is a labelled convention.
+* `phase_clock`: SOURCE-BACKED (2026-12-15): the Client update
+  FUN_1207dd84 advances one frame when the unsigned elapsed since the
+  last advance STRICTLY exceeds the slot's duration field (record +8,
+  copied to anim slot +0x18 by FUN_1207db14), then stamps last=now --
+  the remainder is DISCARDED, not carried (FUN_1207dc60 steps the
+  frame counter and wraps slots). The idle slot cycle (stay -> fun
+  after >3 loops on a 70% roll; hits slot via the +0x1cc flag) and
+  the movement-tick direction-row mapping remain open; the row here
+  stays the PORT_ONLY bucket above (the idle tick's rect row is the
+  constant 3, FUN_1207dc60 y0 = h*3).
 * No mirror is applied. Mirroring is not used as a facing mechanism here.
 * Row-major cell crop `(cell % cols, cell // cols)` is the already documented
   port assumption inherited from `person_frame`; the fill order is unverified.
@@ -350,19 +356,24 @@ class EntityPresentation:
         rows = self._records[anim]['rows']
         pace_ms = self._records[anim]['duration_ms']
         row = direction_row(heading, rows)
-        if self._epoch_ms is None or anim != self._anim:
+        anim_changed = anim != self._anim
+        if self._epoch_ms is None or anim_changed:
             # Deterministic, bounded transition: a state change restarts the
             # phase at its first frame. A row change alone does not restart it.
             self._epoch_ms = tick_ms
+            self._col = 0
         row_changed = row != self._row
-        anim_changed = anim != self._anim
         self._anim, self._heading = anim, heading
         self._tick_ms = tick_ms
         self._row = row
-        elapsed = max(0, tick_ms - self._epoch_ms)
-        col = (elapsed // pace_ms) % cols
-        frame_changed = col != self._col
-        self._col = col
+        # Native gate (FUN_1207dd84): advance ONE frame when the elapsed
+        # STRICTLY exceeds the duration field, then stamp last=now
+        # (remainder discarded, never carried).
+        frame_changed = False
+        if tick_ms - self._epoch_ms > pace_ms:
+            self._col = (self._col + 1) % cols
+            self._epoch_ms = tick_ms
+            frame_changed = True
         return bool(anim_changed or row_changed or frame_changed)
 
     def state(self):
