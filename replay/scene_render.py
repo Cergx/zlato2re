@@ -77,6 +77,10 @@ class Scene:
         # the exact named points_entrance record; values remain native cell
         # inputs and direction enum, not viewer-pixel coordinates.
         self.entry_point = None
+        # Door collision layer (native Server setter semantics);
+        # built by _load_scene_uncached when the level resolves.
+        # Shared across _scene_copy shells (one world per scene).
+        self.door_layer = None
 
         # --- persons (SWITCHABLE EXPERIMENT, not a proven default) ---
         # RS_AddPerson_N in a level's OWN init.scr/core.scr carries
@@ -254,9 +258,13 @@ class Player:
         if x0 < 0 or y0 < 0 or x1 >= self.scene.width or y1 >= self.scene.height:
             return True
         if getattr(self.scene, 'mhdr_data', None):
+            doors = getattr(self.scene, 'door_layer', None)
             for cy in range(y0 // 9, y1 // 9 + 1):
                 for cx in range(x0 // 12, x1 // 12 + 1):
-                    if self.scene.cell_blocked(cx, cy):
+                    if doors is not None:
+                        if doors.blocked(cx, cy):
+                            return True
+                    elif self.scene.cell_blocked(cx, cy):
                         return True
             return False
         if self.scene.void_mask is None:
@@ -723,6 +731,11 @@ def _load_scene_uncached(pak_levels, level_name, pak_pack, scripts_pak=None,
 
     scene = Scene(level_name, (w, h))
     scene.grid_n = cols
+    try:
+        from door_layer import DoorLayer
+        scene.door_layer = DoorLayer(level_name)
+    except Exception:
+        scene.door_layer = None
 
     # BLK_MHDR layout verified by exact closure over the WHOLE corpus, 175/175.
     #

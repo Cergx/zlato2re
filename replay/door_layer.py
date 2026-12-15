@@ -27,8 +27,35 @@ constructor input, not a silent constant.
 """
 from __future__ import annotations
 
-from replay.door_triggers import load_doors
+import os
+import struct
+
+from automation.host_paths import resolve_host_path
+from replay.lvl_reader import load_level
+from replay.pak_reader import Pak
 from replay.tile_grid import cell_blocked, load_cgrp, load_grid
+
+
+def _door_records(level: str) -> list[dict]:
+    """BLK_DOOR six-string records (no trigger-position join:
+    collision needs only names; positions are render_exits' job
+    in door_triggers.load_doors)."""
+    base = os.fspath(resolve_host_path('authoritative_zlato2')) + '\\Data'
+    data = load_level(Pak(os.path.join(base, 'levels.pak')),
+                      'levels\\lvl\\%s.lvl' % level).first('BLK_DOOR').data
+    (count,) = struct.unpack_from('<I', data, 0)
+    offset = 4
+    records = []
+    for _ in range(count):
+        strings = []
+        for _ in range(6):
+            (length,) = struct.unpack_from('<I', data, offset)
+            strings.append(data[offset + 4:offset + 4 + length].decode())
+            offset += 4 + length
+        records.append({'door': strings[0], 'open': strings[1],
+                        'close': strings[2], 'cg': strings[3],
+                        'alt': strings[4], 'static': strings[5]})
+    return records
 
 
 class DoorLayer:
@@ -39,7 +66,7 @@ class DoorLayer:
         self.grid = load_grid(level)
         self.groups = load_cgrp(level)
         self.doors = {}
-        for rec in load_doors(level):
+        for rec in _door_records(level):
             cg = rec['cg']
             if cg not in self.groups:
                 raise ValueError('door %s references missing CGRP %r'

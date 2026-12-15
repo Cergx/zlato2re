@@ -1,0 +1,7 @@
+{
+  "title": "DoorLayer wired into scene_render (Player.blocked respects closed doors); construction lightened (no render_exits join)",
+  "date": "2026-12-15",
+  "change": "Scene gains door_layer (built in _load_scene_uncached, fail-soft to None); Player.blocked consults door_layer.blocked when present, else Scene.cell_blocked static, else void mask. DoorLayer parses BLK_DOOR records directly (names only) instead of door_triggers.load_doors: the render_exits PNG join made scene builds minutes-slow (measured: targeted triple 324s -> 15s after the change; test_door_layer 2.9s).",
+  "verification": "tests/test_door_layer.py 5 OK (incl. scene Player discrimination at door cell (254,112): blocked closed, free open, footprint shrunk via patched PLAYER_W/H with restore); test_scene_geometry 6 OK via targeted runner (11 total, 15s).",
+  "limits": "DoorLayer shared across _scene_copy shells (one world); initial door state default closed remains a modeling choice (native reads it from the parsed door record, source not yet joined — see door-runtime-semantics evidence). ALT group not applied."
+}
