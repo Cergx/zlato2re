@@ -1,0 +1,10 @@
+{
+  "title": "FUN_14050dd0 ctx merge filter re-verified vs effect_rows.ctx_effect_records port",
+  "date": "2026-12-15",
+  "sources": [
+    "srv_p3 headless CreateAndDump 0x14050dd0 (runs/ctxmerge-20261215/q-console.log)",
+    "replay/effect_rows.py:464 ctx_effect_records; modifier_value FUN_14007fb0 port (evidence/modifier-sum-20261215.json)"
+  ],
+  "finding": "FUN_14050dd0(this, ctx): resolves selected actor row via bitmap DAT_14088dc4+0x2568/0x2564 (same selection shape as FUN_14007e20 family); early-outs when row null or actor+0x14 flags&2 clear. Iterates uVar4=count at row+0x14f4 records (0x14 bytes each) from row+0x110c. Per record: flags=field2 (offset+8), packed=field3 (offset+0xc); skip iff (flags&0x20)!=0 AND (packed&0xffff)!=0 (the else-branch goto only fires when low halfword==0; when 0x20 clear, LAB taken unconditionally). Survivors append verbatim 5 dwords [field0..field4] into ctx bitset/list (FUN_14058654 grow). Port ctx_effect_records = tuple(r for r if not (r[2]&0x20 and (r[3]&0xffff)!=0)) - exact match, order preserved. This closes the static half of board row45 'buff record action unlocalized': records reach FUN_14007fb0 ctx aggregates via this merge (worn rows via FUN_14050a38 sibling); the earlier live discriminator (amounts zeroed -> sheet unchanged) is vacuous for additive modes. Remaining: live discriminator with nonzero amounts/mode bits to prove sheet consumption end-to-end (HWBP/live budget item).",
+  "status": "VERIFIED (record-only): ctx_effect_records port exact vs FUN_14050dd0 asm-decomp"
+}
