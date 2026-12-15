@@ -6340,6 +6340,77 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'nearest=L2.P589_Kor_AferistFriend@149,126 distance=6',
             choice='3')
 
+    def test_walk_p662_l1_2_generated_chained(self):
+        # Potiontraider1 inside l1_2 via the l1_1 anchor chain
+        # (tg_exit_L1_2 pixel 408,443).
+        self._walk_anchor_run(
+            'l1_1', 36, 60, ['exit-select tg_exit_L1_2.scr 408 443'],
+            'p662', '155 123', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P662_potiontraider1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=939 x1 for 175.',
+            'Wallets: Hero 1000->825; merchant 642->817.',
+            'p662l1_2-walk-checkpoint.json', 825, 817, 140, 'merchant',
+            'nearest=L0.P662_potiontraider1@155,123 distance=6')
+
+    def test_walk_p707_l1_2_generated_chained(self):
+        # Spelltraider2 inside l1_2 via the l1_1 anchor chain.
+        self._walk_anchor_run(
+            'l1_1', 36, 60, ['exit-select tg_exit_L1_2.scr 408 443'],
+            'p707', '140 135', 12,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P707_spelltraider2 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=12 '
+            'ref=766 x1 for 750.',
+            'Wallets: Hero 1000->250; merchant 642->1392.',
+            'p707l1_2-walk-checkpoint.json', 250, 1392, 141, 'merchant',
+            'nearest=L0.P707_spelltraider2@140,135 distance=6')
+
+    def test_walk_p655_l1_2_generated_chained(self):
+        # Weapontraides1 inside l1_2 via the l1_1 anchor chain.
+        self._walk_anchor_run(
+            'l1_1', 36, 60, ['exit-select tg_exit_L1_2.scr 408 443'],
+            'p655', '221 173', 10,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P655_weapontraides1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=10 '
+            'ref=256 x1 for 850.',
+            'Wallets: Hero 1000->150; merchant 642->1492.',
+            'p655l1_2-walk-checkpoint.json', 150, 1492, 142, 'merchant',
+            'nearest=L0.P655_weapontraides1@221,173 distance=6')
+
+    def test_walk_p448_l1_2_generated_chained(self):
+        # Life Potion Trader inside l1_2 via the l1_1 anchor chain.
+        self._walk_anchor_run(
+            'l1_1', 36, 60, ['exit-select tg_exit_L1_2.scr 408 443'],
+            'p448', '200 149', 1,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P448_Life_Potion_Trader buyer_wallet=1000 '
+            'seller_wallet=607 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=1 '
+            'ref=439 x1 for 250.',
+            'Wallets: Hero 1000->750; merchant 607->857.',
+            'p448l1_2-walk-checkpoint.json', 750, 857, 143, 'merchant',
+            'nearest=L0.P448_Life_Potion_Trader@200,149 distance=6')
+
+    def test_walk_p711_l1_2_generated_chained(self):
+        # Citizen8 inside l1_2 via the l1_1 anchor chain.
+        self._walk_anchor_run(
+            'l1_1', 36, 60, ['exit-select tg_exit_L1_2.scr 408 443'],
+            'p711', '157 144', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P711_citizen8 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=413 x1 for 187.',
+            'Wallets: Hero 1000->813; merchant 642->829.',
+            'p711l1_2-walk-checkpoint.json', 813, 829, 144, 'merchant',
+            'nearest=L0.P711_citizen8@157,144 distance=6')
+
     def test_walk_p88_l3_1_2_generated_chained(self):
         # Ra_Town_Jeveler (l3_1_2 (53,40)) via the l3_1 anchor chain;
         # custom d88 trade reply is choose 2.
