@@ -106,6 +106,18 @@ class EffectRowsTests(TestCase):
         self.assertEqual(tail_out_value(5, 17, draw_rng=0), 8)
         self.assertEqual(tail_out_value(5, 17, addon=True), 17)
 
+    def test_dmg_factor_pct(self):
+        # FUN_1400a4f8/a870/a6b4 tail: round619c + clamp [0,90].
+        from replay.effect_rows import DMG_FACTOR_MODIFIERS, dmg_factor_pct
+        self.assertEqual(DMG_FACTOR_MODIFIERS, {0x21: 0x13, 0x22: 0x14,
+                                                0x23: 0x15})
+        self.assertEqual(dmg_factor_pct(0x21, 42.4), 42)
+        self.assertEqual(dmg_factor_pct(0x22, 42.5), 43)
+        self.assertEqual(dmg_factor_pct(0x23, -3.0), 0)
+        self.assertEqual(dmg_factor_pct(0x21, 140.0), 90)
+        with self.assertRaises(ValueError):
+            dmg_factor_pct(0x30, 10.0)
+
     def test_summon_clear_flag(self):
         self.assertEqual(summon_case(0x4A), 'SUMMONED_L0_M59_Demishadow')
         self.assertEqual(summon_case(0x4D), 'SUMMONED_L0_M10_Violia')

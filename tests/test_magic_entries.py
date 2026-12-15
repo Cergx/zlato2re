@@ -231,6 +231,11 @@ class MagicEntriesTest(unittest.TestCase):
         self.assertEqual(out['target_life'], 80)
         refused = resolve_entry_cast(e, **kw)
         self.assertEqual(refused['reason'], 'missing-factor-pct')
+        # Getter-fed path: mod_result 13.0 -> factor 13 ->
+        # row_damage(13, 13, 0x41): (13*-0.01+1)*13 = 11.31 -> 11.
+        fed = resolve_entry_cast(e, dmg_mod_result=13.0, **kw)
+        self.assertTrue(fed['cast'])
+        self.assertEqual(fed['delta'], 11)
 
     def test_header_example_excluded(self):
         # The FORMAT example in the file header is commented out and

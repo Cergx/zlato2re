@@ -174,6 +174,23 @@ def immunity_resist_pct(skills, k, mod_result, *, addon=False):
     return 0 if value < 1 else 90 if value > 90 else value
 
 
+DMG_FACTOR_MODIFIERS = {0x21: 0x13, 0x22: 0x14, 0x23: 0x15}
+
+
+def dmg_factor_pct(effect_id, mod_result):
+    """FUN_1400a4f8/a870/a6b4: physical DMG factor percent (ids
+    0x21/0x22/0x23). mod_result is the explicit FUN_14007fb0 return
+    over the getter's modifier-transformed sum (modifier ids
+    0x13/0x14/0x15 respectively; see DMG_FACTOR_MODIFIERS); the
+    getter tail is round619c then clamp [0, 90], identical to
+    immunity_factor_pct. Raises ValueError for other ids.
+    """
+    if effect_id not in DMG_FACTOR_MODIFIERS:
+        raise ValueError('no dmg factor getter for id %#x' % effect_id)
+    value = _native_round(mod_result)
+    return 0 if value < 1 else 90 if value > 90 else value
+
+
 def immunity_factor_pct(skills, k, mod_result):
     """0x1400d0a8..0x1400d350: elemental factor pct (damage side).
 

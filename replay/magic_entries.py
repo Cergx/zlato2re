@@ -17,6 +17,7 @@ import re
 import struct
 
 from automation.host_paths import resolve_host_path
+from replay.effect_rows import dmg_factor_pct
 from replay.magic_cost import (
     IDSPEC_CRUSHING_DMG, IDSPEC_ENERGY_CURRENT, IDSPEC_HACKING_DMG,
     IDSPEC_HEALTH_CURRENT, IDSPEC_PRICKING_DMG, IDSPEC_TRANSFER_ENERGY,
@@ -387,7 +388,7 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
                        target_locked=False, target_kind=None,
                        target_present=True, factor_pct=None, base_damage=0,
                        addon=False, draw_rng=None, attacker_skill2=0,
-                       attacker_skill3=0) -> dict:
+                       attacker_skill3=0, dmg_mod_result=None) -> dict:
     """Resolve one cast of a parsed entry through resolve_cast.
 
     Contained consumer join: entry cost fields -> affordability ->
@@ -421,10 +422,13 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
                 **priced, 'unknown_flags': special.get('unknown_flags') or []}
     if special['idspec_id'] in (IDSPEC_IDS['IDSPEC_HACKING_DMG'],
                                 IDSPEC_IDS['IDSPEC_CRUSHING_DMG'],
-                                IDSPEC_IDS['IDSPEC_PRICKING_DMG']) \
-            and factor_pct is None:
-        return {'cast': False, 'reason': 'missing-factor-pct', **base,
-                **priced}
+                                IDSPEC_IDS['IDSPEC_PRICKING_DMG']):
+        if factor_pct is None and dmg_mod_result is not None:
+            factor_pct = dmg_factor_pct(special['idspec_id'],
+                                        dmg_mod_result)
+        if factor_pct is None:
+            return {'cast': False, 'reason': 'missing-factor-pct',
+                    **base, **priced}
     amount = special_value(special['base_value'], special['k_value'],
                            spell_scale(intel, skill17))
     result = resolve_cast(

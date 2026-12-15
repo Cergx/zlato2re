@@ -47,7 +47,7 @@ FLOORS = {
     'test_compositor.py': 6, 'test_dialogue.py': 13, 'test_dialogue_corpus.py': 6,
     'test_alt_factor.py': 56,
     'test_calc_gate.py': 18,
-    'test_effect_rows.py': 26,
+    'test_effect_rows.py': 27,
     'test_modifier_eval.py': 8,
     'test_pathcost.py': 8,  # FUN_140025ac/25cc/27c4/029dc/02ae0 leaves
     'test_pathfind.py': 13,  # FUN_1400ff28/ffd4 + FUN_14010d38 twin
@@ -280,7 +280,7 @@ FLOORS = {
     'test_c415_held_load_repair.py': 1,
     'test_hero_card.py': 12,
     'test_combat_sim.py': 14,
-    'test_magic_entries.py': 18,
+    'test_magic_entries.py': 18,  # +0 dmg-factor-fed assert inside existing test (count unchanged)
     'test_ai_arm.py': 32,  # +5 AoE-danger scan (octile metric, filters, range band, world pick); +8 audited 2026-12-15; docstring-only latch note 2026-12-15 (no count change)
     'test_terminal_legs_l13.py': 9,
     'test_spells.py': 4,
