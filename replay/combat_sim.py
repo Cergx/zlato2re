@@ -12,8 +12,10 @@ Zem->Ilon P0.85 ([INFERENCE] symmetric). LIFE 80/44/99 from live
 sheets; death ends that fighter; Ilon dead is victory, party wiped is
 defeat. Ilon turns run modelled resolver arming (replay/ai_arm.py):
 RNG weapon pick + d598 keep branch; the frozen chain fires only on
-a ranged (0x100) pick, melee picks take the mean path. No ticker,
-movement, range gating, or spells.
+a ranged (0x100) pick, melee picks take the mean path. No movement
+or range gating. Spells are opt-in (hero_spell): the hero casts via
+the contained resolve_cast join with effect records ticking at
+round end; the frozen demo path stays spell-free.
 """
 from __future__ import annotations
 
@@ -112,7 +114,9 @@ def demo_hero_ammo(worn, wallet) -> tuple[tuple[int, int], ...]:
 def simulate_battle(seed: int, max_rounds: int = 60,
                     hero_ammo: tuple[tuple[int, int], ...] = ((919, 50),
                                                               (920, 50)),
-                    zem_ammo: tuple[tuple[int, int], ...] = ((924, 50),)
+                    zem_ammo: tuple[tuple[int, int], ...] = ((924, 50),),
+                    hero_spell: str | None = None,
+                    hero_pools: tuple[int, int] = (50, 38),
                     ) -> dict:
     """Run the scripted battle; returns the full event log + outcome.
 
@@ -121,6 +125,16 @@ def simulate_battle(seed: int, max_rounds: int = 60,
     Stacks are spent in the order given; pass worn stacks first via
     worn_first_ammo. At zero the shot is skipped ([INFERENCE] no-ammo
     behavior; native refusal unobserved).
+
+    hero_spell (opt-in, default None = frozen demo unchanged): magic
+    entry name the hero casts at Ilon each hero turn via the contained
+    resolve_cast join (replay/magic_entries), slot1-Cergx-like sheet
+    (intel 11, skill17 1, school skill 1, pools hero_pools EP/AP,
+    deterministic amount_draw=0). Unaffordable casts fall back to
+    the arrow path. Effect rows append to the target's records and
+    tick at round end (tick_timed_durations + tick_poison, elapsed
+    1/round convention). Pools start at hero_pools; damage lands
+    through the resolver's own target_life accounting.
     """
     rng = random.Random(seed)
     # Native arming RNG (FUN_140061e4) is its own stream; keep it
@@ -134,10 +148,47 @@ def simulate_battle(seed: int, max_rounds: int = 60,
     quivers = {'hero': ARROW_UIDS, 'zem': BOLT_UIDS}
     events = []
     outcome = 'undecided'
+    pools = {'hero': list(hero_pools)}  # [EP, AP]
+    records = {name: [] for name in life}
+    spell_entry = None
+    if hero_spell is not None:
+        from replay.magic_entries import load_magic_entries
+        spell_entry = load_magic_entries()[hero_spell]
     for rnd in range(1, max_rounds + 1):
         for src, tgt in ORDER:
             if not alive[src] or not alive[tgt]:
                 continue
+            if src == 'hero' and spell_entry is not None:
+                from replay.magic_entries import resolve_entry_cast
+                cast = resolve_entry_cast(
+                    spell_entry, caster_ep=pools['hero'][0],
+                    caster_ap=pools['hero'][1], caster_life=life['hero'],
+                    caster_life_max=MAX_LIFE['hero'], target_life=life[tgt],
+                    target_energy=50, intel=11, skill17=1,
+                    school_skill=1, amount_draw=0,
+                    effect_records=records[tgt])
+                if cast['cast']:
+                    pools['hero'] = [cast['caster_ep'], cast['caster_ap']]
+                    if 'effect_records' in cast:
+                        records[tgt] = cast['effect_records']
+                    if 'target_life' in cast:
+                        life[tgt] = cast['target_life']
+                    dmg = cast.get('delta') or 0
+                    events.append({'round': rnd, 'src': src, 'tgt': tgt,
+                                   'via': 'spell', 'spell': hero_spell,
+                                   'hit': True, 'dmg': dmg, 'crit': False,
+                                   'arm': None, 'life': dict(life)})
+                    if life[tgt] <= 0:
+                        alive[tgt] = False
+                        life[tgt] = 0
+                        events.append({'round': rnd, 'death': tgt})
+                    if not alive['ilon']:
+                        outcome = 'victory'
+                        break
+                    if not alive['hero'] and not alive['zem']:
+                        outcome = 'defeat'
+                        break
+                    continue
             if src in quivers:
                 stack = next((entry for entry in ammo[src]
                               if entry[0] in quivers[src] and entry[1] > 0),
@@ -191,12 +242,41 @@ def simulate_battle(seed: int, max_rounds: int = 60,
             if not alive['hero'] and not alive['zem']:
                 outcome = 'defeat'
                 break
+        if outcome == 'undecided' and spell_entry is not None:
+            # Round-end effect ticks (elapsed 1/round convention):
+            # duration expiry first, then poison pool damage.
+            from replay.effect_rows import tick_poison, tick_timed_durations
+            for name in ('hero', 'zem', 'ilon'):
+                if not alive[name] or not records[name]:
+                    continue
+                records[name] = tick_timed_durations(records[name], 1)
+                records[name], tick_dmg = tick_poison(records[name], 1,
+                                                      False)
+                if tick_dmg:
+                    life[name] -= tick_dmg
+                    events.append({'round': rnd, 'src': name, 'tgt': name,
+                                   'via': 'tick', 'hit': False,
+                                   'dmg': tick_dmg, 'crit': False,
+                                   'arm': None, 'life': dict(life)})
+                if life[name] <= 0:
+                    alive[name] = False
+                    life[name] = 0
+                    events.append({'round': rnd, 'death': name})
+            if not alive['ilon']:
+                outcome = 'victory'
+            elif not alive['hero'] and not alive['zem']:
+                outcome = 'defeat'
         if outcome != 'undecided':
             break
-    return {'outcome': outcome, 'rounds': rnd, 'life': life,
-            'events': events,
-            'ammo_left': {src: tuple((uid, left) for uid, left in stacks)
-                          for src, stacks in ammo.items()}}
+    result = {'outcome': outcome, 'rounds': rnd, 'life': life,
+              'events': events,
+              'ammo_left': {src: tuple((uid, left) for uid, left in stacks)
+                            for src, stacks in ammo.items()}}
+    if spell_entry is not None:
+        result['pools'] = {'hero': tuple(pools['hero'])}
+        result['records'] = {name: list(recs)
+                             for name, recs in records.items()}
+    return result
 
 
 def presentation_events(result: dict) -> list[dict]:

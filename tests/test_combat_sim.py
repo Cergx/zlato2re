@@ -13,6 +13,35 @@ from replay.combat_sim import (MAX_LIFE, combat_sfx_keys, presentation_events,
 
 
 class CombatSimTest(unittest.TestCase):
+    def test_hero_spell_boiling_blood(self):
+        # Opt-in spell join: round-1 cast debits EP13/AP20 and hits
+        # for 25 (HEALTH_CURRENT -25 relative at LIFE 99); round 2
+        # AP 18 < 20 refuses by affordability -> arrow fallback.
+        result = simulate_battle(1, hero_spell='dark_boiling_blood')
+        self.assertEqual(result['outcome'], 'victory')
+        self.assertEqual(result['rounds'], 3)
+        self.assertEqual(result['pools'], {'hero': (37, 18)})
+        first = result['events'][0]
+        self.assertEqual((first['via'], first['spell'], first['dmg']),
+                         ('spell', 'dark_boiling_blood', 25))
+        self.assertEqual(first['life']['ilon'], 74)
+        round2_hero = [e for e in result['events']
+                       if e['round'] == 2 and e['src'] == 'hero'][0]
+        self.assertEqual(round2_hero['via'], 'mean')
+        self.assertNotIn('pools', simulate_battle(1))
+
+    def test_hero_spell_buff_records_tick(self):
+        # Buff arm appends effect rows to the target; round-end
+        # ticks decrement packed durations (0x800 -> 0x200/0x300
+        # after 6/5 ticks); third cast refuses on AP.
+        result = simulate_battle(1, hero_spell='gods_ice_blood')
+        self.assertEqual(result['pools'], {'hero': (32, 8)})
+        spells = [e for e in result['events'] if e.get('via') == 'spell']
+        self.assertEqual(len(spells), 2)
+        self.assertEqual(result['records']['ilon'],
+                         [(3, 16, 0x450, 0x200, -1),
+                          (3, 16, 0x450, 0x300, -1)])
+
     def test_deterministic_per_seed(self):
         self.assertEqual(simulate_battle(1), simulate_battle(1))
 
