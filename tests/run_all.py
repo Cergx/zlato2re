@@ -217,7 +217,7 @@ FLOORS = {
     'test_save_editor.py': 22,
     'test_life_regen.py': 5,
     'test_stat_training.py': 18,
-    'test_magic_cost.py': 47,  # +3 buff-arm tests; +7 pre-roll/getter/roll/side-row tests; +4 time-gate/completion tests
+    'test_magic_cost.py': 49,  # +3 buff-arm tests; +7 pre-roll/getter/roll/side-row tests; +4 time-gate/completion tests; +2 amount-word tests
     'test_hero_core.py': 2,
     'test_c386_schema27_journey.py': 16,
     'test_c387_marker_retarget.py': 1,

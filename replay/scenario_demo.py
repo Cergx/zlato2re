@@ -75,7 +75,10 @@ def spell_cast_projection(pools, intel, skill17, skills):
         load_magic_entries()['dark_boiling_blood'],
         caster_ep=ep, caster_ap=ap, caster_life=life,
         caster_life_max=life, target_life=life, target_energy=ep,
-        intel=intel, skill17=skill17, school_skill=skills[3])
+        intel=intel, skill17=skill17, school_skill=skills[3],
+        # Deterministic projection: native draws _rand() per cast
+        # (f980 head range decode); draw 0 pins the lo endpoint.
+        amount_draw=0)
     return {k: cast.get(k) for k in (
         'cast', 'reason', 'idspec', 'ep_cost', 'ap_cost', 'delta',
         'caster_ep', 'caster_ap', 'target_life')}

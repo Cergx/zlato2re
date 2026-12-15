@@ -89,7 +89,7 @@ class MagicEntriesTest(unittest.TestCase):
         out = resolve_entry_cast(
             e, caster_ep=33, caster_ap=27, caster_life=80,
             caster_life_max=80, target_life=80, target_energy=50,
-            intel=11, skill17=1, school_skill=1)
+            intel=11, skill17=1, school_skill=1, amount_draw=0)
         self.assertTrue(out['cast'])
         self.assertEqual(out['idspec'], 'IDSPEC_HEALTH_CURRENT')
         self.assertEqual((out['ep_cost'], out['ap_cost']), (13, 20))
@@ -146,7 +146,7 @@ class MagicEntriesTest(unittest.TestCase):
         e = self.entries['dark_boiling_blood']
         kw = dict(caster_ep=33, caster_ap=27, caster_life=80,
                   caster_life_max=80, target_life=80, target_energy=50,
-                  intel=11, skill17=1, school_skill=1)
+                  intel=11, skill17=1, school_skill=1, amount_draw=0)
         poor = resolve_entry_cast(e, **{**kw, 'caster_ep': 12})
         self.assertEqual(poor['reason'], 'unaffordable')
         self.assertEqual(poor['ep_cost'], 13)
@@ -185,7 +185,7 @@ class MagicEntriesTest(unittest.TestCase):
         e = self.entries['dark_boiling_blood']  # ENEMY, aimed_cast=1
         kw = dict(caster_ep=33, caster_ap=27, caster_life=80,
                   caster_life_max=80, target_life=80, target_energy=50,
-                  intel=11, skill17=1, school_skill=1)
+                  intel=11, skill17=1, school_skill=1, amount_draw=0)
         ally = resolve_entry_cast(e, target_kind='ally', **kw)
         self.assertEqual(ally['reason'], 'target-kind-mismatch')
         self.assertFalse(ally['cast'])

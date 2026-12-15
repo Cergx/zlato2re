@@ -13,7 +13,8 @@ from replay.magic_cost import (IDSPEC_DISPELL, IDSPEC_ENERGY_CURRENT,
                                SPECF_RESIST_GATE_BYPASS, SPECF_TIME_PERMANENT,
                                SPECF_VALUE_CHANGE_ABSOLUTE,
                                SPECF_VALUE_CHANGE_RELATIVE, health_current_damage,
-                               resolve_cast, round_half_619c,
+                               amount_word_randomize, resolve_cast,
+                               round_half_619c,
                                school_resist_getter, school_resist_roll,
                                special_value, spell_ap_cost,
                                spell_ep_cost, spell_scale)
@@ -123,7 +124,8 @@ class ResolveCastTest(unittest.TestCase):
         kw = dict(caster_ep=50, caster_ap=30, caster_life=80,
                   caster_life_max=80, target_life=80, target_energy=50,
                   idspec=IDSPEC_HEALTH_CURRENT, amount=-25,
-                  flags=SPECF_TIME_PERMANENT | SPECF_VALUE_CHANGE_RELATIVE)
+                  flags=SPECF_TIME_PERMANENT | SPECF_VALUE_CHANGE_RELATIVE,
+                  amount_draw=0)
         kw.update(self.ENTRY)
         kw.update(over)
         return resolve_cast(**kw)
@@ -391,6 +393,28 @@ class ResolveCastTest(unittest.TestCase):
                          target_status_count=5, target_reload_ok=True,
                          pre_roll=True, school_resist=0)
         self.assertEqual(zero['result_flags'], 0x800)
+
+    def test_amount_word_randomize(self):
+        # f980 head (asm 0x1404f9b5): plain amount untouched;
+        # encoded lo|hi<<16 draws via FUN_140061e4; negative lo
+        # always draws (compare vs 0xffff0000 unreachable).
+        self.assertEqual(amount_word_randomize(10, None), 10)
+        word = 5 | (15 << 16)
+        self.assertEqual(amount_word_randomize(word, 0), 5)
+        self.assertEqual(amount_word_randomize(word, 32767), 15)
+        self.assertEqual(amount_word_randomize(-5, 0), -5)
+        self.assertEqual(amount_word_randomize(-5, 32767), -1)
+        self.assertEqual(amount_word_randomize(100 << 16, 16384), 50)
+        with self.assertRaises(ValueError):
+            amount_word_randomize(word, None)
+
+    def test_amount_word_append_keeps_raw(self):
+        # The resolver append row carries the ORIGINAL amount
+        # word; only the applied arm sees the drawn value.
+        word = 5 | (15 << 16)
+        out = self.cast(idspec=4, amount=word, flags=0x41,
+                        amount_draw=32767)
+        self.assertEqual(out['effect_row'], (4, word, 0x441, 0))
 
     def test_map_walker_sets_global_flag(self):
         # Case 0x48: *(DAT_1407fb70+0x8c) := 1; no pool effects.

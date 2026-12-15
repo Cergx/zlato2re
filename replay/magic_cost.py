@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import struct
 
+from replay.alt_factor import alt_ranged_draw
 from replay.effect_rows import (dmg_record_appends, pool_read_delta,
                                summon_search_cell,
                                pool_write_back, resist_roll, row_damage,
@@ -157,6 +158,28 @@ NIGHT_PHASE = 0.0
 DAY_PHASE = 1.0
 
 
+def amount_word_randomize(amount: int, draw: int | None) -> int:
+    """FUN_1404f980 head amount-word range decode (asm-verified
+    0x1404f9b5-0x1404fa0c): lo = signed16(word & 0xffff),
+    hi = signed16(word >> 16); when (word & 0x8000) == 0 the
+    draw fires iff (word & 0x0ffff000) != 0; when bit 0x8000 is
+    set the asm compares (word & 0x0ffff000) against 0xffff0000
+    -- unreachable, so the draw always fires. The draw itself is
+    FUN_140061e4(lo, hi) via alt_factor.alt_ranged_draw with the
+    explicit _rand() value. Plain small amounts never fire.
+    """
+    word = amount & 0xFFFFFFFF
+    if (word & 0x8000) == 0 and (word & 0x0FFFF000) == 0:
+        return amount
+    lo = word & 0xFFFF
+    if lo & 0x8000:
+        lo -= 0x10000
+    hi = (word >> 16) & 0xFFFF
+    if hi & 0x8000:
+        hi -= 0x10000
+    return alt_ranged_draw(lo, hi, draw)
+
+
 def _f32(x: float) -> float:
     return struct.unpack('<f', struct.pack('<f', x))[0]
 
@@ -253,7 +276,7 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
                  duration_base=0, duration_k=0,
                  pre_roll=False, school_resist=None, school_draw=None,
                  weapon_immune=False, spell_flags_110=0,
-                 side_row_key=None, clock_phase=None):
+                 side_row_key=None, clock_phase=None, amount_draw=None):
     """Joined contained cast chain: costs -> debit -> one IDSpec arm.
 
     Costs come from spell_ep_cost/spell_ap_cost; an unaffordable
@@ -324,10 +347,11 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
             hours = int(total / 60)
             packed_time = (total - hours * 60) * 0x100 | hours
         out['delta'] = 0
-        out['effect_row'] = (idspec, amount, flags | 0x400, packed_time)
+        out['effect_row'] = (idspec, raw_amount, flags | 0x400,
+                             packed_time)
         if packed_time != 0 and side_row_key in SIDE_ROWS:
             side_id, side_msg = SIDE_ROWS[side_row_key]
-            out['side_row'] = (side_id, amount, flags | 0x400,
+            out['side_row'] = (side_id, raw_amount, flags | 0x400,
                                packed_time)
             out['side_msg'] = side_msg
 
@@ -361,6 +385,11 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
                                      else 0x800)
             out['resist_msg'] = 0xFC
             return out
+
+    # f980 randomizes its stack copy only: arms see the drawn
+    # amount, the resolver append row keeps the original.
+    raw_amount = amount
+    amount = amount_word_randomize(amount, amount_draw)
 
     if clock_phase is not None and (
             ((flags & 2) and clock_phase != DAY_PHASE)
