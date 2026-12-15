@@ -1,0 +1,32 @@
+{
+  "title": "Integrated viewer battle scenario audit: minimal end-to-end slice defined",
+  "date": "2026-12-15",
+  "current_state": {
+    "viewer_demo_battle": "run_demo_battle (input_play.py:3508) auto-plays simulate_battle(seed=1) wholesale; presentation flashes hero entity actions; result discarded except label text. No world mutation: ammo/pools/LIFE never written back.",
+    "combat_sim": "Monolithic frozen 3-fighter script (hero/zem/ilon, fixed ORDER, no movement/range). Only ilon->hero ranged uses the real ported 0x100 chain with f26c3-frozen bundles; other pairs p_roll + fixed means (documented [INFERENCE]). Internal pools/ammo; hero_spell opt-in already step-shaped via resolve_entry_cast.",
+    "viewer_world": "Calculated-journey session with hero_owner (items/ammo), saved_cast (pools/intel/skills/spellbook from loaded save), saved_worn/wallet, ground_routes.plan movement wired for hero clicks; placed actors rendered from level data; companions (Zemfira/Ilon sprites) present in slot1-derived scenes.",
+    "ai_arm": "arm_enemy_attack ported (RNG weapon pick + d598 keep), consumed only inside simulate_battle for Ilon turns.",
+    "magic": "resolve_entry_cast contained join consumed by scenario_demo projection, viewer per-spell cast, and combat_sim hero_spell."
+  },
+  "gaps": [
+    "No single-action step API: simulate_battle loop body (ammo spend, arming, chain/mean resolution, death contract, effect tick) is fused.",
+    "Opponent is a frozen bundle, not sourced from viewer placed-actor/server-row stats.",
+    "No targeting/range/movement integration: ORDER fixed, positions ignored.",
+    "No persistence: battle outcomes do not mutate hero_owner items, saved_cast pools, or checkpoint state."
+  ],
+  "minimal_slice": {
+    "name": "Skirmish vs placed Ilon (PORT_ONLY, session-only state)",
+    "steps": [
+      "Extract step_attack(state, src, tgt, rng, arm_rng) from simulate_battle loop body; frozen demo outputs must stay identical (existing tests pin seeds/outcomes).",
+      "Viewer: 'Skirmish Ilon (PORT_ONLY)' button builds combatant state from loaded save (hero sheet/pools/ammo via saved_cast+demo_hero_ammo; Ilon slot1 stats LIFE 99 + frozen bundles, labeled approximation when loaded hero != Cergx fixture).",
+      "Clicking the Ilon sprite (or Attack button) walks the hero into bow range via existing ground_routes.plan, then resolves one shot through step_attack; ammo spends from the real worn/wallet stacks; Ilon retaliates once (ai_arm pick; ranged pick -> frozen chain vs hero).",
+      "LIFE/EP/AP pools and effect records persist in state['skirmish'] across clicks and reflect in battle_label; hero spell button remains available in-skirmish (resolve_entry_cast step). Death/victory ends with explicit label; no checkpoint write (session-only, labeled).",
+      "Tests: step-vs-simulate equivalence on frozen seeds; gated-Tk click-path harness asserting ammo/LIFE mutation across two actions."
+    ],
+    "explicit_approximations": [
+      "Ilon opponent stats/bundles frozen from slot1/f26c3 (not live server-row read of the placed sprite).",
+      "Mean-path damages for non-chain pairs remain the documented [INFERENCE] constants.",
+      "Session-only persistence; checkpoint codec untouched."
+    ]
+  }
+}
