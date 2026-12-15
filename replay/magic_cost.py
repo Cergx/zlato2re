@@ -113,6 +113,14 @@ IDSPEC_DMG_PASSTHROUGH = frozenset((
 #: flags bit 0x400: when clear, shared-tail DMG arms run the resist
 #: pre-gate (FUN_140061e4(0,100) roll below the getter percent ->
 #: no effect); the resolver battery always sets it (Dec13 census).
+#: Buff/append arms: ids with NO case in the FUN_1404f980 switch.
+#: The resolver (FUN_140549a0) appends their rows itself via
+#: FUN_1401792c when the applier returns 0 (the default case).
+#: Every other id 0..0x4d is handled by an explicit f980 arm.
+IDSPEC_BUFF = frozenset(set(range(0x4E)) - {
+    0, 1, 2, 0x1F, 0x20, 0x21, 0x22, 0x23,
+    0x24, 0x25, 0x26, 0x27, 0x28, 0x29,
+    0x30, 0x31, 0x47, 0x48, 0x4A, 0x4B, 0x4C, 0x4D})
 SPECF_RESIST_GATE_BYPASS = 0x400
 SPECF_TIME_PERMANENT = 0x01
 SPECF_VALUE_CHANGE_ABSOLUTE = 0x40
@@ -146,7 +154,8 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
                  attacker_skill3=0, resist_pct=None, resist_draw=None,
                  target_status_count=None, target_reload_ok=None,
                  summon_pos=None, summon_draw=None, time_scale=None,
-                 summon_center=None, summon_accept=None):
+                 summon_center=None, summon_accept=None,
+                 duration_base=0, duration_k=0):
     """Joined contained cast chain: costs -> debit -> one IDSpec arm.
 
     Costs come from spell_ep_cost/spell_ap_cost; an unaffordable
@@ -166,7 +175,10 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
     then row_damage, then the tail draw), 0x47 DISPELL (status
     count reset + context reload outcome), 0x48 MAP_WALKER
     (global flag) and 0x4a-0x4d SUMMON (spawn request with
-    explicit resolved cell + draw). Other IDSpec ids raise
+    explicit resolved cell + draw). Ids with no FUN_1404f980 case
+    (IDSPEC_BUFF: RES/IMMUN/stat/CHT/status families) append their
+    row via the resolver path (effect_row; flags | 0x400, packed
+    duration when flags & 0x38). Other IDSpec ids raise
     ValueError (fail-closed; not ported here). Returns
     the post-cast pools plus ep_cost/ap_cost/delta.
     """
@@ -323,6 +335,22 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
             'pos': tuple(summon_pos), 'draw': summon_draw,
             'duration': {'days': sign * days, 'hours': sign * hours,
                          'minutes': sign * minutes}}
+    elif idspec in IDSPEC_BUFF:
+        # No FUN_1404f980 case: the applier returns 0 and the
+        # resolver (FUN_140549a0) appends the row itself via
+        # FUN_1401792c(target, &row) with flags | 0x400. The time
+        # field packs trunc(k_duration*scale + base_duration) as
+        # (minutes % 60) << 8 | (minutes / 60) (C trunc division),
+        # computed only when flags & 0x38 (TIME_INTERVAL/IMMEDIATE/
+        # DELAYED bits); otherwise the packed field stays 0.
+        packed_time = 0
+        if flags & 0x38:
+            total = int(duration_k * spell_scale(intel, skill17)
+                        + duration_base)
+            hours = int(total / 60)
+            packed_time = (total - hours * 60) * 0x100 | hours
+        out['delta'] = 0
+        out['effect_row'] = (idspec, amount, flags | 0x400, packed_time)
     else:
         raise ValueError('unsupported IDSpec arm for resolve_cast: %#x' % idspec)
     return out

@@ -97,17 +97,34 @@ class MagicEntriesTest(unittest.TestCase):
         self.assertEqual(out['delta'], 20)
         self.assertEqual(out['target_life'], 60)
 
-    def test_resolve_entry_cast_no_ported_special(self):
-        # elem_brick_wall specials are *_RES ids (name-only): the
-        # cast prices but refuses fail-closed without writes.
+    def test_resolve_entry_cast_brick_wall_buff_row(self):
+        # elem_brick_wall specials are *_RES ids (no FUN_1404f980
+        # case): the cast debits and the resolver appends the first
+        # special's row (HACKING_RES 19, amount 16 at scale
+        # spell_scale(11,1); duration trunc(2*scale+0)=2 packed
+        # (2%60)<<8 | 0 = 0x200; flags 0x50 | 0x400).
         e = self.entries['elem_brick_wall']
         out = resolve_entry_cast(
             e, caster_ep=33, caster_ap=27, caster_life=80,
             caster_life_max=80, target_life=80, target_energy=50,
             intel=11, skill17=1, school_skill=1)
-        self.assertFalse(out['cast'])
-        self.assertEqual(out['reason'], 'no-ported-special')
+        self.assertTrue(out['cast'])
+        self.assertEqual(out['idspec'], 'IDSPEC_HACKING_RES')
         self.assertEqual((out['ep_cost'], out['ap_cost']), (5, 10))
+        self.assertEqual(out['delta'], 0)
+        self.assertEqual(out['effect_row'], (19, 16, 0x450, 0x200))
+
+    def test_resolve_entry_cast_gods_ice_blood_buff_row(self):
+        # First special POISON_RES (id 3): amount 16; duration
+        # trunc(0*scale+8)=8 packed 0x800.
+        e = self.entries['gods_ice_blood']
+        out = resolve_entry_cast(
+            e, caster_ep=33, caster_ap=27, caster_life=80,
+            caster_life_max=80, target_life=80, target_energy=50,
+            intel=11, skill17=1, school_skill=0)
+        self.assertTrue(out['cast'])
+        self.assertEqual(out['idspec'], 'IDSPEC_POISON_RES')
+        self.assertEqual(out['effect_row'], (3, 16, 0x450, 0x800))
 
     def test_resolve_entry_cast_refusals(self):
         e = self.entries['dark_boiling_blood']

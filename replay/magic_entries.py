@@ -5,10 +5,10 @@ The .scr text format is documented in the file header itself
 school). Each entry carries EP/AP cost fields (base/k) and one or
 more `special:` blocks (IDSPEC name + base/k value + SPECF flags).
 This loader preserves every parsed field; numeric IDSPEC ids
-(78, FUN_0041fd20) and SPECF bits (10, FUN_0042016c) resolve fully,
-while resolve_entry_cast applies only the four arms ported in
-replay/magic_cost (0x1f/0x20/0x30/0x31) — other ids stay
-name+number data for future arm ports.
+(78, FUN_0041fd20) and SPECF bits (10, FUN_0042016c) resolve fully.
+resolve_entry_cast applies the FUN_1404f980 arms ported in
+replay/magic_cost plus the resolver-append buff arms (ids with no
+f980 case append their row; see IDSPEC_BUFF there).
 """
 from __future__ import annotations
 
@@ -21,7 +21,8 @@ from replay.effect_rows import (dmg_factor_pct, immunity_factor_pct,
                                immunity_resist_pct,
                                physical_resist_gate_pct, physical_resist_pct)
 from replay.magic_cost import (
-    IDSPEC_CRUSHING_DMG, IDSPEC_ENERGY_CURRENT, IDSPEC_HACKING_DMG,
+    IDSPEC_BUFF, IDSPEC_CRUSHING_DMG, IDSPEC_ENERGY_CURRENT,
+    IDSPEC_HACKING_DMG,
     IDSPEC_COLD_DMG, IDSPEC_DISPELL, IDSPEC_DMG_DRAW,
     IDSPEC_FIRE_DMG, IDSPEC_HEALTH_CURRENT, IDSPEC_MAP_WALKER,
     IDSPEC_POISON_DMG, IDSPEC_PRICKING_DMG, IDSPEC_SUMMON_TECH,
@@ -82,7 +83,7 @@ PORTED_IDSPEC_IDS = frozenset({
     IDSPEC_HACKING_DMG, IDSPEC_CRUSHING_DMG, IDSPEC_PRICKING_DMG,
     IDSPEC_HEALTH_CURRENT, IDSPEC_ENERGY_CURRENT,
     IDSPEC_DISPELL, IDSPEC_MAP_WALKER}) | IDSPEC_DMG_DRAW | frozenset(
-    IDSPEC_SUMMON_TECH)
+    IDSPEC_SUMMON_TECH) | IDSPEC_BUFF
 # SPECF registration FUN_0042016c (decomp-exe-42016c.txt): ten bits.
 SPECF_BITS = {
     'SPECF_TIME_PERMANENT': SPECF_TIME_PERMANENT,
@@ -223,6 +224,10 @@ def _special(name: str, body: str) -> dict:
         'idspec_id': IDSPEC_IDS.get(name),
         'base_value': f.get('base_value'),
         'k_value': f.get('k_value'),
+        # Native row +0xc/+0x10 (base_duration/k_duration in .scr);
+        # absent fields read as 0 in the native record.
+        'base_duration': f.get('base_duration') or 0,
+        'k_duration': f.get('k_duration') or 0,
         'flags': None if unknown else bits,
         'flag_names': flag_names,
         'unknown_flags': unknown,
@@ -524,7 +529,9 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
         attacker_skill3=attacker_skill3, resist_pct=resist_pct,
         resist_draw=resist_draw,         target_status_count=target_status_count,
         target_reload_ok=target_reload_ok, summon_pos=summon_pos,
-        summon_draw=summon_draw, time_scale=time_scale)
+        summon_draw=summon_draw, time_scale=time_scale,
+        duration_base=special.get('base_duration') or 0,
+        duration_k=special.get('k_duration') or 0)
 
     if result is None:  # affordability re-check inside resolve_cast
         return {'cast': False, 'reason': 'unaffordable', **base, **priced}

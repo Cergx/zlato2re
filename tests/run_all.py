@@ -217,7 +217,7 @@ FLOORS = {
     'test_save_editor.py': 22,
     'test_life_regen.py': 5,
     'test_stat_training.py': 18,
-    'test_magic_cost.py': 33,
+    'test_magic_cost.py': 36,  # +3 buff-arm tests
     'test_hero_core.py': 2,
     'test_c386_schema27_journey.py': 16,
     'test_c387_marker_retarget.py': 1,
@@ -281,7 +281,7 @@ FLOORS = {
     'test_hero_card.py': 14,
     'test_persons_template.py': 3,
     'test_combat_sim.py': 14,
-    'test_magic_entries.py': 22,  # +1 immunity getter-fed wire test
+    'test_magic_entries.py': 23,  # +1 immunity getter-fed wire test; +1 gods_ice_blood buff row (brick_wall retargeted)
     'test_ai_arm.py': 39,  # +1 weapon_flags_word derivation (FUN_140557d0); +1 d598 mode gate; +1 mask builder; +1 weapon_ap_cost; +2 branch/tail; +5 AoE scan
     'test_terminal_legs_l13.py': 9,
     'test_spells.py': 4,

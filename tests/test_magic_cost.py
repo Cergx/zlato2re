@@ -230,6 +230,31 @@ class ResolveCastTest(unittest.TestCase):
             self.cast(idspec=IDSPEC_DISPELL, amount=1,
                       flags=SPECF_VALUE_CHANGE_ABSOLUTE)
 
+    def test_buff_arm_appends_row_with_duration(self):
+        # IDSPEC_COLD_RES (4) has no FUN_1404f980 case: applier
+        # returns 0 and the resolver appends the row (flags|0x400;
+        # duration packed when flags&0x38: x=trunc(0*scale+8)=8 ->
+        # (8%60)<<8 | 0 = 0x800).
+        out = self.cast(idspec=4, amount=15, flags=0x50,
+                        duration_base=8, duration_k=0)
+        self.assertEqual(out['delta'], 0)
+        self.assertEqual((out['caster_ep'], out['caster_ap']), (37, 10))
+        self.assertEqual(out['effect_row'], (4, 15, 0x450, 0x800))
+
+    def test_buff_arm_no_duration_without_time_bits(self):
+        # PERMANENT|ABSOLUTE (0x41): flags&0x38 == 0 -> packed 0.
+        out = self.cast(idspec=29, amount=29, flags=0x41,
+                        duration_base=8, duration_k=3)
+        self.assertEqual(out['effect_row'], (29, 29, 0x441, 0))
+
+    def test_buff_arm_duration_truncates(self):
+        # TIME_IMMEDIATE set: x = trunc(3*scale + 8); ENTRY scale is
+        # spell_scale(intel=11, skill17=1) ~= 1.13 -> trunc(11.39)=11
+        # -> packed (11%60)<<8 | 0 = 0xB00.
+        out = self.cast(idspec=4, amount=15, flags=0x50,
+                        duration_base=8, duration_k=3)
+        self.assertEqual(out['effect_row'], (4, 15, 0x450, 0xB00))
+
     def test_map_walker_sets_global_flag(self):
         # Case 0x48: *(DAT_1407fb70+0x8c) := 1; no pool effects.
         out = self.cast(idspec=IDSPEC_MAP_WALKER, amount=40,
