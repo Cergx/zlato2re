@@ -1,0 +1,6 @@
+{
+  "title": "Battery #8 (2026-12-15, HEAD 9c3e549d91 + docs): 2283 tests, GREEN after --rerun-failed (test_c461_resize load-sensitive Tk flake under --jobs=4, passes serially)",
+  "initial_run": "python tests/run_all.py --jobs=4: TOTAL 2283, FAIL=[test_c461_resize.py] (same flake as battery#7; no code change made for it)",
+  "rerun": "python tests/run_all.py --rerun-failed: 1 test OK, failed.json empty. Log runs/test-battery/latest.log.",
+  "status": "GREEN after rerun (2283)"
+}
