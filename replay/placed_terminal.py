@@ -5075,7 +5075,7 @@ class PlacedTerminalSession(PlacedSession):
                 n = min(remaining, 256)
                 commands.append('walk %d %d %d' % (dx, dy, n))
                 remaining -= n
-        lines = ['Route: level=%s source=%d,%d speaker=%s packaged=%d,%d endpoint=%d,%d steps=%d PORT_ONLY footprint-only'
+        lines = ['Route: level=%s source=%d,%d speaker=%s packaged=%d,%d endpoint=%d,%d steps=%d native admission, port cardinal planner'
                  % (plan['level'], plan['source'][0], plan['source'][1],
                     plan['speaker'], plan['packaged'][0], plan['packaged'][1],
                     plan['endpoint'][0], plan['endpoint'][1], plan['steps'])]
@@ -5127,7 +5127,7 @@ class PlacedTerminalSession(PlacedSession):
                              self.walk_status()), file=stream)
                     return
                 remaining -= chunk
-        print('Arrived: speaker=%s source=%d,%d endpoint=%d,%d steps=%d PORT_ONLY footprint-only; %s'
+        print('Arrived: speaker=%s source=%d,%d endpoint=%d,%d steps=%d native admission, port cardinal planner; %s'
               % (speaker_id, plan['source'][0], plan['source'][1],
                  plan['endpoint'][0], plan['endpoint'][1], plan['steps'],
                  self.walk_status()), file=stream)

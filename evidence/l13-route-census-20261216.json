@@ -1,0 +1,10 @@
+{
+  "title": "L1_3 route differential census + combat/walk algorithm separation",
+  "date": "2026-12-16",
+  "census": "tests/test_l13_route_census.py (5 OK): entry->Kotar found (exact search) and terminal planner reaches goal set; door_sklad seal/refuse and open/route agree across both consumers (route crosses CG cells when open); blocked CG destination unreachable; SEF actor occupancy (3x3 stamps): destination refused without admitted occupant, found with pair+0x20-style admission (rawlen 6). 8-dir-only reachable cells: none in sampled region (240-300 x 60-140) — 4-dir cardinal reachability agrees there. Honest scope: port-internal differential over restored native inputs; no live-native route buffers captured on L1_3 yet (RL_5 remains the byte-exact native anchor, 7/7).",
+  "algorithm_separation": {
+    "combat_actor_routes": "ground_routes.plan -> pathfind.find_path_to_dest (FUN_14010d38 twin): 8-dir expansion, cand0 collision, footprint-vs-occupancy gate, admitted occupant = first occupant in dest footprint, LOS smoothing = los_clear (FUN_14014d70), expansion abort gate. Consumer: replay/ground_routes.py:315; AI: replay/ai_arm.py:460 (find_path) behind blocker/matrix gates.",
+    "walk_mode_native": "Route dispatch FUN_14020444 calls the same FUN_14010d38 (registrar trace 2026-12-16); execution = resolver/segment executor (FUN_14034228 tail = stop-point geometry). Terminal 'go' is a PORT cardinal BFS (4-dir) under native center-cell admission: goal-satisfying, not byte-equal to native routes (e.g. l10_2 P552: terminal 375 steps vs exact search raw 238). Messages now say 'native admission, port cardinal planner'.",
+    "ap_vs_pathcost": "PathCost inside find_path is search-ordering cost only (seeded at dest, used for expansion order). It is not AP: AP debit/budget are separate consumer contracts (cast debit FUN_140265b4 family; combat movement budget enforced by callers). No equivalence claimed."
+  }
+}

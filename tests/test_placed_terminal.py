@@ -747,7 +747,7 @@ class PlacedTerminalTest(unittest.TestCase):
         lines = body.splitlines()
         self.assertIn('level=l10_1 source=2400,1125', lines[0])
         self.assertIn('speaker=L10.P540_Turbernian_Commander packaged=210,125', lines[0])
-        self.assertIn('endpoint=2448,1125 steps=4 PORT_ONLY footprint-only', lines[0])
+        self.assertIn('endpoint=2448,1125 steps=4 native admission, port cardinal planner', lines[0])
         self.assertEqual(lines[1:], ['walk 1 0 4'])
         for line in lines[1:]:
             _, dx, dy, count = line.split()
@@ -790,7 +790,7 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertEqual(by_cell.splitlines()[1:], by_id.splitlines()[1:])
         self.assertIn('speaker=L10.P540_Turbernian_Commander@210,125 '
                       'packaged=210,125', by_cell.splitlines()[0])
-        self.assertIn('PORT_ONLY footprint-only',
+        self.assertIn('native admission, port cardinal planner',
                       by_cell.splitlines()[0])
         self.assertEqual((session.walker.x, session.walker.y),
                          (2400, 1125))
