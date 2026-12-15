@@ -22,7 +22,7 @@ from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_FLEE,
                            octile_range_distance, pick_cast_spell,
                            resolve_enemy_cast, rng_weapon_pick,
                            pick_hate_destination, spell_dangerous,
-                           tick_override)
+                           tick_override, tick_override_with_path)
 from replay.combat_sim import presentation_events, simulate_battle
 
 
@@ -142,6 +142,27 @@ class FleeTickTest(unittest.TestCase):
         self.assertEqual(tick_override(9, (5, 6), False),
                          {'action': 'end_turn', 'dest': None,
                           'ap_after': 0})
+
+    def test_tick_override_with_path_derives_path_ok(self):
+        # ff28 semantics: frontier exhaustion on a small open grid is
+        # failure even with AP to burn; budget exhaustion on a large
+        # grid is success (partial path) and keeps AP.
+        small = dict(width=5, height=5, pass_grid=[0] * 25,
+                     collision=lambda x, y: False, mgr_w=5, mgr_h=5,
+                     footprint=[(0, 0)])
+        self.assertEqual(
+            tick_override_with_path(9, (3, 1), (1, 1), **small),
+            {'action': 'end_turn', 'dest': None, 'ap_after': 0})
+        large = dict(width=60, height=60, pass_grid=[0] * 3600,
+                     collision=lambda x, y: False, mgr_w=60, mgr_h=60,
+                     footprint=[(0, 0)], budget=10)
+        self.assertEqual(
+            tick_override_with_path(9, (30, 30), (1, 1), **large),
+            {'action': 'move', 'dest': (30, 30), 'ap_after': 9})
+        # AP gate still applies after a successful path query.
+        self.assertEqual(
+            tick_override_with_path(3, (30, 30), (1, 1), **large)['action'],
+            'end_turn')
 
 
 class AiArmScenarioTest(unittest.TestCase):

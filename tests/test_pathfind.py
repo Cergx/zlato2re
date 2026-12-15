@@ -132,6 +132,13 @@ class TwinTest(unittest.TestCase):
         self.assertTrue(found)
         self.assertEqual(smoothed, list(reversed(raw))[1:])
 
+    def test_smooth_no_progress_refuses(self):
+        # A predicate rejecting every candidate (including kept
+        # itself) violates the native smoothing precondition; the
+        # port must fail closed, not loop forever.
+        with self.assertRaises(ValueError):
+            find_path_to_dest(**self.kw(los=lambda a, b: False))
+
     def test_unreachable_dest_fails(self):
         ring = [(2, 2), (3, 2), (4, 2), (2, 3), (4, 3), (2, 4), (3, 4), (4, 4)]
         found, smoothed, raw = find_path_to_dest(**self.kw(

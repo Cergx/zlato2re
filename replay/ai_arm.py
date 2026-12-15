@@ -61,6 +61,7 @@ import struct
 from replay.magic_cost import (IDSPEC_HEALTH_CURRENT, health_current_damage,
                                special_value, spell_ap_cost, spell_ep_cost,
                                spell_scale)
+from replay.pathfind import find_path
 from replay.weapon_code import weapon_code as _weapon_code_lookup
 
 MASK_MELEE = 0x40
@@ -364,3 +365,22 @@ def tick_override(ap: int, dest, path_ok: bool) -> dict:
     if ap > 3 and path_ok:
         return {'action': 'move', 'dest': dest, 'ap_after': ap}
     return {'action': 'end_turn', 'dest': None, 'ap_after': 0}
+
+
+def tick_override_with_path(ap: int, dest, cur, width, height, pass_grid,
+                            collision, mgr_w, mgr_h, footprint,
+                            blocked_id=-1, budget=400) -> dict:
+    """tick_override with path_ok derived via FUN_1400ff28 (find_path).
+
+    Native semantics preserved exactly: ff28 "success" is g-cost
+    budget (default 400, the FUN_14019acc argument) exhaustion with a
+    parent chain back to ``cur``; frontier exhaustion is failure.
+    So a True result may carry only a partial path toward ``dest`` —
+    the native caller enqueues the move regardless. World inputs
+    (pass grid, collision probe, manager dims, footprint, blocked
+    id) stay explicit caller inputs, as in the binary.
+    """
+    found, _path, _final = find_path(
+        width, height, pass_grid, collision, mgr_w, mgr_h,
+        cur, dest, footprint, blocked_id=blocked_id, budget=budget)
+    return tick_override(ap, dest, found)

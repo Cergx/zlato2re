@@ -129,6 +129,12 @@ def _smooth(raw, los):
         for cand in raw:
             if los(kept, cand):
                 break
+        if cand == kept:
+            # No progress: the predicate rejected every point ahead of
+            # kept (and kept itself). Native predicates accept their
+            # own consecutive cells, so this is a caller-contract
+            # violation; fail closed instead of looping forever.
+            raise ValueError('los predicate made no smoothing progress')
         out.append(cand)
         kept = cand
     return out
