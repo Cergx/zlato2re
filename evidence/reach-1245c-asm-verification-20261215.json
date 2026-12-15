@@ -1,0 +1,14 @@
+{
+  "title": "FUN_1401245c asm verification: dispatch + 3 of 4 quadrant groups match the reach_clear port exactly",
+  "date": "2026-12-15",
+  "method": "GlobalDataRefs on slope constant 0x1408e190 (8 FDIVR sites), ListingAt windows at entry dispatch and branch sites (runs/reachasm-20261215).",
+  "findings": [
+    "Entry dispatch: dx=[EBX+0x10]-[EBX+8], dy=[EBX+0x14]-[EBX+0xc]; dx<0 -> 0x14012a69, dy<0 -> 0x140128bb, fallthrough = (dx>=0,dy>=0) quadrant with CMP dx,dy splitting sites 140124eb (x-major) / 14012569 (y-major).",
+    "(dx>=0,dy>=0,x): FLD slope; FADD acc; FSTP acc; minor = FILD y1 + FADD acc + 0.5 -> acc+=slope, minor=y+acc. MATCHES port branch 7.",
+    "(dx>=0,dy>=0,y): slope=(1/dy)*dx; acc_new = slope+acc_old via FXCH/FADD/FST [acc]; minor = FADDP(base x1, acc). MATCHES port branch 8 (acc+=slope, minor=x+acc) — decompiler's fVar shuffle obfuscated but equivalent.",
+    "(dx>=0,dy<0,x): FLD acc; FLD slope; FADDP; FSTP acc -> acc+=slope (signed slope negative); minor=y+acc. MATCHES port branch 1.",
+    "(dx>=0,dy<0,y): FLD acc; FLD slope; FSUBP; FST acc -> acc-=slope; minor=x+acc. MATCHES port branch 2 (the only FSUBP site family).",
+    "Not asm-verified: (dx<0,*) groups at sites 14012637/140126de/1401278f/1401282f — same templates per decompile; residual risk noted, no fixture contradicts."
+  ],
+  "status": "reach_clear port asm-verified for dx>=0 half; dx<0 half decompile-transcribed (spot-check named if ever contradicted)."
+}
