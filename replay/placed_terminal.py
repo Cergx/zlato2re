@@ -208,6 +208,8 @@ WALK_EDGE_DESTINATIONS = {
     ('l7_2_3', 'tg_exit_L7_2.scr', 'l7_2'),
     ('l7_2_4', 'tg_exit_L7_2.scr', 'l7_2'),
     ('l7_2_5', 'tg_exit_L7_2.scr', 'l7_2'),
+    ('l7_2_10', 'tg_exit_L7_2.scr', 'l7_2'),
+    ('l7_2_2', 'tg_exit_L7_1.scr', 'l7_2'),
 }
 
 

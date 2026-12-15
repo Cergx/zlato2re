@@ -7835,6 +7835,49 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'merchant',
             'nearest=L0.P725_weapontraider2@119,233 distance=2')
 
+    def test_walk_p725l7_l7_2_10_loopback_generated(self):
+        # Loopback via l7_2_10: l7_2 anchor (287,142) ->
+        # tg_exit_L7_2_10 (504,1696) -> l7_2_10 -> return
+        # tg_exit_L7_2 (752,308) via the exact admitted edge
+        # ('l7_2_10','tg_exit_L7_2.scr','l7_2'), then the same
+        # p725l7 purchase as the direct anchor pin (resume
+        # distance=6 from the return entry, direct pin was 2).
+        self._walk_anchor_run(
+            'l7_2', 287, 142,
+            ['exit-select tg_exit_L7_2_10.scr 504 1696',
+             'exit-select tg_exit_L7_2.scr 752 308'],
+            'p725l7', '119 233', 107,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P725_weapontraider2 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=107 '
+            'ref=824 x1 for 37.',
+            'Wallets: Hero 1000->963; merchant 642->679.',
+            'p725l7-l7_2_10-loopback-walk-checkpoint.json', 963, 679, 154,
+            'merchant',
+            'nearest=L0.P725_weapontraider2@119,233 distance=6')
+
+    def test_walk_p725l7_l7_2_2_loopback_generated(self):
+        # Loopback via l7_2_2: l7_2 anchor (287,142) ->
+        # tg_exit_L7_2_2 (2105,234) -> l7_2_2 -> return
+        # tg_exit_L7_1 (671,575) via the exact admitted edge
+        # ('l7_2_2','tg_exit_L7_1.scr','l7_2') (packaged script
+        # name), then the same p725l7 purchase as the direct pin.
+        self._walk_anchor_run(
+            'l7_2', 287, 142,
+            ['exit-select tg_exit_L7_2_2.scr 2105 234',
+             'exit-select tg_exit_L7_1.scr 671 575'],
+            'p725l7', '119 233', 107,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P725_weapontraider2 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=107 '
+            'ref=824 x1 for 37.',
+            'Wallets: Hero 1000->963; merchant 642->679.',
+            'p725l7-l7_2_2-loopback-walk-checkpoint.json', 963, 679, 154,
+            'merchant',
+            'nearest=L0.P725_weapontraider2@119,233 distance=2')
+
     def test_walk_p716l7_l7_2_generated_anchor(self):
         # Second l7_2 merchant from the fresh anchor.
         self._walk_anchor_run(
