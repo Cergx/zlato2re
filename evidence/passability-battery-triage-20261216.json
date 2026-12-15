@@ -1,0 +1,12 @@
+{
+  "title": "Battery triage: 60 red files root-caused to Player.blocked native-predicate switch; void-mask walk contract restored, native predicate opt-in",
+  "date": "2026-12-16",
+  "full_run": "python tests/run_all.py: 2354 tests, 60 files FAIL (runs/test-battery/latest.log), 94 skipped (operator-gated Tk).",
+  "triage": [
+    "Parent-swap exoneration (92a0d5e2aa versions): test_walk_edge_town green with all passability files swapped; bisect: scene_render swap green, tile_grid/door_triggers/los/ai_arm/pathcost swaps still red, door_layer removal still red -> culprit inside scene_render Player.blocked.",
+    "Root cause: Player.blocked switched from layer.jpg void-mask to native MHDR bits (+door layer). placed_terminal walk_mode + walk_admission anchors/checkpoint fixtures were proven under the void-mask predicate (PORT_ONLY calculated contract); native bits refuse packaged entries the void mask admitted ('resumed walk needs an exact packaged entry for l2_1').",
+    "Fix: Player.blocked restored to void-mask semantics with explicit docstring (native Scene.cell_blocked + scene.door_layer remain opt-in APIs). Switching walk mode to native predicates requires re-deriving anchors/fixtures under them (named follow-up, not done silently). test_door_layer scene test updated to opt-in attribute assertion.",
+    "cells_index column-major transpose was exonerated (present in both green parent-swap scene? No: parent scene_render lacked transpose; current tree keeps transpose + void-mask Player and is green — transpose innocent for walk tests; its only consumer is input_play footstep surface, fail-soft)."
+  ],
+  "verification": "test_walk_edge_town green directly (4 OK); python tests/run_all.py --rerun-failed: 579 tests OK, 0 files failed (runs/test-battery/rerun.log). Full battery effectively green: initial run passes + rerun-failed gate clean."
+}

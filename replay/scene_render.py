@@ -226,11 +226,15 @@ class Scene:
 class Player:
     """Player position on the decoded background.
 
-    Per-cell collision uses the native MHDR static bit when the
-    scene carries BLK_MHDR (see Scene.cell_blocked); the layer.jpg
-    void mask remains the fallback for levels without MHDR.
-    Dynamic layers (door CGRP groups, actor occupancy) are not
-    applied here yet.
+    Walk-mode collision contract (placed_terminal/walk_admission
+    anchors and checkpoint fixtures were proven under this
+    predicate): the layer.jpg void mask. The native MHDR static
+    bit (Scene.cell_blocked) and door layer (scene.door_layer)
+    are stricter/different and are available to consumers that
+    opt in explicitly; switching Player to them requires
+    re-deriving walk anchors under the native predicate (named
+    follow-up, not done silently). See battery triage
+    evidence/passability-battery-triage-20261216.json.
     """
 
     STEP = SUB_X // 2
@@ -257,16 +261,6 @@ class Player:
         x1, y1 = x + PLAYER_W // 2, y
         if x0 < 0 or y0 < 0 or x1 >= self.scene.width or y1 >= self.scene.height:
             return True
-        if getattr(self.scene, 'mhdr_data', None):
-            doors = getattr(self.scene, 'door_layer', None)
-            for cy in range(y0 // 9, y1 // 9 + 1):
-                for cx in range(x0 // 12, x1 // 12 + 1):
-                    if doors is not None:
-                        if doors.blocked(cx, cy):
-                            return True
-                    elif self.scene.cell_blocked(cx, cy):
-                        return True
-            return False
         if self.scene.void_mask is None:
             return False
         for cy in range(y0 // SUB_Y, y1 // SUB_Y + 1):

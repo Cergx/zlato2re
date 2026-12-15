@@ -57,24 +57,19 @@ class DoorLayerTest(unittest.TestCase):
         self.assertEqual(layer.toggle('door_sklad'), 0)
         self.assertTrue(layer.blocked(*cell))
 
-    def test_scene_player_respects_door(self):
-        # Viewer wiring: Player.blocked uses scene.door_layer when
-        # present. Footprint shrunk to one cell for discrimination.
+    def test_scene_carries_door_layer_opt_in(self):
+        # Scene loads carry a DoorLayer for explicit consumers;
+        # Player.blocked keeps the void-mask walk contract (see
+        # scene_render.Player docstring / battery triage).
         grid = load_grid('l1_3')
         scene = sr.Scene('l1_3', (4176, 3132))
         scene.grid_n = 174
         scene.grid_rows = 174
         scene.mhdr_data = b'\x00' * 8 + grid[2]
         scene.door_layer = DoorLayer('l1_3')
-        player = sr.Player(scene, 254 * 12 + 6, 112 * 9 + 9)
-        saved = (sr.PLAYER_W, sr.PLAYER_H)
-        sr.PLAYER_W, sr.PLAYER_H = 12, 9
-        try:
-            self.assertTrue(player.blocked(player.x, player.y))
-            scene.door_layer.set_state('door_sklad', 1)
-            self.assertFalse(player.blocked(player.x, player.y))
-        finally:
-            sr.PLAYER_W, sr.PLAYER_H = saved
+        self.assertTrue(scene.door_layer.blocked(255, 112))
+        scene.door_layer.set_state('door_sklad', 1)
+        self.assertFalse(scene.door_layer.blocked(255, 112))
 
     def test_reach_blocked_by_closed_door(self):
         # Battle-reach layer 0x1000: closed door_sklad blocks the
