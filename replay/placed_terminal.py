@@ -2032,11 +2032,13 @@ class PlacedTerminalSession(PlacedSession):
                                       self.scripts, None)
             origin_x = packaged['x'] * PERSON_UNIT[0] + PERSON_UNIT[0] // 2
             origin_y = packaged['y'] * PERSON_UNIT[1] + PERSON_UNIT[1] // 2
-        elif entry is not None and origin_level == walk_level:
-            # Resumed entry documents keep the exact entry centre as
-            # walk_start (checkpoint origin equality); this precedes
+        elif (entry is not None and origin_level == walk_level
+                and getattr(self, '_walk_trade_entry', False)):
+            # Walk-trade resumed documents keep the exact entry centre
+            # as walk_start (checkpoint origin equality); this precedes
             # the anchor branch so loop-back arrivals on anchor
-            # levels (e.g. l9_1) resume instead of mismatching.
+            # levels (e.g. l9_1) resume instead of mismatching. Other
+            # profiles (journey/farewell) keep the anchor-first order.
             origin_scene = live_scene
             origin_x, origin_y = live_player.x, live_player.y
         elif origin_level in self.WALK_ANCHORS:
@@ -2046,6 +2048,9 @@ class PlacedTerminalSession(PlacedSession):
             steps = (REACH + 24) // Player.STEP
             origin_x = anchor[0] * PERSON_UNIT[0] - steps * Player.STEP
             origin_y = anchor[1] * PERSON_UNIT[1]
+        elif entry is not None and origin_level == walk_level:
+            origin_scene = live_scene
+            origin_x, origin_y = live_player.x, live_player.y
         elif entry is not None and hasattr(self, '_journey_origin_start'):
             origin_scene = load_scene(self.levels, origin_level, self.levels,
                                       self.scripts, None)
@@ -2410,6 +2415,7 @@ class PlacedTerminalSession(PlacedSession):
                 'walk trade checkpoint destination does not match this '
                 'invocation')
         self.entry_point = dict(entry) if entry is not None else None
+        self._walk_trade_entry = True
         self.resumed = True
 
     def walk_save_walk_trade_position(self, target):
