@@ -119,10 +119,11 @@ def los_clear_alt(p1, p2, *, width, height, pass_grid, collision,
     adjusted values, steps run 1..|raw major| — endpoint included in
     all main branches); dual accumulators with a CONDITIONAL
     sub-check at step>1 when ROUND(prevAcc) != ROUND(newAcc) on the
-    previous major cell with minor = ROUND(base -/+ prevAcc -/+ slope)
-    (f32 op order per branch, B1 asm-verified at 0x14012eaa; B4
-    conditional major cell inferred as previous-major-cell symmetry,
-    flagged in evidence). Zero-delta-axis specials differ: west
+    previous major cell; conditional minor op order is asm-derived
+    for all 8 branches (FADDP/FSUBRP sequences at the 0x1408e198
+    sites, x87 stack-traced; decompile text formulas for B4-B8 were
+    wrong and are superseded by the asm table). Zero-delta-axis
+    specials differ: west
     dy==0 includes endpoint only when |dx|>1 (guard dx!=-1), east
     dy==0 / south dx==0 exclude endpoint (steps 1..n-1, guard n>1).
     """
@@ -143,35 +144,38 @@ def los_clear_alt(p1, p2, *, width, height, pass_grid, collision,
         return True
 
     # branch table: (major_x, adj_num, adj_den, acc_sub, minor_sub,
-    #                cond_minus_slope)
+    #                cond_first_sub_slope, cond_second_sub_prev)
+    # conditional minor op order is asm-derived (FADDP/FSUBRP
+    # sequences at the _DAT_1408e198 sites, stack-traced): first op
+    # combines base with slope, second with prevAcc.
     if dx0 < 0:
         if dy0 < 0:
             dx, dy = dx0 - 1, dy0 - 1
             if dx < dy:
-                br = (True, dy, dx, False, True, False)    # B1
+                br = (True, dy, dx, False, True, False, True)    # B1
             else:
-                br = (False, dx, dy, False, True, False)   # B2
+                br = (False, dx, dy, False, True, False, True)   # B2
         elif dy0 == 0:
             return special_horiz(-1, True)
         elif dx0 < -dy0:
             dx, dy = dx0 - 1, dy0 + 1
-            br = (True, dy, dx, True, False, False)        # B3
+            br = (True, dy, dx, True, False, False, False)       # B3
         else:
             dx, dy = dx0 - 1, dy0 + 1
-            br = (False, dx, dy, True, True, False)        # B4
+            br = (False, dx, dy, True, True, True, False)        # B4
     elif dy0 < 0:
         dx, dy = dx0 + 1, dy0 - 1
         if -dy0 < dx0:
-            br = (True, dy, dx, True, True, True)          # B5
+            br = (True, dy, dx, True, True, False, False)        # B5
         else:
-            br = (False, dx, dy, True, False, False)       # B6
+            br = (False, dx, dy, True, False, True, False)       # B6
     elif dy0 < dx0:
         if dy0 == 0:
             if dx0 <= 1:
                 return True
             return special_horiz(1, False)
         dx, dy = dx0 + 1, dy0 + 1
-        br = (True, dy, dx, False, False, True)            # B7
+        br = (True, dy, dx, False, False, True, False)           # B7
     else:
         if dx0 == 0:
             if dy0 <= 1:
@@ -181,9 +185,9 @@ def los_clear_alt(p1, p2, *, width, height, pass_grid, collision,
                     return False
             return True
         dx, dy = dx0 + 1, dy0 + 1
-        br = (False, dx, dy, False, False, True)           # B8
+        br = (False, dx, dy, False, False, True, True)           # B8
 
-    major_x, num, den, acc_sub, minor_sub, cond_minus = br
+    major_x, num, den, acc_sub, minor_sub, cond_sub_slope, cond_sub_prev = br
     slope = _f32(_f32(1.0 / _f32(float(den))) * _f32(float(num)))
     steps = abs(dx0 if major_x else dy0)
     sign_major = 1 if (dx0 if major_x else dy0) > 0 else -1
@@ -195,8 +199,8 @@ def los_clear_alt(p1, p2, *, width, height, pass_grid, collision,
         acc = _f32(acc - slope) if acc_sub else _f32(acc + slope)
         if k > 1 and round(prev) != round(acc):
             base = _f32(float(p1_minor))
-            signed = _f32(base - prev) if minor_sub else _f32(base + prev)
-            v = _f32(signed - slope) if cond_minus else _f32(signed + slope)
+            signed = _f32(base - slope) if cond_sub_slope else _f32(base + slope)
+            v = _f32(signed - prev) if cond_sub_prev else _f32(signed + prev)
             cmin = round(v)
             cmaj = p1_major + (k - 1) * sign_major
             cx, cy = (cmaj, cmin) if major_x else (cmin, cmaj)

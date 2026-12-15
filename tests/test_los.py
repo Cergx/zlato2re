@@ -125,6 +125,16 @@ class LosAltTest(unittest.TestCase):
             (10, 10), (19, 18),
             **kw(collision=lambda x, y: (x, y) == (11, 9))))
 
+    def test_conditional_subcheck_b5_unique_cell(self):
+        # B5 slope -0.9: conditional cell (11,10) at step2 unique;
+        # asm form (base+slope)+prevAcc (decompile text disagreed)
+        self.assertFalse(los_clear_alt(
+            (10, 10), (19, 2),
+            **kw(collision=lambda x, y: (x, y) == (11, 10))))
+        self.assertTrue(los_clear_alt(
+            (10, 10), (19, 2),
+            **kw(collision=lambda x, y: (x, y) == (11, 11))))
+
     def test_zero_specials(self):
         # west dx=-1 dy=0: guard skips loop entirely
         self.assertTrue(los_clear_alt(
