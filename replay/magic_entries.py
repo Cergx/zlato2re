@@ -40,10 +40,38 @@ SCHOOL_IDS = {name: sid for sid, name in SCHOOL_NAMES.items()}
 
 # Runtime template-record offsets (EXE loader FUN_00428cb8 in
 # FUN_00428928; Server reads the same offsets — evidence
-# magic-cost-20261213.json). 'flags_packed' is the +0x10c bitfield
-# (enclosed_space bit0, aimed_cast 0x20, rt_mode/play_mode/
-# need_trace bits; bit3 feeds the FUN_1401a878 reach+5 rule, its
-# scr-field source is unbound).
+# magic-cost-20261213.json). 'flags_packed' is the +0x10c bitfield;
+# bit identities from the FUN_00428cb8 dispatch decompile
+# (2026-12-15): enclosed_space bit0, need_trace bit1,
+# play_mode=="SIMPLE" bit2 / else bit3 (the FUN_1401a878 reach+5
+# bit), rt_mode bit4, aimed_cast bit5. ai_one_apply has NO handler
+# in the dispatch — the loader ignores that scr field.
+FLAGS10C_BITS = {
+    'enclosed_space': 0x01,
+    'need_trace': 0x02,
+    'play_simple': 0x04,
+    'play_random': 0x08,
+    'rt_mode': 0x10,
+    'aimed_cast': 0x20,
+}
+
+
+def flags_packed(entry: dict) -> int:
+    """Runtime +0x10c bitfield recomputed from parsed scr fields."""
+    packed = 0
+    if entry.get('enclosed_space'):
+        packed |= FLAGS10C_BITS['enclosed_space']
+    if entry.get('need_trace'):
+        packed |= FLAGS10C_BITS['need_trace']
+    if entry.get('play_mode') == 'SIMPLE':
+        packed |= FLAGS10C_BITS['play_simple']
+    elif entry.get('play_mode'):
+        packed |= FLAGS10C_BITS['play_random']
+    if entry.get('rt_mode'):
+        packed |= FLAGS10C_BITS['rt_mode']
+    if entry.get('aimed_cast'):
+        packed |= FLAGS10C_BITS['aimed_cast']
+    return packed
 MAGIC_ENTRY_OFFSETS = {
     'name': 0x00,
     'time_apply': 0x108,

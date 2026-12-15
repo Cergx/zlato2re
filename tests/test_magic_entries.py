@@ -5,7 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
-from replay.magic_entries import (MAGIC_ENTRY_OFFSETS, cast_costs,
+from replay.magic_entries import (FLAGS10C_BITS, MAGIC_ENTRY_OFFSETS,
+                                  cast_costs, flags_packed,
                                   load_magic_entries, resolve_entry_cast,
                                   to_runtime_float)
 
@@ -160,6 +161,18 @@ class MagicEntriesTest(unittest.TestCase):
         self.assertAlmostEqual(to_runtime_float(65), 0.65, places=6)
         wpn = self.entries['wpn_arrow']
         self.assertEqual(to_runtime_float(wpn['speed_correcting']), 1.0)
+
+    def test_flags_packed_bits(self):
+        # FUN_00428cb8 dispatch: enclosed bit0, need_trace bit1,
+        # SIMPLE bit2 / else bit3, rt_mode bit4, aimed_cast bit5.
+        self.assertEqual(FLAGS10C_BITS['play_random'], 0x08)
+        synthetic = {'enclosed_space': 0, 'need_trace': 1,
+                     'play_mode': 'RANDOM', 'rt_mode': 1,
+                     'aimed_cast': 0}
+        self.assertEqual(flags_packed(synthetic), 0x02 | 0x08 | 0x10)
+        b = self.entries['dark_boiling_blood']
+        # enclosed 1, need_trace absent, SIMPLE, rt 0, aimed 1.
+        self.assertEqual(flags_packed(b), 0x01 | 0x04 | 0x20)
 
     def test_header_example_excluded(self):
         # The FORMAT example in the file header is commented out and
