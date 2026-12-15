@@ -123,6 +123,21 @@ class DoorLayer:
                 'state': state,
             }
 
+    def clone(self) -> 'DoorLayer':
+        """Independent mutable state over shared immutable bulk.
+
+        Door records are copied (each door's 'state' is per-scene
+        mutable); grid/groups/frozensets are shared. Scene cache
+        copies use this so toggling a door in one scene never leaks
+        into another scene or a later fresh load.
+        """
+        out = object.__new__(DoorLayer)
+        out.level = self.level
+        out.grid = self.grid
+        out.groups = self.groups
+        out.doors = {name: dict(rec) for name, rec in self.doors.items()}
+        return out
+
     def set_state(self, door: str, state: int) -> None:
         """Native setter polarity: 0 = closed (blocks), else open.
         Materializes an absent (None) door at the given state."""

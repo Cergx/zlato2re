@@ -86,7 +86,8 @@ class Scene:
         self.entry_point = None
         # Door collision layer (native Server setter semantics);
         # built by _load_scene_uncached when the level resolves.
-        # Shared across _scene_copy shells (one world per scene).
+        # Cloned per _scene_copy shell: door state is per-scene
+        # mutable and must never leak across cached scene copies.
         self.door_layer = None
 
         # --- persons (SWITCHABLE EXPERIMENT, not a proven default) ---
@@ -720,6 +721,8 @@ def _scene_copy(scene):
     out.cells_index = dict(scene.cells_index)
     if scene.void_mask is not None:
         out.void_mask = [list(row) for row in scene.void_mask]
+    if scene.door_layer is not None:
+        out.door_layer = scene.door_layer.clone()
     return out
 
 

@@ -71,8 +71,39 @@ class DoorLayerTest(unittest.TestCase):
         scene.door_layer.set_state('door_sklad', 1)
         self.assertFalse(scene.door_layer.blocked(255, 112))
 
+    def test_door_layer_clone_independence(self):
+        layer = DoorLayer('l1_3')
+        clone = layer.clone()
+        clone.set_state('door_sklad', 1)
+        self.assertTrue(clone.is_open('door_sklad'))
+        self.assertFalse(layer.is_open('door_sklad'))
+        clone.toggle('door_sklad')
+        self.assertFalse(clone.is_open('door_sklad'))
+        self.assertFalse(layer.is_open('door_sklad'))
+
+    def test_scene_cache_door_isolation(self):
+        # Regression (2026-12-16): two load_scene copies from the
+        # memoized cache shared one mutable door_layer; opening
+        # door_sklad in the first opened it in the second and in
+        # every later fresh load.
+        import os
+        from automation.host_paths import resolve_host_path
+        from scene_render import Pak, load_scene
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        s1 = load_scene(levels, 'l1_3', levels, scripts, None)
+        s2 = load_scene(levels, 'l1_3', levels, scripts, None)
+        self.assertIsNot(s1.door_layer, s2.door_layer)
+        self.assertFalse(s1.door_layer.is_open('door_sklad'))
+        s1.door_layer.set_state('door_sklad', 1)
+        self.assertTrue(s1.door_layer.is_open('door_sklad'))
+        self.assertFalse(s2.door_layer.is_open('door_sklad'))
+        s3 = load_scene(levels, 'l1_3', levels, scripts, None)
+        self.assertFalse(s3.door_layer.is_open('door_sklad'))
+
     def test_native_player_footprint_admission(self):
-        # Opt-in native Player: center+3x3 footprint via door layer.
+        # Opt-in native Player: center-cell collision via door layer.
         # l1_3 points:0 entry (279,71) admits; warehouse interior
         # cell (253,103) admits with the door irrelevant; a CG
         # passage cell neighborhood stays blocked while closed

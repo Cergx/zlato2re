@@ -1,0 +1,11 @@
+{
+  "title": "DoorLayer scene-cache isolation fixed (clone per _scene_copy) + mutable audit",
+  "date": "2026-12-16",
+  "bug": "load_scene memoizes template scenes; _scene_copy shared the template door_layer reference, so set_state('door_sklad',1) on one copy opened it in all copies and every later fresh load (reproduced exactly: s1 toggle -> s2 open, fresh s3 open).",
+  "fix": [
+    "replay/door_layer.py: DoorLayer.clone() copies door records (per-door state), shares grid/groups/frozensets.",
+    "replay/scene_render.py: _scene_copy clones door_layer; stale 'shared across copies' comment corrected.",
+    "tests/test_door_layer.py: test_door_layer_clone_independence + test_scene_cache_door_isolation (real load_scene control from the Goal statement). Floor 8->10. 10 tests OK."
+  ],
+  "mutable_audit": "Scene fields: scalars (grid_n/rows, dims) immutable; mhdr_data/lightmap_bytes are bytes; persons/placements/persons_absent/persons_failed lists copied per shell; void_mask rows copied; cells_index outer dict copied (inner dicts built by loader, no writers outside scene_render — grep-verified); entry_point assigned per copy by travel. door_layer was the only mutable-state leak."
+}
