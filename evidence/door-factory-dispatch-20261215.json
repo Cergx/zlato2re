@@ -1,0 +1,10 @@
+{
+  "title": "Door factory invocation is descriptor-table dispatch (census-invisible); FUN_14024080 is the bOpenDoor script bridge over +0x24 state",
+  "date": "2026-12-15",
+  "findings": [
+    "CallersOf FUN_14024584 (text factory) and FUN_14024298 (table neighbor): single DATA refs in the Server descriptor table (~0x1408f6c8/0x1408f6e0); GlobalDataRefs on the ctor slot address = 0 references — invocation uses computed addressing through the type-descriptor records (name ptr + 0x19930520-tagged field descriptors), invisible to direct/vtable censuses.",
+    "FUN_14024080 (toggle gate): script-bridge accessor — if world expression slot returns nonzero, logs bOpenDoor via DAT_1407f9a0+0x1c and returns 0; else defines script var bStateDoor = (double)door+0x24, evaluates bOpenDoor, returns ROUND(result). The toggle command 0x14 proceeds iff that evaluates nonzero. This is a consumer-side view of the same +0x24 state the setter consumes directly (asm-proven polarity); is_inversed (+0x28) likely enters the bOpenDoor script formula (unverified).",
+    "Spawn site for kelya doors not isolated: generic descriptor loader entry unidentified (computed dispatch). No packaged descriptor text exists for kelya doors (prior census), so creation uses default descriptor fields (is_opened absent = 0) via TDSC-static/BLK_DOOR records — DoorLayer default stands."
+  ],
+  "status": "Factory dispatch mechanism characterized; loader entry point remains the named residue."
+}
