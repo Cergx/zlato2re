@@ -5976,6 +5976,30 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('nearest=L0.P662_potiontraider1@152,201 '
                       'distance=6', history2)
 
+    def test_walk_p662l33_loopback_generated(self):
+        # Loopback via sub-level l3_3_3: l3_1 start (187,93) ->
+        # tg_exit_L3_2 (2355,529) -> l3_2 -> tg_exit_L3_3
+        # (2425,1865) -> l3_3 -> tg_exit_L3_3_3 (4768,680) ->
+        # l3_3_3 -> return tg_exit_L3_3 (646,610) via the exact
+        # admitted edge ('l3_3_3','tg_exit_L3_3.scr','l3_3'), then
+        # the same p662l33 purchase as the direct chained pin.
+        self._walk_anchor_run(
+            'l3_1', 187, 93,
+            ['exit-select tg_exit_L3_2.scr 2355 529',
+             'exit-select tg_exit_L3_3.scr 2425 1865',
+             'exit-select tg_exit_L3_3_3.scr 4768 680',
+             'exit-select tg_exit_L3_3.scr 646 610'],
+            'p662l33', '111 74', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P662_potiontraider1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=413 x1 for 187.',
+            'Wallets: Hero 1000->813; merchant 642->829.',
+            'p662l33-loopback-walk-checkpoint.json', 813, 829, 176,
+            'merchant',
+            'nearest=L0.P662_potiontraider1@111,74 distance=6')
+
     def test_walk_p662_l3_2_loopback_generated(self):
         # Loopback: l3_1 start (187,93) -> tg_exit_L3_2 (2355,529)
         # -> l3_2 -> tg_exit_L3_2_1 (417,1072) -> l3_2_1 -> return
