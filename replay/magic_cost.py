@@ -150,6 +150,13 @@ SIDE_ROWS = {
 }
 
 
+#: f980 head day/night gate compares (file f32s): night phase
+#: _DAT_140922dc = 0.0f, day phase _DAT_140922e0 = 1.0f. The
+#: clock service (DAT_14088e14 slot +0xc) returns the phase.
+NIGHT_PHASE = 0.0
+DAY_PHASE = 1.0
+
+
 def _f32(x: float) -> float:
     return struct.unpack('<f', struct.pack('<f', x))[0]
 
@@ -246,7 +253,7 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
                  duration_base=0, duration_k=0,
                  pre_roll=False, school_resist=None, school_draw=None,
                  weapon_immune=False, spell_flags_110=0,
-                 side_row_key=None):
+                 side_row_key=None, clock_phase=None):
     """Joined contained cast chain: costs -> debit -> one IDSpec arm.
 
     Costs come from spell_ep_cost/spell_ap_cost; an unaffordable
@@ -306,6 +313,37 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
             raise ValueError('resist gate requires resist_pct')
         return resist_roll(resist_pct, resist_draw)
 
+    def _append_row():
+        # Resolver append branch (f980 returned 0): packed time
+        # when flags&0x38, row flags | 0x400, side row on the
+        # first append with packed != 0.
+        packed_time = 0
+        if flags & 0x38:
+            total = int(duration_k * spell_scale(intel, skill17)
+                        + duration_base)
+            hours = int(total / 60)
+            packed_time = (total - hours * 60) * 0x100 | hours
+        out['delta'] = 0
+        out['effect_row'] = (idspec, amount, flags | 0x400, packed_time)
+        if packed_time != 0 and side_row_key in SIDE_ROWS:
+            side_id, side_msg = SIDE_ROWS[side_row_key]
+            out['side_row'] = (side_id, amount, flags | 0x400,
+                               packed_time)
+            out['side_msg'] = side_msg
+
+    def _completion_flags():
+        # FUN_140549a0 completion bits (pre-roll gate held):
+        # 0x800 when no special produced out > 0; 0x1000 when
+        # (appended or positive) and spell bit0 set.
+        if not pre_roll:
+            return
+        positive = (out.get('delta') or 0) > 0
+        appended = 'effect_row' in out
+        bits = 0 if positive else 0x800
+        if (appended or positive) and (spell_flags_110 & 1):
+            bits |= 0x1000
+        out['result_flags'] = bits
+
     if pre_roll:
         # FUN_140549a0 pre-roll (gate: target resolved and
         # (target+0x14 & 0x3e) == 2 -- caller passes pre_roll):
@@ -323,6 +361,17 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
                                      else 0x800)
             out['resist_msg'] = 0xFC
             return out
+
+    if clock_phase is not None and (
+            ((flags & 2) and clock_phase != DAY_PHASE)
+            or ((flags & 4) and clock_phase != NIGHT_PHASE)):
+        # f980 head time gates: mismatch returns 0 before the
+        # switch, so the resolver appends the row instead of
+        # applying the arm.
+        _append_row()
+        out['time_gated'] = True
+        _completion_flags()
+        return out
 
     if idspec == IDSPEC_TRANSFER_HEALTH:
         delta, new_life = transfer_health(
@@ -455,23 +504,10 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
         # (minutes % 60) << 8 | (minutes / 60) (C trunc division),
         # computed only when flags & 0x38 (TIME_INTERVAL/IMMEDIATE/
         # DELAYED bits); otherwise the packed field stays 0.
-        packed_time = 0
-        if flags & 0x38:
-            total = int(duration_k * spell_scale(intel, skill17)
-                        + duration_base)
-            hours = int(total / 60)
-            packed_time = (total - hours * 60) * 0x100 | hours
-        out['delta'] = 0
-        out['effect_row'] = (idspec, amount, flags | 0x400, packed_time)
-        # Side row (FUN_140549a0 first-append, packed != 0): same
-        # amount/flags/time under the side idspec.
-        if packed_time != 0 and side_row_key in SIDE_ROWS:
-            side_id, side_msg = SIDE_ROWS[side_row_key]
-            out['side_row'] = (side_id, amount, flags | 0x400,
-                               packed_time)
-            out['side_msg'] = side_msg
+        _append_row()
     else:
         raise ValueError('unsupported IDSpec arm for resolve_cast: %#x' % idspec)
+    _completion_flags()
     return out
 
 

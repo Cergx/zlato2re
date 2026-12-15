@@ -341,6 +341,57 @@ class ResolveCastTest(unittest.TestCase):
                          duration_base=8, side_row_key=0x27)
         self.assertNotIn('side_row', out3)
 
+    def test_time_gate_day_mismatch_appends(self):
+        # f980 head: flags&2 (SPECF_TIME_DAY) with night phase
+        # (0.0) returns 0 before the switch -> resolver appends
+        # the row instead of applying the FIRE_DMG arm.
+        out = self.cast(idspec=IDSPEC_FIRE_DMG, amount=10,
+                        flags=0x442, clock_phase=0.0)
+        self.assertTrue(out['time_gated'])
+        self.assertEqual(out['delta'], 0)
+        self.assertEqual(out['effect_row'], (2, 10, 0x442, 0))
+        self.assertEqual(out['target_life'], 80)
+
+    def test_time_gate_pass_and_none(self):
+        # Day phase passes the DAY gate (normal DMG draw arm);
+        # clock_phase=None disables gating entirely.
+        out = self.cast(idspec=IDSPEC_FIRE_DMG, amount=10,
+                        flags=0x442, factor_pct=50, draw_rng=0,
+                        clock_phase=1.0)
+        self.assertNotIn('time_gated', out)
+        self.assertEqual(out['delta'], 1)
+        out2 = self.cast(idspec=IDSPEC_FIRE_DMG, amount=10,
+                         flags=0x442, factor_pct=50, draw_rng=0)
+        self.assertEqual(out2['delta'], 1)
+
+    def test_time_gate_night_mismatch_appends(self):
+        # flags&4 (SPECF_TIME_NIGHT) with day phase (1.0) gates.
+        out = self.cast(idspec=4, amount=15, flags=0x54,
+                        clock_phase=1.0, duration_base=8)
+        self.assertTrue(out['time_gated'])
+        self.assertEqual(out['effect_row'], (4, 15, 0x454, 0x800))
+
+    def test_completion_flags(self):
+        # FUN_140549a0 completion bits under the pre-roll gate:
+        # append with bit0 -> 0x800|0x1000; positive out with
+        # bit0 -> 0x1000 only; DISPELL-like zero out -> 0x800.
+        app = self.cast(idspec=4, amount=15, flags=0x50,
+                        pre_roll=True, school_resist=0,
+                        spell_flags_110=1, duration_base=8)
+        self.assertEqual(app['result_flags'], 0x1800)
+        pos = self.cast(idspec=IDSPEC_FIRE_DMG, amount=10,
+                        flags=(SPECF_VALUE_CHANGE_ABSOLUTE
+                               | SPECF_RESIST_GATE_BYPASS),
+                        factor_pct=50, draw_rng=0,
+                        pre_roll=True, school_resist=0,
+                        spell_flags_110=1)
+        self.assertEqual(pos['result_flags'], 0x1000)
+        zero = self.cast(idspec=IDSPEC_DISPELL, amount=1,
+                         flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                         target_status_count=5, target_reload_ok=True,
+                         pre_roll=True, school_resist=0)
+        self.assertEqual(zero['result_flags'], 0x800)
+
     def test_map_walker_sets_global_flag(self):
         # Case 0x48: *(DAT_1407fb70+0x8c) := 1; no pool effects.
         out = self.cast(idspec=IDSPEC_MAP_WALKER, amount=40,
