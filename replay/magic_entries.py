@@ -402,7 +402,8 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
                        summon_draw=None, resist_mod_result=None,
                        resist_scale=None, imm_resist_mod_result=None,
                        imm_factor_mod_result=None,
-                       target_skills=None, elem_factor_mod_result=None) -> dict:
+                       target_skills=None, elem_factor_mod_result=None,
+                       time_scale=None) -> dict:
     """Resolve one cast of a parsed entry through resolve_cast.
 
     Contained consumer join: entry cost fields -> affordability ->
@@ -521,9 +522,10 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
         factor_pct=factor_pct, base_damage=base_damage, addon=addon,
         draw_rng=draw_rng, attacker_skill2=attacker_skill2,
         attacker_skill3=attacker_skill3, resist_pct=resist_pct,
-        resist_draw=resist_draw, target_status_count=target_status_count,
+        resist_draw=resist_draw,         target_status_count=target_status_count,
         target_reload_ok=target_reload_ok, summon_pos=summon_pos,
-        summon_draw=summon_draw)
+        summon_draw=summon_draw, time_scale=time_scale)
+
     if result is None:  # affordability re-check inside resolve_cast
         return {'cast': False, 'reason': 'unaffordable', **base, **priced}
     return {'cast': True, 'idspec': special['idspec'], **base, **result}

@@ -255,9 +255,12 @@ class MagicEntriesTest(unittest.TestCase):
 
     def test_resolve_entry_cast_shared_tail_poison(self):
         # First ported special IDSPEC_POISON_DMG (id 0): factor 0 ->
-        # row_damage == amount; tail draw over [amount>>1, amount]
-        # with draw_rng=0. Entry found data-driven (first special).
-        from replay.effect_rows import row_damage, tail_out_value
+        # row_damage == amount; native *out untouched (0) and the
+        # FUN_1401792c record carries draw[1, amount] (rng 0 -> 1),
+        # flags 0x50, field3 8 (corrected 2026-12-15 vs the earlier
+        # tail-draw assumption; evidence/dispell-context-20261215
+        # sibling census + decomp-srv-4f980.txt id0 arm).
+        from replay.effect_rows import dmg_record_appends, row_damage
         from replay.magic_cost import special_value, spell_scale
         e = next(x for x in self.entries.values()
                  if x['specials']
@@ -268,30 +271,32 @@ class MagicEntriesTest(unittest.TestCase):
                   intel=11, skill17=1, school_skill=0)
         amount = special_value(s['base_value'], s['k_value'],
                                spell_scale(11, 1))
-        expected = tail_out_value(
-            0, row_damage(0, amount, s['flags'], 0, draw_rng=0),
-            draw_rng=0)
+        damage = row_damage(0, amount, s['flags'], 0, draw_rng=0)
+        exp_records, exp_delta, _ret = dmg_record_appends(
+            0, damage, s['flags'], draw_rng=0)
         out = resolve_entry_cast(e, factor_pct=0, resist_pct=0,
                                  resist_draw=99, draw_rng=0, **kw)
         self.assertTrue(out['cast'])
         self.assertEqual(out['idspec'], 'IDSPEC_POISON_DMG')
-        self.assertEqual(out['delta'], expected)
+        self.assertEqual(out['delta'], exp_delta)
+        self.assertEqual(out['records'], exp_records)
         # Id 0 gate percent is the _DAT_140922dc global (file 0.0f):
         # no resist inputs required and supplied inputs cannot fire
         # the gate (corrected 2026-12-15 vs the earlier assumption
         # of a per-id getter; f980 switch has no case 0/1/2).
         plain = resolve_entry_cast(e, factor_pct=0, draw_rng=0, **kw)
         self.assertTrue(plain['cast'])
-        self.assertEqual(plain['delta'], expected)
+        self.assertEqual(plain['delta'], exp_delta)
         forced = resolve_entry_cast(e, factor_pct=0, resist_pct=50,
                                     resist_draw=20, draw_rng=0, **kw)
         self.assertTrue(forced['cast'])
-        self.assertEqual(forced['delta'], expected)
+        self.assertEqual(forced['delta'], exp_delta)
         # Getter-fed elem factor: mod_result 50 -> pct 50 with zero
         # skills (no +10 bonuses, no addon); skills required.
-        eff = tail_out_value(
+        # Id 0 out stays untouched (0) regardless of factor.
+        _r, eff, _ret = dmg_record_appends(
             0, row_damage(50, amount, s['flags'], 0, draw_rng=0),
-            draw_rng=0)
+            s['flags'], draw_rng=0)
         gfed = resolve_entry_cast(e, elem_factor_mod_result=50.0,
                                   target_skills=[0] * 32, draw_rng=0, **kw)
         self.assertTrue(gfed['cast'])

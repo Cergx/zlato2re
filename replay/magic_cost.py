@@ -40,9 +40,10 @@ from __future__ import annotations
 
 import struct
 
-from replay.effect_rows import (pool_read_delta, pool_write_back,
-                               resist_roll, row_damage, tail_out_value,
-                               transfer_energy, transfer_health)
+from replay.effect_rows import (dmg_record_appends, pool_read_delta,
+                               pool_write_back, resist_roll, row_damage,
+                               tail_out_value, transfer_energy,
+                               transfer_health)
 
 SCHOOL_NAMES = {0: 'GOD', 1: 'LIGHT', 2: 'NATURE', 3: 'ELEMENTALS',
                 4: 'SHADOW', 5: 'DARK'}
@@ -143,7 +144,7 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
                  addon=False, draw_rng=None, attacker_skill2=0,
                  attacker_skill3=0, resist_pct=None, resist_draw=None,
                  target_status_count=None, target_reload_ok=None,
-                 summon_pos=None, summon_draw=None):
+                 summon_pos=None, summon_draw=None, time_scale=None):
     """Joined contained cast chain: costs -> debit -> one IDSpec arm.
 
     Costs come from spell_ep_cost/spell_ap_cost; an unaffordable
@@ -241,20 +242,33 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
                                           draw_rng=draw_rng)
     elif idspec in IDSPEC_DMG_DRAW:
         # Shared tail, non-passthrough (ids 0/1/2, 0x24-0x29):
-        # resist pre-gate, row_damage, then the tail draw (id 2:
-        # [1, damage]; the rest [damage>>1, damage]).
+        # resist pre-gate, row_damage, then for ids 0/1 the
+        # FUN_1401792c record appends with *out untouched (id 0
+        # addon+flags&0x10 returns 0 early); id 2 and 0x24-0x29
+        # use the tail draw (id 2: [1, damage]; rest
+        # [damage>>1, damage]) — evidence/dispell-context-
+        # 20261215.json sibling census in idspec-dispatcher file.
         if factor_pct is None:
             raise ValueError('shared-tail DMG arm requires factor_pct')
         if _resisted():
             out['delta'] = 0
+            out['records'] = []
         else:
             damage = row_damage(
                 factor_pct, amount, flags, base_damage, addon=addon,
                 draw_rng=draw_rng, effect_id=idspec,
                 attacker_skill2=attacker_skill2,
                 attacker_skill3=attacker_skill3)
-            out['delta'] = tail_out_value(idspec, damage, addon=addon,
-                                          draw_rng=draw_rng)
+            if idspec in (IDSPEC_POISON_DMG, IDSPEC_COLD_DMG):
+                records, out_value, ret = dmg_record_appends(
+                    idspec, damage, flags, addon=addon,
+                    draw_rng=draw_rng, time_scale=time_scale)
+                out['records'] = records
+                out['delta'] = out_value
+                out['dispatcher_return'] = ret
+            else:
+                out['delta'] = tail_out_value(idspec, damage, addon=addon,
+                                              draw_rng=draw_rng)
     elif idspec == IDSPEC_DISPELL:
         # target+0x14f4 (status count) := 0, then FUN_1400e020 ->
         # FUN_14007e20(ctx, target_key): record lookup via vcall

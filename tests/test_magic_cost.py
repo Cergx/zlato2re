@@ -262,16 +262,59 @@ class ResolveCastTest(unittest.TestCase):
     def test_gate_ids012_never_resisted_and_024_resists(self):
         # Ids 0/1/2: gate percent is the _DAT_140922dc global
         # (file 0.0f) — never fires, no resist inputs required.
-        # row_damage(0,10,0x40)=10; tail id0 draw [5,10] @0 -> 5.
+        # Id 0 native: *out untouched (0); record amount is the
+        # draw [1, damage] (rng 0 -> 1), flags 0x50, field3 8.
         out = self.cast(idspec=IDSPEC_POISON_DMG, amount=10,
                         flags=SPECF_VALUE_CHANGE_ABSOLUTE,
                         factor_pct=0, draw_rng=0)
-        self.assertEqual(out['delta'], 5)
+        self.assertEqual(out['delta'], 0)
+        self.assertEqual(out['records'], [(0, 1, 0x50, 8, -1)])
+        self.assertEqual(out['dispatcher_return'], 1)
         # Id 0x24 with getter inputs: draw 20 < pct 50 -> delta 0.
         out24 = self.cast(idspec=0x24, amount=10,
                           flags=SPECF_VALUE_CHANGE_ABSOLUTE,
                           factor_pct=0, resist_pct=50, resist_draw=20)
         self.assertEqual(out24['delta'], 0)
+
+    def test_id01_record_appends(self):
+        # Id 0 addon + flags&0x10: native logs and returns 0 with
+        # no append and *out unset (None here).
+        out = self.cast(idspec=IDSPEC_POISON_DMG, amount=10,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE | 0x10,
+                        factor_pct=0, addon=True, draw_rng=0)
+        self.assertEqual(out['records'], [])
+        self.assertIsNone(out['delta'])
+        self.assertEqual(out['dispatcher_return'], 0)
+        # Id 0 addon, flags&1 clear: record flags 0x50, amount is
+        # the computed damage (addon row_damage draws [lo,hi]
+        # internally: row_damage(0,10,0x40,addon=True,rng=0)=8).
+        out = self.cast(idspec=IDSPEC_POISON_DMG, amount=10,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        factor_pct=0, addon=True, draw_rng=0)
+        self.assertEqual(out['records'], [(0, 8, 0x50, 8, -1)])
+
+        self.assertEqual(out['delta'], 0)
+        # Id 1 addon: dur = time_scale*5 = 300 -> packed
+        # hours 0 | minutes 5<<8 = 1280; two records 0x1b/0x40;
+        # out = damage (addon row_damage draw rng0 -> 8).
+        out = self.cast(idspec=1, amount=10,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        factor_pct=0, addon=True, draw_rng=0,
+                        time_scale=60)
+        self.assertEqual(out['records'],
+                         [(0x1B, -1, 0x50, 1280, -1),
+                          (0x40, -1, 0x50, 1280, -1)])
+        self.assertEqual(out['delta'], 8)
+        # Id 1 no-addon: dur = 60 * draw[1,10]@0=1 -> 60s ->
+
+        # packed minutes 1<<8 = 256; out untouched.
+        out = self.cast(idspec=1, amount=10,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        factor_pct=0, draw_rng=0, time_scale=60)
+        self.assertEqual(out['records'],
+                         [(0x1B, -1, 0x50, 256, -1),
+                          (0x40, -1, 0x50, 256, -1)])
+        self.assertEqual(out['delta'], 0)
 
     def test_dmg_arm_requires_factor_pct(self):
         with self.assertRaises(ValueError):

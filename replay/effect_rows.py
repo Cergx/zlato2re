@@ -429,6 +429,49 @@ def tick_timed_durations(records, elapsed):
     return [tuple(record) for record in out]
 
 
+def dmg_record_appends(effect_id, damage, flags, *, addon=False,
+                       draw_rng=None, time_scale=None):
+    """FUN_1404f980 shared-tail record appends for ids 0/1.
+
+    Returns (records, out_value, dispatcher_return):
+    id 0 (POISON): addon+flags&0x10 -> ([], None, 0) (native logs
+    and returns 0 without appending or setting *out); addon ->
+    ([(0, damage, 0x41 if flags&1 else 0x50, 8, -1)], 0, 1);
+    no-addon -> amount drawn [1, damage], record flags 0x50,
+    out untouched (0). id 1 (COLD): duration source =
+    time_scale*5 (addon, out=damage) or time_scale*draw[1,damage]
+    (no addon, out untouched); packed field3 =
+    ((dur/60)/60 & 0xff) | (((dur/60)%60 & 0xff) << 8) (C trunc
+    division; dur >= 0 in native call sites); records
+    [(0x1b,-1,0x50,packed,-1), (0x40,-1,0x50,packed,-1)] — the
+    second append reuses the same stack slots with field0:=0x40.
+    Other ids: ([], None, 1) — caller uses tail_out_value.
+    Appends go through FUN_1401792c semantics (capacity checks
+    live in the caller's record list, not modeled here).
+    """
+    if effect_id == 0:
+        if addon:
+            if flags & 0x10:
+                return [], None, 0
+            return [(0, damage, 0x41 if flags & 1 else 0x50, 8, -1)], 0, 1
+        amount = alt_ranged_draw(1, damage, draw_rng)
+        return [(0, amount, 0x50, 8, -1)], 0, 1
+    if effect_id == 1:
+        if time_scale is None:
+            raise ValueError('COLD append requires time_scale')
+        if addon:
+            dur = time_scale * 5
+            out_value = damage
+        else:
+            dur = time_scale * alt_ranged_draw(1, damage, draw_rng)
+            out_value = 0
+        packed = (((dur // 60) // 60) & 0xFF) | \
+            ((((dur // 60) % 60) & 0xFF) << 8)
+        return [(0x1B, -1, 0x50, packed, -1),
+                (0x40, -1, 0x50, packed, -1)], out_value, 1
+    return [], None, 1
+
+
 def tail_out_value(effect_id, damage, *, addon=False, draw_rng=None):
     """caseD_3 *param_5 selection after the damage computation.
 
