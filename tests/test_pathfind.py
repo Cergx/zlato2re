@@ -9,9 +9,11 @@ from replay.pathfind import find_path, find_path_to_dest
 
 
 def open_grid(w, h, blocked=()):
-    g = [0] * (w * h)
+    # Occupancy-grid semantics (asm 1401011c/14010121 + live 944
+    # census): -1 = free; a blocked cell carries another occupant id.
+    g = [-1] * (w * h)
     for x, y in blocked:
-        g[y * w + x] = -1
+        g[y * w + x] = 99
     return g
 
 
@@ -92,9 +94,18 @@ class PathfindTest(unittest.TestCase):
         self.assertTrue(all(x > 0 for x, y in path))
 
     def test_blocked_id_suppresses_cells(self):
-        g = [7] * 25
-        found, path, final = find_path(**self.kw(pass_grid=g, blocked_id=7))
+        # Occupied by an id that is neither -1 (free) nor pair+0x20
+        # (blocked_id here): every footprint cell is suppressed.
+        g = [7] * 900
+        found, path, final = find_path(**self.kw(
+            width=30, height=30, pass_grid=g, mgr_w=30, mgr_h=30,
+            start=(15, 15), dest=(17, 15), budget=10))
         self.assertFalse(found)
+        # The same cells are admitted when blocked_id names them.
+        found, path, final = find_path(**self.kw(
+            width=30, height=30, pass_grid=g, mgr_w=30, mgr_h=30,
+            start=(15, 15), dest=(17, 15), blocked_id=7, budget=10))
+        self.assertTrue(found)
 
     def test_two_cell_footprint(self):
         found, path, final = find_path(**self.kw(

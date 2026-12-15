@@ -19,9 +19,11 @@ selected by (sign dx, sign dy, |dx| vs |dy|), each a DDA walk:
 - per-step rejection (return 0/blocked): cellMajor == 0 or
   cellMinor == 0 or cellX >= mgr_w or cellY >= mgr_h (EXE slot+0x48
   dims, compared as in ffd4 asm), or collision slot+0x64 nonzero,
-  or any footprint-shifted cell in-bounds with pass_grid != -1 and
-  != blocked_id (native polarity, bug-for-bug: passable footprint
-  cells BLOCK the line). Exhausting the steps returns 1 (clear).
+  or any footprint-shifted cell in-bounds occupied in the occupancy
+  grid (pass_grid != -1 and != blocked_id; -1 = free, blocked_id =
+  pair+0x20 admitted occupant — same grid semantics as ffd4
+  expansion, live-censused iteration944). Exhausting the steps
+  returns 1 (clear).
 """
 
 import struct

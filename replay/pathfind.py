@@ -29,8 +29,11 @@ runs/pathfind-port-20261215):
   cand = f + current + delta (asm-verified):
   candX = listX + curX + dx, candY = listY + curY + dy.
   Skip when cand out of [0,w)x[0,h) (this+0x50/+0x54), or the
-  passability grid DAT_14088dac value is -1 or == pairStruct+0x20
-  blocked id (actor+0x5d0, default -1). visited 2: ignore. visited 1:
+  occupancy grid DAT_14088dac value is neither -1 (free) nor
+  pairStruct+0x20 (actor+0x5d0 admitted-occupant id, default -1):
+  asm 1401011c cmpl $-1/je admit, 14010121 cmpl 0x20(%esi)/jne skip;
+  live grid census (iteration944, 348x348): -1 = 121032 cells free,
+  values 0..7 = 8 actor footprints x9. visited 2: ignore. visited 1:
   FUN_140027c4 improve -> on success parent = current. visited 0:
   mark 1, parent = current, FUN_140025cc insert.
   Round tail: budget test `budget <= FUN_14002ae0()` (head.g BEFORE
@@ -71,7 +74,7 @@ def _expand_round(width, height, pass_grid, collision, mgr_w, mgr_h,
             if cx < 0 or cy < 0 or cx >= width or cy >= height:
                 continue
             gv = pass_grid[cy * width + cx]
-            if gv == -1 or gv == blocked_id:
+            if gv != -1 and gv != blocked_id:
                 continue
             idx = cy * width + cx
             st = visited[idx]

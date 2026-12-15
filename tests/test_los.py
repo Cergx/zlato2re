@@ -61,8 +61,8 @@ class LosTest(unittest.TestCase):
         self.assertFalse(los_clear((10, 10), (14, 11), **kw(mgr_w=12)))
 
     def test_footprint_polarity_native(self):
-        # footprint cell passable in pass grid -> blocked (native);
-        # pass grid -1 at step cells -> clear
+        # footprint cell occupied in occupancy grid (id 0) -> blocked;
+        # occupancy -1 (free) at step cells -> clear
         self.assertFalse(los_clear(
             (10, 10), (14, 11), **kw(footprint=[(0, 0)])))
         self.assertTrue(los_clear(
@@ -81,11 +81,11 @@ class TwinIntegrationTest(unittest.TestCase):
     def test_real_los_smooths_open_grid(self):
         coll = lambda x, y: False
         los = partial(los_clear, width=20, height=20,
-                      pass_grid=[0] * 400, collision=coll, mgr_w=20,
+                      pass_grid=[-1] * 400, collision=coll, mgr_w=20,
                       mgr_h=20, footprint=[], blocked_id=-1)
         for dest in ((14, 10), (14, 14), (6, 9)):
             found, smoothed, raw = find_path_to_dest(
-                20, 20, [0] * 400, coll, 20, 20, (10, 10), dest,
+                20, 20, [-1] * 400, coll, 20, 20, (10, 10), dest,
                 [(0, 0)], los=los)
             self.assertTrue(found, dest)
             self.assertEqual(smoothed, [dest], dest)

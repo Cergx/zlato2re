@@ -147,13 +147,13 @@ class FleeTickTest(unittest.TestCase):
         # ff28 semantics: frontier exhaustion on a small open grid is
         # failure even with AP to burn; budget exhaustion on a large
         # grid is success (partial path) and keeps AP.
-        small = dict(width=5, height=5, pass_grid=[0] * 25,
+        small = dict(width=5, height=5, pass_grid=[-1] * 25,
                      collision=lambda x, y: False, mgr_w=5, mgr_h=5,
                      footprint=[(0, 0)])
         self.assertEqual(
             tick_override_with_path(9, (3, 1), (1, 1), **small),
             {'action': 'end_turn', 'dest': None, 'ap_after': 0})
-        large = dict(width=60, height=60, pass_grid=[0] * 3600,
+        large = dict(width=60, height=60, pass_grid=[-1] * 3600,
                      collision=lambda x, y: False, mgr_w=60, mgr_h=60,
                      footprint=[(0, 0)], budget=10)
         self.assertEqual(
