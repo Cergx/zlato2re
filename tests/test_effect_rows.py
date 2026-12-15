@@ -5,7 +5,7 @@ from unittest import TestCase
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
-from replay.effect_rows import (entry_allowed, expand_amount,
+from replay.effect_rows import (entry_allowed, modifier_value, expand_amount,
                                 transfer_health, transfer_energy,
                                 pool_read_delta, pool_write_back,
                                 resist_roll, row_damage,
@@ -420,6 +420,63 @@ class EffectRowsTests(TestCase):
                 (0x22, 1, 0x10, (10 << 8), 0)]
         self.assertEqual(tick_timed_durations(recs, 50),
                          [(0x21, 1, 0x20, 0, 0)])
+
+
+class ModifierValueTest(TestCase):
+    def test_absolute_sum_and_base(self):
+        rows = [(7, 5, 0x40, 0, 0), (7, -2, 0x40, 0, 0),
+                (8, 100, 0x40, 0, 0)]
+        self.assertEqual(modifier_value(10.0, rows, 7), 13.0)
+        self.assertEqual(modifier_value(10.0, [], 7), 10.0)
+        self.assertEqual(modifier_value(10.0, rows, 9), 10.0)
+
+    def test_relative_prescale_by_base(self):
+        # amount * 0.01f * base: 50 * 0.01 * 100 = 50.
+        rows = [(7, 50, 0x80, 0, 0)]
+        self.assertAlmostEqual(modifier_value(100.0, rows, 7), 150.0,
+                               places=4)
+        rows = [(7, 50, 0x80, 0, 0), (7, 5, 0x40, 0, 0)]
+        self.assertAlmostEqual(modifier_value(100.0, rows, 7), 155.0,
+                               places=4)
+
+    def test_replace_dominates_additive(self):
+        rows = [(7, 5, 0x40, 0, 0), (7, 42, 0x100, 0, 0),
+                (7, 1, 0x40, 0, 0)]
+        self.assertEqual(modifier_value(10.0, rows, 7), 42.0)
+        rows = [(7, 5, 0x100, 0, 0), (7, -9, 0x100, 0, 0),
+                (7, 3, 0x100, 0, 0)]
+        self.assertEqual(modifier_value(10.0, rows, 7), -9.0)
+
+    def test_no_mode_bits_contributes_nothing(self):
+        rows = [(7, 5, 0x01, 0, 0)]
+        self.assertEqual(modifier_value(10.0, rows, 7), 10.0)
+
+    def test_gates(self):
+        # bit2 day-only: phase 0.0 rejects, 1.0 accepts.
+        rows = [(7, 5, 0x42, 0, 0)]
+        self.assertEqual(modifier_value(10.0, rows, 7, phase=0.0), 10.0)
+        self.assertEqual(modifier_value(10.0, rows, 7, phase=1.0), 15.0)
+        # bit4 night-only.
+        rows = [(7, 5, 0x44, 0, 0)]
+        self.assertEqual(modifier_value(10.0, rows, 7, phase=1.0), 10.0)
+        self.assertEqual(modifier_value(10.0, rows, 7, phase=0.0), 15.0)
+        # bit0x200 always invalid.
+        rows = [(7, 5, 0x240, 0, 0)]
+        self.assertEqual(modifier_value(10.0, rows, 7), 10.0)
+        # interval window: nibbles are 4-bit raw units (hours
+        # 0..15): start_h=8 start_m=14 end_h=15 end_m=15.
+        packed = (15 << 24) | (15 << 16) | (8 << 8) | 14
+        rows = [(7, 5, 0x48, packed, 0)]
+        self.assertEqual(modifier_value(10.0, rows, 7, hour=7), 10.0)
+        self.assertEqual(modifier_value(10.0, rows, 7, hour=8,
+                                         minute=13), 10.0)
+        self.assertEqual(modifier_value(10.0, rows, 7, hour=8,
+                                         minute=14), 15.0)
+        self.assertEqual(modifier_value(10.0, rows, 7, hour=15,
+                                         minute=15), 15.0)
+        self.assertEqual(modifier_value(10.0, rows, 7, hour=15,
+                                         minute=16), 10.0)
+        self.assertEqual(modifier_value(10.0, rows, 7, hour=16), 10.0)
 
 
 if __name__ == '__main__':

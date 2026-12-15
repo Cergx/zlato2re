@@ -47,7 +47,7 @@ FLOORS = {
     'test_compositor.py': 6, 'test_dialogue.py': 13, 'test_dialogue_corpus.py': 6,
     'test_alt_factor.py': 56,
     'test_calc_gate.py': 18,
-    'test_effect_rows.py': 28,
+    'test_effect_rows.py': 33,
     'test_modifier_eval.py': 8,
     'test_pathcost.py': 8,  # FUN_140025ac/25cc/27c4/029dc/02ae0 leaves
     'test_pathfind.py': 13,  # FUN_1400ff28/ffd4 + FUN_14010d38 twin

@@ -429,6 +429,84 @@ def tick_timed_durations(records, elapsed):
     return [tuple(record) for record in out]
 
 
+def _row_gate(flags, packed, phase, hour, minute):
+    """FUN_1400dec0 row validity gate.
+
+    Bit 0x02 requires phase == 1.0 (day constant _DAT_1408dc68),
+    bit 0x04 requires phase == 0.0 (night _DAT_1408dc64); bit 0x08
+    is a packed hour-window [start,end] with minute nibble bounds
+    at the edges; bit 0x200 always invalidates. Packed layout:
+    start_h=(f3>>8)&0xf, start_m=f3&0xf, end_h=(f3>>24)&0xf,
+    end_m=(f3>>16)&0xf (ctx hour/minute are explicit inputs).
+    """
+    if flags & 0x02 and phase != 1.0:
+        return False
+    if flags & 0x04 and phase != 0.0:
+        return False
+    if flags & 0x08:
+        start_h = (packed >> 8) & 0xF
+        start_m = packed & 0xF
+        end_h = (packed >> 24) & 0xF
+        end_m = (packed >> 16) & 0xF
+        if hour < start_h:
+            return False
+        if hour == start_h and minute < start_m:
+            return False
+        if hour > end_h:
+            return False
+        if hour == end_h and minute > end_m:
+            return False
+    if flags & 0x200:
+        return False
+    return True
+
+
+MOD_RELATIVE_SCALE = _f32(0.01)  # _DAT_1408d9c4 (file bytes)
+
+
+def modifier_value(base, rows, mod_id, *, phase=0.0, hour=0, minute=0):
+    """FUN_14007fb0: aggregate ctx-list rows for one modifier id.
+
+    Rows are 5-dwords [id, amount, flags, packed, ?]. Per gated row
+    (FUN_1400dec0) with row[0] == mod_id, in order: flags&0x40 ->
+    additive raw amount; elif flags&0x80 -> additive +=
+    amount * 0.01f * base (f32 prescale); elif flags&0x100 ->
+    replace: first sets the value, later rows keep the
+    max-absolute amount; no mode bits -> row contributes nothing.
+    Any replace row discards the additive sum (returns the replace
+    value); otherwise returns base + additive (sequential f32
+    adds in row order). Empty/no-match returns base unchanged.
+    """
+    base = _f32(base)
+    additive = []
+    replace_seen = False
+    replace_val = 0.0
+    for row in rows:
+        if row[0] != mod_id:
+            continue
+        flags = row[2]
+        if not _row_gate(flags, row[3], phase, hour, minute):
+            continue
+        amount = row[1]
+        if flags & 0x40:
+            additive.append(_f32(amount))
+        elif flags & 0x80:
+            additive.append(_f32(_f32(_f32(amount) * MOD_RELATIVE_SCALE)
+                                 * base))
+        elif flags & 0x100:
+            if not replace_seen:
+                replace_val = _f32(amount)
+                replace_seen = True
+            elif abs(amount) > abs(replace_val):
+                replace_val = _f32(amount)
+    if replace_seen:
+        return replace_val
+    total = base
+    for term in additive:
+        total = _f32(total + term)
+    return total
+
+
 def dmg_record_appends(effect_id, damage, flags, *, addon=False,
                        draw_rng=None, time_scale=None):
     """FUN_1404f980 shared-tail record appends for ids 0/1.
