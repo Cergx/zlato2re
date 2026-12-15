@@ -6024,6 +6024,30 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'merchant',
             'nearest=L0.P662_potiontraider1@111,74 distance=6')
 
+    def test_walk_p662l33_l3_3_5_loopback_generated(self):
+        # Loopback via sub-level l3_3_5: l3_1 start (187,93) ->
+        # tg_exit_L3_2 (2355,529) -> l3_2 -> tg_exit_L3_3
+        # (2425,1865) -> l3_3 -> tg_exit_L3_3_5 (2483,1102) ->
+        # l3_3_5 -> return tg_exit_L3_3 (671,575) via the exact
+        # admitted edge ('l3_3_5','tg_exit_L3_3.scr','l3_3'), then
+        # the same p662l33 purchase as the direct chained pin.
+        self._walk_anchor_run(
+            'l3_1', 187, 93,
+            ['exit-select tg_exit_L3_2.scr 2355 529',
+             'exit-select tg_exit_L3_3.scr 2425 1865',
+             'exit-select tg_exit_L3_3_5.scr 2483 1102',
+             'exit-select tg_exit_L3_3.scr 671 575'],
+            'p662l33', '111 74', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P662_potiontraider1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=413 x1 for 187.',
+            'Wallets: Hero 1000->813; merchant 642->829.',
+            'p662l33-l3_3_5-loopback-walk-checkpoint.json', 813, 829, 176,
+            'merchant',
+            'nearest=L0.P662_potiontraider1@111,74 distance=6')
+
     def test_walk_p662_l3_2_loopback_generated(self):
         # Loopback: l3_1 start (187,93) -> tg_exit_L3_2 (2355,529)
         # -> l3_2 -> tg_exit_L3_2_1 (417,1072) -> l3_2_1 -> return
@@ -6991,6 +7015,27 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'ref=1583 x1 for 125.',
             'Wallets: Hero 1000->875; merchant 642->767.',
             'p707l13-loopback-checkpoint.json', 875, 767, 163, 'merchant',
+            'nearest=L0.P707_spelltraider2@68,46 distance=6')
+
+    def test_walk_p707l13_l13_1_2_loopback_generated(self):
+        # Loopback via sub-level l13_1_2: l13_1 anchor (34,33) ->
+        # tg_exit_L13_1_2 (365,205) -> l13_1_2 -> return
+        # tg_exit_L13_1 (671,575) via the exact admitted edge
+        # ('l13_1_2','tg_exit_L13_1.scr','l13_1'), then the same
+        # p707l13 purchase as the direct anchor pin.
+        self._walk_anchor_run(
+            'l13_1', 34, 33,
+            ['exit-select tg_exit_L13_1_2.scr 365 205',
+             'exit-select tg_exit_L13_1.scr 671 575'],
+            'p707l13', '68 46', 69,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P707_spelltraider2 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=69 '
+            'ref=1583 x1 for 125.',
+            'Wallets: Hero 1000->875; merchant 642->767.',
+            'p707l13-l13_1_2-loopback-checkpoint.json', 875, 767, 163,
+            'merchant',
             'nearest=L0.P707_spelltraider2@68,46 distance=6')
 
     def test_walk_p448l9_l9_1_generated_anchor(self):
