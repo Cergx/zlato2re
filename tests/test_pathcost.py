@@ -14,9 +14,9 @@ class PathCostTest(unittest.TestCase):
         pc.seed(10, 0, 0)
         pc.insert(0, 0, 10)   # g10 h10 f130
         pc.insert(5, 0, 10)   # g10 h5  f70
-        pc.insert(5, 5, 14)   # g10 h7  f10+84=94? g=14+0=14 -> f=14+84=98
+        pc.insert(5, 5, 14)   # g14 h=trunc(6.875)=6 -> f=14+72=86 (CW trunc)
         e = pc.entries[(5, 5)]
-        self.assertEqual((e.g, e.f), (14, 98))
+        self.assertEqual((e.g, e.f), (14, 86))
         self.assertEqual(pc.budget_g(), 10)
         self.assertEqual(pc.pop(), (5, 0))
         self.assertEqual(pc.cur_g, 10)

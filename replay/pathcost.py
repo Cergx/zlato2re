@@ -76,9 +76,12 @@ class PathCost:
         dy = abs(self.dest_y - y)
         lo = dx if dx < dy else dy
         hi = dy if dx < dy else dx
-        # x87 ROUND (nearest-even) on exact .375-scaled values; Python
-        # round() is round-half-even on these exact binary fractions.
-        return round(lo * _ROUND_K + hi)
+        # Inline fistp ROUND under the process x87 CW: truncation
+        # (FUN_1400619c sets CW bits 0x0C00=truncate explicitly for
+        # its own converts; fixture-arbitrated 2026-12-15 for the
+        # inline LOS ROUND sites, same CW). lo*0.375+hi is exact in
+        # binary floating point (0.375 = 3/8), int() = trunc here.
+        return int(lo * _ROUND_K + hi)
 
     def _f(self, g, x, y):
         h = self._heuristic(x, y)

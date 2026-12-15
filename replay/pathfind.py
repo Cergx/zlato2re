@@ -122,10 +122,12 @@ def _smooth(raw, los):
     """Twin smoothing loop: from the last raw point (start), repeatedly
     take the first raw point (scanning from raw[0]) the LOS predicate
     accepts; stops when the kept point equals raw[0]. Native rescans
-    from index 0 after every kept point; an exhausted scan retries
-    (callers must supply a predicate true for adjacent/self pairs,
-    as both native predicates are for the path's own consecutive
-    cells)."""
+    from index 0 after every kept point (asm 14011b87-14011bc5:
+    candidates raw[0..count-2] ascending); on scan exhaustion the
+    native loop re-enters with kept unchanged (14011c23 -> 14011b77)
+    and spins forever unless some candidate is accepted — the
+    port raises ValueError instead (fail-closed divergence,
+    documented)."""
     out = []
     kept = raw[-1]
     while kept != raw[0]:
