@@ -449,6 +449,62 @@ def resolver_weapon_tail(*, ap, ap_cost, weapon_range, dist, path_cost,
     return {'action': 'end_turn', 'ap_after': 0}
 
 
+_WAP_C_001 = struct.unpack('<f', bytes.fromhex('0a d7 23 3c'))[0]  # 0x1408dae0
+_WEAPON_SKILL_BY_TYPE = {0: 12, 1: 13, 2: 10, 3: 9, 4: 9, 5: 9, 6: 8, 7: 7}
+
+
+def weapon_ap_cost(*, skills, base_cost=None, weapon_type=None,
+                   weapon_flags=0, global_mode=False, flags_f8=0,
+                   skill26_value=None):
+    """FUN_1400a014 weapon AP cost over explicit inputs.
+
+    Base is the weapon record +0x18 cost, or 10 without a record.
+    Skill discount: the governing skill (no record: 14; record
+    flags&0x10 with type outside {3,4,5}: 11; else by type
+    0->12, 1->13, 2->10, 3/4/5->9, 6->8, 7->7) above 14 cuts
+    round619c(30 * base * 0.01f). Skill 26 above 9 scales by
+    (1 - 0.05 * min(getter,10)) with FPU ROUND (nearest-even).
+    Global mode (actor flags +0xf8): 0x88 doubles (type != 6),
+    0x10 adds 7, 0x20 adds 6 for types {0,1,6,7} or flagged types
+    outside {3,4,5}, 0x100 adds 6 for unflagged types outside
+    {3,4,5}; no record returns the pre-global cost.
+    ``skill26_value`` is the vtable[0] getter return, required
+    when skills[26] > 9. Returns the AP cost.
+    """
+    cost = 10 if base_cost is None else base_cost
+    discount = False
+    if weapon_type is None:
+        discount = skills[14] > 14
+    elif weapon_flags & 0x10 and weapon_type not in (3, 4, 5):
+        discount = skills[11] > 14
+    else:
+        skill_id = _WEAPON_SKILL_BY_TYPE.get(weapon_type)
+        discount = skill_id is not None and skills[skill_id] > 14
+    if discount:
+        cut = _round0619c(_f32(30 * cost) * _WAP_C_001)
+        if cut:
+            cost -= cut
+    if skills[26] > 9:
+        if skill26_value is None:
+            raise ValueError('skill26 getter value required')
+        g = 10 if skill26_value > 10 else skill26_value
+        cost = round((g * -0.05 + 1.0) * cost)
+    if not global_mode or weapon_type is None:
+        return cost
+    if flags_f8 & 0x88 and weapon_type != 6:
+        cost *= 2
+    if flags_f8 & 0x10:
+        cost += 7
+    if flags_f8 & 0x20:
+        if weapon_type in (0, 1, 6, 7) or (
+                weapon_flags & 0x10 and weapon_type not in (3, 4, 5)):
+            cost += 6
+    if (flags_f8 & 0x100 and not weapon_flags & 0x10
+            and weapon_type not in (3, 4, 5)):
+        cost += 6
+    return cost
+
+
 def resolver_cast_exhausted(*, already_cast, silenced, spell_count,
                             cooldown_p, picker_found):
     """FUN_14019b84 middle tail: an already-cast actor whose second

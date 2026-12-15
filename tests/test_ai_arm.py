@@ -23,7 +23,8 @@ from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_FLEE,
                            resolve_enemy_cast, rng_weapon_pick,
                            pick_hate_destination, spell_dangerous,
                            resolver_cast_exhausted, resolver_weapon_branch,
-                           resolver_weapon_tail, tick_override,
+                           resolver_weapon_tail, weapon_ap_cost,
+                           tick_override,
                            tick_override_with_path)
 from replay.combat_sim import presentation_events, simulate_battle
 
@@ -302,6 +303,49 @@ class CastArmTest(unittest.TestCase):
         self.assertFalse(resolver_cast_exhausted(
             already_cast=True, silenced=True, spell_count=2,
             cooldown_p=0.9, picker_found=False))
+
+    def test_weapon_ap_cost_getter(self):
+        # FUN_1400a014: base 10 w/o record; governing skill >14 cuts
+        # round619c(30*base*0.01); skill26>9 scales (1-0.05*g);
+        # global flag stages 0x88/0x10/0x20/0x100.
+        def skills(**over):
+            out = [0] * 32
+            for k, v in over.items():
+                out[int(k[1:])] = v
+            return out
+
+        self.assertEqual(weapon_ap_cost(skills=skills()), 10)
+        self.assertEqual(weapon_ap_cost(skills=skills(s14=15)), 7)
+        self.assertEqual(weapon_ap_cost(
+            skills=skills(s12=20), base_cost=20, weapon_type=0), 14)
+        self.assertEqual(weapon_ap_cost(
+            skills=skills(s12=14), base_cost=20, weapon_type=0), 20)
+        # flagged record type2: governing skill 11, not type skill 10
+        self.assertEqual(weapon_ap_cost(
+            skills=skills(s10=20), base_cost=20, weapon_type=2,
+            weapon_flags=0x10), 20)
+        self.assertEqual(weapon_ap_cost(
+            skills=skills(s11=15), base_cost=20, weapon_type=2,
+            weapon_flags=0x10), 14)
+        # flagged type3 falls to switch skill 9
+        self.assertEqual(weapon_ap_cost(
+            skills=skills(s9=15), base_cost=20, weapon_type=3,
+            weapon_flags=0x10), 14)
+        # skill26 scaling + missing-value refusal
+        self.assertEqual(weapon_ap_cost(
+            skills=skills(s26=10), base_cost=20, skill26_value=10), 10)
+        with self.assertRaises(ValueError):
+            weapon_ap_cost(skills=skills(s26=10), base_cost=20)
+        # global stages: 10 ->*2=20 ->+7=27 ->+6(type0)=33 ->+6=39
+        self.assertEqual(weapon_ap_cost(
+            skills=skills(s26=10), base_cost=20, weapon_type=0,
+            skill26_value=10, global_mode=True, flags_f8=0x1B8), 39)
+        # type6 exempt from doubling; no-record global is identity
+        self.assertEqual(weapon_ap_cost(
+            skills=skills(), base_cost=10, weapon_type=6,
+            global_mode=True, flags_f8=0x88), 10)
+        self.assertEqual(weapon_ap_cost(
+            skills=skills(s14=15), global_mode=True, flags_f8=0x1B8), 7)
 
     def test_cast_gate_truth_table(self):
         self.assertTrue(cast_gate(1, False, True))

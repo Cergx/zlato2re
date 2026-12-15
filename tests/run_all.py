@@ -281,7 +281,7 @@ FLOORS = {
     'test_hero_card.py': 12,
     'test_combat_sim.py': 14,
     'test_magic_entries.py': 22,  # +1 immunity getter-fed wire test
-    'test_ai_arm.py': 34,  # +2 resolver weapon branch/tail (FUN_14019b84 mid+tail); +5 AoE-danger scan; +8 audited 2026-12-15
+    'test_ai_arm.py': 35,  # +1 weapon_ap_cost getter (FUN_1400a014); +2 resolver branch/tail; +5 AoE scan; +8 audited
     'test_terminal_legs_l13.py': 9,
     'test_spells.py': 4,
     'test_spellbook.py': 4,
