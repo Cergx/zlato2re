@@ -1,0 +1,11 @@
+{
+  "title": "Trader-template uncovered placements census: all 10 probed NEGATIVE (no reachable trade-panel)",
+  "date": "2026-12-15",
+  "sources": [
+    "SEF census join (level, full person_id, position) vs MERCHANT_REGISTRY over 247 levels: 10 uncovered placements carrying the six registry trader templates",
+    "Headless BFS dialogue probes (placed_dialogue_page, LastPhrase/LastAnswer state ladder, RL_5 + slot0..4/8 rows, REPUTATION seeded from slava): runs/walk-l11_1_2/probe_all_candidates.py, probe_slots.py",
+    "Calibration: static numeric scan for 117440525 in read_cs graphs is INVALID (Gryn d388 graph also has 0 hits - trade command is synthesized by the evaluator universal reply, not a graph literal)"
+  ],
+  "finding": "Uncovered trader-template placements (10): l102 P419_Radar_Seller (117,56), l12_2_2 P424_Vishibatel_Leader (71,114), l1_2 P5_Kolbasen (186,141), l23 P71_Ivlis (127,186), l32 P684_gmur1 (111,156), l3_1 P321_Bugs_Traders_Friend (134,119), l3_1 P320_Bugs_Traders_Friend (137,122), l3_3_3 P80_Ra_Town_Smith (22,51), l4_2 P168_Good_Enchanter (185,128), l11_1_2 P526_Literate_Smith (24,48, separate evidence). BFS walks from slot0/1/2/3/4/8 rows reach closes with no policy command 117440525 on any visited page (2-18 pages each). Conclusion: all 10 are incidental template carriers (quest/dialogue/combat NPCs), not merchants. Merchant qualification queue is EXHAUSTED at base-save depth: every trader-template placement in the packaged game is either registry-covered (wired+pinned) or probed negative. Caveat: quest-gated trade branches beyond base-save vars cannot be excluded by these probes; no visited tree showed a gated trade branch hint.",
+  "status": "CENSUS CLOSED: 10/10 uncovered trader placements probed negative; no merchant wiring remains at this depth"
+}

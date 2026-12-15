@@ -1,0 +1,11 @@
+{
+  "title": "P526_Literate_Smith (l11_1_2 (24,48)) trader probe: NEGATIVE - no trade-panel command in packaged graph",
+  "date": "2026-12-15",
+  "sources": [
+    "SEF census: L11.P526_Literate_Smith at (24,48), scr_inv=inv008_weapon_trader, scr_dialog=l11_1\\l11.p526_literate_smith.d526.age",
+    "Headless dialogue walk (replay.dialogue_entry.placed_dialogue_page, RL_5 inputs + REPUTATION seed from slava; runs/walk-l11_1_2/probe_p526.py, probe_slots.py)",
+    "Static graph scan: read_cs(dialogue_member) = 1514 nodes; numeric search for 117440525 (RS_PASS_TO_TRADE_PANEL) = 0 hits"
+  ],
+  "finding": "P526 dialogue opens (phrase 4488, replies 4489/568) and walks 4488->16836->4493->10273->close across slot0/1/2/3/4/8 BT_VARS rows; no reachable page carries policy command 117440525, and the full 1514-node packaged graph contains no numeric 117440525 anywhere. Despite the inv008_weapon_trader template stem, P526 is a quest/dialogue NPC, not a merchant. NOT wired into MERCHANT_REGISTRY. Consequence: forward admission l11_1->l11_1_2 has no purchase pin merchant; the l11_1_2 sublevel remains walk-unreachable by exact-edge admission (arrival-only pin possible but valueless without consumer).",
+  "status": "NEGATIVE RECORDED: P526 qualified as non-merchant; do not wire"
+}
