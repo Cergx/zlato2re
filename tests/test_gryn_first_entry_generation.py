@@ -7225,6 +7225,60 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p716l5-walk-checkpoint.json', 900, 707, 177, 'merchant',
             'nearest=L0.P716_traider1@131,43 distance=6')
 
+    def test_walk_p716l5_loopback_generated(self):
+        # Loopback via l5_2: l5_1 anchor (141,31) -> tg_exit_L5_2
+        # (1955,-1) -> l5_2 -> return tg_exit_L5_1 (2717,1843) via
+        # the exact admitted edge ('l5_2','tg_exit_L5_1.scr','l5_1')
+        # to entry L5_1_e_L5_2, then the same p716l5 purchase as
+        # the direct anchor pin. The return entry lands the walker
+        # off the 12px lattice, so walk checkpoint save refuses
+        # with state unchanged (pinned; purchase lines bind).
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'p716l5-loopback-walk-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        lines = [
+            'exit-select tg_exit_L5_2.scr 1955 -1',
+            'exit-select tg_exit_L5_1.scr 2717 1843',
+            'go 131 43', 'open', 'choose 1',
+            'trade-quote 12', 'trade-buy 12', 'status',
+            'save ' + str(checkpoint), 'quit', '',
+        ]
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l5_1', '--x', '141', '--y', '31',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p716l5'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate('\n'.join(lines), timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Exit point selected: script=tg_exit_L5_2.scr', history)
+        self.assertIn(
+            'Exit point selected: script=tg_exit_L5_1.scr', history)
+        self.assertIn('target=L5_1 entry=L5_1_e_L5_2', history)
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P716_traider1 buyer_wallet=1000 '
+            'seller_wallet=607 (seller wallet approximate).', history)
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=12 '
+            'ref=1 x1 for 100.', history)
+        self.assertIn('Wallets: Hero 1000->900; merchant 607->707.',
+                      history)
+        self.assertIn(
+            'nearest=L0.P716_traider1@131,43 distance=6', history)
+        self.assertIn(
+            'Refused: the live walker position is off the 12px '
+            'lattice; state unchanged', history)
+        self.assertFalse(checkpoint.exists())
+
     def test_walk_p654l6_l6_1_generated_anchor(self):
         # l6_1 fresh anchor at packaged entry L6_1_e_L6_1_1 (167,29);
         # partner entry e_L6_2 origin is blocked. l6_2 anchor refused:
@@ -7239,6 +7293,26 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'ref=939 x1 for 175.',
             'Wallets: Hero 1000->825; merchant 642->817.',
             'p654l6-walk-checkpoint.json', 825, 817, 175, 'merchant',
+            'nearest=L0.P654_spelltraider1@156,124 distance=6')
+
+    def test_walk_p654l6_loopback_generated(self):
+        # Loopback via l6_2: l6_1 anchor (167,29) -> tg_exit_L6_2
+        # (350,0) -> l6_2 -> return tg_exit_L6_1 (2285,2059) via
+        # the exact admitted edge ('l6_2','tg_exit_L6_1.scr','l6_1'),
+        # then the same p654l6 purchase as the direct anchor pin.
+        self._walk_anchor_run(
+            'l6_1', 167, 29,
+            ['exit-select tg_exit_L6_2.scr 350 0',
+             'exit-select tg_exit_L6_1.scr 2285 2059'],
+            'p654l6', '156 124', 9,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P654_spelltraider1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=939 x1 for 175.',
+            'Wallets: Hero 1000->825; merchant 642->817.',
+            'p654l6-loopback-walk-checkpoint.json', 825, 817, 175,
+            'merchant',
             'nearest=L0.P654_spelltraider1@156,124 distance=6')
 
     def test_walk_p654l7_l7_1_generated_anchor(self):
