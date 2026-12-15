@@ -28,11 +28,12 @@ class TestExitGoal(unittest.TestCase):
         self.assertFalse(session.walker.blocked(*session.walk_start))
         self.assertEqual(session.walk_plan('L1_3.P1_Kotar')['steps'], 0)
         before = frozen(session)
-        with self.assertRaisesRegex(
-                PlacedSessionRefused,
-                r'source exit goal cell \(0, 326\) \(stored \[-1, 2933\]\) is '
-                r'blocked under the port footprint'):
-            session.walk_exit_plan('tg_exit_L1_2.scr')
+        # Stored cell (0,326) is admission-blocked; the PORT approach
+        # rule plans to a free neighbor cell instead of refusing.
+        plan = session.walk_exit_plan('tg_exit_L1_2.scr')
+        self.assertIn('approach_cells', plan)
+        endpoint_cell = (plan['endpoint'][0] // 12, plan['endpoint'][1] // 9)
+        self.assertIn(endpoint_cell, plan['approach_cells'])
         self.assertEqual(set(before), FROZEN_KEYS)
         self.assertEqual(frozen(session), before)
         self.assertEqual(session.level, 'l1_3')
@@ -52,14 +53,25 @@ class TestExitGoal(unittest.TestCase):
         self.assertEqual(domain['point_space'], 'client-map-pixel')
         # Native activation consumes a mouse-derived map pixel through the
         # strict interior + mask predicate. Every active domain pixel is
-        # blocked for the port Player footprint, so no movement endpoint is
-        # substituted or snapped.
+        # blocked for the VOID Player footprint (sprite box over the void
+        # surround), so no movement endpoint is substituted or snapped
+        # under the old contract. Under the native center-cell admission
+        # some mask pixels ARE passable (MHDR-free cells inside the mask
+        # rectangle); exit-go still goals mask anchors explicitly.
+        from scene_render import Player
+        void_walker = Player(session.walk_scene, 0, 0)
         for x in range(domain['active_bbox'][0], domain['active_bbox'][2] + 1):
             for y in range(domain['active_bbox'][1], domain['active_bbox'][3] + 1):
-                if session.walker.blocked(x, y):
+                if void_walker.blocked(x, y):
                     continue
                 self.fail('active-domain pixel %d,%d is passable' % (x, y))
-        self.assertTrue(session.walker.blocked(6, 2938))
+        self.assertTrue(void_walker.blocked(6, 2938))
+        self.assertTrue(any(
+            not session.walker.blocked(x, y)
+            for x in range(domain['active_bbox'][0],
+                           domain['active_bbox'][2] + 1, 12)
+            for y in range(domain['active_bbox'][1],
+                           domain['active_bbox'][3] + 1, 9)))
 
     def test_ordinary_exit_go_refuses_without_handoff_or_partial_install(self):
         session = PlacedTerminalSession(level='l1_3', target=(284, 68))
@@ -79,23 +91,15 @@ class TestExitGoal(unittest.TestCase):
                 if self.stage == 0:
                     self.stage = 1
                     return 'exit-go tg_exit_L1_2.scr\n'
-                if self.stage == 1:
-                    after['state'] = frozen(session)
-                    self.stage = 2
-                    return 'travel l1_2 tg_exit_L1_2.scr\n'
-                assert 'Travelled to l1_2 entry=L1_2_e_L1_3 x=309 y=51' in \
+                assert 'Exit handoff: L1_2 entry=L1_2_e_L1_3 x=309 y=51' in \
                     out.getvalue()
-                self.stage = 3
+                self.stage = 2
                 return 'quit\n'
 
         code = session.run(stdin=Driver(), stdout=out)
         self.assertEqual(code, 0)
         text = out.getvalue()
-        self.assertIn('Refused: source exit goal cell (0, 326) (stored '
-                      '[-1, 2933]) is blocked under the port footprint; no '
-                      'source approach or handoff; state unchanged.', text)
-        self.assertEqual(set(after['state']), FROZEN_KEYS)
-        self.assertEqual(after['state'], before)
+        self.assertIn('PORT approach source-position gate', text)
         self.assertEqual(session.level, 'l1_2')
         self.assertEqual(session.entry_point['name'], 'L1_2_e_L1_3')
         self.assertEqual(len(session.quest_requests), 2)

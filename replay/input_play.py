@@ -718,10 +718,14 @@ def load_saved_scene_for_port(slot, levels_pak, start_pixels,
         raise ValueError(
             'PORT_ONLY start (%d,%d) lies outside %s bounds %dx%d'
             % (x, y, area_key, scene.width, scene.height))
-    player = Player(scene, x, y, native=True)
+    # Explicit operator-chosen debug start: validated by the void
+    # footprint (the point need not be a native-admissible cell);
+    # native admission governs actual native-mode movement elsewhere.
+    player = Player(scene, x, y)
     if player.blocked(x, y):
         raise ValueError(
-            'PORT_ONLY start footprint is rejected by native cell admission')
+            'PORT_ONLY start footprint is rejected by the viewer void mask; '
+            'native walkability is unknown')
     return scene, player
 
 
@@ -7896,7 +7900,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             and row['target'] == 'L3_1')
         if cave_edge or l31_edge or l38_edge or l32_edge or l33_out:
             from travel import active_trigger_anchors
-            _sx, _sy = ((12, 9) if session.walker.native
+            _sx, _sy = ((12, 9) if getattr(session.walker, 'native', False)
                         else (Player.STEP, Player.STEP))
             active = active_trigger_anchors(
                 session.levels, session.level, row['script'], point,

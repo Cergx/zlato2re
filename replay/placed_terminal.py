@@ -987,7 +987,7 @@ class PlacedTerminalSession(PlacedSession):
         if domain['asset_index'] != 3:
             raise PlacedSessionRefused(
                 'l10_1 world-map hook is not packaged trigger_3')
-        _sx, _sy = ((12, 9) if self.walker.native
+        _sx, _sy = ((12, 9) if getattr(self.walker, 'native', False)
                     else (Player.STEP, Player.STEP))
         active = active_trigger_anchors(
             self.levels, self.level, script_name,
@@ -4562,7 +4562,7 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused('cannot route while a page is open; dismiss it first')
         from collections import deque
         from scene_render import PERSON_UNIT, Player
-        step_x, step_y = (PERSON_UNIT if self.walker.native
+        step_x, step_y = (PERSON_UNIT if getattr(self.walker, 'native', False)
                           else (Player.STEP, Player.STEP))
         sx, sy = self.walker.x, self.walker.y
         if self.walker.blocked(sx, sy):
@@ -4623,7 +4623,7 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused('cannot route while a page is open; dismiss it first')
         from collections import deque
         from scene_render import PERSON_UNIT, Player
-        step_x, step_y = (PERSON_UNIT if self.walker.native
+        step_x, step_y = (PERSON_UNIT if getattr(self.walker, 'native', False)
                           else (Player.STEP, Player.STEP))
         anchors = {}
         for rank, (cx, cy) in enumerate(candidates):
@@ -4807,6 +4807,34 @@ class PlacedTerminalSession(PlacedSession):
                  entry['direction']), file=stream)
         return entry
 
+    def _exit_approach_candidates(self, target_cells, reference_px):
+        """Ranked walker-lattice px in free cells 4-adjacent to targets.
+
+        PORT approach rule: when a trigger mask (or stored exit cell)
+        lies entirely in MHDR-blocked cells, the native-faithful
+        reachable goal is a free neighbor cell; native firing from
+        adjacency is unproven (activation samples a client point).
+        Returns (px_candidates, neighbor_cell_set).
+        """
+        step_x, step_y = ((12, 9) if getattr(self.walker, 'native', False)
+                          else (12, 12))
+        rx, ry = self.walker.x % step_x, self.walker.y % step_y
+        cells = set()
+        for (cx, cy) in target_cells:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    if dx or dy:
+                        cells.add((cx + dx, cy + dy))
+        pxs = []
+        for (cx, cy) in cells:
+            px, py = cx * 12 + rx, cy * 9 + ry
+            if not self.walker.blocked(px, py):
+                pxs.append((abs(px - reference_px[0])
+                            + abs(py - reference_px[1]), px, py, (cx, cy)))
+        pxs.sort()
+        return ([(px, py) for _d, px, py, _c in pxs],
+                {c for _d, _px, _py, c in pxs})
+
     def walk_exit_plan(self, script_name):
         """Plan to the exact stored source goal of one outgoing exit script."""
         from travel import exit_source_goal
@@ -4892,10 +4920,37 @@ class PlacedTerminalSession(PlacedSession):
                        or l42_l421_edge or l42_l423_edge
                        or sub_edge is not None)
         if not active_edge and self.walker.blocked(*center):
-            raise PlacedSessionRefused(
-                'source exit goal cell %s (stored %s) is blocked under the port '
-                'footprint; no source approach or handoff'
-                % (cell, goal['position']))
+            # Stored exit cell is admission-blocked (e.g. MHDR cell in
+            # a doorway threshold): approach from a free neighbor cell
+            # instead of refusing outright (PORT approach rule).
+            pxs, cells = self._exit_approach_candidates(
+                {cell}, goal['position'])
+            if not pxs:
+                # Stored cell sits deep in a blocked block: approach
+                # from free neighbors of the trigger mask cells.
+                try:
+                    from travel import native_trigger_domain
+                    mask_cells = {
+                        (x // 12, y // 9) for x, y in
+                        native_trigger_domain(
+                            self.levels, self.level,
+                            script_name)['active_points']}
+                except (KeyError, ValueError):
+                    mask_cells = set()
+                if mask_cells:
+                    pxs, cells = self._exit_approach_candidates(
+                        mask_cells, goal['position'])
+            if not pxs:
+                raise PlacedSessionRefused(
+                    'source exit goal cell %s (stored %s) is blocked under '
+                    'the port footprint and has no free approach cell; '
+                    'no source approach or handoff'
+                    % (cell, goal['position']))
+            plan = self._walk_plan_candidates(pxs, 'exit:' + script_name,
+                                              cell)
+            plan.update({'target_level': edge.target_level,
+                         'source_goal': goal, 'approach_cells': cells})
+            return plan
         if active_edge:
             from scene_render import Player
             from travel import native_trigger_domain
@@ -4937,7 +4992,7 @@ class PlacedTerminalSession(PlacedSession):
             if sub_edge is not None and domain['asset_index'] != sub_edge:
                 raise PlacedSessionRefused(
                     'sublevel exit is not packaged trigger_%d' % sub_edge)
-            _sx, _sy = ((12, 9) if self.walker.native
+            _sx, _sy = ((12, 9) if getattr(self.walker, 'native', False)
                         else (Player.STEP, Player.STEP))
             active = active_trigger_anchors(
                 self.levels, self.level, script_name,
@@ -4948,6 +5003,26 @@ class PlacedTerminalSession(PlacedSession):
             if not active['anchors']:
                 raise PlacedSessionRefused(
                     'no active lattice candidate for the cave exit mask')
+            if not any(not self.walker.blocked(px, py)
+                       for px, py in active['anchors']):
+                # No mask pixel is admission-free on the walker lattice
+                # (mask over MHDR-blocked cells): approach from free
+                # neighbor cells of the mask (PORT approach rule).
+                mask_cells = {(x // 12, y // 9)
+                              for x, y in domain['active_points']}
+                pxs, cells = self._exit_approach_candidates(
+                    mask_cells, domain['representative_point'])
+                if not pxs:
+                    raise PlacedSessionRefused(
+                        'no active lattice candidate for the cave exit mask')
+                plan = self._walk_plan_candidates(
+                    pxs, 'exit:' + edge.target_level,
+                    (domain['representative_point'][0] // 12,
+                     domain['representative_point'][1] // 9))
+                plan.update({'target_level': edge.target_level,
+                             'source_goal': goal, 'active_mask': active,
+                             'approach_cells': cells})
+                return plan
             plan = self._walk_plan_candidates(
                 active['anchors'], 'exit:' + edge.target_level,
                 (domain['representative_point'][0] // 12,
@@ -4972,7 +5047,7 @@ class PlacedTerminalSession(PlacedSession):
                 before = (self.walker.x, self.walker.y)
                 self.walk_run(dx, dy, chunk)
                 after = (self.walker.x, self.walker.y)
-                _dsx, _dsy = (12, 9) if self.walker.native else (12, 12)
+                _dsx, _dsy = (12, 9) if getattr(self.walker, 'native', False) else (12, 12)
                 moved += (abs(after[0] - before[0]) // _dsx
                           + abs(after[1] - before[1]) // _dsy)
                 remaining -= chunk
@@ -5022,26 +5097,47 @@ class PlacedTerminalSession(PlacedSession):
                                          endpoint[1], exc))
                 raise error
             if point['status'] != 'hit':
-                error = PlacedSessionWalkedRefused(
-                    'cave arrival point %d,%d is %s, not an active mask '
-                    'pixel after %d steps; no handoff'
-                    % (endpoint[0], endpoint[1], point['status'],
-                       plan['steps']))
-                raise error
-            print('Exit goal reached: script=%s stored=%s cell=%s endpoint=%d,%d '
-                  'steps=%d mask=hit representative=%s PORT_ONLY active-mask '
-                  'arrival gate; %s'
+                if plan.get('approach_cells') and cell in plan['approach_cells']:
+                    print('Exit goal reached: script=%s stored=%s cell=%s '
+                          'endpoint=%d,%d steps=%d mask=approach '
+                          'representative=%s PORT approach arrival gate; %s'
+                          % (script_name, plan['source_goal']['position'],
+                             plan['source_goal']['cell'], self.walker.x,
+                             self.walker.y, plan['steps'], active['point'],
+                             self.walk_status()), file=stream)
+                    point = {'status': 'approach'}
+                else:
+                    error = PlacedSessionWalkedRefused(
+                        'cave arrival point %d,%d is %s, not an active mask '
+                        'pixel after %d steps; no handoff'
+                        % (endpoint[0], endpoint[1], point['status'],
+                           plan['steps']))
+                    raise error
+            if point['status'] == 'hit':
+                print('Exit goal reached: script=%s stored=%s cell=%s endpoint=%d,%d '
+                      'steps=%d mask=hit representative=%s PORT_ONLY active-mask '
+                      'arrival gate; %s'
                   % (script_name, plan['source_goal']['position'],
                      plan['source_goal']['cell'], self.walker.x, self.walker.y,
                      plan['steps'], active['point'], self.walk_status()),
                   file=stream)
         else:
             if cell != tuple(plan['source_goal']['cell']):
-                raise PlacedSessionRefused(
-                    'source exit goal not reached: player cell %s != packaged %s; '
-                    'no handoff' % (cell, tuple(plan['source_goal']['cell'])))
-            print('Exit goal reached: script=%s stored=%s cell=%s endpoint=%d,%d '
-                  'steps=%d PORT_ONLY source-position gate; %s'
+                if not (plan.get('approach_cells')
+                        and cell in plan['approach_cells']):
+                    raise PlacedSessionRefused(
+                        'source exit goal not reached: player cell %s != packaged %s; '
+                        'no handoff' % (cell, tuple(plan['source_goal']['cell'])))
+                print('Exit goal reached: script=%s stored=%s cell=%s '
+                      'endpoint=%d,%d steps=%d PORT approach source-position '
+                      'gate; %s'
+                      % (script_name, plan['source_goal']['position'],
+                         plan['source_goal']['cell'], self.walker.x,
+                         self.walker.y, plan['steps'], self.walk_status()),
+                      file=stream)
+            else:
+                print('Exit goal reached: script=%s stored=%s cell=%s endpoint=%d,%d '
+                      'steps=%d PORT_ONLY source-position gate; %s'
                   % (script_name, plan['source_goal']['position'],
                      plan['source_goal']['cell'], self.walker.x, self.walker.y,
                      plan['steps'], self.walk_status()), file=stream)
@@ -5092,7 +5188,7 @@ class PlacedTerminalSession(PlacedSession):
         self._walk_consume(plan, plan['speaker'], stream)
 
     def _walk_consume(self, plan, speaker_id, stream):
-        _sx, _sy = (12, 9) if self.walker.native else (12, 12)
+        _sx, _sy = (12, 9) if getattr(self.walker, 'native', False) else (12, 12)
 
         def _moved(before, after):
             return (abs(after[0] - before[0]) // _sx
@@ -5136,8 +5232,8 @@ class PlacedTerminalSession(PlacedSession):
         """A fixed 13x13 PORT_ONLY footprint map around the current walker."""
         from scene_render import PERSON_UNIT, Player
         x, y = self.walker.x, self.walker.y
-        step = PERSON_UNIT[0] if self.walker.native else Player.STEP
-        step_y = PERSON_UNIT[1] if self.walker.native else Player.STEP
+        step = PERSON_UNIT[0] if getattr(self.walker, 'native', False) else Player.STEP
+        step_y = PERSON_UNIT[1] if getattr(self.walker, 'native', False) else Player.STEP
         lines = ['Map: level=%s center=%d,%d step=%d x=columns y=rows PORT_ONLY; '
                  'center_blocked=%s' % (self.level, x, y, step,
                                         self.walker.blocked(x, y))]
@@ -5234,9 +5330,13 @@ class PlacedTerminalSession(PlacedSession):
     def _door_trigger_poll(self):
         """Edge-enter door triggers: open/close domains flip door state.
 
-        Fires on ENTER transitions only (first poll initializes the
-        inside-set from the current position without firing). Returns
-        an event suffix string or ''.
+        PORT_ONLY trigger model: native TDSC activation samples a
+        client-map point (mouse-derived for transitions); whether
+        native doors fire by walking onto the domain or by clicking
+        is unproven. This port polls the walker anchor on ENTER
+        transitions only (first poll initializes the inside-set from
+        the current position without firing). Returns an event
+        suffix string or ''.
         """
         layer = getattr(self.walk_scene, 'door_layer', None)
         if layer is None:
@@ -6375,7 +6475,8 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'schema28 refuses an owner/script/request population')
         x, y = self.walker.x, self.walker.y
-        if (x, y) != (2010, 1318) or self.walker.blocked(x, y):
+        pinned = placed_checkpoint.L33_P333_WALKER
+        if (x, y) != (pinned['x'], pinned['y']) or self.walker.blocked(x, y):
             raise PlacedSessionRefused(
                 'schema28 save requires the exact reached P333 footprint')
         identity = dict(self.identity())

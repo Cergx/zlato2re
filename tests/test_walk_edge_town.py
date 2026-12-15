@@ -2,8 +2,9 @@
 
 Fresh starts exist for l1_3/l2_1 via packaged claims (l1_2/l1_1 refuse).
 l2_1->l2_2_1 was already destination-supported; its drive is pinned here.
-l1_3 -> l1_2 is destination-supported but undrivable from the fresh start
-(goal centre blocked, 0/33 anchors free) — refusal pinned as regression.
+l1_3 -> l1_2: the stored goal cell is admission-blocked; under native
+admission the leg drives via the PORT approach rule (free neighbor
+cell of the goal/mask) — pinned as the new regression.
 """
 import json
 import os
@@ -68,10 +69,11 @@ class WalkEdgeTownTest(unittest.TestCase):
                 levels.append(json.loads(line.split('> ', 1)[1])['identity']['level'])
         self.assertEqual(levels, ['l57', 'l2_1'])
 
-    def test_l1_3_leg_refuses_blocked_goal(self):
+    def test_l1_3_leg_drives_via_approach(self):
         levels, out = drive('l1_3', 'tg_exit_L1_2.scr')
-        self.assertIn('goal cell', out)
-        self.assertEqual(levels[-1], 'l1_3')
+        self.assertNotIn('Refused', out)
+        self.assertIn('approach', out)
+        self.assertEqual(levels[-1], 'l1_2')
 
 
 if __name__ == '__main__':

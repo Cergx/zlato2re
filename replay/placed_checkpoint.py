@@ -5339,7 +5339,7 @@ L33_P333_P344_CONTINUATION = {
 }
 L33_P333_WALKER = {
     'level': 'l3_3', 'target': [173, 152], 'start': [1890, 346],
-    'x': 2010, 'y': 1318, 'step': 12,
+    'x': 2070, 'y': 1390, 'step': 12,
 }
 
 
@@ -5557,7 +5557,7 @@ P344_CLOSED_COMMITTED = {
     'shantazhist_povtor': 3.0,
     'result': 0.0,
 }
-P344_CLOSED_WALKER = {'x': 1254, 'y': 826, 'step': 12}
+P344_CLOSED_WALKER = {'x': 1254, 'y': 823, 'step': 12}
 P344_CLOSED_MEMBER = (
     r'scripts\dialogs\l3_1\l3_2.p344_marvian_podstrekatel.d344.age.cs')
 
