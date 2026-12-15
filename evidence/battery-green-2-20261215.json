@@ -1,0 +1,7 @@
+{
+  "title": "Full battery #2 green 2026-12-15: TOTAL 2213 tests OK (+9 vs 2204 at 35073cd009), 0 failed files, 94 honest skips, exit 0. Covers walk-edge admissions to universe-complete (83), walk_enable gated origin fix (commander/journey/farewell/post suites green inside), trader-candidate negatives (evidence-only), enemy resolver branch/tail + weapon AP cost ports. Launched before the root-pools/scenario-cast edits landed mid-run; those two suites were verified directly at edit time (test_save_corpus pools pin OK, test_scenario_demo 7 OK) so the green claim for them rests on direct runs, with the next full battery as the inclusive check. Log runs/test-battery/latest.log, redirect runs/battery-20261215b.log",
+  "date": "2026-12-15",
+  "sources": "Battery proc exit 0: TOTAL 2213 tests OK, FAILED 0 file(s), SKIPPED skipped=94. Direct targeted runs this session: walk suites 6 OK, ai_arm+combat_sim 51 OK, commander/journey/farewell 17 OK, post_8390/audience 9 OK, scenario_demo 7 OK",
+  "finding": "No regressions from walk admissions or the walk_enable origin gating across the full suite. Next territories: combat_sim Ilon flagged20 wiring (needs actor+0x678 bit0x20 source), viewer per-spell scenario, new-level walk anchors.",
+  "status": "BATTERY #2 GREEN MILESTONE (2213 OK / 0 failed / 94 skipped)"
+}
