@@ -1,0 +1,11 @@
+{
+  "title": "Walk-edge census: 300 packaged LoadArea exits, 83 admitted, 217 open; l1_2->l1_3 pre-checks + blockers",
+  "date": "2026-12-15",
+  "sources": [
+    "replay.travel.load_exits over levels.pak (300 loadarea + 99 globalmap exits)",
+    "replay.placed_terminal WALK_EDGE_DESTINATIONS (83) / WALK_ANCHORS (16 levels)",
+    "native_trigger_domain(l1_2, tg_exit_L1_3.scr): representative (3843,281), stored_origin (3730,261), 122x232 trigger_57.csx, 9384 active pixels"
+  ],
+  "finding": "Census: 217 unadmitted LoadArea edges remain. Largest clusters: l1_2 (9 unadmitted of 10 packaged), l10_1 (5), l11_2/l1_1/l32/l36/l6_2 (4 each). Target l1_2 --tg_exit_L1_3.scr--> L1_3 (entry L1_3_e_L1_2) pre-checks: representative mask pixel (3843,281) measured. BLOCKERS for admission pin: (1) l1_2 has no WALK_ANCHORS fresh anchor and its only admitted edge is tg_exit_L1_2_2 -> l1_2_2; l1_1 has anchor (36,60) but edge l1_1->l1_2 (tg_exit_L1_2) is itself unadmitted, so no admitted chain reaches l1_2. (2) l1_3 SEF (39 persons) has no inventory_reference merchant, so the standard _walk_anchor_run/_walk_chain_run purchase pin cannot apply; a bespoke arrival+dialogue pin (go Kotar P741, open, choose) would be required. Recommended sequence: admit l1_1->l1_2 first (anchor exists; pin merchant Gryn P388 on l1_2 - purchase pin available), then l1_2->l1_3 with bespoke dialogue pin. Each admission = 1 tuple in WALK_EDGE_DESTINATIONS (never widened) + BFS reachability pre-check + pin test + floor/board update per zlato2re-walk-edge-admission.",
+  "status": "CENSUS RECORDED: 217 edges open; l1_2->l1_3 blocked on l1_1->l1_2 admission + bespoke pin (no merchant on l1_3)"
+}
