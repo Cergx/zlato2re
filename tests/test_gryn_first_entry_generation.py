@@ -7224,6 +7224,30 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p779l123-walk-checkpoint.json', 963, 679, 188, 'merchant',
             'nearest=L0.P779_smith3@95,155 distance=3')
 
+    def test_walk_p779l123_loopback_generated(self):
+        # Loopback via sub-level l12_3_1: l12_1 anchor (37,43) ->
+        # tg_exit_L12_2 (387,323) -> l12_2 -> tg_exit_L12_3 (0,818)
+        # -> l12_3 -> tg_exit_L12_3_1 (818,803) -> l12_3_1 ->
+        # return tg_exit_L12_3 (581,771) via the exact admitted
+        # edge ('l12_3_1','tg_exit_L12_3.scr','l12_3'), then the
+        # same p779l123 purchase as the direct chained pin.
+        self._walk_anchor_run(
+            'l12_1', 37, 43,
+            ['exit-select tg_exit_L12_2.scr 387 323',
+             'exit-select tg_exit_L12_3.scr 0 818',
+             'exit-select tg_exit_L12_3_1.scr 818 803',
+             'exit-select tg_exit_L12_3.scr 581 771'],
+            'p779l123', '95 155', 107,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P779_smith3 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=107 '
+            'ref=824 x1 for 37.',
+            'Wallets: Hero 1000->963; merchant 642->679.',
+            'p779l123-loopback-walk-checkpoint.json', 963, 679, 188,
+            'merchant',
+            'nearest=L0.P779_smith3@95,155 distance=6')
+
     def test_walk_p300l4_l4_1_generated_anchor(self):
         # Walk arm for the custom-script P300 trader from the l4_1
         # fresh anchor (170,41): entry gate needs --area-key L3_1
