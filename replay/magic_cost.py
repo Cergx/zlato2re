@@ -185,8 +185,13 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
     def _resisted() -> bool:
         # Shared-tail resist pre-gate (flags&0x400 clear): the
         # caller supplies the getter percent and the FUN_140061e4
-        # draw; resist_roll raises when the draw is missing.
+        # draw; resist_roll raises when the draw is missing. Ids
+        # 0/1/2 have no per-id getter in the f980 switch: their gate
+        # percent is the _DAT_140922dc global (file 0.0f), so the
+        # gate never fires for them.
         if flags & SPECF_RESIST_GATE_BYPASS:
+            return False
+        if idspec in (IDSPEC_POISON_DMG, IDSPEC_COLD_DMG, IDSPEC_FIRE_DMG):
             return False
         if resist_pct is None:
             raise ValueError('resist gate requires resist_pct')

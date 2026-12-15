@@ -174,6 +174,28 @@ def immunity_resist_pct(skills, k, mod_result, *, addon=False):
     return 0 if value < 1 else 90 if value > 90 else value
 
 
+#: f980 resist-gate globals (Server .data1 file values): trio scale
+#: _DAT_140922c0 and ids 0/1/2 default _DAT_140922dc, both 0.0f in
+#: the file image (runtime settings may override; unobserved live).
+RESIST_GATE_SCALE_TRIO = 0.0
+RESIST_GATE_DEFAULT = 0.0
+RG_C_ADDON = struct.unpack('<f', bytes.fromhex('cd cc ac 3f'))[0]  # 0x1408dc48
+
+
+def physical_resist_gate_pct(mod_result, *, addon=False):
+    """FUN_1400ca4c: trio (0x21-0x23) resist-gate percent.
+
+    mod_result is the explicit FUN_14007fb0(id 0x1d) return; addon
+    (global mode on and skill 4 > 14) multiplies by 1.35f before
+    round619c; clamp [0, 50] (0x32, tighter than the 90 family).
+    The f980 gate scales this by _DAT_140922c0 (see
+    RESIST_GATE_SCALE_TRIO; supplied explicitly by the caller).
+    """
+    value = _f32(mod_result) * RG_C_ADDON if addon else mod_result
+    rounded = _native_round(value)
+    return 0 if rounded < 1 else 50 if rounded > 50 else rounded
+
+
 DMG_FACTOR_MODIFIERS = {0x21: 0x13, 0x22: 0x14, 0x23: 0x15}
 
 

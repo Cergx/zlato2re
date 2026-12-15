@@ -239,6 +239,19 @@ class MagicEntriesTest(unittest.TestCase):
                                  resist_draw=99, **kw)
         self.assertTrue(fed['cast'])
         self.assertEqual(fed['delta'], 11)
+        # Getter-fed trio resist: ca4c pct 40 x explicit scale 1.0.
+        gfed = resolve_entry_cast(e, factor_pct=0, resist_mod_result=40.0,
+                                  resist_scale=1.0, resist_draw=50, **kw)
+        self.assertTrue(gfed['cast'])
+        self.assertEqual(gfed['delta'], 13)
+        gres = resolve_entry_cast(e, factor_pct=0, resist_mod_result=40.0,
+                                  resist_scale=1.0, resist_draw=20, **kw)
+        self.assertTrue(gres['cast'])
+        self.assertEqual(gres['delta'], 0)
+        noscale = resolve_entry_cast(e, factor_pct=0,
+                                     resist_mod_result=40.0,
+                                     resist_draw=50, **kw)
+        self.assertEqual(noscale['reason'], 'missing-resist-scale')
 
     def test_resolve_entry_cast_shared_tail_poison(self):
         # First ported special IDSPEC_POISON_DMG (id 0): factor 0 ->
@@ -263,12 +276,17 @@ class MagicEntriesTest(unittest.TestCase):
         self.assertTrue(out['cast'])
         self.assertEqual(out['idspec'], 'IDSPEC_POISON_DMG')
         self.assertEqual(out['delta'], expected)
-        refused = resolve_entry_cast(e, factor_pct=0, **kw)
-        self.assertEqual(refused['reason'], 'missing-resist-inputs')
-        resisted = resolve_entry_cast(e, factor_pct=0, resist_pct=50,
-                                      resist_draw=20, draw_rng=0, **kw)
-        self.assertTrue(resisted['cast'])
-        self.assertEqual(resisted['delta'], 0)
+        # Id 0 gate percent is the _DAT_140922dc global (file 0.0f):
+        # no resist inputs required and supplied inputs cannot fire
+        # the gate (corrected 2026-12-15 vs the earlier assumption
+        # of a per-id getter; f980 switch has no case 0/1/2).
+        plain = resolve_entry_cast(e, factor_pct=0, draw_rng=0, **kw)
+        self.assertTrue(plain['cast'])
+        self.assertEqual(plain['delta'], expected)
+        forced = resolve_entry_cast(e, factor_pct=0, resist_pct=50,
+                                    resist_draw=20, draw_rng=0, **kw)
+        self.assertTrue(forced['cast'])
+        self.assertEqual(forced['delta'], expected)
 
     def test_resolve_entry_cast_dispell_and_map_walker(self):
         # natr_rasseyamagic: sole special IDSPEC_DISPELL (0x47).

@@ -191,8 +191,10 @@ class ResolveCastTest(unittest.TestCase):
 
     def test_shared_tail_resisted_no_effect(self):
         # flags&0x400 clear: draw 20 < resist_pct 50 -> native
-        # return 1, delta 0; debits still applied.
-        out = self.cast(idspec=IDSPEC_POISON_DMG, amount=10,
+        # return 1, delta 0; debits still applied. (Id 0x24: ids
+        # 0/1/2 never resist — gate percent is the 0.0f global,
+        # corrected 2026-12-15; see gate test above.)
+        out = self.cast(idspec=0x24, amount=10,
                         flags=SPECF_VALUE_CHANGE_ABSOLUTE,
                         factor_pct=0, resist_pct=50, resist_draw=20)
         self.assertEqual(out['delta'], 0)
@@ -254,6 +256,20 @@ class ResolveCastTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.cast(idspec=0x4b, amount=10,
                       flags=SPECF_VALUE_CHANGE_ABSOLUTE)
+
+    def test_gate_ids012_never_resisted_and_024_resists(self):
+        # Ids 0/1/2: gate percent is the _DAT_140922dc global
+        # (file 0.0f) — never fires, no resist inputs required.
+        # row_damage(0,10,0x40)=10; tail id0 draw [5,10] @0 -> 5.
+        out = self.cast(idspec=IDSPEC_POISON_DMG, amount=10,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        factor_pct=0, draw_rng=0)
+        self.assertEqual(out['delta'], 5)
+        # Id 0x24 with getter inputs: draw 20 < pct 50 -> delta 0.
+        out24 = self.cast(idspec=0x24, amount=10,
+                          flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                          factor_pct=0, resist_pct=50, resist_draw=20)
+        self.assertEqual(out24['delta'], 0)
 
     def test_dmg_arm_requires_factor_pct(self):
         with self.assertRaises(ValueError):

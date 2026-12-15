@@ -9,6 +9,7 @@ from replay.effect_rows import (entry_allowed, expand_amount,
                                 transfer_health, transfer_energy,
                                 pool_read_delta, pool_write_back,
                                 resist_roll, row_damage,
+                                physical_resist_gate_pct,
                                 physical_resist_pct, immunity_resist_pct,
                                 immunity_factor_pct, status_append,
                                 status_remove_at, has_silence, tick_poison,
@@ -105,6 +106,14 @@ class EffectRowsTests(TestCase):
         self.assertEqual(tail_out_value(2, 17, draw_rng=0), 1)
         self.assertEqual(tail_out_value(5, 17, draw_rng=0), 8)
         self.assertEqual(tail_out_value(5, 17, addon=True), 17)
+
+    def test_physical_resist_gate_pct(self):
+        # FUN_1400ca4c: round619c, clamp [0,50]; addon x1.35f first.
+        self.assertEqual(physical_resist_gate_pct(30.0), 30)
+        self.assertEqual(physical_resist_gate_pct(30.6), 31)
+        self.assertEqual(physical_resist_gate_pct(75.0), 50)
+        self.assertEqual(physical_resist_gate_pct(-3.0), 0)
+        self.assertEqual(physical_resist_gate_pct(30.0, addon=True), 41)
 
     def test_dmg_factor_pct(self):
         # FUN_1400a4f8/a870/a6b4 tail: round619c + clamp [0,90].

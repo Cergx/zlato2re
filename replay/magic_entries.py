@@ -17,11 +17,12 @@ import re
 import struct
 
 from automation.host_paths import resolve_host_path
-from replay.effect_rows import dmg_factor_pct
+from replay.effect_rows import dmg_factor_pct, physical_resist_gate_pct
 from replay.magic_cost import (
     IDSPEC_CRUSHING_DMG, IDSPEC_ENERGY_CURRENT, IDSPEC_HACKING_DMG,
-    IDSPEC_DISPELL, IDSPEC_DMG_DRAW, IDSPEC_HEALTH_CURRENT,
-    IDSPEC_MAP_WALKER, IDSPEC_PRICKING_DMG, IDSPEC_SUMMON_TECH,
+    IDSPEC_COLD_DMG, IDSPEC_DISPELL, IDSPEC_DMG_DRAW,
+    IDSPEC_FIRE_DMG, IDSPEC_HEALTH_CURRENT, IDSPEC_MAP_WALKER,
+    IDSPEC_POISON_DMG, IDSPEC_PRICKING_DMG, IDSPEC_SUMMON_TECH,
     IDSPEC_TRANSFER_ENERGY, IDSPEC_TRANSFER_HEALTH, SCHOOL_NAMES,
     SPECF_RESIST_GATE_BYPASS, SPECF_TIME_PERMANENT,
     SPECF_VALUE_CHANGE_ABSOLUTE, SPECF_VALUE_CHANGE_RELATIVE,
@@ -396,7 +397,8 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
                        resist_pct=None, resist_draw=None,
                        target_status_count=None,
                        target_reload_ok=None, summon_pos=None,
-                       summon_draw=None) -> dict:
+                       summon_draw=None, resist_mod_result=None,
+                       resist_scale=None) -> dict:
     """Resolve one cast of a parsed entry through resolve_cast.
 
     Contained consumer join: entry cost fields -> affordability ->
@@ -443,8 +445,23 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
     elif special['idspec_id'] in IDSPEC_DMG_DRAW and factor_pct is None:
         return {'cast': False, 'reason': 'missing-factor-pct',
                 **base, **priced}
-    if (special['idspec_id'] in _trio
-            or special['idspec_id'] in IDSPEC_DMG_DRAW):
+    # Trio resist percent getter-fed: FUN_1400ca4c percent times the
+    # explicit _DAT_140922c0 scale (file 0.0f; no default assumed).
+    if (special['idspec_id'] in _trio and resist_pct is None
+            and resist_mod_result is not None):
+        if resist_scale is None:
+            return {'cast': False, 'reason': 'missing-resist-scale',
+                    **base, **priced}
+        resist_pct = (physical_resist_gate_pct(resist_mod_result,
+                                               addon=addon)
+                      * resist_scale)
+    # Ids 0/1/2 have no resist getter (global _DAT_140922dc = 0.0f
+    # file value): no resist inputs required for them.
+    _gate_ids = _trio + tuple(i for i in IDSPEC_DMG_DRAW
+                              if i not in (IDSPEC_POISON_DMG,
+                                           IDSPEC_COLD_DMG,
+                                           IDSPEC_FIRE_DMG))
+    if special['idspec_id'] in _gate_ids:
         if not special['flags'] & SPECF_RESIST_GATE_BYPASS:
             if resist_pct is None or resist_draw is None:
                 return {'cast': False, 'reason': 'missing-resist-inputs',
