@@ -25012,6 +25012,7 @@ class TestJourneyExitPlanner(unittest.TestCase):
         walker = Walker()
         walker.x, walker.y = x, y
         walker.blocked = blocked
+        walker.native = False
 
         class Session(PlacedSession):
             view = None

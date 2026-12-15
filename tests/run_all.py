@@ -253,7 +253,7 @@ FLOORS = {
     'test_c459_real_input_gate.py': 2,
     'test_c473_prerequisite.py': 1,
     'test_exit_discovery.py': 3,
-    'test_exit_goal.py': 3,
+    'test_exit_goal.py': 4,  # +1 no-free-approach refusal coverage (2026-12-16)
     'test_exit_point.py': 3,
     'test_farewell_checkpoint.py': 7,
     'test_farewell_handoff.py': 2,

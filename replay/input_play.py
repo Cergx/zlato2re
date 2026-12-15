@@ -7900,7 +7900,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             and row['target'] == 'L3_1')
         if cave_edge or l31_edge or l38_edge or l32_edge or l33_out:
             from travel import active_trigger_anchors
-            _sx, _sy = ((12, 9) if getattr(session.walker, 'native', False)
+            _sx, _sy = ((12, 9) if session.walker.native
                         else (Player.STEP, Player.STEP))
             active = active_trigger_anchors(
                 session.levels, session.level, row['script'], point,

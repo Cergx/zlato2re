@@ -1,0 +1,7 @@
+{
+  "title": "Pinned walker constants: non-circular justification + legacy fixture retention",
+  "date": "2026-12-16",
+  "method_validation": "The same BFS (_search_path / terminal planner) under VOID admission reproduces the legacy oracle endpoints exactly (P333 (2010,1318), P344 (1254,826), commander-close (2454,1125)+steps) — search implementation is faithful on the old contract. Changing ONLY the admission predicate to native center-cell (MHDR+doors) yields the new endpoints (2070,1390), (1254,823), (2454,1183). The P333 91->307 step jump is admission-driven detouring around MHDR-blocked building cells the void sprite-box admitted; both counts measured with identical search code in the same session.",
+  "fixture": "tests/fixtures/closed-save.journey (walker y=826) retained unchanged: validators accept legacy pinned endpoints and normalize to current constants on load — the fixture is now the legacy-compat proof rather than a re-pinned oracle. Regenerating it would destroy that coverage.",
+  "residual_honesty": "New endpoints are port-computed under native admission, not live-native captures; they are exactly as trustworthy as the BFS+admission pair, which the void-mode oracle reproduction validates independently."
+}

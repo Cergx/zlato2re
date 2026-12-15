@@ -73,7 +73,7 @@ class TestExitGoal(unittest.TestCase):
             for y in range(domain['active_bbox'][1],
                            domain['active_bbox'][3] + 1, 9)))
 
-    def test_ordinary_exit_go_refuses_without_handoff_or_partial_install(self):
+    def test_ordinary_exit_go_drives_via_approach_and_handoffs(self):
         session = PlacedTerminalSession(level='l1_3', target=(284, 68))
         session.walk_enable()
         session.walk_open()
@@ -108,6 +108,26 @@ class TestExitGoal(unittest.TestCase):
             [(item.kind, item.item_reference, item.amount)
              for item in session.hero_owner.current_owner.items],
             [(18, 812, 1000), (25, 1019, 1)])
+
+
+    def test_no_free_approach_cell_refuses_and_preserves_state(self):
+        # Corpus-wide every blocked stored cell has a ring<=2 approach
+        # cell (scan 2026-12-16: zero true refusal legs), so the
+        # refusal branch is covered synthetically: an empty approach
+        # candidate set must refuse with state unchanged.
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        session.walk_enable()
+        before = frozen(session)
+        original = session._exit_approach_candidates
+        session._exit_approach_candidates = lambda *a, **k: ([], set())
+        try:
+            with self.assertRaisesRegex(
+                    PlacedSessionRefused, 'no free approach cell'):
+                session.walk_exit_plan('tg_exit_L1_2.scr')
+        finally:
+            session._exit_approach_candidates = original
+        self.assertEqual(frozen(session), before)
+        self.assertEqual(session.level, 'l1_3')
 
 
 if __name__ == '__main__':
