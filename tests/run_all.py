@@ -329,6 +329,7 @@ FLOORS = {
 
 if __name__ == '__main__':
     argv = []
+    log_override = ''
     jobs = int(os.environ.get('ZLATO2RE_RUN_ALL_JOBS') or 1)
     i = 1
     while i < len(sys.argv):
@@ -338,6 +339,11 @@ if __name__ == '__main__':
         elif arg == '--jobs' and i + 1 < len(sys.argv):
             i += 1
             jobs = int(sys.argv[i])
+        elif arg.startswith('--log='):
+            log_override = arg.split('=', 1)[1]
+        elif arg == '--log' and i + 1 < len(sys.argv):
+            i += 1
+            log_override = sys.argv[i]
         else:
             argv.append(arg)
         i += 1
@@ -380,6 +386,10 @@ if __name__ == '__main__':
         # c415; c413/c420 append shared call logs; measured 2026-12-15
         # battery#4 jobs=4: doubled calls + missing closed.json, all
         # green serially), so they run serially first in FILES order.
+        # c461 (real-Tk resize over retained iteration2561-c447,
+        # 20 s view deadline) failed 4 consecutive jobs=4 batteries
+        # while passing standalone/rerun (2026-12-15); same family,
+        # serial here — no assertion weakened.
         serial = {'test_c471_terminal.py', 'test_c472_terminal.py',
                   'test_c474_terminal.py',
                   'test_c413_ordinary_walk_p333.py',
@@ -387,6 +397,7 @@ if __name__ == '__main__':
                   'test_c414_l33_p333_consumer.py',
                   'test_c415_held_load_repair.py',
                   'test_c420_joined_acceptance.py',
+                  'test_c461_resize.py',
                   'test_c463_fresh_child.py'}
         by_name = {}
         for f in picked:
@@ -444,7 +455,19 @@ if __name__ == '__main__':
                     break
             print(fragment[:1500])
     os.makedirs(battery_dir, exist_ok=True)
-    log_path = os.path.join(battery_dir, 'latest.log')
+    # Log separation (2026-12-15): full-run log stays in latest.log;
+    # --rerun-failed defaults to rerun.log so a rerun never clobbers
+    # the full-run record; --log overrides for targeted runs. Never
+    # redirect stdout into the runner's own log file from the shell.
+    if log_override:
+        log_path = os.path.normpath(
+            log_override if os.path.isabs(log_override)
+            else os.path.join(battery_dir, log_override))
+        os.makedirs(os.path.dirname(log_path), exist_ok=True)
+    elif rerun_failed:
+        log_path = os.path.join(battery_dir, 'rerun.log')
+    else:
+        log_path = os.path.join(battery_dir, 'latest.log')
     with open(log_path, 'w', encoding='utf-8', errors='replace') as _stream:
         _stream.write(''.join(log_parts))
     import json as _json

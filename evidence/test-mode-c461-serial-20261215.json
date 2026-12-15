@@ -1,0 +1,8 @@
+{
+  "title": "Test-mode optimization: c461 serial-set root cause + separated battery logs + AGENTS.md principles",
+  "date": "2026-12-15",
+  "c461_root_cause": "test_c461_resize is a real-Tk test (run_viewer over retained runs/iteration2561-c447/gui-good.journey) with hard geometry/deadline assertions (20s view wait, winfo_containing hit tests), in the c413-c463 retained-artifact chain family but missing from run_all.py's serial set. Under --jobs=4 it races concurrent Tk suites for display/CPU and flakes (4 consecutive full batteries); standalone and --rerun-failed always pass. Direct parallel repro without the idle-gate bypass skips honestly (gate: idle<120s), matching battery behavior where long idle lets it run. Fix: added to serial set with rationale comment; no assertion weakened.",
+  "log_separation": "run_all.py: --log <path> override (relative resolves in battery dir); --rerun-failed defaults to rerun.log; full runs keep latest.log. Shell redirection into latest.log is discontinued (runner owns it). Verified: targeted run left latest.log mtime untouched, wrote probe-targeted.log; rerun wrote rerun.log.",
+  "instructions": "AGENTS.md Task mode gains Test mode bullet: targeted+adjacent tests for ordinary changes; full battery only at milestones/cross-module risk/accumulated change; separated logs; serial set for load-sensitive Tk files.",
+  "verification": "targeted hero_card via runner 15 OK with --log; jobs=4 subset (c461+c386, BYPASS=1) TOTAL OK (c461 1 OK serial-first); no full battery this pass per new policy (runner change is test-infra only)."
+}
