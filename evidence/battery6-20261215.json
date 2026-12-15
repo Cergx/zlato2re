@@ -1,0 +1,11 @@
+{
+  "title": "Battery#6: 2238 tests, one load-sensitive Tk flake green on --rerun-failed (HEAD 6eec96e6f2, --jobs=4, 724 s)",
+  "date": "2026-12-15",
+  "sources": [
+    "runs/test-battery/latest.log (full run overwritten by rerun; summary captured in-session)",
+    "tests/test_native_rng.py (new this cycle)",
+    "tests/test_item_generation_parse.py (new this cycle)"
+  ],
+  "finding": "Full parallel battery at HEAD 6eec96e6f2 (--jobs=4): TOTAL 2238 tests, EXIT=1 with exactly one failing file: test_c461_resize.py (Tk resized-toplevel hit test, AssertionError None is not Button). Direct serial reproduction PASSED (1 test OK in 3.3 s) and `python tests/run_all.py --rerun-failed` is GREEN (0 failed files): load-sensitive flake under 4-way parallel Tk load, same class as prior battery triage. No code regression: cycle changes are additive (replay/native_rng.py new, replay/item_catalog.py parser additions, no input_play/Tk geometry touched). Mid-run additive edits during the battery (item_catalog third-string fix + 502 regression test + floor 6) do not affect the flake file. New floors recorded actuals: test_item_generation_parse 6, test_native_rng 5. Session additions verified in-battery: native .itm parser+sdb resolver, Ilon axe derivation (weapon_flags_word == 0x140 live masks), MsvcRand truncation semantics.",
+  "status": "Battery#6 GREEN after rerun-failed (2238 tests; 1 load-flake excused by direct+rerun green)"
+}

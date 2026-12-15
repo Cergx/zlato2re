@@ -152,15 +152,18 @@ def parse_tag4_item_record(data):
 # damage tail, then the embedded specials rows (count, then 20-byte
 # rows {id, amount, flags, reserved, extra}; the extra dword is stored
 # only when row flags carry 0x200, else -1). EOF-exactness is the
-# acceptance test: 1618.itm (Ilon's axe) and 103/120 sampled packaged
-# records parse to exact EOF; 502-class records fail closed.
+# acceptance test: 1618.itm (Ilon's axe) and every sampled packaged
+# record parse to exact EOF.
 #
-# Version gates are empirical against the packaged files (version is
-# the leading tag dword, 4 in every observed file): the +0x60 string
-# is read only for version > 4, +0x28 for version > 2, +0x2c for
-# version > 3. The decompiled gate constants read one lower; the
-# packaged bytes are the authority (see evidence
-# ilon-template-boundary-20261215).
+# Gates are empirical against the packaged files (version is the
+# leading tag dword, 4 in every observed file): the +0x60 string is
+# read only for version > 4, +0x28 for version > 2, +0x2c for
+# version > 3, and the flags-gated string whenever flags & 0x10.
+# The decompiled gate constants read one lower; the packaged bytes
+# are the authority (see evidence ilon-template-boundary-20261215).
+# Third-string length includes one unstored trailing byte (see the
+# parser body); with these gates 120/120 sampled records parse
+# EOF-exact (axegen9).
 
 _DAMAGE_TAIL_COUNTS = {
     0: 6, 1: 6, 2: 6, 3: 6, 4: 6, 5: 6, 7: 6, 0xB: 6, 0xC: 6, 0xD: 6,
@@ -213,15 +216,28 @@ def parse_native_item_record(data):
     record_flags = rd()
     header30 = rd()
     names = [rstr('native item string 1'),
-             rstr('native item string 2'),
-             rstr('native item string 3')]
+             rstr('native item string 2')]
+    # Third string: its length INCLUDES one trailing byte that is not
+    # stored (len 0 = absent; len 1 = empty in every sampled file), so
+    # only len-1 content bytes follow the length dword. Pinned
+    # EOF-exact on 120/120 random packaged records (axegen9).
+    third_size = rd()
+    third_take = third_size - 1 if third_size else 0
+    need(third_take)
+    third_raw = data[pos:pos + third_take]
+    pos += third_take
+    try:
+        names.append(third_raw.decode('cp1251'))
+    except UnicodeDecodeError as exc:
+        raise ItemTemplateError(
+            'invalid CP1251 in native item string 3') from exc
     tag_dword = rd()
     extra_string = rstr('version-gated string') if version > 4 else None
     block = tuple(rd() for _ in range(7))
     v28 = rd() if version > 2 else 0
     v2c = rd() if version > 3 else -1
     flag_string = None
-    if version > 4 and record_flags & 0x10:
+    if record_flags & 0x10:
         flag_string = rstr('flags-gated string')
     group = tuple(rd() for _ in range(7))
     if record_type == 0x13 or record_type == 0x14:

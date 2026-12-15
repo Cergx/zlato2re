@@ -75,6 +75,18 @@ class NativeItemParseTest(unittest.TestCase):
         self.assertEqual(rec['type'], 1)
         self.assertEqual(rec['spec_rows'], ())
 
+    def test_nonempty_third_string_record(self):
+        # 502.itm: nonempty puppet/tech strings; the third string is
+        # len=1 (empty content, terminator counted in the length).
+        rec = parse_native_item_record(self.items.read(
+            r'items\data\502.itm'))
+        self.assertEqual(rec['puppet_path'],
+                         r'puppet\Topory\Odnoruchnye\bio\00.bmp')
+        self.assertEqual(rec['tech_path'],
+                         r'T_AXE\One_handed\Bio\00.bmp')
+        self.assertEqual(rec['a_path'], '')
+        self.assertEqual(rec['spec_rows'], ())
+
     def test_truncated_record_fails_closed(self):
         raw = self.items.read(r'items\data\1618.itm')
         with self.assertRaises(ItemTemplateError):
