@@ -150,6 +150,21 @@ class TwinTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             find_path_to_dest(**self.kw(los=lambda a, b: False))
 
+    def test_footprint_gate_is_center_based(self):
+        # ffd4/twin asm: footprint cells only GATE the direction
+        # block (any occupied footprint cell aborts it); visited/
+        # frontier key on the cand0 center. Center (2,4) has an
+        # occupied footprint cell (3,5) from every approach, so it
+        # must never be generated even though (2,4) itself is free.
+        grid = open_grid(9, 9)
+        grid[5 * 9 + 3] = 9
+        found, smoothed, raw = find_path_to_dest(
+            9, 9, grid, lambda x, y: False, 9, 9, (1, 4), (5, 4),
+            [(0, 0), (1, 1)], blocked_id=-1,
+            los=lambda a, b: True)
+        self.assertTrue(found)
+        self.assertNotIn((2, 4), raw)
+
     def test_unreachable_dest_fails(self):
         ring = [(2, 2), (3, 2), (4, 2), (2, 3), (4, 3), (2, 4), (3, 4), (4, 4)]
         found, smoothed, raw = find_path_to_dest(**self.kw(

@@ -24,18 +24,22 @@ runs/pathfind-port-20261215):
   cand0.x >= mgrW or cand0.y >= mgrH (signed compares), or when the
   EXE slot+0x64 test (FUN_00426234: collision bitfield at mgr+0x330,
   mask 0x100 << ((x&1) + 2*(y&1))) returns nonzero.
-  Then for each footprint cell f in pairStruct+0x14 list
-  (actor+0x5c4 <- template object +0x214, count +0x210):
-  cand = f + current + delta (asm-verified):
-  candX = listX + curX + dx, candY = listY + curY + dy.
-  Skip when cand out of [0,w)x[0,h) (this+0x50/+0x54), or the
-  occupancy grid DAT_14088dac value is neither -1 (free) nor
-  pairStruct+0x20 (actor+0x5d0 admitted-occupant id, default -1):
-  asm 1401011c cmpl $-1/je admit, 14010121 cmpl 0x20(%esi)/jne skip;
-  live grid census (iteration944, 348x348): -1 = 121032 cells free,
-  values 0..7 = 8 actor footprints x9. visited 2: ignore. visited 1:
-  FUN_140027c4 improve -> on success parent = current. visited 0:
-  mark 1, parent = current, FUN_140025cc insert.
+  Then the footprint gate (asm 140100d8-14010130, twin decompile
+  q22 identical): for each footprint cell f in pairStruct+0x14 list
+  (actor+0x5c4 <- template object +0x214, count +0x210),
+  cand = f + current + delta: candX = listX + curX + dx,
+  candY = listY + curY + dy. Out-of-bounds footprint cells are
+  skipped (continue); the occupancy grid DAT_14088dac value at an
+  in-bounds footprint cell being neither -1 (free) nor
+  pairStruct+0x20 (actor+0x5d0 admitted-occupant id, default -1)
+  ABORTS the whole direction block (asm 1401011c cmpl $-1/je next
+  cell, 14010121 cmpl 0x20(%esi)/jne next block; live grid census
+  iteration944: -1 = 121032 cells free, values 0..7 = 8 actors x9).
+  Visited/parent/frontier are keyed on the cand0 CENTER cell only
+  (asm 14010132 post-loop single check; earlier per-footprint-cell
+  port reading was wrong for footprint != [(0,0)]): visited 2:
+  ignore. visited 1: FUN_140027c4 improve -> on success parent =
+  current. visited 0: mark 1, parent = current, FUN_140025cc insert.
   Round tail: budget test `budget <= FUN_14002ae0()` (head.g BEFORE
   the pop); pop (FUN_140029dc): empty -> return 1 (ff28 fail);
   else current = popped, and on budget hit write current into the
@@ -68,6 +72,7 @@ def _expand_round(width, height, pass_grid, collision, mgr_w, mgr_h,
             continue
         if collision(cand0x, cand0y):
             continue
+        admitted = True
         for fx, fy in footprint:
             cx = fx + cur[0] + dx
             cy = fy + cur[1] + dy
@@ -75,17 +80,20 @@ def _expand_round(width, height, pass_grid, collision, mgr_w, mgr_h,
                 continue
             gv = pass_grid[cy * width + cx]
             if gv != -1 and gv != blocked_id:
-                continue
-            idx = cy * width + cx
-            st = visited[idx]
-            if st == 1:
-                if cost.improve(cx, cy, step):
-                    parent[idx] = cur
-                st = visited[idx]
-            if st == 0:
-                visited[idx] = 1
+                admitted = False
+                break
+        if not admitted:
+            continue
+        idx = cand0y * width + cand0x
+        st = visited[idx]
+        if st == 1:
+            if cost.improve(cand0x, cand0y, step):
                 parent[idx] = cur
-                cost.insert(cx, cy, step)
+            st = visited[idx]
+        if st == 0:
+            visited[idx] = 1
+            parent[idx] = cur
+            cost.insert(cand0x, cand0y, step)
 
 
 def _back_walk(parent, width, cur, start):
