@@ -1,0 +1,10 @@
+{
+  "title": "Sync packet wrapper FUN_00415d14 bound: sole caller of FUN_00414f04, composes stream sections (0x17 sync inside)",
+  "date": "2026-12-15",
+  "sources": [
+    "host_action_full CallersOf FUN_00414f04: single caller FUN_00415d14 @0x415d7e",
+    "FUN_00415d14 decompile (body 0x415d14-0x415e84)"
+  ],
+  "finding": "FUN_00415d14 (EXE) is the packet composition wrapper: FUN_00413428(stream,0x2000) init; FUN_00416854(args...) pre-section; FUN_00414f04(...) main section builder (incl. 0x17 sync-diff emission and 0x18 sibling); FUN_00418d34(...) further section; manager vtable+0x10 call via DAT_0046d830 (FUN_140289ec - decompiler hides its 2 stack args; asm-bound ret $8); conditional section 0x1d (two varints when arg != -1); FUN_0041947c/FUN_004196ec/FUN_00413418/FUN_004178b0 stream finalize ops; FUN_004135a8 close; return 1. Single-caller chain FUN_00415d14 -> FUN_00414f04 -> manager sync slot is now bound end-to-end on the EXE side. FUN_00415d14's own callers (save trigger / host broadcast) not pursued - diminishing returns for the single-player port; delta/bank persistence remains the open item in this thread.",
+  "status": "BOUND: packet wrapper composition order recorded; thread closed at wrapper boundary"
+}
