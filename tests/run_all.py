@@ -216,7 +216,7 @@ FLOORS = {
     'test_save_info.py': 4,
     'test_save_editor.py': 22,
     'test_life_regen.py': 5,
-    'test_stat_training.py': 18,
+    'test_stat_training.py': 21,  # +3 reputation getter/change tests
     'test_vk_keys.py': 6,
     'test_magic_cost.py': 49,  # +3 buff-arm tests; +7 pre-roll/getter/roll/side-row tests; +4 time-gate/completion tests; +2 amount-word tests
     'test_hero_core.py': 2,

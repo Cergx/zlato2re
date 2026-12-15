@@ -165,3 +165,72 @@ def apply_training_param(name, value, slots, *, key, selected_key, cap,
     if name in ('ENERGY', 'LIFE', 'REPUTATION'):
         return {'handled': True, 'kind': name.lower(), 'value': value}
     return {'handled': False, 'kind': None}
+
+
+REP_LO_OFFSET = 0x04    # reputation clamp bound (native this+4)
+REP_HI_OFFSET = 0x08    # reputation clamp bound (native this+8)
+REP_VALUE_OFFSET = 0x6C  # stored reputation in the copied block
+
+
+def _round619c(x: float) -> int:
+    """FUN_1400619c: trunc(x +/- 0.5) by sign of x (round-half-away)."""
+    return int(x + 0.5) if x > 0 else int(x - 0.5)
+
+
+def reputation_value(slots, modified: float):
+    """FUN_1400cc0c slice: effective reputation getter.
+
+    ``slots`` are the post-reload calculator slots; ``modified``
+    is the explicit FUN_14007fb0(clamped_raw, 0x1c) result. The
+    raw slot +0x6c is clamped to [lo, hi] (the native writes the
+    clamp back -- returned as clamped_raw for the caller to
+    store), rounded, and clamped to [lo, hi] again.
+    """
+    lo = slots[REP_LO_OFFSET]
+    hi = slots[REP_HI_OFFSET]
+    clamped_raw = min(max(slots[REP_VALUE_OFFSET], lo), hi)
+    value = _round619c(modified)
+    value = lo if value <= lo else hi if value >= hi else value
+    return value, clamped_raw
+
+
+def apply_reputation_change(slots, *, key, selected_key, target,
+                            current_rep, stat2, stat3,
+                            settings_on=False, flags_f8=0, reload=None):
+    """FUN_1400aa18: set reputation toward ``target``.
+
+    Native order preserved, including the quirk that ``target``
+    is clamped to [lo, hi] from the PRE-reload slots before the
+    FUN_14007e20 reload replaces them. ``current_rep`` is the
+    explicit FUN_1400cc0c result on the post-reload slots.
+    delta = clamped_target - current_rep; positive delta doubles
+    when cb64 stat idx2 > 4, then halves (arithmetic >>1) when
+    the settings flag is on and flags field +0xf8 has bit
+    0x400000; negative delta doubles when cb64 stat idx3 > 4.
+    The vcall publish (slot+0x4c) fires iff delta != 0; slot
+    +0x6c then accumulates delta. The caller's mapping is never
+    mutated. Returns {'slots', 'delta', 'published', 'reloaded'}.
+    """
+    work = dict(slots)
+    lo = work[REP_LO_OFFSET]
+    hi = work[REP_HI_OFFSET]
+    clamped = hi if target > hi else lo if target < lo else target
+    reloaded = False
+    if key != selected_key:
+        if reload is None:
+            raise ValueError('reload required when key != selected_key')
+        work.update(reload(key))
+        reloaded = True
+    delta = clamped - current_rep
+    if delta > 0:
+        if stat2 > 4:
+            delta *= 2
+        if settings_on and (flags_f8 & 0x400000):
+            delta >>= 1
+    elif delta < 0:
+        if stat3 > 4:
+            delta *= 2
+    published = delta != 0
+    work[REP_VALUE_OFFSET] = work[REP_VALUE_OFFSET] + delta
+    return {'slots': work, 'delta': delta, 'published': published,
+            'reloaded': reloaded}

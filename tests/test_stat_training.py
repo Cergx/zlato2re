@@ -7,7 +7,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from replay.stat_training import (BANK_OFFSET, GATE_OFFSET,
                                   SCRIPT_PARAM_ORDER, SPILL_OFFSET,
-                                  STAT_SETTERS, apply_training_param,
+                                  STAT_SETTERS, apply_reputation_change,
+                                  apply_training_param, reputation_value,
                                   set_stat_target)
 
 # Default LUCK-shaped calculator slots (offsets are the native fields):
@@ -178,6 +179,50 @@ class StatTrainingTest(unittest.TestCase):
         self.assertEqual((r.slots[0x184], r.slots[BANK_OFFSET]), (8, 884))
         r = call(slots=r.slots, target=10)           # refund down to base
         self.assertEqual((r.slots[0x184], r.slots[BANK_OFFSET]), (0, 1000))
+
+    def test_reputation_value_clamps(self):
+        # FUN_1400cc0c: raw +0x6c clamped to [lo,hi] with writeback
+        # value, modifier result rounded, clamped again.
+        slots = {0x04: -10, 0x08: 10, 0x6C: 25}
+        self.assertEqual(reputation_value(slots, 8.0), (8, 10))
+        self.assertEqual(reputation_value(slots, -30.0), (-10, 10))
+        self.assertEqual(reputation_value({0x04: -10, 0x08: 10,
+                                           0x6C: 3}, 3.4), (3, 3))
+
+    def test_reputation_change_doubling_and_halving(self):
+        # FUN_1400aa18: delta>0 doubles when stat2>4; settings +
+        # flags&0x400000 halves (arithmetic); delta<0 doubles
+        # when stat3>4; publish iff delta != 0; +0x6c accumulates.
+        slots = {0x04: -10, 0x08: 10, 0x6C: 3}
+        out = apply_reputation_change(
+            slots, key=7, selected_key=7, target=7, current_rep=3,
+            stat2=5, stat3=0)
+        self.assertEqual((out['delta'], out['published'],
+                          out['slots'][0x6C]), (8, True, 11))
+        self.assertEqual(slots[0x6C], 3)  # input untouched
+        out = apply_reputation_change(
+            slots, key=7, selected_key=7, target=8, current_rep=3,
+            stat2=0, stat3=0, settings_on=True, flags_f8=0x400000)
+        self.assertEqual(out['delta'], 2)  # 5 >> 1
+        out = apply_reputation_change(
+            slots, key=7, selected_key=7, target=-2, current_rep=3,
+            stat2=0, stat3=9)
+        self.assertEqual((out['delta'], out['slots'][0x6C]), (-10, -7))
+        out = apply_reputation_change(
+            slots, key=7, selected_key=7, target=3, current_rep=3,
+            stat2=0, stat3=0)
+        self.assertEqual((out['delta'], out['published']), (0, False))
+
+    def test_reputation_clamp_uses_pre_reload_bounds(self):
+        # Native order: target clamped with the OLD slots' bounds
+        # before the reload replaces them.
+        slots = {0x04: -10, 0x08: 5, 0x6C: 0}
+        fresh = {0x04: -100, 0x08: 100, 0x6C: 0}
+        out = apply_reputation_change(
+            slots, key=9, selected_key=7, target=50, current_rep=0,
+            stat2=0, stat3=0, reload=lambda key: dict(fresh))
+        self.assertTrue(out['reloaded'])
+        self.assertEqual(out['delta'], 5)  # clamped to pre-reload hi
 
     def test_input_slots_not_mutated(self):
         slots = luck_slots()
