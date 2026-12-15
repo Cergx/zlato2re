@@ -198,7 +198,7 @@ static class Observe
     {
         var a=ReadyActors();
         if(a==null) { Note("MASKWATCH_DEFERRED"); return 0; }
-        uint addr=At(a[2],0xf54);
+        uint addr=a[2]+0xf54;
         if(addr!=watchAddr) { watchAddr=addr; watchActor=a[2]; lastWrite.Clear(); lastCommit.Clear(); Note("MASKWATCH_BOUND","actor",a[2],"addr",addr); }
         return addr;
     }
@@ -292,7 +292,7 @@ static class Observe
         {
             if(isWrite)
             {
-                if(!synth) Check(At(watchActor,0xf54)==watchAddr,"watchpoint actor/address identity");
+                if(!synth) Check(watchActor+0xf54==watchAddr,"watchpoint actor/address identity");
                 uint newMask=U(watchAddr);
                 uint writer=ResolveWriter(c.Eip);
                 lastWrite[watchActor]=new WriteRec{writer=writer,writerNext=c.Eip,mask=newMask};
@@ -364,7 +364,7 @@ static class Observe
                     callIndex++; idx=callIndex;
                     source=U(caller,-0x18); target=U(caller,-0x14);
                     Check(U(source,4)==SourceKey && U(target,4)==args[1],"caller actor keys"); CapturedKey=(uint)args[1];
-                    if(At(source,0xf54)!=watchAddr) { watchAddr=At(source,0xf54); watchActor=source; lastWrite.Clear(); lastCommit.Clear(); Note("MASKWATCH_REBOUND","actor",source,"addr",watchAddr); }
+                    if(source+0xf54!=watchAddr) { watchAddr=source+0xf54; watchActor=source; lastWrite.Clear(); lastCommit.Clear(); Note("MASKWATCH_REBOUND","actor",source,"addr",watchAddr); }
                     bool branch=(unchecked((uint)args[2])&0x1c0)==0x100;
                     isBranch=branch;
                     preTarget=target; preLife=U(target,0x14fc); prePool=U(target,0x1500); preFlag=U(target,0xf58);
