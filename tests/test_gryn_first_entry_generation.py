@@ -6789,6 +6789,26 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p655l9-walk-checkpoint.json', 963, 679, 170, 'merchant',
             'nearest=L0.P655_weapontraides1@67,224 distance=6')
 
+    def test_walk_p655l9_l9_2_loopback_generated(self):
+        # Loop-back pin for the newly admitted l9_3 -> tg_exit_L9_2
+        # edge: anchor l9_1 -> l9_2 -> l9_3 -> (new edge) l9_2, then
+        # the same P655 purchase as the direct anchor pin.
+        self._walk_anchor_run(
+            'l9_1', 199, 76,
+            ['exit-select tg_exit_L9_2.scr 2596 627',
+             'exit-select tg_exit_L9_3.scr 2878 1181',
+             'exit-select tg_exit_L9_2.scr 0 1152'],
+            'p655l9', '67 224', 107,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P655_weapontraides1 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=107 '
+            'ref=824 x1 for 37.',
+            'Wallets: Hero 1000->963; merchant 642->679.',
+            'p655l9-loopback-walk-checkpoint.json', 963, 679, 170,
+            'merchant',
+            'nearest=L0.P655_weapontraides1@67,224 distance=6')
+
     def test_walk_p447l9_l9_2_generated_chained(self):
         # Second l9_2 merchant via the l9_1 anchor chain.
         self._walk_anchor_run(
