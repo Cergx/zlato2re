@@ -6809,6 +6809,27 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'merchant',
             'nearest=L0.P655_weapontraides1@67,224 distance=6')
 
+    def test_walk_p448l9_l9_1_loopback_generated(self):
+        # Loop-back pin for the newly admitted l9_2 -> tg_exit_L9_1
+        # edge: anchor l9_1 -> l9_2 -> (new edge) l9_1, purchase on
+        # the start level. Also pins the walk_enable entry-before-
+        # anchor origin precedence (resumed entry docs on anchor
+        # levels keep entry-centre walk_start; bare resume works).
+        self._walk_anchor_run(
+            'l9_1', 199, 76,
+            ['exit-select tg_exit_L9_2.scr 2596 627',
+             'exit-select tg_exit_L9_1.scr 0 1872'],
+            'p448l9', '168 32', 1,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P448_Life_Potion_Trader buyer_wallet=1000 '
+            'seller_wallet=607 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=1 '
+            'ref=439 x1 for 250.',
+            'Wallets: Hero 1000->750; merchant 607->857.',
+            'p448l9-loopback-walk-checkpoint.json', 750, 857, 169,
+            'merchant',
+            'nearest=L0.P448_Life_Potion_Trader@168,32 distance=6')
+
     def test_walk_p447l9_l9_2_generated_chained(self):
         # Second l9_2 merchant via the l9_1 anchor chain.
         self._walk_anchor_run(

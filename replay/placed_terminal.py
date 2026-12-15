@@ -139,6 +139,7 @@ WALK_EDGE_DESTINATIONS = {
     ('l9_2', 'tg_exit_L9_2_3.scr', 'l9_2_3'),
     ('l9_2', 'tg_exit_L9_2_1.scr', 'l9_2_1'),
     ('l9_2', 'tg_exit_L9_3.scr', 'l9_3'),
+    ('l9_2', 'tg_exit_L9_1.scr', 'l9_1'),
     ('l9_3', 'tg_exit_L9_3_2.scr', 'l9_3_2'),
     ('l9_3', 'tg_exit_L9_2.scr', 'l9_2'),
     ('l9_3', 'tg_exit_L9_3_4.scr', 'l9_3_4'),
@@ -2025,6 +2026,13 @@ class PlacedTerminalSession(PlacedSession):
                                       self.scripts, None)
             origin_x = packaged['x'] * PERSON_UNIT[0] + PERSON_UNIT[0] // 2
             origin_y = packaged['y'] * PERSON_UNIT[1] + PERSON_UNIT[1] // 2
+        elif entry is not None and origin_level == walk_level:
+            # Resumed entry documents keep the exact entry centre as
+            # walk_start (checkpoint origin equality); this precedes
+            # the anchor branch so loop-back arrivals on anchor
+            # levels (e.g. l9_1) resume instead of mismatching.
+            origin_scene = live_scene
+            origin_x, origin_y = live_player.x, live_player.y
         elif origin_level in self.WALK_ANCHORS:
             anchor = self.WALK_ANCHORS[origin_level]
             origin_scene = load_scene(self.levels, origin_level, self.levels,
@@ -2032,9 +2040,6 @@ class PlacedTerminalSession(PlacedSession):
             steps = (REACH + 24) // Player.STEP
             origin_x = anchor[0] * PERSON_UNIT[0] - steps * Player.STEP
             origin_y = anchor[1] * PERSON_UNIT[1]
-        elif entry is not None and origin_level == walk_level:
-            origin_scene = live_scene
-            origin_x, origin_y = live_player.x, live_player.y
         elif entry is not None and hasattr(self, '_journey_origin_start'):
             origin_scene = load_scene(self.levels, origin_level, self.levels,
                                       self.scripts, None)
