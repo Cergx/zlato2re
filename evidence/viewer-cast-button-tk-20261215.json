@@ -1,0 +1,7 @@
+{
+  "title": "Viewer Tk cast-button drive VERIFIED (real consumer, gated bypass): input_play.main(['--play','l1_3']) with patched Tk.mainloop; Browse save slots -> Treeview select slot1.sav -> 'Preview wallet and worn equipment' (sets saved_cast via load_hero_root_pools+hero_card) -> invoke 'Cast demo spell (PORT_ONLY)' -> battle_label = 'Demo cast dark_boiling_blood: EP 13 AP 20 delta 20 (EP->37 AP->18 LIFE->60)'. Cross-checked against direct logic call spell_cast_projection(pools=(80,50,38), intel=11, skill17=1, skills) = {cast: True, ep_cost 13, ap_cost 20, delta 20, caster_ep 37, caster_ap 18, target_life 60}: EXACT match. Harness retained runs/castbtn-20261215/cast_drive.py + cast_result.json (runs with ZLATO2RE_TK_IDLE_BYPASS=1; gate itself unchanged). This closes notebook open item (2) viewer Tk drive of cast button",
+  "date": "2026-12-15",
+  "sources": "runs/castbtn-20261215/cast_result.json (cast_labels, slot_iids, wallet_state); direct spell_cast_projection call output quoted above; wiring replay/input_play.py:9867 (button), :3545 run_demo_cast, :2232 saved_cast bind at wallet load",
+  "finding": "The scenario_demo spell_cast consumer chain (save_reader pools + hero_card sheet + magic_entries resolve_entry_cast + viewer button/label) is proven end-to-end in the real Tk viewer, not only logic-pinned. Refusal branch (no save loaded -> 'Demo cast unavailable') is by construction at input_play.py:3555 and was not separately driven.",
+  "status": "VERIFIED LIVE (Tk)"
+}
