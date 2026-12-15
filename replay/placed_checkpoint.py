@@ -141,6 +141,31 @@ def _walker_lattice_tail(lattice):
     return {'lattice': 'cell'} if lattice == 'cell' else {}
 
 
+def walker_on_lattice(x, y, start, lattice):
+    """Public lattice predicate for resume sites in consumers."""
+    return _walker_on_lattice(x, y, start, lattice)
+
+
+def canonical_walker_xy(walker):
+    """Stored px position snapped onto the cell lattice.
+
+    Legacy (12px STEP) positions convert start-relatively:
+    cell deltas are preserved (floor division), residues of start
+    are kept, so the result satisfies the 'cell' invariant against
+    walker['start'] by construction. Cell documents pass through.
+    Legacy positions that do NOT satisfy the old 12px lattice
+    invariant are pinned boundary states (fixed constants of
+    terminal profiles, never walked) and pass through unchanged.
+    """
+    x, y = walker['x'], walker['y']
+    if walker.get('lattice') == 'cell':
+        return x, y
+    sx, sy = walker['start']
+    if (x - sx) % 12 or (y - sy) % 12:
+        return x, y
+    return sx + ((x - sx) // 12) * 12, sy + ((y - sy) // 9) * 9
+
+
 def resource_fingerprints(resource_blobs):
     if not isinstance(resource_blobs, dict) or not resource_blobs:
         raise PlacedCheckpointError('checkpoint resource identity must be non-empty')

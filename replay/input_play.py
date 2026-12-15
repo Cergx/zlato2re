@@ -637,7 +637,7 @@ def walk_until_trigger(scene, start, keys):
     Returns (path, placement); no native movement or trigger parity is claimed.
     """
     from interaction import nearest_placement
-    p = Player(scene, start[0], start[1])
+    p = Player(scene, start[0], start[1], native=True)
     path = []
     for k in keys:
         if not p.step(*KEYMAP[k]):
@@ -660,7 +660,7 @@ def walk_from_outside_reach(scene, seed, direction='left'):
     steps = (REACH + 24) // Player.STEP
     sx = seed['x'] + steps * Player.STEP
     sy = seed['y']
-    p = Player(scene, sx, sy)
+    p = Player(scene, sx, sy, native=True)
     if nearest_placement(scene, sx, sy) is not None:
         raise AssertionError('start is inside the port heuristic radius')
     path = []
@@ -718,11 +718,10 @@ def load_saved_scene_for_port(slot, levels_pak, start_pixels,
         raise ValueError(
             'PORT_ONLY start (%d,%d) lies outside %s bounds %dx%d'
             % (x, y, area_key, scene.width, scene.height))
-    player = Player(scene, x, y)
+    player = Player(scene, x, y, native=True)
     if player.blocked(x, y):
         raise ValueError(
-            'PORT_ONLY start footprint is rejected by the viewer void mask; '
-            'native walkability is unknown')
+            'PORT_ONLY start footprint is rejected by native cell admission')
     return scene, player
 
 
@@ -1101,7 +1100,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             CONTROLLED_ACTOR_BINDING, persons_pak, scripts_pak, movement)
     else:
         sprite = _player_sprite(engine_resources)
-    player = movement.controlled if movement is not None else Player(scene, start[0], start[1])
+    player = movement.controlled if movement is not None else Player(scene, start[0], start[1], native=True)
     frame_width = (movement.scenario['frame_size'][0] if movement is not None else scene.width) // scale
     frame_height = (movement.scenario['frame_size'][1] if movement is not None else scene.height) // scale
     viewport_size = (frame_width, frame_height)
@@ -7897,10 +7896,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             and row['target'] == 'L3_1')
         if cave_edge or l31_edge or l38_edge or l32_edge or l33_out:
             from travel import active_trigger_anchors
+            _sx, _sy = ((12, 9) if session.walker.native
+                        else (Player.STEP, Player.STEP))
             active = active_trigger_anchors(
                 session.levels, session.level, row['script'], point,
-                (session.walker.x, session.walker.y), Player.STEP,
-                session.walk_scene.width, session.walk_scene.height)
+                (session.walker.x, session.walker.y), _sx,
+                session.walk_scene.width, session.walk_scene.height,
+                step_y=_sy)
             anchors = active['anchors']
             if not anchors:
                 raise ValueError(
@@ -12025,7 +12027,7 @@ def _smoke(scene, sprite, pages, output_dir, scale=4):
 
     output_dir = _project_output_dir(output_dir)
     os.makedirs(output_dir, exist_ok=True)
-    player = Player(scene, 2088, 1566)
+    player = Player(scene, 2088, 1566, native=True)
     background = compose(scene, None, None, scale)
     frame = compose(scene, player, sprite, scale)
     if frame.size != (scene.width // scale, scene.height // scale):
@@ -12060,7 +12062,7 @@ def _smoke(scene, sprite, pages, output_dir, scale=4):
 
 def self_check(scene, out_dir=OUT_DIR):
     """Headless verification: scripted keys move the player, bounds hold."""
-    p = Player(scene, 2088, 1566)
+    p = Player(scene, 2088, 1566, native=True)
     start = (p.x, p.y)
 
     path = apply_keys(p, ['right'] * 8)
@@ -12069,7 +12071,7 @@ def self_check(scene, out_dir=OUT_DIR):
     assert all(b[0] - a[0] == p.STEP and a[1] == b[1]
                for a, b in zip(path, path[1:])), 'x stepped unevenly'
 
-    q = Player(scene, 2000, 1566)
+    q = Player(scene, 2000, 1566, native=True)
     walked = 0
     while q.step(-1, 0):
         walked += 1
@@ -12162,7 +12164,7 @@ def _approachable(scene):
             continue
         if nearest_placement(scene, sx, seed['y']) is not None:
             continue
-        p = Player(scene, sx, seed['y'])
+        p = Player(scene, sx, seed['y'], native=True)
         ok = 0
         for _ in range(steps):
             if not p.step(-1, 0):
@@ -12208,7 +12210,7 @@ def slice_check(pak_scripts, level, scene, out_dir=OUT_DIR):
     assert (hit['x'], hit['y']) == (seed['x'], seed['y']), (
         'port helper selected id=%s (%d,%d), not seed id=%s (%d,%d)'
         % (hit['id'], hit['x'], hit['y'], seed['id'], seed['x'], seed['y']))
-    p = Player(scene, path[-1][0], path[-1][1])
+    p = Player(scene, path[-1][0], path[-1][1], native=True)
     sprite = _player_sprite()
     # Only the port helper's guarantee is relevant here: the START was outside
     # its radius, and the returned path contains actual debug-player steps.

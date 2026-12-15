@@ -598,7 +598,8 @@ def exact_l31_l33_handoff(levels_pak, edge, scripts_pak=None,
 
 
 def active_trigger_anchors(levels_pak, source_level, script_name, point,
-                          origin, step, width, height, radius=40):
+                          origin, step, width, height, radius=40,
+                          step_y=None):
     """Player-lattice anchors that are also active strict-interior mask pixels.
 
     Shared headless rule for the exact cave-return edge: generate anchors on
@@ -610,16 +611,17 @@ def active_trigger_anchors(levels_pak, source_level, script_name, point,
     point = [int(point[0]), int(point[1])]
     origin = [int(origin[0]), int(origin[1])]
     step = int(step)
-    if step < 1:
+    step_y = step if step_y is None else int(step_y)
+    if step < 1 or step_y < 1:
         raise ValueError('player step must be positive')
     base_x = point[0] - ((point[0] - origin[0] % step) % step)
-    base_y = point[1] - ((point[1] - origin[1] % step) % step)
+    base_y = point[1] - ((point[1] - origin[1] % step_y) % step_y)
     active = {tuple(item) for item in domain['active_points']}
     candidates = []
     for dx in range(-radius, radius + 1):
         for dy in range(-radius, radius + 1):
             cx = base_x + dx * step
-            cy = base_y + dy * step
+            cy = base_y + dy * step_y
             if cx < 0 or cy < 0 or cx >= width or cy >= height:
                 continue
             if (cx, cy) in active:

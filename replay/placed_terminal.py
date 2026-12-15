@@ -987,10 +987,13 @@ class PlacedTerminalSession(PlacedSession):
         if domain['asset_index'] != 3:
             raise PlacedSessionRefused(
                 'l10_1 world-map hook is not packaged trigger_3')
+        _sx, _sy = ((12, 9) if self.walker.native
+                    else (Player.STEP, Player.STEP))
         active = active_trigger_anchors(
             self.levels, self.level, script_name,
             domain['representative_point'], (self.walker.x, self.walker.y),
-            Player.STEP, self.walk_scene.width, self.walk_scene.height)
+            _sx, self.walk_scene.width, self.walk_scene.height,
+            step_y=_sy)
         if not active['anchors']:
             raise PlacedSessionRefused(
                 'no reachable active lattice candidate for the l10_1 world map')
@@ -2009,7 +2012,8 @@ class PlacedTerminalSession(PlacedSession):
                                     self.scripts, None)
             live_player = Player(live_scene,
                                  entry['x'] * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
-                                 entry['y'] * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
+                                 entry['y'] * PERSON_UNIT[1] + PERSON_UNIT[1] // 2,
+                                 native=True)
             if live_player.blocked(live_player.x, live_player.y):
                 # Mirror the exit-select arrival adjustment: first unblocked
                 # anchor cell in Chebyshev rings up to 12 cells (native spawn
@@ -2094,7 +2098,8 @@ class PlacedTerminalSession(PlacedSession):
             self.walker = live_player
         else:
             self.walk_scene = origin_scene
-            self.walker = Player(origin_scene, origin_x, origin_y)
+            self.walker = Player(origin_scene, origin_x, origin_y,
+                                 native=True)
         self.walk_origin_scene = origin_scene
         self.walk_start = (origin_x, origin_y)
         self.walk_mode = True
@@ -2108,7 +2113,8 @@ class PlacedTerminalSession(PlacedSession):
                            self.levels, self.scripts, None)
         player = Player(scene,
                         cell['x'] * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
-                        cell['y'] * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
+                        cell['y'] * PERSON_UNIT[1] + PERSON_UNIT[1] // 2,
+                        native=True)
         if player.blocked(player.x, player.y):
             raise PlacedSessionRefused(
                 'resumed entry %s has a blocked/out-of-frame debug footprint'
@@ -2181,10 +2187,10 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused('live walker position is outside the frame')
         if self.walker.blocked(x, y):
             raise PlacedSessionRefused('live walker position is blocked')
-        if x % 12 != self.walk_start[0] % 12 or y % 12 != self.walk_start[1] % 12:
+        if not placed_checkpoint.walker_on_lattice(x, y, self.walk_start, 'cell'):
             raise PlacedSessionRefused('live walker position is off the 12px lattice')
         walker = {'level': self.level, 'target': list(self.target),
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         return placed_checkpoint.save_walker_companion_checkpoint(
             target, self.identity(), self.committed, members, result, walker,
             self.resource_blobs(), self.session_values(),
@@ -2209,12 +2215,12 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused('checkpoint walker target does not match this session')
         if tuple(walker['start']) != tuple(self.walk_start):
             raise PlacedSessionRefused('checkpoint walker origin does not match this session')
-        x, y = walker['x'], walker['y']
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player
-        prepared = _Player(self.walk_scene, x, y)
+        prepared = _Player(self.walk_scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused('checkpoint walker position is blocked or outside the frame')
-        if x % 12 != self.walk_start[0] % 12 or y % 12 != self.walk_start[1] % 12:
+        if not placed_checkpoint.walker_on_lattice(x, y, self.walk_start, 'cell'):
             raise PlacedSessionRefused('checkpoint walker position is off the 12px lattice')
         from placed_session import HeroParty, AllyPolicyState, DialogueDelivery
         from interaction import DialoguePresentation
@@ -2256,11 +2262,11 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused('the live walker position is outside the frame')
         if self.walker.blocked(x, y):
             raise PlacedSessionRefused('the live walker position is blocked')
-        if x % 12 != self.walk_start[0] % 12 or y % 12 != self.walk_start[1] % 12:
+        if not placed_checkpoint.walker_on_lattice(x, y, self.walk_start, 'cell'):
             raise PlacedSessionRefused('the live walker position is off the 12px lattice')
         items, sdb = self._owner_paks()
         walker = {'level': self.level, 'target': list(self.target),
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         if profile == 'guardian_walk':
             return self.walk_save_guardian_position(target)
         if profile == 'journey':
@@ -2355,13 +2361,13 @@ class PlacedTerminalSession(PlacedSession):
             if tuple(walker['start']) != tuple(expected_start):
                 raise PlacedSessionRefused(
                     'checkpoint walker origin does not match this invocation')
-            x, y = walker['x'], walker['y']
+            x, y = placed_checkpoint.canonical_walker_xy(walker)
             from scene_render import Player as _Player, load_scene
             scene = self.walk_scene
             if cross:
                 scene = load_scene(self.levels, stored_level, self.levels,
                                    self.scripts, None)
-            prepared = _Player(scene, x, y)
+            prepared = _Player(scene, x, y, native=True)
             if prepared.blocked(x, y):
                 raise PlacedSessionRefused(
                     'checkpoint walker position is blocked or outside the frame')
@@ -2404,12 +2410,12 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused('checkpoint walker target does not match this session')
         if tuple(walker['start']) != tuple(self.walk_start):
             raise PlacedSessionRefused('checkpoint walker origin does not match this session')
-        x, y = walker['x'], walker['y']
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player
-        prepared = _Player(self.walk_scene, x, y)
+        prepared = _Player(self.walk_scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused('checkpoint walker position is blocked or outside the frame')
-        if x % 12 != self.walk_start[0] % 12 or y % 12 != self.walk_start[1] % 12:
+        if not placed_checkpoint.walker_on_lattice(x, y, self.walk_start, 'cell'):
             raise PlacedSessionRefused('checkpoint walker position is off the 12px lattice')
         self.hero_owner = owner
         self.committed = committed
@@ -2485,12 +2491,12 @@ class PlacedTerminalSession(PlacedSession):
                      + PERSON_UNIT[0] // 2,
                      self.entry_point['y'] * PERSON_UNIT[1]
                      + PERSON_UNIT[1] // 2)
-        if x % 12 != start[0] % 12 or y % 12 != start[1] % 12:
+        if not placed_checkpoint.walker_on_lattice(x, y, start, 'cell'):
             raise PlacedSessionRefused(
                 'the live walker position is off the 12px lattice')
         items, sdb = self._owner_paks()
         walker = {'level': self.level, 'target': list(self.target),
-                  'start': list(start), 'x': x, 'y': y, 'step': 12}
+                  'start': list(start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         return placed_checkpoint.save_walk_trade_checkpoint(
             target, self.identity(), self.committed, self.hero_owner,
             self.trade_market, self.trade_receipt, self.quest_requests,
@@ -2536,9 +2542,9 @@ class PlacedTerminalSession(PlacedSession):
         if tuple(walker['start']) != tuple(self.walk_start):
             raise PlacedSessionRefused(
                 'checkpoint walker origin does not match this invocation')
-        x, y = walker['x'], walker['y']
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player
-        prepared = _Player(self.walk_scene, x, y)
+        prepared = _Player(self.walk_scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint walker position is blocked or outside the frame')
@@ -2675,7 +2681,7 @@ class PlacedTerminalSession(PlacedSession):
         identity = dict(self.identity())
         identity['entry_point'] = dict(self.entry_point)
         walker = {'level': self.level, 'target': list(self.target),
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         items, sdb = self._owner_paks()
         return placed_checkpoint.save_guardian_walk_checkpoint(
             target, identity, self.committed, self.hero_owner, walker,
@@ -2716,14 +2722,14 @@ class PlacedTerminalSession(PlacedSession):
         if tuple(walker['start']) != tuple(origin['start']):
             raise PlacedSessionRefused(
                 'guardian checkpoint walker origin does not match this invocation')
-        x, y = walker['x'], walker['y']
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player, load_scene
         if at_destination:
             scene = self.walk_scene
         else:
             scene = load_scene(self.levels, identity['level'].casefold(),
                                self.levels, self.scripts, None)
-        prepared = _Player(scene, x, y)
+        prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'guardian checkpoint walker position is blocked or outside the frame')
@@ -2842,7 +2848,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['target'] = [identity['entry_point']['x'],
                              identity['entry_point']['y']]
         walker = {'level': self.level, 'target': list(identity['target']),
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         items, sdb = self._owner_paks()
         return placed_checkpoint.save_paid_l10_checkpoint(
             target, identity, self.committed, self.hero_owner,
@@ -2884,7 +2890,9 @@ class PlacedTerminalSession(PlacedSession):
         from scene_render import Player as _Player, load_scene
         scene = load_scene(self.levels, identity['level'].casefold(),
                            self.levels, self.scripts, None)
-        prepared = _Player(scene, walker['x'], walker['y'])
+        prepared = _Player(
+            scene, *placed_checkpoint.canonical_walker_xy(walker),
+            native=True)
         if prepared.blocked(prepared.x, prepared.y):
             raise PlacedSessionRefused(
                 'checkpoint paid walker position is blocked or outside the frame')
@@ -2965,8 +2973,8 @@ class PlacedTerminalSession(PlacedSession):
         returned_entry = (identity['entry_point'].get('name')
                           == 'L1_2_e_L1_1')
         if (not returned_entry
-                and (x % 12 != self.walk_start[0] % 12
-                     or y % 12 != self.walk_start[1] % 12)):
+                and not placed_checkpoint.walker_on_lattice(
+                    x, y, self.walk_start, 'cell')):
             raise PlacedSessionRefused('the live walker position is off the 12px lattice')
         diary = getattr(self, 'calculated_diary', None)
         if diary is None:
@@ -2975,7 +2983,7 @@ class PlacedTerminalSession(PlacedSession):
         identity = dict(identity)
         identity['entry_point'] = dict(self.entry_point)
         walker = {'level': self.level, 'target': list(identity['target']),
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         items, sdb = self._owner_paks()
         if returned_entry:
             return placed_checkpoint.save_returned_journey_walk_checkpoint(
@@ -3048,7 +3056,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['entry_point'] = dict(self.entry_point)
         origin = self.journey_walk_origin()
         walker = {'level': 'l10_5', 'target': [90, 126],
-                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12}
+                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         items, sdb = self._owner_paks()
         return placed_checkpoint.save_l10_5_walk_checkpoint(
             target, identity, committed, self.hero_owner, walker, origin,
@@ -3091,7 +3099,7 @@ class PlacedTerminalSession(PlacedSession):
         except placed_checkpoint.PlacedCheckpointError as exc:
             raise PlacedSessionRefused(
                 'l10_5 checkpoint refused: %s' % exc) from exc
-        x, y = walker['x'], walker['y']
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player, load_scene
         if at_visit:
             scene = self.walk_scene
@@ -3100,7 +3108,7 @@ class PlacedTerminalSession(PlacedSession):
             scene = load_scene(self.levels, 'l10_5', self.levels,
                                self.scripts, None)
             origin_scene = self.walk_scene
-        prepared = _Player(scene, x, y)
+        prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint l10_5 walker position is blocked or outside the '
@@ -3181,7 +3189,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['entry_point'] = dict(self.entry_point)
         origin = self.journey_walk_origin()
         walker = {'level': 'l21_2', 'target': [95, 338],
-                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12}
+                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         items, sdb = self._owner_paks()
         return placed_checkpoint.save_l21_2_walk_checkpoint(
             target, identity, committed, self.hero_owner, walker, origin,
@@ -3232,14 +3240,14 @@ class PlacedTerminalSession(PlacedSession):
         except placed_checkpoint.PlacedCheckpointError as exc:
             raise PlacedSessionRefused(
                 'l21_2 checkpoint refused: %s' % exc) from exc
-        x, y = walker['x'], walker['y']
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player, load_scene
         if at_cave:
             scene = self.walk_scene
         else:
             scene = load_scene(self.levels, 'l21_2', self.levels,
                                self.scripts, None)
-        prepared = _Player(scene, x, y)
+        prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint l21_2 walker position is blocked or outside the frame')
@@ -3324,7 +3332,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['entry_point'] = dict(entry)
         origin = self.journey_walk_origin()
         walker = {'level': 'l21_2', 'target': [325, 322],
-                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12}
+                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         items, sdb = self._owner_paks()
         blobs = self.journey_walk_resource_blobs(identity)
         blobs.update(self.cave_return_paid_resource_blobs())
@@ -3371,14 +3379,14 @@ class PlacedTerminalSession(PlacedSession):
                 'palace cave checkpoint refused: %s' % exc) from exc
         prepared_registration = self._prepare_calculated_close(
             None, requests, previous=[])
-        x, y = walker['x'], walker['y']
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player, load_scene
         if at_cave:
             scene = self.walk_scene
         else:
             scene = load_scene(self.levels, 'l21_2', self.levels,
                                self.scripts, None)
-        prepared = _Player(scene, x, y)
+        prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint palace cave walker position is blocked or outside '
@@ -3462,7 +3470,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['target'] = [14, 142]
         origin = self.journey_walk_origin()
         walker = {'level': 'l10_1', 'target': [14, 142],
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         items, sdb = self._owner_paks()
         blobs = self.commander_close_resource_blobs(identity)
         blobs.update(self.save_blobs(self.area_key))
@@ -3516,8 +3524,8 @@ class PlacedTerminalSession(PlacedSession):
         from scene_render import Player as _Player, load_scene
         scene = self.walk_scene if at_capital else load_scene(
             self.levels, 'l10_1', self.levels, self.scripts, None)
-        x, y = walker['x'], walker['y']
-        prepared = _Player(scene, x, y)
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
+        prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint commander close walker position is blocked or '
@@ -3605,7 +3613,7 @@ class PlacedTerminalSession(PlacedSession):
                   'area_key': 'RL_5', 'seed': 12345,
                   'start': list(self.walk_start)}
         walker = {'level': 'l10_1', 'target': [14, 142],
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         items, sdb = self._owner_paks()
         blobs = self.commander_close_resource_blobs(identity)
         return placed_checkpoint.save_post_7651_checkpoint(
@@ -3656,8 +3664,8 @@ class PlacedTerminalSession(PlacedSession):
         from scene_render import Player as _Player, load_scene
         scene = self.walk_scene if at_capital else load_scene(
             self.levels, 'l10_1', self.levels, self.scripts, None)
-        x, y = walker['x'], walker['y']
-        prepared = _Player(scene, x, y)
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
+        prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint post-7651 walker position is blocked or outside the frame')
@@ -3743,7 +3751,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['entry_point'] = dict(entry)
         origin = self.journey_walk_origin()
         walker = {'level': 'l21_2', 'target': [325, 322],
-                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12}
+                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         items, sdb = self._owner_paks()
         blobs = self.journey_walk_resource_blobs(identity)
         blobs.update(self.cave_return_paid_resource_blobs())
@@ -3789,14 +3797,14 @@ class PlacedTerminalSession(PlacedSession):
         except placed_checkpoint.PlacedCheckpointError as exc:
             raise PlacedSessionRefused(
                 'post-audience checkpoint refused: %s' % exc) from exc
-        x, y = walker['x'], walker['y']
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player, load_scene
         if at_cave:
             scene = self.walk_scene
         else:
             scene = load_scene(self.levels, 'l21_2', self.levels,
                                self.scripts, None)
-        prepared = _Player(scene, x, y)
+        prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint post-audience walker position is blocked or '
@@ -3887,7 +3895,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['target'] = [14, 142]
         origin = self.journey_walk_origin()
         walker = {'level': 'l10_1', 'target': [14, 142],
-                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12}
+                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         items, sdb = self._owner_paks()
         blobs = self.commander_reward_resource_blobs(identity)
         blobs.update(self.save_blobs(self.area_key))
@@ -3946,14 +3954,14 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'post-8390 checkpoint refused: %s' % exc) from exc
         registration = self._commander_registration(stored['calculated_quests'], requests)
-        x, y = walker['x'], walker['y']
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player, load_scene
         if at_capital:
             scene = self.walk_scene
         else:
             scene = load_scene(self.levels, 'l10_1', self.levels,
                                self.scripts, None)
-        prepared = _Player(scene, x, y)
+        prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint post-8390 walker position is blocked or outside '
@@ -4073,7 +4081,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['entry_point'] = dict(self.entry_point)
         origin = self.journey_walk_origin()
         walker = {'level': 'l10_1', 'target': [210, 125],
-                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12}
+                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         items, sdb = self._owner_paks()
         blobs = self.journey_walk_resource_blobs(identity)
         if script_owners:
@@ -4125,14 +4133,14 @@ class PlacedTerminalSession(PlacedSession):
         except placed_checkpoint.PlacedCheckpointError as exc:
             raise PlacedSessionRefused(
                 'cave-return checkpoint refused: %s' % exc) from exc
-        x, y = walker['x'], walker['y']
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player, load_scene
         if returned:
             scene = self.walk_scene
         else:
             scene = load_scene(self.levels, 'l10_1', self.levels,
                                self.scripts, None)
-        prepared = _Player(scene, x, y)
+        prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint Commander walker position is blocked or outside '
@@ -4202,7 +4210,7 @@ class PlacedTerminalSession(PlacedSession):
         identity = dict(self.identity())
         identity['entry_point'] = dict(self.entry_point)
         walker = {'level': self.level, 'target': list(self.target),
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
         items, sdb = self._owner_paks()
         return placed_checkpoint.save_returned_commander_checkpoint(
             target, identity, committed, self.hero_owner, walker,
@@ -4244,9 +4252,9 @@ class PlacedTerminalSession(PlacedSession):
         if tuple(walker['start']) != tuple(origin['start']):
             raise PlacedSessionRefused(
                 'checkpoint walker origin does not match this invocation')
-        x, y = walker['x'], walker['y']
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player
-        prepared = _Player(self.walk_scene, x, y)
+        prepared = _Player(self.walk_scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint walker position is blocked or outside the frame')
@@ -4327,14 +4335,14 @@ class PlacedTerminalSession(PlacedSession):
         if tuple(walker['start']) != tuple(origin['start']):
             raise PlacedSessionRefused(
                 'checkpoint returned journey walker origin does not match this invocation')
-        x, y = walker['x'], walker['y']
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player, load_scene
         if at_destination:
             scene = self.walk_scene
         else:
             scene = load_scene(self.levels, identity['level'].casefold(),
                                self.levels, self.scripts, None)
-        prepared = _Player(scene, x, y)
+        prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint returned journey walker position is blocked or outside the frame')
@@ -4439,14 +4447,14 @@ class PlacedTerminalSession(PlacedSession):
         if tuple(walker['start']) != tuple(origin['start']):
             raise PlacedSessionRefused(
                 'checkpoint journey walker origin does not match this invocation')
-        x, y = walker['x'], walker['y']
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player, load_scene
         if at_destination:
             scene = self.walk_scene
         else:
             scene = load_scene(self.levels, identity['level'].casefold(),
                                self.levels, self.scripts, None)
-        prepared = _Player(scene, x, y)
+        prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint journey walker position is blocked or outside the frame')
@@ -4535,7 +4543,9 @@ class PlacedTerminalSession(PlacedSession):
         if self.view is not None:
             raise PlacedSessionRefused('cannot route while a page is open; dismiss it first')
         from collections import deque
-        from scene_render import Player
+        from scene_render import PERSON_UNIT, Player
+        step_x, step_y = (PERSON_UNIT if self.walker.native
+                          else (Player.STEP, Player.STEP))
         sx, sy = self.walker.x, self.walker.y
         if self.walker.blocked(sx, sy):
             raise PlacedSessionRefused('the current player anchor is blocked')
@@ -4550,7 +4560,7 @@ class PlacedTerminalSession(PlacedSession):
             while queue:
                 x, y = queue.popleft()
                 for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
-                    nxt = (x + dx * Player.STEP, y + dy * Player.STEP)
+                    nxt = (x + dx * step_x, y + dy * step_y)
                     if nxt in parent:
                         continue
                     if len(parent) >= 400000:
@@ -4575,8 +4585,8 @@ class PlacedTerminalSession(PlacedSession):
         node = end
         while parent[node] is not None:
             px, py = parent[node]
-            steps.append(((node[0] - px) // Player.STEP,
-                          (node[1] - py) // Player.STEP))
+            steps.append(((node[0] - px) // step_x,
+                          (node[1] - py) // step_y))
             node = (px, py)
         steps.reverse()
         runs = []
@@ -4594,7 +4604,9 @@ class PlacedTerminalSession(PlacedSession):
         if self.view is not None:
             raise PlacedSessionRefused('cannot route while a page is open; dismiss it first')
         from collections import deque
-        from scene_render import Player
+        from scene_render import PERSON_UNIT, Player
+        step_x, step_y = (PERSON_UNIT if self.walker.native
+                          else (Player.STEP, Player.STEP))
         anchors = {}
         for rank, (cx, cy) in enumerate(candidates):
             anchors.setdefault((int(cx), int(cy)), rank)
@@ -4628,7 +4640,7 @@ class PlacedTerminalSession(PlacedSession):
             x, y = queue.popleft()
             stop = False
             for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
-                nxt = (x + dx * Player.STEP, y + dy * Player.STEP)
+                nxt = (x + dx * step_x, y + dy * step_y)
                 if nxt in parent:
                     continue
                 if len(parent) >= 400000:
@@ -4658,8 +4670,8 @@ class PlacedTerminalSession(PlacedSession):
         node = (end_x, end_y)
         while parent[node] is not None:
             px, py = parent[node]
-            steps.append(((node[0] - px) // Player.STEP,
-                          (node[1] - py) // Player.STEP))
+            steps.append(((node[0] - px) // step_x,
+                          (node[1] - py) // step_y))
             node = (px, py)
         steps.reverse()
         runs = []
@@ -4907,11 +4919,14 @@ class PlacedTerminalSession(PlacedSession):
             if sub_edge is not None and domain['asset_index'] != sub_edge:
                 raise PlacedSessionRefused(
                     'sublevel exit is not packaged trigger_%d' % sub_edge)
+            _sx, _sy = ((12, 9) if self.walker.native
+                        else (Player.STEP, Player.STEP))
             active = active_trigger_anchors(
                 self.levels, self.level, script_name,
                 domain['representative_point'],
-                (self.walker.x, self.walker.y), Player.STEP,
-                self.walk_scene.width, self.walk_scene.height)
+                (self.walker.x, self.walker.y), _sx,
+                self.walk_scene.width, self.walk_scene.height,
+                step_y=_sy)
             if not active['anchors']:
                 raise PlacedSessionRefused(
                     'no active lattice candidate for the cave exit mask')
@@ -4939,8 +4954,9 @@ class PlacedTerminalSession(PlacedSession):
                 before = (self.walker.x, self.walker.y)
                 self.walk_run(dx, dy, chunk)
                 after = (self.walker.x, self.walker.y)
-                moved += ((abs(after[0] - before[0])
-                           + abs(after[1] - before[1])) // 12)
+                _dsx, _dsy = (12, 9) if self.walker.native else (12, 12)
+                moved += (abs(after[0] - before[0]) // _dsx
+                          + abs(after[1] - before[1]) // _dsy)
                 remaining -= chunk
         cell = (self.walker.x // 12, self.walker.y // 9)
         active = plan.get('active_mask')
@@ -5058,6 +5074,12 @@ class PlacedTerminalSession(PlacedSession):
         self._walk_consume(plan, plan['speaker'], stream)
 
     def _walk_consume(self, plan, speaker_id, stream):
+        _sx, _sy = (12, 9) if self.walker.native else (12, 12)
+
+        def _moved(before, after):
+            return (abs(after[0] - before[0]) // _sx
+                    + abs(after[1] - before[1]) // _sy)
+
         moved = 0
         for dx, dy, count in plan['runs']:
             remaining = count
@@ -5068,8 +5090,7 @@ class PlacedTerminalSession(PlacedSession):
                     result = self.walk_run(dx, dy, chunk)
                 except PlacedSessionRefused:
                     after = (self.walker.x, self.walker.y)
-                    moved += ((abs(after[0] - before[0])
-                               + abs(after[1] - before[1])) // 12)
+                    moved += _moved(before, after)
                     if before == after:
                         print('Go stopped: speaker=%s requested_steps=%d '
                               'moved_steps=%d endpoint=%d,%d; %s'
@@ -5079,8 +5100,7 @@ class PlacedTerminalSession(PlacedSession):
                         return
                     raise
                 after = (self.walker.x, self.walker.y)
-                moved += ((abs(after[0] - before[0])
-                           + abs(after[1] - before[1])) // 12)
+                moved += _moved(before, after)
                 if 'stopped=blocked' in result or before == after:
                     print('Go stopped: speaker=%s requested_steps=%d moved_steps=%d '
                           'endpoint=%d,%d; %s'
@@ -5096,9 +5116,10 @@ class PlacedTerminalSession(PlacedSession):
 
     def walk_map(self):
         """A fixed 13x13 PORT_ONLY footprint map around the current walker."""
-        from scene_render import Player
+        from scene_render import PERSON_UNIT, Player
         x, y = self.walker.x, self.walker.y
-        step = Player.STEP
+        step = PERSON_UNIT[0] if self.walker.native else Player.STEP
+        step_y = PERSON_UNIT[1] if self.walker.native else Player.STEP
         lines = ['Map: level=%s center=%d,%d step=%d x=columns y=rows PORT_ONLY; '
                  'center_blocked=%s' % (self.level, x, y, step,
                                         self.walker.blocked(x, y))]
@@ -5107,7 +5128,7 @@ class PlacedTerminalSession(PlacedSession):
             for i in range(-6, 7):
                 if i == 0 and j == 0:
                     cells.append('@')
-                elif self.walker.blocked(x + i * step, y + j * step):
+                elif self.walker.blocked(x + i * step, y + j * step_y):
                     cells.append('#')
                 else:
                     cells.append('.')
@@ -5250,7 +5271,8 @@ class PlacedTerminalSession(PlacedSession):
             self.levels, edge, scripts_pak=self.scripts, persons_pak=None)
         player = Player(scene,
                         entry.x * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
-                        entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
+                        entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2,
+                        native=True)
         if player.blocked(player.x, player.y):
             # Native spawn applies a nearby-cell adjustment (unmodelled
             # radius/mode in load_destination_scene); the PORT_ONLY debug
@@ -6390,7 +6412,7 @@ class PlacedTerminalSession(PlacedSession):
         from scene_render import Player as _Player, load_scene
         scene = (load_scene(self.levels, 'l3_2', self.levels, self.scripts,
                             None) if startup else self.walk_scene)
-        prepared = _Player(scene, walker['x'], walker['y'])
+        prepared = _Player(scene, walker['x'], walker['y'], native=True)
         if prepared.blocked(walker['x'], walker['y']):
             raise PlacedSessionRefused(
                 'schema32 saved player position is blocked or outside frame')

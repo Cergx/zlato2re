@@ -1734,12 +1734,15 @@ class PlacedSession:
                 raise PlacedSessionRefused(
                     'saved walker origin does not match this session')
             from scene_render import Player
-            prepared = Player(self.walk_scene, walker['x'], walker['y'])
-            if prepared.blocked(walker['x'], walker['y']):
+            prepared = Player(
+                self.walk_scene,
+                *placed_checkpoint.canonical_walker_xy(walker),
+                native=True)
+            if prepared.blocked(prepared.x, prepared.y):
                 raise PlacedSessionRefused(
                     'saved walker position is blocked or outside the frame')
-            if (walker['x'] % 12 != self.walk_start[0] % 12
-                    or walker['y'] % 12 != self.walk_start[1] % 12):
+            if not placed_checkpoint.walker_on_lattice(
+                    prepared.x, prepared.y, self.walk_start, 'cell'):
                 raise PlacedSessionRefused(
                     'saved walker position is off the 12px lattice')
             return {'path': str(path), 'payload': payload,
@@ -1775,12 +1778,15 @@ class PlacedSession:
                 raise PlacedSessionRefused(
                     'saved walker origin does not match this session')
             from scene_render import Player
-            prepared = Player(self.walk_scene, walker['x'], walker['y'])
-            if prepared.blocked(walker['x'], walker['y']):
+            prepared = Player(
+                self.walk_scene,
+                *placed_checkpoint.canonical_walker_xy(walker),
+                native=True)
+            if prepared.blocked(prepared.x, prepared.y):
                 raise PlacedSessionRefused(
                     'saved walker position is blocked or outside the frame')
-            if (walker['x'] % 12 != self.walk_start[0] % 12
-                    or walker['y'] % 12 != self.walk_start[1] % 12):
+            if not placed_checkpoint.walker_on_lattice(
+                    prepared.x, prepared.y, self.walk_start, 'cell'):
                 raise PlacedSessionRefused(
                     'saved walker position is off the 12px lattice')
             document = placed_checkpoint._json_loads(payload)

@@ -237,11 +237,26 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertIsNone(session.view)
 
     def test_walk_status_reports_ambiguous_nearest_and_open_refuses(self):
+        # Native admission blocks the old blind eastward walk (building
+        # cells on the entry row); route to an ambiguous-nearest cell
+        # through the native planner instead.
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         session.walk_enable()
         session.walk_travel('L10_2', 'tg_exit_L10_2.scr')
-        for _ in range(98):
-            session.walk_step(1, 0)
+        from dialogue_entry import DialogueEntryError
+        from placed_dialogue import nearest_placed_person
+        from sef_text import level_inhabitants
+        rows = level_inhabitants(session.levels, session.level)
+
+        def ambiguous(x, y):
+            try:
+                nearest_placed_person(rows, (x // 12, y // 9), 6)
+            except DialogueEntryError:
+                return True
+            return False
+
+        plan = session._walk_plan_goal(ambiguous, 'ambiguous', None)
+        session._walk_consume(plan, 'ambiguous', io.StringIO())
         self.assertIn('nearest=ambiguous', session.walk_status())
         with self.assertRaises(Exception):
             session.walk_open()
@@ -330,7 +345,7 @@ class PlacedTerminalTest(unittest.TestCase):
                 if i == 0 and j == 0:
                     continue
                 expected = '#' if session.walker.blocked(
-                    1200 + i * 12, 567 + j * 12) else '.'
+                    1200 + i * 12, 567 + j * 9) else '.'
                 self.assertEqual(row[i + 6], expected)
         self.assertEqual(body, session.walk_map())
         # Open-page map is allowed and does not close or mutate the page.
@@ -368,8 +383,8 @@ class PlacedTerminalTest(unittest.TestCase):
             for path in (a, b):
                 self.assertIn('Saved %d bytes to %s' % (os.path.getsize(path), path), text)
             self.assertIn('x=2448 y=1125 cell=204,125', text)
-            self.assertIn('x=2448 y=1137 cell=204,126', text)
-            self.assertEqual((session.walker.x, session.walker.y), (2448, 1137))
+            self.assertIn('x=2448 y=1134 cell=204,126', text)
+            self.assertEqual((session.walker.x, session.walker.y), (2448, 1134))
             self.assertIsNotNone(session.hero_owner)
             self.assertIsNone(session.view)
             # The new positional profile is explicit: a non-walk consumer refuses it.
@@ -407,7 +422,7 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertGreaterEqual(text.count('saved walker (SAVED, NOT LIVE):'), 3)
             self.assertIn('xy=1248,567 step=12', text)
-            self.assertIn('xy=1248,579 step=12', text)
+            self.assertIn('xy=1248,576 step=12', text)
             self.assertIn('saved party members (document order): []', text)
             self.assertIn('saved party result: 3.0', text)
             self.assertIn('saved owner data: absent', text)
@@ -483,13 +498,13 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertIn('Resumed committed: none.', text)
             self.assertIn('Resumed committed: L23_zevfira_povtor=4.', text)
             self.assertIn('x=1248 y=567', text)
-            self.assertIn('x=1248 y=579', text)
+            self.assertIn('x=1248 y=576', text)
             self.assertIn('policy L2_1.P143_Zemfira: code=1', text)
             self.assertIn('members: (none)', text)
             self.assertIn('last authored result: 3.0', text)
             for path in (a, b):
                 self.assertIn('Saved %d bytes to %s' % (os.path.getsize(path), path), text)
-            self.assertEqual((session.walker.x, session.walker.y), (1248, 579))
+            self.assertEqual((session.walker.x, session.walker.y), (1248, 576))
             self.assertEqual(session.party.members, ())
             self.assertEqual(session.policy_state.stored(),
                              {'policies': {'L2_1.P143_Zemfira': 1}, 'flags': {}})
@@ -499,7 +514,7 @@ class PlacedTerminalTest(unittest.TestCase):
                     contextlib.redirect_stdout(output):
                 code = placed_terminal.main(['--walk', '--resume-checkpoint', b])
             self.assertEqual(code, 0)
-            self.assertIn('x=1248 y=579', output.getvalue())
+            self.assertIn('x=1248 y=576', output.getvalue())
             self.assertIn('members: (none)', output.getvalue())
             # Non-walk consumers refuse the positional profile.
             outside = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
@@ -515,7 +530,7 @@ class PlacedTerminalTest(unittest.TestCase):
                     ['--walk', '--level', 'l2_2_1', '--x', '110', '--y', '63',
                      '--resume-checkpoint', b])
             self.assertEqual(code, 0)
-            self.assertIn('x=1248 y=579', output.getvalue())
+            self.assertIn('x=1248 y=576', output.getvalue())
             output = io.StringIO()
             with patch('sys.stdin', io.StringIO('quit\n')), \
                     contextlib.redirect_stdout(output), \
@@ -625,7 +640,7 @@ class PlacedTerminalTest(unittest.TestCase):
         plan = session.walk_plan('L10.P552_Debtor')
         self.assertEqual(plan['source'], (318, 2497))
         self.assertEqual(plan['packaged'], (247, 129))
-        self.assertEqual(plan['steps'], 322)
+        self.assertEqual(plan['steps'], 375)
         code, text = _run(session, 'go L10.P552_Debtor\nopen\n'
                                   'choose 1\ninspect\n')
         self.assertEqual(code, 0)
@@ -659,7 +674,7 @@ class PlacedTerminalTest(unittest.TestCase):
             session.walk_enable()
             self.assertTrue(session.walk_mode)
             self.assertEqual((session.walker.x, session.walker.y), (318, 2497))
-            self.assertEqual(session.walk_plan('L10.P552_Debtor')['steps'], 322)
+            self.assertEqual(session.walk_plan('L10.P552_Debtor')['steps'], 375)
         finally:
             walk_admission.producer_rows = original
 
@@ -703,11 +718,11 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertGreaterEqual(text.count('saved walker (SAVED, NOT LIVE):'), 2)
             self.assertIn('xy=2448,1125 step=12', text)
-            self.assertNotIn('xy=2448,1137 step=12', text)
-            self.assertIn('x=2448 y=1137', text)
+            self.assertNotIn('xy=2448,1134 step=12', text)
+            self.assertIn('x=2448 y=1134', text)
             self.assertEqual(session.checkpoint_path, os.path.abspath(a))
             self.assertFalse(session.resumed)
-            self.assertEqual((session.walker.x, session.walker.y), (2448, 1137))
+            self.assertEqual((session.walker.x, session.walker.y), (2448, 1134))
             code, text = _run(session, 'load "%s"\ncheckpoint-info\nquit\n' % a)
             self.assertEqual(code, 0)
             self.assertIn('Resumed committed:', text)

@@ -176,7 +176,8 @@ class TestJourneyWalk(unittest.TestCase):
                 'seed': 12345, 'start': [3354, 643]})
             self.assertEqual(document['walker'], {
                 'level': 'l1_2', 'target': [309, 51],
-                'start': [3354, 643], 'x': 3714, 'y': 463, 'step': 12})
+                'start': [3354, 643], 'x': 3714, 'y': 463, 'step': 12,
+                'lattice': 'cell'})
             self.assertEqual(document['committed'],
                              {'Kotar_povtor': 1.0,
                               'L1_Svetlograd_s1_MainQuest': 1.0})
@@ -228,7 +229,7 @@ class TestJourneyWalk(unittest.TestCase):
                 'level': 'l1_2', 'x': 3714, 'y': 463,
                 'start': [3354, 643], 'step': 12})
             self.assertEqual(child['inspect']['walker'], {
-                'level': 'l1_2', 'x': 3546, 'y': 487,
+                'level': 'l1_2', 'x': 3546, 'y': 481,
                 'start': [3354, 643], 'step': 12})
             self.assertIn('root key=482 title=Дорога в Марвию', child['diary'])
             self.assertIn('child key=483 title=Шурба-Хал живет в Марвии.',
@@ -402,7 +403,7 @@ class TestJourneyWalk(unittest.TestCase):
             self.assertEqual(boundary['after_retry']['identity']['level'], 'l1_2')
             self.assertEqual(Path(path).read_bytes(), before_bytes)
             self.assertEqual(session.level, 'l1_2')
-            self.assertEqual((session.walker.x, session.walker.y), (3546, 487))
+            self.assertEqual((session.walker.x, session.walker.y), (3546, 481))
             self.assertEqual([(row['command_id'], row['reference'])
                               for row in boundary['played']['quest_requests']],
                              [(117440516, 'road'), (117440513, 'road')])

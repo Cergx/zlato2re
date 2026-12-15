@@ -149,7 +149,7 @@ class TestFarewellWalkCheckpoint(unittest.TestCase):
                     self.stage = 5
                     return 'walk 1 0 5\n'
                 if self.stage == 5:
-                    assert 'x=3414 y=643' in seg
+                    assert 'x=3378 y=643' in seg
                     writer['saved'] = progress(session)
                     self.stage = 6
                     return 'save %s\n' % target
@@ -159,7 +159,7 @@ class TestFarewellWalkCheckpoint(unittest.TestCase):
                     self.stage = 7
                     return 'walk -1 0 3\n'
                 if self.stage == 7:
-                    assert 'x=3378 y=643' in seg
+                    assert 'x=3342 y=643' in seg
                     self.stage = 8
                     return 'load %s\n' % target
                 if self.stage == 8:
@@ -173,7 +173,7 @@ class TestFarewellWalkCheckpoint(unittest.TestCase):
                     self.stage = 9
                     return 'status\n'
                 if self.stage == 9:
-                    assert 'x=3414 y=643' in seg
+                    assert 'x=3378 y=643' in seg
                     self.stage = 10
                     return 'diary\n'
                 if self.stage == 10:
@@ -225,7 +225,7 @@ class TestFarewellWalkCheckpoint(unittest.TestCase):
             self.assertEqual(choices, [13649, 15021, 13699, 13649])
             self.assertEqual(writer['saved'], writer['loaded'])
             self.assertEqual(writer['saved']['walker'], {
-                'level': 'l1_3', 'x': 3414, 'y': 643,
+                'level': 'l1_3', 'x': 3378, 'y': 643,
                 'start': [3354, 643], 'step': 12})
             for key in ('identity', 'committed', 'quest_requests', 'owner',
                         'calculated_quests', 'calculated_diary',
@@ -271,7 +271,7 @@ class TestFarewellWalkCheckpoint(unittest.TestCase):
                     'ведут. '],
                 'partition_word': 0, 'date_text': '11.05.1124'}])
             self.assertEqual(portable['walker'], {
-                'level': 'l1_3', 'x': 3414, 'y': 643,
+                'level': 'l1_3', 'x': 3378, 'y': 643,
                 'start': [3354, 643], 'step': 12})
             restart = writer['restart']
             self.assertIsNone(restart['page'])
@@ -424,10 +424,10 @@ class TestFarewellWalkCheckpoint(unittest.TestCase):
             self.assertEqual(set(state['before']), FROZEN_KEYS)
             self.assertEqual(state['before'], state['after'])
             self.assertEqual(Path(target).read_bytes(), before_bytes)
-            self.assertEqual((session.walker.x, session.walker.y), (3414, 643))
+            self.assertEqual((session.walker.x, session.walker.y), (3378, 643))
             self.assertEqual(session.calculated_diary.roots[0].children, (483,))
             self.assertEqual(boundary[0]['walker'], {
-                'level': 'l1_3', 'x': 3414, 'y': 643,
+                'level': 'l1_3', 'x': 3378, 'y': 643,
                 'start': [3354, 643], 'step': 12})
             self.assertNotIn('Traceback', out.getvalue())
 

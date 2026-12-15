@@ -1,0 +1,17 @@
+{
+  "title": "Terminal + Viewer execution switched to native cell-lattice walk (Stage B)",
+  "date": "2026-12-16",
+  "changes": [
+    "placed_checkpoint: canonical_walker_xy (start-relative cell snap for legacy 12px-lattice docs; pinned off-lattice constants pass through) + public walker_on_lattice.",
+    "placed_terminal: walker constructions native=True (entry/origin/prepare/exit-select); 21 prepared resume probes native with canonical positions (schema28 pinned L33 probe stays void: its constant cell is native-blocked, verified); planner BFS cell steps (12,9) for native walker; _walk_consume/walk_exit_go moved-counting per-axis; walk_map cell sampling; trigger anchors via step_y; writers emit lattice='cell' (step stays 12); resume lattice checks accept cell invariant (legacy docs convert at install).",
+    "placed_session: 2 resume probes canonical+native.",
+    "input_play (Viewer): debug walker, seed walks, PORT_ONLY start validation, viewer player, self-check players native=True; session trigger anchors step_y-aware. ground_* movement already exact-port based (unchanged).",
+    "travel.active_trigger_anchors: optional step_y (default step)."
+  ],
+  "verification": [
+    "test_placed_terminal 219 OK; test_journey_walk 2 OK; test_farewell_walk_checkpoint 3 OK; test_kotar_gryn_walk* 2 OK; test_gryn_trade_walk 5 OK; movement 56 OK.",
+    "Endpoint pins updated only where native BFS legitimately reaches a different goal cell (farewell 3414->3378 verified within REACH of Kotar; journey y 487->481; l10_2 plan steps 322->375) and south-step px (12->9). Ambiguous-nearest test rewritten to route via planner (blind east walk is building-blocked natively at cell 51, row 277).",
+    "Legacy checkpoint compatibility: validators accept legacy docs (Stage A); resume converts positions start-relatively; save->fresh-child->resume->move covered by farewell/journey child tests (green)."
+  ],
+  "remaining": "Door scenario (item 5), differential L1_3 harness (item 6), input_play Tk entry-point checks + full battery (item 7)."
+}
