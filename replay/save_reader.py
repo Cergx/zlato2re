@@ -379,6 +379,9 @@ class SavedChildActor(NamedTuple):
     name: placement tech name (e.g. 'L2_1.P143_Zemfira').
     position_pair: the FUN_140011ac dword pair.
     life/ep/ap: pool dwords at actor+0x14fc/+0x1500/+0x1504.
+    name_id: first preamble dword = dynamic lit-name id
+    (sdb/persons/dynamiclitnames.sdb key; slot1: Zemfira 46,
+    Evil_Ghost/Ilon 49 — evidence/dur168-kind-field-20261215).
     """
 
     name: str
@@ -386,6 +389,7 @@ class SavedChildActor(NamedTuple):
     life: int
     ep: int
     ap: int
+    name_id: int = 0
 
 
 class SavedHeroTail(NamedTuple):
@@ -493,7 +497,7 @@ def _parse_child_actors(body, off):
 
     while off < end:
         name = text()
-        dword()
+        name_id = dword()
         dword()
         pair = (dword(), dword())
         dword()
@@ -524,7 +528,8 @@ def _parse_child_actors(body, off):
         if scount < 0:
             raise SavError('BT_HERO child status count negative')
         skip(scount * 0x14)
-        children.append(SavedChildActor(name, pair, life, ep, ap))
+        children.append(SavedChildActor(name, pair, life, ep, ap, name_id))
+
     return tuple(children)
 
 

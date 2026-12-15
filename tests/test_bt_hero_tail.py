@@ -77,8 +77,10 @@ class TestBtHeroTail(unittest.TestCase):
         zem, ghost = tail.children
         self.assertEqual(zem.name, 'L2_1.P143_Zemfira')
         self.assertEqual((zem.life, zem.ep), (44, 86))
+        self.assertEqual(zem.name_id, 46)
         self.assertEqual(ghost.name, 'L0.P357_Evil_Ghost')
         self.assertEqual((ghost.life, ghost.ep), (99, 59))
+        self.assertEqual(ghost.name_id, 49)
 
     def test_synthetic_child_exact(self):
         def text(s):
@@ -109,6 +111,7 @@ class TestBtHeroTail(unittest.TestCase):
         self.assertEqual(got.name, 'L2_1.P143_Zemfira')
         self.assertEqual(got.position_pair, (70, 81))
         self.assertEqual((got.life, got.ep, got.ap), (44, 86, 0))
+        self.assertEqual(got.name_id, 46)
 
 
 if __name__ == '__main__':
