@@ -1,0 +1,12 @@
+{
+  "title": "Walk-anchor divergence census: 5/5 exercised entries ENTRY_BLOCKED under native predicate (footprint-model mismatch, not anchor choice)",
+  "date": "2026-12-16",
+  "method": "For every walk_admission.EXERCISED context with an origin, loaded the scene and tested the packaged entry position under (a) current void-mask Player.blocked and (b) native footprint (12x9 cells over the same PLAYER_W/H box via DoorLayer.blocked with SEF-initial states).",
+  "results": [
+    "fresh-l1-3-kotar (points:0): void pass / native ENTRY_BLOCKED",
+    "l10-2-p552, l10-2-p543 (L10_2_e_L10_1): void pass / native ENTRY_BLOCKED",
+    "l2-2-1-zemfira (L2_2_1_e_L2_1): void pass / native ENTRY_BLOCKED",
+    "l2-1-p55 (L2_1_e_L2_2_1): void pass / native ENTRY_BLOCKED"
+  ],
+  "interpretation": "Divergence is at admission, before reachability: the port Player sprite-box footprint (147x214 px = ~12x24 cells) intersects statically-blocked cells at every packaged entry, while native admission uses the actor footprint list (ffd4 cand0 center + template footprint cells, hero 3x3) — a different model, not a predicate swap. Re-deriving walk anchors under native semantics therefore requires replacing the Player footprint model with center+footprint cells first (named follow-up design), then re-proving entries/checkpoints. The void-mask walk contract stays until then (battery green)."
+}
