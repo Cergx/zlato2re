@@ -6397,6 +6397,61 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertTrue(roundtrip.exists(), history2[-3000:])
         self.assertEqual(roundtrip.read_bytes(), payload)
 
+    def test_walk_p707l11_loopback_generated(self):
+        # Loopback via l11_2: l11_1 anchor (194,128) ->
+        # tg_exit_L11_2 (2548,0) -> l11_2 -> return tg_exit_L11_1
+        # (2107,1455) via the exact admitted edge
+        # ('l11_2','tg_exit_L11_1.scr','l11_1') to entry
+        # L11_1_e_L11_2, then the same p707l11 purchase as the
+        # direct anchor pin. The return entry lands the walker
+        # off the 12px lattice, so walk checkpoint save refuses
+        # with state unchanged (pinned; purchase lines bind).
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'p707l11-loopback-walk-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        lines = [
+            'exit-select tg_exit_L11_2.scr 2548 0',
+            'exit-select tg_exit_L11_1.scr 2107 1455',
+            'go 81 153', 'open', 'choose 1',
+            'trade-quote 69', 'trade-buy 69', 'status',
+            'save ' + str(checkpoint), 'quit', '',
+        ]
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l11_1', '--x', '194', '--y', '128',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p707l11'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate('\n'.join(lines), timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Exit point selected: script=tg_exit_L11_2.scr', history)
+        self.assertIn(
+            'Exit point selected: script=tg_exit_L11_1.scr', history)
+        self.assertIn('target=L11_1 entry=L11_1_e_L11_2', history)
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P707_spelltraider2 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).', history)
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=69 '
+            'ref=1583 x1 for 125.', history)
+        self.assertIn('Wallets: Hero 1000->875; merchant 642->767.',
+                      history)
+        self.assertIn(
+            'nearest=L0.P707_spelltraider2@81,153 distance=6', history)
+        self.assertIn(
+            'Refused: the live walker position is off the 12px '
+            'lattice; state unchanged', history)
+        self.assertFalse(checkpoint.exists())
+
     def test_walk_p707l11_l11_1_generated_anchor(self):
         # Fresh-anchor walk arm into l11_1 (no tg_exit chain reaches it):
         # anchor cell (194,128) is the packaged entry L11_1_e_L11_1_2;
@@ -7429,6 +7484,66 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p779l123-l12_3_2-loopback-walk-checkpoint.json', 963, 679,
             188, 'merchant',
             'nearest=L0.P779_smith3@95,155 distance=6')
+
+    def test_walk_p779l123_l12_2_2_loopback_generated(self):
+        # Loopback via l12_2_2: l12_1 anchor (37,43) ->
+        # tg_exit_L12_2 (387,323) -> l12_2 -> tg_exit_L12_3 (0,818)
+        # -> l12_3 -> tg_exit_L12_2_2 (1784,94) -> l12_2_2 ->
+        # return tg_exit_L12_3 (2187,1717) via the exact admitted
+        # edge ('l12_2_2','tg_exit_L12_3.scr','l12_3') to entry
+        # L12_3_e_L12_2_2, then the same p779l123 purchase as the
+        # direct chained pin. The return entry lands the walker
+        # off the 12px lattice, so walk checkpoint save refuses
+        # with state unchanged (pinned; purchase lines bind).
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'p779l123-l12_2_2-loopback-walk-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        lines = [
+            'exit-select tg_exit_L12_2.scr 387 323',
+            'exit-select tg_exit_L12_3.scr 0 818',
+            'exit-select tg_exit_L12_2_2.scr 1784 94',
+            'exit-select tg_exit_L12_3.scr 2187 1717',
+            'go 95 155', 'open', 'choose 1',
+            'trade-quote 107', 'trade-buy 107', 'status',
+            'save ' + str(checkpoint), 'quit', '',
+        ]
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l12_1', '--x', '37', '--y', '43',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p779l123'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate('\n'.join(lines), timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Exit point selected: script=tg_exit_L12_2_2.scr', history)
+        self.assertIn(
+            'Exit point selected: script=tg_exit_L12_3.scr '
+            'resource=levels\\pack\\l9_2_1\\bitmaps\\triggers\\'
+            'trigger_13.csx point=[2187, 1717]', history)
+        self.assertIn('target=L12_3 entry=L12_3_e_L12_2_2', history)
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P779_smith3 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).', history)
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=107 '
+            'ref=824 x1 for 37.', history)
+        self.assertIn('Wallets: Hero 1000->963; merchant 642->679.',
+                      history)
+        self.assertIn(
+            'nearest=L0.P779_smith3@95,155 distance=6', history)
+        self.assertIn(
+            'Refused: the live walker position is off the 12px '
+            'lattice; state unchanged', history)
+        self.assertFalse(checkpoint.exists())
 
     def test_walk_p300l4_l4_1_generated_anchor(self):
         # Walk arm for the custom-script P300 trader from the l4_1
