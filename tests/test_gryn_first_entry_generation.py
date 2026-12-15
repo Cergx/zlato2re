@@ -6109,6 +6109,66 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'merchant',
             'nearest=L0.P736_spelltraider2@159,193 distance=6')
 
+    def test_walk_p736l14_loopback_l14_2_generated(self):
+        # Loopback: l10_1 chain to L14_1, tg_exit_L14_2 (1468,0)
+        # into l14_2, return tg_exit_L14_1 (0,1843) via the exact
+        # admitted edge ('l14_2','tg_exit_L14_1.scr','l14_1') to
+        # entry L14_1_e_L14_2, then generated purchase at
+        # p736l14. The return entry lands the walker off the 12px
+        # lattice, so walk checkpoint save refuses with state
+        # unchanged (pinned; purchase lines still bind).
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'p736l14-loopback-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        lines = [
+            'exit-select tg_exit_RL_24.scr 2586 1974',
+            'exit-select tg_exit_RL_40.scr 923 0',
+            'exit-select tg_exit_L41.scr 1704 0',
+            'exit-select tg_exit_L14_1.scr 1946 1007',
+            'exit-select tg_exit_L14_2.scr 1468 0',
+            'exit-select tg_exit_L14_1.scr 0 1843',
+            'go 159 193', 'open', 'choose 1',
+            'trade-quote 69', 'trade-buy 69', 'status',
+            'save ' + str(checkpoint), 'quit', '',
+        ]
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l10_1', '--x', '210', '--y', '125',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p736l14'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate('\n'.join(lines), timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Exit point selected: script=tg_exit_L14_2.scr', history)
+        self.assertIn(
+            'Exit point selected: script=tg_exit_L14_1.scr '
+            'resource=levels\\pack\\l14_2\\bitmaps\\triggers\\'
+            'trigger_13.csx point=[0, 1843]', history)
+        self.assertIn('target=L14_1 entry=L14_1_e_L14_2', history)
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P736_spelltraider2 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).', history)
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=69 '
+            'ref=1583 x1 for 125.', history)
+        self.assertIn('Wallets: Hero 1000->875; merchant 642->767.',
+                      history)
+        self.assertIn(
+            'nearest=L0.P736_spelltraider2@159,193 distance=6', history)
+        self.assertIn(
+            'Refused: the live walker position is off the 12px '
+            'lattice; state unchanged', history)
+        self.assertFalse(checkpoint.exists())
+
     def test_walk_p526l14_l14_1_generated_chained(self):
         # The repeated P526 ID in l11_1_2 is a quest NPC, not this trader.
         self._walk_chain_run(
