@@ -21,7 +21,7 @@ SAVES = os.path.join(
     'Saves')
 sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
 
-from save_reader import SavError, load  # noqa: E402
+from save_reader import SavError, load, load_hero_root_pools  # noqa: E402
 
 
 def read_slot(n):
@@ -68,6 +68,15 @@ class TestSaveCorpus(unittest.TestCase):
     def test_appended_junk_raises_residue(self):
         with self.assertRaises(SavError):
             load(read_slot(1) + b'JUNK')
+
+    def test_hero_root_pools_match_live_observations(self):
+        # LIFE/EP/AP dwords after the 0x11c block: slot1 80/50/38
+        # (ENERGY 50, AP 38 match live HUD/drain), slot0/slot8 21/21/12.
+        for slot, expected in ((0, (21, 21, 12)), (1, (80, 50, 38)),
+                               (8, (21, 21, 12))):
+            (_magic, world), _recs = load(read_slot(slot))
+            self.assertEqual(load_hero_root_pools(world), expected,
+                             'slot%d' % slot)
 
     def test_every_slot_world_is_btscrn(self):
         for n in range(7):

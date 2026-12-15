@@ -221,6 +221,23 @@ def load_hero_root_state(world):
         struct.unpack_from('<i', body, HERO_ROOT_LIFE_OFFSET)[0])
 
 
+def load_hero_root_pools(world):
+    """Hero root LIFE/EP/AP pool dwords (actor+0x14fc/+0x1500/+0x1504).
+
+    The three dwords follow the 0x11c block consecutively, exactly
+    as in placed-actor child records (SavedChildActor). Verified on
+    slot0 (21/21/12), slot1 (80/50/38: ENERGY 50 and AP 38 match
+    live HUD/drain observations) and slot8 (21/21/12).
+    """
+    try:
+        _length, body = load_hero(world)
+    except struct.error as exc:
+        raise SavError('BT_HERO header is truncated') from exc
+    if HERO_ROOT_LIFE_OFFSET + 12 > len(body):
+        raise SavError('BT_HERO root pool fields are truncated')
+    return struct.unpack_from('<3i', body, HERO_ROOT_LIFE_OFFSET)
+
+
 class SavedWalletItem(NamedTuple):
     kind: int
     item_reference: int
