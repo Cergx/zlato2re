@@ -5,8 +5,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
-from replay.stat_training import (BANK_OFFSET, GATE_OFFSET, SPILL_OFFSET,
-                                  STAT_SETTERS, set_stat_target)
+from replay.stat_training import (BANK_OFFSET, GATE_OFFSET,
+                                  SCRIPT_PARAM_ORDER, SPILL_OFFSET,
+                                  STAT_SETTERS, apply_training_param,
+                                  set_stat_target)
 
 # Default LUCK-shaped calculator slots (offsets are the native fields):
 # base +0x68 = 10, own delta +0x184 = 2 (effective 12), spill +0x16c = 4.
@@ -28,6 +30,39 @@ def call(stat='LUCK', slots=None, **kw):
 
 def boom(key):
     raise AssertionError('reload must not be called')
+
+
+class TrainingParamDispatchTest(unittest.TestCase):
+    # FUN_140409d4 dispatch (decompiled 2026-12-15): exact name match,
+    # mode=1 setters, ENERGY/LIFE/REPUTATION handled outside slots.
+    def test_dispatch_order(self):
+        self.assertEqual(
+            SCRIPT_PARAM_ORDER,
+            ('ENERGY', 'LIFE', 'REPUTATION', 'STRENGTH', 'CONSTITUTION',
+             'DEXTERITY', 'LUCK', 'PERCEPTION', 'INTELLIGENCE', 'WISDOM'))
+
+    def test_stat_names_route_mode1_with_spill_anomaly(self):
+        out = apply_training_param('LUCK', 15, luck_slots(), key=7,
+                                   selected_key=7, cap=20)
+        self.assertTrue(out['handled'])
+        self.assertEqual(out['kind'], 'stat')
+        # mode-1 spill lands on +0x16c, NOT luck's own delta +0x184.
+        self.assertEqual(out['result'].slots[SPILL_OFFSET], 4 + 3)
+        self.assertEqual(out['result'].slots[0x184], 2)
+        s = apply_training_param('STRENGTH', 15,
+                                 {0x50: 10, 0x16c: 2}, key=7,
+                                 selected_key=7, cap=20)
+        self.assertEqual(s['result'].slots[0x16c], 2 + 3)
+
+    def test_actor_field_names_and_unknown(self):
+        for name in ('ENERGY', 'LIFE', 'REPUTATION'):
+            out = apply_training_param(name, 42, luck_slots(), key=7,
+                                       selected_key=7, cap=20)
+            self.assertTrue(out['handled'])
+            self.assertEqual(out['value'], 42)
+        miss = apply_training_param('MANA', 42, luck_slots(), key=7,
+                                    selected_key=7, cap=20)
+        self.assertFalse(miss['handled'])
 
 
 class StatTrainingTest(unittest.TestCase):

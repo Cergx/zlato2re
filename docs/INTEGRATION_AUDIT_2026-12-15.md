@@ -44,8 +44,8 @@ points `replay/input_play.py:12074` (Tk viewer) and
    presentation only; no targeting/round flow).
 4. **training**: FUN_1400aabc family ported (stat_training, mode-0
    unreachable in shipped image, mode-1 via dispatcher FUN_140409d4);
-   no executable consumer scoped (bonus block is in-memory only, not
-   persisted — a save-editor consumer would fabricate persistence).
+   dispatcher consumer ported 2026-12-15 (apply_training_param, FUN_140409d4 mode-1 slice);
+   progression-UI/save consumer still unscoped (bonus block in-memory only).
 
 Evidence: importer census this audit (grep, 2026-12-15); module headers in
 replay/pathfind.py, replay/los.py, replay/ai_arm.py, replay/combat_sim.py.

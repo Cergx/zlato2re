@@ -131,3 +131,37 @@ def set_stat_target(stat: Union[str, StatSetter],
     work[setter.delta_offset] = delta
     work[BANK_OFFSET] = bank
     return StatTrainingResult(True, reloaded, work)
+
+
+# Script-parameter dispatch order of FUN_140409d4 (decompiled
+# 2026-12-15; anonymous string VAs read in-image: LIFE @0x140917c8,
+# LUCK @0x140917ec, WISDOM @0x1409181c). The seven stat setters are
+# this module's scope; ENERGY/LIFE/REPUTATION branches write actor
+# fields outside the calculator slots (ENERGY direct +0x1500 store,
+# LIFE via the FUN_14019674 setter rule, REPUTATION via FUN_1400aa18)
+# and are reported handled without slot mutation here.
+SCRIPT_PARAM_ORDER = ('ENERGY', 'LIFE', 'REPUTATION', 'STRENGTH',
+                      'CONSTITUTION', 'DEXTERITY', 'LUCK', 'PERCEPTION',
+                      'INTELLIGENCE', 'WISDOM')
+
+
+def apply_training_param(name, value, slots, *, key, selected_key, cap,
+                         reload=None) -> dict:
+    """FUN_140409d4 contained slice for the seven stat setters.
+
+    Matches the script parameter name exactly (native strcmp chain);
+    stat names route to set_stat_target with mode=1 (the dispatcher's
+    only mode). ENERGY/LIFE/REPUTATION return handled=True with the
+    raw value (their native writes target actor fields outside the
+    calculator slot map). Unknown names are unhandled, mirroring the
+    native fall-through.
+    """
+    if name in STAT_SETTERS:
+        result = set_stat_target(name, slots, key=key,
+                                 selected_key=selected_key, cap=cap,
+                                 target=value, mode=1, reload=reload)
+        return {'handled': True, 'kind': 'stat', 'stat': name,
+                'result': result}
+    if name in ('ENERGY', 'LIFE', 'REPUTATION'):
+        return {'handled': True, 'kind': name.lower(), 'value': value}
+    return {'handled': False, 'kind': None}
