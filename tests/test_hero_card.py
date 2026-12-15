@@ -278,6 +278,41 @@ class EffectiveStatsTests(unittest.TestCase):
             effective_stats(stats, worn, template_rows_of=lambda ref: None,
                             status_records=status)[0], 12)
 
+    def test_saved_status_records_ignored_on_load(self):
+        # Native FUN_1401d84c load reads stale actor count x 0x14
+        # bytes (0 fresh) and discards the file count dword, so a
+        # saved status record never reaches the loaded actor
+        # (live proof: evidence/buff-record-sheet-load-drop-
+        # 20261215.json — sheet resist 25% and resave empty both
+        # variants). hero_card(save) must mirror that: inserting
+        # a brick_wall record (19,16,0x450,0x200,-1) into slot1
+        # changes neither totals nor derived resists.
+        import struct
+        from replay.save_editor import NativeSave
+        from replay import save_reader as sav
+        buf = open(str(resolve_host_path('authoritative_zlato2')
+                       / 'Saves' / 'slot1.sav'), 'rb').read()
+        ns = NativeSave(buf)
+        world = ns._world
+        body_start = ns._life_offset - sav.HERO_ROOT_LIFE_OFFSET
+        (clen,) = struct.unpack_from('<I', world, body_start - 4)
+        body = bytes(world[body_start:body_start + clen])
+        _recs, off = sav._walk_owner_groups(body)
+        count_pos = body_start + off + 8 + 128
+        self.assertEqual(struct.unpack_from('<i', world, count_pos)[0], 0)
+        struct.pack_into('<i', world, count_pos, 1)
+        world[count_pos + 4:count_pos + 4] = struct.pack(
+            '<5i', 19, 16, 0x450, 0x200, -1)
+        struct.pack_into('<I', world, body_start - 4, clen + 20)
+        crafted = hero_card(load_world(ns.rebuild())[1])
+        plain = card_of('slot1.sav')
+        self.assertEqual(crafted['effect_totals'],
+                         plain['effect_totals'])
+        self.assertEqual(crafted['derived_stats']['resist'],
+                         plain['derived_stats']['resist'])
+        self.assertEqual(crafted['derived_stats']['resist']['chopping'],
+                         25)
+
     def test_unmapped_effects_ignored(self):
         worn = ((16, 155, ((18, 6), (45, 8), (28, 7))),)
         self.assertEqual(effective_stats((1, 2, 3, 4, 5, 6, 7), worn,

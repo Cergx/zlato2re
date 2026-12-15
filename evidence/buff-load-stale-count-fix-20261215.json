@@ -1,0 +1,8 @@
+{
+  "title": "Mechanism resolved: native BT_HERO load discards file status count (FUN_1401d84c stale +0x14f4); port hero_card mirrors fresh-load",
+  "date": "2026-12-15",
+  "static_proof": "FUN_1401d84c ListingAt asm (srv_p3): stamps 4x0x20 reads, then MOV ESI,[ESI+0x14f4] (pre-load actor count), PUSH ESI; CALL FUN_1400126c (stream<<-stack-temp dword transfer, stack temp discarded by caller), ESI*=0x14, read ESI bytes into this+0x110c. Byte count never derives from file. FUN_1400126c body: vtable[0](&stack0x4,4) reversible transfer. FUN_1401e690 tail pushes only +0x2bb4/+0x2bb8 fields before d84c — +0x14f4 not set from file anywhere (FindDispRefs 0x14f4 census: writers are append/remove/tick paths in FUN_1401792c/798c/757c/8848, none in load chain).",
+  "live_proof": "evidence/buff-record-sheet-load-drop-20261215.json (sheet 25% both variants; in-game resave slot14 status_records []).",
+  "port_fix": "replay/hero_card.py save-load path now passes status_records=() (fresh-load mirror) with asm citation; load_hero_tail parser kept for structure. Explicit runtime lists unchanged (effect_totals/effective_stats params; test_status_records_application still pins them). Regression: test_saved_status_records_ignored_on_load (crafted slot1 record changes neither totals nor resists; chopping stays 25). Floors: test_hero_card 14->15. Shipped saves all have count 0, so corpus behavior unchanged.",
+  "verification": "test_hero_card 15/15 OK; test_bt_hero_tail 5/5 OK; test_scenario_demo 9/9 OK."
+}

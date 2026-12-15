@@ -33,8 +33,8 @@ from replay.save_info import current_date, is_combat_save, parse_bt_info, save_t
 from replay.item_stats import load_item_stats
 from replay.date_epoch import day_night
 from replay.effect_rows import ctx_effect_records, modifier_value
-from replay.save_reader import (load_hero_tail, load_hero_worn,
-                                load_hero_worn_mods, load_info_clock)
+from replay.save_reader import (load_hero_worn, load_hero_worn_mods,
+                                load_info_clock)
 from replay.xp_level import xp_to_level
 
 
@@ -559,10 +559,15 @@ def hero_card(world: bytes) -> dict:
         _hour, _minute = _clock[4], _clock[5]
     except Exception:
         _phase, _hour, _minute = 0.0, 0, 0
-    try:
-        _status = load_hero_tail(world).status_records
-    except Exception:
-        _status = ()
+    # Native save-load (FUN_1401d84c asm): record byte count =
+    # stale actor +0x14f4 x 0x14 (0 on fresh load); the file count
+    # dword is transferred to a stack temp and discarded. Saved
+    # status records therefore never reach the loaded actor
+    # (live: crafted record dropped, resave empty — evidence/
+    # buff-record-sheet-load-drop-20261215.json). The save viewer
+    # mirrors fresh-load semantics; explicit runtime status lists
+    # still flow through effect_totals/effective_stats params.
+    _status = ()
     totals = effect_totals(worn_mods, status_records=_status,
                            phase=_phase, hour=_hour, minute=_minute)
     effective = effective_stats(core['stats'], worn_mods,
