@@ -1,0 +1,8 @@
+{
+  "title": "input_play Player sites classified PORT_ONLY viewer execution (no flip; code already disclaims native parity)",
+  "date": "2026-12-16",
+  "findings": [
+    "replay/input_play.py Player sites (640 apply_keys, 663/12165 seed walks, 721 viewer start validation, 1104 viewer player, 12028-12211 self_check/compose smokes) are debug-viewer stepping mechanics. Site 721 explicitly errors 'rejected by the viewer void mask; native walkability is unknown'. self_check pins STEP geometry. Flipping these to native would break viewer self-checks without claiming native parity; left void-mask by design.",
+    "Native-consumer status summary: pathfind/los consumers (exact ports) native; ai_arm (blocker/matrix) native; walk_admission native (2026-12-16); travel.py handoffs native (2026-12-16); placed_terminal/placed_session execution still void STEP-lattice (rewrite scoped, evidence/terminal-native-boundary-20261216.json); input_play viewer PORT_ONLY void (this file)."
+  ]
+}
