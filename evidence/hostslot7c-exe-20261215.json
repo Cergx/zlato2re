@@ -1,0 +1,11 @@
+{
+  "title": "EXE-side +0x7c call sites: FUN_00411b64 (3-arg via DAT_0046d858) is a sync-shaped candidate; object identity unproven",
+  "date": "2026-12-15",
+  "sources": [
+    "Server: FUN_140312c0/FUN_140325fc call host-interface (DAT_14088e30) slot +0x7c with ONE arg inside SEF loaders - different object/slot, excluded",
+    "EXE (host_action_full): FindVirtCall 0x7c = 3 sites: FUN_004103c8 (1 string arg via DAT_00469d64, settings-gated), FUN_00414f04 via DAT_0046d830 (1 computed arg), FUN_00411b64 via DAT_0046d858 with THREE args (count, &DAT_00454840, &DAT_00454940)",
+    "DAT_0046d858: single WRITE xref from FUN_0042c870 (shutdown zeroing block DAT_0046d820..894 + FreeLibrary x2); it is a ServerAPI-struct field global (block base 0x46d820, field +0x38). Manager is struct field +0x10 (GetServerAPI store). FUN_00411b64 fills arrays at DAT_00454840/4940 from FUN_00412e90/12e6c reads before the call."
+  ],
+  "finding": "The manager sync slot (Server vtable+0x7c, FUN_1402c1fc) has zero in-module callers. EXE-side, exactly one +0x7c call matches the sync signature arity (key, outA, outB): FUN_00411b64 -> (*DAT_0046d858+0x7c)(count, out1, out2). BUT: (1) DAT_0046d858 is API-struct field +0x38, while GetServerAPI stores the manager at struct+0x10 - different field, so the object is not proven to be the manager; (2) arg1 semantics differ (EXE passes a count (short)uVar1; sync arg1 is an actor-table key index per asm [ebp+8]); (3) the sync signature from asm (ret $0xc) vs EXE call (3 pushes) matches arity only. Verdict: sync consumer identity remains OPEN - FUN_00411b64/DAT_0046d858+0x7c is the leading candidate but distinguishing it from a sibling ServerAPI-object method needs the EXE loader that fills DAT_0046d858 (single WRITE is the shutdown zeroing; the real fill site was not located in this pass).",
+  "status": "OPEN (narrowed): one arity-matching EXE candidate (FUN_00411b64 via DAT_0046d858+0x7c); object identity and arg1 semantics unproven"
+}
