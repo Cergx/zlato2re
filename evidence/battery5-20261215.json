@@ -1,0 +1,7 @@
+{
+  "title": "Battery#5 GREEN first parallel pass: 2225 tests OK exit=0 (--jobs=4, 730 s, carve-outs in tests/run_all.py serial-first set incl c413-c463 chain + c47x). Floors aligned to actuals during session (ai_arm 39, magic_cost 33, effect_rows 33, hero_card 13). Session additions since battery#4 verified in-battery: weapon_flags_word, dmg_record_appends, modifier_value+ctx filter, hero_card status consumption, summon_search_cell, SavedChildActor.name_id. Generation-hunt negatives (same day, runs/axegen-20261215): EXE FUN_004203c4 = map lookup helper (not registrar), FUN_00401aa0 = string->double parser, FUN_0042c870 = host shutdown cleanup (DAT_0046d830 zeroed there; provider allocation indirect), DAT_0046d830 GlobalDataRefs 65 refs all READ except cleanup WRITE — lazy weapon-template builder still unlocated (host slot+0x10 implementation via ServerAPI registration)",
+  "date": "2026-12-15",
+  "sources": "runs/test-battery/latest.log TOTAL 2225 OK exit=0; Ghidra host_action_full queries q22-q25 in runs/axegen-20261215",
+  "finding": "Parallel battery is now clean on first pass with carve-outs. Remaining known boundaries: Ilon generated-axe record (combat_sim flagged20), 0x100 hostile-Ilon scene capture, vk poller translation, FUN_14050dd0 already bound (filter ported as ctx_effect_records)",
+  "status": "GREEN (2225 tests)"
+}
