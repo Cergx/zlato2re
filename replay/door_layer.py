@@ -33,7 +33,8 @@ import struct
 from automation.host_paths import resolve_host_path
 from replay.lvl_reader import load_level
 from replay.pak_reader import Pak
-from replay.tile_grid import cell_blocked, load_cgrp, load_grid
+from replay.tile_grid import (cell_blocked, cell_layer_blocked, load_cgrp,
+                              load_grid)
 
 
 def _door_records(level: str) -> list[dict]:
@@ -94,6 +95,17 @@ class DoorLayer:
 
     def blocked(self, cx: int, cy: int) -> bool:
         if cell_blocked(self.grid, cx, cy):
+            return True
+        for rec in self.doors.values():
+            if not rec['state'] and (cx, cy) in rec['cg']:
+                return True
+        return False
+
+    def blocked1000(self, cx: int, cy: int) -> bool:
+        """Battle-reach layer (bits 0x1000): static MHDR high-nibble
+        bits plus closed-door CG cells (the native setter sets
+        0x100 and 0x1000 together on close, clears both on open)."""
+        if cell_layer_blocked(self.grid, cx, cy, 0x1000):
             return True
         for rec in self.doors.values():
             if not rec['state'] and (cx, cy) in rec['cg']:

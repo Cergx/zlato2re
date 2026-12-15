@@ -76,6 +76,18 @@ class DoorLayerTest(unittest.TestCase):
         finally:
             sr.PLAYER_W, sr.PLAYER_H = saved
 
+    def test_reach_blocked_by_closed_door(self):
+        # Battle-reach layer 0x1000: closed door_sklad blocks the
+        # reach line through CG cell (255,112); open clears it.
+        from replay.los import reach_clear
+        layer = DoorLayer('l1_3')
+        pg = [-1] * (348 * 348)
+        kw = dict(width=348, height=348, pass_grid=pg,
+                  blocked1000=layer.blocked1000)
+        self.assertFalse(reach_clear((252, 110), (258, 114), **kw))
+        layer.set_state('door_sklad', 1)
+        self.assertTrue(reach_clear((252, 110), (258, 114), **kw))
+
     def test_initial_open_param(self):
         layer = DoorLayer('l1_3', initial_open=('door_sklad',))
         self.assertTrue(layer.is_open('door_sklad'))

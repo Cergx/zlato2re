@@ -169,5 +169,40 @@ class LosAltTest(unittest.TestCase):
             **kw(footprint=[(0, 0)], pass_grid=[-1] * 400)))
 
 
+    def test_reach_clear_fb1c_semantics(self):
+        # FUN_1401245c/FUN_1400fb1c: intermediate cells only,
+        # occupancy -1/admitted passes, 0x1000 layer blocks.
+        from replay.los import reach_clear
+
+        def kw(**over):
+            base = dict(width=20, height=20, pass_grid=[-1] * 400,
+                        blocked1000=lambda x, y: False)
+            base.update(over)
+            return base
+
+        # clear in all quadrants
+        for p2 in [(16, 14), (4, 14), (16, 6), (4, 6), (10, 18), (10, 2)]:
+            self.assertTrue(reach_clear((10, 10), p2, **kw()), p2)
+        # endpoint excluded: blocked1000 at target does not matter
+        self.assertTrue(reach_clear(
+            (10, 10), (16, 14),
+            **kw(blocked1000=lambda x, y: (x, y) == (16, 14))))
+        # intermediate 0x1000 cell blocks (13,12) is on (10,10)->(16,14)
+        self.assertFalse(reach_clear(
+            (10, 10), (16, 14),
+            **kw(blocked1000=lambda x, y: (x, y) == (13, 12))))
+        # adjacency: |major| < 2 walks nothing
+        self.assertTrue(reach_clear(
+            (10, 10), (11, 10),
+            **kw(blocked1000=lambda x, y: True)))
+        # occupancy: foreign id blocks, admitted id passes
+        pg = [-1] * 400
+        pg[12 * 20 + 13] = 7
+        self.assertFalse(reach_clear((10, 10), (16, 14), **kw(pass_grid=pg)))
+        self.assertTrue(reach_clear(
+            (10, 10), (16, 14),
+            **kw(pass_grid=pg, blocked_id=7)))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

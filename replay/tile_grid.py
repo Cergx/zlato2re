@@ -58,19 +58,23 @@ def tile_at(grid: tuple[int, int, bytes], tx: int, ty: int) -> bytes:
     return payload[offset:offset + TILE_BYTES]
 
 
-def cell_blocked(grid: tuple[int, int, bytes], cx: int, cy: int) -> bool:
-    """Native static collision bit for cell (cx, cy) (2 cells/tile).
-
-    Blocked iff byte1 bit ((cy&1)*2 + (cx&1)) of the tile's first
-    sub-cell dword is set. Out-of-grid cells are blocked (the
-    native ffd4 bounds gate refuses them before the bit test).
-    """
+def cell_layer_blocked(grid: tuple[int, int, bytes], cx: int, cy: int,
+                       bits: int) -> bool:
+    """Native layer-bit test for cell (cx, cy): bit (bits << sub)
+    of the tile's first sub-cell dword (FUN_00426234 with caller
+    bits 0x100 = static/door-closed layer, 0x1000 = battle-reach
+    layer). Out-of-grid cells are blocked."""
     width, height, payload = grid
     if not (0 <= cx < 2 * width and 0 <= cy < 2 * height):
         return True
     tile = tile_at(grid, cx // 2, cy // 2)
     dword0 = struct.unpack_from('<I', tile, 0)[0]
-    return bool(dword0 & (0x100 << ((cy & 1) * 2 + (cx & 1))))
+    return bool(dword0 & (bits << ((cy & 1) * 2 + (cx & 1))))
+
+
+def cell_blocked(grid: tuple[int, int, bytes], cx: int, cy: int) -> bool:
+    """Native static collision bit (layer 0x100) for cell (cx, cy)."""
+    return cell_layer_blocked(grid, cx, cy, 0x100)
 
 
 def static_blocked_cells(level: str) -> frozenset:

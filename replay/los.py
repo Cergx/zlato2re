@@ -226,3 +226,77 @@ def los_clear_alt(p1, p2, *, width, height, pass_grid, collision,
             return False
         prev = acc
     return True
+
+
+def reach_clear(p1, p2, *, width, height, pass_grid, blocked1000,
+                blocked_id=-1):
+    """FUN_1401245c battle-reach predicate, exact port.
+
+    DDA line walk (same query-object layout: slope/counter/
+    accumulator) whose per-cell test is FUN_1400fb1c: occupancy
+    grid value must be -1 or == blocked_id AND the 0x1000 layer
+    bit clear at the cell (blocked1000(x, y) -> bool). Callers:
+    FUN_14034ae8 (resolver reach) and FUN_14034228. Constants
+    PE-verified: slope numerator 1.0f at 0x1408e190, round offset
+    f64 0.5 at 0x1408e188, accumulator seed 0.0 at 0x1408e194;
+    ROUND = trunc(v + 0.5) (x87 CW truncate, as in los_clear).
+
+    Endpoint semantics (all 8 branches): only intermediate cells
+    are tested (steps 1..|major|-1; |major| < 2 walks nothing and
+    returns True) — the target cell itself is the caller's
+    actor-at-cell check. Native fb1c has no bounds test; the port
+    fails closed (blocked) outside the grid, a caller-contract
+    divergence documented here.
+    """
+    dx = p2[0] - p1[0]
+    dy = p2[1] - p1[1]
+    # (major_x, acc_subtract, minor_subtract) per quadrant block;
+    # slope = (1.0f / major) * minor with SIGNED deltas (native
+    # operand order IC190/major*minor in f32).
+    if dx >= 0 and dy < 0:
+        if -dy < dx:
+            br = (True, False, False)
+        else:
+            br = (False, True, False)
+    elif dx < 0 and dy < 0:
+        if dx < dy:
+            br = (True, False, True)
+        else:
+            br = (False, False, True)
+    elif dx < 0:
+        if dx < -dy:
+            br = (True, True, False)
+        else:
+            br = (False, False, False)
+    else:
+        if dy < dx:
+            br = (True, False, False)
+        else:
+            br = (False, False, False)
+    major_x, acc_sub, minor_sub = br
+    major = dx if major_x else dy
+    minor = dy if major_x else dx
+    steps = abs(major) - 1
+    if steps < 1:
+        return True
+    slope = _f32(_f32(1.0 / _f32(float(major))) * _f32(float(minor)))
+    sign_major = 1 if major > 0 else -1
+    acc = _f32(0.0)
+    for k in range(1, steps + 1):
+        acc = _f32(acc - slope) if acc_sub else _f32(acc + slope)
+        if major_x:
+            cx = p1[0] + k * sign_major
+            v = (float(p1[1]) - acc) if minor_sub else (float(p1[1]) + acc)
+            cy = int(v + 0.5)
+        else:
+            cy = p1[1] + k * sign_major
+            v = (float(p1[0]) - acc) if minor_sub else (float(p1[0]) + acc)
+            cx = int(v + 0.5)
+        if not (0 <= cx < width and 0 <= cy < height):
+            return False
+        gv = pass_grid[cy * width + cx]
+        if gv != -1 and gv != blocked_id:
+            return False
+        if blocked1000(cx, cy):
+            return False
+    return True

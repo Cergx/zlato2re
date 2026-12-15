@@ -1,0 +1,11 @@
+{
+  "title": "FUN_1401245c battle-reach predicate ported (replay/los.reach_clear) + 0x1000 layer accessors; closed door blocks reach through CG cells",
+  "date": "2026-12-15",
+  "basis": "Full decompile (runs/altlayer-20261215/decomp-1245c.c): 4 quadrant blocks x 2 major-axis branches, slope (1.0f/major)*minor, ROUND=trunc(v+0.5) with PE constants 1.0f@1408e190 / f64 0.5@1408e188 / seed 0.0@1408e194. All branches test intermediate cells only (steps 1..|major|-1); per-cell test FUN_1400fb1c = occupancy DAT_14088dac in {-1, admitted} and 0x1000 bit clear. Callers FUN_14034ae8 (resolver reach) + FUN_14034228.",
+  "changes": "replay/los.py: reach_clear(p1,p2,*,width,height,pass_grid,blocked1000,blocked_id) with fail-closed OOB divergence documented (native fb1c has no bounds test). replay/tile_grid.py: cell_layer_blocked(grid,x,y,bits) generalizing the layer test (0x100 static, 0x1000 reach); cell_blocked delegates. replay/door_layer.py: blocked1000() = static 0x1000 bits + closed-door CG cells (setter sets/clears both bits together).",
+  "verification": "Synthetic fb1c semantics (all-quadrant clear, endpoint exclusion, adjacency no-walk, occupancy admitted/foreign) in test_los (16); door integration in test_door_layer (6): reach (252,110)->(258,114) False closed / True open through CG cell (255,112). Targeted run: test_los+test_door_layer+test_tile_grid+test_ai_arm = 68 OK, 5s. No full battery (targeted policy).",
+  "limits": [
+    "Branch accumulator signs transcribed from decompile text (no asm re-trace this pass; the 14d70/12d4c asm arbitration pattern applies if a fixture ever contradicts). No native fixture leg exists yet for 1245c specifically — synthetic tests pin the transcribed semantics, not native equality.",
+    "ai_arm binding not done: resolver reach (FUN_14034ae8) also includes actor-at-cell logic beyond the line predicate; binding needs occupancy/footprint inputs the battle model does not yet carry."
+  ]
+}
