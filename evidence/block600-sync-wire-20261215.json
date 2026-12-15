@@ -1,0 +1,10 @@
+{
+  "title": "Sync diff-buffer consumer bound: EXE FUN_00414f04 emits section 0x17 (count + idx/val/C triples) from 0x465c00/0x465d00",
+  "date": "2026-12-15",
+  "sources": [
+    "EXE FUN_00414f04 decompile (runs/syncbuf-20261215/decomp.txt lines 112-160)",
+    "Server FUN_1402c1fc sync export format (param_2=idx/val pairs, param_3=C values; ret=count*2 or 0x80 full)"
+  ],
+  "finding": "Post-sync emission in FUN_00414f04 (gated iVar1<0x1555): if sync return==0, section skipped; else byte-writer FUN_004133e0 emits marker 0x17, varint writer FUN_00412854 emits return count, then: full path (ret==0x80): 128 iterations emitting (short)outB[i] via 12854 and (byte)outA-word via 133e0; partial path (ret=even count): loop i<ret emitting (short)outB[i] always and (byte)outA[i-1] on odd i - the interleaved (index,value,C) triple stream matching the sync export layout (outA idx/val pairs at 0x465c00, outB C-values at 0x465d00). Return semantics: 0=no-diff, 0x80=full block, else 2*divergent-count. FUN_00414f04 is an EXE state-packet builder emitting numbered sections (0x18 sibling above, 0x17 diff here). Delta/bank persistence remains separate and open; sync transport is now bound end-to-end (Server manager slot -> EXE buffers -> section 0x17 wire emission).",
+  "status": "BOUND: sync diff transport end-to-end (manager slot + EXE section 0x17 emission)"
+}
