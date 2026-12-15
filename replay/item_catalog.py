@@ -142,6 +142,172 @@ def parse_tag4_item_record(data):
     }
 
 
+# --- Native FUN_0041e450 record layout (EXE .itm loader, axegen5-8) ---
+#
+# Sequence after the 8-byte tag/uid header (seek past uid): type, flags,
+# one header dword, three length-prefixed CP1251 strings (puppet path,
+# tech path, a_-prefixed path in file order), one tag dword, an optional
+# version-gated string, seven block dwords, two version-gated dwords,
+# an optional flags-gated string, seven group dwords, a type-switch
+# damage tail, then the embedded specials rows (count, then 20-byte
+# rows {id, amount, flags, reserved, extra}; the extra dword is stored
+# only when row flags carry 0x200, else -1). EOF-exactness is the
+# acceptance test: 1618.itm (Ilon's axe) and 103/120 sampled packaged
+# records parse to exact EOF; 502-class records fail closed.
+#
+# Version gates are empirical against the packaged files (version is
+# the leading tag dword, 4 in every observed file): the +0x60 string
+# is read only for version > 4, +0x28 for version > 2, +0x2c for
+# version > 3. The decompiled gate constants read one lower; the
+# packaged bytes are the authority (see evidence
+# ilon-template-boundary-20261215).
+
+_DAMAGE_TAIL_COUNTS = {
+    0: 6, 1: 6, 2: 6, 3: 6, 4: 6, 5: 6, 7: 6, 0xB: 6, 0xC: 6, 0xD: 6,
+    0xE: 6, 0x1C: 6, 6: 9, 8: 1, 9: 1, 10: 1,
+    0xF: 0, 0x10: 0, 0x11: 0, 0x12: 0, 0x17: 0, 0x18: 0, 0x19: 0, 0x1B: 0,
+    0x13: 2, 0x14: 2, 0x15: 1, 0x16: 2, 0x1A: 3,
+}
+
+
+def parse_native_item_record(data):
+    """Parse one .itm record in native FUN_0041e450 order (fail-closed).
+
+    Returns a dict with version/tag, uid, type, flags, the three
+    file-order strings, tag dword, block/group dword lists, the
+    type-switch damage tail, and embedded specials rows as
+    (id, amount, flags, reserved, extra) tuples. Raises
+    ItemTemplateError on truncation, unknown type, or EOF mismatch.
+    """
+    data = bytes(data)
+    pos = 0
+
+    def need(n):
+        if pos + n > len(data):
+            raise ItemTemplateError('truncated native item record')
+
+    def rd():
+        nonlocal pos
+        need(4)
+        value, = struct.unpack_from('<I', data, pos)
+        pos += 4
+        return value
+
+    def rstr(label):
+        nonlocal pos
+        size = rd()
+        need(size)
+        raw = data[pos:pos + size]
+        pos += size
+        try:
+            return raw.decode('cp1251')
+        except UnicodeDecodeError as exc:
+            raise ItemTemplateError(
+                'invalid CP1251 in %s' % label) from exc
+
+    if len(data) < 8:
+        raise ItemTemplateError('truncated native item header')
+    version, uid = struct.unpack_from('<2I', data, 0)
+    pos = 8
+    record_type = rd()
+    record_flags = rd()
+    header30 = rd()
+    names = [rstr('native item string 1'),
+             rstr('native item string 2'),
+             rstr('native item string 3')]
+    tag_dword = rd()
+    extra_string = rstr('version-gated string') if version > 4 else None
+    block = tuple(rd() for _ in range(7))
+    v28 = rd() if version > 2 else 0
+    v2c = rd() if version > 3 else -1
+    flag_string = None
+    if version > 4 and record_flags & 0x10:
+        flag_string = rstr('flags-gated string')
+    group = tuple(rd() for _ in range(7))
+    if record_type == 0x13 or record_type == 0x14:
+        # Native: version < 2 zeroes the two tail dwords without reading.
+        damage_tail = tuple(rd() for _ in range(2)) if version >= 2 else ()
+    elif record_type in _DAMAGE_TAIL_COUNTS:
+        damage_tail = tuple(rd() for _ in range(
+            _DAMAGE_TAIL_COUNTS[record_type]))
+    else:
+        raise ItemTemplateError(
+            'unknown native item type %d' % record_type)
+    spec_count = rd()
+    if spec_count > 4096:
+        raise ItemTemplateError('implausible specials count %d' % spec_count)
+    spec_rows = []
+    for _ in range(spec_count):
+        spec_id = rd()
+        amount = rd()
+        row_flags = rd()
+        reserved = rd()
+        extra = rd() if row_flags & 0x200 else -1
+        spec_rows.append((spec_id, amount, row_flags, reserved, extra))
+    if pos != len(data):
+        raise ItemTemplateError(
+            'native item record does not end at EOF (%d != %d)'
+            % (pos, len(data)))
+    return {
+        'version': version,
+        'uid': uid,
+        'type': record_type,
+        'flags': record_flags,
+        'header30': header30,
+        'puppet_path': names[0],
+        'tech_path': names[1],
+        'a_path': names[2],
+        'tag_dword': tag_dword,
+        'extra_string': extra_string,
+        'block': block,
+        'v28': v28,
+        'v2c': v2c,
+        'flag_string': flag_string,
+        'group': group,
+        'damage_tail': damage_tail,
+        'spec_rows': tuple(spec_rows),
+    }
+
+
+def damage_pairs(parsed):
+    """(melee, ranged, special) damage pairs from the damage tail.
+
+    FUN_140557d0 reads melee at record +0x7c/+0x80, ranged at
+    +0x84/+0x88, special at +0x8c/+0x90 (EXE offsets; the Server copy
+    shifts by +4). Types with fewer than six tail dwords yield None
+    for the missing pairs.
+    """
+    tail = parsed['damage_tail'] + (0,) * (6 - len(parsed['damage_tail']))
+    return ((tail[0], tail[1]), (tail[2], tail[3]), (tail[4], tail[5]))
+
+
+def parse_sdb_string_table(data):
+    """Decode one FUN_00408a00 string table (sdb\\items\\tech_names.sdb).
+
+    Format: optional b'SDB ' magic, then repeated records of a skipped
+    index dword, a length dword, and that many string bytes (XOR-0xAA
+    when the magic is absent). Returns the strings in index order.
+    """
+    data = bytes(data)
+    plain = data[:4] == b'SDB '
+    body = data[4:] if plain else data
+    out = []
+    pos = 0
+    while pos + 8 <= len(body):
+        _index, size = struct.unpack_from('<2I', body, pos)
+        pos += 8
+        if size > 0x2000 or pos + size > len(body):
+            raise ItemTemplateError('malformed sdb string table')
+        seg = body[pos:pos + size]
+        pos += size
+        if not plain:
+            seg = bytes(b ^ 0xAA for b in seg)
+        out.append(seg.decode('cp1251'))
+    if pos != len(body):
+        raise ItemTemplateError('sdb string table does not end at EOF')
+    return out
+
+
 def resolve_item_weight(items_pak, template_id):
     """Return the item's packaged weight in the native 0.1 kg unit.
 
