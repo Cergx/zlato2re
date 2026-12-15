@@ -1,0 +1,11 @@
+{
+  "title": "FUN_14007e20 holder hooks bound: vtable+0xc is return-0 stub; +0x10 feeds holder+0x40/44 only (NOT delta/bank slots)",
+  "date": "2026-12-15",
+  "sources": [
+    "DAT_14088dc4 writers census (full disassembly): 2 direct stores - zero at 0x1405cbb2, manager assign at 0x1405cd01 in GetServerAPI (alloc 0x6060, ctor FUN_1405cd78)",
+    "Manager vtable PTR_FUN_14092ea0 read from Server.dll image (pe_map): +0x00 14030aa8, +0x04 140351ec, +0x08 14035368, +0x0c 1403630c, +0x10 140289ec, +0x14 1405d1bc, +0x28 14033214, +0x2c 140334d8",
+    "srv_p3 decompiles: FUN_1403630c (5-byte return 0), FUN_140289ec (48B); asm of FUN_140289ec + FUN_14007e20 call sites (runs/holderhooks-20261215/)"
+  ],
+  "finding": "FUN_14007e20 (calculator slice reload) calls two manager-vtable hooks after copying the 284B row into holder+0x50: slot +0xc = FUN_1403630c, a 5-byte `xor eax,eax; ret` stub (no state); slot +0x10 = FUN_140289ec(out=holder+0x40): reads table=[manager+0x1cf4], entry=table[idx], copies [entry+0x214]->holder+0x40 and [entry+0x218]->holder+0x44, sets [entry+0x214]=-1, ret $8. Stack quirk verified in asm: 7e20 pushes only the out-pointer; the callee's second stack arg slot aliases the caller's saved ebx (manager this) and ret $8 rebalances via the epilogue pops (values dead after). Neither hook writes holder delta slots (+0x16c..0x184 SPILL/bonus) or bank (+0x194). CONCLUSION: delta/bank persistence is NOT fed by 7e20 hooks; holder extension [0x16c,0x198) remains runtime-only from this path - its save-side source (if any) is elsewhere (actor block thirds B/C remain candidates, B zeroed on load). The earlier PARTIAL BIND stands narrowed: bases+gate persist via 284B copy; hooks feed only the +0x40/+0x44 pair (template-ref cache fields preceding the slice).",
+  "status": "BOUND (negative for deltas): 7e20 hooks identified; delta/bank save-source remains unbound, now excluding the 7e20 hook path"
+}
