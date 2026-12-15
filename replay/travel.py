@@ -495,7 +495,8 @@ def exact_t38_handoff(levels_pak, edge, scripts_pak=None, persons_pak=None):
         raise ValueError('destination entry is unavailable or unexpected')
     from scene_render import PERSON_UNIT, Player
     player = Player(scene, entry.x * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
-                    entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
+                    entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2,
+                    native=True)
     if player.blocked(player.x, player.y):
         raise ValueError('destination entry is blocked for the supported actor')
     return {'scene': scene, 'player': player, 'domain': domain,
@@ -535,7 +536,8 @@ def exact_l32_l31_handoff(levels_pak, edge, scripts_pak=None,
         raise ValueError('destination entry is unavailable or unexpected')
     from scene_render import PERSON_UNIT, Player
     player = Player(scene, entry.x * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
-                    entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
+                    entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2,
+                    native=True)
     if player.blocked(player.x, player.y):
         raise ValueError('destination entry is blocked for the supported actor')
     level_key = 'levels\\lvl\\l3_1.lvl'
@@ -578,7 +580,8 @@ def exact_l31_l33_handoff(levels_pak, edge, scripts_pak=None,
         raise ValueError('destination entry is unavailable or unexpected')
     from scene_render import PERSON_UNIT, Player
     player = Player(scene, entry.x * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
-                    entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
+                    entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2,
+                    native=True)
     if player.blocked(player.x, player.y):
         raise ValueError('destination entry is blocked for the supported actor')
     level_key = 'levels\\lvl\\l3_3.lvl'

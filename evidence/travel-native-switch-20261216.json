@@ -1,0 +1,12 @@
+{
+  "title": "travel.py exact-edge handoff entries switched to native Player",
+  "date": "2026-12-16",
+  "changes": [
+    "Three exact-edge staging sites in replay/travel.py (L3_2_e_L3_1 (24,154), L3_1_e_L3_2 (194,64), L3_3_e_L3_1 (157,38)) now construct Player(native=True); entry-blocked refusal semantics unchanged.",
+    "Pre-flip census: all three entries admit under both void and native predicates."
+  ],
+  "verification": [
+    "test_c393_exact_edge 3 OK; test_c395_destination_context skipped by its gate (honest skip, unchanged)."
+  ],
+  "remaining": "placed_terminal/placed_session prepared-Player sites (~25) still void-mask; switch + checkpoint re-verification next."
+}
