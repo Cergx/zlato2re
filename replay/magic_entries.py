@@ -17,7 +17,9 @@ import re
 import struct
 
 from automation.host_paths import resolve_host_path
-from replay.effect_rows import dmg_factor_pct, physical_resist_gate_pct
+from replay.effect_rows import (dmg_factor_pct, immunity_factor_pct,
+                               immunity_resist_pct,
+                               physical_resist_gate_pct)
 from replay.magic_cost import (
     IDSPEC_CRUSHING_DMG, IDSPEC_ENERGY_CURRENT, IDSPEC_HACKING_DMG,
     IDSPEC_COLD_DMG, IDSPEC_DISPELL, IDSPEC_DMG_DRAW,
@@ -398,7 +400,9 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
                        target_status_count=None,
                        target_reload_ok=None, summon_pos=None,
                        summon_draw=None, resist_mod_result=None,
-                       resist_scale=None) -> dict:
+                       resist_scale=None, imm_resist_mod_result=None,
+                       imm_factor_mod_result=None,
+                       target_skills=None) -> dict:
     """Resolve one cast of a parsed entry through resolve_cast.
 
     Contained consumer join: entry cost fields -> affordability ->
@@ -443,8 +447,15 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
             return {'cast': False, 'reason': 'missing-factor-pct',
                     **base, **priced}
     elif special['idspec_id'] in IDSPEC_DMG_DRAW and factor_pct is None:
-        return {'cast': False, 'reason': 'missing-factor-pct',
-                **base, **priced}
+        # 0x24-0x29 factor getter-fed: FUN_1400d0a8-family percent
+        # over the explicit FUN_14007fb0(0x0d+k) result.
+        if (0x24 <= special['idspec_id'] <= 0x29
+                and imm_factor_mod_result is not None):
+            factor_pct = immunity_factor_pct(
+                None, special['idspec_id'] - 0x24, imm_factor_mod_result)
+        if factor_pct is None:
+            return {'cast': False, 'reason': 'missing-factor-pct',
+                    **base, **priced}
     # Trio resist percent getter-fed: FUN_1400ca4c percent times the
     # explicit _DAT_140922c0 scale (file 0.0f; no default assumed).
     if (special['idspec_id'] in _trio and resist_pct is None
@@ -457,6 +468,17 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
                       * resist_scale)
     # Ids 0/1/2 have no resist getter (global _DAT_140922dc = 0.0f
     # file value): no resist inputs required for them.
+    # 0x24-0x29 resist getter-fed: FUN_1400ccb8-family percent over
+    # the explicit FUN_14007fb0(0x2a+k) result; addon reads cb64(k)
+    # from target_skills.
+    if (0x24 <= special['idspec_id'] <= 0x29 and resist_pct is None
+            and imm_resist_mod_result is not None):
+        if target_skills is None:
+            return {'cast': False, 'reason': 'missing-target-skills',
+                    **base, **priced}
+        resist_pct = immunity_resist_pct(
+            target_skills, special['idspec_id'] - 0x24,
+            imm_resist_mod_result, addon=addon)
     _gate_ids = _trio + tuple(i for i in IDSPEC_DMG_DRAW
                               if i not in (IDSPEC_POISON_DMG,
                                            IDSPEC_COLD_DMG,

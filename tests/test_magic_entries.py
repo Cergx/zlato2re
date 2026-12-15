@@ -333,6 +333,41 @@ class MagicEntriesTest(unittest.TestCase):
         refused = resolve_entry_cast(e, **kw)
         self.assertEqual(refused['reason'], 'missing-summon-inputs')
 
+    def test_resolve_entry_cast_immunity_getter_fed(self):
+        # First-special id 0x24 (GODS_MAGIC_DMG) entry: factor via
+        # imm_factor_mod_result (d0a8 family), resist via
+        # imm_resist_mod_result (ccb8 family) + target_skills.
+        from replay.effect_rows import row_damage, tail_out_value
+        from replay.magic_cost import special_value, spell_scale
+        e = next(x for x in self.entries.values()
+                 if x['specials']
+                 and x['specials'][0]['idspec_id'] == 0x24)
+        s = e['specials'][0]
+        kw = dict(caster_ep=999, caster_ap=999, caster_life=80,
+                  caster_life_max=80, target_life=80, target_energy=50,
+                  intel=11, skill17=1, school_skill=0)
+        skills = [0] * 32
+        skills[0] = 5
+        amount = special_value(s['base_value'], s['k_value'],
+                               spell_scale(11, 1))
+        expected = tail_out_value(
+            0x24, row_damage(30, amount, s['flags'], 0, draw_rng=0),
+            draw_rng=0)
+        out = resolve_entry_cast(
+            e, imm_factor_mod_result=30.0, imm_resist_mod_result=40.0,
+            target_skills=skills, resist_draw=50, draw_rng=0, **kw)
+        self.assertTrue(out['cast'])
+        self.assertEqual(out['delta'], expected)
+        resisted = resolve_entry_cast(
+            e, imm_factor_mod_result=30.0, imm_resist_mod_result=40.0,
+            target_skills=skills, resist_draw=20, draw_rng=0, **kw)
+        self.assertTrue(resisted['cast'])
+        self.assertEqual(resisted['delta'], 0)
+        noskills = resolve_entry_cast(
+            e, imm_factor_mod_result=30.0, imm_resist_mod_result=40.0,
+            resist_draw=50, **kw)
+        self.assertEqual(noskills['reason'], 'missing-target-skills')
+
     def test_header_example_excluded(self):
         # The FORMAT example in the file header is commented out and
         # must not become a parsed entry.
