@@ -173,15 +173,16 @@ def simulate_battle(seed: int, max_rounds: int = 60,
             if life[tgt] <= 0:
                 alive[tgt] = False
                 # Native contract (FUN_14018350): the death branch
-                # (LIFE<1, mode!=0xe) transitions mode to 0xe and
-                # returns WITHOUT zeroing LIFE; zeroing happens on a
-                # later callback tick in the fallthrough block
-                # (actor+0x654!=0, provider DAT_14088e14 slot+8!=0,
-                # then lock +0xf58==0 or LIFE<1 -> LIFE:=0; asm
-                # 1401850f-14018564, evidence/death-life-
-                # normalization-20261215.json). This scripted sim has
-                # no reads in between, so zeroing at the death event
-                # matches the gated native outcome here.
+                # (LIFE<1 and kind actor+0x168 != 0xe) sets mode 0xe
+                # via vcall slot+0x34 and returns WITHOUT zeroing
+                # LIFE; zeroing happens on a later tick in the
+                # fallthrough block (actor+0x654!=0, provider
+                # DAT_14088e14 slot+8!=0, then lock +0xf58==0 or
+                # LIFE<1 -> LIFE:=0). Kind 0xe skips the death
+                # branch entirely (evidence/dur168-kind-field-
+                # 20261215.json). This scripted sim has no reads in
+                # between, so zeroing at the death event matches the
+                # gated native outcome here.
                 life[tgt] = 0
                 events.append({'round': rnd, 'death': tgt})
             if not alive['ilon']:
