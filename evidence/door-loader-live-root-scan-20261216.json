@@ -1,0 +1,11 @@
+{
+  "title": "Live descriptor-root scan: no single static root global (heap copies + code immediates only); door objects observed pre-init (zeroed) then initialized",
+  "date": "2026-12-16",
+  "method": "Disposable load slot7 L1_3 (runs/kelya-probe-20261216/probe3.py): repeated heap scans for (a) door vtable instances, (b) dwords pointing into Server descriptor region 0x1408f000-0x14090000 from outside it.",
+  "results": [
+    "Pointer candidates: .text immediates at 0x14020xxx (descriptor field-name string users, e.g. FUN_140204xx cluster) and numerous heap copies (0xaa/0xb3/0xcb… arenas, incl. 0x1408f208-targeted block stride ~0x10000) — descriptor records are copied/registered into heap structures at runtime; no single .data root global points at the static table. Root identification would need the registration write site with known global identity (chicken-and-egg, remains named residue).",
+    "Door objects caught pre-init in one scan iteration: two instances with vtable set but state/group/alt fields zeroed (ctor FUN_14024858 ran, init FUN_14023fb4 not yet applied) — lifecycle alloc->ctor->init confirmed live; earlier census (post-init) showed state1/grp9 + state0/grp8.",
+    "Population remains exactly 2 door objects across all scans/sessions."
+  ],
+  "status": "Loader root: bounded negative (live). Spawn chain + populations proven without it."
+}
