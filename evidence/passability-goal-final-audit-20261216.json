@@ -1,0 +1,25 @@
+{
+  "title": "Passability/route-equivalence goal: final audit summary",
+  "date": "2026-12-16",
+  "known_before": [
+    "Port had void-mask Player.blocked (layer.jpg), exact pathfind port (FUN_14010d38 twin, 7/7 RL_5 route buffers), MHDR/MDSC decoders, TDSC exits, BLK_DOOR census from Sept/Dec research."
+  ],
+  "established": [
+    "Source of static passability: MHDR column-major 0x100 bits (tile_grid.cell_blocked); BLK_CGRP exact composition; doors via Server setter FUN_14024228 (closed sets CG 0x100|0x1000 incl. static bits; open clears all), toggle cmd 0x14, SEF is_opened init (mainkelya open, sklad closed); live census exactly 2 door objects on L1_3 (grp9 open, grp8 closed), kelya1-3 status-quo (no objects); spawn chain SEF loader FUN_140312c0->FUN_140315f4->factory->ctor FUN_14024584.",
+    "Actor/segment separation: reach FUN_1401245c (asm-all-8) ported (los.reach_clear/reach_walk); blocker acquisition FUN_14034ae8 (ai_arm.acquire_blocker); matrix FUN_140197c8 (ai_arm.matrix_gate); resolver tail FUN_14034228 = geometry (sqrt stop-point).",
+    "Admission model corrected: collision on control cell (cand0) only; footprint cells vs occupancy only (pathfind._expand_round). Earlier 3x3-vs-collision reading was wrong and is superseded.",
+    "Walk-anchor divergence quantified: sprite-box footprint blocks 5/5 exercised entries natively; center-cell admission + native routes reach all 5 speakers (cell census + Player API)."
+  ],
+  "confirmed_by_original": [
+    "RL_5 live fixtures: exact-port pathfind byte-matches native route buffers (7/7); door CG bits live-probed (closed grp8 bits set, open grp9 cleared); SEF initial states from packaged data cross-checked live."
+  ],
+  "connected_to_port": [
+    "tile_grid.cell_blocked/layer (MHDR static), DoorLayer opt-in on Scene (setter polarity, toggle, SEF init), los.reach_clear/reach_walk, ai_arm.acquire_blocker/matrix_gate, Player(native=True) center-cell admission with cell-aligned steps; walk_admission + travel.py handoffs switched to native (targeted tests green: door_layer 8, c398 3, c413 1, c393_exact 3, movement 56). Full battery was green at integration point before consumer switches; targeted re-verification after switches."
+  ],
+  "remaining_residues": [
+    "placed_terminal/placed_session walk execution still void STEP-lattice: migration = lattice rewrite to PERSON_UNIT + checkpoint schema update (experimentally scoped: probe-flip alone breaks resume, reverted).",
+    "Descriptor loader root: 3-method bounded negative (static refs 0, wide immediates = string pool, live pointers = heap copies); registration uses computed addressing.",
+    "Trigger-time kelya door creation: census-closed (only SEF loader + save-load call factory), live-unexercised.",
+    "input_play viewer remains PORT_ONLY void by explicit design."
+  ]
+}
