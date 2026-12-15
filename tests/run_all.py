@@ -317,6 +317,7 @@ FLOORS = {
     'test_tribe_chunk.py': 3,
     'test_hstry_chunk.py': 3,
     'test_hero_chunk.py': 3,
+    'test_world_chunks.py': 2,
     'test_diary_meta.py': 4,
     'test_diary_groups.py': 7,
     'test_hero_templates.py': 4,
