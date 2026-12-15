@@ -6,7 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from replay.magic_entries import (MAGIC_ENTRY_OFFSETS, cast_costs,
-                                  load_magic_entries, resolve_entry_cast)
+                                  load_magic_entries, resolve_entry_cast,
+                                  to_runtime_float)
 
 
 class MagicEntriesTest(unittest.TestCase):
@@ -151,6 +152,14 @@ class MagicEntriesTest(unittest.TestCase):
         self.assertEqual(MAGIC_ENTRY_OFFSETS['base_ap'], 0x4CB0)
         self.assertEqual(MAGIC_ENTRY_OFFSETS['specials'], 0x4CC4)
         self.assertEqual(MAGIC_ENTRY_OFFSETS['specials_count'], 0x4CC8)
+
+    def test_runtime_float_conversion(self):
+        # FUN_00428cb8: FILD -> FMUL [0x484cc4]=0.01f -> FSTP.
+        self.assertEqual(to_runtime_float(100), 1.0)
+        self.assertEqual(to_runtime_float(0), 0.0)
+        self.assertAlmostEqual(to_runtime_float(65), 0.65, places=6)
+        wpn = self.entries['wpn_arrow']
+        self.assertEqual(to_runtime_float(wpn['speed_correcting']), 1.0)
 
     def test_header_example_excluded(self):
         # The FORMAT example in the file header is commented out and

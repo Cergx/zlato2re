@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import os
 import re
+import struct
 
 from automation.host_paths import resolve_host_path
 from replay.magic_cost import (
@@ -60,6 +61,18 @@ MAGIC_ENTRY_OFFSETS = {
     'specials': 0x4CC4,
     'specials_count': 0x4CC8,
 }
+
+# Loader float conversion (EXE FUN_00428cb8 @00429164/67, @91d8/db,
+# @91fa/fd): FILD scr_int -> FMUL float [0x00484cc4] -> FSTP into
+# +0x11c/+0x120/+0x124. The constant bytes 0a d7 23 3c are exactly
+# f32 0.01 (percent -> fraction), section-mapped read 2026-12-15.
+PERCENT_TO_FLOAT = 0.01
+
+
+def to_runtime_float(scr_int: int) -> float:
+    """Scr int percent -> runtime f32 (value * 0.01f, FUN_00428cb8)."""
+    return struct.unpack('<f', struct.pack('<f', scr_int * PERCENT_TO_FLOAT))[0]
+
 
 _ENTRY_RE = re.compile(r'magic:\s*"([^"]+)"\s*\{')
 _SPECIAL_RE = re.compile(r'special:\s*([A-Za-z_0-9]+)\s*\{([^}]*)\}')
