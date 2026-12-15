@@ -6595,6 +6595,39 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'seller wallet approximate (first generated 812 stack).',
             history2)
 
+    def test_walk_town_circuit_arrival_l1_3(self):
+        # Town circuit subset: fresh l1_1 anchor -> exit-select
+        # tg_exit_L1_2 (408,443) -> l1_2 -> exit-select
+        # tg_exit_L1_3 (3843,281) -> arrival on l1_3 at the
+        # packaged entry cell (8,324). Both edges are supported by
+        # the destination-level walk gate (l1_2/l1_3 in
+        # WALK_DESTINATIONS); no dialogue claim is pinned here
+        # (priest placements are interior/ambiguous-id from this
+        # entry and refuse with state unchanged).
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l1_1', '--x', '36', '--y', '60'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        script = '\n'.join([
+            'exit-select tg_exit_L1_2.scr 408 443',
+            'exit-select tg_exit_L1_3.scr 3843 281',
+            'go 152 34', 'open', 'status', 'quit', '',
+        ])
+        history, _ = proc.communicate(script, timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Exit point selected: script=tg_exit_L1_2.scr', history)
+        self.assertIn('target=L1_2 entry=L1_2_e_L1_1', history)
+        self.assertIn(
+            'Exit point selected: script=tg_exit_L1_3.scr', history)
+        self.assertIn('target=L1_3 entry=L1_3_e_L1_2', history)
+        self.assertIn('no cardinal route to L0.P741_priest1@152,34',
+                      history)
+        self.assertIn('state unchanged', history)
+        self.assertIn('cell=8,324 blocked=False nearest=none', history)
+
     def test_walk_p570_l1_2_2_generated_chained(self):
         # Marvia civil2 second placement (l1_2_2 (39,51)) via the
         # fresh l1_1 anchor through l1_2 and tg_exit_L1_2_2.
