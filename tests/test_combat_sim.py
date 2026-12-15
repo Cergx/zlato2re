@@ -169,6 +169,36 @@ class CombatSimTest(unittest.TestCase):
         self.assertEqual(result['ammo_left']['zem'],
                          ((922, 0), (922, 50), (922, 50), (922, 44)))
 
+    def test_demo_hero_ammo_worn_first_and_wallet_items(self):
+        # Viewer consumer: worn stacks precede backpack; SavedWallet
+        # .items and plain iterables both accepted; no owner -> ().
+        from types import SimpleNamespace
+
+        from replay.combat_sim import demo_hero_ammo
+        worn = ((10, 920, 7), (4, 702, 1))
+        backpack = ((10, 919, 50), (18, 812, 100), (10, 920, 3))
+        expected = ((920, 7), (919, 50), (920, 3))
+        self.assertEqual(
+            demo_hero_ammo(worn, SimpleNamespace(items=backpack)),
+            expected)
+        self.assertEqual(demo_hero_ammo(worn, backpack), expected)
+        self.assertEqual(demo_hero_ammo(None, None), ())
+        self.assertEqual(
+            demo_hero_ammo((), SimpleNamespace(items=())), ())
+
+    def test_demo_hero_ammo_flows_into_battle_spend(self):
+        # Consumer pin: derived stacks are spent by simulate_battle,
+        # worn stack first.
+        from types import SimpleNamespace
+
+        from replay.combat_sim import demo_hero_ammo
+        stacks = demo_hero_ammo(
+            ((10, 919, 2),), SimpleNamespace(items=((10, 920, 50),)))
+        result = simulate_battle(1, max_rounds=1, hero_ammo=stacks)
+        hero_events = [e for e in result['events'] if e.get('src') == 'hero']
+        self.assertTrue(hero_events and 'refused' not in hero_events[0])
+        self.assertEqual(result['ammo_left']['hero'][0], (919, 1))
+
     def test_zem_ammo_depletes_and_refuses(self):
         result = simulate_battle(1, zem_ammo=((924, 1),))
         zem_shots = [e for e in result['events'] if e.get('src') == 'zem']

@@ -3476,8 +3476,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # Model events/sfx resolution is pinned by tests; this only
         # consumes them in the viewer. Fail-soft throughout.
         try:
-            from replay.combat_sim import combat_sfx_keys, simulate_battle
-            result = simulate_battle(seed=1)
+            from replay.combat_sim import (
+                combat_sfx_keys, demo_hero_ammo, simulate_battle)
+            # Consumer wiring: when a save owner is loaded in the save
+            # browser, the demo hero fires its real arrow stacks
+            # (worn-first native spend order); otherwise the scripted
+            # default stacks apply. Damage model unchanged.
+            hero_ammo = demo_hero_ammo(state.get('saved_worn'),
+                                       state.get('saved_wallet'))
+            result = simulate_battle(
+                seed=1, hero_ammo=hero_ammo or ((919, 50), (920, 50)))
             try:
                 events = combat_sfx_keys(sounds_pak, result, {'hero': 'hero'})
             except NameError:

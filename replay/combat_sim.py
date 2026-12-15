@@ -95,6 +95,20 @@ def worn_first_ammo(worn, backpack, quiver):
     return tuple(stacks)
 
 
+def demo_hero_ammo(worn, wallet) -> tuple[tuple[int, int], ...]:
+    """Hero arrow stacks for the viewer demo battle from a loaded save.
+
+    ``worn`` is a load_hero_inventory worn tuple; ``wallet`` is the
+    SavedWallet (its ``.items`` are the backpack records) or a plain
+    iterable of the same records, or None when no save owner is
+    loaded. Native spend order (worn before backpack) via
+    worn_first_ammo. Empty when the hero carries no arrows; callers
+    fall back to the scripted default stacks.
+    """
+    backpack = getattr(wallet, 'items', wallet) or ()
+    return worn_first_ammo(worn or (), backpack, ARROW_UIDS)
+
+
 def simulate_battle(seed: int, max_rounds: int = 60,
                     hero_ammo: tuple[tuple[int, int], ...] = ((919, 50),
                                                               (920, 50)),
