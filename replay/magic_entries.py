@@ -21,7 +21,7 @@ from replay.effect_rows import dmg_factor_pct
 from replay.magic_cost import (
     IDSPEC_CRUSHING_DMG, IDSPEC_ENERGY_CURRENT, IDSPEC_HACKING_DMG,
     IDSPEC_DISPELL, IDSPEC_DMG_DRAW, IDSPEC_HEALTH_CURRENT,
-    IDSPEC_MAP_WALKER, IDSPEC_PRICKING_DMG,
+    IDSPEC_MAP_WALKER, IDSPEC_PRICKING_DMG, IDSPEC_SUMMON_TECH,
     IDSPEC_TRANSFER_ENERGY, IDSPEC_TRANSFER_HEALTH, SCHOOL_NAMES,
     SPECF_RESIST_GATE_BYPASS, SPECF_TIME_PERMANENT,
     SPECF_VALUE_CHANGE_ABSOLUTE, SPECF_VALUE_CHANGE_RELATIVE,
@@ -78,7 +78,8 @@ PORTED_IDSPEC_IDS = frozenset({
     IDSPEC_TRANSFER_HEALTH, IDSPEC_TRANSFER_ENERGY,
     IDSPEC_HACKING_DMG, IDSPEC_CRUSHING_DMG, IDSPEC_PRICKING_DMG,
     IDSPEC_HEALTH_CURRENT, IDSPEC_ENERGY_CURRENT,
-    IDSPEC_DISPELL, IDSPEC_MAP_WALKER}) | IDSPEC_DMG_DRAW
+    IDSPEC_DISPELL, IDSPEC_MAP_WALKER}) | IDSPEC_DMG_DRAW | frozenset(
+    IDSPEC_SUMMON_TECH)
 # SPECF registration FUN_0042016c (decomp-exe-42016c.txt): ten bits.
 SPECF_BITS = {
     'SPECF_TIME_PERMANENT': SPECF_TIME_PERMANENT,
@@ -394,7 +395,8 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
                        attacker_skill3=0, dmg_mod_result=None,
                        resist_pct=None, resist_draw=None,
                        target_status_count=None,
-                       target_reload_ok=None) -> dict:
+                       target_reload_ok=None, summon_pos=None,
+                       summon_draw=None) -> dict:
     """Resolve one cast of a parsed entry through resolve_cast.
 
     Contained consumer join: entry cost fields -> affordability ->
@@ -451,6 +453,10 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
             and target_status_count is None):
         return {'cast': False, 'reason': 'missing-target-status-count',
                 **base, **priced}
+    if special['idspec_id'] in IDSPEC_SUMMON_TECH:
+        if summon_pos is None or summon_draw is None:
+            return {'cast': False, 'reason': 'missing-summon-inputs',
+                    **base, **priced}
     amount = special_value(special['base_value'], special['k_value'],
                            spell_scale(intel, skill17))
     result = resolve_cast(
@@ -467,7 +473,8 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
         draw_rng=draw_rng, attacker_skill2=attacker_skill2,
         attacker_skill3=attacker_skill3, resist_pct=resist_pct,
         resist_draw=resist_draw, target_status_count=target_status_count,
-        target_reload_ok=target_reload_ok)
+        target_reload_ok=target_reload_ok, summon_pos=summon_pos,
+        summon_draw=summon_draw)
     if result is None:  # affordability re-check inside resolve_cast
         return {'cast': False, 'reason': 'unaffordable', **base, **priced}
     return {'cast': True, 'idspec': special['idspec'], **base, **result}

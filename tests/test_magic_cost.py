@@ -234,6 +234,27 @@ class ResolveCastTest(unittest.TestCase):
         self.assertTrue(out['map_walker'])
         self.assertEqual(out['target_life'], 80)
 
+    def test_summon_arm_duration_split(self):
+        # Case 0x4a-0x4d: duration=amount minutes split /1440,/60,%60
+        # (C trunc); tech string per id; spawn cell/draw explicit.
+        out = self.cast(idspec=0x4d, amount=1500,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        summon_pos=(10, 20), summon_draw=3)
+        self.assertEqual(out['delta'], 0)
+        self.assertEqual(out['summon']['tech'], 'SUMMONED_L0.M10_Violia')
+        self.assertEqual(out['summon']['pos'], (10, 20))
+        self.assertEqual(out['summon']['draw'], 3)
+        self.assertEqual(out['summon']['duration'],
+                         {'days': 1, 'hours': 1, 'minutes': 0})
+        neg = self.cast(idspec=0x4a, amount=-90,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        summon_pos=(0, 0), summon_draw=0)
+        self.assertEqual(neg['summon']['duration'],
+                         {'days': 0, 'hours': -1, 'minutes': -30})
+        with self.assertRaises(ValueError):
+            self.cast(idspec=0x4b, amount=10,
+                      flags=SPECF_VALUE_CHANGE_ABSOLUTE)
+
     def test_dmg_arm_requires_factor_pct(self):
         with self.assertRaises(ValueError):
             self.cast(idspec=0x21, amount=10,

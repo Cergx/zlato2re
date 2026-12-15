@@ -297,6 +297,24 @@ class MagicEntriesTest(unittest.TestCase):
             self.assertEqual(mout['idspec'], 'IDSPEC_MAP_WALKER')
             self.assertTrue(mout['map_walker'])
 
+    def test_resolve_entry_cast_summon(self):
+        # First-special SUMMON entry (fixed scr data): resolved cell
+        # + draw explicit; duration from scaled amount minutes.
+        e = next(x for x in self.entries.values()
+                 if x['specials']
+                 and x['specials'][0]['idspec'].startswith('IDSPEC_SUMMON'))
+        kw = dict(caster_ep=999, caster_ap=999, caster_life=80,
+                  caster_life_max=80, target_life=80, target_energy=50,
+                  intel=11, skill17=1, school_skill=0)
+        out = resolve_entry_cast(e, summon_pos=(5, 6), summon_draw=2, **kw)
+        self.assertTrue(out['cast'])
+        self.assertTrue(out['idspec'].startswith('IDSPEC_SUMMON'))
+        self.assertEqual(out['summon']['pos'], (5, 6))
+        self.assertEqual(out['summon']['draw'], 2)
+        self.assertEqual(out['delta'], 0)
+        refused = resolve_entry_cast(e, **kw)
+        self.assertEqual(refused['reason'], 'missing-summon-inputs')
+
     def test_header_example_excluded(self):
         # The FORMAT example in the file header is commented out and
         # must not become a parsed entry.

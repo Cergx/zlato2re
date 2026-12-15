@@ -91,6 +91,13 @@ IDSPEC_MAGIC_DMG_FIRST = 0x24
 IDSPEC_MAGIC_DMG_LAST = 0x29
 IDSPEC_DISPELL = 0x47
 IDSPEC_MAP_WALKER = 0x48
+#: SUMMON arms 0x4a-0x4d: spawn tech strings (Server .rdata).
+IDSPEC_SUMMON_TECH = {
+    0x4a: 'SUMMONED_L0.M59_Demishadow',
+    0x4b: 'SUMMONED_L0.M60_Beast',
+    0x4c: 'SUMMONED_L0.M32_Winged_Demon02',
+    0x4d: 'SUMMONED_L0.M10_Violia',
+}
 #: Shared-tail non-passthrough arms (FUN_1404f980 tail draw):
 #: ids 0/1/2 and 0x24-0x29. The 0x21-0x23 trio above passes the
 #: computed damage through unchanged instead.
@@ -135,7 +142,8 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
                  idspec, amount, flags, factor_pct=None, base_damage=0,
                  addon=False, draw_rng=None, attacker_skill2=0,
                  attacker_skill3=0, resist_pct=None, resist_draw=None,
-                 target_status_count=None, target_reload_ok=None):
+                 target_status_count=None, target_reload_ok=None,
+                 summon_pos=None, summon_draw=None):
     """Joined contained cast chain: costs -> debit -> one IDSpec arm.
 
     Costs come from spell_ep_cost/spell_ap_cost; an unaffordable
@@ -153,8 +161,9 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
     DMG trio (passthrough tail) and the shared-tail draw arms
     0/1/2 + 0x24-0x29 (resist pre-gate when flags&0x400 is clear,
     then row_damage, then the tail draw), 0x47 DISPELL (status
-    count reset + context reload outcome) and 0x48 MAP_WALKER
-    (global flag). Other IDSpec ids raise
+    count reset + context reload outcome), 0x48 MAP_WALKER
+    (global flag) and 0x4a-0x4d SUMMON (spawn request with
+    explicit resolved cell + draw). Other IDSpec ids raise
     ValueError (fail-closed; not ported here). Returns
     the post-cast pools plus ep_cost/ap_cost/delta.
     """
@@ -258,6 +267,25 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
         # state not modeled in the port).
         out['delta'] = 0
         out['map_walker'] = True
+    elif idspec in IDSPEC_SUMMON_TECH:
+        # Spawn at the FUN_1400fccc-resolved neighbour cell (the
+        # occupancy search stays caller territory); draw is the
+        # explicit FUN_140061e4(0,7) result; duration is the native
+        # param_4 (amount minutes) split /1440, /60, %60 with C
+        # trunc division. Spawn+log internals (FUN_1405241c) are
+        # recorded as a request, not modeled.
+        if summon_pos is None or summon_draw is None:
+            raise ValueError('SUMMON arm requires summon_pos and '
+                             'summon_draw')
+        sign = 1 if amount >= 0 else -1
+        days, rem = divmod(abs(amount), 0x5a0)
+        hours, minutes = divmod(rem, 0x3c)
+        out['delta'] = 0
+        out['summon'] = {
+            'tech': IDSPEC_SUMMON_TECH[idspec],
+            'pos': tuple(summon_pos), 'draw': summon_draw,
+            'duration': {'days': sign * days, 'hours': sign * hours,
+                         'minutes': sign * minutes}}
     else:
         raise ValueError('unsupported IDSpec arm for resolve_cast: %#x' % idspec)
     return out
