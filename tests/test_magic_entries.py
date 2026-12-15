@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
-from replay.magic_entries import (cast_costs, load_magic_entries,
-                                  resolve_entry_cast)
+from replay.magic_entries import (MAGIC_ENTRY_OFFSETS, cast_costs,
+                                  load_magic_entries, resolve_entry_cast)
 
 
 class MagicEntriesTest(unittest.TestCase):
@@ -138,6 +138,19 @@ class MagicEntriesTest(unittest.TestCase):
         self.assertEqual(none['reason'], 'needs-target')
         foe = resolve_entry_cast(e, target_kind='enemy', **kw)
         self.assertTrue(foe['cast'])
+
+    def test_runtime_struct_offsets(self):
+        # Loader offsets per EXE FUN_00428cb8 (evidence
+        # magic-cost-20261213.json): scr field -> template record.
+        self.assertEqual(MAGIC_ENTRY_OFFSETS['radius_damage'], 0x114)
+        self.assertEqual(MAGIC_ENTRY_OFFSETS['flags_packed'], 0x10C)
+        self.assertEqual(MAGIC_ENTRY_OFFSETS['type_flags'], 0x110)
+        self.assertEqual(MAGIC_ENTRY_OFFSETS['school'], 0x118)
+        self.assertEqual(MAGIC_ENTRY_OFFSETS['base_ep'], 0x4CB8)
+        self.assertEqual(MAGIC_ENTRY_OFFSETS['k_ep'], 0x4CBC)
+        self.assertEqual(MAGIC_ENTRY_OFFSETS['base_ap'], 0x4CB0)
+        self.assertEqual(MAGIC_ENTRY_OFFSETS['specials'], 0x4CC4)
+        self.assertEqual(MAGIC_ENTRY_OFFSETS['specials_count'], 0x4CC8)
 
     def test_header_example_excluded(self):
         # The FORMAT example in the file header is commented out and

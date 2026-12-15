@@ -37,6 +37,30 @@ SPECF_BITS = {
 }
 SCHOOL_IDS = {name: sid for sid, name in SCHOOL_NAMES.items()}
 
+# Runtime template-record offsets (EXE loader FUN_00428cb8 in
+# FUN_00428928; Server reads the same offsets — evidence
+# magic-cost-20261213.json). 'flags_packed' is the +0x10c bitfield
+# (enclosed_space bit0, aimed_cast 0x20, rt_mode/play_mode/
+# need_trace bits; bit3 feeds the FUN_1401a878 reach+5 rule, its
+# scr-field source is unbound).
+MAGIC_ENTRY_OFFSETS = {
+    'name': 0x00,
+    'time_apply': 0x108,
+    'flags_packed': 0x10C,
+    'type_flags': 0x110,
+    'radius_damage': 0x114,
+    'school': 0x118,
+    'speed_correcting': 0x11C,
+    'source_y': 0x120,
+    'destination_y': 0x124,
+    'base_ap': 0x4CB0,
+    'k_ap': 0x4CB4,
+    'base_ep': 0x4CB8,
+    'k_ep': 0x4CBC,
+    'specials': 0x4CC4,
+    'specials_count': 0x4CC8,
+}
+
 _ENTRY_RE = re.compile(r'magic:\s*"([^"]+)"\s*\{')
 _SPECIAL_RE = re.compile(r'special:\s*([A-Za-z_0-9]+)\s*\{([^}]*)\}')
 _FIELD_RE = re.compile(r'^([A-Za-z_0-9]+)\s+(.+?)\s*$')
