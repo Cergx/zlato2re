@@ -1,0 +1,10 @@
+{
+  "title": "Calculator holder slot persistence binding: bases+gate in BT_HERO 284B copy; deltas/bank in holder extension (persistence unbound)",
+  "date": "2026-12-15",
+  "sources": [
+    "srv_p3 headless CreateAndDump FUN_14007e20 / FUN_1401e424 / FUN_1401e690 / FUN_1401d84c / FUN_140222d0 (runs/block600-20261215/)",
+    "replay/stat_training.py STAT_SETTERS/SPILL_OFFSET/BANK_OFFSET/GATE_OFFSET; slot0/1/4 BT_HERO copy ground truth via replay/hero_chunk"
+  ],
+  "finding": "FUN_14007e20 (calculator slice reload) copies 0x47 dwords (284B) from the actor row (vtable+4 getter, actor+0xff0 in BT_HERO framing) into the calculator holder at this+0x50, then calls vtable+0xc/+0x10 hooks. So holder slots [0x50,0x16c) ARE the BT_HERO 284B copy verbatim. STAT_SETTERS bases (slots coords -0x50) map to copy dwords 0..6 in order STR/CON/DEX/PERC/INT/WIS/LUCK (copy+0x00..+0x18); ground truth: slot4 copy=(8,7,15,13,8,7,11) matches save_editor sheet_dword(0..6) and slot1=(8,11,20,13,9,7,11) with DEX20. GATE_OFFSET 0x78 = copy+0x28 persists. BUT delta slots (0x16c..0x184 = copy+0x11c..0x134) and SPILL/BANK (0x16c/0x194) lie in the holder extension BEYOND the 284B copy (copy is exactly 0x11c bytes): they are not in the copy, and the same byte offsets inside the 0x600 block are zero in slot1/slot4 saves (block also does not contain the copy). The 0x600 block: reader FUN_1401e424 reads it verbatim to actor+0x1510 then zeroes [0x200,0x400); writer FUN_1401e690 writes it verbatim; empirically A==B in slots 0-4 (B restored = A by some runtime path between load and save, candidate holder hooks - unbound). Delta/bank persistence remains UNBOUND: no located save field feeds holder+0x16c..0x198 on reload (7e20 copies only 284B + hooks). Consequence: save-side mode-0 training editor cannot persist bank/deltas yet; base-stat edits via copy dwords (save_editor set_sheet_dword) are the persisted surface (already shipped). FUN_1401d84c is the tail reader (4x32B + status records), not block-related.",
+  "status": "PARTIAL BIND: bases+gate persisted in 284B copy (ground-truthed); delta/bank persistence unbound - narrowed to holder-extension feed on reload"
+}
