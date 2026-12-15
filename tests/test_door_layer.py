@@ -93,6 +93,13 @@ class DoorLayerTest(unittest.TestCase):
         self.assertTrue(layer.is_open('door_sklad'))
         self.assertFalse(layer.is_open('door_kelya1'))
 
+    def test_sef_initial_states(self):
+        # SEF doors section: door_mainkelya is_opened 1 (starts
+        # open), door_sklad key absent (starts closed).
+        layer = DoorLayer('l1_3')
+        self.assertTrue(layer.is_open('door_mainkelya'))
+        self.assertFalse(layer.is_open('door_sklad'))
+
 
 if __name__ == '__main__':
     unittest.main()

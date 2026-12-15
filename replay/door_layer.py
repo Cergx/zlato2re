@@ -19,15 +19,17 @@ Native mechanism (proven 2026-12-15, evidence/door-collision-api-
 ALT_* (parameter-1 group, +0x36c in the door object) is resolved
 at init but not used by the setter; its runtime role is OPEN.
 
-Port model: DoorLayer(level) starts every door closed
-(state 0) — a modeling default: the native initial value comes
-from the parsed door record (source structure not yet joined to
-BLK_DOOR strings), so per-door initial state is an explicit
-constructor input, not a silent constant.
+Port model: DoorLayer(level) initializes state from the level
+SEF `doors:` section is_opened key when present (native
+descriptor field; l1_3 door_mainkelya=1, door_sklad absent=0);
+doors absent from SEF default closed (0), overridable via
+initial_open. Per-door values for doors without SEF records
+(l1_3 kelya1-3) remain a documented default.
 """
 from __future__ import annotations
 
 import os
+import re
 import struct
 
 from automation.host_paths import resolve_host_path
@@ -59,6 +61,32 @@ def _door_records(level: str) -> list[dict]:
     return records
 
 
+def _sef_door_opened(level: str) -> dict:
+    """Initial door states from the level .sef `doors:` section.
+
+    SEF door records carry literary_name_open/close, cells_name
+    and optionally is_opened (l1_3: door_mainkelya is_opened 1,
+    door_sklad has no key = 0). Doors absent from the section
+    (l1_3 kelya1-3) fall back to the closed default. Returns
+    {door_name: 0/1} for doors whose key is present."""
+    base = os.fspath(resolve_host_path('authoritative_zlato2')) + '\\Data'
+    pak = Pak(os.path.join(base, 'levels.pak'))
+    key = 'levels\\single\\%s\\%s.sef' % (level, level)
+    if key not in pak:
+        return {}
+    text = pak.read(key).decode('cp1251', 'replace')
+    start = text.find('doors:')
+    if start < 0:
+        return {}
+    section = text[start:]
+    out = {}
+    for m in re.finditer(r'name:\s*"([^"]+)"\s*\{([^}]*)\}', section):
+        hit = re.search(r'is_opened\s+(\d+)', m.group(2))
+        if hit:
+            out[m.group(1)] = int(hit.group(1))
+    return out
+
+
 class DoorLayer:
     """Static MHDR collision + per-door CG passage blocking."""
 
@@ -66,18 +94,23 @@ class DoorLayer:
         self.level = level
         self.grid = load_grid(level)
         self.groups = load_cgrp(level)
+        # Initial state: SEF is_opened when present (native
+        # descriptor field), explicit initial_open overrides,
+        # else closed (0). See _sef_door_opened.
+        sef_opened = _sef_door_opened(level)
         self.doors = {}
         for rec in _door_records(level):
             cg = rec['cg']
             if cg not in self.groups:
                 raise ValueError('door %s references missing CGRP %r'
                                  % (rec['door'], cg))
+            opened = sef_opened.get(rec['door'], 0)
             self.doors[rec['door']] = {
                 'cg': frozenset(self.groups[cg]),
                 'alt': frozenset(self.groups.get(rec['alt'], ())),
                 'open_trigger': rec['open'],
                 'close_trigger': rec['close'],
-                'state': 1 if rec['door'] in initial_open else 0,
+                'state': 1 if (opened or rec['door'] in initial_open) else 0,
             }
 
     def set_state(self, door: str, state: int) -> None:

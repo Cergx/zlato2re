@@ -1,0 +1,11 @@
+{
+  "title": "Door initial is_opened values extracted from SEF doors: section (door_mainkelya=1 open, door_sklad absent=closed); DoorLayer wired",
+  "date": "2026-12-15",
+  "source": "levels\\single\\l1_3\\l1_3.sef (levels.pak, 6964 bytes): trailing `doors:` section lists door_mainkelya (literary_name_open 21, cells_name door14, is_opened 1) and door_sklad (literary_name_open 23, cells_name door16, NO is_opened key). Text factory FUN_14024584 parses exactly these keys (literary_name_open/close, script_name, cells_name, is_opened->+0x24 state, is_inversed->+0x28) from such descriptors.",
+  "change": "replay/door_layer.py: _sef_door_opened(level) parses the SEF doors section (bounded structural regex over name blocks); DoorLayer initial state = SEF is_opened when present, else closed; initial_open=() overrides. Module docstring updated (default-closed modeling assumption replaced by SEF-sourced values where present).",
+  "verification": "tests/test_door_layer.py 7 OK incl. test_sef_initial_states (mainkelya open, sklad closed by default); test_scene_geometry 6 OK (scene builds unaffected). Targeted total 13 OK.",
+  "open": [
+    "door_kelya1/2/3 have no SEF doors records (section lists only 2 of 5 BLK_DOOR doors) — their descriptor source (TDSC static records? scripts?) and initial states remain default-closed assumptions.",
+    "is_inversed (+0x28) semantics vs setter polarity not traced; no l1_3 SEF door sets it."
+  ]
+}
