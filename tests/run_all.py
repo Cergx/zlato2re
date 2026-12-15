@@ -49,8 +49,9 @@ FLOORS = {
     'test_calc_gate.py': 18,
     'test_effect_rows.py': 33,
     'test_modifier_eval.py': 8,
-    'test_pathcost.py': 8,  # FUN_140025ac/25cc/27c4/029dc/02ae0 leaves
+    'test_pathcost.py': 9,  # floor aligned 2026-12-15: actual 9  # FUN_140025ac/25cc/27c4/029dc/02ae0 leaves
     'test_pathfind.py': 15,  # FUN_1400ff28/ffd4 + FUN_14010d38 twin (floor aligned 2026-12-15: actual 15)
+    'test_route_equivalence.py': 3,  # exact-port pathfind vs native RL_5 detour buffers (2026-12-15)
     'test_slice_inputs.py': 6,
     'test_physical_damage.py': 5,
     'test_cscript_dialogue_subset.py': 83,

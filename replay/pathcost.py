@@ -34,11 +34,11 @@ astar-ffd4/pathquery-ff28 dumps):
   `budget <= budget_g()` evaluated BEFORE the pop, i.e. in g-cost
   units (orthogonal step 10, diagonal 14), not expansion count.
 
-The ffd4 driver itself is NOT ported: its per-block frontier list
-comes from the DAT_14088e30 manager vtable (+0x48/+100 calls whose
-result list feeds the direction blocks), whose semantics are not yet
-bound. tick_override's path_ok therefore stays an explicit caller
-input; this module supplies the exact cost leaves for that port.
+The ffd4 driver IS ported in replay/pathfind.py (ff28 budget mode +
+10d38 dest mode, LOS smoothing via replay/los.py), arbitrated
+against the native RL_5 detour buffers in
+tests/test_route_equivalence.py. ai_arm's tick_override path_ok
+stays an explicit caller input (its consumer supplies the grid).
 """
 
 _ROUND_K = 0.375

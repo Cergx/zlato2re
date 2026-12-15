@@ -1,0 +1,17 @@
+{
+  "title": "Route-equivalence harness: exact-port pathfind reproduces all 7 native RL_5 detour buffers (FUN_14014d70 branch arbitrated)",
+  "date": "2026-12-15",
+  "method": "Reusable automatic comparison (tests/test_route_equivalence.py): for every captured native leg, run replay.pathfind.find_path_to_dest with MHDR-static collision (tile_grid.cell_blocked, no fixture terrain), per-leg captured occupancy snapshots as pass_grid (controlled id 1 admitted), 3x3 footprint, and LOS smoothing bound to replay.los predicates. Compare accepted/rejected and smoothed route vs native_route_buffer.",
+  "results": [
+    "Direct samples (slot1-rl5-terrain-routing, 4 legs in 4 quadrants): all accepted, found, smoothed endpoint = target.",
+    "Blocked-destination control (target (63,71) terrain-blocked): rejected (found=False, empty route) — matches native destination_preserved behavior.",
+    "Detour observations (slot1-rl5-terrain-detours, 7 legs incl. terrain-blocked ray, occupancy-driven, NE/SW/SE indirect, north reversal): FUN_14014d70 smoothing reproduces native_route_buffer EXACTLY on 7/7. FUN_14012d4c diverges on 5/7 (extra waypoints) and cannot smooth 2/7 (port raises fail-closed where native would spin) — ordinary hero movement in these captures uses the 14d70 branch (query flag this+0x4c==0).",
+    "Input equivalence is now separable from algorithm equivalence: same legs pass with MHDR-derived static terrain (no captured terrain fixture), so the static-bit input binding is proven on RL_5 patch + detour set; the algorithm port was already fixture-arbitrated (pathfind-port runs)."
+  ],
+  "limits": [
+    "Coverage is the RL_5 patch legs only (100x118 grid, 3x3 footprint, hero entity). Other footprints, battle-mode budget path (ff28 mode=1) acceptance vs native AP-budget refusals, and replanning mid-route are not covered by these fixtures.",
+    "Occupancy snapshots are STRONG_INFERENCE captures (actor cells + 3x3 footprints), not raw DAT_14088dac bytes.",
+    "ground_routes incumbent (bounded monotonic slices over fixture terrain) was NOT swapped: its contract raises differ from exact-port success on out-of-slice legs and 32 movement tests pin it; adoption is per-consumer."
+  ],
+  "verification": "python tests/test_route_equivalence.py: 3 tests OK in 0.4s. Probe matrix (both LOS branches x 7 legs) recorded in session output; los_clear column exact 7/7."
+}
