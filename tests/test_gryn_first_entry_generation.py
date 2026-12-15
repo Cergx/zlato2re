@@ -6253,9 +6253,9 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         # into l14_2, return tg_exit_L14_1 (0,1843) via the exact
         # admitted edge ('l14_2','tg_exit_L14_1.scr','l14_1') to
         # entry L14_1_e_L14_2, then generated purchase at
-        # p736l14. The return entry lands the walker off the 12px
-        # lattice, so walk checkpoint save refuses with state
-        # unchanged (pinned; purchase lines still bind).
+        # p736l14. The return entry centre is void-blocked but
+        # native-admissible, so the walker stays on the cell lattice
+        # and walk checkpoint save succeeds (purchase lines bind).
         out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
         out_dir.mkdir(parents=True, exist_ok=True)
         save_copy = out_dir / 'slot0-generated-copy.sav'
@@ -6303,10 +6303,8 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                       history)
         self.assertIn(
             'nearest=L0.P736_spelltraider2@159,193 distance=6', history)
-        self.assertIn(
-            'Refused: the live walker position is off the 12px '
-            'lattice; state unchanged', history)
-        self.assertFalse(checkpoint.exists())
+        self.assertIn('Saved', history)
+        self.assertTrue(checkpoint.exists())
 
     def test_walk_p526l14_l14_1_generated_chained(self):
         # The repeated P526 ID in l11_1_2 is a quest NPC, not this trader.
@@ -6403,9 +6401,9 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         # (2107,1455) via the exact admitted edge
         # ('l11_2','tg_exit_L11_1.scr','l11_1') to entry
         # L11_1_e_L11_2, then the same p707l11 purchase as the
-        # direct anchor pin. The return entry lands the walker
-        # off the 12px lattice, so walk checkpoint save refuses
-        # with state unchanged (pinned; purchase lines bind).
+        # direct anchor pin. The return entry centre is void-blocked
+        # but native-admissible, so the walker stays on the cell
+        # lattice and walk checkpoint save succeeds (purchase lines bind).
         out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
         out_dir.mkdir(parents=True, exist_ok=True)
         save_copy = out_dir / 'slot0-generated-copy.sav'
@@ -6446,11 +6444,9 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Wallets: Hero 1000->875; merchant 642->767.',
                       history)
         self.assertIn(
-            'nearest=L0.P707_spelltraider2@81,153 distance=6', history)
-        self.assertIn(
-            'Refused: the live walker position is off the 12px '
-            'lattice; state unchanged', history)
-        self.assertFalse(checkpoint.exists())
+            'nearest=L0.P707_spelltraider2@81,153 distance=4', history)
+        self.assertIn('Saved', history)
+        self.assertTrue(checkpoint.exists())
 
     def test_walk_p707l11_l11_1_generated_anchor(self):
         # Fresh-anchor walk arm into l11_1 (no tg_exit chain reaches it):
@@ -6916,9 +6912,9 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         # tg_exit_L1_3 (3843,281) -> arrival on l1_3 at the
         # packaged entry cell (8,324). Both edges are supported by
         # the destination-level walk gate (l1_2/l1_3 in
-        # WALK_DESTINATIONS); no dialogue claim is pinned here
-        # (priest placements are interior/ambiguous-id from this
-        # entry and refuse with state unchanged).
+        # WALK_DESTINATIONS). Under native admission the priest at
+        # (152,34) is reachable (void footprint segmented the route);
+        # arrival opens his page.
         proc = subprocess.Popen(
             [sys.executable, '-m', 'replay.placed_terminal',
              '--walk', '--level', 'l1_1', '--x', '36', '--y', '60'],
@@ -6938,10 +6934,10 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn(
             'Exit point selected: script=tg_exit_L1_3.scr', history)
         self.assertIn('target=L1_3 entry=L1_3_e_L1_2', history)
-        self.assertIn('no cardinal route to L0.P741_priest1@152,34',
-                      history)
-        self.assertIn('state unchanged', history)
-        self.assertIn('cell=8,324 blocked=False nearest=none', history)
+        self.assertIn('Arrived: speaker=L0.P741_priest1@152,34', history)
+        self.assertIn('Page 3791 (L0.P741_priest1)', history)
+        self.assertIn('cell=158,40 blocked=False '
+                      'nearest=L0.P741_priest1@152,34 distance=6', history)
 
     def test_walk_p570_l1_2_2_generated_chained(self):
         # Marvia civil2 second placement (l1_2_2 (39,51)) via the
@@ -6958,7 +6954,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'ref=413 x1 for 187.',
             'Wallets: Hero 1000->813; merchant 642->829.',
             'p570l122-walk-checkpoint.json', 813, 829, 221, 'merchant',
-            'nearest=L0.P570_Marvia_civil2@39,51 distance=5')
+            'nearest=L0.P570_Marvia_civil2@39,51 distance=6')
 
     def test_walk_p167_l53_generated_anchor(self):
         # Smith_Hermit (l53 (24,69)) at the fresh l53 anchor itself
@@ -6990,7 +6986,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'ref=413 x1 for 187.',
             'Wallets: Hero 1000->813; merchant 642->829.',
             'p74l221-walk-checkpoint.json', 813, 829, 222, 'merchant',
-            'nearest=L2_2.P74_Piven@134,58 distance=3',
+            'nearest=L2_2.P74_Piven@134,58 distance=6',
             choice='2')
 
     def test_walk_p724_l11_1_generated_anchor(self):
@@ -7005,7 +7001,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'ref=436 x1 for 562.',
             'Wallets: Hero 1000->438; merchant 642->1204.',
             'p724l11-walk-checkpoint.json', 438, 1204, 193, 'merchant',
-            'nearest=L0.P724_smith1@80,164 distance=4')
+            'nearest=L0.P724_smith1@80,164 distance=5')
 
     def test_walk_p777_l11_1_generated_anchor(self):
         # Sister1 inside the l11_1 fresh anchor.
@@ -7103,7 +7099,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'ref=261 x1 for 450.',
             'Wallets: Hero 1000->550; merchant 642->1092.',
             'p735l12-walk-checkpoint.json', 550, 1092, 164, 'merchant',
-            'nearest=L0.P735_weapontraider3@107,60 distance=6')
+            'nearest=L0.P735_weapontraider3@107,60 distance=2')
 
     def test_walk_p707l13_l13_1_generated_anchor(self):
         # l13_1 fresh anchor at packaged entry L13_1_e_L13_1_2 (34,33);
@@ -7231,8 +7227,8 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         # the exact admitted edge ('l5_2','tg_exit_L5_1.scr','l5_1')
         # to entry L5_1_e_L5_2, then the same p716l5 purchase as
         # the direct anchor pin. The return entry lands the walker
-        # off the 12px lattice, so walk checkpoint save refuses
-        # with state unchanged (pinned; purchase lines bind).
+        # on the cell lattice (native-admissible entry centre), so
+        # walk checkpoint save succeeds (pinned; purchase lines bind).
         out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
         out_dir.mkdir(parents=True, exist_ok=True)
         save_copy = out_dir / 'slot0-generated-copy.sav'
@@ -7274,10 +7270,8 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                       history)
         self.assertIn(
             'nearest=L0.P716_traider1@131,43 distance=6', history)
-        self.assertIn(
-            'Refused: the live walker position is off the 12px '
-            'lattice; state unchanged', history)
-        self.assertFalse(checkpoint.exists())
+        self.assertIn('Saved', history)
+        self.assertTrue(checkpoint.exists())
 
     def test_walk_p654l6_l6_1_generated_anchor(self):
         # l6_1 fresh anchor at packaged entry L6_1_e_L6_1_1 (167,29);
@@ -7501,7 +7495,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'ref=939 x1 for 175.',
             'Wallets: Hero 1000->825; merchant 642->817.',
             'p447l9-walk-checkpoint.json', 825, 817, 187, 'merchant',
-            'nearest=L9_2.P447_Trash_Trader@82,212 distance=6')
+            'nearest=L9_2.P447_Trash_Trader@82,212 distance=5')
 
     def test_walk_p472l10_l10_2_generated_chained(self):
         # Third l10_2 merchant over the l10_1 anchor edge.
@@ -7529,7 +7523,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'ref=413 x1 for 187.',
             'Wallets: Hero 1000->813; merchant 642->829.',
             'p517l13-walk-checkpoint.json', 813, 829, 184, 'merchant',
-            'nearest=L13_1.P517_Boat_Trader@81,46 distance=6')
+            'nearest=L13_1.P517_Boat_Trader@81,46 distance=4')
 
     def test_walk_p517l14_l14_2_generated_chained(self):
         # Second l14_2 merchant via the L14_1 chain plus L14_2 hop.
@@ -7649,8 +7643,8 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         # edge ('l12_2_2','tg_exit_L12_3.scr','l12_3') to entry
         # L12_3_e_L12_2_2, then the same p779l123 purchase as the
         # direct chained pin. The return entry lands the walker
-        # off the 12px lattice, so walk checkpoint save refuses
-        # with state unchanged (pinned; purchase lines bind).
+        # on the cell lattice (native-admissible entry centre), so
+        # walk checkpoint save succeeds (pinned; purchase lines bind).
         out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
         out_dir.mkdir(parents=True, exist_ok=True)
         save_copy = out_dir / 'slot0-generated-copy.sav'
@@ -7696,10 +7690,8 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
                       history)
         self.assertIn(
             'nearest=L0.P779_smith3@95,155 distance=6', history)
-        self.assertIn(
-            'Refused: the live walker position is off the 12px '
-            'lattice; state unchanged', history)
-        self.assertFalse(checkpoint.exists())
+        self.assertIn('Saved', history)
+        self.assertTrue(checkpoint.exists())
 
     def test_walk_p300l4_l4_1_generated_anchor(self):
         # Walk arm for the custom-script P300 trader from the l4_1
@@ -7753,7 +7745,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Hero owner=171 wallet=550', history2)
         self.assertIn('merchant owner=182 wallet=1092', history2)
         self.assertIn(
-            'nearest=L4_1.P300_Marvian_Trader@98,141 distance=4',
+            'nearest=L4_1.P300_Marvian_Trader@98,141 distance=5',
             history2)
 
     def test_walk_p662l4_l4_1_generated_anchor(self):
@@ -8180,7 +8172,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('revision=1 merchant=L50.P166_Varuh', history2)
         self.assertIn('Hero owner=171 wallet=438', history2)
         self.assertIn('merchant owner=192 wallet=1204', history2)
-        self.assertIn('nearest=L50.P166_Varuh@278,269 distance=3',
+        self.assertIn('nearest=L50.P166_Varuh@278,269 distance=2',
                       history2)
 
     def test_walk_p725_l10_1_1_generated(self):
@@ -8236,7 +8228,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Hero owner=171 wallet=963', history2)
         self.assertIn('merchant owner=172 wallet=679', history2)
         self.assertIn('nearest=L0.P725_weapontraider2@47,41 '
-                      'distance=5', history2)
+                      'distance=6', history2)
 
     def test_repeat_is_deterministic(self):
         first = generated_seller_records(
