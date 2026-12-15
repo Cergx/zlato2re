@@ -110,6 +110,37 @@ def _keys(value, expected, context):
             '%s has missing or unsupported fields' % context)
 
 
+_WALKER_KEYS = ('level', 'target', 'start', 'x', 'y', 'step')
+
+
+def _walker_lattice(walker):
+    """Walker coordinate lattice of a checkpoint document.
+
+    Legacy documents (no 'lattice' key) store px positions on the
+    historical 12px STEP lattice. New documents carry
+    lattice='cell' and store canonical cell px positions (steps of
+    PERSON_UNIT 12x9 from start). 'step' stays 12 (the x step) in
+    both representations. Returns None (legacy) or 'cell'.
+    """
+    extra = ('lattice',) if isinstance(walker, dict) \
+        and 'lattice' in walker else ()
+    _keys(walker, _WALKER_KEYS + extra, 'walker')
+    lattice = walker.get('lattice')
+    if lattice not in (None, 'cell'):
+        raise PlacedCheckpointError('walker lattice is unsupported')
+    return lattice
+
+
+def _walker_on_lattice(x, y, start, lattice):
+    if lattice == 'cell':
+        return (x - start[0]) % 12 == 0 and (y - start[1]) % 9 == 0
+    return (x - start[0]) % 12 == 0 and (y - start[1]) % 12 == 0
+
+
+def _walker_lattice_tail(lattice):
+    return {'lattice': 'cell'} if lattice == 'cell' else {}
+
+
 def resource_fingerprints(resource_blobs):
     if not isinstance(resource_blobs, dict) or not resource_blobs:
         raise PlacedCheckpointError('checkpoint resource identity must be non-empty')
@@ -990,7 +1021,7 @@ def _walk_trade_walker_block(walker):
     from replay.trade_snapshot import MERCHANT_REGISTRY
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('walk trade walker must be an object')
-    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    lattice = _walker_lattice(walker)
     targets = {(entry['level'], tuple(entry['position']))
                for entry in MERCHANT_REGISTRY.values()}
     if not isinstance(walker['level'], str) \
@@ -1005,10 +1036,10 @@ def _walk_trade_walker_block(walker):
     if _u32(walker['step'], 'walk trade walker step') != 12:
         raise PlacedCheckpointError('walk trade walker step must be 12')
     start = [int(walker['start'][0]), int(walker['start'][1])]
-    if ((x - start[0]) % 12 or (y - start[1]) % 12):
+    if not _walker_on_lattice(x, y, start, lattice):
         raise PlacedCheckpointError('walk trade walker is off the 12px lattice')
     return {'level': walker['level'], 'target': list(walker['target']),
-            'start': start, 'x': x, 'y': y, 'step': 12}
+            'start': start, 'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
 
 
 def _walk_trade_base_payload(document):
@@ -1306,7 +1337,7 @@ def encode_walker_owner_checkpoint(identity, committed, owner, walker,
 
 
 def _walker_block(walker):
-    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    lattice = _walker_lattice(walker)
     for key in ('x', 'y', 'step'):
         if not isinstance(walker[key], int) or isinstance(walker[key], bool):
             raise PlacedCheckpointError('walker %s is not an integer' % key)
@@ -1326,7 +1357,7 @@ def _walker_block(walker):
         raise PlacedCheckpointError('walker position is outside the supported range')
     return {'level': walker['level'], 'target': [int(v) for v in walker['target']],
             'start': [int(v) for v in walker['start']],
-            'x': walker['x'], 'y': walker['y'], 'step': 12}
+            'x': walker['x'], 'y': walker['y'], 'step': 12, **_walker_lattice_tail(lattice)}
 
 
 def decode_walker_owner_checkpoint(payload, expected_identity, resource_blobs,
@@ -2437,7 +2468,7 @@ FAREWELL_WALK_PROFILE = 'calculated-placed-farewell-walk-closed-progress-v1'
 def _farewell_walker_block(walker):
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('farewell walker must be an object')
-    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    lattice = _walker_lattice(walker)
     if (walker['level'] != 'l1_3'
             or list(walker['target']) != [284, 68]
             or not isinstance(walker['start'], (list, tuple))
@@ -2450,10 +2481,10 @@ def _farewell_walker_block(walker):
     if _u32(walker['step'], 'farewell walker step') != 12:
         raise PlacedCheckpointError('farewell walker step must be 12')
     start = [int(walker['start'][0]), int(walker['start'][1])]
-    if ((x - start[0]) % 12 or (y - start[1]) % 12):
+    if not _walker_on_lattice(x, y, start, lattice):
         raise PlacedCheckpointError('farewell walker is off the 12px lattice')
     return {'level': 'l1_3', 'target': [284, 68], 'start': start,
-            'x': x, 'y': y, 'step': 12}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
 
 
 def _farewell_base_payload(document):
@@ -2722,7 +2753,7 @@ def returned_commander_state(committed, owner, ledger):
 def _journey_walker_block(walker, destination=JOURNEY_WALK_DESTINATION):
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('journey walker must be an object')
-    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    lattice = _walker_lattice(walker)
     if (str(walker['level']).casefold() != destination['level']
             or list(walker['target']) != destination['target']
             or not isinstance(walker['start'], (list, tuple))
@@ -2735,18 +2766,18 @@ def _journey_walker_block(walker, destination=JOURNEY_WALK_DESTINATION):
     if _u32(walker['step'], 'journey walker step') != 12:
         raise PlacedCheckpointError('journey walker step must be 12')
     start = [int(walker['start'][0]), int(walker['start'][1])]
-    if ((x - start[0]) % 12 or (y - start[1]) % 12):
+    if not _walker_on_lattice(x, y, start, lattice):
         raise PlacedCheckpointError('journey walker is off the 12px lattice')
     return {'level': destination['level'],
             'target': list(destination['target']),
-            'start': start, 'x': x, 'y': y, 'step': 12}
+            'start': start, 'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
 
 
 def _returned_commander_walker_block(walker):
     if not isinstance(walker, dict):
         raise PlacedCheckpointError(
             'returned commander walker must be an object')
-    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    lattice = _walker_lattice(walker)
     if (str(walker['level']).casefold() != 'l10_1'
             or list(walker['target']) != [210, 125]
             or not isinstance(walker['start'], (list, tuple))
@@ -2762,7 +2793,7 @@ def _returned_commander_walker_block(walker):
             'returned commander walker step must be 12')
     return {'level': 'l10_1', 'target': [210, 125],
             'start': [int(walker['start'][0]), int(walker['start'][1])],
-            'x': x, 'y': y, 'step': 12}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
 
 
 def _journey_walk_origin_block(origin, point=FAREWELL_POINT):
@@ -2799,7 +2830,7 @@ RETURNED_JOURNEY_COMMITTED = dict(FAREWELL_COMMITTED,
 def _returned_journey_walker_block(walker):
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('returned journey walker must be an object')
-    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    lattice = _walker_lattice(walker)
     if (str(walker['level']).casefold() != 'l1_2'
             or list(walker['target']) != RETURNED_JOURNEY_DESTINATION['target']
             or not isinstance(walker['start'], (list, tuple))
@@ -2815,7 +2846,7 @@ def _returned_journey_walker_block(walker):
     return {'level': 'l1_2',
             'target': list(RETURNED_JOURNEY_DESTINATION['target']),
             'start': [int(walker['start'][0]), int(walker['start'][1])],
-            'x': x, 'y': y, 'step': 12}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
 
 
 def _returned_journey_identity_block(identity):
@@ -3234,7 +3265,7 @@ GUARDIAN_WALK_COMMITTED = dict(FAREWELL_COMMITTED,
 def _guardian_walker_block(walker):
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('guardian walker must be an object')
-    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    lattice = _walker_lattice(walker)
     if (str(walker['level']).casefold() != 'l1_1'
             or list(walker['target']) != GUARDIAN_WALK_DESTINATION['target']
             or not isinstance(walker['start'], (list, tuple))
@@ -3249,7 +3280,7 @@ def _guardian_walker_block(walker):
     start = [int(walker['start'][0]), int(walker['start'][1])]
     return {'level': 'l1_1',
             'target': list(GUARDIAN_WALK_DESTINATION['target']),
-            'start': start, 'x': x, 'y': y, 'step': 12}
+            'start': start, 'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
 
 
 def encode_guardian_walk_checkpoint(identity, committed, owner, walker, origin,
@@ -3403,7 +3434,7 @@ def _paid_l10_origin_block(origin):
 def _paid_l10_walker_block(walker):
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('paid walker must be an object')
-    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    lattice = _walker_lattice(walker)
     if (str(walker['level']).casefold() != 'l10_2'
             or not isinstance(walker['target'], (list, tuple))
             or len(walker['target']) != 2
@@ -3421,7 +3452,7 @@ def _paid_l10_walker_block(walker):
     return {'level': 'l10_2', 'target': [int(walker['target'][0]),
                                          int(walker['target'][1])],
             'start': [int(walker['start'][0]), int(walker['start'][1])],
-            'x': x, 'y': y, 'step': 12}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
 
 
 def _paid_l10_pair(owner, ledger):
@@ -3561,7 +3592,7 @@ def _l10_5_walker_block(walker):
     """The reached P551 visit may stop off the l10_1-origin 12px lattice."""
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('l10_5 walker must be an object')
-    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    lattice = _walker_lattice(walker)
     if (str(walker['level']).casefold() != 'l10_5'
             or list(walker['target']) != [90, 126]
             or not isinstance(walker['start'], (list, tuple))
@@ -3576,7 +3607,7 @@ def _l10_5_walker_block(walker):
         raise PlacedCheckpointError('l10_5 walker step must be 12')
     return {'level': 'l10_5', 'target': [90, 126],
             'start': [int(walker['start'][0]), int(walker['start'][1])],
-            'x': x, 'y': y, 'step': 12}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
 
 
 def _l10_5_owner(owner):
@@ -3768,7 +3799,7 @@ def _l21_2_origin_block(origin):
 def _l21_2_walker_block(walker):
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('l21_2 walker must be an object')
-    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    lattice = _walker_lattice(walker)
     if (str(walker['level']).casefold() != 'l21_2'
             or list(walker['target']) != [95, 338]
             or not isinstance(walker['start'], (list, tuple))
@@ -3783,7 +3814,7 @@ def _l21_2_walker_block(walker):
         raise PlacedCheckpointError('l21_2 walker step must be 12')
     return {'level': 'l21_2', 'target': [95, 338],
             'start': [int(walker['start'][0]), int(walker['start'][1])],
-            'x': x, 'y': y, 'step': 12}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
 
 
 def _l21_2_owner(owner):
@@ -3982,7 +4013,7 @@ def _cave_return_origin_block(origin):
 def _cave_return_walker_block(walker):
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('cave-return walker must be an object')
-    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    lattice = _walker_lattice(walker)
     if (str(walker['level']).casefold() != 'l10_1'
             or list(walker['target']) != [210, 125]
             or not isinstance(walker['start'], (list, tuple))
@@ -3997,7 +4028,7 @@ def _cave_return_walker_block(walker):
         raise PlacedCheckpointError('cave-return walker step must be 12')
     return {'level': 'l10_1', 'target': [210, 125],
             'start': [int(walker['start'][0]), int(walker['start'][1])],
-            'x': x, 'y': y, 'step': 12}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
 
 
 def _cave_return_owner(owner):
@@ -4212,7 +4243,7 @@ def _palace_cave_origin_block(origin):
 def _palace_cave_walker_block(walker):
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('palace cave walker must be an object')
-    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    lattice = _walker_lattice(walker)
     if (str(walker['level']).casefold() != 'l21_2'
             or list(walker['target']) != [325, 322]
             or not isinstance(walker['start'], (list, tuple))
@@ -4227,7 +4258,7 @@ def _palace_cave_walker_block(walker):
         raise PlacedCheckpointError('palace cave walker step must be 12')
     return {'level': 'l21_2', 'target': [325, 322],
             'start': [int(walker['start'][0]), int(walker['start'][1])],
-            'x': x, 'y': y, 'step': 12}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
 
 
 def encode_palace_cave_walk_checkpoint(identity, committed, owner, walker,
@@ -4386,7 +4417,7 @@ def _commander_close_identity_block(identity):
 def _commander_close_walker_block(walker):
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('commander close walker must be an object')
-    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    lattice = _walker_lattice(walker)
     if (str(walker['level']).casefold() != 'l10_1'
             or list(walker['target']) != [14, 142]
             or list(walker['start']) != COMMANDER_CLOSE_WALKER['start']
@@ -5295,7 +5326,7 @@ def _l33_p333_identity_block(identity):
 def _l33_p333_walker_block(walker):
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('schema28 walker must be an object')
-    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    lattice = _walker_lattice(walker)
     if (str(walker['level']).casefold() != 'l3_3'
             or list(walker['target']) != [173, 152]
             or list(walker['start']) != L33_P333_WALKER['start']
