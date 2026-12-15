@@ -1,0 +1,21 @@
+{
+  "title": "Door open/close semantics SOLVED: Server setter FUN_14024228 (state 0 = closed sets CG bits 0x100|0x1000; toggle command 0x14); ported as replay/door_layer.py",
+  "date": "2026-12-15",
+  "trace": [
+    "EXE builder registers CGRP groups by name (FUN_0040358c -> +0x3d5bc) and stores (x,y) pair arrays (+0x3cd60/+0x3cd5c); BLK_DOOR field4 (CG_*) / field5 (ALT_*) names join via door records (loader field order proven Sept).",
+    "Level vtable 0x484a00: +0x64 test(bits), +0x68 set(bits), +0x6c clear(bits), +0x74 apply_group_clear(idx,bits) @0x4263d0, +0x78 apply_group_set(idx,bits) @0x426430 (asm-verified; decompiler +0x6c/+0x68 confusion resolved by raw byte FF 50 68).",
+    "Server door object (+0x24 state, +0x368 CG group idx, +0x36c second group idx, +0x370): init FUN_14023fb4 resolves group name (string at +0x264) via level slot+0x18 into +0x368, FUN_14028a20(world,...) into +0x36c, then applies current state. Ctor FUN_140242f4 reads initial state from the door record int field into +0x24.",
+    "Setter FUN_14024228(this,state): state==0 -> apply_group_set(+0x368, 0x100) and apply_group_set(+0x368, 0x1000); else apply_group_clear both. 0x100 is the layer ffd4 tests, so CLOSED (state 0) blocks passage; OPEN clears. 0x1000 (byte1 high nibble) is a second layer bit set/cleared together (consumer not yet identified).",
+    "Toggle: host command dispatcher FUN_1401f48c arm 0x14 looks up the door object (FUN_14024080 gate) and calls setter with flipped state. A third setter caller exists at 0x14041ca6 (uncreated region; not decompiled this pass).",
+    "Client side: GetClientAPI copies host+0xa4 (level obj) to DAT_12110f3c, but no Client +0x74/+0x78 call on that global exists (GlobalDataRefs census; EF_DOOR parser FUN_12038d94 uses only resource slots) — door collision state is Server-owned, Client renders door graphics separately."
+  ],
+  "port": "replay/door_layer.DoorLayer(level, initial_open=()): doors from BLK_DOOR (cg/alt fields added to door_triggers.load_doors), CG cells blocked while state==0, toggle()/set_state() mirror native polarity. ALT group resolved but not applied (role open: stored at +0x36c, unused by setter). Initial state default closed is a modeling choice — native takes it from the parsed door record whose source structure is not yet joined to BLK_DOOR strings.",
+  "verification": "tests/test_door_layer.py (4): warehouse separation — route interior (253,103) -> outside (262,110) NOT found closed, found open through CG cells (exact-port find_path_to_dest on full 348x348 l1_3 grid with DoorLayer.blocked); toggle flips passage cell (255,112). Flood-fill census agrees (closed component 13401 excludes outside; open 14096 includes it + 7 CG cells). test_door_triggers 5 OK after additive fields. No full battery (targeted policy).",
+  "open": [
+    "ALT_* group role (+0x36c): renderer footprint? second collision state? Client EF_DOOR consumers of object +0x424 (slot+0x18 lookup Sept) not traced to a collision effect.",
+    "0x1000 layer consumer (which test passes bits=0x1000?).",
+    "Initial per-door state source record (ctor FUN_14001214/129c field reader -> BLK_DOOR/TDSC join).",
+    "Third setter caller at 0x14041ca6 context (script door command?).",
+    "Trigger firing (TDSC zones -> command 0x14 dispatch) timing vs hero position — viewer walking integration."
+  ]
+}

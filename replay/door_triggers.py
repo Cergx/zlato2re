@@ -33,8 +33,13 @@ def load_doors(level: str) -> list[dict]:
             (length,) = struct.unpack_from('<I', data, offset)
             strings.append(data[offset + 4:offset + 4 + length].decode())
             offset += 4 + length
+        # Field order proven by the EXE BLK_DOOR loader
+        # (evidence/native-door-loader-field-order-20260915.json):
+        # key, open TDSC, close TDSC, CGRP group, parameter-1
+        # group (ALT_*), static name.
         doors.append({'door': strings[0], 'open': strings[1],
-                      'close': strings[2]})
+                      'close': strings[2], 'cg': strings[3],
+                      'alt': strings[4], 'static': strings[5]})
     import tempfile
     out = tempfile.mktemp(suffix='.png')
     try:
