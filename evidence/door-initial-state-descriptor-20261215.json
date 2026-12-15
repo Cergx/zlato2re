@@ -1,0 +1,11 @@
+{
+  "title": "Door initial state comes from typed descriptor field is_opened (ctor FUN_140242f4 cursor reads); per-door values for L1_3 not yet extracted",
+  "date": "2026-12-15",
+  "findings": [
+    "Ctor FUN_140242f4 has no direct callers (single DATA ref at 0x1408f6cc in a Server descriptor table): door objects are created through the class-descriptor factory, reading fields via cursor FUN_14001214 (string) / FUN_1400129c (int) in order [str, int, int, str, str, int->state(+0x24), int], then init FUN_14023fb4 resolves groups and applies state.",
+    "The descriptor table region (Server .rdata ~0x1408f6f4) carries the door type's field names: bOpenDoor, bStateDoor, is_inversed, is_opened, literary_name_close, literary_name_open — the record source is a typed descriptor instance (not raw BLK_DOOR strings), and the state int maps to is_opened (with is_inversed presumably flipping interpretation in the setter path; polarity of the +0x24 read vs is_opened not yet traced).",
+    "Setter polarity proven separately: +0x24==0 -> apply_group_set (blocked/closed), nonzero -> clear (open). If the int read is is_opened verbatim, descriptors with is_opened=0 spawn closed.",
+    "Port status: DoorLayer default closed (state 0) with initial_open=() override remains a documented modeling assumption. Extracting per-door is_opened values needs the descriptor-instance table parse (factory FUN_14024584 is the second init caller in the same table region)."
+  ],
+  "status": "Source mechanism PROVEN (descriptor is_opened); per-door values OPEN with exact next step."
+}
