@@ -292,6 +292,7 @@ FLOORS = {
     'test_rest_advance.py': 5,
     'test_item_stats.py': 7,
     'test_item_generation_parse.py': 5,  # native .itm/sdb parse (Ilon axe idx1618)
+    'test_native_rng.py': 5,  # MSVC rand/FUN_140061e4 truncation semantics
     'test_los.py': 15,  # LOS predicates scoped port; floor added 2026-12-15 (was missing)
     'test_weapon_code.py': 14,  # weapon code contained port; floor added 2026-12-15 (was missing)
     'test_tanner_trade_path.py': 3,
