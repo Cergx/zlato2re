@@ -394,6 +394,47 @@ class TestPresentation(unittest.TestCase):
         self.assertNotEqual(self.presentation.frame().tobytes(),
                             north_frame.tobytes())
 
+    def test_idle_cycle_fun_transition(self):
+        # FUN_1207dc60 idle cycle: wrap increments the loop counter;
+        # past 3 loops a passing <0.7 roll switches stay -> fun
+        # (sticky, counter reset); missing roll refuses.
+        pace = self.presentation.geometry(ANIM_IDLE)['duration_ms']
+        cols = self.presentation.geometry(ANIM_IDLE)['cols']
+        tick = 1000
+        self.presentation.update(False, False, 1, tick)
+
+        def step(roll=None):
+            nonlocal tick
+            tick += pace + 1
+            return self.presentation.update(False, False, 1, tick,
+                                            idle_roll=roll)
+
+        for _ in range(3 * cols):  # 3 wraps, no roll needed yet
+            self.assertTrue(step())
+        self.assertEqual(self.presentation.state()['idle_loops'], 3)
+        for _ in range(cols - 1):
+            step()
+        with self.assertRaises(Exception):
+            step()  # 4th wrap: roll required, none passed
+        # The refused wrap still advanced the frame/counter in this
+        # port; supply a failing roll on the next wrap: stays on
+        # tb_stay, counter keeps counting.
+        for _ in range(cols):
+            step(roll=0.9)
+        self.assertEqual(self.presentation.state()['anim'], ANIM_IDLE)
+        for _ in range(cols):
+            step(roll=0.5)
+        state = self.presentation.state()
+        self.assertEqual(state['anim'], 'tb_fun')
+        self.assertTrue(state['fun_active'])
+        self.assertEqual(state['idle_loops'], 0)
+        self.assertEqual(state['col'], 0)
+        # Moving clears the cycle; return-to-idle restarts at stay.
+        self.presentation.update(True, False, 18, tick + 1000)
+        self.assertFalse(self.presentation.state()['fun_active'])
+        self.presentation.update(False, False, 1, tick + 2000)
+        self.assertEqual(self.presentation.state()['anim'], ANIM_IDLE)
+
     def test_frozen_producer_is_detectable(self):
         """Unit mirror of the viewer ablation: a frozen producer stops moving."""
         self.presentation.update(True, False, 10, 7000)

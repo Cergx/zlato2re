@@ -59,11 +59,15 @@ What is explicitly PORT_ONLY (asserted nowhere as native)
   last advance STRICTLY exceeds the slot's duration field (record +8,
   copied to anim slot +0x18 by FUN_1207db14), then stamps last=now --
   the remainder is DISCARDED, not carried (FUN_1207dc60 steps the
-  frame counter and wraps slots). The idle slot cycle (stay -> fun
-  after >3 loops on a 70% roll; hits slot via the +0x1cc flag) and
-  the movement-tick direction-row mapping remain open; the row here
-  stays the PORT_ONLY bucket above (the idle tick's rect row is the
-  constant 3, FUN_1207dc60 y0 = h*3).
+  frame counter and wraps slots). The idle slot cycle is ported:
+  at wrap the loop counter increments; past 3, the explicit
+  idle_roll (< 0.7, FUN_12004880) switches stay -> fun (sticky,
+  counter reset) -- return-to-idle after movement restarts at
+  stay (native slot persistence unlocated; hits slot via the
+  +0x1cc flag not modeled). The movement-tick direction-row
+  mapping remains open; the row here stays the PORT_ONLY bucket
+  above (the idle tick's rect row is the constant 3, FUN_1207dc60
+  y0 = h*3).
 * No mirror is applied. Mirroring is not used as a facing mechanism here.
 * Row-major cell crop `(cell % cols, cell // cols)` is the already documented
   port assumption inherited from `person_frame`; the fill order is unverified.
@@ -79,6 +83,7 @@ import re
 from dataclasses import dataclass
 
 ANIM_IDLE = 'tb_stay'
+ANIM_IDLE_FUN = 'tb_fun'
 ANIM_WALK = 'tb_go'
 # Combat sheets preloaded best-effort at load (family-variant subsets);
 # see ANIM_ACTION in scene_render for the .pad flag map.
@@ -272,6 +277,8 @@ class EntityPresentation:
         self._col = 0
         self._row = 0
         self._tick_ms = None
+        self._idle_loops = 0
+        self._fun_active = False
 
     # -- resource side -----------------------------------------------------
     def load(self, persons_pak, scripts_pak):
@@ -323,6 +330,9 @@ class EntityPresentation:
         for anim in COMBAT_ANIMS:
             if anim not in self._records:
                 decode_anim(anim, required=False)
+        # Idle-cycle sheet (optional, family-variant like combat).
+        if ANIM_IDLE_FUN not in self._records:
+            decode_anim(ANIM_IDLE_FUN, required=False)
         self._pak = persons_pak
         return self
 
@@ -332,7 +342,8 @@ class EntityPresentation:
         return dict(self._records[anim])
 
     # -- observation side --------------------------------------------------
-    def update(self, moving, turning, heading, tick_ms, action=None):
+    def update(self, moving, turning, heading, tick_ms, action=None,
+               idle_roll=None):
         """Advance presentation from the mover's calculated state.
 
         Returns True when the produced frame changed. `tick_ms` is the mover's
@@ -340,6 +351,12 @@ class EntityPresentation:
         optionally selects a preloaded combat sheet (cast/suffer/die/...)
         instead of walk/idle; requesting an action the family does not
         ship raises PresentationResourceError (fail-closed, no fallback).
+        `idle_roll` is the explicit scaled draw for the native idle
+        cycle (FUN_12004880(0.7): pass iff draw < 0.7); required
+        once the idle loop counter exceeds 3 with tb_fun decoded.
+        Moving/turning or an action sheet clears the idle cycle
+        (return-to-idle restarts at tb_stay; native slot persistence
+        across movement is unlocated).
         """
         if self._pak is None:
             raise PresentationResourceError('load() must run before update()')
@@ -349,8 +366,15 @@ class EntityPresentation:
                     'combat action %r not decoded for %s (have %s)'
                     % (action, self.res_name, sorted(self._records)))
             anim = action
+            self._fun_active = False
+            self._idle_loops = 0
+        elif moving or turning:
+            anim = self.binding.walk_state
+            self._fun_active = False
+            self._idle_loops = 0
         else:
-            anim = (self.binding.walk_state if (moving or turning)
+            anim = (ANIM_IDLE_FUN if self._fun_active
+                    and ANIM_IDLE_FUN in self._records
                     else self.binding.idle_state)
         cols = self._records[anim]['cols']
         rows = self._records[anim]['rows']
@@ -371,9 +395,32 @@ class EntityPresentation:
         # (remainder discarded, never carried).
         frame_changed = False
         if tick_ms - self._epoch_ms > pace_ms:
+            wrapped = self._col == cols - 1
             self._col = (self._col + 1) % cols
             self._epoch_ms = tick_ms
             frame_changed = True
+            if wrapped and anim in (self.binding.idle_state,
+                                    ANIM_IDLE_FUN):
+                # Idle cycle (FUN_1207dc60): loop counter increments
+                # at wrap; past 3, a passing 0.7 roll switches to the
+                # fun slot (sticky) and resets the counter.
+                self._idle_loops += 1
+                if (self._idle_loops > 3
+                        and ANIM_IDLE_FUN in self._records):
+                    if idle_roll is None:
+                        raise PresentationResourceError(
+                            'idle cycle roll required after >3 idle '
+                            'loops (pass idle_roll draw in [0,1))')
+                    if idle_roll < 0.7:
+                        self._idle_loops = 0
+                        if not self._fun_active:
+                            self._fun_active = True
+                            fun = self._records[ANIM_IDLE_FUN]
+                            self._anim = ANIM_IDLE_FUN
+                            self._row = direction_row(
+                                heading, fun['rows'])
+                            self._col = 0
+                            return True
         return bool(anim_changed or row_changed or frame_changed)
 
     def state(self):
@@ -391,6 +438,8 @@ class EntityPresentation:
             'cols': self._records[self._anim]['cols'] if self._anim else None,
             'rows': self._records[self._anim]['rows'] if self._anim else None,
             'epoch_ms': self._epoch_ms,
+            'idle_loops': self._idle_loops,
+            'fun_active': self._fun_active,
             'tick_ms': self._tick_ms,
             'elapsed_ms': (max(0, self._tick_ms - self._epoch_ms)
                            if self._epoch_ms is not None else None),
