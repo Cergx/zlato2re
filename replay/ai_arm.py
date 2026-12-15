@@ -125,7 +125,7 @@ def d598_resolve(mask: int, b228_ok: bool, selector: int) -> tuple[int, bool]:
 def arm_enemy_attack(masks, rng: random.Random, b228_ok: bool,
                      selector: int, weapon_record164=None,
                      weapon_selector_id=-1, weapon_getter_record=None,
-                     weapon_key_present=True) -> dict:
+                     weapon_key_present=True, mode_ok=True) -> dict:
     """Full resolver arming: RNG pick, then d598 override-or-keep.
 
     When ``weapon_record164`` is supplied, the FUN_14054ff0
@@ -133,8 +133,18 @@ def arm_enemy_attack(masks, rng: random.Random, b228_ok: bool,
     ``weapon_code`` (native stores it at actor+0x6b4 for the
     kind-1 enqueue); otherwise ``weapon_code`` is None (unbound
     stage input, the pre-existing behaviour).
+
+    ``mode_ok`` models FUN_1401d598's entry gate: actor+0x5f4 must
+    equal DAT_14088dbc (runtime global) or DAT_14079108 (file
+    value 5); otherwise d598 returns before the approach move,
+    override and code lookup — final mask stays the pick and
+    ``weapon_code`` is None even when a record is supplied.
     """
     index, picked = rng_weapon_pick(masks, rng)
+    if not mode_ok:
+        return {'pick_index': index, 'pick_mask': picked,
+                'final_mask': picked, 'overridden': False,
+                'weapon_code': None, 'mode_gate': False}
     final, overridden = d598_resolve(picked, b228_ok, selector)
     code = None
     if weapon_record164 is not None:
@@ -144,7 +154,7 @@ def arm_enemy_attack(masks, rng: random.Random, b228_ok: bool,
                                    weapon_key_present)
     return {'pick_index': index, 'pick_mask': picked,
             'final_mask': final, 'overridden': overridden,
-            'weapon_code': code}
+            'weapon_code': code, 'mode_gate': True}
 
 
 # --- Cast branch (resolver head, FUN_14019b84 cast arm) ---

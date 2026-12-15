@@ -360,6 +360,23 @@ class CastArmTest(unittest.TestCase):
         self.assertEqual(weapon_masks_from_flags(0, 8), [])
         self.assertEqual(weapon_masks_from_flags(0x20, 8), [])
 
+    def test_arm_mode_gate_blocks_override_and_code(self):
+        # FUN_1401d598 entry gate (actor+0x5f4 in {DAT_14088dbc, 5}):
+        # closed gate keeps the pick, no override, no weapon code.
+        arm = arm_enemy_attack((MASK_MELEE,), random.Random(5),
+                               b228_ok=True, selector=0,
+                               weapon_record164=0, mode_ok=False)
+        self.assertEqual(arm['pick_mask'], MASK_MELEE)
+        self.assertEqual(arm['final_mask'], MASK_MELEE)
+        self.assertFalse(arm['overridden'])
+        self.assertIsNone(arm['weapon_code'])
+        self.assertFalse(arm['mode_gate'])
+        open_arm = arm_enemy_attack((MASK_MELEE,), random.Random(5),
+                                    b228_ok=True, selector=0,
+                                    weapon_record164=0)
+        self.assertEqual(open_arm['final_mask'], MASK_RANGED)
+        self.assertTrue(open_arm['mode_gate'])
+
     def test_cast_gate_truth_table(self):
         self.assertTrue(cast_gate(1, False, True))
         self.assertFalse(cast_gate(0, False, True))
