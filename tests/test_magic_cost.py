@@ -5,11 +5,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
-from replay.magic_cost import (SCHOOL_NAMES, SCHOOL_SKILL, SPECF_TIME_PERMANENT,
+from replay.magic_cost import (IDSPEC_ENERGY_CURRENT, IDSPEC_HEALTH_CURRENT,
+                               IDSPEC_TRANSFER_ENERGY, IDSPEC_TRANSFER_HEALTH,
+                               SCHOOL_NAMES, SCHOOL_SKILL,
+                               SPECF_TIME_PERMANENT,
                                SPECF_VALUE_CHANGE_ABSOLUTE,
                                SPECF_VALUE_CHANGE_RELATIVE, health_current_damage,
-                               special_value, spell_ap_cost, spell_ep_cost,
-                               spell_scale)
+                               resolve_cast, special_value, spell_ap_cost,
+                               spell_ep_cost, spell_scale)
 
 # Hand-derived from the asm (see replay/magic_cost.py): truncation toward
 # zero (CW chop + fistpl), sarl halving, thresholds EP>=10 / AP>=15.
@@ -104,6 +107,61 @@ class MagicCostTest(unittest.TestCase):
         flags = SPECF_TIME_PERMANENT | SPECF_VALUE_CHANGE_ABSOLUTE
         self.assertEqual(health_current_damage(80, -25, flags), 25)
         self.assertEqual(health_current_damage(71, -25, flags), 25)
+
+
+class ResolveCastTest(unittest.TestCase):
+    # dark_boiling_blood entry: EP 13 / AP 20 at Cergx-like inputs.
+    ENTRY = dict(base_ep=0, k_ep=12, base_ap=20, k_ap=0, school=5,
+                 school_skill=1, intel=11, skill17=1, global_mode=False,
+                 flags_f8=0)
+
+    def cast(self, **over):
+        kw = dict(caster_ep=50, caster_ap=30, caster_life=80,
+                  caster_life_max=80, target_life=80, target_energy=50,
+                  idspec=IDSPEC_HEALTH_CURRENT, amount=-25,
+                  flags=SPECF_TIME_PERMANENT | SPECF_VALUE_CHANGE_RELATIVE)
+        kw.update(self.ENTRY)
+        kw.update(over)
+        return resolve_cast(**kw)
+
+    def test_health_current_debit_and_damage(self):
+        out = self.cast()
+        self.assertEqual((out['ep_cost'], out['ap_cost']), (13, 20))
+        self.assertEqual((out['caster_ep'], out['caster_ap']), (37, 10))
+        self.assertEqual(out['delta'], 20)
+        self.assertEqual(out['target_life'], 60)
+
+    def test_unaffordable_refuses_without_writes(self):
+        self.assertIsNone(self.cast(caster_ep=12))
+
+    def test_locked_target_keeps_life_but_pays_cost(self):
+        out = self.cast(target_locked=True)
+        self.assertEqual(out['target_life'], 80)
+        self.assertEqual((out['caster_ep'], out['caster_ap']), (37, 10))
+
+    def test_transfer_health_flat_pin(self):
+        out = self.cast(idspec=IDSPEC_TRANSFER_HEALTH, amount=5,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        caster_life=0, caster_life_max=50, target_life=20)
+        self.assertEqual(out['delta'], 5)
+        self.assertEqual(out['caster_life'], 5)
+        self.assertEqual(out['target_life'], 20)
+
+    def test_transfer_energy_flat_pin(self):
+        out = self.cast(idspec=IDSPEC_TRANSFER_ENERGY, amount=5,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        caster_energy=0, caster_energy_max=100,
+                        target_energy=30)
+        self.assertEqual((out['caster_energy'], out['target_energy']), (5, 25))
+
+    def test_energy_current_write_back(self):
+        out = self.cast(idspec=IDSPEC_ENERGY_CURRENT, amount=5,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE, target_energy=20)
+        self.assertEqual(out['target_energy'], 25)
+
+    def test_unsupported_arm_refuses(self):
+        with self.assertRaises(ValueError):
+            self.cast(idspec=0x47)
 
 
 if __name__ == '__main__':

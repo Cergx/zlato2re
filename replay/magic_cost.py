@@ -40,7 +40,8 @@ from __future__ import annotations
 
 import struct
 
-from replay.effect_rows import pool_read_delta
+from replay.effect_rows import (pool_read_delta, pool_write_back,
+                               transfer_energy, transfer_health)
 
 SCHOOL_NAMES = {0: 'GOD', 1: 'LIGHT', 2: 'NATURE', 3: 'ELEMENTALS',
                 4: 'SHADOW', 5: 'DARK'}
@@ -74,6 +75,8 @@ def special_value(base_value: int, k_value: int, scale: float) -> int:
 # IDSPEC ids (host registration FUN_0041fd20) and SPECF row-flag bits
 # (FUN_0042016c).  VALUE_CHANGE_RELATIVE (0x80) is the row_transform
 # percent mode, ABSOLUTE (0x40) flat, REPLACE (0x100) maximum.
+IDSPEC_TRANSFER_HEALTH = 0x1f
+IDSPEC_TRANSFER_ENERGY = 0x20
 IDSPEC_HEALTH_CURRENT = 0x30
 IDSPEC_ENERGY_CURRENT = 0x31
 SPECF_TIME_PERMANENT = 0x01
@@ -96,6 +99,72 @@ def health_current_damage(current_life: int, amount: int, flags: int) -> int:
     delta is 80 - round(80 * (1 - 25*0.01f)) = 20.
     """
     return pool_read_delta(current_life, amount, flags)
+
+
+def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
+                 caster_energy=None, caster_energy_max=None,
+                 target_life, target_energy, target_locked=False,
+                 base_ep, k_ep, base_ap, k_ap, school, school_skill,
+                 intel, skill17, global_mode, flags_f8,
+                 idspec, amount, flags):
+    """Joined contained cast chain: costs -> debit -> one IDSpec arm.
+
+    Costs come from spell_ep_cost/spell_ap_cost; an unaffordable
+    cast (cost above the caster pool, the picker exclusion in
+    FUN_1401a878) returns None without writes. The debit is applied
+    (pools clamped at 0, as in the ai_arm resolver port of
+    FUN_140265b4's inline debit) before the effect arm runs; an arm
+    that fails its pair getter still leaves the debit in place,
+    matching the native send-then-resolve order. Arms: 0x1f
+    TRANSFER_HEALTH and 0x20 TRANSFER_ENERGY (effect_rows
+    transfers), 0x30 HEALTH_CURRENT (damage through the
+    FUN_14019674 setter rule: a locked target (+0xf58) keeps its
+    LIFE when the new value would decrease it), 0x31
+    ENERGY_CURRENT (pool_write_back direct store). Other IDSpec
+    ids raise ValueError (fail-closed; not ported here). Returns
+    the post-cast pools plus ep_cost/ap_cost/delta.
+    """
+    ep_cost = spell_ep_cost(base_ep, k_ep, school, school_skill,
+                            intel, skill17, global_mode, flags_f8)
+    ap_cost = spell_ap_cost(base_ap, k_ap, school, school_skill,
+                            intel, skill17, global_mode, flags_f8)
+    if ep_cost > caster_ep or ap_cost > caster_ap:
+        return None
+    out = {
+        'ep_cost': ep_cost, 'ap_cost': ap_cost,
+        'caster_ep': max(0, caster_ep - ep_cost),
+        'caster_ap': max(0, caster_ap - ap_cost),
+        'caster_life': caster_life, 'caster_energy': caster_energy,
+        'target_life': target_life, 'target_energy': target_energy,
+        'delta': None,
+    }
+    if idspec == IDSPEC_TRANSFER_HEALTH:
+        delta, new_life = transfer_health(
+            (caster_life, caster_life_max), target_life, amount, flags)
+        out['delta'] = delta
+        if new_life is not None:
+            out['caster_life'] = new_life
+    elif idspec == IDSPEC_TRANSFER_ENERGY:
+        if caster_energy is None or caster_energy_max is None:
+            raise ValueError('TRANSFER_ENERGY requires caster energy pair')
+        result = transfer_energy(
+            (caster_energy, caster_energy_max), target_energy, amount, flags)
+        if result is not None:
+            out['caster_energy'], out['target_energy'] = result
+            out['delta'] = target_energy - result[1]
+    elif idspec == IDSPEC_HEALTH_CURRENT:
+        damage = health_current_damage(target_life, amount, flags)
+        out['delta'] = damage
+        new_life = target_life - damage
+        if not target_locked or new_life >= target_life:
+            out['target_life'] = new_life
+    elif idspec == IDSPEC_ENERGY_CURRENT:
+        new_energy = pool_write_back(target_energy, amount, flags)
+        out['delta'] = target_energy - new_energy
+        out['target_energy'] = new_energy
+    else:
+        raise ValueError('unsupported IDSpec arm for resolve_cast: %#x' % idspec)
+    return out
 
 
 def spell_ep_cost(base_ep: int, k_ep: int, school: int, school_skill: int,
