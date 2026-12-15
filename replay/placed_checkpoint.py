@@ -120,14 +120,24 @@ def _walker_lattice(walker):
     historical 12px STEP lattice. New documents carry
     lattice='cell' and store canonical cell px positions (steps of
     PERSON_UNIT 12x9 from start). 'step' stays 12 (the x step) in
-    both representations. Returns None (legacy) or 'cell'.
+    both representations. An optional 'doors' snapshot (door name
+    to 0/1 state, only states differing from SEF-initial) may ride
+    along in either representation. Returns None (legacy) or 'cell'.
     """
-    extra = ('lattice',) if isinstance(walker, dict) \
-        and 'lattice' in walker else ()
+    extra = ()
+    if isinstance(walker, dict):
+        extra = tuple(k for k in ('lattice', 'doors') if k in walker)
     _keys(walker, _WALKER_KEYS + extra, 'walker')
     lattice = walker.get('lattice')
     if lattice not in (None, 'cell'):
         raise PlacedCheckpointError('walker lattice is unsupported')
+    doors = walker.get('doors')
+    if doors is not None:
+        if not isinstance(doors, dict) or not doors or any(
+                not isinstance(k, str) or not k
+                or not isinstance(v, int) or isinstance(v, bool)
+                or v not in (0, 1) for k, v in doors.items()):
+            raise PlacedCheckpointError('walker doors snapshot is unsupported')
     return lattice
 
 
@@ -137,8 +147,13 @@ def _walker_on_lattice(x, y, start, lattice):
     return (x - start[0]) % 12 == 0 and (y - start[1]) % 12 == 0
 
 
-def _walker_lattice_tail(lattice):
-    return {'lattice': 'cell'} if lattice == 'cell' else {}
+def _walker_lattice_tail(lattice, walker=None):
+    tail = {}
+    if lattice == 'cell':
+        tail['lattice'] = 'cell'
+    if walker is not None and walker.get('doors'):
+        tail['doors'] = dict(walker['doors'])
+    return tail
 
 
 def walker_on_lattice(x, y, start, lattice):
@@ -1064,7 +1079,7 @@ def _walk_trade_walker_block(walker):
     if not _walker_on_lattice(x, y, start, lattice):
         raise PlacedCheckpointError('walk trade walker is off the 12px lattice')
     return {'level': walker['level'], 'target': list(walker['target']),
-            'start': start, 'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
+            'start': start, 'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice, walker)}
 
 
 def _walk_trade_base_payload(document):
@@ -1382,7 +1397,7 @@ def _walker_block(walker):
         raise PlacedCheckpointError('walker position is outside the supported range')
     return {'level': walker['level'], 'target': [int(v) for v in walker['target']],
             'start': [int(v) for v in walker['start']],
-            'x': walker['x'], 'y': walker['y'], 'step': 12, **_walker_lattice_tail(lattice)}
+            'x': walker['x'], 'y': walker['y'], 'step': 12, **_walker_lattice_tail(lattice, walker)}
 
 
 def decode_walker_owner_checkpoint(payload, expected_identity, resource_blobs,
@@ -2509,7 +2524,7 @@ def _farewell_walker_block(walker):
     if not _walker_on_lattice(x, y, start, lattice):
         raise PlacedCheckpointError('farewell walker is off the 12px lattice')
     return {'level': 'l1_3', 'target': [284, 68], 'start': start,
-            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice, walker)}
 
 
 def _farewell_base_payload(document):
@@ -2795,7 +2810,7 @@ def _journey_walker_block(walker, destination=JOURNEY_WALK_DESTINATION):
         raise PlacedCheckpointError('journey walker is off the 12px lattice')
     return {'level': destination['level'],
             'target': list(destination['target']),
-            'start': start, 'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
+            'start': start, 'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice, walker)}
 
 
 def _returned_commander_walker_block(walker):
@@ -2818,7 +2833,7 @@ def _returned_commander_walker_block(walker):
             'returned commander walker step must be 12')
     return {'level': 'l10_1', 'target': [210, 125],
             'start': [int(walker['start'][0]), int(walker['start'][1])],
-            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice, walker)}
 
 
 def _journey_walk_origin_block(origin, point=FAREWELL_POINT):
@@ -2871,7 +2886,7 @@ def _returned_journey_walker_block(walker):
     return {'level': 'l1_2',
             'target': list(RETURNED_JOURNEY_DESTINATION['target']),
             'start': [int(walker['start'][0]), int(walker['start'][1])],
-            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice, walker)}
 
 
 def _returned_journey_identity_block(identity):
@@ -3305,7 +3320,7 @@ def _guardian_walker_block(walker):
     start = [int(walker['start'][0]), int(walker['start'][1])]
     return {'level': 'l1_1',
             'target': list(GUARDIAN_WALK_DESTINATION['target']),
-            'start': start, 'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
+            'start': start, 'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice, walker)}
 
 
 def encode_guardian_walk_checkpoint(identity, committed, owner, walker, origin,
@@ -3477,7 +3492,7 @@ def _paid_l10_walker_block(walker):
     return {'level': 'l10_2', 'target': [int(walker['target'][0]),
                                          int(walker['target'][1])],
             'start': [int(walker['start'][0]), int(walker['start'][1])],
-            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice, walker)}
 
 
 def _paid_l10_pair(owner, ledger):
@@ -3632,7 +3647,7 @@ def _l10_5_walker_block(walker):
         raise PlacedCheckpointError('l10_5 walker step must be 12')
     return {'level': 'l10_5', 'target': [90, 126],
             'start': [int(walker['start'][0]), int(walker['start'][1])],
-            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice, walker)}
 
 
 def _l10_5_owner(owner):
@@ -3839,7 +3854,7 @@ def _l21_2_walker_block(walker):
         raise PlacedCheckpointError('l21_2 walker step must be 12')
     return {'level': 'l21_2', 'target': [95, 338],
             'start': [int(walker['start'][0]), int(walker['start'][1])],
-            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice, walker)}
 
 
 def _l21_2_owner(owner):
@@ -4053,7 +4068,7 @@ def _cave_return_walker_block(walker):
         raise PlacedCheckpointError('cave-return walker step must be 12')
     return {'level': 'l10_1', 'target': [210, 125],
             'start': [int(walker['start'][0]), int(walker['start'][1])],
-            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice, walker)}
 
 
 def _cave_return_owner(owner):
@@ -4283,7 +4298,7 @@ def _palace_cave_walker_block(walker):
         raise PlacedCheckpointError('palace cave walker step must be 12')
     return {'level': 'l21_2', 'target': [325, 322],
             'start': [int(walker['start'][0]), int(walker['start'][1])],
-            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice)}
+            'x': x, 'y': y, 'step': 12, **_walker_lattice_tail(lattice, walker)}
 
 
 def encode_palace_cave_walk_checkpoint(identity, committed, owner, walker,

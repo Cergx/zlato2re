@@ -2190,7 +2190,7 @@ class PlacedTerminalSession(PlacedSession):
         if not placed_checkpoint.walker_on_lattice(x, y, self.walk_start, 'cell'):
             raise PlacedSessionRefused('live walker position is off the 12px lattice')
         walker = {'level': self.level, 'target': list(self.target),
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         return placed_checkpoint.save_walker_companion_checkpoint(
             target, self.identity(), self.committed, members, result, walker,
             self.resource_blobs(), self.session_values(),
@@ -2234,6 +2234,7 @@ class PlacedTerminalSession(PlacedSession):
              if entry['state_flag'] is not None})
         self.policy_result = None
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.checkpoint_path = path
         self.resumed = True
         self.closed_view = None
@@ -2266,7 +2267,7 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused('the live walker position is off the 12px lattice')
         items, sdb = self._owner_paks()
         walker = {'level': self.level, 'target': list(self.target),
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         if profile == 'guardian_walk':
             return self.walk_save_guardian_position(target)
         if profile == 'journey':
@@ -2387,6 +2388,7 @@ class PlacedTerminalSession(PlacedSession):
             self.calculated_diary = diary
             self.calculated_diary_rows = rows
             self.walker = prepared
+            self._apply_walker_doors(walker)
             self.checkpoint_path = path
             self.resumed = True
             self.closed_view = None
@@ -2420,6 +2422,7 @@ class PlacedTerminalSession(PlacedSession):
         self.hero_owner = owner
         self.committed = committed
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.checkpoint_path = path
         self.resumed = True
         self.closed_view = None
@@ -2496,7 +2499,7 @@ class PlacedTerminalSession(PlacedSession):
                 'the live walker position is off the 12px lattice')
         items, sdb = self._owner_paks()
         walker = {'level': self.level, 'target': list(self.target),
-                  'start': list(start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         return placed_checkpoint.save_walk_trade_checkpoint(
             target, self.identity(), self.committed, self.hero_owner,
             self.trade_market, self.trade_receipt, self.quest_requests,
@@ -2555,6 +2558,7 @@ class PlacedTerminalSession(PlacedSession):
         self.trade_market_initial = None
         self.trade_receipt = receipt
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.checkpoint_path = path
         self.resumed = True
         self.closed_view = None
@@ -2681,7 +2685,7 @@ class PlacedTerminalSession(PlacedSession):
         identity = dict(self.identity())
         identity['entry_point'] = dict(self.entry_point)
         walker = {'level': self.level, 'target': list(self.target),
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         items, sdb = self._owner_paks()
         return placed_checkpoint.save_guardian_walk_checkpoint(
             target, identity, self.committed, self.hero_owner, walker,
@@ -2746,6 +2750,7 @@ class PlacedTerminalSession(PlacedSession):
         self.entry_point = dict(identity['entry_point'])
         self.walk_scene = scene
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = tuple(origin['start'])
         self.hero_owner = owner
@@ -2848,7 +2853,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['target'] = [identity['entry_point']['x'],
                              identity['entry_point']['y']]
         walker = {'level': self.level, 'target': list(identity['target']),
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         items, sdb = self._owner_paks()
         return placed_checkpoint.save_paid_l10_checkpoint(
             target, identity, self.committed, self.hero_owner,
@@ -2906,6 +2911,7 @@ class PlacedTerminalSession(PlacedSession):
         self.entry_point = dict(identity['entry_point'])
         self.walk_scene = scene
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = tuple(origin['start'])
         self.hero_owner = decoded['owner']
@@ -2983,7 +2989,7 @@ class PlacedTerminalSession(PlacedSession):
         identity = dict(identity)
         identity['entry_point'] = dict(self.entry_point)
         walker = {'level': self.level, 'target': list(identity['target']),
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         items, sdb = self._owner_paks()
         if returned_entry:
             return placed_checkpoint.save_returned_journey_walk_checkpoint(
@@ -3056,7 +3062,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['entry_point'] = dict(self.entry_point)
         origin = self.journey_walk_origin()
         walker = {'level': 'l10_5', 'target': [90, 126],
-                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         items, sdb = self._owner_paks()
         return placed_checkpoint.save_l10_5_walk_checkpoint(
             target, identity, committed, self.hero_owner, walker, origin,
@@ -3119,6 +3125,7 @@ class PlacedTerminalSession(PlacedSession):
         self.entry_point = dict(identity['entry_point'])
         self.walk_scene = scene
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = [int(value) for value in stored_origin['start']]
         self.hero_owner = owner
@@ -3189,7 +3196,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['entry_point'] = dict(self.entry_point)
         origin = self.journey_walk_origin()
         walker = {'level': 'l21_2', 'target': [95, 338],
-                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         items, sdb = self._owner_paks()
         return placed_checkpoint.save_l21_2_walk_checkpoint(
             target, identity, committed, self.hero_owner, walker, origin,
@@ -3262,6 +3269,7 @@ class PlacedTerminalSession(PlacedSession):
         self.entry_point = dict(identity['entry_point'])
         self.walk_scene = scene
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = [int(value) for value in stored_origin['start']]
         self.hero_owner = owner
@@ -3332,7 +3340,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['entry_point'] = dict(entry)
         origin = self.journey_walk_origin()
         walker = {'level': 'l21_2', 'target': [325, 322],
-                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         items, sdb = self._owner_paks()
         blobs = self.journey_walk_resource_blobs(identity)
         blobs.update(self.cave_return_paid_resource_blobs())
@@ -3402,6 +3410,7 @@ class PlacedTerminalSession(PlacedSession):
         self.walk_mode = True
         self.walk_scene = scene
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = [int(value) for value in stored_origin['start']]
         self.hero_owner = owner
@@ -3470,7 +3479,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['target'] = [14, 142]
         origin = self.journey_walk_origin()
         walker = {'level': 'l10_1', 'target': [14, 142],
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         items, sdb = self._owner_paks()
         blobs = self.commander_close_resource_blobs(identity)
         blobs.update(self.save_blobs(self.area_key))
@@ -3541,6 +3550,7 @@ class PlacedTerminalSession(PlacedSession):
         self.walk_mode = True
         self.walk_scene = scene
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = [int(value) for value in stored_origin['start']]
         self.hero_owner = owner
@@ -3613,7 +3623,7 @@ class PlacedTerminalSession(PlacedSession):
                   'area_key': 'RL_5', 'seed': 12345,
                   'start': list(self.walk_start)}
         walker = {'level': 'l10_1', 'target': [14, 142],
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         items, sdb = self._owner_paks()
         blobs = self.commander_close_resource_blobs(identity)
         return placed_checkpoint.save_post_7651_checkpoint(
@@ -3680,6 +3690,7 @@ class PlacedTerminalSession(PlacedSession):
         self.walk_mode = True
         self.walk_scene = scene
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = [int(value) for value in stored_origin['start']]
         self.hero_owner = owner
@@ -3751,7 +3762,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['entry_point'] = dict(entry)
         origin = self.journey_walk_origin()
         walker = {'level': 'l21_2', 'target': [325, 322],
-                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         items, sdb = self._owner_paks()
         blobs = self.journey_walk_resource_blobs(identity)
         blobs.update(self.cave_return_paid_resource_blobs())
@@ -3820,6 +3831,7 @@ class PlacedTerminalSession(PlacedSession):
         self.walk_mode = True
         self.walk_scene = scene
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = [int(value) for value in stored_origin['start']]
         self.hero_owner = owner
@@ -3895,7 +3907,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['target'] = [14, 142]
         origin = self.journey_walk_origin()
         walker = {'level': 'l10_1', 'target': [14, 142],
-                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         items, sdb = self._owner_paks()
         blobs = self.commander_reward_resource_blobs(identity)
         blobs.update(self.save_blobs(self.area_key))
@@ -3977,6 +3989,7 @@ class PlacedTerminalSession(PlacedSession):
         self.walk_mode = True
         self.walk_scene = scene
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = [int(value) for value in stored_origin['start']]
         self.hero_owner = owner
@@ -4081,7 +4094,7 @@ class PlacedTerminalSession(PlacedSession):
         identity['entry_point'] = dict(self.entry_point)
         origin = self.journey_walk_origin()
         walker = {'level': 'l10_1', 'target': [210, 125],
-                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         items, sdb = self._owner_paks()
         blobs = self.journey_walk_resource_blobs(identity)
         if script_owners:
@@ -4152,6 +4165,7 @@ class PlacedTerminalSession(PlacedSession):
         self.entry_point = dict(identity['entry_point'])
         self.walk_scene = scene
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = [int(value) for value in stored_origin['start']]
         self.hero_owner = owner
@@ -4210,7 +4224,7 @@ class PlacedTerminalSession(PlacedSession):
         identity = dict(self.identity())
         identity['entry_point'] = dict(self.entry_point)
         walker = {'level': self.level, 'target': list(self.target),
-                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell'}
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
         items, sdb = self._owner_paks()
         return placed_checkpoint.save_returned_commander_checkpoint(
             target, identity, committed, self.hero_owner, walker,
@@ -4263,6 +4277,7 @@ class PlacedTerminalSession(PlacedSession):
         self.committed = committed
         self.entry_point = dict(identity['entry_point'])
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.checkpoint_path = path
         self.resumed = True
         self.closed_view = None
@@ -4359,6 +4374,7 @@ class PlacedTerminalSession(PlacedSession):
         self.entry_point = dict(identity['entry_point'])
         self.walk_scene = scene
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = tuple(origin['start'])
         self.hero_owner = owner
@@ -4471,6 +4487,7 @@ class PlacedTerminalSession(PlacedSession):
         self.entry_point = dict(identity['entry_point'])
         self.walk_scene = scene
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = tuple(origin['start'])
         self.hero_owner = owner
@@ -4480,6 +4497,7 @@ class PlacedTerminalSession(PlacedSession):
         self.calculated_diary = diary
         self.calculated_diary_rows = rows
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.checkpoint_path = path
         self.resumed = True
         self.closed_view = None
@@ -5155,6 +5173,107 @@ class PlacedTerminalSession(PlacedSession):
                 % (x, y, cell[0], cell[1], self.walker.blocked(x, y),
                    row[0], row[1][0], row[1][1], distance))
 
+    def _door_initial_states(self):
+        cache = getattr(self, '_door_initial_cache', None)
+        if cache is None or cache[0] != self.level:
+            from door_layer import DoorLayer
+            fresh = DoorLayer(self.level)
+            cache = (self.level,
+                     {d: r['state'] for d, r in fresh.doors.items()})
+            self._door_initial_cache = cache
+        return cache[1]
+
+    def _walker_doors_field(self):
+        """Checkpoint doors snapshot: only states differing from SEF."""
+        layer = getattr(self.walk_scene, 'door_layer', None)
+        if layer is None:
+            return {}
+        initial = self._door_initial_states()
+        snap = {d: r['state'] for d, r in layer.doors.items()
+                if r['state'] is not None and initial.get(d) != r['state']}
+        return {'doors': snap} if snap else {}
+
+    def _apply_walker_doors(self, walker):
+        doors = walker.get('doors') if isinstance(walker, dict) else None
+        if not doors:
+            return
+        layer = getattr(self.walk_scene, 'door_layer', None)
+        if layer is None:
+            return
+        for door, state in doors.items():
+            if door in layer.doors:
+                layer.set_state(door, state)
+
+    def _door_trigger_domains(self):
+        """Active TDSC mask pixels per real door object of this level."""
+        domains = getattr(self, '_door_domains_cache', None)
+        if domains is not None and domains[0] == self.level:
+            return domains[1]
+        from door_triggers import load_doors
+        from travel import door_trigger_domain
+        layer = getattr(self.walk_scene, 'door_layer', None)
+        out = {}
+        if layer is not None:
+            for rec in load_doors(self.level):
+                door = rec['door']
+                state = layer.doors.get(door, {}).get('state')
+                if state is None:
+                    continue  # no native door object (SEF-absent)
+                out[door] = {
+                    'open': frozenset(door_trigger_domain(
+                        self.levels, self.level, rec['open']
+                    )['active_points']),
+                    'close': frozenset(door_trigger_domain(
+                        self.levels, self.level, rec['close']
+                    )['active_points']),
+                }
+        self._door_domains_cache = (self.level, out)
+        self._door_inside = None
+        return out
+
+    def _door_trigger_poll(self):
+        """Edge-enter door triggers: open/close domains flip door state.
+
+        Fires on ENTER transitions only (first poll initializes the
+        inside-set from the current position without firing). Returns
+        an event suffix string or ''.
+        """
+        layer = getattr(self.walk_scene, 'door_layer', None)
+        if layer is None:
+            return ''
+        domains = self._door_trigger_domains()
+        if not domains:
+            return ''
+        pos = (self.walker.x, self.walker.y)
+        inside = getattr(self, '_door_inside', None)
+        last = getattr(self, '_door_last_pos', None)
+        self._door_last_pos = pos
+        if last is not None and inside is not None and (
+                abs(pos[0] - last[0]) > 12 or abs(pos[1] - last[1]) > 9):
+            inside = None  # teleport (travel/resume): reinit below
+        if inside is None:
+            self._door_inside = {
+                door: {'open': pos in d['open'], 'close': pos in d['close']}
+                for door, d in domains.items()}
+            return ''
+        events = []
+        for door, d in domains.items():
+            enters = []
+            for kind, target in (('open', 1), ('close', 0)):
+                now = pos in d[kind]
+                if now and not inside[door][kind]:
+                    enters.append((kind, target))
+                inside[door][kind] = now
+            # Open/close masks overlap near the door; a pixel active
+            # in both is ambiguous (native firing order unproven) and
+            # must not toggle.
+            if len(enters) == 1:
+                kind, target = enters[0]
+                layer.set_state(door, target)
+                events.append('%s=%s' % (
+                    door, 'open' if target else 'closed'))
+        return ('; door: ' + ', '.join(events)) if events else ''
+
     def walk_step(self, dx, dy):
         if self.view is not None:
             raise PlacedSessionRefused(
@@ -5165,7 +5284,7 @@ class PlacedTerminalSession(PlacedSession):
         if not moved:
             raise PlacedSessionRefused(
                 'step outside the decoded level void or frame; position unchanged')
-        return self.walk_status()
+        return self.walk_status() + self._door_trigger_poll()
 
     def walk_run(self, dx, dy, count=1):
         """Run 1..256 bounded Player steps; stop at the first fully blocked one."""
@@ -5180,12 +5299,16 @@ class PlacedTerminalSession(PlacedSession):
             return self.walk_step(dx, dy)
         moved = 0
         blocked = False
+        door_events = []
         for _ in range(count):
             if not self.walker.step(dx, dy):
                 blocked = True
                 break
             moved += 1
-        status = self.walk_status()
+            event = self._door_trigger_poll()
+            if event:
+                door_events.append(event)
+        status = self.walk_status() + ''.join(door_events)
         if blocked:
             return ('Walker batch: completed=%d requested=%d stopped=blocked; %s'
                     % (moved, count, status))
@@ -6328,6 +6451,7 @@ class PlacedTerminalSession(PlacedSession):
         self.walk_mode = True
         self.walk_scene = scene
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = [int(value) for value in origin['start']]
         self.hero_owner = None
@@ -6423,6 +6547,7 @@ class PlacedTerminalSession(PlacedSession):
         self.walk_mode = True
         self.walk_scene = scene
         self.walker = prepared
+        self._apply_walker_doors(walker)
         self.walk_start = [walker['x'], walker['y']]
         self.hero_owner = None
         self.committed = committed

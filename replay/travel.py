@@ -411,6 +411,38 @@ def native_trigger_domain(levels_pak, source_level, script_name):
     resource_name = usable[0]
     records = [rec for rec in all_records if rec[5] == resource_name]
     _param1, asset_index, left, top, _number, _name = records[0]
+    return _tdsc_trigger_domain(levels_pak, source_level, script_name,
+                                asset_index, left, top)
+
+
+def door_trigger_domain(levels_pak, source_level, trigger_name):
+    """Active domain for a BLK_DOOR door trigger named in BLK_TDSC.
+
+    Door triggers are not SEF transitions: the TDSC record is found
+    by its bare name (exactly one required), then the same packaged
+    trigger mask decode as transition domains applies.
+    """
+    from lvl_reader import load_level
+    from tdsc_reader import read_tdsc
+    level_key = 'levels\\lvl\\' + source_level.casefold() + '.lvl'
+    if level_key not in levels_pak.by_name:
+        level_key = ('levels\\lvl\\'
+                     + geometry_parent_level(source_level, levels_pak)
+                     + '.lvl')
+    level = load_level(levels_pak, level_key)
+    records = [rec for rec in read_tdsc(level) if rec[5] == trigger_name]
+    if len(records) != 1:
+        raise KeyError(
+            'expected one TDSC record for door trigger %s in %s, found %d'
+            % (trigger_name, source_level, len(records)))
+    _param1, asset_index, left, top, _number, _name = records[0]
+    return _tdsc_trigger_domain(levels_pak, source_level, trigger_name,
+                                asset_index, left, top)
+
+
+def _tdsc_trigger_domain(levels_pak, source_level, script_name,
+                         asset_index, left, top):
+    from csx import decode
     pack_level = source_level.casefold()
     if ('levels\\pack\\%s\\bitmaps\\triggers\\trigger_%d.csx'
             % (pack_level, asset_index)) not in levels_pak.by_name:

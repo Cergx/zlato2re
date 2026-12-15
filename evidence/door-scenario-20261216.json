@@ -1,0 +1,14 @@
+{
+  "title": "door_sklad executable scenario: TDSC door triggers, route seal/open, checkpoint door snapshot",
+  "date": "2026-12-16",
+  "changes": [
+    "travel.door_trigger_domain: BLK_TDSC record by bare trigger name + shared _tdsc_trigger_domain mask decode (native_trigger_domain refactored onto it, behavior unchanged).",
+    "placed_terminal: edge-enter door trigger poll after successful steps (SEF-object doors only; simultaneous open+close enter on overlapping mask pixels does not toggle — native order unproven; teleport reinit). Walk status suffix '; door: door_sklad=open|closed'.",
+    "Checkpoint walker records: optional 'doors' snapshot (only states differing from SEF-initial) accepted/preserved by all walker validators; terminal writers emit it, resume installs apply it. Pinned-constant profiles normalize to constants (snapshot dropped there by design).",
+    "tests/test_door_scenario.py: closed->no route to gained component cell (254,117); walk to open-only trigger pixel -> opens; route inside; close-only pixel -> seals; interior unreachable again. Snapshot roundtrip test. Floor 2."
+  ],
+  "verification": [
+    "test_door_scenario 2 OK; test_door_triggers 5 OK; test_placed_terminal 219 OK; test_farewell_walk_checkpoint 3 OK.",
+    "Earlier (253,103) target disproved as seal proof (north component reachable); gained-component census (696 cells) grounds the chosen cell."
+  ]
+}
