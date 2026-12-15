@@ -53,6 +53,26 @@ class SaveEditorTest(unittest.TestCase):
                 save.life = bad
             self.assertEqual(save.life, 3)
 
+    def test_set_var_structural_edit(self):
+        # Structural BT_VARS edit by name: only that f64 changes,
+        # the rebuilt world/tiling stays valid, life offset stable.
+        from replay.bt_vars import load_vars_full
+        raw = (BASE / 'slot1.sav').read_bytes()
+        save = save_editor.NativeSave(raw)
+        before_life = save.life
+        save.set_var('voevoda_povtor', 42.5)
+        rebuilt = save.rebuild()
+        world_after, = [sav.load_world(rebuilt)[1]]
+        start = world_after.index(b'BT_VARS ')
+        size, = struct.unpack_from('<I', world_after, start + 8)
+        rows = dict((name, value) for name, value, _kind in
+                    load_vars_full(world_after[start:start + 12 + size]))
+        self.assertEqual(rows['voevoda_povtor'], 42.5)
+        self.assertEqual(save_editor.NativeSave(rebuilt).life, before_life)
+        self.assertEqual(len(save.describe()['vars_changes']), 1)
+        with self.assertRaises(sav.SavError):
+            save.set_var('no_such_var_name_xyz', 1.0)
+
     def test_sheet_energy_and_worn_controls(self):
         save = save_editor.NativeSave(self.raw)
         self.assertEqual((save.sheet_dword(0), save.sheet_dword(1), save.energy), (8, 7, 33))

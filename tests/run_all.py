@@ -214,7 +214,7 @@ FLOORS = {
     'test_tier_b_decode.py': 4,
     'test_xp_level.py': 4,
     'test_save_info.py': 4,
-    'test_save_editor.py': 22,
+    'test_save_editor.py': 23,
     'test_life_regen.py': 5,
     'test_stat_training.py': 21,  # +3 reputation getter/change tests
     'test_vk_keys.py': 6,

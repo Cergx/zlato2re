@@ -62,6 +62,7 @@ class NativeSave:
             raise sav.SavError('expected final top-level BT_HERO')
         self._life_offset = pos + sav.HERO_ROOT_LIFE_OFFSET
         self._source = data
+        self._vars_changes = []
         self._worn_changes = []
         self._moves = []
         self._swaps = []
@@ -242,6 +243,38 @@ class NativeSave:
         self._worn_changes.extend(changes)
         return len(changes)
 
+    def set_var(self, name, value):
+        """Set one numeric BT_VARS value by name (structural edit).
+
+        Parses the chunk with bt_vars, rewrites it with
+        write_vars_full, and splices it into the world. A value-only
+        edit keeps the chunk length, so downstream offsets stay
+        stable (asserted); unknown/duplicate names refuse without
+        writes.
+        """
+        from replay.bt_vars import load_vars_full, write_vars_full
+        from replay.world_chunks import split_world
+        world = bytes(self._world)
+        start = world.index(b'BT_VARS ')
+        length, = struct.unpack_from('<I', world, start + 8)
+        rows = load_vars_full(world[start:start + 12 + length])
+        hits = [i for i, (n, _v, _k) in enumerate(rows) if n == name]
+        if not hits:
+            raise sav.SavError('BT_VARS name not found: %s' % name)
+        if len(hits) > 1:
+            raise sav.SavError('BT_VARS name is duplicated: %s' % name)
+        rows[hits[0]] = (name, float(value), rows[hits[0]][2])
+        new_chunk = write_vars_full(rows)
+        old_chunk = world[start:start + 12 + length]
+        if len(new_chunk) != len(old_chunk):
+            raise sav.SavError('BT_VARS rewrite changed chunk length')
+        self._world[start:start + len(old_chunk)] = new_chunk
+        self._vars_changes.append({'name': name,
+                                   'value': float(value)})
+        # Lengths are equal by construction, so offsets are stable;
+        # split_world validates the tiling after the splice.
+        split_world(bytes(self._world))
+
     def rebuild(self) -> bytes:
         """Recompress even an unchanged world; zlib writes its Adler-32."""
         compressed = zlib.compress(self._world, level=9)
@@ -252,6 +285,8 @@ class NativeSave:
     def describe(self):
         return {'area': self.area, 'original_life': self.original_life,
                 'life': self.life, 'world_life_offset': self._life_offset,
+                'vars_changes': [change.copy()
+                                 for change in self._vars_changes],
                 'worn_changes': [change.copy() for change in self._worn_changes],
                 'item_moves': [move.copy() for move in self._moves],
                 'pair_swaps': [swap.copy() for swap in self._swaps],
@@ -297,6 +332,8 @@ def main():
     source.add_argument('--slot', type=int, help='source slot in disposable base')
     source.add_argument('--source', type=Path, help='read-only source .sav')
     parser.add_argument('--life', type=int, help='current LIFE, not maximum LIFE')
+    parser.add_argument('--set-var', nargs=2, action='append', metavar=('NAME', 'VALUE'),
+                        help='set one numeric BT_VARS value by name (repeatable)')
     parser.add_argument('--xp', type=int, help='set Hero XP without allocating level-up points')
     parser.add_argument('--swap-worn-pair', choices=_PAIRED_CELLS, action='append',
                         help='exchange sides of one or two worn items before moves; repeatable')
@@ -321,6 +358,8 @@ def main():
         save = NativeSave(path.read_bytes())
         if args.life is not None:
             save.life = args.life
+        for var_name, var_value in args.set_var or ():
+            save.set_var(var_name, float(var_value))
         if args.xp is not None:
             if args.xp < 0:
                 raise sav.SavError('XP must be non-negative')
