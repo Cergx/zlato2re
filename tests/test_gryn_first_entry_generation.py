@@ -6139,6 +6139,65 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p388l14-walk-checkpoint.json', 550, 1092, 167, 'Gryn',
             'nearest=L1_2.P388_Kojemyaka@95,193 distance=6')
 
+    def test_walk_p472l10_l10_2_generated_direct(self):
+        # Direct admitted edge l10_1 -> tg_exit_L10_2.scr -> l10_2
+        # (representative point from native_trigger_domain); P472
+        # alchemist purchase pinned on the reached level.
+        out_dir = ROOT / 'runs' / 'gryn-terminal-generation'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save_copy = out_dir / 'slot0-generated-copy.sav'
+        save_copy.write_bytes(_save('slot0.sav'))
+        checkpoint = out_dir / 'p472l10-walk-checkpoint.json'
+        checkpoint.unlink(missing_ok=True)
+        lines = ['exit-select tg_exit_L10_2.scr 2880 262', 'go 174 266',
+                 'open', 'choose 1', 'trade-quote 9', 'trade-buy 9',
+                 'save ' + str(checkpoint), 'quit', '']
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l10_1', '--x', '210', '--y', '125',
+             '--trade-snapshot', str(save_copy),
+             '--trade-generation-level', '10',
+             '--trade-generation-seed', '3',
+             '--trade-generation-merchant', 'p472l10'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history, _ = proc.communicate('\n'.join(lines), timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L6_2.P472_Marvian_Potion_Trader buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).', history)
+        self.assertIn(
+            'PORT_ONLY generated merchant purchase: instance=9 '
+            'ref=939 x1 for 175.', history)
+        self.assertIn('Wallets: Hero 1000->825; merchant 642->817.',
+                      history)
+        self.assertTrue(checkpoint.exists(), history[-3000:])
+        payload = checkpoint.read_bytes()
+        document = json.loads(payload)
+        self.assertEqual(document['schema'], 34)
+        self.assertEqual(document['committed'], {'traider_povtor': 1.0})
+        roundtrip = out_dir / 'p472l10-walk-roundtrip.json'
+        roundtrip.unlink(missing_ok=True)
+        proc2 = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--resume-checkpoint', str(checkpoint)],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        history2, _ = proc2.communicate(
+            'trade-state\nstatus\nsave %s\nquit\n' % roundtrip,
+            timeout=180)
+        self.assertEqual(proc2.returncode, 0, history2[-3000:])
+        self.assertIn('Hero owner=171 wallet=825', history2)
+        self.assertIn('merchant owner=183 wallet=817', history2)
+        self.assertIn(
+            'nearest=L6_2.P472_Marvian_Potion_Trader@174,266 distance=6',
+            history2)
+        self.assertTrue(roundtrip.exists(), history2[-3000:])
+        self.assertEqual(roundtrip.read_bytes(), payload)
+
     def test_walk_p707l11_l11_1_generated_anchor(self):
         # Fresh-anchor walk arm into l11_1 (no tg_exit chain reaches it):
         # anchor cell (194,128) is the packaged entry L11_1_e_L11_1_2;
