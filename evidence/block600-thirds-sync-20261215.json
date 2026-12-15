@@ -1,0 +1,10 @@
+{
+  "title": "0x600 block thirds BOUND: A=current, B=last-synced baseline (sync writes divergent indices), C=previous-value scratch",
+  "date": "2026-12-15",
+  "sources": [
+    "Native asm (evidence/native-server-full-disassembly-20260916.txt) around 0x1402c30e (sync/compare function, ret $0xc at 0x1402c30b)",
+    "FUN_1401e424 reader (zeroes [0x200,0x400) after read), FUN_1401e690 writer (verbatim 0x600); slot0/1/2/3/4 thirds census (A==B always; C differs except zero blocks)"
+  ],
+  "finding": "The compare/sync function (actor selected via manager table at [edi+0x2564], gated by actor+0x14 bit2 and block ptr actor+0x1510 != 0) walks dwords i in [0,0x200): counts mismatches A[i]!=B[i]; if count>=0x40 (64) bails (returns 0 at 0x1402c39e path); else stores count*2 to [ebp-0x30] and for each divergent i: appends (u16)i and (u16)A[i] low word to caller array [ebp+0xc], (u16)C[i] low word to caller array [ebp+0x10], then B[i]:=A[i] (sync). Args: [ebp+0xc]=indices/values out, [ebp+0x10]=C-values out. Semantics: A=current block, B=last-synced baseline, C=previous-value scratch. Reader zeroes B at load, so first sync after load reports every nonzero A dword as divergent (<=64 gate permitting) and re-baselines B:=A - explaining A==B in all native-written saves. Open remainder: sync ECX loop bound is exact 0x200 bytes (128 dwords); the >=64 bail path and the function's callers (save-diff/network?) are not yet bound; calculator delta slots (holder+0x16c) still have no located save source - block A dwords at holder-extension coords (0x11c..0x144) are 0 in slot1/slot4, consistent with deltas being 0 at those saves or folded elsewhere.",
+  "status": "BOUND: 0x600 thirds semantics + sync behavior; sync callers and delta source remain open"
+}
