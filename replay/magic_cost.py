@@ -89,6 +89,8 @@ IDSPEC_FIRE_DMG = 2
 #: ids 0x24..0x29 (GODS..NATURE magic DMG): shared-tail draw arms.
 IDSPEC_MAGIC_DMG_FIRST = 0x24
 IDSPEC_MAGIC_DMG_LAST = 0x29
+IDSPEC_DISPELL = 0x47
+IDSPEC_MAP_WALKER = 0x48
 #: Shared-tail non-passthrough arms (FUN_1404f980 tail draw):
 #: ids 0/1/2 and 0x24-0x29. The 0x21-0x23 trio above passes the
 #: computed damage through unchanged instead.
@@ -132,7 +134,8 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
                  intel, skill17, global_mode, flags_f8,
                  idspec, amount, flags, factor_pct=None, base_damage=0,
                  addon=False, draw_rng=None, attacker_skill2=0,
-                 attacker_skill3=0, resist_pct=None, resist_draw=None):
+                 attacker_skill3=0, resist_pct=None, resist_draw=None,
+                 target_status_count=None, target_reload_ok=None):
     """Joined contained cast chain: costs -> debit -> one IDSpec arm.
 
     Costs come from spell_ep_cost/spell_ap_cost; an unaffordable
@@ -149,7 +152,9 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
     ENERGY_CURRENT (pool_write_back direct store), the 0x21-0x23
     DMG trio (passthrough tail) and the shared-tail draw arms
     0/1/2 + 0x24-0x29 (resist pre-gate when flags&0x400 is clear,
-    then row_damage, then the tail draw). Other IDSpec ids raise
+    then row_damage, then the tail draw), 0x47 DISPELL (status
+    count reset + context reload outcome) and 0x48 MAP_WALKER
+    (global flag). Other IDSpec ids raise
     ValueError (fail-closed; not ported here). Returns
     the post-cast pools plus ep_cost/ap_cost/delta.
     """
@@ -236,6 +241,23 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
                 attacker_skill3=attacker_skill3)
             out['delta'] = tail_out_value(idspec, damage, addon=addon,
                                           draw_rng=draw_rng)
+    elif idspec == IDSPEC_DISPELL:
+        # target+0x14f4 (status count) := 0, then FUN_1400e020 ->
+        # FUN_14007e20 reloads the target context from its record
+        # (failure path zeroes the stat block); the reload outcome
+        # stays an explicit input.
+        if target_status_count is None:
+            raise ValueError('DISPELL arm requires target_status_count')
+        out['delta'] = 0
+        out['target_status_count'] = 0
+        if target_reload_ok is not None:
+            out['target_context'] = ('reloaded' if target_reload_ok
+                                     else 'zeroed')
+    elif idspec == IDSPEC_MAP_WALKER:
+        # *(DAT_1407fb70+0x8c) := 1 (global settings flag; consumer
+        # state not modeled in the port).
+        out['delta'] = 0
+        out['map_walker'] = True
     else:
         raise ValueError('unsupported IDSpec arm for resolve_cast: %#x' % idspec)
     return out

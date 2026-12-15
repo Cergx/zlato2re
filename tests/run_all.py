@@ -217,7 +217,7 @@ FLOORS = {
     'test_save_editor.py': 22,
     'test_life_regen.py': 5,
     'test_stat_training.py': 18,
-    'test_magic_cost.py': 20,
+    'test_magic_cost.py': 22,
     'test_hero_core.py': 2,
     'test_c386_schema27_journey.py': 16,
     'test_c387_marker_retarget.py': 1,
@@ -280,7 +280,7 @@ FLOORS = {
     'test_c415_held_load_repair.py': 1,
     'test_hero_card.py': 12,
     'test_combat_sim.py': 14,
-    'test_magic_entries.py': 19,  # +1 shared-tail poison wire test
+    'test_magic_entries.py': 20,  # +1 DISPELL/MAP_WALKER wire test
     'test_ai_arm.py': 32,  # +5 AoE-danger scan (octile metric, filters, range band, world pick); +8 audited 2026-12-15; docstring-only latch note 2026-12-15 (no count change)
     'test_terminal_legs_l13.py': 9,
     'test_spells.py': 4,

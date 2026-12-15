@@ -5,8 +5,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
-from replay.magic_cost import (IDSPEC_ENERGY_CURRENT, IDSPEC_FIRE_DMG,
-                               IDSPEC_HEALTH_CURRENT, IDSPEC_POISON_DMG,
+from replay.magic_cost import (IDSPEC_DISPELL, IDSPEC_ENERGY_CURRENT,
+                               IDSPEC_FIRE_DMG, IDSPEC_HEALTH_CURRENT,
+                               IDSPEC_MAP_WALKER, IDSPEC_POISON_DMG,
                                IDSPEC_TRANSFER_ENERGY, IDSPEC_TRANSFER_HEALTH,
                                SCHOOL_NAMES, SCHOOL_SKILL,
                                SPECF_RESIST_GATE_BYPASS, SPECF_TIME_PERMANENT,
@@ -206,6 +207,32 @@ class ResolveCastTest(unittest.TestCase):
             self.cast(idspec=IDSPEC_FIRE_DMG, amount=10,
                       flags=(SPECF_VALUE_CHANGE_ABSOLUTE
                              | SPECF_RESIST_GATE_BYPASS))
+
+    def test_dispell_resets_status_count(self):
+        # FUN_1404f980 case 0x47: target+0x14f4 := 0, then context
+        # reload via FUN_1400e020->FUN_14007e20 (explicit outcome).
+        out = self.cast(idspec=IDSPEC_DISPELL, amount=1,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        target_status_count=5, target_reload_ok=True)
+        self.assertEqual(out['delta'], 0)
+        self.assertEqual(out['target_status_count'], 0)
+        self.assertEqual(out['target_context'], 'reloaded')
+        self.assertEqual((out['caster_ep'], out['caster_ap']), (37, 10))
+        zeroed = self.cast(idspec=IDSPEC_DISPELL, amount=1,
+                           flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                           target_status_count=0, target_reload_ok=False)
+        self.assertEqual(zeroed['target_context'], 'zeroed')
+        with self.assertRaises(ValueError):
+            self.cast(idspec=IDSPEC_DISPELL, amount=1,
+                      flags=SPECF_VALUE_CHANGE_ABSOLUTE)
+
+    def test_map_walker_sets_global_flag(self):
+        # Case 0x48: *(DAT_1407fb70+0x8c) := 1; no pool effects.
+        out = self.cast(idspec=IDSPEC_MAP_WALKER, amount=40,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE)
+        self.assertEqual(out['delta'], 0)
+        self.assertTrue(out['map_walker'])
+        self.assertEqual(out['target_life'], 80)
 
     def test_dmg_arm_requires_factor_pct(self):
         with self.assertRaises(ValueError):

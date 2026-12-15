@@ -6,7 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from replay.magic_entries import (FLAGS10C_BITS, IDSPEC_IDS,
-                                  MAGIC_ENTRY_OFFSETS, SPECF_BITS,
+                                  MAGIC_ENTRY_OFFSETS, PORTED_IDSPEC_IDS,
+                                  SPECF_BITS,
                                   TYPE_FLAG_BITS, cast_costs, flags_packed,
                                   load_magic_entries,
                                   player_first_heal_cast, resolve_entry_cast,
@@ -268,6 +269,33 @@ class MagicEntriesTest(unittest.TestCase):
                                       resist_draw=20, draw_rng=0, **kw)
         self.assertTrue(resisted['cast'])
         self.assertEqual(resisted['delta'], 0)
+
+    def test_resolve_entry_cast_dispell_and_map_walker(self):
+        # natr_rasseyamagic: sole special IDSPEC_DISPELL (0x47).
+        e = self.entries['natr_rasseyamagic']
+        kw = dict(caster_ep=999, caster_ap=999, caster_life=80,
+                  caster_life_max=80, target_life=80, target_energy=50,
+                  intel=11, skill17=1, school_skill=0)
+        out = resolve_entry_cast(e, target_status_count=3,
+                                 target_reload_ok=True, **kw)
+        self.assertTrue(out['cast'])
+        self.assertEqual(out['idspec'], 'IDSPEC_DISPELL')
+        self.assertEqual(out['delta'], 0)
+        self.assertEqual(out['target_status_count'], 0)
+        self.assertEqual(out['target_context'], 'reloaded')
+        refused = resolve_entry_cast(e, **kw)
+        self.assertEqual(refused['reason'], 'missing-target-status-count')
+        # MAP_WALKER entry: first ported special in file order.
+        mw = next((x for x in self.entries.values()
+                   if x['specials'] and any(
+                       s['idspec'] == 'IDSPEC_MAP_WALKER'
+                       and s['idspec_id'] in PORTED_IDSPEC_IDS
+                       for s in x['specials'][:1])), None)
+        if mw is not None:
+            mout = resolve_entry_cast(mw, **kw)
+            self.assertTrue(mout['cast'])
+            self.assertEqual(mout['idspec'], 'IDSPEC_MAP_WALKER')
+            self.assertTrue(mout['map_walker'])
 
     def test_header_example_excluded(self):
         # The FORMAT example in the file header is commented out and
