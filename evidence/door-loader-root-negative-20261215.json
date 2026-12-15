@@ -1,0 +1,10 @@
+{
+  "title": "Descriptor loader root not statically reachable (no head refs, no root pointer in image); kelya spawn site remains the named residue",
+  "date": "2026-12-15",
+  "census": [
+    "GlobalDataRefs on descriptor table addresses 0x1408f600/0x1408f618/0x1408f6cc: 0 references (computed addressing only).",
+    "Full-image u32 scan of Server.dll for pointers into 0x1408f600-0x1408f700: only the known code refs (FUN_14024080 bOpenDoor/ctor-slot immediates) and intra-table self-links — no root pointer constant; the table base must be registered at runtime into a global (write-side trace needed, global identity unknown).",
+    "Door class methods (ctor FUN_140242f4, text factory FUN_14024584, setter FUN_14024228 neighbors) are reachable only through this dispatch; level-load instantiation of kelya doors therefore cannot be isolated by static censuses used so far."
+  ],
+  "consequence": "Kelya door initial states keep the DoorLayer closed default (only evidenced value: no is_opened anywhere in packaged texts). The loader entry would come from a runtime write-census on the registration global or a live level-load trace — named future step, not pursued further this pass."
+}
