@@ -501,6 +501,37 @@ def acquire_blocker(a_cell, b_cell, *, width, height, pass_grid,
     return actor if (flags_of(actor) & 0x3E) == 2 else None
 
 
+def matrix_gate(caster, target, *, group_id_of, relation_id_of,
+                group_leader_of, matrix):
+    """FUN_140197c8 port: relation gate vs (blocker-)target actor.
+
+    Caster group id (actor+0xf28): -1 -> caster itself supplies
+    the relation id; otherwise the registered group-leader actor
+    supplies it (world registry DAT_14088dc4). Relation id is
+    actor+0x150c; FUN_14016998 indexes the signed-byte matrix
+    (DAT_14089fc0) [caster_id][target_id] when both < count,
+    else returns 2. Gate passes iff relation > 1.
+
+    Port divergence: an unregistered group leader makes the
+    native code dereference null (this=0 then +0x150c); the port
+    fails closed (False) instead of faulting.
+    """
+    gid = group_id_of(caster)
+    leader = caster
+    if gid != 0xFFFFFFFF:
+        leader = group_leader_of(gid)
+        if leader is None:
+            return False
+    a = relation_id_of(leader)
+    b = relation_id_of(target)
+    n = len(matrix)
+    if a < n and b < n and b < len(matrix[a]):
+        rel = matrix[a][b]
+    else:
+        rel = 2
+    return rel > 1
+
+
 def resolver_weapon_branch(*, flagged20, dist, weapon_range, ap, ap_cost,
                            masks, rng, roll08_ok=None, reach_ok=None,
                            gate_ok=None):

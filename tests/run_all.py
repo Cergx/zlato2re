@@ -284,7 +284,7 @@ FLOORS = {
     'test_persons_template.py': 3,
     'test_combat_sim.py': 29,  # +1 LOS gate test (2026-12-15); +2 LIFE/ammo-family; action/turn/round rewrite
     'test_magic_entries.py': 26,  # +1 immunity getter-fed wire test; +1 gods_ice_blood buff row (brick_wall retargeted); +1 pre-roll resisted; +1 effect-records join; +1 cold float time_scale
-    'test_ai_arm.py': 40,  # +1 acquire_blocker FUN_14034ae8 wrapper (2026-12-15)
+    'test_ai_arm.py': 41,  # +1 matrix_gate FUN_140197c8 (2026-12-15); +1 acquire_blocker
     'test_terminal_legs_l13.py': 9,
     'test_spells.py': 4,
     'test_spellbook.py': 4,

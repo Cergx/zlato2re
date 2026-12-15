@@ -1,0 +1,8 @@
+{
+  "title": "FUN_140197c8 matrix gate ported (ai_arm.matrix_gate): group-leader relation id, signed matrix > 1 passes, OOB -> 2",
+  "date": "2026-12-15",
+  "basis": "srv_p3 decompiles FUN_140197c8 + FUN_14016998 (runs/matrixgate-20261215): caster group actor+0xf28 (-1 = self); else leader via world registry bitmap/array (DAT_14088dc4 +0x2568/+0x2564/+0x256c); relation = matrix[leader_id][target_id] signed char (DAT_14089fc0, count at +0x20), OOB -> 2; gate = relation > 1. Unregistered leader: native dereferences null actor+0x150c; port fails closed (documented divergence).",
+  "change": "replay/ai_arm.py: matrix_gate(caster, target, *, group_id_of, relation_id_of, group_leader_of, matrix) with explicit world inputs; resolver gate_ok derivation now bindable: gate_ok = matrix_gate(attacker, acquired_blocker, ...).",
+  "verification": "tests/test_ai_arm.py 41 OK (new test_matrix_gate_197c8_semantics: no-group, grouped leader pass/fail, unregistered fail-closed, OOB->True); test_los 16 OK. Targeted total 57 OK.",
+  "status": "Resolver weapon-branch gates all bound at model layer: roll08 (explicit), blocker acquisition (acquire_blocker), matrix (matrix_gate)."
+}

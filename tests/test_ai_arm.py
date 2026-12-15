@@ -27,7 +27,8 @@ from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_FLEE,
                            resolver_weapon_branch,
                            resolver_weapon_tail, weapon_ap_cost,
                            tick_override,
-                           tick_override_with_path, acquire_blocker)
+                           tick_override_with_path, acquire_blocker,
+                           matrix_gate)
 from replay.combat_sim import presentation_events, simulate_battle
 
 
@@ -255,6 +256,33 @@ class CastArmTest(unittest.TestCase):
         # admitted occupant on a 0x1000 cell -> native skips (None)
         self.assertIsNone(run(
             ((8, 5, 1),), blocked1000=lambda x, y: (x, y) == (8, 5)))
+
+    def test_matrix_gate_197c8_semantics(self):
+        # FUN_140197c8/FUN_14016998: group leader supplies the
+        # relation id; matrix[a][b] > 1 passes; OOB ids -> 2.
+        matrix = [[0, 2, 0], [1, 0, 3], [0, 0, 0]]
+        gid = {'caster': 7, 'nogroup': 0xFFFFFFFF}
+        kw = dict(
+            group_id_of=lambda a: gid[a[0]],
+            relation_id_of=lambda a: a[1],
+            matrix=matrix)
+        # no group: caster own id 0 vs target id 1 -> matrix[0][1]=2 > 1
+        self.assertTrue(matrix_gate(
+            ('nogroup', 0), ('t', 1), group_leader_of=lambda g: None, **kw))
+        # grouped: leader id 2 vs target 1 -> matrix[2][1]=0 -> False
+        self.assertFalse(matrix_gate(
+            ('caster', 0), ('t', 1),
+            group_leader_of=lambda g: ('leader', 2), **kw))
+        # grouped leader id 1 vs target 2 -> matrix[1][2]=3 -> True
+        self.assertTrue(matrix_gate(
+            ('caster', 0), ('t', 2),
+            group_leader_of=lambda g: ('leader', 1), **kw))
+        # unregistered group -> fail-closed False (native null deref)
+        self.assertFalse(matrix_gate(
+            ('caster', 0), ('t', 1), group_leader_of=lambda g: None, **kw))
+        # OOB relation id -> rel 2 -> True
+        self.assertTrue(matrix_gate(
+            ('nogroup', 0), ('t', 99), group_leader_of=lambda g: None, **kw))
 
     def test_resolver_weapon_branch_flagged20(self):
         # FUN_14019b84: unflagged always picks; flagged picks in
