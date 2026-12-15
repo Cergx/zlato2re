@@ -1,0 +1,9 @@
+{
+  "title": "Registrar cluster exonerated: 0x14020xxx descriptor-region refs are resolver script-var names (FUN_14020444 calls pathfind FUN_14010d38)",
+  "date": "2026-12-16",
+  "findings": [
+    "FuncAt 0x140204f8 -> FUN_14020444 (body 14020444-14020858): route-dispatch code calling FUN_14010d38 (exact-port pathfind) with pairStruct at this+0x5b0; its descriptor-region immediates (0x1408f150-0x1408f3a8) are field-name strings for script vars, not table registration.",
+    "Loader root status after three independent hunts (static refs to table head = 0; wide .text immediate scan = string-pool/self-link flood; live pointer scan = heap copies only): the registration write uses computed addressing (section-relative base) with no static immediate fingerprint. Named residue stands; spawn chain + populations + lifecycle are proven without it."
+  ],
+  "status": "CLOSED as bounded negative (3-method)."
+}
