@@ -10,7 +10,7 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
         sys.path.insert(0, entry)
 
 from save_reader import load_world
-from replay.bt_vars import load_vars, load_vars_full
+from replay.bt_vars import load_vars, load_vars_full, write_vars_full
 
 
 def _chunk(slot):
@@ -60,6 +60,20 @@ class BtVarsTest(unittest.TestCase):
         self.assertGreater(len(shared), 800)
         self.assertEqual({name: a[name] for name in shared},
                          {name: b[name] for name in shared})
+
+
+    def test_write_roundtrip_byte_identical(self):
+        # FUN_14002324 framing: reader rows re-emit byte-identically.
+        for slot in ('slot0.sav', 'slot1.sav'):
+            chunk = _chunk(slot)
+            rows = load_vars_full(chunk)
+            self.assertEqual(write_vars_full(rows), chunk)
+
+    def test_write_refusals(self):
+        with self.assertRaises(ValueError):
+            write_vars_full([('x', 1.0, 3)])
+        with self.assertRaises(ValueError):
+            write_vars_full([('x' * 261, 1.0, 0)])
 
 
 if __name__ == '__main__':

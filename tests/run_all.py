@@ -298,7 +298,7 @@ FLOORS = {
     'test_weapon_code.py': 14,  # weapon code contained port; floor added 2026-12-15 (was missing)
     'test_tanner_trade_path.py': 3,
     'test_quest_tables.py': 8,
-    'test_bt_vars.py': 5,
+    'test_bt_vars.py': 7,  # +2 writer roundtrip/refusal tests
     'test_diary_graph.py': 9,
     'test_inter_trader_path.py': 3,
     'test_shop_oracle.py': 6,
