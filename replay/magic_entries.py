@@ -17,9 +17,10 @@ import re
 import struct
 
 from automation.host_paths import resolve_host_path
-from replay.effect_rows import (dmg_factor_pct, immunity_factor_pct,
-                               immunity_resist_pct,
-                               physical_resist_gate_pct, physical_resist_pct)
+from replay.effect_rows import (STATUS_CAP, dmg_factor_pct,
+                               immunity_factor_pct, immunity_resist_pct,
+                               physical_resist_gate_pct, physical_resist_pct,
+                               status_append)
 from replay.magic_cost import (
     IDSPEC_BUFF, IDSPEC_CRUSHING_DMG, IDSPEC_ENERGY_CURRENT,
     IDSPEC_HACKING_DMG,
@@ -412,7 +413,8 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
                        school_resist=None, school_draw=None,
                        weapon_immune=False, spell_flags_110=0,
                        side_row_key=None, clock_phase=None,
-                       amount_draw=None) -> dict:
+                       amount_draw=None, effect_records=None,
+                       effect_capacity=None) -> dict:
     """Resolve one cast of a parsed entry through resolve_cast.
 
     Contained consumer join: entry cost fields -> affordability ->
@@ -546,4 +548,15 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
 
     if result is None:  # affordability re-check inside resolve_cast
         return {'cast': False, 'reason': 'unaffordable', **base, **priced}
+    if effect_records is not None:
+        # Resolver append join (FUN_1401792c via status_append):
+        # main row then side row, 5-dword records (id, amount,
+        # flags, time, -1); capacity defaults to STATUS_CAP.
+        records = list(effect_records)
+        cap = STATUS_CAP if effect_capacity is None else effect_capacity
+        for key in ('effect_row', 'side_row'):
+            row = result.get(key)
+            if row is not None:
+                records = status_append(records, cap, (*row, -1))
+        result = {**result, 'effect_records': records}
     return {'cast': True, 'idspec': special['idspec'], **base, **result}

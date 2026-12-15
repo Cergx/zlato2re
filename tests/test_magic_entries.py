@@ -142,6 +142,31 @@ class MagicEntriesTest(unittest.TestCase):
         self.assertEqual(out['delta'], 0)
         self.assertNotIn('effect_row', out)
 
+    def test_resolve_entry_cast_effect_records_join(self):
+        # Resolver append join: effect_row/side_row become
+        # 5-dword status records via status_append (FUN_1401792c);
+        # capacity 0 and resisted casts append nothing; the
+        # appended record then ticks via tick_timed_durations.
+        from replay.effect_rows import tick_timed_durations
+        e = self.entries['gods_ice_blood']
+        kw = dict(caster_ep=33, caster_ap=27, caster_life=80,
+                  caster_life_max=80, target_life=80, target_energy=50,
+                  intel=11, skill17=1, school_skill=0)
+        out = resolve_entry_cast(e, effect_records=[], side_row_key=0x27,
+                                 **kw)
+        self.assertEqual(out['effect_records'],
+                         [(3, 16, 0x450, 0x800, -1),
+                          (0x3E, 16, 0x450, 0x800, -1)])
+        capped = resolve_entry_cast(e, effect_records=[],
+                                    effect_capacity=0, **kw)
+        self.assertEqual(capped['effect_records'], [])
+        resisted = resolve_entry_cast(
+            e, effect_records=[(9, 1, 0x41, 0, -1)], pre_roll=True,
+            school_resist=90, school_draw=0, **kw)
+        self.assertEqual(resisted['effect_records'], [(9, 1, 0x41, 0, -1)])
+        ticked = tick_timed_durations(out['effect_records'][:1], 3)
+        self.assertEqual(ticked, [(3, 16, 0x450, 0x500, -1)])
+
     def test_resolve_entry_cast_refusals(self):
         e = self.entries['dark_boiling_blood']
         kw = dict(caster_ep=33, caster_ap=27, caster_life=80,
