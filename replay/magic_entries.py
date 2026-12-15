@@ -248,6 +248,62 @@ def cast_costs(entry: dict, intel: int, skill17: int, school_skill: int,
     )
 
 
+# type_flags numeric bits (EXE FUN_004280c0 parser dispatch order:
+# TARGET_ENEMY=1, TARGET_ALLY=2, HEALING=4, IS_WEAPON=8,
+# IS_EFFECT=0x10). Bit meanings cross-checked: resolver zeroing on
+# &2 (ALLY) and player heal-cast gate on &4 (FUN_1401a15c).
+TYPE_FLAG_BITS = {
+    'FMT_TARGET_ENEMY': 0x01,
+    'FMT_TARGET_ALLY': 0x02,
+    'FMT_HEALING': 0x04,
+    'FMT_IS_WEAPON': 0x08,
+    'FMT_IS_EFFECT': 0x10,
+}
+
+
+def type_flags_value(entry: dict) -> int:
+    """Numeric +0x110 type_flags from parsed flag names."""
+    value = 0
+    for name in entry.get('type_flags') or ():
+        value |= TYPE_FLAG_BITS.get(name, 0)
+    return value
+
+
+def player_first_heal_cast(entries, *, pool_ep, pool_ap, intel, skill17,
+                           school_skills=None, global_mode=False,
+                           flags_f8=0) -> dict:
+    """FUN_1401a15c contained port: first affordable HEALING cast.
+
+    Scans the actor spell list in order; entries without
+    FMT_HEALING (type_flags bit2, +0x110 & 4) are skipped. The
+    first entry whose EP/AP costs fit both pools wins: mask
+    +0xf54 := 0x200, 0x42-dword action record copied to +0xd20
+    (not modeled beyond the word count), EP debited unclamped
+    (affordability pre-checked), AP clamped at 0. Trace hook
+    FUN_1405cd34 and enqueue FUN_1401d750 are side calls, not
+    modeled. school_skills maps school id -> caster skill value
+    (native reads via cb64 getters); missing schools default 0.
+    """
+    skills = school_skills or {}
+    for index, entry in enumerate(entries):
+        if not type_flags_value(entry) & TYPE_FLAG_BITS['FMT_HEALING']:
+            continue
+        costs = cast_costs(entry, intel, skill17,
+                           skills.get(entry.get('school_id'), 0),
+                           global_mode, flags_f8)
+        if costs is None:
+            continue
+        ep_cost, ap_cost = costs
+        if ep_cost <= pool_ep and ap_cost <= pool_ap:
+            return {'cast': True, 'index': index,
+                    'entry': entry.get('name'),
+                    'ep_cost': ep_cost, 'ap_cost': ap_cost,
+                    'ep_after': pool_ep - ep_cost,
+                    'ap_after': max(pool_ap - ap_cost, 0),
+                    'mask': 0x200, 'record_words': 0x42}
+    return {'cast': False, 'reason': 'no-affordable-healing-spell'}
+
+
 def targeting_ok(entry: dict, target_kind, target_present=True):
     """Scr-field targeting gate: (ok, reason|None).
 

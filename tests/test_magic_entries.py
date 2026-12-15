@@ -6,9 +6,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from replay.magic_entries import (FLAGS10C_BITS, MAGIC_ENTRY_OFFSETS,
-                                  cast_costs, flags_packed,
-                                  load_magic_entries, resolve_entry_cast,
-                                  to_runtime_float)
+                                  TYPE_FLAG_BITS, cast_costs, flags_packed,
+                                  load_magic_entries,
+                                  player_first_heal_cast, resolve_entry_cast,
+                                  to_runtime_float, type_flags_value)
 
 
 class MagicEntriesTest(unittest.TestCase):
@@ -173,6 +174,29 @@ class MagicEntriesTest(unittest.TestCase):
         b = self.entries['dark_boiling_blood']
         # enclosed 1, need_trace absent, SIMPLE, rt 0, aimed 1.
         self.assertEqual(flags_packed(b), 0x01 | 0x04 | 0x20)
+
+    def test_type_flags_value(self):
+        # FUN_004280c0: ENEMY=1 ALLY=2 HEALING=4 WEAPON=8 EFFECT=0x10.
+        self.assertEqual(TYPE_FLAG_BITS['FMT_HEALING'], 4)
+        b = self.entries['dark_boiling_blood']
+        self.assertEqual(type_flags_value(b), 1)
+
+    def test_player_first_heal_cast(self):
+        healing = [e for e in self.entries.values()
+                   if 'FMT_HEALING' in e['type_flags']]
+        self.assertEqual(len(healing), 6)
+        ordered = [self.entries['dark_boiling_blood']] + healing
+        hit = player_first_heal_cast(
+            ordered, pool_ep=999, pool_ap=999, intel=11, skill17=1)
+        self.assertTrue(hit['cast'])
+        self.assertEqual(hit['index'], 1)
+        self.assertEqual(hit['entry'], healing[0]['name'])
+        self.assertEqual(hit['mask'], 0x200)
+        self.assertEqual(hit['record_words'], 0x42)
+        self.assertGreater(hit['ep_cost'], 0)
+        poor = player_first_heal_cast(
+            ordered, pool_ep=0, pool_ap=999, intel=11, skill17=1)
+        self.assertEqual(poor['reason'], 'no-affordable-healing-spell')
 
     def test_header_example_excluded(self):
         # The FORMAT example in the file header is commented out and
