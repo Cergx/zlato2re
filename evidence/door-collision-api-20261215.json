@@ -1,0 +1,21 @@
+{
+  "title": "Door collision API proven statically (level vtable +0x64..0x7c): test/set/clear + group apply; Client caller (bit value, CG/ALT roles, initial state) remains the named dependency",
+  "date": "2026-12-15",
+  "sources": "EXE headless: FindDispRefs 0x330 census (runs/passability-b2), CreateAndDump builder/readers (runs/passability-c), FindVirtCall 0x68/0x78 (runs/passability-d), FuncAt/ListingAt, capstone 32-bit byte reads via tools/pe_map (FF 50 68 at 0x42646d settled +0x68 vs decompiler +0x6c).",
+  "vtable_level_object_0x484a00": {
+    "+0x64_test_0x426234": "returns dword0 & (bits << sub) — Server ffd4 passes bits=0x100 (static MHDR layer)",
+    "+0x68_set_0x426290": "dword0 |= bits << sub (asm OR)",
+    "+0x6c_clear_0x4262ec": "dword0 |= bits<<sub; dword0 ^= bits<<sub (asm-verified, net clear)",
+    "+0x74_apply_group_clear_0x4263d0": "for cell in group[idx] (+0x3cd60 array, count +0x3cd5c): clear(x, y, bits) via [eax+0x6c]",
+    "+0x78_apply_group_set_0x426430": "for cell in group[idx]: set(x, y, bits) via [eax+0x68] (bytes FF 50 68)",
+    "+0x7c_builder_0x426490": "level loader (see passability-static-source evidence)"
+  },
+  "findings": [
+    "EXACTLY three +0x68 vtable calls and three +0x78 calls exist in the EXE listing; none is the level apply_group caller (teardown FUN_0042d7dc and unrelated DAT_0046d858/DAT_0046d830 interfaces). The group appliers are therefore invoked from Client.dll (EF_DOOR owner of CGRP/ALT names per Sept field-consumer evidence) through the host API struct, or via indexed indirect calls the text census cannot see.",
+    "Door open/close therefore = apply_group_clear/set(groupIdx, doorBits) on the CG_<door> passage group (statically free cells) with an unknown doorBits bit position (must differ from 0x100 static layer, else Server test would conflate layers... note: ffd4 tests ONLY 0x100, so a door layer at another bit would NOT block pathfinding unless bits overlap 0x100<<sub — the caller trace decides).",
+    "ALT_<door> (BLK_DOOR field5 'parameter-1 group'): building-footprint rects; role (applied on open? on close? never collision?) unobserved.",
+    "Initial state at level load: builder does not apply groups (no +0x330 writes after MHDR fill); initial application, if any, happens at EF_DOOR instantiation in Client."
+  ],
+  "next_probe": "Client.dll (cli_p) host-API slot trace: identify Client's host struct slot for apply_group_set/clear (zlato2re-host-api-slot-trace procedure), EF_DOOR open/close methods' bits argument; or runtime: disposable l1_3, locate level object (vtable 0x484a00 scan), read dword0 bits 0..23 for CG_sklad cells at load and after crossing the T16 open trigger at TDSC (3042,928).",
+  "status": "API PROVEN (asm). Caller/bits/roles OPEN with exact probe spec."
+}
