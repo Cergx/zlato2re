@@ -97,6 +97,12 @@ class PathCost:
             self.entries[key] = e
         return e
 
+    @staticmethod
+    def _u32(v):
+        # Native f compares are unsigned (jae/jb in insert/improve
+        # asm); mode-1 f can go negative and then sorts huge.
+        return v & 0xFFFFFFFF
+
     def _track_max(self, f):
         # native update is an unsigned compare against obj+0
         fu = f & 0xFFFFFFFF
@@ -130,7 +136,8 @@ class PathCost:
             return
         node = self.tail
         nf = node.f
-        while f < nf:
+        fu = self._u32(f)
+        while fu < self._u32(nf):
             prev = node.prev
             if prev is None:
                 e.prev = None
@@ -158,7 +165,7 @@ class PathCost:
         g = step + self.cur_g
         f = self._f(g, x, y)
         self._track_max(f)
-        if not f < e.f:
+        if not self._u32(f) < self._u32(e.f):
             return False
         e.f = f
         e.g = g
@@ -170,7 +177,8 @@ class PathCost:
         # walk prev chain while candidate undercuts node f
         node = prev
         nf = node.f
-        while f < nf:
+        fu = self._u32(f)
+        while fu < self._u32(nf):
             p = node.prev
             if p is None:
                 break

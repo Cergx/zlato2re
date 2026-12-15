@@ -92,6 +92,16 @@ class PathCostTest(unittest.TestCase):
         pc.insert(0, 0, 10)    # f=10+57600-960000=-902390
         self.assertEqual(pc.max_f, (-902390) & 0xFFFFFFFF)
 
+    def test_mode1_unsigned_order_negative_f_sorts_last(self):
+        # asm jae/jb compares are unsigned: a negative mode-1 f is
+        # huge and pops after a positive-f entry (signed port bug).
+        pc = PathCost(64)
+        pc.seed(10000, 0, 1)
+        pc.insert(0, 0, 10)      # f=-902390 (unsigned huge)
+        pc.insert(9999, 0, 10)   # h=1 -> f=57514
+        self.assertEqual(pc.pop(), (9999, 0))
+        self.assertEqual(pc.pop(), (0, 0))
+
     def test_heuristic_rounding(self):
         pc = PathCost(64)
         pc.seed(7, 3, 0)
