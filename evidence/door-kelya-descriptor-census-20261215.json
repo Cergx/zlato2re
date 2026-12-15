@@ -1,0 +1,11 @@
+{
+  "title": "Kelya door descriptors absent from all evidenced packaged texts (SEF, level scripts, scripts.pak .scr/.txt census)",
+  "date": "2026-12-15",
+  "census": [
+    "l1_3.sef doors: section = door_mainkelya + door_sklad only (full-text scan; 'kelya' 1 hit inside mainkelya).",
+    "levels\\single\\l1_3\\scripts\\core.scr + init.scr: zero hits for kelya/is_opened/door.",
+    "scripts.pak: 826 .scr/.txt members content-scanned (decompressed) for b'door_kelya' / b'is_opened': 0 hits. Member-name scan: only door_open/door_close shaders.",
+    "TDSC records (tdsc_reader) carry name+pos only (triggers T13-T16, statics L1_3_static_0..4) — no descriptor text or is_opened field."
+  ],
+  "conclusion": "No packaged text source for kelya1-3 door descriptors exists in the evidenced locations; their Server door objects must be created via the descriptor factory from TDSC-static/BLK_DOOR records with default fields (is_opened absent = 0). DoorLayer closed default for kelya1-3 stands as the only evidenced value; exact creation site (factory invocation for TDSC statics) is the named remaining trace."
+}
