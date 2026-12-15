@@ -1,0 +1,11 @@
+{
+  "title": "Native footprint model admits all exercised entries and reaches all speakers (walk-mode migration feasible)",
+  "date": "2026-12-16",
+  "method": "Offline census: for each walk_admission.EXERCISED context, entry center cell (packaged entry_point) tested under center+3x3 native admission (DoorLayer.blocked with SEF-initial door states), then find_path_to_dest (exact port) entry->speaker SEF cell with 3x3 footprint, SEF actor occupancy (speaker excluded), DoorLayer collision.",
+  "results": [
+    "fresh-l1-3-kotar: entry (279,71) 0/9 footprint cells blocked; native route found (rawlen 6).",
+    "l10-2-p552: entry (26,277) 0/9; found (238). l10-2-p543: found (282).",
+    "l2-2-1-zemfira: entry (32,94) 0/9; found (87). l2-1-p55: entry (49,83) 0/9; found (200)."
+  ],
+  "interpretation": "The void-mask walk contract can be replaced by the native center+footprint model WITHOUT changing anchors: admission and reachability already hold at every exercised entry. Remaining migration work: swap Player semantics in walk consumers (placed_terminal/walk_admission) to center+footprint cells, then re-verify checkpoint fixtures whose stored walks were derived under void-mask (routes may diverge where void-mask admitted cells native blocks, or vice versa). Census script recorded in session; evidence/walk-anchor-divergence-census-20261216.json holds the sprite-box contrast."
+}
