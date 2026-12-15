@@ -193,22 +193,40 @@ class Scene:
 
 
     def solid(self, cx, cy):
-        """NOT ESTABLISHED. Kept only so callers can be explicit.
+        """True when all 4 sub-cells of tile (cx, cy) are statically
+        blocked under the native MHDR bit (builder FUN_00426490 +
+        test FUN_00426234 param 0x100; see replay/tile_grid.py).
+        The earlier 'not established' verdict used a row-major tile
+        read; MHDR file order is column-major (tx*rows+ty), proven
+        by exact reproduction of the RL_5 native fixture patch.
+        Raises when the level carries no MHDR payload."""
+        data = getattr(self, 'mhdr_data', None)
+        if not data:
+            raise NotImplementedError('cell walkability needs BLK_MHDR')
+        rows = self.grid_rows
+        dword0 = struct.unpack_from('<I', data, 8 + (cx * rows + cy) * 24)[0]
+        return (dword0 & 0xF00) == 0xF00
 
-        The BLK_MHDR cell grid was tested as a walkability map and FAILED the
-        test: rendering all-absent (22647 cells) and any-absent (30067 cells)
-        over layer.jpg traces neither the room floor. Neither predicate is
-        walkability, so no cell predicate is claimed here.
-        """
-        raise NotImplementedError('cell walkability is not established')
+    def cell_blocked(self, cx, cy):
+        """Native static collision bit for one 12x9px cell."""
+        data = getattr(self, 'mhdr_data', None)
+        if not data:
+            raise NotImplementedError('cell walkability needs BLK_MHDR')
+        if not (0 <= cx < 2 * self.grid_n and 0 <= cy < 2 * self.grid_rows):
+            return True
+        dword0 = struct.unpack_from(
+            '<I', data, 8 + ((cx // 2) * self.grid_rows + (cy // 2)) * 24)[0]
+        return bool(dword0 & (0x100 << ((cy & 1) * 2 + (cx & 1))))
 
 
 class Player:
     """Player position on the decoded background.
 
-    Movement is bounded by the frame only. Per-cell collision is NOT
-    implemented: the BLK_MHDR cell predicate has not been established, and a
-    guessed predicate silently confines the player to the wrong region.
+    Per-cell collision uses the native MHDR static bit when the
+    scene carries BLK_MHDR (see Scene.cell_blocked); the layer.jpg
+    void mask remains the fallback for levels without MHDR.
+    Dynamic layers (door CGRP groups, actor occupancy) are not
+    applied here yet.
     """
 
     STEP = SUB_X // 2
@@ -235,6 +253,12 @@ class Player:
         x1, y1 = x + PLAYER_W // 2, y
         if x0 < 0 or y0 < 0 or x1 >= self.scene.width or y1 >= self.scene.height:
             return True
+        if getattr(self.scene, 'mhdr_data', None):
+            for cy in range(y0 // 9, y1 // 9 + 1):
+                for cx in range(x0 // 12, x1 // 12 + 1):
+                    if self.scene.cell_blocked(cx, cy):
+                        return True
+            return False
         if self.scene.void_mask is None:
             return False
         for cy in range(y0 // SUB_Y, y1 // SUB_Y + 1):
@@ -716,6 +740,7 @@ def _load_scene_uncached(pak_levels, level_name, pak_pack, scripts_pak=None,
     # i32 value across two fields, which is why 'value'/'flag' were garbage.
     scene.grid_rows = 0
     scene.cells_index = {}
+    scene.mhdr_data = mhdr.data if mhdr else None
     if mhdr and cols:
         body = len(mhdr.data) - 8
         assert body % 24 == 0, 'BLK_MHDR body not a multiple of 24'
@@ -726,16 +751,21 @@ def _load_scene_uncached(pak_levels, level_name, pak_pack, scripts_pak=None,
         scene.grid_rows = rows
         for cy in range(rows):
             for cx in range(cols):
-                off = 8 + (cy * cols + cx) * 24
+                # Column-major file order (tx*rows+ty): the EXE
+                # builder streams tiles tileX-outer/tileY-inner
+                # (FUN_00426490); RL_5 fixture exact fit, see
+                # tile_grid.py. The old row-major read transposed
+                # every non-origin tile on non-square levels.
+                off = 8 + (cx * rows + cy) * 24
                 units = []
                 for u in range(4):
                     base = off + u * 6
                     value = struct.unpack_from('<i', mhdr.data, base)[0]
                     index = struct.unpack_from('<h', mhdr.data, base + 4)[0]
                     units.append((value, index))
-                # 'units' is the source of truth. No per-cell aggregation is
-                # invented: neither all-absent nor any-absent traces the room
-                # floor, so the cell predicate is still not established.
+                # 'units' is the source of truth; the native static
+                # walkability predicate lives in Scene.cell_blocked
+                # (dword0 byte1 bits), not in unit absence.
                 scene.cells_index[(cx, cy)] = {
                     'units': units,
                     'value': units[0][0],

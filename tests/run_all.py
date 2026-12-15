@@ -309,7 +309,7 @@ FLOORS = {
     'test_keeper_oracle.py': 1,
     'test_xp_awards.py': 4,
     'test_door_triggers.py': 5,
-    'test_tile_grid.py': 5,
+    'test_tile_grid.py': 7,  # +2 MHDR static-bit RL5 fixture + CGRP exact (2026-12-15)
     'test_weapon_ammo.py': 5,
     'test_recipes.py': 5,
     'test_scenario_demo.py': 9,
