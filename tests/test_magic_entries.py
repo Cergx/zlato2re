@@ -287,6 +287,18 @@ class MagicEntriesTest(unittest.TestCase):
                                     resist_draw=20, draw_rng=0, **kw)
         self.assertTrue(forced['cast'])
         self.assertEqual(forced['delta'], expected)
+        # Getter-fed elem factor: mod_result 50 -> pct 50 with zero
+        # skills (no +10 bonuses, no addon); skills required.
+        eff = tail_out_value(
+            0, row_damage(50, amount, s['flags'], 0, draw_rng=0),
+            draw_rng=0)
+        gfed = resolve_entry_cast(e, elem_factor_mod_result=50.0,
+                                  target_skills=[0] * 32, draw_rng=0, **kw)
+        self.assertTrue(gfed['cast'])
+        self.assertEqual(gfed['delta'], eff)
+        noskills = resolve_entry_cast(e, elem_factor_mod_result=50.0,
+                                      draw_rng=0, **kw)
+        self.assertEqual(noskills['reason'], 'missing-target-skills')
 
     def test_resolve_entry_cast_dispell_and_map_walker(self):
         # natr_rasseyamagic: sole special IDSPEC_DISPELL (0x47).

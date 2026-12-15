@@ -19,7 +19,7 @@ import struct
 from automation.host_paths import resolve_host_path
 from replay.effect_rows import (dmg_factor_pct, immunity_factor_pct,
                                immunity_resist_pct,
-                               physical_resist_gate_pct)
+                               physical_resist_gate_pct, physical_resist_pct)
 from replay.magic_cost import (
     IDSPEC_CRUSHING_DMG, IDSPEC_ENERGY_CURRENT, IDSPEC_HACKING_DMG,
     IDSPEC_COLD_DMG, IDSPEC_DISPELL, IDSPEC_DMG_DRAW,
@@ -402,7 +402,7 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
                        summon_draw=None, resist_mod_result=None,
                        resist_scale=None, imm_resist_mod_result=None,
                        imm_factor_mod_result=None,
-                       target_skills=None) -> dict:
+                       target_skills=None, elem_factor_mod_result=None) -> dict:
     """Resolve one cast of a parsed entry through resolve_cast.
 
     Contained consumer join: entry cost fields -> affordability ->
@@ -453,6 +453,16 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
                 and imm_factor_mod_result is not None):
             factor_pct = immunity_factor_pct(
                 None, special['idspec_id'] - 0x24, imm_factor_mod_result)
+        # Ids 0/1/2 factor getter-fed: FUN_1400a2b8/a378/a438 family
+        # percent over the explicit elem_factor_mod_result.
+        if (special['idspec_id'] in (IDSPEC_POISON_DMG, IDSPEC_COLD_DMG,
+                                     IDSPEC_FIRE_DMG)
+                and elem_factor_mod_result is not None):
+            if target_skills is None:
+                return {'cast': False, 'reason': 'missing-target-skills',
+                        **base, **priced}
+            factor_pct = physical_resist_pct(
+                target_skills, 0, elem_factor_mod_result, addon=addon)
         if factor_pct is None:
             return {'cast': False, 'reason': 'missing-factor-pct',
                     **base, **priced}
