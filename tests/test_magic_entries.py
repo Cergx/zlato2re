@@ -5,7 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
-from replay.magic_entries import cast_costs, load_magic_entries
+from replay.magic_entries import (cast_costs, load_magic_entries,
+                                  resolve_entry_cast)
 
 
 class MagicEntriesTest(unittest.TestCase):
@@ -58,6 +59,50 @@ class MagicEntriesTest(unittest.TestCase):
         self.assertTrue(found)
         for sp in found:
             self.assertIsNone(sp['flags'])
+
+    def test_resolve_entry_cast_boiling_blood(self):
+        # End-to-end: boiling_blood at Cergx-like inputs debits
+        # EP 13/AP 20 and deals 20 (pinned fixture values).
+        e = self.entries['dark_boiling_blood']
+        out = resolve_entry_cast(
+            e, caster_ep=33, caster_ap=27, caster_life=80,
+            caster_life_max=80, target_life=80, target_energy=50,
+            intel=11, skill17=1, school_skill=1)
+        self.assertTrue(out['cast'])
+        self.assertEqual(out['idspec'], 'IDSPEC_HEALTH_CURRENT')
+        self.assertEqual((out['ep_cost'], out['ap_cost']), (13, 20))
+        self.assertEqual((out['caster_ep'], out['caster_ap']), (20, 7))
+        self.assertEqual(out['delta'], 20)
+        self.assertEqual(out['target_life'], 60)
+
+    def test_resolve_entry_cast_no_ported_special(self):
+        # elem_brick_wall specials are *_RES ids (name-only): the
+        # cast prices but refuses fail-closed without writes.
+        e = self.entries['elem_brick_wall']
+        out = resolve_entry_cast(
+            e, caster_ep=33, caster_ap=27, caster_life=80,
+            caster_life_max=80, target_life=80, target_energy=50,
+            intel=11, skill17=1, school_skill=1)
+        self.assertFalse(out['cast'])
+        self.assertEqual(out['reason'], 'no-ported-special')
+        self.assertEqual((out['ep_cost'], out['ap_cost']), (5, 10))
+
+    def test_resolve_entry_cast_refusals(self):
+        e = self.entries['dark_boiling_blood']
+        kw = dict(caster_ep=33, caster_ap=27, caster_life=80,
+                  caster_life_max=80, target_life=80, target_energy=50,
+                  intel=11, skill17=1, school_skill=1)
+        poor = resolve_entry_cast(e, **{**kw, 'caster_ep': 12})
+        self.assertEqual(poor['reason'], 'unaffordable')
+        self.assertEqual(poor['ep_cost'], 13)
+        fake = dict(e)
+        fake['specials'] = [dict(e['specials'][0], flags=None,
+                                 unknown_flags=['SPECF_TIME_IMMEDIATE'])]
+        unk = resolve_entry_cast(fake, **kw)
+        self.assertEqual(unk['reason'], 'unknown-spec-flags')
+        self.assertEqual(unk['unknown_flags'], ['SPECF_TIME_IMMEDIATE'])
+        wpn = resolve_entry_cast(self.entries['wpn_arrow'], **kw)
+        self.assertEqual(wpn['reason'], 'no-cost-fields')
 
     def test_header_example_excluded(self):
         # The FORMAT example in the file header is commented out and

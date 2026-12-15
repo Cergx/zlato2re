@@ -19,7 +19,8 @@ from replay.magic_cost import (
     IDSPEC_ENERGY_CURRENT, IDSPEC_HEALTH_CURRENT, IDSPEC_TRANSFER_ENERGY,
     IDSPEC_TRANSFER_HEALTH, SCHOOL_NAMES, SPECF_TIME_PERMANENT,
     SPECF_VALUE_CHANGE_ABSOLUTE, SPECF_VALUE_CHANGE_RELATIVE,
-    SPECF_VALUE_REPLACE, spell_ap_cost, spell_ep_cost)
+    SPECF_VALUE_REPLACE, resolve_cast, special_value, spell_ap_cost,
+    spell_ep_cost, spell_scale)
 from replay.pak_reader import Pak
 
 IDSPEC_IDS = {
@@ -173,3 +174,53 @@ def cast_costs(entry: dict, intel: int, skill17: int, school_skill: int,
         spell_ap_cost(entry['base_ap'], entry['k_ap'], entry['school_id'],
                       school_skill, intel, skill17, global_mode, flags_f8),
     )
+
+
+def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
+                       caster_life_max, target_life, target_energy,
+                       intel, skill17, school_skill, global_mode=False,
+                       flags_f8=0, caster_energy=None, caster_energy_max=None,
+                       target_locked=False) -> dict:
+    """Resolve one cast of a parsed entry through resolve_cast.
+
+    Contained consumer join: entry cost fields -> affordability ->
+    first special with a ported numeric idspec -> special_value
+    amount -> resolve_cast (debit + arm). Fail-closed refusals
+    (no writes implied): 'no-cost-fields' (weapon/no-school
+    entries), 'unaffordable', 'no-ported-special' (no special with
+    a resolved IDSPEC id), 'unknown-spec-flags' (SPECF names with
+    no ported bit). Pools/stats stay explicit caller inputs, as in
+    resolve_cast — EP/AP are runtime actor fields, not save state.
+    """
+    base = {'entry': entry.get('name')}
+    costs = cast_costs(entry, intel, skill17, school_skill, global_mode,
+                       flags_f8)
+    if costs is None:
+        return {'cast': False, 'reason': 'no-cost-fields', **base}
+    ep_cost, ap_cost = costs
+    priced = {'ep_cost': ep_cost, 'ap_cost': ap_cost}
+    if ep_cost > caster_ep or ap_cost > caster_ap:
+        return {'cast': False, 'reason': 'unaffordable', **base, **priced}
+    special = next((s for s in entry.get('specials') or ()
+                    if s.get('idspec_id') is not None), None)
+    if special is None:
+        return {'cast': False, 'reason': 'no-ported-special', **base,
+                **priced}
+    if special.get('flags') is None:
+        return {'cast': False, 'reason': 'unknown-spec-flags', **base,
+                **priced, 'unknown_flags': special.get('unknown_flags') or []}
+    amount = special_value(special['base_value'], special['k_value'],
+                           spell_scale(intel, skill17))
+    result = resolve_cast(
+        caster_ep=caster_ep, caster_ap=caster_ap, caster_life=caster_life,
+        caster_life_max=caster_life_max, caster_energy=caster_energy,
+        caster_energy_max=caster_energy_max, target_life=target_life,
+        target_energy=target_energy, target_locked=target_locked,
+        base_ep=entry['base_ep'], k_ep=entry['k_ep'], base_ap=entry['base_ap'],
+        k_ap=entry['k_ap'], school=entry['school_id'],
+        school_skill=school_skill, intel=intel, skill17=skill17,
+        global_mode=global_mode, flags_f8=flags_f8,
+        idspec=special['idspec_id'], amount=amount, flags=special['flags'])
+    if result is None:  # affordability re-check inside resolve_cast
+        return {'cast': False, 'reason': 'unaffordable', **base, **priced}
+    return {'cast': True, 'idspec': special['idspec'], **base, **result}
