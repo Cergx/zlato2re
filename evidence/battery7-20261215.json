@@ -1,0 +1,10 @@
+{
+  "title": "Battery #7 (2026-12-15, HEAD e35209696e + triage fixes): 2265 tests, GREEN after --rerun-failed (161 tests OK, 0 failed files)",
+  "initial_run": "python tests/run_all.py --jobs=4: TOTAL 2265, FAIL=[test_c461_resize.py, test_gryn_first_entry_generation.py]",
+  "triage": [
+    "test_gryn_first_entry_generation: floor 162 vs discovered 160. Root cause: test_walk_p662l11_l11_2_generated_chained and test_walk_p716l112_l11_2_generated_chained each defined TWICE in GrynFirstEntryGenerationTest (lines 6675/6691 shadowed by 7156/7170, byte-identical asserts) -- an earlier append duplicated them and the floor was bumped +2 counting never-executed copies. Fix: deleted shadowed first pair (no executed coverage lost), floor 162->160 with explanatory comment. Loader discovery verified 160.",
+    "test_c461_resize: Tk hit-test assertIs(hit, button) got None under --jobs=4 load; passes serially (1 test OK in 3.4s) and in --rerun-failed. Load-sensitive flake, no code change."
+  ],
+  "rerun": "python tests/run_all.py --rerun-failed: test_c461_resize 1 OK + test_gryn_first_entry_generation 160 OK = 161 OK, failed.json empty. Log runs/test-battery/latest.log.",
+  "status": "GREEN after rerun (2265)"
+}
