@@ -1,0 +1,11 @@
+{
+  "title": "0x600 sync consumer BOUND: EXE FUN_00414f04 calls manager vtable+0x7c (FUN_1402c1fc) with (key, outA=0x465c00, outB=0x465d00)",
+  "date": "2026-12-15",
+  "sources": [
+    "EXE loader FUN_0042c624 asm: PUSH 0x46d820 / PUSH 0x46c200; CALL [0x46c2dc] (GetServerAPI) - block 0x46d820 is the ServerAPI out struct; GetServerAPI decompile writes param_2[0..4] only (fn ptrs +0x04/+0x08/+0x0c, manager at +0x10)",
+    "Capstone window (32-bit, pe_map VA decode) at EXE 0x415070-0x4150b4: mov ecx,[0x46d830]; esi=[ecx]; edi=magic-divide key; push 0x465c00; push 0x465d00; push edx(key); call [esi+0x7c]",
+    "Server FUN_1402c1fc decompile: __thiscall (this, key, outA, outB) - bitmap-selected actor, A/B compare, divergent (idx,A,C) u16 exports, B:=A sync, >=64-divergent full-copy path"
+  ],
+  "finding": "SUPERSEDES the FUN_00411b64 candidate in evidence/hostslot7c-exe-20261215.json (that object DAT_0046d858 = out-struct field +0x38, never written by GetServerAPI - a ClientAPI-side object; rejected). The true sync consumer: EXE FUN_00414f04 calls (*DAT_0046d830+0x7c) where DAT_0046d830 = ServerAPI out field +0x10 = the manager object itself (param_2[4]=manager in GetServerAPI). Args verified in asm: push outA(0x465c00), push outB(0x465d00), push key=((param1-[this+0x2130])/0x6688 magic divide), call [esi+0x7c] - exact (key,outA,outB) arity/order of FUN_1402c1fc. FUN_00414f04 is a large EXE function (packet/save-diff builder context: 0x1555=5461 count gate at call site). Delta/bank save-source remains open (sync exports feed the EXE diff buffers 0x465c00/0x465d00, whose consumer packet is the next hop if pursued).",
+  "status": "BOUND: sync consumer = EXE FUN_00414f04 via manager vtable+0x7c; FUN_00411b64 candidate rejected"
+}
