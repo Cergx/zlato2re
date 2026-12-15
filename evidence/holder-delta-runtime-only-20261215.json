@@ -1,0 +1,11 @@
+{
+  "title": "Holder delta/bank persistence: NO load or save path in Server.dll (runtime-only state)",
+  "date": "2026-12-15",
+  "sources": [
+    "Full-disassembly writer census for holder offsets +0x16c/+0x170/+0x174/+0x178/+0x17c/+0x180/+0x184/+0x194 (119 sites): all inside setter-clone family 0x1400a000-0x1400c000, or actor-struct field coincidences (e.g. 0x140229c8 actor+0x16c flag=1, edi=actor not manager)",
+    "Manager-window filter (DAT_14088dc4 within 30 insns): 0 genuine non-clone manager writers",
+    "Manager ctor FUN_1405cd78 zeroes holder ranges at creation (0x6060 alloc in GetServerAPI)"
+  ],
+  "finding": "Holder delta slots (+0x16c..0x184) and bank (+0x194) have no loader and no saver in Server.dll: every writer is either a stat-setter clone (mode0 buy/refund, mode1 spill - the only mutators) or an unrelated actor-struct field at the same numeric offset. Manager creation zeroes them. Therefore training deltas/bank are process-runtime state only; whatever persists in .sav is the 284B copy bases (sheet dwords), which hero_card already matches against live sheets across all fixtures. Any in-process folding of deltas into bases before save (if it exists) is not via a located copy loop in the writer path (FUN_1401e690 writes actor+0xff0 copy verbatim; no holder->actor delta copy found). This closes the delta-persistence question negatively with census evidence: a save-side training editor cannot persist bank/deltas because the native format does not carry them.",
+  "status": "BOUND (negative): delta/bank are runtime-only; no save/load path exists in Server.dll"
+}
