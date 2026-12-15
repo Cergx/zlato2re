@@ -111,30 +111,64 @@ def demo_hero_ammo(worn, wallet) -> tuple[tuple[int, int], ...]:
     return worn_first_ammo(worn or (), backpack, ARROW_UIDS)
 
 
+# Live slot1 hero bow shot (C582, runs/iteration2677-c582): AP
+# 38 -> 26, COST_CMP observer cost=12 at the FUN_1400a014 affordability
+# compare. The hero weapon AP-cost default; callers with a decoded
+# weapon record pass weapon_ap_cost(...) output instead.
+HERO_WEAPON_COST = 12
+
+
 def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
                      zem_ammo=((924, 50),), hero_pools=(50, 38),
-                     hero_spell: str | None = None, max_life=None):
+                     hero_spell: str | None = None, max_life=None,
+                     hero_weapon_cost=HERO_WEAPON_COST, turn_ap=None):
     """Explicit battle state for step_attack (viewer skirmish + demo).
 
     Life/alive/ammo/pools/records are plain mutable containers the
     caller keeps across actions. spell_args defaults reproduce the
     frozen demo's slot1-Cergx-like cast inputs exactly.
+
+    AP model (native): every modeled actor has a per-turn AP pool
+    in pools[actor][1], recomputed at turn start by the CALLER via
+    begin_turn (FUN_140182c0/FUN_1400c458 recompute) to
+    turn_ap[actor]; weapon actions are admitted only when current
+    AP >= weapon_cost[actor] (FUN_1400a014 compare, RE-C572
+    affordability_rule) and debit the cost on execution
+    (FUN_140265b4 unified executor; C582 live spend 12). Only the
+    hero is modeled by default: Zemfira/Ilon weapon costs and
+    turn-AP values are not bound in retained evidence, so their
+    actions stay ungated/unmetered (documented limit, not zeros).
     """
     life = dict(max_life or MAX_LIFE)
     spell_entry = None
     if hero_spell is not None:
         from replay.magic_entries import load_magic_entries
         spell_entry = load_magic_entries()[hero_spell]
+    weapon_cost = {}
+    if hero_weapon_cost is not None:
+        weapon_cost['hero'] = hero_weapon_cost
+    if turn_ap is None:
+        turn_ap = {'hero': hero_pools[1]}
     return {'life': life, 'max_life': dict(life),
             'alive': dict.fromkeys(life, True),
             'ammo': {'hero': [[uid, left] for uid, left in hero_ammo],
                      'zem': [[uid, left] for uid, left in zem_ammo]},
             'quivers': {'hero': ARROW_UIDS, 'zem': BOLT_UIDS},
             'pools': {'hero': list(hero_pools)},
+            'weapon_cost': weapon_cost, 'turn_ap': dict(turn_ap),
             'records': {name: [] for name in life},
             'spell_entry': spell_entry, 'hero_spell': hero_spell,
             'spell_args': {'intel': 11, 'skill17': 1, 'school_skill': 1,
                            'target_energy': 50}}
+
+
+def begin_turn(state, actor):
+    """Turn-start AP recompute (FUN_140182c0): pools[actor][1] :=
+    turn_ap[actor] for AP-modeled actors; no-op otherwise. EP is
+    NOT recomputed (persistent pool, live EP debits persist)."""
+    turn_ap = state.get('turn_ap') or {}
+    if actor in turn_ap and actor in state.get('pools', {}):
+        state['pools'][actor][1] = turn_ap[actor]
 
 
 def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
@@ -180,6 +214,16 @@ def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
                 life[tgt] = 0
                 events.append({'round': rnd, 'death': tgt})
             return events
+    # AP admission (FUN_1400a014 <= actor+0x1504 compare, RE-C572):
+    # insufficient AP refuses before any ammo spend or RNG draw.
+    ap_cost = (state.get('weapon_cost') or {}).get(src)
+    src_pools = pools.get(src) if ap_cost is not None else None
+    if src_pools is not None and src_pools[1] < ap_cost:
+        events.append({'round': rnd, 'src': src, 'tgt': tgt,
+                       'via': 'mean', 'hit': False, 'dmg': 0,
+                       'crit': False, 'refused': 'no-ap',
+                       'ap_cost': ap_cost, 'life': dict(life)})
+        return events
     if src in state['quivers']:
         quiver = state['quivers'][src]
         stack = next((entry for entry in ammo[src]
@@ -191,6 +235,9 @@ def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
                            'life': dict(life)})
             return events
         stack[1] -= 1
+    if src_pools is not None:
+        # Execution debit (FUN_140265b4; C582 hero spend 38 -> 26).
+        src_pools[1] -= ap_cost
     arm = None
     if src == 'ilon':
         # Resolver arming (replay/ai_arm.py): RNG pick from
@@ -209,9 +256,13 @@ def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
         dmg, crit = (MEAN_DAMAGE[src] if hit else 0), False
         via = 'mean'
     life[tgt] -= dmg
-    events.append({'round': rnd, 'src': src, 'tgt': tgt, 'via': via,
-                   'hit': hit, 'dmg': dmg, 'crit': crit,
-                   'arm': arm, 'life': dict(life)})
+    event = {'round': rnd, 'src': src, 'tgt': tgt, 'via': via,
+             'hit': hit, 'dmg': dmg, 'crit': crit,
+             'arm': arm, 'life': dict(life)}
+    if src_pools is not None:
+        event['ap_cost'] = ap_cost
+        event['ap_after'] = src_pools[1]
+    events.append(event)
     if life[tgt] <= 0:
         alive[tgt] = False
         # Native contract (FUN_14018350): the death branch
@@ -231,32 +282,51 @@ def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
 
 
 def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
-                 hero_life=80, seed=1):
+                 hero_life=80, seed=1, hero_spell=None,
+                 hero_weapon_cost=HERO_WEAPON_COST, turn_ap=None):
     """Viewer skirmish session over a persistent battle state.
 
     One hero action plus Ilon retaliation per turn (skirmish_turn);
     state (life/ammo/pools/records) persists across turns so later
     actions account for earlier ones. No movement/range gating in
     this PORT_ONLY slice (see evidence/viewer-battle-audit).
+    hero_weapon_cost/turn_ap pass through to new_battle_state
+    (defaults: live C582 slot1 bow cost 12; turn AP = hero_pools AP).
     """
-    st = new_battle_state(hero_ammo=hero_ammo, hero_pools=hero_pools)
+    st = new_battle_state(hero_ammo=hero_ammo, hero_pools=hero_pools,
+                          hero_spell=hero_spell,
+                          hero_weapon_cost=hero_weapon_cost,
+                          turn_ap=turn_ap)
     st['life']['hero'] = hero_life
     return {'state': st, 'rng': random.Random(seed),
             'arm_rng': random.Random(seed ^ 0xA11CE), 'round': 1}
 
 
 def skirmish_turn(sk) -> list:
-    """Hero step_attack vs Ilon, then Ilon retaliation if alive."""
+    """One full turn cycle: hero action, then Ilon retaliation.
+
+    Turn-start AP recompute (begin_turn) precedes the hero action.
+    A REFUSED hero action (no-ap/no-ammo) does not pass the turn:
+    no Ilon retaliation and no round advance (native player
+    refusals leave the turn with the player; Ilon acts only after
+    the hero's turn completes). Returns the events produced.
+    """
     st = sk['state']
     rnd = sk['round']
     events = []
-    if st['alive'].get('hero') and st['alive'].get('ilon'):
-        events += step_attack(st, 'hero', 'ilon', sk['rng'],
+    if not (st['alive'].get('hero') and st['alive'].get('ilon')):
+        return events
+    begin_turn(st, 'hero')
+    hero_events = step_attack(st, 'hero', 'ilon', sk['rng'],
                               sk['arm_rng'], rnd)
-        if st['alive']['ilon']:
-            events += step_attack(st, 'ilon', 'hero', sk['rng'],
-                                  sk['arm_rng'], rnd)
+    events += hero_events
+    if any(e.get('refused') for e in hero_events):
+        return events
     sk['round'] = rnd + 1
+    if st['alive']['ilon']:
+        begin_turn(st, 'ilon')
+        events += step_attack(st, 'ilon', 'hero', sk['rng'],
+                              sk['arm_rng'], rnd)
     return events
 
 
@@ -302,6 +372,9 @@ def simulate_battle(seed: int, max_rounds: int = 60,
         for src, tgt in ORDER:
             if not alive[src] or not alive[tgt]:
                 continue
+            # Turn-start AP recompute (FUN_140182c0) for modeled
+            # actors (hero only by default); EP persists.
+            begin_turn(state, src)
             if src == 'hero' and spell_entry is not None:
                 events.extend(step_attack(state, src, tgt, rng, arm_rng,
                                           rnd))

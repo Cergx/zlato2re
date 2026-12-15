@@ -3575,14 +3575,32 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         index = state.get('cast_index', 0) % len(techs)
         state['cast_index'] = index + 1
         tech = techs[index]
+        # Shared-state rule: when a skirmish battle is active the
+        # cast reads/writes THAT state (pools/life), and saved_cast
+        # is its mirror; without a skirmish the cast still writes
+        # back into saved_cast pools so later actions account for
+        # earlier ones. Refusals mutate nothing.
+        sk = state.get('skirmish')
+        pools_now = cast_inputs[0]
+        if sk is not None:
+            st = sk['state']
+            pools_now = (st['life']['hero'], st['pools']['hero'][0],
+                         st['pools']['hero'][1])
         try:
             from scenario_demo import spell_cast_projection
             result = spell_cast_projection(
-                cast_inputs[0], cast_inputs[1], cast_inputs[2],
+                pools_now, cast_inputs[1], cast_inputs[2],
                 cast_inputs[3], tech)
         except Exception:
             return
         if result.get('cast'):
+            state['saved_cast'] = (
+                (result['target_life'], result['caster_ep'],
+                 result['caster_ap']),) + tuple(cast_inputs[1:])
+            if sk is not None:
+                st['pools']['hero'] = [result['caster_ep'],
+                                       result['caster_ap']]
+                st['life']['hero'] = result['target_life']
             label.configure(
                 text=('Demo cast %s: EP %d AP %d '
                       'delta %d (EP->%d AP->%d LIFE->%d)'
@@ -3598,11 +3616,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # PORT_ONLY skirmish slice (evidence/viewer-battle-audit-
         # 20261215): persistent hero-vs-Ilon turn loop over
         # combat_sim.new_skirmish/skirmish_turn. Hero pools/ammo
-        # come from the loaded save (saved_cast/saved_worn/wallet
-        # when present, else slot1-like defaults); LIFE/EP/AP
-        # write back into saved_cast so later actions (including
-        # demo cast) account for earlier ones. No movement/range
-        # gating yet; frozen f26c3 bundles. Fail-soft.
+        # come ONLY from the loaded save (saved_cast/saved_worn/
+        # wallet); no demo substitution outside the explicit demo
+        # battle button. LIFE/EP/AP write back into saved_cast so
+        # later actions (including demo cast) account for earlier
+        # ones. No movement/range gating yet; frozen f26c3 bundles.
+        # Fail-soft.
         label = state.get('battle_label')
         if label is None:
             return
@@ -3612,10 +3631,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             sk = state.get('skirmish')
             if sk is None:
                 cast = state.get('saved_cast')
-                pools = cast[0] if cast else (80, 50, 38)
+                if cast is None:
+                    label.configure(
+                        text='Skirmish unavailable: load a save '
+                             'slot first')
+                    return
+                pools = cast[0]
                 ammo = demo_hero_ammo(state.get('saved_worn'),
-                                       state.get('saved_wallet')) \
-                    or ((919, 50), (920, 50))
+                                       state.get('saved_wallet'))
+                if not ammo:
+                    label.configure(
+                        text='Skirmish refused: no arrows in the '
+                             'loaded save')
+                    return
                 sk = new_skirmish(
                     hero_ammo=ammo,
                     hero_pools=(pools[1], pools[2]), hero_life=pools[0])
@@ -3646,6 +3674,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 state['saved_cast'] = (
                     (st['life']['hero'], st['pools']['hero'][0],
                      st['pools']['hero'][1]),) + tuple(cast[1:])
+            refused = next((e.get('refused') for e in events
+                            if e.get('refused')), None)
+            if refused is not None:
+                label.configure(
+                    text=('Skirmish refused: %s (hero LIFE %d | '
+                          'Ilon LIFE %d; turn not passed)'
+                          % (refused, st['life']['hero'],
+                             st['life']['ilon'])))
+                return
             ammo_left = sum(left for _uid, left in st['ammo']['hero'])
             label.configure(
                 text=('Skirmish r%d: hero LIFE %d EP %d AP %d | '

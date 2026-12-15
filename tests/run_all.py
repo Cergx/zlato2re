@@ -281,7 +281,7 @@ FLOORS = {
     'test_c415_held_load_repair.py': 1,
     'test_hero_card.py': 15,
     'test_persons_template.py': 3,
-    'test_combat_sim.py': 20,  # +1 step_attack equivalence; +1 skirmish persistence (2026-12-15)
+    'test_combat_sim.py': 23,  # +3 AP admission/debit/turn-pass tests (2026-12-15); spell expectations recomputed for per-turn AP recompute
     'test_magic_entries.py': 26,  # +1 immunity getter-fed wire test; +1 gods_ice_blood buff row (brick_wall retargeted); +1 pre-roll resisted; +1 effect-records join; +1 cold float time_scale
     'test_ai_arm.py': 39,  # +1 weapon_flags_word derivation (FUN_140557d0); +1 d598 mode gate; +1 mask builder; +1 weapon_ap_cost; +2 branch/tail; +5 AoE scan
     'test_terminal_legs_l13.py': 9,
@@ -356,6 +356,7 @@ if __name__ == '__main__':
     battery_dir = os.path.normpath(os.path.join(HERE, '..', 'runs',
                                                 'test-battery'))
     failed_path = os.path.join(battery_dir, 'failed.json')
+    previous_bad = set()
     if rerun_failed:
         if not os.path.exists(failed_path):
             print('NO FAILED RECORD at %s; run the full battery first'
@@ -455,10 +456,15 @@ if __name__ == '__main__':
                     break
             print(fragment[:1500])
     os.makedirs(battery_dir, exist_ok=True)
-    # Log separation (2026-12-15): full-run log stays in latest.log;
-    # --rerun-failed defaults to rerun.log so a rerun never clobbers
-    # the full-run record; --log overrides for targeted runs. Never
-    # redirect stdout into the runner's own log file from the shell.
+    # Log separation (2026-12-15, fixed same day): latest.log and
+    # failed.json belong to FULL runs only. A targeted run (file
+    # filters or --after slice) writes targeted.log (or --log) and
+    # leaves failed.json untouched, so a green targeted probe can
+    # never wipe the full-run failure record. --rerun-failed writes
+    # rerun.log and rewrites failed.json as (previous failures not
+    # rerun this time) | (still failing). Never redirect stdout
+    # into the runner's own log file from the shell.
+    full_run = not only and not after and not rerun_failed
     if log_override:
         log_path = os.path.normpath(
             log_override if os.path.isabs(log_override)
@@ -466,13 +472,22 @@ if __name__ == '__main__':
         os.makedirs(os.path.dirname(log_path), exist_ok=True)
     elif rerun_failed:
         log_path = os.path.join(battery_dir, 'rerun.log')
+    elif only or after:
+        log_path = os.path.join(battery_dir, 'targeted.log')
     else:
         log_path = os.path.join(battery_dir, 'latest.log')
     with open(log_path, 'w', encoding='utf-8', errors='replace') as _stream:
         _stream.write(''.join(log_parts))
     import json as _json
-    with open(failed_path, 'w', encoding='utf-8') as _stream:
-        _json.dump(bad, _stream, indent=1)
+    if full_run:
+        failed_record = bad
+    elif rerun_failed:
+        failed_record = sorted((previous_bad - set(picked)) | set(bad))
+    else:
+        failed_record = None
+    if failed_record is not None:
+        with open(failed_path, 'w', encoding='utf-8') as _stream:
+            _json.dump(failed_record, _stream, indent=1)
     print('-' * 46)
     if total_skipped:
         print('%-28s skipped=%d (%s)'
@@ -480,6 +495,10 @@ if __name__ == '__main__':
     print('%-28s %3d tests  %s' % ('TOTAL', total,
                                    'OK' if not bad else 'FAIL: %s' % bad))
     print('LOG    %s' % log_path)
-    print('FAILED %s (%d file(s); rerun: python tests/run_all.py --rerun-failed)'
-          % (failed_path, len(bad)))
+    if failed_record is None:
+        print('FAILED %s untouched (targeted run; full-run record kept)'
+              % failed_path)
+    else:
+        print('FAILED %s (%d file(s); rerun: python tests/run_all.py --rerun-failed)'
+              % (failed_path, len(failed_record)))
     sys.exit(1 if bad else 0)

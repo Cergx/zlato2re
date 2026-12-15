@@ -8,10 +8,10 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
     if entry not in sys.path:
         sys.path.insert(0, entry)
 
-from replay.combat_sim import (MAX_LIFE, ORDER, combat_sfx_keys,
-                               new_battle_state, new_skirmish,
-                               presentation_events, simulate_battle,
-                               skirmish_turn, step_attack)
+from replay.combat_sim import (MAX_LIFE, ORDER, begin_turn,
+                               combat_sfx_keys, new_battle_state,
+                               new_skirmish, presentation_events,
+                               simulate_battle, skirmish_turn, step_attack)
 
 
 class CombatSimTest(unittest.TestCase):
@@ -32,6 +32,7 @@ class CombatSimTest(unittest.TestCase):
                 for src, tgt in ORDER:
                     if not state['alive'][src] or not state['alive'][tgt]:
                         continue
+                    begin_turn(state, src)
                     events.extend(step_attack(state, src, tgt, rng,
                                                arm_rng, rnd))
                     if not state['alive']['ilon']:
@@ -68,39 +69,99 @@ class CombatSimTest(unittest.TestCase):
         # the next turn must be a no-op (no retaliation draws).
         st['life']['ilon'] = 1
         events = skirmish_turn(sk)
+        # 3 arrows spent: a 4th hero action refuses no-ammo, the
+        # turn does NOT pass and Ilon cannot die this turn.
+        self.assertEqual([e.get('refused') for e in events], ['no-ammo'])
+        self.assertTrue(st['alive']['ilon'])
+        self.assertEqual(skirmish_turn(sk), events)
+        # Restock and kill: retaliation stops after death.
+        st['ammo']['hero'].append([919, 5])
+        skirmish_turn(sk)
         if not st['alive']['ilon']:
             life_hero = st['life']['hero']
             self.assertEqual(skirmish_turn(sk), [])
             self.assertEqual(st['life']['hero'], life_hero)
 
+    def test_skirmish_ap_zero_refuses_without_costs(self):
+        # AP admission (FUN_1400a014 <= +0x1504): hero_pools AP 0
+        # refuses with no damage, no ammo spend, no Ilon action,
+        # no round advance (RE-C572 affordability_rule).
+        sk = new_skirmish(hero_pools=(50, 0), seed=1)
+        st = sk['state']
+        events = skirmish_turn(sk)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]['refused'], 'no-ap')
+        self.assertEqual(events[0]['ap_cost'], 12)
+        self.assertEqual(st['life']['ilon'], 99)
+        self.assertEqual(st['ammo']['hero'], [[919, 50], [920, 50]])
+        self.assertEqual(sk['round'], 1)
+
+    def test_skirmish_no_ammo_no_retaliation(self):
+        # A refused hero action (no-ammo) does not pass the turn:
+        # Ilon does not act and the round does not advance.
+        sk = new_skirmish(hero_ammo=(), seed=1)
+        st = sk['state']
+        events = skirmish_turn(sk)
+        self.assertEqual([e.get('src') for e in events], ['hero'])
+        self.assertEqual(events[0]['refused'], 'no-ammo')
+        self.assertEqual(st['life']['hero'], 80)
+        self.assertEqual(sk['round'], 1)
+
+    def test_skirmish_ap_debit_and_turn_reset(self):
+        # Ordinary hero attack debits weapon AP (C582 live slot1
+        # bow: AP 38 -> 26, cost 12); next turn recomputes AP at
+        # turn start (FUN_140182c0), so the debit does not
+        # accumulate across turns. EP never moves on weapon shots.
+        sk = new_skirmish(hero_pools=(50, 38), seed=1)
+        st = sk['state']
+        for _ in range(2):
+            events = skirmish_turn(sk)
+            hero_ev = [e for e in events if e.get('src') == 'hero'][0]
+            self.assertEqual(hero_ev['ap_cost'], 12)
+            self.assertEqual(hero_ev['ap_after'], 26)
+            self.assertEqual(st['pools']['hero'], [50, 26])
+
     def test_hero_spell_boiling_blood(self):
-        # Opt-in spell join: round-1 cast debits EP13/AP20 and hits
-        # for 25 (HEALTH_CURRENT -25 relative at LIFE 99); round 2
-        # AP 18 < 20 refuses by affordability -> arrow fallback.
+        # Opt-in spell join with native AP semantics: AP recomputes
+        # at each hero turn start, so the EP13/AP20 cast is
+        # affordable rounds 1-3 (EP 50->37->24->11); round 4 EP 11
+        # < 13 refuses -> arrow fallback (weapon AP debit 12 ->
+        # leftover 26). Round-1 cast hits for 25 at LIFE 99.
         result = simulate_battle(1, hero_spell='dark_boiling_blood')
         self.assertEqual(result['outcome'], 'victory')
-        self.assertEqual(result['rounds'], 3)
-        self.assertEqual(result['pools'], {'hero': (37, 18)})
+        self.assertEqual(result['rounds'], 4)
+        self.assertEqual(result['pools'], {'hero': (11, 26)})
         first = result['events'][0]
         self.assertEqual((first['via'], first['spell'], first['dmg']),
                          ('spell', 'dark_boiling_blood', 25))
         self.assertEqual(first['life']['ilon'], 74)
-        round2_hero = [e for e in result['events']
-                       if e['round'] == 2 and e['src'] == 'hero'][0]
-        self.assertEqual(round2_hero['via'], 'mean')
+        hero_vias = [(e['round'], e['via']) for e in result['events']
+                     if e.get('src') == 'hero']
+        self.assertEqual(hero_vias, [(1, 'spell'), (2, 'spell'),
+                                     (3, 'spell'), (4, 'mean')])
         self.assertNotIn('pools', simulate_battle(1))
 
     def test_hero_spell_buff_records_tick(self):
-        # Buff arm appends effect rows to the target; round-end
-        # ticks decrement packed durations (0x800 -> 0x200/0x300
-        # after 6/5 ticks); third cast refuses on AP.
+        # Buff arm appends effect rows to the target; AP recompute
+        # each turn keeps the EP9/AP15 cast affordable until EP
+        # runs out (5 casts: EP 50->5); round-end ticks decrement
+        # packed durations per elapsed round; round 6 falls back
+        # to the arrow (AP leftover 38-12=26).
         result = simulate_battle(1, hero_spell='gods_ice_blood')
-        self.assertEqual(result['pools'], {'hero': (32, 8)})
+        self.assertEqual(result['outcome'], 'defeat')
+        self.assertEqual(result['pools'], {'hero': (5, 26)})
         spells = [e for e in result['events'] if e.get('via') == 'spell']
-        self.assertEqual(len(spells), 2)
+        self.assertEqual(len(spells), 5)
         self.assertEqual(result['records']['ilon'],
-                         [(3, 16, 0x450, 0x200, -1),
-                          (3, 16, 0x450, 0x300, -1)])
+                         [(3, 16, 0x450, 0x300, -1),
+                          (3, 16, 0x450, 0x400, -1),
+                          (3, 16, 0x450, 0x500, -1),
+                          (3, 16, 0x450, 0x600, -1),
+                          (3, 16, 0x450, 0x700, -1)])
+        round6_hero = [e for e in result['events']
+                       if e['round'] == 6 and e.get('src') == 'hero'][0]
+        self.assertEqual(round6_hero['via'], 'mean')
+        self.assertEqual(round6_hero['ap_cost'], 12)
 
     def test_deterministic_per_seed(self):
         self.assertEqual(simulate_battle(1), simulate_battle(1))
