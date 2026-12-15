@@ -76,7 +76,10 @@ class WalkEdgeBatchSubTest(unittest.TestCase):
         from placed_terminal import walk_target_supported
         for src, scr, tgt in EDGES:
             self.assertTrue(walk_target_supported(src, scr, tgt), (src, scr, tgt))
-        self.assertFalse(walk_target_supported('l12_3', 'tg_exit_L12_2_2.scr', 'l12_2_2'))
+        # l12_2_2 admitted with the walk-breadth session (P418 pin);
+        # l9_2_4 remains unsupported.
+        self.assertTrue(walk_target_supported('l12_3', 'tg_exit_L12_2_2.scr', 'l12_2_2'))
+        self.assertFalse(walk_target_supported('l9_2', 'tg_exit_L9_2_4.scr', 'l9_2_4'))
         # l10_1_4 -> l10_2 and l10_1_1 -> l10_1 targets are WALK_DESTINATIONS
         # (supported) but their exits have no TDSC goal: exit_source_goal
         # raises KeyError, so no drive is possible regardless of support.

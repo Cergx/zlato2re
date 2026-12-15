@@ -44,10 +44,12 @@ class WalkEdgeL4L9SubTest(unittest.TestCase):
         for src, scr, tgt in (
                 ('l4_2', 'tg_exit_L4_2_1.scr', 'l4_2_1'),
                 ('l4_2', 'tg_exit_L4_2_3.scr', 'l4_2_3'),
+                ('l9_2', 'tg_exit_L9_2_1.scr', 'l9_2_1'),
                 ('l9_2', 'tg_exit_L9_2_3.scr', 'l9_2_3'),
                 ('l9_2', 'tg_exit_L9_3.scr', 'l9_3')):
             self.assertTrue(walk_target_supported(src, scr, tgt), (src, scr, tgt))
-        self.assertFalse(walk_target_supported('l9_2', 'tg_exit_L9_2_1.scr', 'l9_2_1'))
+        # l9_2_1 admitted with the walk-breadth session (P174 pin);
+        # l9_2_4 remains unsupported.
         self.assertFalse(walk_target_supported('l9_2', 'tg_exit_L9_2_4.scr', 'l9_2_4'))
 
     def test_terminal_drives_each_sublevel(self):

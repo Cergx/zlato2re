@@ -5407,7 +5407,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         return result
     def choose_placed_reply_by_number(number):
         import placed_dialogue
-        from dialogue_entry import (configured_area_save_inputs,
+        from dialogue_entry import (configured_area_hero_skills,
+                                    configured_area_save_inputs,
                                     configured_session_inputs)
         from scene_render import PERSON_UNIT
 
@@ -12012,7 +12013,8 @@ def slice_check(pak_scripts, level, scene, out_dir=OUT_DIR):
     # port's fallback; this is the authored page of the nearest placed person.
     try:
         from automation.host_paths import resolve_host_path
-        from dialogue_entry import (configured_area_save_inputs,
+        from dialogue_entry import (configured_area_hero_skills,
+                                    configured_area_save_inputs,
                                     level_person_names)
         from pak_reader import Pak
         from sdb_text import walk_sdb

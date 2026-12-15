@@ -63,7 +63,11 @@ class TestProgress(unittest.TestCase):
         base = os.fspath(resolve_host_path('pak_data_dir',
                                             must_exist=True))
         pak = Pak(os.path.join(base, 'levels.pak'))
-        expected = {0: 1, 1: 1, 2: 0, 3: 5, 4: 0,
+        # Slots 2 (L106) and 4 (L1_2_10) gained exits when
+        # exit_positions learned SEF-pack parent geometry
+        # (3deeeef13): lvl-less levels now resolve instead of
+        # raising (previously counted 0 via the except branch).
+        expected = {0: 1, 1: 1, 2: 1, 3: 5, 4: 1,
                     5: 5, 6: 1, 7: 1, 8: 10, 9: 1}
         for number, want in expected.items():
             area_key = self.cards[number].saved_area_key
