@@ -54,6 +54,13 @@ class WalkEdgeL4L9SubTest(unittest.TestCase):
         # l9_2_4 remains unsupported.
         self.assertFalse(walk_target_supported('l9_2', 'tg_exit_L9_2_4.scr', 'l9_2_4'))
         self.assertTrue(walk_target_supported('l10_2', 'tg_exit_L10_1.scr', 'l10_1'))
+        for src, scr, tgt in (
+                ('l10_5', 'tg_exit_L10_1.scr', 'l10_1'),
+                ('rl_24', 'tg_exit_L10_1.scr', 'l10_1'),
+                ('l14_1', 'tg_exit_L41.scr', 'l41'),
+                ('l41', 'tg_exit_RL_40.scr', 'rl_40'),
+                ('rl_40', 'tg_exit_RL_24.scr', 'rl_24')):
+            self.assertTrue(walk_target_supported(src, scr, tgt), (src, scr, tgt))
 
     def test_terminal_drives_l10_loopback(self):
         # Reachability-only pin (l10_1 has no registered merchant):
@@ -61,6 +68,48 @@ class WalkEdgeL4L9SubTest(unittest.TestCase):
         self.assertEqual(
             drive('l10_1', 210, 125,
                   ['tg_exit_L10_2.scr', 'tg_exit_L10_1.scr'])[-1], 'l10_1')
+
+    def test_terminal_drives_remaining_reciprocals(self):
+        # Last five in-universe reciprocal edges (merchant-empty
+        # destinations, reachability pins). l10_5 loop-back drives
+        # clean on exit-go; the rl/l41/l14 legs refuse exit-go on
+        # blocked stored goals (same class as l9_3) and drive via
+        # exit-select representative points.
+        self.assertEqual(
+            drive('l10_1', 210, 125,
+                  ['tg_exit_L10_5.scr', 'tg_exit_L10_1.scr'])[-1], 'l10_1')
+
+        def drive_select(legs):
+            argv = [sys.executable, '-m', 'replay.placed_terminal',
+                    '--walk', '--level', 'l10_1', '--x', '210', '--y', '125']
+            commands = ''.join(
+                f'exit-select {s} {x} {y}\ninspect\n' for s, x, y in legs)
+            clean = subprocess.run(argv, cwd=ROOT, text=True,
+                                   input=commands + 'quit\n',
+                                   stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE, timeout=600)
+            assert clean.returncode == 0, clean.stderr
+            assert 'Refused' not in clean.stdout, clean.stdout[-2000:]
+            return [r['identity']['level'] for r in rows(clean.stdout)]
+
+        self.assertEqual(drive_select([
+            ('tg_exit_RL_24.scr', 2765, 1897),
+            ('tg_exit_L10_1.scr', 0, 540)])[-1], 'l10_1')
+        self.assertEqual(drive_select([
+            ('tg_exit_RL_24.scr', 2765, 1897),
+            ('tg_exit_RL_40.scr', 923, 0),
+            ('tg_exit_L41.scr', 1704, 0),
+            ('tg_exit_L14_1.scr', 2014, 975),
+            ('tg_exit_L41.scr', 3, 1822)])[-1], 'l41')
+        self.assertEqual(drive_select([
+            ('tg_exit_RL_24.scr', 2765, 1897),
+            ('tg_exit_RL_40.scr', 923, 0),
+            ('tg_exit_L41.scr', 1704, 0),
+            ('tg_exit_RL_40.scr', 1002, 1130)])[-1], 'rl_40')
+        self.assertEqual(drive_select([
+            ('tg_exit_RL_24.scr', 2765, 1897),
+            ('tg_exit_RL_40.scr', 923, 0),
+            ('tg_exit_RL_24.scr', 0, 859)])[-1], 'rl_24')
 
     def test_terminal_drives_each_sublevel(self):
         cases = (

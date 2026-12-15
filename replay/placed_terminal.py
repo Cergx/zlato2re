@@ -102,6 +102,7 @@ class _ReloadingPak:
 WALK_DESTINATIONS = ('l10_1', 'l10_2', 'l2_1', 'l2_2_1', 'l1_2', 'l1_1', 'l1_3')
 WALK_EDGE_DESTINATIONS = {
     ('l10_1', 'tg_exit_L10_5.scr', 'l10_5'),
+    ('l10_5', 'tg_exit_L10_1.scr', 'l10_1'),
     ('l10_5', 'tg_exit_L21_2.scr', 'l21_2'),
     ('l21_2', 'tg_exit_L10_5.scr', 'l10_5'),
     ('l10_2', 'tg_exit_L10_2_1.scr', 'l10_2_1'),
@@ -132,8 +133,12 @@ WALK_EDGE_DESTINATIONS = {
     ('l13_1', 'tg_exit_L13_1_2.scr', 'l13_1_2'),
     ('l10_1', 'tg_exit_RL_24.scr', 'rl_24'),
     ('rl_24', 'tg_exit_RL_40.scr', 'rl_40'),
+    ('rl_24', 'tg_exit_L10_1.scr', 'l10_1'),
     ('rl_40', 'tg_exit_L41.scr', 'l41'),
+    ('rl_40', 'tg_exit_RL_24.scr', 'rl_24'),
     ('l41', 'tg_exit_L14_1.scr', 'l14_1'),
+    ('l41', 'tg_exit_RL_40.scr', 'rl_40'),
+    ('l14_1', 'tg_exit_L41.scr', 'l41'),
     ('l14_1', 'tg_exit_L14_2.scr', 'l14_2'),
     ('l11_1', 'tg_exit_L11_2.scr', 'l11_2'),
     ('l9_1', 'tg_exit_L9_2.scr', 'l9_2'),

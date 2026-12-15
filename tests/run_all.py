@@ -125,7 +125,7 @@ FLOORS = {
     'test_walk_edge_l7_chain.py': 2,
     'test_walk_edge_l10_1_4.py': 2,
     'test_walk_edge_l33_sub.py': 2,
-    'test_walk_edge_l4_l9_sub.py': 3,
+    'test_walk_edge_l4_l9_sub.py': 4,
     'test_walk_edge_batch_sub.py': 2,
     'test_walk_edge_batch2.py': 2,
     'test_walk_edge_l93_sub.py': 2,
