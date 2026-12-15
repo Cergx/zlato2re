@@ -5,7 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
-from replay.magic_entries import (FLAGS10C_BITS, MAGIC_ENTRY_OFFSETS,
+from replay.magic_entries import (FLAGS10C_BITS, IDSPEC_IDS,
+                                  MAGIC_ENTRY_OFFSETS, SPECF_BITS,
                                   TYPE_FLAG_BITS, cast_costs, flags_packed,
                                   load_magic_entries,
                                   player_first_heal_cast, resolve_entry_cast,
@@ -55,13 +56,30 @@ class MagicEntriesTest(unittest.TestCase):
         self.assertIsNone(cast_costs(e, 11, 1, 1))
 
     def test_unknown_spec_flags_preserved(self):
-        # SPECF_TIME_IMMEDIATE has no ported bit; loader must surface
-        # it instead of guessing a numeric value.
-        found = [s for e in self.entries.values() for s in e['specials']
-                 if 'SPECF_TIME_IMMEDIATE' in s['unknown_flags']]
-        self.assertTrue(found)
-        for sp in found:
-            self.assertIsNone(sp['flags'])
+        # Every scr SPECF name is registered (FUN_0042016c, 10 bits):
+        # no parsed special keeps unknown flags anymore.
+        for e in self.entries.values():
+            for sp in e['specials']:
+                self.assertEqual(sp['unknown_flags'], [], e['name'])
+                self.assertIsNotNone(sp['flags'], e['name'])
+
+    def test_idspec_census_complete(self):
+        # FUN_0041fd20: 78 ids contiguous 0..77; every distinct
+        # special name used in magic.scr resolves numerically.
+        self.assertEqual(len(IDSPEC_IDS), 78)
+        self.assertEqual(sorted(IDSPEC_IDS.values()), list(range(78)))
+        used = {s['idspec'] for e in self.entries.values()
+                for s in e['specials']}
+        self.assertTrue(used)
+        for name in used:
+            self.assertIn(name, IDSPEC_IDS)
+        # SPECF_TIME_IMMEDIATE is bit 0x10 (FUN_0042016c).
+        self.assertEqual(SPECF_BITS['SPECF_TIME_IMMEDIATE'], 0x10)
+        imm = [s for e in self.entries.values() for s in e['specials']
+               if 'SPECF_TIME_IMMEDIATE' in s['flag_names']]
+        self.assertTrue(imm)
+        for sp in imm:
+            self.assertTrue(sp['flags'] & 0x10)
 
     def test_resolve_entry_cast_boiling_blood(self):
         # End-to-end: boiling_blood at Cergx-like inputs debits

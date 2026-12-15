@@ -4,10 +4,11 @@ The .scr text format is documented in the file header itself
 (evidence/native-magic-table-contracts.json: 97 entries, 78 with a
 school). Each entry carries EP/AP cost fields (base/k) and one or
 more `special:` blocks (IDSPEC name + base/k value + SPECF flags).
-This loader preserves every parsed field; numeric IDSPEC ids are
-resolved only for the four arms ported in replay/magic_cost
-(0x1f/0x20/0x30/0x31) and SPECF bits only for the four known names —
-unknown names stay visible instead of being guessed.
+This loader preserves every parsed field; numeric IDSPEC ids
+(78, FUN_0041fd20) and SPECF bits (10, FUN_0042016c) resolve fully,
+while resolve_entry_cast applies only the four arms ported in
+replay/magic_cost (0x1f/0x20/0x30/0x31) — other ids stay
+name+number data for future arm ports.
 """
 from __future__ import annotations
 
@@ -24,17 +25,66 @@ from replay.magic_cost import (
     spell_ep_cost, spell_scale)
 from replay.pak_reader import Pak
 
+# Full registration census (EXE FUN_0041fd20, ids 0..77 contiguous;
+# decompile retained runs/levelup-20261213/decomp-exe-41fd20.txt).
 IDSPEC_IDS = {
+    'IDSPEC_POISON_DMG': 0, 'IDSPEC_COLD_DMG': 1, 'IDSPEC_FIRE_DMG': 2,
+    'IDSPEC_POISON_RES': 3, 'IDSPEC_COLD_RES': 4, 'IDSPEC_FIRE_RES': 5,
+    'IDSPEC_STRENGTH': 6, 'IDSPEC_CONSTITUTION': 7,
+    'IDSPEC_PERCEPTION': 8, 'IDSPEC_DEXTERITY': 9,
+    'IDSPEC_INTELLIGENCE': 10, 'IDSPEC_WISDOM': 11, 'IDSPEC_LUCK': 12,
+    'IDSPEC_GODS_MAGIC_RES': 13, 'IDSPEC_ELEMENTS_MAGIC_RES': 14,
+    'IDSPEC_LIGHTNESS_MAGIC_RES': 15, 'IDSPEC_DARKNESS_MAGIC_RES': 16,
+    'IDSPEC_SHADOWS_MAGIC_RES': 17, 'IDSPEC_NATURE_MAGIC_RES': 18,
+    'IDSPEC_HACKING_RES': 19, 'IDSPEC_CRUSHING_RES': 20,
+    'IDSPEC_PRICKING_RES': 21, 'IDSPEC_MAX_HEALTH': 22,
+    'IDSPEC_MAX_ENERGY': 23, 'IDSPEC_INITIATIVE': 24,
+    'IDSPEC_HEALTH_REGENERATE_TIME': 25,
+    'IDSPEC_ENERGY_REGENERATE_TIME': 26, 'IDSPEC_ACTION_POINTS': 27,
+    'IDSPEC_REPUTATION': 28, 'IDSPEC_ARMOR_CLASS': 29,
+    'IDSPEC_MAX_WEIGHT_CARRIED': 30,
     'IDSPEC_TRANSFER_HEALTH': IDSPEC_TRANSFER_HEALTH,
     'IDSPEC_TRANSFER_ENERGY': IDSPEC_TRANSFER_ENERGY,
+    'IDSPEC_HACKING_DMG': 33, 'IDSPEC_CRUSHING_DMG': 34,
+    'IDSPEC_PRICKING_DMG': 35, 'IDSPEC_GODS_MAGIC_DMG': 36,
+    'IDSPEC_ELEMENTS_MAGIC_DMG': 37, 'IDSPEC_LIGHTNESS_MAGIC_DMG': 38,
+    'IDSPEC_DARKNESS_MAGIC_DMG': 39, 'IDSPEC_SHADOWS_MAGIC_DMG': 40,
+    'IDSPEC_NATURE_MAGIC_DMG': 41, 'IDSPEC_GODS_MAGIC_IMMUN': 42,
+    'IDSPEC_ELEMENTS_MAGIC_IMMUN': 43, 'IDSPEC_LIGHTNESS_MAGIC_IMMUN': 44,
+    'IDSPEC_DARKNESS_MAGIC_IMMUN': 45, 'IDSPEC_SHADOWS_MAGIC_IMMUN': 46,
+    'IDSPEC_NATURE_MAGIC_IMMUN': 47,
     'IDSPEC_HEALTH_CURRENT': IDSPEC_HEALTH_CURRENT,
     'IDSPEC_ENERGY_CURRENT': IDSPEC_ENERGY_CURRENT,
+    'IDSPEC_CHT_HIT': 50, 'IDSPEC_CHT_CRITICAL_HIT': 51,
+    'IDSPEC_MOD_CRITICAL_HIT': 52, 'IDSPEC_CHT_CRITICAL_MISS': 53,
+    'IDSPEC_CHT_DIALOG_LEVEL': 54, 'IDSPEC_CHT_RUN_FROM_EVIL': 55,
+    'IDSPEC_CHT_HIT_THROWING': 56, 'IDSPEC_DMG_THROWING': 57,
+    'IDSPEC_BROKEN_LEFT_FOOT': 58, 'IDSPEC_BROKEN_RIGHT_FOOT': 59,
+    'IDSPEC_BROKEN_LEFT_HAND': 60, 'IDSPEC_BROKEN_RIGHT_HAND': 61,
+    'IDSPEC_BLINDNESS': 62, 'IDSPEC_STONECURSE': 63, 'IDSPEC_FREEZE': 64,
+    'IDSPEC_OGLUSHENIE': 65, 'IDSPEC_RAGE': 66, 'IDSPEC_SANCTITY': 67,
+    'IDSPEC_DEATH_MIRROR': 68, 'IDSPEC_IMBECILITY': 69,
+    'IDSPEC_ELEMENTAL_SHIELD': 70, 'IDSPEC_DISPELL': 71,
+    'IDSPEC_MAP_WALKER': 72, 'IDSPEC_SILENCE': 73,
+    'IDSPEC_SUMMON_DEMISHADOW': 74, 'IDSPEC_SUMMON_ICE_BEAST': 75,
+    'IDSPEC_SUMMON_WINGED_DEMON': 76, 'IDSPEC_SUMMON_VIOLIA': 77,
 }
+# Arms with ported resolve_cast implementations (magic_cost).
+PORTED_IDSPEC_IDS = frozenset({
+    IDSPEC_TRANSFER_HEALTH, IDSPEC_TRANSFER_ENERGY,
+    IDSPEC_HEALTH_CURRENT, IDSPEC_ENERGY_CURRENT})
+# SPECF registration FUN_0042016c (decomp-exe-42016c.txt): ten bits.
 SPECF_BITS = {
     'SPECF_TIME_PERMANENT': SPECF_TIME_PERMANENT,
+    'SPECF_TIME_DAY': 0x02,
+    'SPECF_TIME_NIGHT': 0x04,
+    'SPECF_TIME_INTERVAL': 0x08,
+    'SPECF_TIME_IMMEDIATE': 0x10,
+    'SPECF_TIME_DELAYED': 0x20,
     'SPECF_VALUE_CHANGE_ABSOLUTE': SPECF_VALUE_CHANGE_ABSOLUTE,
     'SPECF_VALUE_CHANGE_RELATIVE': SPECF_VALUE_CHANGE_RELATIVE,
     'SPECF_VALUE_REPLACE': SPECF_VALUE_REPLACE,
+    'SPECF_ANTI_MONSTER_SPECIFIED': 0x200,
 }
 SCHOOL_IDS = {name: sid for sid, name in SCHOOL_NAMES.items()}
 
@@ -358,7 +408,7 @@ def resolve_entry_cast(entry: dict, *, caster_ep, caster_ap, caster_life,
     if not ok:
         return {'cast': False, 'reason': reason, **base, **priced}
     special = next((s for s in entry.get('specials') or ()
-                    if s.get('idspec_id') is not None), None)
+                    if s.get('idspec_id') in PORTED_IDSPEC_IDS), None)
     if special is None:
         return {'cast': False, 'reason': 'no-ported-special', **base,
                 **priced}
