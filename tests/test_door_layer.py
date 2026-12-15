@@ -71,6 +71,25 @@ class DoorLayerTest(unittest.TestCase):
         scene.door_layer.set_state('door_sklad', 1)
         self.assertFalse(scene.door_layer.blocked(255, 112))
 
+    def test_native_player_footprint_admission(self):
+        # Opt-in native Player: center+3x3 footprint via door layer.
+        # l1_3 points:0 entry (279,71) admits; warehouse interior
+        # cell (253,103) admits with the door irrelevant; a CG
+        # passage cell neighborhood stays blocked while closed
+        # because the 3x3 footprint overlaps the wall band.
+        grid = load_grid('l1_3')
+        scene = sr.Scene('l1_3', (4176, 3132))
+        scene.grid_n = 174
+        scene.grid_rows = 174
+        scene.mhdr_data = b'\x00' * 8 + grid[2]
+        scene.door_layer = DoorLayer('l1_3')
+        px, py = 279 * 12 + 6, 71 * 9 + 4
+        self.assertFalse(sr.Player(scene, px, py, native=True).blocked(px, py))
+        ix, iy = 253 * 12 + 6, 103 * 9 + 4
+        self.assertFalse(sr.Player(scene, ix, iy, native=True).blocked(ix, iy))
+        # default Player remains the void-mask contract
+        self.assertFalse(sr.Player(scene, px, py).native)
+
     def test_reach_blocked_by_closed_door(self):
         # Battle-reach layer 0x1000: closed door_sklad blocks the
         # reach line through CG cell (255,112); open clears it.

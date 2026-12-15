@@ -1,0 +1,13 @@
+{
+  "title": "Opt-in native footprint Player (center+3x3) implemented in scene_render; default void-mask contract unchanged",
+  "date": "2026-12-16",
+  "changes": [
+    "replay/scene_render.py: HERO_FOOTPRINT 3x3 constant; Player(scene,x,y,native=False); blocked() dispatches to _blocked_native (px->cell via PERSON_UNIT, footprint cells via scene.door_layer.blocked, falling back to Scene.cell_blocked) when native=True.",
+    "tests/test_door_layer.py: test_native_player_footprint_admission (l1_3 points:0 entry + warehouse interior admit; default stays void-mask). Floor raised 7->8."
+  ],
+  "verification": [
+    "Live census through the real API: all 5 exercised entries admit under Player(native=True).blocked.",
+    "Targeted battery: test_door_layer 8 OK; test_movement+test_native_movement 56 OK. Full battery not rerun (integration milestone pending consumer switch)."
+  ],
+  "remaining": "Consumer switch (placed_terminal/walk_admission walk predicates to native=True) + checkpoint fixture re-verification — next slice, gated on this API."
+}

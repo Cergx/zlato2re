@@ -43,6 +43,11 @@ SUB_X, SUB_Y = 24, 18
 # rather than a claim. Both constants stay switchable and the render path
 # consults them, so any change is observable in the output, not promised.
 PERSON_UNIT = (12, 9)
+
+# Native hero footprint (pairStruct template list, RL_5 live): 3x3 cells
+# around the control cell. Admission is per-cell (center + footprint),
+# not sprite-box. See ffd4 cand0 + occupancy bits in evidence.
+HERO_FOOTPRINT = tuple((dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1))
 DRAW_PERSONS = True
 # Back-to-front compositing by feet row. STRONG_INFERENCE, not native proof:
 # the native z-order for persons is not recovered, but feet-row order is the
@@ -239,11 +244,29 @@ class Player:
 
     STEP = SUB_X // 2
 
-    def __init__(self, scene, x, y):
+    def __init__(self, scene, x, y, native=False):
         self.scene = scene
         self.x, self.y = x, y
+        # Opt-in native admission (center + HERO_FOOTPRINT cells via the
+        # scene door layer / MHDR static bit). Default False keeps the
+        # void-mask contract every walk anchor/checkpoint was proven under.
+        self.native = native
+
+    def _blocked_native(self, x, y):
+        cx, cy = x // PERSON_UNIT[0], y // PERSON_UNIT[1]
+        doors = getattr(self.scene, 'door_layer', None)
+        for dx, dy in HERO_FOOTPRINT:
+            X, Y = cx + dx, cy + dy
+            if doors is not None:
+                if doors.blocked(X, Y):
+                    return True
+            elif self.scene.cell_blocked(X, Y):
+                return True
+        return False
 
     def blocked(self, x, y):
+        if self.native:
+            return self._blocked_native(x, y)
         """True when the player FOOTPRINT leaves the level.
 
         The sprite is 147x214 px but a macro-cell is only 24x18, so testing the
