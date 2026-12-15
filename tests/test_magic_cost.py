@@ -163,6 +163,24 @@ class ResolveCastTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.cast(idspec=0x47)
 
+    def test_dmg_passthrough_delta_and_pools_untouched(self):
+        # Shared-tail trio (0x21..0x23): *out = row_damage passthrough;
+        # resolver accumulates, generic pipeline applies — target
+        # pools untouched here, debits still happen.
+        # row_damage(50, 10, 0x40, 999) == 5 (test_effect_rows pin).
+        out = self.cast(idspec=0x22, amount=10,
+                        flags=SPECF_VALUE_CHANGE_ABSOLUTE,
+                        factor_pct=50, base_damage=999)
+        self.assertEqual(out['delta'], 5)
+        self.assertEqual(out['target_life'], 80)
+        self.assertEqual(out['target_energy'], 50)
+        self.assertEqual((out['caster_ep'], out['caster_ap']), (37, 10))
+
+    def test_dmg_arm_requires_factor_pct(self):
+        with self.assertRaises(ValueError):
+            self.cast(idspec=0x21, amount=10,
+                      flags=SPECF_VALUE_CHANGE_ABSOLUTE)
+
 
 if __name__ == '__main__':
     unittest.main()

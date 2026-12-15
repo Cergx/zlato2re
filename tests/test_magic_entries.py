@@ -216,6 +216,22 @@ class MagicEntriesTest(unittest.TestCase):
             ordered, pool_ep=0, pool_ap=999, intel=11, skill17=1)
         self.assertEqual(poor['reason'], 'no-affordable-healing-spell')
 
+    def test_resolve_entry_cast_dmg_passthrough(self):
+        # Real entry gods_paliza_peruna: CRUSHING_DMG base0/k12,
+        # flags PERMANENT|ABSOLUTE. amount=trunc(12*1.13)=13;
+        # row_damage(0, 13, 0x41) == 13 passthrough.
+        e = self.entries['gods_paliza_peruna']
+        kw = dict(caster_ep=999, caster_ap=999, caster_life=80,
+                  caster_life_max=80, target_life=80, target_energy=50,
+                  intel=11, skill17=1, school_skill=0)
+        out = resolve_entry_cast(e, factor_pct=0, **kw)
+        self.assertTrue(out['cast'])
+        self.assertEqual(out['idspec'], 'IDSPEC_CRUSHING_DMG')
+        self.assertEqual(out['delta'], 13)
+        self.assertEqual(out['target_life'], 80)
+        refused = resolve_entry_cast(e, **kw)
+        self.assertEqual(refused['reason'], 'missing-factor-pct')
+
     def test_header_example_excluded(self):
         # The FORMAT example in the file header is commented out and
         # must not become a parsed entry.

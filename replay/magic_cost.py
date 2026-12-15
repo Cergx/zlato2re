@@ -41,7 +41,8 @@ from __future__ import annotations
 import struct
 
 from replay.effect_rows import (pool_read_delta, pool_write_back,
-                               transfer_energy, transfer_health)
+                               row_damage, tail_out_value, transfer_energy,
+                               transfer_health)
 
 SCHOOL_NAMES = {0: 'GOD', 1: 'LIGHT', 2: 'NATURE', 3: 'ELEMENTALS',
                 4: 'SHADOW', 5: 'DARK'}
@@ -77,8 +78,15 @@ def special_value(base_value: int, k_value: int, scale: float) -> int:
 # percent mode, ABSOLUTE (0x40) flat, REPLACE (0x100) maximum.
 IDSPEC_TRANSFER_HEALTH = 0x1f
 IDSPEC_TRANSFER_ENERGY = 0x20
+IDSPEC_HACKING_DMG = 0x21
+IDSPEC_CRUSHING_DMG = 0x22
+IDSPEC_PRICKING_DMG = 0x23
 IDSPEC_HEALTH_CURRENT = 0x30
 IDSPEC_ENERGY_CURRENT = 0x31
+#: Shared-tail passthrough damage arms (FUN_1404f980: *out = computed
+#: damage, accumulated by the resolver into event damage).
+IDSPEC_DMG_PASSTHROUGH = frozenset((
+    IDSPEC_HACKING_DMG, IDSPEC_CRUSHING_DMG, IDSPEC_PRICKING_DMG))
 SPECF_TIME_PERMANENT = 0x01
 SPECF_VALUE_CHANGE_ABSOLUTE = 0x40
 SPECF_VALUE_CHANGE_RELATIVE = 0x80
@@ -106,7 +114,9 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
                  target_life, target_energy, target_locked=False,
                  base_ep, k_ep, base_ap, k_ap, school, school_skill,
                  intel, skill17, global_mode, flags_f8,
-                 idspec, amount, flags):
+                 idspec, amount, flags, factor_pct=None, base_damage=0,
+                 addon=False, draw_rng=None, attacker_skill2=0,
+                 attacker_skill3=0):
     """Joined contained cast chain: costs -> debit -> one IDSpec arm.
 
     Costs come from spell_ep_cost/spell_ap_cost; an unaffordable
@@ -162,6 +172,21 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
         new_energy = pool_write_back(target_energy, amount, flags)
         out['delta'] = target_energy - new_energy
         out['target_energy'] = new_energy
+    elif idspec in IDSPEC_DMG_PASSTHROUGH:
+        # Shared tail: *out = computed damage (passthrough, no
+        # randomization for the trio); the resolver accumulates it
+        # into event damage and the generic pipeline applies it, so
+        # target pools stay untouched here. factor_pct (the FUN_
+        # 1400a4f8/a870/a6b4 getter percent) is an explicit input.
+        if factor_pct is None:
+            raise ValueError('DMG arm requires factor_pct')
+        damage = row_damage(
+            factor_pct, amount, flags, base_damage, addon=addon,
+            draw_rng=draw_rng, effect_id=idspec,
+            attacker_skill2=attacker_skill2,
+            attacker_skill3=attacker_skill3)
+        out['delta'] = tail_out_value(idspec, damage, addon=addon,
+                                      draw_rng=draw_rng)
     else:
         raise ValueError('unsupported IDSpec arm for resolve_cast: %#x' % idspec)
     return out
