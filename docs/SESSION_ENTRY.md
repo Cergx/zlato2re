@@ -19,18 +19,26 @@ Read in order: this file → `AUTONOMOUS_RE_STATE.md` (compact, 25KB) →
 ## Current priorities (roadmap = docs/GLOBAL_AUDIT_2026-12-13.md)
 
 P0 closed/partial: 0x100 draws formally closed (ebd7d8364a); magic cast
-debit+tick live-verified, per-spell chain remains. Training port waits for
-a scoped consumer. P1: AC/resist/crit getters ported (hero_card); perf
-closed. P2 breadth: walk-edge admissions, merchant qualifications.
+debit+tick live-verified + contained cast join
+(`magic_cost.resolve_cast`), per-spell viewer scenario remains.
+Training port exists (stat_training); consumer waits scoping (mode-0
+unreachable natively; bonus block unpersisted). P1: AC/resist/crit
+getters ported (hero_card); perf closed. P2 breadth: walk-edge
+admissions + merchant census complete (state verified 2026-12-15).
+Pathfind/LOS integration closed 2026-12-15 (ground_routes.plan runs
+native twin; see docs/INTEGRATION_AUDIT_2026-12-15.md addendum).
 
 ## Integration state (detail: docs/INTEGRATION_AUDIT_2026-12-15.md)
 
-Wired: ground movement (viewer/terminal), trade (placed_terminal via
-trade_snapshot/trade_price), merchant generation (save_merchant path),
-0x100 stages inside alt_factor composition. Test/demo-only: pathfind,
-pathcost (via pathfind), los, ai_arm+combat_sim (PORT_ONLY demo trigger +
-scenario_demo), magic_cost (via ai_arm). Biggest gap: native pathfind/LOS
-ported but unconsumed by scenarios.
+Wired: ground movement (viewer via native twin adapter in
+ground_routes.plan; terminal via its own mask-walk), trade
+(placed_terminal via trade_snapshot/trade_price), merchant generation
+(save_merchant path), 0x100 stages inside alt_factor composition,
+pathfind/pathcost/los (via ground_routes.plan + ai_arm ff28).
+Test/demo-only: ai_arm+combat_sim (PORT_ONLY demo trigger +
+scenario_demo), magic_cost.resolve_cast (contained join, no scenario
+consumer yet). Biggest gap: no executable native-flow battle scenario
+(combat remains demo-triggered).
 
 ## Entry points
 

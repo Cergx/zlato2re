@@ -8,9 +8,9 @@ points `replay/input_play.py:12074` (Tk viewer) and
 
 | Module | Ported mechanism | Executable-scenario consumer | Test-only? | Missing inputs / notes |
 |---|---|---|---|---|
-| `replay/pathfind.py` | FUN_1400ff28/ffd4 + twin FUN_14010d38 (budget/tie-break scoped) | none | YES (test_pathfind, test_los) | Scenario movement uses ground_movement/placed_terminal heuristics, NOT native pathfind. Inputs bound in port; consumer integration absent. |
-| `replay/pathcost.py` | FUN_140025ac/25cc/27c4/029dc/02ae0 cost leaves | `pathfind.py` only | effectively YES | Chain ends at test-only pathfind. |
-| `replay/los.py` | FUN_140014d70 + FUN_140012d4c predicates (asm-verified) | none | YES (test_los) | combat_sim does not gate shots by LOS; no scenario consumer. |
+| `replay/pathfind.py` | FUN_1400ff28/ffd4 + twin FUN_14010d38, CENTER-based expansion (footprint gates block, frontier on cand0) | `ground_routes.plan()` via twin adapter (viewer RL5 movement); `ai_arm.tick_override_with_path` via ff28 | WIRED 2026-12-15 | Exact on all 5 captured detour buffers + 4 direct samples. placed_terminal walk still uses its own mask/BFS (separate heuristic, unchanged). |
+| `replay/pathcost.py` | FUN_140025ac/25cc/27c4/029dc/02ae0 cost leaves (trunc heuristic, unsigned compares) | `pathfind.py` | via pathfind | — |
+| `replay/los.py` | FUN_14014d70 + FUN_14012d4c predicates (f64+0.5 const, fistp-trunc cells) | `ground_routes.plan()` LOS (14d70 branch; conservative slice keeps incumbent visible) | WIRED 2026-12-15 | los_clear 8/8 fixture legs; alt conditional corner = conservative semantics. combat_sim still does not gate shots by LOS. |
 | `replay/ai_arm.py` | enemy AI arming (weapon-pick/mask semantics) | `combat_sim.py` | via combat_sim | combat_sim reachable in viewer ONLY via PORT_ONLY demo trigger (input_play.py:3474-3479) + scenario_demo.py offline harness. Native actor tick FUN_14027494 issues no attacks (bound); viewer actors do not run native AI. |
 | `replay/combat_sim.py` | battle simulation over ported stages | input_play PORT_ONLY demo; scenario_demo | demo/offline | Scripted battle driver, not native-flow combat. |
 | `replay/magic_cost.py` | cast EP/AP debit (FUN_140265b4 live-bound) | `ai_arm.py` | via ai_arm/test chain | Viewer imports spell_fx (presentation frames) not cost. Full per-spell cast→effect chain not wired. |
@@ -31,15 +31,21 @@ points `replay/input_play.py:12074` (Tk viewer) and
 
 ## Biggest integration gaps (priority order)
 
-1. **pathfind/los test-only**: native movement and sight predicates are
-   ported+verified but unconsumed; scenario heuristics diverge silently.
-   Integration decision needed: route ground_movement through pathfind
-   inputs, or formally accept heuristic divergence per passage.
+1. ~~**pathfind/los test-only**~~ CLOSED 2026-12-15: ground_routes.plan
+   runs the native twin+14D70 adapter (5/5 detours exact); ai_arm
+   tick_override_with_path derives path_ok via ff28. placed_terminal
+   mask-walk remains its own heuristic (documented divergence).
 2. **combat only as demo**: ai_arm+combat_sim+magic_cost form a closed
    test/demo chain; no executable native-flow battle scenario exists.
-3. **magic**: debit+tick verified live, but per-spell cast chain unwired
-   in viewer (spell_fx is presentation only).
-4. **training**: FUN_1400aabc family mapped, unported — no consumer scoped.
+   Contained cast join landed 2026-12-15 (magic_cost.resolve_cast:
+   costs->debit->arms 0x1f/0x20/0x30/0x31) but no scenario consumer.
+3. **magic**: debit+tick verified live, contained cast join ported
+   (resolve_cast), but per-spell cast unwired in viewer (spell_fx is
+   presentation only; no targeting/round flow).
+4. **training**: FUN_1400aabc family ported (stat_training, mode-0
+   unreachable in shipped image, mode-1 via dispatcher FUN_140409d4);
+   no executable consumer scoped (bonus block is in-memory only, not
+   persisted — a save-editor consumer would fabricate persistence).
 
 Evidence: importer census this audit (grep, 2026-12-15); module headers in
 replay/pathfind.py, replay/los.py, replay/ai_arm.py, replay/combat_sim.py.
