@@ -1,0 +1,7 @@
+{
+  "title": "DISPELL context-reload semantics BOUND (dispatcher census gap 2 closed): FUN_1400e020 is a thunk to FUN_14007e20(ctx,key). FUN_14007e20: rec = vcall slot+4(ctx,key); if rec: ctx+0x14:=key, copy 0x47 dwords rec->ctx+0x50 (block +0x50..+0x168 exclusive end), vcall slot+0xc() recompute, vcall slot+0x10(ctx+0x40); else: zero the same 71 dwords +0x50..+0x168 (0x47 stores) and leave ctx+0x14 unchanged. DISPELL arm (FUN_1404f980 0x47): target status count +0x14f4:=0 then this reload. Port: replay/magic_cost.py DISPELL arm now emits target_context_block copied-71/zeroed-71 alongside target_context; record presence remains explicit input target_reload_ok (derivable only from live record table). Pinned in tests/test_magic_cost.py (53 tests OK incl magic_entries). Remaining dispatcher-census gaps: id0/1 in-dispatcher record appends equivalence, SUMMON spawn internals, no-arm buff application path, cast-send path",
+  "date": "2026-12-15",
+  "sources": "Ghidra srv_p3 CreateAndDump FUN_1400e020 (thunk, 313 chars) + FUN_14007e20 (3727 chars) runs/dur168-20261215/q4,q5-ghidra.log; DISPELL port replay/magic_cost.py:258; tests 53 OK via run_all filter",
+  "finding": "The 71-dword block is the calculator stat context (same +0x14 key field the manager slot+0x50 compares before reloading). DISPELL thus fully resets target statuses AND resyncs calculator context to target record (or zeroes it when target record absent).",
+  "status": "BOUND + PORTED (explicit presence input retained)"
+}

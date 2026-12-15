@@ -257,9 +257,14 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
                                           draw_rng=draw_rng)
     elif idspec == IDSPEC_DISPELL:
         # target+0x14f4 (status count) := 0, then FUN_1400e020 ->
-        # FUN_14007e20 reloads the target context from its record
-        # (failure path zeroes the stat block); the reload outcome
-        # stays an explicit input.
+        # FUN_14007e20(ctx, target_key): record lookup via vcall
+        # slot+4; found -> ctx+0x14 := key and the 71-dword stat
+        # block ctx+0x50..+0x168 is copied from the record (then
+        # vcall slot+0xc recompute and slot+0x10(ctx+0x40) visit);
+        # not found -> the same 71 dwords are zeroed and ctx+0x14
+        # is left unchanged. Record presence stays the explicit
+        # target_reload_ok input (evidence/dispell-context-
+        # 20261215.json).
         if target_status_count is None:
             raise ValueError('DISPELL arm requires target_status_count')
         out['delta'] = 0
@@ -267,6 +272,10 @@ def resolve_cast(*, caster_ep, caster_ap, caster_life, caster_life_max,
         if target_reload_ok is not None:
             out['target_context'] = ('reloaded' if target_reload_ok
                                      else 'zeroed')
+            out['target_context_block'] = ('copied-71'
+                                           if target_reload_ok
+                                           else 'zeroed-71')
+
     elif idspec == IDSPEC_MAP_WALKER:
         # *(DAT_1407fb70+0x8c) := 1 (global settings flag; consumer
         # state not modeled in the port).

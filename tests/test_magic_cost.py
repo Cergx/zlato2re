@@ -219,11 +219,13 @@ class ResolveCastTest(unittest.TestCase):
         self.assertEqual(out['delta'], 0)
         self.assertEqual(out['target_status_count'], 0)
         self.assertEqual(out['target_context'], 'reloaded')
+        self.assertEqual(out['target_context_block'], 'copied-71')
         self.assertEqual((out['caster_ep'], out['caster_ap']), (37, 10))
         zeroed = self.cast(idspec=IDSPEC_DISPELL, amount=1,
                            flags=SPECF_VALUE_CHANGE_ABSOLUTE,
                            target_status_count=0, target_reload_ok=False)
         self.assertEqual(zeroed['target_context'], 'zeroed')
+        self.assertEqual(zeroed['target_context_block'], 'zeroed-71')
         with self.assertRaises(ValueError):
             self.cast(idspec=IDSPEC_DISPELL, amount=1,
                       flags=SPECF_VALUE_CHANGE_ABSOLUTE)
