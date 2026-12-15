@@ -1,0 +1,7 @@
+{
+  "title": "Fresh-PID 0x100 attempt 78: attached/bound/detached clean, zero CALL_CALC sampled (range phase errored)",
+  "date": "2026-12-15",
+  "attempts_note": "Attempt numbers 66/67 were already consumed by earlier same-day sessions (live-formula66/67 dirs pre-existed with turn-observer data); first two launches this pass blocked pre-attach on spawn mkdir(exist_ok=False) and overwrote only the capture*.json reports in those shared dirs (hits.jsonl evidence untouched). Prior attempts 66-69,77 censused offline: only SKIP_CALL 0x40-filtered rows, no CALL_CALC, no ATTACK_GATE/MOD34 rows.",
+  "run78": "runs/formula-100/live-formula78/capture78.json: status no_same_call_match; observer attached (MASKWATCH_BOUND+READY), shots 1 and 3 hit_ok True with clicks delivered; zero CALL_CALC and zero SKIP_CALL in hits (Ilon never attacked during window); range-phase retreat raised '1' on shots 3-5 (target_record hero lookup) so distance variation never executed; detach exit 0, DR dirty=[], target_alive True; game_closed True; no GoldenLand/DXWnd/ObserveMask processes remain.",
+  "verdict": "Fresh-PID 0x100 with ATTACK_GATE>0 + MOD34_RET same-call remains UNPROVEN. Pipeline (launch/stage/load/combat/attach/bind/detach/cleanup) is healthy and proven again in one process. The blocker is Ilon attack occurrence/band, not instrumentation. Further blind retries have low expected value; a successful sample needs Ilon to actually attack at range band, which 10+ attempts (57-69,77,78) never produced in fresh PID."
+}
