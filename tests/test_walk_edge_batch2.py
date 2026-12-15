@@ -76,7 +76,9 @@ class WalkEdgeBatch2Test(unittest.TestCase):
             self.assertTrue(walk_target_supported(src, scr, tgt), (src, scr, tgt))
         self.assertFalse(walk_target_supported('l2_2_1', 'tg_exit_L2_2_2.scr', 'l2_2_2'))
         self.assertFalse(walk_target_supported('l2_2_1', 'tg_exit_L2_2_3.scr', 'l2_2_3'))
-        self.assertFalse(walk_target_supported('l3_1', 'tg_exit_L3_1_2.scr', 'l3_1_2'))
+        # l3_1 -> l3_1_2 was excluded here at batch2 admission (46ec5b4a9)
+        # but admitted later with P88 anchor pin (cc840de38,
+        # evidence/walk-edge-l3_1_2-p88-admitted-20261215.json).
 
     def test_terminal_drives_each_leg(self):
         for argv, legs, target in CASES:
