@@ -1,0 +1,13 @@
+{
+  "title": "Skirmish slice 4: explicit LOS gate (model layer); native combat visibility predicate unbound, nothing invented",
+  "date": "2026-12-15",
+  "native_basis": "Resolver FUN_14019b84 gates are reach (FUN_14034ae8 path+actor-at-cell) and relation matrix (FUN_140197c8 -> FUN_14016998 world-grid relation), NOT a geometric LOS predicate (evidence/enemy-resolver-weapon-branch-20261215.json, ai_arm.spell_dangerous). Geometric DDA predicates FUN_14014d70/FUN_14012d4c ARE ported (replay/los.py los_clear/los_clear_alt) and fixture-arbitrated for path smoothing (evidence/los-predicates-scoped-20261215.json; los_clear docstring: trunc(v+0.5) matches all 8 RL5 fixture legs). No retained trace binds a player-attack LOS predicate, so the gate takes the predicate as an explicit caller input instead of guessing one.",
+  "change": "combat_sim: new_battle_state(los=None)/new_skirmish(los=None); step_attack gate order range -> LOS -> AP -> ammo: when a predicate is modeled and both cells known, blocked line refuses 'no-los' (no costs/draws, turn held); inert otherwise (frozen demo unchanged). Viewer: hero cell already tracked in state; LOS binding deferred (no Ilon position exists in the viewer scene to test a line against).",
+  "verification": "Probe via tests: blocked predicate -> no-los refusal, AP/ammo untouched, round/current held; clear predicate admits; predicate without positions inert. Targeted runner: test_combat_sim 29 + test_los 15 + test_pathfind 15 + test_scenario_demo 9 + test_ai_arm 39 = 107 OK (test_pathfind floor aligned 13->15 to actual; pre-existing stale-low). No full battery (targeted policy).",
+  "approximations": [
+    "Gate order range->LOS->AP->ammo is a modeling choice; native player affordance order unbound.",
+    "Spell branch ungated by LOS (spell targeting gates separate, cf. cast-targeting-gate evidence).",
+    "Viewer scene binding (route_world pass_grid/collision + Ilon cell) pending Ilon placement."
+  ],
+  "next": "Ilon placement/position in viewer scene (enables range+LOS live); skirmish checkpoint persistence (ammo/records/Ilon LIFE/round) into the journey checkpoint codec; Zemfira companion ammo source."
+}

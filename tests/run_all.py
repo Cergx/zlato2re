@@ -50,7 +50,7 @@ FLOORS = {
     'test_effect_rows.py': 33,
     'test_modifier_eval.py': 8,
     'test_pathcost.py': 8,  # FUN_140025ac/25cc/27c4/029dc/02ae0 leaves
-    'test_pathfind.py': 13,  # FUN_1400ff28/ffd4 + FUN_14010d38 twin
+    'test_pathfind.py': 15,  # FUN_1400ff28/ffd4 + FUN_14010d38 twin (floor aligned 2026-12-15: actual 15)
     'test_slice_inputs.py': 6,
     'test_physical_damage.py': 5,
     'test_cscript_dialogue_subset.py': 83,
@@ -281,7 +281,7 @@ FLOORS = {
     'test_c415_held_load_repair.py': 1,
     'test_hero_card.py': 15,
     'test_persons_template.py': 3,
-    'test_combat_sim.py': 28,  # +2 LIFE/alive invariant + ammo-family tests (2026-12-15); action/turn/round rewrite; +3 range/Zemfira; +3 AP
+    'test_combat_sim.py': 29,  # +1 LOS gate test (2026-12-15); +2 LIFE/ammo-family; action/turn/round rewrite
     'test_magic_entries.py': 26,  # +1 immunity getter-fed wire test; +1 gods_ice_blood buff row (brick_wall retargeted); +1 pre-roll resisted; +1 effect-records join; +1 cold float time_scale
     'test_ai_arm.py': 39,  # +1 weapon_flags_word derivation (FUN_140557d0); +1 d598 mode gate; +1 mask builder; +1 weapon_ap_cost; +2 branch/tail; +5 AoE scan
     'test_terminal_legs_l13.py': 9,

@@ -234,6 +234,28 @@ class CombatSimTest(unittest.TestCase):
             worn_ranged_family(((4, 620, 1),), templates, labels))
         self.assertEqual(set(FAMILY_AMMO['WPN_bolt']), {922, 923, 924})
 
+    def test_skirmish_los_gate(self):
+        # LOS gate (explicit predicate): blocked line refuses
+        # 'no-los' before AP/ammo costs and holds the turn; a
+        # clear predicate admits; without both positions modeled
+        # the predicate stays inert.
+        blocked = lambda src, tgt, sp, tp: False
+        sk = new_skirmish(positions={'hero': (0, 0), 'ilon': (5, 0)},
+                          los=blocked, seed=1)
+        st = sk['state']
+        events = skirmish_action(sk)
+        self.assertEqual(events[0]['refused'], 'no-los')
+        self.assertEqual(st['pools']['hero'], [50, 38])
+        self.assertEqual(st['ammo']['hero'], [[919, 50], [920, 50]])
+        self.assertEqual(sk['current'], 'hero')
+        self.assertEqual(sk['round'], 1)
+        clear = lambda src, tgt, sp, tp: True
+        sk2 = new_skirmish(positions={'hero': (0, 0), 'ilon': (5, 0)},
+                           los=clear, seed=1)
+        self.assertNotIn('refused', skirmish_action(sk2)[0])
+        sk3 = new_skirmish(los=blocked, seed=1)
+        self.assertNotIn('refused', skirmish_action(sk3)[0])
+
     def test_hero_spell_boiling_blood(self):
         # Opt-in spell join with native AP semantics: AP recomputes
         # at each hero turn start, so the EP13/AP20 cast is

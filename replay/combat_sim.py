@@ -154,7 +154,7 @@ def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
                      hero_weapon_cost=HERO_WEAPON_COST, turn_ap=None,
                      positions=None, weapon_range=None,
                      hero_ammo_family='WPN_arrow',
-                     zem_ammo_family='WPN_bolt'):
+                     zem_ammo_family='WPN_bolt', los=None):
     """Explicit battle state for step_attack (viewer skirmish + demo).
 
     Life/alive/ammo/pools/records are plain mutable containers the
@@ -182,6 +182,16 @@ def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
     vs .itm attack_distance are NOT bound (80 for bow 713 cannot
     be cells if dist is cells) — callers pass range in dist units
     explicitly; default None = ungated (frozen demo unchanged).
+
+    LOS (optional, explicit): state['los'] is a caller predicate
+    los(src, tgt, src_pos, tgt_pos) -> bool (clear). The native
+    combat-side visibility predicate for player attacks is not
+    separately bound (resolver gates are reach FUN_14034ae8 +
+    relation matrix FUN_140197c8; replay/los.py ports the
+    path-smoothing DDA predicates FUN_14014d70/FUN_14012d4c,
+    fixture-arbitrated). Callers bind los_clear with scene
+    pass_grid/collision inputs when available; default None =
+    ungated. Gate order: range -> LOS -> AP -> ammo.
     """
     life = dict(max_life or MAX_LIFE)
     spell_entry = None
@@ -210,6 +220,7 @@ def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
             'weapon_cost': weapon_cost, 'turn_ap': dict(turn_ap),
             'positions': dict(positions or {}),
             'weapon_range': dict(weapon_range or {}),
+            'los': los,
             'records': {name: [] for name in life},
             'spell_entry': spell_entry, 'hero_spell': hero_spell,
             'spell_args': {'intel': 11, 'skill17': 1, 'school_skill': 1,
@@ -300,6 +311,16 @@ def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
                            'crit': False, 'refused': 'out-of-range',
                            'dist': dist, 'life': dict(life)})
             return events
+    # LOS gate (only when a predicate is modeled and both cells
+    # are known): blocked line refuses before AP/ammo costs.
+    los_fn = state.get('los')
+    if los_fn is not None and src in positions and tgt in positions:
+        if not los_fn(src, tgt, positions[src], positions[tgt]):
+            events.append({'round': rnd, 'src': src, 'tgt': tgt,
+                           'via': 'mean', 'hit': False, 'dmg': 0,
+                           'crit': False, 'refused': 'no-los',
+                           'dist': dist, 'life': dict(life)})
+            return events
     # AP admission (FUN_1400a014 <= actor+0x1504 compare, RE-C572):
     # insufficient AP refuses before any ammo spend or RNG draw.
     ap_cost = (state.get('weapon_cost') or {}).get(src)
@@ -375,7 +396,8 @@ def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
                  positions=None, weapon_range=None,
                  zem_ammo=((924, 50),), include_zem=False,
                  hero_ammo_family='WPN_arrow',
-                 zem_ammo_family='WPN_bolt', turn_order=None):
+                 zem_ammo_family='WPN_bolt', turn_order=None,
+                 los=None):
     """Viewer skirmish session over a persistent battle state.
 
     Native turn structure (C589/C582 live): a combatant's TURN
@@ -401,7 +423,7 @@ def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
                           turn_ap=turn_ap, positions=positions,
                           weapon_range=weapon_range,
                           hero_ammo_family=hero_ammo_family,
-                          zem_ammo_family=zem_ammo_family)
+                          zem_ammo_family=zem_ammo_family, los=los)
     set_life(st, 'hero', hero_life)
     if turn_order is None:
         turn_order = ('hero', 'zem', 'ilon') if include_zem \
