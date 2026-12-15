@@ -1,0 +1,13 @@
+{
+  "title": "MDSC masks do not write collision layers (render/sorting assets); static 0x100 + door CG + occupancy are the complete blocking inputs",
+  "date": "2026-12-15",
+  "evidence_chain": [
+    "EXE builder FUN_00426490 BLK_MDSC section copies 16-byte placement records into level+0x8d3c array only — no +0x330 writes; the only +0x330-filled region is the MHDR stream loop (asm/decompile census, runs/passability-c/-b2).",
+    "RL_5: 36 MDSC placements (mask placements decoded offline: count + 16B records, field[1]=mask index, field[2..3]=px coords). Placement mask_3 at px (762,795) = cell (63,88) lies INSIDE the captured terrain patch (bounds x54-80, y64-90), yet the native fixture blocked set == MHDR 0x100 bits exactly (0 FP/FN, 729 cells) with no mask footprint cells — masks do not set the 0x100 layer.",
+    "Route-world occupancy fixture lists only actor footprints (ids 1-3) at command time, no mask cells — masks do not write the DAT_14088dac occupancy grid either.",
+    "Client setter census (FindVirtCall +0x68: 89 sites, +0x6c: 91 sites): the heaviest callers (FUN_12025634, FUN_12023964) never reference the level global DAT_12110f3c (decompiled, 0 refs); Sept mask-consumer evidence shows placement-coordinate subtraction for rendering via level slot+0x20 (0x427f38), no setter call.",
+    "Door CG is the only group-apply writer (Server FUN_14024228); no other apply_group caller exists in Server (FindVirtCall 0x74/0x78 census = that one function)."
+  ],
+  "limits": "Per-site discrimination of all 180 Client +0x68/+0x6c sites by receiver identity was not exhaustive; the conclusion rests on builder structure + RL_5 exactness + top-caller inspection. A mask writing the 0x1000 layer only in unobserved areas cannot be excluded by the patch alone, but no writer path was found in builder, Server, or inspected Client mask code.",
+  "status": "MDSC collision role: NONE (bounded proof). Blocking inputs complete: MHDR static 0x100, door CG (0x100|0x1000), actor occupancy, 0x1000 static bits for reach."
+}
