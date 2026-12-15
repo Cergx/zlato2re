@@ -6925,6 +6925,26 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'p707l13-walk-checkpoint.json', 875, 767, 163, 'merchant',
             'nearest=L0.P707_spelltraider2@68,46 distance=6')
 
+    def test_walk_p707l13_loopback_generated(self):
+        # Loopback: l13_1 anchor (34,33) -> tg_exit_L13_1_1
+        # (78,503) -> l13_1_1 -> return tg_exit_L13_1 (804,603)
+        # via the exact admitted edge
+        # ('l13_1_1','tg_exit_L13_1.scr','l13_1') to entry
+        # L13_1_e_L13_1_1 -> p707l13 purchase + resume.
+        self._walk_anchor_run(
+            'l13_1', 34, 33,
+            ['exit-select tg_exit_L13_1_1.scr 78 503',
+             'exit-select tg_exit_L13_1.scr 804 603'],
+            'p707l13', '68 46', 69,
+            'Bound generated merchant ledger: revision=0 '
+            'merchant=L0.P707_spelltraider2 buyer_wallet=1000 '
+            'seller_wallet=642 (seller wallet approximate).',
+            'PORT_ONLY generated merchant purchase: instance=69 '
+            'ref=1583 x1 for 125.',
+            'Wallets: Hero 1000->875; merchant 642->767.',
+            'p707l13-loopback-checkpoint.json', 875, 767, 163, 'merchant',
+            'nearest=L0.P707_spelltraider2@68,46 distance=6')
+
     def test_walk_p448l9_l9_1_generated_anchor(self):
         # l9_1 fresh anchor at packaged entry L9_1_e_L9_2 (199,76).
         self._walk_anchor_run(
