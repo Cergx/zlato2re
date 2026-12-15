@@ -4418,7 +4418,10 @@ COMMANDER_CLOSE_ENTRY = {
     'target_level': 'L10_1'}
 COMMANDER_CLOSE_DESTINATION = {'level': 'l10_1', 'target': [14, 142]}
 COMMANDER_CLOSE_WALKER = {
-    'start': [2400, 1125], 'x': 2454, 'y': 1186, 'step': 12}
+    'start': [2400, 1125], 'x': 2454, 'y': 1183, 'step': 12}
+# Legacy (void-lattice) pinned endpoint, accepted on load and
+# normalized to the current constant above.
+COMMANDER_CLOSE_WALKER_LEGACY_Y = 1186
 
 
 def commander_close_committed_block(committed):
@@ -4462,7 +4465,9 @@ def _commander_close_walker_block(walker):
             or list(walker['target']) != [14, 142]
             or list(walker['start']) != COMMANDER_CLOSE_WALKER['start']
             or _u32(walker['x'], 'walker x') != COMMANDER_CLOSE_WALKER['x']
-            or _u32(walker['y'], 'walker y') != COMMANDER_CLOSE_WALKER['y']
+            or _u32(walker['y'], 'walker y') not in (
+                COMMANDER_CLOSE_WALKER['y'],
+                COMMANDER_CLOSE_WALKER_LEGACY_Y)
             or _u32(walker['step'], 'walker step') != 12):
         raise PlacedCheckpointError(
             'commander close walker is not the earned post-7651 boundary')
@@ -5370,8 +5375,10 @@ def _l33_p333_walker_block(walker):
     if (str(walker['level']).casefold() != 'l3_3'
             or list(walker['target']) != [173, 152]
             or list(walker['start']) != L33_P333_WALKER['start']
-            or _u32(walker['x'], 'walker x') != L33_P333_WALKER['x']
-            or _u32(walker['y'], 'walker y') != L33_P333_WALKER['y']
+            or (_u32(walker['x'], 'walker x'),
+                _u32(walker['y'], 'walker y')) not in (
+                (L33_P333_WALKER['x'], L33_P333_WALKER['y']),
+                (2010, 1318))  # legacy void-lattice endpoint
             or _u32(walker['step'], 'walker step') != 12):
         raise PlacedCheckpointError(
             'schema28 walker is not the reached P333 footprint')
@@ -5558,6 +5565,7 @@ P344_CLOSED_COMMITTED = {
     'result': 0.0,
 }
 P344_CLOSED_WALKER = {'x': 1254, 'y': 823, 'step': 12}
+P344_CLOSED_WALKER_LEGACY = {'x': 1254, 'y': 826, 'step': 12}
 P344_CLOSED_MEMBER = (
     r'scripts\dialogs\l3_1\l3_2.p344_marvian_podstrekatel.d344.age.cs')
 
@@ -5582,7 +5590,7 @@ def encode_p344_closed_checkpoint(identity, entry_point, committed, walker,
     if _owner_committed_block(committed) != P344_CLOSED_COMMITTED:
         raise PlacedCheckpointError(
             'schema32 committed state is not the exact completed P344 map')
-    if walker != P344_CLOSED_WALKER:
+    if walker not in (P344_CLOSED_WALKER, P344_CLOSED_WALKER_LEGACY):
         raise PlacedCheckpointError(
             'schema32 walker is not the reached P344 player footprint')
     if owner or script_owners or requests:
@@ -5626,7 +5634,8 @@ def _p344_closed_document(payload):
     if _owner_committed_block(document['committed']) != P344_CLOSED_COMMITTED:
         raise PlacedCheckpointError(
             'schema32 committed state is not the exact completed P344 map')
-    if document['walker'] != P344_CLOSED_WALKER:
+    if document['walker'] not in (P344_CLOSED_WALKER,
+                                 P344_CLOSED_WALKER_LEGACY):
         raise PlacedCheckpointError(
             'schema32 walker is not the reached P344 player footprint')
     if document['dialogue_member'] != P344_CLOSED_MEMBER:

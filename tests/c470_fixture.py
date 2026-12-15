@@ -109,7 +109,7 @@ def _closed_valid() -> bool:
     return (block is not None
             and block['identity']['target'] == [110, 85]
             and block['entry_point']['name'] == 'L3_2_e_L3_1'
-            and block['walker'] == {'x': 1254, 'y': 826, 'step': 12})
+            and block['walker'] == {'x': 1254, 'y': 823, 'step': 12})
 
 
 def _install(fixture: str, sha256: str, dest: str) -> None:

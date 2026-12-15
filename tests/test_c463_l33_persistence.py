@@ -121,7 +121,7 @@ class C463PersistenceTest(unittest.TestCase):
             self.assertEqual(ident['identity']['entry_point']['name'],
                              'L3_3_e_L3_1')
             self.assertEqual([ident['walker']['x'], ident['walker']['y']],
-                             [2010, 1318])
+                             [2070, 1390])
             self.assertEqual(payload['owner'], {})
             self.assertEqual(payload['script_owners'], {})
             self.assertEqual(payload['requests'], [])

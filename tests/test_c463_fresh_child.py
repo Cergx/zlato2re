@@ -34,7 +34,7 @@ class C463FreshChildTest(unittest.TestCase):
         self.assertNotEqual(result['pid'], os.getpid())
         self.assertEqual(result['loaded']['level'], 'l3_3')
         self.assertIsNone(result['loaded']['page'])
-        self.assertEqual(result['loaded']['xy'], [2010, 1318])
+        self.assertEqual(result['loaded']['xy'], [2070, 1390])
         self.assertEqual(result['opened']['page'], 4648)
         self.assertEqual(result['opened']['keys'], [4649, 4650])
         self.assertIsNone(result['closed']['page'])

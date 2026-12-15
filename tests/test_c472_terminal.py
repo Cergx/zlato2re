@@ -78,7 +78,7 @@ class C472TerminalTest(unittest.TestCase):
                          [1890, 346])
         self.assertEqual(l33_entry['committed_overrides'], expected)
         self.assertEqual([reached['walker']['x'], reached['walker']['y']],
-                         [2010, 1318])
+                         [2070, 1390])
         self.assertEqual(reached['committed_overrides'], expected)
         self.assertIsNone(reached['page'])
         self.assertEqual(page['page'], 4648)

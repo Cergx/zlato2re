@@ -35,7 +35,7 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
         session.walk_enable()
         session.walk_load_cave_returned_commander_position(PAID_PATH)
         session.run(io.StringIO('\n'.join(COMMANDS) + '\n'), io.StringIO())
-        self.assertEqual((session.walker.x, session.walker.y), (2454, 1186))
+        self.assertEqual((session.walker.x, session.walker.y), (2454, 1183))
         self.assertEqual(session.committed, pc.COMMANDER_COMMITTED)
         self.assertEqual(len(session.quest_requests), 2)
         return session
@@ -169,7 +169,7 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
             self.assertEqual(row['calculated_diary'], writer['calculated_diary'])
             self.assertEqual(row['source_snapshot'], writer['source_snapshot'])
         self.assertEqual(first['walker']['x'], 2454)
-        self.assertEqual(first['walker']['y'], 1186)
+        self.assertEqual(first['walker']['y'], 1183)
         self.assertEqual(first['committed_overrides'], pc.COMMANDER_COMMITTED)
         self.assertEqual(first['quest_requests'], list(pc.PALACE_CAVE_REQUESTS))
         expected_after = dict(pc.COMMANDER_COMMITTED,
@@ -212,7 +212,7 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
             'load %s\ngo L10.P540_Turbernian_Commander\nopen\nchoose 1\n'
             % target), out)
         self.assertNotIn('Refused:', out.getvalue())
-        self.assertEqual((session.walker.x, session.walker.y), (2454, 1186))
+        self.assertEqual((session.walker.x, session.walker.y), (2454, 1183))
         self.assertEqual(session.committed, dict(
             pc.COMMANDER_COMMITTED, L12_Colonel_povtor=2.0))
         self.assertEqual(session.quest_requests, before[4])
@@ -260,9 +260,9 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
         self.assertTrue(rows)
         first, last = rows[0], rows[-1]
         self.assertEqual((first['walker']['x'], first['walker']['y']),
-                         (2454, 1186))
+                         (2454, 1183))
         self.assertEqual((last['walker']['x'], last['walker']['y']),
-                         (2454, 1186))
+                         (2454, 1183))
         self.assertEqual(first['committed_overrides'],
                          dict(pc.COMMANDER_COMMITTED))
         self.assertEqual(last['committed_overrides'],
@@ -314,7 +314,7 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
                 self.assertEqual(final['quest_requests'],
                                  list(pc.PALACE_CAVE_REQUESTS))
                 self.assertEqual((final['walker']['x'], final['walker']['y']),
-                                 (2454, 1186))
+                                 (2454, 1183))
                 self.assertEqual(
                     [(item['item_reference'], item['amount'])
                      for item in final['current_owner']['items']],

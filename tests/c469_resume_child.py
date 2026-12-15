@@ -231,7 +231,9 @@ def mainloop(root, *args, **kwargs):
             hashlib.sha256(open(CHECKPOINT, 'rb').read()).hexdigest() == before)
         RESULT['result'] = 'admitted'
     except Exception as exc:
+        import traceback
         RESULT['error'] = '%s: %s' % (type(exc).__name__, exc)
+        RESULT['traceback'] = traceback.format_exc()
     finally:
         with open(OUT, 'w', encoding='utf-8') as stream:
             json.dump(RESULT, stream, ensure_ascii=False, indent=2)

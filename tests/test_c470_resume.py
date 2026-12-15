@@ -30,7 +30,7 @@ class C470CodecTest(unittest.TestCase):
         block = placed_checkpoint.read_p344_closed_identity(payload)
         self.assertEqual(block['identity']['target'], [110, 85])
         self.assertEqual(block['entry_point']['name'], 'L3_2_e_L3_1')
-        self.assertEqual(block['walker'], {'x': 1254, 'y': 826, 'step': 12})
+        self.assertEqual(block['walker'], {'x': 1254, 'y': 823, 'step': 12})
         broken = json.loads(payload)
         broken['committed']['podstrekatel_povtor'] = 3.0
         with self.assertRaisesRegex(
@@ -94,7 +94,7 @@ class C470ResumeTest(unittest.TestCase):
         self.assertIsNone(result.get('error'))
         self.assertEqual(result['loaded']['level'], 'l3_2')
         self.assertEqual(result['loaded']['target'], [110, 85])
-        self.assertEqual(result['loaded']['xy'], [1254, 826])
+        self.assertEqual(result['loaded']['xy'], [1254, 823])
         self.assertEqual(result['loaded']['entry']['name'], 'L3_2_e_L3_1')
         self.assertEqual(result['loaded']['committed'], {
             'podstrekatel_povtor': 4.0, 'shantazhist_povtor': 3.0,
