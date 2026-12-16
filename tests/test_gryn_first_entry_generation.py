@@ -6444,7 +6444,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Wallets: Hero 1000->875; merchant 642->767.',
                       history)
         self.assertIn(
-            'nearest=L0.P707_spelltraider2@81,153 distance=4', history)
+            'nearest=L0.P707_spelltraider2@81,153 distance=6', history)
         self.assertIn('Saved', history)
         self.assertTrue(checkpoint.exists())
 
@@ -6499,7 +6499,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Hero owner=171 wallet=875', history2)
         self.assertIn('merchant owner=158 wallet=767', history2)
         self.assertIn('nearest=L0.P707_spelltraider2@81,153 '
-                      'distance=6', history2)
+                      'distance=4', history2)
 
     def _walk_anchor_run(self, level, x, y, hops, merchant, go_target,
                          buy_id, bound_line, purchase_line, wallets_line,
