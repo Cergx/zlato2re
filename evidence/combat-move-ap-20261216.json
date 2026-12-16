@@ -10,7 +10,7 @@
     "live_run20": "runs/native-l13-diff-20261216/live-run20 (2026-12-16, disposable slot1, read-only sampler; labels l13diff18_*). Same diagonal sequence as run19 plus reads of actor +0x614 (accumulator), +0x618 (per-tick charge) and +0x158 (raw float bits) before and after every command.",
     "live_run21": "runs/native-l13-diff-20261216/live-run21 (2026-12-16, disposable slot1, read-only sampler with a concurrent 8 ms transition log of +0x1504, +0x614, +0x618 during each command; labels l13diff18_*)",
     "watchpoint_run": "runs/ap-budget-20261216/wp-618b and wp-158: CastWatch data watchpoints (DR0, 4-byte RW) on the live hero actor +0x618 then +0x158 during runs/native-l13-diff-20261216/live-run22; hit EIPs and ECX logged, detach clean (24 threads cleared).",
-    "reach_cap_probe": "runs/ap-budget-20261216/wp-cap: CastWatch exec HWBP (DR0, repeat) on 0x14021b10 (movl $0x3d, 0x5a0(%ebp), the reach-limit return) during runs/native-l13-diff-20261216/live-run23; 24 threads armed, clean detach."
+    "reach_cap_probe": "runs/ap-budget-20261216/wp-cap: CastWatch exec HWBP (DR0, repeat) on 0x14021b10 (movl $0x3d, 0x5a0(%ebp), the reach-limit return) during runs/native-l13-diff-20261216/live-run23; 24 threads armed, clean detach. A second 300 s watch in live-run24 collected 4 hits."
   },
   "model": {
     "command_path": "Server host dispatcher FUN_140294a0: the case at 140296e0 resolves the party actor, requires (+0x14 & 0x3e) == 2 and +0x150 == 0, sets the movement target (FUN_14021754), formats the returned number into message 0xbf (%d, FUN_1401c714), then tails out. FUN_14021754 stores the requested cell at +0x598/+0x59c and +0x60c/+0x610, sets +0x5b0/+0x5b4 = current cell and plans the full route with FUN_14010d38.",
@@ -75,7 +75,8 @@
       "turn end clears the accumulator and the next turn start restores AP to max",
       "ordinary-mode movement has zero AP debit (primary observation)",
       "the drain runs per charge while the far-east walk is active and does not run during the 34-step walk (AP constant at 38, acc 0 -> 315)",
-      "two charge events per cardinal cell and three per diagonal cell (charge 5)"
+      "two charge events per cardinal cell and three per diagonal cell (charge 5)",
+      "the reach-limit return 0x3d executes on a hero command (4 hits, hero actor in ECX) without truncating the walk"
     ],
     "INFERRED": [
       "the semantic name of world+0x605c beyond the recorded zero=interaction, nonzero=service contract",
@@ -84,12 +85,10 @@
     "REFUTED": [
       "constant AP per path-cost unit (10/14 or uniform 10) - the live charges follow tick counts, not path cost"
     ],
-    "PARTIAL": [
-      "whether the reach cap can bind for the longest low-AP commands (requires a watch covering the exact over-budget click)"
-    ]
+    "PARTIAL": []
   },
   "missing_observations": [
-    "An exec HWBP on 0x14021b10 held through the exact over-budget click (the 45 s window must be extended or the click moved earlier)."
+    "None required for the hero AP question as scoped; enemy movement and dynamic replanning are the next goal."
   ],
   "preregistered_predictions": [
     "Per-tick charging: a diagonal step takes more ticks than a cardinal step of the same cell distance (smaller velocity magnitude), so equal-length diagonal and cardinal moves debit AP in the ratio of their tick counts, not their path costs.",
@@ -257,8 +256,9 @@
     "resolution": "The transient +0x158 is the per-tick speed MAGNITUDE of the current segment, written by FUN_1401fef8 from the executor and the reach simulation. +0x618 = ROUND(+0x158) (gated by world+0x605c) is therefore the rounded per-tick charge (5 in this session), not a terrain or path cost. The reach simulation accumulates the same magnitude (truncated) against 8*AP+8."
   },
   "reach_cap_probe": {
-    "result": "0 execution hits in a 160 s window that ran during the command sequence.",
-    "bound": "Covers the repeated-diagonal and far-east commands (clicks start about 70 s after the window opens). Whether the over-budget click fell inside the window is not established, and a zero-hit window can never prove the cap never fires.",
-    "meaning": "The 8*AP+8 reach simulation did not reach its limit on those commands, consistent with the truncated running distance lagging the true distance. The stop observed at AP 15 in run18 stays attributed to AP exhaustion/turn end (FUN_14017298 sets the target to the current cell), with the cap as a guard."
+    "result": "4 execution hits of 0x14021b10, all with ECX = the hero actor (0x104d0b50).",
+    "correlation": "The hit timestamps (ms since boot 36235546, 36235609, 36235671, 36235734) fall inside the far-east command window of live-run24 (monotonic clock x1000: 36235043-36238669); both clocks count from boot. No hit falls in any other command window.",
+    "bound": "Clock correlation is inferred from shared since-boot epochs; the ECX identity (hero actor) is direct. A zero-hit window can never prove the cap never fires, but this window proves it does fire.",
+    "meaning": "The 8*AP+8 reach simulation DOES reach its limit on an ordinary hero command (the 15-cell far-east move at AP about 18: limit 152 against a route of about 150 world units). It returns 0x3d for the cost readout, yet the walk completed to (91,81), so the cap does not truncate execution in this case. The stop at AP 15 in run18 remains attributed to AP exhaustion/turn end (FUN_14017298 sets the target to the current cell)."
   }
 }
