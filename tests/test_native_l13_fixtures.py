@@ -58,7 +58,8 @@ class NativeL13FixturesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         with open(FIXTURE, encoding='utf-8') as f:
-            cls.controls = json.load(f)['controls']
+            cls.doc = json.load(f)
+        cls.controls = cls.doc['controls']
         cls.layer = DoorLayer('l1_3')
         cls.by_key = {(c['run'], c['label']): c for c in cls.controls}
 
@@ -201,6 +202,32 @@ class NativeL13FixturesTest(unittest.TestCase):
         self.assertEqual(c['native_status'], 'accepted')
         self.assertEqual(c['native_settled'], [254, 112])
         self.assertTrue(c['port']['found'])
+
+    def test_combat_move_ap_debits_measured(self):
+        # Slot1 RL_5 combat (BT_INFO flag=1; Space scan-hold entry):
+        # diagonal step debits 1 AP (internal cost 14); a 17-transition
+        # route (16E+1D, internal 174) debits 22 AP. Ordinary movement
+        # on the same save debited 0. Internal 10/14 cost is therefore
+        # NOT equal to AP by any established identity (ratio ~7.9,
+        # rounding unresolved) -- pinned as measured, not fitted.
+        combat = {c['label']: c
+                  for c in self.doc['combat_controls']['controls']}
+        diag = combat['combat-diagonal']
+        self.assertEqual(diag['trajectory'], [[73, 81], [74, 82]])
+        self.assertEqual(diag['internal_cost_10_14'], 14)
+        self.assertEqual(diag['ap_debit'], 1)
+        far = combat['combat-far-east']
+        self.assertEqual(far['clicked'], [91, 81])
+        self.assertEqual(far['native_destination'], [91, 81])
+        self.assertEqual(far['transitions']['E'], 16)
+        self.assertEqual(far['transitions']['diag'], 1)
+        self.assertEqual(far['internal_cost_10_14'], 174)
+        self.assertEqual(far['ap_debit'], 22)
+        over = combat['combat-over-budget']
+        self.assertEqual(over['clicked'], [61, 81])
+        self.assertEqual(over['native_destination'], [80, 81])
+        self.assertEqual(over['ap_before'], 15)
+        self.assertEqual(over['ap_after_refresh'], 38)
 
     def test_run1_post_dialogue_controls_excluded(self):
         blocked = [c for c in self.controls if self._dialogue_blocked(c)]

@@ -8000,7 +8000,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             raise ValueError('chosen cell endpoint is blocked')
         plan = session._walk_plan_goal(
             lambda px, py: (px, py) == (x, y),
-            'ground:%d,%d' % cell, tuple(cell))
+            'ground:%d,%d' % cell, tuple(cell),
+            exact_cell=(x // 12, y // 9))
         if plan['level'] != session.level or list(plan['endpoint']) != [x, y]:
             raise ValueError('ground plan endpoint does not match the goal')
         steps = []

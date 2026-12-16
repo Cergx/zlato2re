@@ -4702,7 +4702,50 @@ class PlacedTerminalSession(PlacedSession):
                     sy + (end_cell[1] - start_cell[1]) * 9)
         return runs, endpoint, len(steps)
 
-    def _walk_plan_goal(self, goal, label, packaged, admitted_id=None):
+    def _walk_plan_goal_exact(self, dest_cell, label, packaged, sx, sy):
+        """Exact-destination plan via the restored native search twin
+        (pathfind.find_path_to_dest, FUN_14010d38 port): MHDR+door
+        collision, SEF 3x3 occupancy, dest-footprint occupant admitted
+        (pair+0x20 rule). Execution follows the raw route cells."""
+        from pathfind import find_path_to_dest
+        start = (sx, sy)
+        start_cell = (sx // 12, sy // 9)
+        if start_cell == dest_cell:
+            return {'level': self.level, 'source': start,
+                    'speaker': label, 'packaged': packaged,
+                    'endpoint': start, 'steps': 0, 'runs': []}
+        w, h = self._native_dims()
+        occ_dict, _stamps = self._walk_occ()
+        occ = [-1] * (w * h)
+        for (x, y), sid in occ_dict.items():
+            if 0 <= x < w and 0 <= y < h:
+                occ[y * w + x] = sid
+        admitted = self._native_first_occupant(dest_cell, occ_dict)
+        if admitted is None:
+            admitted = -1
+
+        def _collision(cx, cy):
+            return self.walker.blocked(cx * 12 + 6, cy * 9 + 4)
+
+        found, _sm, raw = find_path_to_dest(
+            w, h, occ, _collision, w, h, start_cell, dest_cell,
+            list(self._FOOTPRINT_3X3), blocked_id=admitted,
+            los=lambda a, b: True)
+        if not found:
+            raise PlacedSessionRefused(
+                'no native route to %s under current collision/occupancy'
+                % label)
+        cells = list(reversed(raw))
+        parent = {cells[i + 1]: cells[i] for i in range(len(cells) - 1)}
+        parent[start_cell] = None
+        runs, endpoint, nsteps = self._native_runs(
+            start_cell, dest_cell, parent, sx, sy)
+        return {'level': self.level, 'source': start,
+                'speaker': label, 'packaged': packaged,
+                'endpoint': endpoint, 'steps': nsteps, 'runs': runs}
+
+    def _walk_plan_goal(self, goal, label, packaged, admitted_id=None,
+                        exact_cell=None):
         """Structured bounded plan to one exact goal predicate.
 
         Native walker: 8-dir native-order Dijkstra over MHDR/door
@@ -4721,6 +4764,9 @@ class PlacedTerminalSession(PlacedSession):
         # on the walker's current cell must not strand replanning).
         start = (sx, sy)
         if self.walker.native:
+            if exact_cell is not None:
+                return self._walk_plan_goal_exact(
+                    tuple(exact_cell), label, packaged, sx, sy)
             admitted = ({admitted_id} if admitted_id is not None
                         else set())
             start_cell = (sx // 12, sy // 9)
