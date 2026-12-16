@@ -6,12 +6,14 @@
     "live_sessions": [
       "runs/native-l13-diff-20261216/live-run32",
       "runs/native-l13-diff-20261216/live-run33",
-      "runs/native-l13-diff-20261216/live-run34"
+      "runs/native-l13-diff-20261216/live-run34",
+      "runs/native-l13-diff-20261216/live-run35"
     ],
     "drivers": [
       "runs/native-l13-diff-20261216/drive32.py (pinned slot1)",
       "runs/native-l13-diff-20261216/drive33.py (pinned slot1 + LIFE marker 77)",
-      "runs/native-l13-diff-20261216/drive34.py (LIFE markers 41..50 in slots 0..9)"
+      "runs/native-l13-diff-20261216/drive34.py (LIFE markers 41..50 in slots 0..9)",
+      "runs/native-l13-diff-20261216/drive35.py (ghost-cell ground click)"
     ],
     "sampler_extension": "runs/native-l13-diff-20261216/sampling32.txt adds mode_5a8 (+0x5a8) per registry actor",
     "hostile_trace": "runs/mask-source-live/live-fields (+ live-commit/live-life/live-nospace/live-short)",
@@ -39,7 +41,7 @@
     "hero": "flags 66, cell (56,86) for 52ab / (73,81) for a52e2e80, LIFE 80, AP 38",
     "children": "L0.P1044_Zemfira (display Земфира) and L0.M14_Ghost_Guard (display Илон): flags 66, mode_5a8 = 1, AP cycles 27<->0 / 12<->0 while walking, LIFE 44/99",
     "wandering": "route dest (+0x60c) drives the cell; the dest never equalled the hero cell in any timeline snapshot (0 of 58/25/31/53), so the ordinary destinations are not the hero",
-    "space": "Space changed nothing sampled: hero mode 1, AP 38, Ilon AP 12, no client messages, registry unchanged",
+    "space": "Space changed nothing SAMPLED (hero server-row mode/cell/dest/AP, registry rows, client messages); the entity flags after Space were not resampled in these runs",
     "ap_cycling": "the 12<->0 (and 27<->0) cycle shows +0x1504 is an actively spent pool in the ordinary world too - consistent with walking draining AP, not a static character value"
   },
   "hostile_state_live_fields": {
@@ -78,6 +80,24 @@
     "proven": "target choice is by declared side, not proximity; an out-of-reach target refuses without a fabricated move or AP debit; exact per-execution AP debit; no action against a dead target (tests/test_combat_sim.py) and the executed target is the hero through the Viewer path (tests/test_skirmish_viewer_path.py)",
     "not_wired": "no approach/movement decision: the native first-move decision was never observed (no position/destination samples around a hostile turn), so nothing is implemented beyond the target-choice pins"
   },
-  "status": "PARTIAL: names chained; loaded save identified; ordinary vs hostile states described; hostility did not reproduce on a fresh pinned-save load, so its origin on 2026-12-05 stays open. First uncertainty: the same-process ordinary->battle transition.",
-  "open_ap_origin": "The children's runtime AP (12/27) is not their saved AP (0): the loader reads AP from the save, so a post-load grant or a stat-computed init sets it. The hero keeps the saved 38. Which path sets the children's value is not bound."
+  "status": "PARTIAL: names chained; loaded save identified by markers; ordinary vs hostile states described; hostility did not reproduce under proximity, attack or Space, so its origin on 2026-12-05 stays open. First uncertainty: the same-process ordinary->battle transition.",
+  "open_ap_origin": "The children's runtime AP (12/27) is not their saved AP (0): the loader reads AP from the save, so a post-load grant or a stat-computed init sets it. The hero keeps the saved 38. Which path sets the children's value is not bound.",
+  "approach_probe_run35": {
+    "click": "ghost cell (40,94) clicked as a ground command: accepted, hero dest = (40,94), trajectory walked from (56,86) to (43,93)",
+    "ap": "hero +0x1504 38 -> 20 during the walk, then back to 38 (turn reset)",
+    "result": "hero stopped at (43,93) with dest (40,94); the ghost stayed mode_5a8 = 1, AP 12, life 99, wandering to (44,89); no client messages, no target, no retaliation",
+    "reading": "the destination follows the CLICK, not the ghost: approaching the companion does not engage it. Together with the landed-provoke attempts (61-65, no retaliation) and the ordinary Space no-op, the companion ghost does not turn hostile by proximity, attack or Space in this scene."
+  },
+  "static_ai_decision": {
+    "source": "runs/accum614-20261213/decomp.txt (AI decision of the attacker)",
+    "facts": [
+      "the target arrives as a function argument (param_1) - the decision does not choose it",
+      "octile distance from actor +0x604/+0x608 to the target is computed with ROUND(max+0.375*min)",
+      "if (actor+0x678 & 0x20) == 0 the mask is picked from the +0x67c list (count +0x68c) by RNG and written to +0xf54",
+      "else, in range (dist-3 <= target+0x224) the mask is picked the same way",
+      "else the FIRST refusal is the AP gate: FUN_1400a014(actor+4) cost vs actor+0x1504 -> message and return",
+      "then an 80% roll, FUN_14034ae8 reach and FUN_140197c8 relation: failure queues the melee fallback mask 0x20 (FUN_1401d690), it does not refuse the turn"
+    ],
+    "consequence": "Ilon attacking the hero was admitted by the AP gate (AP 40 >= 15) and the mask list; the hero becoming the target is decided before this function by the battle system. The first condition that distinguishes the ordinary scene is battle participation (mode), not this decision."
+  }
 }
