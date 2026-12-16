@@ -556,30 +556,28 @@ def _ai_turn(sk, actor, target) -> list:
     return events
 
 
-# Verified AI-turn inputs per save state, keyed by the save file's
-# sha256. These are measured values of ONE state (live-fields: Ilon
-# AP 40 at the first COMMIT, 15 reserved after the first execution),
-# never defaults for any other Ilon.
+# Verified AI-turn inputs for one exact save state, keyed by the save
+# file's sha256. Each entry is a measured trace, never a default for
+# any other Ilon: a state without a key keeps the limited model.
 AI_TURN_PROFILES = {
     '52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b': {
         'actors': {'ilon': {'turn_ap': 40, 'weapon_cost': 15}},
         'trace': 'runs/mask-source-live/live-fields',
-        'verified': (
-            'one Ilon turn after one Space: 10 COMMITs, 2 CALL_CALC '
-            '(mask 256 on the hero), AP read 40 at the first commit and '
-            '25 after the first execution; the hero died on the second'),
-        'unproven': (
-            'per-mask cost; the AP after the second execution; whether '
-            'the cost is reserved at commit time or at execution'),
+        'verified': ('one Ilon turn after one Space: 10 COMMITs, '
+                     '2 CALL_CALC both mask 256 on the hero, AP read 40 '
+                     'at the first commit and 25 in every commit after '
+                     'the first execution; the hero died on the second'),
+        'unproven': ('per-mask cost; the AP after the second execution '
+                     '(the window ended at the hero death)'),
     },
 }
 
 
 def ai_turn_profile(save_sha256):
-    """Verified AI-turn inputs for this exact save state, else None.
+    """Verified Ilon-turn inputs for this exact save state, else None.
 
     None keeps the limited model (one action, AP untouched): the
-    profile is a measured state, not a global AP/cost."""
+    profile is a measured state, not a global AP/cost for "an Ilon"."""
     return AI_TURN_PROFILES.get((save_sha256 or '').lower())
 
 

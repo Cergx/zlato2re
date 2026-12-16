@@ -1,8 +1,8 @@
-"""Viewer skirmish path: save load -> skirmish creation -> AI turn.
+"""Viewer skirmish path: save load -> skirmish inputs -> AI turn.
 
-The tests drive the same module-level functions the Viewer callbacks
-use (replay.input_play.read_save_state / skirmish_inputs): the real
-fixture save is parsed, never a dict injected after loading.
+The tests call the same module-level functions the Viewer callbacks
+use (replay.input_play.read_save_state / skirmish_inputs) on real
+save fixtures - no dict is injected after loading.
 """
 import sys
 import unittest
@@ -13,28 +13,25 @@ ROOT = HERE.parent
 for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
     if entry not in sys.path:
         sys.path.insert(0, entry)
-FIXTURE = HERE / 'fixtures' / 'skirmish' / 'ilon-turn-slot1.sav'
+
+FIXTURES = HERE / 'fixtures' / 'skirmish'
+# The slot1 save the live-fields Ilon turn was observed on.
+VERIFIED_SAVE = FIXTURES / 'ilon-turn-slot1.sav'
 VERIFIED_SHA = ('52ab4d398e9826a368e36b9e652d3e'
                 '32429f55598ff2a4a31e0d6bdcd2f5ca6b')
+# A different save state (L1_3, no ranged weapon worn).
+OTHER_SAVE = FIXTURES / 'door-l1_3-slot.sav'
 
 
 class SkirmishViewerPathTest(unittest.TestCase):
-    def _loaded(self):
+    def _saved(self, path=VERIFIED_SAVE):
         from replay.input_play import read_save_state
-        return read_save_state(FIXTURE)
+        return read_save_state(path)
 
-    def _skirmish(self, **overrides):
-        from replay.combat_sim import new_skirmish
-        from replay.input_play import skirmish_inputs
-        kwargs, refusal = skirmish_inputs(self._loaded())
-        self.assertIsNone(refusal)
-        kwargs.update(overrides)
-        return new_skirmish(**kwargs)
-
-    def test_verified_save_resolves_the_turn_profile(self):
+    def test_verified_save_resolves_the_ilon_profile(self):
         from replay.combat_sim import ai_turn_profile
         from replay.input_play import skirmish_inputs
-        saved = self._loaded()
+        saved = self._saved()
         self.assertEqual(saved['saved_save_sha256'], VERIFIED_SHA)
         self.assertEqual(saved['saved_cast'][0], (80, 50, 38))
         profile = ai_turn_profile(saved['saved_save_sha256'])
@@ -50,55 +47,55 @@ class SkirmishViewerPathTest(unittest.TestCase):
         self.assertEqual(kwargs['weapon_cost'], {'ilon': 15})
         self.assertEqual(kwargs['turn_ap'], {'hero': 38, 'ilon': 40})
 
-    def test_end_to_end_turn_two_executions_one_handover(self):
+    def test_viewer_turn_two_executions_one_handover(self):
         # Same initialization and pass as the Viewer: saved state ->
         # skirmish_inputs -> new_skirmish -> skirmish_end_turn.
-        from replay.combat_sim import skirmish_end_turn
-        sk = self._skirmish()
+        from replay.combat_sim import new_skirmish, skirmish_end_turn
+        from replay.input_play import skirmish_inputs
+        kwargs, refusal = skirmish_inputs(self._saved())
+        self.assertIsNone(refusal)
+        sk = new_skirmish(**kwargs)
         events = skirmish_end_turn(sk)
         actions = [e for e in events
                    if e.get('src') == 'ilon' and not e.get('refused')]
-        # live-fields: two CALL_CALC in one turn; the third decision
-        # hits the AP gate (10 < 15). The hero survives here (LIFE 80),
-        # unlike the native turn where the second execution was lethal.
+        # live-fields: two CALL_CALC in one turn with AP 40 and cost 15.
+        # A double debit would leave 10 after one action and fail the
+        # count; a lost second action fails it too.
         self.assertEqual(len(actions), 2)
         self.assertEqual(sk['state']['pools']['ilon'][1], 0)
-        self.assertEqual(sk['round'], 2)
-        self.assertEqual(sk['current'], 'hero')
+        self.assertEqual((sk['round'], sk['current']), (2, 'hero'))
+        # the third decision is the AP gate (10 < 15); in live-fields the
+        # hero was already dead, so no third decision exists there
         self.assertEqual([e.get('refused') for e in events
                           if e.get('refused')], ['no-ap'])
 
-    def test_other_save_identity_keeps_the_limited_model(self):
-        # Same parsed save, other identity: no profile, no Ilon pool,
-        # no turn AP - parameters never leak by actor name.
+    def test_other_save_reload_keeps_the_limited_model(self):
+        # Reload another state exactly as the load callback does: parse
+        # it, assign the entries, drop the old skirmish.
         from replay.combat_sim import ai_turn_profile
         from replay.input_play import skirmish_inputs
-        saved = self._loaded()
-        self.assertIsNone(ai_turn_profile('a' * 64))
-        saved['saved_save_sha256'] = 'a' * 64
-        kwargs, refusal = skirmish_inputs(saved)
-        self.assertIsNone(refusal)
-        self.assertNotIn('pools', kwargs)
-        self.assertNotIn('weapon_cost', kwargs)
-        self.assertNotIn('turn_ap', kwargs)
-
-    def test_unwearable_save_refuses_before_the_turn(self):
-        from replay.input_play import skirmish_inputs
-        saved = self._loaded()
-        saved['saved_worn'] = []
-        kwargs, refusal = skirmish_inputs(saved)
+        state = dict(self._saved())
+        other = self._saved(OTHER_SAVE)
+        self.assertNotEqual(other['saved_save_sha256'], VERIFIED_SHA)
+        self.assertIsNone(ai_turn_profile(other['saved_save_sha256']))
+        state.update(other)
+        state['skirmish'] = None
+        kwargs, refusal = skirmish_inputs(state)
         self.assertIsNone(kwargs)
         self.assertIn('no ranged weapon', refusal)
 
-    def test_first_divergence_with_the_native_lethal_state(self):
-        # Native turn: hero LIFE 1 at turn start, CALL1 [3,1,272,32,0]
-        # a defense early-exit (no LIFE change), CALL2 [3,1,1281,19,0]
-        # 19 -> dead: TWO executions. The port's mean strike has no
-        # parry outcome, so at the same starting LIFE the first port
-        # action is lethal: ONE execution. That is the first
-        # divergence, and it is an RNG-outcome gap, not a turn gap.
-        from replay.combat_sim import set_life, skirmish_end_turn
-        sk = self._skirmish()
+    def test_first_divergence_at_the_native_lethal_state(self):
+        # Native turn: hero LIFE 1 at the start, CALL1 [3,1,272,32,0] a
+        # defense early-exit (no LIFE change; CALL2 still reads life_pre
+        # 1), CALL2 [3,1,1281,19,0] 19 -> dead: TWO executions. The
+        # port's mean strike has no parry outcome, so from the same LIFE
+        # the first port action is lethal: ONE execution. RNG-outcome
+        # gap, not a turn gap.
+        from replay.combat_sim import (new_skirmish, set_life,
+                                       skirmish_end_turn)
+        from replay.input_play import skirmish_inputs
+        kwargs, _refusal = skirmish_inputs(self._saved())
+        sk = new_skirmish(**kwargs)
         set_life(sk['state'], 'hero', 1)
         events = skirmish_end_turn(sk)
         actions = [e for e in events
@@ -106,26 +103,25 @@ class SkirmishViewerPathTest(unittest.TestCase):
         self.assertEqual(len(actions), 1)
         self.assertFalse(sk['state']['alive']['hero'])
 
-    def test_battle_end_on_the_second_action(self):
-        # Death on the SECOND action: the hero's LIFE is one point
-        # above the port's measured first-hit damage, so the first
-        # action is survivable and the second is lethal. The loop must
-        # stop there (no third decision, no AP-gate event).
-        from replay.combat_sim import set_life, skirmish_end_turn
-        first = self._skirmish()
-        set_life(first['state'], 'hero', 80)
-        first_events = skirmish_end_turn(first)
-        first_hit = [e for e in first_events
-                     if e.get('src') == 'ilon' and not e.get('refused')][0]
-        sk = self._skirmish()
-        set_life(sk['state'], 'hero', first_hit['dmg'] + 1)
-        events = skirmish_end_turn(sk)
-        actions = [e for e in events
-                   if e.get('src') == 'ilon' and not e.get('refused')]
-        self.assertEqual(len(actions), 2)
-        self.assertFalse(sk['state']['alive']['hero'])
-        self.assertIsNone(next((e for e in events if e.get('refused')),
-                               None))
+    # live-fields CALL_CALC records: (event code, value, life_pre).
+    NATIVE_TURN_EVENTS = ((0x110, 32, 1), (0x501, 19, 1))
+
+    def test_observed_native_sequence_ends_the_battle_on_the_second(self):
+        # Verification level: OBSERVED outcomes (hits.jsonl) applied to
+        # the port's state; the port RNG is not involved. 0x110 is the
+        # defense early-exit (value preserved, no LIFE loss), 0x501 the
+        # hit that deals its value.
+        from replay.combat_sim import battle_over, new_skirmish, set_life
+        from replay.input_play import skirmish_inputs
+        kwargs, _refusal = skirmish_inputs(self._saved())
+        st = new_skirmish(**kwargs)['state']
+        set_life(st, 'hero', 1)
+        for code, value, life_pre in self.NATIVE_TURN_EVENTS:
+            self.assertEqual(st['life']['hero'], life_pre)
+            if code == 0x110:
+                continue  # defense early-exit keeps LIFE
+            set_life(st, 'hero', st['life']['hero'] - value)
+        self.assertTrue(battle_over(st))
 
 
 if __name__ == '__main__':

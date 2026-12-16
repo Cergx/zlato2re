@@ -2,10 +2,10 @@
   "title": "Hostile Ilon turn: one full turn from Space to battle end, and the L1_3 re-examination",
   "date": "2026-12-16",
   "starting_head": "a2c8a26fea",
-  "finding": "One complete hostile Ilon turn is documented from raw observer data (runs/mask-source-live/live-fields): after ONE Space key event, Ilon made 10 COMMITs and TWO CALL_CALC executions against the hero in the same turn; AP read 40 at the first commit and 25 after the first execution (a 15 reserve), and the hero died on the second. The turn is now wired into the Viewer path through a save-keyed profile (combat_sim.AI_TURN_PROFILES, key = the save file sha256) resolved by input_play.skirmish_inputs: no global AP/cost is applied to any other Ilon. The L1_3 windows (live-run27/28/30) show ordinary wandering; no combat, hostility, actor identity or turn-owner sign is established there.",
+  "finding": "One complete hostile Ilon turn is documented from raw observer data (runs/mask-source-live/live-fields): after ONE Space key event, Ilon made 10 COMMITs and TWO CALL_CALC executions against the hero in the same turn; AP read 40 at the first commit and 25 in every commit after the first execution (a 15 reserve), and the hero died on the second. The turn is now wired into the Viewer path through a save-keyed profile (combat_sim.AI_TURN_PROFILES, key = the save file sha256) resolved by input_play.skirmish_inputs; no global AP/cost applies to any other Ilon. The earlier 'Ilon AP 12' observation is withdrawn as an Ilon fact: the registry index is not a stable identity and id 3 joins by LIFE to a placed NPC record, not to Ilon.",
   "part0_mode_and_role": {
-    "live-fields_live-commit_live-short": "2026-12-05 sessions over the pinned slot1 save, sha256 52ab4d39...f5ca6b. The save file itself (runs/gryn-terminal-generation/slot1-copy.sav, byte-identical) parses to BT_INFO area RL_5 with hero root pools (LIFE 80, EP 50, AP 38) - AP 38 matches live_combat.hero_ap at attach. Actor key 3 (server row 274118032) acts hostile toward the hero 'Cergx' (key 1, row 68899480): executed attacks, damage and a death in the native combat log.",
-    "live-run27_28_30": "2026-12-16 runs. Scene: L1_3 per the recorded probe skip reason ('L1_3 indoor trigger dialogue blocks ground clicks'). The mounted save is NOT retained (the current slot1 is a52e2e801870, RL_5), so its hash and Ilon's identity there cannot be confirmed: registry id 3 is an UNNAMED actor (LIFE 99, AP 12) and the earlier 'id 3 = Ilon' label is not supported by these artifacts."
+    "live-fields_live-commit_live-short": "2026-12-05 sessions over the pinned slot1 save, sha256 52ab4d39...f5ca6b. The save file itself (byte-identical copies retained under runs/) parses to BT_INFO area RL_5 with hero root pools (LIFE 80, EP 50, AP 38); AP 38 matches live_combat.hero_ap at attach. The actor named in the native combat log as the attacker is Ilon; the mask-watch source row is 274118032 and every COMMIT/CALL record in the window is that same actor. Its action is hostile (executed attacks, damage, a death).",
+    "live-run27_28_30_31": "2026-12-16 runs. The registry rows are UNNAMED actors: id 1 joins to the hero (LIFE 80, AP 38 = the loaded save's root pools), ids 2 and 3 join by LIFE to the save's placed children (L2_1.P143_Zemfira LIFE 44, L0.P357_Evil_Ghost LIFE 99). The 'L1_3' text in run28's probe skip reason is a hardcoded driver patch string, NOT level evidence. The mounted save is not retained. In live-run31 the 52ab save was copied into slot0 after launch, yet the picker gate recorded row1 highlighted and the registry matched the earlier runs, so those windows cannot be attributed to a specific save file."
   },
   "part1_l13_reexamination": {
     "method": "runs/native-l13-diff-20261216/live-run*/runtime-observation.json, l13diff27_registry_timeline, id 3, consecutive-row dedup by (cell, dest, ap).",
@@ -30,13 +30,14 @@
     },
     "wandering_hypothesis": "not refuted; the observed pattern matches ordinary NPC wandering",
     "downgraded_claims": [
-      "movement is free in combat -> AP stayed 12/27 in these windows (an observation, not a combat rule)",
+      "movement is free in combat -> AP stayed 12/27 for these unnamed actors in these windows (an observation, not a combat rule)",
       "the AI re-decides combat actions every tick -> unproven in these windows",
-      "id 3 is Ilon -> unsupported: no name, no cross-session pointer, the mounted save is not retained"
+      "id 3 is Ilon -> withdrawn: LIFE 99 joins to the placed L0.P357_Evil_Ghost record; the registry index is dynamic"
     ],
     "kept": [
       "AP changed at the Space input",
-      "AP constant while walking in these windows"
+      "AP constant while walking in these windows",
+      "arrive -> idle -> new point wander shape (no mid-route replan observed)"
     ]
   },
   "part2_live_fields_turn": {
@@ -172,16 +173,16 @@
       "live-short": "one Space, 2 CALLs mask 64, both native misses"
     },
     "multiple_executions_per_ai_turn": "confirmed in three independent sessions (2 CALL_CALC each after one Space)",
-    "ap_debit_timing": "AP reads 40 in every COMMIT before CALL_CALC 1 (806-1416 ms) and 25 in every COMMIT after it (1445-1712 ms): the 15 left the pool at the first execution, not at a commit. The masks 64 and 256 both re-commit at 25, so no mask-dependent AP read is observed; a per-mask debit at execution is unproven (both executions were mask 256)."
+    "ap_debit_timing": "AP reads 40 in the only COMMIT before CALL_CALC 1 (806 ms) and 25 in every COMMIT after it (1445-1712 ms): the 15 left the pool at the first execution, not at a commit. Masks 64 and 256 both re-commit at 25, so no mask-dependent AP read is observed; a per-mask debit is unproven (both executions were mask 256)."
   },
   "part2b_ap_40_vs_12": {
-    "ap_40": "the mask-watch actor's +0x1504 AP at commit time in the 52ab4d39 save (live-fields); the log names the attacker Ilon",
-    "ap_12": "registry id 3's +0x1504 AP in the L1_3 run windows; the actor is unnamed and its save is not retained",
-    "established": "NOT that the 40-vs-12 difference is explained by the saves alone: the two observations may differ in actor identity, save state and level",
-    "trap": "live-fields actor_fields m5ac = 12 is a DIFFERENT field (constant across all commits); the L1_3 door save's hero AP is also 12 - equal numbers, different sources"
+    "ap_40": "Ilon's +0x1504 at commit time in live-fields (the log-named attacker)",
+    "ap_12": "registry id 3's +0x1504 in the 2026-12-16 runs; id 3 joins by LIFE to L0.P357_Evil_Ghost",
+    "established": "NOT that the difference is explained by the saves: the two values belong to actors whose identity relation is unestablished (the same actor is not proven, and the 12 is not attributed to Ilon at all)",
+    "trap": "live-fields actor_fields m5ac = 12 is a different field (constant across all commits); the L1_3 door save's hero AP is also 12 - equal numbers, three different sources"
   },
   "part4_port_comparison": {
-    "fixture": "new_skirmish(pools={'ilon': [0, 40]}, weapon_cost={'ilon': 15}, turn_ap={'hero': 38, 'ilon': 40})",
+    "fixture": "new_skirmish(pools={'ilon': [0, 40]}, weapon_cost={'ilon': 15}, turn_ap={'hero': 38, 'ilon': 40}) - the same inputs the Viewer resolves from the verified save",
     "table": [
       {
         "step": "turn start",
@@ -219,7 +220,7 @@
         "port": "AP gate -> end; the battle-end variant is tested"
       }
     ],
-    "match": "the action count and the first reserve match; the second reserve (25 -> 10) is a port inference from the same executor debit, unobserved natively",
+    "match": "the execution count (2) and the first reserve (40 -> 25) match the native turn; the second reserve (25 -> 10) and the AP gate zeroing are port inferences, unobserved natively (the window ended at the hero death)",
     "not_comparable": "damage outcomes: the native parry/hit are RNG rolls; the port's Ilon strike is the mean path",
     "port_change": "_ai_turn now continues while the modelled AP covers the cost and ends only on the resolver AP gate; an unknown cost issues one action and leaves AP untouched (not an AP-fail).",
     "synthetic_gap": "The port's third decision ends with a no-ap refusal that zeroes AP 10 (explicit pools/cost/turn_ap sync control). In live-fields there is NO third refusal and NO AP reading after the second execution: the hero died on CALL2 and the window closed. That difference is kept in the test comments and here; the port's post-second-execution AP trajectory is an inference from the same executor debit, not a native observation."
@@ -239,33 +240,75 @@
     "runs/native-l13-diff-20261216/live-run30/runtime-observation.json",
     "replay/combat_sim.py",
     "replay/ai_arm.py",
+    "replay/input_play.py",
     "tests/fixtures/skirmish/ilon-turn-slot1.sav",
+    "tests/fixtures/skirmish/door-l1_3-slot.sav",
     "replay/input_play.py",
     "tests/test_skirmish_viewer_path.py"
   ],
-  "status": "COMPLETE for the Viewer wiring of the one verified Ilon turn; open: Ilon's per-mask cost, the native AP after the second execution, and the identity of the L1_3 registry actors",
+  "status": "COMPLETE for the Viewer wiring of the one verified Ilon turn; open: Ilon's per-mask cost, the native AP after the second execution, and the identity of the registry actors in the 2026-12-16 runs",
   "part5_viewer_integration": {
-    "path": "authoritative save file -> input_play.read_save_state (sha256 key) -> input_play.skirmish_inputs -> new_skirmish -> skirmish_end_turn -> _ai_turn",
-    "profile": "combat_sim.AI_TURN_PROFILES['52ab4d39...'] = ilon turn_ap 40, weapon_cost 15, trace runs/mask-source-live/live-fields; every other save gets the limited model (one action, AP untouched, no AP-fail claim)",
+    "path": "authoritative save file -> input_play.read_save_state (parses and keeps sha256) -> input_play.skirmish_inputs -> new_skirmish -> skirmish_end_turn -> _ai_turn",
     "values_source": {
       "hero pools/life": "load_hero_root_pools of the loaded save (existing behaviour)",
       "hero ammo/family": "worn ranged weapon + wallet of the loaded save (existing behaviour)",
-      "ilon turn AP / cost": "the save-keyed profile only; never from the actor's name"
+      "ilon turn AP / cost": "combat_sim.AI_TURN_PROFILES[sha256] only; never by actor name or as a default"
     },
-    "no_leak_check": "test_other_save_identity_keeps_the_limited_model: same parsed save with another sha256 gets no pools/weapon_cost/turn_ap",
+    "profile": "52ab4d39...: ilon turn_ap 40, weapon_cost 15, trace runs/mask-source-live/live-fields; every other save gets the limited model (one action, AP untouched, no AP-fail claim)",
+    "no_leak_check": "test_other_save_reload_keeps_the_limited_model (another save parsed through the same functions)",
     "reload_check": "the load callback resets state['skirmish'] = None; the skirmish is rebuilt from the new saved state",
     "termination": "a zero/negative cost is treated as unknown (one action); a known cost strictly decreases AP per executed action, so the loop terminates; battle end breaks it before the AP gate",
     "tests": {
       "file": "tests/test_skirmish_viewer_path.py",
-      "fixture": "tests/fixtures/skirmish/ilon-turn-slot1.sav (the 52ab4d39 save)",
       "cases": [
         "profile resolution from the real save",
-        "end-to-end turn: 2 executions, AP 0, one handover",
-        "other save identity: limited model",
-        "no ranged weapon: refusal before the turn",
-        "first divergence at the native lethal state (native 2 executions vs port 1)",
-        "battle end on the constructed second action"
+        "end-to-end turn: 2 executions, AP 0, one handover (hero survives)",
+        "other save reload: limited model / refusal",
+        "first divergence at the native lethal state (native 2 executions, port 1)",
+        "observed native outcome sequence ends the battle on the second event (verification level: observed events, not port RNG)"
       ]
     }
+  },
+  "save_identity": {
+    "saves_before_hashes": "runtime/disposable/work/game/Saves/slot1.sav (sha256, checked against SLOT1_PIN by runs/mask-source-live/session.py)",
+    "verified_save": {
+      "sha256": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+      "retained_copies": [
+        "runs/gryn-terminal-generation/slot1-copy.sav",
+        "tests/fixtures/skirmish/ilon-turn-slot1.sav"
+      ],
+      "area_from_bt_info": "RL_5",
+      "hero_root_pools": [
+        80,
+        50,
+        38
+      ],
+      "placed_children": [
+        {
+          "name": "L2_1.P143_Zemfira",
+          "life": 44,
+          "ep": 86,
+          "ap_in_save": 0
+        },
+        {
+          "name": "L0.P357_Evil_Ghost",
+          "life": 99,
+          "ep": 59,
+          "ap_in_save": 0
+        }
+      ]
+    },
+    "other_save": {
+      "file": "tests/fixtures/skirmish/door-l1_3-slot.sav",
+      "sha256": "2296ec58a70b025456c69ea0b4a6be9b1d4ac4fd1bb491b1ab7ad9c26e1d2a07",
+      "area_from_bt_info": "L1_3",
+      "hero_root_pools": [
+        21,
+        21,
+        12
+      ],
+      "worn_ranged_weapon": null
+    },
+    "conclusion": "Ilon's turn AP and cost are NOT recoverable from the save: the save stores the hero's root pools and placed-child pools; Ilon's runtime +0x1504 is a turn value. The profile therefore carries the measured values keyed by the save sha256, and every other save keeps the limited model."
   }
 }
