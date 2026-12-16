@@ -78,6 +78,8 @@ FLOORS = {
     'test_person_placement.py': 33,
     'test_render_debug.py': 7,
     'test_person_script_corpus.py': 2, 'test_level_corpus.py': 1,
+    # Saved-window AP episode analysis (gate off + refill at the second Space).
+    'test_turn_ap_trace.py': 4,
     'test_render_player.py': 4,
     'test_scene_geometry.py': 6, 'test_save_corpus.py': 23,
     'test_save_identity.py': 9, 'test_save_r2_legs.py': 3,
