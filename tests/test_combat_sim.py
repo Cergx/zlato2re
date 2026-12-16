@@ -604,6 +604,87 @@ class SkirmishMovementTest(unittest.TestCase):
         self.assertEqual(skirmish_move(sk, (74, 82), 0),
                          [{'move': 'refused', 'refused': 'hero-down'}])
 
+    def test_action_spending_last_ap_ends_turn_once(self):
+        # After the action spends the last AP the turn handover happens
+        # there, once; a following move is a normal new-turn command and
+        # does not start another round.
+        sk = self._skirmish(hero_pools=(50, 12))
+        st = sk['state']
+        acted = skirmish_action(sk)
+        self.assertEqual(acted[0]['ap_after'], 0)
+        self.assertEqual(sk['round'], 2)
+        self.assertEqual(st['pools']['hero'][1], 12)  # begin_turn restore
+        moved = skirmish_move(sk, (74, 82), 0)
+        self.assertEqual(moved[0]['move'], 'executed')
+        self.assertEqual(sk['round'], 2)
+
+    def test_move_at_zero_ap_refuses_without_ticks_or_handover(self):
+        sk = self._skirmish(hero_pools=(50, 0))
+        st = sk['state']
+        out = skirmish_move(sk, (74, 82), 0)
+        self.assertEqual(out, [{'move': 'refused', 'refused': 'no-ap'}])
+        self.assertEqual(skirmish_move(sk, (74, 82), 0), out)  # repeat input
+        self.assertEqual((sk['round'], st['pools']['hero'][1]), (1, 0))
+        self.assertNotIn('hero', st['positions'])
+        self.assertEqual([e.get('src') for e in skirmish_end_turn(sk)], ['ilon'])
+        self.assertEqual(sk['round'], 2)
+
+    def test_position_mismatch_refuses_and_first_move_from_bound_executor(self):
+        from ground_movement import GroundMovement
+        sk = new_skirmish(positions={'hero': (74, 82), 'ilon': (70, 80)},
+                          seed=1)
+        st = sk['state']
+        out = skirmish_move(sk, (0, 0), 0)
+        self.assertEqual(out[0]['refused'], 'position-mismatch')
+        self.assertEqual(st['positions']['hero'], (74, 82))
+        world = GroundMovement()
+        world.restore_position((894, 742), (894.0, 742.0), world.camera, 1,
+                               False)
+        sk2 = new_skirmish(positions={'hero': (74, 82), 'ilon': (75, 82)},
+                           weapon_range={'hero': 100}, seed=1)
+        moved = skirmish_move(sk2, (73, 81), 0, movement=world)
+        self.assertEqual(moved[0]['move'], 'executed')
+        self.assertEqual(moved[0]['cell'], (73, 81))
+        self.assertEqual(sk2['state']['positions']['hero'], (73, 81))
+
+    def test_viewer_ground_routing_and_return_to_ordinary_walk(self):
+        from ground_movement import CombatMoveState, GroundMovement
+        from replay.input_play import skirmish_owns_ground as _owns
+        movement = GroundMovement()
+        state = {'skirmish': None}
+        self.assertFalse(_owns(state, movement))
+        movement.combat = CombatMoveState(ap=0, max_ap=38)
+        self.assertFalse(_owns(state, movement))
+        self.assertIsNone(movement.combat)  # ordinary walking restored
+        sk = new_skirmish(seed=1)
+        state['skirmish'] = sk
+        self.assertTrue(_owns(state, movement))
+        set_life(sk['state'], 'ilon', 0)
+        self.assertFalse(_owns(state, movement))
+
+    def test_ai_turn_acts_once_and_returns_control_once(self):
+        # The AI turn is a decision loop natively (live runs 27/28/30:
+        # repeated destination rewrites). The port issues exactly one
+        # action per participant: a lost action or an extra action both
+        # fail this pin. Repeated ATTACKS in one turn are unobserved.
+        sk = self._skirmish()
+        events = skirmish_end_turn(sk)
+        self.assertEqual([e.get('src') for e in events], ['ilon'])
+        self.assertEqual(sk['round'], 2)
+        self.assertEqual(sk['current'], 'hero')
+        self.assertEqual(sk['state']['pools']['hero'][1], 38)
+
+    def test_ai_turn_ap_fail_zeroes_the_pool(self):
+        # Resolver end-turn branch (resolver_weapon_tail/tick_override):
+        # a decision that cannot debit AP zeroes the actor's pool.
+        sk = self._skirmish()
+        sk['state']['pools']['ilon'] = [0, 2]
+        sk['state']['turn_ap']['ilon'] = 2
+        events = skirmish_end_turn(sk)
+        self.assertEqual([e.get('src') for e in events], ['ilon'])
+        self.assertEqual(sk['state']['pools']['ilon'][1], 0)
+        self.assertEqual(sk['round'], 2)
+
     def test_action_affordable_before_move_refuses_after(self):
         # AP 13 admits the 12-cost shot; a 2-cell move drains below it.
         sk = self._skirmish(hero_pools=(50, 13), turn_ap={'hero': 38})

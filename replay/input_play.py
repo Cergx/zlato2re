@@ -190,6 +190,21 @@ def apply_keys(player, keys):
     return path
 
 
+def skirmish_owns_ground(state, movement):
+    """Ground-click routing: an active skirmish owns movement.
+
+    Otherwise any leftover combat binding on the shared executor is
+    cleared, so ordinary walking after the battle carries no AP state.
+    """
+    sk = state.get('skirmish')
+    active = bool(sk is not None
+                  and sk['state']['alive'].get('hero')
+                  and sk['state']['alive'].get('ilon'))
+    if not active and movement.combat is not None:
+        movement.combat = None
+    return active
+
+
 def journey_map_marker_hit(markers, image_x, image_y):
     """Return the one current marker under a point and any ambiguity class.
 
@@ -6027,9 +6042,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if zemfira_target_hit(screen_x, screen_y, movement.camera):
                 open_zemfira_dialogue()
                 return
-        sk = state.get('skirmish')
-        if (sk is not None and sk['state']['alive'].get('hero')
-                and sk['state']['alive'].get('ilon')):
+        if skirmish_owns_ground(state, movement):
             # An active skirmish owns ground movement: route through the
             # combat command (turn gate + shared AP), not the free walk.
             run_skirmish_move(screen_x, screen_y)

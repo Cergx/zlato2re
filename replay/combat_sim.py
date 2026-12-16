@@ -447,8 +447,16 @@ def skirmish_action(sk) -> list:
     if sk.get('movement') is not None:
         st.setdefault('positions', {})['hero'] = tuple(
             sk['movement'].current_cell)
-    return step_attack(st, 'hero', 'ilon', sk['rng'], sk['arm_rng'],
-                       sk['round'])
+    ap_before = st['pools']['hero'][1]
+    events = step_attack(st, 'hero', 'ilon', sk['rng'], sk['arm_rng'],
+                         sk['round'])
+    if st['pools']['hero'][1] < ap_before and st['pools']['hero'][1] <= 0 \
+            and not battle_over(st):
+        # The action spent the last AP: the turn ends here, once. The
+        # next command runs in the new turn (AP restored at begin_turn).
+        # A refusal at 0 AP debits nothing and never passes the turn.
+        events += _cycle_turns(sk)
+    return events
 
 
 def skirmish_end_turn(sk) -> list:
@@ -487,13 +495,39 @@ def _cycle_turns(sk) -> list:
             break
         if not st['alive'].get(nxt):
             continue
-        begin_turn(st, nxt)
         sk['current'] = nxt
         tgt = 'ilon' if nxt == 'zem' else 'hero'
-        events += step_attack(st, nxt, tgt, sk['rng'], sk['arm_rng'],
-                              sk['round'])
+        events += _ai_turn(sk, nxt, tgt)
         if battle_over(st):
             break
+    return events
+
+
+def _ai_turn(sk, actor, target) -> list:
+    """One AI participant's turn through the resolver-shaped decision.
+
+    begin_turn restores the actor's turn AP. Live (runs 27/28/30): the
+    AI re-decides every tick - many destination rewrites - and movement
+    keeps AP, so a turn is a decision loop, not one call. Static
+    (evidence/enemy-ai-arming-closed-20261214.json): an executed attack
+    debits AP through the executor; an unaffordable or unreachable
+    decision zeroes AP and ends the turn (resolver_weapon_tail /
+    tick_override end_turn branches).
+
+    Exactly one action is issued here: repeated ATTACKS in one turn are
+    not observed live, and the port's Ilon weapon cost is unbound, so a
+    repeat loop would be an unproven claim. The AP-fail turn end is
+    modelled: a refusal or an AP-less actor zeroes the pool.
+    """
+    st = sk['state']
+    begin_turn(st, actor)
+    pools = st.get('pools') or {}
+    events = step_attack(st, actor, target, sk['rng'], sk['arm_rng'],
+                        sk['round'])
+    if actor in pools:
+        ap_before = st['turn_ap'].get(actor, pools[actor][1])
+        if not events or pools[actor][1] >= ap_before:
+            pools[actor][1] = 0  # resolver end-turn branch: AP := 0
     return events
 
 
@@ -520,6 +554,10 @@ def skirmish_move(sk, target, now_ms, movement=None) -> list:
         return [{'move': 'refused', 'refused': 'battle-over'}]
     if sk.get('current') != 'hero':
         return [{'move': 'refused', 'refused': 'not-hero-turn'}]
+    if st['pools']['hero'][1] <= 0:
+        # No AP: no movement tick and no second turn handover. The hero
+        # may still pass the turn explicitly (skirmish_end_turn).
+        return [{'move': 'refused', 'refused': 'no-ap'}]
     mv = movement if movement is not None else sk.get('movement')
     if mv is None:
         mv = GroundMovement()
@@ -535,12 +573,20 @@ def skirmish_move(sk, target, now_ms, movement=None) -> list:
         combat.max_ap = st['turn_ap'].get('hero', combat.max_ap)
         combat.turn_active = True
         combat.stopped = None
-    # One position: the executor is the single source, mirrored into the
-    # skirmish's attack positions (the viewer does the same before actions).
-    st.setdefault('positions', {})['hero'] = tuple(mv.current_cell)
+    # One position: the executor is the single source. An explicitly bound
+    # skirmish cell must agree with it - a mismatch refuses without any
+    # state change instead of silently substituting the executor's cell.
+    positions = st.setdefault('positions', {})
+    hero_cell = positions.get('hero')
+    if hero_cell is not None and tuple(hero_cell) != tuple(mv.current_cell):
+        return [{'move': 'refused', 'refused': 'position-mismatch',
+                 'detail': 'skirmish hero cell %s differs from executor '
+                           'cell %s' % (tuple(hero_cell),
+                                        tuple(mv.current_cell))}]
     if not mv.command_cell(target, now_ms):
         return [{'move': 'refused', 'refused': 'route',
                  'detail': mv.route_error}]
+    positions['hero'] = tuple(mv.current_cell)
     cursor = now_ms
     for _ in range(120000 // 16):
         if not mv.moving and not mv.turning:

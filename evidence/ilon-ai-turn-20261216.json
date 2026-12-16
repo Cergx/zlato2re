@@ -1,0 +1,37 @@
+{
+  "title": "Ilon AI turn on RL_5: decision loop, AP model, and the attack boundary",
+  "date": "2026-12-16",
+  "starting_head": "3b5c3bef9c",
+  "finding": "The native AI turn is a repeated decision loop, not one call: over three disposable windows (live-run27/28/30, read-only registry + native combat log) Ilon re-planned many times per turn (destination rewrites as its target moved), while its AP stayed at the begin_turn value - movement does not debit turn AP. No attack occurred: the log stayed empty for 20+20+60 s, so Ilon never got in range; the attack branch's repeat behaviour stays from static evidence only.",
+  "observations": {
+    "live-run27": "registry id 3 = Ilon, begin_turn flicker AP 0 -> 12 (id 2 Zemfira 0 -> 27), then continuous movement with AP constant 12; combat log empty over 20 s.",
+    "live-run28": "hero approach command accepted (dest (73,74)) but the hero did not move; Ilon walked toward (75,81) near the hero (73,81) with AP 12 constant; log empty.",
+    "live-run30": "three chained 20 s watches: log empty; only begin_turn flickers (27 -> 0 -> 27, 0 -> 12); no AP debit, no damage."
+  },
+  "model": {
+    "confirmed_live": [
+      "the AI turn starts with begin_turn setting the actor's AP (Ilon 12, Zemfira 27 in this save)",
+      "within the turn the AI re-decides repeatedly (many move destinations), AP unchanged while moving"
+    ],
+    "confirmed_static": [
+      "resolver order: arm pick -> pathfind -> AP gate -> execute with AP debit (FUN_140265b4)",
+      "AP < cost or unreachable target -> AP := 0, turn end (resolver_weapon_tail, tick_override)",
+      "AP <= 3 in the override-move branch -> AP := 0, turn end"
+    ],
+    "port": "combat_sim._ai_turn: begin_turn, exactly one step_attack per participant (pinned), and the AP-fail end-turn zeroing when the actor has a pool; repeated ATTACKS are not modelled because they are not observed."
+  },
+  "boundary": "Whether Ilon attacks more than once in one turn is unproven: no live window put it in range and its weapon AP cost is unbound. The minimal next check is a window where Ilon is adjacent to a party member at turn start (e.g. start the combat with the enemy engaged) and a log census.",
+  "native_vs_synthetic": {
+    "native": "run27/28/30 registry timelines and empty combat logs",
+    "synthetic": "SkirmishMovementTest AI pins: scripted skirmish with explicit pools; the one-action count and the AP-fail zeroing are structural pins, not live counts"
+  },
+  "sources": [
+    "runs/native-l13-diff-20261216/live-run27/runtime-observation.json",
+    "runs/native-l13-diff-20261216/live-run28/runtime-observation.json",
+    "runs/native-l13-diff-20261216/live-run30/runtime-observation.json",
+    "evidence/enemy-ai-arming-closed-20261214.json",
+    "replay/ai_arm.py",
+    "replay/combat_sim.py"
+  ],
+  "status": "PARTIAL: turn structure and AP model observed; attack repetition unobserved"
+}
