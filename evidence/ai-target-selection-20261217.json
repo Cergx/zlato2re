@@ -1,0 +1,41 @@
+{
+ "title": "AI target selection FUN_1401ab74: two structures separated, picker algorithm reconstructed, ported into the combat model. PARTIAL: no live picker choice observed",
+ "date": "2026-12-17",
+ "supersedes": "the stride-8 phrase in evidence/enemy-ai-arming-closed-20261214.json ('FUN_1401ab74 hate-list picker +0x1658 stride8 count+0x2658'): the entry list is stride 0x10; stride 8 belongs to the scratch pair array 0x140897a0",
+ "sources": "Server.dll full disassembly evidence/native-server-full-disassembly-20260916.txt (1401ab74-1401ae75 picker, 1401d83c comparator, 14037048 builder, 140192f6 init, 14019905/14019995 resolver, 1401aed8/1401aebf 1401ae8c, 1401c197 tick gate); runs/castc0f8-20261214/q1401c0f8.c.txt; evidence/enemy-ai-arming-closed-20261214.json; evidence/tick-override-flee-bound-20261214.json",
+ "structures": {
+  "actor_entry_list": "actor+0x1658, 0x1000 bytes = 0x100 entries x 0x10 (capacity actor+0x265c = 0x100 at 140192ce, count actor+0x2658 zeroed at 140192f6). Entry = {+0x1658 key, +0x165c f3, +0x1660 f2, +0x1664 f0}. The array is the +0x1c field of the sub-object at actor+0x163c (count = its +0x101c, capacity its +0x1020).",
+  "builder": "FUN_14037048 (sole caller 1401b738 in the per-frame update FUN_1401b6f0): walks the world registry (world+0x256c count, +0x2568 bitmap, +0x2564 table), computes dx*dx+dy*dy -> fsqrt -> fistp integer distance, gates on radius world+0x14, switches on the actor kind (FUN_140224c4, jump table 0x14090194), and appends {key, 0, distance, FUN_140378e8} at 14037280-14037290 with an index pre-doubled (so ',8' means 0x10).",
+  "field_meaning": "+0x165c f3 is written 0 by the builder (the score adds +4 when zero); +0x1660 f2 is the integer distance; +0x1664 f0 is FUN_140378e8 = relation grid grid[arg1+0x150c][arg2+0x150c] via FUN_14016998 (signed byte, 2 = out of range).",
+  "scratch": "0x140897a0 (score, actor) pairs stride 8, count 0x14089fa0 (reset at 1401ab8d and 1401d7fc), capacity 0x14089fa4 = 0x100 (1401d806), shared with the resolver's party-list pop at 14019e5f/14019eff. qsort(0x140897a0, n, 8, 0x1401d83c); comparator returns b[0]-a[0] = descending by score; the picker pops the head."
+ },
+ "picker": {
+  "callers": "sole caller FUN_1401c0f8 at 1401c1a3 (tick), gated by actor+0x2658 != 0 at 1401c197",
+  "per_entry": "resolve key in the world registry (out of range / bitmap clear / null slot -> skip); reject (flags14 & 0x3e) != 2; reject field_150 != 0; reject field_14fc <= 0; base = f0 (replaced by grid[rec+0x150c][prev] when the FUN_140162e4 query returned != -1); reject base >= 2; score = (key==actor+0x6d4 ? 0x1c-f2 : 0) + (key==actor+0x6d8 ? 8 : 0) - base + 2 - (f2 >> 1 arithmetic) + (f3==0 ? 4 : 0); append unless scratch is full",
+  "returns": "0 when count <= 0 (1401ad58), 0 when every entry was rejected, else the popped actor. The +0xf28 == -1 branch skips the prev query only when actor+0x654 == 0.",
+  "current_prev": "+0x6d4 / +0x6d8 are compared against candidate actor+0x4 (keys). Names: presumed current target / previous target; the fields themselves are confirmed keys.",
+  "not_target_selection": "action mask (+0xf54) and approach point are the resolver's (FUN_14019b84 / FUN_1401d50c); the picker only returns an actor."
+ },
+ "empty_list": {
+  "fork": "FUN_1401c0f8 at +0x2658 == 0 calls FUN_1401a324, FUN_1401a534 (with FUN_140198d8 between when world+0x244 == 2), FUN_1401a6e0, each early-returning on success",
+  "a324": "DECODED: when actor+0x1640 (a queued key) matches an entry of the +0x6e8 array (count +0xd18): if the actor is still valid (registry hit, field_150 == 0) it enqueues movement to the stored (x,y) via FUN_1401d4b4 (ring +0x2788, codes 4/5) and sets +0x6e4 = 1; otherwise it drops the entry. It CAN assign movement without an enemy.",
+  "a534_a6e0": "Both also enqueue movement through FUN_1401d4b4 (1401a6b8 / 1401a85e) and read +0x6d8; a534 calls FUN_1401c2a0, a6e0 calls FUN_1401c334 plus RNG rolls. Their full gates were not decoded - boundary.",
+  "zem_run35_37_38": "No provable link: the retained records of those runs describe hero approach and Ilon wandering (evidence/ilon-approach-20261216.json), and no trace shows FUN_1401a324/534/6e0 executing. Not matched."
+ },
+ "control": {
+  "kind": "synthetic (no live picker choice exists yet)",
+  "input": "candidates A key 0x10 distance 2 f0 0; B key 0x20 distance 6 f0 0; records valid",
+  "before_filter": "both pass the validity filter",
+  "scores": "no current target: A 5, B 3 -> A; current = B: A 5, B 25 -> B",
+  "predicted": "nearest rule picks A, priority rule picks B - the two rules disagree",
+  "actual": "the port returns A / B respectively (tests/test_target_selection.py); the native side is unexecuted"
+ },
+ "port": {
+  "module": "replay/target_selection.py: HateEntry, TargetRecord, TargetContext, Selection, score_entry, select_target (statuses chosen / missing-input / proven-empty / no-valid-target; capacity 0x100)",
+  "combat_sim": "_ai_target is shared by skirmish_start and _cycle_turns; sk['targeting'][actor] = {hate, resolve, context}. No targeting installed -> role default (old scenarios unchanged). Missing list source -> role default. Proven empty or no valid target -> no attack that turn (the native falls to the approach/interaction branches).",
+  "tests": "tests/test_target_selection.py 8 OK; tests/test_combat_sim.py 64 OK (TargetSelectionTurnTest: nearest-vs-priority disagreement, start path target, empty/no-valid skip, missing source keeps role)"
+ },
+ "first_divergence": "Ties: the native qsort(0x1401d83c) is not stable, the port keeps list order among equal scores (documented modeled choice). Also the relation-grid term is an injected input in the port because the grid's owners are runtime objects.",
+ "status": "PARTIAL: picker algorithm and fill path statically proven and ported; no live observation of FUN_1401ab74's choice. Minimal missing signal: a runtime sample with actor+0x2658 > 0, >= 2 valid candidates, the popped actor recorded - the list is built every frame by FUN_14037048, so a read-only RPM sample of the count and entries during a multi-agent fight would close it.",
+ "repro": "python tests/test_target_selection.py; python -c \"from replay.target_selection import *; t={1:TargetRecord(1,'A',flags_14=2,field_14fc=10),2:TargetRecord(2,'B',flags_14=2,field_14fc=10)}; print(select_target([HateEntry(1,f2=2),HateEntry(2,f2=6)],TargetContext(),t.get).chosen.actor, select_target([HateEntry(1,f2=2),HateEntry(2,f2=6)],TargetContext(current=2),t.get).chosen.actor)\""
+}

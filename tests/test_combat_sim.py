@@ -8,11 +8,13 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
     if entry not in sys.path:
         sys.path.insert(0, entry)
 
+from replay.target_selection import HateEntry, TargetContext, TargetRecord
 from replay.combat_sim import (MAX_LIFE, ORDER, FAMILY_AMMO, begin_turn,
                                combat_sfx_keys, new_battle_state,
                                new_skirmish, presentation_events,
                                simulate_battle, skirmish_action,
                                skirmish_end_turn, skirmish_move,
+                               skirmish_start,
                                step_attack, set_life,
                                worn_ranged_family)
 
@@ -966,6 +968,62 @@ class TurnOrderTest(unittest.TestCase):
         self.assertNotIn('zem', [e.get('src') for e in events])
         self.assertEqual(sk['state']['ammo']['zem'], [[924, 7]])
         self.assertEqual(sk['current'], 'hero')
+
+
+class TargetSelectionTurnTest(unittest.TestCase):
+    """AI turns take their target from the recovered picker."""
+
+    @staticmethod
+    def _table():
+        return {1: TargetRecord(key=1, actor='hero', flags_14=2,
+                                field_14fc=10),
+                2: TargetRecord(key=2, actor='zem', flags_14=2,
+                                field_14fc=10),
+                3: TargetRecord(key=3, actor='ilon', flags_14=2,
+                                field_14fc=10)}
+
+    def _skirmish(self, hate, context=None, actor='ilon'):
+        sk = new_skirmish(turn_priority={'hero': 10, 'zem': 30,
+                                        'ilon': 20})
+        if hate is not None:
+            sk['targeting'] = {actor: {'hate': hate,
+                                       'resolve': self._table().get,
+                                       'context': context or TargetContext()}}
+        return sk
+
+    def test_nearest_and_prioritized_predict_different_targets(self):
+        # zem has two candidates; neither the expected key nor the role
+        # is an input - only the entries and the native context.
+        from replay.combat_sim import _ai_target
+        sk = self._skirmish([HateEntry(1, f2=1), HateEntry(2, f2=9)],
+                            actor='zem')
+        target, sel = _ai_target(sk, 'zem', 'ilon')
+        self.assertEqual((target, sel.chosen_key), ('hero', 1))
+        sk = self._skirmish([HateEntry(1, f2=1), HateEntry(2, f2=9)],
+                            context=TargetContext(current=2),
+                            actor='zem')
+        target, sel = _ai_target(sk, 'zem', 'ilon')
+        self.assertEqual((target, sel.chosen_key), ('zem', 2))
+
+    def test_skirmish_start_runs_the_selected_target(self):
+        sk = self._skirmish([HateEntry(1, f2=1)], context=TargetContext())
+        self.assertEqual(sk['current'], 'ilon')
+        events = skirmish_start(sk)
+        self.assertEqual(events[0]['src'], 'ilon')
+        self.assertEqual(events[0]['tgt'], 'hero')
+        self.assertEqual(sk['current'], 'hero')
+
+    def test_proven_empty_and_no_valid_skip_the_attack(self):
+        for hate in ([], [HateEntry(9)]):
+            sk = self._skirmish(hate)
+            events = skirmish_start(sk)
+            self.assertFalse([e for e in events if e.get('src') == 'ilon'])
+            self.assertEqual(sk['current'], 'hero')
+
+    def test_missing_source_keeps_the_role_default(self):
+        from replay.combat_sim import _ai_target
+        sk = self._skirmish(None)
+        self.assertEqual(_ai_target(sk, 'ilon', 'hero'), ('hero', None))
 
 
 if __name__ == '__main__':

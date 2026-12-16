@@ -27,6 +27,7 @@ from replay.ai_arm import (MASK_RANGED, ILON_WEAPON_MASKS, arm_enemy_attack,
                            octile_range_distance)
 from replay.alt_factor import alt_full_strike
 from replay.calc_gate import DRAW_MAX, p_roll
+from replay.target_selection import TargetContext, select_target
 
 # Frozen f26c3 Ilon->hero bundles (tests/fixtures/alt100_live_crit.json);
 # only the four 15-bit draws vary per attack.
@@ -584,7 +585,8 @@ def skirmish_start(sk) -> list:
             break
         if st['alive'].get(nxt):
             sk['current'] = nxt
-            events += _ai_turn(sk, nxt, 'ilon' if nxt == 'zem' else 'hero')
+            target, _ = _ai_target(sk, nxt, 'ilon' if nxt == 'zem' else 'hero')
+            events += _ai_turn(sk, nxt, target)
             if battle_over(st):
                 break
         idx += 1
@@ -656,11 +658,36 @@ def _cycle_turns(sk) -> list:
         if not st['alive'].get(nxt):
             continue
         sk['current'] = nxt
-        tgt = 'ilon' if nxt == 'zem' else 'hero'
+        tgt, _ = _ai_target(sk, nxt, 'ilon' if nxt == 'zem' else 'hero')
         events += _ai_turn(sk, nxt, tgt)
         if battle_over(st):
             break
     return events
+
+
+def _ai_target(sk, actor, role_default):
+    """Target for one AI turn, shared by skirmish_start and _cycle_turns.
+
+    When the caller installed the recovered hate list for this actor
+    (sk['targeting'][actor] with 'hate', 'resolve' and an optional
+    'context'), the target comes from the ported picker
+    (replay.target_selection.select_target, FUN_1401ab74). The role
+    default is used only when the list source is missing: a proven
+    empty list or a non-empty list without a valid target means no
+    attack (the native falls through to the approach/interaction
+    branches). Returns (target-or-None, Selection-or-None).
+    """
+    spec = (sk.get('targeting') or {}).get(actor)
+    if spec is None:
+        return role_default, None
+    selection = select_target(spec.get('hate'),
+                              spec.get('context') or TargetContext(),
+                              spec.get('resolve'))
+    if selection.status == 'missing-input':
+        return role_default, selection
+    if selection.status == 'chosen':
+        return selection.chosen.actor, selection
+    return None, selection
 
 
 def _ai_turn(sk, actor, target) -> list:
@@ -685,6 +712,10 @@ def _ai_turn(sk, actor, target) -> list:
     """
     st = sk['state']
     begin_turn(st, actor)
+    if target is None:
+        # No pickable target: the native runs the approach/interaction
+        # branches (FUN_1401a324/5/6) instead of the resolver; no attack.
+        return []
     pools = st.get('pools') or {}
     cost = (st.get('weapon_cost') or {}).get(actor)
     if cost is not None and cost < 1:
