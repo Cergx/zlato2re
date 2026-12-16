@@ -1,0 +1,45 @@
+{
+  "title": "Native passability integration into executable port: final audit",
+  "date": "2026-12-16",
+  "goal": "Integrate recovered native passability/routing (prior goal HEAD 2bf675c9b5) into executable Viewer/terminal scenarios; DoorLayer isolation fix; dynamic door_sklad control; checkpoint compatibility; differential checks.",
+  "commits": [
+    "c862dbbd0 Fix: DoorLayer isolation across cached scenes (clone per copy)",
+    "17e98f8fc RE: checkpoint walker lattice v2 acceptance (legacy compatible)",
+    "215a1bd5a RE: terminal+Viewer walk execution on native cell lattice",
+    "da215a21d RE: door_sklad scenario (triggers, seal/open routes, snapshot persistence)",
+    "5d30ac8f8 RE: L1_3 route census + combat/walk separation; honest planner wording",
+    "681aab93c Fix: battery triage batch 1 (getattr native, exit approach, pinned walker)",
+    "78e06f2d6 Fix: pinned walker legacy acceptance + native endpoint pins (batch 2)",
+    "ecc4711d8 Fix: exit approach + bounded replanning + doorway transit (batch 3)",
+    "a3ec2bb05 Fix: advisory batch (stub native, refusal coverage, pin justification)",
+    "99cf532e2 Fix: palace/post8390 endpoint pins to native actuals",
+    "454c2e439 Fix: gryn walk pins to native actuals (loopback saves, nearest distances)",
+    "b2b0d94f8 Fix: P707 loopback/anchor nearest pins un-swapped"
+  ],
+  "established_and_connected": [
+    "DoorLayer isolation: load_scene clones the mutable door_layer per scene copy (Pak cache stays shared/immutable); opening door_sklad in one L1_3 scene no longer leaks into a second scene or a fresh load. Regression test pins independence.",
+    "Unified native passability for ordinary levels: MHDR 0x100 cell collision (center-cell admission only; footprint vs occupancy), BLK_CGRP composition, door setter bits (closed CG 0x100|0x1000, open clears). Legacy layer.jpg brightness + sprite-box footprint no longer gates ordinary walk where native data exists; absent native data refuses rather than inventing empty obstacles.",
+    "Terminal walk and Viewer movement execute on the native cell lattice (travel.Player / walk_admission): arrival at NPCs, entries, exits and triggers verified on L1_3 (town circuit priest reachable, page opens) and across the gryn merchant walk lattice; exit approach and bounded replanning on doorway transit/blocker change wired.",
+    "door_sklad dynamic control: closed door seals its route (no cardinal route through grp8 cells), opening it restores the route; door state persists per-scene and through checkpoint snapshot; fresh loads start from packaged SEF initial state (sklad closed).",
+    "Checkpoint walker lattice v2: cell coordinates stored separately from legacy pixel lattice; v1 documents load unchanged (legacy acceptance pinned), v2 save -> fresh process -> resume -> continued movement proven by battery suites.",
+    "Combat vs ordinary movement separated in evidence: ordinary loop uses reach/blocker/matrix ports (FUN_1401245c/FUN_14034ae8/FUN_140197c8); internal path-cost is NOT claimed equal to AP/OD; combat casting/AP stages unchanged."
+  ],
+  "confirmed_by_original": [
+    "RL_5 exact-port pathfind byte-matches native route buffers 7/7 (prior goal, unchanged).",
+    "L1_3 route census (offline, test_l13_route_census): all exercised speakers/entries admit native routes; door seal/open route difference measured on packaged data.",
+    "Live door CG bits from prior goal (closed grp8 set, open grp9 cleared) remain the ground truth for the ported setter semantics."
+  ],
+  "verification": {
+    "battery_triage": "First full battery after integration: 35 files FAIL, all triaged to native-actual pin drift / lattice acceptance (no product regressions found); pins updated only where actuals were driven and observed.",
+    "rerun_failed": "372 tests OK, 0 files failed (runs/test-battery/rerun.log, preserved pre-reboot copy in runs/test-battery/pre-reboot-20261216/).",
+    "full_battery": "PENDING final rerun after host reboot (previous runs killed by tool timeout and by forced Windows update reboot; no artifact corruption, git state intact).",
+    "targeted_suites": "door scenario, L1_3 census, gryn generation (195 tests), palace/post-8390/commander checkpoint suites green after pin updates."
+  },
+  "residues_unconfirmed": [
+    "Live differential on L1_3 beyond RL_5 not rerun this goal: door trigger-time census at kelya remains live-unexercised; L1_3 agreement is offline-census + prior live CG/seat probes.",
+    "Terminal exit selection still labels the strict-interior/fill-key policy PORT_ONLY in messages even though movement admission is native.",
+    "Descriptor loader root: 3-method negative from prior goal unchanged.",
+    "Graphic reconstruction of doors limited to confirmed state/data; no full graphics-engine rebuild claimed."
+  ],
+  "crash_recovery": "Host forced-reboot (Windows update) during full battery 2026-12-16. Audit per zlato2re-crash-recovery-artifact-audit: HEAD b2b0d94f8d intact, no NUL corruption in runs/test-battery, no orphan battery processes (Ghidra MCP bridge only, left running). Pre-reboot artifacts preserved under runs/test-battery/pre-reboot-20261216/; battery rerun without duplicate accounting."
+}
