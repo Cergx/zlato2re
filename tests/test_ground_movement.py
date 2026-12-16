@@ -1137,14 +1137,18 @@ class TestMoveApBudget(unittest.TestCase):
         self.assertEqual(reach_limit(15, budgeted=False), 500)
 
     def test_drain_carries_remainder_between_commands(self):
-        # The two retained AP readouts (38 -> 37 -> 15) are reproduced by
-        # the drain with the remainder carried when the accumulator
-        # receives 14 then 174 units. The per-tick mapping of those units
-        # to a route is NOT established (evidence/combat-move-ap-20261216).
-        ap, acc, debit = drain_ap(38, 14)
-        self.assertEqual((ap, acc, debit), (37, 6, 1))
-        ap, acc, debit = drain_ap(ap, acc + 174)
-        self.assertEqual((ap, acc, debit), (15, 4, 22))
+        # live-run20: accumulator (+0x614) read before and after every
+        # command; per-tick charge +0x618 = 5, so a diagonal step (3
+        # executor ticks) charges 15 and a cardinal step (2 ticks) 10.
+        # AP readouts 38 -> 37 -> [same-cell click] -> 33 -> 29 -> 25 ->
+        # 22 -> 18 (evidence/combat-move-ap-20261216.json).
+        ap, acc = 38, 0
+        observed = []
+        for charge in (15, 30, 30, 30, 30, 30):
+            ap, acc, debit = drain_ap(ap, acc + charge)
+            observed.append((ap, acc, debit))
+        self.assertEqual(observed, [(37, 7, 1), (33, 5, 4), (29, 3, 4),
+                                    (25, 1, 4), (22, 7, 3), (18, 5, 4)])
 
     def test_drain_clamps_at_zero_and_keeps_remainder(self):
         self.assertEqual(drain_ap(3, 44), (0, 4, 5))
