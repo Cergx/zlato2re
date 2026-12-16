@@ -29,9 +29,55 @@ for path in (ROOT, os.path.join(ROOT, 'replay')):
         sys.path.insert(0, path)
 
 from door_layer import DoorLayer  # noqa: E402
+from placed_session import PlacedSessionRefused  # noqa: E402
+from placed_terminal import PlacedTerminalSession  # noqa: E402
+from pathfind import find_path_to_dest  # noqa: E402
+from los import los_clear  # noqa: E402
 
 FIXTURE = os.path.join(ROOT, 'evidence', 'scenarios',
                        'native-l13-route-controls.json')
+# The fixture stores the port result captured during the native run but
+# does not record the door_sklad state at that moment. These entries are
+# the controls whose stored result is reproduced by exactly one state
+# (derived 2026-12-16 from the stored raw path plus the documented native
+# door narrative in this fixture; the state itself is NOT a native
+# observation). Every other control's stored result is state-independent.
+RECOMPUTE_DOOR_STATE = {
+    ('run4', 'door-click'): 'closed',
+    ('run4', 'pass-inside'): 'open',
+    ('run4', 'door-click-close'): 'open',
+    ('run4', 'exit-attempt-closed'): 'open',
+    ('run5', 'inside-deep-first'): 'closed',
+    ('run5', 'door-click'): 'closed',
+    ('run5', 'inside-deep-second'): 'open',
+    ('run5', 'corner-cut-1'): 'closed',
+    ('run5', 'reenter-inside'): 'open',
+    ('run5', 'door-click-close'): 'open',
+    ('run5', 'exit-attempt'): 'closed',
+    ('run5', 'door-click-open2'): 'closed',
+    ('run5', 'exit-again'): 'closed',
+    ('run11', 'exit-to-front'): 'open',
+    ('run11', 'door-click-close'): 'open',
+    ('run11', 'door-click-open'): 'open',
+    ('run11', 'pass-inside-again'): 'open',
+}
+# Stored port entries that no current production call reproduces. Pinned
+# with their measured reason so they cannot silently grow: same-cell
+# plans take an early return (stored was a direct find_path_to_dest call),
+# and three routes differ in equal-cost choice or step count from the
+# stored call shape (the native side of those controls still agrees).
+RECOMPUTE_BOUNDARIES = {
+    ('run2', 'door-trek-247-97'):
+        'start==dest: exact planner returns the start cell early',
+    ('run4', 'door-front-direct2'):
+        'start==dest: exact planner returns the start cell early',
+    ('run2', 'corner-trek-267-88'):
+        'stored route differs from current equal-cost choice',
+    ('run2', 'corner-trek-257-89'):
+        'stored route has 13 steps, current planner 14',
+    ('run2', 'door-trek-273-81'):
+        'stored route differs from current equal-cost choice',
+}
 SETTLE_ANOMALY = {('run2', 'corner-trek-267-88'),
                   ('run2', 'door-trek-267-88')}
 # Door-interact clicks are command semantics, not move routes: the
@@ -62,6 +108,109 @@ class NativeL13FixturesTest(unittest.TestCase):
         cls.controls = cls.doc['controls']
         cls.layer = DoorLayer('l1_3')
         cls.by_key = {(c['run'], c['label']): c for c in cls.controls}
+        cls.session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        cls.session.walk_enable()
+
+    def _recompute(self, control, door_open):
+        """Current production plan for one stored control's inputs."""
+        session = self.session
+        layer = session.walk_scene.door_layer
+        layer.set_state('door_sklad', 1 if door_open else 0)
+        walker = session.walker
+        walker.x = control['start'][0] * 12 + 6
+        walker.y = control['start'][1] * 9 + 4
+        try:
+            plan = session._walk_plan_goal_exact(
+                tuple(control['dest']), 'recompute', None, walker.x, walker.y)
+        except PlacedSessionRefused:
+            return False, [], 0
+        cells = [[plan['source'][0] // 12, plan['source'][1] // 9]]
+        for dx, dy, count in plan['runs']:
+            for _ in range(count):
+                cells.append([cells[-1][0] + dx, cells[-1][1] + dy])
+        return True, cells, plan['steps']
+
+    def _route_shapes(self, control):
+        """Current raw route vs the LOS-smoothed route the twin also returns.
+
+        The placed terminal discards the smoothed list (los is not bound
+        there); this measures whether the sampled native trajectory is
+        better explained by the raw cells or by the smoothed waypoints
+        actually interpolated cell by cell.
+        """
+        session = self.session
+        layer = session.walk_scene.door_layer
+        door_open = (RECOMPUTE_DOOR_STATE.get((control['run'],
+                                              control['label'])) == 'open')
+        layer.set_state('door_sklad', 1 if door_open else 0)
+        try:
+            walker = session.walker
+            walker.x = control['start'][0] * 12 + 6
+            walker.y = control['start'][1] * 9 + 4
+            w, h = session._native_dims()
+            occ_dict, _stamps = session._walk_occ()
+            occ = [-1] * (w * h)
+            for (x, y), sid in occ_dict.items():
+                if 0 <= x < w and 0 <= y < h:
+                    occ[y * w + x] = sid
+            admitted = session._native_first_occupant(
+                tuple(control['dest']), occ_dict)
+            if admitted is None:
+                admitted = -1
+            footprint = list(session._FOOTPRINT_3X3)
+
+            def collision(cx, cy):
+                return walker.blocked(cx * 12 + 6, cy * 9 + 4)
+
+            def los(a, b):
+                return a == b or los_clear(
+                    a, b, width=w, height=h, pass_grid=occ,
+                    collision=collision, mgr_w=w, mgr_h=h,
+                    footprint=footprint, blocked_id=admitted)
+            found, smoothed, raw = find_path_to_dest(
+                w, h, occ, collision, w, h, tuple(control['start']),
+                tuple(control['dest']), footprint, blocked_id=admitted,
+                los=los)
+        finally:
+            layer.set_state('door_sklad', 0)
+        if not found:
+            return None
+        executed = [tuple(smoothed[0])]
+        for a, b in zip(list(smoothed) + [tuple(control['dest'])],
+                        list(smoothed)[1:] + [tuple(control['dest'])]):
+            cx, cy = a
+            while (cx, cy) != b:
+                cx += max(-1, min(1, b[0] - cx))
+                cy += max(-1, min(1, b[1] - cy))
+                executed.append((cx, cy))
+        return {tuple(c) for c in raw}, set(executed), len(smoothed)
+
+    def test_stored_port_results_recomputed_by_current_planner(self):
+        # Native observations stay the independent reference; the port
+        # column is re-derived here by the current production planner
+        # instead of trusting the JSON's snapshot of it.
+        checked = 0
+        for control in self.controls:
+            key = (control['run'], control['label'])
+            stored = (bool(control['port']['found']),
+                      control['port'].get('raw_cells') or [],
+                      control['port'].get('port_steps'))
+            closed = self._recompute(control, False)
+            opened = self._recompute(control, True)
+            if key in RECOMPUTE_BOUNDARIES:
+                self.assertNotIn(stored, (closed, opened), key)
+                continue
+            expected = RECOMPUTE_DOOR_STATE.get(key)
+            if expected is None:
+                self.assertEqual(closed, stored, key)
+                self.assertEqual(opened, stored, key)
+            else:
+                match = opened if expected == 'open' else closed
+                other = closed if expected == 'open' else opened
+                self.assertEqual(match, stored, key)
+                self.assertNotEqual(other, stored, key)
+            checked += 1
+        self.assertEqual(checked, len(self.controls) - len(RECOMPUTE_BOUNDARIES))
 
     def _dialogue_blocked(self, control):
         if control['run'] != 'run1':
@@ -126,9 +275,11 @@ class NativeL13FixturesTest(unittest.TestCase):
             dx = c['dest'][0] - c['start'][0]
             dy = c['dest'][1] - c['start'][1]
             self.assertEqual((abs(dx), abs(dy)), (1, 1), key)
-            self.assertEqual(c['port']['raw_cells'],
-                             [c['start'], c['dest']], key)
-            self.assertEqual(c['port']['port_steps'], 1, key)
+            for door_open in (False, True):
+                found, cells, steps = self._recompute(c, door_open)
+                self.assertTrue(found, key)
+                self.assertEqual(cells, [c['start'], c['dest']], key)
+                self.assertEqual(steps, 1, key)
 
     def test_blocked_destination_rejected_both(self):
         for key in (('run1', 'unreachable-blocked'),
@@ -137,8 +288,11 @@ class NativeL13FixturesTest(unittest.TestCase):
             c = self.by_key[key]
             self.assertEqual(c['native_status'],
                              'rejected_no_destination', key)
-            self.assertFalse(c['port']['found'], key)
             self.assertTrue(self.layer.blocked(*c['dest']), key)
+            for door_open in (False, True):
+                found, cells, steps = self._recompute(c, door_open)
+                self.assertFalse(found, key)
+                self.assertEqual((cells, steps), ([], 0), key)
 
     def test_npc_click_is_talk_not_move(self):
         c = self.by_key[('run1', 'npc-kotar-click')]
@@ -159,14 +313,16 @@ class NativeL13FixturesTest(unittest.TestCase):
         self.assertTrue(self.layer.blocked(180, 155))
         self.assertTrue(self.layer.blocked(179, 156))
         self.assertFalse(self.layer.blocked(180, 156))
-        self.assertEqual(c['port']['raw_cells'][-2:],
-                         [[179, 155], [180, 156]])
+        found, cells, _steps = self._recompute(c, False)
+        self.assertTrue(found)
+        self.assertEqual(cells[-2:], [[179, 155], [180, 156]])
         # Long trek into the corner: native accepted; port SEF-stamp
         # occupancy over-blocks some corridor (documented divergence,
         # endpoint still reached natively).
         c1 = self.by_key[('run5', 'corner-cut-1')]
         self.assertEqual(c1['native_status'], 'accepted')
-        self.assertFalse(c1['port']['found'])
+        found, _cells, _steps = self._recompute(c1, False)
+        self.assertFalse(found)
 
     def test_door_mechanism(self):
         # Approach alone does not open: dest registered, hero stays.
@@ -228,6 +384,40 @@ class NativeL13FixturesTest(unittest.TestCase):
         self.assertEqual(over['native_destination'], [80, 81])
         self.assertEqual(over['ap_before'], 15)
         self.assertEqual(over['ap_after_refresh'], 38)
+
+    def test_native_trajectory_follows_raw_not_smoothed_route(self):
+        # The placed terminal passes los=lambda a,b: True and executes the
+        # raw cells. That is not a claim that the native engine never
+        # smooths: it is the measured bound. Sampling at 50-60 ms cannot
+        # prove trajectory equality, so compare set membership of the
+        # sampled cells against both candidate shapes.
+        raw_total = smooth_total = native_total = 0
+        compared = 0
+        for control in self.controls:
+            traj = [tuple(t) for t in (control['native_trajectory'] or [])]
+            if control['native_status'] != 'accepted' or len(traj) < 2:
+                continue
+            shapes = self._route_shapes(control)
+            if shapes is None:
+                continue
+            raw, executed, _waypoints = shapes
+            raw_hits = sum(1 for cell in traj if cell in raw)
+            smooth_hits = sum(1 for cell in traj if cell in executed)
+            key = (control['run'], control['label'])
+            self.assertGreaterEqual(raw_hits, smooth_hits, key)
+            if raw_hits == len(traj):
+                # Fully covered by the raw route: the smoothed shape must
+                # still fail to explain the observed samples.
+                self.assertLess(smooth_hits, len(traj), key)
+            raw_total += raw_hits
+            smooth_total += smooth_hits
+            native_total += len(traj)
+            compared += 1
+        self.assertGreaterEqual(compared, 15)
+        # Aggregate pin (2026-12-16): raw explains every discriminating
+        # control better; totals keep a regression from drifting silently.
+        self.assertEqual((raw_total, smooth_total, native_total),
+                         (233, 116, 532))
 
     def test_run1_post_dialogue_controls_excluded(self):
         blocked = [c for c in self.controls if self._dialogue_blocked(c)]

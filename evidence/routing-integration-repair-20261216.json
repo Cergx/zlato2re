@@ -1,0 +1,56 @@
+{
+  "title": "Routing integration repair after independent check of d0dcf551ee",
+  "date": "2026-12-16",
+  "starting_head": "d0dcf551ee",
+  "directions": [
+    {
+      "name": "1 Viewer ground/exit lattice on the native (12,9) grid",
+      "port_before": "journey_ground_plan, journey_ground_endpoint and journey_exit_plan (input_play.py) built endpoint residues with Player.STEP=12 on BOTH axes. On the native L1_3 walker (3354,643) cell (279,71) the y residue is 643%12=7 instead of 643%9=4, so the exact planner endpoint (3366,652) could never equal the lattice pick (3366,655) and dest (280,72)/(279,72)/(279,70) raised ValueError 'ground plan endpoint does not match the goal'; only same-row clicks worked.",
+      "original_observed": "The native walker moves on PERSON_UNIT=(12,9) (live L1_3 trajectories; exact planner endpoints for the four repro cells are (3366,643), (3366,652), (3354,652), (3354,634)).",
+      "confirmed_divergence": "Yes: square 12px y-lattice is wrong whenever walker.y % 12 != walker.y % 9 (all y not multiples of 36).",
+      "fix": "Per-axis step (_step_x,_step_y = PERSON_UNIT if session.walker.native else (Player.STEP,Player.STEP)) in journey_ground_plan, journey_ground_endpoint and journey_exit_plan (nearest_lattice, base_x/base_y, candidate sweep). Residual-step audit of the journey region: remaining *12+6 / *9+4 pairs are correct; no other square-grid assumption found.",
+      "independent_comparison": "tests/test_viewer_ground_lattice.py drives the real Tk click handler journey_marker_click and real motion execution: 8/8 directions REACHED at (cell*12+6, cell*9+4), plus a multi-step route. Red on the pre-fix planner (first diagonal click produced no motion token), green after the fix."
+    },
+    {
+      "name": "2 Native fixtures recomputed by the current planner",
+      "port_before": "Several tests in test_native_l13_fixtures.py asserted the stored c['port'] snapshot from the same JSON, so a regression of the current algorithm could stay green.",
+      "original_observed": "Native observations (trajectories, settled cells, statuses) are the independent reference; the JSON also stores a port snapshot but no per-control door state.",
+      "confirmed_divergence": "Test-shape weakness: saved port values were trusted instead of recomputed.",
+      "fix": "New _recompute helper runs the current production PlacedTerminalSession._walk_plan_goal_exact from each control's start; test_stored_port_results_recomputed_by_current_planner recomputes every control under closed and open door states. 17 controls whose stored result is reproduced by exactly one state are attributed in RECOMPUTE_DOOR_STATE; 5 controls no current call reproduces are pinned with reasons (same-cell early return x2, equal-cost choice x2, step-count difference x1). Diagonal, blocked-destination and corner-cut tests now recompute instead of reading stored port cells.",
+      "independent_comparison": "Boundaries stated explicitly: the fixture does not record the door state at capture time, so RECOMPUTE_DOOR_STATE is derived from the stored path plus the documented native door narrative and is NOT a native observation. 12 tests OK."
+    },
+    {
+      "name": "3 door_sklad end-to-end persistence",
+      "port_before": "Interaction and the normalized doors block were tested separately; no ordinary save -> new process -> standard resume -> continue -> close scenario existed.",
+      "original_observed": "Door state persists in the walker document ('doors' only when it differs from the SEF initial state) and passage is blocked while closed.",
+      "confirmed_divergence": "Coverage gap, not a product defect found.",
+      "fix": "tests/test_door_persistence_e2e.py plus the checked-in fixture tests/fixtures/farewell-l1_3.journey (installed from the c255 Tk journey save artifact runs/c255-acq-20261120T112944Z-11160-320800/save-shots/c319-farewell.journey, 2026-11-20). Three OS processes use only the documented `save` command and `--resume-checkpoint` startup: open by interaction, pass, save; resume exactly (3138,1057), continue, close, blocked exit (1 of 12) at (3090,1021), save; resume, blocked (0 of 6), reopen, leave (6 of 6) to (3018,967). No internal setter imitates a save or load.",
+      "independent_comparison": "1 test OK. phase1 walker doors {'door_sklad': 1}; phase2 doors omitted (initial state)."
+    },
+    {
+      "name": "4 Route smoothing bounds",
+      "port_before": "_walk_plan_goal_exact passed los=lambda a,b: True, discarded the smoothed list and executed raw cells, without a recorded basis.",
+      "original_observed": "With always-true LOS _smooth collapses to [start]. With the restored native LOS (los_clear, the FUN_14014d70 port) the smoothed waypoint route explains sampled native L1_3 cells far worse than the raw route: raw_hits >= smooth_hits on every compared control (both door states 420 vs 209 of 901 samples; single attributed state 233 vs 116 of 532).",
+      "confirmed_divergence": "No independent native observation establishes smoothing for these routes; the raw route is the measured bound. Sampling at 50-60 ms cannot prove trajectory equality either way.",
+      "fix": "Keep raw execution; document the bound in the _walk_plan_goal_exact docstring and pin it with test_native_trajectory_follows_raw_not_smoothed_route (per-control raw_hits >= smooth_hits; fully raw-covered controls must still fail the smoothed shape; aggregate totals pinned).",
+      "independent_comparison": "Endpoint agreement is never claimed as trajectory agreement; the test's comment and the evidence state that the native engine may still smooth and that samples are incomplete."
+    },
+    {
+      "name": "5 Terminal/Viewer door consistency",
+      "port_before": "The Viewer clicked a door cell using _door_ring_cells order (distance to the door cells) while the terminal ranked ring cells by walker proximity; and the Viewer toggled the door only at the top-of-tick branch, which never runs after the last step of a ground route, and never for a zero-step click.",
+      "original_observed": "Terminal walk_door: nearest ring cell on the actor's side, walk, verify endpoint, toggle once (test_door_scenario).",
+      "confirmed_divergence": "Yes: a completed Viewer door route produced 0 toggles (measured), a zero-step click produced 0, and the chosen interaction cell could differ from the terminal's.",
+      "fix": "Shared PlacedTerminalSession.door_interaction_cells (proximity-first ranking) used by walk_door and the Viewer door branch; journey_toggle_door helper used at the top-of-tick arrival, at the ground completion branch and for zero-step plans.",
+      "independent_comparison": "Tk test phases: zero-step click toggles open; executed route toggles closed once on arrival. Terminal behavior unchanged: test_door_scenario 2 OK, placed_terminal 219 OK."
+    }
+  ],
+  "verification": {
+    "targeted": "viewer_ground_lattice 1 OK (ZLATO2RE_TK_IDLE_BYPASS=1), native_l13 12 OK, door_scenario 2 OK, door_persistence_e2e 1 OK, door_layer 10 OK, placed_terminal 219 OK, l13_route_census 5 OK, c415_held 1 OK, c463_fresh_child 1 OK, c469 2 OK, tk_journey_panel 64 OK (62 skipped: external save docs), gated Tk group c386/c387/c393/c395/c398/c399/c400/c415_tk/c421/c431/save_r2_legs/viewer_input_consumer 52 OK (external-document skips).",
+    "battery": "Not rerun: the task asks for targeted tests unless substantial necessity. The last full battery (d0dcf551ee evidence) was 2375 OK; every touched module has targeted coverage above."
+  },
+  "residues": [
+    "Door-state attribution for stored port snapshots is inferred (fixture lacks per-control state); it is labelled as such and not a native observation.",
+    "Smoothing remains unconfirmed: sampled trajectories cannot prove full trajectory equality; raw execution is the measured bound.",
+    "The checked-in farewell fixture is an installed copy of a retained c255 artifact; its resume is validated against the packaged resources by the ordinary loader."
+  ]
+}

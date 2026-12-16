@@ -1,0 +1,268 @@
+"""Viewer ground clicks on L1_3 keep the native (12,9) walker lattice.
+
+Regression for the d0dcf551ee defect: on L1_3 the native walker starts at
+(3354,643) (cell 279,71) but journey_ground_plan built its y endpoint
+candidates from the legacy square Player.STEP=12 residue, so every click
+whose cell row differed from the walker row was refused with
+'ground plan endpoint does not match the goal'.
+
+The check drives the real click handler bound to the journey map label
+(`journey_marker_click`) and the real motion execution, for each of the
+eight directions whose endpoint is passable and marker-free, plus one
+multi-step diagonal. Positions are restored between sub-cases so each
+direction starts from the same walker cell; the plan and its execution
+are always the product's own.
+"""
+import json
+import os
+import sys
+import time
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from test_tk_journey_panel import (  # noqa: E402
+    _acquisition, _make_gated_tk, _probe_gate)
+
+DIRECTIONS = ((-1, -1), (-1, 0), (-1, 1), (0, -1),
+              (0, 1), (1, -1), (1, 0), (1, 1))
+STEP_DIRECTIONS = set(DIRECTIONS)
+
+
+def _find_button(widget, text):
+    for child in widget.winfo_children():
+        try:
+            if child.winfo_class() == 'Button' and text.lower() in str(
+                    child.cget('text')).lower():
+                return child
+        except Exception:
+            pass
+        found = _find_button(child, text)
+        if found is not None:
+            return found
+    return None
+
+
+class ViewerGroundLatticeTest(unittest.TestCase):
+    def test_native_ground_click_eight_directions(self):
+        from unittest import mock
+        import tkinter
+        import input_play
+
+        original = tkinter.Tk.mainloop
+        artifact = {'directions': {}, 'multi_step': None}
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening L1_3 journey')
+            button = _find_button(root, 'Open calculated journey')
+            self.assertIsNotNone(button)
+            button.invoke()
+            root.update()
+            tops = [widget for widget in root.winfo_children()
+                    if widget.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+            panel.focus_force()
+            panel.update()
+            hooks = panel.test_hooks
+            session = hooks['session']
+            label = panel.winfo_children()[0]
+            start = (session.walker.x, session.walker.y)
+            self.assertTrue(session.walker.native)
+            self.assertEqual(start, (3354, 643))
+            cell0 = (start[0] // 12, start[1] // 9)
+            self.assertEqual(cell0, (279, 71))
+
+            def offsets():
+                return (max(0, (label.winfo_width()
+                                - label.image.width()) // 2),
+                        max(0, (label.winfo_height()
+                                - label.image.height()) // 2))
+
+            def image_point(cell):
+                # Invert cell = (image_x*5//12, image_y*5//9) at cell centre.
+                return ((cell[0] * 12 + 6) // 5, (cell[1] * 9 + 4) // 5)
+
+            def markers():
+                panel.update_idletasks()
+                panel.update()
+                return list(getattr(panel, 'journey_markers', ()) or ())
+
+            def click(point):
+                ox, oy = offsets()
+                _probe_gate(self, 'before ground click %r' % (point,))
+                label.event_generate('<Button-1>', x=ox + point[0],
+                                     y=oy + point[1])
+                panel.update()
+
+            def settle(token, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while (token.get('state') not in ('REACHED', 'STOPPED')
+                       and time.monotonic() < deadline):
+                    panel.update()
+                    time.sleep(0.05)
+
+            def expected_endpoint(cell):
+                return (cell[0] * 12 + start[0] % 12,
+                        cell[1] * 9 + start[1] % 9)
+
+            def exercise(cell, name):
+                session.walker.x, session.walker.y = start
+                panel.update()
+                endpoint = expected_endpoint(cell)
+                if session.walker.blocked(*endpoint):
+                    artifact['directions'][name] = 'blocked'
+                    return False
+                point = image_point(cell)
+                hit, ambiguity = input_play.journey_map_marker_hit(
+                    markers(), point[0], point[1])
+                if hit is not None or ambiguity is not None:
+                    artifact['directions'][name] = 'marker'
+                    return False
+                exact = session._walk_plan_goal_exact(
+                    cell, 'probe', None, start[0], start[1])
+                self.assertEqual(list(exact['endpoint']), list(endpoint))
+                click(point)
+                token = getattr(panel, 'journey_motion', None)
+                self.assertIsNotNone(token, name)
+                self.assertEqual(list(token['endpoint']), list(endpoint),
+                                 name)
+                self.assertEqual(list(token['cell']), list(cell), name)
+                settle(token)
+                self.assertEqual(token['state'], 'REACHED',
+                                 (name, token.get('reason')))
+                self.assertEqual((session.walker.x, session.walker.y),
+                                 endpoint, name)
+                for dx, dy in token['steps']:
+                    self.assertIn((dx, dy), STEP_DIRECTIONS)
+                artifact['directions'][name] = {
+                    'cell': list(cell), 'endpoint': list(endpoint),
+                    'steps': [list(step) for step in token['steps']],
+                    'state': token['state']}
+                return True
+
+            exercised = 0
+            for dx, dy in DIRECTIONS:
+                exercised += exercise((cell0[0] + dx, cell0[1] + dy),
+                                      '%+d%+d' % (dx, dy))
+            self.assertGreaterEqual(exercised, 6, artifact['directions'])
+
+            # One multi-step route keeps the native lattice at every step.
+            from placed_session import PlacedSessionRefused
+            session.walker.x, session.walker.y = start
+            panel.update()
+            chosen = None
+            for offset in ((3, 3), (4, 4), (5, 0), (0, 5), (6, 2), (2, 6),
+                           (-5, 5), (5, -5)):
+                target = (cell0[0] + offset[0], cell0[1] + offset[1])
+                try:
+                    exact = session._walk_plan_goal_exact(
+                        target, 'probe', None, start[0], start[1])
+                except PlacedSessionRefused:
+                    continue
+                if exact['steps'] > 1:
+                    chosen = (target, exact)
+                    break
+            self.assertIsNotNone(chosen, 'no multi-step target reachable')
+            target, exact = chosen
+            click(image_point(target))
+            token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(token)
+            settle(token)
+            self.assertEqual(token['state'], 'REACHED',
+                             token.get('reason'))
+            self.assertEqual(
+                (session.walker.x, session.walker.y),
+                tuple(exact['endpoint']))
+            for dx, dy in token['steps']:
+                self.assertIn((dx, dy), STEP_DIRECTIONS)
+            artifact['multi_step'] = {
+                'cell': list(target),
+                'steps': [list(step) for step in token['steps']],
+                'endpoint': list(token['endpoint'])}
+
+            # Door click parity with the terminal `door` command: the same
+            # proximity-first interaction-cell ranking and one toggle.
+            layer = session.walk_scene.door_layer
+            self.assertFalse(layer.is_open('door_sklad'))
+            ranked = session.door_interaction_cells('door_sklad')
+            session.walker.x = ranked[0][0] * 12 + 6
+            session.walker.y = ranked[0][1] * 9 + 4
+            panel.update()
+            cg = sorted(layer.doors['door_sklad']['cg'])
+            door_cell = None
+            for candidate in cg:
+                point = image_point(candidate)
+                hit, ambiguity = input_play.journey_map_marker_hit(
+                    markers(), point[0], point[1])
+                if hit is None and ambiguity is None:
+                    door_cell = (candidate, point)
+                    break
+            self.assertIsNotNone(door_cell)
+            click(door_cell[1])
+            token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(token)
+            self.assertEqual(token.get('door_interact'), 'door_sklad')
+            self.assertEqual(token['steps'], [])
+            self.assertEqual(token['state'], 'REACHED')
+            toggles = [event for event in token['events']
+                       if event.get('event') == 'door_toggle']
+            self.assertEqual(len(toggles), 1)
+            self.assertEqual(toggles[0]['state'], 1)
+            self.assertTrue(layer.is_open('door_sklad'))
+            artifact['door_zero_step'] = {
+                'cell': list(door_cell[0]), 'state': toggles[0]['state']}
+            # Away from the ring, the route executes first and toggles once
+            # on arrival (never before the walker reaches the anchor).
+            ranked = session.door_interaction_cells('door_sklad')
+            session.walker.x = (ranked[0][0] + 2) * 12 + 6
+            session.walker.y = (ranked[0][1] + 2) * 9 + 4
+            panel.update()
+            click(door_cell[1])
+            token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(token)
+            self.assertEqual(token.get('door_interact'), 'door_sklad')
+            self.assertGreater(len(token['steps']), 0)
+            settle(token)
+            self.assertEqual(token['state'], 'REACHED', token.get('reason'))
+            toggles = [event for event in token['events']
+                       if event.get('event') == 'door_toggle']
+            self.assertEqual(len(toggles), 1)
+            self.assertEqual(toggles[0]['state'], 0)
+            self.assertFalse(layer.is_open('door_sklad'))
+            artifact['door_executed'] = {
+                'steps': len(token['steps']),
+                'endpoint': list(token['endpoint']),
+                'state': toggles[0]['state']}
+
+            out_dir = os.path.join(_acquisition(), 'viewer-ground-lattice')
+            os.makedirs(out_dir, exist_ok=True)
+            with open(os.path.join(out_dir, 'eight-directions.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        prior_ui = os.environ.get('ZLATO2RE_TK_UI')
+        os.environ['ZLATO2RE_TK_UI'] = '1'
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    input_play.main(['--play', 'l1_3'])
+        finally:
+            tkinter.Tk.mainloop = original
+            if prior_ui is None:
+                os.environ.pop('ZLATO2RE_TK_UI', None)
+            else:
+                os.environ['ZLATO2RE_TK_UI'] = prior_ui
+
+
+if __name__ == '__main__':
+    unittest.main()

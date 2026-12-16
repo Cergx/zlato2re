@@ -4706,7 +4706,14 @@ class PlacedTerminalSession(PlacedSession):
         """Exact-destination plan via the restored native search twin
         (pathfind.find_path_to_dest, FUN_14010d38 port): MHDR+door
         collision, SEF 3x3 occupancy, dest-footprint occupant admitted
-        (pair+0x20 rule). Execution follows the raw route cells."""
+        (pair+0x20 rule). Execution follows the raw route cells: the
+        native LOS predicate is not bound here (los always true collapses
+        _smooth to the start point), and the sampled L1_3 native
+        trajectories are explained by the raw cells, not by the smoothed
+        waypoints (test_native_l13_fixtures.
+        test_native_trajectory_follows_raw_not_smoothed_route). Sampling
+        cannot prove full trajectory equality; endpoint agreement alone
+        is never claimed as trajectory agreement."""
         from pathfind import find_path_to_dest
         start = (sx, sy)
         start_cell = (sx // 12, sy // 9)
@@ -5715,6 +5722,21 @@ class PlacedTerminalSession(PlacedSession):
 
         return sorted(ring, key=lambda c: (_dist(c), c[1], c[0]))
 
+    def door_interaction_cells(self, door):
+        """Ring cells in the order the interact walks them.
+
+        Native interact steps to the nearest adjacent cell on the
+        actor's own side: rank by walk proximity first, then the
+        deterministic y,x order. Shared by the terminal `door`
+        command and the Viewer's door click so both pick the same
+        interaction cell.
+        """
+        ranked = self._door_ring_cells(door)
+        _wc = (self.walker.x // 12, self.walker.y // 9)
+        ranked.sort(key=lambda c: (max(abs(c[0] - _wc[0]),
+                                       abs(c[1] - _wc[1])), c[1], c[0]))
+        return ranked
+
     def walk_door(self, door):
         """Native door interaction: walk to a reachable cell beside
         the door passage, arrive, then toggle. Refuses (state
@@ -5731,12 +5753,7 @@ class PlacedTerminalSession(PlacedSession):
         if layer.doors[door]['state'] is None:
             raise PlacedSessionRefused(
                 'door %s has no native door object on this level' % door)
-        ranked = self._door_ring_cells(door)
-        _wc = (self.walker.x // 12, self.walker.y // 9)
-        # Native interact steps to the nearest adjacent cell on the
-        # actor's own side; rank by walk proximity first.
-        ranked.sort(key=lambda c: (max(abs(c[0] - _wc[0]),
-                                       abs(c[1] - _wc[1])), c[1], c[0]))
+        ranked = self.door_interaction_cells(door)
         ox, oy = self.walker.x % 12, self.walker.y % 9
         anchors = [(c[0] * 12 + ox, c[1] * 9 + oy) for c in ranked]
         plan = self._walk_plan_candidates(

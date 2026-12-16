@@ -7807,17 +7807,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if _walker_action_refused('ground endpoint'):
             return None
 
-        from scene_render import Player
+        from scene_render import PERSON_UNIT, Player
         session = journey_panel['session']
         cell = (int(image_x) * 5 // 12, int(image_y) * 5 // 9)
+        _step_x, _step_y = (PERSON_UNIT if session.walker.native
+                            else (Player.STEP, Player.STEP))
 
         def lattice(coord, cell_index, cell_size):
             low = cell_index * cell_size
             high = low + cell_size - 1
-            mod = session.walker.x % Player.STEP if cell_size == 12 else \
-                session.walker.y % Player.STEP
+            step, origin = ((_step_x, session.walker.x) if cell_size == 12
+                            else (_step_y, session.walker.y))
+            mod = origin % step
             choices = [value for value in range(low, high + 1)
-                       if (value - mod) % Player.STEP == 0]
+                       if (value - mod) % step == 0]
             if not choices:
                 return None
             target = image_x * 5 if cell_size == 12 else image_y * 5
@@ -7858,21 +7861,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if row['command'][0] != 'exit-select':
             raise ValueError('selected exit has no walk point command')
         point = list(row['point'])
+        from scene_render import PERSON_UNIT
+        step_x, step_y = (PERSON_UNIT if session.walker.native
+                          else (Player.STEP, Player.STEP))
 
-        def nearest_lattice(coord, mod):
-            lower = coord - ((coord - mod) % Player.STEP)
-            return min((lower, lower + Player.STEP),
+        def nearest_lattice(coord, mod, step):
+            lower = coord - ((coord - mod) % step)
+            return min((lower, lower + step),
                        key=lambda value: abs(value - coord))
 
-        base_x = point[0] - ((point[0] - session.walker.x % Player.STEP)
-                             % Player.STEP)
-        base_y = point[1] - ((point[1] - session.walker.y % Player.STEP)
-                             % Player.STEP)
+        base_x = point[0] - ((point[0] - session.walker.x % step_x)
+                             % step_x)
+        base_y = point[1] - ((point[1] - session.walker.y % step_y)
+                             % step_y)
         candidates = []
         for dx in range(-40, 41):
             for dy in range(-40, 41):
-                cx = base_x + dx * Player.STEP
-                cy = base_y + dy * Player.STEP
+                cx = base_x + dx * step_x
+                cy = base_y + dy * step_y
                 if cx < 0 or cy < 0 or cx >= session.walk_scene.width \
                         or cy >= session.walk_scene.height:
                     continue
@@ -7954,16 +7960,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if _walker_action_refused('ground plan'):
             return
 
-        from scene_render import Player
+        from scene_render import PERSON_UNIT, Player
         session = journey_panel['session']
         if session is None:
             return None
         cell = (int(image_x) * 5 // 12, int(image_y) * 5 // 9)
+        # The native walker moves on PERSON_UNIT=(12,9), not the legacy
+        # square Player.STEP grid: an endpoint must keep the walker's own
+        # residue on each axis or the exact planner cannot land on it.
+        _step_x, _step_y = (PERSON_UNIT if session.walker.native
+                            else (Player.STEP, Player.STEP))
         _doors = getattr(session.walk_scene, 'door_layer', None)
         if _doors is not None:
             for _dname, _drec in _doors.doors.items():
                 if cell in _drec['cg'] and _drec['state'] is not None:
-                    ranked = session._door_ring_cells(_dname)
+                    ranked = session.door_interaction_cells(_dname)
                     _ox, _oy = session.walker.x % 12, session.walker.y % 9
                     _anchors = [(c[0] * 12 + _ox, c[1] * 9 + _oy)
                                 for c in ranked]
@@ -7984,10 +7995,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         def lattice(coord, cell_index, cell_size, clicked):
             low = cell_index * cell_size
             high = low + cell_size - 1
-            mod = session.walker.x % Player.STEP if cell_size == 12 else \
-                session.walker.y % Player.STEP
+            step, origin = ((_step_x, session.walker.x) if cell_size == 12
+                            else (_step_y, session.walker.y))
+            mod = origin % step
             choices = [value for value in range(low, high + 1)
-                       if (value - mod) % Player.STEP == 0]
+                       if (value - mod) % step == 0]
             if not choices:
                 return None
             return min(choices, key=lambda value: abs(value - clicked))
@@ -8218,6 +8230,23 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                            exit_choice.get('script')))
         return True
 
+    def journey_toggle_door(motion):
+        """Toggle the door a ground plan targeted, recording the outcome."""
+        name = motion.get('door_interact')
+        if not name:
+            return None
+        session = journey_panel['session']
+        try:
+            state = session._door_toggle(name)
+            motion.setdefault('events', []).append({
+                'event': 'door_toggle', 'door': name, 'state': state})
+            return state
+        except Exception as exc:
+            motion.setdefault('events', []).append({
+                'event': 'door_toggle_refused', 'door': name,
+                'error': str(exc)})
+            return None
+
     def journey_motion_tick(motion_token=None):
         motion = (journey_panel.get('motion') if motion_token is None
                   else motion_token)
@@ -8242,17 +8271,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if index >= len(motion['steps']):
             motion['state'] = 'REACHED'
             motion['after_id'] = None
-            _door_name = motion.get('door_interact')
-            if _door_name:
-                try:
-                    _door_state = session._door_toggle(_door_name)
-                    motion.setdefault('events', []).append({
-                        'event': 'door_toggle', 'door': _door_name,
-                        'state': _door_state})
-                except Exception as _door_exc:
-                    motion.setdefault('events', []).append({
-                        'event': 'door_toggle_refused',
-                        'door': _door_name, 'error': str(_door_exc)})
+            journey_toggle_door(motion)
             prepare_journey_panel()
             journey_motion_status('Journey ground reached')
             return
@@ -8326,6 +8345,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 motion.setdefault('events', []).append({
                     'event': 'reached', 'index': motion['index'],
                     'xy': [session.walker.x, session.walker.y]})
+                # The route ended: this is the arrival the door toggle
+                # waits for (the top-of-tick branch never runs again).
+                journey_toggle_door(motion)
             else:
                 motion['state'] = 'STOPPED'
                 motion['reason'] = 'actual endpoint/cell differs from the goal'
@@ -8588,6 +8610,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if not plan['steps']:
             if previous_motion is not None and previous_motion is not motion:
                 journey_retire_token(previous_motion, 'retargeted')
+            # Already on the interaction cell: the tick that would toggle
+            # the door never runs, so do it here (terminal `door` parity).
+            journey_toggle_door(motion)
             motion['state'] = 'REACHED'
             journey_motion_status('Journey ground reached')
             return True
