@@ -1,0 +1,77 @@
+{
+  "title": "Ilon ordinary vs hostile: fresh loads of the pinned save are peaceful; the 2026-12-05 hostility was already active at attach and is not a save property",
+  "date": "2026-12-16",
+  "starting_head": "1f1efbe600",
+  "sources": {
+    "live_sessions": [
+      "runs/native-l13-diff-20261216/live-run32",
+      "runs/native-l13-diff-20261216/live-run33",
+      "runs/native-l13-diff-20261216/live-run34"
+    ],
+    "drivers": [
+      "runs/native-l13-diff-20261216/drive32.py (pinned slot1)",
+      "runs/native-l13-diff-20261216/drive33.py (pinned slot1 + LIFE marker 77)",
+      "runs/native-l13-diff-20261216/drive34.py (LIFE markers 41..50 in slots 0..9)"
+    ],
+    "sampler_extension": "runs/native-l13-diff-20261216/sampling32.txt adds mode_5a8 (+0x5a8) per registry actor",
+    "hostile_trace": "runs/mask-source-live/live-fields (+ live-commit/live-life/live-nospace/live-short)",
+    "packages": [
+      "scripts.pak persons templates",
+      "sdb.pak dynamic name tables"
+    ],
+    "fixture": "tests/fixtures/skirmish/ilon-turn-slot1.sav (sha256 52ab4d39...f5ca6b, area RL_5)"
+  },
+  "names_20261216": {
+    "chain": "save child name_id -> dynamictechnames/dynamiclitnames -> scripts/persons/<tech>.scr -> res_name -> entity-list resource. Evil_Ghost: 49 -> L0.P357_Evil_Ghost/Илон -> l0.p357_evil_ghost.scr -> res_name L0.M14_Ghost_Guard = runtime entity 3. Zemfira: 46 -> L2_1.P143_Zemfira/Земфира -> l2_1.p143_zemfira.scr -> res_name L0.P1044_Zemfira = runtime entity 2.",
+    "reverse_mapping": "NOT unique: 782 person scripts carry 269 res names and 163 res names are shared; L0.M14_Ghost_Guard has three candidate scripts (l0.m14_ghost_guard.scr, l0.p357_evil_ghost.scr, new_l0.m14_ghost_guard.scr), L0.P1044_Zemfira one. So the runtime resource cannot determine the template, and P357 vs M14 is not evidence of two different bearers of the name Ilon - the P357 script declares the M14 resource.",
+    "template_vs_instance": "Template determination is offline and settled (script -> res_name). Instance identification inside the process is not: no sampled runtime field carries name_id or the person script pointer.",
+    "regression": "tests/test_person_name_chain.py (both characters + the reverse-mapping census)"
+  },
+  "loaded_save_identification": {
+    "method": "LIFE markers written into work-tree saves after the pre-launch disposable reset (fixtures and base untouched) and read back from the registry hero row.",
+    "run33": "marker LIFE 77 installed at slot1; registry hero read 80 = the marker regenerated up to the 80 cap",
+    "run34": "markers 41..50 in slots 0..9; registry hero read 52 and rose 52..57 by regeneration (marker for slot1 is 42, so row1 = slot1.sav)",
+    "hero_cell_join": "slot1 = 52ab -> hero cell (56,86) (runs 32/33); slot1 = base a52e2e80 -> (73,81) (run34 and the 2026-12-16 runs 27/28/30/31). Row1 is slot1, so those runs loaded base slot1.sav a52e2e80 - the driver docstring's 'row0 = slot0' is stale.",
+    "picker_gate": "row1 highlighted in every run; mtime ordering is not used (run34 utimes all slots)"
+  },
+  "ordinary_state": {
+    "runs": "32 (52ab), 33 (52ab+marker), 34 (base slot1 + markers)",
+    "hero": "flags 66, cell (56,86) for 52ab / (73,81) for a52e2e80, LIFE 80, AP 38",
+    "children": "L0.P1044_Zemfira (display Земфира) and L0.M14_Ghost_Guard (display Илон): flags 66, mode_5a8 = 1, AP cycles 27<->0 / 12<->0 while walking, LIFE 44/99",
+    "wandering": "route dest (+0x60c) drives the cell; the dest never equalled the hero cell in any timeline snapshot (0 of 58/25/31/53), so the ordinary destinations are not the hero",
+    "space": "Space changed nothing sampled: hero mode 1, AP 38, Ilon AP 12, no client messages, registry unchanged",
+    "ap_cycling": "the 12<->0 (and 27<->0) cycle shows +0x1504 is an actively spent pool in the ordinary world too - consistent with walking draining AP, not a static character value"
+  },
+  "hostile_state_live_fields": {
+    "pre_existing": "in all five 2026-12-05 sessions on the same pinned file the hero was in combat at attach: flags 2114, a combat-log baseline already containing Ilon attack lines, and hero LIFE already reduced (1/38/62/80) - no session input preceded it except menu clicks; the save FILE is identical to today's peaceful load",
+    "turn": "after Space: Ilon mode 2, AP 40 at the first COMMIT, target key 1 with target_ptr 68899480 = the hero row of the same process, mask list [64,256] count 2, pick re-rolled each tick, 2 CALL_CALC (mask 256), AP 25 after the first execution, hero died on the second",
+    "no_space_control": "live-nospace (same save) produced 0 executions without Space"
+  },
+  "space_semantics": {
+    "out_of_battle": "Space toggles the hero stance flags 2114<->66 (evidence/fresh-pid-attempts-61-65-20261215.json)",
+    "in_battle": "with a battle already active, Space is followed by the Ilon executions (live-fields) and without it there were none (live-nospace); its exact role (pass turn vs action key) is not established",
+    "ordinary_companion_scene": "no sampled effect (runs 32/34)"
+  },
+  "ap_12_vs_40": "best-supported reading: different STATES of the same +0x1504 pool (ordinary walking pool 12 vs battle-turn grant 40). Instance equality across sessions is unproven and there is no same-process ordinary->battle transition sample; the first missing check is exactly that transition sample (+0x1504, mode_5a8 and target before/after the battle begins).",
+  "static_mode_field": {
+    "field": "actor+0x5a8 battle mode",
+    "writers": [
+      "0x14018b76 movl $0x0",
+      "0x1401709b movl $0x1",
+      "0x140171f1 movl $0x2",
+      "0x14018c1f movl %ecx",
+      "0x1401e627 movl %eax",
+      "0x1401ebe0 movl %ebx",
+      "0x1401f39c movl %eax"
+    ],
+    "reader_gate": "0x14016f70 movl 0x5a8(%edi),%eax; testl; jne",
+    "source": "evidence/native-server-full-disassembly-20260916.txt (AT&T listing)",
+    "meaning": "the mode is written and read by the battle/registry code (world manager 0x14088dc4, registry table +0x2564), not by movement; live values 1 = ordinary, 2 = battle turn"
+  },
+  "port": {
+    "status": "PARTIAL",
+    "proven": "target choice is by declared side, not proximity; an out-of-reach target refuses without a fabricated move or AP debit; exact per-execution AP debit; no action against a dead target (tests/test_combat_sim.py) and the executed target is the hero through the Viewer path (tests/test_skirmish_viewer_path.py)",
+    "not_wired": "no approach/movement decision: the native first-move decision was never observed (no position/destination samples around a hostile turn), so nothing is implemented beyond the target-choice pins"
+  },
+  "status": "PARTIAL: names chained; loaded save identified; ordinary vs hostile states described; hostility did not reproduce on a fresh pinned-save load, so its origin on 2026-12-05 stays open. First uncertainty: the same-process ordinary->battle transition."
+}
