@@ -1,9 +1,11 @@
-"""door_sklad executable scenario (l1_3): trigger interaction + routes.
+"""door_sklad executable scenario (l1_3): click interaction + routes.
 
-Closed door seals the warehouse interior component (flood-fill
-census): no native route from the entry. Walking onto the packaged
-open trigger (L1_3_T16_to_open_sklad) opens it; the route then
-exists. Walking onto the close trigger seals it again.
+Native mechanism (live L1_3, 2026-12-16, runs/native-l13-diff-20261216):
+closed door seals the warehouse interior; approaching the front cell
+alone does NOT open it (clicking beyond registers the destination but
+the hero stays); clicking the door cell steps the hero to an adjacent
+interaction cell and toggles the door. The former PORT_ONLY
+enter-domain trigger poll is gone.
 """
 import io
 import os
@@ -17,16 +19,16 @@ for path in (ROOT, os.path.join(ROOT, 'replay')):
 
 import placed_checkpoint  # noqa: E402
 from placed_terminal import PlacedSessionRefused, PlacedTerminalSession  # noqa: E402
-from travel import door_trigger_domain  # noqa: E402
 
 # Deep in the component gained only through the sklad CG cells
 # (flood census 2026-12-16: 696 cells; (253,103) is reachable from
 # the north without the door and does not prove the seal).
 INSIDE = (254, 117)
+FRONT = (253, 112)
 
 
 class DoorScenarioTest(unittest.TestCase):
-    def test_sklad_trigger_opens_route_and_close_seals(self):
+    def test_sklad_interact_opens_route_and_close_seals(self):
         session = PlacedTerminalSession(level='l1_3', target=(284, 68))
         session.walk_enable()
         layer = session.walk_scene.door_layer
@@ -38,19 +40,18 @@ class DoorScenarioTest(unittest.TestCase):
         with self.assertRaises(PlacedSessionRefused):
             session._walk_plan_goal(goal_cell(INSIDE), 'inside', INSIDE)
 
-        open_domain = frozenset(door_trigger_domain(
-            session.levels, 'l1_3', 'L1_3_T16_to_open_sklad'
-        )['active_points'])
-        close_domain = frozenset(door_trigger_domain(
-            session.levels, 'l1_3', 'L1_3_T13_to_close_sklad'
-        )['active_points'])
-        # Masks overlap near the door; unambiguous pixels only.
-        open_only = open_domain - close_domain
-        close_only = close_domain - open_domain
-        open_domain = open_only
-        plan = session._walk_plan_goal(
-            lambda x, y: (x, y) in open_domain, 'sklad-open', None)
-        session._walk_consume(plan, 'sklad-open', io.StringIO())
+        # Approach alone does not open (native inside-deep-first).
+        plan = session._walk_plan_goal(goal_cell(FRONT), 'front', FRONT)
+        session._walk_consume(plan, 'front', io.StringIO())
+        self.assertEqual(
+            (session.walker.x // 12, session.walker.y // 9), FRONT)
+        self.assertFalse(layer.is_open('door_sklad'))
+        with self.assertRaises(PlacedSessionRefused):
+            session._walk_plan_goal(goal_cell(INSIDE), 'inside', INSIDE)
+
+        # Click interaction: walk to adjacent cell, toggle open.
+        status = session.walk_door('door_sklad')
+        self.assertIn('door_sklad=open (interact)', status)
         self.assertTrue(layer.is_open('door_sklad'))
 
         plan = session._walk_plan_goal(goal_cell(INSIDE), 'inside', INSIDE)
@@ -58,17 +59,12 @@ class DoorScenarioTest(unittest.TestCase):
         self.assertEqual(
             (session.walker.x // 12, session.walker.y // 9), INSIDE)
 
-        plan = session._walk_plan_goal(
-            lambda x, y: (x, y) in close_only,
-            'sklad-close', None)
-        session._walk_consume(plan, 'sklad-close', io.StringIO())
+        # Interact again from inside: closes and seals us in.
+        status = session.walk_door('door_sklad')
+        self.assertIn('door_sklad=closed (interact)', status)
         self.assertFalse(layer.is_open('door_sklad'))
-        # Walker exited through the doorway to the close-trigger side;
-        # with the door sealed again the interior is unreachable.
         with self.assertRaises(PlacedSessionRefused):
-            session._walk_plan_goal(goal_cell(INSIDE), 'inside-again',
-                                    INSIDE)
-
+            session._walk_plan_goal(goal_cell(FRONT), 'exit', FRONT)
 
     def test_doors_snapshot_roundtrip(self):
         # Snapshot carries only states differing from SEF-initial;

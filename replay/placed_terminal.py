@@ -5626,57 +5626,91 @@ class PlacedTerminalSession(PlacedSession):
         return out
 
     def _door_trigger_poll(self):
-        """Edge-enter door triggers: open/close domains flip door state.
+        """No-op kept for call-site compatibility.
 
-        PORT_ONLY trigger model: native TDSC activation samples a
-        client-map point (mouse-derived for transitions); whether
-        native doors fire by walking onto the domain or by clicking
-        is unproven. This port polls the walker anchor on ENTER
-        transitions only (first poll initializes the inside-set from
-        the current position without firing). Returns an event
-        suffix string or ''.
+        The previous PORT_ONLY enter-domain toggle was replaced by
+        explicit click interaction (walk_door): live L1_3 evidence
+        (2026-12-16) shows the native door does NOT open on approach
+        (clicking beyond a closed door registers the destination but
+        the hero stays at the front cell); clicking the door cell
+        itself steps the hero to an adjacent interaction cell and
+        flips the state. Walking onto TDSC domains must not toggle.
         """
+        return ''
+
+    def _door_toggle(self, door):
+        """Flip one native door object's state (no walking)."""
         layer = getattr(self.walk_scene, 'door_layer', None)
-        if layer is None:
-            return ''
-        domains = self._door_trigger_domains()
-        if not domains:
-            return ''
-        pos = (self.walker.x, self.walker.y)
-        inside = getattr(self, '_door_inside', None)
-        last = getattr(self, '_door_last_pos', None)
-        self._door_last_pos = pos
-        if last is not None and inside is not None and (
-                abs(pos[0] - last[0]) > 12 or abs(pos[1] - last[1]) > 9):
-            inside = None  # teleport (travel/resume): reinit below
-        if inside is None:
-            self._door_inside = {
-                door: {'open': pos in d['open'], 'close': pos in d['close']}
-                for door, d in domains.items()}
-            return ''
-        events = []
-        cell = (pos[0] // 12, pos[1] // 9)
-        for door, d in domains.items():
-            enters = []
-            for kind, target in (('open', 1), ('close', 0)):
-                now = pos in d[kind]
-                if now and not inside[door][kind]:
-                    enters.append((kind, target))
-                inside[door][kind] = now
-            # Open/close masks overlap near the door; a pixel active
-            # in both is ambiguous (native firing order unproven) and
-            # must not toggle. Inside the door's own CG cells the
-            # walker is in doorway transit: record enters silently
-            # without toggling (a mid-passage close would seal the
-            # door on the walker; native firing sets on exit side).
-            if cell in layer.doors[door]['cg']:
-                continue
-            if len(enters) == 1:
-                kind, target = enters[0]
-                layer.set_state(door, target)
-                events.append('%s=%s' % (
-                    door, 'open' if target else 'closed'))
-        return ('; door: ' + ', '.join(events)) if events else ''
+        if layer is None or door not in layer.doors:
+            raise PlacedSessionRefused(
+                'no native door %r on this level' % door)
+        rec = layer.doors[door]
+        if rec['state'] is None:
+            raise PlacedSessionRefused(
+                'door %s has no native door object on this level' % door)
+        layer.set_state(door, 0 if rec['state'] else 1)
+        self._door_domains_cache = None
+        return layer.doors[door]['state']
+
+    def _door_ring_cells(self, door):
+        layer = self.walk_scene.door_layer
+        cg = layer.doors[door]['cg']
+        ring = set()
+        for (cx, cy) in cg:
+            for dx in (-2, -1, 0, 1, 2):
+                for dy in (-2, -1, 0, 1, 2):
+                    cell = (cx + dx, cy + dy)
+                    if cell not in cg:
+                        ring.add(cell)
+
+        def _dist(cell):
+            return min(max(abs(cell[0] - x), abs(cell[1] - y))
+                       for x, y in cg)
+
+        return sorted(ring, key=lambda c: (_dist(c), c[1], c[0]))
+
+    def walk_door(self, door):
+        """Native door interaction: walk to a reachable cell beside
+        the door passage, arrive, then toggle. Refuses (state
+        unchanged) when no native door object exists or no
+        interaction cell is reachable; a blocked mid-route raises
+        PlacedSessionWalkedRefused without toggling."""
+        layer = getattr(self.walk_scene, 'door_layer', None)
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot interact while a page is open; dismiss it first')
+        if layer is None or door not in layer.doors:
+            raise PlacedSessionRefused(
+                'no native door %r on this level' % door)
+        if layer.doors[door]['state'] is None:
+            raise PlacedSessionRefused(
+                'door %s has no native door object on this level' % door)
+        ranked = self._door_ring_cells(door)
+        _wc = (self.walker.x // 12, self.walker.y // 9)
+        # Native interact steps to the nearest adjacent cell on the
+        # actor's own side; rank by walk proximity first.
+        ranked.sort(key=lambda c: (max(abs(c[0] - _wc[0]),
+                                       abs(c[1] - _wc[1])), c[1], c[0]))
+        ox, oy = self.walker.x % 12, self.walker.y % 9
+        anchors = [(c[0] * 12 + ox, c[1] * 9 + oy) for c in ranked]
+        plan = self._walk_plan_candidates(
+            anchors, 'door:' + door, ranked[0])
+        for dx, dy, count in plan['runs']:
+            remaining = count
+            while remaining:
+                chunk = min(remaining, 256)
+                self.walk_run(dx, dy, chunk)
+                remaining -= chunk
+        endpoint = (self.walker.x, self.walker.y)
+        if endpoint != tuple(plan['endpoint']):
+            raise PlacedSessionWalkedRefused(
+                'door interaction endpoint %d,%d != planned %d,%d; '
+                'door %s not toggled'
+                % (endpoint[0], endpoint[1],
+                   plan['endpoint'][0], plan['endpoint'][1], door))
+        state = self._door_toggle(door)
+        return self.walk_status() + '; door: %s=%s (interact)' % (
+            door, 'open' if state else 'closed')
 
     def walk_step(self, dx, dy):
         if self.view is not None:
@@ -6547,6 +6581,23 @@ class PlacedTerminalSession(PlacedSession):
                     continue
                 try:
                     status = self.walk_run(dx, dy, count)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                else:
+                    print(status, file=stdout)
+                continue
+            if folded == 'door' or folded.startswith('door '):
+                if not getattr(self, 'walk_mode', False):
+                    print('Refused: door is available only with --walk; '
+                          'state unchanged.', file=stdout)
+                    continue
+                parts = command.split()
+                if len(parts) != 2:
+                    print('Refused: use door <door-name>; state unchanged.',
+                          file=stdout)
+                    continue
+                try:
+                    status = self.walk_door(parts[1])
                 except PlacedSessionRefused as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:

@@ -7959,6 +7959,27 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if session is None:
             return None
         cell = (int(image_x) * 5 // 12, int(image_y) * 5 // 9)
+        _doors = getattr(session.walk_scene, 'door_layer', None)
+        if _doors is not None:
+            for _dname, _drec in _doors.doors.items():
+                if cell in _drec['cg'] and _drec['state'] is not None:
+                    ranked = session._door_ring_cells(_dname)
+                    _ox, _oy = session.walker.x % 12, session.walker.y % 9
+                    _anchors = [(c[0] * 12 + _ox, c[1] * 9 + _oy)
+                                for c in ranked]
+                    _plan = session._walk_plan_candidates(
+                        _anchors, 'door:' + _dname, ranked[0])
+                    _steps = []
+                    for _dx, _dy, _cnt in _plan['runs']:
+                        _steps.extend([(_dx, _dy)] * _cnt)
+                    _ex, _ey = _plan['endpoint']
+                    return {'level': session.level,
+                            'cell': [_ex // 12, _ey // 9],
+                            'endpoint': [_ex, _ey],
+                            'source': list(_plan['source']),
+                            'runs': [list(r) for r in _plan['runs']],
+                            'steps': _steps, 'player': session.walker,
+                            'door_interact': _dname}
 
         def lattice(coord, cell_index, cell_size, clicked):
             low = cell_index * cell_size
@@ -8220,6 +8241,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if index >= len(motion['steps']):
             motion['state'] = 'REACHED'
             motion['after_id'] = None
+            _door_name = motion.get('door_interact')
+            if _door_name:
+                try:
+                    _door_state = session._door_toggle(_door_name)
+                    motion.setdefault('events', []).append({
+                        'event': 'door_toggle', 'door': _door_name,
+                        'state': _door_state})
+                except Exception as _door_exc:
+                    motion.setdefault('events', []).append({
+                        'event': 'door_toggle_refused',
+                        'door': _door_name, 'error': str(_door_exc)})
             prepare_journey_panel()
             journey_motion_status('Journey ground reached')
             return
@@ -8444,6 +8476,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'person_id': plan.get('person_id'),
                   'position': list(plan.get('position') or []),
                   'display_name': plan.get('display_name'),
+                  'door_interact': plan.get('door_interact'),
                   'exit': plan.get('exit'),
                   'events': [{'event': 'plan', 'index': 0,
                               'kind': plan.get('kind', 'ground'),
