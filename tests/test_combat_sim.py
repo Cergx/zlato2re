@@ -663,10 +663,8 @@ class SkirmishMovementTest(unittest.TestCase):
         self.assertFalse(_owns(state, movement))
 
     def test_ai_turn_acts_once_and_returns_control_once(self):
-        # The AI turn is a decision loop natively (live runs 27/28/30:
-        # repeated destination rewrites). The port issues exactly one
-        # action per participant: a lost action or an extra action both
-        # fail this pin. Repeated ATTACKS in one turn are unobserved.
+        # No AP model for Ilon by default (no pool, no cost): one action,
+        # AP untouched, control returns once.
         sk = self._skirmish()
         events = skirmish_end_turn(sk)
         self.assertEqual([e.get('src') for e in events], ['ilon'])
@@ -674,16 +672,56 @@ class SkirmishMovementTest(unittest.TestCase):
         self.assertEqual(sk['current'], 'hero')
         self.assertEqual(sk['state']['pools']['hero'][1], 38)
 
-    def test_ai_turn_ap_fail_zeroes_the_pool(self):
-        # Resolver end-turn branch (resolver_weapon_tail/tick_override):
-        # a decision that cannot debit AP zeroes the actor's pool.
-        sk = self._skirmish()
-        sk['state']['pools']['ilon'] = [0, 2]
-        sk['state']['turn_ap']['ilon'] = 2
+    def test_ai_turn_unknown_cost_is_not_an_ap_fail(self):
+        # A pool without a cost entry: the absence of an AP decrease is
+        # NOT evidence of the resolver's AP gate, so the pool survives.
+        sk = self._skirmish(pools={'ilon': [0, 40]}, turn_ap={'ilon': 40})
         events = skirmish_end_turn(sk)
         self.assertEqual([e.get('src') for e in events], ['ilon'])
+        self.assertEqual(sk['state']['pools']['ilon'][1], 40)
+        self.assertEqual(sk['round'], 2)
+
+    def test_ai_turn_repeats_while_ap_covers_the_cost(self):
+        # live-fields Ilon turn: AP 40 at the first COMMIT, 25 after the
+        # first executed attack, TWO CALL_CALC in one turn. Cost 15 and
+        # AP 40 admit exactly two actions; the third decision hits the
+        # resolver AP gate (10 < 15) which zeroes AP and ends the turn.
+        sk = self._skirmish(pools={'ilon': [0, 40]},
+                            weapon_cost={'ilon': 15},
+                            turn_ap={'hero': 38, 'ilon': 40})
+        events = skirmish_end_turn(sk)
+        actions = [e for e in events if e.get('src') == 'ilon'
+                   and not e.get('refused')]
+        self.assertEqual(len(actions), 2)
+        self.assertEqual([e.get('refused') for e in events
+                          if e.get('refused')], ['no-ap'])
         self.assertEqual(sk['state']['pools']['ilon'][1], 0)
         self.assertEqual(sk['round'], 2)
+        self.assertEqual(sk['current'], 'hero')
+
+    def test_ai_turn_action_count_follows_ap_and_cost(self):
+        # The count is a decision, not a constant: same AP, other costs.
+        for cost, expected in ((10, 4), (15, 2), (25, 1), (40, 1)):
+            sk = self._skirmish(pools={'ilon': [0, 40]},
+                                weapon_cost={'ilon': cost},
+                                turn_ap={'hero': 38, 'ilon': 40})
+            events = skirmish_end_turn(sk)
+            actions = [e for e in events if e.get('src') == 'ilon'
+                       and not e.get('refused')]
+            self.assertEqual(len(actions), expected, cost)
+            # one debit per executed action, no duplicate spend
+            self.assertEqual(sk['state']['pools']['ilon'][1], 0, cost)
+
+    def test_ai_turn_battle_end_breaks_the_loop(self):
+        # A lethal first action ends the battle: no second decision.
+        sk = self._skirmish(hero_life=1, pools={'ilon': [0, 40]},
+                            weapon_cost={'ilon': 15},
+                            turn_ap={'hero': 38, 'ilon': 40})
+        events = skirmish_end_turn(sk)
+        actions = [e for e in events if e.get('src') == 'ilon'
+                   and not e.get('refused')]
+        self.assertEqual(len(actions), 1)
+        self.assertFalse(sk['state']['alive']['hero'])
 
     def test_action_affordable_before_move_refuses_after(self):
         # AP 13 admits the 12-cost shot; a 2-cell move drains below it.

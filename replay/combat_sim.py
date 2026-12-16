@@ -154,7 +154,8 @@ def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
                      hero_weapon_cost=HERO_WEAPON_COST, turn_ap=None,
                      positions=None, weapon_range=None,
                      hero_ammo_family='WPN_arrow',
-                     zem_ammo_family='WPN_bolt', los=None):
+                     zem_ammo_family='WPN_bolt', los=None,
+                     pools=None, weapon_cost=None):
     """Explicit battle state for step_attack (viewer skirmish + demo).
 
     Life/alive/ammo/pools/records are plain mutable containers the
@@ -171,6 +172,10 @@ def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
     hero is modeled by default: Zemfira/Ilon weapon costs and
     turn-AP values are not bound in retained evidence, so their
     actions stay ungated/unmetered (documented limit, not zeros).
+    pools/weapon_cost extend the model to other actors explicitly
+    (e.g. the live-fields Ilon turn: pools {'ilon': [0, 40]},
+    weapon_cost {'ilon': 15} - AP 40 at the first COMMIT, 25 after
+    the first executed attack, two CALL_CALC in one turn).
 
     Range (optional, explicit): positions maps actor -> grid cell
     (+0x604/+0x608 cells; px = cell*12+6 / *9+4 per FUN_140222d0);
@@ -198,9 +203,10 @@ def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
     if hero_spell is not None:
         from replay.magic_entries import load_magic_entries
         spell_entry = load_magic_entries()[hero_spell]
-    weapon_cost = {}
+    costs = {}
     if hero_weapon_cost is not None:
-        weapon_cost['hero'] = hero_weapon_cost
+        costs['hero'] = hero_weapon_cost
+    costs.update(weapon_cost or {})
     if turn_ap is None:
         turn_ap = {'hero': hero_pools[1]}
     # Quivers follow each actor's EQUIPPED weapon family (bow ->
@@ -216,8 +222,9 @@ def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
             'ammo': {'hero': [[uid, left] for uid, left in hero_ammo],
                      'zem': [[uid, left] for uid, left in zem_ammo]},
             'quivers': quivers,
-            'pools': {'hero': list(hero_pools)},
-            'weapon_cost': weapon_cost, 'turn_ap': dict(turn_ap),
+            'pools': {'hero': list(hero_pools),
+                      **{name: list(p) for name, p in (pools or {}).items()}},
+            'weapon_cost': costs, 'turn_ap': dict(turn_ap),
             'positions': dict(positions or {}),
             'weapon_range': dict(weapon_range or {}),
             'los': los,
@@ -397,7 +404,7 @@ def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
                  zem_ammo=((924, 50),), include_zem=False,
                  hero_ammo_family='WPN_arrow',
                  zem_ammo_family='WPN_bolt', turn_order=None,
-                 los=None):
+                 los=None, pools=None, weapon_cost=None):
     """Viewer skirmish session over a persistent battle state.
 
     Native turn structure (C589/C582 live): a combatant's TURN
@@ -423,7 +430,8 @@ def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
                           turn_ap=turn_ap, positions=positions,
                           weapon_range=weapon_range,
                           hero_ammo_family=hero_ammo_family,
-                          zem_ammo_family=zem_ammo_family, los=los)
+                          zem_ammo_family=zem_ammo_family, los=los,
+                          pools=pools, weapon_cost=weapon_cost)
     set_life(st, 'hero', hero_life)
     if turn_order is None:
         turn_order = ('hero', 'zem', 'ilon') if include_zem \
@@ -506,28 +514,45 @@ def _cycle_turns(sk) -> list:
 def _ai_turn(sk, actor, target) -> list:
     """One AI participant's turn through the resolver-shaped decision.
 
-    begin_turn restores the actor's turn AP. Live (runs 27/28/30): the
-    AI re-decides every tick - many destination rewrites - and movement
-    keeps AP, so a turn is a decision loop, not one call. Static
-    (evidence/enemy-ai-arming-closed-20261214.json): an executed attack
-    debits AP through the executor; an unaffordable or unreachable
-    decision zeroes AP and ends the turn (resolver_weapon_tail /
-    tick_override end_turn branches).
+    begin_turn restores the actor's turn AP. The turn is a decision
+    loop, not one call: in the live-fields session one Ilon turn ran
+    10 COMMITs and TWO executions (CALL_CALC at 1416 and 2295 ms,
+    both mask 256 on the hero) with AP 40 at the first commit and 25
+    afterwards - an executed attack debits AP through the executor
+    (FUN_140265b4) and the next decision is re-admitted only while AP
+    covers the cost (FUN_1400a014). The resolver's AP gate zeroes AP
+    and ends the turn when the cost is not covered
+    (resolver_weapon_tail / tick_override end_turn branches).
 
-    Exactly one action is issued here: repeated ATTACKS in one turn are
-    not observed live, and the port's Ilon weapon cost is unbound, so a
-    repeat loop would be an unproven claim. The AP-fail turn end is
-    modelled: a refusal or an AP-less actor zeroes the pool.
+    The continue-or-end decision is computed from the modelled AP and
+    cost, never a fixed action count. With an unmodelled cost (no
+    entry in weapon_cost, the default for AI actors) the port issues
+    one action and leaves AP untouched: an unknown cost is not an
+    AP-fail (the L1_3 windows never established combat, so no
+    no-debit observation may zero the pool either).
     """
     st = sk['state']
     begin_turn(st, actor)
     pools = st.get('pools') or {}
-    events = step_attack(st, actor, target, sk['rng'], sk['arm_rng'],
-                        sk['round'])
-    if actor in pools:
-        ap_before = st['turn_ap'].get(actor, pools[actor][1])
-        if not events or pools[actor][1] >= ap_before:
-            pools[actor][1] = 0  # resolver end-turn branch: AP := 0
+    cost = (st.get('weapon_cost') or {}).get(actor)
+    if cost is not None and cost < 1:
+        cost = None  # a zero cost never ends the turn: treat as unknown
+    events = []
+    while not battle_over(st):
+        out = step_attack(st, actor, target, sk['rng'], sk['arm_rng'],
+                          sk['round'])
+        events += out
+        if not out:
+            break
+        if out[0].get('refused') == 'no-ap':
+            pools[actor][1] = 0  # resolver AP gate: end turn
+            break
+        if out[0].get('refused'):
+            break  # other refusal: no move model, turn stops
+        if actor not in pools or cost is None:
+            break  # no AP model: one action, AP untouched
+        # executed: the executor debited cost; the next iteration
+        # re-checks affordability through step_attack itself
     return events
 
 

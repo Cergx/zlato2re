@@ -1,37 +1,241 @@
 {
-  "title": "Ilon AI turn on RL_5: decision loop, AP model, and the attack boundary",
+  "title": "Hostile Ilon turn: one full turn from Space to battle end, and the L1_3 re-examination",
   "date": "2026-12-16",
-  "starting_head": "3b5c3bef9c",
-  "finding": "The native AI turn is a repeated decision loop, not one call: over three disposable windows (live-run27/28/30, read-only registry + native combat log) Ilon re-planned many times per turn (destination rewrites as its target moved), while its AP stayed at the begin_turn value - movement does not debit turn AP. No attack occurred: the log stayed empty for 20+20+60 s, so Ilon never got in range; the attack branch's repeat behaviour stays from static evidence only.",
-  "observations": {
-    "live-run27": "registry id 3 = Ilon, begin_turn flicker AP 0 -> 12 (id 2 Zemfira 0 -> 27), then continuous movement with AP constant 12; combat log empty over 20 s.",
-    "live-run28": "hero approach command accepted (dest (73,74)) but the hero did not move; Ilon walked toward (75,81) near the hero (73,81) with AP 12 constant; log empty.",
-    "live-run30": "three chained 20 s watches: log empty; only begin_turn flickers (27 -> 0 -> 27, 0 -> 12); no AP debit, no damage."
+  "starting_head": "2bff98011a",
+  "finding": "One complete hostile Ilon turn is documented from raw observer data (runs/mask-source-live/live-fields): after ONE Space key event, Ilon made 10 COMMITs and TWO CALL_CALC executions against the hero in the same turn; AP read 40 at the first commit and 25 after the first execution (a 15 reserve), and the hero died on the second. The L1_3 windows (live-run27/28/30) that previously suggested 'free combat movement' show ordinary wandering: each new destination appears after arrival (0.2-21 s idle), and no combat, hostility or turn-owner sign was sampled there, so those claims are downgraded to 'AP unchanged in these windows'.",
+  "part0_mode_and_role": {
+    "live-fields_live-commit_live-short": "2026-12-05 sessions over the pinned slot1 save (sha256 52ab4d39...f5ca6b): Ilon is actor key 3 (server row 274118032) and acts HOSTILE toward the hero 'Cergx' (key 1, row 68899480): executed attacks, damage and a death in the native combat log.",
+    "live-run27_28_30": "2026-12-16 L1_3 slot1 mount: Ilon's row walks between points unrelated to the hero; no attack, no pursuit, no log entry. Combat, hostility and the active participant are NOT established there."
   },
-  "model": {
-    "confirmed_live": [
-      "the AI turn starts with begin_turn setting the actor's AP (Ilon 12, Zemfira 27 in this save)",
-      "within the turn the AI re-decides repeatedly (many move destinations), AP unchanged while moving"
+  "part1_l13_reexamination": {
+    "method": "runs/native-l13-diff-20261216/live-run*/runtime-observation.json, l13diff27_registry_timeline, id 3, consecutive-row dedup by (cell, dest, ap).",
+    "snapshot_cadence_s": 0.3,
+    "unique_destinations": {
+      "live-run27": 4,
+      "live-run28": 3,
+      "live-run30": 7
+    },
+    "sequence_reading": [
+      "run27: dest (86,77) is reached at (86,77) t=41725.05, then (85,72) at 41725.25; (85,72) reached 41726.26, then (82,88) at 41726.36 - new destination after arrival.",
+      "run28: (62,84) reached at 42122.56 and held 10.2 s; the next destination (75,81) first appears at 42132.75 from the arrival cell - an idle-then-new-point, not a mid-route replan.",
+      "run30: (82,89) reached 42556.93, next dest at 42577.81 (20.9 s later); (86,90) reached 42578.31, next 42578.51; (83,77) reached 42580.73, next 42588.7 (8 s); (80,69) reached 42589.91, next 42590.11; (78,80) reached 42592.03, next 42593.95."
     ],
-    "confirmed_static": [
-      "resolver order: arm pick -> pathfind -> AP gate -> execute with AP debit (FUN_140265b4)",
-      "AP < cost or unreachable target -> AP := 0, turn end (resolver_weapon_tail, tick_override)",
-      "AP <= 3 in the override-move branch -> AP := 0, turn end"
+    "classification": "arrive -> idle -> new point (patrol/wander shape); no observed mid-route replan to an unfinished destination in these windows.",
+    "independent_signs_present": {
+      "turn_boundary": "weak: AP flicker 0 -> 12 (Ilon) / 0 -> 27 (Zemfira) exactly at the Space input",
+      "combat_mode": "not sampled",
+      "active_participant": "not sampled",
+      "hostility": "absent (no attacks, no approach, empty log)",
+      "selected_target": "absent (destinations not tied to the hero)"
+    },
+    "wandering_hypothesis": "not refuted; the observed pattern matches ordinary NPC wandering",
+    "downgraded_claims": [
+      "movement is free in combat -> AP stayed 12/27 in these windows (an observation, not a combat rule)",
+      "the AI re-decides combat actions every tick -> unproven in these windows"
     ],
-    "port": "combat_sim._ai_turn: begin_turn, exactly one step_attack per participant (pinned), and the AP-fail end-turn zeroing when the actor has a pool; repeated ATTACKS are not modelled because they are not observed."
+    "kept": [
+      "begin_turn AP flicker at the Space input",
+      "AP constant while walking in these windows"
+    ]
   },
-  "boundary": "Whether Ilon attacks more than once in one turn is unproven: no live window put it in range and its weapon AP cost is unbound. The minimal next check is a window where Ilon is adjacent to a party member at turn start (e.g. start the combat with the enemy engaged) and a log census.",
+  "part2_live_fields_turn": {
+    "sources": [
+      "runs/mask-source-live/live-fields/turn-observer/hits.jsonl",
+      "runs/mask-source-live/live-fields/result.json",
+      "runs/mask-source-live/live-commit/result.json",
+      "runs/mask-source-live/live-short/result.json"
+    ],
+    "identity": {
+      "actor": "274118032 (MASKWATCH_BOUND), the same actor in every COMMIT/CALL record",
+      "source_target": "input [3, 1, mask, 0, 0]: source participant 3 = Ilon, target 1 = hero row 68899480",
+      "save": "saves_before == saves_after == 52ab4d39...f5ca6b (unchanged pin)",
+      "scene": "the pinned slot1 save; the level name is not recorded in these artifacts",
+      "observer_mode": "turn-observer 'short' chain",
+      "relation": "hostile action by observation (executed attacks on the hero)"
+    },
+    "turn_table_live_fields_ms": [
+      {
+        "ms": 806,
+        "event": "COMMIT",
+        "mask": 256,
+        "ap": 40,
+        "note": "first commit, target 1"
+      },
+      {
+        "ms": 1416,
+        "event": "CALL_CALC",
+        "call_idx": 1,
+        "mask": 256,
+        "commit_ap": 40,
+        "life_pre": 1,
+        "native_event": [
+          3,
+          1,
+          272,
+          32,
+          0
+        ],
+        "log": "Cergx отражает атаку (parry)"
+      },
+      {
+        "ms": 1445,
+        "event": "COMMIT",
+        "mask": 64,
+        "ap": 25,
+        "note": "AP read after the execution: 40 - 15"
+      },
+      {
+        "ms": 1478,
+        "event": "COMMIT",
+        "mask": 64,
+        "ap": 25
+      },
+      {
+        "ms": 1511,
+        "event": "COMMIT",
+        "mask": 256,
+        "ap": 25
+      },
+      {
+        "ms": 1545,
+        "event": "COMMIT",
+        "mask": 256,
+        "ap": 25
+      },
+      {
+        "ms": 1578,
+        "event": "COMMIT",
+        "mask": 64,
+        "ap": 25
+      },
+      {
+        "ms": 1612,
+        "event": "COMMIT",
+        "mask": 256,
+        "ap": 25
+      },
+      {
+        "ms": 1645,
+        "event": "COMMIT",
+        "mask": 256,
+        "ap": 25
+      },
+      {
+        "ms": 1678,
+        "event": "COMMIT",
+        "mask": 256,
+        "ap": 25
+      },
+      {
+        "ms": 1712,
+        "event": "COMMIT",
+        "mask": 256,
+        "ap": 25
+      },
+      {
+        "ms": 2295,
+        "event": "CALL_CALC",
+        "call_idx": 2,
+        "mask": 256,
+        "commit_ap": 25,
+        "life_pre": 1,
+        "native_event": [
+          3,
+          1,
+          1281,
+          19,
+          0
+        ],
+        "log": "Илон наносит Cergx 19 пунктов повреждений; Cergx умирает"
+      },
+      {
+        "ms": 7962,
+        "event": "STOPPED/DETACHED",
+        "note": "watch end; post: hero LIFE 0, Ilon LIFE 60"
+      }
+    ],
+    "counts": {
+      "commits": 10,
+      "call_calc": 2,
+      "space_key_events": 1
+    },
+    "same_turn_argument": [
+      "exactly one Space down/up pair was sent (result.json keys: down_events 1, up_events 1) - no second pass",
+      "AP never returns to a turn-start value between the calls (40 -> 25, monotone)",
+      "the actor decision fields (m678=320, m68c=2, list [64,256,...], m5a8=2) are constant across all 10 commits",
+      "both CALL sources are the same actor with the same target"
+    ],
+    "turn_end": "the hero's death (post: hero LIFE 0) ends the battle; an active-participant change was not observed before the window closed",
+    "neighbouring_sessions": {
+      "live-commit": "one Space, 1 commit (mask 256, AP 40), 2 CALLs (hit 23 then a miss event [3,1,260,0,0]); the commit record keeps AP 40 because no re-commit followed the execution",
+      "live-short": "one Space, 2 CALLs mask 64, both native misses"
+    },
+    "multiple_executions_per_ai_turn": "confirmed in three independent sessions (2 CALL_CALC each after one Space)"
+  },
+  "part2b_ap_40_vs_12": {
+    "ap_40": "Ilon's +0x1504 AP read at commit time in the 52ab4d39 save (live-fields/commit/short)",
+    "ap_12": "Ilon's begin_turn value in the L1_3 save (live-run27/28/30)",
+    "why_they_differ": "different saves/states of the same-named actor; the AP is a runtime value, not a parameter - not transferable between states",
+    "trap": "live-fields actor_fields m5ac = 12 is a DIFFERENT field (constant across all commits); it must not be read as AP despite the equal number"
+  },
+  "part4_port_comparison": {
+    "fixture": "new_skirmish(pools={'ilon': [0, 40]}, weapon_cost={'ilon': 15}, turn_ap={'hero': 38, 'ilon': 40})",
+    "table": [
+      {
+        "step": "turn start",
+        "native": "one Space key event",
+        "port": "skirmish_end_turn(sk)"
+      },
+      {
+        "step": "AP at first decision",
+        "native": 40,
+        "port": 40
+      },
+      {
+        "step": "cost",
+        "native": "15 (40 -> 25 after the first execution)",
+        "port": "weapon_cost['ilon'] = 15"
+      },
+      {
+        "step": "executions",
+        "native": "2 CALL_CALC",
+        "port": "2 executed actions"
+      },
+      {
+        "step": "AP after first",
+        "native": 25,
+        "port": 25
+      },
+      {
+        "step": "AP after second",
+        "native": "unobserved (window ended)",
+        "port": "10, then the AP gate zeroes it"
+      },
+      {
+        "step": "turn end",
+        "native": "battle end (hero dead)",
+        "port": "AP gate -> end; the battle-end variant is tested"
+      }
+    ],
+    "match": "the action count and the first reserve match; the second reserve (25 -> 10) is a port inference from the same executor debit, unobserved natively",
+    "not_comparable": "damage outcomes: the native parry/hit are RNG rolls; the port's Ilon strike is the mean path",
+    "port_change": "_ai_turn now continues while the modelled AP covers the cost and ends only on the resolver AP gate; an unknown cost issues one action and leaves AP untouched (not an AP-fail)."
+  },
   "native_vs_synthetic": {
-    "native": "run27/28/30 registry timelines and empty combat logs",
-    "synthetic": "SkirmishMovementTest AI pins: scripted skirmish with explicit pools; the one-action count and the AP-fail zeroing are structural pins, not live counts"
+    "native": "live-fields/live-commit/live-short observer records; run27/28/30 registry timelines",
+    "synthetic": "skirmish fixtures: AP 40 / cost 15 and the cost sweep (10, 15, 25, 40) are explicit inputs; the legacy-movement checks use scripted skirmishes",
+    "unproven": "Ilon's real weapon cost per mask; whether every execution reserves separately; the native AP after the second execution"
   },
   "sources": [
+    "runs/mask-source-live/live-fields/turn-observer/hits.jsonl",
+    "runs/mask-source-live/live-fields/result.json",
+    "runs/mask-source-live/live-commit/result.json",
+    "runs/mask-source-live/live-short/result.json",
     "runs/native-l13-diff-20261216/live-run27/runtime-observation.json",
     "runs/native-l13-diff-20261216/live-run28/runtime-observation.json",
     "runs/native-l13-diff-20261216/live-run30/runtime-observation.json",
-    "evidence/enemy-ai-arming-closed-20261214.json",
-    "replay/ai_arm.py",
-    "replay/combat_sim.py"
+    "replay/combat_sim.py",
+    "replay/ai_arm.py"
   ],
-  "status": "PARTIAL: turn structure and AP model observed; attack repetition unobserved"
+  "status": "COMPLETE for one hostile Ilon turn (start, decisions, executions, AP reserve, battle end); the L1_3 'combat movement' claims are withdrawn. Open: Ilon's per-mask cost and the native AP after the second execution."
 }
