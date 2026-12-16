@@ -14,8 +14,9 @@
     "command_path": "Server host dispatcher FUN_140294a0: the case at 140296e0 resolves the party actor, requires (+0x14 & 0x3e) == 2 and +0x150 == 0, sets the movement target (FUN_14021754), formats the returned number into message 0xbf (%d, FUN_1401c714), then tails out. FUN_14021754 stores the requested cell at +0x598/+0x59c and +0x60c/+0x610, sets +0x5b0/+0x5b4 = current cell and plans the full route with FUN_14010d38.",
     "search_budget": "None on the hero move: FUN_14010d38 is the unbudgeted 8-directional twin. The budgeted search FUN_1400ff28 has exactly two callers (CallersOf): FUN_140198d8 (AI nearest-enemy move, budget 300) and FUN_14019acc (AI move gate, budget 400). FUN_14021754 takes no search budget.",
     "reach_limit": "FUN_14021754 prologue, asm 14021793-140217ad: stack limit = 500 by default; if the 4th argument is nonzero (the dispatcher pushes 1 at 14029714) limit = 8*AP+8 (leal 0x8(,%eax,8)). The function then simulates the planned route segment by segment with the weighted per-tick velocity (same f32 direction/speed as FUN_14020444), truncating the running distance per tick (fistpl with RC=truncate, 14021ae6-14021afc), ending a segment when both axis distances to the truncated stop round to <= 3. If the running distance reaches the limit it writes +0x5a0 = 0x3d and returns 0x3d (14021b10); otherwise it returns distance>>3.",
-    "ap_write": "FUN_14020260 (movement tick publish, callers FUN_14021060 x2): +0x614 += +0x618. FUN_14020444 (asm 1402079b): +0x618 = ROUND(+0x158) when world vtable +0x14 returns nonzero. FUN_1401b66c (called from FUN_1401b504 and FUN_1401b560, the per-frame refresh paths): debit = +0x614 >> 3; AP = max(AP - debit, 0); +0x614 -= debit*8 (remainder 0..7 kept). FUN_140182c0 (turn start): +0x614 = 0, +0x698 = 0, AP = max(FUN_1400c458(world, actor key, 0), 0). FUN_14017298 (turn end, invoked when AP < 1): +0x694 = 0, queue reset, if +0x5a8 != 0 then AP = 0, +0x60c/+0x610 = +0x604/+0x608 (target := current cell), stop, schedule next action; AP is recomputed to max at the next turn start.",
-    "units": "Three different quantities: (a) search cost g in 10 (cardinal) / 14 (diagonal) units - used only by the A*; (b) world distance in pixels - used only by the pre-move reach limit; (c) per-step cost +0x158 -> +0x618 -> accumulator +0x614 -> AP in units of 8 cost per AP. The 174/22 ratio is (174+6)/8, not a formula."
+    "ap_write": "FUN_14020260 (movement tick publish, callers FUN_14021060 x2): +0x614 += +0x618. FUN_14020444 (asm 1402079b): +0x618 = ROUND(+0x158) when world vtable +0x14 returns nonzero. FUN_1401b66c (called from FUN_1401b504 and FUN_1401b560, the per-frame refresh paths): debit = +0x614 >> 3; AP = max(AP - debit, 0); +0x614 -= debit*8 (remainder 0..7 kept). FUN_140182c0 (turn start): +0x614 = 0, +0x698 = 0, AP = max(FUN_1400c458(world, actor key, 0), 0). FUN_14017298 (turn end, invoked when AP < 1): +0x694 = 0, queue reset, if +0x5a8 != 0 then AP = 0, +0x60c/+0x610 = +0x604/+0x608 (target := current cell), stop, schedule next action; AP is recomputed to max at the next turn start. The charge assignment and the drain share the world+0x605c gate; the accumulator add in FUN_14020260 is ungated, so a stale +0x618 keeps accumulating while the drain is off (live-run21: AP 38 constant, acc 0 -> 315).",
+    "units": "Three different quantities: (a) search cost g in 10 (cardinal) / 14 (diagonal) units - used only by the A*; (b) world distance in pixels - used only by the pre-move reach limit; (c) per-step cost +0x158 -> +0x618 -> accumulator +0x614 -> AP in units of 8 cost per AP. The 174/22 ratio is (174+6)/8, not a formula.",
+    "mode_gate": "The predicate gating BOTH the step-cost assignment (FUN_14020444, asm 14020764-1402079b) and the drain/turn-end (FUN_1401b504) is world manager vtable +0x14 = FUN_1405d1bc, which is exactly `return *(int *)(this + 0x605c)`. FUN_1401b504: queue process (FUN_1401f48c), movement tick (FUN_14021060), then if world+0x605c != 0: drain (FUN_1401b66c) and, when AP < 1 and this actor is the active one, end the turn (FUN_14015e64 world, FUN_14017298). The field is set to 1 at 14028f0e and 0 at 140290fc inside one actor scan loop; evidence/enemy-ai-arming-closed and the ordinary-attack contract record the same field as the zero/nonzero interaction-vs-service selector."
   },
   "table": [
     {
@@ -50,7 +51,7 @@
     }
   ],
   "combat_vs_ordinary": {
-    "shared": "8-directional A* FUN_14010d38, executor FUN_14021060 with segment selection FUN_14020444 and step publish FUN_14020260, weighted velocity, LOS/occupancy, door layer.",
+    "shared": "8-directional A* FUN_14010d38, executor FUN_14021060 with segment selection FUN_14020444 and step publish FUN_14020260, weighted velocity, LOS/occupancy, door layer. The mode gate world+0x605c is read by the same executor and by the drain path.",
     "combat_only": "turn AP system (max recompute FUN_140182c0, turn end FUN_14017298), step-cost accumulator and drain (FUN_1401b66c), pre-move reach limit 8*AP+8 on the player command, and the AI move gate FUN_14019acc (AP > 3 else AP = 0).",
     "refusal_vs_partial": "FUN_14021754 returns -1 on the world-gate or search failure (full refusal); the requested cell is stored at +0x598/+0x59c and +0x60c/+0x610 before the search, and +0x5b8/+0x5bc is initialized from +0x60c/+0x610 only when the executor starts a route (FUN_14020444), so no walk follows a refusal but the target fields are not proven untouched. A reach-limit hit returns 0x3d after the target was stored (accepted command, partial execution). The over-budget case was partial execution, not a refusal."
   },
@@ -61,7 +62,8 @@
       "turn-start clear and AP recompute",
       "turn-end target := current",
       "+0x614 += +0x618 per published step",
-      "no search budget on the hero move (two ff28 callers are AI)"
+      "no search budget on the hero move (two ff28 callers are AI)",
+      "the gate predicate is world+0x605c (FUN_1405d1bc) for both the charge assignment and the drain/turn-end"
     ],
     "PROVEN_LIVE": [
       "per-step charge 10 cardinal / 15 diagonal at +0x618 = 5 (acc and AP deltas across 7 commands)",
@@ -72,8 +74,8 @@
       "two charge events per cardinal cell and three per diagonal cell (charge 5)"
     ],
     "INFERRED": [
-      "the world vtable +0x14 gate is the combat-mode gate (predicate unresolved)",
-      "ticks per step from the ported executor apply to the native scene (the live charges are integer multiples of 5 consistent with 2/3 ticks)"
+      "the semantic name of world+0x605c beyond the recorded zero=interaction, nonzero=service contract",
+      "ticks per step from the ported executor apply to the native scene"
     ],
     "REFUTED": [
       "constant AP per path-cost unit (10/14 or uniform 10) - the live charges follow tick counts, not path cost"
@@ -83,8 +85,8 @@
     ]
   },
   "missing_observations": [
-    "The predicate that enables the per-charge drain during a walk - a static read of the FUN_1401b504/FUN_1401b560 gate plus a HWBP on FUN_1401b66c during both walks.",
-    "The writer/initializer of +0x618 = 5 (a data watchpoint on +0x618 at load time names the EIP)."
+    "The writer/initializer of +0x618 = 5 (a data watchpoint on +0x618 at load time names the EIP).",
+    "Whether the reach cap ever binds: a HWBP on the FUN_14021754 0x3d return during an ordinary command."
   ],
   "preregistered_predictions": [
     "Per-tick charging: a diagonal step takes more ticks than a cardinal step of the same cell distance (smaller velocity magnitude), so equal-length diagonal and cardinal moves debit AP in the ratio of their tick counts, not their path costs.",
