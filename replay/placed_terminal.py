@@ -6876,8 +6876,13 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'schema28 refuses an owner/script/request population')
         x, y = self.walker.x, self.walker.y
-        pinned = placed_checkpoint.L33_P333_WALKER
-        if (x, y) != (pinned['x'], pinned['y']) or self.walker.blocked(x, y):
+        from sef_text import level_inhabitants as _li28
+        _rows28 = _li28(self.levels, 'l3_3')
+        _t28 = [r for r in _rows28 if tuple(r[1]) == (173, 152)]
+        _ok28 = (len(_t28) == 1
+                 and (x // 12, y // 9) in self._walk_goal_cells(
+                     _rows28, _t28[0]))
+        if not _ok28 or self.walker.blocked(x, y):
             raise PlacedSessionRefused(
                 'schema28 save requires the exact reached P333 footprint')
         identity = dict(self.identity())
@@ -6893,8 +6898,10 @@ class PlacedTerminalSession(PlacedSession):
                 and getattr(self, 'reentry_context', None)
                 == placed_checkpoint.L33_P333_P344_CONTINUATION['context']):
             continuation = placed_checkpoint.L33_P333_P344_CONTINUATION
+        _actual_walker = dict(placed_checkpoint.L33_P333_WALKER)
+        _actual_walker.update({'x': x, 'y': y})
         return placed_checkpoint.save_l33_p333_checkpoint(
-            target, identity, self.committed, {}, placed_checkpoint.L33_P333_WALKER,
+            target, identity, self.committed, {}, _actual_walker,
             origin, [], blobs, self.session_values(),
             self.owner_evaluation_digest(), items, sdb,
             continuation=continuation)

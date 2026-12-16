@@ -5368,6 +5368,49 @@ def _l33_p333_identity_block(identity):
     return block
 
 
+_GOAL_CELLS_CACHE = {}
+
+
+def _speaker_goal_cells(level, target_cell):
+    """Cells within reach 6 whose nearest packaged person is the
+    speaker at target_cell (same goal set the walk planner uses)."""
+    key = (level, tuple(target_cell))
+    cached = _GOAL_CELLS_CACHE.get(key)
+    if cached is not None:
+        return cached
+    from automation.host_paths import resolve_host_path
+    from dialogue_entry import DialogueEntryError
+    from pak_reader import Pak
+    from placed_dialogue import nearest_placed_person
+    from sef_text import level_inhabitants
+    base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+    rows = level_inhabitants(Pak(os.path.join(base, 'levels.pak')), level)
+    matches = [r for r in rows if tuple(r[1]) == tuple(target_cell)]
+    if len(matches) != 1:
+        raise PlacedCheckpointError(
+            'speaker goal lookup for %r is not unique' % (key,))
+    target_row = matches[0]
+    cells = set()
+    for gx in range(target_cell[0] - 6, target_cell[0] + 7):
+        for gy in range(target_cell[1] - 6, target_cell[1] + 7):
+            try:
+                row = nearest_placed_person(rows, (gx, gy), 6)
+            except DialogueEntryError:
+                continue
+            if row is not None and row == target_row:
+                cells.add((gx, gy))
+    out = frozenset(cells)
+    _GOAL_CELLS_CACHE[key] = out
+    return out
+
+
+def _walker_in_goal(xy, level, target_cell, legacy_pts):
+    if tuple(xy) in legacy_pts:
+        return True
+    cell = (xy[0] // 12, xy[1] // 9)
+    return cell in _speaker_goal_cells(level, target_cell)
+
+
 def _l33_p333_walker_block(walker):
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('schema28 walker must be an object')
@@ -5375,14 +5418,19 @@ def _l33_p333_walker_block(walker):
     if (str(walker['level']).casefold() != 'l3_3'
             or list(walker['target']) != [173, 152]
             or list(walker['start']) != L33_P333_WALKER['start']
-            or (_u32(walker['x'], 'walker x'),
-                _u32(walker['y'], 'walker y')) not in (
-                (L33_P333_WALKER['x'], L33_P333_WALKER['y']),
-                (2010, 1318))  # legacy void-lattice endpoint
+            or not _walker_in_goal(
+                (_u32(walker['x'], 'walker x'),
+                 _u32(walker['y'], 'walker y')),
+                'l3_3', [173, 152],
+                ((L33_P333_WALKER['x'], L33_P333_WALKER['y']),
+                 (2010, 1318)))  # + legacy void-lattice endpoint
             or _u32(walker['step'], 'walker step') != 12):
         raise PlacedCheckpointError(
             'schema28 walker is not the reached P333 footprint')
-    return dict(L33_P333_WALKER)
+    return {'level': 'l3_3', 'target': [173, 152],
+            'start': list(walker['start']),
+            'x': _u32(walker['x'], 'walker x'),
+            'y': _u32(walker['y'], 'walker y'), 'step': 12}
 
 
 def _l33_p333_origin_block(origin):
@@ -5590,7 +5638,14 @@ def encode_p344_closed_checkpoint(identity, entry_point, committed, walker,
     if _owner_committed_block(committed) != P344_CLOSED_COMMITTED:
         raise PlacedCheckpointError(
             'schema32 committed state is not the exact completed P344 map')
-    if walker not in (P344_CLOSED_WALKER, P344_CLOSED_WALKER_LEGACY):
+    if (not isinstance(walker, dict)
+            or walker.get('step') != 12
+            or not _walker_in_goal(
+                (walker.get('x', -1), walker.get('y', -1)),
+                'l3_2', [110, 85],
+                ((P344_CLOSED_WALKER['x'], P344_CLOSED_WALKER['y']),
+                 (P344_CLOSED_WALKER_LEGACY['x'],
+                  P344_CLOSED_WALKER_LEGACY['y'])))):
         raise PlacedCheckpointError(
             'schema32 walker is not the reached P344 player footprint')
     if owner or script_owners or requests:
@@ -5634,8 +5689,14 @@ def _p344_closed_document(payload):
     if _owner_committed_block(document['committed']) != P344_CLOSED_COMMITTED:
         raise PlacedCheckpointError(
             'schema32 committed state is not the exact completed P344 map')
-    if document['walker'] not in (P344_CLOSED_WALKER,
-                                 P344_CLOSED_WALKER_LEGACY):
+    _dw = document['walker']
+    if (not isinstance(_dw, dict) or _dw.get('step') != 12
+            or not _walker_in_goal(
+                (_dw.get('x', -1), _dw.get('y', -1)),
+                'l3_2', [110, 85],
+                ((P344_CLOSED_WALKER['x'], P344_CLOSED_WALKER['y']),
+                 (P344_CLOSED_WALKER_LEGACY['x'],
+                  P344_CLOSED_WALKER_LEGACY['y'])))):
         raise PlacedCheckpointError(
             'schema32 walker is not the reached P344 player footprint')
     if document['dialogue_member'] != P344_CLOSED_MEMBER:

@@ -90,7 +90,7 @@ class C471TerminalTest(unittest.TestCase):
                          [54, 1390])
         self.assertEqual(reached['identity']['level'], 'l3_2')
         self.assertEqual(reached['committed_overrides'], expected)
-        self.assertIn('P344 reverse arrival mask read refused after 163 steps',
+        self.assertIn('P344 reverse arrival mask read refused after 101 steps',  # native 8-dir
                       fault.stdout)
         self.assertIn('steps=0 mask=hit', fault.stdout)
         self.assertEqual([fault_arrived['walker']['x'],
