@@ -24,13 +24,39 @@ def reach_limit(ap, budgeted=True):
     """Pre-move reach limit in world-distance units (FUN_14021754).
 
     The command-time simulation walks the planned route with the native
-    velocity and a truncated running distance. When the distance reaches
-    this limit it returns 0x3d and the move is cut. Assembly 140217a6:
-    leal 0x8(,%eax,8) = 8*AP+8 when the caller passes a nonzero budget
-    flag; the default is 500. This is a world-distance cap, separate
-    from the path-cost AP accumulator.
+    velocity and a truncated running distance; when the distance reaches
+    this limit the function returns 0x3d and stores it at actor+0x5a0.
+    Assembly 140217a6: leal 0x8(,%eax,8) = 8*AP+8 when the caller passes a
+    nonzero budget flag; the default is 500. The return is a READOUT: the
+    executed route is not cut by it - live-run24 hit it four times while the
+    far-east walk continued to AP exhaustion, and live-run26 walked past it
+    (12 transitions at AP 15 = 144 units > 128). The executor stops on AP
+    exhaustion or the end of the route, not on this value.
     """
     return REACH_UNIT * ap + REACH_UNIT if budgeted else 500
+
+
+def reach_status(route_length, ap, budgeted=True):
+    """Command-time reach readout for a planned route length (world units)."""
+    return 'limit' if route_length > reach_limit(ap, budgeted) else 'ok'
+
+
+@dataclass
+class CombatMoveState:
+    """Hero combat-turn AP state carried across movement commands.
+
+    Charge: one +5-style event per executed movement tick (+0x614 += +0x618,
+    +0x618 = ROUND(speed magnitude)). Drain (FUN_1401b66c): AP -= acc >> 3 with
+    the low three bits carried, only while the turn is active. AP 0 ends the
+    turn: the route is dropped and the target becomes the current cell
+    (FUN_14017298). ``reach`` records the command-time readout only.
+    """
+    ap: int
+    max_ap: int
+    accumulator: int = 0
+    turn_active: bool = True
+    reach: str = 'ok'
+    stopped: str | None = None
 
 
 def drain_ap(ap, accumulator):
@@ -124,6 +150,7 @@ class GroundMovement:
         self.next_cell = self.current_cell
         self._cell_pending = False
         self.route_error = None
+        self.combat = None
 
     @property
     def controlled(self):
@@ -324,11 +351,69 @@ class GroundMovement:
              self.route_error, self.heading) = previous
             self.route_error = str(exc)
             return False
+        if self.combat is not None:
+            self.combat.reach = reach_status(
+                self._route_world_length(self.route), self.combat.ap)
         delta = self._turn_target - self.heading
         self.turning = delta != 0
         self._turn_sign = 1 if (delta > 0) == (abs(delta) < 8) else -1
         self.tick_ms = self.turn_tick_ms if self.turning else self.walk_tick_ms
         self.moving = True
+        return True
+
+    def _route_world_length(self, route):
+        """Planned-route polyline length over the waypoint centres."""
+        x, y = self.controlled.float_world
+        total = 0.0
+        for cell in route:
+            nx = cell[0] * CELL_SIZE[0] + 6
+            ny = cell[1] * CELL_SIZE[1] + 4
+            total += math.hypot(nx - x, ny - y)
+            x, y = nx, ny
+        return total
+
+    def _charge_combat(self):
+        """One executed movement tick: charge, drain, and end the turn at AP 0."""
+        combat = self.combat
+        if combat is None or not combat.turn_active:
+            return
+        combat.accumulator += _round_half_away(math.hypot(*self.velocity))
+        combat.ap, combat.accumulator, _debit = drain_ap(
+            combat.ap, combat.accumulator)
+        if combat.ap <= 0:
+            combat.stopped = 'ap-exhausted'
+            self.end_turn()
+
+    def end_turn(self):
+        """Native turn end (FUN_14017298): target := current cell, route dropped."""
+        self.route = ()
+        self.route_index = 0
+        self.intermediate_target = None
+        self.moving = False
+        self.turning = False
+        self.velocity = (0.0, 0.0)
+        self._next_world = self.controlled.float_world
+        self.tick_ms = self.idle_tick_ms
+        self.destination = tuple(
+            v // size for v, size in zip(self.controlled.world_position, CELL_SIZE))
+        self.current_cell = self.destination
+        self.next_cell = self.destination
+        self._cell_pending = False
+        if self.combat is not None:
+            self.combat.turn_active = False
+
+    def start_turn(self):
+        """Native turn start (FUN_140182c0): AP := max, accumulator cleared.
+
+        The dropped route is not resumed; the next command starts fresh.
+        """
+        if self.combat is None:
+            return False
+        self.combat.ap = self.combat.max_ap
+        self.combat.accumulator = 0
+        self.combat.turn_active = True
+        self.combat.reach = 'ok'
+        self.combat.stopped = None
         return True
 
     def set_route_control(self, enabled):
@@ -424,6 +509,7 @@ class GroundMovement:
 
     def _publish_step(self):
         self.controlled.float_world = self._next_world
+        self._charge_combat()
         self._next_world = tuple(_float32(p + v) for p, v in zip(
             self._next_world, self.velocity))
         if self._cell_pending:

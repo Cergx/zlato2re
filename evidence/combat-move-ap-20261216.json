@@ -10,7 +10,8 @@
     "live_run20": "runs/native-l13-diff-20261216/live-run20 (2026-12-16, disposable slot1, read-only sampler; labels l13diff18_*). Same diagonal sequence as run19 plus reads of actor +0x614 (accumulator), +0x618 (per-tick charge) and +0x158 (raw float bits) before and after every command.",
     "live_run21": "runs/native-l13-diff-20261216/live-run21 (2026-12-16, disposable slot1, read-only sampler with a concurrent 8 ms transition log of +0x1504, +0x614, +0x618 during each command; labels l13diff18_*)",
     "watchpoint_run": "runs/ap-budget-20261216/wp-618b and wp-158: CastWatch data watchpoints (DR0, 4-byte RW) on the live hero actor +0x618 then +0x158 during runs/native-l13-diff-20261216/live-run22; hit EIPs and ECX logged, detach clean (24 threads cleared).",
-    "reach_cap_probe": "runs/ap-budget-20261216/wp-cap: CastWatch exec HWBP (DR0, repeat) on 0x14021b10 (movl $0x3d, 0x5a0(%ebp), the reach-limit return) during runs/native-l13-diff-20261216/live-run23; 24 threads armed, clean detach. A second 300 s watch in live-run24 collected 4 hits."
+    "reach_cap_probe": "runs/ap-budget-20261216/wp-cap: CastWatch exec HWBP (DR0, repeat) on 0x14021b10 (movl $0x3d, 0x5a0(%ebp), the reach-limit return) during runs/native-l13-diff-20261216/live-run23; 24 threads armed, clean detach. A second 300 s watch in live-run24 collected 4 hits.",
+    "run25_run26": "runs/native-l13-diff-20261216/live-run25 (drive25: the live-run21 command sequence with the AP/acc poller) and live-run26 (drive26: the exact live-run18 command sequence - one diagonal, far-east +18, over-budget -30 - with the poller); both disposable, cleanup_ok, protected inputs unchanged."
   },
   "model": {
     "command_path": "Server host dispatcher FUN_140294a0: the case at 140296e0 resolves the party actor, requires (+0x14 & 0x3e) == 2 and +0x150 == 0, sets the movement target (FUN_14021754), formats the returned number into message 0xbf (%d, FUN_1401c714), then tails out. FUN_14021754 stores the requested cell at +0x598/+0x59c and +0x60c/+0x610, sets +0x5b0/+0x5b4 = current cell and plans the full route with FUN_14010d38.",
@@ -18,7 +19,8 @@
     "reach_limit": "FUN_14021754 prologue, asm 14021793-140217ad: stack limit = 500 by default; if the 4th argument is nonzero (the dispatcher pushes 1 at 14029714) limit = 8*AP+8 (leal 0x8(,%eax,8)). The function then simulates the planned route segment by segment with the weighted per-tick velocity (same f32 direction/speed as FUN_14020444), truncating the running distance per tick (fistpl with RC=truncate, 14021ae6-14021afc), ending a segment when both axis distances to the truncated stop round to <= 3. If the running distance reaches the limit it writes +0x5a0 = 0x3d and returns 0x3d (14021b10); otherwise it returns distance>>3.",
     "ap_write": "FUN_14020260 (movement tick publish, callers FUN_14021060 x2): +0x614 += +0x618. FUN_14020444 (asm 1402079b): +0x618 = ROUND(+0x158) when world vtable +0x14 returns nonzero. FUN_1401b66c (called from FUN_1401b504 and FUN_1401b560, the per-frame refresh paths): debit = +0x614 >> 3; AP = max(AP - debit, 0); +0x614 -= debit*8 (remainder 0..7 kept). FUN_140182c0 (turn start): +0x614 = 0, +0x698 = 0, AP = max(FUN_1400c458(world, actor key, 0), 0). FUN_14017298 (turn end, invoked when AP < 1): +0x694 = 0, queue reset, if +0x5a8 != 0 then AP = 0, +0x60c/+0x610 = +0x604/+0x608 (target := current cell), stop, schedule next action; AP is recomputed to max at the next turn start. The charge assignment and the drain share the world+0x605c gate; the accumulator add in FUN_14020260 is ungated, so a stale +0x618 keeps accumulating while the drain is off (live-run21: AP 38 constant, acc 0 -> 315).",
     "units": "Three different quantities: (a) search cost g in 10 (cardinal) / 14 (diagonal) units - used only by the A*; (b) world distance in pixels - used only by the pre-move reach limit; (c) per-step cost +0x158 -> +0x618 -> accumulator +0x614 -> AP in units of 8 cost per AP. The 174/22 ratio is (174+6)/8, not a formula.",
-    "mode_gate": "The predicate gating BOTH the step-cost assignment (FUN_14020444, asm 14020764-1402079b) and the drain/turn-end (FUN_1401b504) is world manager vtable +0x14 = FUN_1405d1bc, which is exactly `return *(int *)(this + 0x605c)`. FUN_1401b504: queue process (FUN_1401f48c), movement tick (FUN_14021060), then if world+0x605c != 0: drain (FUN_1401b66c) and, when AP < 1 and this actor is the active one, end the turn (FUN_14015e64 world, FUN_14017298). The field is set to 1 at 14028f0e and 0 at 140290fc inside one actor scan loop; evidence/enemy-ai-arming-closed and the ordinary-attack contract record the same field as the zero/nonzero interaction-vs-service selector."
+    "mode_gate": "The predicate gating BOTH the step-cost assignment (FUN_14020444, asm 14020764-1402079b) and the drain/turn-end (FUN_1401b504) is world manager vtable +0x14 = FUN_1405d1bc, which is exactly `return *(int *)(this + 0x605c)`. FUN_1401b504: queue process (FUN_1401f48c), movement tick (FUN_14021060), then if world+0x605c != 0: drain (FUN_1401b66c) and, when AP < 1 and this actor is the active one, end the turn (FUN_14015e64 world, FUN_14017298). The field is set to 1 at 14028f0e and 0 at 140290fc inside one actor scan loop; evidence/enemy-ai-arming-closed and the ordinary-attack contract record the same field as the zero/nonzero interaction-vs-service selector.",
+    "stop_chain": "drain per charge (FUN_1401b66c) -> AP clamped to 0 -> route dropped, target := settled cell, turn over (FUN_14017298) -> next turn AP := max, acc := 0, no route resumption. The command-time reach readout (FUN_14021754, 8*AP+8) is computed and stored but does not truncate the executed route."
   },
   "table": [
     {
@@ -76,14 +78,16 @@
       "ordinary-mode movement has zero AP debit (primary observation)",
       "the drain runs per charge while the far-east walk is active and does not run during the 34-step walk (AP constant at 38, acc 0 -> 315)",
       "two charge events per cardinal cell and three per diagonal cell (charge 5)",
-      "the reach-limit return 0x3d executes on a hero command (4 hits, hero actor in ECX) without truncating the walk"
+      "the reach-limit return 0x3d executes on a hero command (4 hits, hero actor in ECX) without truncating the walk",
+      "the hero walk stops when the running drain reaches AP 0 (live-run26: AP 15 -> 0 over 23 charge events), target rewritten to the stop cell, next turn restores max AP and clears acc"
     ],
     "INFERRED": [
       "the semantic name of world+0x605c beyond the recorded zero=interaction, nonzero=service contract",
       "ticks per step from the ported executor apply to the native scene"
     ],
     "REFUTED": [
-      "constant AP per path-cost unit (10/14 or uniform 10) - the live charges follow tick counts, not path cost"
+      "constant AP per path-cost unit (10/14 or uniform 10) - the live charges follow tick counts, not path cost",
+      "reach-cap truncation of the executed route, and equating cell transitions with charged cells"
     ],
     "PARTIAL": []
   },
@@ -94,7 +98,15 @@
     "Per-tick charging: a diagonal step takes more ticks than a cardinal step of the same cell distance (smaller velocity magnitude), so equal-length diagonal and cardinal moves debit AP in the ratio of their tick counts, not their path costs.",
     "One long command vs the same path split in two from the same state: the accumulator is turn-scoped and carries, so the summed debit is equal unless a turn ends between the parts (then AP is recomputed to max).",
     "A target across the reach boundary at low AP is cut at the boundary cell; at high AP the truncated distance lags and the same target executes fully.",
-    "Ordinary mode: no AP change for any move."
+    "Ordinary mode: no AP change for any move.",
+    {
+      "id": "run25_over_budget_discrimination",
+      "recorded": "before runs/native-l13-diff-20261216/live-run25 (drive25 = drive18 sequence with the sampling21 AP/acc poller)",
+      "setup": "same as live-run18: one diagonal (AP 38 -> 37, acc 7), far-east +18 cells (turn active), then the over-budget click -30 cells from (91,81) at AP 15 acc 6.",
+      "cap_truncation_model": "the walk stops inside cell 80 (11 transitions) with AP 1 acc 4, then turn end (AP 38, acc 0), target := (80,81).",
+      "ap_exhaustion_model": "the walk stops inside cell 79 (12 transitions) with AP 0, target := (79,81), then turn end.",
+      "shared": "diagonal: 3 charge events, acc 7, AP 37; far-east: 22 debits, AP 15, acc 6."
+    }
   ],
   "live_run19": {
     "diagonal_sequence": {
@@ -260,5 +272,45 @@
     "correlation": "The hit timestamps (ms since boot 36235546, 36235609, 36235671, 36235734) fall inside the far-east command window of live-run24 (monotonic clock x1000: 36235043-36238669); both clocks count from boot. No hit falls in any other command window.",
     "bound": "Clock correlation is inferred from shared since-boot epochs; the ECX identity (hero actor) is direct. A zero-hit window can never prove the cap never fires, but this window proves it does fire.",
     "meaning": "The 8*AP+8 reach simulation DOES reach its limit on an ordinary hero command (the 15-cell far-east move at AP about 18: limit 152 against a route of about 150 world units). It returns 0x3d for the cost readout, yet the walk completed to (91,81), so the cap does not truncate execution in this case. The stop at AP 15 in run18 remains attributed to AP exhaustion/turn end (FUN_14017298 sets the target to the current cell)."
-  }
+  },
+  "live_run26": {
+    "observations": [
+      "diagonal: 3 charge events, AP 38 -> 37, acc 7.",
+      "far-east: 18 transitions from (74,82) to (91,81), AP 37 -> 15, acc 7 -> 6 (22 debits, route completed, turn still active).",
+      "over-budget (91,81)->(61,81) at AP 15 acc 6: the drain ran on every charge, AP fell 15 -> 0 monotonically and acc cycled to 1; the walk then stopped at (80,80), the target field became (80,80) and the next turn restored AP 38 acc 0. No auto-continuation.",
+      "The AP-0 event took 23 charge events (115 units) = 11.5 cardinal cells: the 11-12 observed transitions charge more cells than they show, so transitions cannot be equated with cells."
+    ],
+    "model": {
+      "stop": "AP exhaustion with the drain running ends the route and the turn; the reach readout does not truncate it.",
+      "reproduced_arithmetic": "the per-tick charge (5) x tick counts reproduces AP 37/acc 7, AP 15/acc 6 and AP 0/acc 1 exactly."
+    }
+  },
+  "live_run25": {
+    "observations": [
+      "far-east at AP 18 stopped at (85,81) with AP drained to 0 - the endpoint differs from the far-east of run26, which started at AP 37",
+      "over-budget at AP 38 (turn already ended): the drain did not run, acc grew to 315 over 31 cells and the walk completed to the target"
+    ]
+  },
+  "corrections": [
+    {
+      "claim": "live_run20: \"34 cardinal steps, acc 0 -> 340\"",
+      "status": "corrected",
+      "correction": "340 was the measured post value of the 34-cell over-budget walk in run20; runs 21-24 measured 315 over 31 cells. Same command, different route lengths in different runs - not different moments of one walk. The live_run21 note \"the 34-step walk ... ending at 315\" conflated the two labels."
+    },
+    {
+      "claim": "the far-east walk completed to (91,81) in runs 21/24",
+      "status": "refuted",
+      "correction": "it stopped at (85,81) / (85,79); only run26 (AP 37 start) completed it. The earlier summary over-read the trace endpoint."
+    },
+    {
+      "claim": "the read-only reach simulation cuts the move at 8*AP+8",
+      "status": "refuted",
+      "correction": "run24 hit the 0x3d return 4 times mid-walk and run26 walked past the limit (12 transitions at AP 15 = 144 units > 128). The return stores actor+0x5a0 and is a readout; the executed stop came at AP 0."
+    },
+    {
+      "claim": "run18 stop: AP 38 is a turn-start recompute after AP reached 0 / the port truncation reconstruction gives (78,81)",
+      "status": "partly confirmed",
+      "correction": "the AP-0 part is confirmed by run26; the (78,81) reconstruction is refuted - it modelled transitions as charged cells with a lagging truncation, while the native stop is the AP drain over ticks, and the observed stop cell was 80."
+    }
+  ]
 }

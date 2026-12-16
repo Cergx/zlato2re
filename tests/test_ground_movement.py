@@ -6,7 +6,8 @@ import unittest
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(_ROOT, 'replay'))
-from ground_movement import Entity, GroundMovement, drain_ap, reach_limit
+from ground_movement import (CombatMoveState, Entity, GroundMovement,
+                             drain_ap, reach_limit, reach_status)
 from ground_routes import NativeRouteWorld, UnsupportedRoute
 
 
@@ -1153,6 +1154,125 @@ class TestMoveApBudget(unittest.TestCase):
     def test_drain_clamps_at_zero_and_keeps_remainder(self):
         self.assertEqual(drain_ap(3, 44), (0, 4, 5))
         self.assertEqual(drain_ap(0, 7), (0, 7, 0))
+
+    def test_native_ap_exhaustion_timeline(self):
+        # live-run26 (drive26 = the exact live-run18 command sequence with
+        # the AP/acc poller): the over-budget click ran from AP 15, acc 6
+        # with +0x618 = 5 per tick and drained to AP 0, acc 1 after 23
+        # charge events; the walk stopped there, the target became the stop
+        # cell and the next turn restored AP 38, acc 0. 23 ticks cover 11.5
+        # cardinal cells, so the 11 observed transitions never equal 11
+        # charged cells - the exhaustion arithmetic needs the ticks.
+        ap, acc = 15, 6
+        events = 0
+        while ap > 0:
+            ap, acc, _ = drain_ap(ap, acc + 5)
+            events += 1
+        self.assertEqual((ap, acc, events), (0, 1, 23))
+
+    def test_reach_readout_flags_only_routes_past_the_limit(self):
+        self.assertEqual(reach_status(127, 15), 'ok')
+        self.assertEqual(reach_status(129, 15), 'limit')
+        self.assertEqual(reach_status(501, 15, budgeted=False), 'limit')
+
+    @staticmethod
+    def _run(world, ms=8000):
+        for now_ms in range(0, ms, 16):
+            world.advance(now_ms)
+            if now_ms and not world.moving and not world.turning:
+                return now_ms
+
+    def test_combat_executor_charges_rounded_speed_two_ticks_per_cell(self):
+        # Port executor on the supported RL_5 scenario. The charge per
+        # published tick is ROUND(|velocity|) (native +0x618 = ROUND(+0x158));
+        # a cardinal cell is two ticks, the drain keeps acc & 7. The scenario
+        # profile step is 5.833 horizontal, so the charge is 6 here; the
+        # native combat session read 5.
+        world = GroundMovement()
+        world.combat = CombatMoveState(ap=38, max_ap=38)
+        self.assertTrue(world.command_screen(
+            69 * 12 + 6 - world.camera[0], 81 * 9 + 4 - world.camera[1], 0))
+        events = []
+        previous = (world.combat.ap, world.combat.accumulator)
+        for now_ms in range(0, 3000, 16):
+            world.advance(now_ms)
+            current = (world.combat.ap, world.combat.accumulator)
+            if current != previous:
+                events.append(current)
+                previous = current
+        self.assertEqual(events, [(38, 6), (37, 4), (36, 2), (35, 0),
+                                  (35, 6), (34, 4), (33, 2), (32, 0)])
+        self.assertEqual(world.current_cell, (69, 81))
+
+    def test_combat_remainder_carries_into_the_next_command(self):
+        world = GroundMovement()
+        world.combat = CombatMoveState(ap=38, max_ap=38)
+        self.assertTrue(world.command_screen(718, 448, 0))  # diagonal to (74,82)
+        self._run(world)
+        self.assertEqual((world.combat.ap, world.combat.accumulator), (36, 2))
+        self.assertTrue(world.command_screen(694, 430, 0))  # diagonal back to (72,80)
+        previous = (world.combat.ap, world.combat.accumulator)
+        first = None
+        for now_ms in range(0, 3000, 16):
+            world.advance(now_ms)
+            current = (world.combat.ap, world.combat.accumulator)
+            if current != previous and first is None:
+                first = current
+                break
+            previous = current
+        self.assertEqual(first, (35, 0))  # 2 + 6 = 8 -> one debit, remainder 0
+
+    def test_combat_ap_exhaustion_ends_turn_and_route_is_not_resumed(self):
+        world = GroundMovement()
+        world.combat = CombatMoveState(ap=1, max_ap=38)
+        self.assertTrue(world.command_screen(718, 448, 0))  # diagonal to (74,82)
+        self._run(world)
+        self.assertEqual(world.combat.ap, 0)
+        self.assertFalse(world.combat.turn_active)
+        self.assertEqual(world.combat.stopped, 'ap-exhausted')
+        self.assertEqual(world.destination, world.current_cell)
+        self.assertFalse(world.moving)
+        pose = world.controlled.float_world
+        self.assertTrue(world.start_turn())
+        self.assertEqual((world.combat.ap, world.combat.accumulator), (38, 0))
+        self.assertIsNone(world.combat.stopped)
+        world.advance(20000)
+        self.assertEqual(world.controlled.float_world, pose)
+
+    def test_combat_reach_readout_does_not_truncate_the_route(self):
+        # live-run24 hit the 0x3d return four times mid-walk and live-run26
+        # walked past the limit; the executed route is not cut by it.
+        world = GroundMovement()
+        world.combat = CombatMoveState(ap=15, max_ap=38, turn_active=False)
+        self.assertTrue(world.command_screen(514, 331, 0))
+        self.assertEqual(world.combat.reach, 'limit')
+        self._run(world)
+        self.assertEqual(world.current_cell, (57, 69))
+        self.assertEqual(world.destination, (57, 69))
+        self.assertEqual((world.combat.ap, world.combat.accumulator), (15, 0))
+
+    def test_combat_refusal_keeps_state_and_retry_is_accepted(self):
+        world = GroundMovement()
+        world.combat = CombatMoveState(ap=20, max_ap=38)
+        state = (world.controlled.float_world, world.destination, world.route,
+                 world.combat.ap, world.combat.accumulator)
+        self.assertFalse(world.command_screen(0, 0, 0))
+        self.assertIsNotNone(world.route_error)
+        self.assertEqual(state, (world.controlled.float_world,
+                                  world.destination, world.route,
+                                  world.combat.ap, world.combat.accumulator))
+        self.assertTrue(world.command_screen(514, 331, 0))
+        self.assertEqual(world.destination, (57, 69))
+
+    def test_ordinary_walk_carries_no_combat_ap_state(self):
+        # Primary live observation: ordinary-mode movement debits no AP; the
+        # port's ordinary path has no AP bookkeeping at all.
+        world = GroundMovement()
+        self.assertIsNone(world.combat)
+        self.assertTrue(world.command_screen(514, 331, 0))
+        self._run(world)
+        self.assertIsNone(world.combat)
+        self.assertEqual(world.current_cell, (57, 69))
 
 
 if __name__ == '__main__':
