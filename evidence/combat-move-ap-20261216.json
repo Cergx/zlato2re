@@ -81,7 +81,7 @@
       "constant AP per path-cost unit (10/14 or uniform 10) - the live charges follow tick counts, not path cost"
     ],
     "PARTIAL": [
-      "the gate selecting when the drain runs during a walk; +0x618 initializer"
+      "+0x158 transient source; whether the reach cap ever binds"
     ]
   },
   "missing_observations": [
@@ -229,7 +229,7 @@
   },
   "live_run21": {
     "observations": [
-      "Every accumulator transition read exactly +5 per event while +0x618 = 5 and +0x158 = 0.0 (raw bits 0) for the whole session.",
+      "Every accumulator transition read exactly +5 per event while +0x618 = 5. The first timeline entry of the first command shows +0x618 = 0 before the segment selection and 5 right after it, so the value was assigned during the command by the only in-path writer (FUN_14020444: +0x618 = ROUND(+0x158)). +0x158 reads 0.0 at every command boundary, so its transient value (5) is not captured; the assignment is the likely source but the transient writer is unobserved.",
       "A diagonal cell takes 3 charge events (e.g. 0->5->drain(AP 37, acc 2)->7; total 15, remainder 7).",
       "A cardinal cell takes 2 charge events; the 34-step walk logged 63 charge events with the accumulator ending at 315.",
       "During the 15-step far-east walk the drain ran on every charge: AP fell 18 -> 0 monotonically (acc cycling 5,2,7,4,1,6,3,0,...).",
@@ -242,8 +242,8 @@
       "consistency": "all short-command AP readouts follow from the charge/drain pair; the 34-step walk shows the executor and the drain can be decoupled"
     },
     "open": [
-      "the gate that decides whether the drain runs during a walk (correlates with turn activity, not bound statically)",
-      "the initializer of +0x618 = 5 (static assignment from +0x158 is not the live source in this session)"
+      "the transient writer/lifetime of +0x158 = 5 (reads 0 at command boundaries; LEA-based writers FUN_140242f4/FUN_14024584 are not excluded)",
+      "the gate that decides whether the drain runs during a walk - now bound to world+0x605c, whose higher-level semantics beyond the recorded zero/nonzero contract stay unproven"
     ]
   }
 }
