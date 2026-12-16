@@ -804,5 +804,68 @@ class SkirmishMovementTest(unittest.TestCase):
         self.assertEqual((sk['round'], sk['current']), (rnd, current))
 
 
+class TurnOrderTest(unittest.TestCase):
+    """Turn order from measured priorities (native queue rule)."""
+
+    def test_priority_order_is_descending_and_ties_keep_given_order(self):
+        # Native comparator 0x14016238 sorts the entry priority field
+        # descending and returns 0 on equality; the port fixes the tie
+        # order to the given one instead of pretending qsort's.
+        from replay.combat_sim import order_by_priority
+        self.assertEqual(
+            order_by_priority(('hero', 'zem', 'ilon'),
+                              {'hero': 10, 'zem': 30, 'ilon': 20}),
+            ('zem', 'ilon', 'hero'))
+        self.assertEqual(
+            order_by_priority(('hero', 'zem'), {'hero': 5, 'zem': 5}),
+            ('hero', 'zem'))
+        self.assertEqual(
+            order_by_priority(('zem', 'hero'), {'hero': 5, 'zem': 5}),
+            ('zem', 'hero'))
+
+    def test_priority_refuses_missing_inputs(self):
+        from replay.combat_sim import order_by_priority
+        with self.assertRaises(KeyError):
+            order_by_priority(('hero', 'zem'), {'hero': 3})
+
+    def test_new_skirmish_priority_and_explicit_order_override(self):
+        sk = new_skirmish(include_zem=True,
+                          turn_priority={'hero': 5, 'zem': 9, 'ilon': 7})
+        self.assertEqual(sk['turn_order'], ('zem', 'ilon', 'hero'))
+        # an explicit order still wins for old scenarios
+        sk2 = new_skirmish(include_zem=True,
+                           turn_order=('ilon', 'zem', 'hero'),
+                           turn_priority={'hero': 5, 'zem': 9, 'ilon': 7})
+        self.assertEqual(sk2['turn_order'], ('ilon', 'zem', 'hero'))
+        # no priority input: the hero-first default stays
+        self.assertEqual(new_skirmish(include_zem=True)['turn_order'],
+                         ('hero', 'zem', 'ilon'))
+
+    def test_hero_not_first_cycles_once_and_hands_back(self):
+        # hero second: participants after him run first, the round
+        # increments exactly once per full cycle, control returns.
+        sk = new_skirmish(include_zem=True,
+                          turn_order=('zem', 'hero', 'ilon'),
+                          positions={'hero': (0, 0), 'ilon': (1, 0),
+                                     'zem': (11, 10)},
+                          weapon_range={'ilon': 5}, seed=1)
+        skirmish_action(sk)
+        self.assertEqual((sk['round'], sk['current']), (1, 'hero'))
+        passed = skirmish_end_turn(sk)
+        self.assertEqual([e.get('src') for e in passed], ['ilon', 'zem'])
+        self.assertEqual(sk['round'], 2)
+        self.assertEqual(sk['current'], 'hero')
+
+    def test_dead_participant_is_skipped_in_the_cycle(self):
+        sk = new_skirmish(include_zem=True, zem_ammo=((924, 7),),
+                          positions={'hero': (0, 0), 'ilon': (1, 0),
+                                     'zem': (11, 10)}, seed=1)
+        sk['state']['alive']['zem'] = False
+        events = skirmish_end_turn(sk)
+        self.assertNotIn('zem', [e.get('src') for e in events])
+        self.assertEqual(sk['state']['ammo']['zem'], [[924, 7]])
+        self.assertEqual(sk['current'], 'hero')
+
+
 if __name__ == '__main__':
     unittest.main()

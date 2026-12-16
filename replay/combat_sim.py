@@ -397,6 +397,24 @@ def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
     return events
 
 
+def order_by_priority(participants, priority):
+    """Turn order from per-actor priorities, highest first.
+
+    Mirrors the native dispatcher queue: entries are sorted by their
+    priority field descending (comparator 0x14016238). Ties keep the
+    given (explicit) order here; the native qsort returns 0 for equal
+    priorities, so its tie order is unspecified and must not be read
+    as a rule. Every participant needs a measured priority: a missing
+    one is refused, never invented.
+    """
+    missing = [name for name in participants if name not in priority]
+    if missing:
+        raise KeyError('no measured turn priority for: '
+                       + ', '.join(missing))
+    return tuple(sorted(participants,
+                        key=lambda name: -int(priority[name])))
+
+
 def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
                  hero_life=80, seed=1, hero_spell=None,
                  hero_weapon_cost=HERO_WEAPON_COST, turn_ap=None,
@@ -404,7 +422,8 @@ def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
                  zem_ammo=((924, 50),), include_zem=False,
                  hero_ammo_family='WPN_arrow',
                  zem_ammo_family='WPN_bolt', turn_order=None,
-                 los=None, pools=None, weapon_cost=None):
+                 los=None, pools=None, weapon_cost=None,
+                 turn_priority=None):
     """Viewer skirmish session over a persistent battle state.
 
     Native turn structure (C589/C582 live): a combatant's TURN
@@ -413,8 +432,11 @@ def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
     passes (Space = vk_skip_turn) or the actor is done; AI actors
     execute their turn when reached. A ROUND is one full cycle
     through turn_order back to the first (hero) participant.
-    turn_order is an explicit caller input (default hero-first;
-    native initiative ordering is not bound in retained evidence).
+    turn_order is an explicit caller input (default hero-first) and
+    wins over turn_priority: pass measured per-actor priorities
+    (turn_priority) to derive the order with order_by_priority
+    instead. Without either input the hero-first default stays; no
+    priority is ever guessed.
 
     skirmish_action = ONE hero action in the current turn (never
     passes); skirmish_end_turn = pass (Space): AI participants act
@@ -436,6 +458,8 @@ def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
     if turn_order is None:
         turn_order = ('hero', 'zem', 'ilon') if include_zem \
             else ('hero', 'ilon')
+        if turn_priority is not None:
+            turn_order = order_by_priority(turn_order, turn_priority)
     return {'state': st, 'rng': random.Random(seed),
             'arm_rng': random.Random(seed ^ 0xA11CE), 'round': 1,
             'include_zem': bool(include_zem),
