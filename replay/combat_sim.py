@@ -20,6 +20,7 @@ round end; the frozen demo path stays spell-free.
 """
 from __future__ import annotations
 
+import math
 import random
 import struct
 
@@ -27,7 +28,8 @@ from replay.ai_arm import (MASK_RANGED, ILON_WEAPON_MASKS, arm_enemy_attack,
                            octile_range_distance)
 from replay.alt_factor import alt_full_strike
 from replay.calc_gate import DRAW_MAX, p_roll
-from replay.target_selection import TargetContext, select_target
+from replay.target_selection import (HateEntry, TargetContext,
+                                     TargetRecord, select_target)
 
 # Frozen f26c3 Ilon->hero bundles (tests/fixtures/alt100_live_crit.json);
 # only the four 15-bit draws vary per attack.
@@ -680,7 +682,8 @@ def _ai_target(sk, actor, role_default):
     spec = (sk.get('targeting') or {}).get(actor)
     if spec is None:
         return role_default, None
-    selection = select_target(spec.get('hate'),
+    hate = spec['build']() if 'build' in spec else spec.get('hate')
+    selection = select_target(hate,
                               spec.get('context') or TargetContext(),
                               spec.get('resolve'))
     if selection.status == 'missing-input':
@@ -688,6 +691,70 @@ def _ai_target(sk, actor, role_default):
     if selection.status == 'chosen':
         return selection.chosen.actor, selection
     return None, selection
+
+
+def install_targeting(sk, actor, *, keys=None, relations=None,
+                      relation_grid=None, context=None):
+    """Install the standard candidate source for one AI actor.
+
+    The list is rebuilt at every decision (the native builder
+    FUN_14037048 runs per frame), from the live skirmish state:
+      - every participant of turn_order except the actor itself
+        (native self-exclusion at 1403713a);
+      - a candidate resolves only while alive, with field_14fc = the
+        CURRENT LIFE, so a dead or vanished actor drops out on the next
+        decision and the picker re-decides;
+      - f2 = trunc(sqrt(dx^2+dy^2)) when positions are modelled, else 0
+        (missing input, not a fake distance);
+      - f0 = relation_grid[relations[actor]][relations[cand]] when both
+        a confirmed relation map and its grid are supplied, else 0;
+      - field_150c = the candidate's relation id, else 0.
+    Missing inputs stay explicit: keys default to turn_order indexes
+    (1..n), positions come from st['positions'], and the context
+    (actor+0x6d4/+0x6d8 keys, the hero key and its grid) is never
+    guessed - pass TargetContext explicitly. Returns the installed
+    spec; sk['targeting'] is created on demand, so scenarios that never
+    call this keep the role-default behavior.
+    """
+    st = sk['state']
+    order = tuple(sk.get('turn_order') or ())
+    key_of = dict(keys or {})
+    for index, name in enumerate(order, 1):
+        key_of.setdefault(name, index)
+    name_of = {key: name for name, key in key_of.items()}
+    relations = dict(relations or {})
+
+    def resolve(key):
+        name = name_of.get(key)
+        if name is None or not st['alive'].get(name):
+            return None
+        return TargetRecord(key=key, actor=name, flags_14=2,
+                            field_150=0,
+                            field_14fc=st['life'].get(name, 0),
+                            field_150c=relations.get(name, 0))
+
+    def build():
+        positions = st.get('positions') or {}
+        entries = []
+        for name in order:
+            if name == actor or resolve(key_of[name]) is None:
+                continue
+            dist = 0
+            if actor in positions and name in positions:
+                ax, ay = positions[actor]
+                bx, by = positions[name]
+                dist = math.isqrt((bx - ax) ** 2 + (by - ay) ** 2)
+            f0 = 0
+            if relation_grid is not None and relations:
+                f0 = relation_grid(relations.get(actor, 0),
+                                   relations.get(name, 0))
+            entries.append(HateEntry(key_of[name], f2=dist, f0=f0))
+        return entries
+
+    spec = {'build': build, 'resolve': resolve,
+            'context': context or TargetContext()}
+    sk.setdefault('targeting', {})[actor] = spec
+    return spec
 
 
 def _ai_turn(sk, actor, target) -> list:
@@ -722,6 +789,11 @@ def _ai_turn(sk, actor, target) -> list:
         cost = None  # a zero cost never ends the turn: treat as unknown
     events = []
     while not battle_over(st):
+        if not attack_pair_supported(actor, target):
+            # No model for this pair (self, or no measured/inferred
+            # entry): refuse explicitly before any AP, ammo or draw.
+            events.append(_refused_pair_event(sk, actor, target))
+            break
         out = step_attack(st, actor, target, sk['rng'], sk['arm_rng'],
                           sk['round'])
         events += out
@@ -734,9 +806,39 @@ def _ai_turn(sk, actor, target) -> list:
             break  # other refusal: no move model, turn stops
         if actor not in pools or cost is None:
             break  # no AP model: one action, AP untouched
-        # executed: the executor debited cost; the next iteration
-        # re-checks affordability through step_attack itself
+        if (sk.get('targeting') or {}).get(actor) is None:
+            continue  # role default: repeat on the same target (old model)
+        # The native picker runs on every tick: after an executed action
+        # the next decision reads the live list again (a dead target is
+        # dropped by resolve, a different candidate may be chosen).
+        target, _ = _ai_target(sk, actor, None)
+        # the loop re-checks pair support and AP for the new target
     return events
+
+
+def attack_pair_supported(src, tgt) -> bool:
+    """Whether step_attack has a grounded model for this pair.
+
+    Supported are the pairs with an entry in PAIR_P (measured or
+    explicitly inferred) - Ilon->hero included, which also runs the
+    frozen 0x100 chain when the armed mask is ranged. Self-targeting
+    and every other pair have no model: no probability or damage is
+    invented for them.
+    """
+    return src != tgt and (src, tgt) in PAIR_P
+
+
+def _refused_pair_event(sk, actor, target) -> dict:
+    """Admission refusal for a pair the model does not support.
+
+    Emitted instead of step_attack, so no AP, ammo or RNG is spent.
+    """
+    return {'round': sk['round'], 'src': actor, 'tgt': target,
+            'via': 'targeting', 'hit': False, 'dmg': 0, 'crit': False,
+            'arm': None,
+            'refused': 'self-target' if target == actor
+            else 'unsupported-pair',
+            'life': dict(sk['state']['life'])}
 
 
 # Verified AI-turn inputs for one exact save state, keyed by the save

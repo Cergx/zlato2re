@@ -85,7 +85,7 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(score_entry(HateEntry(5, f2=-3, f0=0),
                                      TargetContext(), rec), 2 - (-2) + 4)
 
-    def test_prev_target_grid_replaces_f0(self):
+    def test_hero_query_grid_replaces_f0(self):
         rec = ok(5, x=3)
         seen = []
 
@@ -94,19 +94,19 @@ class ScoreTest(unittest.TestCase):
             return 1
 
         sel = select_target([HateEntry(5, f0=0)],
-                            TargetContext(prev_target=9, grid_score=grid),
+                            TargetContext(hero_key=9, grid_score=grid),
                             world(rec).get)
         self.assertEqual(sel.chosen_key, 5)
         self.assertEqual(seen, [(3, 9)])
         # grid value >= 2 rejects
         sel = select_target([HateEntry(5, f0=0)],
-                            TargetContext(prev_target=9,
+                            TargetContext(hero_key=9,
                                           grid_score=lambda x, y: 2),
                             world(rec).get)
         self.assertEqual(sel.status, 'no-valid-target')
-        # a previous target without the grid is a missing input, not f0
+        # a hero key without the grid is a missing input, not f0
         with self.assertRaises(MissingTargetInput):
-            select_target([HateEntry(5)], TargetContext(prev_target=9),
+            select_target([HateEntry(5)], TargetContext(hero_key=9),
                           world(rec).get)
 
     def test_ties_keep_list_order(self):

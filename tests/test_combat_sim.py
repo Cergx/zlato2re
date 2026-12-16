@@ -8,8 +8,10 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
     if entry not in sys.path:
         sys.path.insert(0, entry)
 
-from replay.target_selection import HateEntry, TargetContext, TargetRecord
+from replay.target_selection import (HateEntry, TargetContext,
+                                     TargetRecord, select_target)
 from replay.combat_sim import (MAX_LIFE, ORDER, FAMILY_AMMO, begin_turn,
+                               install_targeting,
                                combat_sfx_keys, new_battle_state,
                                new_skirmish, presentation_events,
                                simulate_battle, skirmish_action,
@@ -1024,6 +1026,155 @@ class TargetSelectionTurnTest(unittest.TestCase):
         from replay.combat_sim import _ai_target
         sk = self._skirmish(None)
         self.assertEqual(_ai_target(sk, 'ilon', 'hero'), ('hero', None))
+
+
+class TargetAdmissionTest(unittest.TestCase):
+    """Selection output vs execution admission, and per-tick re-decision."""
+
+    @staticmethod
+    def _resolve(st, names):
+        def resolve(key):
+            name = names[key]
+            if not st['alive'].get(name):
+                return None
+            return TargetRecord(key, name, flags_14=2,
+                                field_14fc=st['life'][name])
+        return resolve
+
+    def test_self_target_is_refused_before_any_cost(self):
+        sk = new_skirmish(include_zem=True,
+                          turn_order=('zem', 'hero', 'ilon'),
+                          current='zem')
+        st = sk['state']
+        rng_before = sk['rng'].getstate()
+        pools_before = {k: list(v) for k, v in st['pools'].items()}
+        ammo_before = {k: [list(row) for row in v]
+                       for k, v in st['ammo'].items()}
+        sk['targeting'] = {'zem': {
+            'hate': [HateEntry(1, f2=1), HateEntry(2, f2=9)],
+            'context': TargetContext(current=2),
+            'resolve': self._resolve(st, {1: 'hero', 2: 'zem'})}}
+        events = skirmish_start(sk)
+        self.assertEqual(events[0]['refused'], 'self-target')
+        self.assertEqual(events[0]['tgt'], 'zem')
+        self.assertEqual(sk['rng'].getstate(), rng_before)
+        self.assertEqual(st['pools'], pools_before)
+        self.assertEqual({k: [list(r) for r in v]
+                          for k, v in st['ammo'].items()}, ammo_before)
+
+    def test_unsupported_pair_is_refused_before_any_cost(self):
+        # zem->hero has no PAIR_P entry: no probability or damage exists.
+        sk = new_skirmish(include_zem=True,
+                          turn_order=('zem', 'hero', 'ilon'),
+                          current='zem')
+        st = sk['state']
+        rng_before = sk['rng'].getstate()
+        sk['targeting'] = {'zem': {
+            'hate': [HateEntry(1, f2=1)],
+            'resolve': self._resolve(st, {1: 'hero'})}}
+        events = skirmish_start(sk)
+        self.assertEqual(events[0]['refused'], 'unsupported-pair')
+        self.assertEqual(sk['rng'].getstate(), rng_before)
+        self.assertEqual(st['life']['hero'], 80)
+
+    def test_redecision_after_target_death(self):
+        sk = new_skirmish(include_zem=True,
+                          turn_order=('ilon', 'hero', 'zem'),
+                          current='ilon', pools={'ilon': [0, 40]},
+                          weapon_cost={'ilon': 15},
+                          turn_ap={'hero': 38, 'ilon': 40})
+        st = sk['state']
+        set_life(st, 'zem', 1)
+        sk['targeting'] = {'ilon': {
+            'hate': [HateEntry(1, f2=1), HateEntry(2, f2=9)],
+            'context': TargetContext(current=2),
+            'resolve': self._resolve(st, {1: 'hero', 2: 'zem'})}}
+        events = skirmish_start(sk)
+        kills = [e for e in events if e.get('death') == 'zem']
+        self.assertEqual(len(kills), 1)
+        self.assertFalse(st['alive']['zem'])
+        attacks = [e for e in events if e.get('src') == 'ilon'
+                   and not e.get('refused')]
+        self.assertEqual(attacks[0]['ap_after'], 25)
+        # The picker ran again: with zem dead only the hero resolves, so
+        # the next action targets the hero (the picker re-run is proven;
+        # the executed second attack is the model's, not a native trace).
+        self.assertEqual(attacks[1]['tgt'], 'hero')
+
+    def test_redecision_without_remaining_target_ends_the_turn(self):
+        sk = new_skirmish(include_zem=True,
+                          turn_order=('ilon', 'hero', 'zem'),
+                          current='ilon', pools={'ilon': [0, 40]},
+                          weapon_cost={'ilon': 15},
+                          turn_ap={'hero': 38, 'ilon': 40})
+        st = sk['state']
+        set_life(st, 'zem', 1)
+
+        def resolve(key):
+            # the hero stays alive but is not an admissible target
+            name = {1: 'hero', 2: 'zem'}[key]
+            if not st['alive'].get(name):
+                return None
+            return TargetRecord(key, name, flags_14=2,
+                                field_150=1 if name == 'hero' else 0,
+                                field_14fc=st['life'][name])
+
+        sk['targeting'] = {'ilon': {
+            'hate': [HateEntry(1, f2=1), HateEntry(2, f2=9)],
+            'context': TargetContext(current=2),
+            'resolve': resolve}}
+        events = skirmish_start(sk)
+        attacks = [e for e in events if e.get('src') == 'ilon'
+                   and not e.get('refused')]
+        self.assertEqual(len(attacks), 1)
+        self.assertEqual(attacks[0]['ap_after'], 25)
+        self.assertEqual(sk['current'], 'hero')
+        self.assertEqual(st['pools']['ilon'][1], 25)
+
+    def test_install_targeting_builds_from_the_live_state(self):
+        sk = new_skirmish(include_zem=True,
+                          turn_order=('ilon', 'hero', 'zem'),
+                          current='ilon',
+                          positions={'ilon': (10, 10), 'hero': (10, 13),
+                                      'zem': (14, 10)})
+        st = sk['state']
+        spec = install_targeting(sk, 'ilon')
+        entries = spec['build']()
+        # the source itself is excluded; keys default to turn_order indexes
+        self.assertEqual([e.key for e in entries], [2, 3])
+        self.assertEqual([e.f2 for e in entries], [3, 4])
+        # resolve reads the current LIFE: a dead actor drops on rebuild
+        set_life(st, 'zem', 0)
+        sel = select_target(spec['build'](), spec['context'],
+                            spec['resolve'])
+        self.assertEqual(sel.chosen.actor, 'hero')
+        # end-to-end: the selected target is executed
+        events = skirmish_start(sk)
+        self.assertEqual(events[0]['src'], 'ilon')
+        self.assertEqual(events[0]['tgt'], 'hero')
+        # the same path through the pass (skirmish_end_turn)
+        sk = new_skirmish(include_zem=True,
+                          turn_order=('ilon', 'hero', 'zem'),
+                          current='zem')
+        install_targeting(sk, 'ilon')
+        events = skirmish_end_turn(sk)
+        ilon_events = [e for e in events if e.get('src') == 'ilon']
+        self.assertEqual(ilon_events[0]['tgt'], 'hero')
+
+    def test_install_targeting_proven_empty(self):
+        sk = new_skirmish(include_zem=True,
+                          turn_order=('ilon', 'hero', 'zem'),
+                          current='ilon')
+        st = sk['state']
+        spec = install_targeting(sk, 'ilon')
+        for name in ('hero', 'zem'):
+            set_life(st, name, 0)
+        self.assertEqual(spec['build'](), [])
+        self.assertEqual(select_target(spec['build'](), spec['context'],
+                                       spec['resolve']).status,
+                         'proven-empty')
+        events = skirmish_start(sk)
+        self.assertFalse([e for e in events if e.get('src') == 'ilon'])
 
 
 if __name__ == '__main__':
