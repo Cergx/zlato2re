@@ -1,0 +1,59 @@
+{
+  "title": "Native routing proof + integration: per-direction final audit",
+  "date": "2026-12-16",
+  "starting_head": "6981ddf6cc",
+  "directions": [
+    {
+      "name": "1 Execution-path audit",
+      "port_before": "Previous report claimed ordinary loop uses reach_clear/acquire_blocker/matrix_gate. Terminal/Viewer walk used cardinal BFS (_walk_plan_goal/_walk_plan_candidates); ground_movement used find_path_to_dest (RL_5 slices only).",
+      "original_observed": "Native ordinary movement uses 8-dir search (FUN_14010d38/ff28 family) with 10/14 costs; proven by live L1_3 trajectories + RL_5 buffers.",
+      "confirmed_divergence": "Report claim false: los.reach_clear, ai_arm.acquire_blocker, ai_arm.matrix_gate have NO production callers (grep at 6981ddf6cc, definitions+tests only). Cardinal BFS vs 8-dir twin diverged on control (279,71)->(280,72): cardinal 2 steps via (280,71), twin 1 diagonal step.",
+      "fix": "Evidence corrected with superseding CORRECTION entries (commit 374ebd2763). Execution map recorded: terminal/Viewer = PlacedSession planners + Player steps; Viewer PORT_ONLY ground = GroundMovement/NativeRouteWorld; combat_sim = attack arms only.",
+      "independent_comparison": "Live L1_3 exact-diagonal trajectory [[279,71],[280,72]] (runs/native-l13-diff-20261216/live-run{,2}) matches twin, not cardinal."
+    },
+    {
+      "name": "2 Native differential on L1_3 (new live observations)",
+      "port_before": "RL_5 buffers 7/7 only; L1_3 had offline census (port-vs-port) and Iteration1262/1263 adjacent-step samples.",
+      "original_observed": "New live controls (disposable slot0, read-only route sampling 50-60ms): east step, exact diagonal, corner-one-orth diagonal, MHDR-blocked dest rejection (no move), NPC click = talk (dialogue opens, no walk), long detours (door-front trek 44+ steps from entry in one click), corner-cut both-orthogonals-blocked diagonal (179,155)->(180,156).",
+      "confirmed_divergence": "Cardinal planner wrong on diagonals; SEF-stamp occupancy over-blocks one long corridor (corner-cut-1 trek) where native walked; MHDR marks 5/184 sampled occupied cells blocked (pinned anomaly set).",
+      "fix": "Reusable fixtures evidence/scenarios/native-l13-route-controls.json + tests/test_native_l13_fixtures.py (10 tests): accepted/rejected agreement, king-adjacency, anomaly pin, talk-vs-move semantics.",
+      "independent_comparison": "Destination readbacks + sampled trajectories vs find_path_to_dest predictions under identical MHDR/door/SEF inputs; disagreements pinned explicitly (MHDR anomalies, corner-cut-1 occupancy, door mechanism labels)."
+    },
+    {
+      "name": "3 Routing integration (Viewer + terminal)",
+      "port_before": "Cardinal BFS everywhere in terminal/Viewer journey walk; native twin only in RL_5 ground movement.",
+      "original_observed": "8-dir movement with native costs; corner squeezes allowed; blocked destinations refused outright; long routes follow native corridors.",
+      "confirmed_divergence": "Cardinal routes longer/different cells; footprint void mask segmented routes (town priest unreachable).",
+      "fix": "Native walker plans on 8-dir native-order Dijkstra (10/14) with MHDR+door collision and SEF 3x3 occupancy; exact-cell goals use the restored twin find_path_to_dest (dest occupant admitted); Player.step diagonal atomic in native mode. Interaction-goal search (speaker approach set, ranked anchors) kept distinct from exact-destination twin search. Legacy non-native cardinal path retained for void-mask walkers only.",
+      "independent_comparison": "Fixture agreement (above) + battery walk suites triaged to native actuals; door scenario green under new planner."
+    },
+    {
+      "name": "4 Combat vs ordinary movement",
+      "port_before": "No hero combat-move execution in port (combat_sim = formula/attack stages); ordinary loop only.",
+      "original_observed": "Slot1 RL_5 combat (BT_INFO flag=1, Space scan-hold entry): diagonal step accepted, AP 38->37; 17-transition route (16E+1D) AP 37->15; over-budget click (61,81) from AP15: hero stops after 11 steps at (80,81), destination overwritten to (80,81), AP refreshes to 38 next turn without auto-continuing. Ordinary mode on same save: diagonal + 18-cell move debit 0 AP.",
+      "confirmed_divergence": "Internal 10/14 path cost is NOT AP: measured debits 14->1, 174->22, budget stop at internal 110 with AP15 (ratio ~7.3-7.9, rounding unresolved). Any cost==AP identity would be wrong.",
+      "fix": "No port change claimed for combat AP (measurement only, pinned in fixtures). Ordinary port routing does not charge AP. ff28 mode=1 budget semantics in the twin (find_path) already match the observed dest-overwrite behaviour.",
+      "independent_comparison": "Live AP readouts (actor+0x1504, HUD counter matched) + trajectories (runs live-run15/18). AI/enemy movement and mid-route obstacle replanning NOT captured: PARTIAL residue."
+    },
+    {
+      "name": "5 Door sklad mechanism",
+      "port_before": "PORT_ONLY _door_trigger_poll: walking onto TDSC open/close domains toggled the door.",
+      "original_observed": "Approach alone does not open (click beyond closed door: dest registered, hero stays at front). Click on door cell: hero steps to adjacent interaction cell (253,111 west / 257,114 east) and toggles. Native HUD-menu save inside warehouse (door open) -> fresh process resumes at (257,113) with door open; interact closes, interact reopens, walk-through works. Menu opens via SetFocus + scan-ESC-hold (VK/plain scan ESC did not).",
+      "confirmed_divergence": "Enter-domain auto-toggle is not the native mechanism.",
+      "fix": "_door_trigger_poll no longer toggles. walk_door: walk to nearest ring cell on actor's side, arrive, toggle. Terminal 'door <name>' verb. Viewer: ground click on door CG cell plans interact + toggles on arrival. Snapshot persistence unchanged (doors field).",
+      "independent_comparison": "Live runs 4/5/8/10/11/12 (approach/click/pass/save/resume/toggle-parity) + port test_door_scenario rewritten to interact semantics, green."
+    }
+  ],
+  "verification": {
+    "fixtures": "tests/test_native_l13_fixtures.py 10 tests OK (live L1_3 + combat controls).",
+    "targeted": "door_scenario, l13 census, placed_terminal (219) green after pin update (steps 375->234).",
+    "battery": "Full battery at final integration HEAD: TOTAL 2375 tests OK, 94 skipped, 0 failed (runs/test-battery/latest.log); --rerun-failed after triage: 18 tests OK, 0 files."
+  },
+  "residues": [
+    "PARTIAL (combat): AI/enemy movement algorithm and mid-route obstacle replanning not captured live; AP conversion formula unresolved (measured ranges only).",
+    "Terminal goal-set Dijkstra tie-breaking may differ from ff04 frontier ordering on multi-route ties; exact-cell goals use the twin. Endpoints/admission agree on fixtures.",
+    "MHDR incompleteness: 5 sampled occupied cells marked blocked (pinned); port detours there.",
+    "SEF-stamp occupancy is static per level (no moving NPCs in port); native occupancy is dynamic.",
+    "Viewer door-interact toggle-on-arrival has no Tk battery coverage (gated suites skip headless); logic shared with terminal walk_door toggle via _door_toggle."
+  ]
+}
