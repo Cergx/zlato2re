@@ -270,7 +270,7 @@
   "reach_cap_probe": {
     "result": "4 execution hits of 0x14021b10, all with ECX = the hero actor (0x104d0b50).",
     "correlation": "The hit timestamps (ms since boot 36235546, 36235609, 36235671, 36235734) fall inside the far-east command window of live-run24 (monotonic clock x1000: 36235043-36238669); both clocks count from boot. No hit falls in any other command window.",
-    "bound": "Clock correlation is inferred from shared since-boot epochs; the ECX identity (hero actor) is direct. A zero-hit window can never prove the cap never fires, but this window proves it does fire.",
+    "bound": "The 0x3d return can never cut the executed route ahead of AP exhaustion while the drain runs: the cap is 8*AP+8 world units and exhaustion needs 8*AP charge units, and one charge unit buys at most one world unit (per-tick step 5 for both), so the cap is always at least 8 units (1.6 ticks) later; the simulation also accumulates truncated steps, which only delays it further. With the drain off (runs 21-24) it does not truncate either.",
     "meaning": "The 8*AP+8 reach simulation DOES reach its limit on an ordinary hero command (the 15-cell far-east move at AP about 18: limit 152 against a route of about 150 world units). It returns 0x3d for the cost readout, yet the walk completed to (91,81), so the cap does not truncate execution in this case. The stop at AP 15 in run18 remains attributed to AP exhaustion/turn end (FUN_14017298 sets the target to the current cell)."
   },
   "live_run26": {
