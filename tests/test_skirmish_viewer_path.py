@@ -62,6 +62,10 @@ class SkirmishViewerPathTest(unittest.TestCase):
         # A double debit would leave 10 after one action and fail the
         # count; a lost second action fails it too.
         self.assertEqual(len(actions), 2)
+        # the native COMMIT target was the hero in 10/10 commits
+        # (target key 1, target_ptr = the hero row); the port's turn
+        # keeps that target for every execution
+        self.assertEqual({e['tgt'] for e in actions}, {'hero'})
         self.assertEqual(sk['state']['pools']['ilon'][1], 0)
         self.assertEqual((sk['round'], sk['current']), (2, 'hero'))
         # the third decision is the AP gate (10 < 15); in live-fields the

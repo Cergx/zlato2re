@@ -20,8 +20,9 @@ BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
 sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
 
 from pak_reader import Pak  # noqa: E402
-from sdb_text import XOR_KEY, walk_sdb, walk_sdb_auto  # noqa: E402
+from sdb_text import XOR_KEY, phrase_by_key, walk_sdb, walk_sdb_auto  # noqa: E402
 import ui_panel  # noqa: E402
+from save_reader import load_hero_tail, load_world  # noqa: E402
 
 #: Measured on Data/sdb.pak: 45 members, 21,518 records in total.
 EXPECTED_MEMBERS = 45
@@ -87,6 +88,36 @@ class TestSdbContentLayer(unittest.TestCase):
         self.assertEqual(len(names), 1848)
         self.assertEqual(tech[0], (0, 'BRL_1_01_1'))
         self.assertEqual(names[0], (0, 'Сложный каменный браслет'))
+
+    def test_dynamic_person_name_keys_identify_instances(self):
+        """name_id -> (technical, display) name, joined to the saved child.
+
+        The placed-child record's first preamble dword is the dynamic
+        lit-name key (save_reader.load_hero_tail). Key 49 is the slot1 save's
+        Evil_Ghost child and its display name is Илон; 46 is Zemfira. The
+        display name is NOT an identity: the loaded game shows 'Илон' for
+        L0.M14_Ghost_Guard too (runs/native-l13-diff-20261216 entity lists),
+        which has no dynamic-name entry at all - so the technical name, the
+        display name and the concrete instance must be kept apart.
+        """
+        tech = self.pak.read(r'sdb\persons\dynamictechnames.sdb')
+        lit = self.pak.read(r'sdb\persons\dynamiclitnames.sdb')
+        fixture = os.path.join(HERE, 'fixtures', 'skirmish',
+                               'ilon-turn-slot1.sav')
+        with open(fixture, 'rb') as f:
+            world = load_world(f.read())[1]
+        children = load_hero_tail(world).children
+        self.assertEqual(sorted(c.name_id for c in children), [46, 49])
+        for child in children:
+            # the save record's own technical name IS the table entry
+            self.assertEqual(phrase_by_key(tech, child.name_id), child.name)
+        by_key = {c.name_id: c for c in children}
+        self.assertEqual(phrase_by_key(lit, by_key[49].name_id), 'Илон')
+        self.assertEqual(phrase_by_key(lit, by_key[46].name_id), 'Земфира')
+        # negative control: the neighbouring key is a different person
+        self.assertEqual(phrase_by_key(lit, 48), 'Карно')
+        self.assertNotEqual(phrase_by_key(tech, 48), phrase_by_key(tech, 49))
+        self.assertIsNone(phrase_by_key(tech, 9999))
 
     def test_dialogue_phrases_are_plaintext(self):
         """The dialogue table feeds page text, so it must stay plaintext."""

@@ -171,6 +171,72 @@ class CombatSimTest(unittest.TestCase):
         self.assertEqual(refused[0]['refused'], 'out-of-range')
         self.assertEqual(refused[0]['dist'], 5)
 
+    def test_ai_turn_out_of_reach_refuses_and_never_fabricates_a_move(self):
+        # The AI turn has a target (the port's declared side mapping:
+        # Ilon -> hero) but no approach model. With the hero outside the
+        # weapon reach the turn refuses out-of-range and stops: no 'move'
+        # event, no AP debit, one attempt. The native ordinary-state
+        # ghost wanders (route dest) with no target; the approach step
+        # itself is not observed natively (no position samples).
+        from replay.ai_arm import octile_range_distance
+        sk = new_skirmish(positions={'hero': (0, 0), 'ilon': (20, 20)},
+                          weapon_range={'ilon': 1},
+                          pools={'ilon': [0, 20]}, weapon_cost={'ilon': 5},
+                          seed=1)
+        st = sk['state']
+        events = skirmish_end_turn(sk)
+        ilon = [e for e in events if e.get('src') == 'ilon']
+        self.assertEqual(len(ilon), 1)
+        self.assertEqual(ilon[0]['refused'], 'out-of-range')
+        self.assertEqual(ilon[0]['tgt'], 'hero')
+        self.assertEqual(ilon[0]['dist'], octile_range_distance(20, 20))
+        self.assertEqual([e for e in events if 'move' in e], [])
+        self.assertEqual(st['pools']['ilon'], [0, 20])
+        self.assertEqual(st['life']['hero'], 80)
+
+    def test_ai_turn_control_in_reach_executes(self):
+        # Control for the refusal above: same turn machinery, hero in
+        # reach -> the attack executes against the hero and debits the
+        # modeled cost.
+        sk = new_skirmish(positions={'hero': (0, 0), 'ilon': (1, 0)},
+                          weapon_range={'ilon': 5},
+                          pools={'ilon': [0, 20]}, weapon_cost={'ilon': 5},
+                          seed=1)
+        events = skirmish_end_turn(sk)
+        ilon = [e for e in events
+                if e.get('src') == 'ilon' and not e.get('refused')]
+        self.assertTrue(ilon)
+        self.assertEqual(ilon[0]['tgt'], 'hero')
+        # one debit per execution from the 20-AP pool, 5 each - never a
+        # double debit: the AP after each execution drops by exactly 5
+        self.assertEqual([e['ap_after'] for e in ilon], [15, 10, 5, 0])
+        self.assertEqual(sk['state']['pools']['ilon'], [0, 0])
+        # the pool is exhausted -> the AP gate ends the turn once
+        self.assertEqual([e.get('refused') for e in events
+                          if e.get('refused')], ['no-ap'])
+
+    def test_ai_target_is_the_declared_side_not_the_nearest_actor(self):
+        # Zemfira stands next to Ilon and the hero far away. The turn
+        # target is still the hero (the port's side mapping), so a
+        # coordinate approach alone can never be read as target choice.
+        sk = new_skirmish(include_zem=True,
+                          positions={'hero': (0, 0), 'ilon': (10, 10),
+                                     'zem': (11, 10)},
+                          weapon_range={'ilon': 100}, seed=1)
+        events = skirmish_end_turn(sk)
+        ilon = [e for e in events if e.get('src') == 'ilon']
+        self.assertTrue(ilon)
+        self.assertEqual({e['tgt'] for e in ilon}, {'hero'})
+
+    def test_ai_turn_no_action_against_a_dead_target(self):
+        # A hero created dead ends the battle before any AI turn runs:
+        # the pass is a no-op, nothing is executed against the corpse.
+        sk = new_skirmish(hero_life=0,
+                          positions={'hero': (0, 0), 'ilon': (1, 0)},
+                          weapon_range={'ilon': 5}, seed=1)
+        self.assertEqual(skirmish_end_turn(sk), [])
+
+
     def test_skirmish_zem_participation(self):
         # Party cycle: hero action, then end_turn runs Zemfira
         # once before Ilon; zem ammo from caller stacks only.
