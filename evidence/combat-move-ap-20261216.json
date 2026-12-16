@@ -7,7 +7,8 @@
     "static": "srv_p3 disposable Ghidra project runs/pctdec-20261214/disposable-srv_p3-project plus the full-disassembly artifact evidence/native-server-full-disassembly-20260916.txt; queries in runs/ap-budget-20261216/ (CreateAndDump FUN_14021754, FUN_14021060, FUN_14020444, FUN_14020260, FUN_1401b66c, FUN_140182c0, FUN_14017298, FUN_14020d88; FindDispRefs 0x614/0x618/0x62c/0x158/0x5b8; CallersOf 0x1400ff28/0x14020260/0x14021754/0x1401b66c)",
     "port": "replay/ground_movement.py (_select_segment = FUN_14020444 port), tests/test_ground_movement.py",
     "live_run19": "runs/native-l13-diff-20261216/live-run19 (2026-12-16, disposable slot1, read-only sampler; manifest keys keep the l13diff18_* labels because the injected sampling source was extended from run18). Repeated single-diagonal clicks alternating in place, then the far-east and over-budget controls.",
-    "live_run20": "runs/native-l13-diff-20261216/live-run20 (2026-12-16, disposable slot1, read-only sampler; labels l13diff18_*). Same diagonal sequence as run19 plus reads of actor +0x614 (accumulator), +0x618 (per-tick charge) and +0x158 (raw float bits) before and after every command."
+    "live_run20": "runs/native-l13-diff-20261216/live-run20 (2026-12-16, disposable slot1, read-only sampler; labels l13diff18_*). Same diagonal sequence as run19 plus reads of actor +0x614 (accumulator), +0x618 (per-tick charge) and +0x158 (raw float bits) before and after every command.",
+    "live_run21": "runs/native-l13-diff-20261216/live-run21 (2026-12-16, disposable slot1, read-only sampler with a concurrent 8 ms transition log of +0x1504, +0x614, +0x618 during each command; labels l13diff18_*)"
   },
   "model": {
     "command_path": "Server host dispatcher FUN_140294a0: the case at 140296e0 resolves the party actor, requires (+0x14 & 0x3e) == 2 and +0x150 == 0, sets the movement target (FUN_14021754), formats the returned number into message 0xbf (%d, FUN_1401c714), then tails out. FUN_14021754 stores the requested cell at +0x598/+0x59c and +0x60c/+0x610, sets +0x5b0/+0x5b4 = current cell and plans the full route with FUN_14010d38.",
@@ -66,7 +67,9 @@
       "per-step charge 10 cardinal / 15 diagonal at +0x618 = 5 (acc and AP deltas across 7 commands)",
       "remainder carried between commands (acc stays 0..7 modulo 8 after each drain)",
       "turn end clears the accumulator and the next turn start restores AP to max",
-      "ordinary-mode movement has zero AP debit (primary observation)"
+      "ordinary-mode movement has zero AP debit (primary observation)",
+      "the drain runs per charge while the far-east walk is active and does not run during the 34-step walk (AP constant at 38, acc 0 -> 315)",
+      "two charge events per cardinal cell and three per diagonal cell (charge 5)"
     ],
     "INFERRED": [
       "the world vtable +0x14 gate is the combat-mode gate (predicate unresolved)",
@@ -76,13 +79,12 @@
       "constant AP per path-cost unit (10/14 or uniform 10) - the live charges follow tick counts, not path cost"
     ],
     "PARTIAL": [
-      "drain timing inside a long walk; +0x618 initializer"
+      "the gate selecting when the drain runs during a walk; +0x618 initializer"
     ]
   },
   "missing_observations": [
-    "A per-frame log of +0x614, +0x618 and +0x1504 during the 34-step walk (the drain seems not to run every frame while the route is executing) - e.g. a CastWatch data watchpoint on +0x614 logging EIP and the value at each hit.",
-    "The writer/initializer of +0x618 = 5 (static: it is not the +0x158 assignment in this session).",
-    "A HWBP on FUN_14021754 return 0x3d to see whether the reach cap ever fires in an ordinary command."
+    "The predicate that enables the per-charge drain during a walk - a static read of the FUN_1401b504/FUN_1401b560 gate plus a HWBP on FUN_1401b66c during both walks.",
+    "The writer/initializer of +0x618 = 5 (a data watchpoint on +0x618 at load time names the EIP)."
   ],
   "preregistered_predictions": [
     "Per-tick charging: a diagonal step takes more ticks than a cardinal step of the same cell distance (smaller velocity magnitude), so equal-length diagonal and cardinal moves debit AP in the ratio of their tick counts, not their path costs.",
@@ -221,6 +223,25 @@
     "open": [
       "the source/initializer of +0x618 = 5 (the +0x158 read is 0.0)",
       "when the drain runs during a long walk: the 34-step command left acc at 340 with AP unchanged before the next read, while per-command drains were exact for the short commands"
+    ]
+  },
+  "live_run21": {
+    "observations": [
+      "Every accumulator transition read exactly +5 per event while +0x618 = 5 and +0x158 = 0.0 (raw bits 0) for the whole session.",
+      "A diagonal cell takes 3 charge events (e.g. 0->5->drain(AP 37, acc 2)->7; total 15, remainder 7).",
+      "A cardinal cell takes 2 charge events; the 34-step walk logged 63 charge events with the accumulator ending at 315.",
+      "During the 15-step far-east walk the drain ran on every charge: AP fell 18 -> 0 monotonically (acc cycling 5,2,7,4,1,6,3,0,...).",
+      "During the 34-step walk AP stayed exactly 38 while the accumulator grew from 0 to 315: the drain did not run, yet the executor moved the hero.",
+      "After the far-east walk the turn ended and the next turn start set AP 38 and acc 0 (timeline entry at t 34065.4767)."
+    ],
+    "model": {
+      "charge": "one +5 event per movement tick (the +0x614 += +0x618 site), 2 ticks per cardinal cell and 3 per diagonal cell at the captured speed",
+      "drain": "AP := max(AP - (acc >> 3), 0), acc &= 7, executed per charge only while the actor refresh runs",
+      "consistency": "all short-command AP readouts follow from the charge/drain pair; the 34-step walk shows the executor and the drain can be decoupled"
+    },
+    "open": [
+      "the gate that decides whether the drain runs during a walk (correlates with turn activity, not bound statically)",
+      "the initializer of +0x618 = 5 (static assignment from +0x158 is not the live source in this session)"
     ]
   }
 }
