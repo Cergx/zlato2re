@@ -29,8 +29,7 @@ for path in (ROOT, os.path.join(ROOT, 'replay')):
         sys.path.insert(0, path)
 
 from door_layer import DoorLayer  # noqa: E402
-from placed_session import PlacedSessionRefused  # noqa: E402
-from placed_terminal import PlacedTerminalSession  # noqa: E402
+from placed_terminal import PlacedTerminalSession, _centre_line_cells  # noqa: E402
 from pathfind import find_path_to_dest  # noqa: E402
 from los import los_clear  # noqa: E402
 
@@ -61,16 +60,11 @@ RECOMPUTE_DOOR_STATE = {
     ('run11', 'door-click-open'): 'open',
     ('run11', 'pass-inside-again'): 'open',
 }
-# Stored port entries that no current production call reproduces. Pinned
-# with their measured reason so they cannot silently grow: same-cell
-# plans take an early return (stored was a direct find_path_to_dest call),
-# and three routes differ in equal-cost choice or step count from the
-# stored call shape (the native side of those controls still agrees).
+# Stored port entries that no current search call reproduces. Pinned with
+# their measured reason so they cannot silently grow: three routes differ
+# in equal-cost choice or step count from the stored call shape (the
+# native side of those controls still agrees).
 RECOMPUTE_BOUNDARIES = {
-    ('run2', 'door-trek-247-97'):
-        'start==dest: exact planner returns the start cell early',
-    ('run4', 'door-front-direct2'):
-        'start==dest: exact planner returns the start cell early',
     ('run2', 'corner-trek-267-88'):
         'stored route differs from current equal-cost choice',
     ('run2', 'corner-trek-257-89'):
@@ -112,31 +106,65 @@ class NativeL13FixturesTest(unittest.TestCase):
         cls.session.walk_enable()
 
     def _recompute(self, control, door_open):
-        """Current production plan for one stored control's inputs."""
+        """Current A* search seed for one stored control's inputs.
+
+        The stored port snapshot recorded the raw route cells in
+        execution order (the dest-first search list reversed) with
+        port_steps = len(cells) - 1. Route execution now follows the
+        smoothed centre line (pinned in
+        test_native_trajectory_within_one_cell_of_centre_line), so this
+        comparison keeps the stored snapshot bound to the unchanged
+        search output instead of the changed executor.
+        """
         session = self.session
         layer = session.walk_scene.door_layer
         layer.set_state('door_sklad', 1 if door_open else 0)
         walker = session.walker
         walker.x = control['start'][0] * 12 + 6
         walker.y = control['start'][1] * 9 + 4
+        w, h = session._native_dims()
+        occ_dict, _stamps = session._walk_occ()
+        occ = [-1] * (w * h)
+        for (x, y), sid in occ_dict.items():
+            if 0 <= x < w and 0 <= y < h:
+                occ[y * w + x] = sid
+        admitted = session._native_first_occupant(
+            tuple(control['dest']), occ_dict)
+        if admitted is None:
+            admitted = -1
+
+        def collision(cx, cy):
+            return walker.blocked(cx * 12 + 6, cy * 9 + 4)
+
         try:
-            plan = session._walk_plan_goal_exact(
-                tuple(control['dest']), 'recompute', None, walker.x, walker.y)
-        except PlacedSessionRefused:
+            found, _smoothed, raw = find_path_to_dest(
+                w, h, occ, collision, w, h, tuple(control['start']),
+                tuple(control['dest']), list(session._FOOTPRINT_3X3),
+                blocked_id=admitted, los=lambda a, b: True)
+        finally:
+            layer.set_state('door_sklad', 0)
+        if not found:
             return False, [], 0
-        cells = [[plan['source'][0] // 12, plan['source'][1] // 9]]
-        for dx, dy, count in plan['runs']:
-            for _ in range(count):
-                cells.append([cells[-1][0] + dx, cells[-1][1] + dy])
-        return True, cells, plan['steps']
+        cells = [list(c) for c in reversed(raw)]
+        return True, cells, len(cells) - 1
 
     def _route_shapes(self, control):
-        """Current raw route vs the LOS-smoothed route the twin also returns.
+        """Independent models of one native control's executed route.
 
-        The placed terminal discards the smoothed list (los is not bound
-        there); this measures whether the sampled native trajectory is
-        better explained by the raw cells or by the smoothed waypoints
-        actually interpolated cell by cell.
+        Returns (raw_exec, smooth_unroll, production_cells), all cell
+        sequences in execution order from start to dest:
+          raw_exec        - the A* cell path. find_path_to_dest returns it
+                            dest-first (back-walk), so it is reversed;
+          smooth_unroll   - the returned LOS waypoint list, which EXCLUDES
+                            the start and INCLUDES the endpoint, unrolled
+                            polyline-wise with _centre_line_cells (the
+                            native executor's centre-to-centre cell trace);
+          production_cells- the same expansion of the production exact
+                            plan's runs.
+        The earlier version started at smoothed[0] (dropping start ->
+        first waypoint), re-appended dest, and stepped sign(dx), sign(dy)
+        per step (exhausting the short axis first). Both defects are
+        retracted in evidence/routing-smoothing-recheck-20261216.json.
         """
         session = self.session
         layer = session.walk_scene.door_layer
@@ -171,19 +199,26 @@ class NativeL13FixturesTest(unittest.TestCase):
                 w, h, occ, collision, w, h, tuple(control['start']),
                 tuple(control['dest']), footprint, blocked_id=admitted,
                 los=los)
+            if not found:
+                return None
+            start_cell = tuple(control['start'])
+            dest_cell = tuple(control['dest'])
+            raw_exec = list(reversed([tuple(c) for c in raw]))
+            smooth_unroll = [start_cell]
+            for waypoint in smoothed:
+                smooth_unroll.extend(
+                    _centre_line_cells(smooth_unroll[-1], tuple(waypoint)))
+            self.assertEqual(smooth_unroll[-1], dest_cell)
+            plan = session._walk_plan_goal_exact(
+                dest_cell, 'model', None, walker.x, walker.y)
+            production = [start_cell]
+            for dx, dy, count in plan['runs']:
+                for _ in range(count):
+                    production.append(
+                        (production[-1][0] + dx, production[-1][1] + dy))
+            return raw_exec, smooth_unroll, production
         finally:
             layer.set_state('door_sklad', 0)
-        if not found:
-            return None
-        executed = [tuple(smoothed[0])]
-        for a, b in zip(list(smoothed) + [tuple(control['dest'])],
-                        list(smoothed)[1:] + [tuple(control['dest'])]):
-            cx, cy = a
-            while (cx, cy) != b:
-                cx += max(-1, min(1, b[0] - cx))
-                cy += max(-1, min(1, b[1] - cy))
-                executed.append((cx, cy))
-        return {tuple(c) for c in raw}, set(executed), len(smoothed)
 
     def test_stored_port_results_recomputed_by_current_planner(self):
         # Native observations stay the independent reference; the port
@@ -385,13 +420,15 @@ class NativeL13FixturesTest(unittest.TestCase):
         self.assertEqual(over['ap_before'], 15)
         self.assertEqual(over['ap_after_refresh'], 38)
 
-    def test_native_trajectory_follows_raw_not_smoothed_route(self):
-        # The placed terminal passes los=lambda a,b: True and executes the
-        # raw cells. That is not a claim that the native engine never
-        # smooths: it is the measured bound. Sampling at 50-60 ms cannot
-        # prove trajectory equality, so compare set membership of the
-        # sampled cells against both candidate shapes.
-        raw_total = smooth_total = native_total = 0
+    def test_native_trajectory_within_one_cell_of_centre_line(self):
+        # Native observation bound: every sampled cell of every comparable
+        # control lies at most one cell (king metric) from the centre-line
+        # unroll of the planner's smoothed waypoints, and the production
+        # exact plan executes exactly that unroll. This pins an upper
+        # bound, not a winner between hypotheses: a better waypoint set can
+        # only reduce the distance. Aggregates (smoothed 402/532 exactly
+        # on, 130 at distance 1; raw 233/532 on, up to 4 away) are recorded
+        # in evidence/routing-smoothing-recheck-20261216.json, not pinned.
         compared = 0
         for control in self.controls:
             traj = [tuple(t) for t in (control['native_trajectory'] or [])]
@@ -400,24 +437,16 @@ class NativeL13FixturesTest(unittest.TestCase):
             shapes = self._route_shapes(control)
             if shapes is None:
                 continue
-            raw, executed, _waypoints = shapes
-            raw_hits = sum(1 for cell in traj if cell in raw)
-            smooth_hits = sum(1 for cell in traj if cell in executed)
+            _raw, smooth_unroll, production = shapes
             key = (control['run'], control['label'])
-            self.assertGreaterEqual(raw_hits, smooth_hits, key)
-            if raw_hits == len(traj):
-                # Fully covered by the raw route: the smoothed shape must
-                # still fail to explain the observed samples.
-                self.assertLess(smooth_hits, len(traj), key)
-            raw_total += raw_hits
-            smooth_total += smooth_hits
-            native_total += len(traj)
+            self.assertEqual(production, smooth_unroll, key)
+            for cell in traj:
+                distance = min(
+                    max(abs(c[0] - cell[0]), abs(c[1] - cell[1]))
+                    for c in smooth_unroll)
+                self.assertLessEqual(distance, 1, (key, cell))
             compared += 1
         self.assertGreaterEqual(compared, 15)
-        # Aggregate pin (2026-12-16): raw explains every discriminating
-        # control better; totals keep a regression from drifting silently.
-        self.assertEqual((raw_total, smooth_total, native_total),
-                         (233, 116, 532))
 
     def test_run1_post_dialogue_controls_excluded(self):
         blocked = [c for c in self.controls if self._dialogue_blocked(c)]

@@ -314,7 +314,8 @@ FLOORS = {
     'test_door_scenario.py': 2,  # door_sklad trigger+route scenario + doors snapshot (2026-12-16)
     'test_door_persistence_e2e.py': 1,  # ordinary CLI save/resume door scenario across processes (2026-12-16)
     'test_l13_route_census.py': 5,  # L1_3 route differential census (2026-12-16)
-    'test_native_l13_fixtures.py': 11,  # live L1_3 route/door/combat fixtures + current-planner recompute (2026-12-16)
+    'test_native_l13_fixtures.py': 12,  # live L1_3 route/door/combat fixtures + current-planner recompute (2026-12-16)
+    'test_route_execution_model.py': 2,  # centre-line unroll contract + native executor trace cross-check (2026-12-16)
     'test_viewer_ground_lattice.py': 1,  # native (12,9) ground-click regression via the real Tk handler (2026-12-16)
     'test_tile_grid.py': 7,  # +2 MHDR static-bit RL5 fixture + CGRP exact (2026-12-15)
     'test_weapon_ammo.py': 5,

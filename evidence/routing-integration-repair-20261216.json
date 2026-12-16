@@ -28,12 +28,10 @@
       "independent_comparison": "1 test OK. phase1 walker doors {'door_sklad': 1}; phase2 doors omitted (initial state)."
     },
     {
-      "name": "4 Route smoothing bounds",
-      "port_before": "_walk_plan_goal_exact passed los=lambda a,b: True, discarded the smoothed list and executed raw cells, without a recorded basis.",
-      "original_observed": "With always-true LOS _smooth collapses to [start]. With the restored native LOS (los_clear, the FUN_14014d70 port) the smoothed waypoint route explains sampled native L1_3 cells far worse than the raw route: raw_hits >= smooth_hits on every compared control (both door states 420 vs 209 of 901 samples; single attributed state 233 vs 116 of 532).",
-      "confirmed_divergence": "No independent native observation establishes smoothing for these routes; the raw route is the measured bound. Sampling at 50-60 ms cannot prove trajectory equality either way.",
-      "fix": "Keep raw execution; document the bound in the _walk_plan_goal_exact docstring and pin it with test_native_trajectory_follows_raw_not_smoothed_route (per-control raw_hits >= smooth_hits; fully raw-covered controls must still fail the smoothed shape; aggregate totals pinned).",
-      "independent_comparison": "Endpoint agreement is never claimed as trajectory agreement; the test's comment and the evidence state that the native engine may still smooth and that samples are incomplete."
+      "name": "4 Route smoothing bounds - RETRACTED 2026-12-16",
+      "status": "RETRACTED",
+      "superseded_by": "evidence/routing-smoothing-recheck-20261216.json",
+      "reason": "The comparison dropped the start->first-waypoint segment, re-appended the endpoint, and interpolated short-axis-first instead of along the centre line. With the corrected models the smoothed executor trace explains 494 of 532 native samples (raw 233 of 532, never better on any control). No claim from this entry is authoritative."
     },
     {
       "name": "5 Terminal/Viewer door consistency",

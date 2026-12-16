@@ -216,6 +216,26 @@ WALK_EDGE_DESTINATIONS = {
 }
 
 
+def _centre_line_cells(a, b):
+    """Cells crossed from the centre of cell a to the centre of cell b.
+
+    The native executor moves in fractional world coordinates along
+    the straight ray between waypoint centres (constant normalized
+    direction, retarget at the next centre: FUN_14020444 port in
+    ground_movement._select_segment), so the crossed cell on each
+    axis is floor(t * delta + 0.5). Sampling at n = max(|dx|, |dy|)
+    steps catches every boundary crossing (a crossing needs a full
+    sample interval), giving x0 + floor(j * dx / n + 0.5) in integer
+    arithmetic for both signs.
+    """
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    n = max(abs(dx), abs(dy))
+    if not n:
+        return []
+    return [(a[0] + (2 * j * dx + n) // (2 * n),
+             a[1] + (2 * j * dy + n) // (2 * n)) for j in range(1, n + 1)]
+
+
 def walk_target_supported(source_level, script_name, target_level):
     target = str(target_level).casefold()
     return (target in WALK_DESTINATIONS
@@ -4706,15 +4726,22 @@ class PlacedTerminalSession(PlacedSession):
         """Exact-destination plan via the restored native search twin
         (pathfind.find_path_to_dest, FUN_14010d38 port): MHDR+door
         collision, SEF 3x3 occupancy, dest-footprint occupant admitted
-        (pair+0x20 rule). Execution follows the raw route cells: the
-        native LOS predicate is not bound here (los always true collapses
-        _smooth to the start point), and the sampled L1_3 native
-        trajectories are explained by the raw cells, not by the smoothed
-        waypoints (test_native_l13_fixtures.
-        test_native_trajectory_follows_raw_not_smoothed_route). Sampling
-        cannot prove full trajectory equality; endpoint agreement alone
-        is never claimed as trajectory agreement."""
+        (pair+0x20 rule). The native LOS predicate (los.los_clear,
+        FUN_14014d70 port) is bound, so the twin returns the smoothed
+        waypoint list the native planner hands to the executor.
+        Execution follows those waypoints unrolled to cells with
+        _centre_line_cells, the cell trace of the native fractional
+        executor (constant normalized direction, retarget at waypoint
+        centres: ground_movement._select_segment, FUN_14020444 port).
+        Evidence: on the 28 native L1_3 movement controls every sampled
+        cell is at most one cell from this centre line, versus up to
+        four from the raw A* cells, and the raw route never wins on
+        aggregate coverage (evidence/routing-smoothing-recheck-20261216.json).
+        Sampling at 50-60 ms cannot prove full trajectory equality;
+        endpoint agreement alone is never claimed as trajectory
+        agreement."""
         from pathfind import find_path_to_dest
+        from los import los_clear
         start = (sx, sy)
         start_cell = (sx // 12, sy // 9)
         if start_cell == dest_cell:
@@ -4734,22 +4761,39 @@ class PlacedTerminalSession(PlacedSession):
         def _collision(cx, cy):
             return self.walker.blocked(cx * 12 + 6, cy * 9 + 4)
 
-        found, _sm, raw = find_path_to_dest(
+        def _los(a, b):
+            return a == b or los_clear(
+                a, b, width=w, height=h, pass_grid=occ,
+                collision=_collision, mgr_w=w, mgr_h=h,
+                footprint=list(self._FOOTPRINT_3X3), blocked_id=admitted)
+
+        found, smoothed, _raw = find_path_to_dest(
             w, h, occ, _collision, w, h, start_cell, dest_cell,
-            list(self._FOOTPRINT_3X3), blocked_id=admitted,
-            los=lambda a, b: True)
+            list(self._FOOTPRINT_3X3), blocked_id=admitted, los=_los)
         if not found:
             raise PlacedSessionRefused(
                 'no native route to %s under current collision/occupancy'
                 % label)
-        cells = list(reversed(raw))
-        parent = {cells[i + 1]: cells[i] for i in range(len(cells) - 1)}
-        parent[start_cell] = None
-        runs, endpoint, nsteps = self._native_runs(
-            start_cell, dest_cell, parent, sx, sy)
+        cells = [start_cell]
+        for waypoint in smoothed:
+            cells.extend(_centre_line_cells(cells[-1], tuple(waypoint)))
+        if cells[-1] != dest_cell:
+            raise PlacedSessionRefused(
+                'smoothed native route ends at %s, not the requested %s'
+                % (cells[-1], dest_cell))
+        runs = []
+        for a, b in zip(cells, cells[1:]):
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            if runs and runs[-1][0] == dx and runs[-1][1] == dy:
+                runs[-1][2] += 1
+            else:
+                runs.append([dx, dy, 1])
+        endpoint = (sx + (dest_cell[0] - start_cell[0]) * 12,
+                    sy + (dest_cell[1] - start_cell[1]) * 9)
         return {'level': self.level, 'source': start,
                 'speaker': label, 'packaged': packaged,
-                'endpoint': endpoint, 'steps': nsteps, 'runs': runs}
+                'endpoint': endpoint, 'steps': len(cells) - 1,
+                'runs': runs}
 
     def _walk_plan_goal(self, goal, label, packaged, admitted_id=None,
                         exact_cell=None):
