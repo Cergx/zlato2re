@@ -6,7 +6,7 @@ import unittest
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(_ROOT, 'replay'))
-from ground_movement import Entity, GroundMovement
+from ground_movement import Entity, GroundMovement, drain_ap, reach_limit
 from ground_routes import NativeRouteWorld, UnsupportedRoute
 
 
@@ -1124,6 +1124,30 @@ class TestGroundMovement(unittest.TestCase):
         self.assertFalse(movement.moving)
         self.assertEqual(movement.destination, retry_target)
         self.assertEqual(movement.current_cell, retry_target)
+
+class TestMoveApBudget(unittest.TestCase):
+    """AP reach limit and drain (FUN_14021754 / FUN_1401b66c)."""
+
+    def test_reach_limit_is_eight_ap_plus_eight(self):
+        # asm 140217a6: leal 0x8(,%eax,8) with a nonzero budget flag;
+        # the 500 default otherwise.
+        self.assertEqual(reach_limit(15), 128)
+        self.assertEqual(reach_limit(38), 312)
+        self.assertEqual(reach_limit(0), 8)
+        self.assertEqual(reach_limit(15, budgeted=False), 500)
+
+    def test_drain_carries_remainder_between_commands(self):
+        # live-run18 AP readouts: a diagonal took 38 -> 37, then a
+        # 16-cardinal + 1-diagonal route took 37 -> 15.
+        ap, acc, debit = drain_ap(38, 14)
+        self.assertEqual((ap, acc, debit), (37, 6, 1))
+        ap, acc, debit = drain_ap(ap, acc + 174)
+        self.assertEqual((ap, acc, debit), (15, 4, 22))
+
+    def test_drain_clamps_at_zero_and_keeps_remainder(self):
+        self.assertEqual(drain_ap(3, 44), (0, 4, 5))
+        self.assertEqual(drain_ap(0, 7), (0, 7, 0))
+
 
 if __name__ == '__main__':
     unittest.main()

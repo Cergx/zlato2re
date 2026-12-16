@@ -1,0 +1,65 @@
+{
+  "title": "Combat move AP: pre-move reach limit, path-cost accumulator and drain; combat vs ordinary layers",
+  "date": "2026-12-16",
+  "starting_head": "60c8ff2f00 (checked later at 23f25c285c)",
+  "sources": {
+    "primary_observations": "runs/native-l13-diff-20261216/live-run15 and live-run18 runtime-observation.json (verified from the files: combat-diagonal AP 38->37; combat-far-east 17 transitions AP 37->15; run18 combat-over-budget target (61,81) from (91,81) at AP 15 -> 11 west steps to (80,81), dest field (80,81), AP later 38; ordinary mode on the same save: 0 AP debit)",
+    "static": "srv_p3 disposable Ghidra project runs/pctdec-20261214/disposable-srv_p3-project plus the full-disassembly artifact evidence/native-server-full-disassembly-20260916.txt; queries in runs/ap-budget-20261216/ (CreateAndDump FUN_14021754, FUN_14021060, FUN_14020444, FUN_14020260, FUN_1401b66c, FUN_140182c0, FUN_14017298, FUN_14020d88; FindDispRefs 0x614/0x618/0x62c/0x158/0x5b8; CallersOf 0x1400ff28/0x14020260/0x14021754/0x1401b66c)",
+    "port": "replay/ground_movement.py (_select_segment = FUN_14020444 port), tests/test_ground_movement.py"
+  },
+  "model": {
+    "command_path": "Server host dispatcher FUN_140294a0: the case at 140296e0 resolves the party actor, requires (+0x14 & 0x3e) == 2 and +0x150 == 0, sets the movement target (FUN_14021754), formats the returned number into message 0xbf (%d, FUN_1401c714), then tails out. FUN_14021754 stores the requested cell at +0x598/+0x59c and +0x60c/+0x610, sets +0x5b0/+0x5b4 = current cell and plans the full route with FUN_14010d38.",
+    "search_budget": "None on the hero move: FUN_14010d38 is the unbudgeted 8-directional twin. The budgeted search FUN_1400ff28 has exactly two callers (CallersOf): FUN_140198d8 (AI nearest-enemy move, budget 300) and FUN_14019acc (AI move gate, budget 400). FUN_14021754 takes no search budget.",
+    "reach_limit": "FUN_14021754 prologue, asm 14021793-140217ad: stack limit = 500 by default; if the 4th argument is nonzero (the dispatcher pushes 1 at 14029714) limit = 8*AP+8 (leal 0x8(,%eax,8)). The function then simulates the planned route segment by segment with the weighted per-tick velocity (same f32 direction/speed as FUN_14020444), truncating the running distance per tick (fistpl with RC=truncate, 14021ae6-14021afc), ending a segment when both axis distances to the truncated stop round to <= 3. If the running distance reaches the limit it writes +0x5a0 = 0x3d and returns 0x3d (14021b10); otherwise it returns distance>>3.",
+    "ap_write": "FUN_14020260 (movement tick publish, callers FUN_14021060 x2): +0x614 += +0x618. FUN_14020444 (asm 1402079b): +0x618 = ROUND(+0x158) when world vtable +0x14 returns nonzero. FUN_1401b66c (called from FUN_1401b504 and FUN_1401b560, the per-frame refresh paths): debit = +0x614 >> 3; AP = max(AP - debit, 0); +0x614 -= debit*8 (remainder 0..7 kept). FUN_140182c0 (turn start): +0x614 = 0, +0x698 = 0, AP = max(FUN_1400c458(world, actor key, 0), 0). FUN_14017298 (turn end, invoked when AP < 1): +0x694 = 0, queue reset, if +0x5a8 != 0 then AP = 0, +0x60c/+0x610 = +0x604/+0x608 (target := current cell), stop, schedule next action; AP is recomputed to max at the next turn start.",
+    "units": "Three different quantities: (a) search cost g in 10 (cardinal) / 14 (diagonal) units - used only by the A*; (b) world distance in pixels - used only by the pre-move reach limit; (c) per-step cost +0x158 -> +0x618 -> accumulator +0x614 -> AP in units of 8 cost per AP. The 174/22 ratio is (174+6)/8, not a formula."
+  },
+  "table": [
+    {
+      "input": "one diagonal step in combat, AP 38, accumulator 0",
+      "prediction": "AP 37 (debit 1) for both 14 and 10 step cost",
+      "original": "AP 37",
+      "divergence": "none in AP; the accumulator is not observed, so the step cost is not discriminated"
+    },
+    {
+      "input": "17 transitions (16 cardinal + 1 diagonal), AP 37, accumulator 6 after the diagonal",
+      "prediction": "AP 15 (debit 22) for cost 174 (rem 4) and for a uniform-10 176 (rem 6)",
+      "original": "AP 15",
+      "divergence": "none; both step-cost models fit, so this route does not discriminate them"
+    },
+    {
+      "input": "over-budget click at AP 15 from (91,81) to (61,81)",
+      "prediction": "reach limit 8*15+8 = 128 world units ~ 10.7 cells -> partial execution, end in cell 80 if the route is straight; the port-side truncating reconstruction on a straight west line gives (78,81) because the per-tick truncation lags the true distance",
+      "original": "11 west steps, settled (80,81), dest field (80,81), AP later 38",
+      "divergence": "the stop cell 80 is consistent with the 128-unit cap (128/12 = 10.67 cells from 91) but not with the truncating accumulator reconstruction (78); the native route shape at these coordinates is not reproduced by the port planner (no route (91,81)->(75,81) in the port's L1_3 session), so the discrepancy is not localized. The dest field (80,81) equals the stop cell and AP 38 is a turn-start recompute after AP reached 0."
+    },
+    {
+      "input": "ordinary-mode movement on the same save (diagonal + 18 cells)",
+      "prediction": "the shared executor would feed +0x614 and drain AP unless gated",
+      "original": "0 AP debit",
+      "divergence": "the only step-cost feed is the +0x618 assignment gated by world vtable +0x14; the predicate's identity is unresolved (INFERRED combat gate), and the ordinary zero debit is a primary observation"
+    }
+  ],
+  "combat_vs_ordinary": {
+    "shared": "8-directional A* FUN_14010d38, executor FUN_14021060 with segment selection FUN_14020444 and step publish FUN_14020260, weighted velocity, LOS/occupancy, door layer.",
+    "combat_only": "turn AP system (max recompute FUN_140182c0, turn end FUN_14017298), step-cost accumulator and drain (FUN_1401b66c), pre-move reach limit 8*AP+8 on the player command, and the AI move gate FUN_14019acc (AP > 3 else AP = 0).",
+    "refusal_vs_partial": "FUN_140217c0 world-gate failure or FUN_14010d38 failure returns -1 (full refusal, destination unchanged); a reach-limit hit returns 0x3d after the target was stored (accepted command, partial execution). The over-budget case was partial execution, not a refusal."
+  },
+  "confidence": {
+    "PROVEN_STATIC": ["reach limit 8*AP+8 / 500 default", "drain AP -= +0x614>>3 with remainder", "turn-start clear and AP recompute", "turn-end target := current", "+0x614 += +0x618 per published step", "no search budget on the hero move (two ff28 callers are AI)"],
+    "PROVEN_ARITHMETIC": "the two AP readouts are reproduced exactly by the 8-unit accumulator with carried remainder",
+    "INFERRED": ["step cost 10/14 (sum fits, not discriminated by the observations; +0x158 provenance unresolved)", "the world vtable +0x14 gate is the combat-mode gate"],
+    "PARTIAL": ["the execution-time stop chain (reach limit enforcement vs AP exhaustion)", "which drain tick count applies during a multi-step frame"]
+  },
+  "missing_observations": [
+    "A per-frame sampler of +0x1504, +0x614, +0x618, +0x5b8/+0x60c and the route index during one over-budget walk (intermediate AP records).",
+    "A repeated-diagonal route from a fresh turn: 8 diagonals from AP 38, accumulator 0 predict AP 24 if the step cost is 14 and AP 28 if it is 10 (reach limit 312 is far beyond 8*15 px, so the reach cap does not interfere).",
+    "A breakpoint (HWBP) on FUN_14021754's 0x3d return and on FUN_14017298 during the same walk to bind the stop chain."
+  ],
+  "preregistered_predictions": [
+    "8 consecutive diagonals on open ground in combat: AP 24 under 14/step, AP 28 under uniform 10.",
+    "One long command vs the same path split in two from the same state: equal total AP (the accumulator is turn-scoped and carries), but each command's reach limit is recomputed from its own AP, so the split command can stop earlier.",
+    "A target exactly at the reach boundary (world distance 8*AP+8 from the start centre) executes fully; one cell further is cut at the boundary cell.",
+    "Ordinary mode: no AP change for any move."
+  ]
+}

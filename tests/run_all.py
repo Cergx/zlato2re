@@ -88,7 +88,7 @@ FLOORS = {
     'test_native_kotar_acceptance.py': 11,
     'test_interactive_session.py': 2,
     'test_native_burst_input.py': 4,
-    'test_ground_movement.py': 32,
+    'test_ground_movement.py': 35,
     'test_l13_movement.py': 12,
     'test_tdsc.py': 7,
     'test_sdsc.py': 3,

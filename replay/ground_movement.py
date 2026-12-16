@@ -12,6 +12,37 @@ from pathlib import Path
 from ground_routes import NativeRouteWorld, UnsupportedRoute, _float32
 
 CELL_SIZE = (12, 9)
+REACH_UNIT = 8
+
+
+def _round_half_away(value):
+    """1400619C: nearest integer, halves away from zero."""
+    return int(math.floor(value + 0.5) if value >= 0 else math.ceil(value - 0.5))
+
+
+def reach_limit(ap, budgeted=True):
+    """Pre-move reach limit in world-distance units (FUN_14021754).
+
+    The command-time simulation walks the planned route with the native
+    velocity and a truncated running distance. When the distance reaches
+    this limit it returns 0x3d and the move is cut. Assembly 140217a6:
+    leal 0x8(,%eax,8) = 8*AP+8 when the caller passes a nonzero budget
+    flag; the default is 500. This is a world-distance cap, separate
+    from the path-cost AP accumulator.
+    """
+    return REACH_UNIT * ap + REACH_UNIT if budgeted else 500
+
+
+def drain_ap(ap, accumulator):
+    """One native AP drain (FUN_1401b66c, called from the actor tick).
+
+    The movement accumulator (+0x614) is fed by each executed step's
+    path cost (+0x618, assigned in FUN_14020444); the tick debits
+    accumulator>>3 from AP, clamps at zero and keeps the low three bits
+    for the next drain. Returns (ap, accumulator, debit).
+    """
+    debit = accumulator >> 3
+    return max(ap - debit, 0), accumulator - debit * 8, debit
 
 
 def load_scenario():
