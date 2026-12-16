@@ -268,7 +268,7 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertIn(member, output)
         self.assertIn(
             'Arrived: speaker=L10_2_1.P251_King source=1830,2740 '
-            'endpoint=1746,1084 steps=617', output)
+            'endpoint=1746,1084 steps=371', output)  # native 8-dir (was 617 cardinal)
         self.assertIn('Page 13482 (L10_2_1.P251_King)', output)
         self.assertIn('Replies: 13483, 13484', output)
         self.assertIn('Choice 2 -> reply 13484.', output)
@@ -1345,7 +1345,7 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertNotIn('Refused:', output)
         self.assertIn(
             'Exit goal reached: script=tg_exit_L21_2.scr stored=[393, 1642] '
-            'cell=[33, 182] endpoint=414,1651 steps=834 mask=hit', output)
+            'cell=[33, 182] endpoint=414,1651 steps=521 mask=hit', output)  # native 8-dir
         self.assertIn(
             'Exit handoff: L21_2 entry=L21_2_e_L10_2_1 x=325 y=322 direction=0',
             output)
@@ -1399,11 +1399,11 @@ class TestPalaceWalk(unittest.TestCase):
         output = run.stdout
         self.assertNotIn('Refused:', output)
         for line in (
-                'endpoint=414,1651 steps=834 mask=hit',
+                'endpoint=414,1651 steps=521 mask=hit',  # native 8-dir
                 'Exit handoff: L21_2 entry=L21_2_e_L10_2_1 x=325 y=322 direction=0',
-                'endpoint=1122,3136 steps=936 mask=hit',
+                'endpoint=1122,3136 steps=607 mask=hit',  # native 8-dir
                 'Exit handoff: L10_5 entry=L10_5_e_L21_2 x=42 y=48 direction=4',
-                'endpoint=1134,1183 steps=147 mask=hit',
+                'endpoint=1134,1183 steps=117 mask=hit',  # native 8-dir
                 'Exit handoff: L10_1 entry=L10_1_e_L10_5 x=14 y=142 direction=6',
                 'Page 7649 (L10.P540_Turbernian_Commander)',
                 'Choice 2 -> reply 7651.'):
@@ -1467,7 +1467,7 @@ class TestPalaceWalk(unittest.TestCase):
             with self.assertRaises(
                     placed_terminal.PlacedSessionWalkedRefused) as refused:
                 session.walk_exit_go('tg_exit_L10_1.scr', io.StringIO())
-        self.assertIn('mask read failed after 147 steps', str(refused.exception))
+        self.assertIn('mask read failed after 117 steps', str(refused.exception))  # native 8-dir
         stopped = snapshot()
         self.assertEqual(session.level, 'l10_5')
         self.assertEqual((session.walker.x, session.walker.y), (1134, 1183))
@@ -2082,7 +2082,7 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertEqual(entry['name'], 'L10_5_e_L21_2')
         self.assertEqual(session.level, 'l10_5')
         self.assertEqual([session.walker.x, session.walker.y], [510, 436])
-        self.assertIn('endpoint=1122,3136 steps=15 mask=hit', out.getvalue())
+        self.assertIn('endpoint=1122,3136 steps=10 mask=hit', out.getvalue())  # native 8-dir
         self.assertIn('representative=[1125, 3128]', out.getvalue())
         self.assertEqual(dict(session.committed), before['committed'])
         self.assertEqual(sorted([row['reference'], row['amount']]

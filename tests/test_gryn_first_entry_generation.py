@@ -6499,7 +6499,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Hero owner=171 wallet=875', history2)
         self.assertIn('merchant owner=158 wallet=767', history2)
         self.assertIn('nearest=L0.P707_spelltraider2@81,153 '
-                      'distance=4', history2)
+                      'distance=6', history2)  # native 8-dir anchor approach
 
     def _walk_anchor_run(self, level, x, y, hops, merchant, go_target,
                          buy_id, bound_line, purchase_line, wallets_line,
@@ -7099,7 +7099,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'ref=261 x1 for 450.',
             'Wallets: Hero 1000->550; merchant 642->1092.',
             'p735l12-walk-checkpoint.json', 550, 1092, 164, 'merchant',
-            'nearest=L0.P735_weapontraider3@107,60 distance=2')
+            'nearest=L0.P735_weapontraider3@107,60 distance=6')  # native 8-dir
 
     def test_walk_p707l13_l13_1_generated_anchor(self):
         # l13_1 fresh anchor at packaged entry L13_1_e_L13_1_2 (34,33);
@@ -7204,7 +7204,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'ref=824 x1 for 37.',
             'Wallets: Hero 1000->963; merchant 642->679.',
             'p725l7-walk-checkpoint.json', 963, 679, 154, 'merchant',
-            'nearest=L0.P725_weapontraider2@119,233 distance=2')
+            'nearest=L0.P725_weapontraider2@119,233 distance=6')  # native 8-dir
 
     def test_walk_p716l5_l5_1_generated_anchor(self):
         # l5_1 fresh anchor at packaged entry L5_1_e_L5_1_2 (141,31);
@@ -7585,7 +7585,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'ref=824 x1 for 37.',
             'Wallets: Hero 1000->963; merchant 642->679.',
             'p779l123-walk-checkpoint.json', 963, 679, 188, 'merchant',
-            'nearest=L0.P779_smith3@95,155 distance=3')
+            'nearest=L0.P779_smith3@95,155 distance=5')  # native 8-dir
 
     def test_walk_p779l123_loopback_generated(self):
         # Loopback via sub-level l12_3_1: l12_1 anchor (37,43) ->
@@ -7745,7 +7745,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('Hero owner=171 wallet=550', history2)
         self.assertIn('merchant owner=182 wallet=1092', history2)
         self.assertIn(
-            'nearest=L4_1.P300_Marvian_Trader@98,141 distance=5',
+            'nearest=L4_1.P300_Marvian_Trader@98,141 distance=6',  # native 8-dir
             history2)
 
     def test_walk_p662l4_l4_1_generated_anchor(self):
@@ -7843,7 +7843,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'Wallets: Hero 1000->963; merchant 642->679.',
             'p725l7-loopback-walk-checkpoint.json', 963, 679, 154,
             'merchant',
-            'nearest=L0.P725_weapontraider2@119,233 distance=2')
+            'nearest=L0.P725_weapontraider2@119,233 distance=3')  # native 8-dir
 
     def test_walk_p725l7_l7_2_4_loopback_generated(self):
         # Loopback via l7_2_4: l7_2 anchor (287,142) ->
@@ -7864,7 +7864,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'Wallets: Hero 1000->963; merchant 642->679.',
             'p725l7-l7_2_4-loopback-walk-checkpoint.json', 963, 679, 154,
             'merchant',
-            'nearest=L0.P725_weapontraider2@119,233 distance=2')
+            'nearest=L0.P725_weapontraider2@119,233 distance=6')  # native 8-dir
 
     def test_walk_p725l7_l7_2_5_loopback_generated(self):
         # Loopback via l7_2_5: l7_2 anchor (287,142) ->
@@ -7885,7 +7885,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'Wallets: Hero 1000->963; merchant 642->679.',
             'p725l7-l7_2_5-loopback-walk-checkpoint.json', 963, 679, 154,
             'merchant',
-            'nearest=L0.P725_weapontraider2@119,233 distance=2')
+            'nearest=L0.P725_weapontraider2@119,233 distance=3')  # native 8-dir
 
     def test_walk_p725l7_l7_2_10_loopback_generated(self):
         # Loopback via l7_2_10: l7_2 anchor (287,142) ->
@@ -7928,7 +7928,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'Wallets: Hero 1000->963; merchant 642->679.',
             'p725l7-l7_2_2-loopback-walk-checkpoint.json', 963, 679, 154,
             'merchant',
-            'nearest=L0.P725_weapontraider2@119,233 distance=2')
+            'nearest=L0.P725_weapontraider2@119,233 distance=3')  # native 8-dir
 
     def test_walk_p716l7_l7_2_generated_anchor(self):
         # Second l7_2 merchant from the fresh anchor.
@@ -8172,7 +8172,7 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('revision=1 merchant=L50.P166_Varuh', history2)
         self.assertIn('Hero owner=171 wallet=438', history2)
         self.assertIn('merchant owner=192 wallet=1204', history2)
-        self.assertIn('nearest=L50.P166_Varuh@278,269 distance=2',
+        self.assertIn('nearest=L50.P166_Varuh@278,269 distance=3',  # native 8-dir
                       history2)
 
     def test_walk_p725_l10_1_1_generated(self):
