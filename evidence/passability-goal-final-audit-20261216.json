@@ -14,7 +14,7 @@
     "RL_5 live fixtures: exact-port pathfind byte-matches native route buffers (7/7); door CG bits live-probed (closed grp8 bits set, open grp9 cleared); SEF initial states from packaged data cross-checked live."
   ],
   "connected_to_port": [
-    "tile_grid.cell_blocked/layer (MHDR static), DoorLayer opt-in on Scene (setter polarity, toggle, SEF init), los.reach_clear/reach_walk, ai_arm.acquire_blocker/matrix_gate, Player(native=True) center-cell admission with cell-aligned steps; walk_admission + travel.py handoffs switched to native (targeted tests green: door_layer 8, c398 3, c413 1, c393_exact 3, movement 56). Full battery was green at integration point before consumer switches; targeted re-verification after switches."
+    "tile_grid.cell_blocked/layer (MHDR static), DoorLayer opt-in on Scene (setter polarity, toggle, SEF init), los.reach_clear/reach_walk, ai_arm.acquire_blocker/matrix_gate (PORTED+TESTED ONLY, no production callers; executable connection claim CORRECTED in evidence/native-passability-integration-20261216.json 2026-12-16 audit), Player(native=True) center-cell admission with cell-aligned steps; walk_admission + travel.py handoffs switched to native (targeted tests green: door_layer 8, c398 3, c413 1, c393_exact 3, movement 56). Full battery was green at integration point before consumer switches; targeted re-verification after switches."
   ],
   "remaining_residues": [
     "placed_terminal/placed_session walk execution still void STEP-lattice: migration = lattice rewrite to PERSON_UNIT + checkpoint schema update (experimentally scoped: probe-flip alone breaks resume, reverted).",
