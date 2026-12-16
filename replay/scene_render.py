@@ -303,7 +303,19 @@ class Player:
         Native mode steps cell-aligned (PERSON_UNIT), matching the
         native cell-grid executor; intermediate unaligned px samples
         would test footprint sets the native mover never occupies.
+        A native diagonal step moves both axes atomically onto the
+        destination cell (control-cell admission only): live L1_3
+        sampling shows direct diagonal cell transitions, including
+        corner squeezes where both orthogonal neighbours are blocked
+        (native _expand_round has no corner rule).
         """
+        if self.native and dx and dy:
+            nx = self.x + dx * PERSON_UNIT[0]
+            ny = self.y + dy * PERSON_UNIT[1]
+            if self.blocked(nx, ny):
+                return []
+            self.x, self.y = nx, ny
+            return [(nx, ny)]
         sx, sy = PERSON_UNIT if self.native else (self.STEP, self.STEP)
         moved = []
         for ax, ay in ((dx, 0), (0, dy)):

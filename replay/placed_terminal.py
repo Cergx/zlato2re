@@ -4583,8 +4583,132 @@ class PlacedTerminalSession(PlacedSession):
         cell = (self.walker.x // 12, self.walker.y // 9)
         return cell, nearest_placed_person(rows, cell, max_distance=6)
 
-    def _walk_plan_goal(self, goal, label, packaged):
-        """Structured bounded cardinal plan to one exact goal predicate."""
+    _NATIVE_DIRS = ((1, 0, 10), (-1, 0, 10), (0, 1, 10), (0, -1, 10),
+                    (1, -1, 14), (1, 1, 14), (-1, -1, 14), (-1, 1, 14))
+    _FOOTPRINT_3X3 = tuple((dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+
+    def _walk_occ(self):
+        """SEF occupancy stamps for native admission: each packaged
+        person stamps a 3x3 block (native occupancy grid shape, RL_5
+        controlled_footprint proof); stamp ids are 1-based row marks."""
+        cache = getattr(self, '_walk_occ_cache', None)
+        if cache is not None and cache[0] == self.level:
+            return cache[1]
+        from sef_text import level_inhabitants
+        rows = level_inhabitants(self.levels, self.level)
+        occ = {}
+        stamp_by_speaker = {}
+        for i, row in enumerate(rows):
+            sid = i + 1
+            stamp_by_speaker[(row[0], (row[1][0], row[1][1]))] = sid
+            cx, cy = row[1][0], row[1][1]
+            for dx, dy in self._FOOTPRINT_3X3:
+                occ[(cx + dx, cy + dy)] = sid
+        out = (occ, stamp_by_speaker)
+        self._walk_occ_cache = (self.level, out)
+        return out
+
+    def _native_dims(self):
+        doors = getattr(self.walk_scene, 'door_layer', None)
+        if doors is not None:
+            return doors.grid[0] * 2, doors.grid[1] * 2
+        return self.walk_scene.width // 12, self.walk_scene.height // 9
+
+    def _native_cell_ok(self, cell, occ, admitted):
+        """Native _expand_round twin admission: control cell vs the
+        collision bitfield (walker.blocked native), footprint cells
+        vs occupancy only (admitted ids pass)."""
+        cx, cy = cell
+        w, h = self._native_dims()
+        if not (0 <= cx < w and 0 <= cy < h):
+            return False
+        if self.walker.blocked(cx * 12 + 6, cy * 9 + 4):
+            return False
+        for dx, dy in self._FOOTPRINT_3X3:
+            v = occ.get((cx + dx, cy + dy))
+            if v is not None and v not in admitted:
+                return False
+        return True
+
+    def _native_first_occupant(self, cell, occ):
+        for dx, dy in self._FOOTPRINT_3X3:
+            v = occ.get((cell[0] + dx, cell[1] + dy))
+            if v is not None:
+                return v
+        return None
+
+    def _walk_native_search(self, start_cell, rank_of, admitted,
+                            stop_rank, label):
+        """Bounded native-order Dijkstra over the 8-dir cell graph.
+
+        rank_of(cell) -> rank int or None (goal test at pop). Stops at
+        the first pop with rank == stop_rank; returns (end_cell,
+        parent, dist, limit, reached) where reached lists popped
+        (rank, cell) anchors. Raises like the cardinal planner on
+        exhaustion/limit (reached fallback is the caller's)."""
+        import heapq
+        occ, _stamps = self._walk_occ()
+        dist = {start_cell: 0}
+        parent = {start_cell: None}
+        heap = [(0, 0, start_cell)]
+        order = 0
+        limit = False
+        reached = []
+        end = None
+        while heap:
+            d, _o, cur = heapq.heappop(heap)
+            if d != dist.get(cur):
+                continue
+            rank = rank_of(cur)
+            if rank is not None:
+                reached.append((rank, cur))
+                if rank == stop_rank:
+                    end = cur
+                    break
+            for dx, dy, cost in self._NATIVE_DIRS:
+                nxt = (cur[0] + dx, cur[1] + dy)
+                if dist.get(nxt) is not None and dist[nxt] <= d + cost:
+                    continue
+                if not self._native_cell_ok(nxt, occ, admitted):
+                    continue
+                if len(dist) >= 400000:
+                    limit = True
+                    break
+                dist[nxt] = d + cost
+                parent[nxt] = cur
+                order += 1
+                heapq.heappush(heap, (d + cost, order, nxt))
+            if limit:
+                break
+        return end, parent, dist, limit, reached
+
+    def _native_runs(self, start_cell, end_cell, parent, sx, sy):
+        cells = []
+        node = end_cell
+        while node is not None:
+            cells.append(node)
+            node = parent[node]
+        cells.reverse()
+        steps = []
+        for a, b in zip(cells, cells[1:]):
+            steps.append((b[0] - a[0], b[1] - a[1]))
+        runs = []
+        for dx, dy in steps:
+            if runs and runs[-1][0] == dx and runs[-1][1] == dy:
+                runs[-1][2] += 1
+            else:
+                runs.append([dx, dy, 1])
+        endpoint = (sx + (end_cell[0] - start_cell[0]) * 12,
+                    sy + (end_cell[1] - start_cell[1]) * 9)
+        return runs, endpoint, len(steps)
+
+    def _walk_plan_goal(self, goal, label, packaged, admitted_id=None):
+        """Structured bounded plan to one exact goal predicate.
+
+        Native walker: 8-dir native-order Dijkstra over MHDR/door
+        collision + SEF occupancy (live-proven on L1_3: diagonal
+        steps, corner squeezes, blocked-dest rejection). Legacy
+        walker: cardinal BFS over the void footprint (unchanged)."""
         if self.view is not None:
             raise PlacedSessionRefused('cannot route while a page is open; dismiss it first')
         from collections import deque
@@ -4596,6 +4720,29 @@ class PlacedTerminalSession(PlacedSession):
         # the actor cell without a collision test; e.g. a door closing
         # on the walker's current cell must not strand replanning).
         start = (sx, sy)
+        if self.walker.native:
+            admitted = ({admitted_id} if admitted_id is not None
+                        else set())
+            start_cell = (sx // 12, sy // 9)
+
+            def _rank_of(cell):
+                return 0 if goal(cell[0] * 12 + 6, cell[1] * 9 + 4) else None
+
+            end_cell, parent_c, _dist, limit, _reached = (
+                self._walk_native_search(start_cell, _rank_of, admitted,
+                                         0, label))
+            if end_cell is None:
+                if limit:
+                    raise PlacedSessionRefused(
+                        'route search reached the 400000-anchor limit; not proven impossible')
+                raise PlacedSessionRefused(
+                    'no native route to %s under current collision/occupancy'
+                    % label)
+            runs, endpoint, nsteps = self._native_runs(
+                start_cell, end_cell, parent_c, sx, sy)
+            return {'level': self.level, 'source': start,
+                    'speaker': label, 'packaged': packaged,
+                    'endpoint': endpoint, 'steps': nsteps, 'runs': runs}
         parent = {start: None}
         end = None
         if goal(sx, sy):
@@ -4667,6 +4814,49 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'no cardinal route to %s under the current footprint' % label)
         start = (sx, sy)
+        if self.walker.native:
+            occ, _stamps = self._walk_occ()
+            anchors_cell = {}
+            rank_px = {}
+            admitted = set()
+            for (px, py), rank in anchors.items():
+                cell = (px // 12, py // 9)
+                if cell not in anchors_cell:
+                    anchors_cell[cell] = rank
+                    rank_px[rank] = (px, py)
+                occ_id = self._native_first_occupant(cell, occ)
+                if occ_id is not None:
+                    admitted.add(occ_id)
+            start_cell = (sx // 12, sy // 9)
+            end_cell, parent_c, _dist, limit, reached_c = (
+                self._walk_native_search(start_cell, anchors_cell.get,
+                                         admitted, eligible_rank, label))
+            if end_cell is None and reached_c:
+                end_cell = min(reached_c,
+                               key=lambda rc: (rc[0],
+                                               _dist.get(rc[1], 1 << 62)))[1]
+            if end_cell is None:
+                if limit:
+                    raise PlacedSessionRefused(
+                        'route search reached the 400000-anchor limit; not proven impossible')
+                raise PlacedSessionRefused(
+                    'no native route to %s under current collision/occupancy'
+                    % label)
+            runs, endpoint, nsteps = self._native_runs(
+                start_cell, end_cell, parent_c, sx, sy)
+            reached_out = [[rank, rank_px[rank][0], rank_px[rank][1]]
+                           for rank, _cell in reached_c]
+            return {'level': self.level, 'source': start,
+                    'speaker': label, 'packaged': packaged,
+                    'endpoint': [endpoint[0], endpoint[1]],
+                    'steps': nsteps, 'runs': runs,
+                    'search_invocations': 1,
+                    'search_expansions': len(parent_c),
+                    'search_limit_reached': limit,
+                    'search_candidates': len(anchors),
+                    'search_best_rank': min(r for r, _c in reached_c),
+                    'search_eligible_rank': eligible_rank,
+                    'search_reached': reached_out}
         parent = {start: None}
         reached = []
 
@@ -4768,8 +4958,11 @@ class PlacedTerminalSession(PlacedSession):
         def goal(x, y):
             return (x // 12, y // 9) in goal_cells
 
+        _occ, stamps = self._walk_occ()
         return self._walk_plan_goal(
-            goal, speaker_id, (target_row[1][0], target_row[1][1]))
+            goal, speaker_id, (target_row[1][0], target_row[1][1]),
+            admitted_id=stamps.get(
+                (target_row[0], (target_row[1][0], target_row[1][1]))))
 
     def walk_plan_at(self, x, y):
         """Coordinate form: plan to the unique packaged speaker at (x, y)."""
@@ -4788,8 +4981,11 @@ class PlacedTerminalSession(PlacedSession):
         def goal(px, py):
             return (px // 12, py // 9) in goal_cells
 
+        _occ, stamps = self._walk_occ()
         return self._walk_plan_goal(
-            goal, '%s@%d,%d' % (target_row[0], x, y), (x, y))
+            goal, '%s@%d,%d' % (target_row[0], x, y), (x, y),
+            admitted_id=stamps.get(
+                (target_row[0], (target_row[1][0], target_row[1][1]))))
 
     def _walk_exit_edge(self, script_name):
         """One exact packaged outgoing edge from the current walk level."""

@@ -640,7 +640,7 @@ class PlacedTerminalTest(unittest.TestCase):
         plan = session.walk_plan('L10.P552_Debtor')
         self.assertEqual(plan['source'], (318, 2497))
         self.assertEqual(plan['packaged'], (247, 129))
-        self.assertEqual(plan['steps'], 375)
+        self.assertEqual(plan['steps'], 234)  # native 8-dir (was 375 cardinal)
         code, text = _run(session, 'go L10.P552_Debtor\nopen\n'
                                   'choose 1\ninspect\n')
         self.assertEqual(code, 0)
@@ -674,7 +674,7 @@ class PlacedTerminalTest(unittest.TestCase):
             session.walk_enable()
             self.assertTrue(session.walk_mode)
             self.assertEqual((session.walker.x, session.walker.y), (318, 2497))
-            self.assertEqual(session.walk_plan('L10.P552_Debtor')['steps'], 375)
+            self.assertEqual(session.walk_plan('L10.P552_Debtor')['steps'], 234)  # native 8-dir
         finally:
             walk_admission.producer_rows = original
 
