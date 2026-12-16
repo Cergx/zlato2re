@@ -149,6 +149,68 @@ class TestRun37InputOrder(unittest.TestCase):
         self.assertGreater(len(moved), 5)      # she was walking, not idle
 
 
+class TestRun38OwnerBase(unittest.TestCase):
+    """Two pointer bases and the executor-key order around Space#2.
+
+    A slice is a dict: t, gate, o14/o18 ([0x14088DB8]+0x14/+0x18, -1 as
+    0xFFFFFFFF), world18 ([0x14088DC4]+0x18, the old control read) and
+    rows [id, ap, acc, mode, cell, dest, key4, flags_14].
+    """
+
+    def setUp(self):
+        data = timelines()
+        self.own = data['run38_owner']
+        self.nsp = data['run38_nospace']
+
+    @staticmethod
+    def row(s, ident):
+        return next(r for r in s['rows'] if r[0] == ident)
+
+    def test_first_slice_precedes_space1_with_gate_off(self):
+        mk = self.own['markers']
+        self.assertLessEqual(self.own['slices'][0]['t'], mk['space1'][0])
+        self.assertEqual(self.own['slices'][0]['gate'], 0)
+        self.assertGreaterEqual(mk['pre_ready'], 0)
+
+    def test_world_offset_18_is_not_the_participant_key(self):
+        # The old read ([0x14088DC4]+0x18) is inert while [0x14088DB8]+0x14
+        # takes real actor keys: the two bases carry distinguishable values.
+        keys = {s['o14'] for s in self.own['slices']}
+        self.assertIn(1, keys)
+        self.assertIn(2, keys)
+        self.assertEqual({s['world18'] for s in self.own['slices']}, {0})
+        self.assertNotIn(0, keys)  # empty executor slot is -1, never 0
+
+    def test_space2_retires_the_executor_key_then_next_actor_then_gate(self):
+        mk = self.own['markers']
+        sl = self.own['slices']
+        first_retire = next(s for s in sl
+                            if s['t'] > mk['space2'][0] and s['o14'] == 0xFFFFFFFF)
+        zem = next(s for s in sl if s['t'] > first_retire['t'] and s['o14'] == 2)
+        clear = next(s for s in sl if s['t'] > zem['t'] and s['gate'] == 0)
+        self.assertLess(first_retire['t'], zem['t'])
+        self.assertLess(zem['t'], clear['t'])
+        # the matched actor carried the 0x800 flag exactly in the executor slice
+        self.assertTrue(self.row(zem, 2)[7] & 0x800)
+        self.assertFalse(self.row(clear, 2)[7] & 0x800)
+        # the clear slice carries the full refill; its order vs the gate is
+        # not resolvable (same slice)
+        self.assertEqual([self.row(clear, i)[1] for i in (1, 2, 3)], [38, 27, 12])
+
+    def test_without_space2_executor_key_and_gate_stay(self):
+        sl = self.nsp['slices']
+        after = [s for s in sl if s['t'] > self.nsp['markers']['move'][0]]
+        self.assertTrue(after)
+        self.assertEqual({s['gate'] for s in after}, {1})
+        self.assertEqual({s['o14'] for s in after}, {1})
+        self.assertLess(self.row(after[-1], 1)[1], 38)  # no refill
+
+    def test_registry_index_equals_actor_plus4_key(self):
+        for s in self.own['slices'] + self.nsp['slices']:
+            for r in s['rows']:
+                self.assertEqual(r[0], r[6])
+
+
 class TestRun36Provenance(unittest.TestCase):
     """The retracted 'before Space#1' attribution cannot come back silently."""
 

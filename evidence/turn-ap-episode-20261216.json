@@ -13,13 +13,15 @@
    "runs/native-l13-diff-20261216/live-run36-space2b (this turn; RETRACTED 2026-12-17: 'before any input' is false - the poll thread starts after Space#1; key includes acc, mode, mask, target, gate, owner)",
    "runs/native-l13-diff-20261216/live-run36-nospace2b (control: the second Space omitted)",
    "runs/native-l13-diff-20261216/live-run27,28,30,31,32,33,34 (earlier registry timelines)",
-   "runs/native-l13-diff-20261216/live-run37-pre-space (drive37: poll and press markers in ONE monotonic clock, started before Space#1; rows add flags_14/f150; same pinned slot1; control variant ZLATO36_CONTROL=nospace2 unchanged)"
+   "runs/native-l13-diff-20261216/live-run37-pre-space (drive37: poll and press markers in ONE monotonic clock, started before Space#1; rows add flags_14/f150; same pinned slot1; control variant ZLATO36_CONTROL=nospace2 unchanged)",
+   "runs/native-l13-diff-20261216/live-run38-owner and live-run38-nospace (drive38: both pointer bases, [0x14088DB8]+0x14/+0x18, actor key4/flags_14, two hero commands, press markers in one clock; nospace = the same with ZLATO36_CONTROL=nospace2)"
   ],
   "sampling": [
    "runs/native-l13-diff-20261216/sampling35.txt",
    "runs/native-l13-diff-20261216/sampling36.txt",
    "runs/native-l13-diff-20261216/helpers.txt (cmd_cell waits up to 25 s for the hero to arrive)",
-   "runs/native-l13-diff-20261216/sampling37.txt (sampling36 with the registry block moved before Space#1 and press/command markers)"
+   "runs/native-l13-diff-20261216/sampling37.txt (sampling36 with the registry block moved before Space#1 and press/command markers)",
+   "runs/native-l13-diff-20261216/sampling38.txt"
   ],
   "code": [
    "evidence/native-server-full-disassembly-20260916.txt",
@@ -70,22 +72,38 @@
    "afterwards (gate 0): Zemfira walks ((62,78)->(73,93), 37 cell changes) while acc_614 grows 0->255 and AP stays 27 - charge not gated, drain gated"
   ],
   "run37_gate_correction": "MEASURED 2026-12-17: before Space#1 the gate is 0; Space#1 turns it on and Space#2 turns it off. The earlier reading 'the gate phase was already active at attach' is refuted for the pre-combat state; the 2026-12-16 retraction of that claim stands and this slice replaces it.",
-  "run37_owner": "owner_18 (world+0x18) stayed 0 in every slice of run37 and run36 - the turn-owner flag never changed, so no turn handover is observable in this field; the AP refill is not accompanied by an owner change."
+  "run37_owner": "owner_18 as sampled = [0x14088DC4]+0x18 = 0 in every slice of run37 and run36 (raw, kept). CORRECTED 2026-12-17: this field is not the participant key. The turn-key object is [0x14088DB8]; its +0x14 is compared with actor[+4] in FUN_1401618c and its +0x18 in FUN_1401b504 and around 0x14018596. Its values were not sampled in run36/37 - see the run38 control.",
+  "run38_owner": [
+   "t=59742.759 (before Space#1): gate 0; o14=-1 o18=-1; world18=0; world_base=67124912, owner_base=67163576 (distinct)",
+   "Space#1 [59743.060, 59743.361] -> gate 1 at 59743.162",
+   "first hero command [59745.098, 59778.191]: o14=1 (hero key) from 59745.196 until 59811.734 (just after Space#2 started)",
+   "second hero command [59778.191, 59811.292]",
+   "Space#2 [59811.650, 59811.951]",
+   "after Space#2: o14 1->-1 (59811.734); Ilon ap12->0 (59811.936); o14=2 and Zemfira flags_14 gains 0x800 (59812.239); Zemfira ap27->0 and o14=-1 (59812.644)",
+   "t=59812.846: gate 1->0 and all AP 38/27/12 (same slice)",
+   "o18 stayed -1 and world18 stayed 0 in every slice of both runs"
+  ],
+  "run38_nospace": [
+   "same start: gate 0, o14=-1 before Space#1; gate 1 after it",
+   "after the two hero commands: gate stays 1 and o14 stays 1 (the hero's executor key is never retired); no AP refill"
+  ]
  },
  "code_bindings": {
-  "FUN_1401b504": "per-actor update: calls the world manager vtable+0x14 (FUN_1405d1bc reads world+0x605c); only if the gate is nonzero it runs FUN_1401b66c (drain) and, when AP<=0 and world+0x18 == actor id, FUN_14015e64(0) then FUN_14017298",
+  "FUN_1401b504": "per-actor update: calls the world manager vtable+0x14 (FUN_1405d1bc reads world+0x605c); only if the gate is nonzero it runs FUN_1401b66c (drain) and, when AP<=0 and [0x14088DB8]+0x18 == actor[+4]  (CORRECTED 2026-12-17: the compared base is the turn-key object at 0x14088DB8, not the world 0x14088DC4), FUN_14015e64(0) then FUN_14017298",
   "FUN_1401b66c": "the drain: k=acc(+0x614)>>3; AP -= k when AP-k>0, else the AP<=0 path calls FUN_1401618c(world,id) and FUN_14017298; acc -= 8*k (so acc stays 0..7)",
   "FUN_14017298": "stop order: +0x694=0, message FUN_1405cd34, FUN_140160e0(world,0), for resource +0x5f4 in {0x14079108, 0xf} dest:=current cell, +0x620/+0x624:=+0x18/+0x1c, then vtable *0x34",
   "FUN_140182c0": "the exact refill body: acc(+0x614)=0; AP(+0x1504)=FUN_1400c458(world, max from stats) when positive; +0x698=0 - but it has NO direct caller in Server.dll, so the refill's caller is not yet bound",
   "gate_writers": "world+0x605c: =1 at 0x14028f0e and =0 at 0x140290fc, both at the end of registry bitmap scans; also 0x140300db and 0x140336eb; readers 0x1401b97a, 0x1402964d, 0x14029e86, 0x1402aee7, 0x1405d1bc",
   "dest_writers": "actor+0x60C: FUN_14017298 (dest=cell), FUN_14021754 at 0x140217fd (goal cell written to dest, then FUN_14010d38 plans the route; reach limit 8*AP+8 when a +0x10 flag is set, else 500), 0x1401ffb2 and 0x14022447 (two other setters)",
-  "ap_writers": "+0x1504 has 20+ store sites; the ones read here: FUN_140182c0 (refill), FUN_14017528 (LIFE/ENERGY/AP full - LIFE would also change, it did not), 0x140185b6 (AP=0 in the update dispatcher), 0x14029a91..0x14029ac5 and 0x1402aee7.. (attack-cost debit, the latter gated by +0x605c)"
+  "ap_writers": "+0x1504 has 20+ store sites; the ones read here: FUN_140182c0 (refill), FUN_14017528 (LIFE/ENERGY/AP full - LIFE would also change, it did not), 0x140185b6 (AP=0 in the update dispatcher), 0x14029a91..0x14029ac5 and 0x1402aee7.. (attack-cost debit, the latter gated by +0x605c)",
+  "FUN_1401618c": "owner key match: returns 1 if [0x14088DB8]+0x14 == arg (actor[+4]) OR the world gate (0x14088DC4 vtable+0x14) is 0; called in the actor update chain at 0x1401b584/0x1401b606/0x1401b6b1/0x1401b6ce (the 0x1401b6d7 site then ORs 0x800 into actor[+0x14])",
+  "owner_object": "[0x14088DB8] = turn-key object allocated at 0x1402FEDC (ctor 0x140161b4: [0]=0, +0x8/+0xc/+0x10/+0x1c=0, +0x18=-1; +0x14 not initialized there). [0x14088DC4] = the world object (ctor store 0x1405CD01). +0x14/+0x18 handover: 0x14016224 [+0x14->+0x18, +0x14=-1, called from actor methods 0x1401d683/0x1401d72b/0x1401d7d6 right after actor+0x2660 := actor+4]; 0x14015e64(arg): [+0x18->+0x14, +0x18=-1]; 0x14016210: [+0x14=-1] at the gate clear (0x14029106)."
  },
  "facts_vs_readings": {
   "no battle": "FACT: no client messages in any window (history_size 0); in the windows that sampled mode (runs 32-36) mode_5a8 never left {0, 1}, and run35 did not sample it. READING 'no battle': supported but not proven - mode is sampled at 0.1 s and the battle mode could exist between slices; no target/relation is observed either way.",
   "no target": "FACT: +0x2660 stayed constant per actor (Zemfira 56) and +0xf54 constant all window. READING 'no target': NOT supported - these fields carry stale constants in this scene and cannot distinguish having a target from not; the target semantics (FUN_1401d690 writes arg+4) are not a live-target proof.",
   "simple wandering": "FACT: Zemfira's destination changes repeatedly with no sampled field linking it to the hero. READING 'wandering': plausible but unproven; her goal cell is computed inside her AI decision and is not recorded.",
-  "turn handover": "FACT: world+0x18 (the id compared in FUN_1401b504) stayed 0; mode never changed; no messages. READING 'turn handover': not established. What is established is that the second Space ends the gate phase and refills AP (control-proven causality).",
+  "turn handover": "FACT: [0x14088DC4]+0x18 (the field run36/37 sampled as owner_18) stayed 0 - CORRECTED 2026-12-17: this is NOT the id compared in FUN_1401b504; that comparison uses [0x14088DB8]+0x18 (a separate global written at 0x1402FEDC; the world pointer is written at 0x1405CD01). The raw readings are kept; mode never changed; no messages. READING 'turn handover': with the correct base, FUN_1401618c compares actor[+4] with [0x14088DB8]+0x14 (executor key) and 0x1401b542/0x14018596 compare it with +0x18 (staged ending key). What is established from run36/37 is that the second Space ends the gate phase and refills AP (control-proven causality).",
   "hostility": "nothing in these windows shows hostility or a hostile target selection; the hero was never a sampled target of a relation-checked attack here"
  },
  "answer": {
@@ -94,11 +112,18 @@
   "who_requested_zemfira_movement": "NOT established. The only statically known AI destination writer on the path is FUN_14021754 (dest := goal cell, then FUN_14010d38). Her sampled target field stayed constant 56 across the (44,95) episode, so no saved field ties that destination to the hero; proximity to (43,93) is not proof of target choice. Later destinations (36,80), (40,103) show the same unlinked retargeting.",
   "battle_or_not": "not a battle in the sampled sense: no mode 2, no messages, no hostility. The gate phase that ends at Space#2 was gate 1 at the first poll slice - and that slice is AFTER Space#1, so whether the gate was already 1 before Space#1 is NOT established (no pre-Space gate read; the earlier 'gate 1 before any input' wording is RETRACTED 2026-12-17). Space#2 ends the gate phase (control-proven); Space#1's effect on the gate is unobserved.",
   "space_transitions_run37": "Space#1 = combat entry: gate 0->1 and companions refilled. Space#2 = pass/turn handover: companions spend to 0, then gate 1->0 and all three refilled. AP spend mode, control transfer and AP recovery are three stages: spend runs while gate=1 (movement charges + drain); the Space initiates the handover; recovery follows the companions' AP exhaustion. Hostility is not part of this chain: no client messages, mode never 2, and the target fields are stale-capable constants - so no hostility is OBSERVED, and nothing here proves its absence either. What the spend mode demonstrably does not need is an observed hostile target: it ran on movement charges alone.",
-  "run35_transfer": "run35 read no gate and no acc (its poll started after Space#2 and its dedup key lacked mode_5a8): from run36/37 only the AP values, cells and destinations transfer to run35, not gate or acc facts."
+  "run35_transfer": "run35 read no gate and no acc (its poll started after Space#2 and its dedup key lacked mode_5a8): from run36/37 only the AP values, cells and destinations transfer to run35, not gate or acc facts.",
+  "owner_fields": {
+   "roles": "o14 = executor key of the actor being processed (runtime: 1 hero during his commands, 2 Zemfira at the handover, then -1; matched by FUN_1401618c against actor[+4] and echoed by the 0x800 flag on that actor); o18 = staged ending key (statically moved in/out by 0x14016224/0x14015e64 and compared with actor[+4] at 0x1401b542 and 0x14018596, but NEVER observed nonzero in run36/37/38); world+0x18 = an unrelated world field, always 0 - not a participant key",
+   "identity": "[actor+4] equals the registry index for ids 1-3 in run38 (rows key4) - the executor key and the registry id are the same number space",
+   "first_unproven": "no runtime value of o18 was ever observed (all -1), so its role is static-only; and no breakpoint proves which instruction set o14 at each transition"
+  },
+  "sequence_after_space2": "a sequence of per-actor processing, not one common phase: hero key retired -> Ilon AP 0 -> Zemfira key + 0x800 -> Zemfira AP 0 -> gate 0 + refill; each step sits in its own 0.1 s slice in run38 (0.2-0.5 s apart) and the gate/refill pair shares one slice. In run37 the same order stretched over Zemfira's 5 s walk. Who assigns Zemfira's first destination is NOT established here (the only statically known AI destination writer is FUN_14021754 and it is not shown to be in this chain).",
+  "skirmish_roles": "world gate vs actor command right stay separate in the port: GroundMovement.combat.turn_active gates the drain (native gate), the executor accepts commands regardless (native), and skirmish_move refuses by 'current' (not-hero-turn) and AP budget (no-ap). No reproducible error from that split was found in this task, so the hostile battle order and the model are unchanged; the pointer-base and order regressions pin the observed separation."
  },
  "model_and_test": {
   "port": "the drain arithmetic and the turn restore already live in replay/ground_movement.py and replay/combat_sim.py (skirmish_move: AP restored only at the turn transition); the new native data does not contradict them and no port code change is claimed from this episode 2026-12-17 wiring: _charge_combat now charges the accumulator regardless of turn_active and gates only the drain/turn end (native: acc grows while gate 0). The turn cycle (pass -> AI spends -> begin_turn refill) was already modeled and is now native-confirmed; the hostile skirmish contract (attack admission, relation matrix) is untouched and separate.",
-  "regression": "tests/test_turn_ap_trace.py (9 tests) over tests/fixtures/turn_ap_timelines.json: adds run37 input markers vs the first slice (gate 0 before Space#1, on after it; clear after Space#2; refill slice; ungated charge) and a provenance pin that the run36 gate read is post-Space#1; tests/test_combat_sim.py and tests/test_ground_movement.py updated for the ungated charge."
+  "regression": "tests/test_turn_ap_trace.py (14 tests) over tests/fixtures/turn_ap_timelines.json: run37/38 input markers vs the first slice, run38 both bases (world18 inert, o14 takes actor keys), the Space#2 order (retire -> next actor -> gate clear), the no-Space#2 control keeping gate and executor key, registry index == actor[+4], and the run36 provenance pin; tests/test_combat_sim.py and tests/test_ground_movement.py cover the ungated charge."
  },
  "first_missing_signal": "the writer EIP and caller of the AP refill and of the gate clear at the second Space: a dword write-watchpoint on actor+0x1504 and on world+0x605c (the CastWatch HWBP observer supports data watchpoints) in a gate-sampled run would name them; for Zemfira's destination, the AI goal-cell inputs (the +0x2660 consumer) are the missing record Static chain bound 2026-12-17: actor vtable 0x1408E4A8 +0x24 = FUN_140182C0 (the only dword reference to it in Server.dll), called at 0x14015DF4 in FUN_14015c34 <- FUN_14015eb0 <- FUN_1402a2a4; the +0x20 call at 0x1402903A targets 0x1401D400 in the gate-scan function 0x14028d10, which clears +0x605c at 0x140290FC. First break: no runtime breakpoint proves which call site executed the refill."
 }

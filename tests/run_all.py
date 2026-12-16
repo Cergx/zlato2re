@@ -79,7 +79,7 @@ FLOORS = {
     'test_render_debug.py': 7,
     'test_person_script_corpus.py': 2, 'test_level_corpus.py': 1,
     # Saved-window AP episode analysis (gate off + refill at the second Space).
-    'test_turn_ap_trace.py': 9,  # floor 4 before run37 markers/provenance tests
+    'test_turn_ap_trace.py': 14,  # floor grew with run37 markers and run38 owner-base tests
     # Evidence search tool: matching rules, field paths, controls on the real corpus.
     'test_re_evidence_search.py': 12,
     'test_render_player.py': 4,
