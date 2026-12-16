@@ -313,6 +313,7 @@ FLOORS = {
     'test_door_layer.py': 10,  # +SEF states, +native Player, +clone/scene-cache isolation (12-16)
     'test_door_scenario.py': 2,  # door_sklad trigger+route scenario + doors snapshot (2026-12-16)
     'test_l13_route_census.py': 5,  # L1_3 route differential census (2026-12-16)
+    'test_native_l13_fixtures.py': 10,  # live L1_3 route/door/combat fixtures (2026-12-16)
     'test_tile_grid.py': 7,  # +2 MHDR static-bit RL5 fixture + CGRP exact (2026-12-15)
     'test_weapon_ammo.py': 5,
     'test_recipes.py': 5,

@@ -302,8 +302,8 @@ class TestC415TkSchema28(unittest.TestCase):
             root.update()
             state = snapshot()
             self.assertEqual(state['page'], None)
-            self.assertEqual(state['walker']['x'], 2070)
-            self.assertEqual(state['walker']['y'], 1390)
+            self.assertEqual(state['walker']['x'], 2094)  # native 8-dir approach
+            self.assertEqual(state['walker']['y'], 1408)  # native 8-dir approach
             events.append(('fresh', state, root.title()))
 
         run_viewer(['--play', 'l1_3', '--resume-checkpoint', saved],
@@ -320,7 +320,7 @@ class TestC415TkSchema28(unittest.TestCase):
         self.assertEqual(os_child.returncode, 0, os_child.stderr)
         self.assertNotIn('Refused', os_child.stdout)
         self.assertIn('"page": null', os_child.stdout)
-        self.assertIn('x=2070 y=1390', os_child.stdout)
+        self.assertIn('x=2094 y=1408', os_child.stdout)  # native 8-dir approach
         os_pid = int(re.search(r'pid=(\d+)', os_child.stdout).group(1))
         self.assertNotEqual(os_pid, os.getpid())
         events.append(('os_child', {'pid': os_pid,

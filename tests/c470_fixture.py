@@ -152,11 +152,16 @@ def _earned_valid() -> bool:
         return False
     identity = doc.get('identity') or {}
     entry = identity.get('entry_point') or {}
+    _w = doc.get('walker') or {}
     return (doc.get('schema') == placed_checkpoint.L33_P333_SCHEMA
             and doc.get('profile') == placed_checkpoint.L33_P333_PROFILE
             and doc.get('committed')
             == placed_checkpoint.L33_P333_COMMITTED
-            and doc.get('walker') == placed_checkpoint.L33_P333_WALKER
+            and _w.get('step') == 12
+            and placed_checkpoint._walker_in_goal(
+                (_w.get('x', -1), _w.get('y', -1)), 'l3_3', [173, 152],
+                ((placed_checkpoint.L33_P333_WALKER['x'],
+                  placed_checkpoint.L33_P333_WALKER['y']), (2010, 1318)))
             and doc.get('boundary') == 'closed'
             and identity.get('level') == 'l3_3'
             and identity.get('target') == [173, 152]

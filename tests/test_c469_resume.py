@@ -66,7 +66,7 @@ class C469ResumeTest(unittest.TestCase):
         self.assertEqual(child.returncode, 0, child.stderr[-2000:])
         result = json.load(open(OUT, encoding='utf-8'))
         self.assertIsNone(result.get('error'))
-        self.assertEqual(result['loaded']['xy'], [2070, 1390])
+        self.assertEqual(result['loaded']['xy'], [2094, 1408])  # native 8-dir approach, preserved
         self.assertEqual(result['loaded']['entry']['name'], 'L3_3_e_L3_1')
         self.assertEqual(result['loaded']['committed'], {
             'podstrekatel_povtor': 3.0, 'shantazhist_povtor': 3.0,
