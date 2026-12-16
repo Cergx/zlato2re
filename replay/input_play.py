@@ -37,6 +37,7 @@ unmodified `j`/`J` keysym for the guarded Journal action.
 # Narrow shared seam for real-callback acceptance tests. The production scene
 # switch publishes the same installed state the verifier observes.
 PORT_INSTALL_OBSERVER = None
+import hashlib
 import io
 import os
 import sys
@@ -687,6 +688,87 @@ def walk_from_outside_reach(scene, seed, direction='left'):
         if hit is not None:
             return path, hit
     return path, None
+
+def read_save_state(path):
+    """Parse one save file into the viewer's saved-state entries.
+
+    The exact sequence the load callback uses: world chunks, hero
+    inventory/root state and the cast inputs (root pools, EP, AP,
+    skills, known techs). saved_save_sha256 is the sha256 of the file
+    bytes: the compatibility key for verified AI-turn profiles, so a
+    profile can never leak onto another save. Raises OSError/SavError
+    from the save reader.
+    """
+    from save_reader import (load_hero_inventory, load_hero_root_pools,
+                             load_hero_root_state, load_world)
+
+    data = path.read_bytes()
+    _tag, world = load_world(data)
+    wallet, worn = load_hero_inventory(world)
+    root_state = load_hero_root_state(world)
+    try:
+        from hero_card import hero_card
+        from hero_record import read_hero_sheet
+        from magic_entries import load_magic_entries
+        from spellbook import known_spells
+        _card = hero_card(world)
+        _entries = load_magic_entries()
+        _techs = [s['tech'] for s in known_spells(read_hero_sheet(world))
+                  if s['tech'] in _entries]
+        cast = (load_hero_root_pools(world), _card['effective_stats'][4],
+                _card['skills'][17], _card['skills'], _techs)
+    except Exception:
+        cast = None
+    return {'saved_cast': cast, 'saved_wallet': wallet,
+            'saved_worn': worn, 'saved_hero_root_state': root_state,
+            'saved_save_sha256': hashlib.sha256(data).hexdigest()}
+
+
+def skirmish_inputs(saved):
+    """new_skirmish kwargs from the loaded save, or (None, refusal text).
+
+    Hero pools/ammo come from the save. A verified AI-turn profile
+    matching this exact save state (sha256) adds the AI actor's
+    turn-AP/cost inputs; with no profile the limited model stays
+    (AI acts once, AP untouched). No global AP/cost is ever applied.
+    """
+    from combat_sim import (FAMILY_AMMO, ai_turn_profile, demo_hero_ammo,
+                            worn_ranged_family)
+
+    cast = saved.get('saved_cast')
+    if cast is None:
+        return None, 'Skirmish unavailable: load a save slot first'
+    pools = cast[0]
+    try:
+        from item_labels import load_item_labels
+        from weapon_ammo import load_weapon_templates
+        family = worn_ranged_family(saved.get('saved_worn'),
+                                    load_weapon_templates(),
+                                    load_item_labels())
+    except Exception:
+        family = None
+    if family is None:
+        return None, ('Skirmish refused: no ranged weapon '
+                      '(bow/crossbow) worn in the loaded save')
+    ammo = demo_hero_ammo(saved.get('saved_worn'), saved.get('saved_wallet'),
+                          FAMILY_AMMO[family])
+    if not ammo:
+        return None, ('Skirmish refused: no ammo for the worn '
+                      'weapon in the loaded save')
+    kwargs = {'hero_ammo': ammo, 'hero_ammo_family': family,
+              'hero_pools': (pools[1], pools[2]), 'hero_life': pools[0]}
+    profile = ai_turn_profile(saved.get('saved_save_sha256'))
+    if profile is not None:
+        turn_ap = {'hero': pools[2]}
+        actor_pools, actor_costs = {}, {}
+        for actor, spec in profile['actors'].items():
+            actor_pools[actor] = [0, spec['turn_ap']]
+            actor_costs[actor] = spec['weapon_cost']
+            turn_ap[actor] = spec['turn_ap']
+        kwargs.update(pools=actor_pools, weapon_cost=actor_costs,
+                      turn_ap=turn_ap)
+    return kwargs, None
+
 
 def load_saved_scene_for_port(slot, levels_pak, start_pixels,
                               scripts_pak=None, persons_pak=None):
@@ -2223,44 +2305,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if not selected or state['walking']:
                 return
             from automation.host_paths import resolve_host_path
-            from save_reader import (
-                SavError, load_hero_inventory, load_hero_root_pools,
-                load_hero_root_state, load_world)
+            from save_reader import SavError
 
             slot = by_file[selected[0]]
             path = (resolve_host_path(
                 'authoritative_zlato2', must_exist=True) / 'Saves'
                 / slot.file_name)
             try:
-                _tag, world = load_world(path.read_bytes())
-                wallet, worn = load_hero_inventory(world)
-                root_state = load_hero_root_state(world)
+                parsed = read_save_state(path)
             except (OSError, SavError) as exc:
                 scene_status_label.configure(
                     text='Saved root/inventory preview failed: %s' % exc)
                 return
             close_saved_owner_items()
-            state['saved_wallet'] = wallet
-            state['saved_worn'] = worn
-            state['saved_hero_root_state'] = root_state
+            state.update(parsed)
             state['saved_wallet_slot'] = slot.file_name
-            try:
-                from hero_card import hero_card
-                from hero_record import read_hero_sheet
-                from magic_entries import load_magic_entries
-                from spellbook import known_spells
-                _card = hero_card(world)
-                _entries = load_magic_entries()
-                _techs = [s['tech'] for s in
-                          known_spells(read_hero_sheet(world))
-                          if s.get('tech') in _entries]
-                state['saved_cast'] = (
-                    load_hero_root_pools(world),
-                    _card['effective_stats'][4], _card['skills'][17],
-                    _card['skills'], _techs)
-                state['cast_index'] = 0
-            except Exception:
-                state['saved_cast'] = None
+            state['cast_index'] = 0
             state['skirmish'] = None
             saved_owner_items_button.configure(state='normal')
             close_save_browser()
@@ -3641,41 +3701,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # ammo stacks via demo_hero_ammo. No demo substitution
         # (explicit demo battle button is the only demo mode).
         # Returns None after labeling the refusal.
-        from combat_sim import (FAMILY_AMMO, demo_hero_ammo,
-                               new_skirmish, worn_ranged_family)
+        from combat_sim import new_skirmish
         sk = state.get('skirmish')
         if sk is not None:
             return sk
-        cast = state.get('saved_cast')
-        if cast is None:
-            label.configure(
-                text='Skirmish unavailable: load a save slot first')
+        kwargs, refusal = skirmish_inputs(state)
+        if kwargs is None:
+            label.configure(text=refusal)
             return None
-        pools = cast[0]
-        try:
-            from item_labels import load_item_labels
-            from weapon_ammo import load_weapon_templates
-            family = worn_ranged_family(
-                state.get('saved_worn'), load_weapon_templates(),
-                load_item_labels())
-        except Exception:
-            family = None
-        if family is None:
-            label.configure(
-                text='Skirmish refused: no ranged weapon '
-                     '(bow/crossbow) worn in the loaded save')
-            return None
-        ammo = demo_hero_ammo(state.get('saved_worn'),
-                               state.get('saved_wallet'),
-                               FAMILY_AMMO[family])
-        if not ammo:
-            label.configure(
-                text='Skirmish refused: no ammo for the worn '
-                     'weapon in the loaded save')
-            return None
-        sk = new_skirmish(
-            hero_ammo=ammo, hero_ammo_family=family,
-            hero_pools=(pools[1], pools[2]), hero_life=pools[0])
+        sk = new_skirmish(**kwargs)
         state['skirmish'] = sk
         return sk
 
