@@ -99,6 +99,26 @@ class SaveEditorTest(unittest.TestCase):
             with self.assertRaises(sav.SavError):
                 bad()
 
+    def test_child_sheet_dword_edits_only_that_block_byte(self):
+        raw = (BASE / 'slot1.sav').read_bytes()
+        save = save_editor.NativeSave(raw)
+        before = sav.load_world(raw)[1]
+        save.set_child_sheet_dword(46, 0, 16)
+        after = sav.load_world(save.rebuild())[1]
+        diff = [i for i in range(len(before)) if before[i] != after[i]]
+        self.assertEqual(len(diff), 1)
+        zem = [child for child in sav.load_hero_tail(after).children
+               if child.name_id == 46][0]
+        self.assertEqual(zem.attrs[0], 16)
+        self.assertEqual(save.describe()['child_changes'],
+                         [dict(name_id=46, index=0, value=16,
+                               world_offset=diff[0])])
+        # refusals leave the world untouched
+        for bad in ((999, 0, 1), (46, 71, 1), (46, 0, 2 ** 31), (46, True, 1)):
+            with self.assertRaises(sav.SavError):
+                save.set_child_sheet_dword(*bad)
+        self.assertEqual(sav.load_world(save.rebuild())[1], after)
+
     def test_slot1_injured_pair_only_worn_amounts_differ(self):
         raw = (BASE / 'slot1.sav').read_bytes()
         self.assertEqual(hashlib.sha256(raw).hexdigest(),

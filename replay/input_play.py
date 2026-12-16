@@ -699,13 +699,23 @@ def read_save_state(path):
     profile can never leak onto another save. Raises OSError/SavError
     from the save reader.
     """
-    from save_reader import (load_hero_inventory, load_hero_root_pools,
-                             load_hero_root_state, load_world)
+    from save_reader import (load_hero_inventory, load_hero_root_attrs,
+                             load_hero_root_pools, load_hero_root_state,
+                             load_hero_tail, load_hero_worn_mods, load_world)
 
     data = path.read_bytes()
     _tag, world = load_world(data)
     wallet, worn = load_hero_inventory(world)
     root_state = load_hero_root_state(world)
+    # Attribute blocks for turn priorities: the root block and every
+    # placed child's 71-dword block, plus the hero's worn id-24 total.
+    root_attrs = load_hero_root_attrs(world)
+    children = load_hero_tail(world).children
+    try:
+        from hero_card import effect_totals
+        effect_totals_of_worn = effect_totals(load_hero_worn_mods(world))
+    except Exception:
+        effect_totals_of_worn = None
     try:
         from hero_card import hero_card
         from hero_record import read_hero_sheet
@@ -721,7 +731,48 @@ def read_save_state(path):
         cast = None
     return {'saved_cast': cast, 'saved_wallet': wallet,
             'saved_worn': worn, 'saved_hero_root_state': root_state,
+            'saved_hero_attrs': root_attrs, 'saved_children': children,
+            'saved_effect_totals': effect_totals_of_worn,
             'saved_save_sha256': hashlib.sha256(data).hexdigest()}
+
+
+def skirmish_priorities(saved):
+    """{actor: priority} computed from the save's own attribute blocks.
+
+    hero: root block attributes (block_attributes) plus the worn id-24
+    initiative total, doubling from block dword 35 (0x1400cb64 slot
+    0x18 >= 10). NPC: placed-child block attributes; their worn id-24
+    rows are NOT bound in the port (no NPC modifier source), so only the
+    base total is claimed. Person identity joins through the sdb labels
+    (AI_ACTOR_PERSON_LABELS). Omits any actor whose block is missing or
+    ambiguous - never a guessed priority.
+    """
+    from combat_sim import (AI_ACTOR_PERSON_LABELS, block_attributes,
+                            native_priority)
+    out = {}
+    hero_block = saved.get('saved_hero_attrs')
+    totals = saved.get('saved_effect_totals')
+    if hero_block and totals is not None:
+        # getter values = block dword + that id's worn/status total
+        # (global clamp and the +0x16c class term are not modeled)
+        attributes = {stat: value + totals.get(stat, 0)
+                      for stat, value in block_attributes(hero_block).items()}
+        out['hero'] = native_priority(
+            attributes, modifiers=(totals.get(24, 0),),
+            double=hero_block[35] >= 10)
+    children = saved.get('saved_children') or ()
+    try:
+        from person_labels import load_person_labels
+        labels = load_person_labels()
+    except Exception:
+        labels = {}
+    for actor, label in AI_ACTOR_PERSON_LABELS.items():
+        blocks = [child.attrs for child in children
+                  if labels.get(child.name_id) == label]
+        if len(blocks) == 1 and len(blocks[0]) >= 71:
+            out[actor] = native_priority(block_attributes(blocks[0]),
+                                         double=blocks[0][35] >= 10)
+    return out
 
 
 def skirmish_inputs(saved):
@@ -731,6 +782,10 @@ def skirmish_inputs(saved):
     matching this exact save state (sha256) adds the AI actor's
     turn-AP/cost inputs; with no profile the limited model stays
     (AI acts once, AP untouched). No global AP/cost is ever applied.
+    When every skirmish person's block resolves, the computed
+    priorities are passed with current='hero': the Viewer attaches to
+    the hero's turn (a resumed turn), while a fresh battle starts at
+    the queue head through new_skirmish's default or skirmish_start.
     """
     from combat_sim import (FAMILY_AMMO, ai_turn_profile, demo_hero_ammo,
                             worn_ranged_family)
@@ -767,6 +822,12 @@ def skirmish_inputs(saved):
             turn_ap[actor] = spec['turn_ap']
         kwargs.update(pools=actor_pools, weapon_cost=actor_costs,
                       turn_ap=turn_ap)
+    priorities = skirmish_priorities(saved)
+    if {'hero', 'ilon', 'zem'} <= set(priorities):
+        # Every possible viewer participant is covered: pass the order.
+        # current='hero' keeps the Viewer on the hero's (resumed) turn;
+        # a fresh battle starts at the head instead (current=None).
+        kwargs.update(turn_priority=priorities, current='hero')
     return kwargs, None
 
 

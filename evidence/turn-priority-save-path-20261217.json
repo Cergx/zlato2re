@@ -1,0 +1,45 @@
+{
+ "task": "finish the initiative wiring from save to Viewer: block source, rounding boundary, discriminating control, production path",
+ "date": "2026-12-17",
+ "repro": [
+  "python -c \"from pathlib import Path; from replay.input_play import read_save_state, skirmish_priorities; print(skirmish_priorities(read_save_state(Path('tests/fixtures/skirmish/ilon-turn-slot1.sav'))))\"",
+  "python tests/test_skirmish_viewer_path.py",
+  "ZLATO36_RUN=live-run42-zemstr python runs/native-l13-diff-20261216/drive42.py (control; pin variant-zem-str.sav sha256 632f93a7...)"
+ ],
+ "sources": {
+  "static": "evidence/native-server-full-disassembly-20260916.txt: FUN_1401e758 (child loader), getters 1400d3d8/1400d458/1400d4c0/1400d540/1400d5a8/1400d610/1400d678, FUN_1400d6e0, 0x1400cb64, 0x1405ca18",
+  "saves": "tests/fixtures/skirmish/ilon-turn-slot1.sav (pinned 52ab4d39...) and runtime/disposable/base/game/Saves/slot1.sav - identical blocks and container contents (only a runtime pointer dword differs)",
+  "sdb": "sdb/persons/dynamiclitnames.sdb: 46 = 'Земфира', 49 = 'Илон'",
+  "live": "runs/native-l13-diff-20261216/live-run39..., live-run41-lowprio, live-run42-zemstr (queues); prediction42.md written before run42"
+ },
+ "code_bindings": {
+  "block_source": "replay/save_reader.py _parse_child_actors reads the 0x11c block structurally from the cursor (SavedChildActor.attrs), and load_hero_root_attrs reads the root block at body[12:12+0x11c]. No fixed offsets, no LIFE or name search.",
+  "native_block_location": "FUN_1401e758 reads 0x11c bytes into actor+0xff0 (1401ead7: pushl $0x11c / leal 0xff0(%edx),%eax / call 0x14001324) and writes the same region back at 1401ed3f. The calculator's copier 0x14007e20 takes 0x47 dwords from this->vtable[1](key) - the same 71-dword count.",
+  "getter_offsets": "+0x50 -> id 6 STR, +0x54 -> 7 CON, +0x58 -> 9 DEX, +0x5c -> 8 PER, +0x60 -> 10 INT, +0x64 -> 11 WIS, +0x68 -> 12 LUCK (fildl offset and movl $id,0x4(%esp) before each 0x14007fb0 call).",
+  "dword_35": "0x1400cb64(key,0x18) reads block slot 35; >= 10 doubles the total. Hero 5, Zemfira 2, Ilon 9: no doubling anywhere. Its semantic name is unknown; it is the only proven use.",
+  "containers": "each present container is read by 0x1405ca18 into actor fields +0xc, +0x10, +0x109c (three calls at 1401eb4f/5e/6d): 0x1405ca18 resolves a container in registry 0x14088df8 and loads its items (0x1404c890). Which field carries which role (worn / bag / other) is NOT established here."
+ },
+ "table": {
+  "hero": "block (8,11,20,13,9,7,11), d35 5; worn totals by id 7:+4 8:+1 9:+2 10:+2 11:+2 24:+40; getter values (8,15,14,22,11,9,11); S=59 T=31 -> 14 + 10*0.9f = 22.99999976 -> f32 23.0 -> id-24 +40 -> 63; native 63 (run39/41/42)",
+  "zem": "block (13,8,16,12,16,16,9), d35 2; no NPC modifier bound (scount 0); S=49 T=41 -> 12 + 13*0.9f = 23.7000008 -> 23; native 23 (run39/41). Control STR 13->16: S=52 -> 13 -> 24.7000008 -> 24; native 24 (run42)",
+  "ilon": "block (19,15,16,18,14,11,15), d35 9; S=68 T=40 -> 17 + 13*0.9f = 28.7000008 -> 28; native 28 (run39/41/42)",
+  "containers": "Zemfira 8/0/1 items, Ilon 3/85/1. Ilon's 85-item container carries id-24 rows (7 and 30) yet his native priority is the base 28: those rows do not reach the priority. No id-24 row exists in the other containers, so roles stay open."
+ },
+ "control": {
+  "run42": "variant-zem-str.sav (632f93a7...): exactly one changed world byte (889444, Zemfira STR 13->16) from the pinned fixture, written through save_editor.set_child_sheet_dword. Prediction before the run: [1:63, 3:28, 2:24]. Observed queue entries [[1,63],[3,28],[2,24]] - Zemfira moved 23 -> 24 exactly as the block predicts while the hero (63) and Ilon (28) stayed as positive controls.",
+  "meaning": "The save child block IS the calculator's input; the total is trunc of the f32 (24.7 -> 24). A block replaced or corrected at load would have kept 23."
+ },
+ "facts_vs_readings": {
+  "previous_zem_block": "(19,11,13,20,9,7,11) was a live console reading in an earlier session with no stored artifact (the run40 record has no stats section). The save block is structural and reproducible. Its 23.1 and the save block's 23.7 both truncate to 23 - the same total did not prove the same inputs; run42 shows the save block decides.",
+  "dex_per": "Save slot 2 is DEX (id 9) and slot 3 is PER (id 8); IDSPEC numbers PER 8 and DEX 9. The S group holds both, so S is order-independent.",
+  "hero_card_effect_map": "_EFFECT_STAT maps 9->4 and 10->2; if its tuple is in block order that swaps DEX and INT. The fixture's worn amounts (+2 for both 9 and 10) cannot distinguish the two, so no value-based test decides it. Flagged, not changed: the priority path no longer depends on that tuple.",
+  "npc_modifiers": "No NPC worn/status modifier source is bound. Only the base total is claimed for NPCs; the run42 control supports the base model for id-24 rows in the bag container only.",
+  "scount": "Both NPCs have scount 0 in the fixture - no status rows to consider.",
+  "m24_hero": "The hero's +40 is a flat id-24 add applied after the f32 cast; percent/replace shapes of the native pipeline are not modeled."
+ },
+ "port_and_tests": {
+  "port": "combat_sim: native_priority_value (untruncated f32), native_priority(attributes, modifiers, double) truncating only after the id-24 adds, block_attributes slot map, AI_ACTOR_PERSON_LABELS. input_play: skirmish_priorities (hero block + worn totals + id-24; NPC base; sdb label join), skirmish_inputs passes turn_priority with current='hero' when all three resolve. person_labels.load_person_labels. save_editor.set_child_sheet_dword.",
+  "viewer_semantics": "current='hero' keeps the Viewer on the hero's resumed turn; a fresh battle starts at the queue head via new_skirmish's priority default (current=None) and skirmish_start. Explicit turn_order still wins.",
+  "tests": "test_combat_sim 60 OK (floor 56), test_bt_hero_tail 7 OK, test_save_editor 24 OK, test_skirmish_viewer_path 7 OK (floor 5), test_viewer_input_consumer 15 OK (6 skipped)"
+ }
+}

@@ -66,6 +66,7 @@ class NativeSave:
         self._worn_changes = []
         self._moves = []
         self._swaps = []
+        self._child_changes = []
         self._tail = end
         self._world = bytearray(world)
 
@@ -103,6 +104,29 @@ class NativeSave:
             raise sav.SavError('sheet dword must be a signed dword')
         struct.pack_into('<i', self._world,
                          self._life_offset - 0x128 + 12 + 4 * index, value)
+
+    def set_child_sheet_dword(self, name_id, index, value):
+        """Set one block dword of a placed child by its lit-name id.
+
+        The child is found structurally (load_hero_tail); its 71-dword
+        block is the same shape as the root block. Only one child may
+        carry the id.
+        """
+        if type(index) is not int or not 0 <= index < 71:
+            raise sav.SavError('sheet dword index out of range')
+        if type(value) is not int or not -0x80000000 <= value <= 0x7fffffff:
+            raise sav.SavError('sheet dword must be a signed dword')
+        tail = sav.load_hero_tail(bytes(self._world))
+        matches = [child for child in tail.children
+                   if child.name_id == name_id]
+        if len(matches) != 1:
+            raise sav.SavError(
+                'expected exactly one child with lit-name id %d' % name_id)
+        offset = (self._life_offset - sav.HERO_ROOT_LIFE_OFFSET
+                  + matches[0].attrs_offset + 4 * index)
+        struct.pack_into('<i', self._world, offset, value)
+        self._child_changes.append(dict(name_id=name_id, index=index,
+                                        value=value, world_offset=offset))
 
     def zero_skills(self):
         """Zero the skills region (sheet dwords 11..42) for controlled trials."""
@@ -290,6 +314,8 @@ class NativeSave:
                 'worn_changes': [change.copy() for change in self._worn_changes],
                 'item_moves': [move.copy() for move in self._moves],
                 'pair_swaps': [swap.copy() for swap in self._swaps],
+                'child_changes': [change.copy()
+                                  for change in self._child_changes],
                 'xp': self.sheet_dword(8),
                 'source_sha256': hashlib.sha256(self._source).hexdigest()}
 

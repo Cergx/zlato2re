@@ -402,36 +402,83 @@ def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
 # INT/WIS/LUCK term. Kept as the exact float32 value, not 0.9.
 NATIVE_PRIORITY_SCALE = struct.unpack('<f', bytes.fromhex('6666663f'))[0]
 
+# The seven attribute getters of FUN_1400d6e0 by IDSPEC id, in the two
+# groups it sums (S over the first four, T over the rest). The actor
+# block stores them at +0x50 (6 STR), +0x54 (7 CON), +0x58 (9 DEX),
+# +0x5c (8 PER), +0x60 (10 INT), +0x64 (11 WIS), +0x68 (12 LUCK) -
+# DEX before PER, unlike the IDSPEC numbering.
+PRIORITY_HEAD_IDS = (6, 7, 8, 9)
+PRIORITY_TAIL_IDS = (10, 11, 12)
+ATTRIBUTE_BLOCK_SLOTS = {6: 0, 7: 1, 9: 2, 8: 3, 10: 4, 11: 5, 12: 6}
 
-def native_priority(stats, double=False):
-    """FUN_1400d6e0 priority from seven getter-final attribute values.
 
-    stats = (STR, CON, PER, DEX, INT, WIS, LUCK) as the game's getters
-    return them (already modifier-applied, globally adjusted and
-    clamped - this helper does none of that). The first four sum S and
-    become trunc(S/4): the code is (S + (S<0 ? 3 : 0)) >> 2, i.e. an
-    arithmetic shift after a sign correction, not 3S/8. The last three
-    sum T, divide by 3 with truncation (magic 0x55555556) and weigh by
-    the f32 constant. double is the caller's 0x1400cb64(key, 0x18) >= 10
-    decision. The total is cast to f32 (0x1400d7a5 fstps) before the
-    id-24 modifier pipeline runs (0x14007fb0) and the final fistp
-    truncates toward zero: 14 + 9*0.9f = 22.99999976 casts to 23.0,
-    so the truncation must happen AFTER the f32 cast. The caller
-    applies the initiative modifiers to this f32 value exactly like
-    the native (hero: 23 + 40 worn initiative = 63).
+def _f32(value):
+    return struct.unpack('<f', struct.pack('<f', value))[0]
+
+
+def trunc_div(value, divisor):
+    """Signed C division: truncates toward zero (sar + sign fix, magic /3)."""
+    return value // divisor if value >= 0 else -((-value) // divisor)
+
+
+def block_attributes(block):
+    """{IDSPEC id: stored value} for the seven attribute dwords of a block.
+
+    The block is the 71-dword actor record (save body / actor+0xff0)
+    the calculator copies with 0x14007e20; slots follow the getter
+    offsets in ATTRIBUTE_BLOCK_SLOTS.
     """
-    if len(stats) != 7:
-        raise ValueError('expected seven attribute values')
-    s = sum(stats[:4])
-    first = (s + (3 if s < 0 else 0)) >> 2
-    t = sum(stats[4:])
-    third = abs(t) // 3
-    if t < 0:
-        third = -third
-    total = first + third * NATIVE_PRIORITY_SCALE
+    if len(block) < 71:
+        raise ValueError('expected a 71-dword actor block')
+    return {stat: block[slot] for stat, slot in ATTRIBUTE_BLOCK_SLOTS.items()}
+
+
+def native_priority_value(attributes, double=False):
+    """Exact f32 total of FUN_1400d6e0 before its id-24 modifier pipeline.
+
+    attributes = {IDSPEC id 6..12: getter-final value} (block_attributes
+    for a raw block). first = trunc(S/4) via the sar + sign-correction
+    pair at 0x1400d728, third = trunc(T/3) via the 0x55555556 magic,
+    weighted by the f32 constant and added to first in double, then
+    narrowed to f32 (0x1400d7a5). double is the caller's
+    0x1400cb64(key, 0x18) >= 10 decision (block dword 35). Hero:
+    S=59, T=31 -> 14 + 9.0000004 = 22.99999976 -> f32 23.0.
+    """
+    missing = [stat for stat in PRIORITY_HEAD_IDS + PRIORITY_TAIL_IDS
+               if stat not in attributes]
+    if missing:
+        raise KeyError('missing attribute ids: %s' % missing)
+    s = sum(attributes[stat] for stat in PRIORITY_HEAD_IDS)
+    first = trunc_div(s, 4)
+    t = sum(attributes[stat] for stat in PRIORITY_TAIL_IDS)
+    third = trunc_div(t, 3)
+    total = _f32(first + _f32(third * NATIVE_PRIORITY_SCALE))
     if double:
-        total *= 2
-    return int(struct.unpack('<f', struct.pack('<f', total))[0])
+        total = _f32(total * 2)
+    return total
+
+
+def native_priority(attributes, modifiers=(), double=False):
+    """FUN_1400d6e0 priority: the f32 total after id-24 modifiers, truncated.
+
+    modifiers are id-24 (IDSPEC_INITIATIVE) amounts applied in order
+    to the f32 total, each step narrowed to f32 as 0x14007fb0 does;
+    the final fistp (0xC00) truncates toward zero. They are FLAT adds:
+    the native pipeline's replace/percent shapes are not modeled.
+    Truncation happens only at the end. Zemfira's block (S=49, T=41)
+    gives 12 + 13*0.9f = 23.7000008 -> 23, and a fractional -0.5
+    modifier gives 23.2000008 -> 23, not 22 (trunc first then add
+    would give 23 - 0.5 = 22.5 -> 22).
+    """
+    value = native_priority_value(attributes, double)
+    for modifier in modifiers:
+        value = _f32(value + _f32(modifier))
+    return int(value)
+
+
+# Skirmish actor -> person label in sdb/persons/dynamiclitnames.sdb.
+# The save child record carries the lit-name id; the label joins them.
+AI_ACTOR_PERSON_LABELS = {'ilon': 'Илон', 'zem': 'Земфира'}
 
 
 def order_by_priority(participants, priority):

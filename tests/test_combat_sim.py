@@ -826,28 +826,68 @@ class TurnOrderTest(unittest.TestCase):
     def test_native_priority_arithmetic(self):
         # FUN_1400d6e0: first term is trunc(S/4), not 3S/8. S=40 -> 10
         # and S=43 -> 10 (3S/8 would be 15/16), S=44 -> 11.
-        from replay.combat_sim import native_priority
-        self.assertEqual(native_priority((10, 10, 10, 10, 0, 0, 0)), 10)
-        self.assertEqual(native_priority((11, 11, 11, 10, 0, 0, 0)), 10)
-        self.assertEqual(native_priority((11, 11, 11, 11, 0, 0, 0)), 11)
+        from replay.combat_sim import native_priority, native_priority_value
+        base = {10: 0, 11: 0, 12: 0}
+        self.assertEqual(native_priority({**base, 6: 10, 7: 10, 8: 10, 9: 10}), 10)
+        self.assertEqual(native_priority({**base, 6: 11, 7: 11, 8: 11, 9: 10}), 10)
+        self.assertEqual(native_priority({**base, 6: 11, 7: 11, 8: 11, 9: 11}), 11)
         # negative S goes through the +3 sign correction: trunc toward 0
-        self.assertEqual(native_priority((-10, -10, -10, -10, 0, 0, 0)), -10)
-        self.assertEqual(native_priority((-11, -11, -11, -10, 0, 0, 0)), -10)
-        self.assertEqual(native_priority((-11, -11, -11, -11, 0, 0, 0)), -11)
+        self.assertEqual(native_priority({**base, 6: -10, 7: -10, 8: -10, 9: -10}), -10)
+        self.assertEqual(native_priority({**base, 6: -11, 7: -11, 8: -11, 9: -10}), -10)
+        self.assertEqual(native_priority({**base, 6: -11, 7: -11, 8: -11, 9: -11}), -11)
         # T is divided by 3 with truncation BEFORE the 0.9 weight:
         # T=10 -> 3*0.9 = 2 (not 10/3*0.9 = 3)
-        self.assertEqual(native_priority((0, 0, 0, 0, 10, 0, 0)), 2)
+        self.assertEqual(native_priority({6: 0, 7: 0, 8: 0, 9: 0, 10: 10, 11: 0, 12: 0}), 2)
         # the doubling is applied before the final truncation
-        self.assertEqual(native_priority((10, 10, 10, 10, 0, 0, 0),
+        self.assertEqual(native_priority({**base, 6: 10, 7: 10, 8: 10, 9: 10},
                                          double=True), 20)
         # the weight is the exact float32 at 0x1408DC60
         from replay.combat_sim import NATIVE_PRIORITY_SCALE
         self.assertEqual(NATIVE_PRIORITY_SCALE, 0.8999999761581421)
-        # the f32 cast happens BEFORE the truncation: 14 + 9*0.9f is
-        # 22.99999976 as a double but 23.0 as f32
-        hero = (8, 15, 14, 22, 11, 9, 11)  # slot1 fixture, getter order
+        # the f32 cast happens BEFORE the truncation: S=59, T=31 give
+        # 14 + 9.0000004 = 22.99999976 as a double, but 23.0 as f32
+        hero = {6: 8, 7: 15, 8: 14, 9: 22, 10: 11, 11: 9, 12: 11}
+        self.assertEqual(native_priority_value(hero), 23.0)
         self.assertEqual(native_priority(hero), 23)
-        self.assertEqual(native_priority(hero) + 40, 63)  # + worn initiative
+        # the id-24 worn initiative is a modifier of that f32 total
+        self.assertEqual(native_priority(hero, modifiers=(40,)), 63)
+
+    def test_block_attributes_keep_the_getter_order(self):
+        # The block is +0x50 STR, +0x54 CON, +0x58 DEX (id 9),
+        # +0x5c PER (id 8): DEX before PER, unlike IDSPEC numbering.
+        from replay.combat_sim import block_attributes
+        block = (8, 11, 20, 13, 9, 7, 11) + (0,) * 64
+        self.assertEqual(block_attributes(block),
+                         {6: 8, 7: 11, 9: 20, 8: 13, 10: 9, 11: 7, 12: 11})
+        with self.assertRaises(ValueError):
+            block_attributes((0,) * 70)
+
+    def test_native_priority_from_save_blocks(self):
+        # Placed-actor blocks from the slot1 fixture (save body, 71
+        # dwords each): Zemfira S=49,T=41 -> 12+13*0.9f = 23.7000008;
+        # Ilon S=68,T=40 -> 17+13*0.9f = 28.7000008. Both match the
+        # native queue priorities 23 and 28; the truncation keeps the
+        # exchangeable integer but the f32 value is the real output.
+        from replay.combat_sim import native_priority, native_priority_value
+        zem = {6: 13, 7: 8, 8: 12, 9: 16, 10: 16, 11: 16, 12: 9}
+        ilon = {6: 19, 7: 15, 8: 18, 9: 16, 10: 14, 11: 11, 12: 15}
+        self.assertEqual(native_priority_value(zem), 23.700000762939453)
+        self.assertEqual(native_priority(zem), 23)
+        self.assertEqual(native_priority_value(ilon), 28.700000762939453)
+        self.assertEqual(native_priority(ilon), 28)
+
+    def test_fractional_modifier_sees_the_untruncated_value(self):
+        # Truncating before the id-24 pipeline would answer 22 here.
+        from replay.combat_sim import native_priority, native_priority_value
+        zem = {6: 13, 7: 8, 8: 12, 9: 16, 10: 16, 11: 16, 12: 9}
+        self.assertEqual(native_priority(zem, modifiers=(-0.5,)), 23)
+        self.assertEqual(int(native_priority_value(zem)) - 0.5, 22.5)
+        self.assertEqual(int(int(native_priority_value(zem)) - 0.5), 22)
+
+    def test_native_priority_refuses_missing_attribute(self):
+        from replay.combat_sim import native_priority
+        with self.assertRaises(KeyError):
+            native_priority({6: 1, 7: 1, 8: 1, 10: 1, 11: 1, 12: 1})
 
     def test_priority_refuses_missing_inputs(self):
         from replay.combat_sim import order_by_priority

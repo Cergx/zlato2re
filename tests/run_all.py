@@ -85,7 +85,7 @@ FLOORS = {
     'test_render_player.py': 4,
     'test_scene_geometry.py': 6, 'test_save_corpus.py': 23,
     'test_save_identity.py': 9, 'test_save_r2_legs.py': 3,
-    'test_travel.py': 9, 'test_bt_hero_tail.py': 5,
+    'test_travel.py': 9, 'test_bt_hero_tail.py': 7,
     'test_progress.py': 6,
     'test_native_movement.py': 4, 'test_native_interaction.py': 3,
     'test_native_state_gates.py': 9,
@@ -219,7 +219,7 @@ FLOORS = {
     'test_tier_b_decode.py': 4,
     'test_xp_level.py': 4,
     'test_save_info.py': 4,
-    'test_save_editor.py': 23,
+    'test_save_editor.py': 24,
     'test_life_regen.py': 5,
     'test_stat_training.py': 21,  # +3 reputation getter/change tests
     'test_vk_keys.py': 6,
@@ -286,8 +286,8 @@ FLOORS = {
     'test_c415_held_load_repair.py': 1,
     'test_hero_card.py': 15,
     'test_persons_template.py': 3,
-    'test_skirmish_viewer_path.py': 5,  # viewer skirmish path
-    'test_combat_sim.py': 56,  # +1 LOS gate (2026-12-15); +5 TurnOrderTest (priority order, ties, refusal, hero-not-first, dead skip)
+    'test_skirmish_viewer_path.py': 7,  # viewer skirmish path
+    'test_combat_sim.py': 60,  # +1 LOS gate (2026-12-15); TurnOrderTest: priority f32/modifier arithmetic, save blocks, ties, refusal, start, dead skip
     'test_magic_entries.py': 26,  # +1 immunity getter-fed wire test; +1 gods_ice_blood buff row (brick_wall retargeted); +1 pre-roll resisted; +1 effect-records join; +1 cold float time_scale
     'test_ai_arm.py': 41,  # +1 matrix_gate FUN_140197c8 (2026-12-15); +1 acquire_blocker
     'test_terminal_legs_l13.py': 9,

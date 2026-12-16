@@ -199,6 +199,22 @@ def load_hero(world):
 HERO_ROOT_LIFE_OFFSET = 3 * 4 + 0x11c
 
 
+def load_hero_root_attrs(world):
+    """The root object's 71-dword block (same shape as child blocks).
+
+    The calculator copies 0x47 dwords of this block (0x14007e20) and
+    reads the seven attributes at slots 0..6, so the hero's priority
+    inputs come from here.
+    """
+    try:
+        _length, body = load_hero(world)
+    except struct.error as exc:
+        raise SavError('BT_HERO header is truncated') from exc
+    if HERO_ROOT_LIFE_OFFSET > len(body):
+        raise SavError('BT_HERO root block is truncated')
+    return struct.unpack_from('<71i', body, 12)
+
+
 class SavedHeroRootState(NamedTuple):
     current_life: int
 
@@ -382,6 +398,13 @@ class SavedChildActor(NamedTuple):
     name_id: first preamble dword = dynamic lit-name id
     (sdb/persons/dynamiclitnames.sdb key; slot1: Zemfira 46,
     Evil_Ghost/Ilon 49 — evidence/dur168-kind-field-20261215).
+    attrs: the 71-dword attribute block (same shape as the root block;
+    slots 0..6 = STR, CON, DEX, PER, INT, WIS, LUCK, dword 35 is the
+    doubling input 0x1400cb64(key, 0x18) reads).
+    containers: three parsed containers (None when absent); each is a
+    tuple of item records (48 signed dwords of the 0xc0 record).
+    attrs_offset: the block's byte offset in the hero body (a parse
+    position for editors, not saved data).
     """
 
     name: str
@@ -390,6 +413,9 @@ class SavedChildActor(NamedTuple):
     ep: int
     ap: int
     name_id: int = 0
+    attrs: tuple = ()
+    containers: tuple = ()
+    attrs_offset: int = -1
 
 
 class SavedHeroTail(NamedTuple):
@@ -490,10 +516,20 @@ def _parse_child_actors(body, off):
 
     def container():
         if dword() == 0:
-            return
+            return None
+        items = []
         for _ in range(dword()):
+            if off + 0xc0 > end:
+                raise SavError('BT_HERO child item record truncated')
+            record = struct.unpack_from('<48i', body, off)
             skip(0xc0)
-            skip(dword() * 0x14)
+            extra = dword()
+            if extra < 0:
+                raise SavError('BT_HERO child item extra count negative')
+            skip(extra * 0x14)
+            items.append(record)
+        return tuple(items)
+
 
     while off < end:
         name = text()
@@ -514,21 +550,25 @@ def _parse_child_actors(body, off):
         text()
         text()
         dword()
-        skip(0x11c)
+        if off + 0x11c > end:
+            raise SavError('BT_HERO child record truncated')
+        attrs_offset = off
+        attrs = struct.unpack_from('<71i', body, off)
+        off += 0x11c
         dword()
         life = dword()
         ep = dword()
         ap = dword()
         dword()
-        container()
-        container()
-        container()
+        containers = (container(), container(), container())
         skip(128)
         scount = dword()
         if scount < 0:
             raise SavError('BT_HERO child status count negative')
         skip(scount * 0x14)
-        children.append(SavedChildActor(name, pair, life, ep, ap, name_id))
+        children.append(SavedChildActor(name, pair, life, ep, ap, name_id,
+                                        tuple(attrs), containers,
+                                        attrs_offset))
 
     return tuple(children)
 

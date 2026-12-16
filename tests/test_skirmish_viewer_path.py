@@ -73,6 +73,46 @@ class SkirmishViewerPathTest(unittest.TestCase):
         self.assertEqual([e.get('refused') for e in events
                           if e.get('refused')], ['no-ap'])
 
+    def test_computed_priorities_reproduce_the_native_queue(self):
+        from replay.combat_sim import new_skirmish
+        from replay.input_play import skirmish_inputs, skirmish_priorities
+        saved = self._saved()
+        # The live run39 queue was [(1, 63), (3, 28), (2, 23)] - these
+        # values are computed from the save's own blocks, never
+        # substituted from that observation.
+        self.assertEqual(skirmish_priorities(saved),
+                         {'hero': 63, 'ilon': 28, 'zem': 23})
+        kwargs, refusal = skirmish_inputs(saved)
+        self.assertIsNone(refusal)
+        self.assertEqual(kwargs['turn_priority'],
+                         {'hero': 63, 'ilon': 28, 'zem': 23})
+        # the Viewer attaches to the hero's (resumed) turn ...
+        self.assertEqual(kwargs['current'], 'hero')
+        sk = new_skirmish(**kwargs)
+        self.assertEqual((sk['turn_order'], sk['current']),
+                         (('hero', 'ilon'), 'hero'))
+        # ... while the computed order swaps the default zem/ilon order
+        self.assertEqual(
+            new_skirmish(**{**kwargs, 'include_zem': True})['turn_order'],
+            ('hero', 'ilon', 'zem'))
+
+    def test_npc_block_change_moves_the_computed_priority(self):
+        # Discriminating control on changed inputs: Zemfira's STR
+        # 13 -> 16 makes S 49 -> 52, the base term 12 -> 13 and the f32
+        # 23.7000008 -> 24.7000008 (truncated 23 -> 24).
+        from replay.input_play import skirmish_priorities
+        saved = dict(self._saved())
+        children = list(saved['saved_children'])
+        index = [child.name_id for child in children].index(46)
+        block = list(children[index].attrs)
+        block[0] += 3
+        children[index] = children[index]._replace(attrs=tuple(block))
+        saved['saved_children'] = tuple(children)
+        self.assertEqual(skirmish_priorities(self._saved())['zem'], 23)
+        self.assertEqual(skirmish_priorities(saved)['zem'], 24)
+        # the hero's inputs are untouched by the NPC edit
+        self.assertEqual(skirmish_priorities(saved)['hero'], 63)
+
     def test_other_save_reload_keeps_the_limited_model(self):
         # Reload another state exactly as the load callback does: parse
         # it, assign the entries, drop the old skirmish.
