@@ -1,0 +1,2163 @@
+{
+  "title": "Native L1_3 route controls (live original game, disposable slot0)",
+  "date": "2026-12-16",
+  "source_runs": [
+    "runs/native-l13-diff-20261216/live-run",
+    "runs/native-l13-diff-20261216/live-run2"
+  ],
+  "method": "Read-only memory sampling (actor route current_cell/destination) at 50-60ms during clicks; destination readback at actor+0x60C. Port predictions: pathfind.find_path_to_dest with MHDR+door collision (DoorLayer, sklad closed), SEF 3x3 occupancy stamps, footprint [(0,0)].",
+  "controls": [
+    {
+      "run": "run1",
+      "label": "east1",
+      "start": [
+        279,
+        71
+      ],
+      "dest": [
+        280,
+        71
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        280,
+        71
+      ],
+      "native_settled": [
+        280,
+        71
+      ],
+      "native_trajectory": [
+        [
+          279,
+          71
+        ],
+        [
+          280,
+          71
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            279,
+            71
+          ],
+          [
+            280,
+            71
+          ]
+        ],
+        "port_steps": 1
+      }
+    },
+    {
+      "run": "run1",
+      "label": "diag-se",
+      "start": [
+        280,
+        71
+      ],
+      "dest": [
+        281,
+        72
+      ],
+      "native_status": "rejected_no_destination",
+      "native_destination": [
+        280,
+        71
+      ],
+      "native_settled": [
+        280,
+        71
+      ],
+      "native_trajectory": [
+        [
+          280,
+          71
+        ]
+      ],
+      "port": {
+        "found": false,
+        "raw_cells": [],
+        "port_steps": 0
+      }
+    },
+    {
+      "run": "run1",
+      "label": "diag-nw-back",
+      "start": [
+        280,
+        71
+      ],
+      "dest": [
+        279,
+        70
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        279,
+        70
+      ],
+      "native_settled": [
+        279,
+        70
+      ],
+      "native_trajectory": [
+        [
+          280,
+          71
+        ],
+        [
+          279,
+          70
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            280,
+            71
+          ],
+          [
+            279,
+            70
+          ]
+        ],
+        "port_steps": 1
+      }
+    },
+    {
+      "run": "run1",
+      "label": "to-entry-279-71",
+      "start": [
+        279,
+        70
+      ],
+      "dest": [
+        279,
+        71
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        279,
+        71
+      ],
+      "native_settled": [
+        279,
+        71
+      ],
+      "native_trajectory": [
+        [
+          279,
+          70
+        ],
+        [
+          279,
+          71
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            279,
+            70
+          ],
+          [
+            279,
+            71
+          ]
+        ],
+        "port_steps": 1
+      }
+    },
+    {
+      "run": "run1",
+      "label": "exact-diagonal",
+      "start": [
+        279,
+        71
+      ],
+      "dest": [
+        280,
+        72
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        280,
+        72
+      ],
+      "native_settled": [
+        280,
+        72
+      ],
+      "native_trajectory": [
+        [
+          279,
+          71
+        ],
+        [
+          280,
+          72
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            279,
+            71
+          ],
+          [
+            280,
+            72
+          ]
+        ],
+        "port_steps": 1
+      }
+    },
+    {
+      "run": "run1",
+      "label": "unreachable-blocked",
+      "start": [
+        280,
+        72
+      ],
+      "dest": [
+        285,
+        77
+      ],
+      "native_status": "rejected_no_destination",
+      "native_destination": [
+        280,
+        72
+      ],
+      "native_settled": [
+        280,
+        72
+      ],
+      "native_trajectory": [
+        [
+          280,
+          72
+        ]
+      ],
+      "port": {
+        "found": false,
+        "raw_cells": [],
+        "port_steps": 0
+      }
+    },
+    {
+      "run": "run1",
+      "label": "npc-kotar-click",
+      "start": [
+        280,
+        72
+      ],
+      "dest": [
+        284,
+        68
+      ],
+      "native_status": "rejected_no_destination",
+      "native_destination": [
+        280,
+        72
+      ],
+      "native_settled": [
+        280,
+        72
+      ],
+      "native_trajectory": [
+        [
+          280,
+          72
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            280,
+            72
+          ],
+          [
+            281,
+            71
+          ],
+          [
+            282,
+            70
+          ],
+          [
+            283,
+            69
+          ],
+          [
+            284,
+            68
+          ]
+        ],
+        "port_steps": 4
+      }
+    },
+    {
+      "run": "run1",
+      "label": "to-entry-again",
+      "start": [
+        280,
+        72
+      ],
+      "dest": [
+        279,
+        71
+      ],
+      "native_status": "rejected_no_destination",
+      "native_destination": [
+        280,
+        72
+      ],
+      "native_settled": [
+        280,
+        72
+      ],
+      "native_trajectory": [
+        [
+          280,
+          72
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            280,
+            72
+          ],
+          [
+            279,
+            71
+          ]
+        ],
+        "port_steps": 1
+      }
+    },
+    {
+      "run": "run1",
+      "label": "trek-279-79",
+      "start": [
+        280,
+        72
+      ],
+      "dest": [
+        279,
+        79
+      ],
+      "native_status": "rejected_no_destination",
+      "native_destination": [
+        280,
+        72
+      ],
+      "native_settled": [
+        280,
+        72
+      ],
+      "native_trajectory": [
+        [
+          280,
+          72
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            280,
+            72
+          ],
+          [
+            279,
+            73
+          ],
+          [
+            279,
+            74
+          ],
+          [
+            279,
+            75
+          ],
+          [
+            279,
+            76
+          ],
+          [
+            279,
+            77
+          ],
+          [
+            279,
+            78
+          ],
+          [
+            279,
+            79
+          ]
+        ],
+        "port_steps": 7
+      }
+    },
+    {
+      "run": "run1",
+      "label": "trek-275-86",
+      "start": [
+        280,
+        72
+      ],
+      "dest": [
+        275,
+        86
+      ],
+      "native_status": "rejected_no_destination",
+      "native_destination": [
+        280,
+        72
+      ],
+      "native_settled": [
+        280,
+        72
+      ],
+      "native_trajectory": [
+        [
+          280,
+          72
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            280,
+            72
+          ],
+          [
+            279,
+            73
+          ],
+          [
+            279,
+            74
+          ],
+          [
+            279,
+            75
+          ],
+          [
+            279,
+            76
+          ],
+          [
+            279,
+            77
+          ],
+          [
+            279,
+            78
+          ],
+          [
+            279,
+            79
+          ],
+          [
+            279,
+            80
+          ],
+          [
+            279,
+            81
+          ],
+          [
+            279,
+            82
+          ],
+          [
+            278,
+            83
+          ],
+          [
+            277,
+            84
+          ],
+          [
+            276,
+            85
+          ],
+          [
+            275,
+            86
+          ]
+        ],
+        "port_steps": 14
+      }
+    },
+    {
+      "run": "run1",
+      "label": "trek-271-93",
+      "start": [
+        280,
+        72
+      ],
+      "dest": [
+        271,
+        93
+      ],
+      "native_status": "rejected_no_destination",
+      "native_destination": [
+        280,
+        72
+      ],
+      "native_settled": [
+        280,
+        72
+      ],
+      "native_trajectory": [
+        [
+          280,
+          72
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            280,
+            72
+          ],
+          [
+            279,
+            73
+          ],
+          [
+            278,
+            74
+          ],
+          [
+            278,
+            75
+          ],
+          [
+            278,
+            76
+          ],
+          [
+            278,
+            77
+          ],
+          [
+            278,
+            78
+          ],
+          [
+            278,
+            79
+          ],
+          [
+            278,
+            80
+          ],
+          [
+            278,
+            81
+          ],
+          [
+            278,
+            82
+          ],
+          [
+            277,
+            83
+          ],
+          [
+            276,
+            84
+          ],
+          [
+            275,
+            85
+          ],
+          [
+            274,
+            86
+          ],
+          [
+            273,
+            87
+          ],
+          [
+            272,
+            88
+          ],
+          [
+            272,
+            89
+          ],
+          [
+            272,
+            90
+          ],
+          [
+            272,
+            91
+          ],
+          [
+            272,
+            92
+          ],
+          [
+            271,
+            93
+          ]
+        ],
+        "port_steps": 21
+      }
+    },
+    {
+      "run": "run2",
+      "label": "exact-diagonal",
+      "start": [
+        279,
+        71
+      ],
+      "dest": [
+        280,
+        72
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        280,
+        72
+      ],
+      "native_settled": [
+        280,
+        72
+      ],
+      "native_trajectory": [
+        [
+          279,
+          71
+        ],
+        [
+          280,
+          72
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            279,
+            71
+          ],
+          [
+            280,
+            72
+          ]
+        ],
+        "port_steps": 1
+      }
+    },
+    {
+      "run": "run2",
+      "label": "corner-one-orth",
+      "start": [
+        280,
+        72
+      ],
+      "dest": [
+        279,
+        73
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        279,
+        73
+      ],
+      "native_settled": [
+        279,
+        73
+      ],
+      "native_trajectory": [
+        [
+          280,
+          72
+        ],
+        [
+          279,
+          73
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            280,
+            72
+          ],
+          [
+            279,
+            73
+          ]
+        ],
+        "port_steps": 1
+      }
+    },
+    {
+      "run": "run2",
+      "label": "corner-one-back",
+      "start": [
+        279,
+        73
+      ],
+      "dest": [
+        280,
+        72
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        280,
+        72
+      ],
+      "native_settled": [
+        280,
+        72
+      ],
+      "native_trajectory": [
+        [
+          279,
+          73
+        ],
+        [
+          280,
+          72
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            279,
+            73
+          ],
+          [
+            280,
+            72
+          ]
+        ],
+        "port_steps": 1
+      }
+    },
+    {
+      "run": "run2",
+      "label": "unreachable-blocked",
+      "start": [
+        280,
+        72
+      ],
+      "dest": [
+        285,
+        77
+      ],
+      "native_status": "rejected_no_destination",
+      "native_destination": [
+        280,
+        72
+      ],
+      "native_settled": [
+        280,
+        72
+      ],
+      "native_trajectory": [
+        [
+          280,
+          72
+        ]
+      ],
+      "port": {
+        "found": false,
+        "raw_cells": [],
+        "port_steps": 0
+      }
+    },
+    {
+      "run": "run2",
+      "label": "back-to-entry",
+      "start": [
+        280,
+        72
+      ],
+      "dest": [
+        279,
+        71
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        279,
+        71
+      ],
+      "native_settled": [
+        279,
+        71
+      ],
+      "native_trajectory": [
+        [
+          280,
+          72
+        ],
+        [
+          279,
+          71
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            280,
+            72
+          ],
+          [
+            279,
+            71
+          ]
+        ],
+        "port_steps": 1
+      }
+    },
+    {
+      "run": "run2",
+      "label": "corner-trek-273-81",
+      "start": [
+        279,
+        71
+      ],
+      "dest": [
+        273,
+        81
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        273,
+        81
+      ],
+      "native_settled": [
+        273,
+        81
+      ],
+      "native_trajectory": [
+        [
+          279,
+          71
+        ],
+        [
+          278,
+          72
+        ],
+        [
+          278,
+          73
+        ],
+        [
+          277,
+          74
+        ],
+        [
+          277,
+          75
+        ],
+        [
+          276,
+          75
+        ],
+        [
+          276,
+          76
+        ],
+        [
+          275,
+          77
+        ],
+        [
+          275,
+          78
+        ],
+        [
+          274,
+          79
+        ],
+        [
+          274,
+          80
+        ],
+        [
+          273,
+          81
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            279,
+            71
+          ],
+          [
+            278,
+            72
+          ],
+          [
+            278,
+            73
+          ],
+          [
+            278,
+            74
+          ],
+          [
+            278,
+            75
+          ],
+          [
+            278,
+            76
+          ],
+          [
+            277,
+            77
+          ],
+          [
+            276,
+            78
+          ],
+          [
+            275,
+            79
+          ],
+          [
+            274,
+            80
+          ],
+          [
+            273,
+            81
+          ]
+        ],
+        "port_steps": 10
+      }
+    },
+    {
+      "run": "run2",
+      "label": "corner-trek-267-88",
+      "start": [
+        273,
+        81
+      ],
+      "dest": [
+        267,
+        88
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        267,
+        88
+      ],
+      "native_settled": [
+        270,
+        87
+      ],
+      "native_trajectory": [
+        [
+          273,
+          81
+        ],
+        [
+          273,
+          82
+        ],
+        [
+          273,
+          83
+        ],
+        [
+          273,
+          84
+        ],
+        [
+          273,
+          85
+        ],
+        [
+          272,
+          86
+        ],
+        [
+          271,
+          87
+        ],
+        [
+          270,
+          87
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            273,
+            81
+          ],
+          [
+            273,
+            82
+          ],
+          [
+            273,
+            83
+          ],
+          [
+            273,
+            84
+          ],
+          [
+            273,
+            85
+          ],
+          [
+            272,
+            86
+          ],
+          [
+            271,
+            87
+          ],
+          [
+            270,
+            87
+          ],
+          [
+            269,
+            87
+          ],
+          [
+            268,
+            88
+          ],
+          [
+            267,
+            88
+          ]
+        ],
+        "port_steps": 10
+      }
+    },
+    {
+      "run": "run2",
+      "label": "corner-trek-257-89",
+      "start": [
+        270,
+        87
+      ],
+      "dest": [
+        257,
+        89
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        257,
+        89
+      ],
+      "native_settled": [
+        257,
+        89
+      ],
+      "native_trajectory": [
+        [
+          270,
+          87
+        ],
+        [
+          270,
+          88
+        ],
+        [
+          269,
+          89
+        ],
+        [
+          268,
+          89
+        ],
+        [
+          267,
+          89
+        ],
+        [
+          266,
+          89
+        ],
+        [
+          265,
+          89
+        ],
+        [
+          264,
+          89
+        ],
+        [
+          263,
+          89
+        ],
+        [
+          262,
+          89
+        ],
+        [
+          261,
+          89
+        ],
+        [
+          260,
+          89
+        ],
+        [
+          259,
+          89
+        ],
+        [
+          258,
+          89
+        ],
+        [
+          257,
+          89
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            270,
+            87
+          ],
+          [
+            269,
+            87
+          ],
+          [
+            268,
+            88
+          ],
+          [
+            267,
+            88
+          ],
+          [
+            266,
+            88
+          ],
+          [
+            265,
+            88
+          ],
+          [
+            264,
+            88
+          ],
+          [
+            263,
+            88
+          ],
+          [
+            262,
+            88
+          ],
+          [
+            261,
+            88
+          ],
+          [
+            260,
+            88
+          ],
+          [
+            259,
+            88
+          ],
+          [
+            258,
+            88
+          ],
+          [
+            257,
+            89
+          ]
+        ],
+        "port_steps": 13
+      }
+    },
+    {
+      "run": "run2",
+      "label": "corner-trek-247-97",
+      "start": [
+        257,
+        89
+      ],
+      "dest": [
+        247,
+        97
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        247,
+        97
+      ],
+      "native_settled": [
+        247,
+        97
+      ],
+      "native_trajectory": [
+        [
+          257,
+          89
+        ],
+        [
+          256,
+          90
+        ],
+        [
+          255,
+          90
+        ],
+        [
+          255,
+          91
+        ],
+        [
+          254,
+          91
+        ],
+        [
+          254,
+          92
+        ],
+        [
+          253,
+          92
+        ],
+        [
+          253,
+          93
+        ],
+        [
+          252,
+          93
+        ],
+        [
+          251,
+          93
+        ],
+        [
+          251,
+          94
+        ],
+        [
+          250,
+          94
+        ],
+        [
+          250,
+          95
+        ],
+        [
+          249,
+          95
+        ],
+        [
+          249,
+          96
+        ],
+        [
+          248,
+          96
+        ],
+        [
+          247,
+          97
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            257,
+            89
+          ],
+          [
+            256,
+            90
+          ],
+          [
+            255,
+            91
+          ],
+          [
+            254,
+            92
+          ],
+          [
+            253,
+            92
+          ],
+          [
+            252,
+            93
+          ],
+          [
+            251,
+            94
+          ],
+          [
+            250,
+            95
+          ],
+          [
+            249,
+            95
+          ],
+          [
+            248,
+            96
+          ],
+          [
+            247,
+            97
+          ]
+        ],
+        "port_steps": 10
+      }
+    },
+    {
+      "run": "run2",
+      "label": "door-trek-247-97",
+      "start": [
+        247,
+        97
+      ],
+      "dest": [
+        247,
+        97
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        247,
+        97
+      ],
+      "native_settled": [
+        247,
+        97
+      ],
+      "native_trajectory": [
+        [
+          247,
+          97
+        ]
+      ],
+      "port": {
+        "found": false,
+        "raw_cells": [],
+        "port_steps": 0
+      }
+    },
+    {
+      "run": "run2",
+      "label": "door-trek-257-89",
+      "start": [
+        247,
+        97
+      ],
+      "dest": [
+        257,
+        89
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        257,
+        89
+      ],
+      "native_settled": [
+        257,
+        89
+      ],
+      "native_trajectory": [
+        [
+          247,
+          97
+        ],
+        [
+          248,
+          96
+        ],
+        [
+          249,
+          96
+        ],
+        [
+          249,
+          95
+        ],
+        [
+          250,
+          95
+        ],
+        [
+          250,
+          94
+        ],
+        [
+          251,
+          94
+        ],
+        [
+          252,
+          93
+        ],
+        [
+          253,
+          93
+        ],
+        [
+          253,
+          92
+        ],
+        [
+          254,
+          92
+        ],
+        [
+          254,
+          91
+        ],
+        [
+          255,
+          91
+        ],
+        [
+          255,
+          90
+        ],
+        [
+          256,
+          90
+        ],
+        [
+          257,
+          89
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            247,
+            97
+          ],
+          [
+            248,
+            96
+          ],
+          [
+            249,
+            96
+          ],
+          [
+            250,
+            96
+          ],
+          [
+            251,
+            95
+          ],
+          [
+            252,
+            94
+          ],
+          [
+            253,
+            93
+          ],
+          [
+            254,
+            92
+          ],
+          [
+            255,
+            91
+          ],
+          [
+            256,
+            90
+          ],
+          [
+            257,
+            89
+          ]
+        ],
+        "port_steps": 10
+      }
+    },
+    {
+      "run": "run2",
+      "label": "door-trek-267-88",
+      "start": [
+        257,
+        89
+      ],
+      "dest": [
+        267,
+        88
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        267,
+        88
+      ],
+      "native_settled": [
+        264,
+        88
+      ],
+      "native_trajectory": [
+        [
+          257,
+          89
+        ],
+        [
+          258,
+          89
+        ],
+        [
+          259,
+          89
+        ],
+        [
+          260,
+          89
+        ],
+        [
+          261,
+          89
+        ],
+        [
+          262,
+          89
+        ],
+        [
+          262,
+          88
+        ],
+        [
+          263,
+          88
+        ],
+        [
+          264,
+          88
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            257,
+            89
+          ],
+          [
+            258,
+            89
+          ],
+          [
+            259,
+            89
+          ],
+          [
+            260,
+            89
+          ],
+          [
+            261,
+            89
+          ],
+          [
+            262,
+            89
+          ],
+          [
+            263,
+            89
+          ],
+          [
+            264,
+            89
+          ],
+          [
+            265,
+            89
+          ],
+          [
+            266,
+            89
+          ],
+          [
+            267,
+            88
+          ]
+        ],
+        "port_steps": 10
+      }
+    },
+    {
+      "run": "run2",
+      "label": "door-trek-273-81",
+      "start": [
+        264,
+        88
+      ],
+      "dest": [
+        273,
+        81
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        273,
+        81
+      ],
+      "native_settled": [
+        273,
+        81
+      ],
+      "native_trajectory": [
+        [
+          264,
+          88
+        ],
+        [
+          265,
+          89
+        ],
+        [
+          266,
+          89
+        ],
+        [
+          267,
+          89
+        ],
+        [
+          268,
+          89
+        ],
+        [
+          269,
+          89
+        ],
+        [
+          270,
+          88
+        ],
+        [
+          271,
+          87
+        ],
+        [
+          272,
+          86
+        ],
+        [
+          273,
+          85
+        ],
+        [
+          273,
+          84
+        ],
+        [
+          273,
+          83
+        ],
+        [
+          273,
+          82
+        ],
+        [
+          273,
+          81
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            264,
+            88
+          ],
+          [
+            265,
+            88
+          ],
+          [
+            266,
+            88
+          ],
+          [
+            267,
+            88
+          ],
+          [
+            268,
+            88
+          ],
+          [
+            269,
+            87
+          ],
+          [
+            270,
+            87
+          ],
+          [
+            271,
+            87
+          ],
+          [
+            272,
+            86
+          ],
+          [
+            273,
+            85
+          ],
+          [
+            273,
+            84
+          ],
+          [
+            273,
+            83
+          ],
+          [
+            273,
+            82
+          ],
+          [
+            273,
+            81
+          ]
+        ],
+        "port_steps": 13
+      }
+    },
+    {
+      "run": "run2",
+      "label": "door-trek-279-71",
+      "start": [
+        273,
+        81
+      ],
+      "dest": [
+        279,
+        71
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        279,
+        71
+      ],
+      "native_settled": [
+        279,
+        71
+      ],
+      "native_trajectory": [
+        [
+          273,
+          81
+        ],
+        [
+          274,
+          80
+        ],
+        [
+          274,
+          79
+        ],
+        [
+          275,
+          78
+        ],
+        [
+          275,
+          77
+        ],
+        [
+          276,
+          77
+        ],
+        [
+          276,
+          76
+        ],
+        [
+          277,
+          75
+        ],
+        [
+          277,
+          74
+        ],
+        [
+          278,
+          73
+        ],
+        [
+          278,
+          72
+        ],
+        [
+          279,
+          72
+        ],
+        [
+          279,
+          71
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            273,
+            81
+          ],
+          [
+            274,
+            80
+          ],
+          [
+            274,
+            79
+          ],
+          [
+            274,
+            78
+          ],
+          [
+            274,
+            77
+          ],
+          [
+            274,
+            76
+          ],
+          [
+            275,
+            75
+          ],
+          [
+            276,
+            74
+          ],
+          [
+            277,
+            73
+          ],
+          [
+            278,
+            72
+          ],
+          [
+            279,
+            71
+          ]
+        ],
+        "port_steps": 10
+      }
+    },
+    {
+      "run": "run2",
+      "label": "door-trek-279-79",
+      "start": [
+        279,
+        71
+      ],
+      "dest": [
+        279,
+        79
+      ],
+      "native_status": "accepted",
+      "native_destination": [
+        279,
+        79
+      ],
+      "native_settled": [
+        279,
+        79
+      ],
+      "native_trajectory": [
+        [
+          279,
+          71
+        ],
+        [
+          279,
+          72
+        ],
+        [
+          279,
+          73
+        ],
+        [
+          279,
+          74
+        ],
+        [
+          279,
+          75
+        ],
+        [
+          279,
+          76
+        ],
+        [
+          279,
+          77
+        ],
+        [
+          279,
+          78
+        ],
+        [
+          279,
+          79
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            279,
+            71
+          ],
+          [
+            279,
+            72
+          ],
+          [
+            279,
+            73
+          ],
+          [
+            279,
+            74
+          ],
+          [
+            279,
+            75
+          ],
+          [
+            279,
+            76
+          ],
+          [
+            279,
+            77
+          ],
+          [
+            279,
+            78
+          ],
+          [
+            279,
+            79
+          ]
+        ],
+        "port_steps": 8
+      }
+    },
+    {
+      "run": "run2",
+      "label": "door-trek-275-86",
+      "start": [
+        279,
+        79
+      ],
+      "dest": [
+        275,
+        86
+      ],
+      "native_status": "rejected_no_destination",
+      "native_destination": [
+        275,
+        92
+      ],
+      "native_settled": [
+        275,
+        84
+      ],
+      "native_trajectory": [
+        [
+          279,
+          79
+        ],
+        [
+          278,
+          80
+        ],
+        [
+          277,
+          81
+        ],
+        [
+          277,
+          82
+        ],
+        [
+          276,
+          82
+        ],
+        [
+          276,
+          83
+        ],
+        [
+          275,
+          83
+        ],
+        [
+          275,
+          84
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            279,
+            79
+          ],
+          [
+            279,
+            80
+          ],
+          [
+            279,
+            81
+          ],
+          [
+            279,
+            82
+          ],
+          [
+            278,
+            83
+          ],
+          [
+            277,
+            84
+          ],
+          [
+            276,
+            85
+          ],
+          [
+            275,
+            86
+          ]
+        ],
+        "port_steps": 7
+      }
+    },
+    {
+      "run": "run2",
+      "label": "door-trek-271-93",
+      "start": [
+        275,
+        84
+      ],
+      "dest": [
+        271,
+        93
+      ],
+      "native_status": "rejected_no_destination",
+      "native_destination": [
+        275,
+        92
+      ],
+      "native_settled": [
+        275,
+        84
+      ],
+      "native_trajectory": [
+        [
+          275,
+          84
+        ]
+      ],
+      "port": {
+        "found": true,
+        "raw_cells": [
+          [
+            275,
+            84
+          ],
+          [
+            275,
+            85
+          ],
+          [
+            274,
+            86
+          ],
+          [
+            273,
+            87
+          ],
+          [
+            272,
+            88
+          ],
+          [
+            272,
+            89
+          ],
+          [
+            272,
+            90
+          ],
+          [
+            272,
+            91
+          ],
+          [
+            272,
+            92
+          ],
+          [
+            271,
+            93
+          ]
+        ],
+        "port_steps": 9
+      }
+    }
+  ]
+}
