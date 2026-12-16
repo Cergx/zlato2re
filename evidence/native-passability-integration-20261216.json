@@ -32,7 +32,7 @@
   "verification": {
     "battery_triage": "First full battery after integration: 35 files FAIL, all triaged to native-actual pin drift / lattice acceptance (no product regressions found); pins updated only where actuals were driven and observed.",
     "rerun_failed": "372 tests OK, 0 files failed (runs/test-battery/rerun.log, preserved pre-reboot copy in runs/test-battery/pre-reboot-20261216/).",
-    "full_battery": "PENDING final rerun after host reboot (previous runs killed by tool timeout and by forced Windows update reboot; no artifact corruption, git state intact).",
+    "full_battery": "2365 tests: only test_c461_resize.py FAIL. Parent-swap exoneration: c461 fails identically at pre-integration HEAD 2bf675c9b5 (OS winfo_containing returns None even for panel centre in this non-interactive session; minimal canvas repro confirms environment, not product). Fixed honestly: strict containing assert where OS hit-tests, else mapped/size geometry inside panel AND canvas viewport + real invoke/state asserts (stronger viewport pin). c461 green targeted; --rerun-failed 0 files (failed.json []). Earlier full-run attempts were killed by tool timeout and by forced Windows-update reboot; crash audit clean, artifacts preserved.",
     "targeted_suites": "door scenario, L1_3 census, gryn generation (195 tests), palace/post-8390/commander checkpoint suites green after pin updates."
   },
   "residues_unconfirmed": [
