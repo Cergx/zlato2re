@@ -1249,7 +1249,10 @@ class TestMoveApBudget(unittest.TestCase):
         self._run(world)
         self.assertEqual(world.current_cell, (57, 69))
         self.assertEqual(world.destination, (57, 69))
-        self.assertEqual((world.combat.ap, world.combat.accumulator), (15, 0))
+        # The gate is off: AP is not drained, but the charge still
+        # accumulates (live-run37: acc grows while the gate is 0).
+        self.assertEqual(world.combat.ap, 15)
+        self.assertGreater(world.combat.accumulator, 0)
 
     def test_combat_refusal_keeps_state_and_retry_is_accepted(self):
         world = GroundMovement()

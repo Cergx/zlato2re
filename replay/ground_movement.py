@@ -383,11 +383,19 @@ class GroundMovement:
         return total
 
     def _charge_combat(self):
-        """One executed movement tick: charge, drain, and end the turn at AP 0."""
+        """One executed movement tick: charge, drain, and end the turn at AP 0.
+
+        The charge (+0x614 += rounded speed) is NOT gated by the turn gate
+        (world+0x605c): live-run37 shows acc_614 growing 6 -> 255 while the
+        gate is 0 and AP stays 27 (Zemfira walking after the turn cycle).
+        Only the drain and the AP-0 turn end are gated.
+        """
         combat = self.combat
-        if combat is None or not combat.turn_active:
+        if combat is None:
             return
         combat.accumulator += _round_half_away(math.hypot(*self.velocity))
+        if not combat.turn_active:
+            return
         combat.ap, combat.accumulator, _debit = drain_ap(
             combat.ap, combat.accumulator)
         if combat.ap <= 0:

@@ -14,6 +14,13 @@ re-interpretation has to confront the trace, not just a summary:
   same refill;
 - the charge remainder acc_614 stays in 0..7 and the hero's AP never
   rises while the gate is 1.
+
+run37 adds input markers in the same monotonic clock as the slices, so
+the position of the FIRST slice relative to the presses is checkable:
+before Space#1 the gate is 0 and turns on only after it; after Space#2
+the companions spend down to 0, then the gate clears and all AP is
+refilled; afterwards the charge accumulator keeps growing with no AP
+drain (the charge is not gated, the drain is).
 """
 import json
 import os
@@ -94,6 +101,65 @@ class TestTurnApTimeline(unittest.TestCase):
         self.assertEqual(modes, {0, 1})  # never the battle mode 2
         hero = [ap(s, 1) for s in tl if s[1] == 1]
         self.assertEqual(hero, sorted(hero, reverse=True))
+
+
+class TestRun37InputOrder(unittest.TestCase):
+    """First slice vs input markers, in one clock (run37_pre_space2)."""
+
+    def setUp(self):
+        data = timelines()
+        self.tl = data['run37_pre_space2']
+        self.mk = data['run37_markers']
+
+    def test_first_slice_precedes_space1_and_gate_turns_on_after_it(self):
+        first = self.tl[0]
+        self.assertLessEqual(first[0], self.mk['space1'][0])
+        self.assertEqual(first[1], 0)          # gate off before combat entry
+        on = next(s for s in self.tl if s[1] == 1)
+        self.assertGreater(on[0], self.mk['space1'][0])
+        self.assertLessEqual(on[0], self.mk['space1'][1] + 1.0)
+
+    def test_gate_clear_follows_space2_not_space1(self):
+        trans = [(old, new, t) for old, new, t in gate_transitions(self.tl)]
+        self.assertEqual([(o, n) for o, n, _ in trans], [(0, 1), (1, 0)])
+        self.assertGreater(trans[0][2], self.mk['space1'][0])
+        self.assertGreater(trans[1][2], self.mk['space2'][0])
+
+    def test_spend_between_the_presses_and_refill_at_the_cycle_end(self):
+        # between Space#1 and Space#2 the hero spends and never refills
+        between = [s for s in self.tl if self.mk['space1'][1] < s[0] < self.mk['space2'][0]]
+        hero = [ap(s, 1) for s in between]
+        self.assertTrue(hero and hero == sorted(hero, reverse=True))
+        self.assertLess(min(hero), 38)
+        # after Space#2 a companion spends down to 0 BEFORE the gate clears
+        clear = next(s for s in self.tl if s[1] == 0 and s[0] > self.mk['space2'][0])
+        zero = [s for s in self.tl if s[0] < clear[0] and ap(s, 2) == 0]
+        self.assertTrue(zero)
+        # the clear slice already carries the full refill: their order inside
+        # one 0.1 s slice is NOT resolvable from this data
+        self.assertEqual([ap(clear, i) for i in (1, 2, 3)], [38, 27, 12])
+
+    def test_charge_grows_after_the_cycle_without_ap_drain(self):
+        clear_t = next(s[0] for s in self.tl if s[1] == 0 and s[0] > self.mk['space2'][0])
+        after = [s for s in self.tl if s[0] > clear_t]
+        zem_acc = [row(s, 2)[2] for s in after]
+        self.assertGreater(max(zem_acc), 7)
+        self.assertEqual({ap(s, 2) for s in after}, {27})
+        moved = {tuple(row(s, 2)[4]) for s in after}
+        self.assertGreater(len(moved), 5)      # she was walking, not idle
+
+
+class TestRun36Provenance(unittest.TestCase):
+    """The retracted 'before Space#1' attribution cannot come back silently."""
+
+    def test_saved_script_reads_the_gate_only_after_space1(self):
+        prov = timelines()['run36_provenance']
+        self.assertLess(prov['space1_line'], prov['world_reader_line'])
+        self.assertLess(prov['world_reader_line'], prov['thread_start_line'])
+        self.assertTrue(all(k.startswith('l13diff27_')
+                            for k in prov['gate_manifest_keys']))
+        self.assertIn('0x1407FAFC+0x8C', prov['pre_space1_source'])
+        self.assertIn('different object and field', prov['movement_mode_is_not_gate'])
 
 
 if __name__ == '__main__':

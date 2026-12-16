@@ -577,7 +577,8 @@ class SkirmishMovementTest(unittest.TestCase):
     def test_executor_accepts_commands_after_exhaustion_without_owner(self):
         # Pinned offline case: AP 1, diagonal command, then the executor
         # takes another command BEFORE start_turn and walks it with no
-        # drain. Executor-level fact only, not a combat rule.
+        # drain (the charge still accumulates - live-run37). Executor-level
+        # fact only, not a combat rule.
         from ground_movement import CombatMoveState, GroundMovement
         world = GroundMovement()
         world.combat = CombatMoveState(ap=1, max_ap=38)
@@ -592,7 +593,8 @@ class SkirmishMovementTest(unittest.TestCase):
         for now_ms in range(8000, 16000, 16):
             world.advance(now_ms)
         self.assertEqual(world.current_cell, (72, 80))
-        self.assertEqual((world.combat.ap, world.combat.accumulator), (0, 4))
+        self.assertEqual(world.combat.ap, 0)          # no drain while the gate is off
+        self.assertEqual(world.combat.accumulator, 34)  # charge is not gated
 
     def test_one_battle_shares_position_ap_and_remainder(self):
         # End-to-end through the public commands: move, act, move on the
