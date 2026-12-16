@@ -50,7 +50,7 @@
   "combat_vs_ordinary": {
     "shared": "8-directional A* FUN_14010d38, executor FUN_14021060 with segment selection FUN_14020444 and step publish FUN_14020260, weighted velocity, LOS/occupancy, door layer.",
     "combat_only": "turn AP system (max recompute FUN_140182c0, turn end FUN_14017298), step-cost accumulator and drain (FUN_1401b66c), pre-move reach limit 8*AP+8 on the player command, and the AI move gate FUN_14019acc (AP > 3 else AP = 0).",
-    "refusal_vs_partial": "FUN_140217c0 world-gate failure or FUN_14010d38 failure returns -1 (full refusal, destination unchanged); a reach-limit hit returns 0x3d after the target was stored (accepted command, partial execution). The over-budget case was partial execution, not a refusal."
+    "refusal_vs_partial": "FUN_14021754 returns -1 on the world-gate or search failure (full refusal); the requested cell is stored at +0x598/+0x59c and +0x60c/+0x610 before the search, and +0x5b8/+0x5bc is initialized from +0x60c/+0x610 only when the executor starts a route (FUN_14020444), so no walk follows a refusal but the target fields are not proven untouched. A reach-limit hit returns 0x3d after the target was stored (accepted command, partial execution). The over-budget case was partial execution, not a refusal."
   },
   "confidence": {
     "PROVEN_STATIC": [
