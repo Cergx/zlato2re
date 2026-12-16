@@ -34,6 +34,19 @@ FIXTURE = os.path.join(ROOT, 'evidence', 'scenarios',
                        'native-l13-route-controls.json')
 SETTLE_ANOMALY = {('run2', 'corner-trek-267-88'),
                   ('run2', 'door-trek-267-88')}
+# Door-interact clicks are command semantics, not move routes: the
+# generic move-agreement sweep excludes them (asserted separately in
+# test_door_mechanism). corner-cut-1's long trek is excluded for a
+# different documented reason (SEF-stamp occupancy over-blocks a
+# corridor the native hero walked; pinned in test_corner_cut).
+MECHANISM_LABELS = {'inside-deep-first', 'exit-again',
+                    'exit-attempt-closed', 'exit-to-front',
+                    'corner-cut-1'}
+
+
+def _is_mechanism(control):
+    return (control['label'].startswith('door-')
+            or control['label'] in MECHANISM_LABELS)
 DIAGONAL_CONTROLS = {
     ('run1', 'exact-diagonal'), ('run2', 'exact-diagonal'),
     ('run1', 'diag-nw-back'), ('run2', 'corner-one-orth'),
@@ -66,6 +79,8 @@ class NativeL13FixturesTest(unittest.TestCase):
         for c in self.controls:
             if c['native_status'] != 'accepted':
                 continue
+            if _is_mechanism(c):
+                continue
             if c.get('start') == c.get('dest'):
                 continue  # trivial no-op clicks carry no route evidence
             self.assertTrue(c['port']['found'], c['label'])
@@ -81,20 +96,25 @@ class NativeL13FixturesTest(unittest.TestCase):
         self.assertGreaterEqual(checked, 10)
 
     def test_mhdr_anomaly_cells_pinned(self):
-        # Native hero occupied (255,90) and (251,93) although the MHDR
-        # static bit marks them blocked (2 of 71 distinct sampled cells;
+        # Native hero occupied a few cells although the MHDR static bit
+        # marks them blocked (5 of 184 distinct sampled non-door cells;
         # identity alignment beats every shift/transpose). Port planner
-        # detours around them; endpoints still agree. Pinned explicitly
-        # so the MHDR incompleteness cannot silently grow.
+        # detours around them; endpoints still agree. Door CG cells
+        # are excluded (occupied legitimately while the door is open).
+        # Pinned explicitly so MHDR incompleteness cannot silently grow.
         occupied = set()
         for c in self.controls:
+            if _is_mechanism(c):
+                continue
             for t in (c['native_trajectory'] or []):
                 occupied.add(tuple(t))
             if c['native_settled']:
                 occupied.add(tuple(c['native_settled']))
+        cg = self.layer.doors['door_sklad']['cg']
         violations = {cell for cell in occupied
-                      if self.layer.blocked(*cell)}
-        self.assertEqual(violations, {(255, 90), (251, 93)})
+                      if cell not in cg and self.layer.blocked(*cell)}
+        self.assertEqual(violations, {(255, 90), (251, 93), (202, 160),
+                                      (211, 141), (212, 140)})
 
     def test_diagonal_single_steps_native_and_port(self):
         for key in DIAGONAL_CONTROLS:
@@ -125,6 +145,61 @@ class NativeL13FixturesTest(unittest.TestCase):
         self.assertEqual(c['native_settled'], c['start'])
         # Port move-planner (occupant admitted) would walk there; native
         # opened dialogue instead (run1 save-menu.png shows the page).
+        self.assertTrue(c['port']['found'])
+
+    def test_corner_cut_both_orthogonals_blocked(self):
+        # (179,155)->(180,156): destination free, BOTH orthogonal
+        # neighbours MHDR-blocked. Native hero steps diagonally
+        # directly (no corner rule); port raw route ends with the
+        # same diagonal step.
+        c = self.by_key[('run5', 'corner-cut-2')]
+        self.assertEqual(c['native_status'], 'accepted')
+        self.assertEqual(c['native_trajectory'], [[179, 155], [180, 156]])
+        self.assertTrue(self.layer.blocked(180, 155))
+        self.assertTrue(self.layer.blocked(179, 156))
+        self.assertFalse(self.layer.blocked(180, 156))
+        self.assertEqual(c['port']['raw_cells'][-2:],
+                         [[179, 155], [180, 156]])
+        # Long trek into the corner: native accepted; port SEF-stamp
+        # occupancy over-blocks some corridor (documented divergence,
+        # endpoint still reached natively).
+        c1 = self.by_key[('run5', 'corner-cut-1')]
+        self.assertEqual(c1['native_status'], 'accepted')
+        self.assertFalse(c1['port']['found'])
+
+    def test_door_mechanism(self):
+        # Approach alone does not open: dest registered, hero stays.
+        c = self.by_key[('run5', 'inside-deep-first')]
+        self.assertEqual(c['native_destination'], [260, 120])
+        self.assertEqual(c['native_settled'], [253, 112])
+        self.assertFalse(c['port']['found'])
+        # Click the door cell: rejected as a move, hero steps to the
+        # adjacent interaction cell (253,111); door toggles open.
+        c = self.by_key[('run5', 'door-click')]
+        self.assertEqual(c['native_status'], 'rejected_no_destination')
+        self.assertEqual(c['native_settled'], [253, 111])
+        # Next inside click passes through the doorway CG cells.
+        c = self.by_key[('run5', 'inside-deep-second')]
+        self.assertEqual(c['native_status'], 'accepted')
+        self.assertEqual(c['native_settled'], [260, 120])
+        traj = {tuple(t) for t in c['native_trajectory']}
+        self.assertTrue(traj & self.layer.doors['door_sklad']['cg'])
+        self.assertTrue(c['port']['found'])
+        self.assertTrue({tuple(t) for t in c['port']['raw_cells']}
+                        & self.layer.doors['door_sklad']['cg'])
+        # Resume (run11): saved inside at (257,113) with door open;
+        # clicking the front cell interacts (steps to (257,114),
+        # toggles closed) instead of walking out, although the port
+        # move-planner with the door open finds the exit route
+        # (documented command-semantics divergence).
+        c = self.by_key[('run11', 'exit-to-front')]
+        self.assertEqual(c['native_status'], 'rejected_no_destination')
+        self.assertEqual(c['native_settled'], [257, 114])
+        self.assertTrue(c['port']['found'])
+        # After re-open interact, clicking the doorway walks through.
+        c = self.by_key[('run11', 'door-click-open')]
+        self.assertEqual(c['native_status'], 'accepted')
+        self.assertEqual(c['native_settled'], [254, 112])
         self.assertTrue(c['port']['found'])
 
     def test_run1_post_dialogue_controls_excluded(self):
