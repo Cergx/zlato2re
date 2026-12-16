@@ -444,6 +444,9 @@ def skirmish_action(sk) -> list:
     st = sk['state']
     if battle_over(st) or sk.get('current') != 'hero':
         return []
+    if sk.get('movement') is not None:
+        st.setdefault('positions', {})['hero'] = tuple(
+            sk['movement'].current_cell)
     return step_attack(st, 'hero', 'ilon', sk['rng'], sk['arm_rng'],
                        sk['round'])
 
@@ -453,9 +456,19 @@ def skirmish_end_turn(sk) -> list:
     turn_order, then control returns to the first participant
     (hero) with begin_turn recompute and round incremented.
     Stops early when the battle ends. No-op [] when over."""
-    st = sk['state']
-    if battle_over(st):
+    if battle_over(sk['state']):
         return []
+    return _cycle_turns(sk)
+
+
+def _cycle_turns(sk) -> list:
+    """One turn cycle from the current participant back to the hero.
+
+    The hero's AP is restored only by begin_turn at the real turn
+    start, never earlier. Shared by the explicit pass and by the
+    automatic transition after AP exhaustion (exactly one call).
+    """
+    st = sk['state']
     events = []
     order = sk['turn_order']
     idx = order.index(sk.get('current', 'hero'))
@@ -467,6 +480,10 @@ def skirmish_end_turn(sk) -> list:
         if nxt == 'hero':
             begin_turn(st, 'hero')
             sk['current'] = 'hero'
+            mv = sk.get('movement')
+            if mv is not None and mv.combat is not None:
+                mv.combat.max_ap = st['turn_ap'].get('hero', mv.combat.max_ap)
+                mv.start_turn()
             break
         if not st['alive'].get(nxt):
             continue
@@ -477,6 +494,68 @@ def skirmish_end_turn(sk) -> list:
                               sk['round'])
         if battle_over(st):
             break
+    return events
+
+
+def skirmish_move(sk, target, now_ms, movement=None) -> list:
+    """PUBLIC combat move: one hero ground command in the current turn.
+
+    Reuses replay/ground_movement.GroundMovement as the single executor.
+    The hero's position, AP pool and charge remainder are shared with
+    skirmish_action: an attack debits pools['hero'][1]; the next move
+    starts from that AP with the carried remainder. When the running
+    drain reaches AP 0 the turn transition runs exactly once
+    (_cycle_turns), and AP is restored only there by begin_turn.
+
+    Turn ownership is gated HERE: the executor itself has no owner
+    notion (it accepts commands after AP exhaustion). movement= lets
+    an existing consumer (the Tk viewer) share its own executor so
+    there is one position, not a second simulator.
+    """
+    from ground_movement import CombatMoveState, GroundMovement
+    st = sk['state']
+    if not st['alive'].get('hero'):
+        return [{'move': 'refused', 'refused': 'hero-down'}]
+    if battle_over(st):
+        return [{'move': 'refused', 'refused': 'battle-over'}]
+    if sk.get('current') != 'hero':
+        return [{'move': 'refused', 'refused': 'not-hero-turn'}]
+    mv = movement if movement is not None else sk.get('movement')
+    if mv is None:
+        mv = GroundMovement()
+    sk['movement'] = mv
+    combat = mv.combat
+    if combat is None:
+        combat = CombatMoveState(
+            ap=st['pools']['hero'][1],
+            max_ap=st['turn_ap'].get('hero', st['pools']['hero'][1]))
+        mv.combat = combat
+    else:
+        combat.ap = st['pools']['hero'][1]
+        combat.max_ap = st['turn_ap'].get('hero', combat.max_ap)
+        combat.turn_active = True
+        combat.stopped = None
+    # One position: the executor is the single source, mirrored into the
+    # skirmish's attack positions (the viewer does the same before actions).
+    st.setdefault('positions', {})['hero'] = tuple(mv.current_cell)
+    if not mv.command_cell(target, now_ms):
+        return [{'move': 'refused', 'refused': 'route',
+                 'detail': mv.route_error}]
+    cursor = now_ms
+    for _ in range(120000 // 16):
+        if not mv.moving and not mv.turning:
+            break
+        cursor += 16
+        mv.advance(cursor)
+    st.setdefault('positions', {})['hero'] = tuple(mv.current_cell)
+    st['pools']['hero'][1] = combat.ap
+    events = [{'move': 'executed', 'cell': tuple(mv.current_cell),
+               'ap_after': combat.ap, 'acc_after': combat.accumulator,
+               'stopped': combat.stopped}]
+    if not combat.turn_active and not battle_over(st):
+        events += _cycle_turns(sk)
+    if battle_over(st):
+        combat.turn_active = False
     return events
 
 

@@ -12,7 +12,8 @@ from replay.combat_sim import (MAX_LIFE, ORDER, FAMILY_AMMO, begin_turn,
                                combat_sfx_keys, new_battle_state,
                                new_skirmish, presentation_events,
                                simulate_battle, skirmish_action,
-                               skirmish_end_turn, step_attack,
+                               skirmish_end_turn, skirmish_move,
+                               step_attack, set_life,
                                worn_ranged_family)
 
 
@@ -491,6 +492,129 @@ class CombatSimTest(unittest.TestCase):
         refused = [e for e in zem_shots if e.get('refused') == 'no-ammo']
         self.assertEqual(len(fired), 1)
         self.assertGreater(len(refused), 0)
+
+
+class SkirmishMovementTest(unittest.TestCase):
+    """Movement inside one skirmish: shared position/AP/remainder.
+
+    The GroundMovement executor has no turn ownership by design; the
+    combat layer (skirmish_move) gates commands and owns the AP state.
+    """
+
+    def _skirmish(self, **kwargs):
+        options = dict(hero_pools=(50, 38), seed=1,
+                       positions={'ilon': (75, 82)},
+                       weapon_range={'hero': 100})
+        options.update(kwargs)
+        return new_skirmish(**options)
+
+    def test_executor_accepts_commands_after_exhaustion_without_owner(self):
+        # Pinned offline case: AP 1, diagonal command, then the executor
+        # takes another command BEFORE start_turn and walks it with no
+        # drain. Executor-level fact only, not a combat rule.
+        from ground_movement import CombatMoveState, GroundMovement
+        world = GroundMovement()
+        world.combat = CombatMoveState(ap=1, max_ap=38)
+        self.assertTrue(world.command_screen(718, 448, 0))
+        for now_ms in range(0, 8000, 16):
+            world.advance(now_ms)
+        self.assertEqual(world.current_cell, (74, 82))
+        self.assertEqual((world.combat.ap, world.combat.accumulator), (0, 4))
+        self.assertFalse(world.combat.turn_active)
+        self.assertEqual(world.combat.stopped, 'ap-exhausted')
+        self.assertTrue(world.command_screen(694, 430, 8000))
+        for now_ms in range(8000, 16000, 16):
+            world.advance(now_ms)
+        self.assertEqual(world.current_cell, (72, 80))
+        self.assertEqual((world.combat.ap, world.combat.accumulator), (0, 4))
+
+    def test_one_battle_shares_position_ap_and_remainder(self):
+        # End-to-end through the public commands: move, act, move on the
+        # remaining AP, pass, new turn without route continuation.
+        sk = self._skirmish()
+        st = sk['state']
+        moved = skirmish_move(sk, (74, 82), 0)
+        self.assertEqual(moved[0]['move'], 'executed')
+        self.assertEqual(moved[0]['cell'], (74, 82))
+        self.assertEqual(st['positions']['hero'], (74, 82))
+        self.assertEqual(st['pools']['hero'][1], 36)  # 3 ticks x 6 -> 2 debits
+        self.assertEqual(moved[0]['acc_after'], 2)
+        acted = skirmish_action(sk)
+        self.assertEqual(acted[0]['ap_cost'], 12)
+        self.assertEqual(st['pools']['hero'][1], 24)
+        self.assertEqual(st['ammo']['hero'], [[919, 49], [920, 50]])
+        moved2 = skirmish_move(sk, (73, 81), 20000)
+        self.assertEqual(moved2[0]['cell'], (73, 81))
+        self.assertEqual(st['pools']['hero'][1], 22)
+        self.assertEqual(moved2[0]['acc_after'], 4)  # remainder carried
+        skirmish_end_turn(sk)
+        self.assertEqual(sk['round'], 2)
+        self.assertEqual(sk['current'], 'hero')
+        self.assertEqual(st['pools']['hero'][1], 38)  # restored at turn start
+        self.assertEqual(sk['movement'].combat.accumulator, 0)
+        self.assertFalse(sk['movement'].moving)
+        pose = sk['movement'].controlled.float_world
+        sk['movement'].advance(60000)
+        self.assertEqual(sk['movement'].controlled.float_world, pose)
+
+    def test_exhaustion_transitions_the_turn_exactly_once(self):
+        # AP 2 with turn_ap 38: the move drains to 0, the cycle runs once
+        # and begin_turn is the only place AP is restored.
+        sk = self._skirmish(hero_pools=(50, 2), turn_ap={'hero': 38})
+        st = sk['state']
+        seen = []
+        import replay.combat_sim as combat_sim
+        real = combat_sim.step_attack
+        def spy(state, src, tgt, rng, arm_rng, rnd):
+            seen.append((src, state['pools']['hero'][1]))
+            return real(state, src, tgt, rng, arm_rng, rnd)
+        combat_sim.step_attack = spy
+        try:
+            events = skirmish_move(sk, (72, 80), 0)
+        finally:
+            combat_sim.step_attack = real
+        self.assertEqual(events[0]['ap_after'], 0)
+        self.assertTrue(any(src == 'ilon' for src, _ap in seen))
+        self.assertEqual([ap for src, ap in seen if src == 'ilon'], [0])
+        self.assertEqual(sk['round'], 2)
+        self.assertEqual(st['pools']['hero'][1], 38)
+        skirmish_end_turn(sk)
+        self.assertEqual(sk['round'], 3)
+
+    def test_refusals_keep_state(self):
+        sk = self._skirmish()
+        st = sk['state']
+        sk['current'] = 'ilon'
+        before = (st['pools']['hero'][1], list(st['ammo']['hero']),
+                  sk['round'], st['positions'].get('hero'))
+        out = skirmish_move(sk, (74, 82), 0)
+        self.assertEqual(out, [{'move': 'refused', 'refused': 'not-hero-turn'}])
+        self.assertEqual(before, (st['pools']['hero'][1], list(st['ammo']['hero']),
+                                  sk['round'], st['positions'].get('hero')))
+        sk['current'] = 'hero'
+        out = skirmish_move(sk, (0, 0), 0)  # outside the captured terrain
+        self.assertEqual(out[0]['refused'], 'route')
+        set_life(st, 'ilon', 0)
+        self.assertEqual(skirmish_move(sk, (74, 82), 0),
+                         [{'move': 'refused', 'refused': 'battle-over'}])
+
+    def test_dead_hero_cannot_move(self):
+        sk = self._skirmish()
+        set_life(sk['state'], 'hero', 0)
+        self.assertEqual(skirmish_move(sk, (74, 82), 0),
+                         [{'move': 'refused', 'refused': 'hero-down'}])
+
+    def test_action_affordable_before_move_refuses_after(self):
+        # AP 13 admits the 12-cost shot; a 2-cell move drains below it.
+        sk = self._skirmish(hero_pools=(50, 13), turn_ap={'hero': 38})
+        st = sk['state']
+        moved = skirmish_move(sk, (72, 80), 0)
+        self.assertLess(st['pools']['hero'][1], 12)
+        ammo, rnd, current = list(st['ammo']['hero']), sk['round'], sk['current']
+        out = skirmish_action(sk)
+        self.assertEqual(out[0]['refused'], 'no-ap')
+        self.assertEqual(st['ammo']['hero'], ammo)
+        self.assertEqual((sk['round'], sk['current']), (rnd, current))
 
 
 if __name__ == '__main__':

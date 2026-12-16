@@ -286,7 +286,17 @@ class GroundMovement:
         if not (0 <= x < width and 0 <= y < height):
             return False
         world_x, world_y = self.screen_to_world(x, y)
-        target = world_x // CELL_SIZE[0], world_y // CELL_SIZE[1]
+        return self.command_cell((world_x // CELL_SIZE[0],
+                                  world_y // CELL_SIZE[1]), now_ms)
+
+    def command_cell(self, target, now_ms):
+        """Ground command to a grid cell (shared entry for combat moves).
+
+        The executor has no turn-ownership notion: it accepts a command
+        whenever the terrain route is supported, even after AP exhaustion
+        (the owner gate belongs to the combat layer, replay/combat_sim).
+        """
+        target = tuple(target)
         if target not in self.supported_cells:
             if not self.route_world.known(target):
                 self.route_error = 'Target lies outside the captured terrain patch'

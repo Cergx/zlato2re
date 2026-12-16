@@ -3746,6 +3746,29 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         except Exception:
             return
 
+    def run_skirmish_move(screen_x, screen_y):
+        # PORT_ONLY skirmish MOVE: one hero ground command for the
+        # turn through skirmish_move, sharing the viewer's executor
+        # (one position) and the skirmish AP/charge remainder. The
+        # turn-ownership gate lives in skirmish_move, not here or in
+        # GroundMovement. Fail-soft.
+        label = state.get('battle_label')
+        if label is None:
+            return
+        try:
+            import time
+            from combat_sim import skirmish_move
+            sk = _ensure_skirmish(label)
+            if sk is None:
+                return
+            world_x, world_y = movement.screen_to_world(screen_x, screen_y)
+            target = (world_x // 12, world_y // 9)
+            _skirmish_finish(sk, skirmish_move(
+                sk, target, int(time.monotonic() * 1000),
+                movement=movement))
+        except Exception:
+            return
+
     def run_skirmish_end_turn():
         # PORT_ONLY skirmish PASS (native Space): AI participants
         # act once each, then the hero turn resumes next round
@@ -6004,6 +6027,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if zemfira_target_hit(screen_x, screen_y, movement.camera):
                 open_zemfira_dialogue()
                 return
+        sk = state.get('skirmish')
+        if (sk is not None and sk['state']['alive'].get('hero')
+                and sk['state']['alive'].get('ilon')):
+            # An active skirmish owns ground movement: route through the
+            # combat command (turn gate + shared AP), not the free walk.
+            run_skirmish_move(screen_x, screen_y)
+            refresh()
+            return
         if movement.command_screen(screen_x, screen_y,
                                    int(time.monotonic() * 1000)):
             viewport_command_notice_label.pack_forget()
