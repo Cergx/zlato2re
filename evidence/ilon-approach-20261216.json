@@ -54,7 +54,8 @@
   },
   "ap_12_vs_40": "best-supported reading: different STATES of the same +0x1504 pool (ordinary walking pool 12 vs battle-turn grant 40). Instance equality across sessions is unproven and there is no same-process ordinary->battle transition sample; the first missing check is exactly that transition sample (+0x1504, mode_5a8 and target before/after the battle begins).",
   "static_mode_field": {
-    "field": "actor+0x5a8 battle mode",
+    "field": "actor+0x5a8",
+    "observed_values": "run32/34: hero 0, ordinary children L0.P1044_Zemfira and L0.M14_Ghost_Guard 1; live-fields attacker 2",
     "writers": [
       "0x14018b76 movl $0x0",
       "0x1401709b movl $0x1",
@@ -64,14 +65,19 @@
       "0x1401ebe0 movl %ebx",
       "0x1401f39c movl %eax"
     ],
-    "reader_gate": "0x14016f70 movl 0x5a8(%edi),%eax; testl; jne",
-    "source": "evidence/native-server-full-disassembly-20260916.txt (AT&T listing)",
-    "meaning": "the mode is written and read by the battle/registry code (world manager 0x14088dc4, registry table +0x2564), not by movement; live values 1 = ordinary, 2 = battle turn"
+    "readers": [
+      "0x14016f70 (battle routine, testl/jne)",
+      "movement_action_14017798 (after the FUN_1400a014 AP-vs-cost gate)"
+    ],
+    "loader": "the actor record restore reads +0x14fc/+0x1500/+0x1504 from the save stream and then writes +0x5a8 = 0 or 2 depending on the path (runs/accum614-20261213/decomp.txt); another init path COMPUTES the pools from stats (+0x1504 = FUN_1400c458(...))",
+    "meaning": "NOT established as a pure battle flag: it is a general actor state read by both the movement action and the battle routine; 0/1/2 are observed values, not a decoded state machine",
+    "correction": "supersedes the narrower wording committed in 0aafd88fc3 (\"written and read by the battle/registry code, not by movement\") - the movement action reads it too"
   },
   "port": {
     "status": "PARTIAL",
     "proven": "target choice is by declared side, not proximity; an out-of-reach target refuses without a fabricated move or AP debit; exact per-execution AP debit; no action against a dead target (tests/test_combat_sim.py) and the executed target is the hero through the Viewer path (tests/test_skirmish_viewer_path.py)",
     "not_wired": "no approach/movement decision: the native first-move decision was never observed (no position/destination samples around a hostile turn), so nothing is implemented beyond the target-choice pins"
   },
-  "status": "PARTIAL: names chained; loaded save identified; ordinary vs hostile states described; hostility did not reproduce on a fresh pinned-save load, so its origin on 2026-12-05 stays open. First uncertainty: the same-process ordinary->battle transition."
+  "status": "PARTIAL: names chained; loaded save identified; ordinary vs hostile states described; hostility did not reproduce on a fresh pinned-save load, so its origin on 2026-12-05 stays open. First uncertainty: the same-process ordinary->battle transition.",
+  "open_ap_origin": "The children's runtime AP (12/27) is not their saved AP (0): the loader reads AP from the save, so a post-load grant or a stat-computed init sets it. The hero keeps the saved 38. Which path sets the children's value is not bound."
 }
