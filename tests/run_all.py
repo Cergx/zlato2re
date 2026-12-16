@@ -80,6 +80,8 @@ FLOORS = {
     'test_person_script_corpus.py': 2, 'test_level_corpus.py': 1,
     # Saved-window AP episode analysis (gate off + refill at the second Space).
     'test_turn_ap_trace.py': 4,
+    # Evidence search tool: matching rules, field paths, controls on the real corpus.
+    'test_re_evidence_search.py': 12,
     'test_render_player.py': 4,
     'test_scene_geometry.py': 6, 'test_save_corpus.py': 23,
     'test_save_identity.py': 9, 'test_save_r2_legs.py': 3,

@@ -1,0 +1,70 @@
+{
+  "title": "Evidence reuse: one-query local search over evidence/ with exact JSON field paths",
+  "date": "2026-12-16",
+  "sources": [
+    "tools/re_evidence_search.py",
+    "tests/test_re_evidence_search.py",
+    "tests/fixtures (synthetic docs built in a temp dir by the test)",
+    "EVIDENCE_CONTRACT.md, tools/validate_evidence.py, tools/evidence_write.py (reused conventions: dotted key paths, status vocabulary, duplicate-key discipline is the validator's)",
+    "docs/SESSION_ENTRY.md (entry-point instruction)"
+  ],
+  "problem": "Before a new investigation the same facts have to be found again across 3733 evidence JSON files / 299 MB: filename memory or raw grep, no field paths, no statuses, matches lost to Cyrillic case or to another address spelling.",
+  "tool": {
+    "command": "python tools/re_evidence_search.py <query...> [--context N] [--files] [--any] [--limit N] [--json]",
+    "matching": [
+      "Unicode NFKC + casefold, so Cyrillic matches regardless of case/composition",
+      "address spellings 0x1401b504 / 1401B504 / FUN_1401b504 / sub_1401b504 / 1401b504..1401b583 reduce to the same bare hex digits",
+      "short offsets (+0x5a8) also match bare 5a8 with hex-word boundaries, not inside 14015a8f",
+      "several tokens are ANDed inside one JSON leaf (or one object key); --any ORs them (script variants)",
+      "no transliteration: Ilon does not match Илон"
+    ],
+    "output": "files sorted, hits in document order, each hit with its exact field path, parent status values and (with --context) the neighbouring fields; a document carrying both a positive and a withdrawn/negative status is marked, never resolved"
+  },
+  "controls_on_real_errors": {
+    "Илон": {
+      "result": "49 hit(s) in 22 file(s), 1.04 s",
+      "reaches": [
+        "evidence/ilon-ai-turn-20261216.json identity_20261216.sdb_join: key 49 = L0.P357_Evil_Ghost / Илон",
+        "identity_20261216.display_name_is_not_unique: reverse res_name map NOT unique, 163 shared names, L0.M14_Ghost_Guard has three candidates",
+        "evidence/ilon-template-boundary-20261215.json title (with --context -1): key49=Илон <-> L0.P357_Evil_Ghost, res_name M14_Ghost_Guard"
+      ]
+    },
+    "+0x5a8": {
+      "result": "61 hit(s) in 17 file(s), 1.40 s",
+      "reaches": [
+        "evidence/ilon-approach-20261216.json static_mode_field.field = actor+0x5a8, with neighbouring readers [0x14016f70 battle routine; movement_action_14017798] and correction 'supersedes the narrower wording ... the movement action reads it too'"
+      ]
+    },
+    "run35": {
+      "result": "11 hit(s) in 2 file(s), 1.00 s",
+      "reaches": [
+        "evidence/turn-ap-episode-20261216.json sources.runs[0] = runs/native-l13-diff-20261216/live-run35 (+ its timeline facts)",
+        "evidence/ilon-approach-20261216.json sources.live_sessions[3] = the same run path"
+      ]
+    },
+    "Route smoothing (independent subsystem)": {
+      "result": "11 hit(s) in 8 file(s), 1.16 s",
+      "reaches": [
+        "evidence/routing-integration-repair-20261216.json directions[3].name '4 Route smoothing bounds - RETRACTED 2026-12-16' [status=RETRACTED, superseded_by=evidence/routing-smoothing-recheck-20261216.json]",
+        "evidence/routing-smoothing-recheck-20261216.json title [supersedes=... direction 4 (Route smoothing bounds)]"
+      ]
+    }
+  },
+  "cost": {
+    "tool": "0.98-1.57 s per query (full JSON parse of the corpus; measured parse alone 0.71 s)",
+    "baseline": "grep -ril over the same corpus: 0.09-0.11 s, file names only (Илон 22 files, 0x5a8 15 files)",
+    "cache": "NOT added: the measured direct search is already ~1 s, so a cache would only add invalidation risk",
+    "where_it_saves": "one command returns located fields with statuses and correction links; the grep path needs opening each file and finding each field by hand, and cannot see that a correction follows an observation"
+  },
+  "limitations": [
+    "no transliteration and no synonym expansion: script variants need --any with both spellings",
+    "tokens are ANDed inside one leaf by default, not across leaves of a file",
+    "no ranking or relevance model: files sorted, hits in document order",
+    "plain substring matching for text tokens (no stemming); a very short token matches inside longer identifiers",
+    "searches JSON files under the evidence directory only (not docs/, not AUTONOMOUS_RE_STATE.md)",
+    "duplicate keys inside one object resolve to json.loads' last value; the duplicate-key guard stays in tools/validate_evidence.py",
+    "the tool reports; it never decides which of several records wins"
+  ],
+  "verification": "tests/test_re_evidence_search.py: 12 tests OK (python tests/run_all.py re_evidence_search); real-corpus controls assert the run35 record, the 5a8 readers+correction, and the Ilon uniqueness record",
+  "status": "PROVEN (tool behaviour tested; usefulness demonstrated on the four controls)"
+}

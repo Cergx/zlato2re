@@ -47,5 +47,10 @@ consumer yet). Biggest gap: no executable native-flow battle scenario
 - Terminal: `python -m replay.placed_terminal` (foreground-free).
 - Battery: `python tests/run_all.py` (log runs/test-battery/latest.log;
   rerun failures with `--rerun-failed`).
+- Reuse of past results: `python tools/re_evidence_search.py <query>` searches
+  evidence/ in one pass (~1 s, no cache) with exact JSON field paths, address
+  spellings and Cyrillic normalized, and status/supersession tags; `--context N`
+  adds neighbouring fields, `--files` lists files. Run it before starting a new
+  investigation; it is a search aid, it never decides which record wins.
 - Architecture: docs/COMMAND_ARCH_MAP.md (EXE↔Client↔Server command flow).
 - Board: docs/RE_TASKS.md. Evidence: evidence/ (validator-gated).
