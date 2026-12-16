@@ -223,10 +223,21 @@ def _centre_line_cells(a, b):
     the straight ray between waypoint centres (constant normalized
     direction, retarget at the next centre: FUN_14020444 port in
     ground_movement._select_segment), so the crossed cell on each
-    axis is floor(t * delta + 0.5). Sampling at n = max(|dx|, |dy|)
-    steps catches every boundary crossing (a crossing needs a full
-    sample interval), giving x0 + floor(j * dx / n + 0.5) in integer
-    arithmetic for both signs.
+    axis is floor(t * delta + 0.5), computed here as
+    x0 + floor(j * dx / n + 0.5) in integer arithmetic for both signs.
+
+    Sampling at n = max(|dx|, |dy|) steps catches every MAJOR-axis
+    crossing, not every crossed cell: a minor-axis crossing between
+    two samples can open a short-lived cell that this unroll omits.
+    The exact positive-length crossing set is a superset (28 native
+    controls: 663 vs 428 cells, 522 vs 402 samples; the ported
+    executor's tick trace explains 494). The sequence is also not
+    invariant to speed at waypoint retargets - the per-axis stop
+    rounding leaves each vertex off-centre by up to half a tick step
+    with a tick-parity-dependent sign, so scaling profile_xy_step by
+    0.8 changed 11 of 28 traces (499 vs 494 samples). The model stays
+    within one cell of the tick trace at either speed; details in
+    evidence/routing-smoothing-recheck-20261216.json.
     """
     dx, dy = b[0] - a[0], b[1] - a[1]
     n = max(abs(dx), abs(dy))
@@ -4732,7 +4743,9 @@ class PlacedTerminalSession(PlacedSession):
         Execution follows those waypoints unrolled to cells with
         _centre_line_cells, the cell trace of the native fractional
         executor (constant normalized direction, retarget at waypoint
-        centres: ground_movement._select_segment, FUN_14020444 port).
+        centres: ground_movement._select_segment, FUN_14020444 port);
+        short-lived cells between a minor-axis crossing and the next
+        major-axis sample are omitted (the tick trace is the bound).
         Evidence: on the 28 native L1_3 movement controls every sampled
         cell is at most one cell from this centre line, versus up to
         four from the raw A* cells, and the raw route never wins on

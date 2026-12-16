@@ -17,7 +17,7 @@
     "velocity": "velocity = direction * speed, constant per segment",
     "stop": "per axis origin + steps*velocity with the 1400619C round-half-away rule",
     "retarget": "the next waypoint centre is selected when the distance to the current stop starts increasing; vertices are therefore near, not exactly at, centres",
-    "cell": "current cell = floor(world / (12,9)); the crossed-cell sequence is invariant to the speed weighting - speed changes only the time parameterization, so the cell trace is the centre-to-centre line"
+    "cell": "current cell = floor(world / (12,9)). Within ONE segment the crossed-cell set is speed-independent (speed changes only the time parameterization). Across waypoint retargets it is NOT: the per-axis stop rounding leaves the vertex off-centre by up to half a tick step with a tick-parity-dependent sign, and coarse ticks can skip short-lived corner cells. Measured: scaling profile_xy_step by 0.8 changed 11 of 28 traces (499 vs 494 samples); a half-tick control changed at most one cell per control. The model stays within one cell of the trace at both speeds (pinned in tests/test_route_execution_model.py); no speed is fitted to the observations."
   },
   "applicability": {
     "l1_3": "The L1_3 fixture trajectories are native ordinary-level observations (destination readback + current_cell samples at 50-60 ms). They show the same straight-segment signature as the executor model: every sample within ONE cell of the centre line and never more than four from the raw A* route.",
@@ -50,7 +50,33 @@
       "run5/door-click-close n=70 raw 20 model 48 exec 66",
       "run2/door-trek-257-89 n=16 raw 8 model 11 exec 14"
     ],
-    "interpretation": "The native actor executes the smoothed waypoint list with the fractional centre-line executor. The 38 remaining distance-1 exec samples are consistent with the port's smoothing predicate producing slightly different waypoints than the native's (and with the documented premature-settle anomaly). Sampling cannot prove full trajectory equality; endpoint agreement alone is never claimed as trajectory agreement."
+    "interpretation": "The native actor executes the smoothed waypoint list with the fractional centre-line executor. The 38 remaining distance-1 exec samples are consistent with the port's smoothing predicate producing slightly different waypoints than the native's (and with the documented premature-settle anomaly). Sampling cannot prove full trajectory equality; endpoint agreement alone is never claimed as trajectory agreement.",
+    "metric_limit": "Coverage is monotone under set inclusion, so it cannot rank nested hypotheses: model <= exec in 26 of 28 controls and exec <= exact crossing set in 27 of 28. The exec-vs-model gap (494 vs 402) is therefore NOT independent evidence; it reflects the larger tick trace (557 vs 428 cells). The fair comparison is raw vs the smoothed family, which is non-nested with nearly equal total sizes (raw 432, model 428): 233 vs 402 hits, max distance 4 vs 1, and raw is never the sole leader on any control."
+  },
+  "followup_20261216": {
+    "exact_crossing_set": {
+      "definition": "all cells with positive-length intersection of the continuous centre-to-centre segments of [start]+smoothed (world x=12*cx+6, y=9*cy+4; enumerating every grid-boundary crossing, corner touches of zero length excluded)",
+      "measured": "522 of 532 native samples, 663 cells total (production unroll 428 cells, executor tick trace 557)",
+      "assessment": "Correct as the geometric layer but NOT the executor layer: it is an upper bound that includes cells crossed faster than one tick. A random subset of it size-matched to the executor trace explains only 440 samples on average (200 draws), so most of its coverage advantage over the 428-cell model is over-coverage. It is not adopted as an execution model."
+    },
+    "layers": {
+      "geometric": "continuous world path (exact crossing set); parameterizes position, not a registered cell set",
+      "tick_registered": "GroundMovement.current_cell at each movement tick (floor(world/(12,9))); collision and occupancy are checked on the PROSPECTIVE cell at each cell transition (GroundMovement._check_route_cell called when _cell_pending, _publish_step), and door state changes are command-driven (Server door setter)",
+      "observed": "native current_cell sampled by the fixture at an external 50-60 ms interval - a sparse subset of the tick-registered cells",
+      "triggers": "native transition activation is a strict-interior WORLD-POINT test against the TDSC rectangle with the mask sampled at point-origin (replay/travel.py::native_trigger_domain docstring; Client 0x12039244), evaluated at discrete command/click time, not a continuous cell test; the port joins it to representative points and stored cells"
+    },
+    "reuse_assessment": {
+      "question": "can GroundMovement execute ordinary Viewer/terminal routes exactly?",
+      "available": "The movement math (_select_segment: normalized direction, weighted f32 speed, 1400619C stop rounding, retarget on distance increase) is level-independent and reusable under a synthetic scenario/entity.",
+      "missing_native_inputs": [
+        "initial fractional world position of the ordinary-level actor (the terminal/viewer walker is integer cell-centred; saves carry cell positions)",
+        "the per-tick profile step for the ordinary player entity (profile_xy_step is proven only in the slot1/RL_5 capture)",
+        "the ordinary-level tick interval (walk_tick_ms is a captured RL_5 constant; Viewer time is Tk wall time, terminal is synchronous)",
+        "a route-world adapter: GroundMovement's NativeRouteWorld is the RL_5 occupancy capture with its own planner, not the terminal's MHDR+door+SEF collision"
+      ],
+      "checkpoint_limit": "exact fractional position/velocity would need to be persisted; existing checkpoints store integer walker positions, so adopting the fractional executor would break checkpoint compatibility.",
+      "decision": "GroundMovement remains RL_5/zemfira-only. The production exact walk keeps the cell-level centre line: within one cell of the tick trace for every observed sample at both tested speeds, order-consistent, and checkpoint-compatible."
+    }
   },
   "production_change": {
     "before": "placed_terminal._walk_plan_goal_exact passed los=lambda a,b:True and executed the raw cells (reversed search list).",
