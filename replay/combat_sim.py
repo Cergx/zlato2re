@@ -21,6 +21,7 @@ round end; the frozen demo path stays spell-free.
 from __future__ import annotations
 
 import random
+import struct
 
 from replay.ai_arm import (MASK_RANGED, ILON_WEAPON_MASKS, arm_enemy_attack,
                            octile_range_distance)
@@ -397,6 +398,42 @@ def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
     return events
 
 
+# f32 at Server.dll 0x1408DC60: the weight FUN_1400d6e0 applies to the
+# INT/WIS/LUCK term. Kept as the exact float32 value, not 0.9.
+NATIVE_PRIORITY_SCALE = struct.unpack('<f', bytes.fromhex('6666663f'))[0]
+
+
+def native_priority(stats, double=False):
+    """FUN_1400d6e0 priority from seven getter-final attribute values.
+
+    stats = (STR, CON, PER, DEX, INT, WIS, LUCK) as the game's getters
+    return them (already modifier-applied, globally adjusted and
+    clamped - this helper does none of that). The first four sum S and
+    become trunc(S/4): the code is (S + (S<0 ? 3 : 0)) >> 2, i.e. an
+    arithmetic shift after a sign correction, not 3S/8. The last three
+    sum T, divide by 3 with truncation (magic 0x55555556) and weigh by
+    the f32 constant. double is the caller's 0x1400cb64(key, 0x18) >= 10
+    decision. The total is cast to f32 (0x1400d7a5 fstps) before the
+    id-24 modifier pipeline runs (0x14007fb0) and the final fistp
+    truncates toward zero: 14 + 9*0.9f = 22.99999976 casts to 23.0,
+    so the truncation must happen AFTER the f32 cast. The caller
+    applies the initiative modifiers to this f32 value exactly like
+    the native (hero: 23 + 40 worn initiative = 63).
+    """
+    if len(stats) != 7:
+        raise ValueError('expected seven attribute values')
+    s = sum(stats[:4])
+    first = (s + (3 if s < 0 else 0)) >> 2
+    t = sum(stats[4:])
+    third = abs(t) // 3
+    if t < 0:
+        third = -third
+    total = first + third * NATIVE_PRIORITY_SCALE
+    if double:
+        total *= 2
+    return int(struct.unpack('<f', struct.pack('<f', total))[0])
+
+
 def order_by_priority(participants, priority):
     """Turn order from per-actor priorities, highest first.
 
@@ -423,7 +460,7 @@ def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
                  hero_ammo_family='WPN_arrow',
                  zem_ammo_family='WPN_bolt', turn_order=None,
                  los=None, pools=None, weapon_cost=None,
-                 turn_priority=None):
+                 turn_priority=None, current=None):
     """Viewer skirmish session over a persistent battle state.
 
     Native turn structure (C589/C582 live): a combatant's TURN
@@ -436,7 +473,12 @@ def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
     wins over turn_priority: pass measured per-actor priorities
     (turn_priority) to derive the order with order_by_priority
     instead. Without either input the hero-first default stays; no
-    priority is ever guessed.
+    priority is ever guessed. current defaults to the queue head when
+    the order came from turn_priority (a fresh battle issues the head
+    natively) and to 'hero' for an explicit order (old scenarios and
+    entering an already-started hero turn); pass it explicitly to
+    choose. skirmish_start runs the AI turns before hero input when
+    the battle begins with an NPC at the head.
 
     skirmish_action = ONE hero action in the current turn (never
     passes); skirmish_end_turn = pass (Space): AI participants act
@@ -460,10 +502,49 @@ def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
             else ('hero', 'ilon')
         if turn_priority is not None:
             turn_order = order_by_priority(turn_order, turn_priority)
+    if current is None:
+        current = turn_order[0] if turn_priority is not None else 'hero'
     return {'state': st, 'rng': random.Random(seed),
             'arm_rng': random.Random(seed ^ 0xA11CE), 'round': 1,
             'include_zem': bool(include_zem),
-            'turn_order': tuple(turn_order), 'current': 'hero'}
+            'turn_order': tuple(turn_order), 'current': current}
+
+
+def skirmish_start(sk) -> list:
+    """Run AI turns from the current participant until the hero's turn.
+
+    A priority-derived battle begins with the queue head, which may be
+    an NPC; its turn runs before hero input is accepted. No-op when the
+    hero is already current (entering an already-started hero turn) or
+    the battle is over. The current participant is assumed to be due
+    (not yet acted), which holds at battle start.
+    """
+    st = sk['state']
+    if sk.get('current', 'hero') == 'hero' or battle_over(st):
+        return []
+    order = sk['turn_order']
+    events = []
+    idx = order.index(sk['current'])
+    while True:
+        nxt = order[idx]
+        if nxt == 'hero':
+            begin_turn(st, 'hero')
+            sk['current'] = 'hero'
+            mv = sk.get('movement')
+            if mv is not None and mv.combat is not None:
+                mv.combat.max_ap = st['turn_ap'].get('hero', mv.combat.max_ap)
+                mv.start_turn()
+            break
+        if st['alive'].get(nxt):
+            sk['current'] = nxt
+            events += _ai_turn(sk, nxt, 'ilon' if nxt == 'zem' else 'hero')
+            if battle_over(st):
+                break
+        idx += 1
+        if idx == len(order):
+            idx = 0
+            sk['round'] += 1
+    return events
 
 
 def skirmish_action(sk) -> list:

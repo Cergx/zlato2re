@@ -1,0 +1,53 @@
+{
+ "task": "compute the turn priority from participant attributes and check who really gets the first action when the order changes (continues a986e70244)",
+ "date": "2026-12-17",
+ "repro": [
+  "python runs/native-l13-diff-20261216/drive40.py --validate-only && ZLATO36_RUN=live-run40-stats python runs/native-l13-diff-20261216/drive40.py (stats-object sampling: selected key, +0x50..+0x68, +0x16c, +0x7c+0x18*4, cap)",
+  "python runs/native-l13-diff-20261216/drive41.py --validate-only && ZLATO36_RUN=live-run41-lowprio python runs/native-l13-diff-20261216/drive41.py (same scene, worn item 8 ref 236 moved to the bag: variant-lowprio.sav sha256 41ff3fa9...)",
+  "python tests/test_combat_sim.py; python tests/run_all.py skirmish_viewer_path; python tests/run_all.py viewer_input_consumer"
+ ],
+ "sources": {
+  "static": "evidence/native-server-full-disassembly-20260916.txt: FUN_1400d6e0 1400d6e0-1400d7e0, getters 1400d678/1400d610/1400d5a8/1400d540/1400d4c0/1400d3d8/1400d458, FUN_14007fb0 14007fb0-140085e8, FUN_14007e20 14007e20, 0x1400cb64 1400cb64, 0x1400619c rounding",
+  "constants": "Server.dll via tools/pe_map: 0x1408DC60 = 66 66 66 3f = f32 0.8999999761581421; 0x1408d7a0 = 0.5, 0x1408d7a4 = -0.5, 0x1408d7a8 = 0.0 (0x1400619c round-half-away-from-zero)",
+  "live": "runs/native-l13-diff-20261216/live-run40-stats and live-run41-lowprio (owned disposable processes, read-only sampling, cleanup_ok); predictions in prediction41.md recorded before the run; location RL_5 from the loaded save (see turn-queue-order-20261217.json hostile_scope)",
+  "save": "tests/fixtures/skirmish/ilon-turn-slot1.sav (pinned 52ab4d39...), hero card via replay.hero_card; variant runs/native-l13-diff-20261216/variant-lowprio.sav"
+ },
+ "code_bindings": {
+  "priority_chain": "FUN_1400d6e0(key): select(key) on [0x14088e00]; seven getter values g6..g12; S = g6+g7+g8+g9; first = (S + (S<0 ? 3 : 0)) >> 2 = trunc(S/4); T = g10+g11+g12; third = trunc(T/3) (magic 0x55555556 with sign fix); total = first + third * f32(0x1408DC60=0.9); if 0x1400cb64(key, 0x18) >= 10 total *= 2; total is cast to f32 (fstps 0x1400d7a5); 0x14007fb0(this, f32 total, 0x18) applies the id-24 modifier pipeline; the returned value is its result truncated toward zero (fistp 0xC00).",
+  "getters": "each getter = clamp( round_half_away( 0x14007fb0(block_slot, sid) ) + (this+0x16c if this+0xc else 0), 1, cap=*(*(0x1407fb64)+0x8c) ), block slots +0x50 (STR, sid 6), +0x54 (CON, 7), +0x5c (PER, 8), +0x58 (DEX, 9), +0x60 (INT, 10), +0x64 (WIS, 11), +0x68 (LUCK, 12).",
+  "idspaces": "IDSPEC ids come from the host registration FUN_0041fd20: 6..12 = STR, CON, PER, DEX, INT, WIS, LUCK; 24 = INITIATIVE (replay/magic_entries.py IDSPEC_IDS). 0x14007fb0(.,0x18) is therefore stat id 24 - the priority is WRITTEN as initiative but the formula reads only 6..12. 0x1400cb64(key,0x18) reads block slot 11+24 = 35 (0x7c = 0x50+11*4) - a different entry of the copied block; the shared number 24 is not shared meaning and no registration ties it to initiative. The skill with index 24 (hero_card skills[24] used for crit) is a third, unrelated space.",
+  "blocks": "0x14007e20(key) copies 0x47 dwords from this->vtable+4(key) to this+0x50; block[0..6] are the getter bases (live hero block = base stats, e.g. (8, 11, 13, 20, 9, 7, 11) vs hero_card effective (8, 15, 14, 22, 11, 9, 11) - the differences equal the port's worn effect sums for ids 7..11)."
+ },
+ "table": {
+  "run39/40 (fixture, hero worn initiative item present)": [
+   "key 1 hero: attrs effective (8,15,14,22 | 11,9,11) -> S=59, T=31 -> first=14, third=10 -> total=22.99999976 -> f32 23.0 -> +40 initiative -> 63 -> queue place 0 -> issued key 1 (o14=1 sampled) -> two hero commands",
+   "key 3 Ilon: attributes NOT AVAILABLE (stats object never selected to key 3) -> priority observed 28 -> queue place 1 -> issued key 3 (cursor 1->2 only; o14=3 never sampled) -> turn, AP 12->0",
+   "key 2 Zemfira: base block (19,11,13,20 | 9,7,11) -> S=63, T=27 -> first=15, third=9 -> total=23.09999978 -> f32 23.1 -> id-24 modifier 0 (assumed: her worn/status rows are not ported) -> 23 -> queue place 2 -> issued key 2 (o14=2 sampled, flags 0x800) -> turn + movement, AP 27->0",
+   "registry id 0: (flags_14 & 0x3e) = 0x10 != 2 -> skipped at fill, never in the queue"
+  ],
+  "run41 control (same party, worn item 8 ref 236 moved to the bag)": [
+   "prediction (prediction41.md, before the run): hero 23, Ilon first, hero not first, hero clicks ineffective until his turn",
+   "observed queue [3:28, 2:23, 1:23]: hero priority 23 = the same attributes with the f32 cast and no id-24 modifier - the formula's sensitivity confirmed",
+   "first issued key 3 (cursor 0->1, Ilon AP 12->0), then o14=2 Zemfira (AP 27->0, 5.4 s of movement), then o14=1 at t=66395.2056 - hero input accepted only there",
+   "hero AP stayed 35 (38 - the removed effect 27 amount 3) at both command clicks (ap_after 35, 35) - the early clicks were outside his turn and did nothing",
+   "the hero-vs-Zemfira tie (both 23) resolved as zem before hero here; the comparator returns 0 on equality and qsort is unstable, so the tie order is NOT a rule"
+  ]
+ },
+ "facts_vs_readings": {
+  "correction": "the earlier 3/8 weight reading was wrong (sar at 0x1400d72b targets EDX, not the accumulator); the first term is trunc(S/4). Corrected in evidence/turn-queue-order-20261217.json.",
+  "f32_cast": "the hero discriminates it: without the f32 cast the total is 22.99999976 -> 22, +40 = 62; with it 23 + 40 = 63, which is the recorded queue priority.",
+  "zemfira_caveat": "her 23 matches the base block with zero id-24 modifier, but her worn/status rows are not ported - the match is one consistent value, not a decomposition.",
+  "o14_gap": "o14 took only -1, 1, 2 in all runs; o14=3 was never sampled (issuance proven by the cursor write). In run41 o14=2 was sampled but not 3, even though Ilon was issued first.",
+  "o18": "never observed nonzero in any run; its runtime use is unproven.",
+  "post_cycle_refill": "the all-AP refill at the cycle end (run39 63260.1958, run41 66456.0892) is still not attributed to a function."
+ },
+ "answer": {
+  "who_gets_the_first_action_when_order_changes": "In run41 the hero was issued LAST (priority 23 behind Ilon 28 and tied with Zemfira) and Ilon took the first turn; the hero's input was accepted only at his issue (t=66395.2056). No initiator special priority was observed for the hero as the player's actor in this fresh battle - priority decided.",
+  "boundary": "The hero's priority is computed end to end (63) and Zemfira's consistent value 23 is reproduced from her base block. The NPC attribute modifier rows (worn/status effects for Ilon and Zemfira) are not bound in the port, and Ilon's base block was never sampled, so order_by_priority cannot yet be fed from game data in the viewer consumer. Full integration is blocked there; the working part is the formula (hero-verified), the order function, the start-of-battle semantics and the viewer-path tests.",
+  "port_semantics": "new_skirmish(turn_priority=...) defaults current to the queue head (fresh battle issues the head natively); explicit turn_order keeps current='hero' (old scenarios and mid-turn entry); current='hero' can be forced. skirmish_start runs the head turns until the hero's turn begins (no-op when the hero is current)."
+ },
+ "model_and_test": {
+  "port": "replay/combat_sim.py: NATIVE_PRIORITY_SCALE (exact f32), native_priority(stats, double=False) with the S/4 truncation and the f32 cast before truncation, order_by_priority, new_skirmish(turn_priority=..., current=None), skirmish_start.",
+  "regression": "tests/test_combat_sim.py TurnOrderTest: arithmetic (S=40/43/44, negatives, T truncation, doubling, f32 case hero 23 -> 63), priority order and ties, explicit-order override, queue-head start, skirmish_start (head turn, dead participant, no-op on hero), hero-not-first cycle, dead skip. 56 tests OK; test_skirmish_viewer_path 5 OK (floor added); test_viewer_input_consumer 15 OK (6 skipped)."
+ }
+}

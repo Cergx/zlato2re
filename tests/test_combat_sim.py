@@ -823,6 +823,32 @@ class TurnOrderTest(unittest.TestCase):
             order_by_priority(('zem', 'hero'), {'hero': 5, 'zem': 5}),
             ('zem', 'hero'))
 
+    def test_native_priority_arithmetic(self):
+        # FUN_1400d6e0: first term is trunc(S/4), not 3S/8. S=40 -> 10
+        # and S=43 -> 10 (3S/8 would be 15/16), S=44 -> 11.
+        from replay.combat_sim import native_priority
+        self.assertEqual(native_priority((10, 10, 10, 10, 0, 0, 0)), 10)
+        self.assertEqual(native_priority((11, 11, 11, 10, 0, 0, 0)), 10)
+        self.assertEqual(native_priority((11, 11, 11, 11, 0, 0, 0)), 11)
+        # negative S goes through the +3 sign correction: trunc toward 0
+        self.assertEqual(native_priority((-10, -10, -10, -10, 0, 0, 0)), -10)
+        self.assertEqual(native_priority((-11, -11, -11, -10, 0, 0, 0)), -10)
+        self.assertEqual(native_priority((-11, -11, -11, -11, 0, 0, 0)), -11)
+        # T is divided by 3 with truncation BEFORE the 0.9 weight:
+        # T=10 -> 3*0.9 = 2 (not 10/3*0.9 = 3)
+        self.assertEqual(native_priority((0, 0, 0, 0, 10, 0, 0)), 2)
+        # the doubling is applied before the final truncation
+        self.assertEqual(native_priority((10, 10, 10, 10, 0, 0, 0),
+                                         double=True), 20)
+        # the weight is the exact float32 at 0x1408DC60
+        from replay.combat_sim import NATIVE_PRIORITY_SCALE
+        self.assertEqual(NATIVE_PRIORITY_SCALE, 0.8999999761581421)
+        # the f32 cast happens BEFORE the truncation: 14 + 9*0.9f is
+        # 22.99999976 as a double but 23.0 as f32
+        hero = (8, 15, 14, 22, 11, 9, 11)  # slot1 fixture, getter order
+        self.assertEqual(native_priority(hero), 23)
+        self.assertEqual(native_priority(hero) + 40, 63)  # + worn initiative
+
     def test_priority_refuses_missing_inputs(self):
         from replay.combat_sim import order_by_priority
         with self.assertRaises(KeyError):
@@ -854,6 +880,41 @@ class TurnOrderTest(unittest.TestCase):
         passed = skirmish_end_turn(sk)
         self.assertEqual([e.get('src') for e in passed], ['ilon', 'zem'])
         self.assertEqual(sk['round'], 2)
+        self.assertEqual(sk['current'], 'hero')
+
+    def test_priority_order_starts_at_the_queue_head(self):
+        from replay.combat_sim import skirmish_start
+        prio = {'hero': 20, 'ilon': 28, 'zem': 23}
+        sk = new_skirmish(include_zem=True, turn_priority=prio)
+        self.assertEqual(sk['turn_order'], ('ilon', 'zem', 'hero'))
+        self.assertEqual(sk['current'], 'ilon')
+        # an explicit order keeps the old hero entry (already-started turn)
+        self.assertEqual(new_skirmish(include_zem=True, turn_order=(
+            'ilon', 'zem', 'hero'))['current'], 'hero')
+        # mid-turn entry can be forced with priority data present
+        self.assertEqual(new_skirmish(include_zem=True,
+                                      turn_priority=prio,
+                                      current='hero')['current'], 'hero')
+        # the head turn runs first, then hero input is due
+        sk['state']['positions'] = {'hero': (0, 0), 'ilon': (1, 0),
+                                    'zem': (11, 10)}
+        events = skirmish_start(sk)
+        self.assertEqual([e.get('src') for e in events], ['ilon', 'zem'])
+        self.assertEqual(sk['current'], 'hero')
+        self.assertEqual(sk['round'], 1)
+        # no-op when the hero is already current
+        self.assertEqual(skirmish_start(sk), [])
+
+    def test_skirmish_start_skips_a_dead_participant(self):
+        # Ilon's death ends this battle (victory), so the skipped
+        # participant is Zemfira: the head still runs, then the hero.
+        from replay.combat_sim import skirmish_start
+        sk = new_skirmish(include_zem=True,
+                          turn_priority={'hero': 20, 'ilon': 28, 'zem': 23})
+        sk['state']['alive']['zem'] = False
+        events = skirmish_start(sk)
+        self.assertNotIn('zem', [e.get('src') for e in events])
+        self.assertEqual([e.get('src') for e in events][:1], ['ilon'])
         self.assertEqual(sk['current'], 'hero')
 
     def test_dead_participant_is_skipped_in_the_cycle(self):
