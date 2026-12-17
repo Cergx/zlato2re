@@ -225,6 +225,7 @@ def seq_facts(wear_pak):
                 'rows': seq.rows,
                 'values': values,
                 'varying': len(values) > 1,
+                'row_constant': all(len(set(row)) == 1 for row in seq.matrix),
             }
         facts[profile] = files
     return facts

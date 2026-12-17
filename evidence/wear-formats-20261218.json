@@ -39,33 +39,148 @@
   }
  },
  "field_table": [
-  {"file": "SEQ", "field": "@0 columns", "fact": "12 in every file", "confidence": "DIRECT"},
-  {"file": "SEQ", "field": "@1.. rows x columns bytes", "fact": "one 12-byte entry per direction row; the EXE copies entry r, byte c to object + 2880*anim + 576*kind + 64*r + 0x30 + c", "confidence": "DIRECT (decomp) / value meaning UNDECODED"},
-  {"file": "HAD", "field": "@8 action bitmask", "fact": "set bits = the records of the file; popcount = record count (the loader allocates 8 bytes per trailer entry and walks the mask)", "confidence": "DIRECT"},
-  {"file": "HAD", "field": "trailer @records_end", "fact": "u32 count + count 8-byte entries; count is 9 in all seven HADs (not the record count, which is 9..11) and equals the movement sheet row count; xbows_guns entries like (0,-1),(1,0),(-1,0),(1,1) are stored into the object at +0x210/+0x214", "confidence": "STRUCTURE DIRECT; entry meaning UNBOUND"},
-  {"file": "HAD record", "field": "body[0]", "fact": "88 for tb_stay in all 7, 85 for 0x10 (noweapon_thrw 82), 70 for 0x20", "confidence": "DIRECT value; a duration wrapper around the movement entry word0 is a HYPOTHESIS (see timing_bridge)"},
-  {"file": "HAD record", "field": "body[1]", "fact": "12 = the CSX grid columns", "confidence": "STRUCTURAL (69/69)"},
-  {"file": "HAD record", "field": "body[2], body[3]", "fact": "base frame position: every IAD layer rect of the same action lies inside (body[2], body[3], body[2]+body[4], body[3]+body[5]) - 3010 of 3011, the one exception is a 1-px width overrun (posoh_bulat, tag 0x400)", "confidence": "STRUCTURAL"},
-  {"file": "HAD record", "field": "body[4], body[5]", "fact": "frame w,h = the CSX logical cell (sheet / (12 x rows))", "confidence": "STRUCTURAL (69/69)"},
-  {"file": "HAD record", "field": "body[6], body[7]", "fact": "unbound", "confidence": "NONE"},
-  {"file": "HAD record", "field": "body[8], body[9] floats", "fact": "(5.833333, 5.0) for tags 0x10 and 0x20 in all 7 HADs", "confidence": "DIRECT value; meaning HYPOTHESIS"},
-  {"file": "HAD record", "field": "body[10]", "fact": "table1 bytes = 8 x entries (entries = 12 x rows: 480/864)", "confidence": "STRUCTURAL"},
-  {"file": "HAD record", "field": "header2[0..5]", "fact": "unbound", "confidence": "NONE"},
-  {"file": "IAD record", "field": "body[0]", "fact": "12 = columns", "confidence": "DIRECT"},
-  {"file": "IAD record", "field": "body[1], body[2]", "fact": "frame w,h = sheet / (12 x rows) exactly", "confidence": "STRUCTURAL (3011/3011)"},
-  {"file": "IAD record", "field": "body[3], body[4]", "fact": "layer frame position in the same space as the HAD base rect (see body[2]/[3] above); empty cells carry the sentinel (-x, -y)", "confidence": "STRUCTURAL"},
-  {"file": "IAD record", "field": "body[5]", "fact": "table1 bytes = 8 x 12 x rows", "confidence": "STRUCTURAL"},
-  {"file": "IAD record", "field": "header2[0..3]", "fact": "unbound (13..217, 6..105, 63..164, 145..215 ranges)", "confidence": "NONE"},
-  {"file": "IAD record", "field": "table1 entry (8 bytes)", "fact": "four u16: for content cells (x1,y1,x2,y2) with the real opaque pixel bbox equal to (x1+1, y1+1, x2, y2) (PIL exclusive bbox); 220940 of 221604 entries are rects inside the frame and the 664 others are degenerate points (-x,-y,-x,-y) with (x,y) the header position", "confidence": "STRUCTURAL (2064/2064 checked cells exact; sentinel class exact)"},
-  {"file": "IAD record", "field": "table2 entry (8 bytes)", "fact": "8 or 16 entries per column, values unbound", "confidence": "NONE"}
+  {
+   "file": "SEQ",
+   "field": "@0 columns",
+   "fact": "12 in every file",
+   "confidence": "DIRECT"
+  },
+  {
+   "file": "SEQ",
+   "field": "@1.. rows x columns bytes",
+   "fact": "one 12-byte entry per direction row; the EXE copies entry r, byte c to object + 2880*anim + 576*kind + 64*r + 0x30 + c",
+   "confidence": "DIRECT (decomp) / value meaning UNDECODED"
+  },
+  {
+   "file": "HAD",
+   "field": "@8 action bitmask",
+   "fact": "set bits = the records of the file; popcount = record count (the loader allocates 8 bytes per trailer entry and walks the mask)",
+   "confidence": "DIRECT"
+  },
+  {
+   "file": "HAD",
+   "field": "trailer @records_end",
+   "fact": "u32 count + count 8-byte entries; count is 9 in all seven HADs (not the record count, which is 9..11) and equals the movement sheet row count; xbows_guns entries like (0,-1),(1,0),(-1,0),(1,1) are stored into the object at +0x210/+0x214",
+   "confidence": "STRUCTURE DIRECT; entry meaning UNBOUND"
+  },
+  {
+   "file": "HAD record",
+   "field": "body[0]",
+   "fact": "88 for tb_stay in all 7, 85 for 0x10 (noweapon_thrw 82), 70 for 0x20",
+   "confidence": "DIRECT value; a duration wrapper around the movement entry word0 is a HYPOTHESIS (see timing_bridge)"
+  },
+  {
+   "file": "HAD record",
+   "field": "body[1]",
+   "fact": "12 = the CSX grid columns",
+   "confidence": "STRUCTURAL (69/69)"
+  },
+  {
+   "file": "HAD record",
+   "field": "body[2], body[3]",
+   "fact": "base frame position: every IAD layer rect of the same action lies inside (body[2], body[3], body[2]+body[4], body[3]+body[5]) - 3010 of 3011, the one exception is a 1-px width overrun (posoh_bulat, tag 0x400)",
+   "confidence": "STRUCTURAL"
+  },
+  {
+   "file": "HAD record",
+   "field": "body[4], body[5]",
+   "fact": "frame w,h = the CSX logical cell (sheet / (12 x rows))",
+   "confidence": "STRUCTURAL (69/69)"
+  },
+  {
+   "file": "HAD record",
+   "field": "body[6], body[7]",
+   "fact": "unbound",
+   "confidence": "NONE"
+  },
+  {
+   "file": "HAD record",
+   "field": "body[8], body[9] floats",
+   "fact": "(5.833333, 5.0) for tags 0x10 and 0x20 in all 7 HADs",
+   "confidence": "DIRECT value; meaning HYPOTHESIS"
+  },
+  {
+   "file": "HAD record",
+   "field": "body[10]",
+   "fact": "table1 bytes = 8 x entries (entries = 12 x rows: 480/864)",
+   "confidence": "STRUCTURAL"
+  },
+  {
+   "file": "HAD record",
+   "field": "header2[0..5]",
+   "fact": "unbound",
+   "confidence": "NONE"
+  },
+  {
+   "file": "IAD record",
+   "field": "body[0]",
+   "fact": "12 = columns",
+   "confidence": "DIRECT"
+  },
+  {
+   "file": "IAD record",
+   "field": "body[1], body[2]",
+   "fact": "frame w,h = sheet / (12 x rows) exactly",
+   "confidence": "STRUCTURAL (3011/3011)"
+  },
+  {
+   "file": "IAD record",
+   "field": "body[3], body[4]",
+   "fact": "layer frame position in the same space as the HAD base rect (see body[2]/[3] above); empty cells carry the sentinel (-x, -y)",
+   "confidence": "STRUCTURAL"
+  },
+  {
+   "file": "IAD record",
+   "field": "body[5]",
+   "fact": "table1 bytes = 8 x 12 x rows",
+   "confidence": "STRUCTURAL"
+  },
+  {
+   "file": "IAD record",
+   "field": "header2[0..3]",
+   "fact": "unbound (13..217, 6..105, 63..164, 145..215 ranges)",
+   "confidence": "NONE"
+  },
+  {
+   "file": "IAD record",
+   "field": "table1 entry (8 bytes)",
+   "fact": "four u16: for content cells (x1,y1,x2,y2) with the real opaque pixel bbox equal to (x1+1, y1+1, x2, y2) (PIL exclusive bbox); 220940 of 221604 entries are rects inside the frame and the 664 others are degenerate points (-x,-y,-x,-y) with (x,y) the header position",
+   "confidence": "STRUCTURAL (2064/2064 checked cells exact; sentinel class exact)"
+  },
+  {
+   "file": "IAD record",
+   "field": "table2 entry (8 bytes)",
+   "fact": "8 or 16 entries per column, values unbound",
+   "confidence": "NONE"
+  }
  ],
  "joins": {
-  "had_frame_and_cells_vs_csx": {"match": 69, "mismatch": 0},
-  "iad_frame_vs_csx_grid": {"exact": 3011},
-  "seq_rows_vs_iad_rows": {"exact": 3011, "no iad": 48},
-  "iad_cell_rect_vs_pixel_bbox": {"exact_plus_one": 2064, "other": 0},
-  "layer_rect_inside_base_rect": {"inside": 3010, "outside": 1},
-  "note": "the sheets tile exactly by the descriptor grid (12 x rows) everywhere; a finer montage along fully transparent lines also divides some sheets, so the storage layout inside a descriptor cell is not distinguished and not claimed"
+  "had_frame_and_cells_vs_csx": {
+   "match": 69,
+   "mismatch": 0
+  },
+  "iad_frame_vs_csx_grid": {
+   "exact": 3011
+  },
+  "seq_rows_vs_iad_rows": {
+   "exact": 3011,
+   "no iad": 48
+  },
+  "iad_cell_rect_vs_pixel_bbox": {
+   "exact_plus_one": 2064,
+   "other": 0
+  },
+  "layer_rect_inside_base_rect": {
+   "inside": 3010,
+   "outside": 1
+  },
+  "note": "the sheets tile exactly by the descriptor grid (12 x rows) everywhere; a finer montage along fully transparent lines also divides some sheets, so the storage layout inside a descriptor cell is not distinguished and not claimed",
+  "seq_row_structure": {
+   "row_constant_files": "338 of 345 SEQ files have every 12-byte row constant: the value varies between direction rows, not between columns",
+   "mixed_rows": "7 files have at least one row whose columns differ (run_shield.seq in five profiles and two others)",
+   "varying_example": "wear\\\\noweapon_thrw\\\\seq\\\\rt_stay_helmet.seq: row 0 = all 2, rows 1..4 = all 3; the helmet layer exists in that profile (8 rt_stay helmet sheets, e.g. diadem_bio 204x75)",
+   "confidence": "DIRECT bytes; that the row is a direction and the value a per-direction variant is a HYPOTHESIS"
+  }
  },
  "consumer": {
   "paths": "wear\\<profile>\\<profile>.had, wear\\<profile>\\<kind>\\<group>\\<group>.iad, wear\\<profile>\\animation\\<anim>.csx, wear\\<profile>\\<kind>\\<group>\\animation\\<anim>.csx, wear\\<profile>\\seq\\<anim>_<kind>.seq, wear\\<profile>\\shadows\\..., wear\\<profile>\\<kind>\\<group>\\shadows\\...",
@@ -78,8 +193,15 @@
  },
  "timing_bridge": {
   "measured": {
-   "had_word0": {"tb_stay": 88, "0x10": "85 (noweapon_thrw 82)", "0x20": 70},
-   "had_floats_0x10_0x20": [5.833333492279053, 5.0]
+   "had_word0": {
+    "tb_stay": 88,
+    "0x10": "85 (noweapon_thrw 82)",
+    "0x20": 70
+   },
+   "had_floats_0x10_0x20": [
+    5.833333492279053,
+    5.0
+   ]
   },
   "movement_evidence": "evidence/npc-profile-source-20261217.json: actor+0x170 = action entry table, actor+0x16c = entry; entry+0 = word0, entry+8/+0xc = x/y step; tick = S + word0 - 17; the hero's walk entry measured (5.833333492279053, 5.0) with word0 70 and tick 53 ms, idle word0 88 and tick 71; NPC walk entries word0 85 and tick 68",
   "correspondence": "the HAD record's body[0] and body[8]/[9] hold the same values as the movement profile entry (word0 and step floats) for the same actions: 88/71 idle, 85/68, 70/53, and the hero's (5.833333492279053, 5.0)",
