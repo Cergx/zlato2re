@@ -25,7 +25,10 @@ import random
 import struct
 
 from replay.ai_arm import (MASK_RANGED, ILON_WEAPON_MASKS, arm_enemy_attack,
-                           resolver_range_distance)
+                           resolver_range_distance, resolver_weapon_tail,
+                           resolver_move_cost, resolver_path_forecast,
+                           PATH_MAP_MISSING, PATH_COST_MISSING,
+                           PATH_NO_ROUTE)
 from replay.alt_factor import alt_full_strike
 from replay.calc_gate import DRAW_MAX, p_roll
 from replay.target_selection import (HateEntry, TargetContext,
@@ -510,7 +513,8 @@ def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
                  hero_ammo_family='WPN_arrow',
                  zem_ammo_family='WPN_bolt', turn_order=None,
                  los=None, pools=None, weapon_cost=None,
-                 turn_priority=None, current=None):
+                 turn_priority=None, current=None,
+                 route_world=None, resolver_route_cost=None):
     """Viewer skirmish session over a persistent battle state.
 
     Native turn structure (C589/C582 live): a combatant's TURN
@@ -557,7 +561,13 @@ def new_skirmish(*, hero_ammo=((919, 50), (920, 50)), hero_pools=(50, 38),
     return {'state': st, 'rng': random.Random(seed),
             'arm_rng': random.Random(seed ^ 0xA11CE), 'round': 1,
             'include_zem': bool(include_zem),
-            'turn_order': tuple(turn_order), 'current': current}
+            'turn_order': tuple(turn_order), 'current': current,
+            # Resolver approach inputs (ordinary weapon AI, no flag 0x20):
+            # the captured native route world answers the FUN_14021754
+            # path request; resolver_route_cost(start, route) -> the
+            # native accumulated path length, or None when no source.
+            'route_world': route_world,
+            'resolver_route_cost': resolver_route_cost}
 
 
 def skirmish_start(sk) -> list:
@@ -752,9 +762,11 @@ def install_targeting(sk, actor, *, mode='synthetic', keys=None, relations=None,
                             field_14fc=st['life'].get(name, 0),
                             field_150c=relations.get(name, 0))
 
+    exclude = set()
+
     def build():
         if entries is not None:
-            return list(entries)
+            return [e for e in entries if name_of.get(e.key) not in exclude]
         positions = st.get('positions') or {}
         if mode == 'replay':
             if any(name not in positions for name in order):
@@ -763,7 +775,8 @@ def install_targeting(sk, actor, *, mode='synthetic', keys=None, relations=None,
                 return None  # missing relations: no invented f0
         rows = []
         for name in order:
-            if name == actor or resolve(key_of[name]) is None:
+            if name == actor or name in exclude \
+                    or resolve(key_of[name]) is None:
                 continue
             dist = 0
             if actor in positions and name in positions:
@@ -777,9 +790,11 @@ def install_targeting(sk, actor, *, mode='synthetic', keys=None, relations=None,
             rows.append(HateEntry(key_of[name], f2=dist, f0=f0))
         return rows
 
+    # exclude: candidates the resolver proved unroutable this turn (the
+    # native retry consumes its candidate list); cleared per AI turn.
     spec = {'build': build, 'resolve': resolve, 'mode': mode,
             'refuse_missing': mode == 'replay',
-            'context': context or TargetContext()}
+            'context': context or TargetContext(), 'exclude': exclude}
     sk.setdefault('targeting', {})[actor] = spec
     return spec
 
@@ -803,6 +818,14 @@ def _ai_turn(sk, actor, target) -> list:
     one action and leaves AP untouched: an unknown cost is not an
     AP-fail (the L1_3 windows never established combat, so no
     no-debit observation may zero the pool either).
+
+    With a route world installed (sk['route_world']) the ordinary weapon
+    decision runs through the FUN_14019b84 tail before the attack:
+    _resolver_decision requests the path (FUN_14021754) and returns
+    execute / move-only / end-turn / no-route / undecided. A proven
+    no-route retries the picker's remaining candidates (native limit
+    three) before the turn ends; missing map or path-length data never
+    zeroes AP.
     """
     st = sk['state']
     begin_turn(st, actor)
@@ -810,6 +833,9 @@ def _ai_turn(sk, actor, target) -> list:
         # No pickable target: the native runs the approach/interaction
         # branches (FUN_1401a324/5/6) instead of the resolver; no attack.
         return []
+    spec = (sk.get('targeting') or {}).get(actor)
+    if spec is not None:
+        spec.setdefault('exclude', set()).clear()
     pools = st.get('pools') or {}
     cost = (st.get('weapon_cost') or {}).get(actor)
     if cost is not None and cost < 1:
@@ -821,6 +847,24 @@ def _ai_turn(sk, actor, target) -> list:
             # entry): refuse explicitly before any AP, ammo or draw.
             events.append(_refused_pair_event(sk, actor, target))
             break
+        decision = _resolver_decision(sk, actor, target)
+        if decision is not None:
+            events.append(decision)
+            if decision['outcome'] == 'no-route':
+                retry = _retry_candidate(sk, actor, target)
+                if retry is not None:
+                    target = retry
+                    continue
+                pools[actor][1] = 0  # native: no path anywhere -> end
+                break
+            if decision['outcome'] == 'end-turn':
+                pools[actor][1] = 0
+                break
+            if decision['outcome'] == 'move-only':
+                # The approach command. No NPC movement executor exists
+                # (GroundMovement is the hero's), so the turn stops at
+                # the decision and the forecast is never debited.
+                break
         out = step_attack(st, actor, target, sk['rng'], sk['arm_rng'],
                           sk['round'])
         events += out
@@ -841,6 +885,128 @@ def _ai_turn(sk, actor, target) -> list:
         target, _ = _ai_target(sk, actor, None)
         # the loop re-checks pair support and AP for the new target
     return events
+
+
+def _resolver_decision(sk, actor, target):
+    """FUN_14019b84 weapon tail for one ordinary (no flag 0x20) AI decision.
+
+    Returns None when the scenario is not modelled (no route world, no
+    position for either actor, or no weapon range for the actor); the
+    caller then keeps the plain attack model. Otherwise the path request
+    FUN_14021754 runs over the captured native route world and the
+    outcome is one of:
+      'no-route'  - the map proves no route (native -1): retry candidates,
+                    then end the turn;
+      'end-turn'  - in range and unaffordable (native zeroes AP);
+      'move-only' - out of range and unaffordable (the approach command);
+      'execute'   - the weapon action is admitted;
+      'undecided' - the path length or AP/cost input is missing: never an
+                    end turn, the caller falls back to the plain model.
+
+    The forecast is never debited as AP: AP changes only through the
+    executed action (step_attack) or the native end-turn zeroing.
+    """
+    st = sk['state']
+    world = sk.get('route_world')
+    positions = st.get('positions') or {}
+    ranges = st.get('weapon_range') or {}
+    if (world is None or actor not in positions or target not in positions
+            or actor not in ranges):
+        return None
+    from replay.ground_routes import UnsupportedRoute
+    actor_cell = tuple(positions[actor])
+    target_cell = tuple(positions[target])
+    weapon_range = ranges[actor]
+    ap_cost = (st.get('weapon_cost') or {}).get(actor)
+    pool = (st.get('pools') or {}).get(actor)
+    ap = pool[1] if pool else None
+
+    def blocked(cell):
+        try:
+            if not world.known(cell):
+                return None
+            return not world.terrain_clear(cell)
+        except UnsupportedRoute:
+            return None
+
+    def route_cost(cell):
+        try:
+            route = world.plan_bounded(actor_cell, cell)
+        except UnsupportedRoute:
+            return None
+        if route is None:
+            return 'no-route'
+        source = sk.get('resolver_route_cost')
+        return None if source is None else source(actor_cell, route)
+
+    path = resolver_path_forecast(actor_cell, target_cell,
+                                  blocked=blocked, route_cost=route_cost)
+    dist = resolver_range_distance(target_cell[0] - actor_cell[0],
+                                   target_cell[1] - actor_cell[1])
+    event = {'round': sk['round'], 'src': actor, 'tgt': target,
+             'via': 'resolver', 'dist': dist, 'range': weapon_range,
+             'ap': ap, 'ap_cost': ap_cost, 'path': None, 'move': None}
+    if path == PATH_MAP_MISSING:
+        return {**event, 'outcome': 'undecided', 'path_state': 'map-missing',
+                'reason': 'no captured map data for the target cell'}
+    if path == PATH_COST_MISSING or (
+            isinstance(path, int) and path != PATH_NO_ROUTE):
+        if isinstance(path, int):
+            event['path'] = path
+        if dist <= weapon_range:
+            # In range the move addition is zero, so the length is not
+            # needed: only affordability of the weapon cost decides.
+            if ap is None or ap_cost is None:
+                return {**event, 'outcome': 'undecided',
+                        'path_state': 'in-range',
+                        'reason': 'AP or weapon cost missing'}
+            if ap_cost <= ap:
+                return {**event, 'outcome': 'execute', 'path_state': 'in-range'}
+            return {**event, 'outcome': 'end-turn', 'path_state': 'in-range',
+                    'reason': 'in range, unaffordable'}
+        if ap is not None and ap_cost is not None and ap_cost > ap:
+            # move >= 0 always, so ap_cost + move > ap: the native moves.
+            return {**event, 'outcome': 'move-only',
+                    'path_state': 'forecast' if isinstance(path, int)
+                    else 'cost-missing',
+                    'reason': 'proven without the length: weapon cost exceeds AP'}
+        if not isinstance(path, int):
+            return {**event, 'outcome': 'undecided', 'path_state': 'cost-missing',
+                    'reason': 'out of range: the native path length is not recovered'}
+        if ap is None or ap_cost is None:
+            return {**event, 'outcome': 'undecided', 'path_state': 'forecast',
+                    'reason': 'AP or weapon cost missing'}
+    if path == PATH_NO_ROUTE:
+        return {**event, 'outcome': 'no-route', 'path_state': 'no-route'}
+    event['move'] = resolver_move_cost(weapon_range, dist, path)
+    tail = resolver_weapon_tail(ap=ap, ap_cost=ap_cost,
+                                weapon_range=weapon_range, dist=dist,
+                                path_cost=path, path_found=True)
+    if tail['action'] == 'move_only':
+        return {**event, 'outcome': 'move-only', 'path_state': 'forecast'}
+    return {**event, 'outcome': tail['action'], 'path_state': 'forecast'}
+
+
+def _retry_candidate(sk, actor, failed):
+    """Next picker candidate after a proven no-route, or None.
+
+    The native retries its candidate list at most three times
+    (14019f33 cmp esi,3) before ending the turn; the picker's rows are
+    the port's bounded source and the failed target is excluded for
+    the rest of the turn (install_targeting 'exclude')."""
+    spec = (sk.get('targeting') or {}).get(actor)
+    if spec is None:
+        return None
+    exclude = spec.setdefault('exclude', set())
+    if len(exclude) >= 3:
+        return None
+    exclude.add(failed)
+    target, _ = _ai_target(sk, actor, None)
+    if target in exclude:
+        # a source that ignores the exclusion (e.g. a fixed hate list)
+        # must not retry the same proven-unroutable target
+        return None
+    return target
 
 
 def attack_pair_supported(src, tgt) -> bool:

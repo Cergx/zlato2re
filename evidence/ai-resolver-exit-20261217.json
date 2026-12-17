@@ -123,9 +123,9 @@
  "product_path": {
   "skirmish_inputs": "replay/input_play.py skirmish_inputs builds new_skirmish kwargs from the save: hero pools/life/ammo, priorities, and an AP profile only for one exact save sha256; it installs no targeting spec and no relation grid",
   "ai_target": "with no targeting spec _ai_target returns the role default; the picker never receives BT_TRIBE relations through this path",
-  "ai_turn": "attacks the picked target directly with step_attack; it never calls the resolver FUN_14019b84, the mover, or the approach branches",
+  "ai_turn": "now runs the resolver tail stage (combat_sim._resolver_decision) before step_attack when sk['route_world'] is installed: FUN_14021754 forecast over the captured map, then execute / move-only / end-turn / no-route / undecided. Without a route world the old direct step_attack model is unchanged",
   "insufficient_inputs": "the resolver mechanism cannot be wired from this path: weapon range, masks, weapon cost and relations are absent from the skirmish state; an explicit targeting spec reaches _ai_target, nothing reaches the resolver branch",
-  "first_missing_input": "BT_TRIBE relations and the candidate list for each AI actor (then weapon range/masks/AP cost for the resolver)",
+  "first_missing_input": "for the approach decision: the native path length (the terrain-weighted accumulation needs [actor+0x170] cost records and the movement type, absent from RL_5 and every save read so far). Then the actor's weapon AP cost (FUN_1400a014 needs the item record and skills) and BT_TRIBE relations with the candidate list for the full resolver",
   "port_metric": "combat_sim's weapon-range gate now uses ai_arm.resolver_range_distance (trunc); new_skirmish accepts a caller-supplied targeting spec but skirmish_inputs still passes none"
  },
  "observations_20261217": {
@@ -189,7 +189,7 @@
   "range_gate_check": "P5 confirmed: at dist 13 > range+3 = 10 with 0x678 & 0x20 clear the resolver still picked (14019d24) - the pick is not range-gated for unflagged actors; 1401a11b stayed unhit",
   "approach": "P3/P4 partially confirmed: the move branch 14019fe9 fired once and the actor approached 4+4 cells; execute 1401d598 never fired (the weapon cost exceeded AP in every observed decision)",
   "name_binding": "ids 3/2 at +4 and 150c 21/219 read from the same process; the tribe table entry 102 is (aux 21, L2_Ghost) and 93 is (aux 219, L2_zemfira), hero aux 0 never appeared - names bound by +0x150c per process, not by pointer identity",
-  "search_reuse": "the successful search at (43,88) (D1/D2, path 16 derived from ESI 12) does NOT prove a search result at the new start position: after the approach the actor stood at (47,92) with dist 7 = range 7, and the tail only searches when dist > range (14019f55), so no second search ran in D or E - the next decisions went straight to the in-range tail. A second path result from a moved start remains unobserved"
+  "search_reuse": "the successful search at (43,88) (D1/D2, path 16 derived from ESI 12) does NOT prove a search result at the new start position. Corrected: FUN_14021754 is CALLED at 14019d75 on every resolver decision, BEFORE the dist/range compare at 14019f55 - the earlier 'no second search' claim was wrong. Code order: +0x698 guards (14019d2a) -> push 0/ESI/EDI call (14019d75) -> on -1 the candidate retries (14019d99, max 3 at 14019f33) -> 1401a021 exit when still -1 -> 14019f45 loads dist and 14019f55 zeroes only the ESI move addition when dist <= range. At dist 7 = range 7 (D3/E) the call ran but its numeric result was not used for the move; its success was still required (a -1 would have exited at 1401a021). Whether the A* INSIDE the call ran depends on its blocked/own-cell early returns, which were not sampled in D/E - unobserved. In F the numeric result was read for id2 (EAX 8 at 14019f5d) and for id3 the tail was reached in range with ESI 0, so its call returned non -1 (value unobserved)"
  },
  "run_e_20261217": {
   "file": "runs/ai-turn-relations-20261217/hwbp-run-e.json",
@@ -214,8 +214,16 @@
   "end_turn_14019ff8_predecessors": "14019fe3 (tail), 1401a03a (cell query -1 after fallbacks), 1401a09b-1401a0ab (flagged cost > AP); the cast-exhausted store is a separate 1401a147",
   "one_price_enough": "for the tail route one ap_cost explains the end turn; it does not exclude the invalid-cell route - the minimal missing signal is the FUN_14021754 cell result (or the ap_cost itself from FUN_1400a014)"
  },
- "status": "PARTIAL: pairs, exit map, metric trace, replay, out-of-reach approach and run F costs are recorded, and the F interval is bounded (at least one cast proven, no AP split); the weapon cost at ESI=12, the AP charge attribution to the mover, and the execute exit 1401d598 remain unobserved",
- "tests": "tests/test_ai_arm.py 49 OK (recorded-input resolver regression; resolver_range_distance truncation and the (8,2) trunc-vs-round tail flip; run F interval fixture: mask-before-store, tail outcomes, no single-action cost), tests/test_combat_sim.py OK",
+ "resolver_loop_integration_20261217": {
+  "call_chain": "skirmish_start / skirmish_end_turn -> _cycle_turns -> _ai_target -> _ai_turn -> _resolver_decision -> ai_arm.resolver_path_forecast (route world) -> ai_arm.resolver_weapon_tail -> step_attack (execute) / move-only event / end-turn AP 0",
+  "map_adapter": "sk['route_world'] = NativeRouteWorld(load_native_occupancy): RL_5 bounds [54,64,80,90] of a 100x118 world, 28 terrain-blocked cells, occupancy from one captured frame (entity 1 control (73,81), entity 2 at (75-77,68-70), entity 3 at (64-66,73-75)), 3x3 footprint; blocked = terrain_clear false inside the patch, None outside it; route = plan_bounded",
+  "cost_source": "sk['resolver_route_cost'] is an explicit caller input; no native length source exists yet, so ordinary play never produces the numeric move cost",
+  "supported_decisions": "no-route (map-proven), end-turn in range unaffordable, move-only when ap_cost > AP (move >= 0), execute in range when affordable, undecided otherwise (never an end turn from missing data)",
+  "not_supported": "the execute/approach split when ap_cost <= AP and the path length is missing; NPC movement execution (GroundMovement is the hero's); the cast branch",
+  "viewer_status": "NOT connected: skirmish_inputs passes no positions, weapon range, route world or targeting spec; only the AP profile for one exact save"
+ },
+ "status": "PARTIAL: pairs, exit map, metric trace, replay, out-of-reach approach and run F costs are recorded, the F interval is bounded (at least one cast proven, no AP split), and the resolver approach decision runs in the skirmish loop over the captured RL_5 map; the weapon cost at ESI=12, the AP charge attribution to the mover, the native path length and the execute exit 1401d598 remain unobserved",
+ "tests": "tests/test_ai_arm.py 51 OK (recorded-input resolver regression; resolver_range_distance truncation; D reference 16 derived / F reference 8 read as separate tests; reach forecast contract + reach_limit parity; run F interval fixture), tests/test_combat_sim.py 86 OK (8 new: ordinary-loop resolver controls) , tests/test_skirmish_viewer_path.py OK",
  "repro": "python tests/test_ai_arm.py",
  "first_gap": "the per-decision split of the AP charge (only the next decision AP shows it) and the executor effect behind FUN_1401d598 (+0x5f4 gate); no run can fill the old trace's gaps",
  "artifacts": "runs/ai-turn-relations-20261217/",
@@ -225,7 +233,7 @@
    "14019d24 id3 (group 21) (47,92) AP10 +0xf54=64(old) EAX=64 masks[64,256] range7 target id2 (53,97) dist7",
    "14019fa5 id3: EAX=15 (weapon cost READ at ESI=0) ESI=0 (in-range zeroing) AP10 -> 15 > 10 -> end turn",
    "14019d24 id2 (group 219) (53,97) AP27 EP2 LIFE46 +0xf54=64 EAX=64 masks[64] range5 target id3 (47,92) dist7",
-   "14019f5d id2: EAX=8 (path cost READ) EDX=5 (range) ESI=7 (dist)",
+   "14019f5d id2: EAX=8 (path FORECAST READ - the FUN_14021754 >>3 result, not an A* cost) EDX=5 (range) ESI=7 (dist)",
    "14019fa5 id2: EAX=10 (weapon cost) ESI=5 (move = TRUNC(8-2.5); ROUND would be 6) AP27 EP2 LIFE46 -> 15 <= 27 -> execute call 1401d598",
    "14019d24 id2 later: (51,96) AP8 EP0 LIFE50 +0x698=1 +0xf54=512 EAX=64. The AP difference 27 -> 8 = 19 spans the execute call, at least one resolver cast and any movement charge or turn refresh; it is not one action's cost and no split is derivable (see run_f_interval_20261217)"
   ],
@@ -267,7 +275,14 @@
   "run_e_continuity": "run E is the same pid 7840 / thread 7852 as run D, later in time, with identical actor heap pointers 0x103dc7e0/0x105f5628 (pid/tid alone would not prove it, the pointers do); its initial +0xf54=64 is D3 store - not an independent process"
  },
  "fun_1400a014_inputs": "reads the actor item record via [14088e00] vtable +0x14/+0x28 and the record fields +0x18/+4/+8, plus the global flags +0xf8; does NOT read the chosen mask +0xf54; ESI (move cost) is a hidden argument to FUN_1400cb64 (person arg), whose stat return this+0x7c+stat*4 ignores it unless [this+0xc] != 0",
- "fun_14021754_result": "path walker: returns total >> 3, -1 when the start cell is blocked (-> 1401a021), 0x3d on a mid-walk block; D: 16 (derived from ESI 12), F: 8 read",
+  "fun_14021754_result": {
+   "corrected": "the earlier 'start cell blocked / 0x3d on a mid-walk block' wording was wrong: the blocked query (DAT_14088e30 vtable+0x64 with 0x100) tests the DESTINATION cell (140217b7-140217bf), and 0x3d is the reach limit, not a block",
+   "contract": "FUN_14021754(this=actor, x, y, budgetflag) ret 0xc: stores the destination at +0x598/+0x59c; destination query nonzero -> -1 (no search); destination == actor cell or kind +0x168 == 4 -> 0; else A* FUN_14010d38 from the actor cell to the destination (+0x5b0-0x5bc setup), not found -> -1; walks the route accumulating terrain-weighted interpolated step lengths ([actor+0x580] per step; [actor+0x170] cost table indexed by the movement type, [iVar10+8]/[iVar10+0xc] components); accumulation >= limit -> +0x5a0 = 0x3d and return 0x3d; else +0x5a0 = accumulation >> 3 and return it (14021b94 mov, 14021b98 sarl $3)",
+   "limit": "third argument 0 -> 500 (14021793 movl $0x1f4); nonzero -> 8*[actor+0x1504]+8 (140217a0/140217a6 leal 0x8(,%eax,8)). The resolver pushes 0 at both call sites (14019d75, 14019e34), so its limit is 500. ground_movement.reach_limit already ports this readout; ai_arm.reach_limit_for is the same expression (parity pinned)",
+   "not_a_cost": "the return is a forecast in >>3 drain units: not the A* g-cost (10/14), not the octile distance, not the AP actually spent (the executed route debits via the movement accumulator, ground_movement.drain_ap)",
+   "references": "D: 16 derived (move 12 = TRUNC(16 - 3.5), range 7); F: 8 read (EAX at 14019f5d)",
+   "target_occupied_and_footprint": "the port's NativeRouteWorld.plan refuses a destination whose 3x3 footprint holds a registered occupant, while the native A* admits the destination occupant (FUN_14020d88 pair+0x20); a -1 from the port for an occupied target cell is therefore a PORT limitation, not a native fact. The world footprint is the controlled actor's template - exact for the AI actor only at the captured control cell"
+  },
  "separate_fields_20261217": {
   "predicted_move": "D approach: 12 = TRUNC(16 - 0.5*7), read from ESI at 14019fe9",
   "actual_ap_charge": "D: 12 -> 6 between decisions (the mover is the only action in between, attribution unobserved); F id2: 27 -> 8 = 19 vs admission prediction 15 - the difference spans the execute call, at least one cast and any refresh, so neither 15 nor 19 nor 4 is one action's cost",

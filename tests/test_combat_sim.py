@@ -1341,5 +1341,184 @@ class ReplayTargetingTest(unittest.TestCase):
         self.assertEqual(zero.chosen_key, 1)
 
 
+class ResolverOrdinaryLoopTest(unittest.TestCase):
+    """Ordinary weapon-AI approach decision over the captured RL_5 map.
+
+    The route world is the real captured native occupancy/terrain frame
+    (NativeRouteWorld.load_native_occupancy): bounds [54, 64, 80, 90] of a
+    100x118 world, 3x3 footprint, actor cells from that frame. The
+    skirmish positions are SYNTHETIC: the frame's actors are not this
+    battle's, and the controlled footprint clearing is exact only at the
+    frame's control cell, so the AI actor stands there. The path comes
+    from the map data inside the turn - no test passes path_found,
+    path_result, a decision or a destination.
+
+    The captured patch does not cover the D/F cells ((43,88), (47,92),
+    (53,97), (51,96) all lie outside [54,64,80,90]), so the D/F numeric
+    references stay in tests/test_ai_arm.py and this integration runs on a
+    supported segment of the same map.
+    """
+
+    START = (73, 81)   # the captured control cell
+    NEAR = (63, 79)    # dist 10 from START, route exists
+    FAR = (75, 71)     # dist 10 from START, no route in the frame
+
+    @classmethod
+    def setUpClass(cls):
+        from replay.ground_routes import NativeRouteWorld
+        cls.world = NativeRouteWorld.load_native_occupancy()
+
+    def _sk(self, **over):
+        kwargs = dict(positions={'hero': self.NEAR, 'ilon': self.START},
+                      weapon_range={'ilon': 10}, pools={'ilon': [0, 20]},
+                      weapon_cost={'ilon': 5}, route_world=self.world,
+                      seed=1)
+        kwargs.update(over)
+        return new_skirmish(**kwargs)
+
+    @staticmethod
+    def _resolver(events):
+        return [e for e in events if e.get('via') == 'resolver']
+
+    @staticmethod
+    def _attacks(events):
+        return [e for e in events if e.get('src') == 'ilon'
+                and not e.get('refused') and e.get('via') != 'resolver']
+
+    def test_two_controls_same_dist_one_route(self):
+        # Same dist (10), range (10) and AP (20) in both; the map is the
+        # only difference: (63,79) is routable, (75,71) is not.
+        sk = self._sk()
+        events = skirmish_end_turn(sk)
+        first = self._resolver(events)[0]
+        self.assertEqual((first['dist'], first['range'], first['ap']), (10, 10, 20))
+        self.assertEqual(first['outcome'], 'execute')
+        self.assertEqual(first['path_state'], 'in-range')
+        self.assertTrue(self._attacks(events))
+        self.assertLess(sk['state']['life']['hero'], 80)
+        sk2 = self._sk(positions={'hero': self.FAR, 'ilon': self.START})
+        events2 = skirmish_end_turn(sk2)
+        resolver2 = self._resolver(events2)
+        self.assertEqual(len(resolver2), 1)
+        self.assertEqual((resolver2[0]['dist'], resolver2[0]['range'],
+                          resolver2[0]['ap']), (10, 10, 20))
+        self.assertEqual(resolver2[0]['outcome'], 'no-route')
+        self.assertEqual(resolver2[0]['path_state'], 'no-route')
+        self.assertEqual(self._attacks(events2), [])
+        self.assertEqual(sk2['state']['life']['hero'], 80)
+        self.assertEqual(sk2['state']['pools']['ilon'], [0, 0])
+
+    def test_approach_when_weapon_cost_exceeds_ap(self):
+        # Out of range and ap_cost 15 > AP 12: move >= 0 always, so the
+        # native approach branch is proven without the path length.
+        sk = self._sk(weapon_range={'ilon': 5}, pools={'ilon': [0, 12]},
+                      weapon_cost={'ilon': 15})
+        st = sk['state']
+        pools_before = {k: list(v) for k, v in st['pools'].items()}
+        ammo_before = {k: [list(r) for r in v] for k, v in st['ammo'].items()}
+        events = skirmish_end_turn(sk)
+        decision = self._resolver(events)[0]
+        self.assertEqual(decision['outcome'], 'move-only')
+        self.assertEqual(decision['path_state'], 'cost-missing')
+        self.assertIsNone(decision['move'])
+        # no executed movement for the NPC and no AP debit
+        # (the resolver event carries move=None, not a move command)
+        self.assertEqual([e for e in events if isinstance(e.get('move'), str)],
+                         [])
+        self.assertEqual(st['pools']['ilon'], [0, 12])
+        self.assertEqual(st['positions']['ilon'], self.START)
+        # the hero's own state is never NPC data
+        self.assertEqual(st['pools']['hero'], pools_before['hero'])
+        self.assertEqual(st['ammo'], ammo_before)
+        self.assertEqual(st['life']['hero'], 80)
+        self.assertEqual(st['positions']['hero'], self.NEAR)
+
+    def test_in_range_unaffordable_ends_turn(self):
+        sk = self._sk(pools={'ilon': [0, 4]}, weapon_cost={'ilon': 5})
+        events = skirmish_end_turn(sk)
+        decision = self._resolver(events)[0]
+        self.assertEqual(decision['outcome'], 'end-turn')
+        self.assertEqual(decision['reason'], 'in range, unaffordable')
+        self.assertEqual(self._attacks(events), [])
+        self.assertEqual(sk['state']['pools']['ilon'], [0, 0])
+        self.assertEqual(sk['state']['life']['hero'], 80)
+
+    def test_no_route_retries_remaining_candidate(self):
+        # zem is the picker's first candidate (nearer score) but stands on
+        # an unroutable cell; the retry consumes it and the hero is next.
+        sk = self._sk(include_zem=True,
+                      turn_order=('hero', 'zem', 'ilon'), current='ilon',
+                      positions={'hero': self.NEAR, 'zem': self.FAR,
+                                 'ilon': self.START})
+        install_targeting(sk, 'ilon', mode='synthetic',
+                          entries=[HateEntry(2, f2=1), HateEntry(1, f2=9)])
+        events = skirmish_start(sk)
+        decisions = self._resolver(events)
+        self.assertEqual([(d['tgt'], d['outcome']) for d in decisions][:2],
+                         [('zem', 'no-route'), ('hero', 'execute')])
+        attacks = self._attacks(events)
+        self.assertTrue(attacks)
+        self.assertEqual({e['tgt'] for e in attacks}, {'hero'})
+
+    def test_no_route_without_remaining_candidate_ends_turn(self):
+        sk = self._sk(include_zem=True,
+                      turn_order=('hero', 'zem', 'ilon'), current='ilon',
+                      positions={'hero': self.NEAR, 'zem': self.FAR,
+                                 'ilon': self.START})
+        install_targeting(sk, 'ilon', mode='synthetic',
+                          entries=[HateEntry(2, f2=1)])
+        events = skirmish_start(sk)
+        decisions = self._resolver(events)
+        self.assertEqual([d['outcome'] for d in decisions], ['no-route'])
+        self.assertEqual(self._attacks(events), [])
+        self.assertEqual(sk['state']['pools']['ilon'], [0, 0])
+
+    def test_missing_map_never_zeroes_ap(self):
+        # Target outside the captured patch: undecided, not an end turn.
+        sk = self._sk(positions={'hero': (40, 40), 'ilon': self.START})
+        events = skirmish_end_turn(sk)
+        decision = self._resolver(events)[0]
+        self.assertEqual(decision['outcome'], 'undecided')
+        self.assertEqual(decision['path_state'], 'map-missing')
+        self.assertEqual(sk['state']['pools']['ilon'], [0, 20])
+        self.assertEqual(sk['state']['life']['hero'], 80)
+        # Without a route world nothing changes: the old model stays.
+        sk2 = self._sk(route_world=None)
+        events2 = skirmish_end_turn(sk2)
+        self.assertEqual(self._resolver(events2), [])
+
+    def test_missing_length_out_of_range_is_undecided(self):
+        # Route exists but no length source: AP is enough for the weapon
+        # cost, so execute-vs-approach cannot be decided - never zero AP.
+        sk = self._sk(weapon_range={'ilon': 5})
+        events = skirmish_end_turn(sk)
+        decision = self._resolver(events)[0]
+        self.assertEqual(decision['outcome'], 'undecided')
+        self.assertEqual(decision['path_state'], 'cost-missing')
+        self.assertEqual(sk['state']['pools']['ilon'], [0, 20])
+
+    def test_explicit_route_cost_reaches_the_numeric_tail(self):
+        # SYNTHETIC length source (an explicit caller input, not a native
+        # measurement): the tail's numeric branch is exercised as one
+        # shared implementation. 64 >> 3 = 8, range 8 -> move 4.
+        sk = self._sk(weapon_range={'ilon': 8}, pools={'ilon': [0, 20]},
+                      resolver_route_cost=lambda start, route: 64)
+        events = skirmish_end_turn(sk)
+        decision = self._resolver(events)[0]
+        self.assertEqual((decision['path'], decision['move'],
+                          decision['outcome']), (8, 4, 'execute'))
+        self.assertTrue(self._attacks(events))
+        # A longer forecast (200 >> 3 = 25 -> move 21) does not fit AP:
+        # the same inputs now choose the approach, AP untouched.
+        sk2 = self._sk(weapon_range={'ilon': 8}, pools={'ilon': [0, 20]},
+                       resolver_route_cost=lambda start, route: 200)
+        events2 = skirmish_end_turn(sk2)
+        decision2 = self._resolver(events2)[0]
+        self.assertEqual((decision2['path'], decision2['move'],
+                          decision2['outcome']), (25, 21, 'move-only'))
+        self.assertEqual(sk2['state']['pools']['ilon'], [0, 20])
+        self.assertEqual(self._attacks(events2), [])
+
+
 if __name__ == '__main__':
     unittest.main()

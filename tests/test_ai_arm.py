@@ -29,6 +29,10 @@ from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_FLEE,
                            weapon_masks_from_flags,
                            resolver_weapon_branch,
                            resolver_weapon_tail, weapon_ap_cost,
+                           resolver_move_cost, resolver_path_forecast,
+                           reach_limit_for, PATH_MAP_MISSING,
+                           PATH_COST_MISSING, PATH_NO_ROUTE,
+                           PATH_REACH_LIMIT,
                            tick_override,
                            tick_override_with_path, acquire_blocker,
                            matrix_gate)
@@ -366,40 +370,92 @@ class CastArmTest(unittest.TestCase):
             already_cast=True, silenced=True, spell_count=2,
             cooldown_p=0.9, picker_found=False))
 
-    def test_recorded_resolver_episode_from_coordinates(self):
-        # Recorded run D/F (evidence/ai-resolver-exit-20261217.json):
-        # coordinates go through the real octile distance, then the
-        # tail.  ap_cost is the weapon cost read live at 14019fa5
-        # (hero 15, NPC 10); path_cost 16 is derived from the recorded
-        # move addition 12 = TRUNC(16 - 0.5*7).
+    def test_run_d_reference_derived_path(self):
+        # Run D (hwbp-run-d.json): DIST 13 READ at 14019d24, move
+        # addition 12 READ at 14019fe9 (ESI), range 7 READ. The path
+        # result 16 is DERIVED, not read: 12 = TRUNC(16 - 0.5*7) and
+        # no other integer path gives 12.
         dist = resolver_range_distance(53 - 43, 97 - 88)  # 10, 9
         self.assertEqual(dist, 13)
+        from replay.ai_arm import _f32, RESOLVER_MOVE_COEF
+        def move(path):
+            return int(_f32(_f32(7) * RESOLVER_MOVE_COEF) + _f32(path))
+        self.assertEqual(move(16), 12)
+        self.assertEqual([move(p) for p in (15, 17)], [11, 13])
+        # ap_cost 15 was not read in D; the F read for the same actor is
+        # the only cost input, and any positive cost keeps move_only here
         self.assertEqual(
             resolver_weapon_tail(ap=12, ap_cost=15, weapon_range=7,
                                  dist=dist, path_cost=16,
                                  path_found=True),
             {'action': 'move_only', 'ap_after': 12, 'range': 7})
-        # second decision at the recorded post-approach cell
+        # second decision at the recorded post-approach cell: dist 7 READ
+        # = range -> move 0; AP 6 < cost -> end turn (native zeroes AP)
         dist = resolver_range_distance(53 - 47, 97 - 92)  # 6, 5
         self.assertEqual(dist, 7)
+        self.assertEqual(resolver_move_cost(7, dist, 0), 0)
         self.assertEqual(
             resolver_weapon_tail(ap=6, ap_cost=15, weapon_range=7,
                                  dist=dist, path_cost=0,
                                  path_found=True),
             {'action': 'end_turn', 'ap_after': 0})
-        self.assertEqual(
-            resolver_weapon_tail(ap=10, ap_cost=15, weapon_range=7,
-                                 dist=dist, path_cost=0,
-                                 path_found=True),
-            {'action': 'end_turn', 'ap_after': 0})
-        # NPC decision (run F): range 5, path 8 read live -> move
+
+    def test_run_f_reference_read_path(self):
+        # Run F (hwbp-run-f.json): for id2 the path result 8 is READ at
+        # 14019f5d (EAX), with dist 7 (ESI) and range 5 (EDX). move =
         # TRUNC(8 - 2.5) = 5 (ROUND would give 6), 10 + 5 <= 27.
         dist = resolver_range_distance(53 - 47, 97 - 92)
+        self.assertEqual(dist, 7)
+        self.assertEqual(resolver_move_cost(5, dist, 8), 5)
         self.assertEqual(
             resolver_weapon_tail(ap=27, ap_cost=10, weapon_range=5,
                                  dist=dist, path_cost=8,
                                  path_found=True),
             {'action': 'execute', 'ap_after': 27, 'move_cost': 5})
+        # id3 at the same cell distance, range 7 = dist: move 0 and the
+        # cost 15 exceeds AP 10 -> end turn (the numeric path value is
+        # unused there, but its -1 would have ended the turn earlier)
+        self.assertEqual(
+            resolver_weapon_tail(ap=10, ap_cost=15, weapon_range=7,
+                                 dist=dist, path_cost=0,
+                                 path_found=True),
+            {'action': 'end_turn', 'ap_after': 0})
+
+    def test_reach_forecast_contract(self):
+        # FUN_14021754 at the resolver call (third arg 0 -> limit 500).
+        blocked = lambda cell: cell == (9, 9)
+        cost = lambda cell: 64
+        self.assertEqual(resolver_path_forecast(
+            (1, 1), (9, 9), blocked=blocked, route_cost=cost), PATH_NO_ROUTE)
+        self.assertEqual(resolver_path_forecast(
+            (1, 1), (1, 1), blocked=blocked, route_cost=cost), 0)
+        self.assertEqual(resolver_path_forecast(
+            (1, 1), (2, 2), blocked=blocked, route_cost=cost, kind=4), 0)
+        self.assertEqual(resolver_path_forecast(
+            (1, 1), (2, 2), blocked=lambda c: None, route_cost=cost),
+            PATH_MAP_MISSING)
+        self.assertEqual(resolver_path_forecast(
+            (1, 1), (2, 2), blocked=blocked,
+            route_cost=lambda c: 'no-route'), PATH_NO_ROUTE)
+        self.assertEqual(resolver_path_forecast(
+            (1, 1), (2, 2), blocked=blocked, route_cost=lambda c: None),
+            PATH_COST_MISSING)
+        # >> 3 of the accumulated length; the limit check is on the
+        # accumulation itself (>= 500 returns 0x3d, not 62)
+        for length, expected in ((63, 7), (64, 8), (499, 62),
+                                 (500, PATH_REACH_LIMIT)):
+            self.assertEqual(resolver_path_forecast(
+                (1, 1), (2, 2), blocked=blocked,
+                route_cost=lambda c, n=length: n), expected)
+        # the resolver limit is the default 500; 8*AP+8 only with arg 1
+        self.assertEqual(reach_limit_for(0), 8)
+        self.assertEqual(reach_limit_for(12), 104)
+        self.assertEqual(reach_limit_for(12, budgeted=False), 500)
+        from ground_movement import reach_limit
+        for ap in (0, 12, 40):
+            self.assertEqual(reach_limit_for(ap), reach_limit(ap))
+            self.assertEqual(reach_limit_for(ap, budgeted=False),
+                             reach_limit(ap, budgeted=False))
 
     def test_weapon_ap_cost_getter(self):
         # FUN_1400a014: base 10 w/o record; governing skill >14 cuts

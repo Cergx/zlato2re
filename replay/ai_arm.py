@@ -576,12 +576,28 @@ def resolver_weapon_branch(*, flagged20, dist, weapon_range, ap, ap_cost,
     return ('pick', rng_weapon_pick(masks, rng)[1])
 
 
+def resolver_move_cost(weapon_range, dist, path_cost):
+    """The tail's move addition: 0 in range, else TRUNC(range*-0.5 + path).
+
+    One shared expression for resolver_weapon_tail and the skirmish
+    decision report (fldcw 0xC00, not FUN_1400619c rounding).
+    """
+    if weapon_range >= dist:
+        return 0
+    return int(_f32(_f32(weapon_range) * RESOLVER_MOVE_COEF)
+               + _f32(path_cost))
+
+
 def resolver_weapon_tail(*, ap, ap_cost, weapon_range, dist, path_cost,
                          path_found):
     """FUN_14019b84 post-pick AP gate (after fallback retargets).
 
-    No path (FUN_14021754 -1 after fallbacks): end turn, AP 0.
-    In range (weapon_range >= dist): move cost 0. Out of range:
+    path_found is the FUN_14021754 outcome (see resolver_path_forecast:
+    the call at 14019d75 precedes the range compare, and only its -1
+    is a hard failure). No path after fallbacks: end turn, AP 0.
+    In range (weapon_range >= dist): move cost 0 - the numeric
+    forecast is not used, but a -1 forecast would already have ended
+    the turn. Out of range:
     move = TRUNC(weapon_range * -0.5f + path_cost) (fldcw 0xC00 at
     14019f87, not FUN_1400619c rounding). Affordable
     (ap_cost + move <= ap): execute
@@ -591,14 +607,73 @@ def resolver_weapon_tail(*, ap, ap_cost, weapon_range, dist, path_cost,
     """
     if not path_found:
         return {'action': 'end_turn', 'ap_after': 0}
-    move = 0 if weapon_range >= dist else int(
-        _f32(_f32(weapon_range) * RESOLVER_MOVE_COEF) + _f32(path_cost))
+    move = resolver_move_cost(weapon_range, dist, path_cost)
     if ap_cost + move <= ap:
         return {'action': 'execute', 'ap_after': ap, 'move_cost': move}
     if weapon_range < dist:
         return {'action': 'move_only', 'ap_after': ap,
                 'range': weapon_range}
     return {'action': 'end_turn', 'ap_after': 0}
+
+
+# --- FUN_14021754: pre-move reach forecast (the resolver's path request) ---
+
+PATH_NO_ROUTE = -1        # native -1: blocked destination or no route
+PATH_REACH_LIMIT = 0x3D   # native 0x3d: accumulated length reached the limit
+REACH_UNIT = 8           # 140217a6: leal 0x8(,%eax,8)
+REACH_DEFAULT_LIMIT = 500  # 14021793: movl $0x1f4 (third argument 0)
+PATH_MAP_MISSING = 'map-missing'    # port state: no map data for this cell
+PATH_COST_MISSING = 'cost-missing'  # port state: route known, no length source
+
+
+def reach_limit_for(ap, budgeted=True):
+    """FUN_14021754 limit: 8*AP+8 when the third argument is nonzero, else 500.
+
+    AP is actor+0x1504 at call time; the resolver passes 0
+    (14019d75/14019e34 push 0), so its limit is 500. Same readout as
+    ground_movement.reach_limit (parity pinned by test).
+    """
+    return REACH_UNIT * ap + REACH_UNIT if budgeted else REACH_DEFAULT_LIMIT
+
+
+def resolver_path_forecast(actor_cell, target_cell, *, blocked, route_cost,
+                           kind=None, limit=REACH_DEFAULT_LIMIT):
+    """FUN_14021754 as called by the resolver (14019d75, third arg 0).
+
+    Native contract (Server.dll listing 14021754-14021bc7):
+      - the destination is stored; the world query (DAT_14088e30
+        vtable+0x64)(x, y, 0x100) nonzero -> return -1, no search;
+      - destination == actor cell, or actor kind +0x168 == 4 -> 0;
+      - else A* FUN_14010d38 over the actor move state; not found -> -1;
+      - the route is walked accumulating terrain-weighted step
+        lengths ([actor+0x580] per interpolated step); when the
+        accumulation reaches the limit -> store/return 0x3d;
+      - else store/return accumulation >> 3 (14021b94 sarl $3).
+    The result is a FORECAST in the movement-drain units (>>3): not the
+    A* g-cost (10/14), not the octile distance and not the AP later
+    spent by the executed route.
+
+    blocked(cell) -> True/False/None (None: cell outside the captured map).
+    route_cost(target_cell) -> accumulated length in native units, or
+      'no-route' when the native planner proves no route, or None when a
+      route exists but no length source is recovered.
+    kind is actor+0x168 when known (4 returns 0 like the native).
+    """
+    is_blocked = blocked(target_cell)
+    if is_blocked is None:
+        return PATH_MAP_MISSING
+    if is_blocked:
+        return PATH_NO_ROUTE
+    if tuple(actor_cell) == tuple(target_cell) or kind == 4:
+        return 0
+    cost = route_cost(target_cell)
+    if cost == 'no-route':
+        return PATH_NO_ROUTE
+    if cost is None:
+        return PATH_COST_MISSING
+    if cost >= limit:
+        return PATH_REACH_LIMIT
+    return cost >> 3
 
 
 _WAP_C_001 = struct.unpack('<f', bytes.fromhex('0a d7 23 3c'))[0]  # 0x1408dae0

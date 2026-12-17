@@ -47,6 +47,18 @@ class SkirmishViewerPathTest(unittest.TestCase):
         self.assertEqual(kwargs['weapon_cost'], {'ilon': 15})
         self.assertEqual(kwargs['turn_ap'], {'hero': 38, 'ilon': 40})
 
+    def test_viewer_path_passes_no_resolver_map_inputs(self):
+        # Boundary marker (update it when the Viewer gains these): the
+        # Viewer path feeds pools/cost/priorities only. The resolver
+        # approach integration lives in the skirmish API - route_world,
+        # positions and weapon_range are explicit new_skirmish inputs.
+        from replay.input_play import skirmish_inputs
+        kwargs, refusal = skirmish_inputs(self._saved())
+        self.assertIsNone(refusal)
+        for name in ('positions', 'weapon_range', 'route_world',
+                     'resolver_route_cost'):
+            self.assertNotIn(name, kwargs)
+
     def test_viewer_turn_two_executions_one_handover(self):
         # Same initialization and pass as the Viewer: saved state ->
         # skirmish_inputs -> new_skirmish -> skirmish_end_turn.
