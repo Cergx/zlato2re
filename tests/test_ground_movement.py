@@ -1,5 +1,6 @@
 """Native-supported RL_5 movement and routes; actual GUI observation is separate."""
 import json
+import math
 import os
 import sys
 import unittest
@@ -1408,6 +1409,54 @@ class TestParticipantWalker(unittest.TestCase):
         self.assertEqual(walker.stopped, 'ap-exhausted')
         self.assertEqual(walker.ap, 0)
         self.assertFalse(walker.moving)
+
+    def test_begin_turn_resets_the_accumulator_once(self):
+        # 140182c0 turn start: the carried remainder is zeroed and the AP
+        # comes from the restored pool, whatever the walk did last turn.
+        walker = ParticipantWalker.at_cell(
+            3, (73, 81), profile_xy_step=(4.0, 3.0), walk_tick_ms=53,
+            idle_tick_ms=53, ap=20, max_ap=20)
+        walker.accumulator = 4
+        walker.begin_turn(17)
+        self.assertEqual(walker.accumulator, 0)
+        self.assertEqual(walker.ap, 17)
+
+    def test_command_restores_the_walk_tick_and_counts_its_ticks(self):
+        walker = ParticipantWalker.at_cell(
+            3, (73, 81), profile_xy_step=(4.0, 3.0), walk_tick_ms=53,
+            idle_tick_ms=71, ap=20, max_ap=20)
+        walker.command([(63, 79), (63, 79)], 0)
+        walker.stop('in-range')
+        self.assertEqual(walker.tick_ms, 71)
+        walker.command([(63, 79), (63, 79)], walker.last_tick)
+        self.assertEqual(walker.tick_ms, 53)   # the walk rate, not idle
+        self.assertEqual(walker.command_steps, 0)
+        now = walker.last_tick
+        for _ in range(2):
+            now += walker.tick_ms + 1
+            walker.advance(now)
+        self.assertEqual(walker.command_steps, 2)
+        self.assertEqual(walker.steps, 2)
+
+    def test_carried_remainder_changes_the_debit(self):
+        # acc >> 3 is the AP debit: the same step costs one more AP when
+        # the previous command left a remainder of 4.
+        def one_tick(accumulator):
+            walker = ParticipantWalker.at_cell(
+                3, (73, 81), profile_xy_step=(4.0, 3.0), walk_tick_ms=53,
+                idle_tick_ms=53, ap=20, max_ap=20)
+            walker.accumulator = accumulator
+            walker.command([(63, 79), (63, 79)], 0)
+            cost = round(math.hypot(*walker.velocity))
+            walker.advance(walker.tick_ms + 1)
+            return cost, walker.ap, walker.accumulator
+
+        cost, fresh_ap, fresh_acc = one_tick(0)
+        _, carried_ap, carried_acc = one_tick(4)
+        self.assertEqual(fresh_ap - carried_ap,
+                         (4 + cost) // 8 - cost // 8)
+        self.assertEqual(carried_acc, (4 + cost) % 8)
+        self.assertEqual(fresh_acc, cost % 8)
 
 
 if __name__ == '__main__':

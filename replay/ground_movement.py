@@ -678,6 +678,7 @@ class ParticipantWalker:
     cell_pending: bool = False
     stopped: str | None = None
     steps: int = 0
+    command_steps: int = 0
 
     @classmethod
     def at_cell(cls, entity_id, cell, *, profile_xy_step, walk_tick_ms,
@@ -693,12 +694,28 @@ class ParticipantWalker:
                    ap=ap, max_ap=max_ap, tick_ms=walk_tick_ms,
                    next_world=float_world, stop_world=float_world)
 
+    def begin_turn(self, ap):
+        """140182c0 turn start: restore AP and zero the carried remainder.
+
+        Runs once per participant turn (even a turn that never moves):
+        the remainder never crosses a turn boundary.
+        """
+        self.ap = ap
+        self.accumulator = 0
+
     def command(self, route, now_ms):
-        """Accept a planned route: 1401B504 consumes commands before ticking."""
+        """Accept a planned route: 1401B504 consumes commands before ticking.
+
+        The clock continues from the walker's last tick (monotonic, no
+        restart per command); the walk rate is restored after an idle
+        stop and the command's own tick counter starts at zero.
+        """
         if not route:
             return False
         if self.last_tick is None:
             self.last_tick = now_ms
+        self.tick_ms = self.walk_tick_ms
+        self.command_steps = 0
         self.route = tuple(route)
         self.route_index = 0
         self.destination = self.route[-1]
@@ -722,6 +739,7 @@ class ParticipantWalker:
         self.accumulator += _round_half_away(math.hypot(*self.velocity))
         self.ap, self.accumulator, _debit = drain_ap(self.ap, self.accumulator)
         self.steps += 1
+        self.command_steps += 1
         self.next_world = tuple(_float32(p + v) for p, v in zip(
             self.next_world, self.velocity))
         if self.cell_pending:

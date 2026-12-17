@@ -1,0 +1,41 @@
+{
+  "title": "NPC approach turn lifecycle: monotonic clock, per-command tick counters, named tick bound, turn-start remainder reset, pool as turn-boundary source of truth, and a real target re-selection after movement",
+  "date": "2026-12-17",
+  "base_commit": "45ecdc949",
+  "sources": "reproduced baseline via tests.test_combat_sim ResolverOrdinaryLoopTest (caps 512 and 14, hero moved (63,79)->(60,79)->(60,79) between turns; snapshots of every event, walker.last_tick/steps/moving/accumulator/float_world and the pool); static FUN_140182c0 contract from evidence/combat-move-ap-20261216.json (ap_write): '+0x614 = 0, +0x698 = 0, AP = max(FUN_1400c458(world, actor key, 0), 0)' at turn start; code replay/ground_movement.py ParticipantWalker, replay/combat_sim.py _ai_turn/_npc_approach",
+  "base_observations_45ecdc949": {
+    "cap_512": "turn 0 approach (73,81)->(69,80): 11 executor steps, AP 20->15, acc 4, last_tick 583. Turn 1 approach to (66,80) reported ticks=20 while the step counter grew only 9. Turn 2: no approach.",
+    "cap_14": "turn 1 reported 'executed' twice with the same final cell (68,80), ticks=14 both times, stopped=None; turn 2 reported 'executed' with zero published ticks, last_tick stayed 742 and moving=True while control had already returned to the hero.",
+    "non_retreating_target": "turn 0 same as above; turn 1 is in range and attacks instead of approaching."
+  },
+  "defects": [
+    "the local clock restarted at 0 for every command while walker.last_tick persisted: the first advance calls produced no ticks (clock warm-up), so a cap could be consumed by calls that never moved the actor",
+    "the event's 'ticks' was walker.steps (the executor's lifetime count), not the current command's ticks",
+    "max_ticks bounded advance calls, and the decision loop could re-run the same approach after the bound, bypassing it",
+    "the carried remainder (acc) crossed the turn boundary: the next turn's first command started with the previous turn's acc",
+    "walker.ap and the participant pool diverged at turn boundaries (the end-turn AP gate zeroed the pool while the walker kept the old AP)",
+    "moving stayed True after the turn was handed back",
+    "'executed' was reported even when no tick was published"
+  ],
+  "fixes": {
+    "clock": "the command clock continues from walker.last_tick (monotonic); the fractional world is never reset. Each advance call advances the clock by tick_ms+1, so a tick is never skipped by a warm-up",
+    "counters": "ParticipantWalker.command_steps counts THIS command's published ticks (reset in command()); the event carries 'ticks' (command) and 'total_steps' (executor) separately",
+    "tick_bound": "max_ticks counts real ticks of one command; reaching it is stopped='tick-limit', the route is dropped with the handoff and the caller ends the turn instead of re-running the decision",
+    "remainder": "begin_turn(ap) implements the 140182c0 turn-start contract for the walker (+0x614 = 0, AP from the restored pool), once per participant turn, even when the turn never moves; within one turn the remainder carries between commands (drain_ap unchanged)",
+    "source_of_truth": "the pool is authoritative at turn boundaries: begin_turn feeds the walker, every approach writes walker.ap back, and at the turn exit walker.ap := pool AP and a pending route is stopped ('turn-end')",
+    "progress": "'progress' = at least one published tick (sub-cell advancement counts); 'cell_progress' = the cell changed. 'executed' only with ticks; a zero-tick command is 'stalled'",
+    "redicide": "after a non-empty approach the picker runs again (_ai_target) when targeting is installed: this is a NEW selection (vanished target, changed winner honoured; retry exclusions stay in force), not a recompute of the old target. Without targeting the old role-default repeat model remains. Boundary: within one native resolver invocation the target is fixed; the per-tick picker models successive invocations"
+  },
+  "after_trace": {
+    "cap_512": "turn 0: ticks 11 (total 11), acc_before 0, acc_after 4, stopped in-range, pool [0,0]; turn 1: ticks 9 (total 20), acc_before 0 (turn-start reset), acc_after 4, stopped in-range, last_tick 583->1060; turn 2: no approach (in range, no AP).",
+    "cap_14": "identical turns 0-1 (no clock warm-up), every turn moving=False, current hero, one round per end turn."
+  },
+  "tests": "tests/test_combat_sim.py 118 OK: red before the fix (10 failing) - approach ticks are the current command only; tick bound counts real ticks and ends the turn; turn end stops the walk and hands control once; zero-tick command is not executed; sub-cell progress is not no-progress; accumulator resets at turn start; accumulator reset even when the turn does not move; remainder carries between commands in one turn; redicide consults the picker; disappeared target is not attacked; changed winner is honoured; retry exclusion survives the redicide; single begin_turn per AI turn. tests/test_ground_movement.py 53 OK (3 new walker regressions: begin_turn reset, command restores the walk tick and counts ticks, carried remainder changes the debit). The no-los, undecided, no-route and no-executor tests are kept unchanged and pass.",
+  "repro": "python tests/test_combat_sim.py ResolverOrdinaryLoopTest; python tests/test_ground_movement.py TestParticipantWalker",
+  "boundaries": [
+    "no native NPC speed profile or heading/turn animation phase: the walker's profile and tick stay explicit test inputs",
+    "the +0x698 reset of 140182c0 is outside the walker's modelled fields",
+    "within one native resolver invocation the target is fixed; the per-tick picker is a model of successive invocations, not an observed per-tick binding in this branch",
+    "the dynamic candidate-set changes (target retreat, vanished target, changed winner) are controlled scenario inputs over the real captured map, not native traces"
+  ]
+}

@@ -836,6 +836,12 @@ def _ai_turn(sk, actor, target) -> list:
     """
     st = sk['state']
     begin_turn(st, actor)
+    pools = st.get('pools') or {}
+    walker = (sk.get('npc_movement') or {}).get(actor)
+    if walker is not None and actor in pools:
+        # 140182c0 turn start: the carried remainder is zeroed once (even
+        # a turn that never moves) and AP comes from the restored pool.
+        walker.begin_turn(pools[actor][1])
     if target is None:
         # No pickable target: the native runs the approach/interaction
         # branches (FUN_1401a324/5/6) instead of the resolver; no attack.
@@ -843,7 +849,6 @@ def _ai_turn(sk, actor, target) -> list:
     spec = (sk.get('targeting') or {}).get(actor)
     if spec is not None:
         spec.setdefault('exclude', set()).clear()
-    pools = st.get('pools') or {}
     cost = (st.get('weapon_cost') or {}).get(actor)
     if cost is not None and cost < 1:
         cost = None  # a zero cost never ends the turn: treat as unknown
@@ -882,14 +887,23 @@ def _ai_turn(sk, actor, target) -> list:
                 # the target cell instead of striking. Execute the bounded
                 # approach, then re-decide in the SAME turn (no second
                 # begin_turn) from the changed position/AP.
-                positions = st.get('positions') or {}
-                before = (tuple(positions.get(actor, ())), pools[actor][1])
-                events += _npc_approach(sk, actor, target)
-                after = (tuple(positions.get(actor, ())), pools[actor][1])
-                if after == before:
-                    break  # no progress: never repeat the same decision
+                approach = _npc_approach(sk, actor, target)
+                events += approach
+                last = approach[-1]
+                if not last.get('progress'):
+                    break  # no tick published: never repeat the decision
+                if last.get('stopped') == 'tick-limit':
+                    break  # the bound ends the turn; never re-run it
                 if pools[actor][1] <= 0:
                     break  # AP exhausted: the turn ends here
+                if spec is not None:
+                    # The picker runs again: this is a NEW selection, not a
+                    # recompute of the old target (a vanished target or a
+                    # changed winner is honoured; retry exclusions stay).
+                    fresh, _ = _ai_target(sk, actor, None)
+                    if fresh is None or fresh in (spec.get('exclude') or ()):
+                        break
+                    target = fresh
                 continue
             # In-range admitted attack: step_attack performs it below and
             # its own events record the hit, the miss or the refusal. The
@@ -913,6 +927,14 @@ def _ai_turn(sk, actor, target) -> list:
         # dropped by resolve, a different candidate may be chosen).
         target, _ = _ai_target(sk, actor, None)
         # the loop re-checks pair support and AP for the new target
+    walker = (sk.get('npc_movement') or {}).get(actor)
+    if walker is not None and actor in pools:
+        # Turn boundary: the pool is the source of truth, and a pending
+        # route is dropped with the handoff (never a walker left moving
+        # after control returns).
+        walker.ap = pools[actor][1]
+        if walker.moving:
+            walker.stop('turn-end')
     return events
 
 
@@ -945,8 +967,15 @@ def _npc_approach(sk, actor, target) -> list:
     participant walker: the confirmed segment/step math, the actor's own
     explicit test profile and tick, its AP and carried accumulator. The
     walk stops at weapon range (the native re-decides per tick), AP
-    exhaustion, route completion or the tick bound. The position update
-    is the executed tick result, never the forecast or the destination.
+    exhaustion, route completion or the tick bound. The bound counts
+    ticks of THIS command (not advance calls, not the executor's
+    lifetime steps); reaching it is reported as stopped='tick-limit' and
+    the caller ends the turn instead of re-running the same decision.
+    The clock continues from the walker's last tick (monotonic); the
+    remainder is zeroed only at the participant turn start. The position
+    update is the executed tick result, never the forecast or the
+    destination; 'ticks' counts this command while 'total_steps' counts
+    the executor.
     """
     from replay.ground_movement import ParticipantWalker
 
@@ -982,9 +1011,13 @@ def _npc_approach(sk, actor, target) -> list:
             max_ap=(st.get('turn_ap') or {}).get(actor, pools[actor][1]))
         walkers[actor] = walker
     walker.ap = pools[actor][1]
-    walker.command(route, 0)
-    now = 0
-    for _ in range(config.get('max_ticks', 512)):
+    # The clock continues from the walker's last tick: a command never
+    # restarts time at zero and never resets the fractional world.
+    now = walker.last_tick if walker.last_tick is not None else 0
+    walker.command(route, now)
+    acc_before = walker.accumulator
+    limit = config.get('max_ticks', 512)
+    while walker.moving and walker.command_steps < limit:
         now += walker.tick_ms + 1
         walker.advance(now)
         if not walker.moving:
@@ -994,12 +1027,22 @@ def _npc_approach(sk, actor, target) -> list:
                 target_cell[1] - walker.cell[1]) <= weapon_range:
             walker.stop('in-range')
             break
+    if walker.moving:
+        # The tick bound: named, and the route is dropped with the
+        # handoff so the limit is never bypassed by re-running the
+        # same decision.
+        walker.stop('tick-limit')
     positions[actor] = tuple(walker.cell)
     pools[actor][1] = walker.ap
-    return [{**event, 'move': 'executed', 'to': tuple(walker.cell),
-             'progress': tuple(walker.cell) != start,
+    ticks = walker.command_steps
+    return [{**event, 'move': 'executed' if ticks else 'stalled',
+             'to': tuple(walker.cell),
+             'progress': ticks > 0,
+             'cell_progress': tuple(walker.cell) != start,
              'path': [list(cell) for cell in route],
-             'ticks': walker.steps, 'ap_after': walker.ap,
+             'ticks': ticks, 'total_steps': walker.steps,
+             'acc_before': acc_before,
+             'ap_after': walker.ap,
              'acc_after': walker.accumulator, 'stopped': walker.stopped}]
 
 

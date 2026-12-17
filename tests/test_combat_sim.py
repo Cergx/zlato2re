@@ -1800,9 +1800,10 @@ class ResolverOrdinaryLoopTest(unittest.TestCase):
                          self._approaches(events)[0]['to'])
         self.assertEqual((sk['current'], sk['round']), ('hero', 2))
 
-    def test_approach_without_progress_is_not_repeated(self):
-        # One tick with a slow profile changes neither the cell nor AP:
-        # the guard ends the turn instead of repeating the same decision.
+    def test_subcell_progress_is_not_no_progress(self):
+        # One tick with a slow profile advances the float world but not
+        # the cell: a published tick is progress, and the bound ends the
+        # turn instead of repeating the same decision.
         slow = {'profile_xy_step': (1.0, 1.0), 'walk_tick_ms': 53,
                 'max_ticks': 1}
         sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
@@ -1810,9 +1811,234 @@ class ResolverOrdinaryLoopTest(unittest.TestCase):
         events = skirmish_end_turn(sk)
         self.assertEqual([e['via'] for e in events],
                          ['resolver', 'approach'])
-        self.assertFalse(events[1]['progress'])
+        self.assertTrue(events[1]['progress'])
+        self.assertFalse(events[1]['cell_progress'])
+        self.assertEqual(events[1]['ticks'], 1)
+        self.assertEqual(events[1]['stopped'], 'tick-limit')
         self.assertEqual(sk['state']['positions']['ilon'], self.START)
-        self.assertEqual(sk['state']['pools']['ilon'], [0, 20])
+
+    # --- turn lifecycle: monotonic clock, command counters, remainder ---
+    # The target is moved between turns as a controlled scenario input;
+    # the walker instance is shared across commands and turns.
+
+    def _turns(self, caps, hero_cells, **over):
+        opts = dict(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                    turn_ap={'ilon': 20}, npc_approach=self.APPROACH)
+        opts.update(over)
+        sk = self._sk(**opts)
+        out = []
+        for cap, cell in zip(caps, hero_cells):
+            sk['npc_approach'] = dict(sk['npc_approach'], max_ticks=cap)
+            sk['state']['positions']['hero'] = cell
+            walker = (sk.get('npc_movement') or {}).get('ilon')
+            before = walker.steps if walker is not None else 0
+            events = skirmish_end_turn(sk)
+            walker = sk['npc_movement']['ilon']
+            out.append({'events': events, 'ticks': walker.steps - before,
+                        'steps': walker.steps, 'last_tick': walker.last_tick,
+                        'moving': walker.moving,
+                        'acc': walker.accumulator, 'cell': walker.cell,
+                        'ap': walker.ap,
+                        'pool': list(sk['state']['pools']['ilon'])})
+        return sk, out
+
+    def test_approach_ticks_count_the_current_command_only(self):
+        sk, turns = self._turns((512, 512), ((63, 79), (60, 79)))
+        first = self._approaches(turns[0]['events'])[0]
+        second = self._approaches(turns[1]['events'])[0]
+        self.assertEqual(first['ticks'], turns[0]['ticks'])
+        self.assertEqual(first['total_steps'], turns[0]['steps'])
+        self.assertGreater(second['ticks'], 0)
+        self.assertEqual(second['ticks'], turns[1]['ticks'])
+        self.assertEqual(second['total_steps'], turns[1]['steps'])
+        self.assertLess(second['ticks'], second['total_steps'])
+        self.assertLess(turns[0]['last_tick'], turns[1]['last_tick'])
+
+    def test_tick_bound_counts_real_ticks_and_ends_the_turn(self):
+        # Range 0 keeps the walk out of range, so the bound is reached.
+        sk, turns = self._turns((14, 14), ((63, 79), (63, 79)),
+                               weapon_range={'ilon': 0})
+        second = self._approaches(turns[1]['events'])
+        self.assertEqual(len(second), 1)          # one command, never re-run
+        self.assertEqual(second[0]['ticks'], 14)  # the bound counts ticks
+        self.assertEqual(turns[1]['ticks'], 14)
+        self.assertEqual(second[0]['stopped'], 'tick-limit')
+
+    def test_turn_end_stops_the_walk_and_hands_control_once(self):
+        sk, turns = self._turns((14, 14, 512), ((63, 79), (60, 79), (60, 79)))
+        for turn in turns:
+            self.assertFalse(turn['moving'])
+            self.assertEqual(turn['ap'], turn['pool'][1])
+            self.assertEqual(sk['current'], 'hero')
+        self.assertEqual(sk['round'], 4)
+        last_ticks = [t['last_tick'] for t in turns]
+        self.assertEqual(last_ticks, sorted(last_ticks))  # monotonic clock
+        for turn in turns:
+            for event in self._approaches(turn['events']):
+                if event['move'] == 'executed':
+                    self.assertGreater(event['ticks'], 0)
+
+    def test_zero_tick_command_is_not_executed(self):
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      npc_approach=dict(self.APPROACH, max_ticks=0))
+        events = skirmish_end_turn(sk)
+        approach = self._approaches(events)
+        self.assertEqual(len(approach), 1)
+        self.assertNotEqual(approach[0]['move'], 'executed')
+        self.assertFalse(approach[0]['progress'])
+        self.assertEqual(approach[0]['ticks'], 0)
+        self.assertEqual(sk['state']['positions']['ilon'], self.START)
+        self.assertFalse(sk['npc_movement']['ilon'].moving)
+
+    def test_accumulator_resets_at_turn_start(self):
+        # 140182c0 turn start: the carried remainder is zeroed once, so
+        # the second turn's first command starts from acc 0.
+        sk, turns = self._turns((512, 512), ((63, 79), (60, 79)))
+        first = self._approaches(turns[0]['events'])[0]
+        second = self._approaches(turns[1]['events'])[0]
+        self.assertGreater(first['acc_after'], 0)   # a remainder exists
+        self.assertEqual(second['acc_before'], 0)   # reset at turn start
+
+    def test_accumulator_reset_even_when_the_turn_does_not_move(self):
+        sk, turns = self._turns((512,), ((63, 79),), turn_ap={})
+        self.assertGreater(turns[0]['acc'], 0)   # a remainder exists
+        sk['state']['pools']['ilon'] = [0, 0]    # no AP: the next turn stalls
+        sk['state']['positions']['hero'] = (60, 79)
+        events = skirmish_end_turn(sk)
+        self.assertEqual(self._approaches(events)[-1]['move'], 'refused')
+        self.assertEqual(sk['npc_movement']['ilon'].accumulator, 0)
+
+    def test_changed_winner_is_honoured_after_the_approach(self):
+        from replay.target_selection import HateEntry
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      turn_order=('hero', 'ilon'), include_zem=True,
+                      turn_ap={'ilon': 40},
+                      resolver_route_cost=lambda actor, route: 64,
+                      positions={'hero': self.NEAR, 'zem': (66, 80),
+                                 'ilon': self.START},
+                      npc_approach=self.APPROACH)
+        spec = install_targeting(sk, 'ilon',
+                                 keys={'hero': 1, 'zem': 2, 'ilon': 3},
+                                 entries=[HateEntry(1, f2=0)])
+        orig = spec['build']
+        calls = []
+
+        def build():
+            calls.append(1)
+            if len(calls) >= 2:
+                # After the approach the hero is no longer a candidate:
+                # zem wins instead (controlled candidate-set change).
+                return [HateEntry(2, f2=0)]
+            return orig()
+        spec['build'] = build
+        events = skirmish_end_turn(sk)
+        attacks = self._attacks(events)
+        self.assertTrue(attacks)
+        self.assertTrue(all(a['tgt'] == 'zem' for a in attacks))
+        self.assertFalse([a for a in attacks if a['tgt'] == 'hero'])
+
+    def test_remainder_carries_between_commands_in_one_turn(self):
+        # Two approach commands in one turn: the second starts with the
+        # first command's remainder (never reset mid-turn).
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      turn_order=('hero', 'ilon'), npc_approach=self.APPROACH)
+        spec = install_targeting(sk, 'ilon')
+        orig = spec['build']
+        calls = []
+
+        def build():
+            rows = orig()
+            calls.append(rows)
+            if len(calls) == 2:
+                # The target retreats between the two decisions of one
+                # turn (controlled scenario input, not a native claim).
+                sk['state']['positions']['hero'] = (60, 81)
+            return rows
+        spec['build'] = build
+        events = skirmish_end_turn(sk)
+        approaches = self._approaches(events)
+        self.assertEqual(len(approaches), 2)
+        self.assertEqual(approaches[1]['acc_before'], approaches[0]['acc_after'])
+        self.assertGreaterEqual(len(calls), 2)  # the second pick ran
+
+    def test_redicide_after_approach_consults_the_picker(self):
+        # The second resolver event is a NEW pick, not a recompute of the
+        # old target: the list builder runs again after the movement.
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      turn_order=('hero', 'ilon'), npc_approach=self.APPROACH)
+        spec = install_targeting(sk, 'ilon')
+        orig = spec['build']
+        seen = []
+
+        def build():
+            seen.append(tuple(sk['state']['positions'].get('hero')))
+            return orig()
+        spec['build'] = build
+        skirmish_end_turn(sk)
+        self.assertEqual(len(seen), 2)  # turn start and after the approach
+
+    def test_disappeared_target_is_not_attacked(self):
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      turn_order=('hero', 'ilon'), npc_approach=self.APPROACH)
+        spec = install_targeting(sk, 'ilon')
+        orig = spec['build']
+        calls = []
+
+        def build():
+            calls.append(1)
+            return orig() if len(calls) == 1 else []
+        spec['build'] = build
+        hero_life = sk['state']['life']['hero']
+        events = skirmish_end_turn(sk)
+        self.assertEqual(self._attacks(events), [])
+        self.assertEqual(sk['state']['life']['hero'], hero_life)
+        self.assertEqual([e.get('outcome') or e.get('move')
+                          for e in self._resolver(events) + self._approaches(events)],
+                         ['move-only', 'executed'])
+
+    def test_single_begin_turn_per_ai_turn(self):
+        from replay import combat_sim
+        calls = []
+        orig = combat_sim.begin_turn
+
+        def counting(state, actor):
+            calls.append(actor)
+            return orig(state, actor)
+        combat_sim.begin_turn = counting
+        try:
+            sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                          npc_approach=self.APPROACH)
+            skirmish_end_turn(sk)
+        finally:
+            combat_sim.begin_turn = orig
+        self.assertEqual(calls.count('ilon'), 1)
+
+    def test_retry_exclusion_survives_the_redicide(self):
+        from replay.target_selection import HateEntry
+        blocked = (55, 67)  # an interior terrain cell: a proven no-route
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      turn_order=('hero', 'ilon'), include_zem=True,
+                      positions={'hero': blocked, 'zem': self.NEAR,
+                                 'ilon': self.START},
+                      npc_approach=self.APPROACH)
+        spec = install_targeting(
+            sk, 'ilon', keys={'hero': 1, 'zem': 2, 'ilon': 3},
+            entries=[HateEntry(1, f2=0), HateEntry(2, f2=20)])
+        orig = spec['build']
+        excludes = []
+
+        def build():
+            excludes.append(set(spec['exclude']))
+            return orig()
+        spec['build'] = build
+        skirmish_end_turn(sk)
+        # excludes[0]: turn start; excludes[1]: retry after the proven
+        # no-route to the hero; excludes[2]: the re-selection after the
+        # approach - the excluded target is still excluded.
+        self.assertEqual(len(excludes), 3)
+        self.assertEqual(excludes[0], set())
+        self.assertEqual(excludes[1], {'hero'})
+        self.assertEqual(excludes[2], {'hero'})
 
     def test_zero_ap_approach_never_moves(self):
         sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
