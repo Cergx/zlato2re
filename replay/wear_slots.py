@@ -1,9 +1,16 @@
-"""Weapon wear slots (herowear.scr), headless port.
+"""Wear items (herowear.scr), headless port.
 
-88 wear groups map 637 weapon techs to 7 hand slots (onehand_wpn,
-two_swords, two_axes_maces, two_spears_staffs, bows, xbows_guns,
-noweapon_thrw). Armor/clothing slots are not authored here. The
-save-side worn loadout join stays live-blocked.
+The file declares `category weapon` and lists 637 item techs in 131
+groups. 88 groups name one of 7 hand slots (onehand_wpn, two_swords,
+two_axes_maces, two_spears_staffs, bows, xbows_guns, noweapon_thrw), so
+477 techs get a hand slot. The other 160 techs (HLM/ELB/ARM/SHL/QST) sit
+in 43 groups WITHOUT a slot argument: no hand slot is authored for them,
+which says nothing about their visual resources - wear.pak packages those
+layer groups under every weapon profile (evidence/wear-appearance-20261218).
+The table is read from the installed scripts.pak at run time; a game
+update that rewrites the file is caught by the 637 guard instead of
+silently changing the census. The save-side worn loadout join stays
+live-blocked.
 """
 from __future__ import annotations
 

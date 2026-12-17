@@ -1,0 +1,98 @@
+{
+ "title": "Worn hero items -> herowear.scr groups -> wear.pak layers for the standing action",
+ "date": "2026-12-18",
+ "save": {
+  "fixture": "tests/fixtures/skirmish/rl5-viewer-slot1.sav",
+  "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+ },
+ "reproduction": {
+  "command": "python tools/wear_appearance_report.py",
+  "outputs": [
+   "runs/wear-appearance-20261218/wear-appearance.json",
+   "runs/wear-appearance-20261218/wear-appearance.md",
+   "runs/wear-appearance-20261218/wear-base-xbows_guns.png",
+   "runs/wear-appearance-20261218/wear-helmet-diadem_goluboy.png",
+   "runs/wear-appearance-20261218/wear-weapon-arbalet_platina.png",
+   "runs/wear-appearance-20261218/wear-armor-dospeh_serebro.png",
+   "runs/wear-appearance-20261218/wear-elbarms-ponogi_platina.png"
+  ]
+ },
+ "join": {
+  "chain": "worn record +0xa8 reference = item UID -> sdb\\items\\tech_names.sdb -> tech name -> scripts\\herowear.scr group/slot -> wear.pak layer directory wear\\<profile>\\<slot dir>\\<group>\\...",
+  "worn_records": [
+   {"uid": 265, "kind": "0xb", "tech": "HLM_1_05_2", "lit": "Серебряная диадема", "wear_group": "Diadem_goluboy", "hand_slot": null, "wear_pak": "bows/helmet (19), noweapon_thrw/helmet (23), onehand_wpn/helmet (21), two_axes_maces/helmet (21), two_spears_staffs/helmet (21), two_swords/helmet (21), xbows_guns/helmet (19)"},
+   {"uid": 702, "kind": "0x4", "tech": "CBW_2_08_1", "lit": "Платиновый арбалет", "wear_group": "Arbalet_platina", "hand_slot": "xbows_guns", "wear_pak": "xbows_guns/weapon (17)"},
+   {"uid": 297, "kind": "0xc", "tech": "ARM_1_05_2", "lit": "Серебряная кольчуга", "wear_group": "Dospeh_serebro", "hand_slot": null, "wear_pak": "bows/armor (19), noweapon_thrw/armor (23), onehand_wpn/armor (21), two_axes_maces/armor (21), two_spears_staffs/armor (21), two_swords/armor (21), xbows_guns/armor (19)"},
+   {"uid": 381, "kind": "0xe", "tech": "ELB_1_06_1", "lit": "Облегченные золотые поножи", "wear_group": "Ponogi_platina", "hand_slot": null, "wear_pak": "bows/elbarms (19), noweapon_thrw/elbarms (23), onehand_wpn/elbarms (21), two_axes_maces/elbarms (21), two_spears_staffs/elbarms (21), two_swords/elbarms (21), xbows_guns/elbarms (19)"}
+  ],
+  "worn_without_herowear_entry": [
+   {"uid": 233, "tech": "RNG_1_10_2", "note": "ring - no herowear group, no wear.pak layer assigned"},
+   {"uid": 6, "tech": "BRL_1_01_3", "note": "bracelet"},
+   {"uid": 155, "tech": "AML_1_09_4", "note": "amulet"},
+   {"uid": 922, "tech": "BLT_1_0_5", "note": "bolts (ammo)"},
+   {"uid": 236, "tech": "RNG_1_11_2", "note": "ring"},
+   {"uid": 76, "tech": "BRL_1_12_2", "note": "bracelet"}
+  ],
+  "classification": "DIRECT: every row is read from the save, the sdb tables and herowear.scr; no layer is assigned to an item without an entry"
+ },
+ "herowear_census": {
+  "items": 637,
+  "groups": 131,
+  "groups_with_hand_slot": 88,
+  "groups_without_second_argument": 43,
+  "items_with_hand_slot": 477,
+  "items_without_hand_slot": 160,
+  "item_prefixes_without_slot": ["HLM", "ELB", "ARM", "SHL", "QST"],
+  "duplicate_item_lines": 0,
+  "duplicate_group_lines": 0,
+  "case_mismatch_between_labels_and_herowear": 0,
+  "file_declares": "category weapon",
+  "docstring_correction": "replay/wear_slots.py said '637 weapon techs'; 160 are armor/helmet/elbarms entries with no hand slot (tests/test_wear_slots.py test_orphans_are_armor already pinned them). The docstring now states the split.",
+  "archive_updates": "The table is read from the installed scripts.pak at run time (no checked-in copy); a game update that rewrites herowear.scr changes the census and the 637 guard raises instead of silently drifting. Cross-check: wear.pak carries exactly the SAME 131 group directories - none declared in herowear.scr is absent from wear.pak and none in the archive is undeclared - so the two archives agree at this point."
+ },
+ "wear_pak": {
+  "members": 6830,
+  "extensions": {".csx": 6164, ".seq": 345, ".iad": 314, ".had": 7},
+  "profiles": ["bows", "noweapon_thrw", "onehand_wpn", "two_axes_maces", "two_spears_staffs", "two_swords", "xbows_guns"],
+  "shape": "wear\\<profile>\\<layer kind>\\<group>\\animation\\<state>.csx + shadows\\..., wear\\<profile>\\seq\\<state>_<layer>.seq, wear\\<profile>\\<profile>.had, wear\\<profile>\\<layer kind>\\<group>\\<group>.iad",
+  "profile_names_equal_herowear_slots": true,
+  "classification": "DIRECT path facts; that the native client picks the profile from the equipped weapon is a HYPOTHESIS (see first_unproven_transition)"
+ },
+ "standing_action": {
+  "profile": "xbows_guns",
+  "sheets": [
+   {"role": "base", "member": "wear\\xbows_guns\\animation\\tb_stay.csx", "sheet": [708, 460], "montage": [12, 5], "frame": [59, 92], "seq": null, "seq_values": null, "cell": "(0,0) - first cell, no index claim: no SEQ belongs to the base sheet"},
+   {"role": "helmet:Diadem_goluboy", "member": "wear\\xbows_guns\\helmet\\diadem_goluboy\\animation\\tb_stay.csx", "sheet": [192, 60], "montage": [12, 5], "frame": [16, 12], "seq": "tb_stay_helmet.seq", "seq_values": [3]},
+   {"role": "weapon:Arbalet_platina", "member": "wear\\xbows_guns\\weapon\\arbalet_platina\\animation\\tb_stay.csx", "sheet": [636, 205], "montage": [12, 5], "frame": [53, 41], "seq": "tb_stay_weapon.seq", "seq_values": [4]},
+   {"role": "armor:Dospeh_serebro", "member": "wear\\xbows_guns\\armor\\dospeh_serebro\\animation\\tb_stay.csx", "sheet": [396, 200], "montage": [12, 5], "frame": [33, 40], "seq": "tb_stay_armor.seq", "seq_values": [2]},
+   {"role": "elbarms:Ponogi_platina", "member": "wear\\xbows_guns\\elbarms\\ponogi_platina\\animation\\tb_stay.csx", "sheet": [396, 245], "montage": [12, 5], "frame": [33, 49], "seq": "tb_stay_elbarms.seq", "seq_values": [2]}
+  ],
+  "seq_facts": "61 bytes: first byte 12, then a constant per layer (weapon 4, helmet 3, armor 2, elbarms 2; shield 2/3 mixed); the same value repeats for every action checked (tb_go, run, ss_attack, die are also 4 for the weapon), so it is a per-layer constant, not an action frame sequence",
+  "distinct_cells": "all 60 cells of each of the five standing sheets differ - no duplicated frame hides behind the grid",
+  "had_iad": {
+   "had": "wear\\xbows_guns\\xbows_guns.had 15496 bytes, magic 'HAD ', first dwords 15420, 526261, 1, 1324, 88, 12, ...",
+   "iad": "wear\\xbows_guns\\weapon\\arbalet_platina\\arbalet_platina.iad 12708 bytes, magic 'IAD ', first dwords 1, 1296, 12, 49, 46, 159, 136, 480, ...",
+   "field_semantics": "NOT bound - no consumer in this project reads them; no field meaning is claimed"
+  },
+  "classification": "sheet sizes: DIRECT; 12x5 montage: STRUCTURAL (every boundary band of the grid is fully transparent, validated per sheet); the SEQ->cell index: HYPOTHESIS (single value taken as the column of row 0)"
+ },
+ "control": {
+  "tech": "BOW_1_01_1",
+  "wear": {"group": "Bow_derevo", "slot": "bows"},
+  "placement": {"bows/weapon": 17},
+  "why_discriminating": "a different weapon group of another hand slot sits ONLY under its own profile directory (bows), with the same 17-member shape as the crossbow under xbows_guns - the directory placement follows the item's slot, not a first-match coincidence",
+  "other_save_control": "not available: the second skirmish save carries the same worn set and the L1_3 save has no worn items"
+ },
+ "first_unproven_transition": {
+  "transition": "herowear group -> the ACTIVE profile directory",
+  "what_is_proven": "the directory names equal the 7 herowear slot names, and each weapon group is packaged only under its own slot's profile",
+  "what_is_not": "that the native client selects that profile from the equipped weapon (and what it does with the per-group layers under the other 6 profiles)",
+  "needed_control": "an observation in the original game (or a bound native consumer) of which profile and layer set is drawn for a given worn set"
+ },
+ "limits": [
+  "Frame indexing and layer anchoring are not proven; the saved frames keep each layer alone (no trial composition).",
+  "HAD/IAD field semantics are unbound.",
+  "No shadow sheet is decoded.",
+  "The base sheet's role (base body of the profile) is structural: it is the only sheet directly under wear\\<profile>\\animation and its frame is a full body."
+ ]
+}
