@@ -821,213 +821,329 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
         self.assertEqual(reloaded['button'], 'Training skirmish: off')
         self.assertNotEqual(reloaded['saved_cast'], baseline['saved_cast'][0])
 
-    def test_participant_body_in_the_composed_frame(self):
-        """Zemfira is drawn as her packaged standing frame, not a marker.
-
-        'before' is the SAME arrangement with the body feature suppressed, so
-        the pair differs only by the body. The body's opaque pixels must be in
-        the composed image at the feet anchor, her marker must be gone while
-        Ilon's stays, a camera pan must move the body by the camera delta, and
-        an incompatible save (no matching children) must keep both markers.
-        The window is 1440x1040 so the fitted image is exactly the 1024x768
-        source frame: the proof compares displayed pixels without resampling.
+    def test_participant_bodies_in_the_composed_frame(self):
+        """Both participants are drawn as packaged standing frames.
+    
+        The join is the save's own dynamic lit-name id, so each actor keeps
+        its own record, cell and frame even though Ilon's family (M14) is
+        declared by three person scripts - the reverse count is a diagnostic
+        field, not a refusal. With the debug layer off (the training default)
+        the composed image contains ONLY the persons: the expected colour of
+        every body pixel is computed from the port's feet-Y painter order
+        (hero + bodies), so a body that were not drawn, or drawn in another
+        order, fails. The toggle is proved round-trip: ON differs from OFF
+        exactly on the grid colour, OFF again is pixel-identical, and camera,
+        hero cell and AP are unchanged. The incompatible save keeps one
+        labelled marker per participant. The window is 1440x1040 so the
+        fitted image is exactly the 1024x768 source frame. The draw order
+        between persons is PORT_ONLY (feet-Y convention, not native order).
         """
         saved_frames = {}
-
+    
         def driver(ctx):
             import tkinter
-            from unittest import mock
-            # the Viewer runs in replay.input_play (imported as a package
-            # module by this file); the bare 'input_play' can be a SECOND
-            # module instance, and a patch there never reaches the viewer's
-            # own globals
+            from PIL import Image, ImageChops
             import replay.input_play as input_play
             from scene_render import _appearance_paks
             root, record = ctx['root'], ctx['record']
             training, end, attack, ground = ctx['find'](root)
-
-            def capture(name):
+    
+            def ui():
+                return ctx['captured'][-1]
+    
+            def capture(name, keep=True):
                 # The product's own refresh callback: the composed image is
                 # read synchronously, before any timer can replace it.
-                ctx['captured'][-1].refresh()
+                ui().refresh()
                 root.update_idletasks()
-                saved_frames[name] = ctx['last_image']()
-                record(name, root, ground)
-
+                image = ctx['last_image']()
+                if keep:
+                    saved_frames[name] = image
+                return image
+    
+            def bodies_now():
+                scripts_pak, persons_pak = _appearance_paks()
+                return input_play.skirmish_participant_bodies(
+                    ui().state, ui().state.get('skirmish'),
+                    persons_pak, scripts_pak)
+    
+            def painter_model():
+                # The product's own list and key: [player] + bodies in the
+                # returned order, stable-sorted on feet Y in pixels.
+                persons = [{'x': ui().movement.controlled.x,
+                            'y': ui().movement.controlled.y,
+                            'frame': ui().presentation.frame()}]
+                for body in bodies_now()[0].values():
+                    persons.append({'x': body['world_position'][0],
+                                    'y': body['world_position'][1],
+                                    'frame': body['frame']})
+                persons.sort(key=lambda person: person['y'])
+                return persons
+    
+            def expected_colour(x, y):
+                # The LAST painter with an opaque pixel at (x, y) in world
+                # coordinates - every sprite here has binary alpha.
+                colour = None
+                for person in painter_model():
+                    frame = person['frame']
+                    fx = x - (person['x'] - frame.width // 2)
+                    fy = y - (person['y'] - frame.height)
+                    if not (0 <= fx < frame.width
+                            and 0 <= fy < frame.height):
+                        continue
+                    pixel = frame.getpixel((fx, fy))
+                    if pixel[3] == 255:
+                        colour = pixel[:3]
+                return colour
+    
+            def check_bodies(image, camera, tag):
+                checked = 0
+                for actor, body in bodies_now()[0].items():
+                    frame = body['frame']
+                    x0 = (body['world_position'][0] - camera[0]
+                          - frame.width // 2)
+                    y0 = (body['world_position'][1] - camera[1]
+                          - frame.height)
+                    visible = 0
+                    for yy in range(frame.height):
+                        for xx in range(frame.width):
+                            red, green, blue, alpha = frame.getpixel((xx, yy))
+                            if alpha != 255:
+                                continue
+                            # the painter model works in world pixels
+                            expected = expected_colour(x0 + xx + camera[0],
+                                                       y0 + yy + camera[1])
+                            self.assertIsNotNone(expected,
+                                                 (tag, actor, xx, yy))
+                            shown = image.getpixel((x0 + xx, y0 + yy))[:3]
+                            self.assertEqual(shown, expected,
+                                             (tag, actor, xx, yy))
+                            if shown == (red, green, blue):
+                                visible += 1
+                    # the body paints most of itself: it is not only covered
+                    self.assertGreater(visible, 200, (tag, actor))
+                    checked += 1
+                return checked
+    
             training.invoke()
-            record('training on', root, ground)
-            with mock.patch.object(input_play, 'skirmish_participant_bodies',
-                                   lambda *a, **k: ({}, {})):
-                capture('before')
-            capture('after')
+            on_step = record('training on', root, ground)
+            self.assertTrue(on_step['training'])
+            # training default: the diagnostic layer is OFF
+            self.assertFalse(ui().state['debug_layer'])
+            camera = on_step['camera']
+            self.assertEqual(on_step['hero_cell'], (73, 81))
+            start = capture('training start clean')
+            bodies, refusals = bodies_now()
+            self.assertEqual(refusals, {})
+            self.assertEqual(set(bodies), {'zem', 'ilon'})
+            self.assertEqual(bodies['zem']['family'], 'l0.p1044_zemfira')
+            self.assertEqual(bodies['zem']['family_scripts'], 1)
+            self.assertEqual(bodies['ilon']['family'], 'l0.m14_ghost_guard')
+            self.assertEqual(bodies['ilon']['family_scripts'], 3)
+            positions = dict(ui().state['skirmish']['state']['positions'])
+            boxes = []
+            for actor, body in bodies.items():
+                frame = body['frame']
+                self.assertEqual(
+                    body['world_position'],
+                    (positions[actor][0] * 12 + 6,
+                     positions[actor][1] * 9 + 4))
+                x0 = body['world_position'][0] - camera[0] - frame.width // 2
+                y0 = body['world_position'][1] - camera[1] - frame.height
+                boxes.append((x0, y0, x0 + frame.width,
+                              y0 + frame.height))
+            self.assertEqual(check_bodies(start, camera, 'start'), 2)
+            # The initial cells (73,81) hero and (73,78) Ilon really overlap:
+            # some of Ilon's opaque pixels are painted over by the hero.
+            ilon = bodies['ilon']
+            ilon_frame = ilon['frame']
+            ilon_x0 = (ilon['world_position'][0] - camera[0]
+                       - ilon_frame.width // 2)
+            ilon_y0 = ilon['world_position'][1] - camera[1] - ilon_frame.height
+            covered = 0
+            for yy in range(ilon_frame.height):
+                for xx in range(ilon_frame.width):
+                    red, green, blue, alpha = ilon_frame.getpixel((xx, yy))
+                    if alpha != 255:
+                        continue
+                    if expected_colour(ilon_x0 + xx + camera[0],
+                                       ilon_y0 + yy + camera[1]) != (
+                            red, green, blue):
+                        covered += 1
+            self.assertGreater(covered, 0)
+            # no marker and no marker label is left for a drawn participant
+            self.assertNotIn(
+                (255, 150, 40),
+                [colour for _, colour in start.convert('RGB').getcolors(1 << 20)])
+            # nearest-neighbour fragment around all participants: feet,
+            # overlap and transparency at source pixels
+            hero_frame = ui().presentation.frame()
+            boxes.append((int(ui().movement.controlled.x)
+                          - hero_frame.width // 2,
+                          int(ui().movement.controlled.y)
+                          - hero_frame.height,
+                          int(ui().movement.controlled.x)
+                          + hero_frame.width // 2,
+                          int(ui().movement.controlled.y)))
+            left = max(0, min(box[0] for box in boxes) - 8)
+            top = max(0, min(box[1] for box in boxes) - 8)
+            right = min(start.width, max(box[2] for box in boxes) + 8)
+            bottom = min(start.height, max(box[3] for box in boxes) + 8)
+            crop = start.crop((left, top, right, bottom))
+            saved_frames['participants zoom'] = crop.resize(
+                (crop.width * 8, crop.height * 8), Image.NEAREST)
+    
+            # the debug layer toggle: OFF -> ON -> OFF
+            toggle = next(widget for widget in ctx['widgets'](root)
+                          if isinstance(widget, tkinter.Button)
+                          and str(widget.cget('text')).startswith(
+                              'Debug layer'))
+            self.assertEqual(str(toggle.cget('text')), 'Debug layer: off')
+            self.assertEqual(str(toggle.cget('state')), 'normal')
+            grid = (54, 136, 106)
 
-            ui = ctx['captured'][-1]
-            scripts_pak, persons_pak = _appearance_paks()
-            bodies, refusals = input_play.skirmish_participant_bodies(
-                ui.state, ui.state.get('skirmish'), persons_pak, scripts_pak)
-            self.assertEqual(set(bodies), {'zem'})
-            self.assertIn('ilon', refusals)
-            self.assertIn('declared by 3 person scripts', refusals['ilon'])
-            body = bodies['zem']
-            self.assertEqual(body['family'], 'l0.p1044_zemfira')
-            self.assertEqual(body['provenance']['person_id'],
-                             'L2_1.P143_Zemfira')
-            frame = body['frame']
-            camera = ctx['steps'][-2]['camera']
-            self.assertEqual(camera, ctx['steps'][-1]['camera'])
-            x0 = body['world_position'][0] - camera[0] - frame.width // 2
-            y0 = body['world_position'][1] - camera[1] - frame.height
-            after_image = saved_frames['after']
-            before_image = saved_frames['before']
-            self.assertEqual(after_image.size, (1024, 768))
+            def colours(image):
+                return {colour: count for count, colour in
+                        image.convert('RGB').getcolors(1 << 20)}
 
-            # The port's debug overlays (supported-cell grid, occupancy,
-            # route, destination, marker) are drawn ABOVE the bodies, and
-            # marker labels are antialiased text: a body pixel under one of
-            # them is not expected to show the body colour, and every
-            # mismatch must be exactly such a known overlay.
-            overlays = {(54, 136, 106), (230, 90, 70), (180, 110, 230),
-                        (255, 220, 0), (255, 150, 40)}
-            marker = (255, 150, 40)
-            positions = ui.state['skirmish']['state']['positions']
-            from PIL import ImageDraw
-            probe = ImageDraw.Draw(after_image)
-            label_boxes = []
+            self.assertNotIn(grid, colours(start))
+            toggle.invoke()
+            self.assertEqual(str(toggle.cget('text')), 'Debug layer: on')
+            debug_on = capture('training start debug')
+            self.assertGreater(colours(debug_on).get(grid, 0), 100)
+            toggle.invoke()
+            self.assertEqual(str(toggle.cget('text')), 'Debug layer: off')
+            again = capture('after toggle', keep=False)
+            self.assertNotIn(grid, colours(again))
+            # Every difference the round trip leaves outside the hero's own
+            # sprite box is a debug-overlay pixel: the hero's idle frame
+            # advances with each refresh of the hidden window (the product
+            # updates its presentation clock there), the grid and the
+            # on-image diagnostic text exist only while the layer is ON.
+            hero_frame = ui().presentation.frame()
+            hero_x = int(ui().movement.controlled.x) - camera[0]
+            hero_y = int(ui().movement.controlled.y) - camera[1]
+            hero_box = (hero_x - hero_frame.width // 2 - 1,
+                        hero_y - hero_frame.height - 1,
+                        hero_x + hero_frame.width // 2 + 1,
+                        hero_y + 1)
+            text_band = 40  # the overlay text starts at y=8, two short lines
+            for name, image in (('round trip', again),
+                                ('debug on', debug_on)):
+                diff = ImageChops.difference(image.convert('RGB'),
+                                            start.convert('RGB'))
+                for index, value in enumerate(diff.getdata()):
+                    if value == (0, 0, 0):
+                        continue
+                    x, y = index % diff.width, index // diff.width
+                    if y < text_band or (hero_box[0] <= x <= hero_box[2]
+                                        and hero_box[1] <= y <= hero_box[3]):
+                        continue
+                    self.assertEqual(image.getpixel((x, y))[:3], grid,
+                                     (name, x, y))
+            # hiding the layer changed nothing but drawing
+            toggle_step = record('toggle round trip', root, ground)
+            self.assertEqual(toggle_step['camera'], on_step['camera'])
+            self.assertEqual(toggle_step['hero_cell'], on_step['hero_cell'])
+            self.assertEqual(toggle_step['executor_ap'],
+                             on_step['executor_ap'])
+    
+            # an incompatible save: no matching child, both markers stay
+            children = ui().state['saved_children']
+            self.assertTrue(children)
+            ui().state['saved_children'] = ()
+            incompatible = capture('incompatible save')
+            bodies, refusals = bodies_now()
+            ui().state['saved_children'] = children
+            self.assertEqual(bodies, {})
+            self.assertEqual(set(refusals), {'zem', 'ilon'})
             for actor, cell in positions.items():
                 if actor == 'hero':
                     continue
-                label = '%s marker (PORT_ONLY)' % actor
                 wx = cell[0] * 12 + 6 - camera[0]
                 wy = cell[1] * 9 + 4 - camera[1]
-                left, top, right, bottom = probe.textbbox((0, 0), label)
-                label_boxes.append((wx - (right - left) // 2 - 3,
-                                    wy - 6 - (bottom - top) - 4,
-                                    wx + (right - left) // 2 + 3,
-                                    wy - 6 + 3))
-
-            def in_label_box(x, y):
-                return any(box[0] <= x <= box[2] and box[1] <= y <= box[3]
-                           for box in label_boxes)
-
-            # The hero sprite joins the same feet-Y order. Its float feet Y
-            # is 733.06 against the body's 733, so it sorts LATER and is
-            # drawn above; where it covers the body its own pixels show.
-            hero_frame = ui.presentation.frame()
-            hero_box = (int(ui.movement.controlled.x) - hero_frame.width // 2,
-                        int(ui.movement.controlled.y) - hero_frame.height)
-            hero_pixels = {}
-            for yy in range(hero_frame.height):
-                for xx in range(hero_frame.width):
-                    pixel = hero_frame.getpixel((xx, yy))
-                    if pixel[3] == 255:
-                        hero_pixels[(hero_box[0] + xx, hero_box[1] + yy)] = (
-                            pixel[:3])
-            matched = differing = occluded = labelled = overlaid = 0
-            for yy in range(frame.height):
-                for xx in range(frame.width):
-                    red, green, blue, alpha = frame.getpixel((xx, yy))
-                    if alpha != 255:
-                        continue
-                    shown = after_image.getpixel((x0 + xx, y0 + yy))[:3]
-                    if shown == (red, green, blue):
-                        matched += 1
-                    elif (x0 + xx, y0 + yy) in hero_pixels:
-                        self.assertEqual(shown,
-                                         hero_pixels[(x0 + xx, y0 + yy)],
-                                         (xx, yy))
-                        occluded += 1
-                    elif in_label_box(x0 + xx, y0 + yy):
-                        labelled += 1
-                    else:
-                        self.assertIn(shown, overlays, (xx, yy, shown))
-                        overlaid += 1
-                    if before_image.getpixel((x0 + xx, y0 + yy))[:3] != (
-                            red, green, blue):
-                        differing += 1
-            # most of the body shows its own pixels; the rest is covered by
-            # the port's overlays, a marker label or the hero above it
-            self.assertGreater(matched, 800)
-            self.assertGreater(matched, occluded + labelled + overlaid)
-            self.assertGreater(differing, matched // 2)
-
-            # the drawn actor keeps no marker; the undrawn one keeps it
-            zx = positions['zem'][0] * 12 + 6 - camera[0]
-            zy = positions['zem'][1] * 9 + 4 - camera[1]
-            ix = positions['ilon'][0] * 12 + 6 - camera[0]
-            iy = positions['ilon'][1] * 9 + 4 - camera[1]
-            self.assertEqual(before_image.getpixel((zx - 6, zy))[:3], marker)
-            self.assertNotEqual(after_image.getpixel((zx - 6, zy))[:3], marker)
-            self.assertEqual(after_image.getpixel((ix - 6, iy))[:3], marker)
-
-            # an incompatible save: no matching child, both markers stay
-            children = ui.state['saved_children']
-            ui.state['saved_children'] = ()
-            capture('incompatible')
-            ui.state['saved_children'] = children
-            self.assertTrue(children)
-            incompatible = saved_frames['incompatible']
-            self.assertEqual(incompatible.getpixel((zx - 6, zy))[:3], marker)
-            self.assertEqual(incompatible.getpixel((ix - 6, iy))[:3], marker)
-
-            # the camera pan moves the body exactly by the camera delta
-            pan = next(w for w in ctx['widgets'](root)
-                       if isinstance(w, tkinter.Button)
-                       and str(w.cget('text')) == 'Pan view left')
+                self.assertEqual(
+                    incompatible.getpixel((wx - 6, wy))[:3],
+                    (255, 150, 40))
+            self.assertEqual(
+                check_bodies(capture('bodies back', keep=False), camera,
+                             'back'), 2)
+    
+            # the camera pan moves the bodies exactly with the camera
+            pan = next(widget for widget in ctx['widgets'](root)
+                       if isinstance(widget, tkinter.Button)
+                       and str(widget.cget('text')) == 'Pan view left')
             pan.invoke()
-            capture('panned')
-            panned_camera = ctx['steps'][-1]['camera']
-            dx = panned_camera[0] - camera[0]
-            dy = panned_camera[1] - camera[1]
-            self.assertNotEqual((dx, dy), (0, 0))
-            panned_image = saved_frames['panned']
-            compared = 0
-            for yy in range(0, frame.height, 3):
-                for xx in range(0, frame.width, 3):
-                    red, green, blue, alpha = frame.getpixel((xx, yy))
-                    if alpha != 255:
-                        continue
-                    px, py = x0 - dx + xx, y0 - dy + yy
-                    if not (0 <= px < panned_image.width
-                            and 0 <= py < panned_image.height):
-                        continue  # the panned crop can cut the body edge
-                    shown = panned_image.getpixel((px, py))[:3]
-                    if shown != (red, green, blue) and shown not in overlays:
-                        # antialiased marker-label text, shifted with the
-                        # camera: the box is the one measured at the
-                        # unpanned camera
-                        self.assertTrue(in_label_box(px + dx, py + dy),
-                                        (px, py, shown))
-                    compared += 1
-            self.assertGreater(compared, 50)
-
-            # the first End turn after a real hero move: Ilon actually
-            # approaches, and the frame is kept
-            view = widget_map_view(root, ui, ground)
+            panned_step = record('panned', root, ground)
+            self.assertNotEqual(panned_step['camera'], camera)
+            panned = capture('panned')
+            self.assertEqual(
+                check_bodies(panned, panned_step['camera'], 'panned'), 2)
+            # the opposite button: repeating the first one is a no-op at the
+            # camera bound and proved nothing
+            next(widget for widget in ctx['widgets'](root)
+                 if isinstance(widget, tkinter.Button)
+                 and str(widget.cget('text')) == 'Pan view right').invoke()
+            self.assertEqual(
+                record('panned back', root, ground)['camera'], camera)
+    
+            # the hero moves; then the first End turn: Ilon approaches and
+            # his body follows the model to the new cell
+            view = widget_map_view(root, ui(), ground)
             point = view.world_to_widget((69 * 12 + 6, 86 * 9 + 4))
             ctx['click'](ground, int(round(point[0])), int(round(point[1])))
-            record('hero move', root, ground)
-            self.assertEqual(ctx['steps'][-1]['hero_cell'], (69, 86))
-            ilon_before = ctx['steps'][-1]['ilon']
+            moved_step = record('hero move', root, ground)
+            self.assertEqual(moved_step['hero_cell'], (69, 86))
+            moved = capture('hero moved')
+            self.assertEqual(
+                check_bodies(moved, moved_step['camera'], 'moved'), 2)
+            self.assertEqual(bodies_now()[0]['zem']['world_position'],
+                             (70 * 12 + 6, 81 * 9 + 4))
+            ilon_before = moved_step['ilon']
             end.invoke()
-            capture('end turn')
-            self.assertNotEqual(ctx['steps'][-1]['ilon'], ilon_before)
-            self.assertEqual(ctx['steps'][-1]['round'], 2)
-            # the controls stay usable after the body work
+            turn_step = record('end turn', root, ground)
+            self.assertNotEqual(turn_step['ilon'], ilon_before)
+            self.assertEqual(turn_step['round'], 2)
+            turned = capture('end turn')
+            self.assertEqual(
+                check_bodies(turned, turn_step['camera'], 'end turn'), 2)
+            self.assertEqual(
+                bodies_now()[0]['ilon']['world_position'],
+                (turn_step['ilon'][0] * 12 + 6,
+                 turn_step['ilon'][1] * 9 + 4))
+            # the controls stay usable, and a window resize re-fits the
+            # display without changing the composed source frame
             for widget in (training, end, attack):
                 self.assertTrue(widget.winfo_exists())
-
-        steps, baseline = self._hidden_run(1440, 1040, driver)
-        out_dir = ROOT / 'runs' / 'skirmish-appearance-20261218' / 'frames'
+            # A resize re-fits the display: the composed image is
+            # resampled to the new window, so it is NOT the old image -
+            # but the debug toggle still reaches the compositor there.
+            ctx['force_layout'](root, (1280, 720), (training, end, attack))
+            resized = capture('resized window', keep=False)
+            self.assertNotEqual(resized.size, turned.size)
+            self.assertLess(resized.width, turned.width)
+            self.assertAlmostEqual(resized.width / resized.height,
+                                   turned.width / turned.height, places=2)
+            self.assertGreater(len(resized.getcolors(1 << 20)), 100)
+            toggle.invoke()
+            resized_debug = capture('resized debug', keep=False)
+            toggle.invoke()
+            self.assertNotEqual(list(resized_debug.getdata()),
+                                list(resized.getdata()))
+    
+        steps, _baseline = self._hidden_run(1440, 1040, driver)
+        out_dir = ROOT / 'runs' / 'skirmish-clean-20261218' / 'frames'
         out_dir.mkdir(parents=True, exist_ok=True)
         for name, image in saved_frames.items():
             self.assertIsNotNone(image, name)
-            image.save(str(out_dir / ('composition-%s.png'
+            image.save(str(out_dir / ('viewer-%s.png'
                                       % name.replace(' ', '-'))))
         by_name = {step['name']: step for step in steps}
-        self.assertEqual(by_name['before']['camera'],
-                         by_name['after']['camera'])
-        self.assertEqual(by_name['before']['hero_cell'],
-                         by_name['after']['hero_cell'])
+        self.assertEqual(by_name['training on']['camera'],
+                         by_name['toggle round trip']['camera'])
+        self.assertEqual(by_name['training on']['hero_cell'],
+                         by_name['toggle round trip']['hero_cell'])
+    
 
     SIZES = ((1280, 720), (1366, 700), (1366, 768), (1920, 1000))
 

@@ -1,0 +1,62 @@
+{
+ "title": "RL_5 viewer: forward appearance binding for a shared family, both participants drawn, debug layer toggle",
+ "date": "2026-12-18",
+ "save": {
+  "fixture": "tests/fixtures/skirmish/rl5-viewer-slot1.sav",
+  "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+ },
+ "binding_direction": {
+  "forward": "save child name = person id -> scripts\\persons\\<id>.scr -> exactly one res_name -> persons\\<family>\\<family>.pad + animation sheets. This decides the family; it does not depend on any reverse lookup.",
+  "reverse": "res_name -> how many person scripts declare it. Kept as the diagnostic ParticipantBody.family_scripts / body dict field 'family_scripts' (M14: 3, P1044: 1). It gates nothing.",
+  "why_the_earlier_refusal_was_wrong": "The refusal was placed after the direct script was already known, so it rejected a decision that the forward chain had already made; the ambiguity belongs to the reverse direction only.",
+  "census": "782 packaged person scripts, each with exactly ONE res_name line; the only appearance-related script key is res_name (no override command); the save child record has no appearance field beyond its placement name (fields: name, position_pair, life, ep, ap, name_id, attrs, containers, attrs_offset).",
+  "explicit_overrides": "none found at the script or record level. The level .sef placement and the resource family are the only inputs seen."
+ },
+ "independent_check_ilon": {
+  "person_id": "L0.P357_Evil_Ghost",
+  "family": "l0.m14_ghost_guard",
+  "route": "person_script_resource -> resolve_appearance_binding -> pad_record -> person_frame",
+  "tb_stay": {"grid": [12, 5], "frame": [61, 94], "duration_ms": 85, "row": 3, "column": 0, "bbox": [1, 5, 55, 89], "nonzero_alpha_pixels": 1489, "alpha_values": [0, 255]},
+  "note": "row/column are the demonstration choice (row 3 = the native idle tick's constant rect row); orientation is NOT recovered."
+ },
+ "zemfira": {
+  "person_id": "L2_1.P143_Zemfira",
+  "family": "l0.p1044_zemfira",
+  "family_scripts": 1,
+  "tb_stay": {"grid": [12, 5], "frame": [30, 86], "duration_ms": 85, "bbox": [3, 2, 28, 83], "nonzero_alpha_pixels": 1472}
+ },
+ "debug_layer": {
+  "control": "replay/input_play.py: a 'Debug layer: on/off' button in the viewport controls and the 'g' key; state['debug_layer']",
+  "default": "OFF in the RL_5 movement view (training), ON elsewhere (state['debug_layer'] = movement is None)",
+  "gated_drawing": "compose_movement_view(debug=...): supported-cell grid, synthetic occupancy, route line, destination cross; plus the on-image diagnostic text in refresh()",
+  "not_gated": "target markers and labels of unresolved participants; walkability, click conversion, camera, AP and target selection are computed before any drawing",
+  "still_available_when_hidden": "the same text is in the presentation/status labels and the details pane; the grid/route/bounds return with the toggle"
+ },
+ "draw_order": {
+  "rule": "scene_render._composite_persons stable-sorts persons on feet Y in pixels; the hero float feet Y (733.06) sorts after the bodies' 733, the M14 body at row 78 (706) sorts first",
+  "classification": "PORT_ONLY: the native order between participants is not recovered",
+  "confirmed_in_frame": "the hero's pixels are exactly the pixels covering the bodies where they overlap (the test asserts every covered body pixel equals the hero's own colour)"
+ },
+ "verification": {
+  "tests": ["tests/test_participant_body.py (6)", "tests/test_skirmish_viewer_path.py SkirmishHiddenWindowTest.test_participant_bodies_in_the_composed_frame"],
+  "pixel_proof": "with the debug layer off the expected colour of every opaque body pixel is computed from the port's feet-Y painter order (hero + both bodies); each body paints more than 200 of its own pixels",
+  "toggle": "no grid colour in the OFF frame, >100 grid pixels in the ON frame, none again after toggling back; every round-trip difference outside the hero's sprite box (its idle frame advances per refresh in the hidden window) and the text band is a grid pixel; camera, hero cell and AP unchanged",
+  "markers": "incompatible save: no body and one labelled marker per participant; the marker colour does not occur in the clean frame",
+  "pan": "the bodies follow the camera delta and return with the opposite button",
+  "approach": "after a hero move and the first End turn, Ilon's body is at the model's new cell while Zemfira and the hero keep theirs",
+  "resize": "a window resize re-fits the display (the composed image is resampled) and the debug toggle still reaches the compositor",
+  "frames_dir": "runs/skirmish-clean-20261218/frames/",
+  "frames": ["viewer-training-start-clean.png", "viewer-training-start-debug.png", "viewer-participants-zoom.png (8x NEAREST)", "viewer-incompatible-save.png", "viewer-panned.png", "viewer-hero-moved.png", "viewer-end-turn.png"]
+ },
+ "next_stage": {
+  "hero_appearance_materials": "replay/entity_presentation.py CONTROLLED_ACTOR_BINDING and its docstring (the packaged-person-script route supplies no controlled-party-actor association), the hero section of evidence/skirmish-appearance-20261218.json, and the engineres hero_generator cutout used when movement is None (replay/scene_render.py).",
+  "siger_family": "persons\\l0.p1035_siger is a PORT_ONLY admitted stand-in reached through the chain from l0.p142_siger; l0.p898_victor resolves to the same family. It is not native actor identity.",
+  "first_unproven_equipment_link": "the hero body is drawn from fixed base sheets; nothing joins the hero's worn records (BT_HERO containers, group-2 items) to any body layer or overlay. That join is the first unproven link."
+ },
+ "limits": [
+  "The standing direction row is a demonstration choice; the compass-to-row table is not recovered.",
+  "No animation, shadow or equipment is drawn for participants.",
+  "The native draw order between participants is not recovered (PORT_ONLY feet-Y).",
+  "The hero's appearance remains a published PORT_ONLY stand-in."
+ ]
+}

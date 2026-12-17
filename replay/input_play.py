@@ -333,7 +333,8 @@ def compose(scene, player, sprite, scale=1, debug=False,
 
 
 def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
-                          target_markers=(), participant_bodies=()):
+                          target_markers=(), participant_bodies=(),
+                          debug=True):
     """Compose the observed terrain patch and independent controlled entity.
 
     `presentation`, when supplied, is the RL_5 resource-backed locomotion
@@ -351,6 +352,13 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
     'world_position'}) for participants that DO have a resolved body: they
     join the same feet-Y order as the hero, and their marker is omitted by
     the caller so no actor is drawn twice.
+
+    `debug` gates the port's diagnostic layer only - the supported-cell grid,
+    the synthetic occupancy, the route line and the destination cross. It
+    never changes walkability, click conversion, the camera, AP or target
+    selection, which are all computed before any drawing. Target markers are
+    not part of it: an unresolved participant keeps its marker and label in
+    either mode.
     """
     from PIL import Image, ImageDraw
     if presentation is not None:
@@ -362,24 +370,25 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
     world = compose(scene, movement.controlled, sprite, scale=1,
                     extra_persons=bodies)
     draw = ImageDraw.Draw(world)
-    for column, row in movement.supported_cells:
-        x, y = column * 12, row * 9
-        draw.rectangle((x, y, x + 11, y + 8), outline=(54, 136, 106))
-    if movement.route_world.frozen_occupancy_enabled:
-        # Separate PORT_ONLY synthetic ID3 occupancy control.
-        for column, row in movement.route_world.occupancy:
+    if debug:
+        for column, row in movement.supported_cells:
             x, y = column * 12, row * 9
-            draw.rectangle((x, y, x + 11, y + 8), outline=(230, 90, 70))
-    if movement.route:
-        points = [movement.controlled.world_position]
-        points += [(column * 12 + 6, row * 9 + 4)
-                   for column, row in movement.route[max(0, movement.route_index - 1):-1]]
-        if len(points) > 1:
-            draw.line(points, fill=(180, 110, 230), width=1)
-    if movement.destination is not None:
-        x, y = movement.destination[0] * 12 + 6, movement.destination[1] * 9 + 4
-        draw.line((x - 4, y, x + 4, y), fill=(255, 220, 0))
-        draw.line((x, y - 4, x, y + 4), fill=(255, 220, 0))
+            draw.rectangle((x, y, x + 11, y + 8), outline=(54, 136, 106))
+        if movement.route_world.frozen_occupancy_enabled:
+            # Separate PORT_ONLY synthetic ID3 occupancy control.
+            for column, row in movement.route_world.occupancy:
+                x, y = column * 12, row * 9
+                draw.rectangle((x, y, x + 11, y + 8), outline=(230, 90, 70))
+        if movement.route:
+            points = [movement.controlled.world_position]
+            points += [(column * 12 + 6, row * 9 + 4)
+                       for column, row in movement.route[max(0, movement.route_index - 1):-1]]
+            if len(points) > 1:
+                draw.line(points, fill=(180, 110, 230), width=1)
+        if movement.destination is not None:
+            x, y = movement.destination[0] * 12 + 6, movement.destination[1] * 9 + 4
+            draw.line((x - 4, y, x + 4, y), fill=(255, 220, 0))
+            draw.line((x, y - 4, x, y + 4), fill=(255, 220, 0))
     draw_target_markers(draw, target_markers)
     x, y = movement.camera
     width, height = movement.scenario['viewport_extent']
@@ -918,11 +927,13 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak):
     does: the child's dynamic lit-name id resolves through
     dynamiclitnames.sdb to the actor's label and exactly ONE placed child
     matches. The child's placement name is the person id and that script
-    declares the appearance family. A body is produced only when the family
-    is declared by exactly ONE person script (the template cannot then be
-    confused with another bearer of the same resource) and the family ships
-    a standing sheet; every other participant keeps its explicit marker.
-    The body is a STATIC frame: no animation, shadow or equipment.
+    declares the appearance family. The family may be shared by several
+    person scripts (M14 is): the binding is the FORWARD one, so the reverse
+    count is only the diagnostic ``family_scripts`` field, and two records
+    sharing a family keep their own person id and cell. A participant whose
+    child, script, family or standing frame is unavailable keeps its
+    explicit marker with the reason. The body is a STATIC frame: no
+    animation, shadow or equipment.
     """
     from combat_sim import AI_ACTOR_PERSON_LABELS
     from participant_body import (ParticipantBodyError,
@@ -973,6 +984,7 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak):
             'person_id': body.person_id,
             'res_name': body.res_name,
             'family': body.family,
+            'family_scripts': body.family_scripts,
             'provenance': body.provenance(),
         }
     return bodies, refusals
@@ -1589,6 +1601,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'saved_worn': (), 'saved_hero_root_state': None,
         'saved_cast': None, 'cast_index': 0, 'skirmish': None,
         'skirmish_training': False,
+        # The port's diagnostic layer over the movement view. OFF for the
+        # RL_5 training view by default; the Viewer toggle turns it on.
+        'debug_layer': movement is None,
         'saved_owner_items_window': None, 'saved_owner_items_photos': [],
         'global_map_window': None, 'global_map_photo': None,
         'scene_overview_window': None, 'scene_overview_photo': None,
@@ -3332,7 +3347,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 scene, movement, sprite, scale,
                 presentation=entity_presentation,
                 target_markers=tuple(markers),
-                participant_bodies=tuple(bodies.values()))
+                participant_bodies=tuple(bodies.values()),
+                debug=state['debug_layer'])
         if l13_movement is not None:
             return compose_l13_movement_view()
         return compose(scene, player, sprite, scale,
@@ -3567,23 +3583,27 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 overlay_y = min(img.height - 20, dialogue_box[3] + 4)
             else:
                 overlay_y = img.height - 20
-            overlay = (
-                'PORT_ONLY scene view — landing/state unsupported'
-                if state['scene_changed'] else
-                'GROUND MOVE — terrain/fixed occupancy; bounded N/W + N/E + S/W routes / HJKL pan / Q quit'
-                if movement is not None else
-                'PORT_ONLY/UNSUPPORTED — arrows: debug step / h j k l: pan view / Run: approach / Q: quit'
-                if port_only_mode else
-                'CSCRIPT SLICE — arrows: debug nudge / h j k l: pan / D: admitted entry / calculated dialogue / Q: quit'
-                if dialogue_pages else
-                'PORT VIEW — arrows: debug nudge / h j k l: pan view / Q: quit')
-            if entity_presentation is not None:
-                overlay = overlay + '\n' + entity_presentation.describe()
-            position = (
-                '  (%d,%d)' % (player.x, player.y)
-                if player is not None else '')
-            ImageDraw.Draw(img).text(
-                (8, overlay_y), overlay + position, fill=(255, 255, 0))
+            # The on-image diagnostic text is part of the debug layer: with
+            # it off the scene stays clean, and the same information remains
+            # in the status/control rows and the details pane.
+            if state['debug_layer']:
+                overlay = (
+                    'PORT_ONLY scene view — landing/state unsupported'
+                    if state['scene_changed'] else
+                    'GROUND MOVE — terrain/fixed occupancy; bounded N/W + N/E + S/W routes / HJKL pan / Q quit'
+                    if movement is not None else
+                    'PORT_ONLY/UNSUPPORTED — arrows: debug step / h j k l: pan view / Run: approach / Q: quit'
+                    if port_only_mode else
+                    'CSCRIPT SLICE — arrows: debug nudge / h j k l: pan / D: admitted entry / calculated dialogue / Q: quit'
+                    if dialogue_pages else
+                    'PORT VIEW — arrows: debug nudge / h j k l: pan view / Q: quit')
+                if entity_presentation is not None:
+                    overlay = overlay + '\n' + entity_presentation.describe()
+                position = (
+                    '  (%d,%d)' % (player.x, player.y)
+                    if player is not None else '')
+                ImageDraw.Draw(img).text(
+                    (8, overlay_y), overlay + position, fill=(255, 255, 0))
         if presentation_status_label is not None:
             presentation_status_label.configure(
                 text=entity_presentation.describe())
@@ -3719,6 +3739,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         movement.set_camera_follow(enabled, follow_ground_band)
         update_follow_button()
         viewport_status_label.configure(text=movement.status())
+        refresh()
+
+    debug_layer_button = None
+
+    def update_debug_layer_button():
+        if debug_layer_button is not None:
+            debug_layer_button.configure(
+                text='Debug layer: %s' % ('on' if state['debug_layer']
+                                         else 'off'),
+                state='normal' if movement is not None else 'disabled')
+
+    def toggle_debug_layer():
+        # Drawing only: walkability, click conversion, camera, AP and target
+        # selection are computed before any of the gated drawing.
+        if movement is None:
+            return
+        state['debug_layer'] = not state['debug_layer']
+        update_debug_layer_button()
         refresh()
     def close_scene_overview():
         window = state.get('scene_overview_window')
@@ -6344,6 +6382,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         if key == 'q':
             quit_viewer()
+        elif key == 'g' and movement is not None:
+            toggle_debug_layer()
         elif state['walking']:
             return
         elif key == 'd' and not state['scene_changed']:
@@ -6681,6 +6721,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         command=toggle_camera_follow)
     follow_camera_button.pack(side='left')
     update_follow_button()
+    debug_layer_button = tkinter.Button(
+        viewport_controls, text='Debug layer: off',
+        command=toggle_debug_layer)
+    debug_layer_button.pack(side='left')
+    update_debug_layer_button()
     overview_button = None
     if movement is not None:
         overview_button = tkinter.Button(

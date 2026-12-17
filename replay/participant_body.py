@@ -13,6 +13,12 @@ What is SOURCE-BACKED
   and the family carries ``persons\\<res>\\<res>.pad`` plus
   ``persons\\<res>\\animation\\<state>.csx``. ``resolve_appearance_binding``
   (entity_presentation) walks and verifies exactly that chain.
+* The FORWARD direction only: a known person id names its own script, and
+  that script declares exactly one res_name. The REVERSE count (how many
+  scripts share the family) is kept as the diagnostic ``family_scripts``
+  field: several scripts may reuse one appearance family (M14 is declared by
+  three), and that ambiguity of the reverse lookup does not make the forward
+  binding ambiguous.
 * The sheet geometry from the ``.pad`` per-action record and the pixel
   convention of ``scene_render.person_frame`` (BGRA palette, alpha = 255 - a,
   -1 transparent).
@@ -42,7 +48,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from dialogue_entry import person_script_member, person_script_resource
-from entity_presentation import AppearanceBinding, resolve_appearance_binding
+from entity_presentation import (AppearanceBinding, PresentationResourceError,
+                                 resolve_appearance_binding)
 
 STANDING_ANIM = 'tb_stay'
 # Demonstration choice: the native idle tick draws rect row 3 constantly
@@ -73,6 +80,7 @@ class ParticipantBody:
     duration_ms: int
     chain: tuple
     members: dict
+    family_scripts: int = 0
     classification: str = 'PORT_ONLY'
     note: str = ''
 
@@ -93,6 +101,7 @@ class ParticipantBody:
             'frame_size': [self.frame.width, self.frame.height],
             'duration_ms': self.duration_ms,
             'anchor': list(self.anchor),
+            'family_scripts': self.family_scripts,
             'classification': self.classification,
             'note': self.note,
         }
@@ -116,11 +125,14 @@ def family_script_counts(pak_scripts):
 def resolve_participant_body(actor, person_id, persons_pak, scripts_pak,
                              family_counts, row=STANDING_ROW,
                              column=STANDING_COLUMN):
-    """One standing frame for `actor`, or PARTICIPANT_BODY_REFUSAL reasons.
+    """One standing frame for `actor`, or a ParticipantBodyError reason.
 
-    `family_counts` is `family_script_counts` for the same scripts archive:
-    a family declared by several person scripts cannot be attributed to one
-    template, so no body is produced (the caller keeps the explicit marker).
+    `family_counts` is `family_script_counts` for the same scripts archive.
+    Its value for this family is kept as the diagnostic ``family_scripts``;
+    it gates nothing: the binding is the FORWARD one (this child's person id
+    -> its own script -> its res_name), which a shared family does not
+    affect. The archive is scanned once per loaded archive pair by the
+    caller, never per frame.
     """
     if persons_pak is None or scripts_pak is None:
         raise ParticipantBodyError('the appearance archives are unavailable')
@@ -128,15 +140,17 @@ def resolve_participant_body(actor, person_id, persons_pak, scripts_pak,
         raise ParticipantBodyError(
             'person script is not packaged: %s' % person_script_member(person_id))
     family = person_script_resource(scripts_pak, person_id).lower()
-    shared = family_counts.get(family, 0)
-    if shared > 1:
-        raise ParticipantBodyError(
-            'res_name %s is declared by %d person scripts: the template '
-            'cannot be decided from the resource' % (family, shared))
+    shared = (family_counts or {}).get(family, 0)
     binding = AppearanceBinding(
         person_id=person_id, res_name=family, classification='PORT_ONLY',
         note='static participant body; row/column are demonstration choices')
-    resolved = resolve_appearance_binding(binding, scripts_pak, persons_pak)
+    try:
+        resolved = resolve_appearance_binding(binding, scripts_pak,
+                                              persons_pak)
+    except PresentationResourceError as exc:
+        # A family the archives do not ship (broken/modded install): the
+        # participant keeps its marker instead of breaking the composition.
+        raise ParticipantBodyError(str(exc)) from exc
     import scene_render as sr
     record = sr.pad_record(persons_pak, family, STANDING_ANIM)
     if record is None:
@@ -163,5 +177,6 @@ def resolve_participant_body(actor, person_id, persons_pak, scripts_pak,
         anchor=(frame.width // 2, frame.height), cell=cell, row=row,
         column=column, cols=cols, rows=rows, duration_ms=duration,
         chain=tuple(resolved['chain']), members=dict(resolved['members']),
+        family_scripts=shared,
         note=('row %d/column %d chosen for the demonstration; the sheet row '
               'order is not recovered' % (row, column)))

@@ -2,7 +2,9 @@
 
 Pins:
   * the placed child -> person script -> res_name -> family chain resolves
-    for Zemfira's child and REFUSES the family three scripts share (Ilon's);
+    for Zemfira's child AND for Ilon's, whose family three scripts share:
+    the reverse count is the diagnostic family_scripts, not a refusal;
+  * two records of one family keep their own identities;
   * the standing frame is pixel-identical to the established decoder and its
     geometry is the .pad action record's;
   * the skirmish join uses the save's dynamic lit-name id, follows the
@@ -71,19 +73,76 @@ class ParticipantBodyTest(unittest.TestCase):
         # binary transparency: no partial-alpha shadow inside the frame
         self.assertEqual({px[3] for px in body.frame.getdata()}, {0, 255})
 
-    def test_shared_family_is_refused_not_guessed(self):
+    def test_shared_family_is_a_diagnostic_not_a_refusal(self):
+        """The binding is the FORWARD one, so a shared family resolves.
+
+        L0.M14_Ghost_Guard is declared by three person scripts. That makes
+        the REVERSE lookup ambiguous, but this child's person id names its
+        own script, and that script declares exactly one res_name - so the
+        family is decided. The reverse count is kept as family_scripts.
+        """
         child = self.by_name['L0.P357_Evil_Ghost']
         self.assertEqual(self.counts['l0.m14_ghost_guard'], 3)
-        with self.assertRaises(ParticipantBodyError) as caught:
-            resolve_participant_body('ilon', child.name, self.persons,
-                                     self.scripts, self.counts)
-        self.assertIn('declared by 3 person scripts',
-                      str(caught.exception))
+        body = resolve_participant_body('ilon', child.name, self.persons,
+                                        self.scripts, self.counts)
+        self.assertEqual(body.family, 'l0.m14_ghost_guard')
+        self.assertEqual(body.res_name, 'L0.M14_Ghost_Guard')
+        self.assertEqual(body.family_scripts, 3)
+        # the standing frame pinned independently: grid, size, timing,
+        # content box and opaque pixel count
+        self.assertEqual((body.cols, body.rows), (12, 5))
+        self.assertEqual(body.frame.size, (61, 94))
+        self.assertEqual(body.duration_ms, 85)
+        self.assertEqual(body.frame.getbbox(), (1, 5, 55, 89))
+        alpha = body.frame.getchannel('A')
+        self.assertEqual(sum(alpha.histogram()[1:]), 1489)
+        self.assertEqual(alpha.getextrema(), (0, 255))
+
+    def test_two_records_of_one_family_keep_their_identities(self):
+        """Two person records may resolve to the same family - never merged.
+
+        The evil-ghost placement and the generic guard script both declare
+        L0.M14_Ghost_Guard. Each body keeps its own person id, and the
+        skirmish join binds each actor through its own save child, so their
+        cells stay separate.
+        """
+        first = resolve_participant_body('a', 'L0.P357_Evil_Ghost',
+                                         self.persons, self.scripts,
+                                         self.counts)
+        second = resolve_participant_body('b', 'L0.M14_Ghost_Guard',
+                                          self.persons, self.scripts,
+                                          self.counts)
+        self.assertEqual(first.family, second.family)
+        self.assertEqual(first.family_scripts, second.family_scripts)
+        self.assertNotEqual(first.person_id, second.person_id)
+        self.assertEqual((first.actor, second.actor), ('a', 'b'))
 
     def test_unknown_person_script_is_refused(self):
         with self.assertRaises(ParticipantBodyError):
             resolve_participant_body('nobody', 'L9.P1_Nobody', self.persons,
                                      self.scripts, self.counts)
+
+    def test_missing_family_is_refused(self):
+        """A script naming a family the archives do not ship: refusal.
+
+        The resolver must not raise the presentation-internal error into
+        the Viewer: the participant keeps its marker instead.
+        """
+        class _FakePak:
+            def __init__(self, files):
+                self.files = files
+                self.by_name = list(files)
+
+            def read(self, name):
+                return self.files[name]
+
+        scripts = _FakePak({
+            'scripts' + chr(92) + 'persons' + chr(92) + 'l9.p1_nobody.scr':
+                b'res_name: "L9.P404_Nobody"\r\n'})
+        with self.assertRaises(ParticipantBodyError) as caught:
+            resolve_participant_body('x', 'L9.P1_Nobody', self.persons,
+                                     scripts, {})
+        self.assertIn('missing .pad descriptor', str(caught.exception))
 
     def test_skirmish_join_uses_the_saves_name_id(self):
         from input_play import skirmish_participant_bodies
@@ -92,17 +151,41 @@ class ParticipantBodyTest(unittest.TestCase):
         saved = {'saved_children': self.children}
         bodies, refusals = skirmish_participant_bodies(
             saved, sk, self.persons, self.scripts)
-        self.assertEqual(set(bodies), {'zem'})
+        self.assertEqual(refusals, {})
+        self.assertEqual(set(bodies), {'zem', 'ilon'})
         self.assertEqual(bodies['zem']['world_position'],
                          (70 * 12 + 6, 81 * 9 + 4))
         self.assertEqual(bodies['zem']['family'], 'l0.p1044_zemfira')
-        self.assertIn('ilon', refusals)
-        self.assertIn('declared by 3 person scripts', refusals['ilon'])
+        self.assertEqual(bodies['ilon']['world_position'],
+                         (73 * 12 + 6, 78 * 9 + 4))
+        self.assertEqual(bodies['ilon']['family'], 'l0.m14_ghost_guard')
+        self.assertEqual(bodies['ilon']['family_scripts'], 3)
+        # The children's order is not an identity: reversing the tuple
+        # changes no body, cell or family.
+        reversed_bodies, reversed_refusals = skirmish_participant_bodies(
+            {'saved_children': tuple(reversed(self.children))},
+            sk, self.persons, self.scripts)
+        self.assertEqual(reversed_refusals, {})
+        self.assertEqual(
+            {actor: (body['person_id'], body['world_position'])
+             for actor, body in reversed_bodies.items()},
+            {actor: (body['person_id'], body['world_position'])
+             for actor, body in bodies.items()})
         # an incompatible save: no matching child, no body, the reason kept
         bodies, refusals = skirmish_participant_bodies(
             {'saved_children': ()}, sk, self.persons, self.scripts)
         self.assertEqual(bodies, {})
         self.assertEqual(set(refusals), {'zem', 'ilon'})
+        # an ambiguous choice: two children carry the same lit-name id
+        from collections import namedtuple
+        Child = namedtuple('Child', 'name name_id')
+        bodies, refusals = skirmish_participant_bodies(
+            {'saved_children': (Child('L2_1.P143_Zemfira', 46),
+                                Child('L0.P1044_Zemfira', 46))},
+            sk, self.persons, self.scripts)
+        self.assertEqual(bodies, {})
+        self.assertIn('no unique placed child', refusals['zem'])
+        self.assertIn('no unique placed child', refusals['ilon'])
         # the body follows the actor's CURRENT cell, and an actor without a
         # cell draws nothing at all
         moved = {'state': {'positions': {'hero': (73, 81),

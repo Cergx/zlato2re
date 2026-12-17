@@ -32,7 +32,8 @@
    "template": "scripts\\persons\\l0.p357_evil_ghost.scr -> res_name L0.M14_Ghost_Guard",
    "family": "persons\\l0.m14_ghost_guard\\l0.m14_ghost_guard.pad; animation\\tb_stay.csx (12x5, 61x94, 85 ms), animation\\tb_go.csx (12x9, 70x95)",
    "reverse_mapping": "L0.M14_Ghost_Guard is declared by THREE person scripts (l0.m14_ghost_guard.scr, l0.p357_evil_ghost.scr, new_l0.m14_ghost_guard.scr)",
-   "binding_status": "refused for display: the template cannot be decided from the resource; the explicit marker stays with the reason"
+   "binding_status": "unique direct link (forward): the child names its own script, which declares exactly one res_name. The reverse count (3) is the diagnostic family_scripts field, NOT a refusal - this entry's earlier refusal claim is superseded by evidence/skirmish-clean-20261218.json",
+   "displayed": "static tb_stay row 3 column 0 body at his current cell; his marker is omitted"
   }
  ],
  "composition": {
@@ -49,9 +50,9 @@
   "draw_order": "participants join the same feet-Y order as the hero (scene_render._composite_persons, PERSON_DEPTH_SORT). Confirmed in the composed frame: the hero's float feet Y 733.06 sorts above the body's 733 and its pixels cover part of the body. The native order between skirmish participants is NOT recovered; the order is the port's convention."
  },
  "verification": {
-  "test": "tests/test_skirmish_viewer_path.py SkirmishHiddenWindowTest.test_participant_body_in_the_composed_frame (hidden real Tk, 1440x1040 so the fitted image is exactly the 1024x768 source frame)",
+  "test": "tests/test_skirmish_viewer_path.py SkirmishHiddenWindowTest.test_participant_bodies_in_the_composed_frame (renamed; hidden real Tk, 1440x1040 so the fitted image is exactly the 1024x768 source frame)",
   "body_in_frame": "every opaque body pixel matches the composed image except pixels covered by the port's own overlays, a marker label or the hero drawn above; more than 800 exact matches",
-  "markers": "Zemfira's crosshair pixel is present when the body is suppressed or the save is incompatible, absent when the body is drawn; Ilon's stays in both",
+  "markers": "both participants' crosshair pixels are present when the bodies are suppressed or the save is incompatible, absent when the bodies are drawn (superseded: this entry first recorded Ilon's marker staying)",
   "camera": "a Pan view left moves the body by exactly the camera delta",
   "approach": "the first End turn after a real hero move advances Ilon to the hero's former cell (round 2)",
   "frames": [
@@ -67,7 +68,7 @@
  "limits": [
   "The standing direction row is a demonstration choice; the compass-to-row table is not recovered.",
   "No animation, shadow or equipment is drawn for participants.",
-  "Only Zemfira gets a body; Ilon keeps the marker because his family is shared by three scripts.",
+  "Superseded: both participants get a body; the shared family is a diagnostic, not a refusal (evidence/skirmish-clean-20261218.json).",
   "The hero's appearance remains a published PORT_ONLY stand-in."
  ],
  "next_question": "Which native field carries the party hero's appearance resource (the producer behind the controlled actor's body)? No packaged person script names the party, and the runtime entity list exposes none for the hero."
