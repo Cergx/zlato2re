@@ -116,5 +116,16 @@
   "query_gate": "the hero (+0xf28 == -1, +0x654 == 0) SKIPS the query (-1); NPCs (+0xf28 == 1) run it and receive the hero group 0",
   "scratch": "0x14089fa0 = 0 and 0x14089fa4 = 256 at the sample: the picker scratch is empty afterwards, so the picker return (no-call vs null) is still not distinguished",
   "correction": "+0x150c is per-actor (hero 0, key2 219, key3 21): the 1401e64b assignment is the hero's own load; other actors carry their own ids, so the dictionary row for \"hero\" holds 0"
+ },
+ "predictions_recorded_20261217": {
+  "before_the_observation": true,
+  "target": "FUN_1401ab74 call and return for actors 2/3 in the run44 state (+0x2658 = 2, entries f0 = 2)",
+  "inputs_known": "hero group 0 (+0x150c), NPC +0x150c 219/21, grid[cand][0] = 2, +0x6d4/+0x6d8 = -1, +0xf28 = 1 for NPCs",
+  "predictions": {
+   "if_the_tick_gates_hold": "vslot+0x14 != 0 and FUN_140257f0 != 0 and +0x2988 == +0x298c -> the picker is CALLED every frame and returns NULL (both entries rejected by base = 2); an execute breakpoint at 1401ab74 would hit, the scratch would be non-empty only inside the call",
+   "if_a_gate_fails": "no call at all; zero hits; the rejection never happens because no selection runs",
+   "not_predicted": "a non-null choice - no entry can pass the base gate in this state"
+  },
+  "distinguishing_signal": "hit count at 1401ab74 (0 vs >0) plus the scratch count inside the call; the sampled +0x2988/+0x298c and the FUN_140257f0 internals (world+0x1cf8/+0x1cfc, [0x14088de8]+0x2cc) were not read"
  }
 }
