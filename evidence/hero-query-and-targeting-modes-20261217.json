@@ -18,11 +18,53 @@
  },
  "run43b_phase": "the lists were sampled at the end of the command sequence (after ground commands), not at a picker call: they are ONE frame's built list, not a proven picker input at a decision",
  "table": [
-  {"actor_key": 1, "relation_index": "not sampled", "source_f0": 2, "applied_cell": "unknown (hero query value and grid not sampled)", "admission": "rejected by base >= 2 unless the cell is < 2", "score": "not reached", "choice": "none observed"},
-  {"actor_key": 2, "relation_index": "not sampled", "source_f0": 2, "applied_cell": "unknown", "admission": "same gate", "score": "not reached", "choice": "none observed"},
-  {"actor_key": 3, "relation_index": "not sampled", "source_f0": 2, "applied_cell": "unknown", "admission": "same gate", "score": "not reached", "choice": "none observed"},
-  {"actor_key": 1, "relation_index": 1, "source_f0": 0, "applied_cell": 0, "admission": "admitted", "score": 5, "choice": "port positive control (SYNTHETIC relations)", "kind": "synthetic"},
-  {"actor_key": 2, "relation_index": 2, "source_f0": 2, "applied_cell": 2, "admission": "rejected", "score": "not reached", "choice": "-", "kind": "synthetic"}
+  {
+   "actor_key": 1,
+   "relation_index": "not sampled",
+   "source_f0": 2,
+   "applied_cell": "unknown (hero query value and grid not sampled)",
+   "admission": "rejected by base >= 2 unless the cell is < 2",
+   "score": "not reached",
+   "choice": "none observed"
+  },
+  {
+   "actor_key": 2,
+   "relation_index": "not sampled",
+   "source_f0": 2,
+   "applied_cell": "unknown",
+   "admission": "same gate",
+   "score": "not reached",
+   "choice": "none observed"
+  },
+  {
+   "actor_key": 3,
+   "relation_index": "not sampled",
+   "source_f0": 2,
+   "applied_cell": "unknown",
+   "admission": "same gate",
+   "score": "not reached",
+   "choice": "none observed"
+  },
+  {
+   "actor_key": 1,
+   "relation_index": 1,
+   "source_f0": 0,
+   "applied_cell": 0,
+   "admission": "admitted",
+   "score": 5,
+   "choice": "port positive control (SYNTHETIC relations)",
+   "kind": "synthetic"
+  },
+  {
+   "actor_key": 2,
+   "relation_index": 2,
+   "source_f0": 2,
+   "applied_cell": 2,
+   "admission": "rejected",
+   "score": "not reached",
+   "choice": "-",
+   "kind": "synthetic"
+  }
  ],
  "port": {
   "modes": "install_targeting(mode='replay'|'synthetic'): replay requires a key for every participant (default the run43b registry keys hero 1, zem 2, ilon 3, never turn order) and either explicit entries or positions + relations + grid; missing inputs give status missing-input and NO attack (refuse_missing); synthetic keeps zero defaults and turn-order keys and is labelled",
@@ -32,6 +74,47 @@
  },
  "tests": "tests/test_combat_sim.py 75 OK (ReplayTargetingTest: keys independent of turn order, missing inputs refuse, relations feed the grid, run43b negative control, synthetic positive control)",
  "repro": "python tests/test_combat_sim.py",
- "first_gap": "one in-process sample linking, for one actor: the built list, +0xf28, +0x654, +0x150c per actor, +0x6d4/+0x6d8, the hero query value when it runs, the matrix cells and the FUN_1401ab74 return (no-call vs null return)",
- "status": "PARTIAL: query semantics, return-value distinctions, matrix bounds and port modes established; the picker return for a live state and the dictionary fill sites are not yet observed"
+ "first_gap": "the FUN_1401ab74 return itself (no-call vs null): read 0x14089fa0/0x14089fa0 and the caller state at the moment of a tick with +0x2658 > 0, or watch the picker entry; the dictionary fill sites also remain unidentified",
+ "status": "PARTIAL: query semantics, return-value distinctions, matrix bounds, the applied cells for the live state and the port modes established; the picker return and the dictionary fill are not yet observed",
+ "link_20261217_run44": {
+  "run": "runs/native-l13-diff-20261216/live-run44-link (read-only RPM; sampler sampling43.txt, driver drive43.py, cleanup ok)",
+  "dictionary": {
+   "object": "0x3efd1a0",
+   "vtable": "0x1408d958"
+  },
+  "grid": {
+   "width_20": 234,
+   "rows_24": "0x10449538"
+  },
+  "actors": {
+   "hero key1": {
+    "rel_150c": 0,
+    "f28": -1,
+    "f654": 0,
+    "cur_6d4": -1,
+    "prev_6d8": -1,
+    "life_14fc": 80
+   },
+   "key2": {
+    "rel_150c": 219,
+    "f28": 1,
+    "f654": 0,
+    "cur_6d4": -1,
+    "prev_6d8": -1,
+    "life_14fc": 50
+   },
+   "key3": {
+    "rel_150c": 21,
+    "f28": 1,
+    "f654": 0,
+    "cur_6d4": -1,
+    "prev_6d8": -1,
+    "life_14fc": 99
+   }
+  },
+  "applied_cells": "row 0 starts [3,2,2,...]; row 0xdb (219) is all 2; row 0x15 (21) has a 3 at column 21, 2 elsewhere. The hero query value is the hero's own +0x150c = 0, so the applied cell for every candidate is grid[cand+0x150c][0] = 2 (both), i.e. ALL candidates are rejected by the base >= 2 gate.",
+  "query_gate": "the hero (+0xf28 == -1, +0x654 == 0) SKIPS the query (-1); NPCs (+0xf28 == 1) run it and receive the hero group 0",
+  "scratch": "0x14089fa0 = 0 and 0x14089fa4 = 256 at the sample: the picker scratch is empty afterwards, so the picker return (no-call vs null) is still not distinguished",
+  "correction": "+0x150c is per-actor (hero 0, key2 219, key3 21): the 1401e64b assignment is the hero's own load; other actors carry their own ids, so the dictionary row for \"hero\" holds 0"
+ }
 }
