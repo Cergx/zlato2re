@@ -98,8 +98,8 @@
  },
  "tests": "tests/test_combat_sim.py 78 OK (ReplayTargetingTest: keys independent of turn order, missing inputs refuse, relations feed the grid, run43b negative control, run44 both candidate pairs with exact applied cells, replay end to end, skipped query vs zero cell, synthetic positive control); tests/test_tribe_chunk.py 4 OK (BT_TRIBE round trips, hero stored as group 0)",
  "repro": "python tests/test_combat_sim.py",
- "first_gap": "a picker call whose matrix cell is < 2 (a different relation state) to observe a chosen actor return live; in this state every entry is rejected, and the scratch count is not a substitute for EAX",
- "status": "PARTIAL: query semantics, the BT_TRIBE fill source, return-value distinctions, matrix bounds, the applied cells and the port modes established; the picker was captured live twice and returned NULL both times (EAX = 0), and the no-call case is bounded by world+0x605c == 0; a non-null choice is still unobserved",
+ "first_gap": "the matrix row-to-name alignment: the loader indexes rows by name insertion order while consumers index by +0x150c (the aux), and canonical saves are not aux-ordered (slot1 names[0] has aux 16)",
+ "status": "COMPLETE for the picker/query claims with one named boundary: the dictionary fill source, the three query cases, the matrix bounds, the applied cells and the port are established, and the picker was captured live in all three outcomes - no-call (world+0x605c == 0), NULL (EAX = 0, no pairs) and a chosen actor (EAX = actor pointer, winner pair). Boundary: row-to-name alignment of the loaded matrix",
  "live_20261217_picker_call": {
   "harness": "HWBP probe runs/picker-call-20261217/probe_picker_hwbp.py on the disposable runtime; pinned variant-zem-str.sav (632f93a7...) staged into work slot1 after launch; slot1 loaded through the picker; input through automation.game_command; no code byte modified",
   "controls": "pure attach/detach and a never-executed INT3 point left the guest alive. A hot INT3 point instead made the guest exit cleanly with no exception event (event_codes exit_thread 19, exit_process 1), so the observation moved to hardware breakpoints",
@@ -109,8 +109,14 @@
   "later_phase": "an earlier window after Space had list_builder 591 hits but tick_entry 0 - a transient wait state, superseded: once the turn state was established (gate_605c = 1, +0x2988 == +0x298c, count 2) the tick ran again (hwbp-turn1.json: tick_entry 395, after_vslot14 394). The caller gates at 1401b60b-1401b634 were not read live (1401618c is a call)",
   "picker_called": "hwbp-turn3.json: after_vslot14 757, after_257f0 2, picker_entry 2, picker_return 2, all on one thread. Ilon (0x10374fb0, rel 21) entries [[1,1,13,2],[2,1,19,2]]; Zemfira (0x1050a6e8, rel 219) entries [[1,1,11,2],[3,1,19,2]]",
   "return_measured": "EAX = 0 (NULL) at 1401c1a8 for both calls; scratch count after = 0 with no scratch pairs. The applied cells for hero query 0 were 3 for key1 and 2 for key2/key3, so every entry was rejected by base >= 2",
-  "prediction_check": "the recorded prediction 'CALLED every frame and returns NULL if the gates hold' is half right: NULL measured, per-frame refuted (2 calls in 757 gate reads; the 2988/298c equality is transient). A non-null choice was not predicted and not observed",
-  "not_observed": "a chosen actor return (EAX != 0); 0x14089fa0 is never used as the result",
+  "prediction_check": "the recorded prediction 'CALLED every frame and returns NULL if the gates hold' is half right: NULL measured, per-frame refuted (2 calls in 757 gate reads; the 2988/298c equality is transient). A non-null choice was not predicted; it was observed only in the controlled admitting variant (chosen_case_20261217)",
+  "chosen_case_20261217": {
+   "variant": "runs/picker-call-20261217/variant-admit.sav (sha256 0c3aab71c072297c15377c993e8221b3cad4534867a5d128d44dbacc5f2a14bf): NativeSave edit of the pinned save, only the BT_TRIBE matrix bytes [21][0] and [219][0] changed from 2 to 0; the original file is untouched",
+   "measured": "hwbp-admit1.json, 4 picker calls: Ilon entries [[1,1,10,0],[2,0,7,2]] -> EAX 0x1050a6e8 (Zemfira) with winner pair [3, 0x1050a6e8]; Zemfira entries [[1,0,11,0],[3,0,7,2]] -> EAX 0x10374fb0 (Ilon) with winner pair [3, 0x10374fb0] three times",
+   "scratch_trap": "scratch_after is 0 in all four returns even though each had a winner: the count cannot stand in for EAX; the popped winner pair stays at 0x140897a0/4",
+   "boundary": "a controlled relation change, not the pinned state; it does not contradict the original prediction (no entry could pass there)"
+  },
+  "not_observed": "nothing in the no-call/null/chosen split; the remaining boundary is the row-to-name alignment of the loaded matrix",
   "artifacts": "runs/picker-call-20261217/"
  },
  "link_20261217_run44": {
