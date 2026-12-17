@@ -1,0 +1,40 @@
+{
+  "title": "Per-tick movement cost (+0x618): trunc of the stored binary32 length, not round-half-away; both port cost points corrected and pinned by discriminating tests",
+  "date": "2026-12-17",
+  "sources": "evidence/native-server-full-disassembly-20260916.txt (1401fef8, 14020444 at 140206f1-140207c5 and 140202c3-14020317, 14022459); replay/ground_movement.py (native_move_cost, GroundMovement._charge_combat, ParticipantWalker._publish_step); tests/test_ground_movement.py TestNativeMoveCost; tests/test_combat_sim.py SkirmishMovementTest",
+  "static_chain": {
+    "length_write": "FUN_1401fef8 (1401fef8-1401ff22): flds vx (f32 arg); fmul st,st -> vx^2 in x87; flds vy; fmul -> vy^2; faddp; fsqrt; fstps 0x158 (SINGLE-precision store). The velocity components themselves are f32 at +0x584/+0x588.",
+    "cost": "FUN_14020444 (14020773-1402079b): flds 0x158; fnstcw/orl 0xc00 (RC=truncate)/fldcw; fistpll; movl into +0x618. The store is gated at 14020764-14020771: DAT_14088dc4 vtable+0x14 returning 0 SKIPS it, so +0x618 keeps its previous value.",
+    "consumer": "14020301: +0x614 += +0x618 (the movement accumulator), then the drain (FUN_1401b66c): AP -= acc >> 3, remainder carried.",
+    "other_writes_of_0x618": "only the actor-reset initializer 14022459 (zero) besides the gated store - no other writer in Server.dll.",
+    "forecast_difference": "FUN_14021754 truncates the CUMULATIVE running distance per segment (fldcw+fistpl at 140219f3, 14021a55, 14021af8) and compares it with the integer reach limit (returns 0x3d), while the tick cost truncates the PER-TICK f32 length. They are different quantities and are not interchangeable.",
+    "port": "replay/ground_movement.native_move_cost = int(f32(math.hypot(vx, vy))), used by GroundMovement._charge_combat (+0x614 charge; the drain stays gated by the turn gate) and ParticipantWalker._publish_step. The tick rounding, the axis stop and the other ROUND sites are unchanged."
+  },
+  "before_after": [
+    {"velocity": "(5.83333349, 0.0)", "before_round_half_away": 6, "after_trunc_f32": 5, "native": 5, "note": "the hero's horizontal walk speed; the old 5.833 -> 5 discrepancy is explained by the truncation (the native combat session read 5) - no cross-session equality is claimed"},
+    {"velocity": "(4.0, 3.0) at 45 deg: 3.49999994", "before_round_half_away": 3, "after_trunc_f32": 3, "native": 3},
+    {"velocity": "(6.0, 4.0) at 45 deg: 4.99999991", "before_round_half_away": 5, "after_trunc_f32": 5, "native": 5},
+    {"velocity": "(6.0, 0.0)", "before_round_half_away": 6, "after_trunc_f32": 6, "native": 6},
+    {"velocity": "(0.0, 4.0)", "before_round_half_away": 4, "after_trunc_f32": 4, "native": 4},
+    {"velocity": "(2.99999976, 4.0) = 4.99999986 in double", "before_round_half_away": 5, "after_trunc_f32": 5, "native": 5, "note": "the f32 STORE matters: truncating the double would give 4; only trunc(f32(x)) gives the native 5"}
+  ],
+  "ap_and_remainder_after": {
+    "hero_3_ticks_x5": "pool 38 -> 37, remainder 7 (was 36 / 2 with cost 6)",
+    "approach_11_ticks_x3": "AP 20 -> 16, remainder 1 (was 15)",
+    "executor_after_exhaustion": "first command (0, 2) (was (0, 4)); second command acc 27 (was 34) with the turn gate off so AP stays 0",
+    "verification": "each affected expectation was recomputed tick by tick: every charge equals trunc(f32(hypot(velocity))) and the accumulators follow cumulative % 8 with debits (acc >> 3)"
+  },
+  "repro": "cd <isolated worktree> && ZLATO2RE_AUTHORITATIVE_ZLATO2=<game> ZLATO2RE_AUTHORITATIVE_DXWND=<dxwnd> python tests/test_ground_movement.py; python tests/test_combat_sim.py",
+  "commits": {
+    "branch": "ai/headcheck-54c3eef (isolated worktree from 54c3eefb2a)",
+    "721d0ce2f": "minimal per-participant approach config so the profile tests pass from the pinned commit",
+    "45d19238": "the native truncated move cost at both cost points + discriminating tests",
+    "main_branch_status": "agent-runtime-harness at 54c3eefb2a still lacks both changes; its worktree carries an unclaimed replay/combat_sim.py diff (+33 -5, _approach_config and its call sites) that is left untouched. The 5 KeyError('profile_xy_step') errors reproduce in a clean checkout of 54c3eefb2a."
+  },
+  "boundaries": [
+    "the +0x618 store gate (world query at 1402076f) is not modeled: when it returns 0 the tick charges the STALE +0x618. The offline trigger is unknown.",
+    "the native chain runs in x87 80-bit; the port uses double hypot then rounds to f32. They agree on every pinned case; a value exactly at an f32 rounding boundary could in principle differ.",
+    "fistpll truncates toward zero; the length is non-negative, so int() matches.",
+    "the 44 ms transition rescale and the tick scheduler remain undecoded (separate boundary)."
+  ]
+}

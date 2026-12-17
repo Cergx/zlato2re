@@ -30,10 +30,18 @@
     "H_hero_substitution": "REFUTED: three distinct table pointers (hero 0x3c96a50, zem 0x10534cb0, Ilon 0x10501858) and distinct entries",
     "P_template_independence": "CONFIRMED",
     "P_walk_entry_nonzero": "CONFIRMED",
-    "P_speed_from_floats": "CONFIRMED for the port's weighting (speed = sx*wx + sy*wy; v = sqrt(w)*speed): over 1006 moving samples 412 match within 0.01 and 70 exactly, versus 2 / 0 for the alternative v = sqrt(w)*s; mismatches are samples whose current segment target is an intermediate path cell, not the final destination",
+    "P_speed_from_floats": "CONFIRMED as a speed-model consistency check at a KNOWN direction (rerun 2026-12-17): for the 1006 moving id2/id3 samples, v = hypot(vx, vy) and v_model = (sx*vx^2 + sy*vy^2) / v^2 from entry.floats agree within 0.01 for 1006/1006 (max |v - v_model| = 4.74e-7, i.e. exact at f32). This does NOT prove direction, segment target, movement time or trajectory recovery. The earlier 412/1006 figure compared against the direction to the FINAL destination centre; its 334 mismatches have a median 6.2 deg (max 175.6) direction difference from the observed velocity, and the velocity direction agrees with the actual inter-sample displacement (median 0 deg), so the disagreement is directional - whether the actor was heading to an intermediate path cell is NOT proven by this data",
     "P_axes": "CONFIRMED: x uses entry+8, y uses entry+0xc (same as segment_step)",
     "P_tick_period": "CONFIRMED: +0x630 advances by +0x55c per tick; consecutive position deltas are integer multiples of the per-tick velocity (68 ms tick vs 0.1 s samples)",
     "P_forecast_profile": "CONFIRMED statically"
+  },
+  "profile_evaluation_rerun_20261217": {
+    "source": "runs/npc-profile-timing/samples.json, server.actors records (read-only saved run)",
+    "method": "per moving id2/id3 sample: v = hypot(velocity); v_model = (sx*vx^2 + sy*vy^2)/v^2 from entry.floats; count abs(v - v_model) < 0.01",
+    "result": "1006/1006, max diff 4.74e-7",
+    "tick_buckets": "id2: 708 at tick 68, 44 at tick 44; id3: 231 at 68, 23 at 44",
+    "the_44ms_samples": "all 67 (44+23): action 4, animation 255, entry word0 85 (so 44 != S + word0 - 17 = 68), nonzero stored velocity, and float_position delta (0, 0) against the previous sample while the tick_clock advanced by 44- and 68-multiples (observed deltas 68/88/112/132/156, i.e. 44 and 68 quanta). They are the animation-255 transition: the velocity field is a stored value there, not proof of an executed moving tick",
+    "boundary": "the 44 ms rescale itself is not decoded (the static 2/3 rescale at 14021c21 does not yield 44 from 68); the tick scheduler semantics stay open"
   },
   "measured_profiles": {
     "identity": "id1 hero 'Cergx', id2 'Земфира' L0.P1044_Zemfira, id3 'Илон' L0.M14_Ghost_Guard (client registry join, server actor+4 == entity id)",
