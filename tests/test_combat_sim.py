@@ -2050,6 +2050,123 @@ class ResolverOrdinaryLoopTest(unittest.TestCase):
                                                      'no-ap')])
         self.assertEqual(sk['state']['positions']['ilon'], self.START)
 
+    def test_per_participant_profiles_are_independent(self):
+        shared = dict(self.APPROACH, source='test-a')
+        other = {'profile_xy_step': (1.0, 1.0), 'walk_tick_ms': 99,
+                 'source': 'test-b'}
+        base = dict(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25})
+        alone = skirmish_end_turn(self._sk(
+            npc_approach={'ilon': shared}, **base))
+        first = self._approaches(alone)[0]
+        self.assertEqual(first['profile_source'], 'test-a')
+        # Another participant's entry never changes Ilon's walk.
+        mixed = skirmish_end_turn(self._sk(
+            npc_approach={'ilon': dict(shared), 'zem': dict(other)}, **base))
+        second = self._approaches(mixed)[0]
+        self.assertEqual(second['profile_source'], 'test-a')
+        self.assertEqual((second['ticks'], second['to'], second['path']),
+                         (first['ticks'], first['to'], first['path']))
+        # No entry for the moving actor: no executor, the decision only.
+        absent = skirmish_end_turn(self._sk(
+            npc_approach={'zem': dict(other)}, **base))
+        self.assertEqual([(e['via'], e.get('outcome')) for e in absent],
+                         [('resolver', 'move-only')])
+        # An incomplete entry is not an executor either.
+        broken = skirmish_end_turn(self._sk(
+            npc_approach={'ilon': {'profile_xy_step': (4.0, 3.0)}}, **base))
+        self.assertEqual([(e['via'], e.get('outcome')) for e in broken],
+                         [('resolver', 'move-only')])
+
+    def test_two_sessions_with_different_profiles_do_not_leak(self):
+        base = dict(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25})
+        slow = skirmish_end_turn(self._sk(
+            npc_approach={'ilon': {'profile_xy_step': (1.0, 1.0),
+                                   'walk_tick_ms': 53}}, **base))
+        fast = skirmish_end_turn(self._sk(
+            npc_approach=dict(self.APPROACH), **base))
+        self.assertGreater(self._approaches(slow)[0]['ticks'],
+                           self._approaches(fast)[0]['ticks'])
+
+    # Measured native profiles (runs/npc-profile-timing, 2026-12-17,
+    # read-only): the action table entry selected while walking
+    # (+0x5f4 index) for the RL_5 slot1 actors. Tick = entry word0 - 17
+    # with the tick setting S = 0.
+    MEASURED = {
+        'ilon': {'profile_xy_step': (6.0, 4.0), 'walk_tick_ms': 68,
+                 'source': 'rl5-slot1-id3-action-table-20261217'},
+        'zem': {'profile_xy_step': (4.0, 3.0), 'walk_tick_ms': 68,
+                'source': 'rl5-slot1-id2-action-table-20261217'},
+        'hero': {'profile_xy_step': (5.833333492279053, 5.0),
+                 'walk_tick_ms': 53,
+                 'source': 'rl5-slot1-id1-action-table-20261217'},
+    }
+
+    def test_measured_npc_profile_reaches_the_walker(self):
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      npc_approach={'ilon': dict(self.MEASURED['ilon'])})
+        events = skirmish_end_turn(sk)
+        approach = self._approaches(events)[0]
+        walker = sk['npc_movement']['ilon']
+        self.assertEqual(approach['profile_source'],
+                         'rl5-slot1-id3-action-table-20261217')
+        self.assertEqual(walker.profile_xy_step, (6.0, 4.0))
+        self.assertEqual(walker.walk_tick_ms, 68)
+        # The measured profile drives the walk: the same route and tick
+        # count publish a different fractional world than the test profile.
+        measured = self._sk(
+            weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+            npc_approach={'ilon': dict(self.MEASURED['ilon'], max_ticks=5)})
+        other = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                         npc_approach=dict(self.APPROACH, max_ticks=5))
+        skirmish_end_turn(measured)
+        skirmish_end_turn(other)
+        self.assertNotEqual(measured['npc_movement']['ilon'].float_world,
+                            other['npc_movement']['ilon'].float_world)
+
+    def test_measured_profiles_of_two_participants_are_independent(self):
+        profiles = {'ilon': dict(self.MEASURED['ilon']),
+                    'zem': dict(self.MEASURED['zem'])}
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      npc_approach=profiles)
+        skirmish_end_turn(sk)
+        self.assertEqual(sk['npc_movement']['ilon'].profile_xy_step,
+                         (6.0, 4.0))
+        # No hero substitution: the hero's measured entry never feeds Ilon.
+        self.assertNotEqual(sk['npc_movement']['ilon'].profile_xy_step,
+                            tuple(self.MEASURED['hero']['profile_xy_step']))
+
+    def test_three_turns_both_limits_remainder_reset_and_no_hanging_route(self):
+        from replay.combat_sim import install_targeting
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      turn_ap={'ilon': 20},
+                      npc_approach={'ilon': dict(self.MEASURED['ilon'])})
+        spec = install_targeting(sk, 'ilon')
+        orig = spec['build']
+        picks = []
+
+        def build():
+            picks.append(tuple(sk['state']['positions'].get('hero')))
+            return orig()
+        spec['build'] = build
+        last_ticks = []
+        for cap, cell in ((512, (63, 79)), (14, (60, 79)), (1, (58, 84))):
+            sk['npc_approach']['ilon']['max_ticks'] = cap
+            sk['state']['positions']['hero'] = cell
+            events = skirmish_end_turn(sk)
+            walker = sk['npc_movement']['ilon']
+            last_ticks.append(walker.last_tick)
+            approaches = self._approaches(events)
+            self.assertTrue(approaches, cap)
+            self.assertEqual(approaches[0]['acc_before'], 0)  # turn boundary
+            self.assertFalse(walker.moving)          # no hanging route
+            self.assertEqual(walker.route, ())
+            self.assertEqual(walker.ap,
+                             sk['state']['pools']['ilon'][1])  # pool wins
+            self.assertEqual(sk['current'], 'hero')
+        self.assertEqual(sk['round'], 4)
+        self.assertEqual(last_ticks, sorted(set(last_ticks)))  # monotonic
+        self.assertGreaterEqual(len(picks), 2)  # the picker re-ran
+
     def test_two_fights_share_the_snapshot_without_mutation(self):
         before = dict(self.world.occupancy)
         ignored = self.world.ignored_entity_id

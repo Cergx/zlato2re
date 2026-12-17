@@ -1,0 +1,59 @@
+{
+  "title": "Native NPC walk profile source: actor action table (template+0x190), entry index +0x5f4, tick = setting + entry word0 - 17; measured RL_5 profiles for Ilon (6,4)@68 and Zemfira (4,3)@68 wired per participant",
+  "date": "2026-12-17",
+  "base_commit": "ad05f86ed0",
+  "sources": "runs/npc-profile-timing/samples.json (one bounded read-only control: slot1 RL_5 load, 1228 samples of the server entity registry; the ground-input gate timed out, so no hero command was sent - irrelevant to the NPC reads); runs/npc-profile-timing/predictions.json (registered before the run); evidence/native-server-full-disassembly-20260916.txt (1400b5e8, 1401fef8, 1401ff28, 1401ff50, 140200d0, 14020444, 1402085c, 140209d4, 14021060, 14021754, 14021c21, 14028d77/14028f37/14033512); tools/pe_map search of Server.dll/Client.dll/GoldenLand.exe for the profile floats",
+  "existing_data_attribution": {
+    "runs/movement-slot1-timing/samples.json": "the CONTROLLED actor only (entity 1, the hero): idle entry (0,0) tick 71, walk entry (5.833333492279053, 5.0) tick 53 - not an NPC reference",
+    "evidence/product-iteration-1136.json": "the same controlled actor in flight (profile (5.833333492279053, 5.0))",
+    "evidence/scenarios/slot1-rl5-movement.json": "the hero's GroundMovement scenario (initial world = cell centre, profile and ticks)",
+    "evidence/combat-move-ap-20261216.json": "hero combat AP/accumulator statics; no NPC profile"
+  },
+  "offline_derivation": {
+    "binaries": "the walk floats 5.833333492279053 do not occur in Server.dll, Client.dll or GoldenLand.exe (byte search); the tables are runtime-built heap arrays",
+    "resources_save": "the table lives in the actor's template record (+0x170 := record+0x190 at 14020ef9) built at load; no shipped artifact or save contains it, so no offline value is claimed",
+    "conclusion": "saved data insufficient -> pre-registered discriminating predictions, then one bounded live control"
+  },
+  "static_chain": {
+    "template_link": "FUN_14020ee8: actor+0x170 = record+0x190 (the action entry table), actor+0x174 = record+0x214, actor+0x178 = *(actor+0x5e0)+0x210 (table count)",
+    "entry_selection": "FUN_140200d0: entry = table[action arg]; action == 0xff -> table[DAT_14079108] (140200f5, 140201d8); actor+0x16c = entry (140200f8/140201e1); actor+0x5ac = entry[+2]; actor+0x55c = *(DAT_1407fb90+0x8c) + entry[+0] - 0x11 (14020106-14020123)",
+    "action_fields": "actor+0x5f4 = the action arg (14020172); actor+0x168 = the same arg only when changed, with the frame reset (14020002-1402001b); the animation state machine also writes +0x168 (14021ca6..14022199)",
+    "tick_consumer": "FUN_14021060: if *(DAT_14088e1c) - actor+0x630 <= actor+0x55c return; actor+0x630 += actor+0x55c; dispatch on +0x168 (0xf ends) and +0x5f4; a 2/3 rescale of +0x55c exists in a transition path (14021c21, magic 0xAAAAAAAB)",
+    "tick_reading": "FUN_14020444: profile = actor+0x16c (14020596); x uses entry+8, y uses entry+0xc (140205b2/140205b5). FUN_1401fef8 stores the velocity (+0x584/+0x588) and its length +0x158 = sqrt(vx^2+vy^2); +0x618 = TRUNC(+0x158) (fistpll with RC=truncate at 14020779-1402079b) when the world query at DAT_14088dc4 vtable+0x14 is nonzero",
+    "forecast_profile": "FUN_14021754 returns 0 immediately when actor+0x168 == 4 (140217e9); otherwise it uses table[DAT_14079108] (1402191e-14021950), i.e. the actor's own table at the GLOBAL action index 5 (DAT_14079108 is written as 4 at 14028d77 and 5 at 14028f37/14033512) - the same walk entry, not the actor's own +0x168",
+    "step_change_conditions": "the profile is re-selected by the action setter on every action change (walk, idle, turn states drive it); the exact per-state action-id transitions and the turn-phase tick rescale are not decoded (boundary)"
+  },
+  "predictions_registered_then_outcome": {
+    "P_selfcheck": "CONFIRMED for idle (hero action 0 -> unique index 0, tick 71 = 88 - 17) and for the retained walk sample (index 5, tick 53 = 70 - 17); no walk was captured this run",
+    "P_selection": "REFUTED as written: the index is actor+0x5f4, not +0x168 (every sample: active entry == table[+0x5f4], 0xff -> index 5 = table[DAT_14079108])",
+    "P_tick_formula": "CONFIRMED in the steady state (S = 0: hero idle 71, NPC idle 68, walk 68/53); the 0xff transition samples show tick 44, unexplained by the formula (a rescale path)",
+    "H_hero_substitution": "REFUTED: three distinct table pointers (hero 0x3c96a50, zem 0x10534cb0, Ilon 0x10501858) and distinct entries",
+    "P_template_independence": "CONFIRMED",
+    "P_walk_entry_nonzero": "CONFIRMED",
+    "P_speed_from_floats": "CONFIRMED for the port's weighting (speed = sx*wx + sy*wy; v = sqrt(w)*speed): over 1006 moving samples 412 match within 0.01 and 70 exactly, versus 2 / 0 for the alternative v = sqrt(w)*s; mismatches are samples whose current segment target is an intermediate path cell, not the final destination",
+    "P_axes": "CONFIRMED: x uses entry+8, y uses entry+0xc (same as segment_step)",
+    "P_tick_period": "CONFIRMED: +0x630 advances by +0x55c per tick; consecutive position deltas are integer multiples of the per-tick velocity (68 ms tick vs 0.1 s samples)",
+    "P_forecast_profile": "CONFIRMED statically"
+  },
+  "measured_profiles": {
+    "identity": "id1 hero 'Cergx', id2 'Земфира' L0.P1044_Zemfira, id3 'Илон' L0.M14_Ghost_Guard (client registry join, server actor+4 == entity id)",
+    "tick_setting_S": 0,
+    "id3_ilon": {"walk_entry": "index 5 (unique pointer 0x108bedf8)", "profile_xy_step": [6.0, 4.0], "entry_word0": 85, "tick_ms": 68, "observed_moving_samples": 254},
+    "id2_zemfira": {"walk_entry": "indices 4 and 5 share one pointer 0x105346b8", "profile_xy_step": [4.0, 3.0], "entry_word0": 85, "tick_ms": 68, "observed_moving_samples": 752},
+    "id1_hero": {"walk_entry": "index 5 (0x103f9030)", "profile_xy_step": [5.833333492279053, 5.0], "entry_word0": 70, "tick_ms": 53}
+  },
+  "port": {
+    "wiring": "sk['npc_approach'] is either one explicit shared test profile (kept compatible) or a per-participant map {actor: {profile_xy_step, walk_tick_ms[, idle_tick_ms, max_ticks, source]}}; a participant without a complete entry has no executor and the turn stops at the decision",
+    "adapter": "the 'source' string travels into the approach event ('profile_source'); no global constant is keyed on an actor name, slot or key and no profile is substituted from another actor",
+    "synchronous_cycle": "the skirmish loop ticks synchronously: tick_ms orders steps, it is not wall-clock real time"
+  },
+  "tests": "tests/test_combat_sim.py 123 OK (measured profile reaches the walker with its source; two participants independent; no hero substitution; three turns with caps 512/14/1: remainder reset only at turn boundaries, monotonic clock, no hanging route, pool is the AP source of truth, picker re-ran); tests/test_ground_movement.py, target_selection, ai_arm, skirmish_viewer_path green",
+  "repro": "python tests/test_combat_sim.py ResolverOrdinaryLoopTest.test_measured_npc_profile_reaches_the_walker ResolverOrdinaryLoopTest.test_three_turns_both_limits_remainder_reset_and_no_hanging_route",
+  "boundaries": [
+    "one live control only (the second was not needed): no hero walk was re-observed this run; its profile is from the retained timing run",
+    "the exact action-state machine (walk/idle/turn transitions) and the 0xff transition tick rescale are not decoded",
+    "the profile table is runtime state: a different save or NPC needs its own read; nothing is extracted from an arbitrary save",
+    "the measured profiles are scene-limited (RL_5 slot1) and declared by source, not global defaults",
+    "the port's +0x618 cost uses round-half-away while the binary truncates (reported, unchanged; it affects the hero path too and is a separate decision)"
+  ]
+}
