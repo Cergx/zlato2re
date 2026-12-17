@@ -39,6 +39,15 @@ class TribeChunkTest(unittest.TestCase):
         self.assertEqual(write_tribe_chunk(parsed['names'],
                                            parsed['matrix']), chunk)
 
+    def test_slot1_hero_is_a_stored_zero_group(self):
+        # the 'hero' row exists with group 0: a successful lookup returns
+        # a stored 0, the same value a miss leaves because FUN_140162e4
+        # discards the 14007b74 success flag. 0 alone is not proof of a
+        # hit; the name's presence is.
+        parsed = read_tribe_chunk(tribe_chunk(1))
+        self.assertEqual([aux for aux, name in parsed['names']
+                          if name == b'hero'], [0])
+
     def test_synthetic_and_refusals(self):
         blob = write_tribe_chunk([(7, b'ab'), (9, b'cde')], b'\x01\x02\x03\x04')
         parsed = read_tribe_chunk(blob)

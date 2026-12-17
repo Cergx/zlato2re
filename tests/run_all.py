@@ -287,7 +287,7 @@ FLOORS = {
     'test_hero_card.py': 15,
     'test_persons_template.py': 3,
     'test_skirmish_viewer_path.py': 7,  # viewer skirmish path
-    'test_combat_sim.py': 75,  # +1 LOS gate (2026-12-15); TurnOrderTest: priority f32/modifier arithmetic, save blocks, ties, refusal, start, dead skip; TargetSelectionTurnTest
+    'test_combat_sim.py': 78,  # +1 LOS gate (2026-12-15); TurnOrderTest: priority f32/modifier arithmetic, save blocks, ties, refusal, start, dead skip; TargetSelectionTurnTest
     'test_target_selection.py': 8,  # FUN_1401ab74 picker: filters, score, grid, ties, capacity
     'test_magic_entries.py': 26,  # +1 immunity getter-fed wire test; +1 gods_ice_blood buff row (brick_wall retargeted); +1 pre-roll resisted; +1 effect-records join; +1 cold float time_scale
     'test_ai_arm.py': 41,  # +1 matrix_gate FUN_140197c8 (2026-12-15); +1 acquire_blocker
@@ -328,7 +328,7 @@ FLOORS = {
     'test_recipes.py': 5,
     'test_scenario_demo.py': 9,
     'test_diary_blocks.py': 12,  # +2 native framing roundtrip/refusal tests
-    'test_tribe_chunk.py': 3,
+    'test_tribe_chunk.py': 4,
     'test_hstry_chunk.py': 3,
     'test_hero_chunk.py': 3,
     'test_world_chunks.py': 2,

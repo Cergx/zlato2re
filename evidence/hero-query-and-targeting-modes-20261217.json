@@ -9,7 +9,31 @@
   "lookup": "14007334: hash(name) -> bucket this+0xc[index], walk chain comparing bytes, next at record+8; returns the record or null",
   "return_values": "-1 only when the query is SKIPPED (+0xf28 == -1 and +0x654 == 0, 1401ab8d/1401ae76); a missing row leaves the zeroed out (0), indistinguishable from a stored 0 because the success flag is discarded",
   "value_kind": "not a registry key by type: the same query result is stored at actor+0x150c (1401e632-1401e64b) and used as a matrix index. +0x150c is a group/owner id from this dictionary; the literal 'hero' only names the row looked up",
-  "fill": "the dictionary is filled outside the sites read here (no insert site identified yet) - boundary"
+  "fill": "the dictionary is filled outside the sites read here (no insert site identified yet) - boundary",
+  "fill_source_20261217": {
+   "answer": "the dictionary is the BT_TRIBE relation store: name -> aux group id, plus the group x group byte matrix rows. It is loaded from the save's BT_TRIBE chunk (the same chunk replay.tribe_chunk parses) and then adjusted by relation defaults.",
+   "vtable_0x1408d958": {
+    "+0x18": "14007a6c next name/value iterator (used by the writer and dumps)",
+    "+0x1c": "14007c70 insert -> 140074f8(name, value): stores value at record+4, key copied by strlen; the pair array at this+0x1c is sorted by value, buckets at this+0xc",
+    "+0x28": "14007b18 name copy helper",
+    "+0x2c": "14007b74 lookup -> 14007334(name): writes record+4 and returns 1 on hit; returns 0 and leaves the out untouched on a miss",
+    "+0x30": "14007ca8 lookup returning the value only (0 when absent)"
+   },
+   "wrapper": "140162e4 zeroes the out, calls +0x2c and returns the out; the 1/0 success flag is discarded, so a miss and a stored 0 read the same",
+   "load_sites": {
+    "binary": "140168e4, called at 14032498 with a stream built from the tag string 'BT_TRIBE' (0x1408ff88): clears via 140167c4, width = stream count, then per name reads the u32 aux (1400129c) and the name buffer (14001214) and inserts name -> aux through vtable +0x1c in a loop; allocates width rows and reads width*width matrix bytes (14001324)",
+    "text": "14016828, called at 14031d64 with the same tag: clears, reads lines through vtable +0x18 and inserts name/value pairs through +0x1c",
+    "defaults": "140387xx: rows of L2_zemfira, aub, nazgul, L2_Ghost, fatima, archit, mad_miner, soni set to 2 off-diagonal; random_good row 2, random_evil row 1; then single cells through 140162b0 from the runtime globals 0x14089740/0x14089748/0x14089750 (not file-backed)"
+   },
+   "save_join": "pinned variant-zem-str.sav (632f93a7...): BT_TRIBE has 234 names; 'hero' appears once with aux 0, L2_zemfira 219, L2_Ghost 21. The live dictionary width is 234 and the live grid rows 0/219/21 equal the save matrix rows 0/219/21 over the sampled 64 columns, so the live store is this chunk.",
+   "three_cases": {
+    "query_skipped": "FUN_1401ab74 with this+0xf28 == -1 and this+0x654 == 0: eax stays -1, the matrix call at 1401acac is skipped and base stays the entry f0",
+    "no_record": "14007334 returns null -> 14007b74 returns 0 and the out stays 0 -> the caller reads 0",
+    "stored_zero": "14007334 finds 'hero' -> 14007b74 writes record+4 = 0 and returns 1 -> the caller reads 0",
+    "consequence": "the picker cannot tell no_record from stored_zero because the flag is dropped; BT_TRIBE shows 'hero' exists with value 0, so 0 here is the stored-zero case, but the value alone is not proof"
+   },
+   "boundary": "the loader indexes matrix rows by name insertion order while consumers index by +0x150c (the aux); the two coincide only if the chunk's name order is aux order, and the canonical saves are not (slot1 names[0] has aux 16). The sampled rows are direct index reads so they are unaffected, but row-to-name alignment stays unresolved."
+  }
  },
  "matrix": {
   "FUN_14016998": "2D table on [0x14089fc0]: width this+0x20, row pointers this+0x24; index a = first arg, b = second; UNSIGNED compare (jae) of both against width -> returns 2 when out of range (140169c0); in-range returns movsbl of row[a][b] (signed byte)",
@@ -74,8 +98,18 @@
  },
  "tests": "tests/test_combat_sim.py 75 OK (ReplayTargetingTest: keys independent of turn order, missing inputs refuse, relations feed the grid, run43b negative control, synthetic positive control)",
  "repro": "python tests/test_combat_sim.py",
- "first_gap": "the FUN_1401ab74 return itself (no-call vs null): read 0x14089fa0/0x14089fa0 and the caller state at the moment of a tick with +0x2658 > 0, or watch the picker entry; the dictionary fill sites also remain unidentified",
- "status": "PARTIAL: query semantics, return-value distinctions, matrix bounds, the applied cells for the live state and the port modes established; the picker return and the dictionary fill are not yet observed",
+ "first_gap": "a tick that reaches the picker: FUN_1401c0f8 called with world+0x605c != 0, +0x2988 == +0x298c and +0x2658 != 0, to capture FUN_1401ab74 returning null or an actor; the scratch count is not a substitute",
+ "status": "PARTIAL: query semantics, the BT_TRIBE fill source, return-value distinctions, matrix bounds, the applied cells and the port modes established; the picker was armed live and NOT called (first failed condition world+0x605c == 0), so a null or actor return is still unobserved",
+ "live_20261217_picker_call": {
+  "harness": "HWBP probe runs/picker-call-20261217/probe_picker_hwbp.py on the disposable runtime; pinned variant-zem-str.sav (632f93a7...) staged into work slot1 after launch; slot1 loaded through the picker; input through automation.game_command; no code byte modified",
+  "controls": "pure attach/detach and a never-executed INT3 point left the guest alive. A hot INT3 point instead made the guest exit cleanly with no exception event (event_codes exit_thread 19, exit_process 1), so the observation moved to hardware breakpoints",
+  "tick_runs": "hwbp-hits1.json: tick_entry FUN_1401c0f8 hit 896 times and list_builder FUN_14037048 897 times in 15 s; the guest stayed alive",
+  "call_gate": "hwbp-gates.json: 1401c10e hit 694 times with EAX = 0 every time. World vtable slot +0x14 is 1405d1bc = 'mov eax,[ecx+0x605c]; ret', i.e. gate_605c; it was 0, so 1401c110 jumped to 1401c1fe. FUN_140257f0 (1401c11c) and the picker (1401ab74) got zero hits",
+  "first_failed_condition": "world+0x605c == 0 at 1401c10b-1401c110 (the same gate sampled as 0 in the run44 final window; run44's timeline saw it in {0,1})",
+  "later_phase": "after Space set gate_605c = 1, a 10 s window had list_builder 591 hits but tick_entry 0: FUN_1401c0f8 was not called at all, so the picker was still unreachable. The caller gates at 1401b60b-1401b634 were not read live (1401618c is a call), so the first failed caller condition there is not named",
+  "not_observed": "no picker call at all, hence neither a null nor a chosen actor return; 0x14089fa0 is not used as the result",
+  "artifacts": "runs/picker-call-20261217/"
+ },
  "link_20261217_run44": {
   "run": "runs/native-l13-diff-20261216/live-run44-link (read-only RPM; sampler sampling43.txt, driver drive43.py, cleanup ok)",
   "dictionary": {
@@ -126,6 +160,33 @@
    "if_a_gate_fails": "no call at all; zero hits; the rejection never happens because no selection runs",
    "not_predicted": "a non-null choice - no entry can pass the base gate in this state"
   },
-  "distinguishing_signal": "hit count at 1401ab74 (0 vs >0) plus the scratch count inside the call; the sampled +0x2988/+0x298c and the FUN_140257f0 internals (world+0x1cf8/+0x1cfc, [0x14088de8]+0x2cc) were not read"
+  "distinguishing_signal": "hit count at 1401ab74 (0 vs >0) plus the scratch count inside the call; the sampled +0x2988/+0x298c and the FUN_140257f0 internals (world+0x1cf8/+0x1cfc, [0x14088de8]+0x2cc) were not read",
+  "addendum_20261217": {
+   "why": "conditions verified against the run44 artifacts before any new call observation; the original prediction text above is kept unchanged",
+   "supersedes": "the single-cell summary in link_20261217_run44.applied_cells: the checked cell of an entry is grid[entry candidate +0x150c][hero query], and the key1 cell is 3, not 2",
+   "inputs_verified": {
+    "pinned_slot1_install": "variant-zem-str.sav, sha256 632f93a7dca66960a4e3bd1e9ddc4ca80668dba75897118c199ac7f960e7f1eb",
+    "zemfira_life": 50,
+    "zemfira_initiative": "the queue entry for key 2 is [2,24,0] - the 24; the other entries are [1,63,0] and [3,28,0] (queue field meanings beyond the key are not bound)",
+    "gate_605c": "0 at l13diff27_after; during the active window the registry timeline saw gate_605c in {0,1} and queue counts {0,3}, so the final 0 is not the active-phase value",
+    "list_state_during_active_phase": "unknown - the hate list and matrix were read only after the poll thread stopped and l13diff27_after was saved"
+   },
+   "applied_cells_for_query_0": {
+    "formula": "grid[entry candidate +0x150c][hero query]",
+    "actor2": "key1 -> 3, key3 -> 2",
+    "actor3": "key1 -> 3, key2 -> 2",
+    "source": "cells row 0 col 0 = 3; row 0x15 (21) col 0 = 2; row 0xdb (219) col 0 = 2; entries actor2 [1,1,12,2],[3,1,21,2], actor3 [1,1,10,2],[2,1,21,2]",
+    "consequence": "all four entries are cut off by the base >= 2 gate, but not all bases are 2: the key1 entries get 3",
+    "limit": "only the first 64 of 234 columns per row were read; a cell past column 63 is unknown"
+   },
+   "query_value_0_split": {
+    "observed": "hero +0x150c = 0",
+    "hypothesis_only": "the FUN_140162e4 lookup of the literal 'hero' returns 0; not observed in the run",
+    "why_not_proof": "140162e4 zeroes the out and discards the success flag of 14007b74, so a missing row also reads 0; the pinned save's BT_TRIBE stores hero with aux 0, so a successful lookup returns a stored 0"
+   },
+   "call_condition_refined": "FUN_1401c0f8 reaches the 1401c1a3 call only after the 1401b634 caller gates (1401618c(owner,key) != 0, +0x648 == 0, +0x2674 == 0, [0x1407fb14]+0x8c != 0), then vslot+0x14 != 0 (1401c10b), FUN_140257f0 != 0 (1401c11c), no early return from the +0x6c0 chase branch (1401c129-1401c185), +0x2988 == +0x298c (1401c18c) and +0x2658 != 0 (1401c19d)",
+   "prediction_restated": "CALL + NULL is predicted only if every listed gate holds at a tick; otherwise no call. A per-frame call is NOT promised; +0x2988/+0x298c and the branch outcomes are still unread.",
+   "scratch_count_is_not_the_result": "after the sort the picker stores count-1 at 0x14089fa0 (1401ae60-1401ae67), so a single winner also leaves 0; only EAX at 1401c1a8 separates no-call, null and a chosen actor"
+  }
  }
 }

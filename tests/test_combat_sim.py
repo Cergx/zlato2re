@@ -1248,6 +1248,98 @@ class ReplayTargetingTest(unittest.TestCase):
         self.assertEqual(events[0]['src'], 'ilon')
         self.assertEqual(events[0]['tgt'], 'hero')
 
+    # run44 (live-run44-link, 2026-12-17): hero group 0, key2 (Zemfira)
+    # 219, key3 (Ilon) 21; the first 64 columns of the sampled grid rows.
+    RUN44_ROWS = {
+        0: (3, 2, 2, 2, 2, 2, 2, 0, 2, 0, 2, 2, 2, 0, 2, 0, 2, 2, 2, 2, 2,
+            2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+            2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+            2),
+        21: (2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+             2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+             2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+             2, 2, 2),
+        219: (2,) * 64,
+    }
+    RUN44_RELATIONS = {'hero': 0, 'zem': 219, 'ilon': 21}
+    RUN44_NAMES = {1: 'hero', 2: 'zem', 3: 'ilon'}
+    RUN44_ENTRIES = {
+        'zem': [HateEntry(1, f3=1, f2=12, f0=2),
+                HateEntry(3, f3=1, f2=21, f0=2)],
+        'ilon': [HateEntry(1, f3=1, f2=10, f0=2),
+                 HateEntry(2, f3=1, f2=21, f0=2)],
+    }
+
+    def _run44_resolve(self, key):
+        name = self.RUN44_NAMES[key]
+        return TargetRecord(key, name, flags_14=2, field_150=0,
+                            field_14fc=10,
+                            field_150c=self.RUN44_RELATIONS[name])
+
+    def test_run44_linked_entries_are_all_rejected(self):
+        # The applied cell is grid[entry candidate +0x150c][hero query]:
+        # for actor2 key1 -> grid[0][0] = 3 and key3 -> grid[21][0] = 2;
+        # for actor3 key1 -> 3 and key2 -> grid[219][0] = 2. Every entry
+        # fails the base >= 2 gate, but not all bases are 2 (key1's is 3).
+        for actor, entries in self.RUN44_ENTRIES.items():
+            calls = []
+
+            def grid(a, b, calls=calls):
+                calls.append((a, b))
+                return self.RUN44_ROWS[a][b]
+
+            sel = select_target(entries,
+                                TargetContext(hero_key=0, grid_score=grid),
+                                self._run44_resolve)
+            expected = [(0, 0)] + ([(21, 0)] if actor == 'zem'
+                                  else [(219, 0)])
+            self.assertEqual(calls, expected)
+            self.assertEqual([self.RUN44_ROWS[a][b] for a, b in calls],
+                             [3, 2])
+            self.assertEqual(sel.status, 'no-valid-target')
+            self.assertEqual(sel.rejected, ((1, 'score'),) + (
+                (3 if actor == 'zem' else 2, 'score'),))
+            self.assertEqual(sel.scored, ())
+
+    def test_run44_replay_mode_reaches_no_attack(self):
+        sk = new_skirmish(include_zem=True,
+                          turn_order=('zem', 'hero', 'ilon'), current='zem',
+                          pools={'zem': [0, 40]}, weapon_cost={'zem': 15})
+        st = sk['state']
+        install_targeting(
+            sk, 'zem', mode='replay', relations=dict(self.RUN44_RELATIONS),
+            entries=self.RUN44_ENTRIES['zem'],
+            context=TargetContext(
+                hero_key=0,
+                grid_score=lambda a, b: self.RUN44_ROWS[a][b]))
+        rng_before = sk['rng'].getstate()
+        events = skirmish_start(sk)
+        self.assertFalse([e for e in events if e.get('src') == 'zem'])
+        self.assertEqual(sk['rng'].getstate(), rng_before)
+        self.assertEqual(st['pools']['zem'][1], 40)
+
+    def test_skipped_query_and_zero_cell_are_different_inputs(self):
+        # hero_key == -1 models the native query SKIP (base stays f0);
+        # hero_key == 0 with a zero cell models a successful lookup of a
+        # stored 0 (the cell is applied and can admit). A miss would also
+        # read 0: the native wrapper discards the lookup flag, so the
+        # zero alone is not proof of a hit.
+        entries = [HateEntry(1, f3=0, f2=0, f0=2)]
+        rec = TargetRecord(1, 'hero', flags_14=2, field_14fc=10,
+                           field_150c=0)
+        skipped = select_target(entries, TargetContext(hero_key=-1),
+                                lambda key: rec)
+        self.assertEqual(skipped.status, 'no-valid-target')
+        # one admitted candidate is 'chosen' although the native scratch
+        # count is 0 afterwards: the picker pops the winner, so the count
+        # never stands in for the result
+        zero = select_target(entries,
+                             TargetContext(hero_key=0,
+                                           grid_score=lambda a, b: 0),
+                             lambda key: rec)
+        self.assertEqual(zero.status, 'chosen')
+        self.assertEqual(zero.chosen_key, 1)
+
 
 if __name__ == '__main__':
     unittest.main()
