@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C594-to-RE-C595",
+  "decision": "close_superseded",
+  "closed_cycle": "RE-C594",
+  "closed_cycle_outcome": "superseded",
+  "disposition": "superseded-before-iteration",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_counted_iterations": 0,
+  "closed_cycle_final_interval": [],
+  "closed_cycle_iteration_range": null,
+  "closed_cycle_consumed_game_sessions": 0,
+  "closed_cycle_consumed_launch_attempts": 0,
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "review_path": "reviews/review-RE-C594.md",
+  "review_sha256": "b3119db7fc7ff9dd347e4517ef68d0b7821ebb943219345c756272545a73ec35",
+  "closure_path": "reviews/archive/RE-C594/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C594/task-plan-r1.md",
+      "sha256": "f2c84d462b96dad16c19ed43289dc39622b57d4e1b7692fdb0b062afaa64e605"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C594/iteration-reports.md",
+      "sha256": "f95ea8138c94c08834fd553a6554500c417ba08ad051842e7f02385329e7b5ca"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C594/closure.json",
+      "sha256": "ef2b25641f1d934a6049f7359a204752cf1f39975120ca9cd4c0249cad410694"
+    }
+  ],
+  "pre_compaction": {
+    "global_plan_path": "reviews/archive/RE-C594/global-plan.md",
+    "global_plan_sha256": "a973dfd9a771c83f8eb0c7931850b9173a8992c290e9e15c1dcb7ef93ea20ed1",
+    "user_actions_path": "reviews/archive/RE-C594/user-actions.md",
+    "user_actions_sha256": "7571e62d6ee8f3bcf3f0ad76e31a0288525275b40016ff5be409ecde954e4445"
+  },
+  "next_cycle": "RE-C595",
+  "next_cycle_type": "offline investigation and conditional presentation integration",
+  "next_revision": 1,
+  "next_global_milestone": "G6",
+  "next_baseline_iteration": 2684,
+  "next_review_baseline": 2684,
+  "next_review_budget": 5,
+  "next_counted_iterations": 0,
+  "next_iteration": 2685,
+  "review_by_iteration": 2689,
+  "next_authorized_game_sessions": 0,
+  "next_game_sessions_max": 0,
+  "next_game_launch_allowed": false,
+  "next_game_launches_max": 0,
+  "operator_loop_command_required": true,
+  "night_window_hours": 9,
+  "card_source": "docs/NIGHT_QUEUE_2026-12-18.md",
+  "card_source_sha256": "938dc0f98565015765ddb3065a714dcd5080ae9bf46d7a1d26d54c2e77627a4e",
+  "next_plan_sha256": "d7baf637a5ac67ee625b1f9562f7d15c659f46e970fc9841039235ac30c2e159",
+  "global_plan_sha256": "f2c0e81f8281e2e46cf0969a05ce12533df5c984e16aa6520af409327279ea05",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "0804b0b3c785eef77179a37421a841b74be6d5818a620e034911b973157e0c7b",
+  "user_actions_sha256": "b22b79090d944e7ec4a6f3ef6a91097afeac49a8983ed8a38a6800de1f219f9e",
+  "reports_sha256": "54ba75a2cec92c16e429c0208c20db38ee68c9794c4b2dc7f6fc4d93c48e9976",
+  "reports_reset": true,
+  "project_complete": false,
+  "parent_required": "Ensure pending review for RE-C594, bind the verified dispatch, verify transition, align STATE and activate. No C594 reporter, no C593 redispatch. Do not begin on activation.",
+  "recommended_state_alignment": "Keep Iteration: 2684. Current NEXT: RE-C595 r1/G6 offline night queue, docs/NIGHT_QUEUE_2026-12-18.md. After separate operator /loop and ownership/workflow gates: N01 → N09 → N05 → N06/N08. First possible 2685, review by 2689 (N5, cycle max10). A negative does not satisfy a prerequisite. Stop at nine hours from first /loop launch, available-card exhaustion or STOP, whichever comes first. Zero game sessions and launches."
+}

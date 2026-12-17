@@ -1,3 +1,34 @@
+# 2026-12-18 — RE-C594 superseded before iteration; RE-C595 offline night queue
+
+RE-C594 r1/G3 was the administrative pause following C593. Both baselines
+2684, schema-only N1, zero authorized or consumed starts, no iteration
+range, failures, unfinished work, sessions, launches or carry-over. No
+C594 gameplay, admission, captured or PORT_ONLY change, parity, measured
+optimization, substantive result or reporter. C593 remains partial with
+its published result; neither its live route nor its reporting is reopened.
+The operator replaced the outcome, not the method of an active experiment.
+Review: `reviews/review-RE-C594.md`. Verbatim r1 plan and reports, closure
+and pre-compaction global plan and user actions: `reviews/archive/RE-C594/`.
+Transition: `reviews/transitions/RE-C594-to-RE-C595.json`.
+
+RE-C595 r1/G6 takes `docs/NIGHT_QUEUE_2026-12-18.md` as its card source:
+reproducible saved-hero appearance and reliable scene participants. Both
+baselines 2684; first possible 2685, mandatory review by 2689 (N5; ten
+unique starts maximum per cycle). Open N01 SEQ consumption, N09 worn
+profile selection, N05 containment exception, then N06/N08 geometry.
+Distinguish data from consumer semantics; a negative predecessor cannot
+admit a dependent claim. Prove layer order, base position and anchor before
+N15; require N15 and save-manifest controls N16a before changing the
+movement compositor at N17. Use independent N18–N21 when blocked. Neither
+a resource join nor an isolated image establishes playable integration.
+
+No start on activation: only the operator's separate OMP `/loop` after
+ownership and workflow gates. One window across reviews and queue successors:
+stop at nine hours from first `/loop` launch, exhausted available cards or
+STOP, whichever comes first. No game sessions or launches, desktop actions,
+legacy access or work outside the queue. Live confirmations remain deferred.
+All milestones remain partial; `project_complete:false`.
+
 # 2026-12-05 — RE-C593 closed partial; RE-C594 paused administrative handoff
 
 C593 r1/G3 consumed one unique start (2684, N1, canonical partial) and
