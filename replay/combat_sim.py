@@ -879,7 +879,7 @@ def _ai_turn(sk, actor, target) -> list:
                 break
             if outcome == 'move-only' or (
                     outcome == 'execute' and decision.get('approach')):
-                if sk.get('npc_approach') is None:
+                if _approach_config(sk, actor) is None:
                     # No NPC movement executor: the turn stops at the
                     # decision and the forecast is never debited.
                     break
@@ -959,6 +959,32 @@ def _actor_view(world, positions, actor):
     return world.isolated_view(actors, key)
 
 
+def _approach_config(sk, actor):
+    """The approach executor config for ONE participant, or None.
+
+    ``sk['npc_approach']`` is either one explicit shared test profile
+    (``{'profile_xy_step': (x, y), 'walk_tick_ms': ms, ...}``, the
+    original form) or a per-participant map ``{actor: profile}``. A
+    participant without a complete entry has no executor: the turn
+    stops at the decision. No profile is substituted from another
+    actor, and an optional ``source`` string is carried into the
+    approach event so a measured scene profile is declared by its
+    source.
+    """
+    raw = sk.get('npc_approach')
+    if not isinstance(raw, dict) or not raw:
+        return None
+    if 'profile_xy_step' in raw or 'walk_tick_ms' in raw:
+        config = raw
+    else:
+        config = raw.get(actor)
+    if not isinstance(config, dict):
+        return None
+    if config.get('profile_xy_step') is None or config.get('walk_tick_ms') is None:
+        return None
+    return config
+
+
 def _npc_approach(sk, actor, target) -> list:
     """One bounded NPC approach by ticks on the isolated actor view.
 
@@ -980,14 +1006,15 @@ def _npc_approach(sk, actor, target) -> list:
     from replay.ground_movement import ParticipantWalker
 
     st = sk['state']
-    config = sk['npc_approach']
+    config = _approach_config(sk, actor)
     positions = st.get('positions') or {}
     pools = st.get('pools') or {}
     start = tuple(positions[actor])
     target_cell = tuple(positions[target])
     weapon_range = (st.get('weapon_range') or {}).get(actor)
     event = {'round': sk['round'], 'src': actor, 'tgt': target,
-             'via': 'approach', 'from': start, 'range': weapon_range}
+             'via': 'approach', 'from': start, 'range': weapon_range,
+             'profile_source': config.get('source')}
     world = _actor_view(sk['route_world'], positions, actor)
     try:
         route = world.plan_approach_bounded(start, target_cell)
@@ -1093,7 +1120,7 @@ def _resolver_decision(sk, actor, target):
                 'path_state': 'range-missing',
                 'reason': 'connected resolver without a weapon range'}
     from replay.ground_routes import UnsupportedRoute
-    if sk.get('npc_approach') is not None:
+    if _approach_config(sk, actor) is not None:
         # The moving actor plans on its own isolated view: its footprint is
         # ignored, every other participant's current occupancy counts.
         world = _actor_view(world, positions, actor)
@@ -1112,7 +1139,7 @@ def _resolver_decision(sk, actor, target):
     def route_cost(cell):
         try:
             route = (world.plan_approach_bounded(actor_cell, cell)
-                     if sk.get('npc_approach') is not None
+                     if _approach_config(sk, actor) is not None
                      else world.plan_bounded(actor_cell, cell))
         except UnsupportedRoute:
             return None
