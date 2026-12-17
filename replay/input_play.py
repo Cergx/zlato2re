@@ -300,8 +300,12 @@ def _lightmap_base(scene):
 
 
 def compose(scene, player, sprite, scale=1, debug=False,
-            viewport_offset=None):
-    """Compose world actors and an optional port sprite, then crop the view."""
+            viewport_offset=None, extra_persons=()):
+    """Compose world actors and an optional port sprite, then crop the view.
+
+    `extra_persons` are already-decoded pixel-space sprites (feet anchor,
+    RGBA) joined into the same feet-Y draw order as the player.
+    """
     import io
     from PIL import Image, ImageDraw
     base = _lightmap_base(scene)
@@ -317,7 +321,8 @@ def compose(scene, player, sprite, scale=1, debug=False,
             raise ValueError('a player sprite is required when composing a player')
         player_record = {'_sprite': sprite, 'y': player.y, 'x': player.x,
                          '_is_player': True}
-    out = _composite_persons(base, scene, player=player_record, scale=scale)
+    out = _composite_persons(base, scene, player=player_record, scale=scale,
+                             extra_persons=extra_persons)
     out = out.convert('RGB')
     if scale and scale != 1:
         out = out.resize((out.width // scale, out.height // scale),
@@ -328,7 +333,7 @@ def compose(scene, player, sprite, scale=1, debug=False,
 
 
 def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
-                          target_markers=()):
+                          target_markers=(), participant_bodies=()):
     """Compose the observed terrain patch and independent controlled entity.
 
     `presentation`, when supplied, is the RL_5 resource-backed locomotion
@@ -341,11 +346,21 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
     this port does not draw as bodies. Each marker is drawn at its world
     position, so it follows the camera exactly like a ground click does. The
     marker is not a native sprite and claims no native hit geometry.
+
+    `participant_bodies` are static packaged frames ({'frame',
+    'world_position'}) for participants that DO have a resolved body: they
+    join the same feet-Y order as the hero, and their marker is omitted by
+    the caller so no actor is drawn twice.
     """
     from PIL import Image, ImageDraw
     if presentation is not None:
         sprite = presentation.frame()
-    world = compose(scene, movement.controlled, sprite, scale=1)
+    bodies = [{'_sprite': body['frame'], '_pixel_space': True,
+               'x': body['world_position'][0],
+               'y': body['world_position'][1]}
+              for body in participant_bodies]
+    world = compose(scene, movement.controlled, sprite, scale=1,
+                    extra_persons=bodies)
     draw = ImageDraw.Draw(world)
     for column, row in movement.supported_cells:
         x, y = column * 12, row * 9
@@ -419,7 +434,8 @@ def skirmish_markers(sk):
         return ()
     positions = (sk.get('state') or {}).get('positions') or {}
     return tuple(
-        {'world_position': (cell[0] * 12 + 6, cell[1] * 9 + 4),
+        {'actor': actor,
+         'world_position': (cell[0] * 12 + 6, cell[1] * 9 + 4),
          'hit_radius': 6, 'label': '%s marker (PORT_ONLY)' % actor}
         for actor, cell in positions.items()
         if actor != 'hero' and cell is not None)
@@ -874,6 +890,92 @@ def saved_participant_cells(saved):
         if len(matched) == 1:
             out[actor] = matched[0]
     return out
+
+
+_PARTICIPANT_BODIES_CACHE = []
+
+
+def _participant_body_cache(scripts_pak, persons_pak):
+    """Per-archive body resolution cache; holds the Pak references.
+
+    Pak identity is the key (the same convention as the sprite caches), and
+    the strong references keep ids from being recycled by a freed wrapper.
+    """
+    for entry in _PARTICIPANT_BODIES_CACHE:
+        if entry[0] is scripts_pak and entry[1] is persons_pak:
+            return entry[2]
+    entry = {'counts': None, 'bodies': {}}
+    if len(_PARTICIPANT_BODIES_CACHE) >= 2:
+        _PARTICIPANT_BODIES_CACHE.clear()
+    _PARTICIPANT_BODIES_CACHE.append((scripts_pak, persons_pak, entry))
+    return entry
+
+
+def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak):
+    """({'actor': body}, {'actor': refusal}) for the displayed battle.
+
+    Each participant joins its save child exactly as saved_participant_cells
+    does: the child's dynamic lit-name id resolves through
+    dynamiclitnames.sdb to the actor's label and exactly ONE placed child
+    matches. The child's placement name is the person id and that script
+    declares the appearance family. A body is produced only when the family
+    is declared by exactly ONE person script (the template cannot then be
+    confused with another bearer of the same resource) and the family ships
+    a standing sheet; every other participant keeps its explicit marker.
+    The body is a STATIC frame: no animation, shadow or equipment.
+    """
+    from combat_sim import AI_ACTOR_PERSON_LABELS
+    from participant_body import (ParticipantBodyError,
+                                  family_script_counts,
+                                  resolve_participant_body)
+    from person_labels import load_person_labels
+    if sk is None or persons_pak is None or scripts_pak is None:
+        return {}, {}
+    positions = (sk.get('state') or {}).get('positions') or {}
+    actors = [actor for actor in positions
+              if actor != 'hero' and positions[actor] is not None]
+    if not actors:
+        return {}, {}
+    children = saved.get('saved_children') or ()
+    labels = load_person_labels()
+    cache = _participant_body_cache(scripts_pak, persons_pak)
+    bodies, refusals = {}, {}
+    for actor in actors:
+        label = AI_ACTOR_PERSON_LABELS.get(actor)
+        matched = [child for child in children
+                   if labels.get(child.name_id) == label]
+        if len(matched) != 1:
+            refusals[actor] = ('no unique placed child for label %r'
+                               % label)
+            continue
+        person_id = matched[0].name
+        key = (actor, person_id)
+        if key not in cache['bodies']:
+            if cache['counts'] is None:
+                cache['counts'] = family_script_counts(scripts_pak)
+            try:
+                body = resolve_participant_body(
+                    actor, person_id, persons_pak, scripts_pak,
+                    cache['counts'])
+                cache['bodies'][key] = (body, None)
+            except ParticipantBodyError as exc:
+                cache['bodies'][key] = (None, str(exc))
+        body, reason = cache['bodies'][key]
+        if body is None:
+            refusals[actor] = reason
+            continue
+        column, row = positions[actor]
+        bodies[actor] = {
+            'actor': actor,
+            'frame': body.frame,
+            'world_position': (column * 12 + 6, row * 9 + 4),
+            'anchor': body.anchor,
+            'person_id': body.person_id,
+            'res_name': body.res_name,
+            'family': body.family,
+            'provenance': body.provenance(),
+        }
+    return bodies, refusals
 
 
 def _skirmish_scene_positions(saved, movement):
@@ -3214,15 +3316,23 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def compose_world_view():
         if movement is not None:
             sk = state.get('skirmish')
-            markers = list(skirmish_markers(sk))
+            bodies, body_refusals = skirmish_participant_bodies(
+                state, sk, persons_pak, scripts_pak)
+            state['participant_body_refusals'] = body_refusals
+            # A participant with a resolved body is drawn as that body, so
+            # its marker is omitted - no actor is drawn twice.
+            markers = [marker for marker in skirmish_markers(sk)
+                       if marker['actor'] not in bodies]
             if state['zemfira_target'] and sk is None:
                 # The companion-target marker belongs to the dialogue view:
                 # while a battle is displayed, its participants own the map
                 # (one marker per actor, no doubled labels).
                 markers.insert(0, state['zemfira_target'])
-            return compose_movement_view(scene, movement, sprite, scale,
-                                         presentation=entity_presentation,
-                                         target_markers=tuple(markers))
+            return compose_movement_view(
+                scene, movement, sprite, scale,
+                presentation=entity_presentation,
+                target_markers=tuple(markers),
+                participant_bodies=tuple(bodies.values()))
         if l13_movement is not None:
             return compose_l13_movement_view()
         return compose(scene, player, sprite, scale,

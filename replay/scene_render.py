@@ -1000,7 +1000,7 @@ PLAYER_W, PLAYER_H = 147, 214
 
 DEBUG_MARK = (0, 255, 0)
 
-def _composite_persons(out, scene, player=None, scale=None):
+def _composite_persons(out, scene, player=None, scale=None, extra_persons=()):
     from PIL import Image, ImageDraw
     # The player must be admitted independently of the persons. Gating the
     # whole block on scene.persons made the player vanish on any person-less
@@ -1038,16 +1038,22 @@ def _composite_persons(out, scene, player=None, scale=None):
         _persons = list(scene.persons) if DRAW_PERSONS else []
         if player is not None and _PLAYER_ALWAYS:
             _persons.append(player)
+        # Pixel-space decoded sprites (e.g. skirmish participant bodies):
+        # same feet anchor and the same feet-Y order as the player. The
+        # native order between participants is NOT recovered; the sort is
+        # the port's person convention and ties keep insertion order.
+        _persons.extend(extra_persons)
         if PERSON_DEPTH_SORT:
             # Sort on FEET Y IN PIXELS. Persons carry a sub-cell row, so it
             # must be scaled; the player record carries pixels already, and
             # mixing the two would both mis-sort and, because the generic
             # loop scales p['y'] by PERSON_UNIT, push the player off-canvas
             # and drop it silently.
-            _persons.sort(key=lambda q: q['y'] if q.get('_is_player')
+            _persons.sort(key=lambda q: q['y']
+                          if q.get('_is_player') or q.get('_pixel_space')
                           else q['y'] * PERSON_UNIT[1])
         for p in _persons:
-            if p.get('_is_player'):
+            if p.get('_is_player') or p.get('_pixel_space'):
                 # Handled BEFORE the sub-cell path: the player is already in
                 # pixel space and must NOT be multiplied by PERSON_UNIT.
                 sp = p['_sprite']

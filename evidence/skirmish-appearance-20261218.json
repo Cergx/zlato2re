@@ -1,0 +1,74 @@
+{
+ "title": "RL_5 viewer participant appearance: save child -> SDB -> person script -> res_name -> PAD -> CSX, and the first static NPC body in the composition",
+ "date": "2026-12-18",
+ "save": {
+  "fixture": "tests/fixtures/skirmish/rl5-viewer-slot1.sav",
+  "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+  "note": "The configured slot1 save. BT_HERO tail container header 2: two placed children (L2_1.P143_Zemfira, L0.P357_Evil_Ghost). The children's first preamble dword is the dynamic lit-name id (46, 49)."
+ },
+ "hero": {
+  "binding": "CONTROLLED_ACTOR_BINDING: l0.p142_siger -> l0.p1035_siger",
+  "classification": "PORT_ONLY stand-in",
+  "reason": "The native party body is engine-built and no packaged person script names the party, so no packaged data links an appearance family to the hero. l0.p898_victor resolves to the same family. The substitution is published, never presented as native identity.",
+  "displayed": "EntityPresentation frames from persons\\l0.p1035_siger\\animation\\tb_stay.csx and tb_go.csx, row = PORT_ONLY monotone bucket of the mover heading. The old engineres hero_generator cutout (_player_sprite) is used only when movement is None (the non-RL_5 viewer modes)."
+ },
+ "participants": [
+  {
+   "actor": "zem",
+   "display_name": "Земфира",
+   "instance": "BT_HERO child L2_1.P143_Zemfira, name_id 46, cell pair (70,81), LIFE 44 / EP 86 / AP 0; owner reference party\\zemfira",
+   "name_chain": "name_id 46 -> dynamictechnames[46] = L2_1.P143_Zemfira (technical name), dynamiclitnames[46] = Земфира (display name)",
+   "template": "scripts\\persons\\l2_1.p143_zemfira.scr -> res_name L0.P1044_Zemfira",
+   "family": "persons\\l0.p1044_zemfira\\l0.p1044_zemfira.pad; animation\\tb_stay.csx (12x5 rows/cols, 30x86, 85 ms), animation\\tb_go.csx (16x9, 46x90)",
+   "reverse_mapping": "L0.P1044_Zemfira is declared by exactly ONE person script",
+   "binding_status": "unique direct link: child -> script -> family",
+   "displayed": "static tb_stay row 3 column 0 body at her current skirmish cell; her marker is omitted"
+  },
+  {
+   "actor": "ilon",
+   "display_name": "Илон",
+   "instance": "BT_HERO child L0.P357_Evil_Ghost, name_id 49, cell pair (73,78), LIFE 99 / EP 59 / AP 0; owner reference party\\ghost",
+   "name_chain": "name_id 49 -> dynamictechnames[49] = L0.P357_Evil_Ghost, dynamiclitnames[49] = Илон",
+   "template": "scripts\\persons\\l0.p357_evil_ghost.scr -> res_name L0.M14_Ghost_Guard",
+   "family": "persons\\l0.m14_ghost_guard\\l0.m14_ghost_guard.pad; animation\\tb_stay.csx (12x5, 61x94, 85 ms), animation\\tb_go.csx (12x9, 70x95)",
+   "reverse_mapping": "L0.M14_Ghost_Guard is declared by THREE person scripts (l0.m14_ghost_guard.scr, l0.p357_evil_ghost.scr, new_l0.m14_ghost_guard.scr)",
+   "binding_status": "refused for display: the template cannot be decided from the resource; the explicit marker stays with the reason"
+  }
+ ],
+ "composition": {
+  "join": "skirmish actor -> AI_ACTOR_PERSON_LABELS label -> the ONE BT_HERO child whose name_id resolves to that label -> child placement name -> person script -> family. The label table is a port constant, not a sampled runtime field.",
+  "join_note": "The display name is not an identity (evidence/ilon-ai-turn-20261216): the join is by the save's own name_id, and an unmatched or ambiguous child yields no body.",
+  "standing_frame": {
+   "row": 3,
+   "column": 0,
+   "why": "demonstration choice: the native idle tick draws rect row 3 constantly (FUN_1207dc60 y0 = h*3); the sheet's own row order is NOT recovered",
+   "anchor": "feet (centre-x, bottom-y) - the port's person convention; the frame's lowest opaque row is 82 of 86 for Zemfira",
+   "transparency": "binary alpha 0/255 in the decoded frame (no partial-alpha shadow inside it)",
+   "shadow": "a separate native shadow sheet exists (persons\\l0.p1044_zemfira\\shadows\\tb_stay.csx); it is a glyph atlas and is NOT decoded, and no shadow is drawn"
+  },
+  "draw_order": "participants join the same feet-Y order as the hero (scene_render._composite_persons, PERSON_DEPTH_SORT). Confirmed in the composed frame: the hero's float feet Y 733.06 sorts above the body's 733 and its pixels cover part of the body. The native order between skirmish participants is NOT recovered; the order is the port's convention."
+ },
+ "verification": {
+  "test": "tests/test_skirmish_viewer_path.py SkirmishHiddenWindowTest.test_participant_body_in_the_composed_frame (hidden real Tk, 1440x1040 so the fitted image is exactly the 1024x768 source frame)",
+  "body_in_frame": "every opaque body pixel matches the composed image except pixels covered by the port's own overlays, a marker label or the hero drawn above; more than 800 exact matches",
+  "markers": "Zemfira's crosshair pixel is present when the body is suppressed or the save is incompatible, absent when the body is drawn; Ilon's stays in both",
+  "camera": "a Pan view left moves the body by exactly the camera delta",
+  "approach": "the first End turn after a real hero move advances Ilon to the hero's former cell (round 2)",
+  "frames": [
+   "runs/skirmish-appearance-20261218/frames/composition-before.png",
+   "runs/skirmish-appearance-20261218/frames/composition-after.png",
+   "runs/skirmish-appearance-20261218/frames/composition-incompatible.png",
+   "runs/skirmish-appearance-20261218/frames/composition-panned.png",
+   "runs/skirmish-appearance-20261218/frames/composition-end-turn.png"
+  ],
+  "frame_kind": "composed Viewer images (the product's own composition output), not screenshots of a visible window",
+  "layout_precheck": "runs/skirmish-appearance-20261218/layout_order_probe.txt: the hidden test's pack_configure(**pack_info()) bypass REVERSED each master's pack order (status before the buttons), which is what squeezed End turn to 17 px and Attack to 84 px at 1280 and 900. In-order re-packing preserves the order; the product's bar already gives the buttons priority (measured: End turn 181/181, Attack 205/205, status 691 of 680 requested at 1280x720). Fixed in the test, no product change."
+ },
+ "limits": [
+  "The standing direction row is a demonstration choice; the compass-to-row table is not recovered.",
+  "No animation, shadow or equipment is drawn for participants.",
+  "Only Zemfira gets a body; Ilon keeps the marker because his family is shared by three scripts.",
+  "The hero's appearance remains a published PORT_ONLY stand-in."
+ ],
+ "next_question": "Which native field carries the party hero's appearance resource (the producer behind the controlled actor's body)? No packaged person script names the party, and the runtime entity list exposes none for the hero."
+}

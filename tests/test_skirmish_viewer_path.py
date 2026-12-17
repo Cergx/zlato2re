@@ -520,6 +520,7 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
 
         captured, errors, steps = [], [], []
         baseline = {}
+        images = []
 
         class HiddenTk(tkinter.Tk):
             def __init__(self, *a, **k):
@@ -572,17 +573,31 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                 yield widget
                 stack.extend(widget.winfo_children())
 
-        def force_layout(root, size=None):
+        def arrange(master):
+            # Re-applying each slave's OWN pack options forces the packer to
+            # lay an unmapped window out (a withdrawn toplevel receives no
+            # window-system Configure, and pack defers arrangement until
+            # then). Re-packing every slave IN ORDER keeps the packing order:
+            # pack moves a slave to the end, so the full round trip over the
+            # list restores it. Re-packing in arbitrary order does NOT - it
+            # reverses the order and hands the expanded status the width
+            # before the buttons, which is the distortion this replaces.
+            for slave in list(master.pack_slaves()):
+                slave.pack_configure(**slave.pack_info())
+            for slave in list(master.pack_slaves()):
+                arrange(slave)
+
+        def force_layout(root, size=None, named=()):
             if size is not None:
+                # A withdrawn toplevel cannot change its real size after the
+                # first update (geometry is ignored), so a size other than
+                # the created one is a SIMULATED client width: it exercises
+                # the product's Configure handler, and widget geometry is
+                # checked against the real container, never the simulated one.
                 root.event_generate('<Configure>', width=size[0],
                                     height=size[1])
             root.update_idletasks()
-            for widget in list(widgets(root))[1:]:
-                try:
-                    if widget.pack_info():
-                        widget.pack_configure(**widget.pack_info())
-                except tkinter.TclError:
-                    pass
+            arrange(root)
             root.update_idletasks()
 
         def find(root):
@@ -619,6 +634,9 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
             found = re.search(r'AP (-?\d+)', text)
             return int(found.group(1)) if found else None
 
+        def last_image():
+            return images[-1] if images else None
+
         def record(name, root, ground):
             root.update()
             ui = captured[-1]
@@ -649,22 +667,35 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                     'skirmish_training_snapshot') is not None,
                 'image': bool(ground.cget('image')),
                 'route': tuple(ui.movement.route),
+                'camera': tuple(ui.movement.camera),
             }
             steps.append(step)
             return step
 
         ctx = {'root': None, 'captured': captured, 'steps': steps,
                'find': find, 'click': click, 'record': record,
-               'force_layout': force_layout,
+               'force_layout': force_layout, 'last_image': last_image,
                'widgets': widgets}
 
         def bound_driver(root):
             ctx['root'] = root
-            force_layout(root, (width, height))
+            training, end, attack, ground = find(root)
+            force_layout(root, (width, height), (training, end, attack))
             driver(ctx)
 
+        from PIL import ImageTk
+        real_photo = ImageTk.PhotoImage
+
+        def capturing_photo(*a, **k):
+            # Only the masterless ground-image creations are recorded.
+            photo = real_photo(*a, **k)
+            if not k and len(a) == 1 and hasattr(a[0], 'getpixel'):
+                images.append(a[0])
+            return photo
+
         with mock.patch.object(tkinter, 'Tk', HiddenTk), \
-                mock.patch.object(skirmish_ui, 'SkirmishUI', Capture):
+                mock.patch.object(skirmish_ui, 'SkirmishUI', Capture), \
+                mock.patch.object(ImageTk, 'PhotoImage', capturing_photo):
             with tempfile.TemporaryDirectory(
                     dir=str(ROOT / 'runs'),
                     prefix='hidden-window-') as out:
@@ -790,6 +821,214 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
         self.assertEqual(reloaded['button'], 'Training skirmish: off')
         self.assertNotEqual(reloaded['saved_cast'], baseline['saved_cast'][0])
 
+    def test_participant_body_in_the_composed_frame(self):
+        """Zemfira is drawn as her packaged standing frame, not a marker.
+
+        'before' is the SAME arrangement with the body feature suppressed, so
+        the pair differs only by the body. The body's opaque pixels must be in
+        the composed image at the feet anchor, her marker must be gone while
+        Ilon's stays, a camera pan must move the body by the camera delta, and
+        an incompatible save (no matching children) must keep both markers.
+        The window is 1440x1040 so the fitted image is exactly the 1024x768
+        source frame: the proof compares displayed pixels without resampling.
+        """
+        saved_frames = {}
+
+        def driver(ctx):
+            import tkinter
+            from unittest import mock
+            # the Viewer runs in replay.input_play (imported as a package
+            # module by this file); the bare 'input_play' can be a SECOND
+            # module instance, and a patch there never reaches the viewer's
+            # own globals
+            import replay.input_play as input_play
+            from scene_render import _appearance_paks
+            root, record = ctx['root'], ctx['record']
+            training, end, attack, ground = ctx['find'](root)
+
+            def capture(name):
+                # The product's own refresh callback: the composed image is
+                # read synchronously, before any timer can replace it.
+                ctx['captured'][-1].refresh()
+                root.update_idletasks()
+                saved_frames[name] = ctx['last_image']()
+                record(name, root, ground)
+
+            training.invoke()
+            record('training on', root, ground)
+            with mock.patch.object(input_play, 'skirmish_participant_bodies',
+                                   lambda *a, **k: ({}, {})):
+                capture('before')
+            capture('after')
+
+            ui = ctx['captured'][-1]
+            scripts_pak, persons_pak = _appearance_paks()
+            bodies, refusals = input_play.skirmish_participant_bodies(
+                ui.state, ui.state.get('skirmish'), persons_pak, scripts_pak)
+            self.assertEqual(set(bodies), {'zem'})
+            self.assertIn('ilon', refusals)
+            self.assertIn('declared by 3 person scripts', refusals['ilon'])
+            body = bodies['zem']
+            self.assertEqual(body['family'], 'l0.p1044_zemfira')
+            self.assertEqual(body['provenance']['person_id'],
+                             'L2_1.P143_Zemfira')
+            frame = body['frame']
+            camera = ctx['steps'][-2]['camera']
+            self.assertEqual(camera, ctx['steps'][-1]['camera'])
+            x0 = body['world_position'][0] - camera[0] - frame.width // 2
+            y0 = body['world_position'][1] - camera[1] - frame.height
+            after_image = saved_frames['after']
+            before_image = saved_frames['before']
+            self.assertEqual(after_image.size, (1024, 768))
+
+            # The port's debug overlays (supported-cell grid, occupancy,
+            # route, destination, marker) are drawn ABOVE the bodies, and
+            # marker labels are antialiased text: a body pixel under one of
+            # them is not expected to show the body colour, and every
+            # mismatch must be exactly such a known overlay.
+            overlays = {(54, 136, 106), (230, 90, 70), (180, 110, 230),
+                        (255, 220, 0), (255, 150, 40)}
+            marker = (255, 150, 40)
+            positions = ui.state['skirmish']['state']['positions']
+            from PIL import ImageDraw
+            probe = ImageDraw.Draw(after_image)
+            label_boxes = []
+            for actor, cell in positions.items():
+                if actor == 'hero':
+                    continue
+                label = '%s marker (PORT_ONLY)' % actor
+                wx = cell[0] * 12 + 6 - camera[0]
+                wy = cell[1] * 9 + 4 - camera[1]
+                left, top, right, bottom = probe.textbbox((0, 0), label)
+                label_boxes.append((wx - (right - left) // 2 - 3,
+                                    wy - 6 - (bottom - top) - 4,
+                                    wx + (right - left) // 2 + 3,
+                                    wy - 6 + 3))
+
+            def in_label_box(x, y):
+                return any(box[0] <= x <= box[2] and box[1] <= y <= box[3]
+                           for box in label_boxes)
+
+            # The hero sprite joins the same feet-Y order. Its float feet Y
+            # is 733.06 against the body's 733, so it sorts LATER and is
+            # drawn above; where it covers the body its own pixels show.
+            hero_frame = ui.presentation.frame()
+            hero_box = (int(ui.movement.controlled.x) - hero_frame.width // 2,
+                        int(ui.movement.controlled.y) - hero_frame.height)
+            hero_pixels = {}
+            for yy in range(hero_frame.height):
+                for xx in range(hero_frame.width):
+                    pixel = hero_frame.getpixel((xx, yy))
+                    if pixel[3] == 255:
+                        hero_pixels[(hero_box[0] + xx, hero_box[1] + yy)] = (
+                            pixel[:3])
+            matched = differing = occluded = labelled = overlaid = 0
+            for yy in range(frame.height):
+                for xx in range(frame.width):
+                    red, green, blue, alpha = frame.getpixel((xx, yy))
+                    if alpha != 255:
+                        continue
+                    shown = after_image.getpixel((x0 + xx, y0 + yy))[:3]
+                    if shown == (red, green, blue):
+                        matched += 1
+                    elif (x0 + xx, y0 + yy) in hero_pixels:
+                        self.assertEqual(shown,
+                                         hero_pixels[(x0 + xx, y0 + yy)],
+                                         (xx, yy))
+                        occluded += 1
+                    elif in_label_box(x0 + xx, y0 + yy):
+                        labelled += 1
+                    else:
+                        self.assertIn(shown, overlays, (xx, yy, shown))
+                        overlaid += 1
+                    if before_image.getpixel((x0 + xx, y0 + yy))[:3] != (
+                            red, green, blue):
+                        differing += 1
+            # most of the body shows its own pixels; the rest is covered by
+            # the port's overlays, a marker label or the hero above it
+            self.assertGreater(matched, 800)
+            self.assertGreater(matched, occluded + labelled + overlaid)
+            self.assertGreater(differing, matched // 2)
+
+            # the drawn actor keeps no marker; the undrawn one keeps it
+            zx = positions['zem'][0] * 12 + 6 - camera[0]
+            zy = positions['zem'][1] * 9 + 4 - camera[1]
+            ix = positions['ilon'][0] * 12 + 6 - camera[0]
+            iy = positions['ilon'][1] * 9 + 4 - camera[1]
+            self.assertEqual(before_image.getpixel((zx - 6, zy))[:3], marker)
+            self.assertNotEqual(after_image.getpixel((zx - 6, zy))[:3], marker)
+            self.assertEqual(after_image.getpixel((ix - 6, iy))[:3], marker)
+
+            # an incompatible save: no matching child, both markers stay
+            children = ui.state['saved_children']
+            ui.state['saved_children'] = ()
+            capture('incompatible')
+            ui.state['saved_children'] = children
+            self.assertTrue(children)
+            incompatible = saved_frames['incompatible']
+            self.assertEqual(incompatible.getpixel((zx - 6, zy))[:3], marker)
+            self.assertEqual(incompatible.getpixel((ix - 6, iy))[:3], marker)
+
+            # the camera pan moves the body exactly by the camera delta
+            pan = next(w for w in ctx['widgets'](root)
+                       if isinstance(w, tkinter.Button)
+                       and str(w.cget('text')) == 'Pan view left')
+            pan.invoke()
+            capture('panned')
+            panned_camera = ctx['steps'][-1]['camera']
+            dx = panned_camera[0] - camera[0]
+            dy = panned_camera[1] - camera[1]
+            self.assertNotEqual((dx, dy), (0, 0))
+            panned_image = saved_frames['panned']
+            compared = 0
+            for yy in range(0, frame.height, 3):
+                for xx in range(0, frame.width, 3):
+                    red, green, blue, alpha = frame.getpixel((xx, yy))
+                    if alpha != 255:
+                        continue
+                    px, py = x0 - dx + xx, y0 - dy + yy
+                    if not (0 <= px < panned_image.width
+                            and 0 <= py < panned_image.height):
+                        continue  # the panned crop can cut the body edge
+                    shown = panned_image.getpixel((px, py))[:3]
+                    if shown != (red, green, blue) and shown not in overlays:
+                        # antialiased marker-label text, shifted with the
+                        # camera: the box is the one measured at the
+                        # unpanned camera
+                        self.assertTrue(in_label_box(px + dx, py + dy),
+                                        (px, py, shown))
+                    compared += 1
+            self.assertGreater(compared, 50)
+
+            # the first End turn after a real hero move: Ilon actually
+            # approaches, and the frame is kept
+            view = widget_map_view(root, ui, ground)
+            point = view.world_to_widget((69 * 12 + 6, 86 * 9 + 4))
+            ctx['click'](ground, int(round(point[0])), int(round(point[1])))
+            record('hero move', root, ground)
+            self.assertEqual(ctx['steps'][-1]['hero_cell'], (69, 86))
+            ilon_before = ctx['steps'][-1]['ilon']
+            end.invoke()
+            capture('end turn')
+            self.assertNotEqual(ctx['steps'][-1]['ilon'], ilon_before)
+            self.assertEqual(ctx['steps'][-1]['round'], 2)
+            # the controls stay usable after the body work
+            for widget in (training, end, attack):
+                self.assertTrue(widget.winfo_exists())
+
+        steps, baseline = self._hidden_run(1440, 1040, driver)
+        out_dir = ROOT / 'runs' / 'skirmish-appearance-20261218' / 'frames'
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for name, image in saved_frames.items():
+            self.assertIsNotNone(image, name)
+            image.save(str(out_dir / ('composition-%s.png'
+                                      % name.replace(' ', '-'))))
+        by_name = {step['name']: step for step in steps}
+        self.assertEqual(by_name['before']['camera'],
+                         by_name['after']['camera'])
+        self.assertEqual(by_name['before']['hero_cell'],
+                         by_name['after']['hero_cell'])
+
     SIZES = ((1280, 720), (1366, 700), (1366, 768), (1920, 1000))
 
     def test_layout_and_clicks_at_desktop_sizes(self):
@@ -824,6 +1063,29 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                     y += node.winfo_y()
                     node = node.master
                 return (x, y, widget.winfo_width(), widget.winfo_height())
+
+            def visible_rect(widget):
+                # The part actually visible: the widget's rectangle clipped by
+                # EVERY ancestor up to the root, not just the root window.
+                def intersect(a, b):
+                    if a is None or b is None:
+                        return None
+                    x0, y0 = max(a[0], b[0]), max(a[1], b[1])
+                    x1 = min(a[0] + a[2], b[0] + b[2])
+                    y1 = min(a[1] + a[3], b[1] + b[3])
+                    if x1 <= x0 or y1 <= y0:
+                        return None
+                    return (x0, y0, x1 - x0, y1 - y0)
+                rect = abs_rect(widget)
+                node = widget.master
+                while node is not None:
+                    if node is root:
+                        box = (0, 0, root.winfo_width(), root.winfo_height())
+                    else:
+                        box = abs_rect(node)
+                    rect = intersect(rect, box)
+                    node = node.master
+                return rect
             # -- layout before training: the panel and the bar are real --
             def check_layout(tag):
                 frame = str(ground.cget('image'))
@@ -842,7 +1104,21 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                 for widget in (training, end, attack):
                     box = abs_rect(widget)
                     self.assertTrue(inside(box, window), (tag, box))
+                    # no part of the button is clipped by any ancestor
+                    self.assertEqual(visible_rect(widget), box, (tag, box))
                     self.assertGreaterEqual(box[3], 20, (tag, box))
+                # the map label itself is fully visible, not cropped
+                self.assertEqual(visible_rect(ground), rect, tag)
+                # the compact status keeps a visible slot in the bar; its
+                # text may be elided by its own width, never by an ancestor
+                status_label = next(
+                    w for w in training.master.winfo_children()
+                    if isinstance(w, tkinter.Label))
+                status_box = abs_rect(status_label)
+                self.assertTrue(inside(status_box, window),
+                                (tag, status_box))
+                self.assertEqual(visible_rect(status_label), status_box,
+                                 tag)
                 # the details viewport is visible, not a 1-pixel strip
                 canvas = next(
                     w for w in ctx['widgets'](root)
@@ -860,6 +1136,9 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                 return {'size': (width, height), 'tag': tag,
                         'map_rect': rect, 'image': image,
                         'panel_rect': panel, 'click': None,
+                        'status': (abs_rect(status_label),
+                                   status_label.winfo_reqwidth(),
+                                   str(status_label.cget('text'))),
                         'buttons': [(str(w.cget('text'))[:20],) + abs_rect(w)
                                     for w in (training, end, attack)]}
 
@@ -901,7 +1180,8 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
             # the panel mode and the fit.
             for size in ((width - 120, height), (width + 160, height),
                          (700, height), (width, height)):
-                ctx['force_layout'](root, size)
+                training, end, attack, ground = ctx['find'](root)
+                ctx['force_layout'](root, size, (training, end, attack))
                 after = check_layout('resized %s' % (size,))
                 # the hero must MOVE to the clicked cell, so a wrong
                 # mapping cannot pass by landing nowhere; OFF/ON after each
