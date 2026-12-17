@@ -135,5 +135,75 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(sel.chosen_key, 0)
 
 
+
+class RecordedRunReplayTest(unittest.TestCase):
+    """Replay the recorded picker decisions from their inputs alone.
+
+    Sources: runs/picker-call-20261217/hwbp-turn3.json (NULL) and
+    hwbp-admit1.json (chosen).  Entries are the recorded 0x10-byte rows
+    (key, f3, f2, f0); the aux values 0/219/21 are the hero, L2_zemfira
+    and L2_Ghost groups (ten packaged saves agree, runs/ai-turn-relations-
+    20261217/tribe_ten_saves.py).  The grid holds only the cells the
+    picker actually reads; a read outside them fails the test.  EAX and
+    the native winner pairs are the reference, never inputs.
+    """
+
+    AUX = {1: 0, 2: 219, 3: 21}
+
+    def replay(self, entries_by_actor, cells, hero_key=0):
+        table = world(*[ok(k, x=aux) for k, aux in self.AUX.items()])
+        out = {}
+        for actor, rows in entries_by_actor.items():
+            seen = set()
+
+            def grid(a, b):
+                seen.add((a, b))
+                return cells[(a, b)]
+            context = TargetContext(hero_key=hero_key, grid_score=grid)
+            sel = select_target([HateEntry(*row) for row in rows],
+                                context, table.get)
+            out[actor] = (sel, seen)
+        return out
+
+    def test_null_control_every_entry_rejected(self):
+        # hwbp-turn3: EAX = 0 for both actors, no scratch pairs.
+        entries = {0x10374FB0: [[1, 1, 13, 2], [2, 1, 19, 2]],
+                   0x1050A6E8: [[1, 1, 11, 2], [3, 1, 19, 2]]}
+        cells = {(0, 0): 3, (219, 0): 2, (21, 0): 2}
+        for actor, (sel, seen) in self.replay(entries, cells).items():
+            self.assertEqual(sel.status, 'no-valid-target', actor)
+            self.assertIsNone(sel.chosen)
+            self.assertEqual([reason for _k, reason in sel.rejected],
+                             ['score', 'score'])
+            self.assertEqual(seen, {0x10374FB0: {(0, 0), (219, 0)},
+                                    0x1050A6E8: {(0, 0), (21, 0)}}[actor])
+
+    def test_chosen_control_reproduces_the_native_winners(self):
+        # hwbp-admit1 (variant-admit.sav: matrix [21][0] and [219][0]
+        # set to 0): Ilon -> Zemfira, Zemfira -> Ilon, winner pairs [3].
+        entries = {0x10374FB0: [[1, 1, 10, 0], [2, 0, 7, 2]],
+                   0x1050A6E8: [[1, 0, 11, 0], [3, 0, 7, 2]]}
+        cells = {(0, 0): 3, (219, 0): 0, (21, 0): 0}
+        expected = {0x10374FB0: 2, 0x1050A6E8: 3}
+        for actor, (sel, seen) in self.replay(entries, cells).items():
+            self.assertEqual(sel.status, 'chosen', actor)
+            self.assertEqual(sel.chosen_key, expected[actor])
+            self.assertEqual(sel.scored, ((expected[actor], 3),))
+            self.assertEqual(len(sel.scored), 1)  # one passed: no ranking
+            self.assertEqual(seen, {0x10374FB0: {(0, 0), (219, 0)},
+                                    0x1050A6E8: {(0, 0), (21, 0)}}[actor])
+
+    def test_f0_only_flips_the_winner(self):
+        # Without the hero-query grid the base is f0.  For the chosen
+        # control that rejects the winner (f0 = 2) and scores the hero
+        # entry instead - a different answer, so the applied cell, not
+        # f0, is what the native decision uses.
+        entries = {0x10374FB0: [[1, 1, 10, 0], [2, 0, 7, 2]]}
+        cells = {(0, 0): 3, (219, 0): 0, (21, 0): 0}
+        (sel, seen), = self.replay(entries, cells, hero_key=-1).values()
+        self.assertEqual(sel.chosen_key, 1)
+        self.assertEqual(sel.scored, ((1, -3),))
+        self.assertEqual(seen, set())
+
 if __name__ == '__main__':
     unittest.main()

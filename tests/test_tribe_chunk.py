@@ -48,6 +48,33 @@ class TribeChunkTest(unittest.TestCase):
         self.assertEqual([aux for aux, name in parsed['names']
                           if name == b'hero'], [0])
 
+    def test_pair_permutation_moves_positions_not_matrix(self):
+        # FUN_140168e4 inserts (name -> aux) pairs in stream order but
+        # allocates the matrix rows by NUMERIC index; FUN_14016998 then
+        # indexes rows by the numeric value passed in (+0x150c at the
+        # consumers).  A whole-pair permutation - never a row reorder by
+        # name order - keeps every name->aux mapping and every matrix
+        # byte identical while changing which pair sits on which row.
+        names = [(2, b'a'), (0, b'b'), (1, b'c')]
+        matrix = bytes([10, 11, 12, 20, 21, 22, 30, 31, 32])
+        parsed = read_tribe_chunk(write_tribe_chunk(names, matrix))
+        mapping = {name: aux for aux, name in parsed['names']}
+        self.assertEqual(mapping, {b'a': 2, b'b': 0, b'c': 1})
+        # positional row of b is 1, aux row of b is 0: different cells
+        self.assertEqual(parsed['matrix'][1 * 3 + 2], 22)
+        self.assertEqual(parsed['matrix'][mapping[b'b'] * 3 + mapping[b'c']],
+                         11)
+        permuted = [names[1], names[2], names[0]]
+        parsed2 = read_tribe_chunk(write_tribe_chunk(permuted, matrix))
+        self.assertEqual(parsed2['names'], permuted)
+        self.assertEqual(parsed2['matrix'], matrix)
+        self.assertEqual({name: aux for aux, name in parsed2['names']},
+                         mapping)
+        # the b row now sits at position 0; aux indexing did not move
+        self.assertEqual(parsed2['matrix'][0 * 3 + 1], 11)
+        self.assertEqual(parsed2['matrix'][mapping[b'b'] * 3 + mapping[b'c']],
+                         11)
+
     def test_synthetic_and_refusals(self):
         blob = write_tribe_chunk([(7, b'ab'), (9, b'cde')], b'\x01\x02\x03\x04')
         parsed = read_tribe_chunk(blob)

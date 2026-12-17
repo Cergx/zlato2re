@@ -1,0 +1,63 @@
+{
+ "title": "AI think continuation after the target picker: +0x6d0 mode dispatch (mover vs resolver), approach on NULL, and the production _ai_turn divergence",
+ "date": "2026-12-17",
+ "sources": "Server.dll full disassembly evidence/native-server-full-disassembly-20260916.txt (FUN_1401b560 tick, FUN_1401c0f8 think, FUN_1401a24c mode, FUN_14019acc mover, FUN_14019b84 resolver, FUN_1401a324/534/6e0 approach); replay/combat_sim.py _ai_target/_ai_turn; replay/ai_arm.py (resolver port); runs/picker-call-20261217/hwbp-turn3.json, hwbp-admit1.json; authoritative Saves slot0-9; runs/ai-turn-relations-20261217/tribe_ten_saves.py",
+ "name_row_order_20261217": {
+  "writer_14016828": "writes the count dword, then enumerates dictionary entries through vtable +0x18 and writes [u32 value][name string] per entry (1401686c-140168a1), then a SEPARATE loop over numeric row indices writes rows[i] through stream vtable[0] (140168bc-140168d1)",
+  "reader_140168e4": "width = stream count (1400129c), then per name reads the u32 aux and the name buffer and inserts name -> aux through vtable +0x1c in stream order (1401690e-14016933); then allocs width row pointers and reads width*width matrix bytes row by row (14016938-1401698c)",
+  "access_14016998": "row pointers this+0x24 indexed by the FIRST argument as a number (jae against width), column by the second; movsbl signed byte, out of range returns 2",
+  "ten_saves": "all ten packaged slot saves: aux is a permutation of 0..233 with exactly ONE fixed point; hero at position 139 (138 in slots 4/5/6) with aux 0; L2_zemfira at 93 (95) aux 219; L2_Ghost at 102 (100) aux 21; matrix cells differing between position indexing and aux indexing: 50 in five saves, 528/536/582/528 and 50 elsewhere",
+  "conclusion": "the hypothesis is confirmed: pairs serialize in dictionary iteration order while the matrix is a separate numeric-index loop, and consumers index rows by aux (+0x150c). Row i is the i-th pair, not the pair with aux i; the two readings differ in real saves",
+  "regression": "tests/test_tribe_chunk.py test_pair_permutation_moves_positions_not_matrix: a whole-pair permutation keeps the matrix bytes and every name->aux mapping while moving which pair sits on which row; rows are never reordered by name",
+  "runtime_boundary": "save data only: the runtime matrix can change after load, and the sampled live rows 0/219/21 matched the save over 64 of 234 columns (earlier run); the remaining columns were not compared"
+ },
+ "picker_replay_20261217": {
+  "method": "replayed the recorded 0x10-byte entries with the save's applied cells (hero query 0): grid[hero]=3, grid[L2_zemfira]=2, grid[L2_Ghost]=2; the grid function records every cell read and refuses unrecorded ones",
+  "null_control_hwbp_turn3": {
+   "ilon_0x10374fb0": "key1 f0=2 cell=3 base=3 rejected; key2 f0=2 cell=2 base=2 rejected",
+   "zemfira_0x1050a6e8": "key1 f0=2 cell=3 base=3 rejected; key3 f0=2 cell=2 base=2 rejected",
+   "result": "no-valid-target for both, matching the observed EAX=0 and the empty scratch"
+  },
+  "chosen_control_hwbp_admit1": {
+   "ilon_0x10374fb0": "key1 f3=1 f2=10 f0=0 cell=3 rejected; key2 f3=0 f2=7 f0=2 cell=0 -> score 0+0-0+2-3+4 = 3 chosen",
+   "zemfira_0x1050a6e8": "key1 f3=0 f2=11 f0=0 cell=3 rejected; key3 f3=0 f2=7 f0=2 cell=0 -> score 2-3+4 = 3 chosen",
+   "native_reference": "EAX 0x1050a6e8 / 0x10374fb0 and winner pairs [3, ...] agree with the replay",
+   "bonuses": "+0x6d4/+0x6d8 were not supplied; the winning score 3 equals the native pair score, so they were 0 for the winner, and the rejected entries never reach the bonus terms"
+  },
+  "f0_only": "using f0 as base instead of the applied cell chooses key1 (hero) for both actors (score -3), the opposite of the observed winner: the applied cell, not f0, decides",
+  "ranking_boundary": "each actor had exactly ONE admitted candidate, so the native ranking of two admissible candidates is not proven (the qsort tie rule stays a modelled choice)"
+ },
+ "continuation_20261217": {
+  "caller": "FUN_1401b560 (actor tick) calls FUN_1401c0f8 at 1401b634 only when 1401618c(actor+4) != 0, actor+0x648 == 0, actor+0x2674 == 0 and settings global 0x1407fb14 +0x8c != 0",
+  "think_entry": "FUN_1401c0f8: 1401c0fe FUN_1401a24c sets +0x6d0; 1401c10b world vtable +0x14 -> +0x605c gate; 1401c11c FUN_140257f0 -> world+0x2cc queue gate; 1401c129 +0x6c0 vs LIFE; 1401c13b FUN_14016b94 (silence); 1401c146-1401c176 a chance roll FUN_14006288; 1401c178 FUN_1401a15c; 1401c186 +0x2988 == +0x298c; 1401c197 count +0x2658 == 0 -> approach at 1401c1d4; 1401c1a3 picker; 1401c1a8 EAX test",
+  "chosen_dispatch": "EAX != 0: edx = +0x6d0; ==1 -> FUN_14019acc; ==0 -> FUN_14019b84(EAX); other -> return (inaction)",
+  "mode_1_mover_FUN_14019acc": "AP(+0x1504) <= 3 -> zero AP at 14019b74 (end turn). AP > 3: destination = FUN_1401ae8c first hate-list actor position (priority field < 2, ally-shaped actor), stores dest at +0x5b8/+0x5bc and own pos at +0x5b0/+0x5b4, FUN_14020c08, path check FUN_1400ff28(world, dest, 400); on success FUN_14020c64 then enqueue move FUN_1401d4b4(x, y, 0); on failure only FUN_14020c64",
+  "mode_0_resolver_FUN_14019b84": "cast branch first: if spell count +0xec8 != 0, cooldown roll FUN_14006288(+0x6b8) passes and FUN_14016b94 == 0, the spell picker FUN_1401a878(target) picks a spell: copy 0x42 dwords to +0xd20, mask +0xf54 = 0x200, +0x698 = 1, enqueue FUN_1401d750(target), debit EP +0x1500 and AP +0x1504 (clamped). Otherwise 14019c7d computes dx/dy from this and TARGET +0x604/+0x608 and enters the weapon branch (range/reach FUN_14034ae8/matrix FUN_140197c8 -> attack pick, flee or move_only(6); ported in replay/ai_arm.py)",
+  "null_path": "1401c267: approach FUN_1401a324, FUN_1401a6e0, FUN_1401a534; each non-zero return ends the tick; then 1401c236 re-checks the world gate and +0x2988 == +0x298c and zeroes AP +0x1504",
+  "mode_decision_FUN_1401a24c": "reads +0x6d0 (0/1): if mode == 1 OR LIFE(+0x14fc) < +0x6bc -> 1401a268; if +0x6cc == 0 -> set mode 1 (1401a2bf); else if mode == 0 return; if LIFE < +0x6bc return; if *(*(+0x5e0)+0x244) != 0 return; else set mode 0 (1401a2a6)",
+  "kind_split": "selection = picker; command setup = mask +0xf54/+0x698 or move destination; movement start = FUN_1401d4b4 / move_only(6); attack = FUN_1401d750 enqueue + executor; inaction = the 'other mode' return and the approach-failed path"
+ },
+ "production_divergence": {
+  "port_path": "replay/combat_sim.py _ai_turn: begin_turn, then step_attack on the picked target with a probability model; no +0x6d0 dispatch, no resolver FUN_14019b84 (cast branch, range, reach, matrix, flee, move_only), no approach branches",
+  "relation_input": "install_targeting is called only by tests; no production path builds a relation grid, so _ai_target always falls back to the role default and the picker never sees real relation data through the ordinary input",
+  "unported_pieces": "the mover FUN_14019acc (ported as ai_arm.tick_override but not wired), the resolver wiring (ai_arm has the branch model, _ai_turn does not call it), the +0x6d0 mode"
+ },
+ "predictions_before_experiment": {
+  "scenario": "variant-admit.sav staged after launch, slot1 load, Left+Space; points 1401c1a8 (return), 14019b84 (resolver), 14019acc (mover), 1401d750 (attack/cast enqueue); +0x6d0, +0x6bc, +0x6cc read at the return",
+  "P1": "the picker return fires with EAX != 0 for at least one actor (reproducible positive control)",
+  "P2": "exactly one of 14019b84 / 14019acc fires per chosen decision, decided by +0x6d0 (0 -> resolver, 1 -> mover)",
+  "P3": "if the resolver runs and the cast branch does not, a weapon-branch outcome fires: 1401d750 on an attack pick, otherwise flee/move_only (not armed in this run)",
+  "P4": "if the mover runs, no 1401d750 fires for that decision and either a move enqueue or the AP-zero path runs"
+ },
+ "experiment_20261217_branch1": {
+  "run": "runs/ai-turn-relations-20261217/hwbp-branch1.json: points 1401c1a8 / 14019b84 / 14019acc / 1401d750, variant-admit.sav staged after launch, Left+Space; counts picker_return 5, custom_14019b84 5, custom_14019acc 0, custom_1401d750 1",
+  "observed": "5 picker returns with EAX != 0 (winner pairs [3, 0x105f5628] twice and [4, 0x105f5628] twice plus one between; 0x103dc7e0 chose 0x105f5628 four times, 0x105f5628 chose 0x103dc7e0 once), each followed by FUN_14019b84 on the same thread; the mover FUN_14019acc never ran, so +0x6d0 was 0 at every dispatch (the branch is direct: 1401c1b6 cmpl $1 / 1401c1c7 jne); exactly one FUN_1401d750 enqueue",
+  "prediction_check": "P1 confirmed; P2 confirmed in the mode-0 direction; P3 partial: one command setup, four resolver calls enqueued nothing; P4 not exercised",
+  "limit": "four DR slots: the non-attack branches (flee FUN_1401d690, move_only FUN_1401d50c, end turn) were not armed, so which one ran in 4 of 5 resolver calls is not identified; the executor was not armed either"
+ },
+ "status": "PARTIAL: name/row order measured on ten saves, picker replay reproduced from recorded inputs, continuation chain read statically with one live confirmation (chosen target -> resolver, one enqueue), production divergence established; the specific non-attack resolver branch and attack execution are unobserved",
+ "tests": "tests/test_tribe_chunk.py 5 OK (pair-permutation regression); tests/test_target_selection.py 11 OK (recorded-run replay: NULL control, chosen control, f0-only flip)",
+ "repro": "python tests/test_target_selection.py",
+ "first_gap": "which resolver branch follows the chosen target in 4 of 5 live resolver calls (flee, move_only or end turn) and whether the one enqueued command executes",
+ "artifacts": "runs/ai-turn-relations-20261217/"
+}
