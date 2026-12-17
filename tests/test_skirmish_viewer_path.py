@@ -21,6 +21,10 @@ VERIFIED_SHA = ('52ab4d398e9826a368e36b9e652d3e'
                 '32429f55598ff2a4a31e0d6bdcd2f5ca6b')
 # A different save state (L1_3, no ranged weapon worn).
 OTHER_SAVE = FIXTURES / 'door-l1_3-slot.sav'
+# The RL_5 viewer save (copy of runtime/disposable/base slot1): hero and
+# both placed participants stand inside the captured RL_5 map.
+RL5_SAVE = FIXTURES / 'rl5-viewer-slot1.sav'
+RL5_SHA = 'a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c'
 
 
 class SkirmishViewerPathTest(unittest.TestCase):
@@ -47,17 +51,247 @@ class SkirmishViewerPathTest(unittest.TestCase):
         self.assertEqual(kwargs['weapon_cost'], {'ilon': 15})
         self.assertEqual(kwargs['turn_ap'], {'hero': 38, 'ilon': 40})
 
-    def test_viewer_path_passes_no_resolver_map_inputs(self):
-        # Boundary marker (update it when the Viewer gains these): the
-        # Viewer path feeds pools/cost/priorities only. The resolver
-        # approach integration lives in the skirmish API - route_world,
-        # positions and weapon_range are explicit new_skirmish inputs.
+    def test_viewer_path_map_inputs_only_with_a_movement(self):
+        # Boundary marker (updated when the Viewer gained the map
+        # inputs): with no RL_5 movement loaded the path feeds
+        # pools/cost/priorities only; with the movement on the save's
+        # own map it adds the save's positions and the executor's route
+        # world, while the resolver cost, range and approach walker stay
+        # training-only inputs.
         from replay.input_play import skirmish_inputs
         kwargs, refusal = skirmish_inputs(self._saved())
         self.assertIsNone(refusal)
         for name in ('positions', 'weapon_range', 'route_world',
-                     'resolver_route_cost'):
+                     'resolver_route_cost', 'npc_approach'):
             self.assertNotIn(name, kwargs)
+        movement = self._rl5_movement()
+        kwargs, refusal = skirmish_inputs(self._saved(RL5_SAVE),
+                                          movement=movement)
+        self.assertIsNone(refusal)
+        self.assertEqual(kwargs['positions'],
+                         {'hero': (73, 81), 'zem': (70, 81),
+                          'ilon': (73, 78)})
+        self.assertIs(kwargs['route_world'], movement.route_world)
+        for name in ('weapon_range', 'resolver_route_cost', 'npc_approach'):
+            self.assertNotIn(name, kwargs)
+        kwargs, refusal = skirmish_inputs(self._saved(RL5_SAVE),
+                                          movement=movement, training=True)
+        self.assertIsNone(refusal)
+        for name in ('weapon_range', 'resolver_route_cost', 'npc_approach'):
+            self.assertIn(name, kwargs)
+
+    def _rl5_movement(self):
+        from replay.ground_movement import GroundMovement
+        return GroundMovement(use_native_occupancy=True)
+
+    def test_saved_participant_cells_bind_the_technical_names(self):
+        # The cells are SAVED fields: the root object's leading pair and
+        # each placed child's position pair, joined to the actor by the
+        # sdb dynamic lit-name label - never by the placement tech name
+        # (L0.P357_Evil_Ghost is Илон, not an enemy named by its string).
+        from replay.input_play import saved_participant_cells
+        rl5 = self._saved(RL5_SAVE)
+        self.assertEqual(rl5['saved_save_sha256'], RL5_SHA)
+        self.assertEqual(saved_participant_cells(rl5),
+                         {'hero': (73, 81), 'zem': (70, 81),
+                          'ilon': (73, 78)})
+        other = self._saved()
+        self.assertEqual(saved_participant_cells(other),
+                         {'hero': (56, 86), 'zem': (53, 97),
+                          'ilon': (43, 88)})
+        door = self._saved(OTHER_SAVE)
+        self.assertEqual(saved_participant_cells(door), {'hero': (257, 113)})
+
+    def test_rl5_scene_rebuilds_one_occupancy(self):
+        # The default snapshot is a command-time frame (id2/id3 elsewhere);
+        # at skirmish start the bound save cells replace exactly the
+        # participant footprints, with no duplicate or stale cell.
+        from replay.input_play import skirmish_inputs
+        movement = self._rl5_movement()
+        world = movement.route_world
+        self.assertEqual(world.control_cell, (73, 81))
+        old = {(x, y) for (x, y), occupant in world.occupancy.items()
+               if occupant in (2, 3)}
+        self.assertIn((76, 69), {(x, y) for (x, y), o in
+                                world.occupancy.items() if o == 2})
+        kwargs, refusal = skirmish_inputs(self._saved(RL5_SAVE),
+                                          movement=movement)
+        self.assertIsNone(refusal)
+        self.assertEqual(world.control_cell, (73, 81))
+        per_id = {}
+        for cell, occupant in world.occupancy.items():
+            per_id.setdefault(occupant, set()).add(cell)
+        self.assertEqual(len(per_id[2]), 9)
+        self.assertEqual(len(per_id[3]), 9)
+        self.assertFalse(old & (per_id[2] | per_id[3]))
+        self.assertEqual(per_id[2], {(70 + dx, 81 + dy)
+                                     for dx in (-1, 0, 1)
+                                     for dy in (-1, 0, 1)})
+        self.assertEqual(per_id[3], {(73 + dx, 78 + dy)
+                                     for dx in (-1, 0, 1)
+                                     for dy in (-1, 0, 1)})
+
+    def test_incompatible_map_keeps_the_limited_model(self):
+        # 52ab's participants sit outside the captured RL_5 patch: the
+        # ordinary path keeps its limited model (no positions), the
+        # training scenario refuses with the reason, and the measured
+        # Ilon-turn profile of THIS save state is still applied.
+        from replay.input_play import skirmish_inputs
+        movement = self._rl5_movement()
+        saved = self._saved()
+        kwargs, refusal = skirmish_inputs(saved, movement=movement)
+        self.assertIsNone(refusal)
+        self.assertNotIn('positions', kwargs)
+        self.assertEqual(kwargs['pools'], {'ilon': [0, 40]})
+        self.assertEqual(kwargs['weapon_cost'], {'ilon': 15})
+        kwargs, refusal = skirmish_inputs(saved, movement=movement,
+                                          training=True)
+        self.assertIsNone(kwargs)
+        self.assertIn('outside the captured occupancy patch', refusal)
+
+    def test_training_inputs_are_declared_not_transplanted(self):
+        # a52e has no measured profile: the training parameters apply and
+        # the 52ab measurement (AP 40, cost 15) is nowhere in them.
+        from replay.combat_sim import ai_turn_profile
+        from replay.input_play import SKIRMISH_TRAINING, skirmish_inputs
+        saved = self._saved(RL5_SAVE)
+        self.assertIsNone(ai_turn_profile(saved['saved_save_sha256']))
+        kwargs, refusal = skirmish_inputs(saved, movement=self._rl5_movement(),
+                                          training=True)
+        self.assertIsNone(refusal)
+        declared = SKIRMISH_TRAINING['actors']['ilon']
+        self.assertEqual(kwargs['pools']['ilon'], [0, declared['turn_ap']])
+        self.assertEqual(kwargs['weapon_cost']['ilon'],
+                         declared['weapon_cost'])
+        self.assertEqual(kwargs['weapon_range']['ilon'],
+                         declared['weapon_range'])
+        self.assertNotEqual((declared['turn_ap'], declared['weapon_cost']),
+                            (40, 15))
+
+    def test_end_turn_approaches_after_the_hero_retreats(self):
+        # The viewer's handler sequence: start skirmish, hero ground move,
+        # occupancy sync, End turn. The NPC closes the distance through its
+        # walker and its AP is debited once per executed step charge.
+        from replay.combat_sim import (new_skirmish, skirmish_end_turn,
+                                       skirmish_move)
+        from replay.input_play import SKIRMISH_TRAINING, skirmish_inputs
+        movement = self._rl5_movement()
+        kwargs, refusal = skirmish_inputs(self._saved(RL5_SAVE),
+                                          movement=movement, training=True)
+        self.assertIsNone(refusal)
+        sk = new_skirmish(**kwargs)
+        moved = skirmish_move(sk, (69, 86), 0, movement=movement)
+        self.assertEqual(moved[0]['cell'], (69, 86))
+        movement.sync_participants(sk['state']['positions'])
+        events = skirmish_end_turn(sk)
+        approaches = [e for e in events if e.get('via') == 'approach']
+        self.assertEqual(len(approaches), 1)
+        approach = approaches[0]
+        self.assertEqual((approach['src'], approach['tgt']), ('ilon', 'hero'))
+        self.assertEqual(approach['from'], (73, 78))
+        self.assertNotEqual(approach['to'], approach['from'])
+        self.assertEqual(approach['stopped'], 'in-range')
+        self.assertGreater(approach['ticks'], 0)
+        self.assertEqual(approach['ap_before'], 20)
+        self.assertLess(approach['ap_after'], approach['ap_before'])
+        self.assertEqual(sk['state']['positions']['ilon'], approach['to'])
+        # the attacks after the approach debit exactly the declared cost
+        executions = [e for e in events
+                      if e.get('via') in ('mean', 'chain')]
+        cost = SKIRMISH_TRAINING['actors']['ilon']['weapon_cost']
+        self.assertEqual([e['ap_after'] for e in executions],
+                         [approach['ap_after'] - cost,
+                          approach['ap_after'] - 2 * cost])
+        # the shared executor's occupancy is the same arrangement
+        movement.sync_participants(sk['state']['positions'])
+        self.assertEqual(movement.route_world.control_cell, (69, 86))
+
+    def test_second_turn_restores_ap_without_repeat_approach(self):
+        # In range after the first approach: the next turn restores the
+        # declared AP once (begin_turn) and never walks again.
+        from replay.combat_sim import (new_skirmish, skirmish_end_turn,
+                                       skirmish_move)
+        from replay.input_play import skirmish_inputs
+        movement = self._rl5_movement()
+        kwargs, _refusal = skirmish_inputs(self._saved(RL5_SAVE),
+                                           movement=movement, training=True)
+        sk = new_skirmish(**kwargs)
+        skirmish_move(sk, (69, 86), 0, movement=movement)
+        movement.sync_participants(sk['state']['positions'])
+        skirmish_end_turn(sk)
+        events = skirmish_end_turn(sk)
+        resolvers = [e for e in events if e.get('via') == 'resolver']
+        self.assertEqual(resolvers[0]['ap'], 20)  # restored at turn start
+        self.assertFalse([e for e in events if e.get('via') == 'approach'])
+        self.assertEqual(sk['state']['pools']['ilon'][1], 0)  # AP gate
+
+    def test_undecided_without_ap_cost_never_approaches(self):
+        # Ordinary saved inputs: positions and map, but no AP/cost source
+        # for Ilon - the connected resolver is undecided and the turn
+        # stops at the decision: no walker, no AP write.
+        from replay.combat_sim import (new_skirmish, skirmish_end_turn,
+                                       skirmish_move)
+        from replay.input_play import skirmish_inputs
+        movement = self._rl5_movement()
+        kwargs, _refusal = skirmish_inputs(self._saved(RL5_SAVE),
+                                           movement=movement)
+        sk = new_skirmish(**kwargs)
+        skirmish_move(sk, (69, 86), 0, movement=movement)
+        movement.sync_participants(sk['state']['positions'])
+        before = sk['state']['positions']['ilon']
+        events = skirmish_end_turn(sk)
+        outcomes = [e['outcome'] for e in events
+                    if e.get('via') == 'resolver']
+        self.assertEqual(outcomes, ['undecided'])
+        self.assertFalse([e for e in events if e.get('via') == 'approach'])
+        self.assertNotIn('npc_movement', sk)
+        self.assertEqual(sk['state']['positions']['ilon'], before)
+
+    def test_reload_starts_a_fresh_skirmish(self):
+        # Repeated load: a new skirmish gets the initial state, no carried
+        # walker, AP or position from the finished one.
+        from replay.combat_sim import (new_skirmish, skirmish_end_turn,
+                                       skirmish_move)
+        from replay.input_play import skirmish_inputs
+        movement = self._rl5_movement()
+        kwargs, _refusal = skirmish_inputs(self._saved(RL5_SAVE),
+                                           movement=movement, training=True)
+        first = new_skirmish(**kwargs)
+        skirmish_move(first, (69, 86), 0, movement=movement)
+        skirmish_end_turn(first)
+        self.assertIn('npc_movement', first)
+        second = new_skirmish(**kwargs)
+        self.assertNotIn('npc_movement', second)
+        self.assertEqual(second['state']['positions']['ilon'], (73, 78))
+        self.assertEqual(second['state']['pools']['ilon'], [0, 20])
+        self.assertEqual(first['state']['positions']['ilon'], (73, 81))
+
+    def test_marker_drawing_places_the_crosshair_and_label(self):
+        # The PORT_ONLY marker is drawn at the world position (camera space
+        # already applied) with its label beside it - never a sprite.
+        from PIL import Image, ImageDraw
+        from replay.input_play import MARKER_COLOR, draw_target_markers
+        img = Image.new('RGB', (48, 24))
+        draw_target_markers(ImageDraw.Draw(img),
+                            [{'world_position': (10, 10),
+                              'hit_radius': 4, 'label': 'Z'}])
+        self.assertEqual(img.getpixel((10 - 4, 10)), MARKER_COLOR)
+        self.assertEqual(img.getpixel((10, 10 - 4)), MARKER_COLOR)
+        label_box = img.crop((15, 5, 47, 15))
+        # the default font is antialiased: any inked pixel proves the label
+        self.assertTrue(any(pixel != (0, 0, 0)
+                            for pixel in label_box.getdata()))
+
+    def test_markers_are_labelled_cell_centres_without_the_hero(self):
+        from replay.input_play import skirmish_markers
+        sk = {'state': {'positions': {'hero': (69, 86), 'ilon': (73, 81),
+                                      'zem': (70, 81)}}}
+        markers = skirmish_markers(sk)
+        self.assertEqual([m['label'] for m in markers],
+                         ['ilon marker (PORT_ONLY)', 'zem marker (PORT_ONLY)'])
+        self.assertEqual({m['world_position'] for m in markers},
+                         {(73 * 12 + 6, 81 * 9 + 4), (70 * 12 + 6, 81 * 9 + 4)})
+        self.assertEqual(skirmish_markers(None), ())
 
     def test_viewer_turn_two_executions_one_handover(self):
         # Same initialization and pass as the Viewer: saved state ->

@@ -1571,5 +1571,83 @@ class TestNativeMoveCost(unittest.TestCase):
         self.assertEqual(tight_steps, rich_steps)
 
 
+class TestParticipantOccupancySync(unittest.TestCase):
+    """The one current arrangement: save-bound participants in the world."""
+
+    def test_sync_relocates_bound_footprints_and_keeps_other_occupants(self):
+        world = GroundMovement(use_native_occupancy=True)
+        route = world.route_world
+        # A registered occupant outside the ternary participant domain.
+        route.occupancy[(54, 64)] = 7
+        placed = world.sync_participants(
+            {'hero': (73, 81), 'zem': (70, 81), 'ilon': (73, 78)})
+        self.assertEqual(placed, {'hero': (73, 81), 'zem': (70, 81),
+                                  'ilon': (73, 78)})
+        self.assertEqual(route.control_cell, (73, 81))
+        per_id = {}
+        for cell, occupant in route.occupancy.items():
+            per_id.setdefault(occupant, []).append(cell)
+        self.assertEqual(len(per_id[1]), 9)
+        self.assertEqual(len(per_id[2]), 9)
+        self.assertEqual(len(per_id[3]), 9)
+        self.assertEqual(per_id[7], [(54, 64)])
+        self.assertEqual(set(per_id[3]), {(73 + dx, 78 + dy)
+                                          for dx in (-1, 0, 1)
+                                          for dy in (-1, 0, 1)})
+        # No stale cell of the captured frame survives for a participant.
+        self.assertNotIn((76, 69), route.occupancy)
+        self.assertNotIn((65, 74), route.occupancy)
+
+    def test_sync_follows_the_executor_after_it_moved(self):
+        world = GroundMovement(use_native_occupancy=True)
+        self.assertTrue(world.command_cell((69, 86), 0))
+        now = 0
+        while world.moving or world.turning:
+            now += 17
+            world.advance(now)
+        self.assertEqual(world.current_cell, (69, 86))
+        world.sync_participants({'hero': (73, 81), 'zem': (70, 81),
+                                 'ilon': (73, 78)})
+        # The executor's actual cell wins over the saved start.
+        self.assertEqual(world.route_world.control_cell, (69, 86))
+
+    def test_sync_refusal_leaves_the_captured_occupancy_untouched(self):
+        world = GroundMovement(use_native_occupancy=True)
+        route = world.route_world
+        before = dict(route.occupancy)
+        control = route.control_cell
+        with self.assertRaises(UnsupportedRoute):
+            world.sync_participants({'hero': (73, 81), 'ilon': (53, 97)})
+        self.assertEqual(route.occupancy, before)
+        self.assertEqual(route.control_cell, control)
+        # Overlap: Zemfira's footprint over Ilon's captured cells.
+        with self.assertRaises(ValueError):
+            world.sync_participants({'hero': (73, 81), 'zem': (65, 74),
+                                     'ilon': (65, 74)})
+        self.assertEqual(route.occupancy, before)
+        with self.assertRaises(ValueError):
+            world.sync_participants({'zem': (70.5, 81)})
+        self.assertEqual(route.occupancy, before)
+
+
+class TestRouteNativeCost(unittest.TestCase):
+    def test_cost_matches_the_executed_walker_total(self):
+        from ground_movement import route_native_cost
+        start, route = (73, 78), ((72, 80), (71, 81))
+        cost = route_native_cost(start, route, profile_xy_step=(3.0, 2.0),
+                                 walk_tick_ms=53)
+        walker = ParticipantWalker.at_cell(
+            3, start, profile_xy_step=(3.0, 2.0), walk_tick_ms=53,
+            idle_tick_ms=53, ap=1_000_000, max_ap=1_000_000)
+        walker.command(route, 0)
+        now = 0
+        while walker.moving:
+            now += walker.tick_ms + 1
+            walker.advance(now)
+        self.assertEqual(cost, walker.total_cost)
+        self.assertGreater(cost, 0)
+        # The AP debit of the same walk is the cost in drain units.
+        self.assertEqual(walker.ap + (cost >> 3), 1_000_000)
+
 if __name__ == '__main__':
     unittest.main()

@@ -365,16 +365,7 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
         x, y = movement.destination[0] * 12 + 6, movement.destination[1] * 9 + 4
         draw.line((x - 4, y, x + 4, y), fill=(255, 220, 0))
         draw.line((x, y - 4, x, y + 4), fill=(255, 220, 0))
-    for marker in target_markers or ():
-        world_x, world_y = marker['world_position']
-        radius = max(1, int(marker.get('hit_radius', 6)))
-        draw.ellipse((world_x - radius, world_y - radius,
-                      world_x + radius, world_y + radius),
-                     outline=(255, 150, 40))
-        draw.line((world_x - radius, world_y, world_x + radius, world_y),
-                  fill=(255, 150, 40))
-        draw.line((world_x, world_y - radius, world_x, world_y + radius),
-                  fill=(255, 150, 40))
+    draw_target_markers(draw, target_markers)
     x, y = movement.camera
     width, height = movement.scenario['viewport_extent']
     frame = Image.new('RGB', tuple(movement.scenario['frame_size']))
@@ -382,6 +373,52 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
     if scale != 1:
         frame = frame.resize((frame.width // scale, frame.height // scale), Image.NEAREST)
     return frame
+
+
+MARKER_COLOR = (255, 150, 40)
+
+
+def draw_target_markers(draw, markers):
+    """Draw registered-actor markers (crosshair + optional PORT_ONLY label).
+
+    ``draw`` is an ImageDraw over the world image; each marker's
+    world_position follows the camera exactly like a ground click. The
+    marker claims no native sprite or hit geometry.
+    """
+    for marker in markers or ():
+        world_x, world_y = marker['world_position']
+        radius = max(1, int(marker.get('hit_radius', 6)))
+        draw.ellipse((world_x - radius, world_y - radius,
+                      world_x + radius, world_y + radius),
+                     outline=MARKER_COLOR)
+        draw.line((world_x - radius, world_y, world_x + radius, world_y),
+                  fill=MARKER_COLOR)
+        draw.line((world_x, world_y - radius, world_x, world_y + radius),
+                  fill=MARKER_COLOR)
+        label = marker.get('label')
+        if label:
+            draw.text((world_x + radius + 1, world_y - radius), label,
+                      fill=MARKER_COLOR)
+
+
+def skirmish_markers(sk):
+    """PORT_ONLY labelled markers for the skirmish's non-hero participants.
+
+    Each marker sits at the participant's CURRENT skirmish cell (the same
+    positions the resolver and the occupancy use), converted cell ->
+    world centre exactly like a ground click (x*12+6, y*9+4); the camera
+    is applied by compose_movement_view. The hero keeps its sprite, so
+    only other participants get a marker - no double image. A marker is
+    not a recovered sprite and claims no native hit geometry.
+    """
+    if sk is None:
+        return ()
+    positions = (sk.get('state') or {}).get('positions') or {}
+    return tuple(
+        {'world_position': (cell[0] * 12 + 6, cell[1] * 9 + 4),
+         'hit_radius': 6, 'label': '%s marker (PORT_ONLY)' % actor}
+        for actor, cell in positions.items()
+        if actor != 'hero' and cell is not None)
 
 
 def _wrap_dialogue(lines, font, width):
@@ -700,13 +737,15 @@ def read_save_state(path):
     from the save reader.
     """
     from save_reader import (load_hero_inventory, load_hero_root_attrs,
-                             load_hero_root_pools, load_hero_root_state,
-                             load_hero_tail, load_hero_worn_mods, load_world)
+                             load_hero_root_pools, load_hero_root_position,
+                             load_hero_root_state, load_hero_tail,
+                             load_hero_worn_mods, load_world)
 
     data = path.read_bytes()
     _tag, world = load_world(data)
     wallet, worn = load_hero_inventory(world)
     root_state = load_hero_root_state(world)
+    root_position = load_hero_root_position(world)
     # Attribute blocks for turn priorities: the root block and every
     # placed child's 71-dword block, plus the hero's worn id-24 total.
     root_attrs = load_hero_root_attrs(world)
@@ -731,6 +770,7 @@ def read_save_state(path):
         cast = None
     return {'saved_cast': cast, 'saved_wallet': wallet,
             'saved_worn': worn, 'saved_hero_root_state': root_state,
+            'saved_hero_position': root_position,
             'saved_hero_attrs': root_attrs, 'saved_children': children,
             'saved_effect_totals': effect_totals_of_worn,
             'saved_save_sha256': hashlib.sha256(data).hexdigest()}
@@ -775,7 +815,109 @@ def skirmish_priorities(saved):
     return out
 
 
-def skirmish_inputs(saved):
+# Explicit PORT_ONLY training scenario for the skirmish on a loaded RL_5
+# save. Every value here is a DECLARED SCENARIO PARAMETER - not a field
+# of the save and not a measured native value: no native NPC weapon
+# range/cost/speed profile is recovered in this port. The measured
+# Ilon-turn profile (AI_TURN_PROFILES) is bound to one save SHA only and
+# is never transplanted; these values are deliberately distinct from it
+# and from the hero's own captured profile. The declared approach profile
+# is synthetic, not any actor's measured speed.
+SKIRMISH_TRAINING = {
+    'label': 'PORT_ONLY training skirmish on the loaded RL_5 map',
+    'actors': {
+        'ilon': {
+            'turn_ap': 20,
+            'weapon_cost': 8,
+            'weapon_range': 6,
+            'approach': {
+                'profile_xy_step': (3.0, 2.0),
+                'walk_tick_ms': 53,
+                'idle_tick_ms': 53,
+                'max_ticks': 64,
+                'source': ('PORT_ONLY training profile: synthetic, not a '
+                           'native NPC speed'),
+            },
+        },
+    },
+}
+
+
+def saved_participant_cells(saved):
+    """{actor: cell} from the save's own BT_HERO records, bound names only.
+
+    hero: the root object's leading position pair (load_hero_root_position).
+    zem/ilon: the placed child whose dynamic lit-name id resolves through
+    dynamiclitnames.sdb to the actor's person label (AI_ACTOR_PERSON_LABELS;
+    slot1: 46 Земфира, 49 Илон). A label matching no child or several
+    children is omitted - never a guessed cell. These are SAVED fields;
+    nothing here is a scenario parameter.
+    """
+    from combat_sim import AI_ACTOR_PERSON_LABELS
+    out = {}
+    hero = saved.get('saved_hero_position')
+    if hero is not None:
+        out['hero'] = tuple(hero)
+    try:
+        from person_labels import load_person_labels
+        labels = load_person_labels()
+    except Exception:
+        labels = {}
+    children = saved.get('saved_children') or ()
+    for actor, label in AI_ACTOR_PERSON_LABELS.items():
+        matched = [tuple(child.position_pair) for child in children
+                   if labels.get(child.name_id) == label]
+        if len(matched) == 1:
+            out[actor] = matched[0]
+    return out
+
+
+def _skirmish_scene_positions(saved, movement):
+    """(positions, refusal) for the skirmish scene on the loaded map.
+
+    positions binds every participant from the save with the hero's cell
+    taken from THIS executor (it may have left the start cell before the
+    skirmish began) and rebuilds the movement's one current occupancy
+    arrangement. Refused with a reason when a participant is unbound or
+    its footprint cannot stand on the captured map; the occupancy stays
+    untouched on refusal (GroundMovement.sync_participants is atomic).
+    """
+    from ground_routes import UnsupportedRoute
+    cells = saved_participant_cells(saved)
+    missing = [name for name in ('hero', 'zem', 'ilon') if name not in cells]
+    if missing:
+        return None, ('no bound save placement for %s'
+                      % ', '.join(missing))
+    positions = dict(cells)
+    positions['hero'] = tuple(movement.current_cell)
+    try:
+        movement.sync_participants(positions)
+    except (UnsupportedRoute, ValueError) as exc:
+        return None, str(exc)
+    return positions, None
+
+
+def _training_skirmish_extra(kwargs, profile):
+    """Add SKIRMISH_TRAINING's declared inputs; a measured profile wins."""
+    for actor, spec in SKIRMISH_TRAINING['actors'].items():
+        if profile is not None and actor in profile['actors']:
+            continue  # measured AP/cost of this exact save state wins
+        kwargs.setdefault('pools', {}).setdefault(actor, [0, spec['turn_ap']])
+        kwargs.setdefault('weapon_cost', {}).setdefault(
+            actor, spec['weapon_cost'])
+        kwargs.setdefault('weapon_range', {})[actor] = spec['weapon_range']
+        kwargs.setdefault('turn_ap', {})[actor] = spec['turn_ap']
+        approach = dict(spec['approach'])
+        kwargs.setdefault('npc_approach', {})[actor] = approach
+        from ground_movement import route_native_cost
+        kwargs['resolver_route_cost'] = (
+            lambda start, route, _a=approach: route_native_cost(
+                start, route, profile_xy_step=_a['profile_xy_step'],
+                walk_tick_ms=_a['walk_tick_ms'],
+                idle_tick_ms=_a.get('idle_tick_ms')))
+
+
+def skirmish_inputs(saved, movement=None, training=False):
     """new_skirmish kwargs from the loaded save, or (None, refusal text).
 
     Hero pools/ammo come from the save. A verified AI-turn profile
@@ -786,6 +928,17 @@ def skirmish_inputs(saved):
     priorities are passed with current='hero': the Viewer attaches to
     the hero's turn (a resumed turn), while a fresh battle starts at
     the queue head through new_skirmish's default or skirmish_start.
+
+    movement (the loaded RL_5 executor): when the save binds every
+    participant cell and the arrangement fits the captured map, the
+    skirmish gets the save's positions, the executor's route world and
+    a route-length source, and the executor's occupancy is rebuilt to
+    that one arrangement. An incompatible map keeps the limited model
+    (no positions are passed and the refusal reason is only reported
+    when training asks for it).
+
+    training=True enables SKIRMISH_TRAINING's declared PORT_ONLY
+    parameters on top (explicitly chosen, not part of ordinary loading).
     """
     from combat_sim import (FAMILY_AMMO, ai_turn_profile, demo_hero_ammo,
                             worn_ranged_family)
@@ -822,6 +975,19 @@ def skirmish_inputs(saved):
             turn_ap[actor] = spec['turn_ap']
         kwargs.update(pools=actor_pools, weapon_cost=actor_costs,
                       turn_ap=turn_ap)
+    scene_refusal = None
+    if movement is not None:
+        positions, scene_refusal = _skirmish_scene_positions(saved, movement)
+        if positions is not None:
+            kwargs.update(positions=positions,
+                          route_world=movement.route_world)
+    if training:
+        if movement is None:
+            return None, ('Skirmish training refused: the RL_5 movement '
+                          'executor is not loaded')
+        if scene_refusal is not None:
+            return None, 'Skirmish training refused: %s' % scene_refusal
+        _training_skirmish_extra(kwargs, profile)
     priorities = skirmish_priorities(saved)
     if {'hero', 'ilon', 'zem'} <= set(priorities):
         # Every possible viewer participant is covered: pass the order.
@@ -1305,6 +1471,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'saved_wallet': None, 'saved_wallet_slot': None,
         'saved_worn': (), 'saved_hero_root_state': None,
         'saved_cast': None, 'cast_index': 0, 'skirmish': None,
+        'skirmish_training': False,
         'saved_owner_items_window': None, 'saved_owner_items_photos': [],
         'global_map_window': None, 'global_map_photo': None,
         'scene_overview_window': None, 'scene_overview_photo': None,
@@ -2953,10 +3120,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def compose_world_view():
         if movement is not None:
-            markers = (state['zemfira_target'],) if state['zemfira_target'] else ()
+            markers = list(skirmish_markers(state.get('skirmish')))
+            if state['zemfira_target']:
+                markers.insert(0, state['zemfira_target'])
             return compose_movement_view(scene, movement, sprite, scale,
                                          presentation=entity_presentation,
-                                         target_markers=markers)
+                                         target_markers=tuple(markers))
         if l13_movement is not None:
             return compose_l13_movement_view()
         return compose(scene, player, sprite, scale,
@@ -3766,7 +3935,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         sk = state.get('skirmish')
         if sk is not None:
             return sk
-        kwargs, refusal = skirmish_inputs(state)
+        kwargs, refusal = skirmish_inputs(
+            state, movement=movement,
+            training=bool(state.get('skirmish_training')))
         if kwargs is None:
             label.configure(text=refusal)
             return None
@@ -3774,9 +3945,56 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['skirmish'] = sk
         return sk
 
+    def _skirmish_report(events):
+        # One line per resolver decision and approach: who moved or
+        # refused, from where to where, the AP before/after and why it
+        # stopped. Built only from recorded events, never a forecast.
+        lines = []
+        for ev in events:
+            if ev.get('via') == 'approach':
+                if ev.get('refused'):
+                    lines.append('%s approach vs %s refused: %s'
+                                 % (ev['src'], ev['tgt'], ev['refused']))
+                else:
+                    lines.append(
+                        '%s approached %s: %s->%s AP %s->%s stopped=%s '
+                        '(%s ticks)'
+                        % (ev['src'], ev['tgt'], tuple(ev['from']),
+                           tuple(ev['to']), ev.get('ap_before'),
+                           ev.get('ap_after'), ev.get('stopped'),
+                           ev.get('ticks')))
+            elif ev.get('via') == 'resolver':
+                lines.append('%s resolver vs %s: %s%s'
+                             % (ev['src'], ev['tgt'], ev.get('outcome'),
+                                (' (%s)' % ev['reason'])
+                                if ev.get('reason') else ''))
+        return lines
+
+    def _sync_skirmish_occupancy(sk):
+        # One current arrangement after every action: the hero cell is the
+        # executor's ACTUAL cell (it may have walked away from the saved
+        # start), the other participants' cells are the skirmish's executed
+        # positions. The executor's occupancy follows them; a failure is
+        # shown, never swallowed.
+        if movement is None or sk is None:
+            return
+        positions = sk['state'].setdefault('positions', {})
+        if not positions:
+            return
+        positions['hero'] = tuple(movement.current_cell)
+        try:
+            movement.sync_participants(positions)
+        except Exception as exc:
+            label = state.get('battle_label')
+            if label is not None:
+                label.configure(
+                    text='Skirmish occupancy sync error: %r' % (exc,))
+            raise
+
     def _skirmish_finish(sk, events):
         # Flash hero hits, mirror pools/LIFE into saved_cast, and
         # label the shared state (round/turn/AP/ammo).
+        _sync_skirmish_occupancy(sk)
         label = state.get('battle_label')
         st = sk['state']
         tick = 0
@@ -3816,13 +4034,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                          st['life']['hero'], st['pools']['hero'][1],
                          st['life']['ilon'])))
             return
+        report = _skirmish_report(events)
         label.configure(
             text=('Skirmish r%d turn=%s: hero LIFE %d EP %d AP %d '
                   '| Ilon LIFE %d | ammo %d'
                   % (sk['round'], sk.get('current'),
                      st['life']['hero'], st['pools']['hero'][0],
                      st['pools']['hero'][1], st['life']['ilon'],
-                     ammo_left)))
+                     ammo_left))
+            + (('\n' + '\n'.join(report)) if report else ''))
 
     def run_skirmish_attack():
         # PORT_ONLY skirmish ACTION (one hero action this turn,
@@ -3850,11 +4070,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             try:
                 st.setdefault('positions', {})['hero'] = tuple(
                     int(v) for v in movement.current_cell)
-            except Exception:
-                pass
+            except Exception as exc:
+                label.configure(
+                    text='Skirmish hero position error: %r' % (exc,))
+                raise
             _skirmish_finish(sk, skirmish_action(sk))
-        except Exception:
-            return
+        except Exception as exc:
+            label.configure(text='Skirmish attack error: %r' % (exc,))
+            raise
 
     def run_skirmish_move(screen_x, screen_y):
         # PORT_ONLY skirmish MOVE: one hero ground command for the
@@ -3876,8 +4099,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             _skirmish_finish(sk, skirmish_move(
                 sk, target, int(time.monotonic() * 1000),
                 movement=movement))
-        except Exception:
-            return
+        except Exception as exc:
+            label.configure(text='Skirmish move error: %r' % (exc,))
+            raise
 
     def run_skirmish_end_turn():
         # PORT_ONLY skirmish PASS (native Space): AI participants
@@ -3892,8 +4116,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if sk is None:
                 return
             _skirmish_finish(sk, skirmish_end_turn(sk))
-        except Exception:
-            return
+        except Exception as exc:
+            label.configure(text='Skirmish end turn error: %r' % (exc,))
+            raise
+
+    def toggle_skirmish_training():
+        # Explicit opt-in for SKIRMISH_TRAINING's declared PORT_ONLY
+        # inputs. Dropping the current skirmish makes the next action
+        # rebuild it in the chosen mode; nothing is carried over.
+        state['skirmish_training'] = not state['skirmish_training']
+        state['skirmish'] = None
+        training_button.configure(
+            text='Training skirmish: %s' % (
+                'ON (PORT_ONLY)' if state['skirmish_training'] else 'off'))
+        label = state.get('battle_label')
+        if label is not None:
+            label.configure(text=(
+                SKIRMISH_TRAINING['label'] + ': declared training inputs, '
+                'save positions' if state['skirmish_training']
+                else 'Skirmish: ordinary saved inputs (training off)'))
 
     def open_quest_journal():
         if state['current_quests'] is None:
@@ -10268,6 +10509,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         details_parent, text='Skirmish end turn (PORT_ONLY)',
         command=run_skirmish_end_turn)
     skirmish_end_button.pack()
+    training_button = tkinter.Button(
+        details_parent, text='Training skirmish: off',
+        command=toggle_skirmish_training)
+    training_button.pack()
     state['battle_label'] = tkinter.Label(details_parent, text='')
     state['battle_label'].pack()
     if (dialogue_pages and display_fit_mode

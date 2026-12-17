@@ -1044,6 +1044,7 @@ def _npc_approach(sk, actor, target) -> list:
             max_ap=(st.get('turn_ap') or {}).get(actor, pools[actor][1]))
         walkers[actor] = walker
     walker.ap = pools[actor][1]
+    ap_before = walker.ap
     # The clock continues from the walker's last tick: a command never
     # restarts time at zero and never resets the fractional world.
     now = walker.last_tick if walker.last_tick is not None else 0
@@ -1075,6 +1076,7 @@ def _npc_approach(sk, actor, target) -> list:
              'path': [list(cell) for cell in route],
              'ticks': ticks, 'total_steps': walker.steps,
              'acc_before': acc_before,
+             'ap_before': ap_before,
              'ap_after': walker.ap,
              'acc_after': walker.accumulator, 'stopped': walker.stopped}]
 

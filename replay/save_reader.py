@@ -237,6 +237,26 @@ def load_hero_root_state(world):
         struct.unpack_from('<i', body, HERO_ROOT_LIFE_OFFSET)[0])
 
 
+def load_hero_root_position(world):
+    """The root object's leading dword pair: the hero's saved cell.
+
+    The native type-2 root restore reads three dwords before the
+    0x11c-byte block (the layout save_editor anchors HERO_ROOT_LIFE_OFFSET
+    on); the first two are the FUN_140011ac position pair the placed
+    children also carry, the third is the heading. Numeric corroboration:
+    for runtime/disposable/base slot1 the pair is (73, 81), exactly the
+    cell of the live RL_5 capture of the same hero (initial world 882,733
+    in evidence/scenarios/slot1-rl5-movement.json). Returns (x, y).
+    """
+    try:
+        _length, body = load_hero(world)
+    except struct.error as exc:
+        raise SavError('BT_HERO header is truncated') from exc
+    if 8 > len(body):
+        raise SavError('BT_HERO root position is truncated')
+    return struct.unpack_from('<2i', body, 0)
+
+
 def load_hero_root_pools(world):
     """Hero root LIFE/EP/AP pool dwords (actor+0x14fc/+0x1500/+0x1504).
 

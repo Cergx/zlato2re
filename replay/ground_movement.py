@@ -524,6 +524,75 @@ class GroundMovement:
         self.route_error = None
         return True
 
+    def sync_participants(self, cells):
+        """Relocate the bound participant footprints to one current arrangement.
+
+        ``cells`` maps participant names (hero/zem/ilon - the skirmish
+        actor names, same entity ids as combat_sim._REPLAY_KEYS) to grid
+        cells: the save's own placed-actor records joined by technical
+        names, with the hero's cell taken from THIS executor (it may have
+        left the start cell before the skirmish began). Every bound
+        participant's captured footprint is removed and re-placed at its
+        current cell, so no stale or duplicate cell survives; other
+        registered occupants of the snapshot stay as captured. The hero's
+        cell becomes the control cell and entity 1 stays the ignored
+        actor for its own routing.
+
+        This is the PORT_ONLY dynamic occupancy the captured command-time
+        snapshot does not carry; call it again after every move with the
+        executor's cells. Returns {name: cell} for the placed participants.
+        """
+        world = self.route_world
+        if not (world.frozen_occupancy_enabled
+                or world.native_occupancy_enabled):
+            raise ValueError(
+                'participant sync needs a captured occupancy snapshot')
+        entity_of = {'hero': 1, 'zem': 2, 'ilon': 3}
+        bound = {}
+        for name, cell in cells.items():
+            if name not in entity_of or cell is None:
+                continue
+            if (not isinstance(cell, (tuple, list)) or len(cell) != 2
+                    or any(type(value) is not int for value in cell)):
+                raise ValueError(
+                    '%s cell must be an integer pair, got %r' % (name, cell))
+            bound[entity_of[name]] = tuple(cell)
+        bound[1] = tuple(self.current_cell)
+        for entity_id, cell in bound.items():
+            if not world.known(cell):
+                raise UnsupportedRoute(
+                    'participant %d cell %s is outside the captured '
+                    'occupancy patch' % (entity_id, cell))
+            for dx, dy in world.footprint:
+                point = (cell[0] + dx, cell[1] + dy)
+                if not world.known(point):
+                    raise UnsupportedRoute(
+                        'participant %d footprint at %s leaves the captured '
+                        'occupancy patch' % (entity_id, cell))
+                if point in world.terrain:
+                    raise UnsupportedRoute(
+                        'participant %d footprint at %s is blocked terrain'
+                        % (entity_id, cell))
+        # Validate the whole arrangement on a copy: a refused placement
+        # leaves the captured occupancy untouched.
+        pending = {cell: occupant for cell, occupant in world.occupancy.items()
+                   if occupant not in bound}
+        placed = {}
+        for entity_id, cell in bound.items():
+            for dx, dy in world.footprint:
+                point = (cell[0] + dx, cell[1] + dy)
+                other = pending.get(point)
+                if other is not None:
+                    raise ValueError(
+                        'participant %d footprint at %s overlaps occupant %d'
+                        % (entity_id, cell, other))
+                pending[point] = entity_id
+            placed[entity_id] = cell
+        world.occupancy = pending
+        world.control_cell = bound[1]
+        return {name: placed[entity_id]
+                for name, entity_id in entity_of.items() if entity_id in placed}
+
     def _select_segment(self):
         target = self.route[self.route_index]
         step = segment_step(self.controlled.float_world, target,
@@ -700,6 +769,7 @@ class ParticipantWalker:
     stopped: str | None = None
     steps: int = 0
     command_steps: int = 0
+    total_cost: int = 0
 
     @classmethod
     def at_cell(cls, entity_id, cell, *, profile_xy_step, walk_tick_ms,
@@ -765,7 +835,9 @@ class ParticipantWalker:
 
     def _publish_step(self):
         self.float_world = self.next_world
-        self.accumulator += native_move_cost(self.velocity)
+        cost = native_move_cost(self.velocity)
+        self.total_cost += cost
+        self.accumulator += cost
         self.ap, self.accumulator, _debit = drain_ap(self.ap, self.accumulator)
         self.steps += 1
         self.command_steps += 1
@@ -817,3 +889,32 @@ class ParticipantWalker:
                 self._publish_step()
             changed = True
         return changed
+
+
+def route_native_cost(start_cell, route, *, profile_xy_step, walk_tick_ms,
+                      idle_tick_ms=None, max_steps=10000):
+    """Accumulated native movement cost (+0x618) of executing one cell route.
+
+    Runs the ParticipantWalker's own publish sequence from the start cell
+    centre with an unbounded AP pool and sums native_move_cost per step:
+    exactly the units the AP drain consumes (>>3) and the resolver's path
+    forecast reports (FUN_14021754 accumulation >> 3). It is a length
+    source for a planned route, not a measurement of a native NPC speed:
+    the profile is the caller's explicit input. Raises UnsupportedRoute
+    when the walker cannot execute the route; returns None when the
+    max_steps bound is reached without completing it.
+    """
+    idle = walk_tick_ms if idle_tick_ms is None else idle_tick_ms
+    walker = ParticipantWalker.at_cell(
+        0, start_cell, profile_xy_step=profile_xy_step,
+        walk_tick_ms=walk_tick_ms, idle_tick_ms=idle,
+        ap=10 ** 6, max_ap=10 ** 6)
+    if not walker.command(route, 0):
+        return None
+    now = 0
+    while walker.moving and walker.steps < max_steps:
+        now += walker.tick_ms + 1
+        walker.advance(now)
+    if walker.moving:
+        return None
+    return walker.total_cost

@@ -1,0 +1,41 @@
+{
+  "title": "RL_5 skirmish training in the Viewer: save-bound participant placement, one occupancy arrangement, the approach, and the marker/report boundary",
+  "date": "2026-12-17",
+  "history": "extends the skirmish viewer path (tests/fixtures/skirmish/ilon-turn-slot1.sav, AI_TURN_PROFILES) and the participant walker (54dd9b7e17); the earlier records are not superseded, only the Viewer path gains the map inputs",
+  "saves": {
+    "52ab": "tests/fixtures/skirmish/ilon-turn-slot1.sav and C:/re/zlato2game/Saves/slot1.sav, sha256 52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b (both verified equal)",
+    "a52e": "runtime/disposable/base/game/Saves/slot1.sav, sha256 a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c; copied unchanged to tests/fixtures/skirmish/rl5-viewer-slot1.sav so tests never read the mutable runtime tree",
+    "same_name_not_identity": "the two slot1.sav files differ; the sha256 is the only identity key used"
+  },
+  "saved_fields": {
+    "source": "replay/save_reader.py: BT_HERO root leading pair (load_hero_root_position), placed-child position_pair and name_id (load_hero_tail), BT_INFO area key",
+    "52ab": {"area": "RL_5", "hero": [56, 86], "zem(46)": [53, 97], "ilon(49)": [43, 88]},
+    "a52e": {"area": "RL_5", "hero": [73, 81], "zem(46)": [70, 81], "ilon(49)": [73, 78]},
+    "technical_name_binding": "actor <- dynamiclitnames.sdb label of name_id (46 Земфира, 49 Илон via AI_ACTOR_PERSON_LABELS), never the placement string: L0.P357_Evil_Ghost is Илон",
+    "corroboration": "the a52e hero pair (73,81) is exactly the live-captured control cell of evidence/scenarios/slot1-rl5-movement.json (initial world 882,733)"
+  },
+  "scenario_parameters": {
+    "what": "SKIRMISH_TRAINING in replay/input_play.py - declared PORT_ONLY inputs, NOT save fields and NOT measured native values",
+    "ilon": {"turn_ap": 20, "weapon_cost": 8, "weapon_range": 6,
+             "approach": {"profile_xy_step": [3.0, 2.0], "walk_tick_ms": 53,
+                          "idle_tick_ms": 53, "max_ticks": 64,
+                          "source": "PORT_ONLY training profile: synthetic, not a native NPC speed"}},
+    "not_transplanted": "the measured Ilon-turn profile (52ab: AP 40, cost 15) is keyed by save sha256 and is never applied to a52e; the training values are distinct from it and from the hero's captured profile (5.833, 5.0)"
+  },
+  "occupancy": {
+    "default_snapshot": "evidence/scenarios/slot1-rl5-terrain-detours.json viewer snapshot: id2 (76,69), id3 (65,74) - a command-time frame, not this save's placement",
+    "sync": "GroundMovement.sync_participants relocates exactly the bound footprints (atomic on refusal), keeps other registered occupants, sets control_cell to the executor's actual hero cell",
+    "a52e_result": "id1 9 cells at (73,81), id2 9 at (70,81), id3 9 at (73,78); no stale cell of the snapshot frame remains",
+    "incompatible": "52ab's cells are outside the captured patch [54,64,80,90]: the ordinary path keeps the limited model, training refuses with the reason"
+  },
+  "approach": {
+    "sequence": "new_skirmish(training) -> skirmish_move hero (69,86) -> occupancy sync -> skirmish_end_turn",
+    "event": "ilon approach (73,78)->(73,81), 12 ticks, AP 20->17, stopped in-range; then two admitted attacks AP 17->9->1 and the AP gate ends the turn",
+    "second_turn": "begin_turn restores AP 20; in range, no approach; the AP gate ends the turn at 0",
+    "undecided": "without a training profile (no AP/cost source) the connected resolver is undecided: no walker, no AP write, no approach"
+  },
+  "viewer_boundary": {
+    "verified": "the module-level functions the Viewer callbacks call (skirmish_inputs, new_skirmish, skirmish_move, skirmish_end_turn, skirmish_markers, draw_target_markers) in tests/test_skirmish_viewer_path.py and the occupancy/sync in tests/test_ground_movement.py",
+    "not_verified": "the real Tk Viewer handlers (nested closures in replay/input_play.py main): the live-desktop gate is an explicit attended opt-in (ZLATO2RE_LIVE_DESKTOP=1) and this run is unattended, so no window was created and no click/End-turn was delivered through Tk"
+  }
+}
