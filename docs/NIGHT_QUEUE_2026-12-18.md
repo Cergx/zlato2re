@@ -3,9 +3,10 @@
 Рабочая доска для будущего ночного OMP `/loop`. Первая редакция закоммичена
 `d0ddf4cc7a`; эта редакция учитывает правки оператора. Подключение к
 активному циклу описано ниже и всегда сверяется с фактическим HEAD.
-Текущий цикл RE-C594 — paused administrative handoff (`loop_allowed:false`,
-`authorized_starts:0`, `operator_session_authorization_required:true`).
-Ничего в STATE/NEXT, TASK_PLAN, GLOBAL_PLAN, владельце или STOP не менялось.
+Текущий цикл RE-C594 закрыт как superseded до итерации (0 стартов), и
+активирован преемник **RE-C595 r1** (N=5, hard max 10, review не позже
+итерации 2689, следующая возможная итерация 2685, фактических стартов 0).
+Фактическое состояние всегда сверяется с `python tools/re_workflow.py status`.
 
 Связанные входы: `docs/RE_TASKS.md` (живые строки «Слоты оружия (637)»,
 «Отложено (side не в сейве) Носимые слоты», «Карточка героя из сейва»),
@@ -21,10 +22,10 @@ REPORTS и `reviews/workflow-status.json` (см. `docs/AUTONOMOUS_RE_CYCLE_WORKF
 разделы "Before substantive work" и "OMP continuation"). `docs/RE_TASKS.md` —
 входная доска оператора, не источник диспетчеризации.
 
-Подключение выполняется штатным переходом при смене результата
+Подключение выполнялось штатным переходом при смене результата
 (close-and-reselect), а не ревизией «same outcome»: административная пауза с
-нулём стартов закрывается честно, и `re-strategist` (@slow) пишет преемника по
-этой доске. Фактические cycle/revision/N/старты/review-интервал всегда берутся
+нулём стартов закрыта честно, `re-strategist` (@slow) через проверяемый bridge
+написал преемника по этой доске (RE-C594 → RE-C595, 2026-12-18). Фактические cycle/revision/N/старты/review-интервал всегда берутся
 из `AUTONOMOUS_RE_TASK_PLAN.md` и `python tools/re_workflow.py status`, не из
 этой доски. `/loop` запускается только отдельной командой оператора.
 
