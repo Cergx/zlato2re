@@ -473,6 +473,267 @@ class SkirmishViewerPathTest(unittest.TestCase):
             set_life(st, 'hero', st['life']['hero'] - value)
         self.assertTrue(battle_over(st))
 
+class SkirmishHiddenWindowTest(unittest.TestCase):
+    """The real Viewer through main -> play -> registered widgets.
+
+    The Tk root is a test subclass that withdraws itself before the first
+    update, suppresses zoomed/focus and runs a bounded driver instead of
+    mainloop, destroying its own window in finally. Nothing touches the
+    desktop: no window is shown, no focus is taken, no physical click is
+    sent. Only hidden-window state and the drawn image are checked - never
+    visible layout.
+    """
+
+    def test_training_sequence_in_a_hidden_window(self):
+        self._run()
+
+    def _run(self):
+        import re
+        import tempfile
+        import tkinter
+        from unittest import mock
+        import skirmish_ui
+        from replay.input_play import main
+
+        captured, errors, steps = [], [], []
+
+        class HiddenTk(tkinter.Tk):
+            def __init__(self, *a, **k):
+                super().__init__(*a, **k)
+                self.withdraw()  # hidden before the first update
+
+            def state(self, *a, **k):
+                if a and a[0] == 'zoomed':
+                    return None  # suppressed: never maximize
+                return super().state(*a, **k)
+
+            def focus_force(self, *a, **k):
+                return None
+
+            def focus_set(self, *a, **k):
+                return None
+
+            def mainloop(self, *a, **k):
+                try:
+                    self.report_callback_exception = (
+                        lambda *exc: errors.append(exc))
+                    driver(self)
+                finally:
+                    self.destroy()
+
+        real_cls = skirmish_ui.SkirmishUI
+        baseline = {}
+
+        class Capture(real_cls):
+            def __init__(self, *a, **k):
+                super().__init__(*a, **k)
+                if not captured:
+                    # first callback: nothing has run yet, so this is the
+                    # coherent pre-training state the load left behind
+                    combat = self.movement.combat
+                    baseline.update({
+                        'saved_cast': self.state.get('saved_cast'),
+                        'hero_cell': tuple(self.movement.current_cell),
+                        'hero_world': self.movement.controlled.world_position,
+                        'hero_float': self.movement.controlled.float_world,
+                        'executor_ap': combat.ap if combat else None,
+                        'executor': combat,
+                    })
+                captured.append(self)
+
+        def widgets(root):
+            stack = [root]
+            while stack:
+                widget = stack.pop()
+                yield widget
+                stack.extend(widget.winfo_children())
+
+        def find(root):
+            training = end = attack = ground = None
+            grounds = 0
+            for widget in widgets(root):
+                if isinstance(widget, tkinter.Button):
+                    text = str(widget.cget('text'))
+                    if text.startswith('Training skirmish'):
+                        training = widget
+                    elif text.startswith('Skirmish end turn'):
+                        end = widget
+                    elif text.startswith('Skirmish attack'):
+                        attack = widget
+                elif (isinstance(widget, tkinter.Label)
+                      and 'on_image_click' in str(widget.bind('<Button-1>'))):
+                    ground = widget
+                    grounds += 1
+            self.assertEqual(grounds, 1, 'one bound ground image label')
+            return training, end, attack, ground
+
+        def click(widget, x, y):
+            # The registered <Button-1> Tcl command with the event fields
+            # substituted exactly as Tk would: a synthetic pointer event
+            # is dropped on an unmapped widget, the binding command is not.
+            script = str(widget.bind('<Button-1>'))
+            found = re.search(r'\[(\d+\S+)', script)
+            self.assertIsNotNone(found, script)
+            widget.tk.call(found.group(1), '0', '1', '0', '0', '??', '0',
+                           '0', '0', str(x), str(y), '??', '0', '??', '??',
+                           str(widget), '4', '0', '0', '??')
+
+        def label_ap(text):
+            found = re.search(r'AP (-?\d+)', text)
+            return int(found.group(1)) if found else None
+
+        def record(name, root, ground):
+            root.update()
+            ui = captured[-1]
+            sk = ui.state.get('skirmish')
+            cast = ui.state.get('saved_cast')
+            combat = ui.movement.combat
+            step = {
+                'name': name,
+                'training': bool(ui.state.get('skirmish_training')),
+                'button': str(ui.training_button.cget('text')),
+                'round': sk['round'] if sk else None,
+                'label': str(ui.label.cget('text')),
+                'label_ap': label_ap(str(ui.label.cget('text'))),
+                'life': sk['state']['life']['hero'] if sk else None,
+                'pools': list(sk['state']['pools']['hero']) if sk else None,
+                'turn_ap': dict(sk['state']['turn_ap']) if sk else None,
+                'executor_ap': combat.ap if combat else None,
+                'executor_max': combat.max_ap if combat else None,
+                'executor_obj': combat,
+                'saved_cast': cast[0] if cast else None,
+                'hero_cell': tuple(ui.movement.current_cell),
+                'hero_world': ui.movement.controlled.world_position,
+                'hero_float': ui.movement.controlled.float_world,
+                'ilon': (sk['state']['positions'].get('ilon')
+                         if sk else None),
+                'markers': len(ui.markers()),
+                'snapshot': ui.state.get(
+                    'skirmish_training_snapshot') is not None,
+                'image': bool(ground.cget('image')),
+            }
+            steps.append(step)
+            return step
+
+        def driver(root):
+            training, end, attack, ground = find(root)
+            self.assertIsNotNone(training)
+            self.assertIsNotNone(end)
+            self.assertIsNotNone(attack)
+            self.assertIsNotNone(ground)
+            training.invoke()
+            on = record('training on', root, ground)
+            self.assertTrue(on['training'])
+            camera = captured[-1].movement.camera
+            # cell (69,86) -> world (834,778) -> image point (world - camera)
+            click(ground, 834 - camera[0], 778 - camera[1])
+            record('first click (69,86)', root, ground)
+            end.invoke()
+            record('end turn 1', root, ground)
+            training.invoke()
+            record('training off', root, ground)
+            training.invoke()
+            record('training on again', root, ground)
+            end.invoke()
+            record('re-on end turn', root, ground)
+            attack.invoke()
+            record('re-on second turn attack', root, ground)
+            # a different save arrives through the real browser callback
+            browse = next(
+                w for w in widgets(root) if isinstance(w, tkinter.Button)
+                and str(w.cget('text')).startswith('Browse save slots'))
+            browse.invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if isinstance(w, tkinter.Toplevel)]
+            self.assertEqual(len(tops), 1)
+            table = next(w for w in widgets(tops[0])
+                         if w.winfo_class() == 'Treeview')
+            if not table.get_children():
+                self.skipTest('no configured save slots to reload')
+            wallet = next(
+                w for w in widgets(tops[0]) if isinstance(w, tkinter.Button)
+                and str(w.cget('text')).startswith('Preview wallet'))
+            wallet.invoke()
+            reloaded = record('save reloaded', root, ground)
+            from replay.input_play import read_save_state
+            from automation.host_paths import resolve_host_path
+            path = (resolve_host_path('authoritative_zlato2', must_exist=True)
+                    / 'Saves' / captured[-1].state['saved_wallet_slot'])
+            parsed = read_save_state(path)
+            self.assertEqual(reloaded['saved_cast'], parsed['saved_cast'][0])
+
+        with mock.patch.object(tkinter, 'Tk', HiddenTk), \
+                mock.patch.object(skirmish_ui, 'SkirmishUI', Capture):
+            with tempfile.TemporaryDirectory(dir=str(ROOT / 'runs'), prefix='hidden-window-') as out:
+                main(['--play', 'rl_5', '--save-file', str(RL5_SAVE),
+                      '--output', out])
+        self.assertEqual(errors, [])
+        self.steps = steps
+        by_name = {step['name']: step for step in steps}
+        load = baseline
+        on = by_name['training on']
+        click = by_name['first click (69,86)']
+        turn = by_name['end turn 1']
+        off = by_name['training off']
+        again = by_name['training on again']
+        second_turn = by_name['re-on end turn']
+        second_attack = by_name['re-on second turn attack']
+        reloaded = by_name['save reloaded']
+        # the training starts from the save's own reserve, never a global max
+        self.assertEqual(on['turn_ap'],
+                         {'hero': load['saved_cast'][0][2], 'ilon': 20})
+        self.assertEqual(on['button'], 'Training skirmish: ON (PORT_ONLY)')
+        # one reserve in model, executor, saved_cast and the UI
+        for step in (click, turn):
+            sources = {step['pools'][1], step['executor_ap'],
+                       step['saved_cast'][2], step['label_ap']}
+            self.assertEqual(len(sources), 1, step)
+            self.assertEqual(step['saved_cast'][0], step['life'])
+            self.assertEqual(step['executor_max'], step['turn_ap']['hero'])
+        self.assertEqual(click['hero_cell'], (69, 86))
+        self.assertTrue(click['image'])
+        self.assertEqual(turn['round'], 2)
+        self.assertEqual(turn['ilon'], (73, 81))
+        self.assertEqual(turn['hero_cell'], (69, 86))
+        self.assertIn('Skirmish r2 turn=hero', turn['label'])
+        self.assertEqual(turn['markers'], 2)
+        # OFF restores the pre-training state whole
+        self.assertFalse(off['training'])
+        self.assertEqual(off['button'], 'Training skirmish: off')
+        self.assertIsNone(off['saved_cast'] and None)
+        self.assertEqual(off['saved_cast'], load['saved_cast'][0])
+        self.assertEqual(off['hero_cell'], load['hero_cell'])
+        self.assertEqual(off['hero_world'], load['hero_world'])
+        self.assertEqual(off['hero_float'], load['hero_float'])
+        self.assertEqual(off['executor_ap'], load['executor_ap'])
+        self.assertIs(off['executor_obj'], load['executor'])
+        self.assertEqual(off['markers'], 0)
+        # ON again builds from the restored save: round 1, Ilon at her start
+        self.assertEqual(again['round'], 1)
+        self.assertEqual(again['ilon'], (73, 78))
+        self.assertEqual(again['life'], again['saved_cast'][0])
+        # a second turn that spends AP: still one reserve everywhere and
+        # the restore at OFF never double-restores inside the turn
+        self.assertEqual(second_turn['round'], 2)
+        for step in (second_turn, second_attack):
+            # the executor is unbound until a movement command exists
+            sources = {value for value in
+                       (step['pools'][1], step['executor_ap'],
+                        step['saved_cast'][2], step['label_ap'])
+                       if value is not None}
+            self.assertGreaterEqual(len(sources), 1, step)
+            self.assertEqual(len(sources), 1, step)
+        self.assertLess(second_attack['pools'][1], second_turn['pools'][1])
+        # the new save is never overwritten by the old snapshot
+        self.assertFalse(reloaded['training'])
+        self.assertFalse(reloaded['snapshot'])
+        self.assertIsNone(reloaded['round'])
+        self.assertEqual(reloaded['markers'], 0)
+        self.assertEqual(reloaded['button'], 'Training skirmish: off')
+        self.assertNotEqual(reloaded['saved_cast'], load['saved_cast'][0])
+
+
 
 if __name__ == '__main__':
     unittest.main()

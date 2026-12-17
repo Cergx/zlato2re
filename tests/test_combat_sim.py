@@ -56,6 +56,29 @@ class CombatSimTest(unittest.TestCase):
                  for s, stacks in state['ammo'].items()},
                 want['ammo_left'])
 
+    def test_turn_ap_is_per_save_and_never_a_global_max(self):
+        # A partial map (the training scenario adds only the NPC) is
+        # completed from the loaded hero reserve; an explicit hero value
+        # wins; nothing assumes the slot1 value 38.
+        state = new_battle_state(hero_pools=(50, 25), turn_ap={'ilon': 20})
+        self.assertEqual(state['turn_ap'], {'hero': 25, 'ilon': 20})
+        state = new_battle_state(hero_pools=(50, 25),
+                                 turn_ap={'hero': 7, 'ilon': 20})
+        self.assertEqual(state['turn_ap'], {'hero': 7, 'ilon': 20})
+        state = new_battle_state(hero_pools=(50, 25))
+        self.assertEqual(state['turn_ap'], {'hero': 25})
+        # the training shape: a pool AND a turn value for the NPC
+        state = new_battle_state(hero_pools=(50, 25),
+                                 pools={'ilon': [0, 20]},
+                                 turn_ap={'ilon': 20})
+        self.assertEqual(state['turn_ap'], {'hero': 25, 'ilon': 20})
+        # begin_turn restores the declared turn value at the turn start
+        state['pools']['hero'][1] = 3
+        begin_turn(state, 'hero')
+        self.assertEqual(state['pools']['hero'][1], 25)
+        begin_turn(state, 'ilon')
+        self.assertEqual(state['pools']['ilon'], [0, 20])
+
     def test_skirmish_turns_persist(self):
         # Action/turn/round separation: actions persist ammo/LIFE
         # within the hero turn; end_turn (Space) runs AI turns and

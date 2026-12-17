@@ -214,8 +214,11 @@ def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
     if hero_weapon_cost is not None:
         costs['hero'] = hero_weapon_cost
     costs.update(weapon_cost or {})
-    if turn_ap is None:
-        turn_ap = {'hero': hero_pools[1]}
+    # Explicit priority: a partial turn_ap (e.g. the training scenario
+    # adds only the NPC's entry) is completed from the loaded hero reserve,
+    # so begin_turn always covers the hero; an explicitly passed hero
+    # value wins. The value is this save's reserve, never a global max.
+    turn_ap = {'hero': hero_pools[1], **(turn_ap or {})}
     # Quivers follow each actor's EQUIPPED weapon family (bow ->
     # arrows, crossbow -> bolts, whoever holds it); melee/unknown
     # families get no quiver entry (no ammo spend modeled).
@@ -631,6 +634,10 @@ def skirmish_action(sk) -> list:
     ap_before = st['pools']['hero'][1]
     events = step_attack(st, 'hero', 'ilon', sk['rng'], sk['arm_rng'],
                          sk['round'])
+    if sk.get('movement') is not None and sk['movement'].combat is not None:
+        # One reserve: the shared executor mirrors the model's hero AP
+        # after an attack, exactly as skirmish_move mirrors it on entry.
+        sk['movement'].combat.ap = st['pools']['hero'][1]
     if st['pools']['hero'][1] < ap_before and st['pools']['hero'][1] <= 0 \
             and not battle_over(st):
         # The action spent the last AP: the turn ends here, once. The

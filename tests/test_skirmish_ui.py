@@ -81,7 +81,7 @@ class SkirmishUIControllerTest(unittest.TestCase):
         ui = SkirmishUI(self.state, GroundMovement(use_native_occupancy=True),
                         label=self.label, training_button=self.button)
         self.assertFalse(ui.toggle_training())
-        self.assertFalse(self.state['skirmish_training'])
+        self.assertFalse(self.state.get('skirmish_training'))
         self.assertIsNone(self.state['skirmish'])
         self.assertEqual(self.button.text, 'Training skirmish: off')
         self.assertIn('load a save slot first', self.label.text)
@@ -89,7 +89,7 @@ class SkirmishUIControllerTest(unittest.TestCase):
     def test_training_on_refuses_the_incompatible_save_and_map(self):
         ui = self._ui(VERIFIED_SAVE)  # 52ab: participants outside the patch
         self.assertFalse(ui.toggle_training())
-        self.assertFalse(self.state['skirmish_training'])
+        self.assertFalse(self.state.get('skirmish_training'))
         self.assertIsNone(self.state['skirmish'])
         self.assertIn('outside the captured occupancy patch', self.label.text)
         ui = self._ui(OTHER_SAVE)  # L1_3: no ranged weapon
@@ -193,6 +193,223 @@ class SkirmishUIControllerTest(unittest.TestCase):
                         continue
                     self.assertNotIn(other, ink,
                                      (stage, marker['label'], other))
+
+    # -- AP agreement and training isolation (red first) -------------
+    def _label_field(self, pattern):
+        import re
+        found = re.search(pattern, self.label.text)
+        self.assertIsNotNone(found, self.label.text)
+        return int(found.group(1))
+
+    def _ap_sources(self):
+        sk = self.state['skirmish']
+        st = sk['state']
+        combat = self.movement.combat
+        cast = self.state['saved_cast']
+        return {'model': st['pools']['hero'][1],
+                'executor_ap': combat.ap if combat else None,
+                'executor_max': combat.max_ap if combat else None,
+                'saved_cast': cast[0][2] if cast else None,
+                'label': self._label_field(r'AP (-?\d+)')}
+
+    def test_turn_ap_covers_the_hero_and_every_ap_source_agrees(self):
+        ui = self._ui()
+        ui.toggle_training()
+        sk = self.state['skirmish']
+        loaded_ap = self.state['saved_cast'][0][2]
+        # a partial turn_ap silently skipped the hero's turn begin
+        self.assertEqual(sk['state']['turn_ap'],
+                         {'hero': loaded_ap, 'ilon': 20})
+        ui.move(*self._screen_of((69, 86)), now_ms=0)
+        sources = self._ap_sources()
+        ap = {key: value for key, value in sources.items()
+              if key != 'executor_max'}
+        self.assertEqual(len(set(ap.values())), 1, sources)
+        ui.end_turn()
+        self.assertEqual(sk['round'], 2)
+        sources = self._ap_sources()
+        self.assertEqual(sources['model'], sk['state']['turn_ap']['hero'])
+        ap = {key: value for key, value in sources.items()
+              if key != 'executor_max'}
+        self.assertEqual(len(set(ap.values())), 1, sources)
+        self.assertEqual(sources['executor_max'], sk['state']['turn_ap']['hero'])
+        # the next command spends from the agreed reserve, once
+        before = sources['model']
+        ui.move(*self._screen_of((73, 86)), now_ms=1000)
+        after = self._ap_sources()
+        self.assertLess(after['model'], before)
+        ap = {key: value for key, value in after.items()
+              if key != 'executor_max'}
+        self.assertEqual(len(set(ap.values())), 1, after)
+
+    def _bound_ap(self):
+        # current reserve from every source that is bound; the executor
+        # has no AP state before its first movement command
+        return {k: v for k, v in self._ap_sources().items()
+                if k != 'executor_max' and v is not None}
+
+    def test_attack_and_move_share_one_reserve_in_any_order(self):
+        ui = self._ui()
+        ui.toggle_training()
+        ui.attack()
+        after_attack = self._bound_ap()
+        self.assertEqual(len(set(after_attack.values())), 1, after_attack)
+        ui.move(*self._screen_of((73, 86)), now_ms=0)
+        after_move = self._bound_ap()
+        self.assertEqual(len(set(after_move.values())), 1, after_move)
+        self.assertLess(after_move['model'], after_attack['model'])
+        ui.attack()  # attack after the move: the executor follows too
+        after_second = self._bound_ap()
+        self.assertEqual(len(set(after_second.values())), 1, after_second)
+        self.assertLess(after_second['model'], after_move['model'])
+
+    def test_off_restores_the_pre_training_state_exactly(self):
+        ui = self._ui()
+        hero = self.movement.controlled
+        before = {'cast': self.state['saved_cast'],
+                  'world': hero.world_position,
+                  'float': hero.float_world,
+                  'cell': self.movement.current_cell,
+                  'heading': self.movement.heading,
+                  'route': self.movement.route,
+                  'combat': self.movement.combat}
+        self.assertIsNone(before['combat'])
+        ui.toggle_training()
+        ui.move(*self._screen_of((69, 86)), now_ms=0)
+        ui.end_turn()
+        self.assertNotEqual(self.state['saved_cast'], before['cast'])
+        ui.toggle_training()  # OFF
+        self.assertFalse(self.state['skirmish_training'])
+        self.assertIsNone(self.state['skirmish'])
+        self.assertEqual(self.state['saved_cast'], before['cast'])
+        self.assertEqual(hero.world_position, before['world'])
+        self.assertEqual(hero.float_world, before['float'])
+        self.assertEqual(self.movement.current_cell, before['cell'])
+        self.assertEqual(self.movement.heading, before['heading'])
+        self.assertEqual(self.movement.route, before['route'])
+        self.assertIs(self.movement.combat, before['combat'])
+        self.assertEqual(tuple(ui.markers()), ())
+        self.assertEqual(self.button.text, 'Training skirmish: off')
+        # ON again builds from the restored save, not from the training's end
+        ui.toggle_training()
+        sk = self.state['skirmish']
+        self.assertEqual(sk['round'], 1)
+        self.assertEqual(sk['state']['positions']['ilon'], (73, 78))
+        self.assertEqual(sk['state']['life']['hero'],
+                         self.state['saved_cast'][0][0])
+
+    def test_peaceful_movement_before_training_is_kept(self):
+        ui = self._ui()
+        here = self.movement.current_cell
+        target = next(cell for cell in sorted(self.movement.supported_cells)
+                      if cell != here
+                      and self.movement.command_cell(cell, 0))
+        now = 0
+        while self.movement.moving or self.movement.turning:
+            now += 16
+            self.movement.advance(now)
+        peaceful = {'world': self.movement.controlled.world_position,
+                    'float': self.movement.controlled.float_world,
+                    'cell': self.movement.current_cell,
+                    'route': self.movement.route,
+                    'combat': self.movement.combat}
+        self.assertNotEqual(peaceful['cell'], here)
+        ui.toggle_training()
+        ui.move(*self._screen_of((69, 86)), now_ms=now + 1000)
+        ui.end_turn()
+        ui.toggle_training()
+        self.assertEqual(self.movement.controlled.world_position,
+                         peaceful['world'])
+        self.assertEqual(self.movement.controlled.float_world,
+                         peaceful['float'])
+        self.assertEqual(self.movement.current_cell, peaceful['cell'])
+        self.assertEqual(self.movement.route, peaceful['route'])
+        self.assertIs(self.movement.combat, peaceful['combat'])
+
+    def test_new_save_discards_the_snapshot_without_restoring_it(self):
+        ui = self._ui()
+        self.assertEqual(self.state['saved_cast'][0][2], 38)
+        ui.toggle_training()
+        ui.move(*self._screen_of((69, 86)), now_ms=0)
+        # the load callback replaces the save's entries first
+        new_cast = ((77, 40, 25),) + tuple(self.state['saved_cast'][1:])
+        self.state['saved_cast'] = new_cast
+        ui.discard('Save loaded: training discarded')
+        self.assertFalse(self.state['skirmish_training'])
+        self.assertIsNone(self.state.get('skirmish_training_snapshot'))
+        self.assertIsNone(self.state['skirmish'])
+        self.assertEqual(self.state['saved_cast'], new_cast)
+        self.assertEqual(self.button.text, 'Training skirmish: off')
+
+    def test_ordinary_battle_blocks_training_without_state_loss(self):
+        ui = self._ui()
+        sk = ui.ensure()
+        self.assertIsNotNone(sk)
+        cast = self.state['saved_cast']
+        self.assertFalse(ui.toggle_training())
+        self.assertFalse(self.state.get('skirmish_training'))
+        self.assertIs(self.state['skirmish'], sk)
+        self.assertEqual(self.state['saved_cast'], cast)
+        self.assertIn('ordinary battle', self.label.text)
+
+    def test_hero_death_during_training_restores_and_turns_off(self):
+        from replay.combat_sim import set_life
+        ui = self._ui()
+        cast = self.state['saved_cast']
+        ui.toggle_training()
+        sk = self.state['skirmish']
+        set_life(sk['state'], 'hero', 0)
+        ui.finish(sk, [])
+        self.assertFalse(self.state['skirmish_training'])
+        self.assertIsNone(self.state['skirmish'])
+        self.assertEqual(self.state['saved_cast'], cast)
+        self.assertEqual(self.button.text, 'Training skirmish: off')
+        self.assertIn('hero down', self.label.text)
+
+    def test_off_restores_an_active_route_and_the_occupancy(self):
+        ui = self._ui()
+        here = self.movement.current_cell
+        target = next(cell for cell in sorted(self.movement.supported_cells)
+                      if cell != here
+                      and self.movement.command_cell(cell, 0))
+        now = 0
+        while not self.movement.route:
+            now += 16
+            self.movement.advance(now)
+            if now > 5000:
+                self.fail('the peaceful route never started')
+        self.movement.advance(now + 16)  # one tick in: route active
+        peaceful = {'route': self.movement.route,
+                    'index': self.movement.route_index,
+                    'moving': self.moving_or_turning(),
+                    'float': self.movement.controlled.float_world,
+                    'occupancy': dict(self.movement.route_world.occupancy)}
+        ui.toggle_training()
+        ui.move(*self._screen_of((69, 86)), now_ms=now + 1000)
+        ui.end_turn()
+        ui.toggle_training()
+        self.assertEqual(self.movement.route, peaceful['route'])
+        self.assertEqual(self.movement.route_index, peaceful['index'])
+        self.assertEqual(self.moving_or_turning(), peaceful['moving'])
+        self.assertEqual(self.movement.controlled.float_world,
+                         peaceful['float'])
+        self.assertEqual(dict(self.movement.route_world.occupancy),
+                         peaceful['occupancy'])
+
+    def moving_or_turning(self):
+        return (self.movement.moving, self.movement.turning,
+                self.movement.destination)
+
+    def test_off_keeps_the_wallet_and_worn_records(self):
+        ui = self._ui()
+        wallet = self.state['saved_wallet']
+        worn = self.state['saved_worn']
+        ui.toggle_training()
+        ui.move(*self._screen_of((69, 86)), now_ms=0)
+        ui.end_turn()
+        ui.toggle_training()
+        self.assertIs(self.state['saved_wallet'], wallet)
+        self.assertIs(self.state['saved_worn'], worn)
 
     def test_callback_error_is_shown_and_raised(self):
         ui = self._ui()

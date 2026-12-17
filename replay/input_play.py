@@ -2572,7 +2572,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state.update(parsed)
             state['saved_wallet_slot'] = slot.file_name
             state['cast_index'] = 0
-            state['skirmish'] = None
+            if (state.get('skirmish_training')
+                    or state.get('skirmish_training_snapshot')):
+                # A different save arrived: the training's snapshot belongs
+                # to the old one and is discarded, never restored over it.
+                _skirmish_ui().discard('Save loaded: training discarded')
+            else:
+                state['skirmish'] = None
             saved_owner_items_button.configure(state='normal')
             close_save_browser()
             if state['inventory_visible']:

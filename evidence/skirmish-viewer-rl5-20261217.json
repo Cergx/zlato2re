@@ -96,5 +96,24 @@
   "declared": "profile_xy_step (3.0, 2.0), walk tick 53 ms",
   "why_not_measured": "the only measured NPC walk profile in the project is (6,4) at 68 ms for a different actor's live session; no native NPC profile is recovered for Ilon and a measured profile is bound to its own save state, so it is not transplanted here",
   "why_distinct": "the values are deliberately unlike both the measured (6,4)/68 and the hero's captured (5.83, 5.0)/53, so a test cannot pass by accidentally reusing either"
+ },
+ "ap_unification": {
+  "defect": "_training_skirmish_extra built a partial turn_ap ({'ilon': 20}) and new_battle_state only defaulted the hero entry when turn_ap was None: begin_turn('hero') was a no-op, so after End turn the model/saved_cast stayed 30 while the executor was restarted at its stale max 38",
+  "fix": "new_battle_state completes turn_ap from the loaded hero reserve ({'hero': hero_pools[1], **turn_ap}); an explicitly passed hero value wins. The reserve is the save's own current AP, never a global 38. skirmish_action mirrors the model AP into the shared executor after an attack.",
+  "measured_agreement": "hidden window steps (runs/skirmish-viewer-rl5-20261217/hidden_window_steps.json): after the first click pool/executor/saved_cast/label = 30; after End turn all = 38 (executor max 38); the second battle's attack all = 26"
+ },
+ "training_isolation": {
+  "defect": "OFF only dropped state['skirmish']; the training's finish had already overwritten saved_cast (LIFE 35, AP 30) and the executor kept the training's AP/occupancy, so OFF -> ON restarted from LIFE 35/AP 30 with the hero where the training left him",
+  "snapshot": "saved_cast, cast_index, the displayed battle, the executor's cell/float position, route and route cursor, heading, camera, pending movement fields, the shared occupancy dict and control cell, and the bound combat object with its AP fields",
+  "restore": "OFF restores the snapshot whole; the next ON rebuilds from the restored save (round 1, Ilon (73,78), LIFE 80 in the hidden window)",
+  "discard_on_load": "a save loaded through the real browser callback discards the snapshot instead of restoring it (hidden window: reloaded cast 12 from the new slot, training off, no snapshot)",
+  "death": "hero or Ilon death during training restores the snapshot and turns training off",
+  "ordinary_battle": "ON with an ordinary battle displayed refuses without any state change"
+ },
+ "hidden_window": {
+  "approach": "a tkinter.Tk subclass withdraws itself before the first update, suppresses zoomed/focus_force/focus_set and runs a bounded driver instead of mainloop, destroying its own window in finally",
+  "click": "synthetic pointer events are dropped on unmapped widgets, so the test calls the registered <Button-1> Tcl command with Tk's own event substitutions - the same binding command, not the method directly",
+  "observed": "state and the drawn image of the hidden window only",
+  "not_observed": "visible layout and physical clicks (no window is shown)"
  }
 }

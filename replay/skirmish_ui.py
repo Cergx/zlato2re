@@ -11,6 +11,58 @@ ground routing and the battle label all read that same object.
 """
 import time
 
+# Everything a training skirmish may mutate outside its own battle object:
+# the hero's executor fields, the shared occupancy snapshot, the combat AP
+# state it binds and the save-derived cast record. A snapshot restores
+# exactly these; the battle object itself lives in state['skirmish'].
+_SNAPSHOT_KEY = 'skirmish_training_snapshot'
+_MOVEMENT_FIELDS = (
+    'current_cell', 'next_cell', '_cell_pending', 'destination', 'route',
+    'route_index', 'intermediate_target', 'route_retry', 'route_error',
+    'moving', 'turning', '_turn_target', '_turn_sign', 'velocity',
+    'tick_ms', 'heading', '_last_tick', '_next_world', '_stop_world',
+    'camera', 'camera_follow_enabled')
+_COMBAT_FIELDS = ('ap', 'max_ap', 'accumulator', 'turn_active', 'reach',
+                  'stopped')
+
+
+def _capture_training_snapshot(state, movement):
+    snap = {'saved_cast': state.get('saved_cast'),
+            'skirmish': state.get('skirmish'),
+            'cast_index': state.get('cast_index')}
+    if movement is not None:
+        world = movement.route_world
+        snap['movement'] = {name: getattr(movement, name)
+                            for name in _MOVEMENT_FIELDS}
+        snap['float_world'] = movement.controlled.float_world
+        snap['occupancy'] = dict(world.occupancy)
+        snap['control_cell'] = getattr(world, 'control_cell', None)
+        snap['combat'] = movement.combat
+        snap['combat_fields'] = (
+            None if movement.combat is None else
+            {name: getattr(movement.combat, name)
+             for name in _COMBAT_FIELDS})
+    return snap
+
+
+def _restore_training_snapshot(state, movement, snap):
+    state['saved_cast'] = snap['saved_cast']
+    state['skirmish'] = snap['skirmish']
+    state['cast_index'] = snap['cast_index']
+    if movement is None or 'movement' not in snap:
+        return
+    world = movement.route_world
+    for name, value in snap['movement'].items():
+        setattr(movement, name, value)
+    movement.controlled.float_world = snap['float_world']
+    world.occupancy = dict(snap['occupancy'])
+    if snap['control_cell'] is not None:
+        world.control_cell = snap['control_cell']
+    movement.combat = snap['combat']
+    if snap['combat_fields'] is not None and movement.combat is not None:
+        for name, value in snap['combat_fields'].items():
+            setattr(movement.combat, name, value)
+
 
 class SkirmishUI:
     """Own the displayed skirmish, its training mode and its readout."""
@@ -65,6 +117,38 @@ class SkirmishUI:
         if reason is not None:
             self._show(reason)
 
+    def _end_training(self, reason):
+        """Leave training: restore the snapshot whole and turn everything off.
+
+        The restore covers the save cast record, the displayed battle, the
+        hero's cell/float position, route, heading and combat AP state and
+        the occupancy arrangement. A snapshot that is already gone (a new
+        save was loaded) restores nothing - the new save is never
+        overwritten by an old snapshot.
+        """
+        snapshot = self.state.pop(_SNAPSHOT_KEY, None)
+        self.state['skirmish_training'] = False
+        self._button('Training skirmish: off')
+        if snapshot is not None:
+            _restore_training_snapshot(self.state, self.movement, snapshot)
+        else:
+            self.state['skirmish'] = None
+        self._show(reason)
+        self._refresh()
+
+    def discard(self, reason=None):
+        """Forget the training and its snapshot WITHOUT restoring it.
+
+        Used when a different save is loaded: the old snapshot belongs to
+        the old save and must never be laid over the new entries.
+        """
+        self.state.pop(_SNAPSHOT_KEY, None)
+        self.state['skirmish_training'] = False
+        self.state['skirmish'] = None
+        self._button('Training skirmish: off')
+        if reason is not None:
+            self._show(reason)
+
     def ensure(self):
         """Build and bind the displayed battle from the loaded save, or None.
 
@@ -95,24 +179,33 @@ class SkirmishUI:
 
         Turning ON proves the scene BEFORE any click: the battle is created
         and bound now, so the first ground click is routed to it and the
-        initial markers are drawn immediately. On refusal the flag and the
-        button stay OFF and the reason is shown - never half-on.
-        Turning OFF drops the battle (see :meth:`reset`).
+        initial markers are drawn immediately. ON first snapshots the
+        coherent pre-training state (save cast entries, executor position,
+        route and combat AP, occupancy arrangement); OFF restores that
+        snapshot whole, so the training never writes into the ordinary
+        game state. On refusal the flag and the button stay OFF, the
+        reason is shown and the snapshot is dropped - never half-on. An
+        already displayed ordinary battle refuses ON without touching it.
         """
         if self.training():
-            self.state['skirmish_training'] = False
-            self._button('Training skirmish: off')
-            self.reset('Skirmish: ordinary saved inputs (training off)')
-            self._refresh()
+            self._end_training('Skirmish: ordinary saved inputs '
+                               '(training off)')
             return False
+        if self.state.get('skirmish') is not None:
+            self._show('Skirmish training refused: an ordinary battle is '
+                       'active - finish or dismiss it first')
+            return False
+        snapshot = _capture_training_snapshot(self.state, self.movement)
         self.state['skirmish_training'] = True
         self.state['skirmish'] = None
         sk = self.ensure()
         if sk is None:
+            _restore_training_snapshot(self.state, self.movement, snapshot)
             self.state['skirmish_training'] = False
             self._button('Training skirmish: off')
             self._refresh()
             return False
+        self.state[_SNAPSHOT_KEY] = snapshot
         from input_play import SKIRMISH_TRAINING
         self._button('Training skirmish: ON (PORT_ONLY)')
         positions = sk['state'].get('positions') or {}
@@ -235,11 +328,21 @@ class SkirmishUI:
         if self.label is None:
             return
         if not st['alive'].get('hero'):
+            if self.training():
+                self._end_training(
+                    'Training skirmish over: hero down (Ilon LIFE %d); '
+                    'pre-training state restored' % st['life']['ilon'])
+                return
             self._show('Skirmish over: hero down (LIFE ilon %d)'
                        % st['life']['ilon'])
             self._refresh()
             return
         if not st['alive'].get('ilon'):
+            if self.training():
+                self._end_training(
+                    'Training skirmish over: Ilon down (hero LIFE %d); '
+                    'pre-training state restored' % st['life']['hero'])
+                return
             self._show('Skirmish over: Ilon down (LIFE hero %d)'
                        % st['life']['hero'])
             self._refresh()

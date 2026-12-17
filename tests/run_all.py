@@ -287,9 +287,9 @@ FLOORS = {
     'test_c415_held_load_repair.py': 1,
     'test_hero_card.py': 15,
     'test_persons_template.py': 3,
-    'test_skirmish_viewer_path.py': 23,  # viewer skirmish path + RL_5 scene/approach
-    'test_skirmish_ui.py': 9,  # skirmish controller through its callbacks
-    'test_combat_sim.py': 78,  # +1 LOS gate (2026-12-15); TurnOrderTest: priority f32/modifier arithmetic, save blocks, ties, refusal, start, dead skip; TargetSelectionTurnTest
+    'test_skirmish_viewer_path.py': 24,  # viewer path + hidden Tk window sequence
+    'test_skirmish_ui.py': 18,  # skirmish controller: AP agreement, isolated training
+    'test_combat_sim.py': 128,  # +1 LOS gate (2026-12-15); TurnOrderTest: priority f32/modifier arithmetic, save blocks, ties, refusal, start, dead skip; TargetSelectionTurnTest
     'test_target_selection.py': 8,  # FUN_1401ab74 picker: filters, score, grid, ties, capacity
     'test_magic_entries.py': 26,  # +1 immunity getter-fed wire test; +1 gods_ice_blood buff row (brick_wall retargeted); +1 pre-roll resisted; +1 effect-records join; +1 cold float time_scale
     'test_ai_arm.py': 41,  # +1 matrix_gate FUN_140197c8 (2026-12-15); +1 acquire_blocker
