@@ -11,16 +11,20 @@
  },
  "hero_query": "FUN_1401c0f8 -> FUN_1401ab74 runs FUN_140162e4(world, 'hero', &out) unless actor+0xf28 == -1 and actor+0x654 == 0; out = hero registry key or -1. The picker uses it as the second grid index (grid[cand+0x150c][hero_key]) while the builder uses two +0x150c values - index types do not match, unresolved.",
  "boundary_scenarios": [
-  {"name": "self-target",
+  {
+   "name": "self-target",
    "setup": "new_skirmish(include_zem=True, turn_order=('zem','hero','ilon'), current='zem'); zem hate [1: hero f2=1, 2: zem f2=9], context current=2",
    "before": "KeyError(('zem','zem')) inside step_attack after the mean-path RNG draw (a crash with one draw spent)",
    "after": "event refused='self-target'; RNG state, pools and ammo unchanged; hero LIFE 80",
-   "why": "the native never builds such a list (self-exclusion 1403713a); a hand-fed self entry is a contradictory input, refused at the execution boundary"},
-  {"name": "target death during the turn",
+   "why": "the native never builds such a list (self-exclusion 1403713a); a hand-fed self entry is a contradictory input, refused at the execution boundary"
+  },
+  {
+   "name": "target death during the turn",
    "setup": "new_skirmish(include_zem=True, turn_order=('ilon','hero','zem'), current='ilon', pools={'ilon':[0,40]}, weapon_cost={'ilon':15}, turn_ap={'hero':38,'ilon':40}); set_life(zem,1); ilon hate [1: hero, 2: zem], context current=2",
    "before": "one attack kills zem (AP 40->25), the loop re-attacks the dead target, step_attack returns [], control passes on",
    "after": "the picker re-runs after the action: zem resolves dead, the hero is picked, the second attack (model pair ilon->hero) runs at AP 25; with the hero inadmissible the turn ends at AP 25 and the hero gets control",
-   "proof_scope": "re-selection per decision is proven (the picker runs on every tick); the executed second attack is the model's outcome, not a native trace"}
+   "proof_scope": "re-selection per decision is proven (the picker runs on every tick); the executed second attack is the model's outcome, not a native trace"
+  }
  ],
  "port": {
   "module": "replay/target_selection.py (docs corrected; hero_key replaces prev_target)",
@@ -29,6 +33,51 @@
  },
  "tests": "tests/test_combat_sim.py 70 OK (TargetAdmissionTest: self refusal, unsupported pair refusal, re-decision retarget, re-decision exhaustion, install_targeting build/execute/end-turn, proven empty); tests/test_target_selection.py 8 OK",
  "repro": "python - <<'PY'\nimport sys; sys.path.insert(0,'.')\nfrom replay.combat_sim import new_skirmish, skirmish_start, install_targeting\nsk = new_skirmish(include_zem=True, turn_order=('ilon','hero','zem'), current='ilon')\ninstall_targeting(sk, 'ilon')\nprint([(e.get('src'), e.get('tgt'), e.get('refused')) for e in skirmish_start(sk)])\nPY",
- "first_missing_observation": "PARTIAL native check: no runtime sample of actor+0x2658 > 0 with >= 2 admissible candidates and the popped actor. The nearby list is rebuilt every frame by FUN_14037048, so one read-only RPM sample of +0x2658, the entries and the picker return during a multi-agent fight closes it.",
- "status": "PARTIAL: builder branches and picker statically proven and ported; execution admission and re-selection implemented on the proven decision structure; live picker choice not observed"
+ "first_missing_observation": "the picker return for a live state: sample actor+0x150c, the relation grid and 0x140897a0/0x14089fa0 after a tick in the run43b state (or any state where the base gate admits an entry)",
+ "status": "PARTIAL: builder branches and picker statically proven and ported; execution admission and re-selection implemented on the proven decision structure; the nearby lists observed live with two admissible candidates (run43b) but the picker return under the hero query/grid not captured",
+ "native_live_20261217": {
+  "run": "runs/native-l13-diff-20261216/live-run43b-hate (read-only RPM; sampler runs/native-l13-diff-20261216/sampling43.txt, driver drive43.py; cleanup ok)",
+  "state": "pinned slot1 town scene (variant-zem-str.sav), registry actors id1 hero key1 life80 flags14 66, id2 key2 life31 flags66, id3 key3 life99 flags66; id0 is a non-person object (flags 1296, garbage +0x2658/+0x265c) and its fields are meaningless",
+  "nearby_lists": {
+   "actor2": {
+    "count_2658": 2,
+    "cap_265c": 256,
+    "entries": [
+     [
+      1,
+      0,
+      4,
+      2
+     ],
+     [
+      3,
+      1,
+      9,
+      2
+     ]
+    ]
+   },
+   "actor3": {
+    "count_2658": 2,
+    "cap_265c": 256,
+    "entries": [
+     [
+      1,
+      1,
+      13,
+      2
+     ],
+     [
+      2,
+      1,
+      9,
+      2
+     ]
+    ]
+   }
+  },
+  "entry_format": "[key, f3, f2 distance, f0] - key = registry index, f0 = 2 for every live entry",
+  "what_it_shows": "LIVE: both lists are non-empty with two admissible actors (validity fields pass: flags&0x3e==2, +0x150 0, LIFE>0); f3 = 1 occurs live (actor3 both entries, actor2 entry for key 3), confirming the corrected branch description; f2 is a plausible distance (Zemfira-hero 4, Zemfira-Ilon 9, Ilon-Zemfira 9, Ilon-hero 13)",
+  "what_it_does_not_show": "the picker return: with f0 = 2 (or the hero-query grid value >= 2) every entry is rejected by the base >= 2 gate; no target was captured, and +0x150c / the relation grid were not sampled"
+ }
 }
