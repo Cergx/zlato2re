@@ -96,18 +96,21 @@
   "negative_control": "run43b entries [1,1,13,2], [2,1,9,2] in replay mode: both rejected by the base gate, no attack event, RNG unchanged, AP 40 unchanged",
   "positive_control": "SYNTHETIC relation grid {(2,1):0, (2,2):2}: hero admitted (score 5), zem rejected; no live relation source was observed"
  },
- "tests": "tests/test_combat_sim.py 75 OK (ReplayTargetingTest: keys independent of turn order, missing inputs refuse, relations feed the grid, run43b negative control, synthetic positive control)",
+ "tests": "tests/test_combat_sim.py 78 OK (ReplayTargetingTest: keys independent of turn order, missing inputs refuse, relations feed the grid, run43b negative control, run44 both candidate pairs with exact applied cells, replay end to end, skipped query vs zero cell, synthetic positive control); tests/test_tribe_chunk.py 4 OK (BT_TRIBE round trips, hero stored as group 0)",
  "repro": "python tests/test_combat_sim.py",
- "first_gap": "a tick that reaches the picker: FUN_1401c0f8 called with world+0x605c != 0, +0x2988 == +0x298c and +0x2658 != 0, to capture FUN_1401ab74 returning null or an actor; the scratch count is not a substitute",
- "status": "PARTIAL: query semantics, the BT_TRIBE fill source, return-value distinctions, matrix bounds, the applied cells and the port modes established; the picker was armed live and NOT called (first failed condition world+0x605c == 0), so a null or actor return is still unobserved",
+ "first_gap": "a picker call whose matrix cell is < 2 (a different relation state) to observe a chosen actor return live; in this state every entry is rejected, and the scratch count is not a substitute for EAX",
+ "status": "PARTIAL: query semantics, the BT_TRIBE fill source, return-value distinctions, matrix bounds, the applied cells and the port modes established; the picker was captured live twice and returned NULL both times (EAX = 0), and the no-call case is bounded by world+0x605c == 0; a non-null choice is still unobserved",
  "live_20261217_picker_call": {
   "harness": "HWBP probe runs/picker-call-20261217/probe_picker_hwbp.py on the disposable runtime; pinned variant-zem-str.sav (632f93a7...) staged into work slot1 after launch; slot1 loaded through the picker; input through automation.game_command; no code byte modified",
   "controls": "pure attach/detach and a never-executed INT3 point left the guest alive. A hot INT3 point instead made the guest exit cleanly with no exception event (event_codes exit_thread 19, exit_process 1), so the observation moved to hardware breakpoints",
   "tick_runs": "hwbp-hits1.json: tick_entry FUN_1401c0f8 hit 896 times and list_builder FUN_14037048 897 times in 15 s; the guest stayed alive",
   "call_gate": "hwbp-gates.json: 1401c10e hit 694 times with EAX = 0 every time. World vtable slot +0x14 is 1405d1bc = 'mov eax,[ecx+0x605c]; ret', i.e. gate_605c; it was 0, so 1401c110 jumped to 1401c1fe. FUN_140257f0 (1401c11c) and the picker (1401ab74) got zero hits",
   "first_failed_condition": "world+0x605c == 0 at 1401c10b-1401c110 (the same gate sampled as 0 in the run44 final window; run44's timeline saw it in {0,1})",
-  "later_phase": "after Space set gate_605c = 1, a 10 s window had list_builder 591 hits but tick_entry 0: FUN_1401c0f8 was not called at all, so the picker was still unreachable. The caller gates at 1401b60b-1401b634 were not read live (1401618c is a call), so the first failed caller condition there is not named",
-  "not_observed": "no picker call at all, hence neither a null nor a chosen actor return; 0x14089fa0 is not used as the result",
+  "later_phase": "an earlier window after Space had list_builder 591 hits but tick_entry 0 - a transient wait state, superseded: once the turn state was established (gate_605c = 1, +0x2988 == +0x298c, count 2) the tick ran again (hwbp-turn1.json: tick_entry 395, after_vslot14 394). The caller gates at 1401b60b-1401b634 were not read live (1401618c is a call)",
+  "picker_called": "hwbp-turn3.json: after_vslot14 757, after_257f0 2, picker_entry 2, picker_return 2, all on one thread. Ilon (0x10374fb0, rel 21) entries [[1,1,13,2],[2,1,19,2]]; Zemfira (0x1050a6e8, rel 219) entries [[1,1,11,2],[3,1,19,2]]",
+  "return_measured": "EAX = 0 (NULL) at 1401c1a8 for both calls; scratch count after = 0 with no scratch pairs. The applied cells for hero query 0 were 3 for key1 and 2 for key2/key3, so every entry was rejected by base >= 2",
+  "prediction_check": "the recorded prediction 'CALLED every frame and returns NULL if the gates hold' is half right: NULL measured, per-frame refuted (2 calls in 757 gate reads; the 2988/298c equality is transient). A non-null choice was not predicted and not observed",
+  "not_observed": "a chosen actor return (EAX != 0); 0x14089fa0 is never used as the result",
   "artifacts": "runs/picker-call-20261217/"
  },
  "link_20261217_run44": {
