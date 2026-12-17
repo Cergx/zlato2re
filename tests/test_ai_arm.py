@@ -364,6 +364,41 @@ class CastArmTest(unittest.TestCase):
             already_cast=True, silenced=True, spell_count=2,
             cooldown_p=0.9, picker_found=False))
 
+    def test_recorded_ilon_episode_from_coordinates(self):
+        # Recorded run D/F (evidence/ai-resolver-exit-20261217.json):
+        # coordinates go through the real octile distance, then the
+        # tail.  ap_cost is the weapon cost read live at 14019fa5
+        # (hero 15, NPC 10); path_cost 16 is derived from the recorded
+        # move addition 12 = TRUNC(16 - 0.5*7).
+        dist = resolver_range_distance(53 - 43, 97 - 88)  # 10, 9
+        self.assertEqual(dist, 13)
+        self.assertEqual(
+            resolver_weapon_tail(ap=12, ap_cost=15, weapon_range=7,
+                                 dist=dist, path_cost=16,
+                                 path_found=True),
+            {'action': 'move_only', 'ap_after': 12, 'range': 7})
+        # second decision at the recorded post-approach cell
+        dist = resolver_range_distance(53 - 47, 97 - 92)  # 6, 5
+        self.assertEqual(dist, 7)
+        self.assertEqual(
+            resolver_weapon_tail(ap=6, ap_cost=15, weapon_range=7,
+                                 dist=dist, path_cost=0,
+                                 path_found=True),
+            {'action': 'end_turn', 'ap_after': 0})
+        self.assertEqual(
+            resolver_weapon_tail(ap=10, ap_cost=15, weapon_range=7,
+                                 dist=dist, path_cost=0,
+                                 path_found=True),
+            {'action': 'end_turn', 'ap_after': 0})
+        # NPC decision (run F): range 5, path 8 read live -> move
+        # TRUNC(8 - 2.5) = 5 (ROUND would give 6), 10 + 5 <= 27.
+        dist = resolver_range_distance(53 - 47, 97 - 92)
+        self.assertEqual(
+            resolver_weapon_tail(ap=27, ap_cost=10, weapon_range=5,
+                                 dist=dist, path_cost=8,
+                                 path_found=True),
+            {'action': 'execute', 'ap_after': 27, 'move_cost': 5})
+
     def test_weapon_ap_cost_getter(self):
         # FUN_1400a014: base 10 w/o record; governing skill >14 cuts
         # round619c(30*base*0.01); skill26>9 scales (1-0.05*g);

@@ -213,9 +213,33 @@
   "end_turn_14019ff8_predecessors": "14019fe3 (tail), 1401a03a (cell query -1 after fallbacks), 1401a09b-1401a0ab (flagged cost > AP); the cast-exhausted store is a separate 1401a147",
   "one_price_enough": "for the tail route one ap_cost explains the end turn; it does not exclude the invalid-cell route - the minimal missing signal is the FUN_14021754 cell result (or the ap_cost itself from FUN_1400a014)"
  },
- "status": "PARTIAL: pairs, exit map, metric trace and replay are recorded; in-range pick, cast enqueue, both end turns and the out-of-reach move branch (with executed approach) were observed live; the flagged branch (1401a11b), flee, the out-of-range mask store 1401a0ec and the execute exit 1401d598 remain unobserved",
+ "status": "PARTIAL: pairs, exit map, metric trace, replay, out-of-reach approach and run F costs are recorded; the weapon cost at ESI=12, the AP charge attribution to the mover, and the execute exit 1401d598 remain unobserved",
  "tests": "tests/test_ai_arm.py 45 OK (recorded-input resolver regression; resolver_range_distance truncation and the (8,2) trunc-vs-round tail flip), tests/test_combat_sim.py 78 OK",
  "repro": "python tests/test_ai_arm.py",
- "first_gap": "the weapon AP cost (FUN_1400a014 inputs) is the first missing value: the execute exit 1401d598 stays unobserved while ap_cost > AP in every decision; the 14019ff8 predecessor (tail 14019fe3 vs invalid cell 1401a03a) is not distinguished without the FUN_14021754 result",
- "artifacts": "runs/ai-turn-relations-20261217/"
+ "first_gap": "the per-decision split of the executor AP charge (only the next decision AP shows it) and the weapon cost at a non-zero move cost: 15 was read at ESI=0",
+ "artifacts": "runs/ai-turn-relations-20261217/",
+ "run_f_20261217": {
+  "method": "probe attached BEFORE input (zero hits otherwise); points 14019d24,14019f5d,14019fa5,14019fee; input LEFT,Space,Space via game_window",
+  "hits": [
+   "14019d24 hero id3 (47,92) AP10 +0xf54=64(old) EAX=64 masks[64,256] range7 target id2 (53,97) dist7",
+   "14019fa5 hero: EAX=15 (weapon cost READ) ESI=0 (in-range zeroing) AP10 -> 15 > 10 -> end turn",
+   "14019d24 NPC id2 (53,97) AP27 +0xf54=64 EAX=64 masks[64] range5 target id3 (47,92) dist7",
+   "14019f5d NPC: EAX=8 (path cost READ) EDX=5 (range) ESI=7 (dist)",
+   "14019fa5 NPC: EAX=10 (weapon cost) ESI=5 (move = TRUNC(8-2.5); ROUND would be 6) AP27 -> 15 <= 27 -> execute",
+   "14019d24 NPC later: (51,96) AP8 (27 -> 8, 19 spent by the executor while the resolver predicted 15)"
+  ],
+  "notes": "weapon cost 15 belongs to the ESI=0 decision; FUN_1400a014 receives ESI as a hidden argument forwarded to FUN_1400cb64, whose returned stat does not depend on it unless the global +0xc bonus table is active - so 15 at ESI=12 is inferred, not read"
+ },
+ "mask_corrections_20261217": {
+  "store_pending": "14019d24 fires BEFORE the +0xf54 store: EAX holds the new mask, +0xf54 the previous one (D1: EAX 256, +0xf54 0x04060021; D3: EAX 64, +0xf54 256; D4: +0xf54 64)",
+  "used_mask": "the approach decision at 14019fe9 used mask 256 (stored at D1), not 64",
+  "run_e_continuity": "run E is the same pid 7840 / thread 7852 as run D, later in time; its initial +0xf54=64 is D3 store - not an independent process"
+ },
+ "fun_1400a014_inputs": "reads the actor item record via [14088e00] vtable +0x14/+0x28 and the record fields +0x18/+4/+8, plus the global flags +0xf8; does NOT read the chosen mask +0xf54; ESI (move cost) is a hidden argument to FUN_1400cb64 (person arg), whose stat return this+0x7c+stat*4 ignores it unless [this+0xc] != 0",
+ "fun_14021754_result": "path walker: returns total >> 3, -1 when the start cell is blocked (-> 1401a021), 0x3d on a mid-walk block; D: 16 (derived from ESI 12), F: 8 read",
+ "separate_fields_20261217": {
+  "predicted_move": "D approach: 12 = TRUNC(16 - 0.5*7), read from ESI at 14019fe9",
+  "actual_ap_charge": "D: 12 -> 6 between decisions (the mover is the only action in between, attribution unobserved); F NPC: 27 -> 8 = 19 vs predicted 15",
+  "weapon_cost": "read 15 (hero) and 10 (NPC) at 14019fa5 in run F"
+ }
 }
