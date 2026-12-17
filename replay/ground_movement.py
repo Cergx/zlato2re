@@ -59,6 +59,63 @@ class CombatMoveState:
     stopped: str | None = None
 
 
+@dataclass(frozen=True)
+class SegmentStep:
+    """One route segment's native 14020444 result."""
+    velocity: tuple
+    direction: tuple
+    stop_world: tuple
+    next_world: tuple
+    next_cell: tuple
+
+
+def segment_step(start_float, target, profile_xy_step):
+    """Native 14020444 segment math, extracted from GroundMovement.
+
+    Normalized direction and the entity profile's weighted horizontal/
+    vertical per-tick step, the stop point (rounded steps at the native
+    instruction order) and the next float/cell. The hero's heading/turn
+    animation stays in GroundMovement; a non-hero participant reuses this
+    with its own explicit profile.
+    """
+    target_world = (target[0] * CELL_SIZE[0] + 6, target[1] * CELL_SIZE[1] + 4)
+    dx = target_world[0] - int(start_float[0])
+    dy = target_world[1] - int(start_float[1])
+    if not (dx or dy):
+        # The waypoint's cell centre is the entity's own integer position,
+        # so the segment has no displacement to walk. That is a degenerate
+        # producer result, not a route to execute: it fails closed through
+        # the module's explicit bounded error contract instead of aborting
+        # the consumer with an internal assertion.
+        raise UnsupportedRoute(
+            'route waypoint has no displacement from the current cell')
+    # Preserve the native instruction order and observed binary32
+    # arithmetic, including reciprocal/multiply before the denominator.
+    # Rounding only the final expression differs by one velocity ULP on
+    # the independently captured retarget and return directions.
+    weight_x = (_float32(1 / _float32(
+        1 + _float32(_float32(1 / _float32(dx * dx)) * _float32(dy * dy))))
+        if dx else 0.0)
+    weight_y = _float32(1 - weight_x)
+    step_x, step_y = profile_xy_step
+    speed = _float32(_float32(step_x * weight_x) + _float32(step_y * weight_y))
+    direction = (
+        math.copysign(_float32(math.sqrt(weight_x)), dx),
+        math.copysign(_float32(math.sqrt(weight_y)), dy))
+    velocity = tuple(_float32(component * speed) for component in direction)
+    stop = []
+    for origin, delta, step in zip(start_float, (dx, dy), velocity):
+        if not delta:
+            stop.append(int(origin))
+        else:
+            ratio = _float32(delta / step)
+            steps = int(ratio + (0.5 if ratio > 0 else -0.5))  # 1400619C
+            stop.append(int(origin + steps * step))
+    next_world = tuple(_float32(p + v) for p, v in zip(start_float, velocity))
+    next_cell = tuple(int(v / s) for v, s in zip(next_world, CELL_SIZE))
+    return SegmentStep(velocity, direction, tuple(stop), next_world, next_cell)
+
+
 def drain_ap(ap, accumulator):
     """One native AP drain (FUN_1401b66c, called from the actor tick).
 
@@ -448,49 +505,16 @@ class GroundMovement:
 
     def _select_segment(self):
         target = self.route[self.route_index]
-        entity = self.controlled
-        target_world = target[0] * 12 + 6, target[1] * 9 + 4
-        dx, dy = target_world[0] - entity.x, target_world[1] - entity.y
-        if not (dx or dy):
-            # The waypoint's cell centre is the entity's own integer position,
-            # so the segment has no displacement to walk. That is a degenerate
-            # producer result, not a route to execute: it fails closed through
-            # the module's explicit bounded error contract instead of
-            # aborting the consumer with an internal assertion.
-            raise UnsupportedRoute(
-                'route waypoint has no displacement from the current cell')
+        step = segment_step(self.controlled.float_world, target,
+                            self.scenario['profile_xy_step'])
         self.intermediate_target = target
         self.route_index += 1
-        # 14020444: normalized direction and the entity profile's weighted
-        # horizontal/vertical per-tick step, stored through native float slots.
-        # Preserve the native instruction order and observed binary32
-        # arithmetic, including reciprocal/multiply before the denominator.
-        # Rounding only the final expression differs by one velocity ULP on
-        # the independently captured retarget and return directions.
-        weight_x = (_float32(1 / _float32(
-            1 + _float32(_float32(1 / _float32(dx * dx)) * _float32(dy * dy))))
-            if dx else 0.0)
-        weight_y = _float32(1 - weight_x)
-        step_x, step_y = self.scenario['profile_xy_step']
-        speed = _float32(_float32(step_x * weight_x) + _float32(step_y * weight_y))
-        direction = (
-            math.copysign(_float32(math.sqrt(weight_x)), dx),
-            math.copysign(_float32(math.sqrt(weight_y)), dy))
-        self.velocity = tuple(_float32(component * speed) for component in direction)
-        start = entity.float_world
-        stop = []
-        for origin, delta, velocity in zip(start, (dx, dy), self.velocity):
-            if not delta:
-                stop.append(int(origin))
-            else:
-                ratio = _float32(delta / velocity)
-                steps = int(ratio + (0.5 if ratio > 0 else -0.5))  # 1400619C
-                stop.append(int(origin + steps * velocity))
-        self._stop_world = tuple(stop)
-        self._next_world = tuple(_float32(p + v) for p, v in zip(start, self.velocity))
-        self.next_cell = tuple(int(v / s) for v, s in zip(self._next_world, CELL_SIZE))
+        self.velocity = step.velocity
+        self._stop_world = step.stop_world
+        self._next_world = step.next_world
+        self.next_cell = step.next_cell
         self._cell_pending = self.next_cell != self.current_cell
-        return self._direction_heading(*direction)
+        return self._direction_heading(*step.direction)
 
     def _check_route_cell(self):
         if (not (self.route_world.frozen_occupancy_enabled
@@ -615,3 +639,134 @@ class GroundMovement:
                     self.route_error or
                     'Nonmonotonic indirect routes, dynamic NPC simulation and '
                     'formation behavior remain unsupported.'))
+
+
+@dataclass
+class ParticipantWalker:
+    """One non-hero participant walking a route by native ticks.
+
+    Reuses the confirmed arithmetic: segment_step (14020444), drain_ap
+    (1401b66c) and GroundMovement.advance's walking rules (strict elapsed
+    > tick clock, segment select on overshoot in the same tick, publish
+    then charge/drain AP). Participant-dependent inputs are explicit: the
+    speed profile (no native NPC profile has been recovered, so the
+    caller passes a test profile), the tick intervals and the AP pool
+    with its carried accumulator. The hero's heading/turn animation phase
+    and the dynamic occupied-cell replan are not modelled; a route is
+    planned on a stable per-actor view before the walk (stated boundary).
+    """
+
+    entity_id: int
+    cell: tuple
+    float_world: tuple
+    profile_xy_step: tuple
+    walk_tick_ms: int
+    idle_tick_ms: int
+    ap: int
+    max_ap: int
+    accumulator: int = 0
+    tick_ms: int = 0
+    last_tick: int | None = None
+    route: tuple = ()
+    route_index: int = 0
+    destination: tuple | None = None
+    velocity: tuple = (0.0, 0.0)
+    stop_world: tuple = ()
+    next_world: tuple = ()
+    next_cell: tuple = ()
+    moving: bool = False
+    cell_pending: bool = False
+    stopped: str | None = None
+    steps: int = 0
+
+    @classmethod
+    def at_cell(cls, entity_id, cell, *, profile_xy_step, walk_tick_ms,
+                idle_tick_ms, ap, max_ap):
+        # The captured initial world (882,733) is exactly the centre of the
+        # control cell (73,81): cell * (12,9) + (6,4). A participant known
+        # only by its cell starts at that centre.
+        cell = tuple(cell)
+        float_world = (cell[0] * CELL_SIZE[0] + 6, cell[1] * CELL_SIZE[1] + 4)
+        return cls(entity_id=entity_id, cell=cell, float_world=float_world,
+                   profile_xy_step=tuple(profile_xy_step),
+                   walk_tick_ms=walk_tick_ms, idle_tick_ms=idle_tick_ms,
+                   ap=ap, max_ap=max_ap, tick_ms=walk_tick_ms,
+                   next_world=float_world, stop_world=float_world)
+
+    def command(self, route, now_ms):
+        """Accept a planned route: 1401B504 consumes commands before ticking."""
+        if not route:
+            return False
+        if self.last_tick is None:
+            self.last_tick = now_ms
+        self.route = tuple(route)
+        self.route_index = 0
+        self.destination = self.route[-1]
+        self.stopped = None
+        self._select_segment()
+        self.moving = True
+        return True
+
+    def _select_segment(self):
+        step = segment_step(self.float_world, self.route[self.route_index],
+                            self.profile_xy_step)
+        self.route_index += 1
+        self.velocity = step.velocity
+        self.stop_world = step.stop_world
+        self.next_world = step.next_world
+        self.next_cell = step.next_cell
+        self.cell_pending = self.next_cell != self.cell
+
+    def _publish_step(self):
+        self.float_world = self.next_world
+        self.accumulator += _round_half_away(math.hypot(*self.velocity))
+        self.ap, self.accumulator, _debit = drain_ap(self.ap, self.accumulator)
+        self.steps += 1
+        self.next_world = tuple(_float32(p + v) for p, v in zip(
+            self.next_world, self.velocity))
+        if self.cell_pending:
+            self.cell_pending = False
+            self.cell = self.next_cell
+        self.next_cell = tuple(int(v / s) for v, s in zip(
+            self.next_world, CELL_SIZE))
+        self.cell_pending = self.next_cell != self.cell
+        if self.ap <= 0:
+            self.stop('ap-exhausted')
+
+    def stop(self, reason):
+        """Halt the walk (native AP-0 turn end drops the route)."""
+        self.stopped = reason
+        self.route = ()
+        self.route_index = 0
+        self.moving = False
+        self.velocity = (0.0, 0.0)
+        self.next_world = self.float_world
+        self.tick_ms = self.idle_tick_ms
+
+    def advance(self, now_ms):
+        """One clock batch; returns whether anything changed."""
+        if self.last_tick is None:
+            self.last_tick = now_ms
+            return False
+        changed = False
+        # 14021060 retains clock phase and uses strict elapsed > tick.
+        while now_ms - self.last_tick > self.tick_ms:
+            self.last_tick += self.tick_ms
+            if not self.moving:
+                continue
+            previous = self.float_world
+            before = sum((target - value) ** 2
+                         for target, value in zip(self.stop_world, previous))
+            after = sum((target - value) ** 2
+                        for target, value in zip(self.stop_world, self.next_world))
+            if before < after:
+                if (self.route_index < len(self.route)
+                        and self.cell != self.destination):
+                    self._select_segment()
+                    self._publish_step()
+                else:
+                    self.stop('route-complete')
+            else:
+                self._publish_step()
+            changed = True
+        return changed

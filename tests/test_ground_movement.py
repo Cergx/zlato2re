@@ -7,7 +7,8 @@ import unittest
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(_ROOT, 'replay'))
 from ground_movement import (CombatMoveState, Entity, GroundMovement,
-                             drain_ap, reach_limit, reach_status)
+                             ParticipantWalker, drain_ap, load_scenario,
+                             reach_limit, reach_status)
 from ground_routes import NativeRouteWorld, UnsupportedRoute
 
 
@@ -1276,6 +1277,137 @@ class TestMoveApBudget(unittest.TestCase):
         self._run(world)
         self.assertIsNone(world.combat)
         self.assertEqual(world.current_cell, (57, 69))
+
+
+class TestIsolatedActorView(unittest.TestCase):
+    """Per-actor map identity: one ignored id, isolated views, no mutation."""
+
+    def test_snapshot_ignores_exactly_one_registered_actor(self):
+        world = NativeRouteWorld.load_native_occupancy()
+        # movement759: entity 1 is the capture's controlled actor at (73,81),
+        # entity 3 stands at (65,74). The world ignores only id 1.
+        self.assertEqual(world.ignored_entity_id, 1)
+        self.assertTrue(world.clear((73, 81)))   # own footprint ignored
+        self.assertFalse(world.clear((65, 74)))  # entity 3 blocks
+        view = world.isolated_view({3: (65, 74)}, 3)
+        self.assertFalse(view.clear((73, 81)))   # entity 1 blocks now
+        self.assertTrue(view.clear((65, 74)))
+        # A single ignored id cannot make both actors consistent: the
+        # request to an occupied cell needs the destination admission.
+        self.assertIsNone(world.plan_bounded((65, 74), (73, 81)))
+        self.assertIsNone(view.plan_bounded((65, 74), (73, 81)))
+        self.assertIsNone(world.plan((65, 74), (73, 81)))
+        self.assertIsNotNone(view.plan_approach((65, 74), (73, 81)))
+
+    def test_view_is_isolated_and_never_mutates_the_snapshot(self):
+        world = NativeRouteWorld.load_native_occupancy()
+        before = dict(world.occupancy)
+        view = world.isolated_view({1: (63, 79), 3: (73, 81)}, 3)
+        self.assertEqual(world.occupancy, before)
+        self.assertEqual(world.ignored_entity_id, 1)
+        self.assertEqual(view.ignored_entity_id, 3)
+        self.assertEqual(view.occupancy[73, 81], 3)   # relocated, no duplicate
+        self.assertEqual(view.occupancy[63, 78], 1)
+        self.assertNotIn((73, 81), [cell for cell, eid in world.occupancy.items()
+                                   if eid == 3])
+        # Two views are independent of each other and of the base.
+        other = world.isolated_view({1: (63, 79), 3: (73, 81)}, 1)
+        self.assertEqual(other.ignored_entity_id, 1)
+        self.assertEqual(view.ignored_entity_id, 3)
+        self.assertEqual(world.occupancy, before)
+
+    def test_relocated_footprint_may_not_duplicate_an_occupant(self):
+        world = NativeRouteWorld.load_native_occupancy()
+        # Entity 2 stands at (76,69); placing a participant on its footprint
+        # is an explicit conflict, never a silent overwrite.
+        with self.assertRaises(ValueError):
+            world.isolated_view({1: (75, 70)}, 1)
+        with self.assertRaises(ValueError):
+            world.isolated_view({1: (73, 81)}, 2)  # ignored id not relocated
+
+    def test_approach_admits_only_the_destination_occupant(self):
+        world = NativeRouteWorld.load_native_occupancy()
+        view = world.isolated_view({1: (63, 79), 3: (73, 81)}, 3)
+        # plan keeps the hero-command refusal; plan_approach is the native
+        # request to the target cell with its occupant admitted.
+        self.assertIsNone(view.plan((73, 81), (63, 79)))
+        route = view.plan_approach((73, 81), (63, 79))
+        self.assertEqual(route[-1], (63, 79))
+        # A terrain-blocked destination is refused (None); a cell outside
+        # the captured patch is unknown, never a proven no-route.
+        blocked = sorted(world.terrain)[0]
+        self.assertIsNone(view.plan_approach((73, 81), blocked))
+        with self.assertRaises(UnsupportedRoute):
+            view.plan_approach((73, 81), (40, 40))
+
+
+class TestParticipantWalker(unittest.TestCase):
+    """The walker reuses GroundMovement's confirmed per-tick arithmetic."""
+
+    def _walk(self, walker, limit=5000):
+        cells = [tuple(walker.cell)]
+        now = 0
+        for _ in range(limit):
+            now += walker.tick_ms + 1
+            walker.advance(now)
+            if tuple(walker.cell) != cells[-1]:
+                cells.append(tuple(walker.cell))
+            if not walker.moving and not getattr(walker, 'turning', False):
+                break
+        return cells
+
+    def test_same_route_and_profile_publishes_the_hero_cell_sequence(self):
+        scenario = load_scenario()
+        movement = GroundMovement(use_native_occupancy=True)
+        self.assertTrue(movement.command_cell((63, 79), 0))
+        hero_cells = [tuple(movement.current_cell)]
+        now = 0
+        for _ in range(5000):
+            now += movement.tick_ms + 1
+            movement.advance(now)
+            if tuple(movement.current_cell) != hero_cells[-1]:
+                hero_cells.append(tuple(movement.current_cell))
+            if not movement.moving and not movement.turning:
+                break
+        self.assertEqual(hero_cells[-1], (63, 79))
+        walker = ParticipantWalker.at_cell(
+            3, (73, 81),
+            profile_xy_step=scenario['profile_xy_step'],
+            walk_tick_ms=scenario['tick_ms'],
+            idle_tick_ms=scenario['command_timing']['idle_tick_ms'],
+            ap=20, max_ap=20)
+        walker.command(movement.route, 0)
+        self.assertEqual(self._walk(walker), hero_cells)
+        self.assertEqual(walker.stopped, 'route-complete')
+        self.assertLess(walker.ap, 20)  # ticks drained AP
+
+    def test_explicit_profile_changes_the_pace_not_the_route(self):
+        scenario = load_scenario()
+        movement = GroundMovement(use_native_occupancy=True)
+        self.assertTrue(movement.command_cell((63, 79), 0))
+        hero_ticks = 0
+        now = 0
+        while movement.moving or movement.turning:
+            now += movement.tick_ms + 1
+            movement.advance(now)
+            hero_ticks += 1
+        walker = ParticipantWalker.at_cell(
+            3, (73, 81), profile_xy_step=(1.0, 1.0), walk_tick_ms=53,
+            idle_tick_ms=71, ap=20, max_ap=20)
+        walker.command(movement.route, 0)
+        cells = self._walk(walker)
+        self.assertEqual(cells[-1], (63, 79))
+        self.assertGreater(walker.steps, hero_ticks)  # slower explicit profile
+
+    def test_ap_exhaustion_drops_the_route(self):
+        walker = ParticipantWalker.at_cell(
+            3, (73, 81), profile_xy_step=(5.0, 4.0), walk_tick_ms=53,
+            idle_tick_ms=71, ap=1, max_ap=20)
+        walker.command([(63, 79), (63, 79)], 0)
+        self._walk(walker)
+        self.assertEqual(walker.stopped, 'ap-exhausted')
+        self.assertEqual(walker.ap, 0)
+        self.assertFalse(walker.moving)
 
 
 if __name__ == '__main__':

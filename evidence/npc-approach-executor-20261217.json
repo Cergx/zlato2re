@@ -1,0 +1,51 @@
+{
+  "title": "NPC approach: per-actor occupancy view, native tick walker and same-turn re-decision; resolver admission no longer claims execution",
+  "date": "2026-12-17",
+  "base_commit": "c8d23a910d",
+  "sources": "evidence/native-server-full-disassembly-20260916.txt (14019c7d-14019ff5, 1401babc, 1401bb70, 1401d50c, 1401d598), Server.dll float constants via tools/pe_map (0x1408e60c=0.375, 0x1408e5ac=0.375, 0x1408e5a4=-0.5), evidence/scenarios/slot1-rl5-terrain-detours.json (movement759 snapshot), evidence/scenarios/slot1-rl5-movement.json (initial world = cell centre, profile, ticks), evidence/ai-resolver-exit-20261217.json (prior resolver pipeline), code replay/ground_routes.py, replay/ground_movement.py, replay/combat_sim.py",
+  "handoff_log_fix": {
+    "observed_on_c8d23a910d": "sk=t._sk(los=lambda *args: False); skirmish_end_turn: resolver event outcome=execute executed=True, then the mean event refused=no-los",
+    "cause": "the resolver event claimed execution before step_attack answered",
+    "port_contract": "the resolver event carries 'admitted' only (no 'executed'); step_attack's own events record the hit, the miss (an executed attempt: AP debited, draws consumed, dmg 0) or the refusal (no-los refuses before AP/ammo/draws)",
+    "pinned": "tests.test_combat_sim ResolverOrdinaryLoopTest.test_execute_admission_is_not_execution_on_los_refusal (no debit, RNG unchanged, one turn), test_execute_in_range_hit_is_recorded_by_step_attack, test_a_miss_is_an_executed_attempt"
+  },
+  "map_identity": {
+    "snapshot": "movement759-distinct-detour-command: entity 1 (the capture's CONTROLLED actor) at (73,81), entity 2 at (76,69), entity 3 at (65,74), 3x3 footprint, 27 occupancy cells",
+    "single_ignored_id": "NativeRouteWorld ignores exactly ignored_entity_id (=1, the capture's controlled actor): clear(73,81)=True and clear(65,74)=False for id1; clear(73,81)=False and clear(65,74)=True for id3",
+    "why_plan_is_none": "plan_bounded((65,74),(73,81)) is None in both: with id1 the start cell lies in entity 3's footprint, with id3 the destination is in entity 1's footprint - and plan refuses an occupied destination (a PORT limitation: the native A* admits the destination occupant, FUN_14020d88 pair+0x20)",
+    "skirmish_correspondence": "the skirmish registry keys are hero 1, zem 2, ilon 3 (_REPLAY_KEYS, run43b); the skirmish positions are SYNTHETIC and not the snapshot's actor cells, so the AI actor's own footprint clearing is exact only after its footprint is relocated to its actual cell",
+    "not_concluded": "no native data establishes entity 2/3 as this battle's NPCs; their captured cells stay as other blocking occupants"
+  },
+  "statics": {
+    "path_destination_is_the_target_cell": "14019c7d movl 0x604(%ebx),%edi / 14019c83 movl 0x608(%ebx),%esi (ebx = target actor), pushed at 14019d75 into FUN_14021754 - not a stop cell at distance",
+    "fun_14021754": "stores the destination (+0x598/+0x59c); world query nonzero -> -1; destination == actor cell or kind +0x168 == 4 -> 0; else A* FUN_14010d38 from the actor cell; not found -> -1; walks the route accumulating step lengths, >= limit -> 0x3d, else accumulation >> 3",
+    "on_minus_one_fallbacks": "14019d8b-1401a01a: retries with another registered entity's cell and candidate limits; not modelled in the port (no invented adjacent-cell selection)",
+    "tail_14019f45_14019ff5": "dist = TRUNC(max + 0.375*min) between actor and target cells (0x1408e5ac); move_cost = 0 if dist <= range else TRUNC(path_cost - 0.5*range) (0x1408e5a4); ap_cost = FUN_1400a014; ap_cost+move > AP: dist > range -> 1401d50c(range) [approach], dist <= range -> AP:=0 [end turn]; affordable -> 1401d598 [execute exit]",
+    "execute_exit_rechecks_range": "1401d598 -> 1401d50c(actor, target, range): stores range at +0x2664, then 1401babc(actor, target+0x604/+0x608) computes the same TRUNC(max+0.375*min) metric; if it is <= range it sets +0x638=1 and returns 0 -> 1401bb70 enqueues the attack action; otherwise it issues a ROUTE command (1401f854 type 4, destination = target cell) and returns 1. So 'execute' in the tail is not an attack: with dist > range the native walks toward the target",
+    "separation": "path forecast (14021754, path length in >>3 drain units) != approach execution (1401d50c route command + per-tick movement) != attack enqueue (1401bb70 only when the target-cell metric <= range)"
+  },
+  "isolated_view": {
+    "implementation": "NativeRouteWorld.isolated_view(actors, ignored_entity_id): non-mutating copy; relocates the declared participants' footprints to their current cells (no duplicates: an overlap raises), keeps every other registered occupant at its captured cell, ignores only the moving actor. plan_approach/plan_approach_bounded: the native request to an occupied target cell with the destination occupant admitted; plan keeps the stricter hero-command refusal",
+    "identity_map": "_REPLAY_KEYS (hero 1, zem 2, ilon 3) - the same run43b registry keys the targeting source uses",
+    "tests": "tests/test_ground_movement.py TestIsolatedActorView (4): single ignored id, isolation/no mutation, duplicate conflict, destination admission vs terrain/outside-patch"
+  },
+  "approach_executor": {
+    "math_reuse": "ground_movement.segment_step extracted verbatim from GroundMovement._select_segment (14020444); ParticipantWalker reuses it with drain_ap (1401b66c) and advance's walking rules (strict elapsed > tick, segment select on overshoot in the same tick, publish then charge/drain)",
+    "participant_inputs": "explicit TEST profile and ticks: no native NPC speed profile has been recovered, so the hero's profile is never assumed; sk['npc_approach'] = {profile_xy_step, walk_tick_ms[, idle_tick_ms, max_ticks]}",
+    "integration": "replay/combat_sim._npc_approach: plans on the isolated view toward the target cell, walks tick by tick, stops at weapon range (the native re-decides per tick), AP exhaustion, route completion or the tick bound; updates positions, the AP pool and the carried accumulator; sk['npc_movement'] keeps the walker per actor",
+    "same_turn_redicide": "_ai_turn continues the decision loop after a non-empty approach (no second begin_turn: the next resolver event reads the walked AP), and breaks on no progress, zero AP or an empty walk",
+    "parity": "tests/test_ground_movement.py TestParticipantWalker: the same route, profile and ticks publish the hero's exact cell sequence ((73,81)->(63,79)); a slower explicit profile changes the pace, not the route; AP exhaustion drops the route"
+  },
+  "product_path": "skirmish_end_turn / skirmish_start drive the approach when sk['npc_approach'] is set; without it the turn still stops at the decision (the previous controlled behavior). The out-of-range execute branch never strikes from the spot: with the walker it attacks only after dist <= range.",
+  "status": "PARTIAL: one real approach step (move-only and execute-approach) executes over the captured RL_5 map with the NPC's own isolated view, tick walker and same-turn re-decision; the NPC's native speed profile, the heading/turn animation phase, dynamic occupied-cell replanning and the 1401d598 post-move execution conditions remain unproven. The approach integration is a synthetic integration control, not native parity.",
+  "tests": "tests/test_combat_sim.py 106 OK (9 approach integration: move-only walk + re-decision, execute-approach then attack, no executor control, blocked target, missing data, AP exhaustion, skirmish_start entry, no-progress guard, zero AP; plus the handoff controls), tests/test_ground_movement.py 50 OK (4 view + 3 walker), tests/test_ai_arm.py 51 OK, tests/test_skirmish_viewer_path.py 8 OK, tests/test_target_selection.py 11 OK; tools/validate_evidence.py 0 failures",
+  "repro": "python tests/test_combat_sim.py ResolverOrdinaryLoopTest; python tests/test_ground_movement.py TestIsolatedActorView TestParticipantWalker",
+  "boundaries": [
+    "no native NPC speed profile: the walker's profile and tick are explicit test inputs",
+    "the heading/turn animation phase is not modelled for the NPC",
+    "no dynamic occupied-cell replan during the walk: the route is planned once per decision on a stable view",
+    "the 14021754 -1 fallback chain is not modelled",
+    "a footprint crossing the captured patch border is unknown coverage (explicit error), not a proven block",
+    "the post-move conditions inside 1401d598 (the +0x5f4 gate and enqueue) are not observed live"
+  ]
+}

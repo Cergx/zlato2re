@@ -258,14 +258,71 @@ class NativeRouteWorld:
                 return False
         return True
 
+    def isolated_view(self, actors, ignored_entity_id):
+        """Isolated per-actor view of this occupancy snapshot (non-mutating).
+
+        ``actors`` maps entity_id -> current cell for the participants
+        whose footprints are relocated to their current positions; every
+        other registered occupant stays at its captured cell. Only the
+        moving actor's own footprint is ignored when planning; the others
+        keep blocking by the captured contract (NativeRouteWorld.obstacle).
+        The shared snapshot, other views and the hero's control world are
+        never mutated: this returns an independent copy.
+        """
+        if not (self.frozen_occupancy_enabled or self.native_occupancy_enabled):
+            raise ValueError('an isolated actor view needs an occupancy snapshot')
+        if ignored_entity_id not in actors:
+            raise ValueError('the ignored actor must be one of the relocated actors')
+        view = object.__new__(type(self))
+        view.bounds = self.bounds
+        view.dimensions = self.dimensions
+        view.terrain = self.terrain
+        view.target_cells = self.target_cells
+        view.footprint = self.footprint
+        view.frozen_occupancy_enabled = self.frozen_occupancy_enabled
+        view.native_occupancy_enabled = self.native_occupancy_enabled
+        view.occupancy = dict(self.occupancy)
+        for entity_id in actors:
+            for cell in [cell for cell, occupant in view.occupancy.items()
+                         if occupant == entity_id]:
+                del view.occupancy[cell]
+        for entity_id, cell in actors.items():
+            for dx, dy in view.footprint:
+                point = (cell[0] + dx, cell[1] + dy)
+                if not view.known(point):
+                    raise ValueError(
+                        'actor footprint leaves the captured occupancy patch')
+                if point in view.occupancy:
+                    raise ValueError(
+                        'actor footprint overlaps a registered occupant')
+                view.occupancy[point] = entity_id
+        view.ignored_entity_id = ignored_entity_id
+        view.control_cell = tuple(actors[ignored_entity_id])
+        return view
+
     def plan(self, start, destination, conservative=False):
+        return self._plan(start, destination, conservative,
+                          admit_destination=False)
+
+    def plan_approach(self, start, destination):
+        """Native 14010d38 request toward an occupied target cell.
+
+        The native admits the first occupant of the destination footprint
+        (FUN_14020d88 pair+0x20) and the walk re-decides at weapon range;
+        plan() keeps the stricter refusal for hero movement commands.
+        """
+        return self._plan(start, destination, False, admit_destination=True)
+
+    def _plan(self, start, destination, conservative, admit_destination):
         if start == destination:
             # A route from a cell to itself has no waypoint to walk: the
             # actor already stands there. The native route buffer duplicates
             # its terminal destination, so this request cannot be answered
             # with a walkable route and must not be answered with one.
             return None
-        if not self.clear(destination):
+        if not self.terrain_clear(destination):
+            return None
+        if not admit_destination and self.obstacle(destination) != -1:
             return None
         if conservative and (destination[0] > start[0] or destination[1] > start[1]):
             raise UnsupportedRoute('replanning outside recovered southwest/axis slice')
@@ -335,7 +392,13 @@ class NativeRouteWorld:
         all four diagonal quadrants. Keep each compressed waypoint within one
         of those slices; nonmonotonic paths remain outside this contract.
         """
-        route = self.plan(start, destination)
+        return self._bounded(start, self.plan(start, destination))
+
+    def plan_approach_bounded(self, start, destination):
+        """plan_approach inside the same recovered monotonic slices."""
+        return self._bounded(start, self.plan_approach(start, destination))
+
+    def _bounded(self, start, route):
         if route is None:
             return None
         northwest = all(x <= start[0] and y <= start[1] for x, y in route)

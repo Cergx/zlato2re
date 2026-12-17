@@ -1383,7 +1383,8 @@ class ResolverOrdinaryLoopTest(unittest.TestCase):
     @staticmethod
     def _attacks(events):
         return [e for e in events if e.get('src') == 'ilon'
-                and not e.get('refused') and e.get('via') != 'resolver']
+                and not e.get('refused')
+                and e.get('via') not in ('resolver', 'approach')]
 
     def test_two_controls_same_dist_one_route(self):
         # Same dist (10), range (10) and AP (20) in both; the map is the
@@ -1509,7 +1510,8 @@ class ResolverOrdinaryLoopTest(unittest.TestCase):
                           decision['outcome']), (8, 4, 'execute'))
         # dist 10 > range 8: admitted total price, but no strike from
         # the spot (the approach is part of the native execution)
-        self.assertFalse(decision['executed'])
+        self.assertTrue(decision['admitted'])
+        self.assertTrue(decision['approach'])
         self.assertEqual(self._attacks(events), [])
         self.assertEqual(sk['state']['pools']['ilon'], [0, 20])
         # A longer forecast (200 >> 3 = 25 -> move 21) does not fit AP:
@@ -1586,12 +1588,75 @@ class ResolverOrdinaryLoopTest(unittest.TestCase):
             self.assertEqual([(e['via'], e['outcome']) for e in events],
                              [('resolver', 'execute')])
             decision = events[0]
-            self.assertFalse(decision['executed'])
+            self.assertTrue(decision['admitted'])
+            self.assertTrue(decision['approach'])
             self.assertEqual((decision['path'], decision['move']),
                              (8, expected_move))
             self.assertEqual(decision['boundary'],
                              'no-npc-approach-executor')
             self._assert_no_action(sk, rng, arm)
+
+    def test_execute_admission_is_not_execution_on_los_refusal(self):
+        # los() refuses after the resolver admitted the in-range attack:
+        # the resolver event claims no execution, step_attack records the
+        # refusal and nothing is debited.
+        sk = self._sk(los=lambda *args: False)
+        rng, arm = sk['rng'].getstate(), sk['arm_rng'].getstate()
+        ammo = repr(sk['state']['ammo'])
+        events = skirmish_end_turn(sk)
+        self.assertEqual(
+            [(e['via'], e.get('outcome'), e.get('refused')) for e in events],
+            [('resolver', 'execute', None), ('mean', None, 'no-los')])
+        resolver, refused = events
+        self.assertTrue(resolver['admitted'])
+        self.assertNotIn('executed', resolver)
+        self.assertNotIn('approach', resolver)
+        self.assertEqual(refused['hit'], False)
+        self.assertEqual(refused['dmg'], 0)
+        st = sk['state']
+        self.assertEqual(st['pools']['ilon'], [0, 20])
+        self.assertEqual(st['life']['hero'], 80)
+        self.assertEqual(repr(st['ammo']), ammo)
+        self.assertEqual(sk['rng'].getstate(), rng)
+        self.assertEqual(sk['arm_rng'].getstate(), arm)
+        self.assertEqual((sk['current'], sk['round']), ('hero', 2))
+
+    def test_execute_in_range_hit_is_recorded_by_step_attack(self):
+        # The resolver event only admits; the hit and its debit come from
+        # step_attack.
+        for seed in range(200):
+            sk = self._sk(seed=seed)
+            events = skirmish_end_turn(sk)
+            attacks = self._attacks(events)
+            if attacks and attacks[0]['hit']:
+                break
+        else:
+            self.fail('no deterministic hit seed found')
+        self.assertLess(events.index(self._resolver(events)[0]),
+                        events.index(attacks[0]))
+        hit = attacks[0]
+        self.assertNotIn('refused', hit)
+        self.assertGreater(hit['dmg'], 0)
+        self.assertEqual(hit['ap_after'], 15)  # one action debited 5
+        self.assertLess(sk['state']['life']['hero'], 80)
+
+    def test_a_miss_is_an_executed_attempt(self):
+        # A miss is an executed attempt: the action debited AP and spent
+        # draws, only the damage is zero.
+        for seed in range(200):
+            sk = self._sk(seed=seed)
+            rng = sk['rng'].getstate()
+            events = skirmish_end_turn(sk)
+            attacks = self._attacks(events)
+            if attacks and not attacks[0]['hit']:
+                break
+        else:
+            self.fail('no deterministic miss seed found')
+        miss = attacks[0]
+        self.assertNotIn('refused', miss)
+        self.assertEqual(miss['dmg'], 0)
+        self.assertEqual(miss['ap_after'], 15)
+        self.assertNotEqual(sk['rng'].getstate(), rng)
 
     def test_connected_resolver_with_missing_positions_is_undecided(self):
         # Once the route world is connected, missing inputs are an
@@ -1618,6 +1683,173 @@ class ResolverOrdinaryLoopTest(unittest.TestCase):
                          [('resolver', 'undecided')])
         self.assertEqual(sk['state']['pools']['ilon'], [0, 20])
         self.assertEqual((sk['current'], sk['round']), ('hero', 2))
+
+    # --- one real approach step: the NPC walker over the isolated view ---
+    # Explicit TEST profile and tick: no native NPC speed profile has been
+    # recovered, so the hero's profile is never assumed. The route itself is
+    # always computed from the captured map.
+    APPROACH = {'profile_xy_step': (4.0, 3.0), 'walk_tick_ms': 53}
+
+    def _approaches(self, events):
+        return [e for e in events if e.get('via') == 'approach']
+
+    def test_approach_executes_move_only_and_redicides_in_the_same_turn(self):
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      turn_ap={'ilon': 20}, npc_approach=self.APPROACH)
+        hero_before = (dict(sk['state']['life']),
+                       list(sk['state']['pools']['hero']),
+                       tuple(sk['state']['positions']['hero']))
+        events = skirmish_end_turn(sk)
+        self.assertEqual(
+            [(e['via'], e.get('outcome') or e.get('move')) for e in events],
+            [('resolver', 'move-only'), ('approach', 'executed'),
+             ('resolver', 'end-turn')])
+        self.assertEqual(events[0]['ap'], 20)
+        approach = events[1]
+        self.assertEqual(approach['from'], self.START)
+        self.assertNotEqual(approach['to'], self.START)
+        self.assertGreater(approach['ticks'], 0)
+        self.assertEqual(approach['stopped'], 'in-range')
+        self.assertEqual(sk['state']['positions']['ilon'], approach['to'])
+        # The next decision read the walked AP (15), not a begin_turn reset
+        # to turn_ap 20: the turn was not restarted.
+        self.assertEqual(approach['ap_after'], 15)
+        self.assertEqual(events[2]['ap'], 15)
+        self.assertEqual(sk['state']['pools']['ilon'], [0, 0])
+        # Old and new position in the isolated occupancy: the footprint moved.
+        view = self.world.isolated_view(
+            {1: tuple(sk['state']['positions']['hero']),
+             3: tuple(approach['to'])}, 3)
+        self.assertEqual(view.occupancy[approach['to']], 3)
+        self.assertNotIn(self.START, [cell for cell, eid in view.occupancy.items()
+                                     if eid == 3])
+        # The hero was untouched by the NPC's movement.
+        self.assertEqual((dict(sk['state']['life']),
+                          list(sk['state']['pools']['hero']),
+                          tuple(sk['state']['positions']['hero'])), hero_before)
+        self.assertEqual((sk['current'], sk['round']), ('hero', 2))
+
+    def test_approach_after_execute_admission_walks_then_attacks(self):
+        sk = self._sk(weapon_range={'ilon': 6},
+                      resolver_route_cost=lambda actor, route: 64,
+                      npc_approach=self.APPROACH)
+        events = skirmish_end_turn(sk)
+        self.assertEqual(
+            [(e['via'], e.get('outcome') or e.get('move')) for e in events[:3]],
+            [('resolver', 'execute'), ('approach', 'executed'),
+             ('resolver', 'execute')])
+        attacks = self._attacks(events)
+        self.assertTrue(attacks)
+        self.assertLessEqual(attacks[0]['dist'], 6)  # struck only after closing
+        self.assertNotEqual(sk['state']['positions']['ilon'], self.START)
+        self.assertEqual(sk['state']['positions']['ilon'],
+                         self._approaches(events)[0]['to'])
+        self.assertLess(sk['state']['life']['hero'], 80)
+        self.assertEqual((sk['current'], sk['round']), ('hero', 2))
+
+    def test_approach_executor_absent_keeps_the_decision_only(self):
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25})
+        events = skirmish_end_turn(sk)
+        self.assertEqual([(e['via'], e.get('outcome')) for e in events],
+                         [('resolver', 'move-only')])
+        self.assertEqual(sk['state']['positions']['ilon'], self.START)
+        self.assertEqual(sk['state']['pools']['ilon'], [0, 20])
+
+    def test_approach_blocked_target_never_moves(self):
+        # An interior terrain cell: the captured patch is a window, so a
+        # footprint crossing its border is unknown coverage, not a block.
+        blocked = (55, 67)
+        self.assertIn(blocked, self.world.terrain)
+        sk = self._sk(positions={'hero': blocked, 'ilon': self.START},
+                      weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      npc_approach=self.APPROACH)
+        events = skirmish_end_turn(sk)
+        self.assertEqual([(e['via'], e.get('outcome')) for e in events],
+                         [('resolver', 'no-route')])
+        self.assertEqual(self._approaches(events), [])
+        self.assertEqual(sk['state']['positions']['ilon'], self.START)
+
+    def test_approach_missing_data_moves_nothing(self):
+        for opts in (dict(weapon_range={}), dict(positions={})):
+            sk = self._sk(npc_approach=self.APPROACH, **opts)
+            events = skirmish_end_turn(sk)
+            self.assertEqual([(e['via'], e['outcome']) for e in events],
+                             [('resolver', 'undecided')])
+            self.assertEqual(self._approaches(events), [])
+
+    def test_approach_ap_exhaustion_stops_without_repeat(self):
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      pools={'ilon': [0, 1]}, npc_approach=self.APPROACH)
+        events = skirmish_end_turn(sk)
+        approaches = self._approaches(events)
+        self.assertEqual(len(approaches), 1)
+        self.assertEqual(approaches[0]['stopped'], 'ap-exhausted')
+        self.assertEqual(sk['state']['pools']['ilon'], [0, 0])
+        self.assertEqual(self._attacks(events), [])
+
+    def test_approach_via_skirmish_start(self):
+        # The other ordinary entry drives the same approach once.
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      current='ilon', npc_approach=self.APPROACH)
+        events = skirmish_start(sk)
+        self.assertEqual(
+            [(e['via'], e.get('outcome') or e.get('move')) for e in events],
+            [('resolver', 'move-only'), ('approach', 'executed'),
+             ('resolver', 'end-turn')])
+        self.assertEqual(sk['state']['positions']['ilon'],
+                         self._approaches(events)[0]['to'])
+        self.assertEqual((sk['current'], sk['round']), ('hero', 2))
+
+    def test_approach_without_progress_is_not_repeated(self):
+        # One tick with a slow profile changes neither the cell nor AP:
+        # the guard ends the turn instead of repeating the same decision.
+        slow = {'profile_xy_step': (1.0, 1.0), 'walk_tick_ms': 53,
+                'max_ticks': 1}
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      npc_approach=slow)
+        events = skirmish_end_turn(sk)
+        self.assertEqual([e['via'] for e in events],
+                         ['resolver', 'approach'])
+        self.assertFalse(events[1]['progress'])
+        self.assertEqual(sk['state']['positions']['ilon'], self.START)
+        self.assertEqual(sk['state']['pools']['ilon'], [0, 20])
+
+    def test_zero_ap_approach_never_moves(self):
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      pools={'ilon': [0, 0]}, npc_approach=self.APPROACH)
+        events = skirmish_end_turn(sk)
+        self.assertEqual([(e['via'], e.get('move'), e.get('refused'))
+                          for e in events],
+                         [('resolver', None, None), ('approach', 'refused',
+                                                     'no-ap')])
+        self.assertEqual(sk['state']['positions']['ilon'], self.START)
+
+    def test_two_fights_share_the_snapshot_without_mutation(self):
+        before = dict(self.world.occupancy)
+        ignored = self.world.ignored_entity_id
+        opts = dict(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                    npc_approach=self.APPROACH)
+        first = skirmish_end_turn(self._sk(**opts))
+        second = skirmish_end_turn(self._sk(**opts))
+        self.assertEqual(first, second)
+        self.assertEqual(self.world.occupancy, before)
+        self.assertEqual(self.world.ignored_entity_id, ignored)
+
+    def test_ordinary_walking_after_the_fight(self):
+        from replay.ground_movement import GroundMovement
+        sk = self._sk(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25},
+                      npc_approach=self.APPROACH)
+        skirmish_end_turn(sk)
+        mv = GroundMovement(use_native_occupancy=True)
+        self.assertTrue(mv.command_cell((63, 79), 0))
+        now = 0
+        for _ in range(5000):
+            if not mv.moving and not mv.turning:
+                break
+            now += mv.tick_ms + 1
+            mv.advance(now)
+        self.assertEqual(mv.current_cell, (63, 79))
+        self.assertIsNone(mv.route_error)
 
 
 if __name__ == '__main__':
