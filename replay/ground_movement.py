@@ -708,6 +708,14 @@ class ParticipantWalker:
         # control cell (73,81): cell * (12,9) + (6,4). A participant known
         # only by its cell starts at that centre.
         cell = tuple(cell)
+        # advance()'s loop advances last_tick by tick_ms: a zero or
+        # negative interval never progresses (an infinite loop after a
+        # stop, where it would only continue). Refuse it before any
+        # movement starts.
+        for value in (walk_tick_ms, idle_tick_ms):
+            if not isinstance(value, int) or value <= 0:
+                raise ValueError(
+                    f'tick interval must be a positive int, got {value!r}')
         float_world = (cell[0] * CELL_SIZE[0] + 6, cell[1] * CELL_SIZE[1] + 4)
         return cls(entity_id=entity_id, cell=cell, float_world=float_world,
                    profile_xy_step=tuple(profile_xy_step),

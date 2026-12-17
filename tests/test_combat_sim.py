@@ -1928,6 +1928,29 @@ class ResolverOrdinaryLoopTest(unittest.TestCase):
         self.assertEqual(sk['state']['positions']['ilon'], self.START)
         self.assertFalse(sk['npc_movement']['ilon'].moving)
 
+    def test_non_positive_profile_tick_refuses_without_spend_or_attack(self):
+        # A zero or negative interval never advances the walker clock (the
+        # pre-fix repro hung under a hard timeout in
+        # runs/main-integration-20261217/hang_repro.py): it is refused
+        # before any movement, with no AP spend and no attack.
+        base = dict(weapon_range={'ilon': 6}, weapon_cost={'ilon': 25})
+        bad_profiles = (
+            {'profile_xy_step': (6.0, 4.0), 'walk_tick_ms': 0},
+            {'profile_xy_step': (6.0, 4.0), 'walk_tick_ms': 53,
+             'idle_tick_ms': 0},
+            {'profile_xy_step': (6.0, 4.0), 'walk_tick_ms': -1})
+        for bad in bad_profiles:
+            sk = self._sk(npc_approach={'ilon': dict(bad)}, **base)
+            events = skirmish_end_turn(sk)
+            approach = self._approaches(events)
+            self.assertEqual(len(approach), 1, bad)
+            self.assertEqual(approach[0]['move'], 'refused', bad)
+            self.assertEqual(approach[0]['refused'], 'tick', bad)
+            self.assertEqual(sk['state']['positions']['ilon'], self.START)
+            self.assertEqual(sk['state']['pools']['ilon'], [0, 20])
+            self.assertEqual(self._attacks(events), [])
+            self.assertNotIn('npc_movement', sk)
+
     def test_accumulator_resets_at_turn_start(self):
         # 140182c0 turn start: the carried remainder is zeroed once, so
         # the second turn's first command starts from acc 0.

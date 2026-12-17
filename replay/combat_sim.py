@@ -1026,6 +1026,12 @@ def _npc_approach(sk, actor, target) -> list:
     if pools[actor][1] <= 0:
         # A zero-AP actor never moves: the native AP-0 tick ends the turn.
         return [{**event, 'move': 'refused', 'refused': 'no-ap'}]
+    walk_tick = config['walk_tick_ms']
+    idle_tick = config.get('idle_tick_ms', walk_tick)
+    if walk_tick <= 0 or idle_tick <= 0:
+        # A non-positive interval never advances the tick clock: refuse
+        # before any movement (no AP spend, no attack).
+        return [{**event, 'move': 'refused', 'refused': 'tick'}]
     walkers = sk.setdefault('npc_movement', {})
     walker = walkers.get(actor)
     if walker is None or walker.cell != start:

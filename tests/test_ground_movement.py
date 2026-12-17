@@ -1411,6 +1411,16 @@ class TestParticipantWalker(unittest.TestCase):
         self.assertEqual(walker.ap, 0)
         self.assertFalse(walker.moving)
 
+    def test_non_positive_intervals_are_refused_before_movement(self):
+        # advance()'s loop advances last_tick by tick_ms: a zero or
+        # negative interval never progresses (proven to hang under a
+        # hard timeout in runs/main-integration-20261217/hang_repro.py).
+        for walk, idle in ((0, 0), (53, 0), (0, 53), (-5, 53), (53, -5)):
+            with self.assertRaises(ValueError):
+                ParticipantWalker.at_cell(
+                    3, (73, 81), profile_xy_step=(6.0, 4.0),
+                    walk_tick_ms=walk, idle_tick_ms=idle, ap=20, max_ap=20)
+
     def test_begin_turn_resets_the_accumulator_once(self):
         # 140182c0 turn start: the carried remainder is zeroed and the AP
         # comes from the restored pool, whatever the walk did last turn.
