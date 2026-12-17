@@ -6,11 +6,46 @@
  "decision_pairs": {
   "thread": "all ten events on tid 13960, one process (pid 9716)",
   "pairs": [
-   {"n": 1, "t": 0.0, "source": "0x103dc7e0", "target": "0x105f5628", "resolver": true, "enqueue_1d750": false},
-   {"n": 2, "t": 6.584, "source": "0x105f5628", "target": "0x103dc7e0", "resolver": true, "enqueue_1d750": false},
-   {"n": 3, "t": 6.817, "source": "0x103dc7e0", "target": "0x105f5628", "resolver": true, "enqueue_1d750": false},
-   {"n": 4, "t": 7.734, "source": "0x103dc7e0", "target": "0x105f5628", "resolver": true, "enqueue_1d750": true},
-   {"n": 5, "t": 7.767, "source": "0x103dc7e0", "target": "0x105f5628", "resolver": true, "enqueue_1d750": false}
+   {
+    "n": 1,
+    "t": 0.0,
+    "source": "0x103dc7e0",
+    "target": "0x105f5628",
+    "resolver": true,
+    "enqueue_1d750": false
+   },
+   {
+    "n": 2,
+    "t": 6.584,
+    "source": "0x105f5628",
+    "target": "0x103dc7e0",
+    "resolver": true,
+    "enqueue_1d750": false
+   },
+   {
+    "n": 3,
+    "t": 6.817,
+    "source": "0x103dc7e0",
+    "target": "0x105f5628",
+    "resolver": true,
+    "enqueue_1d750": false
+   },
+   {
+    "n": 4,
+    "t": 7.734,
+    "source": "0x103dc7e0",
+    "target": "0x105f5628",
+    "resolver": true,
+    "enqueue_1d750": true
+   },
+   {
+    "n": 5,
+    "t": 7.767,
+    "source": "0x103dc7e0",
+    "target": "0x105f5628",
+    "resolver": true,
+    "enqueue_1d750": false
+   }
   ],
   "enqueue_binding": "the 1d750 hit at 7.734 carries EBX = 0x105f5628, the decision-4 target, and the only FUN_1401d750 call site inside the resolver is the cast branch 14019c46 (pushl %ebx). It is command SETUP: the entry proves the call, not that the queue accepted it, and nothing proves execution",
   "re_pick": "+33 ms later the same source picks the same target again. The picker runs per due tick (measured earlier), so this is a NEW decision and not evidence that the previous command completed",
@@ -18,17 +53,43 @@
  },
  "resolver_exit_map": {
   "cast_branch": "entry 14019b8d: if +0xec8 != 0, cooldown (+0x6b8 f32) roll passes and FUN_14016b94 == 0, FUN_1401a878(target) picks: copy 0x42 dwords to +0xd20, +0xf54 = 0x200, +0x698 = 1, enqueue FUN_1401d750(target) at 14019c46, debit +0x1500 / +0x1504 (AP clamped, 14019c4b-14019c6d)",
-  "weapon_branch": "14019c7d: octile distance trunc(max*0.375 + min) from this/target +0x604/+0x608 stored 0x3c(%esp); flagged +0x678 & 0x20 decides the path",
+  "weapon_branch": "14019c7d: octile distance trunc(max + 0.375*min) from this/target +0x604/+0x608 stored 0x3c(%esp) (corrected 2026-12-17: the 0.375 multiplies min, see distance_metric_20261217); flagged +0x678 & 0x20 decides the path",
   "flagged_path": "1401a11b: in range (dist-3 <= *(*(+0x5e0)+0x224)) -> uniform mask pick 14019d0f; else 1401a054 cost = FUN_1400a014, if cost > AP -> 1401a09b -> 14019ff8 AP=0; else 0.8 roll FUN_14006288, fail -> flee 1401a079/1401a08c; reach FUN_14034ae8(actor) or matrix FUN_140197c8 -> fail -> flee; else mask pick 1401a0cd: count > 0 -> store 1401a0ec, empty -> move_only(6) 1401a10c",
   "pipeline": "14019d2a: mask override/keep FUN_1401d598, path FUN_14021754 (-1 -> fallbacks / move), tail 14019fd1: cost vs path -> move_only(range) 14019fe9 or AP=0 14019ff8; cast-exhausted -> AP=0 1401a147",
   "kotar_none": "there is no single 'attack executor' after the pick: the pipeline runs FUN_1401d598 (execute/keep) at 14019fc2 and the queue/animation consumes the command later"
  },
  "minimal_inputs": {
-  "differing": ["flagged20 (+0x678 & 0x20)", "mask count (+0x68c) and the masks +0x67c", "distance vs weapon range + 3 (range = *(*(+0x5e0)+0x224))", "AP +0x1504 vs weapon cost FUN_1400a014", "0.8 roll", "reach FUN_14034ae8(target)", "matrix gate FUN_140197c8(blocker)", "spell count +0xec8, silence FUN_14016b94, cooldown +0x6b8, spell picker FUN_1401a878"],
+  "differing": [
+   "flagged20 (+0x678 & 0x20)",
+   "mask count (+0x68c) and the masks +0x67c",
+   "distance vs weapon range + 3 (range = *(*(+0x5e0)+0x224))",
+   "AP +0x1504 vs weapon cost FUN_1400a014",
+   "0.8 roll",
+   "reach FUN_14034ae8(target)",
+   "matrix gate FUN_140197c8(blocker)",
+   "spell count +0xec8, silence FUN_14016b94, cooldown +0x6b8, spell picker FUN_1401a878"
+  ],
   "observed_so_far": "none of them is recorded in hwbp-branch1: it holds source, target, thread, time and the two entries"
  },
  "predictions_run_a_20261217": {
-  "points": [["0x14019c46", "cast enqueue"], ["0x14019d24", "in-range mask pick"], ["0x1401a0ec", "out-of-range mask pick"], ["0x1401a08c", "flee"]],
+  "points": [
+   [
+    "0x14019c46",
+    "cast enqueue"
+   ],
+   [
+    "0x14019d24",
+    "in-range mask pick"
+   ],
+   [
+    "0x1401a0ec",
+    "out-of-range mask pick"
+   ],
+   [
+    "0x1401a08c",
+    "flee"
+   ]
+  ],
   "scenario": "variant-admit.sav staged after launch, slot1 load, Left+Space; this is an experimental matrix edit, not standard hostility",
   "A1": "each resolver decision is covered by exactly one of the four points (they are alternative exits)",
   "A2": "at 14019d24: dist - 3 <= weapon_range and mask count > 0",
@@ -37,7 +98,24 @@
   "A5": "at 1401a08c: only when the 0.8 roll, reach or matrix gate failed"
  },
  "predictions_run_b_20261217": {
-  "points": [["0x1401a147", "end turn (cast-exhausted)"], ["0x14019ff8", "end turn (tail / cost)"], ["0x1401a10c", "move_only(6), empty masks"], ["0x14019fe9", "move_only(range), tail"]],
+  "points": [
+   [
+    "0x1401a147",
+    "end turn (cast-exhausted)"
+   ],
+   [
+    "0x14019ff8",
+    "end turn (tail / cost)"
+   ],
+   [
+    "0x1401a10c",
+    "move_only(6), empty masks"
+   ],
+   [
+    "0x14019fe9",
+    "move_only(range), tail"
+   ]
+  ],
   "B1": "decisions not covered by an action point in run A are split among these four",
   "B2": "at a 14019ff8/1401a147 hit AP is 0 after the call or the branch's own precondition (cost > AP) held",
   "B3": "at 1401a10c mask count == 0"
@@ -46,8 +124,9 @@
   "skirmish_inputs": "replay/input_play.py skirmish_inputs builds new_skirmish kwargs from the save: hero pools/life/ammo, priorities, and an AP profile only for one exact save sha256; it installs no targeting spec and no relation grid",
   "ai_target": "with no targeting spec _ai_target returns the role default; the picker never receives BT_TRIBE relations through this path",
   "ai_turn": "attacks the picked target directly with step_attack; it never calls the resolver FUN_14019b84, the mover, or the approach branches",
-  "insufficient_inputs": "the resolver mechanism cannot be wired from this path: weapon range, masks, weapon cost and relations are absent from the skirmish state",
-  "first_missing_input": "BT_TRIBE relations and the candidate list for each AI actor (then weapon range/masks/AP cost for the resolver)"
+  "insufficient_inputs": "the resolver mechanism cannot be wired from this path: weapon range, masks, weapon cost and relations are absent from the skirmish state; an explicit targeting spec reaches _ai_target, nothing reaches the resolver branch",
+  "first_missing_input": "BT_TRIBE relations and the candidate list for each AI actor (then weapon range/masks/AP cost for the resolver)",
+  "port_metric": "combat_sim's weapon-range gate now uses ai_arm.resolver_range_distance (trunc); new_skirmish accepts a caller-supplied targeting spec but skirmish_inputs still passes none"
  },
  "observations_20261217": {
   "process": "one process (window hwnd 1050452), two probes on the same running game; the cast/masks fields are read at the armed instruction, before its store, and no event is joined across processes",
@@ -76,16 +155,67 @@
  "one_decision": {
   "decision": "run A, fourth hit (t 6.784)",
   "source_target": "0x103dc7e0 -> 0x105f5628",
-  "positions": "(51,96) -> (47,92), dx 4 dy 4, distance trunc(max*0.375 + min) = 5 (native metric 14019cc2)",
+  "positions": "(51,96) -> (47,92), dx 4 dy 4, distance trunc(max + 0.375*min) = 5 (native metric 14019cc2; corrected formula 2026-12-17)",
   "weapon_range": "5 (*(*(+0x5e0)+0x224))",
-  "ap_ep": "AP 5, EP 39", "masks": "[64]", "flags_678": "0x40 (the 0x20 bit clear)", "flag_698": 1,
+  "ap_ep": "AP 5, EP 39",
+  "masks": "[64]",
+  "flags_678": "0x40 (the 0x20 bit clear)",
+  "flag_698": 1,
   "branch": "no cast enqueue (the cast gate failed); weapon branch: unflagged -> uniform mask pick at 14019d24",
   "cause_of_the_cast_skip": "unknown: spell count +0xec8, cooldown +0x6b8 and the silence check were not recorded",
   "command_result": "mask selection observed; the stored mask (+0xf54) is read before the store, and the tail/executor were not armed"
  },
- "status": "PARTIAL: the pairs, the exit map and the replayable parts are recorded; in-range pick and cast enqueue and both end turns were observed live, but the out-of-reach exits (flee, out-of-range pick, move-only) and the command execution were not exercised",
- "tests": "tests/test_ai_arm.py 43 OK (recorded-input resolver regression: unflagged pick from the recorded masks; the missing weapon cost flips the tail execute/end_turn)",
+ "distance_metric_20261217": {
+  "listing": "runs/ai-turn-relations-20261217/listing-fun14019b84.txt (Server.dll capstone, 14019b84-1401a150)",
+  "x87_trace": "14019c95/14019ddf subtract and negate to |dx|,|dy|; fild both; fcom st(1) then jbe 14019cc2 skips fxch only when |dy| <= |dx|, so after the pair st0 = min and st1 = max; fmul 0x1408e5ac (0.375f, bytes 0000c03e); faddp -> max + 0.375*min; fnstcw/or 0xc00/fldcw (round toward zero); fistp -> TRUNC(max + 0.375*min)",
+  "axis_order": "the multiplier is on MIN, not max: (8,2) gives 8, while 0.375*max+min would give 5",
+  "second_computation": "14019db5-14019e22 recomputes the same metric for the next candidate [0x140897a4] in the retry loop and stores it to [esp+0x3c] at 14019e2c, overwriting the first store 14019cf5; [esp+0x3c] is consumed by the tail (14019f45) and the flagged dist-3 compare (1401a11b)",
+  "port_fix": "ai_arm.octile_range_distance keeps ROUND (danger metric, FUN_1400619c); new ai_arm.resolver_range_distance truncates and combat_sim's range gate uses it; resolver_weapon_tail move cost now truncates (fldcw 0xC00 at 14019f87) instead of _round0619c",
+  "observed_vs_computed": "positions, range and masks are READ from memory; the distance is COMPUTED by the observer, except field stack_3c which is the native [esp+0x3c] read from the live stack at the armed point",
+  "stack_offset_caveat": "at 14019fe9 two pushes precede the read, so [esp+0x3c] there is not the distance (frame shifted by 8); only the 14019d24 and 14019ff8 samples align",
+  "old_trace_generator": "combat_sim.py was the only code computing this metric for the weapon branch; its docstring said ROUND - corrected to TRUNC with the port switch"
+ },
+ "run_d_20261217": {
+  "file": "runs/ai-turn-relations-20261217/hwbp-run-d.json",
+  "setup": "variant-admit.sav (sha256 0c3aab71...) staged into every picker slot after launch, first row loaded; runtime tribe matrix [21][0] and [219][0] read 0 before arming (the earlier attempt at 12:11 had loaded a different save: both cells read 2)",
+  "points": "14019d24 / 14019fe9 / 14019ff8 / 1401d598; counts 3 / 1 / 1 / 0",
+  "decisions": [
+   "self id 3 (150c 21) at (43,88) AP 12 range 7 masks [64,256] 678 0x140 -> target id 2 (150c 219) at (53,97); stack_3c 13 = trunc(10 + 0.375*9) = 13.375 (axis-order check: 0.375*10+9 = 12.75 would truncate to 12); pick 14019d24, mask 256 stored",
+   "same call: 14019fe9 (move branch) - dist 13 > range 7, AP 12; at the next pick the actor stands at (47,92): the position change is the first observable effect of the move command (FUN_1401d50c), not the call itself",
+   "self id 3 at (47,92) AP 6 -> target (53,97): stack_3c 7 = trunc(6 + 0.375*5) = 7.875; the ROUND port would say 8; pick 14019d24, mask 64 stored, then 14019ff8 (end turn, dist 7 <= range 7, cost+move > AP 6)",
+   "self id 2 (150c 219) at (53,97) AP 0 masks [64] 698 1 -> target id 3 (47,92): stack_3c 7 = trunc(7.875); pick only"
+  ],
+  "metric_check": "P1 confirmed: every aligned stack_3c equals the trunc value (13, 7, 7); 7.875 at the second decision is the discriminating sample (ROUND would be 8)",
+  "range_gate_check": "P5 confirmed: at dist 13 > range+3 = 10 with 0x678 & 0x20 clear the resolver still picked (14019d24) - the pick is not range-gated for unflagged actors; 1401a11b stayed unhit",
+  "approach": "P3/P4 partially confirmed: the move branch 14019fe9 fired once and the actor approached 4+4 cells; execute 1401d598 never fired (the weapon cost exceeded AP in every observed decision)",
+  "name_binding": "ids 3/2 at +4 and 150c 21/219 read from the same process; the tribe table entry 102 is (aux 21, L2_Ghost) and 93 is (aux 219, L2_zemfira), hero aux 0 never appeared - names bound by +0x150c per process, not by pointer identity"
+ },
+ "run_e_20261217": {
+  "file": "runs/ai-turn-relations-20261217/hwbp-run-e.json",
+  "points": "same four; counts 2 / 0 / 1 / 0",
+  "end_turn": "self id 3 (150c 21) at (47,92) AP 11 range 7, target (53,97), stack_3c 7 <= range: tail end turn - the tail route needs ap_cost > 11 (mask 64)",
+  "pick_no_exit": "self id 2 AP 5 698 1 masks [64]: pick at 14019d24, no cast enqueue and no tail exit in the window",
+  "execute": "1401d598 still unobserved - PARTIAL for attack execution"
+ },
+ "predictions_run_c_20261217": {
+  "recorded_before": "written before launching run C",
+  "scenario": "variant-admit.sav (sha256 0c3aab71c072297c15377c993e8221b3cad4534867a5d128d44dbacc5f2a14bf, NativeSave edit: BT_TRIBE [21][0] and [219][0] 2->0) staged as work/game/Saves/slot1.sav after launch, slot1 load, hero walks away (RIGHT/DOWN) then Space; points 14019d24 / 14019fe9 / 14019ff8 / 1401d598; [esp+0x3c] read at the resolver points (native distance)",
+  "P1_metric": "native dist = trunc(max + 0.375*min) under fldcw 0xC00: at (4,4) 5, where the ROUND port gives 6 - every stack_3c sample must equal the trunc value computed from the recorded positions",
+  "P2_unflagged": "0x678 & 0x20 clear for Zemfira (0x140) and Ilon (0x40) -> 14019d24 fires first for every decision with masks, no range gate; 1401a11b stays unreachable",
+  "P3_tail": "final dist <= range: ap_cost+move > AP -> 14019ff8 else 1401d598; dist > range: move = trunc(path_cost - 0.5*range) (negative unless path_cost > 0.5*range), ap_cost+move > AP -> 14019fe9 (FUN_1401d50c) else 1401d598",
+  "P4_approach": "the 14019fe9 hit only proves the move branch; executed movement is the NPC position change at the next hit, not the call",
+  "P5_reject": "a decision with dist > range+3 that still picks 14019d24 proves the pick is not range-gated for unflagged actors; a flagged beyond-reach move would need 0x20 set"
+ },
+ "section_conditions_20261217": {
+  "mask_prepick": "unflagged (0x678 & 0x20 == 0): 14019cff-14019d24 picks a uniform mask with NO range check; flagged: 1401a03c, masks > 0 -> 1401a11b (dist-3 > range -> 1401a054 cost/flee region; else pick 14019d0f), masks == 0 -> 1401a054",
+  "dist_minus_3_vs_range": "only at 1401a11b (flagged branch): ecx = dist-3 vs *(*(self+0x5e0)+0x224), jg 1401a054",
+  "tail_dist_vs_range": "14019f45-14019fe3: dist <= range -> move_cost 0, else move_cost = trunc(path_cost - 0.5*range); ap_cost + move_cost vs AP: affordable -> 1401d598; unaffordable and dist <= range -> 14019ff8 (AP=0); unaffordable and dist > range -> 14019fe5 FUN_1401d50c(range)",
+  "end_turn_14019ff8_predecessors": "14019fe3 (tail), 1401a03a (cell query -1 after fallbacks), 1401a09b-1401a0ab (flagged cost > AP); the cast-exhausted store is a separate 1401a147",
+  "one_price_enough": "for the tail route one ap_cost explains the end turn; it does not exclude the invalid-cell route - the minimal missing signal is the FUN_14021754 cell result (or the ap_cost itself from FUN_1400a014)"
+ },
+ "status": "PARTIAL: pairs, exit map, metric trace and replay are recorded; in-range pick, cast enqueue, both end turns and the out-of-reach move branch (with executed approach) were observed live; the flagged branch (1401a11b), flee, the out-of-range mask store 1401a0ec and the execute exit 1401d598 remain unobserved",
+ "tests": "tests/test_ai_arm.py 45 OK (recorded-input resolver regression; resolver_range_distance truncation and the (8,2) trunc-vs-round tail flip), tests/test_combat_sim.py 78 OK",
  "repro": "python tests/test_ai_arm.py",
- "first_gap": "the weapon AP cost (FUN_1400a014 inputs) is the first missing value: with it the tail outcome of a recorded decision is decidable; for the out-of-reach question the same run needs a target beyond range, which the admitting scenario never produced",
+ "first_gap": "the weapon AP cost (FUN_1400a014 inputs) is the first missing value: the execute exit 1401d598 stays unobserved while ap_cost > AP in every decision; the 14019ff8 predecessor (tail 14019fe3 vs invalid cell 1401a03a) is not distinguished without the FUN_14021754 result",
  "artifacts": "runs/ai-turn-relations-20261217/"
 }

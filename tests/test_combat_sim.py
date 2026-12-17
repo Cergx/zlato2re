@@ -160,7 +160,7 @@ class CombatSimTest(unittest.TestCase):
         self.assertEqual(sk['current'], 'hero')
 
     def test_skirmish_in_range_dist_formula(self):
-        # Native octile dist ROUND(max+0.375*min): (3,4) -> 5.
+        # Native octile dist TRUNC(max+0.375*min): (3,4) -> 5.
         # range 2 admits (5-3<=2) and stamps dist on the event;
         # range 1 refuses (5-3>1) with the same dist pin.
         sk = new_skirmish(positions={'hero': (0, 0), 'ilon': (3, 4)},
@@ -182,7 +182,7 @@ class CombatSimTest(unittest.TestCase):
         # event, no AP debit, one attempt. The native ordinary-state
         # ghost wanders (route dest) with no target; the approach step
         # itself is not observed natively (no position samples).
-        from replay.ai_arm import octile_range_distance
+        from replay.ai_arm import resolver_range_distance
         sk = new_skirmish(positions={'hero': (0, 0), 'ilon': (20, 20)},
                           weapon_range={'ilon': 1},
                           pools={'ilon': [0, 20]}, weapon_cost={'ilon': 5},
@@ -193,7 +193,7 @@ class CombatSimTest(unittest.TestCase):
         self.assertEqual(len(ilon), 1)
         self.assertEqual(ilon[0]['refused'], 'out-of-range')
         self.assertEqual(ilon[0]['tgt'], 'hero')
-        self.assertEqual(ilon[0]['dist'], octile_range_distance(20, 20))
+        self.assertEqual(ilon[0]['dist'], resolver_range_distance(20, 20))
         self.assertEqual([e for e in events if 'move' in e], [])
         self.assertEqual(st['pools']['ilon'], [0, 20])
         self.assertEqual(st['life']['hero'], 80)

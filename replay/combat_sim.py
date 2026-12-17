@@ -25,7 +25,7 @@ import random
 import struct
 
 from replay.ai_arm import (MASK_RANGED, ILON_WEAPON_MASKS, arm_enemy_attack,
-                           octile_range_distance)
+                           resolver_range_distance)
 from replay.alt_factor import alt_full_strike
 from replay.calc_gate import DRAW_MAX, p_roll
 from replay.target_selection import (HateEntry, TargetContext,
@@ -186,8 +186,8 @@ def new_battle_state(*, hero_ammo=((919, 50), (920, 50)),
     weapon_range maps actor -> range in the resolver's units.
     When both are modeled for an action, step_attack refuses
     'out-of-range' when octile dist - 3 > range (FUN_14019b84
-    weapon branch compare; dist = ROUND(max+0.375*min) cells via
-    ai_arm.octile_range_distance). The +0x224 range field's units
+    weapon branch compare; dist = TRUNC(max+0.375*min) cells via
+    ai_arm.resolver_range_distance). The +0x224 range field's units
     vs .itm attack_distance are NOT bound (80 for bow 713 cannot
     be cells if dist is cells) — callers pass range in dist units
     explicitly; default None = ungated (frozen demo unchanged).
@@ -315,7 +315,7 @@ def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
     if (src_range is not None and src in positions
             and tgt in positions):
         sp, tp = positions[src], positions[tgt]
-        dist = octile_range_distance(tp[0] - sp[0], tp[1] - sp[1])
+        dist = resolver_range_distance(tp[0] - sp[0], tp[1] - sp[1])
         if dist - 3 > src_range:
             events.append({'round': rnd, 'src': src, 'tgt': tgt,
                            'via': 'mean', 'hit': False, 'dmg': 0,

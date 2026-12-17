@@ -275,6 +275,20 @@ def octile_range_distance(dx: int, dy: int,
     return _round0619c(_f32(_f32(lo) * coef) + _f32(hi))
 
 
+def resolver_range_distance(dx: int, dy: int) -> int:
+    """TRUNC(max + 0.375*min) - the FUN_14019b84 weapon-branch distance.
+
+    Both computations in the resolver (14019ca5-14019cea and
+    14019de3-14019e22) load the control word ORed with 0xC00 (round
+    toward zero) before fistp, and the fcom/fxch pair leaves the
+    smaller axis in st0 for the 0.375 multiply. The 0.375 is file-read
+    at 0x1408e5ac (same f32 as the danger coef at 0x1408e600). The
+    danger metric keeps octile_range_distance's FUN_1400619c rounding.
+    """
+    lo, hi = sorted((abs(dx), abs(dy)))
+    return int(_f32(_f32(lo) * _DANGER_COEF) + _f32(hi))
+
+
 def spell_dangerous(spell_range: int, spell_flags: int, caster_grid: int,
                     target: dict, actors, matrix) -> bool:
     """FUN_1401a878 AoE-danger scan for one spell.
@@ -568,16 +582,17 @@ def resolver_weapon_tail(*, ap, ap_cost, weapon_range, dist, path_cost,
 
     No path (FUN_14021754 -1 after fallbacks): end turn, AP 0.
     In range (weapon_range >= dist): move cost 0. Out of range:
-    move = ROUND(weapon_range * -0.5f + path_cost) via
-    _round0619c. Affordable (ap_cost + move <= ap): execute
+    move = TRUNC(weapon_range * -0.5f + path_cost) (fldcw 0xC00 at
+    14019f87, not FUN_1400619c rounding). Affordable
+    (ap_cost + move <= ap): execute
     (FUN_1401d598). Else out of range moves toward the target
     (FUN_1401d50c with weapon_range); in-range-but-unaffordable
     ends the turn with AP 0.
     """
     if not path_found:
         return {'action': 'end_turn', 'ap_after': 0}
-    move = 0 if weapon_range >= dist else _round0619c(
-        _f32(weapon_range) * RESOLVER_MOVE_COEF + path_cost)
+    move = 0 if weapon_range >= dist else int(
+        _f32(_f32(weapon_range) * RESOLVER_MOVE_COEF) + _f32(path_cost))
     if ap_cost + move <= ap:
         return {'action': 'execute', 'ap_after': ap, 'move_cost': move}
     if weapon_range < dist:

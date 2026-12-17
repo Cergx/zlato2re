@@ -92,7 +92,7 @@
     "source": "runs/accum614-20261213/decomp.txt (AI decision of the attacker)",
     "facts": [
       "the target arrives as a function argument (param_1) - the decision does not choose it",
-      "octile distance from actor +0x604/+0x608 to the target is computed with ROUND(max+0.375*min)",
+      "octile distance from actor +0x604/+0x608 to the target is computed with TRUNC(max+0.375*min) (fldcw 0xC00; corrected 2026-12-17 from the 14019c89-14019cee listing - not ROUND)",
       "if (actor+0x678 & 0x20) == 0 the mask is picked from the +0x67c list (count +0x68c) by RNG and written to +0xf54",
       "else, in range (dist-3 <= target+0x224) the mask is picked the same way",
       "else the FIRST refusal is the AP gate: FUN_1400a014(actor+4) cost vs actor+0x1504 -> message and return",

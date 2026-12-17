@@ -20,6 +20,7 @@ from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_FLEE,
                            arm_enemy_attack, cast_gate, chance_roll,
                            d598_resolve, flee_action, is_silenced,
                            octile_range_distance, pick_cast_spell,
+                           resolver_range_distance,
                            resolve_enemy_cast, rng_weapon_pick,
                            pick_hate_destination, spell_dangerous,
                            resolver_cast_exhausted, weapon_flags_word,
@@ -620,13 +621,17 @@ class RecordedResolverInputsTest(unittest.TestCase):
     """
 
     def test_unflagged_actors_pick_from_the_recorded_masks(self):
-        # Zemfira (dist 5, range 7, AP 12, masks [64, 256]) and Ilon
-        # (dist 5, range 5, AP 5, masks [64]) both carry +0x678 with
-        # 0x20 clear: the recorded exits were the in-range pick.
+        # Zemfira at (47,92) -> Ilon (51,96) and Ilon -> Zemfira: the
+        # distance comes from the recorded coordinates through the
+        # resolver metric, not from a hand-passed 5.
+        dist = resolver_range_distance(51 - 47, 96 - 92)
+        self.assertEqual(dist, 5)
         rng = random.Random(1)
+        # Both actors carry +0x678 with 0x20 clear: the recorded exits
+        # were the mask pick.
         for masks in ([64, 256], [64]):
             action, mask = resolver_weapon_branch(
-                flagged20=False, dist=5, weapon_range=5, ap=5,
+                flagged20=False, dist=dist, weapon_range=5, ap=5,
                 ap_cost=None, masks=masks, rng=rng)
             self.assertEqual(action, 'pick')
             self.assertIn(mask, masks)
@@ -642,6 +647,34 @@ class RecordedResolverInputsTest(unittest.TestCase):
                           'move_cost': 0})
         self.assertEqual(resolver_weapon_tail(ap_cost=20, **common),
                          {'action': 'end_turn', 'ap_after': 0})
+
+
+class ResolverRangeDistanceTest(unittest.TestCase):
+    """FUN_14019b84 truncates its octile distance (fldcw 0xC00)."""
+
+    def test_examples(self):
+        self.assertEqual(resolver_range_distance(0, 0), 0)
+        self.assertEqual(resolver_range_distance(10, 0), 10)
+        self.assertEqual(resolver_range_distance(0, -10), 10)
+        self.assertEqual(resolver_range_distance(4, 4), 5)   # 5.5
+        self.assertEqual(resolver_range_distance(8, 2), 8)   # 8.75
+        self.assertEqual(resolver_range_distance(2, 8), 8)   # orientation
+        self.assertEqual(resolver_range_distance(-8, 2), 8)  # sign
+        self.assertEqual(resolver_range_distance(8, -2), 8)
+
+    def test_truncation_differs_from_the_danger_metric(self):
+        # (8,2) is 8.75: 8 truncated, 9 rounded. With range 8 and an
+        # unaffordable mask the tail flips between end turn and move.
+        self.assertEqual(resolver_range_distance(8, 2), 8)
+        self.assertEqual(octile_range_distance(8, 2), 9)
+        common = dict(ap=0, ap_cost=10, weapon_range=8, path_cost=0,
+                      path_found=True)
+        self.assertEqual(resolver_weapon_tail(
+            dist=resolver_range_distance(8, 2), **common)['action'],
+            'end_turn')
+        self.assertEqual(resolver_weapon_tail(
+            dist=octile_range_distance(8, 2), **common)['action'],
+            'move_only')
 
 
 if __name__ == '__main__':
