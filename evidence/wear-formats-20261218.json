@@ -1,0 +1,113 @@
+{
+ "title": "wear.pak HAD/IAD/SEQ structure from the original data and the GoldenLand.exe consumer",
+ "date": "2026-12-18",
+ "base_commit": "ba2ce4bd92",
+ "reproduction": "python tools/wear_appearance_report.py  (writes runs/wear-formats-20261218/)",
+ "sources": [
+  "wear.pak: 6830 members (.csx 6164, .seq 345, .iad 314, .had 7)",
+  "GoldenLand.exe strings and code: wear format templates at 0x484528/0x48454c/0x484564/0x48457c/0x484590/0x4845ac/0x4845c8, scripts\\herowear.scr at 0x485dd0, name tables 0x445220/0x445260/0x445274",
+  "GoldenLand.exe sub_4239c0 (loader, vtable 0x4852fc), called by sub_42c200 <- sub_42a87c (CPersonDataContainer::InitContainer, 'persons\\%s\\%s.pad' at 0x485424)",
+  "runs/wear-formats-20261218/decomp-*.c (zword decompilations, store C:/Users/serfe/zword-wear-20261218)",
+  "evidence/npc-profile-source-20261217.json (movement profile statics and the 53 ms measurement)",
+  "evidence/wear-appearance-20261218.json (the previous item->group join)"
+ ],
+ "format": {
+  "record_framing": {
+   "fact": "u32 tag, u32 size, then size-4 body bytes; the next record starts at offset + 4 + size. The .pad walk (replay/scene_render.py pad_record) uses the same framing idiom, but PAD has its own magic and field layout - the formats are not mixed.",
+   "confidence": "DIRECT (exact consumption of every member)",
+   "exceptions": "none"
+  },
+  "had": {
+   "fact": "b'HAD ' | u32 records_end @4 | u32 action bitmask @8 | records from 12 to records_end | trailer: u32 count + count 8-byte entries, records_end + 4 + count*8 == len. The bitmask equals the OR of the record tags of the same file.",
+   "confidence": "DIRECT",
+   "exceptions": "the tag SET differs per profile: the two hit actions vary (bows/xbows_guns 0x80000; onehand_wpn/two_swords 0x20000+0x40000; two_axes_maces 0x10000+0x20000; two_spears_staffs 0x10000+0x40000; noweapon_thrw 0x10000+0x40000+0x80000) and noweapon_thrw has 11 records, others 9 or 10 (69 records total)"
+  },
+  "iad": {
+   "fact": "b'IAD ' | records from 4 to EOF.",
+   "confidence": "DIRECT",
+   "exceptions": "none (314 files, 3011 records)"
+  },
+  "body_blocks": {
+   "fact": "HAD record body: header 11 dwords, table, header 7 dwords, table. IAD record body: header 6 dwords, table, header 5 dwords, table. Each header's LAST dword is its table's byte size and every table entry is 8 bytes. Both blocks consume each body exactly.",
+   "confidence": "STRUCTURAL (69/69 HAD records, 3011/3011 IAD records)",
+   "exceptions": "none"
+  },
+  "seq": {
+   "fact": "u8 columns then rows*columns bytes; columns is 12 in all 345 files, rows 5 (240 files) or 9 (105), values are 0..4, 68 files have more than one value.",
+   "confidence": "DIRECT",
+   "exceptions": "none"
+  }
+ },
+ "field_table": [
+  {"file": "SEQ", "field": "@0 columns", "fact": "12 in every file", "confidence": "DIRECT"},
+  {"file": "SEQ", "field": "@1.. rows x columns bytes", "fact": "one 12-byte entry per direction row; the EXE copies entry r, byte c to object + 2880*anim + 576*kind + 64*r + 0x30 + c", "confidence": "DIRECT (decomp) / value meaning UNDECODED"},
+  {"file": "HAD", "field": "@8 action bitmask", "fact": "set bits = the records of the file; popcount = record count (the loader allocates 8 bytes per trailer entry and walks the mask)", "confidence": "DIRECT"},
+  {"file": "HAD", "field": "trailer @records_end", "fact": "u32 count + count 8-byte entries; count is 9 in all seven HADs (not the record count, which is 9..11) and equals the movement sheet row count; xbows_guns entries like (0,-1),(1,0),(-1,0),(1,1) are stored into the object at +0x210/+0x214", "confidence": "STRUCTURE DIRECT; entry meaning UNBOUND"},
+  {"file": "HAD record", "field": "body[0]", "fact": "88 for tb_stay in all 7, 85 for 0x10 (noweapon_thrw 82), 70 for 0x20", "confidence": "DIRECT value; a duration wrapper around the movement entry word0 is a HYPOTHESIS (see timing_bridge)"},
+  {"file": "HAD record", "field": "body[1]", "fact": "12 = the CSX grid columns", "confidence": "STRUCTURAL (69/69)"},
+  {"file": "HAD record", "field": "body[2], body[3]", "fact": "base frame position: every IAD layer rect of the same action lies inside (body[2], body[3], body[2]+body[4], body[3]+body[5]) - 3010 of 3011, the one exception is a 1-px width overrun (posoh_bulat, tag 0x400)", "confidence": "STRUCTURAL"},
+  {"file": "HAD record", "field": "body[4], body[5]", "fact": "frame w,h = the CSX logical cell (sheet / (12 x rows))", "confidence": "STRUCTURAL (69/69)"},
+  {"file": "HAD record", "field": "body[6], body[7]", "fact": "unbound", "confidence": "NONE"},
+  {"file": "HAD record", "field": "body[8], body[9] floats", "fact": "(5.833333, 5.0) for tags 0x10 and 0x20 in all 7 HADs", "confidence": "DIRECT value; meaning HYPOTHESIS"},
+  {"file": "HAD record", "field": "body[10]", "fact": "table1 bytes = 8 x entries (entries = 12 x rows: 480/864)", "confidence": "STRUCTURAL"},
+  {"file": "HAD record", "field": "header2[0..5]", "fact": "unbound", "confidence": "NONE"},
+  {"file": "IAD record", "field": "body[0]", "fact": "12 = columns", "confidence": "DIRECT"},
+  {"file": "IAD record", "field": "body[1], body[2]", "fact": "frame w,h = sheet / (12 x rows) exactly", "confidence": "STRUCTURAL (3011/3011)"},
+  {"file": "IAD record", "field": "body[3], body[4]", "fact": "layer frame position in the same space as the HAD base rect (see body[2]/[3] above); empty cells carry the sentinel (-x, -y)", "confidence": "STRUCTURAL"},
+  {"file": "IAD record", "field": "body[5]", "fact": "table1 bytes = 8 x 12 x rows", "confidence": "STRUCTURAL"},
+  {"file": "IAD record", "field": "header2[0..3]", "fact": "unbound (13..217, 6..105, 63..164, 145..215 ranges)", "confidence": "NONE"},
+  {"file": "IAD record", "field": "table1 entry (8 bytes)", "fact": "four u16: for content cells (x1,y1,x2,y2) with the real opaque pixel bbox equal to (x1+1, y1+1, x2, y2) (PIL exclusive bbox); 220940 of 221604 entries are rects inside the frame and the 664 others are degenerate points (-x,-y,-x,-y) with (x,y) the header position", "confidence": "STRUCTURAL (2064/2064 checked cells exact; sentinel class exact)"},
+  {"file": "IAD record", "field": "table2 entry (8 bytes)", "fact": "8 or 16 entries per column, values unbound", "confidence": "NONE"}
+ ],
+ "joins": {
+  "had_frame_and_cells_vs_csx": {"match": 69, "mismatch": 0},
+  "iad_frame_vs_csx_grid": {"exact": 3011},
+  "seq_rows_vs_iad_rows": {"exact": 3011, "no iad": 48},
+  "iad_cell_rect_vs_pixel_bbox": {"exact_plus_one": 2064, "other": 0},
+  "layer_rect_inside_base_rect": {"inside": 3010, "outside": 1},
+  "note": "the sheets tile exactly by the descriptor grid (12 x rows) everywhere; a finer montage along fully transparent lines also divides some sheets, so the storage layout inside a descriptor cell is not distinguished and not claimed"
+ },
+ "consumer": {
+  "paths": "wear\\<profile>\\<profile>.had, wear\\<profile>\\<kind>\\<group>\\<group>.iad, wear\\<profile>\\animation\\<anim>.csx, wear\\<profile>\\<kind>\\<group>\\animation\\<anim>.csx, wear\\<profile>\\seq\\<anim>_<kind>.seq, wear\\<profile>\\shadows\\..., wear\\<profile>\\<kind>\\<group>\\shadows\\...",
+  "profile_names": "table 0x445274: noweapon_thrw, onehand_wpn, two_swords, two_axes_maces, two_spears_staffs, bows, xbows_guns (+ noweapon_thrw repeated at index 7)",
+  "layer_kinds": "table 0x445260: weapon, armor, shield, helmet, elbarms (the loader's order; the layer objects sit at container +4, +0xc, +0x14, +0x10, +8 in that order) - a LOAD order, NOT a draw order",
+  "action_slots": "sub_4239c0 maps HAD tags to 16 slots: 1->0, 2->1, 4->2, 8->3, 0x10->4, 0x20->5, 0x40->6, 0x80->7, 0x100->8, 0x400->9, 0x10000->11, 0x20000->12, 0x40000->13, 0x80000->14, 0x200->15; animation names 0x445220 (rt_stay, rt_fun, tb_stay, tb_fun, tb_go, rt_go, 0, suffer, die, ss_attack, 0, hits0..hits3, run)",
+  "seq_reading": "the file's first byte is read alone; if it is 0 the file is ignored (the copy is guarded by it). Then rows = (len-1)/first-byte entries are read and each entry's bytes are copied as described in field_table. The base body has no SEQ: its frame position comes from the HAD header.",
+  "equal_values": "SEQ values are stored into separate per-kind slots, so nothing in the loader orders layers when two values are equal - order is not decided there",
+  "had_loader": "sub_4239c0 walks the records by the dword-index formula next = cur + (size>>2) + 1 from index 3 (byte 12), counts the popcount of the @8 mask, maps each tag to its slot, and reads the trailer count at records_end into a count*8 allocation (object +0x210/+0x214)"
+ },
+ "timing_bridge": {
+  "measured": {
+   "had_word0": {"tb_stay": 88, "0x10": "85 (noweapon_thrw 82)", "0x20": 70},
+   "had_floats_0x10_0x20": [5.833333492279053, 5.0]
+  },
+  "movement_evidence": "evidence/npc-profile-source-20261217.json: actor+0x170 = action entry table, actor+0x16c = entry; entry+0 = word0, entry+8/+0xc = x/y step; tick = S + word0 - 17; the hero's walk entry measured (5.833333492279053, 5.0) with word0 70 and tick 53 ms, idle word0 88 and tick 71; NPC walk entries word0 85 and tick 68",
+  "correspondence": "the HAD record's body[0] and body[8]/[9] hold the same values as the movement profile entry (word0 and step floats) for the same actions: 88/71 idle, 85/68, 70/53, and the hero's (5.833333492279053, 5.0)",
+  "confidence": "the VALUE equality is DIRECT; that the HAD record feeds the movement profile, or that the HAD tag equals the actor action index, is NOT proven - the runtime table is heap-built from template+0x190 and no static link was found",
+  "discrimination": "the two floats are identical in all seven profiles, so speed does not identify the weapon group; body[0] differs per action (and 82 for noweapon_thrw tb_go)"
+ },
+ "proven": {
+  "format": [
+   "HAD/IAD/SEQ container layouts, record framing and exact consumption",
+   "the two-block record bodies with table sizes in each header's last dword",
+   "HAD @8 = action bitmask of its own records; trailer = count + 8-byte entries",
+   "IAD columns 12, table = 12 x rows 8-byte entries, frame = sheet/(12 x rows), position shared with the HAD base rectangle",
+   "per-cell IAD entries are content rectangles (bbox expanded by one pixel) with a negative sentinel for empty cells",
+   "SEQ = 12 columns x rows bytes, rows equal to the IAD rows"
+  ],
+  "rendering": [
+   "nothing is proven about drawing: no draw routine was bound; the loader's kind order is a load order"
+  ]
+ },
+ "open": {
+  "seq_value_meaning": "the bytes 0..4 per cell are stored per (anim, kind, row, column); their use at draw time is not decoded",
+  "draw_order": "not found statically; equal SEQ values leave the order undecided",
+  "active_profile": "wear.pak is searched by the profile name from table 0x445274 indexed by a caller-supplied slot; which slot a worn set selects at run time is not decoded",
+  "had_body6_7_header2_had_trailer_iad_table2": "unbound fields listed above"
+ },
+ "minimal_discriminating_experiment": {
+  "why": "the layer order is the first unproven step that decides what a composed frame looks like when two layers overlap; the named cell (row 0, column 0) has armor/elbarms overlapping in 8 pixels and their SEQ values are equal (2 and 2), so the order matters exactly there",
+  "experiment": "in the original game, capture the composed tb_stay frame of the a52e hero, then remove ONE overlapping item (the armor) and capture the same frame again; the pixels that change identify the removed layer's contribution and whether it was drawn over the other",
+  "needs": "one original client observation at the same pose and direction; no long live run"
+ }
+}

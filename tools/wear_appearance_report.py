@@ -1,23 +1,19 @@
 """Diagnostic report: worn hero items -> herowear groups -> wear.pak layers.
 
-Reproduces, from the packaged archives and one save, the join
+Offline, from the packaged archives only:
+  * the worn records of the save's BT_HERO root joined through
+    sdb\\items\\tech_names.sdb to scripts\\herowear.scr groups;
+  * where each group sits in the real wear.pak index, per weapon profile;
+  * the HAD / IAD / SEQ descriptor structure of the standing action;
+  * the measured joins: per-cell rect vs real pixel bbox, layer rects inside
+    the base rectangle, descriptor grids vs CSX montage grids, SEQ rows vs
+    sheet rows;
+  * one diagnostic frame per sheet for ONE explicitly named cell, plus the
+    coordinate frames of the assembly space and the pixel-conflict areas.
 
-    save UID (+0xa8 reference) -> tech name (sdb tech_names)
-        -> herowear.scr group/slot -> wear.pak layer directories
-
-and decodes the tb_stay (standing) sheets of one profile: the profile base
-sheet and the layers of the worn groups. Every output is classified:
-
-DIRECT      read from a file byte-for-byte (sizes, names, the join).
-STRUCTURAL  derived by a format rule that validates on the data (CSX line
-            offsets, the 12-column montage pitch).
-HYPOTHESIS  not bound to a native consumer (cell index of a layer frame,
-            the meaning of HAD/IAD fields and SEQ values).
-
-Usage:
-    python tools/wear_appearance_report.py [--out runs/wear-appearance-<id>]
-
-Offline: only the configured game archives and a project save fixture.
+Every section states whether it is DIRECT (read from the data), STRUCTURAL
+(a consistency check over the whole corpus) or HYPOTHESIS (kept apart).
+No SEQ value meaning and no draw order is claimed.
 """
 import argparse
 import collections
@@ -36,6 +32,8 @@ from csx import decode as decode_csx                         # noqa: E402
 from item_labels import load_item_labels                     # noqa: E402
 from pak_reader import Pak                                  # noqa: E402
 from save_reader import load_hero_inventory, load_world      # noqa: E402
+from wear_formats import (had_blocks, iad_blocks, parse_had,  # noqa: E402
+                          parse_iad, parse_seq, signed_rect)
 from wear_slots import load_wear_slots                       # noqa: E402
 
 SAVE = os.path.join(_ROOT, 'tests', 'fixtures', 'skirmish',
@@ -44,6 +42,19 @@ BACK = chr(92)
 PROFILES = ('bows', 'noweapon_thrw', 'onehand_wpn', 'two_axes_maces',
             'two_spears_staffs', 'two_swords', 'xbows_guns')
 STANDING = 'tb_stay'
+# Action tag -> animation name: the EXE's own slot map (sub_4239c0 tag map)
+# applied to its name table at 0x445220.
+TAG_ANIM = {0x1: 'rt_stay', 0x2: 'rt_fun', 0x4: 'tb_stay', 0x8: 'tb_fun',
+            0x10: 'tb_go', 0x20: 'rt_go', 0x40: 'cast', 0x80: 'suffer',
+            0x100: 'die', 0x200: 'run', 0x400: 'ss_attack',
+            0x10000: 'hits0', 0x20000: 'hits1', 0x40000: 'hits2',
+            0x80000: 'hits3'}
+# Layer kind order of the EXE's kind-name table (0x445260): the order its
+# loader walks, NOT a draw order.
+LAYER_KINDS = ('weapon', 'armor', 'shield', 'helmet', 'elbarms')
+# Series colours for the frame diagram (base first).
+FRAME_COLOURS = ((255, 255, 255), (255, 64, 64), (64, 160, 255),
+                 (255, 200, 0), (80, 255, 120))
 
 
 def data_root():
@@ -55,98 +66,56 @@ def open_paks():
     return {
         'scripts': Pak(os.path.join(data, 'scripts.pak')),
         'sdb': Pak(os.path.join(data, 'sdb.pak')),
-        'persons': Pak(os.path.join(data, 'persons.pak')),
         'wear': Pak(os.path.join(data, 'wear.pak')),
     }
 
 
 def worn_table(world, labels, wear):
     """DIRECT: one row per worn record of the BT_HERO root (group 2)."""
-    _wallet, worn = load_hero_inventory(world)
     rows = []
-    for item in worn:
-        label = labels.get(item.item_reference) or {}
-        tech = label.get('tech')
-        entry = wear.get(tech) if tech else None
+    for record in load_hero_inventory(world)[1]:
+        label = labels.get(record.item_reference) or {}
+        entry = wear.get(label.get('tech') or '')
         rows.append({
-            'uid': item.item_reference,
-            'kind': item.kind,
-            'amount': item.amount,
-            'condition': item.condition,
-            'flags': item.flags,
-            'tech': tech,
+            'uid': record.item_reference,
+            'kind': '%#x' % record.kind,
+            'tech': label.get('tech'),
             'lit': label.get('lit'),
-            'wear_group': (entry or {}).get('group'),
-            'wear_slot': (entry or {}).get('slot'),
-            'in_herowear_scr': entry is not None,
+            'wear_group': entry and entry['group'],
+            'hand_slot': entry and entry['slot'],
         })
     return rows
 
 
 def group_census(wear_pak, groups):
-    """DIRECT: where each group's members sit in the wear.pak index.
-
-    Path shape: wear\\<profile>\\<slot dir>\\<group>\\...
-    """
+    """DIRECT: where each group's members sit in the wear.pak index."""
     census = {}
-    names = list(wear_pak.by_name)
     for group in groups:
-        needle = group.lower()
-        hits = [n for n in names
-                if needle in [part.lower() for part in n.split(BACK)]]
-        placement = collections.OrderedDict()
-        for name in hits:
+        placement = collections.Counter()
+        for name in wear_pak.by_name:
             parts = name.split(BACK)
-            key = '%s/%s' % (parts[1], parts[2])
-            placement.setdefault(key, 0)
-            placement[key] += 1
-        census[group] = {'members': len(hits),
-                         'placement': dict(sorted(placement.items()))}
+            if len(parts) >= 5 and parts[3].lower() == group.lower():
+                placement['%s/%s' % (parts[1], parts[2])] += 1
+        census[group] = {'placement': dict(sorted(placement.items()))}
     return census
 
 
-def content_runs(flags):
-    runs, start = [], None
-    for index, flag in enumerate(flags + [False]):
-        if flag and start is None:
-            start = index
-        elif not flag and start is not None:
-            runs.append((start, index - 1))
-            start = None
-    return runs
+def grid_cells(csx, columns, rows):
+    """(cols, frame_w, rows, frame_h) when the sheet tiles exactly.
 
-
-def sheet_grid(csx):
-    """(cols, frame_w, rows, frame_h) from empty separator bands.
-
-    STRUCTURAL: a sheet is a montage on a regular grid; a cell boundary is
-    accepted only when every boundary band of the candidate grid contains a
-    fully transparent column/row. The column count is the largest count
-    whose boundaries all validate; the row count likewise.
+    The descriptor owns the grid: an IAD header names its columns and its
+    per-cell table has one entry per column x row. The sheet must divide
+    by that grid; the frame size is then the IAD's own claim to check.
     """
-    def validate(extent, empty, count):
-        for k in range(1, count):
-            edge = extent * k // count
-            band = range(max(0, edge - 1), min(extent, edge + 2))
-            if not any(index in empty for index in band):
-                return False
-        return True
-
-    empty_cols = {x for x in range(csx.width)
-                  if all(csx.pixels[y * csx.width + x] == -1
-                         for y in range(csx.height))}
-    empty_rows = {y for y in range(csx.height)
-                  if all(csx.pixels[y * csx.width + x] == -1
-                         for x in range(csx.width))}
-    cols = max(count for count in range(1, 25)
-               if validate(csx.width, empty_cols, count))
-    rows = max(count for count in range(1, 13)
-               if validate(csx.height, empty_rows, count))
-    return cols, csx.width // cols, rows, csx.height // rows
+    if columns <= 0 or rows <= 0 or csx.width % columns \
+            or csx.height % rows:
+        raise ValueError('sheet %dx%d does not tile %dx%d'
+                         % (csx.width, csx.height, columns, rows))
+    return columns, csx.width // columns, rows, csx.height // rows
 
 
 def cut_cell(csx, cols, rows, frame_w, frame_h, row, column):
-    """One RGBA cell by the grid; HYPOTHESIS: row-major cell order."""
+    """One RGBA cell by the storage grid (row-major)."""
     from PIL import Image
     image = Image.new('RGBA', (frame_w, frame_h), (0, 0, 0, 0))
     ox, oy = column * frame_w, row * frame_h
@@ -166,52 +135,343 @@ def cut_cell(csx, cols, rows, frame_w, frame_h, row, column):
     return image
 
 
-def seq_facts(wear_pak, profile):
-    """DIRECT: the SEQ bytes of one profile; HYPOTHESIS: their meaning."""
+def cell_opaque(csx, cols, rows, frame_w, frame_h, row, column):
+    """Pixels of one cell that are opaque, as (x, y) in frame coordinates."""
+    ox, oy = column * frame_w, row * frame_h
+    out = []
+    for y in range(frame_h):
+        for x in range(frame_w):
+            sx, sy = ox + x, oy + y
+            if sx >= csx.width or sy >= csx.height:
+                continue
+            value = csx.pixels[sy * csx.width + sx]
+            if value == -1:
+                continue
+            if 255 - csx.palette[value][3] == 0:
+                continue
+            out.append((x, y))
+    return out
+
+
+
+def read_iad(wear_pak, profile, kind, group, tag):
+    """One IAD record of a group as (header words, table entries)."""
+    member = 'wear%s%s%s%s%s%s%s%s.iad' % (BACK, profile, BACK, kind,
+                                          BACK, group.lower(), BACK,
+                                          group.lower())
+    if member not in wear_pak.by_name:
+        return None
+    for record in parse_iad(wear_pak.read(member)):
+        if record.tag == tag:
+            return iad_blocks(record)
+    return None
+
+
+def read_had(wear_pak, profile, tag):
+    member = 'wear%s%s%s%s.had' % (BACK, profile, BACK, profile)
+    for record in parse_had(wear_pak.read(member)).records:
+        if record.tag == tag:
+            return had_blocks(record)
+    return None
+
+
+def had_facts(wear_pak):
+    """DIRECT fields of every HAD record (meanings only where measured)."""
     facts = {}
-    prefix = 'wear%s%s%sseq%s' % (BACK, profile, BACK, BACK)
-    for name in sorted(n for n in wear_pak.by_name if n.startswith(prefix)):
-        data = wear_pak.read(name)
-        facts[name.split(BACK)[-1]] = {
-            'bytes': len(data),
-            'head': data[0],
-            'values': sorted(set(data[1:])),
-            'constant_tail': len(set(data[1:])) == 1,
-        }
+    for profile in PROFILES:
+        had = parse_had(wear_pak.read(
+            'wear%s%s%s%s.had' % (BACK, profile, BACK, profile)))
+        records = {}
+        for record in had.records:
+            (h1, t1), (h2, t2) = had_blocks(record)
+            records['%#x' % record.tag] = {
+                'anim': TAG_ANIM.get(record.tag),
+                'header1': list(h1),
+                'table1_entries': len(t1),
+                'header2': list(h2),
+                'table2_entries': len(t2),
+            }
+        facts[profile] = {'mask': had.mask,
+                          'trailer_entries': len(had.trailer) // 2,
+                          'records': records}
     return facts
 
 
-def had_iad_facts(wear_pak, profile, slot_dir, group):
-    """DIRECT sizes/magic and the shared header sentinel; fields UNBOUND."""
+def iad_facts(wear_pak, group):
+    """DIRECT fields of one group's standing IAD (tag 4), six profiles."""
     facts = {}
-    members = {
-        'had': 'wear%s%s%s%s.had' % (BACK, profile, BACK, profile),
-        'iad': ('wear%s%s%s%s%s%s%s%s.iad'
-                % (BACK, profile, BACK, slot_dir, BACK, group, BACK, group)),
-    }
-    for role, member in members.items():
-        if member not in wear_pak.by_name:
-            facts[role] = None
+    for kind in LAYER_KINDS:
+        blocks = read_iad(wear_pak, 'xbows_guns', kind, group, 0x4)
+        if blocks is None:
             continue
-        data = wear_pak.read(member)
-        facts[role] = {
-            'member': member,
-            'bytes': len(data),
-            'magic': data[:4].decode('ascii', 'replace'),
-            'first_dwords_after_magic': list(
-                struct.unpack_from('<12I', data, 4)),
-            'classification': ('size and magic: DIRECT; the table that '
-                               'follows is not bound to any consumer'),
-        }
+        (h1, t1), (h2, t2) = blocks
+        facts[kind] = {'header1': list(h1), 'table1_entries': len(t1),
+                       'header2': list(h2), 'table2_entries': len(t2)}
     return facts
+
+
+def seq_facts(wear_pak):
+    """DIRECT SEQ bytes: columns, rows, value set, varying files."""
+    facts = {}
+    for profile in PROFILES:
+        prefix = 'wear%s%s%sseq%s' % (BACK, profile, BACK, BACK)
+        files = {}
+        for name in sorted(n for n in wear_pak.by_name
+                           if n.startswith(prefix)):
+            seq = parse_seq(wear_pak.read(name))
+            values = sorted({v for row in seq.matrix for v in row})
+            files[name.split(BACK)[-1]] = {
+                'columns': seq.columns,
+                'rows': seq.rows,
+                'values': values,
+                'varying': len(values) > 1,
+            }
+        facts[profile] = files
+    return facts
+
+
+def geometry_joins(paks, rows):
+    """STRUCTURAL joins over the whole corpus; exceptions counted."""
+    wear_pak = paks['wear']
+    out = {}
+    # HAD base frame and per-cell table vs the base CSX montage.
+    had_match = had_bad = 0
+    for profile in PROFILES:
+        had = parse_had(wear_pak.read(
+            'wear%s%s%s%s.had' % (BACK, profile, BACK, profile)))
+        for record in had.records:
+            anim = TAG_ANIM.get(record.tag)
+            member = 'wear%s%s%sanimation%s%s.csx' % (BACK, profile, BACK,
+                                                     BACK, anim)
+            if member not in wear_pak.by_name:
+                continue
+            csx = decode_csx(wear_pak.read(member))
+            (h1, t1), _ = had_blocks(record)
+            try:
+                cols, frame_w, rws, frame_h = grid_cells(
+                    csx, h1[1], len(t1) // h1[1])
+            except ValueError:
+                had_bad += 1
+                continue
+            if (h1[4], h1[5]) == (frame_w, frame_h) and len(t1) == cols * rws:
+                had_match += 1
+            else:
+                had_bad += 1
+    out['had_frame_and_cells_vs_csx'] = {'match': had_match, 'mismatch': had_bad}
+    # IAD frame vs the descriptor-owned CSX grid, and SEQ rows vs IAD rows.
+    iad_forms = collections.Counter()
+    seq_forms = collections.Counter()
+    for name in wear_pak.by_name:
+        parts = name.split(BACK)
+        if name.endswith('.iad') and len(parts) == 5:
+            profile, kind, group = parts[1], parts[2].lower(), parts[3].lower()
+            for record in parse_iad(wear_pak.read(name)):
+                anim = TAG_ANIM.get(record.tag)
+                member = BACK.join(('wear', profile, kind, group,
+                                    'animation', anim + '.csx'))
+                if member not in wear_pak.by_name:
+                    continue
+                csx = decode_csx(wear_pak.read(member))
+                (h1, t1), _ = iad_blocks(record)
+                try:
+                    cols, frame_w, rws, frame_h = grid_cells(
+                        csx, h1[0], len(t1) // h1[0])
+                except ValueError:
+                    iad_forms['does not tile'] += 1
+                    continue
+                if (h1[1], h1[2]) == (frame_w, frame_h) \
+                        and len(t1) == cols * rws:
+                    iad_forms['exact'] += 1
+                else:
+                    iad_forms['frame differs'] += 1
+        elif name.endswith('.seq') and len(parts) == 4:
+            profile = parts[1]
+            anim, kind = parts[3][:-4].rsplit('_', 1)
+            seq = parse_seq(wear_pak.read(name))
+            prefix = 'wear%s%s%s%s%s' % (BACK, profile, BACK, kind, BACK)
+            iads = [n for n in wear_pak.by_name
+                    if n.startswith(prefix) and n.endswith('.iad')]
+            if not iads:
+                seq_forms['no iad'] += 1
+                continue
+            for iad_name in iads:
+                for record in parse_iad(wear_pak.read(iad_name)):
+                    if TAG_ANIM.get(record.tag) != anim:
+                        continue
+                    (h1, t1), _ = iad_blocks(record)
+                    if seq.columns == h1[0] and seq.rows == len(t1) // h1[0]:
+                        seq_forms['exact'] += 1
+                    else:
+                        seq_forms['differs'] += 1
+    out['iad_frame_vs_csx_grid'] = dict(iad_forms)
+    out['seq_rows_vs_iad_rows'] = dict(seq_forms)
+    # Per-cell rect vs the real pixel bbox (xbows_guns, worn groups, one
+    # cell table per record): bbox == (x1+1, y1+1, x2, y2).
+    exact = other = 0
+    for row in rows:
+        group = row['wear_group']
+        if not group:
+            continue
+        kind = row['kinds'][0]
+        for tag in (0x1, 0x4, 0x10, 0x20, 0x80, 0x100, 0x400):
+            blocks = read_iad(wear_pak, 'xbows_guns', kind, group, tag)
+            if blocks is None:
+                continue
+            (h1, t1), _ = blocks
+            anim = TAG_ANIM[tag]
+            member = ('wear%sxbows_guns%s%s%s%s%sanimation%s%s.csx'
+                      % (BACK, BACK, kind, BACK, group.lower(), BACK, BACK,
+                         anim))
+            if member not in wear_pak.by_name:
+                continue
+            csx = decode_csx(wear_pak.read(member))
+            try:
+                cols, frame_w, rws, frame_h = grid_cells(
+                    csx, h1[0], len(t1) // h1[0])
+            except ValueError:
+                continue
+            for index, entry in enumerate(t1):
+                r, c = divmod(index, cols)
+                bbox = cut_cell(csx, cols, rws, frame_w, frame_h, r, c) \
+                    .getbbox()
+                if bbox is None:
+                    continue
+                x1, y1, x2, y2 = signed_rect(entry)
+                if bbox == (x1 + 1, y1 + 1, x2, y2):
+                    exact += 1
+                else:
+                    other += 1
+    out['iad_cell_rect_vs_pixel_bbox'] = {'exact_plus_one': exact,
+                                         'other': other}
+    # Layer rects inside the base rectangle of the same action.
+    inside = outside = 0
+    for profile in PROFILES:
+        had = parse_had(wear_pak.read(
+            'wear%s%s%s%s.had' % (BACK, profile, BACK, profile)))
+        base = {}
+        for record in had.records:
+            (h1, _), _ = had_blocks(record)
+            base[record.tag] = (h1[2], h1[3], h1[4], h1[5])
+        for name in wear_pak.by_name:
+            parts = name.split(BACK)
+            if not name.endswith('.iad') or parts[1] != profile:
+                continue
+            for record in parse_iad(wear_pak.read(name)):
+                if record.tag not in base:
+                    continue
+                (h1, _), _ = iad_blocks(record)
+                bx, by, bw, bh = base[record.tag]
+                x, y, w, h = h1[3], h1[4], h1[1], h1[2]
+                if bx <= x and by <= y and x + w <= bx + bw \
+                        and y + h <= by + bh:
+                    inside += 1
+                else:
+                    outside += 1
+    out['layer_rect_inside_base_rect'] = {'inside': inside,
+                                          'outside': outside}
+    return out
+
+
+def chosen_cell(paks, rows):
+    """The first cell (row-major) with opaque content in all five sheets."""
+    wear_pak = paks['wear']
+    sheets = []
+    sheet_rows = []
+    had = parse_had(wear_pak.read(
+        'wear%sxbows_guns%sxbows_guns.had' % (BACK, BACK)))
+    base = next(r for r in had.records if r.tag == 0x4)
+    (bh1, bt1), _ = had_blocks(base)
+    sheets.append(('base', decode_csx(wear_pak.read(
+        'wear%sxbows_guns%sanimation%stb_stay.csx' % (BACK, BACK, BACK)))))
+    sheet_rows.append(len(bt1) // bh1[1])
+    for kind in ('weapon', 'armor', 'helmet', 'elbarms'):
+        row = next(r for r in rows if kind in r['kinds'])
+        member = BACK.join(('wear', 'xbows_guns', kind,
+                            row['wear_group'].lower(), 'animation',
+                            'tb_stay.csx'))
+        sheets.append((kind, decode_csx(wear_pak.read(member))))
+        (h1, t1), _ = read_iad(wear_pak, 'xbows_guns', kind,
+                              row['wear_group'], 0x4)
+        sheet_rows.append(len(t1) // h1[0])
+    grids = [(label, csx) + grid_cells(csx, 12, rows)
+             for (label, csx), rows in zip(sheets, sheet_rows)]
+    for r in range(min(g[4] for g in grids)):
+        for c in range(min(g[2] for g in grids)):
+            if all(cell_opaque(csx, cols, rws, fw, fh, r, c)
+                   for _, csx, cols, fw, rws, fh in grids):
+                return r, c, grids
+    return None
+
+
+def cell_diagnostics(paks, rows, out_dir):
+    """One named cell of all five sheets: separate frames, frames diagram,
+    pixel-conflict counts. No composition: the draw order is unproven."""
+    from PIL import Image, ImageDraw
+    wear_pak = paks['wear']
+    picked = chosen_cell(paks, rows)
+    if picked is None:
+        return None
+    row, column, grids = picked
+    base_had = read_had(wear_pak, 'xbows_guns', 0x4)
+    (bh1, _), _ = base_had
+    placed = []
+    files = []
+    for label, csx, cols, fw, rws, fh in grids:
+        cell = cut_cell(csx, cols, rws, fw, fh, row, column)
+        name = 'cell-%s.png' % label
+        cell.save(os.path.join(out_dir, name))
+        files.append(name)
+        if label == 'base':
+            x, y = bh1[2], bh1[3]
+        else:
+            row_info = next(r for r in rows if label in r['kinds'])
+            blocks = read_iad(wear_pak, 'xbows_guns', label,
+                              row_info['wear_group'], 0x4)
+            (h1, _), _ = blocks
+            x, y = h1[3], h1[4]
+        opaque = cell_opaque(csx, cols, rws, fw, fh, row, column)
+        placed.append((label, x, y, fw, fh,
+                       {(x + px, y + py) for px, py in opaque}))
+    # Coordinate frames: the rects in the shared assembly space.
+    minx = min(p[1] for p in placed)
+    miny = min(p[2] for p in placed)
+    maxx = max(p[1] + p[3] for p in placed)
+    maxy = max(p[2] + p[4] for p in placed)
+    scale = 3
+    image = Image.new('RGB', ((maxx - minx + 8) * scale, (maxy - miny + 8) * scale),
+                      (16, 16, 16))
+    draw = ImageDraw.Draw(image)
+    for index, (label, x, y, w, h, _) in enumerate(placed):
+        colour = FRAME_COLOURS[index]
+        box = ((x - minx + 4) * scale, (y - miny + 4) * scale,
+               (x - minx + 4 + w) * scale - 1, (y - miny + 4 + h) * scale - 1)
+        draw.rectangle(box, outline=colour)
+        draw.text((box[0] + 2, box[1] + 2), label, fill=colour)
+    image.save(os.path.join(out_dir, 'frames.png'))
+    files.append('frames.png')
+    # Pixel conflicts: shared assembly coordinates between layer pairs.
+    conflicts = {}
+    for i in range(len(placed)):
+        for j in range(i + 1, len(placed)):
+            a, b = placed[i], placed[j]
+            shared = a[5] & b[5]
+            if shared:
+                conflicts['%s/%s' % (a[0], b[0])] = len(shared)
+    return {'cell': {'row': row, 'column': column,
+                     'basis': 'first row-major cell with opaque content in '
+                              'all five sheets - a named choice, not an '
+                              'animation frame index'},
+            'files': files,
+            'frames': {p[0]: {'x': p[1], 'y': p[2], 'w': p[3], 'h': p[4]}
+                       for p in placed},
+            'conflicts': conflicts}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out')
     args = parser.parse_args(argv)
-    out_dir = args.out or os.path.join(
-        _ROOT, 'runs', 'wear-appearance-20261218')
+    out_dir = args.out or os.path.join(_ROOT, 'runs', 'wear-formats-20261218')
     os.makedirs(out_dir, exist_ok=True)
 
     paks = open_paks()
@@ -220,119 +480,62 @@ def main(argv=None):
     with open(SAVE, 'rb') as handle:
         world = load_world(handle.read())[1]
     rows = worn_table(world, labels, wear)
-    groups = [row['wear_group'] for row in rows if row['wear_group']]
-
-    # A discriminating control: another weapon of another hand slot.
-    control_tech = 'BOW_1_01_1'
-    control = wear.get(control_tech)
-    census = group_census(paks['wear'], sorted(set(groups + [control['group']])))
-
-    # Sheets of the standing action: the profile base and the worn layers.
-    profile = 'xbows_guns'
-    layers = collections.OrderedDict()
-    layers['base'] = {
-        'member': 'wear%s%s%sanimation%s%s.csx'
-                  % (BACK, profile, BACK, BACK, STANDING),
-        'slot_dir': None, 'group': None}
+    groups = sorted({row['wear_group'] for row in rows if row['wear_group']})
+    census = group_census(paks['wear'], groups)
     for row in rows:
-        if not row['wear_group']:
-            continue
-        if row['tech'] == control_tech:
-            continue
-        in_profile = [key for key in census[row['wear_group']]['placement']
-                      if key.startswith(profile + '/')]
-        if not in_profile:
-            continue
-        slot_dir = in_profile[0].split('/')[1]
-        member = ('wear%s%s%s%s%s%s%sanimation%s%s.csx'
-                  % (BACK, profile, BACK, slot_dir, BACK,
-                     row['wear_group'].lower(), BACK, BACK, STANDING))
-        if member in paks['wear'].by_name:
-            layers['%s:%s' % (slot_dir, row['wear_group'])] = {
-                'member': member, 'slot_dir': slot_dir,
-                'group': row['wear_group']}
-
-    seq = seq_facts(paks['wear'], profile)
-    sheets = collections.OrderedDict()
-    for key, layer in layers.items():
-        csx = decode_csx(paks['wear'].read(layer['member']))
-        cols, frame_w, rws, frame_h = sheet_grid(csx)
-        # The SEQ files are per LAYER: the base sheet has none, so its cell is
-        # the first one with no index claim.
-        seq_name = ('%s_%s.seq' % (STANDING, layer['slot_dir'])
-                    if layer['slot_dir'] else None)
-        seq_value = ((seq.get(seq_name) or {}).get('values')
-                     if seq_name else None)
-        cell = cut_cell(csx, cols, rws, frame_w, frame_h, 0,
-                        seq_value[0]
-                        if seq_value and len(seq_value) == 1
-                        and seq_value[0] < cols else 0)
-        distinct = len({cut_cell(csx, cols, rws, frame_w, frame_h, row, col)
-                        .tobytes()
-                        for row in range(rws) for col in range(cols)})
-        image_name = 'wear-%s-%s.png' % (
-            layer['slot_dir'] or 'base',
-            (layer['group'] or profile).lower())
-        if cell is not None:
-            cell.save(os.path.join(out_dir, image_name))
-        sheets[key] = {
-            'member': layer['member'],
-            'sheet': [csx.width, csx.height],
-            'montage': {'cols': cols, 'rows': rws},
-            'frame': [frame_w, frame_h],
-            'distinct_cells': distinct,
-            'seq': seq_name if seq_name in seq else None,
-            'seq_values': seq_value,
-            'saved_frame': image_name if cell is not None else None,
-            'classification': ('sheet size and montage: STRUCTURAL; the cell '
-                               'index from SEQ: HYPOTHESIS'),
-        }
-
-    report = {
-        'save': os.path.relpath(SAVE, _ROOT).replace(BACK, '/'),
+        placement = (census.get(row['wear_group']) or {}).get(
+            'placement') or {}
+        row['wear_pak'] = ', '.join('%s (%d)' % item
+                                    for item in placement.items()) or None
+        row['kinds'] = sorted({key.split('/')[1] for key in placement})
+    result = {
+        'save': SAVE,
         'worn': rows,
-        'control': {'tech': control_tech, 'wear': control,
-                    'placement': census.get(control['group'])},
-        'group_census': census,
-        'profile': profile,
-        'sheets': sheets,
-        'seq': seq,
-        'had_iad': {
-            'xbows_guns': had_iad_facts(paks['wear'], profile, 'weapon',
-                                        'arbalet_platina'),
-            'no_field_semantics_claimed': True,
-        },
-        'classifications': {
-            'DIRECT': ['worn uid -> tech -> group join',
-                       'group -> wear.pak placement',
-                       'sheet member sizes', 'SEQ byte content',
-                       'HAD/IAD magic and sizes'],
-            'STRUCTURAL': ['CSX container validates (line offsets exact)',
-                           '12-column montage pitch per sheet'],
-            'HYPOTHESIS': ['SEQ value = column of row 0',
-                           'HAD/IAD field meanings',
-                           'native profile selection from the worn weapon'],
+        'census': census,
+        'had': had_facts(paks['wear']),
+        'iad_standing': iad_facts(paks['wear'], 'Dospeh_serebro'),
+        'seq': seq_facts(paks['wear']),
+        'joins': geometry_joins(paks, rows),
+        'cell_diagnostics': cell_diagnostics(paks, rows, out_dir),
+        'confidence': {
+            'format': 'containers, record walk, block segmentation, table '
+                      'bytes = 8 x cells, IAD per-cell rect = pixel bbox + 1, '
+                      'layer rects inside the base rect, SEQ rows x 12 bytes',
+            'rendering': 'nothing: the draw order, the SEQ value meaning and '
+                         'the active-profile choice are not bound',
         },
     }
-    with open(os.path.join(out_dir, 'wear-appearance.json'), 'w',
-              encoding='utf-8') as handle:
-        json.dump(report, handle, indent=1, ensure_ascii=False)
-        handle.write('\n')
-    lines = ['| uid | tech | lit | herowear group | slot | wear.pak placement |',
-             '|---|---|---|---|---|---|']
+    path = os.path.join(out_dir, 'wear-formats.json')
+    with open(path, 'w', encoding='utf-8') as handle:
+        json.dump(result, handle, indent=1, ensure_ascii=False)
+    lines = ['# wear formats 20261218', '',
+             'worn items: %d, groups %d' % (len(rows), len(groups)), '',
+             '| uid | tech | group | slot | wear.pak |',
+             '|---|---|---|---|---|']
     for row in rows:
-        placement = census.get(row['wear_group'], {}).get('placement', {})
-        lines.append('| %d | %s | %s | %s | %s | %s |' % (
-            row['uid'], row['tech'] or '-', row['lit'] or '-',
-            row['wear_group'] or '-', row['wear_slot'] or '-',
-            ', '.join('%s (%d)' % (k, v) for k, v in placement.items()) or '-'))
-    with open(os.path.join(out_dir, 'wear-appearance.md'), 'w',
+        lines.append('| %d | %s | %s | %s | %s |' % (
+            row['uid'], row['tech'], row['wear_group'],
+            row['hand_slot'] or '-', row['wear_pak'] or '-'))
+    lines += ['', '## joins', '']
+    for key, value in result['joins'].items():
+        lines.append('- %s: %s' % (key, value))
+    cell = result['cell_diagnostics']
+    if cell:
+        lines += ['', '## cell diagnostics', '',
+                  'cell (row %d, column %d): %s' % (
+                      cell['cell']['row'], cell['cell']['column'],
+                      cell['cell']['basis']),
+                  'frames: %s' % json.dumps(cell['frames']),
+                  'pixel conflicts: %s' % json.dumps(cell['conflicts']),
+                  'files: %s' % ', '.join(cell['files'])]
+    with open(os.path.join(out_dir, 'wear-formats.md'), 'w',
               encoding='utf-8') as handle:
         handle.write('\n'.join(lines) + '\n')
-    print('\n'.join(lines))
-    for key, sheet in sheets.items():
-        print(key, sheet['sheet'], sheet['montage'], sheet['frame'],
-              'seq', sheet['seq_values'], '->', sheet['saved_frame'])
+    print(json.dumps({k: result[k] for k in ('joins',)},
+                     indent=1, ensure_ascii=False))
+    if cell:
+        print('cell', cell['cell'], 'conflicts', cell['conflicts'])
+    print('wrote', path)
     return 0
 
 
