@@ -850,21 +850,32 @@ def _ai_turn(sk, actor, target) -> list:
         decision = _resolver_decision(sk, actor, target)
         if decision is not None:
             events.append(decision)
-            if decision['outcome'] == 'no-route':
+            outcome = decision['outcome']
+            if outcome == 'no-route':
                 retry = _retry_candidate(sk, actor, target)
                 if retry is not None:
                     target = retry
                     continue
                 pools[actor][1] = 0  # native: no path anywhere -> end
                 break
-            if decision['outcome'] == 'end-turn':
+            if outcome == 'end-turn':
                 pools[actor][1] = 0
                 break
-            if decision['outcome'] == 'move-only':
-                # The approach command. No NPC movement executor exists
-                # (GroundMovement is the hero's), so the turn stops at
-                # the decision and the forecast is never debited.
+            if outcome == 'move-only':
+                # The approach command: no NPC movement executor exists
+                # (GroundMovement is the hero's). The turn stops at the
+                # decision and the forecast is never debited.
                 break
+            if outcome == 'undecided':
+                # Connected resolver with a missing input: no attack, no
+                # debit, no repeat - and no native end turn either.
+                break
+            if not decision['executed']:
+                # Execute admitted with dist > range: the native
+                # execution includes closing the distance, which the
+                # port cannot perform. Never a strike from the spot.
+                break
+            # in-range admitted attack: step_attack performs it below
         out = step_attack(st, actor, target, sk['rng'], sk['arm_rng'],
                           sk['round'])
         events += out
@@ -890,36 +901,51 @@ def _ai_turn(sk, actor, target) -> list:
 def _resolver_decision(sk, actor, target):
     """FUN_14019b84 weapon tail for one ordinary (no flag 0x20) AI decision.
 
-    Returns None when the scenario is not modelled (no route world, no
-    position for either actor, or no weapon range for the actor); the
-    caller then keeps the plain attack model. Otherwise the path request
-    FUN_14021754 runs over the captured native route world and the
-    outcome is one of:
+    Returns None only when no route world is installed; that old
+    scenario keeps the plain attack model unchanged. With a route world
+    connected, every outcome is explicit (the event 'outcome'):
       'no-route'  - the map proves no route (native -1): retry candidates,
                     then end the turn;
-      'end-turn'  - in range and unaffordable (native zeroes AP);
-      'move-only' - out of range and unaffordable (the approach command);
-      'execute'   - the weapon action is admitted;
-      'undecided' - the path length or AP/cost input is missing: never an
-                    end turn, the caller falls back to the plain model.
-
-    The forecast is never debited as AP: AP changes only through the
-    executed action (step_attack) or the native end-turn zeroing.
+      'end-turn'  - in range and unaffordable (the caller zeroes AP);
+      'move-only' - out of range and unaffordable (the approach command,
+                    never executed in the port);
+      'execute'   - the tail admits the price; 'executed' says whether
+                    the port performs it now: only an in-range attack
+                    runs step_attack. When dist > range the admitted
+                    execution includes closing the distance, and no NPC
+                    approach executor exists, so 'executed' is False
+                    with the boundary in the event;
+      'undecided' - the connected resolver lacks an input (map, path
+                    length, AP or weapon cost): no attack, no debit and
+                    never an end turn - distinct from a proven no-route.
     """
     st = sk['state']
     world = sk.get('route_world')
+    if world is None:
+        return None
     positions = st.get('positions') or {}
     ranges = st.get('weapon_range') or {}
-    if (world is None or actor not in positions or target not in positions
-            or actor not in ranges):
-        return None
+    ap_cost = (st.get('weapon_cost') or {}).get(actor)
+    pool = (st.get('pools') or {}).get(actor)
+    ap = pool[1] if pool else None
+    if actor not in positions or target not in positions:
+        return {'round': sk['round'], 'src': actor, 'tgt': target,
+                'via': 'resolver', 'dist': None, 'range': ranges.get(actor),
+                'ap': ap, 'ap_cost': ap_cost, 'path': None, 'move': None,
+                'executed': False, 'outcome': 'undecided',
+                'path_state': 'positions-missing',
+                'reason': 'connected resolver without positions'}
+    if actor not in ranges:
+        return {'round': sk['round'], 'src': actor, 'tgt': target,
+                'via': 'resolver', 'dist': None, 'range': None,
+                'ap': ap, 'ap_cost': ap_cost, 'path': None, 'move': None,
+                'executed': False, 'outcome': 'undecided',
+                'path_state': 'range-missing',
+                'reason': 'connected resolver without a weapon range'}
     from replay.ground_routes import UnsupportedRoute
     actor_cell = tuple(positions[actor])
     target_cell = tuple(positions[target])
     weapon_range = ranges[actor]
-    ap_cost = (st.get('weapon_cost') or {}).get(actor)
-    pool = (st.get('pools') or {}).get(actor)
-    ap = pool[1] if pool else None
 
     def blocked(cell):
         try:
@@ -945,7 +971,8 @@ def _resolver_decision(sk, actor, target):
                                    target_cell[1] - actor_cell[1])
     event = {'round': sk['round'], 'src': actor, 'tgt': target,
              'via': 'resolver', 'dist': dist, 'range': weapon_range,
-             'ap': ap, 'ap_cost': ap_cost, 'path': None, 'move': None}
+             'ap': ap, 'ap_cost': ap_cost, 'path': None, 'move': None,
+             'executed': False}
     if path == PATH_MAP_MISSING:
         return {**event, 'outcome': 'undecided', 'path_state': 'map-missing',
                 'reason': 'no captured map data for the target cell'}
@@ -961,7 +988,8 @@ def _resolver_decision(sk, actor, target):
                         'path_state': 'in-range',
                         'reason': 'AP or weapon cost missing'}
             if ap_cost <= ap:
-                return {**event, 'outcome': 'execute', 'path_state': 'in-range'}
+                return {**event, 'outcome': 'execute', 'executed': True,
+                        'path_state': 'in-range'}
             return {**event, 'outcome': 'end-turn', 'path_state': 'in-range',
                     'reason': 'in range, unaffordable'}
         if ap is not None and ap_cost is not None and ap_cost > ap:
@@ -969,6 +997,7 @@ def _resolver_decision(sk, actor, target):
             return {**event, 'outcome': 'move-only',
                     'path_state': 'forecast' if isinstance(path, int)
                     else 'cost-missing',
+                    'boundary': 'no-npc-approach-executor',
                     'reason': 'proven without the length: weapon cost exceeds AP'}
         if not isinstance(path, int):
             return {**event, 'outcome': 'undecided', 'path_state': 'cost-missing',
@@ -983,8 +1012,15 @@ def _resolver_decision(sk, actor, target):
                                 weapon_range=weapon_range, dist=dist,
                                 path_cost=path, path_found=True)
     if tail['action'] == 'move_only':
-        return {**event, 'outcome': 'move-only', 'path_state': 'forecast'}
-    return {**event, 'outcome': tail['action'], 'path_state': 'forecast'}
+        return {**event, 'outcome': 'move-only', 'path_state': 'forecast',
+                'boundary': 'no-npc-approach-executor'}
+    # The tail admits execute. With dist > range the native execution
+    # includes closing the distance, which the port cannot perform.
+    return {**event, 'outcome': 'execute', 'executed': False,
+            'path_state': 'forecast',
+            'boundary': 'no-npc-approach-executor',
+            'reason': 'admitted total price, but dist > range: closing the '
+                      'distance is part of the native execution'}
 
 
 def _retry_candidate(sk, actor, failed):

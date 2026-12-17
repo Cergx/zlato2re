@@ -1507,7 +1507,11 @@ class ResolverOrdinaryLoopTest(unittest.TestCase):
         decision = self._resolver(events)[0]
         self.assertEqual((decision['path'], decision['move'],
                           decision['outcome']), (8, 4, 'execute'))
-        self.assertTrue(self._attacks(events))
+        # dist 10 > range 8: admitted total price, but no strike from
+        # the spot (the approach is part of the native execution)
+        self.assertFalse(decision['executed'])
+        self.assertEqual(self._attacks(events), [])
+        self.assertEqual(sk['state']['pools']['ilon'], [0, 20])
         # A longer forecast (200 >> 3 = 25 -> move 21) does not fit AP:
         # the same inputs now choose the approach, AP untouched.
         sk2 = self._sk(weapon_range={'ilon': 8}, pools={'ilon': [0, 20]},
@@ -1518,6 +1522,102 @@ class ResolverOrdinaryLoopTest(unittest.TestCase):
                           decision2['outcome']), (25, 21, 'move-only'))
         self.assertEqual(sk2['state']['pools']['ilon'], [0, 20])
         self.assertEqual(self._attacks(events2), [])
+
+    def _run_handoff(self, **opts):
+        sk = self._sk(**opts)
+        rng = sk['rng'].getstate()
+        arm = sk['arm_rng'].getstate()
+        events = skirmish_end_turn(sk)
+        return sk, events, rng, arm
+
+    def _assert_no_action(self, sk, rng, arm, position=START):
+        st = sk['state']
+        self.assertEqual(sk['rng'].getstate(), rng)
+        self.assertEqual(sk['arm_rng'].getstate(), arm)
+        self.assertEqual(st['pools']['ilon'], [0, 20])
+        self.assertEqual(st['life']['hero'], 80)
+        self.assertEqual(st['positions'].get('ilon'), position)
+        self.assertEqual((sk['current'], sk['round']), ('hero', 2))
+
+    def test_undecided_map_missing_never_attacks(self):
+        # Target outside the captured patch but inside range: the old
+        # fall-through produced four attacks and AP 20 -> 0.
+        sk, events, rng, arm = self._run_handoff(
+            positions={'hero': (53, 81), 'ilon': self.START},
+            weapon_range={'ilon': 25})
+        self.assertEqual([(e['via'], e['outcome']) for e in events],
+                         [('resolver', 'undecided')])
+        decision = events[0]
+        self.assertEqual((decision['path_state'], decision['dist'],
+                          decision['range'], decision['ap']),
+                         ('map-missing', 20, 25, 20))
+        self._assert_no_action(sk, rng, arm)
+
+    def test_undecided_missing_length_in_the_gap_never_attacks(self):
+        # range 9 < dist 10 <= range+3: step_attack's own gate would pass.
+        sk, events, rng, arm = self._run_handoff(weapon_range={'ilon': 9})
+        self.assertEqual([(e['via'], e['outcome']) for e in events],
+                         [('resolver', 'undecided')])
+        decision = events[0]
+        self.assertEqual((decision['path_state'], decision['dist'],
+                          decision['range']), ('cost-missing', 10, 9))
+        self._assert_no_action(sk, rng, arm)
+
+    def test_undecided_unknown_cost_never_attacks(self):
+        # No weapon cost: the old code ran one attack without a debit,
+        # so the AP pool alone could not catch it.
+        sk, events, rng, arm = self._run_handoff(weapon_cost={})
+        self.assertEqual([(e['via'], e['outcome']) for e in events],
+                         [('resolver', 'undecided')])
+        decision = events[0]
+        self.assertIsNone(decision['ap_cost'])
+        self.assertEqual(decision['reason'], 'AP or weapon cost missing')
+        self._assert_no_action(sk, rng, arm)
+
+    def test_execute_out_of_range_is_a_boundary_not_a_strike(self):
+        # SYNTHETIC length source (explicit caller input): the tail admits
+        # execute (8 + move <= AP), but dist > range means the native
+        # execution includes closing the distance; no NPC approach
+        # executor exists, so no strike from the spot and no debit.
+        for weapon_range, expected_move in ((6, 5), (9, 3)):
+            sk, events, rng, arm = self._run_handoff(
+                weapon_range={'ilon': weapon_range},
+                resolver_route_cost=lambda a, r: 64)
+            self.assertEqual([(e['via'], e['outcome']) for e in events],
+                             [('resolver', 'execute')])
+            decision = events[0]
+            self.assertFalse(decision['executed'])
+            self.assertEqual((decision['path'], decision['move']),
+                             (8, expected_move))
+            self.assertEqual(decision['boundary'],
+                             'no-npc-approach-executor')
+            self._assert_no_action(sk, rng, arm)
+
+    def test_connected_resolver_with_missing_positions_is_undecided(self):
+        # Once the route world is connected, missing inputs are an
+        # explicit undecided - not the old silent attack model.
+        for opts, state, position in (
+                (dict(positions={}), 'positions-missing', None),
+                (dict(weapon_range={}), 'range-missing', self.START)):
+            sk, events, rng, arm = self._run_handoff(**opts)
+            self.assertEqual([(e['via'], e['outcome']) for e in events],
+                             [('resolver', 'undecided')])
+            self.assertEqual(events[0]['path_state'], state)
+            self._assert_no_action(sk, rng, arm, position=position)
+        # without the route world the old model is unchanged
+        sk = self._sk(route_world=None, weapon_range={})
+        events = skirmish_end_turn(sk)
+        self.assertEqual(self._resolver(events), [])
+
+    def test_undecided_via_skirmish_start(self):
+        # The other ordinary entry: the same single undecided, then the
+        # turn hands over to the hero with no second AI turn.
+        sk = self._sk(weapon_range={'ilon': 9}, current='ilon')
+        events = skirmish_start(sk)
+        self.assertEqual([(e['via'], e['outcome']) for e in events],
+                         [('resolver', 'undecided')])
+        self.assertEqual(sk['state']['pools']['ilon'], [0, 20])
+        self.assertEqual((sk['current'], sk['round']), ('hero', 2))
 
 
 if __name__ == '__main__':
