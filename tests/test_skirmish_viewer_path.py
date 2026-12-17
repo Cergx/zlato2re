@@ -4,6 +4,7 @@ The tests call the same module-level functions the Viewer callbacks
 use (replay.input_play.read_save_state / skirmish_inputs) on real
 save fixtures - no dict is injected after loading.
 """
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -15,6 +16,24 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
         sys.path.insert(0, entry)
 
 FIXTURES = HERE / 'fixtures' / 'skirmish'
+
+
+def widget_map_view(root, ui, ground, source_size=(1024, 768)):
+    """MapView derived from what the widgets show, not from internals.
+
+    The displayed image size and the label's own size give the image
+    rectangle; the fit factor is the displayed size over the rendered
+    source frame. This is exactly what a user's click goes through.
+    """
+    from viewer_layout import MapView, displayed_image_rect
+    image = str(ground.cget('image'))
+    image_size = (int(root.tk.call('image', 'width', image)),
+                  int(root.tk.call('image', 'height', image)))
+    rect = displayed_image_rect(
+        (ground.winfo_width(), ground.winfo_height()), image_size,
+        anchor=ground.cget('anchor'))
+    fit = (image_size[0] / source_size[0], image_size[1] / source_size[1])
+    return MapView(ui.movement.camera, 1, rect, fit)
 # The slot1 save the live-fields Ilon turn was observed on.
 VERIFIED_SAVE = FIXTURES / 'ilon-turn-slot1.sav'
 VERIFIED_SHA = ('52ab4d398e9826a368e36b9e652d3e'
@@ -476,18 +495,22 @@ class SkirmishViewerPathTest(unittest.TestCase):
 class SkirmishHiddenWindowTest(unittest.TestCase):
     """The real Viewer through main -> play -> registered widgets.
 
-    The Tk root is a test subclass that withdraws itself before the first
-    update, suppresses zoomed/focus and runs a bounded driver instead of
-    mainloop, destroying its own window in finally. Nothing touches the
-    desktop: no window is shown, no focus is taken, no physical click is
-    sent. Only hidden-window state and the drawn image are checked - never
-    visible layout.
+    The Tk root is a test subclass created at one client size, withdrawn
+    before the first update, with zoomed and focus suppressed and a
+    bounded driver instead of mainloop, destroying its own window in
+    finally. Nothing touches the desktop: no window is shown, no focus is
+    taken, no physical click is sent. Only hidden-window state and the
+    drawn image are checked - never visible layout.
     """
 
-    def test_training_sequence_in_a_hidden_window(self):
-        self._run()
+    def _hidden_run(self, width, height, driver):
+        """Run main/play in one hidden window of this client size.
 
-    def _run(self):
+        An unmapped toplevel receives no Configure from the window
+        system, so one is generated with the real size and each slave's
+        pack options are re-applied to lay the tree out down to nested
+        masters. Returns the recorded steps and the pre-training baseline.
+        """
         import re
         import tempfile
         import tkinter
@@ -496,11 +519,13 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
         from replay.input_play import main
 
         captured, errors, steps = [], [], []
+        baseline = {}
 
         class HiddenTk(tkinter.Tk):
             def __init__(self, *a, **k):
                 super().__init__(*a, **k)
                 self.withdraw()  # hidden before the first update
+                self.geometry('%dx%d' % (width, height))
 
             def state(self, *a, **k):
                 if a and a[0] == 'zoomed':
@@ -517,12 +542,11 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                 try:
                     self.report_callback_exception = (
                         lambda *exc: errors.append(exc))
-                    driver(self)
+                    bound_driver(self)
                 finally:
                     self.destroy()
 
         real_cls = skirmish_ui.SkirmishUI
-        baseline = {}
 
         class Capture(real_cls):
             def __init__(self, *a, **k):
@@ -547,6 +571,19 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                 widget = stack.pop()
                 yield widget
                 stack.extend(widget.winfo_children())
+
+        def force_layout(root, size=None):
+            if size is not None:
+                root.event_generate('<Configure>', width=size[0],
+                                    height=size[1])
+            root.update_idletasks()
+            for widget in list(widgets(root))[1:]:
+                try:
+                    if widget.pack_info():
+                        widget.pack_configure(**widget.pack_info())
+                except tkinter.TclError:
+                    pass
+            root.update_idletasks()
 
         def find(root):
             training = end = attack = ground = None
@@ -611,12 +648,36 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                 'snapshot': ui.state.get(
                     'skirmish_training_snapshot') is not None,
                 'image': bool(ground.cget('image')),
+                'route': tuple(ui.movement.route),
             }
             steps.append(step)
             return step
 
-        def driver(root):
-            training, end, attack, ground = find(root)
+        ctx = {'root': None, 'captured': captured, 'steps': steps,
+               'find': find, 'click': click, 'record': record,
+               'force_layout': force_layout,
+               'widgets': widgets}
+
+        def bound_driver(root):
+            ctx['root'] = root
+            force_layout(root, (width, height))
+            driver(ctx)
+
+        with mock.patch.object(tkinter, 'Tk', HiddenTk), \
+                mock.patch.object(skirmish_ui, 'SkirmishUI', Capture):
+            with tempfile.TemporaryDirectory(
+                    dir=str(ROOT / 'runs'),
+                    prefix='hidden-window-') as out:
+                main(['--play', 'rl_5', '--save-file', str(RL5_SAVE),
+                      '--output', out])
+        self.assertEqual(errors, [])
+        return steps, baseline
+
+    def test_training_sequence_in_a_hidden_window(self):
+        def driver(ctx):
+            import tkinter
+            root, click, record = ctx['root'], ctx['click'], ctx['record']
+            training, end, attack, ground = ctx['find'](root)
             self.assertIsNotNone(training)
             self.assertIsNotNone(end)
             self.assertIsNotNone(attack)
@@ -624,9 +685,11 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
             training.invoke()
             on = record('training on', root, ground)
             self.assertTrue(on['training'])
-            camera = captured[-1].movement.camera
-            # cell (69,86) -> world (834,778) -> image point (world - camera)
-            click(ground, 834 - camera[0], 778 - camera[1])
+            # cell (69,86) -> world (834,778) -> the widget point through
+            # the same map transformation the product uses
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            point = view.world_to_widget((834, 778))
+            click(ground, int(round(point[0])), int(round(point[1])))
             record('first click (69,86)', root, ground)
             end.invoke()
             record('end turn 1', root, ground)
@@ -640,38 +703,33 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
             record('re-on second turn attack', root, ground)
             # a different save arrives through the real browser callback
             browse = next(
-                w for w in widgets(root) if isinstance(w, tkinter.Button)
+                w for w in ctx['widgets'](root) if isinstance(w, tkinter.Button)
                 and str(w.cget('text')).startswith('Browse save slots'))
             browse.invoke()
             root.update()
             tops = [w for w in root.winfo_children()
                     if isinstance(w, tkinter.Toplevel)]
             self.assertEqual(len(tops), 1)
-            table = next(w for w in widgets(tops[0])
+            table = next(w for w in ctx['widgets'](tops[0])
                          if w.winfo_class() == 'Treeview')
             if not table.get_children():
                 self.skipTest('no configured save slots to reload')
             wallet = next(
-                w for w in widgets(tops[0]) if isinstance(w, tkinter.Button)
+                w for w in ctx['widgets'](tops[0])
+                if isinstance(w, tkinter.Button)
                 and str(w.cget('text')).startswith('Preview wallet'))
             wallet.invoke()
             reloaded = record('save reloaded', root, ground)
             from replay.input_play import read_save_state
             from automation.host_paths import resolve_host_path
             path = (resolve_host_path('authoritative_zlato2', must_exist=True)
-                    / 'Saves' / captured[-1].state['saved_wallet_slot'])
+                    / 'Saves' / ctx['captured'][-1].state['saved_wallet_slot'])
             parsed = read_save_state(path)
             self.assertEqual(reloaded['saved_cast'], parsed['saved_cast'][0])
 
-        with mock.patch.object(tkinter, 'Tk', HiddenTk), \
-                mock.patch.object(skirmish_ui, 'SkirmishUI', Capture):
-            with tempfile.TemporaryDirectory(dir=str(ROOT / 'runs'), prefix='hidden-window-') as out:
-                main(['--play', 'rl_5', '--save-file', str(RL5_SAVE),
-                      '--output', out])
-        self.assertEqual(errors, [])
+        steps, baseline = self._hidden_run(1366, 700, driver)
         self.steps = steps
         by_name = {step['name']: step for step in steps}
-        load = baseline
         on = by_name['training on']
         click = by_name['first click (69,86)']
         turn = by_name['end turn 1']
@@ -682,7 +740,7 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
         reloaded = by_name['save reloaded']
         # the training starts from the save's own reserve, never a global max
         self.assertEqual(on['turn_ap'],
-                         {'hero': load['saved_cast'][0][2], 'ilon': 20})
+                         {'hero': baseline['saved_cast'][0][2], 'ilon': 20})
         self.assertEqual(on['button'], 'Training skirmish: ON (PORT_ONLY)')
         # one reserve in model, executor, saved_cast and the UI
         for step in (click, turn):
@@ -701,13 +759,12 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
         # OFF restores the pre-training state whole
         self.assertFalse(off['training'])
         self.assertEqual(off['button'], 'Training skirmish: off')
-        self.assertIsNone(off['saved_cast'] and None)
-        self.assertEqual(off['saved_cast'], load['saved_cast'][0])
-        self.assertEqual(off['hero_cell'], load['hero_cell'])
-        self.assertEqual(off['hero_world'], load['hero_world'])
-        self.assertEqual(off['hero_float'], load['hero_float'])
-        self.assertEqual(off['executor_ap'], load['executor_ap'])
-        self.assertIs(off['executor_obj'], load['executor'])
+        self.assertEqual(off['saved_cast'], baseline['saved_cast'][0])
+        self.assertEqual(off['hero_cell'], baseline['hero_cell'])
+        self.assertEqual(off['hero_world'], baseline['hero_world'])
+        self.assertEqual(off['hero_float'], baseline['hero_float'])
+        self.assertEqual(off['executor_ap'], baseline['executor_ap'])
+        self.assertIs(off['executor_obj'], baseline['executor'])
         self.assertEqual(off['markers'], 0)
         # ON again builds from the restored save: round 1, Ilon at her start
         self.assertEqual(again['round'], 1)
@@ -731,8 +788,238 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
         self.assertIsNone(reloaded['round'])
         self.assertEqual(reloaded['markers'], 0)
         self.assertEqual(reloaded['button'], 'Training skirmish: off')
-        self.assertNotEqual(reloaded['saved_cast'], load['saved_cast'][0])
+        self.assertNotEqual(reloaded['saved_cast'], baseline['saved_cast'][0])
 
+    SIZES = ((1280, 720), (1366, 700), (1366, 768), (1920, 1000))
+
+    def test_layout_and_clicks_at_desktop_sizes(self):
+        table = []
+        for width, height in self.SIZES:
+            with self.subTest(client=(width, height)):
+                table.append(self._acceptance_at(width, height))
+        self.layout_table = table
+
+    def _acceptance_at(self, width, height):
+        import tkinter
+
+        collected = {}
+
+        def inside(rect, box):
+            return (box[0] <= rect[0] and rect[0] + rect[2] <= box[0] + box[2]
+                    and box[1] <= rect[1]
+                    and rect[1] + rect[3] <= box[1] + box[3])
+
+        def driver(ctx):
+            root, click, record = ctx['root'], ctx['click'], ctx['record']
+            training, end, attack, ground = ctx['find'](root)
+            for widget in (training, end, attack, ground):
+                self.assertIsNotNone(widget)
+
+            def abs_rect(widget):
+                # winfo_rootx is meaningless in an unmapped window: accumulate
+                x = y = 0
+                node = widget
+                while node is not root:
+                    x += node.winfo_x()
+                    y += node.winfo_y()
+                    node = node.master
+                return (x, y, widget.winfo_width(), widget.winfo_height())
+            # -- layout before training: the panel and the bar are real --
+            def check_layout(tag):
+                frame = str(ground.cget('image'))
+                image = (int(root.tk.call('image', 'width', frame)),
+                         int(root.tk.call('image', 'height', frame)))
+                rect = (ground.winfo_x(), ground.winfo_y(),
+                        ground.winfo_width(), ground.winfo_height())
+                window = (0, 0, root.winfo_width(), root.winfo_height())
+                self.assertTrue(inside(rect, window), (tag, rect, window))
+                # the label is exactly the displayed image: no padding
+                # around it and no clipped part of it
+                self.assertEqual(image[0], rect[2], tag)
+                self.assertEqual(image[1], rect[3], tag)
+                ratio = image[0] / image[1]
+                self.assertAlmostEqual(ratio, 1024 / 768, delta=0.01, msg=tag)
+                for widget in (training, end, attack):
+                    box = abs_rect(widget)
+                    self.assertTrue(inside(box, window), (tag, box))
+                    self.assertGreaterEqual(box[3], 20, (tag, box))
+                # the details viewport is visible, not a 1-pixel strip
+                canvas = next(
+                    w for w in ctx['widgets'](root)
+                    if isinstance(w, tkinter.Canvas) and any(
+                        w.type(item) == 'window' for item in w.find_all()))
+                self.assertGreater(canvas.winfo_height(), 100, tag)
+                panel = abs_rect(canvas)
+                self.assertTrue(inside(panel, window), (tag, panel))
+                # no overlap between the map and the panel
+                self.assertFalse(
+                    rect[0] < panel[0] + panel[2]
+                    and panel[0] < rect[0] + rect[2]
+                    and rect[1] < panel[1] + panel[3]
+                    and panel[1] < rect[1] + rect[3], tag)
+                return {'size': (width, height), 'tag': tag,
+                        'map_rect': rect, 'image': image,
+                        'panel_rect': panel, 'click': None,
+                        'buttons': [(str(w.cget('text'))[:20],) + abs_rect(w)
+                                    for w in (training, end, attack)]}
+
+            layouts = [check_layout('before')]
+            training.invoke()
+            layout_on = check_layout('training on')
+            layouts.append(layout_on)
+            collected['layouts'] = layouts
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            point = view.world_to_widget((834, 778))
+            # the cell centre really is inside the displayed image
+            self.assertTrue(inside((int(point[0]), int(point[1]), 1, 1),
+                                   (0, 0, layout_on['image'][0],
+                                    layout_on['image'][1])))
+            layout_on['click'] = (int(round(point[0])), int(round(point[1])))
+            click(ground, int(round(point[0])), int(round(point[1])))
+            clicked = record('click (69,86)', root, ground)
+            self.assertEqual(clicked['hero_cell'], (69, 86))
+            end.invoke()
+            turned = record('end turn', root, ground)
+            self.assertEqual(turned['round'], 2)
+            sources = {turned['pools'][1], turned['executor_ap'],
+                       turned['saved_cast'][2], turned['label_ap']}
+            self.assertEqual(len(sources), 1, turned)
+            self.assertEqual(turned['executor_max'], turned['turn_ap']['hero'])
+            training.invoke()
+            off = record('training off', root, ground)
+            self.assertFalse(off['training'])
+            self.assertEqual(off['saved_cast'], ctx['captured'][-1]
+                             .state['saved_cast'][0])
+            training.invoke()
+            again = record('training on again', root, ground)
+            self.assertEqual(again['round'], 1)
+            self.assertEqual(again['ilon'], (73, 78))
+            # -- resize in both directions after ON --
+            # Height stays the window's own: a hidden toplevel cannot change
+            # its real layout height, so a taller simulated client would
+            # claim space the window does not have. Width drives the map,
+            # the panel mode and the fit.
+            for size in ((width - 120, height), (width + 160, height),
+                         (700, height), (width, height)):
+                ctx['force_layout'](root, size)
+                after = check_layout('resized %s' % (size,))
+                # the hero must MOVE to the clicked cell, so a wrong
+                # mapping cannot pass by landing nowhere; OFF/ON after each
+                # walk restores the turn reserve and the start position
+                view = widget_map_view(root, ctx['captured'][-1], ground)
+                point = view.world_to_widget((834, 778))
+                click(ground, int(round(point[0])), int(round(point[1])))
+                moved = record('click after resize %s' % (size,), root, ground)
+                self.assertEqual(moved['hero_cell'], (69, 86),
+                                 (size, moved['hero_cell']))
+                training.invoke()
+                record('off after resize %s' % (size,), root, ground)
+                training.invoke()
+                record('on after resize %s' % (size,), root, ground)
+                self.assertEqual(ctx['captured'][-1].movement.current_cell,
+                                 (73, 81))
+            # -- another camera: the transform follows the real pan ----
+            pan = next(w for w in ctx['widgets'](root)
+                       if isinstance(w, tkinter.Button)
+                       and str(w.cget('text')) == 'Pan view left')
+            camera_before = tuple(ctx['captured'][-1].movement.camera)
+            pan.invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+            self.assertNotEqual(tuple(ui.movement.camera), camera_before)
+            target = ((73, 81) if ui.movement.current_cell == (69, 86)
+                      else (69, 86))
+            view = widget_map_view(root, ui, ground)
+            point = view.world_to_widget((target[0] * 12 + 6,
+                                          target[1] * 9 + 4))
+            click(ground, int(round(point[0])), int(round(point[1])))
+            panned = record('click with panned camera', root, ground)
+            self.assertEqual(panned['hero_cell'], target)
+            # -- clicks on padding or outside the image never command ----
+            rect = view.image_rect
+            for x, y in ((rect[0] - 5, 10), (10, rect[1] - 5),
+                         (rect[0] + rect[2] + 5, 10)):
+                click(ground, x, y)
+            outside = record('click outside the image', root, ground)
+            self.assertEqual(outside['hero_cell'], (69, 86))
+            # no new command: the completed route is exactly as it was
+            self.assertEqual(outside['route'], panned['route'])
+
+        steps, baseline = self._hidden_run(width, height, driver)
+        return {'client': (width, height), 'layout': collected['layouts'],
+                'steps': [{key: step[key] for key in
+                           ('name', 'round', 'training', 'pools',
+                            'executor_ap', 'executor_max', 'saved_cast',
+                            'label_ap', 'life', 'hero_cell', 'ilon',
+                            'markers')} for step in steps]}
+
+
+class ViewerLayoutTest(unittest.TestCase):
+    """The pure map/panel geometry shared by drawing, markers and clicks."""
+
+    FRAME = (1024, 768)
+
+    def test_plan_layout_side_stacked_and_fit(self):
+        from viewer_layout import SIDE_PANEL_WIDTH, plan_layout
+        from ui_panel import fit_render_size
+        side = plan_layout((1366, 700), self.FRAME)
+        self.assertEqual(side['mode'], 'side')
+        self.assertEqual(side['panel'], (SIDE_PANEL_WIDTH, 700))
+        self.assertEqual(side['map_area'],
+                         (1366 - SIDE_PANEL_WIDTH, 700))
+        narrow = plan_layout((700, 700), self.FRAME)
+        self.assertEqual(narrow['mode'], 'stacked')
+        self.assertEqual(narrow['panel'][0], 700)
+        self.assertLess(narrow['map_area'][1], 700)
+        for plan in (side, narrow):
+            # fitted into its area: never upscaled, aspect kept
+            self.assertEqual(plan['display_size'],
+                             fit_render_size(self.FRAME, plan['map_area']))
+            width, height = plan['display_size']
+            self.assertAlmostEqual(width / height, 1024 / 768, delta=0.01)
+        huge = plan_layout((100000, 100000), self.FRAME)
+        self.assertEqual(huge['display_size'], self.FRAME)
+        tiny = plan_layout((200, 120), self.FRAME)
+        self.assertGreaterEqual(tiny['display_size'][0], 1)
+        self.assertGreaterEqual(tiny['display_size'][1], 1)
+        with self.assertRaises(ValueError):
+            plan_layout((0, 100), self.FRAME)
+
+    def test_displayed_image_rect(self):
+        from viewer_layout import displayed_image_rect
+        self.assertEqual(displayed_image_rect((100, 80), (60, 40)),
+                         (20, 20, 60, 40))
+        self.assertEqual(displayed_image_rect((100, 80), (60, 40),
+                                              anchor='nw'), (0, 0, 60, 40))
+        # a smaller widget clips: the offsets go negative
+        self.assertEqual(displayed_image_rect((50, 30), (60, 40)),
+                         (-5, -5, 60, 40))
+        with self.assertRaises(ValueError):
+            displayed_image_rect((10, 10), (5, 5), anchor='se')
+        with self.assertRaises(ValueError):
+            displayed_image_rect((10, 10), (0, 5))
+
+    def test_map_view_roundtrip_padding_and_scale(self):
+        from viewer_layout import MapView
+        view = MapView(camera=(176, 294), scale=1,
+                       image_rect=(20, 10, 600, 450),
+                       fit_scale=(600 / 1024, 450 / 768))
+        point = view.world_to_widget((834, 778))
+        x, y = view.widget_to_world(int(round(point[0])),
+                                   int(round(point[1])))
+        self.assertLessEqual(abs(x - 834), 2)
+        self.assertLessEqual(abs(y - 778), 2)
+        # padding around the image maps to no world point at all
+        self.assertIsNone(view.widget_to_world(5, 10))
+        self.assertIsNone(view.widget_to_world(30, 5))
+        self.assertIsNone(view.widget_to_world(700, 100))
+        # render scale keeps the source convention (widget * scale)
+        scaled = MapView(camera=(0, 0), scale=2,
+                         image_rect=(0, 0, 512, 384))
+        self.assertEqual(scaled.widget_to_world(256, 192), (512, 384))
+        self.assertIsNone(scaled.widget_to_world(513, 10))
+        with self.assertRaises(ValueError):
+            MapView(camera=(0, 0), scale=0, image_rect=(0, 0, 1, 1))
 
 
 if __name__ == '__main__':

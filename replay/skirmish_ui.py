@@ -78,7 +78,15 @@ class SkirmishUI:
 
     # -- widgets -----------------------------------------------------
     def _show(self, text):
+        # The first line is the compact status; the resolver report below
+        # it goes to the scrollable details label when the Viewer has one.
+        main, _, report = text.partition('\n')
+        report_label = self.state.get('skirmish_report_label')
         if self.label is not None:
+            self.label.configure(text=main)
+        if report_label is not None:
+            report_label.configure(text=report)
+        elif self.label is not None and report:
             self.label.configure(text=text)
 
     def _button(self, text):
@@ -361,9 +369,10 @@ class SkirmishUI:
             return
         report = self.report(events)
         self._show(
-            'Skirmish r%d turn=%s: hero LIFE %d EP %d AP %d | Ilon LIFE %d '
+            '%sSkirmish r%d turn=%s: hero LIFE %d EP %d AP %d | Ilon LIFE %d '
             '| ammo %d'
-            % (sk['round'], sk.get('current'),
+            % ('[TRAIN] ' if self.training() else '',
+               sk['round'], sk.get('current'),
                st['life']['hero'], st['pools']['hero'][0],
                st['pools']['hero'][1], st['life']['ilon'], ammo_left)
             + (('\n' + '\n'.join(report)) if report else ''))

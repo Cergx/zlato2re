@@ -115,5 +115,13 @@
   "click": "synthetic pointer events are dropped on unmapped widgets, so the test calls the registered <Button-1> Tcl command with Tk's own event substitutions - the same binding command, not the method directly",
   "observed": "state and the drawn image of the hidden window only",
   "not_observed": "visible layout and physical clicks (no window is shown)"
+ },
+ "viewer_layout": {
+  "defect": "RL_5 packed the 1024x768 map label before the details pane: at 1366x700/1280x720/1366x768 the pane was allocated 1 px and at 1920x1000 ten px; End turn/Training sat at y=417/443 inside the scrollable panel, and the map was clipped to the leftover height",
+  "baseline": "real hidden Tk tree, main/play + rl5-viewer-slot1.sav, root pack_slaves requested heights 51, 26, 145, 768, 265 (runs/skirmish-viewer-rl5-20261217/layout_probe_before.json)",
+  "fix": "viewer_layout.plan_layout reserves the details panel: a 380 px side strip when the map keeps >= 560 px, a compact strip below otherwise; the map image is fitted with fit_render_size (downscale only, aspect kept) and the layout follows Configure events. The Training/Attack/End turn buttons and the compact battle status move to an always-visible bar above the map; the full report stays in the scrollable details",
+  "input": "viewer_layout.MapView is the single world<->widget transform (camera, render scale, fit factor, image rectangle from the label's real size and anchor). Ground clicks outside the image return without a command; HUD/journal/inventory checks keep their order before it",
+  "after": "map 629x472 / 602x452 / 693x520 / 1002x752 at 1280x720 / 1366x700 / 1366x768 / 1920x1000 (exactly the label, aspect 1024:768), details panel 363 px wide, full height; the bar buttons always inside the window (runs/skirmish-viewer-rl5-20261217/layout_probe_after.json)",
+  "hidden_window_boundary": "geometry and state of a withdrawn real Tk tree; no visible layout and no physical click was observed"
  }
 }

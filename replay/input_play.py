@@ -1588,7 +1588,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     journal_hint_source_path = sdb_pak_path
     if journal_hud_rect is not None and journal_hint_source_path is None:
         journal_hint_source_path = os.path.join(pak_data_dir(), 'sdb.pak')
-    if display_fit_mode:
+    if display_fit_mode or movement is not None:
         from ui_panel import fit_render_size
     from interaction import DialoguePresentation
     from dialogue_delivery import DialogueDelivery
@@ -1681,10 +1681,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if display_fit_mode:
         label.configure(padx=0, pady=0, anchor='nw')
     label.pack()
+    # RL_5 keeps the skirmish controls and the compact battle status in a
+    # bar above the map, outside the scrollable details: packed at the top
+    # they are never pushed below the window edge by the map image.
+    skirmish_bar = tkinter.Frame(root) if movement is not None else None
+    if skirmish_bar is not None:
+        skirmish_bar.pack(before=label, fill='x')
     details_parent = root
     scroll_secondary_details = movement is not None or display_fit_mode
     if scroll_secondary_details:
-        root.state('zoomed')
+        if display_fit_mode:
+            root.state('zoomed')
         details_outer = tkinter.Frame(root)
         details_canvas = tkinter.Canvas(details_outer, highlightthickness=0)
         details_scrollbar = tkinter.Scrollbar(
@@ -1704,7 +1711,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         details_canvas.bind('<Configure>', resize_details_content)
         details_canvas.pack(side='left', fill='both', expand=True)
         details_scrollbar.pack(side='right', fill='y')
-        details_outer.pack(fill='both', expand=True)
+        if movement is not None:
+            # The panel is a fixed strip beside the map when the window is
+            # wide and a compact strip below it when it is narrow
+            # (apply_viewer_layout decides on resize).
+            details_outer.pack(side='right', fill='y', before=label)
+            details_outer.pack_propagate(False)
+            state['viewer_layout_mode'] = 'side'
+        else:
+            details_outer.pack(fill='both', expand=True)
         if display_fit_mode:
             # A fixed viewport keeps the complete details tree scrollable
             # without letting its natural height displace the fitted scene.
@@ -1721,6 +1736,55 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return None
 
         root.bind_all('<MouseWheel>', scroll_details)
+
+    def apply_viewer_layout(event=None):
+        """Side panel when wide, compact strip below when narrow.
+
+        Reads the event's size or the window's own, plans the map area
+        and the panel (viewer_layout.plan_layout), repacks the details
+        only when the mode changes and schedules one refresh - never a
+        refresh from inside a Configure that refresh itself caused.
+        """
+        if movement is None or state.get('viewer_layout_busy'):
+            return
+        if event is not None and getattr(event, 'widget', root) is not root:
+            return  # a child's Configure, not the window size
+        try:
+            width = getattr(event, 'width', None) or root.winfo_width()
+            height = getattr(event, 'height', None) or root.winfo_height()
+            label_y = label.winfo_y()
+        except tkinter.TclError:
+            return  # late Configure while the window is being destroyed
+        from viewer_layout import plan_layout
+        plan = plan_layout((max(1, width), max(1, height - label_y)),
+                           (frame_width, frame_height))
+        signature = (plan['mode'], plan['panel'], plan['display_size'])
+        if signature == state.get('viewer_layout_plan'):
+            return
+        state['viewer_layout_plan'] = signature
+        state['viewer_layout_plan_data'] = plan
+        state['viewer_layout_busy'] = True
+        try:
+            if plan['mode'] != state.get('viewer_layout_mode'):
+                details_outer.pack_forget()
+                if plan['mode'] == 'side':
+                    details_outer.pack(side='right', fill='y', before=label)
+                else:
+                    details_outer.pack(side='bottom', fill='x', before=label)
+                details_outer.pack_propagate(False)
+                state['viewer_layout_mode'] = plan['mode']
+            if plan['mode'] == 'side':
+                details_outer.configure(width=plan['panel'][0])
+            else:
+                details_outer.configure(height=plan['panel'][1])
+            # The refresh runs INSIDE the guard: the Configure events its
+            # own update() raises must not re-enter this layout.
+            refresh()
+        finally:
+            state['viewer_layout_busy'] = False
+
+    if movement is not None:
+        root.bind('<Configure>', apply_viewer_layout, add='+')
 
     def pack_content(widget, **kwargs):
         if movement is None and not display_fit_mode:
@@ -3418,7 +3482,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         client_size = None
         display_size = source_frame_size
         fit_scale = (1.0, 1.0)
-        if display_fit_mode:
+        if display_fit_mode or movement is not None:
             root.update_idletasks()
             if not root.winfo_ismapped():
                 root.update()
@@ -3429,13 +3493,27 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             # reference; fit_render_size applies the scale-2 half-size rule.
             client_size = (max(1, root.winfo_width()),
                            max(1, root.winfo_height()))
-            if apply_display_text_wraplength(client_size[0]):
-                root.update_idletasks()
-            available_height = max(
-                1, client_size[1] - label.winfo_y()
-                - details_outer.winfo_reqheight())
-            reference_size = (
-                min(1024, client_size[0]), min(768, available_height))
+            if display_fit_mode:
+                if apply_display_text_wraplength(client_size[0]):
+                    root.update_idletasks()
+                available_height = max(
+                    1, client_size[1] - label.winfo_y()
+                    - details_outer.winfo_reqheight())
+                reference_size = (
+                    min(1024, client_size[0]), min(768, available_height))
+            else:
+                # RL_5: the plan the layout last applied reserves the
+                # details panel and fits the map into the rest - the map
+                # keeps its aspect and is never clipped. Without an
+                # applied plan yet, the current sizes are planned here.
+                from viewer_layout import plan_layout
+                plan = state.get('viewer_layout_plan_data')
+                if plan is None:
+                    plan = plan_layout(
+                        (client_size[0],
+                         max(1, client_size[1] - label.winfo_y())),
+                        source_frame_size)
+                reference_size = plan['map_area']
             display_size = fit_render_size(
                 source_frame_size, reference_size, render_scale=scale)
             fit_scale = (display_size[0] / source_frame_size[0],
@@ -3466,10 +3544,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         holder['client_size'] = client_size
         holder['fit_scale'] = fit_scale
         holder['display_size'] = (photo.width(), photo.height())
-        holder['image_rect'] = (0, 0, *holder['display_size'])
         label.configure(image=photo)
         root.update_idletasks()
         root.update()
+        from viewer_layout import displayed_image_rect
+        holder['image_rect'] = displayed_image_rect(
+            (max(1, label.winfo_width()), max(1, label.winfo_height())),
+            holder['display_size'], anchor=label.cget('anchor'))
         # Re-entrant updates can destroy the root. Resize-only refreshes also
         # avoid stealing focus from the window manager's live size operation.
         # Focus is opt-in: background-safe consumers must never steal it.
@@ -6214,9 +6295,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         # Other HUD art remains a preview. The supported Journal and
         # inventory targets are routed before this handler.
-        if event.y * scale >= 630:
+        from viewer_layout import MapView
+        map_view = MapView(
+            movement.camera, scale,
+            holder.get('image_rect') or (0, 0, 1, 1),
+            holder.get('fit_scale') or (1.0, 1.0))
+        source = map_view.widget_to_source(event.x, event.y)
+        if source is None:
+            # Padding or panel around the image: never a movement command.
             return
-        screen_x, screen_y = event.x * scale, event.y * scale
+        if source[1] * scale >= 630:
+            return
+        # the native click is an integer pixel: truncate the continuous
+        # display coordinate back to it (same value as before at 1:1)
+        screen_x, screen_y = int(source[0] * scale), int(source[1] * scale)
         if state['zemfira_target'] is not None:
             from dialogue_entry import zemfira_target_hit
             if zemfira_target_hit(screen_x, screen_y, movement.camera):
@@ -10345,20 +10437,30 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         details_parent, text='Cast demo spell (PORT_ONLY)',
         command=run_demo_cast)
     cast_button.pack()
+    # In the RL_5 window these controls and the compact status sit in the
+    # bar above the map; elsewhere they stay in the details pane.
+    skirmish_host = skirmish_bar if skirmish_bar is not None else details_parent
+    skirmish_side = 'left' if skirmish_bar is not None else 'top'
     skirmish_button = tkinter.Button(
-        details_parent, text='Skirmish attack vs Ilon (PORT_ONLY)',
+        skirmish_host, text='Skirmish attack vs Ilon (PORT_ONLY)',
         command=run_skirmish_attack)
-    skirmish_button.pack()
+    skirmish_button.pack(side=skirmish_side)
     skirmish_end_button = tkinter.Button(
-        details_parent, text='Skirmish end turn (PORT_ONLY)',
+        skirmish_host, text='Skirmish end turn (PORT_ONLY)',
         command=run_skirmish_end_turn)
-    skirmish_end_button.pack()
+    skirmish_end_button.pack(side=skirmish_side)
     training_button = tkinter.Button(
-        details_parent, text='Training skirmish: off',
+        skirmish_host, text='Training skirmish: off',
         command=toggle_skirmish_training)
-    training_button.pack()
-    state['battle_label'] = tkinter.Label(details_parent, text='')
-    state['battle_label'].pack()
+    training_button.pack(side=skirmish_side)
+    state['battle_label'] = tkinter.Label(
+        skirmish_host, text='', anchor='w', justify='left')
+    state['battle_label'].pack(
+        side=skirmish_side, fill='x' if skirmish_bar is not None else 'none',
+        expand=skirmish_bar is not None)
+    state['skirmish_report_label'] = tkinter.Label(
+        details_parent, text='', anchor='w', justify='left')
+    state['skirmish_report_label'].pack(fill='x')
     if (dialogue_pages and display_fit_mode
             and not calculated_journey_available):
         calculated_clock_status_label = tkinter.Label(
