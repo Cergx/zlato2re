@@ -282,6 +282,22 @@ class SkirmishViewerPathTest(unittest.TestCase):
         self.assertTrue(any(pixel != (0, 0, 0)
                             for pixel in label_box.getdata()))
 
+    def test_explicit_save_file_entries(self):
+        # The --save-file load parses the chosen copy itself (read-only,
+        # no slot browsing or overwrite) and keeps its file name.
+        from replay.input_play import explicit_save_entries
+        entries, name = explicit_save_entries(RL5_SAVE)
+        self.assertEqual(name, 'rl5-viewer-slot1.sav')
+        self.assertEqual(entries['saved_save_sha256'], RL5_SHA)
+        self.assertEqual(entries['saved_hero_position'], (73, 81))
+
+    def test_explicit_save_file_cli_refuses_unreadable_input_before_tk(self):
+        from replay.input_play import main
+        with self.assertRaises(SystemExit) as caught:
+            main(['--play', 'rl_5', '--save-file',
+                  str(FIXTURES / 'missing.sav')])
+        self.assertEqual(caught.exception.code, 2)
+
     def test_markers_are_labelled_cell_centres_without_the_hero(self):
         from replay.input_play import skirmish_markers
         sk = {'state': {'positions': {'hero': (69, 86), 'ilon': (73, 81),

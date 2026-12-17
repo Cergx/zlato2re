@@ -917,6 +917,17 @@ def _training_skirmish_extra(kwargs, profile):
                 idle_tick_ms=_a.get('idle_tick_ms')))
 
 
+def explicit_save_entries(path):
+    """(viewer saved-state entries, file name) for one explicit save file.
+
+    The --save-file load: the same parser the save-browser load callback
+    uses, read-only. The caller assigns the entries to the viewer state;
+    no slot directory is listed or written and no resource is substituted.
+    """
+    from pathlib import Path as _Path
+    return read_save_state(_Path(path)), os.path.basename(str(path))
+
+
 def skirmish_inputs(saved, movement=None, training=False):
     """new_skirmish kwargs from the loaded save, or (None, refusal text).
 
@@ -1526,6 +1537,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'journal_hint_hovered': False,
         'journal_hint_text': None,
     }
+    if explicit_save is not None:
+        # One exact save file, read-only: the same entries the save-browser
+        # load callback assigns, with no slot list, no file write and no
+        # resource substitution.
+        entries, slot_name = explicit_save
+        state.update(entries)
+        state['saved_wallet_slot'] = slot_name
+
     # The placed path's own surfaces. A reply can record a quest-stage request,
     # and the registrations model answers it with its own rule instead of 'no
     # surface'; the catalog and clock are the same packaged objects the Kotar
@@ -12810,6 +12829,11 @@ def main(argv=None):
         '--native-snapshot',
         help='admit a labelled captured RL_5 command-time occupancy snapshot '
              '(default: the retained movement759 distinct snapshot)')
+    parser.add_argument(
+        '--save-file',
+        help='load ONE exact save file read-only into the viewer state '
+             '(no slot is browsed, overwritten or substituted; the same '
+             'parser as the save-browser load callback)')
     parser.add_argument('level', nargs='?')
     args = parser.parse_args(argv)
 
@@ -12834,6 +12858,13 @@ def main(argv=None):
     if args.native_snapshot is not None:
         if not args.play or level.lower() != 'rl_5':
             parser.error('--native-snapshot requires --play rl_5')
+    explicit_save = None
+    if args.save_file is not None:
+        from save_reader import SavError as _SavError
+        try:
+            explicit_save = explicit_save_entries(args.save_file)
+        except (OSError, _SavError) as exc:
+            parser.error('--save-file cannot be read: %s' % exc)
 
     resume_journey = False
     journey_payload = None
