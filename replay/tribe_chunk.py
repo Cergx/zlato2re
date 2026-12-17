@@ -3,11 +3,13 @@ reader), headless port.
 
 Body layout after the 8-byte tag + u32 byte-length:
   u32 count N
-  N x [u32 aux][u32 name_len][name bytes]   (aux preserved opaque;
-        the reader passes the first word to the register vcall --
-        its semantics (buffer size/hash?) are unbound, framing
-        does not need them)
-  N*N relation bytes (row-major matrix, one byte per pair)
+  N x [u32 aux][u32 name_len][name bytes]   (aux is the group id
+        consumers use as the relation-table index, actor+0x150c;
+        it carries no row position)
+  N*N relation bytes (row-major matrix, one byte per pair; rows
+        are read in stream order and addressed by numeric index,
+        independent of the dictionary's name -> aux mapping -
+        evidence/ai-turn-continuation-20261217.json)
 
 Verified EOF-exact and byte-identical round-trip on slot0/slot1
 chunks (2026-12-15): slot1 N=234, names end at 4128, matrix

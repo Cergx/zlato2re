@@ -610,5 +610,39 @@ class AoeDangerTest(unittest.TestCase):
             resolve_enemy_cast(spells=[s0, s1d], **kwargs),
             {'cast': False, 'reason': 'no-affordable-spell'})
 
+class RecordedResolverInputsTest(unittest.TestCase):
+    """Resolver decisions replayed from the fields recorded live.
+
+    Runs/ai-turn-relations-20261217/hwbp-exits-a.json (points
+    14019c46 cast enqueue / 14019d24 in-range pick / 1401a0ec
+    out-of-range pick / 1401a08c flee) and hwbp-exits-b.json
+    (1401a147 / 14019ff8 end turns / move-only sites).
+    """
+
+    def test_unflagged_actors_pick_from_the_recorded_masks(self):
+        # Zemfira (dist 5, range 7, AP 12, masks [64, 256]) and Ilon
+        # (dist 5, range 5, AP 5, masks [64]) both carry +0x678 with
+        # 0x20 clear: the recorded exits were the in-range pick.
+        rng = random.Random(1)
+        for masks in ([64, 256], [64]):
+            action, mask = resolver_weapon_branch(
+                flagged20=False, dist=5, weapon_range=5, ap=5,
+                ap_cost=None, masks=masks, rng=rng)
+            self.assertEqual(action, 'pick')
+            self.assertIn(mask, masks)
+
+    def test_the_missing_weapon_cost_flips_the_tail(self):
+        # Same recorded state (AP 12, in range): the tail executes or
+        # ends the turn depending only on the weapon AP cost, which the
+        # run did not record - so ap_cost is the first missing input.
+        common = dict(ap=12, weapon_range=7, dist=5, path_cost=0,
+                      path_found=True)
+        self.assertEqual(resolver_weapon_tail(ap_cost=5, **common),
+                         {'action': 'execute', 'ap_after': 12,
+                          'move_cost': 0})
+        self.assertEqual(resolver_weapon_tail(ap_cost=20, **common),
+                         {'action': 'end_turn', 'ap_after': 0})
+
+
 if __name__ == '__main__':
     unittest.main()

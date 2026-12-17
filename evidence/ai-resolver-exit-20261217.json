@@ -1,0 +1,91 @@
+{
+ "title": "One NPC resolver decision end to end: the five recorded pairs, the resolver exit map, and the product _ai_turn path",
+ "date": "2026-12-17",
+ "base_commit": "9311cdaa52",
+ "sources": "runs/ai-turn-relations-20261217/hwbp-branch1.json; Server.dll full disassembly evidence/native-server-full-disassembly-20260916.txt (FUN_14019b84 14019b84-1401a15b, FUN_1401c0f8 1401c0f8-1401c266, FUN_1401a24c); replay/ai_arm.py resolver_weapon_branch/resolver_weapon_tail/resolve_enemy_cast; replay/input_play.py skirmish_inputs; replay/combat_sim.py _ai_target/_ai_turn",
+ "decision_pairs": {
+  "thread": "all ten events on tid 13960, one process (pid 9716)",
+  "pairs": [
+   {"n": 1, "t": 0.0, "source": "0x103dc7e0", "target": "0x105f5628", "resolver": true, "enqueue_1d750": false},
+   {"n": 2, "t": 6.584, "source": "0x105f5628", "target": "0x103dc7e0", "resolver": true, "enqueue_1d750": false},
+   {"n": 3, "t": 6.817, "source": "0x103dc7e0", "target": "0x105f5628", "resolver": true, "enqueue_1d750": false},
+   {"n": 4, "t": 7.734, "source": "0x103dc7e0", "target": "0x105f5628", "resolver": true, "enqueue_1d750": true},
+   {"n": 5, "t": 7.767, "source": "0x103dc7e0", "target": "0x105f5628", "resolver": true, "enqueue_1d750": false}
+  ],
+  "enqueue_binding": "the 1d750 hit at 7.734 carries EBX = 0x105f5628, the decision-4 target, and the only FUN_1401d750 call site inside the resolver is the cast branch 14019c46 (pushl %ebx). It is command SETUP: the entry proves the call, not that the queue accepted it, and nothing proves execution",
+  "re_pick": "+33 ms later the same source picks the same target again. The picker runs per due tick (measured earlier), so this is a NEW decision and not evidence that the previous command completed",
+  "no_false_attribution": "for decisions 1/2/3/5 only the absence of a 1d750 entry is known: the alternative exits were not armed in that run, and the new run's branches are never attributed to them"
+ },
+ "resolver_exit_map": {
+  "cast_branch": "entry 14019b8d: if +0xec8 != 0, cooldown (+0x6b8 f32) roll passes and FUN_14016b94 == 0, FUN_1401a878(target) picks: copy 0x42 dwords to +0xd20, +0xf54 = 0x200, +0x698 = 1, enqueue FUN_1401d750(target) at 14019c46, debit +0x1500 / +0x1504 (AP clamped, 14019c4b-14019c6d)",
+  "weapon_branch": "14019c7d: octile distance trunc(max*0.375 + min) from this/target +0x604/+0x608 stored 0x3c(%esp); flagged +0x678 & 0x20 decides the path",
+  "flagged_path": "1401a11b: in range (dist-3 <= *(*(+0x5e0)+0x224)) -> uniform mask pick 14019d0f; else 1401a054 cost = FUN_1400a014, if cost > AP -> 1401a09b -> 14019ff8 AP=0; else 0.8 roll FUN_14006288, fail -> flee 1401a079/1401a08c; reach FUN_14034ae8(actor) or matrix FUN_140197c8 -> fail -> flee; else mask pick 1401a0cd: count > 0 -> store 1401a0ec, empty -> move_only(6) 1401a10c",
+  "pipeline": "14019d2a: mask override/keep FUN_1401d598, path FUN_14021754 (-1 -> fallbacks / move), tail 14019fd1: cost vs path -> move_only(range) 14019fe9 or AP=0 14019ff8; cast-exhausted -> AP=0 1401a147",
+  "kotar_none": "there is no single 'attack executor' after the pick: the pipeline runs FUN_1401d598 (execute/keep) at 14019fc2 and the queue/animation consumes the command later"
+ },
+ "minimal_inputs": {
+  "differing": ["flagged20 (+0x678 & 0x20)", "mask count (+0x68c) and the masks +0x67c", "distance vs weapon range + 3 (range = *(*(+0x5e0)+0x224))", "AP +0x1504 vs weapon cost FUN_1400a014", "0.8 roll", "reach FUN_14034ae8(target)", "matrix gate FUN_140197c8(blocker)", "spell count +0xec8, silence FUN_14016b94, cooldown +0x6b8, spell picker FUN_1401a878"],
+  "observed_so_far": "none of them is recorded in hwbp-branch1: it holds source, target, thread, time and the two entries"
+ },
+ "predictions_run_a_20261217": {
+  "points": [["0x14019c46", "cast enqueue"], ["0x14019d24", "in-range mask pick"], ["0x1401a0ec", "out-of-range mask pick"], ["0x1401a08c", "flee"]],
+  "scenario": "variant-admit.sav staged after launch, slot1 load, Left+Space; this is an experimental matrix edit, not standard hostility",
+  "A1": "each resolver decision is covered by exactly one of the four points (they are alternative exits)",
+  "A2": "at 14019d24: dist - 3 <= weapon_range and mask count > 0",
+  "A3": "at 1401a0ec: dist > weapon_range + 3 and mask count > 0",
+  "A4": "at 14019c46: at most one hit, matching the single 1d750 of the recorded run",
+  "A5": "at 1401a08c: only when the 0.8 roll, reach or matrix gate failed"
+ },
+ "predictions_run_b_20261217": {
+  "points": [["0x1401a147", "end turn (cast-exhausted)"], ["0x14019ff8", "end turn (tail / cost)"], ["0x1401a10c", "move_only(6), empty masks"], ["0x14019fe9", "move_only(range), tail"]],
+  "B1": "decisions not covered by an action point in run A are split among these four",
+  "B2": "at a 14019ff8/1401a147 hit AP is 0 after the call or the branch's own precondition (cost > AP) held",
+  "B3": "at 1401a10c mask count == 0"
+ },
+ "product_path": {
+  "skirmish_inputs": "replay/input_play.py skirmish_inputs builds new_skirmish kwargs from the save: hero pools/life/ammo, priorities, and an AP profile only for one exact save sha256; it installs no targeting spec and no relation grid",
+  "ai_target": "with no targeting spec _ai_target returns the role default; the picker never receives BT_TRIBE relations through this path",
+  "ai_turn": "attacks the picked target directly with step_attack; it never calls the resolver FUN_14019b84, the mover, or the approach branches",
+  "insufficient_inputs": "the resolver mechanism cannot be wired from this path: weapon range, masks, weapon cost and relations are absent from the skirmish state",
+  "first_missing_input": "BT_TRIBE relations and the candidate list for each AI actor (then weapon range/masks/AP cost for the resolver)"
+ },
+ "observations_20261217": {
+  "process": "one process (window hwnd 1050452), two probes on the same running game; the cast/masks fields are read at the armed instruction, before its store, and no event is joined across processes",
+  "run_a": {
+   "file": "runs/ai-turn-relations-20261217/hwbp-exits-a.json",
+   "hits": [
+    "t 0.000 14019d24 src 0x105f5628 tgt 0x103dc7e0 pos (47,92)->(51,96) dist 5 range 7 AP 12 EP 59 masks [64,256] flags678 0x140 698 0",
+    "t 0.235 14019c46 src 0x103dc7e0 tgt 0x105f5628 pos (51,96)->(47,92) dist 5 range 5 AP 27 EP 78 masks [64] flags678 0x40 698 1",
+    "t 2.733 14019c46 same actors pos/range dist 5 range 5 AP 20 EP 73 masks [64] flags678 0x40 698 1",
+    "t 6.784 14019d24 same actors dist 5 range 5 AP 5 EP 39 masks [64] flags678 0x40 698 1"
+   ],
+   "cast_debit": "between the two cast entries AP 27 -> 20 and EP 78 -> 73: the first cast cost AP 7 / EP 5 (debit at 14019c4b-14019c6d). Later AP/EP drops are not attributable from these records"
+  },
+  "run_b": {
+   "file": "runs/ai-turn-relations-20261217/hwbp-exits-b.json",
+   "hits": [
+    "t 0.000 14019ff8 src 0x105f5628 tgt 0x103dc7e0 dist 5 range 7 AP 12 EP 59 masks [64,256] flags678 0x140 698 0 (AP read before the zero store)",
+    "t 6.832 1401a147 src 0x103dc7e0 tgt 0x105f5628 dist 5 range 5 AP 5 EP 1 masks [64] flags678 0x40 698 1"
+   ]
+  },
+  "prediction_check": "A1 holds (one exit per decision); A2 holds (dist-3 = 2 <= range 7 and 5, masks > 0); A3 and A5 not exercised; A4 REFUTED (two cast enqueues, the recorded run had one); B1 holds (the decisions without an action exit were the two end turns); B2 holds by construction (the branches that lead to 14019ff8/1401a147 are taken), AP read 12 at 14019ff8 before the zero store; B3 not exercised",
+  "out_of_reach": "never exercised: every decision was in range (dist 5 against range 5-7); the out-of-range pick, flee and both move-only sites had zero hits",
+  "execution": "the in-range pick continues into the pipeline (14019d2a -> FUN_1401d598 at 14019fc2), which was not armed: mask selection was observed, command execution was not",
+  "not_glued": "run B's first hit repeats run A's first state values (AP 12, EP 59, dist 5, range 7) in a later invocation; the picked mask differs by RNG and is not recorded, so the two are not one chain and the tail outcome of run A's decision is unknown"
+ },
+ "one_decision": {
+  "decision": "run A, fourth hit (t 6.784)",
+  "source_target": "0x103dc7e0 -> 0x105f5628",
+  "positions": "(51,96) -> (47,92), dx 4 dy 4, distance trunc(max*0.375 + min) = 5 (native metric 14019cc2)",
+  "weapon_range": "5 (*(*(+0x5e0)+0x224))",
+  "ap_ep": "AP 5, EP 39", "masks": "[64]", "flags_678": "0x40 (the 0x20 bit clear)", "flag_698": 1,
+  "branch": "no cast enqueue (the cast gate failed); weapon branch: unflagged -> uniform mask pick at 14019d24",
+  "cause_of_the_cast_skip": "unknown: spell count +0xec8, cooldown +0x6b8 and the silence check were not recorded",
+  "command_result": "mask selection observed; the stored mask (+0xf54) is read before the store, and the tail/executor were not armed"
+ },
+ "status": "PARTIAL: the pairs, the exit map and the replayable parts are recorded; in-range pick and cast enqueue and both end turns were observed live, but the out-of-reach exits (flee, out-of-range pick, move-only) and the command execution were not exercised",
+ "tests": "tests/test_ai_arm.py 43 OK (recorded-input resolver regression: unflagged pick from the recorded masks; the missing weapon cost flips the tail execute/end_turn)",
+ "repro": "python tests/test_ai_arm.py",
+ "first_gap": "the weapon AP cost (FUN_1400a014 inputs) is the first missing value: with it the tail outcome of a recorded decision is decidable; for the out-of-reach question the same run needs a target beyond range, which the admitting scenario never produced",
+ "artifacts": "runs/ai-turn-relations-20261217/"
+}
