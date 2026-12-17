@@ -277,8 +277,10 @@ class SkirmishViewerPathTest(unittest.TestCase):
                               'hit_radius': 4, 'label': 'Z'}])
         self.assertEqual(img.getpixel((10 - 4, 10)), MARKER_COLOR)
         self.assertEqual(img.getpixel((10, 10 - 4)), MARKER_COLOR)
-        label_box = img.crop((15, 5, 47, 15))
-        # the default font is antialiased: any inked pixel proves the label
+        # the label sits centred ABOVE the crosshair (never over a
+        # neighbouring participant); the default font is antialiased, so
+        # any inked pixel above the crosshair proves it
+        label_box = img.crop((0, 0, 47, 10 - 4))
         self.assertTrue(any(pixel != (0, 0, 0)
                             for pixel in label_box.getdata()))
 
@@ -290,6 +292,48 @@ class SkirmishViewerPathTest(unittest.TestCase):
         self.assertEqual(name, 'rl5-viewer-slot1.sav')
         self.assertEqual(entries['saved_save_sha256'], RL5_SHA)
         self.assertEqual(entries['saved_hero_position'], (73, 81))
+
+    def test_play_has_no_unbound_explicit_save(self):
+        # The viewer's play() must take the save as an explicit argument:
+        # a name it reads from nowhere is a NameError even without the flag.
+        import inspect
+        import replay.input_play as ip
+        self.assertNotIn('explicit_save',
+                         inspect.getclosurevars(ip.play).unbound)
+
+    def test_main_forwards_the_explicit_save_to_play(self):
+        # Both viewer calls pass exactly what --save-file parsed (or None):
+        # no global name and no state leak between invocations.
+        from unittest import mock
+        import replay.input_play as ip
+        for argv, expected in (
+                (['--play', 'rl_5'], None),
+                (['--play', 'rl_5', '--save-file', str(RL5_SAVE)],
+                 ip.explicit_save_entries(RL5_SAVE))):
+            calls = []
+            with mock.patch.object(ip, 'play',
+                                   lambda *a, **k: calls.append(k)):
+                ip.main(argv)
+            self.assertEqual(len(calls), 1)
+            self.assertIn('explicit_save', calls[0])
+            got = calls[0]['explicit_save']
+            if expected is None:
+                self.assertIsNone(got)
+            else:
+                self.assertEqual(got[1], expected[1])
+                self.assertEqual(got[0]['saved_save_sha256'], RL5_SHA)
+
+    def test_save_file_cli_conflicts_refuse_before_the_window(self):
+        from replay.input_play import main
+        for argv in (
+                ['--slice', '--save-file', str(RL5_SAVE)],
+                ['--play', 'rl_5', '--save-file', str(RL5_SAVE),
+                 '--resume-checkpoint', 'session.json'],
+                ['--play', 'rl_5', '--save-file', str(RL5_SAVE),
+                 '--checkpoint-path', 'session.json']):
+            with self.assertRaises(SystemExit) as caught:
+                main(argv)
+            self.assertEqual(caught.exception.code, 2)
 
     def test_explicit_save_file_cli_refuses_unreadable_input_before_tk(self):
         from replay.input_play import main

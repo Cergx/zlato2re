@@ -77,5 +77,24 @@
   "verified": "the module-level functions the Viewer callbacks call (skirmish_inputs, new_skirmish, skirmish_move, skirmish_end_turn, skirmish_markers, draw_target_markers) in tests/test_skirmish_viewer_path.py and the occupancy/sync in tests/test_ground_movement.py",
   "not_verified": "the real Tk Viewer handlers (nested closures in replay/input_play.py main): the live-desktop gate is an explicit attended opt-in (ZLATO2RE_LIVE_DESKTOP=1) and this run is unattended, so no window was created and no click/End-turn was delivered through Tk"
  },
- "explicit_load": "replay/input_play.py --save-file PATH: reads ONE exact save file through the same parser as the save-browser callback (read-only; no slot is listed, overwritten or substituted). Verified through explicit_save_entries and the CLI refusal before Tk; the state assignment is inside main."
+ "explicit_load": "replay/input_play.py --save-file PATH: reads ONE exact save file through the same parser as the save-browser callback (read-only; no slot is listed, overwritten or substituted). Verified through explicit_save_entries and the CLI refusal before Tk; the state assignment is inside main.",
+ "launch_fix": {
+  "defect": "replay/input_play.py main() built explicit_save locally, play() had no such parameter and read the name at state init: inspect.getclosurevars(ip.play).unbound contained explicit_save (a NameError with AND without --save-file)",
+  "fix": "play(..., explicit_save=None); both call sites forward it; the state assignment uses the parameter. No global name and no state leak between runs.",
+  "cli": "--save-file requires --play and conflicts with --checkpoint-path/--resume-checkpoint (exit 2 with the reason before any window); an unreadable file exits 2 too",
+  "regressions": "tests/test_skirmish_viewer_path.py: no unbound explicit_save; main forwards the parsed entries (sha a52e) with the flag and None without it; the three CLI refusals"
+ },
+ "controller": {
+  "module": "replay/skirmish_ui.py SkirmishUI - the callback bodies the Viewer buttons and the ground click invoke; the Viewer closures only delegate and supply widgets",
+  "toggle_order_fix": "ON now proves the scene, creates and binds the battle BEFORE the first click (skirmish_owns_ground true, markers drawn immediately); a refusal leaves the flag and the button OFF with the reason shown",
+  "reset_semantics": "OFF/reload drops state['skirmish'] (markers vanish, ground stops being owned); the executor keeps its last synced arrangement until the next build re-syncs it from the save - no silent occupancy rollback, no pool carry-over",
+  "redraw": "the controller calls the Viewer refresh after every action, so the End turn NPC cell is visible without extra input; verified through the refresh callback in tests/test_skirmish_ui.py",
+  "markers": "one labelled marker per non-hero participant at cell centres; the dialogue companion marker is excluded while a battle is displayed (no doubled labels)",
+  "verified_vs_not": "the controller methods are the registered callbacks and are tested with a recording test UI; the real Tk window (attended gate) was not opened"
+ },
+ "training_profile_choice": {
+  "declared": "profile_xy_step (3.0, 2.0), walk tick 53 ms",
+  "why_not_measured": "the only measured NPC walk profile in the project is (6,4) at 68 ms for a different actor's live session; no native NPC profile is recovered for Ilon and a measured profile is bound to its own save state, so it is not transplanted here",
+  "why_distinct": "the values are deliberately unlike both the measured (6,4)/68 and the hero's captured (5.83, 5.0)/53, so a test cannot pass by accidentally reusing either"
+ }
 }

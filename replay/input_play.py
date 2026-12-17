@@ -397,8 +397,12 @@ def draw_target_markers(draw, markers):
                   fill=MARKER_COLOR)
         label = marker.get('label')
         if label:
-            draw.text((world_x + radius + 1, world_y - radius), label,
-                      fill=MARKER_COLOR)
+            # Centred ABOVE the crosshair: a side label ran over the
+            # neighbouring participant at the normal arrangement.
+            left, top, right, bottom = draw.textbbox((0, 0), label)
+            draw.text((world_x - (right - left) // 2,
+                       world_y - radius - (bottom - top) - 1),
+                      label, fill=MARKER_COLOR)
 
 
 def skirmish_markers(sk):
@@ -1071,7 +1075,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
          levels_pak=None, scripts_pak=None, persons_pak=None, sdb_pak=None,
          checkpoint_path=None, resume_checkpoint_path=None,
          resume_checkpoint_payload=None,
-         native_snapshot_id=None, sdb_pak_path=None):
+         native_snapshot_id=None, sdb_pak_path=None, explicit_save=None):
     """Open the viewer; only the proven CScript slice is executable."""
     import tkinter
     from PIL import Image, ImageDraw, ImageTk
@@ -3139,8 +3143,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def compose_world_view():
         if movement is not None:
-            markers = list(skirmish_markers(state.get('skirmish')))
-            if state['zemfira_target']:
+            sk = state.get('skirmish')
+            markers = list(skirmish_markers(sk))
+            if state['zemfira_target'] and sk is None:
+                # The companion-target marker belongs to the dialogue view:
+                # while a battle is displayed, its participants own the map
+                # (one marker per actor, no doubled labels).
                 markers.insert(0, state['zemfira_target'])
             return compose_movement_view(scene, movement, sprite, scale,
                                          presentation=entity_presentation,
@@ -3943,217 +3951,28 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Demo cast %s refused: %s'
                      % (tech, result.get('reason')))
 
-    def _ensure_skirmish(label):
-        # Build the shared battle state from the loaded save ONLY:
-        # pools from saved_cast, ammo family from the WORN ranged
-        # weapon (bow->arrows, crossbow->bolts, whoever wears it),
-        # ammo stacks via demo_hero_ammo. No demo substitution
-        # (explicit demo battle button is the only demo mode).
-        # Returns None after labeling the refusal.
-        from combat_sim import new_skirmish
-        sk = state.get('skirmish')
-        if sk is not None:
-            return sk
-        kwargs, refusal = skirmish_inputs(
-            state, movement=movement,
-            training=bool(state.get('skirmish_training')))
-        if kwargs is None:
-            label.configure(text=refusal)
-            return None
-        sk = new_skirmish(**kwargs)
-        state['skirmish'] = sk
-        return sk
-
-    def _skirmish_report(events):
-        # One line per resolver decision and approach: who moved or
-        # refused, from where to where, the AP before/after and why it
-        # stopped. Built only from recorded events, never a forecast.
-        lines = []
-        for ev in events:
-            if ev.get('via') == 'approach':
-                if ev.get('refused'):
-                    lines.append('%s approach vs %s refused: %s'
-                                 % (ev['src'], ev['tgt'], ev['refused']))
-                else:
-                    lines.append(
-                        '%s approached %s: %s->%s AP %s->%s stopped=%s '
-                        '(%s ticks)'
-                        % (ev['src'], ev['tgt'], tuple(ev['from']),
-                           tuple(ev['to']), ev.get('ap_before'),
-                           ev.get('ap_after'), ev.get('stopped'),
-                           ev.get('ticks')))
-            elif ev.get('via') == 'resolver':
-                lines.append('%s resolver vs %s: %s%s'
-                             % (ev['src'], ev['tgt'], ev.get('outcome'),
-                                (' (%s)' % ev['reason'])
-                                if ev.get('reason') else ''))
-        return lines
-
-    def _sync_skirmish_occupancy(sk):
-        # One current arrangement after every action: the hero cell is the
-        # executor's ACTUAL cell (it may have walked away from the saved
-        # start), the other participants' cells are the skirmish's executed
-        # positions. The executor's occupancy follows them; a failure is
-        # shown, never swallowed.
-        if movement is None or sk is None:
-            return
-        positions = sk['state'].setdefault('positions', {})
-        if not positions:
-            return
-        positions['hero'] = tuple(movement.current_cell)
-        try:
-            movement.sync_participants(positions)
-        except Exception as exc:
-            label = state.get('battle_label')
-            if label is not None:
-                label.configure(
-                    text='Skirmish occupancy sync error: %r' % (exc,))
-            raise
-
-    def _skirmish_finish(sk, events):
-        # Flash hero hits, mirror pools/LIFE into saved_cast, and
-        # label the shared state (round/turn/AP/ammo).
-        _sync_skirmish_occupancy(sk)
-        label = state.get('battle_label')
-        st = sk['state']
-        tick = 0
-        for ev in events:
-            if ev.get('src') == 'hero' and ev.get('hit') \
-                    and entity_presentation is not None:
-                tick += 250
-                try:
-                    entity_presentation.update(
-                        False, False, movement.heading, tick,
-                        action='ss_attack')
-                except Exception:
-                    pass
-        cast = state.get('saved_cast')
-        if cast is not None:
-            state['saved_cast'] = (
-                (st['life']['hero'], st['pools']['hero'][0],
-                 st['pools']['hero'][1]),) + tuple(cast[1:])
-        if label is None:
-            return
-        if not st['alive'].get('hero'):
-            label.configure(text='Skirmish over: hero down '
-                                 '(LIFE ilon %d)' % st['life']['ilon'])
-            return
-        if not st['alive'].get('ilon'):
-            label.configure(text='Skirmish over: Ilon down '
-                                 '(LIFE hero %d)' % st['life']['hero'])
-            return
-        refused = next((e.get('refused') for e in events
-                        if e.get('refused')), None)
-        ammo_left = sum(left for _uid, left in st['ammo']['hero'])
-        if refused is not None:
-            label.configure(
-                text=('Skirmish refused: %s (r%d %s turn: hero '
-                      'LIFE %d AP %d | Ilon LIFE %d)'
-                      % (refused, sk['round'], sk.get('current'),
-                         st['life']['hero'], st['pools']['hero'][1],
-                         st['life']['ilon'])))
-            return
-        report = _skirmish_report(events)
-        label.configure(
-            text=('Skirmish r%d turn=%s: hero LIFE %d EP %d AP %d '
-                  '| Ilon LIFE %d | ammo %d'
-                  % (sk['round'], sk.get('current'),
-                     st['life']['hero'], st['pools']['hero'][0],
-                     st['pools']['hero'][1], st['life']['ilon'],
-                     ammo_left))
-            + (('\n' + '\n'.join(report)) if report else ''))
+    def _skirmish_ui():
+        # The controller owns the displayed battle, its training mode and
+        # its readout (replay/skirmish_ui.py); these closures are exactly
+        # the callbacks registered on the buttons and the ground click.
+        from skirmish_ui import SkirmishUI
+        return SkirmishUI(
+            state, movement, label=state.get('battle_label'),
+            training_button=training_button,
+            refresh=lambda: refresh(request_focus=False),
+            presentation=entity_presentation)
 
     def run_skirmish_attack():
-        # PORT_ONLY skirmish ACTION (one hero action this turn,
-        # native C589 shape: repeated actions debit turn AP until
-        # the player passes with End turn). Fail-soft.
-        label = state.get('battle_label')
-        if label is None:
-            return
-        try:
-            from combat_sim import skirmish_action
-            sk = _ensure_skirmish(label)
-            if sk is None:
-                return
-            st = sk['state']
-            if not st['alive'].get('hero'):
-                label.configure(text='Skirmish over: hero down '
-                                     '(LIFE ilon %d)'
-                                 % st['life']['ilon'])
-                return
-            if not st['alive'].get('ilon'):
-                label.configure(text='Skirmish over: Ilon down '
-                                     '(LIFE hero %d)'
-                                 % st['life']['hero'])
-                return
-            try:
-                st.setdefault('positions', {})['hero'] = tuple(
-                    int(v) for v in movement.current_cell)
-            except Exception as exc:
-                label.configure(
-                    text='Skirmish hero position error: %r' % (exc,))
-                raise
-            _skirmish_finish(sk, skirmish_action(sk))
-        except Exception as exc:
-            label.configure(text='Skirmish attack error: %r' % (exc,))
-            raise
+        _skirmish_ui().attack()
 
     def run_skirmish_move(screen_x, screen_y):
-        # PORT_ONLY skirmish MOVE: one hero ground command for the
-        # turn through skirmish_move, sharing the viewer's executor
-        # (one position) and the skirmish AP/charge remainder. The
-        # turn-ownership gate lives in skirmish_move, not here or in
-        # GroundMovement. Fail-soft.
-        label = state.get('battle_label')
-        if label is None:
-            return
-        try:
-            import time
-            from combat_sim import skirmish_move
-            sk = _ensure_skirmish(label)
-            if sk is None:
-                return
-            world_x, world_y = movement.screen_to_world(screen_x, screen_y)
-            target = (world_x // 12, world_y // 9)
-            _skirmish_finish(sk, skirmish_move(
-                sk, target, int(time.monotonic() * 1000),
-                movement=movement))
-        except Exception as exc:
-            label.configure(text='Skirmish move error: %r' % (exc,))
-            raise
+        _skirmish_ui().move(screen_x, screen_y)
 
     def run_skirmish_end_turn():
-        # PORT_ONLY skirmish PASS (native Space): AI participants
-        # act once each, then the hero turn resumes next round
-        # with recomputed AP. Fail-soft.
-        label = state.get('battle_label')
-        if label is None:
-            return
-        try:
-            from combat_sim import skirmish_end_turn
-            sk = _ensure_skirmish(label)
-            if sk is None:
-                return
-            _skirmish_finish(sk, skirmish_end_turn(sk))
-        except Exception as exc:
-            label.configure(text='Skirmish end turn error: %r' % (exc,))
-            raise
+        _skirmish_ui().end_turn()
 
     def toggle_skirmish_training():
-        # Explicit opt-in for SKIRMISH_TRAINING's declared PORT_ONLY
-        # inputs. Dropping the current skirmish makes the next action
-        # rebuild it in the chosen mode; nothing is carried over.
-        state['skirmish_training'] = not state['skirmish_training']
-        state['skirmish'] = None
-        training_button.configure(
-            text='Training skirmish: %s' % (
-                'ON (PORT_ONLY)' if state['skirmish_training'] else 'off'))
-        label = state.get('battle_label')
-        if label is not None:
-            label.configure(text=(
-                SKIRMISH_TRAINING['label'] + ': declared training inputs, '
-                'save positions' if state['skirmish_training']
-                else 'Skirmish: ordinary saved inputs (training off)'))
+        _skirmish_ui().toggle_training()
 
     def open_quest_journal():
         if state['current_quests'] is None:
@@ -12860,6 +12679,13 @@ def main(argv=None):
             parser.error('--native-snapshot requires --play rl_5')
     explicit_save = None
     if args.save_file is not None:
+        if not args.play:
+            parser.error('--save-file requires --play')
+        if (args.resume_checkpoint is not None
+                or args.checkpoint_path is not None):
+            parser.error('--save-file conflicts with '
+                         '--checkpoint-path/--resume-checkpoint: one '
+                         'session source at a time')
         from save_reader import SavError as _SavError
         try:
             explicit_save = explicit_save_entries(args.save_file)
@@ -12946,7 +12772,8 @@ def main(argv=None):
                  persons_pak=persons,
                  checkpoint_path=args.checkpoint_path,
                  resume_checkpoint_path=args.resume_checkpoint,
-                 resume_checkpoint_payload=journey_payload)
+                 resume_checkpoint_payload=journey_payload,
+                 explicit_save=explicit_save)
         else:
             sdb = Pak(os.path.join(data, 'sdb.pak'))
             pages = _observed_kotar_pages(levels, sdb, level)
@@ -12957,7 +12784,8 @@ def main(argv=None):
                  checkpoint_path=args.checkpoint_path,
                  resume_checkpoint_path=args.resume_checkpoint,
                  resume_checkpoint_payload=journey_payload,
-                 native_snapshot_id=args.native_snapshot)
+                 native_snapshot_id=args.native_snapshot,
+                 explicit_save=explicit_save)
     elif args.smoke:
         pages = _observed_kotar_pages(
             levels, Pak(os.path.join(data, 'sdb.pak')), level)
