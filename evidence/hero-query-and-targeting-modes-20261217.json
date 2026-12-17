@@ -1,0 +1,37 @@
+{
+ "title": "The 'hero' query returns a group id of the same kind as actor+0x150c, not a registry key; targeting modes split into replay and synthetic",
+ "date": "2026-12-17",
+ "supersedes": "the index-type mismatch noted in evidence/ai-target-selection-cycle-20261217.json (hero query vs +0x150c): +0x150c is ASSIGNED from the same query",
+ "sources": "Server.dll full disassembly evidence/native-server-full-disassembly-20260916.txt: FUN_140162e4 (140162e4-140162fd), vtable 0x1408d958 slots read via tools/pe_map.py, 14007b74 (slot +0x2c), 14007334 (hash lookup), 14007ba0 (ctor), 1402ff11-1402ff24 (creation), 14018b68/1401e632 (hero literal), 1401e64b (store to +0x150c), FUN_14016998 (14016998-140169c7), FUN_140378e8; live runs/native-l13-diff-20261216/live-run43b-hate/runtime-observation.json",
+ "hero_query": {
+  "object": "[0x14089fc0] = a hash dictionary (vtable 0x1408d958) created at 1402ff11 with 8 -> 256 buckets (1 << arg at 14007bb6), stored 1402ff24",
+  "method": "slot +0x2c = 14007b74: calls 14007334(name) and on success writes record+4 to the out pointer and returns 1 (14007b82-14007b95); FUN_140162e4 zeroes the out first and ignores the flag",
+  "lookup": "14007334: hash(name) -> bucket this+0xc[index], walk chain comparing bytes, next at record+8; returns the record or null",
+  "return_values": "-1 only when the query is SKIPPED (+0xf28 == -1 and +0x654 == 0, 1401ab8d/1401ae76); a missing row leaves the zeroed out (0), indistinguishable from a stored 0 because the success flag is discarded",
+  "value_kind": "not a registry key by type: the same query result is stored at actor+0x150c (1401e632-1401e64b) and used as a matrix index. +0x150c is a group/owner id from this dictionary; the literal 'hero' only names the row looked up",
+  "fill": "the dictionary is filled outside the sites read here (no insert site identified yet) - boundary"
+ },
+ "matrix": {
+  "FUN_14016998": "2D table on [0x14089fc0]: width this+0x20, row pointers this+0x24; index a = first arg, b = second; UNSIGNED compare (jae) of both against width -> returns 2 when out of range (140169c0); in-range returns movsbl of row[a][b] (signed byte)",
+  "direction": "FUN_140378e8 pushes grid[arg1+0x150c][arg2+0x150c]; the picker calls grid[candidate+0x150c][hero_query]",
+  "separation": "this table is the target-admission relation (base >= 2 rejects); other relation-like checks (flags 0x14, +0x150, +0x5e0->0x244) are separate filters and are not merged into it"
+ },
+ "run43b_phase": "the lists were sampled at the end of the command sequence (after ground commands), not at a picker call: they are ONE frame's built list, not a proven picker input at a decision",
+ "table": [
+  {"actor_key": 1, "relation_index": "not sampled", "source_f0": 2, "applied_cell": "unknown (hero query value and grid not sampled)", "admission": "rejected by base >= 2 unless the cell is < 2", "score": "not reached", "choice": "none observed"},
+  {"actor_key": 2, "relation_index": "not sampled", "source_f0": 2, "applied_cell": "unknown", "admission": "same gate", "score": "not reached", "choice": "none observed"},
+  {"actor_key": 3, "relation_index": "not sampled", "source_f0": 2, "applied_cell": "unknown", "admission": "same gate", "score": "not reached", "choice": "none observed"},
+  {"actor_key": 1, "relation_index": 1, "source_f0": 0, "applied_cell": 0, "admission": "admitted", "score": 5, "choice": "port positive control (SYNTHETIC relations)", "kind": "synthetic"},
+  {"actor_key": 2, "relation_index": 2, "source_f0": 2, "applied_cell": 2, "admission": "rejected", "score": "not reached", "choice": "-", "kind": "synthetic"}
+ ],
+ "port": {
+  "modes": "install_targeting(mode='replay'|'synthetic'): replay requires a key for every participant (default the run43b registry keys hero 1, zem 2, ilon 3, never turn order) and either explicit entries or positions + relations + grid; missing inputs give status missing-input and NO attack (refuse_missing); synthetic keeps zero defaults and turn-order keys and is labelled",
+  "f3": "passed through explicit entries only; never fabricated in replay mode",
+  "negative_control": "run43b entries [1,1,13,2], [2,1,9,2] in replay mode: both rejected by the base gate, no attack event, RNG unchanged, AP 40 unchanged",
+  "positive_control": "SYNTHETIC relation grid {(2,1):0, (2,2):2}: hero admitted (score 5), zem rejected; no live relation source was observed"
+ },
+ "tests": "tests/test_combat_sim.py 75 OK (ReplayTargetingTest: keys independent of turn order, missing inputs refuse, relations feed the grid, run43b negative control, synthetic positive control)",
+ "repro": "python tests/test_combat_sim.py",
+ "first_gap": "one in-process sample linking, for one actor: the built list, +0xf28, +0x654, +0x150c per actor, +0x6d4/+0x6d8, the hero query value when it runs, the matrix cells and the FUN_1401ab74 return (no-call vs null return)",
+ "status": "PARTIAL: query semantics, return-value distinctions, matrix bounds and port modes established; the picker return for a live state and the dictionary fill sites are not yet observed"
+}

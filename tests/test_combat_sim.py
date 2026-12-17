@@ -1177,5 +1177,77 @@ class TargetAdmissionTest(unittest.TestCase):
         self.assertFalse([e for e in events if e.get('src') == 'ilon'])
 
 
+class ReplayTargetingTest(unittest.TestCase):
+    """Faithful-mode targeting: real keys, no invented zeros."""
+
+    def test_replay_keys_do_not_follow_turn_order(self):
+        pos = {'ilon': (10, 10), 'hero': (10, 12), 'zem': (14, 10)}
+        rel = {'hero': 1, 'zem': 2, 'ilon': 2}
+        grid = lambda x, y: 0
+        a = new_skirmish(include_zem=True,
+                         turn_order=('ilon', 'hero', 'zem'), current='ilon',
+                         positions=pos)
+        b = new_skirmish(include_zem=True,
+                         turn_order=('hero', 'zem', 'ilon'), current='hero',
+                         positions=pos)
+        ka = install_targeting(a, 'ilon', mode='replay', relations=rel,
+                               relation_grid=grid)['build']()
+        kb = install_targeting(b, 'ilon', mode='replay', relations=rel,
+                               relation_grid=grid)['build']()
+        self.assertEqual([(e.key, e.f2) for e in ka],
+                         [(e.key, e.f2) for e in kb])
+        self.assertEqual([e.key for e in ka], [1, 2])  # hero, zem
+
+    def test_replay_missing_inputs_refuse_instead_of_zero_filling(self):
+        sk = new_skirmish(include_zem=True,
+                          turn_order=('ilon', 'hero', 'zem'), current='ilon')
+        # no positions, no relations: the build reports missing
+        install_targeting(sk, 'ilon', mode='replay')
+        events = skirmish_start(sk)
+        self.assertFalse([e for e in events if e.get('src') == 'ilon'])
+        self.assertEqual(sk['current'], 'hero')
+
+    def test_replay_relations_feed_the_grid(self):
+        sk = new_skirmish(include_zem=True,
+                          turn_order=('ilon', 'hero', 'zem'), current='ilon',
+                          positions={'ilon': (10, 10), 'hero': (10, 12),
+                                      'zem': (10, 12)})
+        grid = {(2, 1): 0, (2, 2): 2}
+        install_targeting(sk, 'ilon', mode='replay',
+                          relations={'hero': 1, 'zem': 2, 'ilon': 2},
+                          relation_grid=lambda x, y: grid[(x, y)])
+        events = skirmish_start(sk)
+        self.assertEqual(events[0]['src'], 'ilon')
+        self.assertEqual(events[0]['tgt'], 'hero')
+
+    def test_run43b_entries_are_all_rejected_by_the_base_gate(self):
+        # live-run43b: actor 3 (ilon) entries [key, f3, dist, f0] =
+        # [1,1,13,2] and [2,1,9,2]; actor 2 identical f0 = 2.
+        sk = new_skirmish(include_zem=True,
+                          turn_order=('ilon', 'hero', 'zem'), current='ilon',
+                          pools={'ilon': [0, 40]}, weapon_cost={'ilon': 15})
+        st = sk['state']
+        rng_before = sk['rng'].getstate()
+        install_targeting(sk, 'ilon', mode='replay', entries=[
+            HateEntry(1, f3=1, f2=13, f0=2), HateEntry(2, f3=1, f2=9, f0=2)])
+        events = skirmish_start(sk)
+        self.assertFalse([e for e in events if e.get('src') == 'ilon'])
+        self.assertEqual(sk['rng'].getstate(), rng_before)
+        self.assertEqual(st['pools']['ilon'][1], 40)
+
+    def test_distinguishing_relations_admit_a_candidate(self):
+        # synthetic relation grid (no live source): one cell < 2 admits
+        sk = new_skirmish(include_zem=True,
+                          turn_order=('ilon', 'hero', 'zem'), current='ilon',
+                          positions={'ilon': (10, 10), 'hero': (10, 12),
+                                      'zem': (10, 12)})
+        install_targeting(sk, 'ilon', mode='replay',
+                          relations={'hero': 1, 'zem': 2, 'ilon': 2},
+                          relation_grid=lambda x, y: {(2, 1): 0, (2, 2): 2}[(x, y)])
+        events = skirmish_start(sk)
+        self.assertEqual(events[0]['src'], 'ilon')
+        self.assertEqual(events[0]['tgt'], 'hero')
+
+
 if __name__ == '__main__':
     unittest.main()

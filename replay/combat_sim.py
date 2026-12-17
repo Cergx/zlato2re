@@ -687,40 +687,59 @@ def _ai_target(sk, actor, role_default):
                               spec.get('context') or TargetContext(),
                               spec.get('resolve'))
     if selection.status == 'missing-input':
+        if spec.get('refuse_missing'):
+            return None, selection  # truthful source missing: no attack
         return role_default, selection
     if selection.status == 'chosen':
         return selection.chosen.actor, selection
     return None, selection
 
 
-def install_targeting(sk, actor, *, keys=None, relations=None,
-                      relation_grid=None, context=None):
-    """Install the standard candidate source for one AI actor.
+_REPLAY_KEYS = {'hero': 1, 'zem': 2, 'ilon': 3}  # run43b registry keys
+
+
+def install_targeting(sk, actor, *, mode='synthetic', keys=None, relations=None,
+                      relation_grid=None, context=None, entries=None):
+    """Install a candidate source for one AI actor.
 
     The list is rebuilt at every decision (the native builder
-    FUN_14037048 runs per frame), from the live skirmish state:
-      - every participant of turn_order except the actor itself
-        (native self-exclusion at 1403713a);
-      - a candidate resolves only while alive, with field_14fc = the
-        CURRENT LIFE, so a dead or vanished actor drops out on the next
-        decision and the picker re-decides;
-      - f2 = trunc(sqrt(dx^2+dy^2)) when positions are modelled, else 0
-        (missing input, not a fake distance);
-      - f0 = relation_grid[relations[actor]][relations[cand]] when both
-        a confirmed relation map and its grid are supplied, else 0;
-      - field_150c = the candidate's relation id, else 0.
-    Missing inputs stay explicit: keys default to turn_order indexes
-    (1..n), positions come from st['positions'], and the context
-    (actor+0x6d4/+0x6d8 keys, the hero key and its grid) is never
-    guessed - pass TargetContext explicitly. Returns the installed
-    spec; sk['targeting'] is created on demand, so scenarios that never
-    call this keep the role-default behavior.
+    FUN_14037048 runs per frame). Two explicit modes:
+
+    mode='replay' - faithful fields only, never invented zeros:
+      requires a key for every participant (default: the run43b registry
+      keys hero 1, zem 2, ilon 3 - NOT turn order, so initiative cannot
+      rename an actor) and, for every entry, either explicit entries or
+      live positions for all participants plus relations and their grid.
+      Missing inputs make the decision missing (status 'missing-input',
+      no attack), not a zero-filled list. field_14fc = current LIFE and
+      resolve drops a dead actor, so the picker re-decides.
+    mode='synthetic' - an explicit fixture: keys default to turn order,
+      positions/relations default to zero and f3 passes through the
+      given entries. It is labelled synthetic in the spec.
+
+    f3 is never fabricated in replay mode: pass entries with f3=1 if a
+    state carries it (the builder's case-0 branch is not modelled).
+    Returns the installed spec; sk['targeting'] is created on demand, so
+    scenarios that never call this keep the role-default behavior.
     """
+    if mode not in ('replay', 'synthetic'):
+        raise ValueError('mode must be replay or synthetic')
     st = sk['state']
     order = tuple(sk.get('turn_order') or ())
-    key_of = dict(keys or {})
-    for index, name in enumerate(order, 1):
-        key_of.setdefault(name, index)
+    if mode == 'replay':
+        key_of = dict(_REPLAY_KEYS)
+        key_of.update(keys or {})
+        if any(name not in key_of for name in order):
+            raise ValueError('replay mode needs a key for every participant')
+        missing = [name for name in order if key_of[name] is None]
+        if missing:
+            raise ValueError('unkeyed participants: %r' % (missing,))
+        if len({key_of[name] for name in order}) != len(order):
+            raise ValueError('duplicate actor keys')
+    else:
+        key_of = dict(keys or {})
+        for index, name in enumerate(order, 1):
+            key_of.setdefault(name, index)
     name_of = {key: name for name, key in key_of.items()}
     relations = dict(relations or {})
 
@@ -734,8 +753,15 @@ def install_targeting(sk, actor, *, keys=None, relations=None,
                             field_150c=relations.get(name, 0))
 
     def build():
+        if entries is not None:
+            return list(entries)
         positions = st.get('positions') or {}
-        entries = []
+        if mode == 'replay':
+            if any(name not in positions for name in order):
+                return None  # missing positions: no invented distances
+            if relation_grid is None or not relations:
+                return None  # missing relations: no invented f0
+        rows = []
         for name in order:
             if name == actor or resolve(key_of[name]) is None:
                 continue
@@ -748,10 +774,11 @@ def install_targeting(sk, actor, *, keys=None, relations=None,
             if relation_grid is not None and relations:
                 f0 = relation_grid(relations.get(actor, 0),
                                    relations.get(name, 0))
-            entries.append(HateEntry(key_of[name], f2=dist, f0=f0))
-        return entries
+            rows.append(HateEntry(key_of[name], f2=dist, f0=f0))
+        return rows
 
-    spec = {'build': build, 'resolve': resolve,
+    spec = {'build': build, 'resolve': resolve, 'mode': mode,
+            'refuse_missing': mode == 'replay',
             'context': context or TargetContext()}
     sk.setdefault('targeting', {})[actor] = spec
     return spec
