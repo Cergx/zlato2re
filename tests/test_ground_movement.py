@@ -2,6 +2,7 @@
 import json
 import math
 import os
+import struct
 import sys
 import unittest
 
@@ -1184,12 +1185,12 @@ class TestMoveApBudget(unittest.TestCase):
             if now_ms and not world.moving and not world.turning:
                 return now_ms
 
-    def test_combat_executor_charges_rounded_speed_two_ticks_per_cell(self):
+    def test_combat_executor_charges_the_truncated_speed_two_ticks_per_cell(self):
         # Port executor on the supported RL_5 scenario. The charge per
-        # published tick is ROUND(|velocity|) (native +0x618 = ROUND(+0x158));
+        # published tick is trunc(f32(|velocity|)) (native +0x618);
         # a cardinal cell is two ticks, the drain keeps acc & 7. The scenario
-        # profile step is 5.833 horizontal, so the charge is 6 here; the
-        # native combat session read 5.
+        # profile step is 5.833 horizontal: the native charge is
+        # trunc(f32(5.833)) = 5, which is what the native combat session read.
         world = GroundMovement()
         world.combat = CombatMoveState(ap=38, max_ap=38)
         self.assertTrue(world.command_screen(
@@ -1202,8 +1203,8 @@ class TestMoveApBudget(unittest.TestCase):
             if current != previous:
                 events.append(current)
                 previous = current
-        self.assertEqual(events, [(38, 6), (37, 4), (36, 2), (35, 0),
-                                  (35, 6), (34, 4), (33, 2), (32, 0)])
+        self.assertEqual(events, [(38, 5), (37, 2), (37, 7), (36, 4),
+                                  (35, 1), (35, 6), (34, 3), (33, 0)])
         self.assertEqual(world.current_cell, (69, 81))
 
     def test_combat_remainder_carries_into_the_next_command(self):
@@ -1211,7 +1212,7 @@ class TestMoveApBudget(unittest.TestCase):
         world.combat = CombatMoveState(ap=38, max_ap=38)
         self.assertTrue(world.command_screen(718, 448, 0))  # diagonal to (74,82)
         self._run(world)
-        self.assertEqual((world.combat.ap, world.combat.accumulator), (36, 2))
+        self.assertEqual((world.combat.ap, world.combat.accumulator), (37, 7))
         self.assertTrue(world.command_screen(694, 430, 0))  # diagonal back to (72,80)
         previous = (world.combat.ap, world.combat.accumulator)
         first = None
@@ -1222,7 +1223,7 @@ class TestMoveApBudget(unittest.TestCase):
                 first = current
                 break
             previous = current
-        self.assertEqual(first, (35, 0))  # 2 + 6 = 8 -> one debit, remainder 0
+        self.assertEqual(first, (36, 4))  # 7 + 5 = 12 -> one debit, remainder 4
 
     def test_combat_ap_exhaustion_ends_turn_and_route_is_not_resumed(self):
         world = GroundMovement()
@@ -1447,7 +1448,9 @@ class TestParticipantWalker(unittest.TestCase):
                 idle_tick_ms=53, ap=20, max_ap=20)
             walker.accumulator = accumulator
             walker.command([(63, 79), (63, 79)], 0)
-            cost = round(math.hypot(*walker.velocity))
+            length = struct.unpack(
+                'f', struct.pack('f', math.hypot(*walker.velocity)))[0]
+            cost = int(length)
             walker.advance(walker.tick_ms + 1)
             return cost, walker.ap, walker.accumulator
 
@@ -1457,6 +1460,105 @@ class TestParticipantWalker(unittest.TestCase):
                          (4 + cost) // 8 - cost // 8)
         self.assertEqual(carried_acc, (4 + cost) % 8)
         self.assertEqual(fresh_acc, cost % 8)
+
+
+class TestNativeMoveCost(unittest.TestCase):
+    """The per-tick charge is the native arithmetic, not rounding.
+
+    1401ff10-1401ff16 (FUN_1401fef8): the length is sqrt(vx^2+vy^2) in
+    x87 and is STORED as binary32 at +0x158. 14020773-1402079b
+    (FUN_14020444): the stored f32 is converted with RC=truncate
+    (fldcw 0xc00, fistpll) and written to +0x618, which the tick adds to
+    the accumulator (+0x614). So the port must truncate the
+    binary32-rounded length; round-half-away differs whenever the
+    fractional part is >= 0.5.
+    """
+
+    def test_horizontal_step_truncates(self):
+        # The hero's own horizontal walk speed: round gives 6, the
+        # native instruction sequence gives 5.
+        from ground_movement import native_move_cost
+        self.assertEqual(native_move_cost((5.833333492279053, 0.0)), 5)
+
+    def test_axis_integer_velocities(self):
+        from ground_movement import native_move_cost
+        self.assertEqual(native_move_cost((6.0, 0.0)), 6)
+        self.assertEqual(native_move_cost((0.0, 4.0)), 4)
+        self.assertEqual(native_move_cost((0.0, 0.0)), 0)
+
+    def test_diagonal_fractional_values(self):
+        from ground_movement import native_move_cost
+        # 45-degree syntheses of the two measured profiles: the (4,3)
+        # profile gives 3.49999994 -> f32 3.5 -> 3, the (6,4) profile
+        # gives 4.99999991 -> f32 5.0 -> 5.
+        self.assertEqual(native_move_cost((2.47487377, 2.47487377)), 3)
+        self.assertEqual(native_move_cost((3.53553388, 3.53553388)), 5)
+
+    def test_integer_boundary_after_the_binary32_store(self):
+        # vx is the largest f32 below 3: the double hypot is 4.99999986
+        # (trunc 4) but the native stores it as f32 first, and 5.0f
+        # truncates to 5. A port that truncates the double disagrees.
+        from ground_movement import native_move_cost
+        vx = struct.unpack('f', struct.pack('I', 0x403FFFFF))[0]
+        self.assertLess(math.hypot(vx, 4.0), 5.0)
+        self.assertEqual(native_move_cost((vx, 4.0)), 5)
+
+    def test_one_walker_tick_charges_the_truncated_cost(self):
+        walker = ParticipantWalker.at_cell(
+            3, (73, 81), profile_xy_step=(5.833333492279053, 5.0),
+            walk_tick_ms=53, idle_tick_ms=53, ap=20, max_ap=20)
+        walker.command([(63, 81)], 0)   # horizontal: dy == 0
+        walker.advance(walker.tick_ms + 1)
+        self.assertEqual(math.hypot(*walker.velocity), 5.833333492279053)
+        self.assertEqual(walker.accumulator, 5)
+
+    def test_walker_sequence_debits_and_carries_the_remainder(self):
+        walker = ParticipantWalker.at_cell(
+            3, (73, 81), profile_xy_step=(5.833333492279053, 5.0),
+            walk_tick_ms=53, idle_tick_ms=53, ap=20, max_ap=20)
+        walker.command([(63, 81)], 0)
+        trail = []
+        now = 0
+        for _ in range(3):
+            now += walker.tick_ms + 1
+            walker.advance(now)
+            trail.append((walker.ap, walker.accumulator))
+        # costs 5,5,5: accumulators 5,10,7 -> debits 0,1,0
+        self.assertEqual(trail, [(20, 5), (19, 2), (19, 7)])
+
+    def test_trajectory_is_independent_of_the_ap_when_sufficient(self):
+        def cells(ap):
+            walker = ParticipantWalker.at_cell(
+                3, (73, 81), profile_xy_step=(6.0, 4.0), walk_tick_ms=53,
+                idle_tick_ms=53, ap=ap, max_ap=ap)
+            walker.command([(63, 79), (63, 79)], 0)
+            out = [tuple(walker.cell)]
+            now = 0
+            for _ in range(5000):
+                now += walker.tick_ms + 1
+                walker.advance(now)
+                if tuple(walker.cell) != out[-1]:
+                    out.append(tuple(walker.cell))
+                if not walker.moving:
+                    break
+            return out, walker.steps
+        rich, rich_steps = cells(1_000_000)
+        # The exact minimum AP for this route: the total native cost
+        # (trunc(f32(length)) per tick) debits cost // 8.
+        walker = ParticipantWalker.at_cell(
+            3, (73, 81), profile_xy_step=(6.0, 4.0), walk_tick_ms=53,
+            idle_tick_ms=53, ap=1_000_000, max_ap=1_000_000)
+        walker.command([(63, 79), (63, 79)], 0)
+        from ground_movement import native_move_cost
+        total = 0
+        now = 0
+        while walker.moving:
+            now += walker.tick_ms + 1
+            walker.advance(now)
+            total += native_move_cost(walker.velocity)
+        tight, tight_steps = cells(total // 8)
+        self.assertEqual(tight, rich)
+        self.assertEqual(tight_steps, rich_steps)
 
 
 if __name__ == '__main__':

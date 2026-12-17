@@ -15,9 +15,28 @@ CELL_SIZE = (12, 9)
 REACH_UNIT = 8
 
 
-def _round_half_away(value):
-    """1400619C: nearest integer, halves away from zero."""
-    return int(math.floor(value + 0.5) if value >= 0 else math.ceil(value - 0.5))
+
+def native_move_cost(velocity):
+    """The per-tick movement cost (+0x618), with the native arithmetic.
+
+    1401ff10-1401ff16 (FUN_1401fef8) computes sqrt(vx^2+vy^2) in x87 and
+    STORES it as binary32 at +0x158. 14020773-1402079b (FUN_14020444)
+    reloads that f32, sets RC=truncate (fldcw 0xc00) and converts with
+    fistpll into +0x618; the tick adds +0x618 to the accumulator
+    (+0x614, 14020301). So: round the length to binary32 first, then
+    truncate toward zero. Rounding the double instead differs whenever
+    the fractional part is >= 0.5 or the f32 store crosses an integer.
+    The x87 chain is 80-bit; the port's double hypot is the closest
+    double approximation, and the f32 store it then rounds is exact for
+    every case the tests pin.
+    The +0x618 store is itself gated by the world query at 1402076f
+    (DAT_14088dc4 vtable+0x14): when it returns 0 the store is
+    skipped and the tick charges the STALE +0x618. That mode is not
+    modeled here - offline its trigger is unknown (boundary).
+    """
+    length = _float32(math.hypot(*velocity))
+    return int(length)   # fistpll with RC=truncate; length >= 0
+
 
 
 def reach_limit(ap, budgeted=True):
@@ -45,8 +64,9 @@ def reach_status(route_length, ap, budgeted=True):
 class CombatMoveState:
     """Hero combat-turn AP state carried across movement commands.
 
-    Charge: one +5-style event per executed movement tick (+0x614 += +0x618,
-    +0x618 = ROUND(speed magnitude)). Drain (FUN_1401b66c): AP -= acc >> 3 with
+    Charge: one event per executed movement tick (+0x614 += +0x618,
+    +0x618 = trunc(f32(speed magnitude)), native_move_cost). Drain
+    (FUN_1401b66c): AP -= acc >> 3 with
     the low three bits carried, only while the turn is active. AP 0 ends the
     turn: the route is dropped and the target becomes the current cell
     (FUN_14017298). ``reach`` records the command-time readout only.
@@ -442,15 +462,16 @@ class GroundMovement:
     def _charge_combat(self):
         """One executed movement tick: charge, drain, and end the turn at AP 0.
 
-        The charge (+0x614 += rounded speed) is NOT gated by the turn gate
-        (world+0x605c): live-run37 shows acc_614 growing 6 -> 255 while the
-        gate is 0 and AP stays 27 (Zemfira walking after the turn cycle).
-        Only the drain and the AP-0 turn end are gated.
+        The charge (+0x614 += +0x618, the truncated stored speed) is NOT
+        gated by the turn gate (world+0x605c): live-run37 shows acc_614
+        growing 6 -> 255 while the gate is 0 and AP stays 27 (Zemfira
+        walking after the turn cycle). Only the drain and the AP-0 turn end
+        are gated.
         """
         combat = self.combat
         if combat is None:
             return
-        combat.accumulator += _round_half_away(math.hypot(*self.velocity))
+        combat.accumulator += native_move_cost(self.velocity)
         if not combat.turn_active:
             return
         combat.ap, combat.accumulator, _debit = drain_ap(
@@ -736,7 +757,7 @@ class ParticipantWalker:
 
     def _publish_step(self):
         self.float_world = self.next_world
-        self.accumulator += _round_half_away(math.hypot(*self.velocity))
+        self.accumulator += native_move_cost(self.velocity)
         self.ap, self.accumulator, _debit = drain_ap(self.ap, self.accumulator)
         self.steps += 1
         self.command_steps += 1

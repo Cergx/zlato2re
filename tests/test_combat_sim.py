@@ -590,7 +590,7 @@ class SkirmishMovementTest(unittest.TestCase):
         for now_ms in range(0, 8000, 16):
             world.advance(now_ms)
         self.assertEqual(world.current_cell, (74, 82))
-        self.assertEqual((world.combat.ap, world.combat.accumulator), (0, 4))
+        self.assertEqual((world.combat.ap, world.combat.accumulator), (0, 2))
         self.assertFalse(world.combat.turn_active)
         self.assertEqual(world.combat.stopped, 'ap-exhausted')
         self.assertTrue(world.command_screen(694, 430, 8000))
@@ -598,7 +598,45 @@ class SkirmishMovementTest(unittest.TestCase):
             world.advance(now_ms)
         self.assertEqual(world.current_cell, (72, 80))
         self.assertEqual(world.combat.ap, 0)          # no drain while the gate is off
-        self.assertEqual(world.combat.accumulator, 34)  # charge is not gated
+        self.assertEqual(world.combat.accumulator, 27)  # charge is not gated
+
+    def test_charge_truncates_the_binary32_length(self):
+        # 1401ff16 stores sqrt(vx^2+vy^2) as f32 at +0x158;
+        # 14020773-1402079b truncates it (fldcw 0xc00, fistpll) into
+        # +0x618; the tick adds it to +0x614. Horizontal hero walk speed
+        # 5.83333349 -> 5 (round-half-away would give 6).
+        from ground_movement import CombatMoveState, GroundMovement
+        world = GroundMovement()
+        world.combat = CombatMoveState(ap=38, max_ap=38)
+        world.velocity = (5.833333492279053, 0.0)
+        world._charge_combat()
+        self.assertEqual(world.combat.accumulator, 5)
+        self.assertEqual(world.combat.ap, 38)
+
+    def test_charge_sequence_debits_and_carries_the_remainder(self):
+        from ground_movement import CombatMoveState, GroundMovement
+        world = GroundMovement()
+        world.combat = CombatMoveState(ap=38, max_ap=38)
+        world.velocity = (5.833333492279053, 0.0)
+        trail = []
+        for _ in range(3):
+            world._charge_combat()
+            trail.append((world.combat.ap, world.combat.accumulator))
+        # costs 5,5,5: accumulators 5,10,7 -> debits 0,1,0
+        self.assertEqual(trail, [(38, 5), (37, 2), (37, 7)])
+
+    def test_charge_continues_while_the_turn_gate_is_off(self):
+        # live-run37: +0x614 grows while the turn gate holds AP; only
+        # the drain is gated. The arithmetic is still the native one.
+        from ground_movement import CombatMoveState, GroundMovement
+        world = GroundMovement()
+        world.combat = CombatMoveState(ap=27, max_ap=38, turn_active=False)
+        world.velocity = (5.833333492279053, 0.0)
+        for _ in range(3):
+            world._charge_combat()
+        self.assertEqual(world.combat.ap, 27)
+        self.assertEqual(world.combat.accumulator, 15)
+
 
     def test_one_battle_shares_position_ap_and_remainder(self):
         # End-to-end through the public commands: move, act, move on the
@@ -609,16 +647,16 @@ class SkirmishMovementTest(unittest.TestCase):
         self.assertEqual(moved[0]['move'], 'executed')
         self.assertEqual(moved[0]['cell'], (74, 82))
         self.assertEqual(st['positions']['hero'], (74, 82))
-        self.assertEqual(st['pools']['hero'][1], 36)  # 3 ticks x 6 -> 2 debits
-        self.assertEqual(moved[0]['acc_after'], 2)
+        self.assertEqual(st['pools']['hero'][1], 37)  # 3 ticks x 5 -> 1 debit
+        self.assertEqual(moved[0]['acc_after'], 7)
         acted = skirmish_action(sk)
         self.assertEqual(acted[0]['ap_cost'], 12)
-        self.assertEqual(st['pools']['hero'][1], 24)
+        self.assertEqual(st['pools']['hero'][1], 25)
         self.assertEqual(st['ammo']['hero'], [[919, 49], [920, 50]])
         moved2 = skirmish_move(sk, (73, 81), 20000)
         self.assertEqual(moved2[0]['cell'], (73, 81))
-        self.assertEqual(st['pools']['hero'][1], 22)
-        self.assertEqual(moved2[0]['acc_after'], 4)  # remainder carried
+        self.assertEqual(st['pools']['hero'][1], 23)
+        self.assertEqual(moved2[0]['acc_after'], 6)  # remainder carried
         skirmish_end_turn(sk)
         self.assertEqual(sk['round'], 2)
         self.assertEqual(sk['current'], 'hero')
@@ -630,9 +668,9 @@ class SkirmishMovementTest(unittest.TestCase):
         self.assertEqual(sk['movement'].controlled.float_world, pose)
 
     def test_exhaustion_transitions_the_turn_exactly_once(self):
-        # AP 2 with turn_ap 38: the move drains to 0, the cycle runs once
+        # AP 1 with turn_ap 38: the move drains to 0, the cycle runs once
         # and begin_turn is the only place AP is restored.
-        sk = self._skirmish(hero_pools=(50, 2), turn_ap={'hero': 38})
+        sk = self._skirmish(hero_pools=(50, 1), turn_ap={'hero': 38})
         st = sk['state']
         seen = []
         import replay.combat_sim as combat_sim
@@ -796,8 +834,8 @@ class SkirmishMovementTest(unittest.TestCase):
         self.assertFalse(sk['state']['alive']['hero'])
 
     def test_action_affordable_before_move_refuses_after(self):
-        # AP 13 admits the 12-cost shot; a 2-cell move drains below it.
-        sk = self._skirmish(hero_pools=(50, 13), turn_ap={'hero': 38})
+        # AP 12 admits the 12-cost shot; a 2-cell move drains below it.
+        sk = self._skirmish(hero_pools=(50, 12), turn_ap={'hero': 38})
         st = sk['state']
         moved = skirmish_move(sk, (72, 80), 0)
         self.assertLess(st['pools']['hero'][1], 12)
@@ -1711,10 +1749,10 @@ class ResolverOrdinaryLoopTest(unittest.TestCase):
         self.assertGreater(approach['ticks'], 0)
         self.assertEqual(approach['stopped'], 'in-range')
         self.assertEqual(sk['state']['positions']['ilon'], approach['to'])
-        # The next decision read the walked AP (15), not a begin_turn reset
+        # The next decision read the walked AP (16), not a begin_turn reset
         # to turn_ap 20: the turn was not restarted.
-        self.assertEqual(approach['ap_after'], 15)
-        self.assertEqual(events[2]['ap'], 15)
+        self.assertEqual(approach['ap_after'], 16)
+        self.assertEqual(events[2]['ap'], 16)
         self.assertEqual(sk['state']['pools']['ilon'], [0, 0])
         # Old and new position in the isolated occupancy: the footprint moved.
         view = self.world.isolated_view(
