@@ -28,7 +28,7 @@
   "commits": {
     "branch": "ai/headcheck-54c3eef (isolated worktree from 54c3eefb2a)",
     "721d0ce2f": "minimal per-participant approach config so the profile tests pass from the pinned commit",
-    "45d19238": "the native truncated move cost at both cost points + discriminating tests",
+    "84685ab47": "the native truncated move cost at both cost points + discriminating tests",
     "main_branch_status": "agent-runtime-harness at 54c3eefb2a still lacks both changes; its worktree carries an unclaimed replay/combat_sim.py diff (+33 -5, _approach_config and its call sites) that is left untouched. The 5 KeyError('profile_xy_step') errors reproduce in a clean checkout of 54c3eefb2a."
   },
   "boundaries": [
