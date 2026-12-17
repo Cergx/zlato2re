@@ -188,7 +188,8 @@
   "metric_check": "P1 confirmed: every aligned stack_3c equals the trunc value (13, 7, 7); 7.875 at the second decision is the discriminating sample (ROUND would be 8)",
   "range_gate_check": "P5 confirmed: at dist 13 > range+3 = 10 with 0x678 & 0x20 clear the resolver still picked (14019d24) - the pick is not range-gated for unflagged actors; 1401a11b stayed unhit",
   "approach": "P3/P4 partially confirmed: the move branch 14019fe9 fired once and the actor approached 4+4 cells; execute 1401d598 never fired (the weapon cost exceeded AP in every observed decision)",
-  "name_binding": "ids 3/2 at +4 and 150c 21/219 read from the same process; the tribe table entry 102 is (aux 21, L2_Ghost) and 93 is (aux 219, L2_zemfira), hero aux 0 never appeared - names bound by +0x150c per process, not by pointer identity"
+  "name_binding": "ids 3/2 at +4 and 150c 21/219 read from the same process; the tribe table entry 102 is (aux 21, L2_Ghost) and 93 is (aux 219, L2_zemfira), hero aux 0 never appeared - names bound by +0x150c per process, not by pointer identity",
+  "search_reuse": "the successful search at (43,88) (D1/D2, path 16 derived from ESI 12) does NOT prove a search result at the new start position: after the approach the actor stood at (47,92) with dist 7 = range 7, and the tail only searches when dist > range (14019f55), so no second search ran in D or E - the next decisions went straight to the in-range tail. A second path result from a moved start remains unobserved"
  },
  "run_e_20261217": {
   "file": "runs/ai-turn-relations-20261217/hwbp-run-e.json",
@@ -213,33 +214,63 @@
   "end_turn_14019ff8_predecessors": "14019fe3 (tail), 1401a03a (cell query -1 after fallbacks), 1401a09b-1401a0ab (flagged cost > AP); the cast-exhausted store is a separate 1401a147",
   "one_price_enough": "for the tail route one ap_cost explains the end turn; it does not exclude the invalid-cell route - the minimal missing signal is the FUN_14021754 cell result (or the ap_cost itself from FUN_1400a014)"
  },
- "status": "PARTIAL: pairs, exit map, metric trace, replay, out-of-reach approach and run F costs are recorded; the weapon cost at ESI=12, the AP charge attribution to the mover, and the execute exit 1401d598 remain unobserved",
- "tests": "tests/test_ai_arm.py 45 OK (recorded-input resolver regression; resolver_range_distance truncation and the (8,2) trunc-vs-round tail flip), tests/test_combat_sim.py 78 OK",
+ "status": "PARTIAL: pairs, exit map, metric trace, replay, out-of-reach approach and run F costs are recorded, and the F interval is bounded (at least one cast proven, no AP split); the weapon cost at ESI=12, the AP charge attribution to the mover, and the execute exit 1401d598 remain unobserved",
+ "tests": "tests/test_ai_arm.py 49 OK (recorded-input resolver regression; resolver_range_distance truncation and the (8,2) trunc-vs-round tail flip; run F interval fixture: mask-before-store, tail outcomes, no single-action cost), tests/test_combat_sim.py OK",
  "repro": "python tests/test_ai_arm.py",
- "first_gap": "the per-decision split of the executor AP charge (only the next decision AP shows it) and the weapon cost at a non-zero move cost: 15 was read at ESI=0",
+ "first_gap": "the per-decision split of the AP charge (only the next decision AP shows it) and the executor effect behind FUN_1401d598 (+0x5f4 gate); no run can fill the old trace's gaps",
  "artifacts": "runs/ai-turn-relations-20261217/",
  "run_f_20261217": {
   "method": "probe attached BEFORE input (zero hits otherwise); points 14019d24,14019f5d,14019fa5,14019fee; input LEFT,Space,Space via game_window",
   "hits": [
-   "14019d24 hero id3 (47,92) AP10 +0xf54=64(old) EAX=64 masks[64,256] range7 target id2 (53,97) dist7",
-   "14019fa5 hero: EAX=15 (weapon cost READ) ESI=0 (in-range zeroing) AP10 -> 15 > 10 -> end turn",
-   "14019d24 NPC id2 (53,97) AP27 +0xf54=64 EAX=64 masks[64] range5 target id3 (47,92) dist7",
-   "14019f5d NPC: EAX=8 (path cost READ) EDX=5 (range) ESI=7 (dist)",
-   "14019fa5 NPC: EAX=10 (weapon cost) ESI=5 (move = TRUNC(8-2.5); ROUND would be 6) AP27 -> 15 <= 27 -> execute",
-   "14019d24 NPC later: (51,96) AP8 (27 -> 8, 19 spent by the executor while the resolver predicted 15)"
+   "14019d24 id3 (group 21) (47,92) AP10 +0xf54=64(old) EAX=64 masks[64,256] range7 target id2 (53,97) dist7",
+   "14019fa5 id3: EAX=15 (weapon cost READ at ESI=0) ESI=0 (in-range zeroing) AP10 -> 15 > 10 -> end turn",
+   "14019d24 id2 (group 219) (53,97) AP27 EP2 LIFE46 +0xf54=64 EAX=64 masks[64] range5 target id3 (47,92) dist7",
+   "14019f5d id2: EAX=8 (path cost READ) EDX=5 (range) ESI=7 (dist)",
+   "14019fa5 id2: EAX=10 (weapon cost) ESI=5 (move = TRUNC(8-2.5); ROUND would be 6) AP27 EP2 LIFE46 -> 15 <= 27 -> execute call 1401d598",
+   "14019d24 id2 later: (51,96) AP8 EP0 LIFE50 +0x698=1 +0xf54=512 EAX=64. The AP difference 27 -> 8 = 19 spans the execute call, at least one resolver cast and any movement charge or turn refresh; it is not one action's cost and no split is derivable (see run_f_interval_20261217)"
   ],
-  "notes": "weapon cost 15 belongs to the ESI=0 decision; FUN_1400a014 receives ESI as a hidden argument forwarded to FUN_1400cb64, whose returned stat does not depend on it unless the global +0xc bonus table is active - so 15 at ESI=12 is inferred, not read"
+  "notes": "weapon cost 15 belongs to the ESI=0 decision of id3; the only non-zero-ESI weapon cost ever read is 10 at ESI=5 (id2). FUN_1400a014 receives ESI as a hidden argument forwarded to FUN_1400cb64, whose returned stat does not depend on it unless the global +0xc bonus table is active - so 15 at ESI=12 (run D) is inferred, not read, and stays conditional"
+ },
+ "run_f_interval_20261217": {
+  "records": "six hits in time order (the fixture tests/fixtures/ai-run-f-interval-20261217.json keeps the fields): 14019d24 id3 (47,92) AP10 EP59 LIFE96 698 0 f54 64 EAX 64 masks[64,256] -> 14019fa5 id3 weapon 15 ESI 0 -> 14019d24 id2 (53,97) AP27 EP2 LIFE46 698 0 f54 64 EAX 64 masks[64] -> 14019f5d id2 path 8 ESI 7 range 5 -> 14019fa5 id2 weapon 10 ESI 5 -> 14019d24 id2 (51,96) AP8 EP0 LIFE50 698 1 f54 512 EAX 64",
+  "identity": "each base pointer always carries the same (key +0x4, group +0x150c): 0x103ca198 = (3, 21), 0x1051fe98 = (2, 219) in F; 0x105f5628 = (3, 21), 0x103dc7e0 = (2, 219) in D/E. EBP is the acting actor, EBX the target. Group names come from the packaged-save dictionary (21 L2_Ghost, 219 L2_zemfira); other artifacts call group 21 hero or Ilon - a group name is not instance identity and those labels are not supported by the dictionary binding",
+  "raw_check": "all values of the two main records were re-read from hwbp-run-f.json and match; target LIFE is 96 in both slices",
+  "interval_r5_r6": "id2 between t 1797495109.6874 and 1797495110.636: AP 27 -> 8, EP 2 -> 0, LIFE 46 -> 50, pos (53,97) -> (51,96), +0x698 0 -> 1, +0xf54 64 -> 512; the admission price at 14019fa5 was 10 + 5 = 15 (prediction)",
+  "proven_events": [
+   "the tail admitted the execute path: ap_cost 10 + move 5 <= AP 27, so FUN_1401d598 was CALLED with the target (14019fc2)",
+   "at least one resolver cast branch ran: +0x698 is written to 1 only at 14019c23 in Server.dll (the only other writer is the turn refresh 140182de clearing it), and the mask in force at the next decision is the cast mask 0x200 written at 14019c12/1401a1f9"
+  ],
+  "executor_effect": "UNPROVEN: FUN_1401d598 returns at 1401d5b6 unless +0x5f4 equals 0x14088dbc or 0x14079108 (not recorded); when it proceeds it calls the mover 1401d50c(target, range) and an animation, it does not debit AP itself",
+  "ap_bounds": "the 19 is a sum over every AP writer in the interval (executor/move charges, at least one cast, possibly a refresh that resets AP). exits-a shows a cast whose EP debit was 5 and whose AP delta was 7, so a cast's AP cost is not negligible and not fixed. No per-action split is derivable from the F fields",
+  "ep_bound": "EP 2 -> 0: the cast branch is the only identified EP consumer in the interval, so the cast EP cost is 2 while no other EP writer ran (no per-tick EP regen was found among the five +0x1500 writers)",
+  "life_unresolved": "LIFE 46 -> 50 has no bound source: many writers assign absolute LIFE values (refresh 14017547, setters 1401968a, 1401e49c, 1401eb11, ...); a heal from the cast and a regen elsewhere are not distinguishable from these records, and target LIFE 96 unchanged does not exclude a miss",
+  "mask_order": "14019d24 is the store mov [ebp+0xf54], eax: EAX is the new pick, +0xf54 the mask in force. At the last record they differ (64 vs 512); the earlier ones coincide",
+  "missed_points": "F armed only 14019d24/14019f5d/14019fa5/14019fee, so it could not see: the resolver entry and cast writes (14019c12/c23/c46), the execute/move calls (1401d598, 1401d50c), the mode-1 mover 14019acc, the enqueue 1401d750, the think cast 1401a15c, the picker return 1401c1a8, the AP refresh 140182c0, movement completion, effect ticks or damage. 14019fee had zero hits: no approach mover was called in F",
+  "control_predictions_if_run": {
+   "points": ["0x1401d598", "0x14019c46", "0x1401a15c", "0x14019d24"],
+   "P1": "a 14019c46 hit has +0x698 already 1 (written at 14019c23 earlier in the same call) and +0xf54 = 0x200",
+   "P2": "AP sampled at 14019c46 minus AP at the next 14019d24 equals the cast's AP cost only if no refresh ran; a refresh clears +0x698, so a 14019d24 with 698 1 and AP>0 means the last cast left that AP",
+   "P3": "if 1401d598 is entered after an execute tail, its inner 1401d50c call is the only observed mover in that turn and the position change at the next decision is <= its range",
+   "P4": "if no cast follows the execute, +0x698 stays 0 at the next decision and the 19-style delta is purely executor/move/refresh"
+  },
+  "control_not_run": "the episode is not targetable: the NPC's state at its decision differed across windows of the same save (AP 0 EP 58 in D, AP 5 EP 1 in E, AP 27 EP 2 in F) and depends on the unrecorded chance rolls, spell list and turn state; a new run would produce another episode, not fill this one's gaps"
+ },
+ "process_continuity_20261217": {
+  "run_d": "pid 7840 hwnd 722446 tid 7852, t 1797492090-1797492098",
+  "run_e": "pid 7840 hwnd 722446 tid 7852, t 1797492191-1797492199; same actor bases 0x103dc7e0 and 0x105f5628 as D",
+  "run_f": "pid 10728 hwnd 525966 tid 17584, t 1797495109-1797495110; actor bases 0x103ca198 and 0x1051fe98",
+  "conclusion": "D and E are two windows of one process: pid/tid equality alone would not prove it, but identical heap actor pointers plus the continuing LIFE/AP state do. F is a separate process (different pid, window and heap pointers) and no event is joined across them. F belongs to the launcher5 session (pid 10728, hwnd 525966), which stayed alive until its 1800 s interactive cap; the probe window was 120 s"
  },
  "mask_corrections_20261217": {
   "store_pending": "14019d24 fires BEFORE the +0xf54 store: EAX holds the new mask, +0xf54 the previous one (D1: EAX 256, +0xf54 0x04060021; D3: EAX 64, +0xf54 256; D4: +0xf54 64)",
   "used_mask": "the approach decision at 14019fe9 used mask 256 (stored at D1), not 64",
-  "run_e_continuity": "run E is the same pid 7840 / thread 7852 as run D, later in time; its initial +0xf54=64 is D3 store - not an independent process"
+  "run_e_continuity": "run E is the same pid 7840 / thread 7852 as run D, later in time, with identical actor heap pointers 0x103dc7e0/0x105f5628 (pid/tid alone would not prove it, the pointers do); its initial +0xf54=64 is D3 store - not an independent process"
  },
  "fun_1400a014_inputs": "reads the actor item record via [14088e00] vtable +0x14/+0x28 and the record fields +0x18/+4/+8, plus the global flags +0xf8; does NOT read the chosen mask +0xf54; ESI (move cost) is a hidden argument to FUN_1400cb64 (person arg), whose stat return this+0x7c+stat*4 ignores it unless [this+0xc] != 0",
  "fun_14021754_result": "path walker: returns total >> 3, -1 when the start cell is blocked (-> 1401a021), 0x3d on a mid-walk block; D: 16 (derived from ESI 12), F: 8 read",
  "separate_fields_20261217": {
   "predicted_move": "D approach: 12 = TRUNC(16 - 0.5*7), read from ESI at 14019fe9",
-  "actual_ap_charge": "D: 12 -> 6 between decisions (the mover is the only action in between, attribution unobserved); F NPC: 27 -> 8 = 19 vs predicted 15",
-  "weapon_cost": "read 15 (hero) and 10 (NPC) at 14019fa5 in run F"
+  "actual_ap_charge": "D: 12 -> 6 between decisions (the mover is the only action in between, attribution unobserved); F id2: 27 -> 8 = 19 vs admission prediction 15 - the difference spans the execute call, at least one cast and any refresh, so neither 15 nor 19 nor 4 is one action's cost",
+  "weapon_cost": "read 15 (id3, ESI=0) and 10 (id2, ESI=5) at 14019fa5 in run F"
  }
 }

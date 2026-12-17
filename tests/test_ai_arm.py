@@ -5,6 +5,7 @@ branches), cast mask. Scenario: simulate_battle Ilon turns carry arm
 provenance, both live-observed masks appear across seeds, chain
 fires only on ranged picks, presentation events cover every strike.
 """
+import json
 import random
 import sys
 import unittest
@@ -18,7 +19,8 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
 from replay.ai_arm import (ILON_WEAPON_MASKS, MASK_CAST, MASK_FLEE,
                            MASK_MELEE, MASK_RANGED, MASK_SPECIAL,
                            arm_enemy_attack, cast_gate, chance_roll,
-                           d598_resolve, flee_action, is_silenced,
+                           d598_resolve, flee_action, interval_attribution,
+                           is_silenced,
                            octile_range_distance, pick_cast_spell,
                            resolver_range_distance,
                            resolve_enemy_cast, rng_weapon_pick,
@@ -364,7 +366,7 @@ class CastArmTest(unittest.TestCase):
             already_cast=True, silenced=True, spell_count=2,
             cooldown_p=0.9, picker_found=False))
 
-    def test_recorded_ilon_episode_from_coordinates(self):
+    def test_recorded_resolver_episode_from_coordinates(self):
         # Recorded run D/F (evidence/ai-resolver-exit-20261217.json):
         # coordinates go through the real octile distance, then the
         # tail.  ap_cost is the weapon cost read live at 14019fa5
@@ -656,8 +658,10 @@ class RecordedResolverInputsTest(unittest.TestCase):
     """
 
     def test_unflagged_actors_pick_from_the_recorded_masks(self):
-        # Zemfira at (47,92) -> Ilon (51,96) and Ilon -> Zemfira: the
-        # distance comes from the recorded coordinates through the
+        # Group 21 at (47,92) -> group 219 at (51,96) and back (the
+        # actor names come from the packaged-save dictionary, the
+        # instance identity from pointer/key/group): the distance
+        # comes from the recorded coordinates through the
         # resolver metric, not from a hand-passed 5.
         dist = resolver_range_distance(51 - 47, 96 - 92)
         self.assertEqual(dist, 5)
@@ -682,6 +686,103 @@ class RecordedResolverInputsTest(unittest.TestCase):
                           'move_cost': 0})
         self.assertEqual(resolver_weapon_tail(ap_cost=20, **common),
                          {'action': 'end_turn', 'ap_after': 0})
+
+
+class RunFIntervalTest(unittest.TestCase):
+    """Two id2 decisions of run F replayed from the raw records.
+
+    Fixture tests/fixtures/ai-run-f-interval-20261217.json reduces
+    runs/ai-turn-relations-20261217/hwbp-run-f.json (pid 10728,
+    hwnd 525966, tid 17584); each value keeps its record point and
+    source field, so a claim can be traced back to the raw hit.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        with open(ROOT / 'tests' / 'fixtures' /
+                  'ai-run-f-interval-20261217.json') as fh:
+            cls.data = json.load(fh)
+        cls.records = cls.data['records']
+
+    def test_mask_in_force_is_before_the_store(self):
+        # 14019d24 IS the store `mov [ebp+0xf54], eax`: the hit fires
+        # before it executes, so EAX is the new pick and +0xf54 the
+        # mask in force until then. Only the last record separates
+        # the two readings; the first three coincide.
+        decisions = [r for r in self.records
+                     if r['point'] == 'custom_14019d24']
+        self.assertEqual(len(decisions), 3)
+        for rec in decisions:
+            self.assertIn(rec['eax_picked_mask'], rec['mask_candidates'])
+        last = decisions[-1]
+        self.assertEqual(last['eax_picked_mask'], 64)
+        self.assertEqual(last['stored_mask_before'], MASK_CAST)
+        self.assertNotEqual(last['eax_picked_mask'],
+                            last['stored_mask_before'])
+        self.assertEqual(decisions[0]['eax_picked_mask'],
+                         decisions[0]['stored_mask_before'])
+
+    def test_tail_outcomes_from_the_recorded_registers(self):
+        first, npc = self.records[0], self.records[2]
+        dist = resolver_range_distance(npc['self_pos'][0] - first['self_pos'][0],
+                                       npc['self_pos'][1] - first['self_pos'][1])
+        self.assertEqual(dist, first['dist'])
+        self.assertEqual(resolver_weapon_tail(
+            ap=first['ap'], ap_cost=self.records[1]['eax_weapon_cost'],
+            weapon_range=first['weapon_range'], dist=dist, path_cost=0,
+            path_found=True),
+            {'action': 'end_turn', 'ap_after': 0})
+        tail = self.records[4]
+        self.assertEqual(resolver_weapon_tail(
+            ap=tail['ap'], ap_cost=tail['eax_weapon_cost'],
+            weapon_range=tail['weapon_range'], dist=dist,
+            path_cost=self.records[3]['eax_path_cost'], path_found=True),
+            {'action': 'execute', 'ap_after': 27, 'move_cost': 5})
+        # second id2 decision: back in range, so the path result of the
+        # earlier search is not reused. The tail of this decision was not
+        # recorded; with its AP and the actor's last recorded weapon cost
+        # both path costs give the same result.
+        last = self.records[5]
+        self.assertEqual(
+            resolver_weapon_tail(
+                ap=last['ap'], ap_cost=10,
+                weapon_range=last['weapon_range'], dist=last['dist'],
+                path_cost=999, path_found=True),
+            resolver_weapon_tail(
+                ap=last['ap'], ap_cost=10,
+                weapon_range=last['weapon_range'], dist=last['dist'],
+                path_cost=0, path_found=True))
+        self.assertEqual(resolver_weapon_tail(
+            ap=last['ap'], ap_cost=10,
+            weapon_range=last['weapon_range'], dist=last['dist'],
+            path_cost=999, path_found=True),
+            {'action': 'end_turn', 'ap_after': 0})
+
+    def test_interval_is_not_one_action(self):
+        interval = self.data['interval']
+        got = interval_attribution(
+            ap_before=interval['observed']['ap'][0],
+            ap_after=interval['observed']['ap'][1],
+            ep_before=interval['observed']['ep'][0],
+            ep_after=interval['observed']['ep'][1],
+            already_cast_before=bool(interval['observed']['already_cast'][0]),
+            already_cast_after=bool(interval['observed']['already_cast'][1]),
+            admission_ap=interval['admission']['sum'])
+        self.assertEqual(got, {'ap_delta': -19, 'cast_count_min': 1,
+                               'cast_ep_cost': 2, 'single_action_cost': None,
+                               'admission_price': 15,
+                               'admission_is_debit': False})
+        # Positive control: the price CAN coincide with the delta, so
+        # the False above is a measurement, not a constant.
+        self.assertTrue(interval_attribution(
+            ap_before=20, ap_after=5, ep_before=5, ep_after=5,
+            already_cast_before=True, already_cast_after=True,
+            admission_ap=15)['admission_is_debit'])
+        # Not proven is not absent: a cast before and after gives 0.
+        self.assertEqual(interval_attribution(
+            ap_before=20, ap_after=5, ep_before=5, ep_after=5,
+            already_cast_before=True, already_cast_after=True,
+            admission_ap=15)['cast_count_min'], 0)
 
 
 class ResolverRangeDistanceTest(unittest.TestCase):

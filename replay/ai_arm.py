@@ -667,3 +667,40 @@ def resolver_cast_exhausted(*, already_cast, silenced, spell_count,
     return bool(already_cast and not silenced and spell_count
                 and cooldown_p >= RESOLVER_CAST_P_MIN
                 and not picker_found)
+
+
+def interval_attribution(*, ap_before, ap_after, ep_before, ep_after,
+                         already_cast_before, already_cast_after,
+                         admission_ap=None):
+    """Attribute an unobserved interval between two resolver decisions.
+
+    +0x698 is set to 1 only by the resolver cast branch (14019c23)
+    and cleared only by the turn refresh (140182de); the branch also
+    stores MASK_CAST to +0xf54 and debits EP and AP by the picked
+    spell's costs (14019c4b-14019c73). A 0 -> 1 transition therefore
+    proves at least one cast ran: cast_count_min 1. 0 means "not
+    proven", never "absent".
+
+    ep_before - ep_after is that cast's EP cost only while no other
+    EP writer runs (the +0x1500 refresh 14017562 and two effect
+    sites also write it; no per-tick EP regen was found, but this
+    function cannot prove none ran).
+
+    The AP delta is the sum over every action in the interval -
+    executor, casts, movement charges, a turn refresh - and is never
+    returned as one action's cost (single_action_cost stays None).
+    admission_ap is the resolver's predicted price (weapon cost +
+    move cost); admission_is_debit only records whether it happens to
+    equal the observed delta, which does not bind it to an action.
+    """
+    cast_proven = bool(already_cast_after) and not already_cast_before
+    ap_delta = ap_after - ap_before
+    return {
+        'ap_delta': ap_delta,
+        'cast_count_min': 1 if cast_proven else 0,
+        'cast_ep_cost': (ep_before - ep_after) if cast_proven else None,
+        'single_action_cost': None,
+        'admission_price': admission_ap,
+        'admission_is_debit': (None if admission_ap is None
+                               else ap_delta == -admission_ap),
+    }

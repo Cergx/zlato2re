@@ -1,0 +1,115 @@
+{
+ "about": "Compact reduction of the six hardware-breakpoint records of run F. Source: runs/ai-turn-relations-20261217/hwbp-run-f.json (pid 10728, hwnd 525966, tid 17584; the raw file is a run artifact and is not checked in). self_fields are read from EBP, target_fields from EBX; stack_3c is the native distance in the resolver frame.",
+ "records": [
+  {
+   "point": "custom_14019d24",
+   "t": 1797495109.4529,
+   "self": "id3",
+   "eax_picked_mask": 64,
+   "stored_mask_before": 64,
+   "mask_candidates": [64, 256],
+   "self_pos": [47, 92],
+   "ap": 10, "ep": 59, "life": 96,
+   "already_cast": 0,
+   "weapon_range": 7,
+   "target": "id2",
+   "target_pos": [53, 97],
+   "target_life": 46,
+   "dist": 7
+  },
+  {
+   "point": "custom_14019fa5",
+   "t": 1797495109.4534,
+   "self": "id3",
+   "eax_weapon_cost": 15,
+   "esi_move": 0,
+   "ap": 10,
+   "dist": 7,
+   "weapon_range": 7
+  },
+  {
+   "point": "custom_14019d24",
+   "t": 1797495109.6864,
+   "self": "id2",
+   "eax_picked_mask": 64,
+   "stored_mask_before": 64,
+   "mask_candidates": [64],
+   "self_pos": [53, 97],
+   "ap": 27, "ep": 2, "life": 46,
+   "already_cast": 0,
+   "weapon_range": 5,
+   "target": "id3",
+   "target_pos": [47, 92],
+   "target_life": 96,
+   "dist": 7
+  },
+  {
+   "point": "custom_14019f5d",
+   "t": 1797495109.687,
+   "self": "id2",
+   "eax_path_cost": 8,
+   "esi": 7,
+   "edx_weapon_range": 5
+  },
+  {
+   "point": "custom_14019fa5",
+   "t": 1797495109.6874,
+   "self": "id2",
+   "eax_weapon_cost": 10,
+   "esi_move": 5,
+   "ap": 27,
+   "dist": 7,
+   "weapon_range": 5
+  },
+  {
+   "point": "custom_14019d24",
+   "t": 1797495110.636,
+   "self": "id2",
+   "eax_picked_mask": 64,
+   "stored_mask_before": 512,
+   "mask_candidates": [64],
+   "self_pos": [51, 96],
+   "ap": 8, "ep": 0, "life": 50,
+   "already_cast": 1,
+   "weapon_range": 5,
+   "target": "id3",
+   "target_pos": [47, 92],
+   "target_life": 96,
+   "dist": 5
+  }
+ ],
+ "actors": {
+  "id3": {"key": 3, "group": 21, "pointer": "0x103ca198",
+          "group_name": "L2_Ghost in the packaged-save dictionary; the hero row (aux 0) was not observed in run F"},
+  "id2": {"key": 2, "group": 219, "pointer": "0x1051fe98",
+          "group_name": "L2_zemfira in the packaged-save dictionary"}
+ },
+ "interval": {
+  "from_record": 4,
+  "to_record": 5,
+  "actor": "id2",
+  "admission": {"weapon_cost": 10, "move_cost": 5, "sum": 15,
+                "kind": "prediction at 14019fa5, not a debit"},
+  "observed": {"ap": [27, 8], "ep": [2, 0], "life": [46, 50],
+               "pos": [[53, 97], [51, 96]],
+               "already_cast": [0, 1], "stored_mask": [64, 512],
+               "target_life": [96, 96]},
+  "proven_events": [
+   "at least one resolver cast branch ran: +0x698=1 is written only at 14019c23 and the cast mask 0x200 only at 14019c12/1401a1f9, and the mask in force at the next decision is 0x200",
+   "the resolve tail at 14019fa5 admitted the execute path (10 + 5 <= 27) and called FUN_1401d598"
+  ],
+  "unknown_events": [
+   "executor FUN_1401d598 effects: it returns immediately unless +0x5f4 is one of its two ids, and +0x5f4 was not recorded",
+   "the AP debit of each action and any turn refresh (140182c0 resets AP and clears +0x698)",
+   "movement charges and the source of the (-2,-1) position change",
+   "the LIFE +4 source",
+   "a second cast through FUN_1401a15c (it does not write +0x698)"
+  ],
+  "unobserved_points": [
+   "14019b84 entry, 14019c12/14019c23/14019c46 (cast writes and enqueue)",
+   "1401d598 and its inner mover 1401d50c, 14019acc (mode-1 mover), 1401d750 enqueue",
+   "1401a15c (think cast), 1401c1a8 picker return, 140182c0 AP refresh",
+   "movement completion, effect ticks, damage application, LIFE changes"
+  ]
+ }
+}
