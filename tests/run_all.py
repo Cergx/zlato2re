@@ -51,6 +51,7 @@ FLOORS = {
     'test_modifier_eval.py': 8,
     'test_pathcost.py': 9,  # floor aligned 2026-12-15: actual 9  # FUN_140025ac/25cc/27c4/029dc/02ae0 leaves
     'test_pathfind.py': 15,  # FUN_1400ff28/ffd4 + FUN_14010d38 twin (floor aligned 2026-12-15: actual 15)
+    'test_person_name_chain.py': 2,
     'test_route_equivalence.py': 4,  # +1 ff28 budget-mode semantics (2026-12-15)
     'test_slice_inputs.py': 6,
     'test_physical_damage.py': 5,

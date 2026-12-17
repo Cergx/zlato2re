@@ -1,0 +1,52 @@
+{
+  "title": "Integration of the NPC approach config and the native move-cost arithmetic into agent-runtime-harness, with the hang-risk refusal and the main battery result",
+  "date": "2026-12-17",
+  "history": "follows 54c3eefb2a (evidence/npc-profile-source-20261217.json, evidence/native-move-cost-20261217.json) and the branch ai/headcheck-54c3eef (721d0ce2f, 84685ab47); nothing here supersedes those records, it merges them",
+  "main_branch": {
+    "name": "agent-runtime-harness",
+    "head_before": "6f4e3bab04",
+    "head_after": "54dd9b7e17",
+    "origin": "origin/agent-runtime-harness is 25 behind (no push in this goal)"
+  },
+  "integration_commits": {
+    "21e35e13f0": "per-participant approach config (from ai/headcheck-54c3eef 721d0ce2f), reconciled with the local variant",
+    "f3a774e9a3": "native truncated move cost at both cost points (from ai/headcheck-54c3eef 84685ab47)",
+    "54dd9b7e17": "refuse non-positive NPC tick intervals before any movement (new; main only)",
+    "prepared_in": "runs/maincheck-wt detached at 6f4e3bab04 with cherry-picks a680fdff7, db92425e8 (-x provenance trailers)"
+  },
+  "local_edit_backup": {
+    "path": "runs/main-integration-20261217/backup/",
+    "combat_sim_blob": "8f6fa7470f8932bb70a0c530f226b43f06818126 (git hash-object of the saved copy equals the recorded hash)",
+    "files": "combat_sim.py.local, combat_sim.py.local.diff, RE_TASKS.md.index, RE_TASKS.md.worktree, RE_TASKS.md.staged.diff, RE_TASKS.md.unstaged.diff, AGENTS.md.orig, GLOBAL_AUDIT_2026-12-13.md.orig, run-samples.json.orig, run-gate.json.orig, tmp_exits_l1_2.png.orig, tmp_exits_l1_3.png.orig, foreign-files.sha256"
+  },
+  "approach_config_comparison": {
+    "method": "both _approach_config bodies extracted by AST from the saved local file and the branch tree, executed on the same cases with actor 'ilon'",
+    "identical": "shared profile; shared + max_ticks/idle_tick_ms/source; per-participant map; participant entry with nested metadata; incomplete participant; absent participant; empty; None",
+    "local_wrong": "a shared profile carrying nested metadata is mistaken for a map (returns None); {'profile_xy_step': None, 'walk_tick_ms': 53} is admitted with a None profile",
+    "kept": "the verified branch version (field checks): shared profiles with nested metadata work, None fields are refused",
+    "no_speed_substitution": "no profile is taken from another actor (covered by the branch tests)"
+  },
+  "hang_risk": {
+    "defect": "ParticipantWalker.advance: while now - last_tick > tick_ms with last_tick += tick_ms never progresses for tick_ms <= 0; after a stop it only continue()s. max_ticks does not bound that loop.",
+    "pre_fix_repro": "runs/main-integration-20261217/hang_repro.py (walk, idle, skirmish) - each case killed by a hard timeout (exit 124)",
+    "fix": "ParticipantWalker.at_cell refuses non-positive/non-int walk/idle intervals; _npc_approach refuses the same configs with a 'tick' refusal before creating a walker (no AP spend, no attack, position unchanged)",
+    "post_fix": "walk/idle raise ValueError immediately, skirmish returns a refusal event",
+    "measured_profiles_untouched": "all measured ticks are positive (53/68/71/85...)"
+  },
+  "clean_checkout_verification": {
+    "tree": "runs/finalcheck-wt detached at 54dd9b7e17, host config copied, game/dxwnd via read-only env overrides",
+    "named_files": "combat_sim 127, ground_movement 61, target_selection 11, ai_arm 51, skirmish_viewer_path 8, entity_presentation 21, route_execution_model 2, zemfira_terminal 35 - all OK",
+    "validator": "3733 evidence files, 0 failures",
+    "full_battery_limit": "without untracked runtime/retained artifacts 61 files fail on missing files; after junctioning the existing resources 32 clear, and 29 keep failing because output paths resolving through a junction escape the checkout root ('output must stay inside the resolved project root') - an environment limit of a clean checkout, not a code dependency",
+    "source_parity": "the main worktree's four files are byte-identical to the clean checkout"
+  },
+  "main_battery": {
+    "command": "python tests/run_all.py (main worktree, 54dd9b7e17, game via read-only env overrides)",
+    "result": "2571 tests, skipped 94, one red file test_person_name_chain.py",
+    "red_cause": "not a test failure: the block ran 2 tests OK, but run_all.py marks files without a FLOORS entry as bad ('NO FLOOR RECORDED')",
+    "remedy": "recorded 'test_person_name_chain.py': 2 in FLOORS (tests/run_all.py); --rerun-failed then reports 0 failing files",
+    "skipped": "test_c386_schema27_journey.py:15, test_c387_marker_retarget.py:1, test_c393_viewer_handoff.py:1, test_c395_destination_context.py:1, test_c398_fault_provenance.py:1, test_c399_os_child_acceptance.py:1, test_c400_os_child_acceptance.py:1, test_c415_tk_schema28_w.py:1, test_c421_selfverifying_acceptance.py:1, test_c431_joined_artifact.py:1, test_save_r2_legs.py:2, test_tk_journey_panel.py:62, test_viewer_input_consumer.py:6"
+  },
+  "foreign_changes_preserved": "docs/RE_TASKS.md staged blob and worktree version byte-identical to the saved copies; AGENTS.md, docs/GLOBAL_AUDIT_2026-12-13.md, runs/*.json and the untracked pngs match their recorded sha256",
+  "repro": "cd runs/finalcheck-wt && ZLATO2RE_AUTHORITATIVE_ZLATO2=<game> ZLATO2RE_AUTHORITATIVE_DXWND=<dxwnd> python tests/test_combat_sim.py && python tests/test_ground_movement.py"
+}
