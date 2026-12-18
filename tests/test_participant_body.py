@@ -20,6 +20,8 @@ import os
 import sys
 import unittest
 
+import numpy as np
+
 _TEST_DIR = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(_TEST_DIR)
 sys.path.insert(0, os.path.join(_ROOT, 'replay'))
@@ -227,6 +229,45 @@ class ParticipantBodyTest(unittest.TestCase):
         self.assertEqual(bodies['ilon']['world_position'],
                          (73 * 12 + 6, 81 * 9 + 4))
         self.assertFalse(bodies['ilon']['walker_bound'])
+
+
+    def test_walk_frame_policy_is_port_only(self):
+        from participant_body import (WALK_ANIM, resolve_participant_body,
+                                      walk_cell, walk_direction_row)
+        child = self.by_name['L0.P357_Evil_Ghost']
+        standing = resolve_participant_body(
+            'ilon', child.name, self.persons, self.scripts, self.counts)
+        self.assertEqual(standing.anim, 'tb_stay')
+        self.assertEqual((standing.cols, standing.rows), (12, 5))
+        # the measured route moves down, velocity (0, 2); the fold is the
+        # PORT_ONLY model (the row order is not recovered)
+        self.assertEqual(walk_direction_row((0, 2), 9), 4)
+        self.assertEqual(walk_direction_row((0, -2), 9), 4)
+        self.assertEqual(walk_direction_row((2, 0), 9), 0)
+        self.assertIsNone(walk_direction_row((0, 0), 9))
+        self.assertEqual(walk_cell(self.persons, standing.family, (0, 2), 7),
+                         (4, 7))
+        # the phase is the participant's OWN step count: 19 and 7 are the
+        # same column, a refresh count never enters it
+        self.assertEqual(walk_cell(self.persons, standing.family, (0, 2), 19),
+                         (4, 7))
+        cell = walk_cell(self.persons, standing.family, (0, 2), 7)
+        walk = resolve_participant_body(
+            'ilon', child.name, self.persons, self.scripts, self.counts,
+            row=cell[0], column=cell[1], anim=WALK_ANIM)
+        self.assertEqual(walk.anim, WALK_ANIM)
+        self.assertEqual((walk.cols, walk.rows), (12, 9))
+        self.assertEqual(walk.frame.size, (70, 95))
+        self.assertEqual(walk.duration_ms, 85)
+        # the feet support convention is one rule for both sheets
+        self.assertEqual(standing.anchor, (standing.frame.width // 2,
+                                           standing.frame.height))
+        self.assertEqual(walk.anchor, (walk.frame.width // 2,
+                                       walk.frame.height))
+        # binary alpha, and the walk cell is not the standing cell
+        alpha = np.asarray(walk.frame)[..., 3]
+        self.assertTrue(set(np.unique(alpha)) <= {0, 255})
+        self.assertNotEqual(walk.frame.size, standing.frame.size)
 
 
 if __name__ == '__main__':

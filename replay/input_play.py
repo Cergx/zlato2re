@@ -943,6 +943,7 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak):
     animation, shadow or equipment.
     """
     from combat_sim import AI_ACTOR_PERSON_LABELS
+    import participant_body
     from participant_body import (ParticipantBodyError,
                                   family_script_counts,
                                   resolve_participant_body)
@@ -985,17 +986,52 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak):
         column, row = positions[actor]
         world_position = (column * 12 + 6, row * 9 + 4)
         walker = (sk.get('npc_movement') or {}).get(actor)
-        if (walker is not None
-                and tuple(walker.cell) == (column, row)
-                and walker.float_world is not None):
+        bound = (walker is not None
+                 and tuple(walker.cell) == (column, row)
+                 and walker.float_world is not None)
+        if bound:
             # The executed sub-cell position of THIS battle's walker: the
             # body follows the real route and never jumps to the cell
             # centre when the walk stops. A walker bound to another cell
             # (a stale route from an earlier position) is ignored.
             world_position = tuple(walker.float_world)
+        # PORT_ONLY walk sheet while the bound walker really moves in a
+        # live battle; the standing pose otherwise (and always at a stop,
+        # before any attack). The phase is the participant's OWN processed
+        # step count, never refresh counts.
+        anim, walk_reason = body.anim, None
+        if (bound and walker.moving
+                and (sk.get('state', {}).get('alive') or {}).get(actor, True)):
+            cell = participant_body.walk_cell(persons_pak, body.family,
+                                              walker.velocity, walker.steps)
+            if cell is None:
+                walk_reason = 'no walk cell for this direction'
+            else:
+                key = (actor, person_id, participant_body.WALK_ANIM,
+                       cell[0], cell[1])
+                if key not in cache['bodies']:
+                    try:
+                        walk_body = participant_body.resolve_participant_body(
+                            actor, person_id, persons_pak, scripts_pak,
+                            cache['counts'], row=cell[0], column=cell[1],
+                            anim=participant_body.WALK_ANIM)
+                        cache['bodies'][key] = (walk_body, None)
+                    except ParticipantBodyError as exc:
+                        cache['bodies'][key] = (None, str(exc))
+                walk_body, reason = cache['bodies'][key]
+                if walk_body is None:
+                    walk_reason = reason
+                else:
+                    body = walk_body
+                    anim = walk_body.anim
         bodies[actor] = {
             'actor': actor,
             'frame': body.frame,
+            'action': anim,
+            'row': body.row,
+            'column': body.column,
+            'mirrored': None,
+            'walk_reason': walk_reason,
             'world_position': world_position,
             'walker_bound': walker is not None
             and tuple(walker.cell) == (column, row),

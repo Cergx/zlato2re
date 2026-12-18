@@ -83,6 +83,7 @@ class ParticipantBody:
     family_scripts: int = 0
     classification: str = 'PORT_ONLY'
     note: str = ''
+    anim: str = STANDING_ANIM
 
     def provenance(self):
         return {
@@ -93,7 +94,7 @@ class ParticipantBody:
             'chain': list(self.chain),
             'members': {role: dict(info)
                         for role, info in self.members.items()},
-            'anim': STANDING_ANIM,
+            'anim': self.anim,
             'row': self.row,
             'column': self.column,
             'cell': self.cell,
@@ -124,7 +125,7 @@ def family_script_counts(pak_scripts):
 
 def resolve_participant_body(actor, person_id, persons_pak, scripts_pak,
                              family_counts, row=STANDING_ROW,
-                             column=STANDING_COLUMN):
+                             column=STANDING_COLUMN, anim=STANDING_ANIM):
     """One standing frame for `actor`, or a ParticipantBodyError reason.
 
     `family_counts` is `family_script_counts` for the same scripts archive.
@@ -151,22 +152,102 @@ def resolve_participant_body(actor, person_id, persons_pak, scripts_pak,
         # A family the archives do not ship (broken/modded install): the
         # participant keeps its marker instead of breaking the composition.
         raise ParticipantBodyError(str(exc)) from exc
+    return _participant_frame(actor, person_id, persons_pak, family,
+                              resolved, shared, anim, row, column)
+
+
+WALK_ANIM = 'tb_go'
+WALK_DIRECTIONS = 16
+_GEOMETRY = {}
+
+
+def _geometry(persons_pak, family, anim):
+    """The .pad record (cols, rows, w, h, duration), cached per archive."""
     import scene_render as sr
-    record = sr.pad_record(persons_pak, family, STANDING_ANIM)
+    key = (id(persons_pak), family, anim)
+    hit = _GEOMETRY.get(key)
+    if hit is not None:
+        return hit
+    record = sr.pad_record(persons_pak, family, anim)
+    if record is not None:
+        if len(_GEOMETRY) > 16:
+            _GEOMETRY.clear()
+        _GEOMETRY[key] = record
+    return record
+
+
+def walk_direction_row(velocity, rows):
+    """PORT_ONLY sheet row of one walk direction on a `rows`-row sheet.
+
+    The CURRENT segment velocity (never the vector to the target) is
+    quantised into 16 sectors and folded min(k, 16 - k): the persons row
+    order is NOT recovered, so this is the accepted PORT_ONLY model, not
+    a transferred hero fact. Only the measured route - moving down,
+    velocity (0, 2) - is exercised by the tests.
+    """
+    import math
+    vx, vy = velocity
+    if not vx and not vy:
+        return None
+    sector = int(round(math.atan2(vy, vx)
+                       / (2 * math.pi / WALK_DIRECTIONS))) % WALK_DIRECTIONS
+    return min(sector, WALK_DIRECTIONS - sector) % rows
+
+
+def resolve_participant_walk(actor, person_id, persons_pak, scripts_pak,
+                             family_counts, velocity, steps):
+    """One executed walk step of the participant, or a refusal reason.
+
+    PORT_ONLY policy, separate from the 53 ms movement tempo: the sheet
+    is tb_go while the walker moves, the column is the participant's OWN
+    processed step count modulo the sheet's columns (phase carried across
+    commands, never refresh counts), the row follows the current segment
+    velocity. Geometry, alpha and support checks are the standing pose's.
+    """
+    family = person_script_resource(scripts_pak, person_id).lower()
+    cell = walk_cell(persons_pak, family, velocity, steps)
+    if cell is None:
+        raise ParticipantBodyError('no walk cell for this direction')
+    return resolve_participant_body(
+        actor, person_id, persons_pak, scripts_pak, family_counts,
+        row=cell[0], column=cell[1], anim=WALK_ANIM)
+
+
+def walk_cell(persons_pak, family, velocity, steps):
+    """(row, column) of the PORT_ONLY walk rule, or None.
+
+    No tb_go record, a zero velocity or an empty sheet gives None.
+    """
+    if persons_pak is None:
+        return None
+    record = _geometry(persons_pak, family, WALK_ANIM)
+    if record is None:
+        return None
+    cols, rows = record[0], record[1]
+    row = walk_direction_row(velocity, rows)
+    if row is None or cols < 1:
+        return None
+    return row, steps % cols
+
+
+def _participant_frame(actor, person_id, persons_pak, family, resolved,
+                       shared, anim, row, column):
+    """One published cell of `anim` with its .pad geometry checks."""
+    import scene_render as sr
+    record = _geometry(persons_pak, family, anim)
     if record is None:
         raise ParticipantBodyError(
-            'no .pad action record for %s/%s' % (family, STANDING_ANIM))
+            'no .pad action record for %s/%s' % (family, anim))
     cols, rows, frame_w, frame_h, duration = record
     if not (0 <= row < rows and 0 <= column < cols):
         raise ParticipantBodyError(
             'cell %d,%d outside %s/%s grid %dx%d'
-            % (column, row, family, STANDING_ANIM, cols, rows))
+            % (column, row, family, anim, cols, rows))
     cell = row * cols + column
-    frame = sr.person_frame(persons_pak, family, anim=STANDING_ANIM,
-                            cell=cell)
+    frame = sr.person_frame(persons_pak, family, anim=anim, cell=cell)
     if frame is None:
         raise ParticipantBodyError(
-            'sheet %s/%s does not decode' % (family, STANDING_ANIM))
+            'sheet %s/%s does not decode' % (family, anim))
     if (frame.width, frame.height) != (frame_w, frame_h):
         raise ParticipantBodyError(
             'decoded frame %dx%d disagrees with the .pad record %dx%d'
@@ -177,6 +258,6 @@ def resolve_participant_body(actor, person_id, persons_pak, scripts_pak,
         anchor=(frame.width // 2, frame.height), cell=cell, row=row,
         column=column, cols=cols, rows=rows, duration_ms=duration,
         chain=tuple(resolved['chain']), members=dict(resolved['members']),
-        family_scripts=shared,
+        family_scripts=shared, anim=anim,
         note=('row %d/column %d chosen for the demonstration; the sheet row '
               'order is not recovered' % (row, column)))
