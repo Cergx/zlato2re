@@ -82,3 +82,19 @@ N08: что является точкой опоры кадра - рамка HAD
 
 Доказательства: evidence/wear-anchor-point-20261218.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2690, "iteration_id": "Iteration2690", "cycle_id": "RE-C595", "started_utc": "2026-12-18T05:32:44.324771+00:00"} -->
+
+<!-- re-report {"iteration": 2690, "iteration_id": "Iteration2690", "cycle_id": "RE-C595", "outcome": "completed", "body_sha256": "4fbe90a5dc3be192d09eaafe5f2072d7a3db7dacbe35868aa323f0040fee8078"} -->
+N10: контракт «сейв → набор ресурсов» для одной стойки.
+
+Сделано (офлайн):
+- Контракт replay/wear_resource.py: uid (надетый record BT_HERO группа 2) → tech/lit (sdb items tech_names/lit_names) → group/slot (herowear.scr по tech) → каталоги wear.pak (case-insensitive). Отсутствие данных — именованный отказ WearResourceRefusal: unknown_item (нет метки), unknown_group (нет группы herowear), no_resource (нет каталога), а не молчаливое None. Активный профиль в рантайме в контракт не входит (не декодирован).
+- 10 надетых записей фикстуры slot1: 4 разрешены (265 Diadem_goluboy helmet во всех 7 профилях; 702 Arbalet_platina weapon только xbows_guns; 297 Dospeh_serebro armor; 381 Ponogi_platina elbarms), 6 отказов unknown_group (233 RNG_1_10_2, 6 BRL_1_01_3, 155 AML_1_09_4, 922 BLT_1_0_5, 236 RNG_1_11_2, 76 BRL_1_12_2).
+- Контролируемый join: при сравнении без учёта регистра все 131 группы herowear имеют каталоги wear.pak (477 техов со слотом рук в своём профиле, 160 без слота во всех 7 профилях). Это опровергает прежний вывод N09 «0/88»: там имена каталогов приводились к нижнему регистру, а имена групп — нет, поэтому совпадений не могло быть. Якорь 702 → CBW_2_08_1 → Arbalet_platina → xbows_guns/weapon (17 членов) воспроизведён тестом.
+- Тест tests/test_wear_resource_contract.py: 8 тестов на реальных кусках сейва, включая безопасные отказы и чувствительность к регистру.
+
+Ограничение: активный выбор профиля в рантайме по-прежнему неизвестен; контракт перечисляет существующие ресурсы, а не то, что игра наденет.
+
+Доказательства: evidence/wear-resource-contract-20261218.json; запись N09 в evidence/wear-profile-slot-20261218.json помечена SUPERSEDED.
+<!-- /re-report -->

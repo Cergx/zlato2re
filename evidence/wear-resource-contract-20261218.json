@@ -1,0 +1,39 @@
+{
+  "title": "Save worn record -> wear.pak resource set: the bounded contract and the controlled group join",
+  "date": "2026-12-18",
+  "iteration": "Iteration2690",
+  "state_integrity": {"recorded_at_iteration": 2690},
+  "queue_card": "N10",
+  "base_commit": "200998cc16",
+  "reproduction": "python tests/test_wear_resource_contract.py (8 tests); contract replay/wear_resource.py",
+  "sources": [
+    "tests/fixtures/skirmish/rl5-viewer-slot1.sav (10 worn records of BT_HERO group 2)",
+    "sdb\\items\\tech_names.sdb and lit_names.sdb via item_labels.load_item_labels",
+    "scripts\\herowear.scr via replay.wear_slots.load_wear_slots (637 techs, 131 groups)",
+    "wear.pak member index via pak_reader.Pak"
+  ],
+  "contract": {
+    "fields": {
+      "uid": "save BT_HERO worn record item_reference (group 2)",
+      "tech, lit": "sdb item label tables",
+      "group, slot": "herowear.scr keyed by tech",
+      "directories": "wear.pak member paths wear\\<profile>\\<kind>\\<group>\\..., matched case-insensitively"
+    },
+    "refusals": {
+      "unknown_item": "no label for the uid",
+      "unknown_group": "no herowear group for the tech",
+      "no_resource": "no wear.pak directory for the group"
+    },
+    "absent": "the run-time active-profile choice is not part of the contract (not decoded); the contract lists the resources that exist"
+  },
+  "worn_set": {
+    "fact": "the 10 worn records of the fixture split into 4 resolved and 6 refused: resolved 265 Diadem_goluboy (helmet, all 7 profiles), 702 Arbalet_platina (weapon, xbows_guns only), 297 Dospeh_serebro (armor, all 7), 381 Ponogi_platina (elbarms, all 7); refused unknown_group 233 RNG_1_10_2, 6 BRL_1_01_3, 155 AML_1_09_4, 922 BLT_1_0_5, 236 RNG_1_11_2, 76 BRL_1_12_2.",
+    "confidence": "DIRECT"
+  },
+  "controlled_group_join": {
+    "fact": "with the group comparison made case-insensitively, all 131 herowear groups have wear.pak directories: 477 hand-slot techs under exactly their slot profile, 160 no-slot techs under all 7 profiles (43 groups).",
+    "confidence": "STRUCTURAL",
+    "supersedes": "evidence/wear-profile-slot-20261218.json hand_group_art_negative (0/88): that join lowercased the directory names but compared them with the mixed-case group names, so it could never match. The example chain UID 702 -> CBW_2_08_1 -> Arbalet_platina -> xbows_guns/weapon (17 members) is reproduced by the anchor test.",
+    "limit": "the active-profile selector at run time remains unknown (see the N09 evidence); this join names existing resources only"
+  }
+}

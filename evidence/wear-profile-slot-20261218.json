@@ -24,9 +24,9 @@
     "confidence": "DIRECT (wear_slots.py census)"
   },
   "hand_group_art_negative": {
-    "fact": "none of the 88 hand-slot groups' names occurs as a wear.pak directory (0/88). The groups packaged in wear.pak are the 43 groups without a hand-slot argument (packaged under every profile).",
-    "confidence": "LIMITED NEGATIVE (one join method: group name vs wear.pak directory names)",
-    "consequence": "the profile cannot be joined to the worn weapon through wear.pak art"
+    "fact": "SUPERSEDED by evidence/wear-resource-contract-20261218.json (review-RE-C595-r1): the original 0/88 count was a case mismatch (directory names were lowercased, group names were not). With a case-insensitive comparison all 131 herowear groups have wear.pak directories.",
+    "confidence": "RETRACTED (kept for the record)",
+    "consequence": "do not use the 0/88 claim; use the controlled join in the N10 contract"
   },
   "vtable_inconsistency": {
     "fact": "the class vtable 0x4852fc (installed at [ecx] by 0x42c2ea and at [ecx+4] by 0x42c0eb) has slot 0 = sub_42a87c, whose tail sets eax=1 (0x42adf1) before returning. An index of 1 would force profile table[1] for every person, which contradicts the 7 profile directories existing and being loaded per weapon class.",
