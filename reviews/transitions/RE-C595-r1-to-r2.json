@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C595",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2684,
+  "review_baseline": 2689,
+  "review_budget": 5,
+  "next_iteration": 2690,
+  "review_by_iteration": 2694,
+  "preserved_iterations": [
+    2685,
+    2686,
+    2687,
+    2688,
+    2689
+  ],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2685": "completed",
+    "2686": "completed",
+    "2687": "completed",
+    "2688": "completed",
+    "2689": "completed"
+  },
+  "review_path": "reviews/review-RE-C595-r1.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C595-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "next_cycle": "RE-C595",
+  "review_sha256": "62655890e6ac798ae7d646579ea9b255e13900f52fcaa11f2e600db0f2b90881",
+  "disposition_path": "reviews/archive/RE-C595/revision-r1-to-r2.json",
+  "disposition_sha256": "e99a3ce333d2e91e33137c38adcdcdd60ba8a7a6f266a2ecd740323589ad7145",
+  "pre_revision_path": "reviews/transitions/RE-C595-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "f10d92d8dc0015f506578572bdf7438e689c1429313d56c0b417a1a58c641c71",
+  "next_plan_sha256": "efa761e6e46a6eee433dc23fbfbfdbfec7e60b9c7348b6ea0fd721f389191895",
+  "global_plan_sha256": "a8cc146b89bdbed2efb2eda27b751306e80ca8779650562707ddd6139c7ccdb7",
+  "user_actions_sha256": "8c98c4713e7172210f3fb17b7cb12e52aa336da8bcc34a3c84422561be39a4d5",
+  "reports_sha256": "5c615b222fc0200e80622872ae3c3fcff42e1a098082e9a9582a2b50bd80d748",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C595/task-plan-r1.md",
+      "sha256": "d7baf637a5ac67ee625b1f9562f7d15c659f46e970fc9841039235ac30c2e159"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C595/iteration-reports-r1-to-r2.md",
+      "sha256": "c5974048c5f292b45b086fe25450ea190dc92d737390fddc1d15874c0cd66b58"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C595/revision-r1-to-r2.json",
+      "sha256": "e99a3ce333d2e91e33137c38adcdcdd60ba8a7a6f266a2ecd740323589ad7145"
+    }
+  ],
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "deadline_utc": "2026-12-18T13:58:01Z",
+  "recommended_state_alignment": "Keep Iteration 2689; sole Current NEXT remains RE-C595 r2/G6 offline night queue, baseline 2684, review baseline 2689, N=5, 2690–2694 at most, original cutoff 13:58:01Z. N10 save contract with N09 positive controls first, then N02 data, N11/N16a when eligible, N13 geometry, N07, N14. Withdraw N09 directory zero; limit N06 transparency to affected records and N08 to structural geometry. No active selector, SEQ reader, native feet or Viewer acceptance."
+}

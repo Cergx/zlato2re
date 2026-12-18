@@ -1,4 +1,4 @@
-# Autonomous RE global plan — 2026-12-18 · Iteration 2684
+# Autonomous RE global plan — 2026-12-18 · Iteration 2689
 
 **RE-C594 r1/G3 superseded before iteration.** Administrative pause only:
 zero starts, sessions, launches, carry-over or result. No reporter. C593's
@@ -6,22 +6,26 @@ partial result stands. [Review](reviews/review-RE-C594.md).
 
 ## Current strategy
 
-**RE-C595 r1/G6 — reproducible hero appearance from a save and reliable
-scene participants.** Join G3's worn owner to the selected resources and
-G6's frame consumer. The [night queue](docs/NIGHT_QUEUE_2026-12-18.md)
-is the sole card source. N01 → N09 → N05 → N06/N08 separates the SEQ
-reader, profile selection and geometry. Keep data findings distinct from
-consumer behavior. Do not infer drawing from load order, select a profile
-from bag contents or replace the hero with a guessed composite. If the main
-route blocks, use independent scene questions N18–N21. No broad census or
-optimization project. Measure added rendering cost before adopting it.
+**RE-C595 r2/G6 — reproducible hero appearance from a save and reliable
+scene participants.** [Interval review](reviews/review-RE-C595-r1.md):
+five completed research cards, no new gameplay. Worn crossbow art is present
+despite N09's failed directory join. The native active-profile selector and
+SEQ reader are still unknown. Frame dimensions and visible margins do not
+establish native placement or drawing order.
 
-Both baselines 2684, N5, review by 2689, cycle maximum ten starts. Activation
-is not execution. Only after the operator's separate OMP `/loop` and normal
-gates: one offline window ending at nine hours from first launch, exhaustion
-of available cards or STOP, whichever comes first. Reviews and queue-only
-transitions do not restart the clock or require per-card permission. Zero
-game sessions and launches; no live, desktop, external or legacy work.
+Follow the [night queue](docs/NIGHT_QUEUE_2026-12-18.md): test the G3 worn
+owner → candidate resource contract first, with explicit missing-field and
+unknown-group refusals. Distinguish resource changes from G6 final-frame
+changes. Use independent SEQ, geometry and timing work while consumer
+dependencies are unresolved. Keep the existing hero until composition and
+save variants are proven. Reserve N18–N21 for blocked primary branches.
+Measure added rendering cost before adoption; no optimization project.
+
+Cycle baseline 2684; preserve 2685–2689. Review baseline 2689, N=5, review
+by 2694 at ten total starts. One offline window from 04:58:01 to 13:58:01 UTC
+on 2026-12-18, ending sooner on STOP or exhaustion. No clock reset across
+reviews or transitions. Zero game sessions and launches; no live, desktop,
+external or legacy work.
 
 ## System and blocker ledger — all milestones PARTIAL
 

@@ -1,56 +1,69 @@
-<!-- re-plan {"cycle_id":"RE-C595","revision":1,"status":"active","type":"offline investigation and conditional presentation integration","global_milestone":"G6","baseline_iteration":2684,"review_baseline":2684,"N":5,"latest_review":"reviews/review-RE-C594.md","cycle_hard_max":10,"operator_loop_command_required":true,"night_window_hours":9,"authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0,"next_iteration":2685,"review_by_iteration":2689,"card_source":"docs/NIGHT_QUEUE_2026-12-18.md"} -->
-# RE-C595 r1/G6 — Reproducible hero appearance from a save and reliable scene participants
+<!-- re-plan {"cycle_id":"RE-C595","revision":2,"status":"active","type":"offline investigation and conditional presentation integration","global_milestone":"G6","baseline_iteration":2684,"review_baseline":2689,"N":5,"latest_review":"reviews/review-RE-C595-r1.md","cycle_hard_max":10,"operator_loop_command_required":true,"night_window_hours":9,"started_utc":"2026-12-18T04:58:01Z","deadline_utc":"2026-12-18T13:58:01Z","authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0,"next_iteration":2690,"review_by_iteration":2694,"card_source":"docs/NIGHT_QUEUE_2026-12-18.md"} -->
+# RE-C595 r2/G6 — Reproducible hero appearance from a save and reliable scene participants
 
-Follow [the operator's night queue](docs/NIGHT_QUEUE_2026-12-18.md), R1–R13,
-card controls, return conditions and alternatives. Its C594 preamble describes
-the pre-transition state. [Latest review](reviews/review-RE-C594.md). The goal
-is a traceable route from worn items to the frame actually drawn, with explicit
-limits on what the port can show. A decisive blocked link is useful research,
-not acceptance of the downstream behavior.
+[Interval review](reviews/review-RE-C595-r1.md): **extend_budget**, same
+outcome and [night queue](docs/NIGHT_QUEUE_2026-12-18.md), R1–R13. The goal
+is a traceable route from worn items to the frame actually drawn. Distinguish
+a tested resource contract, a proven composition and production Viewer
+acceptance. Do not silently substitute one for another.
 
 ## Entry, budget and stop
 
-- No work on activation. Require the operator's separate OMP `/loop`, verified
-  single ownership, STOP/pause and workflow gates. **Zero game sessions and
-  launches**, including existing sessions. No attach, runtime changes, desktop
-  activity, live Viewer, external actions, legacy access or off-queue work.
-  Use local code, static inputs, saves and retained runs only. Keep protected
-  sources immutable and foreign edits untouched. New diagnostics go under `runs/`.
-- **R10:** record the first `/loop` launch and absolute deadline. Stop at the
-  earliest of nine elapsed hours from that launch, exhaustion of available
-  cards or STOP. No reset across reviews, interruptions or cycles. Preserve
-  pending work at cutoff; no automatic restart. Normal safety stops still apply.
-- Both baselines 2684. First possible start 2685. **N=5**, mandatory mid-night
-  review by 2689 before a sixth start. Count every unique begin, including
-  failed, interrupted and research-only work. Ten maximum per cycle. N is not
-  a quota. Review early only for achieved outcome, material invalidation,
-  necessary protected change or repeated equivalent failure with no useful
-  alternative. Ordinary reviews, reports and transitions to available queue
-  cards within the window need no new grant. Preserve accounting on revisions;
-  at ten close honestly and reselect a distinct remaining outcome, never rename
-  to evade the ceiling.
+- The operator started the single offline `/loop` window at 04:58:01 UTC.
+  Keep [its record](runs/night-2026-12-18/session.json). Stop at **2026-12-18
+  13:58:01 UTC**, available-card exhaustion or STOP, whichever comes first.
+  Preserve pending work; no clock reset or automatic restart. Respect pause,
+  ownership, safety and workflow gates. No new grant for ordinary queue work.
+- **Zero game sessions and launches**, including existing sessions. No DXWnd,
+  attach, runtime changes, visible windows, desktop capture/input, live Viewer,
+  legacy access, external actions, push or off-queue work. Only local code,
+  static inputs, saves and retained runs. Keep protected inputs immutable and
+  foreign edits untouched. New diagnostics go under `runs/`.
+- Cycle baseline 2684. Keep starts and reports 2685–2689 (N01, N09, N05,
+  N06.1, N08). Review baseline 2689; **N=5**, next possible 2690, review by
+  2694. Count every start including failed, interrupted and research-only work.
+  N is not a quota. At ten total, close honestly and select a distinct
+  available outcome within the queue and original window, never rename to
+  escape the ceiling. Review early only for achieved outcome, material
+  invalidation, necessary protected change or repeated equivalent failure
+  with no useful alternative. No per-query or per-obstacle review.
 
-## First interval — start order N01 → N09 → N05 → N06/N08
+## Remaining interval — take the first eligible card, at most five starts
 
-Finish each open evidence chain to a checkable conclusion before switching.
-These are card choices, not a quota of queries or parallel workers.
-
-1. **N01 READY.** Reuse `evidence/wear-formats-20261218.json` and
-   `runs/wear-formats-20261218/`. Follow the SEQ destination from `sub_4239c0`
-   through its owner and indices to the byte read and branch. HAD trailer
-   `+0x210/+0x214` is not the matrix. Contrast the helmet's between-row
-   changes with constant armor and an actual within-row variation on an
-   existing layer. Name the expression and use, or bound the negative.
-2. **N09 READY.** Trace the caller's slot into profile selection, comparing
-   name-table references and slot flow. Join `replay/wear_slots.py` to the
-   saved worn owner (`replay/hero_card.py`, `hero_items.py`), not the bag.
-   Compare the same weapon worn vs carried, or specify the missing save.
-3. **N05 READY.** Explain or delimit the one containment exception against
-   the other 3010 and matched profile/action rows. Naming it is insufficient.
-4. **N06 part 1 and N08 READY.** Characterize degenerate IAD points against
-   ordinary and valid negative coordinates; measure frame, visible bounds and
-   bottom across rows/actions. Report spread, not a fitted anchor. N06 part 2
-   requires N01 and actual consumer treatment, not a sentinel inferred from data.
+1. **N10 P0 READY, save side.** Resolve the N09 contradiction as part of this
+   contract. `evidence/wear-appearance-20261218.json` and the retained
+   `runs/wear-formats-20261218/wear-formats.json` contradict the hand-group
+   zero. Reconcile all 88 slotted and 43 unslotted names against normalized
+   `wear/<profile>/<kind>/<group>/…` paths, retaining all placements and
+   mismatches. Reuse `tools/wear_appearance_report.py:worn_table/group_census`,
+   `replay/wear_slots.py`, `hero_card.py` and `hero_items.py`. Require
+   Arbalet_platina under xbows_guns/weapon and Bow_derevo under bows/weapon
+   as positive controls; contrast slotless armor. Explicitly supersede the
+   false negative; do not assume why it happened or infer an active selector.
+   Test real a52e slot1 group-2 slices: all ten rows, UID → tech → group →
+   candidate standing resources with source for each field. Exclude bag
+   records, mark absent fields and explicitly refuse unsupported mappings
+   (including RNG_1_10_2 and BRL_1_01_3). No silent loss or guessed profile.
+2. **N02 P0 READY for data only; semantics COND(N01 reader).** Tabulate
+   file × layer × action value sets; contrast 0/1/2 for the same layer,
+   stating missing comparisons. Separate header width from payload and
+   mixed-column run_shield from between-row helmet variation. No hidden,
+   variant, offset or rank interpretation from correlation.
+3. **N11 P1 COND(N10)** then **N16a P1 COND(N10+N11)** take priority when
+   supported. Compare distinct save identities (a52e ≠ 52ab), CBW, BOW and
+   a third profile where available. Resource names alone are not save
+   controls. Give exact missing-save criteria if necessary. Only on a
+   supported manifest compare identical variants, one changed item within
+   profile and separately bows → xbows_guns using `replay/save_editor.py`.
+   Report every changed layer; no tuning. No native active-profile claim.
+4. Fill remaining places in order: **N13 P1 READY geometry only** (test
+   `x ↔ frame_w−x−w` across profiles with symmetric and asymmetric rows;
+   reading COND on N01/N12), **N07 P1 READY** (compare all seven HAD h2
+   sizes and nine-entry trailers; matching coordinates do not prove direction),
+   **N14 P1 READY** (trace HAD timing vs movement producer using 0x10,
+   0x20 and another action; number equality is not provenance). Thus if
+   N11/N16a stay unavailable the five are N10, N02, N13, N07, N14.
+   Do not consume a start just to repeat a known blocked dependency.
 
 ## Branches and acceptance
 
@@ -59,16 +72,11 @@ These are card choices, not a quota of queries or parallel workers.
   card; keep only independently supported portions. After two genuinely
   different controlled methods without signal, record scope, controls, unknown
   and return condition, then take another available route. No claim of absence.
-- N01 gates N02 semantics, N03 equal-value ordering and N12 action/frame
-  selection. N03 gates N04 base placement. Without a reader, N02 may tabulate
-  values and N13 may test mirror geometry only; N13 row reading needs N01/N12.
-  N07 trailer comparisons and N14 timing provenance are independent. Matching
-  numbers or loader order cannot establish a shared producer or draw order.
-- N10 save-side contract is READY even if N09 stalls. Test actual save slices,
-  provenance, absent fields and explicit refusal of unknown groups. No inferred
-  active slot. N11 requires N10 and distinct save/profile identities. N16a needs
-  N10+N11: compare identical manifests, one changed item within profile and
-  separately a weapon-profile switch. Keep a52e and 52ab distinct.
+- N01 found a writer, not a reader. **COND:** N03 equal-value ordering,
+  N06.2 sentinel handling and N12 action/frame selection need that consumer;
+  N04 body placement needs N03. Loader order is not draw order. Only new
+  discriminating evidence justifies returning. N08 measured logical cell
+  dimensions and variable visible margins, not native foot registration.
 - N15 only after N03+N04+N08 prove order including pixel-changing ties, body
   position and anchor. Compare one cell with and without a layer. N16b needs
   that composite and the N16a variants: measure unchanged and changed pixel

@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C595",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2684,
+  "review_baseline": 2689,
+  "review_budget": 5,
+  "next_iteration": 2690,
+  "review_by_iteration": 2694,
+  "preserved_iterations": [
+    2685,
+    2686,
+    2687,
+    2688,
+    2689
+  ],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2685": "completed",
+    "2686": "completed",
+    "2687": "completed",
+    "2688": "completed",
+    "2689": "completed"
+  },
+  "review_path": "reviews/review-RE-C595-r1.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2684,
+  "superseded_review_budget": 5,
+  "iteration_range": [
+    2685,
+    2689
+  ],
+  "cycle_started_iteration_ids": [
+    2685,
+    2686,
+    2687,
+    2688,
+    2689
+  ],
+  "final_interval_iteration_ids": [
+    2685,
+    2686,
+    2687,
+    2688,
+    2689
+  ],
+  "remaining_ceiling_starts": 5,
+  "canonical_reports": [
+    {
+      "iteration": 2685,
+      "iteration_id": "Iteration2685",
+      "cycle_id": "RE-C595",
+      "outcome": "completed",
+      "body_sha256": "bca844b322e9057cc9aae064b901de8e3767c416d99f32beed808f61620f6ccd"
+    },
+    {
+      "iteration": 2686,
+      "iteration_id": "Iteration2686",
+      "cycle_id": "RE-C595",
+      "outcome": "completed",
+      "body_sha256": "dfddcf4ea322906ddbc7d58db7e4adb4fce051c4527f9195f0c864bbcc14de6a"
+    },
+    {
+      "iteration": 2687,
+      "iteration_id": "Iteration2687",
+      "cycle_id": "RE-C595",
+      "outcome": "completed",
+      "body_sha256": "30cca4f7d0e1e85ff2d62396c0a29d907ac6a95df30c95cafc32493b6f74eb9b"
+    },
+    {
+      "iteration": 2688,
+      "iteration_id": "Iteration2688",
+      "cycle_id": "RE-C595",
+      "outcome": "completed",
+      "body_sha256": "671869095dd31ba416d92c67f422dc87e2694807e4b595b8a3d77b1456aeeeb1"
+    },
+    {
+      "iteration": 2689,
+      "iteration_id": "Iteration2689",
+      "cycle_id": "RE-C595",
+      "outcome": "completed",
+      "body_sha256": "3361ea6555d72aa80ead91d2f7f370395c2a570f487153c61d1730f140cf3c8e"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C595/task-plan-r1.md",
+      "sha256": "d7baf637a5ac67ee625b1f9562f7d15c659f46e970fc9841039235ac30c2e159"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C595/iteration-reports-r1-to-r2.md",
+      "sha256": "c5974048c5f292b45b086fe25450ea190dc92d737390fddc1d15874c0cd66b58"
+    }
+  },
+  "review_sha256": "62655890e6ac798ae7d646579ea9b255e13900f52fcaa11f2e600db0f2b90881",
+  "pre_revision_path": "reviews/transitions/RE-C595-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "f10d92d8dc0015f506578572bdf7438e689c1429313d56c0b417a1a58c641c71",
+  "outcome": "Offline data and loader findings only. N09 hand-group zero contradicted by retained CBW and BOW placements. Active profile, SEQ consumer, order and native anchor unresolved. Continue the planned save-side contract and independent data branches.",
+  "deadline_utc": "2026-12-18T13:58:01Z"
+}

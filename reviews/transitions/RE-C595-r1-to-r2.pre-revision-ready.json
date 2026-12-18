@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C595",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2684,
+  "review_baseline": 2689,
+  "review_budget": 5,
+  "next_iteration": 2690,
+  "review_by_iteration": 2694,
+  "preserved_iterations": [
+    2685,
+    2686,
+    2687,
+    2688,
+    2689
+  ],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2685": "completed",
+    "2686": "completed",
+    "2687": "completed",
+    "2688": "completed",
+    "2689": "completed"
+  },
+  "review_path": "reviews/review-RE-C595-r1.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "d7baf637a5ac67ee625b1f9562f7d15c659f46e970fc9841039235ac30c2e159",
+    "AUTONOMOUS_RE_REPORTS.md": "c5974048c5f292b45b086fe25450ea190dc92d737390fddc1d15874c0cd66b58",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "f2c0e81f8281e2e46cf0969a05ce12533df5c984e16aa6520af409327279ea05",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "b22b79090d944e7ec4a6f3ef6a91097afeac49a8983ed8a38a6800de1f219f9e"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C595/task-plan-r1.md",
+    "reports": "reviews/archive/RE-C595/iteration-reports-r1-to-r2.md"
+  },
+  "helper_decision": "review_pending",
+  "review_trigger": "Five starts at N=5; same offline queue and absolute cutoff.",
+  "session_path": "runs/night-2026-12-18/session.json",
+  "deadline_utc": "2026-12-18T13:58:01Z"
+}
