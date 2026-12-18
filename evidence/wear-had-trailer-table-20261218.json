@@ -1,0 +1,24 @@
+{
+  "title": "The HAD trailer is one identical 3x3 direction-offset table; the h2 sheet-dim claim is not reproduced",
+  "date": "2026-12-18",
+  "iteration": "Iteration2695",
+  "state_integrity": {"recorded_at_iteration": 2695},
+  "queue_card": "N07",
+  "base_commit": "73af85e035",
+  "sources": ["wear.pak HAD members of all 7 profiles via pak_reader.Pak and replay/wear_formats.parse_had"],
+  "trailer": {
+    "fact": "all seven HAD trailers are byte-identical: 9 entries of 8 bytes, each two int32, in lexicographic order (-1,-1), (-1,0), (-1,1), (0,-1), (0,0), (0,1), (1,-1), (1,0), (1,1) - the complete 3x3 neighbourhood.",
+    "confidence": "DIRECT",
+    "reading": "a direction-offset table indexed by the 9 movement rows (HYPOTHESIS for the index order and use; the content is proven)"
+  },
+  "consumer": {
+    "fact": "the count and table are stored at the wear object's +0x210/+0x214 (N01) and freed later; no reader that indexes the entries was reached.",
+    "confidence": "COND"
+  },
+  "h2_check": {
+    "fact": "for xbows_guns, h2[0],h2[1] never equals the base-body CSX sheet size (9/9 mismatch; e.g. rt_stay h2 (138,195) vs sheet (648,510)), nor the rt_stay layer sheets (weapon 588x230, armor 384x190, elbarms 348x240, helmet 156x55).",
+    "confidence": "LIMITED NEGATIVE (5 sheet comparisons for one action)",
+    "consequence": "the earlier statement 'h2 = sheet dims' is NOT reproduced; h2 stays unverified, not refuted (another sheet or another field pairing may be meant)"
+  },
+  "open": {"h2_meaning": "unverified", "trailer_index_order": "the mapping entry -> movement row is not proven"}
+}
