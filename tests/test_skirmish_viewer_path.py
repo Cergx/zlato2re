@@ -1835,6 +1835,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 composition_name = None
                 mismatch = None
                 hero_clean = None
+                hero_crop_match = None
                 if composition is not None:
                     import numpy
                     composition_name = 'frame-%02d-composition.png' % len(frames)
@@ -1852,6 +1853,9 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     hx, hy = entry['hero_at']
                     hero_clean = bool(not diff[max(0, hy - 120):hy + 10,
                                                max(0, hx - 40):hx + 40].any())
+                    hero_crop_match = (
+                        expected.crop(entry['hero_box']).tobytes()
+                        == image.crop(entry['hero_box']).tobytes())
                 direction = (tuple(presentation.direction)
                              if hasattr(presentation, 'direction') else None)
                 frames.append({
@@ -1871,11 +1875,14 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     'mirror': direction[1] if direction else None,
                     'column': entry['column'],
                     'widget_sha256': entry['image_sha256'],
+                    'hash_basis': 'PIL Image.tobytes() of the RGBA frame, '
+                                  'not the PNG file bytes',
                     'composition_sha256': (hashlib.sha256(
                         composition.tobytes()).hexdigest()
                         if composition is not None else None),
                     'widget_vs_composition': mismatch,
                     'hero_region_widget_matches': hero_clean,
+                    'hero_crop_matches_composition': hero_crop_match,
                     'hero_crop_sha256': entry['hero_crop_sha256'],
                     'label': entry['label'],
                 })
@@ -1893,9 +1900,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 point = view.world_to_widget(hero_world)
                 hx = int(point[0] - view.image_rect[0])
                 hy = int(point[1] - view.image_rect[1])
-                crop = image.crop((max(0, hx - 40), max(0, hy - 120),
-                                   min(image.size[0], hx + 40),
-                                   min(image.size[1], hy + 10)))
+                hero_box = (max(0, hx - 40), max(0, hy - 120),
+                            min(image.size[0], hx + 40),
+                            min(image.size[1], hy + 10))
+                crop = image.crop(hero_box)
                 entry = {
                     'tag': tag,
                     'cell': tuple(ui.movement.current_cell),
@@ -1912,6 +1920,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     if hasattr(presentation, 'direction') else None,
                     'column': getattr(presentation, 'column', None)
                     if hasattr(presentation, 'column') else None,
+                    'phase_first': getattr(presentation, 'first', None),
                     'ap': sk['state']['pools']['hero'][1] if sk else None,
                     'cast_ap': ((ui.state.get('saved_cast') or [None])[0]
                                 or [None, None, None])[2],
@@ -1920,6 +1929,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     'hero_crop_sha256': hashlib.sha256(
                         crop.tobytes()).hexdigest(),
                     'hero_at': [hx, hy],
+                    'hero_box': hero_box,
                     'image_sha256': hashlib.sha256(
                         image.tobytes()).hexdigest(),
                 }
@@ -1937,6 +1947,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                             'the click did not start a stepped walk')
             self.assertEqual(clicked['cell'], (73, 81))
             self.assertLess(clicked['ticks'], 65)
+            start_float = tuple(clicked['float'])
             shot('start')
             for _ in range(600):
                 pump()
@@ -1944,18 +1955,26 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 if entry['turning'] and not any(f['tag'] == 'turn'
                                                 for f in frames):
                     shot('turn')
+                steps = [f for f in frames if f['tag'].startswith('step')]
+                if (entry['pending'] and not entry['turning']
+                        and entry['presentation'] == 'WalkPhase'
+                        and not entry['walk_ticks']
+                        and not any(f['tag'] == 'turn release'
+                                    for f in frames)):
+                    # turning was just removed: still no published step
+                    shot('turn release')
                 if (entry['pending']
                         and entry['presentation'] == 'WalkPhase'
-                        and len([f for f in frames
-                                 if f['tag'].startswith('step')]) < 3
-                        and entry['column'] not in [
-                            f['column'] for f in frames
-                            if f['tag'].startswith('step')]
-                        and entry['cell'] not in [
-                            f['cell'] for f in frames
-                            if f['tag'].startswith('step')]):
-                    shot('step %d' % len([f for f in frames
-                                         if f['tag'].startswith('step')]))
+                        and entry['walk_ticks']
+                        and tuple(entry['float']) != start_float
+                        and len(steps) < 3
+                        and entry['column'] not in [f['column'] for f in steps]
+                        and entry['cell'] not in [f['cell'] for f in steps]):
+                    shot('step %d' % len(steps))
+                if (entry['pending'] and entry['heading'] == 15
+                        and not any(f['tag'] == 'row change h15'
+                                    for f in frames)):
+                    shot('row change h15')
                 if not entry['pending']:
                     break
             self.assertFalse(rows[-1]['pending'], 'the walk never finished')
@@ -2058,6 +2077,139 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 self.assertEqual(frame['cell'], (73, 81))
                 continue
             self.assertTrue(frame['hero_region_widget_matches'], frame['tag'])
+        frames = {frame['tag']: frame for frame in self._walk_frames}
+        start = frames['start']
+        arrival = frames['arrival']
+        # the turning removal is its own transitional frame: the column is
+        # published but no walk tick has run and the position is the start
+        release = frames['turn release']
+        self.assertEqual(release['walk_ticks'], 0)
+        self.assertEqual(tuple(release['float']), tuple(start['float']))
+        self.assertEqual(tuple(release['cell']), tuple(start['cell']))
+        # three REAL intermediate positions: a published walk tick each, a
+        # moved float, distinct cells outside start/arrival, distinct
+        # phases and the requested pose actually in the installed image
+        steps = [frames['step %d' % k] for k in range(3)]
+        for step in steps:
+            self.assertGreater(step['walk_ticks'], 0, step['tag'])
+            self.assertNotEqual(tuple(step['float']), tuple(start['float']),
+                                step['tag'])
+            self.assertNotIn(tuple(step['cell']),
+                             (tuple(start['cell']), tuple(arrival['cell'])))
+            self.assertTrue(step['hero_crop_matches_composition'],
+                            step['tag'])
+        self.assertEqual(len({tuple(s['cell']) for s in steps}), 3)
+        self.assertEqual(len({s['column'] for s in steps}), 3)
+        # the start phase is not spent on the turn: the first published
+        # walk tick gets the phase's first column
+        walked = [r for r in rows if r['presentation'] == 'WalkPhase'
+                  and r['walk_ticks']]
+        self.assertEqual(walked[0]['column'], walked[0]['phase_first'])
+
+    def test_training_walk_real_time_intervals(self):
+        # No frozen clock here: the real monotonic time drives the same
+        # scheduler, and the table records when each column was displayed.
+        # Nothing heavy (no PNG encoding) runs inside the measured ticks.
+        record = {}
+
+        def driver(ctx):
+            import time
+            from unittest import mock
+            import replay.input_play as ip
+            root = ctx['root']
+            training, _end, _attack, ground = ctx['find'](root)
+            real = ip.compose_movement_view
+            seen = []
+
+            def recording(*a, **k):
+                out = real(*a, **k)
+                seen.append(k.get('presentation'))
+                return out
+            patcher = mock.patch.object(ip, 'compose_movement_view', recording)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+            start = time.perf_counter()
+            training.invoke()
+            root.update()
+            record['on_cold_callback'] = time.perf_counter() - start
+            ui = ctx['captured'][-1]
+            view = widget_map_view(root, ui, ground)
+            point = view.world_to_widget((834, 778))
+            ctx['click'](ground, int(round(point[0])), int(round(point[1])))
+            record['point'] = [int(round(point[0])), int(round(point[1]))]
+            record['post_click'] = {
+                'pending': ui.state.get('walk_command') is not None,
+                'skirmish': bool(ui.state.get('skirmish')),
+                'training': bool(ui.state.get('skirmish_training')),
+                'cell': list(ui.movement.current_cell),
+                'label': str(ui.label.cget('text')) if ui.label else None,
+            }
+            samples = []
+            t0 = time.perf_counter()
+            last_display = t0
+            last_column = None
+            first_step = None
+            turn_change = None
+            last_heading = ui.movement.heading
+            for _iteration in range(900):
+                # one real scheduler interval: the 16 ms movement timer
+                # becomes due, so the update processes exactly its ticks
+                deadline = time.perf_counter() + 0.016
+                while time.perf_counter() < deadline:
+                    root.update()
+                now = time.perf_counter()
+                presentation = seen[-1] if seen else None
+                column = getattr(presentation, 'column', None)
+                if column is not None and column != last_column:
+                    samples.append({
+                        't_ms': round((now - t0) * 1000.0, 2),
+                        'since_display_ms': round(
+                            (now - last_display) * 1000.0, 2),
+                        'column': column,
+                        'cell': list(ui.movement.current_cell),
+                        'walk_ticks': (ui.state.get('walk_command')
+                                       or {}).get('walk_ticks'),
+                    })
+                    last_display = now
+                    last_column = column
+                if first_step is None and (
+                        ui.state.get('walk_command') or {}).get('walk_ticks'):
+                    first_step = round((now - t0) * 1000.0, 2)
+                if ui.movement.heading != last_heading:
+                    if turn_change is None:
+                        turn_change = round((now - t0) * 1000.0, 2)
+                    last_heading = ui.movement.heading
+                if ui.state.get('walk_command') is None:
+                    break
+            record['total_ms'] = round((time.perf_counter() - t0) * 1000.0, 2)
+            record['samples'] = samples
+            record['first_step_ms'] = first_step
+            record['first_heading_change_ms'] = turn_change
+            record['arrived'] = list(ui.movement.current_cell)
+            sk = ui.state.get('skirmish')
+            record['ap'] = (sk['state']['pools']['hero'][1]
+                            if sk else None)
+            start = time.perf_counter()
+            training.invoke()
+            root.update()
+            record['off'] = time.perf_counter() - start
+            start = time.perf_counter()
+            training.invoke()
+            root.update()
+            record['on_warm'] = time.perf_counter() - start
+
+        out = self.ARTIFACTS / 'flag-walk'
+        out.mkdir(parents=True, exist_ok=True)
+        self._hidden_run(1280, 720, driver, ['--training-wear',
+                                            '--training-walk'])
+        import json
+        (out / 'realtime.json').write_text(
+            json.dumps(record, indent=1, ensure_ascii=False),
+            encoding='utf-8')
+        self.assertEqual(tuple(record['arrived']), (69, 86))
+        self.assertEqual(record['ap'], 30)
+        self.assertGreaterEqual(len(record['samples']), 3)
+        self.assertIsNotNone(record['first_step_ms'])
 
     def test_training_wallet_change_cancels_the_walk_in_a_hidden_window(self):
         # Preview wallet during a pending walk: the route is cancelled in the

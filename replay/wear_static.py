@@ -59,9 +59,14 @@ class Assembly:
     top_layers: Mapping[Tuple[int, int], Tuple[str, ...]]
     ambiguous: Tuple[Mapping, ...]
     collapsed: Tuple[Mapping, ...] = field(default=())
+    # Pre-rendered RGBA when the caller skipped the per-pixel diagnostics;
+    # frame() then returns it instead of drawing ``colours``.
+    array: np.ndarray = None
 
     def frame(self):
         """RGBA array: established masked colour, opaque on the silhouette."""
+        if self.array is not None:
+            return self.array
         width, height = self.canvas
         out = np.zeros((height, width, 4), dtype=np.uint8)
         for (x, y), colour in self.colours.items():
@@ -153,7 +158,7 @@ def _validate(layers, orders, canvas):
     return kinds
 
 
-def assemble(layers, orders, canvas=None):
+def assemble(layers, orders, canvas=None, diagnose=True):
     """Visible colour per pixel over every admissible order.
 
     A pixel whose visible masked colour is the same under every order is
@@ -161,6 +166,10 @@ def assemble(layers, orders, canvas=None):
     than one possible masked colour makes the whole result AMBIGUOUS: the
     ambiguous entries carry coordinates, layers and colours and no frame is
     produced for them.
+
+    ``diagnose=False`` skips the per-pixel diagnostic dictionaries when the
+    result is unambiguous (the frame is rendered with numpy instead); an
+    AMBIGUOUS result still runs the full path so its entries are kept.
     """
     kinds = _validate(layers, orders, canvas)
     width = canvas[0] if canvas else max(l.x + l.pixels.shape[1]
@@ -209,6 +218,21 @@ def assemble(layers, orders, canvas=None):
     distinct[1:] = ordered[1:] != ordered[:-1]
     variants = distinct.sum(axis=0)
     ambiguous = variants > 1
+    if not diagnose and not ambiguous.any():
+        value = ordered[0]
+        rgb = np.empty((len(xs), 3), dtype=np.uint8)
+        rgb[:, 0] = (value >> 16) & 255
+        rgb[:, 1] = (value >> 8) & 255
+        rgb[:, 2] = value & 255
+        out = np.zeros((height, width, 4), dtype=np.uint8)
+        out[ys, xs, :3] = rgb
+        out[ys, xs, 3] = 255
+        colours = dict(zip(zip(xs.tolist(), ys.tolist()),
+                           (tuple(int(v) for v in pixel)
+                            for pixel in rgb.tolist())))
+        return Assembly(canvas=(width, height), layers=kinds, orders=count,
+                        status='EXACT', colours=colours, top_layers={},
+                        ambiguous=(), collapsed=(), array=out)
     colours = {}
     top_layers = {}
     collapsed = []

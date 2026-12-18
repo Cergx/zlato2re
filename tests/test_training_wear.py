@@ -6,6 +6,7 @@ Viewer uses (no second Tk window is opened here).
 """
 import sys
 import unittest
+from collections import OrderedDict
 from pathlib import Path
 from unittest import mock
 
@@ -160,8 +161,12 @@ class TrainingWearAdapterTest(unittest.TestCase):
         disputed = tuple(assembly.ambiguous[0]['canvas'])
         self.assertEqual(int(frame[disputed[1], disputed[0], 3]), 0)
         from unittest import mock
-        with mock.patch.object(self.tw, 'assemble_pose',
-                               return_value=(assembly, base_rect, bbox)):
+        from wear_static import WearStaticError
+        with mock.patch.object(self.tw, 'assemble_cycle',
+                               side_effect=WearStaticError('no cycle')), \
+                mock.patch.object(self.tw, '_DIRECTIONS', {}), \
+                mock.patch.object(self.tw, 'assemble_pose',
+                                  return_value=(assembly, base_rect, bbox)):
             result = self.tw._resolve(self.saved['saved_save_sha256'],
                                       self.saved['saved_worn'])
         self.assertIsNone(result['sprite'])
@@ -478,6 +483,183 @@ class StanceDirectionTest(unittest.TestCase):
                                               (heading, column))
 
 
+class DirectionRowCacheTest(unittest.TestCase):
+    """The canonical row cache: one assembly per row, shared by directions."""
+
+    @classmethod
+    def setUpClass(cls):
+        import training_wear
+        cls.tw = training_wear
+        cls.saved = saved_state()
+        cls.sha = cls.saved['saved_save_sha256']
+        cls.worn = cls.saved['saved_worn']
+
+    def setUp(self):
+        from unittest import mock
+        self.patcher = mock.patch.object(self.tw, '_DIRECTIONS',
+                                         OrderedDict())
+        self.patcher.start()
+        self.addCleanup(self.patcher.stop)
+
+    def _count(self):
+        from unittest import mock
+        calls = []
+        real = self.tw.assemble_cycle
+
+        def counting(*a, **k):
+            calls.append((k.get('action', 'rt_stay'), k.get('row')))
+            return real(*a, **k)
+        patcher = mock.patch.object(self.tw, 'assemble_cycle', counting)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        return calls
+
+    def test_both_full_passes_assemble_fourteen_rows_and_the_second_none(self):
+        calls = self._count()
+        for heading in range(10, 26):
+            self.tw.walk_cycle(self.sha, self.worn, heading)
+        for heading in range(0, 8):
+            self.tw.stance_cycle(self.sha, self.worn, heading)
+        first = len(calls)
+        self.assertEqual(first, 14, calls)
+        self.assertEqual(len(set(calls)), 14)
+        calls.clear()
+        for heading in range(10, 26):
+            self.tw.walk_cycle(self.sha, self.worn, heading)
+        for heading in range(0, 8):
+            self.tw.stance_cycle(self.sha, self.worn, heading)
+        self.assertEqual(calls, [])
+
+    def test_mirrored_direction_first_reuses_the_straight_row(self):
+        calls = self._count()
+        from PIL import Image
+        frames7, rect7 = self.tw.stance_cycle(self.sha, self.worn, 7)
+        self.assertEqual(len(calls), 1)
+        frames1, rect1 = self.tw.stance_cycle(self.sha, self.worn, 1)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(rect1, rect7)
+        resolved = self.tw.training_wear_frame(self.sha, self.worn)
+        straight, _rect = self.tw.assemble_cycle(
+            resolved['_wear'], resolved['_entries'],
+            row=1, order_constraints=self.tw.ORDER_TRANSFER)
+        for got, want in zip(frames1, straight):
+            self.assertEqual(got.tobytes(), want.tobytes())
+        for got, want in zip(frames7, straight):
+            self.assertEqual(got.tobytes(),
+                             want.transpose(Image.FLIP_LEFT_RIGHT).tobytes())
+        self.assertEqual(self.tw.stance_anchor(54, True),
+                         (54 - 25, 88))
+
+    def test_two_sessions_share_frames_but_keep_their_own_phase(self):
+        one = self.tw.StancePhase()
+        two = self.tw.StancePhase()
+        one.activate(self.sha, self.worn)
+        two.activate(self.sha, self.worn)
+        one.update(1000, True, 3)
+        two.update(1000, True, 3)
+        self.assertIs(one.frame(), two.frame())
+        one.update(1000 + 2 * self.tw.STANCE_TICK_MS, True, 3)
+        two.update(1000 + 2 * self.tw.STANCE_TICK_MS, True, 3)
+        self.assertEqual(one.column, two.column)
+        self.assertIs(one.frame(), two.frame())
+        one.update(1000 + 3 * self.tw.STANCE_TICK_MS, True, 3)
+        self.assertNotEqual(one.column, two.column)
+
+    def test_a_changed_set_or_archive_never_reuses_a_row(self):
+        calls = self._count()
+        self.tw.stance_cycle(self.sha, self.worn, 3)
+        before = len(calls)
+        self.tw.stance_cycle(self.sha, self.worn, 3)
+        self.assertEqual(len(calls), before)
+        from wear_static import WearStaticError
+        with self.assertRaises(WearStaticError):
+            self.tw.stance_cycle('0' * 64, self.worn, 3)
+        self.assertEqual(len(calls), before)
+        resolved = self.tw.training_wear_frame(self.sha, self.worn)
+        self.assertNotEqual(
+            self.tw._row_key(resolved['_wear'], self.worn, 'rt_stay', 3),
+            self.tw._row_key(resolved['_wear'], self.worn[:-1], 'rt_stay', 3))
+        archive_a, archive_b = object(), object()
+        self.assertNotEqual(
+            self.tw._row_key(archive_a, self.worn, 'rt_stay', 3),
+            self.tw._row_key(archive_b, self.worn, 'rt_stay', 3))
+
+    def test_storage_is_bounded_without_clearing_the_used_set(self):
+        cache = OrderedDict()
+        for index in range(self.tw._DIRECTIONS_LIMIT + 5):
+            self.tw._lru_put(cache, index, index, self.tw._DIRECTIONS_LIMIT)
+        self.assertEqual(len(cache), self.tw._DIRECTIONS_LIMIT)
+        self.assertIn(self.tw._DIRECTIONS_LIMIT - 1, cache)
+        self.assertNotIn(0, cache)
+        for heading in range(10, 26):
+            self.tw.walk_cycle(self.sha, self.worn, heading)
+        self.assertEqual(len(self.tw._DIRECTIONS), 9)
+
+    def test_a_refusal_is_retried_and_neighbours_do_not_hide_it(self):
+        from unittest import mock
+        from wear_static import WearStaticError
+        real = self.tw.assemble_cycle
+        state = {'fail': True}
+
+        def failing(*a, **k):
+            if k.get('row') == 3 and state['fail']:
+                state['fail'] = False
+                raise WearStaticError('temporary archive refusal',
+                                      member='x.iad')
+            return real(*a, **k)
+        with mock.patch.object(self.tw, 'assemble_cycle', failing):
+            self.tw.stance_cycle(self.sha, self.worn, 2)
+            with self.assertRaises(WearStaticError) as caught:
+                self.tw.stance_cycle(self.sha, self.worn, 3)
+            self.assertEqual(caught.exception.reason,
+                             'temporary archive refusal')
+            self.tw.stance_cycle(self.sha, self.worn, 4)
+        frames, _rect = self.tw.stance_cycle(self.sha, self.worn, 3)
+        self.assertEqual(len(frames), 12)
+
+    def test_the_stance_never_reads_the_walk_sheet(self):
+        from unittest import mock
+        actions = []
+        real = self.tw.descriptors
+
+        def counting(*a, **k):
+            actions.append(k.get('action', 'rt_stay'))
+            return real(*a, **k)
+        with mock.patch.object(self.tw, 'descriptors', counting):
+            for heading in range(0, 8):
+                self.tw.stance_cycle(self.sha, self.worn, heading)
+        self.assertNotIn('rt_go', actions)
+
+    def test_every_heading_matches_the_canonical_row(self):
+        from PIL import Image
+        resolved = self.tw.training_wear_frame(self.sha, self.worn)
+        for heading in range(0, 8):
+            row, mirror = self.tw.stance_cell(heading)
+            frames, rect = self.tw.stance_cycle(self.sha, self.worn, heading)
+            self.assertEqual(rect, tuple(resolved['base_rect']))
+            canonical = self.tw.assemble_cycle(
+                resolved['_wear'], resolved['_entries'], row=row,
+                order_constraints=self.tw.ORDER_TRANSFER)[0]
+            for got, want in zip(frames, canonical):
+                expected = (want.transpose(Image.FLIP_LEFT_RIGHT)
+                            if mirror else want)
+                self.assertEqual(got.tobytes(), expected.tobytes())
+                self.assertEqual(got.getchannel('A').getextrema(), (0, 255))
+        for heading in range(10, 26):
+            row, mirror = self.tw.walk_cell(heading)
+            frames, _rect = self.tw.walk_cycle(self.sha, self.worn, heading)
+            canonical = self.tw.assemble_cycle(
+                resolved['_wear'], resolved['_entries'], row=row,
+                columns=self.tw.WALK_COLUMNS,
+                order_constraints=self.tw.ORDER_TRANSFER,
+                action=self.tw.WALK_ACTION)[0]
+            self.assertEqual(len(frames), 12)
+            for got, want in zip(frames, canonical):
+                expected = (want.transpose(Image.FLIP_LEFT_RIGHT)
+                            if mirror else want)
+                self.assertEqual(got.tobytes(), expected.tobytes())
+
+
 class WearAccessFailureTest(unittest.TestCase):
     """An unreadable wear.pak keeps the previous appearance and is retried."""
 
@@ -487,7 +669,7 @@ class WearAccessFailureTest(unittest.TestCase):
         self.training_wear = training_wear
         # Isolated caches: no result depends on test order.
         for name, value in (('_CACHE', {}), ('_WEAR_PAK', []),
-                            ('_PLACED', {})):
+                            ('_PLACED', {}), ('_DIRECTIONS', {})):
             patcher = mock.patch.object(training_wear, name, value)
             patcher.start()
             self.addCleanup(patcher.stop)
@@ -704,7 +886,8 @@ class StanceCycleTest(unittest.TestCase):
         from wear_static import WearStaticError
         with mock.patch.object(self.tw, 'assemble_cycle',
                                side_effect=WearStaticError('no cycle')):
-            with mock.patch.object(self.tw, '_CACHE', {}):
+            with mock.patch.object(self.tw, '_CACHE', {}), \
+                    mock.patch.object(self.tw, '_DIRECTIONS', {}):
                 resolved = self.tw.training_wear_frame(self.sha, self.worn)
         self.assertIsNotNone(resolved['sprite'])
         self.assertEqual(resolved['cycle'], ())

@@ -126,9 +126,18 @@ ORDER_TRANSFER = (('helmet', 'below', 'weapon'),)
 
 _BACK = chr(92)
 _WEAR_PAK = []
-_CACHE = {}
-_PLACED = {}
-_DIRECTIONS = {}
+from collections import OrderedDict
+
+_CACHE = OrderedDict()
+_PLACED = OrderedDict()
+_DIRECTIONS = OrderedDict()
+# Bounded LRU limits: one full set needs 14 direction rows (9 rt_go + 5
+# rt_stay) and 2 descriptor sets, so ordinary use of one set never evicts
+# itself; a changed set or archive ages out entry by entry instead of a
+# full clear.
+_DIRECTIONS_LIMIT = 24
+_PLACED_LIMIT = 16
+_CACHE_LIMIT = 4
 
 
 class StaticFrame(object):
@@ -287,7 +296,7 @@ def descriptors(wear, profile=POSE_PROFILE, action=POSE_ACTION,
     cache_key = (id(wear), profile, action, tuple(worn_entries or ()))
     hit = _PLACED.get(cache_key)
     if hit is not None:
-        return hit
+        return _lru_hit(_PLACED, cache_key)
     from csx import decode as decode_csx
     from wear_formats import had_blocks, iad_blocks, parse_had, parse_iad
 
@@ -318,13 +327,11 @@ def descriptors(wear, profile=POSE_PROFILE, action=POSE_ACTION,
         sheet = decode_csx(wear.read(sheet_member))
         grid = _tiling(sheet, h1[0], len(t1) // h1[0], kind)
         placed.append((kind, sheet, grid, h1[3], h1[4]))
-    if len(_PLACED) > 8:
-        _PLACED.clear()
-    _PLACED[cache_key] = placed
+    _lru_put(_PLACED, cache_key, placed, _PLACED_LIMIT)
     return placed
 
 
-def _assemble_placed(placed, cell, order_constraints=()):
+def _assemble_placed(placed, cell, order_constraints=(), diagnose=True):
     """(assembly, base_rect, silhouette_bbox) of one cell of placed layers."""
     layers = []
     for kind, sheet, grid, x, y in placed:
@@ -336,7 +343,7 @@ def _assemble_placed(placed, cell, order_constraints=()):
         orders = admissible_orders([layer.kind for layer in layers])
     if not orders:
         raise WearStaticError('no admissible orders', cell=cell)
-    assembly = assemble(layers, orders)
+    assembly = assemble(layers, orders, diagnose=diagnose)
     base = [layer for layer in layers if layer.kind == 'base'][0]
     base_rect = (base.x, base.y, int(base.pixels.shape[1]),
                  int(base.pixels.shape[0]))
@@ -384,26 +391,99 @@ def _pose_frame(assembly, base_rect, bbox):
     return Image.fromarray(frame, 'RGBA')
 
 
+def _lru_hit(cache, key):
+    """Touch a cache hit; plain dicts (test isolation) have no order."""
+    if hasattr(cache, 'move_to_end'):
+        cache.move_to_end(key)
+    return cache[key]
+
+
+def _lru_put(cache, key, value, limit):
+    """Insert and evict the oldest entries beyond the bound."""
+    cache[key] = value
+    while len(cache) > limit:
+        if isinstance(cache, OrderedDict):
+            cache.popitem(last=False)
+        else:
+            del cache[next(iter(cache))]
+
+
+def _worn_signature(worn):
+    """A stable identity of the layer set: entries or resolved tuples."""
+    out = []
+    for item in worn or ():
+        if hasattr(item, 'item_reference'):
+            out.append((item.item_reference, item.kind))
+        else:
+            kind, group = item[0], item[1]
+            out.append((group, kind))
+    return tuple(out)
+
+
+def _row_key(wear, worn, action, row):
+    return (id(wear), _worn_signature(worn), action, row)
+
+
+def _direction_row(key, build):
+    """The canonical straight row shared by every window and direction.
+
+    One assembly per (archive, worn set, action, row); the mirrored view is
+    the whole straight row reflected once, so a mirrored direction asked
+    first still fills the straight entry and both directions share it.
+    Storage is a bounded LRU - using one set never evicts it - and a
+    raising builder (read failure, AMBIGUOUS) inserts nothing, so a
+    temporary refusal is retried instead of being cached.
+    """
+    entry = _DIRECTIONS.get(key)
+    if entry is not None:
+        return _lru_hit(_DIRECTIONS, key)
+    built = build()
+    if len(built) == 2:
+        built = (built[0], built[1], None)
+    entry = {'straight': built, 'mirror': None}
+    _lru_put(_DIRECTIONS, key, entry, _DIRECTIONS_LIMIT)
+    return entry
+
+
+def _mirrored(entry):
+    """The whole-row reflection, computed once per row and shared."""
+    if entry['mirror'] is None:
+        from PIL import Image
+        frames, rect, meta = entry['straight']
+        entry['mirror'] = (tuple(frame.transpose(Image.FLIP_LEFT_RIGHT)
+                                 for frame in frames), rect, meta)
+    return entry['mirror']
+
+
 def assemble_cycle(wear, worn_entries=None, row=STANCE_ROW,
                    columns=STANCE_COLUMNS, order_constraints=(),
-                   action=POSE_ACTION):
+                   action=POSE_ACTION, meta_cell=None):
     """(frames, base_rect) - every column of the stance row, base-rect crops.
 
     One decode serves all columns; each column must pass the same
     publication checks as the static pose, and all columns must share the
-    one base rectangle (never centred per column).
+    one base rectangle (never centred per column). ``meta_cell``
+    optionally names one (row, column) whose raw assembly is returned as a
+    third item - the static pose reuses that column instead of assembling
+    it again.
     """
     placed = descriptors(wear, action=action, worn_entries=worn_entries)
     frames, rects = [], []
+    meta = None
     for column in range(columns):
         assembly, base_rect, bbox = _assemble_placed(placed, (row, column),
-                                                     order_constraints)
+                                                     order_constraints,
+                                                     diagnose=False)
         frames.append(_pose_frame(assembly, base_rect, bbox))
         rects.append(base_rect)
+        if meta_cell is not None and (row, column) == tuple(meta_cell):
+            meta = (assembly, base_rect, bbox)
         if len(set(rects)) != 1:
             raise WearStaticError(
                 'cycle frames have different base rectangles',
                 rectangles=rects)
+    if meta_cell is not None:
+        return tuple(frames), rects[0], meta
     return tuple(frames), rects[0]
 
 
@@ -462,21 +542,13 @@ def stance_cycle(save_sha256, worn, heading):
     if resolved.get('sprite') is None or '_wear' not in resolved:
         raise WearStaticError('appearance unavailable: %s'
                               % resolved.get('reason'))
-    key = (save_sha256,
-           tuple((r.item_reference, r.kind) for r in worn or ()),
-           row, mirrored)
-    hit = _DIRECTIONS.get(key)
-    if hit is not None:
-        return hit
-    frames, rect = assemble_cycle(resolved['_wear'], resolved['_entries'],
-                                  row=row, order_constraints=ORDER_TRANSFER)
-    if mirrored:
-        frames = tuple(frame.transpose(Image.FLIP_LEFT_RIGHT)
-                       for frame in frames)
-    if len(_DIRECTIONS) > 16:
-        _DIRECTIONS.clear()
-    _DIRECTIONS[key] = (frames, rect)
-    return _DIRECTIONS[key]
+    key = _row_key(resolved['_wear'], resolved['_entries'], POSE_ACTION, row)
+    entry = _direction_row(
+        key, lambda: assemble_cycle(resolved['_wear'], resolved['_entries'],
+                                    row=row,
+                                    order_constraints=ORDER_TRANSFER))
+    frames, rect, _meta = _mirrored(entry) if mirrored else entry['straight']
+    return frames, rect
 
 
 class StancePhase(object):
@@ -669,23 +741,14 @@ def walk_cycle(save_sha256, worn, heading):
     if resolved.get('sprite') is None or '_wear' not in resolved:
         raise WearStaticError('appearance unavailable: %s'
                               % resolved.get('reason'))
-    key = (save_sha256,
-           tuple((r.item_reference, r.kind) for r in worn or ()),
-           'walk', row, mirrored)
-    hit = _DIRECTIONS.get(key)
-    if hit is not None:
-        return hit
-    frames, rect = assemble_cycle(resolved['_wear'], resolved['_entries'],
-                                  row=row, columns=WALK_COLUMNS,
-                                  order_constraints=ORDER_TRANSFER,
-                                  action=WALK_ACTION)
-    if mirrored:
-        frames = tuple(frame.transpose(Image.FLIP_LEFT_RIGHT)
-                       for frame in frames)
-    if len(_DIRECTIONS) > 16:
-        _DIRECTIONS.clear()
-    _DIRECTIONS[key] = (frames, rect)
-    return _DIRECTIONS[key]
+    key = _row_key(resolved['_wear'], resolved['_entries'], WALK_ACTION, row)
+    entry = _direction_row(
+        key, lambda: assemble_cycle(resolved['_wear'], resolved['_entries'],
+                                    row=row, columns=WALK_COLUMNS,
+                                    order_constraints=ORDER_TRANSFER,
+                                    action=WALK_ACTION))
+    frames, rect, _meta = _mirrored(entry) if mirrored else entry['straight']
+    return frames, rect
 
 
 class WalkPhase(object):
@@ -833,15 +896,13 @@ def training_wear_frame(save_sha256, worn):
                                     for r in worn or ()))
     hit = _CACHE.get(signature)
     if hit is not None:
-        return hit
+        return _lru_hit(_CACHE, signature)
     result = _resolve(save_sha256, worn)
     if result.get('transient'):
         # A temporary read failure is retried on the next refresh, never
         # pinned in the cache for this save and worn set.
         return result
-    if len(_CACHE) > 8:
-        _CACHE.clear()
-    _CACHE[signature] = result
+    _lru_put(_CACHE, signature, result, _CACHE_LIMIT)
     return result
 
 
@@ -873,29 +934,35 @@ def _resolve(save_sha256, worn):
                 measured=','.join('%s/%s' % (k, g) for k, g, _t in entries),
                 expected=','.join('%s/%s' % (k, g) for k, g, _t in
                                  TRAINED_WORN))
-        assembly, base_rect, bbox = assemble_pose(wear, worn_entries=entries)
+        result['worn_layers'] = [[k, g] for k, g, _t in entries]
+        result['_wear'] = wear
+        result['_entries'] = entries
+        # The canonical stance row is assembled once and shared: the
+        # static pose IS its column 1, so resolving the appearance never
+        # assembles that column twice, and every window reuses the row.
+        # The cycle is an extension, never a condition of the static pose:
+        # an unavailable cycle is reported and the static pose is then
+        # assembled on its own.
+        try:
+            entry = _direction_row(
+                _row_key(wear, entries, POSE_ACTION, STANCE_ROW),
+                lambda: assemble_cycle(wear, worn_entries=entries,
+                                       meta_cell=POSE_CELL))
+        except WearStaticError as exc:
+            result['cycle_reason'] = str(exc)
+            assembly, base_rect, bbox = assemble_pose(wear,
+                                                      worn_entries=entries)
+        else:
+            frames, cycle_rect, meta = entry['straight']
+            assembly, base_rect, bbox = meta
+            result['cycle'] = frames
+            del cycle_rect
         result['pose'] = {'profile': POSE_PROFILE, 'action': POSE_ACTION,
                           'cell': list(POSE_CELL),
                           'admissible_orders': assembly.orders}
         result['base_rect'] = list(base_rect)
-        result['worn_layers'] = [[k, g] for k, g, _t in entries]
-        result['_wear'] = wear
-        result['_entries'] = entries
         result['sprite'] = _pose_frame(assembly, base_rect, bbox)
         result['silhouette_pixels'] = len(assembly.colours)
-        # The cycle is an extension, never a condition of the static pose:
-        # an unavailable cycle is reported and the static pose stays.
-        try:
-            frames, cycle_rect = assemble_cycle(wear, worn_entries=entries)
-        except WearStaticError as exc:
-            result['cycle_reason'] = str(exc)
-        else:
-            if cycle_rect != base_rect:
-                result['cycle_reason'] = (
-                    'cycle base rectangle %r differs from the pose %r'
-                    % (cycle_rect, base_rect))
-            else:
-                result['cycle'] = frames
         if result['cycle']:
             result['cycle_detail'] = _cycle_details(
                 len(result['cycle']), STANCE_TICK_MS, STANCE_FIRST_COLUMN)
