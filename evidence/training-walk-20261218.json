@@ -84,6 +84,12 @@
    "claim": "the rt_go sheet of the a52e set: 12x9 grid, base 57x106 at (154,130), overall support (182,219); the five transferred stance orders assemble all 108 cells EXACT in the model",
    "how": "tests/test_training_wear.py::TrainingWalkSheetTest geometry and ::test_the_five_transferred_orders_are_exact_on_every_walk_cell",
    "native": false
+  },
+  {
+   "claim": "the runtime entity action field is 5 while the hero walks (21 samples, grid changing every sample) and 0 while idle in the saved movement samples",
+   "how": "runs/movement-slot1-timing/samples.json, hero entity id 1: action counts {0: 1171, 5: 21}",
+   "native": true,
+   "note": "the same record's direction field cycles even values (2,4,6,8,10,0) during the walk - it is NOT the walk heading, so no row can be read from it"
   }
  ],
  "transfers": [
@@ -113,7 +119,8 @@
   "The tb_go alternative (tag 0x10, word0 85, base 71x95, support (40,79), only 18 EXACT of 108) was not selected because the rt_go pair is complete, not because it is convenient.",
   "The turn-before-first-step keeps the last stance frame; the stance and walk phases run on separate clocks by design (executor ticks vs the mover clock).",
   "The first walk direction load is 0.44 s (cached 15 us, a new direction 0.14 s): resource preparation is measured apart from the per-tick cost and happens inside one tick, so the route is only partially visible during that first load.",
-  "Ilon's approach after End turn is the existing synchronous AI turn; it is not part of the walk loop."
+  "Ilon's approach after End turn is the existing synchronous AI turn; it is not part of the walk loop.",
+  "The requested \"animation=5/action=4\" binding is only half supported: the runtime walk action index 5 is observed, the action index 4 has no binding in the offline materials and stays PORT_ONLY."
  ],
  "controls": {
   "walk_sheet": {
