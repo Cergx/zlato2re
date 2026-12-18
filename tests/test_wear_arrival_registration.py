@@ -1,0 +1,164 @@
+"""Arrival registration helpers: synthetic cases and negative controls.
+
+No game resource is opened. The mask/NCC machinery comes from the order
+probe and is exercised here on synthetic arrays: a pasted template must peak
+at the paste position, its mirror must not, a contradictory colour table
+must conflict, an unseen level must stay unknown, and a template larger
+than the frame must be refused.
+"""
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
+    if entry not in sys.path:
+        sys.path.insert(0, entry)
+
+from wear_arrival_registration import (channel_rule, channel_tables,
+                                       classify, column_from_frame,
+                                       expected_top_left, mirror_canvas,
+                                       mirror_axis, permutation_outcomes,
+                                       split_train_check, top_layer_at)
+from wear_frame_order_probe import ProbeRefusal, masked_ncc, top_peaks
+
+
+class MirrorTest(unittest.TestCase):
+    def test_half_integer_axis_keeps_integer_pixels(self):
+        canvas = np.zeros((3, 9))
+        canvas[1, 2] = 5.0
+        mask = canvas > 0
+        lum, flipped = mirror_canvas(canvas, mask, 3.5)
+        self.assertEqual(list(zip(*np.nonzero(flipped))), [(1, 5)])
+        self.assertEqual(lum[1, 5], 5.0)
+        # x -> 2*axis - x: 2*3.5 - 2 = 5
+        self.assertEqual(int(2 * 3.5 - 2), 5)
+
+    def test_mirror_of_mirror_restores(self):
+        rng = np.random.default_rng(7)
+        canvas = rng.random((6, 13))
+        mask = canvas > 0.5
+        once_l, once_m = mirror_canvas(canvas, mask, 6.0)
+        twice_l, twice_m = mirror_canvas(once_l, once_m, 6.0)
+        self.assertTrue(np.array_equal(mask, twice_m))
+        self.assertTrue(np.allclose(canvas[twice_m], twice_l[twice_m]))
+
+    def test_axis_is_degenerate_with_translation(self):
+        # a flip about axis and axis+2 is the same image shifted by 4
+        rng = np.random.default_rng(11)
+        canvas = rng.random((4, 20))
+        mask = canvas > 0.3
+        a, _m = mirror_canvas(canvas, mask, 8.0)
+        b, _m = mirror_canvas(canvas, mask, 10.0)
+        self.assertTrue(np.allclose(b[:, 4:], a[:, :-4]))
+
+    def test_axis_convention(self):
+        self.assertEqual(mirror_axis(182), 181.5)
+        self.assertEqual(2 * mirror_axis(182), 363)
+
+
+class PlacementTest(unittest.TestCase):
+    def test_straight_and_mirrored_share_the_formula(self):
+        P = [700, 400]
+        origin = [161, 141]
+        support = (182, 219)
+        self.assertEqual(expected_top_left(P, origin, support),
+                         [679, 322])
+        self.assertEqual(expected_top_left(P, origin, support, True),
+                         [679, 322])
+
+    def test_negative_wrong_support(self):
+        P = [700, 400]
+        origin = [161, 141]
+        self.assertNotEqual(expected_top_left(P, origin, (182, 219)),
+                            expected_top_left(P, origin, (180, 219)))
+
+    def test_column_from_frame(self):
+        self.assertEqual(column_from_frame(4), 3)
+        self.assertEqual(column_from_frame(1), 0)
+        self.assertIsNone(column_from_frame(0))
+
+
+class ColourTableTest(unittest.TestCase):
+    def test_consistent_table(self):
+        tables = channel_tables({'red': [(64, 48), (64, 48), (80, 64)]})
+        rule, conflicts = channel_rule(tables['red'])
+        self.assertEqual(rule, {64: 48, 80: 64})
+        self.assertEqual(conflicts, {})
+        self.assertEqual(classify(rule, 64), 'match:48')
+
+    def test_contradictory_table(self):
+        tables = channel_tables({'red': [(64, 48), (64, 64)]})
+        rule, conflicts = channel_rule(tables['red'])
+        self.assertEqual(conflicts, {64: [48, 64]})
+        self.assertEqual(classify(rule, 64, conflicts), 'conflict:48,64')
+
+    def test_unknown_level_is_not_interpolated(self):
+        tables = channel_tables({'green': [(80, 88)]})
+        rule, _conflicts = channel_rule(tables['green'])
+        self.assertEqual(classify(rule, 76), 'unknown')
+
+    def test_split_is_deterministic(self):
+        train, check = split_train_check([(3, 1), (1, 2), (2, 1), (0, 0)])
+        self.assertEqual(train, [(0, 0), (2, 1)])
+        self.assertEqual(check, [(1, 2), (3, 1)])
+
+
+class PermutationTest(unittest.TestCase):
+    kinds = ['base', 'armor', 'elbarms', 'helmet', 'weapon']
+
+    def test_top_layer_follows_the_order(self):
+        self.assertEqual(top_layer_at(('base', 'helmet', 'weapon'),
+                                      ['helmet', 'weapon']), 'weapon')
+        self.assertEqual(top_layer_at(('base', 'weapon', 'helmet'),
+                                      ['helmet', 'weapon']), 'helmet')
+        self.assertEqual(top_layer_at(('base',), ['helmet']), None)
+
+    def test_two_opaque_layers_split_every_order(self):
+        colours = {'helmet': (64, 76, 80), 'weapon': (80, 80, 80)}
+        outcomes = permutation_outcomes(self.kinds, ['helmet', 'weapon'],
+                                        colours)
+        self.assertEqual(sum(len(v) for v in outcomes.values()), 120)
+        counts = {colour: len(orders) for colour, orders in outcomes.items()}
+        self.assertEqual(counts[(64, 76, 80)], 60)
+        self.assertEqual(counts[(80, 80, 80)], 60)
+
+
+class SyntheticRegistrationTest(unittest.TestCase):
+    def _frame_and_template(self):
+        rng = np.random.default_rng(3)
+        template = rng.random((7, 5)) * 10
+        mask = np.ones((7, 5), dtype=bool)
+        mask[0, 0] = False
+        frame = np.zeros((30, 40))
+        frame[12:19, 21:26] = template
+        return frame, template, mask
+
+    def test_paste_peaks_at_the_paste_position(self):
+        frame, template, mask = self._frame_and_template()
+        ncc, valid, n = masked_ncc(frame, template, mask)
+        self.assertEqual(n, mask.sum())
+        peaks = top_peaks(ncc, valid, count=1)
+        self.assertEqual((peaks[0]['x'], peaks[0]['y']), (21, 12))
+        self.assertAlmostEqual(peaks[0]['score'], 1.0, places=9)
+
+    def test_mirror_does_not_match_the_straight_paste(self):
+        frame, template, mask = self._frame_and_template()
+        straight, valid, _ = masked_ncc(frame, template, mask)
+        mirrored, _valid, _ = masked_ncc(
+            frame, template[:, ::-1], mask[:, ::-1])
+        self.assertGreater(straight[12, 21], 0.99)
+        self.assertLess(mirrored[12, 21], 0.9)
+
+    def test_incomplete_frame_is_refused(self):
+        template = np.ones((9, 4))
+        mask = np.ones((9, 4), dtype=bool)
+        with self.assertRaises(ProbeRefusal):
+            masked_ncc(np.zeros((5, 30)), template, mask)
+
+
+if __name__ == '__main__':
+    unittest.main()

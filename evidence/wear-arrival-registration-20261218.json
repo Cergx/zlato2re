@@ -1,0 +1,984 @@
+{
+ "title": "Arrival frames bound to wear sheet cells",
+ "date": "2026-12-18",
+ "tool": "tools/wear_arrival_registration.py",
+ "inputs": {
+  "run": "runs\\movement756-repeated",
+  "save": "tests\\fixtures\\skirmish\\rl5-viewer-slot1.sav",
+  "save_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+ },
+ "appearance": {
+  "profile_from_hand_slot": "xbows_guns",
+  "profile_status": "CONDITIONAL: the active-profile selection is not decoded",
+  "action": "rt_stay",
+  "worn_groups": [
+   "Diadem_goluboy",
+   "Arbalet_platina",
+   "Dospeh_serebro",
+   "Ponogi_platina"
+  ],
+  "save_identity": "NOT ESTABLISHED for the run; the worn set is read from the named save and the registration only shows a consistent appearance (content join)"
+ },
+ "support": {
+  "canvas": [
+   182,
+   219
+  ],
+  "source": "base HAD origin h1[2],h1[3] + h1[6],h1[7] (a data field)",
+  "mirror_axis_convention": 181.5,
+  "axis_degenerate": "a flip about a and a+2 gives the same NCC, shifted by 4 px - checked below"
+ },
+ "provenance": {
+  "png_order": "capture_frame runs after settled() returns, so the PNG shows the state at or after the gate; the arrival record is the settled row",
+  "read_vs_exposure": "a ReadProcessMemory sample is not the screen exposure instant; the record fields and the drawn sprite may be one tick apart",
+  "phase_samples": {
+   "after-mid-arrival": [
+    2232,
+    2289
+   ],
+   "return-arrival": [
+    2373,
+    2499
+   ],
+   "final-arrival": [
+    2585,
+    3017
+   ]
+  }
+ },
+ "frames": {
+  "after-mid": {
+   "png": "runs\\movement756-repeated\\screenshots\\after-mid-arrival.png",
+   "png_sha256": "6b30675ee87b0503ae3910a6fb2382b8c5af785d383e3648d191af61d1ed89e1",
+   "P_world_minus_camera": [
+    661,
+    414
+   ],
+   "entity_1": {
+    "position": [
+     837,
+     708
+    ],
+    "direction": 6,
+    "action": 0
+   },
+   "server": {
+    "action": 0,
+    "animation": 0,
+    "heading": 3,
+    "frame": 6,
+    "tick_ms": 71,
+    "tick_clock": 86098,
+    "global_clock": 86103
+   },
+   "best": {
+    "key": [
+     3,
+     5,
+     false
+    ],
+    "score": 0.9994046522487621,
+    "peak": [
+     642,
+     333
+    ],
+    "runner_up": 0.39277562262325716,
+    "bbox_origin": [
+     163,
+     138
+    ],
+    "fit_pixels": 534,
+    "expected": [
+     642,
+     333
+    ]
+   },
+   "peak_minus_expected": [
+    0,
+    0
+   ],
+   "column_from_frame": 5,
+   "best_column": 5,
+   "heading_direction": {
+    "heading": 3,
+    "client_direction": 6,
+    "leg_vector": [
+     -45,
+     -25
+    ],
+    "note": "heading and direction are recorded values; no mapping between them is claimed"
+   },
+   "candidates": {
+    "other_row": {
+     "key": [
+      0,
+      5,
+      false
+     ],
+     "score": 0.5266782883464391
+    },
+    "other_column": {
+     "key": [
+      3,
+      4,
+      false
+     ],
+     "score": 0.9368050894241878
+    },
+    "other_reflection": {
+     "key": [
+      3,
+      5,
+      true
+     ],
+     "score": 0.3391024848181496
+    },
+    "other_row_and_column": {
+     "key": [
+      0,
+      10,
+      false
+     ],
+     "score": 0.5265613021844108
+    }
+   },
+   "margin_to_other_row": 0.472726,
+   "margin_to_other_column": 0.0626,
+   "margin_to_other_reflection": 0.660302,
+   "independent_pixel_control": {
+    "checker_a": 0.9994011583241453,
+    "checker_b": 0.9994088134732481
+   },
+   "axis_degenerate_check": {
+    "flips": [
+     {
+      "axis": 181.5,
+      "score": 0.3391024848181496,
+      "peak": [
+       663,
+       319
+      ]
+     },
+     {
+      "axis": 183.5,
+      "score": 0.3391024848181496,
+      "peak": [
+       663,
+       319
+      ]
+     }
+    ],
+    "delta": 0.0,
+    "peak_shift": [
+     0,
+     0
+    ]
+   }
+  },
+  "return": {
+   "png": "runs\\movement756-repeated\\screenshots\\return-arrival.png",
+   "png_sha256": "f0aa37d6cc681944f6187aae45fafc71102bbded7c0c216c48631383775275e1",
+   "P_world_minus_camera": [
+    706,
+    438
+   ],
+   "entity_1": {
+    "position": [
+     882,
+     732
+    ],
+    "direction": 4,
+    "action": 0
+   },
+   "server": {
+    "action": 0,
+    "animation": 0,
+    "heading": 5,
+    "frame": 4,
+    "tick_ms": 71,
+    "tick_clock": 87471,
+    "global_clock": 87487
+   },
+   "best": {
+    "key": [
+     3,
+     3,
+     true
+    ],
+    "score": 0.9994870085678632,
+    "peak": [
+     690,
+     357
+    ],
+    "runner_up": 0.3286312526710435,
+    "bbox_origin": [
+     166,
+     138
+    ],
+    "fit_pixels": 533,
+    "expected": [
+     690,
+     357
+    ]
+   },
+   "peak_minus_expected": [
+    0,
+    0
+   ],
+   "column_from_frame": 3,
+   "best_column": 3,
+   "heading_direction": {
+    "heading": 5,
+    "client_direction": 4,
+    "leg_vector": [
+     45,
+     24
+    ],
+    "note": "heading and direction are recorded values; no mapping between them is claimed"
+   },
+   "candidates": {
+    "other_row": {
+     "key": [
+      1,
+      3,
+      true
+     ],
+     "score": 0.4343579375432705
+    },
+    "other_column": {
+     "key": [
+      3,
+      2,
+      true
+     ],
+     "score": 0.9742531200368875
+    },
+    "other_reflection": {
+     "key": [
+      3,
+      3,
+      false
+     ],
+     "score": 0.39127810620042475
+    },
+    "other_row_and_column": {
+     "key": [
+      0,
+      6,
+      true
+     ],
+     "score": 0.4742750900182416
+    }
+   },
+   "margin_to_other_row": 0.565129,
+   "margin_to_other_column": 0.025234,
+   "margin_to_other_reflection": 0.608209,
+   "independent_pixel_control": {
+    "checker_a": 0.9995185454817486,
+    "checker_b": 0.9994600861712137
+   },
+   "axis_degenerate_check": {
+    "flips": [
+     {
+      "axis": 181.5,
+      "score": 0.9994870085678632,
+      "peak": [
+       690,
+       357
+      ]
+     },
+     {
+      "axis": 183.5,
+      "score": 0.9994870085678632,
+      "peak": [
+       690,
+       357
+      ]
+     }
+    ],
+    "delta": 0.0,
+    "peak_shift": [
+     0,
+     0
+    ]
+   }
+  },
+  "final": {
+   "png": "runs\\movement756-repeated\\screenshots\\final-arrival.png",
+   "png_sha256": "cbaba2cc0002d3c1b217c43b260d0650572de169355ef212cbb753836c0cbf42",
+   "P_world_minus_camera": [
+    512,
+    331
+   ],
+   "entity_1": {
+    "position": [
+     688,
+     625
+    ],
+    "direction": 3,
+    "action": 0
+   },
+   "server": {
+    "action": 0,
+    "animation": 0,
+    "heading": 1,
+    "frame": 3,
+    "tick_ms": 71,
+    "tick_clock": 90749,
+    "global_clock": 90770
+   },
+   "best": {
+    "key": [
+     1,
+     2,
+     false
+    ],
+    "score": 0.9992344623463706,
+    "peak": [
+     497,
+     258
+    ],
+    "runner_up": 0.4859443559326731,
+    "bbox_origin": [
+     167,
+     146
+    ],
+    "fit_pixels": 455,
+    "expected": [
+     497,
+     258
+    ]
+   },
+   "peak_minus_expected": [
+    0,
+    0
+   ],
+   "column_from_frame": 2,
+   "best_column": 2,
+   "heading_direction": {
+    "heading": 1,
+    "client_direction": 3,
+    "leg_vector": [
+     -194,
+     -107
+    ],
+    "note": "heading and direction are recorded values; no mapping between them is claimed"
+   },
+   "candidates": {
+    "other_row": {
+     "key": [
+      0,
+      2,
+      false
+     ],
+     "score": 0.4903917482467766
+    },
+    "other_column": {
+     "key": [
+      1,
+      4,
+      false
+     ],
+     "score": 0.9890027143438707
+    },
+    "other_reflection": {
+     "key": [
+      1,
+      2,
+      true
+     ],
+     "score": 0.470204826984758
+    },
+    "other_row_and_column": {
+     "key": [
+      0,
+      10,
+      false
+     ],
+     "score": 0.5201868180081177
+    }
+   },
+   "margin_to_other_row": 0.508843,
+   "margin_to_other_column": 0.010232,
+   "margin_to_other_reflection": 0.52903,
+   "independent_pixel_control": {
+    "checker_a": 0.9991881149660985,
+    "checker_b": 0.9992842486885931
+   },
+   "axis_degenerate_check": {
+    "flips": [
+     {
+      "axis": 181.5,
+      "score": 0.470204826984758,
+      "peak": [
+       558,
+       226
+      ]
+     },
+     {
+      "axis": 183.5,
+      "score": 0.470204826984758,
+      "peak": [
+       558,
+       226
+      ]
+     }
+    ],
+    "delta": 0.0,
+    "peak_shift": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "colour_model": {
+  "registration": {
+   "key": [
+    3,
+    3,
+    true
+   ],
+   "peak": [
+    690,
+    357
+   ],
+   "bbox_origin": [
+    166,
+    138
+   ],
+   "P": [
+    706,
+    438
+   ]
+  },
+  "single_coverage_pixels": 206,
+  "per_channel_calibration": {
+   "red": {
+    "levels": 26,
+    "conflicts": {},
+    "entries": {
+     "24": 16,
+     "32": 24,
+     "40": 32,
+     "48": 40,
+     "56": 48,
+     "64": 48,
+     "72": 56,
+     "80": 64,
+     "88": 72,
+     "96": 80,
+     "104": 80,
+     "112": 88,
+     "120": 96,
+     "128": 104,
+     "136": 112,
+     "144": 112,
+     "152": 120,
+     "160": 128,
+     "168": 136,
+     "176": 144,
+     "184": 144,
+     "192": 152,
+     "200": 160,
+     "208": 168,
+     "216": 168,
+     "224": 176
+    }
+   },
+   "green": {
+    "levels": 37,
+    "conflicts": {},
+    "entries": {
+     "20": 44,
+     "28": 52,
+     "32": 56,
+     "44": 64,
+     "48": 64,
+     "52": 68,
+     "56": 72,
+     "60": 76,
+     "64": 76,
+     "68": 80,
+     "72": 84,
+     "80": 88,
+     "84": 92,
+     "88": 96,
+     "92": 96,
+     "96": 100,
+     "100": 104,
+     "104": 104,
+     "108": 108,
+     "112": 112,
+     "116": 116,
+     "120": 116,
+     "124": 120,
+     "128": 124,
+     "132": 124,
+     "136": 128,
+     "140": 132,
+     "144": 136,
+     "148": 136,
+     "152": 140,
+     "160": 144,
+     "164": 148,
+     "168": 152,
+     "172": 156,
+     "176": 156,
+     "180": 160,
+     "188": 164
+    }
+   },
+   "blue": {
+    "levels": 24,
+    "conflicts": {},
+    "entries": {
+     "0": 0,
+     "8": 8,
+     "16": 16,
+     "24": 24,
+     "32": 32,
+     "40": 40,
+     "48": 48,
+     "56": 56,
+     "64": 64,
+     "72": 72,
+     "80": 80,
+     "88": 88,
+     "96": 96,
+     "104": 104,
+     "112": 112,
+     "120": 120,
+     "128": 128,
+     "136": 136,
+     "144": 144,
+     "152": 152,
+     "160": 160,
+     "168": 168,
+     "176": 176,
+     "184": 184
+    }
+   }
+  },
+  "diagnostics_all_single_coverage": {
+   "red_64_to_48": 16,
+   "red_80_to_64": 34,
+   "green_76_to_88": null,
+   "green_80_to_88": 23,
+   "green_76_present": false,
+   "blue_80_to_80": 20,
+   "source_565_80_80_80_pixels": 10,
+   "source_565_80_80_80_observed": {
+    "64,88,80": 10
+   },
+   "distinct_inputs": {
+    "red": 26,
+    "green": 37,
+    "blue": 24
+   },
+   "conflicts": {
+    "red": {},
+    "green": {},
+    "blue": {}
+   }
+  },
+  "pre_declared_split": {
+   "rule": "contested +-2 excluded; sorted canvas coordinates, even index train, odd check",
+   "result": {
+    "red": {
+     "train_pixels": 102,
+     "check_pixels": 102,
+     "train_conflicts": [],
+     "check_hits": 92,
+     "check_misses": 0,
+     "check_unknown": 10
+    },
+    "green": {
+     "train_pixels": 102,
+     "check_pixels": 102,
+     "train_conflicts": [],
+     "check_hits": 96,
+     "check_misses": 0,
+     "check_unknown": 6
+    },
+    "blue": {
+     "train_pixels": 102,
+     "check_pixels": 102,
+     "train_conflicts": [],
+     "check_hits": 98,
+     "check_misses": 0,
+     "check_unknown": 4
+    }
+   }
+  },
+  "contested_point": {
+   "canvas": [
+    187,
+    149
+   ],
+   "screen": [
+    700,
+    368
+   ],
+   "covering": [
+    {
+     "layer": "helmet",
+     "alpha": 255,
+     "rgb565": [
+      64,
+      76,
+      80
+     ]
+    },
+    {
+     "layer": "weapon",
+     "alpha": 255,
+     "rgb565": [
+      80,
+      80,
+      80
+     ]
+    }
+   ],
+   "observed_rgb": [
+    64,
+    88,
+    80
+   ],
+   "neighbourhood_excluded": [
+    [
+     185,
+     148
+    ],
+    [
+     185,
+     149
+    ]
+   ],
+   "exactly_two_opaque": true,
+   "base_opaque": false,
+   "seen_by_preliminary_analysis": true
+  },
+  "permutations": {
+   "count": 120,
+   "colours_by_top": {
+    "80,80,80": 60,
+    "64,76,80": 60
+   },
+   "admissible_orders": 8,
+   "admissible_top": {
+    "weapon": 5,
+    "helmet": 3
+   },
+   "intersection_is_conditional": "the eight admissible orders carry over from the stance row only under the explicit hypothesis that the draw order is the same for every pose; SEQ is not an order source"
+  },
+  "ambiguous_cells": [
+   {
+    "cell": [
+     3,
+     2
+    ],
+    "ambiguous": 1,
+    "conditional": true
+   },
+   {
+    "cell": [
+     3,
+     3
+    ],
+    "ambiguous": 1,
+    "conditional": false
+   },
+   {
+    "cell": [
+     3,
+     4
+    ],
+    "ambiguous": 1,
+    "conditional": true
+   },
+   {
+    "cell": [
+     3,
+     8
+    ],
+    "ambiguous": 1,
+    "conditional": true
+   },
+   {
+    "cell": [
+     3,
+     9
+    ],
+    "ambiguous": 1,
+    "conditional": true
+   },
+   {
+    "cell": [
+     3,
+     10
+    ],
+    "ambiguous": 1,
+    "conditional": true
+   },
+   {
+    "cell": [
+     4,
+     0
+    ],
+    "ambiguous": 1,
+    "conditional": true
+   },
+   {
+    "cell": [
+     4,
+     3
+    ],
+    "ambiguous": 1,
+    "conditional": true
+   }
+  ]
+ },
+ "pre_registration": {
+  "fixed_before_checking_the_control": true,
+  "control_run": "runs\\movement757-route",
+  "predictions": [
+   "the best cell of each arrival frame has column == server frame - 1",
+   "the observed peak equals P + (template bbox origin) - support",
+   "the best masked NCC is at least 0.99 and the mirrored variant is only used when the straight one is not the best",
+   "the runner-up column is at most one column away at a lower score"
+  ],
+  "falsified_by": "any arrival whose best score is below 0.99, whose column differs from frame - 1, or whose peak does not equal the placement formula"
+ },
+ "control_run": {
+  "after-mid": {
+   "P_world_minus_camera": [
+    706,
+    470
+   ],
+   "best": [
+    3,
+    3,
+    true
+   ],
+   "score": 0.999368851988389,
+   "peak_minus_expected": [
+    0,
+    0
+   ],
+   "column_from_frame": 3,
+   "server_frame": 4,
+   "heading": 5,
+   "client_direction": 4,
+   "runner_up_column": [
+    3,
+    2,
+    true
+   ],
+   "runner_up_score": 0.9746613760999117
+  },
+  "return": {
+   "P_world_minus_camera": [
+    706,
+    470
+   ],
+   "best": [
+    1,
+    3,
+    false
+   ],
+   "score": 0.9992903994661282,
+   "peak_minus_expected": [
+    -50,
+    -26
+   ],
+   "column_from_frame": 2,
+   "server_frame": 3,
+   "heading": 5,
+   "client_direction": 3,
+   "runner_up_column": [
+    1,
+    4,
+    false
+   ],
+   "runner_up_score": 0.9898373741164945
+  }
+ },
+ "directions": {
+  "confirmed_observations": [
+   {
+    "run": "movement756-repeated",
+    "frame": "after-mid",
+    "client_direction": 6,
+    "heading": 3,
+    "server_frame": 6,
+    "cell": [
+     3,
+     5
+    ],
+    "mirrored": false,
+    "column_from_frame": 5,
+    "score": 0.9994046522487621
+   },
+   {
+    "run": "movement756-repeated",
+    "frame": "return",
+    "client_direction": 4,
+    "heading": 5,
+    "server_frame": 4,
+    "cell": [
+     3,
+     3
+    ],
+    "mirrored": true,
+    "column_from_frame": 3,
+    "score": 0.9994870085678632
+   },
+   {
+    "run": "movement756-repeated",
+    "frame": "final",
+    "client_direction": 3,
+    "heading": 1,
+    "server_frame": 3,
+    "cell": [
+     1,
+     2
+    ],
+    "mirrored": false,
+    "column_from_frame": 2,
+    "score": 0.9992344623463706
+   },
+   {
+    "run": "movement757-route",
+    "frame": "after-mid",
+    "client_direction": 4,
+    "heading": 5,
+    "server_frame": 4,
+    "cell": [
+     3,
+     3
+    ],
+    "mirrored": true,
+    "column_from_frame": 3,
+    "score": 0.999368851988389
+   },
+   {
+    "run": "movement757-route",
+    "frame": "return",
+    "client_direction": 3,
+    "heading": 5,
+    "server_frame": 3,
+    "cell": [
+     1,
+     3
+    ],
+    "mirrored": false,
+    "column_from_frame": 2,
+    "score": 0.9992903994661282
+   }
+  ],
+  "consistent_row_and_mirror": [
+   {
+    "direction": 3,
+    "row_and_mirror": [
+     1,
+     false
+    ],
+    "observations": 2,
+    "headings": [
+     1,
+     5
+    ]
+   },
+   {
+    "direction": 4,
+    "row_and_mirror": [
+     3,
+     true
+    ],
+    "observations": 2,
+    "headings": [
+     5
+    ]
+   }
+  ],
+  "row_follows_direction_not_heading": {
+   "direction_3": "row 1 with heading 1 (movement756) and heading 5 (movement757)",
+   "note": "the column follows the frame, the row the direction in these observations"
+  },
+  "untested_directions": [
+   0,
+   1,
+   2,
+   5,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "no_mapping_claimed": "the row is a separate drawing per direction; a direction table would need more arrivals"
+ },
+ "next_experiment": "one more arrival with a direction not yet observed (e.g. 6 in a second run), recorded before the frame is read, to test whether the row and the mirror are a function of the direction",
+ "time_interpretation": {
+  "source": "evidence/training-wear-stance-20261218.json (~10 s note)",
+  "exact_10000_ms": {
+   "ticks_71": 140.8450704225352,
+   "ticks_88": 113.63636363636364,
+   "remainder_mod_12_71": 8.845070422535201,
+   "remainder_mod_12_88": 5.63636363636364
+  },
+  "png_names": "post-load-5s/15s/30s are labels, not measurements of the interval - they cannot pin a tick count",
+  "episodes": "the overall remainder is not a per-episode remainder: each continuous episode keeps the phase it started with",
+  "floor_vs_fraction": {
+   "ticks_71_floor_remainder": 8,
+   "ticks_88_floor_remainder": 5,
+   "note": "the interval itself comes from the PNG names, so both the floor and the fraction are compatible with 71 and only 88 is outside the 9-column observation"
+  },
+  "per_episode": {
+   "episodes": 473,
+   "ticks_total": 675,
+   "ticks_mod_12_histogram": {
+    "1": 274,
+    "2": 196,
+    "3": 3
+   },
+   "consistent": 472,
+   "inconsistent": [
+    {
+     "action": 0,
+     "tick_ms": 71,
+     "ticks": 2,
+     "ticks_mod_12": 2,
+     "frame_start": 3,
+     "frame_end": 6,
+     "predicted_end": 5,
+     "consistent": false
+    }
+   ],
+   "first": [
+    {
+     "action": 0,
+     "tick_ms": 71,
+     "ticks": 1,
+     "ticks_mod_12": 1,
+     "frame_start": 0,
+     "frame_end": 1,
+     "predicted_end": 1,
+     "consistent": true
+    },
+    {
+     "action": 0,
+     "tick_ms": 71,
+     "ticks": 1,
+     "ticks_mod_12": 1,
+     "frame_start": 3,
+     "frame_end": 4,
+     "predicted_end": 4,
+     "consistent": true
+    }
+   ],
+   "note": "each episode keeps the phase it started with; the overall remainder from t=0 does not apply to them"
+  }
+ }
+}
