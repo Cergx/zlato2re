@@ -1558,6 +1558,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             CONTROLLED_ACTOR_BINDING, persons_pak, scripts_pak, movement)
     else:
         sprite = _player_sprite(engine_resources)
+    # The training wear stance cycle: one phase per window, advanced only
+    # from the mover's own clock in the existing movement_tick (no second
+    # Tk cycle). Only the drawn frame is substituted; the locomotion
+    # producer, its timers and RNG stay untouched.
+    training_stance = None
+    if movement is not None and training_wear:
+        from training_wear import StancePhase
+        training_stance = StancePhase()
     player = movement.controlled if movement is not None else Player(scene, start[0], start[1], native=True)
     frame_width = (movement.scenario['frame_size'][0] if movement is not None else scene.width) // scale
     frame_height = (movement.scenario['frame_size'][1] if movement is not None else scene.height) // scale
@@ -3330,21 +3338,41 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         return img
 
     def training_wear_frame_for_state():
-        """The static wear frame while Training is active, else None.
+        """The wear frame while Training is active, else None.
 
-        Only the DRAWN frame is substituted: the locomotion producer keeps
-        running, so its state, timers and RNG are untouched, and the player
-        is still composed once (no second hero over Siger). The assembled
-        pose is the base descriptor rectangle, so the existing feet anchor
+        With the stance cycle available the drawn frame is the current
+        column of the phase; otherwise the verified static r1c1 pose is
+        kept with the cycle's reason in the details. Only the DRAWN frame
+        is substituted: the locomotion producer keeps running, so its
+        state, timers and RNG are untouched, and the player is still
+        composed once (no second hero over Siger). The assembled pose is
+        the base descriptor rectangle, so the existing feet anchor
         (bottom centre) stays the explicit PORT_ONLY support convention -
         the original frame's exact support is not established. A refusal
         keeps the previous appearance and only adds a reason to the
         details; it never blocks the training.
         """
         from training_wear import training_wear_presentation
+        active = bool(state.get('skirmish_training'))
+        cycle_reason = None
+        if training_stance is not None and active:
+            training_stance.activate(state.get('saved_save_sha256'),
+                                     state.get('saved_worn'))
+            training_stance.update(
+                movement.tick_clock if movement is not None else None, True)
+            if training_stance.frame() is not None:
+                state['training_wear_detail'] = training_stance.detail
+                return training_stance
+            cycle_reason = training_stance.detail
+        elif training_stance is not None:
+            # OFF (or death): the phase is dropped here, on the refresh the
+            # toggle itself runs, not only on the next movement tick.
+            training_stance.update(None, False)
         frame, detail = training_wear_presentation(
-            training_wear, bool(state.get('skirmish_training')),
+            training_wear, active,
             state.get('saved_save_sha256'), state.get('saved_worn'))
+        if cycle_reason and detail:
+            detail = '%s; %s' % (detail, cycle_reason)
         state['training_wear_detail'] = detail
         return frame
 
@@ -6671,6 +6699,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             presentation_changed = entity_presentation.update(
                 movement.moving, movement.turning, movement.heading,
                 0 if clock_ms is None else clock_ms)
+            # The stance phase reads the SAME clock: a changed column asks
+            # for the one repaint, nothing else is driven by it.
+            if training_stance is not None and training_stance.update(
+                    clock_ms, bool(state.get('skirmish_training'))):
+                presentation_changed = True
             # Footstep trigger: presentation column advance while moving.
             # Surface enum = MHDR tile candidate bits16-23 (loader join);
             # enum->name order follows the native surface-name parser ids

@@ -300,7 +300,8 @@ class WearAccessFailureTest(unittest.TestCase):
         import training_wear
         self.training_wear = training_wear
         # Isolated caches: no result depends on test order.
-        for name, value in (('_CACHE', {}), ('_WEAR_PAK', [])):
+        for name, value in (('_CACHE', {}), ('_WEAR_PAK', []),
+                            ('_PLACED', {})):
             patcher = mock.patch.object(training_wear, name, value)
             patcher.start()
             self.addCleanup(patcher.stop)
@@ -359,6 +360,172 @@ class WearAccessFailureTest(unittest.TestCase):
             again, _detail = self._present(save)
         self.assertEqual(calls, [])
         self.assertIs(first.frame(), again.frame())
+
+
+@unittest.skipUnless(resources_available(), 'local wear resources absent')
+class StanceCycleTest(unittest.TestCase):
+    """The 12-column stance cycle and the one-clock phase over it."""
+
+    @classmethod
+    def setUpClass(cls):
+        import training_wear
+        from item_labels import load_item_labels
+        from wear_resource import resource_directories
+        from wear_slots import load_wear_slots
+        cls.tw = training_wear
+        cls.saved = saved_state()
+        cls.sha = cls.saved['saved_save_sha256']
+        cls.worn = cls.saved['saved_worn']
+        cls.resolved = training_wear.training_wear_frame(cls.sha, cls.worn)
+        cls.entries = training_wear.worn_layer_set(
+            cls.worn, load_item_labels(), load_wear_slots(),
+            resource_directories(training_wear.wear_pak()))
+
+    def _phase(self, frames=None, detail='fake cycle'):
+        from unittest import mock
+        phase = self.tw.StancePhase()
+        fake = {'cycle': frames if frames is not None
+                else tuple('frame%d' % i for i in range(12)),
+                'cycle_detail': detail}
+        with mock.patch.object(self.tw, 'training_wear_frame',
+                               return_value=fake):
+            phase.activate('sha', ())
+        return phase
+
+    def test_every_column_is_a_full_exact_pose_in_the_same_base_rect(self):
+        cycle = self.resolved['cycle']
+        self.assertEqual(len(cycle), 12)
+        self.assertEqual(len({frame.tobytes() for frame in cycle}), 12)
+        for column, frame in enumerate(cycle):
+            self.assertEqual(frame.size, (54, 102))
+            alpha = np.asarray(frame)[..., 3]
+            self.assertTrue(set(np.unique(alpha)) <= {0, 255})
+            self.assertTrue((alpha > 0).any())
+            # the independent product assembly of that column
+            assembly, base_rect, bbox = self.tw.assemble_pose(
+                self.tw.wear_pak(), cell=(self.tw.STANCE_ROW, column),
+                worn_entries=self.entries)
+            self.assertEqual(assembly.status, 'EXACT')
+            bx, by, bw, bh = base_rect
+            reference = assembly.frame()[by:by + bh, bx:bx + bw]
+            np.testing.assert_array_equal(np.asarray(frame), reference)
+
+    def test_two_exact_poses_match_the_independent_saved_references(self):
+        from PIL import Image
+        cycle = self.resolved['cycle']
+        bx, by, bw, bh = self.resolved['base_rect']
+        for column, name in ((1, 'cell-r1-c1.png'), (10, 'cell-r1-c10.png')):
+            path = ROOT / 'runs' / 'wear-static-20261218' / name
+            if not path.exists():
+                self.skipTest('saved reference %s is absent' % name)
+            reference = np.asarray(Image.open(path).convert('RGBA'))
+            np.testing.assert_array_equal(
+                np.asarray(cycle[column]),
+                reference[by:by + bh, bx:bx + bw], name)
+
+    def test_steps_before_on_and_after_the_boundary(self):
+        phase = self._phase()
+        self.assertFalse(phase.update(1000, True))   # base captured at r1c1
+        self.assertEqual(phase.column, 1)
+        self.assertFalse(phase.update(1000 + 70, True))
+        self.assertEqual(phase.column, 1)
+        self.assertTrue(phase.update(1000 + 71, True))  # exact boundary
+        self.assertEqual(phase.column, 2)
+        self.assertTrue(phase.update(1000 + 142, True))
+        self.assertEqual(phase.column, 3)
+        self.assertFalse(phase.update(1000 + 142, True))
+
+    def test_full_cycle_returns_to_the_first_column(self):
+        phase = self._phase()
+        phase.update(0, True)
+        self.assertTrue(phase.update(71 * 11, True))
+        self.assertEqual(phase.column, 0)
+        self.assertTrue(phase.update(71 * 12, True))
+        self.assertEqual(phase.column, 1)
+
+    def test_skipped_ticks_do_not_drift(self):
+        one = self._phase()
+        two = self._phase()
+        one.update(0, True)
+        two.update(0, True)
+        one.update(71 * 6, True)          # one jump of six ticks
+        two.update(71 * 3, True)          # two jumps of three
+        two.update(71 * 6, True)
+        self.assertEqual(one.column, two.column)
+        # a long jump equals the modular count of all elapsed ticks
+        one.update(71 * (12 * 5 + 4), True)
+        self.assertEqual(one.column, (1 + 12 * 5 + 4) % 12)
+
+    def test_two_sessions_share_frames_but_not_phase(self):
+        frames = tuple('frame%d' % i for i in range(12))
+        first = self._phase(frames)
+        second = self._phase(frames)
+        self.assertIs(first.frames, second.frames)
+        first.update(0, True)
+        second.update(0, True)
+        first.update(71 * 3, True)
+        self.assertEqual(second.column, 1)
+        second.update(71 * 3, True)
+        self.assertEqual(first.column, second.column)
+
+    def test_repeated_refresh_and_frame_calls_do_not_advance(self):
+        phase = self._phase()
+        phase.update(0, True)
+        phase.update(71 * 2, True)
+        column, frame = phase.column, phase.frame()
+        for _ in range(100):
+            self.assertIs(phase.frame(), frame)
+        self.assertEqual(phase.column, column)
+        self.assertFalse(phase.update(71 * 2, True))
+
+    def test_pause_and_resume(self):
+        phase = self._phase()
+        phase.update(1000, True)
+        phase.update(1000 + 71 * 4, True)
+        paused = phase.column
+        self.assertFalse(phase.update(1000 + 71 * 4, True))  # clock stopped
+        self.assertEqual(phase.column, paused)
+        self.assertTrue(phase.update(1000 + 71 * 5, True))  # resumed
+        self.assertEqual(phase.column, paused % 12 + 1)
+
+    def test_off_death_and_save_change_reset_to_the_first_pose(self):
+        phase = self._phase()
+        phase.update(1000, True)
+        phase.update(1000 + 71 * 5, True)
+        self.assertNotEqual(phase.column, 1)
+        self.assertTrue(phase.update(1000 + 71 * 5, False))  # OFF or death
+        self.assertEqual(phase.column, 1)
+        phase.update(9000, True)                             # ON again
+        self.assertEqual(phase.column, 1)
+        self.assertFalse(phase.update(9000 + 70, True))
+        # a wallet replacement binds a different save: restart at r1c1
+        from unittest import mock
+        other = {'cycle': phase.frames, 'cycle_detail': 'other'}
+        with mock.patch.object(self.tw, 'training_wear_frame',
+                               return_value=other):
+            phase.activate('other-sha', ())
+        self.assertFalse(phase.update(9000, True))
+        self.assertEqual(phase.column, 1)
+
+    def test_descriptors_are_decoded_once(self):
+        wear = self.tw.wear_pak()
+        first = self.tw.descriptors(wear, worn_entries=None)
+        second = self.tw.descriptors(wear, worn_entries=None)
+        self.assertIs(first, second)
+
+    def test_unavailable_cycle_keeps_the_static_pose_with_its_reason(self):
+        from unittest import mock
+        from wear_static import WearStaticError
+        with mock.patch.object(self.tw, 'assemble_cycle',
+                               side_effect=WearStaticError('no cycle')):
+            with mock.patch.object(self.tw, '_CACHE', {}):
+                resolved = self.tw.training_wear_frame(self.sha, self.worn)
+        self.assertIsNotNone(resolved['sprite'])
+        self.assertEqual(resolved['cycle'], ())
+        self.assertIn('stance cycle unavailable: no cycle',
+                      resolved['cycle_detail'])
+        # deterministic refusal: cached, not retried forever as transient
+        self.assertFalse(resolved.get('transient'))
 
 
 class _Label(object):

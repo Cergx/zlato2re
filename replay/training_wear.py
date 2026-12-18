@@ -1,11 +1,12 @@
-"""Static wear appearance for the Viewer's training mode (PORT_ONLY).
+"""Wear appearance for the Viewer's training mode (PORT_ONLY).
 
-One fixed pose of the equipped hero assembled from ``wear.pak``, offered
-ONLY while the skirmish Training is active and ONLY for the verified save
-and its verified worn set. Everything here is read from already-loaded
-viewer state (``saved_worn``, ``saved_save_sha256``) and the local game
-archives: no test fixture, no ``runs`` artifact, no screenshot and no
-prepared PNG is opened.
+The stance cycle of the equipped hero assembled from ``wear.pak``: the 12
+columns of one sheet row, offered ONLY while the skirmish Training is
+active and ONLY for the verified save and its verified worn set. The
+static r1c1 pose stays as the fallback when the cycle cannot be assembled.
+Everything here is read from already-loaded viewer state (``saved_worn``,
+``saved_save_sha256``) and the local game archives: no test fixture, no
+``runs`` artifact, no screenshot and no prepared PNG is opened.
 
 Gates, in order:
   * the save sha256 must be the verified one;
@@ -42,6 +43,18 @@ POSE_ACTION = 'rt_stay'
 POSE_TAG = 0x1
 POSE_CELL = (1, 1)
 
+# The stance cycle of the same pose row: 12 sheet columns (all EXACT under
+# the transferred orders), one column per animation frame. The step is the
+# server tick interval measured for the stance (action 0 / animation 0):
+# actor+0x55c = 71 ms, and every recorded tick_clock delta of the stance is a
+# multiple of 71 with frame_next = (frame_prev + dtick/71) mod 12
+# (runs/movement-slot1-timing/samples.json: 1167/1169 pairs; the two misses
+# are one single-sample read race that compensates exactly over two steps).
+STANCE_ROW = POSE_CELL[0]
+STANCE_COLUMNS = 12
+STANCE_TICK_MS = 71
+STANCE_FIRST_COLUMN = POSE_CELL[1]
+
 # The verified visible worn set of the trained save: (kind, group, tech).
 # Any difference (extra, missing or renamed layer) refuses the appearance.
 TRAINED_WORN = (
@@ -58,6 +71,7 @@ ORDER_CONSTRAINTS = (('base', 'bottom'), ('armor', 'below', 'elbarms'),
 _BACK = chr(92)
 _WEAR_PAK = []
 _CACHE = {}
+_PLACED = {}
 
 
 class StaticFrame(object):
@@ -157,7 +171,17 @@ def descriptors(wear, profile=POSE_PROFILE, action=POSE_ACTION,
 
     HAD owns the base origin/grid, IAD owns each worn layer's; the offsets
     are the descriptors' own values, never a bounding-box guess.
+
+    Decoded once per (archive object, profile, action, worn set): the
+    returned tuples and sheets are shared read-only, ``cut_layer`` builds
+    fresh layers from them, so a refresh never re-reads the archive.
+    ``_WEAR_PAK`` keeps the archive object alive, so its id is stable for
+    every entry of the cache.
     """
+    cache_key = (id(wear), profile, action, tuple(worn_entries or ()))
+    hit = _PLACED.get(cache_key)
+    if hit is not None:
+        return hit
     from csx import decode as decode_csx
     from wear_formats import had_blocks, iad_blocks, parse_had, parse_iad
 
@@ -185,13 +209,14 @@ def descriptors(wear, profile=POSE_PROFILE, action=POSE_ACTION,
         sheet = decode_csx(wear.read(sheet_member))
         grid = _tiling(sheet, h1[0], len(t1) // h1[0], kind)
         placed.append((kind, sheet, grid, h1[3], h1[4]))
+    if len(_PLACED) > 8:
+        _PLACED.clear()
+    _PLACED[cache_key] = placed
     return placed
 
 
-def assemble_pose(wear, profile=POSE_PROFILE, action=POSE_ACTION,
-                  cell=POSE_CELL, worn_entries=None):
-    """(assembly, base_rect, silhouette_bbox) for one explicit cell."""
-    placed = descriptors(wear, profile, action, worn_entries)
+def _assemble_placed(placed, cell):
+    """(assembly, base_rect, silhouette_bbox) of one cell of placed layers."""
     layers = []
     for kind, sheet, grid, x, y in placed:
         layers.append(cut_layer(sheet, grid, kind, cell[0], cell[1], x, y))
@@ -207,6 +232,64 @@ def assemble_pose(wear, profile=POSE_PROFILE, action=POSE_ACTION,
     bbox = (min(p[0] for p in points), min(p[1] for p in points),
             max(p[0] for p in points), max(p[1] for p in points))
     return assembly, base_rect, bbox
+
+
+def assemble_pose(wear, profile=POSE_PROFILE, action=POSE_ACTION,
+                  cell=POSE_CELL, worn_entries=None):
+    """(assembly, base_rect, silhouette_bbox) for one explicit cell."""
+    placed = descriptors(wear, profile, action, worn_entries)
+    return _assemble_placed(placed, cell)
+
+
+def _pose_frame(assembly, base_rect, bbox):
+    """The base-rect RGBA frame of a publishable pose.
+
+    Every published pose must be EXACT, keep the whole silhouette inside the
+    base rectangle and have binary alpha; anything else is refused with its
+    reason instead of being cropped, clamped or blended.
+    """
+    import numpy as np
+    from PIL import Image
+    if assembly.status != 'EXACT':
+        raise WearStaticError(
+            'ambiguous assembly - no frame is published',
+            ambiguous=len(assembly.ambiguous),
+            first=(assembly.ambiguous[0]['canvas']
+                   if assembly.ambiguous else None))
+    bx, by, bw, bh = base_rect
+    if not (bx <= bbox[0] and by <= bbox[1]
+            and bbox[2] < bx + bw and bbox[3] < by + bh):
+        raise WearStaticError(
+            'silhouette outside the base rectangle - refused instead of '
+            'cropped', silhouette=bbox, base=base_rect)
+    frame = assembly.frame()[by:by + bh, bx:bx + bw]
+    alpha = frame[..., 3]
+    if not bool(((alpha == 0) | (alpha == 255)).all()):
+        raise WearStaticError('non-binary alpha in the assembled frame',
+                              values=sorted(int(v) for v in
+                                            np.unique(alpha))[:4])
+    return Image.fromarray(frame, 'RGBA')
+
+
+def assemble_cycle(wear, worn_entries=None, row=STANCE_ROW,
+                   columns=STANCE_COLUMNS):
+    """(frames, base_rect) - every column of the stance row, base-rect crops.
+
+    One decode serves all columns; each column must pass the same
+    publication checks as the static pose, and all columns must share the
+    one base rectangle (never centred per column).
+    """
+    placed = descriptors(wear, worn_entries=worn_entries)
+    frames, rects = [], []
+    for column in range(columns):
+        assembly, base_rect, bbox = _assemble_placed(placed, (row, column))
+        frames.append(_pose_frame(assembly, base_rect, bbox))
+        rects.append(base_rect)
+        if len(set(rects)) != 1:
+            raise WearStaticError(
+                'cycle frames have different base rectangles',
+                rectangles=rects)
+    return tuple(frames), rects[0]
 
 
 def training_wear_presentation(enabled, training, save_sha256, worn):
@@ -225,16 +308,109 @@ def training_wear_presentation(enabled, training, save_sha256, worn):
     return StaticFrame(resolved['sprite']), resolved['details']
 
 
-def _details(active, reason=None, extra=''):
+def _details(active, reason=None, extra='', pose='static pose'):
     if active:
-        return ('Training wear ON: wear.pak static pose %s/%s r%dc%d '
+        return ('Training wear ON: wear.pak %s %s/%s r%dc%d '
                 '(PORT_ONLY; profile CANDIDATE; RGB565 masked colour; '
                 'support = base-rect bottom-centre convention, native '
                 'support not established)%s'
-                % (POSE_PROFILE, POSE_ACTION, POSE_CELL[0], POSE_CELL[1],
-                   extra))
+                % (pose, POSE_PROFILE, POSE_ACTION, POSE_CELL[0],
+                   POSE_CELL[1], extra))
     return 'Training wear OFF, previous appearance kept: %s%s' % (reason,
                                                                  extra)
+
+
+def _cycle_details(columns, tick_ms, first):
+    return _details(
+        True, pose='stance cycle',
+        extra='; %d columns (r%dc0-r%dc%d), first published r%dc%d, '
+              '%d ms per server tick, phase from the movement clock'
+              % (columns, STANCE_ROW, STANCE_ROW, columns - 1, STANCE_ROW,
+                 first, tick_ms))
+
+
+class StancePhase(object):
+    """The stance cycle phase of ONE window, driven by ONE clock.
+
+    ``update`` is a pure function of the clock it is given:
+    ``column = (first + (clock - base) // tick_ms) % columns``. The number
+    of refresh calls, ``frame()`` calls, window resizes, camera pans or
+    Debug toggles cannot advance it; several skipped ticks are counted by
+    the elapsed time, without drift; a stopped clock holds the column.
+
+    The decoded frames are shared with every other window and never
+    mutated here - only this object's base/column change. The base is
+    recaptured (first column again) when the bound save or worn set
+    changes (a wallet replacement), and the column drops back to the first
+    while the training is inactive (OFF, death): the next ON starts at the
+    reproducible r1c1 port convention.
+
+    Walking is NOT claimed: the drawn pose is the stance in every case,
+    the phase keeps running on the same clock while the mover walks, and
+    returning to idle does not restart it (no direction is guessed, no
+    walk animation is invented).
+    """
+
+    def __init__(self, tick_ms=STANCE_TICK_MS, first=STANCE_FIRST_COLUMN):
+        self.tick_ms = tick_ms
+        self.first = first
+        self._frames = ()
+        self._key = None
+        self._base = None
+        self._column = first
+        self._detail = None
+
+    def activate(self, save_sha256, worn):
+        """Bind this window to the save's cycle; a changed save restarts."""
+        resolved = training_wear_frame(save_sha256, worn)
+        frames = resolved.get('cycle') or ()
+        key = (save_sha256,
+               tuple((r.item_reference, r.kind) for r in worn or ()))
+        if frames is not self._frames or key != self._key:
+            self._frames = frames
+            self._key = key
+            self._base = None
+            self._column = self.first
+        self._detail = resolved.get('cycle_detail') \
+            or resolved.get('details')
+        return bool(self._frames)
+
+    def update(self, clock_ms, active):
+        """Advance from the clock; True when the drawn column changed."""
+        if not active:
+            changed = self._base is not None or self._column != self.first
+            self._base = None
+            self._column = self.first
+            return changed
+        if clock_ms is None or not self._frames:
+            return False
+        if self._base is None or clock_ms < self._base:
+            self._base = clock_ms
+            return self._set(self.first)
+        column = (self.first + (clock_ms - self._base) // self.tick_ms) \
+            % len(self._frames)
+        return self._set(column)
+
+    def _set(self, column):
+        if column == self._column:
+            return False
+        self._column = column
+        return True
+
+    def frame(self):
+        return self._frames[self._column] if self._frames else None
+
+    @property
+    def column(self):
+        return self._column if self._frames else None
+
+    @property
+    def frames(self):
+        return self._frames
+
+    @property
+    def detail(self):
+        return self._detail
 
 
 def training_wear_frame(save_sha256, worn):
@@ -263,7 +439,8 @@ def training_wear_frame(save_sha256, worn):
 def _resolve(save_sha256, worn):
     result = {'sprite': None, 'reason': None, 'pose': None, 'base_rect': None,
               'silhouette_pixels': None, 'profile': POSE_PROFILE,
-              'worn_layers': None}
+              'worn_layers': None, 'cycle': (), 'cycle_reason': None,
+              'cycle_detail': None}
     if save_sha256 is None:
         result['reason'] = 'no save loaded'
         result['details'] = _details(False, result['reason'])
@@ -293,23 +470,27 @@ def _resolve(save_sha256, worn):
                           'admissible_orders': assembly.orders}
         result['base_rect'] = list(base_rect)
         result['worn_layers'] = [[k, g] for k, g, _t in entries]
-        if assembly.status != 'EXACT':
-            raise WearStaticError(
-                'ambiguous assembly - no frame is published',
-                ambiguous=len(assembly.ambiguous),
-                first=(assembly.ambiguous[0]['canvas']
-                       if assembly.ambiguous else None))
-        bx, by, bw, bh = base_rect
-        if not (bx <= bbox[0] and by <= bbox[1]
-                and bbox[2] < bx + bw and bbox[3] < by + bh):
-            raise WearStaticError(
-                'silhouette outside the base rectangle - refused instead of '
-                'cropped', silhouette=bbox, base=base_rect)
-        frame = assembly.frame()[by:by + bh, bx:bx + bw]
-        from PIL import Image
-        sprite = Image.fromarray(frame, 'RGBA')
-        result['sprite'] = sprite
+        result['sprite'] = _pose_frame(assembly, base_rect, bbox)
         result['silhouette_pixels'] = len(assembly.colours)
+        # The cycle is an extension, never a condition of the static pose:
+        # an unavailable cycle is reported and the static pose stays.
+        try:
+            frames, cycle_rect = assemble_cycle(wear, worn_entries=entries)
+        except WearStaticError as exc:
+            result['cycle_reason'] = str(exc)
+        else:
+            if cycle_rect != base_rect:
+                result['cycle_reason'] = (
+                    'cycle base rectangle %r differs from the pose %r'
+                    % (cycle_rect, base_rect))
+            else:
+                result['cycle'] = frames
+        if result['cycle']:
+            result['cycle_detail'] = _cycle_details(
+                len(result['cycle']), STANCE_TICK_MS, STANCE_FIRST_COLUMN)
+        elif result['cycle_reason']:
+            result['cycle_detail'] = ('stance cycle unavailable: %s'
+                                      % result['cycle_reason'])
     except WearStaticError as exc:
         result['reason'] = str(exc)
         result['details'] = _details(False, result['reason'])

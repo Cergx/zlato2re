@@ -1497,6 +1497,134 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         path.write_text(json.dumps(manifest, indent=1), encoding='utf-8')
         return manifest
 
+    def test_stance_cycle_reaches_the_widget_in_idle(self):
+        """The existing scheduler delivers different stance columns, no input.
+
+        The movement clock is the only time source of the phase:
+        ``time.monotonic`` is replaced with a controlled value, the real
+        ``movement_tick`` after callback is pumped, and nothing is clicked
+        or refreshed by hand. The column is read at compose time, so each
+        image is joined to the column it was drawn from, and each checked
+        widget image must be the real fit of that composition.
+        """
+        rows = []
+
+        def driver(ctx):
+            import hashlib
+            import time
+            from unittest import mock
+            import replay.input_play as ip
+            root, record = ctx['root'], ctx['record']
+            training, end, _attack, ground = ctx['find'](root)
+            real = ip.compose_movement_view
+            observed = []
+
+            def recording(*a, **k):
+                out = real(*a, **k)
+                observed.append((k.get('presentation'), out, real))
+                return out
+            patcher = mock.patch.object(ip, 'compose_movement_view', recording)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+            root.update()
+            clock = [time.monotonic()]   # above the mover's last tick
+
+            def pump():
+                # one real scheduler interval: the 16 ms tick becomes due
+                deadline = time.perf_counter() + 0.04
+                while time.perf_counter() < deadline:
+                    root.update()
+                    time.sleep(0.005)
+                root.update()
+
+            def row(step):
+                ui = ctx['captured'][-1]
+                presentation, _out, _real = observed[-1]
+                return {'step': step, 'tick_clock': ui.movement.tick_clock,
+                        'column': getattr(presentation, 'column', None),
+                        'image_sha256': hashlib.sha256(
+                            ctx['last_image']().tobytes()).hexdigest()}
+
+            with mock.patch.object(time, 'monotonic', lambda: clock[0]):
+                pump()
+                training.invoke()
+                root.update()
+                on_tick = ctx['captured'][-1].movement.tick_clock
+                self.assertIsNotNone(on_tick)
+                pump()
+                for step in range(14):
+                    clock[0] += 0.071
+                    pump()
+                    entry = row(step)
+                    rows.append(entry)
+                    if step in (0, 3, 6, 9, 12):
+                        self._check_installed({
+                            'image': ctx['last_image'](),
+                            'composition': observed[-1][1],
+                            'step': record('cycle %d' % step, root, ground),
+                            'view': widget_map_view(
+                                root, ctx['captured'][-1], ground)})
+                end.invoke()
+                root.update()
+                pump()
+                clock[0] += 0.071
+                pump()
+                end_row = row('end turn')
+                end_row['training'] = bool(
+                    ctx['captured'][-1].state.get('skirmish_training'))
+                rows.append(end_row)
+                mark = len(observed)
+                training.invoke()          # OFF
+                root.update()
+                training.invoke()          # ON again
+                root.update()
+                pump()                     # frozen clock: only the repaint
+                fresh = [entry for entry in observed[mark:]
+                         if hasattr(entry[0], 'column')]
+                self.assertTrue(fresh, 'no wear composition after ON again')
+                rows.append(row('on again'))
+
+        self._hidden_run(1280, 720, driver, ['--training-wear'])
+        cycle = [row for row in rows if isinstance(row['step'], int)]
+        self.assertEqual(len(cycle), 14)
+        for row in cycle:
+            self.assertIsNotNone(row['tick_clock'])
+            self.assertIsNotNone(row['column'])
+        base = cycle[0]['tick_clock'] - (cycle[0]['column'] - 1) * 71
+        for row in cycle:
+            self.assertEqual(
+                row['column'],
+                (1 + (row['tick_clock'] - base) // 71) % 12, row)
+        # the mover advanced: the phase is not standing still
+        self.assertGreater(cycle[-1]['tick_clock'], cycle[0]['tick_clock'])
+        # the widget image is a one-to-one function of the stance column
+        by_column = {}
+        for row in cycle:
+            if row['column'] in by_column:
+                self.assertEqual(by_column[row['column']],
+                                 row['image_sha256'], row)
+            else:
+                by_column[row['column']] = row['image_sha256']
+        self.assertGreaterEqual(len(by_column), 10)
+        self.assertEqual(len(set(by_column.values())), len(by_column))
+        end_row = [row for row in rows if row['step'] == 'end turn'][0]
+        self.assertTrue(end_row['training'])
+        self.assertEqual(
+            end_row['column'],
+            (1 + (end_row['tick_clock'] - base) // 71) % 12)
+        again = [row for row in rows if row['step'] == 'on again'][0]
+        self.assertEqual(again['column'], 1)
+        if 1 in by_column:
+            self.assertEqual(again['image_sha256'], by_column[1])
+        self._save_cycle_table(rows)
+
+    def _save_cycle_table(self, rows):
+        import json
+        out = self.ARTIFACTS / 'flag-stance'
+        out.mkdir(parents=True, exist_ok=True)
+        (out / 'cycle.json').write_text(
+            json.dumps(rows, indent=1), encoding='utf-8')
+
     def test_training_wear_through_the_viewer(self):
         flag, plain = {}, {}
         self._hidden_run(1280, 720, self._driver(True, flag), ['--training-wear'])
@@ -1846,14 +1974,25 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 self.assertNotIn('Training wear ON',
                                  str(refused.get('report') or ''))
                 self.assertIsNone(ui.state.get('training_wear_detail'))
-                # the ON is refused: no battle, no wear, the button stays
-                # off (the reason line is rewritten by the following
-                # refresh - recorded in the artifact, not asserted)
+                # the ON is refused by the skirmish inputs of this save
+                # (a participant cell outside the captured occupancy
+                # patch), not by the wear: no battle, no wear, the button
+                # stays off
                 self.assertIsNone(ui.state.get('skirmish'))
                 self.assertEqual(refused.get('button'),
                                  'Training skirmish: off')
                 self.assertNotIn('Training wear ON',
                                  str(refused.get('label')))
+                # the real battle label keeps the refusal reason across
+                # one product refresh (measured; it is not rewritten)
+                label_before = str(ui.label.cget('text'))
+                ui._refresh()
+                root.update()
+                label_after = str(ui.label.cget('text'))
+                shared['refusal_label'] = {'before': label_before,
+                                           'after': label_after}
+                self.assertIn('Skirmish training refused', label_after)
+                self.assertEqual(label_before, label_after)
                 # the map widget got the freshly drawn image, not a stale one
                 self.assertEqual(refused['photo'], refused['last_photo'])
                 # an unreadable selected file keeps everything intact
