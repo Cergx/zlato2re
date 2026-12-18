@@ -43,6 +43,48 @@ POSE_ACTION = 'rt_stay'
 POSE_TAG = 0x1
 POSE_CELL = (1, 1)
 
+# action -> the HAD/IAD record tag that carries it. The tag is part of the
+# pair: an action whose tag the archive does not carry refuses instead of
+# standing in another sheet (never substitute one sheet for another).
+POSE_TAGS = {'rt_stay': 0x1, 'rt_go': 0x20}
+
+
+def action_tag(action):
+    """The record tag of one action; an unknown action refuses."""
+    tag = POSE_TAGS.get(action)
+    if tag is None:
+        raise WearStaticError('no record tag for action', action=action)
+    return tag
+
+
+# -- the walk sheet (rt_go) of the same set -------------------------------
+# PORT_ONLY model from the sheet geometry: 12 columns x 9 rows, base
+# 57x106, HAD support (28, 89), sheet word0 70 -> 53 ms per frame, step
+# (5.83333349, 5). No direct consumer link proves the walk timing: the
+# column follows the executor's own processed ticks and the row formula
+# is a fold, both conditional.
+WALK_ACTION = 'rt_go'
+WALK_COLUMNS = 12
+WALK_ROWS = 9
+WALK_TICK_MS = 53
+WALK_STEP = (5.83333349, 5.0)
+WALK_SUPPORT_LOCAL = (28, 89)
+WALK_FIRST_COLUMN = 0
+
+
+def walk_cell(heading):
+    """(row, mirrored) of a walk heading, or None.
+
+    PORT_ONLY model: k = h - 10 folds the 16 walk directions into the 9
+    rows, row = min(k, 16 - k), mirrored when k > 8. Only 10..25
+    (GroundMovement walk headings) select it - never the stance 0..7, a
+    turn target or an unknown value.
+    """
+    if heading is None or not 10 <= heading <= 25:
+        return None
+    k = heading - 10
+    return (min(k, 16 - k), k > 8)
+
 # The stance cycle of the same pose row: 12 sheet columns (all EXACT under
 # the transferred orders), one column per animation frame. The step is the
 # server tick interval measured for the stance (action 0 / animation 0):
@@ -250,9 +292,11 @@ def descriptors(wear, profile=POSE_PROFILE, action=POSE_ACTION,
     from wear_formats import had_blocks, iad_blocks, parse_had, parse_iad
 
     entries = worn_entries or ()
+    tag = action_tag(action)
     had = parse_had(wear.read(_BACK.join(['wear', profile,
                                          profile + '.had'])))
-    base_record = _record_block(had.records, POSE_TAG, 'base HAD')
+    base_record = _record_block(had.records, tag,
+                                'base HAD action %s' % action)
     (h1, t1), _ = had_blocks(base_record)
     base = decode_csx(wear.read(_BACK.join(['wear', profile, 'animation',
                                            action + '.csx'])))
@@ -264,7 +308,8 @@ def descriptors(wear, profile=POSE_PROFILE, action=POSE_ACTION,
         if member not in wear.by_name:
             raise WearStaticError('missing resource', member=member)
         iad = parse_iad(wear.read(member))
-        block = _record_block(iad, POSE_TAG, 'worn IAD %s' % group)
+        block = _record_block(iad, tag,
+                              'worn IAD %s action %s' % (group, action))
         (h1, t1), _ = iad_blocks(block)
         sheet_member = _BACK.join(['wear', profile, kind, group.lower(),
                                    'animation', action + '.csx'])
@@ -340,14 +385,15 @@ def _pose_frame(assembly, base_rect, bbox):
 
 
 def assemble_cycle(wear, worn_entries=None, row=STANCE_ROW,
-                   columns=STANCE_COLUMNS, order_constraints=()):
+                   columns=STANCE_COLUMNS, order_constraints=(),
+                   action=POSE_ACTION):
     """(frames, base_rect) - every column of the stance row, base-rect crops.
 
     One decode serves all columns; each column must pass the same
     publication checks as the static pose, and all columns must share the
     one base rectangle (never centred per column).
     """
-    placed = descriptors(wear, worn_entries=worn_entries)
+    placed = descriptors(wear, action=action, worn_entries=worn_entries)
     frames, rects = [], []
     for column in range(columns):
         assembly, base_rect, bbox = _assemble_placed(placed, (row, column),
@@ -595,6 +641,174 @@ class StancePhase(object):
             extra += '; direction kept, load refused: %s' % self._reason
         return self._detail + extra
 
+
+def walk_anchor(width, mirrored):
+    """The canvas support point of a walk frame: the rt_go HAD local point.
+
+    Straight: (28, 89). Mirrored: the whole frame is reflected once, so
+    the support reflects too: (57 - 28, 89) = (29, 89).
+    """
+    x, y = WALK_SUPPORT_LOCAL
+    return (width - x if mirrored else x, y)
+
+
+def walk_cycle(save_sha256, worn, heading):
+    """(frames, base_rect) of one walk heading, cached per direction.
+
+    Same publication checks as the stance cycle; the sheet is rt_go with
+    its own record tag and its own HAD support. A direction is decoded
+    once and mirrored as a whole frame.
+    """
+    from PIL import Image
+    cell = walk_cell(heading)
+    if cell is None:
+        raise WearStaticError('heading %r has no walk direction'
+                              % (heading,))
+    row, mirrored = cell
+    resolved = training_wear_frame(save_sha256, worn)
+    if resolved.get('sprite') is None or '_wear' not in resolved:
+        raise WearStaticError('appearance unavailable: %s'
+                              % resolved.get('reason'))
+    key = (save_sha256,
+           tuple((r.item_reference, r.kind) for r in worn or ()),
+           'walk', row, mirrored)
+    hit = _DIRECTIONS.get(key)
+    if hit is not None:
+        return hit
+    frames, rect = assemble_cycle(resolved['_wear'], resolved['_entries'],
+                                  row=row, columns=WALK_COLUMNS,
+                                  order_constraints=ORDER_TRANSFER,
+                                  action=WALK_ACTION)
+    if mirrored:
+        frames = tuple(frame.transpose(Image.FLIP_LEFT_RIGHT)
+                       for frame in frames)
+    if len(_DIRECTIONS) > 16:
+        _DIRECTIONS.clear()
+    _DIRECTIONS[key] = (frames, rect)
+    return _DIRECTIONS[key]
+
+
+class WalkPhase(object):
+    """The walk cycle phase of ONE window, driven by the executor ticks.
+
+    PORT_ONLY model: ``column = (first + ticks) % columns`` where
+    ``ticks`` is the executor's OWN processed tick count for this command
+    (GroundMovement.processed_ticks), never refresh counts, wall-clock
+    frame time or route length. ``update`` is a pure function of that
+    number; the row is walk_cell(heading) while the mover walks, and a
+    turn before the first step keeps the last valid frame.
+
+    The initial phase is a port hypothesis (first column 0 at the first
+    processed tick); no native frame-to-tick binding was observed. The
+    decoded frames are shared and never mutated here.
+    """
+
+    def __init__(self, first=WALK_FIRST_COLUMN):
+        self.first = first
+        self._frames = ()
+        self._key = None
+        self._column = first
+        self._detail = None
+        self._direction = (0, False)
+        self._directions = {}
+        self._heading = None
+        self._save = None
+        self._worn = ()
+        self._reason = None
+
+    def activate(self, save_sha256, worn, heading=None):
+        """Bind this window to the save's walk sheet; a changed save resets."""
+        resolved = training_wear_frame(save_sha256, worn)
+        frames = resolved.get('cycle') or ()
+        key = (save_sha256,
+               tuple((r.item_reference, r.kind) for r in worn or ()))
+        if frames is not self._frames or key != self._key:
+            self._frames = frames
+            self._key = key
+            self._column = self.first
+            self._direction = (0, False)
+            self._directions = {}
+            self._heading = None
+            self._reason = None
+        self._save = save_sha256
+        self._worn = worn
+        self._detail = resolved.get('cycle_detail') \
+            or resolved.get('details')
+        if heading is not None:
+            cell = walk_cell(heading)
+            if cell is not None:
+                self._heading = heading
+                if cell not in self._directions:
+                    self._load_direction(heading, cell)
+                self._direction = cell
+
+    def update(self, ticks, active, heading=None):
+        """Advance from the executor's tick count; True when the column changed."""
+        if not active:
+            changed = self._column != self.first
+            self._column = self.first
+            self._heading = None
+            return changed
+        if heading is not None:
+            cell = walk_cell(heading)
+            if cell is not None:
+                self._heading = heading
+                if cell not in self._directions:
+                    self._load_direction(heading, cell)
+                self._direction = cell
+        if ticks is None or not self._directions:
+            return False
+        return self._set((self.first + int(ticks)) % WALK_COLUMNS)
+
+    def _load_direction(self, heading, cell):
+        try:
+            frames, _rect = walk_cycle(self._save, self._worn, heading)
+        except WearStaticError as exc:
+            self._reason = str(exc)
+            return False
+        self._directions[cell] = frames
+        self._reason = None
+        return True
+
+    def _set(self, column):
+        if column == self._column:
+            return False
+        self._column = column
+        return True
+
+    def frame(self):
+        frames = self.frames
+        return frames[self._column] if frames else None
+
+    @property
+    def frames(self):
+        return self._directions.get(self._direction, ())
+
+    @property
+    def direction(self):
+        return self._direction
+
+    def anchor(self):
+        frames = self.frames
+        width = frames[0].width if frames else 57
+        return walk_anchor(width, self._direction[1])
+
+    @property
+    def column(self):
+        return self._column if self.frames else None
+
+    @property
+    def detail(self):
+        base = ('Training walk: wear.pak %s %s r%dc%d PORT_ONLY '
+                '(order transfer CONDITIONAL; row fold and initial phase '
+                'PORT_ONLY; support = rt_go HAD local point)'
+                % (POSE_PROFILE, WALK_ACTION, self._direction[0],
+                   self._column))
+        if self._detail:
+            base = self._detail + '; ' + base
+        if self._reason:
+            base += '; direction kept, load refused: %s' % self._reason
+        return base
 
 def training_wear_frame(save_sha256, worn):
     """{'sprite'|None, 'reason', 'details', 'pose', 'base_rect', ...}.

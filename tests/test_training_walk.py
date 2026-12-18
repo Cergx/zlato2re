@@ -1,0 +1,298 @@
+"""The stepped training walk: one executor, one route, one finish.
+
+The synchronous skirmish_move (begin + a fixed 16 ms clock loop + one
+finish) is the reference. The viewer's --training-walk advances the SAME
+command through movement_tick with the real clock; with the same clock
+sequence both paths must produce identical positions, AP, remainder and
+heading, tick for tick. No Tk window is opened here.
+"""
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
+    if entry not in sys.path:
+        sys.path.insert(0, entry)
+
+RL5_SAVE = HERE / 'fixtures' / 'skirmish' / 'rl5-viewer-slot1.sav'
+TARGET = (69, 86)          # ends heading 3, straight stance row
+MIRROR_TARGET = (74, 83)   # ends heading 5, mirrored stance row
+
+
+class _Label:
+    def __init__(self):
+        self.texts = []
+
+    def configure(self, **kwargs):
+        self.texts.append(kwargs.get('text'))
+
+    @property
+    def text(self):
+        return self.texts[-1] if self.texts else ''
+
+
+class TrainingWalkTest(unittest.TestCase):
+    def _ui(self):
+        from replay.ground_movement import GroundMovement
+        from replay.input_play import read_save_state
+        from replay.skirmish_ui import SkirmishUI
+        self.state = read_save_state(RL5_SAVE)
+        self.movement = GroundMovement(use_native_occupancy=True)
+        self.label = _Label()
+        self.refreshes = []
+        return SkirmishUI(self.state, self.movement, label=self.label,
+                          training_button=_Label(),
+                          refresh=lambda: self.refreshes.append(1))
+
+    def _screen_of(self, cell):
+        world = (cell[0] * 12 + 6, cell[1] * 9 + 4)
+        return (world[0] - self.movement.camera[0],
+                world[1] - self.movement.camera[1])
+
+    def _sync_trace(self, ui, target=TARGET):
+        mv = self.movement
+        trace = []
+        real = mv.advance
+
+        def recording(now_ms):
+            out = real(now_ms)
+            trace.append({'now': now_ms, 'cell': tuple(mv.current_cell),
+                          'float': tuple(mv.controlled.float_world),
+                          'heading': mv.heading,
+                          'ap': mv.combat.ap,
+                          'acc': mv.combat.accumulator})
+            return out
+        mv.advance = recording
+        try:
+            ui._move(*self._screen_of(target), now_ms=1000)
+        finally:
+            mv.advance = real
+        return trace
+
+    def test_the_click_publishes_no_intermediate_state_without_the_flag(self):
+        # The documented pre-change behaviour: the synchronous loop advances
+        # the executor many times, but only the finish reaches the UI.
+        ui = self._ui()
+        ui.toggle_training()
+        refreshes = len(self.refreshes)
+        trace = self._sync_trace(ui)
+        cells = []
+        for entry in trace:
+            if not cells or cells[-1] != entry['cell']:
+                cells.append(entry['cell'])
+        self.assertGreater(len(cells), 3, 'the executor really walks')
+        self.assertEqual(cells[-1], TARGET)
+        # one refresh, from finish: no intermediate position is shown
+        self.assertEqual(len(self.refreshes) - refreshes, 1)
+        self.assertEqual(self.state['skirmish']['state']['positions']['hero'],
+                         TARGET)
+
+    def _equivalence(self, target):
+        sync_ui = self._ui()
+        sync_ui.toggle_training()
+        sync_trace = self._sync_trace(sync_ui, target)
+        sync_state = sync_ui.state['skirmish']['state']
+        sync_final = (tuple(sync_state['positions']['hero']),
+                      tuple(sync_state['pools']['hero']),
+                      sync_state['turn_ap'].get('hero'),
+                      sync_ui.state['skirmish'].get('current'),
+                      sync_ui.state['skirmish'].get('round'))
+
+        stepped_ui = self._ui()
+        stepped_ui.state['training_walk'] = True
+        stepped_ui.toggle_training()
+        stepped_ui._move(*self._screen_of(target), now_ms=1000)
+        command = stepped_ui.state.get('walk_command')
+        self.assertIsNotNone(command)
+        cursor = 1000
+        while stepped_ui.state.get('walk_command') is not None:
+            cursor += 16
+            stepped_ui.walk_tick(cursor)
+        steps = command['steps']
+        self.assertEqual(len(steps), len(sync_trace))
+        for step, ref in zip(steps, sync_trace):
+            self.assertEqual(step['cell'], ref['cell'])
+            self.assertEqual(step['float'], ref['float'])
+            self.assertEqual(step['heading'], ref['heading'])
+            self.assertEqual(step['ap'], ref['ap'])
+            self.assertEqual(step['acc'], ref['acc'])
+        stepped_state = stepped_ui.state['skirmish']['state']
+        self.assertEqual((tuple(stepped_state['positions']['hero']),
+                          tuple(stepped_state['pools']['hero']),
+                          stepped_state['turn_ap'].get('hero'),
+                          stepped_ui.state['skirmish'].get('current'),
+                          stepped_ui.state['skirmish'].get('round')),
+                         sync_final)
+
+    def test_stepped_and_synchronous_paths_match_tick_for_tick(self):
+        self._equivalence(TARGET)
+
+    def test_the_mirrored_route_matches_too(self):
+        # the same equivalence on a route that ends in a mirrored stance
+        self._equivalence(MIRROR_TARGET)
+
+    def test_each_stepped_tick_refreshes_the_intermediate_position(self):
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.toggle_training()
+        refreshes = len(self.refreshes)
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        positions = []
+        cursor = 1000
+        # movement_tick behaviour: one advance per tick, refresh on change
+        while ui.state.get('walk_command') is not None:
+            cursor += 16
+            if ui.walk_tick(cursor):
+                ui._refresh()
+            positions.append(tuple(
+                ui.state['skirmish']['state']['positions']['hero']))
+        distinct = []
+        for cell in positions:
+            if not distinct or distinct[-1] != cell:
+                distinct.append(cell)
+        self.assertGreaterEqual(len(distinct), 3)
+        self.assertEqual(distinct[-1], TARGET)
+        # every intermediate cell reached the skirmish state, and each
+        # changed one asked the widget for a repaint
+        self.assertGreaterEqual(len(self.refreshes) - refreshes,
+                                len(distinct))
+
+    def test_repeated_click_attack_and_end_turn_refuse_while_walking(self):
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.toggle_training()
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        command = ui.state['walk_command']
+        ui.walk_tick(1016)
+        self.assertIs(ui.state['walk_command'], command)
+        ap = ui.state['skirmish']['state']['pools']['hero'][1]
+        ui._move(*self._screen_of((72, 80)), now_ms=1032)
+        self.assertIs(ui.state['walk_command'], command)
+        ui._attack()
+        ui._end_turn()
+        self.assertIs(ui.state['walk_command'], command)
+        self.assertEqual(ui.state['skirmish']['state']['pools']['hero'][1], ap)
+        self.assertEqual(ui.state['skirmish']['round'], 1)
+        self.assertIn('in progress', ui.label.text)
+
+    def test_off_cancels_the_pending_walk_without_a_deferred_finish(self):
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.toggle_training()
+        start = tuple(ui.state['skirmish']['state']['positions']['hero'])
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        cursor = 1000
+        float_before = ui.movement.controlled.float_world
+        # tick until the walk really moved (the first ticks are the turn)
+        for _ in range(400):
+            cursor += 16
+            ui.walk_tick(cursor)
+            if ui.movement.controlled.float_world != float_before:
+                break
+        cell_before_off = ui.movement.controlled.float_world
+        ui.toggle_training()  # OFF restores the snapshot whole
+        self.assertFalse(ui.state['skirmish_training'])
+        self.assertIsNone(ui.state.get('walk_command'))
+        self.assertEqual(ui.movement.current_cell, start)
+        self.assertEqual(ui.movement.controlled.float_world, float_before)
+        # a later tick does nothing: no deferred completion rewrites it
+        self.assertFalse(ui.walk_tick(cursor + 16))
+        self.assertEqual(ui.movement.current_cell, start)
+        self.assertEqual(ui.movement.controlled.float_world, float_before)
+        self.assertNotEqual(float_before, cell_before_off)
+
+    def test_a_route_refusal_starts_no_walk_cycle(self):
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.toggle_training()
+        refreshes = len(self.refreshes)
+        ui._move(*self._screen_of((0, 0)), now_ms=1000)
+        self.assertIsNone(ui.state.get('walk_command'))
+        # the refused move still reports once through finish
+        self.assertEqual(len(self.refreshes) - refreshes, 1)
+        self.assertIn('refused', ui.label.text.lower())
+
+    def test_a_large_clock_jump_processes_several_ticks_and_the_stop(self):
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.toggle_training()
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        command = ui.state['walk_command']
+        ticks = command['ticks']
+        ui.walk_tick(1000 + 16 + 71 * 4 + 70)
+        self.assertGreater(command['ticks'], ticks + 1)
+        ui.walk_tick(200000)
+        self.assertIsNone(ui.state.get('walk_command'))
+        self.assertEqual(ui.state['skirmish']['state']['positions']['hero'],
+                         TARGET)
+
+    def test_ap_exhaustion_hands_the_turn_over_exactly_once(self):
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.toggle_training()
+        sk = ui.state['skirmish']
+        # a short pool: the walk drains it to 0 mid-route
+        sk['state']['pools']['hero'][1] = 3
+        sk['state']['turn_ap']['hero'] = 3
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        command = ui.state['walk_command']
+        self.assertIsNotNone(command)
+        rounds = [sk.get('round')]
+        cursor = 1000
+        while ui.state.get('walk_command') is not None:
+            cursor += 16
+            ui.walk_tick(cursor)
+            rounds.append(sk.get('round'))
+        final = command['final']
+        # exactly one completion event; the turn handover ran once
+        handovers = [ev for ev in final if ev.get('move') == 'executed']
+        self.assertEqual(len(handovers), 1, final[0])
+        self.assertEqual(sk['state']['pools']['hero'][1],
+                         sk['state']['turn_ap']['hero'])
+        self.assertEqual(sk.get('round'), rounds[0] + 1)
+
+    def test_save_change_discards_the_pending_walk(self):
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.toggle_training()
+        start = tuple(ui.movement.current_cell)
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        for k in range(3):
+            ui.walk_tick(1016 + 16 * k)
+        self.assertIsNotNone(ui.state.get('walk_command'))
+        ui.discard('Save loaded: training discarded')
+        self.assertIsNone(ui.state.get('walk_command'))
+        self.assertFalse(ui.state['skirmish_training'])
+        # the movement keeps its last synced arrangement; a late tick
+        # cannot rewrite the restored state
+        before = (ui.movement.controlled.float_world,
+                  ui.movement.current_cell)
+        self.assertFalse(ui.walk_tick(1999))
+        self.assertEqual((ui.movement.controlled.float_world,
+                          ui.movement.current_cell), before)
+
+    def test_a_second_order_after_arrival_uses_the_remainder(self):
+        from replay.combat_sim import skirmish_move
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.toggle_training()
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        cursor = 1000
+        while ui.state.get('walk_command') is not None:
+            cursor += 16
+            ui.walk_tick(cursor)
+        sk = ui.state['skirmish']
+        ap_after_first = sk['state']['pools']['hero'][1]
+        # the same second order through the synchronous API on the same
+        # executor reads the carried remainder and AP
+        events = skirmish_move(sk, (71, 84), cursor, movement=self.movement)
+        self.assertEqual(events[0]['move'], 'executed')
+        self.assertLessEqual(events[0]['ap_after'], ap_after_first)
+        self.assertEqual(sk['state']['positions']['hero'],
+                         tuple(self.movement.current_cell))
+
+
+if __name__ == '__main__':
+    unittest.main()

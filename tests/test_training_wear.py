@@ -836,5 +836,131 @@ class TrainingLifecycleTest(unittest.TestCase):
         self.assertIn('not the verified', refreshes[-1][1])
 
 
+@unittest.skipUnless(resources_available(), 'local wear resources absent')
+class TrainingWalkSheetTest(unittest.TestCase):
+    """rt_go: the walk sheet of the same set, its pair and its model."""
+
+    @classmethod
+    def setUpClass(cls):
+        import training_wear
+        from item_labels import load_item_labels
+        from wear_resource import resource_directories
+        from wear_slots import load_wear_slots
+        cls.tw = training_wear
+        cls.saved = saved_state()
+        cls.wear = training_wear.wear_pak()
+        cls.entries = training_wear.worn_layer_set(
+            cls.saved['saved_worn'], load_item_labels(), load_wear_slots(),
+            resource_directories(cls.wear))
+
+    def test_action_and_tag_are_one_pair(self):
+        self.assertEqual(self.tw.action_tag('rt_stay'), 0x1)
+        self.assertEqual(self.tw.action_tag('rt_go'), 0x20)
+        from wear_static import WearStaticError
+        with self.assertRaises(WearStaticError):
+            self.tw.action_tag('rt_none')
+
+    def test_walk_sheet_geometry_matches_the_control_numbers(self):
+        placed = self.tw.descriptors(self.wear, action='rt_go',
+                                    worn_entries=self.entries)
+        kind, sheet, grid, x, y = placed[0]
+        self.assertEqual(kind, 'base')
+        self.assertEqual((grid[0], grid[1]), (12, 9))
+        self.assertEqual((sheet.width // grid[0], sheet.height // grid[1]),
+                         (57, 106))
+        self.assertEqual((x, y), (154, 130))
+        # the support is the HAD local point; overall = origin + support
+        self.assertEqual(self.tw.WALK_SUPPORT_LOCAL, (28, 89))
+        self.assertEqual((x + 28, y + 89), (182, 219))
+        # straight keeps it, the one whole-frame mirror reflects it
+        self.assertEqual(self.tw.walk_anchor(57, False), (28, 89))
+        self.assertEqual(self.tw.walk_anchor(57, True), (29, 89))
+        # the sheet's frame clock: word0 70 minus the 17 ms base
+        self.assertEqual(self.tw.WALK_TICK_MS, 70 - 17)
+        self.assertEqual(self.tw.WALK_STEP, (5.83333349, 5.0))
+
+    def test_walk_cell_folds_the_sixteen_walk_headings_only(self):
+        rows = {h: self.tw.walk_cell(h) for h in range(10, 26)}
+        self.assertEqual(rows[10], (0, False))
+        self.assertEqual(rows[14], (4, False))
+        self.assertEqual(rows[18], (8, False))
+        self.assertEqual(rows[19], (7, True))
+        self.assertEqual(rows[25], (1, True))
+        for h in list(range(0, 10)) + [26, 27, None]:
+            self.assertIsNone(self.tw.walk_cell(h), h)
+        # symmetric fold with a single mirror switch
+        for h in range(10, 26):
+            k = h - 10
+            self.assertEqual(rows[h][0], min(k, 16 - k))
+            self.assertEqual(rows[h][1], k > 8)
+
+    def test_every_direction_and_column_resolves_inside_the_sheet(self):
+        # 16 headings x 12 columns: each selects an existing sheet cell
+        for h in range(10, 26):
+            row, mirrored = self.tw.walk_cell(h)
+            self.assertTrue(0 <= row < self.tw.WALK_ROWS)
+            for column in range(self.tw.WALK_COLUMNS):
+                self.assertTrue(0 <= column < 12)
+        self.assertEqual(16 * 12, 192)
+
+    def test_the_five_transferred_orders_are_exact_on_every_walk_cell(self):
+        # The stance's five admissible orders applied to the whole rt_go
+        # row: every one of the 9 rows x 12 columns assembles EXACT.
+        exact = 0
+        for row in range(self.tw.WALK_ROWS):
+            frames, rect = self.tw.assemble_cycle(
+                self.wear, self.entries, row=row,
+                columns=self.tw.WALK_COLUMNS,
+                order_constraints=self.tw.ORDER_TRANSFER,
+                action=self.tw.WALK_ACTION)
+            self.assertEqual(len(frames), 12)
+            self.assertEqual(len(frames),
+                             len(set(f.tobytes() for f in frames)))
+            exact += len(frames)
+        self.assertEqual(exact, 108)
+
+    def test_the_walk_phase_reads_the_executor_ticks(self):
+        phase = self.tw.WalkPhase()
+        phase.activate(self.saved['saved_save_sha256'],
+                       self.saved['saved_worn'], 10)
+        self.assertEqual(phase.update(0, True, 10), False)
+        self.assertEqual(phase.column, 0)
+        self.assertTrue(phase.update(5, True, 10))
+        self.assertEqual(phase.column, 5)
+        # a frozen tick count keeps the column
+        self.assertFalse(phase.update(5, True, 10))
+        self.assertEqual(phase.column, 5)
+        # the column wraps every 12 ticks
+        self.assertTrue(phase.update(18, True, 10))
+        self.assertEqual(phase.column, 6)
+        self.assertFalse(phase.update(18 + 12, True, 10))
+        # a stance heading never selects a walk direction
+        direction = phase.direction
+        phase.update(19, True, 3)
+        self.assertEqual(phase.direction, direction)
+        # the support of the current direction
+        self.assertEqual(phase.anchor(),
+                         self.tw.walk_anchor(phase.frames[0].width,
+                                             direction[1]))
+
+    def test_a_walk_direction_is_decoded_once(self):
+        first = self.tw.walk_cycle(self.saved['saved_save_sha256'],
+                                   self.saved['saved_worn'], 12)
+        again = self.tw.walk_cycle(self.saved['saved_save_sha256'],
+                                   self.saved['saved_worn'], 12)
+        self.assertIs(first[0], again[0])
+        # the mirror is the whole frame reflected, decoded once per side:
+        # h24 folds to the same row 2 as h12, mirrored
+        mirrored = self.tw.walk_cycle(self.saved['saved_save_sha256'],
+                                      self.saved['saved_worn'], 24)
+        self.assertEqual(self.tw.walk_cell(24), (2, True))
+        self.assertIsNot(first[0], mirrored[0])
+        # the mirrored frame really is the straight one reflected
+        self.assertEqual(mirrored[0][0].tobytes(),
+                         first[0][0].transpose(
+                             __import__('PIL.Image', fromlist=['Image'])
+                             .FLIP_LEFT_RIGHT).tobytes())
+
+
 if __name__ == '__main__':
     unittest.main()

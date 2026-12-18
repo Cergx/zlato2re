@@ -128,6 +128,7 @@ class SkirmishUI:
         rebuild re-syncs it from the save's placement; no occupancy is
         silently rolled back.
         """
+        self._cancel_walk()
         self.state['skirmish'] = None
         if reason is not None:
             self._show(reason)
@@ -141,6 +142,7 @@ class SkirmishUI:
         save was loaded) restores nothing - the new save is never
         overwritten by an old snapshot.
         """
+        self._cancel_walk()
         snapshot = self.state.pop(_SNAPSHOT_KEY, None)
         self.state['skirmish_training'] = False
         self.state['training_wear_detail'] = None
@@ -158,6 +160,7 @@ class SkirmishUI:
         Used when a different save is loaded: the old snapshot belongs to
         the old save and must never be laid over the new entries.
         """
+        self._cancel_walk()
         self.state.pop(_SNAPSHOT_KEY, None)
         self.state['skirmish_training'] = False
         self.state['skirmish'] = None
@@ -235,12 +238,56 @@ class SkirmishUI:
                                 for name, cell in sorted(positions.items()))))
         return True
 
+    # -- stepped training walk ---------------------------------------
+    def walk_pending(self):
+        return self.state.get('walk_command') is not None
+
+    def _cancel_walk(self):
+        """Drop the pending walk; no deferred finish can run later."""
+        return self.state.pop('walk_command', None) is not None
+
+    def _busy(self):
+        if self.walk_pending():
+            self._show('Skirmish move in progress: wait for the arrival '
+                       'or turn Training off')
+            return True
+        return False
+
+    def walk_tick(self, now_ms):
+        """Advance the pending training walk by one real tick.
+
+        Returns True while a command is pending and the executor advanced
+        exactly once through skirmish_move_advance (the single path).
+        The finish runs exactly once, on the tick the executor stops.
+        """
+        from combat_sim import skirmish_move_advance
+        command = self.state.get('walk_command')
+        if command is None:
+            return False
+        sk = self.state.get('skirmish')
+        if sk is None or not self.training():
+            self._cancel_walk()
+            return False
+        events = skirmish_move_advance(sk, command, now_ms)
+        if command.get('finished'):
+            self.state.pop('walk_command', None)
+            self.finish(sk, events)
+            return False
+        step = events[-1] if events else None
+        if step is not None:
+            self._show('Walking: %s AP %d tick %d%s' % (
+                tuple(step['cell']), step['ap'], step['ticks'],
+                ' (turning)' if step['turning'] else ''))
+        return True
+
     # -- callbacks ---------------------------------------------------
     def attack(self):
         self._guard('attack', self._attack)
 
     def _attack(self):
         from combat_sim import skirmish_action
+        if self._busy():
+            return
         sk = self.ensure()
         if sk is None:
             return
@@ -259,6 +306,8 @@ class SkirmishUI:
 
     def _move(self, screen_x, screen_y, now_ms=None):
         from combat_sim import skirmish_move
+        if self._busy():
+            return
         sk = self.ensure()
         if sk is None:
             return
@@ -267,15 +316,28 @@ class SkirmishUI:
             return
         world_x, world_y = self.movement.screen_to_world(screen_x, screen_y)
         target = (world_x // 12, world_y // 9)
+        clock = int(time.monotonic() * 1000) if now_ms is None else now_ms
+        if self.state.get('training_walk') and self.training():
+            from combat_sim import skirmish_move_begin
+            command = skirmish_move_begin(
+                sk, target, clock, movement=self.movement, record=True)
+            if command.get('finished'):
+                self.finish(sk, command['events'])
+                return
+            self.state['walk_command'] = command
+            self._show('Walking to %s: AP %d' % (
+                tuple(target), sk['state']['pools']['hero'][1]))
+            return
         self.finish(sk, skirmish_move(
-            sk, target, int(time.monotonic() * 1000) if now_ms is None
-            else now_ms, movement=self.movement))
+            sk, target, clock, movement=self.movement))
 
     def end_turn(self):
         self._guard('end_turn', self._end_turn)
 
     def _end_turn(self):
         from combat_sim import skirmish_end_turn
+        if self._busy():
+            return
         sk = self.ensure()
         if sk is None:
             return

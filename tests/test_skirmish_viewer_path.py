@@ -1738,6 +1738,145 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 entry['composition'].save(
                     out / ('route-%d-composition.png' % index))
 
+    def test_training_walk_shows_intermediate_steps_in_a_hidden_window(self):
+        # The click must return before the arrival; the walk then advances
+        # through the viewer's own 16 ms scheduler and the widget really
+        # shows intermediate world positions and step columns.
+        rows = []
+
+        def driver(ctx):
+            import hashlib
+            import time
+            from unittest import mock
+            import replay.input_play as ip
+            root, record, click = ctx['root'], ctx['record'], ctx['click']
+            training, end, _attack, ground = ctx['find'](root)
+            real = ip.compose_movement_view
+            observed = []
+
+            def recording(*a, **k):
+                out = real(*a, **k)
+                observed.append((k.get('presentation'), out))
+                return out
+            patcher = mock.patch.object(ip, 'compose_movement_view', recording)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+            root.update()
+
+            def pump():
+                # one real scheduler interval: the 16 ms tick becomes due
+                deadline = time.perf_counter() + 0.04
+                while time.perf_counter() < deadline:
+                    root.update()
+                    time.sleep(0.005)
+                root.update()
+
+            def sample(tag):
+                ui = ctx['captured'][-1]
+                presentation = observed[-1][0] if observed else None
+                sk = ui.state.get('skirmish')
+                image = ctx['last_image']()
+                view = widget_map_view(root, ui, ground)
+                hero_world = ui.movement.controlled.world_position
+                point = view.world_to_widget(hero_world)
+                hx = int(point[0] - view.image_rect[0])
+                hy = int(point[1] - view.image_rect[1])
+                crop = image.crop((max(0, hx - 40), max(0, hy - 120),
+                                   min(image.size[0], hx + 40),
+                                   min(image.size[1], hy + 10)))
+                entry = {
+                    'tag': tag,
+                    'cell': tuple(ui.movement.current_cell),
+                    'float': tuple(ui.movement.controlled.float_world),
+                    'heading': ui.movement.heading,
+                    'moving': ui.movement.moving,
+                    'turning': ui.movement.turning,
+                    'ticks': (ui.state.get('walk_command') or {}).get('ticks'),
+                    'presentation': type(presentation).__name__
+                    if presentation is not None else None,
+                    'row_mirror': list(presentation.direction)
+                    if hasattr(presentation, 'direction') else None,
+                    'column': getattr(presentation, 'column', None)
+                    if hasattr(presentation, 'column') else None,
+                    'ap': sk['state']['pools']['hero'][1] if sk else None,
+                    'pending': ui.state.get('walk_command') is not None,
+                    'label': str(ui.label.cget('text')) if ui.label else None,
+                    'hero_crop_sha256': hashlib.sha256(
+                        crop.tobytes()).hexdigest(),
+                    'image_sha256': hashlib.sha256(
+                        image.tobytes()).hexdigest(),
+                }
+                rows.append(entry)
+                return entry
+
+            training.invoke()
+            root.update()
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            point = view.world_to_widget((834, 778))
+            click(ground, int(round(point[0])), int(round(point[1])))
+            # the click handler returned with the command still running
+            clicked = sample('clicked')
+            self.assertTrue(clicked['pending'],
+                            'the click did not start a stepped walk')
+            self.assertEqual(clicked['cell'], (73, 81))
+            self.assertLess(clicked['ticks'], 65)
+            for _ in range(600):
+                pump()
+                entry = sample('tick')
+                if not entry['pending']:
+                    break
+            self.assertFalse(rows[-1]['pending'], 'the walk never finished')
+            arrived = rows[-1]
+            self.assertEqual(arrived['cell'], (69, 86))
+            self.assertEqual(arrived['ap'], 30)
+            walking = [r for r in rows
+                       if r['presentation'] == 'WalkPhase']
+            cells, columns, crops = [], [], []
+            for r in walking:
+                if not cells or cells[-1] != r['cell']:
+                    cells.append(r['cell'])
+                if r['column'] is not None and (not columns
+                                               or columns[-1] != r['column']):
+                    columns.append(r['column'])
+                crops.append(r['hero_crop_sha256'])
+            self.assertGreaterEqual(len(cells), 3, cells)
+            self.assertGreaterEqual(len(set(columns)), 3, columns)
+            self.assertGreaterEqual(len(set(crops)), 3,
+                                    'the hero pixels never changed')
+            # after the stop the directed stance is back immediately
+            self.assertEqual(arrived['presentation'], 'StancePhase')
+            # a second walk cancelled mid-way by OFF leaves nothing pending
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            point = view.world_to_widget((73 * 12 + 6, 81 * 9 + 4))
+            click(ground, int(round(point[0])), int(round(point[1])))
+            pump()
+            pump()
+            second = sample('second click')
+            self.assertTrue(second['pending'], second)
+            training.invoke()
+            root.update()
+            off = sample('off mid-way')
+            self.assertFalse(off['pending'])
+            self.assertFalse(ctx['captured'][-1].state['skirmish_training'])
+            training.invoke()
+            root.update()
+            on = sample('on again')
+            self.assertTrue(ctx['captured'][-1].state['skirmish_training'])
+            self.assertFalse(on['pending'])
+            self.assertEqual(on['cell'], (73, 81))
+            end.invoke()
+            root.update()
+            self.assertEqual(ctx['captured'][-1].state['skirmish']['round'],
+                             2)
+
+        self._hidden_run(1280, 720, driver,
+                         ['--training-wear', '--training-walk'])
+        out = self.ARTIFACTS / 'flag-walk'
+        out.mkdir(parents=True, exist_ok=True)
+        import json
+        (out / 'walk-ticks.json').write_text(
+            json.dumps(rows, indent=1, ensure_ascii=False), encoding='utf-8')
+
     def _check_replacement(self, wear_entry, plain_entry):
         """The flag changes the hero only: wear instead of Siger, in place.
 

@@ -1195,7 +1195,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
          checkpoint_path=None, resume_checkpoint_path=None,
          resume_checkpoint_payload=None,
          native_snapshot_id=None, sdb_pak_path=None, explicit_save=None,
-         training_wear=False):
+         training_wear=False, training_walk=False):
     """Open the viewer; only the proven CScript slice is executable."""
     import tkinter
     from PIL import Image, ImageDraw, ImageTk
@@ -1568,9 +1568,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     # Tk cycle). Only the drawn frame is substituted; the locomotion
     # producer, its timers and RNG stay untouched.
     training_stance = None
+    training_walk_phase = None
     if movement is not None and training_wear:
         from training_wear import StancePhase
         training_stance = StancePhase()
+        if training_walk:
+            from training_wear import WalkPhase
+            training_walk_phase = WalkPhase()
     player = movement.controlled if movement is not None else Player(scene, start[0], start[1], native=True)
     frame_width = (movement.scenario['frame_size'][0] if movement is not None else scene.width) // scale
     frame_height = (movement.scenario['frame_size'][1] if movement is not None else scene.height) // scale
@@ -1592,6 +1596,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'placed_view': None, 'placed_error': None,
         'placed_session': placed_session,
         'scene_changed': False, 'travel_status': None,
+        'training_walk': bool(training_walk), 'walk_command': None,
         'inventory_visible': False, 'inventory_panel': None,
         'inventory_items_pak': None,
         'inventory_inspection_binding': None,
@@ -3360,6 +3365,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         from training_wear import training_wear_presentation
         active = bool(state.get('skirmish_training'))
         cycle_reason = None
+        walk = state.get('walk_command') if movement is not None else None
+        if (training_walk_phase is not None and active and walk is not None
+                and movement.moving and not movement.turning):
+            # Stepped training walk: the drawn frame is the walk column of
+            # the executor's own processed ticks. The stance below keeps its
+            # phase on the same clock and is shown again the moment the
+            # mover stops (immediately, no transition state).
+            training_walk_phase.activate(
+                state.get('saved_save_sha256'), state.get('saved_worn'),
+                movement.heading)
+            training_walk_phase.update(walk.get('ticks'), True,
+                                       movement.heading)
+            if training_walk_phase.frame() is not None:
+                state['training_wear_detail'] = training_walk_phase.detail
+                return training_walk_phase
         if training_stance is not None and active:
             training_stance.activate(state.get('saved_save_sha256'),
                                      state.get('saved_worn'),
@@ -6693,7 +6713,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['movement_after_id'] = None
             return
         now_ms = int(time.monotonic() * 1000)
-        changed = movement.advance(now_ms)
+        if state.get('walk_command') is not None:
+            # The stepped training walk owns the executor for this tick:
+            # exactly one advance per tick, through the command only.
+            changed = _skirmish_ui().walk_tick(now_ms)
+        else:
+            changed = movement.advance(now_ms)
         camera_changed = movement.update_camera_follow(follow_ground_band)
         # RE-C027: the presentation observes the mover's OWN processed clock, so
         # a stationary idle keeps advancing its selected frames without
@@ -12980,6 +13005,11 @@ def main(argv=None):
              'the equipped hero instead of the controlled actor while the '
              'skirmish Training is active (default off)')
     parser.add_argument(
+        '--training-walk', action='store_true',
+        help='RL_5 training wear only: advance the hero ground command in '
+             'the viewer tick by tick so the walk between the click and the '
+             'arrival is drawn (default off: one synchronous move)')
+    parser.add_argument(
         '--save-file',
         help='load ONE exact save file read-only into the viewer state '
              '(no slot is browsed, overwritten or substituted; the same '
@@ -13010,6 +13040,10 @@ def main(argv=None):
             parser.error('--native-snapshot requires --play rl_5')
     if args.training_wear and not (args.play and level.lower() == 'rl_5'):
         parser.error('--training-wear requires --play rl_5')
+    if args.training_walk and not args.training_wear:
+        parser.error('--training-walk requires --training-wear')
+    if args.training_walk and not (args.play and level.lower() == 'rl_5'):
+        parser.error('--training-walk requires --play rl_5')
     explicit_save = None
     if args.save_file is not None:
         if not args.play:
@@ -13107,7 +13141,8 @@ def main(argv=None):
                  resume_checkpoint_path=args.resume_checkpoint,
                  resume_checkpoint_payload=journey_payload,
                  explicit_save=explicit_save,
-                 training_wear=args.training_wear)
+                 training_wear=args.training_wear,
+                 training_walk=args.training_walk)
         else:
             sdb = Pak(os.path.join(data, 'sdb.pak'))
             pages = _observed_kotar_pages(levels, sdb, level)
@@ -13120,7 +13155,8 @@ def main(argv=None):
                  resume_checkpoint_payload=journey_payload,
                  native_snapshot_id=args.native_snapshot,
                  explicit_save=explicit_save,
-                 training_wear=args.training_wear)
+                 training_wear=args.training_wear,
+                 training_walk=args.training_walk)
     elif args.smoke:
         pages = _observed_kotar_pages(
             levels, Pak(os.path.join(data, 'sdb.pak')), level)

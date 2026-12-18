@@ -1294,33 +1294,37 @@ def ai_turn_profile(save_sha256):
     return AI_TURN_PROFILES.get((save_sha256 or '').lower())
 
 
-def skirmish_move(sk, target, now_ms, movement=None) -> list:
-    """PUBLIC combat move: one hero ground command in the current turn.
+def skirmish_move_begin(sk, target, now_ms, movement=None,
+                        record=False) -> dict:
+    """Start one hero ground command; the caller advances it.
 
-    Reuses replay/ground_movement.GroundMovement as the single executor.
-    The hero's position, AP pool and charge remainder are shared with
-    skirmish_action: an attack debits pools['hero'][1]; the next move
-    starts from that AP with the carried remainder. When the running
-    drain reaches AP 0 the turn transition runs exactly once
-    (_cycle_turns), and AP is restored only there by begin_turn.
+    Same gates, executor binding and route planning as the synchronous
+    skirmish_move (which is now begin + a fixed 16 ms clock loop + one
+    finish, so both paths share this logic). A refusal returns an
+    already-finished command carrying its events; a started command
+    carries the ONE shared executor, the combat state bound to the
+    skirmish pool and the starting cursor.
 
-    Turn ownership is gated HERE: the executor itself has no owner
-    notion (it accepts commands after AP exhaustion). movement= lets
-    an existing consumer (the Tk viewer) share its own executor so
-    there is one position, not a second simulator.
+    Turn ownership is gated HERE (the executor has no owner notion).
+    movement= lets an existing consumer (the Tk viewer) share its own
+    executor, so the picture and the battle read one position.
     """
     from ground_movement import CombatMoveState, GroundMovement
     st = sk['state']
     if not st['alive'].get('hero'):
-        return [{'move': 'refused', 'refused': 'hero-down'}]
+        return {'finished': True,
+                'events': [{'move': 'refused', 'refused': 'hero-down'}]}
     if battle_over(st):
-        return [{'move': 'refused', 'refused': 'battle-over'}]
+        return {'finished': True,
+                'events': [{'move': 'refused', 'refused': 'battle-over'}]}
     if sk.get('current') != 'hero':
-        return [{'move': 'refused', 'refused': 'not-hero-turn'}]
+        return {'finished': True,
+                'events': [{'move': 'refused', 'refused': 'not-hero-turn'}]}
     if st['pools']['hero'][1] <= 0:
         # No AP: no movement tick and no second turn handover. The hero
         # may still pass the turn explicitly (skirmish_end_turn).
-        return [{'move': 'refused', 'refused': 'no-ap'}]
+        return {'finished': True,
+                'events': [{'move': 'refused', 'refused': 'no-ap'}]}
     mv = movement if movement is not None else sk.get('movement')
     if mv is None:
         mv = GroundMovement()
@@ -1342,20 +1346,65 @@ def skirmish_move(sk, target, now_ms, movement=None) -> list:
     positions = st.setdefault('positions', {})
     hero_cell = positions.get('hero')
     if hero_cell is not None and tuple(hero_cell) != tuple(mv.current_cell):
-        return [{'move': 'refused', 'refused': 'position-mismatch',
-                 'detail': 'skirmish hero cell %s differs from executor '
-                           'cell %s' % (tuple(hero_cell),
-                                        tuple(mv.current_cell))}]
+        return {'finished': True,
+                'events': [{'move': 'refused', 'refused': 'position-mismatch',
+                            'detail': 'skirmish hero cell %s differs from '
+                                      'executor cell %s' % (
+                                          tuple(hero_cell),
+                                          tuple(mv.current_cell))}]}
     if not mv.command_cell(target, now_ms):
-        return [{'move': 'refused', 'refused': 'route',
-                 'detail': mv.route_error}]
+        return {'finished': True,
+                'events': [{'move': 'refused', 'refused': 'route',
+                            'detail': mv.route_error}]}
     positions['hero'] = tuple(mv.current_cell)
-    cursor = now_ms
-    for _ in range(120000 // 16):
-        if not mv.moving and not mv.turning:
-            break
-        cursor += 16
-        mv.advance(cursor)
+    return {'finished': False, 'events': [], 'mv': mv, 'combat': combat,
+            'record': record, 'steps': [],
+            'ticks': 0, 'start_ticks': mv.processed_ticks}
+
+
+def skirmish_move_advance(sk, command, now_ms) -> list:
+    """Advance a started command once with the caller's clock.
+
+    Exactly one executor advance per call (the single path), then the
+    intermediate state is published on this same step: the skirmish cell,
+    the AP pool mirror and the saved cast. When the executor has no work
+    left the command finishes exactly once and its events are returned;
+    while it runs the step event is returned instead.
+    """
+    if command.get('finished'):
+        return []
+    mv = command['mv']
+    if not mv.moving and not mv.turning:
+        return skirmish_move_finish(sk, command)
+    mv.advance(now_ms)
+    # The step count is the executor's own processed ticks: a large clock
+    # jump may process several ticks, a turn tick counts too, and the
+    # presentation phase reads exactly this number.
+    command['ticks'] = mv.processed_ticks - command['start_ticks']
+    st = sk['state']
+    combat = command['combat']
+    st.setdefault('positions', {})['hero'] = tuple(mv.current_cell)
+    st['pools']['hero'][1] = combat.ap
+    step = {'move': 'step', 'cell': tuple(mv.current_cell),
+            'float': tuple(mv.controlled.float_world),
+            'heading': mv.heading, 'ap': combat.ap,
+            'acc': combat.accumulator, 'ticks': command['ticks'],
+            'moving': mv.moving, 'turning': mv.turning}
+    if command.get('record'):
+        command['steps'].append(step)
+    if not mv.moving and not mv.turning:
+        return skirmish_move_finish(sk, command)
+    return [step]
+
+
+def skirmish_move_finish(sk, command) -> list:
+    """Publish the final cell/AP and the turn handover exactly once."""
+    if command.get('finished'):
+        return []
+    command['finished'] = True
+    mv = command['mv']
+    combat = command['combat']
+    st = sk['state']
     st.setdefault('positions', {})['hero'] = tuple(mv.current_cell)
     st['pools']['hero'][1] = combat.ap
     events = [{'move': 'executed', 'cell': tuple(mv.current_cell),
@@ -1365,7 +1414,31 @@ def skirmish_move(sk, target, now_ms, movement=None) -> list:
         events += _cycle_turns(sk)
     if battle_over(st):
         combat.turn_active = False
+    command['final'] = events
     return events
+
+
+def skirmish_move(sk, target, now_ms, movement=None) -> list:
+    """PUBLIC combat move: one hero ground command in the current turn.
+
+    The synchronous reference path: skirmish_move_begin, the fixed 16 ms
+    clock loop (bounded to 120 s of simulated time) and one finish. The
+    returned events are the final executed event (plus a turn handover),
+    exactly as before the split; the stepped path (the Tk viewer's
+    --training-walk) advances the same command with the real clock.
+    """
+    command = skirmish_move_begin(sk, target, now_ms, movement)
+    if command.get('finished'):
+        return command['events']
+    cursor = now_ms
+    for _ in range(120000 // 16):
+        if command.get('finished'):
+            break
+        cursor += 16
+        skirmish_move_advance(sk, command, cursor)
+    if command.get('finished'):
+        return command['final']
+    return skirmish_move_finish(sk, command)
 
 
 def simulate_battle(seed: int, max_rounds: int = 60,

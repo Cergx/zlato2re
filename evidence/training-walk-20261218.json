@@ -1,0 +1,96 @@
+{
+ "title": "Visible stepped walk of the equipped hero in the RL_5 --training-wear Viewer (--training-walk)",
+ "date": "2026-12-18",
+ "tool": "replay/combat_sim.py, replay/skirmish_ui.py, replay/input_play.py, replay/ground_movement.py, replay/training_wear.py",
+ "command": "python replay/input_play.py --play rl_5 --save-file tests/fixtures/skirmish/rl5-viewer-slot1.sav --training-wear --training-walk",
+ "sync_reference": {
+  "route": "(73,81) -> (69,86), the real RL_5 fixture save",
+  "executor_advances": 65,
+  "distinct_cells": [
+   [73, 81], [73, 82], [73, 83], [72, 84], [71, 84], [71, 85], [70, 85], [69, 86]
+  ],
+  "refreshes_during_the_move_before_the_change": 0,
+  "final": {"cell": [69, 86], "ap_after": 30, "acc_after": 6, "heading": 3},
+  "artifact": "runs/training-walk/sync-reference.json (local, not committed)",
+  "reproduces": true,
+  "note": "the synchronous skirmish_move advanced the executor 65 times but the widget saw only the final state through finish - the red fact this change addresses"
+ },
+ "observations": [
+  {
+   "claim": "the public synchronous skirmish_move is begin + the fixed 16 ms clock loop + one finish; its trace after the split is identical to the saved reference (65 advances, same cells, heading, AP, remainder)",
+   "how": "recorded mv.advance around ui._move and compared to runs/training-walk/sync-reference.json",
+   "native": false
+  },
+  {
+   "claim": "the stepped path with the same clock sequence matches the synchronous path tick for tick on two routes: (73,81)->(69,86) (ends heading 3, straight stance row) and (73,81)->(74,83) (ends heading 5, mirrored)",
+   "how": "tests/test_training_walk.py::test_stepped_and_synchronous_paths_match_tick_for_tick and ::test_the_mirrored_route_matches_too compare cell, float world, heading, AP and remainder per step and the final pool/turn/round",
+   "native": false
+  },
+  {
+   "claim": "a real hidden Tk walk: the click returns with the command pending at (73,81), the 16 ms viewer scheduler then shows at least three distinct intermediate world cells, at least three distinct WalkPhase columns and at least three distinct hero pixel crops; after the stop the StancePhase is back immediately; End turn reaches round 2; an OFF mid-way cancels without a pending completion; ON again restores (73,81)",
+   "how": "tests/test_skirmish_viewer_path.py::TrainingWearHiddenWindowTest::test_training_walk_shows_intermediate_steps_in_a_hidden_window, artifact runs/training-wear-hidden/flag-walk/walk-ticks.json (local)",
+   "native": false
+  },
+  {
+   "claim": "AP exhaustion hands the turn over exactly once: one executed event, the pool restored by begin_turn, the round advanced once",
+   "how": "tests/test_training_walk.py::test_ap_exhaustion_hands_the_turn_over_exactly_once (pool set to 3)",
+   "native": false
+  },
+  {
+   "claim": "a save change during the walk discards the pending command; a later tick cannot rewrite the restored state (contracts OFF and discard kept)",
+   "how": "tests/test_training_walk.py::test_save_change_discards_the_pending_walk and ::test_off_cancels_the_pending_walk_without_a_deferred_finish",
+   "native": false
+  },
+  {
+   "claim": "the rt_go sheet of the a52e set: 12x9 grid, base 57x106 at (154,130), overall support (182,219); the five transferred stance orders assemble all 108 cells EXACT in the model",
+   "how": "tests/test_training_wear.py::TrainingWalkSheetTest geometry and ::test_the_five_transferred_orders_are_exact_on_every_walk_cell",
+   "native": false
+  }
+ ],
+ "transfers": [
+  {
+   "claim": "the walk row fold k = h - 10, row = min(k, 16 - k), mirror when k > 8 for h 10..25",
+   "status": "PORT_ONLY, no direct evidence: the sheet has 9 rows for 16 directions and the fold is a hypothesis; cross-checked against the native walk->idle conversion table (14020E64) it agrees for only 4 of 16 headings, so the walk row table is NOT the stance row table",
+   "conditional": true
+  },
+  {
+   "claim": "one sheet column per executor processed tick, initial column 0 at the first tick",
+   "status": "PORT_ONLY: the column reads GroundMovement.processed_ticks (a pure counter of advance loop turns), never refresh counts or wall-clock frame time; no native frame-to-tick binding was observed",
+   "conditional": true
+  },
+  {
+   "claim": "rt_go timing word0 = 70, 70 - 17 = 53 ms per frame, step (5.83333349, 5)",
+   "status": "model numbers from the sheet header analysis; the executor still walks on its own measured 71 ms tick - the two clocks are not claimed to be one",
+   "conditional": true
+  },
+  {
+   "claim": "order transfer weapon-above-helmet for every rt_go cell",
+   "status": "conditional hypothesis, EXACT inside the model only (108/108), never a native observation",
+   "conditional": true
+  }
+ ],
+ "limits": [
+  "No native verification of the walk animation: the drawn walk frames are a PORT_ONLY model, and no stance picture verifies walking.",
+  "The tb_go alternative (tag 0x10, word0 85, base 71x95, support (40,79), only 18 EXACT of 108) was not selected because the rt_go pair is complete, not because it is convenient.",
+  "The turn-before-first-step keeps the last stance frame; the stance and walk phases run on separate clocks by design (executor ticks vs the mover clock).",
+  "The first walk direction load is 0.44 s (cached 15 us, a new direction 0.14 s): resource preparation is measured apart from the per-tick cost and happens inside one tick, so the route is only partially visible during that first load.",
+  "Ilon's approach after End turn is the existing synchronous AI turn; it is not part of the walk loop."
+ ],
+ "controls": {
+  "walk_sheet": {"grid": [12, 9], "base": [57, 106], "origin": [154, 130],
+                 "support_local": [28, 89], "support_mirrored": [29, 89],
+                 "overall": [182, 219], "word0": 70, "frame_ms": 53,
+                 "step": [5.83333349, 5]},
+  "tb_go_rejected": {"tag": 16, "word0": 85, "base": [71, 95],
+                     "support": [40, 79], "exact_of_108": 18},
+  "stance_table_unchanged": "row = min(h, 8-h), mirror h > 4 for h 0..7",
+  "processed_ticks": "GroundMovement.processed_ticks is a pure counter added to advance's loop; it changes no movement, AP or RNG"
+ },
+ "refs": {
+  "tests": ["tests/test_training_walk.py", "tests/test_skirmish_viewer_path.py",
+            "tests/test_training_wear.py"],
+  "skills": ["zlato2re-mouse-only-input-contract", "zlato2re-claim-verification-discipline"],
+  "prior": ["evidence/training-wear-stance-20261218.json",
+            "evidence/wear-heading-table-20261218.json"]
+ }
+}

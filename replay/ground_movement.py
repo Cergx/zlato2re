@@ -216,6 +216,10 @@ class GroundMovement:
         self._turn_target = None
         self._turn_sign = 0
         self._last_tick = None
+        # Pure counter of processed ticks (each while-loop turn of advance):
+        # the walk presentation reads the executor's own tick count, never
+        # refresh counts or wall-clock frame time.
+        self.processed_ticks = 0
         self._next_world = self.controlled.float_world
         self._stop_world = self.controlled.world_position
         self.route = ()
@@ -660,6 +664,7 @@ class GroundMovement:
         # 14021060 retains clock phase in idle and uses strict elapsed > tick.
         while now_ms - self._last_tick > self.tick_ms:
             self._last_tick += self.tick_ms
+            self.processed_ticks += 1
             if self.turning:
                 if self.heading != self._turn_target:
                     self.heading = 10 + (self.heading - 10 + self._turn_sign) % 16
