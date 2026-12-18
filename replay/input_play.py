@@ -1045,6 +1045,29 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak,
                 else:
                     body = walk_body
                     anim = walk_body.anim
+        pose = (saved.get('npc_turn') or {}).get('pose')
+        if (pose is not None and pose.get('actor') == actor
+                and pose.get('frame') is not None):
+            # PORT_ONLY attack display frame: ONLY this body's frame and
+            # support are replaced; its world position, depth, occupancy
+            # and hit test stay the walker's.
+            key = (actor, person_id, participant_body.ATTACK_ANIM,
+                   pose['frame'], tuple(pose['vector']), actor_pad)
+            if key not in cache['bodies']:
+                try:
+                    attack_body = participant_body.resolve_participant_attack(
+                        actor, person_id, persons_pak, scripts_pak,
+                        cache['counts'], pose['vector'], pose['frame'],
+                        pad_support=actor_pad)
+                    cache['bodies'][key] = (attack_body, None)
+                except ParticipantBodyError as exc:
+                    cache['bodies'][key] = (None, str(exc))
+            attack_body, reason = cache['bodies'][key]
+            if attack_body is None:
+                walk_reason = walk_reason or reason
+            else:
+                body = attack_body
+                anim = attack_body.anim
         bodies[actor] = {
             'actor': actor,
             'frame': body.frame,

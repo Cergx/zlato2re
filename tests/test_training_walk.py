@@ -773,6 +773,82 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual(len(runs[0]), 3)
         self.assertEqual(runs[0], runs[1])
 
+    def test_the_details_report_every_executed_attempt_once(self):
+        # Each step_attack attempt, hit or miss or death, appears in the
+        # details exactly once, in journal order, with the values of the
+        # event itself (never the last LIFE repeated over the report).
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = True
+        ui.state['skirmish_report_label'] = _Label()
+        reports = []
+        for i in range(3):
+            if i:
+                ui._end_turn()
+            turn = ui.state['npc_turn']
+            for d in range(0, 15000, 10):
+                ui.npc_turn_tick(5000 + i * 10000 + d)
+                if ui.state.get('npc_turn') is None:
+                    break
+            reports.append(ui.state['skirmish_report_label'].text)
+            if not ui.training():
+                break
+        first = reports[0]
+        self.assertEqual(first.count('hit 24'), 1, first)
+        self.assertEqual(first.count('hit 21'), 1, first)
+        self.assertIn('LIFE 56', first.split('hit 24')[1].split('\n')[0])
+        self.assertIn('AP 9', first.split('hit 24')[1].split('\n')[0])
+        self.assertIn('LIFE 35', first.split('hit 21')[1].split('\n')[0])
+        self.assertIn('AP 1', first.split('hit 21')[1].split('\n')[0])
+        second = reports[1]
+        self.assertEqual(second.count('miss'), 2, second)
+        self.assertIn('AP 12', second.split('miss')[1].split('\n')[0])
+        last = reports[2]
+        self.assertIn('hit 24', last)
+        self.assertIn('death: hero down', last)
+        self.assertIn('restored', ui.label.texts[-1])
+
+    def test_attack_display_frame_schedule(self):
+        from skirmish_ui import attack_display_frame as frame
+        self.assertEqual([frame('decision', t) for t in (0, 84, 85, 170,
+                                                         255, 340, 399)],
+                         [0, 0, 1, 2, 3, 4, 4])
+        self.assertEqual([frame('result', t) for t in (0, 84, 85, 510,
+                                                       594, 595, 799)],
+                         [5, 5, 6, 11, 11, None, None])
+        self.assertIsNone(frame('approach', 0))
+
+    def test_the_pose_frames_advance_without_pulling_the_generator(self):
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = True
+        turn = ui.state['npc_turn']
+        frames = []
+        for d in range(0, 15000, 10):
+            now = 5000 + d
+            ui.npc_turn_tick(now)
+            pose = turn.get('pose')
+            if (pose is not None
+                    and (not frames or frames[-1][1] != pose['frame'])):
+                frames.append((now, pose['frame'], pose['stage']))
+            if ui.state.get('npc_turn') is None:
+                break
+        columns = [f for _t, f, s in frames if s == 'decision' and f is not None]
+        self.assertGreaterEqual(len(set(columns)), 3, frames)  # 0..4 shown
+        after = [f for _t, f, s in frames if s == 'result' and f is not None]
+        self.assertGreaterEqual(len(set(after)), 4, frames)  # 5..11 then stand
+        self.assertIn(None, [f for _t, f, s in frames if s == 'result'])
+        # the vector is frozen at the attempt start, from the walker to the
+        # hero cell: the hero is left and below (73,81) -> (69,86)
+        first = [f for f in frames if f[2] == 'decision'][0]
+        pose = turn.get('pose')
+        if pose is not None:
+            self.assertLess(pose['vector'][0], 0)
+            self.assertGreater(pose['vector'][1], 0)
+        # orientation rule: mirrored for a left-and-down vector, row 3
+        import participant_body as pb
+        self.assertEqual(pb.attack_direction((-100, 60), 5), (3, False))
+        self.assertEqual(pb.attack_direction((100, 60), 5), (3, True))
+        self.assertIsNone(pb.attack_direction((0, 0), 5))
+
     def test_killing_packet_is_not_split(self):
         # the hero's LIFE is below the first hit: the packet carries the
         # hit AND the death, and must end the turn exactly once

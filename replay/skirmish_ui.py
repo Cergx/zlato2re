@@ -69,6 +69,25 @@ def _restore_training_snapshot(state, movement, snap):
 # walker clock and its 53/54/636/637 ms boundaries are untouched.
 NPC_ATTACK_DECISION_MS = 400
 NPC_ATTACK_RESULT_MS = 800
+# PORT_ONLY frame schedule of the attack display (one sheet column per
+# 85 ms): columns 0..4 in the decision window (0,85,170,255,340 - the fifth
+# interval is shortened to 60 ms by the 400 ms window), columns 5..11 from
+# the actual result (0..510), then the standing pose from 595 ms to the end
+# of the 800 ms result window. A Viewer convention, not a native mapping.
+NPC_ATTACK_FRAME_MS = 85
+
+
+def attack_display_frame(stage, elapsed):
+    """Column of the PORT_ONLY attack display, or None for standing."""
+    if elapsed is None or elapsed < 0:
+        return None
+    if stage == 'decision':
+        return min(4, elapsed // NPC_ATTACK_FRAME_MS)
+    if stage == 'result':
+        if elapsed >= 595:
+            return None
+        return 5 + min(6, elapsed // NPC_ATTACK_FRAME_MS)
+    return None
 
 
 class SkirmishUI:
@@ -509,9 +528,18 @@ class SkirmishUI:
         turn['now'] = now_ms
         if attacks and turn.get('due') is not None:
             if now_ms < turn['due']:
-                # The stage is on display: a repeated refresh changes
-                # nothing, and the generator is not pulled ahead.
-                return False
+                # The stage is on display: the generator is not pulled
+                # ahead. Only the display frame may advance, and only when
+                # its 85 ms slot changed (the map is then repainted).
+                pose = turn.get('pose')
+                if pose is None:
+                    return False
+                frame = attack_display_frame(pose['stage'],
+                                             now_ms - pose['started'])
+                if frame == pose['frame']:
+                    return False
+                pose['frame'] = frame
+                return True
             turn['due'] = None
         while True:
             try:
@@ -567,6 +595,16 @@ class SkirmishUI:
                             continue
                         turn['pending'] = (kind2, payload2)
                         break
+                    pose = turn.get('pose')
+                    if pose is not None:
+                        if any(e.get('refused') for e in packet):
+                            # late refusal of step_attack itself: stand at
+                            # once, the reason is in the line
+                            turn['pose'] = None
+                        else:
+                            pose['stage'] = 'result'
+                            pose['started'] = now_ms
+                            pose['frame'] = 5
                     self._attack_stage_line(sk, packet[-1], 'result',
                                             packet)
                     if battle_over(sk['state']):
@@ -577,6 +615,14 @@ class SkirmishUI:
                     turn['due'] = now_ms + NPC_ATTACK_RESULT_MS
                     return True
                 self._attack_stage_line(sk, payload, 'decision')
+                if attacks:
+                    if (payload.get('outcome') == 'execute'
+                            and not payload.get('approach')):
+                        self._start_attack_pose(sk, turn, payload, now_ms)
+                    else:
+                        # not an attempt: decision with approach, refusal,
+                        # end turn, undecided or no route
+                        turn['pose'] = None
                 turn['due'] = now_ms + NPC_ATTACK_DECISION_MS
                 return True
             # One executed step: the model already published it.
@@ -585,6 +631,32 @@ class SkirmishUI:
                 payload.get('actor'), tuple(payload.get('cell') or ()),
                 payload.get('ap')))
             return True
+
+    def _start_attack_pose(self, sk, turn, payload, now_ms):
+        """Freeze the orientation vector at the start of ONE attempt.
+
+        Only an admitted in-range action with a known source and target
+        starts a pose; the row is derived from this frozen vector later.
+        """
+        st = sk['state']
+        src, tgt = payload.get('src'), payload.get('tgt')
+        positions = st.get('positions') or {}
+        walker = (sk.get('npc_movement') or {}).get(src)
+        if walker is not None and walker.float_world is not None:
+            origin = tuple(walker.float_world)
+        elif positions.get(src) is not None:
+            origin = (positions[src][0] * 12 + 6, positions[src][1] * 9 + 4)
+        else:
+            turn['pose'] = None
+            return
+        if not src or not tgt or positions.get(tgt) is None:
+            turn['pose'] = None
+            return
+        target = (positions[tgt][0] * 12 + 6, positions[tgt][1] * 9 + 4)
+        turn['pose'] = {'actor': src,
+                        'vector': (target[0] - origin[0],
+                                   target[1] - origin[1]),
+                        'stage': 'decision', 'started': now_ms, 'frame': 0}
 
     # -- readout -----------------------------------------------------
     def markers(self):
@@ -614,6 +686,23 @@ class SkirmishUI:
                              % (ev['src'], ev['tgt'], ev.get('outcome'),
                                 (' (%s)' % ev['reason'])
                                 if ev.get('reason') else ''))
+            elif ev.get('death'):
+                lines.append('death: %s down' % ev['death'])
+            elif (self.state.get('training_npc_attacks')
+                    and 'hit' in ev):
+                # One executed step_attack, exactly as its own event
+                # recorded it: the historical LIFE of the target and the
+                # remaining AP of the source, never the current model.
+                if ev.get('refused'):
+                    what = 'refused %s' % ev['refused']
+                elif ev['hit']:
+                    what = 'hit %s' % ev['dmg']
+                else:
+                    what = 'miss'
+                life = (ev.get('life') or {}).get(ev['tgt'])
+                lines.append('%s attack vs %s: %s (LIFE %s, AP %s)'
+                             % (ev['src'], ev['tgt'], what, life,
+                                ev.get('ap_after')))
         return lines
 
     def _publish_pools(self, sk):
@@ -667,11 +756,15 @@ class SkirmishUI:
         self._publish_pools(sk)
         if self.label is None:
             return
+        report = self.report(events)
+        if note:
+            report.append(note)
         if not st['alive'].get('hero'):
             if self.training():
                 self._end_training(
                     'Training skirmish over: hero down (Ilon LIFE %d); '
-                    'pre-training state restored' % st['life']['ilon'])
+                    'pre-training state restored' % st['life']['ilon']
+                    + (('\n' + '\n'.join(report)) if report else ''))
                 return
             self._show('Skirmish over: hero down (LIFE ilon %d)'
                        % st['life']['ilon'])
@@ -699,9 +792,6 @@ class SkirmishUI:
                    st['life']['ilon']))
             self._refresh()
             return
-        report = self.report(events)
-        if note:
-            report.append(note)
         self._show(
             '%sSkirmish r%d turn=%s: hero LIFE %d EP %d AP %d | Ilon LIFE %d '
             '| ammo %d'

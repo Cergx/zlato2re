@@ -725,6 +725,7 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                 photos.append(photo)
                 pixels[str(photo)] = hashlib.sha1(
                     a[0].tobytes()).hexdigest()
+                ctx['latest'] = a[0]
             return photo
 
         with mock.patch.object(tkinter, 'Tk', HiddenTk), \
@@ -1392,6 +1393,21 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                             'executor_ap', 'executor_max', 'saved_cast',
                             'label_ap', 'life', 'hero_cell', 'ilon',
                             'markers')} for step in steps]}
+
+
+def _ilon_area(image, view, sk):
+    """Hash of the pixels ONLY around Ilon's current world position."""
+    import hashlib
+    if image is None or sk is None:
+        return None
+    walker = (sk.get('npc_movement') or {}).get('ilon')
+    if walker is None or walker.float_world is None:
+        return None
+    x, y = view.world_to_widget(tuple(walker.float_world))
+    box = (int(x) - 48, int(y) - 56, int(x) + 48, int(y) + 56)
+    if box[0] < 0 or box[1] < 0 or box[2] > image.width or box[3] > image.height:
+        return None
+    return hashlib.sha1(image.crop(box).tobytes()).hexdigest()[:10]
 
 
 class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
@@ -2279,8 +2295,11 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 for _ in range(8000):
                     pump()
                     main = str(ui.label.cget('text'))
-                    if main != last:
-                        last = main
+                    pose = (ui.state.get('npc_turn') or {}).get('pose')
+                    pose_key = None if pose is None else tuple(
+                        pose.get(k) for k in ('actor', 'stage', 'frame'))
+                    if (main, pose_key) != last:
+                        last = (main, pose_key)
                         width = ui.label.winfo_width()
                         parent = ui.label.master.winfo_width()
                         border = int(ui.label.cget('borderwidth'))
@@ -2309,6 +2328,9 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                         .get('ilon') or [None, None])[1],
                             'photo': ctx['pixels'].get(str(image))
                             if image else None,
+                            'pose': list(pose_key) if pose_key else None,
+                            'ilon_area': _ilon_area(ctx.get('latest'), view,
+                                                    sk),
                         })
                     if ui.state.get('npc_turn') is None:
                         break
@@ -2351,6 +2373,14 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         results = [s for s in stages
                    if ' hit ' in s['main'] or ' miss ' in s['main']
                    or 'DOWN' in s['main']]
+        seen = set()
+        unique = []
+        for stage in results:
+            key = (stage['turn'], stage['main'])
+            if key not in seen:
+                seen.add(key)
+                unique.append(stage)
+        results = unique
         by_turn = {}
         for stage in results:
             by_turn.setdefault(stage['turn'], []).append(stage)
@@ -2375,8 +2405,47 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertIn('restored', record['turns'][-1]['last'])
         self.assertFalse(any('control returned' in s['main']
                              for s in stages))
+        # every attempt shows at least two distinct pre-result poses and
+        # two distinct post-result poses, then the standing return; the
+        # poses are read from the Ilon-area pixels of the INSTALLED image
+        attempts = []
+        for stage in stages:
+            pose = stage.get('pose')
+            if pose is None:
+                continue
+            _actor, pose_stage, frame = pose
+            if pose_stage == 'decision' and frame == 0:
+                attempts.append({'pre': [], 'post': [], 'stand': False,
+                                 'result': None})
+            if not attempts:
+                continue
+            current = attempts[-1]
+            if pose_stage == 'decision':
+                current['pre'].append(stage['ilon_area'])
+            elif current['result'] is None:
+                current['post'].append(stage['ilon_area'])
+            else:
+                current['post'].append(stage['ilon_area'])
+            if (' hit ' in stage['main'] or ' miss ' in stage['main']
+                    or 'DOWN' in stage['main']):
+                current['result'] = stage['main']
+            elif current['result'] is not None and frame is None:
+                current['stand'] = True
+        self.assertEqual(len(attempts), 6, [a['result'] for a in attempts])
+        for attempt in attempts:
+            self.assertIsNotNone(attempt['result'])
+            self.assertGreaterEqual(
+                len(set(h for h in attempt['pre'] if h)), 2, attempt)
+            self.assertGreaterEqual(
+                len(set(h for h in attempt['post'] if h)), 2, attempt)
         # the holds follow the PORT_ONLY intervals within the scheduler
-        ordered = [s for s in stages if s['turn_ms'] > 0]
+        ordered = []
+        for stage in stages:
+            if stage['turn_ms'] <= 0:
+                continue
+            if ordered and ordered[-1]['main'] == stage['main']:
+                continue
+            ordered.append(stage)
         for before, after in zip(ordered, ordered[1:]):
             if before['turn'] != after['turn']:
                 continue

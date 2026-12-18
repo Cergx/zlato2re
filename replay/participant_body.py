@@ -292,6 +292,78 @@ def walk_cell(persons_pak, family, velocity, steps):
     return direction[0], steps % cols, direction[1]
 
 
+ATTACK_ANIM = 'ss_attack'
+ATTACK_DIRECTIONS = 8
+
+
+def attack_direction(vector, rows):
+    """(row, mirrored) of the PORT_ONLY five-row attack model.
+
+    The direction index starts at the UP axis and rotates through the LEFT
+    side, ``k = round(atan2(-dx, -dy) * 8 / (2*pi)) mod 8``, with
+    ``row = min(k, 8 - k)`` and ``mirrored = k > 4``. The vector is
+    participant -> target in WORLD coordinates frozen at the attempt start.
+    It is a Viewer convention, not a recovered native row order; a zero
+    vector or a row the sheet does not have is refused.
+    """
+    import math
+    dx, dy = vector
+    if not dx and not dy:
+        return None
+    k = int(round(math.atan2(-dx, -dy) * ATTACK_DIRECTIONS
+                  / (2 * math.pi))) % ATTACK_DIRECTIONS
+    row = min(k, ATTACK_DIRECTIONS - k)
+    if not 0 <= row < rows:
+        return None
+    return row, k > ATTACK_DIRECTIONS // 2
+
+
+def attack_cell(persons_pak, family, vector, frame):
+    """(row, column, mirrored) of one attack display frame, or None.
+
+    The column is the Viewer's frame index of the PORT_ONLY schedule
+    (clamped to the sheet), the row the frozen-vector orientation.
+    """
+    if persons_pak is None:
+        return None
+    record = _geometry(persons_pak, family, ATTACK_ANIM)
+    if record is None:
+        return None
+    cols, rows = record[0], record[1]
+    direction = attack_direction(vector, rows)
+    if direction is None or cols < 1:
+        return None
+    return direction[0], min(frame, cols - 1), direction[1]
+
+
+def resolve_participant_attack(actor, person_id, persons_pak, scripts_pak,
+                               family_counts, vector, frame,
+                               pad_support=False):
+    """One attack-display frame of the participant, or a refusal.
+
+    Only the frame and the support of the ONE bound body are replaced; the
+    world cell, float position, camera, occupancy and hit test stay the
+    walker's.
+    """
+    family = person_script_resource(scripts_pak, person_id).lower()
+    cell = attack_cell(persons_pak, family, vector, frame)
+    if cell is None:
+        raise ParticipantBodyError('no attack cell for this direction')
+    body = resolve_participant_body(
+        actor, person_id, persons_pak, scripts_pak, family_counts,
+        row=cell[0], column=cell[1], anim=ATTACK_ANIM,
+        pad_support=pad_support)
+    if cell[2]:
+        from PIL import Image
+        flipped = body.frame.transpose(Image.FLIP_LEFT_RIGHT)
+        anchor = body.anchor
+        if anchor is not None:
+            # Once, here: a PIL flip reflects inside the frame box.
+            anchor = (flipped.width - anchor[0], anchor[1])
+        body = replace(body, frame=flipped, anchor=anchor, mirrored=True)
+    return body
+
+
 def _participant_frame(actor, person_id, persons_pak, family, resolved,
                        shared, anim, row, column, pad_support=False):
     """One published cell of `anim` with its .pad geometry checks."""
