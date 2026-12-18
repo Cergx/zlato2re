@@ -1,0 +1,967 @@
+{
+ "title": "Pre-registered predictions for the wear heading table",
+ "date": "2026-12-18",
+ "fixed_before_opening_any_png": true,
+ "inputs_opened_before_this_file": [
+  "samples.json",
+  "arrivals.json",
+  "runner .py sources",
+  "runner-console.log",
+  "screenshot file names only"
+ ],
+ "inputs_not_opened": "no PNG of any listed run was opened, decoded, scored or viewed before this file was committed",
+ "operator_note": "the operator reviewed only records and capture code of these cases, not pixels",
+ "save_appearance": {
+  "cells": "tests/fixtures/skirmish/rl5-viewer-slot1.sav, hand slot xbows_guns, rt_stay, flags 0x1",
+  "save_identity": "NOT established per run; the registration only shows a consistent appearance (content join)"
+ },
+ "stance_hypothesis": {
+  "row": "min(h, 8-h)",
+  "mirrored": "h > 4",
+  "source": "preliminary, from headings 1, 3, 5 of six frames"
+ },
+ "heading_spaces": {
+  "stance": "action=0, animation=0, tick_ms=71: headings 0..7 (the port: ground_movement.py restore admits 0..7)",
+  "movement": "action=4: headings 10..25; the port decodes walk->idle with (0,1,1,1,2,3,3,3,4,5,5,5,6,7,7,7)[h-10] (ground_movement.py:697)",
+  "rule": "the stance formula is NOT applied to the movement space; the client field named direction is not an angle"
+ },
+ "column_hypothesis": "column = (frame - 1) % 12, checked separately from the row",
+ "geometry": {
+  "P": "client entity 1 position - camera_fields_9590[:2]",
+  "canvas_point": [
+   187,
+   149
+  ],
+  "straight": "P + (x - 182, y - 219)",
+  "mirrored": "P + (181 - x, y - 219)",
+  "support": "base HAD data field origin + (h1[6], h1[7]) = (182, 219); the HAD check is independent of the arrival records"
+ },
+ "refusal_criteria": [
+  "PNG missing",
+  "best masked NCC < 0.99",
+  "best peak shift from the formula position is not (0, 0)",
+  "entity 1 missing, entity position != server position, or vtable != 0x1408e4a8 where recorded",
+  "settled row is not idle: action != 0 or animation != 0",
+  "the last phase sample and the arrivals record disagree on heading or frame where both exist",
+  "binding source is only inferred: the case is reported but does not count as an independent run",
+  "the covering stack at the canvas point lacks the helmet/weapon pair: the colour part is skipped, not failed",
+  "the row and the reflection verdicts are reported separately; no winner is chosen by the hypothesis"
+ ],
+ "cases": [
+  {
+   "id": "1131-north",
+   "run": "iteration1131-four-slice-stage-attempt16",
+   "png": "runs/iteration1131-four-slice-stage-attempt16/screenshots/stage-arrival-north.png",
+   "phase": "iteration1131-supported-stage-north-arrival",
+   "record_source": "iteration1131-supported-stage-north-arrival",
+   "record": {
+    "sample_index": 3009,
+    "sample_count": 3348,
+    "t": 79429.6600243,
+    "heading": 0,
+    "frame": 3,
+    "action": 0,
+    "animation": 0,
+    "position": [
+     882,
+     713
+    ],
+    "camera": [
+     176,
+     294
+    ],
+    "entity_1": {
+     "position": [
+      882,
+      713
+     ],
+     "direction": 3,
+     "object": "0x10985b58"
+    }
+   },
+   "binding_source": "code: generated-runner-attempt18.py settled() then capture_frame(stage-arrival-north.png)",
+   "P_world_minus_camera": [
+    706,
+    419
+   ],
+   "prediction": {
+    "row": 0,
+    "column": 2,
+    "mirrored": false,
+    "cell": [
+     0,
+     2
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     706,
+     419
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     711,
+     349
+    ],
+    "canvas_point_screen_mirrored": [
+     700,
+     349
+    ]
+   },
+   "alternatives": {
+    "row": "any row 0..4 (the search is unrestricted)",
+    "reflection_at_the_axial_rows": "h in {0, 4}: the opposite reflection at the same row",
+    "column": "frame % 12 and (frame-2) % 12",
+    "no_symmetry_assumed": "a heading without a signal gets no row"
+   }
+  },
+  {
+   "id": "1131-west-south",
+   "run": "iteration1131-four-slice-stage-attempt16",
+   "png": "runs/iteration1131-four-slice-stage-attempt16/screenshots/stage-arrival-west-south.png",
+   "phase": "iteration1131-supported-stage-west-south-arrival",
+   "record_source": "iteration1131-supported-stage-west-south-arrival",
+   "record": {
+    "sample_index": 3143,
+    "sample_count": 3348,
+    "t": 79431.2651393,
+    "heading": 2,
+    "frame": 4,
+    "action": 0,
+    "animation": 0,
+    "position": [
+     810,
+     724
+    ],
+    "camera": [
+     176,
+     294
+    ],
+    "entity_1": {
+     "position": [
+      810,
+      724
+     ],
+     "direction": 4,
+     "object": "0x10985b58"
+    }
+   },
+   "binding_source": "code: generated-runner-attempt18.py settled() then capture_frame(stage-arrival-west-south.png)",
+   "P_world_minus_camera": [
+    634,
+    430
+   ],
+   "prediction": {
+    "row": 2,
+    "column": 3,
+    "mirrored": false,
+    "cell": [
+     2,
+     3
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     634,
+     430
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     639,
+     360
+    ],
+    "canvas_point_screen_mirrored": [
+     628,
+     360
+    ]
+   },
+   "alternatives": {
+    "row": "any row 0..4 (the search is unrestricted)",
+    "reflection_at_the_axial_rows": "h in {0, 4}: the opposite reflection at the same row",
+    "column": "frame % 12 and (frame-2) % 12",
+    "no_symmetry_assumed": "a heading without a signal gets no row"
+   }
+  },
+  {
+   "id": "1131-nonsouthwest",
+   "run": "iteration1131-four-slice-stage-attempt16",
+   "png": "runs/iteration1131-four-slice-stage-attempt16/screenshots/detour-arrival.png",
+   "phase": "nonsouthwest-arrival",
+   "record_source": "arrivals.json['arrival']",
+   "record": {
+    "phase": "nonsouthwest-arrival",
+    "t": 79433.639422,
+    "heading": 7,
+    "frame": 4,
+    "action": 0,
+    "animation": 0,
+    "position": [
+     844,
+     618
+    ],
+    "camera": [
+     176,
+     294
+    ],
+    "entity_1": {
+     "position": [
+      844,
+      618
+     ],
+     "direction": 4,
+     "object": "0x10985b58"
+    }
+   },
+   "binding_source": "code: generated-runner-attempt18.py settled(nonsouthwest-arrival) then capture_frame(detour-arrival.png)",
+   "P_world_minus_camera": [
+    668,
+    324
+   ],
+   "prediction": {
+    "row": 1,
+    "column": 3,
+    "mirrored": true,
+    "cell": [
+     1,
+     3
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     668,
+     324
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     673,
+     254
+    ],
+    "canvas_point_screen_mirrored": [
+     662,
+     254
+    ]
+   },
+   "alternatives": {
+    "row": "any row 0..4 (the search is unrestricted)",
+    "reflection_at_the_axial_rows": "h in {0, 4}: the opposite reflection at the same row",
+    "column": "frame % 12 and (frame-2) % 12",
+    "no_symmetry_assumed": "a heading without a signal gets no row"
+   }
+  },
+  {
+   "id": "1046-southward",
+   "run": "iteration1046-southward-correction-native2",
+   "png": "runs/iteration1046-southward-correction-native2/screenshots/detour-arrival.png",
+   "phase": "southward-contract-arrival",
+   "record_source": "arrivals.json['arrival']",
+   "record": {
+    "phase": "southward-contract-arrival",
+    "t": 1034585.7191967,
+    "heading": 4,
+    "frame": 3,
+    "action": 0,
+    "animation": 0,
+    "position": [
+     714,
+     750
+    ],
+    "camera": [
+     176,
+     294
+    ],
+    "entity_1": {
+     "position": [
+      714,
+      750
+     ],
+     "direction": 3,
+     "object": "0x1098dd30"
+    }
+   },
+   "binding_source": "inferred: arrivals.json arrival record; unique arrival phase and unique detour PNG; no retained producer",
+   "P_world_minus_camera": [
+    538,
+    456
+   ],
+   "prediction": {
+    "row": 4,
+    "column": 2,
+    "mirrored": false,
+    "cell": [
+     4,
+     2
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     538,
+     456
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     543,
+     386
+    ],
+    "canvas_point_screen_mirrored": [
+     532,
+     386
+    ]
+   },
+   "alternatives": {
+    "row": "any row 0..4 (the search is unrestricted)",
+    "reflection_at_the_axial_rows": "h in {0, 4}: the opposite reflection at the same row",
+    "column": "frame % 12 and (frame-2) % 12",
+    "no_symmetry_assumed": "a heading without a signal gets no row"
+   }
+  },
+  {
+   "id": "1006-nonsouthwest",
+   "run": "iteration1006-nonsouthwest-arrival",
+   "png": "runs/iteration1006-nonsouthwest-arrival/screenshots/detour-arrival.png",
+   "phase": "nonsouthwest-arrival",
+   "record_source": "arrivals.json['arrival']",
+   "record": {
+    "phase": "nonsouthwest-arrival",
+    "t": 851264.7356726,
+    "heading": 6,
+    "frame": 4,
+    "action": 0,
+    "animation": 0,
+    "position": [
+     915,
+     697
+    ],
+    "camera": [
+     176,
+     294
+    ],
+    "entity_1": {
+     "position": [
+      915,
+      697
+     ],
+     "direction": 4,
+     "object": "0x10987470"
+    }
+   },
+   "binding_source": "inferred: arrivals.json arrival record; unique arrival phase and unique detour PNG; no retained producer",
+   "P_world_minus_camera": [
+    739,
+    403
+   ],
+   "prediction": {
+    "row": 2,
+    "column": 3,
+    "mirrored": true,
+    "cell": [
+     2,
+     3
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     739,
+     403
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     744,
+     333
+    ],
+    "canvas_point_screen_mirrored": [
+     733,
+     333
+    ]
+   },
+   "alternatives": {
+    "row": "any row 0..4 (the search is unrestricted)",
+    "reflection_at_the_axial_rows": "h in {0, 4}: the opposite reflection at the same row",
+    "column": "frame % 12 and (frame-2) % 12",
+    "no_symmetry_assumed": "a heading without a signal gets no row"
+   }
+  },
+  {
+   "id": "1123-southward",
+   "run": "iteration1123-se-indirect",
+   "png": "runs/iteration1123-se-indirect/screenshots/detour-arrival.png",
+   "phase": "southward-contract-arrival",
+   "record_source": "arrivals.json['arrival']",
+   "record": {
+    "phase": "southward-contract-arrival",
+    "t": 53605.0266545,
+    "heading": 6,
+    "frame": 3,
+    "action": 0,
+    "animation": 0,
+    "position": [
+     918,
+     760
+    ],
+    "camera": [
+     176,
+     294
+    ],
+    "entity_1": {
+     "position": [
+      918,
+      760
+     ],
+     "direction": 3,
+     "object": "0x10987990"
+    }
+   },
+   "binding_source": "inferred: arrivals.json arrival record; unique arrival phase and unique detour PNG; no retained producer",
+   "P_world_minus_camera": [
+    742,
+    466
+   ],
+   "prediction": {
+    "row": 2,
+    "column": 2,
+    "mirrored": true,
+    "cell": [
+     2,
+     2
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     742,
+     466
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     747,
+     396
+    ],
+    "canvas_point_screen_mirrored": [
+     736,
+     396
+    ]
+   },
+   "alternatives": {
+    "row": "any row 0..4 (the search is unrestricted)",
+    "reflection_at_the_axial_rows": "h in {0, 4}: the opposite reflection at the same row",
+    "column": "frame % 12 and (frame-2) % 12",
+    "no_symmetry_assumed": "a heading without a signal gets no row"
+   }
+  },
+  {
+   "id": "758-northwest-control",
+   "run": "movement758-terrain",
+   "png": "runs/movement758-terrain/screenshots/northwest-arrival.png",
+   "phase": "northwest-arrival",
+   "record_source": "arrivals.json['northwest']",
+   "record": {
+    "phase": "northwest-arrival",
+    "t": 221962.6736805,
+    "heading": 1,
+    "frame": 4,
+    "action": 0,
+    "animation": 0,
+    "position": [
+     844,
+     668
+    ],
+    "camera": [
+     176,
+     294
+    ],
+    "entity_1": {
+     "position": [
+      844,
+      668
+     ],
+     "direction": 4,
+     "object": "0x10986670"
+    }
+   },
+   "binding_source": "code: observe.py settled(northwest-arrival) then capture_frame",
+   "P_world_minus_camera": [
+    668,
+    374
+   ],
+   "prediction": {
+    "row": 1,
+    "column": 3,
+    "mirrored": false,
+    "cell": [
+     1,
+     3
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     668,
+     374
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     673,
+     304
+    ],
+    "canvas_point_screen_mirrored": [
+     662,
+     304
+    ]
+   },
+   "alternatives": {
+    "row": "any row 0..4 (the search is unrestricted)",
+    "reflection_at_the_axial_rows": "h in {0, 4}: the opposite reflection at the same row",
+    "column": "frame % 12 and (frame-2) % 12",
+    "no_symmetry_assumed": "a heading without a signal gets no row"
+   }
+  },
+  {
+   "id": "758-northeast",
+   "run": "movement758-terrain",
+   "png": "runs/movement758-terrain/screenshots/northeast-arrival.png",
+   "phase": "northeast-arrival",
+   "record_source": "arrivals.json['northeast']",
+   "record": {
+    "phase": "northeast-arrival",
+    "t": 221964.3276031,
+    "heading": 7,
+    "frame": 3,
+    "action": 0,
+    "animation": 0,
+    "position": [
+     917,
+     626
+    ],
+    "camera": [
+     176,
+     294
+    ],
+    "entity_1": {
+     "position": [
+      917,
+      626
+     ],
+     "direction": 3,
+     "object": "0x10986670"
+    }
+   },
+   "binding_source": "code: observe.py settled(northeast-arrival) then capture_frame",
+   "P_world_minus_camera": [
+    741,
+    332
+   ],
+   "prediction": {
+    "row": 1,
+    "column": 2,
+    "mirrored": true,
+    "cell": [
+     1,
+     2
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     741,
+     332
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     746,
+     262
+    ],
+    "canvas_point_screen_mirrored": [
+     735,
+     262
+    ]
+   },
+   "alternatives": {
+    "row": "any row 0..4 (the search is unrestricted)",
+    "reflection_at_the_axial_rows": "h in {0, 4}: the opposite reflection at the same row",
+    "column": "frame % 12 and (frame-2) % 12",
+    "no_symmetry_assumed": "a heading without a signal gets no row"
+   }
+  },
+  {
+   "id": "758-southwest-control",
+   "run": "movement758-terrain",
+   "png": "runs/movement758-terrain/screenshots/southwest-arrival.png",
+   "phase": "southwest-arrival",
+   "record_source": "arrivals.json['southwest']",
+   "record": {
+    "phase": "southwest-arrival",
+    "t": 221966.8513089,
+    "heading": 3,
+    "frame": 3,
+    "action": 0,
+    "animation": 0,
+    "position": [
+     846,
+     769
+    ],
+    "camera": [
+     176,
+     294
+    ],
+    "entity_1": {
+     "position": [
+      846,
+      769
+     ],
+     "direction": 3,
+     "object": "0x10986670"
+    }
+   },
+   "binding_source": "code: observe.py settled(southwest-arrival) then capture_frame",
+   "P_world_minus_camera": [
+    670,
+    475
+   ],
+   "prediction": {
+    "row": 3,
+    "column": 2,
+    "mirrored": false,
+    "cell": [
+     3,
+     2
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     670,
+     475
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     675,
+     405
+    ],
+    "canvas_point_screen_mirrored": [
+     664,
+     405
+    ]
+   },
+   "alternatives": {
+    "row": "any row 0..4 (the search is unrestricted)",
+    "reflection_at_the_axial_rows": "h in {0, 4}: the opposite reflection at the same row",
+    "column": "frame % 12 and (frame-2) % 12",
+    "no_symmetry_assumed": "a heading without a signal gets no row"
+   }
+  },
+  {
+   "id": "758-blocked-after-control",
+   "run": "movement758-terrain",
+   "png": "runs/movement758-terrain/screenshots/after-blocked-target-control.png",
+   "phase": "after-blocked-target-control",
+   "record_source": "arrivals.json['blocked_after']",
+   "record": {
+    "phase": "after-blocked-target-control",
+    "t": 221967.5331663,
+    "heading": 3,
+    "frame": 4,
+    "action": 0,
+    "animation": 0,
+    "position": [
+     846,
+     769
+    ],
+    "camera": [
+     176,
+     294
+    ],
+    "entity_1": {
+     "position": [
+      846,
+      769
+     ],
+     "direction": 4,
+     "object": "0x10986670"
+    }
+   },
+   "binding_source": "code: observe.py records blocked_after then capture_frame(after-blocked-target-control.png)",
+   "P_world_minus_camera": [
+    670,
+    475
+   ],
+   "prediction": {
+    "row": 3,
+    "column": 3,
+    "mirrored": false,
+    "cell": [
+     3,
+     3
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     670,
+     475
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     675,
+     405
+    ],
+    "canvas_point_screen_mirrored": [
+     664,
+     405
+    ]
+   },
+   "alternatives": {
+    "row": "any row 0..4 (the search is unrestricted)",
+    "reflection_at_the_axial_rows": "h in {0, 4}: the opposite reflection at the same row",
+    "column": "frame % 12 and (frame-2) % 12",
+    "no_symmetry_assumed": "a heading without a signal gets no row"
+   }
+  },
+  {
+   "id": "1004-final-h0",
+   "run": "iteration1004-native-route-arrival-final",
+   "png": "runs/iteration1004-native-route-arrival-final/screenshots/staging-arrival.png",
+   "phase": "native-stage-arrival",
+   "record_source": "native-stage-arrival",
+   "record": {
+    "sample_index": 1539,
+    "sample_count": 1586,
+    "t": 804158.5744955,
+    "heading": 0,
+    "frame": 3,
+    "action": 0,
+    "animation": 0,
+    "position": [
+     882,
+     643
+    ],
+    "camera": [
+     176,
+     294
+    ],
+    "entity_1": {
+     "position": [
+      882,
+      643
+     ],
+     "direction": 3,
+     "object": "0x108dd718"
+    }
+   },
+   "binding_source": "inferred: unique staging PNG, native-stage-arrival is the only staging phase before the detour phases; no retained producer",
+   "P_world_minus_camera": [
+    706,
+    349
+   ],
+   "prediction": {
+    "row": 0,
+    "column": 2,
+    "mirrored": false,
+    "cell": [
+     0,
+     2
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     706,
+     349
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     711,
+     279
+    ],
+    "canvas_point_screen_mirrored": [
+     700,
+     279
+    ]
+   },
+   "alternatives": {
+    "row": "any row 0..4 (the search is unrestricted)",
+    "reflection_at_the_axial_rows": "h in {0, 4}: the opposite reflection at the same row",
+    "column": "frame % 12 and (frame-2) % 12",
+    "no_symmetry_assumed": "a heading without a signal gets no row"
+   }
+  },
+  {
+   "id": "1004-second-h0",
+   "run": "iteration1004-staged-terrain-detour-second",
+   "png": "runs/iteration1004-staged-terrain-detour-second/screenshots/staging-arrival.png",
+   "phase": "native-stage-arrival",
+   "record_source": "native-stage-arrival",
+   "record": {
+    "sample_index": 1852,
+    "sample_count": 1863,
+    "t": 802816.4455345,
+    "heading": 0,
+    "frame": 4,
+    "action": 0,
+    "animation": 0,
+    "position": [
+     882,
+     643
+    ],
+    "camera": [
+     176,
+     294
+    ],
+    "entity_1": {
+     "position": [
+      882,
+      643
+     ],
+     "direction": 4,
+     "object": "0x10984a20"
+    }
+   },
+   "binding_source": "inferred: unique staging PNG, native-stage-arrival is the only staging phase before the detour phases; no retained producer",
+   "P_world_minus_camera": [
+    706,
+    349
+   ],
+   "prediction": {
+    "row": 0,
+    "column": 3,
+    "mirrored": false,
+    "cell": [
+     0,
+     3
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     706,
+     349
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     711,
+     279
+    ],
+    "canvas_point_screen_mirrored": [
+     700,
+     279
+    ]
+   },
+   "alternatives": {
+    "row": "any row 0..4 (the search is unrestricted)",
+    "reflection_at_the_axial_rows": "h in {0, 4}: the opposite reflection at the same row",
+    "column": "frame % 12 and (frame-2) % 12",
+    "no_symmetry_assumed": "a heading without a signal gets no row"
+   }
+  },
+  {
+   "id": "1004-third-h0",
+   "run": "iteration1004-staged-terrain-detour-third",
+   "png": "runs/iteration1004-staged-terrain-detour-third/screenshots/staging-arrival.png",
+   "phase": "native-stage-arrival",
+   "record_source": "native-stage-arrival",
+   "record": {
+    "sample_index": 1274,
+    "sample_count": 1324,
+    "t": 803083.9236217,
+    "heading": 0,
+    "frame": 3,
+    "action": 0,
+    "animation": 0,
+    "position": [
+     882,
+     643
+    ],
+    "camera": [
+     176,
+     294
+    ],
+    "entity_1": {
+     "position": [
+      882,
+      643
+     ],
+     "direction": 3,
+     "object": "0x108dd718"
+    }
+   },
+   "binding_source": "inferred: unique staging PNG, native-stage-arrival is the only staging phase before the detour phases; no retained producer",
+   "P_world_minus_camera": [
+    706,
+    349
+   ],
+   "prediction": {
+    "row": 0,
+    "column": 2,
+    "mirrored": false,
+    "cell": [
+     0,
+     2
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     706,
+     349
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     711,
+     279
+    ],
+    "canvas_point_screen_mirrored": [
+     700,
+     279
+    ]
+   },
+   "alternatives": {
+    "row": "any row 0..4 (the search is unrestricted)",
+    "reflection_at_the_axial_rows": "h in {0, 4}: the opposite reflection at the same row",
+    "column": "frame % 12 and (frame-2) % 12",
+    "no_symmetry_assumed": "a heading without a signal gets no row"
+   }
+  }
+ ]
+}
