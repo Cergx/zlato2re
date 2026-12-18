@@ -270,6 +270,30 @@ class TrainingWearCompositionTest(unittest.TestCase):
         self.assertEqual((movement.controlled.x, movement.controlled.y),
                          (x, y))
 
+    def test_had_anchor_deltas(self):
+        from training_wear import StaticFrame, stance_anchor
+        sprite = self._wear_sprite()
+        _default, movement = self._compose(StaticFrame(sprite))
+        x, y = movement.controlled.x, movement.controlled.y
+        camera = tuple(movement.camera)
+        straight = stance_anchor(sprite.width, False)
+        mirrored = stance_anchor(sprite.width, True)
+        # the current convention is (width//2, height): the HAD anchor moves
+        # the sprite by exactly these deltas
+        self.assertEqual((sprite.width // 2 - straight[0],
+                          sprite.height - straight[1]), (2, 14))
+        self.assertEqual((sprite.width // 2 - mirrored[0],
+                          sprite.height - mirrored[1]), (-2, 14))
+        opaque = np.argwhere(np.asarray(sprite)[..., 3] > 0)[0]
+        sy, sx = int(opaque[0]), int(opaque[1])
+        colour = tuple(int(v) for v in np.asarray(sprite)[sy, sx, :3])
+        for anchor in (straight, mirrored):
+            image, _m = self._compose(StaticFrame(sprite, anchor=anchor))
+            frame = np.asarray(image).astype(int)
+            self.assertEqual(
+                tuple(frame[y + sy - anchor[1] - camera[1],
+                            x + sx - anchor[0] - camera[0]]), colour)
+
     def test_shared_world_y_order_with_a_participant_body(self):
         from PIL import Image
         from training_wear import StaticFrame
@@ -290,6 +314,167 @@ class TrainingWearCompositionTest(unittest.TestCase):
             pixel = tuple(frame[fy + 5, fx + 5])
             self.assertEqual(pixel == (0, 255, 0), expect_green,
                              (feet, pixel))
+
+
+@unittest.skipUnless(resources_available(), 'local wear resources absent')
+class StanceDirectionTest(unittest.TestCase):
+    """The verified heading table, the HAD anchor and the direction switch."""
+
+    @classmethod
+    def setUpClass(cls):
+        import training_wear
+        cls.tw = training_wear
+        cls.saved = saved_state()
+
+    def _phase(self, directions=None, frames=None):
+        from unittest import mock
+        phase = self.tw.StancePhase()
+        frames = frames if frames is not None else tuple(
+            'f%d' % i for i in range(12))
+        fake = {'cycle': frames, 'cycle_detail': 'fake cycle'}
+        if directions is not None:
+            fake['directions'] = directions
+        with mock.patch.object(self.tw, 'training_wear_frame',
+                               return_value=fake):
+            phase.activate('sha', ())
+        return phase, frames
+
+    def test_stance_cell_table(self):
+        expected = {0: (0, False), 1: (1, False), 2: (2, False),
+                    3: (3, False), 4: (4, False), 5: (3, True),
+                    6: (2, True), 7: (1, True)}
+        for heading, cell in expected.items():
+            self.assertEqual(self.tw.stance_cell(heading), cell)
+        for heading in (None, -1, 8, 9, 10, 13, 21, 25, 26):
+            self.assertIsNone(self.tw.stance_cell(heading),
+                              'walk/turn/unknown heading must not use the '
+                              'stance table: %r' % (heading,))
+
+    def test_anchor_mirror_keeps_the_axis_pixel(self):
+        self.assertEqual(self.tw.HAD_SUPPORT_LOCAL, (25, 88))
+        self.assertEqual(self.tw.stance_anchor(54, False), (25, 88))
+        # 54 - 25 = 29, not 54 - 1 - 25 = 28: the pixel at P is the
+        # mirror of the support (canvas 181), not the support itself
+        self.assertEqual(self.tw.stance_anchor(54, True), (29, 88))
+        self.assertEqual(54 - 1 - (181 - 157), 29)
+
+    def test_direction_change_keeps_the_column(self):
+        first = tuple('a%d' % i for i in range(12))
+        mirrored = tuple('m%d' % i for i in range(12))
+        phase, _ = self._phase(directions={(1, False): first,
+                                          (3, True): mirrored},
+                              frames=first)
+        phase.update(0, True, 1)
+        phase.update(71 * 2, True, 1)
+        column = phase.column
+        self.assertIs(phase.frame(), first[column])
+        phase.update(71 * 2, True, 5)
+        self.assertEqual(phase.column, column)
+        self.assertIs(phase.frame(), mirrored[column])
+        self.assertEqual(phase.direction, (3, True))
+
+    def test_walking_heading_keeps_the_last_stance(self):
+        phase, frames = self._phase()
+        phase.update(0, True, 3)
+        self.assertEqual(phase.direction, (3, False))
+        phase.update(71, True, 13)          # walk heading 10..25
+        self.assertEqual(phase.direction, (3, False))
+        phase.update(142, True, None)       # unknown
+        self.assertEqual(phase.direction, (3, False))
+        fresh, _ = self._phase()
+        fresh.update(0, True, 13)           # no valid stance yet
+        self.assertEqual(fresh.direction, (1, False))   # explicit fallback
+
+    def test_off_and_save_change_reset_the_direction(self):
+        phase, _ = self._phase()
+        phase.update(0, True, 5)
+        self.assertEqual(phase.direction, (3, True))
+        phase.update(100, False)
+        self.assertEqual(phase.direction, (1, False))
+
+    def test_transfer_hypothesis_keeps_five_orders_and_every_cell_exact(self):
+        import training_wear
+        from wear_static import assemble, cut_layer
+        from item_labels import load_item_labels
+        from wear_resource import resource_directories
+        from wear_slots import load_wear_slots
+        wear = training_wear.wear_pak()
+        entries = training_wear.worn_layer_set(
+            self.saved['saved_worn'], load_item_labels(),
+            load_wear_slots(), resource_directories(wear))
+        placed = training_wear.descriptors(wear, worn_entries=entries)
+        kinds = [entry[0] for entry in placed]
+        baseline = training_wear.admissible_orders(kinds)
+        self.assertEqual(len(baseline), 8)     # the original diagnostics
+        orders = training_wear.stance_orders(kinds)
+        self.assertEqual(len(orders), 5)       # the labelled transfer only
+        self.assertTrue(all(o.index('weapon') > o.index('helmet')
+                            for o in orders))
+        for row in range(5):
+            for column in range(12):
+                layers = [cut_layer(sheet, grid, kind, row, column, x, y)
+                          for kind, sheet, grid, x, y in placed]
+                assembly = assemble(layers, orders)
+                self.assertEqual(assembly.status, 'EXACT', (row, column,
+                                                            assembly.status))
+
+    def test_rows_have_twelve_distinct_frames_inside_the_base_rect(self):
+        expected_bounds = {0: (167, 145, 204, 227), 1: (167, 146, 207, 227),
+                           2: (161, 141, 203, 229), 3: (162, 138, 197, 231),
+                           4: (160, 137, 197, 229)}
+        for row in range(5):
+            frames, rect = self.tw.assemble_cycle(
+                self.tw.wear_pak(), worn_entries=self._entries(), row=row,
+                order_constraints=self.tw.ORDER_TRANSFER)
+            self.assertEqual(len({f.tobytes() for f in frames}), 12)
+            bx, by, bw, bh = rect
+            visible = np.zeros((102, 54), dtype=bool)
+            for frame in frames:
+                alpha = np.asarray(frame)[..., 3] > 0
+                visible |= alpha
+            ys, xs = np.nonzero(visible)
+            self.assertTrue(xs.min() >= 0 and ys.min() >= 0
+                            and xs.max() < bw and ys.max() < bh)
+            self.assertEqual((bx + xs.min(), by + ys.min(),
+                              bx + xs.max(), by + ys.max()),
+                             expected_bounds[row], row)
+
+    def _entries(self):
+        from item_labels import load_item_labels
+        from wear_resource import resource_directories
+        from wear_slots import load_wear_slots
+        wear = self.tw.wear_pak()
+        return self.tw.worn_layer_set(
+            self.saved['saved_worn'], load_item_labels(),
+            load_wear_slots(), resource_directories(wear))
+
+    def test_all_directions_match_the_independent_assembly(self):
+        from PIL import Image
+        import training_wear
+        wear = training_wear.wear_pak()
+        entries = self._entries()
+        for heading in range(8):
+            row, mirrored = training_wear.stance_cell(heading)
+            frames, rect = training_wear.stance_cycle(
+                self.saved['saved_save_sha256'], self.saved['saved_worn'],
+                heading)
+            self.assertEqual(len(frames), 12)
+            for column, frame in enumerate(frames):
+                # independent assembly under the SAME labelled transfer:
+                # with the eight base orders some cells are AMBIGUOUS, which
+                # is exactly why the transfer hypothesis is stated
+                assembly, base_rect, bbox = training_wear.assemble_pose(
+                    wear, cell=(row, column), worn_entries=entries,
+                    order_constraints=training_wear.ORDER_TRANSFER)
+                self.assertEqual(assembly.status, 'EXACT')
+                bx, by, bw, bh = base_rect
+                reference = Image.fromarray(
+                    assembly.frame()[by:by + bh, bx:bx + bw], 'RGBA')
+                if mirrored:
+                    reference = reference.transpose(Image.FLIP_LEFT_RIGHT)
+                np.testing.assert_array_equal(np.asarray(frame),
+                                              np.asarray(reference),
+                                              (heading, column))
 
 
 class WearAccessFailureTest(unittest.TestCase):

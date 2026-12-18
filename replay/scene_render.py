@@ -1059,8 +1059,12 @@ def _composite_persons(out, scene, player=None, scale=None, extra_persons=()):
                 sp = p['_sprite']
                 if sp.mode != 'RGBA':
                     sp = sp.convert('RGBA')
-                out.alpha_composite(sp, (p['x'] - sp.width // 2,
-                                         p['y'] - sp.height))
+                # Optional explicit support point (HAD for the trained hero);
+                # the default stays the measured feet convention. The depth
+                # sort still uses p['y'] only.
+                anchor = p.get('_anchor') or (sp.width // 2, sp.height)
+                out.alpha_composite(sp, (p['x'] - anchor[0],
+                                         p['y'] - anchor[1]))
                 continue
             px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
             if px >= out.width or py >= out.height:

@@ -68,10 +68,25 @@ TRAINED_WORN = (
 ORDER_CONSTRAINTS = (('base', 'bottom'), ('armor', 'below', 'elbarms'),
                      ('armor', 'below', 'weapon'))
 
+# The verified stance direction table (evidence/wear-heading-table-20261218):
+# for the settled idle headings 0..7, row = min(h, 8 - h) and the frame is
+# mirrored when h > 4. Walk headings 10..25, turns and unknown values have no
+# stance direction - they never enter this table.
+STANCE_DIRECTIONS = 8
+# Local HAD support inside the base-rect crop: h1[6], h1[7] of the base HAD
+# record. The base origin (157, 131) plus this is the canvas support
+# (182, 219) used by the arrival registration.
+HAD_SUPPORT_LOCAL = (25, 88)
+# Explicitly labelled TRANSFER hypothesis: the weapon was observed above the
+# helmet at the probed poses; assuming it for every rt_stay cell is a model
+# assumption, not a native observation (EXACT below means EXACT in the model).
+ORDER_TRANSFER = (('helmet', 'below', 'weapon'),)
+
 _BACK = chr(92)
 _WEAR_PAK = []
 _CACHE = {}
 _PLACED = {}
+_DIRECTIONS = {}
 
 
 class StaticFrame(object):
@@ -82,11 +97,16 @@ class StaticFrame(object):
     stays static. No animation is recovered or claimed.
     """
 
-    def __init__(self, frame):
+    def __init__(self, frame, anchor=None):
         self._frame = frame
+        self._anchor = anchor
 
     def frame(self):
         return self._frame
+
+    def anchor(self):
+        """Optional (x, y) of the sprite that sits at the world position."""
+        return self._anchor
 
 
 def admissible_orders(kinds):
@@ -102,6 +122,50 @@ def admissible_orders(kinds):
         if rank['armor'] > rank['weapon']:
             continue
         orders.append(order)
+    return orders
+
+
+def stance_cell(heading):
+    """(row, mirrored) of a settled idle heading, or None outside 0..7."""
+    if heading is None or not 0 <= heading < STANCE_DIRECTIONS:
+        return None
+    return min(heading, STANCE_DIRECTIONS - heading), heading > 4
+
+
+def stance_anchor(width, mirrored):
+    """The sprite pixel that sits at the world position.
+
+    Straight: the HAD support column. Mirrored: the whole frame is flipped
+    once, so the pixel at the world position is the mirror of the support
+    across the axis - canvas support - 1 - which in the flipped frame is
+    ``width - support_x``. The axis pixel is not lost: 54 - 25 = 29, not
+    54 - 1 - 25 = 28.
+    """
+    x, y = HAD_SUPPORT_LOCAL
+    if not mirrored:
+        return (x, y)
+    if not 0 <= x <= width:
+        raise WearStaticError('support outside the frame', support=x,
+                              width=width)
+    return (width - x, y)
+
+
+def stance_orders(kinds, constraints=ORDER_TRANSFER):
+    """Admissible orders restricted by the labelled transfer hypothesis.
+
+    Every remaining order is kept: no single convenient permutation is
+    chosen and no global SEQ sort is introduced. The result is EXACT in
+    the model only; it is not a native observation.
+    """
+    orders = admissible_orders(kinds)
+    for constraint in constraints:
+        if len(constraint) != 3 or constraint[1] != 'below':
+            raise WearStaticError('unsupported order constraint',
+                                  constraint=constraint)
+        upper, lower = constraint[0], constraint[2]
+        orders = [order for order in orders
+                  if upper not in order or lower not in order
+                  or order.index(lower) > order.index(upper)]
     return orders
 
 
@@ -215,12 +279,16 @@ def descriptors(wear, profile=POSE_PROFILE, action=POSE_ACTION,
     return placed
 
 
-def _assemble_placed(placed, cell):
+def _assemble_placed(placed, cell, order_constraints=()):
     """(assembly, base_rect, silhouette_bbox) of one cell of placed layers."""
     layers = []
     for kind, sheet, grid, x, y in placed:
         layers.append(cut_layer(sheet, grid, kind, cell[0], cell[1], x, y))
-    orders = admissible_orders([layer.kind for layer in layers])
+    if order_constraints:
+        orders = stance_orders([layer.kind for layer in layers],
+                               order_constraints)
+    else:
+        orders = admissible_orders([layer.kind for layer in layers])
     if not orders:
         raise WearStaticError('no admissible orders', cell=cell)
     assembly = assemble(layers, orders)
@@ -235,10 +303,10 @@ def _assemble_placed(placed, cell):
 
 
 def assemble_pose(wear, profile=POSE_PROFILE, action=POSE_ACTION,
-                  cell=POSE_CELL, worn_entries=None):
+                  cell=POSE_CELL, worn_entries=None, order_constraints=()):
     """(assembly, base_rect, silhouette_bbox) for one explicit cell."""
     placed = descriptors(wear, profile, action, worn_entries)
-    return _assemble_placed(placed, cell)
+    return _assemble_placed(placed, cell, order_constraints)
 
 
 def _pose_frame(assembly, base_rect, bbox):
@@ -272,7 +340,7 @@ def _pose_frame(assembly, base_rect, bbox):
 
 
 def assemble_cycle(wear, worn_entries=None, row=STANCE_ROW,
-                   columns=STANCE_COLUMNS):
+                   columns=STANCE_COLUMNS, order_constraints=()):
     """(frames, base_rect) - every column of the stance row, base-rect crops.
 
     One decode serves all columns; each column must pass the same
@@ -282,7 +350,8 @@ def assemble_cycle(wear, worn_entries=None, row=STANCE_ROW,
     placed = descriptors(wear, worn_entries=worn_entries)
     frames, rects = [], []
     for column in range(columns):
-        assembly, base_rect, bbox = _assemble_placed(placed, (row, column))
+        assembly, base_rect, bbox = _assemble_placed(placed, (row, column),
+                                                     order_constraints)
         frames.append(_pose_frame(assembly, base_rect, bbox))
         rects.append(base_rect)
         if len(set(rects)) != 1:
@@ -329,6 +398,41 @@ def _cycle_details(columns, tick_ms, first):
                  first, tick_ms))
 
 
+def stance_cycle(save_sha256, worn, heading):
+    """(frames, base_rect) of one heading's stance, cached per direction.
+
+    The frames are the 12 EXACT columns of the direction's row, mirrored as
+    a whole frame once when the heading's direction is mirrored. The cache
+    key is the save/worn signature and the direction, so a refresh never
+    re-decodes and two windows never share a phase.
+    """
+    from PIL import Image
+    cell = stance_cell(heading)
+    if cell is None:
+        raise WearStaticError('heading %r has no stance direction'
+                              % (heading,))
+    row, mirrored = cell
+    resolved = training_wear_frame(save_sha256, worn)
+    if resolved.get('sprite') is None or '_wear' not in resolved:
+        raise WearStaticError('appearance unavailable: %s'
+                              % resolved.get('reason'))
+    key = (save_sha256,
+           tuple((r.item_reference, r.kind) for r in worn or ()),
+           row, mirrored)
+    hit = _DIRECTIONS.get(key)
+    if hit is not None:
+        return hit
+    frames, rect = assemble_cycle(resolved['_wear'], resolved['_entries'],
+                                  row=row, order_constraints=ORDER_TRANSFER)
+    if mirrored:
+        frames = tuple(frame.transpose(Image.FLIP_LEFT_RIGHT)
+                       for frame in frames)
+    if len(_DIRECTIONS) > 16:
+        _DIRECTIONS.clear()
+    _DIRECTIONS[key] = (frames, rect)
+    return _DIRECTIONS[key]
+
+
 class StancePhase(object):
     """The stance cycle phase of ONE window, driven by ONE clock.
 
@@ -359,9 +463,20 @@ class StancePhase(object):
         self._base = None
         self._column = first
         self._detail = None
+        self._direction = (STANCE_ROW, False)
+        self._directions = {}
+        self._heading = None
+        self._save = None
+        self._worn = ()
+        self._reason = None
 
-    def activate(self, save_sha256, worn):
-        """Bind this window to the save's cycle; a changed save restarts."""
+    def activate(self, save_sha256, worn, heading=None):
+        """Bind this window to the save's cycle; a changed save restarts.
+
+        ``heading`` selects the stance direction; the direction's frames are
+        loaded HERE (outside the phase update), so a first-time load never
+        counts as elapsed stance time.
+        """
         resolved = training_wear_frame(save_sha256, worn)
         frames = resolved.get('cycle') or ()
         key = (save_sha256,
@@ -371,17 +486,46 @@ class StancePhase(object):
             self._key = key
             self._base = None
             self._column = self.first
+            self._direction = (STANCE_ROW, False)
+            self._directions = {}
+            self._heading = None
+            self._reason = None
+        self._directions.update(resolved.get('directions') or {})
+        self._save = save_sha256
+        self._worn = worn
         self._detail = resolved.get('cycle_detail') \
             or resolved.get('details')
+        if heading is not None:
+            cell = stance_cell(heading)
+            if cell is not None:
+                self._heading = heading
+                if cell not in self._directions:
+                    self._load_direction(heading, cell)
+                self._direction = cell
         return bool(self._frames)
 
-    def update(self, clock_ms, active):
-        """Advance from the clock; True when the drawn column changed."""
+    def update(self, clock_ms, active, heading=None):
+        """Advance from the clock; True when the drawn column changed.
+
+        ``heading`` is the GroundMovement heading after the movement
+        completed. Only the settled idle values 0..7 select a stance
+        direction; walk headings (10..25), turns and unknown values keep
+        the last valid stance (the r1 straight pose until one is seen).
+        A direction change never restarts the phase.
+        """
         if not active:
-            changed = self._base is not None or self._column != self.first
+            changed = (self._base is not None or self._column != self.first
+                       or self._direction != (STANCE_ROW, False))
             self._base = None
             self._column = self.first
+            self._direction = (STANCE_ROW, False)
+            self._heading = None
             return changed
+        if heading is not None:
+            cell = stance_cell(heading)
+            if cell is not None:
+                self._heading = heading
+                self._direction = cell
         if clock_ms is None or not self._frames:
             return False
         if self._base is None or clock_ms < self._base:
@@ -391,6 +535,20 @@ class StancePhase(object):
             % len(self._frames)
         return self._set(column)
 
+    def _load_direction(self, heading, cell):
+        """True when the direction's frames were loaded just now."""
+        if cell in self._directions:
+            return False
+        try:
+            frames, _rect = stance_cycle(self._save, self._worn, heading)
+        except WearStaticError as exc:
+            # keep the previous appearance, report the concrete reason
+            self._reason = str(exc)
+            return False
+        self._directions[cell] = frames
+        self._reason = None
+        return True
+
     def _set(self, column):
         if column == self._column:
             return False
@@ -398,19 +556,44 @@ class StancePhase(object):
         return True
 
     def frame(self):
-        return self._frames[self._column] if self._frames else None
+        frames = self.frames
+        return frames[self._column] if frames else None
+
+    @property
+    def frames(self):
+        return self._directions.get(self._direction, self._frames)
+
+    @property
+    def direction(self):
+        return self._direction
+
+    @property
+    def heading(self):
+        return self._heading
+
+    def anchor(self):
+        """The HAD support point of the current frame (row, reflection)."""
+        frames = self.frames
+        width = frames[0].width if frames else 54
+        return stance_anchor(width, self._direction[1])
 
     @property
     def column(self):
         return self._column if self._frames else None
 
     @property
-    def frames(self):
-        return self._frames
-
-    @property
     def detail(self):
-        return self._detail
+        if self._detail is None:
+            return None
+        row, mirrored = self._direction
+        extra = ('; stance heading %s -> row %d %s'
+                 % (self._heading if self._heading is not None else 'unknown',
+                    row, 'mirrored' if mirrored else 'straight'))
+        extra += ('; order transfer CONDITIONAL (weapon above helmet '
+                  'assumed for every cell, EXACT in the model only)')
+        if self._reason:
+            extra += '; direction kept, load refused: %s' % self._reason
+        return self._detail + extra
 
 
 def training_wear_frame(save_sha256, worn):
@@ -470,6 +653,8 @@ def _resolve(save_sha256, worn):
                           'admissible_orders': assembly.orders}
         result['base_rect'] = list(base_rect)
         result['worn_layers'] = [[k, g] for k, g, _t in entries]
+        result['_wear'] = wear
+        result['_entries'] = entries
         result['sprite'] = _pose_frame(assembly, base_rect, bbox)
         result['silhouette_pixels'] = len(assembly.colours)
         # The cycle is an extension, never a condition of the static pose:

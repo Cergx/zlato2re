@@ -300,7 +300,7 @@ def _lightmap_base(scene):
 
 
 def compose(scene, player, sprite, scale=1, debug=False,
-            viewport_offset=None, extra_persons=()):
+            viewport_offset=None, extra_persons=(), player_anchor=None):
     """Compose world actors and an optional port sprite, then crop the view.
 
     `extra_persons` are already-decoded pixel-space sprites (feet anchor,
@@ -320,7 +320,7 @@ def compose(scene, player, sprite, scale=1, debug=False,
         if sprite is None:
             raise ValueError('a player sprite is required when composing a player')
         player_record = {'_sprite': sprite, 'y': player.y, 'x': player.x,
-                         '_is_player': True}
+                         '_is_player': True, '_anchor': player_anchor}
     out = _composite_persons(base, scene, player=player_record, scale=scale,
                              extra_persons=extra_persons)
     out = out.convert('RGB')
@@ -361,14 +361,19 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
     either mode.
     """
     from PIL import Image, ImageDraw
+    player_anchor = None
     if presentation is not None:
         sprite = presentation.frame()
+        if hasattr(presentation, 'anchor'):
+            # Only the trained hero's presentation provides a support point;
+            # the locomotion producer and every other sprite keep the default.
+            player_anchor = presentation.anchor()
     bodies = [{'_sprite': body['frame'], '_pixel_space': True,
                'x': body['world_position'][0],
                'y': body['world_position'][1]}
               for body in participant_bodies]
     world = compose(scene, movement.controlled, sprite, scale=1,
-                    extra_persons=bodies)
+                    extra_persons=bodies, player_anchor=player_anchor)
     draw = ImageDraw.Draw(world)
     if debug:
         for column, row in movement.supported_cells:
@@ -3357,9 +3362,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         cycle_reason = None
         if training_stance is not None and active:
             training_stance.activate(state.get('saved_save_sha256'),
-                                     state.get('saved_worn'))
+                                     state.get('saved_worn'),
+                                     movement.heading if movement is not None
+                                     else None)
             training_stance.update(
-                movement.tick_clock if movement is not None else None, True)
+                movement.tick_clock if movement is not None else None, True,
+                movement.heading if movement is not None else None)
             if training_stance.frame() is not None:
                 state['training_wear_detail'] = training_stance.detail
                 return training_stance

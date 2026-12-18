@@ -1642,6 +1642,85 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self._save_artifacts('flag-1280x720', flag)
         self._save_artifacts('no-flag-1280x720', plain)
 
+    def test_stance_direction_follows_real_routes(self):
+        """Two real ground routes, one straight and one mirrored stance.
+
+        The heading is never assigned: it is read from the shared
+        GroundMovement by the presentation, and the report label of the real
+        widget is compared with the verified table. Targets are fixed from
+        the scenario's supported cells (NW and NE of the hero).
+        """
+        rows = []
+
+        def driver(ctx):
+            import json as _json
+            import re
+            from training_wear import stance_cell
+            root, record, click = ctx['root'], ctx['record'], ctx['click']
+            training, _end, _attack, ground = ctx['find'](root)
+            root.update()
+            training.invoke()
+            root.update()
+            supported = sorted(tuple(c) for c in
+                               ctx['captured'][-1].movement.supported_cells)
+            hero = tuple(record('start', root, ground)['hero_cell'])
+
+            def stance(step):
+                match = re.search(
+                    r'stance heading (\S+) -> row (\d+) (mirrored|straight)',
+                    step.get('report') or '')
+                self.assertIsNotNone(match, step.get('report'))
+                return match.group(1), int(match.group(2)), match.group(3)
+
+            def quadrant(cell, sx, sy):
+                return ((cell[0] - hero[0]) * sx > 0
+                        and (cell[1] - hero[1]) * sy > 0)
+
+            targets = []
+            for sx, sy in ((-1, -1), (1, 1), (1, -1), (-1, 1)):
+                candidates = [c for c in supported if quadrant(c, sx, sy)]
+                targets.extend(sorted(candidates, key=lambda c: (
+                    abs(c[0] - hero[0]) + abs(c[1] - hero[1]), c))[:2])
+            self.assertTrue(targets, (hero, supported))
+            for index, cell in enumerate(targets):
+                before = tuple(record('prev%d' % index, root,
+                                      ground)['hero_cell'])
+                view = widget_map_view(root, ctx['captured'][-1], ground)
+                point = view.world_to_widget((cell[0] * 12 + 6,
+                                              cell[1] * 9 + 4))
+                click(ground, int(round(point[0])), int(round(point[1])))
+                step = record('move%d' % index, root, ground)
+                after = tuple(step['hero_cell'])
+                entry = stance(step)
+                if after == before:
+                    rows.append({'route': index, 'target': list(cell),
+                                 'refused': 'hero did not move'})
+                    continue
+                self.assertNotEqual(entry[0], 'unknown')
+                self.assertEqual((entry[1], entry[2] == 'mirrored'),
+                                 stance_cell(int(entry[0])), entry)
+                rows.append({'route': index, 'target': list(cell),
+                             'hero': list(after), 'heading': entry[0],
+                             'row': entry[1], 'mirror': entry[2],
+                             'image': ctx['last_image']()})
+                if {r.get('mirror') for r in rows} >= {'straight', 'mirrored'}:
+                    break
+        self._hidden_run(1280, 720, driver, ['--training-wear'])
+        self.assertEqual({r['mirror'] for r in rows if 'mirror' in r},
+                         {'straight', 'mirrored'}, rows)
+        self.assertTrue(any('refused' in r for r in rows)
+                        or len(rows) == 2, rows)
+        out = self.ARTIFACTS / 'flag-stance-routes'
+        out.mkdir(parents=True, exist_ok=True)
+        import json
+        (out / 'routes.json').write_text(
+            json.dumps([{k: v for k, v in r.items() if k != 'image'}
+                        for r in rows], indent=1, ensure_ascii=False),
+            encoding='utf-8')
+        for index, entry in enumerate(rows):
+            if 'image' in entry:
+                entry['image'].save(out / ('route-%d.png' % index))
+
     def _check_replacement(self, wear_entry, plain_entry):
         """The flag changes the hero only: wear instead of Siger, in place.
 
@@ -2074,6 +2153,9 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         real = entry['call'][2]
         composition = entry['composition']
         wear = numpy.asarray(kwargs['presentation'].frame())
+        # the wear presentation's own HAD support point (the probe below has
+        # none and keeps the measured feet convention)
+        wear_anchor = kwargs['presentation'].anchor()
         kwargs['presentation'] = None
         # The same product composition with a controlled sprite input: a
         # fully transparent sprite gives the background, a 9x9 opaque
@@ -2091,7 +2173,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         feet_x = int(round((xs.min() + xs.max() + 1) / 2.0))
         feet_y = int(ys.max()) + 1
         height, width = wear.shape[:2]
-        oy, ox = feet_y - height, feet_x - width // 2
+        oy, ox = feet_y - wear_anchor[1], feet_x - wear_anchor[0]
         alpha = wear[:, :, 3]
         expected = numpy.zeros(comp.shape[:2], bool)
         expected[oy:oy + height, ox:ox + width] = alpha > 0

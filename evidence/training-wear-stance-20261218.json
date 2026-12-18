@@ -1,63 +1,176 @@
 {
-  "title": "Training wear stance cycle: the 12-column stance animation in --training-wear for RL_5",
-  "date": "2026-12-18",
-  "modules": {
-    "adapter": "replay/training_wear.py (assemble_cycle, StancePhase)",
-    "wiring": "replay/input_play.py (training_stance advanced in the existing movement_tick)",
-    "tests": ["tests/test_training_wear.py (StanceCycleTest)",
-              "tests/test_skirmish_viewer_path.py (TrainingWearHiddenWindowTest.test_stance_cycle_reaches_the_widget_in_idle)"],
-    "assembly": "replay/wear_static.py"
+ "title": "Directional stance and HAD placement in the RL_5 --training-wear Viewer",
+ "date": "2026-12-18",
+ "tool": "replay/training_wear.py, replay/scene_render.py, replay/input_play.py",
+ "command": "python tests/test_training_wear.py && python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest",
+ "source_check": {
+  "column_tally_from_the_two_previous_evidence_files": {
+   "per_h_hits_over_observations": {
+    "0": "3/4",
+    "1": "3/3",
+    "2": "0/1",
+    "3": "3/3",
+    "4": "0/1",
+    "5": "3/3",
+    "6": "1/2",
+    "7": "1/2"
+   },
+   "total": "14/19",
+   "reproduces": true,
+   "repeated_frames_of_one_run_are_not_independent_runs": true,
+   "h4_h6_binding": "inferred only (counts_as_independent_run false in wear-heading-table-20261218)"
   },
-  "native_trace": {
-    "source": "runs/movement-slot1-timing/samples.json (1192 samples), observer runs/movement-slot1-timing/observe.py (ReadProcessMemory only)",
-    "identity": "one actor 0x104553f8, entity id 1, selected entity Cergx; every sample reads the same actor",
-    "field_map": {"action": "actor+0x168", "animation": "actor+0x5f4",
-                  "frame": "actor+0x20", "tick_ms": "actor+0x55c",
-                  "tick_clock": "actor+0x630", "global_clock": "0x14088e1c",
-                  "read_order": "action, animation, frame, tick_ms, tick_clock, global_clock"},
-    "modes": "1171 samples (action 0, animation 0, tick_ms 71), 21 samples (action 4, animation 5, tick_ms 53) at indices 1070-1090",
-    "pairs": "same-mode neighbours: 1167/1169 stance and 20/20 action pairs satisfy dtick_clock % tick_ms == 0 and frame_next == (frame_prev + dtick_clock/tick_ms) mod 12",
-    "deviations": "exactly two adjacent pairs: samples 87->88 (2->3 over 142 ms, predicted 4) and 88->89 (3->5 over 71 ms, predicted 4); the residual (frame - floor(tick_clock/tick_ms)) mod 12 is 5 everywhere in the run except 4 at sample 88 only, and the two pairs compensate exactly (+1 tick missing, then +1 extra over the two steps). Consistent with a read race between +0x20 and +0x630 (frame is read BEFORE tick_clock, so a tick boundary between the two reads makes the pair one tick inconsistent, then consistent again); a one-tick animation lag with catch-up is NOT excluded by the samples alone, so the race is stated as the best-supported explanation, not proven",
-    "transitions": "1070 into the action (tick_clock +68, frame 8->2, residual 5->9) and 1091 back (tick_clock +53, frame 5->0, residual 9->3): the tick_clock is continuous across both, the frame sequence carries its own offset per animation, so the residual changes at each transition",
-    "control": "runs/movement756-repeated/samples.json with the criterion written before reading it (runs/training-wear-stance/control-predeclared.md): 3007/3007 pairs consistent, residual constant in all 11 runs, four modes (71, 53, 34 ms)",
-    "interval_71_vs_88": "71 ms is supported five times: actor+0x55c, every clock delta a multiple of 71, the frame prediction, the port's own recovered idle_tick_ms = 71 (GroundMovement: idle 71 / walk 53 / turn 34 match the trace's three intervals), and the approximate static r1c1->r1c10 pair (about 10 s, 9 columns: 8.8 ticks at 71 ms vs 5.6 at 88 ms, a timing inference from screenshot names). 88 ms appears in no recorded trace and divides no observed delta"
+  "entity_presentation": "direction_index/direction_row keep their PORT_ONLY monotone bucket policy for every other resource; the stance table is a training-wear adapter rule in training_wear.py",
+  "no_evidence_rewritten": "the pre-registered predictions of wear-heading-predictions-20261218 are unchanged"
+ },
+ "stance_table": {
+  "rule": "row = min(h, 8-h), mirrored = h > 4 for h in 0..7 only",
+  "h_to_row_mirror": {
+   "0": [
+    0,
+    false
+   ],
+   "1": [
+    1,
+    false
+   ],
+   "2": [
+    2,
+    false
+   ],
+   "3": [
+    3,
+    false
+   ],
+   "4": [
+    4,
+    false
+   ],
+   "5": [
+    3,
+    true
+   ],
+   "6": [
+    2,
+    true
+   ],
+   "7": [
+    1,
+    true
+   ]
   },
-  "sheet_columns": {
-    "preflight": "runs/training-wear-stance/preflight.json",
-    "base_sheet": "648x510, HAD grid 12 columns x 5 rows of 54x102, base descriptor origin (157,131)",
-    "result": "all 12 cells of row 1 are EXACT under the same 8 admissible orders, binary alpha, whole silhouette inside the one base rectangle (157,131,54,102), 12 distinct frames"
+  "applies_to": "settled idle headings from the shared GroundMovement after movement completed",
+  "not_applied_to": "walk headings 10..25, turns, unknown values, active walking (the last valid stance is kept; r1 straight is the explicit fallback)",
+  "known_cells_of_the_table": "from the saved arrival frames (wear-heading-table-20261218); h4 and h6 rest on inferred-only binding"
+ },
+ "observations": {
+  "tk_real_routes": {
+   "straight": {
+    "target": [
+     74,
+     82
+    ],
+    "hero": [
+     74,
+     82
+    ],
+    "heading": 1,
+    "row": 1,
+    "mirror": "straight"
+   },
+   "mirrored": {
+    "target": [
+     74,
+     83
+    ],
+    "hero": [
+     74,
+     83
+    ],
+    "heading": 5,
+    "row": 3,
+    "mirror": "mirrored"
+   },
+   "refused_clicks": [
+    [
+     72,
+     80
+    ],
+    [
+     71,
+     80
+    ]
+   ],
+   "heading_source": "the presentation read it from the shared GroundMovement; it is never assigned by the test"
   },
-  "frame_to_column": {
-    "port_only_mapping": "the client sheet column is taken as the server frame modulo 12, initial phase r1c1 (POSE_CELL) at Training ON; the native client's exact column choice is not decoded, so this is the explicit PORT_ONLY correspondence",
-    "static_support": "r1c1 and r1c10 are the two cells confirmed by saved screenshots (5 s and 15 s after load); the whole row 1 is unambiguous under the transferred orders",
-    "not_claimed": "the 12 columns are not claimed to be the native animation merely because the sheet is laid out that way"
+  "frozen_column": "a direction change at the same clock keeps the column and swaps the frame (unit test)",
+  "anchor": {
+   "had_support_local": [
+    25,
+    88
+   ],
+   "straight": [
+    25,
+    88
+   ],
+   "mirrored": [
+    29,
+    88
+   ],
+   "axis_pixel": "54 - 25 = 29, not 28",
+   "deltas_vs_width_half_height": [
+    [
+     2,
+     14
+    ],
+    [
+     -2,
+     14
+    ]
+   ]
   },
-  "phase": {
-    "rule": "column = (first + (clock - base) // tick_ms) % 12, clock = movement.tick_clock (the mover's own processed clock), tick_ms = 71, first = 1",
-    "purity": "a pure function of the clock: refresh count, frame() calls, window size, camera and Debug cannot advance it; skipped ticks are counted by elapsed time without drift; a stopped clock holds the column",
-    "reset": "the base is recaptured (r1c1) on a changed save or worn set (wallet replacement) and the column returns to r1c1 while the training is inactive (OFF, death), on the toggle's own refresh as well as on the next tick",
-    "walking": "explicitly NOT claimed as walking: the stance continues on the same clock while the mover walks, returning to idle does not restart it, no direction is guessed",
-    "sharing": "decoded frames are shared and never mutated; the phase object is per window"
+  "order_transfer": {
+   "admissible_orders_baseline": 8,
+   "after_the_labelled_transfer": 5,
+   "all_60_cells": "EXACT under the 5 orders",
+   "meaning": "EXACT in the model only; the weapon-above-helmet order is a transfer hypothesis, not a native observation"
   },
-  "hidden_tk": {
-    "method": "SkirmishHiddenWindowTest._hidden_run with --training-wear, time.monotonic replaced by a controlled value, the real 16 ms movement_tick pumped in idle, no click and no manual refresh",
-    "delivered": "14 pumped steps advanced the mover clock by 71 ms each: the delivered column followed the pure formula exactly, at least 10 distinct columns were delivered, the widget image was one-to-one with the column, five steps were checked to be the real NEAREST fit of their composition, End turn kept the training and the phase running, and OFF/ON delivered r1c1 again with the same image as the first r1c1",
-    "table": "runs/training-wear-hidden/flag-stance/cycle.json (tick_clock, column, image sha256 per step)"
+  "rows_control": {
+   "distinct_frames_per_row": 12,
+   "visible_bounds": "row 0 (167,145)..(204,227), row 1 (167,146)..(207,227), row 2 (161,141)..(203,229), row 3 (162,138)..(197,231), row 4 (160,137)..(197,229)",
+   "note": "asserted in the test only, never used to select a frame"
   },
-  "battle_label_control": {
-    "measured": "after the 52ab re-ON refusal the real battle label reads 'Skirmish training refused: participant 3 cell (43, 88) is outside the captured occupancy patch' before and after one product refresh - it is preserved, not rewritten",
-    "correction": "the earlier comment claiming the reason line is rewritten by the following refresh was wrong and is replaced by the measured assertion; the ON refusal is from the skirmish inputs, not from the wear",
-    "no_product_change": "none needed or made"
+  "eight_by_twelve_reference": "each adapter frame equals the independent assembly of its cell; the mirrored direction is the whole frame flipped once",
+  "cost": {
+   "first_direction_s": 0.485,
+   "repeat_s": 2e-05,
+   "new_direction_s": 0.157
   },
-  "not_established": [
-    "the native client's exact frame->column choice and its playback rate (PORT_ONLY mapping, inferred initial phase)",
-    "the cause of the single-sample frame/clock inconsistency at sample 88 (read race best supported, animation lag not excluded)",
-    "walk animation (only the stance cycle is drawn; walking is not claimed)",
-    "the native support point (base-rect bottom-centre convention unchanged)",
-    "active profile identity (CANDIDATE unchanged)"
-  ],
-  "reproduce": {
-    "tests": "python tests/test_training_wear.py; python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest",
-    "launch": "python replay/input_play.py --play rl_5 --save-file tests/fixtures/skirmish/rl5-viewer-slot1.sav --training-wear"
-  }
+  "reflection_relation": "h7 frames are exactly the flips of h1 frames"
+ },
+ "conditional_transfers": [
+  "the stance table from saved frames (h4, h6 inferred binding)",
+  "the weapon-above-helmet order for every rt_stay cell",
+  "the per-channel lighting model (held-out split, unknown levels kept unknown)"
+ ],
+ "limits": [
+  "the static fallback frame keeps the feet anchor (width//2, height); only the cycle presentation carries the HAD anchor",
+  "column = frame - 1 is not stable across runs (5 of 13 arrivals show column = frame); the phase is driven by the movement clock, not by a frame rule",
+  "the stance table is verified for h 0..7; walking and pose transitions stay with the existing locomotion producer",
+  "one pixel is not a control of the composition: the helmet/weapon evidence covers the probed poses only"
+ ],
+ "verification": {
+  "tests": {
+   "test_training_wear.py": "OK (38 tests: direction table, axis pixel, frozen column, transitional fallback, OFF reset, transfer orders, row bounds, 8x12 independent assembly, anchor deltas)",
+   "test_skirmish_viewer_path.py": "OK (41 tests, full file, hidden Tk)",
+   "test_wear_static.py": "OK",
+   "test_wear_arrival_registration.py": "OK",
+   "test_skirmish_ui.py": "OK",
+   "test_participant_body.py": "OK",
+   "test_combat_sim.py": "OK",
+   "test_entity_presentation.py": "OK"
+  },
+  "validator": "python tools/validate_evidence.py: 0 failures",
+  "route_artifacts": "runs/training-wear-hidden/flag-stance-routes/routes.json and route-*.png (widget images, not committed)"
+ }
 }
