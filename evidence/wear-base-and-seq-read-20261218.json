@@ -12,7 +12,7 @@
   },
   "per_cell_storage": {
     "fact": "each SEQ stores 12 column bytes per direction row and the copy loop writes them per (row, column) (0x425247/0x42524a); 7 files vary within a row (run_shield.seq, one per profile) against 338 row-constant files - the data cannot be a pure per-row value.",
-    "confidence": "DIRECT for the format; the reader mode of the consumer stays UNKNOWN"
+    "confidence": "DIRECT for the format; CORRECTED by review-RE-C596-r1: per-cell storage does NOT establish how the consumer reads the matrix (row or cell) - the reader mode stays UNKNOWN"
   },
   "row_axis_control": {
     "fact": "noweapon_thrw rt_stay_helmet.seq has row 0 = 2 and rows 1..4 = 3, while tb_stay_helmet.seq is uniform 3 - the value varies along the row axis (direction), not along columns, in the row-constant files.",

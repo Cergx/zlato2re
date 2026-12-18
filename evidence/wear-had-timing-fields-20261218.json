@@ -22,6 +22,6 @@
     "confidence": "same source: NOT PROVEN; number equality: DIRECT; producer difference: STRUCTURAL argument"
   },
   "conclusion": "only the numbers are equal. The 'same producer' claim is neither proven nor fully refuted offline: the structural binding favours different producers.",
-  "minimal_discriminating_experiment": "one runtime read of the walk tick with a noweapon_thrw hero: 53 (unchanged) would refute HAD as the source, 48 (=65-17) would support it",
+  "minimal_discriminating_experiment": "CORRECTED by review-RE-C596-r1: the tb_go word is 85 (noweapon 82), so the conditional tb_go tick comparison is 68 vs 65 ms, and the measured walk entry (word 70) is 53. One runtime read with a noweapon hero: 53 would refute the tb_go link, 65 would support it; the earlier 48 was an arithmetic error.",
   "open": {"h2_equivalent": "the movement profile's +0x170/+0x16c identity with HAD body8/body9 is not established beyond equal values"}
 }

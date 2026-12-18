@@ -1,25 +1,27 @@
-# Autonomous RE global plan — 2026-12-18 · Iteration 2694
+# Autonomous RE global plan — 2026-12-18 · Iteration 2699
 
-**RE-C595 r2/G6 closed partial** at ten starts. [Review](reviews/review-RE-C595.md).
-A worn UID now resolves to candidate resource directories or a named refusal.
-The normalized join covers all 131 groups. One diadem removal changed one
-manifest entry. No active-profile selection, proven composite, Viewer save
-switch or new gameplay. Keep the existing hero.
+**RE-C596 r2/G6 — frame geometry, timing and overlap decisions.**
+[Interval review](reviews/review-RE-C596-r1.md): five starts retained,
+consumer acceptance still partial. The [C595 lookup](reviews/review-RE-C595.md)
+finds candidate directories, not an active profile. Identical HAD trailers
+do not establish direction. Timing values agree without a proven source.
+SEQ storage and overlap counts do not establish draw order or a tie-break.
+The port's stable feet-Y order is not a native finding. No new gameplay,
+wear composite or Viewer save switch. Keep the existing hero.
 
 ## Current strategy
 
-**RE-C596 r1/G6 — frame geometry, timing and overlap decisions.** Identify
-what the packaged data determine and where the actual movement or rendering
-consumer is required. Compare the seven HAD files (N07), trace timing to
-its producer (N14), then isolate pixel-changing ties and row/column
-differences (N03/N04 data only). A collision can discriminate orders, not
-choose one. Negative predecessors do not admit downstream work. Keep
-N12/N15 conditional, N16b behind N15 and N17 blocked. Use independent scene
-controls N18–N21 only when primary work is unavailable. Measure any extra
-render cost before adoption; no measured reason for an optimization cycle.
+Finish the missing N03 colour-reversal and N04 mixed-column controls where
+they can discriminate, not the completed counts. Prefer a newly supported
+hero consumer over reserve work. N12 requires the reader. N15 still needs
+order, base position and coordinate binding; N16b follows N15 and N17
+remains blocked. Negative predecessors never admit downstream work.
+Otherwise use READY N19 door graphics → N20 shadows → N21 NPC orientation
+and anchor. Check actual offline frame effects and label port conventions.
+Measure extra rendering cost before adoption; no measured optimization case.
 
-[Night queue](docs/NIGHT_QUEUE_2026-12-18.md), both baselines 2694, N=5,
-review by 2699, hard maximum ten starts. Same offline window 04:58:01 to
+[Night queue](docs/NIGHT_QUEUE_2026-12-18.md), baseline 2694, review baseline
+2699, N=5, review by 2704, hard maximum ten starts. Same offline window 04:58:01 to
 13:58:01 UTC on 2026-12-18, ending sooner on STOP or exhaustion. No clock
 reset across reviews or transitions. Zero game sessions and launches; no
 live, desktop, external, legacy or off-queue work; no push.

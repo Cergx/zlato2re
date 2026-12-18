@@ -19,7 +19,7 @@
     "confidence": "STRUCTURAL (one profile, one action, controlled against the retained cell)"
   },
   "conclusion": {
-    "fact": "the SEQ byte alone cannot order the layers: the 599-px armor/elbarms conflict has equal values, so a tie-break (insertion order under a stable sort, or an unstable sort) must exist. Whether the differing-value pairs are ordered by the value (higher = front) is not provable without a composed frame.",
+    "fact": "the SEQ byte alone cannot order the layers: the 599-px armor/elbarms conflict has equal values, and at every overlapping pixel of every pair the two layers' colours differ, so the order changes the image. CORRECTED by review-RE-C596-r1: the overlap does not PROVE that a tie-break mechanism exists - the order could come from something else entirely. Whether the differing-value pairs are ordered by the value (higher = front) is not provable without a composed frame.",
     "confidence": "bounded alternatives; draw order COND"
   },
   "bounded_alternatives": ["stable sort by SEQ with load-order tie-break", "insertion order only", "unstable sort (indistinguishable offline)"],

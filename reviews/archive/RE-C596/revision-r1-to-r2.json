@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C596",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2694,
+  "review_baseline": 2699,
+  "review_budget": 5,
+  "next_iteration": 2700,
+  "review_by_iteration": 2704,
+  "preserved_iterations": [
+    2695,
+    2696,
+    2697,
+    2698,
+    2699
+  ],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2695": "completed",
+    "2696": "completed",
+    "2697": "completed",
+    "2698": "completed",
+    "2699": "completed"
+  },
+  "review_path": "reviews/review-RE-C596-r1.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "deadline_utc": "2026-12-18T13:58:01Z",
+  "review_sha256": "84f0e189bad76a6913e253541ec891271fa34fc6b4b97e6755f6b6a22e282942",
+  "pre_revision_path": "reviews/transitions/RE-C596-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "bcbbdd08ea36df35e40511bec67a6d877045ff5d96af2a4b9ed25c848257082b",
+  "status": "superseded",
+  "superseded_review_baseline": 2694,
+  "superseded_review_budget": 5,
+  "iteration_range": [
+    2695,
+    2699
+  ],
+  "cycle_started_iteration_ids": [
+    2695,
+    2696,
+    2697,
+    2698,
+    2699
+  ],
+  "final_interval_iteration_ids": [
+    2695,
+    2696,
+    2697,
+    2698,
+    2699
+  ],
+  "remaining_ceiling_starts": 5,
+  "canonical_reports": [
+    {
+      "iteration": 2695,
+      "iteration_id": "Iteration2695",
+      "cycle_id": "RE-C596",
+      "outcome": "completed",
+      "body_sha256": "2367f253159108b3e6475351e1174c659d9720c5e9a3b752d4174ba290d38b6a"
+    },
+    {
+      "iteration": 2696,
+      "iteration_id": "Iteration2696",
+      "cycle_id": "RE-C596",
+      "outcome": "completed",
+      "body_sha256": "7b70b7d6a9a881eb11bb2b0a65dbe94e8feffe5f0055d64d46ed935d47df56bc"
+    },
+    {
+      "iteration": 2697,
+      "iteration_id": "Iteration2697",
+      "cycle_id": "RE-C596",
+      "outcome": "completed",
+      "body_sha256": "77a0fb0a88d700ec2036b975c93e7b75036f75b142b2ab0738f9feb1ef303381"
+    },
+    {
+      "iteration": 2698,
+      "iteration_id": "Iteration2698",
+      "cycle_id": "RE-C596",
+      "outcome": "completed",
+      "body_sha256": "9716d8e95e7786a23c5c4c3f690e87995769a24af8ad617b7f4bf1f63a5da86e"
+    },
+    {
+      "iteration": 2699,
+      "iteration_id": "Iteration2699",
+      "cycle_id": "RE-C596",
+      "outcome": "completed",
+      "body_sha256": "44332e5379a99dd6a5e7234cde7c3bc0e574b362da011bdc025f418cf5197918"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C596/task-plan-r1.md",
+      "sha256": "cedabeeb2da440205b0ef0bf31783b96f76c011c576cba642dcb5be0a6fbf4aa"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C596/iteration-reports-r1-to-r2.md",
+      "sha256": "fcd6a41db30c9db740682e0ab5ece0ce390c4ec769cdae7886c2fdb936bd7f87"
+    }
+  },
+  "outcome": "Data and limited negatives only. No consumer acceptance. Retire the 53/48 diagnostic and inferred tie-break. Finish discriminating controls before independent scene cards."
+}

@@ -15,7 +15,7 @@
     "confidence": "DIRECT (code)"
   },
   "method_1_import_census": {
-    "fact": "Client.dll imports no qsort or std::sort (180 imports censused by name); the native sort is inlined or hand-written, so no comparator is reachable through an import slot.",
+    "fact": "Client.dll imports no qsort or std::sort (180 imports censused by name). CORRECTED by review-RE-C596-r1: this does not establish that the native sort is inline - it may live in another module or use a non-CRT sort; only 'no comparator via a Client.dll import slot' is shown.",
     "confidence": "LIMITED NEGATIVE (an import census cannot see inlined sorts)"
   },
   "method_2_provenance_field_search": {

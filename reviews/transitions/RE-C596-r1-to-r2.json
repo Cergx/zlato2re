@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C596",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2694,
+  "review_baseline": 2699,
+  "review_budget": 5,
+  "next_iteration": 2700,
+  "review_by_iteration": 2704,
+  "preserved_iterations": [
+    2695,
+    2696,
+    2697,
+    2698,
+    2699
+  ],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2695": "completed",
+    "2696": "completed",
+    "2697": "completed",
+    "2698": "completed",
+    "2699": "completed"
+  },
+  "review_path": "reviews/review-RE-C596-r1.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "deadline_utc": "2026-12-18T13:58:01Z",
+  "review_sha256": "84f0e189bad76a6913e253541ec891271fa34fc6b4b97e6755f6b6a22e282942",
+  "pre_revision_path": "reviews/transitions/RE-C596-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "bcbbdd08ea36df35e40511bec67a6d877045ff5d96af2a4b9ed25c848257082b",
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C596-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "next_cycle": "RE-C596",
+  "disposition_path": "reviews/archive/RE-C596/revision-r1-to-r2.json",
+  "disposition_sha256": "c3da24b24ccb4c139cdf3a0b3940f7eeda8b68782c7601aef4a41ca224159dc9",
+  "next_plan_sha256": "4e2947e11cb542ac0dacd4af8c89fe28034b01ff94af47e20c2f51ccaf7571a7",
+  "global_plan_sha256": "848ef1ae0a60a7f6fb7e40ce9e462985840b1087ddf65cf1a6e0e9aa40784dc3",
+  "user_actions_sha256": "a23c61e6b6207bc1f267d1149d345d7b4d4d4c9cd2fa0cfd06a0e48613e98f25",
+  "reports_sha256": "e9c57fac1c5230c758a50349cad6bba3e5119e334077888eeec911a4a88bb60a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C596/task-plan-r1.md",
+      "sha256": "cedabeeb2da440205b0ef0bf31783b96f76c011c576cba642dcb5be0a6fbf4aa"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C596/iteration-reports-r1-to-r2.md",
+      "sha256": "fcd6a41db30c9db740682e0ab5ece0ce390c4ec769cdae7886c2fdb936bd7f87"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C596/revision-r1-to-r2.json",
+      "sha256": "c3da24b24ccb4c139cdf3a0b3940f7eeda8b68782c7601aef4a41ca224159dc9"
+    }
+  ],
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_alignment": "Keep Iteration 2699. Sole Current NEXT: RE-C596 r2/G6 offline night queue, cycle baseline 2694, review baseline 2699, N=5, 2700–2704 at most; missing N03 reversal and N04 mixed-column controls only, then N19 → N20 → N21. N12/N15 COND, N16b after N15, N17 blocked. No sort/tie-break proof or 53/48 diagnostic. Same 13:58:01Z cutoff, exhaustion or STOP. Zero sessions/launches."
+}
