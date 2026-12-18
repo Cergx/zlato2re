@@ -1130,10 +1130,20 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
             turned = capture('end turn')
             self.assertEqual(
                 check_bodies(turned, turn_step['camera'], 'end turn'), 2)
-            self.assertEqual(
-                bodies_now()[0]['ilon']['world_position'],
-                (turn_step['ilon'][0] * 12 + 6,
-                 turn_step['ilon'][1] * 9 + 4))
+            ilon_body = bodies_now()[0]['ilon']
+            walker = (ui().state['skirmish'].get('npc_movement')
+                      or {}).get('ilon')
+            # The body follows the EXECUTED walker position, not the cell
+            # centre: the walker stopped three pixels above the centre and
+            # the next redraw does not jump it.
+            self.assertTrue(ilon_body['walker_bound'])
+            self.assertEqual(tuple(ilon_body['world_position']),
+                             tuple(walker.float_world))
+            self.assertEqual(walker.stopped, 'in-range')
+            self.assertEqual((turn_step['ilon'][0] * 12 + 6,
+                              turn_step['ilon'][1] * 9 + 4),
+                             (882, 733))
+            self.assertEqual(tuple(walker.float_world), (882.0, 730.0))
             # the controls stay usable, and a window resize re-fits the
             # display without changing the composed source frame
             for widget in (training, end, attack):
@@ -2210,6 +2220,156 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertEqual(record['ap'], 30)
         self.assertGreaterEqual(len(record['samples']), 3)
         self.assertIsNotNone(record['first_step_ms'])
+
+    def test_training_npc_walk_steps_visibly_in_a_hidden_window(self):
+        # End turn with --training-npc-walk: Ilon's real approach is stepped
+        # by the viewer's scheduler and the installed PhotoImage shows him
+        # at several intermediate world positions; cancellation is checked
+        # on a second turn.
+        manifest = []
+        tick_costs = []
+
+        def driver(ctx):
+            import hashlib
+            import time
+            root = ctx['root']
+            training, end, _attack, ground = ctx['find'](root)
+            training.invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+
+            def pump():
+                deadline = time.perf_counter() + 0.016
+                while time.perf_counter() < deadline:
+                    root.update()
+                root.update()
+
+            def snap(tag, event):
+                image = ctx['last_image']()
+                sk = ui.state.get('skirmish')
+                walker = (sk or {}).get('npc_movement', {}).get('ilon')
+                view = widget_map_view(root, ui, ground)
+                entry = {'tag': tag, 'event': event,
+                         'time_ms': round(time.perf_counter() - t0, 1),
+                         'walker_float': list(walker.float_world)
+                         if walker else None,
+                         'walker_cell': list(walker.cell) if walker else None,
+                         'walker_ap': walker.ap if walker else None,
+                         'walker_stopped': walker.stopped if walker else None,
+                         'hero_cell': list(ui.movement.current_cell),
+                         'hero_ap': sk['state']['pools']['hero'][1]
+                         if sk else None,
+                         'hero_life': sk['state']['life']['hero']
+                         if sk else None,
+                         'round': sk['round'] if sk else None}
+                if walker is not None:
+                    point = view.world_to_widget(tuple(walker.float_world))
+                    rect = (int(point[0]) - 35, int(point[1]) - 95,
+                            int(point[0]) + 35, int(point[1]) + 5)
+                    crop = image.crop(rect)
+                    entry['body_rect'] = list(rect)
+                    entry['body_crop_sha256'] = hashlib.sha256(
+                        crop.tobytes()).hexdigest()
+                    name = 'npc-%02d-%s.png' % (len(manifest), tag)
+                    crop.save(str(out / name))
+                    entry['body_png'] = name
+                hero_point = view.world_to_widget(
+                    ui.movement.controlled.world_position)
+                hero_rect = (int(hero_point[0]) - 40, int(hero_point[1]) - 110,
+                             int(hero_point[0]) + 40, int(hero_point[1]) + 10)
+                entry['hero_crop_sha256'] = hashlib.sha256(
+                    image.crop(hero_rect).tobytes()).hexdigest()
+                entry['widget_sha256'] = hashlib.sha256(
+                    image.tobytes()).hexdigest()
+                manifest.append(entry)
+                return entry
+
+            t0 = time.perf_counter()
+            view = widget_map_view(root, ui, ground)
+            point = view.world_to_widget((834, 778))
+            ctx['click'](ground, int(round(point[0])), int(round(point[1])))
+            for _ in range(900):
+                pump()
+                if ui.state.get('walk_command') is None:
+                    break
+            self.assertIsNone(ui.state.get('walk_command'))
+            snap('before end turn', 'hero walked')
+            end.invoke()
+            self.assertIsNotNone(ui.state.get('npc_turn'))
+            seen = []
+            # Deterministic control: one explicit npc turn item per round,
+            # each one really repaints the widget (the real scheduler is
+            # measured separately below).
+            for _ in range(900):
+                root.update()
+                cost = None
+                if ui.state.get('npc_turn') is not None:
+                    # real-time cost of one step WITH its widget repaint
+                    # (no clock is frozen here; nothing heavy is done in it)
+                    began = time.perf_counter()
+                    ui.npc_turn_tick()
+                    cost = round((time.perf_counter() - began) * 1000.0, 2)
+                root.update()
+                if cost is not None:
+                    tick_costs.append(cost)
+                sk = ui.state.get('skirmish')
+                walker = (sk or {}).get('npc_movement', {}).get('ilon')
+                if walker is not None and walker.moving:
+                    value = tuple(walker.float_world)
+                    if value not in [s for s, _f in seen]:
+                        seen.append((value, snap('step %d' % len(seen),
+                                                 'walker step')))
+                if walker is not None and walker.stopped and not any(
+                        m['tag'] == 'stop before attack' for m in manifest):
+                    snap('stop before attack', 'walker stopped')
+                if ui.state.get('npc_turn') is None:
+                    break
+            snap('hero back', 'control returned')
+            self.assertEqual(tuple(ui.movement.current_cell), (69, 86))
+            # the hero's own crop never changes while Ilon walks
+            during = [m for m in manifest
+                      if m['event'] == 'walker step' and m['hero_crop_sha256']]
+            self.assertEqual(len({m['hero_crop_sha256'] for m in during}), 1)
+            # at least three distinct intermediate world positions, all
+            # strictly between the start and the stop, each with its own
+            # installed-image crop
+            middle = [m for m in during
+                      if 706 < m['walker_float'][1] < 730]
+            self.assertGreaterEqual(len({tuple(m['walker_float'])
+                                         for m in middle}), 3, middle)
+            self.assertGreaterEqual(len({m['body_crop_sha256']
+                                         for m in middle}), 3)
+            # a second turn cancelled mid-way leaves nothing running
+            end.invoke()
+            for _ in range(6):
+                pump()
+            training.invoke()  # OFF cancels
+            root.update()
+            self.assertIsNone(ui.state.get('npc_turn'))
+            self.assertFalse(ui.state['skirmish_training'])
+            for _ in range(10):
+                pump()
+            self.assertIsNone(ui.state.get('npc_turn'))
+
+        out = self.ARTIFACTS / 'npc-walk'
+        out.mkdir(parents=True, exist_ok=True)
+        self._hidden_run(1280, 720, driver,
+                         ['--training-wear', '--training-walk',
+                          '--training-npc-walk'])
+        import json
+        (out / 'manifest.json').write_text(
+            json.dumps(manifest, indent=1, ensure_ascii=False),
+            encoding='utf-8')
+        if tick_costs:
+            (out / 'realtime.json').write_text(json.dumps({
+                'step_cost_ms': tick_costs,
+                'steps': len(tick_costs),
+                'total_ms': round(sum(tick_costs), 2),
+                'max_ms': max(tick_costs),
+                'median_ms': sorted(tick_costs)[len(tick_costs) // 2],
+                'note': 'real monotonic time per npc turn item including '
+                        'the Tk widget repaint; the clock is not frozen',
+            }, indent=1, ensure_ascii=False), encoding='utf-8')
 
     def test_training_wallet_change_cancels_the_walk_in_a_hidden_window(self):
         # Preview wallet during a pending walk: the route is cancelled in the

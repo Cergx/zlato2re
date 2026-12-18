@@ -663,9 +663,26 @@ def _cycle_turns(sk) -> list:
     The hero's AP is restored only by begin_turn at the real turn
     start, never earlier. Shared by the explicit pass and by the
     automatic transition after AP exhaustion (exactly one call).
+    The synchronous consumer drains the resumable run to the end; the
+    Tk viewer steps the SAME run from its own movement tick.
+    """
+    return _drain_events(_cycle_turns_steps(sk))
+
+
+def _drain_events(run):
+    """Every logged event of a resumable turn run, in order."""
+    return [payload for kind, payload in run if kind == 'event']
+
+
+def _cycle_turns_steps(sk):
+    """The turn cycle as resumable items: ('event', e) / ('step', s).
+
+    One implementation for both consumers: the synchronous path drains
+    it, the stepped path advances it one item per tick. Only executed
+    steps are published - nothing is forecast or replayed, and every
+    model/AP update happens exactly where it did in the loop.
     """
     st = sk['state']
-    events = []
     order = sk['turn_order']
     idx = order.index(sk.get('current', 'hero'))
     while True:
@@ -685,10 +702,10 @@ def _cycle_turns(sk) -> list:
             continue
         sk['current'] = nxt
         tgt, _ = _ai_target(sk, nxt, 'ilon' if nxt == 'zem' else 'hero')
-        events += _ai_turn(sk, nxt, tgt)
+        for item in _ai_turn_steps(sk, nxt, tgt):
+            yield item
         if battle_over(st):
             break
-    return events
 
 
 def _ai_target(sk, actor, role_default):
@@ -816,6 +833,15 @@ def install_targeting(sk, actor, *, mode='synthetic', keys=None, relations=None,
 def _ai_turn(sk, actor, target) -> list:
     """One AI participant's turn through the resolver-shaped decision.
 
+The synchronous consumer drains the resumable run; the Tk viewer
+advances the SAME run one item per movement tick.
+    """
+    return _drain_events(_ai_turn_steps(sk, actor, target))
+
+
+def _ai_turn_steps(sk, actor, target):
+    """One AI participant's turn through the resolver-shaped decision.
+
     begin_turn restores the actor's turn AP. The turn is a decision
     loop, not one call: in the live-fields session one Ilon turn ran
     10 COMMITs and TWO executions (CALL_CALC at 1416 and 2295 ms,
@@ -840,6 +866,10 @@ def _ai_turn(sk, actor, target) -> list:
     no-route retries the picker's remaining candidates (native limit
     three) before the turn ends; missing map or path-length data never
     zeroes AP.
+    
+
+    Resumable items: ('event', e) for the log and ('step', s)
+    for one executed approach tick (real float, cell and AP).
     """
     st = sk['state']
     begin_turn(st, actor)
@@ -859,16 +889,15 @@ def _ai_turn(sk, actor, target) -> list:
     cost = (st.get('weapon_cost') or {}).get(actor)
     if cost is not None and cost < 1:
         cost = None  # a zero cost never ends the turn: treat as unknown
-    events = []
     while not battle_over(st):
         if not attack_pair_supported(actor, target):
             # No model for this pair (self, or no measured/inferred
             # entry): refuse explicitly before any AP, ammo or draw.
-            events.append(_refused_pair_event(sk, actor, target))
+            yield ('event', _refused_pair_event(sk, actor, target))
             break
         decision = _resolver_decision(sk, actor, target)
         if decision is not None:
-            events.append(decision)
+            yield ('event', decision)
             outcome = decision['outcome']
             if outcome == 'no-route':
                 retry = _retry_candidate(sk, actor, target)
@@ -894,9 +923,11 @@ def _ai_turn(sk, actor, target) -> list:
                 # the target cell instead of striking. Execute the bounded
                 # approach, then re-decide in the SAME turn (no second
                 # begin_turn) from the changed position/AP.
-                approach = _npc_approach(sk, actor, target)
-                events += approach
-                last = approach[-1]
+                last = None
+                for kind, payload in _npc_approach_steps(sk, actor, target):
+                    if kind == 'event':
+                        last = payload
+                    yield (kind, payload)
                 if not last.get('progress'):
                     break  # no tick published: never repeat the decision
                 if last.get('stopped') == 'tick-limit':
@@ -917,7 +948,8 @@ def _ai_turn(sk, actor, target) -> list:
             # resolver event above claims no execution.
         out = step_attack(st, actor, target, sk['rng'], sk['arm_rng'],
                           sk['round'])
-        events += out
+        for ev in out:
+            yield ('event', ev)
         if not out:
             break
         if out[0].get('refused') == 'no-ap':
@@ -942,7 +974,6 @@ def _ai_turn(sk, actor, target) -> list:
         walker.ap = pools[actor][1]
         if walker.moving:
             walker.stop('turn-end')
-    return events
 
 
 def _actor_view(world, positions, actor):
@@ -1009,6 +1040,19 @@ def _npc_approach(sk, actor, target) -> list:
     update is the executed tick result, never the forecast or the
     destination; 'ticks' counts this command while 'total_steps' counts
     the executor.
+    
+    """
+    return [payload for kind, payload in _npc_approach_steps(sk, actor, target)
+            if kind == 'event']
+
+
+def _npc_approach_steps(sk, actor, target):
+    """The bounded approach as resumable items.
+
+    Yields ('step', s) after every executed walker advance
+    (real float position, cell, AP and accumulator from the
+    walker itself) and finally one ('event', summary) with
+    the same fields the synchronous approach always returned.
     """
     from replay.ground_movement import ParticipantWalker
 
@@ -1026,19 +1070,23 @@ def _npc_approach(sk, actor, target) -> list:
     try:
         route = world.plan_approach_bounded(start, target_cell)
     except UnsupportedRoute as exc:
-        return [{**event, 'move': 'refused', 'refused': 'unsupported',
-                 'detail': str(exc)}]
+        yield ('event', {**event, 'move': 'refused',
+                         'refused': 'unsupported', 'detail': str(exc)})
+        return
     if route is None:
-        return [{**event, 'move': 'refused', 'refused': 'no-route'}]
+        yield ('event', {**event, 'move': 'refused', 'refused': 'no-route'})
+        return
     if pools[actor][1] <= 0:
         # A zero-AP actor never moves: the native AP-0 tick ends the turn.
-        return [{**event, 'move': 'refused', 'refused': 'no-ap'}]
+        yield ('event', {**event, 'move': 'refused', 'refused': 'no-ap'})
+        return
     walk_tick = config['walk_tick_ms']
     idle_tick = config.get('idle_tick_ms', walk_tick)
     if walk_tick <= 0 or idle_tick <= 0:
         # A non-positive interval never advances the tick clock: refuse
         # before any movement (no AP spend, no attack).
-        return [{**event, 'move': 'refused', 'refused': 'tick'}]
+        yield ('event', {**event, 'move': 'refused', 'refused': 'tick'})
+        return
     walkers = sk.setdefault('npc_movement', {})
     walker = walkers.get(actor)
     if walker is None or walker.cell != start:
@@ -1061,6 +1109,15 @@ def _npc_approach(sk, actor, target) -> list:
     while walker.moving and walker.command_steps < limit:
         now += walker.tick_ms + 1
         walker.advance(now)
+        yield ('step', {'actor': actor, 'round': sk['round'],
+                        'cell': tuple(walker.cell),
+                        'float': tuple(walker.float_world),
+                        'ap': walker.ap,
+                        'acc': walker.accumulator,
+                        'steps': walker.steps,
+                        'command_steps': walker.command_steps,
+                        'moving': walker.moving,
+                        'stopped': walker.stopped})
         if not walker.moving:
             break
         if weapon_range is not None and resolver_range_distance(
@@ -1076,7 +1133,7 @@ def _npc_approach(sk, actor, target) -> list:
     positions[actor] = tuple(walker.cell)
     pools[actor][1] = walker.ap
     ticks = walker.command_steps
-    return [{**event, 'move': 'executed' if ticks else 'stalled',
+    yield ('event', {**event, 'move': 'executed' if ticks else 'stalled',
              'to': tuple(walker.cell),
              'progress': ticks > 0,
              'cell_progress': tuple(walker.cell) != start,
@@ -1085,7 +1142,7 @@ def _npc_approach(sk, actor, target) -> list:
              'acc_before': acc_before,
              'ap_before': ap_before,
              'ap_after': walker.ap,
-             'acc_after': walker.accumulator, 'stopped': walker.stopped}]
+             'acc_after': walker.accumulator, 'stopped': walker.stopped})
 
 
 def _resolver_decision(sk, actor, target):

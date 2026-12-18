@@ -497,5 +497,115 @@ class TrainingWalkTest(unittest.TestCase):
                          tuple(self.movement.current_cell))
 
 
+    def test_end_turn_steps_ilon_visibly_when_enabled(self):
+        # Reference numbers are the walker's own output, verified once by
+        # hand (runs/npc-approach); the product is not told any of them.
+        from replay.ground_movement import ParticipantWalker
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.state['training_npc_walk'] = True
+        ui.toggle_training()
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        for k in range(65):
+            ui.walk_tick(1016 + 16 * k)
+        sk = ui.state['skirmish']
+        self.assertEqual(sk['state']['life']['hero'], 80)
+        self.assertEqual(sk['state']['pools']['hero'][1], 30)
+        steps = []
+        real = ParticipantWalker.advance
+
+        def recording(walker, now_ms):
+            was = walker.steps
+            out = real(walker, now_ms)
+            if walker.steps != was:
+                steps.append({'step': walker.steps,
+                              'float': tuple(walker.float_world),
+                              'cell': tuple(walker.cell),
+                              'ap': walker.ap,
+                              'acc': walker.accumulator})
+            return out
+        ParticipantWalker.advance = recording
+        self.addCleanup(setattr, ParticipantWalker, 'advance', real)
+        shown = []
+        ui.end_turn()
+        # End turn returned with the approach still running: nothing is
+        # computed to the end before the first redraw.
+        self.assertIsNotNone(ui.state.get('npc_turn'))
+        while ui.state.get('npc_turn') is not None:
+            ui.npc_turn_tick()
+            walker = (sk.get('npc_movement') or {}).get('ilon')
+            shown.append({
+                'float': tuple(walker.float_world) if walker else None,
+                'cell': tuple(walker.cell) if walker else None,
+                'ap': walker.ap if walker else None,
+                'hero_ap': sk['state']['pools']['hero'][1],
+                'hero_life': sk['state']['life']['hero'],
+                'ilon_ap': sk['state']['pools']['ilon'][1],
+                'label': ui.label.text,
+            })
+        # The walker's own step sequence (Y +2 per tick, cell at a
+        # segment step, one AP per accumulator wrap).
+        self.assertEqual([s['float'] for s in steps],
+                         [(882.0, float(708 + 2 * k)) for k in range(12)])
+        self.assertEqual([s['cell'] for s in steps],
+                         [(73, 78)] * 2 + [(73, 79)] * 4
+                         + [(73, 80)] * 5 + [(73, 81)])
+        self.assertEqual([s['ap'] for s in steps],
+                         [20, 20, 20, 19, 19, 19, 19, 18, 18, 18, 18, 17])
+        self.assertEqual([s['acc'] for s in steps],
+                         [2, 4, 6, 0] * 3)
+        # Visibility: at least three distinct intermediate world positions
+        # strictly between the start (882,706) and the stop (882,730), each
+        # one published to the widget before the next tick.
+        middle = sorted({s['float'] for s in shown
+                         if s['float'] and 706 < s['float'][1] < 730})
+        self.assertGreaterEqual(len(middle), 3, middle)
+        self.assertTrue(all(x == 882.0 for x, _y in middle))
+        # The arrival frame is shown before the first attack: the hero's
+        # LIFE is still 80 at the tick the walker stands at 730.
+        arrival = [i for i, s in enumerate(shown)
+                   if s['float'] == (882.0, 730.0)]
+        first_hit = [i for i, s in enumerate(shown) if s['hero_life'] < 80]
+        self.assertTrue(arrival and first_hit)
+        self.assertLess(arrival[0], first_hit[0])
+        # The hero's AP is not restored before control returns.
+        for entry in shown[:first_hit[0]]:
+            self.assertEqual(entry['hero_ap'], 30)
+        self.assertEqual(sk['state']['life']['hero'], 35)
+        self.assertEqual(sk['state']['pools']['hero'][1], 38)
+        self.assertEqual(sk['state']['pools']['ilon'][1], 0)
+        self.assertEqual(sk['round'], 2)
+        self.assertEqual(sk.get('current'), 'hero')
+
+
+    def test_cancelling_between_the_approach_and_the_attack_runs_no_attack(self):
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.state['training_npc_walk'] = True
+        ui.toggle_training()
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        for k in range(65):
+            ui.walk_tick(1016 + 16 * k)
+        sk = ui.state['skirmish']
+        ui.end_turn()
+        while True:
+            ui.npc_turn_tick()
+            walker = (sk.get('npc_movement') or {}).get('ilon')
+            if walker is not None and walker.stopped:
+                break
+        life = sk['state']['life']['hero']
+        self.assertEqual(sk['state']['pools']['ilon'][1], 17)
+        self.assertEqual(walker.stopped, 'in-range')
+        # OFF right after the last step, before the attack
+        ui.toggle_training()
+        self.assertIsNone(ui.state.get('npc_turn'))
+        self.assertFalse(ui.state['skirmish_training'])
+        self.assertIsNot(ui.state['skirmish'], sk)
+        for _ in range(50):
+            self.assertFalse(ui.npc_turn_tick())
+        self.assertEqual(sk['state']['life']['hero'], life)
+        self.assertEqual(sk['state']['pools']['ilon'][1], 17)
+
+
 if __name__ == '__main__':
     unittest.main()

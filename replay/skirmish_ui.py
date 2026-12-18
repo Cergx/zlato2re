@@ -129,6 +129,7 @@ class SkirmishUI:
         silently rolled back.
         """
         self._cancel_walk()
+        self._cancel_npc_turn()
         self.state['skirmish'] = None
         if reason is not None:
             self._show(reason)
@@ -143,6 +144,7 @@ class SkirmishUI:
         overwritten by an old snapshot.
         """
         self._cancel_walk()
+        self._cancel_npc_turn()
         snapshot = self.state.pop(_SNAPSHOT_KEY, None)
         self.state['skirmish_training'] = False
         self.state['training_wear_detail'] = None
@@ -161,6 +163,7 @@ class SkirmishUI:
         the old save and must never be laid over the new entries.
         """
         self._cancel_walk()
+        self._cancel_npc_turn()
         self.state.pop(_SNAPSHOT_KEY, None)
         self.state['skirmish_training'] = False
         self.state['skirmish'] = None
@@ -261,7 +264,32 @@ class SkirmishUI:
                 mv.cancel_route()
         return True
 
+    def npc_turn_pending(self):
+        return self.state.get('npc_turn') is not None
+
+    def _cancel_npc_turn(self):
+        """Drop the stepped NPC turn; the remaining attacks never run.
+
+        The generator is closed (GeneratorExit inside), so an iterator
+        cancelled between the last approach step and the attack can
+        never execute that attack. The object is marked cancelled, so a
+        late tick of it is a no-op. No event is transferred to the next
+        training or save.
+        """
+        turn = self.state.pop('npc_turn', None)
+        if turn is None:
+            return False
+        turn['cancelled'] = True
+        run = turn.get('run')
+        if run is not None:
+            run.close()
+        return True
+
     def _busy(self):
+        if self.npc_turn_pending():
+            self._show('Skirmish NPC turn in progress: wait for control '
+                       'to return to the hero')
+            return True
         if self.walk_pending():
             self._show('Skirmish move in progress: wait for the arrival '
                        'or turn Training off')
@@ -351,13 +379,61 @@ class SkirmishUI:
         self._guard('end_turn', self._end_turn)
 
     def _end_turn(self):
-        from combat_sim import skirmish_end_turn
+        from combat_sim import _cycle_turns_steps, skirmish_end_turn
+        from combat_sim import battle_over
         if self._busy():
             return
         sk = self.ensure()
         if sk is None:
             return
+        if (self.state.get('training_npc_walk') and self.training()
+                and not battle_over(sk['state'])):
+            # Same run as the synchronous pass, advanced one item per
+            # movement tick so every executed approach step is drawn.
+            self.state['npc_turn'] = {
+                'run': _cycle_turns_steps(sk), 'events': [],
+                'token': object(), 'actor': None}
+            self._show('NPC turn running: stepping the approach...')
+            self._refresh()
+            return
         self.finish(sk, skirmish_end_turn(sk))
+
+    def npc_turn_tick(self):
+        """Advance the stepped NPC turn by one resumable item.
+
+        The single consumer of the run the synchronous path drains: one
+        walker step (position/AP published from the walker itself) or one
+        logged event per call. The finish runs exactly once when the run
+        is exhausted, with the full event list in its order.
+        """
+        turn = self.state.get('npc_turn')
+        if turn is None or turn.get('cancelled'):
+            return False
+        sk = self.state.get('skirmish')
+        if sk is None or not self.training():
+            self._cancel_npc_turn()
+            return False
+        try:
+            kind, payload = next(turn['run'])
+        except StopIteration:
+            self.state['npc_turn'] = None
+            self.finish(sk, turn['events'])
+            return False
+        if kind == 'event':
+            turn['events'].append(payload)
+            if payload.get('src') and turn.get('actor') is None:
+                turn['actor'] = payload['src']
+        else:
+            actor = payload.get('actor')
+            pools = sk['state'].get('pools') or {}
+            if actor in pools and payload.get('ap') is not None:
+                pools[actor][1] = payload['ap']
+            turn['actor'] = actor or turn.get('actor')
+            self._show('NPC %s walking: %s AP %s' % (
+                actor, tuple(payload.get('cell') or ()),
+                payload.get('ap')))
+        self._refresh()
+        return True
 
     # -- readout -----------------------------------------------------
     def markers(self):

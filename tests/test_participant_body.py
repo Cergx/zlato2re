@@ -197,5 +197,37 @@ class ParticipantBodyTest(unittest.TestCase):
         self.assertNotIn('ilon', refusals)
 
 
+    def test_the_body_follows_the_executed_sub_cell_position(self):
+        from input_play import skirmish_participant_bodies
+        from ground_movement import ParticipantWalker
+
+        class Walker(object):
+            cell = (73, 81)
+            float_world = (882.0, 730.0)
+            moving = False
+            stopped = 'in-range'
+
+        sk = {'state': {'positions': {'hero': (69, 86), 'zem': (70, 81),
+                                      'ilon': (73, 81)}},
+              'npc_movement': {'ilon': Walker()}}
+        bodies, _refusals = skirmish_participant_bodies(
+            {'saved_children': self.children}, sk, self.persons, self.scripts)
+        # the walker stopped at y 730 while the cell centre is 733: the body
+        # keeps the executed position, no three-pixel jump on the redraw
+        self.assertEqual(bodies['ilon']['world_position'], (882.0, 730.0))
+        self.assertTrue(bodies['ilon']['walker_bound'])
+        self.assertEqual(bodies['zem']['world_position'], (70 * 12 + 6,
+                                                          81 * 9 + 4))
+        # the logical cell is unchanged
+        self.assertEqual(sk['state']['positions']['ilon'], (73, 81))
+        # a walker bound to another cell never moves this body
+        Walker.cell = (70, 81)
+        bodies, _refusals = skirmish_participant_bodies(
+            {'saved_children': self.children}, sk, self.persons, self.scripts)
+        self.assertEqual(bodies['ilon']['world_position'],
+                         (73 * 12 + 6, 81 * 9 + 4))
+        self.assertFalse(bodies['ilon']['walker_bound'])
+
+
 if __name__ == '__main__':
     unittest.main()

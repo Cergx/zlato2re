@@ -368,9 +368,11 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
             # Only the trained hero's presentation provides a support point;
             # the locomotion producer and every other sprite keep the default.
             player_anchor = presentation.anchor()
+    # The executed position is kept exact on the body record; the drawing
+    # boundary is the integer pixel grid.
     bodies = [{'_sprite': body['frame'], '_pixel_space': True,
-               'x': body['world_position'][0],
-               'y': body['world_position'][1]}
+               'x': int(round(body['world_position'][0])),
+               'y': int(round(body['world_position'][1]))}
               for body in participant_bodies]
     world = compose(scene, movement.controlled, sprite, scale=1,
                     extra_persons=bodies, player_anchor=player_anchor)
@@ -981,10 +983,24 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak):
             refusals[actor] = reason
             continue
         column, row = positions[actor]
+        world_position = (column * 12 + 6, row * 9 + 4)
+        walker = (sk.get('npc_movement') or {}).get(actor)
+        if (walker is not None
+                and tuple(walker.cell) == (column, row)
+                and walker.float_world is not None):
+            # The executed sub-cell position of THIS battle's walker: the
+            # body follows the real route and never jumps to the cell
+            # centre when the walk stops. A walker bound to another cell
+            # (a stale route from an earlier position) is ignored.
+            world_position = tuple(walker.float_world)
         bodies[actor] = {
             'actor': actor,
             'frame': body.frame,
-            'world_position': (column * 12 + 6, row * 9 + 4),
+            'world_position': world_position,
+            'walker_bound': walker is not None
+            and tuple(walker.cell) == (column, row),
+            'walker_moving': bool(walker.moving) if walker else False,
+            'walker_stopped': walker.stopped if walker else None,
             'anchor': body.anchor,
             'person_id': body.person_id,
             'res_name': body.res_name,
@@ -1195,7 +1211,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
          checkpoint_path=None, resume_checkpoint_path=None,
          resume_checkpoint_payload=None,
          native_snapshot_id=None, sdb_pak_path=None, explicit_save=None,
-         training_wear=False, training_walk=False):
+         training_wear=False, training_walk=False,
+         training_npc_walk=False):
     """Open the viewer; only the proven CScript slice is executable."""
     import tkinter
     from PIL import Image, ImageDraw, ImageTk
@@ -1597,6 +1614,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'placed_session': placed_session,
         'scene_changed': False, 'travel_status': None,
         'training_walk': bool(training_walk), 'walk_command': None,
+        'training_npc_walk': bool(training_npc_walk), 'npc_turn': None,
         'inventory_visible': False, 'inventory_panel': None,
         'inventory_items_pak': None,
         'inventory_inspection_binding': None,
@@ -6721,7 +6739,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['movement_after_id'] = None
             return
         now_ms = int(time.monotonic() * 1000)
-        if state.get('walk_command') is not None:
+        if state.get('npc_turn') is not None:
+            # The stepped NPC turn owns the tick: one resumable item per
+            # tick; the hero neither moves nor spends AP meanwhile.
+            changed = _skirmish_ui().npc_turn_tick()
+        elif state.get('walk_command') is not None:
             # The stepped training walk owns the executor for this tick:
             # exactly one advance per tick, through the command only.
             changed = _skirmish_ui().walk_tick(now_ms)
@@ -13018,6 +13040,10 @@ def main(argv=None):
              'the viewer tick by tick so the walk between the click and the '
              'arrival is drawn (default off: one synchronous move)')
     parser.add_argument(
+        '--training-npc-walk', action='store_true',
+        help='PORT_ONLY training: step the End turn NPC approach visibly '
+             '(requires --play rl_5 --training-wear --training-walk)')
+    parser.add_argument(
         '--save-file',
         help='load ONE exact save file read-only into the viewer state '
              '(no slot is browsed, overwritten or substituted; the same '
@@ -13052,6 +13078,13 @@ def main(argv=None):
         parser.error('--training-walk requires --training-wear')
     if args.training_walk and not (args.play and level.lower() == 'rl_5'):
         parser.error('--training-walk requires --play rl_5')
+    if args.training_npc_walk and not (args.training_wear
+                                      and args.training_walk):
+        parser.error('--training-npc-walk requires --training-wear '
+                     '--training-walk')
+    if args.training_npc_walk and not (args.play
+                                      and level.lower() == 'rl_5'):
+        parser.error('--training-npc-walk requires --play rl_5')
     explicit_save = None
     if args.save_file is not None:
         if not args.play:
@@ -13150,7 +13183,8 @@ def main(argv=None):
                  resume_checkpoint_payload=journey_payload,
                  explicit_save=explicit_save,
                  training_wear=args.training_wear,
-                 training_walk=args.training_walk)
+                 training_walk=args.training_walk,
+                 training_npc_walk=args.training_npc_walk)
         else:
             sdb = Pak(os.path.join(data, 'sdb.pak'))
             pages = _observed_kotar_pages(levels, sdb, level)
@@ -13164,7 +13198,8 @@ def main(argv=None):
                  native_snapshot_id=args.native_snapshot,
                  explicit_save=explicit_save,
                  training_wear=args.training_wear,
-                 training_walk=args.training_walk)
+                 training_walk=args.training_walk,
+                 training_npc_walk=args.training_npc_walk)
     elif args.smoke:
         pages = _observed_kotar_pages(
             levels, Pak(os.path.join(data, 'sdb.pak')), level)
