@@ -1,28 +1,25 @@
-# Autonomous RE global plan — 2026-12-18 · Iteration 2699
+# Autonomous RE global plan — 2026-12-18 · Iteration 2703
 
-**RE-C596 r2/G6 — frame geometry, timing and overlap decisions.**
-[Interval review](reviews/review-RE-C596-r1.md): five starts retained,
-consumer acceptance still partial. The [C595 lookup](reviews/review-RE-C595.md)
-finds candidate directories, not an active profile. Identical HAD trailers
-do not establish direction. Timing values agree without a proven source.
-SEQ storage and overlap counts do not establish draw order or a tie-break.
-The port's stable feet-Y order is not a native finding. No new gameplay,
-wear composite or Viewer save switch. Keep the existing hero.
+**RE-C596 r3/G6 — frame geometry, timing and overlap decisions.**
+[Interval review](reviews/review-RE-C596-r2.md): nine starts retained,
+partial consumer result. Overlap colours do not identify a winner.
+Door masks do not establish which picture is drawn. NPC PAD coordinates
+are not a demonstrated draw anchor. No gameplay, new composite or Viewer
+save switch. Keep the existing hero and [r1 limits](reviews/review-RE-C596-r1.md).
 
 ## Current strategy
 
-Finish the missing N03 colour-reversal and N04 mixed-column controls where
-they can discriminate, not the completed counts. Prefer a newly supported
-hero consumer over reserve work. N12 requires the reader. N15 still needs
-order, base position and coordinate binding; N16b follows N15 and N17
-remains blocked. Negative predecessors never admit downstream work.
-Otherwise use READY N19 door graphics → N20 shadows → N21 NPC orientation
-and anchor. Check actual offline frame effects and label port conventions.
-Measure extra rendering cost before adoption; no measured optimization case.
+Finish the actual **N20** comparison: two persons.pak families against
+their own animation grids and the port's ordinary vs pixel-space paths.
+Iteration 2702 sampled wear layers, not two people. Do not infer native
+placement from a palette or a procedural ellipse. No measured optimization
+case. N12 requires the N01 reader; N15 needs N03 order and ties, N04 body
+position and N08 registration. N16b follows N15; N17 remains blocked on
+N15 and N16a. Negative predecessors never admit downstream work.
 
 [Night queue](docs/NIGHT_QUEUE_2026-12-18.md), baseline 2694, review baseline
-2699, N=5, review by 2704, hard maximum ten starts. Same offline window 04:58:01 to
-13:58:01 UTC on 2026-12-18, ending sooner on STOP or exhaustion. No clock
+2703, N=1, review at 2704, hard maximum ten starts. Same offline window
+04:58:01 to 13:58:01 UTC on 2026-12-18, ending sooner on STOP or exhaustion. No clock
 reset across reviews or transitions. Zero game sessions and launches; no
 live, desktop, external, legacy or off-queue work; no push.
 

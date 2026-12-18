@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C596",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2694,
+  "review_baseline": 2703,
+  "review_budget": 1,
+  "next_iteration": 2704,
+  "review_by_iteration": 2704,
+  "preserved_iterations": [
+    2695,
+    2696,
+    2697,
+    2698,
+    2699,
+    2700,
+    2701,
+    2702,
+    2703
+  ],
+  "counted_iterations": 9,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2695": "completed",
+    "2696": "completed",
+    "2697": "completed",
+    "2698": "completed",
+    "2699": "completed",
+    "2700": "completed",
+    "2701": "completed",
+    "2702": "completed",
+    "2703": "completed"
+  },
+  "review_path": "reviews/review-RE-C596-r2.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "deadline_utc": "2026-12-18T13:58:01Z",
+  "review_sha256": "cd09b7acadea8a9e0f38cb34bf59b5f051e742e22249fb6b44e84459a21c430d",
+  "pre_revision_path": "reviews/transitions/RE-C596-r2-to-r3.pre-revision-ready.json",
+  "pre_revision_sha256": "c7c8f37f92a59d9dfce77d86d7587339273e16eb33cf44637075f027d9e0ecc9",
+  "status": "superseded",
+  "superseded_review_baseline": 2699,
+  "superseded_review_budget": 5,
+  "iteration_range": [
+    2695,
+    2703
+  ],
+  "cycle_started_iteration_ids": [
+    2695,
+    2696,
+    2697,
+    2698,
+    2699,
+    2700,
+    2701,
+    2702,
+    2703
+  ],
+  "final_interval_iteration_ids": [
+    2700,
+    2701,
+    2702,
+    2703
+  ],
+  "remaining_ceiling_starts": 1,
+  "canonical_reports": [
+    {
+      "iteration": 2695,
+      "iteration_id": "Iteration2695",
+      "cycle_id": "RE-C596",
+      "outcome": "completed",
+      "body_sha256": "2367f253159108b3e6475351e1174c659d9720c5e9a3b752d4174ba290d38b6a"
+    },
+    {
+      "iteration": 2696,
+      "iteration_id": "Iteration2696",
+      "cycle_id": "RE-C596",
+      "outcome": "completed",
+      "body_sha256": "7b70b7d6a9a881eb11bb2b0a65dbe94e8feffe5f0055d64d46ed935d47df56bc"
+    },
+    {
+      "iteration": 2697,
+      "iteration_id": "Iteration2697",
+      "cycle_id": "RE-C596",
+      "outcome": "completed",
+      "body_sha256": "77a0fb0a88d700ec2036b975c93e7b75036f75b142b2ab0738f9feb1ef303381"
+    },
+    {
+      "iteration": 2698,
+      "iteration_id": "Iteration2698",
+      "cycle_id": "RE-C596",
+      "outcome": "completed",
+      "body_sha256": "9716d8e95e7786a23c5c4c3f690e87995769a24af8ad617b7f4bf1f63a5da86e"
+    },
+    {
+      "iteration": 2699,
+      "iteration_id": "Iteration2699",
+      "cycle_id": "RE-C596",
+      "outcome": "completed",
+      "body_sha256": "44332e5379a99dd6a5e7234cde7c3bc0e574b362da011bdc025f418cf5197918"
+    },
+    {
+      "iteration": 2700,
+      "iteration_id": "Iteration2700",
+      "cycle_id": "RE-C596",
+      "outcome": "completed",
+      "body_sha256": "6c76a8fa22c95d5a272f2ca60888a258969c457b7904d17cb45bd2d98310f276"
+    },
+    {
+      "iteration": 2701,
+      "iteration_id": "Iteration2701",
+      "cycle_id": "RE-C596",
+      "outcome": "completed",
+      "body_sha256": "a51795312c8cf6b722f39b633a99ac2125df3fc95ac58c92199f1041ba0dc0b9"
+    },
+    {
+      "iteration": 2702,
+      "iteration_id": "Iteration2702",
+      "cycle_id": "RE-C596",
+      "outcome": "completed",
+      "body_sha256": "6745247d8033df01f7c33d0cc7ae33cc5480596a63514ccc969863f95b468412"
+    },
+    {
+      "iteration": 2703,
+      "iteration_id": "Iteration2703",
+      "cycle_id": "RE-C596",
+      "outcome": "completed",
+      "body_sha256": "d9f34617977c1c3d4113bc435d32bee524e33a6e9929dbcff1e9cf92e87ba2b9"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C596/task-plan-r2.md",
+      "sha256": "4e2947e11cb542ac0dacd4af8c89fe28034b01ff94af47e20c2f51ccaf7571a7"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C596/iteration-reports-r2-to-r3.md",
+      "sha256": "3a3a9937f4264b77e82074020103ce613cf74d1860dd3080cbfc84bdac3a1e68"
+    }
+  },
+  "outcome": "Partial. Candidate overlap differences, model door masks, wear shadow samples and NPC PAD fields. N20 still needs two persons.pak families; no native placement, wear composite or gameplay accepted."
+}

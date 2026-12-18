@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C596",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2694,
+  "review_baseline": 2703,
+  "review_budget": 1,
+  "next_iteration": 2704,
+  "review_by_iteration": 2704,
+  "preserved_iterations": [
+    2695,
+    2696,
+    2697,
+    2698,
+    2699,
+    2700,
+    2701,
+    2702,
+    2703
+  ],
+  "counted_iterations": 9,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2695": "completed",
+    "2696": "completed",
+    "2697": "completed",
+    "2698": "completed",
+    "2699": "completed",
+    "2700": "completed",
+    "2701": "completed",
+    "2702": "completed",
+    "2703": "completed"
+  },
+  "review_path": "reviews/review-RE-C596-r2.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "deadline_utc": "2026-12-18T13:58:01Z",
+  "review_sha256": "cd09b7acadea8a9e0f38cb34bf59b5f051e742e22249fb6b44e84459a21c430d",
+  "pre_revision_path": "reviews/transitions/RE-C596-r2-to-r3.pre-revision-ready.json",
+  "pre_revision_sha256": "c7c8f37f92a59d9dfce77d86d7587339273e16eb33cf44637075f027d9e0ecc9",
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C596-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "next_cycle": "RE-C596",
+  "disposition_path": "reviews/archive/RE-C596/revision-r2-to-r3.json",
+  "disposition_sha256": "36458fff652bfa1d56dc23a0592e1db8dc02752be72bbae6a99f31f460fa4a06",
+  "next_plan_sha256": "7f932d673affa4695963f00bb9c824f6cee2bce2825ecdcc3df4b820b625cd3c",
+  "global_plan_sha256": "2927a54986f3172d68ea27ab4b776d3fc9b991f2a696148ea6bc709514a616ae",
+  "user_actions_sha256": "122b7925d0319d88ae2c354bdba17bfc71c211e7c1c0a42f2b098ee7d113fdda",
+  "reports_sha256": "1a46265b082f11c6af5ea5043cafda2fe5c53da9449aba4d8ebeae02aa44c8fb",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C596/task-plan-r2.md",
+      "sha256": "4e2947e11cb542ac0dacd4af8c89fe28034b01ff94af47e20c2f51ccaf7571a7"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C596/iteration-reports-r2-to-r3.md",
+      "sha256": "3a3a9937f4264b77e82074020103ce613cf74d1860dd3080cbfc84bdac3a1e68"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C596/revision-r2-to-r3.json",
+      "sha256": "36458fff652bfa1d56dc23a0592e1db8dc02752be72bbae6a99f31f460fa4a06"
+    }
+  ],
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_alignment": "Keep Iteration 2703. Sole Current NEXT: RE-C596 r3/G6 offline night queue, cycle baseline 2694, nine starts retained, review baseline 2703, N=1, only 2704: N20 persons.pak two-person shadow controls and ordinary vs pixel-space composition. 2702 was wear-only. Apply review qualifications. No negative unlocks a dependency. Zero launches; same 13:58:01Z deadline, exhaustion or STOP. Mandatory close review at ten."
+}

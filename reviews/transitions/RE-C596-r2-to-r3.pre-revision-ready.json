@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C596",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2694,
+  "review_baseline": 2703,
+  "review_budget": 1,
+  "next_iteration": 2704,
+  "review_by_iteration": 2704,
+  "preserved_iterations": [
+    2695,
+    2696,
+    2697,
+    2698,
+    2699,
+    2700,
+    2701,
+    2702,
+    2703
+  ],
+  "counted_iterations": 9,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2695": "completed",
+    "2696": "completed",
+    "2697": "completed",
+    "2698": "completed",
+    "2699": "completed",
+    "2700": "completed",
+    "2701": "completed",
+    "2702": "completed",
+    "2703": "completed"
+  },
+  "review_path": "reviews/review-RE-C596-r2.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "deadline_utc": "2026-12-18T13:58:01Z",
+  "review_sha256": "cd09b7acadea8a9e0f38cb34bf59b5f051e742e22249fb6b44e84459a21c430d",
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "4e2947e11cb542ac0dacd4af8c89fe28034b01ff94af47e20c2f51ccaf7571a7",
+    "AUTONOMOUS_RE_REPORTS.md": "3a3a9937f4264b77e82074020103ce613cf74d1860dd3080cbfc84bdac3a1e68",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "848ef1ae0a60a7f6fb7e40ce9e462985840b1087ddf65cf1a6e0e9aa40784dc3",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "a23c61e6b6207bc1f267d1149d345d7b4d4d4c9cd2fa0cfd06a0e48613e98f25"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C596/task-plan-r2.md",
+    "reports": "reviews/archive/RE-C596/iteration-reports-r2-to-r3.md"
+  },
+  "helper_decision": "review_pending",
+  "review_trigger": "Early exhaustion review after four starts: N20 used wear instead of persons. One informative control remains within the original ceiling.",
+  "session_path": "runs/night-2026-12-18/session.json"
+}
