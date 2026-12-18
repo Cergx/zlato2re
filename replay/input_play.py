@@ -1189,7 +1189,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
          levels_pak=None, scripts_pak=None, persons_pak=None, sdb_pak=None,
          checkpoint_path=None, resume_checkpoint_path=None,
          resume_checkpoint_payload=None,
-         native_snapshot_id=None, sdb_pak_path=None, explicit_save=None):
+         native_snapshot_id=None, sdb_pak_path=None, explicit_save=None,
+         training_wear=False):
     """Open the viewer; only the proven CScript slice is executable."""
     import tkinter
     from PIL import Image, ImageDraw, ImageTk
@@ -3328,6 +3329,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             draw.line((dx, dy - 4, dx, dy + 4), fill=(255, 220, 0))
         return img
 
+    def training_wear_frame_for_state():
+        """The static wear frame while Training is active, else None.
+
+        Only the DRAWN frame is substituted: the locomotion producer keeps
+        running, so its state, timers and RNG are untouched, and the player
+        is still composed once (no second hero over Siger). The assembled
+        pose is the base descriptor rectangle, so the existing feet anchor
+        (bottom centre) stays the explicit PORT_ONLY support convention -
+        the original frame's exact support is not established. A refusal
+        keeps the previous appearance and only adds a reason to the
+        details; it never blocks the training.
+        """
+        from training_wear import training_wear_presentation
+        frame, detail = training_wear_presentation(
+            training_wear, bool(state.get('skirmish_training')),
+            state.get('saved_save_sha256'), state.get('saved_worn'))
+        state['training_wear_detail'] = detail
+        return frame
+
     def compose_world_view():
         if movement is not None:
             sk = state.get('skirmish')
@@ -3343,9 +3363,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 # while a battle is displayed, its participants own the map
                 # (one marker per actor, no doubled labels).
                 markers.insert(0, state['zemfira_target'])
+            presentation = training_wear_frame_for_state() \
+                or entity_presentation
             return compose_movement_view(
                 scene, movement, sprite, scale,
-                presentation=entity_presentation,
+                presentation=presentation,
                 target_markers=tuple(markers),
                 participant_bodies=tuple(bodies.values()),
                 debug=state['debug_layer'])
@@ -12912,6 +12934,11 @@ def main(argv=None):
         help='admit a labelled captured RL_5 command-time occupancy snapshot '
              '(default: the retained movement759 distinct snapshot)')
     parser.add_argument(
+        '--training-wear', action='store_true',
+        help='RL_5 training only: draw the verified wear.pak static pose of '
+             'the equipped hero instead of the controlled actor while the '
+             'skirmish Training is active (default off)')
+    parser.add_argument(
         '--save-file',
         help='load ONE exact save file read-only into the viewer state '
              '(no slot is browsed, overwritten or substituted; the same '
@@ -12940,6 +12967,8 @@ def main(argv=None):
     if args.native_snapshot is not None:
         if not args.play or level.lower() != 'rl_5':
             parser.error('--native-snapshot requires --play rl_5')
+    if args.training_wear and not (args.play and level.lower() == 'rl_5'):
+        parser.error('--training-wear requires --play rl_5')
     explicit_save = None
     if args.save_file is not None:
         if not args.play:
@@ -13036,7 +13065,8 @@ def main(argv=None):
                  checkpoint_path=args.checkpoint_path,
                  resume_checkpoint_path=args.resume_checkpoint,
                  resume_checkpoint_payload=journey_payload,
-                 explicit_save=explicit_save)
+                 explicit_save=explicit_save,
+                 training_wear=args.training_wear)
         else:
             sdb = Pak(os.path.join(data, 'sdb.pak'))
             pages = _observed_kotar_pages(levels, sdb, level)
@@ -13048,7 +13078,8 @@ def main(argv=None):
                  resume_checkpoint_path=args.resume_checkpoint,
                  resume_checkpoint_payload=journey_payload,
                  native_snapshot_id=args.native_snapshot,
-                 explicit_save=explicit_save)
+                 explicit_save=explicit_save,
+                 training_wear=args.training_wear)
     elif args.smoke:
         pages = _observed_kotar_pages(
             levels, Pak(os.path.join(data, 'sdb.pak')), level)

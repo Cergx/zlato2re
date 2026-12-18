@@ -80,14 +80,21 @@ class SkirmishUI:
     def _show(self, text):
         # The first line is the compact status; the resolver report below
         # it goes to the scrollable details label when the Viewer has one.
+        # The training wear detail (active appearance, source, static pose,
+        # conditional profile, RGB565, conditional support - or the refusal
+        # reason) rides with the details; it never changes the main line.
         main, _, report = text.partition('\n')
+        wear = self.state.get('training_wear_detail')
+        if wear:
+            report = (report + '\n' if report else '') + wear
+        display = main + (('\n' + report) if report else '')
         report_label = self.state.get('skirmish_report_label')
         if self.label is not None:
             self.label.configure(text=main)
         if report_label is not None:
             report_label.configure(text=report)
         elif self.label is not None and report:
-            self.label.configure(text=text)
+            self.label.configure(text=display)
 
     def _button(self, text):
         if self.training_button is not None:
@@ -136,6 +143,7 @@ class SkirmishUI:
         """
         snapshot = self.state.pop(_SNAPSHOT_KEY, None)
         self.state['skirmish_training'] = False
+        self.state['training_wear_detail'] = None
         self._button('Training skirmish: off')
         if snapshot is not None:
             _restore_training_snapshot(self.state, self.movement, snapshot)
@@ -153,6 +161,7 @@ class SkirmishUI:
         self.state.pop(_SNAPSHOT_KEY, None)
         self.state['skirmish_training'] = False
         self.state['skirmish'] = None
+        self.state['training_wear_detail'] = None
         self._button('Training skirmish: off')
         if reason is not None:
             self._show(reason)
@@ -217,11 +226,13 @@ class SkirmishUI:
         from input_play import SKIRMISH_TRAINING
         self._button('Training skirmish: ON (PORT_ONLY)')
         positions = sk['state'].get('positions') or {}
+        # Refresh first so a composition-side detail (the training wear
+        # status) is current when the ON status is written.
+        self._refresh()
         self._show('%s: %s; end turn runs the NPC approach.'
                    % (SKIRMISH_TRAINING['label'],
                       ', '.join('%s %s' % (name, tuple(cell))
                                 for name, cell in sorted(positions.items()))))
-        self._refresh()
         return True
 
     # -- callbacks ---------------------------------------------------

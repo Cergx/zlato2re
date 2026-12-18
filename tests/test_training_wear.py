@@ -1,0 +1,419 @@
+"""Training wear: the adapter, its gates, the composition and the decision.
+
+The adapter is exercised on the verified fixture save and the real wear.pak;
+the composition uses the real RL_5 scene/movement/presentation builders the
+Viewer uses (no second Tk window is opened here).
+"""
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
+    if entry not in sys.path:
+        sys.path.insert(0, entry)
+
+FIXTURES = HERE / 'fixtures' / 'skirmish'
+RL5_SAVE = FIXTURES / 'rl5-viewer-slot1.sav'
+RL5_SHA = 'a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c'
+OTHER_SHA = '52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b'
+REFERENCE_FRAME = ROOT / 'runs' / 'wear-static-20261218' / 'cell-r1-c1.png'
+
+
+def resources_available():
+    try:
+        from host_data import pak_data_dir
+        pak_data_dir()
+    except Exception:
+        return False
+    return RL5_SAVE.exists()
+
+
+def saved_state():
+    from input_play import read_save_state
+    return read_save_state(RL5_SAVE)
+
+
+@unittest.skipUnless(resources_available(), 'local wear resources absent')
+class TrainingWearAdapterTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import training_wear
+        from item_labels import load_item_labels
+        from wear_resource import resource_directories
+        from wear_slots import load_wear_slots
+        cls.tw = training_wear
+        cls.saved = saved_state()
+        cls.wear = training_wear.wear_pak()
+        cls.entries = training_wear.worn_layer_set(
+            cls.saved['saved_worn'], load_item_labels(), load_wear_slots(),
+            resource_directories(cls.wear))
+
+    def test_pose_geometry_and_pixel_count(self):
+        assembly, base_rect, bbox = self.tw.assemble_pose(
+            self.wear, worn_entries=self.entries)
+        self.assertEqual(assembly.status, 'EXACT')
+        self.assertEqual(assembly.orders, 8)
+        self.assertEqual(assembly.canvas, (211, 233))
+        self.assertEqual(base_rect, (157, 131, 54, 102))
+        self.assertEqual(bbox, (167, 146, 207, 227))
+        self.assertEqual(len(assembly.colours), 1454)
+        # right/bottom edges are exclusive
+        for (x, y) in assembly.colours:
+            self.assertTrue(157 <= x < 157 + 54 and 131 <= y < 131 + 102)
+        resolved = self.tw.training_wear_frame(
+            self.saved['saved_save_sha256'], self.saved['saved_worn'])
+        sprite = np.asarray(resolved['sprite'])
+        self.assertEqual(resolved['sprite'].size, (54, 102))
+        self.assertEqual(int((sprite[..., 3] > 0).sum()), 1454)
+
+    def test_admissible_orders_match_the_pixel_reference(self):
+        # Reference: independent brute force over the two saved frames
+        # (the diagnostic tool's own enumeration), not this module.
+        import wear_static_report as report
+        data = report.load_conditional_set()
+        from PIL import Image
+        import os
+        exact = []
+        for name, pose in report.FRAMES:
+            screen = np.asarray(Image.open(os.path.join(
+                report.ROOT, 'runs', 'movement-slot1-timing', 'screenshots',
+                name)).convert('RGB')).astype(int)
+            placed = report.cell_layers(data['descriptors'], *pose)
+            found, _errors, _pixels = report.brute_exact_orders(
+                placed, data['origin'], screen)
+            exact.append(set(tuple(o) for o in found))
+        reference = set.intersection(*exact)
+        mine = set(self.tw.admissible_orders(
+            ['base', 'armor', 'elbarms', 'helmet', 'weapon']))
+        self.assertEqual(mine, reference)
+        self.assertEqual(len(reference), 8)
+
+    def test_sprite_matches_the_established_reference_frame(self):
+        if not REFERENCE_FRAME.exists():
+            self.skipTest('reference frame from the previous report is absent')
+        from PIL import Image
+        resolved = self.tw.training_wear_frame(
+            self.saved['saved_save_sha256'], self.saved['saved_worn'])
+        reference = np.asarray(Image.open(REFERENCE_FRAME).convert('RGBA'))
+        bx, by, bw, bh = resolved['base_rect']
+        np.testing.assert_array_equal(
+            np.asarray(resolved['sprite']),
+            reference[by:by + bh, bx:bx + bw])
+
+    def test_activation_gate(self):
+        sha = self.saved['saved_save_sha256']
+        worn = self.saved['saved_worn']
+        self.assertEqual(self.tw.training_wear_presentation(
+            False, True, sha, worn), (None, None))
+        self.assertEqual(self.tw.training_wear_presentation(
+            True, False, sha, worn), (None, None))
+        frame, detail = self.tw.training_wear_presentation(
+            True, True, sha, worn)
+        self.assertIsNotNone(frame)
+        self.assertIn('Training wear ON', detail)
+        for needle in ('xbows_guns/rt_stay r1c1', 'CANDIDATE', 'RGB565',
+                       'bottom-centre'):
+            self.assertIn(needle, detail)
+        refusal, detail = self.tw.training_wear_presentation(
+            True, True, OTHER_SHA, worn)
+        self.assertIsNone(refusal)
+        self.assertIn('previous appearance kept', detail)
+        self.assertIn('not the verified', detail)
+
+    def test_worn_set_gate_under_the_same_sha(self):
+        sha = self.saved['saved_save_sha256']
+        worn = self.saved['saved_worn']
+        class _Record(object):
+            def __init__(self, uid):
+                self.item_reference = uid
+                self.kind = 0
+        duplicated = list(worn) + [_Record(worn[0].item_reference)]
+        frame, detail = self.tw.training_wear_presentation(
+            True, True, sha, duplicated)
+        self.assertIsNone(frame)
+        self.assertIn('worn set differs', detail)
+
+    def test_cache_identity_and_invalidation(self):
+        sha = self.saved['saved_save_sha256']
+        worn = self.saved['saved_worn']
+        first = self.tw.training_wear_frame(sha, worn)
+        second = self.tw.training_wear_frame(sha, worn)
+        self.assertIs(first, second)
+        other = self.tw.training_wear_frame(OTHER_SHA, worn)
+        self.assertIsNot(first, other)
+        self.assertIsNone(other['sprite'])
+
+    def test_ambiguous_assembly_is_refused_before_a_frame(self):
+        assembly, base_rect, bbox = self.tw.assemble_pose(
+            self.wear, cell=(4, 3), worn_entries=self.entries)
+        self.assertEqual(assembly.status, 'AMBIGUOUS')
+        self.assertEqual(len(assembly.ambiguous), 1)
+        # frame() keeps its diagnostic meaning: disputed pixel skipped.
+        frame = np.asarray(assembly.frame())
+        self.assertEqual(int((frame[..., 3] > 0).sum()), 1621)
+        self.assertEqual(len(assembly.colours), 1621)
+        disputed = tuple(assembly.ambiguous[0]['canvas'])
+        self.assertEqual(int(frame[disputed[1], disputed[0], 3]), 0)
+        from unittest import mock
+        with mock.patch.object(self.tw, 'assemble_pose',
+                               return_value=(assembly, base_rect, bbox)):
+            result = self.tw._resolve(self.saved['saved_save_sha256'],
+                                      self.saved['saved_worn'])
+        self.assertIsNone(result['sprite'])
+        self.assertIn('ambiguous', result['details'])
+
+    def test_known_refusals(self):
+        from wear_static import WearStaticError
+        with self.assertRaises(WearStaticError) as caught:
+            self.tw.assemble_pose(self.wear, cell=(9, 9),
+                                  worn_entries=self.entries)
+        self.assertEqual(caught.exception.reason, 'cell index out of range')
+        with self.assertRaises(WearStaticError) as caught:
+            self.tw.layer_kind_for_group({}, 'Nowhere')
+        self.assertEqual(caught.exception.reason, 'missing resource')
+        with self.assertRaises(WearStaticError) as caught:
+            self.tw._tiling(_Sheet(5, 5), 2, 1, 'x')
+        self.assertEqual(caught.exception.reason, 'sheet does not tile')
+        with self.assertRaises(WearStaticError) as caught:
+            self.tw._record_block([], 1, 'x')
+        self.assertEqual(caught.exception.reason, 'missing record')
+
+
+class _Sheet(object):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+
+class _Sentinel(object):
+    """Presentation stand-in drawing one unmistakable opaque frame."""
+
+    def __init__(self, size):
+        self.size = size
+        self.calls = 0
+
+    def frame(self):
+        self.calls += 1
+        from PIL import Image
+        return Image.new('RGBA', self.size, (255, 0, 255, 255))
+
+
+@unittest.skipUnless(resources_available(), 'local wear resources absent')
+class TrainingWearCompositionTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.saved = saved_state()
+        cls.resolved = None
+
+    def _world(self):
+        from host_data import pak_data_dir
+        from pak_reader import Pak
+        from scene_render import load_scene
+        import input_play
+        if getattr(self, '_cached', None) is not None:
+            return self._cached
+        data = pak_data_dir()
+        import os
+        levels = Pak(os.path.join(data, 'levels.pak'))
+        scripts = Pak(os.path.join(data, 'scripts.pak'))
+        persons = Pak(os.path.join(data, 'persons.pak'))
+        scene = load_scene(levels, 'rl_5', levels, scripts_pak=scripts,
+                           persons_pak=persons)
+        movement = input_play._new_rl5_movement(None)
+        presentation = input_play._prepare_rl5_entity_presentation(
+            input_play.CONTROLLED_ACTOR_BINDING, persons, scripts, movement)
+        self._cached = (scene, movement, presentation)
+        return self._cached
+
+    def _compose(self, presentation, bodies=()):
+        from input_play import compose_movement_view
+        scene, movement, _ = self._world()
+        return compose_movement_view(
+            scene, movement, None, 1, presentation=presentation,
+            participant_bodies=bodies, debug=False), movement
+
+    def _wear_sprite(self):
+        import training_wear
+        return training_wear.training_wear_frame(
+            self.saved['saved_save_sha256'],
+            self.saved['saved_worn'])['sprite']
+
+    def test_no_second_hero_and_no_previous_silhouette(self):
+        from training_wear import StaticFrame
+        _scene, movement, presentation = self._world()
+        sentinel = _Sentinel(presentation.frame().size)
+        before, _m = self._compose(sentinel)
+        self.assertEqual(sentinel.calls, 1)
+        magenta = (np.asarray(before).astype(int) == [255, 0, 255]).all(-1)
+        self.assertTrue(magenta.any())
+        after, _m = self._compose(StaticFrame(self._wear_sprite()))
+        magenta_after = (np.asarray(after).astype(int) == [255, 0, 255]).all(-1)
+        self.assertFalse(magenta_after.any())
+        self.assertNotEqual(np.asarray(before).tobytes(),
+                            np.asarray(after).tobytes())
+
+    def test_sprite_placed_at_the_base_rect_feet_anchor(self):
+        from training_wear import StaticFrame
+        sprite = np.asarray(self._wear_sprite())
+        image, movement = self._compose(StaticFrame(self._wear_sprite()))
+        frame = np.asarray(image).astype(int)
+        x, y = movement.controlled.x, movement.controlled.y
+        camera = tuple(movement.camera)
+        left, top = x - sprite.shape[1] // 2 - camera[0], y - sprite.shape[0] - camera[1]
+        for sy, sx in zip(*np.nonzero(sprite[..., 3] > 0)):
+            self.assertEqual(tuple(frame[top + sy, left + sx]),
+                             tuple(int(v) for v in sprite[sy, sx, :3]))
+        self.assertEqual((movement.controlled.x, movement.controlled.y),
+                         (x, y))
+
+    def test_shared_world_y_order_with_a_participant_body(self):
+        from PIL import Image
+        from training_wear import StaticFrame
+        sprite = np.asarray(self._wear_sprite())
+        _scene, movement, _presentation = self._world()
+        x, y = movement.controlled.x, movement.controlled.y
+        green = Image.new('RGBA', (10, 10), (0, 255, 0, 255))
+        opaque = np.nonzero(sprite[..., 3] > 0)
+        probe = (int(opaque[1][-1]), int(opaque[0][-1]))   # lowest row pixel
+        for feet, expect_green in ((y + 10, True), (y - 40, False)):
+            image, _m = self._compose(
+                StaticFrame(self._wear_sprite()),
+                bodies=[{'frame': green, 'world_position': (x + probe[0] - 27, feet)}])
+            frame = np.asarray(image).astype(int)
+            camera = tuple(movement.camera)
+            fx = x + probe[0] - 27 - 5 - camera[0]
+            fy = feet - 10 - camera[1]
+            pixel = tuple(frame[fy + 5, fx + 5])
+            self.assertEqual(pixel == (0, 255, 0), expect_green,
+                             (feet, pixel))
+
+
+class _Label(object):
+    def __init__(self):
+        self.texts = []
+
+    def configure(self, **kwargs):
+        self.texts.append(kwargs.get('text'))
+
+    @property
+    def text(self):
+        return self.texts[-1] if self.texts else ''
+
+
+class _Button(_Label):
+    pass
+
+
+@unittest.skipUnless(resources_available(), 'local wear resources absent')
+class TrainingLifecycleTest(unittest.TestCase):
+    def _ui(self, enabled):
+        from ground_movement import GroundMovement
+        from skirmish_ui import SkirmishUI
+        from training_wear import training_wear_presentation
+        state = saved_state()
+        state['skirmish_report_label'] = _Label()
+        movement = GroundMovement(use_native_occupancy=True)
+        label, button = _Label(), _Button()
+        refreshes = []
+
+        def refresh():
+            frame, detail = training_wear_presentation(
+                enabled, bool(state.get('skirmish_training')),
+                state.get('saved_save_sha256'), state.get('saved_worn'))
+            state['training_wear_detail'] = detail
+            refreshes.append((frame, detail))
+        ui = SkirmishUI(state, movement, label=label,
+                        training_button=button, refresh=refresh)
+        return ui, state, movement, refreshes, label
+
+    @staticmethod
+    def _snapshot(state, movement):
+        world = movement.route_world
+        return {'saved_cast': state.get('saved_cast'),
+                'skirmish': state.get('skirmish'),
+                'cast_index': state.get('cast_index'),
+                'hero_cell': tuple(movement.current_cell),
+                'hero_float': movement.controlled.float_world,
+                'camera': tuple(movement.camera),
+                'occupancy': dict(world.occupancy),
+                'ap': (movement.combat.ap if movement.combat else None)}
+
+    @staticmethod
+    def _image(state):
+        from training_wear import training_wear_presentation
+        frame, _detail = training_wear_presentation(
+            True, bool(state.get('skirmish_training')),
+            state.get('saved_save_sha256'), state.get('saved_worn'))
+        return frame.frame() if frame is not None else None
+
+    def test_training_lifecycle_shows_wear_and_restores_the_old_picture(self):
+        ui, state, movement, refreshes, label = self._ui(True)
+        before = self._snapshot(state, movement)
+        picture_before = self._image(state)
+        self.assertIsNone(picture_before)
+        self.assertTrue(ui.toggle_training())
+        self.assertTrue(state['skirmish_training'])
+        self.assertIsNotNone(refreshes[-1][0])
+        self.assertIn('Training wear ON', refreshes[-1][1])
+        self.assertIn('Training wear ON',
+                      state['skirmish_report_label'].text)
+        sprite_first = refreshes[-1][0].frame()
+        ui.end_turn()
+        self.assertIs(refreshes[-1][0].frame(), sprite_first)
+        ui.toggle_training()
+        self.assertFalse(state['skirmish_training'])
+        self.assertEqual(self._snapshot(state, movement), before)
+        self.assertIsNone(self._image(state))
+        self.assertIsNone(state.get('training_wear_detail'))
+
+    @staticmethod
+    def _project(sk):
+        if sk is None:
+            return None
+        state = sk['state']
+        return {'round': sk.get('round'), 'current': sk.get('current'),
+                'life': dict(state['life']), 'pools': dict(state['pools']),
+                'positions': dict(state.get('positions') or {}),
+                'alive': dict(state['alive']),
+                'ammo': dict(state['ammo']) if state.get('ammo') else None}
+
+    def test_flag_does_not_change_battle_state_or_events(self):
+        runs = []
+        for enabled in (False, True):
+            ui, state, movement, refreshes, label = self._ui(enabled)
+            ui.toggle_training()
+            sk_on = self._project(state['skirmish'])
+            hero_before = (movement.controlled.x, movement.controlled.y)
+            ui.end_turn()
+            sk_end = self._project(state['skirmish'])
+            ui.attack()
+            runs.append({'on': sk_on, 'after_end_turn': sk_end,
+                         'final': self._project(state['skirmish']),
+                         'hero_moved': (movement.controlled.x,
+                                        movement.controlled.y) != hero_before,
+                         'main_lines': [t.split('\n')[0]
+                                        for t in label.texts]})
+            ui.toggle_training()
+        self.assertEqual(runs[0], runs[1])
+        self.assertFalse(runs[0]['hero_moved'])
+
+    def test_refusal_keeps_training_working(self):
+        from skirmish_ui import SkirmishUI
+        from training_wear import training_wear_presentation
+        ui, state, movement, refreshes, label = self._ui(True)
+        # Same save and worn set, forged sha: only the wear gate refuses.
+        state['saved_save_sha256'] = OTHER_SHA
+        self.assertTrue(ui.toggle_training())
+        self.assertTrue(state['skirmish_training'])
+        self.assertIsNotNone(state['skirmish'])
+        self.assertIsNone(refreshes[-1][0])
+        self.assertIn('previous appearance kept', refreshes[-1][1])
+        self.assertIn('not the verified', refreshes[-1][1])
+
+
+if __name__ == '__main__':
+    unittest.main()
