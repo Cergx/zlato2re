@@ -116,3 +116,19 @@ N02 (часть данных; COND для потребителя): значен�
 
 Доказательства: evidence/wear-seq-values-20261218.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2692, "iteration_id": "Iteration2692", "cycle_id": "RE-C595", "started_utc": "2026-12-18T05:38:56.512198+00:00"} -->
+
+<!-- re-report {"iteration": 2692, "iteration_id": "Iteration2692", "cycle_id": "RE-C595", "outcome": "completed", "body_sha256": "c598a5b192ba4644b891676b63e680c485c84a6e7621944c9ac5ccb5983a5723"} -->
+N11: какие профили получаются для xbows_guns, bows и ещё одного; не смешиваются ли a52e и 52ab.
+
+Сделано (офлайн):
+- Корпус: 32 сейва, 13 различных читаемых с надетым героем. Надетые оружейные группы разрешаются ровно в два профиля: xbows_guns (CBW_2_08_1 Arbalet_platina в двух вариантах slot1 и slot0; STG_1_4_1 Rujie_bronza в slot2/3/6) и bows (BOW_1_01_1 Bow_derevo в slot4/5). Боеприпасы (AMO_1_0_1, ARW_1_0_2) отказывают unknown_group.
+- Третий случай: STG (посох) попадает в профиль xbows_guns (группа Rujie_bronza лежит только под xbows_guns/weapon).
+- a52e против 52ab: удержанный сейв a52e2e80… (источник фикстуры) и текущий авторитетный 52ab4d39… имеют ОДИНАКОВЫЕ надетые цепочки (10 записей, те же uid/tech/группы/слоты). Каждый сейв разрешается отдельно; смешивания нет, дрейф не меняет join «надетое → ресурсы».
+- Границы профилей закреплены тестом (tests/test_wear_resource_contract.py, 9 тестов): arbalet_platina и rujie_bronza только под xbows_guns/weapon, bow_derevo только под bows/weapon.
+
+Ограничение: активный селектор профиля в рантайме по-прежнему не декодирован (граница N09); сейвов с надетыми мечом/топором/копьём в корпусе нет - эти границы данными не проверены.
+
+Доказательства: evidence/wear-profile-boundaries-20261218.json.
+<!-- /re-report -->

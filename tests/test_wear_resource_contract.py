@@ -93,6 +93,17 @@ class WearResourceContractTest(unittest.TestCase):
         self.assertIn('arbalet_platina', self.directories)
         self.assertNotIn('Arbalet_platina', self.directories)
 
+    def test_weapon_profile_mappings(self):
+        # three worn weapon classes from the corpus: crossbow, bow, staff
+        self.assertEqual(self.slots['CBW_2_08_1']['slot'], 'xbows_guns')
+        self.assertEqual(self.slots['BOW_1_01_1']['slot'], 'bows')
+        self.assertEqual(self.slots['STG_1_4_1']['slot'], 'xbows_guns')
+        self.assertEqual(self.directories['arbalet_platina'],
+                         ['xbows_guns/weapon'])
+        self.assertEqual(self.directories['bow_derevo'], ['bows/weapon'])
+        self.assertEqual(self.directories['rujie_bronza'],
+                         ['xbows_guns/weapon'])
+
     def test_every_herowear_group_has_a_directory(self):
         # the controlled join that supersedes the earlier 0/88 claim
         groups = {entry['group'] for entry in self.slots.values()}

@@ -1,0 +1,29 @@
+{
+  "title": "Weapon profile boundaries from the save corpus and the two hero save variants",
+  "date": "2026-12-18",
+  "iteration": "Iteration2692",
+  "state_integrity": {"recorded_at_iteration": 2692},
+  "queue_card": "N11",
+  "base_commit": "bcb1c654b7",
+  "reproduction": "python tests/test_wear_resource_contract.py (weapon mapping pins); the corpus census is described below",
+  "sources": [
+    "32 saves under the project and the authoritative read-only Saves (tests/fixtures, local/authoritative/zlato2, local/authoritative/zlato22, fixtures/native-saves, ../zlato2game/Saves), read-only",
+    "replay/wear_resource.py contract (N10), replay/wear_slots.py, item_labels"
+  ],
+  "corpus": {
+    "fact": "13 distinct saves have a readable hero (all others are unreadable or empty of worn records). Worn weapon groups resolve to exactly two profiles: xbows_guns (CBW_2_08_1 Arbalet_platina in the two slot1 variants and slot0; STG_1_4_1 Rujie_bronza in slots 2/3/6) and bows (BOW_1_01_1 Bow_derevo in slots 4/5). Ammo (AMO_1_0_1, ARW_1_0_2) refuses with unknown_group.",
+    "confidence": "DIRECT"
+  },
+  "two_hero_variants": {
+    "fact": "the retained save a52e2e80... (local/authoritative/zlato2/Saves/slot1.sav, also the source of tests/fixtures/skirmish/rl5-viewer-slot1.sav) and the current authoritative 52ab4d39... (../zlato2game/Saves/slot1.sav) have IDENTICAL worn chains: the same 10 uids, techs, groups and slots (265, 233, 6, 155, 702, 922, 297, 381, 236, 76). Each save is resolved separately; no mixing occurs and the drift does not change the worn -> resource join.",
+    "confidence": "DIRECT"
+  },
+  "profile_boundaries": {
+    "fact": "a worn crossbow and a worn staff both select xbows_guns; a worn bow selects bows; the item groups arbalet_platina, rujie_bronza live only under xbows_guns/weapon and bow_derevo only under bows/weapon.",
+    "confidence": "STRUCTURAL (pinned in tests/test_wear_resource_contract.py)"
+  },
+  "open": {
+    "active_selector": "which worn item supplies the profile index at run time is still not decoded (N09 boundary)",
+    "other_profiles": "no corpus save wears a sword/axe/spear, so those profile boundaries are not exercised by data"
+  }
+}
