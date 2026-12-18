@@ -784,5 +784,101 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertIsNone(ui2.state.get('npc_turn'))
 
 
+    def test_a_finished_battle_stops_the_stepped_approach(self):
+        # Synthetic LIFE changes between ticks (never claimed as an
+        # ordinary UI possibility): a finished battle must not resume.
+        import combat_sim
+        for actor, other_life in (('ilon', 'hero'), ('hero', 'ilon')):
+            ui, sk = self._walk_and_end_turn()
+            st = sk['state']
+            for i in (0, 54, 107, 160, 213):
+                ui.npc_turn_tick(3000 + i)
+            walker = sk['npc_movement']['ilon']
+            self.assertEqual(tuple(walker.float_world), (882.0, 714.0))
+            self.assertEqual(walker.ap, 19)
+            combat_sim.set_life(st, actor, 0)
+            for i in range(5, 18):
+                ui.npc_turn_tick(3000 + i * 53 + 1)
+            # nothing resumes: no step, debit, decision or attack
+            self.assertFalse(walker.moving)
+            self.assertEqual(tuple(walker.float_world), (882.0, 714.0))
+            self.assertEqual(walker.ap, 19)
+            self.assertIsNone(ui.state.get('npc_turn'))
+            self.assertFalse(ui.state['skirmish_training'])
+            self.assertIsNot(ui.state['skirmish'], sk)
+            self.assertEqual(st['life'][other_life],
+                             st['max_life'][other_life])
+            # late ticks stay safe
+            for i in range(18, 24):
+                ui.npc_turn_tick(3000 + i * 53 + 1)
+            self.assertFalse(ui.state['skirmish_training'])
+            # a repeated training works on a fresh battle
+            ui.toggle_training()
+            self.assertTrue(ui.state['skirmish_training'])
+
+    def test_zemfiras_death_alone_does_not_end_the_stepped_approach(self):
+        import combat_sim
+        ui, sk = self._walk_and_end_turn()
+        for i in (0, 54, 107, 160):
+            ui.npc_turn_tick(3000 + i)
+        combat_sim.set_life(sk['state'], 'zem', 0)
+        seen = []
+        for i in range(5, 18):
+            ui.npc_turn_tick(3000 + i * 53 + 1)
+            walker = sk['npc_movement']['ilon']
+            seen.append(tuple(walker.float_world))
+        # the solo battle continues: Ilon walked to the stop and the turn
+        # ran on to the attacks; nothing was aborted by Zemfira's death
+        self.assertIn((882.0, 730.0), seen)
+        self.assertTrue(ui.state['skirmish_training'])
+        self.assertIs(ui.state['skirmish'], sk)
+
+
+    def test_death_before_the_first_step_aborts_at_once(self):
+        import combat_sim
+        ui, sk = self._walk_and_end_turn()
+        combat_sim.set_life(sk['state'], 'ilon', 0)
+        self.assertFalse(ui.npc_turn_tick(3000))
+        self.assertIsNone(ui.state.get('npc_turn'))
+        self.assertFalse(ui.state['skirmish_training'])
+        self.assertNotIn('ilon', sk.get('npc_movement') or {})
+
+    def _walk_to_stop(self, ui, sk, base=3000):
+        for i in range(0, 700):
+            ui.npc_turn_tick(base + i)
+            walker = sk['npc_movement']['ilon']
+            if walker.stopped:
+                return walker
+        raise AssertionError('the approach never stopped')
+
+    def test_death_after_the_last_step_prevents_the_attacks(self):
+        import combat_sim
+        ui, sk = self._walk_and_end_turn()
+        walker = self._walk_to_stop(ui, sk)
+        self.assertEqual(walker.stopped, 'in-range')
+        self.assertEqual(sk['state']['life']['hero'], 80)
+        ilon_life = sk['state']['life']['ilon']
+        combat_sim.set_life(sk['state'], 'hero', 0)
+        ui.npc_turn_tick(4000)
+        self.assertIsNone(ui.state.get('npc_turn'))
+        self.assertEqual(sk['state']['life']['ilon'], ilon_life)
+        self.assertFalse(ui.state['skirmish_training'])
+
+    def test_a_death_inside_an_attack_keeps_its_event(self):
+        import combat_sim
+        ui, sk = self._walk_and_end_turn()
+        self._walk_to_stop(ui, sk)
+        turn = ui.state['npc_turn']
+        combat_sim.set_life(sk['state'], 'hero', 5)
+        for i in range(700, 900):
+            ui.npc_turn_tick(3000 + i)
+            if ui.state.get('npc_turn') is None:
+                break
+        self.assertIn('hero', [e.get('death') for e in turn['events']
+                               if 'death' in e])
+        self.assertFalse(ui.state['skirmish_training'])
+        self.assertIn('down', str(ui.label.text))
+
+
 if __name__ == '__main__':
     unittest.main()

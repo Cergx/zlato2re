@@ -285,6 +285,26 @@ class SkirmishUI:
             run.close()
         return True
 
+    def _abort_npc_turn(self, reason):
+        """A finished battle never resumes the run (death between ticks).
+
+        The command's walker is stopped, the iterator is closed (no
+        remaining step, debit, decision or attack can run) and the
+        training ends through the existing path: the message is shown and
+        the pre-training snapshot is restored. The old battle object keeps
+        its (synthetic) state for inspection; the UI points at the
+        restored one.
+        """
+        turn = self.state.get('npc_turn')
+        sk = self.state.get('skirmish')
+        if turn is not None and sk is not None:
+            walker = (sk.get('npc_movement') or {}).get(turn.get('actor'))
+            if walker is not None:
+                walker.stop('battle-over')
+        self._cancel_npc_turn()
+        if sk is not None and self.training():
+            self._end_training(reason)
+
     def _busy(self):
         if self.npc_turn_pending():
             self._show('Skirmish NPC turn in progress: wait for control '
@@ -419,6 +439,15 @@ class SkirmishUI:
         sk = self.state.get('skirmish')
         if sk is None or not self.training():
             self._cancel_npc_turn()
+            return False
+        from combat_sim import battle_over
+        if battle_over(sk['state']):
+            alive = sk['state']['alive']
+            self._abort_npc_turn(
+                'Training skirmish over: %s down (hero LIFE %d, Ilon LIFE '
+                '%d); pre-training state restored'
+                % ('hero' if not alive.get('hero') else 'Ilon',
+                   sk['state']['life']['hero'], sk['state']['life']['ilon']))
             return False
         if now_ms is None:
             now_ms = int(time.monotonic() * 1000)
