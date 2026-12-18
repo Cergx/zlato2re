@@ -45,7 +45,7 @@ separate glyph atlas and are not decoded here.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from dialogue_entry import person_script_member, person_script_resource
 from entity_presentation import (AppearanceBinding, PresentationResourceError,
@@ -84,6 +84,7 @@ class ParticipantBody:
     classification: str = 'PORT_ONLY'
     note: str = ''
     anim: str = STANDING_ANIM
+    mirrored: bool = False
 
     def provenance(self):
         return {
@@ -97,6 +98,7 @@ class ParticipantBody:
             'anim': self.anim,
             'row': self.row,
             'column': self.column,
+            'mirrored': self.mirrored,
             'cell': self.cell,
             'grid': [self.cols, self.rows],
             'frame_size': [self.frame.width, self.frame.height],
@@ -176,22 +178,29 @@ def _geometry(persons_pak, family, anim):
     return record
 
 
-def walk_direction_row(velocity, rows):
-    """PORT_ONLY sheet row of one walk direction on a `rows`-row sheet.
+def walk_direction(velocity, rows):
+    """(row, mirrored) of one walk direction, or None when unsupported.
 
-    The CURRENT segment velocity (never the vector to the target) is
-    quantised into 16 sectors and folded min(k, 16 - k): the persons row
-    order is NOT recovered, so this is the accepted PORT_ONLY model, not
-    a transferred hero fact. Only the measured route - moving down,
-    velocity (0, 2) - is exercised by the tests.
+    PORT_ONLY model (clearly labelled, not native): the direction index
+    starts at the UP axis and rotates through the LEFT side,
+    ``k = round(atan2(-vx, -vy) * 16 / (2*pi)) mod 16``, with
+    ``row = min(k, 16 - k)`` and ``mirrored = k > 8``. The CURRENT segment
+    velocity is used (never the vector to the target). This reproduces the
+    one strong saved-capture identification: a left-and-down vector
+    (~166 deg on screen) selected rt_go row 5 straight, k = 5. The persons
+    row order is NOT recovered natively, so the model is a PORT convention;
+    a row the sheet does not have is refused (never wrapped by ``% rows``).
     """
     import math
     vx, vy = velocity
     if not vx and not vy:
         return None
-    sector = int(round(math.atan2(vy, vx)
-                       / (2 * math.pi / WALK_DIRECTIONS))) % WALK_DIRECTIONS
-    return min(sector, WALK_DIRECTIONS - sector) % rows
+    k = int(round(math.atan2(-vx, -vy) * WALK_DIRECTIONS
+                  / (2 * math.pi))) % WALK_DIRECTIONS
+    row = min(k, WALK_DIRECTIONS - k)
+    if not 0 <= row < rows:
+        return None
+    return row, k > WALK_DIRECTIONS // 2
 
 
 def resolve_participant_walk(actor, person_id, persons_pak, scripts_pak,
@@ -208,15 +217,22 @@ def resolve_participant_walk(actor, person_id, persons_pak, scripts_pak,
     cell = walk_cell(persons_pak, family, velocity, steps)
     if cell is None:
         raise ParticipantBodyError('no walk cell for this direction')
-    return resolve_participant_body(
+    body = resolve_participant_body(
         actor, person_id, persons_pak, scripts_pak, family_counts,
         row=cell[0], column=cell[1], anim=WALK_ANIM)
+    if cell[2]:
+        from PIL import Image
+        body = replace(body,
+                       frame=body.frame.transpose(Image.FLIP_LEFT_RIGHT),
+                       mirrored=True)
+    return body
 
 
 def walk_cell(persons_pak, family, velocity, steps):
-    """(row, column) of the PORT_ONLY walk rule, or None.
+    """(row, column, mirrored) of the PORT_ONLY walk rule, or None.
 
-    No tb_go record, a zero velocity or an empty sheet gives None.
+    No tb_go record, a zero velocity, an unsupported row or an empty
+    sheet gives None.
     """
     if persons_pak is None:
         return None
@@ -224,10 +240,10 @@ def walk_cell(persons_pak, family, velocity, steps):
     if record is None:
         return None
     cols, rows = record[0], record[1]
-    row = walk_direction_row(velocity, rows)
-    if row is None or cols < 1:
+    direction = walk_direction(velocity, rows)
+    if direction is None or cols < 1:
         return None
-    return row, steps % cols
+    return direction[0], steps % cols, direction[1]
 
 
 def _participant_frame(actor, person_id, persons_pak, family, resolved,

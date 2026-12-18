@@ -231,9 +231,27 @@ class ParticipantBodyTest(unittest.TestCase):
         self.assertFalse(bodies['ilon']['walker_bound'])
 
 
+    def test_opposite_walk_directions_are_not_the_same_frame(self):
+        from participant_body import walk_direction
+        # H: up-axis start, rotating through the left side (PORT_ONLY)
+        self.assertEqual(walk_direction((0, -1), 9), (0, False))   # up
+        self.assertEqual(walk_direction((0, 1), 9), (8, False))    # down
+        self.assertEqual(walk_direction((-1, 0), 9), (4, False))   # left
+        self.assertEqual(walk_direction((1, 0), 9), (4, True))     # right
+        # opposite diagonals never collapse
+        self.assertNotEqual(walk_direction((1, 1), 9),
+                            walk_direction((-1, -1), 9))
+        self.assertNotEqual(walk_direction((1, -1), 9),
+                            walk_direction((-1, 1), 9))
+        # the one strong saved-capture identification: left and down
+        self.assertEqual(walk_direction((-12, 3), 9), (5, False))
+        # zero velocity and rows the sheet does not have are refused
+        self.assertIsNone(walk_direction((0, 0), 9))
+        self.assertIsNone(walk_direction((0, 1), 5))
+
     def test_walk_frame_policy_is_port_only(self):
         from participant_body import (WALK_ANIM, resolve_participant_body,
-                                      walk_cell, walk_direction_row)
+                                      walk_cell, walk_direction)
         child = self.by_name['L0.P357_Evil_Ghost']
         standing = resolve_participant_body(
             'ilon', child.name, self.persons, self.scripts, self.counts)
@@ -241,17 +259,22 @@ class ParticipantBodyTest(unittest.TestCase):
         self.assertEqual((standing.cols, standing.rows), (12, 5))
         # the measured route moves down, velocity (0, 2); the fold is the
         # PORT_ONLY model (the row order is not recovered)
-        self.assertEqual(walk_direction_row((0, 2), 9), 4)
-        self.assertEqual(walk_direction_row((0, -2), 9), 4)
-        self.assertEqual(walk_direction_row((2, 0), 9), 0)
-        self.assertIsNone(walk_direction_row((0, 0), 9))
-        self.assertEqual(walk_cell(self.persons, standing.family, (0, 2), 7),
-                         (4, 7))
+        self.assertEqual(walk_direction((0, 2), 9), (8, False))
+        self.assertEqual(walk_direction((0, -2), 9), (0, False))
+        self.assertEqual(walk_direction((2, 0), 9), (4, True))
+        self.assertIsNone(walk_direction((0, 0), 9))
+        self.assertEqual(walk_cell(self.persons, standing.family, (0, 1), 7),
+                         (8, 7, False))
         # the phase is the participant's OWN step count: 19 and 7 are the
         # same column, a refresh count never enters it
-        self.assertEqual(walk_cell(self.persons, standing.family, (0, 2), 19),
-                         (4, 7))
-        cell = walk_cell(self.persons, standing.family, (0, 2), 7)
+        self.assertEqual(walk_cell(self.persons, standing.family, (0, 1), 19),
+                         (8, 7, False))
+        # the mirror is part of the selection, same row
+        self.assertEqual(walk_cell(self.persons, standing.family, (0, -1), 7),
+                         (0, 7, False))
+        self.assertEqual(walk_cell(self.persons, standing.family, (2, 0), 7),
+                         (4, 7, True))
+        cell = walk_cell(self.persons, standing.family, (0, 1), 7)
         walk = resolve_participant_body(
             'ilon', child.name, self.persons, self.scripts, self.counts,
             row=cell[0], column=cell[1], anim=WALK_ANIM)

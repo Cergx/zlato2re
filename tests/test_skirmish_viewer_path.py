@@ -2261,18 +2261,22 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             region = (int(a[0]), int(a[1]), int(b[0]), int(b[1]))
 
             from scene_render import _appearance_paks
+            import replay.input_play as input_play
             scripts_pak, persons_pak = _appearance_paks()
             match_cache = {}
 
-            def pose_matches(image, feet, anim, row, column, family):
+            def pose_matches(image, feet, anim, row, column, family,
+                             mirror=False):
                 """Opaque source pixels that equal the widget at `feet`."""
                 import scene_render as sr
-                key = (anim, row, column, family)
+                key = (anim, row, column, mirror, family)
                 frame = match_cache.get(key)
                 if frame is None:
                     cols = sr.pad_record(persons_pak, family, anim)[0]
                     frame = sr.person_frame(persons_pak, family, anim=anim,
                                             cell=row * cols + column)
+                    if frame is not None and mirror:
+                        frame = frame.transpose(Image.FLIP_LEFT_RIGHT)
                     match_cache[key] = frame
                 if frame is None:
                     return 0
@@ -2336,24 +2340,31 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     feet = view.world_to_widget(tuple(walker.float_world))
                     entry['feet_widget'] = list(feet)
                     family = 'l0.m14_ghost_guard'
-                    best = None
-                    best_alt = None
-                    for column in range(12):
-                        hits = pose_matches(image, feet, 'tb_go', 4, column,
-                                            family)
-                        if best is None or hits > best[1]:
-                            best_alt = best
-                            best = (column, hits)
-                        elif best_alt is None or hits > best_alt[1]:
-                            best_alt = (column, hits)
-                    entry['sheet_best_column'] = best[0]
-                    entry['sheet_best_hits'] = best[1]
-                    entry['sheet_alt_hits'] = best_alt[1] if best_alt else 0
+                    import scene_render as sr
+                    hits = []
+                    for anim in ('rt_go', 'tb_go', 'tb_stay', 'rt_stay'):
+                        record = sr.pad_record(persons_pak, family, anim)
+                        if record is None:
+                            continue
+                        for row in range(record[1]):
+                            for column in range(record[0]):
+                                for mirror in (False, True):
+                                    got = pose_matches(image, feet, anim, row,
+                                                       column, family, mirror)
+                                    hits.append((got, anim, row, column,
+                                                 mirror))
+                    hits.sort(reverse=True)
+                    entry['sheet_top'] = [
+                        {'hits': h[0], 'anim': h[1], 'row': h[2],
+                         'column': h[3], 'mirror': h[4]}
+                        for h in hits[:3]]
+                    entry['sheet_best_y'] = None
                     ys = {}
                     for candidate in range(706, 731, 2):
                         point = view.world_to_widget((882.0, float(candidate)))
-                        ys[candidate] = pose_matches(image, point, 'tb_go', 4,
-                                                     best[0], family)
+                        ys[candidate] = pose_matches(
+                            image, point, hits[0][1], hits[0][2], hits[0][3],
+                            family, hits[0][4])
                     top = max(ys, key=ys.get)
                     entry['sheet_best_y'] = top
                     entry['sheet_y_hits'] = ys[top]
@@ -2361,6 +2372,14 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                                if k != top)
                     entry['standing_hits'] = pose_matches(
                         image, feet, 'tb_stay', 3, 0, family)
+                bodies, _refusals = input_play.skirmish_participant_bodies(
+                    ui.state, sk, persons_pak, scripts_pak)
+                ilon = bodies.get('ilon') or {}
+                entry.update({'action': ilon.get('action'),
+                              'row': ilon.get('row'),
+                              'column': ilon.get('column'),
+                              'mirrored': ilon.get('mirrored'),
+                              'walk_reason': ilon.get('walk_reason')})
                 entry['cost_ms'] = round(
                     (time.perf_counter() - began) * 1000.0, 2)
                 manifest.append(entry)
@@ -2447,30 +2466,38 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             # the hero is checked separately and does not move
             self.assertEqual({tuple(m['hero_cell']) for m in steps},
                              {(69, 86)})
-            # -- animation, matched on the source sheet pixels ---------
+            # -- animation, searched over ALL rows and mirrors -------
             walked = [m for m in manifest if m['tag'] == 'step']
             self.assertGreaterEqual(
-                len({m['sheet_best_column'] for m in walked}), 3,
-                'a frozen column would pass a moving body')
+                len({(m['sheet_top'][0]['row'],
+                      m['sheet_top'][0]['column'],
+                      m['sheet_top'][0]['mirror']) for m in walked}), 3,
+                'a frozen column or a fixed row would pass a moving body')
             for m in walked:
+                best = m['sheet_top'][0]
+                second = m['sheet_top'][1]
+                self.assertEqual(best['anim'], m['action'])
+                self.assertEqual(best['row'], m['row'])
+                self.assertEqual(best['column'], m['column'])
+                self.assertEqual(best['mirror'], m['mirrored'])
+                self.assertGreater(best['hits'], second['hits'])
                 self.assertEqual(m['sheet_best_y'],
                                  int(m['walker_float'][1]))
-                # the right column at the wrong position matches far less
+                # the right pose at the wrong position matches far less
                 self.assertGreater(m['sheet_y_hits'], 2 * m['sheet_y_alt'])
-                self.assertGreater(m['sheet_best_hits'], m['sheet_alt_hits'])
                 # no second standing body while the walk frame is drawn
                 self.assertLess(m['standing_hits'], 10)
             start_walk = [m for m in manifest
                           if m['tag'] == 'approach start'][0]
             # a stationary NPC shows the stance, never a walk frame
             self.assertGreater(start_walk['standing_hits'], 100)
-            self.assertLess(start_walk['sheet_best_hits'], 10)
+            self.assertNotEqual(start_walk['sheet_top'][0]['anim'], 'rt_go')
             for m in [x for x in manifest
                       if x['tag'] in ('stop before attack',
                                       'attacks resolved', 'hero back')]:
                 # the stance at the SAME world point after the stop
                 self.assertGreater(m['standing_hits'], 100)
-                self.assertLess(m['sheet_best_hits'], 10)
+                self.assertNotEqual(m['sheet_top'][0]['anim'], 'rt_go')
 
         out = self.ARTIFACTS / 'npc-walk'
         out.mkdir(parents=True, exist_ok=True)

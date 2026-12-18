@@ -1008,13 +1008,12 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak):
                 walk_reason = 'no walk cell for this direction'
             else:
                 key = (actor, person_id, participant_body.WALK_ANIM,
-                       cell[0], cell[1])
+                       cell[0], cell[1], cell[2])
                 if key not in cache['bodies']:
                     try:
-                        walk_body = participant_body.resolve_participant_body(
+                        walk_body = participant_body.resolve_participant_walk(
                             actor, person_id, persons_pak, scripts_pak,
-                            cache['counts'], row=cell[0], column=cell[1],
-                            anim=participant_body.WALK_ANIM)
+                            cache['counts'], walker.velocity, walker.steps)
                         cache['bodies'][key] = (walk_body, None)
                     except ParticipantBodyError as exc:
                         cache['bodies'][key] = (None, str(exc))
@@ -1030,7 +1029,7 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak):
             'action': anim,
             'row': body.row,
             'column': body.column,
-            'mirrored': None,
+            'mirrored': body.mirrored,
             'walk_reason': walk_reason,
             'world_position': world_position,
             'walker_bound': walker is not None
