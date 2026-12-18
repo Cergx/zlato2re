@@ -1,0 +1,32 @@
+{
+  "title": "The one layer frame outside the base frame: a real 1-px staff extent, and the inside rule is statistical",
+  "date": "2026-12-18",
+  "iteration": "Iteration2687",
+  "state_integrity": {"recorded_at_iteration": 2687},
+  "queue_card": "N05",
+  "base_commit": "821b0f022e",
+  "sources": [
+    "wear.pak packaged members (read-only) via pak_reader.Pak",
+    "replay/wear_formats.py parsers",
+    "tools/wear_appearance_report.py (grid_cells, cut_cell, decode_csx)",
+    "evidence/wear-formats-20261218.json (layer_rect_inside_base_rect: inside 3010, outside 1)"
+  ],
+  "the_exception": {
+    "member": "wear\\two_spears_staffs\\weapon\\posoh_bulat\\posoh_bulat.iad, tag 0x400 (ss_attack)",
+    "fact": "HAD base rect (x,y,w,h) = (121,102,105,132); IAD layer frame (x,y,w,h) = (121,102,106,107). Position equal, width 1 larger, height 25 smaller.",
+    "confidence": "DIRECT"
+  },
+  "nature": {
+    "fact": "the layer frame is the item's own CSX cell: grid_cells(ss_attack.csx, 12, 5) = (12, 106, 5, 107) exactly. The last (overhanging) column contains exactly 1 opaque pixel, at cell row 2 column 0.",
+    "confidence": "DIRECT",
+    "reading": "a real 1-px extent of the staff art, not a data shift: the layer position equals the base position and the frame is the item's cell size."
+  },
+  "convention_vs_statistics": {
+    "fact": "over all 3011 (IAD record, HAD base) pairs: width overrun (layer x+w - base x+w) ranges -50..+1 with 139 exact-zero cases, 157 at -1, 123 at -2 and exactly one positive; height overrun ranges -80..0 with 10 exact-zero cases and no positive case.",
+    "confidence": "STRUCTURAL over the corpus",
+    "reading": "the inside rule is a statistical bound, not a convention: many layers touch the base edge exactly, and the single +1 is the extreme outlier."
+  },
+  "discriminating_control": "the overrun histogram separates 'soft bound' (mass at 0, one outlier) from 'convention' (exception would deviate arbitrarily); the last-column pixel count separates 'real extent' from 'descriptor error' (a fully transparent column would mean a wrong written size).",
+  "conclusion": "the rule 'layer frame inside the base frame' holds as a bounded statistic (3010/3011); the exception is a genuine 1-px item extent, so the rule must be applied with a tolerance, not as an invariant.",
+  "open": {}
+}
