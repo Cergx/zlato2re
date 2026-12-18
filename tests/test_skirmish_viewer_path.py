@@ -1588,6 +1588,16 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                               refused['step']['report'])
                 self.assertIn('FileNotFoundError',
                               refused['step']['report'])
+                # the refused appearance does not block the ordinary
+                # sprite or the map click
+                view = widget_map_view(root, ctx['captured'][-1], ground)
+                point = view.world_to_widget((834, 778))
+                click = ctx['click']
+                click(ground, int(round(point[0])), int(round(point[1])))
+                walked = ctx['record']('refused click', root, ground)
+                self.assertEqual(walked['hero_cell'], (69, 86))
+                self.assertNotIn('Training wear ON',
+                                 str(walked.get('report') or ''))
                 failure.stop()
                 training.invoke()  # OFF
                 training.invoke()  # ON again: recovered
