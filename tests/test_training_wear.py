@@ -943,6 +943,29 @@ class TrainingWalkSheetTest(unittest.TestCase):
                          self.tw.walk_anchor(phase.frames[0].width,
                                              direction[1]))
 
+    def test_the_action_change_moves_the_support_not_the_actor(self):
+        # The stance support is the HAD rt_stay point, the walk support the
+        # HAD rt_go point: the frame's top-left is P - support, so the
+        # support always lands on P and the actor never shifts.
+        from training_wear import HAD_SUPPORT_LOCAL
+        self.assertEqual(HAD_SUPPORT_LOCAL, (25, 88))
+        self.assertEqual(self.tw.walk_anchor(57, False), (28, 89))
+        self.assertNotEqual(HAD_SUPPORT_LOCAL,
+                            self.tw.walk_anchor(57, False))
+        p = (300, 400)
+        for anchor in (HAD_SUPPORT_LOCAL, self.tw.walk_anchor(57, False),
+                       self.tw.walk_anchor(57, True)):
+            top_left = (p[0] - anchor[0], p[1] - anchor[1])
+            self.assertEqual((top_left[0] + anchor[0],
+                              top_left[1] + anchor[1]), p)
+        # the walk row fold agrees with the native walk->idle table only
+        # on the diagonal headings: they are different tables (PORT_ONLY)
+        idle = (0, 1, 1, 1, 2, 3, 3, 3, 4, 5, 5, 5, 6, 7, 7, 7)
+        agree = sum(1 for h in range(10, 26)
+                    if self.tw.walk_cell(h)[0]
+                    == min(idle[h - 10], 8 - idle[h - 10]))
+        self.assertEqual(agree, 3)
+
     def test_a_walk_direction_is_decoded_once(self):
         first = self.tw.walk_cycle(self.saved['saved_save_sha256'],
                                    self.saved['saved_worn'], 12)

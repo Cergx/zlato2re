@@ -89,7 +89,7 @@
  "transfers": [
   {
    "claim": "the walk row fold k = h - 10, row = min(k, 16 - k), mirror when k > 8 for h 10..25",
-   "status": "PORT_ONLY, no direct evidence: the sheet has 9 rows for 16 directions and the fold is a hypothesis; cross-checked against the native walk->idle conversion table (14020E64) it agrees for only 4 of 16 headings, so the walk row table is NOT the stance row table",
+   "status": "PORT_ONLY, no direct evidence: the sheet has 9 rows for 16 directions and the fold is a hypothesis; cross-checked against the native walk->idle conversion table (14020E64) it agrees for only 3 of 16 headings, so the walk row table is NOT the stance row table",
    "conditional": true
   },
   {

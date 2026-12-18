@@ -286,6 +286,32 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual((ui.movement.controlled.float_world,
                           ui.movement.current_cell), before)
 
+    def test_the_base_case_route_and_turn_cycle(self):
+        # (73,81) -> (69,86): AP 38 -> 30; a separate End turn: Ilon
+        # approaches (73,78) -> (73,81) and the hero's AP is 38 again.
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.toggle_training()
+        sk = ui.state['skirmish']
+        scenario = self.movement.scenario['command_timing']
+        self.assertEqual(self.movement.heading,
+                         scenario['initial_idle_heading'])
+        self.assertEqual(tuple(sk['state']['positions']['hero']), (73, 81))
+        self.assertEqual(sk['state']['pools']['hero'][1], 38)
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        cursor = 1000
+        while ui.state.get('walk_command') is not None:
+            cursor += 16
+            ui.walk_tick(cursor)
+        self.assertEqual(tuple(sk['state']['positions']['hero']), (69, 86))
+        self.assertEqual(sk['state']['pools']['hero'][1], 30)
+        ui._end_turn()
+        self.assertEqual(tuple(sk['state']['positions']['ilon']), (73, 81))
+        self.assertEqual(sk['round'], 2)
+        self.assertEqual(sk.get('current'), 'hero')
+        self.assertEqual(sk['state']['pools']['hero'][1], 38)
+        self.assertEqual(sk['state']['turn_ap']['hero'], 38)
+
     def test_a_second_order_after_arrival_uses_the_remainder(self):
         from replay.combat_sim import skirmish_move
         ui = self._ui()
