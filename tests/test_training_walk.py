@@ -607,5 +607,96 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual(sk['state']['pools']['ilon'][1], 17)
 
 
+    def test_every_step_publishes_the_model_position_and_ap(self):
+        # The single source publishes position/AP with the step it executed:
+        # the model, the pool and the drawn body never lag the walker.
+        from input_play import skirmish_participant_bodies
+        import scene_render as sr
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.state['training_npc_walk'] = True
+        ui.toggle_training()
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        for k in range(65):
+            ui.walk_tick(1016 + 16 * k)
+        sk = ui.state['skirmish']
+        scripts, persons = sr._appearance_paks()
+        ui.end_turn()
+        rows = []
+        last_steps = 0
+        while ui.state.get('npc_turn') is not None:
+            ui.npc_turn_tick()
+            walker = (sk.get('npc_movement') or {}).get('ilon')
+            if walker is None or walker.steps == last_steps:
+                continue
+            last_steps = walker.steps
+            bodies, _refusals = skirmish_participant_bodies(
+                self.state, sk, persons, scripts)
+            rows.append({'cell': tuple(walker.cell),
+                         'model': tuple(sk['state']['positions']['ilon']),
+                         'float': tuple(walker.float_world),
+                         'ap': walker.ap,
+                         'pool': sk['state']['pools']['ilon'][1],
+                         'world': (tuple(bodies['ilon']['world_position'])
+                                   if 'ilon' in bodies else None)})
+        self.assertEqual(len(rows), 12, rows)
+        for entry in rows:
+            self.assertEqual(entry['cell'], entry['model'], entry)
+            self.assertEqual(entry['ap'], entry['pool'], entry)
+            self.assertEqual(entry['world'], entry['float'], entry)
+
+
+    def _walk_and_end_turn(self):
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.state['training_npc_walk'] = True
+        ui.toggle_training()
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        for k in range(65):
+            ui.walk_tick(1016 + 16 * k)
+        ui.end_turn()
+        return ui, ui.state['skirmish']
+
+    def test_a_paused_clock_executes_no_step(self):
+        from unittest import mock
+        ui, sk = self._walk_and_end_turn()
+        with mock.patch('time.monotonic', return_value=42.0):
+            for _ in range(20):
+                ui.npc_turn_tick()
+        walker = (sk.get('npc_movement') or {}).get('ilon')
+        self.assertIsNotNone(ui.state.get('npc_turn'))
+        self.assertEqual(walker.steps, 0)
+        self.assertEqual(tuple(walker.float_world), (882.0, 706.0))
+        self.assertEqual(sk['state']['life']['hero'], 80)
+        self.assertEqual(sk['state']['pools']['ilon'][1], 20)
+
+    def test_the_approach_paces_by_the_monotonic_clock(self):
+        ui, sk = self._walk_and_end_turn()
+        base = 5000
+        ui.npc_turn_tick(base)          # decisions, then the approach waits
+        walker = (sk.get('npc_movement') or {}).get('ilon')
+        ui.npc_turn_tick(base + 53)     # strict threshold: still none
+        self.assertEqual(walker.steps, 0)
+        ui.npc_turn_tick(base + 54)     # the first step
+        self.assertEqual(walker.steps, 1)
+        for now in range(base + 55, base + 637):
+            ui.npc_turn_tick(now)
+        self.assertEqual(walker.steps, 11)   # 11 x 53 = 583 < 636
+        ui.npc_turn_tick(base + 637)         # > 12 x 53
+        self.assertEqual(walker.steps, 12)
+        ui.npc_turn_tick(base + 638)         # the arrival frame
+        self.assertEqual(walker.stopped, 'in-range')
+        self.assertEqual(sk['state']['life']['hero'], 80)
+        self.assertEqual(sk['state']['pools']['ilon'][1], 17)
+        for now in range(base + 639, base + 999):
+            ui.npc_turn_tick(now)
+            if ui.state.get('npc_turn') is None:
+                break
+        self.assertEqual(sk['state']['life']['hero'], 35)
+        self.assertEqual(sk['state']['pools']['hero'][1], 38)
+        self.assertEqual(sk['round'], 2)
+        self.assertEqual(sk.get('current'), 'hero')
+
+
 if __name__ == '__main__':
     unittest.main()

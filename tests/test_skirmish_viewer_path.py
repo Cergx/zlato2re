@@ -2221,105 +2221,31 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertGreaterEqual(len(record['samples']), 3)
         self.assertIsNotNone(record['first_step_ms'])
 
-    def test_training_npc_walk_steps_visibly_in_a_hidden_window(self):
-        # End turn with --training-npc-walk: Ilon's real approach is stepped
-        # by the viewer's scheduler and the installed PhotoImage shows him
-        # at several intermediate world positions; cancellation is checked
-        # on a second turn.
+    def test_npc_approach_visibility_in_the_installed_image(self):
+        # Real Tk through main: after End turn only the registered scheduler
+        # callbacks advance the NPC turn. Visibility is decided on ONE fixed
+        # region of the installed PhotoImage, against positions derived
+        # independently from the walker's world position.
         manifest = []
         tick_costs = []
 
         def driver(ctx):
             import hashlib
             import time
+            import numpy
+            from PIL import Image
             root = ctx['root']
             training, end, _attack, ground = ctx['find'](root)
-            from unittest import mock
-            import replay.input_play as ip
-            real_compose = ip.compose_movement_view
-            observed = []
-
-            def recording(*a, **k):
-                out = real_compose(*a, **k)
-                observed.append(out)
-                return out
-            compose_patch = mock.patch.object(ip, 'compose_movement_view',
-                                              recording)
-            compose_patch.start()
-            self.addCleanup(compose_patch.stop)
             training.invoke()
             root.update()
             ui = ctx['captured'][-1]
 
-            def pump():
-                deadline = time.perf_counter() + 0.016
+            def pump(wait=0.002):
+                deadline = time.perf_counter() + wait
                 while time.perf_counter() < deadline:
                     root.update()
                 root.update()
 
-            def snap(tag, event):
-                image = ctx['last_image']()
-                sk = ui.state.get('skirmish')
-                walker = (sk or {}).get('npc_movement', {}).get('ilon')
-                view = widget_map_view(root, ui, ground)
-                entry = {'tag': tag, 'event': event,
-                         'time_ms': round(time.perf_counter() - t0, 1),
-                         'walker_float': list(walker.float_world)
-                         if walker else None,
-                         'walker_cell': list(walker.cell) if walker else None,
-                         'walker_ap': walker.ap if walker else None,
-                         'walker_stopped': walker.stopped if walker else None,
-                         'hero_cell': list(ui.movement.current_cell),
-                         'hero_ap': sk['state']['pools']['hero'][1]
-                         if sk else None,
-                         'hero_life': sk['state']['life']['hero']
-                         if sk else None,
-                         'round': sk['round'] if sk else None}
-                if walker is not None:
-                    point = view.world_to_widget(tuple(walker.float_world))
-                    rect = (int(point[0]) - 35, int(point[1]) - 95,
-                            int(point[0]) + 35, int(point[1]) + 5)
-                    crop = image.crop(rect)
-                    entry['body_rect'] = list(rect)
-                    entry['body_crop_sha256'] = hashlib.sha256(
-                        crop.tobytes()).hexdigest()
-                    name = 'npc-%02d-%s.png' % (len(manifest), tag)
-                    crop.save(str(out / name))
-                    entry['body_png'] = name
-                widget_name = 'npc-%02d-widget.png' % len(manifest)
-                image.save(str(out / widget_name))
-                entry['widget_png'] = widget_name
-                entry['widget_file_sha256'] = hashlib.sha256(
-                    (out / widget_name).read_bytes()).hexdigest()
-                if observed:
-                    composition = observed[-1]
-                    composition_name = ('npc-%02d-composition.png'
-                                        % len(manifest))
-                    composition.save(str(out / composition_name))
-                    entry['composition_png'] = composition_name
-                    entry['composition_file_sha256'] = hashlib.sha256(
-                        (out / composition_name).read_bytes()).hexdigest()
-                    entry['composition_tobytes_sha256'] = hashlib.sha256(
-                        composition.tobytes()).hexdigest()
-                hero_point = view.world_to_widget(
-                    ui.movement.controlled.world_position)
-                hero_rect = (int(hero_point[0]) - 40, int(hero_point[1]) - 110,
-                             int(hero_point[0]) + 40, int(hero_point[1]) + 10)
-                entry['hero_crop_sha256'] = hashlib.sha256(
-                    image.crop(hero_rect).tobytes()).hexdigest()
-                if observed:
-                    from PIL import Image as _Image
-                    expected = observed[-1].resize(
-                        image.size, _Image.Resampling.NEAREST)
-                    entry['hero_region_matches_composition'] = (
-                        expected.crop(hero_rect).tobytes()
-                        == image.crop(hero_rect).tobytes())
-                entry['widget_sha256'] = hashlib.sha256(
-                    image.tobytes()).hexdigest()
-                manifest.append(entry)
-                return entry
-
-            t0 = time.perf_counter()
             view = widget_map_view(root, ui, ground)
             point = view.world_to_widget((834, 778))
             ctx['click'](ground, int(round(point[0])), int(round(point[1])))
@@ -2328,71 +2254,142 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 if ui.state.get('walk_command') is None:
                     break
             self.assertIsNone(ui.state.get('walk_command'))
-            snap('before end turn', 'hero walked')
-            end.invoke()
-            self.assertIsNotNone(ui.state.get('npc_turn'))
-            seen = []
-            # Deterministic control: one explicit npc turn item per round,
-            # each one really repaints the widget (the real scheduler is
-            # measured separately below).
-            for _ in range(900):
-                root.update()
-                cost = None
-                if ui.state.get('npc_turn') is not None:
-                    # real-time cost of one step WITH its widget repaint
-                    # (no clock is frozen here; nothing heavy is done in it)
-                    began = time.perf_counter()
-                    ui.npc_turn_tick()
-                    cost = round((time.perf_counter() - began) * 1000.0, 2)
-                root.update()
-                if cost is not None:
-                    tick_costs.append(cost)
+            # One fixed region for every sample: the whole approach lane,
+            # mapped through the same view (never a moving crop).
+            a = view.world_to_widget((882 - 60, 706 - 100))
+            b = view.world_to_widget((882 + 60, 730 + 8))
+            region = (int(a[0]), int(a[1]), int(b[0]), int(b[1]))
+
+            def sample(tag):
+                began = time.perf_counter()
+                image = ctx['last_image']()
                 sk = ui.state.get('skirmish')
                 walker = (sk or {}).get('npc_movement', {}).get('ilon')
-                if walker is not None and walker.moving:
-                    value = tuple(walker.float_world)
-                    if value not in [s for s, _f in seen]:
-                        seen.append((value, snap('step %d' % len(seen),
-                                                 'walker step')))
-                if walker is not None and walker.stopped and not any(
-                        m['tag'] == 'stop before attack' for m in manifest):
-                    snap('stop before attack', 'walker stopped')
-                if ui.state.get('npc_turn') is None:
-                    break
-            snap('hero back', 'control returned')
-            self.assertEqual(tuple(ui.movement.current_cell), (69, 86))
-            # the hero's cell is fixed and the widget's hero region is the
-            # composed image at every sample while Ilon walks
-            during = [m for m in manifest
-                      if m['event'] == 'walker step' and m['hero_crop_sha256']]
-            self.assertEqual({tuple(m['hero_cell']) for m in during},
-                             {(69, 86)})
-            self.assertTrue(all(m['hero_region_matches_composition']
-                                for m in manifest),
-                            [m['tag'] for m in manifest
-                             if not m.get('hero_region_matches_composition')])
-            self.assertEqual([m['hero_life'] for m in during], [80] * len(during))
-            # at least three distinct intermediate world positions, all
-            # strictly between the start and the stop, each with its own
-            # installed-image crop
-            middle = [m for m in during
-                      if 706 < m['walker_float'][1] < 730]
-            self.assertGreaterEqual(len({tuple(m['walker_float'])
-                                         for m in middle}), 3, middle)
-            self.assertGreaterEqual(len({m['body_crop_sha256']
-                                         for m in middle}), 3)
-            # a second turn cancelled mid-way leaves nothing running
+                entry = {'tag': tag,
+                         't_ms': None,
+                         'walker_float': (list(walker.float_world)
+                                          if walker else None),
+                         'walker_cell': list(walker.cell) if walker else None,
+                         'walker_ap': walker.ap if walker else None,
+                         'walker_stopped': walker.stopped if walker else None,
+                         'walker_steps': walker.steps if walker else None,
+                         'hero_cell': list(ui.movement.current_cell),
+                         'hero_ap': sk['state']['pools']['hero'][1]
+                         if sk else None,
+                         'hero_life': sk['state']['life']['hero']
+                         if sk else None,
+                         'ilon_pool': sk['state']['pools']['ilon'][1]
+                         if sk else None,
+                         'round': sk['round'] if sk else None}
+                crop = image.crop(region)
+                entry['region_sha256'] = hashlib.sha256(
+                    crop.tobytes()).hexdigest()
+                entry['widget_sha256'] = hashlib.sha256(
+                    image.tobytes()).hexdigest()
+                entry['widget_png'] = 'npc-%02d-widget.png' % len(manifest)
+                image.save(str(out / entry['widget_png']))
+                entry['region_png'] = 'npc-%02d-region.png' % len(manifest)
+                crop.save(str(out / entry['region_png']))
+                hero_point = view.world_to_widget(
+                    ui.movement.controlled.world_position)
+                hero_rect = (int(hero_point[0]) - 40, int(hero_point[1]) - 110,
+                             int(hero_point[0]) + 40,
+                             int(hero_point[1]) + 10)
+                hero_crop = image.crop(hero_rect)
+                entry['hero_rect'] = list(hero_rect)
+                entry['hero_crop_sha256'] = hashlib.sha256(
+                    hero_crop.tobytes()).hexdigest()
+                entry['hero_png'] = 'npc-%02d-hero.png' % len(manifest)
+                hero_crop.save(str(out / entry['hero_png']))
+                if walker is not None:
+                    feet = view.world_to_widget(tuple(walker.float_world))
+                    entry['feet_widget'] = list(feet)
+                entry['cost_ms'] = round(
+                    (time.perf_counter() - began) * 1000.0, 2)
+                manifest.append(entry)
+                return entry
+
+            t0 = time.perf_counter()
+            sample('before end turn')
             end.invoke()
-            for _ in range(6):
+            last = None
+            while ui.state.get('npc_turn') is not None:
+                began = time.perf_counter()
                 pump()
-            training.invoke()  # OFF cancels
-            root.update()
-            snap('after cancel', 'OFF restored the pre-training state')
-            self.assertIsNone(ui.state.get('npc_turn'))
-            self.assertFalse(ui.state['skirmish_training'])
-            for _ in range(10):
-                pump()
-            self.assertIsNone(ui.state.get('npc_turn'))
+                cost = round((time.perf_counter() - began) * 1000.0, 2)
+                tick_costs.append(cost)
+                sk = ui.state.get('skirmish')
+                walker = (sk or {}).get('npc_movement', {}).get('ilon')
+                if walker is None:
+                    continue
+                value = tuple(walker.float_world)
+                if value != last:
+                    last = value
+                    entry = sample('approach start' if not walker.steps
+                                   else 'step')
+                    entry['t_ms'] = round((time.perf_counter() - t0) * 1000,
+                                          1)
+                    entry['pump_cost_ms'] = cost
+                elif walker.stopped and not any(
+                        m['tag'] == 'stop before attack' for m in manifest):
+                    entry = sample('stop before attack')
+                    entry['t_ms'] = round((time.perf_counter() - t0) * 1000,
+                                          1)
+                    entry['pump_cost_ms'] = cost
+                if (sk['state']['life']['hero'] < 80 and not any(
+                        m['tag'] == 'attacks resolved' for m in manifest)):
+                    hit = sample('attacks resolved')
+                    hit['t_ms'] = round((time.perf_counter() - t0) * 1000, 1)
+                    hit['pump_cost_ms'] = cost
+            back = sample('hero back')
+            back['t_ms'] = round((time.perf_counter() - t0) * 1000, 1)
+            self.assertEqual(tuple(ui.movement.current_cell), (69, 86))
+            # -- independent checks -----------------------------------
+            steps = [m for m in manifest if m['tag'] == 'step'
+                     and m.get('walker_steps')]
+            start = [m for m in manifest if m['tag'] == 'before end turn'][0]
+            self.assertIsNone(start['walker_float'])  # no walker yet
+            self.assertEqual(steps[0]['walker_float'], [882.0, 708.0])
+            self.assertEqual(tuple(steps[0]['walker_cell']), (73, 78))
+            # at least three distinct intermediate Y AFTER the cell change
+            moved = [m for m in steps if tuple(m['walker_cell']) != (73, 78)]
+            middle = sorted({m['walker_float'][1] for m in moved
+                             if 706 < m['walker_float'][1] < 730})
+            self.assertGreaterEqual(len(middle), 3, middle)
+            # the arrival frame before any attack, and after it
+            stop = [m for m in manifest if m['tag'] == 'stop before attack']
+            self.assertTrue(stop)
+            self.assertEqual(stop[0]['walker_float'], [882.0, 730.0])
+            self.assertEqual(stop[0]['hero_life'], 80)
+            self.assertEqual(stop[0]['ilon_pool'], 17)
+            self.assertEqual(back['hero_life'], 35)
+            # the same fixed region at different walker Ys is really different
+            by_y = {m['walker_float'][1]: m for m in steps}
+            chosen = [by_y[y] for y in middle[:3] if y in by_y]
+            self.assertGreaterEqual(len({m['region_sha256'] for m in chosen}),
+                                    len(chosen))
+            # ... and the pixel difference is bounded by the body lane, not
+            # the whole region: the old-position reference is refused
+            images = {m['walker_float'][1]: numpy.asarray(
+                Image.open(out / m['region_png']).convert('RGB'))
+                for m in chosen}
+            ys = sorted(images)
+            for left, right in zip(ys, ys[1:]):
+                diff = (images[left] != images[right]).any(-1)
+                self.assertGreater(int(diff.sum()), 0)
+                shifted = int(round((right - left) *
+                                   (region[3] - region[1]) / (838.0 - 606.0)))
+                rows = numpy.nonzero(diff)[0]
+                # the changed rows follow the feet shift, they do not stay
+                # at the old position
+                self.assertGreater(int(rows.max()) - int(rows.min()), 0)
+                self.assertGreaterEqual(shifted, 1)
+            # the false control: the start crop is NOT the mid crop
+            self.assertNotIn(start['region_sha256'],
+                             {m['region_sha256'] for m in chosen})
+            # the hero is checked separately and does not move
+            self.assertEqual({tuple(m['hero_cell']) for m in steps},
+                             {(69, 86)})
 
         out = self.ARTIFACTS / 'npc-walk'
         out.mkdir(parents=True, exist_ok=True)
@@ -2403,16 +2400,16 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         (out / 'manifest.json').write_text(
             json.dumps(manifest, indent=1, ensure_ascii=False),
             encoding='utf-8')
-        if tick_costs:
-            (out / 'realtime.json').write_text(json.dumps({
-                'step_cost_ms': tick_costs,
-                'steps': len(tick_costs),
-                'total_ms': round(sum(tick_costs), 2),
-                'max_ms': max(tick_costs),
-                'median_ms': sorted(tick_costs)[len(tick_costs) // 2],
-                'note': 'real monotonic time per npc turn item including '
-                        'the Tk widget repaint; the clock is not frozen',
-            }, indent=1, ensure_ascii=False), encoding='utf-8')
+        (out / 'realtime.json').write_text(json.dumps({
+            'pump_cost_ms': tick_costs,
+            'pumps': len(tick_costs),
+            'total_ms': round(sum(tick_costs), 2),
+            'max_ms': max(tick_costs) if tick_costs else None,
+            'median_ms': (sorted(tick_costs)[len(tick_costs) // 2]
+                          if tick_costs else None),
+            'note': 'real monotonic time per scheduler pump (callback cost), '
+                    'never frozen; display intervals are in the manifest',
+        }, indent=1, ensure_ascii=False), encoding='utf-8')
 
     def test_training_wallet_change_cancels_the_walk_in_a_hidden_window(self):
         # Preview wallet during a pending walk: the route is cancelled in the

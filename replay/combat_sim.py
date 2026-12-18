@@ -674,7 +674,7 @@ def _drain_events(run):
     return [payload for kind, payload in run if kind == 'event']
 
 
-def _cycle_turns_steps(sk):
+def _cycle_turns_steps(sk, clock=None):
     """The turn cycle as resumable items: ('event', e) / ('step', s).
 
     One implementation for both consumers: the synchronous path drains
@@ -702,7 +702,7 @@ def _cycle_turns_steps(sk):
             continue
         sk['current'] = nxt
         tgt, _ = _ai_target(sk, nxt, 'ilon' if nxt == 'zem' else 'hero')
-        for item in _ai_turn_steps(sk, nxt, tgt):
+        for item in _ai_turn_steps(sk, nxt, tgt, clock=clock):
             yield item
         if battle_over(st):
             break
@@ -839,7 +839,7 @@ advances the SAME run one item per movement tick.
     return _drain_events(_ai_turn_steps(sk, actor, target))
 
 
-def _ai_turn_steps(sk, actor, target):
+def _ai_turn_steps(sk, actor, target, clock=None):
     """One AI participant's turn through the resolver-shaped decision.
 
     begin_turn restores the actor's turn AP. The turn is a decision
@@ -924,7 +924,8 @@ def _ai_turn_steps(sk, actor, target):
                 # approach, then re-decide in the SAME turn (no second
                 # begin_turn) from the changed position/AP.
                 last = None
-                for kind, payload in _npc_approach_steps(sk, actor, target):
+                for kind, payload in _npc_approach_steps(sk, actor, target,
+                                                         clock=clock):
                     if kind == 'event':
                         last = payload
                     yield (kind, payload)
@@ -1046,13 +1047,23 @@ def _npc_approach(sk, actor, target) -> list:
             if kind == 'event']
 
 
-def _npc_approach_steps(sk, actor, target):
+def _npc_approach_steps(sk, actor, target, clock=None):
     """The bounded approach as resumable items.
 
     Yields ('step', s) after every executed walker advance
     (real float position, cell, AP and accumulator from the
     walker itself) and finally one ('event', summary) with
     the same fields the synchronous approach always returned.
+
+    ``clock`` is the caller's monotonic millisecond source for a
+    stepped consumer. The walker keeps its OWN local phase: each
+    approach takes its relative zero at the start and feeds the walker
+    ``phase + elapsed``, never the desktop uptime, so a paused clock
+    executes nothing, a repeated refresh changes nothing and intervals
+    accumulate without drift (strict ``now - last_tick > tick_ms``).
+    Between due instants it yields ('wait', w) and suspends; the
+    synchronous consumer passes no clock and keeps the immediate step
+    sequence unchanged.
     """
     from replay.ground_movement import ParticipantWalker
 
@@ -1106,9 +1117,29 @@ def _npc_approach_steps(sk, actor, target):
     walker.command(route, now)
     acc_before = walker.accumulator
     limit = config.get('max_ticks', 512)
+    if clock is not None:
+        start = clock()
+        if walker.last_tick is None:
+            walker.last_tick = 0  # the walker's own local zero
+        phase = walker.last_tick
     while walker.moving and walker.command_steps < limit:
-        now += walker.tick_ms + 1
+        if clock is None:
+            now += walker.tick_ms + 1
+        else:
+            target_now = phase + (clock() - start)
+            now = min(target_now, walker.last_tick + walker.tick_ms + 1)
+            if now - walker.last_tick <= walker.tick_ms:
+                # Nothing is due yet: suspend without touching the walker.
+                yield ('wait', {'actor': actor,
+                                'due_in': (walker.last_tick + walker.tick_ms
+                                           + 1 - target_now)})
+                continue
         walker.advance(now)
+        # The single source publishes the executed step: the model position
+        # and AP move with the walker, before the step is handed out, so a
+        # viewer body can never lag it or fall back to the cell centre.
+        positions[actor] = tuple(walker.cell)
+        pools[actor][1] = walker.ap
         yield ('step', {'actor': actor, 'round': sk['round'],
                         'cell': tuple(walker.cell),
                         'float': tuple(walker.float_world),

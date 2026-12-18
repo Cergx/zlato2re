@@ -6742,7 +6742,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if state.get('npc_turn') is not None:
             # The stepped NPC turn owns the tick: one resumable item per
             # tick; the hero neither moves nor spends AP meanwhile.
-            changed = _skirmish_ui().npc_turn_tick()
+            changed = _skirmish_ui().npc_turn_tick(now_ms)
         elif state.get('walk_command') is not None:
             # The stepped training walk owns the executor for this tick:
             # exactly one advance per tick, through the command only.

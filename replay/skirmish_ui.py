@@ -390,21 +390,28 @@ class SkirmishUI:
                 and not battle_over(sk['state'])):
             # Same run as the synchronous pass, advanced one item per
             # movement tick so every executed approach step is drawn.
-            self.state['npc_turn'] = {
-                'run': _cycle_turns_steps(sk), 'events': [],
-                'token': object(), 'actor': None}
+            turn = {'run': None, 'events': [], 'token': object(),
+                    'actor': None, 'now': 0}
+            # The run reads the turn's OWN clock: movement_tick hands in its
+            # monotonic reading, the approach derives its relative start
+            # from it and keeps the walker's carried phase.
+            turn['run'] = _cycle_turns_steps(sk, clock=lambda: turn['now'])
+            self.state['npc_turn'] = turn
             self._show('NPC turn running: stepping the approach...')
             self._refresh()
             return
         self.finish(sk, skirmish_end_turn(sk))
 
-    def npc_turn_tick(self):
-        """Advance the stepped NPC turn by one resumable item.
+    def npc_turn_tick(self, now_ms=None):
+        """Advance the stepped NPC turn by at most one executed step.
 
-        The single consumer of the run the synchronous path drains: one
-        walker step (position/AP published from the walker itself) or one
-        logged event per call. The finish runs exactly once when the run
-        is exhausted, with the full event list in its order.
+        now_ms is the caller's monotonic clock (movement_tick passes its
+        own reading). The approach consumes it through its relative start
+        and the walker's carried phase: a paused clock, a repeated
+        refresh or a late call of a cancelled turn executes nothing. The
+        model position/AP are published by combat_sim with each step, so
+        this method writes nothing itself; the one repaint is driven by
+        movement_tick from the returned flag.
         """
         turn = self.state.get('npc_turn')
         if turn is None or turn.get('cancelled'):
@@ -413,27 +420,34 @@ class SkirmishUI:
         if sk is None or not self.training():
             self._cancel_npc_turn()
             return False
-        try:
-            kind, payload = next(turn['run'])
-        except StopIteration:
-            self.state['npc_turn'] = None
-            self.finish(sk, turn['events'])
-            return False
-        if kind == 'event':
-            turn['events'].append(payload)
-            if payload.get('src') and turn.get('actor') is None:
-                turn['actor'] = payload['src']
-        else:
-            actor = payload.get('actor')
-            pools = sk['state'].get('pools') or {}
-            if actor in pools and payload.get('ap') is not None:
-                pools[actor][1] = payload['ap']
-            turn['actor'] = actor or turn.get('actor')
+        if now_ms is None:
+            now_ms = int(time.monotonic() * 1000)
+        turn['now'] = now_ms
+        while True:
+            try:
+                kind, payload = next(turn['run'])
+            except StopIteration:
+                self.state['npc_turn'] = None
+                self.finish(sk, turn['events'])
+                return False
+            if kind == 'wait':
+                return False
+            if kind == 'event':
+                turn['events'].append(payload)
+                if payload.get('src') and turn.get('actor') is None:
+                    turn['actor'] = payload['src']
+                if payload.get('via') == 'approach':
+                    # The arrival frame is its own tick: the following
+                    # decision and the first attack wait for the next one,
+                    # so a cancellation here can still stop them.
+                    return True
+                continue
+            # One executed step: the model already published it.
+            turn['actor'] = payload.get('actor') or turn.get('actor')
             self._show('NPC %s walking: %s AP %s' % (
-                actor, tuple(payload.get('cell') or ()),
+                payload.get('actor'), tuple(payload.get('cell') or ()),
                 payload.get('ap')))
-        self._refresh()
-        return True
+            return True
 
     # -- readout -----------------------------------------------------
     def markers(self):
