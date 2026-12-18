@@ -448,6 +448,328 @@ def silhouette_orders(records, kinds, rules):
     return out
 
 
+def case_verdict(prediction, best_key):
+    """Row, reflection and column verdicts are independent.
+
+    A different column never fails the row verdict: each dimension is
+    compared on its own, and the cell verdict is reported separately.
+    """
+    row, column, mirrored = best_key
+    return {'row_hit': row == prediction['row'],
+            'mirror_hit': mirrored == prediction['mirrored'],
+            'column_hit': column == prediction['column'],
+            'cell_hit': ([row, column] == prediction['cell']
+                         and mirrored == prediction['mirrored']),
+            'observed': [row, column, mirrored]}
+
+
+def case_counts_as_independent(binding_source):
+    """Only a code- or arrivals-proven binding counts as an independent run."""
+    return not binding_source.startswith('inferred')
+
+
+def run_cases(args):
+    import subprocess
+    import numpy as np
+    from PIL import Image
+    from save_reader import load_world
+    from item_labels import load_item_labels
+    from wear_appearance_report import open_paks, worn_table
+    from wear_slots import load_wear_slots
+    from wear_frame_order_probe import masked_ncc, top_peaks
+
+    predictions_bytes = open(args.cases, 'rb').read()
+    predictions_sha = hashlib.sha256(predictions_bytes).hexdigest()
+    predictions_commit = subprocess.run(
+        ['git', 'log', '--follow', '--format=%H', '--', args.cases],
+        capture_output=True, text=True, cwd=ROOT).stdout.split()[-1:]
+    doc = json.loads(predictions_bytes.decode('utf-8'))
+    save_bytes = open(args.save, 'rb').read()
+    world = load_world(save_bytes)[1]
+    worn = worn_table(world, load_item_labels(), load_wear_slots())
+    hand = [r['hand_slot'] for r in worn if r['hand_slot']]
+    profile = hand[0] if hand else 'noweapon_thrw'
+    action = 'rt_stay'
+    cells, base = load_cells(open_paks()['wear'], worn, profile, action,
+                            ACTIONS[action])
+    base_x, base_y, support_dx, support_dy = base
+    support = (base_x + support_dx, base_y + support_dy)
+    kinds = [kind for kind, _s, _g, _x, _y in cells]
+    templates = {}
+    for row in range(5):
+        for column in range(12):
+            for mirrored in (False, True):
+                placed = placed_cells(cells, row, column)
+                lum, mask, stats = fitting_template(placed)
+                if mirrored:
+                    lum, mask = mirror_canvas(lum, mask, mirror_axis(support[0]))
+                x0, y0, x1, y1 = bbox(mask)
+                templates[(row, column, mirrored)] = (
+                    lum[y0:y1, x0:x1], mask[y0:y1, x0:x1], (x0, y0), stats)
+
+    def score(frame_gray, P, key, window):
+        lum, mask, origin, _stats = templates[key]
+        x0 = max(0, P[0] - window)
+        y0 = max(0, P[1] - window)
+        win = frame_gray[y0:P[1] + window, x0:P[0] + window]
+        ncc, valid, _n = masked_ncc(win, lum, mask)
+        peaks = top_peaks(ncc, valid, count=2)
+        if not peaks:
+            return None
+        peak = peaks[0]
+        exact_x = P[0] + origin[0] - support[0] - x0
+        exact_y = P[1] + origin[1] - support[1] - y0
+        exact = (float(ncc[exact_y, exact_x])
+                 if 0 <= exact_y < ncc.shape[0]
+                 and 0 <= exact_x < ncc.shape[1]
+                 and valid[exact_y, exact_x] else None)
+        return {'key': list(key), 'score': peak['score'],
+                'peak': [x0 + peak['x'], y0 + peak['y']],
+                'no_shift_score': exact,
+                'expected': expected_top_left(P, origin, support, key[2])}
+
+    rows = []
+    for case in doc['cases']:
+        record = case['record']
+        P = case['P_world_minus_camera']
+        entry = {'id': case['id'], 'run': case['run'], 'png': case['png'],
+                 'phase': case['phase'],
+                 'binding_source': case['binding_source'],
+                 'counts_as_independent_run': case_counts_as_independent(
+                     case['binding_source']),
+                 'heading': record['heading'], 'frame': record['frame'],
+                 'action': record['action'],
+                 'position': record['position'], 'camera': record['camera'],
+                 'P_world_minus_camera': P,
+                 'prediction': case['prediction']}
+        if not os.path.exists(os.path.join(ROOT, case['png'])):
+            entry['verdict'] = {'refused': 'png missing'}
+            rows.append(entry)
+            continue
+        image = Image.open(os.path.join(ROOT, case['png']))
+        gray = np.asarray(image.convert('L'), dtype=float)
+        rgb = np.asarray(image.convert('RGB'))
+        entry['png_sha256'] = hashlib.sha256(
+            open(os.path.join(ROOT, case['png']), 'rb').read()).hexdigest()
+        ranked = sorted((r for r in (score(gray, P, (row, column, mirrored),
+                                          args.window)
+                                    for row in range(5)
+                                    for column in range(12)
+                                    for mirrored in (False, True))
+                         if r is not None),
+                        key=lambda e: -e['score'])
+        best = ranked[0]
+        key = tuple(best['key'])
+        shift = [best['peak'][0] - best['expected'][0],
+                 best['peak'][1] - best['expected'][1]]
+        rivals = {}
+        for tag, pick in (
+                ('other_row', lambda e: e['key'][2] == key[2]
+                 and e['key'][1] == key[1] and e['key'][0] != key[0]),
+                ('other_reflection', lambda e: e['key'][2] != key[2]
+                 and e['key'][0] == key[0] and e['key'][1] == key[1]),
+                ('other_column', lambda e: e['key'][2] == key[2]
+                 and e['key'][0] == key[0] and e['key'][1] != key[1]),
+                ('other_position', lambda e: abs(e['peak'][0] - best['peak'][0]) > 1
+                 or abs(e['peak'][1] - best['peak'][1]) > 1)):
+            candidates = [e for e in ranked if pick(e)]
+            rivals[tag] = candidates[0] if candidates else None
+        no_shift_ranked = sorted((e for e in ranked if e['no_shift_score']
+                                  is not None),
+                                 key=lambda e: -e['no_shift_score'])
+        # independent pixel control on the best registration
+        lum, mask, origin, _stats = templates[key]
+        ox, oy = best['peak']
+        halves = {}
+        for label, keep in (('checker_a', lambda yy, xx: (yy + xx) % 2 == 0),
+                            ('checker_b', lambda yy, xx: (yy + xx) % 2 == 1)):
+            ys, xs = np.nonzero(mask)
+            selected = [(yy, xx) for yy, xx in zip(ys.tolist(), xs.tolist())
+                        if keep(yy + origin[1], xx + origin[0])]
+            if len(selected) < 20:
+                halves[label] = None
+                continue
+            values = np.array([gray[oy + yy, ox + xx] for yy, xx in selected])
+            model = np.array([lum[yy, xx] for yy, xx in selected])
+            halves[label] = (float(np.corrcoef(values, model)[0, 1])
+                             if values.std() and model.std() else None)
+        # colour probe at the BEST cell (not at the predicted one)
+        probe = pair_probe(placed_cells(cells, key[0], key[1]), best['peak'],
+                          rgb, support, CONTESTED, key[2], kinds,
+                          NEIGHBOURHOOD)
+        split_ok = all(entry_['check_misses'] == 0
+                       for entry_ in probe['split_result'].values())
+        entry.update({
+            'png_sha256': entry['png_sha256'],
+            'best': {'key': best['key'], 'score': best['score'],
+                     'peak': best['peak'], 'shift': shift,
+                     'no_shift_score_at_best_cell': best['no_shift_score']},
+            'no_shift_ranking_top': no_shift_ranked[0]['key']
+            if no_shift_ranked else None,
+            'verdict': case_verdict(case['prediction'], best['key']),
+            'refusals': {
+                'score_below_0_99': best['score'] < 0.99,
+                'shift_not_zero': shift != [0, 0]},
+            'rivals': {tag: (e and {'key': e['key'], 'score': e['score']})
+                       for tag, e in rivals.items()},
+            'independent_pixel_control': halves,
+            'colour': {
+                'observed_at_contested':
+                    probe['contested']['observed_rgb'],
+                'covering': probe['contested']['covering'],
+                'layer_classes': probe['contested']['layer_classes'],
+                'single_coverage_pixels': probe['single_coverage_pixels'],
+                'rule_levels': {ch: probe['rules'][ch]['levels']
+                                for ch in probe['rules']},
+                'rule_conflicts': {ch: probe['rules'][ch]['conflicts']
+                                   for ch in probe['rules']},
+                'split_misses': {ch: probe['split_result'][ch]['check_misses']
+                                 for ch in probe['split_result']},
+                'split_unknown': {ch: probe['split_result'][ch]['check_unknown']
+                                  for ch in probe['split_result']},
+                'per_channel_model_validated': split_ok,
+                'note': 'channel model used only where the held-out split has '
+                        'no misses; unknown levels are not interpolated'},
+        })
+        rows.append(entry)
+
+    # heading spaces (movement756 samples) - stance formula applies to 0..7 only
+    sample_doc = json.load(open(os.path.join(ROOT, 'runs',
+                                            'movement756-repeated',
+                                            'samples.json'), encoding='utf-8'))
+    spaces = {}
+    for row in sample_doc['samples']:
+        movement = row['server']['movement']
+        key = '%d,%d,%d' % (movement['action'], movement['animation'],
+                           movement['tick_ms'])
+        spaces.setdefault(key, {})
+        spaces[key][str(movement['heading'])] = \
+            spaces[key].get(str(movement['heading']), 0) + 1
+    previous = json.load(open(os.path.join(
+        ROOT, 'evidence', 'wear-arrival-registration-20261218.json'),
+        encoding='utf-8'))
+    previous_six = [
+        {'run': 'movement756-repeated', 'frame': name,
+         'cell': entry['best']['key'][:2],
+         'mirrored': entry['best']['key'][2],
+         'heading': entry['server']['heading'],
+         'frame_number': entry['server']['frame'],
+         'score': entry['best']['score']}
+        for name, entry in previous['frames'].items()]
+    previous_six += [
+        {'run': 'movement757-route', 'frame': name,
+         'cell': entry['best'][:2], 'mirrored': entry['best'][2],
+         'heading': entry['heading'], 'frame_number': entry['server_frame'],
+         'score': entry['score']}
+        for name, entry in previous['control_run']['frames'].items()]
+    # per-heading table: row and mirror confirmation, columns kept apart
+    heading_table = {}
+    for h in range(8):
+        entries = [e for e in rows if 'best' in e and e['heading'] == h]
+        heading_table[str(h)] = {
+            'cases': [e['id'] for e in entries],
+            'independent_runs': sum(1 for e in entries
+                                    if e['counts_as_independent_run']),
+            'rows': sorted({e['best']['key'][0] for e in entries}),
+            'mirrors': sorted({e['best']['key'][2] for e in entries}),
+            'row_and_mirror_agree': all(
+                e['verdict']['row_hit'] and e['verdict']['mirror_hit']
+                for e in entries),
+            'columns': {e['id']: e['best']['key'][1] for e in entries},
+            'column_rule_hits': sum(1 for e in entries
+                                    if e['verdict']['column_hit']),
+            'scores': {e['id']: round(e['best']['score'], 5) for e in entries},
+            'predicted_row': min(h, 8 - h), 'predicted_mirrored': h > 4,
+            'previous_six': [{'run': s['run'], 'frame': s['frame'],
+                              'cell': s['cell'], 'mirrored': s['mirrored'],
+                              'score': round(s['score'], 5)}
+                             for s in previous_six if s['heading'] == h],
+            'all_observations_row_and_mirror_agree': all(
+                e['verdict']['row_hit'] and e['verdict']['mirror_hit']
+                for e in entries) and all(
+                s['cell'][0] == min(h, 8 - h) and s['mirrored'] == (h > 4)
+                for s in previous_six if s['heading'] == h)}
+    pair_2_6 = {
+        'h2': [e['id'] for e in rows if 'best' in e and e['heading'] == 2],
+        'h6': [e['id'] for e in rows if 'best' in e and e['heading'] == 6],
+        'same_row_opposite_reflection': (
+            all(e['best']['key'][0] == 2 for e in rows
+                if 'best' in e and e['heading'] in (2, 6))
+            and {e['best']['key'][2] for e in rows
+                 if 'best' in e and e['heading'] == 2}
+            == {False}
+            and {e['best']['key'][2] for e in rows
+                 if 'best' in e and e['heading'] == 6} == {True}),
+        'note': 'the reflection is not a function of the row'}
+    # HAD support vs the template bbox bottom centre
+    support_vs_bbox = {}
+    for name, key in (('return_r3c3_mirrored', (3, 3, True)),
+                      ('final_r1c2_straight', (1, 2, False))):
+        lum, mask, origin, _stats = templates[key]
+        y0, x0 = origin[1], origin[0]
+        h_, w_ = mask.shape
+        support_vs_bbox[name] = {
+            'bbox': [int(x0), int(y0), int(w_), int(h_)],
+            'bbox_bottom_centre': [x0 + w_ / 2.0, y0 + h_],
+            'had_support': list(support),
+            'support_minus_bottom_centre': [support[0] - (x0 + w_ / 2.0),
+                                            support[1] - (y0 + h_)]}
+    report = {
+        'title': 'Wear heading table from saved arrival frames',
+        'heading_table': heading_table,
+        'h2_vs_h6': pair_2_6,
+        'support_vs_bbox_bottom_centre': support_vs_bbox,
+        'column_summary': {
+            'column_equals_frame_minus_1': sum(
+                1 for e in rows if 'best' in e and e['verdict']['column_hit']),
+            'column_equals_frame_instead': {
+                e['id']: e['best']['key'][1] for e in rows
+                if 'best' in e and not e['verdict']['column_hit']
+                and e['best']['key'][1] == e['frame'] % 12},
+            'first_discriminating_observation': 'inside iteration1131: '
+                'frame 4 gives column 4 (west-south) and column 3 '
+                '(nonsouthwest): the column is not a function of the frame '
+                'alone across frames of one run',
+            'no_timer_mechanism_claimed': 'the frame is read at settle time '
+                'and the PNG at exposure; a display lag and a numbering '
+                'offset are both compatible with both columns'},
+        'no_shift_vs_window': {
+            e['id']: {'windowed': round(e['best']['score'], 6),
+                      'no_shift_at_best_cell':
+                          round(e['best']['no_shift_score_at_best_cell'], 6)
+                          if e['best']['no_shift_score_at_best_cell'] is not None
+                          else None,
+                      'no_shift_top_equals_windowed_top':
+                          e['no_shift_ranking_top'] == e['best']['key']}
+            for e in rows if 'best' in e},
+        'date': '2026-12-18',
+        'tool': 'tools/wear_arrival_registration.py --cases ...',
+        'predictions': {'file': os.path.relpath(args.cases, ROOT),
+                        'sha256': predictions_sha,
+                        'commit': predictions_commit[0]
+                        if predictions_commit else None,
+                        'note': 'the predictions were committed before any '
+                                'PNG was opened; this hash identifies the '
+                                'fixed set'},
+        'support': {'canvas': list(support),
+                    'source': 'base HAD data field origin + (h1[6], h1[7])'},
+        'heading_spaces': {
+            'stance_formula_applies_to': 'action=0 rows, headings 0..7',
+            'movement_space': 'action=4 rows carry 10..25; the port maps '
+                              'walk->idle with ground_movement.py:697',
+            'groups_in_movement756': spaces},
+        'previous_six_control': previous_six,
+        'cases': rows,
+    }
+    with open(args.cases_out, 'w', encoding='utf-8') as handle:
+        json.dump(report, handle, ensure_ascii=False, indent=1)
+        handle.write('\n')
+    for entry in rows:
+        print(entry['id'], entry['heading'], entry['frame'],
+              entry.get('verdict'))
+    print('out', os.path.relpath(args.cases_out, ROOT))
+
+
 def field_census(rows):
     """The client entity field named direction vs the server frame/heading.
 
@@ -615,7 +937,14 @@ def main(argv=None):
     parser.add_argument('--out', default=os.path.join(
         ROOT, 'evidence', 'wear-arrival-registration-20261218.json'))
     parser.add_argument('--window', type=int, default=110)
+    parser.add_argument('--cases', default=None,
+                        help='pre-registered predictions JSON: run the case mode')
+    parser.add_argument('--cases-out', default=os.path.join(
+        ROOT, 'evidence', 'wear-heading-table-20261218.json'))
     args = parser.parse_args(argv)
+    if args.cases:
+        run_cases(args)
+        return
 
     import numpy as np
     from PIL import Image

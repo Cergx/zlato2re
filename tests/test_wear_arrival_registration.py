@@ -18,7 +18,9 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
     if entry not in sys.path:
         sys.path.insert(0, entry)
 
-from wear_arrival_registration import (bind_arrivals, channel_rule,
+from wear_arrival_registration import (bind_arrivals,
+                                       case_counts_as_independent,
+                                       case_verdict, channel_rule,
                                        channel_tables, classify,
                                        column_from_frame, expected_top_left,
                                        mirror_canvas, mirror_axis,
@@ -106,6 +108,28 @@ class BindingTest(unittest.TestCase):
         self.assertEqual(problems['unused_entries'],
                          [{'key': 'x', 'phase': 'return-arrival'},
                           {'key': 'y', 'phase': 'return-arrival'}])
+
+
+class CaseVerdictTest(unittest.TestCase):
+    prediction = {'row': 2, 'column': 3, 'mirrored': True, 'cell': [2, 3]}
+
+    def test_row_verdict_is_independent_of_the_column(self):
+        verdict = case_verdict(self.prediction, [2, 5, True])
+        self.assertTrue(verdict['row_hit'])
+        self.assertTrue(verdict['mirror_hit'])
+        self.assertFalse(verdict['column_hit'])
+        self.assertFalse(verdict['cell_hit'])
+
+    def test_wrong_reflection_is_reported_alone(self):
+        verdict = case_verdict(self.prediction, [2, 3, False])
+        self.assertTrue(verdict['row_hit'])
+        self.assertFalse(verdict['mirror_hit'])
+        self.assertTrue(verdict['column_hit'])
+
+    def test_inferred_binding_is_not_an_independent_run(self):
+        self.assertFalse(case_counts_as_independent('inferred: arrival record'))
+        self.assertTrue(case_counts_as_independent('code: settled then capture'))
+        self.assertTrue(case_counts_as_independent("arrivals.json['northwest']"))
 
 
 class PlacementTest(unittest.TestCase):

@@ -1,0 +1,2733 @@
+{
+ "title": "Wear heading table from saved arrival frames",
+ "heading_table": {
+  "0": {
+   "cases": [
+    "1131-north",
+    "1004-final-h0",
+    "1004-second-h0",
+    "1004-third-h0"
+   ],
+   "independent_runs": 1,
+   "rows": [
+    0
+   ],
+   "mirrors": [
+    false
+   ],
+   "row_and_mirror_agree": true,
+   "columns": {
+    "1131-north": 2,
+    "1004-final-h0": 2,
+    "1004-second-h0": 3,
+    "1004-third-h0": 3
+   },
+   "column_rule_hits": 3,
+   "scores": {
+    "1131-north": 0.99914,
+    "1004-final-h0": 0.99919,
+    "1004-second-h0": 0.99934,
+    "1004-third-h0": 0.99936
+   },
+   "predicted_row": 0,
+   "predicted_mirrored": false,
+   "previous_six": [],
+   "all_observations_row_and_mirror_agree": true
+  },
+  "1": {
+   "cases": [
+    "758-northwest-control"
+   ],
+   "independent_runs": 1,
+   "rows": [
+    1
+   ],
+   "mirrors": [
+    false
+   ],
+   "row_and_mirror_agree": true,
+   "columns": {
+    "758-northwest-control": 3
+   },
+   "column_rule_hits": 1,
+   "scores": {
+    "758-northwest-control": 0.99935
+   },
+   "predicted_row": 1,
+   "predicted_mirrored": false,
+   "previous_six": [
+    {
+     "run": "movement756-repeated",
+     "frame": "final",
+     "cell": [
+      1,
+      2
+     ],
+     "mirrored": false,
+     "score": 0.99923
+    },
+    {
+     "run": "movement757-route",
+     "frame": "return",
+     "cell": [
+      1,
+      3
+     ],
+     "mirrored": false,
+     "score": 0.99929
+    }
+   ],
+   "all_observations_row_and_mirror_agree": true
+  },
+  "2": {
+   "cases": [
+    "1131-west-south"
+   ],
+   "independent_runs": 1,
+   "rows": [
+    2
+   ],
+   "mirrors": [
+    false
+   ],
+   "row_and_mirror_agree": true,
+   "columns": {
+    "1131-west-south": 4
+   },
+   "column_rule_hits": 0,
+   "scores": {
+    "1131-west-south": 0.99927
+   },
+   "predicted_row": 2,
+   "predicted_mirrored": false,
+   "previous_six": [],
+   "all_observations_row_and_mirror_agree": true
+  },
+  "3": {
+   "cases": [
+    "758-southwest-control",
+    "758-blocked-after-control"
+   ],
+   "independent_runs": 2,
+   "rows": [
+    3
+   ],
+   "mirrors": [
+    false
+   ],
+   "row_and_mirror_agree": true,
+   "columns": {
+    "758-southwest-control": 2,
+    "758-blocked-after-control": 3
+   },
+   "column_rule_hits": 2,
+   "scores": {
+    "758-southwest-control": 0.99929,
+    "758-blocked-after-control": 0.99936
+   },
+   "predicted_row": 3,
+   "predicted_mirrored": false,
+   "previous_six": [
+    {
+     "run": "movement756-repeated",
+     "frame": "after-mid",
+     "cell": [
+      3,
+      5
+     ],
+     "mirrored": false,
+     "score": 0.9994
+    }
+   ],
+   "all_observations_row_and_mirror_agree": true
+  },
+  "4": {
+   "cases": [
+    "1046-southward"
+   ],
+   "independent_runs": 0,
+   "rows": [
+    4
+   ],
+   "mirrors": [
+    false
+   ],
+   "row_and_mirror_agree": true,
+   "columns": {
+    "1046-southward": 3
+   },
+   "column_rule_hits": 0,
+   "scores": {
+    "1046-southward": 0.99882
+   },
+   "predicted_row": 4,
+   "predicted_mirrored": false,
+   "previous_six": [],
+   "all_observations_row_and_mirror_agree": true
+  },
+  "5": {
+   "cases": [],
+   "independent_runs": 0,
+   "rows": [],
+   "mirrors": [],
+   "row_and_mirror_agree": true,
+   "columns": {},
+   "column_rule_hits": 0,
+   "scores": {},
+   "predicted_row": 3,
+   "predicted_mirrored": true,
+   "previous_six": [
+    {
+     "run": "movement756-repeated",
+     "frame": "return",
+     "cell": [
+      3,
+      3
+     ],
+     "mirrored": true,
+     "score": 0.99949
+    },
+    {
+     "run": "movement757-route",
+     "frame": "after-mid",
+     "cell": [
+      3,
+      3
+     ],
+     "mirrored": true,
+     "score": 0.99937
+    },
+    {
+     "run": "movement757-route",
+     "frame": "final",
+     "cell": [
+      3,
+      2
+     ],
+     "mirrored": true,
+     "score": 0.99946
+    }
+   ],
+   "all_observations_row_and_mirror_agree": true
+  },
+  "6": {
+   "cases": [
+    "1006-nonsouthwest",
+    "1123-southward"
+   ],
+   "independent_runs": 0,
+   "rows": [
+    2
+   ],
+   "mirrors": [
+    true
+   ],
+   "row_and_mirror_agree": true,
+   "columns": {
+    "1006-nonsouthwest": 3,
+    "1123-southward": 3
+   },
+   "column_rule_hits": 1,
+   "scores": {
+    "1006-nonsouthwest": 0.99794,
+    "1123-southward": 0.99895
+   },
+   "predicted_row": 2,
+   "predicted_mirrored": true,
+   "previous_six": [],
+   "all_observations_row_and_mirror_agree": true
+  },
+  "7": {
+   "cases": [
+    "1131-nonsouthwest",
+    "758-northeast"
+   ],
+   "independent_runs": 2,
+   "rows": [
+    1
+   ],
+   "mirrors": [
+    true
+   ],
+   "row_and_mirror_agree": true,
+   "columns": {
+    "1131-nonsouthwest": 3,
+    "758-northeast": 3
+   },
+   "column_rule_hits": 1,
+   "scores": {
+    "1131-nonsouthwest": 0.9991,
+    "758-northeast": 0.99916
+   },
+   "predicted_row": 1,
+   "predicted_mirrored": true,
+   "previous_six": [],
+   "all_observations_row_and_mirror_agree": true
+  }
+ },
+ "h2_vs_h6": {
+  "h2": [
+   "1131-west-south"
+  ],
+  "h6": [
+   "1006-nonsouthwest",
+   "1123-southward"
+  ],
+  "same_row_opposite_reflection": true,
+  "note": "the reflection is not a function of the row"
+ },
+ "support_vs_bbox_bottom_centre": {
+  "return_r3c3_mirrored": {
+   "bbox": [
+    166,
+    138,
+    36,
+    94
+   ],
+   "bbox_bottom_centre": [
+    184.0,
+    232
+   ],
+   "had_support": [
+    182,
+    219
+   ],
+   "support_minus_bottom_centre": [
+    -2.0,
+    -13
+   ]
+  },
+  "final_r1c2_straight": {
+   "bbox": [
+    167,
+    146,
+    41,
+    82
+   ],
+   "bbox_bottom_centre": [
+    187.5,
+    228
+   ],
+   "had_support": [
+    182,
+    219
+   ],
+   "support_minus_bottom_centre": [
+    -5.5,
+    -9
+   ]
+  }
+ },
+ "column_summary": {
+  "column_equals_frame_minus_1": 8,
+  "column_equals_frame_instead": {
+   "1131-west-south": 4,
+   "1046-southward": 3,
+   "1123-southward": 3,
+   "758-northeast": 3,
+   "1004-third-h0": 3
+  },
+  "first_discriminating_observation": "inside iteration1131: frame 4 gives column 4 (west-south) and column 3 (nonsouthwest): the column is not a function of the frame alone across frames of one run",
+  "no_timer_mechanism_claimed": "the frame is read at settle time and the PNG at exposure; a display lag and a numbering offset are both compatible with both columns"
+ },
+ "no_shift_vs_window": {
+  "1131-north": {
+   "windowed": 0.999143,
+   "no_shift_at_best_cell": 0.999143,
+   "no_shift_top_equals_windowed_top": true
+  },
+  "1131-west-south": {
+   "windowed": 0.999266,
+   "no_shift_at_best_cell": 0.999266,
+   "no_shift_top_equals_windowed_top": true
+  },
+  "1131-nonsouthwest": {
+   "windowed": 0.999101,
+   "no_shift_at_best_cell": 0.999101,
+   "no_shift_top_equals_windowed_top": true
+  },
+  "1046-southward": {
+   "windowed": 0.99882,
+   "no_shift_at_best_cell": 0.99882,
+   "no_shift_top_equals_windowed_top": true
+  },
+  "1006-nonsouthwest": {
+   "windowed": 0.99794,
+   "no_shift_at_best_cell": 0.99794,
+   "no_shift_top_equals_windowed_top": true
+  },
+  "1123-southward": {
+   "windowed": 0.998954,
+   "no_shift_at_best_cell": 0.998954,
+   "no_shift_top_equals_windowed_top": true
+  },
+  "758-northwest-control": {
+   "windowed": 0.999346,
+   "no_shift_at_best_cell": 0.999346,
+   "no_shift_top_equals_windowed_top": true
+  },
+  "758-northeast": {
+   "windowed": 0.99916,
+   "no_shift_at_best_cell": 0.99916,
+   "no_shift_top_equals_windowed_top": true
+  },
+  "758-southwest-control": {
+   "windowed": 0.999293,
+   "no_shift_at_best_cell": 0.999293,
+   "no_shift_top_equals_windowed_top": true
+  },
+  "758-blocked-after-control": {
+   "windowed": 0.999357,
+   "no_shift_at_best_cell": 0.999357,
+   "no_shift_top_equals_windowed_top": true
+  },
+  "1004-final-h0": {
+   "windowed": 0.999191,
+   "no_shift_at_best_cell": 0.999191,
+   "no_shift_top_equals_windowed_top": true
+  },
+  "1004-second-h0": {
+   "windowed": 0.999335,
+   "no_shift_at_best_cell": 0.999335,
+   "no_shift_top_equals_windowed_top": true
+  },
+  "1004-third-h0": {
+   "windowed": 0.999363,
+   "no_shift_at_best_cell": 0.999363,
+   "no_shift_top_equals_windowed_top": true
+  }
+ },
+ "date": "2026-12-18",
+ "tool": "tools/wear_arrival_registration.py --cases ...",
+ "predictions": {
+  "file": "evidence\\wear-heading-predictions-20261218.json",
+  "sha256": "dd895deb0e57426a2fce25eedbd63a57de254f6ddcf4915fe445805dc148aeb1",
+  "commit": "980d106ae2776336b24e6b481df6737181872702",
+  "note": "the predictions were committed before any PNG was opened; this hash identifies the fixed set"
+ },
+ "support": {
+  "canvas": [
+   182,
+   219
+  ],
+  "source": "base HAD data field origin + (h1[6], h1[7])"
+ },
+ "heading_spaces": {
+  "stance_formula_applies_to": "action=0 rows, headings 0..7",
+  "movement_space": "action=4 rows carry 10..25; the port maps walk->idle with ground_movement.py:697",
+  "groups_in_movement756": {
+   "0,0,71": {
+    "1": 2162,
+    "3": 123,
+    "5": 106
+   },
+   "4,5,53": {
+    "13": 356,
+    "21": 84,
+    "10": 70,
+    "12": 51
+   },
+   "4,255,34": {
+    "15": 13,
+    "18": 12,
+    "19": 7,
+    "21": 7,
+    "17": 5,
+    "16": 5,
+    "14": 5,
+    "13": 5
+   },
+   "4,0,71": {
+    "3": 7
+   }
+  }
+ },
+ "previous_six_control": [
+  {
+   "run": "movement756-repeated",
+   "frame": "after-mid",
+   "cell": [
+    3,
+    5
+   ],
+   "mirrored": false,
+   "heading": 3,
+   "frame_number": 6,
+   "score": 0.9994046522487621
+  },
+  {
+   "run": "movement756-repeated",
+   "frame": "return",
+   "cell": [
+    3,
+    3
+   ],
+   "mirrored": true,
+   "heading": 5,
+   "frame_number": 4,
+   "score": 0.9994870085678632
+  },
+  {
+   "run": "movement756-repeated",
+   "frame": "final",
+   "cell": [
+    1,
+    2
+   ],
+   "mirrored": false,
+   "heading": 1,
+   "frame_number": 3,
+   "score": 0.9992344623463706
+  },
+  {
+   "run": "movement757-route",
+   "frame": "after-mid",
+   "cell": [
+    3,
+    3
+   ],
+   "mirrored": true,
+   "heading": 5,
+   "frame_number": 4,
+   "score": 0.999368851988389
+  },
+  {
+   "run": "movement757-route",
+   "frame": "return",
+   "cell": [
+    1,
+    3
+   ],
+   "mirrored": false,
+   "heading": 1,
+   "frame_number": 4,
+   "score": 0.999290399466126
+  },
+  {
+   "run": "movement757-route",
+   "frame": "final",
+   "cell": [
+    3,
+    2
+   ],
+   "mirrored": true,
+   "heading": 5,
+   "frame_number": 3,
+   "score": 0.9994619706176249
+  }
+ ],
+ "cases": [
+  {
+   "id": "1131-north",
+   "run": "iteration1131-four-slice-stage-attempt16",
+   "png": "runs/iteration1131-four-slice-stage-attempt16/screenshots/stage-arrival-north.png",
+   "phase": "iteration1131-supported-stage-north-arrival",
+   "binding_source": "code: generated-runner-attempt18.py settled() then capture_frame(stage-arrival-north.png)",
+   "counts_as_independent_run": true,
+   "heading": 0,
+   "frame": 3,
+   "action": 0,
+   "position": [
+    882,
+    713
+   ],
+   "camera": [
+    176,
+    294
+   ],
+   "P_world_minus_camera": [
+    706,
+    419
+   ],
+   "prediction": {
+    "row": 0,
+    "column": 2,
+    "mirrored": false,
+    "cell": [
+     0,
+     2
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     706,
+     419
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     711,
+     349
+    ],
+    "canvas_point_screen_mirrored": [
+     700,
+     349
+    ]
+   },
+   "png_sha256": "2ee616103b769a52887c7c2eec1526ed0e1ad53f3a0c80ed7c8d7a373edf8603",
+   "best": {
+    "key": [
+     0,
+     2,
+     false
+    ],
+    "score": 0.99914289121851,
+    "peak": [
+     691,
+     346
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "no_shift_score_at_best_cell": 0.99914289121851
+   },
+   "no_shift_ranking_top": [
+    0,
+    2,
+    false
+   ],
+   "verdict": {
+    "row_hit": true,
+    "mirror_hit": true,
+    "column_hit": true,
+    "cell_hit": true,
+    "observed": [
+     0,
+     2,
+     false
+    ]
+   },
+   "refusals": {
+    "score_below_0_99": false,
+    "shift_not_zero": false
+   },
+   "rivals": {
+    "other_row": {
+     "key": [
+      1,
+      2,
+      false
+     ],
+     "score": 0.4622847701697746
+    },
+    "other_reflection": {
+     "key": [
+      0,
+      2,
+      true
+     ],
+     "score": 0.5343123105747184
+    },
+    "other_column": {
+     "key": [
+      0,
+      4,
+      false
+     ],
+     "score": 0.9878312355157763
+    },
+    "other_position": {
+     "key": [
+      0,
+      9,
+      true
+     ],
+     "score": 0.552032158528378
+    }
+   },
+   "independent_pixel_control": {
+    "checker_a": 0.9991995105351686,
+    "checker_b": 0.9991139807362811
+   },
+   "colour": {
+    "observed_at_contested": [
+     56,
+     40,
+     56
+    ],
+    "covering": [],
+    "layer_classes": {},
+    "single_coverage_pixels": 433,
+    "rule_levels": {
+     "red": 29,
+     "green": 45,
+     "blue": 29
+    },
+    "rule_conflicts": {
+     "red": {},
+     "green": {},
+     "blue": {}
+    },
+    "split_misses": {
+     "red": 0,
+     "green": 0,
+     "blue": 0
+    },
+    "split_unknown": {
+     "red": 5,
+     "green": 7,
+     "blue": 5
+    },
+    "per_channel_model_validated": true,
+    "note": "channel model used only where the held-out split has no misses; unknown levels are not interpolated"
+   }
+  },
+  {
+   "id": "1131-west-south",
+   "run": "iteration1131-four-slice-stage-attempt16",
+   "png": "runs/iteration1131-four-slice-stage-attempt16/screenshots/stage-arrival-west-south.png",
+   "phase": "iteration1131-supported-stage-west-south-arrival",
+   "binding_source": "code: generated-runner-attempt18.py settled() then capture_frame(stage-arrival-west-south.png)",
+   "counts_as_independent_run": true,
+   "heading": 2,
+   "frame": 4,
+   "action": 0,
+   "position": [
+    810,
+    724
+   ],
+   "camera": [
+    176,
+    294
+   ],
+   "P_world_minus_camera": [
+    634,
+    430
+   ],
+   "prediction": {
+    "row": 2,
+    "column": 3,
+    "mirrored": false,
+    "cell": [
+     2,
+     3
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     634,
+     430
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     639,
+     360
+    ],
+    "canvas_point_screen_mirrored": [
+     628,
+     360
+    ]
+   },
+   "png_sha256": "537ca29b4899af0be32b86790d0f55e47dcd021a1c050a4c0b463089b5694ff5",
+   "best": {
+    "key": [
+     2,
+     4,
+     false
+    ],
+    "score": 0.9992663764641301,
+    "peak": [
+     614,
+     352
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "no_shift_score_at_best_cell": 0.9992663764641301
+   },
+   "no_shift_ranking_top": [
+    2,
+    4,
+    false
+   ],
+   "verdict": {
+    "row_hit": true,
+    "mirror_hit": true,
+    "column_hit": false,
+    "cell_hit": false,
+    "observed": [
+     2,
+     4,
+     false
+    ]
+   },
+   "refusals": {
+    "score_below_0_99": false,
+    "shift_not_zero": false
+   },
+   "rivals": {
+    "other_row": {
+     "key": [
+      1,
+      4,
+      false
+     ],
+     "score": 0.47962216849908906
+    },
+    "other_reflection": {
+     "key": [
+      2,
+      4,
+      true
+     ],
+     "score": 0.3363170153513172
+    },
+    "other_column": {
+     "key": [
+      2,
+      3,
+      false
+     ],
+     "score": 0.978546655103864
+    },
+    "other_position": {
+     "key": [
+      1,
+      6,
+      false
+     ],
+     "score": 0.5036546795603942
+    }
+   },
+   "independent_pixel_control": {
+    "checker_a": 0.9992564892037463,
+    "checker_b": 0.9992792313939542
+   },
+   "colour": {
+    "observed_at_contested": [
+     80,
+     56,
+     72
+    ],
+    "covering": [],
+    "layer_classes": {},
+    "single_coverage_pixels": 497,
+    "rule_levels": {
+     "red": 27,
+     "green": 46,
+     "blue": 28
+    },
+    "rule_conflicts": {
+     "red": {},
+     "green": {},
+     "blue": {}
+    },
+    "split_misses": {
+     "red": 0,
+     "green": 0,
+     "blue": 0
+    },
+    "split_unknown": {
+     "red": 3,
+     "green": 6,
+     "blue": 2
+    },
+    "per_channel_model_validated": true,
+    "note": "channel model used only where the held-out split has no misses; unknown levels are not interpolated"
+   }
+  },
+  {
+   "id": "1131-nonsouthwest",
+   "run": "iteration1131-four-slice-stage-attempt16",
+   "png": "runs/iteration1131-four-slice-stage-attempt16/screenshots/detour-arrival.png",
+   "phase": "nonsouthwest-arrival",
+   "binding_source": "code: generated-runner-attempt18.py settled(nonsouthwest-arrival) then capture_frame(detour-arrival.png)",
+   "counts_as_independent_run": true,
+   "heading": 7,
+   "frame": 4,
+   "action": 0,
+   "position": [
+    844,
+    618
+   ],
+   "camera": [
+    176,
+    294
+   ],
+   "P_world_minus_camera": [
+    668,
+    324
+   ],
+   "prediction": {
+    "row": 1,
+    "column": 3,
+    "mirrored": true,
+    "cell": [
+     1,
+     3
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     668,
+     324
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     673,
+     254
+    ],
+    "canvas_point_screen_mirrored": [
+     662,
+     254
+    ]
+   },
+   "png_sha256": "2e6be02499a87b41c29a95a8be04988b4e6abb56067e02406f5cc07afb8125c5",
+   "best": {
+    "key": [
+     1,
+     3,
+     true
+    ],
+    "score": 0.9991009649594379,
+    "peak": [
+     642,
+     251
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "no_shift_score_at_best_cell": 0.9991009649594379
+   },
+   "no_shift_ranking_top": [
+    1,
+    3,
+    true
+   ],
+   "verdict": {
+    "row_hit": true,
+    "mirror_hit": true,
+    "column_hit": true,
+    "cell_hit": true,
+    "observed": [
+     1,
+     3,
+     true
+    ]
+   },
+   "refusals": {
+    "score_below_0_99": false,
+    "shift_not_zero": false
+   },
+   "rivals": {
+    "other_row": {
+     "key": [
+      2,
+      3,
+      true
+     ],
+     "score": 0.47409723079781835
+    },
+    "other_reflection": {
+     "key": [
+      1,
+      3,
+      false
+     ],
+     "score": 0.4771436827517414
+    },
+    "other_column": {
+     "key": [
+      1,
+      4,
+      true
+     ],
+     "score": 0.989845128017569
+    },
+    "other_position": {
+     "key": [
+      0,
+      8,
+      false
+     ],
+     "score": 0.5751163390070467
+    }
+   },
+   "independent_pixel_control": {
+    "checker_a": 0.999148099526226,
+    "checker_b": 0.9990575398435316
+   },
+   "colour": {
+    "observed_at_contested": [
+     72,
+     44,
+     64
+    ],
+    "covering": [],
+    "layer_classes": {},
+    "single_coverage_pixels": 452,
+    "rule_levels": {
+     "red": 26,
+     "green": 45,
+     "blue": 27
+    },
+    "rule_conflicts": {
+     "red": {},
+     "green": {},
+     "blue": {}
+    },
+    "split_misses": {
+     "red": 0,
+     "green": 0,
+     "blue": 0
+    },
+    "split_unknown": {
+     "red": 2,
+     "green": 4,
+     "blue": 5
+    },
+    "per_channel_model_validated": true,
+    "note": "channel model used only where the held-out split has no misses; unknown levels are not interpolated"
+   }
+  },
+  {
+   "id": "1046-southward",
+   "run": "iteration1046-southward-correction-native2",
+   "png": "runs/iteration1046-southward-correction-native2/screenshots/detour-arrival.png",
+   "phase": "southward-contract-arrival",
+   "binding_source": "inferred: arrivals.json arrival record; unique arrival phase and unique detour PNG; no retained producer",
+   "counts_as_independent_run": false,
+   "heading": 4,
+   "frame": 3,
+   "action": 0,
+   "position": [
+    714,
+    750
+   ],
+   "camera": [
+    176,
+    294
+   ],
+   "P_world_minus_camera": [
+    538,
+    456
+   ],
+   "prediction": {
+    "row": 4,
+    "column": 2,
+    "mirrored": false,
+    "cell": [
+     4,
+     2
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     538,
+     456
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     543,
+     386
+    ],
+    "canvas_point_screen_mirrored": [
+     532,
+     386
+    ]
+   },
+   "png_sha256": "8725fab76751e231e236cd9f02e2d221c0d72d14122055ce44bd208bc7ad21d5",
+   "best": {
+    "key": [
+     4,
+     3,
+     false
+    ],
+    "score": 0.9988201132757059,
+    "peak": [
+     516,
+     375
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "no_shift_score_at_best_cell": 0.9988201132757059
+   },
+   "no_shift_ranking_top": [
+    4,
+    3,
+    false
+   ],
+   "verdict": {
+    "row_hit": true,
+    "mirror_hit": true,
+    "column_hit": false,
+    "cell_hit": false,
+    "observed": [
+     4,
+     3,
+     false
+    ]
+   },
+   "refusals": {
+    "score_below_0_99": false,
+    "shift_not_zero": false
+   },
+   "rivals": {
+    "other_row": {
+     "key": [
+      2,
+      3,
+      false
+     ],
+     "score": 0.4486997895286742
+    },
+    "other_reflection": {
+     "key": [
+      4,
+      3,
+      true
+     ],
+     "score": 0.33779384885648195
+    },
+    "other_column": {
+     "key": [
+      4,
+      2,
+      false
+     ],
+     "score": 0.9843065441818751
+    },
+    "other_position": {
+     "key": [
+      1,
+      3,
+      true
+     ],
+     "score": 0.5382080839232939
+    }
+   },
+   "independent_pixel_control": {
+    "checker_a": 0.9987137692529853,
+    "checker_b": 0.9989248241800045
+   },
+   "colour": {
+    "observed_at_contested": [
+     120,
+     92,
+     184
+    ],
+    "covering": [
+     {
+      "layer": "helmet",
+      "alpha": 255,
+      "rgb565": [
+       64,
+       76,
+       80
+      ]
+     },
+     {
+      "layer": "weapon",
+      "alpha": 255,
+      "rgb565": [
+       184,
+       188,
+       184
+      ]
+     }
+    ],
+    "layer_classes": {
+     "helmet": {
+      "red": "match:40",
+      "green": "match:36",
+      "blue": "match:80"
+     },
+     "weapon": {
+      "red": "match:120",
+      "green": "match:92",
+      "blue": "match:184"
+     }
+    },
+    "single_coverage_pixels": 572,
+    "rule_levels": {
+     "red": 27,
+     "green": 44,
+     "blue": 25
+    },
+    "rule_conflicts": {
+     "red": {},
+     "green": {},
+     "blue": {}
+    },
+    "split_misses": {
+     "red": 0,
+     "green": 0,
+     "blue": 0
+    },
+    "split_unknown": {
+     "red": 0,
+     "green": 0,
+     "blue": 0
+    },
+    "per_channel_model_validated": true,
+    "note": "channel model used only where the held-out split has no misses; unknown levels are not interpolated"
+   }
+  },
+  {
+   "id": "1006-nonsouthwest",
+   "run": "iteration1006-nonsouthwest-arrival",
+   "png": "runs/iteration1006-nonsouthwest-arrival/screenshots/detour-arrival.png",
+   "phase": "nonsouthwest-arrival",
+   "binding_source": "inferred: arrivals.json arrival record; unique arrival phase and unique detour PNG; no retained producer",
+   "counts_as_independent_run": false,
+   "heading": 6,
+   "frame": 4,
+   "action": 0,
+   "position": [
+    915,
+    697
+   ],
+   "camera": [
+    176,
+    294
+   ],
+   "P_world_minus_camera": [
+    739,
+    403
+   ],
+   "prediction": {
+    "row": 2,
+    "column": 3,
+    "mirrored": true,
+    "cell": [
+     2,
+     3
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     739,
+     403
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     744,
+     333
+    ],
+    "canvas_point_screen_mirrored": [
+     733,
+     333
+    ]
+   },
+   "png_sha256": "4aa425a417dd04078ce5e1fce7940036e46d6afef28482a7c400f3782249cabf",
+   "best": {
+    "key": [
+     2,
+     3,
+     true
+    ],
+    "score": 0.997939789684017,
+    "peak": [
+     717,
+     325
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "no_shift_score_at_best_cell": 0.997939789684017
+   },
+   "no_shift_ranking_top": [
+    2,
+    3,
+    true
+   ],
+   "verdict": {
+    "row_hit": true,
+    "mirror_hit": true,
+    "column_hit": true,
+    "cell_hit": true,
+    "observed": [
+     2,
+     3,
+     true
+    ]
+   },
+   "refusals": {
+    "score_below_0_99": false,
+    "shift_not_zero": false
+   },
+   "rivals": {
+    "other_row": {
+     "key": [
+      1,
+      3,
+      true
+     ],
+     "score": 0.4620330090912854
+    },
+    "other_reflection": {
+     "key": [
+      2,
+      3,
+      false
+     ],
+     "score": 0.3839429176171027
+    },
+    "other_column": {
+     "key": [
+      2,
+      4,
+      true
+     ],
+     "score": 0.9625609925639816
+    },
+    "other_position": {
+     "key": [
+      0,
+      7,
+      false
+     ],
+     "score": 0.5154539805847906
+    }
+   },
+   "independent_pixel_control": {
+    "checker_a": 0.9964598788792655,
+    "checker_b": 0.9993227137513854
+   },
+   "colour": {
+    "observed_at_contested": [
+     40,
+     68,
+     64
+    ],
+    "covering": [
+     {
+      "layer": "helmet",
+      "alpha": 255,
+      "rgb565": [
+       56,
+       64,
+       64
+      ]
+     }
+    ],
+    "layer_classes": {
+     "helmet": {
+      "red": "match:40",
+      "green": "match:68",
+      "blue": "match:64"
+     }
+    },
+    "single_coverage_pixels": 508,
+    "rule_levels": {
+     "red": 27,
+     "green": 45,
+     "blue": 27
+    },
+    "rule_conflicts": {
+     "red": {
+      "80": [
+       56,
+       144
+      ]
+     },
+     "green": {
+      "32": [
+       44,
+       48
+      ],
+      "80": [
+       68,
+       76
+      ]
+     },
+     "blue": {
+      "16": [
+       16,
+       64
+      ],
+      "72": [
+       72,
+       168
+      ]
+     }
+    },
+    "split_misses": {
+     "red": 0,
+     "green": 1,
+     "blue": 1
+    },
+    "split_unknown": {
+     "red": 0,
+     "green": 2,
+     "blue": 0
+    },
+    "per_channel_model_validated": false,
+    "note": "channel model used only where the held-out split has no misses; unknown levels are not interpolated"
+   }
+  },
+  {
+   "id": "1123-southward",
+   "run": "iteration1123-se-indirect",
+   "png": "runs/iteration1123-se-indirect/screenshots/detour-arrival.png",
+   "phase": "southward-contract-arrival",
+   "binding_source": "inferred: arrivals.json arrival record; unique arrival phase and unique detour PNG; no retained producer",
+   "counts_as_independent_run": false,
+   "heading": 6,
+   "frame": 3,
+   "action": 0,
+   "position": [
+    918,
+    760
+   ],
+   "camera": [
+    176,
+    294
+   ],
+   "P_world_minus_camera": [
+    742,
+    466
+   ],
+   "prediction": {
+    "row": 2,
+    "column": 2,
+    "mirrored": true,
+    "cell": [
+     2,
+     2
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     742,
+     466
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     747,
+     396
+    ],
+    "canvas_point_screen_mirrored": [
+     736,
+     396
+    ]
+   },
+   "png_sha256": "729c0425daacce3f815292f5503efccd85fb98874b319defb341aba301dc85ce",
+   "best": {
+    "key": [
+     2,
+     3,
+     true
+    ],
+    "score": 0.9989539782108231,
+    "peak": [
+     720,
+     388
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "no_shift_score_at_best_cell": 0.9989539782108231
+   },
+   "no_shift_ranking_top": [
+    2,
+    3,
+    true
+   ],
+   "verdict": {
+    "row_hit": true,
+    "mirror_hit": true,
+    "column_hit": false,
+    "cell_hit": false,
+    "observed": [
+     2,
+     3,
+     true
+    ]
+   },
+   "refusals": {
+    "score_below_0_99": false,
+    "shift_not_zero": false
+   },
+   "rivals": {
+    "other_row": {
+     "key": [
+      1,
+      3,
+      true
+     ],
+     "score": 0.5060527522569879
+    },
+    "other_reflection": {
+     "key": [
+      2,
+      3,
+      false
+     ],
+     "score": 0.4348380208016262
+    },
+    "other_column": {
+     "key": [
+      2,
+      4,
+      true
+     ],
+     "score": 0.9712487573577452
+    },
+    "other_position": {
+     "key": [
+      0,
+      8,
+      true
+     ],
+     "score": 0.5340544709310495
+    }
+   },
+   "independent_pixel_control": {
+    "checker_a": 0.9989337204622464,
+    "checker_b": 0.9989731290563973
+   },
+   "colour": {
+    "observed_at_contested": [
+     32,
+     52,
+     64
+    ],
+    "covering": [
+     {
+      "layer": "helmet",
+      "alpha": 255,
+      "rgb565": [
+       56,
+       64,
+       64
+      ]
+     }
+    ],
+    "layer_classes": {
+     "helmet": {
+      "red": "match:32",
+      "green": "match:52",
+      "blue": "match:64"
+     }
+    },
+    "single_coverage_pixels": 508,
+    "rule_levels": {
+     "red": 27,
+     "green": 45,
+     "blue": 27
+    },
+    "rule_conflicts": {
+     "red": {},
+     "green": {},
+     "blue": {}
+    },
+    "split_misses": {
+     "red": 0,
+     "green": 0,
+     "blue": 0
+    },
+    "split_unknown": {
+     "red": 0,
+     "green": 2,
+     "blue": 0
+    },
+    "per_channel_model_validated": true,
+    "note": "channel model used only where the held-out split has no misses; unknown levels are not interpolated"
+   }
+  },
+  {
+   "id": "758-northwest-control",
+   "run": "movement758-terrain",
+   "png": "runs/movement758-terrain/screenshots/northwest-arrival.png",
+   "phase": "northwest-arrival",
+   "binding_source": "code: observe.py settled(northwest-arrival) then capture_frame",
+   "counts_as_independent_run": true,
+   "heading": 1,
+   "frame": 4,
+   "action": 0,
+   "position": [
+    844,
+    668
+   ],
+   "camera": [
+    176,
+    294
+   ],
+   "P_world_minus_camera": [
+    668,
+    374
+   ],
+   "prediction": {
+    "row": 1,
+    "column": 3,
+    "mirrored": false,
+    "cell": [
+     1,
+     3
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     668,
+     374
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     673,
+     304
+    ],
+    "canvas_point_screen_mirrored": [
+     662,
+     304
+    ]
+   },
+   "png_sha256": "05edca458eb5c8443b7ef957e2ee3de32097b0977df4f178ac136c5697b42c82",
+   "best": {
+    "key": [
+     1,
+     3,
+     false
+    ],
+    "score": 0.9993455995803091,
+    "peak": [
+     653,
+     301
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "no_shift_score_at_best_cell": 0.9993455995803091
+   },
+   "no_shift_ranking_top": [
+    1,
+    3,
+    false
+   ],
+   "verdict": {
+    "row_hit": true,
+    "mirror_hit": true,
+    "column_hit": true,
+    "cell_hit": true,
+    "observed": [
+     1,
+     3,
+     false
+    ]
+   },
+   "refusals": {
+    "score_below_0_99": false,
+    "shift_not_zero": false
+   },
+   "rivals": {
+    "other_row": {
+     "key": [
+      0,
+      3,
+      false
+     ],
+     "score": 0.5104520089244831
+    },
+    "other_reflection": {
+     "key": [
+      1,
+      3,
+      true
+     ],
+     "score": 0.4271049013823169
+    },
+    "other_column": {
+     "key": [
+      1,
+      4,
+      false
+     ],
+     "score": 0.9898645524221994
+    },
+    "other_position": {
+     "key": [
+      0,
+      10,
+      false
+     ],
+     "score": 0.549878858350476
+    }
+   },
+   "independent_pixel_control": {
+    "checker_a": 0.9992979129034992,
+    "checker_b": 0.999393195279647
+   },
+   "colour": {
+    "observed_at_contested": [
+     80,
+     56,
+     48
+    ],
+    "covering": [],
+    "layer_classes": {},
+    "single_coverage_pixels": 452,
+    "rule_levels": {
+     "red": 26,
+     "green": 45,
+     "blue": 27
+    },
+    "rule_conflicts": {
+     "red": {},
+     "green": {},
+     "blue": {}
+    },
+    "split_misses": {
+     "red": 0,
+     "green": 0,
+     "blue": 0
+    },
+    "split_unknown": {
+     "red": 2,
+     "green": 4,
+     "blue": 5
+    },
+    "per_channel_model_validated": true,
+    "note": "channel model used only where the held-out split has no misses; unknown levels are not interpolated"
+   }
+  },
+  {
+   "id": "758-northeast",
+   "run": "movement758-terrain",
+   "png": "runs/movement758-terrain/screenshots/northeast-arrival.png",
+   "phase": "northeast-arrival",
+   "binding_source": "code: observe.py settled(northeast-arrival) then capture_frame",
+   "counts_as_independent_run": true,
+   "heading": 7,
+   "frame": 3,
+   "action": 0,
+   "position": [
+    917,
+    626
+   ],
+   "camera": [
+    176,
+    294
+   ],
+   "P_world_minus_camera": [
+    741,
+    332
+   ],
+   "prediction": {
+    "row": 1,
+    "column": 2,
+    "mirrored": true,
+    "cell": [
+     1,
+     2
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     741,
+     332
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     746,
+     262
+    ],
+    "canvas_point_screen_mirrored": [
+     735,
+     262
+    ]
+   },
+   "png_sha256": "ec6b1972fc6257e09c25e52fb2256c17081014fce248fef24826d53838b67494",
+   "best": {
+    "key": [
+     1,
+     3,
+     true
+    ],
+    "score": 0.9991599061484563,
+    "peak": [
+     715,
+     259
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "no_shift_score_at_best_cell": 0.9991599061484563
+   },
+   "no_shift_ranking_top": [
+    1,
+    3,
+    true
+   ],
+   "verdict": {
+    "row_hit": true,
+    "mirror_hit": true,
+    "column_hit": false,
+    "cell_hit": false,
+    "observed": [
+     1,
+     3,
+     true
+    ]
+   },
+   "refusals": {
+    "score_below_0_99": false,
+    "shift_not_zero": false
+   },
+   "rivals": {
+    "other_row": {
+     "key": [
+      0,
+      3,
+      true
+     ],
+     "score": 0.4712888154301617
+    },
+    "other_reflection": {
+     "key": [
+      1,
+      3,
+      false
+     ],
+     "score": 0.4804227338358796
+    },
+    "other_column": {
+     "key": [
+      1,
+      4,
+      true
+     ],
+     "score": 0.9810693810740955
+    },
+    "other_position": {
+     "key": [
+      0,
+      6,
+      false
+     ],
+     "score": 0.5403548174068286
+    }
+   },
+   "independent_pixel_control": {
+    "checker_a": 0.9992206076270268,
+    "checker_b": 0.9991066762804529
+   },
+   "colour": {
+    "observed_at_contested": [
+     24,
+     16,
+     16
+    ],
+    "covering": [],
+    "layer_classes": {},
+    "single_coverage_pixels": 452,
+    "rule_levels": {
+     "red": 26,
+     "green": 45,
+     "blue": 27
+    },
+    "rule_conflicts": {
+     "red": {},
+     "green": {},
+     "blue": {}
+    },
+    "split_misses": {
+     "red": 0,
+     "green": 0,
+     "blue": 0
+    },
+    "split_unknown": {
+     "red": 2,
+     "green": 4,
+     "blue": 5
+    },
+    "per_channel_model_validated": true,
+    "note": "channel model used only where the held-out split has no misses; unknown levels are not interpolated"
+   }
+  },
+  {
+   "id": "758-southwest-control",
+   "run": "movement758-terrain",
+   "png": "runs/movement758-terrain/screenshots/southwest-arrival.png",
+   "phase": "southwest-arrival",
+   "binding_source": "code: observe.py settled(southwest-arrival) then capture_frame",
+   "counts_as_independent_run": true,
+   "heading": 3,
+   "frame": 3,
+   "action": 0,
+   "position": [
+    846,
+    769
+   ],
+   "camera": [
+    176,
+    294
+   ],
+   "P_world_minus_camera": [
+    670,
+    475
+   ],
+   "prediction": {
+    "row": 3,
+    "column": 2,
+    "mirrored": false,
+    "cell": [
+     3,
+     2
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     670,
+     475
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     675,
+     405
+    ],
+    "canvas_point_screen_mirrored": [
+     664,
+     405
+    ]
+   },
+   "png_sha256": "16701479ff2a59e296908098948f326ae57a5e8dfc89817774ea0b69fa1005dd",
+   "best": {
+    "key": [
+     3,
+     2,
+     false
+    ],
+    "score": 0.9992931604171328,
+    "peak": [
+     650,
+     394
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "no_shift_score_at_best_cell": 0.9992931604171328
+   },
+   "no_shift_ranking_top": [
+    3,
+    2,
+    false
+   ],
+   "verdict": {
+    "row_hit": true,
+    "mirror_hit": true,
+    "column_hit": true,
+    "cell_hit": true,
+    "observed": [
+     3,
+     2,
+     false
+    ]
+   },
+   "refusals": {
+    "score_below_0_99": false,
+    "shift_not_zero": false
+   },
+   "rivals": {
+    "other_row": {
+     "key": [
+      1,
+      2,
+      false
+     ],
+     "score": 0.5069423429030832
+    },
+    "other_reflection": {
+     "key": [
+      3,
+      2,
+      true
+     ],
+     "score": 0.3640780057048098
+    },
+    "other_column": {
+     "key": [
+      3,
+      4,
+      false
+     ],
+     "score": 0.9715534378320199
+    },
+    "other_position": {
+     "key": [
+      1,
+      6,
+      true
+     ],
+     "score": 0.5481219537467068
+    }
+   },
+   "independent_pixel_control": {
+    "checker_a": 0.9992537558260793,
+    "checker_b": 0.9993338790779926
+   },
+   "colour": {
+    "observed_at_contested": [
+     88,
+     100,
+     104
+    ],
+    "covering": [
+     {
+      "layer": "helmet",
+      "alpha": 255,
+      "rgb565": [
+       64,
+       76,
+       80
+      ]
+     },
+     {
+      "layer": "weapon",
+      "alpha": 255,
+      "rgb565": [
+       112,
+       104,
+       104
+      ]
+     }
+    ],
+    "layer_classes": {
+     "helmet": {
+      "red": "match:48",
+      "green": "match:80",
+      "blue": "match:80"
+     },
+     "weapon": {
+      "red": "match:88",
+      "green": "match:100",
+      "blue": "match:104"
+     }
+    },
+    "single_coverage_pixels": 536,
+    "rule_levels": {
+     "red": 28,
+     "green": 45,
+     "blue": 26
+    },
+    "rule_conflicts": {
+     "red": {},
+     "green": {},
+     "blue": {}
+    },
+    "split_misses": {
+     "red": 0,
+     "green": 0,
+     "blue": 0
+    },
+    "split_unknown": {
+     "red": 1,
+     "green": 2,
+     "blue": 0
+    },
+    "per_channel_model_validated": true,
+    "note": "channel model used only where the held-out split has no misses; unknown levels are not interpolated"
+   }
+  },
+  {
+   "id": "758-blocked-after-control",
+   "run": "movement758-terrain",
+   "png": "runs/movement758-terrain/screenshots/after-blocked-target-control.png",
+   "phase": "after-blocked-target-control",
+   "binding_source": "code: observe.py records blocked_after then capture_frame(after-blocked-target-control.png)",
+   "counts_as_independent_run": true,
+   "heading": 3,
+   "frame": 4,
+   "action": 0,
+   "position": [
+    846,
+    769
+   ],
+   "camera": [
+    176,
+    294
+   ],
+   "P_world_minus_camera": [
+    670,
+    475
+   ],
+   "prediction": {
+    "row": 3,
+    "column": 3,
+    "mirrored": false,
+    "cell": [
+     3,
+     3
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     670,
+     475
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     675,
+     405
+    ],
+    "canvas_point_screen_mirrored": [
+     664,
+     405
+    ]
+   },
+   "png_sha256": "bdd7ad67e6d512cc85117681e9800bdbf1bdcb7a3a4d3122e0a1a4b568f50ee2",
+   "best": {
+    "key": [
+     3,
+     3,
+     false
+    ],
+    "score": 0.9993565589058478,
+    "peak": [
+     650,
+     394
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "no_shift_score_at_best_cell": 0.9993565589058478
+   },
+   "no_shift_ranking_top": [
+    3,
+    3,
+    false
+   ],
+   "verdict": {
+    "row_hit": true,
+    "mirror_hit": true,
+    "column_hit": true,
+    "cell_hit": true,
+    "observed": [
+     3,
+     3,
+     false
+    ]
+   },
+   "refusals": {
+    "score_below_0_99": false,
+    "shift_not_zero": false
+   },
+   "rivals": {
+    "other_row": {
+     "key": [
+      1,
+      3,
+      false
+     ],
+     "score": 0.5243537245720485
+    },
+    "other_reflection": {
+     "key": [
+      3,
+      3,
+      true
+     ],
+     "score": 0.3697412923697977
+    },
+    "other_column": {
+     "key": [
+      3,
+      4,
+      false
+     ],
+     "score": 0.9822482985667302
+    },
+    "other_position": {
+     "key": [
+      1,
+      3,
+      false
+     ],
+     "score": 0.5243537245720485
+    }
+   },
+   "independent_pixel_control": {
+    "checker_a": 0.9993109404548984,
+    "checker_b": 0.9994075753351589
+   },
+   "colour": {
+    "observed_at_contested": [
+     64,
+     52,
+     80
+    ],
+    "covering": [
+     {
+      "layer": "helmet",
+      "alpha": 255,
+      "rgb565": [
+       64,
+       76,
+       80
+      ]
+     },
+     {
+      "layer": "weapon",
+      "alpha": 255,
+      "rgb565": [
+       80,
+       80,
+       80
+      ]
+     }
+    ],
+    "layer_classes": {
+     "helmet": {
+      "red": "match:48",
+      "green": "unknown",
+      "blue": "match:80"
+     },
+     "weapon": {
+      "red": "match:64",
+      "green": "match:52",
+      "blue": "match:80"
+     }
+    },
+    "single_coverage_pixels": 533,
+    "rule_levels": {
+     "red": 28,
+     "green": 45,
+     "blue": 26
+    },
+    "rule_conflicts": {
+     "red": {},
+     "green": {},
+     "blue": {}
+    },
+    "split_misses": {
+     "red": 0,
+     "green": 0,
+     "blue": 0
+    },
+    "split_unknown": {
+     "red": 1,
+     "green": 6,
+     "blue": 0
+    },
+    "per_channel_model_validated": true,
+    "note": "channel model used only where the held-out split has no misses; unknown levels are not interpolated"
+   }
+  },
+  {
+   "id": "1004-final-h0",
+   "run": "iteration1004-native-route-arrival-final",
+   "png": "runs/iteration1004-native-route-arrival-final/screenshots/staging-arrival.png",
+   "phase": "native-stage-arrival",
+   "binding_source": "inferred: unique staging PNG, native-stage-arrival is the only staging phase before the detour phases; no retained producer",
+   "counts_as_independent_run": false,
+   "heading": 0,
+   "frame": 3,
+   "action": 0,
+   "position": [
+    882,
+    643
+   ],
+   "camera": [
+    176,
+    294
+   ],
+   "P_world_minus_camera": [
+    706,
+    349
+   ],
+   "prediction": {
+    "row": 0,
+    "column": 2,
+    "mirrored": false,
+    "cell": [
+     0,
+     2
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     706,
+     349
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     711,
+     279
+    ],
+    "canvas_point_screen_mirrored": [
+     700,
+     279
+    ]
+   },
+   "png_sha256": "306f930de45e2485f6021e0159d1109d719bec9e5397572ebffcf8a7805b8c6f",
+   "best": {
+    "key": [
+     0,
+     2,
+     false
+    ],
+    "score": 0.9991906138963926,
+    "peak": [
+     691,
+     276
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "no_shift_score_at_best_cell": 0.9991906138963926
+   },
+   "no_shift_ranking_top": [
+    0,
+    2,
+    false
+   ],
+   "verdict": {
+    "row_hit": true,
+    "mirror_hit": true,
+    "column_hit": true,
+    "cell_hit": true,
+    "observed": [
+     0,
+     2,
+     false
+    ]
+   },
+   "refusals": {
+    "score_below_0_99": false,
+    "shift_not_zero": false
+   },
+   "rivals": {
+    "other_row": {
+     "key": [
+      1,
+      2,
+      false
+     ],
+     "score": 0.4699998752400567
+    },
+    "other_reflection": {
+     "key": [
+      0,
+      2,
+      true
+     ],
+     "score": 0.4727663754745274
+    },
+    "other_column": {
+     "key": [
+      0,
+      4,
+      false
+     ],
+     "score": 0.9873507320718686
+    },
+    "other_position": {
+     "key": [
+      0,
+      9,
+      true
+     ],
+     "score": 0.5078128896973451
+    }
+   },
+   "independent_pixel_control": {
+    "checker_a": 0.999187974963363,
+    "checker_b": 0.9992112534874088
+   },
+   "colour": {
+    "observed_at_contested": [
+     40,
+     28,
+     24
+    ],
+    "covering": [],
+    "layer_classes": {},
+    "single_coverage_pixels": 433,
+    "rule_levels": {
+     "red": 29,
+     "green": 45,
+     "blue": 29
+    },
+    "rule_conflicts": {
+     "red": {},
+     "green": {},
+     "blue": {}
+    },
+    "split_misses": {
+     "red": 0,
+     "green": 0,
+     "blue": 0
+    },
+    "split_unknown": {
+     "red": 5,
+     "green": 7,
+     "blue": 5
+    },
+    "per_channel_model_validated": true,
+    "note": "channel model used only where the held-out split has no misses; unknown levels are not interpolated"
+   }
+  },
+  {
+   "id": "1004-second-h0",
+   "run": "iteration1004-staged-terrain-detour-second",
+   "png": "runs/iteration1004-staged-terrain-detour-second/screenshots/staging-arrival.png",
+   "phase": "native-stage-arrival",
+   "binding_source": "inferred: unique staging PNG, native-stage-arrival is the only staging phase before the detour phases; no retained producer",
+   "counts_as_independent_run": false,
+   "heading": 0,
+   "frame": 4,
+   "action": 0,
+   "position": [
+    882,
+    643
+   ],
+   "camera": [
+    176,
+    294
+   ],
+   "P_world_minus_camera": [
+    706,
+    349
+   ],
+   "prediction": {
+    "row": 0,
+    "column": 3,
+    "mirrored": false,
+    "cell": [
+     0,
+     3
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     706,
+     349
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     711,
+     279
+    ],
+    "canvas_point_screen_mirrored": [
+     700,
+     279
+    ]
+   },
+   "png_sha256": "abfd9aee7cce96ea25df8b9d5f5f7b4c01b3ad84e4da8b29f3c86d8c7c4af490",
+   "best": {
+    "key": [
+     0,
+     3,
+     false
+    ],
+    "score": 0.999335076073403,
+    "peak": [
+     691,
+     276
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "no_shift_score_at_best_cell": 0.999335076073403
+   },
+   "no_shift_ranking_top": [
+    0,
+    3,
+    false
+   ],
+   "verdict": {
+    "row_hit": true,
+    "mirror_hit": true,
+    "column_hit": true,
+    "cell_hit": true,
+    "observed": [
+     0,
+     3,
+     false
+    ]
+   },
+   "refusals": {
+    "score_below_0_99": false,
+    "shift_not_zero": false
+   },
+   "rivals": {
+    "other_row": {
+     "key": [
+      1,
+      3,
+      false
+     ],
+     "score": 0.4710440317230287
+    },
+    "other_reflection": {
+     "key": [
+      0,
+      3,
+      true
+     ],
+     "score": 0.6165296268305125
+    },
+    "other_column": {
+     "key": [
+      0,
+      2,
+      false
+     ],
+     "score": 0.9839586280038954
+    },
+    "other_position": {
+     "key": [
+      1,
+      0,
+      true
+     ],
+     "score": 0.6537749893126047
+    }
+   },
+   "independent_pixel_control": {
+    "checker_a": 0.9993165953756109,
+    "checker_b": 0.99935439950649
+   },
+   "colour": {
+    "observed_at_contested": [
+     32,
+     28,
+     24
+    ],
+    "covering": [],
+    "layer_classes": {},
+    "single_coverage_pixels": 440,
+    "rule_levels": {
+     "red": 28,
+     "green": 44,
+     "blue": 27
+    },
+    "rule_conflicts": {
+     "red": {},
+     "green": {},
+     "blue": {}
+    },
+    "split_misses": {
+     "red": 0,
+     "green": 0,
+     "blue": 0
+    },
+    "split_unknown": {
+     "red": 1,
+     "green": 3,
+     "blue": 1
+    },
+    "per_channel_model_validated": true,
+    "note": "channel model used only where the held-out split has no misses; unknown levels are not interpolated"
+   }
+  },
+  {
+   "id": "1004-third-h0",
+   "run": "iteration1004-staged-terrain-detour-third",
+   "png": "runs/iteration1004-staged-terrain-detour-third/screenshots/staging-arrival.png",
+   "phase": "native-stage-arrival",
+   "binding_source": "inferred: unique staging PNG, native-stage-arrival is the only staging phase before the detour phases; no retained producer",
+   "counts_as_independent_run": false,
+   "heading": 0,
+   "frame": 3,
+   "action": 0,
+   "position": [
+    882,
+    643
+   ],
+   "camera": [
+    176,
+    294
+   ],
+   "P_world_minus_camera": [
+    706,
+    349
+   ],
+   "prediction": {
+    "row": 0,
+    "column": 2,
+    "mirrored": false,
+    "cell": [
+     0,
+     2
+    ],
+    "row_rule": "row = min(h, 8-h)",
+    "mirror_rule": "mirrored = h > 4",
+    "column_rule": "(frame-1) % 12 (separate hypothesis)",
+    "straight_screen": [
+     706,
+     349
+    ],
+    "canvas_point": [
+     187,
+     149
+    ],
+    "canvas_point_screen_straight": [
+     711,
+     279
+    ],
+    "canvas_point_screen_mirrored": [
+     700,
+     279
+    ]
+   },
+   "png_sha256": "3f9346ba6cd4cad9afbdb41926c5289017dc9abd676c0cfc227e0e1039079f64",
+   "best": {
+    "key": [
+     0,
+     3,
+     false
+    ],
+    "score": 0.9993627066164034,
+    "peak": [
+     691,
+     276
+    ],
+    "shift": [
+     0,
+     0
+    ],
+    "no_shift_score_at_best_cell": 0.9993627066164034
+   },
+   "no_shift_ranking_top": [
+    0,
+    3,
+    false
+   ],
+   "verdict": {
+    "row_hit": true,
+    "mirror_hit": true,
+    "column_hit": false,
+    "cell_hit": false,
+    "observed": [
+     0,
+     3,
+     false
+    ]
+   },
+   "refusals": {
+    "score_below_0_99": false,
+    "shift_not_zero": false
+   },
+   "rivals": {
+    "other_row": {
+     "key": [
+      1,
+      3,
+      false
+     ],
+     "score": 0.4695263298354121
+    },
+    "other_reflection": {
+     "key": [
+      0,
+      3,
+      true
+     ],
+     "score": 0.4558528148469232
+    },
+    "other_column": {
+     "key": [
+      0,
+      2,
+      false
+     ],
+     "score": 0.9844052863601933
+    },
+    "other_position": {
+     "key": [
+      0,
+      9,
+      true
+     ],
+     "score": 0.5083367391970504
+    }
+   },
+   "independent_pixel_control": {
+    "checker_a": 0.9993958169908952,
+    "checker_b": 0.9993322945366743
+   },
+   "colour": {
+    "observed_at_contested": [
+     40,
+     28,
+     24
+    ],
+    "covering": [],
+    "layer_classes": {},
+    "single_coverage_pixels": 440,
+    "rule_levels": {
+     "red": 28,
+     "green": 44,
+     "blue": 27
+    },
+    "rule_conflicts": {
+     "red": {},
+     "green": {},
+     "blue": {}
+    },
+    "split_misses": {
+     "red": 0,
+     "green": 0,
+     "blue": 0
+    },
+    "split_unknown": {
+     "red": 1,
+     "green": 3,
+     "blue": 1
+    },
+    "per_channel_model_validated": true,
+    "note": "channel model used only where the held-out split has no misses; unknown levels are not interpolated"
+   }
+  }
+ ]
+}
