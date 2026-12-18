@@ -924,6 +924,37 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertNotEqual(straight.tobytes(), mirrored.tobytes())
         self.assertEqual(mirrored.width - attack_pad[0], 76 - 44)
 
+    def test_the_pose_replaces_the_one_body_at_the_same_world_point(self):
+        # double-body control: while the attack frame is shown there is
+        # exactly ONE body for the participant, its sheet is ss_attack, and
+        # its world position is still the walker's - the pose never adds a
+        # body and never moves it.
+        import scene_render as sr
+        from input_play import skirmish_participant_bodies
+        scripts, persons = sr._appearance_paks()
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = True
+        turn = ui.state['npc_turn']
+        seen = []
+        for d in range(0, 15000, 10):
+            ui.npc_turn_tick(5000 + d)
+            pose = turn.get('pose')
+            if pose is not None and pose.get('frame') is not None:
+                bodies, _refusals = skirmish_participant_bodies(
+                    ui.state, sk, persons, scripts, pad_support=True)
+                if bodies:
+                    body = bodies[pose['actor']]
+                    walker = sk['npc_movement'][pose['actor']]
+                    self.assertEqual(tuple(body['world_position']),
+                                     tuple(walker.float_world))
+                    seen.append((body['action'], pose['frame']))
+            if ui.state.get('npc_turn') is None:
+                break
+        self.assertTrue(any(anim == 'ss_attack' for anim, _f in seen),
+                        seen[:4])
+        self.assertTrue(all(anim == 'ss_attack' for anim, _f in seen
+                            if _f is not None), seen[:4])
+
     def test_killing_packet_is_not_split(self):
         # the hero's LIFE is below the first hit: the packet carries the
         # hit AND the death, and must end the turn exactly once
