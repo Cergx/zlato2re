@@ -51,8 +51,10 @@ ACTIONS = {'tb_stay': 0x4, 'rt_stay': 0x1}
 DEFAULT_SAVE = os.path.join(ROOT, 'tests', 'fixtures', 'skirmish',
                            'rl5-viewer-slot1.sav')
 DEFAULT_RUN = os.path.join(ROOT, 'runs', 'movement756-repeated')
-ARRIVALS = (('after-mid', 'after_mid'), ('return', 'after_return'),
-            ('final', 'final'))
+# canonical frame name -> PNG stem (the recorded phase is the stem)
+CANONICAL_FRAMES = (('after-mid', 'after-mid-arrival'),
+                    ('return', 'return-arrival'),
+                    ('final', 'final-arrival'))
 CONTESTED = (187, 149)
 NEIGHBOURHOOD = 2
 QUANT = (0xF8, 0xFC, 0xF8)
@@ -107,6 +109,62 @@ def expected_top_left(P, bbox_origin, support, mirrored=False):
     sx, sy = support
     bx, by = bbox_origin
     return [P[0] + bx - sx, P[1] + by - sy]
+
+
+def bind_arrivals(entries):
+    """{canonical frame: JSON key} by the recorded phase, with checks.
+
+    The phase field is the PNG stem the record belongs to; the JSON key is
+    not (movement757-route stores ``after_forward`` for return-arrival and
+    ``after_return`` for final-arrival). A frame is bound only when exactly
+    one entry names its phase; misses, duplicates, unknown phases and
+    entries no canonical frame claims are reported, never skipped.
+    """
+    stems = {stem for _canonical, stem in CANONICAL_FRAMES}
+    bound = {}
+    problems = {'missing': [], 'duplicate': [], 'unknown_phase': [],
+                'unused_entries': []}
+    for canonical, stem in CANONICAL_FRAMES:
+        keys = sorted(k for k, v in entries.items() if v.get('phase') == stem)
+        if len(keys) > 1:
+            # reported as a duplicate only: the frame stays unbound, which
+            # the caller sees as a missing key in ``bound``
+            problems['duplicate'].append({'frame': canonical, 'keys': keys})
+        elif not keys:
+            problems['missing'].append({'frame': canonical, 'phase': stem})
+        else:
+            bound[canonical] = keys[0]
+    claimed = set(bound.values())
+    for key, value in entries.items():
+        if value.get('phase') not in stems:
+            problems['unknown_phase'].append({'key': key,
+                                              'phase': value.get('phase')})
+        elif key not in claimed:
+            problems['unused_entries'].append({'key': key,
+                                               'phase': value.get('phase')})
+    return bound, problems
+
+
+def single_coverage_keys(mask, cover, axis=None):
+    """Original-canvas (x, y) keys of a mask that sit on single coverage.
+
+    ``mask`` may be in mirrored ARRAY coordinates (``axis`` given): every
+    pixel is mapped back to the ORIGINAL canvas before ``cover`` (which is
+    built in original coordinates) is consulted. Indexing cover with the
+    mirrored array coordinates instead silently drops valid pixels.
+    """
+    import numpy as np
+    keys = []
+    for yy, xx in zip(*np.nonzero(mask)):
+        if axis is not None:
+            xx = int(round(2 * axis - xx))
+        else:
+            xx = int(xx)
+        yy = int(yy)
+        if 0 <= xx < cover.shape[1] and 0 <= yy < cover.shape[0] \
+                and cover[yy, xx] == 1:
+            keys.append((xx, yy))
+    return keys
 
 
 def column_from_frame(frame):
@@ -189,6 +247,257 @@ def permutation_outcomes(kinds, layers_at_point, colours):
 # --------------------------------------------------------------------------
 # resource and frame loading
 
+
+def pair_probe(placed, peak, rgb, support, contested, mirrored, kinds,
+               neighbourhood=2):
+    """Colour pairs at one registration, in ONE coordinate system.
+
+    The template mask may be mirrored; every mask pixel is mapped back to
+    the ORIGINAL canvas before the layer coverage (built in original
+    coordinates) or the layer offsets are consulted. Returns the single
+    coverage pairs, the per-channel tables (calibration excludes the
+    contested neighbourhood), the per-layer classes at the contested point
+    and the whole-silhouette records for the draw-order check.
+    """
+    import numpy as np
+    cover, layers = coverage(placed)
+    lum, mask, _stats = fitting_template(placed)
+    axis = mirror_axis(support[0]) if mirrored else None
+    if mirrored:
+        lum, mask = mirror_canvas(lum, mask, axis)
+    x0, y0, _x1, _y1 = bbox(mask)
+    origin = (x0, y0)
+
+    def canvas_of(xx):
+        return int(round(2 * axis - xx)) if mirrored else int(xx)
+
+    def screen_of(canvas):
+        xx = int(round(2 * axis - canvas[0])) if mirrored else canvas[0]
+        return (peak[0] + xx - origin[0], peak[1] + canvas[1] - origin[1])
+
+    near = lambda key: (abs(key[0] - contested[0]) <= neighbourhood
+                        and abs(key[1] - contested[1]) <= neighbourhood)
+    pairs = {'red': [], 'green': [], 'blue': []}
+    calibration = {'red': [], 'green': [], 'blue': []}
+    source565 = {}
+    observed_of = {}
+    skipped = {'not_single_coverage': 0, 'off_screen': 0,
+               'no_full_opaque_layer': 0}
+    multi = []
+    for yy, xx in zip(*np.nonzero(mask)):
+        key = (canvas_of(xx), int(yy))
+        screen = screen_of(key)
+        if not (0 <= screen[0] < rgb.shape[1]
+                and 0 <= screen[1] < rgb.shape[0]):
+            skipped['off_screen'] += 1
+            continue
+        observed = tuple(int(v) for v in rgb[screen[1], screen[0]])
+        stack = []
+        for kind in kinds:
+            alpha, colour, lx, ly = layers[kind]
+            cy, cx = key[1] - ly, key[0] - lx
+            if 0 <= cy < alpha.shape[0] and 0 <= cx < alpha.shape[1] \
+                    and alpha[cy, cx] == 255:
+                stack.append((kind, quantize565(colour[cy, cx])))
+        if cover[key[1], key[0]] != 1:
+            skipped['not_single_coverage'] += 1
+            continue
+        if not stack:
+            skipped['no_full_opaque_layer'] += 1
+            continue
+        predicted = stack[0][1]
+        source565[key] = predicted
+        observed_of[key] = observed
+        for index, channel in enumerate(('red', 'green', 'blue')):
+            pairs[channel].append((predicted[index], observed[index]))
+            if not near(key):
+                calibration[channel].append((predicted[index],
+                                             observed[index]))
+    # whole silhouette: the union of the layers (original coordinates),
+    # recorded where at least two layers are fully opaque there
+    union = np.zeros_like(cover, dtype=bool)
+    for kind in kinds:
+        alpha, _colour, lx, ly = layers[kind]
+        union[ly:ly + alpha.shape[0], lx:lx + alpha.shape[1]] |= alpha > 0
+    for yy, xx in zip(*np.nonzero(union)):
+        key = (int(xx), int(yy))
+        screen = screen_of(key)
+        if not (0 <= screen[0] < rgb.shape[1]
+                and 0 <= screen[1] < rgb.shape[0]):
+            continue
+        stack = []
+        for kind in kinds:
+            alpha, colour, lx, ly = layers[kind]
+            cy, cx = key[1] - ly, key[0] - lx
+            if 0 <= cy < alpha.shape[0] and 0 <= cx < alpha.shape[1] \
+                    and alpha[cy, cx] == 255:
+                stack.append((kind, quantize565(colour[cy, cx])))
+        if len(stack) > 1:
+            multi.append({'stack': [k for k, _c in stack],
+                          'colours': {k: list(c) for k, c in stack},
+                          'observed': [int(v) for v in rgb[screen[1],
+                                                          screen[0]]]})
+    tables = channel_tables(pairs)
+    rules = {}
+    for channel, table in channel_tables(calibration).items():
+        rule, conflicts = channel_rule(table)
+        rules[channel] = {'rule': rule, 'conflicts': conflicts,
+                          'levels': len(rule)}
+    # pre-declared split: sorted canvas coordinates, even index train,
+    # odd check
+    keys = sorted(k for k in source565 if not near(k))
+    train, check = split_train_check(keys)
+    split_result = {}
+    for channel_index, channel in enumerate(('red', 'green', 'blue')):
+        train_pairs = {}
+        for key in train:
+            source = source565[key][channel_index]
+            out = observed_of[key][channel_index]
+            train_pairs.setdefault(source, {}).setdefault(out, 0)
+            train_pairs[source][out] += 1
+        rule = {}
+        conflicts = []
+        for source, outcomes in sorted(train_pairs.items()):
+            if len(outcomes) > 1:
+                conflicts.append(source)
+            rule[source] = max(sorted(outcomes), key=lambda k: outcomes[k])
+        hits = misses = unknown = 0
+        for key in check:
+            source = source565[key][channel_index]
+            if source not in rule:
+                unknown += 1
+            elif rule[source] == observed_of[key][channel_index]:
+                hits += 1
+            else:
+                misses += 1
+        split_result[channel] = {'train_pixels': len(train),
+                                 'check_pixels': len(check),
+                                 'train_conflicts': conflicts,
+                                 'check_hits': hits, 'check_misses': misses,
+                                 'check_unknown': unknown}
+    covering = []
+    for kind in kinds:
+        alpha, colour, lx, ly = layers[kind]
+        cy, cx = contested[1] - ly, contested[0] - lx
+        if 0 <= cy < alpha.shape[0] and 0 <= cx < alpha.shape[1] \
+                and alpha[cy, cx] > 0:
+            covering.append({'layer': kind, 'alpha': int(alpha[cy, cx]),
+                             'rgb565': list(quantize565(colour[cy, cx]))})
+    contested_screen = screen_of(contested)
+    observed_contested = tuple(int(v) for v in rgb[contested_screen[1],
+                                                   contested_screen[0]])
+    layer_classes = {}
+    for entry in covering:
+        layer_classes[entry['layer']] = {
+            channel: classify(rules[channel]['rule'],
+                              entry['rgb565'][index],
+                              rules[channel]['conflicts'])
+            for index, channel in enumerate(('red', 'green', 'blue'))}
+    other_565 = {}
+    for key, value in source565.items():
+        other_565.setdefault('%d,%d,%d' % value, {})
+        label = '%d,%d,%d' % observed_of[key]
+        other_565['%d,%d,%d' % value][label] = \
+            other_565['%d,%d,%d' % value].get(label, 0) + 1
+    return {'single_coverage_pixels': len(source565),
+            'skipped': skipped,
+            'tables': tables,
+            'rules': rules,
+            'split_result': split_result,
+            'source565': source565,
+            'observed_of': observed_of,
+            'contested': {'canvas': list(contested),
+                          'screen': list(contested_screen),
+                          'covering': covering,
+                          'observed_rgb': list(observed_contested),
+                          'layer_classes': layer_classes,
+                          'exactly_two_opaque': len(covering) == 2,
+                          'base_opaque': any(e['layer'] == 'base'
+                                             for e in covering)},
+            'source565_observations': other_565,
+            'multi_coverage_records': multi}
+
+
+def silhouette_orders(records, kinds, rules):
+    """Per draw order: multi-coverage pixels explained on the whole silhouette.
+
+    The top layer of each pixel follows the order; its RGB565 level is looked
+    up in the measured per-channel table. A level absent from the table is
+    unknown (never interpolated), a conflicted level is undecidable.
+    """
+    out = []
+    for order in itertools.permutations(kinds):
+        rank = {kind: index for index, kind in enumerate(order)}
+        hits = misses = unknown = 0
+        for record in records:
+            top = max(record['stack'], key=lambda kind: rank[kind])
+            predicted = record['colours'][top]
+            for index, channel in enumerate(('red', 'green', 'blue')):
+                rule = rules[channel]
+                if predicted[index] in rule['conflicts']:
+                    continue
+                level = rule['rule'].get(predicted[index])
+                if level is None:
+                    unknown += 1
+                elif level == record['observed'][index]:
+                    hits += 1
+                else:
+                    misses += 1
+        out.append({'order': list(order), 'hits': hits, 'misses': misses,
+                    'unknown': unknown})
+    return out
+
+
+def field_census(rows):
+    """The client entity field named direction vs the server frame/heading.
+
+    The name does not make it a direction: the census reports what the
+    values do (range, equality with the frame counter, lag when they differ)
+    and leaves the mapping open.
+    """
+    total = len(rows)
+    equal_frame = equal_heading = 0
+    lag = {}
+    ahead = 0
+    mismatches = []
+    values = set()
+    headings = set()
+    for index, row in enumerate(rows):
+        entity = [e for e in row['entities'] if e['id'] == 1]
+        if not entity:
+            continue
+        entity = entity[0]
+        movement = row['server']['movement']
+        field = entity['direction']
+        frame = movement['frame']
+        heading = movement['heading']
+        values.add(field)
+        headings.add(heading)
+        equal_frame += field == frame
+        equal_heading += field == heading
+        if field != frame:
+            delta = (frame - field) % 12
+            lag[str(delta)] = lag.get(str(delta), 0) + 1
+            ahead += (field - frame) % 12 < (frame - field) % 12
+            mismatches.append({'sample': index, 'phase': row.get('phase'),
+                               'field': field, 'frame': frame,
+                               'heading': heading, 'lag_mod12': delta,
+                               'action': movement['action'],
+                               'animation': movement['animation']})
+    by_heading = {}
+    for entry in mismatches:
+        by_heading.setdefault(str(entry['heading']), 0)
+        by_heading[str(entry['heading'])] += 1
+    return {'samples': total,
+            'field_values': sorted(values),
+            'heading_values': sorted(headings),
+            'field_equals_frame': equal_frame,
+            'field_equals_heading': equal_heading,
+            'mismatches': len(mismatches),
+            'lag_frame_minus_field_mod12': lag,
+            'field_ahead_of_frame': ahead,
+            'mismatch_by_heading': by_heading,
+            'mismatch_samples': mismatches}
 
 def load_cells(wear, worn, profile, action, tag):
     """[(kind, sheet, (cols, rows, fw, fh), x, y)] of one pose of one action."""
@@ -366,15 +675,22 @@ def main(argv=None):
                 'bbox_origin': list(origin), 'fit_pixels': stats['fit_pixels'],
                 'expected': expected_top_left(P, origin, support, key[2])}
 
+    bound, binding_problems = bind_arrivals(arrivals)
     positions = {'start': samples['samples'][0]['server']['position']}
-    for name, key in ARRIVALS:
-        positions[name] = arrivals[key]['server']['position']
-    sequence = ['start', 'after-mid', 'return', 'final']
+    for name, _stem in CANONICAL_FRAMES:
+        if name in bound:
+            positions[name] = arrivals[bound[name]]['server']['position']
+    sequence = ['start'] + [name for name in ('after-mid', 'return', 'final')
+                            if name in positions]
 
     def leg_vector(name):
+        if name not in sequence or sequence.index(name) == 0:
+            return None
         index = sequence.index(name)
-        before = positions[sequence[index - 1]]
-        now = positions[name]
+        before = positions.get(sequence[index - 1])
+        now = positions.get(name)
+        if before is None or now is None:
+            return None
         return [now[0] - before[0], now[1] - before[1]]
 
     report = {'title': 'Arrival frames bound to wear sheet cells',
@@ -416,13 +732,18 @@ def main(argv=None):
               'frames': {}}
 
     order_canvas = None
-    for name, key in ARRIVALS:
+    probe_inputs = []
+    for name, stem in CANONICAL_FRAMES:
+        key = bound.get(name)
+        if key is None:
+            report['frames'][name] = {'unbound': True}
+            continue
         record = arrivals[key]
         entity = [e for e in record['entities'] if e['id'] == 1][0]
         camera = record['camera_fields_9590'][:2]
         P = [entity['position'][0] - camera[0],
              entity['position'][1] - camera[1]]
-        path = os.path.join(args.run, 'screenshots', name + '-arrival.png')
+        path = os.path.join(args.run, 'screenshots', stem + '.png')
         gray = np.asarray(Image.open(path).convert('L'), dtype=float)
         rgb = np.asarray(Image.open(path).convert('RGB'))
         ranked = sorted(
@@ -484,6 +805,43 @@ def main(argv=None):
                        'tick_ms': movement['tick_ms'],
                        'tick_clock': movement['tick_clock'],
                        'global_clock': movement['global_clock']},
+            'json_key': key,
+            'phase': record.get('phase'),
+            'actor': record['server'].get('actor'),
+            'actor_vtable': record['server'].get('vtable'),
+            'client_object': entity.get('object'),
+            'camera': camera,
+            'cursor_world': record.get('cursor_world'),
+            'clocks': {'t': record.get('t'),
+                       'tick_ms': movement['tick_ms'],
+                       'tick_clock': movement['tick_clock'],
+                       'global_clock': movement['global_clock']},
+            'criteria': {
+                'entity_position_equals_server_position':
+                    entity['position'] == record['server']['position'],
+                'server_position_minus_cursor_world':
+                    [record['server']['position'][i]
+                     - record['cursor_world'][i] for i in (0, 1)]
+                    if record.get('cursor_world') else None,
+                'action_settled': movement['action'] == 0,
+                'peak_equals_placement': shift == [0, 0],
+                'column_equals_frame_minus_1':
+                    column == column_from_frame(movement['frame']),
+                'score_at_least_0_99': best['score'] >= 0.99,
+                'runner_up_is_adjacent_column':
+                    bool(others['other_column']
+                         and abs(others['other_column']['key'][1]
+                                 - column) == 1
+                         and others['other_column']['score']
+                         < best['score']),
+                'runner_up_column': others['other_column']['key']
+                if others['other_column'] else None,
+                'runner_up_score': others['other_column']['score']
+                if others['other_column'] else None,
+                'overall_runner_up': {'key': ranked[1]['key'],
+                                      'score': ranked[1]['score']}
+                if len(ranked) > 1 else None,
+            },
             'best': best,
             'peak_minus_expected': shift,
             'column_from_frame': column_from_frame(movement['frame']),
@@ -504,6 +862,15 @@ def main(argv=None):
         }
         if name == 'return':
             order_canvas = (row, column, mirrored, best, placed, P, rgb, gray)
+        probe_inputs.append({'run': os.path.basename(args.run), 'frame': name,
+                             'json_key': key, 'key': best['key'],
+                             'peak': best['peak'], 'P': P, 'png': path,
+                             'score': best['score'],
+                             'movement': {'heading': movement['heading'],
+                                          'frame': movement['frame'],
+                                          'direction': entity['direction']},
+                             'column_from_frame':
+                                 column_from_frame(movement['frame'])})
         # axis degeneracy: a flip about axis and axis+2 differ by a pure
         # translation, so both must reach the same best score
         axis = mirror_axis(support[0])
@@ -531,115 +898,22 @@ def main(argv=None):
             'peak_shift': [same_cell[1]['peak'][i] - same_cell[0]['peak'][i]
                            for i in (0, 1)] if same_cell[1]['peak'] else None}
 
-    # colour analysis at the RETURN registration (the mirrored 0.9995 frame)
+    # colour analysis at the RETURN registration (one coordinate system:
+    # probe pixels are mapped back to the original canvas before any layer
+    # lookup; see pair_probe)
     row, column, mirrored, best, placed, P, rgb, gray = order_canvas
-    cover, layers = coverage(placed)
-    lum, mask, _ = fitting_template(placed)
-    axis = mirror_axis(support[0]) if mirrored else None
-    if mirrored:
-        lum, mask = mirror_canvas(lum, mask, axis)
-    x0, y0, _x1, _y1 = bbox(mask)
-    peak = best['peak']
-    origin = (x0, y0)
-
-    def canvas_of(xx):
-        """The original canvas column of an array column."""
-        return int(round(2 * axis - xx)) if mirrored else int(xx)
-
-    def screen_of(canvas):
-        xx = int(round(2 * axis - canvas[0])) if mirrored else canvas[0]
-        return (peak[0] + xx - origin[0], peak[1] + canvas[1] - origin[1])
-
-    contested = CONTESTED
-    near = lambda key: (abs(key[0] - contested[0]) <= NEIGHBOURHOOD
-                       and abs(key[1] - contested[1]) <= NEIGHBOURHOOD)
-    pairs = {'red': [], 'green': [], 'blue': []}
-    calibration = {'red': [], 'green': [], 'blue': []}
-    source565 = {}
-    observed_of = {}
-    for yy, xx in zip(*np.nonzero(mask)):
-        if cover[yy, xx] != 1:
-            continue
-        key = (canvas_of(xx), int(yy))
-        screen = screen_of(key)
-        if not (0 <= screen[0] < rgb.shape[1] and 0 <= screen[1] < rgb.shape[0]):
-            continue
-        observed = tuple(int(v) for v in rgb[screen[1], screen[0]])
-        predicted = None
-        for kind, (alpha, colour, lx, ly) in layers.items():
-            cy, cx = key[1] - ly, key[0] - lx
-            if 0 <= cy < alpha.shape[0] and 0 <= cx < alpha.shape[1] \
-                    and alpha[cy, cx] == 255:
-                predicted = quantize565(colour[cy, cx])
-                break
-        if predicted is None:
-            continue
-        source565[key] = predicted
-        observed_of[key] = observed
-        for index, channel in enumerate(('red', 'green', 'blue')):
-            pairs[channel].append((predicted[index], observed[index]))
-            if not near(key):
-                calibration[channel].append((predicted[index],
-                                             observed[index]))
-    tables = channel_tables(pairs)
-    calibration_tables = channel_tables(calibration)
-    rules = {}
-    for channel, table in calibration_tables.items():
-        rule, conflicts = channel_rule(table)
-        rules[channel] = {'levels': len(rule), 'conflicts': conflicts,
-                          'entries': {'%d' % k: v for k, v in
-                                      sorted(rule.items())}}
-    # pre-declared split of the calibration set: sorted canvas coordinates,
-    # even index train, odd check
-    keys = sorted(k for k in source565 if not near(k))
-    train, check = split_train_check(keys)
-    split_result = {}
-    for channel_index, channel in enumerate(('red', 'green', 'blue')):
-        train_pairs = {}
-        for key in train:
-            source = source565[key][channel_index]
-            out = observed_of[key][channel_index]
-            train_pairs.setdefault(source, {}).setdefault(out, 0)
-            train_pairs[source][out] += 1
-        rule = {}
-        conflicts = []
-        for source, outcomes in sorted(train_pairs.items()):
-            if len(outcomes) > 1:
-                conflicts.append(source)
-            rule[source] = max(sorted(outcomes), key=lambda k: outcomes[k])
-        hits = misses = unknown = 0
-        for key in check:
-            source = source565[key][channel_index]
-            if source not in rule:
-                unknown += 1
-            elif rule[source] == observed_of[key][channel_index]:
-                hits += 1
-            else:
-                misses += 1
-        split_result[channel] = {'train_pixels': len(train),
-                                 'check_pixels': len(check),
-                                 'train_conflicts': conflicts,
-                                 'check_hits': hits, 'check_misses': misses,
-                                 'check_unknown': unknown}
-    contested_screen = screen_of(contested)
-    covering = []
-    for kind, (alpha, colour, lx, ly) in layers.items():
-        cy, cx = contested[1] - ly, contested[0] - lx
-        if 0 <= cy < alpha.shape[0] and 0 <= cx < alpha.shape[1] \
-                and alpha[cy, cx] > 0:
-            covering.append({'layer': kind,
-                             'alpha': int(alpha[cy, cx]),
-                             'rgb565': list(quantize565(colour[cy, cx]))})
-    observed_contested = tuple(int(v) for v in rgb[contested_screen[1],
-                                                   contested_screen[0]])
-    other_80 = sorted(k for k, v in source565.items() if v == (80, 80, 80))
-    other_80_observed = {}
-    for key in other_80:
-        other_80_observed.setdefault('%d,%d,%d' % observed_of[key], 0)
-        other_80_observed['%d,%d,%d' % observed_of[key]] += 1
-    excluded = sorted(list(k) for k in source565 if near(k))
-    colours = {entry['layer']: entry['rgb565'] for entry in covering}
     kinds = [kind for kind, _s, _g, _x, _y in cells]
+    probe = pair_probe(placed, best['peak'], rgb, support, CONTESTED,
+                       mirrored, kinds, NEIGHBOURHOOD)
+    tables = probe['tables']
+    rules = {channel: {'levels': entry['levels'],
+                       'conflicts': entry['conflicts'],
+                       'entries': {'%d' % k: v for k, v
+                                   in sorted(entry['rule'].items())}}
+             for channel, entry in probe['rules'].items()}
+    observed_565 = probe['source565_observations']
+    colours = {entry['layer']: entry['rgb565']
+               for entry in probe['contested']['covering']}
     outcomes = permutation_outcomes(kinds, list(colours), colours)
     from training_wear import admissible_orders
     admissible = admissible_orders(kinds)
@@ -647,6 +921,9 @@ def main(argv=None):
     for order in admissible:
         top = top_layer_at(order, list(colours))
         admissible_outcomes.setdefault(top, []).append(order)
+    orders = silhouette_orders(probe['multi_coverage_records'], kinds,
+                               probe['rules'])
+    clean_orders = [entry for entry in orders if entry['misses'] == 0]
     # which cells are order-ambiguous at all (the other contested cells)
     ambiguous_cells = []
     for r in range(5):
@@ -655,11 +932,13 @@ def main(argv=None):
             if _asm.status != 'EXACT':
                 ambiguous_cells.append({'cell': [r, c],
                                         'ambiguous': len(_asm.ambiguous),
-                                        'conditional': not (r == row and c == column)})
+                                        'conditional': not (r == row
+                                                            and c == column)})
     report['colour_model'] = {
-        'registration': {'key': best['key'], 'peak': peak,
-                         'bbox_origin': list(origin), 'P': P},
-        'single_coverage_pixels': len(source565),
+        'registration': {'key': best['key'], 'peak': best['peak'],
+                         'bbox_origin': best['bbox_origin'], 'P': P},
+        'single_coverage_pixels': probe['single_coverage_pixels'],
+        'skipped_pixels': probe['skipped'],
         'per_channel_calibration': rules,
         'diagnostics_all_single_coverage': {
             'red_64_to_48': tables['red'].get((64, 48)),
@@ -669,8 +948,9 @@ def main(argv=None):
             'green_76_present': any(source == 76
                                     for source, _out in tables['green']),
             'blue_80_to_80': tables['blue'].get((80, 80)),
-            'source_565_80_80_80_pixels': len(other_80),
-            'source_565_80_80_80_observed': other_80_observed,
+            'source_565_80_80_80_pixels': sum(
+                observed_565.get('80,80,80', {}).values()),
+            'source_565_80_80_80_observed': observed_565.get('80,80,80', {}),
             'distinct_inputs': {channel: len({k[0] for k in tables[channel]})
                                 for channel in tables},
             'conflicts': {channel: channel_rule(tables[channel])[1]
@@ -678,16 +958,32 @@ def main(argv=None):
         'pre_declared_split': {
             'rule': 'contested +-2 excluded; sorted canvas coordinates, '
                     'even index train, odd check',
-            'result': split_result},
+            'result': probe['split_result']},
         'contested_point': {
-            'canvas': list(contested),
-            'screen': list(contested_screen),
-            'covering': covering,
-            'observed_rgb': list(observed_contested),
-            'neighbourhood_excluded': excluded,
-            'exactly_two_opaque': len(covering) == 2,
-            'base_opaque': any(e['layer'] == 'base' for e in covering),
+            'canvas': probe['contested']['canvas'],
+            'screen': probe['contested']['screen'],
+            'covering': probe['contested']['covering'],
+            'observed_rgb': probe['contested']['observed_rgb'],
+            'neighbourhood_excluded': sorted(
+                list(k) for k in probe['source565']
+                if abs(k[0] - CONTESTED[0]) <= NEIGHBOURHOOD
+                and abs(k[1] - CONTESTED[1]) <= NEIGHBOURHOOD),
+            'exactly_two_opaque': probe['contested']['exactly_two_opaque'],
+            'base_opaque': probe['contested']['base_opaque'],
+            'layer_classes': probe['contested']['layer_classes'],
             'seen_by_preliminary_analysis': True},
+        'whole_silhouette_orders': {
+            'multi_coverage_pixels': len(probe['multi_coverage_records']),
+            'orders': len(orders),
+            'orders_without_miss': len(clean_orders),
+            'best': sorted(orders, key=lambda e: (e['misses'], -e['hits']))[:6],
+            'top_at_contested_by_order': {
+                str(top): len([o for o in clean_orders
+                               if top_layer_at(o['order'], list(colours)) == top])
+                for top in colours},
+            'boundary': 'one pixel is not a control of the composition; the '
+                        'silhouette check only covers the multi-coverage '
+                        'pixels whose levels are in the measured table'},
         'permutations': {
             'count': len(list(itertools.permutations(kinds))),
             'colours_by_top': {None if c is None else '%d,%d,%d' % c: len(v)
@@ -700,35 +996,47 @@ def main(argv=None):
             'SEQ is not an order source'},
         'ambiguous_cells': ambiguous_cells,
     }
-    report['pre_registration'] = {
-        'fixed_before_checking_the_control': True,
-        'control_run': os.path.relpath(args.control_run, ROOT),
-        'predictions': [
-            'the best cell of each arrival frame has column == server frame - 1',
-            'the observed peak equals P + (template bbox origin) - support',
-            'the best masked NCC is at least 0.99 and the mirrored variant is '
-            'only used when the straight one is not the best',
-            'the runner-up column is at most one column away at a lower score'],
-        'falsified_by': 'any arrival whose best score is below 0.99, whose '
-                        'column differs from frame - 1, or whose peak does '
-                        'not equal the placement formula',
+    report['frame_column_boundary'] = {
+        'supported': 'column = server frame - 1 in every bound arrival of '
+                     'both runs (6 frames, 5 distinct cells)',
+        'not_distinguished': [
+            'a display lag: the drawn sprite may be older than the frame read '
+            'at settle time',
+            'a numbering offset between the server frame counter and the '
+            'sheet column'],
+        'neighbour_columns': 'adjacent columns score lower, but that does '
+                            'not exclude a lag or an offset: both predict the '
+                            'same neighbour ordering',
+        'pre_registration': 'NONE for these runs: they were opened before '
+                            'this analysis. A fixed_before_checking_the_'
+                            'control field inside the generated JSON is not '
+                            'a pre-registration; a discriminating prediction '
+                            'needs an unopened run and a separate artifact '
+                            'committed before reading it',
+        'what_would_distinguish': 'a run with frame 0 or a new heading '
+                                  'whose PNG is opened only after the '
+                                  'prediction is fixed',
     }
     control = {}
+    control_binding = None
     if args.control_run and os.path.exists(os.path.join(args.control_run,
                                                        'arrivals.json')):
         control_arrivals = json.load(open(os.path.join(
             args.control_run, 'arrivals.json'), encoding='utf-8'))
-        for name, key in ARRIVALS:
-            if key not in control_arrivals:
+        control_bound, control_binding = bind_arrivals(control_arrivals)
+        for name, stem in CANONICAL_FRAMES:
+            key = control_bound.get(name)
+            if key is None:
+                control[name] = {'unbound': True}
                 continue
             record = control_arrivals[key]
             entity = [e for e in record['entities'] if e['id'] == 1][0]
             camera = record['camera_fields_9590'][:2]
             P = [entity['position'][0] - camera[0],
                  entity['position'][1] - camera[1]]
-            path = os.path.join(args.control_run, 'screenshots',
-                                name + '-arrival.png')
+            path = os.path.join(args.control_run, 'screenshots', stem + '.png')
             if not os.path.exists(path):
+                control[name] = {'unbound': 'png missing: ' + stem}
                 continue
             gray = np.asarray(Image.open(path).convert('L'), dtype=float)
             ranked = sorted(
@@ -738,68 +1046,194 @@ def main(argv=None):
                 key=lambda entry: -entry['score'])
             best = ranked[0]
             movement = record['server']['movement']
+            shift = [best['peak'][0] - best['expected'][0],
+                     best['peak'][1] - best['expected'][1]]
             control[name] = {
+                'json_key': key, 'phase': record.get('phase'),
+                'png': os.path.relpath(path, ROOT),
+                'png_sha256': hashlib.sha256(
+                    open(path, 'rb').read()).hexdigest(),
                 'P_world_minus_camera': P,
+                'actor': record['server'].get('actor'),
+                'client_object': entity.get('object'),
+                'entity_position': entity['position'],
+                'server_position': record['server']['position'],
+                'camera': camera,
+                'clocks': {'t': record.get('t'),
+                           'tick_ms': movement['tick_ms'],
+                           'tick_clock': movement['tick_clock'],
+                           'global_clock': movement['global_clock']},
                 'best': best['key'], 'score': best['score'],
-                'peak_minus_expected': [
-                    best['peak'][0] - best['expected'][0],
-                    best['peak'][1] - best['expected'][1]],
+                'peak_minus_expected': shift,
                 'column_from_frame': column_from_frame(movement['frame']),
                 'server_frame': movement['frame'],
                 'heading': movement['heading'],
                 'client_direction': entity['direction'],
-                'runner_up_column': ranked[1]['key'],
-                'runner_up_score': ranked[1]['score'],
+                'runner_up_column': ranked[1]['key'] if len(ranked) > 1 else None,
+                'runner_up_score': ranked[1]['score'] if len(ranked) > 1 else None,
+                'criteria': {
+                    'peak_equals_placement': shift == [0, 0],
+                    'column_equals_frame_minus_1':
+                        best['key'][1] == column_from_frame(movement['frame']),
+                    'score_at_least_0_99': best['score'] >= 0.99,
+                    'runner_up_is_adjacent_column':
+                        bool(len(ranked) > 1
+                             and abs(ranked[1]['key'][1] - best['key'][1]) == 1
+                             and ranked[1]['score'] < best['score']),
+                },
             }
-    report['control_run'] = control
-    confirmed = []
-    for name, frame in report['frames'].items():
-        confirmed.append({'run': os.path.basename(args.run), 'frame': name,
-                          'client_direction': frame['entity_1']['direction'],
-                          'heading': frame['server']['heading'],
-                          'server_frame': frame['server']['frame'],
-                          'cell': frame['best']['key'][:2],
-                          'mirrored': frame['best']['key'][2],
-                          'column_from_frame': frame['column_from_frame'],
-                          'score': frame['best']['score']})
-    for name, entry in control.items():
-        confirmed.append({'run': os.path.basename(args.control_run),
-                          'frame': name,
-                          'client_direction': entry['client_direction'],
-                          'heading': entry['heading'],
-                          'server_frame': entry['server_frame'],
-                          'cell': entry['best'][:2],
-                          'mirrored': entry['best'][2],
-                          'column_from_frame': entry['column_from_frame'],
-                          'score': entry['score']})
-    report['directions'] = {
-        'confirmed_observations': confirmed,
-        'consistent_row_and_mirror': [
-            {'direction': direction,
-             'row_and_mirror': [row, mirrored],
-             'observations': sum(1 for c in confirmed
-                                 if c['client_direction'] == direction),
-             'headings': sorted({c['heading'] for c in confirmed
-                                 if c['client_direction'] == direction})}
-            for direction, row, mirrored in ((3, 1, False), (4, 3, True))
-            if all(c['cell'][0] == row and c['mirrored'] == mirrored
-                   for c in confirmed
-                   if c['client_direction'] == direction)],
-        'row_follows_direction_not_heading': {
-            'direction_3': 'row 1 with heading 1 (movement756) and heading 5 '
-                           '(movement757)',
-            'note': 'the column follows the frame, the row the direction in '
-                    'these observations'},
-        'untested_directions': sorted(set(range(12))
-                                      - {c['client_direction']
-                                         for c in confirmed}),
-        'no_mapping_claimed': 'the row is a separate drawing per direction; '
-                              'a direction table would need more arrivals',
+            probe_inputs.append({
+                'run': os.path.basename(args.control_run), 'frame': name,
+                'json_key': key, 'key': best['key'], 'peak': best['peak'],
+                'P': P, 'png': path, 'score': best['score'],
+                'movement': {'heading': movement['heading'],
+                             'frame': movement['frame'],
+                             'direction': entity['direction']},
+                'column_from_frame': column_from_frame(movement['frame'])})
+    report['control_run'] = {
+        'path': os.path.relpath(args.control_run, ROOT)
+        if args.control_run else None,
+        'binding': control_binding,
+        'label': 're-analysis after the binding fix (bound by the phase '
+                 'field, never by the JSON key); not a blind control - the '
+                 'corrected outcome was known in advance',
+        'frames_bound': len(control_binding or {}),
+        'frames': control}
+    observations = [{'run': entry['run'], 'frame': entry['frame'],
+                     'json_key': entry['json_key'],
+                     'cell': list(entry['key'][:2]),
+                     'mirrored': entry['key'][2],
+                     'column': entry['key'][1],
+                     'heading': entry['movement']['heading'],
+                     'server_frame': entry['movement']['frame'],
+                     'client_field_named_direction':
+                         entry['movement']['direction'],
+                     'column_from_frame': entry['column_from_frame'],
+                     'score': entry['score']} for entry in probe_inputs]
+    by_heading = {}
+    by_field = {}
+    for obs in observations:
+        outcome = (obs['cell'][0], obs['mirrored'])
+        by_heading.setdefault(obs['heading'], []).append(outcome)
+        by_field.setdefault(obs['client_field_named_direction'],
+                            []).append(outcome)
+    heading_hypotheses = []
+    for heading, claimed in ((1, (1, False)), (3, (3, False)), (5, (3, True))):
+        seen = by_heading.get(heading, [])
+        heading_hypotheses.append({
+            'heading': heading, 'claimed_row_and_mirror': list(claimed),
+            'observed': [list(s) for s in seen],
+            'observations': len(seen),
+            'holds': bool(seen) and all(s == claimed for s in seen)})
+    field_hypotheses = [{'field_value': value,
+                         'observed': [list(s) for s in seen],
+                         'distinct_outcomes': len(set(seen)),
+                         'contradicted': len(set(seen)) > 1}
+                        for value, seen in sorted(by_field.items())]
+    census_757 = json.load(open(os.path.join(args.control_run, 'samples.json'),
+                                encoding='utf-8')) if args.control_run and \
+        os.path.exists(os.path.join(args.control_run, 'samples.json')) else {}
+    report['direction_boundary'] = {
+        'observations': observations,
+        'heading_hypotheses': heading_hypotheses,
+        'field_hypotheses': field_hypotheses,
+        'counterexamples_to_field': [entry for entry in field_hypotheses
+                                     if entry['contradicted']],
+        'untested_headings': sorted(set(range(12))
+                                    - {obs['heading']
+                                       for obs in observations}),
+        'no_mapping_claimed': 'six frames with three heading values cannot '
+                              'establish a heading -> row table; nothing is '
+                              'filled for unobserved values',
+    }
+    report['client_field'] = {
+        'source': "runs/movement-slot1-fields/observe.py: direction = "
+                  "words[8] of the client entity record",
+        'identity': {'server_actor': '0x104553f8',
+                     'server_vtable': '0x1408e4a8',
+                     'client_object': '0x10981fa0',
+                     'note': 'the client entity object is a different pointer '
+                             'from the server actor'},
+        'census_756': field_census(samples['samples']),
+        'census_757': field_census(census_757.get('samples') or []) if census_757 else None,
+        'read_order': 'capture() reads the client entities first '
+                      '(original_capture) and the server actor blob after, '
+                      'so the frame can be one tick ahead of the field',
+        'no_name_inference': 'the field is not called a direction here; '
+                             'heading values exceed 11 (13, 15, 21), so '
+                             'heading is not a 12-way direction either',
+    }
+    pair_frames = []
+    for entry in probe_inputs:
+        row_, column_, mirrored_ = entry['key']
+        placed_ = placed_cells(cells, row_, column_)
+        rgb_ = np.asarray(Image.open(entry['png']).convert('RGB'))
+        pr = pair_probe(placed_, entry['peak'], rgb_, support, CONTESTED,
+                        mirrored_, kinds, NEIGHBOURHOOD)
+        order_entries = silhouette_orders(pr['multi_coverage_records'], kinds,
+                                          pr['rules'])
+        pair_frames.append({
+            'run': entry['run'], 'frame': entry['frame'],
+            'json_key': entry['json_key'],
+            'cell': [row_, column_], 'mirrored': mirrored_,
+            'observed_at_contested': pr['contested']['observed_rgb'],
+            'covering': pr['contested']['covering'],
+            'layer_classes': pr['contested']['layer_classes'],
+            'single_coverage_pixels': pr['single_coverage_pixels'],
+            'rule_levels': {ch: pr['rules'][ch]['levels']
+                            for ch in pr['rules']},
+            'rule_conflicts': {ch: pr['rules'][ch]['conflicts']
+                               for ch in pr['rules']},
+            'split_misses': {ch: pr['split_result'][ch]['check_misses']
+                             for ch in pr['split_result']},
+            'orders_without_miss': sum(1 for o in order_entries
+                                       if o['misses'] == 0)})
+    per_frame_outcome = {}
+    for label, source in (('run', report['frames']), ('control', control)):
+        for name, entry in source.items():
+            if not entry or entry.get('unbound'):
+                continue
+            criteria = entry['criteria']
+            per_frame_outcome['%s/%s' % (label, name)] = {
+                key: criteria.get(key) for key in
+                ('peak_equals_placement', 'column_equals_frame_minus_1',
+                 'score_at_least_0_99', 'runner_up_is_adjacent_column')}
+    report['original_prediction_outcomes'] = {
+        'predictions': ['best column == server frame - 1',
+                        'peak == P + bbox origin - support',
+                        'best masked NCC >= 0.99',
+                        'the nearest other column of the same row and '
+                        'reflection is one column away at a lower score'],
+        'per_frame': per_frame_outcome,
+        'counts': {key: {'holds': sum(1 for v in per_frame_outcome.values()
+                                      if v.get(key) is True),
+                         'fails': sum(1 for v in per_frame_outcome.values()
+                                      if v.get(key) is False),
+                         'frames': len(per_frame_outcome)}
+                   for key in ('peak_equals_placement',
+                               'column_equals_frame_minus_1',
+                               'score_at_least_0_99',
+                               'runner_up_is_adjacent_column')},
+        'note': 'these are the outcomes of the original predictions on the '
+                'corrected binding; the fourth one is the only one that can '
+                'fail (it does for one frame), and none of them is a blind '
+                'control: the binding fix came from an independent review',
+    }
+    report['pair_frames'] = {
+        'frames': len(pair_frames),
+        'distinct_cells': len({(e['cell'][0], e['cell'][1], e['mirrored'])
+                               for e in pair_frames}),
+        'rows': pair_frames,
+        'transfer_boundary': 'each frame has its own lighting table from its '
+                             'own single coverage; a result at one pose does '
+                             'not certify the sheet, the eight order-'
+                             'ambiguous cells stay conditional, and one '
+                             'pixel is not a control of the composition',
     }
     report['next_experiment'] = (
-        'one more arrival with a direction not yet observed (e.g. 6 in a '
-        'second run), recorded before the frame is read, to test whether the '
-        'row and the mirror are a function of the direction')
+        'one run with a heading not yet observed or with frame 0; before its '
+        'PNG is opened, commit a separate prediction artifact keyed by that '
+        'run id (a field inside this generated JSON is not a pre-registration)')
     report['time_interpretation'] = {
         'source': 'evidence/training-wear-stance-20261218.json (~10 s note)',
         'exact_10000_ms': {'ticks_71': 10000 / 71, 'ticks_88': 10000 / 88,

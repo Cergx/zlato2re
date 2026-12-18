@@ -18,10 +18,12 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
     if entry not in sys.path:
         sys.path.insert(0, entry)
 
-from wear_arrival_registration import (channel_rule, channel_tables,
-                                       classify, column_from_frame,
-                                       expected_top_left, mirror_canvas,
-                                       mirror_axis, permutation_outcomes,
+from wear_arrival_registration import (bind_arrivals, channel_rule,
+                                       channel_tables, classify,
+                                       column_from_frame, expected_top_left,
+                                       mirror_canvas, mirror_axis,
+                                       permutation_outcomes,
+                                       single_coverage_keys,
                                        split_train_check, top_layer_at)
 from wear_frame_order_probe import ProbeRefusal, masked_ncc, top_peaks
 
@@ -58,6 +60,52 @@ class MirrorTest(unittest.TestCase):
     def test_axis_convention(self):
         self.assertEqual(mirror_axis(182), 181.5)
         self.assertEqual(2 * mirror_axis(182), 363)
+
+
+SCHEME_756 = {'after_mid': {'phase': 'after-mid-arrival'},
+              'after_return': {'phase': 'return-arrival'},
+              'final': {'phase': 'final-arrival'}}
+SCHEME_757 = {'after_mid': {'phase': 'after-mid-arrival'},
+              'after_forward': {'phase': 'return-arrival'},
+              'after_return': {'phase': 'final-arrival'}}
+
+
+class BindingTest(unittest.TestCase):
+    def test_both_arrival_schemes_bind_by_phase(self):
+        bound, problems = bind_arrivals(SCHEME_756)
+        self.assertEqual(bound, {'after-mid': 'after_mid',
+                                 'return': 'after_return', 'final': 'final'})
+        self.assertEqual(problems['missing'], [])
+        self.assertEqual(problems['unused_entries'], [])
+        bound, problems = bind_arrivals(SCHEME_757)
+        self.assertEqual(bound, {'after-mid': 'after_mid',
+                                 'return': 'after_forward',
+                                 'final': 'after_return'})
+        self.assertEqual(problems['missing'], [])
+        self.assertEqual(problems['unused_entries'], [])
+
+    def test_binding_is_independent_of_dict_order(self):
+        reversed_scheme = dict(reversed(list(SCHEME_757.items())))
+        self.assertEqual(bind_arrivals(reversed_scheme)[0],
+                         bind_arrivals(SCHEME_757)[0])
+
+    def test_missing_duplicate_unknown(self):
+        bound, problems = bind_arrivals({'after_mid': {'phase': 'after-mid-arrival'},
+                                         'x': {'phase': 'return-arrival'},
+                                         'y': {'phase': 'return-arrival'},
+                                         'z': {'phase': 'mystery'}})
+        self.assertEqual(bound, {'after-mid': 'after_mid'})
+        # a duplicated phase is reported as a duplicate, not also as
+        # missing; the frame is simply absent from the binding
+        self.assertEqual(problems['missing'],
+                         [{'frame': 'final', 'phase': 'final-arrival'}])
+        self.assertEqual(problems['duplicate'],
+                         [{'frame': 'return', 'keys': ['x', 'y']}])
+        self.assertEqual(problems['unknown_phase'],
+                         [{'key': 'z', 'phase': 'mystery'}])
+        self.assertEqual(problems['unused_entries'],
+                         [{'key': 'x', 'phase': 'return-arrival'},
+                          {'key': 'y', 'phase': 'return-arrival'}])
 
 
 class PlacementTest(unittest.TestCase):
@@ -125,6 +173,30 @@ class PermutationTest(unittest.TestCase):
         counts = {colour: len(orders) for colour, orders in outcomes.items()}
         self.assertEqual(counts[(64, 76, 80)], 60)
         self.assertEqual(counts[(80, 80, 80)], 60)
+
+
+class CoverageCoordinatesTest(unittest.TestCase):
+    def test_mirrored_mask_intersects_original_cover(self):
+        # asymmetric mask: A at array (0, 7) -> canvas (0, 0);
+        # B at array (1, 1) -> canvas (6, 1) for axis 3.5
+        mask = np.zeros((2, 9), dtype=bool)
+        mask[0, 7] = mask[1, 1] = True
+        axis = 3.5
+        cover = np.zeros((2, 9), dtype=int)
+        cover[0, 0] = 1   # A is single-covered in ORIGINAL coordinates
+        cover[1, 6] = 2   # B is double-covered
+        self.assertEqual(single_coverage_keys(mask, cover, axis), [(0, 0)])
+        # a cover laid out in ARRAY coordinates must not be consulted with
+        # array coordinates: the correct mapping finds nothing there ...
+        cover_array = np.zeros((2, 9), dtype=int)
+        cover_array[0, 7] = 1
+        cover_array[1, 1] = 2
+        self.assertEqual(single_coverage_keys(mask, cover_array, axis), [])
+        # ... while indexing it with the mirrored array coordinates would
+        # keep A and drop B, the wrong answer this helper exists to prevent
+        wrong = [(int(xx), int(yy)) for yy, xx in zip(*np.nonzero(mask))
+                 if cover_array[yy, xx] == 1]
+        self.assertEqual(wrong, [(7, 0)])
 
 
 class SyntheticRegistrationTest(unittest.TestCase):
