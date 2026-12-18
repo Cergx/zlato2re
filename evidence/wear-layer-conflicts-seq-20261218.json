@@ -1,0 +1,27 @@
+{
+  "title": "Layer pixel conflicts classified by SEQ value: equal values still overlap, so SEQ is not the sole order key",
+  "date": "2026-12-18",
+  "iteration": "Iteration2697",
+  "state_integrity": {"recorded_at_iteration": 2697},
+  "queue_card": "N03 (data part; draw order COND)",
+  "base_commit": "7d5376f739",
+  "sources": [
+    "wear.pak xbows_guns: base body and the four worn layer groups of the a52e hero, tb_stay",
+    "replay/wear_formats.py, tools/wear_appearance_report.py (cut_cell)",
+    "runs/wear-formats-20261218/wear-formats.json (retained cell diagnostics)"
+  ],
+  "positive_control": {
+    "fact": "the recomputed overlaps at cell (0,0) reproduce the retained diagnostics exactly: base/armor 513, base/elbarms 418, armor/elbarms 8, weapon/armor 12.",
+    "confidence": "DIRECT"
+  },
+  "conflicts_by_seq": {
+    "fact": "over all 12 x 5 cells of tb_stay: armor/elbarms (SEQ 2/2 equal) 599 px; weapon/armor (4 vs 2) 1701 px; weapon/elbarms (4 vs 2) 672 px; weapon/helmet (4 vs 3) 6 px; base against layers (base has no SEQ): elbarms 27480, armor 27324, weapon 2345, helmet 1373.",
+    "confidence": "STRUCTURAL (one profile, one action, controlled against the retained cell)"
+  },
+  "conclusion": {
+    "fact": "the SEQ byte alone cannot order the layers: the 599-px armor/elbarms conflict has equal values, so a tie-break (insertion order under a stable sort, or an unstable sort) must exist. Whether the differing-value pairs are ordered by the value (higher = front) is not provable without a composed frame.",
+    "confidence": "bounded alternatives; draw order COND"
+  },
+  "bounded_alternatives": ["stable sort by SEQ with load-order tie-break", "insertion order only", "unstable sort (indistinguishable offline)"],
+  "open": {"draw_order": "needs one composed native frame per overlap pair (minimal experiment from wear-formats-20261218.json)"}
+}
