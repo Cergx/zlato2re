@@ -1,0 +1,876 @@
+{
+  "title": "Static wear appearance assembly for the conditional xbows_guns / rt_stay set",
+  "date": "2026-12-18",
+  "tool": "tools/wear_static_report.py",
+  "module": "replay/wear_static.py",
+  "inputs": {
+    "save": "tests\\fixtures\\skirmish\\rl5-viewer-slot1.sav",
+    "save_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "save_identity": "CONDITIONAL: the fixture save is not proven to be the save a recorded run loaded",
+    "profile": "xbows_guns",
+    "profile_status": "CANDIDATE from the first hand slot; the active profile is not decoded",
+    "action": "rt_stay",
+    "tag": 1,
+    "origin": [
+      524,
+      220
+    ],
+    "origin_source": "NCC registration of tools/wear_frame_order_probe.py; fixed input here, not re-searched",
+    "worn": [
+      {
+        "uid": 265,
+        "tech": "HLM_1_05_2",
+        "group": "Diadem_goluboy",
+        "kind": "helmet"
+      },
+      {
+        "uid": 702,
+        "tech": "CBW_2_08_1",
+        "group": "Arbalet_platina",
+        "kind": "weapon"
+      },
+      {
+        "uid": 297,
+        "tech": "ARM_1_05_2",
+        "group": "Dospeh_serebro",
+        "kind": "armor"
+      },
+      {
+        "uid": 381,
+        "tech": "ELB_1_06_1",
+        "group": "Ponogi_platina",
+        "kind": "elbarms"
+      }
+    ],
+    "grid": {
+      "rows": 5,
+      "columns": 12
+    },
+    "geometry": {
+      "base": [
+        157,
+        131,
+        54,
+        102
+      ],
+      "helmet": [
+        175,
+        144,
+        13,
+        11
+      ],
+      "weapon": [
+        159,
+        136,
+        49,
+        46
+      ],
+      "armor": [
+        166,
+        153,
+        32,
+        38
+      ],
+      "elbarms": [
+        166,
+        182,
+        29,
+        48
+      ]
+    },
+    "geometry_note": "descriptor origin and frame size per layer; the common HAD/IAD origin is applied as given and no bounding-box bottom is a support point",
+    "admissible_orders": [
+      [
+        "base",
+        "armor",
+        "elbarms",
+        "helmet",
+        "weapon"
+      ],
+      [
+        "base",
+        "armor",
+        "elbarms",
+        "weapon",
+        "helmet"
+      ],
+      [
+        "base",
+        "armor",
+        "helmet",
+        "elbarms",
+        "weapon"
+      ],
+      [
+        "base",
+        "armor",
+        "helmet",
+        "weapon",
+        "elbarms"
+      ],
+      [
+        "base",
+        "armor",
+        "weapon",
+        "elbarms",
+        "helmet"
+      ],
+      [
+        "base",
+        "armor",
+        "weapon",
+        "helmet",
+        "elbarms"
+      ],
+      [
+        "base",
+        "helmet",
+        "armor",
+        "elbarms",
+        "weapon"
+      ],
+      [
+        "base",
+        "helmet",
+        "armor",
+        "weapon",
+        "elbarms"
+      ]
+    ]
+  },
+  "colour_model": "masked RGB565 rgb & (248,252,248); the low bits are not established",
+  "observed": {
+    "frames": [
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-5s.png",
+        "pose": [
+          1,
+          1
+        ],
+        "origin": [
+          524,
+          220
+        ],
+        "silhouette_pixels": 1454,
+        "permutations": 120,
+        "exact_count": 8,
+        "min_nonzero_errors": 8,
+        "exact_orders": [
+          [
+            "base",
+            "armor",
+            "elbarms",
+            "helmet",
+            "weapon"
+          ],
+          [
+            "base",
+            "armor",
+            "elbarms",
+            "weapon",
+            "helmet"
+          ],
+          [
+            "base",
+            "armor",
+            "helmet",
+            "elbarms",
+            "weapon"
+          ],
+          [
+            "base",
+            "armor",
+            "helmet",
+            "weapon",
+            "elbarms"
+          ],
+          [
+            "base",
+            "armor",
+            "weapon",
+            "elbarms",
+            "helmet"
+          ],
+          [
+            "base",
+            "armor",
+            "weapon",
+            "helmet",
+            "elbarms"
+          ],
+          [
+            "base",
+            "helmet",
+            "armor",
+            "elbarms",
+            "weapon"
+          ],
+          [
+            "base",
+            "helmet",
+            "armor",
+            "weapon",
+            "elbarms"
+          ]
+        ]
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-15s.png",
+        "pose": [
+          1,
+          10
+        ],
+        "origin": [
+          524,
+          220
+        ],
+        "silhouette_pixels": 1475,
+        "permutations": 120,
+        "exact_count": 8,
+        "min_nonzero_errors": 9,
+        "exact_orders": [
+          [
+            "base",
+            "armor",
+            "elbarms",
+            "helmet",
+            "weapon"
+          ],
+          [
+            "base",
+            "armor",
+            "elbarms",
+            "weapon",
+            "helmet"
+          ],
+          [
+            "base",
+            "armor",
+            "helmet",
+            "elbarms",
+            "weapon"
+          ],
+          [
+            "base",
+            "armor",
+            "helmet",
+            "weapon",
+            "elbarms"
+          ],
+          [
+            "base",
+            "armor",
+            "weapon",
+            "elbarms",
+            "helmet"
+          ],
+          [
+            "base",
+            "armor",
+            "weapon",
+            "helmet",
+            "elbarms"
+          ],
+          [
+            "base",
+            "helmet",
+            "armor",
+            "elbarms",
+            "weapon"
+          ],
+          [
+            "base",
+            "helmet",
+            "armor",
+            "weapon",
+            "elbarms"
+          ]
+        ]
+      }
+    ],
+    "exact_orders_identical_across_poses": true,
+    "exact_orders_intersection": [
+      [
+        "base",
+        "armor",
+        "elbarms",
+        "helmet",
+        "weapon"
+      ],
+      [
+        "base",
+        "armor",
+        "elbarms",
+        "weapon",
+        "helmet"
+      ],
+      [
+        "base",
+        "armor",
+        "helmet",
+        "elbarms",
+        "weapon"
+      ],
+      [
+        "base",
+        "armor",
+        "helmet",
+        "weapon",
+        "elbarms"
+      ],
+      [
+        "base",
+        "armor",
+        "weapon",
+        "elbarms",
+        "helmet"
+      ],
+      [
+        "base",
+        "armor",
+        "weapon",
+        "helmet",
+        "elbarms"
+      ],
+      [
+        "base",
+        "helmet",
+        "armor",
+        "elbarms",
+        "weapon"
+      ],
+      [
+        "base",
+        "helmet",
+        "armor",
+        "weapon",
+        "elbarms"
+      ]
+    ],
+    "expected_intersection": 8
+  },
+  "conditional_transfer": {
+    "assumption": "the draw order is unchanged across cells; this is an experiment, not an observation, even where the SEQ rows are equal",
+    "cells": 60,
+    "unambiguous_cells": 52,
+    "expected_unambiguous": 52,
+    "ambiguous_cells": [
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "expected_ambiguous_cells": [
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "row1_all_unambiguous": true,
+    "one_pixel_each": true,
+    "ambiguous_coverings": {
+      "3,2": [
+        [
+          "helmet",
+          "weapon"
+        ]
+      ],
+      "3,3": [
+        [
+          "helmet",
+          "weapon"
+        ]
+      ],
+      "3,4": [
+        [
+          "helmet",
+          "weapon"
+        ]
+      ],
+      "3,8": [
+        [
+          "helmet",
+          "weapon"
+        ]
+      ],
+      "3,9": [
+        [
+          "helmet",
+          "weapon"
+        ]
+      ],
+      "3,10": [
+        [
+          "helmet",
+          "weapon"
+        ]
+      ],
+      "4,0": [
+        [
+          "helmet",
+          "weapon"
+        ]
+      ],
+      "4,3": [
+        [
+          "helmet",
+          "weapon"
+        ]
+      ]
+    },
+    "seq": {
+      "armor": {
+        "member": "wear\\xbows_guns\\seq\\rt_stay_armor.seq",
+        "present": true,
+        "columns": 12,
+        "row1": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "base": {
+        "member": "wear\\xbows_guns\\seq\\rt_stay_base.seq",
+        "present": false
+      },
+      "elbarms": {
+        "member": "wear\\xbows_guns\\seq\\rt_stay_elbarms.seq",
+        "present": true,
+        "columns": 12,
+        "row1": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "helmet": {
+        "member": "wear\\xbows_guns\\seq\\rt_stay_helmet.seq",
+        "present": true,
+        "columns": 12,
+        "row1": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "weapon": {
+        "member": "wear\\xbows_guns\\seq\\rt_stay_weapon.seq",
+        "present": true,
+        "columns": 12,
+        "row1": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    "seq_row1_constant": {
+      "armor": true,
+      "base": null,
+      "elbarms": true,
+      "helmet": true,
+      "weapon": true
+    },
+    "seq_row1_value": {
+      "armor": 2,
+      "base": null,
+      "elbarms": 2,
+      "helmet": 3,
+      "weapon": 4
+    },
+    "expected_seq_row1": {
+      "armor": 2,
+      "elbarms": 2,
+      "helmet": 3,
+      "weapon": 4
+    },
+    "seq_used_for_sorting": false,
+    "relation_experiment": {
+      "per_cell": {
+        "3,2": {
+          "helmet_above_weapon": {
+            "orders_left": 3,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              64,
+              76,
+              80
+            ]
+          },
+          "weapon_above_helmet": {
+            "orders_left": 5,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              112,
+              104,
+              104
+            ]
+          }
+        },
+        "3,3": {
+          "helmet_above_weapon": {
+            "orders_left": 3,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              64,
+              76,
+              80
+            ]
+          },
+          "weapon_above_helmet": {
+            "orders_left": 5,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              80,
+              80,
+              80
+            ]
+          }
+        },
+        "3,4": {
+          "helmet_above_weapon": {
+            "orders_left": 3,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              80,
+              88,
+              88
+            ]
+          },
+          "weapon_above_helmet": {
+            "orders_left": 5,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              120,
+              112,
+              112
+            ]
+          }
+        },
+        "3,8": {
+          "helmet_above_weapon": {
+            "orders_left": 3,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              56,
+              64,
+              64
+            ]
+          },
+          "weapon_above_helmet": {
+            "orders_left": 5,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              120,
+              112,
+              112
+            ]
+          }
+        },
+        "3,9": {
+          "helmet_above_weapon": {
+            "orders_left": 3,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              56,
+              64,
+              64
+            ]
+          },
+          "weapon_above_helmet": {
+            "orders_left": 5,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              120,
+              112,
+              112
+            ]
+          }
+        },
+        "3,10": {
+          "helmet_above_weapon": {
+            "orders_left": 3,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              56,
+              64,
+              64
+            ]
+          },
+          "weapon_above_helmet": {
+            "orders_left": 5,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              112,
+              104,
+              104
+            ]
+          }
+        },
+        "4,0": {
+          "helmet_above_weapon": {
+            "orders_left": 3,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              96,
+              108,
+              112
+            ]
+          },
+          "weapon_above_helmet": {
+            "orders_left": 5,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              136,
+              124,
+              120
+            ]
+          }
+        },
+        "4,3": {
+          "helmet_above_weapon": {
+            "orders_left": 3,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              64,
+              76,
+              80
+            ]
+          },
+          "weapon_above_helmet": {
+            "orders_left": 5,
+            "status": "EXACT",
+            "colour_at_disputed": [
+              184,
+              188,
+              184
+            ]
+          }
+        }
+      },
+      "cells_resolved_by": {
+        "helmet_above_weapon": [
+          "3,10",
+          "3,2",
+          "3,3",
+          "3,4",
+          "3,8",
+          "3,9",
+          "4,0",
+          "4,3"
+        ],
+        "weapon_above_helmet": [
+          "3,10",
+          "3,2",
+          "3,3",
+          "3,4",
+          "3,8",
+          "3,9",
+          "4,0",
+          "4,3"
+        ]
+      },
+      "each_relation_alone_resolves_all": {
+        "helmet_above_weapon": true,
+        "weapon_above_helmet": true
+      },
+      "relations_disagree_on_colour": true,
+      "choice_determined_by_the_data": false
+    },
+    "future_control": {
+      "cell": [
+        4,
+        3
+      ],
+      "canvas": [
+        187,
+        149
+      ],
+      "screen": [
+        711,
+        369
+      ],
+      "predictions": {
+        "helmet_above_weapon": [
+          64,
+          76,
+          80
+        ],
+        "weapon_above_helmet": [
+          184,
+          188,
+          184
+        ]
+      },
+      "rgb565_distance": 37760,
+      "pose_matches_without_pixel": [
+        [
+          4,
+          3
+        ]
+      ],
+      "pose_matches_with_pixel": [
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    "row1_pose_pattern_matches": {
+      "1,1": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1,10": [
+        [
+          1,
+          10
+        ]
+      ]
+    }
+  },
+  "ambiguous": {
+    "meaning": "under the transferred orders these cells have one pixel whose masked colour depends on the helmet/weapon order; the order is not guessed",
+    "cells": [
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        3
+      ]
+    ]
+  },
+  "not_established": [
+    "the original rendering mechanism (which layer draws last)",
+    "a general rule for layers with equal SEQ rows",
+    "the active profile and the identity of the save a run loaded",
+    "anything about empty background, shadows, the native support point or the whole character sheet from these two poses"
+  ],
+  "viewer_training_requirements": [
+    "an explicit opt-in flag in the Viewer configuration: training display stays off by default and no Viewer rendering changes in this goal",
+    "wiring replay/wear_static.py into the Viewer compose path for one static cell, while CONTROLLED_ACTOR_BINDING stays as it is",
+    "a chosen pose whose transferred status is EXACT (e.g. a row-1 cell); AMBIGUOUS cells must show the structured ambiguity, never an arbitrary composition",
+    "an explicit statement in the training surface that only the masked 565 colour is established and the profile/save identity is conditional",
+    "alpha-aware drawing of the RGBA assembly (transparent background) rather than an opaque rectangle"
+  ]
+}
