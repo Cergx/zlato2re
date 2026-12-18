@@ -1,0 +1,271 @@
+{
+  "title": "Saved original frame vs wear layer order: bounded probe",
+  "date": "2026-12-18",
+  "question": "Can saved original frames independently order the hero layers armor and elbarms at equal SEQ?",
+  "answer": "PARTIAL: provenance is a content join, registration is not established, so the order pixels stay closed.",
+  "sources": {
+    "frame": {
+      "path": "runs\\movement-slot1-timing\\screenshots\\post-load-5s.png",
+      "sha256": "380e672e5380e86268b8c98f2efd61a32fb03e0b83f20b1ef759d8b8493f0f86",
+      "size": [
+        1024,
+        768
+      ],
+      "mode": "RGB",
+      "capture": "full DXWnd game window screenshot, RGB, client 1024x768; DXWnd init resolution 1024x768 and window 1024x768 -> 1:1 assumed from configuration, not measured"
+    },
+    "save": {
+      "path": "tests\\fixtures\\skirmish\\rl5-viewer-slot1.sav",
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "hero_root_cell": [
+        73,
+        81
+      ],
+      "hero_root_pools_life_ep_ap": [
+        80,
+        50,
+        38
+      ]
+    },
+    "run_manifest": "runs\\movement-slot1-timing\\runtime-observation.json",
+    "samples": "runs\\movement-slot1-timing\\samples.json"
+  },
+  "save_copy_control": {
+    "scanned": 575,
+    "matching_sha256": [
+      "runs\\20261003T164454.444243Z-input-4452b7fe\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261003T164606.670968Z-input-ad392664\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261010T021705.639600Z-input-311cae00\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261020T105607.562758Z-input-9a205edb\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261020T110120.114803Z-input-43e8e78a\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261026T142838.387598Z-input-e40bf613\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261211T151041.711574Z-input-84d86a3b\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261211T151100.823776Z-input-d902cd85\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261212T141802.017022Z-input-b584ded8\\game-artifacts\\Saves\\slot10.sav",
+      "runs\\20261212T152138.288008Z-input-5aa44c4e\\game-artifacts\\Saves\\slot10.sav",
+      "runs\\20261212T165507.754160Z-input-005e2098\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261212T165526.065144Z-input-64e7539d\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261212T171007.618886Z-input-7e992ae3\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261212T171018.565903Z-input-33027959\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261212T235013.288764Z-input-c7c13335\\game-artifacts\\Saves\\slot0.sav",
+      "runs\\20261212T235013.288764Z-input-c7c13335\\game-artifacts\\Saves\\slot10.sav",
+      "runs\\20261212T235013.288764Z-input-c7c13335\\game-artifacts\\Saves\\slot11.sav",
+      "runs\\20261212T235013.288764Z-input-c7c13335\\game-artifacts\\Saves\\slot8.sav",
+      "runs\\20261212T235013.288764Z-input-c7c13335\\game-artifacts\\Saves\\slot9.sav",
+      "runs\\20261217T021017.873077Z-input-1888b22d\\game-artifacts\\Saves\\slot1.sav"
+    ],
+    "mismatching_count": 555,
+    "rule": "content, never slot name: copies of the same bytes are accepted under any slot NN name; every other save is rejected by hash"
+  },
+  "run_link_join": {
+    "sampled_hero_grid": [
+      73,
+      81
+    ],
+    "sampled_hero_world": [
+      882,
+      733
+    ],
+    "save_root_cell": [
+      73,
+      81
+    ],
+    "cell_equal": true,
+    "camera_fields_9590": [
+      176,
+      294,
+      44,
+      73
+    ],
+    "note": "name/slot identity is not used; the join is the save BT_HERO root pair against the run-sampled actor cell"
+  },
+  "worn_set": {
+    "profile": "xbows_guns",
+    "rows": [
+      {
+        "uid": 265,
+        "kind": "0xb",
+        "tech": "HLM_1_05_2",
+        "lit": "Серебряная диадема",
+        "wear_group": "Diadem_goluboy",
+        "hand_slot": null
+      },
+      {
+        "uid": 233,
+        "kind": "0x11",
+        "tech": "RNG_1_10_2",
+        "lit": "Кольцо Ярины",
+        "wear_group": null,
+        "hand_slot": null
+      },
+      {
+        "uid": 6,
+        "kind": "0xf",
+        "tech": "BRL_1_01_3",
+        "lit": "Тонкий каменный браслет",
+        "wear_group": null,
+        "hand_slot": null
+      },
+      {
+        "uid": 155,
+        "kind": "0x10",
+        "tech": "AML_1_09_4",
+        "lit": "Классический булатный амулет",
+        "wear_group": null,
+        "hand_slot": null
+      },
+      {
+        "uid": 702,
+        "kind": "0x4",
+        "tech": "CBW_2_08_1",
+        "lit": "Платиновый арбалет",
+        "wear_group": "Arbalet_platina",
+        "hand_slot": "xbows_guns"
+      },
+      {
+        "uid": 922,
+        "kind": "0x9",
+        "tech": "BLT_1_0_5",
+        "lit": "Колющие болты",
+        "wear_group": null,
+        "hand_slot": null
+      },
+      {
+        "uid": 297,
+        "kind": "0xc",
+        "tech": "ARM_1_05_2",
+        "lit": "Серебряная кольчуга",
+        "wear_group": "Dospeh_serebro",
+        "hand_slot": null
+      },
+      {
+        "uid": 381,
+        "kind": "0xe",
+        "tech": "ELB_1_06_1",
+        "lit": "Облегченные золотые поножи",
+        "wear_group": "Ponogi_platina",
+        "hand_slot": null
+      },
+      {
+        "uid": 236,
+        "kind": "0x11",
+        "tech": "RNG_1_11_2",
+        "lit": "Кольцо Времени",
+        "wear_group": null,
+        "hand_slot": null
+      },
+      {
+        "uid": 76,
+        "kind": "0xf",
+        "tech": "BRL_1_12_2",
+        "lit": "Браслет Жреца Драх-Шу",
+        "wear_group": null,
+        "hand_slot": null
+      }
+    ]
+  },
+  "layer_geometry": {
+    "base": {
+      "frame": [
+        59,
+        92
+      ],
+      "origin": [
+        145,
+        142
+      ]
+    },
+    "helmet": {
+      "frame": [
+        16,
+        12
+      ],
+      "origin": [
+        176,
+        146
+      ]
+    },
+    "weapon": {
+      "frame": [
+        53,
+        41
+      ],
+      "origin": [
+        149,
+        153
+      ]
+    },
+    "armor": {
+      "frame": [
+        33,
+        40
+      ],
+      "origin": [
+        167,
+        153
+      ]
+    },
+    "elbarms": {
+      "frame": [
+        33,
+        49
+      ],
+      "origin": [
+        167,
+        181
+      ]
+    }
+  },
+  "registration": {
+    "method": "masked luminance NCC, one global offset per cell, all 5x12 tb_stay cells",
+    "thresholds": {
+      "match_min": 0.6,
+      "margin_min": 0.05,
+      "named_choice": true
+    },
+    "best": {
+      "score": 0.5653,
+      "row": 0,
+      "column": 10,
+      "top_left": [
+        129,
+        170
+      ]
+    },
+    "runner_up": {
+      "score": 0.5648,
+      "row": 0,
+      "column": 9,
+      "top_left": [
+        129,
+        170
+      ]
+    },
+    "score_spread": [
+      0.4912,
+      0.5653
+    ],
+    "verdict": "AMBIGUOUS_LOW_SCORE"
+  },
+  "deferred_points": {
+    "source": "evidence/wear-order-and-mixed-controls-20261218.json",
+    "armor_elbarms_overlap_pixels": 599,
+    "opened": false,
+    "reason": "no confirmed registration: the points are in sheet space and cannot be placed on the frame"
+  },
+  "negative_controls": {
+    "palette_exactness": "no exact palette colour of the base cell occurs in the frame; nearest frame colours differ by L1 1..8 -> an unmodeled colour transform (quantization/lighting) exists",
+    "ncc_spread": "all cells score within 0.491..0.565: no cell stands out",
+    "second_run": "runs/npc-profile-timing is NOT_RUN / PREREQUISITE_FAILED at observe.py:77 (visual ground gate not authorized) -> its post-load frames exist but no pose change was ever authorized"
+  },
+  "boundary": "This says nothing about the general meaning of SEQ or the native profile choice. It shows only that this frame+save pair has a content join and no confirmed sprite registration.",
+  "next_capture_protocol": {
+    "minimal_pair": [
+      "same save, same pose: two frames with ONE worn item changed (armor or elbarms), everything else identical",
+      "record slot1.sav SHA-256 and the worn record list at capture time in the run manifest",
+      "stand still (tb_stay, row0) and keep the hero unoccluded by UI, with the camera origin recorded"
+    ],
+    "pose_match_check": "the two frames must agree outside the hero region and the hero cell/row must match",
+    "first_missing_signal": "a confirmed registration of the assembly on the frame (or a recorded save SHA at capture time)"
+  }
+}
