@@ -1,0 +1,72 @@
+{
+ "title": "NPC sprite support: the mirrored frame's support is W-ax; PAD support accepted for the --training-npc-walk participant; clock base invariant",
+ "date": "2026-12-19",
+ "iteration": "Iteration2704",
+ "state_integrity": {
+  "recorded_at_iteration": 2704
+ },
+ "queue_card": "N21",
+ "base_commit": "02de80139e",
+ "sources": [
+  "persons.pak l0.m14_ghost_guard and l0.p1044_zemfira .pad members (read-only)",
+  "saved captures: runs/movement-slot1-timing, movement756-repeated, movement756-ground-only, movement757-trigger, movement758-terrain, movement759-original-raw-route, iteration1006/1046/1131 arrivals.json + samples.json + screenshots",
+  "replay/scene_render.py pad_record/ANIM_ACTION, replay/participant_body.py, replay/input_play.py, replay/combat_sim.py, replay/ground_movement.py",
+  "tools/npc_orientation.py full-grid luminance NCC search (this commit)"
+ ],
+ "mirror_geometry": {
+  "fact": "A PIL flip reflects inside the frame box: source column i lands at W-1-i, so when the straight support is ax the flipped frame's support is W-ax (screen_x = P_x - camera_x + ax - 1 - i). Applying the straight ax to a mirrored frame is wrong by exactly 1 px for odd W. No free shift is used to compare supports."
+ },
+ "mirror_controls": [
+  {
+   "capture": "iteration1006-nonsouthwest-arrival detour-arrival.png",
+   "position": [
+    851,
+    820
+   ],
+   "pose": "rt_go r4c0 mirrored",
+   "ncc_W_minus_ax": 0.9992384,
+   "ncc_ax": 0.7976651
+  },
+  {
+   "capture": "iteration1131-four-slice-stage-attempt16 detour-arrival.png",
+   "position": [
+    803,
+    722
+   ],
+   "pose": "rt_go r4c6 mirrored",
+   "ncc_W_minus_ax": 0.9993035,
+   "ncc_ax": 0.7851797
+  },
+  {
+   "capture": "movement758-terrain southwest-arrival.png",
+   "position": [
+    907,
+    652
+   ],
+   "pose": "rt_go r4c9 mirrored",
+   "ncc_W_minus_ax": 0.9993243,
+   "ncc_ax": 0.7637019
+  },
+  {
+   "capture": "movement758-terrain after-blocked-target-control.png",
+   "position": [
+    962,
+    669
+   ],
+   "pose": "rt_go r5c7 mirrored",
+   "ncc_W_minus_ax": 0.9994677,
+   "ncc_ax": 0.7856855
+  }
+ ],
+ "support_equivalence": {
+  "fact": "For odd W, ax and W-1-ax are the same point (rt_go 57/28 -> 28); for even W, ax and W-ax coincide (rt_stay 54/27 -> 27). tb_go 70/42 has no coincident pair (42/28/27). At (790,704) rt_go r0c1 straight: W-ax=29 scores 0.79989, the port bottom-centre (28,97) scores -0.05528, ax=W-1-ax scores 0.99955. The mirror controls above separate W-ax from ax; the straight frame separates ax from W-ax."
+ },
+ "direction_h": {
+  "fact": "At the four mirrored controls the movement vector is rightward (6,0)/(6,1): H predicts k=12, row 4 mirrored. r4 mirrored observed on three; the after-blocked frame shows r5 mirrored (one sector off, the same quantized-chord ambiguity as the straight counterexample). Straight controls: 8 of 9 at the predicted row. No Y-sign or mirror-side contradiction."
+ },
+ "acceptance": {
+  "fact": "The hidden Tk npc-walk acceptance identifies the drawn walk cell within its own sheet at the packaged support (tb_go r8 cN straight, best competitor >= 2x lower), the pre-walker stance at tb_stay r3c0 (the support does not jump when the walker appears), and the port bottom-centre as the losing negative control. The support is chosen from sk['npc_approach'] participants (never from walker presence, no actor name hardcoded); Zemfira keeps (w//2, h). rt_go -> tb_* transfer and the even-W mirror support are PORT_ONLY hypotheses.",
+  "clock": "The stepped approach sequence (last_tick, steps, LIFE, round) is identical for clock bases 0, 5000, 1e12 and the monotonic reading; pinned by test_the_approach_sequence_is_clock_base_invariant."
+ },
+ "open": "The exact angular sector (k) at a 1-row disagreement is not resolvable from quantized position chords; the persons row order is not recovered natively."
+}

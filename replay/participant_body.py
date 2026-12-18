@@ -125,9 +125,48 @@ def family_script_counts(pak_scripts):
     return counts
 
 
+def pad_anchor(persons_pak, family, anim):
+    """(ax, ay) support of one .pad action record (+24/+28), or None.
+
+    The action tag comes from the shared scene_render.ANIM_ACTION table.
+    The record walk is bounded by the file's own declared end and the
+    anchor must lie inside the frame, so malformed data is refused
+    instead of producing an out-of-canvas placement.
+    """
+    import struct
+    from scene_render import ANIM_ACTION
+    back = chr(92)
+    action = ANIM_ACTION.get(anim)
+    if action is None or persons_pak is None:
+        return None
+    key = 'persons' + back + family + back + family + '.pad'
+    if key not in persons_pak.by_name:
+        return None
+    raw = persons_pak.read(key)
+    if len(raw) < 16 or raw[:4] != b'PAD ':
+        return None
+    end = struct.unpack_from('<I', raw, 4)[0]
+    if end > len(raw):
+        return None
+    off = 12
+    while off + 44 <= end:
+        got, size = struct.unpack_from('<2I', raw, off)
+        if size < 40 or off + 4 + size > end:
+            return None
+        if got == action:
+            width, height = struct.unpack_from('<2I', raw, off + 16)
+            ax, ay = struct.unpack_from('<2i', raw, off + 24)
+            if not (0 <= ax < width and 0 <= ay < height):
+                return None
+            return ax, ay
+        off += 4 + size
+    return None
+
+
 def resolve_participant_body(actor, person_id, persons_pak, scripts_pak,
                              family_counts, row=STANDING_ROW,
-                             column=STANDING_COLUMN, anim=STANDING_ANIM):
+                             column=STANDING_COLUMN, anim=STANDING_ANIM,
+                             pad_support=False):
     """One standing frame for `actor`, or a ParticipantBodyError reason.
 
     `family_counts` is `family_script_counts` for the same scripts archive.
@@ -155,7 +194,8 @@ def resolve_participant_body(actor, person_id, persons_pak, scripts_pak,
         # participant keeps its marker instead of breaking the composition.
         raise ParticipantBodyError(str(exc)) from exc
     return _participant_frame(actor, person_id, persons_pak, family,
-                              resolved, shared, anim, row, column)
+                              resolved, shared, anim, row, column,
+                              pad_support=pad_support)
 
 
 WALK_ANIM = 'tb_go'
@@ -204,7 +244,8 @@ def walk_direction(velocity, rows):
 
 
 def resolve_participant_walk(actor, person_id, persons_pak, scripts_pak,
-                             family_counts, velocity, steps):
+                             family_counts, velocity, steps,
+                             pad_support=False):
     """One executed walk step of the participant, or a refusal reason.
 
     PORT_ONLY policy, separate from the 53 ms movement tempo: the sheet
@@ -219,12 +260,17 @@ def resolve_participant_walk(actor, person_id, persons_pak, scripts_pak,
         raise ParticipantBodyError('no walk cell for this direction')
     body = resolve_participant_body(
         actor, person_id, persons_pak, scripts_pak, family_counts,
-        row=cell[0], column=cell[1], anim=WALK_ANIM)
+        row=cell[0], column=cell[1], anim=WALK_ANIM,
+        pad_support=pad_support)
     if cell[2]:
         from PIL import Image
-        body = replace(body,
-                       frame=body.frame.transpose(Image.FLIP_LEFT_RIGHT),
-                       mirrored=True)
+        flipped = body.frame.transpose(Image.FLIP_LEFT_RIGHT)
+        anchor = body.anchor
+        if anchor is not None:
+            # A PIL flip reflects inside the frame box: the support of the
+            # flipped frame is W-ax. Applied exactly once, here.
+            anchor = (flipped.width - anchor[0], anchor[1])
+        body = replace(body, frame=flipped, anchor=anchor, mirrored=True)
     return body
 
 
@@ -247,7 +293,7 @@ def walk_cell(persons_pak, family, velocity, steps):
 
 
 def _participant_frame(actor, person_id, persons_pak, family, resolved,
-                       shared, anim, row, column):
+                       shared, anim, row, column, pad_support=False):
     """One published cell of `anim` with its .pad geometry checks."""
     import scene_render as sr
     record = _geometry(persons_pak, family, anim)
@@ -268,10 +314,17 @@ def _participant_frame(actor, person_id, persons_pak, family, resolved,
         raise ParticipantBodyError(
             'decoded frame %dx%d disagrees with the .pad record %dx%d'
             % (frame.width, frame.height, frame_w, frame_h))
+    if pad_support:
+        anchor = pad_anchor(persons_pak, family, anim)
+        if anchor is None:
+            raise ParticipantBodyError(
+                'no usable .pad anchor for %s/%s' % (family, anim))
+    else:
+        anchor = (frame.width // 2, frame.height)
     return ParticipantBody(
         actor=actor, person_id=person_id, res_name=resolved['res_name'],
         family=family, frame=frame,
-        anchor=(frame.width // 2, frame.height), cell=cell, row=row,
+        anchor=anchor, cell=cell, row=row,
         column=column, cols=cols, rows=rows, duration_ms=duration,
         chain=tuple(resolved['chain']), members=dict(resolved['members']),
         family_scripts=shared, anim=anim,

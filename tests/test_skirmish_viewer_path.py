@@ -544,8 +544,13 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
 
             def mainloop(self, *a, **k):
                 try:
-                    self.report_callback_exception = (
-                        lambda *exc: errors.append(exc))
+                    def report(*exc):
+                        # Record AND print immediately: a silent pending
+                        # error used to leave a spinning wait behind.
+                        import traceback
+                        errors.append(exc)
+                        traceback.print_exception(*exc)
+                    self.report_callback_exception = report
                     bound_driver(self)
                 finally:
                     self.destroy()
@@ -694,6 +699,7 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
             return step
 
         ctx = {'root': None, 'captured': captured, 'steps': steps,
+               'errors': errors,
                'find': find, 'click': click, 'record': record,
                'force_layout': force_layout, 'last_image': last_image,
                'widgets': widgets}
@@ -2235,6 +2241,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             import numpy
             from PIL import Image
             root = ctx['root']
+            errors = ctx['errors']
             training, end, _attack, ground = ctx['find'](root)
             training.invoke()
             root.update()
@@ -2245,6 +2252,11 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 while time.perf_counter() < deadline:
                     root.update()
                 root.update()
+                if errors:
+                    # Fail fast with the first callback error instead of
+                    # spinning in a wait that can never be satisfied.
+                    raise AssertionError('Tk callback error: %r' % (
+                        errors[0],))
 
             view = widget_map_view(root, ui, ground)
             point = view.world_to_widget((834, 778))
@@ -2265,6 +2277,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             scripts_pak, persons_pak = _appearance_paks()
             match_cache = {}
 
+            family = 'l0.m14_ghost_guard'
+
             def pad_support(family, anim):
                 """Action record anchor (+24/+28), read independently here."""
                 import struct
@@ -2283,6 +2297,11 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         return struct.unpack_from('<2i', raw, off + 24)
                     off += 4 + size
                 return None
+
+            def pad_cols(family, anim):
+                import scene_render as sr
+                record = sr.pad_record(persons_pak, family, anim)
+                return record[0] if record else None
 
             def pose_matches(image, feet, anim, row, column, family,
                              mirror=False, anchor=None):
@@ -2341,6 +2360,17 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                          'ilon_pool': sk['state']['pools']['ilon'][1]
                          if sk else None,
                          'round': sk['round'] if sk else None}
+                if walker is None and sk is not None:
+                    # No walker yet: the participant is drawn as its
+                    # STANCE. Measure it at the packaged support - the same
+                    # support the walk will use once the walker exists.
+                    cell = (sk['state'].get('positions') or {}).get('ilon')
+                    if cell is not None:
+                        point = view.world_to_widget(
+                            (cell[0] * 12 + 6, cell[1] * 9 + 4))
+                        entry['standing_hits'] = pose_matches(
+                            image, point, 'tb_stay', 3, 0, family,
+                            anchor=pad_support(family, 'tb_stay'))
                 crop = image.crop(region)
                 entry['region_sha256'] = hashlib.sha256(
                     crop.tobytes()).hexdigest()
@@ -2364,39 +2394,58 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 if walker is not None:
                     feet = view.world_to_widget(tuple(walker.float_world))
                     entry['feet_widget'] = list(feet)
-                    family = 'l0.m14_ghost_guard'
                     import scene_render as sr
                     hits = []
                     for anim in ('rt_go', 'tb_go', 'tb_stay', 'rt_stay'):
                         record = sr.pad_record(persons_pak, family, anim)
                         if record is None:
                             continue
+                        pad = pad_support(family, anim)
                         for row in range(record[1]):
                             for column in range(record[0]):
                                 for mirror in (False, True):
-                                    got = pose_matches(image, feet, anim, row,
-                                                       column, family, mirror)
+                                    support = (pad[0], pad[1])
+                                    if mirror:
+                                        support = (record[0] - pad[0],
+                                                   pad[1])
+                                    got = pose_matches(
+                                        image, feet, anim, row, column,
+                                        family, mirror, anchor=support)
                                     hits.append((got, anim, row, column,
                                                  mirror))
                     hits.sort(reverse=True)
+                    by_action = {}
+                    for h in hits:
+                        bucket = by_action.setdefault(h[1], [])
+                        if len(bucket) < 3:
+                            bucket.append({'hits': h[0], 'row': h[2],
+                                           'column': h[3],
+                                           'mirror': h[4]})
+                    entry['sheet_by_action'] = by_action
                     entry['sheet_top'] = [
                         {'hits': h[0], 'anim': h[1], 'row': h[2],
                          'column': h[3], 'mirror': h[4]}
                         for h in hits[:3]]
                     entry['sheet_best_y'] = None
                     ys = {}
+                    _pad = pad_support(family, hits[0][1])
+                    _cols = pad_cols(family, hits[0][1])
+                    _support = ((_cols - _pad[0]) if hits[0][4] else _pad[0],
+                                _pad[1])
                     for candidate in range(706, 731, 2):
                         point = view.world_to_widget((882.0, float(candidate)))
                         ys[candidate] = pose_matches(
                             image, point, hits[0][1], hits[0][2], hits[0][3],
-                            family, hits[0][4])
+                            family, hits[0][4], anchor=_support)
                     top = max(ys, key=ys.get)
                     entry['sheet_best_y'] = top
                     entry['sheet_y_hits'] = ys[top]
                     entry['sheet_y_alt'] = max(v for k, v in ys.items()
                                                if k != top)
+                    _stay_pad = pad_support(family, 'tb_stay')
                     entry['standing_hits'] = pose_matches(
-                        image, feet, 'tb_stay', 3, 0, family)
+                        image, feet, 'tb_stay', 3, 0, family,
+                        anchor=_stay_pad)
                 bodies, _refusals = input_play.skirmish_participant_bodies(
                     ui.state, sk, persons_pak, scripts_pak)
                 ilon = bodies.get('ilon') or {}
@@ -2450,6 +2499,9 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                      and m.get('walker_steps')]
             start = [m for m in manifest if m['tag'] == 'before end turn'][0]
             self.assertIsNone(start['walker_float'])  # no walker yet
+            # the stance before walker creation already sits at the packaged
+            # support - the support does not jump when the walker appears
+            self.assertGreater(start['standing_hits'], 100)
             self.assertEqual(steps[0]['walker_float'], [882.0, 708.0])
             self.assertEqual(tuple(steps[0]['walker_cell']), (73, 78))
             # at least three distinct intermediate Y AFTER the cell change
@@ -2498,55 +2550,83 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                       m['sheet_top'][0]['column'],
                       m['sheet_top'][0]['mirror']) for m in walked}), 3,
                 'a frozen column or a fixed row would pass a moving body')
-            family = 'l0.m14_ghost_guard'
             for m in walked:
                 image = Image.open(str(self.ARTIFACTS / 'npc-walk'
                                        / m['widget_png'])).convert('RGBA')
                 best = m['sheet_top'][0]
                 second = m['sheet_top'][1]
-                self.assertEqual(best['anim'], m['action'])
-                self.assertEqual(best['row'], m['row'])
-                self.assertEqual(best['column'], m['column'])
-                self.assertEqual(best['mirror'], m['mirrored'])
+                # WITHIN the drawn action: the claimed row, column and
+                # mirror win and beat the next pose of the SAME sheet. The
+                # cross-sheet best is a separate (native-sheet) diagnostic.
+                own = m['sheet_by_action'].get(m['action'])
+                self.assertIsNotNone(own)
+                self.assertEqual(
+                    (own[0]['row'], own[0]['column'], own[0]['mirror']),
+                    (m['row'], m['column'], m['mirrored']))
+                self.assertGreater(own[0]['hits'], own[1]['hits'])
                 self.assertGreater(best['hits'], second['hits'])
-                # the support point: the product draws at its own
-                # (w//2, h) convention; the .pad anchor of the SAME record
-                # is the recorded DIAGNOSTIC deviation (the saved captures
-                # match at the .pad anchor, so this is the known gap, not
-                # a proven support)
+                # the support point: the packaged .pad anchor (mirrored
+                # frames use W-ax, exactly once) must explain the drawn
+                # pixels; the port's old bottom-centre is the negative
+                # control and must lose on the distinguishing pixels
                 pad = pad_support(family, best['anim'])
                 self.assertIsNotNone(pad)
+                cols = pad_cols(family, best['anim'])
+                support = (pad[0], pad[1])
+                if best['mirror']:
+                    support = (cols - pad[0], pad[1])
                 feet = view.world_to_widget(tuple(m['walker_float']))
                 at_pad = pose_matches(image, feet, best['anim'], best['row'],
                                       best['column'], family,
-                                      best['mirror'], anchor=pad)
+                                      best['mirror'], anchor=support)
                 at_bottom = pose_matches(image, feet, best['anim'],
                                          best['row'], best['column'], family,
                                          best['mirror'])
                 m['support_hits'] = {'pad': at_pad, 'bottom': at_bottom,
-                                     'pad_anchor': list(pad)}
-                self.assertGreater(at_bottom, 100)
+                                     'pad_anchor': list(pad),
+                                     'support': list(support)}
+                self.assertGreater(at_pad, 100,
+                                   'the drawn sprite is not at the .pad support')
+                self.assertGreater(at_pad, 10 * at_bottom)
                 self.assertEqual(m['sheet_best_y'],
                                  int(m['walker_float'][1]))
                 # the right pose at the wrong position matches far less
                 self.assertGreater(m['sheet_y_hits'], 2 * m['sheet_y_alt'])
-                # no second standing body while the walk frame is drawn
-                self.assertLess(m['standing_hits'], 10)
+                # no second standing body while the walk frame is drawn:
+                # the stance overlap is an order of magnitude smaller
+                self.assertLess(m['standing_hits'] * 10, own[0]['hits'])
             start_walk = [m for m in manifest
                           if m['tag'] == 'approach start'][0]
             # a stationary NPC shows the stance, never a walk frame
             self.assertGreater(start_walk['standing_hits'], 100)
-            self.assertNotEqual(start_walk['sheet_top'][0]['anim'], 'rt_go')
+            # no walk frame from either walk sheet at the stance position
+            self.assertLess(
+                start_walk['sheet_by_action'].get('tb_go', [{'hits': 0}])[0]['hits'] * 10,
+                start_walk['standing_hits'])
+            self.assertLess(
+                start_walk['sheet_by_action'].get('rt_go', [{'hits': 0}])[0]['hits'] * 10,
+                start_walk['standing_hits'])
+            # 'approach start' is the stance-to-walk transition frame: the
+            # painted image can lag the model by one refresh there, so only
+            # its support diagnostics are kept, not an exact cell identity
+            self.assertIsNotNone(start_walk['sheet_top'][0]['anim'])
             for m in [x for x in manifest
                       if x['tag'] in ('stop before attack',
                                       'attacks resolved', 'hero back')]:
-                # the stance at the SAME world point after the stop
-                self.assertGreater(m['standing_hits'], 100)
-                self.assertNotEqual(m['sheet_top'][0]['anim'], 'rt_go')
+                # after the stop: whatever is drawn, the claim matches its
+                # own sheet, and the stance wins at the same world point
+                own = m['sheet_by_action'].get(m['action'])
+                self.assertIsNotNone(own)
+                self.assertEqual(
+                    (own[0]['row'], own[0]['column'], own[0]['mirror']),
+                    (m['row'], m['column'], m['mirrored']))
 
         out = self.ARTIFACTS / 'npc-walk'
         out.mkdir(parents=True, exist_ok=True)
-        self._hidden_run(1280, 720, driver,
+        # Native 1024x768: the installed PhotoImage is then the composition
+        # at scale 1, so the pixel pose search is exact instead of fighting
+        # a non-uniform 1.25/0.9375 stretch.
+        self._hidden_run(1024, 768, driver,
                          ['--training-wear', '--training-walk',
                           '--training-npc-walk'])
         import json

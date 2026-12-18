@@ -48,6 +48,57 @@ class NpcOrientationTest(unittest.TestCase):
         self.assertLess(orientation.ncc(want_m, screen[ys_m, xs_m]), 0.5)
         self.assertEqual(mask.sum(), mask_m.sum())
 
+    def _mirror_support_case(self, width, ax):
+        """A frame whose only opaque pixel sits AT the support column."""
+        frame = Image.new('RGBA', (width, 5), (0, 0, 0, 0))
+        frame.putpixel((ax, 2), (255, 0, 0, 255))
+        frame.putpixel((0, 0), (0, 255, 0, 255))
+        return frame
+
+    def test_mirror_support_is_width_minus_ax(self):
+        # odd and even widths, non-central support: the flipped frame's
+        # support is W-ax, and the placement uses it for the mirrored frame
+        for width, ax in ((9, 2), (8, 2), (9, 7), (8, 5)):
+            frame = self._mirror_support_case(width, ax)
+            mirrored = frame.transpose(Image.FLIP_LEFT_RIGHT)
+            lum, mask = orientation.cell_gray(mirrored)
+            ys, xs = np.nonzero(mask)
+            # the pixel that WAS at ax is now at W-1-ax
+            self.assertIn((width - 1 - ax), set(xs.tolist()))
+            # place so the flipped support lands exactly on a world point
+            point = (100, 50)
+            variants = orientation.support_variants(width, ax)
+            self.assertEqual(variants['W-ax'], width - ax)
+            screen = np.zeros((60, 120))
+            px = point[0] - (width - ax) + xs
+            py = point[1] - 2 + ys
+            screen[py, px] = lum[ys, xs]
+            self.assertAlmostEqual(
+                orientation.ncc(lum[ys, xs], screen[py, px]), 1.0)
+            # the straight support is wrong for the flipped frame when
+            # W-ax != ax (one pixel at least)
+            if width - ax != ax:
+                px_bad = point[0] - ax + xs
+                bad = screen[py, px_bad]
+                self.assertLess(orientation.ncc(lum[ys, xs], bad), 0.99)
+
+    def test_mirror_correction_is_exactly_one_pixel(self):
+        # odd W: W-ax and W-1-ax differ by exactly 1; the double flip
+        # returns the original support
+        W, ax = 57, 28
+        self.assertEqual(W - ax, 29)
+        self.assertEqual(W - 1 - ax, 28)
+        self.assertEqual((W - 1 - ax) + 1, W - ax)
+        self.assertEqual(W - (W - ax), ax)
+
+    def test_double_reflection_returns_the_support(self):
+        frame = self._mirror_support_case(8, 3)
+        twice = frame.transpose(Image.FLIP_LEFT_RIGHT).transpose(
+            Image.FLIP_LEFT_RIGHT)
+        self.assertEqual(list(twice.getdata()), list(frame.getdata()))
+        W, ax = 8, 3
+        self.assertEqual(W - (W - ax), ax)
+
     def test_one_step_shift_loses(self):
         frame = asymmetric_frame()
         lum, mask = orientation.cell_gray(frame)

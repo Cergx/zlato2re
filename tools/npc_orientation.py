@@ -108,11 +108,17 @@ def search(png, family, position, camera, actions=ACTIONS, shifts=((0, 0),),
                 want_rgb = np.asarray(frame).astype(float)[ys, xs, :3]
                 for mirror in (False, True):
                     if mirror:
+                        # A PIL flip reflects the frame inside its own box:
+                        # source column i lands at W-1-i, so the support of
+                        # the flipped frame is W-ax, not ax
+                        # (screen_x = P_x - camera_x + ax - 1 - i).
                         mx = w - 1 - xs
+                        support_x = w - anchor[0]
                     else:
                         mx = xs
+                        support_x = anchor[0]
                     for sx, sy in shifts:
-                        px = position[0] - camera[0] - anchor[0] + sx + mx
+                        px = position[0] - camera[0] - support_x + sx + mx
                         py = position[1] - camera[1] - anchor[1] + sy + ys
                         if (px.min() < 0 or py.min() < 0
                                 or px.max() >= gray.shape[1]
@@ -231,6 +237,42 @@ def trajectory_match(entry, radius=10):
         rows.append(best)
     rows.sort(key=lambda r: r['ncc'], reverse=True)
     return positions, rows
+
+
+def support_score(png, family, position, camera, anim, row, column, mirror,
+                  formulas, pak=None):
+    """Luminance NCC of one fixed pose at each support-x formula.
+
+    No free shift: the position is fixed, only the support formula varies,
+    so a one-pixel support difference is measured, not absorbed.
+    """
+    persons = pak or sr._appearance_paks()[1]
+    gray = screen_gray(png)
+    record = sr.pad_record(persons, family, anim)
+    anchor = pad_anchor(persons, family, anim)
+    if record is None or anchor is None:
+        return {}
+    cols, count, w, h, _dur = record
+    frame = sr.person_frame(persons, family, anim=anim,
+                            cell=row * cols + column)
+    if frame is None:
+        return {}
+    lum, mask = cell_gray(frame)
+    if mask.sum() < MIN_OPAQUE:
+        return {}
+    ys, xs = np.nonzero(mask)
+    want = lum[ys, xs]
+    mx = (w - 1 - xs) if mirror else xs
+    out = {}
+    for name, ax in formulas.items():
+        px = position[0] - camera[0] - ax + mx
+        py = position[1] - camera[1] - anchor[1] + ys
+        if (px.min() < 0 or py.min() < 0
+                or px.max() >= gray.shape[1] or py.max() >= gray.shape[0]):
+            out[name] = None
+            continue
+        out[name] = ncc(want, gray[py, px])
+    return out
 
 
 def support_variants(width, ax):

@@ -670,6 +670,26 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual(sk['state']['life']['hero'], 80)
         self.assertEqual(sk['state']['pools']['ilon'][1], 20)
 
+    def test_the_approach_sequence_is_clock_base_invariant(self):
+        # The stepped approach works in a LOCAL clock: phase + (clock - start).
+        # Changing the base of the caller's clock must change nothing - the
+        # walker's sequence, LIFE and the round stay identical. This pins the
+        # controller property that rules out an absolute-vs-local mismatch.
+        sequence = [0, 0, 53, 54] + [53 * i + 1 for i in range(2, 12)]
+        sequence += [636, 637, 638, 639, 640, 641]
+        traces = []
+        for base in (0, 10 ** 12):
+            ui, sk = self._walk_and_end_turn()
+            self.assertNotIn('ilon', sk.get('npc_movement') or {})
+            trace = []
+            for d in sequence:
+                ui.npc_turn_tick(base + d)
+                walker = sk['npc_movement']['ilon']
+                trace.append((d, walker.last_tick, walker.steps,
+                              sk['state']['life']['hero'], sk['round']))
+            traces.append(trace)
+        self.assertEqual(traces[0], traces[1])
+
     def test_the_approach_paces_by_the_monotonic_clock(self):
         ui, sk = self._walk_and_end_turn()
         base = 5000

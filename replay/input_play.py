@@ -372,7 +372,8 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
     # boundary is the integer pixel grid.
     bodies = [{'_sprite': body['frame'], '_pixel_space': True,
                'x': int(round(body['world_position'][0])),
-               'y': int(round(body['world_position'][1]))}
+               'y': int(round(body['world_position'][1])),
+               '_anchor': tuple(body['anchor'])}
               for body in participant_bodies]
     world = compose(scene, movement.controlled, sprite, scale=1,
                     extra_persons=bodies, player_anchor=player_anchor)
@@ -927,7 +928,23 @@ def _participant_body_cache(scripts_pak, persons_pak):
     return entry
 
 
-def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak):
+def approach_participants(sk):
+    """Actors the approach executor is configured for, from the config.
+
+    ``sk['npc_approach']`` is a shared profile (no participant named) or a
+    per-actor map. Read BEFORE any walker exists, so the support choice
+    never changes when the walker is created.
+    """
+    raw = (sk or {}).get('npc_approach')
+    if not isinstance(raw, dict) or not raw:
+        return ()
+    if 'profile_xy_step' in raw or 'walk_tick_ms' in raw:
+        return ()
+    return tuple(raw)
+
+
+def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak,
+                                pad_support=False):
     """({'actor': body}, {'actor': refusal}) for the displayed battle.
 
     Each participant joins its save child exactly as saved_participant_cells
@@ -968,14 +985,18 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak):
                                % label)
             continue
         person_id = matched[0].name
-        key = (actor, person_id)
+        # The packaged support is wired ONLY for participants the
+        # approach executor is configured for (never by walker presence):
+        # every other body, Zemfira included, keeps (w//2, h).
+        actor_pad = bool(pad_support) and actor in approach_participants(sk)
+        key = (actor, person_id, actor_pad)
         if key not in cache['bodies']:
             if cache['counts'] is None:
                 cache['counts'] = family_script_counts(scripts_pak)
             try:
                 body = resolve_participant_body(
                     actor, person_id, persons_pak, scripts_pak,
-                    cache['counts'])
+                    cache['counts'], pad_support=actor_pad)
                 cache['bodies'][key] = (body, None)
             except ParticipantBodyError as exc:
                 cache['bodies'][key] = (None, str(exc))
@@ -1008,12 +1029,13 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak):
                 walk_reason = 'no walk cell for this direction'
             else:
                 key = (actor, person_id, participant_body.WALK_ANIM,
-                       cell[0], cell[1], cell[2])
+                       cell[0], cell[1], cell[2], actor_pad)
                 if key not in cache['bodies']:
                     try:
                         walk_body = participant_body.resolve_participant_walk(
                             actor, person_id, persons_pak, scripts_pak,
-                            cache['counts'], walker.velocity, walker.steps)
+                            cache['counts'], walker.velocity, walker.steps,
+                            pad_support=actor_pad)
                         cache['bodies'][key] = (walk_body, None)
                     except ParticipantBodyError as exc:
                         cache['bodies'][key] = (None, str(exc))
@@ -3469,7 +3491,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if movement is not None:
             sk = state.get('skirmish')
             bodies, body_refusals = skirmish_participant_bodies(
-                state, sk, persons_pak, scripts_pak)
+                state, sk, persons_pak, scripts_pak,
+                pad_support=state['training_npc_walk'])
             state['participant_body_refusals'] = body_refusals
             # A participant with a resolved body is drawn as that body, so
             # its marker is omitted - no actor is drawn twice.
