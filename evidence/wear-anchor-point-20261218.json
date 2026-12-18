@@ -1,0 +1,26 @@
+{
+  "title": "Anchor point of a wear frame: the HAD frame rect, not the visible bbox or the feet point",
+  "date": "2026-12-18",
+  "iteration": "Iteration2689",
+  "state_integrity": {"recorded_at_iteration": 2689},
+  "queue_card": "N08",
+  "base_commit": "434582bd30",
+  "sources": ["wear.pak xbows_guns profile (read-only) via pak_reader.Pak", "replay/wear_formats.py", "tools/wear_appearance_report.py (grid_cells, cut_cell)"],
+  "frame_equals_cell": {
+    "fact": "for all 57 (HAD action record, direction row) samples of xbows_guns the HAD (w,h) equals the CSX logical cell exactly.",
+    "confidence": "DIRECT"
+  },
+  "visible_bbox_margins": {
+    "fact": "the union of opaque cell bboxes inside the frame has variable margins. Bottom gap (frame height - lowest opaque row) per action: die 4..36, hits3 1..8, rt_go 1..8, rt_stay 1..5, run 1..9, ss_attack 1..4, suffer 1..8, tb_go 1..7, tb_stay 1..8.",
+    "confidence": "STRUCTURAL (57 samples, one profile, nine actions)"
+  },
+  "left_top_right": {
+    "fact": "left margins 5..27, top margins 4..16, right margins 2..20 (mode variants per row).",
+    "confidence": "STRUCTURAL"
+  },
+  "answer": {
+    "fact": "the stable anchor is the HAD frame rect (x,y,w,h): its size is the cell and its origin is the assembly origin shared with the IAD layer positions (wear-had-trailer-seq and wear-layer-overrun evidence). The visible bbox and the feet point have no constant offset to it.",
+    "confidence": "the frame as anchor: STRUCTURAL; the bbox/feet offsets: spread recorded, no binding forced"
+  },
+  "open": {"other_profiles": "not measured in this pass; one profile was the card's scope"}
+}
