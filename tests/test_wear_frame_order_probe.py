@@ -215,21 +215,27 @@ class KindJoinTest(unittest.TestCase):
 class OrderPointsTest(unittest.TestCase):
     """Both orders, ambiguity and the empty case on a synthetic assembly."""
 
-    def setup_cells(self, armor_colour, elbarms_colour, columns=(0,)):
+    def candidate(self, row, column, armor_colour, elbarms_colour,
+                  origin=(0, 0)):
         armor = np.zeros((4, 4, 4), dtype=np.uint8)
         armor[..., :3] = armor_colour
         armor[..., 3] = 255
         elbarms = np.zeros((4, 4, 4), dtype=np.uint8)
         elbarms[..., :3] = elbarms_colour
         elbarms[..., 3] = 255
-        return {c: [('armor', armor, 0, 0), ('elbarms', elbarms, 2, 2)]
-                for c in columns}
+        return {'row': row, 'column': column, 'origin': origin,
+                'score': 1.0,
+                'cells': [('armor', armor, 0, 0), ('elbarms', elbarms, 2, 2)]}
 
-    def frame_with(self, colour, cells):
+    def candidates(self, armor_colour, elbarms_colour, columns=(0,)):
+        return [self.candidate(0, c, armor_colour, elbarms_colour)
+                for c in columns]
+
+    def frame_with(self, colour, candidates):
         frame = np.zeros((16, 16, 3), dtype=np.uint8)
         covered = {}
-        for placed in cells.values():
-            for _label, rgba, px, py in placed:
+        for candidate in candidates:
+            for _label, rgba, px, py in candidate['cells']:
                 for y in range(rgba.shape[0]):
                     for x in range(rgba.shape[1]):
                         if rgba[y, x, 3]:
@@ -243,57 +249,84 @@ class OrderPointsTest(unittest.TestCase):
 
     def test_armor_above_wins(self):
         from wear_frame_order_probe import order_points
-        cells = self.setup_cells((200, 100, 50), (10, 20, 30))
-        frame = self.frame_with((200, 100, 48), cells)   # 565 of armor
-        result = order_points(frame, cells, 1000, (0, 0))
+        cands = self.candidates((200, 100, 50), (10, 20, 30))
+        frame = self.frame_with((200, 100, 48), cands)   # 565 of armor
+        result = order_points(frame, cands, 1000)
         self.assertEqual(result['votes']['A'], 4)
         self.assertEqual(result['votes']['B'], 0)
         self.assertEqual(result['verdict'], ORDER_A)
 
     def test_elbarms_above_wins(self):
         from wear_frame_order_probe import order_points
-        cells = self.setup_cells((200, 100, 50), (10, 20, 30))
-        frame = self.frame_with((8, 20, 24), cells)      # 565 of elbarms
-        result = order_points(frame, cells, 1000, (0, 0))
+        cands = self.candidates((200, 100, 50), (10, 20, 30))
+        frame = self.frame_with((8, 20, 24), cands)      # 565 of elbarms
+        result = order_points(frame, cands, 1000)
         self.assertEqual(result['votes']['B'], 4)
         self.assertEqual(result['verdict'], ORDER_B)
 
     def test_neither_votes_stay_ambiguous(self):
         from wear_frame_order_probe import order_points
-        cells = self.setup_cells((200, 100, 50), (10, 20, 30))
-        frame = self.frame_with((1, 2, 3), cells)
-        result = order_points(frame, cells, 1000, (0, 0))
+        cands = self.candidates((200, 100, 50), (10, 20, 30))
+        frame = self.frame_with((1, 2, 3), cands)
+        result = order_points(frame, cands, 1000)
         self.assertEqual(result['votes']['against_both'], 4)
         self.assertEqual(result['verdict'], 'NO_DISCRIMINATING_POINTS')
 
     def test_equal_predictions_are_not_points(self):
         from wear_frame_order_probe import order_points
-        cells = self.setup_cells((200, 100, 50), (200, 100, 50))
-        frame = self.frame_with((200, 100, 48), cells)
-        result = order_points(frame, cells, 1000, (0, 0))
+        cands = self.candidates((200, 100, 50), (200, 100, 50))
+        frame = self.frame_with((200, 100, 48), cands)
+        result = order_points(frame, cands, 1000)
         self.assertEqual(result['points'], [])
         self.assertEqual(result['verdict'], 'NO_DISCRIMINATING_POINTS')
 
     def test_disagreeing_columns_exclude_the_point(self):
         from wear_frame_order_probe import order_points
-        cells = self.setup_cells((200, 100, 50), (10, 20, 30), columns=(0, 1))
-        other = np.zeros((4, 4, 4), dtype=np.uint8)
-        other[..., :3] = (77, 77, 77)
-        other[..., 3] = 255
-        cells[1] = [('armor', cells[1][0][1], 0, 0),
-                    ('elbarms', other, 2, 2)]
-        frame = self.frame_with((200, 100, 48), {0: cells[0]})
-        result = order_points(frame, cells, 1000, (0, 0))
+        cands = self.candidates((200, 100, 50), (10, 20, 30), columns=(0, 1))
+        cands[1] = self.candidate(0, 1, (200, 100, 50), (77, 77, 77))
+        frame = self.frame_with((200, 100, 48), [cands[0]])
+        result = order_points(frame, cands, 1000)
         self.assertEqual(result['votes']['excluded_disagreeing'], 4)
         self.assertEqual(result['points'], [])
 
     def test_hud_band_is_excluded(self):
         from wear_frame_order_probe import order_points
-        cells = self.setup_cells((200, 100, 50), (10, 20, 30))
-        frame = self.frame_with((200, 100, 48), cells)
-        result = order_points(frame, cells, viewport_height=0, canvas_origin=(0, 0))
+        cands = self.candidates((200, 100, 50), (10, 20, 30))
+        frame = self.frame_with((200, 100, 48), cands)
+        result = order_points(frame, cands, viewport_height=0)
         self.assertEqual(result['votes']['excluded_hud'], 4)
         self.assertEqual(result['votes']['A'], 0)
+
+    def test_same_column_different_rows_kept(self):
+        from wear_frame_order_probe import admissible_candidates
+        results = [{'score': 1.0, 'row': 0, 'column': 1},
+                   {'score': 0.99, 'row': 1, 'column': 1},
+                   {'score': 0.50, 'row': 0, 'column': 2}]
+        kept = {(r['row'], r['column'])
+                for r in admissible_candidates(results)}
+        self.assertEqual(kept, {(0, 1), (1, 1)})
+
+    def test_more_than_six_alternatives_kept(self):
+        from wear_frame_order_probe import admissible_candidates
+        results = [{'score': 1.0, 'row': i // 12, 'column': i % 12}
+                   for i in range(8)]
+        self.assertEqual(len(admissible_candidates(results)), 8)
+
+    def test_alternative_position_keeps_identity(self):
+        from wear_frame_order_probe import order_points
+        # same column, different rows and DIFFERENT positions: with the
+        # winner's origin applied to both, the second candidate would map
+        # onto the first and produce votes; with its own origin it does not.
+        cands = [self.candidate(0, 0, (200, 100, 50), (10, 20, 30),
+                                origin=(0, 0)),
+                 self.candidate(1, 0, (200, 100, 50), (10, 20, 30),
+                                origin=(0, 10))]
+        frame = self.frame_with((200, 100, 48), cands)
+        result = order_points(frame, cands, 1000)
+        self.assertEqual(result['candidates'], [[0, 0], [1, 0]])
+        self.assertEqual(result['votes']['A'], 0)
+        self.assertEqual(result['votes']['B'], 0)
+        self.assertEqual(result['points'], [])
 
 
 class DecideOrderTest(unittest.TestCase):

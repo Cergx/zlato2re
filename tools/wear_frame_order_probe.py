@@ -103,6 +103,18 @@ def decide_order(votes_a, votes_b, excluded=0, min_votes=MIN_VOTES):
     return ORDER_A if votes_a > votes_b else ORDER_B
 
 
+def admissible_candidates(results, margin=NCC_MARGIN_MIN):
+    """Every cell within ``margin`` of the best - never a fixed-length slice.
+
+    A cap on the stored list may lose an alternative whose score ties with
+    the sixth entry, so the filter runs over the whole sweep.
+    """
+    if not results:
+        return []
+    best = results[0]['score']
+    return [r for r in results if best - r['score'] < margin]
+
+
 def _correlate(frame, kernel):
     """sum_u kernel[u] * frame[p + u] for every fully valid p, via FFT.
 
@@ -261,18 +273,22 @@ def quantize565(colour):
                                  & np.array([0xf8, 0xfc, 0xf8])))
 
 
-def order_points(frame_rgb, cells_by_column, viewport_height, canvas_origin):
-    """Votes of the armor/elbarms overlap at one registered position.
+def order_points(frame_rgb, candidates, viewport_height):
+    """Votes of the armor/elbarms overlap under every admissible candidate.
 
-    ``cells_by_column``: {column: [(label, RGBA, px, py)]} cut at the SAME
-    row. A point is used only when every admissible column predicts the
-    same two colours (armor-above A, elbarms-above B), both layers are fully
-    opaque and no other layer covers the pixel. Predictions are quantized
-    with the measured 565 model; the observed RGB is read, not adjusted.
+    Each candidate keeps its full identity (row, column) and ITS OWN
+    registered canvas origin; a canvas point is therefore mapped with the
+    candidate's own position instead of the winner's. A screen point is
+    used only when every candidate covers it and predicts the same two
+    colours (armor-above A, elbarms-above B), both layers are fully opaque
+    and no other layer covers the pixel. Predictions are quantized with the
+    measured 565 model; the observed RGB is read, not adjusted.
     """
     import numpy as np
-    per_column = {}
-    for column, placed in cells_by_column.items():
+    per_candidate = []
+    for candidate in candidates:
+        placed = candidate['cells']
+        origin = candidate['origin']
         canvas = (max(p[3] + p[1].shape[0] for p in placed),
                   max(p[2] + p[1].shape[1] for p in placed))
         cover, alpha, rgb = coverage_layers(placed, canvas)
@@ -293,18 +309,21 @@ def order_points(frame_rgb, cells_by_column, viewport_height, canvas_origin):
                 above_a = quantize565(rgb['armor'][yy, xx])
                 above_b = quantize565(rgb['elbarms'][ey, ex])
                 if above_a != above_b:
-                    points[(cx, cy)] = (above_a, above_b)
-        per_column[column] = points
-    common = set.intersection(*[set(p) for p in per_column.values()])
+                    points[(origin[0] + cx, origin[1] + cy)] = (above_a,
+                                                               above_b)
+        per_candidate.append((candidate['row'], candidate['column'],
+                              points))
+    common = (set.intersection(*[set(p[2]) for p in per_candidate])
+              if per_candidate else set())
     agree = [p for p in common
-             if len({per_column[c][p] for c in per_column}) == 1]
+             if len({c[2][p] for c in per_candidate}) == 1]
     votes = {'A': 0, 'B': 0, 'against_both': 0, 'excluded_hud': 0,
              'excluded_disagreeing': len(common) - len(agree)}
     detail = []
     height, width = frame_rgb.shape[:2]
     for p in sorted(agree):
-        above_a, above_b = per_column[next(iter(per_column))][p]
-        sx, sy = canvas_origin[0] + p[0], canvas_origin[1] + p[1]
+        above_a, above_b = per_candidate[0][2][p]
+        sx, sy = p
         if not (0 <= sx < width and 0 <= sy < height) \
                 or sy >= viewport_height:
             votes['excluded_hud'] += 1
@@ -322,7 +341,8 @@ def order_points(frame_rgb, cells_by_column, viewport_height, canvas_origin):
         detail.append({'screen': [sx, sy], 'above_a': list(above_a),
                        'above_b': list(above_b), 'observed': list(observed),
                        'vote': tag})
-    return {'columns': sorted(per_column), 'points': detail, 'votes': votes,
+    return {'candidates': [[c[0], c[1]] for c in per_candidate],
+            'points': detail, 'votes': votes,
             'verdict': decide_order(votes['A'], votes['B'],
                                     excluded=votes['against_both']
                                     + votes['excluded_hud'])}
@@ -585,30 +605,32 @@ def main(argv=None):
                 second_cell = sweep_rows[1] if len(sweep_rows) > 1 else None
                 same_cell_runner = (best['peaks'][1]['score']
                                     if len(best['peaks']) > 1 else None)
-                admissible = [r for r in sweep_rows[:6]
-                              if best['score'] - r['score'] < NCC_MARGIN_MIN]
+                admissible = admissible_candidates(sweep_rows)
                 order = None
                 if classify_registration(
                         best['score'], same_cell_runner or 0.0) \
                         == 'REGISTERED':
                     frame_rgb = np.asarray(Image.open(path).convert('RGB'))
-                    cells_by_column = {}
+                    candidates = []
                     for candidate in admissible:
-                        column = candidate['column']
+                        row, column = candidate['row'], candidate['column']
                         placed = []
                         for kind, csx, ccount, rcount, fw, fh, px, py \
                                 in cells:
-                            if best['row'] >= rcount or column >= ccount:
+                            if row >= rcount or column >= ccount:
                                 raise ProbeRefusal(
                                     'cell %d,%d missing in layer %s'
-                                    % (best['row'], column, kind))
+                                    % (row, column, kind))
                             placed.append((kind, np.asarray(cut_cell(
-                                csx, ccount, rcount, fw, fh, best['row'],
+                                csx, ccount, rcount, fw, fh, row,
                                 column)), px, py))
-                        cells_by_column[column] = placed
-                    order = order_points(frame_rgb, cells_by_column,
-                                         viewport_h,
-                                         best['canvas_origin_frame'])
+                        candidates.append({
+                            'row': row, 'column': column,
+                            'origin': candidate['canvas_origin_frame'],
+                            'score': candidate['score'],
+                            'cells': placed})
+                    order = order_points(frame_rgb, candidates,
+                                         viewport_h)
                 report['runs']['%s/%s' % (action_name, profile)] = {
                     'row_counts_per_layer': row_counts,
                     'rows_searched': rows,
