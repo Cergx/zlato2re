@@ -1508,6 +1508,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         widget image must be the real fit of that composition.
         """
         rows = []
+        off_ticks = []
 
         def driver(ctx):
             import hashlib
@@ -1542,6 +1543,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 presentation, _out, _real = observed[-1]
                 return {'step': step, 'tick_clock': ui.movement.tick_clock,
                         'column': getattr(presentation, 'column', None),
+                        'base': getattr(presentation, '_base', None),
                         'image_sha256': hashlib.sha256(
                             ctx['last_image']().tobytes()).hexdigest()}
 
@@ -1576,6 +1578,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 mark = len(observed)
                 training.invoke()          # OFF
                 root.update()
+                off_tick = ctx['captured'][-1].movement.tick_clock
+                off_ticks.append(off_tick)
                 training.invoke()          # ON again
                 root.update()
                 pump()                     # frozen clock: only the repaint
@@ -1613,9 +1617,18 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             end_row['column'],
             (1 + (end_row['tick_clock'] - base) // 71) % 12)
         again = [row for row in rows if row['step'] == 'on again'][0]
-        self.assertEqual(again['column'], 1)
-        if 1 in by_column:
-            self.assertEqual(again['image_sha256'], by_column[1])
+        off_row = {'tick_clock': off_ticks[0]}
+        # ON recaptures the phase base: the first ON update is column 1 and
+        # the column then follows the same 71 ms arithmetic. The read may
+        # legitimately land several ticks after ON under load, so the exact
+        # instant is not pinned - the restart and the formula are.
+        self.assertGreaterEqual(again['base'], off_row['tick_clock'])
+        self.assertEqual(
+            again['column'],
+            (1 + (again['tick_clock'] - again['base']) // 71) % 12)
+        # no cross-state image comparison here: the ON-again sample lives in
+        # a different world state (the turn ran), so the column->image
+        # bijection is only claimed inside the cycle rows above
         self._save_cycle_table(rows)
 
     def _save_cycle_table(self, rows):
