@@ -1864,6 +1864,42 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertTrue(ctx['captured'][-1].state['skirmish_training'])
             self.assertFalse(on['pending'])
             self.assertEqual(on['cell'], (73, 81))
+            # a slow composition must not swallow the whole route: every
+            # frame costs 30 ms, yet the widget still shows intermediate
+            # cells and the walk completes on the same executor
+            slow = []
+            real_slow = ip.compose_movement_view
+
+            def slow_compose(*a, **k):
+                time.sleep(0.03)
+                return real_slow(*a, **k)
+            with mock.patch.object(ip, 'compose_movement_view', slow_compose):
+                view = widget_map_view(root, ctx['captured'][-1], ground)
+                point = view.world_to_widget((834, 778))
+                click(ground, int(round(point[0])), int(round(point[1])))
+                cells = set()
+                for _ in range(900):
+                    pump()
+                    ui = ctx['captured'][-1]
+                    cells.add(tuple(ui.movement.current_cell))
+                    if ui.state.get('walk_command') is None:
+                        break
+            self.assertIsNone(ui.state.get('walk_command'))
+            self.assertEqual(tuple(ui.movement.current_cell), (69, 86))
+            self.assertGreaterEqual(len(cells), 3, cells)
+            slow.append({'cells': sorted(cells),
+                         'ap': ui.state['skirmish']['state']['pools']['hero'][1]})
+            self.assertEqual(slow[0]['ap'], 30)
+            # a second completed order in the same turn keeps the executor
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            point = view.world_to_widget((71 * 12 + 6, 84 * 9 + 4))
+            click(ground, int(round(point[0])), int(round(point[1])))
+            for _ in range(900):
+                pump()
+                if ctx['captured'][-1].state.get('walk_command') is None:
+                    break
+            self.assertEqual(tuple(ctx['captured'][-1].movement.current_cell),
+                             (71, 84))
             end.invoke()
             root.update()
             self.assertEqual(ctx['captured'][-1].state['skirmish']['round'],
