@@ -2265,9 +2265,33 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             scripts_pak, persons_pak = _appearance_paks()
             match_cache = {}
 
+            def pad_support(family, anim):
+                """Action record anchor (+24/+28), read independently here."""
+                import struct
+                from scene_render import ANIM_ACTION
+                back = chr(92)
+                raw = persons_pak.read('persons' + back + family + back
+                                       + family + '.pad')
+                action = ANIM_ACTION[anim]
+                end = struct.unpack_from('<I', raw, 4)[0]
+                off = 12
+                while off + 44 <= end:
+                    got, size = struct.unpack_from('<2I', raw, off)
+                    if size < 40 or off + 4 + size > end:
+                        break
+                    if got == action:
+                        return struct.unpack_from('<2i', raw, off + 24)
+                    off += 4 + size
+                return None
+
             def pose_matches(image, feet, anim, row, column, family,
-                             mirror=False):
-                """Opaque source pixels that equal the widget at `feet`."""
+                             mirror=False, anchor=None):
+                """Opaque source pixels that equal the widget at `feet`.
+
+                `anchor` is the support point: the .pad record's own value
+                for the positive check, the port convention (w//2, h) for
+                the negative control.
+                """
                 import scene_render as sr
                 key = (anim, row, column, mirror, family)
                 frame = match_cache.get(key)
@@ -2285,9 +2309,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 sx = image.size[0] / 1024.0
                 sy = image.size[1] / 768.0
                 hits = 0
+                ax, ay = anchor or (frame.width // 2, frame.height)
                 for y, x in numpy.argwhere(data[..., 3] == 255)[::3]:
-                    wx = int(round(feet[0] + (x - frame.width // 2) * sx))
-                    wy = int(round(feet[1] - (frame.height - y) * sy))
+                    wx = int(round(feet[0] + (x - ax) * sx))
+                    wy = int(round(feet[1] - (ay - y) * sy))
                     if not (0 <= wx < widget.shape[1]
                             and 0 <= wy < widget.shape[0]):
                         continue
@@ -2473,7 +2498,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                       m['sheet_top'][0]['column'],
                       m['sheet_top'][0]['mirror']) for m in walked}), 3,
                 'a frozen column or a fixed row would pass a moving body')
+            family = 'l0.m14_ghost_guard'
             for m in walked:
+                image = Image.open(str(self.ARTIFACTS / 'npc-walk'
+                                       / m['widget_png'])).convert('RGBA')
                 best = m['sheet_top'][0]
                 second = m['sheet_top'][1]
                 self.assertEqual(best['anim'], m['action'])
@@ -2481,6 +2509,23 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 self.assertEqual(best['column'], m['column'])
                 self.assertEqual(best['mirror'], m['mirrored'])
                 self.assertGreater(best['hits'], second['hits'])
+                # the support point: the product draws at its own
+                # (w//2, h) convention; the .pad anchor of the SAME record
+                # is the recorded DIAGNOSTIC deviation (the saved captures
+                # match at the .pad anchor, so this is the known gap, not
+                # a proven support)
+                pad = pad_support(family, best['anim'])
+                self.assertIsNotNone(pad)
+                feet = view.world_to_widget(tuple(m['walker_float']))
+                at_pad = pose_matches(image, feet, best['anim'], best['row'],
+                                      best['column'], family,
+                                      best['mirror'], anchor=pad)
+                at_bottom = pose_matches(image, feet, best['anim'],
+                                         best['row'], best['column'], family,
+                                         best['mirror'])
+                m['support_hits'] = {'pad': at_pad, 'bottom': at_bottom,
+                                     'pad_anchor': list(pad)}
+                self.assertGreater(at_bottom, 100)
                 self.assertEqual(m['sheet_best_y'],
                                  int(m['walker_float'][1]))
                 # the right pose at the wrong position matches far less
