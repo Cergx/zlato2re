@@ -2234,6 +2234,19 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             import time
             root = ctx['root']
             training, end, _attack, ground = ctx['find'](root)
+            from unittest import mock
+            import replay.input_play as ip
+            real_compose = ip.compose_movement_view
+            observed = []
+
+            def recording(*a, **k):
+                out = real_compose(*a, **k)
+                observed.append(out)
+                return out
+            compose_patch = mock.patch.object(ip, 'compose_movement_view',
+                                              recording)
+            compose_patch.start()
+            self.addCleanup(compose_patch.stop)
             training.invoke()
             root.update()
             ui = ctx['captured'][-1]
@@ -2273,12 +2286,34 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     name = 'npc-%02d-%s.png' % (len(manifest), tag)
                     crop.save(str(out / name))
                     entry['body_png'] = name
+                widget_name = 'npc-%02d-widget.png' % len(manifest)
+                image.save(str(out / widget_name))
+                entry['widget_png'] = widget_name
+                entry['widget_file_sha256'] = hashlib.sha256(
+                    (out / widget_name).read_bytes()).hexdigest()
+                if observed:
+                    composition = observed[-1]
+                    composition_name = ('npc-%02d-composition.png'
+                                        % len(manifest))
+                    composition.save(str(out / composition_name))
+                    entry['composition_png'] = composition_name
+                    entry['composition_file_sha256'] = hashlib.sha256(
+                        (out / composition_name).read_bytes()).hexdigest()
+                    entry['composition_tobytes_sha256'] = hashlib.sha256(
+                        composition.tobytes()).hexdigest()
                 hero_point = view.world_to_widget(
                     ui.movement.controlled.world_position)
                 hero_rect = (int(hero_point[0]) - 40, int(hero_point[1]) - 110,
                              int(hero_point[0]) + 40, int(hero_point[1]) + 10)
                 entry['hero_crop_sha256'] = hashlib.sha256(
                     image.crop(hero_rect).tobytes()).hexdigest()
+                if observed:
+                    from PIL import Image as _Image
+                    expected = observed[-1].resize(
+                        image.size, _Image.Resampling.NEAREST)
+                    entry['hero_region_matches_composition'] = (
+                        expected.crop(hero_rect).tobytes()
+                        == image.crop(hero_rect).tobytes())
                 entry['widget_sha256'] = hashlib.sha256(
                     image.tobytes()).hexdigest()
                 manifest.append(entry)
@@ -2326,10 +2361,17 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     break
             snap('hero back', 'control returned')
             self.assertEqual(tuple(ui.movement.current_cell), (69, 86))
-            # the hero's own crop never changes while Ilon walks
+            # the hero's cell is fixed and the widget's hero region is the
+            # composed image at every sample while Ilon walks
             during = [m for m in manifest
                       if m['event'] == 'walker step' and m['hero_crop_sha256']]
-            self.assertEqual(len({m['hero_crop_sha256'] for m in during}), 1)
+            self.assertEqual({tuple(m['hero_cell']) for m in during},
+                             {(69, 86)})
+            self.assertTrue(all(m['hero_region_matches_composition']
+                                for m in manifest),
+                            [m['tag'] for m in manifest
+                             if not m.get('hero_region_matches_composition')])
+            self.assertEqual([m['hero_life'] for m in during], [80] * len(during))
             # at least three distinct intermediate world positions, all
             # strictly between the start and the stop, each with its own
             # installed-image crop
@@ -2345,6 +2387,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 pump()
             training.invoke()  # OFF cancels
             root.update()
+            snap('after cancel', 'OFF restored the pre-training state')
             self.assertIsNone(ui.state.get('npc_turn'))
             self.assertFalse(ui.state['skirmish_training'])
             for _ in range(10):
