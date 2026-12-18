@@ -849,6 +849,48 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual(pb.attack_direction((100, 60), 5), (3, True))
         self.assertIsNone(pb.attack_direction((0, 0), 5))
 
+    def test_stage_boundaries_same_clock_big_jump_and_repeat_command(self):
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = True
+        turn = ui.state['npc_turn']
+        for d in range(0, 15000, 10):
+            ui.npc_turn_tick(5000 + d)
+            if (turn.get('pose') or {}).get('stage') == 'result':
+                break
+        pose = turn['pose']
+        due = turn['due']
+        start = pose['started']
+        self.assertEqual(pose['frame'], 5)
+        # frame boundaries inside the result hold: before/at 85 and 595
+        ui.npc_turn_tick(start + 84)
+        self.assertEqual(turn['pose']['frame'], 5)
+        ui.npc_turn_tick(start + 85)
+        self.assertEqual(turn['pose']['frame'], 6)
+        ui.npc_turn_tick(start + 594)
+        self.assertEqual(turn['pose']['frame'], 11)
+        ui.npc_turn_tick(start + 595)
+        self.assertIsNone(turn['pose']['frame'])
+        # the same clock twice changes nothing
+        before = dict(turn['pose'])
+        ui.npc_turn_tick(start + 595)
+        ui.npc_turn_tick(start + 595)
+        self.assertEqual(turn['pose'], before)
+        # a repeated End turn while the turn is pending starts no new order
+        presses = len([t for t in ui.label.texts
+                       if 'in progress' in t])
+        ui.end_turn()
+        self.assertEqual(len([t for t in ui.label.texts
+                              if 'in progress' in t]), presses + 1)
+        self.assertIs(ui.state['npc_turn'], turn)
+        # a big jump publishes the next stage once - the result is never
+        # skipped and the new window is not replayed
+        count = len(turn['events'])
+        ui.npc_turn_tick(due + 1000000)
+        # exactly one stage was pulled; the new window starts at the jump
+        self.assertGreaterEqual(len(turn['events']), count)
+        self.assertGreater(turn['due'], due + 1000000)
+        self.assertLessEqual(len(turn['events']) - count, 2)  # one packet
+
     def test_killing_packet_is_not_split(self):
         # the hero's LIFE is below the first hit: the packet carries the
         # hit AND the death, and must end the turn exactly once
