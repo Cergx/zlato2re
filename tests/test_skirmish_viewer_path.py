@@ -1656,8 +1656,20 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             import json as _json
             import re
             from training_wear import stance_cell
+            from unittest import mock
+            import replay.input_play as ip
             root, record, click = ctx['root'], ctx['record'], ctx['click']
             training, _end, _attack, ground = ctx['find'](root)
+            real = ip.compose_movement_view
+            compositions = []
+
+            def recording(*a, **k):
+                out = real(*a, **k)
+                compositions.append(out)
+                return out
+            patcher = mock.patch.object(ip, 'compose_movement_view', recording)
+            patcher.start()
+            self.addCleanup(patcher.stop)
             root.update()
             training.invoke()
             root.update()
@@ -1702,7 +1714,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 rows.append({'route': index, 'target': list(cell),
                              'hero': list(after), 'heading': entry[0],
                              'row': entry[1], 'mirror': entry[2],
-                             'image': ctx['last_image']()})
+                             'image': ctx['last_image'](),
+                             'composition': compositions[-1]})
                 if {r.get('mirror') for r in rows} >= {'straight', 'mirrored'}:
                     break
         self._hidden_run(1280, 720, driver, ['--training-wear'])
@@ -1714,12 +1727,16 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         out.mkdir(parents=True, exist_ok=True)
         import json
         (out / 'routes.json').write_text(
-            json.dumps([{k: v for k, v in r.items() if k != 'image'}
+            json.dumps([{k: v for k, v in r.items()
+                         if k not in ('image', 'composition')}
                         for r in rows], indent=1, ensure_ascii=False),
             encoding='utf-8')
         for index, entry in enumerate(rows):
             if 'image' in entry:
-                entry['image'].save(out / ('route-%d.png' % index))
+                entry['image'].save(out / ('route-%d-widget.png' % index))
+            if 'composition' in entry:
+                entry['composition'].save(
+                    out / ('route-%d-composition.png' % index))
 
     def _check_replacement(self, wear_entry, plain_entry):
         """The flag changes the hero only: wear instead of Siger, in place.

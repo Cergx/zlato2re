@@ -171,6 +171,6 @@
    "test_entity_presentation.py": "OK"
   },
   "validator": "python tools/validate_evidence.py: 0 failures",
-  "route_artifacts": "runs/training-wear-hidden/flag-stance-routes/routes.json and route-*.png (widget images, not committed)"
+  "route_artifacts": "runs/training-wear-hidden/flag-stance-routes/: routes.json, route-{2,3}-widget.png (the actual map widget image) and route-{2,3}-composition.png (compose_movement_view output) after the straight and the mirrored arrival; not committed"
  }
 }
