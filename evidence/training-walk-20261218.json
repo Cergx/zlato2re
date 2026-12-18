@@ -76,20 +76,22 @@
    "native": false
   },
   {
-   "claim": "a save change during the walk discards the pending command; a later tick cannot rewrite the restored state (contracts OFF and discard kept)",
+   "claim": "a save change during the walk discards the pending command; a later tick cannot rewrite the restored state (contracts OFF and discard kept) - superseded by the correction: the executor itself is cancelled now",
    "how": "tests/test_training_walk.py::test_save_change_discards_the_pending_walk and ::test_off_cancels_the_pending_walk_without_a_deferred_finish",
-   "native": false
+   "native": false,
+   "corrected": "CORRECTED 2026-12-18: the old check only proved that a later walk_tick does nothing; a plain movement.advance of the same executor continued the cancelled route (moving/turning stayed set, AP still charged). Now discard cancels the route inside GroundMovement and test_discard_cancels_the_executor_route checks the executor after the first ticks, after the first step and mid-route."
   },
   {
    "claim": "the rt_go sheet of the a52e set: 12x9 grid, base 57x106 at (154,130), overall support (182,219); the five transferred stance orders assemble all 108 cells EXACT in the model",
    "how": "tests/test_training_wear.py::TrainingWalkSheetTest geometry and ::test_the_five_transferred_orders_are_exact_on_every_walk_cell",
-   "native": false
+   "native": false,
+   "status": "PORT_ONLY, no direct evidence: the sheet has 9 rows for 16 directions and the fold is a hypothesis. The earlier comparison with the native walk->idle conversion table (14020E64) agreed for only 3 of 16 headings; that is WITHDRAWN as evidence of correctness or error - the two tables answer different questions and the agreement count proves neither."
   },
   {
-   "claim": "the runtime entity action field is 5 while the hero walks (21 samples, grid changing every sample) and 0 while idle in the saved movement samples",
-   "how": "runs/movement-slot1-timing/samples.json, hero entity id 1: action counts {0: 1171, 5: 21}",
+   "claim": "the runtime movement fields of the hero during the walk, kept apart: CLIENT entity record action (entity object +0x24, words[9]) = 5 in all 21 walk samples; SERVER actor+0x168 action = 4, actor+0x5F4 animation = 5, actor+0x55C tick_ms = 53 in the same 21 samples; the 1171 idle samples are (client action 0, +0x168 0, +0x5F4 0, +0x55C 71)",
+   "how": "runs/movement-slot1-timing/samples.json, hero entity id 1 and runs/movement-slot1-timing/observe.py: client action from runs/movement-slot1-fields/observe.py words[9] at entity+0x24; server fields at actor+0x168/+0x5F4/+0x55C - tuples 1171 x (0,0,0,71) and 21 x (5,4,5,53)",
    "native": true,
-   "note": "the same record's direction field cycles even values (2,4,6,8,10,0) during the walk - it is NOT the walk heading, so no row can be read from it"
+   "note": "the value 4 at +0x168 is OBSERVED; its meaning and its binding to a sheet are separate, unresolved questions. The client direction field cycles even values during the walk and is NOT the walk heading."
   }
  ],
  "transfers": [
@@ -118,7 +120,7 @@
   "No native verification of the walk animation: the drawn walk frames are a PORT_ONLY model, and no stance picture verifies walking.",
   "The tb_go alternative (tag 0x10, word0 85, base 71x95, support (40,79), only 18 EXACT of 108) was not selected because the rt_go pair is complete, not because it is convenient.",
   "The turn-before-first-step keeps the last stance frame; the stance and walk phases run on separate clocks by design (executor ticks vs the mover clock).",
-  "The first walk direction load is 0.44 s (cached 15 us, a new direction 0.14 s): resource preparation is measured apart from the per-tick cost and happens inside one tick, so the route is only partially visible during that first load.",
+  "Resource preparation is measured apart from the per-tick cost: the first direction load is 0.44 s, a further direction 0.14 s, a cached one 15 us; the whole walk set decodes once at the training ON switch (2.57 s cold, 15 us warm) so a segment change never decodes inside a visible frame.",
   "Ilon's approach after End turn is the existing synchronous AI turn; it is not part of the walk loop.",
   "The requested \"animation=5/action=4\" binding is only half supported: the runtime walk action index 5 is observed, the action index 4 has no binding in the offline materials and stays PORT_ONLY."
  ],

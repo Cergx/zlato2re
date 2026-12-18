@@ -987,8 +987,9 @@ class TrainingWalkSheetTest(unittest.TestCase):
             top_left = (p[0] - anchor[0], p[1] - anchor[1])
             self.assertEqual((top_left[0] + anchor[0],
                               top_left[1] + anchor[1]), p)
-        # the walk row fold agrees with the native walk->idle table only
-        # on the diagonal headings: they are different tables (PORT_ONLY)
+        # For the record only: the walk row fold and the native walk->idle
+        # table answer different questions, so the agreement count is NOT
+        # evidence for or against the row formula (PORT_ONLY either way).
         idle = (0, 1, 1, 1, 2, 3, 3, 3, 4, 5, 5, 5, 6, 7, 7, 7)
         agree = sum(1 for h in range(10, 26)
                     if self.tw.walk_cell(h)[0]

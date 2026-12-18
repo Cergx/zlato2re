@@ -3385,6 +3385,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                      state.get('saved_worn'),
                                      movement.heading if movement is not None
                                      else None)
+            if training_walk_phase is not None:
+                # Warm the walk directions while the training is idle: the
+                # cold decode (2.6 s for all cells) belongs to the ON
+                # switch, never to the first visible walk frame. Cached
+                # afterwards (15 us warm).
+                training_walk_phase.activate(
+                    state.get('saved_save_sha256'), state.get('saved_worn'),
+                    movement.heading if movement is not None else None)
             training_stance.update(
                 movement.tick_clock if movement is not None else None, True,
                 movement.heading if movement is not None else None)
