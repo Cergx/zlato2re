@@ -891,6 +891,39 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertGreater(turn['due'], due + 1000000)
         self.assertLessEqual(len(turn['events']) - count, 2)  # one packet
 
+    def test_attack_cells_support_and_mirror_offline(self):
+        # Negative controls at the sheet level (no hidden window needed):
+        # the columns the display uses decode to DIFFERENT cells, the
+        # attack support is not the standing support, and the mirrored
+        # frame is the horizontal flip with the support W - ax.
+        import hashlib
+        import scene_render as sr
+        import participant_body as pb
+        scripts, persons = sr._appearance_paks()
+        family = 'l0.m14_ghost_guard'
+        record = sr.pad_record(persons, family, pb.ATTACK_ANIM)
+        self.assertEqual(record[:4], (12, 5, 76, 101))
+        self.assertEqual(record[4], 85)
+        attack_pad = pb.pad_anchor(persons, family, pb.ATTACK_ANIM)
+        stay_pad = pb.pad_anchor(persons, family, pb.STANDING_ANIM)
+        self.assertEqual(attack_pad, (44, 87))
+        self.assertNotEqual(attack_pad, stay_pad)  # never the old support
+        row = pb.attack_direction((-100, 60), 5)[0]
+        hashes = []
+        for column in range(12):
+            frame = sr.person_frame(persons, family, anim=pb.ATTACK_ANIM,
+                                    cell=row * 12 + column)
+            self.assertIsNotNone(frame, column)
+            hashes.append(hashlib.sha1(frame.tobytes()).hexdigest())
+        self.assertEqual(len(set(hashes)), 12)  # every column differs
+        straight = sr.person_frame(persons, family, anim=pb.ATTACK_ANIM,
+                                   cell=row * 12 + 6)
+        mirrored = sr.person_frame(persons, family, anim=pb.ATTACK_ANIM,
+                                   cell=row * 12 + 6).transpose(
+                                       __import__('PIL.Image', fromlist=['Image']).FLIP_LEFT_RIGHT)
+        self.assertNotEqual(straight.tobytes(), mirrored.tobytes())
+        self.assertEqual(mirrored.width - attack_pad[0], 76 - 44)
+
     def test_killing_packet_is_not_split(self):
         # the hero's LIFE is below the first hit: the packet carries the
         # hit AND the death, and must end the turn exactly once
