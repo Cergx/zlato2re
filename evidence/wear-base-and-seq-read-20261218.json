@@ -1,0 +1,27 @@
+{
+  "title": "The base body has no SEQ/HAD layer record; SEQ is stored per cell; the draw position stays COND",
+  "date": "2026-12-18",
+  "iteration": "Iteration2698",
+  "state_integrity": {"recorded_at_iteration": 2698},
+  "queue_card": "N04 (data part; draw order COND)",
+  "base_commit": "85c7d8973a",
+  "sources": ["wear.pak SEQ/IAD/HAD members via pak_reader.Pak, replay/wear_formats.py", "GoldenLand.exe wear path string xref sites (capstone census)"],
+  "seq_kinds": {
+    "fact": "SEQ files exist only for the five layer kinds (69 each: armor, elbarms, helmet, shield, weapon); there is no base-body SEQ.",
+    "confidence": "DIRECT"
+  },
+  "per_cell_storage": {
+    "fact": "each SEQ stores 12 column bytes per direction row and the copy loop writes them per (row, column) (0x425247/0x42524a); 7 files vary within a row (run_shield.seq, one per profile) against 338 row-constant files - the data cannot be a pure per-row value.",
+    "confidence": "DIRECT for the format; the reader mode of the consumer stays UNKNOWN"
+  },
+  "row_axis_control": {
+    "fact": "noweapon_thrw rt_stay_helmet.seq has row 0 = 2 and rows 1..4 = 3, while tb_stay_helmet.seq is uniform 3 - the value varies along the row axis (direction), not along columns, in the row-constant files.",
+    "confidence": "DIRECT bytes; row = direction stays a HYPOTHESIS"
+  },
+  "base_body": {
+    "fact": "the base body's sheets are loaded before the layer group sheets in sub_4239c0 (base animation 0x4245f4, base shadows 0x424613, group animation 0x424c9f, group shadows 0x424cd5, SEQ 0x424f13) - a LOAD order only.",
+    "confidence": "DIRECT instruction order",
+    "limit": "the draw position of the base in the list (first = behind) is not decidable offline: no composed frame exists; load order does not prove it"
+  },
+  "open": {"draw_position": "COND - needs a composed native frame", "reader_mode": "per row vs per cell unknown without the consumer"}
+}
