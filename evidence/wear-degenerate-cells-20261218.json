@@ -1,0 +1,36 @@
+{
+  "title": "Degenerate IAD cell entries: full characterization and the 'negative = empty' convention",
+  "date": "2026-12-18",
+  "iteration": "Iteration2688",
+  "state_integrity": {"recorded_at_iteration": 2688},
+  "queue_card": "N06 part 1",
+  "base_commit": "833c3d7cbe",
+  "reproduction": "inline census over wear.pak with replay/wear_formats.py and tools/wear_appearance_report.py helpers (cut_cell); numbers below",
+  "sources": ["wear.pak packaged members (read-only) via pak_reader.Pak"],
+  "census": {
+    "fact": "221604 table1 entries over all IAD records: 220940 content rects, 664 negative entries. Every negative entry has all four int16 equal: (-x,-y,-x,-y).",
+    "confidence": "DIRECT"
+  },
+  "relation": {
+    "fact": "for all 664 the pair equals minus the record's header position (h1[3], h1[4]) - 664/664; it never equals minus the frame size (0/664) or minus the sheet size (0/664).",
+    "confidence": "DIRECT"
+  },
+  "distribution": {
+    "fact": "all 664 are in kind 'weapon': noweapon_thrw 387, onehand_wpn 265, two_axes_maces 9, two_swords 3. By action: hits3 380, rt_go 156, rt_stay 84, hits1 20, ss_attack 16, hits0 7, hits2 1.",
+    "confidence": "DIRECT"
+  },
+  "no_valid_negative_rect": {
+    "fact": "no entry has a partially negative rect (e.g. x1 < 0 <= x2): the negative class is exactly the degenerate point pattern.",
+    "confidence": "DIRECT"
+  },
+  "convention_test": {
+    "fact": "in the 78 records that contain sentinels (5496 cells), every sentinel cell is fully transparent (664/664) and every content cell has opaque pixels (4832/4832): sentinel <=> empty with zero mismatches.",
+    "confidence": "STRUCTURAL (two-way inside the affected records)",
+    "control": "the same records' content cells (they can be empty or not) - no (content, transparent) or (sentinel, opaque) case exists"
+  },
+  "consumer_part": {
+    "status": "COND",
+    "fact": "how the consumer treats the sentinel (clip, discard, skip) is not proven: N01 did not reach the draw-time consumer."
+  },
+  "open": {"consumer_handling": "needs the draw-time consumer (runtime instance)"}
+}
