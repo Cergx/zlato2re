@@ -2329,6 +2329,9 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                             'photo': ctx['pixels'].get(str(image))
                             if image else None,
                             'pose': list(pose_key) if pose_key else None,
+                            'attacks': len([e for e in (
+                                (ui.state.get('npc_turn') or {}).get('events')
+                                or []) if e.get('hit')]),
                             'ilon_area': _ilon_area(ctx.get('latest'), view,
                                                     sk),
                         })
@@ -2367,6 +2370,17 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertGreaterEqual(stage['available'], stage['text_px'],
                                     stage['main'])
             self.assertGreater(stage['width'], 0, stage['main'])
+        # the executed-hit count of a turn only grows (it resets with the
+        # next turn): the two hits, none on the all-miss turn, then two
+        per_turn = {}
+        for stage in stages:
+            if stage.get('pose') is None:
+                continue  # recorded after the turn ended
+            per_turn.setdefault(stage['turn'], []).append(stage['attacks'])
+        for counts in per_turn.values():
+            steps = [b - a for a, b in zip(counts, counts[1:])]
+            self.assertTrue(all(0 <= step <= 2 for step in steps), steps)
+        self.assertEqual([max(c) for c in per_turn.values()], [2, 0, 2])
         # the negative control: the same text does NOT fit the narrow area
         self.assertGreater(record['narrow']['text_px'],
                            record['narrow']['available'])
