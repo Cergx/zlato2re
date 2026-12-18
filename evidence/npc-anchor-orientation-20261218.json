@@ -1,0 +1,33 @@
+{
+  "title": "Known NPCs' .pad records: explicit anchor and per-(row,frame) hotspots; the row-selection rule is not recovered",
+  "date": "2026-12-18",
+  "iteration": "Iteration2703",
+  "state_integrity": {"recorded_at_iteration": 2703},
+  "queue_card": "N21",
+  "base_commit": "1ddd31416f",
+  "sources": [
+    "persons.pak l0.p1044_zemfira and l0.m14_ghost_guard .pad members (read-only)",
+    "scripts.pak persons scripts (Zemfira's own script is l2_1.p143_zemfira.scr, resource l0.p1044_zemfira)",
+    "replay/scene_render.py:393 pad_record (record walk), replay/participant_body.py (port conventions)"
+  ],
+  "record_structure": {
+    "fact": "each PAD action record: action flag, size, duration, frame count n, frame w, h, anchor (x,y) at +24, movement floats at +32 (nonzero only for go actions), hotspot table size at +40, then one 8-byte hotspot entry per (row, frame). Example l0.m14_ghost_guard: rt_stay n=12 54x92 rows 5 anchor (27,81) move (0,0); rt_go n=12 57x97 rows 9 anchor (28,81) move (10.0, 8.0); tb_stay 61x94 rows 5 anchor (36,80); tb_go 70x95 rows 9 anchor (42,79) move (10.0, 8.0). l0.p1044_zemfira: tb_stay 30x86 rows 5 anchor (15,75); tb_go 16x9 46x90 anchor (22,74) move (6.0, 5.0).",
+    "confidence": "DIRECT"
+  },
+  "rows_per_action_class": {
+    "fact": "stay-like actions carry 5 direction rows, go-like actions 9 (Zemfira tb_go also 9 with 16 columns).",
+    "confidence": "DIRECT"
+  },
+  "hotspot_entries": {
+    "fact": "each entry is a 4-int16 (x_a, y1, x_b, y2) where x_a/x_b may be swapped (54 of 756 entries of the ghost guard are swapped, all in die); after min/max ordering all 756 entries lie inside their frame.",
+    "confidence": "STRUCTURAL"
+  },
+  "anchor": {
+    "fact": "the anchor is an explicit per-record field (e.g. (27,81) for rt_stay), not derivable from the pixels; the port instead uses (frame.width // 2, frame.height) = (27,92) there - an 11-px difference. The port anchor is a convention, not the saved data's value.",
+    "confidence": "DIRECT for the data; the port comparison against replay/participant_body.py"
+  },
+  "orientation": {
+    "fact": "how the game picks the direction row is NOT recovered; only the idle native tick's constant rect row 3 is known (FUN_1207dc60 y0 = h*3, retained evidence).",
+    "confidence": "NOT ESTABLISHED (gap)"
+  }
+}
