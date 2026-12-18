@@ -1,0 +1,2171 @@
+{
+  "title": "Hero localization in saved original frames: measured sweep",
+  "date": "2026-12-18",
+  "tool": "tools/wear_frame_order_probe.py",
+  "supersedes_registration_of": "wear-frame-order-20261218.json",
+  "inputs": {
+    "save": "tests\\fixtures\\skirmish\\rl5-viewer-slot1.sav",
+    "samples": "runs\\movement-slot1-timing\\samples.json",
+    "manifest": "runs\\movement-slot1-timing\\runtime-observation.json"
+  },
+  "save_copy_control": {
+    "scanned": 575,
+    "matching_sha256": [
+      "runs\\20261003T164454.444243Z-input-4452b7fe\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261003T164606.670968Z-input-ad392664\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261010T021705.639600Z-input-311cae00\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261020T105607.562758Z-input-9a205edb\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261020T110120.114803Z-input-43e8e78a\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261026T142838.387598Z-input-e40bf613\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261211T151041.711574Z-input-84d86a3b\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261211T151100.823776Z-input-d902cd85\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261212T141802.017022Z-input-b584ded8\\game-artifacts\\Saves\\slot10.sav",
+      "runs\\20261212T152138.288008Z-input-5aa44c4e\\game-artifacts\\Saves\\slot10.sav",
+      "runs\\20261212T165507.754160Z-input-005e2098\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261212T165526.065144Z-input-64e7539d\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261212T171007.618886Z-input-7e992ae3\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261212T171018.565903Z-input-33027959\\game-artifacts\\Saves\\slot1.sav",
+      "runs\\20261212T235013.288764Z-input-c7c13335\\game-artifacts\\Saves\\slot0.sav",
+      "runs\\20261212T235013.288764Z-input-c7c13335\\game-artifacts\\Saves\\slot10.sav",
+      "runs\\20261212T235013.288764Z-input-c7c13335\\game-artifacts\\Saves\\slot11.sav",
+      "runs\\20261212T235013.288764Z-input-c7c13335\\game-artifacts\\Saves\\slot8.sav",
+      "runs\\20261212T235013.288764Z-input-c7c13335\\game-artifacts\\Saves\\slot9.sav",
+      "runs\\20261217T021017.873077Z-input-1888b22d\\game-artifacts\\Saves\\slot1.sav"
+    ],
+    "mismatching_count": 555,
+    "rule": "content, never slot name; equal copies are indicative only and do NOT identify the save a run loaded"
+  },
+  "camera_prediction": {
+    "status": "HYPOTHESIS - the world->screen transform is not decoded",
+    "camera_fields_9590": [
+      176,
+      294,
+      44,
+      73
+    ],
+    "hero_world": [
+      882,
+      733
+    ],
+    "hero_screen_if_world_minus_camera": [
+      706,
+      439
+    ],
+    "cross_check": "at one ground-command sample cursor_world - click_screen = (167, 290) vs camera (176, 294): off by (9, 4), so the transform is not established",
+    "sample_time_binding": "the manifest has no per-frame timestamp; samples carry monotonic t only, so a frame cannot be bound to one sample"
+  },
+  "conditional": {
+    "save_sha256_a52e_style": {
+      "value": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "status": "CONDITIONAL: no run manifest records the loaded save SHA; equal-content copies elsewhere do not identify this run's save"
+    },
+    "worn_set": {
+      "rows": [
+        {
+          "uid": 265,
+          "kind": "0xb",
+          "tech": "HLM_1_05_2",
+          "lit": "Серебряная диадема",
+          "wear_group": "Diadem_goluboy",
+          "hand_slot": null
+        },
+        {
+          "uid": 233,
+          "kind": "0x11",
+          "tech": "RNG_1_10_2",
+          "lit": "Кольцо Ярины",
+          "wear_group": null,
+          "hand_slot": null
+        },
+        {
+          "uid": 6,
+          "kind": "0xf",
+          "tech": "BRL_1_01_3",
+          "lit": "Тонкий каменный браслет",
+          "wear_group": null,
+          "hand_slot": null
+        },
+        {
+          "uid": 155,
+          "kind": "0x10",
+          "tech": "AML_1_09_4",
+          "lit": "Классический булатный амулет",
+          "wear_group": null,
+          "hand_slot": null
+        },
+        {
+          "uid": 702,
+          "kind": "0x4",
+          "tech": "CBW_2_08_1",
+          "lit": "Платиновый арбалет",
+          "wear_group": "Arbalet_platina",
+          "hand_slot": "xbows_guns"
+        },
+        {
+          "uid": 922,
+          "kind": "0x9",
+          "tech": "BLT_1_0_5",
+          "lit": "Колющие болты",
+          "wear_group": null,
+          "hand_slot": null
+        },
+        {
+          "uid": 297,
+          "kind": "0xc",
+          "tech": "ARM_1_05_2",
+          "lit": "Серебряная кольчуга",
+          "wear_group": "Dospeh_serebro",
+          "hand_slot": null
+        },
+        {
+          "uid": 381,
+          "kind": "0xe",
+          "tech": "ELB_1_06_1",
+          "lit": "Облегченные золотые поножи",
+          "wear_group": "Ponogi_platina",
+          "hand_slot": null
+        },
+        {
+          "uid": 236,
+          "kind": "0x11",
+          "tech": "RNG_1_11_2",
+          "lit": "Кольцо Времени",
+          "wear_group": null,
+          "hand_slot": null
+        },
+        {
+          "uid": 76,
+          "kind": "0xf",
+          "tech": "BRL_1_12_2",
+          "lit": "Браслет Жреца Драх-Шу",
+          "wear_group": null,
+          "hand_slot": null
+        }
+      ],
+      "status": "CONDITIONAL: derived from the save above"
+    },
+    "profile": {
+      "candidate_from_hand_slot": "xbows_guns",
+      "tested": [
+        "xbows_guns",
+        "noweapon_thrw"
+      ],
+      "status": "HYPOTHESIS: the active-profile selection is not decoded; the first hand slot is not proof"
+    },
+    "hero_root_cell": [
+      73,
+      81
+    ],
+    "sampled_hero_grid": [
+      73,
+      81
+    ],
+    "cell_join": true,
+    "pools_are_not_runtime": "BT_HERO pools are save fields, not a runtime measurement; no HUD read was made"
+  },
+  "frames": [
+    {
+      "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-5s.png",
+      "sha256": "380e672e5380e86268b8c98f2efd61a32fb03e0b83f20b1ef759d8b8493f0f86",
+      "size": [
+        1024,
+        768
+      ],
+      "manifest_path_entry": false,
+      "manifest_sha_entry": null,
+      "manifest_sha_match": false,
+      "runs": {
+        "tb_stay/xbows_guns": {
+          "row_counts_per_layer": {
+            "base": 5,
+            "helmet": 5,
+            "weapon": 5,
+            "armor": 5,
+            "elbarms": 5
+          },
+          "rows_searched": 5,
+          "columns_searched": 12,
+          "best": {
+            "row": 2,
+            "column": 10,
+            "score": 0.6638779432667186,
+            "peaks": [
+              {
+                "score": 0.6638779432667186,
+                "x": 550,
+                "y": 681
+              },
+              {
+                "score": 0.6416615764599338,
+                "x": 678,
+                "y": 681
+              },
+              {
+                "score": 0.6403388647564674,
+                "x": 569,
+                "y": 681
+              },
+              {
+                "score": 0.640088299115755,
+                "x": 696,
+                "y": 681
+              }
+            ],
+            "template_top_left_frame": [
+              550,
+              681
+            ],
+            "canvas_origin_frame": [
+              399,
+              532
+            ],
+            "fit_pixels": 567,
+            "template_size": [
+              49,
+              82
+            ],
+            "base_rect_top_left_frame": [
+              544,
+              674
+            ],
+            "anchor_default_frame": [
+              573,
+              766
+            ],
+            "hud_band_intersect": true,
+            "anchor_note": "base bottom centre is a NAMED HYPOTHESIS about the entity anchor"
+          },
+          "best_cell_runner_up": {
+            "row": 2,
+            "column": 11,
+            "score": 0.6592484583349436
+          },
+          "same_cell_runner_up": 0.6416615764599338,
+          "cell_verdict": "AMBIGUOUS_MARGIN",
+          "position_verdict": "AMBIGUOUS_MARGIN",
+          "admissible_cells": [
+            [
+              2,
+              10,
+              0.663878
+            ],
+            [
+              2,
+              11,
+              0.659248
+            ],
+            [
+              2,
+              9,
+              0.658155
+            ],
+            [
+              2,
+              8,
+              0.65687
+            ],
+            [
+              2,
+              1,
+              0.652131
+            ],
+            [
+              2,
+              5,
+              0.648319
+            ]
+          ],
+          "order_points": null
+        },
+        "tb_stay/noweapon_thrw": {
+          "refused": "layer weapon/Arbalet_platina has no tb_stay sheet"
+        },
+        "rt_stay/xbows_guns": {
+          "row_counts_per_layer": {
+            "base": 5,
+            "helmet": 5,
+            "weapon": 5,
+            "armor": 5,
+            "elbarms": 5
+          },
+          "rows_searched": 5,
+          "columns_searched": 12,
+          "best": {
+            "row": 1,
+            "column": 1,
+            "score": 0.9996771021764859,
+            "peaks": [
+              {
+                "score": 0.9996771021764859,
+                "x": 691,
+                "y": 366
+              },
+              {
+                "score": 0.6026346010846868,
+                "x": 804,
+                "y": 101
+              },
+              {
+                "score": 0.5597880123828741,
+                "x": 229,
+                "y": 222
+              },
+              {
+                "score": 0.5490655810047452,
+                "x": 823,
+                "y": 491
+              }
+            ],
+            "template_top_left_frame": [
+              691,
+              366
+            ],
+            "canvas_origin_frame": [
+              524,
+              220
+            ],
+            "fit_pixels": 462,
+            "template_size": [
+              41,
+              82
+            ],
+            "base_rect_top_left_frame": [
+              681,
+              351
+            ],
+            "anchor_default_frame": [
+              708,
+              453
+            ],
+            "hud_band_intersect": false,
+            "anchor_note": "base bottom centre is a NAMED HYPOTHESIS about the entity anchor"
+          },
+          "best_cell_runner_up": {
+            "row": 1,
+            "column": 5,
+            "score": 0.9581894910884485
+          },
+          "same_cell_runner_up": 0.6026346010846868,
+          "cell_verdict": "AMBIGUOUS_MARGIN",
+          "position_verdict": "REGISTERED",
+          "admissible_cells": [
+            [
+              1,
+              1,
+              0.999677
+            ],
+            [
+              1,
+              5,
+              0.958189
+            ]
+          ],
+          "order_points": {
+            "columns": [
+              1,
+              5
+            ],
+            "points": [
+              {
+                "screen": [
+                  714,
+                  404
+                ],
+                "above_a": [
+                  72,
+                  68,
+                  72
+                ],
+                "above_b": [
+                  48,
+                  48,
+                  32
+                ],
+                "observed": [
+                  48,
+                  48,
+                  32
+                ],
+                "vote": "ORDER_B_ELBARMS_ABOVE_ARMOR"
+              }
+            ],
+            "votes": {
+              "A": 0,
+              "B": 1,
+              "against_both": 0,
+              "excluded_hud": 0,
+              "excluded_disagreeing": 1
+            },
+            "verdict": "NO_DISCRIMINATING_POINTS"
+          }
+        },
+        "rt_stay/noweapon_thrw": {
+          "refused": "layer weapon/Arbalet_platina has no rt_stay sheet"
+        }
+      },
+      "duplicate_sha_of": null
+    },
+    {
+      "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-15s.png",
+      "sha256": "eaec5be579b56b8903cef1830cb3327116f127a7f5f4bc7f4139245b94c01146",
+      "size": [
+        1024,
+        768
+      ],
+      "manifest_path_entry": false,
+      "manifest_sha_entry": null,
+      "manifest_sha_match": false,
+      "runs": {
+        "tb_stay/xbows_guns": {
+          "row_counts_per_layer": {
+            "base": 5,
+            "helmet": 5,
+            "weapon": 5,
+            "armor": 5,
+            "elbarms": 5
+          },
+          "rows_searched": 5,
+          "columns_searched": 12,
+          "best": {
+            "row": 2,
+            "column": 10,
+            "score": 0.663877943266718,
+            "peaks": [
+              {
+                "score": 0.663877943266718,
+                "x": 550,
+                "y": 681
+              },
+              {
+                "score": 0.6416615764599329,
+                "x": 678,
+                "y": 681
+              },
+              {
+                "score": 0.6403388647564665,
+                "x": 569,
+                "y": 681
+              },
+              {
+                "score": 0.6400882991157543,
+                "x": 696,
+                "y": 681
+              }
+            ],
+            "template_top_left_frame": [
+              550,
+              681
+            ],
+            "canvas_origin_frame": [
+              399,
+              532
+            ],
+            "fit_pixels": 567,
+            "template_size": [
+              49,
+              82
+            ],
+            "base_rect_top_left_frame": [
+              544,
+              674
+            ],
+            "anchor_default_frame": [
+              573,
+              766
+            ],
+            "hud_band_intersect": true,
+            "anchor_note": "base bottom centre is a NAMED HYPOTHESIS about the entity anchor"
+          },
+          "best_cell_runner_up": {
+            "row": 2,
+            "column": 11,
+            "score": 0.6592484583349443
+          },
+          "same_cell_runner_up": 0.6416615764599329,
+          "cell_verdict": "AMBIGUOUS_MARGIN",
+          "position_verdict": "AMBIGUOUS_MARGIN",
+          "admissible_cells": [
+            [
+              2,
+              10,
+              0.663878
+            ],
+            [
+              2,
+              11,
+              0.659248
+            ],
+            [
+              2,
+              9,
+              0.658155
+            ],
+            [
+              2,
+              8,
+              0.65687
+            ],
+            [
+              2,
+              1,
+              0.652131
+            ],
+            [
+              2,
+              5,
+              0.648319
+            ]
+          ],
+          "order_points": null
+        },
+        "tb_stay/noweapon_thrw": {
+          "refused": "layer weapon/Arbalet_platina has no tb_stay sheet"
+        },
+        "rt_stay/xbows_guns": {
+          "row_counts_per_layer": {
+            "base": 5,
+            "helmet": 5,
+            "weapon": 5,
+            "armor": 5,
+            "elbarms": 5
+          },
+          "rows_searched": 5,
+          "columns_searched": 12,
+          "best": {
+            "row": 1,
+            "column": 10,
+            "score": 0.9997183908699504,
+            "peaks": [
+              {
+                "score": 0.9997183908699504,
+                "x": 691,
+                "y": 366
+              },
+              {
+                "score": 0.5913196905976799,
+                "x": 805,
+                "y": 102
+              },
+              {
+                "score": 0.5519995791740068,
+                "x": 824,
+                "y": 492
+              },
+              {
+                "score": 0.5519062374915714,
+                "x": 230,
+                "y": 223
+              }
+            ],
+            "template_top_left_frame": [
+              691,
+              366
+            ],
+            "canvas_origin_frame": [
+              524,
+              220
+            ],
+            "fit_pixels": 483,
+            "template_size": [
+              41,
+              82
+            ],
+            "base_rect_top_left_frame": [
+              681,
+              351
+            ],
+            "anchor_default_frame": [
+              708,
+              453
+            ],
+            "hud_band_intersect": false,
+            "anchor_note": "base bottom centre is a NAMED HYPOTHESIS about the entity anchor"
+          },
+          "best_cell_runner_up": {
+            "row": 1,
+            "column": 9,
+            "score": 0.9933266767054469
+          },
+          "same_cell_runner_up": 0.5913196905976799,
+          "cell_verdict": "AMBIGUOUS_MARGIN",
+          "position_verdict": "REGISTERED",
+          "admissible_cells": [
+            [
+              1,
+              10,
+              0.999718
+            ],
+            [
+              1,
+              9,
+              0.993327
+            ],
+            [
+              1,
+              8,
+              0.990066
+            ],
+            [
+              1,
+              11,
+              0.969327
+            ]
+          ],
+          "order_points": {
+            "columns": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "points": [
+              {
+                "screen": [
+                  698,
+                  406
+                ],
+                "above_a": [
+                  96,
+                  92,
+                  88
+                ],
+                "above_b": [
+                  64,
+                  64,
+                  48
+                ],
+                "observed": [
+                  64,
+                  64,
+                  48
+                ],
+                "vote": "ORDER_B_ELBARMS_ABOVE_ARMOR"
+              }
+            ],
+            "votes": {
+              "A": 0,
+              "B": 1,
+              "against_both": 0,
+              "excluded_hud": 0,
+              "excluded_disagreeing": 1
+            },
+            "verdict": "NO_DISCRIMINATING_POINTS"
+          }
+        },
+        "rt_stay/noweapon_thrw": {
+          "refused": "layer weapon/Arbalet_platina has no rt_stay sheet"
+        }
+      },
+      "duplicate_sha_of": null
+    },
+    {
+      "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-30s.png",
+      "sha256": "6f8f68cd6464d990311f3665fe4d03242e2ab42af55125504a07588728915964",
+      "size": [
+        1024,
+        768
+      ],
+      "manifest_path_entry": false,
+      "manifest_sha_entry": null,
+      "manifest_sha_match": false,
+      "runs": {
+        "tb_stay/xbows_guns": {
+          "row_counts_per_layer": {
+            "base": 5,
+            "helmet": 5,
+            "weapon": 5,
+            "armor": 5,
+            "elbarms": 5
+          },
+          "rows_searched": 5,
+          "columns_searched": 12,
+          "best": {
+            "row": 2,
+            "column": 10,
+            "score": 0.6610884905350319,
+            "peaks": [
+              {
+                "score": 0.6610884905350319,
+                "x": 550,
+                "y": 681
+              },
+              {
+                "score": 0.6419039244133953,
+                "x": 678,
+                "y": 681
+              },
+              {
+                "score": 0.6413155654106443,
+                "x": 696,
+                "y": 681
+              },
+              {
+                "score": 0.639196018488322,
+                "x": 569,
+                "y": 681
+              }
+            ],
+            "template_top_left_frame": [
+              550,
+              681
+            ],
+            "canvas_origin_frame": [
+              399,
+              532
+            ],
+            "fit_pixels": 567,
+            "template_size": [
+              49,
+              82
+            ],
+            "base_rect_top_left_frame": [
+              544,
+              674
+            ],
+            "anchor_default_frame": [
+              573,
+              766
+            ],
+            "hud_band_intersect": true,
+            "anchor_note": "base bottom centre is a NAMED HYPOTHESIS about the entity anchor"
+          },
+          "best_cell_runner_up": {
+            "row": 2,
+            "column": 9,
+            "score": 0.6552962788430959
+          },
+          "same_cell_runner_up": 0.6419039244133953,
+          "cell_verdict": "AMBIGUOUS_MARGIN",
+          "position_verdict": "AMBIGUOUS_MARGIN",
+          "admissible_cells": [
+            [
+              2,
+              10,
+              0.661088
+            ],
+            [
+              2,
+              9,
+              0.655296
+            ],
+            [
+              2,
+              11,
+              0.654776
+            ],
+            [
+              2,
+              8,
+              0.653695
+            ],
+            [
+              2,
+              1,
+              0.649726
+            ],
+            [
+              2,
+              5,
+              0.645997
+            ]
+          ],
+          "order_points": null
+        },
+        "tb_stay/noweapon_thrw": {
+          "refused": "layer weapon/Arbalet_platina has no tb_stay sheet"
+        },
+        "rt_stay/xbows_guns": {
+          "row_counts_per_layer": {
+            "base": 5,
+            "helmet": 5,
+            "weapon": 5,
+            "armor": 5,
+            "elbarms": 5
+          },
+          "rows_searched": 5,
+          "columns_searched": 12,
+          "best": {
+            "row": 1,
+            "column": 5,
+            "score": 0.9993467933082486,
+            "peaks": [
+              {
+                "score": 0.9993467933082486,
+                "x": 691,
+                "y": 366
+              },
+              {
+                "score": 0.6184095870090286,
+                "x": 805,
+                "y": 101
+              },
+              {
+                "score": 0.5724948795269688,
+                "x": 229,
+                "y": 223
+              },
+              {
+                "score": 0.555103360764828,
+                "x": 823,
+                "y": 491
+              }
+            ],
+            "template_top_left_frame": [
+              691,
+              366
+            ],
+            "canvas_origin_frame": [
+              524,
+              220
+            ],
+            "fit_pixels": 458,
+            "template_size": [
+              41,
+              82
+            ],
+            "base_rect_top_left_frame": [
+              681,
+              351
+            ],
+            "anchor_default_frame": [
+              708,
+              453
+            ],
+            "hud_band_intersect": false,
+            "anchor_note": "base bottom centre is a NAMED HYPOTHESIS about the entity anchor"
+          },
+          "best_cell_runner_up": {
+            "row": 1,
+            "column": 1,
+            "score": 0.9783795809162468
+          },
+          "same_cell_runner_up": 0.6184095870090286,
+          "cell_verdict": "AMBIGUOUS_MARGIN",
+          "position_verdict": "REGISTERED",
+          "admissible_cells": [
+            [
+              1,
+              5,
+              0.999347
+            ],
+            [
+              1,
+              1,
+              0.97838
+            ],
+            [
+              1,
+              2,
+              0.971864
+            ],
+            [
+              1,
+              4,
+              0.96599
+            ]
+          ],
+          "order_points": {
+            "columns": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "points": [],
+            "votes": {
+              "A": 0,
+              "B": 0,
+              "against_both": 0,
+              "excluded_hud": 0,
+              "excluded_disagreeing": 2
+            },
+            "verdict": "NO_DISCRIMINATING_POINTS"
+          }
+        },
+        "rt_stay/noweapon_thrw": {
+          "refused": "layer weapon/Arbalet_platina has no rt_stay sheet"
+        }
+      },
+      "duplicate_sha_of": null
+    },
+    {
+      "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-pre.png",
+      "sha256": "61821e3eabdacc672325a4871e4d43b48ce99118e6df1e2550479b8117a84b70",
+      "size": [
+        1024,
+        768
+      ],
+      "manifest_path_entry": true,
+      "manifest_sha_entry": null,
+      "manifest_sha_match": false,
+      "runs": {
+        "tb_stay/xbows_guns": {
+          "row_counts_per_layer": {
+            "base": 5,
+            "helmet": 5,
+            "weapon": 5,
+            "armor": 5,
+            "elbarms": 5
+          },
+          "rows_searched": 5,
+          "columns_searched": 12,
+          "best": {
+            "row": 2,
+            "column": 10,
+            "score": 0.6607960725795916,
+            "peaks": [
+              {
+                "score": 0.6607960725795916,
+                "x": 550,
+                "y": 681
+              },
+              {
+                "score": 0.64195113956671,
+                "x": 678,
+                "y": 681
+              },
+              {
+                "score": 0.6413932981209987,
+                "x": 696,
+                "y": 681
+              },
+              {
+                "score": 0.6387611405187702,
+                "x": 569,
+                "y": 681
+              }
+            ],
+            "template_top_left_frame": [
+              550,
+              681
+            ],
+            "canvas_origin_frame": [
+              399,
+              532
+            ],
+            "fit_pixels": 567,
+            "template_size": [
+              49,
+              82
+            ],
+            "base_rect_top_left_frame": [
+              544,
+              674
+            ],
+            "anchor_default_frame": [
+              573,
+              766
+            ],
+            "hud_band_intersect": true,
+            "anchor_note": "base bottom centre is a NAMED HYPOTHESIS about the entity anchor"
+          },
+          "best_cell_runner_up": {
+            "row": 2,
+            "column": 9,
+            "score": 0.6550128757542314
+          },
+          "same_cell_runner_up": 0.64195113956671,
+          "cell_verdict": "AMBIGUOUS_MARGIN",
+          "position_verdict": "AMBIGUOUS_MARGIN",
+          "admissible_cells": [
+            [
+              2,
+              10,
+              0.660796
+            ],
+            [
+              2,
+              9,
+              0.655013
+            ],
+            [
+              2,
+              11,
+              0.654571
+            ],
+            [
+              2,
+              8,
+              0.653499
+            ],
+            [
+              2,
+              1,
+              0.64953
+            ],
+            [
+              2,
+              5,
+              0.645705
+            ]
+          ],
+          "order_points": null
+        },
+        "tb_stay/noweapon_thrw": {
+          "refused": "layer weapon/Arbalet_platina has no tb_stay sheet"
+        },
+        "rt_stay/xbows_guns": {
+          "row_counts_per_layer": {
+            "base": 5,
+            "helmet": 5,
+            "weapon": 5,
+            "armor": 5,
+            "elbarms": 5
+          },
+          "rows_searched": 5,
+          "columns_searched": 12,
+          "best": {
+            "row": 1,
+            "column": 9,
+            "score": 0.9993733235332537,
+            "peaks": [
+              {
+                "score": 0.9993733235332537,
+                "x": 691,
+                "y": 366
+              },
+              {
+                "score": 0.5907030878683732,
+                "x": 805,
+                "y": 102
+              },
+              {
+                "score": 0.5562803228137566,
+                "x": 230,
+                "y": 223
+              },
+              {
+                "score": 0.5556962320247039,
+                "x": 824,
+                "y": 492
+              }
+            ],
+            "template_top_left_frame": [
+              691,
+              366
+            ],
+            "canvas_origin_frame": [
+              524,
+              220
+            ],
+            "fit_pixels": 480,
+            "template_size": [
+              41,
+              82
+            ],
+            "base_rect_top_left_frame": [
+              681,
+              351
+            ],
+            "anchor_default_frame": [
+              708,
+              453
+            ],
+            "hud_band_intersect": false,
+            "anchor_note": "base bottom centre is a NAMED HYPOTHESIS about the entity anchor"
+          },
+          "best_cell_runner_up": {
+            "row": 1,
+            "column": 8,
+            "score": 0.9875252975914619
+          },
+          "same_cell_runner_up": 0.5907030878683732,
+          "cell_verdict": "AMBIGUOUS_MARGIN",
+          "position_verdict": "REGISTERED",
+          "admissible_cells": [
+            [
+              1,
+              9,
+              0.999373
+            ],
+            [
+              1,
+              8,
+              0.987525
+            ],
+            [
+              1,
+              10,
+              0.98679
+            ],
+            [
+              1,
+              11,
+              0.956938
+            ]
+          ],
+          "order_points": {
+            "columns": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "points": [
+              {
+                "screen": [
+                  698,
+                  406
+                ],
+                "above_a": [
+                  96,
+                  92,
+                  88
+                ],
+                "above_b": [
+                  64,
+                  64,
+                  48
+                ],
+                "observed": [
+                  56,
+                  56,
+                  48
+                ],
+                "vote": "NEITHER"
+              }
+            ],
+            "votes": {
+              "A": 0,
+              "B": 0,
+              "against_both": 1,
+              "excluded_hud": 0,
+              "excluded_disagreeing": 1
+            },
+            "verdict": "NO_DISCRIMINATING_POINTS"
+          }
+        },
+        "rt_stay/noweapon_thrw": {
+          "refused": "layer weapon/Arbalet_platina has no rt_stay sheet"
+        }
+      },
+      "duplicate_sha_of": null
+    },
+    {
+      "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-post1.png",
+      "sha256": "c03767db1ab35b441da1b85930c650fc25e92020f4995ed414a28000496685f4",
+      "size": [
+        1024,
+        768
+      ],
+      "manifest_path_entry": false,
+      "manifest_sha_entry": null,
+      "manifest_sha_match": false,
+      "runs": {
+        "tb_stay/xbows_guns": {
+          "row_counts_per_layer": {
+            "base": 5,
+            "helmet": 5,
+            "weapon": 5,
+            "armor": 5,
+            "elbarms": 5
+          },
+          "rows_searched": 5,
+          "columns_searched": 12,
+          "best": {
+            "row": 2,
+            "column": 9,
+            "score": 0.6531444766934967,
+            "peaks": [
+              {
+                "score": 0.6531444766934967,
+                "x": 255,
+                "y": 681
+              },
+              {
+                "score": 0.6400840556377367,
+                "x": 663,
+                "y": 682
+              },
+              {
+                "score": 0.6393509859074907,
+                "x": 311,
+                "y": 681
+              },
+              {
+                "score": 0.6390235916040533,
+                "x": 222,
+                "y": 680
+              }
+            ],
+            "template_top_left_frame": [
+              255,
+              681
+            ],
+            "canvas_origin_frame": [
+              104,
+              532
+            ],
+            "fit_pixels": 563,
+            "template_size": [
+              49,
+              82
+            ],
+            "base_rect_top_left_frame": [
+              249,
+              674
+            ],
+            "anchor_default_frame": [
+              278,
+              766
+            ],
+            "hud_band_intersect": true,
+            "anchor_note": "base bottom centre is a NAMED HYPOTHESIS about the entity anchor"
+          },
+          "best_cell_runner_up": {
+            "row": 2,
+            "column": 10,
+            "score": 0.6521691539672291
+          },
+          "same_cell_runner_up": 0.6400840556377367,
+          "cell_verdict": "AMBIGUOUS_MARGIN",
+          "position_verdict": "AMBIGUOUS_MARGIN",
+          "admissible_cells": [
+            [
+              2,
+              9,
+              0.653144
+            ],
+            [
+              2,
+              10,
+              0.652169
+            ],
+            [
+              2,
+              11,
+              0.65078
+            ],
+            [
+              2,
+              8,
+              0.646818
+            ],
+            [
+              2,
+              1,
+              0.643215
+            ],
+            [
+              2,
+              5,
+              0.641987
+            ]
+          ],
+          "order_points": null
+        },
+        "tb_stay/noweapon_thrw": {
+          "refused": "layer weapon/Arbalet_platina has no tb_stay sheet"
+        },
+        "rt_stay/xbows_guns": {
+          "row_counts_per_layer": {
+            "base": 5,
+            "helmet": 5,
+            "weapon": 5,
+            "armor": 5,
+            "elbarms": 5
+          },
+          "rows_searched": 5,
+          "columns_searched": 12,
+          "best": {
+            "row": 1,
+            "column": 10,
+            "score": 0.9991490537321545,
+            "peaks": [
+              {
+                "score": 0.9991490537321545,
+                "x": 499,
+                "y": 226
+              },
+              {
+                "score": 0.5852337729436133,
+                "x": 805,
+                "y": 102
+              },
+              {
+                "score": 0.5481328288880366,
+                "x": 17,
+                "y": 76
+              },
+              {
+                "score": 0.5466843262764176,
+                "x": 230,
+                "y": 191
+              }
+            ],
+            "template_top_left_frame": [
+              499,
+              226
+            ],
+            "canvas_origin_frame": [
+              332,
+              80
+            ],
+            "fit_pixels": 483,
+            "template_size": [
+              41,
+              82
+            ],
+            "base_rect_top_left_frame": [
+              489,
+              211
+            ],
+            "anchor_default_frame": [
+              516,
+              313
+            ],
+            "hud_band_intersect": false,
+            "anchor_note": "base bottom centre is a NAMED HYPOTHESIS about the entity anchor"
+          },
+          "best_cell_runner_up": {
+            "row": 1,
+            "column": 9,
+            "score": 0.9937252495710138
+          },
+          "same_cell_runner_up": 0.5852337729436133,
+          "cell_verdict": "AMBIGUOUS_MARGIN",
+          "position_verdict": "REGISTERED",
+          "admissible_cells": [
+            [
+              1,
+              10,
+              0.999149
+            ],
+            [
+              1,
+              9,
+              0.993725
+            ],
+            [
+              1,
+              8,
+              0.991043
+            ],
+            [
+              1,
+              11,
+              0.971696
+            ],
+            [
+              1,
+              7,
+              0.961047
+            ]
+          ],
+          "order_points": {
+            "columns": [
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "points": [
+              {
+                "screen": [
+                  506,
+                  266
+                ],
+                "above_a": [
+                  96,
+                  92,
+                  88
+                ],
+                "above_b": [
+                  64,
+                  64,
+                  48
+                ],
+                "observed": [
+                  40,
+                  32,
+                  48
+                ],
+                "vote": "NEITHER"
+              }
+            ],
+            "votes": {
+              "A": 0,
+              "B": 0,
+              "against_both": 1,
+              "excluded_hud": 0,
+              "excluded_disagreeing": 1
+            },
+            "verdict": "NO_DISCRIMINATING_POINTS"
+          }
+        },
+        "rt_stay/noweapon_thrw": {
+          "refused": "layer weapon/Arbalet_platina has no rt_stay sheet"
+        }
+      },
+      "duplicate_sha_of": null
+    },
+    {
+      "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-post2.png",
+      "sha256": "9118252cdd6bcd00fabd47a7411adc801046377eb7546ce1316ccaac1f9eb941",
+      "size": [
+        1024,
+        768
+      ],
+      "manifest_path_entry": false,
+      "manifest_sha_entry": null,
+      "manifest_sha_match": false,
+      "runs": {
+        "tb_stay/xbows_guns": {
+          "row_counts_per_layer": {
+            "base": 5,
+            "helmet": 5,
+            "weapon": 5,
+            "armor": 5,
+            "elbarms": 5
+          },
+          "rows_searched": 5,
+          "columns_searched": 12,
+          "best": {
+            "row": 2,
+            "column": 9,
+            "score": 0.6531444766934976,
+            "peaks": [
+              {
+                "score": 0.6531444766934976,
+                "x": 255,
+                "y": 681
+              },
+              {
+                "score": 0.6400840556377373,
+                "x": 663,
+                "y": 682
+              },
+              {
+                "score": 0.6393509859074903,
+                "x": 311,
+                "y": 681
+              },
+              {
+                "score": 0.6390235916040539,
+                "x": 222,
+                "y": 680
+              }
+            ],
+            "template_top_left_frame": [
+              255,
+              681
+            ],
+            "canvas_origin_frame": [
+              104,
+              532
+            ],
+            "fit_pixels": 563,
+            "template_size": [
+              49,
+              82
+            ],
+            "base_rect_top_left_frame": [
+              249,
+              674
+            ],
+            "anchor_default_frame": [
+              278,
+              766
+            ],
+            "hud_band_intersect": true,
+            "anchor_note": "base bottom centre is a NAMED HYPOTHESIS about the entity anchor"
+          },
+          "best_cell_runner_up": {
+            "row": 2,
+            "column": 10,
+            "score": 0.652169153967228
+          },
+          "same_cell_runner_up": 0.6400840556377373,
+          "cell_verdict": "AMBIGUOUS_MARGIN",
+          "position_verdict": "AMBIGUOUS_MARGIN",
+          "admissible_cells": [
+            [
+              2,
+              9,
+              0.653144
+            ],
+            [
+              2,
+              10,
+              0.652169
+            ],
+            [
+              2,
+              11,
+              0.65078
+            ],
+            [
+              2,
+              8,
+              0.646818
+            ],
+            [
+              2,
+              1,
+              0.643215
+            ],
+            [
+              2,
+              5,
+              0.641987
+            ]
+          ],
+          "order_points": null
+        },
+        "tb_stay/noweapon_thrw": {
+          "refused": "layer weapon/Arbalet_platina has no tb_stay sheet"
+        },
+        "rt_stay/xbows_guns": {
+          "row_counts_per_layer": {
+            "base": 5,
+            "helmet": 5,
+            "weapon": 5,
+            "armor": 5,
+            "elbarms": 5
+          },
+          "rows_searched": 5,
+          "columns_searched": 12,
+          "best": {
+            "row": 1,
+            "column": 10,
+            "score": 0.9991490537321502,
+            "peaks": [
+              {
+                "score": 0.9991490537321502,
+                "x": 499,
+                "y": 226
+              },
+              {
+                "score": 0.5852337729436153,
+                "x": 805,
+                "y": 102
+              },
+              {
+                "score": 0.5481328288880364,
+                "x": 17,
+                "y": 76
+              },
+              {
+                "score": 0.5466843262764155,
+                "x": 230,
+                "y": 191
+              }
+            ],
+            "template_top_left_frame": [
+              499,
+              226
+            ],
+            "canvas_origin_frame": [
+              332,
+              80
+            ],
+            "fit_pixels": 483,
+            "template_size": [
+              41,
+              82
+            ],
+            "base_rect_top_left_frame": [
+              489,
+              211
+            ],
+            "anchor_default_frame": [
+              516,
+              313
+            ],
+            "hud_band_intersect": false,
+            "anchor_note": "base bottom centre is a NAMED HYPOTHESIS about the entity anchor"
+          },
+          "best_cell_runner_up": {
+            "row": 1,
+            "column": 9,
+            "score": 0.9937252495710098
+          },
+          "same_cell_runner_up": 0.5852337729436153,
+          "cell_verdict": "AMBIGUOUS_MARGIN",
+          "position_verdict": "REGISTERED",
+          "admissible_cells": [
+            [
+              1,
+              10,
+              0.999149
+            ],
+            [
+              1,
+              9,
+              0.993725
+            ],
+            [
+              1,
+              8,
+              0.991043
+            ],
+            [
+              1,
+              11,
+              0.966186
+            ],
+            [
+              1,
+              7,
+              0.951471
+            ]
+          ],
+          "order_points": {
+            "columns": [
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "points": [
+              {
+                "screen": [
+                  506,
+                  266
+                ],
+                "above_a": [
+                  96,
+                  92,
+                  88
+                ],
+                "above_b": [
+                  64,
+                  64,
+                  48
+                ],
+                "observed": [
+                  40,
+                  32,
+                  48
+                ],
+                "vote": "NEITHER"
+              }
+            ],
+            "votes": {
+              "A": 0,
+              "B": 0,
+              "against_both": 1,
+              "excluded_hud": 0,
+              "excluded_disagreeing": 1
+            },
+            "verdict": "NO_DISCRIMINATING_POINTS"
+          }
+        },
+        "rt_stay/noweapon_thrw": {
+          "refused": "layer weapon/Arbalet_platina has no rt_stay sheet"
+        }
+      },
+      "duplicate_sha_of": null
+    }
+  ],
+  "summary": {
+    "rows": [
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-5s.png",
+        "run": "tb_stay/xbows_guns",
+        "score": 0.663878,
+        "cell": [
+          2,
+          10
+        ],
+        "template_top_left_frame": [
+          550,
+          681
+        ],
+        "canvas_origin_frame": [
+          399,
+          532
+        ],
+        "base_rect_top_left_frame": [
+          544,
+          674
+        ],
+        "anchor_default_frame": [
+          573,
+          766
+        ],
+        "hud_band_intersect": true,
+        "cell_verdict": "AMBIGUOUS_MARGIN",
+        "position_verdict": "AMBIGUOUS_MARGIN",
+        "same_cell_runner_up": 0.6416615764599338,
+        "order_verdict": null,
+        "order_votes": null
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-5s.png",
+        "run": "tb_stay/noweapon_thrw",
+        "refused": "layer weapon/Arbalet_platina has no tb_stay sheet"
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-5s.png",
+        "run": "rt_stay/xbows_guns",
+        "score": 0.999677,
+        "cell": [
+          1,
+          1
+        ],
+        "template_top_left_frame": [
+          691,
+          366
+        ],
+        "canvas_origin_frame": [
+          524,
+          220
+        ],
+        "base_rect_top_left_frame": [
+          681,
+          351
+        ],
+        "anchor_default_frame": [
+          708,
+          453
+        ],
+        "hud_band_intersect": false,
+        "cell_verdict": "AMBIGUOUS_MARGIN",
+        "position_verdict": "REGISTERED",
+        "same_cell_runner_up": 0.6026346010846868,
+        "order_verdict": "NO_DISCRIMINATING_POINTS",
+        "order_votes": {
+          "A": 0,
+          "B": 1,
+          "against_both": 0,
+          "excluded_hud": 0,
+          "excluded_disagreeing": 1
+        }
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-5s.png",
+        "run": "rt_stay/noweapon_thrw",
+        "refused": "layer weapon/Arbalet_platina has no rt_stay sheet"
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-15s.png",
+        "run": "tb_stay/xbows_guns",
+        "score": 0.663878,
+        "cell": [
+          2,
+          10
+        ],
+        "template_top_left_frame": [
+          550,
+          681
+        ],
+        "canvas_origin_frame": [
+          399,
+          532
+        ],
+        "base_rect_top_left_frame": [
+          544,
+          674
+        ],
+        "anchor_default_frame": [
+          573,
+          766
+        ],
+        "hud_band_intersect": true,
+        "cell_verdict": "AMBIGUOUS_MARGIN",
+        "position_verdict": "AMBIGUOUS_MARGIN",
+        "same_cell_runner_up": 0.6416615764599329,
+        "order_verdict": null,
+        "order_votes": null
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-15s.png",
+        "run": "tb_stay/noweapon_thrw",
+        "refused": "layer weapon/Arbalet_platina has no tb_stay sheet"
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-15s.png",
+        "run": "rt_stay/xbows_guns",
+        "score": 0.999718,
+        "cell": [
+          1,
+          10
+        ],
+        "template_top_left_frame": [
+          691,
+          366
+        ],
+        "canvas_origin_frame": [
+          524,
+          220
+        ],
+        "base_rect_top_left_frame": [
+          681,
+          351
+        ],
+        "anchor_default_frame": [
+          708,
+          453
+        ],
+        "hud_band_intersect": false,
+        "cell_verdict": "AMBIGUOUS_MARGIN",
+        "position_verdict": "REGISTERED",
+        "same_cell_runner_up": 0.5913196905976799,
+        "order_verdict": "NO_DISCRIMINATING_POINTS",
+        "order_votes": {
+          "A": 0,
+          "B": 1,
+          "against_both": 0,
+          "excluded_hud": 0,
+          "excluded_disagreeing": 1
+        }
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-15s.png",
+        "run": "rt_stay/noweapon_thrw",
+        "refused": "layer weapon/Arbalet_platina has no rt_stay sheet"
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-30s.png",
+        "run": "tb_stay/xbows_guns",
+        "score": 0.661088,
+        "cell": [
+          2,
+          10
+        ],
+        "template_top_left_frame": [
+          550,
+          681
+        ],
+        "canvas_origin_frame": [
+          399,
+          532
+        ],
+        "base_rect_top_left_frame": [
+          544,
+          674
+        ],
+        "anchor_default_frame": [
+          573,
+          766
+        ],
+        "hud_band_intersect": true,
+        "cell_verdict": "AMBIGUOUS_MARGIN",
+        "position_verdict": "AMBIGUOUS_MARGIN",
+        "same_cell_runner_up": 0.6419039244133953,
+        "order_verdict": null,
+        "order_votes": null
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-30s.png",
+        "run": "tb_stay/noweapon_thrw",
+        "refused": "layer weapon/Arbalet_platina has no tb_stay sheet"
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-30s.png",
+        "run": "rt_stay/xbows_guns",
+        "score": 0.999347,
+        "cell": [
+          1,
+          5
+        ],
+        "template_top_left_frame": [
+          691,
+          366
+        ],
+        "canvas_origin_frame": [
+          524,
+          220
+        ],
+        "base_rect_top_left_frame": [
+          681,
+          351
+        ],
+        "anchor_default_frame": [
+          708,
+          453
+        ],
+        "hud_band_intersect": false,
+        "cell_verdict": "AMBIGUOUS_MARGIN",
+        "position_verdict": "REGISTERED",
+        "same_cell_runner_up": 0.6184095870090286,
+        "order_verdict": "NO_DISCRIMINATING_POINTS",
+        "order_votes": {
+          "A": 0,
+          "B": 0,
+          "against_both": 0,
+          "excluded_hud": 0,
+          "excluded_disagreeing": 2
+        }
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\post-load-30s.png",
+        "run": "rt_stay/noweapon_thrw",
+        "refused": "layer weapon/Arbalet_platina has no rt_stay sheet"
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-pre.png",
+        "run": "tb_stay/xbows_guns",
+        "score": 0.660796,
+        "cell": [
+          2,
+          10
+        ],
+        "template_top_left_frame": [
+          550,
+          681
+        ],
+        "canvas_origin_frame": [
+          399,
+          532
+        ],
+        "base_rect_top_left_frame": [
+          544,
+          674
+        ],
+        "anchor_default_frame": [
+          573,
+          766
+        ],
+        "hud_band_intersect": true,
+        "cell_verdict": "AMBIGUOUS_MARGIN",
+        "position_verdict": "AMBIGUOUS_MARGIN",
+        "same_cell_runner_up": 0.64195113956671,
+        "order_verdict": null,
+        "order_votes": null
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-pre.png",
+        "run": "tb_stay/noweapon_thrw",
+        "refused": "layer weapon/Arbalet_platina has no tb_stay sheet"
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-pre.png",
+        "run": "rt_stay/xbows_guns",
+        "score": 0.999373,
+        "cell": [
+          1,
+          9
+        ],
+        "template_top_left_frame": [
+          691,
+          366
+        ],
+        "canvas_origin_frame": [
+          524,
+          220
+        ],
+        "base_rect_top_left_frame": [
+          681,
+          351
+        ],
+        "anchor_default_frame": [
+          708,
+          453
+        ],
+        "hud_band_intersect": false,
+        "cell_verdict": "AMBIGUOUS_MARGIN",
+        "position_verdict": "REGISTERED",
+        "same_cell_runner_up": 0.5907030878683732,
+        "order_verdict": "NO_DISCRIMINATING_POINTS",
+        "order_votes": {
+          "A": 0,
+          "B": 0,
+          "against_both": 1,
+          "excluded_hud": 0,
+          "excluded_disagreeing": 1
+        }
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-pre.png",
+        "run": "rt_stay/noweapon_thrw",
+        "refused": "layer weapon/Arbalet_platina has no rt_stay sheet"
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-post1.png",
+        "run": "tb_stay/xbows_guns",
+        "score": 0.653144,
+        "cell": [
+          2,
+          9
+        ],
+        "template_top_left_frame": [
+          255,
+          681
+        ],
+        "canvas_origin_frame": [
+          104,
+          532
+        ],
+        "base_rect_top_left_frame": [
+          249,
+          674
+        ],
+        "anchor_default_frame": [
+          278,
+          766
+        ],
+        "hud_band_intersect": true,
+        "cell_verdict": "AMBIGUOUS_MARGIN",
+        "position_verdict": "AMBIGUOUS_MARGIN",
+        "same_cell_runner_up": 0.6400840556377367,
+        "order_verdict": null,
+        "order_votes": null
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-post1.png",
+        "run": "tb_stay/noweapon_thrw",
+        "refused": "layer weapon/Arbalet_platina has no tb_stay sheet"
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-post1.png",
+        "run": "rt_stay/xbows_guns",
+        "score": 0.999149,
+        "cell": [
+          1,
+          10
+        ],
+        "template_top_left_frame": [
+          499,
+          226
+        ],
+        "canvas_origin_frame": [
+          332,
+          80
+        ],
+        "base_rect_top_left_frame": [
+          489,
+          211
+        ],
+        "anchor_default_frame": [
+          516,
+          313
+        ],
+        "hud_band_intersect": false,
+        "cell_verdict": "AMBIGUOUS_MARGIN",
+        "position_verdict": "REGISTERED",
+        "same_cell_runner_up": 0.5852337729436133,
+        "order_verdict": "NO_DISCRIMINATING_POINTS",
+        "order_votes": {
+          "A": 0,
+          "B": 0,
+          "against_both": 1,
+          "excluded_hud": 0,
+          "excluded_disagreeing": 1
+        }
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-post1.png",
+        "run": "rt_stay/noweapon_thrw",
+        "refused": "layer weapon/Arbalet_platina has no rt_stay sheet"
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-post2.png",
+        "run": "tb_stay/xbows_guns",
+        "score": 0.653144,
+        "cell": [
+          2,
+          9
+        ],
+        "template_top_left_frame": [
+          255,
+          681
+        ],
+        "canvas_origin_frame": [
+          104,
+          532
+        ],
+        "base_rect_top_left_frame": [
+          249,
+          674
+        ],
+        "anchor_default_frame": [
+          278,
+          766
+        ],
+        "hud_band_intersect": true,
+        "cell_verdict": "AMBIGUOUS_MARGIN",
+        "position_verdict": "AMBIGUOUS_MARGIN",
+        "same_cell_runner_up": 0.6400840556377373,
+        "order_verdict": null,
+        "order_votes": null
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-post2.png",
+        "run": "tb_stay/noweapon_thrw",
+        "refused": "layer weapon/Arbalet_platina has no tb_stay sheet"
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-post2.png",
+        "run": "rt_stay/xbows_guns",
+        "score": 0.999149,
+        "cell": [
+          1,
+          10
+        ],
+        "template_top_left_frame": [
+          499,
+          226
+        ],
+        "canvas_origin_frame": [
+          332,
+          80
+        ],
+        "base_rect_top_left_frame": [
+          489,
+          211
+        ],
+        "anchor_default_frame": [
+          516,
+          313
+        ],
+        "hud_band_intersect": false,
+        "cell_verdict": "AMBIGUOUS_MARGIN",
+        "position_verdict": "REGISTERED",
+        "same_cell_runner_up": 0.5852337729436153,
+        "order_verdict": "NO_DISCRIMINATING_POINTS",
+        "order_votes": {
+          "A": 0,
+          "B": 0,
+          "against_both": 1,
+          "excluded_hud": 0,
+          "excluded_disagreeing": 1
+        }
+      },
+      {
+        "frame": "runs\\movement-slot1-timing\\screenshots\\slot1-ground-post2.png",
+        "run": "rt_stay/noweapon_thrw",
+        "refused": "layer weapon/Arbalet_platina has no rt_stay sheet"
+      }
+    ],
+    "hud_band_hits": 6,
+    "score_range": [
+      0.653144,
+      0.999718
+    ],
+    "distinct_canvas_origins": [
+      [
+        104,
+        532
+      ],
+      [
+        332,
+        80
+      ],
+      [
+        399,
+        532
+      ],
+      [
+        524,
+        220
+      ]
+    ],
+    "registered_runs": 0
+  },
+  "deferred_points": {
+    "source": "evidence/wear-order-and-mixed-controls-20261218.json",
+    "armor_elbarms_overlap_pixels": 599,
+    "opened": true,
+    "reason": null
+  },
+  "thresholds": {
+    "match_min": 0.6,
+    "margin_min": 0.05,
+    "named_choice": true
+  },
+  "boundary": "Measured: NCC peaks and their spread per cell and action; the 565 colour model on registered single-coverage pixels; order votes only where the registered pose set agrees. Not established: the world->screen transform, the loaded save SHA of any run, the active profile, or that a one-point vote decides an order - decide_order needs 3."
+}
