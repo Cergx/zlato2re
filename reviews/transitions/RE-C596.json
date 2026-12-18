@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C596-to-RE-C597",
+  "decision": "close_partial",
+  "closed_cycle": "RE-C596",
+  "next_cycle": "RE-C597",
+  "review_path": "reviews/review-RE-C596.md",
+  "review_sha256": "5a0e0a9189467c88e7d5eb2e3a781f6aee82391a1890bcb1ddacec1f40ff0d8c",
+  "next_plan_sha256": "f7f3683af0050643f870e0cc6779b5a2c3631ff033f74cb2431e5c137d369422",
+  "global_plan_sha256": "b6ff18b11ac0fa19d7b68340202ab7580e568a0fe83db9d8253fe1a7329dcfe2",
+  "user_actions_sha256": "ff783d979bcfff91f02d3c895d5e70abc1a5be0bb94d82941ceb2ba453a242a4",
+  "reports_sha256": "c54285007f8207f18da1bbd836f753439651e5edcab45960deee2b5ba9204fab",
+  "closure_path": "reviews/archive/RE-C596/closure.json",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C596/task-plan-r3.md","sha256":"7f932d673affa4695963f00bb9c824f6cee2bce2825ecdcc3df4b820b625cd3c"},
+    {"kind":"reports","path":"reviews/archive/RE-C596/iteration-reports.md","sha256":"2e6191b99bd6346eb306043eb5c979f9fb21715d4ebb45d905ef318f79670dc3"},
+    {"kind":"closure","path":"reviews/archive/RE-C596/closure.json","sha256":"4ef7ed6e6abb8d4bb1e9060b7ff6d08e0eab2eec3ea5a9dd2a9d20682abff016"}
+  ],
+  "reporter_required": true,
+  "reporter_evidence": [
+    "reviews/review-RE-C596-r1.md",
+    "reviews/review-RE-C596-r2.md",
+    "evidence/wear-order-and-mixed-controls-20261218.json",
+    "evidence/door-graphics-state-20261218.json",
+    "evidence/npc-anchor-orientation-20261218.json",
+    "evidence/native-shadows-20261218.json"
+  ],
+  "deadline_utc": "2026-12-18T13:58:01Z",
+  "recommended_state_alignment": "Keep Iteration 2704. RE-C596 closed partial at ten. Sole Current NEXT: RE-C597 r1/G6 offline night queue, both baselines 2704, zero starts, N=5, hard max 10. R10 available-card exhaustion: no 2705 this night. N12/N15/N16b conditional, N17 blocked; no negative satisfies a dependency. Zero sessions or launches, no push, original 04:58:01Z–13:58:01Z window never extended. Apply final review corrections, especially N20 source-only distinction, not observed isolation. Complete C596 reporting after activation."
+}

@@ -1,3 +1,34 @@
+# 2026-12-18 — RE-C596 partial at ten starts; RE-C597 night queue exhausted
+
+G6 asked which packaged inputs determine an actual frame. Baseline 2694,
+[r1](../reviews/review-RE-C596-r1.md) 2695–2699, [r2](../reviews/review-RE-C596-r2.md)
+2700–2703, r3 2704. Both extensions preserved accounting. Ten completed
+reports; no failed, interrupted or unfinished start. [Final review](../reviews/review-RE-C596.md) ·
+[final plan](../reviews/archive/RE-C596/task-plan-r3.md) ·
+[reports](../reviews/archive/RE-C596/iteration-reports.md) ·
+[closure](../reviews/archive/RE-C596/closure.json).
+
+N07 found identical 3×3 trailer pairs, not their use. N14 found timing
+agreement, not provenance; the conditional tb_go comparison is 68/65 ms.
+N03/N04 and the 2700 controls identify potentially distinguishing overlap
+colours and mixed SEQ columns, not the winning layer, body position or read
+mode. The pair populations disagree. N18 did not recover native depth order.
+N19 contrasts model passage masks without binding door graphics. N21 records
+PAD geometry without binding native orientation or anchor. N20 first compared
+wear layers; 2704 corrected the population with Zemfira and Ilon samples.
+The ordinary port path draws an ellipse; pixel-space bodies skip that step.
+No matched-grid or same-body render comparison, native placement, new gameplay,
+save-driven hero or measured speedup. Structure and gap stops do not satisfy
+consumer acceptance.
+
+RE-C597 r1/G6 preserves the [night queue](NIGHT_QUEUE_2026-12-18.md) with
+both baselines 2704, zero starts, N=5 and hard maximum ten. No distinct
+offline card remains. R10 ends the night on exhaustion before the unchanged
+13:58:01Z cutoff (04:58:01Z start). No new clock, launches or push. N12
+awaits a real N01 reader; N13 reading follows N12. N15 needs N03/N04/N08;
+N16b needs N15. N17 stays blocked on N15 and the required N16a variants.
+No negative unlocks a dependency. No user action or substitution of other work.
+
 # 2026-12-18 — RE-C595 partial at ten starts; RE-C596 frame decisions
 
 RE-C595 G6 sought reproducible hero appearance from a save through the

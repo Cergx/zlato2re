@@ -1,27 +1,27 @@
-# Autonomous RE global plan — 2026-12-18 · Iteration 2703
+# Autonomous RE global plan — 2026-12-18 · Iteration 2704
 
-**RE-C596 r3/G6 — frame geometry, timing and overlap decisions.**
-[Interval review](reviews/review-RE-C596-r2.md): nine starts retained,
-partial consumer result. Overlap colours do not identify a winner.
-Door masks do not establish which picture is drawn. NPC PAD coordinates
-are not a demonstrated draw anchor. No gameplay, new composite or Viewer
-save switch. Keep the existing hero and [r1 limits](reviews/review-RE-C596-r1.md).
+**RE-C596 closed partial at ten starts.** [Final review](reviews/review-RE-C596.md).
+Timing agreement and layer conflicts do not recover a draw decision. Door
+passage and graphics remain separate questions. The two NPC shadow samples
+do not establish placement; the port's ellipse is specific to ordinary
+resolved persons, not pixel-space participant bodies. No gameplay or new
+Viewer behavior. Keep the existing PORT_ONLY hero.
 
 ## Current strategy
 
-Finish the actual **N20** comparison: two persons.pak families against
-their own animation grids and the port's ordinary vs pixel-space paths.
-Iteration 2702 sampled wear layers, not two people. Do not infer native
-placement from a palette or a procedural ellipse. No measured optimization
-case. N12 requires the N01 reader; N15 needs N03 order and ties, N04 body
-position and N08 registration. N16b follows N15; N17 remains blocked on
-N15 and N16a. Negative predecessors never admit downstream work.
+**RE-C597 r1/G6 — [night queue](docs/NIGHT_QUEUE_2026-12-18.md), exhausted.**
+Both baselines 2704, zero starts, N=5, hard maximum ten. No distinct card
+is eligible offline. Stop under R10; no 2705 this night. The original
+04:58:01–13:58:01 UTC window on 2026-12-18 never resets. Zero sessions
+and launches; no live, desktop, legacy or off-queue work, external services
+beyond ordinary OMP, or push.
 
-[Night queue](docs/NIGHT_QUEUE_2026-12-18.md), baseline 2694, review baseline
-2703, N=1, review at 2704, hard maximum ten starts. Same offline window
-04:58:01 to 13:58:01 UTC on 2026-12-18, ending sooner on STOP or exhaustion. No clock
-reset across reviews or transitions. Zero game sessions and launches; no
-live, desktop, external, legacy or off-queue work; no push.
+The next conditional result is a reproducible action → profile → record →
+row choice including a missing-action control. N12 requires the N01 reader;
+N13 reading requires N12. No negative supplies a dependency. N15 still needs
+N03 order and relevant ties, N04 body position and N08 coordinate binding.
+N16b waits for N15; N17 remains blocked on N15 and the required N16a variants.
+Only final-frame observation can accept a save-driven Viewer change.
 
 ## System and blocker ledger — all milestones PARTIAL
 
