@@ -860,6 +860,14 @@ class TrainingWalkSheetTest(unittest.TestCase):
         with self.assertRaises(WearStaticError):
             self.tw.action_tag('rt_none')
 
+    def test_the_wear_tags_agree_with_the_pad_action_flags(self):
+        # Two independent tables: the .pad action-flag map (scene_render)
+        # and the HAD/IAD record tags (training_wear) name the same bits.
+        from scene_render import ANIM_ACTION
+        for action in ('rt_stay', 'rt_go', 'tb_go'):
+            self.assertEqual(ANIM_ACTION[action],
+                             self.tw.POSE_TAGS.get(action, 0x10))
+
     def test_walk_sheet_geometry_matches_the_control_numbers(self):
         placed = self.tw.descriptors(self.wear, action='rt_go',
                                     worn_entries=self.entries)
