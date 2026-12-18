@@ -1,0 +1,33 @@
+{
+  "title": "Native person depth-sort key not recovered: two methods, negative result",
+  "date": "2026-12-18",
+  "iteration": "Iteration2699",
+  "state_integrity": {"recorded_at_iteration": 2699},
+  "queue_card": "N18",
+  "base_commit": "5253db6b3f",
+  "sources": [
+    "Client.dll (authoritative, read-only): PE import table and section-mapped disassembly",
+    "replay/scene_render.py:55-60,1031-1052 (the port convention)",
+    "evidence/client-dialogue-cs-20261004.json:3130-3135 (the sort is load-bearing in the port, native key not proven)"
+  ],
+  "port_convention": {
+    "fact": "the port sorts persons stably by feet Y in pixels; ties keep insertion order; the player and pixel-space sprites are exempt from PERSON_UNIT scaling. The A/B test with PERSON_DEPTH_SORT on/off exists in tests/test_person_placement.py.",
+    "confidence": "DIRECT (code)"
+  },
+  "method_1_import_census": {
+    "fact": "Client.dll imports no qsort or std::sort (180 imports censused by name); the native sort is inlined or hand-written, so no comparator is reachable through an import slot.",
+    "confidence": "LIMITED NEGATIVE (an import census cannot see inlined sorts)"
+  },
+  "method_2_provenance_field_search": {
+    "fact": "no native depth/z-order field is recovered in the port records or the architecture map: the only depth notion is the port's feet-row convention (scene_render.py:55-60); the retained runtime evidence proves load-bearingness of the port switch, not the native key.",
+    "confidence": "LIMITED NEGATIVE (search over the retained records, not the full binary)"
+  },
+  "tie_break": {
+    "fact": "port: stable sort, equal rows keep insertion order (UNKNOWN which stands in front). Native: not recovered.",
+    "confidence": "port DIRECT; native NONE"
+  },
+  "boundary_and_return": {
+    "boundary": "the native key needs either a decompiler-backed trace of the persons draw-list insertion or a runtime capture with two participants on the same feet row",
+    "return_condition": "a composed native frame pair with equal feet rows, or the persons list comparator identified in Client.dll"
+  }
+}
