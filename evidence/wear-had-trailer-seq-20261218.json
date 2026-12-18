@@ -1,0 +1,57 @@
+{
+  "title": "HAD trailer fields are not SEQ bases; SEQ matrix write chain and data-level structure",
+  "date": "2026-12-18",
+  "iteration": "Iteration2685",
+  "queue_card": "N01",
+  "base_commit": "4dfff90a13",
+  "prior": "evidence/wear-formats-20261218.json (HAD/IAD/SEQ containers and joins)",
+  "reproduction": "python tools/wear_seq_structure_check.py (writes runs/wear-seq-structure-20261218/result.json)",
+  "sources": [
+    "GoldenLand.exe (authoritative, read-only): section-mapped capstone disassembly, this pass",
+    "runs/wear-formats-20261218/decomp-4239c0.c, decomp-42a87c.c, decomp-42ae18.c, decomp-42c200.c (retained zword decompilations)",
+    "wear.pak packaged members via pak_reader.Pak"
+  ],
+  "object_identity": {
+    "fact": "inside sub_4239c0 the SEQ matrix destination is the this object (ecx): 0x4239ea 'mov [ebp-0x18], ecx'. The HAD trailer fields +0x210/+0x214 are written on the SECOND stack argument: 0x423ba5 'mov edx, [ebp+0xc]' then 0x423bb5 'mov [edx+0x210], ebx'.",
+    "confidence": "DIRECT (instruction level)",
+    "consequence": "+0x210/+0x214 cannot be SEQ bases: they belong to a different object than the SEQ array."
+  },
+  "had_trailer_chain": {
+    "fact": "0x423ba2 eax=[ebp-0x1c] (loaded HAD image), 0x423ba8 esi=[eax+4] (records_end), shr 2 + two adds -> esi = image+records_end; 0x423bb3 'mov ebx,[esi]' trailer count; 0x423bb5 store at [edx+0x210]; 0x423bd6-df allocator (g_454810 vtable+4) with size 8*count; 0x423be7 'mov ecx,[edx+0x210]'; 0x423bed store allocation at [edx+0x214]; 0x423bf6 'add ecx,ecx'; 0x423bfa 'rep movsd' -> count*8 bytes copied from the trailer bytes to the allocation (the entry byte read); empty trailer stores 0 (0x423bc2).",
+    "confidence": "DIRECT (instruction level)"
+  },
+  "caller_and_consumers": {
+    "fact": "sub_42a87c calls sub_42c200 (line 90) with arg [[ebp+0xc]] and this [ebp-0x14]; sub_42c200 calls sub_4239c0 with arg1 [esp+4] and arg2 [ecx+0x50]. In sub_42a87c the same fields are written/read for [[ebp+0xc]]: 0x42ad6a count store, 0x42ad97 pointer store, 0x42ada1 push [eax+0x214] as the file-read destination. The destructor sub_42ae18 reads [obj+0x214] at 0x42aef2 and frees it via g_454810 vtable+8, then zeroes it at 0x42af0a.",
+    "confidence": "DIRECT for the accesses; the identity [42c200 this +0x50] == [[42a87c arg2]] is NOT resolved (two dereferences apart)"
+  },
+  "seq_write_chain": {
+    "fact": "the SEQ file's first byte is read alone (0x4251e6 movzx [ebp-0x154]); if 0 the file is ignored. The remaining bytes are read into an allocation; the copy loop 0x425247 'mov al,[esi+edx]' / 0x42524a 'mov [ecx+edx+0x30],al' writes them to this + 2880*anim + 576*kind + 64*row + 0x30 + column (0x4251f3-0x425225 arithmetic: 45*x doubled six times = 2880*x, 9*y doubled six times = 576*y).",
+    "confidence": "DIRECT (instruction level)"
+  },
+  "seq_data_structure": {
+    "fact": "345 SEQ files, 12 columns, rows 5 (240) or 9 (105), values 0..4. The only files with a non-constant column inside a row are the 7 run_shield.seq (one per profile). Only 2 of the 7 profiles (noweapon_thrw, onehand_wpn) have a shield IAD record whose row count equals the SEQ's; summed over those two: column pairs seq equal & rect differ 13050, both differ 4656, both equal 90, seq differ & rect equal 24; row pairs seq rows equal & rect rows differ 300, both differ 780, never seq equal & rect identical. Control rt_stay_helmet.seq (noweapon_thrw, row-constant; row 0 = 2, rows 1..4 = 3): within a row 857 rect-equal pairs vs 1783 rect-differing pairs; row pairs 48 seq-equal rows with different rects, 32 both differ.",
+    "confidence": "STRUCTURAL over the corpus",
+    "reading": "the SEQ value neither selects an IAD cell rect nor marks a row equivalence class of rects; a constant SEQ row is not a constant geometry row",
+    "negative": "the 5 profiles without a matching shield IAD record are a LIMITED NEGATIVE for this join, not proof that no shield layer exists there"
+  },
+  "cross_kind_test": {
+    "fact": "for the 5 layer kinds present per (profile, anim), the per-cell values are frequently equal: 1020 cells with one duplicate, 4026 with two, 102 with three.",
+    "confidence": "STRUCTURAL",
+    "reading": "a strict 'the 5 kinds carry a permutation of ranks 0..4 per cell' rule is refuted; ties remain possible under any rank reading"
+  },
+  "layer_existence": {
+    "fact": "the varying example rt_stay_helmet.seq (row 0 all 2, rows 1..4 all 3) has its helmet layer present: 16 noweapon_thrw helmet rt_stay csx members (animation+shadows per group).",
+    "confidence": "DIRECT"
+  },
+  "sdb_negative": {
+    "fact": "the previously recorded numbers 'columns 4, rows 2, frame 615x641' and 'seq columns 7, rows 6, frame 80x121' could not be reproduced from any packaged table: no sdb member contains them as text; dword matches of 80/121/615/641 occur in many binary text blobs (noise). sdb\\hero.sdb is a hero status-name table.",
+    "confidence": "LIMITED NEGATIVE (two methods: text scan over all 45 sdb members, direct decode of hero.sdb)",
+    "consequence": "these numbers must not be used as HAD/SEQ field values; the measured descriptor values (12 columns, 5/9 rows) are authoritative"
+  },
+  "open": {
+    "seq_value_meaning": "not decoded offline; the draw-time consumer was not reached in this pass",
+    "object_identity": "[42c200 this +0x50] vs [[42a87c arg2]] not resolved",
+    "zword_store": "the wear zword store could not be re-admitted in this session (2 failed calls); capstone analysis used instead"
+  },
+  "minimal_discriminating_experiment": "unchanged from wear-formats-20261218.json: one original-frame capture with one overlapping item removed at the same pose/direction identifies the layer's contribution and its draw order"
+}
