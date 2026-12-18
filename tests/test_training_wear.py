@@ -7,6 +7,7 @@ Viewer uses (no second Tk window is opened here).
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -927,29 +928,49 @@ class TrainingWalkSheetTest(unittest.TestCase):
             exact += len(frames)
         self.assertEqual(exact, 108)
 
-    def test_the_walk_phase_reads_the_executor_ticks(self):
+    def test_the_walk_phase_reads_the_published_steps(self):
+        # PORT_ONLY rule: the argument is the number of PUBLISHED walking
+        # steps; the first step shows `first`, each further step advances.
         phase = self.tw.WalkPhase()
         phase.activate(self.saved['saved_save_sha256'],
                        self.saved['saved_worn'], 10)
         self.assertEqual(phase.update(0, True, 10), False)
         self.assertEqual(phase.column, 0)
+        self.assertEqual(phase.update(1, True, 10), False)  # first step
+        self.assertEqual(phase.column, 0)
         self.assertTrue(phase.update(5, True, 10))
-        self.assertEqual(phase.column, 5)
-        # a frozen tick count keeps the column
+        self.assertEqual(phase.column, 4)
+        # a frozen step count keeps the column
         self.assertFalse(phase.update(5, True, 10))
-        self.assertEqual(phase.column, 5)
-        # the column wraps every 12 ticks
-        self.assertTrue(phase.update(18, True, 10))
-        self.assertEqual(phase.column, 6)
-        self.assertFalse(phase.update(18 + 12, True, 10))
+        self.assertEqual(phase.column, 4)
+        # the column wraps every 12 steps
+        self.assertTrue(phase.update(13, True, 10))
+        self.assertEqual(phase.column, 0)
+        self.assertFalse(phase.update(13 + 12, True, 10))
         # a stance heading never selects a walk direction
         direction = phase.direction
-        phase.update(19, True, 3)
+        phase.update(14, True, 3)
         self.assertEqual(phase.direction, direction)
         # the support of the current direction
         self.assertEqual(phase.anchor(),
                          self.tw.walk_anchor(phase.frames[0].width,
                                              direction[1]))
+
+    def test_every_walk_direction_is_cached_before_the_first_frame(self):
+        phase = self.tw.WalkPhase()
+        phase.activate(self.saved['saved_save_sha256'],
+                       self.saved['saved_worn'], 10)
+        calls = []
+        real = self.tw.walk_cycle
+
+        def counting(*a, **k):
+            calls.append(1)
+            return real(*a, **k)
+        with mock.patch.object(self.tw, 'walk_cycle', counting):
+            for heading in range(10, 26):
+                phase.update(2, True, heading)
+        self.assertEqual(calls, [])
+        self.assertGreaterEqual(len(phase._directions), 8)
 
     def test_the_action_change_moves_the_support_not_the_actor(self):
         # The stance support is the HAD rt_stay point, the walk support the

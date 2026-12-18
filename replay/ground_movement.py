@@ -220,6 +220,9 @@ class GroundMovement:
         # the walk presentation reads the executor's own tick count, never
         # refresh counts or wall-clock frame time.
         self.processed_ticks = 0
+        # Published walking steps only: a turn tick and the turning-clear
+        # tick advance processed_ticks but never publish a step.
+        self.published_steps = 0
         self._next_world = self.controlled.float_world
         self._stop_world = self.controlled.world_position
         self.route = ()
@@ -502,6 +505,37 @@ class GroundMovement:
         if self.combat is not None:
             self.combat.turn_active = False
 
+    def cancel_route(self):
+        """Drop the active command in place, keeping the last consistent state.
+
+        The published position and float accumulator, occupancy and camera
+        survive; the route, turn target, velocity, deferred step and walk
+        clock do not, so a plain advance() cannot continue the old path.
+        The heading leaves the walk range through the same 14020E64
+        walk->idle map the native idle reset uses - no transitional turn
+        heading is left behind. Unlike end_turn the combat turn stays
+        active: a cancelled route is not an ended turn.
+        """
+        self.destination = tuple(self.current_cell)
+        self.route = ()
+        self.route_index = 0
+        self.intermediate_target = None
+        self.route_retry = 0
+        self.route_error = None
+        self.moving = False
+        self.turning = False
+        self._turn_target = None
+        self._turn_sign = 0
+        self.velocity = (0.0, 0.0)
+        self._next_world = self.controlled.float_world
+        self._stop_world = self.controlled.world_position
+        self.next_cell = self.current_cell
+        self._cell_pending = False
+        self.tick_ms = self.idle_tick_ms
+        if self.heading >= 10:
+            self.heading = (0, 1, 1, 1, 2, 3, 3, 3, 4, 5, 5, 5, 6, 7, 7, 7)[
+                self.heading - 10]
+
     def start_turn(self):
         """Native turn start (FUN_140182c0): AP := max, accumulator cleared.
 
@@ -644,6 +678,7 @@ class GroundMovement:
         self.heading = self._select_segment()
 
     def _publish_step(self):
+        self.published_steps += 1
         self.controlled.float_world = self._next_world
         self._charge_combat()
         self._next_world = tuple(_float32(p + v) for p, v in zip(

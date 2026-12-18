@@ -698,9 +698,13 @@ class WalkPhase(object):
     number; the row is walk_cell(heading) while the mover walks, and a
     turn before the first step keeps the last valid frame.
 
-    The initial phase is a port hypothesis (first column 0 at the first
-    processed tick); no native frame-to-tick binding was observed. The
-    decoded frames are shared and never mutated here.
+    The phase argument is the number of PUBLISHED walking steps of this
+    command (turn ticks and the turning-clear tick are not steps): the
+    first published step shows ``first`` and each further step advances
+    one column, ``column = (first + steps - 1) % columns``. This binding
+    to the actual walk start is a port hypothesis (PORT_ONLY); no native
+    frame-to-tick binding was observed. The decoded frames are shared and
+    never mutated here.
     """
 
     def __init__(self, first=WALK_FIRST_COLUMN):
@@ -732,6 +736,14 @@ class WalkPhase(object):
             self._reason = None
         self._save = save_sha256
         self._worn = worn
+        if frames is not None and not self._directions:
+            # Decode every walk direction once per save/worn key, off the
+            # visible segment: a segment change never decodes inside a
+            # frame (measured cold/warm costs live in the walk manifest).
+            for direction in range(10, 26):
+                cell = walk_cell(direction)
+                if cell is not None and cell not in self._directions:
+                    self._load_direction(direction, cell)
         self._detail = resolved.get('cycle_detail') \
             or resolved.get('details')
         if heading is not None:
@@ -758,7 +770,7 @@ class WalkPhase(object):
                 self._direction = cell
         if ticks is None or not self._directions:
             return False
-        return self._set((self.first + int(ticks)) % WALK_COLUMNS)
+        return self._set((self.first + max(0, int(ticks) - 1)) % WALK_COLUMNS)
 
     def _load_direction(self, heading, cell):
         try:

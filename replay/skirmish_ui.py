@@ -243,8 +243,23 @@ class SkirmishUI:
         return self.state.get('walk_command') is not None
 
     def _cancel_walk(self):
-        """Drop the pending walk; no deferred finish can run later."""
-        return self.state.pop('walk_command', None) is not None
+        """Drop the pending walk and cancel its route in the executor.
+
+        Only a pending, unfinished command is cancelled; a finished command
+        has already handed its state over. The executor keeps its last
+        published position, occupancy and camera (Preview wallet loaded a
+        new save - it is never overwritten with the old one). The command
+        object is marked so a late advance of it is a no-op.
+        """
+        command = self.state.pop('walk_command', None)
+        if command is None:
+            return False
+        if not command.get('finished'):
+            command['cancelled'] = True
+            mv = command.get('mv')
+            if mv is not None:
+                mv.cancel_route()
+        return True
 
     def _busy(self):
         if self.walk_pending():
@@ -269,6 +284,7 @@ class SkirmishUI:
             self._cancel_walk()
             return False
         events = skirmish_move_advance(sk, command, now_ms)
+        self._publish_pools(sk)
         if command.get('finished'):
             self.state.pop('walk_command', None)
             self.finish(sk, events)
@@ -373,6 +389,21 @@ class SkirmishUI:
                                 if ev.get('reason') else ''))
         return lines
 
+    def _publish_pools(self, sk):
+        """One narrow sync: the saved cast mirror of the skirmish pools.
+
+        Only entry 0 (hero life, EP, AP) is replaced; the rest of the saved
+        cast record is the loaded save's data and is never rewritten. Called
+        on every published walk step and at each finish, never a finish.
+        """
+        cast = self.state.get('saved_cast')
+        if cast is None or sk is None:
+            return
+        st = sk['state']
+        self.state['saved_cast'] = (
+            (st['life']['hero'], st['pools']['hero'][0],
+             st['pools']['hero'][1]),) + tuple(cast[1:])
+
     def sync_occupancy(self, sk):
         # One current arrangement after every action: the hero cell is the
         # executor's ACTUAL cell (it may have walked away from the saved
@@ -401,11 +432,7 @@ class SkirmishUI:
                         action='ss_attack')
                 except Exception:
                     raise
-        cast = self.state.get('saved_cast')
-        if cast is not None:
-            self.state['saved_cast'] = (
-                (st['life']['hero'], st['pools']['hero'][0],
-                 st['pools']['hero'][1]),) + tuple(cast[1:])
+        self._publish_pools(sk)
         if self.label is None:
             return
         if not st['alive'].get('hero'):

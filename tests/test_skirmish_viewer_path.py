@@ -1391,7 +1391,11 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
 
             def recording(*a, **k):
                 out = real(*a, **k)
-                observed.append((a, k, out, real))
+                presentation = k.get('presentation')
+                wear = None
+                if presentation is not None and hasattr(presentation, 'anchor'):
+                    wear = (presentation.frame(), presentation.anchor())
+                observed.append((a, k, out, real, wear))
                 return out
             patcher = mock.patch.object(ip, 'compose_movement_view', recording)
             patcher.start()
@@ -1406,6 +1410,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 step = record(name, root, ground)
                 entry = {'step': step, 'image': ctx['last_image'](),
                          'composition': observed[-1][2] if observed else None,
+                         'wear': observed[-1][4] if observed else None,
                          'call': ((observed[-1][0], observed[-1][1],
                                    observed[-1][3]) if observed else None)}
                 snaps[name] = entry
@@ -1776,13 +1781,22 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.addCleanup(patcher.stop)
             root.update()
 
+            clock = [time.monotonic()]
+
             def pump():
-                # one real scheduler interval: the 16 ms tick becomes due
+                # one real scheduler interval: the 16 ms tick becomes due.
+                # The game clock is controlled (40 ms per pump), so a loaded
+                # machine cannot collapse the whole route into one advance.
+                clock[0] += 0.040
                 deadline = time.perf_counter() + 0.04
                 while time.perf_counter() < deadline:
                     root.update()
                     time.sleep(0.005)
                 root.update()
+
+            clk = mock.patch.object(time, 'monotonic', lambda: clock[0])
+            clk.start()
+            self.addCleanup(clk.stop)
 
             def sample(tag):
                 ui = ctx['captured'][-1]
@@ -1805,6 +1819,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     'moving': ui.movement.moving,
                     'turning': ui.movement.turning,
                     'ticks': (ui.state.get('walk_command') or {}).get('ticks'),
+                    'walk_ticks': (ui.state.get('walk_command')
+                                   or {}).get('walk_ticks'),
                     'presentation': type(presentation).__name__
                     if presentation is not None else None,
                     'row_mirror': list(presentation.direction)
@@ -1866,6 +1882,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             pump()
             second = sample('second click')
             self.assertTrue(second['pending'], second)
+            self.assertTrue(second['turning'] or second['moving'], second)
             training.invoke()
             root.update()
             off = sample('off mid-way')
@@ -1925,6 +1942,200 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         import json
         (out / 'walk-ticks.json').write_text(
             json.dumps(rows, indent=1, ensure_ascii=False), encoding='utf-8')
+
+    def test_training_wallet_change_cancels_the_walk_in_a_hidden_window(self):
+        # Preview wallet during a pending walk: the route is cancelled in the
+        # executor itself, the new save's data stays, no old command moves
+        # again. An unreadable file neither cancels the walk nor changes the
+        # loaded save. Back on the a52e save the wear data returns; with this
+        # host's slot placement the training scene refuses honestly.
+        from save_browser import configured_save_slots
+        from automation.host_paths import resolve_host_path
+        from input_play import read_save_state as read_slot
+
+        def worn_key(state):
+            return tuple((r.item_reference, r.kind)
+                         for r in (state.get('saved_worn') or ()))
+
+        base = resolve_host_path('authoritative_zlato2',
+                                 must_exist=True) / 'Saves'
+        fixture = read_slot(RL5_SAVE)
+        home, other = None, None
+        for slot in configured_save_slots():
+            parsed = read_slot(base / slot.file_name)
+            if worn_key(parsed) == worn_key(fixture) and home is None:
+                home = slot.file_name
+            elif worn_key(parsed) != worn_key(fixture) and other is None:
+                other = slot.file_name
+        self.assertIsNotNone(home, 'no save slot carries the a52e set')
+        self.assertIsNotNone(other, 'need a second save slot')
+
+        def driver(ctx):
+            import time
+            import tkinter
+            from unittest import mock
+            import replay.input_play as ip
+            root, record = ctx['root'], ctx['record']
+            training, _end, _attack, ground = ctx['find'](root)
+            rows = []
+
+            clock = [time.monotonic()]
+
+            def pump():
+                # controlled game clock: the wallet operations below take
+                # real time but never advance the walk
+                clock[0] += 0.040
+                deadline = time.perf_counter() + 0.04
+                while time.perf_counter() < deadline:
+                    root.update()
+                    time.sleep(0.005)
+                root.update()
+
+            clk = mock.patch.object(time, 'monotonic', lambda: clock[0])
+            clk.start()
+            self.addCleanup(clk.stop)
+
+            def walk_to(target, limit=900):
+                view = widget_map_view(root, ctx['captured'][-1], ground)
+                point = view.world_to_widget(target)
+                click(ground, int(round(point[0])), int(round(point[1])))
+                for _ in range(limit):
+                    pump()
+                    if ctx['captured'][-1].state.get('walk_command') is None:
+                        return
+                self.fail('walk never finished')
+
+            def sample(tag):
+                ui = ctx['captured'][-1]
+                entry = {
+                    'tag': tag,
+                    'cell': tuple(ui.movement.current_cell),
+                    'float': tuple(ui.movement.controlled.float_world),
+                    'heading': ui.movement.heading,
+                    'moving': ui.movement.moving,
+                    'turning': ui.movement.turning,
+                    'ap': (ui.movement.combat.ap
+                           if ui.movement.combat is not None else None),
+                    'cast_ap': ((ui.state.get('saved_cast') or [None])[0]
+                                or [None, None, None])[2],
+                    'pending': ui.state.get('walk_command') is not None,
+                    'training': bool(ui.state.get('skirmish_training')),
+                    'wallet': ui.state.get('saved_wallet_slot'),
+                    'label': str(ui.label.cget('text')) if ui.label else None,
+                }
+                rows.append(entry)
+                return entry
+
+            def widgets(parent):
+                out = [parent]
+                for child in parent.winfo_children():
+                    out.extend(widgets(child))
+                return out
+
+            def click(widget, x, y):
+                import re
+                script = str(widget.bind('<Button-1>'))
+                found = re.search(r'\[(\d+\S+)', script)
+                self.assertIsNotNone(found, script)
+                widget.tk.call(found.group(1), '0', '1', '0', '0', '??', '0',
+                               '0', '0', str(x), str(y), '??', '0', '??',
+                               '??', str(widget), '4', '0', '0', '??')
+
+            def preview_wallet(file_name):
+                browse.invoke()
+                root.update()
+                window = ctx['captured'][-1].state.get('save_window')
+                self.assertIsNotNone(window)
+                table = wallet = None
+                for widget in widgets(window):
+                    if widget.winfo_class() == 'Treeview':
+                        table = widget
+                    elif (isinstance(widget, tkinter.Button)
+                          and str(widget.cget('text'))
+                          .startswith('Preview wallet')):
+                        wallet = widget
+                table.selection_set(file_name)
+                table.event_generate('<<TreeviewSelect>>')
+                root.update()
+                self.assertEqual(str(wallet.cget('state')), 'normal')
+                wallet.invoke()
+                root.update()
+
+            browse = [w for w in widgets(root)
+                      if isinstance(w, tkinter.Button)
+                      and str(w.cget('text')).startswith('Browse save slots')][0]
+            training.invoke()
+            root.update()
+            # A: an unreadable file keeps the walk and the loaded save
+            walk_target = (834, 778)
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            point = view.world_to_widget(walk_target)
+            click(ground, int(round(point[0])), int(round(point[1])))
+            pump()
+            before = sample('unreadable before')
+            self.assertTrue(before['pending'], before)
+            with mock.patch.object(ip, 'read_save_state',
+                                   side_effect=OSError('no such file')):
+                preview_wallet(other)
+            after = sample('unreadable after')
+            self.assertTrue(after['pending'], after)
+            self.assertEqual(after['wallet'], before['wallet'])
+            pump()
+            # B: a wallet change mid-walk cancels the route in the executor
+            during = sample('wallet change before')
+            self.assertTrue(during['pending'], during)
+            preview_wallet(other)
+            changed = sample('wallet changed')
+            self.assertFalse(changed['pending'])
+            self.assertFalse(changed['training'])
+            self.assertEqual(changed['wallet'], other)
+            loaded = read_slot(base / other)
+            self.assertEqual(tuple(ctx['captured'][-1].state['saved_cast'][1:]),
+                             tuple(loaded['saved_cast'][1:]))
+            frozen = (changed['float'], changed['cell'], changed['ap'],
+                      changed['cast_ap'])
+            for _ in range(20):
+                pump()
+            later = sample('wallet changed later')
+            self.assertEqual((later['float'], later['cell'], later['ap'],
+                              later['cast_ap']), frozen)
+            self.assertEqual(later['wallet'], other)
+            # C: back to the a52e save: the wear data returns; the training
+            # scene refuses this host's placement honestly (no half-on)
+            preview_wallet(home)
+            back = sample('back home')
+            self.assertEqual(back['wallet'], home)
+            self.assertEqual(
+                tuple((r.item_reference, r.kind)
+                      for r in (ctx['captured'][-1].state.get('saved_worn')
+                                or ())),
+                tuple((r.item_reference, r.kind)
+                      for r in fixture.get('saved_worn')))
+            training.invoke()
+            root.update()
+            again = sample('training after return')
+            self.assertFalse(again['training'])
+            self.assertTrue(again['label'].startswith('Skirmish training '
+                                                      'refused'),
+                            again['label'])
+            # an ordinary order is still accepted by the executor
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            point = view.world_to_widget(tuple(
+                ctx['captured'][-1].movement.controlled.world_position))
+            click(ground, int(round(point[0])), int(round(point[1])))
+            pump()
+            ordinary = sample('ordinary order')
+            self.assertFalse(ordinary['pending'])
+            self._wallet_rows = rows
+
+        self._hidden_run(1280, 720, driver,
+                         ['--training-wear', '--training-walk'])
+        out = self.ARTIFACTS / 'flag-walk'
+        out.mkdir(parents=True, exist_ok=True)
+        import json
+        (out / 'wallet-change.json').write_text(
+            json.dumps(self._wallet_rows, indent=1, ensure_ascii=False),
+            encoding='utf-8')
 
     def _check_replacement(self, wear_entry, plain_entry):
         """The flag changes the hero only: wear instead of Siger, in place.
@@ -2357,10 +2568,12 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         args, kwargs = list(entry['call'][0]), dict(entry['call'][1])
         real = entry['call'][2]
         composition = entry['composition']
-        wear = numpy.asarray(kwargs['presentation'].frame())
-        # the wear presentation's own HAD support point (the probe below has
-        # none and keeps the measured feet convention)
-        wear_anchor = kwargs['presentation'].anchor()
+        # the frame and the wear presentation's own HAD support point as
+        # captured AT the recorded call (the probe below has none and keeps
+        # the measured feet convention) - never re-read later from a
+        # presentation that may have advanced since
+        frame, wear_anchor = entry['wear']
+        wear = numpy.asarray(frame)
         kwargs['presentation'] = None
         # The same product composition with a controlled sprite input: a
         # fully transparent sprite gives the background, a 9x9 opaque

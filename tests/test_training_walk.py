@@ -286,6 +286,134 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual((ui.movement.controlled.float_world,
                           ui.movement.current_cell), before)
 
+    def test_discard_cancels_the_executor_route(self):
+        # After discard the command is gone, but the executor must own no
+        # cancelled route either: a plain movement.advance (what the viewer
+        # does with no command) may not continue the old path. Checked at
+        # the first ticks, after the first published step and mid-route,
+        # against the no-command control.
+        control = self._ui()
+        control.toggle_training()
+        control_before = (control.movement.controlled.float_world,
+                          control.movement.current_cell)
+        control.movement.advance(1999)
+        control.movement.advance(2400)
+        self.assertEqual((control.movement.controlled.float_world,
+                          control.movement.current_cell), control_before)
+        for cut in (3, 12, 40):
+            ui = self._ui()
+            ui.state['training_walk'] = True
+            ui.toggle_training()
+            ui._move(*self._screen_of(TARGET), now_ms=1000)
+            for k in range(cut):
+                ui.walk_tick(1016 + 16 * k)
+            m = ui.movement
+            command = ui.state['walk_command']
+            sk = ui.state['skirmish']
+            cast_ap = ui.state['saved_cast'][0][2]
+            round_before = sk.get('round')
+            ui.discard('Save loaded: training discarded')
+            self.assertIsNone(ui.state.get('walk_command'))
+            self.assertFalse(m.moving, cut)
+            self.assertFalse(m.turning, cut)
+            settled = (m.controlled.float_world, m.current_cell, m.heading)
+            self.assertLessEqual(settled[2], 7, cut)  # settled idle heading
+            m.advance(1999)
+            m.advance(2400)
+            self.assertEqual((m.controlled.float_world, m.current_cell),
+                             settled[:2], cut)
+            self.assertEqual(m.heading, settled[2], cut)
+            self.assertEqual(m.combat.ap, cast_ap, cut)
+            self.assertEqual(sk['state']['pools']['hero'][1], cast_ap, cut)
+            self.assertEqual(ui.state['saved_cast'][0][2], cast_ap, cut)
+            self.assertFalse(command.get('finished'), cut)
+            self.assertEqual(sk.get('round'), round_before, cut)
+            self.assertEqual(sk.get('current'), 'hero', cut)
+
+    def test_each_published_step_syncs_saved_cast(self):
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.toggle_training()
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        sk = ui.state['skirmish']
+        rest = tuple(ui.state['saved_cast'][1:])
+        cursor = 1000
+        seen = []
+        while ui.state.get('walk_command') is not None:
+            cursor += 16
+            ui.walk_tick(cursor)
+            ap_exec = ui.movement.combat.ap
+            self.assertEqual(sk['state']['pools']['hero'][1], ap_exec)
+            self.assertEqual(ui.state['saved_cast'][0][2], ap_exec)
+            self.assertEqual(tuple(ui.state['saved_cast'][1:]), rest)
+            if self.label.text and self.label.text.startswith('Walking'):
+                self.assertIn('AP %d' % ap_exec, self.label.text)
+            seen.append(ap_exec)
+        self.assertLess(min(seen), 38)
+        self.assertEqual(ui.state['saved_cast'][0][2], 30)
+
+    def test_the_phase_binds_to_the_walk_start_not_the_turn(self):
+        # Two routes with different turn durations: the first published
+        # walking step is walk_ticks 1 in both, whatever the turn length.
+        firsts = []
+        for target in (TARGET, MIRROR_TARGET):
+            ui = self._ui()
+            ui.state['training_walk'] = True
+            ui.toggle_training()
+            ui._move(*self._screen_of(target), now_ms=1000)
+            command = ui.state['walk_command']
+            cursor = 1000
+            while ui.state.get('walk_command') is not None:
+                cursor += 16
+                ui.walk_tick(cursor)
+                if command['walk_ticks'] >= 1:
+                    break
+            self.assertEqual(command['walk_ticks'], 1)
+            firsts.append(command['ticks'])
+        self.assertNotEqual(firsts[0], firsts[1])
+
+    def test_walk_ticks_count_published_steps_only(self):
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.toggle_training()
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        command = ui.state['walk_command']
+        cursor = 1000
+        while ui.state.get('walk_command') is not None:
+            cursor += 16
+            ui.walk_tick(cursor)
+        steps = [s for s in command['steps'] if s['walk_ticks'] > 0]
+        # one published step at a time, from the walk start, no reset on a
+        # segment change
+        self.assertEqual(steps[0]['walk_ticks'], 1)
+        for before, after in zip(steps, steps[1:]):
+            self.assertLessEqual(after['walk_ticks'] - before['walk_ticks'], 1)
+        self.assertEqual(steps[-1]['walk_ticks'],
+                         max(s['walk_ticks'] for s in steps))
+        # one event per advance call, but not every call publishes a step
+        self.assertGreater(len(steps), steps[-1]['walk_ticks'])
+        self.assertGreater(steps[-1]['ticks'], steps[-1]['walk_ticks'])
+        self.assertGreater(len({s['heading'] for s in steps}), 1)
+        # a big clock jump processes several steps in one advance
+        ui._move(*self._screen_of(MIRROR_TARGET), now_ms=cursor)
+        command = ui.state['walk_command']
+        start = command['walk_ticks']
+        ui.walk_tick(cursor + 900)
+        self.assertGreaterEqual(command['walk_ticks'], start + 3)
+        self.assertGreater(command['ticks'], command['walk_ticks'])
+        # a repeated command restarts the phase at its own walk start
+        while ui.state.get('walk_command') is not None:
+            cursor += 16
+            ui.walk_tick(cursor)
+        ui._move(*self._screen_of(TARGET), now_ms=cursor)
+        command = ui.state['walk_command']
+        for _ in range(200):
+            cursor += 16
+            ui.walk_tick(cursor)
+            if command['walk_ticks'] >= 1:
+                break
+        self.assertEqual(command['walk_ticks'], 1)
+
     def test_two_orders_in_one_turn_match_the_sync_path(self):
         second = (71, 84)
         sync_ui = self._ui()

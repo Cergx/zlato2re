@@ -1359,7 +1359,8 @@ def skirmish_move_begin(sk, target, now_ms, movement=None,
     positions['hero'] = tuple(mv.current_cell)
     return {'finished': False, 'events': [], 'mv': mv, 'combat': combat,
             'record': record, 'steps': [],
-            'ticks': 0, 'start_ticks': mv.processed_ticks}
+            'ticks': 0, 'walk_ticks': 0, 'start_ticks': mv.processed_ticks,
+            'start_steps': mv.published_steps}
 
 
 def skirmish_move_advance(sk, command, now_ms) -> list:
@@ -1371,7 +1372,7 @@ def skirmish_move_advance(sk, command, now_ms) -> list:
     left the command finishes exactly once and its events are returned;
     while it runs the step event is returned instead.
     """
-    if command.get('finished'):
+    if command.get('finished') or command.get('cancelled'):
         return []
     mv = command['mv']
     if not mv.moving and not mv.turning:
@@ -1381,6 +1382,9 @@ def skirmish_move_advance(sk, command, now_ms) -> list:
     # jump may process several ticks, a turn tick counts too, and the
     # presentation phase reads exactly this number.
     command['ticks'] = mv.processed_ticks - command['start_ticks']
+    # Walking steps published so far, separate from ALL processed ticks:
+    # the phase counter never counts turn ticks or the turning-clear tick.
+    command['walk_ticks'] = mv.published_steps - command['start_steps']
     st = sk['state']
     combat = command['combat']
     st.setdefault('positions', {})['hero'] = tuple(mv.current_cell)
@@ -1389,6 +1393,7 @@ def skirmish_move_advance(sk, command, now_ms) -> list:
             'float': tuple(mv.controlled.float_world),
             'heading': mv.heading, 'ap': combat.ap,
             'acc': combat.accumulator, 'ticks': command['ticks'],
+            'walk_ticks': command['walk_ticks'],
             'moving': mv.moving, 'turning': mv.turning}
     if command.get('record'):
         command['steps'].append(step)

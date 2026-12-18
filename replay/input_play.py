@@ -3375,7 +3375,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             training_walk_phase.activate(
                 state.get('saved_save_sha256'), state.get('saved_worn'),
                 movement.heading)
-            training_walk_phase.update(walk.get('ticks'), True,
+            training_walk_phase.update(walk.get('walk_ticks'), True,
                                        movement.heading)
             if training_walk_phase.frame() is not None:
                 state['training_wear_detail'] = training_walk_phase.detail
