@@ -2227,6 +2227,95 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertGreaterEqual(len(record['samples']), 3)
         self.assertIsNotNone(record['first_step_ms'])
 
+    def test_npc_attacks_are_staged_in_the_hidden_window(self):
+        # Real Tk through main: with --training-npc-attacks the NPC turn is
+        # shown stage by stage (decision, first result, second result,
+        # control returned) on the existing label, each stage held.
+        record = {}
+
+        def driver(ctx):
+            import time
+            import tkinter.font
+            root = ctx['root']
+            errors = ctx['errors']
+            training, end, _attack, ground = ctx['find'](root)
+            training.invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+
+            def pump(wait=0.002):
+                deadline = time.perf_counter() + wait
+                while time.perf_counter() < deadline:
+                    root.update()
+                root.update()
+                if errors:
+                    raise AssertionError('Tk callback error: %r'
+                                         % (errors[0],))
+
+            view = widget_map_view(root, ui, ground)
+            point = view.world_to_widget((834, 778))
+            ctx['click'](ground, int(round(point[0])), int(round(point[1])))
+            for _ in range(900):
+                pump()
+                if ui.state.get('walk_command') is None:
+                    break
+            end.invoke()
+            font = tkinter.font.Font(font=ui.label.cget('font'))
+            lines = []
+            photos = set()
+            began = time.monotonic()
+            for _ in range(4000):
+                pump()
+                label = str(ui.label.cget('text'))
+                if label and (not lines or lines[-1]['text'] != label):
+                    lines.append({
+                        't_ms': round((time.monotonic() - began) * 1000),
+                        'width': ui.label.winfo_reqwidth(),
+                        'text_px': font.measure(label),
+                        'text': label})
+                image = ground.cget('image')
+                if image:
+                    photos.add(str(image))
+                if ui.state.get('npc_turn') is None and lines:
+                    break
+            sk = ui.state['skirmish']
+            record.update({
+                'lines': lines, 'photos': sorted(photos),
+                'hero_life': sk['state']['life']['hero'],
+                'hero_ap': sk['state']['pools']['hero'][1],
+                'ilon_ap': sk['state']['pools']['ilon'][1],
+                'round': sk['round'], 'errors': list(errors)})
+
+        self._hidden_run(1280, 720, driver,
+                         ['--training-wear', '--training-walk',
+                          '--training-npc-walk', '--training-npc-attacks'])
+        lines = record['lines']
+        text = [line['text'] for line in lines]
+        joined = ' | '.join(text)
+        self.assertEqual(record['errors'], [])
+        self.assertTrue(any('decide' in t for t in text), joined)
+        hits = [line for line in lines if ' hit ' in line['text']]
+        self.assertEqual(len(hits), 2, joined)
+        self.assertIn('hit 24', hits[0]['text'])
+        self.assertIn('LIFE 56', hits[0]['text'])
+        self.assertIn('hit 21', hits[1]['text'])
+        self.assertIn('LIFE 35', hits[1]['text'])
+        self.assertTrue(any('control returned' in t for t in text), joined)
+        # each stage is held for at least its own read interval
+        before = [line for line in lines
+                  if 'decide' in line['text'] and line['t_ms'] <= hits[0]['t_ms']]
+        self.assertGreaterEqual(hits[0]['t_ms'] - before[-1]['t_ms'], 350)
+        # the compact line fits the widget it is shown in
+        for line in lines:
+            self.assertGreaterEqual(line['width'], line['text_px'], line)
+        self.assertEqual((record['hero_life'], record['ilon_ap'],
+                          record['round']), (35, 0, 2))
+        import json
+        out = self.ARTIFACTS / 'npc-attacks'
+        out.mkdir(parents=True, exist_ok=True)
+        (out / 'stages.json').write_text(
+            json.dumps(record, indent=1, ensure_ascii=False), encoding='utf-8')
+
     def test_npc_approach_visibility_in_the_installed_image(self):
         # Real Tk through main: after End turn only the registered scheduler
         # callbacks advance the NPC turn. Visibility is decided on ONE fixed

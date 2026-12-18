@@ -1269,7 +1269,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
          resume_checkpoint_payload=None,
          native_snapshot_id=None, sdb_pak_path=None, explicit_save=None,
          training_wear=False, training_walk=False,
-         training_npc_walk=False):
+         training_npc_walk=False, training_npc_attacks=False):
     """Open the viewer; only the proven CScript slice is executable."""
     import tkinter
     from PIL import Image, ImageDraw, ImageTk
@@ -1672,6 +1672,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'scene_changed': False, 'travel_status': None,
         'training_walk': bool(training_walk), 'walk_command': None,
         'training_npc_walk': bool(training_npc_walk), 'npc_turn': None,
+        'training_npc_attacks': bool(training_npc_attacks),
+        'npc_attack_line': None,
         'inventory_visible': False, 'inventory_panel': None,
         'inventory_items_pak': None,
         'inventory_inspection_binding': None,
@@ -13102,6 +13104,11 @@ def main(argv=None):
         help='PORT_ONLY training: step the End turn NPC approach visibly '
              '(requires --play rl_5 --training-wear --training-walk)')
     parser.add_argument(
+        '--training-npc-attacks', action='store_true',
+        help='PORT_ONLY training: pace the NPC turn stage by stage - the '
+             'attack decision, each attack result, then control returned '
+             '(requires --training-npc-walk)')
+    parser.add_argument(
         '--save-file',
         help='load ONE exact save file read-only into the viewer state '
              '(no slot is browsed, overwritten or substituted; the same '
@@ -13143,6 +13150,8 @@ def main(argv=None):
     if args.training_npc_walk and not (args.play
                                       and level.lower() == 'rl_5'):
         parser.error('--training-npc-walk requires --play rl_5')
+    if args.training_npc_attacks and not args.training_npc_walk:
+        parser.error('--training-npc-attacks requires --training-npc-walk')
     explicit_save = None
     if args.save_file is not None:
         if not args.play:
@@ -13242,7 +13251,8 @@ def main(argv=None):
                  explicit_save=explicit_save,
                  training_wear=args.training_wear,
                  training_walk=args.training_walk,
-                 training_npc_walk=args.training_npc_walk)
+                 training_npc_walk=args.training_npc_walk,
+                 training_npc_attacks=args.training_npc_attacks)
         else:
             sdb = Pak(os.path.join(data, 'sdb.pak'))
             pages = _observed_kotar_pages(levels, sdb, level)
@@ -13257,7 +13267,8 @@ def main(argv=None):
                  explicit_save=explicit_save,
                  training_wear=args.training_wear,
                  training_walk=args.training_walk,
-                 training_npc_walk=args.training_npc_walk)
+                 training_npc_walk=args.training_npc_walk,
+                 training_npc_attacks=args.training_npc_attacks)
     elif args.smoke:
         pages = _observed_kotar_pages(
             levels, Pak(os.path.join(data, 'sdb.pak')), level)

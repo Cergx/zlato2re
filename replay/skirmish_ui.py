@@ -64,6 +64,13 @@ def _restore_training_snapshot(state, movement, snap):
             setattr(movement.combat, name, value)
 
 
+# PORT_ONLY display intervals of the stepped NPC attack presentation,
+# in the caller's monotonic milliseconds. They pace the READOUT only: the
+# walker clock and its 53/54/636/637 ms boundaries are untouched.
+NPC_ATTACK_DECISION_MS = 400
+NPC_ATTACK_RESULT_MS = 800
+
+
 class SkirmishUI:
     """Own the displayed skirmish, its training mode and its readout."""
 
@@ -422,6 +429,50 @@ class SkirmishUI:
             return
         self.finish(sk, skirmish_end_turn(sk))
 
+    def _attack_stage_line(self, sk, payload, stage, packet=None):
+        """Compact visible line: participant, target, outcome, LIFE, AP.
+
+        PORT_ONLY training presentation; it reads the live model at the
+        moment of the stage and changes no state.
+        """
+        st = sk['state']
+        turn = self.state.get('npc_turn') or {}
+        src = (payload.get('src') or turn.get('actor') or '?')
+        tgt = payload.get('tgt') or turn.get('target') or '?'
+        if payload.get('tgt'):
+            turn['target'] = payload['tgt']
+        src_ap = (st.get('pools') or {}).get(src, [None, None])[1]
+        tgt_life = (st.get('life') or {}).get(tgt)
+        tgt_ap = (st.get('pools') or {}).get(tgt, [None, None])[1]
+        head = '%s -> %s: ' % (str(src).capitalize(), str(tgt).capitalize())
+        if stage == 'decision':
+            outcome = payload.get('outcome') or 'decision'
+            if payload.get('approach'):
+                outcome += ' (approach)'
+            line = head + 'decide %s' % outcome
+        elif stage == 'approach':
+            line = head + 'approach %s' % (payload.get('stopped')
+                                          or payload.get('move') or '')
+        else:
+            if any(e.get('death') for e in (packet or [payload])):
+                who = [e['death'] for e in (packet or [payload])
+                       if e.get('death')][0]
+                line = head + '%s DOWN' % str(who).capitalize()
+            elif payload.get('refused'):
+                line = head + 'refused %s' % payload['refused']
+            elif payload.get('hit'):
+                line = head + 'hit %s' % payload.get('dmg')
+            else:
+                line = head + 'miss'
+        line += ' (AP %s)' % (str(src_ap) if src_ap is not None else '?')
+        if tgt_life is not None:
+            line += ' | %s LIFE %s' % (str(tgt).capitalize(), tgt_life)
+        if tgt_ap is not None:
+            line += ' AP %s' % tgt_ap
+        self.state['npc_attack_line'] = line
+        self._show(line)
+        return line
+
     def npc_turn_tick(self, now_ms=None):
         """Advance the stepped NPC turn by at most one executed step.
 
@@ -441,7 +492,9 @@ class SkirmishUI:
             self._cancel_npc_turn()
             return False
         from combat_sim import battle_over
-        if battle_over(sk['state']):
+        attacks = bool(self.state.get('training_npc_attacks'))
+        if battle_over(sk['state']) and not (attacks
+                                            and turn.get('finish_pending')):
             alive = sk['state']['alive']
             self._abort_npc_turn(
                 'Training skirmish over: %s down (hero LIFE %d, Ilon LIFE '
@@ -452,12 +505,29 @@ class SkirmishUI:
         if now_ms is None:
             now_ms = int(time.monotonic() * 1000)
         turn['now'] = now_ms
+        if attacks and turn.get('due') is not None:
+            if now_ms < turn['due']:
+                # The stage is on display: a repeated refresh changes
+                # nothing, and the generator is not pulled ahead.
+                return False
+            turn['due'] = None
         while True:
             try:
-                kind, payload = next(turn['run'])
+                if attacks and turn.get('pending') is not None:
+                    kind, payload = turn['pending']
+                    turn['pending'] = None
+                else:
+                    kind, payload = next(turn['run'])
             except StopIteration:
                 self.state['npc_turn'] = None
                 self.finish(sk, turn['events'])
+                if attacks:
+                    # shown AFTER the finish line so the return of control
+                    # stays the visible main line
+                    line = ('control returned to %s'
+                            % str(sk.get('current', 'hero')).capitalize())
+                    self.state['npc_attack_line'] = line
+                    self._show(line)
                 return False
             if kind == 'wait':
                 return False
@@ -469,8 +539,42 @@ class SkirmishUI:
                     # The arrival frame is its own tick: the following
                     # decision and the first attack wait for the next one,
                     # so a cancellation here can still stop them.
+                    if attacks:
+                        self._attack_stage_line(sk, payload, 'approach')
                     return True
-                continue
+                if not attacks:
+                    continue
+                if (payload.get('via') in ('mean', 'chain')
+                        or 'death' in payload):
+                    # ONE step_attack packet: a hit and its death event
+                    # are drained together, never split by the next tick's
+                    # battle-over check.
+                    packet = [payload]
+                    while True:
+                        try:
+                            kind2, payload2 = next(turn['run'])
+                        except StopIteration:
+                            break
+                        if kind2 == 'event' and (
+                                payload2.get('via') in ('mean', 'chain')
+                                or 'death' in payload2):
+                            turn['events'].append(payload2)
+                            packet.append(payload2)
+                            continue
+                        turn['pending'] = (kind2, payload2)
+                        break
+                    self._attack_stage_line(sk, packet[-1], 'result',
+                                            packet)
+                    if battle_over(sk['state']):
+                        # The killing packet is complete and its result is
+                        # shown before the run is finished - exactly once,
+                        # never split by the next tick's battle-over check.
+                        turn['finish_pending'] = True
+                    turn['due'] = now_ms + NPC_ATTACK_RESULT_MS
+                    return True
+                self._attack_stage_line(sk, payload, 'decision')
+                turn['due'] = now_ms + NPC_ATTACK_DECISION_MS
+                return True
             # One executed step: the model already published it.
             turn['actor'] = payload.get('actor') or turn.get('actor')
             self._show('NPC %s walking: %s AP %s' % (

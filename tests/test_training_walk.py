@@ -670,6 +670,97 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual(sk['state']['life']['hero'], 80)
         self.assertEqual(sk['state']['pools']['ilon'][1], 20)
 
+    def _run_turn(self, attacks, base=5000, life=None):
+        """Tick one NPC turn to its end; (ui, sk, turn, staged lines)."""
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = attacks
+        if life is not None:
+            sk['state']['life']['hero'] = life
+        turn = ui.state['npc_turn']
+        lines = []
+        for d in range(0, 6000):
+            ui.npc_turn_tick(base + d)
+            line = ui.state.get('npc_attack_line') or ''
+            if line and (not lines or lines[-1][1] != line):
+                lines.append((d, line))
+            if ui.state.get('npc_turn') is not turn:
+                break
+        return ui, sk, turn, lines
+
+    def test_npc_attacks_are_staged_for_display(self):
+        ui, sk, turn, lines = self._run_turn(True)
+        text = [line for _d, line in lines]
+        joined = ' | '.join(text)
+        # the decision, both executed attacks and the return are separate
+        # visible stages, each with the live AP/LIFE
+        self.assertTrue(any('decide' in t for t in text), joined)
+        hits = [t for t in text if ' hit ' in t]
+        self.assertEqual(len(hits), 2, joined)
+        self.assertIn('hit 24', hits[0])
+        self.assertIn('LIFE 56', hits[0])
+        self.assertIn('AP 9', hits[0])
+        self.assertIn('hit 21', hits[1])
+        self.assertIn('LIFE 35', hits[1])
+        self.assertIn('AP 1', hits[1])
+        self.assertIn('control returned', text[-1])
+        # the stages are held: a repeated tick at the same time changes
+        # nothing and does not pull the generator ahead
+        ui2, sk2 = self._walk_and_end_turn()
+        ui2.state['training_npc_attacks'] = True
+        for d in range(0, 640):
+            ui2.npc_turn_tick(5000 + d)
+        first = ui2.state.get('npc_attack_line')
+        before = (sk2['state']['life']['hero'],
+                  sk2['state']['pools']['ilon'][1])
+        ui2.npc_turn_tick(5000 + 639)
+        self.assertEqual(ui2.state.get('npc_attack_line'), first)
+        self.assertEqual((sk2['state']['life']['hero'],
+                          sk2['state']['pools']['ilon'][1]), before)
+
+    def test_npc_attacks_match_the_baseline_model(self):
+        _ui_a, sk_a, turn_a, _ = self._run_turn(False)
+        _ui_b, sk_b, turn_b, _ = self._run_turn(True)
+        # the same generator, the same journal and the same model: the
+        # staging only paces the readout
+        self.assertEqual(turn_a['events'], turn_b['events'])
+        self.assertEqual(sk_a['state']['life'], sk_b['state']['life'])
+        self.assertEqual(sk_a['state']['pools'], sk_b['state']['pools'])
+        self.assertEqual(sk_a['state']['positions'],
+                         sk_b['state']['positions'])
+        self.assertEqual(sk_a['state']['ammo'], sk_b['state']['ammo'])
+        self.assertEqual(sk_a['round'], sk_b['round'])
+        self.assertEqual(sk_a['rng'].getstate(), sk_b['rng'].getstate())
+        self.assertEqual(sk_a['arm_rng'].getstate(),
+                         sk_b['arm_rng'].getstate())
+
+    def test_killing_packet_is_not_split(self):
+        # the hero's LIFE is below the first hit: the packet carries the
+        # hit AND the death, and must end the turn exactly once
+        ui, sk, turn, lines = self._run_turn(True, life=10)
+        deaths = [e for e in turn['events'] if e.get('death')]
+        self.assertEqual(len(deaths), 1)
+        self.assertEqual(sk['state']['life']['hero'], 0)
+        self.assertIsNone(ui.state.get('npc_turn'))
+        self.assertTrue(any('DOWN' in t for _d, t in lines), lines)
+        self.assertIn('control returned', lines[-1][1])
+
+    def test_cancel_after_the_first_damage_stops_the_second_attack(self):
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = True
+        turn = ui.state['npc_turn']
+        base = 5000
+        for d in range(0, 6000):
+            ui.npc_turn_tick(base + d)
+            if sk['state']['life']['hero'] < 80:
+                break
+        self.assertEqual(sk['state']['life']['hero'], 56)  # one hit only
+        ui._cancel_npc_turn()
+        for d in range(d, d + 3000):
+            ui.npc_turn_tick(base + d)
+        self.assertEqual(sk['state']['life']['hero'], 56)
+        hits = [e for e in turn['events'] if e.get('via') in ('mean', 'chain')]
+        self.assertEqual(len(hits), 1)
+
     def test_the_approach_sequence_is_clock_base_invariant(self):
         # The stepped approach works in a LOCAL clock: phase + (clock - start).
         # Changing the base of the caller's clock must change nothing - the
