@@ -1,0 +1,36 @@
+{
+  "title": "Resource-manifest deltas for one worn item changed inside one profile",
+  "date": "2026-12-18",
+  "iteration": "Iteration2693",
+  "state_integrity": {"recorded_at_iteration": 2693},
+  "queue_card": "N16a",
+  "base_commit": "ccc9ee8497",
+  "sources": [
+    "tests/fixtures/skirmish/rl5-viewer-slot1.sav (read-only)",
+    "replay/save_editor.py NativeSave (move_item, life) and rebuild()",
+    "replay/wear_resource.py contract (N10), replay/wear_slots.py, item_labels, wear.pak index"
+  ],
+  "manifest": "worn group -> sorted wear.pak directories, one entry per resolved worn group",
+  "base_manifest": {
+    "Diadem_goluboy": "7 helmet pairs (all profiles)",
+    "Arbalet_platina": "xbows_guns/weapon",
+    "Dospeh_serebro": "7 armor pairs",
+    "Ponogi_platina": "7 elbarms pairs"
+  },
+  "controls": {
+    "no_change": "two independent NativeSave rebuilds without edits: manifest delta empty both times",
+    "unrelated_edit": "LIFE set to its current value then rebuilt: manifest delta empty",
+    "confidence": "DIRECT"
+  },
+  "one_item_delta": {
+    "fact": "moving the worn helmet (uid 265, worn index 0, group Diadem_goluboy) to the backpack with move_item(2, 0, 265): the manifest loses exactly one entry and nothing else changes.",
+    "confidence": "DIRECT"
+  },
+  "separate_profile_check": {
+    "fact": "slot1 (crossbow worn) vs slot4 (bow worn): the weapon entry changes from Arbalet_platina/xbows_guns to Bow_derevo/bows, but the other entries differ too because the two heroes wear different items - this is NOT a controlled one-item comparison and does not test a profile change of the same item.",
+    "confidence": "LIMITED (cross-save, not controlled)",
+    "limit": "a same-save profile change needs a save with a bow in the backpack; none in the corpus"
+  },
+  "conclusion": "within one profile, exactly one worn item changed -> exactly one manifest entry changed (stop condition not triggered: never more than one layer).",
+  "open": {"same_item_profile_change": "needs a save holding a spare weapon of another class"}
+}
