@@ -1,0 +1,29 @@
+{
+  "title": "Door graphics do not follow the passage state in the packaged data; the masks are measured",
+  "date": "2026-12-18",
+  "iteration": "Iteration2701",
+  "state_integrity": {"recorded_at_iteration": 2701},
+  "queue_card": "N19",
+  "base_commit": "66026d2d22",
+  "sources": [
+    "levels.pak l1_3 members (read-only): l1_3.lvl BLK_DOOR/BLK_SDSC, bitmaps/static/static_0..4.csx, data/animated/l1_3.lao",
+    "replay/door_layer.py (DoorLayer, SEF door states), replay/door_triggers.py, replay/tile_grid.py"
+  ],
+  "door_records": {
+    "fact": "l1_3 has 5 doors; each door record carries key, open/close TDSC trigger, CG group, parameter-1 group and a static name (L1_3_static_0..4). BLK_SDSC binds each static name to an id and a position (static_3 at (2987,918), near door_sklad).",
+    "confidence": "DIRECT"
+  },
+  "door_graphics": {
+    "fact": "each static index has exactly one graphic: levels\\pack\\l1_3\\bitmaps\\static\\static_N.csx (sizes 134x171, 144x164, 135x152, 145x155, 124x139). There are no open/closed variants and the l1_3 animated data l1_3.lao is empty (0 bytes).",
+    "confidence": "DIRECT"
+  },
+  "state_masks": {
+    "fact": "DoorLayer on l1_3 (SEF: door_mainkelya is_opened 1, door_sklad 0): door_sklad 8 CG cells, 1 statically blocked, closed blocks 8/8 (0x100 and 0x1000), open 0/8; door_mainkelya 8 cells, 2 static, closed 8/8, open 0/8 (the open clear removes the 2 static cells too); door_kelya1 7 cells, 0 static, closed 7/7, open 0/7.",
+    "confidence": "STRUCTURAL (the model encodes the native setter semantics; open mainkelya 0/2 agrees with the retained live observation)"
+  },
+  "answer": {
+    "fact": "no door graphic is bound to the open/closed state: one static sprite per door exists and the animation data is empty; the state drives only the collision layer. The frame-to-state binding is a DOCUMENTED GAP.",
+    "confidence": "the absence: LIMITED NEGATIVE (one level, index and .lao checked); the mask sizes: STRUCTURAL"
+  },
+  "live_later": "final confirmation of what the native draws for an open vs closed door (LIVE_LATER, not needed for this card)"
+}
