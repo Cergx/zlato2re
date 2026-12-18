@@ -1,0 +1,19 @@
+{
+  "title": "Order-sensitivity of overlaps and the mixed-column control",
+  "date": "2026-12-18",
+  "iteration": "Iteration2700",
+  "state_integrity": {"recorded_at_iteration": 2700},
+  "queue_card": "N03/N04 informative controls (review-RE-C596-r1 follow-up)",
+  "base_commit": "377cf787e8",
+  "sources": ["wear.pak xbows_guns base body and worn groups (tb_stay), run_shield.seq of all profiles, shield IAD members"],
+  "pixel_reversal": {
+    "fact": "at EVERY overlapping pixel of EVERY layer pair the two layers' RGBA colours differ (0 equal-colour overlaps). Reversing the draw order therefore changes exactly the overlapping pixels: armor/elbarms 599 (equal SEQ 2/2), weapon/armor 1701, weapon/elbarms 672, weapon/helmet 6; against the base: elbarms 27480, armor 27324, weapon 2345, helmet 1373.",
+    "confidence": "STRUCTURAL (one profile, tb_stay)"
+  },
+  "mixed_column_control": {
+    "fact": "run_shield.seq (12 columns x 9 rows) is the only within-row varying file. In noweapon_thrw and onehand_wpn the shield run IAD record matches (12 x 9) and every cell is content (no sentinel), while 720 of 3240 column pairs in those rows have different SEQ values: the within-row variation is NOT an emptiness marker. In the other 5 profiles there is no shield IAD member to join at all (e.g. xbows_guns has 0 shield .iad), so the control is uninformative there - a named absence, not a negative.",
+    "confidence": "STRUCTURAL for the 2 matching profiles; NAMED ABSENCE for the 5"
+  },
+  "limits": "the pixel reversal shows the order matters visually; it does not identify the game's ordering rule. The mixed columns remain unexplained by geometry.",
+  "open": {"draw_order_rule": "needs a composed native frame"}
+}
