@@ -1,0 +1,25 @@
+{
+  "title": "Direction rows are separate drawings, not mirrored rows",
+  "date": "2026-12-18",
+  "iteration": "Iteration2694",
+  "state_integrity": {"recorded_at_iteration": 2694},
+  "queue_card": "N13 (geometry data part; reading part COND)",
+  "base_commit": "173c3ae9ac",
+  "sources": [
+    "wear.pak IAD records of diadem_goluboy, dospeh_serebro, ponogi_platina, arbalet_platina across the 7 profiles",
+    "replay/wear_formats.py (parse_iad, iad_blocks, signed_rect)"
+  ],
+  "mirror_test": {
+    "fact": "for every (record, row) pair (1335 rows) the row's rect table was mirrored (half-open: x1,x2 -> frame_w-x2, frame_w-x1; also the inclusive variant) and compared with every other row of the same table: 0 exact matches under both conventions.",
+    "confidence": "STRUCTURAL"
+  },
+  "closest_partner": {
+    "fact": "the minimal L1 distance to a mirrored partner row is large: only 29 rows are below 90 and the smallest observed distance is 28 coordinate units across the whole table.",
+    "confidence": "STRUCTURAL"
+  },
+  "conclusion": {
+    "fact": "rows are independent drawings per direction, not generated mirrors of one another; the mirror hypothesis is refuted at the bbox-table level. Whether any row is reused at draw time remains unproven (no consumer).",
+    "confidence": "the refutation: STRUCTURAL; the reading: COND"
+  },
+  "open": {"consumer": "how the direction selects a row at draw time (COND, N01 boundary)"}
+}
