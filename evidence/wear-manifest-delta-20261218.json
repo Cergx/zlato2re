@@ -19,7 +19,7 @@
   },
   "controls": {
     "no_change": "two independent NativeSave rebuilds without edits: manifest delta empty both times",
-    "unrelated_edit": "LIFE set to its current value then rebuilt: manifest delta empty",
+    "unrelated_edit": "CORRECTED by review-RE-C595: setting LIFE to its current value is a no-op, not an unrelated edit; it shows only that a no-op write leaves the manifest empty. A real unrelated edit was not run.",
     "confidence": "DIRECT"
   },
   "one_item_delta": {

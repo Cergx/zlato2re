@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C595-to-RE-C596",
+  "decision": "close_partial",
+  "closed_cycle": "RE-C595",
+  "next_cycle": "RE-C596",
+  "review_path": "reviews/review-RE-C595.md",
+  "review_sha256": "0408e775163bf45b4efcb1188272d5167c3fdddc85488ee71bb30a205e719614",
+  "next_plan_sha256": "cedabeeb2da440205b0ef0bf31783b96f76c011c576cba642dcb5be0a6fbf4aa",
+  "global_plan_sha256": "2e656066b89ad0bb71da51bd532a44467eb758340a988a78367e33e122004da6",
+  "user_actions_sha256": "09ac2a89336f7bf7d464deaef649132c799f661c3d817e50863fa3ab3bed906f",
+  "reports_sha256": "191adf8fc499eff4842aaa5bae5872388c48b0a303d7b605049cdac0c8e81a9b",
+  "closure_path": "reviews/archive/RE-C595/closure.json",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C595/task-plan-r2.md","sha256":"efa761e6e46a6eee433dc23fbfbfdbfec7e60b9c7348b6ea0fd721f389191895"},
+    {"kind":"reports","path":"reviews/archive/RE-C595/iteration-reports.md","sha256":"74019c9bff552899d371a4f29199e06530672590b0399b6ecc964b70ca41e8a7"},
+    {"kind":"closure","path":"reviews/archive/RE-C595/closure.json","sha256":"26b276255ad31919724c3bcb3f6b4653a42fe2cdc929198b12b8aea65307f713"}
+  ],
+  "reporter_required": true,
+  "reporter_evidence": [
+    "reviews/review-RE-C595-r1.md",
+    "evidence/wear-resource-contract-20261218.json",
+    "evidence/wear-seq-values-20261218.json",
+    "evidence/wear-profile-boundaries-20261218.json",
+    "evidence/wear-manifest-delta-20261218.json",
+    "evidence/wear-row-mirror-20261218.json"
+  ],
+  "deadline_utc": "2026-12-18T13:58:01Z",
+  "recommended_state_alignment": "Keep Iteration 2694. RE-C595 closed partial at ten. Sole NEXT RE-C596 r1/G6 offline night queue, both baselines 2694, N=5, 2695-2699 at most after activation and C595 reporting. N07, N14, N03/N04 data only; conditional consumer gates, N17 blocked, N18-N21 reserve. Apply review corrections. No new clock, sessions or launches."
+}

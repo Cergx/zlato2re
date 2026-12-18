@@ -1,3 +1,38 @@
+# 2026-12-18 — RE-C595 partial at ten starts; RE-C596 frame decisions
+
+RE-C595 G6 sought reproducible hero appearance from a save through the
+actual movement frame. Baseline 2684, r1 2685–2689, r2 2690–2694 after
+[interval review](../reviews/review-RE-C595-r1.md) extended the budget.
+Ten completed card reports, no failed, interrupted or unfinished starts.
+[Final review and corrections](../reviews/review-RE-C595.md) ·
+[final plan](../reviews/archive/RE-C595/task-plan-r2.md) ·
+[reports](../reviews/archive/RE-C595/iteration-reports.md) ·
+[closure](../reviews/archive/RE-C595/closure.json).
+
+N01 separated the HAD trailer from the SEQ writer. N09 left the selector
+unresolved. N05 showed a one-pixel staff overrun; N06.1 related sentinels
+to transparency in the affected records. N08 established cell dimensions
+and varying visible margins, not native foot registration. N10 replaced
+the false 0/88 with 131/131 normalized group presence. Four slot1 worn
+records mapped and six refused by name. N02 measured SEQ distributions,
+not byte semantics. N11 yielded two candidate weapon profiles, not a
+runtime selector. N16a recorded one manifest entry lost on removing the
+diadem; LIFE written unchanged is not an unrelated change and different
+saves do not isolate a profile switch. N13 found no exact reflected bbox
+row in the reported comparison, not proof of distinct drawings.
+
+No new playable behavior, captured acceptance or PORT_ONLY Viewer change.
+The reader, tie and body order, origin, composition, pixel deltas and
+final save-switch behavior remain open. No measured optimization. No game
+sessions or launches. One closed-cycle report due after activation.
+
+RE-C596 r1/G6 selects the independent frame-input question: seven HAD
+trailers and sheet geometry, timing provenance, then overlap and indexing
+controls, not another save census. N07 → N14 → N03/N04 data; conditional
+consumers only on positive evidence, N17 blocked, N18–N21 reserve. Both
+baselines 2694, N=5, hard maximum ten. Same offline night queue and single
+04:58:01–13:58:01 UTC window, earlier STOP or exhaustion. No extension.
+
 # 2026-12-18 — RE-C594 superseded before iteration; RE-C595 offline night queue
 
 RE-C594 r1/G3 was the administrative pause following C593. Both baselines

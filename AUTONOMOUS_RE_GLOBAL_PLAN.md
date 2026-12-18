@@ -1,31 +1,28 @@
-# Autonomous RE global plan — 2026-12-18 · Iteration 2689
+# Autonomous RE global plan — 2026-12-18 · Iteration 2694
 
-**RE-C594 r1/G3 superseded before iteration.** Administrative pause only:
-zero starts, sessions, launches, carry-over or result. No reporter. C593's
-partial result stands. [Review](reviews/review-RE-C594.md).
+**RE-C595 r2/G6 closed partial** at ten starts. [Review](reviews/review-RE-C595.md).
+A worn UID now resolves to candidate resource directories or a named refusal.
+The normalized join covers all 131 groups. One diadem removal changed one
+manifest entry. No active-profile selection, proven composite, Viewer save
+switch or new gameplay. Keep the existing hero.
 
 ## Current strategy
 
-**RE-C595 r2/G6 — reproducible hero appearance from a save and reliable
-scene participants.** [Interval review](reviews/review-RE-C595-r1.md):
-five completed research cards, no new gameplay. Worn crossbow art is present
-despite N09's failed directory join. The native active-profile selector and
-SEQ reader are still unknown. Frame dimensions and visible margins do not
-establish native placement or drawing order.
+**RE-C596 r1/G6 — frame geometry, timing and overlap decisions.** Identify
+what the packaged data determine and where the actual movement or rendering
+consumer is required. Compare the seven HAD files (N07), trace timing to
+its producer (N14), then isolate pixel-changing ties and row/column
+differences (N03/N04 data only). A collision can discriminate orders, not
+choose one. Negative predecessors do not admit downstream work. Keep
+N12/N15 conditional, N16b behind N15 and N17 blocked. Use independent scene
+controls N18–N21 only when primary work is unavailable. Measure any extra
+render cost before adoption; no measured reason for an optimization cycle.
 
-Follow the [night queue](docs/NIGHT_QUEUE_2026-12-18.md): test the G3 worn
-owner → candidate resource contract first, with explicit missing-field and
-unknown-group refusals. Distinguish resource changes from G6 final-frame
-changes. Use independent SEQ, geometry and timing work while consumer
-dependencies are unresolved. Keep the existing hero until composition and
-save variants are proven. Reserve N18–N21 for blocked primary branches.
-Measure added rendering cost before adoption; no optimization project.
-
-Cycle baseline 2684; preserve 2685–2689. Review baseline 2689, N=5, review
-by 2694 at ten total starts. One offline window from 04:58:01 to 13:58:01 UTC
-on 2026-12-18, ending sooner on STOP or exhaustion. No clock reset across
-reviews or transitions. Zero game sessions and launches; no live, desktop,
-external or legacy work.
+[Night queue](docs/NIGHT_QUEUE_2026-12-18.md), both baselines 2694, N=5,
+review by 2699, hard maximum ten starts. Same offline window 04:58:01 to
+13:58:01 UTC on 2026-12-18, ending sooner on STOP or exhaustion. No clock
+reset across reviews or transitions. Zero game sessions and launches; no
+live, desktop, external, legacy or off-queue work; no push.
 
 ## System and blocker ledger — all milestones PARTIAL
 
@@ -33,7 +30,7 @@ external or legacy work.
 | --- | --- | --- |
 | G1 Dialogue and effects | Bounded Kotar and Commander closes, re-entry and reward conservation in the port | General authored effects, owner and Journal continuity across play |
 | G2 Start, movement and interaction | Finite calculated movement, actor approaches and dialogue; native observations are separate | Integrated fresh start, occupancy, actor interaction and native comparison |
-| G3 Inventory, equipment and trade | Journey ownership/detail, bounded transactions and saved worn records | Full equip/use/transfer and persistence; worn set → active wear profile unproved |
+| G3 Inventory, equipment and trade | Journey ownership/detail, bounded transactions, saved worn records and candidate wear directory lookup | Full equip/use/transfer and persistence; worn set → active wear profile unproved |
 | G4 Travel, combat, quests and ending | Finite travel and quest handoffs, bounded combat calculations and retained native observations | Connected playable progression and ending; RL_24/P55/Diary and C593 retaliation route parked |
 | G5 Save and load | Finite PORT_ONLY checkpoints, held refusal/retry and fresh readers for specific states | General world, actor, owner, script, quest and date restoration without loss or duplicate effects |
 | G6 Presentation and fidelity | Resource-backed movement frames, resolved participant bodies and diagnostic markers; bounded UI and audio | Wear draw order, anchor and save changes in the final frame; participant ordering, occlusion and native comparison |

@@ -12,7 +12,7 @@
     "confidence": "DIRECT"
   },
   "value_zero": {
-    "fact": "value 0 occurs only in shield files (1674 cells) and never on an IAD sentinel cell (5880 content cells checked: 0 sentinel); 8 shield files are entirely 0 (e.g. bows die_shield), so an all-zero file exists and is always a shield file.",
+    "fact": "value 0 occurs only in shield files (1660 cells; corrected from 1674, which had wrongly added the 14 ones) and never on an IAD sentinel cell (5880 content cells checked: 0 sentinel); 8 shield files are entirely 0 (e.g. bows die_shield), so an all-zero file exists and is always a shield file.",
     "confidence": "STRUCTURAL",
     "reading": "0 is not a per-cell hide flag (cells with 0 have pixels); an all-zero file may still mean 'not drawn' for that action - not established"
   },

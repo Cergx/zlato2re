@@ -18,8 +18,8 @@
     "confidence": "STRUCTURAL"
   },
   "conclusion": {
-    "fact": "rows are independent drawings per direction, not generated mirrors of one another; the mirror hypothesis is refuted at the bbox-table level. Whether any row is reused at draw time remains unproven (no consumer).",
-    "confidence": "the refutation: STRUCTURAL; the reading: COND"
+    "fact": "no row is an exact bbox mirror of another row. CORRECTED by review-RE-C595: that absence does not prove the drawings are independent - mirrored artwork with asymmetric bboxes would not match either. The data-level claim is limited to the bbox tables; row reuse at draw time remains unproven (no consumer).",
+    "confidence": "the bbox-table absence: STRUCTURAL; independence and the reading: NOT PROVEN (COND)"
   },
   "open": {"consumer": "how the direction selects a row at draw time (COND, N01 boundary)"}
 }
