@@ -51,7 +51,7 @@ class TrainingWalkTest(unittest.TestCase):
         return (world[0] - self.movement.camera[0],
                 world[1] - self.movement.camera[1])
 
-    def _sync_trace(self, ui, target=TARGET):
+    def _sync_trace(self, ui, target=TARGET, now=1000):
         mv = self.movement
         trace = []
         real = mv.advance
@@ -66,7 +66,7 @@ class TrainingWalkTest(unittest.TestCase):
             return out
         mv.advance = recording
         try:
-            ui._move(*self._screen_of(target), now_ms=1000)
+            ui._move(*self._screen_of(target), now_ms=now)
         finally:
             mv.advance = real
         return trace
@@ -285,6 +285,42 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertFalse(ui.walk_tick(1999))
         self.assertEqual((ui.movement.controlled.float_world,
                           ui.movement.current_cell), before)
+
+    def test_two_orders_in_one_turn_match_the_sync_path(self):
+        second = (71, 84)
+        sync_ui = self._ui()
+        sync_ui.toggle_training()
+        trace = self._sync_trace(sync_ui, TARGET)
+        cursor = trace[-1]['now']
+        trace += self._sync_trace(sync_ui, second, now=cursor)
+        sync_sk = sync_ui.state['skirmish']
+
+        stepped_ui = self._ui()
+        stepped_ui.state['training_walk'] = True
+        stepped_ui.toggle_training()
+        steps = []
+        cursor = 1000
+        for target in (TARGET, second):
+            stepped_ui._move(*self._screen_of(target), now_ms=cursor)
+            command = stepped_ui.state.get('walk_command')
+            self.assertIsNotNone(command)
+            while stepped_ui.state.get('walk_command') is not None:
+                cursor += 16
+                stepped_ui.walk_tick(cursor)
+            steps.extend(command['steps'])
+        self.assertEqual(len(steps), len(trace))
+        for step, ref in zip(steps, trace):
+            self.assertEqual((step['cell'], step['float'], step['heading'],
+                              step['ap'], step['acc']),
+                             (ref['cell'], ref['float'], ref['heading'],
+                              ref['ap'], ref['acc']))
+        stepped_sk = stepped_ui.state['skirmish']
+        self.assertEqual(stepped_sk['state']['positions'],
+                         sync_sk['state']['positions'])
+        self.assertEqual(stepped_sk['state']['pools'],
+                         sync_sk['state']['pools'])
+        self.assertEqual((stepped_sk.get('current'), stepped_sk.get('round')),
+                         (sync_sk.get('current'), sync_sk.get('round')))
 
     def test_the_base_case_route_and_turn_cycle(self):
         # (73,81) -> (69,86): AP 38 -> 30; a separate End turn: Ilon
