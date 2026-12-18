@@ -1,0 +1,34 @@
+{
+  "title": "SEQ value table: what the bytes 0..4 are and are not",
+  "date": "2026-12-18",
+  "iteration": "Iteration2691",
+  "state_integrity": {"recorded_at_iteration": 2691},
+  "queue_card": "N02 (data part; consumer part COND)",
+  "base_commit": "33be847a7c",
+  "reproduction": "python tests/test_wear_seq_values.py (pins below); full table in the report body",
+  "sources": ["wear.pak SEQ/IAD members via pak_reader.Pak, replay/wear_formats.py"],
+  "value_table": {
+    "fact": "345 SEQ files, 5 kinds, 12 columns, rows 5 or 9. Per kind over all 69 files: armor only 2 (5148 cells, every file all-2); weapon 5076 fours + 72 twos (63 files all-4, 6 mixed); helmet 4452 threes + 696 twos (59 all-3, 9 all-2, 1 mixed); elbarms 4344 twos + 804 threes (58 all-2, 11 all-3); shield 1660 zeros, 2795 twos, 528 threes, 151 fours, 14 ones (8 all-0, 26 {0,2}, 16 {0,2,3}, 7 {0,1,2,4}, 7 {2,3}, 5 {2,3,4}).",
+    "confidence": "DIRECT"
+  },
+  "value_zero": {
+    "fact": "value 0 occurs only in shield files (1674 cells) and never on an IAD sentinel cell (5880 content cells checked: 0 sentinel); 8 shield files are entirely 0 (e.g. bows die_shield), so an all-zero file exists and is always a shield file.",
+    "confidence": "STRUCTURAL",
+    "reading": "0 is not a per-cell hide flag (cells with 0 have pixels); an all-zero file may still mean 'not drawn' for that action - not established"
+  },
+  "value_vs_emptiness": {
+    "fact": "joined against the IAD sentinel (proven exactly transparent in N06): value 2 -> 120446 content / 76 sentinel, value 4 -> 53046 / 588, value 3 -> 41508 / 0, value 0 -> 5880 / 0, value 1 -> 60 / 0.",
+    "confidence": "STRUCTURAL",
+    "reading": "the value does not predict emptiness in either direction"
+  },
+  "cross_profile": {
+    "fact": "for each (anim, kind) key the 7 profile matrices were compared with the key's reference: 227 identical, 118 different (of 345 file comparisons). Per kind, keys that are identical in all their profiles vs keys that differ: armor 12/0, weapon 6/6, helmet 3/9, elbarms 1/11, shield 2/10.",
+    "confidence": "DIRECT counts; the reading 'depends on the weapon profile' follows only for the differing keys"
+  },
+  "hypothesis_not_established": {
+    "text": "a per-kind draw-priority rank (armor always 2, weapon mostly 4, helmet mostly 3, shield/elbarms varying with ties) is consistent with the numbers but NOT proven: the strict cross-kind permutation rule was refuted (N01), ties are frequent, and no consumer branch comparing the byte was reached.",
+    "confidence": "HYPOTHESIS"
+  },
+  "consumer_branch": {"status": "COND", "fact": "no branch comparing the byte with 0/1 was identified: the draw-time consumer was not reached (N01 boundary)."},
+  "open": {"meaning": "not established; return condition: the draw-time consumer of the SEQ array"}
+}
