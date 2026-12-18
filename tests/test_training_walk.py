@@ -93,12 +93,18 @@ class TrainingWalkTest(unittest.TestCase):
         sync_ui = self._ui()
         sync_ui.toggle_training()
         sync_trace = self._sync_trace(sync_ui, target)
-        sync_state = sync_ui.state['skirmish']['state']
+        sync_sk = sync_ui.state['skirmish']
+        sync_state = sync_sk['state']
         sync_final = (tuple(sync_state['positions']['hero']),
                       tuple(sync_state['pools']['hero']),
                       sync_state['turn_ap'].get('hero'),
-                      sync_ui.state['skirmish'].get('current'),
-                      sync_ui.state['skirmish'].get('round'))
+                      sync_sk.get('current'), sync_sk.get('round'),
+                      dict(sync_state['life']),
+                      {k: list(v) for k, v in (sync_state['ammo'] or {}).items()},
+                      sync_sk['rng'].getstate(),
+                      sync_sk['arm_rng'].getstate(),
+                      tuple(sync_ui.state.get('saved_cast') or ()),
+                      tuple(sync_ui.movement.current_cell))
 
         stepped_ui = self._ui()
         stepped_ui.state['training_walk'] = True
@@ -118,12 +124,19 @@ class TrainingWalkTest(unittest.TestCase):
             self.assertEqual(step['heading'], ref['heading'])
             self.assertEqual(step['ap'], ref['ap'])
             self.assertEqual(step['acc'], ref['acc'])
-        stepped_state = stepped_ui.state['skirmish']['state']
+        stepped_sk = stepped_ui.state['skirmish']
+        stepped_state = stepped_sk['state']
         self.assertEqual((tuple(stepped_state['positions']['hero']),
                           tuple(stepped_state['pools']['hero']),
                           stepped_state['turn_ap'].get('hero'),
-                          stepped_ui.state['skirmish'].get('current'),
-                          stepped_ui.state['skirmish'].get('round')),
+                          stepped_sk.get('current'), stepped_sk.get('round'),
+                          dict(stepped_state['life']),
+                          {k: list(v) for k, v in
+                           (stepped_state['ammo'] or {}).items()},
+                          stepped_sk['rng'].getstate(),
+                          stepped_sk['arm_rng'].getstate(),
+                          tuple(stepped_ui.state.get('saved_cast') or ()),
+                          tuple(stepped_ui.movement.current_cell)),
                          sync_final)
 
     def test_stepped_and_synchronous_paths_match_tick_for_tick(self):

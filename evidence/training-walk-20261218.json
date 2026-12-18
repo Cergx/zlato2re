@@ -7,10 +7,49 @@
   "route": "(73,81) -> (69,86), the real RL_5 fixture save",
   "executor_advances": 65,
   "distinct_cells": [
-   [73, 81], [73, 82], [73, 83], [72, 84], [71, 84], [71, 85], [70, 85], [69, 86]
+   [
+    73,
+    81
+   ],
+   [
+    73,
+    82
+   ],
+   [
+    73,
+    83
+   ],
+   [
+    72,
+    84
+   ],
+   [
+    71,
+    84
+   ],
+   [
+    71,
+    85
+   ],
+   [
+    70,
+    85
+   ],
+   [
+    69,
+    86
+   ]
   ],
   "refreshes_during_the_move_before_the_change": 0,
-  "final": {"cell": [69, 86], "ap_after": 30, "acc_after": 6, "heading": 3},
+  "final": {
+   "cell": [
+    69,
+    86
+   ],
+   "ap_after": 30,
+   "acc_after": 6,
+   "heading": 3
+  },
   "artifact": "runs/training-walk/sync-reference.json (local, not committed)",
   "reproduces": true,
   "note": "the synchronous skirmish_move advanced the executor 65 times but the widget saw only the final state through finish - the red fact this change addresses"
@@ -22,7 +61,7 @@
    "native": false
   },
   {
-   "claim": "the stepped path with the same clock sequence matches the synchronous path tick for tick on two routes: (73,81)->(69,86) (ends heading 3, straight stance row) and (73,81)->(74,83) (ends heading 5, mirrored)",
+   "claim": "the stepped path with the same clock sequence matches the synchronous path tick for tick on two routes: (73,81)->(69,86) (ends heading 3, straight stance row) and (73,81)->(74,83) (ends heading 5, mirrored); compared per step: cell, float world, heading, AP and remainder; final: pools, turn reserve, current actor, round, LIFE, ammo, both RNG states, saved cast and executor cell",
    "how": "tests/test_training_walk.py::test_stepped_and_synchronous_paths_match_tick_for_tick and ::test_the_mirrored_route_matches_too compare cell, float world, heading, AP and remainder per step and the final pool/turn/round",
    "native": false
   },
@@ -77,20 +116,68 @@
   "Ilon's approach after End turn is the existing synchronous AI turn; it is not part of the walk loop."
  ],
  "controls": {
-  "walk_sheet": {"grid": [12, 9], "base": [57, 106], "origin": [154, 130],
-                 "support_local": [28, 89], "support_mirrored": [29, 89],
-                 "overall": [182, 219], "word0": 70, "frame_ms": 53,
-                 "step": [5.83333349, 5]},
-  "tb_go_rejected": {"tag": 16, "word0": 85, "base": [71, 95],
-                     "support": [40, 79], "exact_of_108": 18},
+  "walk_sheet": {
+   "grid": [
+    12,
+    9
+   ],
+   "base": [
+    57,
+    106
+   ],
+   "origin": [
+    154,
+    130
+   ],
+   "support_local": [
+    28,
+    89
+   ],
+   "support_mirrored": [
+    29,
+    89
+   ],
+   "overall": [
+    182,
+    219
+   ],
+   "word0": 70,
+   "frame_ms": 53,
+   "step": [
+    5.83333349,
+    5
+   ]
+  },
+  "tb_go_rejected": {
+   "tag": 16,
+   "word0": 85,
+   "base": [
+    71,
+    95
+   ],
+   "support": [
+    40,
+    79
+   ],
+   "exact_of_108": 18,
+   "provenance": "operator-provided independent control; NOT reproduced in this session - only the rt_go pair is verified here"
+  },
   "stance_table_unchanged": "row = min(h, 8-h), mirror h > 4 for h 0..7",
   "processed_ticks": "GroundMovement.processed_ticks is a pure counter added to advance's loop; it changes no movement, AP or RNG"
  },
  "refs": {
-  "tests": ["tests/test_training_walk.py", "tests/test_skirmish_viewer_path.py",
-            "tests/test_training_wear.py"],
-  "skills": ["zlato2re-mouse-only-input-contract", "zlato2re-claim-verification-discipline"],
-  "prior": ["evidence/training-wear-stance-20261218.json",
-            "evidence/wear-heading-table-20261218.json"]
+  "tests": [
+   "tests/test_training_walk.py",
+   "tests/test_skirmish_viewer_path.py",
+   "tests/test_training_wear.py"
+  ],
+  "skills": [
+   "zlato2re-mouse-only-input-contract",
+   "zlato2re-claim-verification-discipline"
+  ],
+  "prior": [
+   "evidence/training-wear-stance-20261218.json",
+   "evidence/wear-heading-table-20261218.json"
+  ]
  }
 }
