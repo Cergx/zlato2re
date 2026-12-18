@@ -1,0 +1,27 @@
+{
+  "title": "Native shadow sheets: mark-based atlases, not frame grids; the placement rule is not established",
+  "date": "2026-12-18",
+  "iteration": "Iteration2702",
+  "state_integrity": {"recorded_at_iteration": 2702},
+  "queue_card": "N20",
+  "base_commit": "d9c5f1496c",
+  "sources": [
+    "wear.pak shadows members (3082) via pak_reader.Pak",
+    "replay/csx.py decoder (palette, pixels, per-pixel rgba)",
+    "replay/scene_render.py:1091-1096 (the port comment: procedural ellipse instead of the native sheet)"
+  ],
+  "structure": {
+    "fact": "a shadow CSX is an indexed sheet whose background is the fill entry (index -1) and whose marks use one or two palette indices that VARY per file (bows base die: index 1, 24478 px; bows helmet diadem_bio die: index 240, 349 px). The marks are many small irregular connected components (base die 917, 369 larger than 4 px, the largest about 150 px; helmet die 156, 18 larger), spread over the sheet with no frame lattice (distinct component origins do not form a grid).",
+    "confidence": "DIRECT for the pixels; 'no frame grid' STRUCTURAL for these two sheets"
+  },
+  "profile_dependence": {
+    "fact": "the base shadow sheets differ between all 7 profiles (7 distinct hashes for die, rt_stay and tb_stay).",
+    "confidence": "DIRECT"
+  },
+  "placement_rule": {
+    "fact": "not established: the draw-time consumer of the marks was not reached; the port deliberately draws a translucent ellipse at the feet instead.",
+    "confidence": "NOT ESTABLISHED (consumer missing)"
+  },
+  "control": "two different characters (base body, helmet layer) show the same mark-based structure with different mark counts and indices",
+  "open": {"placement": "needs the native shadow draw code or a composed frame"}
+}
