@@ -2438,6 +2438,18 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 len(set(h for h in attempt['pre'] if h)), 2, attempt)
             self.assertGreaterEqual(
                 len(set(h for h in attempt['post'] if h)), 2, attempt)
+        # controls on the recorded area hashes: a frame column never maps to
+        # two different areas, and the standing phase of an attempt keeps ONE
+        # area (the body is back to tb_stay, not moving)
+        by_frame = {}
+        for stage in stages:
+            pose = stage.get('pose')
+            if pose is None or pose[2] is None or not stage['ilon_area']:
+                continue
+            by_frame.setdefault((stage['turn'], pose[2]), set()).add(
+                stage['ilon_area'])
+        for key, areas in by_frame.items():
+            self.assertEqual(len(areas), 1, (key, areas))
         # the holds follow the PORT_ONLY intervals within the scheduler
         ordered = []
         for stage in stages:
