@@ -1,0 +1,44 @@
+{
+  "title": "Which key selects the wear.pak weapon profile: the slot table census",
+  "date": "2026-12-18",
+  "iteration": "Iteration2686",
+  "state_integrity": {"recorded_at_iteration": 2686},
+  "queue_card": "N09",
+  "base_commit": "6833f393a4",
+  "sources": [
+    "GoldenLand.exe section-mapped capstone disassembly (authoritative, read-only)",
+    "replay/wear_slots.py (herowear.scr: 637 techs, 131 groups, 88 groups with a hand slot)",
+    "wear.pak member index via pak_reader.Pak",
+    "runs/wear-formats-20261218/decomp-4239c0.c, decomp-42a87c.c, decomp-42c200.c"
+  ],
+  "profile_table_census": {
+    "fact": "the profile name table 0x445274 is referenced at exactly 7 instruction sites, all inside sub_4239c0: 0x423a63 (.had), 0x42452b (.iad), 0x4245f4 (animation), 0x424613 (shadows), 0x424c9f (group animation), 0x424cd5 (group shadows), 0x424f13 (SEQ). One per-person index selects every wear file of that person.",
+    "confidence": "DIRECT"
+  },
+  "index_source": {
+    "fact": "the index is the return value of a virtual call on the wear object: 0x423a07 'mov edx,[ecx]', 0x423a09 'call [edx]', 0x423a0b store [ebp-0x28], 0x423a11 'mov ecx,eax', 0x423a63 'mov ebx,[ecx*4+0x445274]'.",
+    "confidence": "DIRECT"
+  },
+  "packaged_slot_names": {
+    "fact": "herowear.scr's hand-slot argument strings are exactly the 7 profile names; 88 groups carry one (noweapon_thrw 19, onehand_wpn 18, xbows_guns 15, two_axes_maces 12, two_spears_staffs 12, bows 6, two_swords 6).",
+    "confidence": "DIRECT (wear_slots.py census)"
+  },
+  "hand_group_art_negative": {
+    "fact": "none of the 88 hand-slot groups' names occurs as a wear.pak directory (0/88). The groups packaged in wear.pak are the 43 groups without a hand-slot argument (packaged under every profile).",
+    "confidence": "LIMITED NEGATIVE (one join method: group name vs wear.pak directory names)",
+    "consequence": "the profile cannot be joined to the worn weapon through wear.pak art"
+  },
+  "vtable_inconsistency": {
+    "fact": "the class vtable 0x4852fc (installed at [ecx] by 0x42c2ea and at [ecx+4] by 0x42c0eb) has slot 0 = sub_42a87c, whose tail sets eax=1 (0x42adf1) before returning. An index of 1 would force profile table[1] for every person, which contradicts the 7 profile directories existing and being loaded per weapon class.",
+    "confidence": "DIRECT instructions; the conclusion '0x4852fc is not the vtable used at 0x423a09' is an INFERENCE"
+  },
+  "answer_scope": {
+    "fact": "the slot is a single per-person key computed by the wear object's own virtual method, and the packaged mapping names the 7 weapon classes; which record (worn weapon group 2, backpack group 1, or another key) supplies it is NOT resolved offline: it needs the runtime instance's vtable/class.",
+    "confidence": "COND (consumer-dependent)"
+  },
+  "open": {
+    "concrete_provider": "not identified; two methods tried (wear.pak art join, vtable identity) without result",
+    "return_value": "where the profile index is produced inside the virtual method is not established"
+  },
+  "minimal_discriminating_experiment": "one runtime read of the wear object's vtable and the virtual method's return with a weapon worn vs the same weapon in the backpack"
+}
