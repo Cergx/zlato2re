@@ -698,5 +698,91 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual(sk.get('current'), 'hero')
 
 
+    def _stepped_turn(self):
+        ui = self._ui()
+        ui.state['training_walk'] = True
+        ui.state['training_npc_walk'] = True
+        ui.toggle_training()
+        ui._move(*self._screen_of(TARGET), now_ms=1000)
+        for k in range(65):
+            ui.walk_tick(1016 + 16 * k)
+        ui.end_turn()
+        return ui, ui.state['skirmish']
+
+    def test_off_restores_a_really_unfinished_approach(self):
+        from unittest import mock
+        ui, sk = self._stepped_turn()
+        base = 7000
+        ui.npc_turn_tick(base)
+        for now in range(base + 1, base + 200):
+            ui.npc_turn_tick(now)
+        walker = sk['npc_movement']['ilon']
+        # the approach is genuinely still running: moved, not stopped
+        self.assertGreater(walker.steps, 0)
+        self.assertLess(walker.steps, 12)
+        self.assertTrue(walker.moving)
+        self.assertIsNotNone(ui.state.get('npc_turn'))
+        turn = ui.state['npc_turn']
+        life = sk['state']['life']['hero']
+        ui.toggle_training()          # OFF in the middle
+        self.assertIsNone(ui.state.get('npc_turn'))
+        self.assertTrue(turn.get('cancelled'))
+        self.assertFalse(ui.state['skirmish_training'])
+        # the iterator is closed: a late tick cannot resume it
+        for _ in range(20):
+            self.assertFalse(ui.npc_turn_tick(base + 400))
+        self.assertEqual(sk['state']['life']['hero'], life)
+        # OFF restored the pre-training battle object
+        self.assertIsNot(ui.state['skirmish'], sk)
+        # a repeated ON starts a NEW turn, never the old one
+        ui.toggle_training()
+        ui.end_turn()
+        new_turn = ui.state.get('npc_turn')
+        self.assertIsNotNone(new_turn)
+        self.assertIsNot(new_turn, turn)
+        self.assertFalse(new_turn.get('cancelled'))
+
+    def test_wallet_discard_mid_approach_drops_the_walker(self):
+        ui, sk = self._stepped_turn()
+        base = 8000
+        ui.npc_turn_tick(base)
+        for now in range(base + 1, base + 120):
+            ui.npc_turn_tick(now)
+        walker = sk['npc_movement']['ilon']
+        self.assertTrue(walker.moving)
+        life = sk['state']['life']['hero']
+        ui.discard('Save loaded: training discarded')
+        self.assertIsNone(ui.state.get('npc_turn'))
+        self.assertIsNone(ui.state.get('skirmish'))
+        for _ in range(10):
+            ui.npc_turn_tick(base + 300)
+        self.assertEqual(sk['state']['life']['hero'], life)
+
+    def test_step_limit_and_no_route_end_the_turn_without_looping(self):
+        from unittest import mock
+        ui, sk = self._stepped_turn()
+        sk['npc_approach']['ilon']['max_ticks'] = 3
+        base = 9000
+        ui.npc_turn_tick(base)
+        for now in range(base + 1, base + 600):
+            ui.npc_turn_tick(now)
+            if ui.state.get('npc_turn') is None:
+                break
+        walker = sk['npc_movement']['ilon']
+        self.assertEqual(walker.command_steps, 3)
+        self.assertEqual(walker.stopped, 'tick-limit')
+        # a no-route outcome ends the turn cleanly too
+        ui2, sk2 = self._stepped_turn()
+        with mock.patch.object(type(sk2['route_world']),
+                               'plan_approach_bounded', return_value=None):
+            base = 9500
+            ui2.npc_turn_tick(base)
+            for now in range(base + 1, base + 600):
+                ui2.npc_turn_tick(now)
+                if ui2.state.get('npc_turn') is None:
+                    break
+        self.assertIsNone(ui2.state.get('npc_turn'))
+
+
 if __name__ == '__main__':
     unittest.main()
