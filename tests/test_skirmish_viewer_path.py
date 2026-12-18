@@ -1400,7 +1400,13 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             # frozen game clock: the stance column cannot drift between the
             # recorded composition and the widget read under machine load
             import time
-            clk = mock.patch.object(time, 'monotonic', lambda: 100000.0)
+            # above the mover's last processed tick (a shared executor may
+            # carry a clock from an earlier run in the same process), then
+            # frozen: the stance column cannot drift under machine load
+            last_tick = (ctx['captured'][-1].movement.tick_clock
+                         if ctx['captured'] else None)
+            clock = [max(time.monotonic(), (last_tick or 0) + 1000)]
+            clk = mock.patch.object(time, 'monotonic', lambda: clock[0])
             clk.start()
             self.addCleanup(clk.stop)
 
