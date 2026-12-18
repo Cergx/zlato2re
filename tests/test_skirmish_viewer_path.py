@@ -1647,7 +1647,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self._hidden_run(1280, 720, driver, ['--training-wear'])
         self._save_artifacts('flag-death', snaps)
 
-    def test_save_browser_during_training(self):
+    def test_load_area_is_refused_during_training(self):
         snaps = {}
 
         def driver(ctx):
@@ -1687,9 +1687,13 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             step = record('save attempt', root, ground)
             snaps['save_attempt'] = {'step': step,
                                      'image': ctx['last_image']()}
-            # the real product path refuses to replace the save during the
-            # active training: the training and its wear stay, nothing
-            # from another save is shown
+            # NEGATIVE CONTROL for the area load (not the hero data): in
+            # this Viewer mode the PORT_ONLY scene load is refused because a
+            # movement contract is active (movement is not None or
+            # port_only_mode) - see load_selected_saved_area in input_play.
+            # The training and its wear stay and nothing from another save
+            # is shown. A successful BT_HERO replacement is the separate
+            # wallet preview check.
             self.assertTrue(ui.state.get('skirmish_training'))
             self.assertIn('Training wear ON', str(step.get('report') or ''))
             from training_wear import TRAINED_SAVE_SHA256
@@ -1705,6 +1709,223 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
 
         self._hidden_run(1280, 720, driver, ['--training-wear'])
         self._save_artifacts('flag-save-browser', snaps)
+
+    def _wallet_scenario(self, shared):
+        """One hidden run: training walk and a turn, then wallet load."""
+        def driver(ctx):
+            import hashlib
+            import tkinter
+            from unittest import mock
+            import save_browser
+            from automation import host_paths
+            root, record, click = ctx['root'], ctx['record'], ctx['click']
+            training, end, _attack, ground = ctx['find'](root)
+            real_slots = save_browser.configured_save_slots
+            real_resolve = host_paths.resolve_host_path
+
+            def local_slots(*a, **k):
+                return real_slots(shared['slots_dir'])
+
+            def browser():
+                browse = next(
+                    w for w in ctx['widgets'](root)
+                    if isinstance(w, tkinter.Button)
+                    and str(w.cget('text')).startswith('Browse save slots'))
+                browse.invoke()
+                root.update()
+                tops = [w for w in root.winfo_children()
+                        if isinstance(w, tkinter.Toplevel)]
+                self.assertEqual(len(tops), 1)
+                return tops[0]
+
+            def preview(top, name, verify=True):
+                table = next(w for w in ctx['widgets'](top)
+                             if w.winfo_class() == 'Treeview')
+                # selected by name and verified content, never by row order
+                self.assertIn(name, table.get_children())
+                if verify:
+                    self.assertEqual(
+                        hashlib.sha256(
+                            (shared['slots_dir'] / name).read_bytes()
+                        ).hexdigest(), shared['shas'][name])
+                table.selection_set(name)
+                root.update()
+                # selection_set does not fire the virtual event by itself
+                table.event_generate('<<TreeviewSelect>>')
+                root.update()
+                button = next(
+                    w for w in ctx['widgets'](top)
+                    if isinstance(w, tkinter.Button)
+                    and str(w.cget('text')).startswith('Preview wallet'))
+                self.assertEqual(str(button.cget('state')), 'normal')
+                # Only the save path of this callback is redirected, once:
+                # the loader's first resolution is authoritative/Saves/<file>;
+                # later resolutions in the same callback (pak_data_dir is
+                # derived from the same root) get the real value.
+                redirect = [True]
+
+                def once(name, *a, **k):
+                    if name == 'authoritative_zlato2' and redirect[0]:
+                        redirect[0] = False
+                        return shared['slots_root']
+                    return real_resolve(name, *a, **k)
+                with mock.patch.object(host_paths, 'resolve_host_path', once):
+                    button.invoke()
+                    root.update()
+
+            def executor(ui):
+                world = ui.movement.route_world
+                return {'cell': tuple(ui.movement.current_cell),
+                        'camera': tuple(ui.movement.camera),
+                        'combat': ui.movement.combat,
+                        'route': tuple(ui.movement.route),
+                        'walking': bool(getattr(ui.movement, 'walking',
+                                                None)),
+                        'occupancy': dict(world.occupancy)}
+
+            training.invoke()
+            ui = ctx['captured'][-1]
+            view = widget_map_view(root, ui, ground)
+            point = view.world_to_widget((834, 778))
+            click(ground, int(round(point[0])), int(round(point[1])))
+            end.invoke()
+            ui = ctx['captured'][-1]
+            before = record('walked', root, ground)
+            shared['walked'] = {'step': before,
+                                'image': ctx['last_image'](),
+                                'executor': executor(ui)}
+            self.assertEqual(before['hero_cell'], (69, 86))
+            self.assertTrue(ui.state['skirmish_training'])
+            self.assertEqual(before['round'], 2)
+            self.assertIn('Training wear ON',
+                          str(ui.state.get('training_wear_detail')))
+            with mock.patch.object(save_browser, 'configured_save_slots',
+                                   local_slots):
+                top = browser()
+                preview(top, shared['other_name'])
+                after = record('wallet replaced', root, ground)
+                shared['replaced'] = {'step': after,
+                                      'image': ctx['last_image'](),
+                                      'executor': executor(ui)}
+                from replay.input_play import read_save_state
+                parsed = read_save_state(
+                    shared['slots_dir'] / shared['other_name'])
+                for key in ('saved_save_sha256', 'saved_cast', 'saved_worn',
+                            'saved_wallet', 'saved_hero_root_state'):
+                    self.assertEqual(ui.state.get(key), parsed.get(key), key)
+                self.assertEqual(ui.state.get('saved_wallet_slot'),
+                                 shared['other_name'])
+                self.assertFalse(ui.state.get('skirmish_training'))
+                self.assertIsNone(ui.state.get('skirmish'))
+                self.assertNotIn('skirmish_training_snapshot', ui.state)
+                self.assertIsNone(ui.state.get('training_wear_detail'))
+                self.assertNotIn('Training wear ON', str(after.get('report')))
+                if ui.state['inventory_visible']:
+                    inventory = next(
+                        w for w in ctx['widgets'](root)
+                        if isinstance(w, tkinter.Button)
+                        and 'inventory preview' in str(w.cget('text')))
+                    self.assertTrue(
+                        str(inventory.cget('text')).startswith('Hide'))
+                    inventory.invoke()
+                    root.update()
+                self.assertFalse(ui.state['inventory_visible'])
+                shared['closed'] = {'step': record('closed', root, ground),
+                                    'image': ctx['last_image']()}
+                root.update()
+                shared['again'] = record('refresh again', root, ground)
+                self.assertEqual(shared['again']['photo'],
+                                 shared['again']['last_photo'])
+                # a re-ON on the incompatible save is refused: no old frame
+                training.invoke()
+                root.update()
+                refused = record('re-on refused', root, ground)
+                shared['refused'] = {'step': refused,
+                                     'image': ctx['last_image']()}
+                self.assertFalse(ui.state['skirmish_training'])
+                self.assertNotIn('Training wear ON',
+                                 str(refused.get('report') or ''))
+                self.assertIsNone(ui.state.get('training_wear_detail'))
+                # the ON is refused: no battle, no wear, the button stays
+                # off (the reason line is rewritten by the following
+                # refresh - recorded in the artifact, not asserted)
+                self.assertIsNone(ui.state.get('skirmish'))
+                self.assertEqual(refused.get('button'),
+                                 'Training skirmish: off')
+                self.assertNotIn('Training wear ON',
+                                 str(refused.get('label')))
+                # the map widget got the freshly drawn image, not a stale one
+                self.assertEqual(refused['photo'], refused['last_photo'])
+                # an unreadable selected file keeps everything intact
+                top = browser()
+                (shared['slots_dir'] / shared['corrupt_name']).unlink()
+                preview(top, shared['corrupt_name'], verify=False)
+                shared['unreadable'] = {
+                    'step': record('unreadable', root, ground),
+                    'image': ctx['last_image']()}
+                self.assertFalse(ui.state['skirmish_training'])
+                texts = [str(w.cget('text')) for w in ctx['widgets'](top)
+                         if isinstance(w, tkinter.Label)]
+                self.assertTrue(
+                    any('preview failed' in t for t in texts), texts)
+                # back to the trained save through the same browser
+                preview(top, shared['trained_name'])
+                shared['restored'] = {
+                    'step': record('restored', root, ground),
+                    'image': ctx['last_image']()}
+                self.assertFalse(ui.state['skirmish_training'])
+            training.invoke()
+            root.update()
+            on_again = record('training on again', root, ground)
+            shared['on_again'] = on_again
+            self.assertTrue(ui.state['skirmish_training'])
+            self.assertIn('Training wear ON',
+                          str(ui.state.get('training_wear_detail')))
+            # the reserve comes from the trained save again, not a max
+            self.assertEqual(on_again['turn_ap'],
+                             {'hero': ui.state['saved_cast'][0][2],
+                              'ilon': 20})
+        return driver
+
+    def test_wallet_replaces_the_hero_data_during_training(self):
+        import hashlib
+        import shutil
+        import tempfile
+        from pathlib import Path
+        from training_wear import TRAINED_SAVE_SHA256
+        slots_root = Path(tempfile.mkdtemp(dir=str(ROOT / 'runs')))
+        self.addCleanup(shutil.rmtree, slots_root, True)
+        slots_dir = slots_root / 'Saves'
+        slots_dir.mkdir()
+        names = {}
+        for name, source in (('slot10.sav', RL5_SAVE),
+                             ('slot11.sav', FIXTURES / 'ilon-turn-slot1.sav'),
+                             ('slot12.sav', FIXTURES / 'ilon-turn-slot1.sav')):
+            shutil.copyfile(source, slots_dir / name)
+            names[name] = hashlib.sha256(
+                (slots_dir / name).read_bytes()).hexdigest()
+        self.assertEqual(names['slot10.sav'], TRAINED_SAVE_SHA256)
+        self.assertNotEqual(names['slot11.sav'], TRAINED_SAVE_SHA256)
+        shared = {'slots_dir': slots_dir, 'slots_root': slots_root,
+                  'shas': names,
+                  'trained_name': 'slot10.sav', 'other_name': 'slot11.sav',
+                  'corrupt_name': 'slot12.sav'}
+        self._hidden_run(1280, 720, self._wallet_scenario(shared),
+                         ['--training-wear'])
+        self._save_artifacts('flag-wallet', {
+            name: shared[name] for name in
+            ('walked', 'replaced', 'closed', 'refused', 'unreadable',
+             'restored')})
+        # BT_HERO only: the position is NOT restored from the new save
+        self.assertEqual(shared['replaced']['executor']['cell'], (69, 86))
+        # Measured executor remainder after the discard: the movement's own
+        # turn combat state survives untouched (the wallet action neither
+        # leaks into nor resets it). NOT attributed to the training: the
+        # ordinary path keeps its executor as well.
+        self.assertIs(shared['replaced']['executor']['combat'],
+                      shared['walked']['executor']['combat'])
+        self.assertIn('Training wear ON',
+                      str(shared['on_again'].get('report')))
 
     def _check_composition(self, entry):
         """The real unscaled composition around the controlled hero."""
