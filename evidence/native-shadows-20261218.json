@@ -2,7 +2,7 @@
   "title": "Native shadow sheets: mark-based atlases, not frame grids; the placement rule is not established",
   "date": "2026-12-18",
   "iteration": "Iteration2702",
-  "state_integrity": {"recorded_at_iteration": 2702},
+  "state_integrity": {"recorded_at_iteration": 2704},
   "queue_card": "N20",
   "base_commit": "d9c5f1496c",
   "sources": [
@@ -23,5 +23,13 @@
     "confidence": "NOT ESTABLISHED (consumer missing)"
   },
   "control": "two different characters (base body, helmet layer) show the same mark-based structure with different mark counts and indices",
-  "open": {"placement": "needs the native shadow draw code or a composed frame"}
+  "npc_shadow_resources": {
+    "fact": "ACTUAL NPC shadow sheets exist in persons.pak and were measured in Iteration2704 (review-RE-C596-r2 correction): l0.p1044_zemfira (Zemfira) ships cast/die/hits0/suffer/tb_fun/tb_go shadows among 6+ members, e.g. cast 948x336 with 16553 mark px, die 1308x432 with 10396; l0.m14_ghost_guard (Ilon) ships die/hits1/rt_fun/rt_go/rt_stay/ss_attack, e.g. die 3328x840 with 62180 mark px, hits1 1404x528 with 40021. Both use mark index 1.",
+    "confidence": "DIRECT (two characters, same mark-based structure, different sizes and counts)"
+  },
+  "port_isolation": {
+    "fact": "no replay module reads a shadow CSX: the only mentions are comments (replay/participant_body.py:43, replay/scene_render.py:1092-1096), and the port draws a procedural translucent ellipse at the feet. The native shadow sheet is therefore isolated (unused) in the port.",
+    "confidence": "DIRECT (code census)"
+  },
+  "open": {"placement": "needs the native shadow draw code or a composed frame; the atlas cell rule (the sheets are not 12-column grids) is not decoded"}
 }

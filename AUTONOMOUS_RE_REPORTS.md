@@ -142,3 +142,19 @@ N21: как известный NPC выбирает ориентацию и то
 
 Доказательства: evidence/npc-anchor-orientation-20261218.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2704, "iteration_id": "Iteration2704", "cycle_id": "RE-C596", "started_utc": "2026-12-18T07:26:19.792274+00:00"} -->
+
+<!-- re-report {"iteration": 2704, "iteration_id": "Iteration2704", "cycle_id": "RE-C596", "outcome": "completed", "body_sha256": "b942a568bc188a067a07f73fef7806317288a63ced9be9a21f1aef4b26bdc7ee"} -->
+N20 follow-up (по ревью RE-C596 r2): реальные ресурсы теней NPC и изоляция процедурной тени в порте.
+
+Сделано (офлайн, persons.pak, два персонажа):
+- Земфира (l0.p1044_zemfira): тени cast/die/hits0/suffer/tb_fun/tb_go и др. (6+ членов), например cast 948x336 с 16553 пикселями меток, die 1308x432 с 10396.
+- Илон (l0.m14_ghost_guard): тени die/hits1/rt_fun/rt_go/rt_stay/ss_attack, например die 3328x840 с 62180 пикселями меток, hits1 1404x528 с 40021.
+- Оба используют индекс метки 1: та же mark-структура, что и у wear-слоёв, но другие размеры и числа.
+- Изоляция в порте: ни один модуль replay не читает shadow-CSX (упоминания только в комментариях participant_body.py:43 и scene_render.py:1092-1096); порт рисует процедурный полупрозрачный эллипс у ступней. Нативный лист, таким образом, в порте не используется.
+
+Ограничение: правило размещения по-прежнему не установлено; правило ячейки атласа (листы не являются сеткой из 12 колонок) не декодировано.
+
+Доказательства: evidence/native-shadows-20261218.json (раздел npc_shadow_resources/port_isolation, прежние разделы сохранены).
+<!-- /re-report -->
