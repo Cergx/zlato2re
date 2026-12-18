@@ -1,0 +1,27 @@
+{
+  "title": "HAD timing words and walk floats vs the movement profile: equal numbers, different producers",
+  "date": "2026-12-18",
+  "iteration": "Iteration2696",
+  "state_integrity": {"recorded_at_iteration": 2696},
+  "queue_card": "N14",
+  "base_commit": "01e7c43596",
+  "sources": [
+    "wear.pak HAD members of all 7 profiles (parse_had, had_blocks)",
+    "evidence/npc-profile-source-20261217.json (movement entry table chain and the hero walk/idle samples)"
+  ],
+  "measured_values": {
+    "fact": "HAD record body0: tag 0x4 (tb_stay) = 88 in all 7 profiles; tag 0x10 (tb_go) = 85 in 6 profiles but 82 in noweapon_thrw; tag 0x20 (rt_go) = 70 in all 7. Floats body8/body9: (5.83333349, 5.0) for tags 0x10 and 0x20 in all 7; (0, 0) for 0x4.",
+    "confidence": "DIRECT"
+  },
+  "movement_side": {
+    "fact": "the hero's movement entries (retained timing run): idle (0,0) tick 71 = 88 - 17, walk (5.833333492279053, 5.0) tick 53 = 70 - 17. The entry table is bound to the actor template record (actor+0x170 := record+0x190 at 1402xxx; count = *(actor+0x5e0)+0x210) and the walk floats do not occur in Server.dll, Client.dll or GoldenLand.exe.",
+    "confidence": "DIRECT for the numbers; the chain from the retained evidence"
+  },
+  "producer_test": {
+    "fact": "the numbers coincide exactly (88, 70, 5.83333349, 5.0), but the producers differ by structure: the movement table comes from the per-template record table, while the HAD is a per-weapon-profile file whose tb_go word differs between profiles (85 vs 82). A HAD-sourced table would make the movement entries profile-dependent.",
+    "confidence": "same source: NOT PROVEN; number equality: DIRECT; producer difference: STRUCTURAL argument"
+  },
+  "conclusion": "only the numbers are equal. The 'same producer' claim is neither proven nor fully refuted offline: the structural binding favours different producers.",
+  "minimal_discriminating_experiment": "one runtime read of the walk tick with a noweapon_thrw hero: 53 (unchanged) would refute HAD as the source, 48 (=65-17) would support it",
+  "open": {"h2_equivalent": "the movement profile's +0x170/+0x16c identity with HAD body8/body9 is not established beyond equal values"}
+}
