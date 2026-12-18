@@ -250,6 +250,10 @@ def training_wear_frame(save_sha256, worn):
     if hit is not None:
         return hit
     result = _resolve(save_sha256, worn)
+    if result.get('transient'):
+        # A temporary read failure is retried on the next refresh, never
+        # pinned in the cache for this save and worn set.
+        return result
     if len(_CACHE) > 8:
         _CACHE.clear()
     _CACHE[signature] = result
@@ -272,8 +276,8 @@ def _resolve(save_sha256, worn):
     from item_labels import load_item_labels
     from wear_resource import resource_directories
     from wear_slots import load_wear_slots
-    wear = wear_pak()
     try:
+        wear = wear_pak()
         entries = worn_layer_set(worn, load_item_labels(),
                                  load_wear_slots(),
                                  resource_directories(wear))
@@ -309,6 +313,16 @@ def _resolve(save_sha256, worn):
     except WearStaticError as exc:
         result['reason'] = str(exc)
         result['details'] = _details(False, result['reason'])
+        return result
+    except OSError as exc:
+        # An expected read failure of the optional appearance resources
+        # (missing archive, denied access, truncated sheet): the previous
+        # appearance is kept with the concrete reason and the failure is
+        # retried later. Programming errors still propagate.
+        result['reason'] = '%s while reading the wear resources: %s' % (
+            type(exc).__name__, exc)
+        result['details'] = _details(False, result['reason'])
+        result['transient'] = True
         return result
     result['details'] = _details(
         True, extra='; save %s; %d silhouette pixels'

@@ -5,7 +5,7 @@
     "adapter": "replay/training_wear.py",
     "wiring": "replay/input_play.py (--training-wear, compose_world_view)",
     "details": "replay/skirmish_ui.py (_show report line)",
-    "tests": "tests/test_training_wear.py",
+    "tests": ["tests/test_training_wear.py", "tests/test_skirmish_viewer_path.py"],
     "assembly": "replay/wear_static.py",
     "consumers": ["replay/wear_resource.py", "replay/wear_slots.py",
                   "replay/wear_formats.py", "replay/csx.py"]
@@ -14,7 +14,7 @@
     "flag": "--training-wear for --play rl_5 (default off; refused without --play rl_5)",
     "behaviour": "while the skirmish Training is active the drawn player frame is the assembled wear pose; the locomotion producer keeps running (state, timers and RNG untouched) and the player is composed once",
     "binding": "CONTROLLED_ACTOR_BINDING unchanged",
-    "no_wear_pak_without_the_flag": true
+    "no_wear_pak_without_the_flag": "proven in the hidden window: wear_pak is never called without the flag"
   },
   "inputs": {
     "save": "tests/fixtures/skirmish/rl5-viewer-slot1.sav (a52e, read by the test only)",
@@ -27,7 +27,7 @@
     "pose_cell": [1, 1],
     "worn_layers": [["armor", "Dospeh_serebro"], ["elbarms", "Ponogi_platina"], ["helmet", "Diadem_goluboy"], ["weapon", "Arbalet_platina"]],
     "worn_set_status": "CONDITIONAL on the fixture save",
-    "admissible_orders": "documented constraints (base bottom, armor below elbarms and weapon); 8 orders; equal to the intersection of the per-pose exact orders of the two saved frames; no SEQ sorting"
+    "admissible_orders": "documented constraints (base below all, armor below elbarms and weapon); 8 orders; equal to the intersection of the per-pose exact orders of the two saved frames; no SEQ sorting"
   },
   "observed": {
     "two_saved_frames": "post-load-5s.png r1c1 and post-load-15s.png r1c10 at canvas origin (524,220): 8 exact orders each, identical sets",
@@ -49,36 +49,54 @@
     "frame_semantics_kept": "Assembly.frame() still returns the diagnostic array with the disputed pixel skipped (r4c3: 1621 visible pixels, one disputed helmet/weapon pixel)",
     "viewer": "the refusal reason is shown in the details; the previous appearance and the training stay"
   },
+  "read_failures": {
+    "path": "wear.pak (and the optional appearance resources) unreadable: FileNotFoundError/PermissionError are OSError; _resolve catches OSError only around the appearance resource chain",
+    "result": "previous appearance kept, reason in the details ('FileNotFoundError while reading the wear resources: wear.pak')",
+    "retry": "a transient failure is NOT cached: the next refresh with the same save and worn set retries and succeeds once the archive is readable",
+    "programming_errors": "still propagate (a ValueError from the reader is not turned into a refusal)",
+    "mandatory_resources": "unchanged: only the optional appearance chain is guarded"
+  },
   "composition": {
     "proof_no_double_hero": "a sentinel opaque presentation frame is fully replaced: zero sentinel pixels remain when the wear frame is installed, and the image differs",
-    "placement": "every opaque wear pixel lands exactly at bottom centre of the base rect under the existing feet anchor; the controlled actor's coordinates are unchanged",
-    "shared_order": "with a participant body at a greater world Y the body is drawn above the hero; at a smaller Y the hero is above - the shared feet-Y order is preserved",
-    "scale": "the test composes at scale 1; the RL_5 viewer default scale is 1"
+    "proof_in_the_viewer": "at the real compose call: every 255-alpha wear pixel appears with the sprite colour at the anchor; every pixel outside the wear silhouette equals the same composition with a fully transparent controlled sprite, so no Siger and no second hero survives anywhere",
+    "anchor": "a controlled 9x9 probe through the same product function proves the feet anchor; the wear mask is exactly the base rectangle at it",
+    "cross_run": "the flag and no-flag runs driven by the same input: every pixel difference between their unscaled compositions lies inside the hero's 54x102 base rectangle - the wear replaces Siger in place, no shift, no second draw",
+    "installed_image": "the map widget's PhotoImage frame equals the real NEAREST fit of the composition around the hero; the remaining differences are the HUD overlay",
+    "shared_order": "with a participant body at a greater world Y the body is drawn above the hero; at a smaller Y the hero is above - the shared feet-Y order is preserved"
   },
-  "lifecycle": {
-    "training_on": "the wear detail appears in the existing details line; the battle is created and bound as before",
-    "end_turn": "the static frame object is unchanged; the battle state advances normally (round 2, hero hit)",
-    "training_off": "the pre-training snapshot is restored exactly (cast, battle, cast index, hero cell/float, camera, occupancy, AP) and the wear detail clears",
-    "flag_equivalence": "identical battle projection and main label lines with and without the flag on the same actions",
-    "refusal_does_not_block": "a forged sha refuses only the appearance; the training still turns on",
-    "unexpected_errors": "not suppressed (only WearStaticError is turned into a refusal)"
+  "hidden_tk_acceptance": {
+    "method": "tests/test_skirmish_viewer_path.py SkirmishHiddenWindowTest._hidden_run (withdrawn Tk before the first update, no focus, bounded driver, destroy in finally, report_callback_exception checked) extended with optional launch arguments and a check that the image installed in the map widget is the last captured masterless PhotoImage",
+    "scenario_1280x720": "two separate runs (with and without --training-wear) through main -> play: initial, Training ON, Tcl-bound click at cell (69,86), End turn (Ilon approach), Pan view left, Debug ON, Debug OFF, Training OFF, Training ON again",
+    "state_equality": "at every step AP (executor and turn), LIFE, positions, round, current participant, both RNG states, ammo, route, camera and markers are identical with and without the flag",
+    "on_report": "right after ON the real skirmish_report_label already reads the wear line (pose, PORT_ONLY, RGB565, conditional profile and support) with no extra action; the no-flag run has no wear line",
+    "off_restore": "OFF clears the wear detail and restores the pre-training snapshot; the appearance restoration is checked with the animation-phase allowance (the compared battle fields are equal)",
+    "second_size": "1440x1040 short control ON -> move -> OFF",
+    "measured_pixels_1280x720": "training_on: the drawn region equals the expected wear silhouette exactly (drawn 1454 = expected 1454, zero coincidences), feet anchor (706, 439), base rect (679, 337, 54, 102); the installed widget image is 629x472 and differs from the NEAREST fit only in 5443 HUD overlay pixels",
+    "archive_refusal_branch": "wear archive unavailable: the training still turns ON, the reason is in the report, the ordinary sprite stays, End turn works (round 2), and OFF/ON after the failure recovers the wear pose",
+    "death_branch": "marked deterministic preparation (hero LIFE 1) before the real End turn: the training ends on the hero's death, the wear detail clears and no stale wear text remains",
+    "save_browser_branch": "the real Browse save slots callback and load control during the training: the port load refuses, the save sha and the training stay unchanged and the wear frame remains correct - nothing from another save appears",
+    "artifacts": "runs/training-wear-hidden/<label>/<step>-{composition,widget}.png plus manifest.json (size, sha256, training, report, hero cell, camera, pixel results); composition frames are the unscaled product compositions, widget images are the PIL images handed to PhotoImage; no visible-window snapshots exist or are required"
   },
   "negative_controls": {
     "other_sha_52ab": "refused with the reason, previous appearance kept",
     "different_worn_set_under_the_same_sha": "refused with the reason",
     "ambiguous_assembly": "refused before a frame",
     "missing_resource": "refused (group with no wear.pak kind directory)",
+    "unreadable_archive": "refused with the reason, retried later, never pinned",
+    "access_denied": "refused with the reason (PermissionError)",
     "wrong_cell_index": "refused by cut_layer, never clamped",
     "sheet_not_tiling": "refused",
     "missing_had_iad_record": "refused",
     "flag_without_rl_5": "argparse error, no viewer path entered",
-    "stale_frame": "the cache key is (save sha, worn signature): a changed save or worn set can never receive an old frame"
+    "no_flag_no_archive": "wear.pak is never opened",
+    "stale_frame": "the cache key is (save sha, worn signature): a changed save or worn set can never receive an old frame; a transient failure is not cached"
   },
   "not_established": [
     "the native support point of the original sprite (only the PORT_ONLY base-rect convention)",
     "the active wear profile and the identity of the save a run loaded",
     "animation recovery: the pose is static and follows the world position only",
-    "the visible Tk UI: the composition path is tested headlessly; a hidden-Tk driven acceptance of the full scenario list (movement, End turn, panorama, Debug, OFF/ON, death, save replacement) is not part of this record",
+    "visible layout and physical input: the acceptance is a hidden window driven by registered Tcl commands; no visible-window behaviour is claimed",
+    "the fitted-image comparison is exact only around the hero region (the HUD overlay differs elsewhere)",
     "empty background, shadows or the whole character sheet from these two poses"
   ],
   "viewer_training_requirements": [
@@ -86,6 +104,11 @@
     "a pose whose status is EXACT under the transferred orders (row 1 cells; r1c1 used)",
     "structured ambiguity in the details for AMBIGUOUS cells instead of an arbitrary composition (implemented via the refusal reason)",
     "alpha-aware drawing of the RGBA assembly and a statement that only the masked 565 colour is established",
-    "remaining for a visible demonstration: a hidden-Tk acceptance run of the full scenario list and the diagnostic composition frames in runs"
-  ]
+    "hidden-Tk acceptance of the full scenario list (done); a visible demonstration is outside this record"
+  ],
+  "reproduce": {
+    "tests": "python tests/test_training_wear.py; python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest",
+    "launch": "python replay/input_play.py --play rl_5 --save-file tests/fixtures/skirmish/rl5-viewer-slot1.sav --training-wear",
+    "player": "press the Training skirmish button (ON), walk the hero, End turn, pan, Debug, Training OFF and ON again"
+  }
 }

@@ -503,13 +503,15 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
     drawn image are checked - never visible layout.
     """
 
-    def _hidden_run(self, width, height, driver):
+    def _hidden_run(self, width, height, driver, launch=()):
         """Run main/play in one hidden window of this client size.
 
         An unmapped toplevel receives no Configure from the window
         system, so one is generated with the real size and each slave's
         pack options are re-applied to lay the tree out down to nested
-        masters. Returns the recorded steps and the pre-training baseline.
+        masters. `launch` appends optional command-line arguments to the
+        default RL_5 invocation. Returns the recorded steps and the
+        pre-training baseline.
         """
         import re
         import tempfile
@@ -521,6 +523,7 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
         captured, errors, steps = [], [], []
         baseline = {}
         images = []
+        photos = []
 
         class HiddenTk(tkinter.Tk):
             def __init__(self, *a, **k):
@@ -666,8 +669,18 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                 'snapshot': ui.state.get(
                     'skirmish_training_snapshot') is not None,
                 'image': bool(ground.cget('image')),
+                'photo': str(ground.cget('image')),
+                'last_photo': str(photos[-1]) if photos else None,
                 'route': tuple(ui.movement.route),
                 'camera': tuple(ui.movement.camera),
+                'current': sk['current'] if sk else None,
+                'ammo': (dict(sk['state']['ammo'])
+                         if sk and sk['state'].get('ammo') else None),
+                'rng': sk['rng'].getstate() if sk else None,
+                'arm_rng': sk['arm_rng'].getstate() if sk else None,
+                'report': str(ui.state['skirmish_report_label'].cget('text'))
+                if ui.state.get('skirmish_report_label') is not None
+                else None,
             }
             steps.append(step)
             return step
@@ -691,6 +704,7 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
             photo = real_photo(*a, **k)
             if not k and len(a) == 1 and hasattr(a[0], 'getpixel'):
                 images.append(a[0])
+                photos.append(photo)
             return photo
 
         with mock.patch.object(tkinter, 'Tk', HiddenTk), \
@@ -700,7 +714,7 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                     dir=str(ROOT / 'runs'),
                     prefix='hidden-window-') as out:
                 main(['--play', 'rl_5', '--save-file', str(RL5_SAVE),
-                      '--output', out])
+                      '--output', out] + list(launch))
         self.assertEqual(errors, [])
         return steps, baseline
 
@@ -1348,6 +1362,409 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                             'executor_ap', 'executor_max', 'saved_cast',
                             'label_ap', 'life', 'hero_cell', 'ilon',
                             'markers')} for step in steps]}
+
+
+class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
+    """The --training-wear option through the real Viewer in a hidden Tk.
+
+    Same hidden window rules as the parent: withdrawn before the first
+    update, no focus, bounded driver, destroy in finally. The option is an
+    extra launch argument; the scenario is driven through the registered
+    widget commands and the map's own Tcl binding.
+    """
+
+    ARTIFACTS = ROOT / 'runs' / 'training-wear-hidden'
+    COMPARED = ('training', 'button', 'round', 'label_ap', 'life', 'pools',
+                'turn_ap', 'executor_ap', 'executor_max', 'saved_cast',
+                'hero_cell', 'ilon', 'markers', 'rng', 'arm_rng', 'current',
+                'ammo', 'route', 'camera')
+
+    def _driver(self, flag, snaps):
+        def driver(ctx):
+            import tkinter
+            from unittest import mock
+            import replay.input_play as ip
+            root, record, click = ctx['root'], ctx['record'], ctx['click']
+            training, end, attack, ground = ctx['find'](root)
+            real = ip.compose_movement_view
+            observed = []
+
+            def recording(*a, **k):
+                out = real(*a, **k)
+                observed.append((a, k, out, real))
+                return out
+            patcher = mock.patch.object(ip, 'compose_movement_view', recording)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+            def button(prefix):
+                return next(w for w in ctx['widgets'](root)
+                            if isinstance(w, tkinter.Button)
+                            and str(w.cget('text')).startswith(prefix))
+
+            def snap(name):
+                step = record(name, root, ground)
+                entry = {'step': step, 'image': ctx['last_image'](),
+                         'composition': observed[-1][2] if observed else None,
+                         'call': ((observed[-1][0], observed[-1][1],
+                                   observed[-1][3]) if observed else None)}
+                snaps[name] = entry
+                return entry
+
+            root.update()
+            snaps['initial'] = {
+                'step': {'name': 'initial', 'training': False,
+                         'image': bool(ground.cget('image'))},
+                'image': ctx['last_image'](), 'composition': None,
+                'call': None}
+            training.invoke()
+            on = snap('training_on')
+            self.assertTrue(on['step']['training'])
+            if flag:
+                # The real report label already carries the appearance
+                # right after ON - no extra action.
+                self.assertIn('Training wear ON', on['step']['report'])
+                self.assertIn('xbows_guns/rt_stay r1c1', on['step']['report'])
+                self.assertIn('PORT_ONLY', on['step']['report'])
+                self.assertIn('RGB565', on['step']['report'])
+            on['view'] = widget_map_view(root, ctx['captured'][-1], ground)
+            point = on['view'].world_to_widget((834, 778))
+            click(ground, int(round(point[0])), int(round(point[1])))
+            moved = snap('moved')
+            self.assertEqual(moved['step']['hero_cell'], (69, 86))
+            end.invoke()
+            turn = snap('end_turn')
+            self.assertEqual(turn['step']['round'], 2)
+            button('Pan view left').invoke()
+            root.update()
+            panorama = snap('panorama')
+            self.assertNotEqual(panorama['step']['camera'],
+                                turn['step']['camera'])
+            debug = button('Debug layer')
+            debug.invoke()
+            root.update()
+            snap('debug_on')
+            self.assertIn('Debug layer: on',
+                          str(button('Debug layer').cget('text')))
+            debug.invoke()
+            root.update()
+            snap('debug_off')
+            training.invoke()
+            off = snap('training_off')
+            self.assertFalse(off['step']['training'])
+            self.assertIsNone(off['step']['report'] or None)
+            training.invoke()
+            again = snap('training_on_again')
+            self.assertTrue(again['step']['training'])
+            if flag:
+                self.assertIn('Training wear ON', again['step']['report'])
+            # the image installed in the map widget is the last captured one
+            for entry in snaps.values():
+                if entry['step'].get('image') \
+                        and entry['step'].get('last_photo'):
+                    self.assertEqual(entry['step']['photo'],
+                                     entry['step']['last_photo'])
+        return driver
+
+    def _save_artifacts(self, label, snaps):
+        out = self.ARTIFACTS / label
+        out.mkdir(parents=True, exist_ok=True)
+        import hashlib
+        import json
+        manifest = []
+        for name, entry in snaps.items():
+            row = {'step': name}
+            for kind in ('image', 'composition'):
+                image = entry.get(kind)
+                if image is None:
+                    continue
+                path = out / ('%s-%s.png' % (name, kind))
+                image.save(path)
+                row[kind] = {
+                    'path': str(path.relative_to(ROOT)),
+                    'size': list(image.size),
+                    'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+            row['training'] = entry['step']['training']
+            row['report'] = entry['step'].get('report')
+            for key in ('pixels', 'fitted'):
+                if key in entry:
+                    row[key] = entry[key]
+            if 'hero_cell' in entry['step']:
+                row['hero_cell'] = list(entry['step']['hero_cell'])
+                row['camera'] = list(entry['step']['camera'])
+            manifest.append(row)
+        path = out / 'manifest.json'
+        path.write_text(json.dumps(manifest, indent=1), encoding='utf-8')
+        return manifest
+
+    def test_training_wear_through_the_viewer(self):
+        flag, plain = {}, {}
+        self._hidden_run(1280, 720, self._driver(True, flag), ['--training-wear'])
+        self._hidden_run(1280, 720, self._driver(False, plain))
+        for name in flag:
+            if name == 'initial':  # the minimal pre-UI snapshot
+                continue
+            mine, other = flag[name]['step'], plain[name]['step']
+            for key in self.COMPARED:
+                self.assertEqual(mine[key], other[key], (name, key))
+        self.assertIsNotNone(flag['training_on']['composition'])
+        self._check_composition(flag['training_on'])
+        self._check_installed(flag['training_on'])
+        self._check_replacement(flag['training_on'], plain['training_on'])
+        self._save_artifacts('flag-1280x720', flag)
+        self._save_artifacts('no-flag-1280x720', plain)
+
+    def _check_replacement(self, wear_entry, plain_entry):
+        """The flag changes the hero only: wear instead of Siger, in place.
+
+        Two separate runs driven by the same input reach the same state;
+        every difference between their unscaled compositions must lie
+        inside the hero's base rectangle - no shifted sprite, no second
+        hero and no other drawing change.
+        """
+        import numpy
+        a = numpy.asarray(wear_entry['composition']).astype(int)
+        b = numpy.asarray(plain_entry['composition']).astype(int)
+        self.assertEqual(a.shape, b.shape)
+        ys, xs = numpy.nonzero((a != b).any(-1))
+        self.assertGreater(len(ys), 0, 'the appearance did not change')
+        ox, oy, width, height = wear_entry['pixels']['base_rect']
+        self.assertGreaterEqual(int(xs.min()), ox)
+        self.assertLess(int(xs.max()), ox + width)
+        self.assertGreaterEqual(int(ys.min()), oy)
+        self.assertLess(int(ys.max()), oy + height)
+
+    def test_second_size_short_control(self):
+        snaps = {}
+        self._hidden_run(1440, 1040, self._driver(True, snaps),
+                         ['--training-wear'])
+        self._save_artifacts('flag-1440x1040', snaps)
+        for name in ('training_on', 'moved', 'training_off'):
+            self.assertIn(name, snaps)
+        self.assertTrue(snaps['training_on']['step']['training'])
+        self.assertEqual(snaps['moved']['step']['hero_cell'], (69, 86))
+        self.assertFalse(snaps['training_off']['step']['training'])
+
+    def test_no_wear_pak_access_without_the_flag(self):
+        from unittest import mock
+        import training_wear
+        calls = []
+        real = training_wear.wear_pak
+
+        def counting():
+            calls.append(1)
+            return real()
+        snaps = {}
+        with mock.patch.object(training_wear, 'wear_pak', counting):
+            self._hidden_run(1280, 720, self._driver(False, snaps))
+        self.assertEqual(calls, [])
+
+    def test_archive_refusal_keeps_training_working(self):
+        from unittest import mock
+        import training_wear
+        snaps = {}
+
+        def driver(ctx):
+            base = self._driver(True, snaps)
+            root = ctx['root']
+            training, end, attack, ground = ctx['find'](root)
+            # Only the wear archive access is replaced - never the
+            # global Pak class other readers isinstance-check.
+            def unavailable():
+                raise FileNotFoundError('wear.pak')
+            failure = mock.patch.object(training_wear, 'wear_pak',
+                                        unavailable)
+            failure.start()
+            self.addCleanup(failure.stop)
+            with mock.patch.object(training_wear, '_CACHE', {}):
+                training.invoke()
+                refused = snaps.setdefault('refused', {})
+                refused['step'] = ctx['record']('refused', root, ground)
+                refused['image'] = ctx['last_image']()
+                refused['composition'] = None
+                refused['call'] = None
+                self.assertTrue(refused['step']['training'])
+                self.assertIn('previous appearance kept',
+                              refused['step']['report'])
+                self.assertIn('FileNotFoundError',
+                              refused['step']['report'])
+                failure.stop()
+                training.invoke()  # OFF
+                training.invoke()  # ON again: recovered
+                back = snaps.setdefault('recovered', {})
+                back['step'] = ctx['record']('recovered', root, ground)
+                back['image'] = ctx['last_image']()
+                back['composition'] = None
+                back['call'] = None
+                self.assertIn('Training wear ON', back['step']['report'])
+                end.invoke()  # the training still works
+                self.assertEqual(
+                    snaps.setdefault('after_end', {}).setdefault(
+                        'step', ctx['record']('after_end', root, ground))
+                    ['round'], 2)
+
+        self._hidden_run(1280, 720, driver, ['--training-wear'])
+        self._save_artifacts('flag-refusal', snaps)
+
+    def test_death_clears_the_wear(self):
+        snaps = {}
+
+        def driver(ctx):
+            self._driver(True, snaps)(ctx)
+            root, record = ctx['root'], ctx['record']
+            ui = ctx['captured'][-1]
+            sk = ui.state['skirmish']
+            training, end, _attack, ground = ctx['find'](root)
+            self.assertTrue(ui.state.get('skirmish_training'))
+            # Deterministic PREPARATION (marked, not an assertion): the
+            # hero is one hit from death, so the real End turn resolves a
+            # lethal NPC attack through the ordinary path.
+            sk['state']['life']['hero'] = 1
+            sk['state']['pools']['hero'][0] = 1
+            end.invoke()
+            step = record('dead', root, ground)
+            snaps['dead'] = {'step': step, 'image': ctx['last_image']()}
+            self.assertFalse(sk['state']['alive'].get('hero'))
+            if not ui.state.get('skirmish_training'):
+                # the battle ended the training: no stale wear frame/text
+                self.assertIsNone(ui.state.get('training_wear_detail'))
+                self.assertNotIn('Training wear ON',
+                                 str(step.get('report') or ''))
+            else:
+                self.assertIn('Training wear ON',
+                              str(step.get('report') or ''))
+
+        self._hidden_run(1280, 720, driver, ['--training-wear'])
+        self._save_artifacts('flag-death', snaps)
+
+    def test_save_browser_during_training(self):
+        snaps = {}
+
+        def driver(ctx):
+            import tkinter
+            self._driver(True, snaps)(ctx)
+            root, record = ctx['root'], ctx['record']
+            training, _end, _attack, ground = ctx['find'](root)
+            browse = next(w for w in ctx['widgets'](root)
+                          if isinstance(w, tkinter.Button)
+                          and str(w.cget('text')).startswith('Browse save slots'))
+            browse.invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if isinstance(w, tkinter.Toplevel)]
+            self.assertEqual(len(tops), 1)
+            table = next(w for w in ctx['widgets'](tops[0])
+                         if w.winfo_class() == 'Treeview')
+            rows = table.get_children()
+            if not rows:
+                self.skipTest('no configured save slots to browse')
+            table.selection_set(rows[0])
+            root.update()
+            load = next(w for w in ctx['widgets'](tops[0])
+                        if isinstance(w, tkinter.Button)
+                        and str(w.cget('text')).startswith(
+                            'Load area into PORT_ONLY mover'))
+            labels_before = [str(w.cget('text'))
+                             for w in ctx['widgets'](tops[0])
+                             if isinstance(w, tkinter.Label)]
+            if str(load.cget('state')) != 'disabled':
+                load.invoke()
+                root.update()
+            labels_after = [str(w.cget('text'))
+                            for w in ctx['widgets'](tops[0])
+                            if isinstance(w, tkinter.Label)]
+            ui = ctx['captured'][-1]
+            step = record('save attempt', root, ground)
+            snaps['save_attempt'] = {'step': step,
+                                     'image': ctx['last_image']()}
+            # the real product path refuses to replace the save during the
+            # active training: the training and its wear stay, nothing
+            # from another save is shown
+            self.assertTrue(ui.state.get('skirmish_training'))
+            self.assertIn('Training wear ON', str(step.get('report') or ''))
+            from training_wear import TRAINED_SAVE_SHA256
+            self.assertEqual(ui.state.get('saved_save_sha256'),
+                             TRAINED_SAVE_SHA256)
+            self.assertIsNotNone(ui.state.get('skirmish'))
+            if str(load.cget('state')) != 'disabled':
+                refusal = [t for t in labels_after
+                           if t not in labels_before]
+                self.assertTrue(any('unavailable' in t or 'rejected' in t
+                                    or 'Close the active' in t
+                                    for t in refusal), refusal)
+
+        self._hidden_run(1280, 720, driver, ['--training-wear'])
+        self._save_artifacts('flag-save-browser', snaps)
+
+    def _check_composition(self, entry):
+        """The real unscaled composition around the controlled hero."""
+        import numpy
+        from PIL import Image
+        args, kwargs = list(entry['call'][0]), dict(entry['call'][1])
+        real = entry['call'][2]
+        composition = entry['composition']
+        wear = numpy.asarray(kwargs['presentation'].frame())
+        kwargs['presentation'] = None
+        # The same product composition with a controlled sprite input: a
+        # fully transparent sprite gives the background, a 9x9 opaque
+        # probe gives the exact feet anchor the renderer uses.
+        background = real(
+            *args[:2], Image.new('RGBA', (54, 102), (0, 0, 0, 0)), **kwargs)
+        probe = real(
+            *args[:2], Image.new('RGBA', (9, 9), (255, 0, 255, 255)),
+            **kwargs)
+        comp = numpy.asarray(composition).astype(int)
+        bg = numpy.asarray(background).astype(int)
+        pr = numpy.asarray(probe).astype(int)
+        ys, xs = numpy.nonzero((pr != bg).any(-1))
+        self.assertEqual(len(ys), 81, 'the 9x9 probe must be fully drawn')
+        feet_x = int(round((xs.min() + xs.max() + 1) / 2.0))
+        feet_y = int(ys.max()) + 1
+        height, width = wear.shape[:2]
+        oy, ox = feet_y - height, feet_x - width // 2
+        alpha = wear[:, :, 3]
+        expected = numpy.zeros(comp.shape[:2], bool)
+        expected[oy:oy + height, ox:ox + width] = alpha > 0
+        drawn = (comp != bg).any(-1)
+        # exactly one hero, at the base-rect anchor, never outside it
+        self.assertFalse((drawn & ~expected).any(),
+                         'drawn outside the wear silhouette')
+        exact = alpha == 255
+        region = comp[oy:oy + height, ox:ox + width]
+        self.assertFalse(((region != wear[:, :, :3].astype(int)).any(-1)
+                          & exact).any(), 'wear colour/position mismatch')
+        # Every wear-transparent pixel shows the plain background: no old
+        # silhouette and no second hero under or beside the wear pose.
+        outside = ~expected
+        self.assertFalse((comp[outside] != bg[outside]).any(),
+                         'a pixel outside the wear silhouette changed')
+        entry['pixels'] = {'drawn': int(drawn.sum()),
+                           'expected': int(expected.sum()),
+                           'feet': [feet_x, feet_y],
+                           'base_rect': [ox, oy, width, height]}
+
+    def _check_installed(self, entry):
+        """The widget image against the real fit of the composition."""
+        import numpy
+        from PIL import Image
+        image = entry['image']
+        expected = entry['composition'].resize(
+            image.size, Image.Resampling.NEAREST)
+        diff = (numpy.asarray(expected).astype(int)
+                != numpy.asarray(image).astype(int)).any(-1)
+        view = entry['view']
+        point = view.world_to_widget(
+            (entry['step']['hero_cell'][0] * 12 + 6,
+             entry['step']['hero_cell'][1] * 9 + 4))
+        hx = point[0] - view.image_rect[0]
+        hy = point[1] - view.image_rect[1]
+        box = (int(hx) - 60, int(hy) - 140, int(hx) + 60, int(hy) + 10)
+        inside = diff[max(0, box[1]):box[3], max(0, box[0]):box[2]]
+        self.assertFalse(inside.any(),
+                         'the map around the hero differs from the '
+                         'fitted composition')
+        entry['fitted'] = {'size': list(image.size),
+                           'diff_pixels': int(diff.sum())}
 
 
 class ViewerLayoutTest(unittest.TestCase):

@@ -292,6 +292,75 @@ class TrainingWearCompositionTest(unittest.TestCase):
                              (feet, pixel))
 
 
+class WearAccessFailureTest(unittest.TestCase):
+    """An unreadable wear.pak keeps the previous appearance and is retried."""
+
+    def setUp(self):
+        from unittest import mock
+        import training_wear
+        self.training_wear = training_wear
+        # Isolated caches: no result depends on test order.
+        for name, value in (('_CACHE', {}), ('_WEAR_PAK', [])):
+            patcher = mock.patch.object(training_wear, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    @staticmethod
+    def _present(save):
+        import training_wear
+        return training_wear.training_wear_presentation(
+            True, True, save['saved_save_sha256'], save['saved_worn'])
+
+    def test_unreadable_archive_is_reported_and_retried(self):
+        from unittest import mock
+        save = saved_state()
+        with mock.patch('pak_reader.Pak',
+                        side_effect=FileNotFoundError('wear.pak')):
+            frame, detail = self._present(save)
+        self.assertIsNone(frame)
+        self.assertIn('previous appearance kept', detail)
+        self.assertIn('FileNotFoundError', detail)
+        self.assertIn('wear.pak', detail)
+        # The temporary failure is not pinned: the same save and worn set
+        # resolve once the archive is readable again.
+        frame, detail = self._present(save)
+        self.assertIsNotNone(frame)
+        self.assertIn('Training wear ON', detail)
+
+    def test_permission_denied_is_reported(self):
+        from unittest import mock
+        save = saved_state()
+        with mock.patch('pak_reader.Pak',
+                        side_effect=PermissionError('wear.pak')):
+            frame, detail = self._present(save)
+        self.assertIsNone(frame)
+        self.assertIn('PermissionError', detail)
+
+    def test_programming_errors_are_not_hidden(self):
+        from unittest import mock
+        save = saved_state()
+        with mock.patch('pak_reader.Pak',
+                        side_effect=ValueError('bug in the reader')):
+            with self.assertRaises(ValueError):
+                self._present(save)
+
+    def test_successful_assembly_is_not_redecoded(self):
+        from unittest import mock
+        save = saved_state()
+        first, _detail = self._present(save)
+        self.assertIsNotNone(first)
+        calls = []
+        real = self.training_wear.wear_pak
+
+        def counting():
+            calls.append(1)
+            return real()
+        with mock.patch.object(self.training_wear, 'wear_pak', counting):
+            again, _detail = self._present(save)
+        self.assertEqual(calls, [])
+        self.assertIs(first.frame(), again.frame())
+
+
 class _Label(object):
     def __init__(self):
         self.texts = []
