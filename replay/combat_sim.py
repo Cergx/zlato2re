@@ -951,6 +951,11 @@ def _ai_turn_steps(sk, actor, target, clock=None):
                           sk['round'])
         for ev in out:
             yield ('event', ev)
+        # ONE step_attack is over: an explicit boundary lets a stepped
+        # consumer show the whole packet without pulling the generator
+        # ahead (the next item would run the next decision, target pick
+        # or draw). Not a journal event - nothing is appended to `out`.
+        yield ('packet_end', None)
         if not out:
             break
         if out[0].get('refused') == 'no-ap':

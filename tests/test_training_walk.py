@@ -674,6 +674,7 @@ class TrainingWalkTest(unittest.TestCase):
         """Tick one NPC turn to its end; (ui, sk, turn, staged lines)."""
         ui, sk = self._walk_and_end_turn()
         ui.state['training_npc_attacks'] = attacks
+        ui.state['skirmish_report_label'] = _Label()
         if life is not None:
             sk['state']['life']['hero'] = life
         turn = ui.state['npc_turn']
@@ -702,7 +703,11 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertIn('hit 21', hits[1])
         self.assertIn('LIFE 35', hits[1])
         self.assertIn('AP 1', hits[1])
-        self.assertIn('control returned', text[-1])
+        # the handoff rides in the details: the visible main line stays the
+        # status of the finished turn (round, LIFE, AP), never a bare return
+        self.assertIn('Skirmish r2', ui.label.texts[-1])
+        self.assertIn('LIFE 35', ui.label.texts[-1])
+        self.assertIn('control returned', ui.state['skirmish_report_label'].text)
         # the stages are held: a repeated tick at the same time changes
         # nothing and does not pull the generator ahead
         ui2, sk2 = self._walk_and_end_turn()
@@ -733,6 +738,41 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual(sk_a['arm_rng'].getstate(),
                          sk_b['arm_rng'].getstate())
 
+    def test_each_of_three_turns_matches_the_baseline_model(self):
+        # The whole three-turn training compared with the run without the
+        # pacing flag after EVERY turn: journal, both RNGs, ammo, AP, LIFE,
+        # positions, round and the training status.
+        runs = []
+        for flag in (False, True):
+            ui, sk = self._walk_and_end_turn()
+            ui.state['training_npc_attacks'] = flag
+            ui.state['skirmish_report_label'] = _Label()
+            per_turn = []
+            for i in range(3):
+                if i:
+                    ui._end_turn()
+                turn = ui.state.get('npc_turn')
+                for d in range(0, 20000, 10):
+                    ui.npc_turn_tick(20000 + i * 20000 + d)
+                    if ui.state.get('npc_turn') is None:
+                        break
+                per_turn.append({
+                    'events': list(turn['events']),
+                    'life': dict(sk['state']['life']),
+                    'pools': {k: list(v)
+                              for k, v in sk['state']['pools'].items()},
+                    'positions': dict(sk['state']['positions']),
+                    'ammo': dict(sk['state']['ammo']),
+                    'round': sk['round'],
+                    'rng': sk['rng'].getstate(),
+                    'arm': sk['arm_rng'].getstate(),
+                    'training': ui.training()})
+                if not ui.training():
+                    break
+            runs.append(per_turn)
+        self.assertEqual(len(runs[0]), 3)
+        self.assertEqual(runs[0], runs[1])
+
     def test_killing_packet_is_not_split(self):
         # the hero's LIFE is below the first hit: the packet carries the
         # hit AND the death, and must end the turn exactly once
@@ -742,7 +782,131 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual(sk['state']['life']['hero'], 0)
         self.assertIsNone(ui.state.get('npc_turn'))
         self.assertTrue(any('DOWN' in t for _d, t in lines), lines)
-        self.assertIn('control returned', lines[-1][1])
+        # The death ends the run: finish shows the over/restore message and
+        # no handoff line is printed after it (it used to overwrite it).
+        self.assertIn('hero down', ui.label.texts[-1])
+        self.assertIn('restored', ui.label.texts[-1])
+        self.assertFalse(any('control returned' in t for _d, t in lines))
+
+    def _turn_pauses(self, ui, sk, turn, now0):
+        """Tick one NPC turn, returning the state seen at each held result."""
+        holds = []
+        seen = None
+        for d in range(0, 15000, 10):
+            now = now0 + d
+            due = turn.get('due')
+            if due is not None and now >= due and due != seen:
+                # sampled at the LAST tick of the hold, before the next
+                # stage is pulled
+                seen = due
+                holds.append({
+                    'line': ui.state.get('npc_attack_line'),
+                    'cast': ui.state['saved_cast'][0],
+                    'tail': ui.state['saved_cast'][1:],
+                    'model': (sk['state']['life']['hero'],
+                              sk['state']['pools']['hero'][0],
+                              sk['state']['pools']['hero'][1]),
+                    'ilon_ap': sk['state']['pools']['ilon'][1],
+                    'round': sk['round']})
+            ui.npc_turn_tick(now)
+            if ui.state.get('npc_turn') is None:
+                break
+        return holds
+
+    def test_every_result_hold_publishes_the_live_pools(self):
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = True
+        detail = ui.state['skirmish_report_label'] = _Label()
+        base = ui.state['saved_cast']
+        seen = []
+        for i in range(3):
+            if i:
+                ui._end_turn()
+            turn = ui.state['npc_turn']
+            holds = [hold for hold in
+                     self._turn_pauses(ui, sk, turn, 5000 + i * 10000)
+                     if 'hit' in hold['line'] or 'miss' in hold['line']
+                     or 'DOWN' in hold['line'] or 'refused' in hold['line']]
+            seen.extend((hold['cast'], hold['tail']) for hold in holds)
+            if i == 0:
+                self.assertEqual([h['cast'] for h in holds],
+                                 [(56, 50, 30), (35, 50, 30)])
+            if i == 1:
+                self.assertEqual([h['ilon_ap'] for h in holds], [12, 4])
+                self.assertEqual([h['model'][0] for h in holds], [35, 35])
+            if i == 2:
+                self.assertEqual([h['model'][0] for h in holds], [11, 0])
+                self.assertEqual([h['cast'][0] for h in holds], [11, 0])
+            if not ui.training():
+                break
+        for cast, tail in seen:
+            self.assertEqual(tail, base[1:])
+        self.assertFalse(ui.training())
+
+    def test_the_finished_status_and_report_survive_the_handoff(self):
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = True
+        detail = ui.state['skirmish_report_label'] = _Label()
+        texts = []
+        for i in range(3):
+            if i:
+                ui._end_turn()
+            turn = ui.state['npc_turn']
+            self._turn_pauses(ui, sk, turn, 5000 + i * 10000)
+            texts.append((ui.label.texts[-1], detail.text))
+            if not ui.training():
+                break
+        first, report = texts[0]
+        self.assertIn('Skirmish r2', first)
+        self.assertIn('LIFE 35', first)
+        self.assertIn('AP 38', first)
+        self.assertIn('resolver', report)
+        self.assertIn('approach', report)
+        self.assertIn('Skirmish r3', texts[1][0])
+        last, last_report = texts[-1]
+        self.assertIn('hero down', last)
+        self.assertIn('restored', last)
+        self.assertNotIn('control returned', last)
+        self.assertFalse(ui.training())
+
+    def test_no_generator_step_runs_while_a_result_is_held(self):
+        import combat_sim
+        counts = {'decision': 0, 'target': 0, 'attack': 0, 'begin': 0}
+        names = {'decision': '_resolver_decision', 'target': '_ai_target',
+                 'attack': 'step_attack', 'begin': 'begin_turn'}
+        originals = {key: getattr(combat_sim, name)
+                     for key, name in names.items() if hasattr(combat_sim, name)}
+
+        def wrap(key, fn):
+            def inner(*args, **kwargs):
+                counts[key] += 1
+                return fn(*args, **kwargs)
+            return inner
+        try:
+            for key, fn in originals.items():
+                setattr(combat_sim, names[key], wrap(key, fn))
+            ui, sk = self._walk_and_end_turn()
+            ui.state['training_npc_attacks'] = True
+            turn = ui.state['npc_turn']
+            held = None
+            for d in range(0, 12000, 10):
+                now = 5000 + d
+                due = turn.get('due')
+                if due is not None and now < due:
+                    if held is None:
+                        held = dict(counts)
+                    else:
+                        self.assertEqual(
+                            counts, held,
+                            'generator advanced during the hold')
+                else:
+                    held = None
+                ui.npc_turn_tick(now)
+                if ui.state.get('npc_turn') is None:
+                    break
+        finally:
+            for key, fn in originals.items():
+                setattr(combat_sim, names[key], fn)
 
     def test_cancel_after_the_first_damage_stops_the_second_attack(self):
         ui, sk = self._walk_and_end_turn()
@@ -760,6 +924,23 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual(sk['state']['life']['hero'], 56)
         hits = [e for e in turn['events'] if e.get('via') in ('mean', 'chain')]
         self.assertEqual(len(hits), 1)
+
+    def test_off_clears_the_stage_line_and_late_ticks_change_nothing(self):
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = True
+        turn = ui.state['npc_turn']
+        ui.npc_turn_tick(5000)
+        ui.npc_turn_tick(5010)
+        self.assertIsNotNone(ui.state.get('npc_attack_line'))
+        ui._cancel_npc_turn()  # OFF / discard path
+        self.assertIsNone(ui.state.get('npc_attack_line'))
+        self.assertIsNone(ui.state.get('npc_turn'))
+        texts = list(ui.label.texts)
+        cast = ui.state['saved_cast']
+        for now in range(5100, 9000, 10):
+            ui.npc_turn_tick(now)
+        self.assertEqual(ui.label.texts, texts)
+        self.assertEqual(ui.state['saved_cast'], cast)
 
     def test_the_approach_sequence_is_clock_base_invariant(self):
         # The stepped approach works in a LOCAL clock: phase + (clock - start).

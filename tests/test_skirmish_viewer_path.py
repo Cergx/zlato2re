@@ -504,6 +504,7 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
     """
 
     def _hidden_run(self, width, height, driver, launch=()):
+        import hashlib
         """Run main/play in one hidden window of this client size.
 
         An unmapped toplevel receives no Configure from the window
@@ -714,12 +715,16 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
         from PIL import ImageTk
         real_photo = ImageTk.PhotoImage
 
+        pixels = ctx['pixels'] = {}
+
         def capturing_photo(*a, **k):
             # Only the masterless ground-image creations are recorded.
             photo = real_photo(*a, **k)
             if not k and len(a) == 1 and hasattr(a[0], 'getpixel'):
                 images.append(a[0])
                 photos.append(photo)
+                pixels[str(photo)] = hashlib.sha1(
+                    a[0].tobytes()).hexdigest()
             return photo
 
         with mock.patch.object(tkinter, 'Tk', HiddenTk), \
@@ -2228,13 +2233,16 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertIsNotNone(record['first_step_ms'])
 
     def test_npc_attacks_are_staged_in_the_hidden_window(self):
-        # Real Tk through main: with --training-npc-attacks the NPC turn is
-        # shown stage by stage (decision, first result, second result,
-        # control returned) on the existing label, each stage held.
+        # Real Tk through main at 1280x720 with the explicit save: three
+        # consecutive NPC turns. Every visible stage is recorded with the
+        # ACTUAL widget width, the parent bounds, padding/border, the font
+        # measurement, the live model and the pixel hash of the INSTALLED
+        # PhotoImage. A narrowed probe area is the negative control.
         record = {}
 
         def driver(ctx):
             import time
+            import tkinter
             import tkinter.font
             root = ctx['root']
             errors = ctx['errors']
@@ -2242,6 +2250,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             training.invoke()
             root.update()
             ui = ctx['captured'][-1]
+            detail = ui.state.get('skirmish_report_label')
 
             def pump(wait=0.002):
                 deadline = time.perf_counter() + wait
@@ -2259,57 +2268,123 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 pump()
                 if ui.state.get('walk_command') is None:
                     break
-            end.invoke()
             font = tkinter.font.Font(font=ui.label.cget('font'))
-            lines = []
-            photos = set()
+            stages = []
+            turns = []
             began = time.monotonic()
-            for _ in range(4000):
-                pump()
-                label = str(ui.label.cget('text'))
-                if label and (not lines or lines[-1]['text'] != label):
-                    lines.append({
-                        't_ms': round((time.monotonic() - began) * 1000),
-                        'width': ui.label.winfo_reqwidth(),
-                        'text_px': font.measure(label),
-                        'text': label})
-                image = ground.cget('image')
-                if image:
-                    photos.add(str(image))
-                if ui.state.get('npc_turn') is None and lines:
+            for turn_no in range(3):
+                end.invoke()
+                started = time.monotonic()
+                last = object()
+                for _ in range(8000):
+                    pump()
+                    main = str(ui.label.cget('text'))
+                    if main != last:
+                        last = main
+                        width = ui.label.winfo_width()
+                        parent = ui.label.master.winfo_width()
+                        border = int(ui.label.cget('borderwidth'))
+                        pad = int(ui.label.cget('padx'))
+                        image = ground.cget('image')
+                        sk = ui.state.get('skirmish') or {}
+                        state = sk.get('state') or {}
+                        stages.append({
+                            'turn': turn_no + 1,
+                            't_ms': round((time.monotonic() - began) * 1000),
+                            'turn_ms': round((time.monotonic() - started) * 1000),
+                            'main': main,
+                            'details': (str(detail.cget('text'))
+                                        if detail is not None else None),
+                            'width': width, 'parent_width': parent,
+                            'available': min(width, parent) - 2 * border - 2 * pad,
+                            'text_px': font.measure(main),
+                            'saved_cast0': (ui.state.get('saved_cast')
+                                            or [None])[0],
+                            'round': sk.get('round'),
+                            'current': sk.get('current'),
+                            'hero_life': (state.get('life') or {}).get('hero'),
+                            'hero_ap': ((state.get('pools') or {})
+                                        .get('hero') or [None, None])[1],
+                            'ilon_ap': ((state.get('pools') or {})
+                                        .get('ilon') or [None, None])[1],
+                            'photo': ctx['pixels'].get(str(image))
+                            if image else None,
+                        })
+                    if ui.state.get('npc_turn') is None:
+                        break
+                turns.append({'turn': turn_no + 1,
+                              'training': ui.training(),
+                              'last': stages[-1]['main']})
+                if not ui.training():
                     break
-            sk = ui.state['skirmish']
-            record.update({
-                'lines': lines, 'photos': sorted(photos),
-                'hero_life': sk['state']['life']['hero'],
-                'hero_ap': sk['state']['pools']['hero'][1],
-                'ilon_ap': sk['state']['pools']['ilon'][1],
-                'round': sk['round'], 'errors': list(errors)})
+            # negative control: the same font/text in a really narrow area
+            long_text = max((s['main'] for s in stages), key=len)
+            narrow = tkinter.Frame(root, width=140, height=40)
+            narrow.pack_propagate(False)
+            probe = tkinter.Label(narrow, text=long_text,
+                                  font=ui.label.cget('font'))
+            narrow.pack()
+            probe.pack()
+            root.update()
+            narrow_available = (narrow.winfo_width() if narrow.winfo_width() > 1
+                                else 140) - 2 * int(probe.cget('borderwidth')) \
+                                - 2 * int(probe.cget('padx'))
+            self.assertGreater(probe.winfo_reqwidth(), 140)  # same text, real
+            record.update({'stages': stages, 'turns': turns,
+                           'narrow': {'available': narrow_available,
+                                      'text_px': font.measure(long_text)},
+                           'errors': list(errors)})
 
         self._hidden_run(1280, 720, driver,
                          ['--training-wear', '--training-walk',
                           '--training-npc-walk', '--training-npc-attacks'])
-        lines = record['lines']
-        text = [line['text'] for line in lines]
-        joined = ' | '.join(text)
+        stages = record['stages']
         self.assertEqual(record['errors'], [])
-        self.assertTrue(any('decide' in t for t in text), joined)
-        hits = [line for line in lines if ' hit ' in line['text']]
-        self.assertEqual(len(hits), 2, joined)
-        self.assertIn('hit 24', hits[0]['text'])
-        self.assertIn('LIFE 56', hits[0]['text'])
-        self.assertIn('hit 21', hits[1]['text'])
-        self.assertIn('LIFE 35', hits[1]['text'])
-        self.assertTrue(any('control returned' in t for t in text), joined)
-        # each stage is held for at least its own read interval
-        before = [line for line in lines
-                  if 'decide' in line['text'] and line['t_ms'] <= hits[0]['t_ms']]
-        self.assertGreaterEqual(hits[0]['t_ms'] - before[-1]['t_ms'], 350)
-        # the compact line fits the widget it is shown in
-        for line in lines:
-            self.assertGreaterEqual(line['width'], line['text_px'], line)
-        self.assertEqual((record['hero_life'], record['ilon_ap'],
-                          record['round']), (35, 0, 2))
+        # every stage fits the widget it is really shown in
+        for stage in stages:
+            self.assertGreaterEqual(stage['available'], stage['text_px'],
+                                    stage['main'])
+            self.assertGreater(stage['width'], 0, stage['main'])
+        # the negative control: the same text does NOT fit the narrow area
+        self.assertGreater(record['narrow']['text_px'],
+                           record['narrow']['available'])
+        results = [s for s in stages
+                   if ' hit ' in s['main'] or ' miss ' in s['main']
+                   or 'DOWN' in s['main']]
+        by_turn = {}
+        for stage in results:
+            by_turn.setdefault(stage['turn'], []).append(stage)
+        self.assertEqual(len(by_turn[1]), 2)
+        self.assertIn('hit 24', by_turn[1][0]['main'])
+        self.assertIn('LIFE 56', by_turn[1][0]['main'])
+        self.assertIn('hit 21', by_turn[1][1]['main'])
+        self.assertIn('LIFE 35', by_turn[1][1]['main'])
+        self.assertEqual(len(by_turn[2]), 2)
+        for stage in by_turn[2]:
+            self.assertIn('miss', stage['main'])
+        self.assertEqual(len(by_turn[3]), 2)
+        self.assertIn('hit 24', by_turn[3][0]['main'])
+        self.assertIn('DOWN', by_turn[3][1]['main'])
+        # the saved cast mirror follows the model at every result
+        for stage in results:
+            self.assertEqual(tuple(stage['saved_cast0'][:1]),
+                             (stage['hero_life'],), stage['main'])
+        # the third turn ends the training: no handoff after the death
+        self.assertFalse(record['turns'][-1]['training'])
+        self.assertIn('hero down', record['turns'][-1]['last'])
+        self.assertIn('restored', record['turns'][-1]['last'])
+        self.assertFalse(any('control returned' in s['main']
+                             for s in stages))
+        # the holds follow the PORT_ONLY intervals within the scheduler
+        ordered = [s for s in stages if s['turn_ms'] > 0]
+        for before, after in zip(ordered, ordered[1:]):
+            if before['turn'] != after['turn']:
+                continue
+            gap = after['turn_ms'] - before['turn_ms']
+            if ' decide ' in before['main']:
+                self.assertGreaterEqual(gap, 300)
+            if ' hit ' in before['main'] or ' miss ' in before['main']:
+                self.assertGreaterEqual(gap, 650)
         import json
         out = self.ARTIFACTS / 'npc-attacks'
         out.mkdir(parents=True, exist_ok=True)

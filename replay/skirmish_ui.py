@@ -284,6 +284,7 @@ class SkirmishUI:
         training or save.
         """
         turn = self.state.pop('npc_turn', None)
+        self.state['npc_attack_line'] = None
         if turn is None:
             return False
         turn['cancelled'] = True
@@ -470,6 +471,7 @@ class SkirmishUI:
         if tgt_ap is not None:
             line += ' AP %s' % tgt_ap
         self.state['npc_attack_line'] = line
+        self._publish_pools(sk)  # the cast mirror follows the live model
         self._show(line)
         return line
 
@@ -520,17 +522,19 @@ class SkirmishUI:
                     kind, payload = next(turn['run'])
             except StopIteration:
                 self.state['npc_turn'] = None
-                self.finish(sk, turn['events'])
-                if attacks:
-                    # shown AFTER the finish line so the return of control
-                    # stays the visible main line
-                    line = ('control returned to %s'
-                            % str(sk.get('current', 'hero')).capitalize())
-                    self.state['npc_attack_line'] = line
-                    self._show(line)
+                if attacks and not battle_over(sk['state']):
+                    # the handoff rides in the details: the status line of
+                    # finish (round, LIFE, AP) stays the visible main line
+                    self.finish(sk, turn['events'],
+                                note='control returned to %s'
+                                % str(sk.get('current', 'hero')).capitalize())
+                else:
+                    self.finish(sk, turn['events'])
                 return False
             if kind == 'wait':
                 return False
+            if kind == 'packet_end':
+                continue  # only meaningful inside a packet drain
             if kind == 'event':
                 turn['events'].append(payload)
                 if payload.get('src') and turn.get('actor') is None:
@@ -555,9 +559,9 @@ class SkirmishUI:
                             kind2, payload2 = next(turn['run'])
                         except StopIteration:
                             break
-                        if kind2 == 'event' and (
-                                payload2.get('via') in ('mean', 'chain')
-                                or 'death' in payload2):
+                        if kind2 == 'packet_end':
+                            break  # the explicit end of this step_attack
+                        if kind2 == 'event':
                             turn['events'].append(payload2)
                             packet.append(payload2)
                             continue
@@ -617,7 +621,8 @@ class SkirmishUI:
 
         Only entry 0 (hero life, EP, AP) is replaced; the rest of the saved
         cast record is the loaded save's data and is never rewritten. Called
-        on every published walk step and at each finish, never a finish.
+        on every published walk step, at each staged attack result and at
+        each finish.
         """
         cast = self.state.get('saved_cast')
         if cast is None or sk is None:
@@ -639,8 +644,12 @@ class SkirmishUI:
         positions['hero'] = tuple(self.movement.current_cell)
         self.movement.sync_participants(positions)
 
-    def finish(self, sk, events):
-        """Apply one action's events: occupancy, pools mirror, report."""
+    def finish(self, sk, events, note=None):
+        """Apply one action's events: occupancy, pools mirror, report.
+
+        note is appended to the details report only (the visible status
+        line is never replaced by it).
+        """
         self.sync_occupancy(sk)
         st = sk['state']
         tick = 0
@@ -691,6 +700,8 @@ class SkirmishUI:
             self._refresh()
             return
         report = self.report(events)
+        if note:
+            report.append(note)
         self._show(
             '%sSkirmish r%d turn=%s: hero LIFE %d EP %d AP %d | Ilon LIFE %d '
             '| ammo %d'
