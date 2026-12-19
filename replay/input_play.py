@@ -334,7 +334,8 @@ def compose(scene, player, sprite, scale=1, debug=False,
 
 def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
                           target_markers=(), participant_bodies=(),
-                          debug=True):
+                          debug=True, visibility_sink=None,
+                          visibility_target=None):
     """Compose the observed terrain patch and independent controlled entity.
 
     `presentation`, when supplied, is the RL_5 resource-backed locomotion
@@ -378,6 +379,20 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
               for body in participant_bodies]
     world = compose(scene, movement.controlled, sprite, scale=1,
                     extra_persons=bodies, player_anchor=player_anchor)
+    if visibility_sink is not None:
+        # The target's VISIBLE opaque pixels on the same world canvas: the
+        # same draw list, order, anchors and integer placement as the
+        # composition itself (scene_render.person_visibility_mask).
+        from scene_render import person_visibility_mask
+        player_record = None
+        if movement.controlled is not None and sprite is not None:
+            player_record = {'_sprite': sprite,
+                             'x': movement.controlled.x,
+                             'y': movement.controlled.y,
+                             '_is_player': True, '_anchor': player_anchor}
+        visibility_sink['world_mask'] = person_visibility_mask(
+            world.size, scene, player=player_record,
+            extra_persons=bodies, target_actor=visibility_target)
     draw = ImageDraw.Draw(world)
     if debug:
         for column, row in movement.supported_cells:
@@ -405,6 +420,16 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
     frame.paste(world.crop((x, y, x + width, y + height)), (0, 0))
     if scale != 1:
         frame = frame.resize((frame.width // scale, frame.height // scale), Image.NEAREST)
+    if visibility_sink is not None:
+        # Exactly the image's own crop and scale, so every mask pixel is
+        # the pixel that is displayed there.
+        mask = Image.new('L', tuple(movement.scenario['frame_size']))
+        mask.paste(visibility_sink['world_mask'].crop(
+            (x, y, x + width, y + height)), (0, 0))
+        if scale != 1:
+            mask = mask.resize((mask.width // scale, mask.height // scale),
+                               Image.NEAREST)
+        visibility_sink['mask'] = mask
     return frame
 
 
@@ -3674,12 +3699,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 markers.insert(0, state['zemfira_target'])
             presentation = training_wear_frame_for_state() \
                 or entity_presentation
-            return compose_movement_view(
+            target_actor = (lmb_attack_target()
+                            if lmb_attack_enabled() else None)
+            sink = {}
+            image = compose_movement_view(
                 scene, movement, sprite, scale,
                 presentation=presentation,
                 target_markers=tuple(markers),
                 participant_bodies=tuple(bodies.values()),
-                debug=state['debug_layer'])
+                debug=state['debug_layer'],
+                visibility_sink=sink if target_actor else None,
+                visibility_target=target_actor)
+            pending_target_mask[0] = sink.get('mask')
+            return image
         if l13_movement is not None:
             return compose_l13_movement_view()
         return compose(scene, player, sprite, scale,
@@ -3810,6 +3842,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     # this one runs a callback that refreshes for a NEWER state) makes
     # the outer composition stale - it must never install over it.
     refresh_generation = 0
+    # The mask of the composition being built: published into holder only
+    # together with the image it belongs to, under the generation guard.
+    pending_target_mask = [None]
 
     def refresh(*, request_focus=True):
         nonlocal refresh_generation
@@ -3852,6 +3887,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 button.configure(text=text)
         viewport_offset = viewport['offset']
         display_dialogue = None
+        pending_target_mask[0] = None
         if movement is not None:
             img = compose_world_view()
             viewport_status_label.configure(text=movement.status())
@@ -4017,6 +4053,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         holder['client_size'] = client_size
         holder['fit_scale'] = fit_scale
         holder['display_size'] = (photo.width(), photo.height())
+        target_mask = pending_target_mask[0]
+        if target_mask is not None and display_size != source_frame_size:
+            target_mask = target_mask.resize(display_size,
+                                             Image.Resampling.NEAREST)
+        holder['target_mask'] = target_mask
         label.configure(image=photo)
         if generation != refresh_generation:
             return
@@ -4033,6 +4074,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # Focus is opt-in: background-safe consumers must never steal it.
         if request_focus and os.environ.get('ZLATO2RE_TK_FOCUS') == '1' and root_alive():
             root.focus_force()
+        update_lmb_attack_hint()
         try:
             refresh_scene_overview()
         except NameError:
@@ -6781,6 +6823,79 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             held_dialogue_digits.clear()
 
 
+    def lmb_attack_target():
+        """The actor the Attack button acts on for the hero, or None.
+
+        SkirmishUI steps the hero's attack against 'ilon'
+        (step_attack(st, 'hero', 'ilon', ...)), so the direct click uses
+        the same target - it never chooses a target itself.
+        """
+        sk = state.get('skirmish')
+        if sk is None:
+            return None
+        st = sk.get('state') or {}
+        if not st.get('alive', {}).get('ilon'):
+            return None
+        return 'ilon'
+
+    def lmb_attack_enabled():
+        """PORT_ONLY LMB attack: only in ACTIVE training with the flag."""
+        return (bool(state.get('training_hero_attacks'))
+                and bool(state.get('skirmish_training'))
+                and lmb_attack_target() is not None)
+
+    def lmb_attack_click(event):
+        """Consume ONE click on a visible enemy pixel as one Attack.
+
+        The mask was published with the installed image (holder, under the
+        refresh generation guard) and the current feature state is checked
+        again here: an old mask can never attack for a new camera, pose or
+        battle. The same run_skirmish_attack path as the button runs - a
+        refusal, a miss or missing AP never falls through to walking.
+        """
+        if not lmb_attack_enabled():
+            return False
+        mask = holder.get('target_mask')
+        image_rect = holder.get('image_rect')
+        if mask is None or image_rect is None:
+            return False
+        if state['inventory_visible'] or not presentation.closed:
+            return False
+        if any(state[name] is not None for name in (
+                'global_map_window', 'trade_window', 'save_window',
+                'save_scene_window', 'spell_window',
+                'saved_owner_items_window')):
+            return False
+        left, top, width, height = (int(value) for value in image_rect)
+        if not (left <= event.x < left + width
+                and top <= event.y < top + height):
+            return False
+        x, y = event.x - left, event.y - top
+        if not (0 <= x < mask.width and 0 <= y < mask.height):
+            return False
+        if mask.getpixel((x, y)) <= 0:
+            return False
+        run_skirmish_attack()
+        return True
+
+    def update_lmb_attack_hint():
+        hint = state.get('skirmish_lmb_hint')
+        if hint is None:
+            return
+        if not state.get('training_hero_attacks'):
+            text = ''
+        elif not lmb_attack_enabled():
+            text = ('LMB attack: no living enemy is bound right now; '
+                    'the Attack button stays available.')
+        elif holder.get('target_mask') is None:
+            text = ('LMB attack: no visible enemy body in this frame; '
+                    'use the Attack button.')
+        else:
+            text = ('LMB on a visible enemy body = one Attack (PORT_ONLY); '
+                    'ground clicks still move.')
+        if hint.cget('text') != text:
+            hint.configure(text=text)
+
     def on_ground_click(event):
         import time
         if state['inventory_visible'] or not presentation.closed:
@@ -6921,6 +7036,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             # A blocked Journal hit must never fall through to another surface.
             return 'break'
         if movement is not None:
+            if lmb_attack_click(event):
+                return 'break'
             return on_ground_click(event)
         if l13_movement is not None:
             return on_l13_ground_click(event)
@@ -10983,6 +11100,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     state['skirmish_report_label'] = tkinter.Label(
         details_parent, text='', anchor='w', justify='left')
     state['skirmish_report_label'].pack(fill='x')
+    state['skirmish_lmb_hint'] = tkinter.Label(
+        details_parent, text='', anchor='w', justify='left', fg='#555555')
+    state['skirmish_lmb_hint'].pack(fill='x')
     if (dialogue_pages and display_fit_mode
             and not calculated_journey_available):
         calculated_clock_status_label = tkinter.Label(

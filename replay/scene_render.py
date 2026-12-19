@@ -1000,6 +1000,81 @@ PLAYER_W, PLAYER_H = 147, 214
 
 DEBUG_MARK = (0, 255, 0)
 
+def person_draw_layers(scene, player=None, extra_persons=()):
+    """The ordered person draw list of _composite_persons.
+
+    Scene persons, then the player, then the pixel-space extras, stable
+    sorted on feet Y in pixels (persons carry a sub-cell row, so it is
+    scaled; the player and the extras carry pixels already).
+    """
+    _persons = list(scene.persons) if DRAW_PERSONS else []
+    if player is not None and _PLAYER_ALWAYS:
+        _persons.append(player)
+    # Pixel-space decoded sprites (e.g. skirmish participant bodies):
+    # same feet anchor and the same feet-Y order as the player. The
+    # native order between participants is NOT recovered; the sort is
+    # the port's person convention and ties keep insertion order.
+    _persons.extend(extra_persons)
+    if PERSON_DEPTH_SORT:
+        _persons.sort(key=lambda q: q['y']
+                      if q.get('_is_player') or q.get('_pixel_space')
+                      else q['y'] * PERSON_UNIT[1])
+    return _persons
+
+
+def person_visibility_mask(size, scene, player=None, extra_persons=(),
+                           target_actor=None):
+    """Mask (mode L, `size`) of the target body's VISIBLE opaque pixels.
+
+    The same draw list, stable feet-Y order, anchors and integer
+    placement as _composite_persons: a pixel is set when the target layer
+    is opaque there and no LATER layer is (every front body blocks it),
+    so a click can be routed by what is really drawn, not by a
+    rectangle, a cell distance or an RGB colour.
+    """
+    from PIL import Image, ImageChops
+    mask = Image.new('L', size, 0)
+    if target_actor is None:
+        return mask
+    layers = person_draw_layers(scene, player, extra_persons)
+    target_alpha = None
+    after = Image.new('L', size, 0)
+    pp = None
+    for p in layers:
+        if p.get('_is_player') or p.get('_pixel_space'):
+            sp = p['_sprite']
+            if sp.mode != 'RGBA':
+                sp = sp.convert('RGBA')
+            anchor = p.get('_anchor') or (sp.width // 2, sp.height)
+            at = (p['x'] - anchor[0], p['y'] - anchor[1])
+        else:
+            px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
+            if px >= size[0] or py >= size[1]:
+                continue
+            res = p.get('res_name')
+            if not res:
+                continue
+            if pp is None:
+                pp = _appearance_paks()[1]
+            anim = 'tb_go' if p.get('is_mover') else 'tb_stay'
+            sprite = (person_frame(pp, res, anim=anim, cell=PERSON_CELL)
+                      or person_frame(pp, res))
+            if sprite is None:
+                continue
+            sp = sprite if sprite.mode == 'RGBA' else sprite.convert('RGBA')
+            at = (max(px - sp.width // 2, 0), max(py - sp.height, 0))
+        layer = Image.new('L', size, 0)
+        layer.paste(sp.getchannel('A'), at)
+        if target_alpha is None and p.get('actor') == target_actor:
+            target_alpha = layer
+            continue
+        if target_alpha is not None:
+            after = ImageChops.lighter(after, layer)
+    if target_alpha is None:
+        return mask
+    return ImageChops.subtract(target_alpha, after)
+
+
 def _composite_persons(out, scene, player=None, scale=None, extra_persons=()):
     from PIL import Image, ImageDraw
     # The player must be admitted independently of the persons. Gating the
@@ -1035,23 +1110,7 @@ def _composite_persons(out, scene, player=None, scale=None, extra_persons=()):
         # on scene.persons alone dropped the player on person-less levels,
         # and exempting the whole block from DRAW_PERSONS stopped the flag
         # ablating anything.
-        _persons = list(scene.persons) if DRAW_PERSONS else []
-        if player is not None and _PLAYER_ALWAYS:
-            _persons.append(player)
-        # Pixel-space decoded sprites (e.g. skirmish participant bodies):
-        # same feet anchor and the same feet-Y order as the player. The
-        # native order between participants is NOT recovered; the sort is
-        # the port's person convention and ties keep insertion order.
-        _persons.extend(extra_persons)
-        if PERSON_DEPTH_SORT:
-            # Sort on FEET Y IN PIXELS. Persons carry a sub-cell row, so it
-            # must be scaled; the player record carries pixels already, and
-            # mixing the two would both mis-sort and, because the generic
-            # loop scales p['y'] by PERSON_UNIT, push the player off-canvas
-            # and drop it silently.
-            _persons.sort(key=lambda q: q['y']
-                          if q.get('_is_player') or q.get('_pixel_space')
-                          else q['y'] * PERSON_UNIT[1])
+        _persons = person_draw_layers(scene, player, extra_persons)
         for p in _persons:
             if p.get('_is_player') or p.get('_pixel_space'):
                 # Handled BEFORE the sub-cell path: the player is already in

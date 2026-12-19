@@ -2584,6 +2584,244 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         pump(lambda: True, 0.05, advance=7)
                     self.assertIsNone(ui.state.get('npc_turn'))
 
+    def _lmb_visible_point(self, ctx, ground, ui, block=7):
+        """An independently computed visible enemy pixel, in widgets.
+
+        The target's opaque pixels come from the RAW PAD record and CSX
+        cell, placed at the snapshot's world support; every layer drawn in
+        front (the hero by feet Y, other bodies, stable ties) is removed
+        from them. No product mask, rectangle or RGB colour is read.
+        """
+        import numpy as np
+        name = str(ground.cget('image'))
+        snap = ctx['snap_by_name'][name]
+        if snap['camera'] is None:
+            # the installed image predates the movement binding (e.g. a
+            # startup compose): settle one ordinary refresh first
+            ui.refresh()
+            ground.update_idletasks()
+            name = str(ground.cget('image'))
+            snap = ctx['snap_by_name'][name]
+        self.assertIsNotNone(snap['camera'], name)
+        camera = snap['camera']
+        target = next(b for b in snap['bodies'] if b['actor'] == 'ilon')
+        # the ACTUALLY installed frame's own body pixels; the independent
+        # part is the occlusion arithmetic, the order and the display map
+        cell = target['frame']
+        width, height = 1024, 768
+
+        def alpha_layer(image, world, anchor):
+            layer = np.zeros((height, width), dtype=bool)
+            arr = np.asarray(image)
+            x0 = int(round(world[0])) - anchor[0]
+            y0 = int(round(world[1])) - anchor[1]
+            xs = slice(max(0, x0), min(width, x0 + arr.shape[1]))
+            ys = slice(max(0, y0), min(height, y0 + arr.shape[0]))
+            ax = xs.start - x0
+            ay = ys.start - y0
+            layer[ys, xs] = arr[ay:ay + (ys.stop - ys.start),
+                                ax:ax + (xs.stop - xs.start), 3] > 0
+            return layer
+
+        available = alpha_layer(cell, target['world_position'],
+                                target['anchor'])
+        persons_front = [{
+            'y': int(round(b['world_position'][1])),
+            'layer': alpha_layer(b['frame'], b['world_position'],
+                                 b['anchor'])}
+            for b in snap['bodies'] if b is not target]
+        hero = snap['sprite']
+        hero_anchor = snap['player_anchor'] or (hero.width // 2,
+                                               hero.height)
+        front = persons_front + [{
+            'y': int(round(snap['player_xy'][1])),
+            'layer': alpha_layer(hero, snap['player_xy'], hero_anchor)}]
+        targets_y = int(round(target['world_position'][1]))
+        for person in front:
+            if person['y'] > targets_y:
+                available &= ~person['layer']
+        # the display grid is the source frame NEAREST-resized; find a
+        # block fully inside the available pixels there
+        frame_size = tuple(ui.movement.scenario['frame_size'])
+        photo = ctx['photo_by_name'][name]
+        displayed = (photo.width(), photo.height())
+        fit = (displayed[0] / frame_size[0], displayed[1] / frame_size[1])
+        ys, xs = np.nonzero(available)
+        best = None
+        for y, x in zip(ys, xs):
+            sx, sy = x - camera[0], y - camera[1]
+            if not (0 <= sx < frame_size[0] and 0 <= sy < frame_size[1]):
+                continue
+            dx, dy = int(sx * fit[0]), int(sy * fit[1])
+            block_ok = all(
+                available[int((dy + v) / fit[1]) + camera[1],
+                          int((dx + u) / fit[0]) + camera[0]]
+                for v in range(block) for u in range(block)
+                if (int((dy + v) / fit[1]) + camera[1] < height
+                    and int((dx + u) / fit[0]) + camera[0] < width))
+            if block_ok and (best is None or dy < best[1]):
+                best = (dx, dy)
+        self.assertIsNotNone(best, 'no fully visible target block')
+        return best[0], best[1]
+
+    def test_lmb_attack_on_the_visible_enemy(self):
+        """LMB on a visible enemy body is ONE Attack, the same path as the
+        button, and never a walk.
+
+        Red first: without the flag the same click starts a walk. With it
+        the first-turn direct click gives hit 20, Ilon LIFE 79, AP 26,
+        ammo 728 and keeps the hero at (73,81); a second click during the
+        presentation adds nothing. The route (ground click to (69,86),
+        End turn, four attacks) is then replayed twice - once by clicks on
+        the independently computed visible body, once by the Attack
+        button - and every recorded field is compared action by action.
+        """
+        from unittest.mock import patch
+        import combat_sim
+
+        def scenario(ctx, mode, route):
+            root = ctx['root']
+            training, end, attack, ground = ctx['find'](root)
+            training.invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+            ctx['movement'] = ui.movement
+            records = []
+            actions = []
+            real_action = combat_sim.skirmish_action
+
+            def spy(sk):
+                out = real_action(sk)
+                actions.append([dict(ev) for ev in out])
+                return out
+
+            def pump_until(predicate, timeout=30):
+                import time as _time
+                limit = _time.perf_counter() + timeout
+                while not predicate():
+                    root.update()
+                    self.assertLess(_time.perf_counter(), limit)
+
+            def idle():
+                return (ui.state.get('hero_attack') is None
+                        and ui.state.get('npc_turn') is None
+                        and ui.state.get('walk_command') is None)
+
+            def record(tag):
+                import re
+                sk = ui.state.get('skirmish') or {}
+                st = sk.get('state') or {}
+                records.append({
+                    'tag': tag,
+                    'actions': len(actions),
+                    # the wear stance column is a wall-clock phase: a
+                    # presentation token, never a battle-model value
+                    'line': re.sub(
+                        r'\br\d+c\d+\b', 'rXcX',
+                        ui.state['skirmish_report_label'].cget('text')),
+                    'rng': sk['rng'].getstate(),
+                    'arm_rng': sk['arm_rng'].getstate(),
+                    'ammo': [[u, n] for u, n in
+                             st.get('ammo', {}).get('hero', ())],
+                    'saved_cast': repr(ui.state.get('saved_cast')),
+                    'pools': {k: list(v)
+                              for k, v in (st.get('pools') or {}).items()},
+                    'life': dict(st.get('life') or {}),
+                    'actor': sk.get('current'),
+                    'round': sk.get('round'),
+                    'positions': {k: tuple(v) for k, v in
+                                  (st.get('positions') or {}).items()},
+                    'route': tuple(tuple(c) for c in
+                                   (ui.movement.route or ())),
+                    'occupancy': tuple(ui.movement.route_world.occupancy
+                                       or ()),
+                    'hero_cell': tuple(ui.movement.current_cell),
+                    'hero_world': tuple(
+                        ui.movement.controlled.world_position),
+                })
+
+            def act():
+                if mode == 'click':
+                    x, y = self._lmb_visible_point(ctx, ground, ui)
+                    ctx['click'](ground, x, y)
+                else:
+                    attack.invoke()
+                root.update()
+
+            with patch.object(combat_sim, 'skirmish_action', spy):
+                if route == 'first':
+                    act()
+                    before = len(actions)
+                    x, y = self._lmb_visible_point(ctx, ground, ui)
+                    ctx['click'](ground, x, y)
+                    self.assertEqual(len(actions), before)
+                    pump_until(idle)
+                    record('attack 1')
+                    self.assertEqual(len(actions), 1)
+                    return records
+                # the documented route: walk first, then four attacks
+                view = widget_map_view(root, ui, ground)
+                gx, gy = view.world_to_widget((834, 778))
+                ctx['click'](ground, round(gx), round(gy))
+                pump_until(lambda: ui.state.get('walk_command') is None)
+                self.assertEqual(tuple(ui.movement.current_cell), (69, 86))
+                record('walk')
+                end.invoke()
+                pump_until(lambda: (ui.state.get('npc_turn') is None
+                                    and ui.state.get('hero_attack') is None))
+                record('end turn')
+                for index in range(4):
+                    act()
+                    pump_until(idle)
+                    record('attack %d' % (index + 1))
+            return records
+
+        def run(route, mode, flags):
+            box = {}
+
+            def driver(ctx):
+                box['records'] = scenario(ctx, mode, route)
+            self._hidden_run(
+                1280, 720, driver,
+                ['--training-wear', '--training-walk', '--training-npc-walk',
+                 '--training-npc-attacks', '--training-hero-reactions']
+                + (['--training-hero-attacks'] if flags else []))
+            return box['records']
+
+        first = run('first', 'click', True)
+        self.assertEqual(first[0]['life']['ilon'], 79)
+        self.assertEqual(first[0]['pools']['hero'][1], 26)
+        self.assertEqual(sum(n for _u, n in first[0]['ammo']), 728)
+        self.assertEqual(first[0]['hero_cell'], (73, 81))
+        clicks = run('route', 'click', True)
+        buttons = run('route', 'button', True)
+        self.assertEqual(clicks, buttons)
+        later = clicks[2:]
+        self.assertEqual([r['pools']['hero'][1] for r in later], [26, 14, 2, 2])
+        self.assertEqual([sum(n for _u, n in r['ammo']) for r in later],
+                         [728, 727, 726, 726])
+        self.assertEqual([r['life']['ilon'] for r in later], [99, 99, 79, 79])
+        # the red control: without the flag the same click walks
+        red = {}
+        def red_driver(ctx):
+            root = ctx['root']
+            training, _end, _attack, ground = ctx['find'](root)
+            training.invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+            ctx['movement'] = ui.movement
+            x, y = self._lmb_visible_point(ctx, ground, ui)
+            ctx['click'](ground, x, y)
+            root.update()
+            red.update({'hero_attack': ui.state.get('hero_attack'),
+                        'walk': ui.state.get('walk_command')})
+        self._hidden_run(
+            1280, 720, red_driver,
+            ['--training-wear', '--training-walk', '--training-npc-walk',
+             '--training-npc-attacks', '--training-hero-reactions'])
+        self.assertIsNone(red['hero_attack'])
+        self.assertIsNotNone(red['walk'])
+
     def test_wide_frame_identity_rejects_a_hero_substitution(self):
         """Same hero -> same frame; another pose or support -> different."""
         import numpy as np
