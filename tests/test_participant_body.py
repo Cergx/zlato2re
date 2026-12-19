@@ -356,6 +356,54 @@ class ParticipantBodyTest(unittest.TestCase):
             self.scripts, pad_support=True)
         self.assertEqual(bodies['ilon']['action'], 'tb_stay')
 
+    def test_declared_profile_is_reconciled_with_the_sheet(self):
+        from unittest import mock
+        import participant_body
+        from participant_body import (DECLARED_ACTION_PROFILE,
+                                      declared_action_columns,
+                                      reconcile_action_profile,
+                                      resolve_participant_reaction)
+        child = self.by_name['L0.P357_Evil_Ghost']
+        self.assertEqual(declared_action_columns(child.name, 'die'), 16)
+        # never spread to another action of the same participant
+        self.assertIsNone(declared_action_columns(child.name, 'suffer'))
+        self.assertIsNone(declared_action_columns('L0.Other', 'die'))
+        # the real sheet agrees
+        reconcile_action_profile(child.name, 'l0.m14_ghost_guard', 'die', 16)
+        # a wrong family or a wrong count is refused
+        with self.assertRaises(ParticipantBodyError):
+            reconcile_action_profile(child.name, 'l0.other_family', 'die', 16)
+        with self.assertRaises(ParticipantBodyError):
+            reconcile_action_profile(child.name, 'l0.m14_ghost_guard',
+                                     'die', 15)
+        # the reconciliation runs inside the real reaction resolve
+        with mock.patch.dict(DECLARED_ACTION_PROFILE,
+                             {(child.name, 'die'):
+                              ('l0.m14_ghost_guard', 15)}):
+            with self.assertRaises(ParticipantBodyError):
+                resolve_participant_reaction(
+                    'ilon', child.name, self.persons, self.scripts,
+                    self.counts, (0, 27), 15, pad_support=True, anim='die')
+
+    def test_the_compositor_never_changes_the_display_length(self):
+        # The presentation's length is fixed at publication: composing the
+        # bodies must not overwrite it, whether the frame resolves fresh
+        # or from the shared cache.
+        from input_play import skirmish_participant_bodies
+        sk = {'state': {'positions': {'hero': (69, 86), 'ilon': (73, 81)}}}
+        saved = {'saved_children': self.children,
+                 'hero_attack': {'reaction_target': 'ilon',
+                                 'reaction_vector': (0, 27),
+                                 'target_column': 15, 'column': 15,
+                                 'target_anim': 'die',
+                                 'target_columns': 3}}
+        bodies, refusals = skirmish_participant_bodies(
+            saved, sk, self.persons, self.scripts, pad_support=True)
+        self.assertEqual(refusals, {})
+        # the body really resolved, so the check is not vacuous
+        self.assertEqual(bodies['ilon']['action'], 'die')
+        self.assertEqual(saved['hero_attack']['target_columns'], 3)
+
     def test_a_cached_reaction_refusal_retries_on_the_next_column(self):
         from unittest import mock
         import input_play

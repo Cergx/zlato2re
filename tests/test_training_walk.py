@@ -1234,12 +1234,10 @@ class TrainingWalkTest(unittest.TestCase):
         last = shots[7]
         self.assertTrue(last['training'])
         self.assertIsNotNone(last['attack'])
-        record = last['attack']
-        # the death's own column count: 16, read from the packaged die
-        # record by the bodies path (checked by the sheet and the hidden
-        # acceptance); injected here for the timeline
-        ui.state['hero_attack']['target_columns'] = 16
+        # the death's own column count comes from the declared PORT_ONLY
+        # profile at publication, never written by this test
         record = ui.state['hero_attack']
+        self.assertEqual(record.get('target_columns'), 16)
         self.assertEqual(record['reaction_target'], 'ilon')
         self.assertEqual(tuple(record['reaction_vector']), (0, 27))
         self.assertEqual((record['row'], record['mirrored']), (0, False))
@@ -1327,6 +1325,36 @@ class TrainingWalkTest(unittest.TestCase):
                          results[False][1]['rng'].getstate())
         self.assertEqual(results[True][1]['arm_rng'].getstate(),
                          results[False][1]['arm_rng'].getstate())
+
+    def test_the_victory_timeline_is_fixed_at_publication(self):
+        # The declared PORT_ONLY profile gives the death's column count
+        # before the first refresh; with no declaration the record keeps
+        # the shot window only: a safe final end with the ordinary restore,
+        # never a late extension.
+        from unittest import mock
+        import participant_body
+        keeper = []
+        ui, sk, shots, returned = self._victory_route(before_last=keeper)
+        self.assertTrue(returned)
+        record = ui.state['hero_attack']
+        self.assertEqual(record.get('target_columns'), 16)
+        ui.hero_attack_tick(record['started'] + 1020)
+        self.assertEqual(ui.state['hero_attack']['target_column'], 12)
+        with mock.patch.dict(participant_body.DECLARED_ACTION_PROFILE,
+                             clear=True):
+            ui2, sk2, shots2, returned2 = self._victory_route(
+                before_last=[])
+            rec2 = ui2.state['hero_attack']
+            self.assertIsNone(rec2.get('target_columns'))
+            ui2.hero_attack_tick(rec2['started'] + 1019)
+            self.assertTrue(ui2.training())
+            ui2.hero_attack_tick(rec2['started'] + 1020)
+            self.assertIsNone(ui2.state['hero_attack'])
+            self.assertFalse(ui2.training())
+            self.assertEqual(ui2.state['saved_cast'][0], (80, 50, 38))
+            # a late tick of the old record is safe
+            self.assertFalse(ui2.hero_attack_tick(rec2['started'] + 5000))
+            self.assertFalse(ui2.training())
 
     def test_victory_off_discard_and_stale_ticks(self):
         # OFF during the victory presentation restores the snapshot once,

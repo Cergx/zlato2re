@@ -366,6 +366,40 @@ def resolve_participant_attack(actor, person_id, persons_pak, scripts_pak,
 
 REACTION_ANIM = 'suffer'
 
+# PORT_ONLY presentation profile of a CONFIRMED participant action: the
+# appearance family its person script really declares and the .pad column
+# count of that action. The count is a display duration only - it is never
+# native timing. Where the archive is loaded the profile is reconciled with
+# the packaged sheet (resolve_participant_reaction); the isolated
+# controller has no archive and uses the declared count.
+DECLARED_ACTION_PROFILE = {
+    ('L0.P357_Evil_Ghost', 'die'): ('l0.m14_ghost_guard', 16),
+}
+
+
+def declared_action_columns(person_id, anim):
+    """The declared PORT_ONLY column count of one confirmed action, or None.
+
+    The declaration is per bound participant and action; an unknown pair
+    returns None so no count is ever spread to another action or family.
+    """
+    entry = DECLARED_ACTION_PROFILE.get((person_id, anim))
+    return None if entry is None else entry[1]
+
+
+def reconcile_action_profile(person_id, family, anim, cols):
+    """Refuse when a declared profile disagrees with the real sheet."""
+    entry = DECLARED_ACTION_PROFILE.get((person_id, anim))
+    if entry is None:
+        return
+    declared_family, declared = entry
+    if family != declared_family or cols != declared:
+        raise ParticipantBodyError(
+            'declared PORT_ONLY profile %s/%s (%s, %d columns) disagrees '
+            'with the sheet %s/%s (%d columns)'
+            % (person_id, anim, declared_family, declared,
+               family, anim, cols))
+
 
 def reaction_direction(vector, rows):
     """(row, mirrored) of the shot target's reaction, or None.
@@ -400,6 +434,9 @@ def resolve_participant_reaction(actor, person_id, persons_pak,
         raise ParticipantBodyError(
             'no .pad action record for %s/%s' % (family, anim))
     cols, rows = record[0], record[1]
+    # The declared PORT_ONLY profile is checked against the real sheet,
+    # never silently trusted where the archive is available.
+    reconcile_action_profile(person_id, family, anim, cols)
     direction = reaction_direction(vector, rows)
     if direction is None:
         raise ParticipantBodyError('no reaction direction for this vector')

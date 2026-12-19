@@ -1162,8 +1162,6 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak,
                             cache['counts'], counter['reaction_vector'],
                             column, pad_support=actor_pad, anim=wanted),
                             None)
-                        # the action's own column count, from its record
-                        counter['target_columns'] = hit[0].cols
                     except ParticipantBodyError as exc:
                         hit = (None, str(exc))
                         counter.setdefault('reaction_refusals',
@@ -1174,10 +1172,6 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak,
             if reaction_body is None:
                 walk_reason = walk_reason or reason
             else:
-                # The action's own column count also on a cache hit: the
-                # record's timeline must not depend on whether another run
-                # in this process resolved the same frame before.
-                counter['target_columns'] = reaction_body.cols
                 body = reaction_body
                 anim = reaction_body.anim
         bodies[actor] = {

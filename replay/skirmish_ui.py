@@ -520,6 +520,35 @@ class SkirmishUI:
         if self.state.get('training_hero_attacks'):
             self._start_hero_attack(sk, events, before, lethal=lethal)
 
+    def _participant_person_id(self, actor):
+        """The placed child's person id of one skirmish actor, or None.
+
+        The same forward binding the viewer's participant bodies use: the
+        actor's declared label selects exactly ONE saved child and that
+        child's placement name is the person id. No archive is needed.
+        """
+        from combat_sim import AI_ACTOR_PERSON_LABELS
+        from person_labels import load_person_labels
+        label = AI_ACTOR_PERSON_LABELS.get(actor)
+        labels = load_person_labels()
+        matched = [child for child in
+                   (self.state.get('saved_children') or ())
+                   if labels.get(child.name_id) == label]
+        return matched[0].name if len(matched) == 1 else None
+
+    def _declared_action_columns(self, actor, anim):
+        """The declared PORT_ONLY column count of one bound action.
+
+        Presentation parameters are fixed once, at publication, from the
+        declared profile of the bound participant - never as a side effect
+        of a later body resolution or cache hit.
+        """
+        from participant_body import declared_action_columns
+        person_id = self._participant_person_id(actor)
+        if person_id is None:
+            return None
+        return declared_action_columns(person_id, anim)
+
     @staticmethod
     def _lethal_hero_packet(events):
         """True when a hero hit on a target is followed by its death.
@@ -630,7 +659,7 @@ class SkirmishUI:
                 'hero attack presentation refused: no hero or Ilon '
                 'position')
             return
-        from participant_body import attack_direction
+        from participant_body import REACTION_ANIM, attack_direction
         from training_wear import ATTACK_ROWS
         vector = (target[0] - hero[0], target[1] - hero[1])
         direction = attack_direction(vector, ATTACK_ROWS)
@@ -666,6 +695,14 @@ class SkirmishUI:
             # target -> shooter: the opposite of the shot vector
             record['reaction_vector'] = (-vector[0], -vector[1])
             record['target_column'] = 0
+            # The display's own length, fixed HERE before the first
+            # refresh: the declared profile of the bound participant and
+            # action. An unknown pair leaves the shot window only (a safe
+            # end, never a late extension from the compositor).
+            columns = self._declared_action_columns(
+                target, 'die' if lethal else REACTION_ANIM)
+            if columns is not None:
+                record['target_columns'] = columns
         if lethal:
             # the killing packet: only the death of the target, no extra
             # suffer, and the battle LIFE of the hero at the kill
