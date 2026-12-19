@@ -2550,9 +2550,47 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         pump(lambda: True, 0.05, advance=7)
                     self.assertIsNone(ui.state.get('npc_turn'))
 
+    def test_wide_frame_identity_rejects_a_hero_substitution(self):
+        """Same hero -> same frame; another pose or support -> different."""
+        import numpy as np
+        from PIL import Image
+        base = Image.new('RGBA', (1024, 720), (10, 20, 30, 255))
+        body = np.zeros((8, 8, 4), dtype=np.uint8)
+        body[2:6, 2:6] = (200, 100, 50, 255)
+        hero = np.zeros((6, 6, 4), dtype=np.uint8)
+        hero[1:5, 1:5] = (250, 250, 250, 255)
+        other = np.zeros((6, 6, 4), dtype=np.uint8)
+        other[2:4, 2:4] = (250, 250, 250, 255)
+        frame = {
+            'bodies': [{'frame': Image.fromarray(body, 'RGBA'),
+                        'world_position': (350, 300), 'anchor': (2, 2)}],
+            'camera': (0, 0), 'player': (300, 300), 'support': (300, 300),
+            'size': (629, 472), 'save': None, 'worn': None}
+        cells = [('base', hero, 0, 0)]
+
+        def render(hero_cells, ax):
+            return self._wide_frame(
+                frame, base, None, None, (0, 0, 629, 472), row=0, ax=ax,
+                ay=3, action='x', cells=hero_cells,
+                ilon=((350, 300), Image.fromarray(body, 'RGBA'),
+                      (2, 2)))[0][1].tobytes()
+
+        first = render(cells, 3)
+        self.assertEqual(first, render(cells, 3))
+        self.assertNotEqual(first, render([('base', other, 0, 0)], 3))
+        self.assertNotEqual(first, render(cells, 4))
+
     def _check_victory_frame(self, frame, base, region, persons, scripts,
                              wear, entries, out):
-        """The eighth shot: independent hero AND Ilon in the fixed region."""
+        """The eighth shot: independent hero AND Ilon in the fixed region.
+
+        The hero reference is the variant that matches the whole region
+        exactly; that same reference is then re-used unchanged for every
+        negative control, so a control never borrows another variant's
+        hero. Each variant carries what it is (action, row, mirror,
+        column): after +1020 the winner must be the ordinary stance
+        cycle, not the attack row or the static fallback.
+        """
         import numpy as np
         from PIL import Image
         import training_wear as _tw
@@ -2574,49 +2612,68 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         # the hero: his own r0 row before 1020, the ordinary stance after
         variants = []
         if offset < 1020:
+            column = record['column'] if record.get('column') is not None \
+                else 0
             cells, (hax, hay) = self._independent_cells(
-                wear, 'ss_attack', entries, 0,
-                record['column'] if record.get('column') is not None else 0)
-            variants.append((cells, (hax, hay)))
+                wear, 'ss_attack', entries, 0, column)
+            variants.append((cells, (hax, hay),
+                             {'action': 'ss_attack', 'row': 0,
+                              'mirror': False, 'column': column}))
         else:
             cells11, (hax11, _hay11) = self._independent_cells(
                 wear, 'ss_attack', entries, 0, 11)
-            variants.append((cells11, (hax11, _hay11)))  # diagnostic
+            variants.append((cells11, (hax11, _hay11),
+                             {'action': 'ss_attack', 'row': 0,
+                              'mirror': False, 'column': 11,
+                              'diagnostic': True}))
             # brute force over every stance row and column: the drawn one
             # is identified, never assumed
             resolved = _tw.training_wear_frame(frame['save'], frame['worn'])
             if resolved.get('sprite') is not None:
                 static = np.asarray(resolved['sprite'].convert('RGBA'))
                 variants.append(([('base', static, 0, 0)],
-                                 (static.shape[1] // 2, static.shape[0])))
+                                 (static.shape[1] // 2, static.shape[0]),
+                                 {'action': 'static_sprite',
+                                  'diagnostic': True}))
             for heading_try in range(8):
                 stance_frames, stance_rect = _tw.stance_cycle(
                     frame['save'], frame['worn'], heading_try)
-                anchor = _tw.stance_anchor(stance_rect[2],
-                                           heading_try > 4)
-                for stance in stance_frames:
+                anchor = _tw.stance_anchor(stance_rect[2], heading_try > 4)
+                for index, stance in enumerate(stance_frames):
                     cell = np.asarray(stance.convert('RGBA'))
                     variants.append(([('base', cell, 0, 0)],
-                                     (anchor[0], anchor[1])))
+                                     (anchor[0], anchor[1]),
+                                     {'action': 'stance_cycle',
+                                      'row': heading_try,
+                                      'mirror': heading_try > 4,
+                                      'column': index}))
         bodies_here = [b for b in frame['bodies']
                        if tuple(round(v) for v in b['world_position'])
                        == ilon_world]
         self.assertEqual(len(bodies_here), 1)
         gaps = []
+        variant_gaps = []
         best = None
-        for variant_index, (cells, (hax, hay)) in enumerate(variants):
+        for variant_index, (cells, (hax, hay), _label) in enumerate(variants):
             expected = self._wide_frame(
                 frame, base, wear, entries, region, row=0, ax=hax, ay=hay,
                 action='ss_attack', cells=cells,
                 ilon=(ilon_world, ilon_cell, ilon_anchor))
+            counts = []
             for _order, image, _hero in expected:
                 wrong = (actual != np.asarray(image)[..., :3]).any(axis=2)
                 count = int(wrong.sum())
+                counts.append(count)
                 gaps.append(count)
                 if best is None or count < best[0]:
                     best = (count, variant_index,
                             np.argwhere(wrong)[:4].tolist())
+            variant_gaps.append(min(counts))
         self.assertEqual(min(gaps), 0, (offset, gaps, best))
+        hero_cells, (hero_ax, hero_ay), hero_label = variants[best[1]]
+        if offset >= 1020:
+            self.assertEqual(hero_label['action'], 'stance_cycle',
+                             (offset, hero_label))
         name = 'victory-%04d' % offset
         Image.fromarray(actual, 'RGB').save(out / ('%s-actual.png' % name))
         # the opaque table of the die row at the installed size, before any
@@ -2646,40 +2703,107 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             layer[ly:ly + image.shape[0], lx:lx + image.shape[1]] = image
             later |= self._fit_world(layer, size)[..., 3] > 0
         visible = int((mine & ~later).sum())
+        # negative controls, all against the SAME fixed hero reference
+        stay = _pad_record_independent(persons, 'l0.m14_ghost_guard',
+                                       'tb_stay')
+        suffer_rec = _pad_record_independent(persons, 'l0.m14_ghost_guard',
+                                             'suffer')
+        stay_cell = _sheet_cell(persons, 'l0.m14_ghost_guard', 'tb_stay', 3,
+                               0, stay)
+        stay_anchor = (stay[4], stay[5])
+
+        def placed_mask(cell_alt, anchor_alt):
+            canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
+            cx = ilon_world[0] - frame['camera'][0] - anchor_alt[0]
+            cy = ilon_world[1] - frame['camera'][1] - anchor_alt[1]
+            arr = np.asarray(cell_alt)
+            canvas[cy:cy + arr.shape[0], cx:cx + arr.shape[1]] = arr
+            return self._fit_world(canvas, size)[..., 3] > 0
+
+        def images_alt(ilon_alt, hero=None, under=None):
+            hcells, hax, hay = hero or (hero_cells, hero_ax, hero_ay)
+            expected = self._wide_frame(
+                frame, base, wear, entries, region, row=0, ax=hax, ay=hay,
+                action='ss_attack', cells=hcells,
+                ilon=ilon_alt, under=under)
+            return [np.asarray(image)[..., :3] for _order, image, _hero
+                    in expected]
+
+        def count(cell_alt, anchor_alt, under=None, hero=None,
+                  allowed=None):
+            counts = []
+            outside = 0
+            for image in images_alt((ilon_world, cell_alt, anchor_alt),
+                                    hero=hero, under=under):
+                wrong = (actual != image).any(axis=2)
+                counts.append(int(wrong.sum()))
+                if allowed is not None:
+                    outside = max(outside, int((wrong & ~allowed).sum()))
+            return min(counts), outside
+
+        identity, _o = count(ilon_cell, ilon_anchor)
+        self.assertEqual(identity, 0, (offset, 'identity'))
+        # a hero-only substitution (pose, then support) must break it
+        alt_hero = [v[:2] for v in variants if v[2] != hero_label]
+        if not alt_hero:
+            frames_alt, rect_alt = _tw.stance_cycle(frame['save'],
+                                                   frame['worn'], 1)
+            alt_hero = [([('base', np.asarray(frames_alt[0].convert('RGBA')),
+                           0, 0)], _tw.stance_anchor(rect_alt[2], False))]
+        pose_break, _o = count(ilon_cell, ilon_anchor,
+                               hero=(alt_hero[0][0], alt_hero[0][1][0],
+                                     alt_hero[0][1][1]))
+        support_break, _o = count(ilon_cell, ilon_anchor,
+                                  hero=(hero_cells, hero_ax + 1, hero_ay))
+        self.assertGreater(pose_break, 0, (offset, 'pose'))
+        self.assertGreater(support_break, 0, (offset, 'support'))
         controls = {}
-        if offset == self.VICTORY_OFFSETS[-1]:
-            stay = _pad_record_independent(persons, 'l0.m14_ghost_guard',
-                                           'tb_stay')
-            suffer_rec = _pad_record_independent(persons, 'l0.m14_ghost_guard',
-                                                 'suffer')
-            def count(cell_alt, anchor_alt, under=None):
-                expected = self._wide_frame(
-                    frame, base, wear, entries, region, row=0, ax=40, ay=98,
-                    action='ss_attack', cells=cells,
-                    ilon=(ilon_world, cell_alt, anchor_alt), under=under)
-                return min(int((actual != np.asarray(image)[..., :3])
-                               .any(axis=2).sum())
-                           for _order, image, _hero in expected)
-            controls['stance'] = count(
-                _sheet_cell(persons, 'l0.m14_ghost_guard', 'tb_stay', 3, 0,
-                            stay), (stay[4], stay[5]))
-            controls['suffer'] = count(
-                _sheet_cell(persons, 'l0.m14_ghost_guard', 'suffer', 3, 0,
-                            suffer_rec), (suffer_rec[4], suffer_rec[5]))
-            controls['next_column'] = count(
-                _sheet_cell(persons, 'l0.m14_ghost_guard', 'die', 4,
-                            (target_column + 1) % 16, die), ilon_anchor)
-            controls['old_support'] = count(ilon_cell, (36, 80))
-            controls['double_body'] = count(
-                ilon_cell, ilon_anchor,
-                under=(ilon_world, _sheet_cell(
-                    persons, 'l0.m14_ghost_guard', 'tb_stay', 3, 0, stay),
-                    (stay[4], stay[5])))
-            for name, value in controls.items():
-                self.assertGreater(value, 0, name)
+        for control_name, cell_alt, anchor_alt in (
+                ('stance', stay_cell, stay_anchor),
+                ('suffer', _sheet_cell(persons, 'l0.m14_ghost_guard',
+                                       'suffer', 3, 0, suffer_rec),
+                 (suffer_rec[4], suffer_rec[5])),
+                ('next_column', _sheet_cell(persons, 'l0.m14_ghost_guard',
+                                            'die', 4,
+                                            (target_column + 1) % 16, die),
+                 ilon_anchor),
+                ('old_support', ilon_cell, (36, 80))):
+            alt = placed_mask(cell_alt, anchor_alt)
+            value, outside = count(
+                cell_alt, anchor_alt,
+                allowed=(mine | alt)[region[1]:region[3],
+                                     region[0]:region[2]])
+            self.assertGreater(value, 0, (offset, control_name))
+            # every difference lies inside the two Ilon bodies
+            self.assertEqual(outside, 0, (offset, control_name))
+            controls[control_name] = value
+        # the double body: the stance drawn UNDER the die - its differences
+        # can only live in the stance's remainder not hidden by the upper
+        # body or by the front participants
+        remainder = placed_mask(stay_cell, stay_anchor) & ~mine & ~later
+        double, double_out = count(
+            ilon_cell, ilon_anchor,
+            under=(ilon_world, stay_cell, stay_anchor),
+            allowed=remainder[region[1]:region[3], region[0]:region[2]])
+        self.assertEqual(double_out, 0, (offset, 'double_body'))
+        if int(remainder.sum()) == 0:
+            self.assertEqual(double, 0, (offset, 'double_body hidden'))
+        else:
+            self.assertGreater(double, 0, (offset, 'double_body'))
+        controls['double_body'] = double
+        same_result = [dict(variants[index][2],
+                            anchor=list(variants[index][1]))
+                       for index, value in enumerate(variant_gaps)
+                       if value == 0]
         return {'offset': offset, 'best': best, 'target_column': target_column,
-                'visible': visible, 'controls': controls,
-                'hero_column': record.get('column'),
+                'visible': visible,
+                'hero': dict(hero_label, anchor=[hero_ax, hero_ay]),
+                'same_result': same_result,
+                'controls': controls,
+                'identity': identity,
+                'pose_substitution': pose_break,
+                'support_substitution': support_break,
+                'double_remainder': int(remainder.sum()),
                 'min_gap': min(gaps), 'gaps': gaps,
                 'ilon_opaque': int(mine.sum()),
                 'support': [ilon_world[0] - frame['camera'][0],
