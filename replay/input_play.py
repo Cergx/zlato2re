@@ -1077,23 +1077,33 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak,
         counter = saved.get('hero_attack') or {}
         if (counter.get('reaction_target') == actor
                 and counter.get('reaction_vector') is not None):
+            column = counter.get('column') or 0
             key = (actor, person_id, participant_body.REACTION_ANIM,
-                   tuple(counter['reaction_vector']),
-                   counter.get('column') or 0, actor_pad)
-            if key not in cache['bodies']:
-                try:
-                    reaction_body = \
-                        participant_body.resolve_participant_reaction(
+                   tuple(counter['reaction_vector']), column, actor_pad)
+            hit = cache['bodies'].get(key)
+            if hit is None:
+                # A refusal lives in the COMMAND's own record (bounded by
+                # its columns) and dies with it: a repeated refresh of this
+                # command retries nothing, a new command or re-ON retries
+                # the same column. Only resolved frames enter the long-lived
+                # cache, so it never grows per command id.
+                refused = (counter.get('reaction_refusals')
+                           or {}).get(column)
+                if refused is not None:
+                    hit = (None, refused)
+                else:
+                    try:
+                        hit = (participant_body.resolve_participant_reaction(
                             actor, person_id, persons_pak, scripts_pak,
                             cache['counts'], counter['reaction_vector'],
-                            counter.get('column') or 0,
-                            pad_support=actor_pad)
-                    cache['bodies'][key] = (reaction_body, None)
-                except ParticipantBodyError as exc:
-                    # cached per column only: the next column retries once,
-                    # so a transient read error never poisons the command
-                    cache['bodies'][key] = (None, str(exc))
-            reaction_body, reason = cache['bodies'][key]
+                            column, pad_support=actor_pad), None)
+                    except ParticipantBodyError as exc:
+                        hit = (None, str(exc))
+                        counter.setdefault('reaction_refusals',
+                                           {})[column] = hit[1]
+                    else:
+                        cache['bodies'][key] = hit
+            reaction_body, reason = hit
             if reaction_body is None:
                 walk_reason = walk_reason or reason
             else:

@@ -331,7 +331,7 @@ class ParticipantBodyTest(unittest.TestCase):
         calls = []
 
         def flaky(*a, **k):
-            calls.append(a[5])
+            calls.append(a[6])  # the requested column
             if len(calls) == 1:
                 raise ParticipantBodyError('transient read error')
             return real(*a, **k)
@@ -354,6 +354,18 @@ class ParticipantBodyTest(unittest.TestCase):
             self.assertEqual(refusals, {})
             self.assertEqual(bodies['ilon']['action'], 'suffer')
             self.assertEqual(len(calls), 2)
+            # A NEW command dict (same target, vector, archives) with c0:
+            # the refusal belongs to the old command and is retried, so
+            # c0,c1,c0,c1 is tb_stay,suffer,suffer,suffer with one loader
+            # call per distinct column load ([0, 1, 0] - c1 stays cached)
+            for column, expected in ((0, 'suffer'), (1, 'suffer')):
+                saved['hero_attack'] = {'reaction_target': 'ilon',
+                                        'reaction_vector': (-51, 49),
+                                        'column': column}
+                bodies, _refusals = skirmish_participant_bodies(
+                    saved, sk, self.persons, self.scripts, pad_support=True)
+                self.assertEqual(bodies['ilon']['action'], expected, column)
+            self.assertEqual(calls, [0, 1, 0])
 
     def test_the_body_follows_the_executed_sub_cell_position(self):
         from input_play import skirmish_participant_bodies
