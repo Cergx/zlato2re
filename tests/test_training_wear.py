@@ -520,6 +520,43 @@ class StanceDirectionTest(unittest.TestCase):
                                                entries)
         self.assertIs(again, entry['straight'][0][5])
 
+    def test_reaction_refusal_recovers_after_a_temporary_error(self):
+        # A missing sheet refuses the whole reaction with its reason, and
+        # a temporary read error is not cached: the retry on the same
+        # archive succeeds instead of staying refused.
+        import training_wear
+        from wear_static import WearStaticError
+        wear = training_wear.wear_pak()
+        entries = self._entries()
+
+        class Missing(object):
+            by_name = wear.by_name
+
+            def read(self, member):
+                if 'die.csx' in member:
+                    raise WearStaticError('missing resource', member=member)
+                return wear.read(member)
+
+        with self.assertRaises(WearStaticError):
+            training_wear.reaction_frame(Missing(), 'die', 3, 0, entries)
+
+        class Flaky(object):
+            by_name = wear.by_name
+            failed = []
+
+            def read(self, member):
+                if 'suffer.csx' in member and not self.failed:
+                    self.failed.append(member)
+                    raise IOError('temporary read error')
+                return wear.read(member)
+
+        flaky = Flaky()
+        with self.assertRaises(IOError):
+            training_wear.reaction_frame(flaky, 'suffer', 3, 0, entries)
+        frame, anchor = training_wear.reaction_frame(flaky, 'suffer', 3, 0,
+                                                    entries)
+        self.assertEqual((frame.size, anchor), ((63, 97), (37, 82)))
+
     def test_rows_have_twelve_distinct_frames_inside_the_base_rect(self):
         expected_bounds = {0: (167, 145, 204, 227), 1: (167, 146, 207, 227),
                            2: (161, 141, 203, 229), 3: (162, 138, 197, 231),
