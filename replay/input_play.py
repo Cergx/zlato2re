@@ -6996,8 +6996,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text = preview['text']
                 cursor = preview['cursor']
             elif not lmb_attack_enabled():
-                text = ('LMB attack: no living enemy is bound right now; '
-                        'the Attack button stays available.')
+                # Never promise the Attack button while no living enemy
+                # is bound: the command cannot act in that state.
+                text = 'LMB attack: no living enemy is bound right now.'
             elif holder.get('target_mask') is None:
                 text = ('LMB attack: no visible enemy body in this frame; '
                         'use the Attack button.')

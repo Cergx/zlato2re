@@ -2603,6 +2603,239 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         pump(lambda: True, 0.05, advance=7)
                     self.assertIsNone(ui.state.get('npc_turn'))
 
+    def test_victory_presentation_keeps_the_hover_stationary(self):
+        """The lethal shot's presentation never revives the old target.
+
+        The victory route of the pixel test runs again without any walk:
+        three Attacks, End turn, three, End turn, two. Before the eighth
+        shot the pointer is placed on a visible Ilon pixel (LIFE 19) and
+        then never moves. On the publication (LIFE 0, ammo 721, hero LIFE
+        10) and at c0, +1020, +1275, +1359, after +1360 and after a
+        repeated refresh the same stationary pointer must show no
+        crosshair, no LIFE preview and no promise of an available Attack
+        while Ilon is not alive; a click during the presentation adds no
+        attack and no route. After the end the snapshot is restored once,
+        Training is OFF with the Ilon-down status kept, later ticks change
+        nothing, and a repeated ON binds only the fresh battle.
+        Every substitution is the model clock, restored by its context.
+        """
+        import json
+        data = {'entries': [], 'after': {}, 're_on': {}}
+
+        def driver(ctx):
+            import time as _time
+            from unittest import mock
+
+            root = ctx['root']
+            training, end, attack, ground = ctx['find'](root)
+            root.update()
+            training.invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+            ctx['movement'] = ui.movement
+            hint = ui.state['skirmish_lmb_hint']
+            real = _time.monotonic
+            clock = [int(real() * 1000)]
+
+            def fake():
+                return clock[0] / 1000.0
+
+            def pump(until, limit, advance=None):
+                return self._clocked_pump(root, clock, real, until, limit,
+                                          advance)
+
+            def motion(point):
+                ctx['send'](ground, '<Motion>', x=point[0], y=point[1])
+                root.update()
+
+            def entry(tag, extra=None):
+                sk = ui.state.get('skirmish') or {}
+                st = sk.get('state') or {}
+                record = ui.state.get('hero_attack')
+                row = {
+                    'tag': tag, 'clock': clock[0],
+                    'photo': str(ground.cget('image')),
+                    'cursor': str(ground.cget('cursor')),
+                    'hint': str(hint.cget('text')),
+                    'attack_button': str(attack.cget('state')),
+                    'training_button': str(training.cget('text')),
+                    'label': str(ui.label.cget('text')),
+                    'report': str(ui.state['skirmish_report_label']
+                                  .cget('text')),
+                    'ilon_alive': (st.get('alive') or {}).get('ilon'),
+                    'ilon_life': (st.get('life') or {}).get('ilon'),
+                    'hero_life': (st.get('life') or {}).get('hero'),
+                    'ap': list((st.get('pools') or {}).get('hero') or ()),
+                    'ammo': sum(n for _uid, n in
+                                (st.get('ammo') or {}).get('hero') or ()),
+                    'column': None if record is None
+                    else record.get('target_column'),
+                    'started': None if record is None else record['started'],
+                    'victory': None if record is None
+                    else bool(record.get('victory')),
+                    'walk': ui.state.get('walk_command') is not None,
+                    'route': list(ui.movement.route),
+                    'saved_cast': [list(item) if isinstance(
+                        item, (list, tuple)) else item
+                        for item in (ui.state.get('saved_cast') or ())],
+                    'snapshot': ui.state.get(
+                        'skirmish_training_snapshot') is not None,
+                }
+                row.update(extra or {})
+                data['entries'].append(row)
+                return row
+
+            def terminal(tag, during=False, finished=False):
+                row = entry(tag)
+                if finished:
+                    self.assertIsNone(ui.state.get('hero_attack'), row)
+                self.assertNotEqual(row['cursor'], 'crosshair', row)
+                self.assertNotIn('LIFE', row['hint'], row)
+                if during:
+                    self.assertTrue(row['victory'], row)
+                    self.assertFalse(row['ilon_alive'], row)
+                    # The button cannot act without a living enemy: the
+                    # hint must not promise it is available.
+                    self.assertNotIn('stays available', row['hint'], row)
+                    self.assertNotIn('use the Attack button',
+                                     row['hint'], row)
+                return row
+
+            with mock.patch.object(_time, 'monotonic', fake):
+                shots = 0
+                hover = None
+                old_points = set()
+                for round_no in range(3):
+                    for _n in range(3 if round_no < 2 else 2):
+                        if shots == 7:
+                            sk = ui.state['skirmish']
+                            self.assertEqual(sk['state']['life']['ilon'], 19)
+                            hover = self._lmb_visible_point(
+                                ctx, ground, ui)
+                            old_points = set(
+                                self._lmb_available(ctx, ground, ui)[1])
+                            motion(hover)
+                            row = entry('hover before the eighth')
+                            self.assertEqual(row['cursor'], 'crosshair',
+                                             row)
+                            self.assertIn('LIFE 19', row['hint'])
+                        attack.invoke()
+                        shots += 1
+                        record = ui.state.get('hero_attack')
+                        self.assertIsNotNone(record, shots)
+                        started = record['started']
+                        if shots < 8:
+                            clock[0] = started + 1020
+                            self.assertTrue(pump(
+                                lambda: ui.state.get('hero_attack') is None,
+                                60), shots)
+                            continue
+                        self.assertTrue(record.get('victory'))
+                        # The pointer stays where it was: no Motion below.
+                        name0 = str(ground.cget('image'))
+                        for offset in (0, 1020, 1275, 1359):
+                            clock[0] = started + offset
+                            target = min(15, offset // 85)
+                            self.assertTrue(pump(
+                                lambda target=target: (
+                                    ui.state.get('hero_attack') or {}
+                                ).get('target_column') == target,
+                                30), offset)
+                            # flush the pending repaint of the publication
+                            pump(lambda: True, 0.02)
+                            row = terminal('victory +%d' % offset,
+                                           during=True)
+                            self.assertEqual(row['ilon_life'], 0, row)
+                            self.assertEqual(row['ammo'], 721, row)
+                            self.assertEqual(row['hero_life'], 10, row)
+                            # the route may drain on its own while the
+                            # presentation runs; the click must add no
+                            # attack, no walk, no AP and no ammo change
+                            before = (row['started'], row['column'],
+                                      row['ap'], row['ammo'], row['walk'])
+                            ctx['click'](ground, *hover)
+                            root.update()
+                            after = entry('click at +%d' % offset)
+                            self.assertEqual(
+                                (after['started'], after['column'],
+                                 after['ap'], after['ammo'],
+                                 after['walk']),
+                                before, after)
+                        clock[0] = started + 1360
+                        self.assertTrue(pump(
+                            lambda: ui.state.get('hero_attack') is None, 30))
+                        row = terminal('after +1360', finished=True)
+                        self.assertFalse(ui.state.get('skirmish_training'))
+                        self.assertIn('Ilon down', row['label'])
+                        self.assertEqual(row['saved_cast'][0],
+                                         [80, 50, 38])
+                        self.assertFalse(row['snapshot'])
+                        # later ticks change nothing: one restore only
+                        for _tick in range(3):
+                            clock[0] += 500
+                            pump(lambda: True, 0.02)
+                        later = terminal('later ticks')
+                        self.assertEqual(later['report'], row['report'])
+                        self.assertEqual(later['saved_cast'],
+                                         row['saved_cast'])
+                        self.assertFalse(later['snapshot'])
+                        ui.refresh()
+                        root.update()
+                        data['after'] = terminal('repeated refresh')
+                        # A repeated ON is a fresh battle: the hover must
+                        # carry its numbers, not the old mask's.
+                        training.invoke()
+                        root.update()
+                        fresh = entry('training ON again')
+                        self.assertTrue(ui.state.get('skirmish_training'))
+                        self.assertNotEqual(fresh['photo'], data['after'][
+                            'photo'])
+                        new_point = self._lmb_visible_point(
+                            ctx, ground, ui)
+                        motion(new_point)
+                        shown = entry('hover after ON again')
+                        self.assertEqual(shown['cursor'], 'crosshair',
+                                         shown)
+                        # the hint carries the FRESH battle's LIFE, never
+                        # the finished one's
+                        self.assertIn('LIFE %d' % shown['ilon_life'],
+                                      shown['hint'])
+                        self.assertGreater(shown['ilon_life'], 50)
+                        new_points = set(
+                            self._lmb_available(ctx, ground, ui)[1])
+                        stale = sorted(old_points - new_points)
+                        data['re_on'] = {
+                            'old_photo': data['after']['photo'],
+                            'new_photo': shown['photo'],
+                            'stale_candidates': len(stale)}
+                        if stale:
+                            motion(stale[0])
+                            row = entry('old mask point after ON again')
+                            self.assertNotEqual(row['cursor'], 'crosshair',
+                                                row)
+                        else:
+                            data['re_on']['reason'] = (
+                                'the standing pose is unchanged: no stale '
+                                'geometry exists to distinguish')
+                    if round_no < 2:
+                        end.invoke()
+                        deadline = real() + 240
+                        while (real() < deadline
+                               and ui.state.get('npc_turn') is not None):
+                            pump(lambda: True, 0.05, advance=7)
+                        self.assertIsNone(ui.state.get('npc_turn'))
+
+        self._hidden_run(1280, 720, driver, (
+            '--training-wear', '--training-walk',
+            '--training-npc-walk', '--training-npc-attacks',
+            '--training-hero-reactions', '--training-hero-attacks'))
+        out = os.path.join('runs', 'training-wear-hidden', 'target-hover')
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, 'victory-presentation.json'), 'w',
+                  encoding='utf-8') as handle:
+            json.dump(data, handle, ensure_ascii=False, indent=1,
+                      default=str)
+
     def _lmb_available(self, ctx, ground, ui):
         """The display pixels of the installed frame where the enemy is
         visible, computed independently (raw layers, my own sort)."""
