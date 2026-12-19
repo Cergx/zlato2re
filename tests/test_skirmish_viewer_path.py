@@ -2584,30 +2584,24 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         pump(lambda: True, 0.05, advance=7)
                     self.assertIsNone(ui.state.get('npc_turn'))
 
-    def _lmb_visible_point(self, ctx, ground, ui, block=7):
-        """An independently computed visible enemy pixel, in widgets.
-
-        The target's opaque pixels come from the RAW PAD record and CSX
-        cell, placed at the snapshot's world support; every layer drawn in
-        front (the hero by feet Y, other bodies, stable ties) is removed
-        from them. No product mask, rectangle or RGB colour is read.
-        """
-        import numpy as np
+    def _lmb_available(self, ctx, ground, ui):
+        """The display pixels of the installed frame where the enemy is
+        visible, computed independently (raw layers, my own sort)."""
         name = str(ground.cget('image'))
-        snap = ctx['snap_by_name'][name]
-        if snap['camera'] is None:
-            # the installed image predates the movement binding (e.g. a
-            # startup compose): settle one ordinary refresh first
+        if ctx['snap_by_name'][name]['camera'] is None:
             ui.refresh()
             ground.update_idletasks()
             name = str(ground.cget('image'))
-            snap = ctx['snap_by_name'][name]
-        self.assertIsNotNone(snap['camera'], name)
+        self.assertIsNotNone(ctx['snap_by_name'][name]['camera'], name)
+        return (ctx['snap_by_name'][name],
+                self._lmb_points_for(
+                    ctx['snap_by_name'][name], ui,
+                    ctx['photo_by_name'][name]))
+
+    def _lmb_points_for(self, snap, ui, photo):
+        import numpy as np
         camera = snap['camera']
         target = next(b for b in snap['bodies'] if b['actor'] == 'ilon')
-        # the ACTUALLY installed frame's own body pixels; the independent
-        # part is the occlusion arithmetic, the order and the display map
-        cell = target['frame']
         width, height = 1024, 768
 
         def alpha_layer(image, world, anchor):
@@ -2623,9 +2617,9 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                 ax:ax + (xs.stop - xs.start), 3] > 0
             return layer
 
-        available = alpha_layer(cell, target['world_position'],
+        available = alpha_layer(target['frame'], target['world_position'],
                                 target['anchor'])
-        persons_front = [{
+        front = [{
             'y': int(round(b['world_position'][1])),
             'layer': alpha_layer(b['frame'], b['world_position'],
                                  b['anchor'])}
@@ -2633,36 +2627,36 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         hero = snap['sprite']
         hero_anchor = snap['player_anchor'] or (hero.width // 2,
                                                hero.height)
-        front = persons_front + [{
-            'y': int(round(snap['player_xy'][1])),
-            'layer': alpha_layer(hero, snap['player_xy'], hero_anchor)}]
+        front.append({'y': int(round(snap['player_xy'][1])),
+                      'layer': alpha_layer(hero, snap['player_xy'],
+                                           hero_anchor)})
         targets_y = int(round(target['world_position'][1]))
         for person in front:
             if person['y'] > targets_y:
                 available &= ~person['layer']
-        # the display grid is the source frame NEAREST-resized; find a
-        # block fully inside the available pixels there
         frame_size = tuple(ui.movement.scenario['frame_size'])
-        photo = ctx['photo_by_name'][name]
         displayed = (photo.width(), photo.height())
-        fit = (displayed[0] / frame_size[0], displayed[1] / frame_size[1])
-        ys, xs = np.nonzero(available)
-        best = None
-        for y, x in zip(ys, xs):
-            sx, sy = x - camera[0], y - camera[1]
-            if not (0 <= sx < frame_size[0] and 0 <= sy < frame_size[1]):
-                continue
-            dx, dy = int(sx * fit[0]), int(sy * fit[1])
-            block_ok = all(
-                available[int((dy + v) / fit[1]) + camera[1],
-                          int((dx + u) / fit[0]) + camera[0]]
-                for v in range(block) for u in range(block)
-                if (int((dy + v) / fit[1]) + camera[1] < height
-                    and int((dx + u) / fit[0]) + camera[0] < width))
-            if block_ok and (best is None or dy < best[1]):
-                best = (dx, dy)
-        self.assertIsNotNone(best, 'no fully visible target block')
-        return best[0], best[1]
+        # PIL NEAREST: destination x samples source floor(x * src / dst)
+        # (verified on a 4->6 resize), so the display set is built with
+        # exactly that inverse, never a float fit factor.
+        sx = np.arange(displayed[0]) * frame_size[0] // displayed[0]
+        sy = np.arange(displayed[1]) * frame_size[1] // displayed[1]
+        wx = sx + camera[0]
+        wy = sy + camera[1]
+        ok_x = (wx >= 0) & (wx < width)
+        ok_y = (wy >= 0) & (wy < height)
+        sub = np.zeros((len(sy), len(sx)), dtype=bool)
+        sub[np.ix_(ok_y, ok_x)] = available[np.ix_(wy[ok_y], wx[ok_x])]
+        return {(int(x), int(y)) for y, x in np.argwhere(sub)}
+
+    def _lmb_visible_point(self, ctx, ground, ui, block=7):
+        """A fully visible block of the enemy body, in widget coordinates."""
+        snap, points = self._lmb_available(ctx, ground, ui)
+        for dx, dy in sorted(points, key=lambda q: (q[1], q[0])):
+            if all((dx + u, dy + v) in points
+                   for v in range(block) for u in range(block)):
+                return dx, dy
+        self.fail('no fully visible target block')
 
     def test_lmb_attack_on_the_visible_enemy(self):
         """LMB on a visible enemy body is ONE Attack, the same path as the
@@ -2874,6 +2868,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             training.invoke()
             root.update()
             ui = ctx['captured'][-1]
+            ctx['movement'] = ui.movement
 
             def grab():
                 name = str(ground.cget('image'))
@@ -2945,10 +2940,30 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 self.assertEqual(diff(after, debug_inner[0][1]), 0)
                 toggle.invoke()
                 root.update()
+                # the target mask belongs to the installed frame: a pixel
+                # the OLD composition had available but the NEW one does
+                # not must not attack (a stale mask would)
+                old_points = self._lmb_points_for(
+                    ctx['snap_by_name'][_name0], ui,
+                    ctx['photo_by_name'][_name0])
+                new_points = self._lmb_points_for(
+                    ctx['snap_by_name'][inner[0][0]], ui,
+                    ctx['photo_by_name'][inner[0][0]])
+                only_old = sorted(old_points - new_points)
+                self.assertTrue(only_old)
+                ap_before = (ui.state['skirmish']['state']['pools']
+                             ['hero'][1])
+                ctx['click'](ground, only_old[0][0], only_old[0][1])
+                self.assertIsNone(ui.state.get('hero_attack'))
+                self.assertEqual(
+                    ui.state['skirmish']['state']['pools']['hero'][1],
+                    ap_before)
 
         self._hidden_run(1280, 720, driver,
                          ['--training-wear', '--training-walk',
-                          '--training-npc-walk', '--training-npc-attacks'])
+                          '--training-npc-walk', '--training-npc-attacks',
+                          '--training-hero-reactions',
+                          '--training-hero-attacks'])
 
     def _check_victory_frame(self, frame, base, region, persons, scripts,
                              wear, entries, out):
@@ -6424,6 +6439,66 @@ class ViewerLayoutTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             MapView(camera=(0, 0), scale=0, image_rect=(0, 0, 1, 1))
 
+
+class PersonVisibilityMaskTest(unittest.TestCase):
+    """The mask is the drawn pixels, by the same order and anchors."""
+
+    def _body(self, actor, frame, world, anchor):
+        return {'_sprite': frame, '_pixel_space': True,
+                'x': int(world[0]), 'y': int(world[1]),
+                '_anchor': tuple(anchor), 'actor': actor}
+
+    def test_order_anchors_and_mirror(self):
+        import types
+        import numpy as np
+        from PIL import Image
+        from scene_render import person_visibility_mask
+        scene = types.SimpleNamespace(persons=[])
+        solid = Image.new('RGBA', (8, 8), (200, 0, 0, 255))
+        half = Image.new('RGBA', (8, 8), (0, 0, 0, 0))
+        for yy in range(8):
+            for xx in range(4):
+                half.putpixel((xx, yy), (0, 200, 0, 255))
+        # alone: every opaque pixel, placed by the anchor
+        mask = person_visibility_mask(
+            (100, 100), scene,
+            extra_persons=[self._body('t', solid, (50, 50), (7, 7))],
+            target_actor='t')
+        self.assertEqual(mask.getbbox(), (43, 43, 51, 51))
+        # a later body at the SAME y covers it: stable ties
+        mask = person_visibility_mask(
+            (100, 100), scene,
+            extra_persons=[self._body('t', solid, (50, 50), (7, 7)),
+                           self._body('f', solid, (50, 50), (7, 7))],
+            target_actor='t')
+        self.assertEqual(mask.getbbox(), None)
+        # the hero enters the list before the extras, so it is BEHIND on a tie
+        hero = {'_sprite': solid, 'x': 50, 'y': 50, '_is_player': True,
+                '_anchor': (7, 7)}
+        mask = person_visibility_mask(
+            (100, 100), scene, player=hero,
+            extra_persons=[self._body('t', solid, (50, 50), (7, 7))],
+            target_actor='t')
+        self.assertEqual(mask.getbbox(), (43, 43, 51, 51))
+        # a non-central support and an asymmetric (mirrored) cell
+        mask = person_visibility_mask(
+            (100, 100), scene,
+            extra_persons=[self._body('t', half, (50, 50), (0, 0))],
+            target_actor='t')
+        self.assertEqual(mask.getbbox(), (50, 50, 54, 58))
+        # a front body removes exactly its intersection
+        cover = Image.new('RGBA', (4, 4), (0, 0, 255, 255))
+        mask = person_visibility_mask(
+            (100, 100), scene,
+            extra_persons=[self._body('t', solid, (50, 50), (7, 7)),
+                           self._body('f', cover, (50, 50), (2, 2))],
+            target_actor='t')
+        target = np.zeros((100, 100), dtype=bool)
+        target[43:51, 43:51] = True
+        front = np.zeros((100, 100), dtype=bool)
+        front[48:52, 48:52] = True
+        self.assertEqual(int((np.asarray(mask) > 0).sum()),
+                         int((target & ~front).sum()))
 
 if __name__ == '__main__':
     unittest.main()
