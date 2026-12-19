@@ -1141,7 +1141,7 @@ class TrainingWalkTest(unittest.TestCase):
             self.assertIsNone(ui.state['hero_attack'])
             self.assertFalse(ui.training())
 
-    def _victory_route(self, before_last=None):
+    def _victory_route(self, before_last=None, enabled=None):
         """Training ON, Attack x3, End turn, x3, End turn, x2 - no click.
 
         The save's own start (hero (73,81), Ilon (73,78)), nothing
@@ -1155,6 +1155,8 @@ class TrainingWalkTest(unittest.TestCase):
                      'training_hero_attacks', 'training_wear'):
             ui.state[name] = True
         ui.toggle_training()
+        if enabled is not None:
+            ui.state['training_hero_attacks'] = enabled
         ui.state['skirmish_report_label'] = _Label()
         sk = ui.state['skirmish']
         clock = [100000]
@@ -1278,6 +1280,101 @@ class TrainingWalkTest(unittest.TestCase):
             self.assertIn('hero LIFE 10', self.label.text)
             tick(1400)
             self.assertFalse(ui.training())
+
+    def test_victory_parity_with_the_flagless_path(self):
+        # The same route and clocks with and off the flag: every shot's
+        # events, both RNG states, all ammo stacks, AP of the executor and
+        # the model, LIFE, positions and round agree. The eighth shot is the
+        # one intended difference: the flag holds the published battle
+        # state (saved cast) until the presentation ends.
+        from unittest import mock
+        import combat_sim
+        results = {}
+        for enabled in (False, True):
+            real = combat_sim.skirmish_action
+            calls = []
+
+            def spy(sk, _real=real):
+                out = _real(sk)
+                calls.append(out)
+                return out
+            combat_sim.skirmish_action = spy
+            try:
+                ui, sk, shots, _r = self._victory_route(enabled=enabled)
+            finally:
+                combat_sim.skirmish_action = real
+            results[enabled] = (ui, sk, shots, calls)
+        for index in range(7):
+            on, off = results[True][2][index], results[False][2][index]
+            self.assertEqual(results[True][3][index],
+                             results[False][3][index], index)
+            self.assertEqual(on['life'], off['life'], index)
+            self.assertEqual(on['pools'], off['pools'], index)
+            self.assertEqual(on['ammo'], off['ammo'], index)
+            self.assertEqual(on['round'], off['round'], index)
+        self.assertEqual([e for e in results[True][3]],
+                         [e for e in results[False][3]])
+        # the eighth: the model numbers equal, the cast differs on purpose
+        on, off = results[True][2][7], results[False][2][7]
+        self.assertEqual(on['life'], off['life'])
+        self.assertEqual(on['pools'], off['pools'])
+        self.assertEqual(on['ammo'], off['ammo'])
+        self.assertEqual(results[True][3][7], results[False][3][7])
+        self.assertEqual(on['saved_cast'][0], (10, 50, 14))
+        self.assertEqual(off['saved_cast'][0], (80, 50, 38))
+        # both RNG final states agree after the whole route
+        self.assertEqual(results[True][1]['rng'].getstate(),
+                         results[False][1]['rng'].getstate())
+        self.assertEqual(results[True][1]['arm_rng'].getstate(),
+                         results[False][1]['arm_rng'].getstate())
+
+    def test_victory_off_discard_and_stale_ticks(self):
+        # OFF during the victory presentation restores the snapshot once,
+        # a discard drops it without restoring, and a tick of the old
+        # record never finishes a later battle.
+        from unittest import mock
+        keeper = []
+        ui, sk, shots, _returned = self._victory_route(before_last=keeper)
+        clock = keeper[1]
+        record = ui.state['hero_attack']
+        ui.state['training_hero_attacks'] = False
+        ui.hero_attack_tick(record['started'] + 10)
+        self.assertIsNone(ui.state['hero_attack'])
+        self.assertFalse(ui.training())
+        self.assertEqual(ui.state['saved_cast'][0], (80, 50, 38))
+        # a second tick restores nothing more
+        ui.hero_attack_tick(record['started'] + 20)
+        self.assertFalse(ui.training())
+        # discard: the record and the snapshot are dropped, no restore
+        ui2 = self._ui()
+        for name in ('training_walk', 'training_npc_walk',
+                     'training_npc_attacks', 'training_hero_reactions',
+                     'training_hero_attacks', 'training_wear'):
+            ui2.state[name] = True
+        ui2.toggle_training()
+        sk2 = ui2.state['skirmish']
+        with mock.patch.object(time, 'monotonic', lambda: 200000.0):
+            for _n in range(8):
+                if ui2.state.get('hero_attack') is not None:
+                    ui2.hero_attack_tick(201020)
+                if ui2.state.get('npc_turn') is not None:
+                    turn = ui2.state['npc_turn']
+                    for d in range(0, 20000):
+                        ui2.npc_turn_tick(202000 + d)
+                        if ui2.state.get('npc_turn') is not turn:
+                            break
+                ui2._attack()
+        self.assertIsNotNone(ui2.state.get('hero_attack'))
+        old_record = ui2.state['hero_attack']
+        ui2.discard('Save loaded: training discarded')
+        self.assertIsNone(ui2.state['hero_attack'])
+        self.assertIsNone(ui2.state['skirmish'])
+        # a new ON after the discard: the old record's clock cannot end it
+        ui2.toggle_training()
+        self.assertTrue(ui2.training())
+        ui2.hero_attack_tick(old_record['started'] + 5000)
+        self.assertTrue(ui2.training())
+        self.assertIsNone(ui2.state.get('hero_attack'))
 
     def _attack_route_before_turn(self):
         """The walk and End turn without stepping the turn."""

@@ -2393,6 +2393,298 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 returns.append(entry)
                 data['attempts'].append(attempt)
 
+    VICTORY_OFFSETS = (0, 425, 935, 1020, 1275)
+    # the die row's opaque pixels after the fit at (706, 412), before any
+    # overlap of the neighbours
+    DIE_OPAQUE = [629, 667, 651, 658, 673, 707, 711, 725, 764, 716, 593,
+                  527, 596, 622, 608, 611]
+
+    def test_training_victory_through_the_hidden_viewer(self):
+        # The victory route through the real hidden Tk 1280x720, no walk
+        # click: Training ON, Attack x3, End turn, x3, End turn, x2. The
+        # eighth shot is lethal: the fight is published, the hero shows its
+        # row to 1020 and then the ordinary stance while Ilon's death keeps
+        # running to 1360, and only then the snapshot is restored once.
+        # The eighth attempt is captured at c0/c5/c11/c12/c15 plus the
+        # frame after the restore, each as one shown frame (installed
+        # PhotoImage by strict name, ImageTk.getimage, the bound compose
+        # snapshot between two pumps).
+        import json
+        data = {'frames': [], 'after': None}
+        def driver(ctx):
+            root = ctx['root']
+            training, end, attack, ground = ctx['find'](root)
+            root.update()
+            training.invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+            ctx['movement'] = ui.movement
+            ctx['record']('training_on', root, ground)
+            self._victory_route(root, ui, end, attack, ground, ctx, data)
+        self._hidden_run(1280, 720, driver, [
+            '--training-wear', '--training-walk', '--training-npc-walk',
+            '--training-npc-attacks', '--training-hero-reactions',
+            '--training-hero-attacks'])
+        frames = data['frames']
+        self.assertEqual([f['offset'] for f in frames],
+                         list(self.VICTORY_OFFSETS))
+        offsets = [f['offset'] for f in frames]
+        records = [f['attack'] for f in frames]
+        self.assertTrue(all(r.get('victory') for r in records))
+        self.assertEqual([r['target_column'] for r in records],
+                         [min(15, o // 85) for o in offsets])
+        # the hero's own index ends at 1020; the death does not
+        self.assertEqual([r['column'] for r in records],
+                         [0, 5, 11, None, None])
+        # one start for every capture: no second timer
+        self.assertEqual(len({r['started'] for r in records}), 1)
+        after = data['after']
+        self.assertIsNone(after['attack'])
+        self.assertFalse(after['training'])
+        self.assertIn('Ilon down', after['label'])
+        self.assertIn('hero LIFE 10', after['label'])
+        self.assertEqual(after['saved_cast'][0], (80, 50, 38))
+
+        import numpy as np
+        from PIL import Image
+        import training_wear
+        from scene_render import _appearance_paks
+        scripts, persons = _appearance_paks()
+        wear = training_wear.wear_pak()
+        entries = list(training_wear.TRAINED_WORN)
+        out = self.ARTIFACTS / 'ilon-victory'
+        out.mkdir(parents=True, exist_ok=True)
+        import input_play as _ip
+        base = _ip._lightmap_base(frames[0]['scene'])
+        size = frames[0]['size']
+        sx, sy = size[0] / 1024.0, size[1] / 768.0
+        # the death frame of the route, on the installed size
+        self.assertEqual(frames[0]['camera'], (176, 294))
+        self.assertEqual((882 - 176, 706 - 294), (706, 412))
+        self.assertEqual((706 - 104, 412 - 82), (602, 330))
+        region = (max(int(np.floor(602 * sx)) - 8, 0),
+                  max(int(np.floor(330 * sy)) - 8, 0),
+                  min(int(np.ceil((602 + 148) * sx)) + 8, size[0]),
+                  min(int(np.ceil((330 + 142) * sy)) + 8, size[1]))
+        self.assertTrue(region[2] < size[0] and region[3] < size[1], region)
+        manifest = []
+        for frame in frames:
+            manifest.append(self._check_victory_frame(
+                frame, base, region, persons, scripts, wear, entries, out))
+        block = {'region': list(region), 'frames': manifest,
+                 'after': {'label': after['label'],
+                           'saved_cast0': list(after['saved_cast'][0])},
+                 'notes': [
+                     'the die direction and pace are the PORT_ONLY model, '
+                     'not native measurements',
+                     'the opaque table is before the hero overlap; the '
+                     'visible remains are listed separately']}
+        (out / 'manifest.json').write_text(
+            json.dumps(block, indent=1, default=str), encoding='utf-8')
+
+    def _victory_route(self, root, ui, end, attack, ground, ctx, data):
+        """Eight real Attack callbacks and two End turns, clocked.
+
+        Every order waits for the previous command to finish; the eighth
+        shot is captured on its own victory timeline. Only the model clock
+        is replaced, never the real one.
+        """
+        import time as _time
+        from unittest import mock
+        real = _time.monotonic
+        clock = [int(real() * 1000)]
+
+        def fake():
+            return clock[0] / 1000.0
+
+        def pump(until, limit, advance=None):
+            return self._clocked_pump(root, clock, real, until, limit,
+                                      advance)
+
+        shots = 0
+        with mock.patch.object(_time, 'monotonic', fake):
+            for round_no in range(3):
+                for _n in range(3 if round_no < 2 else 2):
+                    attack.invoke()
+                    shots += 1
+                    record = ui.state.get('hero_attack')
+                    self.assertIsNotNone(record, shots)
+                    started = record['started']
+                    if shots < 8:
+                        self.assertIsNone(record.get('victory'), shots)
+                        clock[0] = started + 1020
+                        self.assertTrue(pump(
+                            lambda: ui.state.get('hero_attack') is None,
+                            60), shots)
+                        continue
+                    self.assertTrue(record.get('victory'))
+                    for offset in self.VICTORY_OFFSETS:
+                        clock[0] = started + offset
+                        target = min(15, offset // 85)
+
+                        def reached(target=target):
+                            current = ui.state.get('hero_attack') or {}
+                            return current.get('target_column') == target
+
+                        name0 = str(ground.cget('image'))
+                        self.assertTrue(pump(reached, 30), offset)
+                        # the repaint of the record's change is coalesced:
+                        # wait for the INSTALLED image to change before the
+                        # atomic read (the clock does not advance meanwhile)
+                        pump(lambda: str(ground.cget('image')) != name0, 5)
+                        entry = self._atomic_frame(ctx, ground, ui)
+                        entry['offset'] = offset
+                        data['frames'].append(entry)
+                    clock[0] = started + 1360
+                    self.assertTrue(pump(
+                        lambda: ui.state.get('hero_attack') is None, 30))
+                    entry = self._atomic_frame(ctx, ground, ui)
+                    entry['column'] = None
+                    entry['attempt'] = 8
+                    data['after'] = entry
+                if round_no < 2:
+                    end.invoke()
+                    deadline = real() + 240
+                    while (real() < deadline
+                           and ui.state.get('npc_turn') is not None):
+                        pump(lambda: True, 0.05, advance=7)
+                    self.assertIsNone(ui.state.get('npc_turn'))
+
+    def _check_victory_frame(self, frame, base, region, persons, scripts,
+                             wear, entries, out):
+        """The eighth shot: independent hero AND Ilon in the fixed region."""
+        import numpy as np
+        from PIL import Image
+        import training_wear as _tw
+        record = frame['attack']
+        offset = frame['offset']
+        target_column = record['target_column']
+        window, size = frame['window'], frame['size']
+        actual = frame['image'][region[1] - window[1]:region[3] - window[1],
+                                region[0] - window[0]:region[2] - window[0],
+                                :3]
+        # Ilon: die r4 straight from the reversed shot vector, its own PAD
+        # support - cut by hand from the raw records
+        die = _pad_record_independent(persons, 'l0.m14_ghost_guard', 'die')
+        self.assertEqual(die[:4], (16, 5, 148, 142))
+        ilon_world = (882, 706)
+        ilon_cell = _sheet_cell(persons, 'l0.m14_ghost_guard', 'die', 4,
+                                target_column, die)
+        ilon_anchor = (die[4], die[5])
+        # the hero: his own r0 row before 1020, the ordinary stance after
+        variants = []
+        if offset < 1020:
+            cells, (hax, hay) = self._independent_cells(
+                wear, 'ss_attack', entries, 0,
+                record['column'] if record.get('column') is not None else 0)
+            variants.append((cells, (hax, hay)))
+        else:
+            cells11, (hax11, _hay11) = self._independent_cells(
+                wear, 'ss_attack', entries, 0, 11)
+            variants.append((cells11, (hax11, _hay11)))  # diagnostic
+            # brute force over every stance row and column: the drawn one
+            # is identified, never assumed
+            resolved = _tw.training_wear_frame(frame['save'], frame['worn'])
+            if resolved.get('sprite') is not None:
+                static = np.asarray(resolved['sprite'].convert('RGBA'))
+                variants.append(([('base', static, 0, 0)],
+                                 (static.shape[1] // 2, static.shape[0])))
+            for heading_try in range(8):
+                stance_frames, stance_rect = _tw.stance_cycle(
+                    frame['save'], frame['worn'], heading_try)
+                anchor = _tw.stance_anchor(stance_rect[2],
+                                           heading_try > 4)
+                for stance in stance_frames:
+                    cell = np.asarray(stance.convert('RGBA'))
+                    variants.append(([('base', cell, 0, 0)],
+                                     (anchor[0], anchor[1])))
+        bodies_here = [b for b in frame['bodies']
+                       if tuple(round(v) for v in b['world_position'])
+                       == ilon_world]
+        self.assertEqual(len(bodies_here), 1)
+        gaps = []
+        best = None
+        for variant_index, (cells, (hax, hay)) in enumerate(variants):
+            expected = self._wide_frame(
+                frame, base, wear, entries, region, row=0, ax=hax, ay=hay,
+                action='ss_attack', cells=cells,
+                ilon=(ilon_world, ilon_cell, ilon_anchor))
+            for _order, image, _hero in expected:
+                wrong = (actual != np.asarray(image)[..., :3]).any(axis=2)
+                count = int(wrong.sum())
+                gaps.append(count)
+                if best is None or count < best[0]:
+                    best = (count, variant_index,
+                            np.argwhere(wrong)[:4].tolist())
+        self.assertEqual(min(gaps), 0, (offset, gaps, best))
+        name = 'victory-%04d' % offset
+        Image.fromarray(actual, 'RGB').save(out / ('%s-actual.png' % name))
+        # the opaque table of the die row at the installed size, before any
+        # overlap, and the number really visible after the hero and Zemfira
+        canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
+        x0 = ilon_world[0] - frame['camera'][0] - ilon_anchor[0]
+        y0 = ilon_world[1] - frame['camera'][1] - ilon_anchor[1]
+        rgba = np.asarray(ilon_cell)
+        canvas[y0:y0 + rgba.shape[0], x0:x0 + rgba.shape[1]] = rgba
+        fitted = self._fit_world(canvas, size)
+        mine = fitted[..., 3] > 0
+        self.assertEqual(int(mine.sum()), self.DIE_OPAQUE[target_column])
+        later = np.zeros_like(mine)
+        for image, world, anchor in (
+                [(np.asarray(b['frame'].convert('RGBA')),
+                  b['world_position'], b['anchor'])
+                 for b in frame['bodies']
+                 if b['world_position'][1] > ilon_world[1]]
+                + ([] if frame['sprite'] is None else
+                   [(np.asarray(frame['sprite'].convert('RGBA')),
+                     frame['player'], frame['player_anchor'] or (
+                         frame['sprite'].width // 2,
+                         frame['sprite'].height))])):
+            layer = np.zeros((768, 1024, 4), dtype=np.uint8)
+            lx = int(round(world[0])) - frame['camera'][0] - anchor[0]
+            ly = int(round(world[1])) - frame['camera'][1] - anchor[1]
+            layer[ly:ly + image.shape[0], lx:lx + image.shape[1]] = image
+            later |= self._fit_world(layer, size)[..., 3] > 0
+        visible = int((mine & ~later).sum())
+        controls = {}
+        if offset == self.VICTORY_OFFSETS[-1]:
+            stay = _pad_record_independent(persons, 'l0.m14_ghost_guard',
+                                           'tb_stay')
+            suffer_rec = _pad_record_independent(persons, 'l0.m14_ghost_guard',
+                                                 'suffer')
+            def count(cell_alt, anchor_alt, under=None):
+                expected = self._wide_frame(
+                    frame, base, wear, entries, region, row=0, ax=40, ay=98,
+                    action='ss_attack', cells=cells,
+                    ilon=(ilon_world, cell_alt, anchor_alt), under=under)
+                return min(int((actual != np.asarray(image)[..., :3])
+                               .any(axis=2).sum())
+                           for _order, image, _hero in expected)
+            controls['stance'] = count(
+                _sheet_cell(persons, 'l0.m14_ghost_guard', 'tb_stay', 3, 0,
+                            stay), (stay[4], stay[5]))
+            controls['suffer'] = count(
+                _sheet_cell(persons, 'l0.m14_ghost_guard', 'suffer', 3, 0,
+                            suffer_rec), (suffer_rec[4], suffer_rec[5]))
+            controls['next_column'] = count(
+                _sheet_cell(persons, 'l0.m14_ghost_guard', 'die', 4,
+                            (target_column + 1) % 16, die), ilon_anchor)
+            controls['old_support'] = count(ilon_cell, (36, 80))
+            controls['double_body'] = count(
+                ilon_cell, ilon_anchor,
+                under=(ilon_world, _sheet_cell(
+                    persons, 'l0.m14_ghost_guard', 'tb_stay', 3, 0, stay),
+                    (stay[4], stay[5])))
+            for name, value in controls.items():
+                self.assertGreater(value, 0, name)
+        return {'offset': offset, 'best': best, 'target_column': target_column,
+                'visible': visible, 'controls': controls,
+                'hero_column': record.get('column'),
+                'min_gap': min(gaps), 'gaps': gaps,
+                'ilon_opaque': int(mine.sum()),
+                'support': [ilon_world[0] - frame['camera'][0],
+                            ilon_world[1] - frame['camera'][1]]}
+
     def _training_walk_to_spot(self, root, training, ground, ctx):
         """Training ON, the documented click, and the arrival asserts.
 
@@ -3255,7 +3547,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         return region
 
     def _wide_frame(self, frame, base, wear, entries, region, row=3,
-                    ax=None, column=None, action=None, cells=None):
+                    ax=None, ay=None, column=None, action=None, cells=None,
+                    ilon=None, under=None):
         """The independent whole-region composition of one shown frame.
 
         Returns [(order, expected PIL image, hero rect)] - the background is
@@ -3267,10 +3560,12 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         import numpy as np
         from PIL import Image
         if cells is None:
-            cells, (ax_had, ay) = self._independent_cells(
+            cells, (ax_had, ay_had) = self._independent_cells(
                 wear, action or frame['action'], entries, row,
                 frame['column'] if column is None else column)
-        else:
+            if ay is None:
+                ay = ay_had
+        elif ay is None:
             ay = 98
         ax = ax if ax is not None and cells is not None else (
             ax_had if ax is None else ax)
@@ -3280,14 +3575,18 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 'player_anchor': None,
                 'camera': frame['camera'], 'player_xy': frame['player']}
         expected = []
-        for order in self.REACTION_ORDERS:
+        ilon_world, ilon_cell, ilon_anchor = ilon or (None, None, None)
+        orders = (self.REACTION_ORDERS if len(cells) == 5
+                  else [tuple(kind for kind, _c, _x, _y in cells)])
+        for order in orders:
             painted, (ox, oy) = self._paint(cells, order)
             cell = Image.fromarray(painted, 'RGBA')
             anchor = (ax + base_x - ox, ay + base_y - oy)
             image = _expected_region(
-                base, snap, region, None, None, None,
+                base, snap, region, ilon_world, ilon_cell, ilon_anchor,
+                skip_actor=ilon_world,
                 player_override=(tuple(frame['player']), cell, anchor),
-                installed=frame['size'])
+                under=under, installed=frame['size'])
             expected.append((order, image,
                              (frame['support'][0] - anchor[0],
                               frame['support'][1] - anchor[1],
