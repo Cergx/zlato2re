@@ -587,6 +587,40 @@ def _overlay_static_hud(frame, hud_layer):
     return result.convert(frame.mode)
 
 
+def _static_hud_alpha_at(hud_layer, frame_size, display_size, image_rect,
+                         x, y):
+    """The installed HUD's alpha at a widget point, or 0.
+
+    The static HUD is overlaid on the SOURCE frame and the result is then
+    fitted to the display, each step a PIL NEAREST resize. The widget point
+    is mapped back through both stages exactly as PIL samples them
+    (int((dst + 0.5) * src / dst)), so the answer is the pixel the user
+    actually sees - not a rectangle or a whole horizontal band.
+    """
+    if hud_layer is None or frame_size is None or display_size is None:
+        return 0
+    if image_rect is None:
+        return 0
+    left, top, width, height = image_rect
+    if not (left <= x < left + width and top <= y < top + height):
+        return 0
+    image_x, image_y = x - left, y - top
+    frame_width, frame_height = frame_size
+    display_width, display_height = display_size
+    if not (0 <= image_x < display_width
+            and 0 <= image_y < display_height):
+        return 0
+    frame_x = int((image_x + 0.5) * frame_width / display_width)
+    frame_y = int((image_y + 0.5) * frame_height / display_height)
+    hud_width, hud_height = hud_layer.size
+    if (hud_width, hud_height) != (frame_width, frame_height):
+        frame_x = int((frame_x + 0.5) * hud_width / frame_width)
+        frame_y = int((frame_y + 0.5) * hud_height / frame_height)
+    if not (0 <= frame_x < hud_width and 0 <= frame_y < hud_height):
+        return 0
+    return hud_layer.getpixel((frame_x, frame_y))[3]
+
+
 def _journal_hud_action_allowed(scene_name, state, presentation_closed,
                                 secondary_window_open):
     """Fail closed outside the one supported calculated Journal context."""
@@ -2126,6 +2160,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     holder = {}
     holder['text_wraplength'] = None
+    # The installed static HUD's RGBA copy, rebuilt only when the layer
+    # object itself changes (it is assigned once per run).
+    static_hud_rgba = {'layer': None, 'image': None}
     initial_choice_wraplength = (
         min(frame_width - 24, root.winfo_screenwidth() - 56)
         if display_fit_mode else frame_width - 24)
@@ -6894,6 +6931,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     journal_hud_rect, image_point[0], image_point[1],
                     frame_size, static_hud_layer.size)):
             return False
+        # The static HUD is drawn over the world in RL_5 too, where no
+        # button rectangle is admitted: an opaque HUD pixel still owns
+        # the click, while transparent pixels of the same band stay free.
+        if static_hud_layer is not None:
+            if static_hud_rgba['layer'] is not static_hud_layer:
+                static_hud_rgba['layer'] = static_hud_layer
+                static_hud_rgba['image'] = static_hud_layer.convert('RGBA')
+            if _static_hud_alpha_at(
+                    static_hud_rgba['image'], holder.get('pre_fit_size'),
+                    frame_size, image_rect, x, y) > 0:
+                return False
         return True
 
     def lmb_target_at(x, y):

@@ -3355,6 +3355,328 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                            'entries': box['rows']}, handle,
                           ensure_ascii=False, indent=1)
 
+    def test_hud_takes_priority_over_the_body(self):
+        """An opaque static-HUD pixel refuses the LMB aim under it.
+
+        The RL_5 run draws the static GPanel HUD over the world, but the
+        admitted inventory/journal rectangles are built only for l1_3, so
+        the surface check has no rectangle to refuse in RL_5. The test
+        reads the ACTUAL values of this run by pointed observation: the
+        HUD layer and the frame size at the real overlay call, the
+        installed PhotoImage's size and the label-derived image rectangle.
+        The HUD's opaque display pixels are computed with the exact
+        inverse of BOTH NEAREST stages (HUD->frame, frame->display) and
+        cross-checked against the installed PhotoImage pixel.
+        The enemy body is brought under the panel by panorama (the point
+        stays a visible body pixel: the mask is built before the overlay),
+        the pointer moves from an available Ilon pixel to that point
+        through the registered Tcl binding WITHOUT Leave, and the LMB must
+        keep the HUD priority: no crosshair, no LIFE preview, no attack
+        and no walk. The control disables only the HUD-opacity check for
+        the same point and mask: the aim appears, so the refusal is
+        attributable to the covering surface, not to the mask. Transparent
+        HUD-band pixels are not refused by the check as a whole band.
+        """
+        import json
+        data = {'entries': [], 'notes': [
+            'the HUD surface is the installed static layer; the overlap '
+            'is natural (Pan view up), not synthetic',
+            'the mutation control disables only the HUD-opacity helper']}
+
+        def driver(ctx):
+            import time as _time
+            import tkinter
+            from unittest import mock
+            import numpy as np
+            from PIL import ImageTk
+            import replay.input_play as ip
+            from viewer_layout import displayed_image_rect
+
+            root = ctx['root']
+            training, _end, _attack, ground = ctx['find'](root)
+            hint = None
+            real_overlay = ip._overlay_static_hud
+            overlays = []
+            layer_box = {}
+
+            def recording_overlay(frame, hud_layer):
+                overlays.append({'frame': tuple(frame.size),
+                                 'hud': (None if hud_layer is None
+                                         else tuple(hud_layer.size))})
+                layer_box['layer'] = hud_layer
+                return real_overlay(frame, hud_layer)
+
+            def entry(tag, extra=None):
+                sk = ctx['captured'][-1].state.get('skirmish') or {}
+                st = sk.get('state') or {}
+                row = {'tag': tag,
+                       't': round(_time.monotonic(), 3),
+                       'photo': str(ground.cget('image')),
+                       'cursor': str(ground.cget('cursor')),
+                       'hint': ('' if hint is None
+                                else str(hint.cget('text'))),
+                       'life': (st.get('life') or {}).get('hero'),
+                       'ap': list((st.get('pools') or {}).get('hero') or ()),
+                       'attack': ctx['captured'][-1].state.get(
+                           'hero_attack') is not None,
+                       'walk': ctx['captured'][-1].state.get(
+                           'walk_command') is not None}
+                row.update(extra or {})
+                data['entries'].append(row)
+                return row
+
+            def motion(point):
+                ctx['send'](ground, '<Motion>', x=point[0], y=point[1])
+                root.update()
+
+            overlay_patcher = mock.patch.object(
+                ip, '_overlay_static_hud', recording_overlay)
+            overlay_patcher.start()
+            try:
+                training.invoke()
+                root.update()
+                ui = ctx['captured'][-1]
+                ctx['movement'] = ui.movement
+                hint = ui.state['skirmish_lmb_hint']
+                ui.refresh()
+                root.update_idletasks()
+                root.update()
+                self.assertTrue(overlays)
+                hud = layer_box['layer']
+                self.assertIsNotNone(hud)
+                frame_size = overlays[-1]['frame']
+                name = str(ground.cget('image'))
+                photo = ctx['photo_by_name'][name]
+                display = (photo.width(), photo.height())
+                image_rect = displayed_image_rect(
+                    (max(1, ground.winfo_width()),
+                     max(1, ground.winfo_height())),
+                    display, anchor=ground.cget('anchor'))
+                # The inverse of BOTH NEAREST stages, as PIL samples them:
+                # int((dst + 0.5) * src / dst).
+                rgba = np.asarray(hud.convert('RGBA'))
+                columns = np.arange(display[0])
+                rows = np.arange(display[1])
+                fx = ((columns + 0.5) * frame_size[0] / display[0]).astype(int)
+                fy = ((rows + 0.5) * frame_size[1] / display[1]).astype(int)
+                if tuple(hud.size) != tuple(frame_size):
+                    hx = ((fx + 0.5) * hud.width / frame_size[0]).astype(int)
+                    hy = ((fy + 0.5) * hud.height / frame_size[1]).astype(int)
+                else:
+                    hx, hy = fx, fy
+                alpha = rgba[hy[:, None], hx[None, :], 3]
+                ys, xs = np.nonzero(alpha)
+                hud_points = {(int(image_rect[0] + x),
+                               int(image_rect[1] + y))
+                              for y, x in zip(ys, xs)}
+                in_widget = {
+                    point for point in hud_points
+                    if (image_rect[0] <= point[0]
+                        < image_rect[0] + display[0]
+                        and image_rect[1] <= point[1]
+                        < image_rect[1] + display[1])}
+                occupied_rows = sorted({y for _x, y in hud_points})
+                band = ((occupied_rows[0], occupied_rows[-1])
+                        if occupied_rows else None)
+                transparent_in_band = 0
+                if band is not None:
+                    for y in range(band[0], band[1] + 1):
+                        for x in range(display[0]):
+                            if alpha[y, x] == 0:
+                                transparent_in_band += 1
+                data['hud'] = {
+                    'installed_photo': name,
+                    'frame': list(frame_size),
+                    'display': list(display),
+                    'image_rect': list(image_rect),
+                    'hud_size': list(hud.size),
+                    'hud_alphas': sorted({int(v) for v in np.unique(alpha)}),
+                    'opaque_display_pixels': len(in_widget),
+                    'occupied_rows': list(band) if band else None,
+                    'x_span': ([min(p[0] for p in in_widget),
+                                max(p[0] for p in in_widget)]
+                               if in_widget else None),
+                    'transparent_pixels_in_band': transparent_in_band,
+                }
+                # A per-pixel surface, not the whole band: the panel's rows
+                # contain transparent pixels too.
+                self.assertGreater(transparent_in_band, 0)
+                # Every opaque point of this run's HUD is outside the
+                # admitted button rectangles: RL_5 builds none (the rects
+                # are computed only for l1_3 in replay/input_play.py).
+                data['button_rects'] = {'inventory': None, 'journal': None}
+
+                point = self._lmb_visible_point(ctx, ground, ui)
+                motion(point)
+                self.assertEqual(str(ground.cget('cursor')), 'crosshair')
+                entry('ilon available', {'point': list(point)})
+
+                # Panorama: put the body under the panel (the HUD stays
+                # fixed, the world moves). The mask is composed before
+                # _overlay_static_hud, so the body bit survives. First
+                # pan up to the camera clamp, then sweep the body across
+                # the panel in a bounded zigzag; every position is
+                # checked against the exact same two sets.
+                buttons = {str(w.cget('text')): w
+                           for w in ctx['widgets'](root)
+                           if isinstance(w, tkinter.Button)}
+
+                def pan(direction):
+                    before = tuple(ui.movement.camera)
+                    buttons[direction].invoke()
+                    root.update()
+                    return tuple(ui.movement.camera) != before
+
+                hit = None
+                points = set()
+                moves = 0
+                while pan('Pan view up'):
+                    moves += 1
+                    _snap, points = self._lmb_available(ctx, ground, ui)
+                    common = sorted(points & in_widget)
+                    if common:
+                        hit = common[0]
+                        break
+                    if moves >= 30:
+                        break
+                for _ in range(3):
+                    pan('Pan view left')
+                for row in range(5):
+                    if row and not pan('Pan view down'):
+                        break
+                    for column in range(7):
+                        _snap, points = self._lmb_available(ctx, ground, ui)
+                        common = sorted(points & in_widget)
+                        if common:
+                            hit = common[0]
+                            break
+                        if column < 6:
+                            pan('Pan view right' if row % 2 == 0
+                                 else 'Pan view left')
+                    if hit:
+                        break
+                data['pan'] = {'steps': moves, 'hit': hit,
+                               'camera': list(ui.movement.camera)}
+                bbox = ((min(p[0] for p in points), min(p[1] for p in points),
+                         max(p[0] for p in points), max(p[1] for p in points))
+                        if points else None)
+                nearest = None
+                if points and in_widget:
+                    body_arr = np.array(sorted(points))
+                    hud_arr = np.array(sorted(in_widget))
+                    nearest = int(np.abs(
+                        body_arr[:, None, :] - hud_arr[None, :, :]
+                    ).sum(axis=2).min())
+                self.assertIsNotNone(
+                    hit, ('no natural body/HUD intersection in 40 pan steps',
+                          data['hud'], 'body bbox', bbox, 'rows', sorted(
+                              {p[1] for p in points}), 'camera',
+                          tuple(ui.movement.camera), 'nearest', nearest))
+
+                # The installed PhotoImage really shows the HUD there.
+                name = str(ground.cget('image'))
+                photo = ctx['photo_by_name'][name]
+                ix, iy = hit[0] - image_rect[0], hit[1] - image_rect[1]
+                self.assertGreater(int(alpha[iy, ix]), 0)
+                hud_pixel = rgba[hy[iy], hx[ix]]
+                shown = np.asarray(ImageTk.getimage(photo).convert('RGBA'))
+                if int(hud_pixel[3]) == 255:
+                    self.assertEqual(
+                        tuple(int(v) for v in shown[iy, ix]),
+                        tuple(int(v) for v in hud_pixel))
+
+                # A HUD point away from the body: ordinary cursor, no
+                # target text - it passes even without a priority check,
+                # so it is no substitute for the overlap below.
+                plain = sorted(p for p in in_widget if p not in points)
+                self.assertTrue(plain)
+                motion(plain[len(plain) // 2])
+                row = entry('hud point away from the body',
+                            {'point': list(plain[len(plain) // 2])})
+                self.assertNotEqual(row['cursor'], 'crosshair', row)
+
+                # The distinguishing point: visible body AND opaque HUD.
+                import skirmish_ui
+                previews = []
+                real_preview = skirmish_ui.SkirmishUI.attack_preview
+
+                def spy_preview(self_ui):
+                    out = real_preview(self_ui)
+                    previews.append(out)
+                    return out
+
+                with mock.patch.object(skirmish_ui.SkirmishUI,
+                                       'attack_preview', spy_preview):
+                    before_n = len(previews)
+                    motion(hit)
+                    row = entry('body under the HUD',
+                                {'point': list(hit),
+                                 'previewed': len(previews) > before_n})
+                    self.assertNotEqual(row['cursor'], 'crosshair', row)
+                    self.assertNotIn('LMB Ilon LIFE', row['hint'], row)
+
+                    # The same point with only the HUD-opacity check
+                    # disabled: the aim appears, so the refusal above is
+                    # the covering surface, not the mask.
+                    with mock.patch.object(ip, '_static_hud_alpha_at',
+                                           lambda *a, **k: 0):
+                        before_n = len(previews)
+                        # the hint updates on a CHANGED hover point
+                        motion((hit[0] + 1, hit[1]))
+                        motion(hit)
+                        row = entry('same point, HUD check disabled',
+                                    {'point': list(hit),
+                                     'previewed': len(previews) > before_n})
+                        self.assertEqual(row['cursor'], 'crosshair', row)
+                        self.assertTrue(row['previewed'], row)
+
+                # Clicking the covered body point: no attack, no walk.
+                sk = ui.state['skirmish']
+                before = {
+                    'ap': tuple(sk['state']['pools']['hero']),
+                    'ammo': tuple(sorted(
+                        (uid, left) for uid, left in
+                        (sk['state'].get('ammo') or {}).get('hero') or ())),
+                    'route': tuple(ui.movement.route),
+                    'cell': tuple(ui.movement.current_cell),
+                    'walk': ui.state.get('walk_command')}
+                ctx['click'](ground, *hit)
+                root.update()
+                after = {
+                    'ap': tuple(sk['state']['pools']['hero']),
+                    'ammo': tuple(sorted(
+                        (uid, left) for uid, left in
+                        (sk['state'].get('ammo') or {}).get('hero') or ())),
+                    'route': tuple(ui.movement.route),
+                    'cell': tuple(ui.movement.current_cell),
+                    'walk': ui.state.get('walk_command')}
+                entry('click on the covered point',
+                      {'point': list(hit), 'changed': before != after})
+                self.assertIsNone(ui.state.get('hero_attack'))
+                self.assertEqual(before, after)
+
+                # Restoration without Leave: a body pixel outside the HUD
+                # brings the crosshair back on the same binding.
+                _snap, points_now = self._lmb_available(ctx, ground, ui)
+                restore = next(p for p in sorted(points_now)
+                               if p not in in_widget)
+                motion(restore)
+                row = entry('restored outside the HUD',
+                            {'point': list(restore)})
+                self.assertEqual(row['cursor'], 'crosshair', row)
+            finally:
+                overlay_patcher.stop()
+
+        self._hidden_run(1280, 720, driver, (
+            '--training-wear', '--training-walk',
+            '--training-npc-walk', '--training-npc-attacks',
+            '--training-hero-reactions', '--training-hero-attacks'))
+        out = os.path.join('runs', 'training-wear-hidden', 'target-hover')
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, 'hud-priority.json'), 'w',
+                  encoding='utf-8') as handle:
+            json.dump(data, handle, ensure_ascii=False, indent=1, default=str)
+
     def test_refresh_never_installs_a_stale_frame(self):
         """A nested refresh for a newer state wins over the outer one.
 
