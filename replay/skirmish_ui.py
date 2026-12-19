@@ -577,12 +577,26 @@ class SkirmishUI:
             return {'ok': False, 'target': target,
                     'reason': forecast['refusal'] or 'no route',
                     'reached': False}
+        stop_reason = ('AP exhausted' if forecast['stopped'] == 'ap-exhausted'
+                       else (forecast['stopped'] or 'route ended'))
+        # The placement at the final cell is mandatory (finish syncs it
+        # after the executor may already have handed the turn over): check
+        # it here, on the forecast's own stop, with the ONE shared rule.
+        # Only the final cell is judged, never an intermediate centre.
+        placement = self.movement.placement_problem(
+            st.get('positions') or {}, hero_cell=forecast['cell'])
+        if placement is not None and placement['kind'] != 'unsupported':
+            return {'ok': False, 'target': target,
+                    'stop_cell': forecast['cell'],
+                    'stop_reason': stop_reason,
+                    'placement': placement,
+                    'reason': 'the stop cell %s cannot be placed: %s'
+                              % (tuple(forecast['cell']),
+                                 placement['reason'])}
         return {'ok': True, 'target': target,
                 'reached': forecast['target_reached'],
                 'stop_cell': forecast['cell'],
-                'stop_reason': (
-                    'AP exhausted' if forecast['stopped'] == 'ap-exhausted'
-                    else (forecast['stopped'] or 'route ended')),
+                'stop_reason': stop_reason,
                 'cost': forecast['cost'], 'left': forecast['ap_after'],
                 'ap_before': forecast['ap_before'],
                 'route': forecast['route'],
@@ -590,7 +604,8 @@ class SkirmishUI:
                 'accumulator': forecast['accumulator'],
                 'float': forecast['float'],
                 'ticks': forecast['ticks'],
-                'bounded': forecast['bounded']}
+                'bounded': forecast['bounded'],
+                'placement': placement}
 
     def attack(self):
         self._guard('attack', self._attack)
@@ -847,6 +862,18 @@ class SkirmishUI:
         world_x, world_y = self.movement.screen_to_world(screen_x, screen_y)
         target = (world_x // 12, world_y // 9)
         clock = int(time.monotonic() * 1000) if now_ms is None else now_ms
+        if self.training():
+            # One decision for click, hover and overlay: the cached
+            # forecast is keyed by the live state signature, so a click
+            # without Motion re-reads it, and a refused mandatory placement
+            # stops the order before the first tick, the AP spend and the
+            # turn handover.
+            preview = self.move_preview(target)
+            if (preview is not None and not preview['ok']
+                    and preview.get('placement') is not None):
+                self._show('Move (%d,%d) refused: %s' % (
+                    target[0], target[1], preview['reason']))
+                return
         if self.state.get('training_walk') and self.training():
             from combat_sim import skirmish_move_begin
             command = skirmish_move_begin(

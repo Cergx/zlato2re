@@ -7752,6 +7752,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         parent = assert_writable_target('runs/training-wear-hidden/move-overlay')
         parent.mkdir(parents=True, exist_ok=True)
         out = Path(tempfile.mkdtemp(dir=parent, prefix='tk-'))
+        stop_root = assert_writable_target('runs/training-wear-hidden/footprint-stop')
+        stop_root.mkdir(parents=True, exist_ok=True)
         flags = ('--training-wear', '--training-walk', '--training-npc-walk',
                  '--training-npc-attacks', '--training-hero-reactions',
                  '--training-hero-attacks')
@@ -7759,7 +7761,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             routes = []
             for enabled in (False, True):
                 run = {'size': (width, height), 'enabled': enabled,
-                       'orders': [], 'frames': {}}
+                       'orders': [], 'frames': {},
+                       'stop_out': Path(tempfile.mkdtemp(
+                           dir=stop_root, prefix='%d-%s-' % (
+                               width, 'on' if enabled else 'off')))}
                 key = '%s-%s' % (width, 'on' if enabled else 'off')
 
                 def driver(ctx):
@@ -7841,6 +7846,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             diff = ImageChops.difference(actual, base)
             for label, im in [('actual', actual), ('clean', base), ('diff', diff)]:
                 im.save(out / ('%d-%s-%s.png' % (run['size'][0], tag, label)))
+                if tag in ('order2', 'control'):
+                    im.save(run['stop_out'] / ('%d-%s-%s-%s.png' % (
+                        run['size'][0], 'on' if run['enabled'] else 'off',
+                        tag, label)))
             changed = np.any(np.asarray(diff) != 0, axis=2)
             camera = snap['camera']
             self.assertEqual(camera, mv.camera)
@@ -7976,18 +7985,26 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             measure('again', target, cells)
             ctx['send'](ground, '<Leave>')
             clear()
-        for i, cell in enumerate((target, (66, 86), (55, 65))):
-            start_cell = mv.current_cell
-            xy = point(cell)
-            motion(xy)
-            if enabled:
-                kind = 'short' if i == 2 else 'goal'
-                measure('order%d' % i, cell, routes[i]['cells'], kind)
-                if i == 2:
-                    with self.assertRaises(AssertionError):
-                        measure('false-arrival', cell, routes[i]['cells'] + (cell,))
-            else:
-                clear()
+        def order_state():
+            sk = state['skirmish']
+            st = sk['state']
+            return dict(
+                positions={k: tuple(v) for k, v in st['positions'].items()},
+                cell=tuple(mv.current_cell),
+                control=mv.route_world.control_cell,
+                world=tuple(mv.controlled.world_position),
+                fractional=tuple(mv.controlled.float_world),
+                heading=mv.heading, route=tuple(mv.route),
+                acc=None if mv.combat is None else mv.combat.accumulator,
+                ap=None if mv.combat is None else mv.combat.ap,
+                pools={k: list(v) for k, v in st['pools'].items()},
+                occupancy=sorted(mv.route_world.occupancy.items()),
+                cast=state['saved_cast'], life=dict(st['life']),
+                ammo=repr(st.get('ammo')), rng=sk['rng'].getstate(),
+                arm_rng=sk['arm_rng'].getstate(), turn=sk['current'],
+                round=sk['round'], command=state.get('walk_command'))
+
+        def walk_click(xy):
             # Monotone clock continued from the last processed tick: the
             # command starts one millisecond after it, then one tick per
             # advance. A stale or batched clock would hide steps.
@@ -7998,46 +8015,102 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                  wraps=combat_sim.skirmish_move_begin) as begin:
                 fake[0] = (mv.tick_clock or 1000) + 1
                 ctx['click'](ground, *xy)
-                self.assertEqual(begin.call_count, 1)
-                command = state['walk_command']
-                clear()
-                ctx['send'](ground, '<Leave>')
-                from ground_routes import UnsupportedRoute
-                placement_error = None
-                for _ in range(500):
-                    if command['finished']:
-                        break
-                    try:
+                command = state.get('walk_command')
+                if command is not None:
+                    for _ in range(500):
+                        if command['finished']:
+                            break
                         ui.walk_tick(mv.tick_clock + mv.tick_ms + 1)
-                    except UnsupportedRoute as exc:
-                        # Slot1's final pre-refill stop straddles terrain.
-                        # Compare the real post-execution refusal too, without
-                        # changing placement rules or simulating a refill.
-                        self.assertEqual(i, 2)
-                        self.assertTrue(command['finished'])
-                        self.assertEqual(str(exc), 'participant 1 footprint at '
-                                         '(56, 66) is blocked terrain')
-                        placement_error = str(exc)
-                        break
+                return begin.call_count, command
+
+        for i, cell in enumerate((target, (66, 86), (55, 65))):
+            start_cell = mv.current_cell
+            xy = point(cell)
+            motion(xy)
+            before = order_state()
+            if enabled and i < 2:
+                measure('order%d' % i, cell, routes[i]['cells'], 'goal')
+            elif enabled:
+                self.assertIn('Move (55,65) refused', hint())
+                self.assertIn('(56, 66)', hint())
+                measure('order2', cell, (), 'blocked')
+            else:
+                clear()
+            count, command = walk_click(xy)
+            if i == 2:
+                # The mandatory placement refusal comes before the first
+                # tick, the AP spend and the turn handover: nothing changes.
+                self.assertEqual(count, 0)
+                self.assertIsNone(command)
+                self.assertEqual(before, order_state())
+                self.assertIn('refused', hint())
+                run['orders'].append(dict(
+                    target=cell, refused=True, before=before,
+                    after=order_state(), hint=hint()))
+                if enabled:
+                    # The refusal mark is still the one shown after the
+                    # click (same cached forecast, no new search).
+                    measure('order2-after', cell, (), 'blocked')
+                ctx['send'](ground, '<Leave>')
+                ui.refresh()
+                clear()
+                continue
+            self.assertEqual(count, 1)
             self.assertTrue(command['finished'])
             steps = command['steps']
             self.assertEqual(len(steps), command['ticks'])
-            sk = state['skirmish']
-            st = sk['state']
             run['orders'].append(dict(
+                target=cell,
                 cells=tuple(c for c, _ in itertools.groupby(
                     [start_cell] + [s['cell'] for s in steps])),
                 events=command['events'], final=command['final'],
-                placement_error=placement_error,
-                positions=dict(st['positions']), world=mv.controlled.world_position,
-                fractional=mv.controlled.float_world, acc=mv.combat.accumulator,
-                ap=mv.combat.ap, pools={k: list(v) for k, v in st['pools'].items()},
-                occupancy=sorted(mv.route_world.occupancy.items()),
-                cast=state['saved_cast'], rng=sk['rng'].getstate(),
-                arm_rng=sk['arm_rng'].getstate(), turn=sk['current'],
-                round=sk['round']))
+                after=order_state()))
+            ctx['send'](ground, '<Leave>')
             ui.refresh()
             clear()
+        # Positive control from the same state, immediately after the
+        # refusal: the forecast, the execution and the turn handover.
+        control = (74, 65)
+        motion(point(control))
+        preview = ui.move_preview(control)
+        self.assertEqual(
+            (preview['stop_cell'], preview['cost'], preview['left'],
+             preview['accumulator']), ((73, 66), 26, 0, 1))
+        self.assertIsNone(preview['placement'])
+        if enabled:
+            measure('control', control, preview['cells'], 'short')
+        else:
+            clear()
+        count, command = walk_click(point(control))
+        self.assertEqual(count, 1)
+        self.assertTrue(command['finished'])
+        sk = state['skirmish']
+        st = sk['state']
+        self.assertEqual(
+            (tuple(mv.current_cell), st['positions']['hero'],
+             mv.route_world.control_cell), ((73, 66),) * 3)
+        self.assertEqual((st['positions']['ilon'], sk['round'],
+                          state['saved_cast'][0]),
+                         ((73, 72), 2, (56, 50, 38)))
+        run['orders'].append(dict(
+            target=control, preview={k: preview.get(k) for k in (
+                'stop_cell', 'cost', 'left', 'accumulator', 'cells')},
+            cells=tuple(c for c, _ in itertools.groupby(
+                [(66, 86)] + [s['cell'] for s in command['steps']])),
+            events=command['events'], final=command['final'],
+            after=order_state()))
+        ctx['send'](ground, '<Leave>')
+        ui.refresh()
+        clear()
+        import json
+        (run['stop_out'] / ('%d-%s-manifest.json' % (
+            run['size'][0], 'on' if run['enabled'] else 'off'))).write_text(
+            json.dumps({'size': run['size'], 'enabled': run['enabled'],
+                        'orders': run['orders'],
+                        'frames': {k: {kk: vv for kk, vv in v.items()
+                                       if kk != 'marks'}
+                                   for k, v in run['frames'].items()}},
+                       indent=1, default=str), encoding='utf-8')
         if enabled:
             training.invoke()
             ui.refresh()

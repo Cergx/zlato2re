@@ -690,6 +690,22 @@ class GroundMovement:
             raise ValueError(
                 'participant sync needs a captured occupancy snapshot')
         entity_of = {'hero': 1, 'zem': 2, 'ilon': 3}
+        bound = self._bound_participants(cells)
+        # Validate the whole arrangement on a copy: a refused placement
+        # leaves the captured occupancy untouched.
+        pending, placed, problem = self._validated_arrangement(bound)
+        if problem is not None:
+            if problem['kind'] == 'overlap':
+                raise ValueError(problem['reason'])
+            raise UnsupportedRoute(problem['reason'])
+        world.occupancy = pending
+        world.control_cell = bound[1]
+        return {name: placed[entity_id]
+                for name, entity_id in entity_of.items() if entity_id in placed}
+
+    def _bound_participants(self, cells, hero_cell=None):
+        """The arrangement's {entity_id: cell}; the hero takes hero_cell."""
+        entity_of = {'hero': 1, 'zem': 2, 'ilon': 3}
         bound = {}
         for name, cell in cells.items():
             if name not in entity_of or cell is None:
@@ -699,24 +715,43 @@ class GroundMovement:
                 raise ValueError(
                     '%s cell must be an integer pair, got %r' % (name, cell))
             bound[entity_of[name]] = tuple(cell)
-        bound[1] = tuple(self.current_cell)
+        bound[1] = (tuple(self.current_cell) if hero_cell is None
+                    else tuple(hero_cell))
+        return bound
+
+    def _validated_arrangement(self, bound):
+        """Validate one arrangement on a copy: (pending, placed, problem).
+
+        The ONE placement rule: every bound participant's whole footprint
+        must stay on the captured patch and off terrain, and the bound
+        footprints must not overlap any other registered occupant. The
+        captured occupancy is never written here; problem carries the
+        exact reason (kind patch/terrain/overlap) for both the raising
+        sync and the read-only pre-check.
+        """
+        world = self.route_world
         for entity_id, cell in bound.items():
             if not world.known(cell):
-                raise UnsupportedRoute(
-                    'participant %d cell %s is outside the captured '
-                    'occupancy patch' % (entity_id, cell))
+                return None, None, {
+                    'kind': 'patch', 'participant': entity_id,
+                    'cell': tuple(cell), 'point': tuple(cell),
+                    'reason': 'participant %d cell %s is outside the captured '
+                              'occupancy patch' % (entity_id, cell)}
             for dx, dy in world.footprint:
                 point = (cell[0] + dx, cell[1] + dy)
                 if not world.known(point):
-                    raise UnsupportedRoute(
-                        'participant %d footprint at %s leaves the captured '
-                        'occupancy patch' % (entity_id, cell))
+                    return None, None, {
+                        'kind': 'patch', 'participant': entity_id,
+                        'cell': tuple(cell), 'point': point,
+                        'reason': 'participant %d footprint at %s leaves the '
+                                  'captured occupancy patch'
+                                  % (entity_id, cell)}
                 if point in world.terrain:
-                    raise UnsupportedRoute(
-                        'participant %d footprint at %s is blocked terrain'
-                        % (entity_id, cell))
-        # Validate the whole arrangement on a copy: a refused placement
-        # leaves the captured occupancy untouched.
+                    return None, None, {
+                        'kind': 'terrain', 'participant': entity_id,
+                        'cell': tuple(cell), 'point': point,
+                        'reason': 'participant %d footprint at %s is blocked '
+                                  'terrain' % (entity_id, cell)}
         pending = {cell: occupant for cell, occupant in world.occupancy.items()
                    if occupant not in bound}
         placed = {}
@@ -725,15 +760,34 @@ class GroundMovement:
                 point = (cell[0] + dx, cell[1] + dy)
                 other = pending.get(point)
                 if other is not None:
-                    raise ValueError(
-                        'participant %d footprint at %s overlaps occupant %d'
-                        % (entity_id, cell, other))
+                    return None, None, {
+                        'kind': 'overlap', 'participant': entity_id,
+                        'cell': tuple(cell), 'point': point, 'other': other,
+                        'reason': 'participant %d footprint at %s overlaps '
+                                  'occupant %d' % (entity_id, cell, other)}
                 pending[point] = entity_id
             placed[entity_id] = cell
-        world.occupancy = pending
-        world.control_cell = bound[1]
-        return {name: placed[entity_id]
-                for name, entity_id in entity_of.items() if entity_id in placed}
+        return pending, placed, None
+
+    def placement_problem(self, cells, *, hero_cell=None):
+        """None or the refusal of the ONE placement rule, without mutation.
+
+        The same arrangement rule sync_participants enforces, evaluated on
+        a copy with the hero captured at hero_cell (default: this
+        executor's cell). Reads terrain, the patch and occupancy only;
+        never places, changes control_cell or consumes a tick. kind is
+        'patch'/'terrain'/'overlap' for a proven refusal and 'unsupported'
+        when no occupancy snapshot is bound (not a proven obstacle).
+        """
+        world = self.route_world
+        if not (world.frozen_occupancy_enabled
+                or world.native_occupancy_enabled):
+            return {'kind': 'unsupported', 'participant': None,
+                    'cell': None, 'point': None,
+                    'reason': 'participant sync needs a captured occupancy '
+                              'snapshot'}
+        bound = self._bound_participants(cells, hero_cell)
+        return self._validated_arrangement(bound)[2]
 
     def _select_segment(self):
         target = self.route[self.route_index]

@@ -53,23 +53,27 @@ class TrainingWalkTest(unittest.TestCase):
                 world[1] - self.movement.camera[1])
 
     def _sync_trace(self, ui, target=TARGET, now=1000):
+        from replay.ground_movement import GroundMovement
         mv = self.movement
         trace = []
-        real = mv.advance
+        real = GroundMovement.advance
 
-        def recording(now_ms):
-            out = real(now_ms)
-            trace.append({'now': now_ms, 'cell': tuple(mv.current_cell),
-                          'float': tuple(mv.controlled.float_world),
-                          'heading': mv.heading,
-                          'ap': mv.combat.ap,
-                          'acc': mv.combat.accumulator})
+        def recording(executor, now_ms):
+            out = real(executor, now_ms)
+            # Only the live executor is a walk to publish; the forecast runs
+            # on an isolated copy, which must not enter the trace.
+            if executor is mv:
+                trace.append({'now': now_ms, 'cell': tuple(mv.current_cell),
+                              'float': tuple(mv.controlled.float_world),
+                              'heading': mv.heading,
+                              'ap': mv.combat.ap,
+                              'acc': mv.combat.accumulator})
             return out
-        mv.advance = recording
+        GroundMovement.advance = recording
         try:
             ui._move(*self._screen_of(target), now_ms=now)
         finally:
-            mv.advance = real
+            GroundMovement.advance = real
         return trace
 
     def test_the_click_publishes_no_intermediate_state_without_the_flag(self):
@@ -1463,8 +1467,7 @@ class TrainingWalkTest(unittest.TestCase):
         ui.toggle_training()
         for target, stop, cost, left, acc in (
                 ((69, 86), (69, 86), 8, 30, 6),
-                ((66, 86), (66, 86), 4, 26, 4),
-                ((55, 65), (56, 66), 26, 0, 1)):
+                ((66, 86), (66, 86), 4, 26, 4)):
             p = self._trace_preview(ui, target)
             self.assertEqual((p['stop_cell'], p['cost'], p['left'],
                               p['accumulator']), (stop, cost, left, acc))
@@ -1473,10 +1476,15 @@ class TrainingWalkTest(unittest.TestCase):
                 self.assertEqual(p['cells'], (
                     (73, 81), (73, 82), (73, 83), (72, 84),
                     (71, 84), (71, 85), (70, 85), TARGET))
-        self.assertEqual(p['stop_reason'], 'AP exhausted')
-        self.assertNotIn(target, p['cells'])
-        self.assertAlmostEqual(p['float'][0], 674.467, places=3)
-        self.assertAlmostEqual(p['float'][1], 600.121, places=3)
+        # The third order stops at (56,66) with no AP left, but its footprint
+        # cannot be placed there: it is refused before moving. The executor
+        # trajectory, exhaustion point, cost and float stay pinned by
+        # test_original_ap_exhaustion_trajectory_and_unplaceable_stop.
+        p = ui.move_preview((55, 65))
+        self.assertFalse(p['ok'])
+        self.assertEqual(p['stop_cell'], (56, 66))
+        self.assertEqual(p['placement']['kind'], 'terrain')
+        self.assertEqual(p['placement']['point'], (55, 67))
 
     def test_detour_and_incomplete_preview_cells(self):
         ui = self._ui()
@@ -1505,6 +1513,230 @@ class TrainingWalkTest(unittest.TestCase):
                 main(args + ['--training-route-preview'])
             self.assertEqual(ex.exception.code, 2)
             self.assertIn('--training-route-preview requires ' + reason, err.getvalue())
+
+    def _full_state(self, ui):
+        sk = ui.state['skirmish']
+        st = sk['state']
+        mv = ui.movement
+        return {
+            'cell': tuple(mv.current_cell),
+            'positions': {k: tuple(v) for k, v in st['positions'].items()},
+            'float': tuple(mv.controlled.float_world),
+            'heading': mv.heading, 'route': tuple(mv.route),
+            'destination': mv.destination,
+            'occupancy': sorted(mv.route_world.occupancy.items()),
+            'control': mv.route_world.control_cell,
+            'ap': mv.combat.ap, 'acc': mv.combat.accumulator,
+            'saved_cast': ui.state.get('saved_cast'),
+            'life': dict(st['life']),
+            'pools': {k: list(v) for k, v in st['pools'].items()},
+            'round': sk['round'], 'current': sk['current'],
+            'ammo': repr(st.get('ammo')),
+            'rng': sk['rng'].getstate(), 'arm_rng': sk['arm_rng'].getstate(),
+            'walk_command': ui.state.get('walk_command')}
+
+    def _walk_orders(self, ui, orders):
+        """Execute orders through the controller; record each finish."""
+        import combat_sim
+        mv = ui.movement
+        real = combat_sim.skirmish_move_finish
+        runs = []
+
+        def recording(sk, command):
+            events = real(sk, command)
+            runs.append({'steps': list(command.get('steps') or ()),
+                         'final': events})
+            return events
+        combat_sim.skirmish_move_finish = recording
+        try:
+            for target in orders:
+                ui.move(*self._screen_of(target),
+                        now_ms=(mv.tick_clock or 1000) + 1)
+                seen = len(runs)
+                ticks = 0
+                while ui.state.get('walk_command') and ticks < 500:
+                    ui.walk_tick(mv.tick_clock + mv.tick_ms + 1)
+                    ticks += 1
+                self.assertEqual(len(runs), seen + 1)
+                runs[-1].update(target=target, ticks=ticks)
+        finally:
+            combat_sim.skirmish_move_finish = real
+        return runs
+
+    def _two_orders(self):
+        ui = self._ui()
+        ui.toggle_training()
+        ui.state['training_walk'] = True
+        self._walk_orders(ui, [(69, 86), (66, 86)])
+        return ui
+
+    def test_ap_exhaustion_stop_with_blocked_footprint_is_refused(self):
+        # RED before the fix: the third order walked to (56,66), the executor
+        # handed the turn over (round 2, AP refilled) and the mandatory
+        # placement then raised UnsupportedRoute. Now it refuses first.
+        ui = self._two_orders()
+        mv = ui.movement
+        self.assertEqual((mv.combat.ap, mv.combat.accumulator), (26, 4))
+        hint = ui.move_preview((55, 65))
+        self.assertFalse(hint['ok'])
+        self.assertEqual(hint['stop_cell'], (56, 66))
+        self.assertEqual((hint['placement']['kind'],
+                          hint['placement']['participant'],
+                          hint['placement']['point']), ('terrain', 1, (55, 67)))
+        self.assertIn('cannot be placed', hint['reason'])
+        before = self._full_state(ui)
+        ui.move(*self._screen_of((55, 65)),
+                now_ms=(mv.tick_clock or 1000) + 1)
+        self.assertIsNone(ui.state.get('walk_command'))
+        self.assertIn('Move (55,65) refused: the stop cell (56, 66) cannot '
+                      'be placed', str(ui.label.text))
+        self.assertIn('blocked terrain', str(ui.label.text))
+        self.assertEqual(before, self._full_state(ui))
+        # The synchronous training path takes the same decision.
+        ui.state['training_walk'] = False
+        before = self._full_state(ui)
+        ui._move(*self._screen_of((55, 65)), now_ms=5000)
+        self.assertEqual(before, self._full_state(ui))
+        self.assertIn('refused', str(ui.label.text))
+
+    def test_original_ap_exhaustion_trajectory_and_unplaceable_stop(self):
+        ui = self._two_orders()
+        mv, sk = ui.movement, ui.state['skirmish']
+        start = tuple(mv.current_cell)
+        forecast = mv.preview_command((55, 65), 1000, ap=26, max_ap=38)
+        self.assertEqual((forecast['accepted'], forecast['cell'],
+                          forecast['cost'], forecast['stopped']),
+                         (True, (56, 66), 26, 'ap-exhausted'))
+        self.assertEqual(len(forecast['cells']), 24)
+        self.assertEqual(forecast['cells'][0], start)
+        self.assertEqual(forecast['cells'][-1], (56, 66))
+        from replay.combat_sim import skirmish_move_begin, skirmish_move_advance
+        command = skirmish_move_begin(sk, (55, 65),
+                                      (mv.tick_clock or 1000) + 1,
+                                      movement=mv, record=True)
+        while not command['finished']:
+            skirmish_move_advance(sk, command, mv.tick_clock + mv.tick_ms + 1)
+        cells = []
+        for step in command['steps']:
+            if not cells or cells[-1] != step['cell']:
+                cells.append(step['cell'])
+        self.assertEqual(tuple(cells), forecast['cells'])
+        event = command['final'][0]
+        self.assertEqual((event['cell'], event['ap_after'],
+                          event['acc_after'], event['stopped']),
+                         ((56, 66), 0, 1, 'ap-exhausted'))
+        self.assertNotIn((55, 65), forecast['cells'])
+        self.assertAlmostEqual(forecast['float'][0], 674.467, places=3)
+        self.assertAlmostEqual(forecast['float'][1], 600.121, places=3)
+        problem = mv.placement_problem(sk['state']['positions'],
+                                       hero_cell=(56, 66))
+        self.assertEqual((problem['kind'], problem['participant'],
+                          problem['point']), ('terrain', 1, (55, 67)))
+        from ground_routes import UnsupportedRoute
+        with self.assertRaises(UnsupportedRoute) as caught:
+            mv.sync_participants(dict(sk['state']['positions']))
+        self.assertEqual(str(caught.exception),
+                         'participant 1 footprint at (56, 66) is blocked '
+                         'terrain')
+
+    def test_final_placement_boundaries(self):
+        import copy
+        from ground_routes import UnsupportedRoute
+        from replay.ground_movement import GroundMovement
+        ui = self._two_orders()
+        mv = ui.movement
+        # Free centre, blocked edge: refused by the placement rule.
+        p = ui.move_preview((55, 65))
+        self.assertEqual((p['stop_cell'], p['placement']['kind'],
+                          p['placement']['point']), ((56, 66), 'terrain',
+                                                     (55, 67)))
+        # A real obstacle in the CENTRE is the route's own refusal.
+        centre = ui.move_preview((54, 67))
+        self.assertFalse(centre['ok'])
+        self.assertIsNone(centre.get('placement'))
+        self.assertIn('blocked', centre['reason'])
+        # Exact remainder of the admissible control.
+        q = ui.move_preview((74, 65))
+        self.assertEqual((q['stop_cell'], q['cost'], q['left'],
+                          q['accumulator']), ((73, 66), 26, 0, 1))
+        self.assertIsNone(q['placement'])
+        # The hero's own previous footprint is never a conflict...
+        self.assertIsNone(mv.placement_problem({'hero': (73, 66)},
+                                              hero_cell=(73, 66)))
+        # ...but another participant standing on the stop is.
+        other = mv.placement_problem({'hero': (73, 66), 'zem': (74, 66)},
+                                     hero_cell=(73, 66))
+        self.assertEqual((other['kind'], other['participant'],
+                          other['point'], other['other']),
+                         ('overlap', 2, (73, 65), 1))
+
+        # Independent check on a copy through the REAL sync rule.
+        for target in list(sorted(mv.supported_cells))[::7][:20]:
+            preview = ui.move_preview(target)
+            if preview is None or preview.get('stop_cell') is None:
+                continue
+            shim = copy.copy(mv)
+            shim.route_world = copy.deepcopy(mv.route_world)
+            shim.current_cell = tuple(preview['stop_cell'])
+            try:
+                GroundMovement.sync_participants(
+                    shim, {k: tuple(v) for k, v in
+                           ui.state['skirmish']['state']['positions'].items()})
+                refused = None
+            except (UnsupportedRoute, ValueError) as exc:
+                refused = str(exc)
+            self.assertEqual(preview['ok'], refused is None,
+                             (target, preview, refused))
+
+    def test_allowed_exhaustion_stop_after_refusal_matches_the_direct_control(self):
+        from itertools import groupby
+
+        def run(with_refusal):
+            ui = self._two_orders()
+            mv = ui.movement
+            if with_refusal:
+                ui.move(*self._screen_of((55, 65)),
+                        now_ms=(mv.tick_clock or 1000) + 1)
+                self.assertIsNone(ui.state.get('walk_command'))
+            preview = ui.move_preview((74, 65))
+            runs = self._walk_orders(ui, [(74, 65)])
+            return ui, preview, runs
+
+        direct_ui, direct_preview, direct_runs = run(False)
+        again_ui, again_preview, again_runs = run(True)
+        self.assertEqual(direct_preview, again_preview)
+        self.assertEqual(direct_runs, again_runs)
+        self.assertEqual(self._full_state(direct_ui),
+                         self._full_state(again_ui))
+        mv = again_ui.movement
+        st = again_ui.state['skirmish']['state']
+        self.assertEqual((mv.current_cell, st['positions']['hero'],
+                          mv.route_world.control_cell),
+                         ((73, 66), (73, 66), (73, 66)))
+        self.assertEqual(st['positions']['ilon'], (73, 72))
+        self.assertEqual(again_ui.state['skirmish']['round'], 2)
+        self.assertEqual(again_ui.state['saved_cast'][0], (56, 50, 38))
+        event = again_runs[-1]['final'][0]
+        self.assertEqual((event['cell'], event['ap_after'],
+                          event['acc_after'], event['stopped']),
+                         ((73, 66), 0, 1, 'ap-exhausted'))
+        cells = [c for c, _ in groupby([(66, 86)] + [
+            s['cell'] for s in again_runs[-1]['steps']])]
+        self.assertEqual(tuple(cells), again_preview['cells'])
+        # The next order in the new round is accepted and executed.
+        again_ui.move(*self._screen_of((70, 70)),
+                      now_ms=(mv.tick_clock or 1000) + 1)
+        ticks = 0
+        while again_ui.state.get('walk_command') and ticks < 500:
+            again_ui.walk_tick(mv.tick_clock + mv.tick_ms + 1)
+            ticks += 1
+        self.assertEqual(tuple(mv.current_cell), (70, 70))
+        # OFF/ON drops the old route and its forecast.
+        again_ui.toggle_training()
+        again_ui.toggle_training()
+        self.assertEqual(tuple(mv.route), ())
+        self.assertIsNone(again_ui.state.get('walk_command'))
+        self.assertIsNone(again_ui.state.get('move_preview_cache'))
 
     def test_move_preview_matches_the_execution_and_writes_nothing(self):
         # The forecast is the executor's own code on an isolated copy:
