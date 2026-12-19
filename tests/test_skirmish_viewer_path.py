@@ -1506,8 +1506,15 @@ def _sheet_cell(persons, family, anim, row, column, record):
 
 
 def _expected_region(base, snap, region, ilon_world, ilon_cell, ilon_anchor,
-                     skip_actor=None):
-    """The whole composed frame rebuilt independently for one sample."""
+                     skip_actor=None, player_override=None, under=None,
+                     installed=(629, 472)):
+    """The whole composed frame rebuilt independently for one sample.
+
+    ``player_override`` replaces the production hero sprite with an
+    independently assembled (world, cell, anchor) - the criterion never
+    reads the tested image. ``under`` adds a layer below it at the same
+    world point (insertion order decides the equal-Y tie).
+    """
     from PIL import Image
     canvas = base.copy()
     layers = []
@@ -1518,7 +1525,13 @@ def _expected_region(base, snap, region, ilon_world, ilon_cell, ilon_anchor,
             continue
         layers.append((body['world_position'][1], body['frame'],
                        body['world_position'], body['anchor']))
-    if snap['sprite'] is not None:
+    if under is not None:
+        world, cell, anchor = under
+        layers.append((world[1], cell, world, anchor))
+    if player_override is not None:
+        world, cell, anchor = player_override
+        layers.append((world[1], cell, world, anchor))
+    elif snap['sprite'] is not None:
         anchor = snap['player_anchor'] or (snap['sprite'].width // 2,
                                           snap['sprite'].height)
         layers.append((snap['player_xy'][1], snap['sprite'],
@@ -1536,7 +1549,7 @@ def _expected_region(base, snap, region, ilon_world, ilon_cell, ilon_anchor,
     x, y = snap['camera']
     frame = Image.new('RGB', (1024, 768))
     frame.paste(canvas.convert('RGB').crop((x, y, x + 1024, y + 720)))
-    return frame.resize((629, 472), Image.Resampling.NEAREST).crop(region)
+    return frame.resize(installed, Image.Resampling.NEAREST).crop(region)
 
 def _compare(actual, expected):
     """Exact RGB comparison: (diffs, bbox, first differing pixel)."""
@@ -2143,10 +2156,50 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         for miss in data['misses']:
             self._check_miss_frame(miss)
 
+        # -- the wide independent check on ONE fixed region -------------
+        # the background is the hero-free lightmap plus the real
+        # neighbours of the snapshot; the reaction is inserted at the
+        # hero's own world Y. The region is computed before comparing.
+        import input_play as _ip
+        base = _ip._lightmap_base(data['frames'][0]['scene'])
+        region = self._wide_region(data['frames'], wear, entries)
+        wide = [self._check_wide_frame(frame, wear, entries, region, base)
+                for frame in data['frames']]
+        # -- the checker must fail on corrupted samples -----------------
+        proofs = self._prove_checker_sensitivity(
+            data['frames'], wear, entries, region, base)
+
+        # -- minima over every checked record, per action ----------------
+        minima = {}
+        for entry in manifest:
+            for key, value in entry['controls'].items():
+                if isinstance(value, int):
+                    minima.setdefault(entry['action'], {}).setdefault(
+                        key, []).append(value)
+        minima = {action: {key: min(values)
+                           for key, values in controls.items()}
+                  for action, controls in minima.items()}
+        # -- manifest names match the files on disk ----------------------
+        names = {entry['name'] for entry in manifest}
+        pngs = {path.name for path in out.glob('*.png')}
+        for name in names:
+            for kind in ('actual', 'expected', 'mask', 'diff'):
+                self.assertIn('%s-%s.png' % (name, kind), pngs)
+        self.assertEqual(len(pngs), len(names) * 4)
+
         (out / 'manifest.json').write_text(
             json.dumps({'attempts': attempts, 'final': final,
                         'samples': manifest,
-                        'background_pixels': int(background.sum())},
+                        'background_pixels': int(background.sum()),
+                        'wide_region': list(region),
+                        'wide': [{'attempt': frame['attempt'],
+                                  'action': frame['action'],
+                                  'column': frame['column'],
+                                  'rows': rows}
+                                 for frame, rows in zip(data['frames'],
+                                                       wide)],
+                        'sensitivity': proofs,
+                        'minima': minima},
                        indent=1, ensure_ascii=False, default=str),
             encoding='utf-8')
 
@@ -2233,6 +2286,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 'ilon_world': (None if ilon is None
                                or ilon.float_world is None
                                else tuple(ilon.float_world)),
+                'scene': snap.get('scene'),
                 'save': ui.state.get('saved_save_sha256'),
                 'worn': list(ui.state.get('saved_worn') or ()),
             }
@@ -2337,6 +2391,25 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             'training': ui.training(),
         }
 
+    def _place_candidate(self, cells, order, support, ax, ay, size):
+        """Fit one candidate pose with the accepted placement rule.
+
+        One helper for the true pose and for every alternative: the frame
+        origin is the candidate's OWN base cell rectangle, the support
+        (ax, ay) is local to that rectangle, and the painted frame's own
+        origin is added back. An alternative must never be placed by a
+        shorter formula than the positive one.
+        """
+        import numpy as np
+        painted, (ox, oy) = self._paint(cells, order)
+        base_x = [x for kind, _c, x, _y in cells if kind == 'base'][0]
+        base_y = [y for kind, _c, _x, y in cells if kind == 'base'][0]
+        canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
+        x0 = support[0] - ax + ox - base_x
+        y0 = support[1] - ay + oy - base_y
+        canvas[y0:y0 + painted.shape[0], x0:x0 + painted.shape[1]] = painted
+        return self._fit_world(canvas, size)
+
     def _check_reaction_frame(self, frame, wear, entries, out):
         """Verify one captured reaction frame against the independent one."""
         import numpy as np
@@ -2352,22 +2425,12 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertEqual((row, mirrored), (3, False))
         cells, (ax, ay) = self._independent_cells(
             wear, action, entries, row, column)
-        # the HAD support is local to the base cell's own rectangle
-        base_x, base_y = [x for kind, _c, x, _y in cells
-                          if kind == 'base'][0], \
-            [y for kind, _c, _x, y in cells if kind == 'base'][0]
         window = frame['window']
         size = frame['size']
         actual = frame['image'][..., :3]
-        fitted_frames = []
-        for order in self.REACTION_ORDERS:
-            painted, (ox, oy) = self._paint(cells, order)
-            canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
-            x0 = frame['support'][0] - ax + ox - base_x
-            y0 = frame['support'][1] - ay + oy - base_y
-            canvas[y0:y0 + painted.shape[0], x0:x0 + painted.shape[1]] = \
-                painted
-            fitted_frames.append(self._fit_world(canvas, size))
+        fitted_frames = [self._place_candidate(
+            cells, order, frame['support'], ax, ay, size)
+            for order in self.REACTION_ORDERS]
         sample = {'player': frame['player'], 'camera': frame['camera'],
                   'bodies': frame['bodies']}
         covered = self._covered_mask(sample, size)
@@ -2401,73 +2464,98 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                          (action, column))
         controls = {}
         if column == 6:
-            # negative controls: the comparison must DISCRIMINATE
-            # 1) the ordinary stance instead of the reaction
+            # every alternative goes through the SAME placement helper
             import training_wear as _tw
+            def count_against(fitted, mask):
+                expected = fitted[window[1]:window[3],
+                                  window[0]:window[2]]
+                return int((mask & (actual != expected[..., :3])
+                            .any(axis=2)).sum())
+            # 1) IDENTITY: the true pose through the alternatives path
+            fitted = self._place_candidate(
+                cells, self.REACTION_ORDERS[0], frame['support'], ax, ay,
+                size)
+            wrong = count_against(fitted, compare)
+            self.assertEqual(wrong, 0)
+            controls['identity'] = wrong
+            # 2) the ordinary stance instead of the reaction
             stance_frames, rect = _tw.stance_cycle(
                 frame['save'], frame['worn'], 3)
             anchor = _tw.stance_anchor(rect[2], False)
+            self.assertEqual(tuple(anchor), _tw.HAD_SUPPORT_LOCAL)
             rgba = np.asarray(stance_frames[0].convert('RGBA'))
             canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
             x0 = frame['support'][0] - anchor[0]
             y0 = frame['support'][1] - anchor[1]
+            self.assertTrue(0 <= x0 and 0 <= y0)
             canvas[y0:y0 + rgba.shape[0], x0:x0 + rgba.shape[1]] = rgba
             fitted = self._fit_world(canvas, size)
-            expected = np.array(
-                fitted[window[1]:window[3], window[0]:window[2]])
-            expected[..., :3] &= np.array([248, 252, 248], dtype=np.uint8)
-            mask = expected[..., 3] > 0
-            wrong = int((mask & (actual != expected[..., :3])
-                         .any(axis=2)).sum())
+            fitted = np.array(fitted[window[1]:window[3],
+                                     window[0]:window[2]])
+            fitted[..., :3] &= np.array([248, 252, 248], dtype=np.uint8)
+            wrong = int(((fitted[..., 3] > 0)
+                         & (actual != fitted[..., :3]).any(axis=2)).sum())
             self.assertGreater(wrong, 0)  # the stance is NOT the reaction
             controls['stance'] = wrong
-            # 2) another column of the same reaction
+            # 3) another column: the candidate's OWN base rect, true support
             cells2, _ = self._independent_cells(
                 wear, action, entries, row, (column + 1) % 12)
-            painted, (ox, oy) = self._paint(cells2, self.REACTION_ORDERS[0])
-            canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
-            x0 = frame['support'][0] - ax + ox
-            y0 = frame['support'][1] - ay + oy
-            canvas[y0:y0 + painted.shape[0], x0:x0 + painted.shape[1]] = \
-                painted
-            fitted = self._fit_world(canvas, size)
-            expected = fitted[window[1]:window[3], window[0]:window[2]]
-            wrong = int((compare & (actual != expected[..., :3])
-                         .any(axis=2)).sum())
+            fitted = self._place_candidate(
+                cells2, self.REACTION_ORDERS[0], frame['support'], ax, ay,
+                size)
+            wrong = count_against(fitted, compare)
             self.assertGreater(wrong, 0)
             controls['column'] = wrong
-            # 3) the old (stance) support instead of the reaction's
-            painted, (ox, oy) = self._paint(cells, self.REACTION_ORDERS[0])
-            canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
-            x0 = frame['support'][0] - _tw.HAD_SUPPORT_LOCAL[0] + ox
-            y0 = frame['support'][1] - _tw.HAD_SUPPORT_LOCAL[1] + oy
-            canvas[y0:y0 + painted.shape[0], x0:x0 + painted.shape[1]] = \
-                painted
-            fitted = self._fit_world(canvas, size)
-            expected = fitted[window[1]:window[3], window[0]:window[2]]
-            wrong = int((compare & (actual != expected[..., :3])
-                         .any(axis=2)).sum())
+            # 4) the old local support ONLY: same cells, same frame origin
+            fitted = self._place_candidate(
+                cells, self.REACTION_ORDERS[0], frame['support'],
+                _tw.HAD_SUPPORT_LOCAL[0], _tw.HAD_SUPPORT_LOCAL[1], size)
+            wrong = count_against(fitted, compare)
             self.assertGreater(wrong, 0)
             controls['support'] = wrong
-            # 4) a second body: the widened region must expose it
-            shifted = np.zeros_like(painted)
-            shifted[:, 12:] = painted[:, :-12]
-            doubled = painted.copy()
-            solid = shifted[..., 3] == 255
-            doubled[solid] = shifted[solid]
-            canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
-            x0 = frame['support'][0] - ax + ox
-            y0 = frame['support'][1] - ay + oy
-            canvas[y0:y0 + doubled.shape[0], x0:x0 + doubled.shape[1]] = \
-                doubled
-            fitted = self._fit_world(canvas, size)
-            expected = fitted[window[1]:window[3], window[0]:window[2]]
-            mask = (expected[..., 3] > 0) & ~covered[
-                window[1]:window[3], window[0]:window[2]]
-            wrong = int((mask & (actual != expected[..., :3])
-                         .any(axis=2)).sum())
-            self.assertGreater(wrong, 0)
-            controls['double'] = wrong
+            # 5) the realistic double body: the previous stance r3c0 with
+            # support (25, 88) stays UNDER the reaction at the same world
+            # point; both are painted in the common source grid and
+            # neither is clipped by the other's frame
+            reaction_full, (rox, roy) = self._paint(
+                cells, self.REACTION_ORDERS[0])
+            base_x = [x for kind, _c, x, _y in cells
+                      if kind == 'base'][0]
+            base_y = [y for kind, _c, _x, y in cells
+                      if kind == 'base'][0]
+            rx = frame['support'][0] - ax + rox - base_x
+            ry = frame['support'][1] - ay + roy - base_y
+            reaction_canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
+            self.assertTrue(0 <= rx and 0 <= ry)
+            reaction_canvas[ry:ry + reaction_full.shape[0],
+                             rx:rx + reaction_full.shape[1]] = reaction_full
+            solid = reaction_canvas[..., 3] == 255
+
+            def under(stance_image):
+                rgba = np.asarray(stance_image.convert('RGBA')).copy()
+                rgba[..., :3] &= np.array([248, 252, 248], dtype=np.uint8)
+                canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
+                canvas[y0:y0 + rgba.shape[0], x0:x0 + rgba.shape[1]] = rgba
+                canvas[solid] = reaction_canvas[solid]  # reaction on top
+                fitted = self._fit_world(canvas, size)
+                exp = fitted[window[1]:window[3], window[0]:window[2]]
+                union = exp[..., 3] > 0
+                raw = int((union & (actual != exp[..., :3])
+                           .any(axis=2)).sum())
+                front = int((union & ~covered[
+                    window[1]:window[3], window[0]:window[2]]
+                    & (actual != exp[..., :3]).any(axis=2)).sum())
+                on_mask = int((compare & (actual != exp[..., :3])
+                               .any(axis=2)).sum())
+                return raw, front, on_mask
+            raw, front, on_mask = under(stance_frames[0])
+            self.assertGreater(raw, 0)
+            self.assertEqual(on_mask, 0)  # 0 by construction on the mask
+            controls['double_union'] = raw
+            controls['double_union_excluding_front'] = front
+            controls['double_on_reaction_mask'] = on_mask
+            variants = [under(image)[0] for image in stance_frames]
+            controls['double_variants'] = [min(variants), max(variants)]
         name = '%s-a%d-c%02d' % (action, attempt, column)
         Image.fromarray(actual, 'RGB').save(out / ('%s-actual.png' % name))
         Image.fromarray(expected_window[..., :3], 'RGB').save(
@@ -2482,6 +2570,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         )[where].clip(0, 255).astype(np.uint8)
         Image.fromarray(diff, 'RGB').save(out / ('%s-diff.png' % name))
         return {
+            'name': name,
             'attempt': attempt, 'action': action, 'column': column,
             'photo': frame['photo'],
             'publication_ms': frame['reaction']['started'],
@@ -2536,6 +2625,241 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                       .any(axis=2)).any()))
         self.assertTrue(any(matches), (miss['attempt'], miss['column'],
                                        matches))
+
+    def _wide_region(self, frames, wear, entries):
+        """One fixed PhotoImage rectangle covering the stance and both
+        reaction orders of every checked frame, with margin.
+
+        Computed from the assembled frames BEFORE any comparison, never
+        shrunk after a mismatch; the coverage of every mask is asserted.
+        """
+        import numpy as np
+        import training_wear as _tw
+        stance_frames, _rect = _tw.stance_cycle(
+            frames[0]['save'], frames[0]['worn'], 3)
+        stance_size = stance_frames[0].size
+        wx0 = wy0 = None
+        wx1 = wy1 = None
+        for frame in frames:
+            cells, (ax, ay) = self._independent_cells(
+                wear, frame['action'], entries, 3, frame['column'])
+            base_x = [x for kind, _c, x, _y in cells if kind == 'base'][0]
+            base_y = [y for kind, _c, _x, y in cells if kind == 'base'][0]
+            rects = [(frame['support'][0] - _tw.HAD_SUPPORT_LOCAL[0],
+                      frame['support'][1] - _tw.HAD_SUPPORT_LOCAL[1],
+                      stance_size[0], stance_size[1])]
+            for order in self.REACTION_ORDERS:
+                painted, (ox, oy) = self._paint(cells, order)
+                x0 = frame['support'][0] - ax + ox - base_x
+                y0 = frame['support'][1] - ay + oy - base_y
+                rects.append((x0, y0, painted.shape[1], painted.shape[0]))
+            for x, y, w, h in rects:
+                wx0 = x if wx0 is None else min(wx0, x)
+                wy0 = y if wy0 is None else min(wy0, y)
+                wx1 = x + w if wx1 is None else max(wx1, x + w)
+                wy1 = y + h if wy1 is None else max(wy1, y + h)
+        margin = 8
+        size = frames[0]['size']
+        sx, sy = size[0] / 1024.0, size[1] / 768.0
+        region = (int((wx0 - margin) * sx), int((wy0 - margin) * sy),
+                  int(np.ceil((wx1 + margin) * sx)),
+                  int(np.ceil((wy1 + margin) * sy)))
+        self.assertTrue(0 <= region[0] and 0 <= region[1]
+                        and region[2] <= size[0] and region[3] <= size[1],
+                        region)
+        # coverage: every stance and reaction mask of every frame lies in
+        # the fixed region
+        for frame in frames:
+            cells, (ax, ay) = self._independent_cells(
+                wear, frame['action'], entries, 3, frame['column'])
+            for order in self.REACTION_ORDERS:
+                fitted = self._place_candidate(
+                    cells, order, frame['support'], ax, ay, size)
+                ys, xs = np.nonzero(fitted[..., 3] > 0)
+                self.assertTrue(
+                    int(xs.min()) >= region[0] and int(ys.min()) >= region[1]
+                    and int(xs.max()) < region[2]
+                    and int(ys.max()) < region[3], (region, xs.min(),
+                                                    xs.max(), ys.min(),
+                                                    ys.max()))
+        return region
+
+    def _wide_frame(self, frame, base, wear, entries, region):
+        """The independent whole-region composition of one shown frame.
+
+        Returns [(order, expected PIL image, hero rect)] - the background is
+        the lightmap without the hero, the real neighbours come from the
+        compose snapshot, and the independently assembled reaction is
+        inserted at the hero's own world Y.
+        """
+        import numpy as np
+        from PIL import Image
+        cells, (ax, ay) = self._independent_cells(
+            wear, frame['action'], entries, 3, frame['column'])
+        base_x = [x for kind, _c, x, _y in cells if kind == 'base'][0]
+        base_y = [y for kind, _c, _x, y in cells if kind == 'base'][0]
+        snap = {'bodies': frame['bodies'], 'sprite': None,
+                'player_anchor': None,
+                'camera': frame['camera'], 'player_xy': frame['player']}
+        expected = []
+        for order in self.REACTION_ORDERS:
+            painted, (ox, oy) = self._paint(cells, order)
+            cell = Image.fromarray(painted, 'RGBA')
+            anchor = (ax + base_x - ox, ay + base_y - oy)
+            image = _expected_region(
+                base, snap, region, None, None, None,
+                player_override=(tuple(frame['player']), cell, anchor),
+                installed=frame['size'])
+            expected.append((order, image,
+                             (frame['support'][0] - anchor[0],
+                              frame['support'][1] - anchor[1],
+                              painted.shape[1], painted.shape[0])))
+        return expected
+
+    def _check_wide_frame(self, frame, wear, entries, region, base):
+        """Exact RGB over ONE fixed region against the independent scene."""
+        import numpy as np
+        from PIL import Image
+        window = frame['window']
+        rx0, ry0 = region[0] - window[0], region[1] - window[1]
+        rx1, ry1 = region[2] - window[0], region[3] - window[1]
+        actual_full = frame['image'][..., :3]
+        self.assertTrue(rx0 >= 0 and ry0 >= 0
+                        and rx1 <= actual_full.shape[1]
+                        and ry1 <= actual_full.shape[0], (region, window))
+        actual = Image.fromarray(actual_full[ry0:ry1, rx0:rx1], 'RGB')
+        rows = []
+        for order, expected, hero_rect in self._wide_frame(
+                frame, base, wear, entries, region):
+            count, box, first = _compare(actual, expected)
+            reason = None
+            if first is not None:
+                wx = first[0] + region[0]
+                wy = first[1] + region[1]
+                sx, sy = frame['size'][0] / 1024.0, frame['size'][1] / 768.0
+                in_hero = (hero_rect[0] * sx <= wx < (hero_rect[0]
+                                                     + hero_rect[2]) * sx
+                           and hero_rect[1] * sy <= wy < (hero_rect[1]
+                                                         + hero_rect[3]) * sy)
+                owner = 'background'
+                for index, body in enumerate(frame['bodies']):
+                    bx = (body['world_position'][0] - body['anchor'][0]) * sx
+                    by = (body['world_position'][1] - body['anchor'][1]) * sy
+                    if (bx <= wx < bx + body['frame'].width * sx
+                            and by <= wy < by + body['frame'].height * sy):
+                        owner = 'body %d %s at %r y=%r' % (
+                            index, body.get('actor'),
+                            tuple(round(v) for v in body['world_position']),
+                            round(body['world_position'][1]))
+                reason = ('hero rect (%s; bodies %r)' % (
+                    'inside' if in_hero else 'outside',
+                    [round(b['world_position'][1])
+                     for b in frame['bodies']]) if True else '') \
+                    + ' owner %s' % owner
+                actual_px = actual.getpixel(first)
+                expected_px = expected.getpixel(first)
+                self.fail('wide mismatch %s a%d c%d order %d first %r '
+                          '(photo %r): actual %r expected %r - %s '
+                          '[count %d box %r]'
+                          % (frame['action'], frame['attempt'],
+                             frame['column'], self.REACTION_ORDERS.index(
+                                 order), first, (wx, wy), actual_px,
+                             expected_px, reason, count, box))
+            rows.append({'order': list(order), 'compared': (
+                region[2] - region[0]) * (region[3] - region[1]),
+                'diffs': count})
+        return rows
+
+    def _prove_checker_sensitivity(self, frames, wear, entries, region,
+                                   base):
+        """Feed corrupted samples to the shared checker; each must fail.
+
+        Not "an artificial picture differs from the installed one": the
+        corrupted sample goes through the SAME exact-region criterion as
+        the real frame and the failure must name the corrupted pixel.
+        """
+        import numpy as np
+        import training_wear as _tw
+        from PIL import Image
+        union = np.zeros((frames[0]['size'][1], frames[0]['size'][0]),
+                         dtype=bool)
+        masks = {}
+        for frame in frames:
+            cells, (ax, ay) = self._independent_cells(
+                wear, frame['action'], entries, 3, frame['column'])
+            fitted = self._place_candidate(
+                cells, self.REACTION_ORDERS[0], frame['support'], ax, ay,
+                frame['size'])
+            masks[(frame['attempt'], frame['column'])] = fitted[..., 3] > 0
+            union |= fitted[..., 3] > 0
+        proofs = []
+        for frame in [f for f in frames if f['column'] == 6]:
+            key = (frame['attempt'], frame['column'])
+            mask = masks[key]
+            image = frame['image'][..., :3].copy()
+            ys, xs = np.nonzero(mask)
+            inside = [(int(x), int(y)) for x, y in zip(xs, ys)
+                      if region[0] <= x < region[2]
+                      and region[1] <= y < region[3]][0]
+            self._require_failure(frame, image, inside, wear, entries,
+                                  region, proofs, 'inside_silhouette',
+                                  base)
+            ys, xs = np.nonzero(union & ~mask)
+            outside = [(int(x), int(y)) for x, y in zip(xs, ys)
+                       if region[0] <= x < region[2]
+                       and region[1] <= y < region[3]][0]
+            self._require_failure(frame, image, outside, wear, entries,
+                                  region, proofs, 'outside_mask_in_union',
+                                  base)
+        # a constant stance left under EVERY frame
+        for frame in frames:
+            stance_frames, _rect = _tw.stance_cycle(
+                frame['save'], frame['worn'], 3)
+            canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
+            x0 = frame['support'][0] - _tw.HAD_SUPPORT_LOCAL[0]
+            y0 = frame['support'][1] - _tw.HAD_SUPPORT_LOCAL[1]
+            rgba = np.asarray(stance_frames[0].convert('RGBA')).copy()
+            rgba[..., :3] &= np.array([248, 252, 248], dtype=np.uint8)
+            canvas[y0:y0 + rgba.shape[0], x0:x0 + rgba.shape[1]] = rgba
+            stance_fit = self._fit_world(canvas, frame['size'])
+            cells, (ax, ay) = self._independent_cells(
+                wear, frame['action'], entries, 3, frame['column'])
+            reaction_fit = self._place_candidate(
+                cells, self.REACTION_ORDERS[0], frame['support'], ax, ay,
+                frame['size'])
+            visible = (stance_fit[..., 3] > 0) & ~(reaction_fit[..., 3] > 0)
+            image = frame['image'][..., :3].copy()
+            window = frame['window']
+            visible = visible[window[1]:window[3], window[0]:window[2]]
+            stance_rgb = stance_fit[window[1]:window[3],
+                                    window[0]:window[2]][..., :3]
+            image[visible] = stance_rgb[visible]
+            with self.assertRaises(AssertionError) as caught:
+                self._check_wide_frame(dict(frame, image=image),
+                                       wear, entries, region, base)
+            proofs.append({'attempt': frame['attempt'],
+                           'column': frame['column'],
+                           'kind': 'stance_under_all_frames',
+                           'visible': int(visible.sum()),
+                           'caught': str(caught.exception)[:120]})
+        return proofs
+
+    def _require_failure(self, frame, image, point, wear, entries, region,
+                         proofs, kind, base):
+        window = frame['window']
+        lx, ly = point[0] - window[0], point[1] - window[1]
+        self.assertTrue(0 <= lx < image.shape[1] and 0 <= ly < image.shape[0])
+        corrupted = image.copy()
+        corrupted[ly, lx, 0] ^= 1
+        with self.assertRaises(AssertionError) as caught:
+            self._check_wide_frame(dict(frame, image=corrupted),
+                                   wear, entries, region, base)
+        local = (point[0] - region[0], point[1] - region[1])
+        self.assertIn(str(local), str(caught.exception))
+        proofs.append({'attempt': frame['attempt'],
+                       'column': frame['column'], 'kind': kind,
+                       'point': list(point),
+                       'caught': str(caught.exception)[:120]})
 
     def _independent_cells(self, wear, action, entries, row, column):
         """[(kind, rgba cell, x, y)] cut from the raw records by hand.
