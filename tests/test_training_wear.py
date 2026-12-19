@@ -484,6 +484,42 @@ class StanceDirectionTest(unittest.TestCase):
                         if solos[0].colours.get(p) != solos[1].colours.get(p))
         self.assertEqual(differ, disputed)
 
+    def test_reaction_frames_freeze_the_stance_direction(self):
+        # The direction is the stance's frozen fold, the anchor is the
+        # action's own HAD support (never the stance's), mirrored once,
+        # and an invalid heading refuses the whole reaction.
+        import training_wear
+        from PIL import Image
+        from wear_static import WearStaticError
+        wear = training_wear.wear_pak()
+        entries = self._entries()
+        for action, size, support in (
+                ('suffer', (63, 97), (37, 82)),
+                ('die', (136, 126), (87, 77))):
+            frame, anchor = training_wear.reaction_frame(
+                wear, action, 3, 0, entries)
+            self.assertEqual(frame.size, size)
+            self.assertEqual(anchor, support)
+            self.assertTrue(0 <= anchor[0] < size[0]
+                            and 0 <= anchor[1] < size[1])
+        straight, anchor = training_wear.reaction_frame(
+            wear, 'suffer', 3, 3, entries)
+        mirrored, mirror_anchor = training_wear.reaction_frame(
+            wear, 'suffer', 5, 3, entries)
+        self.assertEqual(mirrored.tobytes(),
+                         straight.transpose(Image.FLIP_LEFT_RIGHT).tobytes())
+        self.assertEqual(mirror_anchor,
+                         (straight.size[0] - anchor[0], anchor[1]))
+        for heading in (None, 8, 10):
+            with self.assertRaises(WearStaticError):
+                training_wear.reaction_frame(wear, 'suffer', heading, 0,
+                                             entries)
+        entry = training_wear._DIRECTIONS[training_wear._row_key(
+            wear, entries, 'suffer', 3)]
+        again, _ = training_wear.reaction_frame(wear, 'suffer', 3, 5,
+                                               entries)
+        self.assertIs(again, entry['straight'][0][5])
+
     def test_rows_have_twelve_distinct_frames_inside_the_base_rect(self):
         expected_bounds = {0: (167, 145, 204, 227), 1: (167, 146, 207, 227),
                            2: (161, 141, 203, 229), 3: (162, 138, 197, 231),

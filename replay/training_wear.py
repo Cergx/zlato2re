@@ -219,6 +219,52 @@ def reaction_orders(kinds):
     return stance_orders(kinds, REACTION_ORDER_CONSTRAINTS)
 
 
+def reaction_support_local(wear, action, profile=POSE_PROFILE):
+    """(x, y) HAD support of the reaction action's base record.
+
+    Read from the action's own HAD entry - never the stance's or Ilon's
+    pad support.
+    """
+    from wear_formats import had_blocks, parse_had
+    had = parse_had(wear.read(_BACK.join(['wear', profile,
+                                         profile + '.had'])))
+    record = _record_block(had.records, action_tag(action),
+                           'base HAD action %s' % action)
+    (h1, _t1), _ = had_blocks(record)
+    return (h1[6], h1[7])
+
+
+def reaction_frame(wear, action, heading, column, worn_entries=None):
+    """(frame, anchor) of one reaction column, or a named refusal.
+
+    PORT_ONLY model: the direction is the LAST valid stance orientation,
+    frozen at the result and folded with the same 0..7 table as the
+    stance - the hero is never turned toward the attacker and no movement
+    heading is changed. The anchor is the action's own HAD support,
+    mirrored once as W - ax in a mirrored direction. The row is assembled
+    whole (12 EXACT columns, one order model): an ambiguous cell refuses
+    the whole reaction, never a partial cycle.
+    """
+    cell = stance_cell(heading)
+    if cell is None:
+        raise WearStaticError('no valid stance orientation to freeze',
+                              heading=heading)
+    row, mirrored = cell
+    entry = _direction_row(
+        _row_key(wear, worn_entries, action, row),
+        lambda: assemble_cycle(
+            wear, worn_entries, row=row, columns=REACTION_COLUMNS,
+            order_constraints=REACTION_ORDER_CONSTRAINTS, action=action))
+    if mirrored:
+        frames, rect, _meta = _mirrored(entry)
+    else:
+        frames, rect, _meta = entry['straight']
+    ax, ay = reaction_support_local(wear, action)
+    if mirrored:
+        ax = rect[2] - ax
+    return frames[column], (ax, ay)
+
+
 def stance_orders(kinds, constraints=ORDER_TRANSFER):
     """Admissible orders restricted by the labelled transfer hypothesis.
 
