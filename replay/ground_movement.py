@@ -6,6 +6,7 @@ monotonic indirect-route slices. Frozen synthetic occupancy remains a separate
 optional control.
 """
 from dataclasses import dataclass
+import copy
 import json
 import math
 from pathlib import Path
@@ -454,6 +455,105 @@ class GroundMovement:
         self.tick_ms = self.turn_tick_ms if self.turning else self.walk_tick_ms
         self.moving = True
         return True
+
+    def _isolated_copy(self):
+        """A private copy of the walk state for a forecast.
+
+        Every field command_cell()/advance() can write is replaced by a
+        copy: the entity records and the combat AP state. The shared
+        fields (scenario, route world, party) are only read during a
+        forecast - the occupancy arrangement is never written by the
+        command or the tick.
+        """
+        sandbox = copy.copy(self)
+        sandbox.entities = {
+            entity_id: Entity(entity.entity_id, tuple(entity.float_world))
+            for entity_id, entity in self.entities.items()}
+        if self.combat is not None:
+            sandbox.combat = copy.copy(self.combat)
+        return sandbox
+
+    def preview_command(self, target, now_ms, *, ap=None, max_ap=None,
+                        max_ticks=10000):
+        """Forecast one ground command on an isolated copy; writes nothing.
+
+        Runs the executor's own command_cell/advance sequence on a private
+        copy of the walk state with the same combat binding skirmish move
+        begin performs (AP from the pool, turn active, cleared stop). The
+        forecast is what the real command would execute from this state:
+        the same route planner, segment math, tick clock, accumulated
+        cost, partial step and AP-exhaustion stop - never a step count or
+        a distance in place of the cost.
+
+        ap/max_ap: combat AP inputs to bind (None keeps the copied state).
+        Returns the target, acceptance/refusal, expected stop cell, whether
+        the target is reached, the final float, AP before/after (cost =
+        before - after), the accumulator, the stop reason and the ticks.
+        """
+        sandbox = self._isolated_copy()
+        combat = sandbox.combat
+        if combat is None and ap is not None:
+            # The live begin would create the combat state now; the
+            # forecast creates its own on the copy only.
+            combat = sandbox.combat = CombatMoveState(
+                ap=ap, max_ap=ap if max_ap is None else max_ap)
+        if combat is not None:
+            if ap is not None:
+                combat.ap = ap
+            if max_ap is not None:
+                combat.max_ap = max_ap
+            combat.turn_active = True
+            combat.stopped = None
+        ap_before = combat.ap if combat is not None else None
+        acc_before = combat.accumulator if combat is not None else None
+        target = tuple(target)
+        accepted = sandbox.command_cell(target, now_ms)
+        result = {
+            'target': target,
+            'accepted': accepted,
+            'refusal': None if accepted else sandbox.route_error,
+            'route': tuple(sandbox.route) if accepted else (),
+            'cell': tuple(sandbox.current_cell),
+            'target_reached': False,
+            'float': tuple(sandbox.controlled.float_world),
+            'ap_before': ap_before,
+            'ap_after': ap_before,
+            'cost': 0,
+            'accumulator': acc_before,
+            'stopped': None,
+            'ticks': 0,
+            'bounded': False,
+        }
+        if not accepted:
+            return result
+        # The walk clock continues from the executor's own last tick (the
+        # command never restarts it): simulate from that phase so a jump
+        # cannot burn a huge batch of no-op ticks. The executed state
+        # sequence does not depend on the phase.
+        now = (sandbox._last_tick if sandbox._last_tick is not None
+               else now_ms)
+        ticks = 0
+        while (sandbox.moving or sandbox.turning) and ticks < max_ticks:
+            now += sandbox.tick_ms + 1
+            before = sandbox.processed_ticks
+            sandbox.advance(now)
+            ticks += sandbox.processed_ticks - before
+        combat = sandbox.combat
+        ap_after = combat.ap if combat is not None else None
+        result.update({
+            'cell': tuple(sandbox.current_cell),
+            'target_reached': tuple(sandbox.current_cell) == target,
+            'float': tuple(sandbox.controlled.float_world),
+            'ap_after': ap_after,
+            'cost': (ap_before - ap_after)
+            if ap_before is not None and ap_after is not None else 0,
+            'accumulator': (combat.accumulator
+                            if combat is not None else None),
+            'stopped': combat.stopped if combat is not None else None,
+            'ticks': ticks,
+            'bounded': ticks >= max_ticks,
+        })
+        return result
 
     def _route_world_length(self, route):
         """Planned-route polyline length over the waypoint centres."""

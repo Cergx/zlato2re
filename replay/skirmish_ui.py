@@ -475,6 +475,117 @@ class SkirmishUI:
                 'text': text,
                 'cursor': 'crosshair' if allowed else 'X_cursor'}
 
+    # -- ground move preview -----------------------------------------
+    def _preview_signature(self):
+        """Everything a movement forecast depends on, as one hashable tuple.
+
+        The camera, the executor's published position/route/clock, the
+        combat AP state, the turn, the participant arrangement, the hero
+        pool, the occupancy mode and the busy state. A changed entry
+        invalidates the cached forecast immediately - even while the
+        pointer stands still and only a turn, a camera, a position, the
+        AP or an obstacle changed. The raw tick phase is left out: the
+        processed tick count differs per call shape, but the executed
+        state sequence (and so the final cell/float/AP/cost) does not
+        depend on the clock phase.
+        """
+        mv = self.movement
+        if mv is None:
+            return None
+        combat = mv.combat
+        sk = self.state.get('skirmish') or {}
+        st = sk.get('state') or {}
+        world = mv.route_world
+        return (
+            tuple(mv.camera), tuple(mv.controlled.float_world),
+            tuple(mv.current_cell), tuple(mv.next_cell), mv.heading,
+            mv.moving, mv.turning, tuple(mv.route), mv.route_index,
+            mv.destination, mv.intermediate_target, mv.route_retry,
+            tuple(mv.velocity), tuple(mv._next_world), tuple(mv._stop_world),
+            mv._cell_pending, mv._turn_target, mv._turn_sign, mv.tick_ms,
+            None if combat is None else (
+                combat.ap, combat.accumulator, combat.max_ap,
+                combat.turn_active),
+            world.native_occupancy_enabled, world.frozen_occupancy_enabled,
+            sk.get('round'), sk.get('current'),
+            tuple(sorted((st.get('positions') or {}).items())),
+            tuple((st.get('pools') or {}).get('hero') or ()),
+            st.get('alive', {}).get('hero'), st.get('alive', {}).get('ilon'),
+            bool(self.state.get('skirmish_training')),
+            self.busy_reason(),
+        )
+
+    def move_preview(self, target):
+        """Read-only forecast of one hero ground command for the hover hint.
+
+        The signature is checked first: 200 Motion events over one cell in
+        one state reuse the single cached forecast (no search per pixel);
+        a new cell or any dependency change recomputes once and supersedes
+        the old entry. Returns None when no order could be given at all;
+        a refusal or an early stop comes back with its short reason, so a
+        blocked route is told apart from AP shortage. Never runs the
+        command and never writes the live movement, occupancy, route,
+        pools, cast, journal or RNG.
+        """
+        target = (int(target[0]), int(target[1]))
+        signature = self._preview_signature()
+        if signature is None:
+            return None
+        cache = self.state.get('move_preview_cache') or {}
+        if (cache.get('target') == target
+                and cache.get('signature') == signature):
+            return cache.get('result')
+        result = self._compute_move_preview(target)
+        # Exactly one entry: a new cell or state supersedes the old one.
+        self.state['move_preview_cache'] = {
+            'target': target, 'signature': signature, 'result': result}
+        return result
+
+    def _compute_move_preview(self, target):
+        from combat_sim import battle_over
+        import time
+        sk = self.state.get('skirmish')
+        if sk is None or not self.training():
+            return None
+        st = sk.get('state') or {}
+        if not st.get('alive', {}).get('hero'):
+            return None
+        if battle_over(st) or sk.get('current') != 'hero':
+            return None
+        if self.busy_reason() is not None:
+            return None
+        ap = ((st.get('pools') or {}).get('hero') or [None, None])[1]
+        if ap is None:
+            return None
+        hero_cell = (st.get('positions') or {}).get('hero')
+        if (hero_cell is not None
+                and tuple(hero_cell) != tuple(self.movement.current_cell)):
+            return {'ok': False, 'target': target,
+                    'reason': 'the hero position is out of sync'}
+        if ap <= 0:
+            return {'ok': False, 'target': target,
+                    'reason': 'no AP left', 'reached': False}
+        forecast = self.movement.preview_command(
+            target, int(time.monotonic() * 1000), ap=ap,
+            max_ap=(st.get('turn_ap') or {}).get('hero', ap))
+        if not forecast['accepted']:
+            return {'ok': False, 'target': target,
+                    'reason': forecast['refusal'] or 'no route',
+                    'reached': False}
+        return {'ok': True, 'target': target,
+                'reached': forecast['target_reached'],
+                'stop_cell': forecast['cell'],
+                'stop_reason': (
+                    'AP exhausted' if forecast['stopped'] == 'ap-exhausted'
+                    else (forecast['stopped'] or 'route ended')),
+                'cost': forecast['cost'], 'left': forecast['ap_after'],
+                'ap_before': forecast['ap_before'],
+                'route': forecast['route'],
+                'accumulator': forecast['accumulator'],
+                'float': forecast['float'],
+                'ticks': forecast['ticks'],
+                'bounded': forecast['bounded']}
+
     def attack(self):
         self._guard('attack', self._attack)
 

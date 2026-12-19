@@ -1356,6 +1356,267 @@ class TrainingWalkTest(unittest.TestCase):
             self.assertFalse(ui2.hero_attack_tick(rec2['started'] + 5000))
             self.assertFalse(ui2.training())
 
+    def _execute(self, ui, target, now=2000):
+        """The real stepped execution: begin, one advance per 16 ms, finish."""
+        from replay.combat_sim import (skirmish_move_advance,
+                                       skirmish_move_begin)
+        sk = ui.state['skirmish']
+        command = skirmish_move_begin(
+            sk, target, now, movement=ui.movement, record=True)
+        cursor = now
+        while not command.get('finished'):
+            cursor += 16
+            skirmish_move_advance(sk, command, cursor)
+        return command
+
+    def _walk_state(self, ui):
+        """Every mutable object a preview must leave untouched, by identity."""
+        import copy
+        mv = ui.movement
+        combat = mv.combat
+        entities = dict(mv.entities)
+        occupancy = mv.route_world.occupancy
+        return {
+            'entities': {eid: (ent, tuple(ent.float_world))
+                         for eid, ent in entities.items()},
+            'occupancy_obj': occupancy,
+            'occupancy': dict(occupancy),
+            'control_cell': getattr(mv.route_world, 'control_cell', None),
+            'combat_obj': combat,
+            'combat': None if combat is None else dict(vars(combat)),
+            'movement': {name: copy.deepcopy(getattr(mv, name))
+                         for name in (
+                             'camera', 'destination', 'route', 'route_index',
+                             'intermediate_target', 'route_retry',
+                             'route_error', 'moving', 'turning', 'heading',
+                             'velocity', '_next_world', '_stop_world',
+                             'tick_ms', '_last_tick', 'processed_ticks',
+                             'published_steps', 'current_cell', 'next_cell',
+                             '_cell_pending', '_turn_target', '_turn_sign')},
+            'skirmish_state': copy.deepcopy(
+                (ui.state.get('skirmish') or {}).get('state')),
+            'rng': (ui.state['skirmish']['rng'].getstate(),
+                    ui.state['skirmish']['arm_rng'].getstate()),
+            'cast': ui.state.get('saved_cast'),
+            'pools_obj': (ui.state['skirmish']['state']['pools']['hero']),
+        }
+
+    def _assert_walk_state_untouched(self, ui, before):
+        after = self._walk_state(ui)
+        for eid, (ent, float_world) in before['entities'].items():
+            self.assertIs(ui.movement.entities[eid], ent)
+            self.assertEqual(tuple(ent.float_world), float_world)
+        self.assertIs(ui.movement.route_world.occupancy,
+                      before['occupancy_obj'])
+        self.assertEqual(ui.movement.route_world.occupancy,
+                         before['occupancy'])
+        self.assertEqual(getattr(ui.movement.route_world, 'control_cell',
+                                 None), before['control_cell'])
+        self.assertIs(ui.movement.combat, before['combat_obj'])
+        if before['combat'] is not None:
+            self.assertEqual(vars(ui.movement.combat), before['combat'])
+        for name, value in before['movement'].items():
+            self.assertEqual(getattr(ui.movement, name), value, name)
+        self.assertEqual(ui.state.get('skirmish')['state'],
+                         before['skirmish_state'])
+        self.assertEqual((ui.state['skirmish']['rng'].getstate(),
+                          ui.state['skirmish']['arm_rng'].getstate()),
+                         before['rng'])
+        self.assertEqual(ui.state.get('saved_cast'), before['cast'])
+        self.assertIs(ui.state['skirmish']['state']['pools']['hero'],
+                      before['pools_obj'])
+
+    def test_move_preview_matches_the_execution_and_writes_nothing(self):
+        # The forecast is the executor's own code on an isolated copy:
+        # every case is compared against the REAL command executed on
+        # the identical starting state, and the live state is proven
+        # untouched (nested objects by identity) before that click.
+        ui = self._ui()
+        ui.toggle_training()
+        mv = ui.movement
+        start = tuple(mv.current_cell)
+
+        def check(name, target):
+            with self.subTest(name):
+                before = self._walk_state(ui)
+                preview = ui.move_preview(target)
+                self._assert_walk_state_untouched(ui, before)
+                command = self._execute(ui, target)
+                final = command.get('final') or command['events']
+                executed = final[0]
+                if preview['ok']:
+                    self.assertEqual(executed.get('move'), 'executed', final)
+                    self.assertEqual(tuple(executed['cell']),
+                                     tuple(preview['stop_cell']))
+                    self.assertEqual(executed['ap_after'], preview['left'])
+                    self.assertEqual(executed.get('stopped'),
+                                     ('ap-exhausted'
+                                      if preview['stop_reason']
+                                      == 'AP exhausted' else None))
+                    self.assertEqual(tuple(mv.controlled.float_world),
+                                     tuple(preview['float']))
+                    if preview['stop_reason'] == 'AP exhausted':
+                        # the walk's own readout, before the next turn's
+                        # refill resets the live remainder
+                        self.assertEqual(executed['acc_after'],
+                                         preview['accumulator'])
+                    else:
+                        self.assertEqual(mv.combat.accumulator,
+                                         preview['accumulator'])
+                else:
+                    self.assertEqual(executed.get('move'), 'refused')
+                    self.assertEqual(executed.get('refused'), 'route')
+                    self.assertEqual(executed.get('detail'),
+                                     preview['reason'])
+                if preview.get('stop_reason') == 'AP exhausted':
+                    # compared before the next turn's refill: the executed
+                    # event carries AP 0 and the remainder; the live state
+                    # is then the refilled next turn (AP restored, remainder
+                    # cleared), never a late drain of the old walk
+                    self.assertEqual(executed['ap_after'], 0)
+                    self.assertGreater(
+                        (ui.state['skirmish']['state'].get('pools') or {})
+                        .get('hero', [0, 0])[1], 0)
+                    self.assertEqual(mv.combat.accumulator, 0)
+                return preview
+
+        check('start route', TARGET)
+        check('other side', MIRROR_TARGET)
+        check('current cell', start)
+        # a blocked destination: a captured terrain cell
+        blocked = next(cell for cell in sorted(mv.route_world.terrain)
+                       if mv.route_world.known(cell))
+        check('blocked', tuple(blocked))
+        # an indirect detour through the captured occupancy, if any
+        hero = tuple(mv.current_cell)
+        detour = None
+        for cell in sorted(mv.supported_cells):
+            if abs(cell[0] - hero[0]) + abs(cell[1] - hero[1]) > 8:
+                continue
+            preview = ui.move_preview(cell)
+            if (preview is not None and preview['ok']
+                    and preview['reached']
+                    and len(preview.get('route') or ()) > 2):
+                detour = cell
+                break
+        self.assertIsNotNone(detour, 'no indirect detour found nearby')
+        check('detour', detour)
+        # the AP boundary with an explicitly limited pool: the walk stops
+        # early, and the comparison is made before the next turn's refill
+        pool = ui.state['skirmish']['state']['pools']['hero']
+        pool[1] = 10
+        exhausted = None
+        for cell in sorted(mv.supported_cells):
+            preview = ui.move_preview(cell)
+            if (preview is not None and preview['ok']
+                    and not preview['reached']):
+                exhausted = cell
+                break
+        self.assertIsNotNone(exhausted, 'no AP-exhausting route found')
+        check('ap exhausted', exhausted)
+
+    def test_move_preview_remainder_is_discriminating(self):
+        # A deliberately naive model (zero remainder, cell-centre start)
+        # must be WRONG on the chosen second command while the preview is
+        # right: the carried accumulator and the fractional start matter.
+        ui = self._ui()
+        ui.toggle_training()
+        mv = ui.movement
+        self._execute(ui, TARGET)
+        hero = tuple(mv.current_cell)
+        self.assertEqual(hero, TARGET)
+        self.assertNotEqual(tuple(mv.controlled.float_world),
+                            (hero[0] * 12 + 6, hero[1] * 9 + 4))
+        pool_ap = ui.state['skirmish']['state']['pools']['hero'][1]
+        chosen = None
+        for cell in sorted(mv.supported_cells):
+            if cell == hero:
+                continue
+            preview = ui.move_preview(cell)
+            if (preview is None or not preview['ok']
+                    or not preview['reached']):
+                continue
+            naive = mv._isolated_copy()
+            naive.controlled.float_world = (hero[0] * 12 + 6,
+                                           hero[1] * 9 + 4)
+            if naive.combat is not None:
+                naive.combat.accumulator = 0
+            nf = naive.preview_command(cell, 2000, ap=pool_ap,
+                                      max_ap=pool_ap)
+            if nf['cost'] != preview['cost']:
+                chosen = (cell, preview, nf)
+                break
+        self.assertIsNotNone(
+            chosen, 'no target where the naive remainder model differs')
+        cell, preview, naive = chosen
+        command = self._execute(ui, cell)
+        executed = command['final'][0]
+        self.assertEqual(tuple(executed['cell']), tuple(preview['stop_cell']))
+        self.assertEqual(executed['ap_after'], preview['left'])
+        self.assertNotEqual(naive['cost'], preview['cost'])
+        self.assertNotEqual(naive['ap_after'], preview['left'])
+
+    def test_hovering_between_commands_changes_nothing(self):
+        # One command series with interleaved previews and the same series
+        # without: events, both RNG streams, positions, fractional
+        # coordinates, pools, occupancy, cast, actor and round must be
+        # identical - a hover can never write the battle.
+        def play(with_previews):
+            ui = self._ui()
+            ui.toggle_training()
+            events = []
+            for target in (TARGET, MIRROR_TARGET):
+                if with_previews:
+                    for cell in (target, (target[0] + 1, target[1]),
+                                 tuple(ui.movement.current_cell)):
+                        ui.move_preview(cell)
+                command = self._execute(ui, target)
+                events.append(command.get('final')
+                              or command['events'])
+            sk = ui.state['skirmish']
+            return (events,
+                    sk['rng'].getstate(), sk['arm_rng'].getstate(),
+                    sk['round'], sk['current'],
+                    dict(sk['state']['positions']),
+                    dict(sk['state']['life']),
+                    {key: list(value)
+                     for key, value in sk['state']['pools'].items()},
+                    tuple(ui.movement.controlled.float_world),
+                    tuple(ui.movement.current_cell),
+                    sorted(ui.movement.route_world.occupancy.items()),
+                    ui.state.get('saved_cast'))
+        self.assertEqual(play(True), play(False))
+
+    def test_move_preview_is_cached_per_cell_and_state(self):
+        from unittest import mock
+        import replay.skirmish_ui as skirmish_module
+        ui = self._ui()
+        ui.toggle_training()
+        mv = ui.movement
+        cell = next(cell for cell in sorted(mv.supported_cells)
+                    if cell != tuple(mv.current_cell))
+        real = skirmish_module.SkirmishUI._compute_move_preview
+        calls = []
+
+        def counting(instance, target):
+            calls.append(tuple(target))
+            return real(instance, target)
+        with mock.patch.object(skirmish_module.SkirmishUI,
+                               '_compute_move_preview', counting):
+            # 200 hovers over the same cell and state: one calculation
+            for _n in range(200):
+                ui.move_preview(cell)
+            self.assertEqual(len(calls), 1, calls)
+            # a state change (AP) invalidates it at once
+            ui.state['skirmish']['state']['pools']['hero'][1] -= 1
+            ui.move_preview(cell)
+            self.assertEqual(len(calls), 2, calls)
+            # a new cell is its own entry
+            other = next(c for c in sorted(mv.supported_cells)
+                         if c not in (cell, tuple(mv.current_cell)))
+            ui.move_preview(other)
+            self.assertEqual(len(calls), 3, calls)
+
     def test_the_victory_clock_is_independent_of_rendering(self):
         # The same eighth shot with no show at all, a repeated redraw and
         # one jump straight to +1275: the record's own clock answers, the

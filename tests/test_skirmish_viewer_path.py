@@ -453,6 +453,52 @@ class SkirmishViewerPathTest(unittest.TestCase):
         self.assertIsNone(kwargs)
         self.assertIn('no ranged weapon', refusal)
 
+    def test_ground_geometry_is_one_rule_for_hover_and_click(self):
+        # The pure rule both the click and the hover preview use: MapView
+        # source of the installed image and camera, integer truncation,
+        # the 630 movement boundary, surface priority and Zemfira's
+        # dialogue target. The hero has no special rule here: its own
+        # cell is an ordinary command the executor answers as current.
+        from unittest import mock
+        from replay.input_play import ground_command_point
+        camera = (176, 294)
+        rect = (10, 20, 1024, 768)
+        fit = (1.0, 1.0)
+        self.assertEqual(
+            ground_command_point(110, 320, camera, 1, rect, fit),
+            (100, 300, False))
+        # a fractional source still truncates to the native integer pixel
+        self.assertEqual(
+            ground_command_point(110, 320, camera, 1, rect, (1.5, 1.5)),
+            (int(100 / 1.5), int(300 / 1.5), False))
+        # padding around the image is never a movement command
+        self.assertIsNone(ground_command_point(5, 320, camera, 1, rect, fit))
+        self.assertIsNone(ground_command_point(110, 5, camera, 1, rect, fit))
+        # the 630 movement boundary
+        self.assertIsNone(ground_command_point(110, 650, camera, 1, rect, fit))
+        self.assertEqual(
+            ground_command_point(110, 649, camera, 1, rect, fit),
+            (100, 629, False))
+        # an inventory, a window or an open display owns the pointer
+        self.assertIsNone(ground_command_point(
+            110, 320, camera, 1, rect, fit, inventory_visible=True))
+        self.assertIsNone(ground_command_point(
+            110, 320, camera, 1, rect, fit, windows=[None, object()]))
+        self.assertIsNone(ground_command_point(
+            110, 320, camera, 1, rect, fit, display_closed=False))
+        # Zemfira's dialogue target wins over a movement command
+        marker = {'screen_point': (100, 300)}
+        with mock.patch('dialogue_entry.zemfira_target_hit',
+                        lambda sx, sy, cam: (sx, sy) == (100, 300)):
+            self.assertEqual(
+                ground_command_point(110, 320, camera, 1, rect, fit,
+                                     zemfira_target=marker),
+                (100, 300, True))
+            self.assertEqual(
+                ground_command_point(111, 320, camera, 1, rect, fit,
+                                     zemfira_target=marker),
+                (101, 300, False))
+
     def test_first_divergence_at_the_native_lethal_state(self):
         # Native turn: hero LIFE 1 at the start, CALL1 [3,1,272,32,0] a
         # defense early-exit (no LIFE change; CALL2 still reads life_pre
@@ -7694,6 +7740,462 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                       shared['walked']['executor']['combat'])
         self.assertIn('Training wear ON',
                       str(shared['on_again'].get('report')))
+
+    def test_move_preview_in_the_hidden_window(self):
+        """Ground hover forecasts the hero move from the executor's state.
+
+        At 1280x720 and 1440x1040, through the real Motion/Leave Tcl
+        bindings: the actual hint text, its font width and the installed
+        PhotoImage name. The forecast before the first click is compared
+        with the executed walk (cell, fractional position, AP and the
+        carried accumulator); a second target is chosen where a naive
+        model (zero remainder, cell-centre start) would be wrong; a
+        blocked target, a panorama, the Ilon target, Leave, OFF/ON and a
+        direct attack each keep their own answer. The preview creates no
+        image and recomposes nothing; 200 Motion events in one cell cost
+        one calculation.
+        """
+        import json
+        data = {}
+        for width, height in ((1280, 720), (1440, 1040)):
+            run = {}
+            data['%dx%d' % (width, height)] = run
+            self._hidden_run(width, height,
+                             self._move_preview_driver(run),
+                             ('--training-wear', '--training-walk',
+                              '--training-npc-walk', '--training-npc-attacks',
+                              '--training-hero-reactions',
+                              '--training-hero-attacks'))
+            self._check_move_preview(run)
+        out = os.path.join('runs', 'training-wear-hidden', 'move-preview')
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, 'hidden-move-preview.json'), 'w',
+                  encoding='utf-8') as handle:
+            json.dump(data, handle, ensure_ascii=False, indent=1,
+                      default=str)
+
+    def _move_preview_driver(self, run):
+        def driver(ctx):
+            import time as _time
+            import tkinter.font as tkfont
+            from unittest import mock
+            import replay.input_play as _ip
+            root = ctx['root']
+            training, end, attack, ground = ctx['find'](root)
+            root.update()
+            training.invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+            ctx['movement'] = ui.movement
+            mv = ui.movement
+            hint = ui.state['skirmish_lmb_hint']
+            view = widget_map_view(root, ui, ground)
+            calls = []
+            # Every hint update builds its own SkirmishUI instance over the
+            # same state dict: the forecast counter patches the CLASS, and
+            # the one-entry cache it shares lives in the state.
+            import skirmish_ui as _skirmish_module
+            real_compute = _skirmish_module.SkirmishUI._compute_move_preview
+
+            def counting(instance, target):
+                calls.append(tuple(target))
+                return real_compute(instance, target)
+            counter = mock.patch.object(
+                _skirmish_module.SkirmishUI, '_compute_move_preview',
+                counting)
+            counter.start()
+            self.addCleanup(counter.stop)
+
+            def motion(x, y):
+                ctx['send'](ground, '<Motion>', x=x, y=y)
+                root.update()
+
+            def leave():
+                ctx['send'](ground, '<Leave>')
+                root.update()
+
+            def click(x, y):
+                ctx['click'](ground, x, y)
+                root.update()
+
+            def settle(limit=120):
+                stop = _time.monotonic() + limit
+                while _time.monotonic() < stop:
+                    root.update()
+                    if ui.state.get('walk_command') is None:
+                        return True
+                    _time.sleep(0.002)
+                return False
+
+            def widget_point(cell):
+                point = view.world_to_widget(
+                    (cell[0] * 12 + 6, cell[1] * 9 + 4))
+                return int(round(point[0])), int(round(point[1]))
+
+            def row(tag, extra=None):
+                text = str(hint.cget('text'))
+                font = tkfont.Font(font=hint.cget('font'))
+                cache = ui.state.get('move_preview_cache') or {}
+                sk = ui.state.get('skirmish') or {}
+                out = {
+                    'tag': tag, 'text': text, 'width': font.measure(text),
+                    'cursor': str(ground.cget('cursor')),
+                    'photo': str(ground.cget('image')),
+                    'hover': None if ui.state.get('lmb_hover_point') is None
+                    else list(ui.state['lmb_hover_point']),
+                    'target': (None if cache.get('target') is None
+                               else list(cache.get('target'))),
+                    'preview': cache.get('result'),
+                    'computations': len(calls),
+                    'hero_cell': list(mv.current_cell),
+                    'hero_float': list(mv.controlled.float_world),
+                    'combat_ap': mv.combat.ap if mv.combat else None,
+                    'combat_acc': (mv.combat.accumulator
+                                   if mv.combat else None),
+                    'pool_ap': [v for v in (((sk.get('state') or {}).get(
+                        'pools') or {}).get('hero') or ())],
+                    'round': sk.get('round'), 'current': sk.get('current'),
+                    'camera': list(mv.camera),
+                    'label': str(ui.label.cget('text')),
+                    'report': (str(ui.state['skirmish_report_label']
+                                   .cget('text'))
+                               if ui.state.get('skirmish_report_label')
+                               is not None else None),
+                }
+                out.update(extra or {})
+                return out
+
+            # -- the forecast before the first click ------------------
+            point = view.world_to_widget((834, 778))
+            px, py = int(round(point[0])), int(round(point[1]))
+            motion(px, py)
+            run['first_hover'] = row('hover before the first click')
+            # red control: with the forecast switched off the same hover
+            # shows the generic line - the test detects its absence
+            with mock.patch.object(_skirmish_module.SkirmishUI,
+                                   'move_preview', lambda self, target: None):
+                ui.refresh()
+                root.update()
+                run['red_control'] = row('red control without the preview')
+            ui.refresh()
+            root.update()
+            click(px, py)
+            # while the walk is pending the order cannot be given: the
+            # stale forecast is dropped, not promised
+            motion(px + 1, py)
+            run['busy_hover'] = row('hover during the walk')
+            run['first_settled'] = settle()
+            run['first_fact'] = row('after the first walk')
+
+            # -- a next target where a naive model is wrong ----------
+            hero = tuple(mv.current_cell)
+            pool_ap = ((ui.state['skirmish']['state'].get('pools') or {})
+                       .get('hero') or [None, None])[1]
+            chosen = None
+            for cell in sorted(mv.supported_cells):
+                if cell == hero:
+                    continue
+                if abs(cell[0] - hero[0]) + abs(cell[1] - hero[1]) > 3:
+                    continue
+                preview = ui.move_preview(cell)
+                if (preview is None or not preview['ok']
+                        or not preview['reached']):
+                    continue
+                naive = mv._isolated_copy()
+                naive.controlled.float_world = (
+                    hero[0] * 12 + 6, hero[1] * 9 + 4)
+                if naive.combat is not None:
+                    naive.combat.accumulator = 0
+                nf = naive.preview_command(
+                    cell, int(_time.monotonic() * 1000), ap=pool_ap,
+                    max_ap=pool_ap)
+                if (not nf['accepted'] or not nf['target_reached']
+                        or nf['cost'] != preview['cost']
+                        or nf['ap_after'] != preview['left']):
+                    chosen = {
+                        'cell': list(cell), 'preview': preview,
+                        'naive': {'cost': nf['cost'],
+                                  'left': nf['ap_after'],
+                                  'cell': list(nf['cell']),
+                                  'reached': nf['target_reached']}}
+                    break
+            run['second_target'] = chosen
+            self.assertIsNotNone(
+                chosen, 'no reachable next target where a zero-remainder '
+                'cell-centre start would be wrong')
+            sx, sy = widget_point(tuple(chosen['cell']))
+            motion(sx, sy)
+            run['second_hover'] = row('hover second target')
+            click(sx, sy)
+            run['second_settled'] = settle()
+            run['second_fact'] = row('after the second walk')
+
+            # -- refusals: blocked route and AP shortage --------------
+            def visible(cell):
+                wx, wy = widget_point(cell)
+                return (0 <= wx < ground.winfo_width() and wy < 630)
+
+            blocked = None
+            for cell in sorted(mv.route_world.terrain):
+                if not visible(cell):
+                    continue
+                preview = ui.move_preview(cell)
+                if preview is not None and not preview['ok']:
+                    blocked = {'cell': list(cell), 'preview': preview}
+                    motion(*widget_point(cell))
+                    blocked['hint'] = row('hover blocked target')
+                    break
+            run['blocked'] = blocked
+            shortage = None
+            for cell in sorted(mv.supported_cells):
+                if not visible(cell):
+                    continue
+                preview = ui.move_preview(cell)
+                if (preview is not None and preview['ok']
+                        and not preview['reached']
+                        and preview.get('stop_reason') == 'AP exhausted'):
+                    shortage = {'cell': list(cell), 'preview': preview}
+                    motion(*widget_point(cell))
+                    shortage['hint'] = row('hover AP shortage')
+                    break
+            run['shortage'] = shortage
+
+            # -- panorama under a stationary pointer -----------------
+            motion(px, py)
+            before_pan = row('hover before the pan')
+            mv.pan_camera(0, -16)
+            ui.refresh()
+            root.update()
+            after_pan = row('hover after the pan')
+            mv.pan_camera(0, 16)
+            ui.refresh()
+            root.update()
+            run['pan'] = {'before': before_pan, 'after': after_pan}
+
+            # -- Ilon target, Leave, OFF/ON ---------------------------
+            ilon_point = self._lmb_visible_point(ctx, ground, ui)
+            motion(*ilon_point)
+            run['on_ilon'] = row('hover Ilon')
+            leave()
+            run['after_leave'] = row('after Leave')
+            training.invoke()
+            root.update()
+            motion(px, py)
+            run['off_hover'] = row('hover with training OFF')
+            training.invoke()
+            root.update()
+            motion(px, py)
+            run['on_hover'] = row('hover after ON again')
+
+            # -- measurements (no state change) ----------------------
+            def target_of(mx, my):
+                source = view.widget_to_source(mx, my)
+                sx = int(source[0] * view.scale)
+                sy = int(source[1] * view.scale)
+                wx, wy = mv.screen_to_world(sx, sy)
+                return (wx // 12, wy // 9)
+
+            cell = next(cell for cell in sorted(mv.supported_cells)
+                        if cell != tuple(mv.current_cell))
+            cx, cy = widget_point(cell)
+            pair = [cx]
+            for dx in (1, -1):
+                if target_of(cx + dx, cy) == cell:
+                    pair.append(cx + dx)
+                    break
+            self.assertEqual(len(pair), 2,
+                             'no second widget pixel inside one cell')
+            calls.clear()
+            start = _time.perf_counter()
+            for n in range(200):
+                motion(pair[n % 2], cy)
+            same_cell = {
+                'elapsed_ms': (_time.perf_counter() - start) * 1000,
+                'computations': len(calls), 'intended': list(cell),
+                'points': pair,
+                'target': row('200 motions in one cell')['target']}
+            crossing = []
+            for cell in sorted(mv.supported_cells)[:24]:
+                mx, my = widget_point(cell)
+                if my >= 630:
+                    continue
+                crossing.append((mx, my))
+            expected = 0
+            previous = tuple(same_cell['target'])
+            for mx, my in crossing:
+                here = target_of(mx, my)
+                if here != previous:
+                    expected += 1
+                previous = here
+            calls.clear()
+            start = _time.perf_counter()
+            for mx, my in crossing:
+                motion(mx, my)
+            across = {
+                'elapsed_ms': (_time.perf_counter() - start) * 1000,
+                'computations': len(calls), 'cells': len(crossing),
+                'expected': expected}
+            # a hint update alone creates no image and composes nothing:
+            # the real binding runs with a compose counter and no pump
+            import replay.input_play as _ipm
+            real_compose = _ipm.compose
+            composed = []
+
+            def counting_compose(*a, **k):
+                composed.append(1)
+                return real_compose(*a, **k)
+
+            fresh = next(c for c in sorted(mv.supported_cells)
+                         if c not in [target_of(mx, my)
+                                      for mx, my in crossing]
+                         and c != tuple(mv.current_cell))
+            fx, fy = widget_point(fresh)
+            image_before = str(ground.cget('image'))
+            photos_before = len(ctx['photo_by_name'])
+            label_before = str(ui.label.cget('text'))
+            report_before = (str(ui.state['skirmish_report_label']
+                                 .cget('text'))
+                             if ui.state.get('skirmish_report_label')
+                             is not None else None)
+            camera_before = tuple(mv.camera)
+            with mock.patch.object(_ipm, 'compose', counting_compose):
+                ctx['send'](ground, '<Motion>', x=fx, y=fy)
+            purity = {
+                'image_before': image_before,
+                'image_after': str(ground.cget('image')),
+                'photos_before': photos_before,
+                'photos_after': len(ctx['photo_by_name']),
+                'label_before': label_before,
+                'label_after': str(ui.label.cget('text')),
+                'report_before': report_before,
+                'report_after': (str(ui.state['skirmish_report_label']
+                                     .cget('text'))
+                                 if ui.state.get('skirmish_report_label')
+                                 is not None else None),
+                'camera_before': list(camera_before),
+                'camera_after': list(mv.camera),
+                'compositions': len(composed)}
+            run['measure'] = {
+                'same_cell': same_cell, 'crossing': across,
+                'purity': purity}
+            # -- a direct attack is never turned into a walk ---------
+            hero_before = tuple(mv.current_cell)
+            ammo_before = sum(n for _uid, n in
+                              ui.state['skirmish']['state']['ammo']['hero'])
+            p = self._lmb_visible_point(ctx, ground, ui)
+            motion(*p)
+            run['attack_hover'] = row('hover Ilon for the attack')
+            click(*p)
+            run['attack_after'] = row(
+                'after the attack click',
+                {'hero_cell_before': list(hero_before),
+                 'ammo_before': ammo_before,
+                 'walk': ui.state.get('walk_command') is not None,
+                 'attack_record': ui.state.get('hero_attack') is not None,
+                 'ammo_after': sum(
+                     n for _uid, n in
+                     ui.state['skirmish']['state']['ammo']['hero'])})
+        return driver
+
+    def _check_move_preview(self, run):
+        first = run['first_hover']
+        preview = first['preview']
+        self.assertTrue(preview and preview['ok'], first)
+        self.assertEqual(preview['target'], (69, 86), first)
+        self.assertTrue(preview['reached'], first)
+        self.assertEqual(
+            first['text'], 'Move (69,86) | cost %d AP | left %d'
+            % (preview['cost'], preview['left']), first)
+        self.assertNotEqual(first['cursor'], 'crosshair', first)
+        # the red control: the generic line instead of the forecast
+        red = run['red_control']
+        self.assertNotIn('Move (', red['text'])
+        self.assertNotEqual(red['text'], first['text'])
+        # the executed walk agrees with the forecast exactly
+        self.assertTrue(run['first_settled'])
+        fact = run['first_fact']
+        self.assertEqual(tuple(fact['hero_cell']), tuple(preview['stop_cell']),
+                         (preview, fact))
+        self.assertEqual(tuple(fact['hero_float']), tuple(preview['float']),
+                         (preview, fact))
+        self.assertEqual(fact['combat_ap'], preview['left'], (preview, fact))
+        self.assertEqual(fact['combat_acc'], preview['accumulator'],
+                         (preview, fact))
+        self.assertEqual(fact['pool_ap'][1], preview['left'],
+                         (preview, {k: fact[k] for k in ('tag','hero_cell','hero_float','combat_ap','combat_acc','pool_ap','text')}))
+        # the second target: the forecast differs from the naive model
+        second = run['second_target']
+        naive, predicted = second['naive'], second['preview']
+        self.assertTrue(
+            naive['cost'] != predicted['cost']
+            or naive['left'] != predicted['left']
+            or naive['cell'] != predicted['stop_cell']
+            or not naive['reached'], second)
+        hover = run['second_hover']
+        self.assertEqual(
+            hover['text'], 'Move (%d,%d) | cost %d AP | left %d'
+            % (second['cell'][0], second['cell'][1],
+               predicted['cost'], predicted['left']), hover)
+        self.assertTrue(run['second_settled'])
+        fact = run['second_fact']
+        self.assertEqual(tuple(fact['hero_cell']), tuple(predicted['stop_cell']))
+        self.assertEqual(tuple(fact['hero_float']), tuple(predicted['float']))
+        self.assertEqual(fact['combat_ap'], predicted['left'])
+        self.assertEqual(fact['combat_acc'], predicted['accumulator'])
+        # a blocked target is refused with its reason
+        blocked = run.get('blocked')
+        if blocked is not None:
+            self.assertFalse(blocked['preview']['ok'])
+            if 'hint' in blocked:
+                self.assertIn('refused', blocked['hint']['text'])
+                self.assertIn(blocked['preview']['reason'],
+                              blocked['hint']['text'])
+        shortage = run.get('shortage')
+        if shortage is not None:
+            self.assertEqual(shortage['preview']['stop_reason'],
+                             'AP exhausted')
+            if 'hint' in shortage:
+                self.assertIn('| stop (', shortage['hint']['text'])
+                self.assertIn('AP exhausted', shortage['hint']['text'])
+        # the panorama invalidates the cached forecast under the same point
+        pan = run['pan']
+        self.assertEqual(pan['before']['hover'], pan['after']['hover'])
+        self.assertGreater(pan['after']['computations'],
+                           pan['before']['computations'])
+        self.assertNotEqual(pan['before']['target'], pan['after']['target'])
+        # Ilon keeps the shot preview, never a move
+        on_ilon = run['on_ilon']
+        self.assertTrue(on_ilon['text'].startswith('LMB Ilon'), on_ilon)
+        self.assertNotIn('Move (', on_ilon['text'])
+        left = run['after_leave']
+        self.assertIsNone(left['hover'])
+        self.assertNotIn('Move (', left['text'])
+        self.assertNotIn('Move (', run['off_hover']['text'])
+        self.assertIn('Move (', run['on_hover']['text'])
+        # no image is created or recomposed for a preview
+        purity = run['measure']['purity']
+        self.assertEqual(purity['image_after'], purity['image_before'])
+        self.assertEqual(purity['photos_after'], purity['photos_before'])
+        self.assertEqual(purity['compositions'], 0)
+        self.assertEqual(purity['label_after'], purity['label_before'])
+        self.assertEqual(purity['report_after'], purity['report_before'])
+        self.assertEqual(purity['camera_after'], purity['camera_before'])
+        self.assertNotIn('Move (', run['busy_hover']['text'])
+        # 200 Motion events in one cell cost exactly one calculation
+        self.assertEqual(run['measure']['same_cell']['computations'], 1,
+                         run['measure'])
+        self.assertEqual(run['measure']['same_cell']['target'],
+                         run['measure']['same_cell']['intended'])
+        self.assertEqual(run['measure']['crossing']['computations'],
+                         run['measure']['crossing']['expected'],
+                         run['measure'])
+        # the direct attack stays an attack: no walk, no hero step
+        attack = run['attack_after']
+        self.assertFalse(attack['walk'], attack)
+        self.assertEqual(attack['hero_cell'], attack['hero_cell_before'])
+        self.assertTrue(attack['attack_record']
+                        or attack['ammo_after'] < attack['ammo_before'],
+                        attack)
 
     def _check_composition(self, entry):
         """The real unscaled composition around the controlled hero."""

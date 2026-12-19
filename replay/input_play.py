@@ -191,6 +191,42 @@ def apply_keys(player, keys):
     return path
 
 
+def ground_command_point(x, y, camera, scale, image_rect, fit_scale,
+                         *, inventory_visible=False, display_closed=True,
+                         windows=(), zemfira_target=None):
+    """(screen_x, screen_y, zemfira) of a ground point, or None.
+
+    The ONE geometry and priority the ground click and the hover preview
+    share: no point while an inventory, a window or an open display owns
+    the pointer, the MapView source of the installed image and camera
+    (padding outside it is no command), the 630 movement boundary, the
+    integer truncation of the continuous display coordinate, and the
+    Zemfira dialogue target test. ``zemfira`` marks a point the click
+    routes to her dialogue instead of a movement command. Pure: it reads
+    its explicit inputs, opens no window and sends nothing.
+    """
+    from viewer_layout import MapView
+    if inventory_visible or not display_closed:
+        return None
+    if any(window is not None for window in windows):
+        return None
+    map_view = MapView(camera, scale, image_rect, fit_scale)
+    source = map_view.widget_to_source(x, y)
+    if source is None:
+        # Padding or panel around the image: never a movement command.
+        return None
+    if source[1] * scale >= 630:
+        return None
+    # the native click is an integer pixel: truncate the continuous
+    # display coordinate back to it (same value as before at 1:1)
+    screen_x, screen_y = int(source[0] * scale), int(source[1] * scale)
+    zemfira = False
+    if zemfira_target is not None:
+        from dialogue_entry import zemfira_target_hit
+        zemfira = zemfira_target_hit(screen_x, screen_y, camera)
+    return screen_x, screen_y, zemfira
+
+
 def skirmish_owns_ground(state, movement):
     """Ground-click routing: an active skirmish owns movement.
 
@@ -6983,16 +7019,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         cursor = state.get('map_default_cursor') or ''
         if state.get('training_hero_attacks'):
             preview = None
+            move_text = None
             point = state.get('lmb_hover_point')
             # A target pixel previews even while the display or the walk
             # is busy - the reason is the feedback. HUD and window
             # surfaces keep priority and show the ordinary hint.
-            if (point is not None and lmb_body_at(point[0], point[1])
-                    and lmb_surface_free(point[0], point[1])):
+            on_body = (point is not None
+                       and lmb_body_at(point[0], point[1])
+                       and lmb_surface_free(point[0], point[1]))
+            if on_body:
                 preview = _skirmish_ui().attack_preview()
+            elif point is not None:
+                # Free ground: the movement forecast, if an order could be
+                # given. The geometry and guards are the click's own.
+                move_text = lmb_move_preview_text(point[0], point[1])
             if preview is not None:
                 text = preview['text']
                 cursor = preview['cursor']
+            elif move_text is not None:
+                text = move_text
             elif not lmb_attack_enabled():
                 # Never promise the Attack button while no living enemy
                 # is bound: the command cannot act in that state.
@@ -7008,36 +7053,73 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if label.cget('cursor') != cursor:
             label.configure(cursor=cursor)
 
-    def on_ground_click(event):
-        import time
-        if state['inventory_visible'] or not presentation.closed:
-            return
-        if any(state[name] is not None for name in (
+    def lmb_ground_point(x, y):
+        """(screen_x, screen_y, zemfira) of the ground command at (x, y).
+
+        The shared pure geometry with the current state: other HUD art
+        remains a preview (the supported Journal and inventory targets
+        are routed before this handler), and the point is the click's own.
+        """
+        return ground_command_point(
+            x, y, movement.camera, scale,
+            holder.get('image_rect') or (0, 0, 1, 1),
+            holder.get('fit_scale') or (1.0, 1.0),
+            inventory_visible=state['inventory_visible'],
+            display_closed=presentation.closed,
+            windows=[state[name] for name in (
                 'global_map_window', 'trade_window', 'save_window',
                 'save_scene_window', 'spell_window',
-                'saved_owner_items_window')):
+                'saved_owner_items_window')],
+            zemfira_target=state['zemfira_target'])
+
+    def lmb_move_preview_text(x, y):
+        """The movement forecast line for the hover point, or None.
+
+        Only inside an active training hero turn where the click would
+        route a skirmish move: the same skirmish ownership the click
+        uses (read without its cleanup side effect), no Zemfira target
+        and a forecast from the shared executor code on an isolated
+        state. Never refreshes, composes or creates an image.
+        """
+        if not state.get('training_hero_attacks'):
+            return None
+        point = lmb_ground_point(x, y)
+        if point is None:
+            return None
+        screen_x, screen_y, zemfira = point
+        if zemfira:
+            return None
+        sk = state.get('skirmish')
+        if not (sk is not None
+                and sk['state']['alive'].get('hero')
+                and sk['state']['alive'].get('ilon')):
+            return None
+        ui = _skirmish_ui()
+        world_x, world_y = movement.screen_to_world(screen_x, screen_y)
+        target = (world_x // 12, world_y // 9)
+        preview = ui.move_preview(target)
+        if preview is None:
+            return None
+        if not preview['ok']:
+            return 'Move (%d,%d) refused: %s' % (
+                target[0], target[1], preview['reason'])
+        if preview['reached']:
+            return 'Move (%d,%d) | cost %d AP | left %d' % (
+                target[0], target[1], preview['cost'], preview['left'])
+        return ('Move (%d,%d) | cost %d AP | left %d | stop (%d,%d): %s'
+                % (target[0], target[1], preview['cost'],
+                   preview['left'], preview['stop_cell'][0],
+                   preview['stop_cell'][1], preview['stop_reason']))
+
+    def on_ground_click(event):
+        import time
+        point = lmb_ground_point(event.x, event.y)
+        if point is None:
             return
-        # Other HUD art remains a preview. The supported Journal and
-        # inventory targets are routed before this handler.
-        from viewer_layout import MapView
-        map_view = MapView(
-            movement.camera, scale,
-            holder.get('image_rect') or (0, 0, 1, 1),
-            holder.get('fit_scale') or (1.0, 1.0))
-        source = map_view.widget_to_source(event.x, event.y)
-        if source is None:
-            # Padding or panel around the image: never a movement command.
+        screen_x, screen_y, zemfira = point
+        if zemfira:
+            open_zemfira_dialogue()
             return
-        if source[1] * scale >= 630:
-            return
-        # the native click is an integer pixel: truncate the continuous
-        # display coordinate back to it (same value as before at 1:1)
-        screen_x, screen_y = int(source[0] * scale), int(source[1] * scale)
-        if state['zemfira_target'] is not None:
-            from dialogue_entry import zemfira_target_hit
-            if zemfira_target_hit(screen_x, screen_y, movement.camera):
-                open_zemfira_dialogue()
-                return
         if skirmish_owns_ground(state, movement):
             # An active skirmish owns ground movement: route through the
             # combat command (turn gate + shared AP), not the free walk.
