@@ -412,6 +412,12 @@ class SkirmishUI:
         if command.get('finished'):
             self.state.pop('walk_command', None)
             self.finish(sk, events)
+            if command.get('handover') and self.training():
+                # The AP-exhausting handover is the End turn run, stepped
+                # through the same mechanism: the first item is pulled by
+                # the next movement tick, never executed inside this one.
+                self._start_npc_turn(sk, events, refresh=False)
+                return True  # one repaint for the boundary publication
             return False
         step = events[-1] if events else None
         if step is not None:
@@ -877,7 +883,8 @@ class SkirmishUI:
         if self.state.get('training_walk') and self.training():
             from combat_sim import skirmish_move_begin
             command = skirmish_move_begin(
-                sk, target, clock, movement=self.movement, record=True)
+                sk, target, clock, movement=self.movement, record=True,
+                defer_turn=self._stepped_turn_enabled())
             if command.get('finished'):
                 self.finish(sk, command['events'])
                 return
@@ -891,27 +898,42 @@ class SkirmishUI:
     def end_turn(self):
         self._guard('end_turn', self._end_turn)
 
+    def _stepped_turn_enabled(self):
+        """Whether the NPC turn is presented step by step right now."""
+        return bool(self.state.get('training_npc_walk') and self.training())
+
+    def _start_npc_turn(self, sk, events=(), refresh=True):
+        """Start the ONE stepped turn run (shared by End turn and the walk).
+
+        The run is the same _cycle_turns_steps the synchronous finish
+        drains, advanced one item per movement tick. events are the
+        already executed events of this turn (the hero's last move), so
+        the final report and journal are the combined one, exactly once.
+        """
+        from combat_sim import _cycle_turns_steps
+        turn = {'run': None, 'events': list(events), 'token': object(),
+                'actor': None, 'now': 0}
+        # The run reads the turn's OWN clock: movement_tick hands in its
+        # monotonic reading, the approach derives its relative start from
+        # it and keeps the walker's carried phase.
+        turn['run'] = _cycle_turns_steps(sk, clock=lambda: turn['now'])
+        self.state['npc_turn'] = turn
+        self._show('NPC turn running: stepping the approach...')
+        if refresh:
+            self._refresh()
+        return turn
+
     def _end_turn(self):
-        from combat_sim import _cycle_turns_steps, skirmish_end_turn
+        from combat_sim import skirmish_end_turn
         from combat_sim import battle_over
         if self._busy():
             return
         sk = self.ensure()
         if sk is None:
             return
-        if (self.state.get('training_npc_walk') and self.training()
+        if (self._stepped_turn_enabled()
                 and not battle_over(sk['state'])):
-            # Same run as the synchronous pass, advanced one item per
-            # movement tick so every executed approach step is drawn.
-            turn = {'run': None, 'events': [], 'token': object(),
-                    'actor': None, 'now': 0}
-            # The run reads the turn's OWN clock: movement_tick hands in its
-            # monotonic reading, the approach derives its relative start
-            # from it and keeps the walker's carried phase.
-            turn['run'] = _cycle_turns_steps(sk, clock=lambda: turn['now'])
-            self.state['npc_turn'] = turn
-            self._show('NPC turn running: stepping the approach...')
-            self._refresh()
+            self._start_npc_turn(sk)
             return
         self.finish(sk, skirmish_end_turn(sk))
 

@@ -8084,6 +8084,21 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         count, command = walk_click(point(control))
         self.assertEqual(count, 1)
         self.assertTrue(command['finished'])
+        # The AP-exhausting control hands the turn to the ONE End turn
+        # run, stepped: the walk ends first and the NPC stages execute on
+        # this test's own clock. The final model is the synchronous one.
+        turn = state.get('npc_turn')
+        self.assertIsNotNone(turn)
+        self.assertEqual((state['skirmish']['round'],
+                          state['skirmish']['state']['positions']['ilon']),
+                         (1, (73, 78)))
+        now = (mv.tick_clock or 1000) + 1000
+        for _ in range(30000):
+            if state.get('npc_turn') is None:
+                break
+            ui.npc_turn_tick(now)
+            now += 1
+        self.assertIsNone(state.get('npc_turn'))
         sk = state['skirmish']
         st = sk['state']
         self.assertEqual(
@@ -8098,6 +8113,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             cells=tuple(c for c, _ in itertools.groupby(
                 [(66, 86)] + [s['cell'] for s in command['steps']])),
             events=command['events'], final=command['final'],
+            turn_events=turn['events'],
             after=order_state()))
         ctx['send'](ground, '<Leave>')
         ui.refresh()
@@ -8177,6 +8193,195 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 if enabled:
                     self.assertEqual(len(run['phases']), 2)
 
+    def test_auto_npc_turn_is_stepped_through_the_hidden_viewer(self):
+        """The NPC turn after an AP-exhausting walk is drawn step by step.
+
+        The full training flag set at 1280x720 and 1440x1040, with and
+        without --training-route-preview: two ordinary world clicks, then
+        one that empties the hero's AP. The walk publishes its final
+        position and the End turn run executes the NPC stages through the
+        viewer's own scheduler (no End turn press and no direct
+        npc_turn_tick call from the driver). Every shown frame is sampled
+        by the INSTALLED PhotoImage and its bound compose snapshot: the
+        drawn Ilon body sits on the live walker position, several
+        distinct positions are shown, the hero's LIFE is held until the
+        attack is published, the reaction follows and the control
+        returns. The turn occupies the input meanwhile.
+        """
+        import json
+        from automation.host_paths import assert_writable_target
+        out = assert_writable_target(
+            'runs/training-wear-hidden/auto-npc-turn')
+        out.mkdir(parents=True, exist_ok=True)
+        flags = ('--training-wear', '--training-walk', '--training-npc-walk',
+                 '--training-npc-attacks', '--training-hero-reactions',
+                 '--training-hero-attacks')
+        for width, height in ((1280, 720), (1440, 1040)):
+            for enabled in (False, True):
+                key = '%dx%d-%s' % (width, height,
+                                   'on' if enabled else 'off')
+                run = {'size': (width, height), 'enabled': enabled,
+                       'routes': []}
+                self._hidden_run(
+                    width, height,
+                    lambda ctx, run=run, key=key: self._auto_npc_turn_drive(
+                        ctx, run, out, key),
+                    flags + (('--training-route-preview',) if enabled else ()))
+                (out / (key + '.json')).write_text(
+                    json.dumps(run, indent=1, default=str),
+                    encoding='utf-8')
+                self.assertEqual(len(run['routes']), 2)
+
+    def _auto_npc_turn_drive(self, ctx, run, out, key):
+        import time
+        from PIL import ImageTk
+        root = ctx['root']
+        training, end, attack, ground = ctx['find'](root)
+
+        def point(cell):
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            return tuple(round(v) for v in view.world_to_widget(
+                (cell[0] * 12 + 6, cell[1] * 9 + 4)))
+
+        def pump(until, seconds):
+            stop = time.monotonic() + seconds
+            while time.monotonic() < stop:
+                root.update()
+                if until():
+                    return True
+                time.sleep(0.002)
+            return False
+
+        training.invoke()
+        root.update()
+        self.assertFalse(root.winfo_ismapped())
+
+        def sample(tag, records):
+            ui = ctx['captured'][-1]
+            sk = ui.state['skirmish']
+            mv = ui.movement
+            name = str(ground.cget('image'))
+            snap = ctx['snap_by_name'][name]
+            image = ImageTk.getimage(ctx['photo_by_name'][name]).convert(
+                'RGBA')
+            turn = ui.state.get('npc_turn') or {}
+            walker = (sk.get('npc_movement') or {}).get('ilon')
+            events = turn.get('events') or ()
+            rec = {
+                'tag': tag, 'photo': name,
+                'frame': image,
+                'ilon_bodies': [tuple(b['world_position'])
+                                for b in snap.get('bodies') or ()
+                                if b.get('actor') == 'ilon'],
+                'walker': None if walker is None else {
+                    'cell': tuple(walker.cell),
+                    'float': tuple(walker.float_world or ()),
+                    'steps': walker.steps, 'moving': walker.moving,
+                    'stopped': walker.stopped, 'ap': walker.ap},
+                'hero': tuple(mv.current_cell),
+                'life': sk['state']['life']['hero'],
+                'ap': mv.combat.ap,
+                'ilon_ap': sk['state']['pools']['ilon'][1],
+                'round': sk['round'], 'turn': sk.get('current'),
+                'events': len(events),
+                'hits': sum(1 for e in events if 'hit' in e),
+                'reaction': (dict(turn['hero_reaction'])
+                             if turn.get('hero_reaction') else None),
+                'label': str(ui.label.cget('text')),
+            }
+            records.append(rec)
+            return rec
+
+        for target, hit in (((74, 65), True), ((57, 65), False)):
+            ui = ctx['captured'][-1]
+            sk = ui.state['skirmish']
+            mv = ui.movement
+            for cell in ((69, 86), (66, 86), target):
+                ctx['click'](ground, *point(cell))
+                self.assertTrue(pump(
+                    lambda: ui.state.get('walk_command') is None, 60), cell)
+            route = {'target': target, 'boundary': None, 'frames': [],
+                     'positions': []}
+            boundary = sample('boundary', route['frames'])
+            route['boundary'] = {k: boundary[k] for k in (
+                'round', 'ap', 'life', 'hero', 'walker', 'label')}
+            self.assertEqual((boundary['round'], boundary['ap'],
+                              boundary['life']), (1, 0, 80))
+            self.assertEqual(ui.state['saved_cast'][0], (80, 50, 0))
+            self.assertEqual(sk['state']['positions']['ilon'], (73, 78))
+            self.assertEqual(sk['state']['pools']['hero'][1], 0)
+            turn = ui.state['npc_turn']
+            self.assertIsNotNone(turn)
+            # The turn occupies the input: no order, attack or end turn.
+            life = sk['state']['life']['hero']
+            ctx['click'](ground, *point((69, 86)))
+            end.invoke()
+            attack.invoke()
+            root.update()
+            self.assertIsNone(ui.state.get('walk_command'))
+            self.assertIs(ui.state['npc_turn'], turn)
+            self.assertEqual(sk['state']['life']['hero'], life)
+            # No stale route marks: the shown frame is the clean one.
+            installed = str(ground.cget('image'))
+            snap = ctx['snap_by_name'][installed]
+            clean = next(k for k, s in ctx['snap_by_name'].items()
+                         if s is snap)
+            self.assertEqual(installed, clean)
+            shown, last = [], None
+            stop = time.monotonic() + 240
+            while time.monotonic() < stop:
+                root.update()
+                if ui.state.get('npc_turn') is not turn:
+                    break
+                name = str(ground.cget('image'))
+                if name != last:
+                    last = name
+                    shown.append(sample('turn', route['frames']))
+                time.sleep(0.002)
+            self.assertIsNone(ui.state.get('npc_turn'))
+            self.assertGreater(len(shown), 5)
+            for rec in shown:
+                if rec['walker'] and rec['ilon_bodies']:
+                    body = rec['ilon_bodies'][-1]
+                    flt = rec['walker']['float'] or rec['walker']['cell']
+                    self.assertLessEqual(
+                        max(abs(body[0] - flt[0]), abs(body[1] - flt[1])), 1,
+                        (rec['tag'], body, flt))
+                if rec['ilon_bodies'] and rec['ilon_bodies'][-1] not in \
+                        route['positions']:
+                    route['positions'].append(rec['ilon_bodies'][-1])
+                if not rec['hits']:
+                    self.assertEqual(rec['life'], 80, rec['label'])
+            self.assertGreaterEqual(len(route['positions']), 5)
+            final = sample('final', route['frames'])
+            if hit:
+                self.assertEqual(final['life'], 56)
+                self.assertTrue(any(r['reaction'] and
+                                    r['reaction']['action'] == 'suffer'
+                                    for r in shown))
+                first_hit = next(r for r in shown if r['hits'])
+                self.assertEqual(first_hit['life'], 56)
+            else:
+                self.assertEqual(final['life'], 80)
+                self.assertFalse(any(r['reaction'] for r in shown))
+            self.assertEqual((final['round'], final['ap']), (2, 38))
+            self.assertEqual(ui.state['saved_cast'][0],
+                             (final['life'], 50, 38))
+            self.assertIsNone(mv.placement_problem(sk['state']['positions']))
+            self.assertFalse(ui.npc_turn_pending())
+            # A few frames of this route are kept as PNGs.
+            keep = route['frames'][:3] + route['frames'][-3:]
+            for i, rec in enumerate({id(r): r for r in keep}.values()):
+                rec['frame'].save(out / ('%s-%d-%d-%s.png' % (
+                    key, target[0], target[1], i)))
+            for rec in route['frames']:
+                rec.pop('frame', None)
+            run['routes'].append(route)
+            training.invoke()  # OFF restores the pre-training state
+            root.update()
+            training.invoke()  # ON again for the next route
+            root.update()
+
     def _ilon_approach_drive(self, ctx, run):
         import time
         from unittest import mock
@@ -8220,6 +8425,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         def drive_npc(ui, mv):
             # The walker clock is the explicit monotone now: the fake clock
             # of the click already moved it past the host's real time.
+            turn = ui.state.get('npc_turn')
             now = (mv.tick_clock or 1000) + 1
             for _ in range(4000):
                 if ui.state.get('npc_turn') is None:
@@ -8227,6 +8433,9 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 now += mv.tick_ms + 1
                 ui.npc_turn_tick(now)
             self.assertIsNone(ui.state.get('npc_turn'))
+            # The turn run is the journal of the cycle now: its events
+            # (approach, attacks) are the ones the synchronous pass had.
+            return list(turn['events']) if turn is not None else []
 
         def click_cell(ui, mv, cell):
             xy = point(cell)
@@ -8248,13 +8457,13 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                             break
                         ui.walk_tick(mv.tick_clock + mv.tick_ms + 1)
             self.assertIsNone(ui.state.get('walk_command'))
-            drive_npc(ui, mv)
-            return command
+            turn_events = drive_npc(ui, mv)
+            return command, turn_events
 
-        def record(ui, mv, tag, target, command):
+        def record(ui, mv, tag, target, command, turn_events):
             sk = ui.state['skirmish']
-            approaches = [e for e in (command or {}).get('final') or ()
-                          if e.get('via') == 'approach']
+            events = list((command or {}).get('final') or ()) + turn_events
+            approaches = [e for e in events if e.get('via') == 'approach']
             run['phases'].append(dict(
                 tag=tag, target=target,
                 approaches=approaches,
@@ -8269,14 +8478,14 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 click_cell(ui, mv, cell)
             self.assertEqual((mv.combat.ap, ui.state['skirmish']['round']),
                              (26, 1))
-            command = click_cell(ui, mv, target)
+            command, turn_events = click_cell(ui, mv, target)
             if explicit:
                 self.assertGreater(mv.combat.ap, 0)
                 end.invoke()  # the explicit handover runs the same cycle
                 root.update()
-                drive_npc(ui, mv)
+                turn_events = drive_npc(ui, mv)
             sk = ui.state['skirmish']
-            record(ui, mv, tag, target, command)
+            record(ui, mv, tag, target, command, turn_events)
             self.assertEqual(sk['round'], 2)
             self.assertIsNone(
                 mv.placement_problem(sk['state']['positions']))

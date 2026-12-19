@@ -1573,6 +1573,211 @@ class TrainingWalkTest(unittest.TestCase):
         self._walk_orders(ui, [(69, 86), (66, 86)])
         return ui
 
+    def _handover_order(self, target, stepped=True, attacks=True):
+        ui = self._two_orders()
+        mv = ui.movement
+        self.assertEqual((mv.combat.ap, mv.combat.accumulator), (26, 4))
+        ui.state.update(training_npc_walk=stepped,
+                        training_npc_attacks=stepped and attacks,
+                        training_hero_reactions=stepped and attacks,
+                        skirmish_report_label=_Label())
+        ui.move(*self._screen_of(target), now_ms=mv.tick_clock + 1)
+        command = ui.state['walk_command']
+        for _ in range(500):
+            if not ui.walk_pending():
+                break
+            ui.walk_tick(mv.tick_clock + mv.tick_ms + 1)
+        self.assertFalse(ui.walk_pending())
+        self.assertTrue(command['finished'])
+        return ui, command
+
+    def _turn_drive(self, ui, attacks=True, sample=None):
+        """Tick the pending NPC turn with a monotone clock to its end.
+
+        Returns the turn journal in publication order; sample(now) runs
+        before every tick. The clock is the turn's own input, so a
+        repeated or frozen reading can be tested without touching Tk.
+        """
+        turn = ui.state['npc_turn']
+        now = (ui.movement.tick_clock or 1000) + 1000
+        for d in range(0, 30000):
+            if ui.state.get('npc_turn') is not turn:
+                break
+            if sample is not None:
+                sample(now)
+            ui.npc_turn_tick(now)
+            now += 1
+        self.assertIsNone(ui.state.get('npc_turn'))
+        return list(turn['events'])
+
+    def _final_model(self, ui):
+        sk = ui.state['skirmish']
+        st = sk['state']
+        walker = (sk.get('npc_movement') or {}).get('ilon')
+        return {
+            'positions': {k: tuple(v) for k, v in st['positions'].items()},
+            'life': dict(st['life']),
+            'pools': {k: list(v) for k, v in st['pools'].items()},
+            'ammo': repr(st.get('ammo')), 'alive': dict(st['alive']),
+            'round': sk['round'], 'current': sk['current'],
+            'rng': sk['rng'].getstate(),
+            'arm_rng': sk['arm_rng'].getstate(),
+            'cast': ui.state['saved_cast'],
+            'hero': (tuple(ui.movement.current_cell),
+                     ui.movement.combat.ap,
+                     ui.movement.combat.accumulator),
+            'occupancy': sorted(ui.movement.route_world.occupancy.items()),
+            'control': ui.movement.route_world.control_cell,
+            'walker': None if walker is None else (
+                tuple(walker.cell), walker.ap, walker.stopped),
+            'training': ui.training(),
+        }
+
+    def test_walk_handover_before_first_npc_tick(self):
+        # RED before the fix: the AP-exhausting order drained the whole NPC
+        # turn inside its last walk tick (all events at once, Ilon already
+        # at her stop, round 2). Now the walk publishes its final position
+        # and hands the turn to the ONE End turn run, stepped per tick.
+        for target, stop, ap in (((74, 65), (73, 66), 0),
+                                 ((57, 65), (57, 65), 0),
+                                 ((58, 66), (58, 66), 2)):
+            with self.subTest(target=target):
+                ui, command = self._handover_order(target)
+                sk = ui.state['skirmish']
+                mv = ui.movement
+                event = command['final'][0]
+                self.assertEqual((event['cell'], event['ap_after']),
+                                 (stop, ap))
+                self.assertEqual(command['final'], [event])
+                self.assertEqual(
+                    (len(command['final']), sk['round'],
+                     sk['state']['positions']['ilon'],
+                     ui.state['saved_cast'][0], ui.npc_turn_pending()),
+                    (1, 1, (73, 78), (80, 50, ap), ap == 0))
+                self.assertEqual((mv.route_world.control_cell,
+                                  mv.current_cell,
+                                  sk['state']['positions']['hero']), (stop,) * 3)
+                self.assertEqual((mv.combat.ap,
+                                  sk['state']['pools']['hero'][1]), (ap, ap))
+                if ap:
+                    ui.end_turn()
+                    self.assertTrue(ui.npc_turn_pending())
+                    continue
+                self.assertEqual(event['acc_after'], 1)
+                self.assertEqual(mv.combat.accumulator, 1)
+                self.assertEqual(tuple(mv.controlled.float_world),
+                                 command['steps'][-1]['float'])
+                turn = ui.state['npc_turn']
+                self.assertEqual(turn['events'], [event])
+                # The turn is occupied: no new order, no attack, no end
+                # turn, and a repeat/frozen clock advances no approach step
+                # and deals no damage.
+                before = self._full_state(ui)
+                ui.attack()
+                ui.end_turn()
+                ui.move(*self._screen_of((69, 86)))
+                ui.refresh()
+                self.assertFalse(ui.walk_tick(mv.tick_clock + 1000))
+                self.assertIs(ui.state['npc_turn'], turn)
+                self.assertEqual(before, self._full_state(ui))
+                self.assertFalse(ui.attack_preview()['allowed'])
+                now = (mv.tick_clock or 1000) + 1000
+                for _ in range(4000):
+                    if (sk.get('npc_movement') or {}).get('ilon') is not None:
+                        break
+                    ui.npc_turn_tick(now)
+                    now += 7
+                walker = sk['npc_movement']['ilon']
+                held = (walker.steps, dict(sk['state']['life']),
+                        list(sk['state']['pools']['ilon']))
+                for _ in range(20):
+                    ui.npc_turn_tick(now)
+                    ui.npc_turn_tick(now - 50)
+                self.assertEqual(held, (walker.steps,
+                                        dict(sk['state']['life']),
+                                        list(sk['state']['pools']['ilon'])))
+                # The stepped turn ends exactly like the synchronous pass.
+                lives = []
+                events = self._turn_drive(
+                    ui, sample=lambda t: lives.append(
+                        sk['state']['life']['hero']))
+                ref_ui, ref_command = self._handover_order(target,
+                                                          stepped=False)
+                self.assertEqual(events, ref_command['final'])
+                self.assertEqual(self._final_model(ui),
+                                 self._final_model(ref_ui))
+                if target == (74, 65):
+                    self.assertEqual(max(lives), 80)  # held before the hit
+                    self.assertEqual(sk['state']['life']['hero'], 56)
+                else:
+                    self.assertEqual(sk['state']['life']['hero'], 80)
+
+    def test_walk_handover_without_attack_staging(self):
+        # Only --training-npc-walk: the same generator runs without the
+        # staged attack display and the model still matches the reference.
+        ui, command = self._handover_order((74, 65), attacks=False)
+        self.assertFalse(ui.state.get('training_npc_attacks'))
+        self.assertTrue(ui.npc_turn_pending())
+        events = self._turn_drive(ui)
+        ref_ui, ref_command = self._handover_order((74, 65), stepped=False)
+        self.assertEqual(events, ref_command['final'])
+        self.assertEqual(self._final_model(ui), self._final_model(ref_ui))
+
+    def test_walk_handover_off_and_discard_mid_approach(self):
+        ui, _command = self._handover_order((74, 65))
+        sk = ui.state['skirmish']
+        turn = ui.state['npc_turn']
+        now = (ui.movement.tick_clock or 1000) + 1000
+        walker = None
+        for _ in range(6000):
+            ui.npc_turn_tick(now)
+            now += 7
+            walker = (sk.get('npc_movement') or {}).get('ilon')
+            if walker is not None and walker.steps > 0 and walker.moving:
+                break
+        self.assertGreater(walker.steps, 0)
+        self.assertTrue(walker.moving)
+        life = sk['state']['life']['hero']
+        ui.toggle_training()  # OFF in the middle
+        self.assertIsNone(ui.state.get('npc_turn'))
+        self.assertTrue(turn.get('cancelled'))
+        for _ in range(20):
+            self.assertFalse(ui.npc_turn_tick(now + 400))
+        self.assertEqual(sk['state']['life']['hero'], life)
+        # a repeat ON starts a new turn, never the cancelled one
+        ui.toggle_training()
+        ui.end_turn()
+        self.assertIsNot(ui.state.get('npc_turn'), turn)
+
+        ui, _command = self._handover_order((74, 65))
+        sk = ui.state['skirmish']
+        now = (ui.movement.tick_clock or 1000) + 1000
+        for _ in range(400):
+            ui.npc_turn_tick(now)
+            now += 7
+        life = sk['state']['life']['hero']
+        ui.discard('Save loaded: training discarded')
+        self.assertIsNone(ui.state.get('npc_turn'))
+        for _ in range(10):
+            ui.npc_turn_tick(now + 400)
+        self.assertEqual(sk['state']['life']['hero'], life)
+
+    def test_walk_handover_external_death_aborts_the_turn(self):
+        import combat_sim
+        ui, _command = self._handover_order((74, 65))
+        sk = ui.state['skirmish']
+        turn = ui.state['npc_turn']
+        now = (ui.movement.tick_clock or 1000) + 1000
+        ui.npc_turn_tick(now)
+        combat_sim.set_life(sk['state'], 'hero', 0)
+        for d in range(1, 400):
+            ui.npc_turn_tick(now + d)
+            if ui.state.get('npc_turn') is None:
+                break
+        self.assertIsNone(ui.state.get('npc_turn'))
+        self.assertTrue(turn.get('cancelled'))
+        self.assertFalse(ui.state['skirmish_training'])
+
     def test_ap_exhaustion_stop_with_blocked_footprint_is_refused(self):
         # RED before the fix: the third order walked to (56,66), the executor
         # handed the turn over (round 2, AP refilled) and the mandatory

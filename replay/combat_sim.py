@@ -1545,7 +1545,7 @@ def ai_turn_profile(save_sha256):
 
 
 def skirmish_move_begin(sk, target, now_ms, movement=None,
-                        record=False) -> dict:
+                        record=False, defer_turn=False) -> dict:
     """Start one hero ground command; the caller advances it.
 
     Same gates, executor binding and route planning as the synchronous
@@ -1558,6 +1558,8 @@ def skirmish_move_begin(sk, target, now_ms, movement=None,
     Turn ownership is gated HERE (the executor has no owner notion).
     movement= lets an existing consumer (the Tk viewer) share its own
     executor, so the picture and the battle read one position.
+    defer_turn= leaves an AP-exhausting handover to the caller as one
+    stepped run instead of draining it inside the last walk tick.
     """
     from ground_movement import CombatMoveState, GroundMovement
     st = sk['state']
@@ -1608,7 +1610,7 @@ def skirmish_move_begin(sk, target, now_ms, movement=None,
                             'detail': mv.route_error}]}
     positions['hero'] = tuple(mv.current_cell)
     return {'finished': False, 'events': [], 'mv': mv, 'combat': combat,
-            'record': record, 'steps': [],
+            'record': record, 'defer_turn': bool(defer_turn), 'steps': [],
             'ticks': 0, 'walk_ticks': 0, 'start_ticks': mv.processed_ticks,
             'start_steps': mv.published_steps}
 
@@ -1653,7 +1655,15 @@ def skirmish_move_advance(sk, command, now_ms) -> list:
 
 
 def skirmish_move_finish(sk, command) -> list:
-    """Publish the final cell/AP and the turn handover exactly once."""
+    """Publish the final cell/AP and, unless deferred, the turn cycle.
+
+    The executed event is always returned. With ``command['defer_turn']``
+    (the viewer's stepped NPC turn) a handover is not drained here: the
+    command is marked ``handover`` and the caller runs the same turn
+    cycle as ONE stepped run - exactly the End turn mechanism - so every
+    executed NPC step is drawn instead of executed inside the last walk
+    tick. The synchronous path keeps draining the cycle here.
+    """
     if command.get('finished'):
         return []
     command['finished'] = True
@@ -1665,7 +1675,14 @@ def skirmish_move_finish(sk, command) -> list:
     events = [{'move': 'executed', 'cell': tuple(mv.current_cell),
                'ap_after': combat.ap, 'acc_after': combat.accumulator,
                'stopped': combat.stopped}]
-    if not combat.turn_active and not battle_over(st):
+    handover = not combat.turn_active and not battle_over(st)
+    if command.get('defer_turn') and handover:
+        # Published movement only: the caller's single stepped run owns
+        # the next turn (round, NPC stages, hero refill), executed once.
+        command['handover'] = True
+        command['final'] = events
+        return events
+    if handover:
         events += _cycle_turns(sk)
     if battle_over(st):
         combat.turn_active = False
