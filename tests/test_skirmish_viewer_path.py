@@ -2705,6 +2705,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         from unittest.mock import patch
         import combat_sim
 
+        hover_seen = []
+
         def scenario(ctx, mode, route):
             root = ctx['root']
             training, end, attack, ground = ctx['find'](root)
@@ -2769,6 +2771,17 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             def act():
                 if mode == 'click':
                     x, y = self._lmb_visible_point(ctx, ground, ui)
+                    ctx['click'](ground, x, y)
+                elif mode == 'hoverclick':
+                    # the preview is observed first, then the same click
+                    x, y = self._lmb_visible_point(ctx, ground, ui)
+                    ctx['send'](ground, '<Motion>', x=x, y=y)
+                    root.update()
+                    hover = (str(ground.cget('cursor')),
+                             str(ui.state['skirmish_lmb_hint'].cget(
+                                 'text')))
+                    hover_seen.append(hover)
+                    self.assertIn('LMB Ilon', hover[1])
                     ctx['click'](ground, x, y)
                 else:
                     attack.invoke()
@@ -2870,6 +2883,23 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         clicks = run('route', 'click', True)
         buttons = run('route', 'button', True)
         self.assertEqual(clicks, buttons)
+        # the same route with a hover before every click: the preview
+        # reads and draws nothing that the battle could observe
+        hovers = run('route', 'hoverclick', True)
+        self.assertEqual(len(hovers), len(clicks))
+        for with_hover, plain in zip(hovers, clicks):
+            self.assertEqual(with_hover['tag'], plain['tag'])
+            for key, value in plain.items():
+                if key == 'tag':
+                    continue
+                self.assertEqual(with_hover[key], value,
+                                 (with_hover['tag'], key))
+        # the preview itself: available first, and the no-AP attempt
+        # that follows the third shot is shown as unavailable
+        self.assertEqual(hover_seen[0][0], 'crosshair')
+        self.assertTrue(any(cursor == 'X_cursor'
+                            and 'AP 2 < shot 12' in line
+                            for cursor, line in hover_seen), hover_seen)
         later = [r for r in clicks if r['tag'].startswith('route attack ')]
         self.assertEqual([r['pools']['hero'][1] for r in later], [26, 14, 2, 2])
         self.assertEqual([sum(n for _u, n in r['ammo']) for r in later],
@@ -3264,6 +3294,28 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             motion(*point)
             entries.append({'tag': 'after on', 'cursor': cursor()})
             return entries, (displayed, frame_size)
+
+        # old path without the flag: the hover adds nothing
+        def no_flag_driver(ctx):
+            root = ctx['root']
+            training, _end, _attack, ground = ctx['find'](root)
+            training.invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+            ctx['movement'] = ui.movement
+            x, y = self._lmb_visible_point(ctx, ground, ui)
+            default = str(ground.cget('cursor'))
+            if str(ground.bind('<Motion>')):
+                ctx['send'](ground, '<Motion>', x=x, y=y)
+                root.update()
+            self.assertEqual(str(ground.cget('cursor')), default)
+            self.assertEqual(
+                str(ui.state['skirmish_lmb_hint'].cget('text')), '')
+
+        self._hidden_run(1280, 720, no_flag_driver, launch=(
+            '--training-wear', '--training-walk',
+            '--training-npc-walk', '--training-npc-attacks',
+            '--training-hero-reactions'))
 
         for width, height in ((1280, 720), (1440, 1040)):
             entries, sizes = [], None
