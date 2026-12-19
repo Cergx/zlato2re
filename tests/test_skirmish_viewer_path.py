@@ -925,12 +925,21 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
             def ui():
                 return ctx['captured'][-1]
     
+            model_by_frame = {}
+
             def capture(name, keep=True):
                 # The product's own refresh callback: the composed image is
-                # read synchronously, before any timer can replace it.
+                # read synchronously WITH the immutable snapshot bound to
+                # the installed PhotoImage - one state, one model, no live
+                # re-read afterwards.
+                ctx['movement'] = ui().movement
                 ui().refresh()
                 root.update_idletasks()
                 image = ctx['last_image']()
+                shown = str(ground.cget('image'))
+                snapshot = ctx['snap_by_name'].get(shown)
+                self.assertIsNotNone(snapshot, (name, shown))
+                model_by_frame[name] = (image, snapshot)
                 if keep:
                     saved_frames[name] = image
                 return image
@@ -941,27 +950,40 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                     ui().state, ui().state.get('skirmish'),
                     persons_pak, scripts_pak)
     
-            def painter_model():
-                # The product's own list and key: [player] + bodies in the
-                # returned order, stable-sorted on feet Y in pixels.
-                persons = [{'x': ui().movement.controlled.x,
-                            'y': ui().movement.controlled.y,
-                            'frame': ui().presentation.frame()}]
-                for body in bodies_now()[0].values():
+            painter_cache = {}
+
+            def painter_model(name):
+                # The product's own list and key (: [player] + bodies,
+                # stable-sorted on feet Y), but taken ONCE for the checked
+                # frame from its immutable snapshot - never per pixel and
+                # never from the live state.
+                if name in painter_cache:
+                    return painter_cache[name]
+                _image, snapshot = model_by_frame[name]
+                hero_anchor = snapshot['player_anchor'] or (
+                    snapshot['sprite'].width // 2,
+                    snapshot['sprite'].height)
+                persons = [{'x': snapshot['player_xy'][0],
+                            'y': snapshot['player_xy'][1],
+                            'anchor': hero_anchor,
+                            'frame': snapshot['sprite']}]
+                for body in snapshot['bodies']:
                     persons.append({'x': body['world_position'][0],
                                     'y': body['world_position'][1],
+                                    'anchor': body['anchor'],
                                     'frame': body['frame']})
                 persons.sort(key=lambda person: person['y'])
+                painter_cache[name] = persons
                 return persons
     
-            def expected_colour(x, y):
+            def expected_colour(name, x, y):
                 # The LAST painter with an opaque pixel at (x, y) in world
                 # coordinates - every sprite here has binary alpha.
                 colour = None
-                for person in painter_model():
+                for person in painter_model(name):
                     frame = person['frame']
-                    fx = x - (person['x'] - frame.width // 2)
-                    fy = y - (person['y'] - frame.height)
+                    fx = x - (person['x'] - person['anchor'][0])
+                    fy = y - (person['y'] - person['anchor'][1])
                     if not (0 <= fx < frame.width
                             and 0 <= fy < frame.height):
                         continue
@@ -970,14 +992,19 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                         colour = pixel[:3]
                 return colour
     
-            def check_bodies(image, camera, tag):
+            def check_bodies(name, camera=None, tag=None):
+                image, snapshot = model_by_frame[name]
+                if camera is not None:
+                    self.assertEqual(snapshot['camera'], tuple(camera), name)
+                camera = snapshot['camera']
                 checked = 0
-                for actor, body in bodies_now()[0].items():
+                for body in snapshot['bodies']:
+                    actor = body['actor']
                     frame = body['frame']
                     x0 = (body['world_position'][0] - camera[0]
-                          - frame.width // 2)
+                          - body['anchor'][0])
                     y0 = (body['world_position'][1] - camera[1]
-                          - frame.height)
+                          - body['anchor'][1])
                     visible = 0
                     for yy in range(frame.height):
                         for xx in range(frame.width):
@@ -985,8 +1012,9 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                             if alpha != 255:
                                 continue
                             # the painter model works in world pixels
-                            expected = expected_colour(x0 + xx + camera[0],
-                                                       y0 + yy + camera[1])
+                            expected = expected_colour(
+                                name, x0 + xx + camera[0],
+                                y0 + yy + camera[1])
                             self.assertIsNotNone(expected,
                                                  (tag, actor, xx, yy))
                             shown = image.getpixel((x0 + xx, y0 + yy))[:3]
@@ -1026,21 +1054,28 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                 y0 = body['world_position'][1] - camera[1] - frame.height
                 boxes.append((x0, y0, x0 + frame.width,
                               y0 + frame.height))
-            self.assertEqual(check_bodies(start, camera, 'start'), 2)
+            self.assertEqual(check_bodies('training start clean', camera), 2)
             # The initial cells (73,81) hero and (73,78) Ilon really overlap:
             # some of Ilon's opaque pixels are painted over by the hero.
-            ilon = bodies['ilon']
+            # Read from the SAME bound snapshot as the image, so a hero
+            # phase change at the publication boundary cannot swap the
+            # model under the check.
+            _image, start_snap = model_by_frame['training start clean']
+            ilon = next(b for b in start_snap['bodies']
+                        if b['actor'] == 'ilon')
             ilon_frame = ilon['frame']
             ilon_x0 = (ilon['world_position'][0] - camera[0]
-                       - ilon_frame.width // 2)
-            ilon_y0 = ilon['world_position'][1] - camera[1] - ilon_frame.height
+                       - ilon['anchor'][0])
+            ilon_y0 = (ilon['world_position'][1] - camera[1]
+                       - ilon['anchor'][1])
             covered = 0
             for yy in range(ilon_frame.height):
                 for xx in range(ilon_frame.width):
                     red, green, blue, alpha = ilon_frame.getpixel((xx, yy))
                     if alpha != 255:
                         continue
-                    if expected_colour(ilon_x0 + xx + camera[0],
+                    if expected_colour('training start clean',
+                                       ilon_x0 + xx + camera[0],
                                        ilon_y0 + yy + camera[1]) != (
                             red, green, blue):
                         covered += 1
@@ -1139,9 +1174,8 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                 self.assertEqual(
                     incompatible.getpixel((wx - 6, wy))[:3],
                     (255, 150, 40))
-            self.assertEqual(
-                check_bodies(capture('bodies back', keep=False), camera,
-                             'back'), 2)
+            capture('bodies back', keep=False)
+            self.assertEqual(check_bodies('bodies back', camera), 2)
     
             # the camera pan moves the bodies exactly with the camera
             pan = next(widget for widget in ctx['widgets'](root)
@@ -1152,7 +1186,7 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
             self.assertNotEqual(panned_step['camera'], camera)
             panned = capture('panned')
             self.assertEqual(
-                check_bodies(panned, panned_step['camera'], 'panned'), 2)
+                check_bodies('panned', panned_step['camera']), 2)
             # the opposite button: repeating the first one is a no-op at the
             # camera bound and proved nothing
             next(widget for widget in ctx['widgets'](root)
@@ -1170,7 +1204,7 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
             self.assertEqual(moved_step['hero_cell'], (69, 86))
             moved = capture('hero moved')
             self.assertEqual(
-                check_bodies(moved, moved_step['camera'], 'moved'), 2)
+                check_bodies('hero moved', moved_step['camera']), 2)
             self.assertEqual(bodies_now()[0]['zem']['world_position'],
                              (70 * 12 + 6, 81 * 9 + 4))
             ilon_before = moved_step['ilon']
@@ -1180,7 +1214,7 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
             self.assertEqual(turn_step['round'], 2)
             turned = capture('end turn')
             self.assertEqual(
-                check_bodies(turned, turn_step['camera'], 'end turn'), 2)
+                check_bodies('end turn', turn_step['camera']), 2)
             ilon_body = bodies_now()[0]['ilon']
             walker = (ui().state['skirmish'].get('npc_movement')
                       or {}).get('ilon')
@@ -2579,6 +2613,104 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertEqual(first, render(cells, 3))
         self.assertNotEqual(first, render([('base', other, 0, 0)], 3))
         self.assertNotEqual(first, render(cells, 4))
+
+    def test_refresh_never_installs_a_stale_frame(self):
+        """A nested refresh for a newer state wins over the outer one.
+
+        End turn, then force the order: an after(0) callback advances the
+        presentation to its next column and refreshes while the outer
+        refresh is still inside its own update(). After the queue drains
+        the installed frame must belong to the CURRENT state, not to the
+        older composition. The debug layer gives the same control outside
+        combat, and the mocked clock only ever moves forward.
+        """
+        import numpy as np
+        from PIL import ImageTk
+
+        def driver(ctx):
+            import time
+            import tkinter
+            from unittest.mock import patch
+            root = ctx['root']
+            training, end, _attack, ground = ctx['find'](root)
+            training.invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+
+            def grab():
+                name = str(ground.cget('image'))
+                return name, np.asarray(
+                    ImageTk.getimage(ctx['photo_by_name'][name])
+                    .convert('RGB'))[202:284, 400:460].copy()
+
+            def diff(a, b):
+                return int((a != b).any(axis=2).sum())
+
+            view = widget_map_view(root, ui, ground)
+            x, y = view.world_to_widget((834, 778))
+            ctx['click'](ground, round(x), round(y))
+            deadline = time.perf_counter() + 10
+            while ui.state.get('walk_command') is not None:
+                root.update()
+                self.assertLess(time.perf_counter(), deadline)
+            clock = [time.monotonic() + 1]
+            with patch.object(time, 'monotonic', lambda: clock[0]):
+                end.invoke()
+                start = int(clock[0] * 1000) + 100
+                turn = None
+                for d in range(0, 4000, 10):
+                    ui.npc_turn_tick(start + d)
+                    turn = ui.state['npc_turn']
+                    if turn.get('pose'):
+                        break
+                pose = turn['pose']
+                self.assertGreaterEqual(
+                    pose['started'] + 100, int(clock[0] * 1000))
+                clock[0] = (pose['started'] + 100) / 1000
+                ui.refresh()
+                _name0, frame0 = grab()
+                inner = []
+
+                def change():
+                    clock[0] = (pose['started'] + 185) / 1000
+                    ui.npc_turn_tick(pose['started'] + 85)
+                    ui.refresh()
+                    inner.append(grab())
+
+                root.after(0, change)
+                ui.refresh()
+                self.assertEqual(len(inner), 1)
+                self.assertNotEqual(diff(frame0, inner[0][1]), 0)
+                _name_final, final = grab()
+                self.assertEqual(diff(final, inner[0][1]), 0,
+                                 'the stale outer composition was installed')
+                # outside combat: a debug-layer ON in the nested callback
+                toggle = next(w for w in ctx['widgets'](root)
+                              if isinstance(w, tkinter.Button)
+                              and str(w.cget('text')).startswith(
+                                  'Debug layer'))
+                self.assertEqual(str(toggle.cget('text')), 'Debug layer: off')
+                _name_before, before = grab()
+                debug_inner = []
+
+                def change_debug():
+                    toggle.invoke()
+                    ui.refresh()
+                    debug_inner.append(grab())
+
+                root.after(0, change_debug)
+                ui.refresh()
+                self.assertEqual(len(debug_inner), 1)
+                self.assertEqual(str(toggle.cget('text')), 'Debug layer: on')
+                _name_after, after = grab()
+                self.assertNotEqual(diff(after, before), 0)
+                self.assertEqual(diff(after, debug_inner[0][1]), 0)
+                toggle.invoke()
+                root.update()
+
+        self._hidden_run(1280, 720, driver,
+                         ['--training-wear', '--training-walk',
+                          '--training-npc-walk', '--training-npc-attacks'])
 
     def _check_victory_frame(self, frame, base, region, persons, scripts,
                              wear, entries, out):
@@ -4459,7 +4591,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                             from PIL import ImageTk as _ITk
                             pixels = _ITk.getimage(installed).convert('RGB')
                             full_size = pixels.size
-                            _snap = ctx.get('compose_snap')
+                            # the immutable snapshot bound to the
+                            # INSTALLED image, never the live slot
+                            _snap = ctx['snap_by_name'].get(
+                                str(ground.cget('image')))
                             if region is None and _snap is not None:
                                 walker = _sk.get(
                                     'npc_movement', {}).get('ilon')
@@ -4496,7 +4631,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                     'image_region': list(image_region),
                                     'full_size': full_size,
                                     'render_scale': record_fit,
-                                    'snap': ctx.get('compose_snap'),
+                                    'snap': _snap,
                                     'float_world': (None if not pose_key
                                                     or _sk.get(
                                                         'npc_movement', {})
@@ -4516,6 +4651,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         image = ground.cget('image')
                         sk = ui.state.get('skirmish') or {}
                         state = sk.get('state') or {}
+                        # the immutable snapshot bound to the image that is
+                        # installed right now, never the live slot
+                        _stage_snap = (ctx['snap_by_name'].get(str(image))
+                                       if image else None)
                         stages.append({
                             'turn': turn_no + 1,
                             't_ms': round((time.monotonic() - began) * 1000),
@@ -4547,18 +4686,18 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                 if pose_key and (sk or {}).get(
                                     'npc_movement', {})
                                 .get(pose_key[0]) is not None else None),
-                            'snap': None if ctx.get('compose_snap') is None
+                            'snap': None if _stage_snap is None
                             else {
-                                'scale': ctx['compose_snap']['scale'],
-                                'camera': list(ctx['compose_snap']['camera']),
+                                'scale': _stage_snap['scale'],
+                                'camera': list(_stage_snap['camera']),
                                 'player_xy': list(
-                                    ctx['compose_snap']['player_xy']),
+                                    _stage_snap['player_xy']),
                                 'bodies': [
                                     [b['actor'], b['action'],
                                      list(b['world_position']),
                                      list(b['anchor']),
                                      list(b['frame'].size)]
-                                    for b in ctx['compose_snap']['bodies']],
+                                    for b in _stage_snap['bodies']],
                             },
                             'photo_name': str(image) if image else None,
                             'ilon_area': _ilon_area(ctx.get('latest'), view,
@@ -4584,7 +4723,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                 else 140) - 2 * int(probe.cget('borderwidth')) \
                                 - 2 * int(probe.cget('padx'))
             self.assertGreater(probe.winfo_reqwidth(), 140)  # same text, real
-            record['scene'] = (ctx.get('compose_snap') or {}).get('scene')
+            record['scene'] = ((samples[-1]['snap'] or {}).get('scene')
+                               if samples else None)
             record['samples'] = samples
             record['region'] = region
             record['fit'] = record_fit

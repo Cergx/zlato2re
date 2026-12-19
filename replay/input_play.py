@@ -3806,7 +3806,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     'the live readout failed closed: %s' % exc)
         live_companion_order_label.configure(text=text)
 
+    # Bumped by every refresh entry: a nested refresh (an update() inside
+    # this one runs a callback that refreshes for a NEWER state) makes
+    # the outer composition stale - it must never install over it.
+    refresh_generation = 0
+
     def refresh(*, request_focus=True):
+        nonlocal refresh_generation
+        refresh_generation += 1
+        generation = refresh_generation
         if state['done']:
             if root_alive():
                 root.destroy()
@@ -3997,6 +4005,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             else:
                 state['journal_hint_hovered'] = False
                 state['journal_hint_text'] = None
+        if generation != refresh_generation:
+            # a nested refresh already installed a frame for a newer
+            # state; keep its image, holder, rect and status together
+            return
         photo = ImageTk.PhotoImage(img)
         holder['img'] = photo
         holder['frame'] = img
@@ -4006,8 +4018,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         holder['fit_scale'] = fit_scale
         holder['display_size'] = (photo.width(), photo.height())
         label.configure(image=photo)
+        if generation != refresh_generation:
+            return
         root.update_idletasks()
         root.update()
+        if generation != refresh_generation:
+            return
         from viewer_layout import displayed_image_rect
         holder['image_rect'] = displayed_image_rect(
             (max(1, label.winfo_width()), max(1, label.winfo_height())),

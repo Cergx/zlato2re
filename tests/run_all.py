@@ -290,7 +290,7 @@ FLOORS = {
     'test_c415_held_load_repair.py': 1,
     'test_hero_card.py': 15,
     'test_persons_template.py': 3,
-    'test_skirmish_viewer_path.py': 29,  # viewer path + hidden Tk layout/clicks/body
+    'test_skirmish_viewer_path.py': 51,  # viewer path + hidden Tk layout/clicks/body
     'test_participant_body.py': 6,  # static NPC body chain and composition join
     'test_skirmish_ui.py': 18,  # skirmish controller: AP agreement, isolated training
     'test_combat_sim.py': 128,  # +1 LOS gate (2026-12-15); TurnOrderTest: priority f32/modifier arithmetic, save blocks, ties, refusal, start, dead skip; TargetSelectionTurnTest
