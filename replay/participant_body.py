@@ -364,6 +364,60 @@ def resolve_participant_attack(actor, person_id, persons_pak, scripts_pak,
     return body
 
 
+REACTION_ANIM = 'suffer'
+
+
+def reaction_direction(vector, rows):
+    """(row, mirrored) of the shot target's reaction, or None.
+
+    ``vector`` is the frozen TARGET -> SHOOTER one (the opposite of the
+    shot vector, negated once by the caller that records it), folded with
+    the SAME five-row PORT_ONLY model as the attack direction - one
+    direction model, never the stance row, never the heading. A zero
+    vector is refused.
+    """
+    if not vector:
+        return None
+    return attack_direction(vector, rows)
+
+
+def resolve_participant_reaction(actor, person_id, persons_pak,
+                                 scripts_pak, family_counts, vector,
+                                 column, pad_support=False):
+    """One suffer column of the shot target's reaction, or a refusal.
+
+    Only the frame and the support of the ONE bound body are replaced;
+    the walker, heading, cell, depth order, camera and hit test stay
+    untouched. The column is the shot command's own display column, so
+    the reaction reuses its clock and never starts a timer. The support
+    is the .pad anchor of the action when the packaged support is on,
+    mirrored once as W - ax in a mirrored direction.
+    """
+    family = person_script_resource(scripts_pak, person_id).lower()
+    record = _geometry(persons_pak, family, REACTION_ANIM)
+    if record is None:
+        raise ParticipantBodyError(
+            'no .pad action record for %s/%s' % (family, REACTION_ANIM))
+    cols, rows = record[0], record[1]
+    direction = reaction_direction(vector, rows)
+    if direction is None:
+        raise ParticipantBodyError('no reaction direction for this vector')
+    row, mirrored = direction
+    body = resolve_participant_body(
+        actor, person_id, persons_pak, scripts_pak, family_counts,
+        row=row, column=min(max(column, 0), cols - 1), anim=REACTION_ANIM,
+        pad_support=pad_support)
+    if mirrored:
+        from PIL import Image
+        flipped = body.frame.transpose(Image.FLIP_LEFT_RIGHT)
+        anchor = body.anchor
+        if anchor is not None:
+            # Once, here: a PIL flip reflects inside the frame box.
+            anchor = (flipped.width - anchor[0], anchor[1])
+        body = replace(body, frame=flipped, anchor=anchor, mirrored=True)
+    return body
+
+
 def _participant_frame(actor, person_id, persons_pak, family, resolved,
                        shared, anim, row, column, pad_support=False):
     """One published cell of `anim` with its .pad geometry checks."""

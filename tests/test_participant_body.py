@@ -199,6 +199,162 @@ class ParticipantBodyTest(unittest.TestCase):
         self.assertNotIn('ilon', refusals)
 
 
+    def test_reaction_direction_is_the_reversed_attack_model(self):
+        # the vector is target -> shooter (the shot vector negated once at
+        # record time), folded with the SAME five-row model as the attack:
+        # heading is never read. Control route: (-51, 49) -> r3 straight.
+        from participant_body import reaction_direction
+        self.assertEqual(reaction_direction((-51, 49), 5), (3, False))
+        self.assertEqual(reaction_direction((51, -49), 5), (1, True))
+        self.assertIsNone(reaction_direction((0, 0), 5))
+        self.assertIsNone(reaction_direction(None, 5))
+
+    def test_reaction_body_is_the_target_suffer_with_pad_support(self):
+        from participant_body import resolve_participant_reaction
+        child = self.by_name['L0.P357_Evil_Ghost']
+        body = resolve_participant_reaction(
+            'ilon', child.name, self.persons, self.scripts, self.counts,
+            (-51, 49), 5, pad_support=True)
+        self.assertEqual(body.anim, 'suffer')
+        self.assertEqual((body.row, body.column), (3, 5))
+        self.assertEqual((body.cols, body.rows), (12, 5))
+        self.assertEqual(body.frame.size, (75, 97))
+        self.assertEqual(body.anchor, (38, 83))
+        self.assertEqual(body.duration_ms, 85)
+        self.assertFalse(body.mirrored)
+        # the mirror is applied once: W - ax of the frame's own width
+        mirrored = resolve_participant_reaction(
+            'ilon', child.name, self.persons, self.scripts, self.counts,
+            (51, -49), 5, pad_support=True)
+        self.assertEqual((mirrored.row, mirrored.mirrored), (1, True))
+        self.assertEqual(mirrored.anchor, (75 - 38, 83))
+        # a zero vector refuses instead of guessing a direction
+        with self.assertRaises(ParticipantBodyError):
+            resolve_participant_reaction(
+                'ilon', child.name, self.persons, self.scripts,
+                self.counts, (0, 0), 5, pad_support=True)
+
+    def _raw_person_cell(self, family, anim, row, column):
+        """One cell cut from the raw CSX by the .pad grid, independently."""
+        back = chr(92)
+        member = (back.join(['persons', family, 'animation',
+                             anim + '.csx']))
+        from csx import decode
+        sheet = decode(self.persons.read(member))
+        cols, rows, w, h, _dur = sr.pad_record(self.persons, family, anim)
+        cell_w, cell_h = sheet.width // cols, sheet.height // rows
+        x0, y0 = column * cell_w, row * cell_h
+        out = np.zeros((cell_h, cell_w, 4), dtype=np.uint8)
+        for yy in range(cell_h):
+            for xx in range(cell_w):
+                value = sheet.pixels[(y0 + yy) * sheet.width + x0 + xx]
+                if value < 0:
+                    continue
+                out[yy, xx] = sheet.rgba(x0 + xx, y0 + yy)
+        return out
+
+    def test_reaction_sheet_numbers_are_independent(self):
+        # The fixed acceptance numbers of the suffer row, r3, at support
+        # (706, 436): the opaque table, 12 distinct frames with a minimum
+        # pairwise gap, and how much of the ordinary stance stays open
+        # under each column. c0 repeats the stance's silhouette exactly
+        # while its RGBA differs - under c0 the stance cannot be told
+        # apart, and that exception is stated, not hidden.
+        from PIL import Image
+        family = 'l0.m14_ghost_guard'
+        support, size = (706, 436), (629, 472)
+
+        def fitted(cell, ax, ay):
+            canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
+            x0, y0 = support[0] - ax, support[1] - ay
+            canvas[y0:y0 + cell.shape[0], x0:x0 + cell.shape[1]] = cell
+            return np.asarray(Image.fromarray(canvas, 'RGBA').resize(
+                size, Image.NEAREST))
+
+        frames = [fitted(self._raw_person_cell(family, 'suffer', 3, c),
+                         38, 83) for c in range(12)]
+        self.assertEqual([int((f[..., 3] > 0).sum()) for f in frames],
+                         [553, 578, 572, 577, 585, 577, 578, 557, 549,
+                          541, 542, 549])
+        self.assertEqual(len({f.tobytes() for f in frames}), 12)
+        gaps = [int(((frames[a] != frames[b]).any(axis=2)).sum())
+                for a in range(12) for b in range(a + 1, 12)]
+        self.assertEqual(min(gaps), 466)
+        stay = fitted(self._raw_person_cell(family, 'tb_stay', 3, 0),
+                      36, 80)
+        stay_alpha = stay[..., 3] > 0
+        self.assertEqual(
+            [int((stay_alpha & ~(f[..., 3] > 0)).sum()) for f in frames],
+            [0, 94, 151, 159, 136, 121, 97, 83, 60, 69, 70, 37])
+        # the c0 exception, measured
+        self.assertTrue(((frames[0][..., 3] > 0) == stay_alpha).all())
+        self.assertEqual(int((frames[0] != stay).any(axis=2).sum()), 339)
+
+    def test_bodies_substitute_the_reaction_for_the_target_only(self):
+        from input_play import skirmish_participant_bodies
+        sk = {'state': {'positions': {'hero': (69, 86), 'zem': (70, 81),
+                                      'ilon': (73, 81)}}}
+
+        class Walker(object):
+            cell = (73, 81)
+            float_world = (882.0, 730.0)
+            moving = False
+            stopped = 'in-range'
+        sk['npc_movement'] = {'ilon': Walker()}
+        saved = {'saved_children': self.children,
+                 'hero_attack': {'reaction_target': 'ilon',
+                                 'reaction_vector': (-51, 49), 'column': 5}}
+        bodies, refusals = skirmish_participant_bodies(
+            saved, sk, self.persons, self.scripts, pad_support=True)
+        self.assertEqual(refusals, {})
+        self.assertEqual(bodies['ilon']['action'], 'suffer')
+        self.assertEqual((bodies['ilon']['row'], bodies['ilon']['column']),
+                         (3, 5))
+        # exactly one participant, at its own executed point
+        self.assertEqual(bodies['ilon']['world_position'], (882.0, 730.0))
+        self.assertEqual(bodies['zem']['action'], 'tb_stay')
+        # no record, no reaction: the ordinary stance stays
+        bodies, _refusals = skirmish_participant_bodies(
+            {'saved_children': self.children}, sk, self.persons,
+            self.scripts, pad_support=True)
+        self.assertEqual(bodies['ilon']['action'], 'tb_stay')
+
+    def test_a_cached_reaction_refusal_retries_on_the_next_column(self):
+        from unittest import mock
+        from input_play import skirmish_participant_bodies
+        import participant_body
+        sk = {'state': {'positions': {'hero': (69, 86), 'ilon': (73, 81)}}}
+        saved = {'saved_children': self.children,
+                 'hero_attack': {'reaction_target': 'ilon',
+                                 'reaction_vector': (-51, 49), 'column': 0}}
+        real = participant_body.resolve_participant_reaction
+        calls = []
+
+        def flaky(*a, **k):
+            calls.append(a[5])
+            if len(calls) == 1:
+                raise ParticipantBodyError('transient read error')
+            return real(*a, **k)
+
+        with mock.patch.object(participant_body,
+                               'resolve_participant_reaction', flaky):
+            bodies, refusals = skirmish_participant_bodies(
+                saved, sk, self.persons, self.scripts, pad_support=True)
+            self.assertEqual(bodies['ilon']['action'], 'tb_stay')
+            self.assertIn('transient read error',
+                          bodies['ilon']['walk_reason'])
+            # the same column is a cached refusal, not a re-read
+            skirmish_participant_bodies(saved, sk, self.persons,
+                                        self.scripts, pad_support=True)
+            self.assertEqual(len(calls), 1)
+            # the next column retries and succeeds: no poisoned cache
+            saved['hero_attack']['column'] = 1
+            bodies, refusals = skirmish_participant_bodies(
+                saved, sk, self.persons, self.scripts, pad_support=True)
+            self.assertEqual(refusals, {})
+            self.assertEqual(bodies['ilon']['action'], 'suffer')
+            self.assertEqual(len(calls), 2)
+
     def test_the_body_follows_the_executed_sub_cell_position(self):
         from input_play import skirmish_participant_bodies
         from ground_movement import ParticipantWalker

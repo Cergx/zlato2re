@@ -373,7 +373,8 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
     bodies = [{'_sprite': body['frame'], '_pixel_space': True,
                'x': int(round(body['world_position'][0])),
                'y': int(round(body['world_position'][1])),
-               '_anchor': tuple(body['anchor'])}
+               '_anchor': tuple(body['anchor']),
+               'action': body.get('action'), 'actor': body.get('actor')}
               for body in participant_bodies]
     world = compose(scene, movement.controlled, sprite, scale=1,
                     extra_persons=bodies, player_anchor=player_anchor)
@@ -1068,6 +1069,36 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak,
             else:
                 body = attack_body
                 anim = attack_body.anim
+        # The shot target's reaction: the SAME command's clock and column,
+        # one linked participant, its frame and support only. The vector is
+        # the frozen target->shooter one of the executed attempt; the
+        # standing/walk body is never loaded for a miss (there is no
+        # record to read).
+        counter = saved.get('hero_attack') or {}
+        if (counter.get('reaction_target') == actor
+                and counter.get('reaction_vector') is not None):
+            key = (actor, person_id, participant_body.REACTION_ANIM,
+                   tuple(counter['reaction_vector']),
+                   counter.get('column') or 0, actor_pad)
+            if key not in cache['bodies']:
+                try:
+                    reaction_body = \
+                        participant_body.resolve_participant_reaction(
+                            actor, person_id, persons_pak, scripts_pak,
+                            cache['counts'], counter['reaction_vector'],
+                            counter.get('column') or 0,
+                            pad_support=actor_pad)
+                    cache['bodies'][key] = (reaction_body, None)
+                except ParticipantBodyError as exc:
+                    # cached per column only: the next column retries once,
+                    # so a transient read error never poisons the command
+                    cache['bodies'][key] = (None, str(exc))
+            reaction_body, reason = cache['bodies'][key]
+            if reaction_body is None:
+                walk_reason = walk_reason or reason
+            else:
+                body = reaction_body
+                anim = reaction_body.anim
         bodies[actor] = {
             'actor': actor,
             'frame': body.frame,

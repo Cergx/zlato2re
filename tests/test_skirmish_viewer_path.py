@@ -753,8 +753,8 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                                   else tuple(player_anchor)),
                 'viewport': None if viewport_offset is None
                 else tuple(viewport_offset),
-                'bodies': [{'action': None,
-                            'actor': None,
+                'bodies': [{'action': b.get('action'),
+                            'actor': b.get('actor'),
                             'world_position': (b['x'], b['y']),
                             'anchor': tuple(b['_anchor']),
                             'frame': b['_sprite'].copy()}
@@ -2243,12 +2243,16 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         entries = list(training_wear.TRAINED_WORN)
         out = self.ARTIFACTS / 'hero-counterattack'
         out.mkdir(parents=True, exist_ok=True)
-        for stale in out.iterdir():
-            if stale.is_file():
-                stale.unlink()
+        # the directory is never cleared: only this test's own outputs are
+        # overwritten by name, and the previous manifest is kept aside for
+        # comparison before the new one replaces it
+        if (out / 'manifest.json').exists():
+            (out / 'manifest-previous.json').write_bytes(
+                (out / 'manifest.json').read_bytes())
         import input_play as _ip
         base = _ip._lightmap_base(data['frames'][0]['scene'])
         region = self._attack_region(data['frames'], wear, entries)
+        self._last_region = region
         manifest = []
         controls = {}
         for frame in data['frames']:
@@ -2263,6 +2267,17 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertIsNone(entry['attack'])
             entry['column'] = None
             self._check_miss_frame(entry)
+            entry['ilon'] = self._check_ilon_region(entry, base)
+        # the fourth attack: the refusal, Ilon in his stance
+        refused_entry = data['refused'][0]['entry']
+        refused_entry['column'] = None
+        refused_entry['attempt'] = 4
+        refused_ilon = self._check_ilon_region(refused_entry, base)
+        refused_body = [b for b in refused_entry['bodies']
+                        if tuple(round(v) for v in b['world_position'])
+                        == (882, 730)]
+        self.assertEqual(len(refused_body), 1)
+        self.assertEqual(refused_body[0]['action'], 'tb_stay')
         # the fixed region never crosses the window it lives in
         window = data['frames'][0]['window']
         self.assertTrue(window[0] <= region[0] and region[2] <= window[2]
@@ -2273,7 +2288,9 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             'attempts': [{key: value for key, value in a.items()
                           if key != 'events'} for a in attempts],
             'events': [a['events'] for a in attempts],
-            'refused': data['refused'],
+            'refused': [{'label': r['label']} for r in data['refused']],
+            'refused_ilon': refused_ilon,
+            'returns_ilon': [entry['ilon'] for entry in data['returns']],
             'frames': manifest,
             'controls_min': {key: min(values)
                              for key, values in controls.items()},
@@ -2328,9 +2345,9 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     for _ in range(5):
                         pump(lambda: True, 0.02, advance=7)
                         self.assertIsNone(ui.state.get('hero_attack'))
-                    data['refused'].append(
-                        {'label': self._atomic_frame(ctx, ground,
-                                                    ui)['label']})
+                    entry = self._atomic_frame(ctx, ground, ui)
+                    data['refused'].append({'label': entry['label'],
+                                            'entry': entry})
                     break
                 self.assertIsNotNone(record, number)
                 started = record['started']
@@ -2479,6 +2496,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                      if ui.label is not None else None,
             'detail': ui.state.get('training_wear_detail'),
             'training': ui.training(),
+            'sprite': snap.get('sprite'),
+            'player_anchor': snap.get('player_anchor'),
             'pose': (None if turn.get('pose') is None
                      else dict(turn['pose'])),
             'due': turn.get('due'),
@@ -2954,6 +2973,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                        frame['size'])
         opaque = int((fitted[..., 3] > 0).sum())
         self.assertEqual(opaque, self.ATTACK_OPAQUE[column], column)
+        # -- Ilon in his own fixed region -----------------------------
+        ilon = self._check_ilon_region(frame, base, cells, ax, ay)
         # coverage: every drawn pixel of the true candidate is inside the
         # fixed region
         ys, xs = np.nonzero(fitted[..., 3])
@@ -3021,8 +3042,159 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             'compared': int(actual.shape[0] * actual.shape[1]),
             'diff_orders': diffs,
             'controls': controls,
+            'ilon': ilon,
             'actual': actual, 'expected': np.asarray(expected[0][1])[..., :3],
         }
+
+    REGION_ILON = (400, 202, 460, 284)
+
+    def _check_ilon_region(self, frame, base, hero_cells=None, hero_ax=None,
+                           hero_ay=None):
+        """Ilon's own fixed-region check, independent of his product body.
+
+        The cell is cut by the test's own CSX decoder and PAD read, the
+        direction is folded from the reversed shot vector by the test's own
+        five-row formula, and the whole region must match exactly - the
+        hero's independently assembled cell is drawn too, so his overhang
+        is never ignored.
+        """
+        import math
+        import numpy as np
+        from PIL import Image
+        from combat_sim import AI_ACTOR_PERSON_LABELS
+        from participant_body import person_script_resource
+        from person_labels import load_person_labels
+        from save_reader import load_hero_tail, load_world
+        from scene_render import _appearance_paks
+        _scripts, persons = _appearance_paks()
+        with open(str(RL5_SAVE), 'rb') as handle:
+            world = load_world(handle.read())[1]
+        labels = load_person_labels()
+        person_id = [c.name for c in load_hero_tail(world).children
+                     if labels.get(c.name_id)
+                     == AI_ACTOR_PERSON_LABELS['ilon']][0]
+        family = person_script_resource(_scripts, person_id).lower()
+        self.assertEqual(family, 'l0.m14_ghost_guard')
+        stay = _pad_record_independent(persons, family, 'tb_stay')
+        suffer = _pad_record_independent(persons, family, 'suffer')
+        self.assertEqual(suffer[:4], (12, 5, 75, 97))
+        self.assertEqual(suffer[4:], (38, 83))
+        ilon_world = (882, 730)
+        region = self.REGION_ILON
+        window, size = frame['window'], frame['size']
+        actual = frame['image'][region[1] - window[1]:region[3] - window[1],
+                                region[0] - window[0]:region[2] - window[0],
+                                :3]
+        column = frame['column']
+        hit = column is not None and frame['attempt'] == 3
+        # exactly one participant at his point, and the right body
+        bodies = [b for b in frame['bodies']
+                  if tuple(round(v) for v in b['world_position'])
+                  == ilon_world]
+        self.assertEqual(len(bodies), 1)
+        self.assertEqual(bodies[0]['action'],
+                         'suffer' if hit else 'tb_stay', bodies[0])
+        if hit:
+            vx, vy = frame['attack']['vector']
+            dx, dy = -vx, -vy
+            k = int(round(math.atan2(-dx, -dy) * 8 / (2 * math.pi))) % 8
+            row, mirrored = min(k, 8 - k), k > 4
+            self.assertEqual((row, mirrored), (3, False))
+            ax, ay = suffer[4], suffer[5]
+            cell = _sheet_cell(persons, family, 'suffer', row, column,
+                               suffer)
+        else:
+            ax, ay = stay[4], stay[5]
+            cell = _sheet_cell(persons, family, 'tb_stay', 3, 0, stay)
+        # the frame bounds on the ACTUAL installed size are inside the
+        # fixed region
+        sx, sy = size[0] / 1024.0, size[1] / 768.0
+        x0 = ilon_world[0] - frame['camera'][0] - ax
+        y0 = ilon_world[1] - frame['camera'][1] - ay
+        self.assertGreaterEqual(int(math.floor(x0 * sx)), region[0])
+        self.assertGreaterEqual(int(math.floor(y0 * sy)), region[1])
+        self.assertLessEqual(int(math.ceil((x0 + cell.width) * sx)),
+                             region[2])
+        self.assertLessEqual(int(math.ceil((y0 + cell.height) * sy)),
+                             region[3])
+        snap = {'bodies': frame['bodies'], 'sprite': frame['sprite'],
+                'player_anchor': frame['player_anchor'],
+                'camera': frame['camera'], 'player_xy': frame['player']}
+        override = None
+        if hero_cells is not None:
+            painted, (ox, oy) = self._paint(hero_cells,
+                                           self.REACTION_ORDERS[0])
+            hero_base_x = [x for kind, _c, x, _y in hero_cells
+                           if kind == 'base'][0]
+            hero_base_y = [y for kind, _c, _x, y in hero_cells
+                           if kind == 'base'][0]
+            override = (tuple(frame['player']),
+                        Image.fromarray(painted, 'RGBA'),
+                        (hero_ax - ox + hero_base_x,
+                         hero_ay - oy + hero_base_y))
+
+        def count(cell_alt, anchor_alt, under=None):
+            image = _expected_region(
+                base, snap, region, ilon_world, cell_alt, anchor_alt,
+                skip_actor=ilon_world, player_override=override,
+                under=under, installed=size)
+            return int((actual != np.asarray(image)[..., :3])
+                       .any(axis=2).sum())
+
+        errors = count(cell, (ax, ay))
+        self.assertEqual(errors, 0, (frame['attempt'], column))
+        controls = {}
+        if hit:
+            stance_cell = _sheet_cell(persons, family, 'tb_stay', 3, 0,
+                                      stay)
+            stance_anchor = (stay[4], stay[5])
+            controls['stance'] = count(stance_cell, stance_anchor)
+            controls['wrong_support'] = count(cell, stance_anchor)
+            controls['next_column'] = min(
+                count(_sheet_cell(persons, family, 'suffer', row, other,
+                                  suffer), (ax, ay))
+                for other in range(12) if other != column)
+            controls['double_body'] = count(
+                cell, (ax, ay),
+                under=(ilon_world, stance_cell, stance_anchor))
+            if column == 0:
+                # the stated exception: c0 repeats the stance's silhouette,
+                # so the stance left under it is completely hidden and the
+                # double body is invisible by construction - reported as 0,
+                # never given a made-up gap (the stance-alone value is the
+                # measured one, kept in the manifest, not asserted to 0)
+                self.assertEqual(controls['double_body'], 0)
+                self.assertLess(controls['stance'],
+                                min(controls['next_column'],
+                                    controls['wrong_support']))
+            else:
+                self.assertGreater(controls['double_body'], 0)
+                self.assertGreater(controls['stance'], 0)
+            self.assertGreater(controls['wrong_support'], 0)
+            self.assertGreater(controls['next_column'], 0)
+        # the hero's own region really holds part of Ilon: counted from
+        # the snapshot body, never ignored
+        hero_region = self._last_region
+        canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
+        body = bodies[0]
+        bf = np.asarray(body['frame'].convert('RGBA'))
+        bx = int(round(body['world_position'][0] - frame['camera'][0]
+                       - body['anchor'][0]))
+        by = int(round(body['world_position'][1] - frame['camera'][1]
+                       - body['anchor'][1]))
+        canvas[by:by + bf.shape[0], bx:bx + bf.shape[1]] = bf
+        fitted = np.asarray(Image.fromarray(canvas, 'RGBA').resize(
+            size, Image.NEAREST))
+        overlap = (fitted[..., 3] > 0)[hero_region[1]:hero_region[3],
+                                      hero_region[0]:hero_region[2]]
+        hero_pixels = int(overlap.sum())
+        self.assertGreaterEqual(hero_pixels, 43)
+        self.assertLessEqual(hero_pixels, 61)
+        return {'errors': errors, 'controls': controls,
+                'opaque': int((np.asarray(cell)[..., 3] > 0).sum()),
+                'hero_region_pixels': hero_pixels,
+                'cell_sha256': __import__('hashlib').sha256(
+                    np.asarray(cell).tobytes()).hexdigest()}
 
     def _wide_region(self, frames, wear, entries):
         """One fixed PhotoImage rectangle covering the stance and both

@@ -517,11 +517,23 @@ class SkirmishUI:
         if life is not None:
             line += ' | Ilon LIFE %s' % life
         self.state['npc_attack_line'] = line
-        self.state['hero_attack'] = {
+        record = {
             'started': int(time.monotonic() * 1000),
             'column': 0, 'row': row, 'mirrored': mirrored,
             'vector': vector, 'events': [dict(ev) for ev in attempt],
             'line': line}
+        # The target's reaction is frozen HERE, at the attempt start, and
+        # only for a real positive-damage hit on a living target: a miss, a
+        # zero hit, a refusal, an empty answer, a death or a turn handover
+        # (excluded above) never create one. No roll, target choice or
+        # RNG is touched again: this is the already executed event.
+        target = event.get('tgt')
+        if (event.get('hit') and (event.get('dmg') or 0) > 0
+                and target and st['alive'].get(target)):
+            record['reaction_target'] = target
+            # target -> shooter: the opposite of the shot vector
+            record['reaction_vector'] = (-vector[0], -vector[1])
+        self.state['hero_attack'] = record
         # c0 is shown at publication: the action's own refresh ran before
         # this record existed, so the first column needs its own repaint.
         self._refresh()

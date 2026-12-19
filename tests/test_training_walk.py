@@ -1062,6 +1062,94 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual(results[2]['line'], 'Hero -> Ilon: hit 20 (AP 2) '
                                             '| Ilon LIFE 79')
 
+    def test_hero_attacks_freeze_the_target_reaction_once(self):
+        # The reaction is created only from the executed positive-damage
+        # hit on the living target, frozen at the attempt start with the
+        # reversed vector (target -> shooter); a miss, the refusal and a
+        # repeated refresh never create or replace it, and Ilon's own six
+        # attacks during the turn never create a hero-attack reaction.
+        from unittest import mock
+        ui, sk = self._attack_route()
+        clock = [int(time.monotonic() * 1000)]
+        with mock.patch.object(time, 'monotonic', lambda: clock[0] / 1000.0):
+            for n in range(4):
+                clock[0] += 1020
+                ui.hero_attack_tick(clock[0])
+                ui._attack()
+                record = ui.state.get('hero_attack')
+                if n == 2:
+                    self.assertIsNotNone(record, n)
+                    self.assertEqual(record['reaction_target'], 'ilon')
+                    self.assertEqual(tuple(record['reaction_vector']),
+                                     (-51, 49))
+                    # a repeated refresh keeps the same record
+                    ui.hero_attack_tick(record['started'] + 10)
+                    self.assertIs(ui.state['hero_attack'], record)
+                    self.assertEqual(record['reaction_target'], 'ilon')
+                else:
+                    self.assertIsNone((record or {}).get('reaction_target'),
+                                      n)
+        # Ilon's own attacks are the hero's reaction (the existing record),
+        # never a hero-attack reaction
+        ui, sk = self._attack_route_before_turn()
+        turn = ui.state['npc_turn']
+        attacks = 0
+        for d in range(0, 8000):
+            ui.npc_turn_tick(5000 + d)
+            if ui.state.get('hero_attack') is not None:
+                attacks += 1
+            if ui.state.get('npc_turn') is not turn:
+                break
+        self.assertEqual(attacks, 0)
+        # Ilon's own step_attack packets happened and created nothing
+        self.assertTrue(any(e.get('src') == 'ilon' and 'hit' in e
+                            for e in turn['events']))
+
+    def test_off_and_discard_drop_the_reaction_without_revival(self):
+        # OFF during the third attempt clears the record on the next tick,
+        # ON again never brings the old frame back, and a save change
+        # (discard) clears it immediately: no stale reaction survives its
+        # command.
+        from unittest import mock
+        ui, sk = self._attack_route()
+        clock = [int(time.monotonic() * 1000)]
+        with mock.patch.object(time, 'monotonic',
+                               lambda: clock[0] / 1000.0):
+            for _n in range(3):
+                clock[0] += 1020
+                ui.hero_attack_tick(clock[0])
+                ui._attack()
+            record = ui.state['hero_attack']
+            self.assertEqual(record['reaction_target'], 'ilon')
+            ui.state['training_hero_attacks'] = False
+            ui.hero_attack_tick(clock[0] + 10)
+            self.assertIsNone(ui.state['hero_attack'])
+            ui.state['training_hero_attacks'] = True
+            ui.hero_attack_tick(clock[0] + 20)
+            self.assertIsNone(ui.state['hero_attack'])
+        # a save change drops an ACTIVE reaction immediately
+        ui, sk = self._attack_route()
+        clock = [int(time.monotonic() * 1000)]
+        with mock.patch.object(time, 'monotonic',
+                               lambda: clock[0] / 1000.0):
+            for _n in range(3):
+                clock[0] += 1020
+                ui.hero_attack_tick(clock[0])
+                ui._attack()
+            self.assertIsNotNone(ui.state['hero_attack'])
+            ui.discard('Save loaded: training discarded')
+            self.assertIsNone(ui.state['hero_attack'])
+            self.assertFalse(ui.training())
+
+    def _attack_route_before_turn(self):
+        """The walk and End turn without stepping the turn."""
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = True
+        ui.state['training_hero_reactions'] = True
+        ui.state['training_hero_attacks'] = True
+        ui.state['skirmish_report_label'] = _Label()
+        return ui, sk
+
     def test_hero_attack_presentation_boundaries(self):
         # 0/84/85/934/935/1019/1020 of the one command's monotonic clock,
         # every column, a repeated tick and a big jump: the column is a
