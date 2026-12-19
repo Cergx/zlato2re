@@ -64,7 +64,7 @@
    {"packet": "miss", "turn": 2, "dmg": 0, "after": "Ilon AP 20->12, hero LIFE 35", "reaction": null},
    {"packet": "miss", "turn": 2, "dmg": 0, "after": "Ilon AP 12->4, hero LIFE 35", "reaction": null},
    {"packet": "hit 24", "turn": 3, "dmg": 24, "after": "Ilon AP 20->12, hero LIFE 35->11", "reaction": "suffer"},
-   {"packet": "Hero DOWN", "turn": 3, "dmg": 11, "after": "Ilon AP 12->4, hero LIFE 0", "reaction": "die"}
+   {"packet": "Hero DOWN (death=hero, no src/tgt)", "turn": 3, "dmg": 22, "after": "Ilon AP 12->4", "life_loss": "11->0", "reaction": "die"}
   ],
   "rules": [
    "decision, approach and end-turn are not strikes and start no reaction",
@@ -90,10 +90,11 @@
   "hold_ms": 800,
   "columns": 12,
   "interval_hypotheses_ms": {"78": 936, "85": 1020},
-  "fits_after_the_result": false,
-  "why_the_split_fits": "5 columns in the decision window (0..340 ms), the rest from the result (+0..510 ms); the fifth interval is the measured shortened 60 ms",
-  "skipped_ticks": "frame = elapsed // interval; missed columns are dropped, never replayed, the next window is never fast-forwarded, the result is never predicted",
-  "last_column": "only truncated at the 800 ms restore; a full display needs an explicit hold decision",
+  "native_tempo": "78/85 from HAD are NOT claimed as a native tempo",
+  "reaction_start": "only at the publication of the result packet: the first part of Ilon's strike belongs to Ilon's own preparation, the hero does not react before the result",
+  "column_rule": "for 0 <= elapsed < 800: column = (elapsed * 12) // 800, integer ms; at +733 still c10, +734..799 c11, at +800 the reaction is removed",
+  "skipped_ticks": "the current column is chosen by elapsed time; missed columns are never replayed, the next window is never fast-forwarded, the result is never predicted",
+  "last_column": "all 12 columns fit: c11 spans +734..799 ms, so no truncation is needed",
   "restore": "the stand is restored unconditionally at 800 ms",
   "separate_inputs": ["direction selection", "measured anchor placement", "the logical event from the packet"]
  },
