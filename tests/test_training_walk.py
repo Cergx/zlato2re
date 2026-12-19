@@ -7,6 +7,7 @@ sequence both paths must produce identical positions, AP, remainder and
 heading, tick for tick. No Tk window is opened here.
 """
 import sys
+import time
 import unittest
 from pathlib import Path
 
@@ -856,6 +857,8 @@ class TrainingWalkTest(unittest.TestCase):
     def _plain_state(self, ui):
         snapshot = self._plain(ui.state)
         snapshot.pop('training_hero_reactions', None)
+        snapshot.pop('training_hero_attacks', None)
+        snapshot.pop('hero_attack', None)
         turn = snapshot.get('npc_turn')
         if isinstance(turn, dict):
             turn.pop('hero_reaction', None)
@@ -920,6 +923,296 @@ class TrainingWalkTest(unittest.TestCase):
                 break
         else:
             self.fail('no second reaction')
+
+    def _attack_route(self):
+        """The reference route: walk, one End turn, then control is back.
+
+        Training ON -> (69, 86) -> one End turn, the NPC turn stepped from
+        5000 in 10 ms increments until it returns the hero, exactly as the
+        reference procedure. Nothing is substituted: no LIFE, RNG or
+        equipment override.
+        """
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = True
+        ui.state['training_hero_reactions'] = True
+        ui.state['training_hero_attacks'] = True
+        ui.state['skirmish_report_label'] = _Label()
+        turn = ui.state['npc_turn']
+        for d in range(0, 8000):
+            ui.npc_turn_tick(5000 + d)
+            if ui.state.get('npc_turn') is not turn:
+                break
+        return ui, sk
+
+    def _attack_four(self, ui, sk, advance=None):
+        """Four Attacks, one spy record of the single skirmish_action call.
+
+        ``advance`` moves the caller's controlled clock past the active
+        presentation between two attacks - the presentation locks a new
+        order while it is shown, so the clock, not the test, releases it.
+        """
+        import combat_sim
+        real = combat_sim.skirmish_action
+        calls = []
+
+        def spy(s):
+            out = real(s)
+            calls.append(out)
+            return out
+
+        before = {'ammo': [list(e) for e in sk['state']['ammo']['hero']],
+                  'pools': {k: list(v) for k, v in
+                            sk['state']['pools'].items()},
+                  'life': dict(sk['state']['life']),
+                  'round': sk.get('round'), 'current': sk.get('current'),
+                  'rng': sk['rng'].getstate(),
+                  'arm_rng': sk['arm_rng'].getstate()}
+        combat_sim.skirmish_action = spy
+        results = []
+        try:
+            for _n in range(4):
+                if advance is not None:
+                    advance(ui)
+                ui._attack()
+                st = sk['state']
+                results.append({
+                    'events': calls[-1] if calls else None,
+                    'calls': len(calls),
+                    'life': dict(st['life']),
+                    'pools': {k: list(v) for k, v in st['pools'].items()},
+                    'ammo': {k: [list(e) for e in v]
+                             for k, v in st['ammo'].items()},
+                    'round': sk.get('round'), 'current': sk.get('current'),
+                    'rng': sk['rng'].getstate(),
+                    'arm_rng': sk['arm_rng'].getstate(),
+                    'attack': (None if ui.state.get('hero_attack') is None
+                               else dict(ui.state['hero_attack'])),
+                    'line': ui.state.get('npc_attack_line'),
+                    'label': self.label.text,
+                    'saved_cast': ui.state.get('saved_cast')})
+        finally:
+            combat_sim.skirmish_action = real
+        return before, results
+
+    def test_hero_attacks_show_the_executed_attempt(self):
+        # The reference route of the counter-attack presentation: the
+        # numbers are the route's own (round 2, hero LIFE 35 EP 50 AP 38,
+        # ammo 729, Ilon 99), each Attack is ONE skirmish_action call and
+        # its result is presented as the ss_attack row of the frozen
+        # hero->Ilon direction (51, -49): five-row model k=7, r1 mirrored,
+        # support W-ax = 69-40 = 29.
+        from unittest import mock
+        ui, sk = self._attack_route()
+        st = sk['state']
+        self.assertEqual(sk.get('round'), 2)
+        self.assertEqual(sk.get('current'), 'hero')
+        self.assertEqual(st['life']['hero'], 35)
+        self.assertEqual(st['pools']['hero'], [50, 38])
+        self.assertEqual(st['life']['ilon'], 99)
+        self.assertEqual(sum(left for _uid, left in st['ammo']['hero']), 729)
+        clock = [int(time.monotonic() * 1000)]
+
+        def advance(ui):
+            # the presentation locks a new order while it is shown: the
+            # clock (and its tick), never the test, releases it
+            clock[0] += 1020
+            ui.hero_attack_tick(clock[0])
+            ui.hero_attack_tick(clock[0])
+
+        with mock.patch.object(time, 'monotonic',
+                               lambda: clock[0] / 1000.0):
+            before, results = self._attack_four(ui, sk, advance)
+        # one call per accepted button, never a deferred or repeated debit
+        self.assertEqual([r['calls'] for r in results], [1, 2, 3, 4])
+        self.assertEqual([r['pools']['hero'][1] for r in results],
+                         [26, 14, 2, 2])
+        self.assertEqual([sum(left for _uid, left in r['ammo']['hero'])
+                          for r in results], [728, 727, 726, 726])
+        self.assertEqual([r['life']['ilon'] for r in results],
+                         [99, 99, 79, 79])
+        self.assertEqual([(r['events'][0]['hit'],
+                           r['events'][0]['dmg']) for r in results],
+                         [(False, 0), (False, 0), (True, 20), (False, 0)])
+        # every stack, not only the total: only the first stack spends
+        first = before['ammo']
+        for index, r in enumerate(results[:3]):
+            expected = [[uid, left - (1 if n == 0 else 0)]
+                        for n, (uid, left) in enumerate(first)]
+            self.assertEqual(r['ammo']['hero'], expected, index)
+            first = expected
+        self.assertEqual(results[3]['ammo']['hero'], first)
+        # the refused fourth: no presentation, no spend, the hero's turn
+        self.assertEqual(results[3]['events'][0].get('refused'), 'no-ap')
+        self.assertIsNone(results[3]['attack'])
+        self.assertEqual(results[3]['current'], 'hero')
+        self.assertIn('no-ap', results[3]['label'])
+        # the three executed attempts each present, frozen direction
+        for r in results[:3]:
+            self.assertIsNotNone(r['attack'], r['label'])
+            self.assertEqual(r['attack']['vector'], (51, -49))
+            self.assertEqual((r['attack']['row'], r['attack']['mirrored']),
+                             (1, True))
+            self.assertEqual(r['attack']['column'], 0)
+            self.assertEqual(r['attack']['line'].split(' (')[0],
+                             'Hero -> Ilon: %s' % ('hit 20' if r['events'][0]
+                                                   ['hit'] else 'miss'))
+        # the model and the pools agree from the start of the show
+        self.assertEqual(results[0]['saved_cast'][0], (35, 50, 26))
+        self.assertEqual(results[2]['saved_cast'][0], (35, 50, 2))
+        self.assertEqual(results[2]['line'], 'Hero -> Ilon: hit 20 (AP 2) '
+                                            '| Ilon LIFE 79')
+
+    def test_hero_attack_presentation_boundaries(self):
+        # 0/84/85/934/935/1019/1020 of the one command's monotonic clock,
+        # every column, a repeated tick and a big jump: the column is a
+        # pure function of the elapsed time, never of the number of ticks.
+        from unittest import mock
+        ui, sk = self._attack_route()
+        clock = [int(time.monotonic() * 1000)]
+        with mock.patch.object(time, 'monotonic',
+                               lambda: clock[0] / 1000.0):
+            ui._attack()
+            record = ui.state['hero_attack']
+            started = record['started']
+            cases = {0: 0, 84: 0, 85: 1, 934: 10, 935: 11, 1019: 11}
+            for elapsed, column in cases.items():
+                ui.hero_attack_tick(started + elapsed)
+                self.assertEqual(ui.state['hero_attack']['column'], column,
+                                 elapsed)
+                # a repeated reading changes nothing
+                self.assertFalse(ui.hero_attack_tick(started + elapsed))
+            for column in range(12):
+                ui.hero_attack_tick(started + column * 85)
+                self.assertEqual(ui.state['hero_attack']['column'], column)
+            # a big jump lands on its column, no scrolling in between
+            ui.hero_attack_tick(started + 700)
+            self.assertEqual(ui.state['hero_attack']['column'], 8)
+            ui.hero_attack_tick(started + 1019)
+            self.assertEqual(ui.state['hero_attack']['column'], 11)
+            ui.hero_attack_tick(started + 1020)
+            self.assertIsNone(ui.state['hero_attack'])
+            # a late tick after the end is safe
+            self.assertFalse(ui.hero_attack_tick(started + 5000))
+
+    def test_hero_attacks_lock_commands_while_presenting(self):
+        # While the presentation is active, a repeated Attack, End turn
+        # and a map click execute no new order; OFF drops the record.
+        from unittest import mock
+        ui, sk = self._attack_route()
+        clock = [int(time.monotonic() * 1000)]
+        with mock.patch.object(time, 'monotonic',
+                               lambda: clock[0] / 1000.0):
+            ui._attack()
+            ap = sk['state']['pools']['hero'][1]
+            ammo = sum(left for _uid, left in sk['state']['ammo']['hero'])
+            ui._attack()
+            self.assertEqual(sk['state']['pools']['hero'][1], ap)
+            self.assertEqual(
+                sum(left for _uid, left in sk['state']['ammo']['hero']),
+                ammo)
+            ui.end_turn()
+            self.assertIsNotNone(ui.state.get('hero_attack'))
+            ui.move(655, 485)
+            self.assertIsNotNone(ui.state.get('hero_attack'))
+            ui.state['training_hero_attacks'] = False
+            ui.hero_attack_tick(clock[0])
+            self.assertIsNone(ui.state['hero_attack'])
+
+    def test_hero_attacks_do_not_change_the_skirmish_outcome(self):
+        # Same route and clocks with and off the flag, attack by attack:
+        # the events, both RNG states, the executor's and the model's AP,
+        # saved_cast, LIFE, ammo, positions, round, the current actor, the
+        # route and occupancy agree at every step - while the flag really
+        # presents frames that the flagless path never creates.
+        from unittest import mock
+        off, sk_off = self._attack_route()
+        off.state['training_hero_attacks'] = False
+        on, sk_on = self._attack_route()
+        clock = [int(time.monotonic() * 1000)]
+
+        def advance(ui):
+            # the presentation locks a new order while it is shown: the
+            # clock (and its tick), never the test, releases it
+            clock[0] += 1020
+            ui.hero_attack_tick(clock[0])
+
+        def movement_state(ui):
+            mv = ui.movement
+            return (tuple(mv.current_cell), mv.heading, mv.combat.ap,
+                    tuple(mv.route or ()), dict(mv.route_world.occupancy),
+                    tuple(mv.controlled.world_position))
+
+        def model_state(ui):
+            # the attempt line is the presentation's readout, like the
+            # reaction record: asserted on the ON side, not part of the
+            # model parity
+            snapshot = self._plain_state(ui)
+            snapshot.pop('npc_attack_line', None)
+            return snapshot
+
+        self.assertEqual(model_state(off), model_state(on))
+        self.assertEqual(movement_state(off), movement_state(on))
+        presented = 0
+        with mock.patch.object(time, 'monotonic',
+                               lambda: clock[0] / 1000.0):
+            for n in range(4):
+                advance(off)
+                off._attack()
+                advance(on)
+                on._attack()
+                if on.state.get('hero_attack') is not None:
+                    presented += 1
+                self.assertIsNone(off.state.get('hero_attack'))
+                self.assertEqual(model_state(on), model_state(off), n)
+                self.assertEqual(movement_state(on),
+                                 movement_state(off), n)
+        self.assertEqual(presented, 3)
+
+    def test_last_ap_attack_returns_to_the_synchronous_path(self):
+        # An attack that spends the last AP cycles the turn inside the
+        # same skirmish_action call: no hero pose is left over the other
+        # turn, the ordinary synchronous behaviour is kept.
+        from unittest import mock
+        ui, sk = self._attack_route()
+        sk['state']['pools']['hero'][1] = 12
+        round_before = sk.get('round')
+        clock = [int(time.monotonic() * 1000)]
+        with mock.patch.object(time, 'monotonic',
+                               lambda: clock[0] / 1000.0):
+            ui._attack()
+        self.assertIsNone(ui.state.get('hero_attack'))
+        self.assertNotEqual(sk.get('round'), round_before)
+
+    def test_killing_attack_keeps_no_pose(self):
+        # A hit that kills Ilon ends the training inside finish: the
+        # presentation of that attempt is never started (no stale pose
+        # over the restored scene).
+        from unittest import mock
+        ui, sk = self._attack_route()
+        sk['state']['life']['ilon'] = 1
+        clock = [int(time.monotonic() * 1000)]
+        with mock.patch.object(time, 'monotonic',
+                               lambda: clock[0] / 1000.0):
+            for _n in range(3):
+                clock[0] += 1020
+                ui.hero_attack_tick(clock[0])
+                ui._attack()
+            self.assertFalse(sk['state']['alive']['ilon'])
+            self.assertFalse(ui.training())
+            self.assertIsNone(ui.state.get('hero_attack'))
+
+    def test_hero_attacks_flag_requires_hero_reactions(self):
+        # The whole dependency chain stays: the new flag alone is refused
+        # by the parser before anything is loaded.
+        import subprocess
+        root = Path(__file__).resolve().parent.parent
+        out = subprocess.run(
+            [sys.executable, str(root / 'replay' / 'input_play.py'),
+             '--training-hero-attacks'],
+            capture_output=True, text=True)
+        self.assertEqual(out.returncode, 2)
+        self.assertIn('--training-hero-attacks requires '
+                      '--training-hero-reactions', out.stderr)
 
     def test_hero_reactions_flag_requires_npc_attacks(self):
         # The whole dependency chain stays: the new flag alone is refused

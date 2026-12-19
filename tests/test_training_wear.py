@@ -1331,5 +1331,123 @@ class TrainingWalkSheetTest(unittest.TestCase):
                              .FLIP_LEFT_RIGHT).tobytes())
 
 
+@unittest.skipUnless(resources_available(), 'local wear resources absent')
+class HeroAttackSheetTest(unittest.TestCase):
+    """The ss_attack row: raw records, worn layers, the conditional model.
+
+    The counts are the model's own: how many of the 12x5 cells are EXACT
+    (the visible colour agrees under EVERY admissible order) for a given
+    order set. Two orders is the reaction model, five is the transfer
+    hypothesis alone, eight one single relation - the weaker the model,
+    the fewer cells it may claim.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        import training_wear
+        from item_labels import load_item_labels
+        from wear_resource import resource_directories
+        from wear_slots import load_wear_slots
+        cls.tw = training_wear
+        cls.saved = saved_state()
+        cls.sha = cls.saved['saved_save_sha256']
+        cls.worn = cls.saved['saved_worn']
+        cls.entries = training_wear.worn_layer_set(
+            cls.worn, load_item_labels(), load_wear_slots(),
+            resource_directories(training_wear.wear_pak()))
+
+    def _orders(self):
+        kinds = ['base'] + [kind for kind, _g, _t in self.entries]
+        return {
+            2: self.tw.stance_orders(kinds, self.tw.REACTION_ORDER_CONSTRAINTS),
+            5: self.tw.stance_orders(kinds, self.tw.ORDER_TRANSFER),
+            8: self.tw.stance_orders(kinds,
+                                     (('armor', 'below', 'elbarms'),)),
+        }
+
+    def test_raw_records_and_the_four_worn_layers(self):
+        from wear_formats import had_blocks, parse_had
+        wear = self.tw.wear_pak()
+        had = parse_had(wear.read('wear\\xbows_guns\\xbows_guns.had'))
+        record = next(r for r in had.records
+                      if r.tag == self.tw.action_tag('ss_attack'))
+        (h1, t1), _ = had_blocks(record)
+        self.assertEqual(tuple(h1), (85, 12, 142, 121, 69, 113, 40, 98,
+                                     0, 0, 480))
+        self.assertEqual(len(t1) // h1[1], 5)
+        # the support local to the base rect and the global one
+        self.assertEqual(self.tw.reaction_support_local(wear, 'ss_attack'),
+                         (40, 98))
+        placed = self.tw.descriptors(wear, action='ss_attack',
+                                    worn_entries=self.entries)
+        self.assertEqual([kind for kind, _s, _g, _x, _y in placed],
+                         ['base', 'armor', 'elbarms', 'helmet', 'weapon'])
+        self.assertEqual((placed[0][3], placed[0][4]), (142, 121))
+        self.assertEqual((placed[0][3] + 40, placed[0][4] + 98), (182, 219))
+        for kind, sheet, grid, _x, _y in placed:
+            self.assertEqual(grid[:2], (12, 5), kind)
+            self.assertEqual((sheet.width, sheet.height),
+                             (grid[2] * 12, grid[3] * 5), kind)
+        # the mirror is once, over the frame's own width
+        self.assertEqual(placed[0][2][2] - 40, 29)
+
+    def test_the_conditional_model_counts(self):
+        wear = self.tw.wear_pak()
+        placed = self.tw.descriptors(wear, action='ss_attack',
+                                    worn_entries=self.entries)
+        orders = self._orders()
+        counts = {}
+        for size, admissible in orders.items():
+            exact = 0
+            for row in range(5):
+                for column in range(12):
+                    layers = [self.tw.cut_layer(sheet, grid, kind, row,
+                                                column, x, y)
+                              for kind, sheet, grid, x, y in placed]
+                    assembly = self.tw.assemble(layers, admissible,
+                                                diagnose=False)
+                    exact += assembly.status == 'EXACT'
+            counts[size] = exact
+        self.assertEqual(counts, {2: 60, 5: 32, 8: 21})
+
+    def test_every_column_is_binary_and_inside_its_base_rect(self):
+        # The published frames: 12 EXACT columns of the mirrored r1, binary
+        # alpha, the whole silhouette inside the base rectangle - the
+        # checks refuse instead of cropping or blending.
+        from PIL import Image
+        frames, rect = self.tw.attack_cycle(self.sha, self.worn, 1, True)
+        self.assertEqual(len(frames), 12)
+        self.assertEqual(rect[2], 69)
+        for column, frame in enumerate(frames):
+            self.assertEqual(frame.size, (69, 113), column)
+            alpha = np.asarray(frame)[..., 3]
+            self.assertTrue(set(np.unique(alpha)) <= {0, 255})
+            self.assertTrue((alpha > 0).any())
+        # the whole row is the reflection of the straight row
+        straight, _rect = self.tw.attack_cycle(self.sha, self.worn, 1, False)
+        for column in range(12):
+            self.assertEqual(
+                np.asarray(frames[column]).tobytes(),
+                np.asarray(straight[column].transpose(
+                    Image.FLIP_LEFT_RIGHT)).tobytes())
+        # the frame's anchor: the mirrored support, the straight one
+        _frame, anchor = self.tw.attack_frame(self.sha, self.worn, 1, True, 0)
+        self.assertEqual(anchor, (29, 98))
+        _frame, anchor = self.tw.attack_frame(self.sha, self.worn, 1, False, 0)
+        self.assertEqual(anchor, (40, 98))
+
+    def test_the_save_gate_still_refuses_and_the_row_is_cached(self):
+        # The worn set is part of the cache key (the adapter's own
+        # worn-set gate covers a changed set), and the same archive, worn
+        # set, action and row decode ONCE - a refresh never re-reads.
+        from wear_static import WearStaticError
+        with self.assertRaises(WearStaticError):
+            self.tw.attack_cycle(OTHER_SHA, self.worn, 1, True)
+        first, rect = self.tw.attack_cycle(self.sha, self.worn, 1, True)
+        again, rect2 = self.tw.attack_cycle(self.sha, self.worn, 1, True)
+        self.assertIs(first, again)
+        self.assertEqual(rect, rect2)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1293,7 +1293,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
          native_snapshot_id=None, sdb_pak_path=None, explicit_save=None,
          training_wear=False, training_walk=False,
          training_npc_walk=False, training_npc_attacks=False,
-         training_hero_reactions=False):
+         training_hero_reactions=False, training_hero_attacks=False):
     """Open the viewer; only the proven CScript slice is executable."""
     import tkinter
     from PIL import Image, ImageDraw, ImageTk
@@ -1698,6 +1698,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'training_npc_walk': bool(training_npc_walk), 'npc_turn': None,
         'training_npc_attacks': bool(training_npc_attacks),
         'training_hero_reactions': bool(training_hero_reactions),
+        'training_hero_attacks': bool(training_hero_attacks),
+        'hero_attack': None,
         'npc_attack_line': None,
         'inventory_visible': False, 'inventory_panel': None,
         'inventory_items_pak': None,
@@ -3522,6 +3524,39 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 return None
             return StaticFrame(frame, anchor=anchor)
 
+        def hero_attack_presentation():
+            """The active PORT_ONLY hero counter-attack frame, or None.
+
+            One already executed attempt, presented as the ss_attack row of
+            the frozen hero->Ilon direction: the row from the five-row
+            attack model, mirrored whole, and the column from the record's
+            own 85 ms clock. The heading is never changed and the stance
+            row is never used as the shot direction. A resource refusal
+            keeps the ordinary display with its reason in the details and
+            never extends the presentation.
+            """
+            record = state.get('hero_attack')
+            if record is None or not state.get('training_hero_attacks'):
+                return None
+            from training_wear import StaticFrame, attack_frame
+            from wear_static import WearStaticError
+            try:
+                frame, anchor = attack_frame(
+                    state.get('saved_save_sha256'), state.get('saved_worn'),
+                    record['row'], record['mirrored'],
+                    record.get('column') or 0)
+            except WearStaticError as exc:
+                state['training_wear_detail'] = (
+                    'hero attack presentation refused: %s' % exc)
+                return None
+            state['training_wear_detail'] = (
+                'Hero counter-attack (PORT_ONLY): ss_attack r%dc%d %s, '
+                'vector %s, support %s, 85 ms per column'
+                % (record['row'], record.get('column') or 0,
+                   'mirrored' if record['mirrored'] else 'straight',
+                   tuple(record['vector']), tuple(anchor)))
+            return StaticFrame(frame, anchor=anchor)
+
         if training_stance is not None and active:
             training_stance.activate(state.get('saved_save_sha256'),
                                      state.get('saved_worn'),
@@ -3538,6 +3573,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             training_stance.update(
                 movement.tick_clock if movement is not None else None, True,
                 movement.heading if movement is not None else None)
+            attack = hero_attack_presentation()
+            if attack is not None:
+                return attack
             reaction = hero_reaction_presentation()
             if reaction is not None:
                 return reaction
@@ -6877,6 +6915,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             changed = _skirmish_ui().walk_tick(now_ms)
         else:
             changed = movement.advance(now_ms)
+        if state.get('hero_attack') is not None:
+            # The hero counter-attack presentation advances on the SAME tick
+            # and the same monotonic reading; a changed column asks for the
+            # one repaint, a late tick only clears the record.
+            if _skirmish_ui().hero_attack_tick(now_ms):
+                changed = True
         camera_changed = movement.update_camera_follow(follow_ground_band)
         # RE-C027: the presentation observes the mover's OWN processed clock, so
         # a stationary idle keeps advancing its selected frames without
@@ -13182,6 +13226,11 @@ def main(argv=None):
              'executed hits (suffer) and to his death (die) in the result '
              'window (requires --training-npc-attacks)')
     parser.add_argument(
+        '--training-hero-attacks', action='store_true',
+        help='PORT_ONLY training: present the hero\'s already executed '
+             'attack at Ilon as the 12-column ss_attack row (requires '
+             '--training-hero-reactions)')
+    parser.add_argument(
         '--save-file',
         help='load ONE exact save file read-only into the viewer state '
              '(no slot is browsed, overwritten or substituted; the same '
@@ -13228,6 +13277,9 @@ def main(argv=None):
     if args.training_hero_reactions and not args.training_npc_attacks:
         parser.error(
             '--training-hero-reactions requires --training-npc-attacks')
+    if args.training_hero_attacks and not args.training_hero_reactions:
+        parser.error(
+            '--training-hero-attacks requires --training-hero-reactions')
     explicit_save = None
     if args.save_file is not None:
         if not args.play:
@@ -13329,7 +13381,8 @@ def main(argv=None):
                  training_walk=args.training_walk,
                  training_npc_walk=args.training_npc_walk,
                  training_npc_attacks=args.training_npc_attacks,
-                 training_hero_reactions=args.training_hero_reactions)
+                 training_hero_reactions=args.training_hero_reactions,
+                 training_hero_attacks=args.training_hero_attacks)
         else:
             sdb = Pak(os.path.join(data, 'sdb.pak'))
             pages = _observed_kotar_pages(levels, sdb, level)
@@ -13346,7 +13399,8 @@ def main(argv=None):
                  training_walk=args.training_walk,
                  training_npc_walk=args.training_npc_walk,
                  training_npc_attacks=args.training_npc_attacks,
-                 training_hero_reactions=args.training_hero_reactions)
+                 training_hero_reactions=args.training_hero_reactions,
+                 training_hero_attacks=args.training_hero_attacks)
     elif args.smoke:
         pages = _observed_kotar_pages(
             levels, Pak(os.path.join(data, 'sdb.pak')), level)

@@ -46,7 +46,8 @@ POSE_CELL = (1, 1)
 # action -> the HAD/IAD record tag that carries it. The tag is part of the
 # pair: an action whose tag the archive does not carry refuses instead of
 # standing in another sheet (never substitute one sheet for another).
-POSE_TAGS = {'rt_stay': 0x1, 'rt_go': 0x20, 'suffer': 0x80, 'die': 0x100}
+POSE_TAGS = {'rt_stay': 0x1, 'rt_go': 0x20, 'suffer': 0x80, 'die': 0x100,
+            'ss_attack': 0x400}
 
 
 def action_tag(action):
@@ -70,6 +71,19 @@ WALK_TICK_MS = 53
 WALK_STEP = (5.83333349, 5.0)
 WALK_SUPPORT_LOCAL = (28, 89)
 WALK_FIRST_COLUMN = 0
+
+# -- the hero counter-attack sheet (ss_attack) of the same set ----------
+# PORT_ONLY model: 12 columns x 5 rows, HAD support (40, 98), one column
+# per 85 ms of the presentation's own command clock, c11 from 935 to 1019
+# and the end at 1020. The duration is a chosen Viewer convention (the
+# HAD's own word is the only basis); the native rate is not established.
+# The direction is the five-row attack model frozen from the hero->Ilon
+# vector at the attempt start - never the heading, never the stance row.
+ATTACK_ACTION = 'ss_attack'
+ATTACK_COLUMNS = 12
+ATTACK_ROWS = 5
+ATTACK_FRAME_MS = 85
+ATTACK_END_MS = ATTACK_COLUMNS * ATTACK_FRAME_MS
 
 
 def walk_cell(heading):
@@ -596,6 +610,44 @@ def _cycle_details(columns, tick_ms, first):
               '%d ms per server tick, phase from the movement clock'
               % (columns, STANCE_ROW, STANCE_ROW, columns - 1, STANCE_ROW,
                  first, tick_ms))
+
+
+def attack_cycle(save_sha256, worn, row, mirrored):
+    """(frames, base_rect) of one ss_attack direction row.
+
+    The whole row is assembled once per (archive, worn set, action, row)
+    through the same order model the reactions use (the two admissible
+    orders of REACTION_ORDER_CONSTRAINTS, whose visible colour agrees on
+    every cell of this sheet) and mirrored as a whole frame when the
+    direction is mirrored. A refusal raises before anything is cached.
+    """
+    resolved = training_wear_frame(save_sha256, worn)
+    if resolved.get('sprite') is None or '_wear' not in resolved:
+        raise WearStaticError('appearance unavailable: %s'
+                              % resolved.get('reason'))
+    key = _row_key(resolved['_wear'], resolved['_entries'], ATTACK_ACTION,
+                   row)
+    entry = _direction_row(
+        key, lambda: assemble_cycle(resolved['_wear'], resolved['_entries'],
+                                    row=row, columns=ATTACK_COLUMNS,
+                                    order_constraints=REACTION_ORDER_CONSTRAINTS,
+                                    action=ATTACK_ACTION))
+    frames, rect, _meta = _mirrored(entry) if mirrored else entry['straight']
+    return frames, rect
+
+
+def attack_frame(save_sha256, worn, row, mirrored, column):
+    """(frame, anchor) of one displayed attack column.
+
+    The anchor is the base HAD support local to the frame; a mirrored
+    direction reflects it once as W - ax (the frame's own base-rect
+    width), exactly like the reaction's support.
+    """
+    frames, rect = attack_cycle(save_sha256, worn, row, mirrored)
+    ax, ay = reaction_support_local(wear_pak(), ATTACK_ACTION)
+    if mirrored:
+        ax = rect[2] - ax
+    return frames[column], (ax, ay)
 
 
 def stance_cycle(save_sha256, worn, heading):

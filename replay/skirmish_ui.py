@@ -75,6 +75,13 @@ NPC_ATTACK_RESULT_MS = 800
 # the actual result (0..510), then the standing pose from 595 ms to the end
 # of the 800 ms result window. A Viewer convention, not a native mapping.
 NPC_ATTACK_FRAME_MS = 85
+# PORT_ONLY hero counter-attack presentation: 12 columns of the ss_attack
+# row, one per 85 ms of the command's own monotonic clock (c0 at
+# publication, c11 from 935 to 1019, the end at 1020). The sheet constants
+# live in training_wear (ATTACK_*); this is only the shared display pace.
+HERO_ATTACK_COLUMNS = 12
+HERO_ATTACK_FRAME_MS = 85
+HERO_ATTACK_END_MS = HERO_ATTACK_COLUMNS * HERO_ATTACK_FRAME_MS
 
 
 def hero_reaction(packet):
@@ -209,6 +216,7 @@ class SkirmishUI:
         """
         self._cancel_walk()
         self._cancel_npc_turn()
+        self.state['hero_attack'] = None
         self.state.pop(_SNAPSHOT_KEY, None)
         self.state['skirmish_training'] = False
         self.state['skirmish'] = None
@@ -352,6 +360,10 @@ class SkirmishUI:
             self._end_training(reason)
 
     def _busy(self):
+        if self.state.get('hero_attack') is not None:
+            self._show('Skirmish hero attack in progress: wait for the '
+                       'presentation or turn Training off')
+            return True
         if self.npc_turn_pending():
             self._show('Skirmish NPC turn in progress: wait for control '
                        'to return to the hero')
@@ -409,7 +421,107 @@ class SkirmishUI:
         positions = st.setdefault('positions', {})
         if positions and self.movement is not None:
             positions['hero'] = tuple(self.movement.current_cell)
-        self.finish(sk, skirmish_action(sk))
+        before = (sk.get('round'), sk.get('current'),
+                  bool(self.state.get('skirmish_training')))
+        events = skirmish_action(sk)
+        self.finish(sk, events)
+        if self.state.get('training_hero_attacks'):
+            self._start_hero_attack(sk, events, before)
+
+    def hero_attack_tick(self, now_ms):
+        """Advance the hero attack presentation's column; True on change.
+
+        PORT_ONLY display state of ONE already executed attempt, driven by
+        the caller's monotonic clock relative to the publication time:
+        column = elapsed // 85 clamped to c11, cleared at 1020 ms. A
+        repeated reading or a redraw cannot advance it, a skipped
+        interval jumps straight to its column (no scrolling), and a late
+        tick past the window only clears it. The flag off drops the
+        record on this tick; a resource refusal never holds it open.
+        """
+        record = self.state.get('hero_attack')
+        if record is None:
+            return False
+        if not self.state.get('training_hero_attacks'):
+            self.state['hero_attack'] = None
+            return True
+        elapsed = now_ms - record['started']
+        if elapsed < 0:
+            return False
+        if elapsed >= HERO_ATTACK_END_MS:
+            self.state['hero_attack'] = None
+            return True
+        column = min(HERO_ATTACK_COLUMNS - 1, elapsed // HERO_ATTACK_FRAME_MS)
+        if record.get('column') != column:
+            record['column'] = column
+            return True
+        return False
+
+    def _start_hero_attack(self, sk, events, before):
+        """Classify the executed hero attempt and start its presentation.
+
+        The action is ALREADY resolved by the single skirmish_action call:
+        this reads its recorded events (src=hero, tgt=ilon, not refused,
+        with an executed hit field - a miss is an executed attempt too) and
+        never debits, rolls or re-targets. When the same call cycled the
+        turn (the last AP) or ended the training (a death), the ordinary
+        synchronous behaviour is kept explicitly: no pose is left over
+        another turn, round or restored scene. A refusal or an empty answer
+        starts nothing; the reason stays visible on the status line.
+        """
+        attempt = [ev for ev in events
+                   if ev.get('src') == 'hero' and ev.get('tgt') == 'ilon'
+                   and not ev.get('refused') and 'hit' in ev]
+        if not attempt:
+            return
+        st = sk['state']
+        after = (sk.get('round'), sk.get('current'),
+                 bool(self.state.get('skirmish_training')))
+        if (after != before or not st['alive'].get('hero')
+                or not st['alive'].get('ilon')
+                or not self.state.get('skirmish_training')):
+            return
+        positions = st.get('positions') or {}
+        walker = (sk.get('npc_movement') or {}).get('ilon')
+        hero = (tuple(self.movement.controlled.world_position)
+                if self.movement is not None else None)
+        target = None
+        if (walker is not None and walker.float_world is not None
+                and positions.get('ilon') is not None
+                and tuple(walker.cell) == tuple(positions['ilon'])):
+            target = tuple(walker.float_world)
+        elif positions.get('ilon') is not None:
+            target = (positions['ilon'][0] * 12 + 6,
+                      positions['ilon'][1] * 9 + 4)
+        if hero is None or target is None:
+            self.state['training_wear_detail'] = (
+                'hero attack presentation refused: no hero or Ilon '
+                'position')
+            return
+        from participant_body import attack_direction
+        from training_wear import ATTACK_ROWS
+        vector = (target[0] - hero[0], target[1] - hero[1])
+        direction = attack_direction(vector, ATTACK_ROWS)
+        if direction is None:
+            self.state['training_wear_detail'] = (
+                'hero attack presentation refused: zero direction vector')
+            return
+        row, mirrored = direction
+        event = attempt[0]
+        if event.get('hit'):
+            outcome = 'hit %s' % event.get('dmg')
+        else:
+            outcome = 'miss'
+        line = 'Hero -> Ilon: %s (AP %s)' % (outcome, event.get('ap_after'))
+        life = (event.get('life') or {}).get('ilon')
+        if life is not None:
+            line += ' | Ilon LIFE %s' % life
+        self.state['npc_attack_line'] = line
+        self.state['hero_attack'] = {
+            'started': int(time.monotonic() * 1000),
+            'column': 0, 'row': row, 'mirrored': mirrored,
+            'vector': vector, 'events': [dict(ev) for ev in attempt],
+            'line': line}
 
     def move(self, screen_x, screen_y, now_ms=None):
         self._guard('move', lambda: self._move(screen_x, screen_y, now_ms))
