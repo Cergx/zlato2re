@@ -2626,6 +2626,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             import time as _time
             from unittest import mock
 
+            import skirmish_ui
             root = ctx['root']
             training, end, attack, ground = ctx['find'](root)
             root.update()
@@ -2736,11 +2737,18 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         for offset in (0, 1020, 1275, 1359):
                             clock[0] = started + offset
                             target = min(15, offset // 85)
+                            if offset == 0:
+                                eighth = ui.state.get('hero_attack')
                             self.assertTrue(pump(
                                 lambda target=target: (
                                     ui.state.get('hero_attack') or {}
                                 ).get('target_column') == target,
-                                30), offset)
+                                30), (offset,
+                                      ui.state.get('hero_attack'),
+                                      (eighth or {}).get('target_columns'),
+                                      (eighth or {}).get(
+                                          'reaction_refusals'),
+                                      ui.state.get('training_wear_detail')))
                             # flush the pending repaint of the publication
                             pump(lambda: True, 0.02)
                             row = terminal('victory +%d' % offset,
@@ -2761,6 +2769,18 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                  after['ap'], after['ammo'],
                                  after['walk']),
                                 before, after)
+                        restores = []
+                        real_restore = skirmish_ui._restore_training_snapshot
+
+                        def counting_restore(state, movement, snap):
+                            restores.append(1)
+                            return real_restore(state, movement, snap)
+
+                        restore_patch = mock.patch.object(
+                            skirmish_ui, '_restore_training_snapshot',
+                            counting_restore)
+                        restore_patch.start()
+                        self.addCleanup(restore_patch.stop)
                         clock[0] = started + 1360
                         self.assertTrue(pump(
                             lambda: ui.state.get('hero_attack') is None, 30))
@@ -2779,6 +2799,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         self.assertEqual(later['saved_cast'],
                                          row['saved_cast'])
                         self.assertFalse(later['snapshot'])
+                        # exactly one restore, no second one from old ticks
+                        self.assertEqual(len(restores), 1)
                         ui.refresh()
                         root.update()
                         data['after'] = terminal('repeated refresh')
