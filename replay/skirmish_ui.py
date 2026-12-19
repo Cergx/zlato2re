@@ -224,6 +224,9 @@ class SkirmishUI:
         self._button('Training skirmish: off')
         if reason is not None:
             self._show(reason)
+        # The discarded battle is no longer hoverable: repaint the frame
+        # state (hint/cursor) instead of leaving the last preview behind.
+        self._refresh()
 
     def ensure(self):
         """Build and bind the displayed battle from the loaded save, or None.

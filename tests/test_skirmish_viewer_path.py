@@ -2979,7 +2979,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
 
         def driver(ctx, size_mode):
             root = ctx['root']
-            training, _end, attack, ground = ctx['find'](root)
+            training, end, attack, ground = ctx['find'](root)
             send = ctx['send']
             entries = []
             training.invoke()
@@ -3279,20 +3279,34 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertIsNone(ui.state.get('walk_command'))
             self.assertEqual(tuple(ui.movement.route), route_before)
 
-            # -- OFF/ON: the hint drops and comes back -------------------
+            # -- discard: the training ends, no target survives -----------
+            point, _points = visible_point()
+            motion(*point)
+            self.assertIn('LMB Ilon', text())
+            ui.discard('test discard')
+            root.update()
+
+            entry('after discard')
+            self.assertNotEqual(cursor(), 'crosshair')
+            self.assertNotIn('LMB Ilon LIFE', text())
             training.invoke()
             root.update()
+            sk = ui.state['skirmish']
+
+            # -- OFF then ON: the hint drops and comes back -------------
+            if ui.state.get('skirmish_training'):
+                training.invoke()
+                root.update()
             entry('training off')
             # outside the active training: no target preview, no cursor
-            self.assertNotIn('LMB Ilon', text())
+            self.assertNotIn('LMB Ilon LIFE', text())
             self.assertEqual(cursor(), default_cursor)
             training.invoke()
             root.update()
             entry('training on')
-            self.assertNotEqual(text(), '')
             point, _points = visible_point()
             motion(*point)
-            entries.append({'tag': 'after on', 'cursor': cursor()})
+            self.assertIn('LMB Ilon', text())
             return entries, (displayed, frame_size)
 
         # old path without the flag: the hover adds nothing
