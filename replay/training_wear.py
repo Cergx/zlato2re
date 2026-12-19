@@ -46,7 +46,7 @@ POSE_CELL = (1, 1)
 # action -> the HAD/IAD record tag that carries it. The tag is part of the
 # pair: an action whose tag the archive does not carry refuses instead of
 # standing in another sheet (never substitute one sheet for another).
-POSE_TAGS = {'rt_stay': 0x1, 'rt_go': 0x20}
+POSE_TAGS = {'rt_stay': 0x1, 'rt_go': 0x20, 'suffer': 0x80, 'die': 0x100}
 
 
 def action_tag(action):
@@ -124,6 +124,15 @@ HAD_SUPPORT_LOCAL = (25, 88)
 # assumption, not a native observation (EXACT below means EXACT in the model).
 ORDER_TRANSFER = (('helmet', 'below', 'weapon'),)
 
+# The PORT_ONLY hero-reaction model: the stance's labelled transfer
+# hypothesis plus the two documented relations elbarms below weapon and
+# armor below helmet. The resulting orders are conditionally unique in the
+# model - never a proven native order.
+REACTION_TAGS = {'suffer': POSE_TAGS['suffer'], 'die': POSE_TAGS['die']}
+REACTION_ORDER_CONSTRAINTS = ORDER_TRANSFER + (
+    ('elbarms', 'below', 'weapon'), ('armor', 'below', 'helmet'))
+REACTION_COLUMNS = 12
+
 _BACK = chr(92)
 _WEAR_PAK = []
 from collections import OrderedDict
@@ -199,6 +208,15 @@ def stance_anchor(width, mirrored):
         raise WearStaticError('support outside the frame', support=x,
                               width=width)
     return (width - x, y)
+
+
+def reaction_orders(kinds):
+    """The two admissible orders of the reaction model (PORT_ONLY).
+
+    Obtained through the same existing constraint filter as the stance -
+    no global order change and no sort by cell or SEQ name.
+    """
+    return stance_orders(kinds, REACTION_ORDER_CONSTRAINTS)
 
 
 def stance_orders(kinds, constraints=ORDER_TRANSFER):

@@ -426,6 +426,64 @@ class StanceDirectionTest(unittest.TestCase):
                 self.assertEqual(assembly.status, 'EXACT', (row, column,
                                                             assembly.status))
 
+    def test_reaction_sheets_census_in_one_command(self):
+        # The reproducible 120-cell check of the reaction model: both
+        # actions, every row/column, both admissible orders. suffer is
+        # EXACT everywhere (60/60); die is EXACT except r4c7 (59/60),
+        # whose four disputed points are the only pixels where the two
+        # orders disagree. Either extra relation removed loosens the set
+        # to 3 orders, so both constraints are active - and the orders are
+        # conditionally unique in the model, not a proven native order.
+        import training_wear
+        from wear_static import assemble, cut_layer
+        wear = training_wear.wear_pak()
+        entries = self._entries()
+        extra = (('elbarms', 'below', 'weapon'),
+                 ('armor', 'below', 'helmet'))
+        for action, count in (('suffer', 60), ('die', 59)):
+            placed = training_wear.descriptors(
+                wear, action=action, worn_entries=entries)
+            kinds = [entry[0] for entry in placed]
+            self.assertEqual(len(training_wear.stance_orders(kinds)), 5)
+            orders = training_wear.reaction_orders(kinds)
+            self.assertEqual(len(orders), 2)
+            for constraint in extra:
+                self.assertEqual(len(training_wear.stance_orders(
+                    kinds, training_wear.ORDER_TRANSFER + (constraint,))), 3)
+            exact = []
+            for row in range(5):
+                for column in range(12):
+                    assembly, base_rect, bbox = \
+                        training_wear._assemble_placed(
+                            placed, (row, column),
+                            training_wear.REACTION_ORDER_CONSTRAINTS,
+                            diagnose=False)
+                    if assembly.status == 'EXACT':
+                        exact.append((row, column))
+                        # silhouette inside the base rect, binary alpha
+                        training_wear._pose_frame(assembly, base_rect, bbox)
+                    else:
+                        self.assertEqual((action, row, column,
+                                          assembly.status),
+                                         ('die', 4, 7, 'AMBIGUOUS'))
+            self.assertEqual(len(exact), count)
+        placed = training_wear.descriptors(wear, action='die',
+                                          worn_entries=entries)
+        orders = training_wear.reaction_orders([e[0] for e in placed])
+        layers = [cut_layer(sheet, grid, kind, 4, 7, x, y)
+                  for kind, sheet, grid, x, y in placed]
+        both = assemble(layers, orders)
+        disputed = sorted(tuple(a['canvas']) for a in both.ambiguous)
+        self.assertEqual(disputed, [(188, 228), (189, 227),
+                                    (190, 225), (190, 226)])
+        solos = [assemble(layers, [order]) for order in orders]
+        self.assertEqual([solo.status for solo in solos],
+                         ['EXACT', 'EXACT'])
+        differ = sorted(p for p in set(solos[0].colours)
+                        | set(solos[1].colours)
+                        if solos[0].colours.get(p) != solos[1].colours.get(p))
+        self.assertEqual(differ, disputed)
+
     def test_rows_have_twelve_distinct_frames_inside_the_base_rect(self):
         expected_bounds = {0: (167, 145, 204, 227), 1: (167, 146, 207, 227),
                            2: (161, 141, 203, 229), 3: (162, 138, 197, 231),
