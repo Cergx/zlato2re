@@ -522,7 +522,10 @@ class TrainingWalkTest(unittest.TestCase):
         def recording(walker, now_ms):
             was = walker.steps
             out = real(walker, now_ms)
-            if walker.steps != was:
+            # The placement forecast walks an isolated copy: only the live
+            # walker's executed steps are the visible sequence.
+            if walker.steps != was and walker is (
+                    sk.get('npc_movement') or {}).get('ilon'):
                 steps.append({'step': walker.steps,
                               'float': tuple(walker.float_world),
                               'cell': tuple(walker.cell),
@@ -2847,6 +2850,130 @@ class TrainingWalkTest(unittest.TestCase):
                                if 'death' in e])
         self.assertFalse(ui.state['skirmish_training'])
         self.assertIn('down', str(ui.label.text))
+
+    # --- Ilon's approach stop after the hero's AP-exhausting order ---
+    # RED before the fix: the hero's order handed the turn over, Ilon's
+    # approach stopped in range at (60,70) and the mandatory placement then
+    # raised UnsupportedRoute for its whole footprint on the way to the hero.
+
+    def _approach_events(self, runs):
+        return [e for run in runs for e in run['final']
+                if e.get('via') == 'approach']
+
+    def test_ilon_approach_stop_with_blocked_footprint_is_truncated(self):
+        ui = self._two_orders()
+        mv, sk = ui.movement, ui.state['skirmish']
+        self.assertEqual((mv.combat.ap, mv.combat.accumulator), (26, 4))
+        runs = self._walk_orders(ui, [(57, 65)])
+        approaches = self._approach_events(runs)
+        self.assertEqual(len(approaches), 2)
+        first, second = approaches
+        # The planned in-range stop is unplaceable: its footprint crosses a
+        # terrain point. The walk ends at the last placeable prefix cell of
+        # the same trajectory, and only executed steps were charged.
+        self.assertEqual((first['move'], first['stopped']),
+                         ('executed', 'placement-prefix'))
+        self.assertEqual(first['planned_stop'], (60, 70))
+        self.assertEqual((first['placement']['kind'],
+                          first['placement']['participant'],
+                          first['placement']['point']),
+                         ('terrain', 3, (60, 69)))
+        self.assertEqual(first['to'], (65, 74))
+        self.assertEqual(first['ticks'], first['placement_stop'])
+        # The re-decision from the prefix cell has no placeable progress:
+        # it refuses before moving instead of repeating the same walk.
+        self.assertEqual((second['move'], second['refused']),
+                         ('refused', 'placement'))
+        self.assertEqual(second['from'], (65, 74))
+        st = sk['state']
+        self.assertEqual(st['positions'],
+                         {'hero': (57, 65), 'ilon': (65, 74),
+                          'zem': (70, 81)})
+        self.assertEqual(sk['round'], 2)
+        self.assertEqual(mv.combat.ap, 38)  # hero turn restored
+        self.assertEqual((mv.route_world.control_cell,
+                          ui.state['saved_cast'][0]),
+                         ((57, 65), (80, 50, 38)))
+        self.assertIsNone(mv.placement_problem(st['positions']))
+        self.assertNotIn((73, 78),
+                         [c for c, e in mv.route_world.occupancy.items()
+                          if e == 3])
+
+    def test_ilon_approach_after_explicit_end_turn_is_truncated(self):
+        ui = self._two_orders()
+        mv, sk = ui.movement, ui.state['skirmish']
+        self._walk_orders(ui, [(58, 66)])
+        self.assertEqual((mv.combat.ap, sk['round']), (2, 1))
+        ui.end_turn()  # the explicit handover drives the same approach
+        self.assertEqual(sk['state']['positions'],
+                         {'hero': (58, 66), 'ilon': (65, 74),
+                          'zem': (70, 81)})
+        self.assertEqual((sk['round'], mv.route_world.control_cell,
+                          ui.state['saved_cast'][0]),
+                         (2, (58, 66), (80, 50, 38)))
+        self.assertIsNone(mv.placement_problem(sk['state']['positions']))
+
+    def test_neighbour_targets_complete_the_turn(self):
+        # Independent states: the turn completes and the arrangement stays
+        # placeable for every neighbouring hero target.
+        for target in ((58, 65), (57, 66)):
+            with self.subTest(target=target):
+                ui = self._two_orders()
+                mv, sk = ui.movement, ui.state['skirmish']
+                self._walk_orders(ui, [target])
+                if sk['round'] == 1:
+                    ui.end_turn()  # a target that leaves AP runs it explicitly
+                self.assertEqual(sk['round'], 2)
+                self.assertIsNone(
+                    mv.placement_problem(sk['state']['positions']))
+                walker = (sk.get('npc_movement') or {}).get('ilon')
+                self.assertIsNotNone(walker)
+                self.assertEqual(sk['state']['positions']['ilon'],
+                                 tuple(walker.cell))
+
+    def test_truncated_approach_then_next_order_and_off_on(self):
+        ui = self._two_orders()
+        mv, sk = ui.movement, ui.state['skirmish']
+        self._walk_orders(ui, [(57, 65)])
+        ilon = sk['state']['positions']['ilon']
+        self._walk_orders(ui, [(68, 86)])
+        ui.end_turn()  # the next AI turn approaches again from the prefix
+        walker = sk['npc_movement']['ilon']
+        # Every approach ends on a placeable arrangement and the published
+        # cell is the walker's own: a repeat never stops off-placement.
+        self.assertIsNone(mv.placement_problem(sk['state']['positions']))
+        self.assertEqual(sk['state']['positions']['ilon'], tuple(walker.cell))
+        self.assertFalse(walker.moving)
+        self.assertNotEqual(tuple(walker.cell), ilon)  # it did progress
+        self.assertGreater(walker.total_cost, 0)
+        self.assertEqual(mv.current_cell, (68, 86))
+        self.assertEqual(sk['round'], 3)
+        ui.toggle_training()  # OFF restores the pre-training snapshot
+        self.assertIsNone(ui.state.get('skirmish'))
+        self.assertNotIn('skirmish_training_snapshot', ui.state)
+        ui.toggle_training()  # ON again from the same save
+        self.assertIsNotNone(ui.state.get('skirmish'))
+        self.assertTrue(ui.state['skirmish_training'])
+
+    def test_sync_and_stepped_truncated_approach_match(self):
+        stepped = self._two_orders()
+        self._walk_orders(stepped, [(57, 65)])
+        stepped_state = self._full_state(stepped)
+        synced = self._two_orders()
+        synced.state['training_walk'] = False
+        synced._move(*self._screen_of((57, 65)),
+                     now_ms=(synced.movement.tick_clock or 1000) + 1)
+        self.assertIsNone(synced.state.get('walk_command'))
+        sync_state = self._full_state(synced)
+        for key in ('cell', 'positions', 'occupancy', 'control', 'saved_cast',
+                    'life', 'pools', 'round', 'current', 'ammo', 'rng',
+                    'arm_rng'):
+            self.assertEqual(stepped_state[key], sync_state[key], key)
+        self.assertEqual(stepped_state['ap'], sync_state['ap'])
+        a = stepped.state['skirmish']
+        b = synced.state['skirmish']
+        self.assertEqual(a['round'], b['round'])
+        self.assertEqual(a['state']['positions'], b['state']['positions'])
 
 
 if __name__ == '__main__':

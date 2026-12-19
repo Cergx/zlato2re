@@ -8141,6 +8141,151 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertIsNone(state.get('walk_command'))
             clear()
 
+    def test_training_route_overlay_ilon_approach(self):
+        """A real click whose AP-exhausting order hands over to Ilon.
+
+        The same full training flag set at 1280x720 and 1440x1040, with
+        and without --training-route-preview: two ordinary orders, then a
+        third that empties the hero's AP (the turn hands over automatically)
+        and, on a re-ON state, an order that leaves AP (explicit End turn).
+        Ilon's approach must end on a placeable arrangement instead of
+        raising from the occupancy sync, through the registered Tcl
+        bindings only. Every target is checked to land on its ground cell,
+        and the standard callback must report no error.
+        """
+        import json
+        from automation.host_paths import assert_writable_target
+        out = assert_writable_target(
+            'runs/training-wear-hidden/npc-footprint-stop')
+        out.mkdir(parents=True, exist_ok=True)
+        flags = ('--training-wear', '--training-walk', '--training-npc-walk',
+                 '--training-npc-attacks', '--training-hero-reactions',
+                 '--training-hero-attacks')
+        for width, height in ((1280, 720), (1440, 1040)):
+            for enabled in (False, True):
+                key = '%dx%d-%s' % (width, height,
+                                   'on' if enabled else 'off')
+                run = {'size': (width, height), 'enabled': enabled,
+                       'phases': []}
+                self._hidden_run(
+                    width, height,
+                    lambda ctx, run=run: self._ilon_approach_drive(ctx, run),
+                    flags + (('--training-route-preview',) if enabled else ()))
+                (out / (key + '.json')).write_text(
+                    json.dumps(run, indent=1, default=str),
+                    encoding='utf-8')
+                if enabled:
+                    self.assertEqual(len(run['phases']), 2)
+
+    def _ilon_approach_drive(self, ctx, run):
+        import time
+        from unittest import mock
+        root = ctx['root']
+        training, end, _attack, ground = ctx['find'](root)
+
+        def point(cell):
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            return tuple(round(v) for v in view.world_to_widget(
+                (cell[0] * 12 + 6, cell[1] * 9 + 4)))
+
+        def on():
+            training.invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+            mv = ui.movement
+            root.after_cancel(ui.state['movement_after_id'])
+            ui.refresh()
+            return ui, mv
+
+        def off():
+            training.invoke()
+            root.update()
+
+        def order_state(ui, mv):
+            sk = ui.state['skirmish']
+            st = sk['state']
+            walker = (sk.get('npc_movement') or {}).get('ilon')
+            return dict(
+                positions={k: tuple(v) for k, v in st['positions'].items()},
+                cell=tuple(mv.current_cell),
+                control=mv.route_world.control_cell,
+                ap=None if mv.combat is None else mv.combat.ap,
+                round=sk['round'], turn=sk['current'],
+                cast=ui.state['saved_cast'],
+                occupancy=sorted(mv.route_world.occupancy.items()),
+                ilon=None if walker is None else tuple(walker.cell),
+                ilon_ap=None if walker is None else walker.ap,
+                moving=None if walker is None else walker.moving)
+
+        def drive_npc(ui, mv):
+            # The walker clock is the explicit monotone now: the fake clock
+            # of the click already moved it past the host's real time.
+            now = (mv.tick_clock or 1000) + 1
+            for _ in range(4000):
+                if ui.state.get('npc_turn') is None:
+                    break
+                now += mv.tick_ms + 1
+                ui.npc_turn_tick(now)
+            self.assertIsNone(ui.state.get('npc_turn'))
+
+        def click_cell(ui, mv, cell):
+            xy = point(cell)
+            view = widget_map_view(root, ui, ground)
+            source = view.widget_to_source(*xy)
+            self.assertIsNotNone(source, cell)
+            wx, wy = mv.screen_to_world(int(source[0] * view.scale),
+                                       int(source[1] * view.scale))
+            self.assertEqual((wx // 12, wy // 9), cell)  # the ground target
+            fake = [0]
+            with mock.patch.object(time, 'monotonic',
+                                  side_effect=lambda: fake[0] / 1000):
+                fake[0] = (mv.tick_clock or 1000) + 1
+                ctx['click'](ground, *xy)
+                command = ui.state.get('walk_command')
+                if command is not None:
+                    for _ in range(600):
+                        if command['finished']:
+                            break
+                        ui.walk_tick(mv.tick_clock + mv.tick_ms + 1)
+            self.assertIsNone(ui.state.get('walk_command'))
+            drive_npc(ui, mv)
+            return command
+
+        def record(ui, mv, tag, target, command):
+            sk = ui.state['skirmish']
+            approaches = [e for e in (command or {}).get('final') or ()
+                          if e.get('via') == 'approach']
+            run['phases'].append(dict(
+                tag=tag, target=target,
+                approaches=approaches,
+                state=order_state(ui, mv),
+                placeable=None if sk is None else
+                mv.placement_problem(sk['state']['positions'])))
+
+        for tag, target, explicit in (('auto', (57, 65), False),
+                                      ('explicit', (58, 66), True)):
+            ui, mv = on()
+            for cell in ((69, 86), (66, 86)):
+                click_cell(ui, mv, cell)
+            self.assertEqual((mv.combat.ap, ui.state['skirmish']['round']),
+                             (26, 1))
+            command = click_cell(ui, mv, target)
+            if explicit:
+                self.assertGreater(mv.combat.ap, 0)
+                end.invoke()  # the explicit handover runs the same cycle
+                root.update()
+                drive_npc(ui, mv)
+            sk = ui.state['skirmish']
+            record(ui, mv, tag, target, command)
+            self.assertEqual(sk['round'], 2)
+            self.assertIsNone(
+                mv.placement_problem(sk['state']['positions']))
+            walker = sk['npc_movement']['ilon']
+            self.assertEqual(sk['state']['positions']['ilon'],
+                             tuple(walker.cell))
+            self.assertFalse(walker.moving)
+            off()
+
     def test_move_preview_in_the_hidden_window(self):
         """Ground hover forecasts the hero move from the executor's state.
 

@@ -1917,7 +1917,9 @@ class ResolverOrdinaryLoopTest(unittest.TestCase):
 
     def test_tick_bound_counts_real_ticks_and_ends_the_turn(self):
         # Range 0 keeps the walk out of range, so the bound is reached.
-        sk, turns = self._turns((14, 14), ((63, 79), (63, 79)),
+        # The hero stands clear of the 14-tick stop: with it on the path the
+        # placement prefix of the approach would end the walk first.
+        sk, turns = self._turns((14, 14), ((59, 79), (59, 79)),
                                weapon_range={'ilon': 0})
         second = self._approaches(turns[1]['events'])
         self.assertEqual(len(second), 1)          # one command, never re-run

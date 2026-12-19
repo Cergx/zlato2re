@@ -184,6 +184,57 @@ class Entity:
         return self.x, self.y
 
 
+def validate_arrangement(world, bound):
+    """The ONE placement rule: (pending, placed, problem) for one arrangement.
+
+    ``bound`` maps participant entity ids to grid cells (hero 1, zem 2,
+    ilon 3). Every bound participant's whole footprint must stay on the
+    captured patch and off terrain, and the bound footprints must not
+    overlap any other registered occupant. The captured occupancy is never
+    written here; ``problem`` carries the exact reason (kind patch/terrain/
+    overlap) for both the raising sync and the read-only pre-checks, which
+    reuse this rule with their own candidate arrangement.
+    """
+    for entity_id, cell in bound.items():
+        if not world.known(cell):
+            return None, None, {
+                'kind': 'patch', 'participant': entity_id,
+                'cell': tuple(cell), 'point': tuple(cell),
+                'reason': 'participant %d cell %s is outside the captured '
+                          'occupancy patch' % (entity_id, cell)}
+        for dx, dy in world.footprint:
+            point = (cell[0] + dx, cell[1] + dy)
+            if not world.known(point):
+                return None, None, {
+                    'kind': 'patch', 'participant': entity_id,
+                    'cell': tuple(cell), 'point': point,
+                    'reason': 'participant %d footprint at %s leaves the '
+                              'captured occupancy patch'
+                              % (entity_id, cell)}
+            if point in world.terrain:
+                return None, None, {
+                    'kind': 'terrain', 'participant': entity_id,
+                    'cell': tuple(cell), 'point': point,
+                    'reason': 'participant %d footprint at %s is blocked '
+                              'terrain' % (entity_id, cell)}
+    pending = {cell: occupant for cell, occupant in world.occupancy.items()
+               if occupant not in bound}
+    placed = {}
+    for entity_id, cell in bound.items():
+        for dx, dy in world.footprint:
+            point = (cell[0] + dx, cell[1] + dy)
+            other = pending.get(point)
+            if other is not None:
+                return None, None, {
+                    'kind': 'overlap', 'participant': entity_id,
+                    'cell': tuple(cell), 'point': point, 'other': other,
+                    'reason': 'participant %d footprint at %s overlaps '
+                              'occupant %d' % (entity_id, cell, other)}
+            pending[point] = entity_id
+        placed[entity_id] = cell
+    return pending, placed, None
+
+
 class GroundMovement:
     """One registered entity with a separate, optionally tracked view origin."""
 
@@ -720,54 +771,8 @@ class GroundMovement:
         return bound
 
     def _validated_arrangement(self, bound):
-        """Validate one arrangement on a copy: (pending, placed, problem).
-
-        The ONE placement rule: every bound participant's whole footprint
-        must stay on the captured patch and off terrain, and the bound
-        footprints must not overlap any other registered occupant. The
-        captured occupancy is never written here; problem carries the
-        exact reason (kind patch/terrain/overlap) for both the raising
-        sync and the read-only pre-check.
-        """
-        world = self.route_world
-        for entity_id, cell in bound.items():
-            if not world.known(cell):
-                return None, None, {
-                    'kind': 'patch', 'participant': entity_id,
-                    'cell': tuple(cell), 'point': tuple(cell),
-                    'reason': 'participant %d cell %s is outside the captured '
-                              'occupancy patch' % (entity_id, cell)}
-            for dx, dy in world.footprint:
-                point = (cell[0] + dx, cell[1] + dy)
-                if not world.known(point):
-                    return None, None, {
-                        'kind': 'patch', 'participant': entity_id,
-                        'cell': tuple(cell), 'point': point,
-                        'reason': 'participant %d footprint at %s leaves the '
-                                  'captured occupancy patch'
-                                  % (entity_id, cell)}
-                if point in world.terrain:
-                    return None, None, {
-                        'kind': 'terrain', 'participant': entity_id,
-                        'cell': tuple(cell), 'point': point,
-                        'reason': 'participant %d footprint at %s is blocked '
-                                  'terrain' % (entity_id, cell)}
-        pending = {cell: occupant for cell, occupant in world.occupancy.items()
-                   if occupant not in bound}
-        placed = {}
-        for entity_id, cell in bound.items():
-            for dx, dy in world.footprint:
-                point = (cell[0] + dx, cell[1] + dy)
-                other = pending.get(point)
-                if other is not None:
-                    return None, None, {
-                        'kind': 'overlap', 'participant': entity_id,
-                        'cell': tuple(cell), 'point': point, 'other': other,
-                        'reason': 'participant %d footprint at %s overlaps '
-                                  'occupant %d' % (entity_id, cell, other)}
-                pending[point] = entity_id
-            placed[entity_id] = cell
-        return pending, placed, None
+        """Validate one arrangement on a copy: (pending, placed, problem)."""
+        return validate_arrangement(self.route_world, bound)
 
     def placement_problem(self, cells, *, hero_cell=None):
         """None or the refusal of the ONE placement rule, without mutation.

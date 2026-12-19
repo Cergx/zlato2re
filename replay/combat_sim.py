@@ -20,6 +20,7 @@ round end; the frozen demo path stays spell-free.
 """
 from __future__ import annotations
 
+import copy
 import math
 import random
 import struct
@@ -1102,6 +1103,90 @@ def _npc_approach(sk, actor, target) -> list:
             if kind == 'event']
 
 
+def _approach_in_range(cell, target_cell, weapon_range):
+    """The approach's range stop: the native re-decides per tick."""
+    return weapon_range is not None and resolver_range_distance(
+        target_cell[0] - cell[0], target_cell[1] - cell[1]) <= weapon_range
+
+
+def _approach_placement(sk, actor, route, walker, now, target_cell,
+                        weapon_range, limit):
+    """The stop of the planned approach and its mandatory placement.
+
+    Runs the exact walk on an ISOLATED deep copy of the walker (same
+    route, clock phase, tick bound and range stop) and checks the ONE
+    placement rule at the stop with the actor at its candidate cell and
+    every other participant at its actual cell - the hero from the
+    executor, never a stale saved cell. Returns None when the stop is
+    placeable (the walk runs unchanged) or a plan whose 'prefix' is the
+    step count of the longest placeable prefix of the same trajectory
+    that ends on a cell other than the start (0: no such prefix, the
+    approach must refuse before moving). Never writes the walker, the
+    pools, the positions or the world.
+    """
+    movement = sk.get('movement')
+    world = (movement.route_world if movement is not None
+             else sk.get('route_world'))
+    if world is None or not (getattr(world, 'frozen_occupancy_enabled', False)
+                             or getattr(world, 'native_occupancy_enabled',
+                                        False)):
+        return None
+    positions = sk['state'].get('positions') or {}
+    if actor not in positions or actor not in _REPLAY_KEYS:
+        return None
+    from replay.ground_movement import validate_arrangement
+    base = {_REPLAY_KEYS[name]: tuple(cell)
+            for name, cell in positions.items()
+            if name in _REPLAY_KEYS and cell is not None}
+    if movement is not None:
+        base[_REPLAY_KEYS['hero']] = tuple(movement.current_cell)
+    key = _REPLAY_KEYS[actor]
+    probe = copy.deepcopy(walker)
+    if not probe.command(route, now):
+        return None
+    clock = now
+    cells = []
+    while probe.moving and probe.command_steps < limit:
+        clock += probe.tick_ms + 1
+        probe.advance(clock)
+        cells.append(tuple(probe.cell))
+        if not probe.moving:
+            break
+        if _approach_in_range(probe.cell, target_cell, weapon_range):
+            probe.stop('in-range')
+            break
+    if probe.moving:
+        probe.stop('tick-limit')
+    planned_stop = tuple(probe.cell)
+
+    def problem(cell):
+        bound = dict(base)
+        bound[key] = cell
+        return validate_arrangement(world, bound)[2]
+
+    def actor_problem(cell):
+        # Only the moving actor's own placement is this walk's to fix: a
+        # refusal reported for another participant is independent of the
+        # candidate cell and stays the sync's business at finish.
+        found = problem(cell)
+        return None if found is None or found['participant'] != key else found
+
+    stop_problem = actor_problem(planned_stop)
+    if stop_problem is None:
+        return None
+    start = tuple(walker.cell)
+    prefix = 0
+    for index, cell in enumerate(cells):
+        if cell == start:
+            continue
+        if actor_problem(cell) is None:
+            prefix = index + 1
+    return {'prefix': prefix, 'planned_stop': planned_stop,
+            'problem': stop_problem,
+            'reason': 'the approach stop %s cannot be placed: %s'
+                      % (planned_stop, stop_problem['reason'])}
+
+
 def _npc_approach_steps(sk, actor, target, clock=None):
     """The bounded approach as resumable items.
 
@@ -1169,9 +1254,23 @@ def _npc_approach_steps(sk, actor, target, clock=None):
     # The clock continues from the walker's last tick: a command never
     # restarts time at zero and never resets the fractional world.
     now = walker.last_tick if walker.last_tick is not None else 0
-    walker.command(route, now)
     acc_before = walker.accumulator
     limit = config.get('max_ticks', 512)
+    # The mandatory placement at the approach stop is checked on an
+    # isolated copy BEFORE anything is published: a stop the occupancy
+    # sync would refuse must not be walked into.
+    plan = _approach_placement(
+        sk, actor, route, walker, now, target_cell, weapon_range, limit)
+    if plan is not None and plan['prefix'] <= 0:
+        yield ('event', {**event, 'move': 'refused',
+                         'refused': 'placement',
+                         'detail': plan['reason'],
+                         'placement': plan['problem'],
+                         'planned_stop': plan['planned_stop'],
+                         'prefix_steps': 0})
+        return
+    walker.command(route, now)
+    step_bound = None if plan is None else plan['prefix']
     if clock is not None:
         start = clock()
         if walker.last_tick is None:
@@ -1204,11 +1303,15 @@ def _npc_approach_steps(sk, actor, target, clock=None):
                         'command_steps': walker.command_steps,
                         'moving': walker.moving,
                         'stopped': walker.stopped})
+        if step_bound is not None and walker.command_steps >= step_bound:
+            # The stop's placement is refused: the walk ends at the last
+            # placeable prefix cell of the same trajectory. Only executed
+            # steps were charged; the dropped route costs nothing.
+            walker.stop('placement-prefix')
+            break
         if not walker.moving:
             break
-        if weapon_range is not None and resolver_range_distance(
-                target_cell[0] - walker.cell[0],
-                target_cell[1] - walker.cell[1]) <= weapon_range:
+        if _approach_in_range(walker.cell, target_cell, weapon_range):
             walker.stop('in-range')
             break
     if walker.moving:
@@ -1228,7 +1331,11 @@ def _npc_approach_steps(sk, actor, target, clock=None):
              'acc_before': acc_before,
              'ap_before': ap_before,
              'ap_after': walker.ap,
-             'acc_after': walker.accumulator, 'stopped': walker.stopped})
+             'acc_after': walker.accumulator, 'stopped': walker.stopped,
+             **({} if plan is None else {
+                 'planned_stop': plan['planned_stop'],
+                 'placement_stop': step_bound,
+                 'placement': plan['problem']})})
 
 
 def _resolver_decision(sk, actor, target):
