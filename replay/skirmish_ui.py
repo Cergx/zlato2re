@@ -77,6 +77,25 @@ NPC_ATTACK_RESULT_MS = 800
 NPC_ATTACK_FRAME_MS = 85
 
 
+def hero_reaction(packet):
+    """The hero's reaction to one complete step_attack packet.
+
+    PORT_ONLY training classifier, created once at the publication of the
+    packet: the hero's death in this packet wins over everything (a packet
+    with death is never first a suffer), a positive-damage hit on the hero
+    without death is a suffer. A miss, a refusal, zero damage, another
+    target, an approach, a target choice or an end turn has no reaction.
+    It reads the packet's own recorded fields - never the attack label.
+    """
+    if any(e.get('death') == 'hero' for e in packet):
+        return 'die'
+    for event in packet:
+        if (event.get('hit') and event.get('tgt') == 'hero'
+                and (event.get('dmg') or 0) > 0):
+            return 'suffer'
+    return None
+
+
 def attack_display_frame(stage, elapsed):
     """Column of the PORT_ONLY attack display, or None for standing."""
     if elapsed is None or elapsed < 0:
@@ -607,6 +626,14 @@ class SkirmishUI:
                             pose['frame'] = 5
                     self._attack_stage_line(sk, packet[-1], 'result',
                                             packet)
+                    if self.state.get('training_hero_reactions'):
+                        # once per complete packet, at the same point where
+                        # the saved cast is published and the hold starts
+                        turn['hero_reaction'] = None
+                        action = hero_reaction(packet)
+                        if action is not None:
+                            turn['hero_reaction'] = {
+                                'action': action, 'started': now_ms}
                     if battle_over(sk['state']):
                         # The killing packet is complete and its result is
                         # shown before the run is finished - exactly once,

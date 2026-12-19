@@ -727,6 +727,97 @@ class TrainingWalkTest(unittest.TestCase):
             self.assertIn('LIFE %d' % life, line)
         self.assertIn('Ilon -> Hero', results[0])
 
+    def test_packets_classify_the_hero_reaction_structurally(self):
+        # Independent of the attack label text: the real packet stream of
+        # the three turns is recorded structurally and the PRODUCT
+        # classifier is called on each complete packet. The route is
+        # _walk_and_end_turn() plus two _end_turn() with no LIFE, RNG or
+        # outcome substitution.
+        from skirmish_ui import hero_reaction
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = True
+        ui.state['training_hero_reactions'] = True
+        ui.state['skirmish_report_label'] = _Label()
+        packets, reactions = [], []
+        for turn_no in range(3):
+            turn = ui.state['npc_turn']
+            run = turn['run']
+            recorded = []
+
+            def recording(run=run, recorded=recorded):
+                for item in run:
+                    recorded.append(item)
+                    yield item
+
+            turn['run'] = recording()
+            for d in range(0, 8000):
+                ui.npc_turn_tick(5000 + turn_no * 10000 + d)
+                reaction = turn.get('hero_reaction')
+                if reaction and (not reactions
+                                 or reactions[-1][0] is not reaction):
+                    reactions.append((reaction, 5000 + turn_no * 10000 + d))
+                if ui.state.get('npc_turn') is not turn:
+                    break
+            packet, inside = [], False
+            for kind, payload in recorded:
+                if kind == 'packet_end':
+                    if inside:
+                        packets.append(packet)
+                    packet, inside = [], False
+                    continue
+                if kind != 'event':
+                    continue
+                if not inside and (payload.get('via') in ('mean', 'chain')
+                                   or 'death' in payload):
+                    inside = True
+                if inside:
+                    packet.append(payload)
+            if sk['state']['life']['hero'] <= 0:
+                break
+            ui.end_turn()
+        # the real packets: via, dmg, target, death - the sequence the
+        # run produces with no substitution
+        self.assertEqual(
+            [(p[0].get('via'), [e.get('dmg') for e in p if e.get('hit')],
+              [e.get('tgt') for e in p if e.get('hit')],
+              [e.get('death') for e in p if e.get('death')])
+             for p in packets],
+            [('mean', [24], ['hero'], []), ('chain', [21], ['hero'], []),
+             ('chain', [], [], []), ('mean', [], [], []),
+             ('mean', [24], ['hero'], []), ('chain', [22], ['hero'],
+                                            ['hero'])])
+        death = [e for e in packets[-1] if e.get('death')][0]
+        self.assertNotIn('src', death)
+        self.assertNotIn('tgt', death)
+        # the product classifier on the same packets, no text parsing
+        self.assertEqual([hero_reaction(p) for p in packets],
+                         ['suffer', 'suffer', None, None, 'suffer', 'die'])
+        # one reaction record per striking packet, created at publication
+        self.assertEqual([r[0].get('action') for r in reactions],
+                         ['suffer', 'suffer', 'suffer', 'die'])
+        for reaction, published in reactions:
+            self.assertEqual(reaction.get('started'), published)
+        # an arbitrary label change cannot move the classification
+        for packet in packets:
+            before = hero_reaction(packet)
+            ui.state['npc_attack_line'] = 'arbitrary label text'
+            self.assertEqual(hero_reaction(packet), before)
+
+    def test_hero_reactions_flag_requires_npc_attacks(self):
+        # The whole dependency chain stays: the new flag alone is refused
+        # by the parser before anything is loaded.
+        import subprocess
+        import sys
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent
+        out = subprocess.run(
+            [sys.executable, str(root / 'replay' / 'input_play.py'),
+             '--training-hero-reactions'],
+            capture_output=True, text=True)
+        self.assertEqual(out.returncode, 2)
+        self.assertIn('--training-hero-reactions requires '
+                      '--training-npc-attacks', out.stderr)
+
     def test_npc_attacks_are_staged_for_display(self):
         ui, sk, turn, lines = self._run_turn(True)
         text = [line for _d, line in lines]
