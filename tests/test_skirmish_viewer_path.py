@@ -2334,12 +2334,22 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     break
                 self.assertIsNotNone(record, number)
                 started = record['started']
+                sk = ui.state.get('skirmish') or {}
                 attempt = {
                     'attempt': number, 'started': started,
                     'vector': tuple(record['vector']),
                     'row': record['row'], 'mirrored': record['mirrored'],
                     'line': record['line'],
                     'events': [dict(ev) for ev in record['events']],
+                    # both RNG streams after the action, for comparison
+                    'rng': (sk['rng'].getstate()
+                            if sk.get('rng') is not None else None),
+                    'arm_rng': (sk['arm_rng'].getstate()
+                                if sk.get('arm_rng') is not None else None),
+                    'round': sk.get('round'), 'current': sk.get('current'),
+                    'saved_cast': [tuple(e) if isinstance(e, (list, tuple))
+                                   else e for e in
+                                   ui.state.get('saved_cast') or ()],
                     'ap': None, 'ammo': None}
                 for column in self.ATTACK_COLUMNS:
                     clock[0] = started + column * 85 + 10
