@@ -2223,9 +2223,14 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                    set()).add(sample['heading'])
         for heading_set in by_reaction.values():
             self.assertEqual(len(heading_set), 1)  # frozen, never re-read
+        # The per-turn table: every reaction seen with its action and the
+        # columns it passed (a column is appended once per observed value).
+        table = {str(turn): [[key % 100000, trail] for (t, key), trail in
+                             trails.items() if t == turn]
+                 for turn in range(3)}
         (out / 'manifest.json').write_text(
-            json.dumps(manifest, indent=1, ensure_ascii=False,
-                       default=str), encoding='utf-8')
+            json.dumps({'samples': manifest, 'turns': table}, indent=1,
+                       ensure_ascii=False, default=str), encoding='utf-8')
     def test_training_walk_shows_intermediate_steps_in_a_hidden_window(self):
         # The click must return before the arrival; the walk then advances
         # through the viewer's own 16 ms scheduler and the widget really
