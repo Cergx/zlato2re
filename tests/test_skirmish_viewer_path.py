@@ -4258,6 +4258,227 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 'support': [ilon_world[0] - frame['camera'][0],
                             ilon_world[1] - frame['camera'][1]]}
 
+    def test_hero_death_holds_the_cast(self):
+        """The killing result holds its 800 ms with the final cast.
+
+        The documented walk click, then three End turns under a clock
+        this driver advances. Before the LAST result of the third turn the
+        pointer is placed on a visible Ilon pixel. In the death packet
+        (chain 22) hero LIFE goes 11 -> 0; while the 800 ms result holds,
+        at its start, in the middle and before its end, a point that stays
+        on Ilon's visible body must refuse the shot because the battle is
+        over, and a point that left the pose must show the ordinary cursor
+        (then be re-aimed at a confirmed visible pixel). No hover or click
+        in the hold adds an action, an AP/ammo debit or an exception.
+        After the hold the cast is restored once to saved_cast[0] =
+        (80, 50, 38), Training is OFF with the hero-down status kept and
+        no combat forecast remains. The ordinary animation is not
+        required to stand still.
+        """
+        import json
+        data = {'entries': []}
+
+        def driver(ctx):
+            import time as _time
+            from unittest import mock
+
+            root = ctx['root']
+            training, end, _attack, ground = ctx['find'](root)
+            ui = self._training_walk_to_spot(root, training, ground, ctx)
+            hint = ui.state['skirmish_lmb_hint']
+            real = _time.monotonic
+            clock = [int(real() * 1000)]
+            hover = None
+
+            def fake():
+                return clock[0] / 1000.0
+
+            def pump(until, limit, advance=None):
+                return self._clocked_pump(root, clock, real, until, limit,
+                                          advance)
+
+            def motion(point):
+                ctx['send'](ground, '<Motion>', x=point[0], y=point[1])
+                root.update()
+
+            def entry(tag, extra=None):
+                sk = ui.state.get('skirmish') or {}
+                st = sk.get('state') or {}
+                turn = ui.state.get('npc_turn') or {}
+                reaction = turn.get('hero_reaction')
+                row = {
+                    'tag': tag, 'clock': clock[0],
+                    'photo': str(ground.cget('image')),
+                    'cursor': str(ground.cget('cursor')),
+                    'hint': str(hint.cget('text')),
+                    'label': str(ui.label.cget('text')),
+                    'report': str(ui.state['skirmish_report_label']
+                                  .cget('text')),
+                    'line': ui.state.get('npc_attack_line'),
+                    'training': bool(ui.state.get('skirmish_training')),
+                    'hero_life': (st.get('life') or {}).get('hero'),
+                    'ilon_life': (st.get('life') or {}).get('ilon'),
+                    'ap': ((st.get('pools') or {}).get('hero')
+                           or [None, None])[1],
+                    'ammo': sum(n for _uid, n in
+                                (st.get('ammo') or {}).get('hero') or ()),
+                    'reaction': None if reaction is None
+                    else dict(reaction),
+                    'pose_stage': (turn.get('pose') or {}).get('stage'),
+                    'pose_started': (turn.get('pose') or {}).get('started'),
+                    'due': turn.get('due'),
+                    'attack': ui.state.get('hero_attack') is not None,
+                    'walk': ui.state.get('walk_command') is not None,
+                    'saved_cast': [list(item) if isinstance(
+                        item, (list, tuple)) else item
+                        for item in (ui.state.get('saved_cast') or ())],
+                }
+                row.update(extra or {})
+                data['entries'].append(row)
+                return row
+
+            def points_now():
+                if ui.state.get('skirmish') is None:
+                    return set()
+                return set(self._lmb_available(ctx, ground, ui)[1])
+
+            def unchanged(row, tag):
+                after = entry(tag)
+                self.assertEqual(
+                    (after['ap'], after['ammo'], after['attack'],
+                     after['walk'], after['hero_life']),
+                    (row['ap'], row['ammo'], row['attack'],
+                     row['walk'], row['hero_life']), after)
+                return after
+
+            with mock.patch.object(_time, 'monotonic', fake):
+                last_due = None
+                death_started = None
+                life_before = None
+                for turn_index in range(3):
+                    if not ui.training():
+                        break
+                    end.invoke()
+                    stop = real() + 240
+                    first_result = False
+                    while real() < stop:
+                        pump(lambda: True, 0.05, advance=7)
+                        turn = ui.state.get('npc_turn')
+                        if turn is None:
+                            break
+                        due = turn.get('due')
+                        if due is None or due == last_due:
+                            continue
+                        last_due = due
+                        pose = turn.get('pose') or {}
+                        if pose.get('stage') != 'result':
+                            continue
+                        started = (pose.get('started')
+                                   if pose.get('started') is not None
+                                   else due - 800)
+                        if turn_index == 2 and not first_result:
+                            first_result = True
+                            life_before = entry(
+                                'the non-lethal result')['hero_life']
+                            # finish this reaction's own 800 ms, then aim
+                            # at the living Ilon before the next result
+                            clock[0] = started + 800
+                            self.assertTrue(pump(
+                                lambda: (ui.state.get('npc_turn') or {})
+                                .get('hero_reaction') is None, 30))
+                            hover = self._lmb_visible_point(
+                                ctx, ground, ui)
+                            motion(hover)
+                            row = entry('hover before the death result')
+                            # the NPC turn owns the action: a refusal, never
+                            # a promised shot
+                            self.assertNotEqual(row['cursor'],
+                                                'crosshair', row)
+                            self.assertIn('no shot', row['hint'], row)
+                            continue
+                        if (turn_index == 2 and first_result
+                                and death_started is None):
+                            death_started = started
+                            self.assertEqual(life_before, 11)
+                            self.assertEqual(
+                                (turn.get('hero_reaction') or {})
+                                .get('action'), 'die')
+                            for offset, tag in ((10, 'start'),
+                                                (400, 'middle'),
+                                                (790, 'before the end')):
+                                clock[0] = death_started + offset
+                                pump(lambda: True, 0.02)
+                                row = entry('death hold %s' % tag)
+                                self.assertEqual(row['hero_life'], 0, row)
+                                self.assertEqual(
+                                    (row['reaction'] or {}).get('action'),
+                                    'die', row)
+                                points = points_now()
+                                if hover in points:
+                                    self.assertNotEqual(
+                                        row['cursor'], 'crosshair', row)
+                                    self.assertIn('no shot', row['hint'],
+                                                  row)
+                                    self.assertIn('the battle is over',
+                                                  row['hint'], row)
+                                    aim = hover
+                                else:
+                                    # the pose left the pointer: the
+                                    # ordinary cursor, then a confirmed
+                                    # visible pixel
+                                    self.assertNotEqual(
+                                        row['cursor'], 'crosshair', row)
+                                    self.assertTrue(points, row)
+                                    aim = sorted(points)[0]
+                                    motion(aim)
+                                    aimed = entry(
+                                        'death hold %s re-aimed' % tag)
+                                    self.assertNotEqual(
+                                        aimed['cursor'], 'crosshair',
+                                        aimed)
+                                    self.assertIn('no shot',
+                                                  aimed['hint'], aimed)
+                                ctx['click'](ground, *aim)
+                                root.update()
+                                unchanged(row, 'death hold %s click' % tag)
+                            clock[0] = death_started + 800
+                            self.assertTrue(pump(
+                                lambda: (ui.state.get('npc_turn') or {})
+                                .get('hero_reaction') is None, 30))
+                            deadline = real() + 240
+                            while real() < deadline and ui.training():
+                                pump(lambda: True, 0.05, advance=7)
+                            self.assertFalse(ui.training())
+                            row = entry('after the restore')
+                            self.assertEqual(row['saved_cast'][0],
+                                             [80, 50, 38])
+                            self.assertNotIn('LMB Ilon LIFE',
+                                             row['hint'], row)
+                            self.assertNotEqual(row['cursor'],
+                                                'crosshair', row)
+                            self.assertIn('hero down',
+                                          (row['label'] + ' '
+                                           + row['report']).casefold(), row)
+                            pump(lambda: True, 0.05, advance=7)
+                            later = entry('later ticks')
+                            self.assertEqual(later['saved_cast'],
+                                             row['saved_cast'])
+                            self.assertFalse(later['training'])
+                    if turn_index < 2:
+                        self.assertIsNone(ui.state.get('npc_turn'))
+                self.assertIsNotNone(death_started)
+
+        self._hidden_run(1280, 720, driver, (
+            '--training-wear', '--training-walk',
+            '--training-npc-walk', '--training-npc-attacks',
+            '--training-hero-reactions', '--training-hero-attacks'))
+        out = os.path.join('runs', 'training-wear-hidden', 'target-hover')
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, 'hero-death-hold.json'), 'w',
+                  encoding='utf-8') as handle:
+            json.dump(data, handle, ensure_ascii=False, indent=1,
+                      default=str)
+
     def _training_walk_to_spot(self, root, training, ground, ctx):
         """Training ON, the documented click, and the arrival asserts.
 
