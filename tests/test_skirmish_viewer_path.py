@@ -1956,6 +1956,276 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 entry['composition'].save(
                     out / ('route-%d-composition.png' % index))
 
+    def _fit_world(self, canvas, size):
+        """NEAREST fit of a 1024x768 RGBA world canvas to the photo size."""
+        import numpy as np
+        from PIL import Image
+        return np.asarray(Image.fromarray(canvas, 'RGBA').resize(
+            size, Image.NEAREST))
+
+    def _covered_mask(self, sample, size):
+        """Pixels a body not lower in world Y may draw over the hero.
+
+        The equal-Y tie-break is not established, so an equal-Y body is
+        conservatively treated as covering.
+        """
+        import numpy as np
+        from PIL import Image
+        hero_y = sample['player'][1]
+        mask = np.zeros((768, 1024), dtype=bool)
+        for body in sample['bodies']:
+            if body['world_position'][1] < hero_y:
+                continue
+            alpha = np.asarray(body['frame'])[..., 3] > 0
+            x = int(body['world_position'][0] - sample['camera'][0]
+                    - body['anchor'][0])
+            y = int(body['world_position'][1] - sample['camera'][1]
+                    - body['anchor'][1])
+            region = mask[max(y, 0):y + alpha.shape[0],
+                          max(x, 0):x + alpha.shape[1]]
+            cut = alpha[max(-y, 0):, max(-x, 0):]
+            region |= cut[:region.shape[0], :region.shape[1]]
+        fitted = np.asarray(Image.fromarray(
+            (mask * 255).astype('uint8'), 'L').resize(size, Image.NEAREST))
+        return fitted > 0
+
+    def test_hero_reactions_through_the_hidden_viewer(self):
+        # The new flag through the real hidden Tk 1280x720: for every
+        # reaction the installed ground PhotoImage (strict name) at its
+        # start, middle, a late frame after +595 ms and c11 equals the
+        # INDEPENDENT assembly (five source CSX layers placed by HAD/IAD,
+        # each admissible order) fitted exactly like the viewer fits the
+        # world, outside bodies drawn over the hero; both misses show the
+        # ordinary stance. The old test and its data are untouched.
+        import json
+        import time as _time
+        samples = []
+        trails = {}
+
+        def driver(ctx):
+            root, record = ctx['root'], ctx['record']
+            training, end, _attack, ground = ctx['find'](root)
+            root.update()
+            training.invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+            ctx['movement'] = ui.movement
+            deadline = _time.monotonic() + 60
+            while ui.movement.moving and _time.monotonic() < deadline:
+                root.update()
+            record('training_on', root, ground)
+            for turn_index in range(3):
+                end.invoke()
+                seen = set()
+                stance_count = [0]
+                last_stance = [0]
+                deadline = _time.monotonic() + 120
+                while _time.monotonic() < deadline:
+                    root.update()
+                    turn = ui.state.get('npc_turn')
+                    if turn is None:
+                        break
+                    now = int(_time.monotonic() * 1000)
+                    reaction = turn.get('hero_reaction')
+                    snap = ctx.get('compose_snap') or {}
+                    common = {
+                        'turn': turn_index,
+                        'camera': tuple(snap['camera'])
+                        if snap.get('camera') else None,
+                        'player': (tuple(snap['player_xy'])
+                                   if snap.get('player_xy') else None),
+                        'scale': snap.get('scale'),
+                        'bodies': [dict(body) for body in
+                                   snap.get('bodies') or ()],
+                        'save': ui.state.get('saved_save_sha256'),
+                        'worn': list(ui.state.get('saved_worn') or ()),
+                        'hero_heading': ui.movement.heading,
+                    }
+                    if reaction is not None:
+                        key = reaction['started']
+                        elapsed = now - key
+                        column = reaction.get('column')
+                        trail = trails.setdefault((turn_index, key),
+                                                  [reaction['action']])
+                        if trail[-1] != column:
+                            trail.append(column)
+                        if (column in (0, 5, 6, 10, 11)
+                                and (key, column) not in seen):
+                            seen.add((key, column))
+                            sample = dict(common)
+                            sample.update({
+                                'kind': 'reaction', 'mark': 'c%d' % column,
+                                'started': key,
+                                'action': reaction['action'],
+                                'column': column,
+                                'elapsed': elapsed,
+                                'heading': reaction.get('heading'),
+                                'step': record('t%d-c%d' % (
+                                    turn_index, column), root, ground),
+                                'image': ctx['latest'],
+                            })
+                            samples.append(sample)
+                    elif (now - last_stance[0] > 150
+                          and stance_count[0] < 8):
+                        last_stance[0] = now
+                        stance_count[0] += 1
+                        sample = dict(common)
+                        sample.update({
+                            'kind': 'stance', 'mark': 'stance%d'
+                            % stance_count[0],
+                            'step': record('t%d-stance%d' % (
+                                turn_index, stance_count[0]), root,
+                                ground),
+                            'image': ctx['latest'],
+                        })
+                        samples.append(sample)
+                else:
+                    self.fail('turn %d did not finish' % turn_index)
+
+        self._hidden_run(1280, 720, driver, [
+            '--training-wear', '--training-walk', '--training-npc-walk',
+            '--training-npc-attacks', '--training-hero-reactions'])
+        reactions = [s for s in samples if s['kind'] == 'reaction']
+        stances = [s for s in samples if s['kind'] == 'stance']
+        self.assertTrue(reactions and stances, (len(reactions),
+                                                len(stances)))
+        actions = [s['action'] for s in reactions]
+        self.assertIn('suffer', actions)
+        self.assertIn('die', actions)
+        # c11 is reached even after Ilon returned to his stance
+        self.assertIn(11, [s['column'] for s in reactions])
+        reference = {
+            'suffer': [609, 622, 631, 622, 631, 638, 624, 619, 614, 607,
+                       604, 605],
+            'die': [608, 621, 595, 602, 607, 589, 505, 453, 491, 519,
+                    509, 521]}
+        import numpy as np
+        from PIL import Image
+        from wear_static import assemble, cut_layer
+        import training_wear
+        wear = training_wear.wear_pak()
+        entries = list(training_wear.TRAINED_WORN)
+        out = self.ARTIFACTS / 'hero-reactions'
+        out.mkdir(parents=True, exist_ok=True)
+        manifest = []
+        for sample in reactions:
+            step = sample['step']
+            self.assertEqual(step['photo'], step['last_photo'],
+                             sample['mark'])
+            self.assertTrue(step['image'])
+            self.assertIn(sample['heading'], range(8))
+            self.assertEqual(sample['camera'], (176, 294))
+            support = (sample['player'][0] - sample['camera'][0],
+                       sample['player'][1] - sample['camera'][1])
+            self.assertTrue(0 <= support[0] < 1024
+                            and 0 <= support[1] < 768, support)
+            column = sample['column']
+            self.assertGreaterEqual(sample['elapsed'], column * 800 // 12)
+            actual = np.asarray(sample['image'].convert('RGB'))
+            size = (actual.shape[1], actual.shape[0])
+            placed = training_wear.descriptors(
+                wear, action=sample['action'], worn_entries=entries)
+            kinds = [entry[0] for entry in placed]
+            orders = training_wear.reaction_orders(kinds)
+            self.assertEqual(len(orders), 2)
+            heading = sample['heading']
+            row, mirrored = min(heading, 8 - heading), heading > 4
+            ax, ay = training_wear.reaction_support_local(
+                wear, sample['action'])
+            expected_frames = []
+            for order in orders:
+                layers = [cut_layer(sheet, grid, kind, row, column, x, y)
+                          for kind, sheet, grid, x, y in placed]
+                assembly = assemble(layers, [order])
+                self.assertEqual(assembly.status, 'EXACT', order)
+                base = [layer for layer in layers
+                        if layer.kind == 'base'][0]
+                rect = (base.x, base.y, int(base.pixels.shape[1]),
+                        int(base.pixels.shape[0]))
+                frame = assembly.frame()[rect[1]:rect[1] + rect[3],
+                                         rect[0]:rect[0] + rect[2]]
+                alpha = frame[..., 3]
+                self.assertTrue(bool(((alpha == 0) | (alpha == 255)).all()))
+                canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
+                x0 = support[0] - ax
+                y0 = support[1] - ay
+                canvas[y0:y0 + frame.shape[0],
+                       x0:x0 + frame.shape[1]] = frame
+                fitted = self._fit_world(canvas, size)
+                if row == 3:
+                    self.assertEqual(
+                        int((fitted[..., 3] > 0).sum()),
+                        reference[sample['action']][column], (order, column))
+                expected_frames.append(fitted)
+            covered = self._covered_mask(sample, size)
+            compare = expected_frames[0][..., 3] > 0
+            compare &= ~covered
+            self.assertGreater(int(compare.sum()), 100)
+            diffs = []
+            for index, fitted in enumerate(expected_frames):
+                wrong = compare & (actual != fitted[..., :3]).any(axis=2)
+                diffs.append(int(wrong.sum()))
+                where = np.argwhere(wrong)[:6].tolist()
+                self.assertEqual(
+                    int(wrong.sum()), 0,
+                    (sample['action'], column, index, where,
+                     sample['elapsed'],
+                     [(tuple(p), tuple(actual[p[0], p[1]]),
+                       tuple(fitted[p[0], p[1], :3]),
+                       bool(covered[p[0], p[1]])) for p in where],
+                     sorted(body['world_position'][1] - sample['player'][1]
+                            for body in sample['bodies'])))
+            entry = {key: value for key, value in sample.items()
+                     if key in ('turn', 'mark', 'action', 'column',
+                                'elapsed', 'heading', 'hero_heading',
+                                'camera', 'player', 'scale')}
+            entry.update({'photo': step['photo'],
+                          'opaque_reference': reference[sample['action']][column],
+                          'compared': int(compare.sum()),
+                          'diff': diffs})
+            manifest.append(entry)
+            name = '%s-t%d-%s-c%02d' % (sample['action'], sample['turn'],
+                                       sample['mark'], column)
+            sample['image'].save(out / ('%s-actual.png' % name))
+            Image.fromarray(expected_frames[0][..., :3]).save(
+                out / ('%s-expected.png' % name))
+            Image.fromarray((compare * 255).astype('uint8'), 'L').save(
+                out / ('%s-diff.png' % name))
+        for sample in stances:
+            step = sample['step']
+            self.assertEqual(step['photo'], step['last_photo'])
+            heading = sample['hero_heading']
+            frames, rect = training_wear.stance_cycle(
+                sample['save'], sample['worn'], heading)
+            support = (sample['player'][0] - sample['camera'][0],
+                       sample['player'][1] - sample['camera'][1])
+            row, mirrored = min(heading, 8 - heading), heading > 4
+            anchor = training_wear.stance_anchor(rect[2], mirrored)
+            actual = np.asarray(sample['image'].convert('RGB'))
+            covered = self._covered_mask(sample, (actual.shape[1],
+                                                 actual.shape[0]))
+            matches = []
+            for frame in frames:
+                canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
+                x0 = support[0] - anchor[0]
+                y0 = support[1] - anchor[1]
+                rgba = np.asarray(frame)
+                canvas[y0:y0 + rgba.shape[0], x0:x0 + rgba.shape[1]] = rgba
+                fitted = self._fit_world(canvas, (actual.shape[1],
+                                                 actual.shape[0]))
+                compare = (fitted[..., 3] > 0) & ~covered
+                matches.append(bool(
+                    not (compare & (actual != fitted[..., :3]).any(axis=2)).any()))
+            self.assertTrue(any(matches), (sample['turn'], matches))
+        by_reaction = {}
+        for sample in reactions:
+            by_reaction.setdefault(sample['started'],
+                                   set()).add(sample['heading'])
+        for heading_set in by_reaction.values():
+            self.assertEqual(len(heading_set), 1)  # frozen, never re-read
+        (out / 'manifest.json').write_text(
+            json.dumps(manifest, indent=1, ensure_ascii=False,
+                       default=str), encoding='utf-8')
     def test_training_walk_shows_intermediate_steps_in_a_hidden_window(self):
         # The click must return before the arrival; the walk then advances
         # through the viewer's own 16 ms scheduler and the widget really

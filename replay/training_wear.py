@@ -234,7 +234,7 @@ def reaction_support_local(wear, action, profile=POSE_PROFILE):
     return (h1[6], h1[7])
 
 
-def reaction_frame(wear, action, heading, column, worn_entries=None):
+def reaction_frame(wear, action, heading, column, worn=None):
     """(frame, anchor) of one reaction column, or a named refusal.
 
     PORT_ONLY model: the direction is the LAST valid stance orientation,
@@ -244,11 +244,21 @@ def reaction_frame(wear, action, heading, column, worn_entries=None):
     mirrored once as W - ax in a mirrored direction. The row is assembled
     whole (12 EXACT columns, one order model): an ambiguous cell refuses
     the whole reaction, never a partial cycle.
+
+    ``worn`` accepts the save's worn records or an already resolved layer
+    set - the same two forms the worn signature handles.
     """
     cell = stance_cell(heading)
     if cell is None:
         raise WearStaticError('no valid stance orientation to freeze',
                               heading=heading)
+    if worn and hasattr(worn[0], 'item_reference'):
+        from item_labels import load_item_labels
+        from wear_resource import resource_directories
+        from wear_slots import load_wear_slots
+        worn = worn_layer_set(worn, load_item_labels(), load_wear_slots(),
+                              resource_directories(wear))
+    worn_entries = worn
     row, mirrored = cell
     entry = _direction_row(
         _row_key(wear, worn_entries, action, row),

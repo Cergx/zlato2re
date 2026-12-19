@@ -3509,11 +3509,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         'orientation to freeze' % reaction['action'])
                     return None
                 reaction['heading'] = heading
-            from training_wear import StaticFrame, reaction_frame
+            from training_wear import StaticFrame, reaction_frame, wear_pak
             from wear_static import WearStaticError
             try:
                 frame, anchor = reaction_frame(
-                    training_wear, reaction['action'], heading,
+                    wear_pak(), reaction['action'], heading,
                     reaction.get('column') or 0, state.get('saved_worn'))
             except WearStaticError as exc:
                 state['training_wear_detail'] = (
