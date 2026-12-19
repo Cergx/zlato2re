@@ -803,6 +803,39 @@ class TrainingWalkTest(unittest.TestCase):
             ui.state['npc_attack_line'] = 'arbitrary label text'
             self.assertEqual(hero_reaction(packet), before)
 
+    def test_hero_reaction_columns_follow_its_800ms_window(self):
+        # The hero's reaction is independent of Ilon's pose and frame:
+        # with one entry per publication its column is (elapsed*12)//800
+        # for 0 <= elapsed < 800, the record keeps its identity and it is
+        # cleared at +800 - all relative to the actual publication.
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = True
+        ui.state['training_hero_reactions'] = True
+        turn = ui.state['npc_turn']
+        records, columns = {}, {}
+        for d in range(0, 4000):
+            ui.npc_turn_tick(5000 + d)
+            reaction = turn.get('hero_reaction')
+            key = id(reaction) if reaction is not None else None
+            if reaction is not None:
+                records[key] = reaction
+                elapsed = 5000 + d - reaction['started']
+                columns.setdefault(key, {})[elapsed] = reaction.get('column')
+            if ui.state.get('npc_turn') is not turn:
+                break
+        self.assertTrue(columns)
+        boundaries = (0, 66, 67, 133, 134, 199, 200, 266, 267, 333, 334,
+                      399, 400, 466, 467, 533, 534, 599, 600, 666, 667,
+                      733, 734, 799)
+        for key, seen in columns.items():
+            self.assertEqual(seen[0], 0, key)
+            for elapsed in boundaries:
+                self.assertIn(elapsed, seen, (key, elapsed))
+                self.assertEqual(seen[elapsed], (elapsed * 12) // 800,
+                                 (key, elapsed, seen))
+            # Ilon is standing again from +595: the hero still reaches c11
+            self.assertGreaterEqual(max(seen), 734, (key, max(seen)))
+
     def test_hero_reactions_flag_requires_npc_attacks(self):
         # The whole dependency chain stays: the new flag alone is refused
         # by the parser before anything is loaded.

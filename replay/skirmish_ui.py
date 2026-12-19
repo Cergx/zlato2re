@@ -513,6 +513,31 @@ class SkirmishUI:
         self._show(line)
         return line
 
+    def _reaction_tick(self, turn, now_ms):
+        """Advance the hero reaction's column; True when it changed.
+
+        The reaction is PORT_ONLY presentation state of the current turn:
+        the column is (elapsed * 12) // 800 over its own 800 ms window,
+        computed from the publication time. It runs independently of
+        Ilon's pose and display frame, keeps the record's identity, and
+        clears it at +800 or as soon as the flag is off.
+        """
+        reaction = turn.get('hero_reaction')
+        if reaction is None:
+            return False
+        if not self.state.get('training_hero_reactions'):
+            turn['hero_reaction'] = None
+            return True
+        elapsed = now_ms - reaction['started']
+        if elapsed >= 800:
+            turn['hero_reaction'] = None
+            return True
+        column = (elapsed * 12) // 800
+        if reaction.get('column') != column:
+            reaction['column'] = column
+            return True
+        return False
+
     def npc_turn_tick(self, now_ms=None):
         """Advance the stepped NPC turn by at most one executed step.
 
@@ -550,16 +575,21 @@ class SkirmishUI:
                 # The stage is on display: the generator is not pulled
                 # ahead. Only the display frame may advance, and only when
                 # its 85 ms slot changed (the map is then repainted).
+                pose_changed = False
                 pose = turn.get('pose')
-                if pose is None:
-                    return False
-                frame = attack_display_frame(pose['stage'],
-                                             now_ms - pose['started'])
-                if frame == pose['frame']:
-                    return False
-                pose['frame'] = frame
-                return True
+                if pose is not None:
+                    frame = attack_display_frame(pose['stage'],
+                                                 now_ms - pose['started'])
+                    if frame != pose['frame']:
+                        pose['frame'] = frame
+                        pose_changed = True
+                # both updates run before their flags merge: the hero's
+                # column never rides on Ilon's changed frame
+                reaction_changed = self._reaction_tick(turn, now_ms)
+                return reaction_changed or pose_changed
             turn['due'] = None
+            self._reaction_tick(turn, now_ms)
+
         while True:
             try:
                 if attacks and turn.get('pending') is not None:
@@ -633,7 +663,8 @@ class SkirmishUI:
                         action = hero_reaction(packet)
                         if action is not None:
                             turn['hero_reaction'] = {
-                                'action': action, 'started': now_ms}
+                                'action': action, 'started': now_ms,
+                                'column': 0}
                     if battle_over(sk['state']):
                         # The killing packet is complete and its result is
                         # shown before the run is finished - exactly once,
