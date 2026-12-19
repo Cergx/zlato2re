@@ -3482,6 +3482,46 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if training_walk_phase.frame() is not None:
                 state['training_wear_detail'] = training_walk_phase.detail
                 return training_walk_phase
+        def hero_reaction_presentation():
+            """The active PORT_ONLY hero reaction over the stance, or None.
+
+            The record is the turn's own reaction, created once at the
+            packet publication. The stance orientation is frozen on first
+            sight (the last valid direction; the hero is never turned
+            toward the attacker) and the column comes from the record's
+            own 800 ms clock. Any refusal keeps the ordinary presentation,
+            adds its reason to the details and never blocks the training.
+            The stance clock keeps running underneath: only the drawn
+            frame is replaced, and a stale record after OFF, death or a
+            discard is never returned.
+            """
+            turn = state.get('npc_turn') or {}
+            reaction = turn.get('hero_reaction')
+            if (reaction is None or turn.get('cancelled')
+                    or not state.get('training_hero_reactions')):
+                return None
+            heading = reaction.get('heading')
+            if heading is None:
+                heading = training_stance.heading if training_stance else None
+                if heading is None:
+                    state['training_wear_detail'] = (
+                        'hero reaction %s refused: no valid stance '
+                        'orientation to freeze' % reaction['action'])
+                    return None
+                reaction['heading'] = heading
+            from training_wear import StaticFrame, reaction_frame
+            from wear_static import WearStaticError
+            try:
+                frame, anchor = reaction_frame(
+                    training_wear, reaction['action'], heading,
+                    reaction.get('column') or 0, state.get('saved_worn'))
+            except WearStaticError as exc:
+                state['training_wear_detail'] = (
+                    'hero reaction %s refused: %s'
+                    % (reaction['action'], exc))
+                return None
+            return StaticFrame(frame, anchor=anchor)
+
         if training_stance is not None and active:
             training_stance.activate(state.get('saved_save_sha256'),
                                      state.get('saved_worn'),
@@ -3498,6 +3538,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             training_stance.update(
                 movement.tick_clock if movement is not None else None, True,
                 movement.heading if movement is not None else None)
+            reaction = hero_reaction_presentation()
+            if reaction is not None:
+                return reaction
             if training_stance.frame() is not None:
                 state['training_wear_detail'] = training_stance.detail
                 return training_stance
