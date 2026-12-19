@@ -2879,6 +2879,14 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             root = ctx['root']
             training, end, attack, ground = ctx['find'](root)
             root.update()
+            # A cold start for the cache proof: this is the shared
+            # per-archive body cache (a cache, not battle state) and this
+            # run repopulates it; without this an earlier victory test in
+            # the same process would already have answered run 1.
+            # The hidden run executes replay.input_play: bind that exact
+            # module, never a second top-level copy with its own caches.
+            import replay.input_play as _ip
+            _ip._PARTICIPANT_BODIES_CACHE.clear()
             real_resolve = participant_body.resolve_participant_reaction
             real_restore = skirmish_ui._restore_training_snapshot
             for index in (1, 2):
@@ -2919,13 +2927,16 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     'run': index,
                     'die_columns': sorted({c[0] for c in calls
                                            if c[1] == 'die'}),
+                    'frame0_ilon': [b.get('action')
+                                    for b in frames[0]['bodies']
+                                    if b.get('actor') == 'ilon'],
                     'restores': len(restores),
                     'target_columns': published.get('target_columns'),
                     'frames': len(frames)})
             # the first run resolves die c0; the second one is answered
             # by the shared body cache, so it never resolves it again
-            self.assertIn(0, data['runs'][0]['die_columns'])
-            self.assertNotIn(0, data['runs'][1]['die_columns'])
+            self.assertIn(0, data['runs'][0]['die_columns'], data)
+            self.assertNotIn(0, data['runs'][1]['die_columns'], data['runs'])
             for run in data['runs']:
                 self.assertEqual(run['restores'], 1, run)
 
