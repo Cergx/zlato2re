@@ -1077,8 +1077,13 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak,
         counter = saved.get('hero_attack') or {}
         if (counter.get('reaction_target') == actor
                 and counter.get('reaction_vector') is not None):
-            column = counter.get('column') or 0
-            key = (actor, person_id, participant_body.REACTION_ANIM,
+            column = counter.get('target_column') or 0
+            # the wanted action names the key; the shown action changes
+            # only when its body really resolves (a refusal keeps the
+            # previous body AND its action label)
+            wanted = (counter.get('target_anim')
+                      or participant_body.REACTION_ANIM)
+            key = (actor, person_id, wanted,
                    tuple(counter['reaction_vector']), column, actor_pad)
             hit = cache['bodies'].get(key)
             if hit is None:
@@ -1096,7 +1101,10 @@ def skirmish_participant_bodies(saved, sk, persons_pak, scripts_pak,
                         hit = (participant_body.resolve_participant_reaction(
                             actor, person_id, persons_pak, scripts_pak,
                             cache['counts'], counter['reaction_vector'],
-                            column, pad_support=actor_pad), None)
+                            column, pad_support=actor_pad, anim=wanted),
+                            None)
+                        # the action's own column count, from its record
+                        counter['target_columns'] = hit[0].cols
                     except ParticipantBodyError as exc:
                         hit = (None, str(exc))
                         counter.setdefault('reaction_refusals',
@@ -3578,6 +3586,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             """
             record = state.get('hero_attack')
             if record is None or not state.get('training_hero_attacks'):
+                return None
+            if record.get('column') is None:
+                # the hero's 12 columns are over; the target's death keeps
+                # its own index on the same clock
                 return None
             from training_wear import StaticFrame, attack_frame
             from wear_static import WearStaticError

@@ -424,9 +424,45 @@ class SkirmishUI:
         before = (sk.get('round'), sk.get('current'),
                   bool(self.state.get('skirmish_training')))
         events = skirmish_action(sk)
-        self.finish(sk, events)
+        lethal = (bool(self.state.get('training_hero_attacks'))
+                  and self.training() and self._lethal_hero_packet(events))
+        if lethal:
+            # The one resolved fight is published here instead of being
+            # restored at once: the same AP, LIFE, ammo and saved cast are
+            # shown, new orders stay blocked, and the ordinary restore runs
+            # exactly once when the presentation ends. Nothing is rolled or
+            # debited again and no health is given back for the picture.
+            self.sync_occupancy(sk)
+            self._publish_pools(sk)
+            st = sk['state']
+            self._show(
+                '[TRAIN] Skirmish r%d turn=%s: hero LIFE %d EP %d AP %d '
+                '| Ilon LIFE %d | ammo %d'
+                % (sk['round'], sk.get('current'), st['life']['hero'],
+                   st['pools']['hero'][0], st['pools']['hero'][1],
+                   st['life']['ilon'],
+                   sum(left for _uid, left in st['ammo']['hero'])))
+            self._refresh()
+        else:
+            self.finish(sk, events)
         if self.state.get('training_hero_attacks'):
-            self._start_hero_attack(sk, events, before)
+            self._start_hero_attack(sk, events, before, lethal=lethal)
+
+    @staticmethod
+    def _lethal_hero_packet(events):
+        """True when a hero hit on a target is followed by its death.
+
+        Bound to the events themselves - the target of the positive damage
+        and the death of THAT target - never to a label, a text or an
+        attempt number.
+        """
+        for event in events:
+            if (event.get('src') == 'hero' and event.get('tgt')
+                    and event.get('hit') and (event.get('dmg') or 0) > 0
+                    and any(other.get('death') == event['tgt']
+                            for other in events)):
+                return True
+        return False
 
     def hero_attack_tick(self, now_ms):
         """Advance the hero attack presentation's column; True on change.
@@ -444,20 +480,44 @@ class SkirmishUI:
             return False
         if not self.state.get('training_hero_attacks'):
             self.state['hero_attack'] = None
+            if record.get('victory') and self.training():
+                self._end_training(self._victory_reason(record))
             return True
         elapsed = now_ms - record['started']
         if elapsed < 0:
             return False
-        if elapsed >= HERO_ATTACK_END_MS:
+        end_ms = HERO_ATTACK_END_MS
+        columns = record.get('target_columns')
+        if record.get('victory') and columns:
+            # the death is not limited by the shot's columns: the whole
+            # resolved 16-column action runs on the one command clock
+            end_ms = max(end_ms, columns * HERO_ATTACK_FRAME_MS)
+        if elapsed >= end_ms:
             self.state['hero_attack'] = None
+            if record.get('victory') and self.training():
+                self._end_training(self._victory_reason(record))
             return True
-        column = min(HERO_ATTACK_COLUMNS - 1, elapsed // HERO_ATTACK_FRAME_MS)
+        changed = False
+        column = (min(HERO_ATTACK_COLUMNS - 1, elapsed // HERO_ATTACK_FRAME_MS)
+                  if elapsed < HERO_ATTACK_END_MS else None)
         if record.get('column') != column:
             record['column'] = column
-            return True
-        return False
+            changed = True
+        if record.get('reaction_target') is not None:
+            target = min((record.get('target_columns') or 12) - 1,
+                         elapsed // HERO_ATTACK_FRAME_MS)
+            if record.get('target_column') != target:
+                record['target_column'] = target
+                changed = True
+        return changed
 
-    def _start_hero_attack(self, sk, events, before):
+    @staticmethod
+    def _victory_reason(record):
+        return ('Training skirmish over: Ilon down (hero LIFE %d); '
+                'pre-training state restored'
+                % record.get('life_at_end', 0))
+
+    def _start_hero_attack(self, sk, events, before, lethal=False):
         """Classify the executed hero attempt and start its presentation.
 
         The action is ALREADY resolved by the single skirmish_action call:
@@ -478,7 +538,7 @@ class SkirmishUI:
         after = (sk.get('round'), sk.get('current'),
                  bool(self.state.get('skirmish_training')))
         if (after != before or not st['alive'].get('hero')
-                or not st['alive'].get('ilon')
+                or (not lethal and not st['alive'].get('ilon'))
                 or not self.state.get('skirmish_training')):
             return
         positions = st.get('positions') or {}
@@ -529,10 +589,17 @@ class SkirmishUI:
         # RNG is touched again: this is the already executed event.
         target = event.get('tgt')
         if (event.get('hit') and (event.get('dmg') or 0) > 0
-                and target and st['alive'].get(target)):
+                and target and (st['alive'].get(target) or lethal)):
             record['reaction_target'] = target
             # target -> shooter: the opposite of the shot vector
             record['reaction_vector'] = (-vector[0], -vector[1])
+            record['target_column'] = 0
+        if lethal:
+            # the killing packet: only the death of the target, no extra
+            # suffer, and the battle LIFE of the hero at the kill
+            record['victory'] = True
+            record['target_anim'] = 'die'
+            record['life_at_end'] = st['life']['hero']
         self.state['hero_attack'] = record
         # c0 is shown at publication: the action's own refresh ran before
         # this record existed, so the first column needs its own repaint.

@@ -234,6 +234,42 @@ class ParticipantBodyTest(unittest.TestCase):
                 'ilon', child.name, self.persons, self.scripts,
                 self.counts, (0, 0), 5, pad_support=True)
 
+    def test_the_death_sheet_metadata_is_the_resources(self):
+        # die: 16x5, 148x142, PAD (104, 82), 85 ms - read from its own
+        # record; the opaque table after the fit at support (706, 412)
+        # and 16 distinct RGBA frames.
+        from PIL import Image
+        from participant_body import (attack_direction,
+                                      resolve_participant_reaction)
+        child = self.by_name['L0.P357_Evil_Ghost']
+        body = resolve_participant_reaction(
+            'ilon', child.name, self.persons, self.scripts, self.counts,
+            (0, 27), 15, pad_support=True, anim='die')
+        self.assertEqual(body.anim, 'die')
+        self.assertEqual((body.cols, body.rows), (16, 5))
+        self.assertEqual(body.frame.size, (148, 142))
+        self.assertEqual(body.anchor, (104, 82))
+        self.assertEqual(body.duration_ms, 85)
+        self.assertEqual((body.row, body.mirrored), (4, False))
+        # the hero's own sheet in the same shot direction: r0 straight
+        self.assertEqual(attack_direction((0, -27), 5), (0, False))
+        support, size = (706, 412), (629, 472)
+
+        def fitted(cell, ax, ay):
+            canvas = np.zeros((768, 1024, 4), dtype=np.uint8)
+            x0, y0 = support[0] - ax, support[1] - ay
+            canvas[y0:y0 + cell.shape[0], x0:x0 + cell.shape[1]] = cell
+            return np.asarray(Image.fromarray(canvas, 'RGBA').resize(
+                size, Image.NEAREST))
+
+        frames = [fitted(self._raw_person_cell('l0.m14_ghost_guard', 'die',
+                                              4, c), 104, 82)
+                  for c in range(16)]
+        self.assertEqual([int((f[..., 3] > 0).sum()) for f in frames],
+                         [629, 667, 651, 658, 673, 707, 711, 725, 764, 716,
+                          593, 527, 596, 622, 608, 611])
+        self.assertEqual(len({f.tobytes() for f in frames}), 16)
+
     def _raw_person_cell(self, family, anim, row, column):
         """One cell cut from the raw CSX by the .pad grid, independently."""
         back = chr(92)
@@ -303,7 +339,8 @@ class ParticipantBodyTest(unittest.TestCase):
         sk['npc_movement'] = {'ilon': Walker()}
         saved = {'saved_children': self.children,
                  'hero_attack': {'reaction_target': 'ilon',
-                                 'reaction_vector': (-51, 49), 'column': 5}}
+                                 'reaction_vector': (-51, 49),
+                                 'target_column': 5, 'column': 5}}
         bodies, refusals = skirmish_participant_bodies(
             saved, sk, self.persons, self.scripts, pad_support=True)
         self.assertEqual(refusals, {})
@@ -321,12 +358,17 @@ class ParticipantBodyTest(unittest.TestCase):
 
     def test_a_cached_reaction_refusal_retries_on_the_next_column(self):
         from unittest import mock
+        import input_play
         from input_play import skirmish_participant_bodies
         import participant_body
+        # the shared per-archive cache is module-level: start empty so an
+        # earlier test's resolved frame cannot hide the injected refusal
+        input_play._PARTICIPANT_BODIES_CACHE.clear()
         sk = {'state': {'positions': {'hero': (69, 86), 'ilon': (73, 81)}}}
         saved = {'saved_children': self.children,
                  'hero_attack': {'reaction_target': 'ilon',
-                                 'reaction_vector': (-51, 49), 'column': 0}}
+                                 'reaction_vector': (-51, 49),
+                                 'target_column': 0, 'column': 0}}
         real = participant_body.resolve_participant_reaction
         calls = []
 
@@ -349,6 +391,7 @@ class ParticipantBodyTest(unittest.TestCase):
             self.assertEqual(len(calls), 1)
             # the next column retries and succeeds: no poisoned cache
             saved['hero_attack']['column'] = 1
+            saved['hero_attack']['target_column'] = 1
             bodies, refusals = skirmish_participant_bodies(
                 saved, sk, self.persons, self.scripts, pad_support=True)
             self.assertEqual(refusals, {})
@@ -361,7 +404,8 @@ class ParticipantBodyTest(unittest.TestCase):
             for column, expected in ((0, 'suffer'), (1, 'suffer')):
                 saved['hero_attack'] = {'reaction_target': 'ilon',
                                         'reaction_vector': (-51, 49),
-                                        'column': column}
+                                        'column': column,
+                                        'target_column': column}
                 bodies, _refusals = skirmish_participant_bodies(
                     saved, sk, self.persons, self.scripts, pad_support=True)
                 self.assertEqual(bodies['ilon']['action'], expected, column)

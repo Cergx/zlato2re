@@ -1141,6 +1141,144 @@ class TrainingWalkTest(unittest.TestCase):
             self.assertIsNone(ui.state['hero_attack'])
             self.assertFalse(ui.training())
 
+    def _victory_route(self, before_last=None):
+        """Training ON, Attack x3, End turn, x3, End turn, x2 - no click.
+
+        The save's own start (hero (73,81), Ilon (73,78)), nothing
+        substituted; the NPC turns are stepped between the hero's turns.
+        Returns (ui, sk, last) with the clocked record of every shot.
+        """
+        from unittest import mock
+        ui = self._ui()
+        for name in ('training_walk', 'training_npc_walk',
+                     'training_npc_attacks', 'training_hero_reactions',
+                     'training_hero_attacks', 'training_wear'):
+            ui.state[name] = True
+        ui.toggle_training()
+        ui.state['skirmish_report_label'] = _Label()
+        sk = ui.state['skirmish']
+        clock = [100000]
+        shots = []
+        with mock.patch.object(time, 'monotonic',
+                               lambda: clock[0] / 1000.0):
+            def step_turn():
+                turn = ui.state['npc_turn']
+                for d in range(0, 20000):
+                    ui.npc_turn_tick(clock[0] + d)
+                    if ui.state.get('npc_turn') is not turn:
+                        break
+                clock[0] += 20000
+
+            for round_no in range(3):
+                for _n in range(3 if round_no < 2 else 2):
+                    ui._attack()
+                    st = sk['state']
+                    shots.append({
+                        'life': dict(st['life']),
+                        'pools': {k: list(v) for k, v in st['pools'].items()},
+                        'ammo': [list(e) for e in st['ammo']['hero']],
+                        'round': sk.get('round'),
+                        'attack': (None if ui.state.get('hero_attack') is None
+                                   else dict(ui.state['hero_attack'])),
+                        'training': ui.state['skirmish_training'],
+                        'saved_cast': ui.state.get('saved_cast'),
+                        'line': ui.state.get('npc_attack_line')})
+                    if (ui.state.get('hero_attack') is not None
+                            and before_last is not None
+                            and len(shots) == 8):
+                        before_last.append(sk)
+                        before_last.append(clock)
+                        return ui, sk, shots, True
+                    if ui.state.get('hero_attack') is not None:
+                        ui.hero_attack_tick(clock[0] + 2000)
+                    clock[0] += 2000
+                if round_no < 2:
+                    ui.end_turn()
+                    step_turn()
+        return ui, sk, shots, False
+
+    def test_victory_route_eight_shots(self):
+        # The route of the victory: the round table is the route's own
+        # (never fitted): three 20-damage hits, then misses and one hit,
+        # then a miss and the killing hit whose dmg (20) differs from the
+        # LIFE actually lost (19 -> 0).
+        ui, sk, shots, _returned = self._victory_route()
+        self.assertEqual([s['pools']['hero'][1] for s in shots],
+                         [26, 14, 2, 26, 14, 2, 26, 14])
+        self.assertEqual([s['life']['ilon'] for s in shots],
+                         [79, 59, 39, 39, 39, 19, 19, 0])
+        self.assertEqual([s['life']['hero'] for s in shots],
+                         [80, 80, 80, 56, 56, 56, 10, 10])
+        self.assertEqual([sum(l for _u, l in s['ammo']) for s in shots],
+                         [728, 727, 726, 725, 724, 723, 722, 721])
+        self.assertEqual([s['round'] for s in shots],
+                         [1, 1, 1, 2, 2, 2, 3, 3])
+        # the killing packet: dmg 20 recorded, 19 LIFE lost
+        self.assertEqual(shots[7]['life']['ilon'], 0)
+        self.assertEqual(sk['state']['alive']['ilon'], False)
+        self.assertFalse(ui.training())
+
+    def test_the_killing_shot_is_shown_before_the_restore(self):
+        # The eighth shot decides the battle inside the same skirmish_action
+        # call. With --training-hero-attacks the fight is published once and
+        # SHOWN: the hero's row to 1020, then the continuing death of Ilon
+        # (16 columns, c15 from 1275), the restore exactly once at 1360 with
+        # the Ilon-down reason and the hero's battle LIFE 10.
+        from unittest import mock
+        keeper = []
+        ui, sk, shots, returned = self._victory_route(before_last=keeper)
+        self.assertTrue(returned)
+        old_sk, clock = keeper
+        last = shots[7]
+        self.assertTrue(last['training'])
+        self.assertIsNotNone(last['attack'])
+        record = last['attack']
+        # the death's own column count: 16, read from the packaged die
+        # record by the bodies path (checked by the sheet and the hidden
+        # acceptance); injected here for the timeline
+        ui.state['hero_attack']['target_columns'] = 16
+        record = ui.state['hero_attack']
+        self.assertEqual(record['reaction_target'], 'ilon')
+        self.assertEqual(tuple(record['reaction_vector']), (0, 27))
+        self.assertEqual((record['row'], record['mirrored']), (0, False))
+        self.assertEqual(last['saved_cast'][0], (10, 50, 14))
+        self.assertEqual(sk['state']['life']['hero'], 10)
+        self.assertEqual(sk['state']['life']['ilon'], 0)
+        # the old battle object stays for the comparison after the restore
+        self.assertEqual(old_sk['state']['life']['ilon'], 0)
+
+        def tick(offset):
+            ui.hero_attack_tick(clock[0] + offset)
+
+        with mock.patch.object(time, 'monotonic',
+                               lambda: clock[0] / 1000.0):
+            # new orders are blocked while it shows
+            ui._attack()
+            ui.end_turn()
+            self.assertIs(ui.state['skirmish'], sk)
+            tick(1019)
+            self.assertEqual(ui.state['hero_attack']['column'], 11)
+            tick(1020)
+            self.assertIsNone(ui.state['hero_attack']['column'])
+            self.assertEqual(ui.state['hero_attack']['target_column'], 12)
+            tick(1274)
+            self.assertEqual(ui.state['hero_attack']['target_column'], 14)
+            tick(1275)
+            self.assertEqual(ui.state['hero_attack']['target_column'], 15)
+            self.assertTrue(ui.training())
+            tick(1359)
+            self.assertIsNotNone(ui.state['hero_attack'])
+            tick(1360)
+            self.assertIsNone(ui.state['hero_attack'])
+            # the ordinary restore, exactly once
+            self.assertFalse(ui.training())
+            self.assertIsNone(ui.state['skirmish'])
+            self.assertEqual(ui.state['saved_cast'][0], (80, 50, 38))
+            self.assertIn('Ilon down', self.label.text)
+            self.assertIn('hero LIFE 10', self.label.text)
+            tick(1400)
+            self.assertFalse(ui.training())
+
     def _attack_route_before_turn(self):
         """The walk and End turn without stepping the turn."""
         ui, sk = self._walk_and_end_turn()
@@ -1271,12 +1409,14 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertIsNone(ui.state.get('hero_attack'))
         self.assertNotEqual(sk.get('round'), round_before)
 
-    def test_killing_attack_keeps_no_pose(self):
-        # A hit that kills Ilon ends the training inside finish: the
-        # presentation of that attempt is never started (no stale pose
-        # over the restored scene).
+    def test_killing_attack_without_the_flag_finishes_at_once(self):
+        # Without --training-hero-attacks a hit that kills Ilon still ends
+        # the training inside finish: no presentation is started (no stale
+        # pose over the restored scene). With the flag the same kill shows
+        # first - see test_the_killing_shot_is_shown_before_the_restore.
         from unittest import mock
         ui, sk = self._attack_route()
+        ui.state['training_hero_attacks'] = False
         sk['state']['life']['ilon'] = 1
         clock = [int(time.monotonic() * 1000)]
         with mock.patch.object(time, 'monotonic',

@@ -383,7 +383,8 @@ def reaction_direction(vector, rows):
 
 def resolve_participant_reaction(actor, person_id, persons_pak,
                                  scripts_pak, family_counts, vector,
-                                 column, pad_support=False):
+                                 column, pad_support=False,
+                                 anim=REACTION_ANIM):
     """One suffer column of the shot target's reaction, or a refusal.
 
     Only the frame and the support of the ONE bound body are replaced;
@@ -394,10 +395,10 @@ def resolve_participant_reaction(actor, person_id, persons_pak,
     mirrored once as W - ax in a mirrored direction.
     """
     family = person_script_resource(scripts_pak, person_id).lower()
-    record = _geometry(persons_pak, family, REACTION_ANIM)
+    record = _geometry(persons_pak, family, anim)
     if record is None:
         raise ParticipantBodyError(
-            'no .pad action record for %s/%s' % (family, REACTION_ANIM))
+            'no .pad action record for %s/%s' % (family, anim))
     cols, rows = record[0], record[1]
     direction = reaction_direction(vector, rows)
     if direction is None:
@@ -405,7 +406,7 @@ def resolve_participant_reaction(actor, person_id, persons_pak,
     row, mirrored = direction
     body = resolve_participant_body(
         actor, person_id, persons_pak, scripts_pak, family_counts,
-        row=row, column=min(max(column, 0), cols - 1), anim=REACTION_ANIM,
+        row=row, column=min(max(column, 0), cols - 1), anim=anim,
         pad_support=pad_support)
     if mirrored:
         from PIL import Image
