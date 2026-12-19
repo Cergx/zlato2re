@@ -716,6 +716,7 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
         real_photo = ImageTk.PhotoImage
 
         pixels = ctx['pixels'] = {}
+        ctx['photo_by_name'] = {}
 
         def capturing_photo(*a, **k):
             # Only the masterless ground-image creations are recorded.
@@ -726,10 +727,43 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                 pixels[str(photo)] = hashlib.sha1(
                     a[0].tobytes()).hexdigest()
                 ctx['latest'] = a[0]
+                ctx['photo_by_name'][str(photo)] = photo
             return photo
+
+        import replay.input_play as _input_play
+        real_compose = _input_play.compose
+        ctx['compose_snap'] = None
+
+        def spy_compose(scene, player, sprite, scale=1, debug=False,
+                        viewport_offset=None, extra_persons=(),
+                        player_anchor=None):
+            ctx['compose_snap'] = {
+                'scene': scene, 'scale': scale,
+                'camera': (tuple(ctx['movement'].camera)
+                           if ctx.get('movement') is not None else None),
+                'player_xy': (None if player is None
+                              else (player.x, player.y)),
+                'sprite': None if sprite is None else sprite.copy(),
+                'player_anchor': (None if player_anchor is None
+                                  else tuple(player_anchor)),
+                'viewport': None if viewport_offset is None
+                else tuple(viewport_offset),
+                'bodies': [{'action': None,
+                            'actor': None,
+                            'world_position': (b['x'], b['y']),
+                            'anchor': tuple(b['_anchor']),
+                            'frame': b['_sprite'].copy()}
+                           for b in extra_persons],
+            }
+            return real_compose(
+                scene, player, sprite, scale=scale, debug=debug,
+                viewport_offset=viewport_offset,
+                extra_persons=extra_persons, player_anchor=player_anchor)
 
         with mock.patch.object(tkinter, 'Tk', HiddenTk), \
                 mock.patch.object(skirmish_ui, 'SkirmishUI', Capture), \
+                mock.patch.object(_input_play, 'compose',
+                                  spy_compose), \
                 mock.patch.object(ImageTk, 'PhotoImage', capturing_photo):
             with tempfile.TemporaryDirectory(
                     dir=str(ROOT / 'runs'),
@@ -1408,6 +1442,112 @@ def _ilon_area(image, view, sk):
     if box[0] < 0 or box[1] < 0 or box[2] > image.width or box[3] > image.height:
         return None
     return hashlib.sha1(image.crop(box).tobytes()).hexdigest()[:10]
+
+
+
+def _attack_row(vector, rows):
+    """The declared five-row PORT_ONLY model, written independently."""
+    import math
+    dx, dy = vector
+    if not dx and not dy:
+        return None
+    k = int(round(math.atan2(-dx, -dy) * 8 / (2 * math.pi))) % 8
+    row = min(k, 8 - k)
+    return row if 0 <= row < rows else None
+
+def _pad_record_independent(persons, family, anim):
+    """(cols, rows, frame_w, frame_h, ax, ay) parsed from the raw .pad."""
+    import struct
+    from scene_render import ANIM_ACTION
+    back = chr(92)
+    raw = persons.read('persons' + back + family + back + family + '.pad')
+    action = ANIM_ACTION[anim]
+    end = struct.unpack_from('<I', raw, 4)[0]
+    off = 12
+    while off + 44 <= end:
+        got, size = struct.unpack_from('<2I', raw, off)
+        if size < 40 or off + 4 + size > end:
+            break
+        if got == action:
+            _dur, n, width, height = struct.unpack_from('<4I', raw, off + 8)
+            tsz = struct.unpack_from('<I', raw, off + 40)[0]
+            ax, ay = struct.unpack_from('<2i', raw, off + 24)
+            rows = tsz // 8 // n if n else 0
+            return (n, rows, width, height, ax, ay)
+        off += 4 + size
+    return None
+
+
+def _sheet_cell(persons, family, anim, row, column, record):
+    """One RGBA cell cut row-major from the decoded csx, no product code."""
+    from PIL import Image
+    from csx import decode
+    cols, rows, fw, fh, _ax, _ay = record
+    back = chr(92)
+    raw = persons.read('persons' + back + family + back + 'animation'
+                       + back + anim + '.csx')
+    c = decode(raw)
+    im = Image.new('RGBA', (fw, fh), (0, 0, 0, 0))
+    px = im.load()
+    ox, oy = (column % cols) * fw, (row % rows) * fh
+    for y in range(fh):
+        for x in range(fw):
+            v = c.pixels[(oy + y) * c.width + ox + x]
+            if v == -1:
+                continue
+            pal = c.palette[v]
+            px[x, y] = (pal[2], pal[1], pal[0], 255 - pal[3])
+    return im
+
+
+def _expected_region(base, snap, region, ilon_world, ilon_cell, ilon_anchor,
+                     skip_actor=None):
+    """The whole composed frame rebuilt independently for one sample."""
+    from PIL import Image
+    canvas = base.copy()
+    layers = []
+    for body in snap['bodies']:
+        if (skip_actor is not None
+                and tuple(round(v) for v in body['world_position'])
+                == tuple(skip_actor)):
+            continue
+        layers.append((body['world_position'][1], body['frame'],
+                       body['world_position'], body['anchor']))
+    if snap['sprite'] is not None:
+        anchor = snap['player_anchor'] or (snap['sprite'].width // 2,
+                                          snap['sprite'].height)
+        layers.append((snap['player_xy'][1], snap['sprite'],
+                       snap['player_xy'], anchor))
+    if ilon_cell is not None:
+        layers.append((ilon_world[1], ilon_cell, ilon_world, ilon_anchor))
+    for _y, image, position, anchor in sorted(layers, key=lambda l: l[0]):
+        canvas.alpha_composite(image.convert('RGBA'),
+                               (int(round(position[0])) - anchor[0],
+                                int(round(position[1])) - anchor[1]))
+    # the verified Viewer transform for this fixed scenario: the world
+    # cut at the camera pasted at (0, 0) of a black 1024x768 frame, then
+    # NEAREST over the whole grid to the installed 629x472, and only then
+    # the fixed region in PhotoImage coordinates
+    x, y = snap['camera']
+    frame = Image.new('RGB', (1024, 768))
+    frame.paste(canvas.convert('RGB').crop((x, y, x + 1024, y + 720)))
+    return frame.resize((629, 472), Image.Resampling.NEAREST).crop(region)
+
+def _compare(actual, expected):
+    """Exact RGB comparison: (diffs, bbox, first differing pixel)."""
+    import numpy as np
+    a = np.asarray(actual)
+    b = np.asarray(expected)
+    if a.shape != b.shape:
+        return None
+    mask = (a != b).any(axis=2)
+    count = int(mask.sum())
+    if not count:
+        return 0, None, None
+    ys, xs = np.nonzero(mask)
+    return (count, (int(xs.min()), int(ys.min()),
+                    int(xs.max()), int(ys.max())),
+            (int(xs[0]), int(ys[0])))
 
 
 class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
@@ -2267,6 +2407,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             root.update()
             ui = ctx['captured'][-1]
             detail = ui.state.get('skirmish_report_label')
+            ctx['movement'] = ui.movement
+            import input_play as _ip
 
             def pump(wait=0.002):
                 deadline = time.perf_counter() + wait
@@ -2287,6 +2429,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             font = tkinter.font.Font(font=ui.label.cget('font'))
             stages = []
             turns = []
+            samples = []
+            region = None
+            record_fit = None
+            snap_camera = tuple(ui.movement.camera)
             began = time.monotonic()
             for turn_no in range(3):
                 end.invoke()
@@ -2300,6 +2446,63 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         pose.get(k) for k in ('actor', 'stage', 'frame'))
                     if (main, pose_key) != last:
                         last = (main, pose_key)
+                        _sk = ui.state.get('skirmish') or {}
+                        installed = ctx['photo_by_name'].get(
+                            str(ground.cget('image')))
+                        if installed is not None:
+                            from PIL import ImageTk as _ITk
+                            pixels = _ITk.getimage(installed).convert('RGB')
+                            full_size = pixels.size
+                            _snap = ctx.get('compose_snap')
+                            if region is None and _snap is not None:
+                                walker = _sk.get(
+                                    'npc_movement', {}).get('ilon')
+                                if walker is not None and \
+                                        walker.float_world is not None:
+                                    # FIXED in WORLD space on the walker's
+                                    # cell centre: the union of the stand,
+                                    # strike, old-support and doubled
+                                    # frames with margin. The camera
+                                    # scrolls, so only the world box is
+                                    # fixed and each sample maps it.
+                                    cx = walker.cell[0] * 12 + 6
+                                    cy = walker.cell[1] * 9 + 4
+                                    region = (cx - 50, cy - 135,
+                                              cx + 40, cy + 65)
+                            image_region = None
+                            if region is not None and _snap is not None \
+                                    and _snap.get('camera'):
+                                camera = _snap['camera']
+                                # verified rectangle in
+                                # PhotoImage coordinates for the
+                                # fixed scenario
+                                image_region = (400, 202, 460, 284)
+                                record_fit = 1
+                            if image_region is not None:
+                                samples.append({
+                                    'turn': turn_no + 1,
+                                    'main': main,
+                                    'pose': list(pose_key) if pose_key
+                                    else None,
+                                    't_ms': round((time.monotonic()
+                                                   - began) * 1000),
+                                    'actual': pixels.crop(image_region),
+                                    'image_region': list(image_region),
+                                    'full_size': full_size,
+                                    'render_scale': record_fit,
+                                    'snap': ctx.get('compose_snap'),
+                                    'float_world': (None if not pose_key
+                                                    or _sk.get(
+                                                        'npc_movement', {})
+                                                    .get(pose_key[0]) is None
+                                                    else tuple(_sk.get(
+                                                        'npc_movement', {})
+                                                        [pose_key[0]]
+                                                        .float_world)),
+                                    'saved_cast0': (ui.state.get('saved_cast')
+                                                    or [None])[0],
+                                    'round': _sk.get('round'),
+                                    'current': _sk.get('current')})
                         width = ui.label.winfo_width()
                         parent = ui.label.master.winfo_width()
                         border = int(ui.label.cget('borderwidth'))
@@ -2332,6 +2535,26 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                             'attacks': len([e for e in (
                                 (ui.state.get('npc_turn') or {}).get('events')
                                 or []) if e.get('hit')]),
+                            'float_world': (tuple(
+                                (sk or {}).get('npc_movement', {})
+                                .get(pose_key[0]).float_world)
+                                if pose_key and (sk or {}).get(
+                                    'npc_movement', {})
+                                .get(pose_key[0]) is not None else None),
+                            'snap': None if ctx.get('compose_snap') is None
+                            else {
+                                'scale': ctx['compose_snap']['scale'],
+                                'camera': list(ctx['compose_snap']['camera']),
+                                'player_xy': list(
+                                    ctx['compose_snap']['player_xy']),
+                                'bodies': [
+                                    [b['actor'], b['action'],
+                                     list(b['world_position']),
+                                     list(b['anchor']),
+                                     list(b['frame'].size)]
+                                    for b in ctx['compose_snap']['bodies']],
+                            },
+                            'photo_name': str(image) if image else None,
                             'ilon_area': _ilon_area(ctx.get('latest'), view,
                                                     sk),
                         })
@@ -2355,6 +2578,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                 else 140) - 2 * int(probe.cget('borderwidth')) \
                                 - 2 * int(probe.cget('padx'))
             self.assertGreater(probe.winfo_reqwidth(), 140)  # same text, real
+            record['scene'] = (ctx.get('compose_snap') or {}).get('scene')
+            record['samples'] = samples
+            record['region'] = region
+            record['fit'] = record_fit
             record.update({'stages': stages, 'turns': turns,
                            'narrow': {'available': narrow_available,
                                       'text_px': font.measure(long_text)},
@@ -2456,12 +2683,17 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         # two different areas, and the standing phase of an attempt keeps ONE
         # area (the body is back to tb_stay, not moving)
         by_frame = {}
+        attempt = 0
         for stage in stages:
             pose = stage.get('pose')
-            if pose is None or pose[2] is None or not stage['ilon_area']:
+            if pose is None:
                 continue
-            by_frame.setdefault((stage['turn'], pose[2]), set()).add(
-                stage['ilon_area'])
+            if pose[1] == 'decision' and pose[2] == 0:
+                attempt += 1
+            if pose[2] is None or not stage['ilon_area']:
+                continue
+            by_frame.setdefault((stage['turn'], attempt, pose[2]),
+                                set()).add(stage['ilon_area'])
         for key, areas in by_frame.items():
             self.assertEqual(len(areas), 1, (key, areas))
         # the holds follow the PORT_ONLY intervals within the scheduler
@@ -2483,8 +2715,152 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         import json
         out = self.ARTIFACTS / 'npc-attacks'
         out.mkdir(parents=True, exist_ok=True)
+        self._check_attack_pixels(record)
         (out / 'stages.json').write_text(
-            json.dumps(record, indent=1, ensure_ascii=False), encoding='utf-8')
+            json.dumps({k: v for k, v in record.items()
+                        if k not in ('scene', 'samples')},
+                       indent=1, ensure_ascii=False), encoding='utf-8')
+
+
+    def _check_attack_pixels(self, record):
+        """Independent pixel check of every shown attack frame.
+
+        Rebuilds the whole composed frame from the raw .pad/.csx, the
+        walker's world position, the hero's pixel position and the snapshot
+        layers - never from the production body or pose - and requires an
+        exact RGB match over one fixed region, with a unique winning column.
+        """
+        import input_play
+        from combat_sim import AI_ACTOR_PERSON_LABELS
+        from participant_body import person_script_resource
+        from person_labels import load_person_labels
+        from save_reader import load_hero_tail, load_world
+        from scene_render import _appearance_paks
+        scripts, persons = _appearance_paks()
+        with open(str(RL5_SAVE), 'rb') as handle:
+            world = load_world(handle.read())[1]
+        labels = load_person_labels()
+        person_id = [c.name for c in load_hero_tail(world).children
+                     if labels.get(c.name_id) == AI_ACTOR_PERSON_LABELS['ilon']][0]
+        family = person_script_resource(scripts, person_id).lower()
+        attack = _pad_record_independent(persons, family, 'ss_attack')
+        stay = _pad_record_independent(persons, family, 'tb_stay')
+        base = input_play._lightmap_base(record['scene'])
+        # independent pixel check: the installed PhotoImage of every
+        # attack-display sample against the world rebuilt from the decoded
+        # sheet cells (raw PAD, CSX, overlaps, Y order), in the
+        # participant's own region only - the whole-map hash also changes
+        # because of the hero
+        import hashlib
+        import json
+        from PIL import ImageChops
+        region = (400, 202, 460, 284)
+        self.assertEqual(base.size, (1200, 1062))
+        stand = _sheet_cell(persons, family, 'tb_stay', 3, 0, stay)
+        cells = [_sheet_cell(persons, family, 'ss_attack', 3, i, attack)
+                 for i in range(12)] + [stand]
+        samples = [s for s in record['samples'] if s['pose']]
+        packets, previous = [], None
+        rows, scores = [], []
+        executed, example = 0, None
+        for s in samples:
+            snap = s['snap']
+            w = tuple(round(v) for v in s['float_world'])
+            col = s['pose'][2]
+            k = 12 if col is None else col
+            if s['pose'][1] == 'decision' and previous != 'decision':
+                packets.append([])
+            if s['pose'][1] == 'result' and previous != 'result':
+                executed += 1
+            previous = s['pose'][1]
+            packets[-1].append(k)
+            # the fixed acceptance conditions of this scenario
+            self.assertEqual(snap['camera'], (176, 294))
+            self.assertEqual(snap['scale'], 1)
+            self.assertEqual(s['full_size'], (629, 472))
+            self.assertEqual(w, (882, 730))
+            self.assertEqual(
+                sum(b['world_position'] == w for b in snap['bodies']), 1)
+
+            def dif(im, anchor, double=False):
+                sn = snap
+                if double:
+                    sn = dict(snap, bodies=[
+                        b for b in snap['bodies']
+                        if b['world_position'] != w] + [
+                        dict(world_position=w, frame=stand,
+                             anchor=stay[4:])])
+                expected = _expected_region(
+                    base, sn, region, w, im, anchor,
+                    skip_actor=None if double else w)
+                self.assertEqual(s['actual'].size, expected.size)
+                return _compare(s['actual'], expected)[0]
+
+            self.assertEqual(s['actual'].size, (60, 82))
+            if example is None:
+                # a single substituted pixel must be seen
+                mutant = s['actual'].copy()
+                r, g, b = mutant.getpixel((1, 1))
+                mutant.putpixel((1, 1), (r ^ 1, g, b))
+                self.assertEqual(_compare(s['actual'], mutant)[0], 1)
+                expected = _expected_region(
+                    base, snap, region, w, cells[k],
+                    attack[4:] if k != 12 else stay[4:], skip_actor=w)
+                example = (s['actual'], expected)
+            vals = [dif(im, attack[4:] if i != 12 else stay[4:])
+                    for i, im in enumerate(cells)]
+            row = {'error': vals[k],
+                   'next_best': min(vals[:k] + vals[k + 1:])}
+            if k != 12:
+                # measurable only for a strike pose; the stand controls
+                # have no meaning and are not recorded
+                row['old_anchor'] = dif(cells[k], stay[4:])
+                row['double_body'] = dif(cells[k], attack[4:], True)
+            scores.append(row)
+            cast = s['saved_cast0'] or (None, None, None)
+            rows.append({
+                't_ms': s['t_ms'], 'turn': s['turn'],
+                'attempt': len(packets), 'stage': s['pose'][1],
+                'pose': list(s['pose']), 'labels': s['main'],
+                'life': cast[0], 'ap': cast[2],
+                'saved_cast': list(s['saved_cast0'] or ()),
+                'image_sha256': hashlib.sha256(
+                    s['actual'].tobytes()).hexdigest(),
+                'executed_attacks': executed,
+                'error': row['error'], 'next_best': row['next_best']})
+        # real time: with scheduler skips each attempt still shows two
+        # distinct pre-result columns, two post-result columns and the
+        # standing return (frame 12 is the tb_stay label)
+        self.assertEqual(len(packets), 6, [len(p) for p in packets])
+        for columns in packets:
+            self.assertGreaterEqual(len(set(columns) & set(range(5))), 2)
+            self.assertGreaterEqual(len(set(columns) & set(range(5, 12))), 2)
+            self.assertIn(12, columns)
+        self.assertEqual(executed, 6)
+        for row in scores:
+            self.assertEqual(row['error'], 0, row)
+            self.assertGreater(row['next_best'], 0, row)
+            if 'old_anchor' in row:
+                self.assertGreater(row['old_anchor'], 0, row)
+                self.assertGreater(row['double_body'], 0, row)
+        out = self.ARTIFACTS / 'npc-attacks'
+        out.mkdir(parents=True, exist_ok=True)
+        actual, expected = example
+        actual.save(out / 'example-actual.png')
+        expected.save(out / 'example-expected.png')
+        ImageChops.difference(actual, expected).save(out / 'example-diff.png')
+        manifest = {
+            'clock': 'real scheduler in this test; the controlled-clock '
+                     'boundaries are covered by the dedicated tests',
+            'base': list(base.size), 'installed': list(samples[0]['full_size']),
+            'camera': list(samples[0]['snap']['camera']),
+            'region': list(region),
+            'frames': {'attack': list(attack), 'stay': list(stay)},
+            'attempts': len(packets), 'executed': executed,
+            'samples': rows}
+        (out / 'pixel-manifest.json').write_text(
+            json.dumps(manifest, indent=1, ensure_ascii=False),
+            encoding='utf-8')
 
     def test_npc_approach_visibility_in_the_installed_image(self):
         # Real Tk through main: after End turn only the registered scheduler
