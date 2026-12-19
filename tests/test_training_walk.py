@@ -889,6 +889,38 @@ class TrainingWalkTest(unittest.TestCase):
         # the killed hero's training state is restored like the flagless run
         self.assertEqual(self._plain_state(on), self._plain_state(off))
 
+    def test_reaction_off_and_late_ticks_drop_the_record(self):
+        # OFF between hits drops the record on the next tick, ON again does
+        # not resurrect it, and a late tick past +800 clears it - no stale
+        # frame survives outside its window.
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = True
+        ui.state['training_hero_reactions'] = True
+        turn = ui.state['npc_turn']
+        started = None
+        for d in range(0, 4000):
+            ui.npc_turn_tick(5000 + d)
+            reaction = turn.get('hero_reaction')
+            if reaction is not None:
+                started = reaction['started']
+                break
+        self.assertIsNotNone(started)
+        ui.state['training_hero_reactions'] = False
+        ui.npc_turn_tick(started + 6)
+        self.assertIsNone(turn.get('hero_reaction'))
+        ui.state['training_hero_reactions'] = True
+        ui.npc_turn_tick(started + 7)
+        self.assertIsNone(turn.get('hero_reaction'))
+        for d in range(started + 8, 8000):
+            ui.npc_turn_tick(d)
+            reaction = turn.get('hero_reaction')
+            if reaction is not None:
+                ui.npc_turn_tick(reaction['started'] + 900)
+                self.assertIsNot(turn.get('hero_reaction'), reaction)
+                break
+        else:
+            self.fail('no second reaction')
+
     def test_hero_reactions_flag_requires_npc_attacks(self):
         # The whole dependency chain stays: the new flag alone is refused
         # by the parser before anything is loaded.
