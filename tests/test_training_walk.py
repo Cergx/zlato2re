@@ -836,6 +836,59 @@ class TrainingWalkTest(unittest.TestCase):
             # Ilon is standing again from +595: the hero still reaches c11
             self.assertGreaterEqual(max(seen), 734, (key, max(seen)))
 
+    def _plain(self, value):
+        # Canonical comparable form: containers are walked, the two
+        # skirmish RNGs compare by their full state, and any other object
+        # counts by its type only (no identity or address).
+        import random
+        if isinstance(value, dict):
+            return {key: self._plain(item)
+                    for key, item in sorted(value.items(), key=lambda kv: str(kv[0]))}
+        if isinstance(value, (list, tuple)):
+            return (type(value).__name__,
+                    tuple(self._plain(item) for item in value))
+        if isinstance(value, random.Random):
+            return ('Random', value.getstate())
+        if isinstance(value, (int, float, str, bool)) or value is None:
+            return value
+        return '<%s>' % type(value).__name__
+
+    def _plain_state(self, ui):
+        snapshot = self._plain(ui.state)
+        snapshot.pop('training_hero_reactions', None)
+        turn = snapshot.get('npc_turn')
+        if isinstance(turn, dict):
+            turn.pop('hero_reaction', None)
+        return snapshot
+
+    def test_hero_reactions_do_not_change_the_skirmish_outcome(self):
+        # Same clocks with and off the flag: at EVERY tick the events,
+        # both RNG states, LIFE/AP, the saved cast, the pose and hold,
+        # ammo, round, positions, camera, occupancy and the final
+        # restoration agree, while the reactions really appear.
+        off, _ = self._walk_and_end_turn()
+        off.state['training_npc_attacks'] = True
+        on, _ = self._walk_and_end_turn()
+        on.state['training_npc_attacks'] = True
+        on.state['training_hero_reactions'] = True
+        before = self._plain_state(off)
+        self.assertEqual(before, self._plain_state(on))
+        reactions = 0
+        for d in range(0, 4000):
+            off.npc_turn_tick(5000 + d)
+            on.npc_turn_tick(5000 + d)
+            if ((on.state.get('npc_turn') or {}).get('hero_reaction')
+                    is not None):
+                reactions += 1
+            self.assertEqual(self._plain_state(on), self._plain_state(off),
+                             d)
+            if (on.state.get('npc_turn') is None
+                    and off.state.get('npc_turn') is None):
+                break
+        self.assertGreater(reactions, 0)
+        # the killed hero's training state is restored like the flagless run
+        self.assertEqual(self._plain_state(on), self._plain_state(off))
+
     def test_hero_reactions_flag_requires_npc_attacks(self):
         # The whole dependency chain stays: the new flag alone is refused
         # by the parser before anything is loaded.
