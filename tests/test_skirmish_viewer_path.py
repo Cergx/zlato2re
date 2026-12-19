@@ -2858,6 +2858,87 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             json.dump(data, handle, ensure_ascii=False, indent=1,
                       default=str)
 
+    def test_two_victories_share_the_body_cache(self):
+        """Two victories in one process: the second die uses the cache.
+
+        The victory route runs twice in one hidden Viewer through OFF/ON.
+        A counter around participant_body.resolve_participant_reaction
+        proves that the first run resolves die c0 and the second one is
+        answered by the shared per-archive cache, while both records carry
+        the declared 16 columns at publication (no compositor write).
+        Each run restores exactly once and leaves no crosshair.
+        """
+        import json
+        data = {'runs': []}
+
+        def driver(ctx):
+            from unittest import mock
+            import skirmish_ui
+            import participant_body
+
+            root = ctx['root']
+            training, end, attack, ground = ctx['find'](root)
+            root.update()
+            real_resolve = participant_body.resolve_participant_reaction
+            real_restore = skirmish_ui._restore_training_snapshot
+            for index in (1, 2):
+                calls = []
+                restores = []
+
+                def counting_resolve(*a, **k):
+                    calls.append((a[6], k.get('anim')))
+                    return real_resolve(*a, **k)
+
+                def counting_restore(state, movement, snap):
+                    restores.append(1)
+                    return real_restore(state, movement, snap)
+
+                run = {'frames': []}
+                with mock.patch.object(participant_body,
+                                       'resolve_participant_reaction',
+                                       counting_resolve), \
+                        mock.patch.object(skirmish_ui,
+                                          '_restore_training_snapshot',
+                                          counting_restore):
+                    training.invoke()
+                    root.update()
+                    ui = ctx['captured'][-1]
+                    ctx['movement'] = ui.movement
+                    self.assertTrue(ui.training())
+                    self._victory_route(root, ui, end, attack, ground, ctx,
+                                        run)
+                frames = run['frames']
+                self.assertTrue(frames)
+                published = frames[0]['attack']
+                self.assertTrue(published.get('victory'))
+                self.assertEqual(published.get('target_columns'), 16)
+                self.assertIsNone(run['after']['attack'])
+                self.assertFalse(run['after']['training'])
+                self.assertNotEqual(str(ground.cget('cursor')), 'crosshair')
+                data['runs'].append({
+                    'run': index,
+                    'die_columns': sorted({c[0] for c in calls
+                                           if c[1] == 'die'}),
+                    'restores': len(restores),
+                    'target_columns': published.get('target_columns'),
+                    'frames': len(frames)})
+            # the first run resolves die c0; the second one is answered
+            # by the shared body cache, so it never resolves it again
+            self.assertIn(0, data['runs'][0]['die_columns'])
+            self.assertNotIn(0, data['runs'][1]['die_columns'])
+            for run in data['runs']:
+                self.assertEqual(run['restores'], 1, run)
+
+        self._hidden_run(1280, 720, driver, (
+            '--training-wear', '--training-walk',
+            '--training-npc-walk', '--training-npc-attacks',
+            '--training-hero-reactions', '--training-hero-attacks'))
+        out = os.path.join('runs', 'training-wear-hidden', 'victory-clock')
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, 'two-victories.json'), 'w',
+                  encoding='utf-8') as handle:
+            json.dump(data, handle, ensure_ascii=False, indent=1, default=str)
+
     def _lmb_available(self, ctx, ground, ui):
         """The display pixels of the installed frame where the enemy is
         visible, computed independently (raw layers, my own sort)."""
