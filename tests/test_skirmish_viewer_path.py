@@ -2025,7 +2025,13 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
     REACTION_ORDERS = (('base', 'armor', 'elbarms', 'helmet', 'weapon'),
                        ('base', 'armor', 'helmet', 'elbarms', 'weapon'))
     # The verified HAD/IAD record tags of the two reaction actions.
-    REACTION_TAGS = {'suffer': 0x80, 'die': 0x100}
+    REACTION_TAGS = {'suffer': 0x80, 'die': 0x100, 'ss_attack': 0x400}
+    # The hero counter-attack presentation: the mandatory columns and the
+    # opaque-pixel table of the mirrored r1 at support (655, 485), before
+    # any overlap of the neighbours.
+    ATTACK_COLUMNS = (0, 5, 11)
+    ATTACK_OPAQUE = [538, 558, 559, 561, 548, 558, 549, 549, 536, 516,
+                     517, 522]
 
     def test_hero_reactions_through_the_hidden_viewer(self):
         # The new flag through the real hidden Tk 1280x720: the hero walks
@@ -2047,34 +2053,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         def driver(ctx):
             root = ctx['root']
             training, end, _attack, ground = ctx['find'](root)
-            root.update()
-            training.invoke()
-            root.update()
-            ui = ctx['captured'][-1]
-            ctx['movement'] = ui.movement
-            # Training ON is recorded before the walk click; the walk gets
-            # its own record after the arrival asserts.
-            ctx['record']('training_on', root, ground)
-            view = widget_map_view(root, ui, ground)
-            point = view.world_to_widget((834, 778))
-            ctx['click'](ground, int(round(point[0])),
-                         int(round(point[1])))
-            self.assertIsNotNone(ui.state.get('walk_command'))
-            deadline = _time.monotonic() + 15
-            while ui.state.get('walk_command') is not None:
-                root.update()
-                self.assertLess(_time.monotonic(), deadline)
-                self.assertFalse(ctx['errors'])
-            # The documented route. The no-click start route is the control
-            # kept in runs/hero-reactions-manifest-before-route-fix.json:
-            # cell (73, 81), world (882, 733), heading 1. The expectation is
-            # never re-fitted to that actual.
-            self.assertEqual(tuple(ui.movement.current_cell), (69, 86))
-            self.assertEqual(tuple(ui.movement.controlled.world_position),
-                             (831, 779))
-            self.assertEqual(ui.movement.heading, 3)
-            self.assertEqual(tuple(ui.state['saved_cast'][0]), (80, 50, 30))
-            ctx['record']('walked', root, ground)
+            ui = self._training_walk_to_spot(root, training, ground, ctx)
             self._reaction_route(root, ui, end, ground, ctx, data)
 
         self._hidden_run(1280, 720, driver, [
@@ -2203,6 +2182,318 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                        indent=1, ensure_ascii=False, default=str),
             encoding='utf-8')
 
+    def test_hero_counterattacks_through_the_hidden_viewer(self):
+        # --training-hero-attacks through the real hidden Tk 1280x720: the
+        # same documented route (real click at the view-mapped point,
+        # arrival, one End turn), then four real Attack callbacks under a
+        # clock this driver advances. The executed attempt presents the
+        # ss_attack row of the frozen hero->Ilon direction; c0/c5/c11 of
+        # each of the three attacks and the return to the stance are
+        # captured as one shown frame (the installed ground PhotoImage by
+        # its strict name, ImageTk.getimage and the compose snapshot bound
+        # to that name), and the fourth Attack shows no shot pose at all.
+        import json
+        data = {'frames': [], 'returns': [], 'attempts': [], 'refused': []}
+
+        def driver(ctx):
+            root = ctx['root']
+            training, end, attack, ground = ctx['find'](root)
+            ui = self._training_walk_to_spot(root, training, ground, ctx)
+            self._counterattack_route(root, ui, end, attack, ground, ctx,
+                                      data)
+
+        self._hidden_run(1280, 720, driver, [
+            '--training-wear', '--training-walk', '--training-npc-walk',
+            '--training-npc-attacks', '--training-hero-reactions',
+            '--training-hero-attacks'])
+        # -- the four results: the model's own, never hardcoded ----------
+        attempts = data['attempts']
+        self.assertEqual(len(attempts), 3)
+        self.assertEqual([a['row'] for a in attempts], [1, 1, 1])
+        self.assertEqual([a['mirrored'] for a in attempts], [True] * 3)
+        for attempt in attempts:
+            self.assertEqual(tuple(attempt['vector']), (51, -49))
+            self.assertEqual(len(attempt['events']), 1)
+            event = attempt['events'][0]
+            self.assertEqual((event['src'], event['tgt']), ('hero', 'ilon'))
+            self.assertNotIn('refused', event)
+            # the shown line and the pools are the event's own numbers
+            self.assertIn('AP %d' % event['ap_after'], attempt['line'])
+            self.assertEqual(attempt['ap'], event['ap_after'])
+        self.assertIn('no-ap', data['refused'][0]['label'])
+        # the ammo stacks: one spent per executed attempt, the first one
+        stacks = [a['ammo'] for a in attempts]
+        self.assertEqual([sum(left for _u, left in s) for s in stacks],
+                         [sum(left for _u, left in stacks[0]) - n
+                          for n in (0, 1, 2)])
+        for index in range(1, len(stacks)):
+            before = stacks[index - 1]
+            after = stacks[index]
+            self.assertEqual([uid for uid, _l in after],
+                             [uid for uid, _l in before])
+            spent = [(uid, l0 - l1) for (uid, l0), (_u, l1)
+                     in zip(before, after) if l0 != l1]
+            self.assertEqual(len(spent), 1)
+            self.assertEqual(spent[0][1], 1)
+        # -- the three shown attacks against the independent pose --------
+        import numpy as np
+        from PIL import Image
+        import training_wear
+        wear = training_wear.wear_pak()
+        entries = list(training_wear.TRAINED_WORN)
+        out = self.ARTIFACTS / 'hero-counterattack'
+        out.mkdir(parents=True, exist_ok=True)
+        for stale in out.iterdir():
+            if stale.is_file():
+                stale.unlink()
+        import input_play as _ip
+        base = _ip._lightmap_base(data['frames'][0]['scene'])
+        region = self._attack_region(data['frames'], wear, entries)
+        manifest = []
+        controls = {}
+        for frame in data['frames']:
+            entry = self._check_attack_frame(frame, wear, entries, base,
+                                            region, out)
+            manifest.append({key: value for key, value in entry.items()
+                             if key not in ('actual', 'expected')})
+            for key, value in entry['controls'].items():
+                controls.setdefault(key, []).append(value)
+        # one return to the ordinary stance per attack, no stale record
+        for entry in data['returns']:
+            self.assertIsNone(entry['attack'])
+            entry['column'] = None
+            self._check_miss_frame(entry)
+        # the fixed region never crosses the window it lives in
+        window = data['frames'][0]['window']
+        self.assertTrue(window[0] <= region[0] and region[2] <= window[2]
+                        and window[1] <= region[1] and region[3] <= window[3])
+        block = {
+            'region': list(region),
+            'compared': manifest[0]['compared'],
+            'attempts': [{key: value for key, value in a.items()
+                          if key != 'events'} for a in attempts],
+            'events': [a['events'] for a in attempts],
+            'refused': data['refused'],
+            'frames': manifest,
+            'controls_min': {key: min(values)
+                             for key, values in controls.items()},
+            'opaque_reference': self.ATTACK_OPAQUE,
+            'notes': [
+                'PORT_ONLY: 12 columns of 85 ms chosen from the HAD word; '
+                'the native rate is not established',
+                'the direction is the five-row model of the frozen '
+                'hero->Ilon vector; heading 3 is never changed',
+                'the compare is the whole fixed region, exact RGB, over '
+                'the lightmap background without the hero plus the real '
+                'neighbours of the snapshot'],
+        }
+        (out / 'manifest.json').write_text(
+            json.dumps(block, indent=1, default=str), encoding='utf-8')
+
+    def _counterattack_route(self, root, ui, end, attack, ground, ctx, data):
+        """One End turn, then four real Attack callbacks, under one clock.
+
+        The turn is stepped exactly like the reaction route (7 ms of model
+        clock per pump, the real clock only runs the deadline); every
+        Attack is the registered button callback, and the presentation
+        locks the next order until the clock passes 1020 ms. One atomic
+        capture per mandatory column and one of the return to the stance.
+        """
+        import time as _time
+        from unittest import mock
+        real = _time.monotonic
+        clock = [int(real() * 1000)]
+
+        def fake():
+            return clock[0] / 1000.0
+
+        def pump(until, limit, advance=None):
+            return self._clocked_pump(root, clock, real, until, limit,
+                                      advance)
+
+        frames, returns = data['frames'], data['returns']
+        with mock.patch.object(_time, 'monotonic', fake):
+            end.invoke()
+            deadline = real() + 240
+            while real() < deadline and ui.state.get('npc_turn') is not None:
+                pump(lambda: True, 0.05, advance=7)
+            self.assertIsNone(ui.state.get('npc_turn'))
+            for number in range(1, 5):
+                attack.invoke()
+                record = ui.state.get('hero_attack')
+                if number == 4:
+                    # the refused attempt: no shot pose at all, now or
+                    # after any later pump
+                    self.assertIsNone(record)
+                    for _ in range(5):
+                        pump(lambda: True, 0.02, advance=7)
+                        self.assertIsNone(ui.state.get('hero_attack'))
+                    data['refused'].append(
+                        {'label': self._atomic_frame(ctx, ground,
+                                                    ui)['label']})
+                    break
+                self.assertIsNotNone(record, number)
+                started = record['started']
+                attempt = {
+                    'attempt': number, 'started': started,
+                    'vector': tuple(record['vector']),
+                    'row': record['row'], 'mirrored': record['mirrored'],
+                    'line': record['line'],
+                    'events': [dict(ev) for ev in record['events']],
+                    'ap': None, 'ammo': None}
+                for column in self.ATTACK_COLUMNS:
+                    clock[0] = started + column * 85 + 10
+
+                    def reached(column=column):
+                        current = ui.state.get('hero_attack') or {}
+                        return current.get('column') == column
+
+                    self.assertTrue(pump(reached, 30), (number, column))
+                    entry = self._atomic_frame(ctx, ground, ui)
+                    self.assertEqual(entry['attack']['column'], column)
+                    entry['attempt'] = number
+                    entry['column'] = column
+                    entry['set_elapsed'] = clock[0] - started
+                    frames.append(entry)
+                    if attempt['ap'] is None:
+                        attempt['ap'] = entry['ap']
+                        attempt['ammo'] = entry['ammo']
+                clock[0] = started + 1020
+                self.assertTrue(pump(
+                    lambda: ui.state.get('hero_attack') is None, 30), number)
+                entry = self._atomic_frame(ctx, ground, ui)
+                entry['attempt'] = number
+                returns.append(entry)
+                data['attempts'].append(attempt)
+
+    def _training_walk_to_spot(self, root, training, ground, ctx):
+        """Training ON, the documented click, and the arrival asserts.
+
+        The real registered click callback at the view-mapped point, the
+        walk command awaited through the viewer's own ticks, and the
+        documented route: cell (69, 86), world (831, 779), heading 3,
+        saved cast (80, 50, 30). The expectation is never re-fitted to
+        the actual.
+        """
+        import time as _time
+        root.update()
+        training.invoke()
+        root.update()
+        ui = ctx['captured'][-1]
+        ctx['movement'] = ui.movement
+        # Training ON is recorded before the walk click; the walk gets
+        # its own record after the arrival asserts.
+        ctx['record']('training_on', root, ground)
+        view = widget_map_view(root, ui, ground)
+        point = view.world_to_widget((834, 778))
+        ctx['click'](ground, int(round(point[0])), int(round(point[1])))
+        self.assertIsNotNone(ui.state.get('walk_command'))
+        deadline = _time.monotonic() + 15
+        while ui.state.get('walk_command') is not None:
+            root.update()
+            self.assertLess(_time.monotonic(), deadline)
+            self.assertFalse(ctx['errors'])
+        # The documented route. The no-click start route is the control
+        # kept in runs/hero-reactions-manifest-before-route-fix.json:
+        # cell (73, 81), world (882, 733), heading 1. The expectation is
+        # never re-fitted to that actual.
+        self.assertEqual(tuple(ui.movement.current_cell), (69, 86))
+        self.assertEqual(tuple(ui.movement.controlled.world_position),
+                         (831, 779))
+        self.assertEqual(ui.movement.heading, 3)
+        self.assertEqual(tuple(ui.state['saved_cast'][0]), (80, 50, 30))
+        ctx['record']('walked', root, ground)
+        return ui
+
+    @staticmethod
+    def _clocked_pump(root, clock, real, until, limit, advance=None):
+        """Pump the hidden root for ``limit`` real seconds.
+
+        Only the model clock handed to the viewer is advanced, never the
+        real one the deadlines run on.
+        """
+        import time as _time
+        stop = real() + limit
+        while real() < stop:
+            if advance is not None:
+                clock[0] += advance
+            root.update()
+            if until():
+                return True
+            _time.sleep(0.002)
+        return False
+
+    def _atomic_frame(self, ctx, ground, ui):
+        import numpy as np
+        from PIL import ImageTk
+        # ONE shown frame, no pump between the reads: the installed
+        # ground PhotoImage by its strict name (no fallback), its
+        # pixels, and the compose snapshot bound to that very name.
+        installed = str(ground.cget('image'))
+        photo = ctx['photo_by_name'][installed]
+        snap = ctx['snap_by_name'][installed]
+        image = np.asarray(ImageTk.getimage(photo).convert('RGBA'))
+        size = (image.shape[1], image.shape[0])
+        turn = ui.state.get('npc_turn') or {}
+        reaction = turn.get('hero_reaction')
+        sk = ui.state.get('skirmish') or {}
+        st = sk.get('state') or {}
+        ilon = (sk.get('npc_movement') or {}).get('ilon')
+        support = None
+        if snap.get('camera') and snap.get('player_xy'):
+            support = (snap['player_xy'][0] - snap['camera'][0],
+                       snap['player_xy'][1] - snap['camera'][1])
+        window = None
+        if support is not None:
+            sx, sy = size[0] / 1024.0, size[1] / 768.0
+            cx, cy = int(round(support[0] * sx)), int(round(support[1] * sy))
+            window = (max(cx - 140, 0), max(cy - 180, 0),
+                      min(cx + 140, size[0]), min(cy + 180, size[1]))
+            image = image[window[1]:window[3], window[0]:window[2]]
+        return {
+            'photo': installed, 'image': image, 'window': window,
+            'size': size,
+            'camera': (tuple(snap['camera'])
+                       if snap.get('camera') else None),
+            'player': (tuple(snap['player_xy'])
+                       if snap.get('player_xy') else None),
+            'support': support,
+            'bodies': [dict(body) for body in snap.get('bodies') or ()],
+            'reaction': None if reaction is None else dict(reaction),
+            'attack': (None if ui.state.get('hero_attack') is None
+                       else dict(ui.state['hero_attack'])),
+            'ammo': ([(uid, left) for uid, left in
+                      ((st.get('ammo') or {}).get('hero') or ())]
+                     if st else None),
+            'label': str(ui.label.cget('text'))
+                     if ui.label is not None else None,
+            'detail': ui.state.get('training_wear_detail'),
+            'training': ui.training(),
+            'pose': (None if turn.get('pose') is None
+                     else dict(turn['pose'])),
+            'due': turn.get('due'),
+            'life': (st.get('life') or {}).get('hero'),
+            'ap': ((st.get('pools') or {}).get('hero')
+                   or [None, None])[1],
+            'ilon_ap': ((st.get('pools') or {}).get('ilon')
+                        or [None, None])[1],
+            'saved_cast': [tuple(e) if isinstance(e, (list, tuple))
+                           else e for e in
+                           ui.state.get('saved_cast') or ()],
+            'line': ui.state.get('npc_attack_line'),
+            'heading': ui.movement.heading,
+            'cell': tuple(ui.movement.current_cell),
+            'world': tuple(ui.movement.controlled.world_position),
+            'ilon_cell': None if ilon is None else tuple(ilon.cell),
+            'ilon_world': (None if ilon is None
+                           or ilon.float_world is None
+                           else tuple(ilon.float_world)),
+            'scene': snap.get('scene'),
+            'save': ui.state.get('saved_save_sha256'),
+            'worn': list(ui.state.get('saved_worn') or ()),
+        }
+
+
     def _reaction_route(self, root, ui, end, ground, ctx, data):
         """Run the training turns under a clock this driver advances.
 
@@ -2222,74 +2513,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             return clock[0] / 1000.0
 
         def pump(until, limit, advance=None):
-            stop = real() + limit
-            while real() < stop:
-                if advance is not None:
-                    clock[0] += advance
-                root.update()
-                if until():
-                    return True
-                _time.sleep(0.002)
-            return False
+            return self._clocked_pump(root, clock, real, until, limit,
+                                      advance)
 
-        def atomic():
-            # ONE shown frame, no pump between the reads: the installed
-            # ground PhotoImage by its strict name (no fallback), its
-            # pixels, and the compose snapshot bound to that very name.
-            installed = str(ground.cget('image'))
-            photo = ctx['photo_by_name'][installed]
-            snap = ctx['snap_by_name'][installed]
-            image = np.asarray(ImageTk.getimage(photo).convert('RGBA'))
-            size = (image.shape[1], image.shape[0])
-            turn = ui.state.get('npc_turn') or {}
-            reaction = turn.get('hero_reaction')
-            sk = ui.state.get('skirmish') or {}
-            st = sk.get('state') or {}
-            ilon = (sk.get('npc_movement') or {}).get('ilon')
-            support = None
-            if snap.get('camera') and snap.get('player_xy'):
-                support = (snap['player_xy'][0] - snap['camera'][0],
-                           snap['player_xy'][1] - snap['camera'][1])
-            window = None
-            if support is not None:
-                sx, sy = size[0] / 1024.0, size[1] / 768.0
-                cx, cy = int(round(support[0] * sx)), int(round(support[1] * sy))
-                window = (max(cx - 140, 0), max(cy - 180, 0),
-                          min(cx + 140, size[0]), min(cy + 180, size[1]))
-                image = image[window[1]:window[3], window[0]:window[2]]
-            return {
-                'photo': installed, 'image': image, 'window': window,
-                'size': size,
-                'camera': (tuple(snap['camera'])
-                           if snap.get('camera') else None),
-                'player': (tuple(snap['player_xy'])
-                           if snap.get('player_xy') else None),
-                'support': support,
-                'bodies': [dict(body) for body in snap.get('bodies') or ()],
-                'reaction': None if reaction is None else dict(reaction),
-                'pose': (None if turn.get('pose') is None
-                         else dict(turn['pose'])),
-                'due': turn.get('due'),
-                'life': (st.get('life') or {}).get('hero'),
-                'ap': ((st.get('pools') or {}).get('hero')
-                       or [None, None])[1],
-                'ilon_ap': ((st.get('pools') or {}).get('ilon')
-                            or [None, None])[1],
-                'saved_cast': [tuple(e) if isinstance(e, (list, tuple))
-                               else e for e in
-                               ui.state.get('saved_cast') or ()],
-                'line': ui.state.get('npc_attack_line'),
-                'heading': ui.movement.heading,
-                'cell': tuple(ui.movement.current_cell),
-                'world': tuple(ui.movement.controlled.world_position),
-                'ilon_cell': None if ilon is None else tuple(ilon.cell),
-                'ilon_world': (None if ilon is None
-                               or ilon.float_world is None
-                               else tuple(ilon.float_world)),
-                'scene': snap.get('scene'),
-                'save': ui.state.get('saved_save_sha256'),
-                'worn': list(ui.state.get('saved_worn') or ()),
-            }
+        atomic = lambda: self._atomic_frame(ctx, ground, ui)
 
         attempts, frames, misses = (data['attempts'], data['frames'],
                                     data['misses'])
@@ -2626,6 +2853,167 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertTrue(any(matches), (miss['attempt'], miss['column'],
                                        matches))
 
+    def _attack_region(self, frames, wear, entries):
+        """The fixed PhotoImage rect of the counter-attack acceptance.
+
+        Computed from the frames' own support, the assembled attack base
+        rect and the stance BEFORE any comparison (never shrunk after a
+        mismatch), with an 8 px margin and clipped inside the photo.
+        Every true candidate's drawn pixels are asserted inside it by
+        ``_check_attack_frame``.
+        """
+        import numpy as np
+        import training_wear as _tw
+        frame = frames[0]
+        support = frame['support']
+        size = frame['size']
+        sx, sy = size[0] / 1024.0, size[1] / 768.0
+        _frames, rect = _tw.attack_cycle(frame['save'], frame['worn'], 1,
+                                        True)
+        stance_frames, stance_rect = _tw.stance_cycle(
+            frame['save'], frame['worn'], 3)
+        rects = [(support[0] - rect[2], support[1] - 98, rect[2], rect[3]),
+                 (support[0] - 40, support[1] - 98, rect[2], rect[3]),
+                 (support[0] - _tw.HAD_SUPPORT_LOCAL[0],
+                  support[1] - _tw.HAD_SUPPORT_LOCAL[1],
+                  stance_rect[2], stance_rect[3])]
+        wx0 = min(r[0] for r in rects)
+        wy0 = min(r[1] for r in rects)
+        wx1 = max(r[0] + r[2] for r in rects)
+        wy1 = max(r[1] + r[3] for r in rects)
+        margin = 8
+        region = (int((wx0 - margin) * sx), int((wy0 - margin) * sy),
+                  int(np.ceil((wx1 + margin) * sx)),
+                  int(np.ceil((wy1 + margin) * sy)))
+        self.assertTrue(0 <= region[0] and 0 <= region[1]
+                        and region[2] <= size[0] and region[3] <= size[1],
+                        region)
+        return region
+
+    def _check_attack_frame(self, frame, wear, entries, base, region, out):
+        """Verify one captured counter-attack column independently.
+
+        The direction is recomputed from the recorded vector with the
+        five-row model (never trusted from the record), the pose is cut
+        from the raw HAD/IAD records by hand and composed over the
+        hero-free lightmap and the real neighbours at the hero's world
+        point - the whole fixed region, exact RGB, both admissible orders.
+        Every false candidate goes through the SAME composition helper.
+        """
+        import numpy as np
+        from PIL import Image
+        import training_wear as _tw
+        from participant_body import attack_direction
+        record = frame['attack']
+        column = frame['column']
+        direction = attack_direction(tuple(record['vector']), 5)
+        self.assertEqual(direction, (record['row'], record['mirrored']))
+        self.assertEqual(direction, (1, True))
+        self.assertEqual(tuple(frame['support']), (655, 485))
+        row, mirrored = direction
+        cells, (ax_had, ay) = self._independent_cells(
+            wear, 'ss_attack', entries, row, column)
+        _frames, rect = _tw.attack_cycle(frame['save'], frame['worn'], row,
+                                        mirrored)
+        ax = rect[2] - ax_had if mirrored else ax_had
+        self.assertEqual((ax, ay), (29, 98))
+        # the whole frame is reflected ONCE about the base rect's axis,
+        # then placed with the mirrored support - the same rule the
+        # product's attack_frame uses
+        cells = self._mirror_cells(cells) if mirrored else cells
+        expected = self._wide_frame(frame, base, wear, entries, region,
+                                    row=row, ax=ax, action='ss_attack',
+                                    cells=cells)
+        window = frame['window']
+        actual = frame['image'][region[1] - window[1]:region[3] - window[1],
+                                region[0] - window[0]:region[2] - window[0],
+                                :3]
+        diffs = []
+        for order, image, _hero in expected:
+            wrong = (actual != np.asarray(image)[..., :3]).any(axis=2)
+            where = np.argwhere(wrong)[:6].tolist()
+            self.assertEqual(
+                int(wrong.sum()), 0,
+                (frame['attempt'], column, order, where, frame['detail'],
+                 frame['training']))
+            diffs.append(int(wrong.sum()))
+        # the opaque table of the earlier acceptance (mirrored r1, before
+        # any overlap of the neighbours)
+        fitted = self._place_candidate(cells, self.REACTION_ORDERS[0],
+                                       frame['support'], ax, ay,
+                                       frame['size'])
+        opaque = int((fitted[..., 3] > 0).sum())
+        self.assertEqual(opaque, self.ATTACK_OPAQUE[column], column)
+        # coverage: every drawn pixel of the true candidate is inside the
+        # fixed region
+        ys, xs = np.nonzero(fitted[..., 3])
+        self.assertTrue(region[0] <= xs.min() and xs.max() < region[2]
+                        and region[1] <= ys.min() and ys.max() < region[3],
+                        (region, xs.min(), xs.max(), ys.min(), ys.max()))
+        controls = {}
+        if column == 5:
+            def count(ax_alt, column_alt=None, cells_alt=None):
+                alt = self._wide_frame(frame, base, wear, entries, region,
+                                       row=row, ax=ax_alt,
+                                       column=column_alt,
+                                       action='ss_attack',
+                                       cells=cells_alt)
+                return min(int((actual != np.asarray(image)[..., :3])
+                               .any(axis=2).sum())
+                           for _order, image, _hero in alt)
+            straight, _ = self._independent_cells(
+                wear, 'ss_attack', entries, row, column)
+            controls['no_mirror'] = count(40, cells_alt=straight)
+            controls['wrong_support'] = count(28)
+            controls['other_column'] = count(ax, (column + 1) % 12)
+            # the stance left under the hero: its own frame at its own
+            # support, through the same product placement helper
+            stance_frames, _stance_rect = _tw.stance_cycle(
+                frame['save'], frame['worn'], 3)
+            rgba = np.asarray(stance_frames[0].convert('RGBA')).copy()
+            rgba[..., :3] &= np.array([248, 252, 248], dtype=np.uint8)
+            image = _expected_region(
+                base, {'bodies': frame['bodies'], 'sprite': None,
+                       'player_anchor': None, 'camera': frame['camera'],
+                       'player_xy': frame['player']},
+                region, None, None, None,
+                player_override=(tuple(frame['player']),
+                                 Image.fromarray(rgba, 'RGBA'),
+                                 tuple(_tw.HAD_SUPPORT_LOCAL)),
+                installed=frame['size'])
+            controls['stance_under'] = int(
+                (actual != np.asarray(image)[..., :3]).any(axis=2).sum())
+            for key, value in controls.items():
+                self.assertGreater(value, 0, key)
+        name = 'attack-a%d-c%02d' % (frame['attempt'], column)
+        Image.fromarray(actual, 'RGB').save(out / ('%s-actual.png' % name))
+        Image.fromarray(np.asarray(expected[0][1])[..., :3], 'RGB').save(
+            out / ('%s-expected.png' % name))
+        diff = np.zeros_like(actual)
+        where = (actual != np.asarray(expected[0][1])[..., :3]).any(axis=2)
+        diff[where] = np.abs(
+            actual.astype(int)
+            - np.asarray(expected[0][1])[..., :3].astype(int)
+        )[where].clip(0, 255).astype(np.uint8)
+        Image.fromarray(diff, 'RGB').save(out / ('%s-diff.png' % name))
+        return {
+            'name': name, 'attempt': frame['attempt'], 'column': column,
+            'photo': frame['photo'],
+            'started': record['started'],
+            'set_elapsed': frame['set_elapsed'],
+            'vector': list(record['vector']),
+            'row': row, 'mirrored': mirrored, 'anchor': [ax, ay],
+            'support': list(frame['support']),
+            'camera': list(frame['camera']), 'player': list(frame['player']),
+            'life': frame['life'], 'ap': frame['ap'],
+            'saved_cast0': list(frame['saved_cast'][0]),
+            'opaque_measured': opaque,
+            'compared': int(actual.shape[0] * actual.shape[1]),
+            'diff_orders': diffs,
+            'controls': controls,
+            'actual': actual, 'expected': np.asarray(expected[0][1])[..., :3],
+        }
+
     def _wide_region(self, frames, wear, entries):
         """One fixed PhotoImage rectangle covering the stance and both
         reaction orders of every checked frame, with margin.
@@ -2684,18 +3072,26 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                                     ys.max()))
         return region
 
-    def _wide_frame(self, frame, base, wear, entries, region):
+    def _wide_frame(self, frame, base, wear, entries, region, row=3,
+                    ax=None, column=None, action=None, cells=None):
         """The independent whole-region composition of one shown frame.
 
         Returns [(order, expected PIL image, hero rect)] - the background is
         the lightmap without the hero, the real neighbours come from the
-        compose snapshot, and the independently assembled reaction is
-        inserted at the hero's own world Y.
+        compose snapshot, and the independently assembled pose is inserted
+        at the hero's own world Y. The default is the reaction row; the
+        counter-attack passes its own row, mirrored support and column.
         """
         import numpy as np
         from PIL import Image
-        cells, (ax, ay) = self._independent_cells(
-            wear, frame['action'], entries, 3, frame['column'])
+        if cells is None:
+            cells, (ax_had, ay) = self._independent_cells(
+                wear, action or frame['action'], entries, row,
+                frame['column'] if column is None else column)
+        else:
+            ay = 98
+        ax = ax if ax is not None and cells is not None else (
+            ax_had if ax is None else ax)
         base_x = [x for kind, _c, x, _y in cells if kind == 'base'][0]
         base_y = [y for kind, _c, _x, y in cells if kind == 'base'][0]
         snap = {'bodies': frame['bodies'], 'sprite': None,
@@ -2899,6 +3295,19 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                               row, column), x, y))
         # the action's own HAD support (h1[6], h1[7]), never the stance's
         return cells, (base_h1[6], base_h1[7])
+
+    @staticmethod
+    def _mirror_cells(cells):
+        """[(kind, mirrored cell, x', y)] about the base rect's axis.
+
+        The whole frame is reflected once (W - x - w of each cell in the
+        base rect's coordinates), never each layer by a different rule.
+        """
+        base = [cell for kind, cell, _x, _y in cells if kind == 'base'][0]
+        base_x = [x for kind, _c, x, _y in cells if kind == 'base'][0]
+        return [(kind, cell[:, ::-1],
+                 2 * base_x + base.shape[1] - x - cell.shape[1], y)
+                for kind, cell, x, y in cells]
 
     @staticmethod
     def _raw_cell(sheet, columns, rows, row, column):

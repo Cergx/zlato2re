@@ -522,6 +522,9 @@ class SkirmishUI:
             'column': 0, 'row': row, 'mirrored': mirrored,
             'vector': vector, 'events': [dict(ev) for ev in attempt],
             'line': line}
+        # c0 is shown at publication: the action's own refresh ran before
+        # this record existed, so the first column needs its own repaint.
+        self._refresh()
 
     def move(self, screen_x, screen_y, now_ms=None):
         self._guard('move', lambda: self._move(screen_x, screen_y, now_ms))

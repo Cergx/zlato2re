@@ -3546,9 +3546,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     record['row'], record['mirrored'],
                     record.get('column') or 0)
             except WearStaticError as exc:
-                state['training_wear_detail'] = (
-                    'hero attack presentation refused: %s' % exc)
-                return None
+                # the refusal reason is kept in the details even when the
+                # stance is shown underneath it
+                return 'hero attack presentation refused: %s' % exc
             state['training_wear_detail'] = (
                 'Hero counter-attack (PORT_ONLY): ss_attack r%dc%d %s, '
                 'vector %s, support %s, 85 ms per column'
@@ -3573,14 +3573,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             training_stance.update(
                 movement.tick_clock if movement is not None else None, True,
                 movement.heading if movement is not None else None)
+            attack_reason = None
             attack = hero_attack_presentation()
-            if attack is not None:
+            if isinstance(attack, str):
+                # the refusal keeps the ordinary display and its reason
+                attack_reason = attack
+                attack = None
+            elif attack is not None:
                 return attack
             reaction = hero_reaction_presentation()
             if reaction is not None:
                 return reaction
             if training_stance.frame() is not None:
-                state['training_wear_detail'] = training_stance.detail
+                detail = training_stance.detail
+                state['training_wear_detail'] = (
+                    '%s; %s' % (attack_reason, detail)
+                    if attack_reason else detail)
                 return training_stance
             cycle_reason = training_stance.detail
         elif training_stance is not None:
