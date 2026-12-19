@@ -1356,6 +1356,34 @@ class TrainingWalkTest(unittest.TestCase):
             self.assertFalse(ui2.hero_attack_tick(rec2['started'] + 5000))
             self.assertFalse(ui2.training())
 
+    def test_the_victory_clock_is_independent_of_rendering(self):
+        # The same eighth shot with no show at all, a repeated redraw and
+        # one jump straight to +1275: the record's own clock answers, the
+        # column is a pure function of the elapsed time.
+        keeper = []
+        ui, sk, shots, returned = self._victory_route(before_last=keeper)
+        self.assertTrue(returned)
+        record = ui.state['hero_attack']
+        self.assertEqual(record.get('target_columns'), 16)
+        # repeated refresh (the controller's redraw callback) is inert
+        redraws = len(self.refreshes)
+        for _n in range(5):
+            ui.refresh()
+        self.assertEqual(len(self.refreshes) - redraws, 5)
+        self.assertEqual(record['target_column'], 0)
+        self.assertEqual(record['column'], 0)
+        # the first show is skipped entirely: one jump lands on c15
+        ui.hero_attack_tick(record['started'] + 1275)
+        self.assertEqual(record['target_column'], 15)
+        self.assertIsNone(record['column'])
+        # still held one millisecond before the end, one restore at 1360
+        ui.hero_attack_tick(record['started'] + 1359)
+        self.assertIsNotNone(ui.state['hero_attack'])
+        ui.hero_attack_tick(record['started'] + 1360)
+        self.assertIsNone(ui.state['hero_attack'])
+        self.assertFalse(ui.training())
+        self.assertEqual(ui.state['saved_cast'][0], (80, 50, 38))
+
     def test_victory_off_discard_and_stale_ticks(self):
         # OFF during the victory presentation restores the snapshot once,
         # a discard drops it without restoring, and a tick of the old

@@ -404,6 +404,45 @@ class ParticipantBodyTest(unittest.TestCase):
         self.assertEqual(bodies['ilon']['action'], 'die')
         self.assertEqual(saved['hero_attack']['target_columns'], 3)
 
+    def test_a_transient_c0_refusal_keeps_the_declared_length(self):
+        # One picture refusing at c0 is not corrupt metadata: the declared
+        # length stays, the reason is shown, and the next column retries
+        # and resolves. Unknown metadata (no declaration) is the separate
+        # safe case pinned by the controller timeline test.
+        from unittest import mock
+        import participant_body
+        from input_play import skirmish_participant_bodies
+        sk = {'state': {'positions': {'hero': (69, 86), 'ilon': (73, 81)}}}
+        saved = {'saved_children': self.children,
+                 'hero_attack': {'reaction_target': 'ilon',
+                                 'reaction_vector': (0, 27),
+                                 'target_column': 0, 'column': 0,
+                                 'target_anim': 'die',
+                                 'target_columns': 16}}
+        real = participant_body.resolve_participant_reaction
+        calls = []
+
+        def flaky(*a, **k):
+            calls.append(a[6])
+            if len(calls) == 1:
+                raise ParticipantBodyError('transient c0 read error')
+            return real(*a, **k)
+
+        with mock.patch.object(participant_body,
+                               'resolve_participant_reaction', flaky):
+            bodies, _refusals = skirmish_participant_bodies(
+                saved, sk, self.persons, self.scripts, pad_support=True)
+            self.assertEqual(saved['hero_attack']['target_columns'], 16)
+            self.assertIn('transient c0 read error',
+                          bodies['ilon']['walk_reason'])
+            saved['hero_attack']['target_column'] = 1
+            saved['hero_attack']['column'] = 1
+            bodies, refusals = skirmish_participant_bodies(
+                saved, sk, self.persons, self.scripts, pad_support=True)
+            self.assertEqual(refusals, {})
+            self.assertEqual(bodies['ilon']['action'], 'die')
+            self.assertEqual(saved['hero_attack']['target_columns'], 16)
+
     def test_a_cached_reaction_refusal_retries_on_the_next_column(self):
         from unittest import mock
         import input_play
