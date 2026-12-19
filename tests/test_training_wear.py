@@ -312,7 +312,9 @@ class TrainingWearCompositionTest(unittest.TestCase):
         for feet, expect_green in ((y + 10, True), (y - 40, False)):
             image, _m = self._compose(
                 StaticFrame(self._wear_sprite()),
-                bodies=[{'frame': green, 'world_position': (x + probe[0] - 27, feet)}])
+                bodies=[{'frame': green,
+                         'world_position': (x + probe[0] - 27, feet),
+                         'anchor': (5, 10)}])
             frame = np.asarray(image).astype(int)
             camera = tuple(movement.camera)
             fx = x + probe[0] - 27 - 5 - camera[0]

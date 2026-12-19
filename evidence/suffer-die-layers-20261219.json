@@ -1,0 +1,105 @@
+{
+ "title": "Hero suffer/die layers, order ambiguity and reaction packets",
+ "date": "2026-12-19",
+ "tool": "replay/training_wear.py (orders, descriptors path), replay/wear_static.py (assembly model), tests/test_training_walk.py (controller)",
+ "command": "python tests/test_training_walk.py TrainingWalkTest.test_three_turns_classify_the_hero_reactions",
+ "save": {
+  "path": "tests/fixtures/skirmish/rl5-viewer-slot1.sav",
+  "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+  "worn": "armor Dospeh_serebro, elbarms Ponogi_platina, helmet Diadem_goluboy, weapon Arbalet_platina",
+  "profile": "xbows_guns"
+ },
+ "descriptors": {
+  "source": "HAD base and IAD per kind, tag 0x80 suffer / 0x100 die, DIRECT",
+  "suffer_had_h1": [78, 12, 145, 137, 63, 97, 37, 82, 0, 0, 480],
+  "die_had_h1": [85, 12, 95, 142, 136, 126, 87, 77, 0, 0, 480],
+  "local_support": {"suffer": [37, 82], "die": [87, 77]},
+  "canvas_support": [182, 219],
+  "canvas_support_rule": "base origin (h1[2], h1[3]) + local support (h1[6], h1[7]) - the same for both actions",
+  "cells": "both actions 12x5: base HAD table 60 entries, every worn kind 60",
+  "header_first_word": "does not prove the native tempo by itself"
+ },
+ "order_analysis": {
+  "model": "replay/wear_static.py assembly (measured 565 model, RGB565 quantisation, per-pixel possible tops)",
+  "exact_cells_of_60": {
+   "suffer": {"admissible_orders_8": 5, "stance_orders_5": 8},
+   "die": {"admissible_orders_8": 15, "stance_orders_5": 15}
+  },
+  "ambiguous_pixels_by_possible_top_pair_five_orders": {
+   "suffer": {"elbarms/weapon": 610, "armor/helmet": 2},
+   "die": {"elbarms/weapon": 815, "armor/helmet": 16, "elbarms/helmet": 4}
+  },
+  "admissible_extra_for_suffer": {"helmet/weapon": 24}
+ },
+ "two_orders_after_elbarms_below_weapon_and_armor_below_helmet": {
+  "remaining": [
+   ["base", "armor", "elbarms", "helmet", "weapon"],
+   ["base", "armor", "helmet", "elbarms", "weapon"]
+  ],
+  "helmet_elbarms_swapped": true,
+  "visible_result_equal_cells": {"suffer": 60, "die": 59},
+  "die_distinguishing_cell": [4, 7],
+  "four_points_canvas": [[190, 225], [190, 226], [189, 227], [188, 228]],
+  "four_points_local_from_182_219": [[8, 6], [8, 7], [7, 8], [6, 9]],
+  "helmet_above_elbarms_colours": [[80, 96, 104], [88, 100, 104], [128, 132, 128], [80, 96, 104]],
+  "elbarms_above_helmet_colours": [[40, 40, 32], [40, 40, 32], [40, 40, 32], [48, 48, 32]],
+  "swap_counterexample": "exchanging helmet/elbarms in the second order yields exactly the first order",
+  "one_more_relation_elbarms_below_helmet_on_the_five": {
+   "remaining_orders": 1,
+   "order": ["base", "armor", "elbarms", "helmet", "weapon"],
+   "why_not_native": "a single order is unambiguous by construction; the narrowing came from the relation count, not from new evidence"
+  }
+ },
+ "seq": {
+  "source": "SEQ files wear\\xbows_guns\\seq\\<action>_<kind>.seq, DIRECT",
+  "all_rows_both_animations": {"armor": 2, "elbarms": 2, "helmet": 3, "weapon": 4},
+  "shape": "12 columns x 5 rows each",
+  "claim": "the coincidence with a plausible order is NOT taken as proof that SEQ is the sort"
+ },
+ "reactions": {
+  "driver": "three End turns after (69,86), training_npc_attacks=True, no RNG/LIFE/packet substitution",
+  "packets": [
+   {"packet": "hit 24", "turn": 1, "dmg": 24, "after": "Ilon AP 17->9, hero LIFE 80->56", "reaction": "suffer"},
+   {"packet": "hit 21", "turn": 1, "dmg": 21, "after": "Ilon AP 9->1, hero LIFE 56->35", "reaction": "suffer"},
+   {"packet": "miss", "turn": 2, "dmg": 0, "after": "Ilon AP 20->12, hero LIFE 35", "reaction": null},
+   {"packet": "miss", "turn": 2, "dmg": 0, "after": "Ilon AP 12->4, hero LIFE 35", "reaction": null},
+   {"packet": "hit 24", "turn": 3, "dmg": 24, "after": "Ilon AP 20->12, hero LIFE 35->11", "reaction": "suffer"},
+   {"packet": "Hero DOWN", "turn": 3, "dmg": 11, "after": "Ilon AP 12->4, hero LIFE 0", "reaction": "die"}
+  ],
+  "rules": [
+   "decision, approach and end-turn are not strikes and start no reaction",
+   "the killing packet yields exactly one die",
+   "classified from the packet's own src/tgt/hit/dmg/death at publication, never by reading the next decision",
+   "a miss is an executed attempt but no reaction"
+  ]
+ },
+ "existing_data_search": {
+  "budget": "bounded, under 10 minutes",
+  "searched": [
+   "evidence/training-wear-20261218.json",
+   "evidence/training-wear-stance-20261218.json",
+   "evidence/wear-arrival-registration-20261218.json",
+   "evidence/wear-static-assembly-20261218.json",
+   "order consumers in replay/training_wear.py"
+  ],
+  "result": "all concern the stance (tb_stay/rt_stay) orders; none carries a suffer/die frame or an order consumer",
+  "boundary": "no native frame separating the two orders is known"
+ },
+ "display_contract": {
+  "status": "proposal, PORT_ONLY; no durations changed, no graphics",
+  "hold_ms": 800,
+  "columns": 12,
+  "interval_hypotheses_ms": {"78": 936, "85": 1020},
+  "fits_after_the_result": false,
+  "why_the_split_fits": "5 columns in the decision window (0..340 ms), the rest from the result (+0..510 ms); the fifth interval is the measured shortened 60 ms",
+  "skipped_ticks": "frame = elapsed // interval; missed columns are dropped, never replayed, the next window is never fast-forwarded, the result is never predicted",
+  "last_column": "only truncated at the 800 ms restore; a full display needs an explicit hold decision",
+  "restore": "the stand is restored unconditionally at 800 ms",
+  "separate_inputs": ["direction selection", "measured anchor placement", "the logical event from the packet"]
+ },
+ "boundaries": [
+  "no native draw order, no SEQ meaning and no native tempo is claimed",
+  "the distinguishing points are measured in the assembly model, not on a native frame",
+  "the reaction packets come from the headless controller, not the Viewer; the hidden-run timing and cancellation of the reaction display are not asserted"
+ ]
+}

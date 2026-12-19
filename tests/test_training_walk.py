@@ -688,6 +688,45 @@ class TrainingWalkTest(unittest.TestCase):
                 break
         return ui, sk, turn, lines
 
+    def test_three_turns_classify_the_hero_reactions(self):
+        # The hero reaction is classified per complete packet from the
+        # packet's own src/tgt/hit/dmg/death at its publication - never by
+        # reading the next decision: turn 1 hits twice, turn 2 misses twice,
+        # turn 3 hits and then kills. A miss is an executed attempt but no
+        # reaction; the killing packet yields exactly one die.
+        ui, sk = self._walk_and_end_turn()
+        ui.state['training_npc_attacks'] = True
+        ui.state['skirmish_report_label'] = _Label()
+        results, reactions = [], []
+        for turn_no in range(3):
+            turn = ui.state['npc_turn']
+            for d in range(0, 8000):
+                ui.npc_turn_tick(5000 + turn_no * 10000 + d)
+                line = ui.state.get('npc_attack_line') or ''
+                if not line or (results and results[-1] == line):
+                    continue
+                if ' hit ' in line or ' miss ' in line or 'DOWN' in line:
+                    results.append(line)
+                    if 'DOWN' in line:
+                        reactions.append('die')
+                    elif ' hit ' in line:
+                        reactions.append('suffer')
+                    else:
+                        reactions.append(None)
+                if ui.state.get('npc_turn') is not turn:
+                    break
+            if sk['state']['life']['hero'] <= 0:
+                break
+            ui.end_turn()
+        self.assertEqual(reactions,
+                         ['suffer', 'suffer', None, None, 'suffer', 'die'],
+                         results)
+        self.assertEqual(reactions.count('die'), 1)
+        # LIFE at publication: the hits lower it, the misses keep it
+        for line, life in zip(results, (56, 35, 35, 35, 11, 0)):
+            self.assertIn('LIFE %d' % life, line)
+        self.assertIn('Ilon -> Hero', results[0])
+
     def test_npc_attacks_are_staged_for_display(self):
         ui, sk, turn, lines = self._run_turn(True)
         text = [line for _d, line in lines]
