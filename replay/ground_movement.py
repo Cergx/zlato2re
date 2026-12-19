@@ -513,6 +513,7 @@ class GroundMovement:
             'accepted': accepted,
             'refusal': None if accepted else sandbox.route_error,
             'route': tuple(sandbox.route) if accepted else (),
+            'cells': (),
             'cell': tuple(sandbox.current_cell),
             'target_reached': False,
             'float': tuple(sandbox.controlled.float_world),
@@ -530,19 +531,22 @@ class GroundMovement:
         # command never restarts it): simulate from that phase so a jump
         # cannot burn a huge batch of no-op ticks. The executed state
         # sequence does not depend on the phase.
-        now = (sandbox._last_tick if sandbox._last_tick is not None
-               else now_ms)
+        cells = [sandbox.current_cell]
         ticks = 0
         while (sandbox.moving or sandbox.turning) and ticks < max_ticks:
-            now += sandbox.tick_ms + 1
-            before = sandbox.processed_ticks
-            sandbox.advance(now)
-            ticks += sandbox.processed_ticks - before
+            # Strict >, relative to the last processed tick, not to the
+            # previous query. Never batch several publications into one.
+            sandbox.advance(sandbox.tick_clock + sandbox.tick_ms + 1)
+            ticks += 1
+            if cells[-1] != sandbox.current_cell:
+                cells.append(sandbox.current_cell)
+        bounded = sandbox.moving or sandbox.turning
         combat = sandbox.combat
         ap_after = combat.ap if combat is not None else None
         result.update({
             'cell': tuple(sandbox.current_cell),
-            'target_reached': tuple(sandbox.current_cell) == target,
+            'cells': () if bounded else tuple(cells),
+            'target_reached': not bounded and sandbox.current_cell == target,
             'float': tuple(sandbox.controlled.float_world),
             'ap_after': ap_after,
             'cost': (ap_before - ap_after)
@@ -551,7 +555,7 @@ class GroundMovement:
                             if combat is not None else None),
             'stopped': combat.stopped if combat is not None else None,
             'ticks': ticks,
-            'bounded': ticks >= max_ticks,
+            'bounded': bounded,
         })
         return result
 

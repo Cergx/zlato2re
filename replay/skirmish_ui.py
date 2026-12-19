@@ -199,6 +199,7 @@ class SkirmishUI:
         self._cancel_npc_turn()
         snapshot = self.state.pop(_SNAPSHOT_KEY, None)
         self.state['skirmish_training'] = False
+        self.state.pop('move_preview_cache', None)
         self.state['training_wear_detail'] = None
         self._button('Training skirmish: off')
         if snapshot is not None:
@@ -219,6 +220,7 @@ class SkirmishUI:
         self.state['hero_attack'] = None
         self.state.pop(_SNAPSHOT_KEY, None)
         self.state['skirmish_training'] = False
+        self.state.pop('move_preview_cache', None)
         self.state['skirmish'] = None
         self.state['training_wear_detail'] = None
         self._button('Training skirmish: off')
@@ -568,6 +570,9 @@ class SkirmishUI:
         forecast = self.movement.preview_command(
             target, int(time.monotonic() * 1000), ap=ap,
             max_ap=(st.get('turn_ap') or {}).get('hero', ap))
+        if forecast['bounded']:
+            return {'ok': False, 'target': target, 'bounded': True,
+                    'reason': 'preview limit reached', 'reached': False}
         if not forecast['accepted']:
             return {'ok': False, 'target': target,
                     'reason': forecast['refusal'] or 'no route',
@@ -581,6 +586,7 @@ class SkirmishUI:
                 'cost': forecast['cost'], 'left': forecast['ap_after'],
                 'ap_before': forecast['ap_before'],
                 'route': forecast['route'],
+                'cells': forecast['cells'],
                 'accumulator': forecast['accumulator'],
                 'float': forecast['float'],
                 'ticks': forecast['ticks'],

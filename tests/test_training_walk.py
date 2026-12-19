@@ -1426,6 +1426,86 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertIs(ui.state['skirmish']['state']['pools']['hero'],
                       before['pools_obj'])
 
+    def _trace_preview(self, ui, target):
+        from itertools import groupby
+        from replay.combat_sim import skirmish_move_begin, skirmish_move_advance
+        mv, sk = ui.movement, ui.state['skirmish']
+        start = mv.current_cell
+        ap = sk['state']['pools']['hero'][1]
+        before = self._walk_state(ui)
+        prediction = ui.move_preview(target)
+        self._assert_walk_state_untouched(ui, before)
+        command = skirmish_move_begin(sk, target, (mv.tick_clock or 1000) + 1,
+                                      movement=mv, record=True)
+        for _ in range(500):
+            if command['finished']:
+                break
+            # Independent regular clock. Verify no published step is missed.
+            skirmish_move_advance(sk, command, mv.tick_clock + 1 + mv.tick_ms)
+        self.assertTrue(command['finished'])
+        steps = command['steps']
+        self.assertEqual([s['ticks'] for s in steps],
+                         list(range(1, command['ticks'] + 1)))
+        cells = tuple(k for k, _ in groupby([start] + [s['cell'] for s in steps]))
+        self.assertEqual(prediction['cells'], cells)
+        event = command['final'][0]  # before automatic turn refill
+        self.assertEqual(prediction['float'], steps[-1]['float'])
+        self.assertEqual(prediction['ap_before'], ap)
+        self.assertEqual((prediction['stop_cell'], prediction['cost'],
+                          prediction['left'], prediction['accumulator']),
+                         (event['cell'], ap - event['ap_after'],
+                          event['ap_after'], event['acc_after']))
+        self.assertEqual(cells[-1], event['cell'])
+        return prediction
+
+    def test_three_successive_moves_stop_before_the_refill(self):
+        ui = self._ui()
+        ui.toggle_training()
+        for target, stop, cost, left, acc in (
+                ((69, 86), (69, 86), 8, 30, 6),
+                ((66, 86), (66, 86), 4, 26, 4),
+                ((55, 65), (56, 66), 26, 0, 1)):
+            p = self._trace_preview(ui, target)
+            self.assertEqual((p['stop_cell'], p['cost'], p['left'],
+                              p['accumulator']), (stop, cost, left, acc))
+            if target == TARGET:
+                self.assertEqual(p['route'], ((73, 83), TARGET, TARGET))
+                self.assertEqual(p['cells'], (
+                    (73, 81), (73, 82), (73, 83), (72, 84),
+                    (71, 84), (71, 85), (70, 85), TARGET))
+        self.assertEqual(p['stop_reason'], 'AP exhausted')
+        self.assertNotIn(target, p['cells'])
+        self.assertAlmostEqual(p['float'][0], 674.467, places=3)
+        self.assertAlmostEqual(p['float'][1], 600.121, places=3)
+
+    def test_detour_and_incomplete_preview_cells(self):
+        ui = self._ui()
+        ui.toggle_training()
+        mv = ui.movement
+        target = (76, 77)
+        self.assertIsNone(mv.route_world.direct_route(mv.current_cell, target))
+        blocked = mv.preview_command((54, 67), 1000, ap=38)
+        self.assertFalse(blocked['accepted'])
+        self.assertEqual(blocked['cells'], ())
+        limit = mv.preview_command(target, 1000, ap=38, max_ticks=5)
+        self.assertTrue(limit['bounded'])
+        self.assertEqual(limit['cells'], ())
+        self.assertFalse(limit['target_reached'])
+        self.assertEqual(self._trace_preview(ui, target)['stop_cell'], target)
+
+    def test_route_preview_requires_rl5_and_hero_attacks(self):
+        import contextlib
+        import io
+        from replay.input_play import main
+        for args, reason in (([], '--play rl_5'),
+                             (['--play', 'l1_3'], '--play rl_5'),
+                             (['--play', 'rl_5'], '--training-hero-attacks')):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as ex:
+                main(args + ['--training-route-preview'])
+            self.assertEqual(ex.exception.code, 2)
+            self.assertIn('--training-route-preview requires ' + reason, err.getvalue())
+
     def test_move_preview_matches_the_execution_and_writes_nothing(self):
         # The forecast is the executor's own code on an isolated copy:
         # every case is compared against the REAL command executed on

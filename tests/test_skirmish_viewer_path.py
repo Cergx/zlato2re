@@ -7741,6 +7741,333 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertIn('Training wear ON',
                       str(shared['on_again'].get('report')))
 
+    def test_training_route_overlay(self):
+        import json
+        import tempfile
+        import time
+        from unittest.mock import patch
+        from automation.host_paths import assert_writable_target
+        import replay.input_play as ip
+
+        parent = assert_writable_target('runs/training-wear-hidden/move-overlay')
+        parent.mkdir(parents=True, exist_ok=True)
+        out = Path(tempfile.mkdtemp(dir=parent, prefix='tk-'))
+        flags = ('--training-wear', '--training-walk', '--training-npc-walk',
+                 '--training-npc-attacks', '--training-hero-reactions',
+                 '--training-hero-attacks')
+        for width, height in ((1280, 720), (1440, 1040)):
+            routes = []
+            for enabled in (False, True):
+                run = {'size': (width, height), 'enabled': enabled,
+                       'orders': [], 'frames': {}}
+                key = '%s-%s' % (width, 'on' if enabled else 'off')
+
+                def driver(ctx):
+                    self._route_overlay_drive(ctx, run, routes, out)
+
+                with patch.object(ip, '_overlay_static_hud',
+                                  wraps=ip._overlay_static_hud) as hud:
+                    def instrument(ctx):
+                        ctx['hud'] = hud
+                        driver(ctx)
+                    self._hidden_run(width, height, instrument, flags + (
+                        ('--training-route-preview',) if enabled else ()))
+                (out / (key + '.json')).write_text(
+                    json.dumps(run, indent=1, default=str), encoding='utf-8')
+                if enabled:
+                    self.assertEqual(routes, run['orders'])
+                else:
+                    routes = run['orders']
+
+    def _route_overlay_drive(self, ctx, run, routes, out):
+        import time
+        import hashlib
+        import itertools
+        import numpy as np
+        from unittest.mock import patch
+        from PIL import Image, ImageTk, ImageChops
+        import combat_sim
+        import replay.input_play as ip
+        root = ctx['root']
+        training, end, attack, ground = ctx['find'](root)
+        enabled = run['enabled']
+        training.invoke()
+        root.update()
+        ui = ctx['captured'][-1]
+        mv = ctx['movement'] = ui.movement
+        state = ui.state
+        # Freeze the scheduler, not the executor. Drive the same walk_tick
+        # one published tick at a time, independent of host render latency.
+        root.after_cancel(state['movement_after_id'])
+        ui.refresh()
+        self.assertFalse(root.winfo_ismapped())
+
+        def point(cell):
+            view = widget_map_view(root, ui, ground)
+            return tuple(round(v) for v in view.world_to_widget(
+                (cell[0] * 12 + 6, cell[1] * 9 + 4)))
+
+        def motion(xy):
+            ctx['send'](ground, '<Motion>', *xy)
+
+        def name():
+            return str(ground.cget('image'))
+
+        def hint():
+            return str(state['skirmish_lmb_hint'].cget('text'))
+
+        def pixels(key):
+            photo = ctx['photo_by_name'][key]
+            self.assertEqual(str(photo), key)
+            return ImageTk.getimage(photo).convert('RGB')
+
+        def pair():
+            installed = name()
+            snap = ctx['snap_by_name'][installed]
+            self.assertIs(snap, ctx['compose_snap'])
+            clean = next(k for k, s in ctx['snap_by_name'].items() if s is snap)
+            return installed, clean, snap
+
+        def clear():
+            installed, clean, _ = pair()
+            self.assertEqual(installed, clean, hint())
+            self.assertIsNone(ImageChops.difference(
+                pixels(installed), pixels(clean)).getbbox())
+
+        def measure(tag, target, cells, kind='goal'):
+            installed, clean, snap = pair()
+            self.assertNotEqual(installed, clean, (tag, hint()))
+            base, actual = pixels(clean), pixels(installed)
+            diff = ImageChops.difference(actual, base)
+            for label, im in [('actual', actual), ('clean', base), ('diff', diff)]:
+                im.save(out / ('%d-%s-%s.png' % (run['size'][0], tag, label)))
+            changed = np.any(np.asarray(diff) != 0, axis=2)
+            camera = snap['camera']
+            self.assertEqual(camera, mv.camera)
+            fw, fh = mv.scenario['frame_size']
+            sx, sy = actual.width / fw, actual.height / fh
+            # Reconstruct occlusion from the actual sprites and HUD, NOT
+            # the input mask, overlay mask, or preview's coordinate mapper.
+            bodies = Image.new('L', (fw, fh))
+            hero = snap['sprite']
+            for sprite, pos, anchor in [
+                    (hero, snap['player_xy'], snap['player_anchor'] or
+                     (hero.width // 2, hero.height)),
+                    *((b['frame'], b['world_position'], b['anchor'])
+                      for b in snap['bodies'])]:
+                alpha = sprite.getchannel('A')
+                at = tuple(round(v) - a - c for v, a, c in zip(pos, anchor, camera))
+                bodies.paste(255, (*at, at[0]+sprite.width, at[1]+sprite.height), alpha)
+            hud = ctx['hud'].call_args.args[1].convert('RGBA').getchannel('A')
+            near = Image.Resampling.NEAREST
+            protected = np.asarray(bodies.resize(actual.size, near)) > 0
+            panel = np.asarray(hud.resize((fw, fh), near).resize(actual.size, near)) > 0
+            self.assertFalse((changed & (protected | panel)).any(), tag)
+            yy, xx = np.ogrid[:actual.height, :actual.width]
+            area = np.zeros_like(changed)
+            colors = {'dot': (100, 246, 255), 'goal': (170, 255, 96),
+                      'stop': (255, 220, 66), 'short': (255, 135, 80),
+                      'blocked': (255, 84, 100)}
+            rgb = np.asarray(actual)
+            marks = []
+            for cell, shape in ([(c, 'dot') for c in cells[1:-1]] +
+                                ([(cells[-1], 'stop')] if kind == 'short' else []) +
+                                [(target, kind)]):
+                x = round((12 * cell[0] + 6 - camera[0]) * sx)
+                y = round((9 * cell[1] + 4 - camera[1]) * sy)
+                r = round(3 * sy) if shape == 'dot' else max(3, round(5.4 * sy))
+                if shape == 'blocked':
+                    r += 2
+                box = (abs(xx-x) <= r) & (abs(yy-y) <= r)
+                area |= box
+                colored = int(np.all(rgb[box & changed] == colors[shape], axis=1).sum())
+                if not ((protected | panel) & box).any():
+                    self.assertGreater(colored, 0, (tag, cell, shape))
+                marks.append((cell, shape, x, y, colored))
+            self.assertFalse((changed & ~area).any(), tag)
+            self.assertTrue(changed.any(), tag)
+            run['frames'][tag] = dict(
+                target=target, actual=installed, clean=clean, hint=hint(),
+                changed=int(changed.sum()), camera=camera, marks=marks,
+                rect=widget_map_view(root, ui, ground).image_rect,
+                body_overlap=int((area & protected).sum()),
+                hud_overlap=int((area & panel).sum()))
+            return changed, area
+
+        target = (69, 86)
+        x, y = point(target)
+
+        def target_of(mx, my):
+            view = widget_map_view(root, ui, ground)
+            source = view.widget_to_source(mx, my)
+            if source is None:
+                return None
+            wx, wy = mv.screen_to_world(
+                int(source[0] * view.scale), int(source[1] * view.scale))
+            return (wx // 12, wy // 9)
+
+        if enabled:
+            compute = type(ui)._compute_move_preview
+            photos = len(ctx['photo_by_name'])
+            neighbours = [dx for dx in (1, -1) if target_of(x + dx, y) == target]
+            self.assertTrue(neighbours, 'no second pixel inside the cell')
+            with patch.object(time, 'monotonic', return_value=time.monotonic()), \
+                    patch.object(type(ui), '_compute_move_preview', autospec=True,
+                                 side_effect=compute) as forecast, \
+                    patch.object(ip, 'compose', wraps=ip.compose) as compose:
+                start = time.perf_counter()
+                for n in range(200):
+                    motion((x + neighbours[0] * (n % 2), y))
+                run['motion'] = dict(ms=1000 * (time.perf_counter() - start),
+                                     forecasts=forecast.call_count,
+                                     photos=len(ctx['photo_by_name']) - photos,
+                                     compose=compose.call_count)
+                self.assertEqual((forecast.call_count, compose.call_count,
+                                  run['motion']['photos']), (1, 0, 1))
+            self.assertEqual(hint(), 'Move (69,86) | cost 8 AP | left 30')
+            cells = routes[0]['cells']
+            old, _ = measure('first', target, cells)
+            for bad in ((cells[0], (73, 83), target),
+                        tuple((a+1, b) for a, b in cells)):
+                with self.assertRaises(AssertionError):
+                    measure('negative', target, bad)
+            ctx['send'](ground, '<Leave>')
+            clear()
+            motion(point((54, 67)))
+            self.assertIn('refused', hint())
+            measure('blocked', (54, 67), (), 'blocked')
+            motion((x, y))
+            mv.pan_camera(0, -18)
+            ui.refresh()
+            self.assertIn('(69,84)', hint())
+            new = ui.move_preview((69, 84))
+            _, area = measure('pan', (69, 84), new['cells'])
+            self.assertTrue((old & ~area).any())
+            # Cell centre (823,632): the upper part of this cell accepts
+            # clicks above y=630, but the ring crosses the HUD at y=635.
+            mv.pan_camera(-165, -130)
+            ui.refresh()
+            hx, hy = point(target)
+            motion((hx, hy - (4 if hy == 632 else 2)))
+            measure('hud', target, cells)
+            self.assertGreater(run['frames']['hud']['hud_overlap'], 0)
+            mv.pan_camera(165, 148)
+            ui.refresh()
+            motion(point(target))
+            debug = next(w for w in ctx['widgets'](root)
+                         if w.winfo_class() == 'Button' and
+                         str(w.cget('text')).startswith('Debug layer:'))
+            debug.invoke()
+            measure('debug', target, cells)
+            debug.invoke()
+            ctx['force_layout'](root, (960, 680))
+            ui.refresh()
+            motion(point(target))
+            measure('resize', target, cells)
+            ctx['force_layout'](root, run['size'])
+            ui.refresh()
+            motion((-1, -1))
+            clear()
+            motion(point(target))
+            training.invoke()
+            clear()
+            training.invoke()
+            motion(point(target))
+            measure('again', target, cells)
+            ctx['send'](ground, '<Leave>')
+            clear()
+        for i, cell in enumerate((target, (66, 86), (55, 65))):
+            start_cell = mv.current_cell
+            xy = point(cell)
+            motion(xy)
+            if enabled:
+                kind = 'short' if i == 2 else 'goal'
+                measure('order%d' % i, cell, routes[i]['cells'], kind)
+                if i == 2:
+                    with self.assertRaises(AssertionError):
+                        measure('false-arrival', cell, routes[i]['cells'] + (cell,))
+            else:
+                clear()
+            # Monotone clock continued from the last processed tick: the
+            # command starts one millisecond after it, then one tick per
+            # advance. A stale or batched clock would hide steps.
+            fake = [0]
+            with patch.object(time, 'monotonic',
+                              side_effect=lambda: fake[0] / 1000), \
+                    patch.object(combat_sim, 'skirmish_move_begin',
+                                 wraps=combat_sim.skirmish_move_begin) as begin:
+                fake[0] = (mv.tick_clock or 1000) + 1
+                ctx['click'](ground, *xy)
+                self.assertEqual(begin.call_count, 1)
+                command = state['walk_command']
+                clear()
+                ctx['send'](ground, '<Leave>')
+                from ground_routes import UnsupportedRoute
+                placement_error = None
+                for _ in range(500):
+                    if command['finished']:
+                        break
+                    try:
+                        ui.walk_tick(mv.tick_clock + mv.tick_ms + 1)
+                    except UnsupportedRoute as exc:
+                        # Slot1's final pre-refill stop straddles terrain.
+                        # Compare the real post-execution refusal too, without
+                        # changing placement rules or simulating a refill.
+                        self.assertEqual(i, 2)
+                        self.assertTrue(command['finished'])
+                        self.assertEqual(str(exc), 'participant 1 footprint at '
+                                         '(56, 66) is blocked terrain')
+                        placement_error = str(exc)
+                        break
+            self.assertTrue(command['finished'])
+            steps = command['steps']
+            self.assertEqual(len(steps), command['ticks'])
+            sk = state['skirmish']
+            st = sk['state']
+            run['orders'].append(dict(
+                cells=tuple(c for c, _ in itertools.groupby(
+                    [start_cell] + [s['cell'] for s in steps])),
+                events=command['events'], final=command['final'],
+                placement_error=placement_error,
+                positions=dict(st['positions']), world=mv.controlled.world_position,
+                fractional=mv.controlled.float_world, acc=mv.combat.accumulator,
+                ap=mv.combat.ap, pools={k: list(v) for k, v in st['pools'].items()},
+                occupancy=sorted(mv.route_world.occupancy.items()),
+                cast=state['saved_cast'], rng=sk['rng'].getstate(),
+                arm_rng=sk['arm_rng'].getstate(), turn=sk['current'],
+                round=sk['round']))
+            ui.refresh()
+            clear()
+        if enabled:
+            training.invoke()
+            ui.refresh()
+            motion(point(target))
+            self.assertEqual(*pair()[:2])  # cleared while Training is OFF
+            training.invoke()
+            ui.refresh()
+            motion(point(target))
+            self.assertTrue(pair()[0] != pair()[1],  # marks return on a repeat ON
+                            (hint(), ui.state.get('skirmish_lmb_hint_cursor'),
+                             ui.state.get('move_preview_cache')))
+            end.invoke()
+            ui.refresh()
+            motion(point(target))
+            self.assertEqual(*pair()[:2])  # cleared at the turn handoff
+            ui.discard()
+            motion(point(target))
+            self.assertEqual(*pair()[:2])  # cleared on discard
+            training.invoke()
+            ui.refresh()
+            enemy = self._lmb_visible_point(ctx, ground, ui)
+            motion(enemy)
+            clear()
+            self.assertEqual(str(ground.cget('cursor')), 'crosshair')
+            self.assertEqual(hint(), ui.attack_preview()['text'])
+            ctx['click'](ground, *enemy)
+            self.assertIsNotNone(state.get('hero_attack'))
+            self.assertIsNone(state.get('walk_command'))
+            clear()
+
     def test_move_preview_in_the_hidden_window(self):
         """Ground hover forecasts the hero move from the executor's state.
 

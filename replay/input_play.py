@@ -371,7 +371,7 @@ def compose(scene, player, sprite, scale=1, debug=False,
 def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
                           target_markers=(), participant_bodies=(),
                           debug=True, visibility_sink=None,
-                          visibility_target=None):
+                          visibility_target=None, cover_bodies=False):
     """Compose the observed terrain patch and independent controlled entity.
 
     `presentation`, when supplied, is the RL_5 resource-backed locomotion
@@ -426,9 +426,11 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
                              'x': movement.controlled.x,
                              'y': movement.controlled.y,
                              '_is_player': True, '_anchor': player_anchor}
+        coverage = Image.new('L', world.size) if cover_bodies else None
         visibility_sink['world_mask'] = person_visibility_mask(
             world.size, scene, player=player_record,
-            extra_persons=bodies, target_actor=visibility_target)
+            extra_persons=bodies, target_actor=visibility_target,
+            coverage=coverage)
     draw = ImageDraw.Draw(world)
     if debug:
         for column, row in movement.supported_cells:
@@ -459,13 +461,14 @@ def compose_movement_view(scene, movement, sprite, scale=1, presentation=None,
     if visibility_sink is not None:
         # Exactly the image's own crop and scale, so every mask pixel is
         # the pixel that is displayed there.
-        mask = Image.new('L', tuple(movement.scenario['frame_size']))
-        mask.paste(visibility_sink['world_mask'].crop(
-            (x, y, x + width, y + height)), (0, 0))
-        if scale != 1:
-            mask = mask.resize((mask.width // scale, mask.height // scale),
-                               Image.NEAREST)
-        visibility_sink['mask'] = mask
+        def fitted_mask(layer):
+            mask = Image.new('L', tuple(movement.scenario['frame_size']))
+            mask.paste(layer.crop((x, y, x + width, y + height)), (0, 0))
+            return mask if scale == 1 else mask.resize(frame.size, Image.NEAREST)
+
+        visibility_sink['mask'] = fitted_mask(visibility_sink['world_mask'])
+        if coverage is not None:
+            visibility_sink['coverage'] = fitted_mask(coverage)
     return frame
 
 
@@ -1435,7 +1438,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
          native_snapshot_id=None, sdb_pak_path=None, explicit_save=None,
          training_wear=False, training_walk=False,
          training_npc_walk=False, training_npc_attacks=False,
-         training_hero_reactions=False, training_hero_attacks=False):
+         training_hero_reactions=False, training_hero_attacks=False,
+         training_route_preview=False):
     """Open the viewer; only the proven CScript slice is executable."""
     import tkinter
     from PIL import Image, ImageDraw, ImageTk
@@ -3752,7 +3756,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['training_wear_detail'] = detail
         return frame
 
-    def compose_world_view():
+    def compose_world_view(masks=None):
         if movement is not None:
             sk = state.get('skirmish')
             bodies, body_refusals = skirmish_participant_bodies(
@@ -3772,17 +3776,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 or entity_presentation
             target_actor = (lmb_attack_target()
                             if lmb_attack_enabled() else None)
-            sink = {}
-            image = compose_movement_view(
+            return compose_movement_view(
                 scene, movement, sprite, scale,
                 presentation=presentation,
                 target_markers=tuple(markers),
                 participant_bodies=tuple(bodies.values()),
                 debug=state['debug_layer'],
-                visibility_sink=sink if target_actor else None,
-                visibility_target=target_actor)
-            pending_target_mask[0] = sink.get('mask')
-            return image
+                visibility_sink=masks if target_actor else None,
+                visibility_target=target_actor,
+                cover_bodies=training_route_preview)
         if l13_movement is not None:
             return compose_l13_movement_view()
         return compose(scene, player, sprite, scale,
@@ -3913,9 +3915,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     # this one runs a callback that refreshes for a NEWER state) makes
     # the outer composition stale - it must never install over it.
     refresh_generation = 0
-    # The mask of the composition being built: published into holder only
-    # together with the image it belongs to, under the generation guard.
-    pending_target_mask = [None]
 
     def refresh(*, request_focus=True):
         nonlocal refresh_generation
@@ -3958,9 +3957,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 button.configure(text=text)
         viewport_offset = viewport['offset']
         display_dialogue = None
-        pending_target_mask[0] = None
+        masks = {}
         if movement is not None:
-            img = compose_world_view()
+            camera = tuple(movement.camera)
+            img = compose_world_view(masks)
             viewport_status_label.configure(text=movement.status())
             if not presentation.closed:
                 page = presentation.content
@@ -4124,12 +4124,31 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         holder['client_size'] = client_size
         holder['fit_scale'] = fit_scale
         holder['display_size'] = (photo.width(), photo.height())
-        target_mask = pending_target_mask[0]
+        target_mask = masks.get('mask')
         if target_mask is not None and display_size != source_frame_size:
             target_mask = target_mask.resize(display_size,
                                              Image.Resampling.NEAREST)
         holder['target_mask'] = target_mask
+        if training_route_preview:
+            # Install the clean photo, camera and occluders as one generation.
+            cover = masks.get('coverage')
+            if cover is not None:
+                if static_hud_layer is not None:
+                    from PIL import ImageChops
+                    hud = static_hud_layer.getchannel('A')
+                    if hud.size != source_frame_size:
+                        hud = hud.resize(source_frame_size, Image.Resampling.NEAREST)
+                    cover = ImageChops.lighter(cover, hud)
+                if cover.size != display_size:
+                    cover = cover.resize(display_size, Image.Resampling.NEAREST)
+                cover = cover.point([0] + [255] * 255, '1')
+            holder.update(cover=cover, camera=camera, generation=generation,
+                          route=None, marked=None)
         label.configure(image=photo)
+        if (training_route_preview and state.get('lmb_hover_point') is not None
+                and holder.get('image_rect', ())[2:] == display_size):
+            # Avoid flashing an unmarked frame while the stance animates.
+            update_lmb_attack_hint()
         if generation != refresh_generation:
             return
         root.update_idletasks()
@@ -7002,11 +7021,34 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         run_skirmish_attack()
         return True
 
+    def update_route_overlay(move):
+        if holder.get('generation') != refresh_generation:
+            return
+        if (holder['cover'] is None or movement.camera != holder['camera']
+                or (move and move.get('bounded'))):
+            move = None
+        if (move is holder.get('route')
+                and holder.get('route_rect') == holder['image_rect']):
+            return  # same cached forecast at the same widget geometry
+        if move is None:
+            photo = holder['img']
+        else:
+            from training_route import marked_frame
+            from viewer_layout import MapView
+            view = MapView(holder['camera'], scale, holder['image_rect'],
+                           holder['fit_scale'])
+            photo = ImageTk.PhotoImage(marked_frame(
+                holder['frame'], view, holder['cover'], move))
+        label.configure(image=photo)
+        holder['marked'] = photo if move is not None else None
+        holder['route'] = move
+        holder['route_rect'] = holder['image_rect']
+
     def update_lmb_attack_hint():
         """Set the LMB hint line (and map cursor) for the current state.
 
-        Cheap and pure: reads the published mask and the battle state,
-        never composes the scene, decodes an archive or creates images.
+        Reads the published mask and battle state without recomposition.
+        Only the optional route overlay can replace the displayed photo.
         Called on hover motion and from refresh, so a frame, camera, size,
         phase, turn or availability change updates the answer even without
         a new Motion event.
@@ -7019,7 +7061,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         cursor = state.get('map_default_cursor') or ''
         if state.get('training_hero_attacks'):
             preview = None
-            move_text = None
+            move = None
             point = state.get('lmb_hover_point')
             # A target pixel previews even while the display or the walk
             # is busy - the reason is the feedback. HUD and window
@@ -7032,12 +7074,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             elif point is not None:
                 # Free ground: the movement forecast, if an order could be
                 # given. The geometry and guards are the click's own.
-                move_text = lmb_move_preview_text(point[0], point[1])
+                move = lmb_move_preview(*point)
+            if training_route_preview:
+                update_route_overlay(move if move and lmb_surface_free(*point)
+                                     else None)
             if preview is not None:
                 text = preview['text']
                 cursor = preview['cursor']
-            elif move_text is not None:
-                text = move_text
+            elif move is not None:
+                text = lmb_move_preview_text(move)
             elif not lmb_attack_enabled():
                 # Never promise the Attack button while no living enemy
                 # is bound: the command cannot act in that state.
@@ -7072,8 +7117,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'saved_owner_items_window')],
             zemfira_target=state['zemfira_target'])
 
-    def lmb_move_preview_text(x, y):
-        """The movement forecast line for the hover point, or None.
+    def lmb_move_preview(x, y):
+        """The movement forecast for the hover point, or None.
 
         Only inside an active training hero turn where the click would
         route a skirmish move: the same skirmish ownership the click
@@ -7097,9 +7142,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         ui = _skirmish_ui()
         world_x, world_y = movement.screen_to_world(screen_x, screen_y)
         target = (world_x // 12, world_y // 9)
-        preview = ui.move_preview(target)
-        if preview is None:
-            return None
+        return ui.move_preview(target)
+
+    def lmb_move_preview_text(preview):
+        target = preview['target']
+        if preview.get('bounded'):
+            return 'Move (%d,%d) unavailable: %s' % (*target, preview['reason'])
         if not preview['ok']:
             return 'Move (%d,%d) refused: %s' % (
                 target[0], target[1], preview['reason'])
@@ -13630,6 +13678,10 @@ def main(argv=None):
              'attack at Ilon as the 12-column ss_attack row (requires '
              '--training-hero-reactions)')
     parser.add_argument(
+        '--training-route-preview', action='store_true',
+        help='PORT_ONLY training: show walked cells and the predicted stop '
+             'on hover (requires --play rl_5 --training-hero-attacks)')
+    parser.add_argument(
         '--save-file',
         help='load ONE exact save file read-only into the viewer state '
              '(no slot is browsed, overwritten or substituted; the same '
@@ -13658,6 +13710,11 @@ def main(argv=None):
     if args.native_snapshot is not None:
         if not args.play or level.lower() != 'rl_5':
             parser.error('--native-snapshot requires --play rl_5')
+    if args.training_route_preview:
+        if not args.play or level.lower() != 'rl_5':
+            parser.error('--training-route-preview requires --play rl_5')
+        if not args.training_hero_attacks:
+            parser.error('--training-route-preview requires --training-hero-attacks')
     if args.training_wear and not (args.play and level.lower() == 'rl_5'):
         parser.error('--training-wear requires --play rl_5')
     if args.training_walk and not args.training_wear:
@@ -13781,7 +13838,8 @@ def main(argv=None):
                  training_npc_walk=args.training_npc_walk,
                  training_npc_attacks=args.training_npc_attacks,
                  training_hero_reactions=args.training_hero_reactions,
-                 training_hero_attacks=args.training_hero_attacks)
+                 training_hero_attacks=args.training_hero_attacks,
+                 training_route_preview=args.training_route_preview)
         else:
             sdb = Pak(os.path.join(data, 'sdb.pak'))
             pages = _observed_kotar_pages(levels, sdb, level)
@@ -13799,7 +13857,8 @@ def main(argv=None):
                  training_npc_walk=args.training_npc_walk,
                  training_npc_attacks=args.training_npc_attacks,
                  training_hero_reactions=args.training_hero_reactions,
-                 training_hero_attacks=args.training_hero_attacks)
+                 training_hero_attacks=args.training_hero_attacks,
+                 training_route_preview=args.training_route_preview)
     elif args.smoke:
         pages = _observed_kotar_pages(
             levels, Pak(os.path.join(data, 'sdb.pak')), level)

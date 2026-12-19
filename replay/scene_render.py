@@ -1023,7 +1023,7 @@ def person_draw_layers(scene, player=None, extra_persons=()):
 
 
 def person_visibility_mask(size, scene, player=None, extra_persons=(),
-                           target_actor=None):
+                           target_actor=None, *, coverage=None):
     """Mask (mode L, `size`) of the target body's VISIBLE opaque pixels.
 
     The same draw list, stable feet-Y order, anchors and integer
@@ -1064,7 +1064,12 @@ def person_visibility_mask(size, scene, player=None, extra_persons=(),
             sp = sprite if sprite.mode == 'RGBA' else sprite.convert('RGBA')
             at = (max(px - sp.width // 2, 0), max(py - sp.height, 0))
         layer = Image.new('L', size, 0)
-        layer.paste(sp.getchannel('A'), at)
+        alpha = sp.getchannel('A')
+        layer.paste(alpha, at)
+        if coverage is not None:
+            # Union of all nontransparent bodies, independent of which
+            # actor owns the hit mask. Reuse this exact draw placement.
+            coverage.paste(255, (*at, at[0] + sp.width, at[1] + sp.height), alpha)
         if target_alpha is None and p.get('actor') == target_actor:
             target_alpha = layer
             continue
