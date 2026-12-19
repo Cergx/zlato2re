@@ -639,6 +639,24 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
                            '0', '0', str(x), str(y), '??', '0', '??', '??',
                            str(widget), '4', '0', '0', '??')
 
+        def send(widget, sequence, x=0, y=0):
+            # The registered Tcl binding with the event fields substituted
+            # exactly as Tk would: a synthetic pointer event is dropped on
+            # an unmapped widget, the binding command is not.
+            script = str(widget.bind(sequence))
+            self.assertTrue(script, sequence)
+            found = re.search(r'\[(\d+\S+)', script)
+            self.assertIsNotNone(found, script)
+            values = {'%#': '0', '%b': '0', '%f': '0', '%h': '1',
+                      '%k': '0', '%s': '0', '%t': '0', '%w': '1',
+                      '%x': str(x), '%y': str(y), '%A': '??', '%E': '0',
+                      '%K': '??', '%N': '0', '%W': str(widget),
+                      '%T': '0', '%X': '0', '%Y': '0', '%D': '0'}
+            # the wrapper expects the FULL substitution tuple, in order
+            widget.tk.call(found.group(1), *[values.get(field, '??')
+                                             for field in
+                                             widget._subst_format])
+
         def label_ap(text):
             found = re.search(r'AP (-?\d+)', text)
             return int(found.group(1)) if found else None
@@ -701,7 +719,8 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
 
         ctx = {'root': None, 'captured': captured, 'steps': steps,
                'errors': errors,
-               'find': find, 'click': click, 'record': record,
+               'find': find, 'click': click, 'send': send,
+               'record': record,
                'force_layout': force_layout, 'last_image': last_image,
                'widgets': widgets}
 
@@ -2598,56 +2617,69 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     ctx['snap_by_name'][name], ui,
                     ctx['photo_by_name'][name]))
 
-    def _lmb_points_for(self, snap, ui, photo):
+    WORLD_SIZE = (1024, 768)
+
+    def _world_alpha_layer(self, image, world, anchor):
+        """The opaque pixels of one drawn layer on the 1024x768 grid."""
         import numpy as np
+        width, height = self.WORLD_SIZE
+        layer = np.zeros((height, width), dtype=bool)
+        arr = np.asarray(image)
+        x0 = int(round(world[0])) - anchor[0]
+        y0 = int(round(world[1])) - anchor[1]
+        xs = slice(max(0, x0), min(width, x0 + arr.shape[1]))
+        ys = slice(max(0, y0), min(height, y0 + arr.shape[0]))
+        ax = xs.start - x0
+        ay = ys.start - y0
+        layer[ys, xs] = arr[ay:ay + (ys.stop - ys.start),
+                            ax:ax + (xs.stop - xs.start), 3] > 0
+        return layer
+
+    def _display_points(self, layer, camera, frame_size, displayed):
+        """The display pixels whose source pixel is in `layer`.
+
+        PIL NEAREST samples the source at int((x + 0.5) * src / dst):
+        the centre of each destination pixel, truncated (measured on
+        the real 1024->629 downscale). The display set is built with
+        exactly that inverse, never a float fit factor.
+        """
+        import numpy as np
+        sx = ((np.arange(displayed[0]) + 0.5) * frame_size[0]
+              / displayed[0]).astype(int)
+        sy = ((np.arange(displayed[1]) + 0.5) * frame_size[1]
+              / displayed[1]).astype(int)
+        wx = sx + camera[0]
+        wy = sy + camera[1]
+        ok_x = (wx >= 0) & (wx < layer.shape[1])
+        ok_y = (wy >= 0) & (wy < layer.shape[0])
+        sub = np.zeros((len(sy), len(sx)), dtype=bool)
+        sub[np.ix_(ok_y, ok_x)] = layer[np.ix_(wy[ok_y], wx[ok_x])]
+        return {(int(x), int(y)) for y, x in np.argwhere(sub)}
+
+    def _lmb_points_for(self, snap, ui, photo):
         camera = snap['camera']
         target = next(b for b in snap['bodies'] if b['actor'] == 'ilon')
-        width, height = 1024, 768
-
-        def alpha_layer(image, world, anchor):
-            layer = np.zeros((height, width), dtype=bool)
-            arr = np.asarray(image)
-            x0 = int(round(world[0])) - anchor[0]
-            y0 = int(round(world[1])) - anchor[1]
-            xs = slice(max(0, x0), min(width, x0 + arr.shape[1]))
-            ys = slice(max(0, y0), min(height, y0 + arr.shape[0]))
-            ax = xs.start - x0
-            ay = ys.start - y0
-            layer[ys, xs] = arr[ay:ay + (ys.stop - ys.start),
-                                ax:ax + (xs.stop - xs.start), 3] > 0
-            return layer
-
-        available = alpha_layer(target['frame'], target['world_position'],
-                                target['anchor'])
+        available = self._world_alpha_layer(
+            target['frame'], target['world_position'], target['anchor'])
         front = [{
             'y': int(round(b['world_position'][1])),
-            'layer': alpha_layer(b['frame'], b['world_position'],
-                                 b['anchor'])}
+            'layer': self._world_alpha_layer(
+                b['frame'], b['world_position'], b['anchor'])}
             for b in snap['bodies'] if b is not target]
         hero = snap['sprite']
         hero_anchor = snap['player_anchor'] or (hero.width // 2,
                                                hero.height)
         front.append({'y': int(round(snap['player_xy'][1])),
-                      'layer': alpha_layer(hero, snap['player_xy'],
-                                           hero_anchor)})
+                      'layer': self._world_alpha_layer(
+                          hero, snap['player_xy'], hero_anchor)})
         targets_y = int(round(target['world_position'][1]))
         for person in front:
             if person['y'] > targets_y:
                 available &= ~person['layer']
         frame_size = tuple(ui.movement.scenario['frame_size'])
         displayed = (photo.width(), photo.height())
-        # PIL NEAREST: destination x samples source floor(x * src / dst)
-        # (verified on a 4->6 resize), so the display set is built with
-        # exactly that inverse, never a float fit factor.
-        sx = np.arange(displayed[0]) * frame_size[0] // displayed[0]
-        sy = np.arange(displayed[1]) * frame_size[1] // displayed[1]
-        wx = sx + camera[0]
-        wy = sy + camera[1]
-        ok_x = (wx >= 0) & (wx < width)
-        ok_y = (wy >= 0) & (wy < height)
-        sub = np.zeros((len(sy), len(sx)), dtype=bool)
-        sub[np.ix_(ok_y, ok_x)] = available[np.ix_(wy[ok_y], wx[ok_x])]
-        return {(int(x), int(y)) for y, x in np.argwhere(sub)}
+        return self._display_points(available, camera, frame_size,
+                                    displayed)
 
     def _lmb_visible_point(self, ctx, ground, ui, block=7):
         """A fully visible block of the enemy body, in widget coordinates."""
@@ -2893,6 +2925,369 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertEqual(first, render(cells, 3))
         self.assertNotEqual(first, render([('base', other, 0, 0)], 3))
         self.assertNotEqual(first, render(cells, 4))
+
+    def test_lmb_hover_feedback_before_the_click(self):
+        """Hovering a visible enemy pixel previews the shot before it.
+
+        Red control first: with the preview disabled the same hover shows
+        nothing, so the test observes the feedback itself. Available shows
+        the target, its LIFE, remaining AP with the shot cost and the ammo
+        on the existing LMB hint line; unavailable shows a distinct
+        cursor and the concrete reason; transparent, hero-covered,
+        Zemfira-only, ground and HUD points, a pan away and a Leave all
+        keep the old routing. The answer follows the battle on a
+        STATIONARY pointer (busy -> available, OFF/ON) and 200 motions
+        with a frozen clock rebuild nothing and change no state.
+        """
+        from unittest.mock import patch
+        import json
+        import os
+        import time as _time
+        import tkinter.font
+        import combat_sim
+        import skirmish_ui
+
+        def driver(ctx, size_mode):
+            root = ctx['root']
+            training, _end, attack, ground = ctx['find'](root)
+            send = ctx['send']
+            entries = []
+            training.invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+            ctx['movement'] = ui.movement
+            hint = ui.state['skirmish_lmb_hint']
+            default_cursor = str(ground.cget('cursor'))
+
+            def current():
+                return self._lmb_available(ctx, ground, ui)
+
+            def motion(px, py):
+
+
+                send(ground, '<Motion>', x=px, y=py)
+                root.update()
+
+            def idle():
+                return (ui.state.get('hero_attack') is None
+                        and ui.state.get('npc_turn') is None
+                        and ui.state.get('walk_command') is None)
+
+            def text():
+                return str(hint.cget('text'))
+
+            def cursor():
+                return str(ground.cget('cursor'))
+
+            def entry(tag, extra=None):
+                row = {'tag': tag, 'cursor': cursor(), 'hint': text(),
+                       'image': str(ground.cget('image'))}
+                row.update(extra or {})
+                entries.append(row)
+                return row
+
+            def visible_point():
+                snap, points = current()
+                return self._lmb_visible_point(ctx, ground, ui), points
+
+            point, points = visible_point()
+            x, y = point
+            main_text = str(ui.label.cget('text'))
+            report_text = str(ui.state['skirmish_report_label'].cget('text'))
+
+            # -- red control: no preview path, no feedback -----------------
+            with patch.object(skirmish_ui.SkirmishUI, 'attack_preview',
+                              lambda self: None):
+                motion(x, y)
+                entry('red control (preview disabled)')
+                self.assertNotEqual(cursor(), 'crosshair')
+            motion(x + 2, y)
+            motion(x, y)
+
+            # -- available body pixel -------------------------------------
+            row = entry('available')
+            self.assertEqual(cursor(), 'crosshair', row)
+            line = text()
+            self.assertIn('LMB Ilon LIFE', line)
+            self.assertIn('AP', line)
+            self.assertIn('ammo', line)
+            self.assertIn('shot', line)
+            self.assertNotIn('hit', line.lower())
+            font = tkinter.font.Font(root, font=hint.cget('font'))
+            self.assertLessEqual(font.measure(line), hint.winfo_width(),
+                                 'the hint must fit the real widget')
+            self.assertEqual(str(ui.label.cget('text')), main_text)
+            self.assertEqual(
+                str(ui.state['skirmish_report_label'].cget('text')),
+                report_text)
+            row['fits'] = font.measure(line)
+            row['width'] = hint.winfo_width()
+
+            # -- transparent edge -----------------------------------------
+            edge = next(p for p in ((x - 1, y), (x, y - 1), (x + 1, y),
+                                    (x, y + 1)) if p not in points)
+            motion(*edge)
+            entry('transparent edge')
+            self.assertNotEqual(cursor(), 'crosshair')
+
+            # -- a target pixel covered by a front body ------------------
+            snap, points = current()
+            frame_size = tuple(ui.movement.scenario['frame_size'])
+            photo = ctx['photo_by_name'][str(ground.cget('image'))]
+            displayed = (photo.width(), photo.height())
+            hero = snap['sprite']
+            hero_anchor = snap['player_anchor'] or (hero.width // 2,
+                                                   hero.height)
+            hero_set = self._display_points(
+                self._world_alpha_layer(hero, snap['player_xy'],
+                                        hero_anchor),
+                snap['camera'], frame_size, displayed)
+            ilon = next(b for b in snap['bodies'] if b['actor'] == 'ilon')
+            ilon_display = self._display_points(
+                self._world_alpha_layer(ilon['frame'], ilon['world_position'],
+                                        ilon['anchor']),
+                snap['camera'], frame_size, displayed)
+            covered = sorted(ilon_display - points)
+            self.assertTrue(covered, 'nothing covers the target body')
+            motion(*covered[0])
+            entry('covered pixel',
+                  {'by_hero': covered[0] in hero_set})
+            self.assertNotEqual(cursor(), 'crosshair')
+
+            # -- a Zemfira-only pixel -------------------------------------
+            zem = next(b for b in snap['bodies'] if b['actor'] == 'zem')
+            zem_set = self._display_points(
+                self._world_alpha_layer(zem['frame'], zem['world_position'],
+                                        zem['anchor']),
+                snap['camera'], frame_size, displayed)
+            only_zem = sorted(zem_set - points)
+            self.assertTrue(only_zem, 'no Zemfira-only pixel')
+            motion(*only_zem[0])
+            entry('zemfira')
+            self.assertNotEqual(cursor(), 'crosshair')
+
+            # -- ground and outside the image ------------------------------
+            ground_point = next(
+                (px, py) for py in range(displayed[1] - 1, 0, -17)
+                for px in range(1, displayed[0], 17)
+                if (px, py) not in points | hero_set | zem_set)
+            motion(*ground_point)
+            entry('ground')
+            self.assertNotEqual(cursor(), 'crosshair')
+
+            # -- Leave restores the cursor and the ordinary hint ----------
+            send(ground, '<Leave>')
+            root.update()
+            entry('leave')
+            self.assertEqual(cursor(), default_cursor)
+            self.assertNotIn('LMB Ilon', text())
+
+            # -- pan away: the old place is no longer a target ------------
+            old_points = set(points)
+            pan_left = next(w for w in ctx['widgets'](root)
+                            if isinstance(w, tkinter.Button)
+                            and str(w.cget('text')) == 'Pan view left')
+            pan_right = next(w for w in ctx['widgets'](root)
+                             if isinstance(w, tkinter.Button)
+                             and str(w.cget('text')) == 'Pan view right')
+            pan_left.invoke()
+            root.update()
+            _snap2, points2 = current()
+            only_old = sorted(old_points - points2)
+            self.assertTrue(only_old)
+            motion(*only_old[0])
+            entry('old place after pan')
+            self.assertNotEqual(cursor(), 'crosshair')
+            pan_right.invoke()
+            root.update()
+
+            # -- Debug ON is a diagnostic layer, not a target source -----
+            debug = next(w for w in ctx['widgets'](root)
+                         if isinstance(w, tkinter.Button)
+                         and str(w.cget('text')).startswith('Debug layer'))
+            debug.invoke()
+            root.update()
+            point, _points = visible_point()
+            motion(*point)
+            entry('debug on')
+            self.assertEqual(cursor(), 'crosshair')
+            debug.invoke()
+            root.update()
+
+            # -- 200 motions, frozen clock: nothing is rebuilt ------------
+            import replay.input_play as ip_module
+            point, points = visible_point()
+            x, y = point
+            composes = []
+            real_compose = ip_module.compose
+            sk = ui.state['skirmish']
+
+            def counting_compose(*a, **k):
+                composes.append(1)
+                return real_compose(*a, **k)
+
+            image_name = str(ground.cget('image'))
+            before = (sk['rng'].getstate(), sk['arm_rng'].getstate(),
+                      dict(sk['state']['pools']),
+                      tuple(ui.movement.route),
+                      tuple(ui.movement.current_cell))
+            crosshairs = 0
+            with patch.object(ip_module, 'compose',
+                              counting_compose), patch(
+                                  'time.monotonic', return_value=123.0):
+                for index in range(200):
+                    px = x - 15 + (index % 40)
+                    py = y + ((index // 40) % 3) - 1
+                    motion(px, py)
+                    want = (px, py) in points
+                    self.assertEqual(cursor() == 'crosshair', want,
+                                     (index, px, py))
+                    crosshairs += int(want)
+            after = (sk['rng'].getstate(), sk['arm_rng'].getstate(),
+                     dict(sk['state']['pools']),
+                     tuple(ui.movement.route),
+                     tuple(ui.movement.current_cell))
+            self.assertGreater(crosshairs, 0)
+            self.assertLess(crosshairs, 200)
+            self.assertEqual(composes, [])
+            self.assertEqual(str(ground.cget('image')), image_name)
+            self.assertEqual(before, after)
+            entries.append({'tag': 'motion series', 'n': 200,
+                            'crosshair': crosshairs,
+                            'composes': len(composes)})
+
+            # -- busy -> available on a stationary pointer ---------------
+            actions = []
+            real_action = combat_sim.skirmish_action
+
+            def spy(model):
+                out = real_action(model)
+                actions.append([dict(ev) for ev in out])
+                return out
+
+            point, _points = visible_point()
+            motion(*point)
+            with patch.object(combat_sim, 'skirmish_action', spy):
+                ctx['click'](ground, *point)
+                root.update()
+                self.assertIsNotNone(ui.state.get('hero_attack'))
+                ap_busy = sk['state']['pools']['hero'][1]
+                entry('busy after the click')
+                self.assertNotEqual(cursor(), 'crosshair')
+                _snap, points_busy = current()
+                if point in points_busy:
+                    # still a target pixel: the reason is the feedback
+                    self.assertIn('no shot now', text())
+                    self.assertIn('hero attack in progress', text())
+                else:
+                    # the body moved out from under the pointer
+                    self.assertNotIn('LMB Ilon LIFE', text())
+                # a click during the presentation adds nothing
+                before_actions = len(actions)
+                ctx['click'](ground, *point)
+                root.update()
+                self.assertEqual(len(actions), before_actions)
+                self.assertEqual(sk['state']['pools']['hero'][1], ap_busy)
+                limit = _time.perf_counter() + 60
+                while not idle():
+                    root.update()
+                    self.assertLess(_time.perf_counter(), limit)
+                root.update()
+            entry('after the presentation without a new motion')
+            remembered = ui.state.get('lmb_hover_point')
+            self.assertIsNotNone(remembered)
+            _snap, points_now = current()
+            self.assertEqual(cursor() == 'crosshair',
+                             remembered in points_now)
+            if remembered in points_now:
+                self.assertIn('LMB Ilon LIFE', text())
+
+            # -- second attack, then a refused click is consumed ---------
+            point, points = visible_point()
+            for candidate in sorted(points):
+                motion(*candidate)
+                if cursor() == 'crosshair':
+                    point = candidate
+                    break
+            self.assertEqual(cursor(), 'crosshair')
+            ctx['click'](ground, *point)
+            root.update()
+            limit = _time.perf_counter() + 60
+            while not idle():
+                root.update()
+                self.assertLess(_time.perf_counter(), limit)
+            root.update()
+            self.assertEqual(sk['state']['pools']['hero'][1], 14)
+            # one more shot spends the rest: 14 -> 2
+            point, points = visible_point()
+            for candidate in sorted(points):
+                motion(*candidate)
+                if cursor() == 'crosshair':
+                    point = candidate
+                    break
+            ctx['click'](ground, *point)
+            root.update()
+            limit = _time.perf_counter() + 60
+            while not idle():
+                root.update()
+                self.assertLess(_time.perf_counter(), limit)
+            root.update()
+            self.assertEqual(sk['state']['pools']['hero'][1], 2)
+            motion(*point)
+            entry('not enough AP')
+            self.assertNotEqual(cursor(), 'crosshair')
+            self.assertIn('no shot - AP 2 < shot 12', text())
+            route_before = tuple(ui.movement.route)
+            ap_before = sk['state']['pools']['hero'][1]
+            ammo_before = sum(n for _u, n in sk['state']['ammo']['hero'])
+            ctx['click'](ground, *point)
+            root.update()
+            entry('refused click')
+            self.assertEqual(sk['state']['pools']['hero'][1], ap_before)
+            self.assertEqual(
+                sum(n for _u, n in sk['state']['ammo']['hero']), ammo_before)
+            self.assertIsNone(ui.state.get('walk_command'))
+            self.assertEqual(tuple(ui.movement.route), route_before)
+
+            # -- OFF/ON: the hint drops and comes back -------------------
+            training.invoke()
+            root.update()
+            entry('training off')
+            # outside the active training: no target preview, no cursor
+            self.assertNotIn('LMB Ilon', text())
+            self.assertEqual(cursor(), default_cursor)
+            training.invoke()
+            root.update()
+            entry('training on')
+            self.assertNotEqual(text(), '')
+            point, _points = visible_point()
+            motion(*point)
+            entries.append({'tag': 'after on', 'cursor': cursor()})
+            return entries, (displayed, frame_size)
+
+        for width, height in ((1280, 720), (1440, 1040)):
+            entries, sizes = [], None
+            box = {}
+
+            def wrapped(ctx, width=width, height=height):
+                rows, sizes = driver(ctx, (width, height))
+                box['rows'] = rows
+                box['sizes'] = sizes
+
+            self._hidden_run(width, height, wrapped, launch=(
+                '--training-wear', '--training-walk',
+                '--training-npc-walk', '--training-npc-attacks',
+                '--training-hero-reactions', '--training-hero-attacks'))
+            out = os.path.join('runs', 'training-wear-hidden', 'target-hover')
+            os.makedirs(out, exist_ok=True)
+            with open(os.path.join(out, 'manifest-%dx%d.json'
+                                   % (width, height)), 'w',
+                      encoding='utf-8') as handle:
+                json.dump({'window': [width, height],
+                           'displayed': list(box['sizes'][0]),
+                           'frame': list(box['sizes'][1]),
+                           'entries': box['rows']}, handle,
+                          ensure_ascii=False, indent=1)
 
     def test_refresh_never_installs_a_stale_frame(self):
         """A nested refresh for a newer state wins over the outer one.

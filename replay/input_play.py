@@ -6844,6 +6844,68 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 and bool(state.get('skirmish_training'))
                 and lmb_attack_target() is not None)
 
+    def lmb_body_at(x, y):
+        """True when (x, y) is a visible target pixel of the INSTALLED
+        image: the mask and image_rect read from the holder, never a copy.
+        """
+        if not lmb_attack_enabled():
+            return False
+        mask = holder.get('target_mask')
+        image_rect = holder.get('image_rect')
+        if mask is None or image_rect is None:
+            return False
+        left, top, width, height = (int(value) for value in image_rect)
+        if not (left <= x < left + width and top <= y < top + height):
+            return False
+        mx, my = x - left, y - top
+        if not (0 <= mx < mask.width and 0 <= my < mask.height):
+            return False
+        return mask.getpixel((mx, my)) > 0
+
+    def lmb_surface_free(x, y):
+        """True when no HUD, inventory, journal or window takes the point."""
+        if state['inventory_visible']:
+            return False
+        if any(state[name] is not None for name in (
+                'global_map_window', 'trade_window', 'save_window',
+                'save_scene_window', 'spell_window',
+                'saved_owner_items_window')):
+            return False
+        image_rect = holder.get('image_rect')
+        frame_size = holder.get('display_size')
+        if image_rect is None:
+            return False
+        image_point = None
+        if (frame_size is not None
+                and (inventory_hud_rect is not None
+                     or journal_hud_rect is not None)):
+            image_point = image_point_to_frame(image_rect, x, y)
+        if (inventory_hud_rect is not None
+                and static_hud_layer is not None
+                and image_point is not None
+                and scaled_point_in_rect(
+                    inventory_hud_rect, image_point[0], image_point[1],
+                    frame_size, static_hud_layer.size)):
+            return False
+        if (journal_hud_rect is not None
+                and static_hud_layer is not None
+                and image_point is not None
+                and scaled_point_in_rect(
+                    journal_hud_rect, image_point[0], image_point[1],
+                    frame_size, static_hud_layer.size)):
+            return False
+        return True
+
+    def lmb_target_at(x, y):
+        """True when a click at (x, y) is consumed as one Attack now.
+
+        The body pixel on the installed image, no HUD/window surface and
+        no open display: the state is read again on every call, so a
+        stale hover can never attack for a new camera, pose or battle.
+        """
+        return (lmb_body_at(x, y) and lmb_surface_free(x, y)
+                and presentation.closed)
+
     def lmb_attack_click(event):
         """Consume ONE click on a visible enemy pixel as one Attack.
 
@@ -6853,48 +6915,51 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         battle. The same run_skirmish_attack path as the button runs - a
         refusal, a miss or missing AP never falls through to walking.
         """
-        if not lmb_attack_enabled():
-            return False
-        mask = holder.get('target_mask')
-        image_rect = holder.get('image_rect')
-        if mask is None or image_rect is None:
-            return False
-        if state['inventory_visible'] or not presentation.closed:
-            return False
-        if any(state[name] is not None for name in (
-                'global_map_window', 'trade_window', 'save_window',
-                'save_scene_window', 'spell_window',
-                'saved_owner_items_window')):
-            return False
-        left, top, width, height = (int(value) for value in image_rect)
-        if not (left <= event.x < left + width
-                and top <= event.y < top + height):
-            return False
-        x, y = event.x - left, event.y - top
-        if not (0 <= x < mask.width and 0 <= y < mask.height):
-            return False
-        if mask.getpixel((x, y)) <= 0:
+        if not lmb_target_at(event.x, event.y):
             return False
         run_skirmish_attack()
         return True
 
     def update_lmb_attack_hint():
+        """Set the LMB hint line (and map cursor) for the current state.
+
+        Cheap and pure: reads the published mask and the battle state,
+        never composes the scene, decodes an archive or creates images.
+        Called on hover motion and from refresh, so a frame, camera, size,
+        phase, turn or availability change updates the answer even without
+        a new Motion event.
+        """
         hint = state.get('skirmish_lmb_hint')
         if hint is None:
             return
-        if not state.get('training_hero_attacks'):
-            text = ''
-        elif not lmb_attack_enabled():
-            text = ('LMB attack: no living enemy is bound right now; '
-                    'the Attack button stays available.')
-        elif holder.get('target_mask') is None:
-            text = ('LMB attack: no visible enemy body in this frame; '
-                    'use the Attack button.')
-        else:
-            text = ('LMB on a visible enemy body = one Attack (PORT_ONLY); '
-                    'ground clicks still move.')
+
+        text = ''
+        cursor = state.get('map_default_cursor') or ''
+        if state.get('training_hero_attacks'):
+            preview = None
+            point = state.get('lmb_hover_point')
+            # A target pixel previews even while the display or the walk
+            # is busy - the reason is the feedback. HUD and window
+            # surfaces keep priority and show the ordinary hint.
+            if (point is not None and lmb_body_at(point[0], point[1])
+                    and lmb_surface_free(point[0], point[1])):
+                preview = _skirmish_ui().attack_preview()
+            if preview is not None:
+                text = preview['text']
+                cursor = preview['cursor']
+            elif not lmb_attack_enabled():
+                text = ('LMB attack: no living enemy is bound right now; '
+                        'the Attack button stays available.')
+            elif holder.get('target_mask') is None:
+                text = ('LMB attack: no visible enemy body in this frame; '
+                        'use the Attack button.')
+            else:
+                text = ('LMB on a visible enemy body = one Attack '
+                        '(PORT_ONLY); ground clicks still move.')
         if hint.cget('text') != text:
             hint.configure(text=text)
+        if label.cget('cursor') != cursor:
+            label.configure(cursor=cursor)
 
     def on_ground_click(event):
         import time
@@ -6968,6 +7033,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return None
 
     def on_image_motion(event):
+        if state.get('training_hero_attacks'):
+            point = (event.x, event.y)
+            if state.get('lmb_hover_point') != point:
+                state['lmb_hover_point'] = point
+                update_lmb_attack_hint()
         frame_size = holder.get('display_size')
         image_rect = holder.get('image_rect')
         if (frame_size is None or image_rect is None
@@ -6993,6 +7063,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         refresh()
 
     def on_image_leave(_event):
+        state['lmb_hover_point'] = None
+        update_lmb_attack_hint()
         if clear_journal_hint():
             refresh()
 
@@ -7180,7 +7252,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     root.bind_all('<Key>', on_key)
     root.bind_all('<KeyRelease>', on_dialogue_key_release, add='+')
     root.bind_all('<FocusOut>', on_dialogue_focus_out, add='+')
-    if journal_hud_rect is not None:
+    state['map_default_cursor'] = str(label.cget('cursor'))
+    if journal_hud_rect is not None or state.get('training_hero_attacks'):
         label.bind('<Motion>', on_image_motion)
         label.bind('<Leave>', on_image_leave)
     if (movement is not None or l13_movement is not None

@@ -359,20 +359,33 @@ class SkirmishUI:
         if sk is not None and self.training():
             self._end_training(reason)
 
-    def _busy(self):
+    def busy_reason(self):
+        """Why a new skirmish command is refused right now, or None.
+
+        Pure: reads the pending presentation/walk/NPC state only, so a
+        hover preview can ask without showing a message or starting
+        anything.
+        """
         if self.state.get('hero_attack') is not None:
+            return 'hero attack in progress'
+        if self.npc_turn_pending():
+            return 'NPC turn in progress'
+        if self.walk_pending():
+            return 'move in progress'
+        return None
+
+    def _busy(self):
+        reason = self.busy_reason()
+        if reason == 'hero attack in progress':
             self._show('Skirmish hero attack in progress: wait for the '
                        'presentation or turn Training off')
-            return True
-        if self.npc_turn_pending():
+        elif reason == 'NPC turn in progress':
             self._show('Skirmish NPC turn in progress: wait for control '
                        'to return to the hero')
-            return True
-        if self.walk_pending():
+        elif reason == 'move in progress':
             self._show('Skirmish move in progress: wait for the arrival '
                        'or turn Training off')
-            return True
-        return False
+        return reason is not None
 
     def walk_tick(self, now_ms):
         """Advance the pending training walk by one real tick.
@@ -403,6 +416,62 @@ class SkirmishUI:
         return True
 
     # -- callbacks ---------------------------------------------------
+    def attack_preview(self):
+        """Read-only hover prediction for the Attack button, or None.
+
+        Executes nothing and draws nothing (attack_admission mirrors
+        step_attack's gates; the busy reasons are the same ones the
+        command checks). A hit is never promised: an allowed attack
+        may still miss. 'text' is the short hint line, 'cursor' the
+        map cursor for the state, 'allowed' True/False/None.
+        """
+        from combat_sim import attack_admission, battle_over
+        sk = self.state.get('skirmish')
+        if sk is None:
+            return None
+        st = sk.get('state') or {}
+        if not st.get('alive', {}).get('ilon'):
+            return None
+        life = st.get('life', {}).get('ilon')
+        ap_cost = (st.get('weapon_cost') or {}).get('hero')
+        ap_have = ((st.get('pools') or {}).get('hero') or [None, None])[1]
+        ammo = sum(left for _uid, left in
+                   (st.get('ammo') or {}).get('hero', []))
+        if battle_over(st):
+            allowed, reason, detail = False, 'battle-over', {}
+        elif sk.get('current') != 'hero':
+            allowed, reason, detail = False, 'not-hero-turn', {}
+        elif self.busy_reason() is not None:
+            allowed, reason, detail = False, self.busy_reason(), {}
+
+        else:
+            allowed, reason, detail = attack_admission(st, 'hero', 'ilon')
+        if allowed:
+            text = ('LMB Ilon LIFE %d | AP %d (shot %d) | ammo %d'
+                    % (life, ap_have, ap_cost or 0, ammo))
+        elif reason == 'no-ap':
+            text = ('LMB Ilon: no shot - AP %d < shot %d'
+                    % (detail.get('ap_have', 0), detail.get('ap_cost', 0)))
+        elif reason == 'no-ammo':
+            text = 'LMB Ilon: no shot - no ammo for this weapon'
+        elif reason == 'out-of-range':
+            text = ('LMB Ilon: no shot - out of range (distance %s)'
+                    % detail.get('dist'))
+        elif reason == 'no-los':
+            text = 'LMB Ilon: no shot - no line of sight'
+        elif reason == 'spell':
+            text = 'LMB Ilon: spell armed - admission not predicted'
+        elif reason == 'battle-over':
+            text = 'LMB Ilon: no shot - the battle is over'
+        elif reason == 'not-hero-turn':
+            text = 'LMB Ilon: no shot now - not the hero turn'
+
+        else:
+            text = 'LMB Ilon: no shot now - %s' % reason
+        return {'target': 'ilon', 'allowed': allowed, 'reason': reason,
+                'text': text,
+                'cursor': 'crosshair' if allowed else 'X_cursor'}
+
     def attack(self):
         self._guard('attack', self._attack)
 

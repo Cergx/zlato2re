@@ -2278,6 +2278,124 @@ class ResolverOrdinaryLoopTest(unittest.TestCase):
         self.assertEqual(mv.current_cell, (63, 79))
         self.assertIsNone(mv.route_error)
 
+class AttackAdmissionTest(unittest.TestCase):
+    """attack_admission mirrors step_attack's gates exactly.
+
+    Each case runs the pure prediction on the real state, checks that it
+    moved nothing (state and RNG), then resolves the same state once with
+    step_attack and joins the two: a refused attack must carry the SAME
+    reason, an admitted one must produce a real action event (hit or
+    miss). The order of simultaneous causes is the refusal order.
+    """
+
+    def _sk(self, **kwargs):
+        options = dict(hero_pools=(50, 38), seed=1,
+                       positions={'hero': (69, 86), 'ilon': (73, 81)},
+                       weapon_range={'hero': 100})
+        options.update(kwargs)
+        return new_skirmish(**options)
+
+    def _joined(self, sk, expected=None):
+        import copy
+        from replay.combat_sim import attack_admission
+        st = sk['state']
+        before = copy.deepcopy(st)
+        rng_before = sk['rng'].getstate()
+        allowed, reason, detail = attack_admission(st, 'hero', 'ilon')
+        self.assertEqual(st, before, 'the prediction must not mutate')
+        self.assertEqual(sk['rng'].getstate(), rng_before)
+        trial = copy.deepcopy(sk)
+        events = step_attack(trial['state'], 'hero', 'ilon',
+                             trial['rng'], trial['arm_rng'], 1)
+        refused = next((e for e in events if e.get('refused')), None)
+        if refused is not None:
+            self.assertIs(allowed, False)
+            self.assertEqual(reason, refused['refused'])
+        elif reason != 'down':
+            self.assertIs(allowed, True)
+            self.assertIsNone(reason)
+            action = next(e for e in events if e.get('src') == 'hero')
+            self.assertNotIn('refused', action)
+            if 'dist' in detail:
+                self.assertEqual(detail['dist'], action.get('dist'))
+            if 'ap_cost' in detail:
+                self.assertEqual(detail['ap_cost'], action.get('ap_cost'))
+        if expected is not None:
+            self.assertEqual(reason or 'allowed', expected)
+        return allowed, reason, detail, events
+
+    def test_baseline_is_admitted_and_may_miss(self):
+        allowed, reason, detail, events = self._joined(self._sk())
+        self.assertTrue(allowed)
+        self.assertEqual(detail['ap_cost'], 12)
+        self.assertEqual(detail['ap_have'], 38)
+        self.assertEqual(len([e for e in events if e.get('src')]), 1)
+
+    def test_insufficient_ap_refuses_before_ammo_and_rng(self):
+        sk = self._sk(hero_pools=(50, 5))
+        allowed, reason, detail, events = self._joined(sk, 'no-ap')
+        self.assertEqual((detail['ap_cost'], detail['ap_have']), (12, 5))
+        self.assertEqual(events[0]['ap_cost'], 12)
+        # a refusal draws nothing: same RNG state on the trial copy
+        fresh = self._sk(hero_pools=(50, 5))
+        self.assertEqual(sk['rng'].getstate(), fresh['rng'].getstate())
+
+    def test_empty_stack_refuses(self):
+        sk = self._sk(hero_ammo=((919, 0), (920, 0)))
+        self._joined(sk, 'no-ammo')
+        # the compatible total is reported for a non-empty quiver
+        sk = self._sk()
+        _allowed, _reason, detail, _events = self._joined(sk)
+        self.assertGreater(detail['ammo'], 0)
+
+    def test_range_present_and_absent(self):
+        far = self._sk(positions={'hero': (69, 86), 'ilon': (73, 81)},
+                       weapon_range={'hero': 1})
+        self._joined(far, 'out-of-range')
+        # without a modeled range the distance is not a gate
+        near = self._sk(weapon_range=None)
+        allowed, reason, _detail, _events = self._joined(near)
+        self.assertTrue(allowed)
+
+    def test_los_present_and_absent(self):
+        blocked = self._sk(los=lambda *a: False)
+        self._joined(blocked, 'no-los')
+        clear = self._sk(los=lambda *a: True)
+        allowed, _reason, _detail, _events = self._joined(clear)
+        self.assertTrue(allowed)
+        # no predicate modeled: no visibility check invented
+        absent = self._sk()
+        allowed, _reason, _detail, _events = self._joined(absent)
+        self.assertTrue(allowed)
+
+    def test_simultaneous_causes_keep_the_refusal_order(self):
+        # range precedes LOS precedes AP precedes ammo (step_attack)
+        both = self._sk(weapon_range={'hero': 1}, hero_pools=(50, 0))
+        self._joined(both, 'out-of-range')
+        los_ap = self._sk(los=lambda *a: False, hero_pools=(50, 0))
+        self._joined(los_ap, 'no-los')
+        ap_ammo = self._sk(hero_pools=(50, 0),
+                           hero_ammo=((919, 0), (920, 0)))
+        self._joined(ap_ammo, 'no-ap')
+
+    def test_down_actors_are_refused(self):
+        sk = self._sk()
+        set_life(sk['state'], 'ilon', 0)
+        allowed, reason, _detail, events = self._joined(sk, 'down')
+        self.assertIs(allowed, False)
+        self.assertEqual(events, [])
+        sk = self._sk()
+        set_life(sk['state'], 'hero', 0)
+        self._joined(sk, 'down')
+
+    def test_armed_spell_is_a_named_boundary(self):
+        from replay.combat_sim import attack_admission
+        sk = self._sk()
+        sk['state']['spell_entry'] = {'boundary': True}
+        allowed, reason, _detail = attack_admission(
+            sk['state'], 'hero', 'ilon')
+        self.assertIsNone(allowed)
+        self.assertEqual(reason, 'spell')
 
 if __name__ == '__main__':
     unittest.main()

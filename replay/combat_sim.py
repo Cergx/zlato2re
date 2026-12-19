@@ -269,6 +269,56 @@ def battle_over(state) -> bool:
     return not state['alive'].get('ilon') or not state['alive'].get('hero')
 
 
+def attack_admission(state, src, tgt):
+    """Predict step_attack's weapon gates without executing or drawing.
+
+    A pure mirror, in the SAME refusal order: down, range, LOS, AP,
+    ammo. It mutates nothing and consumes no RNG, so a caller may use
+    it for a pre-click preview. Returns (allowed, reason, detail):
+    allowed is True or False, or None when the path is not a plain
+    weapon attack (an armed spell), where only the boundary is
+    reported. An allowed attack may still miss: hit is never predicted.
+    """
+    life, alive = state['life'], state['alive']
+    detail = {}
+    if not alive.get(src) or not alive.get(tgt):
+        return False, 'down', detail
+    if src == 'hero' and state.get('spell_entry') is not None:
+        return None, 'spell', detail
+    positions = state.get('positions') or {}
+    src_range = (state.get('weapon_range') or {}).get(src)
+    if (src_range is not None and src in positions
+            and tgt in positions):
+        sp, tp = positions[src], positions[tgt]
+        dist = resolver_range_distance(tp[0] - sp[0], tp[1] - sp[1])
+        detail['dist'] = dist
+        if dist - 3 > src_range:
+            return False, 'out-of-range', detail
+    los_fn = state.get('los')
+    if los_fn is not None and src in positions and tgt in positions:
+        if not los_fn(src, tgt, positions[src], positions[tgt]):
+            return False, 'no-los', detail
+    ap_cost = (state.get('weapon_cost') or {}).get(src)
+    if ap_cost is not None:
+        detail['ap_cost'] = ap_cost
+        src_pools = (state.get('pools') or {}).get(src)
+        if src_pools is not None:
+            detail['ap_have'] = src_pools[1]
+            if src_pools[1] < ap_cost:
+                return False, 'no-ap', detail
+    quivers = state.get('quivers') or {}
+    if src in quivers:
+        quiver = quivers[src]
+        ammo = state.get('ammo') or {}
+        stack = next((entry for entry in ammo.get(src, [])
+                      if entry[0] in quiver and entry[1] > 0), None)
+        if stack is None:
+            return False, 'no-ammo', detail
+        detail['ammo'] = sum(left for uid, left in ammo[src]
+                             if uid in quiver)
+    return True, None, detail
+
+
 def step_attack(state, src, tgt, rng, arm_rng, rnd) -> list:
     """Resolve ONE action (spell cast, shot, or arming+strike).
 
