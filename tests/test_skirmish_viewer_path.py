@@ -2750,7 +2750,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     ctx['click'](ground, x, y)
                     self.assertEqual(len(actions), before)
                     pump_until(idle)
-                    record('attack 1')
+                    record('first attack')
                     self.assertEqual(len(actions), 1)
                     return records
                 # the documented route: walk first, then four attacks
@@ -2767,30 +2767,78 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 for index in range(4):
                     act()
                     pump_until(idle)
-                    record('attack %d' % (index + 1))
+                    record('route attack %d' % (index + 1))
+                # Debug is a diagnostic layer, never a target source
+                import tkinter as _tk
+                toggle = next(w for w in ctx['widgets'](root)
+                              if isinstance(w, _tk.Button)
+                              and str(w.cget('text')).startswith(
+                                  'Debug layer'))
+                toggle.invoke()
+                act()
+                pump_until(idle)
+                record('attack debug on')
+                toggle.invoke()
+                root.update()
+                # pan away: the old place must not attack any more
+                _name_old = str(ground.cget('image'))
+                old_points = self._lmb_points_for(
+                    ctx['snap_by_name'][_name_old], ui,
+                    ctx['photo_by_name'][_name_old])
+                next(w for w in ctx['widgets'](root)
+                     if isinstance(w, _tk.Button)
+                     and str(w.cget('text')) == 'Pan view left').invoke()
+                root.update()
+                _name_new = str(ground.cget('image'))
+                new_points = self._lmb_points_for(
+                    ctx['snap_by_name'][_name_new], ui,
+                    ctx['photo_by_name'][_name_new])
+                only_old = sorted(old_points - new_points)
+                self.assertTrue(only_old)
+                ap_before = ui.state['skirmish']['state']['pools']['hero'][1]
+                ctx['click'](ground, only_old[0][0], only_old[0][1])
+                self.assertIsNone(ui.state.get('hero_attack'))
+                self.assertEqual(
+                    ui.state['skirmish']['state']['pools']['hero'][1],
+                    ap_before)
+                next(w for w in ctx['widgets'](root)
+                     if isinstance(w, _tk.Button)
+                     and str(w.cget('text')) == 'Pan view right').invoke()
+                root.update()
+                # OFF then ON: the mask is rebuilt for the new training
+                training.invoke()
+                training.invoke()
+                root.update()
+                act()
+                pump_until(idle)
+                record('attack after off/on')
             return records
 
-        def run(route, mode, flags):
+        def run(route, mode, flags, size=(1280, 720)):
             box = {}
 
             def driver(ctx):
                 box['records'] = scenario(ctx, mode, route)
             self._hidden_run(
-                1280, 720, driver,
+                size[0], size[1], driver,
                 ['--training-wear', '--training-walk', '--training-npc-walk',
                  '--training-npc-attacks', '--training-hero-reactions']
                 + (['--training-hero-attacks'] if flags else []))
             return box['records']
 
         first = run('first', 'click', True)
+        second = run('first', 'click', True, size=(1440, 1040))
         self.assertEqual(first[0]['life']['ilon'], 79)
         self.assertEqual(first[0]['pools']['hero'][1], 26)
         self.assertEqual(sum(n for _u, n in first[0]['ammo']), 728)
         self.assertEqual(first[0]['hero_cell'], (73, 81))
+        self.assertEqual(second[0]['life']['ilon'], 79)
+        self.assertEqual(second[0]['pools']['hero'][1], 26)
+        self.assertEqual(sum(n for _u, n in second[0]['ammo']), 728)
         clicks = run('route', 'click', True)
         buttons = run('route', 'button', True)
         self.assertEqual(clicks, buttons)
-        later = clicks[2:]
+        later = [r for r in clicks if r['tag'].startswith('route attack ')]
         self.assertEqual([r['pools']['hero'][1] for r in later], [26, 14, 2, 2])
         self.assertEqual([sum(n for _u, n in r['ammo']) for r in later],
                          [728, 727, 726, 726])
