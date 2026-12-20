@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C602",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2753,
+  "review_baseline": 2755,
+  "review_budget": 6,
+  "next_iteration": 2756,
+  "review_by_iteration": 2761,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2760,
+  "preserved_iterations": [
+    2754,
+    2755
+  ],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [
+    2755
+  ],
+  "outcomes": {
+    "2754": "completed",
+    "2755": "completed"
+  },
+  "review_path": "reviews/review-RE-C602-r1.md",
+  "review_sha256": "f183eaaa4400b8ad5e8307ed1f5cb3d846932da458930a1ca5242486bc91720b",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": true,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "status": "superseded",
+  "superseded_review_baseline": 2753,
+  "superseded_review_budget": 6,
+  "iteration_range": [
+    2754,
+    2755
+  ],
+  "cycle_started_iteration_ids": [
+    2754,
+    2755
+  ],
+  "final_interval_iteration_ids": [
+    2754,
+    2755
+  ],
+  "remaining_ceiling_starts": 8,
+  "canonical_reports": [
+    {
+      "iteration": 2754,
+      "iteration_id": "Iteration2754",
+      "cycle_id": "RE-C602",
+      "outcome": "completed",
+      "body_sha256": "383a632deea0057084261d27af07fa2461368221978a5a92395d8543d0ceba30"
+    },
+    {
+      "iteration": 2755,
+      "iteration_id": "Iteration2755",
+      "cycle_id": "RE-C602",
+      "outcome": "completed",
+      "body_sha256": "f632636f497ae9af967df543129f5ccfb3c4d9bf450b45fc1eac7a827148f7a5"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C602/task-plan-r1.md",
+      "sha256": "16df71e026644a1e43c8bea2c5875463be8af00c2d5739d0c24d1ef36d701bc8"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C602/iteration-reports.md",
+      "sha256": "4cf716d6cd5887d391ae5a45bc00fac2e66d4e4abbe679c9ab5c211e88972e26"
+    }
+  },
+  "outcome": "Completed PORT_ONLY at the recorded sample level. The last hero shot line stays in the details through every NPC response stage (RED first, eight runs at both sizes) and the busy NPC label names the possible battle end on the non-lethal and clocked lethal drives while the held defeat result and one restore stay; matched busy/quiet runs keep the final model, ordered events and counts equal. Limits: value-level sampling once per Tk update, no pixel capture, lethal label read before the killing packet, no native draw or turn. Only r1 is superseded.",
+  "budget_reason": "Early acceptance review after two starts. Continue the same cycle with the remaining P0 magic item: the cast chain per spellbook entry. N=min(6,10-2)=6. No night extension."
+}

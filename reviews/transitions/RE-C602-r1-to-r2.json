@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C602-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C602",
+  "next_cycle": "RE-C602",
+  "decision": "extend_budget",
+  "review_budget": 6,
+  "review_baseline": 2755,
+  "preserved_iterations": [
+    2754,
+    2755
+  ],
+  "review_path": "reviews/review-RE-C602-r1.md",
+  "review_sha256": "f183eaaa4400b8ad5e8307ed1f5cb3d846932da458930a1ca5242486bc91720b",
+  "disposition_path": "reviews/archive/RE-C602/revision-r1-to-r2.json",
+  "disposition_sha256": "610e12740a6ddcbf80e14cea2a403a85eeccf0f0c76bbe2c3e30111eba0abfa1",
+  "next_plan_sha256": "8923465e0fe4dacc696076defaf10047a5c6af8596654362dfa26780412a6a6a",
+  "global_plan_sha256": "38ed12f09f52977ff9123ba614509f39f9e67e02ff0e3c419291686884009ece",
+  "user_actions_sha256": "7921b60b03d3ded9a08ad4e35696975bf64b603d887aa78a8a49c6d906414336",
+  "reports_sha256": "df9539d5fc89571e4342024c4fc1b2797b174ae51c2ca0e59044589f23805c33",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C602/task-plan-r1.md",
+      "sha256": "16df71e026644a1e43c8bea2c5875463be8af00c2d5739d0c24d1ef36d701bc8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C602/iteration-reports.md",
+      "sha256": "4cf716d6cd5887d391ae5a45bc00fac2e66d4e4abbe679c9ab5c211e88972e26"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C602/revision-r1-to-r2.json",
+      "sha256": "610e12740a6ddcbf80e14cea2a403a85eeccf0f0c76bbe2c3e30111eba0abfa1"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "recommended_state_alignment": "- Current NEXT: RE-C602 r2/G4 extend_budget. Baseline 2753 preserved, review baseline 2755, N=6, first possible start 2756. Both 2754-2755 accepted (2755 late once). 2754: shot line retained through every NPC stage at both sizes (value-level, lethal response not covered). 2755: busy label conditional on non-lethal and clocked lethal drives, held result and one restore stay; the lethal label was read before the killing packet, and item 4 equality is sample-level. r2 covers each spellbook entry as the first cast of a fresh session against its own projection, or records an explicit refusal with unchanged state; busy refusal keeps the choice; matched no-cast runs keep the model, events and counts equal. Offline PORT_ONLY hidden Tk only, both sizes. After verified bridge, verify-revision, revise and continuation gates, begin 2756 before work. C8 parked."
+}

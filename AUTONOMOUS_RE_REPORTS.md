@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C602","revision":1,"baseline_iteration":2753,"review_baseline":2753,"N":6} -->
+<!-- re-reports {"cycle_id":"RE-C602","revision":2,"baseline_iteration":2753,"review_baseline":2755,"N":6} -->
 
 # Active autonomous RE iteration reports
 
@@ -24,3 +24,5 @@
 - The matched busy/quiet cross-variant assertions of the same run (final model incl. positions and both RNG states, ordered NPC events, transition counts) remain equal - plan item 4 at the sample level.
 - turn_feedback 1 OK (145 s), hero_death 1 OK (14 s), test_skirmish_ui 18 OK. evidence/rl5-busy-label-conditional-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2756, "iteration_id": "Iteration2756", "cycle_id": "RE-C602", "started_utc": "2026-12-20T16:33:01.734630+00:00"} -->

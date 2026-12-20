@@ -9535,6 +9535,162 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertEqual(quiet['final']['rng'], busy['final']['rng'])
             self.assertTrue(busy['final']['moved'])
 
+    def test_training_per_entry_cast_chain(self):
+        """Each reachable spellbook entry is checked as itself: the first
+        cast executes its own projection, the next is an explicit refusal
+        that changes nothing, and entries behind it are recorded as
+        unreachable because no selector exists."""
+        import json
+        out = os.path.join(ROOT, 'runs', 're-c602-2756')
+        os.makedirs(out, exist_ok=True)
+        for width, height in ((1280, 720), (1440, 1040)):
+            where = (width, height)
+            run = {'size': [width, height]}
+            self._hidden_run(
+                width, height,
+                lambda ctx, run=run: self._entry_chain_drive(ctx, run),
+                ('--training-mode', 'full'))
+            with open(os.path.join(
+                    out, 'entry-chain-%dx%d.json' % (width, height)), 'w',
+                    encoding='utf-8') as stream:
+                json.dump(run, stream, indent=1, default=str)
+            # no backing or displayed selector rows for the spellbook
+            self.assertEqual(run['selector'], [], where)
+            entries = run['entries']
+            self.assertGreaterEqual(len(entries), 2, where)
+            casts = run['casts']
+            first = casts[0]
+            expected = first['expected']
+            self.assertEqual(first['entry'], entries[0], where)
+            self.assertTrue(expected['cast'], (where, expected))
+            self.assertEqual(
+                first['before_pools'][1] - first['after']['pools'][0],
+                expected['ep_cost'], where)
+            self.assertEqual(
+                first['before_pools'][2] - first['after']['pools'][1],
+                expected['ap_cost'], where)
+            self.assertEqual(first['after']['life'],
+                             max(0, expected['target_life']), where)
+            self.assertTrue(first['after']['alive']['hero'], where)
+            self.assertEqual(
+                tuple(first['after']['mirror']),
+                (first['after']['life'], first['after']['pools'][0],
+                 first['after']['pools'][1]), where)
+            self.assertEqual(first['after']['cast_index'],
+                             first['before']['cast_index'] + 1, where)
+            self.assertIn(first['entry'], first['label'], where)
+            # the next entry is either executed by its own projection or
+            # refused explicitly without changing any sampled state
+            second = casts[1]
+            self.assertEqual(second['entry'], entries[1], where)
+            expected = second['expected']
+            if expected['cast']:
+                self.assertEqual(second['after']['pools'][0],
+                                 expected['caster_ep'], where)
+                self.assertEqual(second['after']['pools'][1],
+                                 expected['caster_ap'], where)
+                self.assertEqual(second['after']['life'],
+                                 max(0, expected['target_life']), where)
+                self.assertEqual(second['after']['cast_index'],
+                                 second['before']['cast_index'] + 1, where)
+            else:
+                self.assertTrue(expected.get('reason'),
+                                (where, expected))
+                self.assertIn('refused', second['label'].lower(), where)
+                self.assertIn(second['entry'], second['label'], where)
+                self.assertEqual(second['before'], second['after'], where)
+            # entries behind a refusal are unreachable: the index only
+            # advances on an admitted cast and no selector exists
+            self.assertEqual([row['entry'] for row in run['unreached']],
+                             entries[len(casts):], where)
+            self.assertEqual(
+                casts[-1]['after']['cast_index'],
+                sum(1 for row in casts if row['expected']['cast']), where)
+            self.assertTrue(run['unreached'], where)
+            self.assertTrue(any(run['projections'][row['entry']]['cast']
+                                for row in run['unreached']),
+                            (where, run['unreached']))
+
+    def _entry_chain_drive(self, ctx, run):
+        import tkinter
+        root = ctx['root']
+        training, end, attack, ground = ctx['find'](root)
+
+        def widgets(parent):
+            out = [parent]
+            for child in parent.winfo_children():
+                out.extend(widgets(child))
+            return out
+
+        cast = next(w for w in widgets(root)
+                    if isinstance(w, tkinter.Button)
+                    and str(w.cget('text')).startswith('Cast demo spell'))
+        training.invoke()
+        root.update()
+        ui = ctx['captured'][-1]
+        sk = ui.state['skirmish']
+        st = sk['state']
+        from scenario_demo import spell_cast_projection
+        inputs = ui.state['saved_cast']
+        entries = list(inputs[4])
+        run['entries'] = entries
+        # no selector rows back the cast: it always uses the next entry
+        selector = []
+        for widget in widgets(cast.master):
+            kind = widget.winfo_class()
+            if isinstance(widget, tkinter.Listbox):
+                values = [str(widget.get(i)) for i in range(widget.size())]
+            elif kind in ('TCombobox', 'Combobox'):
+                values = [str(v) for v in widget.cget('values')]
+            else:
+                continue
+            joined = ' '.join(values)
+            if any(entry in joined for entry in entries):
+                selector.append({'kind': kind, 'values': values})
+        run['selector'] = selector
+
+        def sample():
+            return {'pools': list(st['pools']['hero']),
+                    'life': st['life']['hero'],
+                    'alive': dict(st['alive']),
+                    'mirror': list((ui.state.get('saved_cast')
+                                    or ((None,),))[0]),
+                    'cast_index': ui.state.get('cast_index'),
+                    'rng': sk['rng'].getstate(),
+                    'arm_rng': sk['arm_rng'].getstate()}
+
+        def expected_for(entry, pools_now):
+            return spell_cast_projection(pools_now, inputs[1], inputs[2],
+                                         inputs[3], entry)
+
+        pools = (st['life']['hero'], st['pools']['hero'][0],
+                 st['pools']['hero'][1])
+        run['initial_pools'] = list(pools)
+        run['projections'] = {entry: expected_for(entry, pools)
+                              for entry in entries}
+        run['casts'] = []
+        after = sample()
+        for entry in entries:
+            before = sample()
+            pool_before = (before['life'], before['pools'][0],
+                           before['pools'][1])
+            expected = expected_for(entry, pool_before)
+            cast.invoke()
+            root.update()
+            after = sample()
+            run['casts'].append({
+                'entry': entry, 'expected': expected, 'before': before,
+                'after': after, 'before_pools': list(pool_before),
+                'label': str(ui.label.cget('text'))})
+            if not expected.get('cast'):
+                break
+        run['unreached'] = [
+            {'entry': entry,
+             'projection_from_now': expected_for(
+                 entry, (after['life'], after['pools'][0],
+                         after['pools'][1]))}
+            for entry in entries[len(run['casts']):]]
+
     def _unaffordable_drive(self, ctx, run, stop_after):
         """Cast until a refusal (stop_after None) or exactly stop_after
         successful casts, then one legal move; sample the model."""
