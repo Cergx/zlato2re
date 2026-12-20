@@ -10082,6 +10082,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Journey marker select refused: no current exit marker')
             return
         if marker.get('kind') == 'actor':
+            if (journey_panel.get('motion') or {}).get('state') == 'MOVING':
+                # The active ground route owns the walker and the pending
+                # goal: another selection could replace its target.
+                journey_panel['status'].configure(
+                    text='Journey actor select refused: stop the active '
+                         'ground route first')
+                return
             # One current speaker-row read validates the marker's person id
             # AND position; the same set backs the choice and the selector.
             try:
@@ -10972,8 +10979,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         tkinter.Button(motion_controls, text='Approach selected exit',
                        command=journey_exit_approach).pack(side='left')
         tkinter.Label(motion_controls,
-                      text='Map: left-click walks; right-click selects exit '
-                           '(no travel)').pack(side='left')
+                      text='Map: left-click walks; right-click selects an '
+                           'exit or a speaker (no travel; Go uses the '
+                           'speaker)').pack(side='left')
         tkinter.Button(exit_controls, text='Step up',
                        command=lambda: journey_step(0, -1)).pack(side='left')
         tkinter.Button(exit_controls, text='Step left',

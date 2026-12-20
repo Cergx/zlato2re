@@ -236,6 +236,28 @@ class JourneyActorMarkerTest(unittest.TestCase):
             root.update()
             button(panel, 'Go to selected actor').invoke()
             root.update()
+            # another selection during the active walk is refused and the
+            # chosen speaker is not replaced
+            choice_before = dict(panel.journey_actor_choice)
+            first = str(priest['values'][0]).split()[0]
+            x, y = (int(part) for part in first.split(','))
+            # the label centres the image: same geometry convention, only
+            # to place the pointer over the marker
+            image_name = str(image.cget('image'))
+            image_w = int(image.tk.call('image', 'width', image_name))
+            image_h = int(image.tk.call('image', 'height', image_name))
+            offset = (max(0, (image.winfo_width() - image_w) // 2),
+                      max(0, (image.winfo_height() - image_h) // 2))
+            send(image, '<Button-3>',
+                 (x * 12 + 6) // 5 + offset[0], (y * 9 + 4) // 5 + offset[1])
+            root.update()
+            refused = text_of(status)
+            self.assertIn('Journey actor select refused', refused)
+            self.assertIn('ground route first', refused)
+            self.assertEqual(panel.journey_actor_choice, choice_before)
+            hint = next((text_of(w) for w in widgets(panel)
+                         if text_of(w).startswith('Map: left-click')), '')
+            self.assertIn('speaker', hint)
             deadline = time.monotonic() + 90
             while time.monotonic() < deadline:
                 root.update()

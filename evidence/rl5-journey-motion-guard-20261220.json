@@ -1,0 +1,18 @@
+{
+  "title": "An actor selection cannot replace the target of an active Journey walk",
+  "date": "2026-12-20",
+  "iteration": "Iteration2727",
+  "cycle": "RE-C599 r2/G2",
+  "base_commit": "a90dcebe4e",
+  "prior": "evidence/rl5-journey-actor-marker-select-20261220.json, evidence/rl5-journey-travel-priest-20261220.json",
+  "reproduction": [
+    "python tests/test_journey_actor_marker.py"
+  ],
+  "behavior": {
+    "fact": "journey_marker_select refuses an actor marker while journey_panel['motion'] state is MOVING ('Journey actor select refused: stop the active ground route first', the same rule the open/take actions use) and leaves journey_actor_choice unchanged. The map hint now reads 'Map: left-click walks; right-click selects an exit or a speaker (no travel; Go uses the speaker)'. Observed in the withdrawn production panel during the priest walk: refusal text, unchanged choice, hint containing 'speaker'.",
+    "confidence": "PROVEN in the withdrawn production Tk Journey; PORT_ONLY."
+  },
+  "limits": "The C327 env-gated attended journey test (C327_SAVE) was not run; the attended real-Tk gate tests remain skipped.",
+  "state_integrity": {"recorded_at_iteration": 2727},
+  "port_only": true
+}
