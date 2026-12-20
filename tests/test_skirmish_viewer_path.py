@@ -9029,7 +9029,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertIsNotNone(accepted_index)
         moved_reference = parsed['saved_worn'][accepted_index].item_reference
 
-        def drive(ctx, path_expected, data):
+        def drive(ctx, working_copy, data):
             import tkinter
             from unittest import mock
             root = ctx['root']
@@ -9055,35 +9055,141 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 def focus_force(self, *a, **k):
                     return None
             with mock.patch.object(tkinter, 'Toplevel', HiddenToplevel):
+                def parts(window):
+                    found_text = found_transfer = None
+                    stack = list(window.winfo_children())
+                    while stack:
+                        w = stack.pop()
+                        stack.extend(w.winfo_children())
+                        if isinstance(w, tkinter.Text):
+                            found_text = w
+                        elif (isinstance(w, tkinter.Button)
+                              and (str(w.cget('text')).startswith(
+                                      'Move this record')
+                                   or str(w.cget('text')).startswith(
+                                      'Select a record line'))):
+                            found_transfer = w
+                    return found_text, found_transfer
+
+                def click_line(line_text, row):
+                    line_text.see('%d.0' % row)
+                    root.update()
+                    tags = [tag for tag in line_text.tag_names('%d.0' % row)
+                            if tag.startswith(('worn', 'bag'))]
+                    if not tags:
+                        # an embedded icon occupies the first index unit
+                        tags = [tag for tag in line_text.tag_names(
+                            '%d.0 + 1 chars' % row)
+                            if tag.startswith(('worn', 'bag'))]
+                    self.assertTrue(tags)
+                    box = line_text.bbox(line_text.tag_ranges(tags[0])[0])
+                    if box is None:
+                        # the tagged text may start off the laid-out area:
+                        # aim right of the icon's own box instead
+                        box = line_text.bbox('%d.0' % row)
+                        x = box[0] + box[2] + 2
+                    else:
+                        x = box[0] + 2
+                    self.assertIsNotNone(box)
+                    y = box[1] + box[3] // 2
+                    ctx['send'](line_text, '<Button-1>', x, y)
+                    root.update()
+                    return {'row': row, 'x': x, 'y': y,
+                            'tags': list(line_text.tag_names(
+                                '@%d,%d' % (x, y))),
+                            'text_size': [line_text.winfo_width(),
+                                          line_text.winfo_height()],
+                            'yview': list(line_text.yview()),
+                            'bbox0': list(line_text.bbox('%d.0' % row))}
+
+                def settle(window):
+                    # a withdrawn Toplevel receives no Configure: force its
+                    # requested geometry and re-apply the pack options
+                    window.geometry('900x700')
+                    window.update_idletasks()
+
+                    def arrange(master):
+                        for slave in list(master.pack_slaves()):
+                            slave.pack_configure(**slave.pack_info())
+                        for slave in list(master.pack_slaves()):
+                            arrange(slave)
+                    arrange(window)
+                    window.update_idletasks()
+
                 button.invoke()
                 root.update()
-                win = created[0]
-                text = transfer = None
-                stack = list(win.winfo_children())
-                while stack:
-                    w = stack.pop()
-                    stack.extend(w.winfo_children())
-                    if isinstance(w, tkinter.Text):
-                        text = w
-                    elif (isinstance(w, tkinter.Button)
-                          and (str(w.cget('text')).startswith(
-                                  'Move this record')
-                               or str(w.cget('text')).startswith(
-                                  'Select a record line'))):
-                        transfer = w
-                row = accepted_index + 2
-                text.see('%d.0' % row)
-                root.update_idletasks()
-                box = text.bbox('%d.0' % row)
-                self.assertIsNotNone(box)
-                ctx['send'](text, '<Button-1>',
-                            box[0] + 2, box[1] + box[3] // 2)
-                root.update()
+                settle(created[0])
+                text, transfer = parts(created[0])
+                click_line(text, accepted_index + 2)
                 data['action_state'] = str(transfer.cget('state'))
                 data['action_text'] = str(transfer.cget('text'))
                 transfer.invoke()
                 root.update()
                 data['windows'] = len(created)
+
+                def window_text(window):
+                    lines = []
+                    stack = list(window.winfo_children())
+                    while stack:
+                        w = stack.pop()
+                        stack.extend(w.winfo_children())
+                        if isinstance(w, tkinter.Text):
+                            lines.append(w.get('1.0', 'end'))
+                        elif isinstance(w, tkinter.Label):
+                            lines.append(str(w.cget('text')))
+                    return '\n'.join(lines)
+
+                one_way = read_save_state(working_copy)
+                data['one_way'] = {
+                    'text': window_text(created[-1]),
+                    'worn': len(one_way['saved_worn']),
+                    'items': len(one_way['saved_wallet'].items),
+                    'refs': [row.item_reference
+                             for row in one_way['saved_wallet'].items]}
+                # a fresh process decodes the one-way split before the
+                # round trip replaces the file again
+                import subprocess
+                import sys as _sys
+                script = (
+                    "import sys, json\n"
+                    "sys.path[:0] = [%r, %r]\n"
+                    "from pathlib import Path\n"
+                    "from save_reader import load_world, load_hero_inventory\n"
+                    "world = load_world(Path(%r).read_bytes())[1]\n"
+                    "wallet, worn = load_hero_inventory(world)\n"
+                    "print(json.dumps({'worn': len(worn),\n"
+                    "                  'items': len(wallet.items),\n"
+                    "                  'refs': [i.item_reference\n"
+                    "                           for i in wallet.items]}))\n"
+                    % (str(ROOT), str(ROOT / 'replay'), str(working_copy)))
+                done = subprocess.run(
+                    [_sys.executable, '-c', script],
+                    capture_output=True, text=True, check=True)
+                data['fresh'] = json.loads(done.stdout)
+                # the round trip: the moved record goes back to the worn
+                # group through the rebuilt view
+                settle(created[-1])
+                text, transfer = parts(created[-1])
+                lines_now = text.get('1.0', 'end').splitlines()
+                back_row = next(
+                    number + 1 for number, line in enumerate(lines_now)
+                    if 'reference=%d' % moved_reference in line)
+                data['back_probe'] = click_line(text, back_row)
+                data['back_line'] = text.get(
+                    '%d.0' % back_row, '%d.end' % back_row)
+                data['back_state'] = str(transfer.cget('state'))
+                data['back_text'] = str(transfer.cget('text'))
+                transfer.invoke()
+                root.update()
+                data['windows_after_back'] = len(created)
+                labels_after_back = []
+                stack = list(created[-1].winfo_children())
+                while stack:
+                    w = stack.pop()
+                    stack.extend(w.winfo_children())
+                    if isinstance(w, tkinter.Label):
+                        labels_after_back.append(str(w.cget('text'))[:160])
+                data['labels_after_back'] = labels_after_back
                 lines = []
                 stack = list(created[-1].winfo_children())
                 while stack:
@@ -9116,39 +9222,38 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     self.assertNotEqual(
                         hashlib.sha256(working.read_bytes()).hexdigest(),
                         source_sha)
-                    reread = read_save_state(working)
-                    self.assertEqual(len(reread['saved_worn']),
+                    self.assertEqual(data['one_way']['worn'],
                                      before['worn'] - 1)
-                    self.assertEqual(len(reread['saved_wallet'].items),
+                    self.assertEqual(data['one_way']['items'],
                                      before['items'] + 1)
-                    self.assertIn(moved_reference,
-                                  [item.item_reference for item
-                                   in reread['saved_wallet'].items])
+                    self.assertIn(moved_reference, data['one_way']['refs'])
                     self.assertIn('Backpack \u2014 %d saved records'
                                   % (before['items'] + 1),
-                                  data['reopened'])
-                    # a fresh process reads the same split
-                    import subprocess
-                    script = (
-                        "import sys, json\n"
-                        "sys.path[:0] = [%r, %r]\n"
-                        "from pathlib import Path\n"
-                        "from save_reader import load_world, load_hero_inventory\n"
-                        "world = load_world(Path(%r).read_bytes())[1]\n"
-                        "wallet, worn = load_hero_inventory(world)\n"
-                        "print(json.dumps({'worn': len(worn),\n"
-                        "                  'items': len(wallet.items),\n"
-                        "                  'refs': [i.item_reference\n"
-                        "                           for i in wallet.items]}))\n"
-                        % (str(ROOT), str(ROOT / 'replay'),
-                           str(working)))
-                    done = subprocess.run(
-                        [sys.executable, '-c', script],
-                        capture_output=True, text=True, check=True)
-                    fresh = json.loads(done.stdout)
-                    self.assertEqual(fresh['worn'], before['worn'] - 1)
-                    self.assertEqual(fresh['items'], before['items'] + 1)
-                    self.assertIn(moved_reference, fresh['refs'])
+                                  data['one_way']['text'])
+                    # the fresh process decoded the one-way split
+                    self.assertEqual(data['fresh']['worn'],
+                                     before['worn'] - 1)
+                    self.assertEqual(data['fresh']['items'],
+                                     before['items'] + 1)
+                    self.assertIn(moved_reference, data['fresh']['refs'])
+                    # the round trip restores the original record multiset
+                    final = read_save_state(working)
+                    self.assertEqual(len(final['saved_worn']),
+                                     before['worn'])
+                    self.assertEqual(len(final['saved_wallet'].items),
+                                     before['items'])
+
+                    def multiset(state):
+                        return sorted(
+                            [(2, row.item_reference, row.amount)
+                             for row in state['saved_worn']]
+                            + [(1, row.item_reference, row.amount)
+                               for row in state['saved_wallet'].items])
+                    self.assertEqual(multiset(final), multiset(parsed))
+                    self.assertEqual(data['back_state'], 'normal')
+                    self.assertIn('Move this record to the worn group',
+                                  data['back_text'])
+                    self.assertGreaterEqual(data['windows_after_back'], 3)
                 data = {}
                 self._hidden_run(width, height,
                                  lambda ctx: drive(ctx, RL5_SAVE, data))

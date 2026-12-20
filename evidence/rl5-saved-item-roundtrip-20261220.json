@@ -1,0 +1,18 @@
+{
+  "title": "The saved owner-item transfer round-trips through the rebuilt view and restores the original record multiset",
+  "date": "2026-12-20",
+  "iteration": "Iteration2773",
+  "cycle": "RE-C608 r1/G3",
+  "base_commit": "5702b78565",
+  "prior": "evidence/rl5-saved-item-transfer-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k transfer_persists"
+  ],
+  "behavior": {
+    "fact": "The round trip runs through the rebuilt view: after the one-way worn->backpack transfer, the moved record is selected in its new backpack section and moved back with the same measured NativeSave.move_item path, and the final working copy is reread as a valid save whose worn+backpack record multiset and counts equal the original parsed save (the per-group order may differ and is not asserted). Harness facts established while doing it: a withdrawn Toplevel receives no Configure, so its Text stays 1x1 and only the first line resolves - the test now forces the window geometry and re-applies the pack options before clicking, and targets the record tag's range start (the backpack lines begin with an embedded icon that occupies one index unit). The transfer handler's Training-on and moving branches are unreachable through the registered controls: starting Training retires the open view, and an open saved view blocks ground commands (recorded boundary; the open path's admission covers those refusals).",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY value-level hidden Tk; one admitted save fixture; the working copy is derived under runs/; no native reload comparison; the per-group order after the round trip is not asserted.",
+  "state_integrity": {"recorded_at_iteration": 2773},
+  "port_only": true
+}
