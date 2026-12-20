@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C608",
+  "closed_cycle": "RE-C608",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_completed",
+  "status": "completed",
+  "global_milestone": "G3",
+  "baseline_iteration": 2771,
+  "review_baseline": 2773,
+  "reviewed_range": [2774, 2774],
+  "iteration_range": [2772, 2774],
+  "revision_ranges": {
+    "1": [2772, 2773],
+    "2": [2774, 2774]
+  },
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "completed_iterations": [2772, 2773, 2774],
+  "research_only_iterations": [],
+  "late_starts": [2774],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "Offline PORT_ONLY RL_5 saved owner-item transfer: the saved owner-item view moves one selected record between the worn and backpack groups on a working copy under runs/, validates two byte-identical rebuilds and the expected load_world reread split and moved reference before the atomic replace, rebuilds itself from the read_save_state reread, and a fresh Python process decodes the same split. The round trip through the rebuilt view restores the original worn+backpack multiset and counts with an exact per-group order (worn = original minus the moved record with it appended at the end, backpack = original). r2 observed a refused transfer through the registered controls: a naturally rejected backpack record (reference 46) reports 'Transfer refused: both paired cells are occupied' with the working-copy sha256 unchanged, the view text unchanged and no window rebuilt. A real defect was fixed on the way: the handler caught only save_reader.SavError while save_editor raises replay.save_reader.SavError (two module instances), so the refusal escaped as a Tk callback error. Bounded plan acceptance met; this is not native parity - G3 remains PARTIAL.",
+  "accepted": [
+    "2772: read_save_state records saved_save_path; the view carries each selected record's section ordinal and reference plus one transfer action enabled only for a working copy under runs/; invoke = NativeSave -> move_item -> two identical rebuilds -> load_world split/reference check -> temp + replace -> read_save_state rebuild. Both sizes: sha changed, independent reread worn 10->9 / backpack 124->125 with the moved reference, reopened view names the new count, a fresh process decodes the same split; a fixture outside runs/ stays disabled and unchanged. transfer_persists 1 OK (16 s), saved_owner 3, inventory_hud 1, journal_hud 10, save_corpus 23.",
+    "2773: the round trip is driven through the rebuilt view (the moved record is selected in its new backpack section and moved back), and the final working copy rereads as a valid save with the original worn+backpack multiset and counts. Harness facts recorded: a withdrawn Toplevel needs explicit geometry and re-applied pack options, and clicks target the record tag's range start after the embedded icon. The Training-on/moving admission branch is recorded as unreachable through the registered controls. transfer_persists 1 OK (23 s).",
+    "2774: the naturally rejected backpack record (reference 46) reports 'Transfer refused: both paired cells are occupied' through the view with unchanged working-copy sha256, unchanged view text and no rebuild; the handler now catches both SavError module instances (a real defect); the round trip's per-group order is asserted exactly while the multiset check stays. Start recorded late, counted normally. transfer_persists 1 OK (24 s)."
+  ],
+  "remaining": [
+    "The exact refusal reason string is recorded in the evidence but the regression pins the 'Transfer refused:' prefix and the unchanged bytes/view, not the reason text.",
+    "PORT_ONLY, value-level hidden Tk sampling; one admitted save fixture; no native reload comparison; the demo/viewer state is not a live actor restore.",
+    "The Training-on/moving and 'no working copy' branches are unreachable through the registered controls (recorded boundaries).",
+    "G3 remains PARTIAL: saved detail continuity, equip/use beyond the measured transfer, paired-cell semantics for the player and a native reload comparison stay open."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C608-r1.md",
+    "reviews/review-RE-C608-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C608-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C608-r2.md",
+  "review_sha256": "14783c846441938f3ee53ac927b4eb453563eb97894773ea64d9d689c1a059d1",
+  "task_plan_path": "reviews/archive/RE-C608/task-plan-r2.md",
+  "task_plan_sha256": "b4c30364e6a362d9992c896f22613f8f890bd7140f8030e9ce000b7097d06001",
+  "reports_path": "reviews/archive/RE-C608/iteration-reports.md",
+  "reports_sha256": "ef1c6cbb4ee4052489001bb8598ae553dcfb3d72c91d639a61b0323c63e360f0",
+  "reporter_required": true,
+  "reporting_note": "RE-C608 only. Supported: one measured worn<->backpack transfer persisted through a validated reread on a working copy under runs/, the view rebuilt from the reread, a fresh-reader decode, the exact round-trip per-group order, and an observed refusal with unchanged bytes and view. Limits: PORT_ONLY value-level hidden Tk, one admitted save fixture, no native reload comparison, the exact refusal reason not pinned.",
+  "next_cycle": "RE-C609"
+}

@@ -1,30 +1,29 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2773
+# Autonomous RE global plan - 2026-12-21 - Iteration 2774
 
-**RE-C607 closed partial at five starts.** [Final review](reviews/review-RE-C607-r4.md) ·
-[Closure](reviews/archive/RE-C607/closure.json).
-The live cast ledger now ages on the Training round clock in the consumer:
-round 2 keeps the repacked record, round 3 removes it after an executed
-retreat, a second admitted cast gives two live records with distinct ages and
-combined totals equal to the direct clocked call, and the fatal round-5
-response is asserted (round stays 4, LIFE 0, Training off, the held 'hero down'
-label, snapshot gone, mirror restored). The older record's removal while the
-newer repacks stays unobserved: the hero cannot survive the extra round at
-LIFE 15.
+**RE-C608 closed completed at three starts.** [Final review](reviews/review-RE-C608-r2.md) ·
+[Closure](reviews/archive/RE-C608/closure.json).
+The saved owner-item view persists one measured transfer between the worn and
+backpack groups on a working copy under `runs/`: two byte-identical rebuilds and
+a `load_world` reread of the split and moved reference are validated before the
+atomic replace, the view is rebuilt from the reread, and a fresh process decodes
+the same split. The round trip restores the original records with the exact
+per-group order, and a naturally refused transfer is observed through the view
+with unchanged bytes, unchanged text and no rebuild (fixing a real defect: two
+`SavError` module instances). PORT_ONLY limits stay: value-level hidden Tk, one
+admitted save fixture, no native reload comparison, G3 PARTIAL.
 
 ## Current strategy
 
-**RE-C608 r2/G3 - [the saved owner-item transfer persists, refuses safely and round-trips in order](AUTONOMOUS_RE_TASK_PLAN.md).**
-Cycle baseline 2771, review baseline 2773, N=3, first possible start 2774.
-The saved owner-item view now offers one measured transfer between the worn and
-backpack groups on a working copy under `runs/`: the rebuilt save is reread and
-validated before the atomic replace, a fresh process sees the same split, and
-the round trip through the rebuilt view restores the original records (r1,
-starts 2772-2773, accepted by [review r1](reviews/review-RE-C608-r1.md)). r2
-asserts the refusal path - a rejected record or a stale selection leaves the
-file bytes and the open view unchanged with the named reason - and the exact
-per-group order after the round trip. Prior limits stay: PORT_ONLY, value-level
-hidden Tk, one admitted save fixture, no native reload comparison. Review and
-reporting gates apply; C8 stays parked.
+**RE-C609 r1/G3 - [the saved owner-item view shows a worn accessory's paired side and swaps it](AUTONOMOUS_RE_TASK_PLAN.md).**
+Cycle baseline 2774, review baseline 2774, N=4, first possible start 2775.
+The saved owner-item detail will name which paired screen cell a worn
+ring/bracelet record occupies (left/right/none) from the owner record flags, and
+one action will exchange the pair's sides through `NativeSave.swap_worn_pair`
+with the same validated persistence as the transfer: two identical rebuilds and
+a reread before the atomic replace, the view rebuilt from the reread, a
+fresh-reader decode, and a natural refusal leaving bytes and view unchanged.
+Limits stay: PORT_ONLY, value-level hidden Tk, one admitted save fixture, no
+native reload comparison. Review and reporting gates apply; C8 stays parked.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,
@@ -39,7 +38,7 @@ remain parked, not prerequisites for this consumer.
 | --- | --- | --- |
 | G1 Dialogue and effects | Bounded Kotar and Commander closes, re-entry and reward conservation in the port | General authored effects, owner and Journal continuity across play |
 | G2 Start, movement and interaction | Calculated Journey speaker selection, moving refusal, approach, Kotar dialogue and travel to the priest | Uninterrupted walk and earned state across choices, integrated fresh start, occupancy and native comparison |
-| G3 Inventory, equipment and trade | Journey ownership/detail, bounded transactions, RL_5 read-only saved records and candidate wear directories | Saved detail continuity, equip/use/transfer and persistence; worn set → active wear profile unproved |
+| G3 Inventory, equipment and trade | Journey ownership/detail, bounded transactions, RL_5 read-only saved records, saved owner-item transfer between worn/backpack persisted through a validated reread, and candidate wear directories | Saved detail continuity, equip/use beyond the measured transfer, paired-cell semantics for the player and native reload comparison; worn set → active wear profile unproved |
 | G4 Travel, combat, quests and ending | Finite travel and quest handoffs, stepped RL_5 Training handover, shot feedback through the NPC response, conditional busy label, known self-cast debit, forecast movement endpoint and net cost, single-order completion, matched busy/quiet continuation, structural Training rollback, live status-record reader join with observed expiry and two live records, single-call combined worn+status aggregation with hand-pinned multi-record aging, bounded calculations and separate native observations, save-clock combined aggregation | An older live record removed while a newer one repacks, product-level clock-gated rows, connected progression and ending; RL_24/P55/Diary and C593 retaliation route parked |
 | G5 Save and load | Finite PORT_ONLY checkpoints, held refusal/retry and fresh readers for specific states | General world, actor, owner, script, quest and date restoration without loss or duplicate effects |
 | G6 Presentation and fidelity | Resource-backed movement frames, resolved participant bodies and diagnostic markers; bounded UI and audio | Wear draw order, anchor and save changes in the final frame; participant ordering, occlusion and native comparison |

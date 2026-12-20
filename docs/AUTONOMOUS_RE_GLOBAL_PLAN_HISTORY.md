@@ -1,3 +1,33 @@
+# 2026-12-21 — RE-C608 completed at three starts; RE-C609 worn accessory pair
+
+G3, offline PORT_ONLY, baseline 2771. [r1](../reviews/review-RE-C608-r1.md)
+2772-2773, [r2](../reviews/review-RE-C608-r2.md) 2774.
+[Final review](../reviews/review-RE-C608-r2.md) ·
+[Reports](../reviews/archive/RE-C608/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C608/closure.json).
+Three completed reports; one late-recorded start (2774); no failed,
+interrupted or unfinished iteration.
+
+2772: the saved owner-item view gained one measured transfer on a working copy under
+runs/ - two identical rebuilds and a load_world reread of the split and moved
+reference before the atomic replace, the view rebuilt from the reread, a fresh
+process decoding the same split. 2773: the round trip through the rebuilt view
+restored the original multiset and counts; harness facts (withdrawn Toplevel
+geometry, tag range start) recorded, the Training-on/moving branch unreachable.
+2774: a naturally rejected backpack record reported 'Transfer refused: both paired
+cells are occupied' with unchanged sha, unchanged view text and no rebuild; the
+handler now catches both SavError module instances (a real defect); the per-group
+round-trip order is asserted exactly.
+
+PORT_ONLY value-level hidden Tk, one admitted save fixture, no native reload
+comparison; the exact refusal reason is not pinned by the test. G3 remains PARTIAL.
+
+RE-C609 r1/G3, baseline and review baseline 2774, N=4: the saved owner-item detail
+names a worn ring/bracelet record's paired cell and one action swaps the pair's
+sides through NativeSave.swap_worn_pair with the same validated reread and atomic
+replace, a fresh-reader decode, and a natural refusal leaving bytes and view
+unchanged. Offline PORT_ONLY only.
+
 # 2026-12-21 — RE-C607 closed partial at five starts; RE-C608 saved owner-item transfer
 
 G4, offline PORT_ONLY, baseline 2766. [r1](../reviews/review-RE-C607-r1.md)

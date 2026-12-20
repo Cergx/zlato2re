@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C608-to-RE-C609",
+  "closed_cycle": "RE-C608",
+  "next_cycle": "RE-C609",
+  "review_path": "reviews/review-RE-C608-r2.md",
+  "review_sha256": "14783c846441938f3ee53ac927b4eb453563eb97894773ea64d9d689c1a059d1",
+  "next_plan_sha256": "6cc348410f354142ab065be97e1593faa99c89baab1237c2edabb9d9272c0f5a",
+  "global_plan_sha256": "16b698e4419ec4f065dd55f73d92335e3d70edca15eb5c8afd80cd5d4b4fa4d3",
+  "user_actions_sha256": "d5c19fc748c2bd25c6ba69440c5362a9dc36687e5b250524c42310b048b88313",
+  "reports_sha256": "7b83ab161e8461b8ea4ac34403dce4643f46e511a9fd0264c1d0ff0090dca81f",
+  "closure_path": "reviews/archive/RE-C608/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C608/task-plan-r2.md",
+      "sha256": "b4c30364e6a362d9992c896f22613f8f890bd7140f8030e9ce000b7097d06001"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C608/iteration-reports.md",
+      "sha256": "ef1c6cbb4ee4052489001bb8598ae553dcfb3d72c91d639a61b0323c63e360f0"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C608/closure.json",
+      "sha256": "2312f394127f6e8814566a146f93f6e9949777802f550281cd388a7334989205"
+    }
+  ],
+  "reporter_required": true,
+  "recommended_state_alignment": "- Iteration: 2774 (unchanged; the review and transition add no RE start).\n- Current NEXT: RE-C609 r1/G3 active (baseline 2774, review baseline 2774, N=4, first possible start 2775; review after 2778/exclusive 2779 or earlier on acceptance). RE-C608 closed COMPLETED at three starts (2772-2774): one measured saved owner-item transfer persists through a validated reread on a working copy under runs/ (two identical rebuilds, load_world split/reference check before the atomic replace, the view rebuilt from the reread, a fresh process decoding the same split), the round trip restores the original records with the exact per-group order, and a naturally refused transfer is observed through the view with unchanged bytes, unchanged text and no rebuild (a real defect fixed: two SavError module instances). PORT_ONLY limits: value-level hidden Tk, one admitted save fixture, no native reload comparison; G3 remains PARTIAL. Final review reviews/review-RE-C608-r2.md; closure reviews/archive/RE-C608/closure.json; transition receipt reviews/transitions/RE-C608-to-RE-C609.json. After verified activation, RE-C608 results reporting is required before continuation.\n- Compaction: replace the superseded long RE-C608 r2 Current NEXT block with the line above once activation is verified; keep the factual Iteration line and the history entries."
+}
