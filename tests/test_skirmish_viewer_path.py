@@ -9672,9 +9672,29 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertEqual(tick_timed_durations([record], 1)[0][3],
                              0x100, where)
             self.assertEqual(tick_timed_durations([record], 2), [], where)
+            # the live record feeds the ported stat reader: the named
+            # bonus exists while alive, survives the repack and reverts
+            from hero_card import effect_totals
+            self.assertEqual(third['effect_totals_after'], {19: 16}, where)
+            self.assertEqual(busy_after['totals_after_turn'], {19: 16},
+                             where)
+            self.assertEqual(
+                effect_totals([], status_records=after_turn), {19: 16},
+                where)
+            self.assertEqual(
+                effect_totals([], status_records=tick_timed_durations(
+                    [record], 2)), {}, where)
+            # a retreat may let the second response be survived: if it was,
+            # the removal is observed live in the consumer
+            live = run.get('live_expiry')
+            if live is not None and live['training']:
+                self.assertEqual(live['records'], [], where)
+                self.assertEqual(live['totals'], {}, where)
             # Training off restores the pre-ON ledger and on starts empty
             self.assertIsNone(run['fresh']['effects_off'], where)
             self.assertIsNone(run['fresh']['effects_on'], where)
+            self.assertIsNone(run['fresh']['totals_off'], where)
+            self.assertIsNone(run['fresh']['totals_on'], where)
 
     def _entry_chain_drive(self, ctx, run):
         import time
@@ -9756,6 +9776,9 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 'effects_after': ui.state.get('demo_cast_effects'),
                 'effect_sources_after':
                     ui.state.get('demo_cast_effect_sources'),
+                'effect_totals_after':
+                    ui.state.get('demo_cast_effect_totals'),
+                'worn_totals': ui.state.get('saved_effect_totals'),
                 'label': str(ui.label.cget('text'))})
         # a busy attempt after the applied effect: no duplicate or loss
         end.invoke()
@@ -9777,16 +9800,52 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             'ledger_after': ledger_after_busy,
             'records_after_turn': ui.state.get('demo_cast_effects'),
             'sources_after_turn': ui.state.get('demo_cast_effect_sources'),
+            'totals_after_turn': ui.state.get('demo_cast_effect_totals'),
             'selection_before': selection_before_busy,
             'selection_after': selection_after_busy,
             'label': busy_label,
             'npc_completed': ui.state.get('npc_turn') is None}
+        # one retreat attempt: if the next response is survived, the
+        # round-3 removal is observed live; otherwise the boundary is
+        # recorded and the model reversion stays the proof
+        retreat = {'requested': None, 'accepted': False}
+        for cell in ((64, 78), (62, 76), (66, 79), (68, 80)):
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            x, y = (round(v) for v in view.world_to_widget(
+                (cell[0] * 12 + 6, cell[1] * 9 + 4)))
+            ctx['click'](ground, x, y)
+            if ui.state.get('walk_command') is not None:
+                retreat = {'requested': list(cell), 'accepted': True}
+                break
+        if retreat['accepted']:
+            stop = time.monotonic() + 60
+            while (time.monotonic() < stop
+                   and ui.state.get('walk_command') is not None):
+                root.update()
+                time.sleep(0.002)
+            retreat['settled'] = list(mv.current_cell)
+        run['retreat'] = retreat
+        if retreat['accepted'] and sk['state']['alive'].get('hero'):
+            end.invoke()
+            stop = time.monotonic() + 240
+            while (time.monotonic() < stop
+                   and ui.state.get('npc_turn') is not None):
+                root.update()
+                time.sleep(0.002)
+            run['live_expiry'] = {
+                'round': sk['round'],
+                'training': bool(ui.state.get('skirmish_training')),
+                'records': ui.state.get('demo_cast_effects'),
+                'totals': ui.state.get('demo_cast_effect_totals')}
         # a fresh Training session starts again at the first entry
-        training.invoke()
-        root.update()
+        was_training = ui.training()
+        if was_training:
+            training.invoke()
+            root.update()
         off_selection = (None if selector is None
                          else list(selector.curselection()))
         effects_off = ui.state.get('demo_cast_effects')
+        totals_off = ui.state.get('demo_cast_effect_totals')
         training.invoke()
         root.update()
         run['fresh'] = {
@@ -9795,6 +9854,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                              else list(selector.curselection())),
             'effects_off': effects_off,
             'effects_on': ui.state.get('demo_cast_effects'),
+            'totals_off': totals_off,
+            'totals_on': ui.state.get('demo_cast_effect_totals'),
             'cast_index': ui.state.get('cast_index')}
 
     def test_training_entry_cast_isolation(self):

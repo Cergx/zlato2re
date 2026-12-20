@@ -1,0 +1,18 @@
+{
+  "title": "The live status record feeds the ported hero-card reader: named bonus 16 while alive, still 16 after the repack, gone at expiry",
+  "date": "2026-12-20",
+  "iteration": "Iteration2763",
+  "cycle": "RE-C604 r2/G4",
+  "base_commit": "88c4845159",
+  "prior": "evidence/rl5-effect-record-duration-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k per_entry_cast_chain"
+  ],
+  "behavior": {
+    "fact": "RED first at 1280x720: with the live record present the consumer exposed no stat total (None), so the reader saw only worn rows. Fix: effect_rows.active_totals(records) = the ported hero_card.effect_totals over empty worn rows and the status records (lazy import because hero_card imports effect_rows); run_demo_cast computes it when the record is appended and SkirmishUI._tick_demo_effects recomputes it after every round-clock tick; the Training snapshot captures/restores it and a save load, a discard or a snapshot-less Training end clears it. At 1280x720 and 1440x1040: after elem_brick_wall the named bonus is {19: 16} (resist_chopping +16 - flags 0x450 pass the row gate and are additive), after the round-2 repack to 0x100 it is still {19: 16} (flags unchanged), and with the real record at elapsed 2 the record is removed and effect_totals returns {}. A retreat to the cells demonstrated at Iterations 2739/2742 was refused at this stage (recorded), so the live round-3 removal is a boundary; Training off restores None.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes for the reader join and the repack; the reversion at expiry is proven on the ported reader with the real record."
+  },
+  "limits": "PORT_ONLY; the demo record is not a save record and the worn rows are empty by plan; the live expiry is a recorded boundary (the second response is lethal without an admitted retreat); the per-record tick wrapper does not exercise the native multi-record index dance; value-level sampling.",
+  "state_integrity": {"recorded_at_iteration": 2763},
+  "port_only": true
+}

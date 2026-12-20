@@ -35,7 +35,9 @@ def _capture_training_snapshot(state, movement):
             # mutates under the snapshot
             'demo_cast_effects': state.get('demo_cast_effects'),
             'demo_cast_effect_sources':
-                state.get('demo_cast_effect_sources')}
+                state.get('demo_cast_effect_sources'),
+            'demo_cast_effect_totals':
+                state.get('demo_cast_effect_totals')}
     if movement is not None:
         world = movement.route_world
         snap['movement'] = {name: getattr(movement, name)
@@ -58,6 +60,7 @@ def _restore_training_snapshot(state, movement, snap):
     state['demo_cast_effects'] = snap.get('demo_cast_effects')
     state['demo_cast_effect_sources'] = snap.get(
         'demo_cast_effect_sources')
+    state['demo_cast_effect_totals'] = snap.get('demo_cast_effect_totals')
     if movement is None or 'movement' not in snap:
         return
     world = movement.route_world
@@ -295,6 +298,7 @@ class SkirmishUI:
             self.state['skirmish'] = None
             self.state.pop('demo_cast_effects', None)
             self.state.pop('demo_cast_effect_sources', None)
+            self.state.pop('demo_cast_effect_totals', None)
         self._show(reason)
         self.state.pop('skirmish_last_shot', None)
         self._refresh()
@@ -314,6 +318,7 @@ class SkirmishUI:
         self.state['skirmish'] = None
         self.state.pop('demo_cast_effects', None)
         self.state.pop('demo_cast_effect_sources', None)
+        self.state.pop('demo_cast_effect_totals', None)
         self.state['training_wear_detail'] = None
         self._button('Training skirmish: off')
         if reason is not None:
@@ -1381,7 +1386,7 @@ class SkirmishUI:
         record appended later never ages for earlier rounds, and the
         provenance table stays aligned by rebuilding both lists in order.
         """
-        from effect_rows import tick_timed_durations
+        from effect_rows import active_totals, tick_timed_durations
         records = list(self.state.get('demo_cast_effects') or [])
         if not records or sk is None:
             return
@@ -1401,6 +1406,7 @@ class SkirmishUI:
                 kept_sources.append({**source, 'ticked_round': sk['round']})
         self.state['demo_cast_effects'] = kept_records
         self.state['demo_cast_effect_sources'] = kept_sources
+        self.state['demo_cast_effect_totals'] = active_totals(kept_records)
 
     def _publish_pools(self, sk):
         """One narrow sync: the saved cast mirror of the skirmish pools.

@@ -461,6 +461,17 @@ def _row_gate(flags, packed, phase, hour, minute):
     return True
 
 
+def active_totals(records):
+    """Named stat totals of the live status records.
+
+    The same hero_card aggregation as the save-backed card, over empty
+    worn rows: the contribution of the status records alone. Imported
+    lazily because hero_card imports this module.
+    """
+    from replay.hero_card import effect_totals
+    return effect_totals([], status_records=records)
+
+
 def ctx_effect_records(records):
     """FUN_14050dd0 active-record filter for the ctx row list.
 

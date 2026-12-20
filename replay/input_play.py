@@ -3065,6 +3065,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['cast_index'] = 0
             state.pop('demo_cast_effects', None)
             state.pop('demo_cast_effect_sources', None)
+            state.pop('demo_cast_effect_totals', None)
             sync_cast_selector()
             if (state.get('skirmish_training')
                     or state.get('skirmish_training_snapshot')):
@@ -4750,11 +4751,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             # parallel side table, never inside the native shape
             row = result.get('effect_row')
             if row is not None:
-                from effect_rows import STATUS_CAP, status_append
+                from effect_rows import (STATUS_CAP, active_totals,
+                                         status_append)
                 records = list(state.get('demo_cast_effects') or [])
                 appended = status_append(records, STATUS_CAP, (*row, -1))
                 if len(appended) > len(records):
                     state['demo_cast_effects'] = appended
+                    state['demo_cast_effect_totals'] = active_totals(
+                        appended)
                     round_now = (state['skirmish']['round']
                                  if state.get('skirmish') else None)
                     state['demo_cast_effect_sources'] = (
