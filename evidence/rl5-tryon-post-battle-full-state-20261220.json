@@ -1,0 +1,18 @@
+{
+  "title": "The full trial state, not just counts, survives a training battle",
+  "date": "2026-12-20",
+  "iteration": "Iteration2730",
+  "cycle": "RE-C599 r3/G2",
+  "base_commit": "f6fffe4cf8",
+  "prior": "evidence/rl5-tryon-combat-continuity-20261220.json",
+  "reproduction": [
+    "python tests/test_training_tryon.py TryOnHiddenUiTest"
+  ],
+  "behavior": {
+    "fact": "After a training battle is entered and left, the reopened try-on's original_worn and original_wallet are tuple-equal to the pre-battle ones AND element-identical: all 10 worn and all 124 backpack records are the same objects (identity counts (10, 124)). The wallet comparison now happens after Training. This closes the 2729 review gap where only counts were compared for the backpack.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at 1280x720 and 1440x1040; the identity assertion would fail on any reconstruction or substitution."
+  },
+  "limits": "PORT_ONLY; the battle is the in-process port battle (no native runtime). Identity is asserted between two sessions of the same loaded state, not against a save re-read.",
+  "state_integrity": {"recorded_at_iteration": 2730},
+  "port_only": true
+}

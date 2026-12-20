@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C599","revision":2,"baseline_iteration":2723,"review_baseline":2726,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C599","revision":3,"baseline_iteration":2723,"review_baseline":2729,"N":2} -->
 
 # Active autonomous RE iteration reports
 
@@ -138,4 +138,14 @@ PORT_ONLY.
 - Found boundary, recorded and queued, no product change: a long pump of the NPC turn (about 15 s, past the third wrap of the idle animation) raises `PresentationResourceError('idle cycle roll required after >3 idle loops ...')` in the Tk tick callback - `replay/input_play.py:7763` calls `entity_presentation.update(...)` without `idle_roll` and `replay/entity_presentation.py:410` requires the draw once `ANIM_IDLE_FUN` is decoded. The native idle roll source is not bound to a Client RNG instance in the port; Training OFF restored the map and the try-on reopened normally.
 - tests/test_training_tryon.py 11 OK. PORT_ONLY; no native runtime took part.
 - Evidence: `evidence/rl5-tryon-combat-continuity-20261220.json`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2730, "iteration_id": "Iteration2730", "cycle_id": "RE-C599", "started_utc": "2026-12-20T09:52:19.886315+00:00"} -->
+
+<!-- re-report {"iteration": 2730, "iteration_id": "Iteration2730", "cycle_id": "RE-C599", "outcome": "completed", "body_sha256": "b3c9809de87b0f40565bee047926065956e27803e2cbe5edc4a02e80aa5723f6"} -->
+## Iteration2730 (RE-C599 r3/G2): the complete trial state after a training battle, not just counts
+
+- Closed the 2729 reviewed gap in `tests/test_training_tryon.py`: the try-on reopened after Training is now compared by the WHOLE state - both owner lists (`original_worn`, `original_wallet`) equal the pre-battle ones tuple by tuple, and element identity is asserted (10 worn + 124 backpack records are the same objects, `post_battle_identity == (10, 124)`), so equal counts can no longer hide a backpack substitution and equal values can no longer hide a reconstruction. The wallet comparison now happens AFTER Training.
+- Measured at 1280x720 and 1440x1040; both sizes pass. No product change; `tests/test_training_tryon.py` 11 OK.
+- The remaining r3 item is the joined Journey acceptance (scheduled-walk preservation across a refused different-actor click, the same walk to page 5224 and reply 568, actual Diary rows and earned fields, direct left-click control).
 <!-- /re-report -->

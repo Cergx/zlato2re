@@ -544,6 +544,8 @@ class TryOnHiddenUiTest(unittest.TestCase):
             window = try_on_window(root)
             session = window.try_on_session
             buttons = window.try_on_buttons
+            pre_battle_worn = session.original_worn
+            pre_battle_wallet = session.original_wallet
             self.assertEqual((len(session.worn), len(session.backpack)),
                              (10, 124))
             visited.append(())
@@ -654,8 +656,23 @@ class TryOnHiddenUiTest(unittest.TestCase):
             data['post_battle'] = (len(post_battle.try_on_session.worn),
                                    len(post_battle.try_on_session.backpack))
             self.assertEqual(data['post_battle'], (10, 124))
-            self.assertEqual(tuple(post_battle.try_on_session.original_worn),
-                             tuple(WearFixture.worn))
+            # the whole trial state, not just counts: both owner lists of
+            # the reopened session equal the pre-battle ones, element by
+            # element, and keep their identity where the state was not
+            # rebuilt by the battle
+            self.assertEqual(
+                tuple(post_battle.try_on_session.original_worn),
+                tuple(pre_battle_worn))
+            self.assertEqual(
+                tuple(post_battle.try_on_session.original_wallet),
+                tuple(pre_battle_wallet))
+            data['post_battle_identity'] = (
+                sum(a is b for a, b in zip(
+                    post_battle.try_on_session.original_worn,
+                    pre_battle_worn)),
+                sum(a is b for a, b in zip(
+                    post_battle.try_on_session.original_wallet,
+                    pre_battle_wallet)))
             post_battle.try_on_buttons['head'].invoke()
             root.update()
             data['post_battle_taken'] = (
@@ -676,6 +693,8 @@ class TryOnHiddenUiTest(unittest.TestCase):
         self.assertTrue(data['training_closed'])
         self.assertTrue(data['training_off'])
         self.assertEqual(data['post_battle_taken'], (9, 125))
+        # the battle neither rebuilt nor replaced one worn/backpack record
+        self.assertEqual(data['post_battle_identity'], (10, 124))
         self.assertIn('closed try-on session', data['late_status'])
         return data
 
