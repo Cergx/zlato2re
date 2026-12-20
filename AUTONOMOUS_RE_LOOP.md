@@ -273,8 +273,10 @@ report, verification, cleanup and coherent commit for each. N budgets one review
 interval, not the cycle or project. Every unique substantive start counts,
 including failed/interrupted work; the cycle has a hard maximum10. Keep only
 current-iteration work in execution todos; future work belongs in STATE/plan.
-Cycles normally
-span 3–5 dependent iterations through source/caller analysis, required producers,
+For future ordinary review intervals default to N=6, capped by remaining cycle
+starts. Shorten for specific risk or bounded optimization. Existing approved
+budgets stand until a verified transition. Plan one player-visible result or
+independently verifiable capability through source/caller analysis, required producers,
 supported implementation and actual intended-consumer verification. A standalone
 fixture is intermediate unless independently useful, not a substitute consumer.
 

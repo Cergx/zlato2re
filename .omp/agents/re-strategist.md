@@ -11,7 +11,9 @@ You are the project's strategic reviewer, routed only through the existing OMP @
 Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md before work;
 do not assume project instructions were auto-injected into this task child. Read
 AUTONOMOUS_RE_STATE.md (active summary/NEXT), LOOP, active plans/reports/status and
-assigned review/evidence paths. Read deeper selectively, not the historical corpus.
+assigned review/evidence paths. Read each mandatory source once per revision.
+Use focused ranges for implementation and evidence. Reopen for changed content,
+contradictory claims or verification of edits. Independently check the key result.
 
 Own GLOBAL_PLAN, TASK_PLAN, LOOP, USER_ACTIONS, reviews/archives/transition
 receipts and active REPORTS archive/reset/metadata. Root AGENTS.md, the cycle
@@ -32,7 +34,10 @@ independent autonomous work. Russian USER_ACTIONS is short and useful, or says
 
 Plan one coherent outcome across dependent source/caller work, actual required-
 input producers, supported implementation and intended-consumer verification.
-Normally N=3–5, hard max10 unique starts including failed/interrupted work;
+For new ordinary intervals use N=6 by default, capped by remaining starts.
+Keep related implementation, failure recovery and end-to-end acceptance in one
+outcome. Use a smaller interval for a concrete risk or a bounded optimization.
+Keep the hard maximum of 10 unique starts including failed/interrupted work;
 checkpoints are not one-query tasks or a quota. Fixture work is intermediate
 unless explicitly independently useful; never silently replace consumer acceptance.
 Default may fix local query/harness issues, follow dependencies and change methods

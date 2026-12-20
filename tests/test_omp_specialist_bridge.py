@@ -10,6 +10,28 @@ if ROOT not in sys.path:
 from tools import omp_specialist_bridge as bridge
 
 
+class TestStrategistContext(unittest.TestCase):
+    def test_scoped_discovery_preserves_review_and_named_skills(self):
+        opts = bridge.skill_options(
+            "re-strategist",
+            "Read skill://journey-map and skill://journey-map before review. "
+            "Check skill://other_case and skill://*.")
+        self.assertEqual(opts[0], "--skills")
+        names = opts[1].split(",")
+        self.assertIn("zlato2re-in-cycle-plan-revision", names)
+        self.assertIn("zlato2re-cycle-close-gates", names)
+        self.assertIn("zlato2re-workflow-gate-ordering", names)
+        self.assertEqual(names.count("journey-map"), 1)
+        self.assertIn("other_case", names)
+        self.assertNotIn("*", opts[1])
+
+    def test_full_catalog_is_available_and_reporter_is_unmodified(self):
+        self.assertEqual(bridge.skill_options("re-strategist", "", True), [])
+        self.assertEqual(bridge.skill_options("re-results-reporter", ""), [])
+        self.assertEqual(bridge.skill_options("re-strategist", ""),
+                         ["--skills", ",".join(bridge.REVIEW_SKILLS)])
+
+
 class TestSpecialistRoleVerification(unittest.TestCase):
     def events(self, provider, model):
         return [

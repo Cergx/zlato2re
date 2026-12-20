@@ -129,7 +129,7 @@ old process exited, change accounting, select a new primary, or start RE.
    A missing input, failed query or local contradiction is not automatically a
    materially invalidated route. Pivot after equivalent failures when a useful
    in-plan alternative remains; do not review every iteration/local obstacle.
-   Cycles normally span3–5 dependent iterations through source/caller analysis,
+   Group related changes for one observable outcome through source/caller analysis,
    actual required-input producers, supported implementation and actual intended-
    consumer verification. Checkpoints are not one-query tasks. Standalone fixtures
    are intermediate unless explicitly independently useful. Never manufacture N steps.
@@ -236,6 +236,15 @@ Persist the completed bridge run ID as `agent_id` in workflow status, then
 independently inspect the receipt and result before applying or acknowledging it.
 No recursive reviews/advisors or concurrent duplicate specialists.
 
+For strategic review, supply a short decision question, the acceptance criteria,
+changed paths with relevant ranges, a result table or manifest path, and the
+strongest unresolved risk. Keep raw logs on disk. Include any topic-specific
+skill by its exact `skill://name` in the assignment. The bridge limits discovery
+for the strategist to review skills plus these names. Use `--all-skills` for
+an exceptional review requiring open-ended discovery. The reporter is unchanged.
+Read mandatory sources once per revision, rechecking changes and discrepancies.
+Verify decisive evidence independently even when the assignment gives a verdict.
+
 ## Strategic transition (slow only)
 
 Bootstrap is `BOOTSTRAP-946`, baseline946, no closed RE cycle and no historical
@@ -264,7 +273,14 @@ For a genuinely closed cycle/replaced outcome:
    `docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md` (newest first), preserving existing
    historical bytes. Never regrow the active plan with full cycle history or make
    history a mandatory entry read. Write the next TASK_PLAN with N<=10 and
-   refresh Russian USER_ACTIONS. Normally N=3–5 (max10); bounded optimization
+   refresh Russian USER_ACTIONS. For future ordinary intervals, including
+   extensions, default to N = min(6, 10 minus all starts in this cycle).
+   At zero remaining starts close the cycle. Shorten the interval for a
+   specific risk and explain it in the plan. Preserve already approved N
+   until a verified transition. Plan the working feature, relevant refusal
+   and consumer acceptance together when they serve one outcome. Never delay
+   early review after achieving it or append unrelated scope to fill N.
+   The hard maximum remains 10. Bounded optimization
    exceptions are below. Required plan fields are in its `re-plan` metadata plus
    human sections: ID/revision/type/global milestone, coherent target, baseline/
    review baseline, N, observable consumer acceptance, necessary reuse, short
