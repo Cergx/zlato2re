@@ -476,8 +476,11 @@ class SkirmishUI:
             self._show_wait('hero attack in progress; turn Training off '
                             'to stop it')
         elif reason == 'NPC turn in progress':
-            self._show_wait('NPC turn in progress; control returns to '
-                            'the hero')
+            # the pending response may be the lethal one: never promise a
+            # return that the battle can end instead
+            self._show_wait('NPC turn in progress; it may end the battle - '
+                            'control returns to the hero only if it does '
+                            'not')
         elif reason == 'move in progress':
             self._show_wait('move in progress; turn Training off to '
                             'stop it')

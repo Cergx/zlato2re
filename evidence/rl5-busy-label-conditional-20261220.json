@@ -1,0 +1,20 @@
+{
+  "title": "The busy NPC-turn label names the possible battle end instead of promising a return",
+  "date": "2026-12-20",
+  "iteration": "Iteration2755",
+  "cycle": "RE-C602 r1/G4",
+  "base_commit": "17e92a9668",
+  "prior": "evidence/rl5-shot-retained-through-npc-response-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k turn_feedback",
+    "python tests/test_skirmish_viewer_path.py -k hero_death",
+    "python tests/test_skirmish_ui.py"
+  ],
+  "behavior": {
+    "fact": "The busy refusal during an NPC turn now reads 'wait: NPC turn in progress; it may end the battle - control returns to the hero only if it does not' (SkirmishUI._busy). Non-lethal drive at 1280x720 and 1440x1040: the refused Attack/End attempts show that conditional label and the response still returns the hero in round 3. Lethal drive (the clocked death route, both sizes): during the killing response, with hero LIFE 11 before the killing packet, the same busy attempt shows the conditional label; the held result keeps the existing 'hero down ... pre-training state restored' message and exactly one automatic restore. The retained pre-change run files (runs/re-c600-2734/feedback-1280x720-busy.json) carry the old unconditional 'control returns to the hero'.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes on the deterministic non-lethal and lethal routes."
+  },
+  "limits": "PORT_ONLY presentation wording; the label is not a prediction of the outcome, only a statement of the possibility; the drives are the existing deterministic routes (no new seeding); sampled at the recorded entries, no pixel capture. The matched busy/quiet cross-variant assertions of the same turn_feedback run (final model incl. positions and both RNG states, ordered NPC events, transition counts) remain equal, covering plan item 4 at the sample level.",
+  "state_integrity": {"recorded_at_iteration": 2755},
+  "port_only": true
+}

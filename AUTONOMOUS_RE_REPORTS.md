@@ -12,3 +12,15 @@
 - GREEN at 1280x720 and 1440x1040 for all eight button/LMB busy/quiet runs: every recorded NPC stage (approach, decide, walking, hit, finish) carries the shot line in the details while the compact line stays the stage's own; the finish status still contains it; the variants' final model, NPC events and transition counts are unchanged.
 - turn_feedback 1 OK (145 s), test_skirmish_ui 18 OK, test_training_walk 94 OK. evidence/rl5-shot-retained-through-npc-response-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2755, "iteration_id": "Iteration2755", "cycle_id": "RE-C602", "started_utc": "2026-12-20T16:20:05.710743+00:00"} -->
+
+<!-- re-report {"iteration": 2755, "iteration_id": "Iteration2755", "cycle_id": "RE-C602", "outcome": "completed", "body_sha256": "f632636f497ae9af967df543129f5ccfb3c4d9bf450b45fc1eac7a827148f7a5"} -->
+## Iteration2755 (RE-C602 r1/G4): the busy NPC label names the possible end
+
+- Start recorded LATE after the work (counted normally, no new number); the repeated late-start process defect is the session's own lesson, not a product defect.
+- The busy refusal during an NPC turn now reads `... it may end the battle - control returns to the hero only if it does not` instead of the unconditional promise.
+- Non-lethal (both sizes): the conditional label is shown and the response still returns the hero in round 3. Lethal (the clocked death route, both sizes): with hero LIFE 11 before the killing packet the same busy attempt shows it; the held `hero down ... restored` result and the single automatic restore stay.
+- The matched busy/quiet cross-variant assertions of the same run (final model incl. positions and both RNG states, ordered NPC events, transition counts) remain equal - plan item 4 at the sample level.
+- turn_feedback 1 OK (145 s), hero_death 1 OK (14 s), test_skirmish_ui 18 OK. evidence/rl5-busy-label-conditional-20261220.json.
+<!-- /re-report -->

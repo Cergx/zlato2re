@@ -4649,6 +4649,12 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                             first_result = True
                             life_before = entry(
                                 'the non-lethal result')['hero_life']
+                            # a busy attempt during the lethal response
+                            # never promises an unconditional return
+                            end.invoke()
+                            wait_row = entry('busy during the lethal turn')
+                            self.assertIn('may end the battle',
+                                          wait_row['label'], wait_row)
                             # finish this reaction's own 800 ms, then aim
                             # at the living Ilon before the next result
                             clock[0] = started + 800
@@ -9208,6 +9214,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertIn('wait', row['label'].lower(), where)
             self.assertIn('NPC', row['label'], where)
             self.assertTrue(row['npc_turn'], where)
+            # the pending response may end the battle: no unconditional
+            # promise of a return
+            self.assertIn('may end the battle', row['label'],
+                          (where, action))
         first = rows['returned']
         self.assertEqual((first['round'], first['current']),
                          (2, 'hero'), where)
