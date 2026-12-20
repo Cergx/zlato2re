@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C598",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2713,
+  "review_baseline": 2717,
+  "review_budget": 3,
+  "next_iteration": 2718,
+  "review_by_iteration": 2720,
+  "preserved_iterations": [
+    2714,
+    2715,
+    2716,
+    2717
+  ],
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2714": "completed",
+    "2715": "completed",
+    "2716": "completed",
+    "2717": "completed"
+  },
+  "review_path": "reviews/review-RE-C598-r2.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "pre_revision_path": "reviews/transitions/RE-C598-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "d53243fb545a31b6a8d951b4d3e41d2fae6ccfe8f43c4c966c307f20bc65ba90",
+  "status": "superseded",
+  "superseded_review_baseline": 2713,
+  "superseded_review_budget": 4,
+  "iteration_range": [
+    2714,
+    2717
+  ],
+  "cycle_started_iteration_ids": [
+    2714,
+    2715,
+    2716,
+    2717
+  ],
+  "final_interval_iteration_ids": [
+    2714,
+    2715,
+    2716,
+    2717
+  ],
+  "remaining_ceiling_starts": 6,
+  "canonical_reports": [
+    {
+      "iteration": 2714,
+      "iteration_id": "Iteration2714",
+      "cycle_id": "RE-C598",
+      "outcome": "completed",
+      "body_sha256": "5577cebb70986642110173bd584985120346dd58368fe38a6512b311b5600a05"
+    },
+    {
+      "iteration": 2715,
+      "iteration_id": "Iteration2715",
+      "cycle_id": "RE-C598",
+      "outcome": "completed",
+      "body_sha256": "579752c56e035402e90dcd6ea231d533801d68acc62e0e222ce9ac58338a5d8a"
+    },
+    {
+      "iteration": 2716,
+      "iteration_id": "Iteration2716",
+      "cycle_id": "RE-C598",
+      "outcome": "completed",
+      "body_sha256": "78fdc45f08ba27e450eb32644d3087c009847ddbf81e55f583cf77a25c28bea3"
+    },
+    {
+      "iteration": 2717,
+      "iteration_id": "Iteration2717",
+      "cycle_id": "RE-C598",
+      "outcome": "completed",
+      "body_sha256": "7b3f0e45d0063a244338194e94b2b2fea9aabc3fc87a04d0e7d0ffcf8a127bba"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C598/task-plan-r1.md",
+      "sha256": "92c7341e86f27461405005b80c541941a7bba7e589d36b0b570c14e9ed204009"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C598/iteration-reports-r1-to-r2.md",
+      "sha256": "944d4128cbbdcad598c3bec70a2d07b9abc949209136610fa83846495880d002"
+    }
+  },
+  "outcome": "Explicit RL_5 snapshot opens, reuses and retires; victory reopen and fresh movement observed. Counts on the separate button, synthetic removal and a post-victory window count do not prove which saved rows the HUD displays. Finish guarded, selectable read-only inspection across replacement and return to play. No cycle close."
+}

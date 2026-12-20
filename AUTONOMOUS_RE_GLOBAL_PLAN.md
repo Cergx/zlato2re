@@ -1,4 +1,4 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2713
+# Autonomous RE global plan — 2026-12-20 · Iteration 2717
 
 **RE-C597 closed partial at nine starts.** [Final review](reviews/review-RE-C597-r6.md).
 The RL_5 Viewer stages the last-AP shot before the NPC reply. Victory and
@@ -9,11 +9,12 @@ This is PORT_ONLY training, not persistent combat or native parity.
 
 ## Current strategy
 
-**RE-C598 r1/G3 — [Inspect the saved RL_5 loadout](AUTONOMOUS_RE_TASK_PLAN.md).**
-Baseline and review baseline 2713, N=4. Make the drawn inventory button
-open the admitted save's backpack and worn records before training and
-after automatic restoration. Verify the actual hit, displayed records,
-refusal and return to play at both Viewer sizes. Preserve the separate
+**RE-C598 r2/G3 — [Inspect the saved RL_5 loadout](AUTONOMOUS_RE_TASK_PLAN.md).**
+Baseline 2713, four starts retained, review baseline 2717, N=3.
+[Interval review](reviews/review-RE-C598-r2.md): the HUD now opens a saved
+snapshot, including after victory. Finish row selection and packaged detail,
+guard both entry points and verify the displayed records across browser
+replacement and return to play at both sizes. Preserve the separate
 live-owner path for L1_3. No equip, live ammunition or save-write claim.
 
 Default replenishes the offline playability queue from observed gaps.

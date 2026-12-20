@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C598",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2713,
+  "review_baseline": 2717,
+  "review_budget": 3,
+  "next_iteration": 2718,
+  "review_by_iteration": 2720,
+  "preserved_iterations": [
+    2714,
+    2715,
+    2716,
+    2717
+  ],
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2714": "completed",
+    "2715": "completed",
+    "2716": "completed",
+    "2717": "completed"
+  },
+  "review_path": "reviews/review-RE-C598-r2.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "92c7341e86f27461405005b80c541941a7bba7e589d36b0b570c14e9ed204009",
+    "AUTONOMOUS_RE_REPORTS.md": "944d4128cbbdcad598c3bec70a2d07b9abc949209136610fa83846495880d002",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "8697b2fc41f7b7323ac28b305e0120f7eacebdffffa10db2b4dae8212d2795c8",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "39ef14fba595bfbbb105f0a7e41538215c3d810943c9c96e5091f90453b4cf01"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C598/task-plan-r1.md",
+    "reports": "reviews/archive/RE-C598/iteration-reports-r1-to-r2.md"
+  },
+  "helper_decision": "review_pending",
+  "review_trigger": "Interval budget spent: four starts (2714-2717) in RE-C598 r1 delivered the RL_5 saved-inventory HUD hit, its single-window lifecycle and its live-record freshness contract at both sizes. The night continues to 09:24:17Z - decide extend_budget, revise_approach or honest closure with the next useful target. Accounting preserved.",
+  "prior_activation": {
+    "id": "RE-C597-to-RE-C598",
+    "receipt": "reviews/transitions/RE-C597.json"
+  }
+}
