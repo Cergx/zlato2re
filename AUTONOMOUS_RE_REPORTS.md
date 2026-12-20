@@ -47,3 +47,14 @@
 - Limits kept: the second shot stays the Attack button in both routes; the seeded run reaches the lethal second response, so the surviving-hero second handback is not exercised; exactly-once presentation rests on the transition counts, not a frame-level journal.
 - tests/test_skirmish_viewer_path.py full 70 OK (598 s). evidence/rl5-joined-routes-both-sizes-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2738, "iteration_id": "Iteration2738", "cycle_id": "RE-C600", "started_utc": "2026-12-20T11:41:01.853961+00:00"} -->
+
+<!-- re-report {"iteration": 2738, "iteration_id": "Iteration2738", "cycle_id": "RE-C600", "outcome": "completed", "body_sha256": "59d3aa1a669f04fae2244e9bd93d7a79ad6e51342704d80cd5d2156eae86277c"} -->
+## Iteration2738 (RE-C600 r2/G4): frame-level exactly-once presentation
+
+- Start recorded LATE after the work (counted normally, no new iteration number).
+- The joined test now journals every Tk update of the last-AP shot presentation and of the NPC response: the presented shot columns and the NPC walker's step counts are asserted monotone with each value in one contiguous run - no value reappears after a later one, so no duplicate presentation and no rewind - in the busy and quiet button runs at both sizes and the busy and quiet left-click runs at 1280x720.
+- Limit recorded: the journal samples after each update, so a frame re-shown between two samples of the same value is not separable; the criterion is value-level exactly-once. The surviving-hero second handback is still not exercised.
+- tests/test_skirmish_viewer_path.py -k turn_feedback 1 OK (91 s). Test-only; evidence/rl5-exactly-once-presentation-20261220.json.
+<!-- /re-report -->

@@ -1,0 +1,18 @@
+{
+  "title": "Frame-level exactly-once: shot columns and NPC walker steps only move forward",
+  "date": "2026-12-20",
+  "iteration": "Iteration2738",
+  "cycle": "RE-C600 r2/G4",
+  "base_commit": "f2235e8d26",
+  "prior": "evidence/rl5-joined-routes-both-sizes-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k turn_feedback"
+  ],
+  "behavior": {
+    "fact": "Every Tk update during the last-AP shot presentation and during the NPC response is journaled, and the presented shot columns and NPC walker step counts are checked to be monotone with every value in one contiguous run: no column or step is presented again after a later one (no duplicate presentation, no rewind). This holds in the busy and quiet button runs at 1280x720 and 1440x1040 and in the busy and quiet left-click runs at 1280x720.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer, PORT_ONLY."
+  },
+  "limits": "PORT_ONLY; the journal samples after each root.update(), so a frame re-presented between two samples of the same value is not separable from the value staying on screen; the criterion is value-level exactly-once. The surviving-hero second handback is still not exercised.",
+  "state_integrity": {"recorded_at_iteration": 2738},
+  "port_only": true
+}
