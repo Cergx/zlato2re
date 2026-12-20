@@ -1,0 +1,20 @@
+{
+  "title": "RL_5 viewer: no inventory HUD hit and no current-person owner (boundary)",
+  "date": "2026-12-20",
+  "iteration": "Iteration2711",
+  "cycle": "RE-C597 r3/G6",
+  "base_commit": "e33695b106",
+  "prior": "the l1_3 inventory HUD admission (_inventory_hud_action_allowed) and the gpanel object 1 source pin",
+  "reproduction": [
+    "hidden RL_5 viewer 1280x720 with ZLATO2RE_TK_UI=1 probe: runs/night-autonomy-20261220/2711-scope/probe_inv.py"
+  ],
+  "observations": {
+    "fact": "In the RL_5 viewer inventory_hud_rect and journal_hud_rect are None, current_person_owner is None and _inventory_hud_action_allowed is False for both 'l1_3' and 'rl_5' with control_available True (the owner is the missing input, not only the scene gate). The gpanel bottom band IS drawn in RL_5 (static_hud_layer is built whenever movement is not None and overlaid in both compose paths), so gpanel object 1 is visible art without a bound hit there.",
+    "second_fact": "The current-person owner is bound only in the 'dialogue_pages and not port_only_mode' branch (bind_fresh_hero_current_owner), i.e. the l1_3/Kotar dialogue path; the RL_5 path never binds it.",
+    "confidence": "PROVEN in the withdrawn Tk viewer (state values) and by the source condition."
+  },
+  "consequence": "Enabling the RL_5 inventory is a real feature: an owner binding for the RL_5 hero and a HUD hit for the RL_5 band, then a consumer acceptance. It is a separate ownership boundary, recorded for the next review - no product change in this iteration.",
+  "next_experiment": "Decide whether the RL_5 save's hero can be bound as the current owner (the same inventory initializer) and whether the gpanel object 1 rect is valid at the RL_5 window sizes; if both hold, implement behind the existing click gate with a hidden acceptance.",
+  "state_integrity": {"recorded_at_iteration": 2711},
+  "port_only": true
+}
