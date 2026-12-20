@@ -3417,6 +3417,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         from save_editor import _PAIRED_CELLS
         pair_by_kind = {spec[0]: pair
                         for pair, spec in _PAIRED_CELLS.items()}
+        from hero_card import (_BONUS_FIELDS, _effective_rows,
+                               _template_rows, effect_totals)
+        worn_mods = state.get('saved_worn_mods') or ()
+        effect_clock = state.get('saved_effect_clock') or (0.0, 0, 0)
+        # ONE native aggregation for the worn set; the same clock inputs the
+        # Training UI passes (worn-only rows are not clock-gated, verified
+        # by the test comparing both calls on this fixture)
+        worn_effect_totals = effect_totals(
+            worn_mods, phase=effect_clock[0], hour=effect_clock[1],
+            minute=effect_clock[2])
+
+        def effect_label(effect):
+            return _BONUS_FIELDS.get(effect) or ('effect 0x%02x' % effect)
 
         data = pak_data_dir()
         items_pak = Pak(os.path.join(data, 'items.pak'))
@@ -3600,6 +3613,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 pair = pair_by_kind.get(item.kind) if section == 'worn' else None
                 chosen.update(section=section, index=ordinal, item=item,
                               pair=pair)
+                mods = ''
+                if section == 'worn' and ordinal < len(worn_mods):
+                    rows = list(_effective_rows([worn_mods[ordinal]],
+                                                _template_rows))
+                    mods = ' | mods: %s' % ('; '.join(
+                        '%d %s %+d' % (effect, effect_label(effect), amount)
+                        for effect, amount in rows) or 'none')
                 paired = ''
                 if pair is not None:
                     _kind, left, right = _PAIRED_CELLS[pair]
@@ -3609,11 +3629,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         if item.flags & bit) or 'no side flag'
                     paired = ' | paired cell: %s %s' % (pair, side)
                 detail_label.configure(
-                    text='%s: %s | reference=%d | amount=%d | kind=0x%08x%s%s'
+                    text=('%s: %s | reference=%d | amount=%d | kind=0x%08x'
+                          '%s%s%s')
                     % (section, name or '[unnamed template]',
                        item.item_reference, item.amount, item.kind,
                        '' if icon_failure is None else
-                       ' | icon unavailable: %s' % icon_failure, paired))
+                       ' | icon unavailable: %s' % icon_failure, paired,
+                       mods))
                 _path, path_refusal = resolved_transfer_path()
                 transfer_button.configure(
                     state='normal' if path_refusal is None else 'disabled',
@@ -3702,6 +3724,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         tkinter.Label(
             window, text='%d worn; %d backpack records; %d backpack icons.'
             % (len(worn), len(wallet.items), icon_count), anchor='w').pack(
+                fill='x', padx=8, pady=(0, 4))
+        tkinter.Label(
+            window,
+            text=('worn effect totals (one native aggregation): %s'
+                  % ('; '.join(
+                      '%d %s %d' % (effect, effect_label(effect), amount)
+                      for effect, amount
+                      in sorted(worn_effect_totals.items()))
+                     or 'none')),
+            anchor='w', justify='left', wraplength=760).pack(
                 fill='x', padx=8, pady=(0, 4))
         tkinter.Button(
             window, text='Close saved owner-item view',

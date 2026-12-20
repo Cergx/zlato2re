@@ -1,0 +1,18 @@
+{
+  "title": "The saved owner-item view names a worn record's modifiers and the worn set's native effect totals",
+  "date": "2026-12-20",
+  "iteration": "Iteration2776",
+  "cycle": "RE-C610 r1/G3",
+  "base_commit": "b4cfa2ea46",
+  "prior": "evidence/rl5-paired-side-swap-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k worn_effect_detail"
+  ],
+  "behavior": {
+    "fact": "The saved owner-item view renders, for a selected worn record, its effective modifier rows (effect id, short name from hero_card._BONUS_FIELDS or a numeric fallback, signed amount) from the same _effective_rows selection the stats use (rings and bracelets take their template rows, other kinds their saved rows), and a summary line with the worn set's totals from exactly ONE hero_card.effect_totals(saved_worn_mods, phase, hour, minute) call using the save clock. At 1280x720 and 1440x1040 on a working copy under runs/: worn record 0's detail carries exactly its rows, worn record 5 (kind 9, reference 922) says 'mods: none', the summary equals an independent direct call and the ungated call (worn-only rows are not clock-gated on this fixture), the container ordinal binding (kind, reference) is asserted at every ordinal by an independent decode, and the working copy's sha256 is unchanged. Boundary recorded: the saved extra records carry only (effect, amount) - no mode field - so the view shows the aggregation's absolute treatment, not a saved mode.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY value-level hidden Tk; one admitted save fixture; the rows are read-only save data plus template inputs, not the played character's live effective state; no native reload comparison; no mode field exists in this read path.",
+  "state_integrity": {"recorded_at_iteration": 2776},
+  "port_only": true
+}

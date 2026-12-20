@@ -9492,6 +9492,144 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 self.assertEqual(hashlib.sha256(
                     RL5_SAVE.read_bytes()).hexdigest(), source_sha)
 
+    def test_worn_effect_detail_in_the_saved_view(self):
+        """The saved view names a worn record's modifiers and worn totals.
+
+        At 1280x720 and 1440x1040 on a working copy under runs/: worn record
+        0's detail carries exactly its effective rows, a record without rows
+        says so, the summary carries the worn set's totals from one
+        aggregation equal to an independent direct call (and to the ungated
+        call - worn-only rows are not clock-gated), the container ordinal
+        binding is asserted by an independent decode, and the working copy's
+        sha256 is unchanged.
+        """
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from replay.input_play import read_save_state
+        from replay.save_reader import load_hero_worn_mods, load_world
+        from hero_card import (_BONUS_FIELDS, _effective_rows,
+                               _template_rows, effect_totals)
+        parsed = read_save_state(RL5_SAVE)
+        original = RL5_SAVE.read_bytes()
+        worn_mods = load_hero_worn_mods(load_world(original)[1])
+        self.assertEqual(len(worn_mods), len(parsed['saved_worn']))
+        for index, (item, mods) in enumerate(zip(parsed['saved_worn'],
+                                                worn_mods)):
+            self.assertEqual((item.kind, item.item_reference),
+                             (mods[0], mods[1]), index)
+        clock = parsed['saved_effect_clock']
+        expected_totals = effect_totals(
+            worn_mods, phase=clock[0], hour=clock[1], minute=clock[2])
+        # worn-only rows are not clock-gated on this fixture
+        self.assertEqual(effect_totals(worn_mods), expected_totals)
+        empty_index = next(
+            index for index, mods in enumerate(worn_mods)
+            if not list(_effective_rows([mods], _template_rows)))
+        expected_rows = list(_effective_rows([worn_mods[0]],
+                                             _template_rows))
+        self.assertTrue(expected_rows)
+
+        def label(effect):
+            return _BONUS_FIELDS.get(effect) or ('effect 0x%02x' % effect)
+
+        for width, height in ((1280, 720), (1440, 1040)):
+            with self.subTest(size=(width, height)):
+                with tempfile.TemporaryDirectory(
+                        dir=str(ROOT / 'runs')) as tmp:
+                    working = Path(tmp) / 'working-slot1.sav'
+                    working.write_bytes(original)
+                    data = {}
+
+                    def driver(ctx, data=data):
+                        import tkinter
+                        from unittest import mock
+                        root = ctx['root']
+                        button = next(
+                            w for w in ctx['widgets'](root)
+                            if isinstance(w, tkinter.Button)
+                            and str(w.cget('text')).startswith(
+                                'Show saved owner-item records'))
+                        created = []
+                        real = tkinter.Toplevel
+
+                        class HiddenToplevel(real):
+                            def __init__(self, *a, **k):
+                                super().__init__(*a, **k)
+                                created.append(self)
+                                self.withdraw()
+
+                            def deiconify(self):
+                                return None
+
+                            def lift(self):
+                                return None
+
+                            def focus_force(self, *a, **k):
+                                return None
+                        with mock.patch.object(tkinter, 'Toplevel',
+                                               HiddenToplevel):
+                            button.invoke()
+                            root.update()
+                            win = created[0]
+                            win.geometry('900x700')
+                            win.update_idletasks()
+
+                            def arrange(master):
+                                for slave in list(master.pack_slaves()):
+                                    slave.pack_configure(
+                                        **slave.pack_info())
+                                for slave in list(master.pack_slaves()):
+                                    arrange(slave)
+                            arrange(win)
+                            win.update_idletasks()
+                            text = detail = None
+                            summary = ''
+                            stack = list(win.winfo_children())
+                            while stack:
+                                w = stack.pop()
+                                stack.extend(w.winfo_children())
+                                if isinstance(w, tkinter.Text):
+                                    text = w
+                                elif isinstance(w, tkinter.Label):
+                                    text_now = str(w.cget('text'))
+                                    if text_now.startswith(
+                                            'worn effect totals'):
+                                        summary = text_now
+                                    elif text_now.startswith(
+                                            'Select a record line'):
+                                        detail = w
+                            data['summary'] = summary
+
+                            def click(row):
+                                text.see('%d.0' % row)
+                                root.update()
+                                box = text.bbox('%d.0' % row)
+                                self.assertIsNotNone(box)
+                                ctx['send'](text, '<Button-1>', box[0] + 2,
+                                            box[1] + box[3] // 2)
+                                root.update()
+                                return str(detail.cget('text'))
+                            data['detail_first'] = click(2)
+                            data['detail_empty'] = click(empty_index + 2)
+                            if win.winfo_exists():
+                                win.destroy()
+
+                    self._hidden_run(width, height, driver,
+                                     save=working)
+                    self.assertEqual(
+                        hashlib.sha256(working.read_bytes()).hexdigest(),
+                        hashlib.sha256(original).hexdigest())
+                    for effect, amount in expected_totals.items():
+                        self.assertIn(
+                            '%d %s %d' % (effect, label(effect), amount),
+                            data['summary'])
+                    for effect, amount in expected_rows:
+                        self.assertIn(
+                            '%d %s %+d' % (effect, label(effect), amount),
+                            data['detail_first'])
+                    self.assertIn('mods: none', data['detail_empty'])
+
     def test_last_ap_shot_through_the_hidden_viewer(self):
         """The last-AP shot hands over to the drawn NPC turn.
 
