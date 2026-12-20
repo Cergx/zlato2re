@@ -1,28 +1,25 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2720
+# Autonomous RE global plan — 2026-12-20 · Iteration 2723
 
-**RE-C597 closed partial at nine starts.** [Final review](reviews/review-RE-C597-r6.md).
-The RL_5 Viewer stages the last-AP shot before the NPC reply. Victory and
-defeat each restore once in the tested routes and allow a fresh walk. The
-held defeat now names the result on refusal. Ordinary busy text can still
-replace the result; a killing shot at exactly the remaining AP is unverified.
-This is PORT_ONLY training, not persistent combat or native parity.
+**RE-C598 closed partial at ten starts.** [Final review](reviews/review-RE-C598-r7.md).
+The RL_5 HUD opens a read-only saved inventory outside Training. Click a
+record for basic fields. The view reopens after victory and defeat. Browser
+replacement changed the secondary view's title and counts at both sizes.
+Digest, ordinal and description are not displayed; exact selected contents
+through replacement and combat remain unverified. This is not live gear.
 
 ## Current strategy
 
-**RE-C598 r3/G3 — [Inspect a saved RL_5 item](AUTONOMOUS_RE_TASK_PLAN.md).**
-Baseline 2713, seven starts retained, review baseline 2720, N=3. Close by
-2723. [Interval review](reviews/review-RE-C598-r3.md): both opening paths
-guard Training, the list includes backpack labels and the HUD reopens
-after victory and defeat. Browser replacement changed the secondary view's
-headings at one size. Finish selected detail and verify exact HUD records
-through replacement and return to play at both sizes. Keep L1_3 live
-ownership separate. No equip, live ammunition or save-write claim.
+**RE-C599 r1/G2 — [Choose a speaker before walking](AUTONOMOUS_RE_TASK_PLAN.md).**
+Baseline and review baseline 2723, N=3, review by 2726. In the calculated
+L1_3 Journey, right-click an actor to identify and select it without moving,
+then use Go to talk. Carry Kotar's earned progress through the explicit
+L1_2 exit and select the priest on the new map. Keep left-click approach
+and exit selection intact. No transfer from RL_5 or native input claim.
 
-Default replenishes the offline playability queue from observed gaps.
-Prefer the next useful interaction in the same Viewer over a disconnected
-fixture. Revisit compact combat feedback when working on turn controls;
-do not infer a live owner from a saved snapshot. Review and reporting
-gates apply across cycles.
+Prioritize connected actions in one production session. Verify actual
+widget content, model effects and recovery together, not separate starts
+for window counts or a final sweep. Keep C597's ordinary busy feedback and
+last-AP killing shot open for combat work. Review and reporting gates apply.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,
@@ -36,8 +33,8 @@ remain parked, not prerequisites for this consumer.
 | ID | Supported scope | Remaining boundary |
 | --- | --- | --- |
 | G1 Dialogue and effects | Bounded Kotar and Commander closes, re-entry and reward conservation in the port | General authored effects, owner and Journal continuity across play |
-| G2 Start, movement and interaction | Finite calculated movement, actor approaches and dialogue; native observations are separate | Integrated fresh start, occupancy, actor interaction and native comparison |
-| G3 Inventory, equipment and trade | Journey ownership/detail, bounded transactions, saved worn records and candidate wear directory lookup | Full equip/use/transfer and persistence; worn set → active wear profile unproved |
+| G2 Start, movement and interaction | Calculated Journey actor approach, dialogue and exit selection; native observations separate | Map speaker selection before motion, integrated fresh start, occupancy and native comparison |
+| G3 Inventory, equipment and trade | Journey ownership/detail, bounded transactions, RL_5 read-only saved records and candidate wear directories | Saved detail continuity, equip/use/transfer and persistence; worn set → active wear profile unproved |
 | G4 Travel, combat, quests and ending | Finite travel and quest handoffs, bounded combat calculations and retained native observations | Connected playable progression and ending; RL_24/P55/Diary and C593 retaliation route parked |
 | G5 Save and load | Finite PORT_ONLY checkpoints, held refusal/retry and fresh readers for specific states | General world, actor, owner, script, quest and date restoration without loss or duplicate effects |
 | G6 Presentation and fidelity | Resource-backed movement frames, resolved participant bodies and diagnostic markers; bounded UI and audio | Wear draw order, anchor and save changes in the final frame; participant ordering, occlusion and native comparison |

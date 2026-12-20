@@ -1,3 +1,36 @@
+# 2026-12-20 — RE-C598 partial at ten starts; RE-C599 map speaker selection
+
+G3, baseline 2713. [r1](../reviews/archive/RE-C598/task-plan-r1.md)
+2714–2717, [r2](../reviews/review-RE-C598-r2.md) 2718–2720,
+[r3](../reviews/review-RE-C598-r3.md) 2721–2723. All ten starts completed,
+none failed, interrupted or unfinished. [Final review](../reviews/review-RE-C598-r7.md) ·
+[final plan r3](../reviews/archive/RE-C598/task-plan-r3.md) ·
+[reports](../reviews/archive/RE-C598/iteration-reports.md) ·
+[closure](../reviews/archive/RE-C598/closure.json).
+
+2714 connected the RL_5 map HUD Object 1 to the saved owner-item view and
+enabled the secondary button for an explicit save. 2715 established dismissal
+and retirement on Training start. 2716 reopened the view after victory before
+a fresh battle order. 2717 distinguished a synthetic worn-row removal; the
+two admitted RL_5 saves have matching owner records. 2718 fixed a secondary
+Training bypass and added backpack names. 2719 checked reopening after defeat.
+2720 removed the fitted-panel conflict on browser wallet preview. 2721 added
+clickable record text and basic fields. 2722 extended the slot2 title and
+section count check to both sizes. 2723 recorded eight focused files OK
+with six live-desktop skips and 3,788 evidence files validated, not a full
+suite or an additional gameplay change.
+
+The two-size withdrawn Tk observations do not compare exact selected HUD
+rows through failed and successful wallet changes or a battle. The first
+worn-line check uses the secondary opener. No displayed digest, ordinal
+or description, live equipment, save write or native parity. Close partial
+at the ceiling rather than extend verification. No measured optimization.
+
+RE-C599 r1/G2 starts from 2723, N=3. Add selection without movement for
+a speaker on the calculated Journey map, then use Go, earn Kotar's farewell,
+travel explicitly to L1_2 and talk to the priest. No RL_5 owner transfer.
+The same offline window ends at 09:24:17Z including reporting and closeout.
+
 # 2026-12-20 — RE-C597 partial at nine starts; RE-C598 saved RL_5 inventory
 
 G6, baseline 2704. [r1](../reviews/archive/RE-C597/revision-r1-to-r2.json)

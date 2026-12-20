@@ -1,97 +1,82 @@
-<!-- re-plan {"cycle_id":"RE-C598","revision":3,"status":"active","type":"offline PORT_ONLY saved inventory integration","global_milestone":"G3","baseline_iteration":2713,"review_baseline":2720,"N":3,"latest_review":"reviews/review-RE-C598-r3.md","cycle_hard_max":10,"next_iteration":2721,"review_by_iteration":2723,"operator_loop_command_required":true,"night_window_hours":9,"started_utc":"2026-12-20T00:24:17Z","deadline_utc":"2026-12-20T09:24:17Z","session_path":"runs/night-autonomy-20261220/session.json","authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
-# RE-C598 r3/G3 — Inspect a saved RL_5 item and return to play
+<!-- re-plan {"cycle_id":"RE-C599","revision":1,"status":"active","type":"offline PORT_ONLY calculated Journey interaction and travel","global_milestone":"G2","baseline_iteration":2723,"review_baseline":2723,"N":3,"latest_review":"reviews/review-RE-C598-r7.md","cycle_hard_max":10,"next_iteration":2724,"review_by_iteration":2726,"operator_loop_command_required":true,"night_window_hours":9,"started_utc":"2026-12-20T00:24:17Z","deadline_utc":"2026-12-20T09:24:17Z","session_path":"runs/night-autonomy-20261220/session.json","authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
+# RE-C599 r1/G2 — Choose a speaker on the map before walking
 
-[Interval review](reviews/review-RE-C598-r3.md) · [r2 contract](reviews/archive/RE-C598/task-plan-r2.md) · [r1 contract](reviews/archive/RE-C598/task-plan-r1.md)
+[Latest review](reviews/review-RE-C598-r7.md) · [Strategy](AUTONOMOUS_RE_GLOBAL_PLAN.md)
 
-Finish the same read-only interaction: click the map inventory control,
-select a worn or backpack record, read its packaged detail and close it.
-After a wallet switch or a natural training victory, inspection must show
-the installed save, not the old selection. Preserve r1/r2 acceptance.
-This is a PORT_ONLY saved snapshot, never live ammo, equipment editing,
-native tooltip parity, a wear-profile choice or general save restoration.
+A player should be able to check whom a marker represents before moving.
+In `--play l1_3` → **Open calculated journey (PORT_ONLY shared session)**,
+right-click a speaker, read the selection and use **Go to selected actor**
+when ready. Carry this through conversation, an explicit exit and another
+conversation in the same Journey. Left-click still approaches directly.
+This is not native input parity, a new travel edge or an RL_5 save import.
 
-## Dependent work and consumer acceptance
+## Dependent work and acceptance
 
-1. **Ship selection with its HUD proof first.** Trace `--play rl_5
-   --save-file` with `RL5_SAVE`/`RL5_SHA` (`a52e…`) through `read_save_state`
-   to `open_saved_owner_items` in `replay/input_play.py`. Bind the actual
-   record in `saved_worn` or `saved_wallet.items` by section and ordinal
-   within `saved_wallet_slot` + `saved_save_sha256`. Display the filename,
-   distinguishing digest prefix, READ_ONLY warning, section, selected row,
-   kind, reference, signed amount and packaged name and description. Keep
-   labels, icons, scrolling, single-window reuse, Close, WM close and fresh
-   reopen. Use the existing SDB input and `item_catalog.packaged_item_name`
-   / `packaged_item_description` semantics. Preserve the batched list lookup;
-   fetch detail on demand. Missing, duplicate, blank or unreadable text must
-   leave the raw row and explicit unavailable fields, never previous text.
-   Show recovery on a subsequent selection. No fabricated owner, body slot,
-   use/equip action or widening of current-owner detail.
+1. **Ship map selection with a consumer check.** `replay/input_play.py`:
+   `prepare_journey_panel` draws actors from `session.speaker_rows()`;
+   `journey_marker_select` currently rejects non-exits. Reuse its image
+   offsets, `journey_map_marker_hit` icon/label priority and existing exit
+   action. For a unique actor hit while stopped on a walking map, validate
+   person ID **and** position against one current speaker-row read. Use
+   that same set with `set_actor_choice` and `refresh_actor_selector`.
+   Show the name and position, keep the full identity in the readonly
+   selector and explain right-click versus Go in the map hint. No change
+   to exit choice. Verify a real Kotar hit, repeat and explicit Go to the
+   offered page. Observe the actual combo index/value and backing choice,
+   not a success string alone. Selection alone must not plan, move, open,
+   change progress, schedule work or call Take.
+2. **Use the earned result on a different map.** In one fresh panel select
+   `L1_3.P1_Kotar`, Go, observe page 16546 and use offered replies 13649,
+   15021, 13699. Check the close, one 1019 bracelet, Kotar_povtor and
+   Diary root 482. Right-click the `tg_exit_L1_2.scr` marker, verify its
+   selector and unchanged location, then **Take selected exit**. Require
+   L1_2 with no stale Kotar choice. Select `L0.P741_priest1` on that map,
+   Go, observe arrival and page 5224, choose offered 568 and verify close.
+   Compare earned owner records, committed values, quest requests and Diary
+   at arrival and after the priest. No seeding, direct session actions,
+   teleport substitute for Go or claim that Take walked. Use actual current
+   offers; diagnose a changed source rather than forcing an expected page.
+3. **Keep the choice safe.** Include a unique caption hit as well as an
+   icon, a different prior selection, ambiguous overlap, open page, moving
+   actor route and stale or unreadable speaker rows. Refuse without fallback
+   movement or replacing either selector, the installed frame or session;
+   do not cancel the original motion. For a one-shot `speaker_rows` read
+   fault prove consumption, restore the exact reader and retry the same
+   click. Go must revalidate before acting. Show a direct left-click actor
+   approach still works and right-click exit still selects without travel.
+   Keep nonwalking and other Viewer modes separate.
 
-   Read actual HUD-opened widgets. Compare **ordered rows in both sections**
-   to `load_world` → `load_hero_inventory` on separately read pinned bytes,
-   not Viewer state, counts or strings generated by the renderer. Check names
-   and selected descriptions against unique keys in the packaged tables.
-   Drive real selection across sections and to a late scrolled backpack row;
-   distinguish two occurrences of one reference where present. Verify no
-   editing, stale text or retained selection on invalidation. Test a reached
-   resource fault after a successful detail and restore the exact reader.
-2. **Change the wallet under an open selection.** Extend the 2720 browser
-   route in `tests/test_skirmish_viewer_path.py`, reusing `_wallet_scenario`
-   and project-local `Saves` with read-only Data. Use the actual Treeview
-   and Preview wallet command. A failed selected-slot read preserves the
-   old identity, view and selection; restore that slot and retry. Success
-   retires the old window. Hit Object 1 again, verify slot2's digest, 0/2
-   sections, both records and new detail against `OTHER_SAVE`, then switch
-   back to the trained save and check again. No fitted panel in movement
-   mode. Keep no-wallet/clear and stale-scene refusals; no area-load or
-   Training expansion. Slot2 is a wallet control, not a playable RL_5 claim.
-3. **Prove continuity through play, not a further window count.** Extend
-   `test_victory_restore_and_fresh_battle_at_both_sizes` with the ordinary
-   `--training-mode full` route and `_victory_route`. In one Viewer inspect
-   and close via the HUD view before Training, refuse while active, finish
-   one natural victory, count exactly one automatic restore, reopen via HUD,
-   reselect and compare identity, rows and detail, dismiss by the real Close
-   command and complete a fresh legal order after Training ON. Retain the
-   C597 combat and existing defeat controls; no extra symmetry milestone.
+## Verification and recommendations
 
-## Shared verification and admission
+Use `tests/test_tk_journey_panel.py` actor markers and C310 as **route
+references**, not permission to run desktop probes. Reuse the withdrawn
+Tk approach in `tests/test_skirmish_viewer_path.py` with the production
+Journey launcher, real current image, registered Tcl gestures, widget
+commands and scheduled callbacks. Withdraw root and all children before
+any update; prevent mapping, raising, focus, audio and dialogs. No idle
+bypass or visible harness. Check unmapped windows and callback errors.
+Retain input identities, geometry, event order, selected rows, pages,
+progress and refusal/retry observations under `runs/`. Use targeted offline
+checks only. Report what actually ran; hidden Tk is not screen verification.
+Combine implementation and the joined proof; no separate starts for setup,
+extra sizes or a battery. No wear, ownership, schema or planner expansion.
 
-Use `_hidden_run` at **1280×720 and 1440×1040** for each route. Withdraw
-root and every Toplevel before first update; suppress mapping, focus, raises
-and modal dialogs including reuse and error paths. Verify unmapped state and
-no callback errors. Drive registered Tcl events and widget commands, not
-handlers. Compute the hit independently from the displayed PhotoImage and
-source rect (12,639,63,21); retain the 2711 baseline, adjacent miss and real
-world control. Exercise a consumed GPanel read failure or changed control,
-then recover on the same hit. Do not stub the whole source verdict.
+## Budget and stops
 
-Keep both entries guarded at use: settled scene, valid installed wallet,
-no motion, turn, pending walk, Training including holds or conflicting UI.
-Explain refusals, retire or prevent invalidating actions. Only Object 1
-requires source revalidation. Consume refused hits before ground/attack.
-Check no order, attack, debit, owner mutation or file write from inspection
-or refusals. Preserve L1_3 live inventory, Journal and other Viewer modes.
-Retain launch, hashes, geometry, events, widget readings and before/after
-state under `runs/`. Use targeted offline HUD, save, item and contained
-Viewer checks only, no full battery or uncontained Tk path.
-
-## Budget and boundaries
-
-Baseline **2713**; retain all seven starts and reports **2714–2720**.
-Review baseline **2720**, **N=3** (2721–2723), not a quota. This reaches
-**ten** counting failures and interruptions: close honestly at the ceiling,
-no extension. After verified revision, STATE alignment and live gates, begin
-before substantive work. Combine dependent work, repair local harness issues
-and pivot within scope. Verify, retain evidence, clean up, align STATE/NEXT,
-finish and commit locally per milestone. Review at N or early only for
-acceptance, material invalidation, necessary protected change or repeated
-equivalent failures without useful alternatives. Respect STOP, pause,
-ownership, pending gates and immediate safety stops.
+Baseline and review baseline **2723**, **N=3**, review by **2726**, hard
+maximum ten unique starts including failures and interruptions. Not a quota.
+After verified transition, STATE alignment, activation, C598 reporting and
+live gates, begin 2724 before substantive work. Verify, retain evidence,
+clean up, update STATE/NEXT, finish and commit locally per milestone. Fix
+local harness issues and pivot within scope. Review at N or early only on
+acceptance, material invalidation, required protected change or repeated
+equivalent failures with no useful alternative. Respect STOP, pause,
+ownership, pending workflow gates and immediate safety stops.
 
 Read [session.json](runs/night-autonomy-20261220/session.json) every
-continuation. Fixed **2026-12-20 00:24:17Z–09:24:17Z** includes reviews,
-reporting and safe closeout; reserve time, never extend. Offline local port,
-allowed read-only inputs and hidden withdrawn Tk only. No game, DXWnd,
-live process access, runtime changes, visible windows, desktop input or
-capture, legacy access or push. Protect immutable sources and unrelated
-edits. Never commit game data, PNGs, dumps or saves.
+continuation. Fixed **2026-12-20 00:24:17Z–09:24:17Z** includes reporting
+and safe closeout; reserve time and never extend. Offline local port and
+allowed read-only inputs only. No game, DXWnd, live processes, runtime
+changes, visible windows, desktop input/capture, legacy access or push.
+Protect immutable sources and unrelated edits. Never commit game data,
+PNGs, dumps or saves.
