@@ -3414,6 +3414,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         from item_catalog import ItemTemplateError, resolve_item_icon
         from pak_reader import Pak
         from sdb_text import walk_sdb_auto
+        from save_editor import _PAIRED_CELLS
+        pair_by_kind = {spec[0]: pair
+                        for pair, spec in _PAIRED_CELLS.items()}
 
         data = pak_data_dir()
         items_pak = Pak(os.path.join(data, 'items.pak'))
@@ -3594,21 +3597,38 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 if entry is None:
                     continue
                 section, ordinal, item, name, icon_failure = entry
-                chosen.update(section=section, index=ordinal, item=item)
+                pair = pair_by_kind.get(item.kind) if section == 'worn' else None
+                chosen.update(section=section, index=ordinal, item=item,
+                              pair=pair)
+                paired = ''
+                if pair is not None:
+                    _kind, left, right = _PAIRED_CELLS[pair]
+                    side = ' '.join(
+                        label for label, bit in (('left', left),
+                                                 ('right', right))
+                        if item.flags & bit) or 'no side flag'
+                    paired = ' | paired cell: %s %s' % (pair, side)
                 detail_label.configure(
-                    text='%s: %s | reference=%d | amount=%d | kind=0x%08x%s'
+                    text='%s: %s | reference=%d | amount=%d | kind=0x%08x%s%s'
                     % (section, name or '[unnamed template]',
                        item.item_reference, item.amount, item.kind,
                        '' if icon_failure is None else
-                       ' | icon unavailable: %s' % icon_failure))
+                       ' | icon unavailable: %s' % icon_failure, paired))
                 _path, path_refusal = resolved_transfer_path()
                 transfer_button.configure(
                     state='normal' if path_refusal is None else 'disabled',
                     text=('Move this record to %s'
                           % ('the backpack' if section == 'worn'
                              else 'the worn group')))
+                swap_button.configure(
+                    state=('normal' if pair is not None
+                           and path_refusal is None else 'disabled'),
+                    text=('Swap %s sides' % pair if pair is not None
+                          else 'Select a worn accessory first'))
                 return
             chosen.clear()
+            swap_button.configure(state='disabled',
+                                  text='Select a worn accessory first')
             transfer_button.configure(
                 state='disabled', text='Select a record line first')
             detail_label.configure(
@@ -3618,6 +3638,67 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             window, text='Select a record line first',
             command=transfer_selected_record, state='disabled')
         transfer_button.pack(pady=(4, 0))
+
+        def swap_selected_pair():
+            if not chosen or chosen.get('pair') is None:
+                return
+            if movement is not None:
+                refusal = _saved_inventory_refusal(
+                    state, True, movement.moving or movement.turning)
+                if refusal is not None:
+                    detail_label.configure(text='Swap: %s' % refusal)
+                    return
+            path, refusal = resolved_transfer_path()
+            if refusal is not None:
+                detail_label.configure(text='Swap: %s' % refusal)
+                return
+            from pathlib import Path as _Path
+            from save_editor import NativeSave
+            from save_reader import SavError as SaveError
+            from save_reader import load_hero_inventory, load_world
+            from replay.save_reader import SavError as ReplaySaveError
+            pair = chosen['pair']
+            source = _Path(path)
+            data = source.read_bytes()
+            try:
+                editor = NativeSave(data)
+                editor.swap_worn_pair(pair)
+                rebuilt = editor.rebuild()
+                if editor.rebuild() != rebuilt:
+                    raise SaveError(
+                        'two rebuilds of the edited world differ')
+                world = load_world(rebuilt)[1]
+                _wallet2, worn2 = load_hero_inventory(world)
+                kind, left, right = _PAIRED_CELLS[pair]
+                mask = left | right
+                before = [(row.item_reference, row.flags)
+                          for row in state['saved_worn']]
+                after = [(row.item_reference, row.flags)
+                         for row in worn2]
+                old_sides = [flags & mask for ref, flags in before
+                             if flags & mask]
+                new_sides = [flags & mask for ref, flags in after
+                             if flags & mask]
+                if ([ref for ref, _flags in after]
+                        != [ref for ref, _flags in before]
+                        or sorted(new_sides) != sorted(old_sides)
+                        or new_sides == old_sides):
+                    raise SaveError(
+                        'reread paired-cell check failed')
+            except (SaveError, ReplaySaveError) as exc:
+                detail_label.configure(text='Swap refused: %s' % exc)
+                return
+            temp = source.with_name(source.name + '.tmp')
+            temp.write_bytes(rebuilt)
+            os.replace(temp, source)
+            state.update(read_save_state(source))
+            close_saved_owner_items()
+            open_saved_owner_items()
+
+        swap_button = tkinter.Button(
+            window, text='Select a worn accessory first',
+            command=swap_selected_pair, state='disabled')
+        swap_button.pack(pady=(4, 0))
         tkinter.Label(
             window, text='%d worn; %d backpack records; %d backpack icons.'
             % (len(worn), len(wallet.items), icon_count), anchor='w').pack(

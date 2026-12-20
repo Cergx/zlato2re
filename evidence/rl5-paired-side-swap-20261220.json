@@ -1,0 +1,18 @@
+{
+  "title": "A worn accessory's paired side is shown and swapped through the saved view on a working copy",
+  "date": "2026-12-20",
+  "iteration": "Iteration2775",
+  "cycle": "RE-C609 r1/G3",
+  "base_commit": "09b9c84527",
+  "prior": "evidence/rl5-saved-item-refusal-and-order-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k pair_swap"
+  ],
+  "behavior": {
+    "fact": "The saved owner-item view now names the paired cell of a selected worn accessory from the record's own owner flags (rings left/right, bracelets left/right, or 'no side flag') and offers one swap action when a worn paired record is selected on a working copy under runs/. Invoking it: fresh NativeSave -> swap_worn_pair(pair) -> two identical rebuilds -> load_world reread confirming the side flags exchanged with unchanged reference order and worn count -> temp file + os.replace -> read_save_state rebuild of the view. At 1280x720 and 1440x1040 on the fixture the rings pair (reference 233 right, 236 left) is exchanged to left/right, the rebuilt detail line names 'rings left', the working copy sha256 changes, and the fixture outside runs/ keeps the action disabled with unchanged bytes. The natural refusal case (a pair with no occupied cell or ambiguous flags) is NOT reachable in the admitted save - both pairs are fully occupied and every worn paired record carries a side flag - recorded boundary; the handler still reports named refusals without writing when one occurs.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY value-level hidden Tk; one admitted save fixture; no native reload comparison; the swap is the measured editor operation, not a recovered gameplay equip rule; the paired-side refusal through the view is a recorded boundary.",
+  "state_integrity": {"recorded_at_iteration": 2775},
+  "port_only": true
+}

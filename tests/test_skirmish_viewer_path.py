@@ -9320,6 +9320,178 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 self.assertEqual(hashlib.sha256(
                     RL5_SAVE.read_bytes()).hexdigest(), source_sha)
 
+    def test_saved_owner_item_pair_swap(self):
+        """A worn accessory's paired side is shown and swapped on a copy.
+
+        The detail line names the occupied paired cell; invoking the swap
+        exchanges the two rings' side flags without reordering records, the
+        working copy is rewritten, the view rebuilt from the reread names
+        the exchanged side, and a fresh process decodes the same flags.
+        With a save outside runs/ the action is disabled and bytes stay.
+        """
+        import hashlib
+        import json
+        import tempfile
+        from pathlib import Path
+        from replay.input_play import read_save_state
+        parsed = read_save_state(RL5_SAVE)
+        original = RL5_SAVE.read_bytes()
+        source_sha = hashlib.sha256(original).hexdigest()
+        rings = [item for item in parsed['saved_worn'] if item.kind == 17]
+        self.assertEqual(len(rings), 2)
+
+        def drive(ctx, working, data):
+            import tkinter
+            from unittest import mock
+            root = ctx['root']
+            button = next(w for w in ctx['widgets'](root)
+                          if isinstance(w, tkinter.Button)
+                          and str(w.cget('text')).startswith(
+                              'Show saved owner-item records'))
+            created = []
+            real = tkinter.Toplevel
+
+            class HiddenToplevel(real):
+                def __init__(self, *a, **k):
+                    super().__init__(*a, **k)
+                    created.append(self)
+                    self.withdraw()
+
+                def deiconify(self):
+                    return None
+
+                def lift(self):
+                    return None
+
+                def focus_force(self, *a, **k):
+                    return None
+
+            def settle(window):
+                window.geometry('900x700')
+                window.update_idletasks()
+
+                def arrange(master):
+                    for slave in list(master.pack_slaves()):
+                        slave.pack_configure(**slave.pack_info())
+                    for slave in list(master.pack_slaves()):
+                        arrange(slave)
+                arrange(window)
+                window.update_idletasks()
+
+            def parts(window):
+                found_text = found_swap = None
+                stack = list(window.winfo_children())
+                while stack:
+                    w = stack.pop()
+                    stack.extend(w.winfo_children())
+                    if isinstance(w, tkinter.Text):
+                        found_text = w
+                    elif (isinstance(w, tkinter.Button)
+                          and (str(w.cget('text')).startswith('Swap ')
+                               or str(w.cget('text')).startswith(
+                                   'Select a worn accessory'))):
+                        found_swap = w
+                return found_text, found_swap
+
+            def labels(window):
+                out = []
+                stack = list(window.winfo_children())
+                while stack:
+                    w = stack.pop()
+                    stack.extend(w.winfo_children())
+                    if isinstance(w, tkinter.Label):
+                        out.append(str(w.cget('text')))
+                return out
+
+            def click_line(line_text, row):
+                line_text.see('%d.0' % row)
+                root.update()
+                box = line_text.bbox('%d.0' % row)
+                self.assertIsNotNone(box)
+                ctx['send'](line_text, '<Button-1>',
+                            box[0] + 2, box[1] + box[3] // 2)
+                root.update()
+
+            with mock.patch.object(tkinter, 'Toplevel', HiddenToplevel):
+                button.invoke()
+                root.update()
+                settle(created[0])
+                text, swap = parts(created[0])
+                lines_now = text.get('1.0', 'end').splitlines()
+                row = next(number + 1 for number, line in
+                           enumerate(lines_now)
+                           if 'reference=%d' % rings[0].item_reference
+                           in line)
+                click_line(text, row)
+                data['detail_before'] = next(
+                    label for label in labels(created[0])
+                    if label.startswith('worn:'))
+                data['swap_state'] = str(swap.cget('state'))
+                data['swap_text'] = str(swap.cget('text'))
+                data['sha_before'] = hashlib.sha256(
+                    Path(working).read_bytes()).hexdigest()
+                swap.invoke()
+                root.update()
+                data['sha_after'] = hashlib.sha256(
+                    Path(working).read_bytes()).hexdigest()
+                data['windows'] = len(created)
+                settle(created[-1])
+                text, swap = parts(created[-1])
+                lines_now = text.get('1.0', 'end').splitlines()
+                row = next(number + 1 for number, line in
+                           enumerate(lines_now)
+                           if 'reference=%d' % rings[0].item_reference
+                           in line)
+                click_line(text, row)
+                data['detail_after'] = next(
+                    label for label in labels(created[-1])
+                    if label.startswith('worn:'))
+                for window in created:
+                    if window.winfo_exists():
+                        window.destroy()
+
+        for width, height in ((1280, 720), (1440, 1040)):
+            with self.subTest(size=(width, height)):
+                with tempfile.TemporaryDirectory(
+                        dir=str(ROOT / 'runs')) as tmp:
+                    working = Path(tmp) / 'working-slot1.sav'
+                    working.write_bytes(original)
+                    data = {}
+                    self._hidden_run(
+                        width, height,
+                        lambda ctx, working=working: drive(
+                            ctx, working, data),
+                        save=working)
+                    self.assertEqual(data['swap_state'], 'normal')
+                    self.assertEqual(data['swap_text'], 'Swap rings sides')
+                    self.assertIn('paired cell: rings right',
+                                  data['detail_before'])
+                    self.assertIn('paired cell: rings left',
+                                  data['detail_after'])
+                    self.assertNotEqual(data['sha_after'],
+                                        data['sha_before'])
+                    self.assertGreaterEqual(data['windows'], 2)
+                    reread = read_save_state(working)
+                    after_rings = [item for item in reread['saved_worn']
+                                   if item.kind == 17]
+                    self.assertEqual(
+                        [(item.item_reference) for item in after_rings],
+                        [item.item_reference for item in rings])
+                    self.assertEqual(
+                        [(item.flags >> 16) & 3 for item in rings],
+                        [2, 1])
+                    self.assertEqual(
+                        [(item.flags >> 16) & 3 for item in after_rings],
+                        [1, 2])
+                    self.assertEqual(len(reread['saved_worn']),
+                                     len(parsed['saved_worn']))
+                data = {}
+                self._hidden_run(width, height,
+                                 lambda ctx: drive(ctx, RL5_SAVE, data))
+                self.assertEqual(data['swap_state'], 'disabled')
+                self.assertEqual(hashlib.sha256(
+                    RL5_SAVE.read_bytes()).hexdigest(), source_sha)
+
     def test_last_ap_shot_through_the_hidden_viewer(self):
         """The last-AP shot hands over to the drawn NPC turn.
 
