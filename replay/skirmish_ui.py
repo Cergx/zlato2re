@@ -384,7 +384,18 @@ class SkirmishUI:
         return None
 
     def _busy(self):
+        from combat_sim import battle_over
         reason = self.busy_reason()
+        sk = self.state.get('skirmish')
+        if reason is not None and sk is not None and battle_over(sk['state']):
+            # A held result after a defeat is not a turn that returns:
+            # name the side down and the automatic restore instead.
+            st = sk['state']
+            down = ' and '.join(a for a in ('hero', 'ilon')
+                                if not st['alive'].get(a)) or 'a participant'
+            self._show('Skirmish over: %s down - the result is held, then '
+                       'training restores; no order can run' % down)
+            return True
         if reason == 'hero attack in progress':
             self._show('Skirmish hero attack in progress: wait for the '
                        'presentation or turn Training off')

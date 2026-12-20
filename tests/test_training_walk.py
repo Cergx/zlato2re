@@ -1863,6 +1863,20 @@ class TrainingWalkTest(unittest.TestCase):
             runs[busy] = (self._final_model(ui), list(turn['events']))
         self.assertEqual(runs[True], runs[False])
 
+    def test_busy_message_during_the_defeat_hold_names_the_defeat(self):
+        # RED before r5: a click while the hero's death result was still held
+        # replaced the compact status with a promise that control would
+        # return to a dead hero.
+        import combat_sim
+        ui, sk = self._walk_and_end_turn()
+        self.assertTrue(ui.npc_turn_pending())
+        combat_sim.set_life(sk['state'], 'hero', 0)  # synthetic defeat
+        ui.move(*self._screen_of((69, 86)))
+        text = str(ui.label.text)
+        self.assertIn('hero down', text.casefold())
+        self.assertNotIn('wait for control', text)
+        self.assertNotIn('return to the hero', text)
+
     def test_training_mode_full_requires_rl5_play(self):
         import contextlib
         import io

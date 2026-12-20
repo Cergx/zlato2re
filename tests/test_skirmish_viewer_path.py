@@ -2626,6 +2626,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     training.invoke()
                     root.update()
                     self.assertTrue(ui.training())
+                    data['round_after_restore'] = ui.state['skirmish']['round']
                     view = widget_map_view(root, ui, ground)
                     xy = tuple(round(v) for v in view.world_to_widget(
                         (69 * 12 + 6, 86 * 9 + 4)))
@@ -2642,6 +2643,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         'cell': tuple(ui.movement.current_cell),
                         'round': ui.state['skirmish']['round'],
                         'ap': ui.movement.combat.ap}
+                    self.assertEqual(data['fresh']['round'],
+                                     data['round_after_restore'])
 
                 self._hidden_run(width, height, driver, flags)
                 self.assertEqual(len(restores), 1)
@@ -4709,6 +4712,16 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 (69 * 12 + 6, 86 * 9 + 4)))
             ctx['click'](ground, *xy)
             data['fresh_command'] = ui.state.get('walk_command') is not None
+            # the restarted battle's order completes, not merely starts
+            import time as _time2
+            stop = _time2.monotonic() + 120
+            while _time2.monotonic() < stop:
+                root.update()
+                if ui.state.get('walk_command') is None:
+                    break
+                _time2.sleep(0.002)
+            data['fresh_cell'] = tuple(ui.movement.current_cell)
+            data['fresh_round'] = ui.state['skirmish']['round']
 
         import skirmish_ui
         real_restore = skirmish_ui._restore_training_snapshot
@@ -4730,8 +4743,11 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         '--training-hero-reactions',
                         '--training-hero-attacks'))
                     # exactly one automatic restore, then a fresh order
+                    # that really completed
                     self.assertEqual(len(data.get('restores') or ()), 1)
                     self.assertTrue(data['fresh_command'])
+                    self.assertEqual(data['fresh_cell'], (69, 86))
+                    self.assertEqual(data['fresh_round'], 1)
                     with open(os.path.join(
                             out, 'hero-death-hold-%dx%d.json' % (
                                 width, height)), 'w',

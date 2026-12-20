@@ -1,0 +1,26 @@
+{
+  "title": "A refused input during the defeat hold names the defeat, not a returning turn",
+  "date": "2026-12-20",
+  "iteration": "Iteration2713",
+  "cycle": "RE-C597 r5/G6",
+  "base_commit": "41b359b2ec",
+  "prior": "evidence/rl5-victory-defeat-continuity-20261220.json and the preserved pre-r5 death-hold records runs/night-autonomy-20261220/death-hold-pre-r5/ (sha256 fb6cca4c... 1280x720, 40f4e0db... 1440x1040, equal to the review's pre-fix values)",
+  "reproduction": [
+    "python tests/test_training_walk.py TrainingWalkTest.test_busy_message_during_the_defeat_hold_names_the_defeat",
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_hero_death_holds_the_cast TrainingWearHiddenWindowTest.test_victory_restore_and_fresh_battle_at_both_sizes"
+  ],
+  "defect": {
+    "fact": "During the held death result a ground click replaced the compact status with 'Skirmish NPC turn in progress: wait for control to return to the hero' - a promise of a turn to a dead hero (the hint correctly said the battle was over).",
+    "confidence": "PROVEN by the red regression: the label was exactly that sentence while hero LIFE was 0."
+  },
+  "fix": {
+    "fact": "_busy names a finished battle first: when the skirmish is battle-over it shows 'Skirmish over: <side> down - the result is held, then training restores; no order can run' instead of the pending-turn instruction. The refusal stays (True), no order runs and the held result is kept.",
+    "not_a_size_branch": "the text depends only on the model state, never on the size, pointer or test strings"
+  },
+  "verification": {
+    "fresh_movement": "both hidden outcome tests now prove the restarted order completes (hero at (69,86)) and the fresh round is the restored round, not that a command merely started",
+    "suites": "see the iteration report"
+  },
+  "state_integrity": {"recorded_at_iteration": 2713},
+  "port_only": true
+}
