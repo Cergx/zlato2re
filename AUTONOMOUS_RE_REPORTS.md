@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C597","revision":4,"baseline_iteration":2704,"review_baseline":2711,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C597","revision":5,"baseline_iteration":2704,"review_baseline":2712,"N":2} -->
 
 # Active autonomous RE iteration reports
 
@@ -187,4 +187,60 @@ No native rule claimed; this is PORT_ONLY surface state.
 
 Next: decide the owner binding and the HUD rect for RL_5 in a later review
 boundary, or continue with another observed gap.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2712, "iteration_id": "Iteration2712", "cycle_id": "RE-C597", "started_utc": "2026-12-20T02:14:26.801883+00:00"} -->
+
+<!-- re-report {"iteration": 2712, "iteration_id": "Iteration2712", "cycle_id": "RE-C597", "outcome": "completed", "body_sha256": "6b0e8d3a1cbff5b1d5cd03b91fa47dc3947aee1a2b248781818b3ef1d4722594"} -->
+# Iteration 2712 - RE-C597 r4: victory and defeat at both sizes
+
+Intended: drive victory and defeat in the withdrawn Tk viewer at 1440x1040
+and 1280x720, keep the result and input state readable through the final
+reaction, count one automatic restore, then verify a fresh battle and order.
+
+Result: a new hidden test runs the full eight-shot victory route at both
+sizes and pins exactly one _restore_training_snapshot call, the kept
+Ilon-down readout and a fresh Training ON that accepts a real world order.
+The hero-death test now loops both sizes with the same checks (one restore,
+hero-down status, no promised shot, no action from hover or click) plus a
+fresh order. One old expectation was relaxed honestly: at 1440x1040 the
+re-aimed visible pixel can sit under the scaled HUD, so the hint shows the
+generic LMB line; the invariant pinned is that no Ilon shot is promised,
+the cursor is not crosshair and the click adds nothing.
+
+No product defect found; no product code changed.
+
+Verification: test_skirmish_viewer_path 66 OK. Evidence:
+evidence/rl5-victory-defeat-continuity-20261220.json.
+
+PORT_ONLY. Two starts remain before the hard maximum.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2713, "iteration_id": "Iteration2713", "cycle_id": "RE-C597", "started_utc": "2026-12-20T02:32:20.603016+00:00"} -->
+
+<!-- re-report {"iteration": 2713, "iteration_id": "Iteration2713", "cycle_id": "RE-C597", "outcome": "completed", "body_sha256": "32ca22c26b6a487f2d065e0599fb8d54e35f5fd6b458c44166d375f155521781"} -->
+# Iteration 2713 - RE-C597 r5: defeat feedback and completed fresh movement
+
+Intended: a refused input during the held defeat result must not promise a
+turn to a dead hero, and both outcomes must be verified through completed
+fresh movement.
+
+Result: RED reproduced - a ground click during the hold replaced the compact
+status with 'wait for control to return to the hero' while hero LIFE was 0
+(the hint already said the battle was over). Fixed at the shared presentation
+boundary: _busy names a finished battle first ('Skirmish over: hero down - the
+result is held, then training restores; no order can run'), keeps the refusal
+and the held result, and never branches on size, pointer or test strings. The
+victory and death hidden tests now prove the restarted order COMPLETES (hero
+at (69,86)) and the fresh round is the restored round.
+
+New executable port behavior: the defeat hold's feedback names the defeat.
+
+Verification: the red regression is green; test_skirmish_ui 18 OK,
+test_training_walk 94 OK, test_skirmish_viewer_path 66 OK. The pre-r5
+death-hold records are preserved with the review's hashes
+(runs/night-autonomy-20261220/death-hold-pre-r5/). Evidence:
+evidence/rl5-defeat-hold-feedback-20261220.json.
+
+PORT_ONLY. One start remains before the hard maximum.
 <!-- /re-report -->

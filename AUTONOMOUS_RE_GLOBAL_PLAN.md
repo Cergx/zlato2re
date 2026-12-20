@@ -1,4 +1,4 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2711
+# Autonomous RE global plan — 2026-12-20 · Iteration 2712
 
 **RE-C596 closed partial at ten starts.** [Final review](reviews/review-RE-C596.md).
 Timing agreement and layer conflicts do not recover a draw decision. Door
@@ -9,20 +9,21 @@ Viewer behavior. Keep the existing PORT_ONLY hero.
 
 ## Current strategy
 
-**RE-C597 r4/G6 — [RL_5 combat continuity](reviews/review-RE-C597-r4.md).**
-Baseline 2704, review baseline 2711, seven starts retained, N=3, hard close
-by 2714. The withdrawn Viewer supports the stepped last-AP exchange,
-next order and manual restart. `--training-mode full` selects the six flags;
-route preview is separate. Finish the same PORT_ONLY outcome: retain the
-executed result and input state in the compact bar, then verify victory
-and defeat through one automatic restore and a fresh playable battle.
-Manual OFF/ON does not establish that path. No native parity claim.
+**RE-C597 r5/G6 — [RL_5 combat continuity](reviews/review-RE-C597-r5.md).**
+Baseline 2704, review baseline 2712, eight starts retained, N=2, hard close
+by 2714. The withdrawn Viewer supports the stepped last-AP exchange;
+`--training-mode full` selects six flags, with route preview separate.
+Victory and defeat each restored once and admitted a new order at both
+sizes. A refused click during defeat still replaces the result with a
+promise of control. Preserve the result and correct input state together,
+then verify completed movement in the fresh battle. PORT_ONLY, not native
+parity or persistence.
 
 Default replenishes the offline playability queue from observed gaps. At a
-genuine transition consider post-combat inventory only with an admitted
-current owner and source-backed control. The RL_5 band alone provides
-neither an inventory hit nor a bound owner (2711). A training restore is
-not persistent progression. Review and reporting gates apply across cycles.
+genuine transition consider the saved backpack and worn records as a
+read-only RL_5 inspection route. Keep them distinct from a live current
+owner and from the seed-1 Kotar bootstrap. The drawn band alone supplies
+neither a hit nor an owner (2711). Review and reporting gates apply across cycles.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,

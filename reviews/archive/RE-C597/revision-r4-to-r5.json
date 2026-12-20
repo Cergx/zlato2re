@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C597",
+  "superseded_revision": 4,
+  "successor_revision": 5,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2704,
+  "review_baseline": 2712,
+  "review_budget": 2,
+  "next_iteration": 2713,
+  "review_by_iteration": 2714,
+  "preserved_iterations": [
+    2705,
+    2706,
+    2707,
+    2708,
+    2709,
+    2710,
+    2711,
+    2712
+  ],
+  "counted_iterations": 8,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2705": "completed",
+    "2706": "completed",
+    "2707": "completed",
+    "2708": "completed",
+    "2709": "completed",
+    "2710": "completed",
+    "2711": "research-only",
+    "2712": "completed"
+  },
+  "review_path": "reviews/review-RE-C597-r5.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "pre_revision_path": "reviews/transitions/RE-C597-r4-to-r5.pre-revision-ready.json",
+  "pre_revision_sha256": "fe91ab5d1e4d5947d5a72deaabbd570fd2b57419d6e7c5c1262de4231e543cb9",
+  "status": "superseded",
+  "superseded_review_baseline": 2711,
+  "superseded_review_budget": 3,
+  "iteration_range": [
+    2705,
+    2712
+  ],
+  "cycle_started_iteration_ids": [
+    2705,
+    2706,
+    2707,
+    2708,
+    2709,
+    2710,
+    2711,
+    2712
+  ],
+  "final_interval_iteration_ids": [
+    2712
+  ],
+  "remaining_ceiling_starts": 2,
+  "canonical_reports": [
+    {
+      "iteration": 2705,
+      "iteration_id": "Iteration2705",
+      "cycle_id": "RE-C597",
+      "outcome": "completed",
+      "body_sha256": "7c84167d633cf686c2c653565979a18b4be005524a53eb08e69f1e554c86c9e1"
+    },
+    {
+      "iteration": 2706,
+      "iteration_id": "Iteration2706",
+      "cycle_id": "RE-C597",
+      "outcome": "completed",
+      "body_sha256": "e04bcb95cc5235b9c6e241dd33af6ae7c7595fe3c520b084a24894aa1c069915"
+    },
+    {
+      "iteration": 2707,
+      "iteration_id": "Iteration2707",
+      "cycle_id": "RE-C597",
+      "outcome": "completed",
+      "body_sha256": "0d4d1cb5660996663634abb866d5b68c7143ba54c1e25825169d649c659e4538"
+    },
+    {
+      "iteration": 2708,
+      "iteration_id": "Iteration2708",
+      "cycle_id": "RE-C597",
+      "outcome": "completed",
+      "body_sha256": "0e77c643f465651082eada220288a8edf8419fb9acb0fc3c395d90ebe0a7ec49"
+    },
+    {
+      "iteration": 2709,
+      "iteration_id": "Iteration2709",
+      "cycle_id": "RE-C597",
+      "outcome": "completed",
+      "body_sha256": "7cd3059bdc5884e7dbe67cced32adeb317cc7540eb6cc00a06d86f6a0bf37037"
+    },
+    {
+      "iteration": 2710,
+      "iteration_id": "Iteration2710",
+      "cycle_id": "RE-C597",
+      "outcome": "completed",
+      "body_sha256": "4b3642f3a74be144c63f43e892739f1ddb2b8fdb37368e229f984b272b8e210a"
+    },
+    {
+      "iteration": 2711,
+      "iteration_id": "Iteration2711",
+      "cycle_id": "RE-C597",
+      "outcome": "research-only",
+      "body_sha256": "59653f53da05a6ed3eb7d4689fd8dc1edf95c93249f598c677fa0d5935c01f02"
+    },
+    {
+      "iteration": 2712,
+      "iteration_id": "Iteration2712",
+      "cycle_id": "RE-C597",
+      "outcome": "completed",
+      "body_sha256": "6b0e8d3a1cbff5b1d5cd03b91fa47dc3947aee1a2b248781818b3ef1d4722594"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C597/task-plan-r4.md",
+      "sha256": "385b8d86bd6dd3ec6b68ebc939afcdbb29bbcb05b46278e56bcaaa4781352039"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C597/iteration-reports-r4-to-r5.md",
+      "sha256": "5c20da28ddc0adf1dc9435f15bfb2f19788a87bd24e3408f781485aa87c55860"
+    }
+  },
+  "outcome": "One automatic restore and a new order admitted on each route at both sizes. Busy input replaces Hero DOWN with a promise of control during defeat. Finish compact feedback and check the new battle through completed movement within the existing ceiling. No cycle close."
+}

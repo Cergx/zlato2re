@@ -1,23 +1,27 @@
-<!-- re-plan {"cycle_id":"RE-C597","revision":4,"status":"active","type":"offline PORT_ONLY combat presentation and control continuity","global_milestone":"G6","baseline_iteration":2704,"review_baseline":2711,"N":3,"latest_review":"reviews/review-RE-C597-r4.md","cycle_hard_max":10,"next_iteration":2712,"review_by_iteration":2714,"operator_loop_command_required":true,"night_window_hours":9,"started_utc":"2026-12-20T00:24:17Z","deadline_utc":"2026-12-20T09:24:17Z","session_path":"runs/night-autonomy-20261220/session.json","authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
-# RE-C597 r4/G6 — RL_5: see the result and play again
+<!-- re-plan {"cycle_id":"RE-C597","revision":5,"status":"active","type":"offline PORT_ONLY combat presentation and control continuity","global_milestone":"G6","baseline_iteration":2704,"review_baseline":2712,"N":2,"latest_review":"reviews/review-RE-C597-r5.md","cycle_hard_max":10,"next_iteration":2713,"review_by_iteration":2714,"operator_loop_command_required":true,"night_window_hours":9,"started_utc":"2026-12-20T00:24:17Z","deadline_utc":"2026-12-20T09:24:17Z","session_path":"runs/night-autonomy-20261220/session.json","authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
+# RE-C597 r5/G6 — RL_5: keep the combat result readable through refused input
 
 **Same outcome, final interval.** From a real shot, tell who acted, what
 happened and whether to wait, act or restart without hover or scrolling.
 On victory or defeat, see the last reaction before the pre-training state
 returns exactly once. Start another battle and execute an order in that
 same Viewer. This is PORT_ONLY, not native parity or persistent progression.
-[Latest review](reviews/review-RE-C597-r4.md) accepts the nonterminal
-handback, not the whole [r3 contract](reviews/archive/RE-C597/task-plan-r3.md).
+[Latest review](reviews/review-RE-C597-r5.md) accepts one automatic restore
+and fresh command admission on both routes, **not** uninterrupted feedback.
+The [r4 acceptance criteria](reviews/archive/RE-C597/task-plan-r4.md) stand.
+Reuse existing evidence for unchanged behavior; do not repeat broad setup.
 
 ## Dependent work and reuse
 
-1. Start at **1440×1040** in `tests/test_skirmish_viewer_path.py`. Reuse
-   `_victory_route` (three, three, two attacks with End turns between)
-   and `test_hero_death_holds_the_cast` (walk and three End turns).
-   Carry each through natural finish and restart, not manual cancellation.
-   Reuse the same driver at 1280×720. Record AP immediately before the
-   lethal shot. If not 12, try a changed legal sequence for that intersection;
-   report it unverified if unavailable. Never seed AP, LIFE, rolls or outcomes.
+1. Preserve both reviewed `hero-death-hold-*.json` files under a distinct
+   `runs/night-autonomy-20261220/` path before the writer runs again. In
+   `tests/test_skirmish_viewer_path.py:test_hero_death_holds_the_cast`
+   (walk and three End turns), observe the compact label **before and after**
+   each click and through the next tick at +10, +400 and +790 ms. Show the
+   pre-fix failure on the real label, not `npc_attack_line` or the hint.
+   At LIFE 0 the player must see who went down and that play is ending,
+   never a promise of another turn. Separate an actual refused command
+   from an intercepted HUD pixel. Exercise Attack and End turn too.
 2. Follow `replay/input_play.py` bindings and `movement_tick` through
    `SkirmishUI` shot and NPC ticks, `finish`, `_end_training` and
    `_restore_training_snapshot`. Compare the installed image and compact
@@ -25,8 +29,12 @@ handback, not the whole [r3 contract](reviews/archive/RE-C597/task-plan-r3.md).
    guards. Keep result and input availability readable together even on a
    busy attempt. Distinguish queued reply, executing actor and handback;
    preserve details and refusals. Repair the shared publication point, not
-   individual buttons. No extra roll, spend, replay, journal entry or turn
-   loop. Preserve `_cycle_turns_steps`, the clock and synchronous API.
+   individual buttons. Trace `_attack_stage_line`, `_busy`, `_show` and
+   the hero presentation, including its initial publication. Keep the
+   result and refusal together during the hold; clear them at the actual
+   change of phase. Do not mask an actionable refusal outside a hold.
+   No extra roll, spend, replay, journal entry or turn loop. Preserve
+   `_cycle_turns_steps`, the clock and synchronous API.
 3. Count actual restores passively at the consumed callable, with the
    captured snapshot and before/after state. Check Ilon's death through
    1020–1360 ms and the hero's 800 ms lethal result hold against installed
@@ -36,6 +44,12 @@ handback, not the whole [r3 contract](reviews/archive/RE-C597/task-plan-r3.md).
    On ON reacquire `ui.state['skirmish']`; never use the prior `sk` for the
    restart record. Show fresh round, pools, ammo and positions, then join
    one completed legal order and its debit to that new battle and display.
+   Extend defeat beyond `fresh_command`; assert the new round on both
+   paths. Reuse `_victory_route` (three, three, two attacks with End turns
+   between); check the held result under input, not just OFF. Record AP
+   immediately before the lethal shot. If not 12, try a changed legal sequence
+   for that intersection; report it unverified if unavailable. Never seed
+   AP, LIFE, rolls or outcomes.
 
 ## Observable consumer acceptance
 
@@ -73,9 +87,9 @@ Tcl bindings, real widget commands and the scheduler, not controller calls.
 
 ## Budget, queue and boundaries
 
-Cycle baseline **2704**, review baseline **2711**. Retain all seven starts
-and reports 2705–2711, including research-only 2711. **N=3** maximum,
-2712–2714. At ten unique starts including failures and interruptions,
+Cycle baseline **2704**, review baseline **2712**. Retain all eight starts
+and reports 2705–2712, including research-only 2711. **N=2** maximum,
+2713–2714. At ten unique starts including failures and interruptions,
 close honestly even if partial; no further extension. No inventory gate
 change here. Consider owner-bound inventory at genuine closure only.
 Not a quota. After verified revision and live gates, begin before substantive

@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C597",
+  "superseded_revision": 4,
+  "successor_revision": 5,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2704,
+  "review_baseline": 2712,
+  "review_budget": 2,
+  "next_iteration": 2713,
+  "review_by_iteration": 2714,
+  "preserved_iterations": [
+    2705,
+    2706,
+    2707,
+    2708,
+    2709,
+    2710,
+    2711,
+    2712
+  ],
+  "counted_iterations": 8,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2705": "completed",
+    "2706": "completed",
+    "2707": "completed",
+    "2708": "completed",
+    "2709": "completed",
+    "2710": "completed",
+    "2711": "research-only",
+    "2712": "completed"
+  },
+  "review_path": "reviews/review-RE-C597-r5.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "pre_revision_path": "reviews/transitions/RE-C597-r4-to-r5.pre-revision-ready.json",
+  "pre_revision_sha256": "fe91ab5d1e4d5947d5a72deaabbd570fd2b57419d6e7c5c1262de4231e543cb9",
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C597-r4-to-r5",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "next_cycle": "RE-C597",
+  "disposition_path": "reviews/archive/RE-C597/revision-r4-to-r5.json",
+  "next_plan_sha256": "e56848dae987a3b957cee09e6e12272a6b4e549013976fb387c3516e66e6bf31",
+  "reports_sha256": "a4cb7f363d90d3aa33026a704d6aa1d369ca30d48f2ec99425cf698baa480fe2",
+  "global_plan_sha256": "14c2b2cb5f7741bd424fba33dcf63b3f455e1879054d59b8ac59bc099bf58374",
+  "user_actions_sha256": "33a1f7966ec28c5515d62848bf8d1137e7b990d0b6547dd0a2d6381fa87f0e33",
+  "review_sha256": "b12331f0ca55bbb4ce7223515d9096b6500ddc3a212d5f5f05e57172c7c2ee9b",
+  "disposition_sha256": "fa045da4aa8848da34ed69839bac0bbfe2f3dc152a98ff714f627b1678596ae6",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C597/task-plan-r4.md",
+      "sha256": "385b8d86bd6dd3ec6b68ebc939afcdbb29bbcb05b46278e56bcaaa4781352039"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C597/iteration-reports-r4-to-r5.md",
+      "sha256": "5c20da28ddc0adf1dc9435f15bfb2f19788a87bd24e3408f781485aa87c55860"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C597/revision-r4-to-r5.json",
+      "sha256": "fa045da4aa8848da34ed69839bac0bbfe2f3dc152a98ff714f627b1678596ae6"
+    }
+  ],
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_alignment": "- Current NEXT: RE-C597 r5/G6, offline PORT_ONLY RL_5 combat continuity (reviews/review-RE-C597-r5.md). Baseline 2704, review baseline 2712, eight starts retained (2705–2712, 2711 research-only), N=2, hard close by 2714. After verified revision and live gates begin 2713: preserve the two reviewed death-hold JSONs before rerunning; fix busy input overwriting Hero DOWN with a promise of control. Check held labels, one restore and completed fresh movement on both outcomes at both sizes in withdrawn Tk. Read runs/night-autonomy-20261220/session.json each continuation; fixed 2026-12-20 00:24:17Z–09:24:17Z including closeout, never extend. No game, DXWnd, visible windows, desktop input/capture, legacy access or push."
+}
