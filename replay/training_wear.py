@@ -184,16 +184,23 @@ class StaticFrame(object):
 
 
 def admissible_orders(kinds):
-    """Orders satisfying the documented constraints; no SEQ sorting."""
+    """Orders satisfying the documented constraints; no SEQ sorting.
+
+    A constraint applies only when both of its ends are present: a set
+    without the armor or the weapon layer is not an error, and the base
+    stays below every layer whenever it is part of the set.
+    """
     kinds = tuple(sorted(kinds))
     orders = []
     for order in itertools.permutations(kinds):
         rank = {kind: index for index, kind in enumerate(order)}
-        if rank.get('base') != 0:
+        if 'base' in rank and rank['base'] != 0:
             continue
-        if rank['armor'] > rank['elbarms']:
+        if 'armor' in rank and 'elbarms' in rank \
+                and rank['armor'] > rank['elbarms']:
             continue
-        if rank['armor'] > rank['weapon']:
+        if 'armor' in rank and 'weapon' in rank \
+                and rank['armor'] > rank['weapon']:
             continue
         orders.append(order)
     return orders

@@ -5997,18 +5997,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Show inventory preview (PORT_ONLY)')
         refresh()
 
-    # The first interactive equipment try-on (PORT_ONLY preview). The trial
-    # set is TryOnSession's own copies; the loaded save snapshot stays
-    # READ_ONLY and nothing here touches the skirmish or the map.
-    from training_tryon import TryOnError, TryOnSession, stance_poses
+    # The interactive equipment try-on (PORT_ONLY preview) for the three
+    # supported slots. The trial set is TryOnSession's own records; the
+    # loaded save snapshot stays READ_ONLY and nothing here touches the
+    # skirmish or the map.
+    from training_tryon import (SLOT_ORDER, TryOnError, TryOnPoses,
+                                TryOnSession, trial_entries)
     from training_wear import wear_pak, worn_layer_set
     from item_labels import load_item_labels
     from wear_slots import load_wear_slots
     from wear_resource import resource_directories
     try_on_state = {'window': None, 'session': None, 'generation': 0,
                     'image': None, 'label': None, 'status': None,
-                    'head': None, 'backpack': None, 'labels': None,
-                    'buttons': {}}
+                    'slots': {}, 'backpack': None, 'labels': None,
+                    'poses': None, 'full_entries': None}
 
     def close_try_on(reason=None):
         box = try_on_state
@@ -6020,8 +6022,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             except tkinter.TclError:
                 pass
         box.update({'window': None, 'session': None, 'image': None,
-                    'label': None, 'status': None, 'head': None,
-                    'backpack': None, 'labels': None, 'buttons': {}})
+                    'label': None, 'status': None, 'slots': {},
+                    'backpack': None, 'labels': None, 'poses': None,
+                    'full_entries': None})
         box['generation'] += 1
         return reason
 
@@ -6050,16 +6053,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         session = box.get('session')
         if session is None or box.get('window') is None:
             return
+        active = session.active()
         try:
             entries, wear = try_on_layers()
-            frames, _rect, orders = stance_poses(wear, entries)
-            from training_wear import POSE_CELL
-            pose = frames[POSE_CELL[1]]
+            expected = trial_entries(box['full_entries'], active)
+            if entries != expected:
+                raise TryOnError('the worn layer join differs from the trial '
+                                 'subset', worn=list(entries),
+                                 subset=list(expected))
+            entry = box['poses'].get(active)
         except Exception as exc:
             box['status'].configure(
-                text='Try-on refused: %s; the previous pose is kept.' % exc)
+                text='Try-on refused: %s; the previous pose and lists are '
+                     'kept, the action can be retried.' % exc)
             return
-        from PIL import ImageTk
+        from PIL import Image, ImageTk
+        pose = entry['pose']
         zoom = 3
         photo = ImageTk.PhotoImage(
             pose.resize((pose.width * zoom, pose.height * zoom),
@@ -6070,19 +6079,40 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window = box['window']
         window.try_on_image = photo
         window.try_on_pose = pose
-        window.try_on_orders = orders
+        window.try_on_original = entry['original']
+        window.try_on_diff = entry['diff']
         window.try_on_session = session
-        head = session.head_slot()
-        if head is None:
-            box['head'].configure(text='Head slot: empty in the try-on set')
-        else:
-            index, record, resolved = head
-            box['head'].configure(
-                text='Head slot: %s %s (%s) - worn record %d, uid %d, x%d'
-                % (resolved.get('group'), resolved.get('tech'),
-                   resolved.get('lit'), index, record.item_reference,
-                   record.amount))
+        window.try_on_timings = box['poses'].timings
         labels = box['labels'] or {}
+        for slot in SLOT_ORDER:
+            row = box['slots'][slot]
+            worn_row = session.slot_row(slot)
+            move = session.taken(slot)
+            if worn_row is not None:
+                index, record, resolved = worn_row
+                row['label'].configure(
+                    text='%s (%s): %s %s - "%s" | worn record %d, uid %d, x%d'
+                    % (slot.capitalize(), resolved.get('kind'),
+                       resolved.get('group'), resolved.get('tech'),
+                       resolved.get('lit') or '?', index,
+                       record.item_reference, record.amount))
+                row['button'].configure(text='Remove %s item' % slot,
+                                        state='normal')
+            elif move is not None:
+                record = move['record']
+                label = labels.get(record.item_reference) or {}
+                row['label'].configure(
+                    text='%s: "%s" is in the trial backpack | origin worn '
+                         'record %d, uid %d'
+                    % (slot.capitalize(), label.get('lit') or '?',
+                       move['origin'], record.item_reference))
+                row['button'].configure(
+                    text='Put the same %s item back' % slot, state='normal')
+            else:
+                row['label'].configure(
+                    text='%s: no unique worn record in this slot' % slot)
+                row['button'].configure(text='Remove %s item' % slot,
+                                        state='disabled')
         box['backpack'].delete(0, 'end')
         for index, record in enumerate(session.backpack):
             label = labels.get(record.item_reference) or {}
@@ -6091,41 +6121,51 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 % (index, label.get('lit') or '?', record.item_reference,
                    record.kind, record.amount, record.condition,
                    record.flags))
-        taken = session.taken is not None
-        box['buttons']['take'].configure(
-            state='disabled' if taken else 'normal')
-        for name in ('back', 'reset'):
-            box['buttons'][name].configure(
-                state='normal' if taken else 'disabled')
+        box['buttons']['reset'].configure(
+            state='normal' if active else 'disabled')
+        diff = entry['diff']
         box['status'].configure(
-            text='PORT_ONLY try-on: %d worn, %d in the trial backpack; the '
-                 'save snapshot, combat and the map appearance are not '
-                 'changed. %d admissible layer order(s).'
-                 % (len(session.worn), len(session.backpack), len(orders)))
+            text='PORT_ONLY try-on: %d worn, %d in the trial backpack; '
+                 'removed %s. %d admissible layer order(s), %d changed '
+                 'pixel(s). This trial set does not affect combat, the '
+                 'save, stats or the map.'
+                 % (len(session.worn), len(session.backpack),
+                    ', '.join(active) or 'nothing',
+                    len(diff['orders_trial']), diff['changed_pixels']))
 
-    def try_on_take():
+    def try_on_take(slot):
         session = try_on_state.get('session')
         try:
             if session is None:
                 raise TryOnError('no open try-on session')
-            session.take('head')
+            session.take(slot)
         except TryOnError as exc:
             try_on_state['status'].configure(
                 text='Try-on refused: %s (%s)' % (exc.reason, exc.detail))
             return
         try_on_refresh()
 
-    def try_on_put_back():
+    def try_on_put_back(slot):
         session = try_on_state.get('session')
         try:
             if session is None:
                 raise TryOnError('no open try-on session')
-            session.put_back()
+            session.put_back(slot)
         except TryOnError as exc:
             try_on_state['status'].configure(
                 text='Try-on refused: %s (%s)' % (exc.reason, exc.detail))
             return
         try_on_refresh()
+
+    def try_on_toggle(slot):
+        """The slot button's action: remove when worn, return when taken."""
+        session = try_on_state.get('session')
+        if session is None:
+            return
+        if session.taken(slot) is None:
+            try_on_take(slot)
+        else:
+            try_on_put_back(slot)
 
     def try_on_reset():
         session = try_on_state.get('session')
@@ -6156,14 +6196,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         close_try_on('reopened')
         labels = load_item_labels()
         wear = wear_pak()
+        slots_table = load_wear_slots()
+        directories = resource_directories(wear)
         session = TryOnSession(worn, wallet.items, labels=labels,
-                               slots=load_wear_slots(),
-                               directories=resource_directories(wear))
+                               slots=slots_table, directories=directories)
+        full_entries = worn_layer_set(worn, labels, slots_table,
+                                      directories)
         generation = try_on_state['generation']
-        try_on_state.update({'session': session, 'labels': labels})
+        try_on_state.update({'session': session, 'labels': labels,
+                             'full_entries': full_entries,
+                             'poses': TryOnPoses(wear, full_entries)})
         window = tkinter.Toplevel(root)
         window.title('Equipment try-on (PORT_ONLY)')
-        window.geometry('760x660')
+        window.geometry('800x680')
         tkinter.Label(
             window, justify='left', wraplength=740,
             text='PORT_ONLY try-on preview: the trial set is local to this '
@@ -6178,9 +6223,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         label.pack()
         right = tkinter.Frame(body)
         right.pack(side='left', fill='both', expand=True, padx=(8, 0))
-        head = tkinter.Label(right, justify='left', wraplength=380,
-                             anchor='w')
-        head.pack(fill='x')
+        # The guarded callables are kept on the window so a late call can be
+        # made after the session was closed or replaced.
+        callbacks = {slot: try_on_guarded(
+            generation, lambda chosen=slot: try_on_toggle(chosen))
+            for slot in SLOT_ORDER}
+        callbacks['reset'] = try_on_guarded(generation, try_on_reset)
+        slot_rows = {}
+        for slot in SLOT_ORDER:
+            row_frame = tkinter.Frame(right)
+            row_frame.pack(fill='x', pady=1)
+            slot_label = tkinter.Label(row_frame, justify='left',
+                                       wraplength=300, anchor='w')
+            slot_label.pack(side='left', fill='x', expand=True)
+            slot_button = tkinter.Button(
+                row_frame, text='Remove %s item' % slot, width=24,
+                command=callbacks[slot])
+            slot_button.pack(side='right')
+            slot_rows[slot] = {'label': slot_label, 'button': slot_button}
         tkinter.Label(right, text='Try-on backpack (local copy)',
                       anchor='w').pack(fill='x')
         list_frame = tkinter.Frame(right)
@@ -6193,29 +6253,26 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         scroll.configure(command=backpack.yview)
         buttons = tkinter.Frame(right)
         buttons.pack(fill='x', pady=4)
-        take_button = tkinter.Button(
-            buttons, text='Remove the diadem (try-on)',
-            command=try_on_guarded(generation, try_on_take))
-        back_button = tkinter.Button(
-            buttons, text='Put the same diadem back',
-            command=try_on_guarded(generation, try_on_put_back))
         reset_button = tkinter.Button(
-            buttons, text='Reset try-on',
-            command=try_on_guarded(generation, try_on_reset))
-        take_button.pack(side='left')
-        back_button.pack(side='left')
+            buttons, text='Reset try-on', command=callbacks['reset'])
         reset_button.pack(side='left')
-        status = tkinter.Label(window, justify='left', wraplength=740,
+        close_button = tkinter.Button(
+            buttons, text='Close try-on',
+            command=lambda: close_try_on('window closed'))
+        close_button.pack(side='left', padx=(8, 0))
+        status = tkinter.Label(window, justify='left', wraplength=780,
                                anchor='w')
         status.pack(fill='x', padx=8, pady=4)
-        tkinter.Button(window, text='Close try-on',
-                       command=lambda: close_try_on('window closed')).pack(
-                           pady=4)
-        try_on_state.update({'window': window, 'label': label, 'head': head,
+        try_on_state.update({'window': window, 'label': label,
                              'backpack': backpack, 'status': status,
-                             'buttons': {'take': take_button,
-                                         'back': back_button,
-                                         'reset': reset_button}})
+                             'slots': slot_rows,
+                             'buttons': {'reset': reset_button}})
+        window.try_on_buttons = dict(
+            {'reset': reset_button, 'close': close_button},
+            **{slot: row['button'] for slot, row in slot_rows.items()})
+        window.try_on_status = status
+        window.try_on_backpack = backpack
+        window.try_on_callbacks = callbacks
         window.protocol('WM_DELETE_WINDOW',
                         lambda: close_try_on('window closed'))
         try_on_refresh()
