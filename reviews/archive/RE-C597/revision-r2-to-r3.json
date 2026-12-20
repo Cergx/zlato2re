@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C597",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2704,
+  "review_baseline": 2709,
+  "review_budget": 5,
+  "next_iteration": 2710,
+  "review_by_iteration": 2714,
+  "preserved_iterations": [
+    2705,
+    2706,
+    2707,
+    2708,
+    2709
+  ],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2705": "completed",
+    "2706": "completed",
+    "2707": "completed",
+    "2708": "completed",
+    "2709": "completed"
+  },
+  "review_path": "reviews/review-RE-C597-r3.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "pre_revision_path": "reviews/transitions/RE-C597-r2-to-r3.pre-revision-ready.json",
+  "pre_revision_sha256": "d7b986fde2b76c632f45befaf8736a31d49daf2e07c580bd172da6ccfca3df86",
+  "status": "superseded",
+  "superseded_review_baseline": 2704,
+  "superseded_review_budget": 5,
+  "iteration_range": [
+    2705,
+    2709
+  ],
+  "cycle_started_iteration_ids": [
+    2705,
+    2706,
+    2707,
+    2708,
+    2709
+  ],
+  "final_interval_iteration_ids": [
+    2705,
+    2706,
+    2707,
+    2708,
+    2709
+  ],
+  "remaining_ceiling_starts": 5,
+  "canonical_reports": [
+    {
+      "iteration": 2705,
+      "iteration_id": "Iteration2705",
+      "cycle_id": "RE-C597",
+      "outcome": "completed",
+      "body_sha256": "7c84167d633cf686c2c653565979a18b4be005524a53eb08e69f1e554c86c9e1"
+    },
+    {
+      "iteration": 2706,
+      "iteration_id": "Iteration2706",
+      "cycle_id": "RE-C597",
+      "outcome": "completed",
+      "body_sha256": "e04bcb95cc5235b9c6e241dd33af6ae7c7595fe3c520b084a24894aa1c069915"
+    },
+    {
+      "iteration": 2707,
+      "iteration_id": "Iteration2707",
+      "cycle_id": "RE-C597",
+      "outcome": "completed",
+      "body_sha256": "0d4d1cb5660996663634abb866d5b68c7143ba54c1e25825169d649c659e4538"
+    },
+    {
+      "iteration": 2708,
+      "iteration_id": "Iteration2708",
+      "cycle_id": "RE-C597",
+      "outcome": "completed",
+      "body_sha256": "0e77c643f465651082eada220288a8edf8419fb9acb0fc3c395d90ebe0a7ec49"
+    },
+    {
+      "iteration": 2709,
+      "iteration_id": "Iteration2709",
+      "cycle_id": "RE-C597",
+      "outcome": "completed",
+      "body_sha256": "7cd3059bdc5884e7dbe67cced32adeb317cc7540eb6cc00a06d86f6a0bf37037"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C597/task-plan-r2.md",
+      "sha256": "504051f82f3b7832b6cad51797fb03c34c13182c80e21e0b4b87e44e7419de13"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C597/iteration-reports-r2-to-r3.md",
+      "sha256": "11ffccf5b05418f16ab21e0e1dcb0d104bd174f531384eb401bc2ce323cc2b81"
+    }
+  },
+  "outcome": "r2 interval spent. The last-AP shot, stepped reply and next command execute; compact result, action availability and terminal-to-restart acceptance remain open in the same PORT_ONLY outcome."
+}

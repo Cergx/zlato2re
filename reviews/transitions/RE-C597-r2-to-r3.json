@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C597",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2704,
+  "review_baseline": 2709,
+  "review_budget": 5,
+  "next_iteration": 2710,
+  "review_by_iteration": 2714,
+  "preserved_iterations": [
+    2705,
+    2706,
+    2707,
+    2708,
+    2709
+  ],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2705": "completed",
+    "2706": "completed",
+    "2707": "completed",
+    "2708": "completed",
+    "2709": "completed"
+  },
+  "review_path": "reviews/review-RE-C597-r3.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "pre_revision_path": "reviews/transitions/RE-C597-r2-to-r3.pre-revision-ready.json",
+  "pre_revision_sha256": "d7b986fde2b76c632f45befaf8736a31d49daf2e07c580bd172da6ccfca3df86",
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C597-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "next_cycle": "RE-C597",
+  "review_sha256": "36201365a7c8dab2cf92c3fa79c3da879a939f5a52d2032da7155eefb5821512",
+  "disposition_path": "reviews/archive/RE-C597/revision-r2-to-r3.json",
+  "disposition_sha256": "db0ad8a3efc3ca30562b3707f894bce5ec23c0a4e1cb30f6709e38624343728b",
+  "next_plan_sha256": "5286d14479a21f7fc131f55e89d785f027d9179bcbae93a3c70ea2d86578d22c",
+  "global_plan_sha256": "2a8e06794ee4f42ff7080062c28dac6bab6ca6b2a193356a52b1473a074f2214",
+  "user_actions_sha256": "2d2ad4b154f93f6ffcfd2a2ea8dfe46edb978afb7437c27bb596d3479de9b402",
+  "reports_sha256": "93c21648d015511cdd85483154678963269edad924bca7376f25bc9053fc4124",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C597/task-plan-r2.md",
+      "sha256": "504051f82f3b7832b6cad51797fb03c34c13182c80e21e0b4b87e44e7419de13"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C597/iteration-reports-r2-to-r3.md",
+      "sha256": "11ffccf5b05418f16ab21e0e1dcb0d104bd174f531384eb401bc2ce323cc2b81"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C597/revision-r2-to-r3.json",
+      "sha256": "db0ad8a3efc3ca30562b3707f894bce5ec23c0a4e1cb30f6709e38624343728b"
+    }
+  ],
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_alignment": "- Current NEXT: RE-C597 r3/G6, offline PORT_ONLY RL_5 training continuity (reviews/review-RE-C597-r3.md). Baseline 2704, review baseline 2709, five starts retained (2705–2709), N=5, hard close by 2714. After verified revision and live gates, begin 2710: compare undisturbed and busy last-AP shots in withdrawn Tk at 1280×720 and 1440×1040; keep the executed result, acting side and next legal action readable through handback. Replenish from observed gaps through victory/defeat, one restore and usable restart. Read runs/night-autonomy-20261220/session.json each continuation; fixed 2026-12-20 00:24:17Z–09:24:17Z including closeout, never extend. No game, DXWnd, visible windows, desktop input/capture, legacy access or push."
+}

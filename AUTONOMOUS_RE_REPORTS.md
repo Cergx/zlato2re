@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C597","revision":2,"baseline_iteration":2704,"review_baseline":2704,"N":5} -->
+<!-- re-reports {"cycle_id":"RE-C597","revision":3,"baseline_iteration":2704,"review_baseline":2709,"N":5} -->
 
 # Active autonomous RE iteration reports
 
@@ -32,4 +32,110 @@ test_skirmish_viewer_path 64, validator 0 failures.
 
 PORT_ONLY; no native rule claimed. Next: victory/defeat continuity and a stale
 tick after Training off mid-presentation.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2706, "iteration_id": "Iteration2706", "cycle_id": "RE-C597", "started_utc": "2026-12-20T01:07:36.525112+00:00"} -->
+
+<!-- re-report {"iteration": 2706, "iteration_id": "Iteration2706", "cycle_id": "RE-C597", "outcome": "completed", "body_sha256": "e04bcb95cc5235b9c6e241dd33af6ae7c7595fe3c520b084a24894aa1c069915"} -->
+# Iteration 2706 - RE-C597 r2: the shot handover is session-bound
+
+Intended: a late presentation tick after Training off/on must not finish an
+old shot's handover in a new session, and the last-AP victory path must stay
+intact.
+
+Result: RED reproduced - _end_training restored the snapshot but kept the
+hero_attack record carrying the pending handover, so a tick of the old record
+after a new ON started an npc turn. Fixed: _end_training clears the record
+(the presentation belongs to the session), matching discard. The existing
+victory tests (lethal shot shown before exactly one restore, victory clock,
+hidden victory) pass unchanged, so the lethal last-AP shot keeps the victory
+path (battle_over means no handover).
+
+New executable port behavior: none beyond the corrected stale-tick behaviour.
+
+Verification: the red regression is green after the fix; test_training_walk 90
+OK and test_skirmish_ui 18 OK on this state. Evidence:
+evidence/rl5-shot-handover-session-bound-20261220.json.
+
+PORT_ONLY. Next: the one-command full training mode (CLI shorthand preserving
+every existing flag).
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2707, "iteration_id": "Iteration2707", "cycle_id": "RE-C597", "started_utc": "2026-12-20T01:12:27.886289+00:00"} -->
+
+<!-- re-report {"iteration": 2707, "iteration_id": "Iteration2707", "cycle_id": "RE-C597", "outcome": "completed", "body_sha256": "0d4d1cb5660996663634abb866d5b68c7143ba54c1e25825169d649c659e4538"} -->
+# Iteration 2707 - RE-C597 r2: one-command full training mode
+
+Intended: the operator's long verified flag chain becomes one optional
+shorthand while every existing flag and the old CLI keep their meaning.
+
+Result: --training-mode {off,full} (default off) expands to --training-wear,
+--training-walk, --training-npc-walk, --training-npc-attacks,
+--training-hero-reactions and --training-hero-attacks before the existing
+dependency checks; --training-route-preview stays separate. Outside
+--play rl_5 it refuses with a named error instead of the expanded flag names.
+
+New executable port behavior: the full training viewer starts from
+`python -m replay.input_play --play rl_5 --training-mode full` (plus the
+save/fixture options) with the same staged NPC turn as the explicit chain.
+
+Verification: a hidden Tk run at 1280x720 with only the shorthand turns
+Training on, draws the wear presentation, walks one order and steps the End
+turn to round 2; the negative parser case exits 2 with the named message.
+test_training_walk 91 OK, test_skirmish_viewer_path 65 OK, validator 0
+failures. Evidence: evidence/rl5-training-mode-preset-20261220.json.
+
+PORT_ONLY configuration; no combat rule changed. Next: turn-queue readability
+at the handover boundaries.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2708, "iteration_id": "Iteration2708", "cycle_id": "RE-C597", "started_utc": "2026-12-20T01:26:34.723513+00:00"} -->
+
+<!-- re-report {"iteration": 2708, "iteration_id": "Iteration2708", "cycle_id": "RE-C597", "outcome": "completed", "body_sha256": "0e77c643f465651082eada220288a8edf8419fb9acb0fc3c395d90ebe0a7ec49"} -->
+# Iteration 2708 - RE-C597 r2: ordinary shots and the stale hover target
+
+Intended: complete the plan's consumer acceptance around the shot boundary -
+an ordinary shot with AP left keeps the hero turn, the hover target is not
+stale after the NPC turn, and nothing starts a walk.
+
+Result: extended the hidden Tk acceptance (1280x720 and 1440x1040, button
+with route preview on, LMB with preview off). After the handover turn, two
+Attack invocations with AP left spent exactly 12 AP and one ammo each, kept
+round 2 / turn hero, and started no npc turn and no walk; a Motion over
+Ilon's pre-turn cell no longer offers an attack. The shot presentation owns
+the input between shots (a second invoke before it ended was refused - the
+first version of the check proved that honestly). No product defect found;
+no code changed.
+
+Verification: test_skirmish_viewer_path TrainingWearHiddenWindowTest.
+test_last_ap_shot_through_the_hidden_viewer OK. Evidence:
+evidence/rl5-ordinary-shots-and-stale-hover-20261220.json.
+
+PORT_ONLY. Next: the fifth start of the interval, then the mandatory review.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2709, "iteration_id": "Iteration2709", "cycle_id": "RE-C597", "started_utc": "2026-12-20T01:29:23.985238+00:00"} -->
+
+<!-- re-report {"iteration": 2709, "iteration_id": "Iteration2709", "cycle_id": "RE-C597", "outcome": "completed", "body_sha256": "7cd3059bdc5884e7dbe67cced32adeb317cc7540eb6cc00a06d86f6a0bf37037"} -->
+# Iteration 2709 - RE-C597 r2: the shot is presented once
+
+Intended: the deferred NPC turn must not present the shot it inherited a
+second time.
+
+Result: RED reproduced with a recording presentation - the stepped path drew
+the hero's ss_attack frame twice (the turn's final finish re-processed the
+shot event already presented by the shot's own finish) while the synchronous
+path drew it once. Fixed: _start_npc_turn records how many events were
+already published and the final finish receives only the new ones; the turn
+journal stays complete and the End turn path is unchanged.
+
+New executable port behavior: no duplicated hero attack frame after the NPC
+turn in the stepped mode.
+
+Verification: the ablation fails on the pre-fix module and passes after
+(hash restored); test_training_walk 92 OK, test_skirmish_ui 18 OK,
+test_skirmish_viewer_path 65 OK. Evidence:
+evidence/rl5-shot-presented-once-20261220.json.
+
+PORT_ONLY. Five starts of the interval are done - the mandatory review is next.
 <!-- /re-report -->

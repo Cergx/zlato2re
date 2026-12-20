@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C597",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2704,
+  "review_baseline": 2709,
+  "review_budget": 5,
+  "next_iteration": 2710,
+  "review_by_iteration": 2714,
+  "preserved_iterations": [
+    2705,
+    2706,
+    2707,
+    2708,
+    2709
+  ],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2705": "completed",
+    "2706": "completed",
+    "2707": "completed",
+    "2708": "completed",
+    "2709": "completed"
+  },
+  "review_path": "reviews/review-RE-C597-r3.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "504051f82f3b7832b6cad51797fb03c34c13182c80e21e0b4b87e44e7419de13",
+    "AUTONOMOUS_RE_REPORTS.md": "11ffccf5b05418f16ab21e0e1dcb0d104bd174f531384eb401bc2ce323cc2b81",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "15a3eda65fa3de7fa304361114bf81668216ef84a4ef7d26adc412deafe4025b",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "b40094a3aae0ce1754140e1bdc8455ac2646ca80ff7659af96a53ad6b6faa394"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C597/task-plan-r2.md",
+    "reports": "reviews/archive/RE-C597/iteration-reports-r2-to-r3.md"
+  },
+  "helper_decision": "review_pending",
+  "review_trigger": "Interval budget spent: five starts (2705-2709) completed in RE-C597 r2 with the RL_5 shot-to-next-command continuity target largely accepted; the 2026-12-20 night continues to 09:24:17Z and needs the next bounded target (turn-queue readability, inventory/equipment continuity, victory/defeat continuity). Accounting preserved; decision extend_budget or revise_approach requested.",
+  "prior_activation": {
+    "id": "RE-C597-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C597-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
+  }
+}

@@ -1,4 +1,4 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2704
+# Autonomous RE global plan — 2026-12-20 · Iteration 2709
 
 **RE-C596 closed partial at ten starts.** [Final review](reviews/review-RE-C596.md).
 Timing agreement and layer conflicts do not recover a draw decision. Door
@@ -9,18 +9,18 @@ Viewer behavior. Keep the existing PORT_ONLY hero.
 
 ## Current strategy
 
-**RE-C597 r2/G6 — [RL_5 combat continuity](reviews/review-RE-C597-r2.md).**
-Both baselines 2704, zero starts, N=5, hard maximum ten. Follow one real
-training shot from the last AP after movement through its displayed result
-and the next legal player command. Check the shared button/click route and
-turn ownership in withdrawn Tk at both sizes. This is PORT_ONLY, not a
-claim that native wear rows, combat timing or world progression are solved.
+**RE-C597 r3/G6 — [RL_5 combat continuity](reviews/review-RE-C597-r3.md).**
+Baseline 2704, review baseline 2709, five starts retained, N=5, hard close
+by 2714. In withdrawn Tk the last-AP shot now precedes the stepped reply
+and the next order works. `--training-mode full` selects the six flags;
+route preview is separate. Finish the same PORT_ONLY outcome: show the
+executed result, turn order and when input is available, including the
+terminal result, single restore and usable restart. No native parity claim.
 
-Default replenishes the offline playability queue from observed gaps. Prefer
-action feedback and controllable handovers first. At a genuine transition
-consider a compatible one-command launch of the verified mode or continuity
-into inventory/equipment after combat. Do not treat a training restore as
-persistent progression. Review and reporting gates still apply across cycles.
+Default replenishes the offline playability queue from observed gaps. At a
+genuine transition consider post-combat inventory only with an admitted
+current owner and source-backed control. A training restore is not persistent
+progression. Review and reporting gates still apply across cycles.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,
