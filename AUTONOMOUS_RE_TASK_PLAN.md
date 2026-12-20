@@ -1,103 +1,102 @@
-<!-- re-plan {"cycle_id":"RE-C599","revision":3,"status":"active","type":"offline PORT_ONLY calculated Journey interaction and travel","global_milestone":"G2","baseline_iteration":2723,"review_baseline":2729,"N":2,"latest_review":"reviews/review-RE-C599-r3.md","decision":"revise_approach","cycle_hard_max":10,"next_iteration":2730,"review_by_iteration":2731,"operator_loop_command_required":true,"night_window_hours":9,"started_utc":"2026-12-20T00:24:17Z","deadline_utc":"2026-12-20T09:24:17Z","session_path":"runs/night-autonomy-20261220/session.json","authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
-# RE-C599 r3/G2 — Keep the chosen walk and the earned reward
+<!-- re-plan {"cycle_id":"RE-C599","revision":4,"status":"active","type":"offline PORT_ONLY calculated Journey interaction and travel","global_milestone":"G2","baseline_iteration":2723,"review_baseline":2731,"N":2,"latest_review":"reviews/review-RE-C599-r4.md","decision":"extend_budget","cycle_hard_max":10,"next_iteration":2732,"review_by_iteration":2733,"operator_loop_command_required":true,"night_window_hours":9,"started_utc":"2026-12-20T00:24:17Z","deadline_utc":"2026-12-20T09:24:17Z","session_path":"runs/night-autonomy-20261220/session.json","authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
+# RE-C599 r4/G2 — Reach the priest on the original walk
 
-[Interval review](reviews/review-RE-C599-r3.md) · [r2 plan](reviews/archive/RE-C599/task-plan-r2.md) · [Disposition](reviews/archive/RE-C599/revision-r2-to-r3.json)
+[Interval review](reviews/review-RE-C599-r4.md) · [r3 plan](reviews/archive/RE-C599/task-plan-r3.md) · [Disposition](reviews/archive/RE-C599/revision-r3-to-r4.json)
 
-**revise_approach · same cycle, partial.** In the offline calculated Journey
-a player can select a speaker, earn Kotar's bracelet, take the exit and
-reach the priest. A second selection is refused during motion. Show that
-the original walk actually survives that click and that the reward and
-Diary survive the conversation. Use the existing map route, not another
-search for exit coordinates or a combo-only demonstration.
+**extend_budget · same cycle, partial.** A player can select a speaker,
+earn Kotar's bracelet, travel and reach the priest. Does the original walk
+finish after a refused selection, with the reward and Diary intact?
+2731 captured an immediate refusal but issued Go again before arrival.
+Both Diary samples labelled farewell and arrival followed travel.
+2730 settled the separate post-Training record comparison; do not repeat it.
 
-## In order
+## One joined acceptance in withdrawn Tk
 
-1. **Correct the 2729 snapshot claim first.** The withdrawn RL_5 test
-   proves Training entry/exit, reopened counts and worn value equality.
-   Its backpack comparison precedes Training. In `tests/test_training_tryon.py`
-   at 1280×720 and 1440×1040 retain the complete ordered backpack tuple and
-   the original worn records from the loaded pre-Training session. After
-   Training is switched off, reopen through the viewer. Before any removal,
-   compare all 124 backpack records to that earlier tuple, not just the new
-   session's wallet. Check all ten worn values and each record's identity
-   against the retained objects, not a separately parsed fixture or a list
-   container. Trace `open_try_on` → `TryOnSession` if identity differs;
-   distinguish reloading from mutation and report only what is observed.
-   Keep the head-removal 9/125 control, fresh session, unchanged save and
-   callback checks. Correct the overclaim explicitly without rewriting
-   2729. No completed turn, victory, defeat, live gear or Journey transfer
-   follows from this check. It cannot satisfy G2.
+Reuse `tests/test_journey_actor_marker.py`, the [map route](runs/journey-map-acceptance/manifest.json)
+and [safety controls](runs/journey-map-acceptance/safety.json). Use production
+bindings and commands, current marker geometry and unambiguous hits. Keep
+selection-only, repeat, row validation, overlap, open-page, stale/read-fault
+and recovery checks. Distinguish injected faults from genuine map hits.
 
-2. **Join selection, refusal and arrival in one fresh production Journey.**
-   Reuse `tests/test_journey_actor_marker.py` and the [route](runs/journey-map-acceptance/manifest.json)
-   and [safety observations](runs/journey-map-acceptance/safety.json).
-   In `--play l1_3` open the calculated shared session. Use installed
-   markers, current image offsets, unambiguous hits and registered bindings.
-   Retain r2's selection-only, repeat, row validation, overlap, open-page,
-   stale/read-fault refusal and recovery controls. Distinguish injected
-   faults from real hits. Neither selection nor refusal may cause travel.
+1. In a fresh calculated `--play l1_3` Journey, right-click `L1_3.P1_Kotar`,
+   Go to 16546 and choose offered replies 13649 → 12711, 15021 → 15151,
+   13699 → closed. Check Inventory and Journal. **Before exit selection**
+   capture the earned state. Select `tg_exit_L1_2.scr` on the map without
+   travelling; only Take selected exit moves to L1_2 (3714,463). Sample
+   again there. Prove a different actor is selectable while idle, then
+   select `L0.P741_priest1` by caption and press Go once.
+2. While MOVING, right-click that other actor. Require the active-route
+   refusal. Without pumping Tk across the gesture, re-read the installed
+   session and motion, not cached arguments. Require the same objects and
+   independently freeze target, position, state, index, walker, page, both
+   backing choices including exit identity, both combo indices and displayed
+   rows, installed frame/image and live timer registration. Only the refusal
+   feedback should change. Keep the same-priest left-click refusal distinct.
+3. **No further selection or Go.** Let Tk drive that very motion to REACHED
+   and page 5224. Check Tcl `after info` for its scheduled ID on each side
+   of refusal and across actual firings. Trace the consumed ID, index,
+   planned chunk, step events and walker coordinates. Each nonterminal tick
+   must retire its ID and leave one live successor for that walk; arrival
+   leaves none. Sample after real progress while still moving and at priest
+   arrival. Require only reply 568, invoke it and assert the page closed.
+   A stored `after_id`, null `token`, page number or count alone proves
+   neither registration nor continuity.
 
-   - Select `L1_3.P1_Kotar` by right-click, Go to 16546, use live offers
-     13649 → 12711, 15021 → 15151, 13699 → closed. Check Inventory and
-     Journal against the earned result. Select `tg_exit_L1_2.scr` on the
-     map; only **Take selected exit** travels to L1_2 (3714,463). Select
-     the exposed `L0.P741_priest1` caption and Go.
-   - During MOVING right-click a **different**, demonstrably selectable
-     actor. Compare immediately across the registered gesture **before**
-     pumping Tk (`_send_image` currently calls `root.update()`). Require
-     the specific refusal, same installed session and motion object, same
-     target, index, state and nonempty `after_id` with the same live Tcl
-     `after info` callback registration. Freeze values independently:
-     both backing choices including positions/exit identity, both combo
-     indices and full displayed rows, installed frame/image, walker and
-     page. Mutable aliases or an unchanged token alone are insufficient.
-   - Now let that same scheduled walk progress and reach the priest,
-     open 5224 and close via offered reply 568. Compare full earned state
-     from farewell at exit arrival, across refusal and after close:
-     owner records (812 ×1000, 1019 ×1), script owners, party, committed
-     overrides including `Kotar_povtor=1`, ordered quest requests, calculated
-     Diary including root 482, pending entries and **actual ordered Diary
-     rows**, not `freeze()`'s count. Require present fields; walker and
-     page change along the route. As a separate control, direct left-click
-     on an actor must still initiate the approach and reach its page
-     without Go. No seeded reward, forced page, direct session action,
-     teleport or manual callback in place of the scheduled walk.
+At farewell, map arrival, both sides of refusal, mid-walk, priest open and
+confirmed close compare independent snapshots of the full owner records
+(812 ×1000, 1019 ×1), script owners, party, committed overrides including
+`Kotar_povtor=1`, ordered quest requests, Diary roots including 482, pending
+entries and actual ordered rows including descriptions and dates. Require
+fields to exist. Check earned data survives; show any travel-related additions
+at their first observed checkpoint rather than assuming or discarding them.
 
-## Verification and limits
+## Separate controls on the same earned route
 
-Only fix an observed defect on these paths; pair it with the failing
-consumer observation and a passing regression. Otherwise report acceptance
-or the precise gap, not new gameplay. Use focused withdrawn checks, not a
-full viewer battery. Keep root and children unmapped before updates, no
-raise, focus, dialogs, audio, desktop probe or gate bypass. Require no
-callback errors. Retain source identities, event order, observations and
-checks under `runs/`; distinguish skips, hidden Tk and native evidence.
+- While a fresh priest approach is MOVING, invoke **Go again** without
+  changing selection. Follow `journey_go_selected_actor` through
+  `journey_actor_approach` and `journey_publish_motion` in `replay/input_play.py`.
+  Pin the observed behavior in a regression, not an assertion accepting
+  either result. Refusal must preserve the original walk and registration.
+  For deliberate replacement, the old motion object is the callback token:
+  require STOPPED/retargeted, cleared ID, old Tcl registration gone and no
+  later steps from it. Trace the sole replacement from the current position
+  across firings, with no duplicate steps or double open. Compare earned and
+  Diary snapshots across Go and through 5224/568 and confirmed close.
+- From idle at **nonzero distance**, direct left-click on the priest must
+  start and complete the scheduled approach without Go. Check the same
+  page, reply, close and earned state. Reopening from the endpoint is not
+  this control. Neither control substitutes for the uninterrupted run.
+
+Fix only a demonstrated product defect, with a failing consumer observation
+and passing regression. Otherwise report verification or the exact gap, not
+new gameplay. No seeded reward, teleport, direct session action, forced page
+or manual tick. Keep focused checks, source identities, event order and
+observations under `runs/`. Require no callback errors; report skips honestly.
 No native parity, schema, planner, wear or saved-detail expansion.
+[C8](runs/night-autonomy-20261220/queue.md#L52) stays parked without a sourced
+Client idle draw. Do not invent a roll or suppress the presentation error.
 
-[C8](runs/night-autonomy-20261220/queue.md) stays parked. The viewer omits
-`idle_roll`; after more than three idle wraps with `ANIM_IDLE_FUN` decoded,
-the presentation guard requires a draw. No invented RNG, suppressed error
-or long-turn acceptance without a sourced Client draw.
+## Accounting and boundaries
 
-## Accounting and authorization
-
-Cycle baseline **2723**, review baseline **2729**, **N=2**, review by
-**2731**. Six of ten starts retained: 2724 research-only, 2725 recorded
-late, 2725–2729 reported completed. No unfinished start. The review proposed
-one joined pass; allow two starts to correct the separate snapshot claim
-first and keep the timer-sensitive Journey check together. Not a quota.
-Failures and interruptions count. No starts for setup or a battery.
+Baseline **2723**, review baseline **2731**, **N=2**, review by **2733**.
+Eight of ten starts retained: 2724 research-only; 2725, 2726, 2727, 2728,
+2729, 2730 and 2731 reported completed. 2725 and 2731 were recorded late;
+count each once. No failed, interrupted or unfinished starts. The last two
+slots are a ceiling, not a quota. Aim for one joined repair. Review early
+on acceptance, material invalidation, required protected change or repeated
+equivalent failures without a useful alternative. At ten starts close
+honestly, even if partial. No extension by renaming or resetting reports.
 
 The [night window](runs/night-autonomy-20261220/session.json) ended at
-**2026-12-20 09:24:17Z** including closeout. This revision does not extend
-it or start work. Only under valid continuation authority, after verified
-revision, STATE alignment and live gates, record `begin` for 2730 before
-substantive work. Verify, retain evidence, clean up, update STATE/NEXT,
-finish and commit locally per milestone. Repair local harness issues in
-scope. Review at N or early on acceptance, material invalidation, required
-protected change or repeated equivalent failures without a useful alternative.
-Respect STOP, pause, ownership, pending gates and immediate safety stops.
+2026-12-20 09:24:17Z. This revision neither extends it nor starts work.
+Under valid continuation authority only, after verified revision, STATE
+alignment and live gates, record `begin` for 2732 **before** substantive
+work. Fix local harness issues in scope. Verify, retain evidence, clean up,
+update STATE/NEXT, finish and commit locally per milestone. Failures and
+interruptions count. Respect STOP, pause, ownership and immediate safety stops.
 
-Offline PORT_ONLY. No game, DXWnd, runtime changes, visible windows, desktop
-input/capture, legacy access or push. Protect immutable sources and unrelated
-edits. Never commit game data, PNGs, dumps or saves.
+Offline PORT_ONLY. Keep root and children withdrawn before updates; no
+raise, focus, dialogs, audio, desktop probes or gate bypass. No game, DXWnd,
+runtime changes, visible windows, desktop input/capture, legacy access or
+push. Protect immutable sources and unrelated edits. Never commit game data,
+PNGs, dumps or saves.

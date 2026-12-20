@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C599",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2723,
+  "review_baseline": 2731,
+  "review_budget": 2,
+  "next_iteration": 2732,
+  "review_by_iteration": 2733,
+  "preserved_iterations": [
+    2724,
+    2725,
+    2726,
+    2727,
+    2728,
+    2729,
+    2730,
+    2731
+  ],
+  "counted_iterations": 8,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [
+    2724
+  ],
+  "late_recorded_starts": [
+    2725,
+    2731
+  ],
+  "outcomes": {
+    "2724": "research-only",
+    "2725": "completed",
+    "2726": "completed",
+    "2727": "completed",
+    "2728": "completed",
+    "2729": "completed",
+    "2730": "completed",
+    "2731": "completed"
+  },
+  "review_path": "reviews/review-RE-C599-r4.md",
+  "review_sha256": "b78d94563cba5cf1afde7a813c23ac6a93fc299487a4fa707a4e5fc1a8c030e3",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "pre_revision_path": "reviews/transitions/RE-C599-r3-to-r4.pre-revision-ready.json",
+  "pre_revision_sha256": "a2a5bf1fa206b583be16319d7e64166f9ca1d88508c4c4d5e33ba03c3f578025",
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C599-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "next_cycle": "RE-C599",
+  "disposition_path": "reviews/archive/RE-C599/revision-r3-to-r4.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C599/task-plan-r3.md",
+      "sha256": "a7e971e6c870ce8f35c30c4baf2f9e6bc7fc74ee2e6b031fae4db2ea26245163"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C599/iteration-reports-r3-to-r4.md",
+      "sha256": "d241db29cc60e61c76f85ccaf28b6537651ae46e9bd4063c00e053ed023e1691"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C599/revision-r3-to-r4.json",
+      "sha256": "e5b74f191dfc8589a170cd7846c0ba843d0af3c0ceb1212828f0a8071bfd1c21"
+    }
+  ],
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_alignment": "- Current NEXT: RE-C599 r4/G2 (extend_budget), baseline 2723, review baseline 2731, eight starts 2724–2731 including late 2725 and 2731, N=2, review by 2733. 2730 accepted. Correction to 2731: immediate refusal and post-travel Diary samples only; a second Go intervened and live registration was not checked. After verified revision and live continuation gates, begin 2732 before work. Trace the same priest walk without further Go through 5224/568 and confirmed close, live timers and earned/Diary state from before travel through mid-walk and arrival. Test second Go retirement or refusal and nonzero direct left-click separately. Hidden Tk, offline PORT_ONLY; C8 parked, no night extension, game, DXWnd, desktop access, legacy access or push.",
+  "next_plan_sha256": "27ea40fdfd6b58be091fe915ee1a491aeff2c2bb8683c60a434addedfb3227e9",
+  "global_plan_sha256": "b8f8d1eecfd565bcd17bf9234066ee46a133c2bf24892e12eceb9080c431a582",
+  "user_actions_sha256": "2f4d61a2eb385b1e7e744fa88cf2e1da37fadf548708e3e184b7b4ee0c057f49",
+  "reports_sha256": "df17aede4aad0015f7a7080e8047ff9a02a300e9f9ea514080a08abe73c9c593",
+  "disposition_sha256": "e5b74f191dfc8589a170cd7846c0ba843d0af3c0ceb1212828f0a8071bfd1c21"
+}

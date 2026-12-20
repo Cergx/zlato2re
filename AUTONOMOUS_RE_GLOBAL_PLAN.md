@@ -1,4 +1,4 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2726
+# Autonomous RE global plan — 2026-12-20 · Iteration 2731
 
 **RE-C598 closed partial at ten starts.** [Final review](reviews/review-RE-C598-r7.md).
 The RL_5 HUD opens a read-only saved inventory outside Training. Click a
@@ -9,13 +9,13 @@ through replacement and combat remain unverified. This is not live gear.
 
 ## Current strategy
 
-**RE-C599 r2/G2 — [Choose a speaker before walking](AUTONOMOUS_RE_TASK_PLAN.md).**
-Baseline 2723, review baseline 2726, N=3, review by 2729.
-[Interval review](reviews/review-RE-C599-r2.md): Kotar's map icon selects;
-Go, replies, combo travel and priest dialogue work in withdrawn Tk. Protect
-the active walk from a second selection. Use the exit and priest markers
-and verify the earned owner, script, quest and Diary state through arrival
-and close. Keep direct left-click. No RL_5 transfer or native input claim.
+**RE-C599 r4/G2 — [Reach the priest on the original walk](AUTONOMOUS_RE_TASK_PLAN.md).**
+Baseline 2723, review baseline 2731, N=2, review by 2733.
+[Interval review](reviews/review-RE-C599-r4.md): the calculated Journey
+refuses a second speaker selection during movement. Verify that the
+original walk reaches the priest without another Go and that the earned
+reward and Diary survive travel and dialogue. Check a second Go and direct
+left-click separately. Withdrawn Tk only; no RL_5 transfer or native claim.
 
 Prioritize connected actions in one production session. Verify actual
 widget content, model effects and recovery together, not separate starts
