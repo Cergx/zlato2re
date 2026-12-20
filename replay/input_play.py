@@ -938,6 +938,14 @@ def read_save_state(path):
         from hero_core import parse_hero_core
         _kept, _dropped = _gated_worn_mods(
             worn_mods, parse_hero_core(world)['stats'], _card['level'])
+        try:
+            # one set for every consumer: the priority input aggregates the
+            # same gated worn set as the view and the card
+            effect_totals_of_worn = effect_totals(
+                _kept, phase=effect_clock[0], hour=effect_clock[1],
+                minute=effect_clock[2])
+        except Exception:
+            pass
         _derived = _card['derived_stats']
         sheet = {
             'level': _card['level'],

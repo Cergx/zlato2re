@@ -195,7 +195,8 @@ class CardTests(unittest.TestCase):
         # A clothing record is worn at load only when the displayed
         # constitution reaches its requirement; the same shared helper the
         # saved view uses for the gated worn set.
-        from replay.hero_card import _gated_worn_mods
+        from replay.hero_card import _effective_rows, _gated_worn_mods
+        from replay.hero_card import _template_rows
         from replay.hero_core import parse_hero_core
         from replay.save_reader import load_hero_worn_mods
         buf = (resolve_host_path('authoritative_zlato2')
@@ -213,6 +214,16 @@ class CardTests(unittest.TestCase):
         self.assertEqual(
             len(kept_low),
             len([mod for mod in worn if mod[1] not in dropped_low]))
+        # the consequence: the gated aggregation differs from the raw one
+        # and equals the aggregation over the kept set alone
+        gated = effect_totals(kept_low)
+        self.assertNotEqual(gated, effect_totals(worn))
+        self.assertEqual(
+            gated, effect_totals(tuple(mod for mod in worn
+                                       if mod[1] not in dropped_low)))
+        dropped_rows = [row for mod in worn if mod[1] in dropped_low
+                        for row in _effective_rows([mod], _template_rows)]
+        self.assertTrue(dropped_rows)
 
     def test_crit_native_formula(self):
         # FUN_1201e384: gate skill24==0 -> 0; slot1/slot2/slot3 inputs
@@ -268,7 +279,8 @@ class EffectiveStatsTests(unittest.TestCase):
         # level 20, 297 needs displayed con>=12 and 381 >=13. Sheet
         # con8 + two (7,2) accessories = displayed 12: 297 stays
         # (its (9,2) row is intelligence), 381 drops entirely.
-        from replay.hero_card import _gated_worn_mods
+        from replay.hero_card import _effective_rows, _gated_worn_mods
+        from replay.hero_card import _template_rows
         worn = ((11, 265, ((7, 2),)), (11, 215, ((7, 2),)),
                 (12, 297, ((9, 2),)), (14, 381, ((10, 2), (28, 7))))
         gated, dropped = _gated_worn_mods(

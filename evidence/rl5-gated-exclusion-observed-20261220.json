@@ -1,0 +1,19 @@
+{
+  "title": "The load-time gated-record exclusion is observed end to end on a crafted working copy, and the priority input uses the same gated set",
+  "date": "2026-12-20",
+  "iteration": "Iteration2778",
+  "cycle": "RE-C612 r1/G3",
+  "base_commit": "77a747e892",
+  "prior": "evidence/rl5-loaded-sheet-view-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k saved_gate",
+    "python tests/test_hero_card.py"
+  ],
+  "behavior": {
+    "fact": "A crafted working copy under runs/ is derived from the admitted save with NativeSave.set_sheet_dword(1, value) at the largest constitution value that still drops a non-empty clothing set (two identical rebuilds, verified with _gated_worn_mods). At 1280x720 and 1440x1040 in the withdrawn viewer: the gated record's detail reads 'not worn at load: constitution gate' with no rows, the worn-totals line names the exclusion count, the worn totals equal the gated aggregation and differ from the raw aggregation, the sheet summary equals an independent hero_card(world) call on the modified world field by field, and the priority input saved_effect_totals now aggregates the same gated set (it used the raw set before: input_play read_save_state feeds it from _kept with the save clock). The crafted copy's sha256 is unchanged by opening the view and selecting the record. The unit check pins effect_totals(kept) == the filtered aggregation != the raw one, with no dropped reference in the kept set and non-empty dropped rows.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes; the gate consequence is pinned at the model level."
+  },
+  "limits": "PORT_ONLY value-level hidden Tk; the crafted copy is an artificial sheet, not an admitted game state; one admitted save fixture; the sheet is the port's derived formulas; no native reload comparison.",
+  "state_integrity": {"recorded_at_iteration": 2778},
+  "port_only": true
+}

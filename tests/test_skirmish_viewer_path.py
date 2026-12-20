@@ -9735,6 +9735,164 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                       totals)
                     self.assertNotIn('gated records excluded', totals)
 
+    def test_saved_gate_exclusion_in_the_owner_view(self):
+        """A crafted low-constitution copy is excluded end to end.
+
+        One sheet dword is lowered on a working copy under runs/: the view
+        marks the gated record, counts the exclusion, aggregates the gated
+        set (differing from the raw one), the sheet summary still equals an
+        independent hero_card call on the modified world, the priority
+        input uses the same gated set, and the copy's sha256 is unchanged.
+        """
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from replay.input_play import read_save_state
+        from replay.save_reader import load_hero_worn_mods, load_world
+        from replay.hero_core import parse_hero_core
+        from hero_card import (_BONUS_FIELDS, _gated_worn_mods,
+                               effect_totals, hero_card)
+        from save_editor import NativeSave
+        original = RL5_SAVE.read_bytes()
+        stats = parse_hero_core(load_world(original)[1])['stats']
+        chosen = None
+        for value in range(stats[1], -21, -1):
+            editor = NativeSave(original)
+            editor.set_sheet_dword(1, value)
+            rebuilt = editor.rebuild()
+            self.assertEqual(editor.rebuild(), rebuilt)
+            world2 = load_world(rebuilt)[1]
+            kept, dropped = _gated_worn_mods(
+                load_hero_worn_mods(world2),
+                parse_hero_core(world2)['stats'],
+                hero_card(world2)['level'])
+            if dropped:
+                chosen = (value, rebuilt, kept, sorted(dropped), world2)
+                break
+        self.assertIsNotNone(chosen)
+        value, crafted, gated_mods, dropped_refs, world2 = chosen
+        card2 = hero_card(world2)
+        clock = read_save_state(RL5_SAVE)['saved_effect_clock']
+        gated_totals = effect_totals(
+            gated_mods, phase=clock[0], hour=clock[1], minute=clock[2])
+        raw_totals = effect_totals(
+            load_hero_worn_mods(world2), phase=clock[0], hour=clock[1],
+            minute=clock[2])
+        self.assertNotEqual(gated_totals, raw_totals)
+        for width, height in ((1280, 720), (1440, 1040)):
+            with self.subTest(size=(width, height)):
+                with tempfile.TemporaryDirectory(
+                        dir=str(ROOT / 'runs')) as tmp:
+                    working = Path(tmp) / 'crafted-slot1.sav'
+                    working.write_bytes(crafted)
+                    crafted_sha = hashlib.sha256(crafted).hexdigest()
+                    data = {}
+
+                    def driver(ctx, data=data):
+                        import tkinter
+                        from unittest import mock
+                        root = ctx['root']
+                        button = next(
+                            w for w in ctx['widgets'](root)
+                            if isinstance(w, tkinter.Button)
+                            and str(w.cget('text')).startswith(
+                                'Show saved owner-item records'))
+                        created = []
+                        real = tkinter.Toplevel
+
+                        class HiddenToplevel(real):
+                            def __init__(self, *a, **k):
+                                super().__init__(*a, **k)
+                                created.append(self)
+                                self.withdraw()
+
+                            def deiconify(self):
+                                return None
+
+                            def lift(self):
+                                return None
+
+                            def focus_force(self, *a, **k):
+                                return None
+                        with mock.patch.object(tkinter, 'Toplevel',
+                                               HiddenToplevel):
+                            button.invoke()
+                            root.update()
+                            win = created[0]
+                            win.geometry('900x700')
+                            win.update_idletasks()
+
+                            def arrange(master):
+                                for slave in list(master.pack_slaves()):
+                                    slave.pack_configure(
+                                        **slave.pack_info())
+                                for slave in list(master.pack_slaves()):
+                                    arrange(slave)
+                            arrange(win)
+                            win.update_idletasks()
+                            text = detail = None
+                            labels = []
+                            stack = list(win.winfo_children())
+                            while stack:
+                                w = stack.pop()
+                                stack.extend(w.winfo_children())
+                                if isinstance(w, tkinter.Text):
+                                    text = w
+                                elif isinstance(w, tkinter.Label):
+                                    now = str(w.cget('text'))
+                                    labels.append(now)
+                                    if now.startswith(
+                                            'Select a record line'):
+                                        detail = w
+                            data['labels'] = labels
+                            lines_now = text.get('1.0', 'end').splitlines()
+                            row = next(
+                                number + 1 for number, line
+                                in enumerate(lines_now)
+                                if 'reference=%d' % dropped_refs[0] in line)
+                            text.see('%d.0' % row)
+                            root.update()
+                            box = text.bbox('%d.0' % row)
+                            self.assertIsNotNone(box)
+                            ctx['send'](text, '<Button-1>', box[0] + 2,
+                                        box[1] + box[3] // 2)
+                            root.update()
+                            data['detail'] = str(detail.cget('text'))
+                            if win.winfo_exists():
+                                win.destroy()
+
+                    self._hidden_run(width, height, driver, save=working)
+                    self.assertEqual(
+                        hashlib.sha256(working.read_bytes()).hexdigest(),
+                        crafted_sha)
+                    self.assertIn('not worn at load: constitution gate',
+                                  data['detail'])
+                    totals = next(
+                        label for label in data['labels']
+                        if label.startswith('worn effect totals'))
+                    self.assertIn('gated records excluded: %d'
+                                  % len(dropped_refs), totals)
+                    for effect, amount in gated_totals.items():
+                        name = (_BONUS_FIELDS.get(effect)
+                                or ('effect 0x%02x' % effect))
+                        self.assertIn('%d %s %d' % (effect, name, amount),
+                                      totals)
+                    summary = next(
+                        label for label in data['labels']
+                        if label.startswith('loaded hero sheet'))
+                    derived = card2['derived_stats']
+                    for needle in ('LIFE %s' % derived['life_max'],
+                                   'AC %s' % derived['armor_class']):
+                        self.assertIn(needle, summary)
+                    for key, amount in card2['worn_bonuses'].items():
+                        self.assertIn('%s %s' % (key, amount), summary)
+                    # the priority input aggregates the same gated set
+                    parsed2 = read_save_state(working)
+                    self.assertEqual(parsed2['saved_effect_totals'],
+                                     gated_totals)
+                    self.assertEqual(parsed2['saved_hero_sheet']['dropped'],
+                                     dropped_refs)
+
     def test_last_ap_shot_through_the_hidden_viewer(self):
         """The last-AP shot hands over to the drawn NPC turn.
 
