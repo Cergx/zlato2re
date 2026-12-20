@@ -1,0 +1,18 @@
+{
+  "title": "The executed entry changes only its projected pools, LIFE, mirror and index; the busy attempt on it changes nothing and the response matches a quiet branch",
+  "date": "2026-12-20",
+  "iteration": "Iteration2757",
+  "cycle": "RE-C602 r2/G4",
+  "base_commit": "4bdc81c838",
+  "prior": "evidence/rl5-per-entry-cast-chain-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k entry_cast_isolation"
+  ],
+  "behavior": {
+    "fact": "In the withdrawn RL_5 Training viewer at 1280x720 and 1440x1040 (--training-mode full): ten idle ticks without input left the full sample unchanged; the executed dark_boiling_blood cast from (LIFE, EP, AP) 80/50/38 changed exactly the pools [50,38]->[37,18], LIFE 80->60, the saved mirror to (60,37,18) and the choice index 0->1, while owner, round, participant positions, hero cell, pending work, alive, rng and arm_rng stayed equal. A Cast attempt during the following NPC turn (the entry still at index 1) was refused with 'the spellbook choice is kept' and the complete sample unchanged; the NPC turn completed normally (5 ordered events, not cancelled, hero returned in round 2) and the busy run's returned sample, ordered NPC events and turn summary equal the quiet run that omitted only the attempt.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY value-level hidden-Tk comparison; one executed entry; the busy label is the cast button's own refusal text, not the NPC status line. The 'matched no-cast run' here omits only the busy cast ATTEMPT: a run without the executed cast diverges in AP and turn structure, so it is not a valid control; the cast's own field isolation is proven by the consecutive samples around it.",
+  "state_integrity": {"recorded_at_iteration": 2757},
+  "port_only": true
+}

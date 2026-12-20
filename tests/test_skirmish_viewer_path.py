@@ -9691,6 +9691,161 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                          after['pools'][1]))}
             for entry in entries[len(run['casts']):]]
 
+    def test_training_entry_cast_isolation(self):
+        """The executed first entry changes only its projected pools, LIFE,
+        mirror and choice index; idle ticks change nothing; a busy attempt
+        on it during the NPC turn keeps everything and the response completes
+        exactly like the quiet branch."""
+        import json
+        out = os.path.join(ROOT, 'runs', 're-c602-2757')
+        os.makedirs(out, exist_ok=True)
+        for width, height in ((1280, 720), (1440, 1040)):
+            where = (width, height)
+            runs = {}
+            for attempt in (True, False):
+                run = {'size': [width, height], 'attempt': attempt}
+                self._hidden_run(
+                    width, height,
+                    lambda ctx, run=run, attempt=attempt:
+                        self._entry_isolation_drive(ctx, run, attempt),
+                    ('--training-mode', 'full'))
+                with open(os.path.join(
+                        out, 'isolation-%dx%d-%s.json'
+                        % (width, height, 'busy' if attempt else 'quiet')),
+                        'w', encoding='utf-8') as stream:
+                    json.dump(run, stream, indent=1, default=str)
+                runs[attempt] = run
+            run = runs[True]
+            # idle ticks without input change nothing
+            self.assertEqual(run['idle'], run['cast']['before'], where)
+            # the executed cast changes exactly pools, LIFE, mirror, index
+            before, after = run['cast']['before'], run['cast']['after']
+            expected = run['cast']['projection']
+            self.assertTrue(expected['cast'], (where, expected))
+            changed = {key for key in before
+                       if before[key] != after[key]}
+            self.assertEqual(changed,
+                             {'pools', 'life', 'mirror', 'cast_index'},
+                             where)
+            self.assertEqual(after['pools'],
+                             [expected['caster_ep'],
+                              expected['caster_ap']], where)
+            self.assertEqual(after['life'],
+                             max(0, expected['target_life']), where)
+            self.assertEqual(after['cast_index'],
+                             before['cast_index'] + 1, where)
+            self.assertEqual(after['mirror'],
+                             [after['life'], after['pools'][0],
+                              after['pools'][1]], where)
+            # busy attempt on the admitted entry: refused, nothing changes
+            busy = run['busy']
+            self.assertIn('refused', busy['label'].lower(), where)
+            self.assertIn('choice is kept', busy['label'], where)
+            self.assertEqual(busy['before'], busy['after'], where)
+            self.assertEqual(busy['after']['cast_index'],
+                             after['cast_index'], where)
+            self.assertTrue(run['npc_completed'], where)
+            self.assertFalse(run['turn_status']['cancelled'], where)
+            self.assertGreater(run['turn_status']['events'], 0, where)
+            # the matched quiet branch ends equal
+            quiet = runs[False]
+            self.assertEqual(run['npc_events'], quiet['npc_events'], where)
+            self.assertEqual(run['turns'], quiet['turns'], where)
+            self.assertEqual(run['returned'], quiet['returned'], where)
+
+    def _entry_isolation_drive(self, ctx, run, attempt=True):
+        import time
+        import tkinter
+        root = ctx['root']
+        training, end, attack, ground = ctx['find'](root)
+
+        def widgets(parent):
+            out = [parent]
+            for child in parent.winfo_children():
+                out.extend(widgets(child))
+            return out
+
+        cast = next(w for w in widgets(root)
+                    if isinstance(w, tkinter.Button)
+                    and str(w.cget('text')).startswith('Cast demo spell'))
+
+        def pump(until, seconds):
+            stop = time.monotonic() + seconds
+            while time.monotonic() < stop:
+                root.update()
+                if until():
+                    return True
+                time.sleep(0.002)
+            return False
+
+        training.invoke()
+        root.update()
+        ui = ctx['captured'][-1]
+        mv = ui.movement
+        sk = ui.state['skirmish']
+        st = sk['state']
+        from scenario_demo import spell_cast_projection
+        inputs = ui.state['saved_cast']
+        entries = list(inputs[4])
+
+        def sample():
+            positions = st.get('positions') or {}
+            return {'pools': list(st['pools']['hero']),
+                    'life': st['life']['hero'],
+                    'alive': dict(st['alive']),
+                    'mirror': list((ui.state.get('saved_cast')
+                                    or ((None,),))[0]),
+                    'cast_index': ui.state.get('cast_index'),
+                    'round': sk['round'], 'current': sk.get('current'),
+                    'positions': {name: list(cell)
+                                  if isinstance(cell, (list, tuple))
+                                  else cell
+                                  for name, cell in positions.items()},
+                    'cell': list(mv.current_cell),
+                    'pending': {
+                        'walk': ui.state.get('walk_command') is not None,
+                        'npc': ui.state.get('npc_turn') is not None,
+                        'attack': ui.state.get('hero_attack') is not None},
+                    'rng': sk['rng'].getstate(),
+                    'arm_rng': sk['arm_rng'].getstate()}
+
+        baseline = sample()
+        for _ in range(10):
+            root.update()
+        run['idle'] = sample()
+        entry = entries[0]
+        projection = spell_cast_projection(
+            (baseline['life'], baseline['pools'][0], baseline['pools'][1]),
+            inputs[1], inputs[2], inputs[3], entry)
+        cast.invoke()
+        root.update()
+        run['cast'] = {'entry': entry, 'projection': projection,
+                       'before': baseline, 'after': sample(),
+                       'label': str(ui.label.cget('text'))}
+        # the NPC turn: a busy attempt keeps the (still admitted) entry
+        end.invoke()
+        run['npc_started'] = pump(
+            lambda: ui.state.get('npc_turn') is not None, 10)
+        turn = ui.state.get('npc_turn')
+        busy_before = sample()
+        if attempt:
+            cast.invoke()
+            root.update()
+        busy_after = sample()
+        run['busy'] = {'attempt': attempt, 'before': busy_before,
+                       'after': busy_after,
+                       'label': str(ui.label.cget('text'))}
+        run['npc_completed'] = pump(
+            lambda: ui.state.get('npc_turn') is None, 240)
+        run['returned'] = sample()
+        run['npc_events'] = [dict(event) for event
+                             in (turn['events'] if turn else [])]
+        run['turn_status'] = {
+            'cancelled': bool(turn.get('cancelled')) if turn else None,
+            'events': len(turn['events']) if turn else 0}
+        run['turns'] = {'round_after': sk['round'],
+                        'current_after': sk.get('current')}
+
     def _unaffordable_drive(self, ctx, run, stop_after):
         """Cast until a refusal (stop_after None) or exactly stop_after
         successful casts, then one legal move; sample the model."""

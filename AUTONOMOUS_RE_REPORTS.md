@@ -35,3 +35,14 @@
 - Limit: PORT_ONLY draw-0 projection sharing `resolve_entry_cast`; one admitted save fixture; the unreached entry is recorded, not executed.
 - per_entry_cast_chain 1 OK (6 s). evidence/rl5-per-entry-cast-chain-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2757, "iteration_id": "Iteration2757", "cycle_id": "RE-C602", "started_utc": "2026-12-20T16:37:49.341380+00:00"} -->
+
+<!-- re-report {"iteration": 2757, "iteration_id": "Iteration2757", "cycle_id": "RE-C602", "outcome": "completed", "body_sha256": "7d01c036c6dc8cb7fe7c0248f3c6d471402a0ad6c309eef8264537a0802e5771"} -->
+## Iteration2757 (RE-C602 r2/G4): the executed entry changes only its projected fields
+
+- New hidden test `test_training_entry_cast_isolation` at 1280x720 and 1440x1040: ten idle ticks leave the full sample unchanged; the executed `dark_boiling_blood` cast changes exactly pools [50,38]->[37,18], LIFE 80->60, mirror (60,37,18) and index 0->1, with owner, round, positions, hero cell, pending work, alive, `rng` and `arm_rng` equal.
+- During the following NPC turn a Cast attempt on the still-admitted entry is refused with the choice kept and the complete sample unchanged; the NPC turn completes normally (5 ordered events, not cancelled, hero back in round 2) and the busy run's returned sample, ordered events and turn summary equal the quiet run.
+- Limit: PORT_ONLY value-level sampling; the matched control omits only the busy attempt - a run without the executed cast diverges in AP/turn structure, so it is not a valid control and the cast's isolation is proven by the consecutive samples around it.
+- entry_cast_isolation 1 OK (22 s). evidence/rl5-entry-cast-isolation-20261220.json.
+<!-- /re-report -->
