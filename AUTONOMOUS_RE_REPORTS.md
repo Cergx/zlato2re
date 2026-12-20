@@ -69,3 +69,15 @@
 - Limit: the retreat cell is chosen by trial from a fixed list, not by a native rule; the defeat branch is no longer reached here (covered by the existing death tests). No product defect found or fixed.
 - tests/test_skirmish_viewer_path.py -k turn_feedback 1 OK (115 s). evidence/rl5-second-handback-surviving-hero-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2740, "iteration_id": "Iteration2740", "cycle_id": "RE-C600", "started_utc": "2026-12-20T11:53:02.607956+00:00"} -->
+
+<!-- re-report {"iteration": 2740, "iteration_id": "Iteration2740", "cycle_id": "RE-C600", "outcome": "completed", "body_sha256": "ff78853a70888639b18d11f6f647fd0f404a7f28b8078aef78d94386a27b1d5a"} -->
+## Iteration2740 (RE-C600 r3/G4): the complete route matrix
+
+- At 1280x720 and 1440x1040: the Attack-button route WITH --training-route-preview and the visible-body left-click route WITHOUT it, busy and quiet - eight hidden runs.
+- The LMB route now fires BOTH shots by clicking the body reacquired from the settled installed image (second_shot route lmb, gap none); the previous button fallback is gone.
+- All runs equal the busy button run on the final model (incl. both RNG states), NPC executed events and transition counts.
+- Limit: the retreat before the second response still exhausts AP (26 -> 0); the explicit End turn with AP left is r3 item 3.
+- tests/test_skirmish_viewer_path.py -k turn_feedback 1 OK (155 s). evidence/rl5-route-matrix-complete-20261220.json.
+<!-- /re-report -->

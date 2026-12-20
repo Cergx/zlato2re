@@ -1,0 +1,18 @@
+{
+  "title": "The complete route matrix: both input routes at both sizes, both shots",
+  "date": "2026-12-20",
+  "iteration": "Iteration2740",
+  "cycle": "RE-C600 r3/G4",
+  "base_commit": "41e2ec98f8",
+  "prior": "evidence/rl5-second-handback-surviving-hero-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k turn_feedback"
+  ],
+  "behavior": {
+    "fact": "At 1280x720 and 1440x1040 the joined sequence runs four variants per size: the Attack-button route WITH --training-route-preview and the visible-body left-click route WITHOUT it, each busy and quiet. The LMB route fires BOTH shots by clicking Ilon's visible body reacquired from the settled installed image (second_shot route lmb, no gap) - no button fallback. All eight runs equal the busy button run on the final model (including both RNG getstates), the NPC executed events and the transition counts.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes for both input routes."
+  },
+  "limits": "PORT_ONLY. The exactly-once criterion stays value-level; the retreat before the second response exhausts AP (26 -> 0), so the explicit End turn with AP left is still not separately proven (r3 item 3).",
+  "state_integrity": {"recorded_at_iteration": 2740},
+  "port_only": true
+}

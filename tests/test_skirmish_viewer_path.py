@@ -9105,20 +9105,21 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         # longer sequence its body point has no settled camera snapshot
         # (_lmb_available asserts camera None), so it is not duplicated.
         for width, height in ((1280, 720), (1440, 1040)):
-            # The Attack-button route at both sizes; the visible-body left
-            # click additionally at 1280x720 (the dedicated last-AP test's
-            # proven case), each busy and quiet.
-            cases = [('button', True), ('button', False)]
-            if (width, height) == (1280, 720):
-                cases += [('lmb', True), ('lmb', False)]
+            # Both routes at both sizes, busy and quiet: the Attack button
+            # with --training-route-preview, the visible-body left click
+            # without it (the dedicated last-AP test's flag mapping).
+            cases = [('button', True), ('button', False),
+                     ('lmb', True), ('lmb', False)]
             runs = {}
             for route, busy in cases:
                 run = {'size': [width, height], 'busy': busy,
                        'route': route, 'labels': []}
+                launch = flags + (('--training-route-preview',)
+                                  if route == 'button' else ())
                 self._hidden_run(
                     width, height,
                     lambda ctx, run=run, busy=busy, route=route:
-                        self._feedback_drive(ctx, run, busy, route), flags)
+                        self._feedback_drive(ctx, run, busy, route), launch)
                 with open(os.path.join(
                         out, 'feedback-%dx%d-%s-%s.json'
                         % (width, height, route,
@@ -9329,9 +9330,24 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         preview = ui.attack_preview()
         run['preview'] = {'allowed': preview['allowed']}
         if preview['allowed']:
-            # the second shot is always the Attack button: the body point
-            # needs a camera snapshot the mid-turn state does not keep
-            attack.invoke()
+            # the second shot reacquires Ilon from the settled installed
+            # image; a missing camera is recorded, never silently replaced
+            if route == 'lmb':
+                for _ in range(40):
+                    root.update()
+                    time.sleep(0.005)
+                try:
+                    xy = self._lmb_visible_point(ctx, ground, ui)
+                except AssertionError as exc:
+                    run['second_shot'] = {'route': 'lmb',
+                                          'gap': str(exc)[:200]}
+                    attack.invoke()
+                else:
+                    run['second_shot'] = {'route': 'lmb', 'gap': None}
+                    ctx['click'](ground, *xy)
+            else:
+                run['second_shot'] = {'route': 'button', 'gap': None}
+                attack.invoke()
             root.update()
             capture('next-shot')
             self.assertTrue(pump(
