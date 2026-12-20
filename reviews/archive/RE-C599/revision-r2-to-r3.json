@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C599",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2723,
+  "review_baseline": 2729,
+  "review_budget": 2,
+  "next_iteration": 2730,
+  "review_by_iteration": 2731,
+  "preserved_iterations": [
+    2724,
+    2725,
+    2726,
+    2727,
+    2728,
+    2729
+  ],
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [
+    2724
+  ],
+  "late_recorded_starts": [
+    2725
+  ],
+  "outcomes": {
+    "2724": "research-only",
+    "2725": "completed",
+    "2726": "completed",
+    "2727": "completed",
+    "2728": "completed",
+    "2729": "completed"
+  },
+  "review_path": "reviews/review-RE-C599-r3.md",
+  "review_sha256": "9588a9a4d2c8a9db5fde9fc68ff6538630d6039f6aed49c261104dc3c82cb2ec",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "pre_revision_path": "reviews/transitions/RE-C599-r2-to-r3.pre-revision-ready.json",
+  "pre_revision_sha256": "1411a46fb3b85587cc54a2a1c066a86e0ab674a056567a5b258160488bf18fd8",
+  "status": "superseded",
+  "superseded_review_baseline": 2726,
+  "superseded_review_budget": 3,
+  "iteration_range": [
+    2724,
+    2729
+  ],
+  "cycle_started_iteration_ids": [
+    2724,
+    2725,
+    2726,
+    2727,
+    2728,
+    2729
+  ],
+  "final_interval_iteration_ids": [
+    2727,
+    2728,
+    2729
+  ],
+  "remaining_ceiling_starts": 4,
+  "canonical_reports": [
+    {
+      "iteration": 2724,
+      "iteration_id": "Iteration2724",
+      "cycle_id": "RE-C599",
+      "outcome": "research-only",
+      "body_sha256": "e2bf7d29cf5d50702393555e5d4cbed84960476642cc0cf58a50834e6b42fc65"
+    },
+    {
+      "iteration": 2725,
+      "iteration_id": "Iteration2725",
+      "cycle_id": "RE-C599",
+      "outcome": "completed",
+      "body_sha256": "8abd85eeacfc762bcdea8ab24c3a771a973e3d9cf01661e474491516a9c36c50"
+    },
+    {
+      "iteration": 2726,
+      "iteration_id": "Iteration2726",
+      "cycle_id": "RE-C599",
+      "outcome": "completed",
+      "body_sha256": "263fe8b45614ac9e79299e8390c56c43842ef61ecec930b99a566f3472b908fd"
+    },
+    {
+      "iteration": 2727,
+      "iteration_id": "Iteration2727",
+      "cycle_id": "RE-C599",
+      "outcome": "completed",
+      "body_sha256": "bc0086a8ec34060f9939116b219a1998e2cb2b144c6afe7c0f036376596c58bf"
+    },
+    {
+      "iteration": 2728,
+      "iteration_id": "Iteration2728",
+      "cycle_id": "RE-C599",
+      "outcome": "completed",
+      "body_sha256": "f6131792ebeda8a317a4f5826bc9ddb631f106aec74388b186e01ae8a808bea5"
+    },
+    {
+      "iteration": 2729,
+      "iteration_id": "Iteration2729",
+      "cycle_id": "RE-C599",
+      "outcome": "completed",
+      "body_sha256": "4b3a4391ad16a1ee3fab7b7979e56b7941d94bbb525c1633c702b562ee192be1"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C599/task-plan-r2.md",
+      "sha256": "71c41b1a288274ef13baa5eae921d1d8c82544860963d786c5d2b19e6b6919b9"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C599/iteration-reports-r2-to-r3.md",
+      "sha256": "2d7752629bcb7d954475d8f97962c3d11ba8610eadc193912cb34c45973a7bb3"
+    }
+  },
+  "outcome": "Partial. The motion guard and displayed reward are supported. Timer registration and full Diary continuity still need a joined observation. 2729 demonstrates Training entry/exit, not post-Training backpack equality or worn identity. No cycle close.",
+  "budget_reason": "Two bounded checks: correct 2729 snapshot coverage first, then join Journey refusal and reward continuity. The expired night session is not extended."
+}

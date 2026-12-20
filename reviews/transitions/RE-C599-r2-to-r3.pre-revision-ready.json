@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C599",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2723,
+  "review_baseline": 2729,
+  "review_budget": 2,
+  "next_iteration": 2730,
+  "review_by_iteration": 2731,
+  "preserved_iterations": [
+    2724,
+    2725,
+    2726,
+    2727,
+    2728,
+    2729
+  ],
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [
+    2724
+  ],
+  "late_recorded_starts": [
+    2725
+  ],
+  "outcomes": {
+    "2724": "research-only",
+    "2725": "completed",
+    "2726": "completed",
+    "2727": "completed",
+    "2728": "completed",
+    "2729": "completed"
+  },
+  "review_path": "reviews/review-RE-C599-r3.md",
+  "review_sha256": "9588a9a4d2c8a9db5fde9fc68ff6538630d6039f6aed49c261104dc3c82cb2ec",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "71c41b1a288274ef13baa5eae921d1d8c82544860963d786c5d2b19e6b6919b9",
+    "AUTONOMOUS_RE_REPORTS.md": "2d7752629bcb7d954475d8f97962c3d11ba8610eadc193912cb34c45973a7bb3",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "153134e0eb62e0585cf8eb02f2a751c9285b7955dbe0f4b0b9fcb5add3352be6",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "a2867693b74705fe4496682fbdd70ebda2bd31c7157c38a07cdccf13e09cf01f",
+    "reviews/review-RE-C599-r3.md": "9588a9a4d2c8a9db5fde9fc68ff6538630d6039f6aed49c261104dc3c82cb2ec",
+    "reviews/workflow-status.json": "8d73d67f9da2eb642eaac91d35e9f31acd819b5a32d4e79779575ec9e9ad0b9e"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C599/task-plan-r2.md",
+    "reports": "reviews/archive/RE-C599/iteration-reports-r2-to-r3.md"
+  },
+  "helper_decision": "review_due",
+  "review_trigger": "2727-2729 exhausted r2 N=3. Review complete; no pending agent recorded in workflow status.",
+  "prior_activation": {
+    "id": "RE-C599-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C599-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
+  }
+}
