@@ -1,0 +1,18 @@
+{
+  "title": "Busy refusal on the selected admitted entry is inert and the executed selected cast changes only its projected fields",
+  "date": "2026-12-20",
+  "iteration": "Iteration2760",
+  "cycle": "RE-C602 r3/G4",
+  "base_commit": "219c316a5e",
+  "prior": "evidence/rl5-spellbook-selector-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k entry_cast_isolation"
+  ],
+  "behavior": {
+    "fact": "In the withdrawn RL_5 Training viewer at 1280x720 and 1440x1040 (--training-mode full): the cast control's selector lists the three entries. During an NPC turn, entry 3 (elem_brick_wall) is selected through the selector's registered <<ListboxSelect>> event while its projection admits a cast; the Cast refusal at callback entry keeps the selection on [2] and leaves the complete sample (pools, LIFE, alive, mirror, index, round, current, positions, cell, pending work, rng, arm_rng) unchanged. The NPC turn completes normally (5 ordered events, not cancelled, hero returns in round 2) and the busy run's returned sample, ordered NPC events and turn summary equal the quiet run. Afterwards entry 1 is selected and cast: idle ticks are inert, and the cast changes only pools [50,38]->[37,18], LIFE 35->26, mirror and index, with owner, round, positions, cell, pending, alive, rng and arm_rng equal.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY value-level hidden-Tk comparison; no valid no-cast control exists (a run without the executed cast diverges in AP/turn structure), so the cast isolation rests on consecutive samples; the projection shares resolve_entry_cast with the product and uses draw 0.",
+  "state_integrity": {"recorded_at_iteration": 2760},
+  "port_only": true
+}

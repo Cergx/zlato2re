@@ -9765,7 +9765,9 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             # busy attempt on the admitted first entry: refused, nothing
             # changes, and its own projection admits a cast
             busy = run['busy']
-            self.assertEqual(busy['before']['cast_index'], 0, where)
+            self.assertEqual(busy['selected'], [2], where)
+            self.assertEqual(busy['before']['cast_index'], 2, where)
+            self.assertEqual(busy['selection_after'], [2], where)
             self.assertTrue(busy['projection']['cast'], (where, busy))
             self.assertIn('refused', busy['label'].lower(), where)
             self.assertIn('choice is kept', busy['label'], where)
@@ -9813,6 +9815,20 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         from scenario_demo import spell_cast_projection
         inputs = ui.state['saved_cast']
         entries = list(inputs[4])
+        selectors = [widget for widget in widgets(cast.master)
+                     if isinstance(widget, tkinter.Listbox)
+                     and list(widget.get(0, 'end')) == entries]
+        run['selector_count'] = len(selectors)
+        selector = selectors[0] if selectors else None
+        run['selector_values'] = (None if selector is None
+                                  else list(selector.get(0, 'end')))
+
+        def select(index):
+            selector.selection_clear(0, 'end')
+            selector.selection_set(index)
+            selector.event_generate('<<ListboxSelect>>')
+            root.update()
+            return list(selector.curselection())
 
         def sample():
             positions = st.get('positions') or {}
@@ -9845,8 +9861,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         run['npc_started'] = pump(
             lambda: ui.state.get('npc_turn') is not None, 10)
         turn = ui.state.get('npc_turn')
+        # the selected entry is admitted; the busy refusal must keep it
+        busy_index = 2 % len(entries)
+        selected = select(busy_index)
         busy_before = sample()
-        busy_index = busy_before['cast_index'] % len(entries)
         busy_projection = spell_cast_projection(
             (busy_before['life'], busy_before['pools'][0],
              busy_before['pools'][1]),
@@ -9858,6 +9876,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             busy_label = str(ui.label.cget('text'))
         busy_after = sample()
         run['busy'] = {'attempt': attempt, 'entry': entries[busy_index],
+                       'selected': selected,
+                       'selection_after': list(selector.curselection()),
                        'projection': busy_projection,
                        'before': busy_before, 'after': busy_after,
                        'label': busy_label}
@@ -9874,6 +9894,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         run['turns'] = {'round_after': sk['round'],
                         'current_after': sk.get('current')}
         # then the executed entry: only its projected fields may change
+        select(0)
         before_cast = sample()
         entry = entries[0]
         projection = spell_cast_projection(

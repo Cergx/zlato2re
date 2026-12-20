@@ -68,3 +68,15 @@
 - The 2756 assertion of selector absence is replaced by the actual values - new behavior, not a weakened check.
 - per_entry_cast_chain 1 OK (6 s), 6 cast tests OK (79 s), 2 feedback tests OK (159 s), test_skirmish_ui 18 OK. evidence/rl5-spellbook-selector-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2760, "iteration_id": "Iteration2760", "cycle_id": "RE-C602", "started_utc": "2026-12-20T17:07:31.848902+00:00"} -->
+
+<!-- re-report {"iteration": 2760, "iteration_id": "Iteration2760", "cycle_id": "RE-C602", "outcome": "completed", "body_sha256": "8ab7774f2bb19d2ee0633d29385f91ac461fe8159cbb48d781e0db86526ea0c3"} -->
+## Iteration2760 (RE-C602 r3/G4): selected-entry busy refusal and isolation
+
+- Start recorded LATE after the work (counted normally); third late start in the session (2753, 2755, 2760) - a repeated process defect.
+- During an NPC turn entry 3 (`elem_brick_wall`) is selected through the selector's registered event while its projection admits a cast: the Cast refusal at callback entry keeps the selection on [2] and leaves the complete sample unchanged; the NPC turn completes normally (5 ordered events, not cancelled, hero round 2) and the busy run's returned sample, ordered events and turn summary equal the quiet run.
+- Afterwards entry 1 is selected and cast: idle ticks are inert, and the cast changes only pools [50,38]->[37,18], LIFE 35->26, mirror and index, with owner, round, positions, cell, pending, alive, `rng` and `arm_rng` equal.
+- Limit: no valid no-cast control exists (a run without the executed cast diverges in AP/turn structure); recorded instead of forcing one. PORT_ONLY value-level sampling.
+- entry_cast_isolation 1 OK (22 s). evidence/rl5-selected-busy-and-isolation-20261220.json.
+<!-- /re-report -->
