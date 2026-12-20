@@ -1,0 +1,22 @@
+{
+  "title": "A cast during the NPC turn is refused; Training off restores the snapshot",
+  "date": "2026-12-20",
+  "iteration": "Iteration2745",
+  "cycle": "RE-C601 r1/G4",
+  "base_commit": "15c200a3cd",
+  "prior": "evidence/rl5-self-cast-then-move-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k cast_refusal",
+    "python tests/test_skirmish_ui.py",
+    "python tests/test_training_walk.py"
+  ],
+  "behavior": {
+    "red_before": "During the NPC turn the Cast button was NOT refused: run_demo_cast had no busy admission and wrote the hero pools, LIFE and the saved cast mirror while the NPC owned the turn.",
+    "fact": "run_demo_cast now asks the same busy admission as the attack, the order and End turn: during the NPC turn (and any hero attack/move presentation) it refuses with the installed reason 'Demo cast refused: <reason> - no cast was made, the spellbook choice is kept' and consumes no spellbook choice. Measured at 1280x720 and 1440x1040: pools, LIFE, saved mirror, cast index, RNG state and the turn object are unchanged by the refusal. Training off restores the pre-Training mirror, cell and pools; a re-entered cast is fresh (one LIFE effect from the restored pools).",
+    "green_after": "The hidden test asserts the refusal text and every unchanged field, then the restoration and the fresh cast.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY. The unaffordable cast on an otherwise idle turn is not covered yet; the deterministic projection uses draw 0. Movement combat remains unbound before the first order.",
+  "state_integrity": {"recorded_at_iteration": 2745},
+  "port_only": true
+}

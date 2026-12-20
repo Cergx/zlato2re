@@ -12,3 +12,15 @@
 - Limits: the deterministic projection uses draw 0, not a native draw; the movement combat object is not bound before the first order (recorded), so the AP agreement is measured during the walk.
 - tests/test_skirmish_viewer_path.py -k self_cast 1 OK. evidence/rl5-self-cast-then-move-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2745, "iteration_id": "Iteration2745", "cycle_id": "RE-C601", "started_utc": "2026-12-20T12:47:22.643989+00:00"} -->
+
+<!-- re-report {"iteration": 2745, "iteration_id": "Iteration2745", "cycle_id": "RE-C601", "outcome": "completed", "body_sha256": "a6842bdf21d1405f1016cf293f0b621222dda683d7baf413c5bf926fcba93d3a"} -->
+## Iteration2745 (RE-C601 r1/G4): a busy cast is refused, Training restores
+
+- RED first: during the NPC turn the Cast button was not refused - run_demo_cast had no busy admission and wrote pools, LIFE and the saved mirror while the NPC owned the turn.
+- Fix: run_demo_cast asks the same busy admission as attack/order/End turn; during the NPC turn or any hero presentation it refuses with an installed reason and keeps the spellbook choice. At both sizes pools, LIFE, mirror, cast index, RNG state and the turn object are unchanged by the refusal.
+- Training off restores the pre-Training mirror, cell and pools; a re-entered cast is fresh (one LIFE effect from the restored pools).
+- test_skirmish_viewer_path -k cast_refusal 1 OK, test_skirmish_ui 18 OK, test_training_walk 94 OK. evidence/rl5-cast-busy-refusal-and-restore-20261220.json.
+- Remaining r1 items: the unaffordable cast on an idle hero turn; details-scrolling reachability is asserted (the Cast control is laid out).
+<!-- /re-report -->

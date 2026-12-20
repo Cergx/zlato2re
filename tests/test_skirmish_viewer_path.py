@@ -9300,6 +9300,128 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                      in move['ap_samples']), after['ap'])
             self.assertLessEqual(move['ap_after'], after['ap'])
 
+    def test_training_cast_refusal_and_restore(self):
+        """A cast during the NPC turn is refused and changes nothing; leaving
+        Training restores the snapshot and a re-entered cast is fresh."""
+        import json
+        out = os.path.join(ROOT, 'runs', 're-c600-2734')
+        os.makedirs(out, exist_ok=True)
+        for width, height in ((1280, 720), (1440, 1040)):
+            run = {'size': [width, height]}
+            self._hidden_run(
+                width, height,
+                lambda ctx, run=run: self._cast_refusal_drive(ctx, run),
+                ('--training-mode', 'full'))
+            with open(os.path.join(out, 'cast-refusal-%dx%d.json'
+                                   % (width, height)), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(run, stream, indent=1, default=str)
+            busy = run['busy']
+            # the installed reason, immediately, with no debit, effect,
+            # consumed choice, RNG advance or changed turn
+            self.assertIn('refused', busy['label'].lower(), (width, height))
+            self.assertEqual(busy['before']['pools'], busy['after']['pools'])
+            self.assertEqual(busy['before']['life'], busy['after']['life'])
+            self.assertEqual(busy['before']['mirror'], busy['after']['mirror'])
+            self.assertEqual(busy['before']['cast_index'],
+                             busy['after']['cast_index'])
+            self.assertEqual(busy['before']['rng'], busy['after']['rng'])
+            self.assertEqual(busy['before']['turn'], busy['after']['turn'])
+            # Training off restores the pre-Training snapshot
+            self.assertEqual(run['post']['mirror'], run['pre']['mirror'],
+                             (width, height))
+            self.assertEqual(run['post']['cell'], run['pre']['cell'])
+            self.assertEqual(run['post']['pools'], run['pre']['pools'])
+            # a re-entered cast is fresh: one debit from the restored pools
+            fresh = run['fresh']
+            self.assertTrue(fresh['cast'])
+            self.assertEqual(fresh['pools_before'][0] - fresh['life'],
+                             fresh['life_delta'])
+
+    def _cast_refusal_drive(self, ctx, run):
+        import time
+        import tkinter
+        root = ctx['root']
+        training, end, attack, ground = ctx['find'](root)
+
+        def widgets(parent):
+            out = [parent]
+            for child in parent.winfo_children():
+                out.extend(widgets(child))
+            return out
+
+        cast = next(w for w in widgets(root)
+                    if isinstance(w, tkinter.Button)
+                    and str(w.cget('text')).startswith('Cast demo spell'))
+
+        def pump(until, seconds):
+            stop = time.monotonic() + seconds
+            while time.monotonic() < stop:
+                root.update()
+                if until():
+                    return True
+                time.sleep(0.002)
+            return False
+
+        training.invoke()
+        root.update()
+        ui = ctx['captured'][-1]
+        mv = ui.movement
+        sk = ui.state['skirmish']
+        st = sk['state']
+        # the state right after entering Training: the pre-Training snapshot
+        # is what Training off restores to, and no cast happened yet
+        run['pre'] = {'cast_index': ui.state.get('cast_index'),
+                      'mirror': list(ui.state['saved_cast'][0]),
+                      'cell': list(mv.current_cell),
+                      'pools': [st['life']['hero'], st['pools']['hero'][0],
+                                st['pools']['hero'][1]]}
+        # one successful cast, then the NPC owns the turn
+        cast.invoke()
+        root.update()
+        end.invoke()
+        self.assertTrue(pump(lambda: ui.state.get('npc_turn') is not None,
+                             10))
+        turn = ui.state['npc_turn']
+
+        def sample():
+            return {'pools': list(st['pools']['hero']),
+                    'life': st['life']['hero'],
+                    'mirror': list((ui.state.get('saved_cast')
+                                    or ((None,),))[0]),
+                    'cast_index': ui.state.get('cast_index'),
+                    'rng': sk['rng'].getstate(),
+                    'turn': id(turn)}
+        before = sample()
+        cast.invoke()
+        root.update()
+        after = sample()
+        run['busy'] = {'before': before, 'after': after,
+                       'label': str(ui.label.cget('text'))}
+        # let the NPC turn settle, then leave Training
+        self.assertTrue(pump(lambda: ui.state.get('npc_turn') is None, 240))
+        training.invoke()
+        root.update()
+        run['post'] = {'cast_index': ui.state.get('cast_index'),
+                       'mirror': list(ui.state['saved_cast'][0]),
+                       'cell': list(mv.current_cell),
+                       'pools': None}
+        # back in Training: a fresh cast from the restored state
+        training.invoke()
+        root.update()
+        sk = ui.state['skirmish']
+        st = sk['state']
+        run['post']['pools'] = [st['life']['hero'], st['pools']['hero'][0],
+                                st['pools']['hero'][1]]
+        pools_before = tuple(run['post']['pools'])
+        cast.invoke()
+        root.update()
+        run['fresh'] = {'pools_before': list(pools_before),
+                        'life': st['life']['hero'],
+                        'life_delta': pools_before[0] - st['life']['hero'],
+                        'cast': st['life']['hero'] < pools_before[0],
+                        'label': str(ui.label.cget('text'))}
+
     def _cast_drive(self, ctx, run):
         import time
         import tkinter

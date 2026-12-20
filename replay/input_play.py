@@ -4706,6 +4706,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Demo cast unavailable: no known spells '
                      'in the loaded spellbook')
             return
+        sk = state.get('skirmish')
+        if sk is not None:
+            # the same busy admission as the attack, the order and End turn:
+            # a refused cast consumes no spellbook choice and debits nothing
+            reason = _skirmish_ui().busy_reason()
+            if reason is not None:
+                label.configure(
+                    text='Demo cast refused: %s - no cast was made, the '
+                         'spellbook choice is kept' % reason)
+                return
         index = state.get('cast_index', 0) % len(techs)
         state['cast_index'] = index + 1
         tech = techs[index]
@@ -4714,7 +4724,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # is its mirror; without a skirmish the cast still writes
         # back into saved_cast pools so later actions account for
         # earlier ones. Refusals mutate nothing.
-        sk = state.get('skirmish')
         pools_now = cast_inputs[0]
         if sk is not None:
             st = sk['state']
