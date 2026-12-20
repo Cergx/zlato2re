@@ -1,0 +1,18 @@
+{
+  "title": "RL_5 saved inventory view: one closable window retired by training",
+  "date": "2026-12-20",
+  "iteration": "Iteration2715",
+  "cycle": "RE-C598 r1/G3",
+  "base_commit": "dd5af1beb0",
+  "prior": "evidence/rl5-saved-inventory-surface-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_inventory_hud_hit_opens_the_saved_view"
+  ],
+  "behavior": {
+    "fact": "The saved owner-item Toplevel stays a single closable view: a window-manager dismissal (the registered WM_DELETE_WINDOW command) destroys it and clears the owner state; an open view is retired when Training starts (the training toggle closes it before enabling the battle, so its controls are never stranded over a running turn); after Training is turned off the same map HUD hit opens the snapshot again. Every step was driven by registered Tcl commands at 1280x720 and 1440x1040.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer."
+  },
+  "limits": "PORT_ONLY read-only snapshot. The natural training finish followed by a HUD reopen in the SAME viewer close is not yet driven end to end; the finished-training restore and fresh order are proven separately (evidence/rl5-victory-defeat-continuity-20261220.json).",
+  "state_integrity": {"recorded_at_iteration": 2715},
+  "port_only": true
+}

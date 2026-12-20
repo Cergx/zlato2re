@@ -4716,7 +4716,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         _skirmish_ui().end_turn()
 
     def toggle_skirmish_training():
-        _skirmish_ui().toggle_training()
+        ui = _skirmish_ui()
+        if not ui.training():
+            # Entering training invalidates the READ_ONLY saved view: the
+            # battle owns the map from here, so the snapshot is retired
+            # instead of stranding its controls over a running turn.
+            close_saved_owner_items()
+        ui.toggle_training()
 
     def open_quest_journal():
         if state['current_quests'] is None:

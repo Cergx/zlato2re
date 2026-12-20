@@ -8594,19 +8594,38 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         root.update()
                         self.assertEqual(len(created), 2)
                         created[1].destroy()
-                        # Training ON refuses the HUD hit: no view opens
+                        # window-manager dismissal closes the same view
+                        ctx['click'](ground, *inside)
+                        root.update()
+                        self.assertEqual(len(created), 3)
+                        wm = created[2]
+                        wm.tk.call(wm.tk.call(
+                            'wm', 'protocol', wm, 'WM_DELETE_WINDOW'))
+                        root.update()
+                        self.assertFalse(wm.winfo_exists())
+                        # an open view is retired when Training starts
+                        ctx['click'](ground, *inside)
+                        root.update()
+                        self.assertEqual(len(created), 4)
                         training.invoke()
                         root.update()
+                        self.assertFalse(created[3].winfo_exists())
+                        # Training ON refuses the HUD hit: no view opens
                         ui = ctx['captured'][-1]
                         ctx['click'](ground, *inside)
                         root.update()
-                        self.assertEqual(len(created), 2)
+                        self.assertEqual(len(created), 4)
                         training.invoke()
                         root.update()
                         # an adjacent pixel outside the rect opens no view
                         ctx['click'](ground, *outside)
                         root.update()
-                        self.assertEqual(len(created), 2)
+                        self.assertEqual(len(created), 4)
+                        # after Training OFF the HUD opens the snapshot again
+                        ctx['click'](ground, *inside)
+                        root.update()
+                        self.assertEqual(len(created), 5)
+                        created[4].destroy()
 
                 self._hidden_run(width, height, driver)
                 self.assertEqual(hashlib.sha256(
