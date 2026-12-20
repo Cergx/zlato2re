@@ -1,3 +1,34 @@
+# 2026-12-21 - RE-C610 completed at one start; RE-C611 saved hero sheet
+
+G3, offline PORT_ONLY, baseline 2775. [r1 review](../reviews/review-RE-C610-r1.md) 2776.
+[Reports](../reviews/archive/RE-C610/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C610/closure.json).
+One completed report; no failed, interrupted or unfinished iteration.
+
+2776: the saved owner-item view names a worn record's effective modifier rows
+(effect id, short name or numeric fallback, signed amount) from the same
+`_effective_rows` selection the stats use - template rows for rings and
+bracelets, saved rows otherwise - and one summary line carries the worn set's
+totals from exactly one clocked `hero_card.effect_totals(saved_worn_mods,
+phase, hour, minute)` call. Both sizes on a working copy under runs/: record 0's
+rows exact, record 5 (kind 9, reference 922) `mods: none`, the summary equal to
+an independent direct call and the ungated call, the container ordinal binding
+independently decoded at every ordinal, and the working copy sha256 unchanged.
+Qualified: the plan promised a per-row "mode" the read path does not carry, and
+the view aggregates the raw worn set while `hero_card` applies the load-time
+constitution gate first (nothing dropped on this fixture, so unobserved here).
+
+PORT_ONLY value-level hidden Tk, one admitted save fixture, no native reload
+comparison; the rows are read-only save data plus template inputs, not the
+played character's live effective state. G3 remains PARTIAL.
+
+RE-C611 r1/G3, baseline and review baseline 2776, N=6: the saved owner-item
+view reports the hero sheet the save would load - the gated worn set with the
+container ordinals preserved, a gated record named as not worn at load and
+excluded from the totals, and one sheet summary (maximum LIFE/ENERGY/AP/AC/
+capacity, immunities, named bonuses) from ONE `hero_card(world)` read equal to
+an independent direct call. Offline PORT_ONLY only.
+
 # 2026-12-21 - RE-C609 completed at one start; RE-C610 saved effect detail
 
 G3, offline PORT_ONLY, baseline 2774. [r1 review](../reviews/review-RE-C609-r1.md) 2775.

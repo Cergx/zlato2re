@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C610",
+  "closed_cycle": "RE-C610",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_completed",
+  "status": "completed",
+  "global_milestone": "G3",
+  "baseline_iteration": 2775,
+  "review_baseline": 2775,
+  "reviewed_range": [2776, 2776],
+  "iteration_range": [2776, 2776],
+  "revision_ranges": {
+    "1": [2776, 2776]
+  },
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "completed_iterations": [2776],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "Offline PORT_ONLY RL_5 saved owner-item effect detail: the saved owner-item view names a selected worn record's effective modifier rows (effect id, short name from _BONUS_FIELDS or a numeric fallback, signed amount) using the same _effective_rows selection as the stats (template rows for rings/bracelets, saved rows otherwise), and one summary line reports the worn set's totals from exactly ONE clocked hero_card.effect_totals(saved_worn_mods, phase, hour, minute) call. At 1280x720 and 1440x1040 on a working copy under runs/: record 0's rows exact, record 5 (kind 9, reference 922) 'mods: none', the summary equals an independent direct call and the ungated call (worn-only rows are not clock-gated on this fixture), the container ordinal binding independently decoded at every ordinal, and the working copy sha256 unchanged.",
+  "accepted": [
+    "2776: the saved view names a worn record's effective rows and one worn-set totals summary from a single clocked native aggregation, bound by container ordinal, checked against an independent decode and a direct call, with an unchanged working-copy sha. worn_effect_detail 1 OK (6 s), pair_swap 1 OK, transfer_persists 1 OK, saved_owner 4 OK, test_effect_rows 35 OK, test_hero_card 16 OK."
+  ],
+  "remaining": [
+    "The plan promised rows with 'mode'; the read path carries no worn mode (saved records are (effect, amount); template rows are filtered to (effect, amount); worn rows enter the native combined aggregation as absolute flags 0x40). The delivered signed amount is the honest content, but the plan text overstated it.",
+    "The view aggregates raw saved_worn_mods while hero_card(world) applies the load-time constitution gate first. On the admitted fixture nothing is dropped (independent check with stats (8,11,20,13,9,7,11), level 20), so no disagreement is observable here; on a save with gated clothing the view would show rows and totals the loaded hero does not have.",
+    "The view test asserts only record 0's detail and the empty record; the template branch is exercised by the delivered code but only covered by test_effect_rows, not through the view.",
+    "PORT_ONLY value-level hidden Tk; one admitted save fixture; the rows are read-only save data plus template inputs, not the played character's live effective state; no native reload comparison. G3 remains PARTIAL."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C610-r1.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C610-r1.md",
+  "review_sha256": "bf5e2df6e78e3ec085da0eb55d79a79b467a651d081c526fece7c86ed6fb8c74",
+  "task_plan_path": "reviews/archive/RE-C610/task-plan-r1.md",
+  "task_plan_sha256": "b1610a2db8e16ed7c500074049474e9836fe56bbf8ec207b9b0b53b33ad7f5e0",
+  "reports_path": "reviews/archive/RE-C610/iteration-reports.md",
+  "reports_sha256": "6be30646bcf2cd3ce36f59f62ae5b5fd097c04c4120ec8c9f5ea7814fa20175b",
+  "reporter_required": true,
+  "reporting_note": "RE-C610 only. Supported: worn record modifier rows and worn-set effect totals from one clocked native aggregation in the saved owner-item view, bound by saved container ordinal and checked against an independent decode and a direct call, with unchanged working-copy bytes. Limits: PORT_ONLY value-level hidden Tk, one admitted save fixture, no worn mode exists, the load-time gate is not applied by the view, no native reload comparison.",
+  "next_cycle": "RE-C611"
+}

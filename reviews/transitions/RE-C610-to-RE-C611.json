@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C610-to-RE-C611",
+  "closed_cycle": "RE-C610",
+  "next_cycle": "RE-C611",
+  "review_path": "reviews/review-RE-C610-r1.md",
+  "review_sha256": "bf5e2df6e78e3ec085da0eb55d79a79b467a651d081c526fece7c86ed6fb8c74",
+  "next_plan_sha256": "72563202e222968e3694863d798f4c1958045475a02e76f80fc835ce872c640e",
+  "global_plan_sha256": "0e14cc2a2a916cbfcf7e827c124d7aee31693ddfb1872bd9d72a235005ffd3eb",
+  "user_actions_sha256": "54c3fc61f0aeb479615f4111f1877ae61edfa925693d68132ca47fc5382afaf2",
+  "reports_sha256": "c0973c32e8481a71e6b8eca6549ba98f5e85a1024a16b859683147507b77910d",
+  "closure_path": "reviews/archive/RE-C610/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C610/task-plan-r1.md",
+      "sha256": "b1610a2db8e16ed7c500074049474e9836fe56bbf8ec207b9b0b53b33ad7f5e0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C610/iteration-reports.md",
+      "sha256": "6be30646bcf2cd3ce36f59f62ae5b5fd097c04c4120ec8c9f5ea7814fa20175b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C610/closure.json",
+      "sha256": "ec00fc59644aba14407794cb45fb989709d770d185308713c149f3f6cfae18b0"
+    }
+  ],
+  "reporter_required": true,
+  "recommended_state_alignment": "- Iteration: 2776 (unchanged; the review and transition add no RE start).\n- Current NEXT: RE-C611 r1/G3 active (baseline 2776, review baseline 2776, N=6, first possible start 2777; review after 2782/exclusive 2783 or earlier on acceptance). RE-C610 closed COMPLETED at one start (2776): the saved owner-item view named a worn record's effective modifier rows (template rows for rings/bracelets, saved rows otherwise) and one summary line carried the worn set's totals from exactly one clocked hero_card.effect_totals call, bound by saved container ordinal and checked against an independent decode and a direct call, with unchanged working-copy sha at both sizes. Qualified: the plan promised a per-row mode the read path does not carry, and the view aggregates the raw worn set while hero_card applies the load-time constitution gate first (nothing dropped on the admitted fixture, so unobserved there). PORT_ONLY limits stay. Next: begin Iteration 2777 for RE-C611 r1 (saved view reports the hero sheet the save would load: gated worn set with preserved container ordinals, gated record named as not worn at load and excluded from the totals, one sheet summary from ONE hero_card(world) read equal to an independent direct call).\n- Keep the Iteration2776 record and its RE-C610 cycle context in place; no new cycle line is needed beyond the NEXT above."
+}
