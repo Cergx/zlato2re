@@ -1,0 +1,18 @@
+{
+  "title": "The busy refusals change only feedback: the busy and quiet runs match on the model",
+  "date": "2026-12-20",
+  "iteration": "Iteration2736",
+  "cycle": "RE-C600 r1/G4",
+  "base_commit": "1eee8a76d4",
+  "prior": "evidence/rl5-turn-feedback-two-sizes-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k turn_feedback"
+  ],
+  "behavior": {
+    "fact": "At 1280x720 and 1440x1040 the same joined sequence runs twice - once with refused Attack/End turn/order attempts during the shot presentation and the NPC response, once without them - and the outcomes are equal: the final model (round, current, AP, both LIFE values, ammo, positions, both RNG getstates), the NPC turn's executed event list, and the transition counts (one NPC turn, two hero attacks). The refusals therefore change only the feedback text, with no extra roll, debit, turn or duplicate presentation.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes through the full Training button route."
+  },
+  "limits": "PORT_ONLY; the deterministic seeded run reaches the lethal second response in both variants, so the surviving-hero second return is still not exercised. The busy/quiet comparison covers the button route.",
+  "state_integrity": {"recorded_at_iteration": 2736},
+  "port_only": true
+}

@@ -24,3 +24,14 @@
 - Boundary recorded honestly: the visible-body left-click/preview-off route is not in this longer sequence (its body point has no settled camera snapshot, `_lmb_available` asserts camera None); the dedicated last-AP test already covers that shot at both sizes.
 - tests/test_skirmish_viewer_path.py full 70 OK (541 s). Test-only change; evidence/rl5-turn-feedback-two-sizes-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2736, "iteration_id": "Iteration2736", "cycle_id": "RE-C600", "started_utc": "2026-12-20T11:00:55.529244+00:00"} -->
+
+<!-- re-report {"iteration": 2736, "iteration_id": "Iteration2736", "cycle_id": "RE-C600", "outcome": "completed", "body_sha256": "7dcbc70ef93cf71ea0d44a9378ce3e047d0823c6d2c9f75c1b51179b0e6af082"} -->
+## Iteration2736 (RE-C600 r1/G4): a refusal changes only the feedback
+
+- The joined viewer test now runs the same sequence twice per size (1280x720, 1440x1040): once with refused Attack/End turn/order attempts during the shot presentation and the NPC response, once quiet. The outcomes are asserted equal: the final model (round, current, AP, both LIFE, ammo, positions, both RNG getstates), the NPC turn's executed events and the transition counts (one NPC turn, two hero attacks).
+- So a refusal adds no roll, no debit, no turn and no duplicate presentation - it changes the feedback text only. The earlier preservation checks stay.
+- tests/test_skirmish_viewer_path.py full 70 OK (568 s). Test-only; evidence/rl5-busy-refusal-feedback-only-20261220.json.
+- Limit kept: the seeded run reaches the lethal second response in both variants; the surviving-hero second return is still not exercised.
+<!-- /re-report -->

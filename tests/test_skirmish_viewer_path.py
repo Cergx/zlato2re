@@ -9105,15 +9105,28 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         # longer sequence its body point has no settled camera snapshot
         # (_lmb_available asserts camera None), so it is not duplicated.
         for width, height in ((1280, 720), (1440, 1040)):
-            run = {'size': [width, height], 'labels': []}
-            self._hidden_run(
-                width, height,
-                lambda ctx, run=run: self._feedback_drive(ctx, run), flags)
-            with open(os.path.join(out, 'feedback-%dx%d.json'
-                                   % (width, height)), 'w',
-                      encoding='utf-8') as stream:
-                json.dump(run, stream, indent=1, default=str)
-            self._feedback_checks(run)
+            runs = {}
+            for busy in (True, False):
+                run = {'size': [width, height], 'busy': busy, 'labels': []}
+                self._hidden_run(
+                    width, height,
+                    lambda ctx, run=run, busy=busy:
+                        self._feedback_drive(ctx, run, busy), flags)
+                with open(os.path.join(
+                        out, 'feedback-%dx%d-%s.json'
+                        % (width, height, 'busy' if busy else 'quiet')),
+                        'w', encoding='utf-8') as stream:
+                    json.dump(run, stream, indent=1, default=str)
+                runs[busy] = run
+            self._feedback_checks(runs[True])
+            # the refusals changed only the feedback: the model, the RNG
+            # state, the NPC events and the one-turn/one-shot counts match
+            self.assertEqual(runs[True]['final_model'],
+                             runs[False]['final_model'], (width, height))
+            self.assertEqual(runs[True]['npc_events'],
+                             runs[False]['npc_events'], (width, height))
+            self.assertEqual(runs[True]['summary'], runs[False]['summary'],
+                             (width, height))
 
     def _feedback_checks(self, run):
         where = run['size']
@@ -9174,7 +9187,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             order = rows['next-order']
             self.assertTrue(order['accepted'], where)
 
-    def _feedback_drive(self, ctx, run):
+    def _feedback_drive(self, ctx, run, busy=True):
         import time
         root = ctx['root']
         training, end, attack, ground = ctx['find'](root)
@@ -9225,23 +9238,30 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertTrue(pump(
                 lambda: ui.state.get('walk_command') is None, 60), cell)
         self.assertEqual(mv.combat.ap, 12)
+        capture('ready')
         shoot()
         root.update()
         capture('shot')
-        for action, call in (
-                ('attack', attack.invoke), ('end', end.invoke),
-                ('move', lambda: ctx['click'](ground, *point((69, 86))))):
-            call()
-            capture('shot-refused-' + action)
+        if busy:
+            for action, call in (
+                    ('attack', attack.invoke), ('end', end.invoke),
+                    ('move',
+                     lambda: ctx['click'](ground, *point((69, 86))))):
+                call()
+                capture('shot-refused-' + action)
+                root.update()
+        else:
             root.update()
         self.assertTrue(pump(lambda: ui.state.get('npc_turn') is not None,
                              10))
+        turn = ui.state['npc_turn']
         capture('npc-start')
-        for action, call in (
-                ('attack', attack.invoke), ('end', end.invoke)):
-            call()
-            capture('npc-refused-' + action)
-            root.update()
+        if busy:
+            for action, call in (
+                    ('attack', attack.invoke), ('end', end.invoke)):
+                call()
+                capture('npc-refused-' + action)
+                root.update()
         self.assertTrue(pump(lambda: ui.state.get('npc_turn') is None, 240))
         capture('returned')
         preview = ui.attack_preview()
@@ -9260,13 +9280,33 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                              10))
         self.assertTrue(pump(lambda: ui.state.get('npc_turn') is None, 240))
         capture('second-returned')
+        run['npc_events'] = [dict(event) for event in turn['events']]
+        run['final_model'] = {
+            'round': sk['round'], 'current': sk.get('current'),
+            'ap': mv.combat.ap if mv.combat else None,
+            'hero_life': sk['state']['life']['hero'],
+            'ilon_life': sk['state']['life']['ilon'],
+            'ammo': sum(left for _uid, left in sk['state']['ammo']['hero']),
+            'positions': {key: tuple(value) for key, value
+                          in sk['state']['positions'].items()},
+            'rng': sk['rng'].getstate(),
+            'arm_rng': sk['arm_rng'].getstate()}
+        starts = {'npc_turn': 0, 'hero_attack': 0}
+        previous = {'npc_turn': False, 'hero_attack': False}
+        for row in run['labels']:
+            for key in starts:
+                if row[key] and not previous[key]:
+                    starts[key] += 1
+                previous[key] = row[key]
+        run['summary'] = starts
         if not sk['state']['alive'].get('hero'):
             # the second response was lethal: the held result, one
             # automatic restore, then a fresh Training accepts an order
             self.assertTrue(pump(
                 lambda: not ui.state.get('skirmish_training'), 120))
             root.update()
-            capture('restored')
+            capture('restored',
+                    training=bool(ui.state.get('skirmish_training')))
             training.invoke()
             root.update()
             accepted = False
