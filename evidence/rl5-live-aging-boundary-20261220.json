@@ -1,0 +1,18 @@
+{
+  "title": "Round-2 aging is observed and asserted; the round-3 live removal is a recorded boundary after a deterministic retreat search",
+  "date": "2026-12-20",
+  "iteration": "Iteration2767",
+  "cycle": "RE-C607 r1/G4",
+  "base_commit": "7ad3bacc19",
+  "prior": "evidence/rl5-shared-save-clock-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k per_entry_cast_chain"
+  ],
+  "behavior": {
+    "fact": "Round 2 (after the first NPC response) is observed and asserted in the withdrawn RL_5 Training viewer at 1280x720 and 1440x1040: the live record is (19, 16, 1104, 0x100, -1), the provenance list is aligned on elem_brick_wall, demo_cast_effect_totals is {19: 16}, and combined_effect_totals equals the direct clocked hero_card.effect_totals(worn rows, status_records, phase, hour, minute) call. To reach round 3 alive, a deterministic retreat search was run through the product's own preview_command over rings radius 10..3 around the hero (416 previews): 149 cells were admitted, every admitted cell was clicked through the registered ground binding, and none started a walk or moved the hero (recorded per row); the hero also stands at LIFE 15 after the first response. The round-3 live removal is therefore not reachable on this route and stays a recorded boundary; the removal at elapsed 2 with the real record is proven on the ported model, and the reader returns {} there. Training off restores the pre-ON values and on starts empty.",
+    "confidence": "PROVEN for the round-2 live record and totals at both sizes; the round-3 removal is a recorded boundary, proven on the ported model with the real record."
+  },
+  "limits": "PORT_ONLY value-level hidden-Tk sampling; one live record; the retreat search is bounded to rings 10..3 and to the registered click; the model expiry is not a live battle observation.",
+  "state_integrity": {"recorded_at_iteration": 2767},
+  "port_only": true
+}

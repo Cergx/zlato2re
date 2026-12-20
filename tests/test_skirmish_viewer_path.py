@@ -9711,10 +9711,20 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     [record], 2)), {}, where)
             # a retreat may let the second response be survived: if it was,
             # the removal is observed live in the consumer
+            self.assertTrue(run['retreat_attempts'], where)
             live = run.get('live_expiry')
-            if live is not None and live['training']:
+            if (live is not None and live['training']
+                    and live['hero_alive']):
+                self.assertEqual(live['round'], 3, where)
                 self.assertEqual(live['records'], [], where)
+                self.assertEqual(live['sources'], [], where)
                 self.assertEqual(live['totals'], {}, where)
+                self.assertEqual(
+                    live['combined'],
+                    combined_call(
+                        run['worn_mods'], status_records=[],
+                        phase=expected_clock[0], hour=expected_clock[1],
+                        minute=expected_clock[2]), where)
             # Training off restores the pre-ON ledger and on starts empty
             self.assertIsNone(run['fresh']['effects_off'], where)
             self.assertIsNone(run['fresh']['effects_on'], where)
@@ -9739,6 +9749,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         training.invoke()
         root.update()
         ui = ctx['captured'][-1]
+        mv = ui.movement
         sk = ui.state['skirmish']
         st = sk['state']
         from scenario_demo import spell_cast_projection
@@ -9836,25 +9847,68 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             'selection_after': selection_after_busy,
             'label': busy_label,
             'npc_completed': ui.state.get('npc_turn') is None}
-        # one retreat attempt: if the next response is survived, the
-        # round-3 removal is observed live; otherwise the boundary is
-        # recorded and the model reversion stays the proof
+        # one retreat attempt: the cells are tried in order through the
+        # product's own preview, and every attempt is recorded; if the next
+        # response is survived, the round-3 removal is observed live,
+        # otherwise the boundary is recorded and the model stays the proof
+        attempts = []
         retreat = {'requested': None, 'accepted': False}
-        for cell in ((64, 78), (62, 76), (66, 79), (68, 80)):
+        hero_now = tuple(mv.current_cell)
+        # deterministic search: farthest ring first, every preview recorded
+        candidates = []
+        for radius in range(10, 2, -1):
+            ring = []
+            for dx in range(-radius, radius + 1):
+                ring += [(hero_now[0] + dx, hero_now[1] - radius),
+                         (hero_now[0] + dx, hero_now[1] + radius)]
+            for dy in range(-radius + 1, radius):
+                ring += [(hero_now[0] - radius, hero_now[1] + dy),
+                         (hero_now[0] + radius, hero_now[1] + dy)]
+            candidates += ring
+        admitted = []
+        for cell in candidates:
+            guess = mv.preview_command(cell, mv.tick_clock or 0,
+                                       ap=st['pools']['hero'][1])
+            row = {'cell': list(cell),
+                   'preview': bool(guess.get('accepted')),
+                   'refusal': guess.get('refusal'),
+                   'cost': guess.get('cost')}
+            attempts.append(row)
+            if row['preview']:
+                admitted.append(row)
+        # farthest from Ilon first, then the cheapest
+        ilon = tuple((sk['state'].get('positions') or {}).get('ilon') or ())
+        admitted.sort(key=lambda row: (
+            -((row['cell'][0] - ilon[0]) ** 2
+              + (row['cell'][1] - ilon[1]) ** 2), row['cost'] or 0))
+        for row in admitted:
             view = widget_map_view(root, ctx['captured'][-1], ground)
             x, y = (round(v) for v in view.world_to_widget(
-                (cell[0] * 12 + 6, cell[1] * 9 + 4)))
+                (row['cell'][0] * 12 + 6, row['cell'][1] * 9 + 4)))
+            before = (tuple(mv.current_cell), st['pools']['hero'][1])
             ctx['click'](ground, x, y)
-            if ui.state.get('walk_command') is not None:
-                retreat = {'requested': list(cell), 'accepted': True}
+            root.update()
+            row['clicked'] = True
+            row['moved'] = tuple(mv.current_cell) != before[0]
+            row['walk'] = ui.state.get('walk_command') is not None
+            row['ap_before'], row['ap_after'] = (before[1],
+                                                st['pools']['hero'][1])
+            if row['moved'] or row['walk']:
+                retreat = {'requested': list(row['cell']),
+                           'accepted': True}
                 break
+            row['click_error'] = getattr(mv, 'route_error', None)
+            row['click_label'] = str(ui.label.cget('text'))[:120]
+        run['retreat_attempts'] = attempts
         if retreat['accepted']:
             stop = time.monotonic() + 60
-            while (time.monotonic() < stop
-                   and ui.state.get('walk_command') is not None):
+            while time.monotonic() < stop and (
+                    ui.state.get('walk_command') is not None
+                    or ui.state.get('hero_attack') is not None):
                 root.update()
                 time.sleep(0.002)
             retreat['settled'] = list(mv.current_cell)
+            retreat['ap_after'] = st['pools']['hero'][1]
         run['retreat'] = retreat
         if retreat['accepted'] and sk['state']['alive'].get('hero'):
             end.invoke()
@@ -9866,8 +9920,11 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             run['live_expiry'] = {
                 'round': sk['round'],
                 'training': bool(ui.state.get('skirmish_training')),
+                'hero_alive': bool(sk['state']['alive'].get('hero')),
                 'records': ui.state.get('demo_cast_effects'),
-                'totals': ui.state.get('demo_cast_effect_totals')}
+                'sources': ui.state.get('demo_cast_effect_sources'),
+                'totals': ui.state.get('demo_cast_effect_totals'),
+                'combined': ui.state.get('combined_effect_totals')}
         # a fresh Training session starts again at the first entry
         was_training = ui.training()
         if was_training:
