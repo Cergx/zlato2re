@@ -617,7 +617,7 @@ class SkirmishUI:
         self._guard('attack', self._attack)
 
     def _attack(self):
-        from combat_sim import skirmish_action
+        from combat_sim import hero_handover_due, skirmish_action
         if self._busy():
             return
         sk = self.ensure()
@@ -633,7 +633,13 @@ class SkirmishUI:
             positions['hero'] = tuple(self.movement.current_cell)
         before = (sk.get('round'), sk.get('current'),
                   bool(self.state.get('skirmish_training')))
-        events = skirmish_action(sk)
+        ap_before = st['pools']['hero'][1]
+        stepped = self._stepped_turn_enabled()
+        events = skirmish_action(sk, defer_turn=stepped)
+        # The last-AP handover is the End turn run, stepped: it starts now
+        # or, when the shot has its own presentation, when that ends - so
+        # the zero-AP state, the shot and the reaction are shown first.
+        handover = stepped and hero_handover_due(st, ap_before)
         lethal = (bool(self.state.get('training_hero_attacks'))
                   and self.training() and self._lethal_hero_packet(events))
         if lethal:
@@ -657,6 +663,12 @@ class SkirmishUI:
             self.finish(sk, events)
         if self.state.get('training_hero_attacks'):
             self._start_hero_attack(sk, events, before, lethal=lethal)
+            record = self.state.get('hero_attack')
+            if handover and record is not None:
+                record['handover'] = events
+                handover = False
+        if handover:
+            self._start_npc_turn(sk, events)
 
     def _participant_person_id(self, actor):
         """The placed child's person id of one skirmish actor, or None.
@@ -719,6 +731,7 @@ class SkirmishUI:
             return False
         if not self.state.get('training_hero_attacks'):
             self.state['hero_attack'] = None
+            self._hero_attack_handover(record)
             if record.get('victory') and self.training():
                 self._end_training(self._victory_reason(record))
             return True
@@ -733,6 +746,7 @@ class SkirmishUI:
             end_ms = max(end_ms, columns * HERO_ATTACK_FRAME_MS)
         if elapsed >= end_ms:
             self.state['hero_attack'] = None
+            self._hero_attack_handover(record)
             if record.get('victory') and self.training():
                 self._end_training(self._victory_reason(record))
             return True
@@ -749,6 +763,17 @@ class SkirmishUI:
                 record['target_column'] = target
                 changed = True
         return changed
+
+    def _hero_attack_handover(self, record):
+        """Start the deferred last-AP turn once the shot's show is over.
+
+        The same single stepped run as End turn; a training that was
+        turned off meanwhile restores its snapshot and starts nothing.
+        """
+        events = record.get('handover')
+        sk = self.state.get('skirmish')
+        if events and sk is not None and self.training():
+            self._start_npc_turn(sk, events)
 
     @staticmethod
     def _victory_reason(record):

@@ -1,0 +1,38 @@
+{
+  "title": "RL_5 last-AP hero shot hands the turn to the drawn NPC run",
+  "date": "2026-12-20",
+  "iteration": "Iteration2705",
+  "cycle": "RE-C597 r2/G6",
+  "base_commit": "bc155ad140",
+  "prior": "commit bc155ad140 (the walk handover uses the same _cycle_turns_steps run); commit 800a9a3335 (placement forecast)",
+  "reproduction": [
+    "python tests/test_training_walk.py TrainingWalkTest.test_last_ap_shot_hands_the_turn_to_the_stepped_run",
+    "python tests/test_training_walk.py TrainingWalkTest.test_last_ap_shot_without_the_flag_keeps_the_synchronous_path",
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_last_ap_shot_through_the_hidden_viewer"
+  ],
+  "sources": [
+    "replay/combat_sim.py skirmish_action/_cycle_turns_steps (this checkout)",
+    "replay/skirmish_ui.py _attack/_start_hero_attack/hero_attack_tick/_start_npc_turn",
+    "runs/night-autonomy-20261220/2705-scope/ (route scan, ablation log, fixed module hashes)",
+    "runs/night-autonomy-20261220/shot-tk/ (hidden Tk manifests: installed PhotoImage names, sampled columns, reactions, LIFE/AP/ammo)"
+  ],
+  "defect": {
+    "fact": "A hero shot that spent the last AP drained the whole turn cycle synchronously inside the same skirmish_action call (round 2, Ilon already at her stop, every NPC event at once), and _start_hero_attack then skipped the shot's own presentation because the turn had already cycled (after != before).",
+    "confidence": "PROVEN by the ablation: with the pre-fix modules the new unit test fails (round 2 != 1); the fixed modules restore green (sha256 of both ablated and restored files retained).",
+    "scope": "RL_5 training viewer, PORT_ONLY presentation; no native claim."
+  },
+  "fix": {
+    "fact": "hero_handover_due(st, ap_before) is the one predicate (pool was positive, is now zero, battle not over). skirmish_action(defer_turn=True) leaves the cycle to the caller; SkirmishUI._attack starts the SAME _cycle_turns_steps run (_start_npc_turn, shared with End turn) after the shot's presentation ends (or immediately without it). The synchronous default and the mode without --training-npc-walk keep draining the cycle inside the call.",
+    "evidence": "the stepped turn journal equals the synchronous journal exactly and the final model (positions, LIFE, pools, ammo, RNG states, round, saved_cast, occupancy, walker) is equal."
+  },
+  "boundary_observed": {
+    "fact": "At the handover the viewer shows hero AP 0 (pool and executor), saved_cast (80,50,0), Ilon still at her start (73,78), round 1, the hero attack presentation pending and no npc_turn yet; a repeated or frozen clock advances nothing, and Attack/movement/End turn are refused while the presentation or the NPC run is pending.",
+    "confidence": "PROVEN in the hidden Tk run and the unit test."
+  },
+  "hidden_tk": {
+    "fact": "At 1280x720 and 1440x1040 the shot driven by the Attack button (route preview on) and by LMB on the visible Ilon body (route preview off) spends one shot and one ammo, starts no walk, draws several shooter columns and the target reaction columns before the NPC run, and accepts the next order after the turn.",
+    "artifact": "runs/night-autonomy-20261220/shot-tk/"
+  },
+  "port_only": true,
+  "native_status": "not observed in this session; no native rule claimed"
+}

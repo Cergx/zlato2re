@@ -669,12 +669,26 @@ def skirmish_start(sk) -> list:
     return events
 
 
-def skirmish_action(sk) -> list:
+def hero_handover_due(st, ap_before):
+    """Whether the last hero action spent its AP and the turn must pass.
+
+    One predicate for the synchronous cycle inside skirmish_action and
+    the stepped viewer handover (the End turn run): a refusal at zero AP
+    debits nothing and never passes the turn.
+    """
+    return (ap_before > 0 and st['pools']['hero'][1] <= 0
+            and not battle_over(st))
+
+
+def skirmish_action(sk, defer_turn=False) -> list:
     """ONE action by the current (hero) actor this turn.
 
     Never passes the turn, on success or refusal (native: the
     player may act repeatedly until Space; refusals cost nothing).
     No-op [] when the battle is over or it is not the hero's turn.
+    defer_turn=True leaves the last-AP handover to the caller as one
+    stepped run (the viewer starts it after the shot's presentation);
+    the synchronous default keeps draining the cycle here.
     """
     st = sk['state']
     if battle_over(st) or sk.get('current') != 'hero':
@@ -689,11 +703,11 @@ def skirmish_action(sk) -> list:
         # One reserve: the shared executor mirrors the model's hero AP
         # after an attack, exactly as skirmish_move mirrors it on entry.
         sk['movement'].combat.ap = st['pools']['hero'][1]
-    if st['pools']['hero'][1] < ap_before and st['pools']['hero'][1] <= 0 \
-            and not battle_over(st):
+    if hero_handover_due(st, ap_before) and not defer_turn:
         # The action spent the last AP: the turn ends here, once. The
         # next command runs in the new turn (AP restored at begin_turn).
         # A refusal at 0 AP debits nothing and never passes the turn.
+        # A deferred caller runs the same cycle as ONE stepped run.
         events += _cycle_turns(sk)
     return events
 

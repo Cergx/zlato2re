@@ -962,8 +962,8 @@ class TrainingWalkTest(unittest.TestCase):
         real = combat_sim.skirmish_action
         calls = []
 
-        def spy(s):
-            out = real(s)
+        def spy(s, *args, **kwargs):
+            out = real(s, *args, **kwargs)
             calls.append(out)
             return out
 
@@ -1299,8 +1299,8 @@ class TrainingWalkTest(unittest.TestCase):
             real = combat_sim.skirmish_action
             calls = []
 
-            def spy(sk, _real=real):
-                out = _real(sk)
+            def spy(sk, _real=real, **kwargs):
+                out = _real(sk, **kwargs)
                 calls.append(out)
                 return out
             combat_sim.skirmish_action = spy
@@ -1711,6 +1711,93 @@ class TrainingWalkTest(unittest.TestCase):
                     self.assertEqual(sk['state']['life']['hero'], 56)
                 else:
                     self.assertEqual(sk['state']['life']['hero'], 80)
+
+    def _twelve_ap_route(self, stepped=True):
+        """A real walk leaving exactly the shot cost (12 AP), shot ready."""
+        ui = self._two_orders()
+        mv, sk = ui.movement, ui.state['skirmish']
+        ui.state.update(training_npc_walk=stepped,
+                        training_npc_attacks=stepped,
+                        training_hero_reactions=stepped,
+                        training_hero_attacks=stepped,
+                        skirmish_report_label=_Label())
+        self._walk_orders(ui, [(77, 85)])
+        self.assertEqual((mv.combat.ap, sk['round'], mv.current_cell),
+                         (12, 1, (77, 85)))
+        self.assertTrue(ui.attack_preview()['allowed'])
+        return ui, sk
+
+    def _journal_of(self, ui, action):
+        import combat_sim
+        real = combat_sim.skirmish_action
+        journal = []
+
+        def recording(sk, *a, **k):
+            out = real(sk, *a, **k)
+            journal.extend(out)
+            return out
+        combat_sim.skirmish_action = recording
+        try:
+            action()
+        finally:
+            combat_sim.skirmish_action = real
+        return journal
+
+    def test_last_ap_shot_hands_the_turn_to_the_stepped_run(self):
+        # The shot spends the last AP: the zero-AP state, the shot and the
+        # target reaction are shown, and only then the same End turn run
+        # executes the NPC turn step by step (RED before: the whole turn ran
+        # synchronously inside skirmish_action, round 2 at once).
+        from unittest import mock
+        ui, sk = self._twelve_ap_route()
+        mv = ui.movement
+        life = sk['state']['life']['ilon']
+        with mock.patch.object(time, 'monotonic', lambda: 5.0):
+            journal = self._journal_of(ui, ui._attack)
+        self.assertEqual(sk['round'], 1)
+        self.assertEqual((mv.combat.ap, sk['state']['pools']['hero'][1]),
+                         (0, 0))
+        self.assertEqual(ui.state['saved_cast'][0], (80, 50, 0))
+        self.assertEqual(sk['state']['positions']['ilon'], (73, 78))
+        self.assertIsNone(ui.state.get('npc_turn'))
+        record = ui.state['hero_attack']
+        self.assertIsNotNone(record)
+        self.assertEqual(record['handover'], journal)
+        # the reaction of the target is frozen with the shot, before any
+        # NPC step; the NPC LIFE may only drop by the shot itself
+        self.assertLessEqual(sk['state']['life']['ilon'], life)
+        for d in (0, 500, 1019):
+            self.assertTrue(ui.hero_attack_tick(5000 + d) or d == 0)
+        self.assertIsNone(ui.state.get('npc_turn'))
+        ui.hero_attack_tick(5000 + 1020)
+        self.assertTrue(ui.npc_turn_pending())
+        turn = ui.state['npc_turn']
+        now = 6000
+        for _ in range(30000):
+            if ui.state.get('npc_turn') is not turn:
+                break
+            ui.npc_turn_tick(now)
+            now += 10
+        self.assertIsNone(ui.state.get('npc_turn'))
+        self.assertEqual(sk['round'], 2)
+        # the turn journal starts with the shot and is the synchronous
+        # journal of the identical state, in the same order
+        self.assertEqual(turn['events'][:len(journal)], journal)
+        ref_ui, ref_sk = self._twelve_ap_route(stepped=False)
+        with mock.patch.object(time, 'monotonic', lambda: 5.0):
+            ref_journal = self._journal_of(ref_ui, ref_ui._attack)
+        self.assertEqual(turn['events'], ref_journal)
+        self.assertEqual(self._final_model(ui), self._final_model(ref_ui))
+
+    def test_last_ap_shot_without_the_flag_keeps_the_synchronous_path(self):
+        from unittest import mock
+        ui, sk = self._twelve_ap_route(stepped=False)
+        ui.state['training_npc_walk'] = False
+        round_before = sk['round']
+        with mock.patch.object(time, 'monotonic', lambda: 5.0):
+            ui._attack()
+        self.assertIsNone(ui.state.get('hero_attack'))
+        self.assertNotEqual(sk['round'], round_before)
 
     def test_walk_handover_without_attack_staging(self):
         # Only --training-npc-walk: the same generator runs without the
@@ -2328,10 +2415,11 @@ class TrainingWalkTest(unittest.TestCase):
                                  movement_state(off), n)
         self.assertEqual(presented, 3)
 
-    def test_last_ap_attack_returns_to_the_synchronous_path(self):
-        # An attack that spends the last AP cycles the turn inside the
-        # same skirmish_action call: no hero pose is left over the other
-        # turn, the ordinary synchronous behaviour is kept.
+    def test_last_ap_attack_under_the_flag_is_stepped(self):
+        # An attack that spends the last AP under --training-npc-walk is
+        # the End turn run, stepped: the shot keeps its presentation and
+        # the round passes only when the run executes (the pre-fix code
+        # cycled the whole turn inside the same skirmish_action call).
         from unittest import mock
         ui, sk = self._attack_route()
         sk['state']['pools']['hero'][1] = 12
@@ -2340,7 +2428,18 @@ class TrainingWalkTest(unittest.TestCase):
         with mock.patch.object(time, 'monotonic',
                                lambda: clock[0] / 1000.0):
             ui._attack()
-        self.assertIsNone(ui.state.get('hero_attack'))
+        record = ui.state.get('hero_attack')
+        self.assertIsNotNone(record)
+        self.assertEqual(sk.get('round'), round_before)
+        self.assertIsNone(ui.state.get('npc_turn'))
+        ui.hero_attack_tick(clock[0] + 1020)
+        self.assertTrue(ui.npc_turn_pending())
+        turn = ui.state['npc_turn']
+        for d in range(0, 30000):
+            if ui.state.get('npc_turn') is not turn:
+                break
+            ui.npc_turn_tick(clock[0] + 1020 + d)
+        self.assertIsNone(ui.state.get('npc_turn'))
         self.assertNotEqual(sk.get('round'), round_before)
 
     def test_killing_attack_without_the_flag_finishes_at_once(self):

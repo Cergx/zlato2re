@@ -3111,8 +3111,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             actions = []
             real_action = combat_sim.skirmish_action
 
-            def spy(sk):
-                out = real_action(sk)
+            def spy(sk, *args, **kwargs):
+                out = real_action(sk, *args, **kwargs)
                 actions.append([dict(ev) for ev in out])
                 return out
 
@@ -3583,8 +3583,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             actions = []
             real_action = combat_sim.skirmish_action
 
-            def spy(model):
-                out = real_action(model)
+            def spy(model, *args, **kwargs):
+                out = real_action(model, *args, **kwargs)
                 actions.append([dict(ev) for ev in out])
                 return out
 
@@ -8381,6 +8381,192 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             root.update()
             training.invoke()  # ON again for the next route
             root.update()
+
+    def test_last_ap_shot_through_the_hidden_viewer(self):
+        """The last-AP shot hands over to the drawn NPC turn.
+
+        Full training flags at 1280x720 and 1440x1040: three real world
+        clicks leave exactly the shot cost (12 AP); the shot is fired by
+        the Attack button (route preview on) and by LMB on the visible
+        Ilon body (route preview off). The zero-AP state, the shot and the
+        target reaction are published first, the turn is occupied, and the
+        End turn run then draws Ilon's approach step by step - sampled by
+        the INSTALLED PhotoImage and its bound compose snapshot - before
+        the hero turn returns and a next order is accepted. One shot, one
+        ammo spend, no walk fallback, no callback error.
+        """
+        import json
+        from automation.host_paths import assert_writable_target
+        out = assert_writable_target('runs/night-autonomy-20261220/shot-tk')
+        out.mkdir(parents=True, exist_ok=True)
+        flags = ('--training-wear', '--training-walk', '--training-npc-walk',
+                 '--training-npc-attacks', '--training-hero-reactions',
+                 '--training-hero-attacks')
+        for width, height in ((1280, 720), (1440, 1040)):
+            for enabled in (False, True):
+                key = '%dx%d-%s' % (width, height,
+                                   'lmb' if enabled else 'button')
+                run = {'size': (width, height), 'preview': not enabled,
+                       'input': 'lmb' if enabled else 'button',
+                       'frames': [], 'positions': []}
+                self._hidden_run(
+                    width, height,
+                    lambda ctx, run=run: self._last_ap_shot_drive(ctx, run),
+                    flags + (() if enabled else ('--training-route-preview',)))
+                (out / (key + '.json')).write_text(
+                    json.dumps(run, indent=1, default=str), encoding='utf-8')
+
+    def _last_ap_shot_drive(self, ctx, run):
+        import time
+        from PIL import ImageTk
+        root = ctx['root']
+        training, end, attack, ground = ctx['find'](root)
+
+        def point(cell):
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            return tuple(round(v) for v in view.world_to_widget(
+                (cell[0] * 12 + 6, cell[1] * 9 + 4)))
+
+        def pump(until, seconds):
+            stop = time.monotonic() + seconds
+            while time.monotonic() < stop:
+                root.update()
+                if until():
+                    return True
+                time.sleep(0.002)
+            return False
+
+        training.invoke()
+        root.update()
+        self.assertFalse(root.winfo_ismapped())
+        ui = ctx['captured'][-1]
+        mv = ui.movement
+        ctx['movement'] = mv
+        sk = ui.state['skirmish']
+
+        def sample(tag):
+            name = str(ground.cget('image'))
+            snap = ctx['snap_by_name'][name]
+            image = ImageTk.getimage(ctx['photo_by_name'][name]).convert(
+                'RGBA')
+            turn = ui.state.get('npc_turn') or {}
+            walker = (sk.get('npc_movement') or {}).get('ilon')
+            events = turn.get('events') or ()
+            rec = {
+                'tag': tag, 'photo': name,
+                'ilon_bodies': [tuple(b['world_position'])
+                                for b in snap.get('bodies') or ()
+                                if b.get('actor') == 'ilon'],
+                'walker': None if walker is None else {
+                    'cell': tuple(walker.cell),
+                    'float': tuple(walker.float_world or ()),
+                    'steps': walker.steps, 'moving': walker.moving},
+                'hero': tuple(mv.current_cell), 'ap': mv.combat.ap,
+                'life': sk['state']['life']['hero'],
+                'ilon_life': sk['state']['life']['ilon'],
+                'ammo': sum(left for _u, left in sk['state']['ammo']['hero']),
+                'round': sk['round'], 'turn': sk.get('current'),
+                'npc': ui.state.get('npc_turn') is not None,
+                'hero_attack': ui.state.get('hero_attack') is not None,
+                'column': (ui.state.get('hero_attack') or {}).get('column'),
+                'target_column': (ui.state.get('hero_attack')
+                                  or {}).get('target_column'),
+                'reaction': ((ui.state.get('hero_attack') or {})
+                             .get('reaction_target')),
+                'walk': ui.state.get('walk_command') is not None,
+                'hits': sum(1 for e in events
+                            if e.get('tgt') == 'hero' and 'hit' in e),
+                'cast': ui.state['saved_cast'][0],
+                'label': str(ui.label.cget('text')),
+                'image': image,
+            }
+            run['frames'].append({k: v for k, v in rec.items()
+                                  if k != 'image'})
+            if rec['ilon_bodies'] and rec['ilon_bodies'][-1] not in \
+                    run['positions']:
+                run['positions'].append(rec['ilon_bodies'][-1])
+            return rec
+
+        for cell in ((69, 86), (66, 86), (77, 85)):
+            ctx['click'](ground, *point(cell))
+            self.assertTrue(pump(
+                lambda: ui.state.get('walk_command') is None, 60), cell)
+        preview = ui.attack_preview()
+        self.assertEqual((mv.combat.ap, preview['allowed']), (12, True))
+        ammo_before = sum(left for _u, left in sk['state']['ammo']['hero'])
+        boundary = sample('before-shot')
+        self.assertEqual((boundary['round'], boundary['ap']), (1, 12))
+        if run['input'] == 'button':
+            attack.invoke()
+        else:
+            xy = self._lmb_visible_point(ctx, ground, ui)
+            ctx['click'](ground, *xy)
+        shot = sample('shot')
+        self.assertFalse(shot['walk'])
+        self.assertEqual((shot['round'], shot['ap'], shot['cast']),
+                         (1, 0, (80, 50, 0)))
+        self.assertEqual(shot['ammo'], ammo_before - 1)  # one shot only
+        self.assertEqual(sk['state']['positions']['ilon'], (73, 78))
+        self.assertIsNone(ui.state.get('npc_turn'))
+        turn = ui.state.get('npc_turn')
+        # occupied: no end turn, no new order, no second attack
+        end.invoke()
+        ctx['click'](ground, *point((69, 86)))
+        attack.invoke()
+        root.update()
+        self.assertIsNone(ui.state.get('walk_command'))
+        self.assertEqual(sum(left for _u, left in sk['state']['ammo']['hero']),
+                         ammo_before - 1)
+        shown, last, seen_turn = [], None, False
+        stop = time.monotonic() + 240
+        while time.monotonic() < stop:
+            root.update()
+            if ui.state.get('npc_turn') is not None:
+                seen_turn = True
+            elif seen_turn:
+                break
+            name = str(ground.cget('image'))
+            if name != last:
+                last = name
+                shown.append(sample('turn'))
+            time.sleep(0.002)
+        self.assertTrue(seen_turn)
+        self.assertIsNone(ui.state.get('npc_turn'))
+        for rec in shown:
+            if rec['walker'] and rec['ilon_bodies']:
+                body = rec['ilon_bodies'][-1]
+                flt = rec['walker']['float'] or rec['walker']['cell']
+                self.assertLessEqual(
+                    max(abs(body[0] - flt[0]), abs(body[1] - flt[1])), 1)
+        # The shot's own presentation was drawn before any NPC execution:
+        # several columns of the shooter, the reaction columns of the
+        # target when the shot hit, and the NPC run only afterwards.
+        columns = {r['column'] for r in shown if r['column'] is not None}
+        self.assertGreaterEqual(len(columns), 3)
+        if any(r['reaction'] for r in shown):
+            reacts = {r['target_column'] for r in shown
+                      if r['target_column'] is not None}
+            self.assertGreaterEqual(len(reacts), 2)
+        first_npc = next((i for i, r in enumerate(shown) if r['npc']), None)
+        self.assertIsNotNone(first_npc)
+        self.assertTrue(any(r['hero_attack'] for r in shown[:first_npc]))
+        self.assertTrue(all(not r['hero_attack']
+                            for r in shown[first_npc:]))
+        hits = [r for r in shown if r['hits']]
+        if hits:
+            self.assertTrue(all(r['life'] == 80 for r in shown
+                                if r['hits'] == 0))
+        final = sample('final')
+        self.assertEqual((final['round'], final['ap']), (2, 38))
+        self.assertFalse(final['npc'])
+        # next order on the same battle: accepted and executed
+        ctx['click'](ground, *point((75, 85)))
+        self.assertTrue(pump(
+            lambda: tuple(mv.current_cell) == (75, 85)
+            and ui.state.get('walk_command') is None, 60))
+        self.assertLess(mv.combat.ap, final['ap'])
+        self.assertEqual(sk['state']['pools']['hero'][1], mv.combat.ap)
+        run['final'] = {k: v for k, v in final.items() if k != 'image'}
 
     def _ilon_approach_drive(self, ctx, run):
         import time
