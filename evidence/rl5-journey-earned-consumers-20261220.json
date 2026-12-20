@@ -1,0 +1,18 @@
+{
+  "title": "The earned Kotar result is visible in the Journey's inventory and journal consumers",
+  "date": "2026-12-20",
+  "iteration": "Iteration2728",
+  "cycle": "RE-C599 r2/G2",
+  "base_commit": "987ef98d2e",
+  "prior": "evidence/rl5-journey-travel-priest-20261220.json",
+  "reproduction": [
+    "python tests/test_journey_actor_marker.py"
+  ],
+  "behavior": {
+    "fact": "After the Kotar farewell closes in the withdrawn Journey, its Inventory button shows the listing '1. Деньги x1000; 2. Браслет Алдана x1' (the earned 1019 bracelet and the money) plus 'Script owners: packaged non-Hero item moves this run (calculated; PORT_ONLY): (no authored non-Hero moves)', and its Journal button shows the registered diary entry '11.05.1124 Дорога в Марвию ...'. The exit choice is not changed by the speaker selection.",
+    "confidence": "PROVEN in the withdrawn production Tk panel (widget contents read directly)."
+  },
+  "limits": "PORT_ONLY calculated Journey; the Diary ROOT ID 482 and Kotar_povtor are not readable from these consumer texts (only the rendered entry), so they stay unverified here.",
+  "state_integrity": {"recorded_at_iteration": 2728},
+  "port_only": true
+}

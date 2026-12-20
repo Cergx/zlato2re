@@ -198,6 +198,8 @@ class JourneyActorMarkerTest(unittest.TestCase):
             status = panel.journey_status
             image = next(w for w in widgets(panel)
                          if str(w.bind('<Button-3>')))
+            data['exit_index_at_start'] = combo_with(
+                panel, 'tg_exit_L1_2').current()
             send(image, '<Button-3>', 3414 // 5, 616 // 5)
             root.update()
             button(panel, 'Go to selected actor').invoke()
@@ -215,8 +217,33 @@ class JourneyActorMarkerTest(unittest.TestCase):
             self.assertIn('page=12711', data['pages'][1])
             self.assertIn('page=15151', data['pages'][2])
             self.assertNotIn('page=', data['pages'][3])  # farewell closes
+            # the earned result is visible in the Journey's own consumers:
+            # the 1019 bracelet and the money in the inventory listing, and
+            # the registered diary entry in the journal text
+            button(panel, 'Inventory').invoke()
+            root.update()
+            listing = []
+            for w in widgets(root):
+                if w.winfo_class() == 'Listbox':
+                    listing.extend(str(v) for v in w.get(0, 'end'))
+                elif w.winfo_class() == 'Text':
+                    listing.append(w.get('1.0', 'end'))
+            joined = '\n'.join(listing)
+            data['inventory'] = joined[:400]
+            self.assertIn('Браслет Алдана', joined)
+            self.assertIn('Деньги', joined)
+            button(panel, 'Journal').invoke()
+            root.update()
+            journal = '\n'.join(
+                w.get('1.0', 'end') for w in widgets(root)
+                if w.winfo_class() == 'Text')
+            data['journal'] = journal[:400]
+            self.assertIn('Дорога в Марвию', journal)
             exit_combo = combo_with(panel, 'tg_exit_L1_2')
             self.assertIsNotNone(exit_combo)
+            # the speaker selection did not change the exit choice
+            self.assertEqual(exit_combo.current(),
+                             data['exit_index_at_start'])
             index = next(i for i, v in enumerate(exit_combo['values'])
                          if 'tg_exit_L1_2' in str(v))
             exit_combo.current(index)
