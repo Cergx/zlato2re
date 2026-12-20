@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C600",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2733,
+  "review_baseline": 2742,
+  "review_budget": 1,
+  "next_iteration": 2743,
+  "review_by_iteration": 2744,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2743,
+  "preserved_iterations": [
+    2734,
+    2735,
+    2736,
+    2737,
+    2738,
+    2739,
+    2740,
+    2741,
+    2742
+  ],
+  "counted_iterations": 9,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [
+    2738
+  ],
+  "outcomes": {
+    "2734": "completed",
+    "2735": "completed",
+    "2736": "completed",
+    "2737": "completed",
+    "2738": "completed",
+    "2739": "completed",
+    "2740": "completed",
+    "2741": "completed",
+    "2742": "completed"
+  },
+  "review_path": "reviews/review-RE-C600-r3.md",
+  "review_sha256": "b79c9744230255f43bc104b1afcdcd90085bb667c6d95f60e4bcb26dab9a9b2c",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "pre_revision_path": "reviews/transitions/RE-C600-r3-to-r4.pre-revision-ready.json",
+  "pre_revision_sha256": "22ff83fa891cf08a0ac879dd8297f3c202df4b561c2a6a78bf940d1291baa320",
+  "status": "superseded",
+  "superseded_review_baseline": 2739,
+  "superseded_review_budget": 4,
+  "iteration_range": [
+    2734,
+    2742
+  ],
+  "cycle_started_iteration_ids": [
+    2734,
+    2735,
+    2736,
+    2737,
+    2738,
+    2739,
+    2740,
+    2741,
+    2742
+  ],
+  "final_interval_iteration_ids": [
+    2740,
+    2741,
+    2742
+  ],
+  "remaining_ceiling_starts": 1,
+  "canonical_reports": [
+    {
+      "iteration": 2734,
+      "iteration_id": "Iteration2734",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "5a32e39d615d2d0adfbf1cd0e96cc205c1dcff61592b88db3439dee00dfaad7e"
+    },
+    {
+      "iteration": 2735,
+      "iteration_id": "Iteration2735",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "4374a90255198dde5292e8d9540a8cfe47da6df4015c466dd0e185f0da7a7799"
+    },
+    {
+      "iteration": 2736,
+      "iteration_id": "Iteration2736",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "7dcbc70ef93cf71ea0d44a9378ce3e047d0823c6d2c9f75c1b51179b0e6af082"
+    },
+    {
+      "iteration": 2737,
+      "iteration_id": "Iteration2737",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "79f635b7151c4456b7dbd2b1113a8f845757f1338c1ce6fe78b886259c976aea"
+    },
+    {
+      "iteration": 2738,
+      "iteration_id": "Iteration2738",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "59d3aa1a669f04fae2244e9bd93d7a79ad6e51342704d80cd5d2156eae86277c"
+    },
+    {
+      "iteration": 2739,
+      "iteration_id": "Iteration2739",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "43e82b26efe13e969ac10ccd86e8c8afc33aa6b75c55a6afcff01758b51f79d5"
+    },
+    {
+      "iteration": 2740,
+      "iteration_id": "Iteration2740",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "ff78853a70888639b18d11f6f647fd0f404a7f28b8078aef78d94386a27b1d5a"
+    },
+    {
+      "iteration": 2741,
+      "iteration_id": "Iteration2741",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "da061ce5ff2c834573ca44beb7ef0a1f93ff4bdc261d52bdd3e222e51b06d7a7"
+    },
+    {
+      "iteration": 2742,
+      "iteration_id": "Iteration2742",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "ed12c95c40a871ae4ca9667129832067b95a25969aee974d3bf88532e665134a"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C600/task-plan-r3.md",
+      "sha256": "b89b043cb15b8f0a8c1283665ec66ffa11cf5b751005ee108e8c72706a94d4b1"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C600/iteration-reports-r3-to-r4.md",
+      "sha256": "756f08342b62845eaa43db916e5e20a6a21238eda2daeaf5964c59a171ef6aa7"
+    }
+  },
+  "outcome": "Partial PORT_ONLY. Eight runs cover both input pairs and sizes, not guaranteed body-route fidelity. The AP-zero note is present, not complete guidance. End turn at AP 6 leads to a living round-3 return. Capture after invoke can already include an NPC tick; movement does not prove a single order. Only r3 is superseded.",
+  "budget_reason": "Early review after three starts since 2739. Nine of ten starts consumed including late 2738. Only 2743 remains; close after it, partial if necessary. No night extension."
+}

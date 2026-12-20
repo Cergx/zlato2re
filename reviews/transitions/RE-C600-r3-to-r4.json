@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C600",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2733,
+  "review_baseline": 2742,
+  "review_budget": 1,
+  "next_iteration": 2743,
+  "review_by_iteration": 2744,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2743,
+  "preserved_iterations": [
+    2734,
+    2735,
+    2736,
+    2737,
+    2738,
+    2739,
+    2740,
+    2741,
+    2742
+  ],
+  "counted_iterations": 9,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [
+    2738
+  ],
+  "outcomes": {
+    "2734": "completed",
+    "2735": "completed",
+    "2736": "completed",
+    "2737": "completed",
+    "2738": "completed",
+    "2739": "completed",
+    "2740": "completed",
+    "2741": "completed",
+    "2742": "completed"
+  },
+  "review_path": "reviews/review-RE-C600-r3.md",
+  "review_sha256": "b79c9744230255f43bc104b1afcdcd90085bb667c6d95f60e4bcb26dab9a9b2c",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "pre_revision_path": "reviews/transitions/RE-C600-r3-to-r4.pre-revision-ready.json",
+  "pre_revision_sha256": "22ff83fa891cf08a0ac879dd8297f3c202df4b561c2a6a78bf940d1291baa320",
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C600-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "next_cycle": "RE-C600",
+  "disposition_path": "reviews/archive/RE-C600/revision-r3-to-r4.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C600/task-plan-r3.md",
+      "sha256": "b89b043cb15b8f0a8c1283665ec66ffa11cf5b751005ee108e8c72706a94d4b1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C600/iteration-reports-r3-to-r4.md",
+      "sha256": "756f08342b62845eaa43db916e5e20a6a21238eda2daeaf5964c59a171ef6aa7"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C600/revision-r3-to-r4.json",
+      "sha256": "58615c807372c32232f0693095dd6ae8af177327a8dd34466a6ef0d4d18f2d38"
+    }
+  ],
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_alignment": "- Current NEXT: RE-C600 r4/G4 revise_approach, baseline 2733, review baseline 2742, N=1. Preserve all nine starts 2734–2742 including late 2738. Eight combinations, not guaranteed body-route fidelity; AP-zero note, not complete guidance. End turn at AP 6 led to a living round-3 return and movement, not proven pre-tick capture or one order. After verified revision, revise and valid continuation gates, begin 2743 before work. Observe new run before refresh and first NPC tick; verify one indicated order through settlement versus quiet at both sizes. Mandatory closure after 2743, partial if needed. Offline PORT_ONLY, hidden Tk only; C8 parked, no night extension, game, DXWnd, visible windows, desktop input/capture, legacy access or push.",
+  "next_plan_sha256": "5c2fa1b81a857f290bb4c7c8e85b1f60f415d578a39390da69e1bcae6b271af3",
+  "global_plan_sha256": "5a1ba0278c8fece43cc21b8a5f79d73826713c78b38288c933b817107d47513a",
+  "user_actions_sha256": "d68b68d2d16fc40fcdd2e705d238b0ee93d4a437439f44795b7a437140a4b0ad",
+  "reports_sha256": "a8a3a7f191fb9ab776e14f5921530f2485417e3f5ecf6a18d337a498f0303270",
+  "disposition_sha256": "58615c807372c32232f0693095dd6ae8af177327a8dd34466a6ef0d4d18f2d38"
+}

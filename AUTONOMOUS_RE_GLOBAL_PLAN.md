@@ -1,4 +1,4 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2739
+# Autonomous RE global plan — 2026-12-20 · Iteration 2742
 
 **RE-C599 closed partial at ten starts.** [Final review](reviews/review-RE-C599.md).
 Right-click selects a Journey speaker without moving. Go reaches Kotar;
@@ -9,15 +9,13 @@ reward and Diary continuity across travel remain unverified together.
 
 ## Current strategy
 
-**RE-C600 r3/G4 — [RL_5 Training turn feedback](AUTONOMOUS_RE_TASK_PLAN.md).**
-Baseline 2733; [r1](reviews/review-RE-C600-r1.md) and [r2](reviews/review-RE-C600-r2.md)
-cover six starts through 2739. Review baseline 2739, N=4. Review after
-2743 at the latest, before 2744. The shot result survives refusal and the
-hero can move in round 3 after an AP-exhausting retreat. Verify a surviving
-return after explicit End turn with AP left. Show when to wait and execute
-the displayed next order. Check actual frame installations and both responses
-for Attack with preview on and body clicks with preview off at both sizes
-in the withdrawn viewer. This is PORT_ONLY.
+**RE-C600 r4/G4 — [RL_5 Training turn feedback](AUTONOMOUS_RE_TASK_PLAN.md).**
+Baseline 2733; [r3 review](reviews/review-RE-C600-r3.md) through 2742.
+Nine starts consumed. Review baseline 2742, N=1. End turn at AP 6 led to
+a living round-3 return. Capture admission before the first NPC tick and
+verify one indicated order through settlement against a quiet run at both
+sizes in the withdrawn viewer. This is PORT_ONLY. Close after 2743, partial
+if the full feedback, route and presentation criteria remain unmet.
 
 Keep the accepted action, refusal, recovery and uninterrupted comparison
 together. Do not spend a start per control. Leave last-AP killing shots
