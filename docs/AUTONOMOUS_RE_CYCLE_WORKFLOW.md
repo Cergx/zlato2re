@@ -171,7 +171,9 @@ conditions: default must request them. Run status after closing; at N or achieve
 outcome dispatch slow and wait for its decision (see "Review decisions at an interval
 boundary"). Under the same authorized verified native driver, after all
 required review/transition/reporting gates settle successfully, re-read live
-STATE/NEXT and begin the next iteration without another user command. Do not stop
+STATE/NEXT on the next native prompt and begin the next iteration without
+another user command. Each response covers one iteration or one pending
+review/recovery/reporting handoff per docs/OMP_AUTONOMOUS.md. Do not stop
 the whole run or mark the project complete merely because one milestone finished.
 
 ## Review decisions at an interval boundary

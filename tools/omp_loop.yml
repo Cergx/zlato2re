@@ -6,6 +6,17 @@ modelRoles:
   task: opencode-go/subq-savant-1.4-free:high
 contextPromotion:
   enabled: false
+compaction:
+  enabled: true
+  midTurnEnabled: true
+  modelThresholdsEnabled: false
+  thresholdTokens: 160000
+  keepRecentTokens: 20000
+  methodOrder: [soft]
+advisor:
+  enabled: false
+autolearn:
+  enabled: false
 retry:
   modelFallback: false
   rateLimitWalksChain: false

@@ -49,6 +49,27 @@ class TestCycleWorkflow(unittest.TestCase):
         self.put(w.STATE, 'Iteration: %d\nCurrent NEXT: fixture only\n' % n)
         w.finish(self.root, n, outcome, 'body.md')
 
+    def test_only_a_native_response_boundary_unlocks_next_start(self):
+        primary = self.root / 'session'
+        primary.mkdir()
+        transcript = primary / 'session.jsonl'
+        def append(**row):
+            with transcript.open('a', encoding='utf-8') as stream:
+                stream.write(json.dumps(row) + '\n')
+        append(type='session', id='session')
+        w.begin(self.root, 947, primary=primary)
+        self.put(w.STATE, 'Iteration: 947\nCurrent NEXT: fixture only\n')
+        w.finish(self.root, 947, 'completed', 'body.md')
+        before = w.status(self.root)
+        for reason in ('toolUse', 'error', 'aborted'):
+            append(type='message', id='a1', message=dict(role='assistant', stopReason=reason))
+            with self.assertRaisesRegex(RuntimeError, 'One start'):
+                w.begin(self.root, 948, primary=primary)
+            self.assertEqual(w.status(self.root), before)
+        append(type='message', id='b2', message=dict(role='assistant', stopReason='stop'))
+        self.assertEqual(w.begin(self.root, 948, primary=primary)['decision'], 'start_recorded')
+        self.assertEqual(w.begin(self.root, 948, primary=primary)['decision'], 'already_started')
+
     def test_budget_counts_failures_research_and_interrupted_iterations(self):
         for n, outcome in zip(range(947, 952), ('failed', 'research-only', 'interrupted', 'partial', 'completed')):
             self.complete(n, outcome)

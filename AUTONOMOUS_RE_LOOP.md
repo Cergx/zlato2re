@@ -199,7 +199,7 @@ Each autonomous iteration:
 8. update factual STATE and its single `Current NEXT`;
 9. record a separate durable `finish` and compact report for every started iteration, including failed, research-only and interrupted work;
 10. commit coherent owned changes and run workflow status;
-11. re-read live status/NEXT and apply the continuation/review/stop gates in section12; an iteration milestone alone does not end an authorized verified official native long-running driver.
+11. re-read live status/NEXT and apply the continuation/review/stop gates in section12. Return a compact handoff after this iteration. Leave the authorized native driver running for the next prompt.
 
 Do **not** yield merely because one local fact was discovered. One address, xref, vtable slot, table, function boundary, buffer, corrected decode, external-reference agreement or negative scan is normally an intermediate observation, not an iteration endpoint. Continue when safe and useful until one bounded milestone is reached:
 
@@ -342,7 +342,8 @@ After normal review and reporting, read the finalized handoff/plan and live
 status/NEXT, then create only the current iteration's execution todo. Under one
 operator-authorized verified official native long-running driver, continue
 sequential iterations and verified cycle transitions without a new user command
-at ordinary milestones. At N or an early review condition, wait for the real
+at ordinary milestones. End each response after one iteration or pending
+handoff as specified in docs/OMP_AUTONOMOUS.md. At N or an early review condition, wait for the real
 `re-strategist` review through existing OMP `@slow` and verified revision/transition;
 after a genuine archived close and successor activation, wait for the real
 `re-results-reporter` report through existing OMP `@task` and acknowledgement before

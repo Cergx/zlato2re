@@ -21,6 +21,7 @@ class TestAutonomousProfile(unittest.TestCase):
             "modelRoles": {"value": {r: "opencode-go/example:high"
                                      for r in omp_loop.ROLES}},
             "retry.maxRetries": {"value": 0},
+            **{k: {"value": v} for k, v in omp_loop.COMPACTION.items()},
             **{k: {"value": False} for k in omp_loop.DISABLED},
         }
 
@@ -28,7 +29,7 @@ class TestAutonomousProfile(unittest.TestCase):
         routes = omp_loop.verify_profile(self.settings())
         with mock.patch.object(omp_loop, "checked_routes", return_value=routes) as check, \
                 mock.patch.object(sys, "argv", ["omp_loop.py", "--check"]), \
-                mock.patch.object(omp_loop.subprocess, "call") as call, \
+                mock.patch.object(omp_loop.subprocess, "Popen") as call, \
                 mock.patch("builtins.print"):
             self.assertEqual(omp_loop.main(), 0)
             check.assert_called_once_with(["--config", omp_loop.PROFILE])
@@ -48,13 +49,55 @@ class TestAutonomousProfile(unittest.TestCase):
 
     def test_launcher_opens_interactive_omp_without_starting_loop(self):
         routes = omp_loop.verify_profile(self.settings())
-        with mock.patch.object(omp_loop, "checked_routes", return_value=routes), \
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(omp_loop, "ROOT", Path(tmp)), \
+                mock.patch.object(omp_loop, "checked_routes", return_value=routes), \
                 mock.patch.object(sys, "argv", ["omp_loop.py"]), \
-                mock.patch.object(omp_loop.subprocess, "call", return_value=0) as call:
+                mock.patch.object(omp_loop.subprocess, "Popen") as call:
+            control = Path(tmp) / omp_loop.CONTROL
+            child = call.return_value
+            child.pid = 654
+            def wait():
+                command = call.call_args.args[0]
+                sid = command[command.index("--session-id")+1]
+                self.assertEqual(call.call_args.kwargs["env"][omp_loop.SESSION_ENV], sid)
+                self.assertEqual(omp_loop.read_record(control / "primary.json"),
+                                 {"session_id": sid, "pid": 654})
+                self.assertIn("--no-tools", command)
+                self.assertIn("--offline", command)
+                allowed = command[command.index("--tools")+1].split(",")
+                self.assertIn("bash", allowed)
+                self.assertFalse({"web_search", "task", "eval", "find"} & set(allowed))
+                self.assertEqual(command[-2:], ["--model", routes["default"]])
+                with self.assertRaisesRegex(RuntimeError, "reservation"):
+                    omp_loop.main()
+                return 0
+            child.wait.side_effect = wait
             self.assertEqual(omp_loop.main(), 0)
-            call.assert_called_once_with(
-                ["omp", "--config", omp_loop.PROFILE, "--offline",
-                 "--model", routes["default"]], cwd=omp_loop.ROOT)
+            self.assertFalse((control / "primary.json").exists())
+            (control / "owner.json").write_text('{"status":"active"}')
+            with self.assertRaises(RuntimeError):
+                omp_loop.main()
+            call.assert_called_once()
+
+    def test_primary_identity_and_stop(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(
+                os.environ, {omp_loop.SESSION_ENV: "current"}):
+            root = Path(tmp)
+            control = root / omp_loop.CONTROL
+            control.mkdir(parents=True)
+            binding = dict(pid=42, session_id="current")
+            (control / "primary.json").write_text(json.dumps(binding))
+            owner = dict(binding, status="active", environment="OMP")
+            for change in (dict(pid=43), dict(session_id="previous"), dict(status="released")):
+                (control / "owner.json").write_text(json.dumps({**owner, **change}))
+                with self.assertRaises(RuntimeError):
+                    omp_loop.primary_turn(root)
+            (control / "owner.json").write_text(json.dumps(owner))
+            self.assertEqual(omp_loop.primary_turn(root).name, "current")
+            (control / "STOP").touch()
+            with self.assertRaises(RuntimeError):
+                omp_loop.primary_turn(root)
 
     def test_review_includes_transition_only_for_strategist(self):
         for name, (role, _) in bridge.AGENTS.items():

@@ -26,6 +26,43 @@ whether there is a usable completed result, respect retry-after and stop
 continuation on a provider blocker. Never substitute OpenAI automatically.
 Any separate OpenAI audit is a manual operator decision outside this loop.
 
+## One response per milestone
+
+The interactive launcher requests soft context compaction at 160,000 tokens
+with 20,000 recent tokens retained. This is a trigger and can be exceeded.
+After compaction, refresh the compact STATE header, workflow status, current
+plan and any unfinished start before resuming the same task. Keep large logs
+in runs and read focused ranges. The primary's tool list excludes web_search,
+task, find and eval. Never fetch URLs through read or the shell. The provider
+still uses the network.
+
+Each native prompt covers at most one new RE iteration. Finish its checks,
+accounting and owned commit, then return a short result (iteration, player
+effect, verification, limitations, commit and NEXT, up to 6 lines). If a
+review, recovery or reporting handoff is pending on entry, settle that work
+instead and return its outcome. Keep mandatory evidence in project files.
+The next native prompt continues from live status, independently choosing
+the next useful player outcome within the current plan. Replenish the plan
+through the verified strategist when needed. Never disable a healthy loop
+at a normal handoff. No time budget applies.
+
+The launcher reserves runs/opencode-control/primary.json exclusively and
+starts a fresh UUID under primary-sessions/<UUID> beside it. These files are
+local. Before claiming ownership, match the PID and UUID in primary.json to
+the running process, native session header and ZLATO2RE_OMP_PRIMARY. Record
+the same PID and session_id in owner.json with environment OMP and status
+active. Never change identity with /new or session switching in this run.
+The workflow CLI checks the binding and STOP before begin. A second begin
+in one response is rejected. Return the handoff immediately on that refusal.
+Only a native assistant stop advances the boundary. Never edit begin markers.
+They provide duplicate protection only. REPORTS remains authoritative.
+
+The launcher refuses an unreleased owner, an existing primary.json or STOP.
+It removes its own reservation on normal exit and never releases owner.json.
+After a crash reconcile both records using the recovery procedure below.
+Archive a stale reservation only after verifying release. Do not remove a
+reservation on the basis of elapsed time.
+
 ## Before enabling `/loop`
 
 In the current OMP interactive session:
@@ -51,8 +88,8 @@ In the current OMP interactive session:
    accounting, required reporting, or shared STOP blocks continuation.
 4. Once every shared gate passes, write the current OMP environment/session to the
    shared owner record `runs/opencode-control/owner.json` before work. Keep this
-   historical path and `runs/opencode-control/STOP` unchanged. Ownership remains an
-   instruction-driven protocol rule, not an OS lock.
+   historical path and `runs/opencode-control/STOP` unchanged. The launch
+   reservation supplements the operator's ownership protocol.
 
 The operator's explicit OMP continue instruction selects OMP under standing
 authorization; no additional RE permission is required. Do not change OMP model-role
@@ -66,7 +103,7 @@ pending; never substitute the current primary or a native subagent.
 Use OMP's built-in syntax in the selected interactive session:
 
 ```text
-/loop Продолжай по AGENTS.md, docs/OMP_AUTONOMOUS.md, текущему STATE и плану. Сам выбирай и пополняй задачи для игрока. Только офлайн и скрытый Tk, без запуска игры, OpenAI и push.
+/loop По AGENTS.md и docs/OMP_AUTONOMOUS.md выполни один этап по STATE и плану, кратко отчитайся и заверши ответ. Сам пополняй задачи для игрока. Только офлайн, скрытый Tk, без игры, OpenAI и push.
 ```
 
 `/loop <prompt>` starts OMP's built-in interactive loop; bare `/loop` toggles it.

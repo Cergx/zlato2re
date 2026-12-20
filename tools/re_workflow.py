@@ -172,7 +172,7 @@ def status(root):
     return result
 
 
-def begin(root, iteration):
+def begin(root, iteration, *, primary=None):
     s = status(root)
     if iteration in s.get('unfinished', []):
         return {'decision': 'already_started', 'iteration': iteration,
@@ -183,6 +183,9 @@ def begin(root, iteration):
         raise WorkflowError('iteration must be next unused factual/accounting ID')
     row = {'iteration': iteration, 'iteration_id': 'Iteration' + str(iteration),
            'cycle_id': s['cycle_id'], 'started_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    if primary is not None:
+        from tools.omp_loop import reserve_begin
+        reserve_begin(primary, iteration)
     write_text(root, REPORTS, text(root, REPORTS) + '\n<!-- re-start ' + json.dumps(row) + ' -->\n')
     return {'decision': 'start_recorded', **row}
 
@@ -436,7 +439,9 @@ def main():
     root = resolve_host_path('project_root')
     try:
         if args.command == 'status': result = status(root)
-        elif args.command == 'begin': result = begin(root, args.iteration)
+        elif args.command == 'begin':
+            from tools.omp_loop import primary_turn
+            result = begin(root, args.iteration, primary=primary_turn(root))
         elif args.command == 'finish': result = finish(root, args.iteration, args.outcome, args.body)
         elif args.command == 'request-review': result = request_review(root, args.reason)
         elif args.command == 'verify-transition':
@@ -451,7 +456,7 @@ def main():
         elif args.command == 'activate': result = activate(root, args.receipt)
         elif args.command == 'revise': result = revise(root, args.receipt)
         else: result = reported(root, args.cycle)
-    except (WorkflowError, KeyError, OSError, json.JSONDecodeError) as exc:
+    except (WorkflowError, RuntimeError, KeyError, OSError, json.JSONDecodeError) as exc:
         print(json.dumps({'decision': 'blocked', 'error': str(exc)}))
         raise SystemExit(1)
     print(json.dumps(result, ensure_ascii=False))
