@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C600",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2733,
+  "review_baseline": 2739,
+  "review_budget": 4,
+  "next_iteration": 2740,
+  "review_by_iteration": 2744,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2743,
+  "preserved_iterations": [
+    2734,
+    2735,
+    2736,
+    2737,
+    2738,
+    2739
+  ],
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [
+    2738
+  ],
+  "outcomes": {
+    "2734": "completed",
+    "2735": "completed",
+    "2736": "completed",
+    "2737": "completed",
+    "2738": "completed",
+    "2739": "completed"
+  },
+  "review_path": "reviews/review-RE-C600-r2.md",
+  "review_sha256": "ff4b8257923f3c68b2a8bf2991a5d37684ab669e6dbd5d14572fcc828a42e702",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "pre_revision_path": "reviews/transitions/RE-C600-r2-to-r3.pre-revision-ready.json",
+  "pre_revision_sha256": "018d5b88395c09519c571db01cfc4d487f0090fb4c6190897b630b9d1bf0d31e",
+  "status": "superseded",
+  "superseded_review_baseline": 2736,
+  "superseded_review_budget": 6,
+  "iteration_range": [
+    2734,
+    2739
+  ],
+  "cycle_started_iteration_ids": [
+    2734,
+    2735,
+    2736,
+    2737,
+    2738,
+    2739
+  ],
+  "final_interval_iteration_ids": [
+    2737,
+    2738,
+    2739
+  ],
+  "remaining_ceiling_starts": 4,
+  "canonical_reports": [
+    {
+      "iteration": 2734,
+      "iteration_id": "Iteration2734",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "5a32e39d615d2d0adfbf1cd0e96cc205c1dcff61592b88db3439dee00dfaad7e"
+    },
+    {
+      "iteration": 2735,
+      "iteration_id": "Iteration2735",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "4374a90255198dde5292e8d9540a8cfe47da6df4015c466dd0e185f0da7a7799"
+    },
+    {
+      "iteration": 2736,
+      "iteration_id": "Iteration2736",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "7dcbc70ef93cf71ea0d44a9378ce3e047d0823c6d2c9f75c1b51179b0e6af082"
+    },
+    {
+      "iteration": 2737,
+      "iteration_id": "Iteration2737",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "79f635b7151c4456b7dbd2b1113a8f845757f1338c1ce6fe78b886259c976aea"
+    },
+    {
+      "iteration": 2738,
+      "iteration_id": "Iteration2738",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "59d3aa1a669f04fae2244e9bd93d7a79ad6e51342704d80cd5d2156eae86277c"
+    },
+    {
+      "iteration": 2739,
+      "iteration_id": "Iteration2739",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "43e82b26efe13e969ac10ccd86e8c8afc33aa6b75c55a6afcff01758b51f79d5"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C600/task-plan-r2.md",
+      "sha256": "dc247acada03e3cf220343dee05b7e25f81bc5e5cb13173433cac238f0d80c2d"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C600/iteration-reports-r2-to-r3.md",
+      "sha256": "3313c54e9d315b8397f657c641a105ed3532badf9780e3f8b78557b13d6848b8"
+    }
+  },
+  "outcome": "Partial PORT_ONLY. The first body click at 1280×720 and nondecreasing first-response samples do not establish both preview/input pairs at both sizes or exactly-once presentation. The retreat spends 26 AP down to zero. A living round-3 return and movement are observed, not admission of explicit End turn or execution of the same advertised order. Only r2 is superseded.",
+  "budget_reason": "Six starts consumed, including the late-recorded 2738. Four remain: 2740–2743. Review after 2743 at the latest, before 2744; the latter is an exclusive boundary. No night extension."
+}

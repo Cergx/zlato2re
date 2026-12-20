@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C600",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2733,
+  "review_baseline": 2739,
+  "review_budget": 4,
+  "next_iteration": 2740,
+  "review_by_iteration": 2744,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2743,
+  "preserved_iterations": [
+    2734,
+    2735,
+    2736,
+    2737,
+    2738,
+    2739
+  ],
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [
+    2738
+  ],
+  "outcomes": {
+    "2734": "completed",
+    "2735": "completed",
+    "2736": "completed",
+    "2737": "completed",
+    "2738": "completed",
+    "2739": "completed"
+  },
+  "review_path": "reviews/review-RE-C600-r2.md",
+  "review_sha256": "ff4b8257923f3c68b2a8bf2991a5d37684ab669e6dbd5d14572fcc828a42e702",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "pre_revision_path": "reviews/transitions/RE-C600-r2-to-r3.pre-revision-ready.json",
+  "pre_revision_sha256": "018d5b88395c09519c571db01cfc4d487f0090fb4c6190897b630b9d1bf0d31e",
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C600-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "next_cycle": "RE-C600",
+  "disposition_path": "reviews/archive/RE-C600/revision-r2-to-r3.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C600/task-plan-r2.md",
+      "sha256": "dc247acada03e3cf220343dee05b7e25f81bc5e5cb13173433cac238f0d80c2d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C600/iteration-reports-r2-to-r3.md",
+      "sha256": "3313c54e9d315b8397f657c641a105ed3532badf9780e3f8b78557b13d6848b8"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C600/revision-r2-to-r3.json",
+      "sha256": "83dd966049f2039d6d34f86ad53d8d501f71f66812e2bf836a72307eda3d2d61"
+    }
+  ],
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_alignment": "- Current NEXT: RE-C600 r3/G4 revise_approach. Keep Iteration 2739, baseline 2733, six starts 2734–2739 including late 2738, review baseline 2739, N=4, review after 2743 at latest (before 2744). First body shot at 1280×720 only; monotone samples are not installed-frame proof. Round-3 survival and movement followed AP exhaustion, not proven explicit End turn admission. After verified revision, revise and valid continuation gates, begin 2740 before work. Join both preview/input pairs at both sizes, observe both presentations and responses, verify guidance and an admitted End with AP left through a living return and the advertised order. Offline PORT_ONLY, hidden Tk only; C8 parked, no night extension, game, DXWnd, visible windows, desktop input/capture, legacy access or push.",
+  "next_plan_sha256": "b89b043cb15b8f0a8c1283665ec66ffa11cf5b751005ee108e8c72706a94d4b1",
+  "global_plan_sha256": "88720e86e7df1c3fa1bd29004ad2e14b33ce34082c48fefeb6e11e6e4b530e89",
+  "user_actions_sha256": "d68b68d2d16fc40fcdd2e705d238b0ee93d4a437439f44795b7a437140a4b0ad",
+  "reports_sha256": "2c2186f54286eddb4f96ec39e5a2cc18b4e6c8b2bb72ddbd2793deb50b8d941d",
+  "disposition_sha256": "83dd966049f2039d6d34f86ad53d8d501f71f66812e2bf836a72307eda3d2d61"
+}

@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C600",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2733,
+  "review_baseline": 2739,
+  "review_budget": 4,
+  "next_iteration": 2740,
+  "review_by_iteration": 2744,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2743,
+  "preserved_iterations": [
+    2734,
+    2735,
+    2736,
+    2737,
+    2738,
+    2739
+  ],
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [
+    2738
+  ],
+  "outcomes": {
+    "2734": "completed",
+    "2735": "completed",
+    "2736": "completed",
+    "2737": "completed",
+    "2738": "completed",
+    "2739": "completed"
+  },
+  "review_path": "reviews/review-RE-C600-r2.md",
+  "review_sha256": "ff4b8257923f3c68b2a8bf2991a5d37684ab669e6dbd5d14572fcc828a42e702",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "dc247acada03e3cf220343dee05b7e25f81bc5e5cb13173433cac238f0d80c2d",
+    "AUTONOMOUS_RE_REPORTS.md": "3313c54e9d315b8397f657c641a105ed3532badf9780e3f8b78557b13d6848b8",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "6458936f27b9e81d932012f30a92aa93a38c39f90f0b5b3074bae5a83977fa48",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "d68b68d2d16fc40fcdd2e705d238b0ee93d4a437439f44795b7a437140a4b0ad",
+    "reviews/review-RE-C600-r2.md": "ff4b8257923f3c68b2a8bf2991a5d37684ab669e6dbd5d14572fcc828a42e702",
+    "reviews/workflow-status.json": "02e2473f00af56ae064308ba07614ed7a99570e966a5a328725a298c554cbcc5"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C600/task-plan-r2.md",
+    "reports": "reviews/archive/RE-C600/iteration-reports-r2-to-r3.md"
+  },
+  "helper_decision": "review_pending",
+  "review_trigger": "RE-C600 r2 interval review completed early on acceptance: reviews/review-RE-C600-r2.md (bridged, role-verified) - 2737 first body click verified but route matrix incomplete, 2738 monotone samples verified but exactly-once unproven, 2739 living round-3 return verified but the retreat exhausts AP so explicit End turn admission remains unproven; recommends revise_approach r3/G4 N=4. Recorded for the revision; no redispatch.",
+  "pending_review": {
+    "status": "pending",
+    "cycle_id": "RE-C600",
+    "reason": "RE-C600 r2 interval review completed early on acceptance: reviews/review-RE-C600-r2.md (bridged, role-verified) - 2737 first body click verified but route matrix incomplete, 2738 monotone samples verified but exactly-once unproven, 2739 living round-3 return verified but the retreat exhausts AP so explicit End turn admission remains unproven; recommends revise_approach r3/G4 N=4. Recorded for the revision; no redispatch.",
+    "agent_id": null
+  },
+  "prior_activation": {
+    "id": "RE-C599-to-RE-C600",
+    "receipt": "reviews/transitions/RE-C599.json"
+  },
+  "prior_transition": {
+    "id": "RE-C600-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C600-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
+  },
+  "global_plan_preimage": "# Autonomous RE global plan — 2026-12-20 · Iteration 2736\n\n**RE-C599 closed partial at ten starts.** [Final review](reviews/review-RE-C599.md).\nRight-click selects a Journey speaker without moving. Go reaches Kotar;\nthe player can earn the bracelet, travel to L1_2 and reach the priest.\nAnother selection during motion is refused. A second Go replaced the sampled\nwalk. The original walk after refusal, exactly-once execution and full\nreward and Diary continuity across travel remain unverified together.\n\n## Current strategy\n\n**RE-C600 r2/G4 — [RL_5 Training turn feedback](AUTONOMOUS_RE_TASK_PLAN.md).**\nBaseline 2733; [r1 review](reviews/review-RE-C600-r1.md) covers 2734–2736.\nReview baseline 2736, N=6, review by 2742. The shot result survives refusal.\nOne return and a lethal second response do not show a second normal return.\nCheck readable guidance and execute the advertised order after each return.\nCompare actual presentations and both responses, not sampled flags. Join\nAttack with preview on and body click with preview off in the withdrawn\nviewer at both sizes. This is PORT_ONLY.\n\nKeep the accepted action, refusal, recovery and uninterrupted comparison\ntogether. Do not spend a start per control. Leave last-AP killing shots\nunclaimed and C8 parked without a sourced draw. Review and reporting gates apply.\n\n[One session](runs/night-autonomy-20261220/session.json), 2026-12-20\n00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,\ndesktop input/capture, legacy access or push. No game data, PNGs, dumps\nor saves in commits. The [18 December queue](docs/NIGHT_QUEUE_2026-12-18.md)\nended under R10 with zero game sessions. Its [unmet wear dependencies](reviews/archive/RE-C597/task-plan-r1.md)\nremain parked, not prerequisites for this consumer.\n\n## System and blocker ledger — all milestones PARTIAL\n\n| ID | Supported scope | Remaining boundary |\n| --- | --- | --- |\n| G1 Dialogue and effects | Bounded Kotar and Commander closes, re-entry and reward conservation in the port | General authored effects, owner and Journal continuity across play |\n| G2 Start, movement and interaction | Calculated Journey speaker selection, moving refusal, approach, Kotar dialogue and travel to the priest | Uninterrupted walk and earned state across choices, integrated fresh start, occupancy and native comparison |\n| G3 Inventory, equipment and trade | Journey ownership/detail, bounded transactions, RL_5 read-only saved records and candidate wear directories | Saved detail continuity, equip/use/transfer and persistence; worn set → active wear profile unproved |\n| G4 Travel, combat, quests and ending | Finite travel and quest handoffs, stepped RL_5 Training handover, bounded combat calculations and separate native observations | Turn feedback through refusal, connected progression and ending; RL_24/P55/Diary and C593 retaliation route parked |\n| G5 Save and load | Finite PORT_ONLY checkpoints, held refusal/retry and fresh readers for specific states | General world, actor, owner, script, quest and date restoration without loss or duplicate effects |\n| G6 Presentation and fidelity | Resource-backed movement frames, resolved participant bodies and diagnostic markers; bounded UI and audio | Wear draw order, anchor and save changes in the final frame; participant ordering, occlusion and native comparison |\n\n## Whole-project completion criteria\n\n`project_complete:false`. Deliver a reproducibly runnable build from packaged\nfresh start to ending. Movement, input, interaction, dialogue, inventory,\nequipment, travel, combat, loot, trade, quests and save/load must work together.\nVerify camera, rendering, UI and sound on those routes. Require a proven native\ncontract, port and observing regressions with reproducible comparisons, protected\ninputs and owned cleanup. Distinguish calculated behavior, captured/admitted\ncases, PORT_ONLY behavior and unknowns. A viewer, parser or fixture alone is not\na finished slice.\n\nSTATE owns facts and the sole NEXT; `AUTONOMOUS_RE_TASK_PLAN.md` owns cycle\nscope. See `AUTONOMOUS_RE_LOOP.md` and the cycle workflow for gates. Consult\n[history](docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md) selectively. The detailed\npre-compaction ledger, limits and corrections remain verbatim in\n[the C594 archive](reviews/archive/RE-C594/global-plan.md).\n"
+}
