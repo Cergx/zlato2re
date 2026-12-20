@@ -9249,6 +9249,134 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertNotIn('handover pending', first['label'], where)
         self.assertNotIn('handover pending', again['label'], where)
 
+    def test_training_self_cast_then_move(self):
+        """One known self-spell in Training: cost and effect from the
+        projection, exactly one debit, then a legal move with the AP left."""
+        import json
+        out = os.path.join(ROOT, 'runs', 're-c600-2734')
+        os.makedirs(out, exist_ok=True)
+        for width, height in ((1280, 720), (1440, 1040)):
+            run = {'size': [width, height]}
+            self._hidden_run(
+                width, height, lambda ctx, run=run: self._cast_drive(ctx, run),
+                ('--training-mode', 'full'))
+            with open(os.path.join(out, 'cast-%dx%d.json' % (width, height)),
+                      'w', encoding='utf-8') as stream:
+                json.dump(run, stream, indent=1, default=str)
+            expected = run['expected']
+            before, after = run['before'], run['after']
+            self.assertTrue(expected['cast'], (width, height, expected))
+            # the preferred self-spell is the first known entry
+            self.assertEqual(run['before']['techs'][0], 'dark_boiling_blood')
+            self.assertEqual(before['tech'], 'dark_boiling_blood')
+            # exactly one EP/AP debit and the LIFE effect of the entry
+            self.assertEqual(before['ep'] - after['ep'],
+                             expected['ep_cost'], (width, height))
+            self.assertEqual(before['ap'] - after['ap'],
+                             expected['ap_cost'], (width, height))
+            self.assertEqual(after['ep'], expected['caster_ep'])
+            self.assertEqual(after['ap'], expected['caster_ap'])
+            self.assertEqual(after['life'], max(0, expected['target_life']))
+            self.assertLess(after['life'], before['life'])
+            self.assertEqual(after['alive'], after['life'] > 0)
+            # display, battle, movement AP and the saved mirror agree
+            self.assertEqual(tuple(after['mirror']),
+                             (after['life'], after['ep'], after['ap']))
+            # the movement combat object is not bound before the first
+            # order (recorded as None); during the walk both AP sources agree
+            self.assertIsNone(after['move_ap'])
+            self.assertIn('dark_boiling_blood', after['label'])
+            self.assertIn('LIFE->%d' % after['life'], after['label'])
+            # a ground order with the AP actually left: accepted, settled,
+            # never credited more than the reduced pool
+            move = run['move']
+            self.assertTrue(move['accepted'], (width, height, move))
+            self.assertNotEqual(tuple(move['settled']),
+                                tuple(move['start']), (width, height))
+            self.assertTrue(move['ap_samples'])
+            self.assertTrue(all(left == pool for left, pool
+                                in move['ap_samples']))
+            self.assertLessEqual(max(left for left, _pool
+                                     in move['ap_samples']), after['ap'])
+            self.assertLessEqual(move['ap_after'], after['ap'])
+
+    def _cast_drive(self, ctx, run):
+        import time
+        import tkinter
+        root = ctx['root']
+        training, end, attack, ground = ctx['find'](root)
+
+        def widgets(parent):
+            out = [parent]
+            for child in parent.winfo_children():
+                out.extend(widgets(child))
+            return out
+
+        cast = next(w for w in widgets(root)
+                    if isinstance(w, tkinter.Button)
+                    and str(w.cget('text')).startswith('Cast demo spell'))
+        self.assertTrue(cast.winfo_manager(), 'cast control not laid out')
+        training.invoke()
+        root.update()
+        ui = ctx['captured'][-1]
+        mv = ui.movement
+        sk = ui.state['skirmish']
+        st = sk['state']
+        inputs = ui.state['saved_cast']
+        self.assertIsNotNone(inputs)
+        self.assertTrue(inputs[4])
+        from scenario_demo import spell_cast_projection
+        index = ui.state.get('cast_index', 0) % len(inputs[4])
+        tech = inputs[4][index]
+        pools = (st['life']['hero'], st['pools']['hero'][0],
+                 st['pools']['hero'][1])
+        expected = spell_cast_projection(pools, inputs[1], inputs[2],
+                                         inputs[3], tech)
+        run['before'] = {'life': pools[0], 'ep': pools[1], 'ap': pools[2],
+                         'move_ap': mv.combat.ap if mv.combat else None,
+                         'mirror': list(inputs[0]), 'tech': tech,
+                         'techs': list(inputs[4]),
+                         'alive': st['alive']['hero']}
+        cast.invoke()
+        root.update()
+        inputs = ui.state['saved_cast']
+        run['expected'] = expected
+        run['after'] = {'life': st['life']['hero'],
+                        'ep': st['pools']['hero'][0],
+                        'ap': st['pools']['hero'][1],
+                        'move_ap': mv.combat.ap if mv.combat else None,
+                        'mirror': list(inputs[0]),
+                        'alive': st['alive']['hero'],
+                        'label': str(ui.label.cget('text'))}
+        # a nearby ground order with the AP left
+        start = tuple(mv.current_cell)
+        ap_samples = []
+        accepted = False
+        for delta in ((2, 0), (-2, 0), (0, 2), (0, -2)):
+            cell = (start[0] + delta[0], start[1] + delta[1])
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            x, y = (round(v) for v in view.world_to_widget(
+                (cell[0] * 12 + 6, cell[1] * 9 + 4)))
+            ctx['click'](ground, x, y)
+            if ui.state.get('walk_command') is not None:
+                accepted = True
+                break
+        if accepted:
+            stop = time.monotonic() + 60
+            while time.monotonic() < stop:
+                root.update()
+                if mv.combat:
+                    # movement AP beside the battle pool at every sample
+                    ap_samples.append([mv.combat.ap,
+                                       st['pools']['hero'][1]])
+                if ui.state.get('walk_command') is None:
+                    break
+                time.sleep(0.002)
+        run['move'] = {'accepted': accepted, 'start': list(start),
+                       'settled': list(mv.current_cell),
+                       'ap_samples': ap_samples,
+                       'ap_after': mv.combat.ap if mv.combat else None}
+
     def _feedback_drive(self, ctx, run, busy=True, route='button'):
         import time
         root = ctx['root']
