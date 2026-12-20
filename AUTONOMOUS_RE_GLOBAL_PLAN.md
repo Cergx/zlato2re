@@ -1,26 +1,24 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2731
+# Autonomous RE global plan — 2026-12-20 · Iteration 2733
 
-**RE-C598 closed partial at ten starts.** [Final review](reviews/review-RE-C598-r7.md).
-The RL_5 HUD opens a read-only saved inventory outside Training. Click a
-record for basic fields. The view reopens after victory and defeat. Browser
-replacement changed the secondary view's title and counts at both sizes.
-Digest, ordinal and description are not displayed; exact selected contents
-through replacement and combat remain unverified. This is not live gear.
+**RE-C599 closed partial at ten starts.** [Final review](reviews/review-RE-C599.md).
+Right-click selects a Journey speaker without moving. Go reaches Kotar;
+the player can earn the bracelet, travel to L1_2 and reach the priest.
+Another selection during motion is refused. A second Go replaced the sampled
+walk. The original walk after refusal, exactly-once execution and full
+reward and Diary continuity across travel remain unverified together.
 
 ## Current strategy
 
-**RE-C599 r4/G2 — [Reach the priest on the original walk](AUTONOMOUS_RE_TASK_PLAN.md).**
-Baseline 2723, review baseline 2731, N=2, review by 2733.
-[Interval review](reviews/review-RE-C599-r4.md): the calculated Journey
-refuses a second speaker selection during movement. Verify that the
-original walk reaches the priest without another Go and that the earned
-reward and Diary survive travel and dialogue. Check a second Go and direct
-left-click separately. Withdrawn Tk only; no RL_5 transfer or native claim.
+**RE-C600 r1/G4 — [RL_5 Training turn feedback](AUTONOMOUS_RE_TASK_PLAN.md).**
+Baseline and review baseline 2733, N=6, review by 2739.
+Show what happened, who can act and what to do next, even when a command
+is refused during a shot or NPC response. Check the installed round, turn,
+AP and LIFE against the model and execute the advertised action on return.
+Use the same withdrawn viewer at both sizes. This is PORT_ONLY.
 
-Prioritize connected actions in one production session. Verify actual
-widget content, model effects and recovery together, not separate starts
-for window counts or a final sweep. Keep C597's ordinary busy feedback and
-last-AP killing shot open for combat work. Review and reporting gates apply.
+Keep the accepted action, refusal, recovery and uninterrupted comparison
+together. Do not spend a start per control. Leave last-AP killing shots
+unclaimed and C8 parked without a sourced draw. Review and reporting gates apply.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,
@@ -34,9 +32,9 @@ remain parked, not prerequisites for this consumer.
 | ID | Supported scope | Remaining boundary |
 | --- | --- | --- |
 | G1 Dialogue and effects | Bounded Kotar and Commander closes, re-entry and reward conservation in the port | General authored effects, owner and Journal continuity across play |
-| G2 Start, movement and interaction | Calculated Journey Kotar icon selection, approach, dialogue and explicit travel; native observations separate | Safe selection during motion, progress across map choices, integrated fresh start, occupancy and native comparison |
+| G2 Start, movement and interaction | Calculated Journey speaker selection, moving refusal, approach, Kotar dialogue and travel to the priest | Uninterrupted walk and earned state across choices, integrated fresh start, occupancy and native comparison |
 | G3 Inventory, equipment and trade | Journey ownership/detail, bounded transactions, RL_5 read-only saved records and candidate wear directories | Saved detail continuity, equip/use/transfer and persistence; worn set → active wear profile unproved |
-| G4 Travel, combat, quests and ending | Finite travel and quest handoffs, bounded combat calculations and retained native observations | Connected playable progression and ending; RL_24/P55/Diary and C593 retaliation route parked |
+| G4 Travel, combat, quests and ending | Finite travel and quest handoffs, stepped RL_5 Training handover, bounded combat calculations and separate native observations | Turn feedback through refusal, connected progression and ending; RL_24/P55/Diary and C593 retaliation route parked |
 | G5 Save and load | Finite PORT_ONLY checkpoints, held refusal/retry and fresh readers for specific states | General world, actor, owner, script, quest and date restoration without loss or duplicate effects |
 | G6 Presentation and fidelity | Resource-backed movement frames, resolved participant bodies and diagnostic markers; bounded UI and audio | Wear draw order, anchor and save changes in the final frame; participant ordering, occlusion and native comparison |
 

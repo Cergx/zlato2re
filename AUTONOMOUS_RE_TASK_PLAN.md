@@ -1,102 +1,85 @@
-<!-- re-plan {"cycle_id":"RE-C599","revision":4,"status":"active","type":"offline PORT_ONLY calculated Journey interaction and travel","global_milestone":"G2","baseline_iteration":2723,"review_baseline":2731,"N":2,"latest_review":"reviews/review-RE-C599-r4.md","decision":"extend_budget","cycle_hard_max":10,"next_iteration":2732,"review_by_iteration":2733,"operator_loop_command_required":true,"night_window_hours":9,"started_utc":"2026-12-20T00:24:17Z","deadline_utc":"2026-12-20T09:24:17Z","session_path":"runs/night-autonomy-20261220/session.json","authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
-# RE-C599 r4/G2 — Reach the priest on the original walk
+<!-- re-plan {"cycle_id":"RE-C600","revision":1,"status":"active","type":"offline PORT_ONLY RL_5 Training turn feedback","global_milestone":"G4","baseline_iteration":2733,"review_baseline":2733,"N":6,"latest_review":"reviews/review-RE-C599.md","cycle_hard_max":10,"next_iteration":2734,"review_by_iteration":2739,"operator_loop_command_required":true,"authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
+# RE-C600 r1/G4 — Whose turn is it after the shot?
 
-[Interval review](reviews/review-RE-C599-r4.md) · [r3 plan](reviews/archive/RE-C599/task-plan-r3.md) · [Disposition](reviews/archive/RE-C599/revision-r3-to-r4.json)
+[Closure review](reviews/review-RE-C599.md) · [Decision](reviews/review-RE-C599-r5.md) · [C2 and C5](runs/night-autonomy-20261220/queue.md#L14)
 
-**extend_budget · same cycle, partial.** A player can select a speaker,
-earn Kotar's bracelet, travel and reach the priest. Does the original walk
-finish after a refused selection, with the reward and Diary intact?
-2731 captured an immediate refusal but issued Go again before arrival.
-Both Diary samples labelled farewell and arrival followed travel.
-2730 settled the separate post-Training record comparison; do not repeat it.
+**One player outcome.** In RL_5 Training, after each action the player can
+see what happened, the round, turn owner, AP and LIFE, and what to do next.
+A refused order must not erase the shot result or promise control before
+it returns. Once control returns, the advertised action must actually work.
+This is a new combat goal, not another interval for the partial Journey.
 
-## One joined acceptance in withdrawn Tk
+## Follow one turn through the production viewer
 
-Reuse `tests/test_journey_actor_marker.py`, the [map route](runs/journey-map-acceptance/manifest.json)
-and [safety controls](runs/journey-map-acceptance/safety.json). Use production
-bindings and commands, current marker geometry and unambiguous hits. Keep
-selection-only, repeat, row validation, overlap, open-page, stale/read-fault
-and recovery checks. Distinguish injected faults from genuine map hits.
+1. Reuse the [12-AP route](tests/test_skirmish_viewer_path.py#L8993-L9026)
+   and the [busy versus uninterrupted comparison](tests/test_training_walk.py#L1826-L1865).
+   Follow the executed events, `round`, `current`, pools, LIFE and ammo from
+   `replay/combat_sim.py` through `replay/skirmish_ui.py` to the actual
+   `replay/input_play.py` viewer. Check `_attack`, the deferred handover,
+   `_start_npc_turn`, stage updates, `finish`, `_busy` and `_show`. The last
+   splits the compact line from the details. Capture the ordinary refusal
+   losing the result in the installed widgets before fixing it. Do not
+   confuse a status string in isolation with what the player can read.
+2. Use the existing result and pending action to keep the actor, target and
+   outcome legible alongside the current round, owner, AP/LIFE and next
+   instruction. Distinguish an exhausted hero awaiting handover from an
+   actionable hero, NPC movement/attack from return of control, and pending
+   presentation from a resolved new action. During a refusal explain why
+   to wait without replacing the result. Derive guidance from the same
+   admission rules used by the command. Do not replay an event, predict a
+   hit, debit again, advance a turn for display or change combat rules.
+3. Drive **two full turns** in the withdrawn `--play rl_5` viewer at
+   **1280×720 and 1440×1040**. Use full Training with the existing Attack
+   button/preview-on and visible-body left-click/preview-off routes. Reach
+   12 AP by real orders, shoot to zero, observe the presentation and stepped
+   NPC response, then use the indicated next action. Include a shot with AP
+   left and explicit End turn through the next response and return. Execute
+   the next named order there too. No direct state seeding or forced turns.
 
-1. In a fresh calculated `--play l1_3` Journey, right-click `L1_3.P1_Kotar`,
-   Go to 16546 and choose offered replies 13649 → 12711, 15021 → 15151,
-   13699 → closed. Check Inventory and Journal. **Before exit selection**
-   capture the earned state. Select `tg_exit_L1_2.scr` on the map without
-   travelling; only Take selected exit moves to L1_2 (3714,463). Sample
-   again there. Prove a different actor is selectable while idle, then
-   select `L0.P741_priest1` by caption and press Go once.
-2. While MOVING, right-click that other actor. Require the active-route
-   refusal. Without pumping Tk across the gesture, re-read the installed
-   session and motion, not cached arguments. Require the same objects and
-   independently freeze target, position, state, index, walker, page, both
-   backing choices including exit identity, both combo indices and displayed
-   rows, installed frame/image and live timer registration. Only the refusal
-   feedback should change. Keep the same-priest left-click refusal distinct.
-3. **No further selection or Go.** Let Tk drive that very motion to REACHED
-   and page 5224. Check Tcl `after info` for its scheduled ID on each side
-   of refusal and across actual firings. Trace the consumed ID, index,
-   planned chunk, step events and walker coordinates. Each nonterminal tick
-   must retire its ID and leave one live successor for that walk; arrival
-   leaves none. Sample after real progress while still moving and at priest
-   arrival. Require only reply 568, invoke it and assert the page closed.
-   A stored `after_id`, null `token`, page number or count alone proves
-   neither registration nor continuity.
+## Acceptance and controls
 
-At farewell, map arrival, both sides of refusal, mid-walk, priest open and
-confirmed close compare independent snapshots of the full owner records
-(812 ×1000, 1019 ×1), script owners, party, committed overrides including
-`Kotar_povtor=1`, ordered quest requests, Diary roots including 482, pending
-entries and actual ordered rows including descriptions and dates. Require
-fields to exist. Check earned data survives; show any travel-related additions
-at their first observed checkpoint rather than assuming or discarding them.
-
-## Separate controls on the same earned route
-
-- While a fresh priest approach is MOVING, invoke **Go again** without
-  changing selection. Follow `journey_go_selected_actor` through
-  `journey_actor_approach` and `journey_publish_motion` in `replay/input_play.py`.
-  Pin the observed behavior in a regression, not an assertion accepting
-  either result. Refusal must preserve the original walk and registration.
-  For deliberate replacement, the old motion object is the callback token:
-  require STOPPED/retargeted, cleared ID, old Tcl registration gone and no
-  later steps from it. Trace the sole replacement from the current position
-  across firings, with no duplicate steps or double open. Compare earned and
-  Diary snapshots across Go and through 5224/568 and confirmed close.
-- From idle at **nonzero distance**, direct left-click on the priest must
-  start and complete the scheduled approach without Go. Check the same
-  page, reply, close and earned state. Reopening from the endpoint is not
-  this control. Neither control substitutes for the uninterrupted run.
-
-Fix only a demonstrated product defect, with a failing consumer observation
-and passing regression. Otherwise report verification or the exact gap, not
-new gameplay. No seeded reward, teleport, direct session action, forced page
-or manual tick. Keep focused checks, source identities, event order and
-observations under `runs/`. Require no callback errors; report skips honestly.
-No native parity, schema, planner, wear or saved-detail expansion.
-[C8](runs/night-autonomy-20261220/queue.md#L52) stays parked without a sourced
-Client idle draw. Do not invent a roll or suppress the presentation error.
+- At each published stage compare the installed label, report and relevant
+  hints or turn indicators to independent snapshots of the live model and
+  resolved events. Check readability within the available widget space.
+  Record the before/after text and state for refused Attack, movement and
+  End turn attempts during the shot and NPC response. Sample before another
+  tick can mask a lost result. Require no contradictory prompt, stale target
+  or blocked order advertised as available. Observe actual acceptance and
+  its effect, not merely an enabled button.
+- Compare interrupted and uninterrupted runs from the same inputs. Refusal
+  changes feedback only. Check costs (including the 12 AP and one ammo for
+  the last-AP shot), LIFE, movement, ordered journal and final model. No
+  duplicate presentation or action. Keep held defeat, victory, automatic
+  restore and Training off/restart distinct from a normal handover. No stale
+  result in the next session. The existing eight-shot win has AP left; it
+  is not evidence for a last-AP kill.
+- Use focused `test_skirmish_ui`, `test_training_walk` and hidden
+  `test_skirmish_viewer_path` coverage together. Preserve red/green consumer
+  evidence, source identities, stage order and actual observations under
+  `runs/`. Report skips and callback failures honestly. No fixture, model
+  check or final screenshot substitutes for the joined viewer sequence.
+  [C8](runs/night-autonomy-20261220/queue.md#L52) stays parked without a
+  sourced Client idle draw. Never invent a roll or hide a presentation error.
 
 ## Accounting and boundaries
 
-Baseline **2723**, review baseline **2731**, **N=2**, review by **2733**.
-Eight of ten starts retained: 2724 research-only; 2725, 2726, 2727, 2728,
-2729, 2730 and 2731 reported completed. 2725 and 2731 were recorded late;
-count each once. No failed, interrupted or unfinished starts. The last two
-slots are a ceiling, not a quota. Aim for one joined repair. Review early
-on acceptance, material invalidation, required protected change or repeated
-equivalent failures without a useful alternative. At ten starts close
-honestly, even if partial. No extension by renaming or resetting reports.
+Baseline and review baseline **2733**, **N=6**, review by **2739**. Zero
+starts carried into this new cycle; hard maximum ten including failures and
+interruptions. Checkpoints are not a quota. Keep fixes, recovery and consumer
+proof together. Repair local harness issues and follow dependencies in scope.
+Review early on acceptance, material invalidation, required protected change
+or repeated equivalent failures without a useful alternative. Stop immediately
+for safety, STOP or pause. Respect ownership and verified workflow gates.
 
-The [night window](runs/night-autonomy-20261220/session.json) ended at
-2026-12-20 09:24:17Z. This revision neither extends it nor starts work.
-Under valid continuation authority only, after verified revision, STATE
-alignment and live gates, record `begin` for 2732 **before** substantive
-work. Fix local harness issues in scope. Verify, retain evidence, clean up,
-update STATE/NEXT, finish and commit locally per milestone. Failures and
-interruptions count. Respect STOP, pause, ownership and immediate safety stops.
+The [night window](runs/night-autonomy-20261220/session.json) expired at
+09:24:17Z on 20 December; this plan grants no extension. Only under valid
+continuation authority after transition verification, STATE alignment,
+activation, C599 reporting and acknowledgement may default record `begin`
+for 2734 before substantive work. Verify, preserve evidence, clean up, update
+STATE/NEXT, finish and commit locally for each milestone.
 
-Offline PORT_ONLY. Keep root and children withdrawn before updates; no
-raise, focus, dialogs, audio, desktop probes or gate bypass. No game, DXWnd,
-runtime changes, visible windows, desktop input/capture, legacy access or
-push. Protect immutable sources and unrelated edits. Never commit game data,
-PNGs, dumps or saves.
+Offline PORT_ONLY. Withdraw root and children before updates. No game, DXWnd,
+runtime changes, visible windows, focus, dialogs, audio, desktop probes,
+input or capture, gate bypass, legacy access or push. Protect immutable inputs
+and unrelated changes. No game data, PNGs, dumps or saves in commits. No
+native parity, Journey, inventory, wear or save expansion.

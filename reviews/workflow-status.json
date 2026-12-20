@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C599",
+  "active_cycle": "RE-C600",
   "last_transition": {
-    "id": "RE-C599-r3-to-r4",
-    "receipt": "reviews/transitions/RE-C599-r3-to-r4.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C599-to-RE-C600",
+    "receipt": "reviews/transitions/RE-C599.json"
   },
   "unconfirmed_review_dispatches": [
     {

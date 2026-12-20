@@ -1,3 +1,39 @@
+# 2026-12-20 — RE-C599 partial at ten starts; RE-C600 Training turn feedback
+
+G2, baseline 2723. [r1](../reviews/archive/RE-C599/task-plan-r1.md)
+2724–2726, [r2](../reviews/review-RE-C599-r2.md) 2727–2729,
+[r3](../reviews/review-RE-C599-r3.md) 2730–2731,
+[r4](../reviews/archive/RE-C599/task-plan-r4.md) 2732–2733.
+[Interval verdict](../reviews/review-RE-C599-r5.md) ·
+[Final review](../reviews/review-RE-C599.md) ·
+[Reports](../reviews/archive/RE-C599/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C599/closure.json).
+2724 research-only, nine reported completed, no failed, interrupted or
+unfinished starts. Late starts 2725 and 2731 count once each.
+
+2724 withdrew an unverified draft. 2725 added right-click speaker selection
+without movement to the calculated Journey and verified Go to Kotar. 2726
+continued through the earned branch and explicit travel to the L1_2 priest.
+2727 refused actor selection during motion and updated the hint. 2728 read
+money ×1000, the bracelet ×1 and the dated entry in Inventory and Journal.
+2729 reopened the separate RL_5 try-on after Training and exposed the missing
+idle draw on a long pump. 2730 checked both original lists for equal values
+and identical elements (10 worn, 124 backpack) at both sizes.
+
+2731 sampled immediate refusal but issued Go again. 2732 saw the installed
+motion advance 0 → 3 and a second Go retire its sampled timer and start
+a replacement from the current position. Diary 482 matched from L1_2
+arrival through confirmed close, not from before travel. 2733 used direct
+left clicks through the priest approach (14 planned steps) and invoked
+the only reply 568 at 5224 without asserting dismissal. Neither control
+traces the uninterrupted walk after refusal with exactly-once steps and
+full earned-state comparisons from farewell. Withdrawn Tk, PORT_ONLY.
+
+At the hard maximum select G4, RE-C600 r1, baseline 2733, N=6. Keep the
+shot result, round, owner, AP/LIFE and next action readable through busy
+input and return of control in the RL_5 viewer. No extension of the night
+session, native claim or change to whole-project completion criteria.
+
 # 2026-12-20 — RE-C598 partial at ten starts; RE-C599 map speaker selection
 
 G3, baseline 2713. [r1](../reviews/archive/RE-C598/task-plan-r1.md)
