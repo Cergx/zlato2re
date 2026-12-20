@@ -1,0 +1,18 @@
+{
+  "title": "A second executed retreat still cannot survive the next response; the death boundary is asserted",
+  "date": "2026-12-20",
+  "iteration": "Iteration2770",
+  "cycle": "RE-C607 r3/G4",
+  "base_commit": "ad3f9cb522",
+  "prior": "evidence/rl5-two-record-aging-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k per_entry_cast_chain"
+  ],
+  "behavior": {
+    "fact": "The retreat search is now one reusable helper that records every preview, click, started walk and settlement. After casting B at round 4 (two live records [A 0x100, B 0x200], distinct provenance rounds), a second search (816 recorded attempts) executed a registered walk to (55,74). The following response still killed the hero: LIFE 0, the held 'Training skirmish over: hero down ... pre-training state restored' result, Training off, the snapshot gone and the saved_cast mirror restored are all asserted. The per-record live removal of A while B repacks remains unobserved and model-proven; the two-record state itself was observed at round 4.",
+    "confidence": "PROVEN for the two-record state and the death boundary at both sizes; the A-removed-while-B-repacks case stays model-proven."
+  },
+  "limits": "PORT_ONLY value-level hidden-Tk sampling; the hero stands at LIFE 15 in round 4 so one hit ends it; one admitted save fixture; no pixel capture.",
+  "state_integrity": {"recorded_at_iteration": 2770},
+  "port_only": true
+}

@@ -9794,6 +9794,69 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertIsNone(run['fresh']['totals_off'], where)
             self.assertIsNone(run['fresh']['totals_on'], where)
 
+    def _try_retreat(self, ctx, root, ground, ui, mv, sk, st):
+        """One deterministic retreat search; every attempt is recorded."""
+        import time
+        attempts = []
+        result = {'requested': None, 'accepted': False}
+        hero_now = tuple(mv.current_cell)
+        candidates = []
+        for radius in range(14, 2, -1):
+            ring = []
+            for dx in range(-radius, radius + 1):
+                ring += [(hero_now[0] + dx, hero_now[1] - radius),
+                         (hero_now[0] + dx, hero_now[1] + radius)]
+            for dy in range(-radius + 1, radius):
+                ring += [(hero_now[0] - radius, hero_now[1] + dy),
+                         (hero_now[0] + radius, hero_now[1] + dy)]
+            candidates += ring
+        admitted = []
+        for cell in candidates:
+            guess = mv.preview_command(cell, mv.tick_clock or 0,
+                                       ap=st['pools']['hero'][1])
+            row = {'cell': list(cell),
+                   'preview': bool(guess.get('accepted')),
+                   'refusal': guess.get('refusal'),
+                   'cost': guess.get('cost')}
+            attempts.append(row)
+            if row['preview']:
+                admitted.append(row)
+        ilon = tuple((sk['state'].get('positions') or {}).get('ilon') or ())
+        admitted.sort(key=lambda row: (
+            -((row['cell'][0] - ilon[0]) ** 2
+              + (row['cell'][1] - ilon[1]) ** 2), row['cost'] or 0))
+        for row in admitted:
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            x, y = (round(v) for v in view.world_to_widget(
+                (row['cell'][0] * 12 + 6, row['cell'][1] * 9 + 4)))
+            row['widget'] = [x, y]
+            source = view.widget_to_source(x, y)
+            row['source'] = None if source is None else list(source)
+            before = (tuple(mv.current_cell), st['pools']['hero'][1])
+            ctx['click'](ground, x, y)
+            root.update()
+            row['clicked'] = True
+            row['moved'] = tuple(mv.current_cell) != before[0]
+            row['walk'] = ui.state.get('walk_command') is not None
+            row['ap_before'] = before[1]
+            row['ap_after'] = st['pools']['hero'][1]
+            if row['moved'] or row['walk']:
+                result = {'requested': list(row['cell']), 'accepted': True}
+                break
+            row['click_error'] = getattr(mv, 'route_error', None)
+            row['click_label'] = str(ui.label.cget('text'))[:120]
+        if result['accepted']:
+            stop = time.monotonic() + 60
+            while time.monotonic() < stop and (
+                    ui.state.get('walk_command') is not None
+                    or ui.state.get('hero_attack') is not None):
+                root.update()
+                time.sleep(0.002)
+            result['settled'] = list(mv.current_cell)
+            result['ap_after'] = st['pools']['hero'][1]
+        result['attempts'] = attempts
+        return result
+
     def _entry_chain_drive(self, ctx, run):
         import time
         import tkinter
@@ -9910,74 +9973,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             'selection_after': selection_after_busy,
             'label': busy_label,
             'npc_completed': ui.state.get('npc_turn') is None}
-        # one retreat attempt: the cells are tried in order through the
-        # product's own preview, and every attempt is recorded; if the next
-        # response is survived, the round-3 removal is observed live,
-        # otherwise the boundary is recorded and the model stays the proof
-        attempts = []
-        retreat = {'requested': None, 'accepted': False}
-        hero_now = tuple(mv.current_cell)
-        # deterministic search: farthest ring first, every preview recorded
-        candidates = []
-        for radius in range(14, 2, -1):
-            ring = []
-            for dx in range(-radius, radius + 1):
-                ring += [(hero_now[0] + dx, hero_now[1] - radius),
-                         (hero_now[0] + dx, hero_now[1] + radius)]
-            for dy in range(-radius + 1, radius):
-                ring += [(hero_now[0] - radius, hero_now[1] + dy),
-                         (hero_now[0] + radius, hero_now[1] + dy)]
-            candidates += ring
-        admitted = []
-        for cell in candidates:
-            guess = mv.preview_command(cell, mv.tick_clock or 0,
-                                       ap=st['pools']['hero'][1])
-            row = {'cell': list(cell),
-                   'preview': bool(guess.get('accepted')),
-                   'refusal': guess.get('refusal'),
-                   'cost': guess.get('cost')}
-            attempts.append(row)
-            if row['preview']:
-                admitted.append(row)
-        # farthest from Ilon first, then the cheapest
-        ilon = tuple((sk['state'].get('positions') or {}).get('ilon') or ())
-        admitted.sort(key=lambda row: (
-            -((row['cell'][0] - ilon[0]) ** 2
-              + (row['cell'][1] - ilon[1]) ** 2), row['cost'] or 0))
-        for row in admitted:
-            view = widget_map_view(root, ctx['captured'][-1], ground)
-            x, y = (round(v) for v in view.world_to_widget(
-                (row['cell'][0] * 12 + 6, row['cell'][1] * 9 + 4)))
-            source = view.widget_to_source(x, y)
-            row['widget'] = [x, y]
-            row['source'] = None if source is None else list(source)
-            # the product's movement boundary: source y * scale >= 630
-            row['beyond_630'] = bool(source is not None
-                                    and source[1] * view.scale >= 630)
-            before = (tuple(mv.current_cell), st['pools']['hero'][1])
-            ctx['click'](ground, x, y)
-            root.update()
-            row['clicked'] = True
-            row['moved'] = tuple(mv.current_cell) != before[0]
-            row['walk'] = ui.state.get('walk_command') is not None
-            row['ap_before'], row['ap_after'] = (before[1],
-                                                st['pools']['hero'][1])
-            if row['moved'] or row['walk']:
-                retreat = {'requested': list(row['cell']),
-                           'accepted': True}
-                break
-            row['click_error'] = getattr(mv, 'route_error', None)
-            row['click_label'] = str(ui.label.cget('text'))[:120]
-        run['retreat_attempts'] = attempts
-        if retreat['accepted']:
-            stop = time.monotonic() + 60
-            while time.monotonic() < stop and (
-                    ui.state.get('walk_command') is not None
-                    or ui.state.get('hero_attack') is not None):
-                root.update()
-                time.sleep(0.002)
-            retreat['settled'] = list(mv.current_cell)
-            retreat['ap_after'] = st['pools']['hero'][1]
+        retreat = self._try_retreat(ctx, root, ground, ui, mv, sk, st)
+        run['retreat_attempts'] = retreat.pop('attempts')
         run['retreat'] = retreat
         if retreat['accepted'] and sk['state']['alive'].get('hero'):
             end.invoke()
@@ -10053,6 +10050,14 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     'totals': ui.state.get('demo_cast_effect_totals'),
                     'combined': ui.state.get('combined_effect_totals')}
                 if round4['second_cast']['admitted']:
+                    # retreat again so the next response can be survived
+                    again_retreat = self._try_retreat(
+                        ctx, root, ground, ui, mv, sk, st)
+                    round4['second_cast']['retreat'] = {
+                        'attempts': len(again_retreat.pop('attempts')),
+                        'requested': again_retreat.get('requested'),
+                        'accepted': again_retreat['accepted'],
+                        'settled': again_retreat.get('settled')}
                     end.invoke()
                     stop = time.monotonic() + 240
                     while (time.monotonic() < stop

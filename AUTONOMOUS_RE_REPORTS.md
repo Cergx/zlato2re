@@ -36,3 +36,15 @@
 - Correction: the 630 explanation of r1's no-op retreat is unsupported and withdrawn (only the successful cell was instrumented; the per-row artifact was overwritten); the cause is unknown.
 - per_entry_cast_chain 1 OK (28 s). evidence/rl5-two-record-aging-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2770, "iteration_id": "Iteration2770", "cycle_id": "RE-C607", "started_utc": "2026-12-20T20:03:58.402841+00:00"} -->
+
+<!-- re-report {"iteration": 2770, "iteration_id": "Iteration2770", "cycle_id": "RE-C607", "outcome": "completed", "body_sha256": "a4075748f93f9d7faacd37ccbb6dc5b3bd0447b4749d9b89142d575301f6ac1e"} -->
+## Iteration2770 (RE-C607 r3/G4): a second executed retreat still ends in the asserted death
+
+- The retreat search is now one reusable helper (`_try_retreat`) that records every preview, click, started walk and settlement.
+- After casting B at round 4 (two live records `[A 0x100, B 0x200]`, distinct provenance rounds 3/4), a second search of 816 recorded attempts executed a registered walk to (55,74). The following response still killed the hero: LIFE 0, the held `hero down ... pre-training state restored` result, Training off, the snapshot gone and the `saved_cast` mirror restored are all asserted.
+- The per-record live removal of A while B repacks remains unobserved and model-proven; the two-record state itself was observed at round 4.
+- Limit: the hero stands at LIFE 15 in round 4, so one hit ends it; PORT_ONLY value-level sampling.
+- per_entry_cast_chain 1 OK (35 s). evidence/rl5-second-retreat-death-20261220.json.
+<!-- /re-report -->
