@@ -129,6 +129,21 @@ class SkirmishUI:
         self.presentation = presentation
 
     # -- widgets -----------------------------------------------------
+    def _retain_shot(self, report):
+        """The last hero shot text, kept through the NPC response.
+
+        A publication carrying a new hero attack line replaces the
+        retained text; every other publication gets it appended to its
+        details, so the NPC stages cannot silently replace the player's
+        result. It is cleared when the response finishes or Training
+        ends, never leaking into a later action or battle.
+        """
+        lines = (report or '').splitlines()
+        if any(line.startswith('hero attack vs ') for line in lines):
+            self.state['skirmish_last_shot'] = report
+            return report
+        return self.state.get('skirmish_last_shot')
+
     def _show(self, text):
         # The first line is the compact status; the resolver report below
         # it goes to the scrollable details label when the Viewer has one.
@@ -137,7 +152,15 @@ class SkirmishUI:
         # reason) rides with the details; it never changes the main line.
         main, _, report = text.partition('\n')
         wear = self.state.get('training_wear_detail')
-        shown = (report + '\n' if report else '') + wear if wear else report
+        shot = self._retain_shot(report)
+        parts = []
+        if report:
+            parts.append(report)
+        if shot and shot not in (report or ''):
+            parts.append(shot)
+        if wear:
+            parts.append(wear)
+        shown = '\n'.join(parts)
         display = main + (('\n' + shown) if shown else '')
         report_label = self.state.get('skirmish_report_label')
         if self.label is not None:
@@ -166,9 +189,12 @@ class SkirmishUI:
         if self.label is not None:
             self.label.configure(text=main)
         report_label = self.state.get('skirmish_report_label')
+        shot = self.state.get('skirmish_last_shot')
         parts = ['wait: ' + short]
         if last_report:
             parts.append(last_report)
+        if shot and shot not in (last_report or ''):
+            parts.append(shot)
         if wear:
             parts.append(wear)
         if report_label is not None:
@@ -259,6 +285,7 @@ class SkirmishUI:
         else:
             self.state['skirmish'] = None
         self._show(reason)
+        self.state.pop('skirmish_last_shot', None)
         self._refresh()
 
     def discard(self, reason=None):
@@ -278,6 +305,7 @@ class SkirmishUI:
         self._button('Training skirmish: off')
         if reason is not None:
             self._show(reason)
+        self.state.pop('skirmish_last_shot', None)
         # The discarded battle is no longer hoverable: repaint the frame
         # state (hint/cursor) instead of leaving the last preview behind.
         self._refresh()
@@ -1169,6 +1197,9 @@ class SkirmishUI:
                         % str(sk.get('current', 'hero')).capitalize())
                 else:
                     self.finish(sk, turn['events'][turn.get('published', 0):])
+                # the response is over: its stages may no longer carry the
+                # last shot into a later action
+                self.state.pop('skirmish_last_shot', None)
                 return False
             if kind == 'wait':
                 return False

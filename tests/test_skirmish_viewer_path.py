@@ -9177,6 +9177,20 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         line = 'hero attack vs ilon:'
         self.assertIn(line, shot['report'], where)
         outcome = shot['report'].split(line)[1].split('(')[0].strip()
+        shot_line = next(entry for entry in shot['report'].splitlines()
+                         if entry.startswith('hero attack vs ilon:'))
+        # the last shot text stays in the details through every NPC stage
+        # and the finish; the compact line names the current stage
+        self.assertTrue(run['npc_stages'], where)
+        for stage_label, stage_report in run['npc_stages']:
+            self.assertIn(shot_line, stage_report or '',
+                          (where, stage_label))
+            # the compact line stays the stage's own line, never the shot
+            self.assertTrue(stage_label, where)
+            self.assertNotIn('hero attack vs', stage_label,
+                             (where, stage_label))
+        # the last recorded stage is the finish status of the response
+        self.assertIn('Skirmish r', run['npc_stages'][-1][0], where)
         # a refused attack, End turn or order explains the wait WITHOUT
         # erasing the shot result or the round/turn/LIFE/AP line
         for action in ('attack', 'end', 'move'):
@@ -9198,6 +9212,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertEqual((first['round'], first['current']),
                          (2, 'hero'), where)
         self.assertIn('control returned', first['report'], where)
+        self.assertIn(shot_line, first['report'], where)
         # the advertised next action really works (a shot with AP left)
         self.assertTrue(run['preview']['allowed'], where)
         again = rows['next-shot']
@@ -10026,10 +10041,20 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 call()
                 capture('npc-refused-' + action)
                 root.update()
+        stages = []
+
+        def npc_read():
+            report = ui.state.get('skirmish_report_label')
+            row = (str(ui.label.cget('text')),
+                   None if report is None else str(report.cget('text')))
+            if not stages or stages[-1] != row:
+                stages.append(row)
+            return getattr((sk.get('npc_movement') or {}).get('ilon'),
+                           'steps', None)
+
         run['npc_steps'] = journal(
-            lambda: ui.state.get('npc_turn') is None,
-            lambda: getattr((sk.get('npc_movement') or {}).get('ilon'),
-                            'steps', None), 240)
+            lambda: ui.state.get('npc_turn') is None, npc_read, 240)
+        run['npc_stages'] = stages
         capture('returned')
         preview = ui.attack_preview()
         run['preview'] = {'allowed': preview['allowed']}

@@ -1,0 +1,18 @@
+{
+  "title": "The last hero shot line stays in the details through every NPC response stage",
+  "date": "2026-12-20",
+  "iteration": "Iteration2754",
+  "cycle": "RE-C602 r1/G4",
+  "base_commit": "5178ae4a89",
+  "prior": "evidence/rl5-matched-continuation-full-state-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k turn_feedback"
+  ],
+  "behavior": {
+    "fact": "RED first at 1280x720 in the withdrawn RL_5 Training viewer: after the hero shot the first recorded NPC stage report was 'wait: NPC turn in progress; control returns to the hero' plus the wear detail - the shot line 'hero attack vs ilon: hit 20 (LIFE 79, AP 0)' was gone from the details, and every later NPC stage replaced it too. Fix: SkirmishUI._retain_shot keeps the last publication carrying a 'hero attack vs ' line and _show appends it to the details of every later publication; _show_wait includes it as well; a new shot replaces it and it is cleared when the response finishes or Training ends. GREEN at 1280x720 and 1440x1040 for all eight button/LMB busy/quiet runs: every recorded NPC stage (approach, decide, walking, hit, finish) carries the shot line in the details while the compact line stays the stage's own line; the finish status still contains the shot; the final model, NPC events and transition counts of the busy/quiet and button/LMB variants are unchanged.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY hidden-Tk presentation check; deterministic runs sampled once per Tk update (value-level, no pixel capture); the lethal NPC response path is not covered by this iteration; no rules, costs, turns or RNG changed.",
+  "state_integrity": {"recorded_at_iteration": 2754},
+  "port_only": true
+}
