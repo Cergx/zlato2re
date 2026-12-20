@@ -8500,6 +8500,218 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             training.invoke()  # ON again for the next route
             root.update()
 
+    def test_inventory_hud_hit_opens_the_saved_view(self):
+        """Object 1 on the RL_5 map HUD opens the READ_ONLY saved view.
+
+        At 1280x720 and 1440x1040, outside Training: an interior pixel of
+        the source rect (12,639,63,21) computed from the displayed image
+        geometry (not the dispatch predicate) opens exactly one withdrawn
+        Toplevel; a repeated hit reuses it; a reached source refusal opens
+        nothing and the same hit recovers; a Training ON refuses it; an
+        adjacent pixel outside the rect opens nothing. The ordinary ground
+        dispatch outside Training is covered by the movement tests. The
+        save bytes never change.
+        """
+        import hashlib
+        from replay.input_play import read_save_state
+        parsed = read_save_state(RL5_SAVE)
+        expected = {'worn': len(parsed['saved_worn']),
+                    'items': len(parsed['saved_wallet'].items)}
+        save_sha = hashlib.sha256(RL5_SAVE.read_bytes()).hexdigest()
+        for width, height in ((1280, 720), (1440, 1040)):
+            with self.subTest(size=(width, height)):
+                data = {}
+
+                def driver(ctx):
+                    import tkinter
+                    from unittest import mock
+                    import replay.input_play as _ip
+                    from ui_panel import scaled_point_in_rect
+                    from viewer_layout import displayed_image_rect
+                    root = ctx['root']
+                    created = []
+                    real = tkinter.Toplevel
+
+                    class HiddenToplevel(real):
+                        def __init__(self, *a, **k):
+                            super().__init__(*a, **k)
+                            created.append(self)
+                            self.withdraw()
+
+                        def deiconify(self):
+                            return None
+
+                        def lift(self):
+                            return None
+                    ground = next(
+                        w for w in ctx['widgets'](root)
+                        if isinstance(w, tkinter.Label)
+                        and 'on_image_click' in str(w.bind('<Button-1>')))
+                    training = next(
+                        w for w in ctx['widgets'](root)
+                        if isinstance(w, tkinter.Button)
+                        and str(w.cget('text')).startswith(
+                            'Training skirmish'))
+                    photo = ctx['photo_by_name'][str(ground.cget('image'))]
+                    display = (photo.width(), photo.height())
+                    rect = displayed_image_rect(
+                        (max(1, ground.winfo_width()),
+                         max(1, ground.winfo_height())), display)
+
+                    def widget_point(source):
+                        return (rect[0] + round(source[0] * display[0] / 1024),
+                                rect[1] + round(source[1] * display[1] / 768))
+                    inside = widget_point((43, 649))
+                    outside = widget_point((43, 670))
+                    self.assertTrue(scaled_point_in_rect(
+                        (12, 639, 63, 21), inside[0] - rect[0],
+                        inside[1] - rect[1], display, (1024, 768)))
+                    self.assertFalse(scaled_point_in_rect(
+                        (12, 639, 63, 21), outside[0] - rect[0],
+                        outside[1] - rect[1], display, (1024, 768)))
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           HiddenToplevel):
+                        ctx['click'](ground, *inside)
+                        root.update()
+                        self.assertEqual(len(created), 1)
+                        ctx['click'](ground, *inside)  # reuse
+                        root.update()
+                        self.assertEqual(len(created), 1)
+                        created[0].destroy()
+                        root.update()
+                        # a reached source refusal: no view, then recovery
+                        real_source = _ip._inventory_hud_source_available
+                        _ip._inventory_hud_source_available = (
+                            lambda *a, **k: False)
+                        try:
+                            ctx['click'](ground, *inside)
+                            root.update()
+                            self.assertEqual(len(created), 1)
+                        finally:
+                            _ip._inventory_hud_source_available = (
+                                real_source)
+                        ctx['click'](ground, *inside)
+                        root.update()
+                        self.assertEqual(len(created), 2)
+                        created[1].destroy()
+                        # Training ON refuses the HUD hit: no view opens
+                        training.invoke()
+                        root.update()
+                        ui = ctx['captured'][-1]
+                        ctx['click'](ground, *inside)
+                        root.update()
+                        self.assertEqual(len(created), 2)
+                        training.invoke()
+                        root.update()
+                        # an adjacent pixel outside the rect opens no view
+                        ctx['click'](ground, *outside)
+                        root.update()
+                        self.assertEqual(len(created), 2)
+
+                self._hidden_run(width, height, driver)
+                self.assertEqual(hashlib.sha256(
+                    RL5_SAVE.read_bytes()).hexdigest(), save_sha)
+
+    def test_saved_owner_items_open_for_the_explicit_save(self):
+        """The explicit --save-file enables and opens the read-only view.
+
+        At 1280x720 and 1440x1040: the details button is available exactly
+        when a saved wallet is installed, invoking it creates ONE withdrawn
+        Toplevel with the save's own worn/backpack records (compared with an
+        independent decode of the same file), a repeated invoke reuses it,
+        and close then invoke opens a fresh one. No battle action runs and
+        the save bytes do not change.
+        """
+        import hashlib
+        from replay.input_play import read_save_state
+        parsed = read_save_state(RL5_SAVE)
+        expected = {'worn': len(parsed['saved_worn']),
+                    'items': len(parsed['saved_wallet'].items)}
+        save_sha = hashlib.sha256(RL5_SAVE.read_bytes()).hexdigest()
+        for width, height in ((1280, 720), (1440, 1040)):
+            with self.subTest(size=(width, height)):
+                data = {}
+
+                def driver(ctx):
+                    import tkinter
+                    from unittest import mock
+                    root = ctx['root']
+                    buttons = [w for w in ctx['widgets'](root)
+                               if isinstance(w, tkinter.Button)
+                               and str(w.cget('text')).startswith(
+                                   'Show saved owner-item records')]
+                    self.assertEqual(len(buttons), 1)
+                    button = buttons[0]
+                    data['state'] = str(button.cget('state'))
+                    created = []
+                    real = tkinter.Toplevel
+
+                    class HiddenToplevel(real):
+                        def __init__(self, *a, **k):
+                            super().__init__(*a, **k)
+                            created.append(self)
+                            self.withdraw()
+
+                        def deiconify(self):
+                            return None
+
+                        def lift(self):
+                            return None
+
+                        def focus_force(self, *a, **k):
+                            return None
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           HiddenToplevel):
+                        button.invoke()
+                        root.update()
+                        self.assertEqual(len(created), 1)
+                        win = created[0]
+                        self.assertFalse(win.winfo_ismapped())
+                        text, summary, closers = [], [], []
+                        stack = list(win.winfo_children())
+                        while stack:
+                            w = stack.pop()
+                            stack.extend(w.winfo_children())
+                            if isinstance(w, tkinter.Text):
+                                text.append(w.get('1.0', 'end'))
+                            elif isinstance(w, tkinter.Label):
+                                summary.append(str(w.cget('text')))
+                            elif (isinstance(w, tkinter.Button)
+                                  and str(w.cget('text')).startswith(
+                                      'Close saved')):
+                                closers.append(w)
+                        data['title'] = win.title()
+                        data['text'] = '\n'.join(text)
+                        data['summary'] = ' '.join(summary)
+                        # a repeated invoke reuses the open window
+                        button.invoke()
+                        root.update()
+                        self.assertEqual(len(created), 1)
+                        # close, then invoke: a fresh window
+                        closers[0].invoke()
+                        root.update()
+                        self.assertFalse(win.winfo_exists())
+                        button.invoke()
+                        root.update()
+                        self.assertEqual(len(created), 2)
+                        created[1].destroy()
+                    data['skirmish'] = (ctx['captured'] or [None])[-1] \
+                        if ctx['captured'] else None
+
+                self._hidden_run(width, height, driver)
+                self.assertEqual(data['state'], 'normal')
+                self.assertIn('Saved BT_HERO owner records', data['title'])
+                self.assertIn('READ_ONLY saved snapshot', data['summary'])
+                self.assertIn('Worn equipment \u2014 %d saved records'
+                              % expected['worn'], data['text'])
+                self.assertIn('Backpack \u2014 %d saved records'
+                              % expected['items'], data['text'])
+                self.assertIn('%d worn; %d backpack records'
+                              % (expected['worn'], expected['items']),
+                              data['summary'])
+                self.assertEqual(hashlib.sha256(
+                    RL5_SAVE.read_bytes()).hexdigest(), save_sha)
+
     def test_last_ap_shot_through_the_hidden_viewer(self):
         """The last-AP shot hands over to the drawn NPC turn.
 

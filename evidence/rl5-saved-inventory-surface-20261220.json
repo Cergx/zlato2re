@@ -1,0 +1,19 @@
+{
+  "title": "RL_5 map HUD Object 1 opens the READ_ONLY saved owner-item view",
+  "date": "2026-12-20",
+  "iteration": "Iteration2714",
+  "cycle": "RE-C598 r1/G3",
+  "base_commit": "215eb2f877",
+  "prior": "evidence/rl5-inventory-surface-boundary-20261220.json (no rect, no owner in RL_5)",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_saved_owner_items_open_for_the_explicit_save",
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_inventory_hud_hit_opens_the_saved_view"
+  ],
+  "behavior": {
+    "fact": "The explicit --save-file path installs the same entries as the save-browser callback, so the 'Show saved owner-item records (READ_ONLY)' button now starts enabled when a saved wallet is installed (it was always disabled for that route). GPanel Object 1 is read whenever the static HUD layer exists (it is a scene-independent control), and a hit in the RL_5 movement Viewer opens the existing read-only Toplevel: worn records separate from the backpack, template names, backpack icons, an honest snapshot disclaimer. The action is guarded separately from the l1_3 live-owner toggle (settled scene, Training OFF, no movement, no conflicting inventory) and the hit is always consumed before attack or ground dispatch.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at 1280x720 and 1440x1040: the interior pixel of (12,639,63,21) computed from the displayed image geometry opens exactly one withdrawn Toplevel whose sections match an independent read_save_state of the same file (10 worn, 124 backpack); a repeated hit reuses it; close then hit reopens; a reached source refusal opens nothing and the same hit recovers; Training ON refuses; an adjacent pixel opens nothing; the save bytes are unchanged."
+  },
+  "limits": "PORT_ONLY read-only snapshot, not the native panel: no live owner is bound in RL_5, no equipment change, no persistence. The ordinary ground-dispatch control is covered by the movement tests, not by this inventory test.",
+  "state_integrity": {"recorded_at_iteration": 2714},
+  "port_only": true
+}

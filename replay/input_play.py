@@ -691,6 +691,29 @@ def _inventory_hud_action_allowed(scene_name, state, control_available):
     )
 
 
+def _saved_inventory_refusal(state, control_available, moving):
+    """Why the READ_ONLY saved view cannot open from the RL_5 HUD, or None.
+
+    A settled scene with Training OFF only: the view is a saved snapshot,
+    never live ammunition or equipment, so a moving executor, a running
+    training (including a held result) or an unsettled scene refuses it.
+    """
+    if control_available is not True:
+        return 'the saved inventory control is unavailable in this source'
+    if state.get('done') or state.get('scene_changed'):
+        return 'the scene is not settled'
+    if moving or state.get('walk_command') is not None:
+        return 'movement is in progress'
+    if (state.get('skirmish_training') or state.get('npc_turn') is not None
+            or state.get('hero_attack') is not None):
+        return 'training is in progress - finish it first'
+    if state.get('inventory_visible'):
+        return 'the live inventory is open'
+    if state.get('saved_wallet') is None:
+        return 'no saved owner records are loaded'
+    return None
+
+
 def _inventory_hud_source_available(scripts_pak, expected_rect):
     """Re-read the admitted GPanel control from the current archive path."""
     source_path = getattr(scripts_pak, 'path', None)
@@ -1956,15 +1979,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     journal_hud_rect = None
     scaled_point_in_rect = None
     image_point_to_frame = None
-    if (static_hud_layer is not None
-            and scene.name.casefold() == 'l1_3'):
+    if static_hud_layer is not None:
         from ui_panel import (gpanel_inventory_control,
                               image_point_to_frame, rect_of,
                               scaled_point_in_rect)
+        # Object 1 is a scene-independent GPanel control: the same
+        # source-pinned hit is read in the movement Viewer. What a hit
+        # DOES stays per route (the live-owner toggle in l1_3, the
+        # READ_ONLY saved snapshot in RL_5), decided at the click.
         inventory_control = gpanel_inventory_control(scripts_pak)
         if inventory_control is not None:
             inventory_hud_rect = rect_of(inventory_control)
-        if current_quests is not None and current_diary is not None:
+        if (scene.name.casefold() == 'l1_3'
+                and current_quests is not None and current_diary is not None):
             from ui_panel import gpanel_journal_control
             journal_control = gpanel_journal_control(scripts_pak)
             if journal_control is not None:
@@ -2307,9 +2334,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             details_parent,
             text=('PORT_ONLY HUD: gpanel_new.scr bottom-band geometry and '
                   'first exact-size declared bitmap are an asset preview. '
-                  + ('Object 1 has a source-pinned hit that toggles the '
-                     'existing read-only current-owner consumer only with an '
-                     'admitted owner; this is not native panel behavior. '
+                  + ('Object 1 has a source-pinned hit: in l1_3 it toggles '
+                     'the existing read-only current-owner consumer only '
+                     'with an admitted owner; in RL_5 it opens the READ_ONLY '
+                     'saved owner-item snapshot (worn vs backpack), never '
+                     'live training ammo or equipment. This is not native '
+                     'panel behavior. '
                      if inventory_hud_rect is not None else
                      'No source-pinned object 1 inventory hit is active in '
                      'this viewer mode. ')
@@ -7261,14 +7291,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 and scaled_point_in_rect(
                     inventory_hud_rect, image_point[0], image_point[1],
                     frame_size, static_hud_layer.size)):
-            source_available = (
+            # The source is re-read at use for both routes; only the l1_3
+            # toggle additionally needs the fitted layout.
+            source_ok = (
                 not calculated_journey_available
-                and display_fit_mode and static_hud_layer is not None
                 and _inventory_hud_source_available(
                     scripts_pak, inventory_hud_rect))
             if _inventory_hud_action_allowed(
-                    scene.name, state, source_available):
+                    scene.name, state, source_ok and display_fit_mode):
                 toggle_inventory()
+            elif scene.name.casefold() == 'rl_5':
+                refusal = _saved_inventory_refusal(
+                    state, source_ok,
+                    movement is not None
+                    and (movement.moving or movement.turning))
+                if refusal is None:
+                    open_saved_owner_items()
+                else:
+                    state['skirmish_lmb_hint'].configure(
+                        text='Inventory: %s' % refusal)
             # A blocked inventory hit must not fall through to another surface.
             return 'break'
 
@@ -11364,9 +11405,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text='Hold calculated clock (PORT_ONLY)',
             command=toggle_calculated_clock)
         calculated_clock_toggle_button.pack(side='left')
+    # The affordance follows the actual availability: an explicit --save-file
+    # installs the same entries as the browser callback, so the button is
+    # enabled there too (the browser keeps enabling it after a load).
     saved_owner_items_button = tkinter.Button(
         details_parent, text='Show saved owner-item records (READ_ONLY)',
-        command=open_saved_owner_items, state='disabled')
+        command=open_saved_owner_items,
+        state=('normal' if state.get('saved_wallet') is not None
+               else 'disabled'))
     saved_owner_items_button.pack()
     tkinter.Button(
         details_parent, text='Browse save slots (READ_ONLY / PORT_ONLY)',
