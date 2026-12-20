@@ -1,0 +1,18 @@
+{
+  "title": "The live round-3 removal is observed: the no-op retreat was the 630 movement boundary, and a farther admitted cell walks",
+  "date": "2026-12-20",
+  "iteration": "Iteration2768",
+  "cycle": "RE-C607 r2/G4",
+  "base_commit": "a185df45c3",
+  "prior": "evidence/rl5-live-aging-boundary-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k per_entry_cast_chain"
+  ],
+  "behavior": {
+    "fact": "Diagnosis of r1's no-op retreat: the product's ground_command_point refuses any point whose source y * scale reaches 630 (the movement boundary), and r1's ring search (radius <= 10 around hero y 81) only produced cells beyond it - every admitted preview was a click no-op, not an exhausted route. With rings extended to radius 14, the cell (59,88) was admitted by the product's own preview_command and executed through the registered ground click (hero (73,81)->(59,88), AP 38->17). After the second NPC response the hero is alive with Training on at round 3: the round tick removed the record - demo_cast_effects [], provenance [], demo_cast_effect_totals {}, and combined_effect_totals equals the direct clocked hero_card.effect_totals over the worn rows and no records. The test now asserts these unconditionally, so a no-op retreat fails instead of passing as a boundary. A second effect-declaring cast after the return was admitted at round 3 (record (19,16,1104,0x200,-1), provenance ticked_round 3); two live records with distinct ages would need surviving one more round (recorded boundary).",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY value-level hidden-Tk sampling; the 630 boundary is derived from the product source and the observed working cell; one admitted save fixture; the second record's distinct-age aging is a recorded boundary.",
+  "state_integrity": {"recorded_at_iteration": 2768},
+  "port_only": true
+}

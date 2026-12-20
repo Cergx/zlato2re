@@ -9709,22 +9709,34 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertEqual(
                 effect_totals([], status_records=tick_timed_durations(
                     [record], 2)), {}, where)
-            # a retreat may let the second response be survived: if it was,
-            # the removal is observed live in the consumer
+            # the retreat route really executes, and the removal is then
+            # observed live in the consumer - a no-op retreat fails here
             self.assertTrue(run['retreat_attempts'], where)
-            live = run.get('live_expiry')
-            if (live is not None and live['training']
-                    and live['hero_alive']):
-                self.assertEqual(live['round'], 3, where)
-                self.assertEqual(live['records'], [], where)
-                self.assertEqual(live['sources'], [], where)
-                self.assertEqual(live['totals'], {}, where)
-                self.assertEqual(
-                    live['combined'],
-                    combined_call(
-                        run['worn_mods'], status_records=[],
-                        phase=expected_clock[0], hour=expected_clock[1],
-                        minute=expected_clock[2]), where)
+            self.assertTrue(run['retreat']['accepted'], where)
+            self.assertTrue(run['retreat'].get('settled'), where)
+            live = run['live_expiry']
+            self.assertIsNotNone(live, where)
+            self.assertTrue(live['training'], where)
+            self.assertTrue(live['hero_alive'], where)
+            self.assertEqual(live['round'], 3, where)
+            self.assertEqual(live['records'], [], where)
+            self.assertEqual(live['sources'], [], where)
+            self.assertEqual(live['totals'], {}, where)
+            self.assertEqual(
+                live['combined'],
+                combined_call(
+                    run['worn_mods'], status_records=[],
+                    phase=expected_clock[0], hour=expected_clock[1],
+                    minute=expected_clock[2]), where)
+            # a second effect-declaring cast after the return, if admitted
+            second_effect = run['second_effect']
+            if second_effect.get('admitted'):
+                self.assertEqual(len(second_effect['records']), 1, where)
+                self.assertEqual(second_effect['sources'][0]['entry'],
+                                 entries[2], where)
+                # two live records with distinct ages need surviving one
+                # more round: recorded boundary
+                self.assertEqual(second_effect['round'], 3, where)
             # Training off restores the pre-ON ledger and on starts empty
             self.assertIsNone(run['fresh']['effects_off'], where)
             self.assertIsNone(run['fresh']['effects_on'], where)
@@ -9856,7 +9868,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         hero_now = tuple(mv.current_cell)
         # deterministic search: farthest ring first, every preview recorded
         candidates = []
-        for radius in range(10, 2, -1):
+        for radius in range(14, 2, -1):
             ring = []
             for dx in range(-radius, radius + 1):
                 ring += [(hero_now[0] + dx, hero_now[1] - radius),
@@ -9885,6 +9897,12 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             view = widget_map_view(root, ctx['captured'][-1], ground)
             x, y = (round(v) for v in view.world_to_widget(
                 (row['cell'][0] * 12 + 6, row['cell'][1] * 9 + 4)))
+            source = view.widget_to_source(x, y)
+            row['widget'] = [x, y]
+            row['source'] = None if source is None else list(source)
+            # the product's movement boundary: source y * scale >= 630
+            row['beyond_630'] = bool(source is not None
+                                    and source[1] * view.scale >= 630)
             before = (tuple(mv.current_cell), st['pools']['hero'][1])
             ctx['click'](ground, x, y)
             root.update()
@@ -9925,6 +9943,26 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 'sources': ui.state.get('demo_cast_effect_sources'),
                 'totals': ui.state.get('demo_cast_effect_totals'),
                 'combined': ui.state.get('combined_effect_totals')}
+        # a second effect-declaring cast after the return, if admitted
+        second_effect = {'attempted': False}
+        if (run.get('live_expiry') and run['live_expiry']['hero_alive']
+                and ui.training()):
+            select(2)
+            before = sample()
+            cast.invoke()
+            root.update()
+            after = sample()
+            second_effect = {
+                'attempted': True, 'round': sk['round'],
+                'admitted': after['cast_index'] > before['cast_index'],
+                'before_index': before['cast_index'],
+                'after_index': after['cast_index'],
+                'records': ui.state.get('demo_cast_effects'),
+                'sources': ui.state.get('demo_cast_effect_sources'),
+                'totals': ui.state.get('demo_cast_effect_totals'),
+                'combined': ui.state.get('combined_effect_totals'),
+                'label': str(ui.label.cget('text'))}
+        run['second_effect'] = second_effect
         # a fresh Training session starts again at the first entry
         was_training = ui.training()
         if was_training:
