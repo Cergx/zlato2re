@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C597",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2704,
+  "review_baseline": 2704,
+  "review_budget": 5,
+  "next_iteration": 2705,
+  "review_by_iteration": 2709,
+  "preserved_iterations": [],
+  "counted_iterations": 0,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {},
+  "review_path": "reviews/review-RE-C597-r2.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "pre_revision_path": "reviews/transitions/RE-C597-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "ddbc0b59a63e8596655d41ee8fe2fa1109874d6934254b6bd0d7ab35910df65c",
+  "status": "superseded-before-iteration",
+  "superseded_review_baseline": 2704,
+  "superseded_review_budget": 5,
+  "iteration_range": null,
+  "cycle_started_iteration_ids": [],
+  "final_interval_iteration_ids": [],
+  "remaining_ceiling_starts": 10,
+  "canonical_reports": [],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C597/task-plan-r1.md",
+      "sha256": "f7f3683af0050643f870e0cc6779b5a2c3631ff033f74cb2431e5c137d369422"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C597/iteration-reports-r1-to-r2.md",
+      "sha256": "c54285007f8207f18da1bbd836f753439651e5edcab45960deee2b5ba9204fab"
+    }
+  },
+  "superseded_session": {
+    "started_utc": "2026-12-18T04:58:01Z",
+    "deadline_utc": "2026-12-18T13:58:01Z",
+    "game_sessions": 0,
+    "stop": "R10 exhaustion"
+  },
+  "outcome": "r1 superseded before any iteration. No wear-row acceptance or gameplay result. New operator scope changes the G6 action presentation route, not the cycle or its accounting."
+}

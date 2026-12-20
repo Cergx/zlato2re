@@ -1,4 +1,4 @@
-# Autonomous RE global plan — 2026-12-18 · Iteration 2704
+# Autonomous RE global plan — 2026-12-20 · Iteration 2704
 
 **RE-C596 closed partial at ten starts.** [Final review](reviews/review-RE-C596.md).
 Timing agreement and layer conflicts do not recover a draw decision. Door
@@ -9,19 +9,25 @@ Viewer behavior. Keep the existing PORT_ONLY hero.
 
 ## Current strategy
 
-**RE-C597 r1/G6 — [night queue](docs/NIGHT_QUEUE_2026-12-18.md), exhausted.**
-Both baselines 2704, zero starts, N=5, hard maximum ten. No distinct card
-is eligible offline. Stop under R10; no 2705 this night. The original
-04:58:01–13:58:01 UTC window on 2026-12-18 never resets. Zero sessions
-and launches; no live, desktop, legacy or off-queue work, external services
-beyond ordinary OMP, or push.
+**RE-C597 r2/G6 — [RL_5 combat continuity](reviews/review-RE-C597-r2.md).**
+Both baselines 2704, zero starts, N=5, hard maximum ten. Follow one real
+training shot from the last AP after movement through its displayed result
+and the next legal player command. Check the shared button/click route and
+turn ownership in withdrawn Tk at both sizes. This is PORT_ONLY, not a
+claim that native wear rows, combat timing or world progression are solved.
 
-The next conditional result is a reproducible action → profile → record →
-row choice including a missing-action control. N12 requires the N01 reader;
-N13 reading requires N12. No negative supplies a dependency. N15 still needs
-N03 order and relevant ties, N04 body position and N08 coordinate binding.
-N16b waits for N15; N17 remains blocked on N15 and the required N16a variants.
-Only final-frame observation can accept a save-driven Viewer change.
+Default replenishes the offline playability queue from observed gaps. Prefer
+action feedback and controllable handovers first. At a genuine transition
+consider a compatible one-command launch of the verified mode or continuity
+into inventory/equipment after combat. Do not treat a training restore as
+persistent progression. Review and reporting gates still apply across cycles.
+
+[One session](runs/night-autonomy-20261220/session.json), 2026-12-20
+00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,
+desktop input/capture, legacy access or push. No game data, PNGs, dumps
+or saves in commits. The [18 December queue](docs/NIGHT_QUEUE_2026-12-18.md)
+ended under R10 with zero game sessions. Its [unmet wear dependencies](reviews/archive/RE-C597/task-plan-r1.md)
+remain parked, not prerequisites for this consumer.
 
 ## System and blocker ledger — all milestones PARTIAL
 

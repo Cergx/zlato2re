@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C597",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2704,
+  "review_baseline": 2704,
+  "review_budget": 5,
+  "next_iteration": 2705,
+  "review_by_iteration": 2709,
+  "preserved_iterations": [],
+  "counted_iterations": 0,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {},
+  "review_path": "reviews/review-RE-C597-r2.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f7f3683af0050643f870e0cc6779b5a2c3631ff033f74cb2431e5c137d369422",
+    "AUTONOMOUS_RE_REPORTS.md": "c54285007f8207f18da1bbd836f753439651e5edcab45960deee2b5ba9204fab",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "b6ff18b11ac0fa19d7b68340202ab7580e568a0fe83db9d8253fe1a7329dcfe2",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "ff783d979bcfff91f02d3c895d5e70abc1a5be0bb94d82941ceb2ba453a242a4"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C597/task-plan-r1.md",
+    "reports": "reviews/archive/RE-C597/iteration-reports-r1-to-r2.md"
+  },
+  "helper_decision": "review_pending",
+  "review_trigger": "Operator mandate 2026-12-20 supersedes RE-C597's exhausted night-queue scope: a new 9-hour autonomous session (00:24:17Z-09:24:17Z, never extended) targets offline-port playability - RL_5 controllable combat, continuity between actions, self-replenishing queue. Zero starts, baseline 2704; materially invalidated scope, in-cycle revision requested (accounting preserved).",
+  "prior_activation": {
+    "id": "RE-C596-to-RE-C597",
+    "receipt": "reviews/transitions/RE-C596.json"
+  },
+  "prior_session_path": "runs/night-2026-12-18/session.json",
+  "prior_deadline_utc": "2026-12-18T13:58:01Z"
+}
