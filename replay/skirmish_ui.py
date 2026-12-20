@@ -180,6 +180,26 @@ class SkirmishUI:
         if self.training_button is not None:
             self.training_button.configure(text=text)
 
+    def _handover_pending(self, sk):
+        """Whether the hero's spent AP has queued a turn handover.
+
+        Live admission only: the hero is current, its AP is zero and the
+        battle is not over - the turn is leaving, whether the handover is
+        still in the shot's presentation or already the NPC run. A hero
+        turn with AP left, an NPC turn and a finished battle carry no
+        note.
+        """
+        from combat_sim import battle_over
+        st = sk['state']
+        if sk.get('current') != 'hero' or st['pools']['hero'][1] > 0:
+            return False
+        return not battle_over(st)
+
+    def _handover_note(self, sk):
+        """The compact-line suffix: an AP-zero turn that is leaving is not
+        a playable hero turn."""
+        return ' | handover pending' if self._handover_pending(sk) else ''
+
     def _refresh(self):
         if self.refresh is not None:
             self.refresh()
@@ -696,11 +716,12 @@ class SkirmishUI:
             st = sk['state']
             self._show(
                 '[TRAIN] Skirmish r%d turn=%s: hero LIFE %d EP %d AP %d '
-                '| Ilon LIFE %d | ammo %d'
+                '| Ilon LIFE %d | ammo %d%s'
                 % (sk['round'], sk.get('current'), st['life']['hero'],
                    st['pools']['hero'][0], st['pools']['hero'][1],
                    st['life']['ilon'],
-                   sum(left for _uid, left in st['ammo']['hero'])))
+                   sum(left for _uid, left in st['ammo']['hero']),
+                   self._handover_note(sk)))
             self._refresh()
         else:
             self.finish(sk, events)
@@ -1393,10 +1414,11 @@ class SkirmishUI:
             return
         self._show(
             '%sSkirmish r%d turn=%s: hero LIFE %d EP %d AP %d | Ilon LIFE %d '
-            '| ammo %d'
+            '| ammo %d%s'
             % ('[TRAIN] ' if self.training() else '',
                sk['round'], sk.get('current'),
                st['life']['hero'], st['pools']['hero'][0],
-               st['pools']['hero'][1], st['life']['ilon'], ammo_left)
+               st['pools']['hero'][1], st['life']['ilon'], ammo_left,
+               self._handover_note(sk))
             + (('\n' + '\n'.join(report)) if report else ''))
         self._refresh()

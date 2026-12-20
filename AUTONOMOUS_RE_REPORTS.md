@@ -81,3 +81,14 @@
 - Limit: the retreat before the second response still exhausts AP (26 -> 0); the explicit End turn with AP left is r3 item 3.
 - tests/test_skirmish_viewer_path.py -k turn_feedback 1 OK (155 s). evidence/rl5-route-matrix-complete-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2741, "iteration_id": "Iteration2741", "cycle_id": "RE-C600", "started_utc": "2026-12-20T12:06:29.215447+00:00"} -->
+
+<!-- re-report {"iteration": 2741, "iteration_id": "Iteration2741", "cycle_id": "RE-C600", "outcome": "completed", "body_sha256": "da061ce5ff2c834573ca44beb7ef0a1f93ff4bdc261d52bdd3e222e51b06d7a7"} -->
+## Iteration2741 (RE-C600 r3/G4): an AP-zero leaving turn is named
+
+- RED first: after the last-AP shot the installed line read 'turn=hero ... AP 0' with no sign that the turn is leaving - the same form as a playable turn.
+- Fix: `SkirmishUI._handover_pending` from live admission only (hero current, AP zero, battle not over) and both model-line publications append ' | handover pending'. The note is absent on the returned round-2 turn (AP 38) and on the AP-left shot (AP 26). Text only - no rule, cost, turn or RNG change.
+- The joined viewer test asserts the note and its absence; test_skirmish_ui 18 OK, test_training_walk 94 OK, turn_feedback 1 OK. evidence/rl5-handover-pending-note-20261220.json.
+- Remaining r3 item: explicit End turn with AP left and a surviving hero (item 3).
+<!-- /re-report -->

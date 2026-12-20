@@ -9221,6 +9221,11 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         # the NPC walker's steps only move forward, each value in one run
         self.assertTrue(self._is_monotone_once(run['shot_columns']), where)
         self.assertTrue(self._is_monotone_once(run['npc_steps']), where)
+        # an AP-zero hero awaiting the handover is not a playable turn; the
+        # returned round-2 turn and the shot with AP left are
+        self.assertIn('handover pending', shot['label'], where)
+        self.assertNotIn('handover pending', first['label'], where)
+        self.assertNotIn('handover pending', again['label'], where)
 
     def _feedback_drive(self, ctx, run, busy=True, route='button'):
         import time

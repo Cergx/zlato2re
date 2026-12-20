@@ -1,0 +1,22 @@
+{
+  "title": "An AP-zero hero turn that is leaving is named as a pending handover",
+  "date": "2026-12-20",
+  "iteration": "Iteration2741",
+  "cycle": "RE-C600 r3/G4",
+  "base_commit": "d4c16aed4e",
+  "prior": "evidence/rl5-route-matrix-complete-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k turn_feedback",
+    "python tests/test_skirmish_ui.py",
+    "python tests/test_training_walk.py"
+  ],
+  "behavior": {
+    "red_before": "After the last-AP shot the installed compact line read '[TRAIN] Skirmish r1 turn=hero: hero LIFE 80 EP 50 AP 0 | Ilon LIFE 79 | ammo 728' - the same 'turn=hero' form as a playable turn, with no sign that the turn is leaving.",
+    "fact": "SkirmishUI._handover_pending derives the note from live admission only - the hero is current, its AP is zero and the battle is not over - and both model-line publications append ' | handover pending'. The note disappears on the returned round-2 turn (AP 38) and on the next shot with AP left (AP 26). It is a text suffix: no rule, cost, turn or RNG change.",
+    "green_after": "The joined viewer test asserts the note on the last-AP shot and its absence on the returned turn and the AP-left shot, at both sizes and both routes.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer."
+  },
+  "limits": "PORT_ONLY. The note is derived from pools and turn fields, not from a native instruction; the hover hint and the details fit beside the controls were not separately measured in this iteration.",
+  "state_integrity": {"recorded_at_iteration": 2741},
+  "port_only": true
+}
