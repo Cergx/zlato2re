@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C609-to-RE-C610",
+  "closed_cycle": "RE-C609",
+  "next_cycle": "RE-C610",
+  "review_path": "reviews/review-RE-C609-r1.md",
+  "review_sha256": "e258a5db55c023e6f533432a58e94480377648493114b7b19898575140ffeff0",
+  "next_plan_sha256": "b1610a2db8e16ed7c500074049474e9836fe56bbf8ec207b9b0b53b33ad7f5e0",
+  "global_plan_sha256": "c2ceebdb3846765b5f0f0dc7279d981a041fc99d998193cda9624e328d94f255",
+  "user_actions_sha256": "ccb8da7b99f9eec9ade030de1cb06b65306faacc28b4e1a727f0339c79f14cc7",
+  "reports_sha256": "cf2a7b0317ad15cb129ebbc79a149d5fd98a252cf0cd724d869567ee5a05c71b",
+  "closure_path": "reviews/archive/RE-C609/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C609/task-plan-r1.md",
+      "sha256": "6cc348410f354142ab065be97e1593faa99c89baab1237c2edabb9d9272c0f5a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C609/iteration-reports.md",
+      "sha256": "1a154b7e8e1c203361541585a76d08174c63af4313a8ee0f4097bfb7e462213f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C609/closure.json",
+      "sha256": "98ef6ddca07659e01c0dd1adcd1c5be82a8200950d9c4fddbe35144a8c7c32f0"
+    }
+  ],
+  "reporter_required": true,
+  "recommended_state_alignment": "- Iteration: 2775 (unchanged; the review and transition add no RE start).\n- Current NEXT: RE-C610 r1/G3 active (baseline 2775, review baseline 2775, N=6, first possible start 2776; review after 2781/exclusive 2782 or earlier on acceptance). RE-C609 closed COMPLETED at one start (2775): the saved owner-item view named a worn ring/bracelet record's paired cell from its own flags and swapped the pair on a working copy under runs/ through a fresh NativeSave, two identical rebuilds, a load_world reread of the exchanged sides with unchanged order and count, the atomic replace and a view rebuild; both sizes showed the exchanged rings sides with a changed sha, and the fixture outside runs/ stayed disabled and unchanged. Qualified: the paired-cell refusal is unreachable in the admitted save, only the rings pair ran through the view, and the fresh-process decode was not delivered. PORT_ONLY limits stay; G3 remains PARTIAL."
+}

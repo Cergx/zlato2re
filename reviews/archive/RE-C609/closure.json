@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C609",
+  "closed_cycle": "RE-C609",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_completed",
+  "status": "completed",
+  "global_milestone": "G3",
+  "baseline_iteration": 2774,
+  "review_baseline": 2774,
+  "reviewed_range": [2775, 2775],
+  "iteration_range": [2775, 2775],
+  "revision_ranges": {
+    "1": [2775, 2775]
+  },
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "completed_iterations": [2775],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "Offline PORT_ONLY RL_5 paired accessory side: the saved owner-item view names a selected worn ring/bracelet record's paired screen cell from the record's own owner flags and offers one swap action on a working copy under runs/. Invoking it runs a fresh NativeSave -> swap_worn_pair(pair) -> two byte-identical rebuilds -> a load_world reread requiring the same reference order, the same side multiset and a changed side assignment -> temp file + os.replace -> read_save_state and a view rebuild. At 1280x720 and 1440x1040 the rings pair (233 right, 236 left) exchanges to left/right, the rebuilt detail names 'rings left', the working copy sha256 changes, and a fixture outside runs/ keeps the action disabled with unchanged bytes. The review accepted the primary outcome and qualified the unproven edges.",
+  "accepted": [
+    "2775: the paired side is read from the record flags and shown in the detail line; one swap is persisted through the same validated sequence as the transfer (fresh editor, two identical rebuilds, load_world reread with unchanged order and count, atomic replace, view rebuild). Both sizes: rings 233/236 exchanged, detail 'rings left', changed sha; the fixture outside runs/ is disabled and unchanged. pair_swap 1 OK (16 s), saved_owner 4, transfer_persists 1, save_editor 24, journal_hud 10."
+  ],
+  "remaining": [
+    "The paired-cell refusal through the view is not observed: both pairs are occupied and every paired record carries exactly one side flag in the admitted save (independent decode), so the empty/ambiguous refusal is unreachable. NativeSave's refusals are unit-tested as atomic and the view handler catches both SavError module instances by reading.",
+    "Only the rings pair is exercised through the view; the bracelets mapping (0x40000/0x80000) is covered only at NativeSave level although the fixture carries bracelet records 6 and 76.",
+    "The plan's fresh-Python-process decode of the exchanged flags was not delivered: the post-run decode is read_save_state in the same process.",
+    "The swap handler's admission refusal is untested; during Training the view is retired, so movement in progress is the plausible route.",
+    "PORT_ONLY, value-level hidden Tk sampling; one admitted save fixture; no native reload comparison; the swap is the measured editor operation, not a recovered gameplay equip rule. G3 remains PARTIAL."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C609-r1.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C609-r1.md",
+  "review_sha256": "e258a5db55c023e6f533432a58e94480377648493114b7b19898575140ffeff0",
+  "task_plan_path": "reviews/archive/RE-C609/task-plan-r1.md",
+  "task_plan_sha256": "6cc348410f354142ab065be97e1593faa99c89baab1237c2edabb9d9272c0f5a",
+  "reports_path": "reviews/archive/RE-C609/iteration-reports.md",
+  "reports_sha256": "1a154b7e8e1c203361541585a76d08174c63af4313a8ee0f4097bfb7e462213f",
+  "reporter_required": true,
+  "reporting_note": "RE-C609 only. Supported: one measured paired-side swap of a worn rings pair persisted through a validated reread on a working copy under runs/, the view rebuilt from the reread, and the unchanged fixture outside runs/. Limits: PORT_ONLY value-level hidden Tk, one admitted save fixture, no native reload comparison, the paired-cell refusal unreachable through the view, only the rings pair exercised through the view.",
+  "next_cycle": "RE-C610"
+}

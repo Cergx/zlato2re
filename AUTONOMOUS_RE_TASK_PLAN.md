@@ -1,29 +1,29 @@
-<!-- re-plan {"cycle_id":"RE-C609","revision":1,"status":"active","type":"offline PORT_ONLY RL_5 saved owner-item paired accessory side and swap persistence","global_milestone":"G3","baseline_iteration":2774,"review_baseline":2774,"N":4,"latest_review":"reviews/review-RE-C608-r2.md","cycle_hard_max":10,"next_iteration":2775,"review_by_iteration":2779,"review_by_exclusive":true,"review_due_after_iteration":2778,"operator_loop_command_required":true,"authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
-# RE-C609 r1/G3 — A worn accessory's paired side is shown and swapped through the saved view
+<!-- re-plan {"cycle_id":"RE-C610","revision":1,"status":"active","type":"offline PORT_ONLY RL_5 saved owner-item effect detail","global_milestone":"G3","baseline_iteration":2775,"review_baseline":2775,"N":6,"latest_review":"reviews/review-RE-C609-r1.md","cycle_hard_max":10,"next_iteration":2776,"review_by_iteration":2781,"review_by_exclusive":true,"review_due_after_iteration":2780,"operator_loop_command_required":true,"authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
+# RE-C610 r1/G3 - The saved owner-item view reports a worn record's modifiers and the worn set's effect totals
 
-[Prior review](reviews/review-RE-C608-r2.md) · [r2 plan](reviews/archive/RE-C608/task-plan-r2.md) · [r2 reports](reviews/archive/RE-C608/iteration-reports.md) · [closure](reviews/archive/RE-C608/closure.json)
+[Prior review](reviews/review-RE-C609-r1.md) · [r1 plan](reviews/archive/RE-C609/task-plan-r1.md) · [r1 reports](reviews/archive/RE-C609/iteration-reports.md) · [closure](reviews/archive/RE-C609/closure.json)
 
-**RE-C608 closed completed at three starts (2772-2774).** The saved
-owner-item view persists one measured transfer between the worn and backpack
-groups on a working copy under `runs/`, validates the rebuilt save before the
-atomic replace, rebuilds itself from the reread, and round-trips the original
-records with an exact per-group order. A refused transfer is observed through
-the view with unchanged bytes, unchanged text and no rebuild, and a real defect
-was fixed (the handler missed the second `SavError` module instance). The
-remaining branches are unreachable through the registered controls; the
-PORT_ONLY limits stay.
+**RE-C609 closed completed at one start (2775).** The saved owner-item view
+names a worn ring/bracelet record's paired screen cell from its own flags and
+swaps that pair on a working copy under `runs/` through a fresh
+`NativeSave.swap_worn_pair`, two identical rebuilds and a `load_world` reread
+of the exchanged sides with unchanged order and count before the atomic
+replace; the view is rebuilt from the reread and both sizes are covered. The
+review qualified the unproven edges: the paired-cell refusal is unreachable in
+the admitted save, only the rings pair runs through the view, and the
+fresh-process decode was not delivered. PORT_ONLY limits stay.
 
 ## The observable gap
 
-The saved owner-item view now moves records between the worn and backpack
-groups, but it says nothing about the paired screen cells that rings and
-bracelets occupy. `replay/save_editor.py` carries the measured semantics:
-`_PAIRED_CELLS` = rings (kind 17, left 0x10000, right 0x20000) and bracelets
-(kind 15, left 0x40000, right 0x80000), matched against native reloads
-(`tests/fixtures/slot1_paired_cells.json`), and `NativeSave.swap_worn_pair(pair)`
-exchanges the two sides without reordering records. No consumer uses that
-operation and the read path does not expose the side flags at all, so a player
-can neither see which side a worn accessory occupies nor change it.
+The saved owner-item view shows a worn record's name, reference, amount,
+kind, icon state and paired cell, but nothing about what the accessory does:
+its compiled modifier rows (effect id, amount, mode) and the worn set's
+combined effect totals are not shown. The data already exists read-only -
+`read_save_state` retains `saved_worn_mods` in saved container order and the
+save clock - and the same native aggregation (`hero_card.effect_totals` via
+`effect_rows.combined_totals`) already backs the Training UI. A player
+inspecting a saved accessory therefore cannot see its effect, although the
+view is the one place the saved records are read.
 
 ## Outcome
 
@@ -31,61 +31,56 @@ In the [withdrawn production viewer](tests/test_skirmish_viewer_path.py) at
 1280x720 and 1440x1040, with `--save-file` pointing at a WORKING COPY under
 `runs/` (the source save is opened read-only and never written):
 
-- **The paired side is visible.** The detail line of a selected worn
-  ring/bracelet record names the paired cell it occupies (`rings left`,
-  `rings right`, `bracelets left`/`right`), read from that record's owner flags;
-  a worn record of a paired kind without a side flag says `no paired cell`
-  instead of guessing. Other records keep their existing detail line.
-- **One explicit swap.** Selecting a worn accessory whose pair has an occupied
-  cell enables one action naming the pair. Invoking it runs a fresh
-  `NativeSave` over the working-copy bytes -> `swap_worn_pair(pair)` -> two
-  byte-identical `rebuild`s -> a `load_world` reread confirming the two records'
-  side flags exchanged while the worn count and record order are unchanged ->
-  temp file + `os.replace` -> `read_save_state` reread rebuilding the view. The
-  working copy's sha256 changes, the reopened detail names the exchanged sides,
-  and a fresh Python process decodes the same exchanged flags.
-- **Refusals change nothing.** A pair with no occupied cell (or flags the
-  measured editor rejects as ambiguous) leaves its named refusal in the detail
-  line, the working copy's sha256 unchanged, the view text unchanged and no
-  window rebuilt.
-- **The read path stays.** Without a working copy the swap action stays
-  disabled; close/reopen still shows the reread state; the transfer action and
-  its test are unchanged.
+- **The selected worn record's modifiers are visible.** Its detail line
+  names each modifier row of that record - effect id and short name, amount
+  and mode - from the same `_effective_rows` selection the stats use (rings
+  and bracelets take their template rows; other kinds their saved rows). A
+  worn record without rows says so explicitly.
+- **The worn set's totals are one native call.** One summary line reports the
+  worn set's effect totals from exactly one `hero_card.effect_totals(
+  saved_worn_mods)` call, each effect id with its short name and total. It
+  equals an independent direct call over the same rows, and the number of
+  aggregated rows equals an independent decode of the save's worn container.
+- **The binding is by record, not by accident.** The selected record's saved
+  container ordinal indexes `saved_worn_mods`; the test independently decodes
+  the container order and asserts `(kind, reference)` at every ordinal - a
+  mismatch is a real defect: write the failing case first, fix the cause.
+- **Read-only.** The working copy's sha256 is unchanged by opening the view
+  and selecting records, the transfer and swap actions and their tests are
+  unchanged, and the view still closes cleanly.
+- The save clock is passed to the call site like the Training UI does, and
+  the recorded fact is that worn-only rows are not clock-gated by the native
+  aggregation (verified on the fixture: identical totals with and without the
+  clock) - no gate is claimed.
 
 ## Work
 
-1. **Observe first.** Read the owner-record flags of the admitted fixture and
-   list which worn records are rings/bracelets, which side each occupies and
-   whether a pair has no occupied cell (the natural refusal). Keep the
-   observed rows for the evidence.
-2. **Carry the side from the read path.** Extend the saved-state read (or the
-   view's own owner-record walk) so each worn entry keeps its paired-cell side
-   without changing the existing section ordinals, references or tags.
-3. **Wire one action** through the same validated persistence sequence as the
-   transfer: fresh editor per invocation, two identical rebuilds, reread check
-   of the exchanged flags and unchanged order/count before the atomic replace,
-   then the read_save_state rebuild. Write only the working copy under `runs/`.
-4. **Guard with the existing admission** (`_saved_inventory_refusal`: settled
-   scene, Training OFF, not moving/turning) and the `runs/` path guard; assert
-   the refusal with an unchanged sha256 and an unchanged view.
-5. **One focused hidden test** for acceptance + refusal at both sizes
-   (`-k pair_swap`); keep `-k transfer_persists` green and untouched.
-6. If the read path shows a real defect (wrong side, stale flags after a
-   transfer), write the failing case first, fix the cause and keep the check
-   green.
+1. **Observe first.** Decode the admitted fixture's worn container order,
+   each record's rows and the template-vs-saved source per kind; list which
+   effect ids appear and their totals. Keep the observed rows for evidence.
+2. **Carry the rows into the view** from `saved_worn_mods` by section
+   ordinal, keeping the existing section ordinals, references and tags.
+3. **Render** the selected record's rows in the detail line and one worn-set
+   totals summary from a single aggregation call; name unknown effect ids
+   numerically instead of guessing.
+4. **One focused hidden test** (`-k worn_effect_detail`) at both sizes:
+   independent decode equality, direct-call equality, unchanged sha, no
+   callback errors, and the no-rows record's explicit line. Keep
+   `-k pair_swap` and `-k transfer_persists` green and untouched.
+5. If the ordinal binding or a total disagrees with the independent call,
+   write the failing case first, fix the cause and keep the check green.
 
 ## Verification and limits
 
-Focused checks: `python tests/test_skirmish_viewer_path.py -k pair_swap` and
-`-k transfer_persists`; `tests/test_save_editor.py` if `save_editor` changes.
-Failures, skips, callback errors and actual observations are kept.
+Focused checks: `python tests/test_skirmish_viewer_path.py -k
+worn_effect_detail`, `-k pair_swap`, `-k transfer_persists`;
+`tests/test_effect_rows.py` and `tests/test_hero_card.py` if those modules
+change.
 
-PORT_ONLY, value-level hidden Tk sampling; one admitted save fixture; the working
-copy is a derived file under `runs/` with its provenance record; the swap is the
-measured editor operation, not a recovered gameplay equip rule - the game's own
-paired-cell effect on the played character is not emulated or claimed; no native
-reload comparison in this cycle; no pixel capture. The demo/viewer state is not a
-live actor restore. G3 remains PARTIAL.
+PORT_ONLY, value-level hidden Tk sampling; one admitted save fixture; the
+rows are read-only save data plus template inputs, not the played character's
+live effective state; no native reload comparison; no pixel capture; the
+clock gate is recorded as not applying to worn-only rows. G3 remains PARTIAL.
 
 Withdraw root and children before updates. No game, DXWnd, runtime changes,
 visible windows, focus, dialogs, audio, desktop probes, input or capture, gate
@@ -94,12 +89,12 @@ No game data, PNGs, dumps or saves in commits.
 
 ## Accounting
 
-Cycle baseline **2774**; review baseline **2774** (the factual STATE high-water).
-Zero starts consumed of the hard maximum 10; ten remain. N = **4**: one bounded
-outcome across the side-flag read, the swap action and its refusal, with retry
-headroom for the hidden-Tk harness; the interval is short because the harness
-and the measured operation already exist. First possible start **2775**; review
-after **2778** (exclusive 2779) or earlier on acceptance.
+Cycle baseline **2775**; review baseline **2775** (the factual STATE
+high-water). Zero starts consumed of the hard maximum 10; ten remain. N =
+**6** (the default for an ordinary interval; the hard maximum is 10): one
+bounded outcome across the row binding, the detail rendering and the combined
+totals, with retry headroom for the hidden-Tk harness. First possible start
+**2776**; review after **2781** (exclusive 2782) or earlier on acceptance.
 
 Count failed and interrupted starts against the hard maximum. These are
 dependencies, not a quota. Repair local problems and pivot within scope. Stop

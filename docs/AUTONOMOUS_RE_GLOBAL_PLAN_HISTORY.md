@@ -1,3 +1,28 @@
+# 2026-12-21 - RE-C609 completed at one start; RE-C610 saved effect detail
+
+G3, offline PORT_ONLY, baseline 2774. [r1 review](../reviews/review-RE-C609-r1.md) 2775.
+[Reports](../reviews/archive/RE-C609/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C609/closure.json).
+One completed report; no failed, interrupted or unfinished iteration.
+
+2775: the saved owner-item view names a worn ring/bracelet record's paired cell
+from its own flags and swaps the pair on a working copy under runs/ - fresh
+NativeSave, two identical rebuilds, a load_world reread of the exchanged sides
+with unchanged order and count, atomic replace, view rebuild. Both sizes: rings
+233 right/236 left exchanged, detail 'rings left', sha changed; a fixture
+outside runs/ stays disabled with unchanged bytes. Qualified: the paired-cell
+refusal is unreachable in the admitted save, only rings run through the view,
+and the fresh-process decode was not delivered.
+
+PORT_ONLY value-level hidden Tk, one admitted save fixture, no native reload
+comparison; the swap is the measured editor operation, not a gameplay equip
+rule. G3 remains PARTIAL.
+
+RE-C610 r1/G3, baseline and review baseline 2775, N=6: the saved owner-item
+view reports the selected worn record's modifier rows and the worn set's
+effect totals from one native aggregation call, bound by saved container
+ordinal and checked against an independent decode. Offline PORT_ONLY only.
+
 # 2026-12-21 — RE-C608 completed at three starts; RE-C609 worn accessory pair
 
 G3, offline PORT_ONLY, baseline 2771. [r1](../reviews/review-RE-C608-r1.md)
