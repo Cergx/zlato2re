@@ -940,8 +940,11 @@ class SkirmishUI:
         the final report and journal are the combined one, exactly once.
         """
         from combat_sim import _cycle_turns_steps
+        # published: the events already shown and reported by the caller
+        # (the shot's own finish) - the final finish presents only the
+        # turn's new ones, so no attack frame is drawn twice.
         turn = {'run': None, 'events': list(events), 'token': object(),
-                'actor': None, 'now': 0}
+                'actor': None, 'now': 0, 'published': len(events)}
         # The run reads the turn's OWN clock: movement_tick hands in its
         # monotonic reading, the approach derives its relative start from
         # it and keeps the walker's carried phase.
@@ -1100,11 +1103,12 @@ class SkirmishUI:
                 if attacks and not battle_over(sk['state']):
                     # the handoff rides in the details: the status line of
                     # finish (round, LIFE, AP) stays the visible main line
-                    self.finish(sk, turn['events'],
-                                note='control returned to %s'
-                                % str(sk.get('current', 'hero')).capitalize())
+                    self.finish(
+                        sk, turn['events'][turn.get('published', 0):],
+                        note='control returned to %s'
+                        % str(sk.get('current', 'hero')).capitalize())
                 else:
-                    self.finish(sk, turn['events'])
+                    self.finish(sk, turn['events'][turn.get('published', 0):])
                 return False
             if kind == 'wait':
                 return False

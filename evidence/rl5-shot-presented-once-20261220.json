@@ -1,0 +1,22 @@
+{
+  "title": "The deferred turn finish presents only the events not yet shown",
+  "date": "2026-12-20",
+  "iteration": "Iteration2709",
+  "cycle": "RE-C597 r2/G6",
+  "base_commit": "b2fa78307d",
+  "prior": "evidence/rl5-last-ap-shot-handover-20261220.json (the deferred handover)",
+  "reproduction": [
+    "python tests/test_training_walk.py TrainingWalkTest.test_last_ap_shot_presents_the_hero_attack_once"
+  ],
+  "defect": {
+    "fact": "The turn run was seeded with the shot's already published events and its final finish passed them to SkirmishUI.finish again, whose presentation loop re-drew the hero attack frame (two ss_attack updates at tick 250) while the synchronous path draws one.",
+    "confidence": "PROVEN by the ablation: the pre-fix skirmish_ui.py fails the new test with [(250,'ss_attack'), (250,'ss_attack')] != [(250,'ss_attack')]."
+  },
+  "fix": {
+    "fact": "_start_npc_turn records 'published' = the number of events already shown by the caller; the final finish receives only turn['events'][published:]. The turn journal stays complete, and the End turn path (no initial events) is unchanged.",
+    "verification": "counts of ss_attack presentation updates are equal for the stepped and synchronous runs and exactly one."
+  },
+  "suites": {"test_training_walk": "92 OK", "test_skirmish_ui": "18 OK", "test_skirmish_viewer_path": "65 OK"},
+  "state_integrity": {"recorded_at_iteration": 2709},
+  "port_only": true
+}

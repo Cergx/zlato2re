@@ -1789,6 +1789,40 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual(turn['events'], ref_journal)
         self.assertEqual(self._final_model(ui), self._final_model(ref_ui))
 
+    def test_last_ap_shot_presents_the_hero_attack_once(self):
+        # RED before: the turn's final finish re-processed the shot event
+        # that the shot's own finish had already presented, so the hero's
+        # attack frame was drawn twice (once after the NPC turn).
+        class _Presentation:
+            def __init__(self):
+                self.calls = []
+
+            def update(self, moving, turning, heading, tick, action=None):
+                self.calls.append((tick, action))
+                return True
+
+        counts = {}
+        for stepped in (True, False):
+            ui, sk = self._twelve_ap_route(stepped=stepped)
+            pres = _Presentation()
+            ui.presentation = pres
+            ui._attack()
+            record = ui.state.get('hero_attack')
+            if record is not None:
+                for d in range(0, 1100):
+                    ui.hero_attack_tick(record['started'] + d)
+            turn = ui.state.get('npc_turn')
+            if turn is not None:
+                now = 7000
+                for _ in range(30000):
+                    if ui.state.get('npc_turn') is not turn:
+                        break
+                    ui.npc_turn_tick(now)
+                    now += 10
+            counts[stepped] = [c for c in pres.calls if c[1] == 'ss_attack']
+        self.assertEqual(counts[True], counts[False])
+        self.assertEqual(len(counts[True]), 1)
+
     def test_training_mode_full_requires_rl5_play(self):
         import contextlib
         import io
