@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C611-to-RE-C612",
+  "closed_cycle": "RE-C611",
+  "next_cycle": "RE-C612",
+  "review_path": "reviews/review-RE-C611-r1.md",
+  "review_sha256": "70eb71e195e7f6f0d3f29de252c5bed3a9719c4eaa9ab58d0c019596b02d8352",
+  "next_plan_sha256": "844fe727708316dcea7aadfb0e29bbc4e659f18f8c01310cc627fae92147b10d",
+  "global_plan_sha256": "18cf84bdefbbd174b1164a00be6f2631f7e9a34dd41f35885c40b24ab0a14061",
+  "user_actions_sha256": "2eb8ddab5c9ea7f9dbf734f0fb99415b61f0f9eb1753b2264064c8fa40a97fd6",
+  "reports_sha256": "943348d74c4653e003987274b1d24ed7056b601d2c59611a7343831538eb8428",
+  "closure_path": "reviews/archive/RE-C611/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C611/task-plan-r1.md",
+      "sha256": "72563202e222968e3694863d798f4c1958045475a02e76f80fc835ce872c640e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C611/iteration-reports.md",
+      "sha256": "fcfe0bcfba8659d9b03bfb435b195bb95398ef2fde43ed19df2eb97b27ae9eef"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C611/closure.json",
+      "sha256": "cf713f95a1b93161a279cc841b1bc1003c02bd89b8b94d9fd0d6ee0af6de2fde"
+    }
+  ],
+  "reporter_required": true,
+  "recommended_state_alignment": "- Iteration: 2777 (unchanged; the review and transition add no RE start).\n- Current NEXT: RE-C612 r1/G3 active (baseline 2777, review baseline 2777, N=6, first possible start 2778; review after 2783/exclusive 2784 or earlier on acceptance). RE-C611 closed COMPLETED at one start (2777): the saved owner-item view reports the loaded hero sheet from one hero_card(world) read, excludes load-time-gated records from the worn totals and marks a gated record while keeping raw container order, and the summary equals an independent card call at both sizes with unchanged working-copy sha. Qualified: the synthetic unit check asserts only the shared helper's return, the gated view branch is unobserved on the admitted fixture, and the priority path still uses raw worn totals.\n- Keep the Iteration2777 record and its RE-C611 cycle context in place; no new cycle line is needed beyond the NEXT above.\n- A pending closed-cycle reporter for RE-C611 is required after activation; do not begin RE-C612 work until it is acknowledged."
+}

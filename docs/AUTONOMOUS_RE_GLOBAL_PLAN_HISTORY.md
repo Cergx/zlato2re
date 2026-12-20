@@ -1,3 +1,36 @@
+# 2026-12-21 - RE-C611 completed at one start; RE-C612 gated saved sheet
+
+G3, offline PORT_ONLY, baseline 2776. [r1 review](../reviews/review-RE-C611-r1.md) 2777.
+[Reports](../reviews/archive/RE-C611/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C611/closure.json).
+One completed report; no failed, interrupted or unfinished iteration.
+
+2777: `read_save_state` carries the loaded hero sheet from ONE
+`hero_card(world)` read - level, maximum LIFE/ENERGY/AP, AC, capacity,
+immunities, named worn bonuses, effect totals and the dropped references
+recomputed with the same `_gated_worn_mods` helper - while `saved_worn_mods`
+keeps raw container order. The saved owner-item view excludes gated records
+from the worn totals, marks a selected gated record `not worn at load:
+constitution gate` and adds one sheet summary. Both sizes on a working copy
+under runs/: the summary equal to an independent card call field by field, the
+totals equal to the gated aggregation, nothing dropped on the admitted fixture
+(recorded), and the working copy sha256 unchanged. Qualified: the synthetic
+unit check asserts only the helper's return (not the totals or the detail
+source), the view's gated branch is unobserved on this fixture, and the
+priority path still aggregates the raw worn set.
+
+PORT_ONLY value-level hidden Tk, one admitted save fixture, no native reload
+comparison; the sheet is the port's derived formulas, not a native observation.
+G3 remains PARTIAL.
+
+RE-C612 r1/G3, baseline and review baseline 2777, N=6: craft a working copy
+under runs/ with a lowered hero constitution so a clothing record fails the
+load-time gate, and OBSERVE in the withdrawn viewer the marked gated line, the
+exclusion count, the gated worn totals equal to the card and different from the
+raw ones, a sheet summary equal to an independent `hero_card` call on the
+modified world, priority totals from the same gated set and unchanged crafted
+bytes. Offline PORT_ONLY only.
+
 # 2026-12-21 - RE-C610 completed at one start; RE-C611 saved hero sheet
 
 G3, offline PORT_ONLY, baseline 2775. [r1 review](../reviews/review-RE-C610-r1.md) 2776.
