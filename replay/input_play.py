@@ -2410,6 +2410,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         text='Select a bound current-owner record to inspect supported detail.',
         justify='left', anchor='w', wraplength=max(260, frame_width))
     inventory_detail_label.pack(fill='x')
+    # The try-on entry: only packed into the inventory panel with the
+    # verified training flag chain (--training-mode full); the command reads
+    # the current try-on state, so a late click cannot reach a closed one.
+    try_on_button = tkinter.Button(
+        details_parent, text='Try on equipment (PORT_ONLY)',
+        command=lambda: open_try_on())
+    try_on_button.pack_forget()
     inventory_detail_frame.pack_forget()
     inventory_notice = (
         'PORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay '
@@ -3052,6 +3059,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     text='Saved root/inventory preview failed: %s' % exc)
                 return
             close_saved_owner_items()
+            close_try_on('save changed')
             state.update(parsed)
             state['saved_wallet_slot'] = slot.file_name
             state['cast_index'] = 0
@@ -4765,6 +4773,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def toggle_skirmish_training():
         ui = _skirmish_ui()
         if not ui.training():
+            close_try_on('training started')
             # Entering training invalidates the READ_ONLY saved view: the
             # battle owns the map from here, so the snapshot is retired
             # instead of stranding its controls over a running turn.
@@ -5975,15 +5984,241 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             # label, so selecting a record cannot overwrite it.
             refresh_hero_attribute_sheet()
             pack_content(hero_attribute_label)
+            if training_wear:
+                try_on_button.pack(fill='x')
             inventory_button.configure(
                 text='Hide inventory preview (PORT_ONLY)')
         else:
             state['inventory_visible'] = False
             inventory_status_label.pack_forget()
             hero_attribute_label.pack_forget()
+            try_on_button.pack_forget()
             inventory_button.configure(
                 text='Show inventory preview (PORT_ONLY)')
         refresh()
+
+    # The first interactive equipment try-on (PORT_ONLY preview). The trial
+    # set is TryOnSession's own copies; the loaded save snapshot stays
+    # READ_ONLY and nothing here touches the skirmish or the map.
+    from training_tryon import TryOnError, TryOnSession, stance_poses
+    from training_wear import wear_pak, worn_layer_set
+    from item_labels import load_item_labels
+    from wear_slots import load_wear_slots
+    from wear_resource import resource_directories
+    try_on_state = {'window': None, 'session': None, 'generation': 0,
+                    'image': None, 'label': None, 'status': None,
+                    'head': None, 'backpack': None, 'labels': None,
+                    'buttons': {}}
+
+    def close_try_on(reason=None):
+        box = try_on_state
+        if box.get('session') is not None:
+            box['session'].close()
+        if box.get('window') is not None:
+            try:
+                box['window'].destroy()
+            except tkinter.TclError:
+                pass
+        box.update({'window': None, 'session': None, 'image': None,
+                    'label': None, 'status': None, 'head': None,
+                    'backpack': None, 'labels': None, 'buttons': {}})
+        box['generation'] += 1
+        return reason
+
+    def try_on_guarded(generation, action):
+        def call():
+            if try_on_state['generation'] != generation:
+                try:
+                    inventory_status_label.configure(
+                        text='Try-on refused: this control belongs to a '
+                             'closed try-on session.')
+                except tkinter.TclError:
+                    pass
+                return
+            action()
+        return call
+
+    def try_on_layers():
+        session = try_on_state['session']
+        wear = wear_pak()
+        return worn_layer_set(session.worn, try_on_state['labels'],
+                              load_wear_slots(),
+                              resource_directories(wear)), wear
+
+    def try_on_refresh():
+        box = try_on_state
+        session = box.get('session')
+        if session is None or box.get('window') is None:
+            return
+        try:
+            entries, wear = try_on_layers()
+            frames, _rect, orders = stance_poses(wear, entries)
+            from training_wear import POSE_CELL
+            pose = frames[POSE_CELL[1]]
+        except Exception as exc:
+            box['status'].configure(
+                text='Try-on refused: %s; the previous pose is kept.' % exc)
+            return
+        from PIL import ImageTk
+        zoom = 3
+        photo = ImageTk.PhotoImage(
+            pose.resize((pose.width * zoom, pose.height * zoom),
+                        Image.NEAREST))
+        box['label'].configure(image=photo)
+        box['label'].image = photo
+        box['image'] = photo
+        window = box['window']
+        window.try_on_image = photo
+        window.try_on_pose = pose
+        window.try_on_orders = orders
+        window.try_on_session = session
+        head = session.head_slot()
+        if head is None:
+            box['head'].configure(text='Head slot: empty in the try-on set')
+        else:
+            index, record, resolved = head
+            box['head'].configure(
+                text='Head slot: %s %s (%s) - worn record %d, uid %d, x%d'
+                % (resolved.get('group'), resolved.get('tech'),
+                   resolved.get('lit'), index, record.item_reference,
+                   record.amount))
+        labels = box['labels'] or {}
+        box['backpack'].delete(0, 'end')
+        for index, record in enumerate(session.backpack):
+            label = labels.get(record.item_reference) or {}
+            box['backpack'].insert(
+                'end', '%d. %s | uid %d | kind %d | x%d | cond %d | flags %d'
+                % (index, label.get('lit') or '?', record.item_reference,
+                   record.kind, record.amount, record.condition,
+                   record.flags))
+        taken = session.taken is not None
+        box['buttons']['take'].configure(
+            state='disabled' if taken else 'normal')
+        for name in ('back', 'reset'):
+            box['buttons'][name].configure(
+                state='normal' if taken else 'disabled')
+        box['status'].configure(
+            text='PORT_ONLY try-on: %d worn, %d in the trial backpack; the '
+                 'save snapshot, combat and the map appearance are not '
+                 'changed. %d admissible layer order(s).'
+                 % (len(session.worn), len(session.backpack), len(orders)))
+
+    def try_on_take():
+        session = try_on_state.get('session')
+        try:
+            if session is None:
+                raise TryOnError('no open try-on session')
+            session.take('head')
+        except TryOnError as exc:
+            try_on_state['status'].configure(
+                text='Try-on refused: %s (%s)' % (exc.reason, exc.detail))
+            return
+        try_on_refresh()
+
+    def try_on_put_back():
+        session = try_on_state.get('session')
+        try:
+            if session is None:
+                raise TryOnError('no open try-on session')
+            session.put_back()
+        except TryOnError as exc:
+            try_on_state['status'].configure(
+                text='Try-on refused: %s (%s)' % (exc.reason, exc.detail))
+            return
+        try_on_refresh()
+
+    def try_on_reset():
+        session = try_on_state.get('session')
+        if session is None:
+            return
+        session.reset()
+        try_on_refresh()
+
+    def open_try_on():
+        if not training_wear:
+            inventory_status_label.configure(
+                text='Try-on is available only in --training-mode full.')
+            return
+        worn = tuple(state.get('saved_worn') or ())
+        wallet = state.get('saved_wallet')
+        sha = state.get('saved_save_sha256')
+        from training_wear import TRAINED_SAVE_SHA256
+        if sha != TRAINED_SAVE_SHA256:
+            inventory_status_label.configure(
+                text='Try-on refused: the loaded save is not the verified '
+                     'training snapshot (sha %s).'
+                     % ((sha or 'none')[:12],))
+            return
+        if wallet is None or not worn:
+            inventory_status_label.configure(
+                text='Try-on refused: load the verified save first.')
+            return
+        close_try_on('reopened')
+        labels = load_item_labels()
+        wear = wear_pak()
+        session = TryOnSession(worn, wallet.items, labels=labels,
+                               slots=load_wear_slots(),
+                               directories=resource_directories(wear))
+        generation = try_on_state['generation']
+        try_on_state.update({'session': session, 'labels': labels})
+        window = tkinter.Toplevel(root)
+        window.title('Equipment try-on (PORT_ONLY)')
+        window.geometry('760x660')
+        tkinter.Label(
+            window, justify='left', wraplength=740,
+            text='PORT_ONLY try-on preview: the trial set is local to this '
+                 'window. The save snapshot is READ_ONLY; combat, stats and '
+                 'the map appearance are not changed.').pack(
+                     fill='x', padx=8, pady=4)
+        body = tkinter.Frame(window)
+        body.pack(fill='both', expand=True, padx=8)
+        image_column = tkinter.Frame(body)
+        image_column.pack(side='left', anchor='n')
+        label = tkinter.Label(image_column, anchor='n')
+        label.pack()
+        right = tkinter.Frame(body)
+        right.pack(side='left', fill='both', expand=True, padx=(8, 0))
+        head = tkinter.Label(right, justify='left', wraplength=380,
+                             anchor='w')
+        head.pack(fill='x')
+        tkinter.Label(right, text='Try-on backpack (local copy)',
+                      anchor='w').pack(fill='x')
+        list_frame = tkinter.Frame(right)
+        list_frame.pack(fill='both', expand=True)
+        scroll = tkinter.Scrollbar(list_frame)
+        scroll.pack(side='right', fill='y')
+        backpack = tkinter.Listbox(list_frame, height=12, width=52,
+                                   yscrollcommand=scroll.set)
+        backpack.pack(side='left', fill='both', expand=True)
+        scroll.configure(command=backpack.yview)
+        buttons = tkinter.Frame(right)
+        buttons.pack(fill='x', pady=4)
+        take_button = tkinter.Button(
+            buttons, text='Remove the diadem (try-on)',
+            command=try_on_guarded(generation, try_on_take))
+        back_button = tkinter.Button(
+            buttons, text='Put the same diadem back',
+            command=try_on_guarded(generation, try_on_put_back))
+        reset_button = tkinter.Button(
+            buttons, text='Reset try-on',
+            command=try_on_guarded(generation, try_on_reset))
+        take_button.pack(side='left')
+        back_button.pack(side='left')
+        reset_button.pack(side='left')
+        status = tkinter.Label(window, justify='left', wraplength=740,
+                               anchor='w')
+        status.pack(fill='x', padx=8, pady=4)
+        tkinter.Button(window, text='Close try-on',
+                       command=lambda: close_try_on('window closed')).pack(
+                           pady=4)
+        try_on_state.update({'window': window, 'label': label, 'head': head,
+                             'backpack': backpack, 'status': status,
+                             'buttons': {'take': take_button,
+                                         'back': back_button,
+                                         'reset': reset_button}})
+        window.protocol('WM_DELETE_WINDOW',
+                        lambda: close_try_on('window closed'))
+        try_on_refresh()
 
     def quit_viewer():
         state['done'] = True
