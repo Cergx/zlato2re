@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C602",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2753,
+  "review_baseline": 2758,
+  "review_budget": 5,
+  "next_iteration": 2759,
+  "review_by_iteration": 2763,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2762,
+  "preserved_iterations": [2754, 2755, 2756, 2757, 2758],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [2755],
+  "outcomes": {
+    "2754": "completed",
+    "2755": "completed",
+    "2756": "completed",
+    "2757": "completed",
+    "2758": "completed"
+  },
+  "review_path": "reviews/review-RE-C602-r2.md",
+  "review_sha256": "b2e78f4449c20c214b503578b18399e0f1ee47b9328b69943e389b3903343c4e",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "status": "superseded",
+  "superseded_review_baseline": 2755,
+  "superseded_review_budget": 6,
+  "iteration_range": [2754, 2758],
+  "cycle_started_iteration_ids": [2754, 2755, 2756, 2757, 2758],
+  "final_interval_iteration_ids": [2756, 2757, 2758],
+  "remaining_ceiling_starts": 5,
+  "canonical_reports": [
+    {
+      "iteration": 2754,
+      "iteration_id": "Iteration2754",
+      "cycle_id": "RE-C602",
+      "outcome": "completed",
+      "body_sha256": "383a632deea0057084261d27af07fa2461368221978a5a92395d8543d0ceba30"
+    },
+    {
+      "iteration": 2755,
+      "iteration_id": "Iteration2755",
+      "cycle_id": "RE-C602",
+      "outcome": "completed",
+      "body_sha256": "f632636f497ae9af967df543129f5ccfb3c4d9bf450b45fc1eac7a827148f7a5"
+    },
+    {
+      "iteration": 2756,
+      "iteration_id": "Iteration2756",
+      "cycle_id": "RE-C602",
+      "outcome": "completed",
+      "body_sha256": "73e80a22b604cd1b6081f41a7f15e9105a55cdc9ae9d900c3ffe73db852c0a30"
+    },
+    {
+      "iteration": 2757,
+      "iteration_id": "Iteration2757",
+      "cycle_id": "RE-C602",
+      "outcome": "completed",
+      "body_sha256": "7d01c036c6dc8cb7fe7c0248f3c6d471402a0ad6c309eef8264537a0802e5771"
+    },
+    {
+      "iteration": 2758,
+      "iteration_id": "Iteration2758",
+      "cycle_id": "RE-C602",
+      "outcome": "completed",
+      "body_sha256": "316498176ea49e063199ce8da52aac0d1b2ed95a865ae374af4615a88af996f7"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C602/task-plan-r2.md",
+      "sha256": "8923465e0fe4dacc696076defaf10047a5c6af8596654362dfa26780412a6a6a"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C602/iteration-reports-r2.md",
+      "sha256": "958f0fdf8b6df232e3703d547aac85084bb8a8f220831163a09730bf534f8f90"
+    }
+  },
+  "outcome": "Partial PORT_ONLY at the recorded sample level. 2756: the ordered spellbook was enumerated with no selector rows; entry 1 executed exactly its projection, entry 2 refused 'unaffordable' with unchanged pools/LIFE/mirror/index/rng/arm_rng, entry 3 unreachable though executable from the initial pools. 2757: idle ticks inert; the executed cast changed only pools/LIFE/mirror/index; the busy attempt ran at index 1 (the refused entry) - corrected by 2758. 2758: at index 0 with the projection admitted, the callback-entry refusal kept the choice with a fully equal sample, the NPC turn completed (5 events, round 2 hero) and matched the quiet branch; a post-callback tick can repaint the stage (1280 observed, 1440 not). Limits: value-level hidden-Tk comparison, no native turn or draw, no valid no-cast control, entry 3 never executed. The approach is revised: add a real spellbook selector so each entry is chosen and cast as itself.",
+  "budget_reason": "Early interval review on acceptance after three starts. r2's observations are accepted but the cycle outcome is incomplete without a selector. Continue the same cycle with a real entry selector: N=min(6,10-5)=5, review baseline 2758. No night extension."
+}

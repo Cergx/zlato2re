@@ -1,4 +1,4 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2755
+# Autonomous RE global plan — 2026-12-20 · Iteration 2758
 
 **RE-C601 closed partial at ten starts.** [Final review](reviews/review-RE-C601-r3.md).
 In RL_5 Training one accepted order runs once to settlement, a refused Cast
@@ -10,20 +10,23 @@ rows remain open; feedback through the NPC response was taken up by RE-C602.
 
 ## Current strategy
 
-**RE-C602 r2/G4 — [cast every spellbook entry and match its own projection](AUTONOMOUS_RE_TASK_PLAN.md).**
-Baseline 2753 preserved, review baseline 2755, N=6, first possible start 2756.
-The r1 feedback outcome is accepted: the shot result survives the NPC
-response and the busy label names a possible battle end. The same withdrawn
-viewer now covers each loaded spellbook entry once as the first cast of a
-fresh Training session: either the executed effect matches the independent
-projection (pools, LIFE, mirror, index, installed line) or the projection's
-refusal is recorded with unchanged state. Busy refusal keeps the choice;
-matched no-cast runs keep the model, events and counts equal. A refusal is
-a boundary, not an executed effect.
+**RE-C602 r3/G4 — [choose a spellbook entry and cast it as itself](AUTONOMOUS_RE_TASK_PLAN.md).**
+Baseline 2753 preserved, review baseline 2758, N=5, first possible start 2759.
+r2 is accepted but revises the approach: the Demo Cast button always consumed
+the next entry, so only entry 1 executed, entry 2 was an explicit unaffordable
+refusal and entry 3 - executable from the initial pools - was never cast, and
+an unaffordable entry blocks every later one. The cast control now gets a real
+selector listing the known entries: entry 1 keeps its executed match, entry 2
+keeps its refusal with unchanged state and a kept selection, and entry 3 is
+selected directly and cast against its own projection. Busy refusal and
+executed-cast isolation are extended to the selected entry; the existing
+"no selector" assertion is updated to the actual selector values as new
+behavior.
 
 This is a deterministic PORT_ONLY projection, not a native spellbook or
 random draw. Leave last-AP killing shots unclaimed and C8 parked without
-a sourced draw. Review and reporting gates apply.
+a sourced draw. Review and reporting gates apply. No pool edits make a
+refused entry affordable; a refusal stays a boundary.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,

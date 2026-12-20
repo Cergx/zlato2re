@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C602-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C602",
+  "next_cycle": "RE-C602",
+  "decision": "revise_approach",
+  "review_budget": 5,
+  "review_baseline": 2758,
+  "preserved_iterations": [2754, 2755, 2756, 2757, 2758],
+  "review_path": "reviews/review-RE-C602-r2.md",
+  "review_sha256": "b2e78f4449c20c214b503578b18399e0f1ee47b9328b69943e389b3903343c4e",
+  "disposition_path": "reviews/archive/RE-C602/revision-r2-to-r3.json",
+  "disposition_sha256": "b2ef3e826b0d653f08a30c2aae4ba0d5467a13ab7307725a0c497aefe7873013",
+  "next_plan_sha256": "85721780148331a49630b1171f147c4925f493c5b307729fb909215dab9a7888",
+  "global_plan_sha256": "b31e3afbf5434b04aa42f70c6e88601238b985e45afd61e82c1ae2cc228eb644",
+  "user_actions_sha256": "85178792293de3623936b0d6ef218db9dc9e04d75936aeb44fd627b079e5aabc",
+  "reports_sha256": "d74e15426d12a401963b1e3cdb933459183a43476b633d5d668121538ec9e0a4",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C602/task-plan-r2.md",
+      "sha256": "8923465e0fe4dacc696076defaf10047a5c6af8596654362dfa26780412a6a6a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C602/iteration-reports-r2.md",
+      "sha256": "958f0fdf8b6df232e3703d547aac85084bb8a8f220831163a09730bf534f8f90"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C602/revision-r2-to-r3.json",
+      "sha256": "b2ef3e826b0d653f08a30c2aae4ba0d5467a13ab7307725a0c497aefe7873013"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "recommended_state_alignment": "- Current NEXT: RE-C602 r3/G4 revise_approach. Baseline 2753 preserved, review baseline 2758, N=5, first possible start 2759. r2 accepted (2756-2758): entry 1 executed per projection, entry 2 an explicit unaffordable refusal with unchanged state, entry 3 unreachable though executable; 2757's busy attempt ran at index 1 and 2758 corrects it to index 0 (callback-entry refusal keeps the choice, full sample equal, NPC turn equals quiet; a post-callback tick can repaint the stage). r3 adds a real spellbook selector so each entry is chosen and cast as itself, extends busy refusal and executed-cast isolation to the selected entry, and updates the existing selector assertion from [] to the actual entry values. Limits: PORT_ONLY value-level hidden Tk, no native turn/draw, no valid no-cast control, entry 2 may stay an explicit refusal. Offline only; C8 parked. Default verifies this receipt with verify-revision and applies it with revise; no reporter or activation."
+}
