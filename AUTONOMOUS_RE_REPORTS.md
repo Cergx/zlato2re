@@ -13,3 +13,14 @@
 - tests/test_skirmish_viewer_path.py -k turn_feedback 1 OK, test_skirmish_ui 18 OK, test_training_walk 94 OK. evidence/rl5-training-refusal-keeps-result-20261220.json.
 - Remaining in r1: both sizes, the visible-body LMB/preview-off route and two full turns.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2735, "iteration_id": "Iteration2735", "cycle_id": "RE-C600", "started_utc": "2026-12-20T10:47:57.994381+00:00"} -->
+
+<!-- re-report {"iteration": 2735, "iteration_id": "Iteration2735", "cycle_id": "RE-C600", "outcome": "completed", "body_sha256": "4374a90255198dde5292e8d9540a8cfe47da6df4015c466dd0e185f0da7a7799"} -->
+## Iteration2735 (RE-C600 r1/G4): two turns of feedback at both sizes
+
+- The joined viewer test now runs at 1280x720 and 1440x1040: last-AP shot, refusals during the presentation (the label keeps turn=hero, Ilon LIFE, AP 0 and the details keep the shot outcome, each with a wait reason), the stepped NPC response with refusals naming the NPC side, the return to round 2, a second Attack-button shot with AP left (AP 38->26, ammo 728->727) and an explicit End turn through the next response.
+- In this seeded run the second NPC response is lethal: the held result names the hero down and the automatic pre-training restore, Training is off, and a fresh Training accepts and executes an order - the defeat branch is asserted distinctly, not treated as a normal handover.
+- Boundary recorded honestly: the visible-body left-click/preview-off route is not in this longer sequence (its body point has no settled camera snapshot, `_lmb_available` asserts camera None); the dedicated last-AP test already covers that shot at both sizes.
+- tests/test_skirmish_viewer_path.py full 70 OK (541 s). Test-only change; evidence/rl5-turn-feedback-two-sizes-20261220.json.
+<!-- /re-report -->

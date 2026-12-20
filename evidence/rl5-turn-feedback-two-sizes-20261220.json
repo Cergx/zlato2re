@@ -1,0 +1,18 @@
+{
+  "title": "Turn feedback across two turns at both RL_5 viewer sizes",
+  "date": "2026-12-20",
+  "iteration": "Iteration2735",
+  "cycle": "RE-C600 r1/G4",
+  "base_commit": "77d5d954f1",
+  "prior": "evidence/rl5-training-refusal-keeps-result-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k turn_feedback"
+  ],
+  "behavior": {
+    "fact": "At 1280x720 and 1440x1040 the joined sequence runs two turns in the withdrawn RL_5 Training viewer: the last-AP shot (12 AP -> 0, one ammo), refusals of Attack, End turn and a ground order during the presentation - each keeps turn=hero, Ilon LIFE, AP 0 and the shot outcome line with a wait reason - the stepped NPC response with refusals naming the NPC side, the return to the hero (round 2), a second shot with AP left through the Attack button (AP 38 -> 26, ammo 728 -> 727), an explicit End turn through the next NPC response. In this deterministic run that response is lethal, so the second turn ends in the held result: the label names the hero down and the automatic pre-training restore, Training is off afterwards, and a fresh Training accepts and executes an order. No callback error.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes through the full Training button route."
+  },
+  "limits": "PORT_ONLY. The visible-body left-click/preview-off route is not part of this joined sequence: its body point needs a settled camera snapshot that the longer sequence does not keep (_lmb_available asserts camera None); the dedicated test_last_ap_shot_through_the_hidden_viewer already covers that shot at both sizes. The second turn ends in defeat in this seeded run, so a surviving-hero second return to round 3 is not exercised here.",
+  "state_integrity": {"recorded_at_iteration": 2735},
+  "port_only": true
+}
