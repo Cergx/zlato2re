@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C604-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C604",
+  "next_cycle": "RE-C604",
+  "decision": "revise_approach",
+  "review_budget": 6,
+  "review_baseline": 2762,
+  "preserved_iterations": [2762],
+  "review_path": "reviews/review-RE-C604-r1.md",
+  "review_sha256": "9472a35e1f2a8220c636bd74c0c5354a0202c918718b4dbd567d00969d986daf",
+  "disposition_path": "reviews/archive/RE-C604/revision-r1-to-r2.json",
+  "disposition_sha256": "ce8e419d2e88f561a59e55efa19217188f6cf2f80f6e1096ef14843c0b7e0d99",
+  "next_plan_sha256": "48e499208e6ab03a79c0923c1a951b47a5764c311f2f36348294527687145e49",
+  "global_plan_sha256": "83b00d411e8abcf540bd000da762f15ad232d47fb75fc4f4f7e5d9807fd0a45f",
+  "user_actions_sha256": "6cd25636f481295e8f5c32e346ca43edeba072b08860114a24e99e25b69c9bc3",
+  "reports_sha256": "ffc30f611b23703363f9ad525e4bdb7526da9f5de29d16ddca6a16856aede23c",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C604/task-plan-r1.md",
+      "sha256": "a8a1098cd7720b5d3d7c35dd481e33dec478348cfe69a2c5c3692537d2f69f23"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C604/iteration-reports-r1.md",
+      "sha256": "c68e56cf89527f66f595bbc9eed5425d06221d58a7bebc8710a6b27e0b19c1e7"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C604/revision-r1-to-r2.json",
+      "sha256": "ce8e419d2e88f561a59e55efa19217188f6cf2f80f6e1096ef14843c0b7e0d99"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "budget_reason": "Early interval review on acceptance after one start. r1's result is accepted, but the cycle outcome is incomplete without the reader join and an observed expiry. Continue the same cycle: N=min(6, 10-1)=6, review baseline 2762. No night extension.",
+  "recommended_state_alignment": "- Current NEXT: RE-C604 r2/G4 revise_approach. Baseline 2761 preserved, review baseline 2762, N=6, first possible start 2763. r1 accepted with qualifications (2762): the cast effect is the native five-dword record via status_append, aged by the round clock through tick_timed_durations at one elapsed minute per round, repacked live 0x200->0x100 with provenance, removed at elapsed 2 on the model with the real record, restored by the Training snapshot. Corrected boundary: the port owns a status-record stat reader (hero_card.effect_totals/effective_stats -> modifier_value; id 19 = resist_chopping, +16 while alive) but the RL_5 consumer does not join the live record to it; the live removal is unobserved because the second NPC turn is lethal. r2 joins the record to that reader and observes the expiry (live at round 3 if the hero survives, otherwise the recorded boundary). Limits: PORT_ONLY, value-level, hidden Tk, per-record tick wrapper, port elapsed convention."
+}

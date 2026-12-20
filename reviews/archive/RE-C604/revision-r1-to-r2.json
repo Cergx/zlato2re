@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C604",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2761,
+  "review_baseline": 2762,
+  "review_budget": 6,
+  "next_iteration": 2763,
+  "review_by_iteration": 2769,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2768,
+  "preserved_iterations": [2762],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2762": "completed"
+  },
+  "review_path": "reviews/review-RE-C604-r1.md",
+  "review_sha256": "9472a35e1f2a8220c636bd74c0c5354a0202c918718b4dbd567d00969d986daf",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "night_window_expired": true,
+  "status": "superseded",
+  "superseded_review_baseline": 2761,
+  "superseded_review_budget": 6,
+  "iteration_range": [2762, 2762],
+  "cycle_started_iteration_ids": [2762],
+  "final_interval_iteration_ids": [2762],
+  "remaining_ceiling_starts": 9,
+  "canonical_reports": [
+    {
+      "iteration": 2762,
+      "iteration_id": "Iteration2762",
+      "cycle_id": "RE-C604",
+      "outcome": "completed",
+      "body_sha256": "ad216fe1fd517a824129691757ade1690524bab26ce19d0e9592e3b6d1a29652"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C604/task-plan-r1.md",
+      "sha256": "a8a1098cd7720b5d3d7c35dd481e33dec478348cfe69a2c5c3692537d2f69f23"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C604/iteration-reports-r1.md",
+      "sha256": "c68e56cf89527f66f595bbc9eed5425d06221d58a7bebc8710a6b27e0b19c1e7"
+    }
+  },
+  "outcome": "r1 accepted with qualifications: the cast effect is the native five-dword status record stored through status_append, aged by the round clock through tick_timed_durations (one elapsed minute per round), repacked live 0x200->0x100 with provenance kept, and removed at elapsed 2 on the ported model with the real record; the Training lifecycle restores it. Corrected boundary: the port owns a status-record stat reader (hero_card.effect_totals/effective_stats -> modifier_value; id 19 = resist_chopping, +16 while alive), but the RL_5 consumer does not join the live record to it. The live removal is unobserved because the second NPC turn is lethal. Limits: PORT_ONLY, value-level, hidden Tk, per-record tick wrapper, port elapsed convention.",
+  "budget_reason": "Early interval review on acceptance after one start. r1's result is accepted, but the cycle outcome is incomplete without the reader join and an observed expiry. Continue the same cycle: N=min(6, 10-1)=6, review baseline 2762. No night extension."
+}

@@ -1,22 +1,26 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2761
+# Autonomous RE global plan — 2026-12-20 · Iteration 2762
 
 **RE-C603 closed completed at one start.** [Final review](reviews/review-RE-C603-r1.md).
 An executed cast's declared effect row now reaches the consumer as a
 copy-on-write record with the Training snapshot lifecycle, matched at both
 sizes against the entry's independently loaded declaration. It remains a
-deterministic hidden-Tk comparison of the PORT_ONLY projection, and the record
-is inert: nothing consumes its packed duration.
+deterministic hidden-Tk comparison of the PORT_ONLY projection, and at that
+close the record was inert: nothing consumed its packed duration.
 
 ## Current strategy
 
-**RE-C604 r1/G4 — [consume the cast effect as a live status record with expiry](AUTONOMOUS_RE_TASK_PLAN.md).**
-Baseline 2761, review baseline 2761, N=6, first possible start 2762.
-The port already owns the native record model (`effect_rows.status_append`,
-`tick_timed_durations`, `ctx_effect_records`, `modifier_value`): the applied
-row should enter it, be repacked while alive and disappear at expiry, with the
-Training lifecycle and refusals unchanged. If no ported reader consumes the
-HACKING resistance id, the plan requires recording that boundary instead of
-inventing a stat effect.
+**RE-C604 r2/G4 — [the live status record feeds the ported stat reader and expires](AUTONOMOUS_RE_TASK_PLAN.md).**
+Baseline 2761 preserved, review baseline 2762, N=6, first possible start 2763.
+Start 2762 entered the applied row into the native record model
+(`status_append`), aged it by the round clock (`tick_timed_durations`) and
+proved the live repack plus the model expiry. The r1 review
+([review](reviews/review-RE-C604-r1.md)) corrected the reader boundary:
+`hero_card` does consume status rows (`modifier_value`; id 19 =
+`resist_chopping`), the RL_5 consumer just never joined them. r2 joins the live
+record to that reader, shows the named bonus while alive and after the repack,
+and its reversion at expiry - live at round 3 if the hero survives the second
+NPC turn, otherwise at the recorded boundary with the real record. The
+Training lifecycle, refusals and the matched busy/quiet turn stay unchanged.
 
 This is a deterministic PORT_ONLY projection, not a native spellbook or
 random draw. Leave last-AP killing shots unclaimed and C8 parked without
