@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C607","revision":2,"review_baseline":2767,"N":6} -->
+<!-- re-reports {"cycle_id":"RE-C607","revision":3,"review_baseline":2768,"N":4} -->
 
 # Active autonomous RE iteration reports
 
@@ -24,4 +24,15 @@
 - After the second NPC response the hero is alive with Training on at round 3: the round tick removed the record - `demo_cast_effects []`, provenance `[]`, `demo_cast_effect_totals {}`, and `combined_effect_totals` equals the direct clocked `hero_card.effect_totals` over the worn rows and no records. The test asserts these unconditionally, so a no-op retreat now fails instead of passing as a boundary.
 - A second effect-declaring cast after the return was admitted at round 3 (record `(19,16,1104,0x200,-1)`, provenance `ticked_round` 3); two live records with distinct ages need surviving one more round - recorded boundary.
 - per_entry_cast_chain 1 OK (20 s). evidence/rl5-live-expiry-observed-20261220.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2769, "iteration_id": "Iteration2769", "cycle_id": "RE-C607", "started_utc": "2026-12-20T19:57:18.952082+00:00"} -->
+
+<!-- re-report {"iteration": 2769, "iteration_id": "Iteration2769", "cycle_id": "RE-C607", "outcome": "completed", "body_sha256": "bfaf1b5c39e9cb8a478c94d31431a38f71cf1f23894cf5a8b3195fe6089a6d03"} -->
+## Iteration2769 (RE-C607 r3/G4): two live records with distinct ages, then an asserted death
+
+- Round 4 survived: A repacked live to `0x100` with provenance round 3; casting B at round 4 was admitted and gave two live records `[A 0x100, B 0x200]` with distinct provenance rounds (3, 4); `combined_effect_totals` equals the direct clocked `hero_card.effect_totals` call at each stage.
+- The next response killed the hero: the test asserts the held `hero down` result, Training off, the vanished Training snapshot and the restored `saved_cast` mirror instead of passing a silent non-tick.
+- Correction: the 630 explanation of r1's no-op retreat is unsupported and withdrawn (only the successful cell was instrumented; the per-row artifact was overwritten); the cause is unknown.
+- per_entry_cast_chain 1 OK (28 s). evidence/rl5-two-record-aging-20261220.json.
 <!-- /re-report -->

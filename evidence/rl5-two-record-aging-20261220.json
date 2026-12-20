@@ -1,0 +1,18 @@
+{
+  "title": "Two live records with distinct ages observed; the next round's death asserted; the 630 explanation withdrawn",
+  "date": "2026-12-20",
+  "iteration": "Iteration2769",
+  "cycle": "RE-C607 r3/G4",
+  "base_commit": "0d2bd2b04f",
+  "prior": "evidence/rl5-live-expiry-observed-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k per_entry_cast_chain"
+  ],
+  "behavior": {
+    "fact": "CORRECTION: the 630 explanation of r1's no-op retreat recorded in the prior evidence is UNSUPPORTED and withdrawn - only the successful cell was instrumented, and on the observed mapping (source_y = cell_y*9 - 290) a ring<=10 cell lies well above the 630 band; r1's per-row artifact was overwritten. The cause remains UNKNOWN. New observation at 1280x720 and 1440x1040 in the withdrawn RL_5 Training viewer: after the round-3 cast A, the round-4 response was survived (hero alive, Training on) and A was repacked live to 0x100 with provenance round 3; casting B at round 4 was admitted and produced two live records [A 0x100, B 0x200] with distinct provenance rounds (3, 4) and combined_effect_totals equal to the direct clocked hero_card.effect_totals call over the records at each stage. The next response killed the hero: the test asserts the held 'hero down' result, Training off, the vanished Training snapshot and the restored saved_cast mirror instead of a silent non-tick. The per-record removal of A while B repacks was not observed (death) and stays model-proven.",
+    "confidence": "PROVEN for the two-record state and the death boundary in the withdrawn Tk viewer at both sizes."
+  },
+  "limits": "PORT_ONLY value-level hidden-Tk sampling; one admitted save fixture; the A-removed-while-B-repacks live case is not observed; the no-op cause of r1 is unknown.",
+  "state_integrity": {"recorded_at_iteration": 2769},
+  "port_only": true
+}

@@ -9734,9 +9734,60 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 self.assertEqual(len(second_effect['records']), 1, where)
                 self.assertEqual(second_effect['sources'][0]['entry'],
                                  entries[2], where)
-                # two live records with distinct ages need surviving one
-                # more round: recorded boundary
                 self.assertEqual(second_effect['round'], 3, where)
+            # the next round ages the live record; a death is asserted as
+            # the held result, a survived tick without aging fails
+            round4 = run.get('round4')
+            if round4 is not None:
+                if round4['hero_alive'] and round4['training']:
+                    self.assertEqual(round4['round'], 4, where)
+                    self.assertEqual(len(round4['records']), 1, where)
+                    self.assertEqual(round4['records'][0][3], 0x100, where)
+                    self.assertEqual(round4['sources'][0]['entry'],
+                                     entries[2], where)
+                    self.assertEqual(
+                        round4['combined'],
+                        combined_call(
+                            run['worn_mods'],
+                            status_records=round4['records'],
+                            phase=expected_clock[0],
+                            hour=expected_clock[1],
+                            minute=expected_clock[2]), where)
+                    again = round4['second_cast']
+                    if again['admitted']:
+                        self.assertEqual(len(again['records']), 2, where)
+                        self.assertEqual(
+                            len({row['round'] for row in again['sources']}),
+                            2, where)
+                        self.assertEqual(
+                            sorted(row[3] for row in again['records']),
+                            [0x100, 0x200], where)
+                        self.assertEqual(
+                            again['combined'],
+                            combined_call(
+                                run['worn_mods'],
+                                status_records=again['records'],
+                                phase=expected_clock[0],
+                                hour=expected_clock[1],
+                                minute=expected_clock[2]), where)
+                        round5 = run.get('round5')
+                        if (round5 is not None and round5['hero_alive']
+                                and round5['training']):
+                            self.assertEqual(round5['round'], 5, where)
+                            self.assertEqual(len(round5['records']), 1,
+                                             where)
+                            self.assertEqual(round5['records'][0][3],
+                                             0x100, where)
+                            self.assertEqual(round5['sources'][0]['round'],
+                                             4, where)
+                else:
+                    self.assertFalse(round4['hero_alive'], where)
+                    self.assertFalse(round4['training'], where)
+                    self.assertIn('hero down', round4['label'].lower(),
+                                  where)
+                    self.assertFalse(round4['snapshot'], where)
+                    self.assertEqual(round4['saved_cast'],
+                                     casts[0]['before']['mirror'], where)
             # Training off restores the pre-ON ledger and on starts empty
             self.assertIsNone(run['fresh']['effects_off'], where)
             self.assertIsNone(run['fresh']['effects_on'], where)
@@ -9963,6 +10014,61 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 'combined': ui.state.get('combined_effect_totals'),
                 'label': str(ui.label.cget('text'))}
         run['second_effect'] = second_effect
+        # one more round: the earlier record repacks live, then a second
+        # record joins; a death is recorded with its held result
+        if second_effect.get('admitted') and sk['state']['alive'].get('hero'):
+            end.invoke()
+            stop = time.monotonic() + 240
+            while (time.monotonic() < stop
+                   and ui.state.get('npc_turn') is not None):
+                root.update()
+                time.sleep(0.002)
+            round4 = {
+                'round': sk['round'],
+                'training': bool(ui.state.get('skirmish_training')),
+                'hero_alive': bool(sk['state']['alive'].get('hero')),
+                'hero_life': sk['state']['life']['hero'],
+                'label': str(ui.label.cget('text')),
+                'saved_cast': (None if ui.state.get('saved_cast') is None
+                               else list(ui.state['saved_cast'][0])),
+                'snapshot': ui.state.get(
+                    'skirmish_training_snapshot') is not None,
+                'records': ui.state.get('demo_cast_effects'),
+                'sources': ui.state.get('demo_cast_effect_sources'),
+                'totals': ui.state.get('demo_cast_effect_totals'),
+                'combined': ui.state.get('combined_effect_totals')}
+            run['round4'] = round4
+            if round4['hero_alive'] and round4['training']:
+                select(2)
+                before = sample()
+                cast.invoke()
+                root.update()
+                after = sample()
+                round4['second_cast'] = {
+                    'admitted': after['cast_index'] > before['cast_index'],
+                    'before_index': before['cast_index'],
+                    'after_index': after['cast_index'],
+                    'records': ui.state.get('demo_cast_effects'),
+                    'sources': ui.state.get('demo_cast_effect_sources'),
+                    'totals': ui.state.get('demo_cast_effect_totals'),
+                    'combined': ui.state.get('combined_effect_totals')}
+                if round4['second_cast']['admitted']:
+                    end.invoke()
+                    stop = time.monotonic() + 240
+                    while (time.monotonic() < stop
+                           and ui.state.get('npc_turn') is not None):
+                        root.update()
+                        time.sleep(0.002)
+                    run['round5'] = {
+                        'round': sk['round'],
+                        'training': bool(ui.state.get('skirmish_training')),
+                        'hero_alive': bool(sk['state']['alive'].get('hero')),
+                        'hero_life': sk['state']['life']['hero'],
+                        'label': str(ui.label.cget('text')),
+                        'records': ui.state.get('demo_cast_effects'),
+                        'sources': ui.state.get('demo_cast_effect_sources'),
+                        'totals': ui.state.get('demo_cast_effect_totals'),
+                        'combined': ui.state.get('combined_effect_totals')}
         # a fresh Training session starts again at the first entry
         was_training = ui.training()
         if was_training:
