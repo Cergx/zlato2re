@@ -916,6 +916,14 @@ def read_save_state(path):
     except Exception:
         effect_totals_of_worn = None
     try:
+        from date_epoch import day_night
+        from save_reader import load_info_clock
+        _clock = load_info_clock(world)
+        effect_clock = (day_night(_clock[4], _clock[5], _clock[6]),
+                        _clock[4], _clock[5])
+    except Exception:
+        effect_clock = (0.0, 0, 0)
+    try:
         from hero_card import hero_card
         from hero_record import read_hero_sheet
         from magic_entries import load_magic_entries
@@ -936,6 +944,8 @@ def read_save_state(path):
             # the worn modifier rows are the native base of the combined
             # aggregation; they are read-only inputs, never rewritten
             'saved_worn_mods': worn_mods,
+            # the save clock the hero card uses for its row gate
+            'saved_effect_clock': effect_clock,
             'saved_save_sha256': hashlib.sha256(data).hexdigest()}
 
 
@@ -4762,10 +4772,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 appended = status_append(records, STATUS_CAP, (*row, -1))
                 if len(appended) > len(records):
                     state['demo_cast_effects'] = appended
+                    clock = state.get('saved_effect_clock') or (0.0, 0, 0)
+                    phase, hour, minute = clock
                     state['demo_cast_effect_totals'] = active_totals(
-                        appended)
+                        appended, phase=phase, hour=hour, minute=minute)
                     state['combined_effect_totals'] = combined_totals(
-                        state.get('saved_worn_mods'), appended)
+                        state.get('saved_worn_mods'), appended,
+                        phase=phase, hour=hour, minute=minute)
                     round_now = (state['skirmish']['round']
                                  if state.get('skirmish') else None)
                     state['demo_cast_effect_sources'] = (

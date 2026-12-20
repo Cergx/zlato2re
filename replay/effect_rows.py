@@ -461,17 +461,19 @@ def _row_gate(flags, packed, phase, hour, minute):
     return True
 
 
-def combined_totals(worn_mods, records):
+def combined_totals(worn_mods, records, *, phase=0.0, hour=0, minute=0):
     """The native one-call aggregation: worn rows and status records.
 
     Not the sum of two partial calls - a replace or relative status row
-    changes the result of the combined aggregation.
+    changes the result of the combined aggregation. The clock inputs are
+    the same ones the hero card passes to the row gate.
     """
     from replay.hero_card import effect_totals
-    return effect_totals(worn_mods or (), status_records=records)
+    return effect_totals(worn_mods or (), status_records=records,
+                         phase=phase, hour=hour, minute=minute)
 
 
-def active_totals(records):
+def active_totals(records, *, phase=0.0, hour=0, minute=0):
     """Named stat totals of the live status records.
 
     The same hero_card aggregation as the save-backed card, over empty
@@ -479,7 +481,8 @@ def active_totals(records):
     lazily because hero_card imports this module.
     """
     from replay.hero_card import effect_totals
-    return effect_totals([], status_records=records)
+    return effect_totals([], status_records=records,
+                         phase=phase, hour=hour, minute=minute)
 
 
 def ctx_effect_records(records):

@@ -454,6 +454,43 @@ class EffectRowsTests(TestCase):
             [(0x16, 5, 0x20, 0x02000000, 0), b], 1), [])
 
 
+class EffectClockTest(TestCase):
+    def test_clock_gated_status_rows(self):
+        # The row gate uses the caller's clock: day-only 0x02 needs phase
+        # 1.0, night-only 0x04 needs 0.0, 0x08 is an hour window.
+        from replay.hero_card import effect_totals
+        from replay.effect_rows import combined_totals
+        day = (19, 5, 0x42, 0, 0)
+        night = (19, 5, 0x44, 0, 0)
+        self.assertEqual(effect_totals([], status_records=[day]), {19: 0})
+        self.assertEqual(effect_totals(
+            [], status_records=[day], phase=1.0), {19: 5})
+        self.assertEqual(effect_totals([], status_records=[night]), {19: 5})
+        self.assertEqual(effect_totals(
+            [], status_records=[night], phase=1.0), {19: 0})
+        # hour window 10:00-12:00 (start_h 10, end_h 12)
+        window = (19, 5, 0x48, 0x0C000A00, 0)
+        self.assertEqual(effect_totals(
+            [], status_records=[window], hour=11), {19: 5})
+        self.assertEqual(effect_totals(
+            [], status_records=[window], hour=9), {19: 0})
+        self.assertEqual(effect_totals(
+            [], status_records=[window], hour=10, minute=0), {19: 5})
+        self.assertEqual(effect_totals(
+            [], status_records=[window], hour=12, minute=1), {19: 0})
+        # an ungated row is identical under every clock
+        plain = (19, 5, 0x40, 0, 0)
+        self.assertEqual(effect_totals(
+            [], status_records=[plain], phase=1.0, hour=5), {19: 5})
+        # the combined entry point forwards the same clock
+        self.assertEqual(
+            combined_totals([], [day], phase=1.0),
+            effect_totals([], status_records=[day], phase=1.0))
+        self.assertEqual(
+            combined_totals([], [night], phase=1.0),
+            effect_totals([], status_records=[night], phase=1.0))
+
+
 class ModifierValueTest(TestCase):
     def test_absolute_sum_and_base(self):
         rows = [(7, 5, 0x40, 0, 0), (7, -2, 0x40, 0, 0),

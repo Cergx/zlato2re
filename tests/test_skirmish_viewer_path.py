@@ -9543,6 +9543,12 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         out = os.path.join(ROOT, 'runs', 're-c602-2759')
         os.makedirs(out, exist_ok=True)
         from hero_card import effect_totals as combined_call
+        from save_reader import load_info_clock, load_world
+        from date_epoch import day_night
+        _world = load_world(RL5_SAVE.read_bytes())[1]
+        _clock = load_info_clock(_world)
+        expected_clock = (day_night(_clock[4], _clock[5], _clock[6]),
+                          _clock[4], _clock[5])
         for width, height in ((1280, 720), (1440, 1040)):
             where = (width, height)
             run = {'size': [width, height]}
@@ -9687,10 +9693,14 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertEqual(third['effect_totals_after'], {19: 16}, where)
             # the combined total is the ONE native call over the real worn
             # rows and the live record, not the sum of the two partials
+            self.assertEqual(tuple(run['effect_clock']), expected_clock,
+                             where)
             self.assertEqual(
                 third['combined_after'],
-                combined_call(run['worn_mods'],
-                              status_records=[record]), where)
+                combined_call(run['worn_mods'], status_records=[record],
+                              phase=expected_clock[0],
+                              hour=expected_clock[1],
+                              minute=expected_clock[2]), where)
             self.assertEqual(busy_after['totals_after_turn'], {19: 16},
                              where)
             self.assertEqual(
@@ -9736,6 +9746,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         entries = list(inputs[4])
         run['entries'] = entries
         run['worn_mods'] = ui.state.get('saved_worn_mods')
+        run['effect_clock'] = ui.state.get('saved_effect_clock')
         # the spellbook selector is a real control listing the entries
         selectors = [widget for widget in widgets(cast.master)
                      if isinstance(widget, tkinter.Listbox)

@@ -1412,9 +1412,13 @@ class SkirmishUI:
                 kept_sources.append({**source, 'ticked_round': sk['round']})
         self.state['demo_cast_effects'] = kept_records
         self.state['demo_cast_effect_sources'] = kept_sources
-        self.state['demo_cast_effect_totals'] = active_totals(kept_records)
+        clock = self.state.get('saved_effect_clock') or (0.0, 0, 0)
+        phase, hour, minute = clock
+        self.state['demo_cast_effect_totals'] = active_totals(
+            kept_records, phase=phase, hour=hour, minute=minute)
         self.state['combined_effect_totals'] = combined_totals(
-            self.state.get('saved_worn_mods'), kept_records)
+            self.state.get('saved_worn_mods'), kept_records,
+            phase=phase, hour=hour, minute=minute)
 
     def _publish_pools(self, sk):
         """One narrow sync: the saved cast mirror of the skirmish pools.

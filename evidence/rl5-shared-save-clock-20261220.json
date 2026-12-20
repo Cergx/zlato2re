@@ -1,0 +1,19 @@
+{
+  "title": "The combined worn+status total uses the same save clock as the hero card",
+  "date": "2026-12-20",
+  "iteration": "Iteration2766",
+  "cycle": "RE-C606 r1/G4",
+  "base_commit": "a87c7e66f7",
+  "prior": "evidence/rl5-native-walk-and-entry-pins-20261220.json",
+  "reproduction": [
+    "python tests/test_effect_rows.py",
+    "python tests/test_skirmish_viewer_path.py -k per_entry_cast_chain"
+  ],
+  "behavior": {
+    "fact": "RED first at the model level: combined_totals(..., phase=1.0) raised TypeError, and with the default clock the aggregation drops a day-only 0x42 row that the clocked hero card includes (effect_totals gives {19: 0} by default vs {19: 5} at phase 1.0) while a night-only 0x44 row is the reverse. Fix: combined_totals and active_totals accept phase/hour/minute (defaults unchanged) and forward them to the single effect_totals call; read_save_state derives the clock ONCE from load_info_clock + day_night and stores saved_effect_clock; the cast append and the round tick pass the same triple; the combined total stays snapshot-carried and cleared with the ledger. At 1280x720 and 1440x1040 the consumer's combined value equals the direct clocked hero_card.effect_totals(worn, status_records, phase, hour, minute) call, and the observed clock equals the save-derived (day_night, hour, minute). Model pins: day-only row {19: 0} default vs {19: 5} at day, night-only row the reverse, hour-window 10:00-12:00 inside/outside with boundary minutes, and an ungated row identical under every clock. The live 0x450 record stays {19: 16}.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes for the consumer clock, and at the ported model level for the gate pins."
+  },
+  "limits": "PORT_ONLY; no castable entry produces a clock-gated row, so the gated cases are model-level (recorded, not invented in product state); the live expiry and a second live record remain boundaries; value-level sampling; the projection shares resolve_entry_cast.",
+  "state_integrity": {"recorded_at_iteration": 2766},
+  "port_only": true
+}
