@@ -1,4 +1,4 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2733
+# Autonomous RE global plan — 2026-12-20 · Iteration 2736
 
 **RE-C599 closed partial at ten starts.** [Final review](reviews/review-RE-C599.md).
 Right-click selects a Journey speaker without moving. Go reaches Kotar;
@@ -9,12 +9,14 @@ reward and Diary continuity across travel remain unverified together.
 
 ## Current strategy
 
-**RE-C600 r1/G4 — [RL_5 Training turn feedback](AUTONOMOUS_RE_TASK_PLAN.md).**
-Baseline and review baseline 2733, N=6, review by 2739.
-Show what happened, who can act and what to do next, even when a command
-is refused during a shot or NPC response. Check the installed round, turn,
-AP and LIFE against the model and execute the advertised action on return.
-Use the same withdrawn viewer at both sizes. This is PORT_ONLY.
+**RE-C600 r2/G4 — [RL_5 Training turn feedback](AUTONOMOUS_RE_TASK_PLAN.md).**
+Baseline 2733; [r1 review](reviews/review-RE-C600-r1.md) covers 2734–2736.
+Review baseline 2736, N=6, review by 2742. The shot result survives refusal.
+One return and a lethal second response do not show a second normal return.
+Check readable guidance and execute the advertised order after each return.
+Compare actual presentations and both responses, not sampled flags. Join
+Attack with preview on and body click with preview off in the withdrawn
+viewer at both sizes. This is PORT_ONLY.
 
 Keep the accepted action, refusal, recovery and uninterrupted comparison
 together. Do not spend a start per control. Leave last-AP killing shots

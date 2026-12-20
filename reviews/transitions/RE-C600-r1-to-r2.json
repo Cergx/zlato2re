@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C600",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2733,
+  "review_baseline": 2736,
+  "review_budget": 6,
+  "next_iteration": 2737,
+  "review_by_iteration": 2742,
+  "preserved_iterations": [
+    2734,
+    2735,
+    2736
+  ],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2734": "completed",
+    "2735": "completed",
+    "2736": "completed"
+  },
+  "review_path": "reviews/review-RE-C600-r1.md",
+  "review_sha256": "fe50e3ab883bddc29f1dfa3037f01b17c57c13479717c542d9ecc2a22f9e776f",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "pre_revision_path": "reviews/transitions/RE-C600-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "6fac588e260560746c8f1927bb4e4e23f440c373d2215702544b8ca481dc0b7a",
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C600-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "next_cycle": "RE-C600",
+  "disposition_path": "reviews/archive/RE-C600/revision-r1-to-r2.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C600/task-plan-r1.md",
+      "sha256": "54bf8ee4934f0dea7c61b9e770e9880badc798dda18ded6695cf6e1d745d6d0d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C600/iteration-reports-r1-to-r2.md",
+      "sha256": "54eac990a703f88abeda89a4c882fe44d95ff002e6f181e7bc101c9eec071589"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C600/revision-r1-to-r2.json",
+      "sha256": "1366987737fd3c0f4834da4831520e6a17d99a39c98976c07f9705c4da0edee4"
+    }
+  ],
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_alignment": "- Current NEXT: RE-C600 r2/G4 revise_approach pending primary verification and application of reviews/transitions/RE-C600-r1-to-r2.json. Keep Iteration 2736, baseline 2733, starts 2734–2736, review baseline 2736, N=6, review by 2742. One normal return then defeat; sampled equality does not prove exactly-once presentation. After verified revision and valid continuation gates, begin 2737 before work: bind the movement observer, join Attack/preview-on and body LMB/preview-off at both sizes, track actual presentations and both responses, and seek a lawful surviving return. Offline PORT_ONLY, hidden Tk only; C8 parked, night window not extended. No game, DXWnd, visible windows, desktop input/capture, legacy access or push.",
+  "next_plan_sha256": "dc247acada03e3cf220343dee05b7e25f81bc5e5cb13173433cac238f0d80c2d",
+  "global_plan_sha256": "6458936f27b9e81d932012f30a92aa93a38c39f90f0b5b3074bae5a83977fa48",
+  "user_actions_sha256": "d68b68d2d16fc40fcdd2e705d238b0ee93d4a437439f44795b7a437140a4b0ad",
+  "reports_sha256": "31ff630b6d8c01fde24ad6e345cf9e099e9f512214457450c0c273e816c5e791",
+  "disposition_sha256": "1366987737fd3c0f4834da4831520e6a17d99a39c98976c07f9705c4da0edee4"
+}

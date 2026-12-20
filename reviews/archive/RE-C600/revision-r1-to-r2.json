@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C600",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2733,
+  "review_baseline": 2736,
+  "review_budget": 6,
+  "next_iteration": 2737,
+  "review_by_iteration": 2742,
+  "preserved_iterations": [
+    2734,
+    2735,
+    2736
+  ],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2734": "completed",
+    "2735": "completed",
+    "2736": "completed"
+  },
+  "review_path": "reviews/review-RE-C600-r1.md",
+  "review_sha256": "fe50e3ab883bddc29f1dfa3037f01b17c57c13479717c542d9ecc2a22f9e776f",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "pre_revision_path": "reviews/transitions/RE-C600-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "6fac588e260560746c8f1927bb4e4e23f440c373d2215702544b8ca481dc0b7a",
+  "status": "superseded",
+  "superseded_review_baseline": 2733,
+  "superseded_review_budget": 6,
+  "iteration_range": [
+    2734,
+    2736
+  ],
+  "cycle_started_iteration_ids": [
+    2734,
+    2735,
+    2736
+  ],
+  "final_interval_iteration_ids": [
+    2734,
+    2735,
+    2736
+  ],
+  "remaining_ceiling_starts": 7,
+  "canonical_reports": [
+    {
+      "iteration": 2734,
+      "iteration_id": "Iteration2734",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "5a32e39d615d2d0adfbf1cd0e96cc205c1dcff61592b88db3439dee00dfaad7e"
+    },
+    {
+      "iteration": 2735,
+      "iteration_id": "Iteration2735",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "4374a90255198dde5292e8d9540a8cfe47da6df4015c466dd0e185f0da7a7799"
+    },
+    {
+      "iteration": 2736,
+      "iteration_id": "Iteration2736",
+      "cycle_id": "RE-C600",
+      "outcome": "completed",
+      "body_sha256": "7dcbc70ef93cf71ea0d44a9378ce3e047d0823c6d2c9f75c1b51179b0e6af082"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C600/task-plan-r1.md",
+      "sha256": "54bf8ee4934f0dea7c61b9e770e9880badc798dda18ded6695cf6e1d745d6d0d"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C600/iteration-reports-r1-to-r2.md",
+      "sha256": "54eac990a703f88abeda89a4c882fe44d95ff002e6f181e7bc101c9eec071589"
+    }
+  },
+  "outcome": "Partial PORT_ONLY: the shot survives refusals in the installed text. Both sizes show one handback, another shot and defeat. Busy and quiet samples match, but neither a second normal return nor exactly-once presentation follows. Both specified routes still need joined verification. Only r1 is superseded.",
+  "budget_reason": "One joined feedback outcome. Six starts from review baseline 2736 fit within seven remaining under the cycle cap; review earlier on acceptance. No extension of the night session."
+}
