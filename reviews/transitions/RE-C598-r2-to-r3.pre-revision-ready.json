@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C598",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2713,
+  "review_baseline": 2720,
+  "review_budget": 3,
+  "next_iteration": 2721,
+  "review_by_iteration": 2723,
+  "preserved_iterations": [
+    2714,
+    2715,
+    2716,
+    2717,
+    2718,
+    2719,
+    2720
+  ],
+  "counted_iterations": 7,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2714": "completed",
+    "2715": "completed",
+    "2716": "completed",
+    "2717": "completed",
+    "2718": "completed",
+    "2719": "completed",
+    "2720": "completed"
+  },
+  "review_path": "reviews/review-RE-C598-r3.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "daed318a3d5b6bd6e5250cd88cd7cebf05f687d252829bc7e776551f7fe9b997",
+    "AUTONOMOUS_RE_REPORTS.md": "2e5c85600156dc9a3c63744aa2be2210d960dc40c13ed104c34df36c82b3dd74",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "ff7921239453684769bb45899ecc4f3646cd151873a4f061bb59b8d490298cf2",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "39ef14fba595bfbbb105f0a7e41538215c3d810943c9c96e5091f90453b4cf01"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C598/task-plan-r2.md",
+    "reports": "reviews/archive/RE-C598/iteration-reports-r2-to-r3.md"
+  },
+  "helper_decision": "review_pending",
+  "review_trigger": "Interval budget spent: three starts (2718-2720) in RE-C598 r2 closed the saved-inventory surface gaps (both entries share one admission, backpack names, defeat-side reopen, browser replacement visible with no fitted panel in the movement Viewer). The night continues to 09:24:17Z - decide extend/revise/close. Accounting preserved.",
+  "prior_transition": {
+    "id": "RE-C598-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C598-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
+  }
+}

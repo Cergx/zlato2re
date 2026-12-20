@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C598",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2713,
+  "review_baseline": 2720,
+  "review_budget": 3,
+  "next_iteration": 2721,
+  "review_by_iteration": 2723,
+  "preserved_iterations": [
+    2714,
+    2715,
+    2716,
+    2717,
+    2718,
+    2719,
+    2720
+  ],
+  "counted_iterations": 7,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2714": "completed",
+    "2715": "completed",
+    "2716": "completed",
+    "2717": "completed",
+    "2718": "completed",
+    "2719": "completed",
+    "2720": "completed"
+  },
+  "review_path": "reviews/review-RE-C598-r3.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "pre_revision_path": "reviews/transitions/RE-C598-r2-to-r3.pre-revision-ready.json",
+  "pre_revision_sha256": "a3b47de4d74482522eff17378436b0f66a89f72814d297359638d0e64bfdc25c",
+  "status": "superseded",
+  "superseded_review_baseline": 2717,
+  "superseded_review_budget": 3,
+  "iteration_range": [
+    2714,
+    2720
+  ],
+  "final_interval_iteration_range": [
+    2718,
+    2720
+  ],
+  "cycle_started_iteration_ids": [
+    2714,
+    2715,
+    2716,
+    2717,
+    2718,
+    2719,
+    2720
+  ],
+  "final_interval_iteration_ids": [
+    2718,
+    2719,
+    2720
+  ],
+  "remaining_ceiling_starts": 3,
+  "canonical_reports": [
+    {
+      "iteration": 2714,
+      "iteration_id": "Iteration2714",
+      "cycle_id": "RE-C598",
+      "outcome": "completed",
+      "body_sha256": "5577cebb70986642110173bd584985120346dd58368fe38a6512b311b5600a05"
+    },
+    {
+      "iteration": 2715,
+      "iteration_id": "Iteration2715",
+      "cycle_id": "RE-C598",
+      "outcome": "completed",
+      "body_sha256": "579752c56e035402e90dcd6ea231d533801d68acc62e0e222ce9ac58338a5d8a"
+    },
+    {
+      "iteration": 2716,
+      "iteration_id": "Iteration2716",
+      "cycle_id": "RE-C598",
+      "outcome": "completed",
+      "body_sha256": "78fdc45f08ba27e450eb32644d3087c009847ddbf81e55f583cf77a25c28bea3"
+    },
+    {
+      "iteration": 2717,
+      "iteration_id": "Iteration2717",
+      "cycle_id": "RE-C598",
+      "outcome": "completed",
+      "body_sha256": "7b3f0e45d0063a244338194e94b2b2fea9aabc3fc87a04d0e7d0ffcf8a127bba"
+    },
+    {
+      "iteration": 2718,
+      "iteration_id": "Iteration2718",
+      "cycle_id": "RE-C598",
+      "outcome": "completed",
+      "body_sha256": "1c5b6c09be291a78d969ae897a6802e6a2156e35585eaf5bbb8ab5800c38d2fa"
+    },
+    {
+      "iteration": 2719,
+      "iteration_id": "Iteration2719",
+      "cycle_id": "RE-C598",
+      "outcome": "completed",
+      "body_sha256": "434822ebd8cab9f4422ba4926733ddb134459c8d98137ced768642b8938ba194"
+    },
+    {
+      "iteration": 2720,
+      "iteration_id": "Iteration2720",
+      "cycle_id": "RE-C598",
+      "outcome": "completed",
+      "body_sha256": "b28c3cc7f40168e23c62fea2a76a3fd00b68f0e37f2c380c7bc25ce8e369891f"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C598/task-plan-r2.md",
+      "sha256": "daed318a3d5b6bd6e5250cd88cd7cebf05f687d252829bc7e776551f7fe9b997"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C598/iteration-reports-r2-to-r3.md",
+      "sha256": "2e5c85600156dc9a3c63744aa2be2210d960dc40c13ed104c34df36c82b3dd74"
+    }
+  },
+  "outcome": "Both RL_5 entries guard Training; backpack labels, defeat reopen and a slot2 preview via the secondary button are supported. Selected detail, exact HUD rows through replacement and the full inspect–victory–inspect–play route remain unaccepted. Keep the cycle open."
+}

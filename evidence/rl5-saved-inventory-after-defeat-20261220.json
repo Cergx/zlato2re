@@ -1,0 +1,18 @@
+{
+  "title": "After the defeat restore the map HUD reopens the saved inventory",
+  "date": "2026-12-20",
+  "iteration": "Iteration2719",
+  "cycle": "RE-C598 r2/G3",
+  "base_commit": "6fe9f2c3f5",
+  "prior": "evidence/rl5-saved-inventory-after-victory-20261220.json, evidence/rl5-victory-defeat-continuity-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_hero_death_holds_the_cast"
+  ],
+  "behavior": {
+    "fact": "At 1280x720 and 1440x1040, with Training OFF after the single automatic defeat restore, the map HUD Object 1 hit opens exactly one withdrawn saved owner-item Toplevel on the restored state and it closes cleanly; the fresh battle order afterwards still completes. A first attempt opened it while Training was on and was correctly refused - the test now inspects before the fresh ON.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer."
+  },
+  "limits": "PORT_ONLY snapshot; test-only change, no product code.",
+  "state_integrity": {"recorded_at_iteration": 2719},
+  "port_only": true
+}

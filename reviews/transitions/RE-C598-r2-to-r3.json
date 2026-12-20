@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C598",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2713,
+  "review_baseline": 2720,
+  "review_budget": 3,
+  "next_iteration": 2721,
+  "review_by_iteration": 2723,
+  "preserved_iterations": [
+    2714,
+    2715,
+    2716,
+    2717,
+    2718,
+    2719,
+    2720
+  ],
+  "counted_iterations": 7,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2714": "completed",
+    "2715": "completed",
+    "2716": "completed",
+    "2717": "completed",
+    "2718": "completed",
+    "2719": "completed",
+    "2720": "completed"
+  },
+  "review_path": "reviews/review-RE-C598-r3.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "pre_revision_path": "reviews/transitions/RE-C598-r2-to-r3.pre-revision-ready.json",
+  "pre_revision_sha256": "a3b47de4d74482522eff17378436b0f66a89f72814d297359638d0e64bfdc25c",
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C598-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "next_cycle": "RE-C598",
+  "disposition_path": "reviews/archive/RE-C598/revision-r2-to-r3.json",
+  "next_plan_sha256": "6d605983c623ea915ee04d4fc75db8e8509fa24168ba82887847dffff62b1f98",
+  "reports_sha256": "aceb414a6ae120bc6a1a530400617e973d5f960cf51e1e5cca664bd9c1694120",
+  "global_plan_sha256": "204ca51c8967047532704d2f1fd5a2063716febc3d8091e736ea04923c256712",
+  "user_actions_sha256": "39ef14fba595bfbbb105f0a7e41538215c3d810943c9c96e5091f90453b4cf01",
+  "review_sha256": "69958c66074fb3fa5e03fdbed94f34938e8be96b1da2cb761e38b03f95d65d99",
+  "disposition_sha256": "63b68bd8735a4babaae626cd063df92b115ec4e097ed9324c4f268d36cc2e45c",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C598/task-plan-r2.md",
+      "sha256": "daed318a3d5b6bd6e5250cd88cd7cebf05f687d252829bc7e776551f7fe9b997"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C598/iteration-reports-r2-to-r3.md",
+      "sha256": "2e5c85600156dc9a3c63744aa2be2210d960dc40c13ed104c34df36c82b3dd74"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C598/revision-r2-to-r3.json",
+      "sha256": "63b68bd8735a4babaae626cd063df92b115ec4e097ed9324c4f268d36cc2e45c"
+    }
+  ],
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_alignment": "- Current NEXT: RE-C598 r3/G3, offline PORT_ONLY RL_5 saved inventory (reviews/review-RE-C598-r3.md). Baseline 2713, review baseline 2720, seven starts retained, N=3, close by 2723. After verified revision and live gates begin 2721: bind selected packaged detail to the installed save, section and row; verify exact HUD content through browser replacement and victory to a fresh order at both sizes in withdrawn Tk. Keep L1_3 separate. Read runs/night-autonomy-20261220/session.json each continuation; fixed 2026-12-20 00:24:17Z-09:24:17Z including closeout, never extend. No game, DXWnd, visible windows, desktop input/capture, legacy access or push."
+}
