@@ -1,0 +1,18 @@
+{
+  "title": "The surviving-hero second handback is reached without state seeding",
+  "date": "2026-12-20",
+  "iteration": "Iteration2739",
+  "cycle": "RE-C600 r2/G4",
+  "base_commit": "69b88f9a6c",
+  "prior": "evidence/rl5-exactly-once-presentation-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k turn_feedback"
+  ],
+  "behavior": {
+    "fact": "Before the second NPC response the hero steps away with an ordinary ground order (the first reachable cell of (55,95), (90,70), (55,70); AP is recorded before and after). The NPC turn then ends without a lethal hit: control returns in round 3 to the hero, the model line says turn=hero with 'control returned' in the report, and the next ground order is accepted and actually executed - the hero's cell after the walk differs from the cell at the return. The busy/quiet, button/LMB variants still match on the final model, NPC events and transition counts.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both sizes (button route) and 1280x720 (left click)."
+  },
+  "limits": "PORT_ONLY; the retreat cell is chosen by trial from a fixed list, not by any native rule. The defeat branch of the second response is no longer reached by this run (it stays covered by the existing death tests). No player-visible defect was observed or fixed here.",
+  "state_integrity": {"recorded_at_iteration": 2739},
+  "port_only": true
+}

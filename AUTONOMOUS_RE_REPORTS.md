@@ -58,3 +58,14 @@
 - Limit recorded: the journal samples after each update, so a frame re-shown between two samples of the same value is not separable; the criterion is value-level exactly-once. The surviving-hero second handback is still not exercised.
 - tests/test_skirmish_viewer_path.py -k turn_feedback 1 OK (91 s). Test-only; evidence/rl5-exactly-once-presentation-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2739, "iteration_id": "Iteration2739", "cycle_id": "RE-C600", "started_utc": "2026-12-20T11:45:37.929102+00:00"} -->
+
+<!-- re-report {"iteration": 2739, "iteration_id": "Iteration2739", "cycle_id": "RE-C600", "outcome": "completed", "body_sha256": "43e82b26efe13e969ac10ccd86e8c8afc33aa6b75c55a6afcff01758b51f79d5"} -->
+## Iteration2739 (RE-C600 r2/G4): the second handback with a surviving hero
+
+- Before the second NPC response the hero steps away with an ordinary ground order (first reachable of (55,95), (90,70), (55,70); AP recorded before/after). The NPC turn ends without a lethal hit, control returns in round 3 (turn=hero, 'control returned'), and the next ground order is accepted and executed - the post-walk cell differs from the return cell.
+- The busy/quiet and button/LMB variants still match on the final model, NPC events and transition counts. No state seeding was used.
+- Limit: the retreat cell is chosen by trial from a fixed list, not by a native rule; the defeat branch is no longer reached here (covered by the existing death tests). No product defect found or fixed.
+- tests/test_skirmish_viewer_path.py -k turn_feedback 1 OK (115 s). evidence/rl5-second-handback-surviving-hero-20261220.json.
+<!-- /re-report -->

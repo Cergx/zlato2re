@@ -9203,7 +9203,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             # the next named order there is accepted and executed
             order = rows['next-order']
             self.assertTrue(order['accepted'], where)
-            self.assertNotEqual(order['cell'], second['cell'], where)
+            # the cell is read after the walk completed, not at the click
+            self.assertNotEqual(run['order_cell'], second['cell'], where)
         else:
             # the second response was lethal: the held result names the
             # down side, exactly one automatic restore follows and a fresh
@@ -9335,6 +9336,20 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             capture('next-shot')
             self.assertTrue(pump(
                 lambda: ui.state.get('hero_attack') is None, 60))
+        # step away before the response, so the NPC's turn can end without a
+        # lethal hit and the ordinary second handback is reachable without
+        # any state seeding
+        retreat = None
+        for cell in ((55, 95), (90, 70), (55, 70)):
+            before_ap = mv.combat.ap if mv.combat else None
+            ctx['click'](ground, *point(cell))
+            if ui.state.get('walk_command') is not None:
+                pump(lambda: ui.state.get('walk_command') is None, 60)
+                retreat = {'cell': list(cell), 'ap_before': before_ap,
+                           'ap_after': mv.combat.ap if mv.combat else None,
+                           'cell_after': list(mv.current_cell)}
+                break
+        run['retreat'] = retreat
         end.invoke()
         root.update()
         self.assertTrue(pump(lambda: ui.state.get('npc_turn') is not None,
