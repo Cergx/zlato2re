@@ -1,93 +1,92 @@
-<!-- re-plan {"cycle_id":"RE-C598","revision":2,"status":"active","type":"offline PORT_ONLY saved inventory integration","global_milestone":"G3","baseline_iteration":2713,"review_baseline":2717,"N":3,"latest_review":"reviews/review-RE-C598-r2.md","cycle_hard_max":10,"next_iteration":2718,"review_by_iteration":2720,"operator_loop_command_required":true,"night_window_hours":9,"started_utc":"2026-12-20T00:24:17Z","deadline_utc":"2026-12-20T09:24:17Z","session_path":"runs/night-autonomy-20261220/session.json","authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
-# RE-C598 r2/G3 — Inspect the saved RL_5 loadout and return to play
+<!-- re-plan {"cycle_id":"RE-C598","revision":3,"status":"active","type":"offline PORT_ONLY saved inventory integration","global_milestone":"G3","baseline_iteration":2713,"review_baseline":2720,"N":3,"latest_review":"reviews/review-RE-C598-r3.md","cycle_hard_max":10,"next_iteration":2721,"review_by_iteration":2723,"operator_loop_command_required":true,"night_window_hours":9,"started_utc":"2026-12-20T00:24:17Z","deadline_utc":"2026-12-20T09:24:17Z","session_path":"runs/night-autonomy-20261220/session.json","authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
+# RE-C598 r3/G3 — Inspect a saved RL_5 item and return to play
 
-[Interval review](reviews/review-RE-C598-r2.md) · [r1 contract](reviews/archive/RE-C598/task-plan-r1.md)
+[Interval review](reviews/review-RE-C598-r3.md) · [r2 contract](reviews/archive/RE-C598/task-plan-r2.md) · [r1 contract](reviews/archive/RE-C598/task-plan-r1.md)
 
-The HUD opens the saved list. Finish the same interaction: pick a worn or
-backpack row, read what it is and how many were saved, close it and play.
-After a wallet replacement or a finished battle the view must identify the
-right snapshot and never show a previous selection as current. READ_ONLY,
-not the live hero, training ammo, equipment changes or native panel parity.
+Finish the same read-only interaction: click the map inventory control,
+select a worn or backpack record, read its packaged detail and close it.
+After a wallet switch or a natural training victory, inspection must show
+the installed save, not the old selection. Preserve r1/r2 acceptance.
+This is a PORT_ONLY saved snapshot, never live ammo, equipment editing,
+native tooltip parity, a wear-profile choice or general save restoration.
 
-## Dependent work and reuse
+## Dependent work and consumer acceptance
 
-1. Start with `--play rl_5 --save-file` and `RL5_SAVE`/`RL5_SHA` (`a52e…`)
-   in `tests/test_skirmish_viewer_path.py`. Trace both Object 1 and the
-   secondary saved-records button in `replay/input_play.py`. Exercise the
-   button during Training before fixing any bypass. Share RL_5 admission at
-   use: settled, no movement/turn or pending walk, Training OFF including
-   holds, no conflicting preview/window, valid installed snapshot. Keep
-   Object 1 source revalidation specific to the hit, consume refusals before
-   attack/ground, explain unavailability and retain one reusable window.
-   Retire or prevent invalidating actions. Preserve L1_3 live ownership,
-   Journal and the other Viewer modes; don't require GPanel for a separate
-   records button.
-2. In `open_saved_owner_items`, bind selection to the installed save
-   (`saved_wallet_slot`, `saved_save_sha256`), section and actual record,
-   not a display string or first matching UID. `load_hero_inventory` returns
-   `saved_wallet.items` and `saved_worn` via `read_save_state`. Show the
-   file and a distinguishing digest prefix, READ_ONLY warning, section,
-   kind, reference, amount and packaged name/description for a selected
-   record. Keep the existing labels, icons and scroll access. Reuse
-   `item_catalog.packaged_item_name` and `packaged_item_description` on
-   demand with the actual SDB input. Missing, ambiguous or unreadable text
-   leaves the raw record and an explicit unavailable result, never the
-   previous text. No guessed slot, fabricated owner, use/equip or broadening
-   `resolve_item_inspection_detail`. Clear stale selection on invalidation.
-3. Follow `open_save_browser` → `load_selected_wallet` → close/install →
-   generic inventory preview → hide → HUD. Reuse `_wallet_scenario`'s local
-   slot setup and the real Treeview selection and Preview wallet command.
-   Keep failed reads non-destructive, retire the old view on success, and
-   keep clear/no-wallet and stale-scene refusals. Do not enable area load
-   in RL_5 or widen Training admission. Join the original HUD inspection to
-   the existing victory route, not another isolated post-restore opener.
+1. **Ship selection with its HUD proof first.** Trace `--play rl_5
+   --save-file` with `RL5_SAVE`/`RL5_SHA` (`a52e…`) through `read_save_state`
+   to `open_saved_owner_items` in `replay/input_play.py`. Bind the actual
+   record in `saved_worn` or `saved_wallet.items` by section and ordinal
+   within `saved_wallet_slot` + `saved_save_sha256`. Display the filename,
+   distinguishing digest prefix, READ_ONLY warning, section, selected row,
+   kind, reference, signed amount and packaged name and description. Keep
+   labels, icons, scrolling, single-window reuse, Close, WM close and fresh
+   reopen. Use the existing SDB input and `item_catalog.packaged_item_name`
+   / `packaged_item_description` semantics. Preserve the batched list lookup;
+   fetch detail on demand. Missing, duplicate, blank or unreadable text must
+   leave the raw row and explicit unavailable fields, never previous text.
+   Show recovery on a subsequent selection. No fabricated owner, body slot,
+   use/equip action or widening of current-owner detail.
 
-## Consumer acceptance — retain r1 and close its gaps
+   Read actual HUD-opened widgets. Compare **ordered rows in both sections**
+   to `load_world` → `load_hero_inventory` on separately read pinned bytes,
+   not Viewer state, counts or strings generated by the renderer. Check names
+   and selected descriptions against unique keys in the packaged tables.
+   Drive real selection across sections and to a late scrolled backpack row;
+   distinguish two occurrences of one reference where present. Verify no
+   editing, stale text or retained selection on invalidation. Test a reached
+   resource fault after a successful detail and restore the exact reader.
+2. **Change the wallet under an open selection.** Extend the 2720 browser
+   route in `tests/test_skirmish_viewer_path.py`, reusing `_wallet_scenario`
+   and project-local `Saves` with read-only Data. Use the actual Treeview
+   and Preview wallet command. A failed selected-slot read preserves the
+   old identity, view and selection; restore that slot and retry. Success
+   retires the old window. Hit Object 1 again, verify slot2's digest, 0/2
+   sections, both records and new detail against `OTHER_SAVE`, then switch
+   back to the trained save and check again. No fitted panel in movement
+   mode. Keep no-wallet/clear and stale-scene refusals; no area-load or
+   Training expansion. Slot2 is a wallet control, not a playable RL_5 claim.
+3. **Prove continuity through play, not a further window count.** Extend
+   `test_victory_restore_and_fresh_battle_at_both_sizes` with the ordinary
+   `--training-mode full` route and `_victory_route`. In one Viewer inspect
+   and close via the HUD view before Training, refuse while active, finish
+   one natural victory, count exactly one automatic restore, reopen via HUD,
+   reselect and compare identity, rows and detail, dismiss by the real Close
+   command and complete a fresh legal order after Training ON. Retain the
+   C597 combat and existing defeat controls; no extra symmetry milestone.
 
-- Use `_hidden_run` at **1280×720 and 1440×1040**. Before any such run
-  withdraw root and **all** Toplevels before first update, including browser
-  and reuse; suppress mapping, focus, raises and modal dialogs in the harness.
-  Verify unmapped state. Drive registered Tcl clicks and widget commands,
-  not handlers. Retain the 2711 missing-hit baseline and r1 controls. Compute
-  the inside pixel from the installed image and source (12,639,63,21), not
-  the predicate. Check adjacent miss, ordinary world input, source read
-  refusal/drift and same-hit recovery, no fallthrough. Fault the consumed
-  read or use a local changed source, not a constant verdict.
-- Read the **HUD-opened widgets**. Compare ordered section records and
-  amounts to a separate decode of the pinned bytes, not just totals or
-  Viewer state. Scroll to a late backpack row, switch between distinct rows
-  and sections and verify the actual selected detail against unique packaged
-  keys. Include a distinguishing same-reference case if present, unavailable
-  text and recovery, disabled editing, single-window reuse, Close, WM close
-  and fresh reopen. Observe no order, attack, debit, owner or file change
-  from inspection, including refusals via either entry while busy.
-- Replace with a different browser slot while a selection exists. Verify
-  installed digest, title, old window retirement and new selection from the
-  reopened HUD. Test unreadable selection and successful retry, then return
-  to the trained save. The two r1 fixtures have equal owner rows: identity
-  proves a switch, not content freshness. Also discriminate stale detail
-  with differing decoded records or a separately labelled synthetic control;
-  never substitute direct state edits for the real browser action.
-- In **one Viewer** with `--training-mode full`, inspect and close via the
-  HUD before Training, refuse while active, finish one natural victory,
-  count one automatic restore, reopen via HUD, compare identity, rows and
-  detail, dismiss via the actual control and complete a fresh legal order
-  after Training ON. Preserve C597 controls. Defeat symmetry is optional.
-  Retain launch, geometry, digest, events, widget readings and state pairs
-  under `runs/`. Use targeted offline HUD, save, item and contained Viewer
-  checks. No full battery or uncontained Tk path.
+## Shared verification and admission
+
+Use `_hidden_run` at **1280×720 and 1440×1040** for each route. Withdraw
+root and every Toplevel before first update; suppress mapping, focus, raises
+and modal dialogs including reuse and error paths. Verify unmapped state and
+no callback errors. Drive registered Tcl events and widget commands, not
+handlers. Compute the hit independently from the displayed PhotoImage and
+source rect (12,639,63,21); retain the 2711 baseline, adjacent miss and real
+world control. Exercise a consumed GPanel read failure or changed control,
+then recover on the same hit. Do not stub the whole source verdict.
+
+Keep both entries guarded at use: settled scene, valid installed wallet,
+no motion, turn, pending walk, Training including holds or conflicting UI.
+Explain refusals, retire or prevent invalidating actions. Only Object 1
+requires source revalidation. Consume refused hits before ground/attack.
+Check no order, attack, debit, owner mutation or file write from inspection
+or refusals. Preserve L1_3 live inventory, Journal and other Viewer modes.
+Retain launch, hashes, geometry, events, widget readings and before/after
+state under `runs/`. Use targeted offline HUD, save, item and contained
+Viewer checks only, no full battery or uncontained Tk path.
 
 ## Budget and boundaries
 
-Baseline **2713**; preserve all four completed starts **2714–2717** and
-reports. Review baseline **2717**, **N=3** (2718–2720), not a quota. Hard
-maximum ten including failures and interruptions. After verified revision,
-STATE alignment and live gates, begin before substantive work. Verify,
-retain evidence, clean up, align STATE/NEXT, finish and commit locally per
-milestone. Combine dependent work; repair harness issues and pivot locally.
-Review at N or early only for acceptance, material invalidation, necessary
-protected change or repeated equivalent failures without useful alternatives.
-Respect STOP, pause, ownership, pending gates and immediate safety stops.
+Baseline **2713**; retain all seven starts and reports **2714–2720**.
+Review baseline **2720**, **N=3** (2721–2723), not a quota. This reaches
+**ten** counting failures and interruptions: close honestly at the ceiling,
+no extension. After verified revision, STATE alignment and live gates, begin
+before substantive work. Combine dependent work, repair local harness issues
+and pivot within scope. Verify, retain evidence, clean up, align STATE/NEXT,
+finish and commit locally per milestone. Review at N or early only for
+acceptance, material invalidation, necessary protected change or repeated
+equivalent failures without useful alternatives. Respect STOP, pause,
+ownership, pending gates and immediate safety stops.
 
 Read [session.json](runs/night-autonomy-20261220/session.json) every
 continuation. Fixed **2026-12-20 00:24:17Z–09:24:17Z** includes reviews,
