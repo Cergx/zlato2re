@@ -197,6 +197,10 @@ class SkirmishUI:
         """
         self._cancel_walk()
         self._cancel_npc_turn()
+        # The shot's presentation (and any pending handover it carries)
+        # belongs to the session that ends here: a late tick must not
+        # finish it in a later training.
+        self.state['hero_attack'] = None
         snapshot = self.state.pop(_SNAPSHOT_KEY, None)
         self.state['skirmish_training'] = False
         self.state.pop('move_preview_cache', None)

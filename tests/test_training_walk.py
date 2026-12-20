@@ -1789,6 +1789,23 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual(turn['events'], ref_journal)
         self.assertEqual(self._final_model(ui), self._final_model(ref_ui))
 
+    def test_off_mid_shot_leaves_no_stale_handover_in_a_new_session(self):
+        # OFF during the shot's presentation (the handover is pending) and
+        # ON again: a late tick of the old record must not start a turn in
+        # the new session.
+        ui, sk = self._twelve_ap_route()
+        ui._attack()
+        record = ui.state.get('hero_attack')
+        self.assertIsNotNone(record)
+        self.assertIn('handover', record)
+        ui.toggle_training()          # OFF mid-presentation
+        self.assertFalse(ui.training())
+        ui.toggle_training()          # ON again: a new session
+        self.assertTrue(ui.training())
+        ui.hero_attack_tick(record['started'] + 5000)
+        self.assertIsNone(ui.state.get('npc_turn'))
+        self.assertIsNone(ui.state.get('hero_attack'))
+
     def test_last_ap_shot_without_the_flag_keeps_the_synchronous_path(self):
         from unittest import mock
         ui, sk = self._twelve_ap_route(stepped=False)

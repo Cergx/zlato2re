@@ -1,0 +1,25 @@
+{
+  "title": "A shot presentation's deferred handover is bound to its training session",
+  "date": "2026-12-20",
+  "iteration": "Iteration2706",
+  "cycle": "RE-C597 r2/G6",
+  "base_commit": "443402fe6f",
+  "prior": "evidence/rl5-last-ap-shot-handover-20261220.json (the deferred handover)",
+  "reproduction": [
+    "python tests/test_training_walk.py TrainingWalkTest.test_off_mid_shot_leaves_no_stale_handover_in_a_new_session"
+  ],
+  "defect": {
+    "fact": "The hero_attack record carrying the pending handover survived Training OFF: _end_training restored the snapshot but kept the record, so after an ON again a late hero_attack_tick of the OLD record started an npc turn in the NEW session (RED observed: state['npc_turn'] became the old run).",
+    "confidence": "PROVEN by the red regression before the fix."
+  },
+  "fix": {
+    "fact": "_end_training clears state['hero_attack'] (like discard already did): the presentation and its handover belong to the session that ends. The existing victory and stale-tick tests pass unchanged.",
+    "consumer": "the hidden and unit training viewer flows"
+  },
+  "verification": {
+    "tests": ["test_training_walk 90 OK", "test_skirmish_ui 18 OK"],
+    "victory_path": "unchanged existing coverage: test_the_killing_shot_is_shown_before_the_restore, test_victory_off_discard_and_stale_ticks, test_training_victory_through_the_hidden_viewer"
+  },
+  "port_only": true,
+  "native_status": "not observed in this session; no native rule claimed"
+}
