@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C608","revision":1,"review_baseline":2771,"N":6} -->
+<!-- re-reports {"cycle_id":"RE-C608","revision":2,"review_baseline":2773,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -22,4 +22,16 @@
 - Harness facts established while doing it: a withdrawn Toplevel receives no Configure, so its Text stays 1x1 and only the first line resolves - the test now forces the window geometry and re-applies the pack options before clicking, and targets the record tag's range start (backpack lines begin with an embedded icon that occupies one index unit).
 - Boundary recorded: the transfer handler's Training-on and moving branches are unreachable through the registered controls - starting Training retires the open view, and an open saved view blocks ground commands; the open path's admission covers those refusals.
 - transfer_persists 1 OK (23 s). evidence/rl5-saved-item-roundtrip-20261220.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2774, "iteration_id": "Iteration2774", "cycle_id": "RE-C608", "started_utc": "2026-12-20T21:09:23.959904+00:00"} -->
+
+<!-- re-report {"iteration": 2774, "iteration_id": "Iteration2774", "cycle_id": "RE-C608", "outcome": "completed", "body_sha256": "7bd0a9e0b38364d19a0c60272939bfcc4ce80d43fcc345b7fd7df4124d25b3e8"} -->
+## Iteration2774 (RE-C608 r2/G3): the refused transfer is reported, the round-trip order exact
+
+- Start recorded LATE after the work (counted normally); sixth late start in the session - begin-before-work is the session's own repeated defect.
+- The naturally rejected backpack record (reference 46) is selected and its action invoked: the view reports `Transfer refused: both paired cells are occupied`, the working copy's sha256 is unchanged, the view text is unchanged and no window is rebuilt.
+- Real defect found and fixed on the way: the handler caught only `save_reader.SavError` while `save_editor` raises `replay.save_reader.SavError` (the same file loaded as two module instances), so the refusal escaped as a Tk callback error. It now catches both.
+- The round trip's per-group order is asserted exactly: the worn sequence equals the original minus the moved record with it appended at the end, and the backpack sequence equals the original; the multiset check stays.
+- transfer_persists 1 OK (24 s). evidence/rl5-saved-item-refusal-and-order-20261220.json.
 <!-- /re-report -->

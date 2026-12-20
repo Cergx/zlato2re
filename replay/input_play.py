@@ -3540,8 +3540,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 return
             from pathlib import Path as _Path
             from save_editor import NativeSave
-            from save_reader import (SavError, load_hero_inventory,
-                                     load_world)
+            from save_reader import SavError as SaveError
+            from save_reader import load_hero_inventory, load_world
+            # replay.save_reader and save_reader can be two module
+            # instances; the editor raises the replay one
+            from replay.save_reader import SavError as ReplaySaveError
             source = _Path(path)
             data = source.read_bytes()
             section, ordinal, item = (chosen['section'], chosen['index'],
@@ -3572,9 +3575,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         and reference in [row.item_reference
                                           for row in worn2])
                 if not expected:
-                    raise SavError(
+                    raise SaveError(
                         'reread split does not match the transfer')
-            except SavError as exc:
+            except (SaveError, ReplaySaveError) as exc:
                 detail_label.configure(text='Transfer refused: %s' % exc)
                 return
             temp = source.with_name(source.name + '.tmp')

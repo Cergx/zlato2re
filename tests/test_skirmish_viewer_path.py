@@ -9182,6 +9182,37 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 transfer.invoke()
                 root.update()
                 data['windows_after_back'] = len(created)
+                # a record the measured transfer rejects: the view reports
+                # the named refusal and writes nothing
+                settle(created[-1])
+                text, transfer = parts(created[-1])
+                lines_now = text.get('1.0', 'end').splitlines()
+                refuse_row = next(
+                    number + 1 for number, line in enumerate(lines_now)
+                    if 'reference=46' in line)
+                pre_text = text.get('1.0', 'end')
+                pre_sha = hashlib.sha256(
+                    Path(working_copy).read_bytes()).hexdigest()
+                windows_before_refusal = len(created)
+                click_line(text, refuse_row)
+                data['refuse_action'] = str(transfer.cget('text'))
+                transfer.invoke()
+                root.update()
+                labels_refusal = []
+                stack = list(created[-1].winfo_children())
+                while stack:
+                    w = stack.pop()
+                    stack.extend(w.winfo_children())
+                    if isinstance(w, tkinter.Label):
+                        labels_refusal.append(str(w.cget('text'))[:160])
+                data['refusal'] = {
+                    'sha_before': pre_sha,
+                    'sha_after': hashlib.sha256(
+                        Path(working_copy).read_bytes()).hexdigest(),
+                    'windows_before': windows_before_refusal,
+                    'windows_after': len(created),
+                    'text_equal': pre_text == text.get('1.0', 'end'),
+                    'labels': labels_refusal}
                 labels_after_back = []
                 stack = list(created[-1].winfo_children())
                 while stack:
@@ -9254,6 +9285,33 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     self.assertIn('Move this record to the worn group',
                                   data['back_text'])
                     self.assertGreaterEqual(data['windows_after_back'], 3)
+                    # the refused record changed nothing and no view rebuilt
+                    refusal = data['refusal']
+                    self.assertEqual(refusal['sha_after'],
+                                     refusal['sha_before'])
+                    self.assertEqual(refusal['windows_after'],
+                                     refusal['windows_before'])
+                    self.assertTrue(refusal['text_equal'])
+                    self.assertTrue(any(
+                        label.startswith('Transfer refused:')
+                        for label in refusal['labels']), refusal['labels'])
+                    # the round trip's per-group order is exact: the worn
+                    # sequence loses the record and gets it back at the end,
+                    # the backpack sequence is unchanged
+                    original_worn = [(row.item_reference, row.amount)
+                                     for row in parsed['saved_worn']]
+                    original_bag = [(row.item_reference, row.amount)
+                                    for row in parsed['saved_wallet'].items]
+                    final_worn = [(row.item_reference, row.amount)
+                                  for row in final['saved_worn']]
+                    final_bag = [(row.item_reference, row.amount)
+                                 for row in final['saved_wallet'].items]
+                    moved = original_worn[accepted_index]
+                    self.assertEqual(
+                        final_worn,
+                        original_worn[:accepted_index]
+                        + original_worn[accepted_index + 1:] + [moved])
+                    self.assertEqual(final_bag, original_bag)
                 data = {}
                 self._hidden_run(width, height,
                                  lambda ctx: drive(ctx, RL5_SAVE, data))

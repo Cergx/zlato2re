@@ -1,0 +1,18 @@
+{
+  "title": "A refused saved owner-item transfer is reported through the view and the round trip's per-group order is exact",
+  "date": "2026-12-20",
+  "iteration": "Iteration2774",
+  "cycle": "RE-C608 r2/G3",
+  "base_commit": "788211eb7d",
+  "prior": "evidence/rl5-saved-item-roundtrip-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k transfer_persists"
+  ],
+  "behavior": {
+    "fact": "The refused transfer is now observed through the registered controls: backpack record reference 46 is naturally rejected by the measured transfer ('both paired cells are occupied'); after selecting its line and invoking the action the view reports 'Transfer refused: both paired cells are occupied', the working copy's sha256 is unchanged, the view text is unchanged and no window is rebuilt. A real defect was found and fixed on the way: the handler caught only save_reader.SavError while save_editor raises replay.save_reader.SavError (two module instances of the same file), so the refusal escaped as a Tk callback error; it now catches both. The round trip's per-group order is also asserted exactly: the worn sequence equals the original minus the moved record with it appended at the end, and the backpack sequence equals the original.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY value-level hidden Tk; one admitted save fixture; no native reload comparison; the Training-on/moving and no-working-copy branches stay unreachable through the registered controls (recorded).",
+  "state_integrity": {"recorded_at_iteration": 2774},
+  "port_only": true
+}
