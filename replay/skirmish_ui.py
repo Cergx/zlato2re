@@ -30,9 +30,12 @@ def _capture_training_snapshot(state, movement):
     snap = {'saved_cast': state.get('saved_cast'),
             'skirmish': state.get('skirmish'),
             'cast_index': state.get('cast_index'),
-            # the applied-effect ledger is written copy-on-write, so a
-            # captured reference never mutates under the snapshot
-            'demo_cast_effects': state.get('demo_cast_effects')}
+            # the native-shape effect records and their provenance are
+            # written copy-on-write, so a captured reference never
+            # mutates under the snapshot
+            'demo_cast_effects': state.get('demo_cast_effects'),
+            'demo_cast_effect_sources':
+                state.get('demo_cast_effect_sources')}
     if movement is not None:
         world = movement.route_world
         snap['movement'] = {name: getattr(movement, name)
@@ -53,6 +56,8 @@ def _restore_training_snapshot(state, movement, snap):
     state['skirmish'] = snap['skirmish']
     state['cast_index'] = snap['cast_index']
     state['demo_cast_effects'] = snap.get('demo_cast_effects')
+    state['demo_cast_effect_sources'] = snap.get(
+        'demo_cast_effect_sources')
     if movement is None or 'movement' not in snap:
         return
     world = movement.route_world
@@ -289,6 +294,7 @@ class SkirmishUI:
         else:
             self.state['skirmish'] = None
             self.state.pop('demo_cast_effects', None)
+            self.state.pop('demo_cast_effect_sources', None)
         self._show(reason)
         self.state.pop('skirmish_last_shot', None)
         self._refresh()
@@ -307,6 +313,7 @@ class SkirmishUI:
         self.state.pop('move_preview_cache', None)
         self.state['skirmish'] = None
         self.state.pop('demo_cast_effects', None)
+        self.state.pop('demo_cast_effect_sources', None)
         self.state['training_wear_detail'] = None
         self._button('Training skirmish: off')
         if reason is not None:
@@ -1365,6 +1372,36 @@ class SkirmishUI:
                                 ev.get('ap_after')))
         return lines
 
+    def _tick_demo_effects(self, sk):
+        """Age the applied cast records by the battle's round clock.
+
+        The port's stated convention is one elapsed minute per combat
+        round; FUN_1405719c (the ported record loop) is the model, not a
+        wall clock. Each record is ticked with its own round delta, so a
+        record appended later never ages for earlier rounds, and the
+        provenance table stays aligned by rebuilding both lists in order.
+        """
+        from effect_rows import tick_timed_durations
+        records = list(self.state.get('demo_cast_effects') or [])
+        if not records or sk is None:
+            return
+        sources = list(self.state.get('demo_cast_effect_sources') or [])
+        kept_records = []
+        kept_sources = []
+        for index, record in enumerate(records):
+            source = (sources[index] if index < len(sources)
+                      else {'entry': None, 'source': 'unknown',
+                            'ticked_round': sk['round']})
+            last = source.get('ticked_round')
+            elapsed = 0 if last is None else sk['round'] - last
+            ticked = (tick_timed_durations([record], elapsed)
+                      if elapsed > 0 else [record])
+            if ticked:
+                kept_records.append(ticked[0])
+                kept_sources.append({**source, 'ticked_round': sk['round']})
+        self.state['demo_cast_effects'] = kept_records
+        self.state['demo_cast_effect_sources'] = kept_sources
+
     def _publish_pools(self, sk):
         """One narrow sync: the saved cast mirror of the skirmish pools.
 
@@ -1414,6 +1451,7 @@ class SkirmishUI:
                 except Exception:
                     raise
         self._publish_pools(sk)
+        self._tick_demo_effects(sk)
         if self.label is None:
             return
         report = self.report(events)

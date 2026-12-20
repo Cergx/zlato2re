@@ -1,0 +1,18 @@
+{
+  "title": "The applied cast row is a native five-dword status record that a round-clock tick repacks and expires",
+  "date": "2026-12-20",
+  "iteration": "Iteration2762",
+  "cycle": "RE-C604 r1/G4",
+  "base_commit": "10fefa3866",
+  "prior": "evidence/rl5-cast-effect-ledger-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k per_entry_cast_chain"
+  ],
+  "behavior": {
+    "fact": "The demo consumer now stores the cast effect as the native five-dword status record written through effect_rows.status_append (hard cap STATUS_CAP=50), with the entry provenance in a parallel side table (entry, source, round, ticked_round) - no bespoke dict ledger. SkirmishUI.finish ages the records by the battle's round clock through effect_rows.tick_timed_durations, using the port's stated convention of one elapsed minute per combat round (the native model, not a wall clock); each record is ticked with its own round delta. At 1280x720 and 1440x1040 elem_brick_wall stores (19, 16, 1104, 0x200, -1) with its provenance; after one NPC turn (round 2) the same record is (19, 16, 1104, 0x100, -1) - the whole field3 repacked by the 0x10 branch - and the provenance survives. On the ported model with the real record, elapsed 1 keeps the repacked 0x100 and elapsed 2 removes it. The live second round is not observed: that response downs the hero and Training restores the snapshot first (recorded boundary). Training off still restores None and re-entering starts empty. No ported reader calls modifier_value/ctx_effect_records for this record, so the HACKING resistance value and its reversion are not observable - recorded, not invented.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes for the stored record and the first repack; the expiry boundary is proven on the ported model with the real record."
+  },
+  "limits": "PORT_ONLY; per-record ticking is a wrapper around the native list loop (isolates its index dance, documented); the live expiry past the lethal response is a boundary, not observed; no stat reader consumes the record; the elapsed convention is the port's, not native wall-clock timing.",
+  "state_integrity": {"recorded_at_iteration": 2762},
+  "port_only": true
+}

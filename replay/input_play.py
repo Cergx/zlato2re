@@ -3064,6 +3064,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['saved_wallet_slot'] = slot.file_name
             state['cast_index'] = 0
             state.pop('demo_cast_effects', None)
+            state.pop('demo_cast_effect_sources', None)
             sync_cast_selector()
             if (state.get('skirmish_training')
                     or state.get('skirmish_training_snapshot')):
@@ -4744,23 +4745,23 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['saved_cast'] = (
                 (result['target_life'], result['caster_ep'],
                  result['caster_ap']),) + tuple(cast_inputs[1:])
-            # the declared effect row reaches the consumer as a ledger
-            # record; copy-on-write keeps a Training snapshot's captured
-            # reference immutable
+            # the declared effect row enters the native record model as a
+            # five-dword status record; the entry provenance rides in a
+            # parallel side table, never inside the native shape
             row = result.get('effect_row')
             if row is not None:
-                effect = {'entry': tech, 'idspec': row[0],
-                          'amount': row[1], 'flags': row[2],
-                          'packed_time': row[3], 'source': 'demo-cast'}
-                side = result.get('side_row')
-                if side is not None:
-                    effect['side'] = {'idspec': side[0],
-                                      'amount': side[1],
-                                      'flags': side[2],
-                                      'packed_time': side[3]}
-                state['demo_cast_effects'] = (
-                    list(state.get('demo_cast_effects') or [])
-                    + [effect])
+                from effect_rows import STATUS_CAP, status_append
+                records = list(state.get('demo_cast_effects') or [])
+                appended = status_append(records, STATUS_CAP, (*row, -1))
+                if len(appended) > len(records):
+                    state['demo_cast_effects'] = appended
+                    round_now = (state['skirmish']['round']
+                                 if state.get('skirmish') else None)
+                    state['demo_cast_effect_sources'] = (
+                        list(state.get('demo_cast_effect_sources') or [])
+                        + [{'entry': tech, 'source': 'demo-cast',
+                            'round': round_now,
+                            'ticked_round': round_now}])
             if sk is not None:
                 st['pools']['hero'] = [result['caster_ep'],
                                        result['caster_ap']]

@@ -9632,17 +9632,20 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             applied = third['effects_after'] or []
             self.assertEqual(len(applied), 1, (where, applied))
             record = applied[0]
+            # the native five-dword shape, never a bespoke dict
+            self.assertEqual(len(record), 5, where)
             declared = next(
                 special for special in
                 declared_entries[third['entry']]['specials']
-                if special['idspec_id'] == record['idspec'])
-            self.assertEqual(record['entry'], third['entry'], where)
-            self.assertEqual(record['idspec'], declared['idspec_id'], where)
-            self.assertEqual(record['flags'], declared['flags'] | 0x400,
-                             where)
-            self.assertGreater(record['amount'], 0, where)
-            self.assertGreater(record['packed_time'], 0, where)
-            self.assertEqual(record['source'], 'demo-cast', where)
+                if special['idspec_id'] == record[0])
+            self.assertEqual(record[0], declared['idspec_id'], where)
+            self.assertEqual(record[2], declared['flags'] | 0x400, where)
+            self.assertGreater(record[1], 0, where)
+            self.assertEqual(record[3], 0x200, where)
+            self.assertEqual(record[4], -1, where)
+            source = (third['effect_sources_after'] or [])[0]
+            self.assertEqual(source['entry'], third['entry'], where)
+            self.assertEqual(source['source'], 'demo-cast', where)
             # the earlier casts declared no appended row
             self.assertIsNone(casts[0]['effects_after'], where)
             self.assertIsNone(casts[1]['effects_after'], where)
@@ -9656,6 +9659,19 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                              busy_after['selection_after'], where)
             self.assertIn('refused', busy_after['label'].lower(), where)
             self.assertTrue(busy_after['npc_completed'], where)
+            # one round later the record survives, repacked whole
+            after_turn = busy_after['records_after_turn']
+            self.assertEqual(len(after_turn), 1, (where, after_turn))
+            self.assertEqual(after_turn[0][:3], record[:3], where)
+            self.assertEqual(after_turn[0][3], 0x100, where)
+            # the 0x10 duration boundary on the ported model with the
+            # real record: below two minutes it stays repacked, at or
+            # above it is removed (the second live round downs the hero
+            # and Training restores the snapshot first)
+            from effect_rows import tick_timed_durations
+            self.assertEqual(tick_timed_durations([record], 1)[0][3],
+                             0x100, where)
+            self.assertEqual(tick_timed_durations([record], 2), [], where)
             # Training off restores the pre-ON ledger and on starts empty
             self.assertIsNone(run['fresh']['effects_off'], where)
             self.assertIsNone(run['fresh']['effects_on'], where)
@@ -9738,6 +9754,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 'expected': expected, 'before': before, 'after': after,
                 'before_pools': list(pool_before),
                 'effects_after': ui.state.get('demo_cast_effects'),
+                'effect_sources_after':
+                    ui.state.get('demo_cast_effect_sources'),
                 'label': str(ui.label.cget('text'))})
         # a busy attempt after the applied effect: no duplicate or loss
         end.invoke()
@@ -9757,6 +9775,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         run['busy_after_effect'] = {
             'ledger_before': ledger_before_busy,
             'ledger_after': ledger_after_busy,
+            'records_after_turn': ui.state.get('demo_cast_effects'),
+            'sources_after_turn': ui.state.get('demo_cast_effect_sources'),
             'selection_before': selection_before_busy,
             'selection_after': selection_after_busy,
             'label': busy_label,
