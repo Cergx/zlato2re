@@ -1,0 +1,18 @@
+{
+  "title": "Calculated Journey actor-marker selection: source ready, verification harness is the boundary",
+  "date": "2026-12-20",
+  "iteration": "Iteration2724",
+  "cycle": "RE-C599 r1/G2",
+  "base_commit": "54151e909a",
+  "prior": "AUTONOMOUS_RE_TASK_PLAN.md RE-C599 r1 item 1; reviews/review-RE-C598-r7.md",
+  "sources": [
+    "replay/input_play.py journey_map_marker_hit (icon priority over captions), prepare_journey_panel (actor markers already carry kind/person_id/position/box/label/label_box), journey_marker_select (rejects every non-exit marker), set_actor_choice, refresh_actor_selector(rows=)"
+  ],
+  "finding": {
+    "fact": "The actor markers and the selector plumbing already exist; only journey_marker_select refuses non-exit markers. A draft branch (validate person id AND position against one speaker_rows() read, then set_actor_choice + refresh_actor_selector(rows)) was written but reverted uncommitted: it cannot be verified without the gated real-Tk Journey harness, whose suite is tests/test_tk_journey_panel.py (~25k lines).",
+    "confidence": "PROVEN by reading the source; the change itself is UNVERIFIED and not committed."
+  },
+  "boundary": "The next session needs a Journey-panel test harness entry (gated hidden Tk, production launcher) before the selection can be implemented with a consumer check.",
+  "state_integrity": {"recorded_at_iteration": 2724},
+  "port_only": true
+}
