@@ -9105,28 +9105,42 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         # longer sequence its body point has no settled camera snapshot
         # (_lmb_available asserts camera None), so it is not duplicated.
         for width, height in ((1280, 720), (1440, 1040)):
+            # The Attack-button route at both sizes; the visible-body left
+            # click additionally at 1280x720 (the dedicated last-AP test's
+            # proven case), each busy and quiet.
+            cases = [('button', True), ('button', False)]
+            if (width, height) == (1280, 720):
+                cases += [('lmb', True), ('lmb', False)]
             runs = {}
-            for busy in (True, False):
-                run = {'size': [width, height], 'busy': busy, 'labels': []}
+            for route, busy in cases:
+                run = {'size': [width, height], 'busy': busy,
+                       'route': route, 'labels': []}
                 self._hidden_run(
                     width, height,
-                    lambda ctx, run=run, busy=busy:
-                        self._feedback_drive(ctx, run, busy), flags)
+                    lambda ctx, run=run, busy=busy, route=route:
+                        self._feedback_drive(ctx, run, busy, route), flags)
                 with open(os.path.join(
-                        out, 'feedback-%dx%d-%s.json'
-                        % (width, height, 'busy' if busy else 'quiet')),
+                        out, 'feedback-%dx%d-%s-%s.json'
+                        % (width, height, route,
+                           'busy' if busy else 'quiet')),
                         'w', encoding='utf-8') as stream:
                     json.dump(run, stream, indent=1, default=str)
-                runs[busy] = run
-            self._feedback_checks(runs[True])
-            # the refusals changed only the feedback: the model, the RNG
-            # state, the NPC events and the one-turn/one-shot counts match
-            self.assertEqual(runs[True]['final_model'],
-                             runs[False]['final_model'], (width, height))
-            self.assertEqual(runs[True]['npc_events'],
-                             runs[False]['npc_events'], (width, height))
-            self.assertEqual(runs[True]['summary'], runs[False]['summary'],
-                             (width, height))
+                runs[(route, busy)] = run
+            self._feedback_checks(runs[('button', True)])
+            # the refusals changed only the feedback and the input route
+            # changed nothing in the model: RNG state, NPC events and the
+            # transition counts match the quiet button run
+            reference = runs[('button', True)]
+            for key in (('button', False), ('lmb', True), ('lmb', False)):
+                other = runs.get(key)
+                if other is None:
+                    continue
+                self.assertEqual(other['final_model'],
+                                 reference['final_model'], key)
+                self.assertEqual(other['npc_events'],
+                                 reference['npc_events'], key)
+                self.assertEqual(other['summary'],
+                                 reference['summary'], key)
 
     def _feedback_checks(self, run):
         where = run['size']
@@ -9187,7 +9201,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             order = rows['next-order']
             self.assertTrue(order['accepted'], where)
 
-    def _feedback_drive(self, ctx, run, busy=True):
+    def _feedback_drive(self, ctx, run, busy=True, route='button'):
         import time
         root = ctx['root']
         training, end, attack, ground = ctx['find'](root)
@@ -9211,6 +9225,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         ui = ctx['captured'][-1]
         mv = ui.movement
         sk = ui.state['skirmish']
+        # the compose snapshot records the camera only for a known movement
+        ctx['movement'] = mv
 
         def capture(tag, **extra):
             report = ui.state.get('skirmish_report_label')
@@ -9231,7 +9247,13 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             return rec
 
         def shoot():
-            attack.invoke()
+            if route == 'button':
+                attack.invoke()
+                return
+            # the visible-body left click of the dedicated last-AP test
+            xy = self._lmb_visible_point(ctx, ground, ui)
+            ctx['click'](ground, *xy)
+            run['lmb_used'] = True
 
         for cell in ((69, 86), (66, 86), (77, 85)):
             ctx['click'](ground, *point(cell))

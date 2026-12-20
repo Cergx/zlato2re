@@ -35,3 +35,15 @@
 - tests/test_skirmish_viewer_path.py full 70 OK (568 s). Test-only; evidence/rl5-busy-refusal-feedback-only-20261220.json.
 - Limit kept: the seeded run reaches the lethal second response in both variants; the surviving-hero second return is still not exercised.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2737, "iteration_id": "Iteration2737", "cycle_id": "RE-C600", "started_utc": "2026-12-20T11:22:57.337291+00:00"} -->
+
+<!-- re-report {"iteration": 2737, "iteration_id": "Iteration2737", "cycle_id": "RE-C600", "outcome": "completed", "body_sha256": "79f635b7151c4456b7dbd2b1113a8f845757f1338c1ce6fe78b886259c976aea"} -->
+## Iteration2737 (RE-C600 r2/G4): the joined sequence on both input routes
+
+- The joined viewer test runs the Attack-button route at 1280x720 and 1440x1040 and the visible-body left-click route at 1280x720 (the dedicated last-AP test's proven case), each busy and quiet.
+- The LMB route works once the driver initializes the camera observer (`ctx['movement']`): the harness records a compose snapshot's camera only for a known movement object - the cause the review named for the earlier omission.
+- Across all four variants the final model (round/current/AP/LIFE/ammo/positions/both RNG states), the NPC executed events and the transition counts (one NPC turn, two hero attacks) equal the busy button run: the input route and the refusals change nothing in the model.
+- Limits kept: the second shot stays the Attack button in both routes; the seeded run reaches the lethal second response, so the surviving-hero second handback is not exercised; exactly-once presentation rests on the transition counts, not a frame-level journal.
+- tests/test_skirmish_viewer_path.py full 70 OK (598 s). evidence/rl5-joined-routes-both-sizes-20261220.json.
+<!-- /re-report -->

@@ -1,0 +1,18 @@
+{
+  "title": "The joined RL_5 sequence at both input routes and both sizes",
+  "date": "2026-12-20",
+  "iteration": "Iteration2737",
+  "cycle": "RE-C600 r2/G4",
+  "base_commit": "837562e522",
+  "prior": "evidence/rl5-busy-refusal-feedback-only-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k turn_feedback"
+  ],
+  "behavior": {
+    "fact": "The joined sequence now runs the Attack-button route at 1280x720 and 1440x1040 AND the visible-body left-click route at 1280x720 (the dedicated last-AP test's proven case), each busy and quiet. The LMB route works once the driver sets ctx['movement'] - the harness records a compose snapshot's camera only for a known movement object, which the earlier joined test missed (the review's diagnosis). Across all four variants the final model (round, current, AP, both LIFE, ammo, positions, both RNG getstates), the NPC executed events and the transition counts (one NPC turn, two hero attacks) are equal to the busy button run.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer: both client sizes for the button route, 1280x720 for the LMB route."
+  },
+  "limits": "PORT_ONLY. The second shot stays the Attack button in both routes (the body point needs a settled camera snapshot mid-turn). The seeded run still reaches the lethal second response, so the surviving-hero second handback is not exercised. Exactly-once presentation is only covered by the transition counts, not by a frame-level journal.",
+  "state_integrity": {"recorded_at_iteration": 2737},
+  "port_only": true
+}
