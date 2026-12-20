@@ -1,29 +1,26 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2712
+# Autonomous RE global plan — 2026-12-20 · Iteration 2713
 
-**RE-C596 closed partial at ten starts.** [Final review](reviews/review-RE-C596.md).
-Timing agreement and layer conflicts do not recover a draw decision. Door
-passage and graphics remain separate questions. The two NPC shadow samples
-do not establish placement; the port's ellipse is specific to ordinary
-resolved persons, not pixel-space participant bodies. No gameplay or new
-Viewer behavior. Keep the existing PORT_ONLY hero.
+**RE-C597 closed partial at nine starts.** [Final review](reviews/review-RE-C597-r6.md).
+The RL_5 Viewer stages the last-AP shot before the NPC reply. Victory and
+defeat each restore once in the tested routes and allow a fresh walk. The
+held defeat now names the result on refusal. Ordinary busy text can still
+replace the result; a killing shot at exactly the remaining AP is unverified.
+This is PORT_ONLY training, not persistent combat or native parity.
 
 ## Current strategy
 
-**RE-C597 r5/G6 — [RL_5 combat continuity](reviews/review-RE-C597-r5.md).**
-Baseline 2704, review baseline 2712, eight starts retained, N=2, hard close
-by 2714. The withdrawn Viewer supports the stepped last-AP exchange;
-`--training-mode full` selects six flags, with route preview separate.
-Victory and defeat each restored once and admitted a new order at both
-sizes. A refused click during defeat still replaces the result with a
-promise of control. Preserve the result and correct input state together,
-then verify completed movement in the fresh battle. PORT_ONLY, not native
-parity or persistence.
+**RE-C598 r1/G3 — [Inspect the saved RL_5 loadout](AUTONOMOUS_RE_TASK_PLAN.md).**
+Baseline and review baseline 2713, N=4. Make the drawn inventory button
+open the admitted save's backpack and worn records before training and
+after automatic restoration. Verify the actual hit, displayed records,
+refusal and return to play at both Viewer sizes. Preserve the separate
+live-owner path for L1_3. No equip, live ammunition or save-write claim.
 
-Default replenishes the offline playability queue from observed gaps. At a
-genuine transition consider the saved backpack and worn records as a
-read-only RL_5 inspection route. Keep them distinct from a live current
-owner and from the seed-1 Kotar bootstrap. The drawn band alone supplies
-neither a hit nor an owner (2711). Review and reporting gates apply across cycles.
+Default replenishes the offline playability queue from observed gaps.
+Prefer the next useful interaction in the same Viewer over a disconnected
+fixture. Revisit compact combat feedback when working on turn controls;
+do not infer a live owner from a saved snapshot. Review and reporting
+gates apply across cycles.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,

@@ -1,3 +1,33 @@
+# 2026-12-20 — RE-C597 partial at nine starts; RE-C598 saved RL_5 inventory
+
+G6, baseline 2704. [r1](../reviews/archive/RE-C597/revision-r1-to-r2.json)
+was superseded before any start. The new offline session preserved C597:
+[r2](../reviews/review-RE-C597-r2.md) 2705–2709, [r3](../reviews/review-RE-C597-r3.md)
+2710–2711, [r4](../reviews/review-RE-C597-r4.md) 2712, [r5](../reviews/review-RE-C597-r5.md)
+2713. Eight completed, 2711 research-only; none failed, interrupted or
+unfinished. [Final review](../reviews/review-RE-C597-r6.md) ·
+[final plan r5](../reviews/archive/RE-C597/task-plan-r5.md) ·
+[reports](../reviews/archive/RE-C597/iteration-reports.md) ·
+[closure](../reviews/archive/RE-C597/closure.json).
+
+2705 put the last-AP shot and reaction before the shared stepped NPC turn.
+2706 cleared a stale handover on cancellation; 2707 added `--training-mode full`
+with route preview separate. 2708 checked ordinary shots and old-target
+hover; 2709 prevented duplicate presentation. 2710 compared busy attempts
+with uninterrupted resolution and exercised handback. 2711 identified the
+missing RL_5 inventory hit and live owner; no inventory behavior landed.
+2712 counted automatic restoration after victory and defeat. 2713 corrected
+the refused-input message during defeat and verified completed movement in
+a fresh battle after both outcomes at 1280×720 and 1440×1040.
+
+PORT_ONLY on the admitted save in withdrawn Tk. Ordinary busy text still
+replaces the compact result. The eighth shot is not proof of a last-AP kill.
+No native comparison, persistent progression or measured optimization.
+C598 r1/G3, baseline 2713, N=4: connect the source-pinned inventory hit to
+the saved backpack and worn view outside Training, including return from
+combat. Keep the saved snapshot distinct from the L1_3 live owner. Same
+offline session, fixed 00:24:17Z–09:24:17Z including reporting and closeout.
+
 # 2026-12-18 — RE-C596 partial at ten starts; RE-C597 night queue exhausted
 
 G6 asked which packaged inputs determine an actual frame. Baseline 2694,

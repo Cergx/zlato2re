@@ -1,110 +1,86 @@
-<!-- re-plan {"cycle_id":"RE-C597","revision":5,"status":"active","type":"offline PORT_ONLY combat presentation and control continuity","global_milestone":"G6","baseline_iteration":2704,"review_baseline":2712,"N":2,"latest_review":"reviews/review-RE-C597-r5.md","cycle_hard_max":10,"next_iteration":2713,"review_by_iteration":2714,"operator_loop_command_required":true,"night_window_hours":9,"started_utc":"2026-12-20T00:24:17Z","deadline_utc":"2026-12-20T09:24:17Z","session_path":"runs/night-autonomy-20261220/session.json","authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
-# RE-C597 r5/G6 — RL_5: keep the combat result readable through refused input
+<!-- re-plan {"cycle_id":"RE-C598","revision":1,"status":"active","type":"offline PORT_ONLY saved inventory integration","global_milestone":"G3","baseline_iteration":2713,"review_baseline":2713,"N":4,"latest_review":"reviews/review-RE-C597-r6.md","cycle_hard_max":10,"next_iteration":2714,"review_by_iteration":2717,"operator_loop_command_required":true,"night_window_hours":9,"started_utc":"2026-12-20T00:24:17Z","deadline_utc":"2026-12-20T09:24:17Z","session_path":"runs/night-autonomy-20261220/session.json","authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
+# RE-C598 r1/G3 — Inspect the saved RL_5 loadout and return to play
 
-**Same outcome, final interval.** From a real shot, tell who acted, what
-happened and whether to wait, act or restart without hover or scrolling.
-On victory or defeat, see the last reaction before the pre-training state
-returns exactly once. Start another battle and execute an order in that
-same Viewer. This is PORT_ONLY, not native parity or persistent progression.
-[Latest review](reviews/review-RE-C597-r5.md) accepts one automatic restore
-and fresh command admission on both routes, **not** uninterrupted feedback.
-The [r4 acceptance criteria](reviews/archive/RE-C597/task-plan-r4.md) stand.
-Reuse existing evidence for unchanged behavior; do not repeat broad setup.
+In the ordinary RL_5 Viewer, click inventory on the map HUD, distinguish
+what the saved hero wore from what was in the backpack, close the view and
+play. After one natural training finish, inspect the same save again and
+resume control. One read-only interaction, not a new character system.
+[Closure review](reviews/review-RE-C597-r6.md) · [2711 boundary](evidence/rl5-inventory-surface-boundary-20261220.json).
 
-## Dependent work and reuse
+## Dependent work
 
-1. Preserve both reviewed `hero-death-hold-*.json` files under a distinct
-   `runs/night-autonomy-20261220/` path before the writer runs again. In
-   `tests/test_skirmish_viewer_path.py:test_hero_death_holds_the_cast`
-   (walk and three End turns), observe the compact label **before and after**
-   each click and through the next tick at +10, +400 and +790 ms. Show the
-   pre-fix failure on the real label, not `npc_attack_line` or the hint.
-   At LIFE 0 the player must see who went down and that play is ending,
-   never a promise of another turn. Separate an actual refused command
-   from an intercepted HUD pixel. Exercise Attack and End turn too.
-2. Follow `replay/input_play.py` bindings and `movement_tick` through
-   `SkirmishUI` shot and NPC ticks, `finish`, `_end_training` and
-   `_restore_training_snapshot`. Compare the installed image and compact
-   bar with executed events, `turn_order`, pending work and actual command
-   guards. Keep result and input availability readable together even on a
-   busy attempt. Distinguish queued reply, executing actor and handback;
-   preserve details and refusals. Repair the shared publication point, not
-   individual buttons. Trace `_attack_stage_line`, `_busy`, `_show` and
-   the hero presentation, including its initial publication. Keep the
-   result and refusal together during the hold; clear them at the actual
-   change of phase. Do not mask an actionable refusal outside a hold.
-   No extra roll, spend, replay, journal entry or turn loop. Preserve
-   `_cycle_turns_steps`, the clock and synchronous API.
-3. Count actual restores passively at the consumed callable, with the
-   captured snapshot and before/after state. Check Ilon's death through
-   1020–1360 ms and the hero's 800 ms lethal result hold against installed
-   frames, not wall-clock timing. At OFF compare cast/index, battle,
-   cell/float, route, heading, combat pools, occupancy and control with
-   pre-ON values. After late ticks require no second restore or old action.
-   On ON reacquire `ui.state['skirmish']`; never use the prior `sk` for the
-   restart record. Show fresh round, pools, ammo and positions, then join
-   one completed legal order and its debit to that new battle and display.
-   Extend defeat beyond `fresh_command`; assert the new round on both
-   paths. Reuse `_victory_route` (three, three, two attacks with End turns
-   between); check the held result under input, not just OFF. Record AP
-   immediately before the lethal shot. If not 12, try a changed legal sequence
-   for that intersection; report it unverified if unavailable. Never seed
-   AP, LIFE, rolls or outcomes.
+1. Follow `--play rl_5 --save-file` through `explicit_save_entries`,
+   `read_save_state`, `load_hero_inventory` and the installed Viewer state
+   in `replay/input_play.py`. Start with `RL5_SAVE` and `RL5_SHA` in
+   `tests/test_skirmish_viewer_path.py` (`a52e…`, not `52ab…`). Join the
+   active save identity, slot, `saved_wallet.items` and `saved_worn` to
+   the displayed records. Reuse `open_saved_owner_items` and its close
+   path, names, icons and honest unavailable states. Its details button
+   starts disabled even though the explicit-save path installs entries;
+   reconcile the affordances for this route. Keep browser load, clear and
+   replacement from exposing stale data. Do not equate slot name with
+   identity or reread another default save. Never synthesize a Kotar owner.
+2. Use `gpanel_inventory_control` and the Object 1 source checks from
+   `tests/test_journal_hud.py` (12,639,63,21 in source coordinates). Follow
+   the installed PhotoImage, HUD overlay before fit, `image_rect`, frame
+   scale, `lmb_surface_free` and `on_image_click`. RL_5 uses movement
+   layout, not `display_fit_mode`. Guard this action separately from the
+   fitted L1_3 live-owner toggle. Revalidate the source at use. Consume
+   even a refused hit before attack or ground dispatch. Preserve other
+   HUD, Journal, transparent map and target behavior. Make the HUD notice
+   match actual availability and explain that this is a READ_ONLY saved
+   snapshot, not live training ammo or equipment changes.
+3. Admit a settled scene with Training OFF. Keep a single closable view,
+   including repeated hit, Close, window-manager dismissal and reopen.
+   Refuse during movement, Training (including a result hold), conflicting
+   UI or stale scene. Retire the view on invalidation or prevent the
+   conflicting action while open. Do not strand controls on failure.
+   Follow actual action guards and cleanup; avoid new state machines.
 
-## Observable consumer acceptance
+## Consumer acceptance
 
-Use `_hidden_run`, the admitted RL5_SAVE (`a52e…`, not `52ab…`), `--play rl_5`,
-`--training-mode full` or its six explicit flags and Training ON. Drive the
-withdrawn production Tk Viewer at **1280×720 and 1440×1040** via registered
-Tcl bindings, real widget commands and the scheduler, not controller calls.
+- Use `_hidden_run` at **1280×720 and 1440×1040**. Withdraw the real root
+  **and every Toplevel before first update**, suppress mapping, focus and
+  raises in the harness, including reuse. No visible dialog even on error.
+  Drive registered Tcl clicks and widget commands, not handler calls.
+  Show the missing hit before the change. Observe the installed image and
+  actual widget content after the same hit. Use an interior pixel computed
+  independently of the dispatch predicate, an adjacent miss and a real
+  world control. Do not substitute helper truth or a button invocation
+  for the map hit.
+- Check the visible save identity and snapshot warning, distinct worn and
+  backpack sections, references, amounts, representative packaged detail
+  and scroll access against the decoded input, not a count alone. Check
+  one view, read-only content and working dismissal/re-entry. Verify no
+  order, shot, debit, owner mutation or save write from inspection. A
+  missing or different save and an unavailable/drifted control must not
+  open stale records or trigger another action. Exercise a reached source
+  refusal and same-hit recovery without altering protected inputs.
+- In the same Viewer close, use `--training-mode full` and Training ON,
+  exercise a refused hit and finish one existing natural victory or defeat
+  route. After automatic OFF reopen via the HUD, compare the snapshot,
+  close and complete a fresh legal order. Keep C597 combat controls and
+  L1_3 current-owner/Journal admissions intact. Retain the launch, save
+  digest, geometry, event and widget observations and before/after state
+  under `runs/`. Use targeted offline HUD, save and hidden Viewer checks.
+  No equip/use, persistence, native panel parity or broader save admission.
 
-- Walk via (69,86), (66,86), (77,85). At arrival verify 12 AP and the legal
-  target, range/LOS, ammo and cost. Compare Attack and visible-body LMB on
-  equivalent starts at both sizes; vary preview independently of input.
-  Observe one spend to AP 0, ammo 729→728, Ilon LIFE 99→79, no ground fallback,
-  shooter and target reaction **before** the reply. Require the reaction for
-  this hit and both executed reply hits (24, 18) before checking labels.
-  Check the actual result even without Motion. No forecast as fact.
-- At handover, each executed approach step, decision, result and handback,
-  join installed PhotoImage/compose state to label, actual actor/order,
-  positions/occupancy, AP, LIFE, ammo and round. Check compact text and
-  essential controls fit their allocated space at both sizes. Busy Attack,
-  ground and End turn during shot, handover and NPC work must not advance,
-  queue input, roll, debit or refill early. Verify a single round-2 hero
-  start (38 AP), a successful move to (75,85) and two AP-left shots without
-  another handover. Match settled journal, pools, cast, walker and RNG to
-  synchronous resolution. No stale target, stuck wait or callback errors.
-- Contrast an actionable refusal without spend, explicit End turn, automatic
-  walk handover, preview off, no flags and Training off/on mid-presentation.
-  Observe the actual lethal result and death before exactly one snapshot
-  restore, no reply after victory or spurious hero turn after defeat. Check
-  restored state and controls, a late tick, then Training ON and a successful
-  new order in the same Viewer. Distinguish cancellation from natural finish.
-- Keep launch, dimensions, inputs, clock samples, installed states, visible
-  text/geometry and event comparisons under `runs/`. Use focused offline
-  model, UI and hidden Viewer checks, with discriminating pre-fix failure for
-  a repair. A final image or model equality alone cannot pass.
+## Budget and limits
 
-## Budget, queue and boundaries
+Baseline and review baseline **2713**. **N=4** starts (2714–2717), not a
+quota; hard cycle maximum ten including failed and interrupted work. After
+verified transition, activation, C597 reporting acknowledgement and live
+gates, begin before substantive work. Verify, retain evidence, clean up,
+align STATE/NEXT, finish and commit locally per milestone. Follow relevant
+dependencies, repair harness issues and pivot after equivalent failures.
+Review at N or early only for acceptance, material invalidation, required
+protected change or repeated equivalent failures without useful alternatives.
+Respect STOP, pause, ownership, pending gates and immediate safety stops.
 
-Cycle baseline **2704**, review baseline **2712**. Retain all eight starts
-and reports 2705–2712, including research-only 2711. **N=2** maximum,
-2713–2714. At ten unique starts including failures and interruptions,
-close honestly even if partial; no further extension. No inventory gate
-change here. Consider owner-bound inventory at genuine closure only.
-Not a quota. After verified revision and live gates, begin before substantive
-work; verify, retain evidence, clean up, align factual STATE/NEXT, finish and
-commit locally per milestone. Replenish from observed gaps in this chain.
-Fix local obstacles and pivot after equivalent failures. Review early only on
-acceptance, material invalidation, required protected change or repeated
-equivalent failures without useful alternatives. Review before exceeding N;
-use normal closure and reporting for the next outcome. Respect STOP, pause,
-ownership, pending workflow gates and immediate safety stops.
-
-Read [session.json](runs/night-autonomy-20261220/session.json) every continuation.
-**2026-12-20 00:24:17Z–09:24:17Z** includes all reviews, reporting and safe
-closeout. Reserve time; never reset or extend. Offline local port, tools,
-allowed read-only resources and artifacts only. Only hidden withdrawn Tk.
-No game, live process access, DXWnd, runtime changes, visible windows,
-physical input, desktop capture, legacy access or push. Protect immutable
-sources and unrelated edits. Never commit game data, PNGs, dumps or saves.
+Read [session.json](runs/night-autonomy-20261220/session.json) every
+continuation. Fixed **2026-12-20 00:24:17Z–09:24:17Z** includes reviews,
+reporting and safe closeout; reserve time, never extend. Offline local port,
+allowed read-only inputs and hidden withdrawn Tk only. No game, DXWnd,
+live process access, runtime changes, visible windows, desktop input or
+capture, legacy access or push. Protect immutable sources and unrelated
+edits. Never commit game data, PNGs, dumps or saves.
