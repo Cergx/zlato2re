@@ -9256,6 +9256,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         out = os.path.join(ROOT, 'runs', 're-c600-2734')
         os.makedirs(out, exist_ok=True)
         for width, height in ((1280, 720), (1440, 1040)):
+            where = (width, height)
             run = {'size': [width, height]}
             self._hidden_run(
                 width, height, lambda ctx, run=run: self._cast_drive(ctx, run),
@@ -9313,6 +9314,18 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertEqual(forecast['cost'],
                              forecast['ap_before'] - forecast['ap_after'])
             self.assertGreater(forecast['cost'], 0)
+            # single-order completion: one contiguous running order from the
+            # click to settlement, the total debit equal to the forecast,
+            # and nothing runs or debits afterwards
+            self.assertTrue(self._one_run(move['walk_states']), where)
+            debits = [before - after for (before, _pool), (after, _pool2)
+                      in zip(move['ap_samples'], move['ap_samples'][1:])
+                      if before != after]
+            self.assertTrue(all(debit > 0 for debit in debits))
+            self.assertEqual(sum(debits), forecast['cost'], where)
+            self.assertTrue(all(not running and ap == move['ap_after']
+                                for running, ap in move['after_updates']),
+                            where)
 
     def test_training_cast_refusal_and_restore(self):
         """A cast during the NPC turn is refused and changes nothing; leaving
@@ -9675,10 +9688,13 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 forecast = guess
                 requested = cell
                 break
+        walk_states = []
+        after_updates = []
         if accepted:
             stop = time.monotonic() + 60
             while time.monotonic() < stop:
                 root.update()
+                walk_states.append(ui.state.get('walk_command') is not None)
                 if mv.combat:
                     # movement AP beside the battle pool at every sample
                     ap_samples.append([mv.combat.ap,
@@ -9686,11 +9702,18 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 if ui.state.get('walk_command') is None:
                     break
                 time.sleep(0.002)
+            # nothing runs afterwards and no AP moves without the walk
+            for _ in range(20):
+                root.update()
+                after_updates.append((ui.state.get('walk_command') is not None,
+                                      mv.combat.ap if mv.combat else None))
         run['move'] = {
             'accepted': accepted, 'start': list(start),
             'requested': None if requested is None else list(requested),
             'settled': list(mv.current_cell),
             'ap_samples': ap_samples,
+            'walk_states': walk_states,
+            'after_updates': after_updates,
             'ap_after': mv.combat.ap if mv.combat else None,
             'forecast': None if forecast is None else {
                 key: forecast[key] for key in

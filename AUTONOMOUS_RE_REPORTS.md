@@ -55,3 +55,13 @@
 - After Training off the product's own snapshot is restored field by field: saved cast mirror, cast index and control cell equal the snapshot values; the skirmish exists exactly when the snapshot had one; the movement combat object IS the snapshot object (identity). The mirror while Training was on differed, so the restore is a real change, not a no-op.
 - tests/test_skirmish_viewer_path.py -k cast_refusal 1 OK (12 s). evidence/rl5-busy-cast-turn-continuity-restore-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2749, "iteration_id": "Iteration2749", "cycle_id": "RE-C601", "started_utc": "2026-12-20T14:53:41.109011+00:00"} -->
+
+<!-- re-report {"iteration": 2749, "iteration_id": "Iteration2749", "cycle_id": "RE-C601", "outcome": "completed", "body_sha256": "4c45d13ce41983a11981e5bdb560e70d6319a24d11bead63723d6382b2d670d9"} -->
+## Iteration2749 (RE-C601 r3/G4): the accepted order runs once
+
+- After the self-cast one ground click starts exactly one running order: the walk_command journal is one contiguous True run to settlement (no restart), every AP change is a debit, the debits sum exactly to the forecast cost, and for 20 updates after settlement nothing runs and AP stays at the settled value - at 1280x720 and 1440x1040.
+- tests/test_skirmish_viewer_path.py -k self_cast 1 OK. evidence/rl5-single-order-completion-20261220.json.
+- Limit: sample-level (two runs inside one Tk update would be invisible).
+<!-- /re-report -->

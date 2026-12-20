@@ -1,0 +1,18 @@
+{
+  "title": "The accepted order runs once to settlement and nothing runs afterwards",
+  "date": "2026-12-20",
+  "iteration": "Iteration2749",
+  "cycle": "RE-C601 r3/G4",
+  "base_commit": "39e7329307",
+  "prior": "evidence/rl5-exact-settlement-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k self_cast"
+  ],
+  "behavior": {
+    "fact": "After the self-cast, one ground click starts exactly ONE running order: the walk_command journal is one contiguous True run from the first sample to settlement (no restart), every AP sample change is a debit, the debits sum exactly to the product's forecast cost, and for 20 updates after settlement nothing runs and the AP stays at the settled value at 1280x720 and 1440x1040.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY; one order per run. The journal samples once per Tk update, so two runs inside one update would be invisible (the same value-level limit as the presentation journal).",
+  "state_integrity": {"recorded_at_iteration": 2749},
+  "port_only": true
+}
