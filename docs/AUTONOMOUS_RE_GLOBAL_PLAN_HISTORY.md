@@ -1,3 +1,27 @@
+# 2026-12-21 — RE-C606 completed at one start; RE-C607 live ledger aging
+
+G4, offline PORT_ONLY, baseline 2765. [r1](../reviews/review-RE-C606.md)
+2766. [Final review](../reviews/review-RE-C606.md) ·
+[Reports](../reviews/archive/RE-C606/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C606/closure.json).
+One completed report; no late, failed, interrupted or unfinished start.
+
+2766: the combined worn+status total and the live-record total now take the
+same save clock as the hero card - combined_totals/active_totals forward
+phase/hour/minute to the single hero_card.effect_totals call, read_save_state
+derives the clock once from load_info_clock + day_night, and the cast append and
+round tick pass the same triple. Both sizes: consumer combined == direct
+clocked call and observed clock == save-derived. Model pins: day-only,
+night-only, hour window 10-12 with boundary minutes, ungated row identical.
+Limits: no castable entry produces a clock-gated row, so the gated cases are
+model-level; live expiry and a second live record remain unobserved.
+
+RE-C607 r1/G4, baseline and review baseline 2766, N=6: make live aging a hard
+acceptance - the record counted at round 2 with repacked flags, removed at
+round 3 with the totals recomputed and the combined total equal to the
+worn-only clocked call, and a second admitted record aging by its own delta
+with aligned provenance. C8 stays parked. Offline only.
+
 # 2026-12-20 — RE-C605 completed at two starts; RE-C606 save clock in the combined total
 
 G4, offline PORT_ONLY, baseline 2763. [r1](../reviews/review-RE-C605-r1.md)

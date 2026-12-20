@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C606-to-RE-C607",
+  "closed_cycle": "RE-C606",
+  "next_cycle": "RE-C607",
+  "review_path": "reviews/review-RE-C606.md",
+  "review_sha256": "7afb51425343801917df864b9db9b89f4b5edba71e775eb15b843147f5001df4",
+  "next_plan_sha256": "90e8eda20ea9752853c1259b6fe9948dd0bcc24f0cf5212be3689212c9867b4e",
+  "global_plan_sha256": "c409e7ff19a571956267e5ea83fe1eace30bae76bb88f765e3baba0d74c1d30d",
+  "user_actions_sha256": "d8d2f9caa18227672cf7f046abe347aa2ce93fbd72620c0679b4a727e010c90f",
+  "reports_sha256": "aa070b18cf339813fd5a056690627db8600524088c4f84228a892f8ed8de6cd2",
+  "closure_path": "reviews/archive/RE-C606/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C606/task-plan-r1.md",
+      "sha256": "ab5a059bd7fb213cca44baff3b41bf326d81636eee2607a1d3a69b921c15a589"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C606/iteration-reports.md",
+      "sha256": "cb98ab1b66af176bf5e3852c40fc9f6c6494ab86c1ead0ef80fe752a7137e158"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C606/closure.json",
+      "sha256": "5826158a2b6327e3ada35d53cbf76806a74bf7e94978832ba61525580e22ad09"
+    }
+  ],
+  "reporter_required": true,
+  "recommended_state_alignment": "Keep `Iteration: 2766`. Align Current NEXT to RE-C607 r1/G4 (baseline 2766, review baseline 2766, N=6, first possible start 2767; the live cast ledger ages and expires on the Training round clock). Record that RE-C606 closed completed at one start (review reviews/review-RE-C606.md, closure reviews/archive/RE-C606/closure.json). Do not edit STATE from this review."
+}

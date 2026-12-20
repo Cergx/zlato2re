@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C606",
+  "closed_cycle": "RE-C606",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_completed",
+  "status": "completed",
+  "global_milestone": "G4",
+  "baseline_iteration": 2765,
+  "review_baseline": 2765,
+  "reviewed_range": [2766, 2766],
+  "iteration_range": [2766, 2766],
+  "revision_ranges": {
+    "1": [2766, 2766]
+  },
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "completed_iterations": [2766],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "Offline PORT_ONLY RL_5 Training cast effect: the combined worn+status total and the live-record total now apply the SAME save clock as the hero card. combined_totals/active_totals forward phase/hour/minute to the single hero_card.effect_totals call, read_save_state derives the clock once from load_info_clock + day_night into saved_effect_clock, and the cast append and round tick pass the same triple. At both sizes the consumer's combined value equals the direct clocked call and the observed clock equals the save-derived one. Model pins cover day-only, night-only, an hour window with boundary minutes and an ungated row. The gated cases remain model-level: no castable entry produces a clock-gated row.",
+  "accepted": [
+    "2766: the combined and active totals take the same phase/hour/minute the hero card uses; the consumer derives them once from the save and passes the same triple at cast append and round tick; at both sizes the consumer value equals the direct clocked effect_totals call and the observed clock equals the save-derived clock; the live 0x450 record stays {19: 16}; day/night/hour-window/ungated model pins. Qualification: the hour-window pin drives effect_totals directly while the combined entry point is pinned for day/night; no castable entry produces a gated row."
+  ],
+  "remaining": [
+    "All results are deterministic hidden-Tk value comparisons of the PORT_ONLY projection, which shares resolve_entry_cast with the product: no native draw or native turn.",
+    "Clock-gated status rows are model-level only: no castable entry in the admitted save carries a gate bit (0x02/0x04/0x08). Seeding product state is forbidden.",
+    "The live round-3 removal and a second live record remain unobserved; the elapsed convention is the port's one minute per round, not native wall-clock timing.",
+    "One admitted save fixture; value-level sampling, no pixel capture; the demo record is not a save record.",
+    "G4 remains PARTIAL: connected progression and ending, and native comparison remain open. C8 stays parked."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C606.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C606.md",
+  "review_sha256": "7afb51425343801917df864b9db9b89f4b5edba71e775eb15b843147f5001df4",
+  "task_plan_path": "reviews/archive/RE-C606/task-plan-r1.md",
+  "task_plan_sha256": "ab5a059bd7fb213cca44baff3b41bf326d81636eee2607a1d3a69b921c15a589",
+  "reports_path": "reviews/archive/RE-C606/iteration-reports.md",
+  "reports_sha256": "cb98ab1b66af176bf5e3852c40fc9f6c6494ab86c1ead0ef80fe752a7137e158",
+  "reporter_required": true,
+  "reporting_note": "RE-C606 only. 2766 changed product code: combined_totals/active_totals forward the clock, read_save_state stores saved_effect_clock, and both tick sites pass it. Remaining unproven: live expiry, a second live record and product-level clock-gated rows.",
+  "next_cycle": "RE-C607"
+}
