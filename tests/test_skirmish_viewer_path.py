@@ -549,7 +549,7 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
     drawn image are checked - never visible layout.
     """
 
-    def _hidden_run(self, width, height, driver, launch=()):
+    def _hidden_run(self, width, height, driver, launch=(), save=None):
         import hashlib
         """Run main/play in one hidden window of this client size.
 
@@ -838,7 +838,8 @@ class SkirmishHiddenWindowTest(unittest.TestCase):
             with tempfile.TemporaryDirectory(
                     dir=str(ROOT / 'runs'),
                     prefix='hidden-window-') as out:
-                main(['--play', 'rl_5', '--save-file', str(RL5_SAVE),
+                main(['--play', 'rl_5', '--save-file',
+                      str(RL5_SAVE if save is None else save),
                       '--output', out] + list(launch))
         self.assertEqual(errors, [])
         return steps, baseline
@@ -8662,6 +8663,23 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         root.update()
                         self.assertEqual(len(created), 5)
                         created[4].destroy()
+                        # a replaced owner record is read at open time, not
+                        # cached (synthetic one-record removal)
+                        ui.state['saved_worn'] = tuple(
+                            ui.state['saved_worn'])[:-1]
+                        ctx['click'](ground, *inside)
+                        root.update()
+                        self.assertEqual(len(created), 6)
+                        texts = []
+                        stack = list(created[5].winfo_children())
+                        while stack:
+                            w = stack.pop()
+                            stack.extend(w.winfo_children())
+                            if isinstance(w, tkinter.Text):
+                                texts.append(w.get('1.0', 'end'))
+                        self.assertIn('Worn equipment \u2014 9 saved records',
+                                      ''.join(texts))
+                        created[5].destroy()
 
                 self._hidden_run(width, height, driver)
                 self.assertEqual(hashlib.sha256(

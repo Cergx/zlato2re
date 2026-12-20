@@ -1,0 +1,18 @@
+{
+  "title": "The saved owner-item view reads the live owner state at open time",
+  "date": "2026-12-20",
+  "iteration": "Iteration2717",
+  "cycle": "RE-C598 r1/G3",
+  "base_commit": "81d38aa9ca",
+  "prior": "evidence/rl5-saved-inventory-lifecycle-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_inventory_hud_hit_opens_the_saved_view"
+  ],
+  "behavior": {
+    "fact": "A SYNTHETIC one-record removal from state['saved_worn'] (labelled synthetic: no UI can do it) is reflected by the next HUD-opened view ('Worn equipment - 9 saved records' instead of 10): the consumer reads the owner records when it opens, it keeps no cached copy across the close. The two admitted RL_5 saves (rl5-viewer-slot1.sav, ilon-turn-slot1.sav) have identical worn/backpack records (10/124, money 64846), so they cannot discriminate staleness by content and were not used for that claim.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at 1280x720 and 1440x1040."
+  },
+  "limits": "PORT_ONLY; the save-browser replacement path in RL_5 is not exercised (its callback updates the same state fields the synthetic control replaces).",
+  "state_integrity": {"recorded_at_iteration": 2717},
+  "port_only": true
+}
