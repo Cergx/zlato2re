@@ -1,0 +1,18 @@
+{
+  "title": "After the victory restore the map HUD reopens the saved inventory, then a fresh battle plays",
+  "date": "2026-12-20",
+  "iteration": "Iteration2716",
+  "cycle": "RE-C598 r1/G3",
+  "base_commit": "bd4abdd245",
+  "prior": "evidence/rl5-saved-inventory-lifecycle-20261220.json, evidence/rl5-victory-defeat-continuity-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_victory_restore_and_fresh_battle_at_both_sizes"
+  ],
+  "behavior": {
+    "fact": "At 1280x720 and 1440x1040 the full eight-shot victory route ends with exactly one automatic restore; the map HUD Object 1 hit (interior source pixel computed from the displayed geometry) then opens exactly one withdrawn saved owner-item Toplevel on the restored state and it closes cleanly; a fresh Training ON accepts a world order that completes with the restored round.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer."
+  },
+  "limits": "PORT_ONLY snapshot; the defeat route's reopen is not driven (its restore count and fresh order are). No native panel parity.",
+  "state_integrity": {"recorded_at_iteration": 2716},
+  "port_only": true
+}

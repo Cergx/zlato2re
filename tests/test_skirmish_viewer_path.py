@@ -2601,6 +2601,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
 
                 def driver(ctx, data=data, restores=restores):
                     import time as _time
+                    import tkinter
+                    from unittest import mock
                     root = ctx['root']
                     training, end, attack, ground = ctx['find'](root)
                     root.update()
@@ -2622,6 +2624,40 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     self.assertFalse(ui.training())
                     self.assertIn('Ilon down',
                                   str(ui.label.cget('text')))
+                    # the restored state is inspectable again: the same map
+                    # HUD hit opens the saved snapshot and closes cleanly
+                    from ui_panel import scaled_point_in_rect
+                    from viewer_layout import displayed_image_rect
+                    photo = ctx['photo_by_name'][str(ground.cget('image'))]
+                    display = (photo.width(), photo.height())
+                    rect = displayed_image_rect(
+                        (max(1, ground.winfo_width()),
+                         max(1, ground.winfo_height())), display)
+                    inside = (rect[0] + round(43 * display[0] / 1024),
+                              rect[1] + round(649 * display[1] / 768))
+                    self.assertTrue(scaled_point_in_rect(
+                        (12, 639, 63, 21), inside[0] - rect[0],
+                        inside[1] - rect[1], display, (1024, 768)))
+                    created = []
+                    real_top = tkinter.Toplevel
+
+                    class HiddenTop(real_top):
+                        def __init__(self, *a, **k):
+                            super().__init__(*a, **k)
+                            created.append(self)
+                            self.withdraw()
+
+                        def deiconify(self):
+                            return None
+
+                        def lift(self):
+                            return None
+                    with mock.patch.object(tkinter, 'Toplevel', HiddenTop):
+                        ctx['click'](ground, *inside)
+                        root.update()
+                        self.assertEqual(len(created), 1)
+                        self.assertFalse(created[0].winfo_ismapped())
+                        created[0].destroy()
                     # a fresh battle from the restored state, real bindings
                     training.invoke()
                     root.update()
