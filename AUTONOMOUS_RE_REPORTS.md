@@ -149,3 +149,14 @@ PORT_ONLY.
 - Measured at 1280x720 and 1440x1040; both sizes pass. No product change; `tests/test_training_tryon.py` 11 OK.
 - The remaining r3 item is the joined Journey acceptance (scheduled-walk preservation across a refused different-actor click, the same walk to page 5224 and reply 568, actual Diary rows and earned fields, direct left-click control).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2731, "iteration_id": "Iteration2731", "cycle_id": "RE-C599", "started_utc": "2026-12-20T09:59:24.539703+00:00"} -->
+
+<!-- re-report {"iteration": 2731, "iteration_id": "Iteration2731", "cycle_id": "RE-C599", "outcome": "completed", "body_sha256": "cccf3b25cc018d860dfa20001a9e5642a8c88258f8efaeee0f1966b4d23a38bf"} -->
+## Iteration2731 (RE-C599 r3/G2): a refused click preserves the live scheduled walk
+
+- New joined acceptance in `tests/test_journey_actor_marker.py` (`test_refused_click_preserves_the_scheduled_walk`): during the priest walk a right-click on a DIFFERENT actor marker is refused ('stop the active ground route first') and a no-update sample before/after shows nothing scheduled changed - the same motion object, index, `after_id`, token, state, kind, person, walker, both choices, the displayed actor combo row, the open page and the installed map image.
+- The direct left-click control on the SAME priest is refused by the same guard and keeps the same motion object; from idle, a direct left-click on the priest starts the walk, opens page 5224 (only key 568) and closes it - the same state as the right-click route.
+- Diary rows are compared as ACTUAL rows (roots, pending and every calculated row from `print_inspect`), not counts: farewell == arrival == priest open == priest close == left-click open == left-click close; no new authored entry in this stretch.
+- Manifest: `runs/journey-map-acceptance/joined-acceptance.json`. `tests/test_journey_actor_marker.py` 5 OK (61 s). No product change; no defect observed in this route.
+<!-- /re-report -->

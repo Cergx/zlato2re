@@ -1,0 +1,18 @@
+{
+  "title": "A refused different-actor click preserves the live scheduled Journey walk",
+  "date": "2026-12-20",
+  "iteration": "Iteration2731",
+  "cycle": "RE-C599 r3/G2",
+  "base_commit": "ac33adf4b9",
+  "prior": "evidence/rl5-journey-earned-consumers-20261220.json",
+  "reproduction": [
+    "python tests/test_journey_actor_marker.py JourneyActorMarkerTest.test_refused_click_preserves_the_scheduled_walk"
+  ],
+  "behavior": {
+    "fact": "During the calculated priest walk (withdrawn production Journey panel), a right-click on a different actor marker is refused with 'stop the active ground route first' and, sampled without a Tk update before and after, nothing scheduled changes: same motion object, index, after_id, token, state, kind, person_id, walker position, actor choice, exit choice, displayed actor combo row, open page and installed map image. A direct left-click (Button-1) on the same priest is refused by the same guard and keeps the same motion object. From idle, a direct left-click on the priest starts the walk, opens page 5224 with only key 568 and closes it, reaching the same state as the right-click route. Diary rows compared as actual rows at farewell, arrival, priest open and close (right-click) and open/close (left-click) are all equal; no authored entry is added in this stretch.",
+    "confidence": "PROVEN in the withdrawn production Tk Journey panel, PORT_ONLY calculated session; no native runtime took part."
+  },
+  "limits": "PORT_ONLY; one route (Kotar farewell -> L1_2 exit -> priest). The after_id preservation is sampled synchronously around the refused Tcl call; it does not prove behaviour across timer firings. No product defect was observed in this route.",
+  "state_integrity": {"recorded_at_iteration": 2731},
+  "port_only": true
+}

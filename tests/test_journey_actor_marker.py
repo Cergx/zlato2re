@@ -469,12 +469,27 @@ class JourneyActorMarkerTest(unittest.TestCase):
             if isinstance(widget, (tkinter.Tk, tkinter.Toplevel)):
                 self.assertFalse(widget.winfo_ismapped(), widget)
 
-    def _send_image(self, root, panel, point):
+    def _send_image(self, root, panel, point, sequence='<Button-3>',
+                    update=True):
         label = self._label(panel)
         x, y = widget_point(label, point)
-        send(label, '<Button-3>', x, y)
-        root.update()
+        send(label, sequence, x, y)
+        if update:
+            root.update()
         return x, y, image_geometry(label)[3:]
+
+    def _inspect(self, session):
+        out = io.StringIO()
+        session.print_inspect(out)
+        return json.loads(out.getvalue())
+
+    def _diary(self, session):
+        """The ACTUAL diary roots/pending and every calculated row."""
+        data = self._inspect(session)
+        diary = data['calculated_diary'] or {}
+        return {'roots': [root['key'] for root in diary.get('roots', [])],
+                'pending': [row['key'] for row in diary.get('pending', [])],
+                'rows': data['calculated_diary_rows']}
 
     def _reply_by_key(self, root, panel, session, key, data):
         keys = list(session.view['selectable_keys'])
@@ -811,6 +826,149 @@ class JourneyActorMarkerTest(unittest.TestCase):
                        'control': 'retained combo path',
                        'earned_equal_across_paths': True,
                        **data}, stream, ensure_ascii=False, indent=2,
+                      default=list)
+
+    def test_refused_click_preserves_the_scheduled_walk(self):
+        """A refused different-actor click keeps the live walk, and the same
+        walk opens 5224/568; the direct left-click retarget is the control.
+        The diary rows are compared at farewell, arrival, priest open and
+        close."""
+        runner = HiddenJourney()
+        data = {}
+
+        def sample(panel, session, motion):
+            return {
+                'motion_object': id(motion),
+                'index': motion.get('index'),
+                'after_id': motion.get('after_id'),
+                'token': motion.get('token'),
+                'state': motion.get('state'),
+                'kind': motion.get('kind'),
+                'person_id': motion.get('person_id'),
+                'walker': [session.walker.x, session.walker.y],
+                'actor_choice': dict(panel.journey_actor_choice or {}),
+                'exit_choice': panel.journey_exit_choice,
+                'actor_combo': str(self._actor_combo(panel).get()),
+                'page': (None if session.view is None
+                         else session.view.get('phrase_key')),
+                'image': str(self._label(panel).cget('image')),
+            }
+
+        def to_l12(root, panel, session):
+            markers = list(panel.journey_markers)
+            kotar = marker_of(markers, 'actor', person_id='L1_3.P1_Kotar')
+            self._send_image(root, panel, clear_icon_point(kotar, markers))
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            self._wait_page(root, session, 16546)
+            for key in (13649, 15021, 13699):
+                keys = list(session.view['selectable_keys'])
+                numbered_replies(panel)[keys.index(key)].invoke()
+                root.update()
+            exit_marker = marker_of(panel.journey_markers, 'exit',
+                                    script='tg_exit_L1_2.scr')
+            self._send_image(root, panel,
+                             clear_icon_point(exit_marker,
+                                              panel.journey_markers))
+            button(panel, 'Take selected exit').invoke()
+            root.update()
+            self.assertEqual(session.level, 'l1_2')
+
+        def driver(root):
+            panel = self._panel(root)
+            session = runner.sessions[0]
+            to_l12(root, panel, session)
+            data['farewell'] = self._diary(session)
+            data['arrival'] = self._diary(session)
+            # the priest walk by right-click + Go
+            markers = list(panel.journey_markers)
+            priest = marker_of(markers, 'actor', person_id='L0.P741_priest1')
+            self._send_image(root, panel, caption_point(priest, markers))
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            motion = panel.journey_motion
+            self.assertEqual(motion['kind'], 'actor')
+            self.assertEqual(motion['person_id'], 'L0.P741_priest1')
+            before = sample(panel, session, motion)
+            # a right-click on ANOTHER actor is refused while walking; it is
+            # sent without an update so no timer can advance the walk
+            markers = list(panel.journey_markers)
+            other = next(marker for marker in markers
+                         if marker['kind'] == 'actor'
+                         and marker['person_id'] != 'L0.P741_priest1')
+            self._send_image(root, panel,
+                             clear_icon_point(other, markers),
+                             update=False)
+            self.assertIn('stop the active ground route first',
+                          text_of(panel.journey_status))
+            after = sample(panel, session, motion)
+            self.assertEqual(before, after)
+            data['refused'] = {'status': text_of(panel.journey_status)[:160],
+                               'before': before, 'after': after}
+            # the direct left-click on the SAME priest is the control: the
+            # hit is real, the guard refuses it too and the walk is kept
+            markers = list(panel.journey_markers)
+            priest = marker_of(markers, 'actor', person_id='L0.P741_priest1')
+            self._send_image(root, panel, caption_point(priest, markers),
+                             sequence='<Button-1>', update=False)
+            self.assertIn('stop the active route first',
+                          text_of(panel.journey_status))
+            self.assertEqual(sample(panel, session, motion), before)
+            data['left_click_control'] = {
+                'status': text_of(panel.journey_status)[:160],
+                'same_object': panel.journey_motion is motion}
+            # back to the priest and let this walk reach the page
+            markers = list(panel.journey_markers)
+            priest = marker_of(markers, 'actor', person_id='L0.P741_priest1')
+            self._send_image(root, panel, caption_point(priest, markers))
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            self._wait_page(root, session, 5224)
+            data['priest_open'] = self._diary(session)
+            self.assertEqual(list(session.view['selectable_keys']), [568])
+            numbered_replies(panel)[0].invoke()
+            root.update()
+            data['priest_close'] = self._diary(session)
+            # the direct left-click route to the same page, from idle
+            markers = list(panel.journey_markers)
+            priest = marker_of(markers, 'actor', person_id='L0.P741_priest1')
+            self._send_image(root, panel, caption_point(priest, markers),
+                             sequence='<Button-1>')
+            control_motion = panel.journey_motion
+            self.assertEqual(control_motion.get('kind'), 'actor')
+            self.assertEqual(control_motion.get('person_id'),
+                             'L0.P741_priest1')
+            self._wait_page(root, session, 5224)
+            data['left_priest_open'] = self._diary(session)
+            self.assertEqual(list(session.view['selectable_keys']), [568])
+            numbered_replies(panel)[0].invoke()
+            root.update()
+            data['left_priest_close'] = self._diary(session)
+            self._hidden(root)
+
+        with mock.patch.dict(os.environ, {'ZLATO2RE_JOURNEY_AUDIO': '0'}):
+            runner.run(driver)
+        self.assertEqual(runner.errors, [])
+        # the refused click moved no scheduled field at all
+        for key in ('motion_object', 'index', 'after_id', 'token', 'state',
+                    'kind', 'person_id', 'walker', 'actor_choice',
+                    'exit_choice', 'actor_combo', 'page', 'image'):
+            self.assertEqual(data['refused']['before'][key],
+                             data['refused']['after'][key], key)
+        self.assertIsNotNone(data['refused']['before']['after_id'])
+        self.assertTrue(data['left_click_control']['same_object'])
+        # the diary rows are actual rows, equal across the stages that do
+        # not author new entries, and the priest close adds none
+        self.assertEqual(data['farewell'], data['arrival'])
+        self.assertEqual(data['farewell'], data['priest_open'])
+        self.assertEqual(data['farewell'], data['priest_close'])
+        # the direct left-click route reaches the same state
+        self.assertEqual(data['farewell'], data['left_priest_open'])
+        self.assertEqual(data['farewell'], data['left_priest_close'])
+        self.assertTrue(data['priest_open']['rows'])
+        with open(os.path.join(MANIFEST_DIR, 'joined-acceptance.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(data, stream, ensure_ascii=False, indent=2,
                       default=list)
 
     def test_map_selection_safety(self):
