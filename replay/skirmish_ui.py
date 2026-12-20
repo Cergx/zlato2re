@@ -137,16 +137,44 @@ class SkirmishUI:
         # reason) rides with the details; it never changes the main line.
         main, _, report = text.partition('\n')
         wear = self.state.get('training_wear_detail')
-        if wear:
-            report = (report + '\n' if report else '') + wear
-        display = main + (('\n' + report) if report else '')
+        shown = (report + '\n' if report else '') + wear if wear else report
+        display = main + (('\n' + shown) if shown else '')
         report_label = self.state.get('skirmish_report_label')
         if self.label is not None:
             self.label.configure(text=main)
         if report_label is not None:
-            report_label.configure(text=report)
-        elif self.label is not None and report:
+            report_label.configure(text=shown)
+        elif self.label is not None and shown:
             self.label.configure(text=display)
+        # the last published status and its raw details: a refusal repeats
+        # them instead of erasing them (the controller is re-created per
+        # callback, so they live in the shared state)
+        self.state['skirmish_last_main'] = main
+        self.state['skirmish_last_report'] = report
+
+    def _show_wait(self, short):
+        """Explain a wait without erasing the last result.
+
+        The compact line keeps the last published status (round, turn,
+        LIFE, AP) with a short wait suffix, and the details keep their text
+        with the reason first. Nothing is replayed, predicted or debited.
+        """
+        last_main = self.state.get('skirmish_last_main') or ''
+        last_report = self.state.get('skirmish_last_report') or ''
+        wear = self.state.get('training_wear_detail')
+        main = ('%s | wait: %s' % (last_main, short)) if last_main else short
+        if self.label is not None:
+            self.label.configure(text=main)
+        report_label = self.state.get('skirmish_report_label')
+        parts = ['wait: ' + short]
+        if last_report:
+            parts.append(last_report)
+        if wear:
+            parts.append(wear)
+        if report_label is not None:
+            report_label.configure(text='\n'.join(parts))
+        elif self.label is not None and (last_report or wear):
+            self.label.configure(text=main + '\n' + '\n'.join(parts))
 
     def _button(self, text):
         if self.training_button is not None:
@@ -397,14 +425,14 @@ class SkirmishUI:
                        'training restores; no order can run' % down)
             return True
         if reason == 'hero attack in progress':
-            self._show('Skirmish hero attack in progress: wait for the '
-                       'presentation or turn Training off')
+            self._show_wait('hero attack in progress; turn Training off '
+                            'to stop it')
         elif reason == 'NPC turn in progress':
-            self._show('Skirmish NPC turn in progress: wait for control '
-                       'to return to the hero')
+            self._show_wait('NPC turn in progress; control returns to '
+                            'the hero')
         elif reason == 'move in progress':
-            self._show('Skirmish move in progress: wait for the arrival '
-                       'or turn Training off')
+            self._show_wait('move in progress; turn Training off to '
+                            'stop it')
         return reason is not None
 
     def walk_tick(self, now_ms):

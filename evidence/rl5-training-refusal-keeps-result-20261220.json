@@ -1,0 +1,20 @@
+{
+  "title": "An ordinary refusal keeps the shot result readable in the RL_5 Training viewer",
+  "date": "2026-12-20",
+  "iteration": "Iteration2734",
+  "cycle": "RE-C600 r1/G4",
+  "base_commit": "bceaa05209",
+  "prior": "evidence/rl5-last-ap-shot-handover-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k turn_feedback"
+  ],
+  "behavior": {
+    "red_before": "After the last-AP shot (label '[TRAIN] Skirmish r1 turn=hero: hero LIFE 80 EP 50 AP 0 | Ilon LIFE 79 | ammo 728', report 'hero attack vs ilon: hit 20 (LIFE 79, AP 0)'), a refused Attack, End turn or ground order replaced BOTH installed widgets: the label became 'Skirmish hero attack in progress: wait for the presentation or turn Training off' and the report became the wear detail ('Hero counter-attack ...'), so the shot outcome, round, turn and LIFE/AP disappeared. During the NPC turn the same refusals replaced the label with the NPC wait line.",
+    "fact": "SkirmishUI._show now records the last published compact line and raw details in the shared state (the controller is re-created per callback by _skirmish_ui(), which is why instance fields were lost), and the ordinary busy refusals go through _show_wait: the compact line keeps the last status with ' | wait: <reason>' and the details keep their text with the reason first. The model, rules, costs and turn order are unchanged; nothing is replayed, predicted or debited.",
+    "green_after": "At each refusal the label still shows 'turn=hero', 'Ilon LIFE 79', 'AP 0' (round 1, current hero) and the report still shows 'hit 20'; during the NPC response the last NPC line is kept with the wait reason. On return the fresh line is round 2 turn=hero (AP 38) with 'control returned to Hero' in the report, and the advertised next action really fired (one ammo 728 -> 727).",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at 1280x720 through the full Training button route."
+  },
+  "limits": "PORT_ONLY; one client size (1280x720), the Attack-button/preview-on route, one shot plus the stepped NPC response and one follow-up shot. Both sizes, the visible-body LMB/preview-off route and two full turns remain in RE-C600 r1. The wait text is feedback only; the refusal is still the same busy reason.",
+  "state_integrity": {"recorded_at_iteration": 2734},
+  "port_only": true
+}

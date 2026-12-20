@@ -9089,6 +9089,135 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         (out / 'preset.json').write_text(
             json.dumps(run, indent=1, default=str), encoding='utf-8')
 
+    def test_turn_feedback_keeps_the_shot_result(self):
+        """After the last-AP shot a refused Attack, End turn or order keeps
+        the shot result readable, and the advertised next action works."""
+        import json
+        flags = ('--training-wear', '--training-walk', '--training-npc-walk',
+                 '--training-npc-attacks', '--training-hero-reactions',
+                 '--training-hero-attacks')
+        run = {'refusals': [], 'labels': []}
+        self._hidden_run(1280, 720,
+                         lambda ctx: self._feedback_drive(ctx, run), flags)
+        out = os.path.join(ROOT, 'runs', 're-c600-2734')
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, 'feedback-probe.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(run, stream, indent=1, default=str)
+        rows = {row['tag']: row for row in run['labels']}
+        shot = rows['shot']
+        # the executed shot's outcome is readable before any refusal
+        self.assertIn('turn=hero', shot['label'])
+        self.assertIn('Ilon LIFE 79', shot['label'])
+        self.assertIn('hit 20', shot['report'])
+        # a refused attack, End turn or order explains the wait WITHOUT
+        # erasing the shot result or the round/turn/LIFE/AP line
+        for action in ('attack', 'end', 'move'):
+            row = rows['shot-refused-' + action]
+            self.assertIn('turn=hero', row['label'], action)
+            self.assertIn('Ilon LIFE 79', row['label'], action)
+            self.assertIn('AP 0', row['label'], action)
+            self.assertIn('hit 20', row['report'], action)
+            self.assertIn('wait', row['label'].lower(), action)
+            self.assertEqual(row['round'], 1, action)
+            self.assertEqual(row['current'], 'hero', action)
+            self.assertFalse(row['hero_attack'] is None, action)
+        # during the NPC response the same refusals keep the result and
+        # name the side that acts
+        for action in ('attack', 'end'):
+            row = rows['npc-refused-' + action]
+            self.assertIn('wait', row['label'].lower(), action)
+            self.assertIn('NPC', row['label'], action)
+            self.assertTrue(row['npc_turn'], action)
+        returned = rows['returned']
+        self.assertEqual((returned['round'], returned['current']), (2, 'hero'))
+        self.assertIn('control returned', returned['report'])
+        # the advertised next action really works
+        self.assertTrue(run['preview']['allowed'])
+        self.assertEqual(run['final']['ammo'], 727)
+        self.assertEqual(run['final']['round'], 2)
+
+    def _feedback_drive(self, ctx, run):
+        import time
+        root = ctx['root']
+        training, end, attack, ground = ctx['find'](root)
+
+        def point(cell):
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            return tuple(round(v) for v in view.world_to_widget(
+                (cell[0] * 12 + 6, cell[1] * 9 + 4)))
+
+        def pump(until, seconds):
+            stop = time.monotonic() + seconds
+            while time.monotonic() < stop:
+                root.update()
+                if until():
+                    return True
+                time.sleep(0.002)
+            return False
+
+        training.invoke()
+        root.update()
+        ui = ctx['captured'][-1]
+        mv = ui.movement
+        sk = ui.state['skirmish']
+
+        def capture(tag):
+            report = ui.state.get('skirmish_report_label')
+            rec = {'tag': tag,
+                   'label': str(ui.label.cget('text')),
+                   'report': (None if report is None
+                              else str(report.cget('text'))),
+                   'round': sk['round'], 'current': sk.get('current'),
+                   'ap': mv.combat.ap if mv.combat else None,
+                   'hero_attack': ui.state.get('hero_attack') is not None,
+                   'npc_turn': ui.state.get('npc_turn') is not None,
+                   'ilon_life': sk['state']['life']['ilon'],
+                   'hero_life': sk['state']['life']['hero']}
+            run['labels'].append(rec)
+            return rec
+
+        for cell in ((69, 86), (66, 86), (77, 85)):
+            ctx['click'](ground, *point(cell))
+            self.assertTrue(pump(
+                lambda: ui.state.get('walk_command') is None, 60), cell)
+        self.assertEqual(mv.combat.ap, 12)
+        attack.invoke()
+        root.update()
+        capture('shot')
+        root.update()
+        capture('shot-idle')
+        for action, call in (
+                ('attack', attack.invoke), ('end', end.invoke),
+                ('move', lambda: ctx['click'](ground, *point((69, 86))))):
+            call()
+            capture('shot-refused-' + action)
+            root.update()
+            capture('shot-refused-update-' + action)
+        self.assertTrue(pump(lambda: ui.state.get('npc_turn') is not None,
+                             10))
+        capture('npc-start')
+        for action, call in (
+                ('attack', attack.invoke), ('end', end.invoke),
+                ('move', lambda: ctx['click'](ground, *point((69, 86))))):
+            call()
+            capture('npc-refused-' + action)
+            root.update()
+            capture('npc-refused-update-' + action)
+        self.assertTrue(pump(lambda: ui.state.get('npc_turn') is None, 240))
+        capture('returned')
+        preview = ui.attack_preview()
+        run['preview'] = {'allowed': preview['allowed'],
+                          'text': str(ui.label.cget('text'))}
+        if preview['allowed']:
+            attack.invoke()
+            root.update()
+            capture('next-shot')
+        run['final'] = {'round': sk['round'], 'current': sk.get('current'),
+                        'ap': mv.combat.ap if mv.combat else None,
+                        'ammo': sum(left for _u, left in
+                                    sk['state']['ammo']['hero'])}
+
     def _last_ap_shot_drive(self, ctx, run):
         import time
         from PIL import ImageTk
