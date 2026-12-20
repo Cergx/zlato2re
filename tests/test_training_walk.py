@@ -1823,6 +1823,46 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual(counts[True], counts[False])
         self.assertEqual(len(counts[True]), 1)
 
+    def test_busy_last_ap_shot_matches_the_undisturbed_one(self):
+        # Attempts to attack, move, end the turn or tick the walk while the
+        # shot's presentation and the NPC run are pending change nothing:
+        # the final model and the turn journal equal the undisturbed run.
+        runs = {}
+        for busy in (False, True):
+            ui, sk = self._twelve_ap_route()
+            ui._attack()
+            record = ui.state.get('hero_attack')
+            attempts = []
+            for d in range(0, 1200):
+                if busy and d % 100 == 0:
+                    before = self._full_state(ui)
+                    ui.attack()
+                    ui.end_turn()
+                    ui.move(*self._screen_of((69, 86)))
+                    ui.walk_tick(9000 + d)
+                    attempts.append(self._full_state(ui) == before)
+                ui.hero_attack_tick(record['started'] + d)
+            turn = ui.state.get('npc_turn')
+            self.assertIsNotNone(turn)
+            now = 12000
+            for _ in range(30000):
+                if busy and now % 500 == 0:
+                    before = self._full_state(ui)
+                    ui.attack()
+                    ui.end_turn()
+                    ui.move(*self._screen_of((69, 86)))
+                    attempts.append(self._full_state(ui) == before)
+                if ui.state.get('npc_turn') is not turn:
+                    break
+                ui.npc_turn_tick(now)
+                now += 10
+            self.assertIsNone(ui.state.get('npc_turn'))
+            if busy:
+                self.assertTrue(attempts)
+                self.assertTrue(all(attempts))
+            runs[busy] = (self._final_model(ui), list(turn['events']))
+        self.assertEqual(runs[True], runs[False])
+
     def test_training_mode_full_requires_rl5_play(self):
         import contextlib
         import io

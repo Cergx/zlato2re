@@ -1,0 +1,19 @@
+{
+  "title": "RL_5 busy last-AP shot equals the undisturbed one; handback readout and restart verified",
+  "date": "2026-12-20",
+  "iteration": "Iteration2710",
+  "cycle": "RE-C597 r3/G6",
+  "base_commit": "155766bd02",
+  "prior": "evidence/rl5-last-ap-shot-handover-20261220.json, evidence/rl5-ordinary-shots-and-stale-hover-20261220.json",
+  "reproduction": [
+    "python tests/test_training_walk.py TrainingWalkTest.test_busy_last_ap_shot_matches_the_undisturbed_one",
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_last_ap_shot_through_the_hidden_viewer"
+  ],
+  "observations": {
+    "fact": "Interleaved Attack, End turn, ground order and walk_tick attempts during the shot presentation and the NPC run leave _full_state unchanged at every attempt, and the final model plus the turn journal equal the undisturbed run. In the hidden viewer the final status names turn=hero with AP, every executed hit line names its acting side (Ilon -> Hero), the details report ends with 'control returned', the attack is admitted, the LMB hint on the visible Ilon body offers the next shot, and an OFF/ON restart accepts a new order.",
+    "confidence": "PROVEN in the unit harness and in the withdrawn production Tk viewer at 1280x720 and 1440x1040."
+  },
+  "suites": {"test_training_walk": "93 OK", "test_skirmish_viewer_path": "65 OK"},
+  "state_integrity": {"recorded_at_iteration": 2710},
+  "port_only": true
+}

@@ -8624,6 +8624,19 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         final = sample('final')
         self.assertEqual((final['round'], final['ap']), (2, 38))
         self.assertFalse(final['npc'])
+        self.assertIn('turn=hero', final['label'])
+        # the acting side of every executed hit is named, and the handback
+        # leaves a readable result plus the next legal action
+        self.assertTrue(all(r['label'].startswith('Ilon -> Hero')
+                            for r in shown if ' hit ' in r['label']))
+        self.assertIn('control returned',
+                      str(ui.state['skirmish_report_label'].cget('text')))
+        self.assertTrue(ui.attack_preview()['allowed'])
+        ctx['send'](ground, '<Motion>',
+                    *self._lmb_visible_point(ctx, ground, ui))
+        root.update()
+        self.assertIn('LMB Ilon',
+                      str(ui.state['skirmish_lmb_hint'].cget('text')))
         # next order on the same battle: accepted and executed
         ctx['click'](ground, *point((75, 85)))
         self.assertTrue(pump(
@@ -8663,6 +8676,19 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertFalse(shot['walk'])
         run['shots'] = shots
         run['stale_hint'] = stale_hint
+        # OFF/ON restart: the restored session accepts a new order again
+        training.invoke()
+        root.update()
+        self.assertFalse(ui.training())
+        training.invoke()
+        root.update()
+        self.assertTrue(ui.training())
+        ctx['click'](ground, *point((75, 85)))
+        self.assertTrue(pump(
+            lambda: ui.state.get('walk_command') is None
+            and tuple(mv.current_cell) == (75, 85), 60))
+        run['restart'] = {'cell': tuple(mv.current_cell),
+                          'ap': mv.combat.ap, 'round': sk['round']}
         run['final'] = {k: v for k, v in final.items() if k != 'image'}
 
     def _ilon_approach_drive(self, ctx, run):
