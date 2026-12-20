@@ -1,7 +1,7 @@
-<!-- re-plan {"cycle_id":"RE-C601","revision":2,"status":"active","type":"offline PORT_ONLY RL_5 Training self-cast and movement","global_milestone":"G4","baseline_iteration":2743,"review_baseline":2746,"N":6,"decision":"revise_approach","review_budget":6,"preserved_iterations":[2744,2745,2746],"latest_review":"reviews/review-RE-C601-r1.md","cycle_hard_max":10,"next_iteration":2747,"review_by_iteration":2753,"review_by_exclusive":true,"review_due_after_iteration":2752,"operator_loop_command_required":true,"authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
-# RE-C601 r2/G4 — Cast a known self-spell, then move on the balance
+<!-- re-plan {"cycle_id":"RE-C601","revision":3,"status":"active","type":"offline PORT_ONLY RL_5 Training self-cast and movement","global_milestone":"G4","baseline_iteration":2743,"review_baseline":2748,"N":5,"decision":"revise_approach","review_budget":5,"preserved_iterations":[2744,2745,2746,2747,2748],"latest_review":"reviews/review-RE-C601-r2.md","cycle_hard_max":10,"next_iteration":2749,"review_by_iteration":2754,"review_by_exclusive":true,"review_due_after_iteration":2753,"operator_loop_command_required":true,"authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
+# RE-C601 r3/G4 — Cast a known self-spell, then move on the balance
 
-[Interval review](reviews/review-RE-C601-r1.md) · [r1 plan](reviews/archive/RE-C601/task-plan-r1.md) · [Preserved reports](reviews/archive/RE-C601/iteration-reports-r1-to-r2.md)
+[Interval review](reviews/review-RE-C601-r2.md) · [r2 plan](reviews/archive/RE-C601/task-plan-r2.md) · [Preserved reports](reviews/archive/RE-C601/iteration-reports-r2-to-r3.md)
 
 **Decision: `revise_approach`.** Keep the player outcome: read the cost and
 effect, reach the indicated cell on the remaining AP, retain the turn and
@@ -9,13 +9,17 @@ spell choice on refusal, and leave Training with the original state intact.
 Observe the action from dispatch through completion instead of inferring it
 from a pending slot sampled after refresh.
 
-**What r1 established.** At both sizes `dark_boiling_blood` took LIFE/EP/AP
+**What is established.** At both sizes `dark_boiling_blood` took LIFE/EP/AP
 from **80/50/38 to 60/37/18**. The [corrected record](evidence/rl5-self-cast-then-move-20261220.json)
-supersedes the original report's 30 starting AP. The hero moved and sampled
-AP agreed. The NPC busy guard and unaffordable refusal kept the sampled
-values and choice. Only the latter has a matched sampled continuation.
-Neither an unchanged local turn reference nor a cell that never moved
-establishes recovery.
+supersedes the original report's 30 starting AP. [2747](evidence/rl5-exact-settlement-20261220.json)
+supports the forecast endpoint (75,81) and net cost (2 AP), not a count of
+orders. In a separate [2748 run](evidence/rl5-busy-cast-turn-continuity-restore-20261220.json)
+Cast was refused, control returned to the hero in round 2 and Training off
+restored the changed pool mirror. Five events on a retained turn do not
+prove that same run finished. There was no hero displacement in this branch
+and both combat references were absent. Keep the matched idle refusal;
+it is not a quiet comparison for busy play. No duplicate or cancellation
+has been demonstrated.
 
 ## One consumer route, including refusal and recovery
 
@@ -35,30 +39,45 @@ Keep separate traces by run, size and branch under `runs/`.
 2. **Follow one ground click.** From (73,81) check (75,81) against the live
    map transform, viewport, ground hit, reach and quoted route cost **on
    18 AP**. Record widget coordinates, indicated cell, dispatched target
-   and accepted route. Send one registered click. Observe [executor binding](replay/combat_sim.py#L1594-L1609),
-   each charged step and completion, including completion inside dispatch.
-   Compare each debit with the route cost; require requested = settled cell,
-   total cost equal to the quote, no residual order, extra debit or stale
-   credit. Check battle and executor AP from binding, LIFE/EP, alive and
-   the saved mirror at each mutation and settlement. The r1 samples
-   18 → 17 → 16 are a cross-check, not the cost oracle. Timeout, replacement
-   or another dispatch fails; never retry just because nothing is pending.
+   and accepted route. Install observers **before** the registered click,
+   not after `update`. Distinguish the isolated forecast from the live
+   [begin and publication](replay/skirmish_ui.py#L958-L983). Require one
+   dispatch, one [binding](replay/combat_sim.py#L1594-L1609), one contiguous
+   `walk_command` run and one [normal finish](replay/skirmish_ui.py#L458-L482).
+   Catch completion inside the callback; do not click again if the slot
+   is empty on return. A timeout, gap, restart, replacement or cancellation
+   fails. Compare the live route and terminal cell to the forecast and
+   indicated target. Sum actual step debits, not just endpoint subtraction:
+   require total = quote = net AP loss. Check executor and battle AP from
+   binding, LIFE/EP, alive and mirror at each mutation and settlement.
+   Advance ordinary ticks after finish without input: no further work
+   from this click, duplicate event, residual order or AP change.
 3. **Prove the refused cast did not interrupt play.** Pair ordinary hero
    movement/attack and NPC busy attempts with quiet runs omitting only
    Cast. Include the idle `Demo cast dark_control_last refused: unaffordable`
    branch after the first success. Capture [the applicable reason](replay/skirmish_ui.py#L419-L432)
    and state at callback entry and return before nested updates. Read live
    action slots on each side. Require the same [NPC turn, token and run](replay/skirmish_ui.py#L994-L1015)
-   to survive refusal and finish normally once, not cancellation or just
-   `None`. Trace hero completion too. Compare owner, round, events, pending
-   work, choice, LIFE/EP/AP, alive, mirror, positions and both RNG streams
-   through settlement and the next legal action. Account for ordinary ticks;
-   no debit, effect, choice loss, RNG advance or turn change from refusal.
-4. **Restore after real displacement.** Toggle off after moving and casting.
-   Before re-entry compare every [snapshot field](replay/skirmish_ui.py#L19-L63)
-   with the independent pre-ON values: full saved cast, cast index, prior
-   battle, all movement fields including route and camera, float position,
-   occupancy, control cell, combat binding and all combat fields. Also check
+   to survive refusal and [finish normally once](replay/skirmish_ui.py#L1161-L1172),
+   not cancellation or just `None`. Trace hero completion too. Without
+   reset, re-entry or reissuing the interrupted action, take the next legal
+   hero action on both branches and follow it to settlement. Compare the
+   ordered events (not just counts), owner, round, positions, pending work,
+   choice, LIFE/EP/AP, alive, mirror and both `rng` and `arm_rng` at matched
+   stages. Account for ordinary ticks; no debit, effect, choice loss, RNG
+   advance or turn change from refusal.
+4. **Restore after real displacement.** On the same cast-and-walk run
+   show the changed fields before OFF. Diff the independent pre-ON values
+   against the live state after OFF and refresh, **before** re-entry. Require
+   an empty structural diff for every [snapshot field](replay/skirmish_ui.py#L19-L63):
+   full saved cast, cast index, prior battle, all movement fields including
+   route, progress and camera, float position, occupancy contents, actual
+   `route_world.control_cell`, combat binding and its AP, max AP, accumulator,
+   turn activity, reach and stopped state. Capture those fields while bound.
+   If originally unbound, require removal of the new binding and explicit
+   absence of combat fields; that does not prove restoration of a pre-bound
+   executor. Never substitute object identity or snapshot keys for values.
+   Also check
    the backing and displayed selector rows and selection present on this
    route; record absence explicitly. Require no stale walk, attack or NPC
    work after refresh. Re-enter, verify restored pools separately and check
@@ -85,14 +104,15 @@ and unrelated changes. No game data, PNGs, dumps or saves in commits.
 
 ## Accounting
 
-Cycle baseline **2743**. Preserve all three starts and reports **2744–2746**
-(completed; none failed, interrupted or unfinished). Review baseline **2746**,
-**N=6** of seven remaining under ten. First possible start **2747**; review
-after **2752**, before **2753**, or early on acceptance, material invalidation,
-necessary protected change or repeated equivalent failures without a useful
-alternative. Count failed and interrupted starts. These are dependencies,
-not a quota. Repair local problems and pivot within scope. Stop immediately
-for safety, STOP or pause.
+Cycle baseline **2743**. Preserve all five starts and reports **2744–2748**
+(completed; 2747 recorded late, counted once; none failed, interrupted or
+unfinished). Review baseline **2748**, **N=min(6, 10−5)=5**. First possible
+start **2749**. Review early on acceptance, material invalidation, necessary
+protected change or repeated equivalent failures without a useful alternative.
+At **2753** close honestly, partial if needed; no 2754 in this cycle.
+Count failed and interrupted starts. These are dependencies, not a quota.
+Repair local problems and pivot within scope. Stop immediately for safety,
+STOP or pause.
 
 Default verifies the revision, aligns STATE/NEXT and applies `revise`.
 No cycle close, REPORTS reset, activation or reporter. Only after valid

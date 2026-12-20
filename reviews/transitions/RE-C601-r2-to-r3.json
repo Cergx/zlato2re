@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C601",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2743,
+  "review_baseline": 2748,
+  "review_budget": 5,
+  "next_iteration": 2749,
+  "review_by_iteration": 2754,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2753,
+  "preserved_iterations": [
+    2744,
+    2745,
+    2746,
+    2747,
+    2748
+  ],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [
+    2747
+  ],
+  "outcomes": {
+    "2744": "completed",
+    "2745": "completed",
+    "2746": "completed",
+    "2747": "completed",
+    "2748": "completed"
+  },
+  "review_path": "reviews/review-RE-C601-r2.md",
+  "review_sha256": "541cb346339a7d721fc8b526ddd6069265da65c39aaeb11a4b4950612e05768a",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "pre_revision_path": "reviews/transitions/RE-C601-r2-to-r3.pre-revision-ready.json",
+  "pre_revision_sha256": "0d53d9dd5ca7aa1b55149401b158f328d3e7b4de02b0560a6448a2aecaffa469",
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C601-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "next_cycle": "RE-C601",
+  "disposition_path": "reviews/archive/RE-C601/revision-r2-to-r3.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C601/task-plan-r2.md",
+      "sha256": "9b3eb5588a8244f9f5ce93a979db857cffd2d0ff28f07443a673cc59e040a0c1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C601/iteration-reports-r2-to-r3.md",
+      "sha256": "f5e270ff158754cf4d0837d6636608f70339034a5ca46fbe65814ff9097209a8"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C601/revision-r2-to-r3.json",
+      "sha256": "ecbc6f40c5cd9e83368bd765609fc9255817160beb76e9dfb4cba676af93458e"
+    }
+  ],
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_alignment": "- Current NEXT: RE-C601 r3/G4 revise_approach. Baseline 2743, review baseline 2748, N=5. Preserve 2744–2748 including late 2747. 2747: forecast endpoint and net debit supported (evidence/rl5-exact-settlement-20261220.json), not single-order completion. 2748: refusal, hero return and changed mirror restored, not uninterrupted play or full rollback. After verified bridge, verify-revision, revise and continuation gates, begin 2749 before work. Trace one click through finish and idle ticks, pair busy and quiet runs through the next settled action and structurally compare pre-ON with OFF after displacement at both sizes. Review on acceptance or at latest after 2753; close at the ceiling. Offline PORT_ONLY, hidden Tk only. C8 parked; no night extension, game, DXWnd, visible windows, desktop input/capture, legacy access or push.",
+  "next_plan_sha256": "e3c5f71a594277e2f568918d1747ede170632d598f768947a4b464ce2085b950",
+  "global_plan_sha256": "6cd8ddca4d2041cee3eb19f573add46d26de63c7805723608fca50250761af1d",
+  "user_actions_sha256": "47cdc072fa2615461f4cf38e965d7d5e8979b94fe3b38ab220263bdde4bdd02e",
+  "reports_sha256": "54a1629dc3a4a5ef2fe19305cc1dd19913d001dae36d6f64aa13a250b276c832",
+  "disposition_sha256": "ecbc6f40c5cd9e83368bd765609fc9255817160beb76e9dfb4cba676af93458e"
+}

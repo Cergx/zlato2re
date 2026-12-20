@@ -1,4 +1,4 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2746
+# Autonomous RE global plan — 2026-12-20 · Iteration 2748
 
 **RE-C600 closed partial at ten starts.** [Final review](reviews/review-RE-C600.md).
 In RL_5 Training, a refusal during a shot preserves its result and the
@@ -9,13 +9,14 @@ verified, not one order, pre-tick capture or post-move equality.
 
 ## Current strategy
 
-**RE-C601 r2/G4 — [cast a known self-spell and move on the balance](AUTONOMOUS_RE_TASK_PLAN.md).**
-Baseline 2743; [r1 review](reviews/review-RE-C601-r1.md) covers 2744–2746.
-Review baseline 2746, N=6. The cast leaves 18 of 38 AP. The hero moved;
-refusals kept the sampled choice and pools. Verify readable controls and one
-reachable order through exact settlement. Compare interrupted and quiet
-branches through the next action, then check full restoration after moving
-and a fresh cast on re-entry. Keep fixes and both-size viewer checks together.
+**RE-C601 r3/G4 — [cast a known self-spell and move on the balance](AUTONOMOUS_RE_TASK_PLAN.md).**
+Baseline 2743; [r1](reviews/review-RE-C601-r1.md) and [r2](reviews/review-RE-C601-r2.md)
+cover 2744–2748. Review baseline 2748, N=5 to the ten-start ceiling.
+The cast leaves 18 of 38 AP. The hero reaches the forecast cell for 2 AP.
+A separate refused Cast precedes a round-2 return and a real mirror restore.
+Trace a single click from dispatch through finish, compare busy and quiet
+play through the next settled action, and check full rollback after the
+cast and walk. Keep fixes and both-size withdrawn viewer checks together.
 
 This is a deterministic PORT_ONLY projection, not a native spellbook or
 random draw. Leave last-AP killing shots unclaimed and C8 parked without
@@ -35,7 +36,7 @@ remain parked, not prerequisites for this consumer.
 | G1 Dialogue and effects | Bounded Kotar and Commander closes, re-entry and reward conservation in the port | General authored effects, owner and Journal continuity across play |
 | G2 Start, movement and interaction | Calculated Journey speaker selection, moving refusal, approach, Kotar dialogue and travel to the priest | Uninterrupted walk and earned state across choices, integrated fresh start, occupancy and native comparison |
 | G3 Inventory, equipment and trade | Journey ownership/detail, bounded transactions, RL_5 read-only saved records and candidate wear directories | Saved detail continuity, equip/use/transfer and persistence; worn set → active wear profile unproved |
-| G4 Travel, combat, quests and ending | Finite travel and quest handoffs, stepped RL_5 Training handover, shot feedback, known self-cast debit and sampled movement, bounded calculations and separate native observations | Exact settlement, turn continuity and restoration, feedback through NPC response, connected progression and ending; RL_24/P55/Diary and C593 retaliation route parked |
+| G4 Travel, combat, quests and ending | Finite travel and quest handoffs, stepped RL_5 Training handover, shot feedback, known self-cast debit and forecast movement endpoint and net cost, bounded calculations and separate native observations | Single-order completion, turn continuity and full restoration, feedback through NPC response, connected progression and ending; RL_24/P55/Diary and C593 retaliation route parked |
 | G5 Save and load | Finite PORT_ONLY checkpoints, held refusal/retry and fresh readers for specific states | General world, actor, owner, script, quest and date restoration without loss or duplicate effects |
 | G6 Presentation and fidelity | Resource-backed movement frames, resolved participant bodies and diagnostic markers; bounded UI and audio | Wear draw order, anchor and save changes in the final frame; participant ordering, occlusion and native comparison |
 

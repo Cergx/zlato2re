@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C601",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2743,
+  "review_baseline": 2748,
+  "review_budget": 5,
+  "next_iteration": 2749,
+  "review_by_iteration": 2754,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2753,
+  "preserved_iterations": [
+    2744,
+    2745,
+    2746,
+    2747,
+    2748
+  ],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [
+    2747
+  ],
+  "outcomes": {
+    "2744": "completed",
+    "2745": "completed",
+    "2746": "completed",
+    "2747": "completed",
+    "2748": "completed"
+  },
+  "review_path": "reviews/review-RE-C601-r2.md",
+  "review_sha256": "541cb346339a7d721fc8b526ddd6069265da65c39aaeb11a4b4950612e05768a",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "pre_revision_path": "reviews/transitions/RE-C601-r2-to-r3.pre-revision-ready.json",
+  "pre_revision_sha256": "0d53d9dd5ca7aa1b55149401b158f328d3e7b4de02b0560a6448a2aecaffa469",
+  "status": "superseded",
+  "superseded_review_baseline": 2746,
+  "superseded_review_budget": 6,
+  "iteration_range": [
+    2744,
+    2748
+  ],
+  "cycle_started_iteration_ids": [
+    2744,
+    2745,
+    2746,
+    2747,
+    2748
+  ],
+  "final_interval_iteration_ids": [
+    2747,
+    2748
+  ],
+  "remaining_ceiling_starts": 5,
+  "canonical_reports": [
+    {
+      "iteration": 2744,
+      "iteration_id": "Iteration2744",
+      "cycle_id": "RE-C601",
+      "outcome": "completed",
+      "body_sha256": "b6d68eb50149e921222a37fe59477f1eeb3cd78e846ed5077aff7dfde340f1fe"
+    },
+    {
+      "iteration": 2745,
+      "iteration_id": "Iteration2745",
+      "cycle_id": "RE-C601",
+      "outcome": "completed",
+      "body_sha256": "a6842bdf21d1405f1016cf293f0b621222dda683d7baf413c5bf926fcba93d3a"
+    },
+    {
+      "iteration": 2746,
+      "iteration_id": "Iteration2746",
+      "cycle_id": "RE-C601",
+      "outcome": "completed",
+      "body_sha256": "905e9203dda5cca6a54581213c3b9c8541325676e870049e5202830bacadf4cf"
+    },
+    {
+      "iteration": 2747,
+      "iteration_id": "Iteration2747",
+      "cycle_id": "RE-C601",
+      "outcome": "completed",
+      "body_sha256": "06e962ccab96973608139cc3aa840fce7bbfae6e13b4f44c21d709d68d54ade3"
+    },
+    {
+      "iteration": 2748,
+      "iteration_id": "Iteration2748",
+      "cycle_id": "RE-C601",
+      "outcome": "completed",
+      "body_sha256": "9c87eb62a8b264ae9a3c62c31072d2eb9b0a02f647f893dd1451efb423f24a29"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C601/task-plan-r2.md",
+      "sha256": "9b3eb5588a8244f9f5ce93a979db857cffd2d0ff28f07443a673cc59e040a0c1"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C601/iteration-reports-r2-to-r3.md",
+      "sha256": "f5e270ff158754cf4d0837d6636608f70339034a5ca46fbe65814ff9097209a8"
+    }
+  },
+  "outcome": "Partial PORT_ONLY. The cast leaves 18 AP and the hero reaches (75,81) at the forecast net cost of 2 AP. After a busy refusal the hero returns in round 2; Training off restores the changed pool mirror. Neither one uninterrupted order nor continuation of the same turn nor structural rollback after movement is established. Only r2 is superseded.",
+  "budget_reason": "Early review after two r2 starts. Replace post-refresh inference with observation of one live command, paired continuations and an independent pre-ON comparison. N=min(6,10-5)=5. No night extension."
+}

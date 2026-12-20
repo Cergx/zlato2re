@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C601",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2743,
+  "review_baseline": 2748,
+  "review_budget": 5,
+  "next_iteration": 2749,
+  "review_by_iteration": 2754,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2753,
+  "preserved_iterations": [
+    2744,
+    2745,
+    2746,
+    2747,
+    2748
+  ],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [
+    2747
+  ],
+  "outcomes": {
+    "2744": "completed",
+    "2745": "completed",
+    "2746": "completed",
+    "2747": "completed",
+    "2748": "completed"
+  },
+  "review_path": "reviews/review-RE-C601-r2.md",
+  "review_sha256": "541cb346339a7d721fc8b526ddd6069265da65c39aaeb11a4b4950612e05768a",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "9b3eb5588a8244f9f5ce93a979db857cffd2d0ff28f07443a673cc59e040a0c1",
+    "AUTONOMOUS_RE_REPORTS.md": "f5e270ff158754cf4d0837d6636608f70339034a5ca46fbe65814ff9097209a8",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "e322726d06e909d806f7746821fce0a6063a8120e61297aeb2799d3a19e41e15",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "47cdc072fa2615461f4cf38e965d7d5e8979b94fe3b38ab220263bdde4bdd02e",
+    "reviews/review-RE-C601-r2.md": "541cb346339a7d721fc8b526ddd6069265da65c39aaeb11a4b4950612e05768a",
+    "reviews/workflow-status.json": "60d4422fc2e89ced82676e57cd9ad4ff442ad73fdc09f24e20667142f79032ff"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C601/task-plan-r2.md",
+    "reports": "reviews/archive/RE-C601/iteration-reports-r2-to-r3.md"
+  },
+  "helper_decision": "review_pending",
+  "review_trigger": "RE-C601 r2 interval review early on acceptance after Iterations 2747-2748: exact settlement of the ground order with AP left (product forecast equal to the real run), and the busy-cast refusal interrupting nothing (NPC turn completed, Training off restored every snapshot field by identity).",
+  "pending_review": {
+    "status": "pending",
+    "cycle_id": "RE-C601",
+    "reason": "RE-C601 r2 interval review early on acceptance after Iterations 2747-2748: exact settlement of the ground order with AP left (product forecast equal to the real run), and the busy-cast refusal interrupting nothing (NPC turn completed, Training off restored every snapshot field by identity).",
+    "agent_id": null
+  },
+  "prior_activation": {
+    "id": "RE-C600-to-RE-C601",
+    "receipt": "reviews/transitions/RE-C600.json"
+  },
+  "prior_transition": {
+    "id": "RE-C601-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C601-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
+  },
+  "global_plan_preimage": "# Autonomous RE global plan — 2026-12-20 · Iteration 2746\n\n**RE-C600 closed partial at ten starts.** [Final review](reviews/review-RE-C600.md).\nIn RL_5 Training, a refusal during a shot preserves its result and the\nplayer sees when AP-zero handover is pending. The NPC announcement still\nerases the result and pools, and refusals still promise a return even on\na potentially lethal turn. Movement after the second living return is\nverified, not one order, pre-tick capture or post-move equality.\n\n## Current strategy\n\n**RE-C601 r2/G4 — [cast a known self-spell and move on the balance](AUTONOMOUS_RE_TASK_PLAN.md).**\nBaseline 2743; [r1 review](reviews/review-RE-C601-r1.md) covers 2744–2746.\nReview baseline 2746, N=6. The cast leaves 18 of 38 AP. The hero moved;\nrefusals kept the sampled choice and pools. Verify readable controls and one\nreachable order through exact settlement. Compare interrupted and quiet\nbranches through the next action, then check full restoration after moving\nand a fresh cast on re-entry. Keep fixes and both-size viewer checks together.\n\nThis is a deterministic PORT_ONLY projection, not a native spellbook or\nrandom draw. Leave last-AP killing shots unclaimed and C8 parked without\na sourced draw. Review and reporting gates apply.\n\n[One session](runs/night-autonomy-20261220/session.json), 2026-12-20\n00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,\ndesktop input/capture, legacy access or push. No game data, PNGs, dumps\nor saves in commits. The [18 December queue](docs/NIGHT_QUEUE_2026-12-18.md)\nended under R10 with zero game sessions. Its [unmet wear dependencies](reviews/archive/RE-C597/task-plan-r1.md)\nremain parked, not prerequisites for this consumer.\n\n## System and blocker ledger — all milestones PARTIAL\n\n| ID | Supported scope | Remaining boundary |\n| --- | --- | --- |\n| G1 Dialogue and effects | Bounded Kotar and Commander closes, re-entry and reward conservation in the port | General authored effects, owner and Journal continuity across play |\n| G2 Start, movement and interaction | Calculated Journey speaker selection, moving refusal, approach, Kotar dialogue and travel to the priest | Uninterrupted walk and earned state across choices, integrated fresh start, occupancy and native comparison |\n| G3 Inventory, equipment and trade | Journey ownership/detail, bounded transactions, RL_5 read-only saved records and candidate wear directories | Saved detail continuity, equip/use/transfer and persistence; worn set → active wear profile unproved |\n| G4 Travel, combat, quests and ending | Finite travel and quest handoffs, stepped RL_5 Training handover, shot feedback, known self-cast debit and sampled movement, bounded calculations and separate native observations | Exact settlement, turn continuity and restoration, feedback through NPC response, connected progression and ending; RL_24/P55/Diary and C593 retaliation route parked |\n| G5 Save and load | Finite PORT_ONLY checkpoints, held refusal/retry and fresh readers for specific states | General world, actor, owner, script, quest and date restoration without loss or duplicate effects |\n| G6 Presentation and fidelity | Resource-backed movement frames, resolved participant bodies and diagnostic markers; bounded UI and audio | Wear draw order, anchor and save changes in the final frame; participant ordering, occlusion and native comparison |\n\n## Whole-project completion criteria\n\n`project_complete:false`. Deliver a reproducibly runnable build from packaged\nfresh start to ending. Movement, input, interaction, dialogue, inventory,\nequipment, travel, combat, loot, trade, quests and save/load must work together.\nVerify camera, rendering, UI and sound on those routes. Require a proven native\ncontract, port and observing regressions with reproducible comparisons, protected\ninputs and owned cleanup. Distinguish calculated behavior, captured/admitted\ncases, PORT_ONLY behavior and unknowns. A viewer, parser or fixture alone is not\na finished slice.\n\nSTATE owns facts and the sole NEXT; `AUTONOMOUS_RE_TASK_PLAN.md` owns cycle\nscope. See `AUTONOMOUS_RE_LOOP.md` and the cycle workflow for gates. Consult\n[history](docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md) selectively. The detailed\npre-compaction ledger, limits and corrections remain verbatim in\n[the C594 archive](reviews/archive/RE-C594/global-plan.md).\n"
+}
