@@ -46,3 +46,14 @@
 - Limit: PORT_ONLY value-level sampling; the matched control omits only the busy attempt - a run without the executed cast diverges in AP/turn structure, so it is not a valid control and the cast's isolation is proven by the consecutive samples around it.
 - entry_cast_isolation 1 OK (22 s). evidence/rl5-entry-cast-isolation-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2758, "iteration_id": "Iteration2758", "cycle_id": "RE-C602", "started_utc": "2026-12-20T16:41:15.452428+00:00"} -->
+
+<!-- re-report {"iteration": 2758, "iteration_id": "Iteration2758", "cycle_id": "RE-C602", "outcome": "completed", "body_sha256": "316498176ea49e063199ce8da52aac0d1b2ed95a865ae374af4615a88af996f7"} -->
+## Iteration2758 (RE-C602 r2/G4): the busy cast on the admitted entry changes nothing
+
+- Correction of 2757: its busy attempt ran at index 1 (the refused entry). Here the attempt runs during an NPC turn at index 0, while the first entry's own projection is admitted.
+- At 1280x720 and 1440x1040 the callback-entry label is `Demo cast refused: NPC turn in progress - no cast was made, the spellbook choice is kept`, and the full sample (pools, LIFE, alive, mirror, index, round, current, positions, cell, pending, `rng`, `arm_rng`) is equal before and after the synchronous refusal. The NPC turn completes normally (5 ordered events, not cancelled, hero back in round 2) and the busy run's returned sample, ordered events and turn summary equal the quiet run.
+- A tick after the callback can repaint the NPC stage over the refusal (observed at 1280x720, not at 1440x1040), so the refusal is read at callback entry. After the return the executed cast still changes only pools/LIFE/mirror/index.
+- entry_cast_isolation 1 OK (22 s). evidence/rl5-admitted-entry-busy-isolation-20261220.json.
+<!-- /re-report -->

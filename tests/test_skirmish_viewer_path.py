@@ -9694,10 +9694,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
     def test_training_entry_cast_isolation(self):
         """The executed first entry changes only its projected pools, LIFE,
         mirror and choice index; idle ticks change nothing; a busy attempt
-        on it during the NPC turn keeps everything and the response completes
-        exactly like the quiet branch."""
+        on the ADMITTED first entry during the NPC turn keeps everything and
+        the response completes exactly like the quiet branch."""
         import json
-        out = os.path.join(ROOT, 'runs', 're-c602-2757')
+        out = os.path.join(ROOT, 'runs', 're-c602-2758')
         os.makedirs(out, exist_ok=True)
         for width, height in ((1280, 720), (1440, 1040)):
             where = (width, height)
@@ -9717,7 +9717,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 runs[attempt] = run
             run = runs[True]
             # idle ticks without input change nothing
-            self.assertEqual(run['idle'], run['cast']['before'], where)
+            self.assertEqual(run['idle'], run['baseline'], where)
             # the executed cast changes exactly pools, LIFE, mirror, index
             before, after = run['cast']['before'], run['cast']['after']
             expected = run['cast']['projection']
@@ -9737,13 +9737,14 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertEqual(after['mirror'],
                              [after['life'], after['pools'][0],
                               after['pools'][1]], where)
-            # busy attempt on the admitted entry: refused, nothing changes
+            # busy attempt on the admitted first entry: refused, nothing
+            # changes, and its own projection admits a cast
             busy = run['busy']
+            self.assertEqual(busy['before']['cast_index'], 0, where)
+            self.assertTrue(busy['projection']['cast'], (where, busy))
             self.assertIn('refused', busy['label'].lower(), where)
             self.assertIn('choice is kept', busy['label'], where)
             self.assertEqual(busy['before'], busy['after'], where)
-            self.assertEqual(busy['after']['cast_index'],
-                             after['cast_index'], where)
             self.assertTrue(run['npc_completed'], where)
             self.assertFalse(run['turn_status']['cancelled'], where)
             self.assertGreater(run['turn_status']['events'], 0, where)
@@ -9810,31 +9811,33 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     'arm_rng': sk['arm_rng'].getstate()}
 
         baseline = sample()
+        run['baseline'] = baseline
         for _ in range(10):
             root.update()
         run['idle'] = sample()
-        entry = entries[0]
-        projection = spell_cast_projection(
-            (baseline['life'], baseline['pools'][0], baseline['pools'][1]),
-            inputs[1], inputs[2], inputs[3], entry)
-        cast.invoke()
-        root.update()
-        run['cast'] = {'entry': entry, 'projection': projection,
-                       'before': baseline, 'after': sample(),
-                       'label': str(ui.label.cget('text'))}
-        # the NPC turn: a busy attempt keeps the (still admitted) entry
+        # the NPC turn first, while the first entry is still admitted
         end.invoke()
         run['npc_started'] = pump(
             lambda: ui.state.get('npc_turn') is not None, 10)
         turn = ui.state.get('npc_turn')
         busy_before = sample()
+        busy_index = busy_before['cast_index'] % len(entries)
+        busy_projection = spell_cast_projection(
+            (busy_before['life'], busy_before['pools'][0],
+             busy_before['pools'][1]),
+            inputs[1], inputs[2], inputs[3], entries[busy_index])
+        busy_label = None
         if attempt:
             cast.invoke()
-            root.update()
+            # the callback's own label, before the running NPC tick repaints
+            busy_label = str(ui.label.cget('text'))
         busy_after = sample()
-        run['busy'] = {'attempt': attempt, 'before': busy_before,
-                       'after': busy_after,
-                       'label': str(ui.label.cget('text'))}
+        run['busy'] = {'attempt': attempt, 'entry': entries[busy_index],
+                       'projection': busy_projection,
+                       'before': busy_before, 'after': busy_after,
+                       'label': busy_label}
+        root.update()
+        run['busy']['label_after_tick'] = str(ui.label.cget('text'))
         run['npc_completed'] = pump(
             lambda: ui.state.get('npc_turn') is None, 240)
         run['returned'] = sample()
@@ -9845,6 +9848,18 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             'events': len(turn['events']) if turn else 0}
         run['turns'] = {'round_after': sk['round'],
                         'current_after': sk.get('current')}
+        # then the executed entry: only its projected fields may change
+        before_cast = sample()
+        entry = entries[0]
+        projection = spell_cast_projection(
+            (before_cast['life'], before_cast['pools'][0],
+             before_cast['pools'][1]),
+            inputs[1], inputs[2], inputs[3], entry)
+        cast.invoke()
+        root.update()
+        run['cast'] = {'entry': entry, 'projection': projection,
+                       'before': before_cast, 'after': sample(),
+                       'label': str(ui.label.cget('text'))}
 
     def _unaffordable_drive(self, ctx, run, stop_after):
         """Cast until a refusal (stop_after None) or exactly stop_after

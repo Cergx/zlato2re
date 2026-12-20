@@ -1,0 +1,18 @@
+{
+  "title": "Busy Cast on the admitted first entry changes nothing and the NPC turn equals a quiet branch; the later executed cast changes only its projected fields",
+  "date": "2026-12-20",
+  "iteration": "Iteration2758",
+  "cycle": "RE-C602 r2/G4",
+  "base_commit": "3e49d32106",
+  "prior": "evidence/rl5-entry-cast-isolation-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k entry_cast_isolation"
+  ],
+  "behavior": {
+    "fact": "In the withdrawn RL_5 Training viewer at 1280x720 and 1440x1040 (--training-mode full), during an NPC turn with cast_index 0 and the first entry's own projection admitted (cast true), the Cast callback's label at entry is 'Demo cast refused: NPC turn in progress - no cast was made, the spellbook choice is kept' and the complete sample (pools, LIFE, alive, mirror, index, round, current, positions, cell, pending work, rng, arm_rng) is equal before and after the synchronous refusal. The NPC turn completes normally (5 ordered events, not cancelled, hero returns in round 2); the busy run's returned sample, ordered NPC events and turn summary equal the quiet run. A tick after the callback can repaint the NPC stage line over the refusal (observed at 1280x720, not at 1440x1040), so the refusal is read at callback entry. After the return the executed cast changes only pools [50,38]->[37,18], LIFE 80->60, mirror (60,37,18) and index 0->1.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY value-level hidden-Tk comparison; one save fixture, one NPC turn; the quiet control omits only the busy attempt; a run without the executed cast diverges in AP/turn structure and is not a valid control, so the cast's isolation rests on the consecutive samples around it.",
+  "state_integrity": {"recorded_at_iteration": 2758},
+  "port_only": true
+}
