@@ -128,3 +128,14 @@ evidence/rl5-journey-earned-consumers-20261220.json.
 
 PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2729, "iteration_id": "Iteration2729", "cycle_id": "RE-C599", "started_utc": "2026-12-20T08:44:15.010403+00:00"} -->
+
+<!-- re-report {"iteration": 2729, "iteration_id": "Iteration2729", "cycle_id": "RE-C599", "outcome": "completed", "body_sha256": "4b3a4391ad16a1ee3fab7b7979e56b7941d94bbb525c1633c702b562ee192be1"} -->
+## Iteration2729 (RE-C599 r2): RL_5 inventory and try-on continuity across a training battle
+
+- The hidden try-on test (1280x720 and 1440x1040) now enters a training battle, leaves Training (the toggle reads off) and reopens the try-on: the session starts from exactly the snapshot (10 worn, 124 trial-backpack rows, tuple-equal to the pre-battle records) and a head removal still moves one record (9/125). The battle does not replace or rebuild the worn set.
+- Found boundary, recorded and queued, no product change: a long pump of the NPC turn (about 15 s, past the third wrap of the idle animation) raises `PresentationResourceError('idle cycle roll required after >3 idle loops ...')` in the Tk tick callback - `replay/input_play.py:7763` calls `entity_presentation.update(...)` without `idle_roll` and `replay/entity_presentation.py:410` requires the draw once `ANIM_IDLE_FUN` is decoded. The native idle roll source is not bound to a Client RNG instance in the port; Training OFF restored the map and the try-on reopened normally.
+- tests/test_training_tryon.py 11 OK. PORT_ONLY; no native runtime took part.
+- Evidence: `evidence/rl5-tryon-combat-continuity-20261220.json`.
+<!-- /re-report -->
