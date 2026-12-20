@@ -8631,6 +8631,38 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             and ui.state.get('walk_command') is None, 60))
         self.assertLess(mv.combat.ap, final['ap'])
         self.assertEqual(sk['state']['pools']['hero'][1], mv.combat.ap)
+        # The hover target is not stale: the old Ilon cell no longer offers
+        # an attack (she moved during the turn).
+        old_point = point((73, 78))
+        ctx['send'](ground, '<Motion>', *old_point)
+        root.update()
+        stale_hint = str(ui.state['skirmish_lmb_hint'].cget('text'))
+        self.assertNotIn('LMB Ilon', stale_hint)
+        # An ordinary shot with AP left keeps the hero turn: two shots in
+        # a row, no npc turn started, no walk fallback, then OFF.
+        shots = []
+        for _n in range(2):
+            ap = mv.combat.ap
+            ammo = sum(left for _u, left in sk['state']['ammo']['hero'])
+            attack.invoke()
+            root.update()
+            # the shot's presentation owns the input until it ends
+            self.assertTrue(pump(
+                lambda: ui.state.get('hero_attack') is None, 10))
+            shots.append({'ap': (ap, mv.combat.ap),
+                          'ammo': (ammo, sum(left for _u, left in
+                                            sk['state']['ammo']['hero'])),
+                          'round': sk['round'], 'turn': sk['current'],
+                          'npc': ui.state.get('npc_turn') is not None,
+                          'walk': ui.state.get('walk_command') is not None})
+        for shot in shots:
+            self.assertEqual(shot['ap'][1], shot['ap'][0] - 12)
+            self.assertEqual(shot['ammo'][1], shot['ammo'][0] - 1)
+            self.assertEqual((shot['round'], shot['turn']), (2, 'hero'))
+            self.assertFalse(shot['npc'])
+            self.assertFalse(shot['walk'])
+        run['shots'] = shots
+        run['stale_hint'] = stale_hint
         run['final'] = {k: v for k, v in final.items() if k != 'image'}
 
     def _ilon_approach_drive(self, ctx, run):

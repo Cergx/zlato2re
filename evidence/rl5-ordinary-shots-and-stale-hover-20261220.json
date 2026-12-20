@@ -1,0 +1,19 @@
+{
+  "title": "RL_5 hidden viewer: ordinary shots keep the hero turn and the hover target is never stale",
+  "date": "2026-12-20",
+  "iteration": "Iteration2708",
+  "cycle": "RE-C597 r2/G6",
+  "base_commit": "c3e207d0e7",
+  "prior": "evidence/rl5-last-ap-shot-handover-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_last_ap_shot_through_the_hidden_viewer"
+  ],
+  "observations": {
+    "fact": "After the last-AP handover turn returned control, two Attack button invocations with AP left each spent exactly 12 AP and one ammo, kept round 2 / turn hero, started no npc turn and no walk. A Motion event over Ilon's pre-turn cell no longer offers an attack (the hint does not contain 'LMB Ilon').",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at 1280x720 and 1440x1040 (the same test covers the button with route preview on and the LMB with preview off)."
+  },
+  "artifact": "runs/night-autonomy-20261220/shot-tk/",
+  "limits": "PORT_ONLY presentation observations; no native comparison.",
+  "state_integrity": {"recorded_at_iteration": 2708},
+  "port_only": true
+}
