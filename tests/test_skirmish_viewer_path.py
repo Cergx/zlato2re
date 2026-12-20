@@ -9334,19 +9334,38 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         out = os.path.join(ROOT, 'runs', 're-c600-2734')
         os.makedirs(out, exist_ok=True)
         for width, height in ((1280, 720), (1440, 1040)):
-            run = {'size': [width, height]}
-            self._hidden_run(
-                width, height,
-                lambda ctx, run=run: self._cast_refusal_drive(ctx, run),
-                ('--training-mode', 'full'))
-            with open(os.path.join(out, 'cast-refusal-%dx%d.json'
-                                   % (width, height)), 'w',
-                      encoding='utf-8') as stream:
-                json.dump(run, stream, indent=1, default=str)
+            runs = {}
+            for attempt in (True, False):
+                run = {'size': [width, height], 'attempt': attempt}
+                self._hidden_run(
+                    width, height,
+                    lambda ctx, run=run, attempt=attempt:
+                        self._cast_refusal_drive(ctx, run, attempt),
+                    ('--training-mode', 'full'))
+                with open(os.path.join(
+                        out, 'cast-refusal-%dx%d-%s.json'
+                        % (width, height, 'busy' if attempt else 'quiet')),
+                        'w', encoding='utf-8') as stream:
+                    json.dump(run, stream, indent=1, default=str)
+                runs[attempt] = run
+            run = runs[True]
             busy = run['busy']
+            quiet = runs[False]
             # the installed reason, immediately, with no debit, effect,
             # consumed choice, RNG advance or changed turn
             self.assertIn('refused', busy['label'].lower(), (width, height))
+            # the continuation is the same as without the refused attempt
+            self.assertEqual(busy['returned'], quiet['busy']['returned'])
+            self.assertEqual(busy['events'], quiet['busy']['events'])
+            self.assertEqual(run['return'], quiet['return'])
+            # process-local ids (the turn object) differ between runs
+            self.assertEqual(
+                {k: v for k, v in run['next_action']['after'].items()
+                 if k != 'turn'},
+                {k: v for k, v in quiet['next_action']['after'].items()
+                 if k != 'turn'})
+            self.assertEqual(run['next_action']['label'],
+                             quiet['next_action']['label'])
             self.assertEqual(busy['before']['pools'], busy['after']['pools'])
             self.assertEqual(busy['before']['life'], busy['after']['life'])
             self.assertEqual(busy['before']['mirror'], busy['after']['mirror'])
@@ -9498,7 +9517,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         final['moved'] = accepted and tuple(mv.current_cell) != start
         run['final'] = final
 
-    def _cast_refusal_drive(self, ctx, run):
+    def _cast_refusal_drive(self, ctx, run, attempt=True):
         import time
         import tkinter
         root = ctx['root']
@@ -9553,8 +9572,9 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     'rng': sk['rng'].getstate(),
                     'turn': id(turn)}
         before = sample()
-        cast.invoke()
-        root.update()
+        if attempt:
+            cast.invoke()
+            root.update()
         after = sample()
         run['busy'] = {'before': before, 'after': after,
                        'label': str(ui.label.cget('text'))}
@@ -9564,6 +9584,17 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         run['busy']['events_after'] = len(turn['events'])
         run['busy']['returned'] = {'round': sk['round'],
                                    'current': sk.get('current')}
+        run['busy']['events'] = [dict(event) for event in turn['events']]
+        # the next legal action in the same battle, no reset or re-entry
+        next_before = sample()
+        cast.invoke()
+        root.update()
+        next_after = sample()
+        run['next_action'] = {'before': next_before, 'after': next_after,
+                              'label': str(ui.label.cget('text'))}
+        run['return'] = {'round': sk['round'], 'current': sk.get('current'),
+                         'ap': st['pools']['hero'][1],
+                         'life': st['life']['hero']}
         snapshot = ui.state.get('skirmish_training_snapshot')
         snap_values = None
         if snapshot is not None:

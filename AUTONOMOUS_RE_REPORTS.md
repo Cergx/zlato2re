@@ -65,3 +65,13 @@
 - tests/test_skirmish_viewer_path.py -k self_cast 1 OK. evidence/rl5-single-order-completion-20261220.json.
 - Limit: sample-level (two runs inside one Tk update would be invisible).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2750, "iteration_id": "Iteration2750", "cycle_id": "RE-C601", "started_utc": "2026-12-20T14:55:03.735379+00:00"} -->
+
+<!-- re-report {"iteration": 2750, "iteration_id": "Iteration2750", "cycle_id": "RE-C601", "outcome": "completed", "body_sha256": "d788d02a5df95eb9deed0059d13e33fc1447ac296b2cc436e883eafe2f892a7e"} -->
+## Iteration2750 (RE-C601 r3/G4): the battle continues exactly as without the refused cast
+
+- Two matched hidden runs per size (1280x720, 1440x1040): one presses Cast during the NPC turn (refused), one does not. After the turn, the return state (round, current actor), the NPC executed events, the pools/LIFE/AP and the next legal cast's resulting state and installed label are identical between the runs - no reset or re-entry was used.
+- tests/test_skirmish_viewer_path.py -k cast_refusal 1 OK (23 s). evidence/rl5-uninterrupted-continuation-20261220.json.
+- Limit: the process-local turn id is excluded from the cross-run comparison; the next legal action is a cast.
+<!-- /re-report -->

@@ -1,0 +1,18 @@
+{
+  "title": "After the refused cast the battle continues exactly as without the attempt",
+  "date": "2026-12-20",
+  "iteration": "Iteration2750",
+  "cycle": "RE-C601 r3/G4",
+  "base_commit": "d308d19c22",
+  "prior": "evidence/rl5-busy-cast-turn-continuity-restore-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k cast_refusal"
+  ],
+  "behavior": {
+    "fact": "Two matched runs at 1280x720 and 1440x1040: one presses Cast during the NPC turn (refused), one does not. Afterwards the return state (round and current actor), the NPC turn's executed events, the pools/LIFE/AP after the return, and the next legal cast's resulting state and installed label are identical between the two runs - the refusal neither interrupts nor alters the continuation, and no reset or re-entry is used.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY; the comparison excludes the process-local turn object id (it differs between runs by construction); the next legal action is a cast, not a movement order.",
+  "state_integrity": {"recorded_at_iteration": 2750},
+  "port_only": true
+}
