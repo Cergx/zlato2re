@@ -1,0 +1,19 @@
+{
+  "title": "--training-mode full is the verified RL_5 training flag chain",
+  "date": "2026-12-20",
+  "iteration": "Iteration2707",
+  "cycle": "RE-C597 r2/G6",
+  "base_commit": "465747f54b",
+  "prior": "the individual training flags and their dependency checks (replay/input_play.py main)",
+  "reproduction": [
+    "python tests/test_training_walk.py TrainingWalkTest.test_training_mode_full_requires_rl5_play",
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_training_mode_full_preset_through_the_hidden_viewer"
+  ],
+  "behavior": {
+    "fact": "The new optional --training-mode {off,full} (default off) sets exactly training_wear, training_walk, training_npc_walk, training_npc_attacks, training_hero_reactions and training_hero_attacks before the existing dependency checks; every individual flag, its meaning and the old CLI are unchanged, and --training-route-preview stays separate. Without --play rl_5 it refuses with '--training-mode requires --play rl_5'.",
+    "confidence": "PROVEN by the hidden Tk run: with only the shorthand the stored state flags training_walk/npc_walk/npc_attacks/hero_reactions/hero_attacks are true, route_preview false, the wear presentation detail is drawn, one ground order walks and the stepped End turn returns round 2."
+  },
+  "limits": "The shorthand is PORT_ONLY presentation configuration; it changes no combat rule. No native rule is claimed.",
+  "state_integrity": {"recorded_at_iteration": 2707},
+  "port_only": true
+}

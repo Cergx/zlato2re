@@ -1789,6 +1789,17 @@ class TrainingWalkTest(unittest.TestCase):
         self.assertEqual(turn['events'], ref_journal)
         self.assertEqual(self._final_model(ui), self._final_model(ref_ui))
 
+    def test_training_mode_full_requires_rl5_play(self):
+        import contextlib
+        import io
+        from replay.input_play import main
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), \
+                self.assertRaises(SystemExit) as ex:
+            main(['--training-mode', 'full'])
+        self.assertEqual(ex.exception.code, 2)
+        self.assertIn('--training-mode requires --play rl_5', err.getvalue())
+
     def test_off_mid_shot_leaves_no_stale_handover_in_a_new_session(self):
         # OFF during the shot's presentation (the handover is pending) and
         # ON again: a late tick of the old record must not start a turn in

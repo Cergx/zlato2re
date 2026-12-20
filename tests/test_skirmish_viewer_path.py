@@ -8416,6 +8416,71 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 (out / (key + '.json')).write_text(
                     json.dumps(run, indent=1, default=str), encoding='utf-8')
 
+    def test_training_mode_full_preset_through_the_hidden_viewer(self):
+        """--training-mode full is the verified flag chain, nothing else.
+
+        One hidden run at 1280x720 with only the shorthand: every staged
+        training flag is on (the route preview stays off), one ground order
+        walks, and the stepped End turn draws the NPC turn.
+        """
+        import json
+        import time
+        from automation.host_paths import assert_writable_target
+        out = assert_writable_target('runs/night-autonomy-20261220/preset')
+        out.mkdir(parents=True, exist_ok=True)
+        run = {}
+
+        def driver(ctx):
+            root = ctx['root']
+            training, end, attack, ground = ctx['find'](root)
+            training.invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+            mv = ui.movement
+            ctx['movement'] = mv
+            names = ('training_walk', 'training_npc_walk',
+                     'training_npc_attacks', 'training_hero_reactions',
+                     'training_hero_attacks', 'training_route_preview')
+            run['flags'] = {n: bool(ui.state.get(n)) for n in names}
+            # --training-wear has no state key of its own: its effect is the
+            # wear presentation detail of the drawn hero.
+            run['wear_detail'] = ui.state.get('training_wear_detail')
+            self.assertTrue(ui.training())
+            self.assertTrue(run['wear_detail'])
+            view = widget_map_view(root, ui, ground)
+            xy = tuple(round(v) for v in view.world_to_widget(
+                (69 * 12 + 6, 86 * 9 + 4)))
+            ctx['click'](ground, *xy)
+            self.assertIsNotNone(ui.state.get('walk_command'))
+            stop = time.monotonic() + 120
+            while time.monotonic() < stop:
+                root.update()
+                if ui.state.get('walk_command') is None:
+                    break
+                time.sleep(0.002)
+            self.assertIsNone(ui.state.get('walk_command'))
+            end.invoke()
+            root.update()
+            self.assertIsNotNone(ui.state.get('npc_turn'))
+            stop = time.monotonic() + 240
+            while time.monotonic() < stop:
+                root.update()
+                if ui.state.get('npc_turn') is None:
+                    break
+                time.sleep(0.002)
+            self.assertIsNone(ui.state.get('npc_turn'))
+            run['after'] = {'round': ui.state['skirmish']['round'],
+                            'ap': mv.combat.ap}
+
+        self._hidden_run(1280, 720, driver, ('--training-mode', 'full'))
+        self.assertEqual(run['flags'], {
+            'training_walk': True, 'training_npc_walk': True,
+            'training_npc_attacks': True, 'training_hero_reactions': True,
+            'training_hero_attacks': True, 'training_route_preview': False})
+        self.assertEqual(run['after']['round'], 2)
+        (out / 'preset.json').write_text(
+            json.dumps(run, indent=1, default=str), encoding='utf-8')
+
     def _last_ap_shot_drive(self, ctx, run):
         import time
         from PIL import ImageTk

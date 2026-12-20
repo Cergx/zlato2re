@@ -13649,6 +13649,13 @@ def main(argv=None):
         help='admit a labelled captured RL_5 command-time occupancy snapshot '
              '(default: the retained movement759 distinct snapshot)')
     parser.add_argument(
+        '--training-mode', choices=('off', 'full'), default='off',
+        help='PORT_ONLY training preset only: full turns ON --training-wear, '
+             '--training-walk, --training-npc-walk, --training-npc-attacks, '
+             '--training-hero-reactions and --training-hero-attacks; every '
+             'individual flag keeps its own meaning and --training-route-preview '
+             'stays separate (default off)')
+    parser.add_argument(
         '--training-wear', action='store_true',
         help='RL_5 training only: draw the verified wear.pak static pose of '
              'the equipped hero instead of the controlled actor while the '
@@ -13688,7 +13695,13 @@ def main(argv=None):
              'parser as the save-browser load callback)')
     parser.add_argument('level', nargs='?')
     args = parser.parse_args(argv)
-
+    if args.training_mode == 'full':
+        # One shorthand for the verified training flag chain; it only sets
+        # the very flags the checks below (and the viewer) already read.
+        for name in ('training_wear', 'training_walk', 'training_npc_walk',
+                     'training_npc_attacks', 'training_hero_reactions',
+                     'training_hero_attacks'):
+            setattr(args, name, True)
     default_level = 'l93_4' if args.slice else 'l1_3'
     level = args.level or default_level
     default_scale = 1 if args.play and level.lower() in ('rl_5', 'l10_1') else (7 if args.play else 4)
@@ -13710,6 +13723,9 @@ def main(argv=None):
     if args.native_snapshot is not None:
         if not args.play or level.lower() != 'rl_5':
             parser.error('--native-snapshot requires --play rl_5')
+    if args.training_mode != 'off' and not (args.play
+                                            and level.lower() == 'rl_5'):
+        parser.error('--training-mode requires --play rl_5')
     if args.training_route_preview:
         if not args.play or level.lower() != 'rl_5':
             parser.error('--training-route-preview requires --play rl_5')
