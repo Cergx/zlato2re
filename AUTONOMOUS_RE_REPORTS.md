@@ -85,3 +85,14 @@
 - `_last_tick` is the mover's processed clock phase: it never rewinds below the snapshot (recorded values snapshot/after toggle/after update) and advances again with the next update, so its exact restored value is not separable from outside - bounded, not claimed exact.
 - tests/test_skirmish_viewer_path.py -k cast_refusal 1 OK (23 s). evidence/rl5-structural-rollback-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2752, "iteration_id": "Iteration2752", "cycle_id": "RE-C601", "started_utc": "2026-12-20T15:30:40.671065+00:00"} -->
+
+<!-- re-report {"iteration": 2752, "iteration_id": "Iteration2752", "cycle_id": "RE-C601", "outcome": "completed", "body_sha256": "c0858f7fe78a226f41cfb65037d01fad37694726d68b71a305296b6833176587"} -->
+## Iteration2752 (RE-C601 r3/G4): a re-entered cast matches an independent projection
+
+- Test-only: the cast-refusal drive now records the post-restore refresh (stale walk command, NPC turn, hero attack, walking) and, after re-entering Training, the restored pools, cast index and the independently computed `spell_cast_projection` of exactly those inputs. The old fresh check repeated the cast's own delta; it now compares against that projection.
+- Measured at 1280x720 and 1440x1040: no stale work after the refresh; pools restored to the pre-Training [80,50,38]; `dark_boiling_blood` from index 0 gives EP cost 13 / AP cost 20, LIFE 80->60, caster EP 37 / AP 18, alive, saved mirror (60,37,18), index 0->1, and the installed line names the spell and the new LIFE.
+- Limit: the projection shares `resolve_entry_cast` with the product, so this proves the wiring (restored inputs, index, mirror, pools), not the resolver's arithmetic; draw 0 is deterministic, not a native draw.
+- tests/test_skirmish_viewer_path.py -k cast_refusal 1 OK (23 s). No product code changed. evidence/rl5-reentry-fresh-cast-20261220.json.
+<!-- /re-report -->

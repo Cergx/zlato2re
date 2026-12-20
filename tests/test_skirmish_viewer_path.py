@@ -9410,11 +9410,32 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertTrue(post['restored']['control_cell_equal'], where)
             self.assertTrue(post['restored']['combat_identity'], where)
             self.assertEqual(post['restored']['combat_diff'], [], where)
-            # a re-entered cast is fresh: one debit from the restored pools
+            # no stale walk, NPC turn or hero attack after the restore
+            self.assertFalse(post['stale']['walk_command'], where)
+            self.assertFalse(post['stale']['npc_turn'], where)
+            self.assertFalse(post['stale']['hero_attack'], where)
+            # a re-entered cast is fresh: the restored pools equal the
+            # pre-Training values, and the cast matches an independent
+            # projection of those inputs (not its own delta)
             fresh = run['fresh']
-            self.assertTrue(fresh['cast'])
-            self.assertEqual(fresh['pools_before'][0] - fresh['life'],
-                             fresh['life_delta'])
+            self.assertEqual(fresh['pools_before'], run['pre']['pools'], where)
+            expected = fresh['expected']
+            self.assertTrue(expected['cast'], (width, height, expected))
+            self.assertEqual(fresh['pools_before'][1] - fresh['ep'],
+                             expected['ep_cost'], where)
+            self.assertEqual(fresh['pools_before'][2] - fresh['ap'],
+                             expected['ap_cost'], where)
+            self.assertEqual(fresh['ep'], expected['caster_ep'])
+            self.assertEqual(fresh['ap'], expected['caster_ap'])
+            self.assertEqual(fresh['life'], max(0, expected['target_life']))
+            self.assertEqual(fresh['alive'], fresh['life'] > 0)
+            self.assertEqual(tuple(fresh['mirror']),
+                             (fresh['life'], fresh['ep'], fresh['ap']))
+            self.assertEqual(fresh['index_after'],
+                             fresh['index_before']
+                             % fresh['tech_count'] + 1)
+            self.assertIn(fresh['tech'], fresh['label'])
+            self.assertIn('LIFE->%d' % fresh['life'], fresh['label'])
 
     def test_training_unaffordable_cast(self):
         """An unaffordable cast on an idle hero turn is refused; the matched
@@ -9652,8 +9673,15 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         root.update()
         if restored is not None:
             restored['clock']['after_update'] = getattr(mv, '_last_tick', None)
+        # nothing stale runs after the restore refresh
+        stale = {
+            'walk_command': ui.state.get('walk_command'),
+            'npc_turn': ui.state.get('npc_turn'),
+            'hero_attack': ui.state.get('hero_attack'),
+            'walking': ui.state.get('walking')}
         sk_after = ui.state.get('skirmish')
         run['post'] = {
+            'stale': stale,
             'training': bool(ui.state.get('skirmish_training')),
             'cast_index': ui.state.get('cast_index'),
             'mirror': (list(ui.state['saved_cast'][0])
@@ -9677,21 +9705,36 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 'life': sk_after['state']['life']['hero'],
                 'pools': list(sk_after['state']['pools']['hero']),
                 'rng': sk_after['rng'].getstate()}}
-        # back in Training: a fresh cast from the restored state
+        # back in Training: the restored pools, then a fresh cast checked
+        # against an independent projection of those same inputs
         training.invoke()
         root.update()
         sk = ui.state['skirmish']
         st = sk['state']
-        run['post']['pools'] = [st['life']['hero'], st['pools']['hero'][0],
-                                st['pools']['hero'][1]]
-        pools_before = tuple(run['post']['pools'])
+        cast_inputs = ui.state['saved_cast']
+        pools_restored = (st['life']['hero'], st['pools']['hero'][0],
+                          st['pools']['hero'][1])
+        run['post']['pools'] = list(pools_restored)
+        index_before = ui.state.get('cast_index')
+        tech = cast_inputs[4][index_before % len(cast_inputs[4])]
+        from scenario_demo import spell_cast_projection
+        expected = spell_cast_projection(
+            pools_restored, cast_inputs[1], cast_inputs[2],
+            cast_inputs[3], tech)
         cast.invoke()
         root.update()
-        run['fresh'] = {'pools_before': list(pools_before),
-                        'life': st['life']['hero'],
-                        'life_delta': pools_before[0] - st['life']['hero'],
-                        'cast': st['life']['hero'] < pools_before[0],
-                        'label': str(ui.label.cget('text'))}
+        run['fresh'] = {
+            'pools_before': list(pools_restored), 'tech': tech,
+            'tech_count': len(cast_inputs[4]),
+            'index_before': index_before,
+            'index_after': ui.state.get('cast_index'),
+            'expected': expected,
+            'life': st['life']['hero'],
+            'ep': st['pools']['hero'][0],
+            'ap': st['pools']['hero'][1],
+            'alive': st['alive']['hero'],
+            'mirror': list(ui.state['saved_cast'][0]),
+            'label': str(ui.label.cget('text'))}
 
     def _cast_drive(self, ctx, run):
         import time

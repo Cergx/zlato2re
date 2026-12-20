@@ -1,0 +1,18 @@
+{
+  "title": "Re-entry after Training off restores the pools and the fresh cast matches an independent projection",
+  "date": "2026-12-20",
+  "iteration": "Iteration2752",
+  "cycle": "RE-C601 r3/G4",
+  "base_commit": "502b2c4fef",
+  "prior": "evidence/rl5-structural-rollback-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k cast_refusal"
+  ],
+  "behavior": {
+    "fact": "In the withdrawn RL_5 viewer at 1280x720 and 1440x1040 (--training-mode full), after the cast-and-walk displacement and Training off, the refresh shows no stale walk command, NPC turn, hero attack or walking flag. Re-entering Training restores the pools to the pre-Training [80,50,38] with the cast inputs (index 0, three known spells), and one cast of dark_boiling_blood matches the independent spell_cast_projection computed from exactly those restored inputs: EP cost 13 / AP cost 20, LIFE 80->60, caster EP 37, AP 18, alive, saved mirror (60,37,18), choice index 0->1, and the installed line naming the spell and the new LIFE. The same values as the first cast of the run are reached from a restored, not retained, state.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY; the deterministic projection uses draw 0, not a native spellbook draw. The projection shares resolve_entry_cast with the product, so a defect inside that resolver would affect both sides; this check proves the wiring (restored inputs, index, mirror, pools) rather than the resolver's internal arithmetic.",
+  "state_integrity": {"recorded_at_iteration": 2752},
+  "port_only": true
+}
