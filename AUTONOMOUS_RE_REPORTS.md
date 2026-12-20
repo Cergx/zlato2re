@@ -92,3 +92,13 @@
 - The joined viewer test asserts the note and its absence; test_skirmish_ui 18 OK, test_training_walk 94 OK, turn_feedback 1 OK. evidence/rl5-handover-pending-note-20261220.json.
 - Remaining r3 item: explicit End turn with AP left and a surviving hero (item 3).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2742, "iteration_id": "Iteration2742", "cycle_id": "RE-C600", "started_utc": "2026-12-20T12:19:33.508870+00:00"} -->
+
+<!-- re-report {"iteration": 2742, "iteration_id": "Iteration2742", "cycle_id": "RE-C600", "outcome": "completed", "body_sha256": "ed12c95c40a871ae4ca9667129832067b95a25969aee974d3bf88532e665134a"} -->
+## Iteration2742 (RE-C600 r3/G4): End turn with AP left admitted
+
+- After the round-2 shot with AP left the hero retreats toward the observed stop: requested (64,78) settled exactly, AP 26 -> 6. Earlier shorter retreats (2 and 4 cells) settled with more AP but stayed inside the NPC's reach and the response was lethal; they are recorded by the candidate order.
+- Settled state before ONE End turn invocation: living hero, AP 6, no attack, no NPC turn, no walk, no handover note. The state right after the invocation is captured before the next tick; the following response is a NEW turn object (id differs from the first response) - attributable to that command - and ends with a living hero in round 3 ('control returned'); the next order is accepted and executed.
+- tests/test_skirmish_viewer_path.py -k turn_feedback 1 OK (144 s). evidence/rl5-end-turn-ap-left-admitted-20261220.json.
+<!-- /re-report -->

@@ -1,0 +1,18 @@
+{
+  "title": "End turn with AP left is admitted and returns to a living hero in round 3",
+  "date": "2026-12-20",
+  "iteration": "Iteration2742",
+  "cycle": "RE-C600 r3/G4",
+  "base_commit": "e1d0093f07",
+  "prior": "evidence/rl5-handover-pending-note-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k turn_feedback"
+  ],
+  "behavior": {
+    "fact": "After the round-2 shot with AP left the hero retreats along the observed stop direction: the requested (64,78) is settled exactly there with AP 26 -> 6. Settled state before the single End turn invocation: living active hero, AP 6, no hero attack, no NPC turn, no walk; the compact line carries no handover note. The state right after the invocation is captured before the next tick, and the response that follows is a NEW turn object (its id differs from the first response's), so it is attributable to that command. The response ends with a living hero in round 3 ('control returned'), and the next order is accepted and executed.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at 1280x720 and 1440x1040 through the button route and at both sizes through the body-LMB route (each busy and quiet)."
+  },
+  "limits": "PORT_ONLY. The retreat point was chosen by trial from a short list along the observed stop direction - not by a native rule; earlier shorter retreats (2 cells, 4 cells) left the hero within the NPC's reach and the response was lethal, and those attempts are recorded in the run data by the candidate order. The immediate post-invocation state can still show the hero (the run starts on the next tick); admission is established by the new response object.",
+  "state_integrity": {"recorded_at_iteration": 2742},
+  "port_only": true
+}

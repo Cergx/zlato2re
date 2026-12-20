@@ -9196,6 +9196,16 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertLess(again['ap'], first['ap'], where)
         self.assertEqual(again['ammo'], first['ammo'] - 1, where)
         # an explicit End turn through the next response and return
+        # the End turn was invoked with AP left and settled, and the new
+        # response is attributable to it (a different turn object)
+        before_end = rows['before-end']
+        self.assertGreater(before_end['ap'], 0, where)
+        self.assertFalse(before_end['npc_turn'], where)
+        self.assertNotIn('handover pending', before_end['label'], where)
+        # the response is attributable to that command: a new turn object
+        self.assertNotEqual(rows['second-response']['turn_id'],
+                            rows['npc-start']['turn_id'], where)
+        self.assertIsNotNone(rows['second-response']['turn_id'], where)
         second = rows['second-returned']
         if second['current'] == 'hero':
             self.assertEqual((second['round'], second['current']),
@@ -9320,7 +9330,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertTrue(pump(lambda: ui.state.get('npc_turn') is not None,
                              10))
         turn = ui.state['npc_turn']
-        capture('npc-start')
+        capture('npc-start', turn_id=id(turn))
         if busy:
             for action, call in (
                     ('attack', attack.invoke), ('end', end.invoke)):
@@ -9357,24 +9367,47 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             capture('next-shot')
             self.assertTrue(pump(
                 lambda: ui.state.get('hero_attack') is None, 60))
-        # step away before the response, so the NPC's turn can end without a
-        # lethal hit and the ordinary second handback is reachable without
-        # any state seeding
+        # a short legal step away: AP must stay positive for an admitted
+        # End turn; the long cells are only a recorded fallback
         retreat = None
-        for cell in ((55, 95), (90, 70), (55, 70)):
+        hero = tuple(mv.current_cell)
+        # toward the stop observed in the long retreat ((60,75) from the
+        # shot position), far enough that the NPC spends its AP approaching
+        # while the hero still has AP left
+        candidates = [(64, 78), (62, 76), (66, 79), (68, 80),
+                       (hero[0] - 2, hero[1] - 1)]
+        candidates += [(55, 95), (90, 70), (55, 70)]
+        for index, cell in enumerate(candidates):
             before_ap = mv.combat.ap if mv.combat else None
             ctx['click'](ground, *point(cell))
             if ui.state.get('walk_command') is not None:
                 pump(lambda: ui.state.get('walk_command') is None, 60)
-                retreat = {'cell': list(cell), 'ap_before': before_ap,
-                           'ap_after': mv.combat.ap if mv.combat else None,
-                           'cell_after': list(mv.current_cell)}
+                retreat = {'requested': list(cell),
+                           'settled': list(mv.current_cell),
+                           'short': index < 6,
+                           'ap_before': before_ap,
+                           'ap_after': mv.combat.ap if mv.combat else None}
                 break
         run['retreat'] = retreat
+        self.assertIsNotNone(retreat)
+        self.assertTrue(retreat['short'], retreat)
+        # settled: a living active hero with AP left, nothing running
+        self.assertTrue(sk['state']['alive'].get('hero'))
+        self.assertGreater(mv.combat.ap, 0)
+        self.assertIsNone(ui.state.get('hero_attack'))
+        self.assertIsNone(ui.state.get('npc_turn'))
+        self.assertIsNone(ui.state.get('walk_command'))
+        capture('before-end', turn_id=None)
         end.invoke()
-        root.update()
+        # immediately, before the next tick
+        capture('end-invoked',
+                turn_id=(None if ui.state.get('npc_turn') is None
+                         else id(ui.state['npc_turn'])))
         self.assertTrue(pump(lambda: ui.state.get('npc_turn') is not None,
                              10))
+        second_turn = ui.state['npc_turn']
+        capture('second-response', turn_id=id(second_turn))
+        self.assertIsNot(second_turn, turn)
         self.assertTrue(pump(lambda: ui.state.get('npc_turn') is None, 240))
         capture('second-returned')
         run['npc_events'] = [dict(event) for event in turn['events']]
