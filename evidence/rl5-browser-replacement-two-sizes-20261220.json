@@ -1,0 +1,18 @@
+{
+  "title": "The browser save replacement is observed at both Viewer sizes",
+  "date": "2026-12-20",
+  "iteration": "Iteration2722",
+  "cycle": "RE-C598 r3/G3",
+  "base_commit": "8d1f40d9dd",
+  "prior": "evidence/rl5-saved-inventory-browser-replacement-20261220.json (1280x720)",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_saved_owner_items_follow_the_browser_replacement"
+  ],
+  "behavior": {
+    "fact": "The browser-replacement observation now runs at 1280x720 and 1440x1040: after loading slot2 through the browser's registered widget commands the READ_ONLY view is titled with slot2 and shows that save's records (0 worn, 2 backpack) at both sizes.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer."
+  },
+  "limits": "PORT_ONLY; harness-redirected Saves root with a Data junction.",
+  "state_integrity": {"recorded_at_iteration": 2722},
+  "port_only": true
+}

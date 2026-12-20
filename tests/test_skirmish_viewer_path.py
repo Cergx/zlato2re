@@ -8690,12 +8690,17 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             finally:
                 hp.resolve_host_path = real_resolve
 
-        self._hidden_run(1280, 720, driver)
-        self.assertTrue(data['title'].endswith('slot2.sav'), data['title'])
-        self.assertIn('Worn equipment \u2014 %d saved records'
-                      % len(other['saved_worn']), data['text'])
-        self.assertIn('Backpack \u2014 %d saved records'
-                      % len(other['saved_wallet'].items), data['text'])
+        for width, height in ((1280, 720), (1440, 1040)):
+            with self.subTest(size=(width, height)):
+                data.clear()
+                self._hidden_run(width, height, driver)
+                self.assertTrue(data['title'].endswith('slot2.sav'),
+                                data['title'])
+                self.assertIn('Worn equipment \u2014 %d saved records'
+                              % len(other['saved_worn']), data['text'])
+                self.assertIn('Backpack \u2014 %d saved records'
+                              % len(other['saved_wallet'].items),
+                              data['text'])
 
     def test_inventory_hud_hit_opens_the_saved_view(self):
         """Object 1 on the RL_5 map HUD opens the READ_ONLY saved view.
