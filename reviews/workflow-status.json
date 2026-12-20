@@ -94,5 +94,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C601",
+    "reason": "RE-C601 r2 interval review early on acceptance after Iterations 2747-2748: exact settlement of the ground order with AP left (product forecast equal to the real run), and the busy-cast refusal interrupting nothing (NPC turn completed, Training off restored every snapshot field by identity).",
+    "agent_id": null
+  }
 }
