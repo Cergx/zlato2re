@@ -1,0 +1,19 @@
+{
+  "title": "Worn rows and the live status record aggregate in one native call; the split of two partials is not equivalent",
+  "date": "2026-12-20",
+  "iteration": "Iteration2764",
+  "cycle": "RE-C605 r1/G4",
+  "base_commit": "eaeb26f954",
+  "prior": "evidence/rl5-effect-totals-reader-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k per_entry_cast_chain",
+    "python tests/test_hero_card.py"
+  ],
+  "behavior": {
+    "fact": "RED first at 1280x720: with the real worn rows and the live record the consumer exposed no combined total (None), although the native card aggregates worn rows and status rows in one call. The retained divergence: for a replace status row on a worn id, modifier_value over the worn row alone gives 10 and over the status row alone 25 (split sum 35), while the combined call gives 25 - replace discards the additive worn sum. Fix: read_save_state retains the read-only worn modifier rows; effect_rows.combined_totals(worn_mods, records) is the single hero_card.effect_totals(worn_mods, status_records=records) call; the consumer exposes combined_effect_totals when a record is appended and after every round tick; the Training snapshot captures/restores it and a save load, discard or snapshot-less end clears it. At 1280x720 and 1440x1040 the consumer's combined value equals the direct single call with the real worn rows and the live record (the worn ids plus 19: 16). Model pins: replace row 25, relative row 15 from base 10, no-mode row leaves 10, two replace rows keep max-absolute 9, and the split sum 35 differs from the combined 25.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes; the replace/relative semantics are pinned at the ported model level."
+  },
+  "limits": "PORT_ONLY; the model pins use synthetic rows (the admitted save has no overlapping replace case); the live round-3 removal remains a boundary; the per-record tick wrapper does not exercise the native multi-record index dance; value-level sampling.",
+  "state_integrity": {"recorded_at_iteration": 2764},
+  "port_only": true
+}

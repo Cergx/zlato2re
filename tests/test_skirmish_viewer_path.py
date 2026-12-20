@@ -9676,6 +9676,13 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             # bonus exists while alive, survives the repack and reverts
             from hero_card import effect_totals
             self.assertEqual(third['effect_totals_after'], {19: 16}, where)
+            # the combined total is the ONE native call over the real worn
+            # rows and the live record, not the sum of the two partials
+            from hero_card import effect_totals as combined_call
+            self.assertEqual(
+                third['combined_after'],
+                combined_call(run['worn_mods'],
+                              status_records=[record]), where)
             self.assertEqual(busy_after['totals_after_turn'], {19: 16},
                              where)
             self.assertEqual(
@@ -9720,6 +9727,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         inputs = ui.state['saved_cast']
         entries = list(inputs[4])
         run['entries'] = entries
+        run['worn_mods'] = ui.state.get('saved_worn_mods')
         # the spellbook selector is a real control listing the entries
         selectors = [widget for widget in widgets(cast.master)
                      if isinstance(widget, tkinter.Listbox)
@@ -9778,6 +9786,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     ui.state.get('demo_cast_effect_sources'),
                 'effect_totals_after':
                     ui.state.get('demo_cast_effect_totals'),
+                'combined_after':
+                    ui.state.get('combined_effect_totals'),
                 'worn_totals': ui.state.get('saved_effect_totals'),
                 'label': str(ui.label.cget('text'))})
         # a busy attempt after the applied effect: no duplicate or loss
@@ -9801,6 +9811,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             'records_after_turn': ui.state.get('demo_cast_effects'),
             'sources_after_turn': ui.state.get('demo_cast_effect_sources'),
             'totals_after_turn': ui.state.get('demo_cast_effect_totals'),
+            'combined_after_turn':
+                ui.state.get('combined_effect_totals'),
             'selection_before': selection_before_busy,
             'selection_after': selection_after_busy,
             'label': busy_label,

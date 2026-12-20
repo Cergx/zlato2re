@@ -461,6 +461,16 @@ def _row_gate(flags, packed, phase, hour, minute):
     return True
 
 
+def combined_totals(worn_mods, records):
+    """The native one-call aggregation: worn rows and status records.
+
+    Not the sum of two partial calls - a replace or relative status row
+    changes the result of the combined aggregation.
+    """
+    from replay.hero_card import effect_totals
+    return effect_totals(worn_mods or (), status_records=records)
+
+
 def active_totals(records):
     """Named stat totals of the live status records.
 

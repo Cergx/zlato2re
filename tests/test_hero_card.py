@@ -161,6 +161,27 @@ class CardTests(unittest.TestCase):
                  (8, 918, 20, 100, 3225420040))})
 
 
+    def test_status_row_modes_aggregate_natively(self):
+        # One native aggregation: a status row's mode bits decide the
+        # result, so two partial sums are NOT an equivalent split.
+        from replay.effect_rows import modifier_value
+        worn = (19, 10, 0x40, 0, 0)  # a worn value enters as absolute
+        # replace discards the additive worn sum
+        self.assertEqual(
+            modifier_value(0.0, [worn, (19, 25, 0x100, 0, 0)], 19), 25.0)
+        worn_only = modifier_value(0.0, [worn], 19)
+        status_only = modifier_value(0.0, [(19, 25, 0x100, 0, 0)], 19)
+        self.assertEqual(worn_only + status_only, 35.0)  # the split
+        # relative scales the base by amount * 0.01
+        self.assertEqual(modifier_value(10.0, [(19, 50, 0x80, 0, 0)], 19),
+                         15.0)
+        # no mode bits contributes nothing
+        self.assertEqual(modifier_value(10.0, [(19, 7, 0, 0, 0)], 19), 10.0)
+        # later replace rows keep the max-absolute amount
+        self.assertEqual(
+            modifier_value(0.0, [(19, -5, 0x100, 0, 0),
+                                 (19, 9, 0x100, 0, 0)], 19), 9.0)
+
     def test_crit_native_formula(self):
         # FUN_1201e384: gate skill24==0 -> 0; slot1/slot2/slot3 inputs
         # (luck 11, skill24 5) -> 4 (slot1 with e51 percent +3 also 4);

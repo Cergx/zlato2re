@@ -909,9 +909,10 @@ def read_save_state(path):
     # placed child's 71-dword block, plus the hero's worn id-24 total.
     root_attrs = load_hero_root_attrs(world)
     children = load_hero_tail(world).children
+    worn_mods = load_hero_worn_mods(world)
     try:
         from hero_card import effect_totals
-        effect_totals_of_worn = effect_totals(load_hero_worn_mods(world))
+        effect_totals_of_worn = effect_totals(worn_mods)
     except Exception:
         effect_totals_of_worn = None
     try:
@@ -932,6 +933,9 @@ def read_save_state(path):
             'saved_hero_position': root_position,
             'saved_hero_attrs': root_attrs, 'saved_children': children,
             'saved_effect_totals': effect_totals_of_worn,
+            # the worn modifier rows are the native base of the combined
+            # aggregation; they are read-only inputs, never rewritten
+            'saved_worn_mods': worn_mods,
             'saved_save_sha256': hashlib.sha256(data).hexdigest()}
 
 
@@ -3066,6 +3070,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state.pop('demo_cast_effects', None)
             state.pop('demo_cast_effect_sources', None)
             state.pop('demo_cast_effect_totals', None)
+            state.pop('combined_effect_totals', None)
             sync_cast_selector()
             if (state.get('skirmish_training')
                     or state.get('skirmish_training_snapshot')):
@@ -4752,13 +4757,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             row = result.get('effect_row')
             if row is not None:
                 from effect_rows import (STATUS_CAP, active_totals,
-                                         status_append)
+                                         combined_totals, status_append)
                 records = list(state.get('demo_cast_effects') or [])
                 appended = status_append(records, STATUS_CAP, (*row, -1))
                 if len(appended) > len(records):
                     state['demo_cast_effects'] = appended
                     state['demo_cast_effect_totals'] = active_totals(
                         appended)
+                    state['combined_effect_totals'] = combined_totals(
+                        state.get('saved_worn_mods'), appended)
                     round_now = (state['skirmish']['round']
                                  if state.get('skirmish') else None)
                     state['demo_cast_effect_sources'] = (
