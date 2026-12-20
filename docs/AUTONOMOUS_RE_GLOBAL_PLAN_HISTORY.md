@@ -1,3 +1,29 @@
+# 2026-12-20 — RE-C601 partial at ten starts; RE-C602 NPC-response feedback
+
+G4, offline PORT_ONLY, baseline 2743. [r1](../reviews/review-RE-C601-r1.md)
+2744–2746, [r2](../reviews/review-RE-C601-r2.md) 2747–2748,
+[r3](../reviews/review-RE-C601-r3.md) 2749–2753.
+[Final review](../reviews/review-RE-C601-r3.md) ·
+[Reports](../reviews/archive/RE-C601/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C601/closure.json).
+Ten completed reports; late starts 2747 and 2753 counted once. No failed,
+interrupted or unfinished start.
+
+2744–2747: one self-cast debited exactly the projection and the following
+ground order settled at the forecast cell and cost. 2745–2746 fixed the
+cast refusal (busy admission) and the spellbook choice consumed by an
+unaffordable cast. 2748: the refused cast left the NPC turn to complete and
+Training off restored the mirror. 2749: one order ran once with summed
+debits and no residual work. 2750–2753: matched busy/quiet continuation
+through the next settled ground order, structural rollback (clock phase
+bounded), re-entry projection and full-state equality. Only 2745–2746
+changed product code. Every comparison is deterministic hidden-Tk
+PORT_ONLY; no native draw or native turn.
+
+RE-C602 r1/G4, baseline 2753, N=6: keep the hero's shot result visible
+through the NPC response and make a busy refusal name a possible defeat
+instead of promising a return. C8 stays parked. Offline only.
+
 # 2026-12-20 — RE-C600 partial at ten starts; RE-C601 Training self-cast and movement
 
 G4, offline PORT_ONLY, baseline 2733. [r1](../reviews/review-RE-C600-r1.md)
