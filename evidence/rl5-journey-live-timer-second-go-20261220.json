@@ -1,0 +1,18 @@
+{
+  "title": "The Journey walk's live after timer across firings and the second Go",
+  "date": "2026-12-20",
+  "iteration": "Iteration2732",
+  "cycle": "RE-C599 r4/G2",
+  "base_commit": "b11dc6ea1d",
+  "prior": "evidence/rl5-journey-refused-click-preserves-walk-20261220.json",
+  "reproduction": [
+    "python tests/test_journey_actor_marker.py JourneyActorMarkerTest.test_live_timer_and_second_go"
+  ],
+  "behavior": {
+    "fact": "During the calculated priest walk the scheduled timer is really registered: after one firing the SAME motion object advanced (index 0 -> 3), the old id (after#0) is no longer registered and the new id (after#1) is. A second Go during the walk replaces it with a new motion whose timer (after#2) is registered while the old after#1 is retired - the walk restarts from the current walker position (step=0/11), no double-step. The ACTUAL diary rows (one row, root 482) are equal before travel, mid-walk, at page 5224 and after reply 568.",
+    "confidence": "PROVEN in the withdrawn production Tk Journey panel, PORT_ONLY calculated session; no native runtime took part."
+  },
+  "limits": "PORT_ONLY; one route. The after ids are process-local Tk ids. The second-Go replacement is observed, not attributed to a native rule; no defect was observed (the old timer is retired and the route is recomputed from the current position).",
+  "state_integrity": {"recorded_at_iteration": 2732},
+  "port_only": true
+}

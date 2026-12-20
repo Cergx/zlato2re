@@ -971,6 +971,125 @@ class JourneyActorMarkerTest(unittest.TestCase):
             json.dump(data, stream, ensure_ascii=False, indent=2,
                       default=list)
 
+    def test_live_timer_and_second_go(self):
+        """The same priest walk without a further Go: the live after timer is
+        registered across firings, the earned/Diary state is sampled before
+        travel, mid-walk and at arrival, and a second Go is either refused or
+        replaces the walk with the old timer retired."""
+        runner = HiddenJourney()
+        data = {}
+
+        def registered(root, after_id):
+            if after_id is None:
+                return None
+            try:
+                return str(root.tk.call('after', 'info', after_id))
+            except tkinter.TclError:
+                return None
+
+        def driver(root):
+            panel = self._panel(root)
+            session = runner.sessions[0]
+            markers = list(panel.journey_markers)
+            kotar = marker_of(markers, 'actor', person_id='L1_3.P1_Kotar')
+            self._send_image(root, panel, clear_icon_point(kotar, markers))
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            self._wait_page(root, session, 16546)
+            for key in (13649, 15021, 13699):
+                keys = list(session.view['selectable_keys'])
+                numbered_replies(panel)[keys.index(key)].invoke()
+                root.update()
+            exit_marker = marker_of(panel.journey_markers, 'exit',
+                                    script='tg_exit_L1_2.scr')
+            self._send_image(root, panel,
+                             clear_icon_point(exit_marker,
+                                              panel.journey_markers))
+            button(panel, 'Take selected exit').invoke()
+            root.update()
+            self.assertEqual(session.level, 'l1_2')
+            data['arrival'] = self._diary(session)
+
+            markers = list(panel.journey_markers)
+            priest = marker_of(markers, 'actor', person_id='L0.P741_priest1')
+            self._send_image(root, panel, caption_point(priest, markers))
+            self.assertEqual(panel.journey_actor_choice['person_id'],
+                             'L0.P741_priest1')
+            data['before_go'] = self._diary(session)
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            motion = panel.journey_motion
+            self.assertEqual(motion['kind'], 'actor')
+            first_id = motion['after_id']
+            index0 = motion['index']
+            self.assertIsNotNone(registered(root, first_id))
+            data['before_walk'] = {'diary': self._diary(session),
+                                   'index': index0, 'after_id': first_id,
+                                   'walker': [session.walker.x,
+                                              session.walker.y]}
+            # one tick fires: the same motion advances and reschedules
+            deadline = time.monotonic() + 20.0
+            while time.monotonic() < deadline:
+                root.update()
+                if motion['index'] != index0:
+                    break
+                time.sleep(0.005)
+            self.assertNotEqual(motion['index'], index0)
+            self.assertIs(panel.journey_motion, motion)
+            second_id = motion['after_id']
+            self.assertNotEqual(second_id, first_id)
+            self.assertIsNone(registered(root, first_id))
+            self.assertIsNotNone(registered(root, second_id))
+            data['mid_walk'] = {'diary': self._diary(session),
+                                'index': motion['index'],
+                                'after_id': second_id,
+                                'walker': [session.walker.x,
+                                           session.walker.y]}
+            self.assertEqual(data['mid_walk']['diary'],
+                             data['before_walk']['diary'])
+            # a second Go during the walk: refused or a replacement whose
+            # old timer is retired
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            after_go = panel.journey_motion
+            if after_go is motion:
+                data['second_go'] = {'branch': 'kept',
+                                     'after_id': motion['after_id'],
+                                     'status': text_of(panel.journey_status)[:160]}
+                self.assertIsNotNone(registered(root, motion['after_id']))
+            else:
+                data['second_go'] = {
+                    'branch': 'replaced', 'old_id': second_id,
+                    'new_id': after_go['after_id'],
+                    'old_registered': registered(root, second_id),
+                    'new_registered': bool(registered(root,
+                                                      after_go['after_id'])),
+                    'status': text_of(panel.journey_status)[:160]}
+                self.assertIsNone(registered(root, second_id))
+                self.assertIsNotNone(registered(root, after_go['after_id']))
+            self._wait_page(root, session, 5224)
+            data['priest_open'] = self._diary(session)
+            self.assertEqual(list(session.view['selectable_keys']), [568])
+            numbered_replies(panel)[0].invoke()
+            root.update()
+            data['priest_close'] = self._diary(session)
+            self.assertIsNone(session.view)
+            self._hidden(root)
+
+        with mock.patch.dict(os.environ, {'ZLATO2RE_JOURNEY_AUDIO': '0'}):
+            runner.run(driver)
+        self.assertEqual(runner.errors, [])
+        # the walk rescheduled exactly once per firing and stayed one motion
+        self.assertEqual(data['before_walk']['diary'], data['arrival'])
+        self.assertEqual(data['mid_walk']['diary'], data['arrival'])
+        self.assertEqual(data['priest_open'], data['arrival'])
+        self.assertEqual(data['priest_close'], data['arrival'])
+        self.assertIn(data['second_go']['branch'], ('kept', 'replaced'))
+        with open(os.path.join(MANIFEST_DIR, 'live-timer-second-go.json'),
+                  'w', encoding='utf-8') as stream:
+            json.dump(data, stream, ensure_ascii=False, indent=2,
+                      default=list)
+
     def test_map_selection_safety(self):
         """Refusals through the same controls keep a usable state."""
         runner = HiddenJourney()

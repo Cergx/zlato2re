@@ -160,3 +160,13 @@ PORT_ONLY.
 - Diary rows are compared as ACTUAL rows (roots, pending and every calculated row from `print_inspect`), not counts: farewell == arrival == priest open == priest close == left-click open == left-click close; no new authored entry in this stretch.
 - Manifest: `runs/journey-map-acceptance/joined-acceptance.json`. `tests/test_journey_actor_marker.py` 5 OK (61 s). No product change; no defect observed in this route.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2732, "iteration_id": "Iteration2732", "cycle_id": "RE-C599", "started_utc": "2026-12-20T10:07:26.005997+00:00"} -->
+
+<!-- re-report {"iteration": 2732, "iteration_id": "Iteration2732", "cycle_id": "RE-C599", "outcome": "completed", "body_sha256": "b7f86fdf6705bd5540b9d7bb345292630aac8056831c75fa8089791f012c5554"} -->
+## Iteration2732 (RE-C599 r4/G2): the live timer across firings and a second Go
+
+- New hidden Journey test (`test_live_timer_and_second_go`): the `after` id of the priest walk is registered (`after info`), one firing advances the SAME motion object (index 0 -> 3, old `after#0` unregistered, new `after#1` registered), and a second Go REPLACES the walk: a new motion, the old `after#1` retired (unregistered) and the new `after#2` registered - no double-step. The status names the new run (step=0/11 from the current position).
+- Diary (actual roots/pending/rows) is sampled before travel, mid-walk, at page 5224, and after the close: one row under root 482, equal in all four samples (travel adds no authored entry in this stretch).
+- Manifest: runs/journey-map-acceptance/live-timer-second-go.json. tests/test_journey_actor_marker.py 6 OK. No product change: the replacement is deliberate-looking (route recomputed from the current walker), the old timer is retired, and no defect was observed.
+<!-- /re-report -->
