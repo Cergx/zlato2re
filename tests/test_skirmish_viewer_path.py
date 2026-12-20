@@ -8652,6 +8652,15 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         ctx['click'](ground, *inside)
                         root.update()
                         self.assertEqual(len(created), 4)
+                        # the secondary details button is guarded too
+                        saved_button = next(
+                            w for w in ctx['widgets'](root)
+                            if isinstance(w, tkinter.Button)
+                            and str(w.cget('text')).startswith(
+                                'Show saved owner-item records'))
+                        saved_button.invoke()
+                        root.update()
+                        self.assertEqual(len(created), 4)
                         training.invoke()
                         root.update()
                         # an adjacent pixel outside the rect opens no view
@@ -8756,6 +8765,12 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         data['title'] = win.title()
                         data['text'] = '\n'.join(text)
                         data['summary'] = ' '.join(summary)
+                        lines = [l for l in data['text'].splitlines()
+                                 if 'kind=0x' in l]
+                        data['item_lines'] = len(lines)
+                        data['named_lines'] = sum(
+                            1 for l in lines
+                            if '[unnamed template]' not in l)
                         # a repeated invoke reuses the open window
                         button.invoke()
                         root.update()
@@ -8782,6 +8797,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 self.assertIn('%d worn; %d backpack records'
                               % (expected['worn'], expected['items']),
                               data['summary'])
+                # every backpack record is listed and the packaged names
+                # resolve for the saved references
+                self.assertEqual(data['item_lines'], expected['items'])
+                self.assertGreater(data['named_lines'], 0)
                 self.assertEqual(hashlib.sha256(
                     RL5_SAVE.read_bytes()).hexdigest(), save_sha)
 

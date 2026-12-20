@@ -1,0 +1,18 @@
+{
+  "title": "The saved owner-item view: both entries share one admission; backpack records are named",
+  "date": "2026-12-20",
+  "iteration": "Iteration2718",
+  "cycle": "RE-C598 r2/G3",
+  "base_commit": "3651c4b5cb",
+  "prior": "evidence/rl5-saved-inventory-live-state-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_inventory_hud_hit_opens_the_saved_view TrainingWearHiddenWindowTest.test_saved_owner_items_open_for_the_explicit_save"
+  ],
+  "behavior": {
+    "fact": "The details button now passes the same _saved_inventory_refusal as the map HUD Object 1 hit in the movement Viewer: during Training (RED before: the button opened a fifth Toplevel) nothing opens. Backpack records show their packaged lit_names name beside kind/reference/amount (previously only the number), counted in the test: every saved backpack record is listed and the names resolve.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at 1280x720 and 1440x1040."
+  },
+  "limits": "PORT_ONLY read-only snapshot; the save-browser replacement path is not exercised (the view reads the state at open time, which the synthetic control pins). No native panel parity.",
+  "state_integrity": {"recorded_at_iteration": 2718},
+  "port_only": true
+}

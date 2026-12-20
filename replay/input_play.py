@@ -3356,6 +3356,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         wallet = state['saved_wallet']
         if wallet is None:
             return
+        if movement is not None:
+            # One guard for both entries of the movement Viewer (map HUD
+            # object 1 and this details button): the saved snapshot is a
+            # settled-scene, Training-OFF inspection, never live combat.
+            refusal = _saved_inventory_refusal(
+                state, True, movement.moving or movement.turning)
+            if refusal is not None:
+                state['skirmish_lmb_hint'].configure(
+                    text='Inventory: %s' % refusal)
+                return
         existing = state['saved_owner_items_window']
         if existing is not None:
             try:
@@ -3375,10 +3385,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         data = pak_data_dir()
         items_pak = Pak(os.path.join(data, 'items.pak'))
         worn = state['saved_worn']
-        worn_names = {}
+        item_names = {}
         name_failure = False
-        if worn:
+        if worn or wallet.items:
             wanted = {item.item_reference for item in worn}
+            wanted |= {item.item_reference for item in wallet.items}
             try:
                 texts = sdb_pak if sdb_pak is not None else Pak(
                     os.path.join(data, 'sdb.pak'))
@@ -3386,7 +3397,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     texts.read(r'sdb\items\lit_names.sdb'))
                 for uid, name in records:
                     if uid in wanted:
-                        worn_names[uid] = (None if uid in worn_names
+                        item_names[uid] = (None if uid in item_names
                                            else name.strip() or None)
             except (KeyError, OSError, ValueError):
                 name_failure = True
@@ -3420,7 +3431,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         for item in worn:
             text.insert(
                 'end', '%s  reference=%d  amount=%d\n'
-                % (worn_names.get(item.item_reference) or '[unnamed template]',
+                % (item_names.get(item.item_reference) or '[unnamed template]',
                    item.item_reference, item.amount))
         text.insert('end', '\nBackpack — %d saved records\n' % len(wallet.items))
         icon_cache = {}
@@ -3445,8 +3456,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             else:
                 text.insert('end', '[icon unavailable: %s]' % failure)
             text.insert(
-                'end', '  kind=0x%08x  reference=%d  amount=%d\n'
-                % (item.kind, reference, item.amount))
+                'end', '  %s  kind=0x%08x  reference=%d  amount=%d\n'
+                % (item_names.get(reference) or '[unnamed template]',
+                   item.kind, reference, item.amount))
         if not wallet.items:
             text.insert('end', '(no saved owner-item records)\n')
         text.configure(state='disabled')
