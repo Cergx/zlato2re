@@ -642,6 +642,28 @@ class TryOnHiddenUiTest(unittest.TestCase):
             self.assertEqual(data['after_training'], (10, 124))
             button_with(after_training, 'Close try-on').invoke()
             root.update()
+            # combat continuity (queue C6): the battle was entered and left;
+            # the worn set and the try-on are the same afterwards
+            training_button = button_with(root, 'Training skirmish')
+            training_button.invoke()
+            root.update()
+            data['training_off'] = text_of(training_button).endswith('off')
+            button_with(root, 'Try on equipment').invoke()
+            root.update()
+            post_battle = try_on_window(root)
+            data['post_battle'] = (len(post_battle.try_on_session.worn),
+                                   len(post_battle.try_on_session.backpack))
+            self.assertEqual(data['post_battle'], (10, 124))
+            self.assertEqual(tuple(post_battle.try_on_session.original_worn),
+                             tuple(WearFixture.worn))
+            post_battle.try_on_buttons['head'].invoke()
+            root.update()
+            data['post_battle_taken'] = (
+                len(post_battle.try_on_session.worn),
+                len(post_battle.try_on_session.backpack))
+            self.assertEqual(data['post_battle_taken'], (9, 125))
+            button_with(post_battle, 'Close try-on').invoke()
+            root.update()
 
         with open(SAVE, 'rb') as stream:
             sha_before = hashlib.sha256(stream.read()).hexdigest()
@@ -652,6 +674,8 @@ class TryOnHiddenUiTest(unittest.TestCase):
         self.assertEqual(sha_before, sha_after)
         self.assertEqual(data['reopened'], (9, 125))
         self.assertTrue(data['training_closed'])
+        self.assertTrue(data['training_off'])
+        self.assertEqual(data['post_battle_taken'], (9, 125))
         self.assertIn('closed try-on session', data['late_status'])
         return data
 

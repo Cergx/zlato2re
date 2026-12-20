@@ -1,0 +1,22 @@
+{
+  "title": "RL_5 inventory and try-on continuity across a training battle",
+  "date": "2026-12-20",
+  "iteration": "Iteration2729",
+  "cycle": "RE-C599 r2",
+  "base_commit": "46ae3e6d8f",
+  "reproduction": [
+    "python tests/test_training_tryon.py TryOnHiddenUiTest"
+  ],
+  "behavior": {
+    "fact": "In the withdrawn production RL_5 viewer (both 1280x720 and 1440x1040) the hidden try-on test now enters a training battle, leaves Training (the toggle reads off), and reopens the try-on: the session starts from exactly the snapshot (10 worn, 124 trial-backpack rows, tuple-equal to the pre-battle records) and a head removal still moves one record (9/125). The worn set is not replaced or rebuilt by the battle.",
+    "confidence": "PROVEN for the in-process training battle of the port; no native runtime took part."
+  },
+  "found_boundary": {
+    "defect": "A long pump of the NPC turn (about 15 s, past the third wrap of the idle animation) raises PresentationResourceError('idle cycle roll required after >3 idle loops (pass idle_roll draw in [0,1))') in the Tk tick callback: replay/input_play.py:7763 calls entity_presentation.update(moving, turning, heading, clock_ms) without idle_roll, and replay/entity_presentation.py:410 requires the draw once ANIM_IDLE_FUN is decoded.",
+    "status": "recorded, not fixed: the native idle roll source (FUN_12004880 scaled draw) is not bound to a Client RNG instance in the port, and the fixed night deadline leaves no room for a sourced fix. Added to the night queue as a candidate.",
+    "recovery": "Training OFF restored the map; the try-on reopened normally."
+  },
+  "limits": "PORT_ONLY; the test bounds the combat phase to entering and leaving the training battle - an End turn run long enough to wrap the idle animation hits the recorded boundary. No product code changed.",
+  "state_integrity": {"recorded_at_iteration": 2729},
+  "port_only": true
+}
