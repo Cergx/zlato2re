@@ -1,0 +1,19 @@
+{
+  "title": "The load-time wear gate relocates failing clothing to the backpack in memory; the dword-8 native frame contradicts the ported requirement words",
+  "date": "2026-12-20",
+  "iteration": "Iteration2780",
+  "cycle": "RE-C613 r1/G3",
+  "base_commit": "9d19797826",
+  "prior": "evidence/rl5-gated-acceptance-complete-20261220.json",
+  "reproduction": [
+    "python tests/test_save_corpus.py",
+    "python tests/test_skirmish_viewer_path.py -k saved_gate"
+  ],
+  "behavior": {
+    "fact": "load_hero_inventory now applies the load-time wear gate in memory: records failing the measured constitution gate leave the worn group and are appended to the backpack group in worn order; load_hero_wallet and load_hero_worn delegate to the same function so every consumer reads the relocated state, and the save file is never rewritten. On the admitted RL_5 fixture nothing fails (control 10 worn / 124 backpack unchanged). At crafted sheet dword 1 = 7/8/9 the crafted frames give worn/backpack 8/126, 9/125, 10/124 with appended references [297,381], [381] and [] - the first and third match the three retained native re-saves ([297,381], [297], []) but at dword 8 the port's measured gate moves 381 while the native re-save moved 297: an open contradiction, recorded and NOT re-pinned. Evaluation order: one-pass and sequential re-evaluation both reproduce the same dropped sets on this save, so the observations do not discriminate; the ported one-pass _gated_worn_mods is used. The saved owner-item view's gated test is updated to the native outcome (the relocated record is a backpack line, not a worn 'not worn at load' mark) and keeps the sheet, totals and priority assertions.",
+    "confidence": "PROVEN at the ported load path on the crafted frames; the native acceptance matches 2 of 3 frames with the third recorded as an open contradiction."
+  },
+  "limits": "PORT_ONLY; the three native re-saves live under runs/ (game data, not committable); the trigger time inside load is unknown per the fixture's own scope; the dword-8 contradiction is open (a swapped requirement word is a candidate hypothesis, not a conclusion); the crafted copy is artificial.",
+  "state_integrity": {"recorded_at_iteration": 2780},
+  "port_only": true
+}

@@ -9853,7 +9853,18 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                 if 'reference=%d' % dropped_refs[0] in line)
                             text.see('%d.0' % row)
                             root.update()
-                            box = text.bbox('%d.0' % row)
+                            tags = [tag for tag
+                                    in text.tag_names('%d.0' % row)
+                                    if tag.startswith(('worn', 'bag'))]
+                            if not tags:
+                                # a backpack line starts with its icon
+                                tags = [tag for tag in text.tag_names(
+                                    '%d.0 + 1 chars' % row)
+                                    if tag.startswith(('worn', 'bag'))]
+                            self.assertTrue(tags)
+                            box = text.bbox(text.tag_ranges(tags[0])[0])
+                            if box is None:
+                                box = text.bbox('%d.0' % row)
                             self.assertIsNotNone(box)
                             ctx['send'](text, '<Button-1>', box[0] + 2,
                                         box[1] + box[3] // 2)
@@ -9866,8 +9877,13 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     self.assertEqual(
                         hashlib.sha256(working.read_bytes()).hexdigest(),
                         crafted_sha)
-                    self.assertIn('not worn at load: constitution gate',
+                    # the native outcome: the gated record is relocated to
+                    # the backpack, so its detail is a backpack line, never
+                    # a worn "not worn at load" mark
+                    self.assertIn('backpack:', data['detail'])
+                    self.assertIn('reference=%d' % dropped_refs[0],
                                   data['detail'])
+                    self.assertNotIn('not worn at load', data['detail'])
                     totals = next(
                         label for label in data['labels']
                         if label.startswith('worn effect totals'))

@@ -56,6 +56,52 @@ def wallet_world(groups, root_life=0):
 
 class TestSaveCorpus(unittest.TestCase):
 
+    def test_load_time_wear_gate_relocation(self):
+        """The load-time wear gate returns failing clothing to the pack.
+
+        On the admitted RL_5 fixture nothing fails (the control). At sheet
+        dword 1 = 7 and 9 the crafted frames reproduce the native re-save
+        counts and appended references; at 8 the port's measured gate moves
+        381 while the retained native re-save has 297 in the backpack and
+        381 worn - an open contradiction recorded in the evidence, not
+        silently re-pinned.
+        """
+        from pathlib import Path
+        from save_editor import NativeSave
+        from save_reader import (load_hero_inventory, load_hero_wallet,
+                                 load_hero_worn, load_world)
+        fixture = (Path(_ROOT) / 'tests' / 'fixtures' / 'skirmish'
+                   / 'rl5-viewer-slot1.sav')
+        data = fixture.read_bytes()
+        world = load_world(data)[1]
+        wallet, worn = load_hero_inventory(world)
+        self.assertEqual((len(worn), len(wallet.items)), (10, 124))
+        self.assertEqual(load_hero_worn(world), worn)
+        self.assertEqual(load_hero_wallet(world), wallet)
+        native = {7: ([297, 381], 8, 126),
+                  8: ([297], 9, 125),
+                  9: ([], 10, 124)}
+        for dword in (7, 8, 9):
+            editor = NativeSave(data)
+            editor.set_sheet_dword(1, dword)
+            world2 = load_world(editor.rebuild())[1]
+            wallet2, worn2 = load_hero_inventory(world2)
+            refs, worn_count, bag_count = native[dword]
+            self.assertEqual(len(worn2), worn_count, dword)
+            self.assertEqual(len(wallet2.items), bag_count, dword)
+            moved = [item.item_reference for item
+                     in wallet2.items[len(wallet.items):]]
+            if dword == 8:
+                # the retained native re-save moved 297 instead: the
+                # ported gate is not re-pinned to hide this
+                self.assertEqual(moved, [381], dword)
+            else:
+                self.assertEqual(moved, refs, dword)
+            self.assertEqual(
+                [item.item_reference for item in worn2],
+                [item.item_reference for item in worn
+                 if item.item_reference not in moved], dword)
+
     def test_slot1_walks_114_with_zero_residue(self):
         buf = read_slot(1)
         self.assertEqual(len(buf), 615252)

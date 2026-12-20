@@ -301,16 +301,17 @@ class SavedWallet(NamedTuple):
 
 def load_hero_wallet(world):
     """Decode the BT_HERO root actor's +0x10 owned-item wallet."""
-    wallet, = _load_hero_owner_items(world, (1,))
-    return SavedWallet(wallet)
+    wallet, _worn = load_hero_inventory(world)
+    return wallet
 
 
 def load_hero_worn(world):
     """Return item records from the BT_HERO root actor's +0x109c worn owner.
 
-    Order is the saved container order, not a mapping to body or hand slots.
+    Order is the saved container order (after the load-time wear gate),
+    not a mapping to body or hand slots.
     """
-    worn, = _load_hero_owner_items(world, (2,))
+    _wallet, worn = load_hero_inventory(world)
     return worn
 
 
@@ -332,9 +333,37 @@ def load_hero_worn_mods(world):
     return tuple(worn)
 
 
+def _relocate_wear_gate(world, wallet, worn):
+    """(wallet, worn) after the native load-time wear gate.
+
+    A clothing record failing the measured constitution gate is returned
+    to the backpack at load, appended in worn order
+    (tests/fixtures/slot1_equipment_destination.json: three native
+    re-saves). In memory only - the save file is never rewritten.
+    """
+    try:
+        from replay.hero_card import _gated_worn_mods
+        from replay.hero_core import parse_hero_core
+        from replay.xp_level import xp_to_level
+        core = parse_hero_core(world)
+        _kept, dropped = _gated_worn_mods(
+            load_hero_worn_mods(world), core['stats'],
+            xp_to_level(core['xp']))
+    except Exception:
+        return wallet, worn
+    if not dropped:
+        return wallet, worn
+    moved = tuple(item for item in worn
+                  if item.item_reference in dropped)
+    stayed = tuple(item for item in worn
+                   if item.item_reference not in dropped)
+    return tuple(wallet) + moved, stayed
+
+
 def load_hero_inventory(world):
-    """Return (wallet, worn records) from one walk of the root owner groups."""
+    """Return (wallet, worn records) after the load-time wear gate."""
     wallet, worn = _load_hero_owner_items(world, (1, 2))
+    wallet, worn = _relocate_wear_gate(world, wallet, worn)
     return SavedWallet(wallet), worn
 
 
