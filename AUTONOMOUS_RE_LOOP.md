@@ -287,6 +287,13 @@ safety stops. Default may repair local queries/harnesses, follow dependencies an
 change methods within target/boundaries without review; neither each iteration
 nor each local obstacle triggers review. When required, default records pending
 and dispatches one fresh `re-strategist` through existing OMP `@slow` with compact file paths.
+Bundle the review, decision, corresponding plan revision or closure with successor,
+archives and ready receipt in ONE assignment. No routine recommendation-only
+pass or second planning call. Preserve separate primary verification and reporting.
+Review early on acceptance only when the complete planned outcome is established.
+Prefer a playable change or a confirmed fix with its checks over a series of
+test-only milestones. Do not count individual input methods, window sizes or
+extra assertions as separate objectives for the same behavior.
 Wait for a running reviewer; never duplicate it or re-dispatch a completed review
 for the same state. Recover interrupted transitions only after confirming the
 old session is inactive. Slow owns plans/LOOP/USER_ACTIONS, review, archives and
@@ -353,7 +360,8 @@ specialist and protected-input gates above remain unchanged.
 Specialists remain `re-strategist` via OMP `@slow` and `re-results-reporter` via
 OMP `@task`, through the existing bridge with independently verified role,
 definition identity, execution, actual usage and non-empty result receipts.
-Model routes are operator-owned; no provider/model/thinking-level gate or change.
+Use the operator's project-local economy profile described in docs/OMP_AUTONOMOUS.md.
+Keep user settings unchanged. Never switch providers to work around a quota.
 
 Before a new OMP primary claims ownership, verify the previous primary's native
 session-specific stop/exit evidence and inactive state, no active request or child

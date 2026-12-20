@@ -214,10 +214,11 @@ verdict or a change of approach do not stop the run and do not complete the proj
 
 Project definitions: `.omp/agents/re-strategist.md` (`model: "@slow"`) and
 `.omp/agents/re-results-reporter.md` (`model: "@task"`). The existing specialist
-bridge invokes these OMP roles directly. Their configured model routes are
-operator-owned and may change at any time; no provider, model or thinking-level
-allowlist or equality check applies. The bridge records the configured route only
-as a dispatch-time observation and verifies the role argument, definition identity,
+bridge invokes these OMP roles directly. The operator-approved autonomous overlay
+`tools/omp_loop.yml` scopes both roles to opencode-go for this checkout's cycle
+work. The launcher and bridge check the effective provider and disabled fallback
+settings before dispatch. The bridge records the effective route for the run
+and verifies the role argument, definition identity,
 successful process, actual child usage and final result.
 
 Use `tools/omp_specialist_bridge.py --agent <name> --assignment-file <path>` with
@@ -235,6 +236,15 @@ role, identity, success, usage or result proof leaves the review/report pending.
 Persist the completed bridge run ID as `agent_id` in workflow status, then
 independently inspect the receipt and result before applying or acknowledging it.
 No recursive reviews/advisors or concurrent duplicate specialists.
+
+One interval review includes the decision and all strategist-owned transition
+work. Assign the reviewer both branches up front: either prepare the in-cycle
+revision or close and prepare the successor. Include prior receipt paths,
+current counts, remaining starts and the authorized scope. Require a ready
+receipt last. Do not routinely split the verdict and preparation across two
+sessions. On interruption, verify existing artifacts and resume only the missing
+work under the recovery rules. The primary still verifies and applies the
+receipt, and the reporter still runs separately after a genuine close.
 
 For strategic review, supply a short decision question, the acceptance criteria,
 changed paths with relevant ranges, a result table or manifest path, and the
@@ -509,7 +519,7 @@ Use the existing OMP specialist definitions and bridge:
 the primary/default agent or native subagents for these owners. The bridge verifies
 the requested OMP role, definition identity, successful execution, actual child
 usage and non-empty result. Observed provider/model metadata is provenance only;
-no provider/model/thinking-level expectation gates dispatch. Independently inspect
+the autonomous profile is checked separately before dispatch. Independently inspect
 the receipt and result before applying a review or acknowledging reporting.
 Missing proof keeps the shared gate pending. Diagnostic checks do not start RE,
 request reviews, acknowledge reporting or append results.

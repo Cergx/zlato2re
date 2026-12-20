@@ -34,6 +34,11 @@ independent autonomous work. Russian USER_ACTIONS is short and useful, or says
 
 Plan one coherent outcome across dependent source/caller work, actual required-
 input producers, supported implementation and intended-consumer verification.
+Prioritize a missing player action or a reproduced defect. Fix a confirmed
+in-scope defect and test the complete action in the proposed implementation
+milestone. A missing assertion, another window size or a quiet comparison
+belongs to the same acceptance pass. Do not prescribe successive test-only
+revisions for a working feature unless new evidence could change the verdict.
 For new ordinary intervals use N=6 by default, capped by remaining starts.
 Keep related implementation, failure recovery and end-to-end acceptance in one
 outcome. Use a smaller interval for a concrete risk or a bounded optimization.
@@ -45,6 +50,12 @@ within target/boundaries without review. Early review is only for achieved outco
 materially invalidated route/scope, necessary protected-file change, or repeated
 equivalent failures with no useful in-plan alternative; review before exceeding N
 and immediate safety stops remain. Do not review every iteration/local obstacle.
+
+One interval review includes the verdict AND preparation of the selected
+revision or closure with successor in this dispatch. Do not return a mere
+recommendation and wait for another assignment. At the hard maximum close
+honestly. On a missing prerequisite record the exact blocker and preserve
+pending state. A repair resumes only the missing part of the decision.
 
 Follow archive-before-reset and pending-transition protocol exactly. Preserve each
 replaced final revision and reports verbatim with hash/closure status; never clear

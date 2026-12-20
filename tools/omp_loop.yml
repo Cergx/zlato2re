@@ -1,0 +1,14 @@
+# Local OMP overlay for autonomous work. Do not write to user settings.
+modelRoles:
+  default: opencode-go/subq-savant-1.4-free:max
+  slow: opencode-go/subq-savant-1.4-free:high
+  plan: opencode-go/subq-savant-1.4-free:high
+  task: opencode-go/subq-savant-1.4-free:high
+contextPromotion:
+  enabled: false
+retry:
+  modelFallback: false
+  rateLimitWalksChain: false
+  usageAwareFallback: false
+  waitForUsageReset: false
+  maxRetries: 0

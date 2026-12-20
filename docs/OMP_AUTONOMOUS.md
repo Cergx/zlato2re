@@ -7,6 +7,25 @@ material, not an active execution route. One OMP primary follows the lifecycle i
 `AUTONOMOUS_RE_STATE.md` and the active plan. This guide adds no scheduler,
 watcher, adapter or separate accounting path.
 
+## Economy profile
+
+From the project root run `python tools/omp_loop.py --check` to check the
+effective routes without calling a model. After settling any prior primary,
+run `python tools/omp_loop.py` for a fresh interactive session. This opens OMP
+only. Start native `/loop` explicitly after the checks below. Existing sessions
+retain their original primary configuration. Do not run two primaries.
+
+The launcher and specialist bridge load `tools/omp_loop.yml` for these processes
+only. Default, plan, slow and task use opencode-go. The bridge still invokes
+the named roles in independent sessions. Automatic model fallback, context
+promotion, quota waiting and retries are disabled. The former bridge retry
+environment overrides no longer apply. The OMP `--offline` option limits
+auxiliary providers, but the selected provider still needs network access.
+Do not silently re-dispatch after quota errors. Preserve pending work, verify
+whether there is a usable completed result, respect retry-after and stop
+continuation on a provider blocker. Never substitute OpenAI automatically.
+Any separate OpenAI audit is a manual operator decision outside this loop.
+
 ## Before enabling `/loop`
 
 In the current OMP interactive session:
@@ -47,7 +66,7 @@ pending; never substitute the current primary or a native subagent.
 Use OMP's built-in syntax in the selected interactive session:
 
 ```text
-/loop "Continue the whole project from the authoritative AUTONOMOUS_RE_STATE.md Current NEXT and active AUTONOMOUS_RE_TASK_PLAN.md. Before substantive work, read the live compact STATE header through mode, Iteration and sole Current NEXT; read additional STATE history and canonical evidence when the current task or recovery requires it. Also read AGENTS.md, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md (compact current strategy/milestones), AUTONOMOUS_RE_TASK_PLAN.md, AUTONOMOUS_RE_USER_ACTIONS.md, AUTONOMOUS_RE_REPORTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md, docs/OMP_AUTONOMOUS.md, reviews/workflow-status.json, and run python tools/re_workflow.py status. Read docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md only when historical cycle context or recovery requires it, not at every entry. Apply LOOP's verification authority: focused checks are not the whole suite, skips are not executed passes, and C155 permits known foreground-free checks and terminal smoke, not blanket full-suite/desktop execution. Use the shared lifecycle: one meaningful milestone per durably begun iteration; verify the real intended consumer, clean up owned runtime, commit only owned changes, and finish/report before the next begin. Count every unique durable start including failed, research-only, partial and interrupted work. Before each begin, check runs/opencode-control/STOP, pending review/reporting/accounting, unfinished IDs and sole-primary ownership in runs/opencode-control/owner.json. OMP /loop is the sole supported driver; never run concurrent primaries. Verify the previous primary's native stop/exit, session/owner identity, active requests and children before claiming ownership; process presence/absence or stale owner fields alone prove nothing. Reconcile stale ownership only with session-specific inactivity evidence or the bounded crash-exit recovery in docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md; never invent historical cancellation or resume the old session during recovery. Resume an existing unfinished ID and its artifacts; never create a duplicate begin. Use only the named OMP specialist roles: re-strategist via @slow, re-results-reporter via @task. Wait for real completion; independently verify each receipt, role, agent identity, success, actual usage and result. Missing proof keeps the gate pending. Never substitute the primary/default agent, change model-role mappings, weaken acceptance, reset accounting, duplicate a specialist, or rewrite historical results. N and the hard cycle maximum are review/closure decision points, not stops or reasons to request new RE permission. Preserve standing authorization across iterations and cycle transitions. STOP and soft pause forbid continuation; never clear STOP yourself, and preserve pending state. At a stop, toggle /loop off and verify native state and inactive requests/children; Esc alone does not disable the loop. Stop only for the whole-task conditions in AUTONOMOUS_RE_LOOP.md and AGENTS.md; claim project completion only after all GLOBAL_PLAN acceptance is independently verified."
+/loop Продолжай по AGENTS.md, docs/OMP_AUTONOMOUS.md, текущему STATE и плану. Сам выбирай и пополняй задачи для игрока. Только офлайн и скрытый Tk, без запуска игры, OpenAI и push.
 ```
 
 `/loop <prompt>` starts OMP's built-in interactive loop; bare `/loop` toggles it.

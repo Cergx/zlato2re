@@ -13,6 +13,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from automation.host_paths import ROOT, assert_writable_target
+from tools.omp_loop import PROFILE, checked_routes
 
 AGENTS = {
     "re-strategist": ("@slow", "read,grep,glob,find,edit,write,bash,eval"),
@@ -164,6 +165,27 @@ def analyze_execution(agent, role, command, definition_path, definition_name,
     return checks
 
 
+def specialist_prompt(agent, role, assignment, specialist_body):
+    review = ""
+    if agent == "re-strategist":
+        review = (
+            "For an interval review, deliver the verdict AND its implementation "
+            "in this single dispatch, even if the brief only asks for a recommendation. "
+            "Prepare the chosen revision or closure and successor, archives and ready "
+            "receipt per workflow. For recovery, complete only the missing work. "
+            "Leave activation, STATE and reporting to their owners. "
+        )
+    return (
+        "You are executing the exact existing project specialist definition below, as the specialist itself. "
+        "Do not delegate, launch agents/advisors, or act as a separate autonomous controller. "
+        f"Assignment source file: {assignment.as_posix()}. Read it and obey it. "
+        "Use the shared current checkout; no isolated worktree. "
+        + review +
+        "The optional semantic find tool is disabled. Use supplied paths and ordinary read/grep/glob. "
+        f"EXISTING SPECIALIST DEFINITION ({agent}; role {role}):\n{specialist_body}"
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run one bounded existing OMP specialist definition.")
     parser.add_argument("--agent", choices=AGENTS, required=True)
@@ -190,10 +212,16 @@ def main() -> int:
     specialist_body, runtime_tools, header = inspect_definition(body, args.agent, role, tools)
     definition_path = definition.relative_to(ROOT).as_posix()
     definition_sha256 = hashlib.sha256(body.encode()).hexdigest()
-    config_proc = subprocess.run(["omp", "config", "get", "modelRoles", "--json"], cwd=ROOT,
-                                 capture_output=True, text=True, encoding="utf-8", errors="replace", check=True)
-    roles = json.loads(config_proc.stdout)["value"]
-    role_route_snapshot = configured_role_route(roles, role)
+    session_dir = run_dir / "omp-sessions" / run_id
+    assert_writable_target(session_dir, label="OMP session directory")
+    session_dir.mkdir(parents=True, exist_ok=False)
+    overlay = assert_writable_target(session_dir / "bounded-config.yml")
+    overlay.write_text(
+        "find:\n  enabled: 'off'\nadvisor:\n  enabled: false\n"
+        "prewalk:\n  enabled: false\n  auto: 'off'\n"
+        "autolearn:\n  enabled: false\n", encoding="utf-8")
+    config = ["--config", overlay.relative_to(ROOT).as_posix(), "--config", PROFILE]
+    role_route_snapshot = configured_role_route(checked_routes(config), role)
     lock = run_dir / f"{args.agent}.lock"
     assert_writable_target(lock, label="bridge lock")
     try:
@@ -203,40 +231,7 @@ def main() -> int:
         return 3
     os.write(fd, json.dumps({"pid": os.getpid(), "run_id": run_id}).encode())
     os.close(fd)
-    session_dir = run_dir / "omp-sessions" / run_id
-    assert_writable_target(session_dir, label="OMP session directory")
-    session_dir.mkdir(parents=True, exist_ok=False)
-    overlay = assert_writable_target(session_dir / "bounded-config.yml")
-    # maxDelayMs is 70 minutes, not the overlay default of 15: a provider quota
-    # error reports the exact remaining window, and on 2026-11-08 Codex asked for
-    # 3,738,167 ms. One attempt must be able to wait that out rather than failing
-    # immediately and burning the run; maxRetries stays 1 so nothing loops.
-    # OMP_BRIDGE_MAX_DELAY_MS exists because that sleep is SILENT: five dispatches
-    # on 2026-11-08 waited 25-55 min inside it, emitted no event and were cut by the
-    # bridge cap, while the same prompt with maxRetries 0 answered 12 turns and 50
-    # tool calls. Set it small to make a transient error retry fast or surface.
-    max_delay_ms = os.environ.get("OMP_BRIDGE_MAX_DELAY_MS", "4200000")
-    # maxRetries 1 SILENTLY STALLS the CLI on this checkout: the same overlay with
-    # maxRetries 0 ran 17 turns and 67 tool calls while maxRetries 1 emitted no
-    # event for 25-55 min in six dispatches on 2026-11-08. Set
-    # OMP_BRIDGE_MAX_RETRIES=0 to make the run complete or fail visibly.
-    max_retries = os.environ.get("OMP_BRIDGE_MAX_RETRIES", "1")
-    overlay.write_text(
-        "find:\n  enabled: 'off'\nadvisor:\n  enabled: false\n"
-        "prewalk:\n  enabled: false\n  auto: 'off'\n"
-        "retry:\n  modelFallback: false\n"
-        f"  maxRetries: {int(max_retries)}\n"
-        f"  maxDelayMs: {int(max_delay_ms)}\n"
-        "autolearn:\n  enabled: false\n", encoding="utf-8")
-    prompt = (
-        "You are executing the exact existing project specialist definition below, as the specialist itself. "
-        "Do not delegate, launch agents/advisors, or act as a separate autonomous controller. "
-        f"Assignment source file: {assignment.as_posix()}. Read it and obey it. "
-        "Use the shared current checkout; no isolated worktree.\n\n"
-        "The optional semantic find tool is disabled in this bounded session: its external judge "
-        "is unavailable. Use supplied paths and ordinary read/grep/glob, not a paid judge. "
-        f"EXISTING SPECIALIST DEFINITION ({args.agent}; role {role}):\n{specialist_body}"
-    )
+    prompt = specialist_prompt(args.agent, role, assignment, specialist_body)
     prompt_file = run_dir / f"{run_id}-prompt.txt"
     log = run_dir / f"{run_id}.json"
     assert_writable_target(prompt_file, label="bridge prompt")
@@ -246,7 +241,7 @@ def main() -> int:
         "omp", "-p", "--model", role, "--tools", runtime_tools, "--mode", "json",
         *skills,
         "--session-dir", session_dir.relative_to(ROOT).as_posix(),
-        "--no-title", "--no-prewalk", "--config", overlay.relative_to(ROOT).as_posix(),
+        "--no-title", "--no-prewalk", "--offline", *config,
         "--max-time", f"{args.timeout}s", f"@{prompt_file}",
     ]
     record = {

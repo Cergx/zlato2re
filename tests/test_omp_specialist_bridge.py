@@ -1,13 +1,102 @@
 """Provider-independent OMP specialist role dispatch verification."""
+import json
 import os
+from pathlib import Path
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from tools import omp_specialist_bridge as bridge
+from tools import omp_loop
+
+
+class TestAutonomousProfile(unittest.TestCase):
+    def settings(self):
+        return {
+            "modelRoles": {"value": {r: "opencode-go/example:high"
+                                     for r in omp_loop.ROLES}},
+            "retry.maxRetries": {"value": 0},
+            **{k: {"value": False} for k in omp_loop.DISABLED},
+        }
+
+    def test_check_does_not_launch_a_session(self):
+        routes = omp_loop.verify_profile(self.settings())
+        with mock.patch.object(omp_loop, "checked_routes", return_value=routes) as check, \
+                mock.patch.object(sys, "argv", ["omp_loop.py", "--check"]), \
+                mock.patch.object(omp_loop.subprocess, "call") as call, \
+                mock.patch("builtins.print"):
+            self.assertEqual(omp_loop.main(), 0)
+            check.assert_called_once_with(["--config", omp_loop.PROFILE])
+            call.assert_not_called()
+
+    def test_global_route_or_unsafe_retry_settings_fail_before_dispatch(self):
+        for role in omp_loop.ROLES:
+            with self.subTest(role=role), self.assertRaises(RuntimeError):
+                settings = self.settings()
+                settings["modelRoles"]["value"][role] = "openai-codex/example"
+                omp_loop.verify_profile(settings)
+        for key in (*omp_loop.DISABLED, "retry.maxRetries"):
+            with self.subTest(key=key), self.assertRaises(RuntimeError):
+                settings = self.settings()
+                settings[key]["value"] = 1
+                omp_loop.verify_profile(settings)
+
+    def test_launcher_opens_interactive_omp_without_starting_loop(self):
+        routes = omp_loop.verify_profile(self.settings())
+        with mock.patch.object(omp_loop, "checked_routes", return_value=routes), \
+                mock.patch.object(sys, "argv", ["omp_loop.py"]), \
+                mock.patch.object(omp_loop.subprocess, "call", return_value=0) as call:
+            self.assertEqual(omp_loop.main(), 0)
+            call.assert_called_once_with(
+                ["omp", "--config", omp_loop.PROFILE, "--offline",
+                 "--model", routes["default"]], cwd=omp_loop.ROOT)
+
+    def test_review_includes_transition_only_for_strategist(self):
+        for name, (role, _) in bridge.AGENTS.items():
+            prompt = bridge.specialist_prompt(name, role, Path("brief.md"), "body")
+            self.assertIn("brief.md", prompt)
+            self.assertTrue(prompt.endswith("body"))
+            self.assertEqual("in this single dispatch" in prompt,
+                             name == "re-strategist")
+
+    def test_both_specialists_launch_with_the_checked_overlays(self):
+        routes = omp_loop.verify_profile(self.settings())
+        for name, (role, _) in bridge.AGENTS.items():
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp).resolve()
+                definition = Path(".omp", "agents", name + ".md")
+                (root / definition.parent).mkdir(parents=True)
+                (root / definition).write_bytes((Path(ROOT) / definition).read_bytes())
+                brief = root / "brief.md"
+                brief.write_text("Check acceptance.", encoding="utf-8")
+                argv = ["bridge", "--agent", name, "--assignment-file", str(brief)]
+                with mock.patch.object(bridge, "ROOT", root), \
+                        mock.patch.object(bridge, "assert_writable_target",
+                                          side_effect=lambda path, **kw: path), \
+                        mock.patch.object(bridge, "checked_routes", return_value=routes) as check, \
+                        mock.patch.object(sys, "argv", argv), mock.patch("builtins.print"), \
+                        mock.patch.object(bridge.subprocess, "Popen") as launch:
+                    child = launch.return_value
+                    child.pid, child.returncode = 123, 0
+                    events = TestSpecialistRoleVerification().events("opencode-go", "example")
+                    child.communicate.return_value = ("\n".join(map(json.dumps, events)), "")
+                    self.assertEqual(bridge.main(), 0)
+                command = launch.call_args.args[0]
+                self.assertEqual(bridge.invoked_role(command), role)
+                self.assertIn("--offline", command)
+                self.assertEqual(command.count("--config"), 2)
+                start = command.index("--config")
+                self.assertEqual(command[start:start+4], check.call_args.args[0])
+                self.assertEqual(command[start+3], omp_loop.PROFILE)
+                receipt, = (root / "runs/opencode-migration").glob("*.json")
+                record = json.loads(receipt.read_text(encoding="utf-8"))
+                self.assertTrue(record["execution_verified"])
+                self.assertEqual(record["configured_role_route"], routes[role[1:]])
 
 
 class TestStrategistContext(unittest.TestCase):
