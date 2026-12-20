@@ -9144,6 +9144,15 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                  reference['summary'], key)
 
     @staticmethod
+    def _one_run(sequence):
+        """Exactly one contiguous True run, from the first sample."""
+        if not sequence or not sequence[0] or sequence[-1]:
+            return False
+        runs = sum(1 for index, value in enumerate(sequence)
+                   if value and (index == 0 or not sequence[index - 1]))
+        return runs == 1
+
+    @staticmethod
     def _is_monotone_once(sequence):
         """Every value sits in one contiguous run and nothing rewinds."""
         if not sequence:
@@ -9231,6 +9240,9 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         # the NPC walker's steps only move forward, each value in one run
         self.assertTrue(self._is_monotone_once(run['shot_columns']), where)
         self.assertTrue(self._is_monotone_once(run['npc_steps']), where)
+        if second['current'] == 'hero':
+            # the single order after the return ran once
+            self.assertTrue(self._one_run(run['order_starts']), where)
         # an AP-zero hero awaiting the handover is not a playable turn; the
         # returned round-2 turn and the shot with AP left are
         self.assertIn('handover pending', shot['label'], where)
@@ -9457,8 +9469,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 break
         capture('next-order', accepted=accepted)
         if accepted:
-            self.assertTrue(pump(
-                lambda: ui.state.get('walk_command') is None, 60))
+            # exactly one running order from that one click: one True run
+            run['order_starts'] = journal(
+                lambda: ui.state.get('walk_command') is None,
+                lambda: ui.state.get('walk_command') is not None, 60)
             run['order_cell'] = tuple(mv.current_cell)
 
     def _last_ap_shot_drive(self, ctx, run):

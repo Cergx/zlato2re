@@ -1,0 +1,18 @@
+{
+  "title": "Exactly one order runs after the round-3 return",
+  "date": "2026-12-20",
+  "iteration": "Iteration2743",
+  "cycle": "RE-C600 r4/G4",
+  "base_commit": "570194f2b2",
+  "prior": "evidence/rl5-end-turn-ap-left-admitted-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k turn_feedback"
+  ],
+  "behavior": {
+    "fact": "After the living round-3 return ONE ground click is accepted and the walk_command journal of every following update is exactly one contiguous True run from the first sample to the settled end - no restart, no duplicate order - and the hero's cell after the walk differs from the return cell. This holds in the busy and quiet runs of both routes at both sizes, which also stay equal on the final model (including both RNG getstates), the NPC executed events and the transition counts.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at 1280x720 and 1440x1040."
+  },
+  "limits": "PORT_ONLY. The End turn admission is captured immediately after the invocation and before the next tick; the run that starts on the tick is attributed by a new turn object. The cycle's hard maximum of 10 starts is reached with this iteration.",
+  "state_integrity": {"recorded_at_iteration": 2743},
+  "port_only": true
+}

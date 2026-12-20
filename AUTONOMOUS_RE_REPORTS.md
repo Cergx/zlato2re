@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C600","revision":3,"baseline_iteration":2733,"review_baseline":2739,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C600","revision":4,"baseline_iteration":2733,"review_baseline":2742,"N":1} -->
 
 # Active autonomous RE iteration reports
 
@@ -101,4 +101,16 @@
 - After the round-2 shot with AP left the hero retreats toward the observed stop: requested (64,78) settled exactly, AP 26 -> 6. Earlier shorter retreats (2 and 4 cells) settled with more AP but stayed inside the NPC's reach and the response was lethal; they are recorded by the candidate order.
 - Settled state before ONE End turn invocation: living hero, AP 6, no attack, no NPC turn, no walk, no handover note. The state right after the invocation is captured before the next tick; the following response is a NEW turn object (id differs from the first response) - attributable to that command - and ends with a living hero in round 3 ('control returned'); the next order is accepted and executed.
 - tests/test_skirmish_viewer_path.py -k turn_feedback 1 OK (144 s). evidence/rl5-end-turn-ap-left-admitted-20261220.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2743, "iteration_id": "Iteration2743", "cycle_id": "RE-C600", "started_utc": "2026-12-20T12:26:56.583073+00:00"} -->
+
+<!-- re-report {"iteration": 2743, "iteration_id": "Iteration2743", "cycle_id": "RE-C600", "outcome": "completed", "body_sha256": "803dd91959b34efad277b46c96271152c91de67e8da8127a305603e93dcd577e"} -->
+## Iteration2743 (RE-C600 r4/G4): exactly one order after the return
+
+- After the living round-3 return ONE ground click is accepted and the walk_command journal of every following update is exactly one contiguous True run from the first sample to the settled end - no restart, no duplicate order - and the hero's cell after the walk differs from the return cell.
+- End turn admission was captured immediately after the invocation (before the next NPC tick); the run is attributed to it by a new turn object (2742).
+- Holds in the busy and quiet runs of both routes at both sizes, which stay equal on the final model (including both RNG getstates), the NPC executed events and the transition counts.
+- tests/test_skirmish_viewer_path.py -k turn_feedback 1 OK (144 s). evidence/rl5-single-order-after-return-20261220.json.
+- This is the cycle's tenth start: RE-C600 must now be closed honestly rather than extended again.
 <!-- /re-report -->
