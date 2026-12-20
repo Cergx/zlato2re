@@ -9714,6 +9714,11 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertTrue(run['retreat_attempts'], where)
             self.assertTrue(run['retreat']['accepted'], where)
             self.assertTrue(run['retreat'].get('settled'), where)
+            # the executed cell is distance-maximizing, or a farther
+            # admitted cell is recorded as a clicked no-op
+            if (run['retreat'].get('distance_sq')
+                    != run['retreat'].get('max_admitted_sq')):
+                self.assertTrue(run['retreat'].get('skipped'), where)
             live = run['live_expiry']
             self.assertIsNotNone(live, where)
             self.assertTrue(live['training'], where)
@@ -9770,9 +9775,12 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                 phase=expected_clock[0],
                                 hour=expected_clock[1],
                                 minute=expected_clock[2]), where)
+                        self.assertTrue(again['retreat']['accepted'], where)
+                        self.assertIsNotNone(again['retreat']['settled'],
+                                             where)
                         round5 = run.get('round5')
-                        if (round5 is not None and round5['hero_alive']
-                                and round5['training']):
+                        self.assertIsNotNone(round5, where)
+                        if round5['hero_alive'] and round5['training']:
                             self.assertEqual(round5['round'], 5, where)
                             self.assertEqual(len(round5['records']), 1,
                                              where)
@@ -9780,6 +9788,20 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                              0x100, where)
                             self.assertEqual(round5['sources'][0]['round'],
                                              4, where)
+                        else:
+                            # the observed death is asserted, not absorbed
+                            self.assertFalse(round5['hero_alive'], where)
+                            self.assertFalse(round5['training'], where)
+                            self.assertEqual(round5['hero_life'], 0, where)
+                            self.assertIn('hero down',
+                                          round5['label'].lower(), where)
+                            self.assertFalse(round5['snapshot'], where)
+                            self.assertEqual(round5['saved_cast'],
+                                             casts[0]['before']['mirror'],
+                                             where)
+                            self.assertLessEqual(round5['round'],
+                                                 round5['last_live_round'],
+                                                 where)
                 else:
                     self.assertFalse(round4['hero_alive'], where)
                     self.assertFalse(round4['training'], where)
@@ -9825,6 +9847,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         admitted.sort(key=lambda row: (
             -((row['cell'][0] - ilon[0]) ** 2
               + (row['cell'][1] - ilon[1]) ** 2), row['cost'] or 0))
+        max_admitted_sq = (max((row['cell'][0] - ilon[0]) ** 2
+                               + (row['cell'][1] - ilon[1]) ** 2
+                               for row in admitted) if admitted else None)
+        skipped = []
         for row in admitted:
             view = widget_map_view(root, ctx['captured'][-1], ground)
             x, y = (round(v) for v in view.world_to_widget(
@@ -9841,10 +9867,19 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             row['ap_before'] = before[1]
             row['ap_after'] = st['pools']['hero'][1]
             if row['moved'] or row['walk']:
-                result = {'requested': list(row['cell']), 'accepted': True}
+                result = {'requested': list(row['cell']), 'accepted': True,
+                          'ilon': list(ilon),
+                          'hero_before': list(hero_now),
+                          'distance_sq': ((row['cell'][0] - ilon[0]) ** 2
+                                          + (row['cell'][1] - ilon[1]) ** 2),
+                          'max_admitted_sq': max_admitted_sq,
+                          'skipped': [{'cell': skip['cell'],
+                                       'cost': skip['cost']}
+                                      for skip in skipped]}
                 break
             row['click_error'] = getattr(mv, 'route_error', None)
             row['click_label'] = str(ui.label.cget('text'))[:120]
+            skipped.append(row)
         if result['accepted']:
             stop = time.monotonic() + 60
             while time.monotonic() < stop and (
@@ -10057,7 +10092,11 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         'attempts': len(again_retreat.pop('attempts')),
                         'requested': again_retreat.get('requested'),
                         'accepted': again_retreat['accepted'],
-                        'settled': again_retreat.get('settled')}
+                        'settled': again_retreat.get('settled'),
+                        'distance_sq': again_retreat.get('distance_sq'),
+                        'max_admitted_sq':
+                            again_retreat.get('max_admitted_sq'),
+                        'skipped': again_retreat.get('skipped')}
                     end.invoke()
                     stop = time.monotonic() + 240
                     while (time.monotonic() < stop
@@ -10066,10 +10105,15 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         time.sleep(0.002)
                     run['round5'] = {
                         'round': sk['round'],
+                        'last_live_round': round4['round'],
                         'training': bool(ui.state.get('skirmish_training')),
                         'hero_alive': bool(sk['state']['alive'].get('hero')),
                         'hero_life': sk['state']['life']['hero'],
                         'label': str(ui.label.cget('text')),
+                        'saved_cast': (None if ui.state.get('saved_cast') is None
+                                       else list(ui.state['saved_cast'][0])),
+                        'snapshot': ui.state.get(
+                            'skirmish_training_snapshot') is not None,
                         'records': ui.state.get('demo_cast_effects'),
                         'sources': ui.state.get('demo_cast_effect_sources'),
                         'totals': ui.state.get('demo_cast_effect_totals'),

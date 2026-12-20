@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C607","revision":3,"review_baseline":2768,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C607","revision":4,"review_baseline":2770,"N":2} -->
 
 # Active autonomous RE iteration reports
 
@@ -47,4 +47,15 @@
 - The per-record live removal of A while B repacks remains unobserved and model-proven; the two-record state itself was observed at round 4.
 - Limit: the hero stands at LIFE 15 in round 4, so one hit ends it; PORT_ONLY value-level sampling.
 - per_entry_cast_chain 1 OK (35 s). evidence/rl5-second-retreat-death-20261220.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2771, "iteration_id": "Iteration2771", "cycle_id": "RE-C607", "started_utc": "2026-12-20T20:15:42.743049+00:00"} -->
+
+<!-- re-report {"iteration": 2771, "iteration_id": "Iteration2771", "cycle_id": "RE-C607", "outcome": "completed", "body_sha256": "3f5bcb1b617f514e0424ec485eb64261091cd99a07c9d3ef116a4eb8cfc59688"} -->
+## Iteration2771 (RE-C607 r4/G4): the observed death boundary is asserted
+
+- The r3-review qualification is closed: the round-5 row now records the round, the last live round, `hero_alive`, hero LIFE, Training state, the label, `saved_cast` and whether the Training snapshot exists, and the test asserts BOTH branches instead of only the survival one.
+- Observed at 1280x720 and 1440x1040: the hero dies in the round-5 response - the round stays at the last live round (4), LIFE 0, Training off, the held `hero down ... pre-training state restored` label, the snapshot gone and `saved_cast` equal to the pre-Training mirror. A regression in any of these now fails.
+- Retreat rows now record the Ilon cell, hero cells, squared distance, maximum admitted squared distance and skipped clicked no-op cells; the executed retreat is distance-maximizing or its skipped rows are recorded, and the second retreat is asserted accepted and settled.
+- No product code changed. per_entry_cast_chain 1 OK (35 s). evidence/rl5-death-boundary-asserted-20261220.json.
 <!-- /re-report -->
