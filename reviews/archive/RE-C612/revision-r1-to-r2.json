@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C612",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2777,
+  "review_baseline": 2778,
+  "review_budget": 3,
+  "next_iteration": 2779,
+  "review_by_iteration": 2781,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2780,
+  "preserved_iterations": [2778],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2778": "completed"
+  },
+  "review_path": "reviews/review-RE-C612-r1.md",
+  "review_sha256": "0bce57f512c909466f4be3e6f4f56236278fb859dd3451da03a68d4bb5c85dbf",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2777,
+  "superseded_review_budget": 6,
+  "iteration_range": [2778, 2778],
+  "cycle_started_iteration_ids": [2778],
+  "final_interval_iteration_ids": [2778],
+  "remaining_ceiling_starts": 9,
+  "canonical_reports": [
+    {
+      "iteration": 2778,
+      "iteration_id": "Iteration2778",
+      "cycle_id": "RE-C612",
+      "outcome": "completed",
+      "body_sha256": "9fdff7ae52e9b606d9fef91b54d2a2ebd8fe9182b8e0713a183740b744069da7"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C612/task-plan-r1.md",
+      "sha256": "844fe727708316dcea7aadfb0e29bbc4e659f18f8c01310cc627fae92147b10d"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C612/iteration-reports-r1.md",
+      "sha256": "3fb13d81c751eed02fbb99a144712c28fba295f6158b824bf2f6cd62e77234e7"
+    }
+  },
+  "outcome": "r1 accepted on its primary outcome: the crafted low-constitution working copy makes a clothing record fail the load-time gate and the withdrawn viewer at both sizes shows the marked detail ('not worn at load: constitution gate', no rows), the named exclusion count and gated worn totals that differ from the raw aggregation, with the crafted sha256 unchanged after viewing; the priority input saved_effect_totals now aggregates the same gated set with the save clock, and the unit check pins gated == filtered != raw with non-empty dropped rows. Qualified: the modified-world summary check covers only LIFE, AC and one-directional worn bonuses although AP (38->30) and capacity (48->42) also change; the worn totals are never compared with hero_card(crafted)['effect_totals']; skirmish_priorities, the actual turn-order consumer, is unasserted although the hero priority really changes 63->62; the admitted save's priority is unpinned; and read_save_state still has a silent except that can restore the raw clockless totals.",
+  "budget_reason": "Same outcome, same cycle. The gated exclusion is observed end to end, but the plan's own modified-world card equality and priority-consumer item are reachable acceptance edges whose failure would change the verdict, and new evidence shows both are live (AP/capacity change; priority 63->62). r2 with N=3 completes them: exact modified-world summary equality, worn totals equal to the card's effect_totals and different from raw, hero priority from the card totals input with the admitted 63 / crafted 62 values recorded, the admitted-save control pinned, and no silent raw fallback. Review baseline 2778, start 2778 preserved, 9 starts remain of the hard maximum 10."
+}

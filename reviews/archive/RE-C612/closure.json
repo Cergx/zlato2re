@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C612",
+  "closed_cycle": "RE-C612",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_completed",
+  "status": "completed",
+  "global_milestone": "G3",
+  "baseline_iteration": 2777,
+  "review_baseline": 2778,
+  "reviewed_range": [2778, 2779],
+  "iteration_range": [2778, 2779],
+  "revision_ranges": {
+    "1": [2778, 2778],
+    "2": [2779, 2779]
+  },
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "completed_iterations": [2778, 2779],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "Offline PORT_ONLY RL_5 gated saved sheet acceptance: r1 observed the load-time constitution exclusion end to end on a crafted working copy (marked detail, exclusion count, gated totals different from raw, unchanged bytes, priority input drawn from the gated set) and r2 completed its acceptance at both sizes - the modified-world sheet summary is exact in both directions against an independent hero_card(crafted_world) call (LIFE 67, ENERGY, AP 30, AC 12, capacity 42, every immunity and named bonus present, every differing stale raw value absent), the worn-totals line equals the card's effect_totals, skirmish_priorities['hero'] equals an independent block_attributes + native_priority computation over the root block plus the card totals (62 crafted, 63 admitted control pinned in the same pass), and read_save_state's silent raw fallback was removed (the priority input is computed once from the gated set with the save clock; a failure is an explicit None).",
+  "accepted": [
+    "2778: the gated exclusion is observed end to end on a crafted low-constitution working copy at both sizes - marked detail, named exclusion count, gated worn totals different from raw, sheet summary equal to an independent hero_card call, priority input now gated, crafted sha unchanged. saved_gate 1 OK (16 s), saved_sheet 1 OK, worn_effect_detail 1 OK, pair_swap 1 OK, transfer_persists 1 OK, test_hero_card 17 OK, test_effect_rows 35 OK.",
+    "2779: the modified-world summary is exact both ways, the worn totals equal the card's effect_totals, the skirmish_priorities consumer equals an independent native_priority (62 crafted / 63 admitted), the admitted control is pinned in the same pass and the silent fallback is removed (explicit None; failure path unreachable by construction, recorded). saved_gate 1 OK (20 s), saved_sheet 1 OK, worn_effect_detail 1 OK, pair_swap 1 OK, transfer_persists 1 OK, test_hero_card 17 OK, test_effect_rows 35 OK, test_combat_sim 136 OK."
+  ],
+  "remaining": [
+    "PORT_ONLY value-level hidden Tk; the crafted copy is an artificial sheet, not an admitted game state; one admitted save fixture; the sheet is the port's derived formulas, not a native observation; no native reload comparison. G3 remains PARTIAL.",
+    "The native consequence of the gate at load is not implemented: the native returns failing clothing to the backpack (pinned native re-saves: constitution 11 -> 297 and 381 appended in worn order, 8 worn/126 backpack; 12 -> only 297, 9/125; 13 -> nothing, 10/124), while the port only marks the records and keeps them worn. Selected as the successor outcome RE-C613."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C612-r1.md",
+    "reviews/review-RE-C612-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C612-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C612-r2.md",
+  "review_sha256": "b9fe48dad6fa41bf29d4af836df95b7b87992f6875e0c26dfb0d8f009146fee3",
+  "task_plan_path": "reviews/archive/RE-C612/task-plan-r2.md",
+  "task_plan_sha256": "ab8faf4b3c3a8f4f1e106512058cad022d1c6d568beb67b4ad819fa732ecf660",
+  "reports_path": "reviews/archive/RE-C612/iteration-reports.md",
+  "reports_sha256": "a8116bda43810533d2063fc9d9e5d6d11c388e86e5bd1f5a7c57463b1b0761f8",
+  "reporter_required": true,
+  "reporting_note": "RE-C612 only. Supported: the gated saved-sheet acceptance is complete on the crafted copy - exact both-direction summary, card totals, the priority consumer (62 crafted / 63 admitted) and the admitted control, with no silent fallback. Limits: PORT_ONLY value-level hidden Tk, one admitted fixture plus one crafted copy, the crafted copy is an artificial sheet, no native reload comparison, the failure path unreachable by construction. G3 remains PARTIAL.",
+  "next_cycle": "RE-C613"
+}

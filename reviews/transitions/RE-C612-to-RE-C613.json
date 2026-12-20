@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C612-to-RE-C613",
+  "closed_cycle": "RE-C612",
+  "next_cycle": "RE-C613",
+  "review_path": "reviews/review-RE-C612-r2.md",
+  "review_sha256": "b9fe48dad6fa41bf29d4af836df95b7b87992f6875e0c26dfb0d8f009146fee3",
+  "next_plan_sha256": "86e4cf1a80197ef75956d7e25b576fd8e3daa2f6b0e3582444e21bb6c739480d",
+  "global_plan_sha256": "2143b743a8295896943ed2c032b28493c033df8ebc8d0de66612c58935ec0ed6",
+  "user_actions_sha256": "d0ae3baa1a5ea5fd8bf9bd877a8d8276aa0d69af01576c99b5d418769db38f18",
+  "reports_sha256": "61469fae0f70482115f7e9c398e1ddf4f2ad4a5379fc2cbb1ca489a08060a5cf",
+  "closure_path": "reviews/archive/RE-C612/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C612/task-plan-r2.md",
+      "sha256": "ab8faf4b3c3a8f4f1e106512058cad022d1c6d568beb67b4ad819fa732ecf660"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C612/iteration-reports.md",
+      "sha256": "a8116bda43810533d2063fc9d9e5d6d11c388e86e5bd1f5a7c57463b1b0761f8"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C612/closure.json",
+      "sha256": "418584eab57a2e66146dbc7e8eb90f658aca6d56e285e1a1d02d5491c66adc7d"
+    }
+  ],
+  "reporter_required": true,
+  "recommended_state_alignment": "- Iteration: 2779 (unchanged; the review and transition add no RE start).\n- Current NEXT: RE-C613 r1/G3 active (baseline 2779, review baseline 2779, N=6, first possible start 2780; review due at six starts above 2779, at the latest after 2785, or earlier on acceptance). RE-C612 closed COMPLETED at two starts (2778, 2779): r1 observed the gated exclusion end to end on a crafted working copy at both sizes (marked detail, exclusion count, gated totals different from raw, unchanged bytes, priority input gated); r2 made the acceptance exact (modified-world summary both directions against an independent hero_card, worn totals equal to the card, skirmish_priorities['hero'] equal to an independent native_priority - 62 crafted, 63 admitted control pinned in the same pass - and the silent raw fallback removed, explicit None; the failure path is unreachable by construction). Limits: PORT_ONLY value-level hidden Tk, one admitted fixture plus one crafted artificial sheet, no native reload comparison; G3 remains PARTIAL. The next cycle targets the gate's native consequence at load: worn records failing the gate move to the backpack in worn order, matching the three pinned native re-saves (constitution 11 -> 297 and 381, 8 worn/126 backpack; 12 -> only 297, 9/125; 13 -> nothing, 10/124). C8 parked."
+}

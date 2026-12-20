@@ -1,3 +1,46 @@
+# 2026-12-21 - RE-C612 completed at two starts; RE-C613 load-time wear-gate relocation
+
+G3, offline PORT_ONLY, baseline 2777. [r2 review](../reviews/review-RE-C612-r2.md) 2779.
+[Reports](../reviews/archive/RE-C612/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C612/closure.json).
+Two completed reports (2778, 2779); no failed, interrupted or unfinished iteration.
+
+2778: the gated exclusion was observed end to end in the withdrawn viewer at both
+sizes on a crafted working copy (`NativeSave.set_sheet_dword(1, ...)` at the
+largest value that still drops a non-empty clothing set, two identical rebuilds):
+the gated record's detail is marked `not worn at load: constitution gate` with no
+rows, the exclusion count is named, the worn totals equal the gated aggregation
+and differ from the raw, the sheet summary equals an independent `hero_card` call
+on the modified world, the priority input now aggregates the gated set with the
+save clock, and the crafted sha256 is unchanged. Qualified by the r1 review: the
+summary check covered only LIFE/AC/bonuses though AP (38->30) and capacity
+(48->42) also change, the totals were not compared with the card,
+`skirmish_priorities` was unasserted though the hero priority changes 63->62, the
+admitted priority was unpinned, and a silent fallback could restore the raw
+clockless totals.
+
+2779: the modified-world summary is exact both ways (LIFE 67, ENERGY, AP 30,
+AC 12, capacity 42, every immunity and named bonus present; every differing stale
+raw value absent), the worn-totals line equals the card's `effect_totals`,
+`skirmish_priorities['hero']` equals an independent `block_attributes` +
+`native_priority` computation (62 crafted; 63 admitted control pinned in the same
+pass with nothing dropped and totals equal to the clocked raw aggregation), and
+the silent fallback was removed (the priority input is computed once from the
+gated set with the save clock; a failure is an explicit None, the failure path
+unreachable by construction). Focused checks green: saved_gate 1 OK (20 s),
+saved_sheet, worn_effect_detail, pair_swap, transfer_persists, test_hero_card 17,
+test_effect_rows 35, test_combat_sim 136.
+
+PORT_ONLY value-level hidden Tk, one admitted save fixture plus one crafted
+artificial sheet, no native reload comparison; the sheet is the port's derived
+formulas. G3 remains PARTIAL.
+
+RE-C613 r1/G3, baseline and review baseline 2779, N=6: at load, worn records that
+fail the native constitution gate are moved to the backpack in worn order instead
+of only being marked, matching the three pinned native re-saves (11 -> 297, 381;
+12 -> 297; 13 -> none), with the saved owner-item view and the sheet/priority
+consumers reading the post-load state. Offline PORT_ONLY only.
+
 # 2026-12-21 - RE-C611 completed at one start; RE-C612 gated saved sheet
 
 G3, offline PORT_ONLY, baseline 2776. [r1 review](../reviews/review-RE-C611-r1.md) 2777.
