@@ -8916,6 +8916,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                             stack.extend(w.winfo_children())
                             if isinstance(w, tkinter.Text):
                                 text.append(w.get('1.0', 'end'))
+                                data['text_widget'] = w
                             elif isinstance(w, tkinter.Label):
                                 summary.append(str(w.cget('text')))
                             elif (isinstance(w, tkinter.Button)
@@ -8925,6 +8926,26 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         data['title'] = win.title()
                         data['text'] = '\n'.join(text)
                         data['summary'] = ' '.join(summary)
+                        # one record line selected through its own binding
+                        data['text_widget'].see('2.0')
+                        root.update_idletasks()
+                        box = data['text_widget'].bbox('2.0')
+                        self.assertIsNotNone(box)
+                        ctx['send'](data['text_widget'], '<Button-1>',
+                                    box[0] + 2, box[1] + box[3] // 2)
+                        root.update()
+                        found = []
+                        stack2 = list(win.winfo_children())
+                        while stack2:
+                            w2 = stack2.pop()
+                            stack2.extend(w2.winfo_children())
+                            if (isinstance(w2, tkinter.Label)
+                                    and str(w2.cget('text')).startswith(
+                                        'worn:')):
+                                found.append(str(w2.cget('text')))
+                        self.assertTrue(found)
+                        data['detail'] = found[0]
+                        self.assertIn('reference=', data['detail'])
                         lines = [l for l in data['text'].splitlines()
                                  if 'kind=0x' in l]
                         data['item_lines'] = len(lines)

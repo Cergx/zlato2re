@@ -3433,11 +3433,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text.insert('end', '(none equipped in this save)\n')
         elif name_failure:
             text.insert('end', '(packaged names unavailable)\n')
-        for item in worn:
+        selected = {}
+
+        for index, item in enumerate(worn):
+            tag = 'worn%d' % index
+            selected[tag] = ('worn', item, item_names.get(
+                item.item_reference), None)
             text.insert(
                 'end', '%s  reference=%d  amount=%d\n'
                 % (item_names.get(item.item_reference) or '[unnamed template]',
-                   item.item_reference, item.amount))
+                   item.item_reference, item.amount), tag)
         text.insert('end', '\nBackpack — %d saved records\n' % len(wallet.items))
         icon_cache = {}
         photos = []
@@ -3460,13 +3465,38 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 icon_count += 1
             else:
                 text.insert('end', '[icon unavailable: %s]' % failure)
+            tag = 'bag%d' % len([t for t in selected if t.startswith('bag')])
+            selected[tag] = ('backpack', item, item_names.get(reference),
+                             None if photo is not None else failure)
             text.insert(
                 'end', '  %s  kind=0x%08x  reference=%d  amount=%d\n'
                 % (item_names.get(reference) or '[unnamed template]',
-                   item.kind, reference, item.amount))
+                   item.kind, reference, item.amount), tag)
         if not wallet.items:
             text.insert('end', '(no saved owner-item records)\n')
         text.configure(state='disabled')
+        detail_label = tkinter.Label(
+            window, text='Select a record line for its packaged detail.',
+            anchor='w', justify='left', wraplength=760)
+        detail_label.pack(fill='x', padx=8)
+
+        def show_selected_record(event):
+            index = text.index('@%d,%d' % (event.x, event.y))
+            for tag in text.tag_names(index):
+                entry = selected.get(tag)
+                if entry is None:
+                    continue
+                section, item, name, icon_failure = entry
+                detail_label.configure(
+                    text='%s: %s | reference=%d | amount=%d | kind=0x%08x%s'
+                    % (section, name or '[unnamed template]',
+                       item.item_reference, item.amount, item.kind,
+                       '' if icon_failure is None else
+                       ' | icon unavailable: %s' % icon_failure))
+                return
+            detail_label.configure(
+                text='Select a record line for its packaged detail.')
+        text.bind('<Button-1>', show_selected_record)
         tkinter.Label(
             window, text='%d worn; %d backpack records; %d backpack icons.'
             % (len(worn), len(wallet.items), icon_count), anchor='w').pack(

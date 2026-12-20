@@ -1,0 +1,18 @@
+{
+  "title": "The saved owner-item view binds a selected record line to its packaged detail",
+  "date": "2026-12-20",
+  "iteration": "Iteration2721",
+  "cycle": "RE-C598 r3/G3",
+  "base_commit": "39bb549202",
+  "prior": "evidence/rl5-saved-inventory-admission-detail-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_saved_owner_items_open_for_the_explicit_save"
+  ],
+  "behavior": {
+    "fact": "Every worn and backpack line of the READ_ONLY view carries its own tag; a click on a line (through the Text's registered <Button-1> binding, at the line's own bbox) fills a detail label with the section, packaged name, kind, reference, amount and icon state of that record. The test clicks the first worn line and reads 'worn: ... reference=... kind=0x...' from the real widgets.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at 1280x720 and 1440x1040."
+  },
+  "limits": "PORT_ONLY read-only snapshot; the detail is text, not the native tooltip; no equipment action.",
+  "state_integrity": {"recorded_at_iteration": 2721},
+  "port_only": true
+}
