@@ -1,0 +1,18 @@
+{
+  "title": "A browser-loaded save replaces the shown owner records; no fitted panel in the movement Viewer",
+  "date": "2026-12-20",
+  "iteration": "Iteration2720",
+  "cycle": "RE-C598 r2/G3",
+  "base_commit": "6fe9f2c3f5",
+  "prior": "evidence/rl5-saved-inventory-live-state-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_saved_owner_items_follow_the_browser_replacement"
+  ],
+  "behavior": {
+    "fact": "The save browser's 'Preview wallet and worn equipment' no longer calls the fitted l1_3 inventory toggle in the movement Viewer (it refreshes instead; the l1_3 route keeps toggle_inventory). With the browser pointed at a project-local Saves directory (a junction supplies the unchanged Data tree) and slot2 = door-l1_3-slot.sav loaded through its registered widget commands, the READ_ONLY view is titled '... slot2.sav' and shows that save's records (0 worn, 2 backpack: money 812 x1000 and item 1019) instead of the --save-file save's (10 worn, 124 backpack). All windows stay withdrawn; no callback error.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at 1280x720."
+  },
+  "limits": "PORT_ONLY; the junction and the redirected Saves root are harness constructs (the authoritative root is never written); one size driven for this browser route; no native panel parity.",
+  "state_integrity": {"recorded_at_iteration": 2720},
+  "port_only": true
+}

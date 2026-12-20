@@ -3067,8 +3067,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if state['inventory_visible']:
                 inventory_status_label.configure(text=inventory_caption())
                 refresh()
-            else:
+            elif movement is None:
                 toggle_inventory()
+            else:
+                # The movement Viewer has no live-owner inventory surface:
+                # the replaced saved records are read from the HUD
+                # (READ_ONLY) instead of opening the fitted l1_3 panel.
+                refresh()
 
         def preview_resource_scene():
             selected = table.selection()

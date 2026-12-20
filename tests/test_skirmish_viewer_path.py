@@ -4740,6 +4740,42 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         self.assertIsNone(ui.state.get('npc_turn'))
                 self.assertIsNotNone(death_started)
 
+            # the same HUD hit reopens the snapshot after the defeat
+            # (Training is still off here)
+            from ui_panel import scaled_point_in_rect
+            from viewer_layout import displayed_image_rect
+            import tkinter as _tk
+            from unittest import mock as _mock
+            photo = ctx['photo_by_name'][str(ground.cget('image'))]
+            display = (photo.width(), photo.height())
+            rect = displayed_image_rect(
+                (max(1, ground.winfo_width()),
+                 max(1, ground.winfo_height())), display)
+            inside = (rect[0] + round(43 * display[0] / 1024),
+                      rect[1] + round(649 * display[1] / 768))
+            self.assertTrue(scaled_point_in_rect(
+                (12, 639, 63, 21), inside[0] - rect[0],
+                inside[1] - rect[1], display, (1024, 768)))
+            reopened = []
+            real_top = _tk.Toplevel
+
+            class HiddenTop(real_top):
+                def __init__(self, *a, **k):
+                    super().__init__(*a, **k)
+                    reopened.append(self)
+                    self.withdraw()
+
+                def deiconify(self):
+                    return None
+
+                def lift(self):
+                    return None
+            with _mock.patch.object(_tk, 'Toplevel', HiddenTop):
+                ctx['click'](ground, *inside)
+                root.update()
+                self.assertEqual(len(reopened), 1)
+                self.assertFalse(reopened[0].winfo_ismapped())
+                reopened[0].destroy()
             # a fresh battle from the restored state, through the bindings
             training.invoke()
             root.update()
@@ -8536,6 +8572,130 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             root.update()
             training.invoke()  # ON again for the next route
             root.update()
+
+    def test_saved_owner_items_follow_the_browser_replacement(self):
+        """A different save loaded by the browser replaces the shown records.
+
+        The save browser is pointed at a project-local Saves directory (a
+        junction supplies the unchanged Data tree); slot2 is loaded through
+        its own registered widget commands. The read-only view then names
+        slot2 and shows ITS records, not those of the --save-file save. All
+        windows stay withdrawn and no callback error is accepted.
+        """
+        import shutil
+        from pathlib import Path
+        from replay.input_play import read_save_state
+        first = read_save_state(RL5_SAVE)
+        other = read_save_state(OTHER_SAVE)
+        self.assertNotEqual(len(first['saved_worn']),
+                            len(other['saved_worn']))
+        data = {}
+
+        def driver(ctx):
+            import subprocess
+            import tkinter
+            from unittest import mock
+            import automation.host_paths as hp
+            root = ctx['root']
+            saves = Path('runs/night-autonomy-20261220/browser-saves')
+            (saves / 'Saves').mkdir(parents=True, exist_ok=True)
+            shutil.copy(RL5_SAVE, saves / 'Saves' / 'slot1.sav')
+            shutil.copy(OTHER_SAVE, saves / 'Saves' / 'slot2.sav')
+            if not (saves / 'Data').exists():
+                subprocess.run(
+                    ['cmd', '/c', 'mklink', '/J', str(saves / 'Data'),
+                     str(hp.resolve_host_path('pak_data_dir',
+                                              must_exist=True))],
+                    check=True)
+            real_resolve = hp.resolve_host_path
+            hp.resolve_host_path = lambda name, **k: (
+                saves if name == 'authoritative_zlato2'
+                else real_resolve(name, **k))
+            created = []
+            real_top = tkinter.Toplevel
+
+            class HiddenTop(real_top):
+                def __init__(self, *a, **k):
+                    super().__init__(*a, **k)
+                    created.append(self)
+                    self.withdraw()
+
+                def deiconify(self):
+                    return None
+
+                def lift(self):
+                    return None
+
+            def alive(w):
+                try:
+                    return bool(w.winfo_exists())
+                except tkinter.TclError:
+                    return False
+
+            def view_text(window):
+                text = []
+                stack = list(window.winfo_children())
+                while stack:
+                    w = stack.pop()
+                    stack.extend(w.winfo_children())
+                    if isinstance(w, tkinter.Text):
+                        text.append(w.get('1.0', 'end'))
+                return '\n'.join(text)
+
+            try:
+                with mock.patch.object(tkinter, 'Toplevel', HiddenTop):
+                    browse = next(
+                        w for w in ctx['widgets'](root)
+                        if isinstance(w, tkinter.Button)
+                        and str(w.cget('text')).startswith(
+                            'Browse save slots'))
+                    browse.invoke()
+                    root.update()
+                    win = created[-1]
+                    stack = [win]
+                    widgets = []
+                    while stack:
+                        w = stack.pop()
+                        widgets.append(w)
+                        stack.extend(w.winfo_children())
+                    table = next(w for w in widgets
+                                 if isinstance(w, tkinter.ttk.Treeview))
+                    wallet = next(
+                        w for w in widgets
+                        if isinstance(w, tkinter.Button)
+                        and str(w.cget('text')).startswith(
+                            'Preview wallet'))
+                    self.assertEqual(str(wallet.cget('state')), 'normal')
+                    table.selection_set('slot2.sav')
+                    script = str(table.bind('<<TreeviewSelect>>'))
+                    import re
+                    root.tk.call(re.search(r'\[(\d+\S+)', script).group(1))
+                    root.update()
+                    wallet.invoke()
+                    root.update()
+                    saved = next(
+                        w for w in ctx['widgets'](root)
+                        if isinstance(w, tkinter.Button)
+                        and str(w.cget('text')).startswith(
+                            'Show saved owner-item'))
+                    self.assertEqual(str(saved.cget('state')), 'normal')
+                    n_before = len(created)
+                    saved.invoke()
+                    root.update()
+                    win2 = next(w for w in reversed(created[n_before:])
+                                if alive(w))
+                    self.assertFalse(win2.winfo_ismapped())
+                    data['title'] = win2.title()
+                    data['text'] = view_text(win2)
+            finally:
+                hp.resolve_host_path = real_resolve
+
+        self._hidden_run(1280, 720, driver)
+        self.assertTrue(data['title'].endswith('slot2.sav'), data['title'])
+        self.assertIn('Worn equipment \u2014 %d saved records'
+                      % len(other['saved_worn']), data['text'])
+        self.assertIn('Backpack \u2014 %d saved records'
+                      % len(other['saved_wallet'].items), data['text'])
 
     def test_inventory_hud_hit_opens_the_saved_view(self):
         """Object 1 on the RL_5 map HUD opens the READ_ONLY saved view.
