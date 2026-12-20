@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C607-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C607",
+  "next_cycle": "RE-C607",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2770,
+  "preserved_iterations": [2767, 2768, 2769, 2770],
+  "review_path": "reviews/review-RE-C607-r3.md",
+  "review_sha256": "9ea3f3b0fb17ca247318e4ffc175c22c1a800ba7f300d4e253bde2aa19dd7062",
+  "disposition_path": "reviews/archive/RE-C607/revision-r3-to-r4.json",
+  "disposition_sha256": "ee9779e8b2c18339a48179ebafae741f0e7f130f32fd712eb1ce5815a08749d5",
+  "next_plan_sha256": "c22f83dbd50c4a65ede1691d87c4aa02788d958eaf94250fdf06c930e39e6c4a",
+  "global_plan_sha256": "7cd18c66a65a4e2963ae6ef43e16394ac401be277a1aa618d5a0dde0a1d0e6d4",
+  "user_actions_sha256": "d57dc18c85ad3745ef3c56c94c888a12f65e275622af3edc099d37df34bd06dd",
+  "reports_sha256": "98836cb0093907ed09d27cc4c9699d48153e783acc3a92309dc09abfe1474953",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C607/task-plan-r3.md",
+      "sha256": "9cecf44e8c53c66ba64bdf95d0f1f8388def1f26e5e0ee3cc141d1a00ec44785"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C607/iteration-reports-r3.md",
+      "sha256": "0dd3bee17889957e44b9a52928df2dccbf9e0883fdfa4970e0e85103e223e2b9"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C607/revision-r3-to-r4.json",
+      "sha256": "ee9779e8b2c18339a48179ebafae741f0e7f130f32fd712eb1ce5815a08749d5"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "recommended_state_alignment": "- Iteration: 2770\n- Current NEXT: RE-C607 r4/G4 active (N=2, review baseline 2770; first possible start 2771; review after 2772/exclusive 2773 or earlier on acceptance). r3 (2769-2770) was accepted on the two-record aging observation: round 4 survived with A repacked live to 0x100, cast B was admitted giving [A 0x100, B 0x200] with distinct provenance rounds (3, 4), and combined totals equal the direct clocked call at each stage. QUALIFIED: the older record's removal while the newer repacks stays unobserved - both executed retreats (already farthest-first from Ilon) ended in the hero's death at LIFE 15 - and the observed round-5 death is recorded but NOT asserted (the death assertions live in the round-4 death branch, which never ran). r4 completes it: record saved_cast/snapshot/last live round in the round-5 row and assert the death branch (held result, Training off, snapshot gone, mirror restored, LIFE 0), or assert A removed while B repacks if the hero survives. 2768 and 2770 were recorded LATE starts (counted). The r1 no-op cause remains UNKNOWN - the 630 explanation is withdrawn."
+}

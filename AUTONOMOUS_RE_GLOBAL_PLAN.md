@@ -1,4 +1,4 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2771
+# Autonomous RE global plan - 2026-12-21 - Iteration 2773
 
 **RE-C607 closed partial at five starts.** [Final review](reviews/review-RE-C607-r4.md) ·
 [Closure](reviews/archive/RE-C607/closure.json).
@@ -13,17 +13,18 @@ LIFE 15.
 
 ## Current strategy
 
-**RE-C608 r1/G3 - [one saved owner-item transfer is persisted](AUTONOMOUS_RE_TASK_PLAN.md).**
-Cycle baseline 2771, review baseline 2771, N=6, first possible start 2772.
-The saved owner-item view is the port's only RL_5 inventory surface and it is
-read-only; the measured save transfer (`NativeSave.move_item`/`rebuild`/
-`install`) exists, but no consumer joins them. The cycle moves one selected
-record between the worn and backpack groups on a working copy under `runs/`,
-rebuilds and rereads the save, asserts the persisted split in a fresh reader,
-and refuses with unchanged bytes on the measured rules or a busy/unsettled
-admission. The cast chain has absorbed seven cycles; this returns to the
-playable spine. Prior limits stay: PORT_ONLY, value-level hidden Tk, one
-admitted save fixture. Review and reporting gates apply; C8 stays parked.
+**RE-C608 r2/G3 - [the saved owner-item transfer persists, refuses safely and round-trips in order](AUTONOMOUS_RE_TASK_PLAN.md).**
+Cycle baseline 2771, review baseline 2773, N=3, first possible start 2774.
+The saved owner-item view now offers one measured transfer between the worn and
+backpack groups on a working copy under `runs/`: the rebuilt save is reread and
+validated before the atomic replace, a fresh process sees the same split, and
+the round trip through the rebuilt view restores the original records (r1,
+starts 2772-2773, accepted by [review r1](reviews/review-RE-C608-r1.md)). r2
+asserts the refusal path - a rejected record or a stale selection leaves the
+file bytes and the open view unchanged with the named reason - and the exact
+per-group order after the round trip. Prior limits stay: PORT_ONLY, value-level
+hidden Tk, one admitted save fixture, no native reload comparison. Review and
+reporting gates apply; C8 stays parked.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C608-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C608",
+  "next_cycle": "RE-C608",
+  "decision": "extend_budget",
+  "review_budget": 3,
+  "review_baseline": 2773,
+  "preserved_iterations": [2772, 2773],
+  "review_path": "reviews/review-RE-C608-r1.md",
+  "review_sha256": "2f20969921e84221c20cc4b053974f9d25114bbc187258b279f44c884eee3b19",
+  "disposition_path": "reviews/archive/RE-C608/revision-r1-to-r2.json",
+  "disposition_sha256": "bd7c273c64510c354df841f9d436595d47ffdc164f93a8d0ace45a0b6030bf03",
+  "next_plan_sha256": "b4c30364e6a362d9992c896f22613f8f890bd7140f8030e9ce000b7097d06001",
+  "global_plan_sha256": "e51dcfcc10e82053474761605cf0acb484b0b5b013a8a824f45f2723fc386455",
+  "user_actions_sha256": "dc3bcf1fe71044725e0b938b3e8f959b5909be53d817d58a4ce5a35d3a182845",
+  "reports_sha256": "20a2f83cbba65df0a2844cd6ae10f84043a043cbe62a1561da7007b1ae43f7e1",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C608/task-plan-r1.md",
+      "sha256": "19622826e0465815492233490275e3872c5bdc7c536bfdd90915ffade29792d6"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C608/iteration-reports-r1.md",
+      "sha256": "47164d90ce4e955fbd9fbaaed002e62be263fb3fa977eeaecc97fd15980141d8"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C608/revision-r1-to-r2.json",
+      "sha256": "bd7c273c64510c354df841f9d436595d47ffdc164f93a8d0ace45a0b6030bf03"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "recommended_state_alignment": "- Iteration: 2773\n- Current NEXT: RE-C608 r2/G3 active (N=3, review baseline 2773; first possible start 2774; review after 2776/exclusive 2777 or earlier on acceptance). r1 (2772-2773) was accepted on its primary outcome: one measured worn->backpack transfer persists to a working copy under runs/ (two identical rebuilds, load_world reread of the split and moved reference before the atomic replace, the view rebuilt from the reread, a fresh process decoding the same split), the round trip restores the original worn+backpack multiset and counts, and a save outside runs/ keeps the action disabled with unchanged bytes. QUALIFIED: the SavError refusal is unproven through the view, the per-group order after the round trip is not asserted, Training-on/moving refusals are unreachable through the registered controls, and the no-working-copy branch is unreachable in the viewer. r2 asserts the refused transfer (unchanged sha256 and view, named reason) and the exact expected per-group order. Offline PORT_ONLY hidden Tk only; C8 parked."
+}

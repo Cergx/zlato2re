@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C607-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C607",
+  "next_cycle": "RE-C607",
+  "decision": "extend_budget",
+  "review_budget": 4,
+  "review_baseline": 2768,
+  "preserved_iterations": [2767, 2768],
+  "review_path": "reviews/review-RE-C607-r2.md",
+  "review_sha256": "069e58e8d1cdf28f1ee23b85a07ae593528904ae8ff3cd3c3109e0f0606bb5a1",
+  "disposition_path": "reviews/archive/RE-C607/revision-r2-to-r3.json",
+  "disposition_sha256": "a01ded5a4c1596f03a74e46bbb7c3d1e25915bfe999d8c2d8f4e4ccc0ce58102",
+  "next_plan_sha256": "9cecf44e8c53c66ba64bdf95d0f1f8388def1f26e5e0ee3cc141d1a00ec44785",
+  "global_plan_sha256": "b3774a2200ca42af8fb47aed9896c776775bdeb531477469f748505a3695d3dc",
+  "user_actions_sha256": "3355254adeba0d3eea2756543f660a782b1ccee2799b50221a67ccaaf58fcb02",
+  "reports_sha256": "cd0a8b61de9dc9efac70f5e9153335c156607d38d20c7517c804d3de32992d91",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C607/task-plan-r2.md",
+      "sha256": "c57f6f6202d135560d4413021d7d4ac1e58a77828f033fa62897cd6b7974a999"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C607/iteration-reports-r2.md",
+      "sha256": "5570e3d4eabf9b876f1ef38ebaadf539d36e7a10e274514b59b4b780ff183936"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C607/revision-r2-to-r3.json",
+      "sha256": "a01ded5a4c1596f03a74e46bbb7c3d1e25915bfe999d8c2d8f4e4ccc0ce58102"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "budget_reason": "Same outcome, same cycle: r2's primary acceptance is met (live round-3 removal observed and unconditionally asserted after an executed retreat; one second record admitted at round 3), but per-record distinct-age aging and the live elapsed-1 repack remain. N=4 is a focused interval for the concrete survival risk; if four starts with executed retreats cannot survive the extra round, the cycle closes honestly at the recorded boundary. Review baseline 2768; starts 2767-2768 preserved.",
+  "recommended_state_alignment": "- Iteration: 2768\n- Current NEXT: RE-C607 r3/G4 active (N=4, review baseline 2768; first possible start 2769; review after 2772/exclusive 2773 or earlier on acceptance). r2 (2768) accepted: the registered retreat executed (AP 38->17) and the live round-3 removal is asserted unconditionally at both sizes (records [], sources [], totals {}, combined == the clocked worn-only call); a second cast was admitted at round 3 with one record. Remaining: per-record distinct-age aging (cast A, survive a round so A repacks 0x200->0x100, cast B, then two records with distinct ages; a death is an asserted boundary with damage/LIFE). The r1 no-op cause is UNKNOWN - the 630 explanation is unsupported and withdrawn. The 2768 start was recorded late (fourth in the session), counted once."
+}

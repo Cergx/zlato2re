@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C607-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C607",
+  "next_cycle": "RE-C607",
+  "decision": "revise_approach",
+  "review_budget": 6,
+  "review_baseline": 2767,
+  "preserved_iterations": [2767],
+  "review_path": "reviews/review-RE-C607-r1.md",
+  "review_sha256": "e7d4cfa2933c93730b18b0e5cc833e17b4ed34a8eb3b3fa8c98cb42b17904388",
+  "disposition_path": "reviews/archive/RE-C607/revision-r1-to-r2.json",
+  "disposition_sha256": "9cc70bb400115c60f2078729640d6dab50f68cd9437bff06c7e9c916522478f3",
+  "next_plan_sha256": "c57f6f6202d135560d4413021d7d4ac1e58a77828f033fa62897cd6b7974a999",
+  "global_plan_sha256": "86356d0dd2036dd1c412c3c036ea8e3e7036ba0280615b216b942c7ff1afd82b",
+  "user_actions_sha256": "07e8bc79b25bee6ee50c4bf5ee26d75db893f5bf1c746a363e33e25bb3aace18",
+  "reports_sha256": "e6f86e434e81d4b5c116f3241bd328f9fac9f0db4983cc6794626f19df599eef",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C607/task-plan-r1.md",
+      "sha256": "90e8eda20ea9752853c1259b6fe9948dd0bcc24f0cf5212be3689212c9867b4e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C607/iteration-reports-r1.md",
+      "sha256": "623949a4a4cb8d1dd153647bb7350acb37e5757b1084938e6a70eac6d826ee31"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C607/revision-r1-to-r2.json",
+      "sha256": "9cc70bb400115c60f2078729640d6dab50f68cd9437bff06c7e9c916522478f3"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "budget_reason": "Early interval review on acceptance after one start. r1 is qualified, not accepted: the primary live round-3 removal is unobserved because all 149 preview-admitted retreat clicks executed nothing (no walk, no movement, AP 38 unchanged, no route error), while item 3 (second live record) was never attempted. The round-2 record and totals are asserted at both sizes and the model removal with the real record stays proven. Continue the same cycle: N=min(6, 10-1)=6, review baseline 2767. No night extension.",
+  "recommended_state_alignment": "- Iteration: 2767\n- Current NEXT: RE-C607 r2/G4 active (N=6, review baseline 2767; first possible start 2768). r1 (2767) qualified by review-RE-C607-r1: round 2 after the first NPC response is asserted at both sizes (record (19,16,1104,0x100,-1), provenance elem_brick_wall, demo_cast_effect_totals {19:16}, combined == the direct clocked hero_card.effect_totals call), the model with the real record repacks at elapsed 1 and removes at elapsed 2, and Training off/on restores/starts empty. NOT established: the live round-3 removal - the 149 preview-admitted retreat cells were all clicked but none started a walk or moved the hero (AP 38 unchanged, no route_error, unchanged turn=hero label), so the boundary rests on a no-op click route rather than an exhausted admitted route; the second live record was never attempted. r2 diagnoses the click route first and then observes the removal or records a boundary only after real retreat attempts. C8 parked. Offline PORT_ONLY hidden Tk only; no game launch."
+}

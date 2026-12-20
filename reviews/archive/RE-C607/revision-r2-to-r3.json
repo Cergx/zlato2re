@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C607",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2766,
+  "review_baseline": 2768,
+  "review_budget": 4,
+  "next_iteration": 2769,
+  "review_by_iteration": 2773,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2772,
+  "preserved_iterations": [2767, 2768],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [2768],
+  "outcomes": {
+    "2767": "completed",
+    "2768": "completed"
+  },
+  "review_path": "reviews/review-RE-C607-r2.md",
+  "review_sha256": "069e58e8d1cdf28f1ee23b85a07ae593528904ae8ff3cd3c3109e0f0606bb5a1",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "night_window_expired": true,
+  "status": "superseded",
+  "superseded_review_baseline": 2767,
+  "superseded_review_budget": 6,
+  "iteration_range": [2767, 2768],
+  "cycle_started_iteration_ids": [2767, 2768],
+  "final_interval_iteration_ids": [2767, 2768],
+  "remaining_ceiling_starts": 8,
+  "canonical_reports": [
+    {
+      "iteration": 2767,
+      "iteration_id": "Iteration2767",
+      "cycle_id": "RE-C607",
+      "outcome": "completed",
+      "body_sha256": "077c5ad8bf38166303a1bc7e860e99fbe4ad80b678c74216a813d66cdb9ed943"
+    },
+    {
+      "iteration": 2768,
+      "iteration_id": "Iteration2768",
+      "cycle_id": "RE-C607",
+      "outcome": "completed",
+      "body_sha256": "4a73f82227f39e506f290ede57114fe2c576cec0f23a17375e4d7b4f18d10013"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C607/task-plan-r2.md",
+      "sha256": "c57f6f6202d135560d4413021d7d4ac1e58a77828f033fa62897cd6b7974a999"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C607/iteration-reports-r2.md",
+      "sha256": "5570e3d4eabf9b876f1ef38ebaadf539d36e7a10e274514b59b4b780ff183936"
+    }
+  },
+  "outcome": "r2 accepted on its primary outcome: the registered retreat executed (hero (73,81)->(59,88), AP 38->17, settled) and the live round-3 removal is observed at both sizes and asserted unconditionally (records [], sources [], totals {}, combined equal to the direct clocked worn-only call); a second cast was admitted at round 3 with one record. Qualified: the recorded 630 diagnosis of r1's no-op is unsupported (only the successful cell was instrumented; on the observed mapping a ring-10 cell has source y <= ~530 < 630; r1's per-row artifact was overwritten), so the r1 no-op cause is unknown; and two records with distinct ages were not observed (the run did not survive another round).",
+  "budget_reason": "Same outcome, same cycle: the r2 acceptance is met but per-record distinct-age aging remains. N=4 is a focused interval for the concrete survival risk; if four starts with executed retreats cannot survive the extra round, the cycle closes honestly at the recorded boundary. Review baseline 2768, preserved starts 2767-2768."
+}

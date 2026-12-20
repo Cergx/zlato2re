@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C605-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C605",
+  "next_cycle": "RE-C605",
+  "decision": "revise_approach",
+  "review_budget": 6,
+  "review_baseline": 2764,
+  "preserved_iterations": [2764],
+  "review_path": "reviews/review-RE-C605-r1.md",
+  "review_sha256": "b94069d9a5d12b80135793fad430435b3f7c747f16e38968ba0115ec1f908caf",
+  "disposition_path": "reviews/archive/RE-C605/revision-r1-to-r2.json",
+  "disposition_sha256": "05e34ecfc2f626aa9bc7e37784235f6e542cb16f3e50096138e089f09f275365",
+  "next_plan_sha256": "f4ce6cc7d9d5ba8feb4e7fbd8203e1df21c04e45c783cb1bb28c0826eade1fba",
+  "global_plan_sha256": "63369e7c5e89610fbb6c85e32f48485036387b19bbf1fab7f9d4d6c4c5c5f58f",
+  "user_actions_sha256": "45520e1d3ddab616fce1ca6ab722be09a62b21f02fed5fab60fc68081cbc0f27",
+  "reports_sha256": "09afd9c5f80e6b63453cc036f4e408697d288bd6c999cd0bce6df04e251315a7",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C605/task-plan-r1.md",
+      "sha256": "3242a3a6d809b5279bcd6a96ee36bd7b916c487754810ec930a3801745eaa46d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C605/iteration-reports-r1.md",
+      "sha256": "9f6a5f0c409b0d3ec95b084a4904f7d26d205e4faa79f62868dabd2e545dad75"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C605/revision-r1-to-r2.json",
+      "sha256": "05e34ecfc2f626aa9bc7e37784235f6e542cb16f3e50096138e089f09f275365"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "budget_reason": "Early interval review on acceptance after one start. r1's result is accepted, but the multi-record aging loop and the combined-value follow-through are untested while the cycle remains open. Continue the same cycle: N=min(6, 10-1)=6, review baseline 2764. No night extension.",
+  "recommended_state_alignment": "- Iteration: 2764\n- Current NEXT: RE-C605 r2/G4 active (N=6, review baseline 2764, first possible start 2765). r1 (2764) accepted with qualifications: combined_totals is one hero_card.effect_totals call over the retained read-only worn rows and the live records, exposed at cast append and after every round tick and carried by the Training snapshot; at both sizes the consumer value equals the direct call with the real worn rows and the live record. r2 drives the documented native multi-record index walk with explicit expected lists, keeps the combined value equal to the single call after every tick, asserts the busy-branch combined value, pins replace/no-mode/max-absolute through effect_totals and captions the base-10 relative pin as modifier_value-only. Limits stay: PORT_ONLY, value-level, one admitted save, port elapsed convention, live round-3 removal unobserved, clock-gated rows outside the combined call. No new start until begin."
+}

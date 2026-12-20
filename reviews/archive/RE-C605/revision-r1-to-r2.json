@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C605",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2763,
+  "review_baseline": 2764,
+  "review_budget": 6,
+  "next_iteration": 2765,
+  "review_by_iteration": 2770,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2769,
+  "preserved_iterations": [2764],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2764": "completed"
+  },
+  "review_path": "reviews/review-RE-C605-r1.md",
+  "review_sha256": "b94069d9a5d12b80135793fad430435b3f7c747f16e38968ba0115ec1f908caf",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "night_window_expired": true,
+  "status": "superseded",
+  "superseded_review_baseline": 2763,
+  "superseded_review_budget": 6,
+  "iteration_range": [2764, 2764],
+  "cycle_started_iteration_ids": [2764],
+  "final_interval_iteration_ids": [2764],
+  "remaining_ceiling_starts": 9,
+  "canonical_reports": [
+    {
+      "iteration": 2764,
+      "iteration_id": "Iteration2764",
+      "cycle_id": "RE-C605",
+      "outcome": "completed",
+      "body_sha256": "a8b6c6af24f080e6f191cb266add45d7c07c30e268d82de44b3ffd9a8675c9b9"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C605/task-plan-r1.md",
+      "sha256": "3242a3a6d809b5279bcd6a96ee36bd7b916c487754810ec930a3801745eaa46d"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C605/iteration-reports-r1.md",
+      "sha256": "9f6a5f0c409b0d3ec95b084a4904f7d26d205e4faa79f62868dabd2e545dad75"
+    }
+  },
+  "outcome": "r1 accepted with qualifications: combined_totals is one hero_card.effect_totals call over the retained read-only worn rows and the live records, exposed at cast append and after every round tick, carried by the Training snapshot and cleared on save load, discard or a snapshot-less end; at both sizes the consumer value equals the direct call with the real worn rows and the live record. Qualifications: the model pins call modifier_value directly (not the combined entry point), the relative pin uses base 10 while the consumer path uses base 0, the live case is additive where split and combined coincide, the busy-branch combined value is recorded but unasserted, and multi-record aging through the native index walk is untested. Limits: PORT_ONLY, value-level, hidden Tk, one admitted save, port elapsed convention, live round-3 removal unobserved.",
+  "budget_reason": "Early interval review on acceptance after one start. r1's result is accepted, but the multi-record aging loop and the combined-value follow-through are untested while the cycle remains open. Continue the same cycle: N=min(6, 10-1)=6, review baseline 2764. No night extension."
+}

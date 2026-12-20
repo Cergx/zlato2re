@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C607",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2766,
+  "review_baseline": 2767,
+  "review_budget": 6,
+  "next_iteration": 2768,
+  "review_by_iteration": 2774,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2773,
+  "preserved_iterations": [2767],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2767": "completed"
+  },
+  "review_path": "reviews/review-RE-C607-r1.md",
+  "review_sha256": "e7d4cfa2933c93730b18b0e5cc833e17b4ed34a8eb3b3fa8c98cb42b17904388",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "night_window_expired": true,
+  "status": "superseded",
+  "superseded_review_baseline": 2766,
+  "superseded_review_budget": 6,
+  "iteration_range": [2767, 2767],
+  "cycle_started_iteration_ids": [2767],
+  "final_interval_iteration_ids": [2767],
+  "remaining_ceiling_starts": 9,
+  "canonical_reports": [
+    {
+      "iteration": 2767,
+      "iteration_id": "Iteration2767",
+      "cycle_id": "RE-C607",
+      "outcome": "completed",
+      "body_sha256": "077c5ad8bf38166303a1bc7e860e99fbe4ad80b678c74216a813d66cdb9ed943"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C607/task-plan-r1.md",
+      "sha256": "90e8eda20ea9752853c1259b6fe9948dd0bcc24f0cf5212be3689212c9867b4e"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C607/iteration-reports-r1.md",
+      "sha256": "623949a4a4cb8d1dd153647bb7350acb37e5757b1084938e6a70eac6d826ee31"
+    }
+  },
+  "outcome": "r1 qualified: round 2 after the first NPC response is observed and asserted at both sizes (record (19,16,1104,0x100,-1), provenance aligned on elem_brick_wall, demo_cast_effect_totals {19:16}, combined equal to the direct clocked hero_card.effect_totals call), the model with the real record repacks at elapsed 1 and removes at elapsed 2, and Training off/on restores/starts empty. NOT established: the live round-3 removal - all 149 preview-admitted retreat cells were clicked but none started a walk, moved the hero or changed AP (38) with no route_error and an unchanged turn=hero label, so the recorded boundary rests on a click route that executed nothing, not on an exhausted admitted route; and the second live record was never attempted. The test's guarded live assertions let a no-op masquerade as a boundary. Limits: PORT_ONLY value-level hidden-Tk; one live record; retreat bounded to rings 10..3; model expiry is not a live battle observation; port elapsed convention; demo record is not a save record; the projection shares resolve_entry_cast with the product.",
+  "budget_reason": "Early interval review on acceptance after one start. r1 is qualified, not accepted: the primary live removal is unobserved because the retreat click path was a no-op, which is a route/harness inconsistency to diagnose, not a boundary. Continue the same cycle: N=min(6, 10-1)=6, review baseline 2767. No night extension."
+}

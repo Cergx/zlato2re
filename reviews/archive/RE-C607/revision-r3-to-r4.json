@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C607",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2766,
+  "review_baseline": 2770,
+  "review_budget": 2,
+  "next_iteration": 2771,
+  "review_by_iteration": 2773,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2772,
+  "preserved_iterations": [2767, 2768, 2769, 2770],
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [2768, 2770],
+  "outcomes": {
+    "2767": "completed",
+    "2768": "completed",
+    "2769": "completed",
+    "2770": "completed"
+  },
+  "review_path": "reviews/review-RE-C607-r3.md",
+  "review_sha256": "9ea3f3b0fb17ca247318e4ffc175c22c1a800ba7f300d4e253bde2aa19dd7062",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "night_window_expired": true,
+  "status": "superseded",
+  "superseded_review_baseline": 2768,
+  "superseded_review_budget": 4,
+  "iteration_range": [2767, 2770],
+  "cycle_started_iteration_ids": [2767, 2768, 2769, 2770],
+  "final_interval_iteration_ids": [2769, 2770],
+  "remaining_ceiling_starts": 6,
+  "canonical_reports": [
+    {
+      "iteration": 2767,
+      "iteration_id": "Iteration2767",
+      "cycle_id": "RE-C607",
+      "outcome": "completed",
+      "body_sha256": "077c5ad8bf38166303a1bc7e860e99fbe4ad80b678c74216a813d66cdb9ed943"
+    },
+    {
+      "iteration": 2768,
+      "iteration_id": "Iteration2768",
+      "cycle_id": "RE-C607",
+      "outcome": "completed",
+      "body_sha256": "4a73f82227f39e506f290ede57114fe2c576cec0f23a17375e4d7b4f18d10013"
+    },
+    {
+      "iteration": 2769,
+      "iteration_id": "Iteration2769",
+      "cycle_id": "RE-C607",
+      "outcome": "completed",
+      "body_sha256": "bfaf1b5c39e9cb8a478c94d31431a38f71cf1f23894cf5a8b3195fe6089a6d03"
+    },
+    {
+      "iteration": 2770,
+      "iteration_id": "Iteration2770",
+      "cycle_id": "RE-C607",
+      "outcome": "completed",
+      "body_sha256": "a4075748f93f9d7faacd37ccbb6dc5b3bd0447b4749d9b89142d575301f6ac1e"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C607/task-plan-r3.md",
+      "sha256": "9cecf44e8c53c66ba64bdf95d0f1f8388def1f26e5e0ee3cc141d1a00ec44785"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C607/iteration-reports-r3.md",
+      "sha256": "0dd3bee17889957e44b9a52928df2dccbf9e0883fdfa4970e0e85103e223e2b9"
+    }
+  },
+  "outcome": "r3 accepted on the primary two-record aging observation: round 4 survived with A repacked live to 0x100 (provenance round 3), cast B was admitted at round 4 giving two live records [A 0x100, B 0x200] with distinct provenance rounds (3, 4), and the combined totals equal the direct clocked hero_card.effect_totals call at each stage. Qualified: the older record's removal while the newer repacks is unobserved - two executed distance-aware retreats both ended in the hero's death at LIFE 15 - and, although the death is recorded (round5: hero dead, Training off, LIFE 0, held 'hero down ... restored' label, snapshot gone), the test asserts the death boundary only in the round-4 death branch, which never ran because round 4 survived. That explicit r3 acceptance item ('a death is asserted, not absorbed') remains open.",
+  "budget_reason": "Same outcome, same cycle. The extra-round removal is not reachable: _try_retreat already maximizes distance from Ilon and both executed retreats died, so another survival start would repeat the same shape. One bounded acceptance gap remains - the observed round-5 death is recorded but not asserted. r4 with N=2 completes it: record saved_cast/snapshot/last live round in the round-5 row and assert the death branch, or assert the older-record removal if the hero survives. Review baseline 2770, starts 2767-2770 preserved, 6 starts remain of the hard maximum 10."
+}

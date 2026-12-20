@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C608",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2771,
+  "review_baseline": 2773,
+  "review_budget": 3,
+  "next_iteration": 2774,
+  "review_by_iteration": 2777,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2776,
+  "preserved_iterations": [2772, 2773],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2772": "completed",
+    "2773": "completed"
+  },
+  "review_path": "reviews/review-RE-C608-r1.md",
+  "review_sha256": "2f20969921e84221c20cc4b053974f9d25114bbc187258b279f44c884eee3b19",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "night_window_expired": true,
+  "status": "superseded",
+  "superseded_review_baseline": 2771,
+  "superseded_review_budget": 6,
+  "iteration_range": [2772, 2773],
+  "cycle_started_iteration_ids": [2772, 2773],
+  "final_interval_iteration_ids": [2772, 2773],
+  "remaining_ceiling_starts": 8,
+  "canonical_reports": [
+    {
+      "iteration": 2772,
+      "iteration_id": "Iteration2772",
+      "cycle_id": "RE-C608",
+      "outcome": "completed",
+      "body_sha256": "a820c0483ad8dc440560c9b49170b3c4507017cbd07394f1dc80140a772317e0"
+    },
+    {
+      "iteration": 2773,
+      "iteration_id": "Iteration2773",
+      "cycle_id": "RE-C608",
+      "outcome": "completed",
+      "body_sha256": "b18a99384632b4b3f22170d1bfa1469afaad5b869e2ae57b40066779a1eec8e3"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C608/task-plan-r1.md",
+      "sha256": "19622826e0465815492233490275e3872c5bdc7c536bfdd90915ffade29792d6"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C608/iteration-reports-r1.md",
+      "sha256": "47164d90ce4e955fbd9fbaaed002e62be263fb3fa977eeaecc97fd15980141d8"
+    }
+  },
+  "outcome": "r1 accepted on its primary outcome: one measured worn->backpack transfer persists to a working copy under runs/ (two byte-identical rebuilds, a load_world reread of the expected split and moved reference before the atomic replace, the view rebuilt from the read_save_state reread, and a fresh Python process decoding the same split), the round trip through the rebuilt view restores the original worn+backpack multiset and counts, and a fixture outside runs/ keeps the action disabled with unchanged bytes. Qualified: the SavError refusal branch is unproven through the view (no assertion that a refused transfer leaves the file and the open view unchanged with the named reason), the per-group order after the round trip is not asserted though move_item's rotate/append semantics make it deterministic, the Training-on/moving admission branch is unreachable through the registered controls, the no-working-copy branch is unreachable because the viewer always passes --save-file, and this remains PORT_ONLY value-level hidden Tk with one save fixture and no native reload comparison.",
+  "budget_reason": "Same outcome, same cycle. The primary transfer/reread/round-trip is proven; the plan's own refusal item and the per-group order are reachable acceptance edges of that outcome, and a failure of the refusal guard would change the verdict. r2 with N=3 completes them: assert the refused transfer (unchanged sha256 and unchanged view, named reason) using a naturally rejected record or a deterministically stale selection, and assert the exact expected per-group sequences after the round trip. Review baseline 2773, starts 2772-2773 preserved, 8 starts remain of the hard maximum 10."
+}
