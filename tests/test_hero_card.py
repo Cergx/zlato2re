@@ -172,9 +172,18 @@ class CardTests(unittest.TestCase):
         worn_only = modifier_value(0.0, [worn], 19)
         status_only = modifier_value(0.0, [(19, 25, 0x100, 0, 0)], 19)
         self.assertEqual(worn_only + status_only, 35.0)  # the split
-        # relative scales the base by amount * 0.01
+        # relative scales the base by amount * 0.01 - a modifier_value
+        # property with base 10; the combined call always uses base 0
         self.assertEqual(modifier_value(10.0, [(19, 50, 0x80, 0, 0)], 19),
                          15.0)
+        # the same modes through the combined entry point itself
+        self.assertEqual(effect_totals(
+            [], status_records=[(19, 25, 0x100, 0, 0)]), {19: 25})
+        self.assertEqual(effect_totals(
+            [], status_records=[(19, -5, 0x100, 0, 0),
+                                (19, 9, 0x100, 0, 0)]), {19: 9})
+        self.assertEqual(effect_totals(
+            [], status_records=[(19, 7, 0, 0, 0)]), {19: 0})
         # no mode bits contributes nothing
         self.assertEqual(modifier_value(10.0, [(19, 7, 0, 0, 0)], 19), 10.0)
         # later replace rows keep the max-absolute amount

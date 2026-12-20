@@ -421,6 +421,38 @@ class EffectRowsTests(TestCase):
         self.assertEqual(tick_timed_durations(recs, 50),
                          [(0x21, 1, 0x20, 0, 0)])
 
+    def test_tick_timed_durations_mixed_walk(self):
+        # Expected lists hand-computed from the documented native walk
+        # (the tick_timed_durations docstring), never from the port's own
+        # output. A 0x20 record then an expiring 0x10: the successor is
+        # not skipped and the predecessor is re-processed by the 0x20
+        # branch, which clears its low halfword (the record stays).
+        a = (0x13, 16, 0x20, 0x200, 0)
+        b = (0x14, 5, 0x10, 0x100, 0)
+        self.assertEqual(tick_timed_durations([a, b], 1),
+                         [(0x13, 16, 0x20, 0, 0)])
+        # Deletion at index 0 with a successor: the wrapped path skips the
+        # garbage re-read and the shifted record is processed fully.
+        self.assertEqual(tick_timed_durations([b, a], 1),
+                         [(0x13, 16, 0x20, 0x100, 0)])
+        # 0x20 with a zero low halfword takes the minute/hour branch.
+        high = (0x15, 5, 0x20, 0x02000000, 0)
+        self.assertEqual(tick_timed_durations([high], 1),
+                         [(0x15, 5, 0x20, 0x01000000, 0)])
+        self.assertEqual(tick_timed_durations([high], 2), [])
+        # Two 0x20 records: each is processed with its own duration.
+        self.assertEqual(tick_timed_durations(
+            [a, (0x15, 5, 0x20, 0x300, 0)], 1),
+            [(0x13, 16, 0x20, 0x100, 0), (0x15, 5, 0x20, 0x200, 0)])
+        # An expired 0x20 followed by an expiring 0x10: the cleared low
+        # word then engages the 0x20 high branch and removes it too.
+        self.assertEqual(tick_timed_durations([a, b], 2), [])
+        self.assertEqual(tick_timed_durations([a, b], 3), [])
+        # A high-halfword 0x20 record followed by an expiring 0x10: the
+        # same re-application removes it on the wrapped path.
+        self.assertEqual(tick_timed_durations(
+            [(0x16, 5, 0x20, 0x02000000, 0), b], 1), [])
+
 
 class ModifierValueTest(TestCase):
     def test_absolute_sum_and_base(self):

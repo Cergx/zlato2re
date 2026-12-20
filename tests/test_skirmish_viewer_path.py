@@ -9542,6 +9542,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         import json
         out = os.path.join(ROOT, 'runs', 're-c602-2759')
         os.makedirs(out, exist_ok=True)
+        from hero_card import effect_totals as combined_call
         for width, height in ((1280, 720), (1440, 1040)):
             where = (width, height)
             run = {'size': [width, height]}
@@ -9659,6 +9660,14 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                              busy_after['selection_after'], where)
             self.assertIn('refused', busy_after['label'].lower(), where)
             self.assertTrue(busy_after['npc_completed'], where)
+            # the refused cast leaves the combined total exactly as the
+            # kept records define it
+            self.assertEqual(
+                busy_after['combined_after_turn'],
+                combined_call(
+                    run['worn_mods'],
+                    status_records=busy_after['records_after_turn']),
+                where)
             # one round later the record survives, repacked whole
             after_turn = busy_after['records_after_turn']
             self.assertEqual(len(after_turn), 1, (where, after_turn))
@@ -9678,7 +9687,6 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertEqual(third['effect_totals_after'], {19: 16}, where)
             # the combined total is the ONE native call over the real worn
             # rows and the live record, not the sum of the two partials
-            from hero_card import effect_totals as combined_call
             self.assertEqual(
                 third['combined_after'],
                 combined_call(run['worn_mods'],

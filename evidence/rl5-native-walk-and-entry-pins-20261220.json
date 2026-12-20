@@ -1,0 +1,20 @@
+{
+  "title": "Mixed status records age through the native walk; the combined total is pinned through its own entry point",
+  "date": "2026-12-20",
+  "iteration": "Iteration2765",
+  "cycle": "RE-C605 r2/G4",
+  "base_commit": "501c33e47d",
+  "prior": "evidence/rl5-combined-effect-totals-20261220.json",
+  "reproduction": [
+    "python tests/test_effect_rows.py",
+    "python tests/test_hero_card.py",
+    "python tests/test_skirmish_viewer_path.py -k per_entry_cast_chain"
+  ],
+  "behavior": {
+    "fact": "New model test test_tick_timed_durations_mixed_walk pins hand-computed expectations of the documented native walk (derived from the tick_timed_durations docstring, never from the port's output): a 0x20 record (2 min low word) followed by an expiring 0x10 record at elapsed 1 leaves the predecessor with its low halfword cleared - the r2 plan's sketch expected [A(1 min)], which is corrected because the 0x20 branch re-applies to the predecessor after the deletion; deletion at index 0 with a successor gives the shifted record a full pass; the zero-low-word 0x20 minute/hour branch repacks then removes; two 0x20 records age independently; and combinations where the cleared low word later engages the high branch are pinned as []. All hand-derived lists matched the port. The combined total is asserted through the real consumer at each recorded stage against the direct hero_card.effect_totals(worn, status_records=kept) call, including the busy branch after the refused cast; replace/no-mode/max-absolute are now also pinned through effect_totals itself, and the base-10 relative pin is captioned as a modifier_value-only property (the combined call uses base 0).",
+    "confidence": "PROVEN at the ported model level and in the withdrawn Tk viewer for the consumer combined values."
+  },
+  "limits": "PORT_ONLY; a second live record is not reachable without seeding product state (one-record boundary), so multi-record aging is model-level; clock-gated rows stay outside the combined call (recorded narrow gap); the live round-3 removal remains a boundary; value-level sampling.",
+  "state_integrity": {"recorded_at_iteration": 2765},
+  "port_only": true
+}
