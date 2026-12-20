@@ -1,3 +1,31 @@
+# 2026-12-20 — RE-C602 completed at seven starts; RE-C603 cast effect application
+
+G4, offline PORT_ONLY, baseline 2753. [r1](../reviews/review-RE-C602-r1.md)
+2754–2755, [r2](../reviews/review-RE-C602-r2.md) 2756–2758,
+[r3](../reviews/review-RE-C602-r3.md) 2759–2760.
+[Final review](../reviews/review-RE-C602-r3.md) ·
+[Reports](../reviews/archive/RE-C602/iteration-reports-r3-final.md) ·
+[Closure](../reviews/archive/RE-C602/closure.json).
+Seven completed reports; late starts 2755 and 2760 counted once. No failed,
+interrupted or unfinished start.
+
+2754–2755: the hero shot result stays readable through every NPC response
+stage and the busy label names a possible battle end instead of promising a
+return. 2756–2758: ordered entries enumerated with no selector rows; entry 1
+executed per projection, entry 2 an explicit unaffordable refusal, entry 3
+unreachable; idle ticks inert and the executed cast isolated; the busy refusal
+corrected to the admitted entry and matched to a quiet NPC turn. 2759–2760: a
+real Listbox selector, entry 3 selected and executed, the selected-entry busy
+refusal inert, and the following selected cast isolated. Only 2754, 2755 and
+2759 changed product code. Every comparison is deterministic hidden-Tk
+PORT_ONLY; no native draw or native turn, entry 2 never executed, no valid
+no-cast control.
+
+RE-C603 r1/G4, baseline 2760, N=6: apply an executed cast's effect, not only
+its pools - the resolver's effect_row/side_row/result_flags are dropped by the
+projection and the consumer applies only pools/LIFE. C8 stays parked. Offline
+only.
+
 # 2026-12-20 — RE-C601 partial at ten starts; RE-C602 NPC-response feedback
 
 G4, offline PORT_ONLY, baseline 2743. [r1](../reviews/review-RE-C601-r1.md)

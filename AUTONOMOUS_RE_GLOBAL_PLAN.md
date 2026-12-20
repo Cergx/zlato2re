@@ -1,27 +1,24 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2758
+# Autonomous RE global plan — 2026-12-20 · Iteration 2760
 
-**RE-C601 closed partial at ten starts.** [Final review](reviews/review-RE-C601-r3.md).
-In RL_5 Training one accepted order runs once to settlement, a refused Cast
-leaves the NPC turn to finish normally, and Training off rolls movement,
-occupancy and combat back; a re-entered cast matches an independent
-projection. All of it is deterministic hidden-Tk comparison of the PORT_ONLY
-projection. Native draws or turns, a second executed spell effect, selector
-rows remain open; feedback through the NPC response was taken up by RE-C602.
+**RE-C602 closed completed at seven starts.** [Final review](reviews/review-RE-C602-r3.md).
+The spellbook selector became a real control: entries cast as themselves,
+a refused entry keeps the selection, a busy refusal is inert while the NPC
+turn equals a quiet branch, and an executed selected cast changes only its
+projected fields. All of it is deterministic hidden-Tk comparison of the
+PORT_ONLY projection. Entry 2 never executed, no valid no-cast control exists,
+and the cast's declared effect never reaches the consumer.
 
 ## Current strategy
 
-**RE-C602 r3/G4 — [choose a spellbook entry and cast it as itself](AUTONOMOUS_RE_TASK_PLAN.md).**
-Baseline 2753 preserved, review baseline 2758, N=5, first possible start 2759.
-r2 is accepted but revises the approach: the Demo Cast button always consumed
-the next entry, so only entry 1 executed, entry 2 was an explicit unaffordable
-refusal and entry 3 - executable from the initial pools - was never cast, and
-an unaffordable entry blocks every later one. The cast control now gets a real
-selector listing the known entries: entry 1 keeps its executed match, entry 2
-keeps its refusal with unchanged state and a kept selection, and entry 3 is
-selected directly and cast against its own projection. Busy refusal and
-executed-cast isolation are extended to the selected entry; the existing
-"no selector" assertion is updated to the actual selector values as new
-behavior.
+**RE-C603 r1/G4 — [apply an executed cast's effect, not only its pools](AUTONOMOUS_RE_TASK_PLAN.md).**
+Baseline 2760, review baseline 2760, N=6, first possible start 2761.
+`spell_cast_projection` returns only pools/LIFE bookkeeping and `run_demo_cast`
+applies only those, so the resolver's `effect_row`/`side_row`/`result_flags`
+for `IDSPEC_BUFF` entries such as `elem_brick_wall` are dropped: a cast reports
+success while no declared effect exists in the consumer. Reproduce that first,
+carry the effect fields into the shared state as an effect ledger, verify them
+against the entry's declared specials and observe the lifecycle (Training off,
+re-entry, idle ticks) without weakening the refusal and isolation checks.
 
 This is a deterministic PORT_ONLY projection, not a native spellbook or
 random draw. Leave last-AP killing shots unclaimed and C8 parked without
