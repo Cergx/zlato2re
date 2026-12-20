@@ -1,0 +1,18 @@
+{
+  "title": "Right-click selects an actor on the calculated Journey map without acting",
+  "date": "2026-12-20",
+  "iteration": "Iteration2725",
+  "cycle": "RE-C599 r1/G2",
+  "base_commit": "92bdbb5c51",
+  "prior": "evidence/rl5-journey-actor-marker-boundary-20261220.json (the harness boundary)",
+  "reproduction": [
+    "python tests/test_journey_actor_marker.py"
+  ],
+  "behavior": {
+    "fact": "journey_marker_select now handles an actor marker: one session.speaker_rows() read validates the marker's person id AND position, that same set is passed to set_actor_selector (set_actor_choice + refresh_actor_selector(rows)), and the status names the actor at its position, explaining that Go uses it while left-click still approaches. In the withdrawn production Journey (HiddenTk root, HiddenTop Toplevel, registered <Button-3> binding with substituted fields, map image 835x626, Kotar marker at image (682,123)) the observed combo is index 7 with '284,68 Верховный Жрец Котар | L1_3.P1_Kotar | scripts\\dialogs\\l1_1\\l1_3.p1_kotar', a repeat keeps it, the installed map image does not change (no walk), and Go to selected actor opens page=16546 for L1_3.P1_Kotar.",
+    "confidence": "PROVEN in the withdrawn production Tk panel; the ablation fails on the pre-fix module with 'marker is not an exit' and passes after (sha256 retained)."
+  },
+  "limits": "PORT_ONLY shared-session panel, not native input parity. The attended real-Tk harness (tests/test_tk_journey_panel.py) was not run; the L1_2 travel and priest dialogue of the plan's second item are not done; Take selected exit is unchanged.",
+  "state_integrity": {"recorded_at_iteration": 2725},
+  "port_only": true
+}

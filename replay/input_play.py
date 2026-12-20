@@ -10081,6 +10081,34 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(
                 text='Journey marker select refused: no current exit marker')
             return
+        if marker.get('kind') == 'actor':
+            # One current speaker-row read validates the marker's person id
+            # AND position; the same set backs the choice and the selector.
+            try:
+                speaker_rows = session.speaker_rows()
+            except Exception as exc:
+                journey_panel['status'].configure(
+                    text='Journey marker select refused: current speakers '
+                         'unavailable: %s' % exc)
+                return
+            actors = [row for row in speaker_rows
+                      if row['person_id'] == marker['person_id']
+                      and list(row['position']) == list(marker['position'])]
+            if len(actors) != 1:
+                journey_panel['status'].configure(
+                    text='Journey marker select refused: actor %s is no '
+                         'longer current at %s'
+                    % (marker['person_id'], tuple(marker['position'])))
+                return
+            actor = actors[0]
+            set_actor_choice(dict(actor))
+            refresh_actor_selector(rows=speaker_rows)
+            journey_panel['status'].configure(
+                text='Journey actor selected: %s %s at %s; Go to selected '
+                     'actor uses it, left-click still approaches'
+                % (actor['display_name'], actor['person_id'],
+                   tuple(actor['position'])))
+            return
         if marker.get('kind') != 'exit':
             journey_panel['status'].configure(
                 text='Journey marker select refused: marker is not an exit')
