@@ -45,3 +45,13 @@
 - The self-cast drive now forecasts the ground order on the product's own isolated copy (preview_command with the live pool AP) BEFORE the real click, then executes it: the forecast accepts, reaches the target and is not bounded; the settled cell equals both the requested cell and the forecast cell; the real AP after equals the forecast AP after, the first walk sample equals the forecast AP before, and the forecast cost equals before minus after and is positive. Movement AP equals the battle pool at every sample and never exceeds the reduced budget.
 - tests/test_skirmish_viewer_path.py -k self_cast 1 OK (7 s). evidence/rl5-self-cast-then-move-20261220.json (extended).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2748, "iteration_id": "Iteration2748", "cycle_id": "RE-C601", "started_utc": "2026-12-20T13:21:15.347605+00:00"} -->
+
+<!-- re-report {"iteration": 2748, "iteration_id": "Iteration2748", "cycle_id": "RE-C601", "outcome": "completed", "body_sha256": "9c87eb62a8b264ae9a3c62c31072d2eb9b0a02f647f893dd1451efb423f24a29"} -->
+## Iteration2748 (RE-C601 r2/G4): the refused cast interrupts nothing; Training restores every field
+
+- During the NPC turn the Cast is refused with the installed reason and the NPC turn COMPLETES: its event list stays intact (5 events) and control returns to the hero in round 2 - the refusal interrupted no action.
+- After Training off the product's own snapshot is restored field by field: saved cast mirror, cast index and control cell equal the snapshot values; the skirmish exists exactly when the snapshot had one; the movement combat object IS the snapshot object (identity). The mirror while Training was on differed, so the restore is a real change, not a no-op.
+- tests/test_skirmish_viewer_path.py -k cast_refusal 1 OK (12 s). evidence/rl5-busy-cast-turn-continuity-restore-20261220.json.
+<!-- /re-report -->

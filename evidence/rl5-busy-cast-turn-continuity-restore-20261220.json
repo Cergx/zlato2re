@@ -1,0 +1,18 @@
+{
+  "title": "The busy-cast refusal interrupts nothing and Training restores every snapshot field",
+  "date": "2026-12-20",
+  "iteration": "Iteration2748",
+  "cycle": "RE-C601 r2/G4",
+  "base_commit": "8c33489c09",
+  "prior": "evidence/rl5-cast-busy-refusal-and-restore-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k cast_refusal"
+  ],
+  "behavior": {
+    "fact": "During the NPC turn the Cast is refused ('Demo cast refused: NPC turn in progress - no cast was made, the spellbook choice is kept') and the NPC turn then COMPLETES: its event list stays intact (5 events) and control returns to the hero in round 2 - the refusal interrupted no action. After Training off the product's own snapshot (keys cast_index, combat, combat_fields, control_cell, float_world, movement, occupancy, saved_cast, skirmish) is restored field by field: the saved cast mirror, the cast index and the control cell equal the snapshot's values, the skirmish exists exactly when the snapshot had one, and the movement combat object IS the snapshot's object (identity). The mirror while Training was on differed from the restored one, so the restore is a real change.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at 1280x720 and 1440x1040."
+  },
+  "limits": "PORT_ONLY. The snapshot's movement/occupancy internals are compared by identity of the combat object and by the listed fields, not by a deep structural diff.",
+  "state_integrity": {"recorded_at_iteration": 2748},
+  "port_only": true
+}

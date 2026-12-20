@@ -9341,11 +9341,27 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                              busy['after']['cast_index'])
             self.assertEqual(busy['before']['rng'], busy['after']['rng'])
             self.assertEqual(busy['before']['turn'], busy['after']['turn'])
-            # Training off restores the pre-Training snapshot
-            self.assertEqual(run['post']['mirror'], run['pre']['mirror'],
-                             (width, height))
-            self.assertEqual(run['post']['cell'], run['pre']['cell'])
-            self.assertEqual(run['post']['pools'], run['pre']['pools'])
+            # the NPC turn completed after the refusal: no interrupted
+            # action and control returned to the hero
+            self.assertTrue(busy['turn_completed'], (width, height))
+            self.assertGreater(busy['events_after'], 0)
+            self.assertEqual(busy['returned']['current'], 'hero')
+            # Training off restores the pre-Training snapshot field by field
+            post = run['post']
+            self.assertFalse(post['training'], (width, height))
+            self.assertEqual(post['mirror'], run['pre']['mirror'])
+            self.assertEqual(post['cell'], run['pre']['cell'])
+            self.assertEqual(post['cast_index'], run['pre']['cast_index'])
+            # the mirror while Training was on differed: the restore is real
+            self.assertNotEqual(post['mirror'], post['mirror_before_off'])
+            self.assertEqual(post['mirror'],
+                             post['snapshot_values']['saved_cast'])
+            self.assertEqual(post['cast_index'],
+                             post['snapshot_values']['cast_index'])
+            self.assertEqual(post['cell'],
+                             post['snapshot_values']['control_cell'])
+            self.assertTrue(post['skirmish_after_is_snapshot'])
+            self.assertTrue(post['combat_after_is_snapshot'])
             # a re-entered cast is fresh: one debit from the restored pools
             fresh = run['fresh']
             self.assertTrue(fresh['cast'])
@@ -9529,14 +9545,51 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         after = sample()
         run['busy'] = {'before': before, 'after': after,
                        'label': str(ui.label.cget('text'))}
-        # let the NPC turn settle, then leave Training
-        self.assertTrue(pump(lambda: ui.state.get('npc_turn') is None, 240))
+        # let the NPC turn settle: the refused cast interrupted nothing
+        completed = pump(lambda: ui.state.get('npc_turn') is None, 240)
+        run['busy']['turn_completed'] = completed
+        run['busy']['events_after'] = len(turn['events'])
+        run['busy']['returned'] = {'round': sk['round'],
+                                   'current': sk.get('current')}
+        snapshot = ui.state.get('skirmish_training_snapshot')
+        snap_values = None
+        if snapshot is not None:
+            snap_values = {
+                'cast_index': snapshot.get('cast_index'),
+                'saved_cast': (None if snapshot.get('saved_cast') is None
+                               else list(snapshot['saved_cast'][0])),
+                'control_cell': (None if snapshot.get('control_cell') is None
+                                 else list(snapshot['control_cell'])),
+                'has_skirmish': snapshot.get('skirmish') is not None,
+                'has_combat': snapshot.get('combat') is not None}
+        mirror_before_off = (list(ui.state['saved_cast'][0])
+                             if ui.state.get('saved_cast') else None)
         training.invoke()
         root.update()
-        run['post'] = {'cast_index': ui.state.get('cast_index'),
-                       'mirror': list(ui.state['saved_cast'][0]),
-                       'cell': list(mv.current_cell),
-                       'pools': None}
+        sk_after = ui.state.get('skirmish')
+        run['post'] = {
+            'training': bool(ui.state.get('skirmish_training')),
+            'cast_index': ui.state.get('cast_index'),
+            'mirror': (list(ui.state['saved_cast'][0])
+                       if ui.state.get('saved_cast') else None),
+            'mirror_before_off': mirror_before_off,
+            'cell': list(mv.current_cell),
+            'pools': None,
+            'snapshot_keys': (sorted(snapshot) if snapshot is not None
+                              and hasattr(snapshot, 'keys') else None),
+            'snapshot_values': snap_values,
+            'skirmish_after_is_snapshot': (
+                (sk_after is None) == (not snap_values['has_skirmish'])
+                if snap_values is not None else None),
+            'combat_after_is_snapshot': (
+                mv.combat is snapshot.get('combat')
+                if snapshot is not None else None),
+            'skirmish_after': None if sk_after is None else {
+                'round': sk_after['round'],
+                'current': sk_after.get('current'),
+                'life': sk_after['state']['life']['hero'],
+                'pools': list(sk_after['state']['pools']['hero']),
+                'rng': sk_after['rng'].getstate()}}
         # back in Training: a fresh cast from the restored state
         training.invoke()
         root.update()
