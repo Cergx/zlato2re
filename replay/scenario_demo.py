@@ -90,7 +90,8 @@ def spell_cast_projection(pools, intel, skill17, skills,
         amount_draw=0)
     return {k: cast.get(k) for k in (
         'cast', 'reason', 'idspec', 'ep_cost', 'ap_cost', 'delta',
-        'caster_ep', 'caster_ap', 'target_life')}
+        'caster_ep', 'caster_ap', 'target_life', 'effect_row', 'side_row',
+        'result_flags')}
 
 
 def play_demo(seed: int = 1, *, rest_hours: int = 1) -> dict:

@@ -1,0 +1,18 @@
+{
+  "title": "An executed cast's declared effect row reaches the consumer as a ledger record with snapshot lifecycle",
+  "date": "2026-12-20",
+  "iteration": "Iteration2761",
+  "cycle": "RE-C603 r1/G4",
+  "base_commit": "8fde16b2fc",
+  "prior": "evidence/rl5-selected-busy-and-isolation-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k per_entry_cast_chain"
+  ],
+  "behavior": {
+    "fact": "RED first at 1280x720: selecting elem_brick_wall through the selector event and casting moved the pools but the consumer held no effect record (applied == []). Fix: scenario_demo.spell_cast_projection passes the resolver's effect_row, side_row and result_flags through; run_demo_cast appends a copy-on-write record {entry, idspec, amount, flags, packed_time, source} (plus the side row when present) to state['demo_cast_effects']; the Training snapshot captures and restores the ledger, and a save load, a discard or a Training end without a snapshot clears it. GREEN at 1280x720 and 1440x1040: elem_brick_wall appends exactly one record with idspec 19 (IDSPEC_HACKING_RES), amount 16, flags 1104 (0x450 = the declared 0x50 | 0x400), packed_time 0x200 (hours 0, minutes 2) and source 'demo-cast'; the entry's own declaration (loaded independently from magic_entries) has idspec_id 19 and flags 0x50. dark_boiling_blood and dark_control_last append nothing. A busy attempt after the effect keeps the one record and the selection and the NPC turn completes; Training off restores the pre-ON ledger (None) and re-entering starts empty, with no duplicate after idle ticks.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY; the projection shares resolve_entry_cast with the product, so this is a wiring proof, not independent spell math or a native draw; the packed duration is stored but the demo consumer implements no expiry or consumption (boundary recorded, not asserted); value-level sampling.",
+  "state_integrity": {"recorded_at_iteration": 2761},
+  "port_only": true
+}

@@ -29,7 +29,10 @@ _COMBAT_FIELDS = ('ap', 'max_ap', 'accumulator', 'turn_active', 'reach',
 def _capture_training_snapshot(state, movement):
     snap = {'saved_cast': state.get('saved_cast'),
             'skirmish': state.get('skirmish'),
-            'cast_index': state.get('cast_index')}
+            'cast_index': state.get('cast_index'),
+            # the applied-effect ledger is written copy-on-write, so a
+            # captured reference never mutates under the snapshot
+            'demo_cast_effects': state.get('demo_cast_effects')}
     if movement is not None:
         world = movement.route_world
         snap['movement'] = {name: getattr(movement, name)
@@ -49,6 +52,7 @@ def _restore_training_snapshot(state, movement, snap):
     state['saved_cast'] = snap['saved_cast']
     state['skirmish'] = snap['skirmish']
     state['cast_index'] = snap['cast_index']
+    state['demo_cast_effects'] = snap.get('demo_cast_effects')
     if movement is None or 'movement' not in snap:
         return
     world = movement.route_world
@@ -284,6 +288,7 @@ class SkirmishUI:
             _restore_training_snapshot(self.state, self.movement, snapshot)
         else:
             self.state['skirmish'] = None
+            self.state.pop('demo_cast_effects', None)
         self._show(reason)
         self.state.pop('skirmish_last_shot', None)
         self._refresh()
@@ -301,6 +306,7 @@ class SkirmishUI:
         self.state['skirmish_training'] = False
         self.state.pop('move_preview_cache', None)
         self.state['skirmish'] = None
+        self.state.pop('demo_cast_effects', None)
         self.state['training_wear_detail'] = None
         self._button('Training skirmish: off')
         if reason is not None:

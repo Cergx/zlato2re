@@ -9625,8 +9625,43 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             # a fresh Training session starts again at the first entry
             self.assertEqual(run['fresh']['off_selection'], [0], where)
             self.assertEqual(run['fresh']['on_selection'], [0], where)
+            # the executed cast's declared effect reaches the consumer as
+            # a ledger record, checked against the entry's own declaration
+            from magic_entries import load_magic_entries
+            declared_entries = load_magic_entries()
+            applied = third['effects_after'] or []
+            self.assertEqual(len(applied), 1, (where, applied))
+            record = applied[0]
+            declared = next(
+                special for special in
+                declared_entries[third['entry']]['specials']
+                if special['idspec_id'] == record['idspec'])
+            self.assertEqual(record['entry'], third['entry'], where)
+            self.assertEqual(record['idspec'], declared['idspec_id'], where)
+            self.assertEqual(record['flags'], declared['flags'] | 0x400,
+                             where)
+            self.assertGreater(record['amount'], 0, where)
+            self.assertGreater(record['packed_time'], 0, where)
+            self.assertEqual(record['source'], 'demo-cast', where)
+            # the earlier casts declared no appended row
+            self.assertIsNone(casts[0]['effects_after'], where)
+            self.assertIsNone(casts[1]['effects_after'], where)
+            # a busy attempt after the effect keeps the one record,
+            # the selection and completes the NPC turn
+            busy_after = run['busy_after_effect']
+            self.assertEqual(busy_after['ledger_before'],
+                             busy_after['ledger_after'], where)
+            self.assertEqual(len(busy_after['ledger_after'] or []), 1, where)
+            self.assertEqual(busy_after['selection_before'],
+                             busy_after['selection_after'], where)
+            self.assertIn('refused', busy_after['label'].lower(), where)
+            self.assertTrue(busy_after['npc_completed'], where)
+            # Training off restores the pre-ON ledger and on starts empty
+            self.assertIsNone(run['fresh']['effects_off'], where)
+            self.assertIsNone(run['fresh']['effects_on'], where)
 
     def _entry_chain_drive(self, ctx, run):
+        import time
         import tkinter
         root = ctx['root']
         training, end, attack, ground = ctx['find'](root)
@@ -9702,18 +9737,44 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                     else list(selector.curselection())),
                 'expected': expected, 'before': before, 'after': after,
                 'before_pools': list(pool_before),
+                'effects_after': ui.state.get('demo_cast_effects'),
                 'label': str(ui.label.cget('text'))})
+        # a busy attempt after the applied effect: no duplicate or loss
+        end.invoke()
+        ledger_before_busy = ui.state.get('demo_cast_effects')
+        selection_before_busy = (None if selector is None
+                                 else list(selector.curselection()))
+        cast.invoke()
+        busy_label = str(ui.label.cget('text'))
+        ledger_after_busy = ui.state.get('demo_cast_effects')
+        selection_after_busy = (None if selector is None
+                                else list(selector.curselection()))
+        stop = time.monotonic() + 240
+        while (time.monotonic() < stop
+               and ui.state.get('npc_turn') is not None):
+            root.update()
+            time.sleep(0.002)
+        run['busy_after_effect'] = {
+            'ledger_before': ledger_before_busy,
+            'ledger_after': ledger_after_busy,
+            'selection_before': selection_before_busy,
+            'selection_after': selection_after_busy,
+            'label': busy_label,
+            'npc_completed': ui.state.get('npc_turn') is None}
         # a fresh Training session starts again at the first entry
         training.invoke()
         root.update()
         off_selection = (None if selector is None
                          else list(selector.curselection()))
+        effects_off = ui.state.get('demo_cast_effects')
         training.invoke()
         root.update()
         run['fresh'] = {
             'off_selection': off_selection,
             'on_selection': (None if selector is None
                              else list(selector.curselection())),
+            'effects_off': effects_off,
+            'effects_on': ui.state.get('demo_cast_effects'),
             'cast_index': ui.state.get('cast_index')}
 
     def test_training_entry_cast_isolation(self):
