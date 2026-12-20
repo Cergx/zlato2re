@@ -57,3 +57,14 @@
 - A tick after the callback can repaint the NPC stage over the refusal (observed at 1280x720, not at 1440x1040), so the refusal is read at callback entry. After the return the executed cast still changes only pools/LIFE/mirror/index.
 - entry_cast_isolation 1 OK (22 s). evidence/rl5-admitted-entry-busy-isolation-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2759, "iteration_id": "Iteration2759", "cycle_id": "RE-C602", "started_utc": "2026-12-20T16:55:41.942116+00:00"} -->
+
+<!-- re-report {"iteration": 2759, "iteration_id": "Iteration2759", "cycle_id": "RE-C602", "outcome": "completed", "body_sha256": "94c5752c8c040f0631a75168a30b0ceabf0b0daf4fca2272ca3c688847de6438"} -->
+## Iteration2759 (RE-C602 r3/G4): a real spellbook selector
+
+- Product: the cast control gains a Listbox listing the loaded save's ordered known entries; its bound `<<ListboxSelect>>` sets the pending cast index, and the selection re-syncs at construction, after a save load, on a Training toggle and after every cast attempt. A refused cast does not move it; an admitted one advances it.
+- At 1280x720 and 1440x1040: one selector with values equal to the three entries, initial selection [0]. Entry 1 executes ([50,38]->[37,18], LIFE 80->60, selection [1]); entry 2 is refused `unaffordable` with the full sample unchanged and selection [1]; entry 3 selected directly executes ([37,18]->[32,8], LIFE delta 0, selection wraps to [0]); Training off/on restarts at [0].
+- The 2756 assertion of selector absence is replaced by the actual values - new behavior, not a weakened check.
+- per_entry_cast_chain 1 OK (6 s), 6 cast tests OK (79 s), 2 feedback tests OK (159 s), test_skirmish_ui 18 OK. evidence/rl5-spellbook-selector-20261220.json.
+<!-- /re-report -->

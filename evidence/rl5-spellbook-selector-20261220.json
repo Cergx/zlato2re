@@ -1,0 +1,18 @@
+{
+  "title": "A real spellbook selector chooses any entry; a refused entry keeps the selection and a later entry still executes",
+  "date": "2026-12-20",
+  "iteration": "Iteration2759",
+  "cycle": "RE-C602 r3/G4",
+  "base_commit": "d199fb71ff",
+  "prior": "evidence/rl5-admitted-entry-busy-isolation-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k per_entry_cast_chain"
+  ],
+  "behavior": {
+    "fact": "The cast control now owns a Listbox selector listing the loaded save's ordered known entries; its bound <<ListboxSelect>> event sets the pending cast index, and the selection is re-synchronized at construction, after a save load, on a Training toggle and after every cast attempt. At 1280x720 and 1440x1040 in the withdrawn RL_5 Training viewer: exactly one selector, its values equal [dark_boiling_blood, dark_control_last, elem_brick_wall] and its initial selection is entry 0. Selecting entry 0 executes it: pools [50,38]->[37,18], LIFE 80->60, and the selection advances to 1. Selecting entry 1 (unaffordable, 53 EP/30 AP) leaves every sampled field unchanged and the selection stays on 1. Selecting entry 2 directly then executes it: pools [37,18]->[32,8], LIFE unchanged (its projection's delta is 0), and the selection wraps to 0. Training off and on again starts fresh at entry 0.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY hidden-Tk value-level check; the selector is driven through its registered virtual event, not by writing internal state; the projection shares resolve_entry_cast with the product and uses draw 0; one admitted save fixture.",
+  "state_integrity": {"recorded_at_iteration": 2759},
+  "port_only": true
+}

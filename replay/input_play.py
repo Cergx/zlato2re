@@ -3063,6 +3063,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state.update(parsed)
             state['saved_wallet_slot'] = slot.file_name
             state['cast_index'] = 0
+            sync_cast_selector()
             if (state.get('skirmish_training')
                     or state.get('skirmish_training_snapshot')):
                 # A different save arrived: the training's snapshot belongs
@@ -4760,6 +4761,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             label.configure(
                 text='Demo cast %s refused: %s'
                      % (tech, result.get('reason')))
+        # the admitted cast advanced the pending entry; a refusal did not
+        sync_cast_selector()
 
     def _skirmish_ui():
         # The controller owns the displayed battle, its training mode and
@@ -4790,6 +4793,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             # instead of stranding its controls over a running turn.
             close_saved_owner_items()
         ui.toggle_training()
+        # Training off restores the saved index; on keeps the pending one
+        sync_cast_selector()
 
     def open_quest_journal():
         if state['current_quests'] is None:
@@ -11759,6 +11764,46 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         details_parent, text='Cast demo spell (PORT_ONLY)',
         command=run_demo_cast)
     cast_button.pack()
+    # the spellbook entry the next Cast uses: a real player control over
+    # the ordered known entries, never hidden internal state
+    cast_selector_label = tkinter.Label(
+        details_parent, text='Spellbook entry (next cast):', anchor='w')
+    cast_selector_label.pack(fill='x')
+    cast_selector = tkinter.Listbox(details_parent, height=4,
+                                    exportselection=False)
+    cast_selector.pack(fill='x')
+
+    def cast_selection_changed(_event=None):
+        chosen = cast_selector.curselection()
+        if chosen:
+            state['cast_index'] = int(chosen[0])
+
+    cast_selector.bind('<<ListboxSelect>>', cast_selection_changed)
+
+    def sync_cast_selector():
+        """The selector shows the ordered entries and marks the pending one.
+
+        The saved cast record is the only source; a loaded save replaces
+        the list, and an admitted cast advances the mark. A refused cast
+        leaves the index (and so the selection) untouched.
+        """
+        cast_inputs = state.get('saved_cast')
+        techs = (list(cast_inputs[4])
+                 if cast_inputs is not None and len(cast_inputs) > 4 else [])
+        if list(cast_selector.get(0, 'end')) != techs:
+            cast_selector.delete(0, 'end')
+            for name in techs:
+                cast_selector.insert('end', name)
+        if not techs:
+            return
+        index = state.get('cast_index', 0) % len(techs)
+        current = cast_selector.curselection()
+        if not current or current[0] != index:
+            cast_selector.selection_clear(0, 'end')
+            cast_selector.selection_set(index)
+            cast_selector.see(index)
+
+    sync_cast_selector()
     # In the RL_5 window these controls and the compact status sit in the
     # bar above the map; elsewhere they stay in the details pane.
     skirmish_host = skirmish_bar if skirmish_bar is not None else details_parent

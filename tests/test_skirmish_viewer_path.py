@@ -9536,12 +9536,11 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertTrue(busy['final']['moved'])
 
     def test_training_per_entry_cast_chain(self):
-        """Each reachable spellbook entry is checked as itself: the first
-        cast executes its own projection, the next is an explicit refusal
-        that changes nothing, and entries behind it are recorded as
-        unreachable because no selector exists."""
+        """The selector chooses every spellbook entry: each is cast as
+        itself against its own projection, a refusal keeps the selection
+        and changes nothing, and a later entry still executes."""
         import json
-        out = os.path.join(ROOT, 'runs', 're-c602-2756')
+        out = os.path.join(ROOT, 'runs', 're-c602-2759')
         os.makedirs(out, exist_ok=True)
         for width, height in ((1280, 720), (1440, 1040)):
             where = (width, height)
@@ -9554,14 +9553,18 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     out, 'entry-chain-%dx%d.json' % (width, height)), 'w',
                     encoding='utf-8') as stream:
                 json.dump(run, stream, indent=1, default=str)
-            # no backing or displayed selector rows for the spellbook
-            self.assertEqual(run['selector'], [], where)
+            # the selector is a real control listing the ordered entries
+            self.assertEqual(run['selector_count'], 1, where)
+            self.assertEqual(run['selector_values'], run['entries'], where)
+            self.assertEqual(run['selection_initial'], [0], where)
             entries = run['entries']
             self.assertGreaterEqual(len(entries), 2, where)
             casts = run['casts']
+            self.assertEqual(len(casts), len(entries), where)
             first = casts[0]
             expected = first['expected']
             self.assertEqual(first['entry'], entries[0], where)
+            self.assertEqual(first['selected'], [0], where)
             self.assertTrue(expected['cast'], (where, expected))
             self.assertEqual(
                 first['before_pools'][1] - first['after']['pools'][0],
@@ -9599,17 +9602,29 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 self.assertIn('refused', second['label'].lower(), where)
                 self.assertIn(second['entry'], second['label'], where)
                 self.assertEqual(second['before'], second['after'], where)
-            # entries behind a refusal are unreachable: the index only
-            # advances on an admitted cast and no selector exists
-            self.assertEqual([row['entry'] for row in run['unreached']],
-                             entries[len(casts):], where)
+                # a refused cast does not move the selection
+                self.assertEqual(second['selection_after'], [1], where)
+            # the third entry, selected directly, executes its own
+            # projection even though the second was refused
+            third = casts[2]
+            self.assertEqual(third['entry'], entries[2], where)
+            self.assertEqual(third['selected'], [2], where)
+            expected = third['expected']
+            self.assertTrue(expected['cast'], (where, expected))
             self.assertEqual(
-                casts[-1]['after']['cast_index'],
-                sum(1 for row in casts if row['expected']['cast']), where)
-            self.assertTrue(run['unreached'], where)
-            self.assertTrue(any(run['projections'][row['entry']]['cast']
-                                for row in run['unreached']),
-                            (where, run['unreached']))
+                third['before_pools'][1] - third['after']['pools'][0],
+                expected['ep_cost'], where)
+            self.assertEqual(
+                third['before_pools'][2] - third['after']['pools'][1],
+                expected['ap_cost'], where)
+            self.assertEqual(third['after']['life'],
+                             max(0, expected['target_life']), where)
+            self.assertEqual(third['after']['cast_index'],
+                             third['before']['cast_index'] + 1, where)
+            self.assertIn(third['entry'], third['label'], where)
+            # a fresh Training session starts again at the first entry
+            self.assertEqual(run['fresh']['off_selection'], [0], where)
+            self.assertEqual(run['fresh']['on_selection'], [0], where)
 
     def _entry_chain_drive(self, ctx, run):
         import tkinter
@@ -9634,20 +9649,23 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         inputs = ui.state['saved_cast']
         entries = list(inputs[4])
         run['entries'] = entries
-        # no selector rows back the cast: it always uses the next entry
-        selector = []
-        for widget in widgets(cast.master):
-            kind = widget.winfo_class()
-            if isinstance(widget, tkinter.Listbox):
-                values = [str(widget.get(i)) for i in range(widget.size())]
-            elif kind in ('TCombobox', 'Combobox'):
-                values = [str(v) for v in widget.cget('values')]
-            else:
-                continue
-            joined = ' '.join(values)
-            if any(entry in joined for entry in entries):
-                selector.append({'kind': kind, 'values': values})
-        run['selector'] = selector
+        # the spellbook selector is a real control listing the entries
+        selectors = [widget for widget in widgets(cast.master)
+                     if isinstance(widget, tkinter.Listbox)
+                     and list(widget.get(0, 'end')) == entries]
+        run['selector_count'] = len(selectors)
+        selector = selectors[0] if selectors else None
+        run['selector_values'] = (None if selector is None
+                                  else list(selector.get(0, 'end')))
+        run['selection_initial'] = (None if selector is None
+                                    else list(selector.curselection()))
+
+        def select(index):
+            selector.selection_clear(0, 'end')
+            selector.selection_set(index)
+            selector.event_generate('<<ListboxSelect>>')
+            root.update()
+            return list(selector.curselection())
 
         def sample():
             return {'pools': list(st['pools']['hero']),
@@ -9669,8 +9687,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         run['projections'] = {entry: expected_for(entry, pools)
                               for entry in entries}
         run['casts'] = []
-        after = sample()
-        for entry in entries:
+        for index, entry in enumerate(entries):
+            selected = select(index) if selector is not None else None
             before = sample()
             pool_before = (before['life'], before['pools'][0],
                            before['pools'][1])
@@ -9679,17 +9697,24 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             root.update()
             after = sample()
             run['casts'].append({
-                'entry': entry, 'expected': expected, 'before': before,
-                'after': after, 'before_pools': list(pool_before),
+                'entry': entry, 'selected': selected,
+                'selection_after': (None if selector is None
+                                    else list(selector.curselection())),
+                'expected': expected, 'before': before, 'after': after,
+                'before_pools': list(pool_before),
                 'label': str(ui.label.cget('text'))})
-            if not expected.get('cast'):
-                break
-        run['unreached'] = [
-            {'entry': entry,
-             'projection_from_now': expected_for(
-                 entry, (after['life'], after['pools'][0],
-                         after['pools'][1]))}
-            for entry in entries[len(run['casts']):]]
+        # a fresh Training session starts again at the first entry
+        training.invoke()
+        root.update()
+        off_selection = (None if selector is None
+                         else list(selector.curselection()))
+        training.invoke()
+        root.update()
+        run['fresh'] = {
+            'off_selection': off_selection,
+            'on_selection': (None if selector is None
+                             else list(selector.curselection())),
+            'cast_index': ui.state.get('cast_index')}
 
     def test_training_entry_cast_isolation(self):
         """The executed first entry changes only its projected pools, LIFE,
