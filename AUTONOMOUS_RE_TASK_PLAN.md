@@ -1,57 +1,76 @@
-<!-- re-plan {"cycle_id":"RE-C601","revision":1,"status":"active","type":"offline PORT_ONLY RL_5 Training self-cast and movement","global_milestone":"G4","baseline_iteration":2743,"review_baseline":2743,"N":6,"latest_review":"reviews/review-RE-C600.md","cycle_hard_max":10,"next_iteration":2744,"review_by_iteration":2750,"review_by_exclusive":true,"review_due_after_iteration":2749,"operator_loop_command_required":true,"authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
-# RE-C601 r1/G4 — Cast a known self-spell, then move on the balance
+<!-- re-plan {"cycle_id":"RE-C601","revision":2,"status":"active","type":"offline PORT_ONLY RL_5 Training self-cast and movement","global_milestone":"G4","baseline_iteration":2743,"review_baseline":2746,"N":6,"decision":"revise_approach","review_budget":6,"preserved_iterations":[2744,2745,2746],"latest_review":"reviews/review-RE-C601-r1.md","cycle_hard_max":10,"next_iteration":2747,"review_by_iteration":2753,"review_by_exclusive":true,"review_due_after_iteration":2752,"operator_loop_command_required":true,"authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
+# RE-C601 r2/G4 — Cast a known self-spell, then move on the balance
 
-[Latest review](reviews/review-RE-C600.md) · [Successor recommendation](reviews/review-RE-C600-r4.md) · [Casting scope](docs/RE_TASKS.md#L45)
+[Interval review](reviews/review-RE-C601-r1.md) · [r1 plan](reviews/archive/RE-C601/task-plan-r1.md) · [Preserved reports](reviews/archive/RE-C601/iteration-reports-r1-to-r2.md)
 
-**Player outcome.** In RL_5 Training, use one known self-spell, read its
-cost and effect and make a legal move with the AP actually left. Refused
-casts explain why and spend nothing. Leaving Training restores the original
-state. This is one offline PORT_ONLY outcome, not another C600 handback check.
+**Decision: `revise_approach`.** Keep the player outcome: read the cost and
+effect, reach the indicated cell on the remaining AP, retain the turn and
+spell choice on refusal, and leave Training with the original state intact.
+Observe the action from dispatch through completion instead of inferring it
+from a pending slot sampled after refresh.
 
-## Follow the action from the loaded save to the next move
+**What r1 established.** At both sizes `dark_boiling_blood` took LIFE/EP/AP
+from **80/50/38 to 60/37/18**. The [corrected record](evidence/rl5-self-cast-then-move-20261220.json)
+supersedes the original report's 30 starting AP. The hero moved and sampled
+AP agreed. The NPC busy guard and unaffordable refusal kept the sampled
+values and choice. Only the latter has a matched sampled continuation.
+Neither an unchanged local turn reference nor a cell that never moved
+establishes recovery.
 
-1. **Establish admission.** In the withdrawn production viewer with
-   `--play rl_5 --training-mode full`, trace the [loaded hero, known entries
-   and pools](replay/input_play.py#L917-L930). Record the actual save identity,
-   ordered eligible entries, stats, skills and live starting LIFE/EP/AP.
-   Verify the [Cast control](replay/input_play.py#L11744-L11770) and readout
-   are reachable in the real layout, including [details scrolling](replay/input_play.py#L2100-L2134)
-   as needed. A widget reference alone is insufficient. Prefer
-   `dark_boiling_blood` if known and admitted. Use only a sourced known
-   self-cast with a supported effect. The [L1_3 example](evidence/viewer-cast-button-tk-20261215.json)
-   does not establish RL_5 inputs or acceptance.
-2. **Cast and spend the balance in the same battle.** Establish an affordable
-   living hero turn with room to move through ordinary play. Derive costs and
-   effect from the entry and pre-cast values via the [projection](replay/scenario_demo.py#L66-L94).
-   Record the installed command, selected entry, result and live state before
-   and after one invocation. Require exactly one EP/AP debit and LIFE effect,
-   correct alive state, and agreement between display, battle, movement AP and
-   [saved cast mirror](replay/skirmish_ui.py#L1328-L1342). Check the
-   [callback's direct writes](replay/input_play.py#L4688-L4749) before assuming
-   a defect. Follow the actual movement producer through a registered ground
-   order to its intended cell and settled cost. Require the reduced budget
-   throughout: no stale AP credit, lost LIFE/EP effect or duplicate charge.
-3. **Prove refusal and recovery.** Reach busy states through normal actions
-   (including NPC ownership) and an unaffordable cast on an otherwise idle
-   hero turn. Check the installed reason immediately. Compare with matched
-   quiet runs through settlement and the next legal action. No cast debit,
-   effect, consumed choice, changed turn, RNG advance or interrupted action
-   attributable to refusal. Distinguish normal progression from refusal.
-   Toggle Training off; compare with the [pre-Training snapshot](replay/skirmish_ui.py#L25-L59),
-   including cast selection, pools and movement. Re-enter and demonstrate a
-   fresh action without leaked costs, stale work or extra credit.
+## One consumer route, including refusal and recovery
+
+Use the [withdrawn production viewer](tests/test_skirmish_viewer_path.py#L606-L622)
+with `--play rl_5 --training-mode full` at **1280×720 and 1440×1040**.
+Keep separate traces by run, size and branch under `runs/`.
+
+1. **Start before Training.** Record the [loaded save and cast inputs](replay/input_play.py#L917-L930):
+   identity, ordered known entries, stats, skills and pools. Freeze an
+   independent field-by-field baseline before toggling on, not references
+   to mutable values. Check actual Cast and readout bounds against the
+   clipped details viewport after any [needed scroll](replay/input_play.py#L2100-L2134).
+   Packing alone is insufficient. On an affordable living hero turn, compare
+   one [installed Cast](replay/input_play.py#L4709-L4760) to the [pre-cast projection](replay/scenario_demo.py#L66-L94).
+   Require one 13 EP / 20 AP debit, LIFE −20, alive, one choice advance,
+   legible result and matching battle and saved mirror.
+2. **Follow one ground click.** From (73,81) check (75,81) against the live
+   map transform, viewport, ground hit, reach and quoted route cost **on
+   18 AP**. Record widget coordinates, indicated cell, dispatched target
+   and accepted route. Send one registered click. Observe [executor binding](replay/combat_sim.py#L1594-L1609),
+   each charged step and completion, including completion inside dispatch.
+   Compare each debit with the route cost; require requested = settled cell,
+   total cost equal to the quote, no residual order, extra debit or stale
+   credit. Check battle and executor AP from binding, LIFE/EP, alive and
+   the saved mirror at each mutation and settlement. The r1 samples
+   18 → 17 → 16 are a cross-check, not the cost oracle. Timeout, replacement
+   or another dispatch fails; never retry just because nothing is pending.
+3. **Prove the refused cast did not interrupt play.** Pair ordinary hero
+   movement/attack and NPC busy attempts with quiet runs omitting only
+   Cast. Include the idle `Demo cast dark_control_last refused: unaffordable`
+   branch after the first success. Capture [the applicable reason](replay/skirmish_ui.py#L419-L432)
+   and state at callback entry and return before nested updates. Read live
+   action slots on each side. Require the same [NPC turn, token and run](replay/skirmish_ui.py#L994-L1015)
+   to survive refusal and finish normally once, not cancellation or just
+   `None`. Trace hero completion too. Compare owner, round, events, pending
+   work, choice, LIFE/EP/AP, alive, mirror, positions and both RNG streams
+   through settlement and the next legal action. Account for ordinary ticks;
+   no debit, effect, choice loss, RNG advance or turn change from refusal.
+4. **Restore after real displacement.** Toggle off after moving and casting.
+   Before re-entry compare every [snapshot field](replay/skirmish_ui.py#L19-L63)
+   with the independent pre-ON values: full saved cast, cast index, prior
+   battle, all movement fields including route and camera, float position,
+   occupancy, control cell, combat binding and all combat fields. Also check
+   the backing and displayed selector rows and selection present on this
+   route; record absence explicitly. Require no stale walk, attack or NPC
+   work after refresh. Re-enter, verify restored pools separately and check
+   one fresh cast against the projection from those inputs, not its own delta.
 
 ## Verification and limits
 
-Use the [withdrawn viewer harness](tests/test_skirmish_viewer_path.py#L9108-L9146)
-at 1280×720 and 1440×1040. Observe dispatch and mutation before any nested
-refresh, allow synchronous completion and capture the settled result. Do not
-retry a delivered input to obtain a pending sample. Keep separate traces by
-run, size and branch under `runs/`. Retain actual inputs, failures, skips and
-callback errors. A fixture, model-only check or older save does not replace
-consumer acceptance. Fix demonstrated product or harness faults at their
-source in this outcome. Show red/green evidence for fixes and run focused
-viewer, cast, skirmish UI and Training movement checks as affected.
+Keep failures, skips, callback errors and actual observations. For any
+demonstrated product or harness defect, retain a failing consumer case,
+fix the cause and show it green at both sizes with focused viewer, cast,
+skirmish UI and Training movement checks as affected. A fixture or model
+test cannot replace the registered controls and their settled results.
 
 No seeding, forced turns, invented targets, changes to spell rules, costs
 or RNG. The deterministic projection is not a native draw, general spellbook
@@ -66,13 +85,16 @@ and unrelated changes. No game data, PNGs, dumps or saves in commits.
 
 ## Accounting
 
-Baseline and review baseline **2743**, **N=6**, first possible start **2744**.
-Review after six starts (2749, before 2750) or early on acceptance, material
-invalidation, necessary protected change or repeated equivalent failures
-without a useful alternative. Ten unique starts maximum including failed and
-interrupted work. These checkpoints are dependencies, not separate starts or
-a quota. Repair local problems and pivot within scope. Stop immediately for
-safety, STOP or pause. Default verifies the transition, aligns STATE, activates
-and completes C600 reporting before continuation. Under valid continuation
-gates record `begin` before substantive work; retain evidence, clean up,
-update STATE/NEXT, finish and commit locally.
+Cycle baseline **2743**. Preserve all three starts and reports **2744–2746**
+(completed; none failed, interrupted or unfinished). Review baseline **2746**,
+**N=6** of seven remaining under ten. First possible start **2747**; review
+after **2752**, before **2753**, or early on acceptance, material invalidation,
+necessary protected change or repeated equivalent failures without a useful
+alternative. Count failed and interrupted starts. These are dependencies,
+not a quota. Repair local problems and pivot within scope. Stop immediately
+for safety, STOP or pause.
+
+Default verifies the revision, aligns STATE/NEXT and applies `revise`.
+No cycle close, REPORTS reset, activation or reporter. Only after valid
+continuation gates, record `begin` before substantive work; retain evidence,
+clean up, update STATE/NEXT, finish and commit locally.

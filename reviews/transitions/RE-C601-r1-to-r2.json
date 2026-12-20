@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C601",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2743,
+  "review_baseline": 2746,
+  "review_budget": 6,
+  "next_iteration": 2747,
+  "review_by_iteration": 2753,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2752,
+  "preserved_iterations": [
+    2744,
+    2745,
+    2746
+  ],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2744": "completed",
+    "2745": "completed",
+    "2746": "completed"
+  },
+  "review_path": "reviews/review-RE-C601-r1.md",
+  "review_sha256": "bf1c555d96131c5ff47aac9170c3418b1acab7b9a35a53d4ed72fb5c2d63f880",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "pre_revision_path": "reviews/transitions/RE-C601-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "fbc355e1d99a828446fb99bf7ab88dc0f381aec6f0e7e7b7dce4bd361bd5570b",
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C601-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "next_cycle": "RE-C601",
+  "disposition_path": "reviews/archive/RE-C601/revision-r1-to-r2.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C601/task-plan-r1.md",
+      "sha256": "28cf12d9d04708170d9a9b00dea8c249cc72ed1adac3487fbb5f32367ae61d94"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C601/iteration-reports-r1-to-r2.md",
+      "sha256": "d77f792ddc752cb7a647f6fe2dd42f919a0c1f46328e80d5c81644a7d6361c3d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C601/revision-r1-to-r2.json",
+      "sha256": "fbfbecdcae18cc5632abf35a28f0c1eb7ff0d63ebae7ed3af5cc46e94579763a"
+    }
+  ],
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_alignment": "- Current NEXT: RE-C601 r2/G4 revise_approach, baseline 2743, review baseline 2746, N=6. Preserve 2744–2746. LIFE/EP/AP 80/50/38 → 60/37/18, movement and refusal samples supported; not exact settlement, uninterrupted turns or full restore. After verified revision, revise and continuation gates, begin 2747 before work. At both sizes prove one reachable ground order through per-step settlement, matched refusal and normal action completion, full pre-ON restoration after displacement and a fresh cast. Review after 2752 or early per plan. Offline PORT_ONLY, hidden Tk only; C8 parked, no night extension, game, DXWnd, visible windows, desktop input/capture, legacy access or push.",
+  "next_plan_sha256": "9b3eb5588a8244f9f5ce93a979db857cffd2d0ff28f07443a673cc59e040a0c1",
+  "global_plan_sha256": "e322726d06e909d806f7746821fce0a6063a8120e61297aeb2799d3a19e41e15",
+  "user_actions_sha256": "47cdc072fa2615461f4cf38e965d7d5e8979b94fe3b38ab220263bdde4bdd02e",
+  "reports_sha256": "f7e5c9d7f986df5f355f1ede502f43155f8aa60a78593c388f3830c83a0063ca",
+  "disposition_sha256": "fbfbecdcae18cc5632abf35a28f0c1eb7ff0d63ebae7ed3af5cc46e94579763a"
+}

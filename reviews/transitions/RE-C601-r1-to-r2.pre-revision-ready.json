@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C601",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2743,
+  "review_baseline": 2746,
+  "review_budget": 6,
+  "next_iteration": 2747,
+  "review_by_iteration": 2753,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2752,
+  "preserved_iterations": [
+    2744,
+    2745,
+    2746
+  ],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2744": "completed",
+    "2745": "completed",
+    "2746": "completed"
+  },
+  "review_path": "reviews/review-RE-C601-r1.md",
+  "review_sha256": "bf1c555d96131c5ff47aac9170c3418b1acab7b9a35a53d4ed72fb5c2d63f880",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "night_window_expired": true,
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "28cf12d9d04708170d9a9b00dea8c249cc72ed1adac3487fbb5f32367ae61d94",
+    "AUTONOMOUS_RE_REPORTS.md": "d77f792ddc752cb7a647f6fe2dd42f919a0c1f46328e80d5c81644a7d6361c3d",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "6beeac31f63192296faf54be362c191fcd8276001dd06969a08bc18ac8c2a036",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "47cdc072fa2615461f4cf38e965d7d5e8979b94fe3b38ab220263bdde4bdd02e",
+    "reviews/review-RE-C601-r1.md": "bf1c555d96131c5ff47aac9170c3418b1acab7b9a35a53d4ed72fb5c2d63f880",
+    "reviews/workflow-status.json": "e8ff47b5d16627cdac18a64f94f7ed18017edbc3a46bebd02d68dfe8b7e2a7df"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C601/task-plan-r1.md",
+    "reports": "reviews/archive/RE-C601/iteration-reports-r1-to-r2.md"
+  },
+  "helper_decision": "review_pending",
+  "review_trigger": "RE-C601 r1 interval review early on acceptance after Iterations 2744-2746: self-cast debit/effect/mirror + settled move on the AP left (2744); busy cast refused with nothing changed, Training restores, re-entered cast fresh (2745); unaffordable cast refused without consuming the spellbook choice, matched quiet run equal through the next move (2746, with a product fix).",
+  "pending_review": {
+    "status": "pending",
+    "cycle_id": "RE-C601",
+    "reason": "RE-C601 r1 interval review early on acceptance after Iterations 2744-2746: self-cast debit/effect/mirror + settled move on the AP left (2744); busy cast refused with nothing changed, Training restores, re-entered cast fresh (2745); unaffordable cast refused without consuming the spellbook choice, matched quiet run equal through the next move (2746, with a product fix).",
+    "agent_id": null
+  },
+  "prior_activation": {
+    "id": "RE-C600-to-RE-C601",
+    "receipt": "reviews/transitions/RE-C600.json"
+  },
+  "prior_transition": {
+    "id": "RE-C600-to-RE-C601",
+    "receipt": "reviews/transitions/RE-C600.json"
+  },
+  "global_plan_preimage": "# Autonomous RE global plan — 2026-12-20 · Iteration 2743\n\n**RE-C600 closed partial at ten starts.** [Final review](reviews/review-RE-C600.md).\nIn RL_5 Training, a refusal during a shot preserves its result and the\nplayer sees when AP-zero handover is pending. The NPC announcement still\nerases the result and pools, and refusals still promise a return even on\na potentially lethal turn. Movement after the second living return is\nverified, not one order, pre-tick capture or post-move equality.\n\n## Current strategy\n\n**RE-C601 r1/G4 — [cast a known self-spell and move on the balance](AUTONOMOUS_RE_TASK_PLAN.md).**\nBaseline and review baseline 2743, N=6. Establish what the RL_5 save and\nthe withdrawn viewer actually admit. Follow one Cast through the displayed\nresult, live LIFE/EP/AP, movement budget and saved mirror to a settled move.\nCompare busy and unaffordable refusals with quiet runs, restore on Training\noff and verify fresh re-entry. Keep fixes and consumer checks together.\n\nThis is a deterministic PORT_ONLY projection, not a native spellbook or\nrandom draw. Leave last-AP killing shots unclaimed and C8 parked without\na sourced draw. Review and reporting gates apply.\n\n[One session](runs/night-autonomy-20261220/session.json), 2026-12-20\n00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,\ndesktop input/capture, legacy access or push. No game data, PNGs, dumps\nor saves in commits. The [18 December queue](docs/NIGHT_QUEUE_2026-12-18.md)\nended under R10 with zero game sessions. Its [unmet wear dependencies](reviews/archive/RE-C597/task-plan-r1.md)\nremain parked, not prerequisites for this consumer.\n\n## System and blocker ledger — all milestones PARTIAL\n\n| ID | Supported scope | Remaining boundary |\n| --- | --- | --- |\n| G1 Dialogue and effects | Bounded Kotar and Commander closes, re-entry and reward conservation in the port | General authored effects, owner and Journal continuity across play |\n| G2 Start, movement and interaction | Calculated Journey speaker selection, moving refusal, approach, Kotar dialogue and travel to the priest | Uninterrupted walk and earned state across choices, integrated fresh start, occupancy and native comparison |\n| G3 Inventory, equipment and trade | Journey ownership/detail, bounded transactions, RL_5 read-only saved records and candidate wear directories | Saved detail continuity, equip/use/transfer and persistence; worn set → active wear profile unproved |\n| G4 Travel, combat, quests and ending | Finite travel and quest handoffs, stepped RL_5 Training handover, shot refusal feedback and pending note, bounded calculations and separate native observations | Cast-to-move budget, feedback through NPC response, connected progression and ending; RL_24/P55/Diary and C593 retaliation route parked |\n| G5 Save and load | Finite PORT_ONLY checkpoints, held refusal/retry and fresh readers for specific states | General world, actor, owner, script, quest and date restoration without loss or duplicate effects |\n| G6 Presentation and fidelity | Resource-backed movement frames, resolved participant bodies and diagnostic markers; bounded UI and audio | Wear draw order, anchor and save changes in the final frame; participant ordering, occlusion and native comparison |\n\n## Whole-project completion criteria\n\n`project_complete:false`. Deliver a reproducibly runnable build from packaged\nfresh start to ending. Movement, input, interaction, dialogue, inventory,\nequipment, travel, combat, loot, trade, quests and save/load must work together.\nVerify camera, rendering, UI and sound on those routes. Require a proven native\ncontract, port and observing regressions with reproducible comparisons, protected\ninputs and owned cleanup. Distinguish calculated behavior, captured/admitted\ncases, PORT_ONLY behavior and unknowns. A viewer, parser or fixture alone is not\na finished slice.\n\nSTATE owns facts and the sole NEXT; `AUTONOMOUS_RE_TASK_PLAN.md` owns cycle\nscope. See `AUTONOMOUS_RE_LOOP.md` and the cycle workflow for gates. Consult\n[history](docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md) selectively. The detailed\npre-compaction ledger, limits and corrections remain verbatim in\n[the C594 archive](reviews/archive/RE-C594/global-plan.md).\n"
+}
