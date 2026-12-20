@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C599",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2723,
+  "review_baseline": 2726,
+  "review_budget": 3,
+  "next_iteration": 2727,
+  "review_by_iteration": 2729,
+  "preserved_iterations": [
+    2724,
+    2725,
+    2726
+  ],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [
+    2724
+  ],
+  "late_recorded_starts": [
+    2725
+  ],
+  "outcomes": {
+    "2724": "research-only",
+    "2725": "completed",
+    "2726": "completed"
+  },
+  "review_path": "reviews/review-RE-C599-r2.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "pre_revision_path": "reviews/transitions/RE-C599-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "32188496ed31651293ec82ea3c1c4a347df0c90ed7364697f3e17698e4692154",
+  "status": "superseded",
+  "superseded_review_baseline": 2723,
+  "superseded_review_budget": 3,
+  "iteration_range": [
+    2724,
+    2726
+  ],
+  "cycle_started_iteration_ids": [
+    2724,
+    2725,
+    2726
+  ],
+  "final_interval_iteration_ids": [
+    2724,
+    2725,
+    2726
+  ],
+  "remaining_ceiling_starts": 7,
+  "canonical_reports": [
+    {
+      "iteration": 2724,
+      "iteration_id": "Iteration2724",
+      "cycle_id": "RE-C599",
+      "outcome": "research-only",
+      "body_sha256": "e2bf7d29cf5d50702393555e5d4cbed84960476642cc0cf58a50834e6b42fc65"
+    },
+    {
+      "iteration": 2725,
+      "iteration_id": "Iteration2725",
+      "cycle_id": "RE-C599",
+      "outcome": "completed",
+      "body_sha256": "8abd85eeacfc762bcdea8ab24c3a771a973e3d9cf01661e474491516a9c36c50"
+    },
+    {
+      "iteration": 2726,
+      "iteration_id": "Iteration2726",
+      "cycle_id": "RE-C599",
+      "outcome": "completed",
+      "body_sha256": "263fe8b45614ac9e79299e8390c56c43842ef61ecec930b99a566f3472b908fd"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C599/task-plan-r1.md",
+      "sha256": "cce7c2109899be089ad20b3cc9d99c0bffda302134d631f398eed011afe627e0"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C599/iteration-reports-r1-to-r2.md",
+      "sha256": "c32e3a8e67f53693bc4e9fb7fd6a871fc9859d1b9c3ecd5fa465e1cc52ab4d74"
+    }
+  },
+  "outcome": "Kotar icon selects and Go opens the page. Combo travel reaches the priest; earned-state conservation, map-only choices and safe refusal during motion remain unproved. Same outcome, no cycle close."
+}

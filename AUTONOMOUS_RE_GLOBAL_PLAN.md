@@ -1,4 +1,4 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2723
+# Autonomous RE global plan — 2026-12-20 · Iteration 2726
 
 **RE-C598 closed partial at ten starts.** [Final review](reviews/review-RE-C598-r7.md).
 The RL_5 HUD opens a read-only saved inventory outside Training. Click a
@@ -9,12 +9,13 @@ through replacement and combat remain unverified. This is not live gear.
 
 ## Current strategy
 
-**RE-C599 r1/G2 — [Choose a speaker before walking](AUTONOMOUS_RE_TASK_PLAN.md).**
-Baseline and review baseline 2723, N=3, review by 2726. In the calculated
-L1_3 Journey, right-click an actor to identify and select it without moving,
-then use Go to talk. Carry Kotar's earned progress through the explicit
-L1_2 exit and select the priest on the new map. Keep left-click approach
-and exit selection intact. No transfer from RL_5 or native input claim.
+**RE-C599 r2/G2 — [Choose a speaker before walking](AUTONOMOUS_RE_TASK_PLAN.md).**
+Baseline 2723, review baseline 2726, N=3, review by 2729.
+[Interval review](reviews/review-RE-C599-r2.md): Kotar's map icon selects;
+Go, replies, combo travel and priest dialogue work in withdrawn Tk. Protect
+the active walk from a second selection. Use the exit and priest markers
+and verify the earned owner, script, quest and Diary state through arrival
+and close. Keep direct left-click. No RL_5 transfer or native input claim.
 
 Prioritize connected actions in one production session. Verify actual
 widget content, model effects and recovery together, not separate starts
@@ -33,7 +34,7 @@ remain parked, not prerequisites for this consumer.
 | ID | Supported scope | Remaining boundary |
 | --- | --- | --- |
 | G1 Dialogue and effects | Bounded Kotar and Commander closes, re-entry and reward conservation in the port | General authored effects, owner and Journal continuity across play |
-| G2 Start, movement and interaction | Calculated Journey actor approach, dialogue and exit selection; native observations separate | Map speaker selection before motion, integrated fresh start, occupancy and native comparison |
+| G2 Start, movement and interaction | Calculated Journey Kotar icon selection, approach, dialogue and explicit travel; native observations separate | Safe selection during motion, progress across map choices, integrated fresh start, occupancy and native comparison |
 | G3 Inventory, equipment and trade | Journey ownership/detail, bounded transactions, RL_5 read-only saved records and candidate wear directories | Saved detail continuity, equip/use/transfer and persistence; worn set → active wear profile unproved |
 | G4 Travel, combat, quests and ending | Finite travel and quest handoffs, bounded combat calculations and retained native observations | Connected playable progression and ending; RL_24/P55/Diary and C593 retaliation route parked |
 | G5 Save and load | Finite PORT_ONLY checkpoints, held refusal/retry and fresh readers for specific states | General world, actor, owner, script, quest and date restoration without loss or duplicate effects |

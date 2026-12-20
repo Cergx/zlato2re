@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C599",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2723,
+  "review_baseline": 2726,
+  "review_budget": 3,
+  "next_iteration": 2727,
+  "review_by_iteration": 2729,
+  "preserved_iterations": [
+    2724,
+    2725,
+    2726
+  ],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [
+    2724
+  ],
+  "late_recorded_starts": [
+    2725
+  ],
+  "outcomes": {
+    "2724": "research-only",
+    "2725": "completed",
+    "2726": "completed"
+  },
+  "review_path": "reviews/review-RE-C599-r2.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "cce7c2109899be089ad20b3cc9d99c0bffda302134d631f398eed011afe627e0",
+    "AUTONOMOUS_RE_REPORTS.md": "c32e3a8e67f53693bc4e9fb7fd6a871fc9859d1b9c3ecd5fa465e1cc52ab4d74",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "276a7e7140707280af5a808ccbb0d26cd2556f4be413fa7d1f7980ec40eef3e5",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "a2867693b74705fe4496682fbdd70ebda2bd31c7157c38a07cdccf13e09cf01f"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C599/task-plan-r1.md",
+    "reports": "reviews/archive/RE-C599/iteration-reports-r1-to-r2.md"
+  },
+  "helper_decision": "review_pending",
+  "review_trigger": "Interval budget spent: three starts (2724-2726) in RE-C599 r1 - the Journey actor-marker selection now works in the withdrawn production panel (ablation red/green) and the earned result was carried to L1_2 and the priest page in one hidden Journey. The night continues to 09:24:17Z - decide extend/revise/close. Accounting preserved.",
+  "prior_activation": {
+    "id": "RE-C598-to-RE-C599",
+    "receipt": "reviews/transitions/RE-C598.json"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C599",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2723,
+  "review_baseline": 2726,
+  "review_budget": 3,
+  "next_iteration": 2727,
+  "review_by_iteration": 2729,
+  "preserved_iterations": [
+    2724,
+    2725,
+    2726
+  ],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [
+    2724
+  ],
+  "late_recorded_starts": [
+    2725
+  ],
+  "outcomes": {
+    "2724": "research-only",
+    "2725": "completed",
+    "2726": "completed"
+  },
+  "review_path": "reviews/review-RE-C599-r2.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "pre_revision_path": "reviews/transitions/RE-C599-r1-to-r2.pre-revision-ready.json",
+  "pre_revision_sha256": "32188496ed31651293ec82ea3c1c4a347df0c90ed7364697f3e17698e4692154",
+  "kind": "in_cycle_plan_revision",
+  "status": "ready",
+  "transition_id": "RE-C599-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "next_cycle": "RE-C599",
+  "disposition_path": "reviews/archive/RE-C599/revision-r1-to-r2.json",
+  "next_plan_sha256": "71c41b1a288274ef13baa5eae921d1d8c82544860963d786c5d2b19e6b6919b9",
+  "reports_sha256": "3e31415e1d4bfd4f8284cd2781126bf691d8020dbe39be3c1067f5d691467937",
+  "global_plan_sha256": "153134e0eb62e0585cf8eb02f2a751c9285b7955dbe0f4b0b9fcb5add3352be6",
+  "user_actions_sha256": "a2867693b74705fe4496682fbdd70ebda2bd31c7157c38a07cdccf13e09cf01f",
+  "review_sha256": "86b72486490d02dc49d422b7e8a754098def91ec8e4e177e03d707c294ea80ae",
+  "disposition_sha256": "77847fec0f245cecfeb8f14e1a130b90d7acc7e14ba921b8128ab9e61886ed4e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C599/task-plan-r1.md",
+      "sha256": "cce7c2109899be089ad20b3cc9d99c0bffda302134d631f398eed011afe627e0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C599/iteration-reports-r1-to-r2.md",
+      "sha256": "c32e3a8e67f53693bc4e9fb7fd6a871fc9859d1b9c3ecd5fa465e1cc52ab4d74"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C599/revision-r1-to-r2.json",
+      "sha256": "77847fec0f245cecfeb8f14e1a130b90d7acc7e14ba921b8128ab9e61886ed4e"
+    }
+  ],
+  "reporter_inputs_path": null,
+  "closed_cycle_reporter_inputs": null,
+  "recommended_state_alignment": "- Current NEXT: RE-C599 r2/G2, offline PORT_ONLY calculated Journey (reviews/review-RE-C599-r2.md). Baseline 2723, review baseline 2726, three starts retained, N=3, review by 2729. After verified revision and live gates begin 2727 before work: protect the active priest walk from another actor selection; verify Kotar rewards through map exit selection, explicit Take to L1_2 and priest caption Go/close in one withdrawn panel. Read runs/night-autonomy-20261220/session.json each continuation; fixed 2026-12-20 00:24:17Z-09:24:17Z including closeout, never extend. No game, DXWnd, visible windows, desktop input/capture, legacy access or push."
+}

@@ -1,77 +1,86 @@
-<!-- re-plan {"cycle_id":"RE-C599","revision":1,"status":"active","type":"offline PORT_ONLY calculated Journey interaction and travel","global_milestone":"G2","baseline_iteration":2723,"review_baseline":2723,"N":3,"latest_review":"reviews/review-RE-C598-r7.md","cycle_hard_max":10,"next_iteration":2724,"review_by_iteration":2726,"operator_loop_command_required":true,"night_window_hours":9,"started_utc":"2026-12-20T00:24:17Z","deadline_utc":"2026-12-20T09:24:17Z","session_path":"runs/night-autonomy-20261220/session.json","authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
-# RE-C599 r1/G2 — Choose a speaker on the map before walking
+<!-- re-plan {"cycle_id":"RE-C599","revision":2,"status":"active","type":"offline PORT_ONLY calculated Journey interaction and travel","global_milestone":"G2","baseline_iteration":2723,"review_baseline":2726,"N":3,"latest_review":"reviews/review-RE-C599-r2.md","cycle_hard_max":10,"next_iteration":2727,"review_by_iteration":2729,"operator_loop_command_required":true,"night_window_hours":9,"started_utc":"2026-12-20T00:24:17Z","deadline_utc":"2026-12-20T09:24:17Z","session_path":"runs/night-autonomy-20261220/session.json","authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
+# RE-C599 r2/G2 — Choose a speaker on the map before walking
 
-[Latest review](reviews/review-RE-C598-r7.md) · [Strategy](AUTONOMOUS_RE_GLOBAL_PLAN.md)
+[Interval review](reviews/review-RE-C599-r2.md) · [Strategy](AUTONOMOUS_RE_GLOBAL_PLAN.md) · [r1](reviews/archive/RE-C599/task-plan-r1.md)
 
-A player should be able to check whom a marker represents before moving.
-In `--play l1_3` → **Open calculated journey (PORT_ONLY shared session)**,
-right-click a speaker, read the selection and use **Go to selected actor**
-when ready. Carry this through conversation, an explicit exit and another
-conversation in the same Journey. Left-click still approaches directly.
-This is not native input parity, a new travel edge or an RL_5 save import.
+**extend_budget.** Finish the same calculated Journey interaction in
+`--play l1_3` → **Open calculated journey (PORT_ONLY shared session)**.
+A player can inspect a speaker before committing to Go, keep control of an
+active walk and carry Kotar's reward to the next conversation. The Kotar
+icon and a combo-based route work. Do not substitute those observations for
+map selection, refusal safety or earned-state continuity.
 
-## Dependent work and acceptance
+## Dependent work and consumer acceptance
 
-1. **Ship map selection with a consumer check.** `replay/input_play.py`:
-   `prepare_journey_panel` draws actors from `session.speaker_rows()`;
-   `journey_marker_select` currently rejects non-exits. Reuse its image
-   offsets, `journey_map_marker_hit` icon/label priority and existing exit
-   action. For a unique actor hit while stopped on a walking map, validate
-   person ID **and** position against one current speaker-row read. Use
-   that same set with `set_actor_choice` and `refresh_actor_selector`.
-   Show the name and position, keep the full identity in the readonly
-   selector and explain right-click versus Go in the map hint. No change
-   to exit choice. Verify a real Kotar hit, repeat and explicit Go to the
-   offered page. Observe the actual combo index/value and backing choice,
-   not a success string alone. Selection alone must not plan, move, open,
-   change progress, schedule work or call Take.
-2. **Use the earned result on a different map.** In one fresh panel select
-   `L1_3.P1_Kotar`, Go, observe page 16546 and use offered replies 13649,
-   15021, 13699. Check the close, one 1019 bracelet, Kotar_povtor and
-   Diary root 482. Right-click the `tg_exit_L1_2.scr` marker, verify its
-   selector and unchanged location, then **Take selected exit**. Require
-   L1_2 with no stale Kotar choice. Select `L0.P741_priest1` on that map,
-   Go, observe arrival and page 5224, choose offered 568 and verify close.
-   Compare earned owner records, committed values, quest requests and Diary
-   at arrival and after the priest. No seeding, direct session actions,
-   teleport substitute for Go or claim that Take walked. Use actual current
-   offers; diagnose a changed source rather than forcing an expected page.
-3. **Keep the choice safe.** Include a unique caption hit as well as an
-   icon, a different prior selection, ambiguous overlap, open page, moving
-   actor route and stale or unreadable speaker rows. Refuse without fallback
-   movement or replacing either selector, the installed frame or session;
-   do not cancel the original motion. For a one-shot `speaker_rows` read
-   fault prove consumption, restore the exact reader and retry the same
-   click. Go must revalidate before acting. Show a direct left-click actor
-   approach still works and right-click exit still selects without travel.
-   Keep nonwalking and other Viewer modes separate.
+1. **Keep the chosen destination during motion.** In the withdrawn
+   `tests/test_journey_actor_marker.py` launcher observe the actual session,
+   panel and scheduled motion. While walking to the priest, right-click a
+   different, otherwise selectable actor. Exercise the current behavior
+   before fixing any defect in `replay/input_play.py:journey_marker_select`.
+   Require a refusal, unchanged choices and original motion/token/timer at
+   the click, then actual progress and arrival at the original page. Do not
+   alter left-click retargeting. Make the persistent map hint explain actor
+   selection vs Go, direct left-click and exit selection vs Take. Verify
+   its widget text. Reconcile C327's obsolete priest-caption refusal and
+   artifact with the actual new behavior, preserving its other controls.
+2. **Join the map actions and reward in one fresh panel.** Use current
+   `journey_markers`, image offsets and exposed pixels. From a different
+   choice right-click the `L1_3.P1_Kotar` icon and repeat. Match the exact
+   backing ID/position, name, readonly combo index and full displayed row
+   against the current speaker source. One `speaker_rows()` read validates
+   ID **and** position and supplies refresh. Keep the exit choice. Selection
+   alone must not plan, move, schedule, open, Take or change progress.
+   Go must revalidate. Require page 16546, offered keys 13649, 15021, 13699
+   by their live button indices, intermediate 12711/15151 and closed view.
+   Check one bracelet 1019, `Kotar_povtor=1` and Diary root 482. Freeze the
+   owner records, committed overrides, ordered quest requests, calculated
+   Diary and rows from the installed session; require the fields to exist.
+
+   Right-click `tg_exit_L1_2.scr` on the map. Join the live exit row,
+   backing choice and displayed selection; no travel or motion until
+   **Take selected exit**. Require L1_2 (3714,463), no stale Kotar choice.
+   Right-click a unique `L0.P741_priest1` caption outside all icons,
+   verify the new selection, then Go. Observe steps, arrival, page 5224,
+   offered 568 and close. Compare the frozen earned fields at L1_2 arrival
+   and after the priest, not walker equality. Take is not a walk. No seeding,
+   direct session actions, forced pages or teleport substitute for Go.
+3. **Prove safe recovery through the same controls.** Cover open page,
+   ambiguous overlap (icons outrank captions), stale ID/position, unreadable
+   rows and a stale choice at Go. Establish a valid different choice first.
+   Require the intended refusal, no fallback movement and preservation of
+   both selectors, backing choices, installed frame, page, session and
+   progress. For a one-shot `speaker_rows` fault observe the consumed call,
+   restore the exact reader and retry the same click successfully. Prove a
+   direct left-click actor approach still works. Keep nonwalking and other
+   Viewer modes separate. Label injected controls separately from real hits.
 
 ## Verification and recommendations
 
-Use `tests/test_tk_journey_panel.py` actor markers and C310 as **route
-references**, not permission to run desktop probes. Reuse the withdrawn
-Tk approach in `tests/test_skirmish_viewer_path.py` with the production
-Journey launcher, real current image, registered Tcl gestures, widget
-commands and scheduled callbacks. Withdraw root and all children before
-any update; prevent mapping, raising, focus, audio and dialogs. No idle
-bypass or visible harness. Check unmapped windows and callback errors.
-Retain input identities, geometry, event order, selected rows, pages,
+Use `tests/test_tk_journey_panel.py` actor markers, C310 and C327 as source
+references only. Reuse the production launcher, registered Tcl gestures,
+widget commands, actual offers and scheduled callbacks. A passive observer
+may retain the real session; no replacement model. Withdraw root and all
+children before any update; prevent mapping, raising, focus, audio and
+dialogs. Assert unmapped windows and no callback errors. No desktop probe or
+idle bypass. Retain source identities, geometry, event order, selected rows,
 progress and refusal/retry observations under `runs/`. Use targeted offline
-checks only. Report what actually ran; hidden Tk is not screen verification.
-Combine implementation and the joined proof; no separate starts for setup,
-extra sizes or a battery. No wear, ownership, schema or planner expansion.
+checks; distinguish skips and hidden Tk from screen verification. Combine
+fixes with observing regressions. No separate starts for setup, field counts,
+extra sizes or a battery. No native parity, new travel edge, RL_5 transfer,
+wear, ownership, schema or planner expansion.
 
 ## Budget and stops
 
-Baseline and review baseline **2723**, **N=3**, review by **2726**, hard
-maximum ten unique starts including failures and interruptions. Not a quota.
-After verified transition, STATE alignment, activation, C598 reporting and
-live gates, begin 2724 before substantive work. Verify, retain evidence,
-clean up, update STATE/NEXT, finish and commit locally per milestone. Fix
-local harness issues and pivot within scope. Review at N or early only on
-acceptance, material invalidation, required protected change or repeated
-equivalent failures with no useful alternative. Respect STOP, pause,
-ownership, pending workflow gates and immediate safety stops.
+Cycle baseline **2723**, review baseline **2726**, **N=3**, review by
+**2729**. Retain 2724 research-only and 2725–26 completed (2725 recorded
+late). Three of ten unique starts used; failures and interruptions count.
+Not a quota. After verified revision, STATE alignment and live gates record
+`begin` for 2727 **before** substantive work. Verify, retain evidence, clean
+up, update STATE/NEXT, finish and commit locally per milestone. Repair local
+harness issues or pivot within scope. Review at N or early only on acceptance,
+material invalidation, required protected change or repeated equivalent
+failures without a useful alternative. Respect STOP, pause, ownership,
+pending workflow gates and immediate safety stops.
 
 Read [session.json](runs/night-autonomy-20261220/session.json) every
 continuation. Fixed **2026-12-20 00:24:17Z–09:24:17Z** includes reporting
