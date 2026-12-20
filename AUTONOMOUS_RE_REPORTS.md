@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C597","revision":3,"baseline_iteration":2704,"review_baseline":2709,"N":5} -->
+<!-- re-reports {"cycle_id":"RE-C597","revision":4,"baseline_iteration":2704,"review_baseline":2711,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -138,4 +138,53 @@ test_skirmish_viewer_path 65 OK. Evidence:
 evidence/rl5-shot-presented-once-20261220.json.
 
 PORT_ONLY. Five starts of the interval are done - the mandatory review is next.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2710, "iteration_id": "Iteration2710", "cycle_id": "RE-C597", "started_utc": "2026-12-20T01:46:53.371028+00:00"} -->
+
+<!-- re-report {"iteration": 2710, "iteration_id": "Iteration2710", "cycle_id": "RE-C597", "outcome": "completed", "body_sha256": "4b3642f3a74be144c63f43e892739f1ddb2b8fdb37368e229f984b272b8e210a"} -->
+# Iteration 2710 - RE-C597 r3: busy shot parity, handback readout, restart
+
+Intended: an interfered last-AP shot must equal the undisturbed one, and the
+executed result, acting side and next legal action must stay readable through
+the handback.
+
+Result: a unit regression interleaves Attack, End turn, ground orders and
+walk ticks during the shot presentation and the NPC run - every attempt
+leaves the full state unchanged and the final model plus the turn journal
+equal the undisturbed run. The hidden Tk acceptance (both sizes, button and
+LMB) additionally verifies that the final status names the hero turn and AP,
+every hit line names Ilon as the acting side, the details report ends with
+'control returned', the attack is admitted, the visible-body hover offers the
+next shot, and an OFF/ON restart accepts a new order. No product defect found;
+no product code changed.
+
+Verification: test_training_walk 93 OK, test_skirmish_viewer_path 65 OK.
+Evidence: evidence/rl5-busy-shot-parity-and-restart-20261220.json.
+
+PORT_ONLY. Next: scope whether an RL_5 inventory/equipment surface is
+reachable offline (the l1_3-only HUD gate).
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2711, "iteration_id": "Iteration2711", "cycle_id": "RE-C597", "started_utc": "2026-12-20T02:01:13.128091+00:00"} -->
+
+<!-- re-report {"iteration": 2711, "iteration_id": "Iteration2711", "cycle_id": "RE-C597", "outcome": "research-only", "body_sha256": "59653f53da05a6ed3eb7d4689fd8dc1edf95c93249f598c677fa0d5935c01f02"} -->
+# Iteration 2711 - RE-C597 r3: the RL_5 inventory surface is a boundary
+
+Intended: scope whether the inventory/equipment surface is reachable in the
+RL_5 viewer offline.
+
+Result (research-only): a hidden RL_5 probe with the viewer's test hooks shows
+inventory_hud_rect and journal_hud_rect None, current_person_owner None and the
+inventory HUD action refused for both scene names with the control available -
+the owner is missing, not only the scene gate. The gpanel bottom band is drawn
+in RL_5 anyway, so object 1 is visible art without a bound hit. The owner is
+bound only in the dialogue (l1_3/Kotar) branch. No product change.
+
+Verification: the probe under runs/night-autonomy-20261220/2711-scope/ and the
+source condition; evidence/rl5-inventory-surface-boundary-20261220.json.
+No native rule claimed; this is PORT_ONLY surface state.
+
+Next: decide the owner binding and the HUD rect for RL_5 in a later review
+boundary, or continue with another observed gap.
 <!-- /re-report -->

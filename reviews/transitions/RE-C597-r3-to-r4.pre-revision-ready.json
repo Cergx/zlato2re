@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C597",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 2704,
+  "review_baseline": 2711,
+  "review_budget": 3,
+  "next_iteration": 2712,
+  "review_by_iteration": 2714,
+  "preserved_iterations": [
+    2705,
+    2706,
+    2707,
+    2708,
+    2709,
+    2710,
+    2711
+  ],
+  "counted_iterations": 7,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "2705": "completed",
+    "2706": "completed",
+    "2707": "completed",
+    "2708": "completed",
+    "2709": "completed",
+    "2710": "completed",
+    "2711": "research-only"
+  },
+  "review_path": "reviews/review-RE-C597-r4.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "started_utc": "2026-12-20T00:24:17Z",
+  "deadline_utc": "2026-12-20T09:24:17Z",
+  "session_path": "runs/night-autonomy-20261220/session.json",
+  "kind": "in_cycle_plan_revision_preimage",
+  "status": "pre_revision_ready",
+  "pre_revision_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "5286d14479a21f7fc131f55e89d785f027d9179bcbae93a3c70ea2d86578d22c",
+    "AUTONOMOUS_RE_REPORTS.md": "396bae0501e4e9ed8fd219636add5da03d4b59aa7ac4f5e75851b3a7440f6b87",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "2a8e06794ee4f42ff7080062c28dac6bab6ca6b2a193356a52b1473a074f2214",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "2d2ad4b154f93f6ffcfd2a2ea8dfe46edb978afb7437c27bb596d3479de9b402"
+  },
+  "archive_paths": {
+    "task_plan": "reviews/archive/RE-C597/task-plan-r3.md",
+    "reports": "reviews/archive/RE-C597/iteration-reports-r3-to-r4.md"
+  },
+  "helper_decision": "review_pending",
+  "review_trigger": "Achieved outcome: RE-C597 r3's combat-continuity target is accepted (2705-2711: last-AP shot stepped, session-bound presentation, presented once, busy parity, handback readout, restart; the RL_5 inventory scoped as a boundary needing an owner binding and a HUD hit). The night continues to 09:24:17Z; a new bounded target is needed (candidate: RL_5 inventory/equipment continuity). Accounting preserved.",
+  "prior_activation": {
+    "id": "RE-C597-r2-to-r3",
+    "receipt": "reviews/transitions/RE-C597-r2-to-r3.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
+  }
+}
