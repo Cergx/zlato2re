@@ -1,3 +1,36 @@
+# 2026-12-20 — RE-C604 completed at two starts; RE-C605 combined effect aggregation
+
+G4, offline PORT_ONLY, baseline 2761. [r1](../reviews/review-RE-C604-r1.md)
+2762, [r2](../reviews/review-RE-C604-r2.md) 2763.
+[Final review](../reviews/review-RE-C604-r2.md) ·
+[Reports](../reviews/archive/RE-C604/iteration-reports-r2.md) ·
+[Closure](../reviews/archive/RE-C604/closure.json).
+Two completed reports; no late, failed, interrupted or unfinished start.
+
+2762: the applied cast effect became the native five-dword status record
+(status_append, cap 50) with provenance, aged by the round clock
+(tick_timed_durations, one elapsed minute per round), repacked live
+0x200->0x100 and removed at elapsed 2 on the ported model with the real
+record; the Training snapshot restores it. The r1 review corrected the
+boundary: the port does own a status-record stat reader (hero_card;
+id 19 = resist_chopping).
+
+2763: RED first - the live record was invisible to the consumer's reader.
+effect_rows.active_totals now runs hero_card.effect_totals over empty worn
+rows and the records, computed at append and after each round tick, exposed
+as demo_cast_effect_totals and carried by the Training snapshot. Both sizes:
+{19: 16} alive, still {19: 16} after the repack, {} at elapsed 2 with the real
+record. The retreat cells were refused, so the live round-3 removal stays a
+boundary. Product code changed in both starts. Every comparison is
+deterministic hidden-Tk PORT_ONLY sharing resolve_entry_cast; no native draw
+or turn.
+
+RE-C605 r1/G4, baseline and review baseline 2763, N=6: aggregate the real
+worn rows and the live status records in ONE native hero_card.effect_totals
+call, keep the partial values as provenance, and check replace/relative
+semantics with synthetic rows while the additive 0x450 case stays live. C8
+stays parked. Offline only.
+
 # 2026-12-20 — RE-C603 completed at one start; RE-C604 cast effect duration
 
 G4, offline PORT_ONLY, baseline 2760. [r1](../reviews/review-RE-C603-r1.md) 2761.

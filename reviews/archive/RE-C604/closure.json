@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C604",
+  "closed_cycle": "RE-C604",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_completed",
+  "status": "completed",
+  "global_milestone": "G4",
+  "baseline_iteration": 2761,
+  "review_baseline": 2762,
+  "reviewed_range": [
+    2762,
+    2763
+  ],
+  "iteration_range": [
+    2762,
+    2763
+  ],
+  "revision_ranges": {
+    "1": [
+      2762,
+      2762
+    ],
+    "2": [
+      2763,
+      2763
+    ]
+  },
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "completed_iterations": [
+    2762,
+    2763
+  ],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "Offline PORT_ONLY RL_5 Training cast effect: the applied cast effect is the native five-dword status record stored through effect_rows.status_append (cap 50) with a parallel provenance table, aged by the battle round clock through tick_timed_durations at the port's one elapsed minute per combat round, and now joined to the ported hero-card stat reader: effect_rows.active_totals(records) = hero_card.effect_totals over empty worn rows and the status records, computed at append and after every round tick, exposed as demo_cast_effect_totals, captured/restored by the Training snapshot and cleared by a save load, discard or snapshot-less end. Both sizes: elem_brick_wall gives {19: 16} (resist_chopping +16, flags 0x450 additive), still {19: 16} after the live round-2 repack 0x200->0x100 with provenance, and {} when the real record is removed at elapsed 2 on the ported model. Limits: PORT_ONLY hidden-Tk value sampling sharing resolve_entry_cast (no native draw or turn); the demo record is not a save record and the worn rows are empty by plan; the live round-3 removal is unobserved (the retreat cells were refused and the second response is lethal); the per-record tick wrapper does not exercise the native multi-record index dance; the elapsed convention is the port's, not native wall-clock timing.",
+  "accepted": [
+    "2762: the cast effect enters the native record model as a five-dword status record through status_append with provenance, is aged by the round clock through tick_timed_durations, is repacked live 0x200->0x100 with the whole field3 and provenance kept, is removed at elapsed 2 on the ported model with the real record, and is restored by the Training snapshot; the ported stat reader (hero_card.effect_totals -> modifier_value; id 19 = resist_chopping) consumes such rows, but the RL_5 consumer did not join them.",
+    "2763: RED first - the live record was invisible to the consumer's stat reader (None). After the join, at 1280x720 and 1440x1040, the named bonus is {19: 16} alive, still {19: 16} after the repack, and {} at expiry with the real record; the record's idspec and flags are matched against the entry's independent declaration; a busy attempt keeps the record and selection while the NPC turn completes; Training off restores and on starts clean."
+  ],
+  "remaining": [
+    "All results are deterministic hidden-Tk value comparisons of the PORT_ONLY projection, which shares resolve_entry_cast with the product: no native draw or native turn.",
+    "The active total is computed over empty worn rows; the worn-only and status-only totals are separate fields, so a combined native aggregation over real worn rows (replace/relative semantics) is not exercised.",
+    "The live round-3 removal is unobserved: the retreat cells were refused at this stage and the second NPC response is lethal; the reversion is proven on the ported reader with the real record at elapsed 2. The elapsed convention is the port's.",
+    "The per-record tick wrapper does not exercise the native multi-record index dance in the consumer.",
+    "One admitted save fixture; value-level sampling, no pixel capture.",
+    "G4 remains PARTIAL: connected progression and ending, and native comparison remain open. C8 stays parked."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C604-r1.md",
+    "reviews/review-RE-C604-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C604-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C604-r2.md",
+  "review_sha256": "13004d4a83a5886f97e4cf1199b749d338663ef56888ede253b855d7fcba1e41",
+  "task_plan_path": "reviews/archive/RE-C604/task-plan-r2.md",
+  "task_plan_sha256": "48e499208e6ab03a79c0923c1a951b47a5764c311f2f36348294527687145e49",
+  "reports_path": "reviews/archive/RE-C604/iteration-reports-r2.md",
+  "reports_sha256": "2f495d65b53364a3d395bcf90e4049932a00719c521cdb5a3f2a7b46789f495b",
+  "reporter_required": true,
+  "reporting_note": "RE-C604 only. Product code changed in 2762 (record model and round-clock aging) and 2763 (active_totals join, consumer exposure, snapshot lifecycle). The live expiry and the combined worn+status aggregation remain unproven.",
+  "next_cycle": "RE-C605"
+}
