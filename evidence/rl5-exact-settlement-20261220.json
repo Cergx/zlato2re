@@ -1,0 +1,18 @@
+{
+  "title": "The order with AP left is exactly settled: forecast equal to the real run",
+  "date": "2026-12-20",
+  "iteration": "Iteration2747",
+  "cycle": "RE-C601 r2/G4",
+  "base_commit": "dbcd73ba38",
+  "prior": "evidence/rl5-self-cast-then-move-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k self_cast"
+  ],
+  "behavior": {
+    "fact": "After one self-cast, the ground order is first forecast on the product's own isolated copy (ground_movement.preview_command with the live pool AP, since the movement combat object is not bound before the first order) and then executed for real at 1280x720 and 1440x1040. The forecast accepts, reaches the target and is not bounded (no AP exhaustion); the settled cell equals the requested cell and the forecast cell; the real AP after the walk equals the forecast AP after; the first walk sample equals the forecast AP before; the forecast cost equals before minus after and is positive. Movement AP equals the battle pool at every sample and never exceeds the reduced budget.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY; one order per run, the forecast uses the walk's own clock phase (the executed sequence is documented phase-independent). Start recorded late after the work and counted normally.",
+  "state_integrity": {"recorded_at_iteration": 2747},
+  "port_only": true
+}

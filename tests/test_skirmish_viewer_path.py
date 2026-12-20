@@ -9298,7 +9298,21 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                 in move['ap_samples']))
             self.assertLessEqual(max(left for left, _pool
                                      in move['ap_samples']), after['ap'])
-            self.assertLessEqual(move['ap_after'], after['ap'])
+            # exact settlement: the product's own forecast, then the real run
+            forecast = move['forecast']
+            self.assertTrue(forecast['accepted'])
+            self.assertTrue(forecast['target_reached'])
+            self.assertFalse(forecast['bounded'])
+            self.assertEqual(tuple(forecast['target']),
+                             tuple(move['requested']))
+            self.assertEqual(tuple(move['settled']),
+                             tuple(move['requested']))
+            self.assertEqual(tuple(move['settled']), tuple(forecast['cell']))
+            self.assertEqual(move['ap_after'], forecast['ap_after'])
+            self.assertEqual(move['ap_samples'][0][0], forecast['ap_before'])
+            self.assertEqual(forecast['cost'],
+                             forecast['ap_before'] - forecast['ap_after'])
+            self.assertGreater(forecast['cost'], 0)
 
     def test_training_cast_refusal_and_restore(self):
         """A cast during the NPC turn is refused and changes nothing; leaving
@@ -9587,18 +9601,26 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         'mirror': list(inputs[0]),
                         'alive': st['alive']['hero'],
                         'label': str(ui.label.cget('text'))}
-        # a nearby ground order with the AP left
+        # a nearby ground order with the AP left, forecast on the
+        # product's own isolated copy before the real click
         start = tuple(mv.current_cell)
         ap_samples = []
         accepted = False
+        forecast = requested = None
         for delta in ((2, 0), (-2, 0), (0, 2), (0, -2)):
             cell = (start[0] + delta[0], start[1] + delta[1])
             view = widget_map_view(root, ctx['captured'][-1], ground)
             x, y = (round(v) for v in view.world_to_widget(
                 (cell[0] * 12 + 6, cell[1] * 9 + 4)))
+            guess = mv.preview_command(cell, mv.tick_clock or 0,
+                                       ap=st['pools']['hero'][1])
+            if not guess['accepted']:
+                continue
             ctx['click'](ground, x, y)
             if ui.state.get('walk_command') is not None:
                 accepted = True
+                forecast = guess
+                requested = cell
                 break
         if accepted:
             stop = time.monotonic() + 60
@@ -9611,10 +9633,17 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 if ui.state.get('walk_command') is None:
                     break
                 time.sleep(0.002)
-        run['move'] = {'accepted': accepted, 'start': list(start),
-                       'settled': list(mv.current_cell),
-                       'ap_samples': ap_samples,
-                       'ap_after': mv.combat.ap if mv.combat else None}
+        run['move'] = {
+            'accepted': accepted, 'start': list(start),
+            'requested': None if requested is None else list(requested),
+            'settled': list(mv.current_cell),
+            'ap_samples': ap_samples,
+            'ap_after': mv.combat.ap if mv.combat else None,
+            'forecast': None if forecast is None else {
+                key: forecast[key] for key in
+                ('target', 'accepted', 'route', 'cell', 'target_reached',
+                 'ap_before', 'ap_after', 'cost', 'stopped', 'ticks',
+                 'bounded')}}
 
     def _feedback_drive(self, ctx, run, busy=True, route='button'):
         import time

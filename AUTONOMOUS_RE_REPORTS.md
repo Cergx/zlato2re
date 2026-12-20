@@ -35,3 +35,13 @@
 - Measured at both sizes: one successful dark_boiling_blood cast (pools [37,18], LIFE 60), then dark_control_last refused as unaffordable with pools, LIFE, mirror, cast index (1) and RNG unchanged; a matched quiet run with the same one cast and no refused attempt is equal before the next move and settles identically (final pools [37,17], moved true, equal RNG).
 - test_skirmish_viewer_path -k unaffordable 1 OK. evidence/rl5-unaffordable-cast-keeps-choice-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2747, "iteration_id": "Iteration2747", "cycle_id": "RE-C601", "started_utc": "2026-12-20T13:19:41.990609+00:00"} -->
+
+<!-- re-report {"iteration": 2747, "iteration_id": "Iteration2747", "cycle_id": "RE-C601", "outcome": "completed", "body_sha256": "06e962ccab96973608139cc3aa840fce7bbfae6e13b4f44c21d709d68d54ade3"} -->
+## Iteration2747 (RE-C601 r2/G4): exact settlement of the order with the AP left
+
+- Start recorded LATE after the work (counted normally, no new number).
+- The self-cast drive now forecasts the ground order on the product's own isolated copy (preview_command with the live pool AP) BEFORE the real click, then executes it: the forecast accepts, reaches the target and is not bounded; the settled cell equals both the requested cell and the forecast cell; the real AP after equals the forecast AP after, the first walk sample equals the forecast AP before, and the forecast cost equals before minus after and is positive. Movement AP equals the battle pool at every sample and never exceeds the reduced budget.
+- tests/test_skirmish_viewer_path.py -k self_cast 1 OK (7 s). evidence/rl5-self-cast-then-move-20261220.json (extended).
+<!-- /re-report -->
