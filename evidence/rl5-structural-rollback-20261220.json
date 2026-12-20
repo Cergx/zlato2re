@@ -1,0 +1,18 @@
+{
+  "title": "Training off structurally rolls back movement, occupancy and combat",
+  "date": "2026-12-20",
+  "iteration": "Iteration2751",
+  "cycle": "RE-C601 r3/G4",
+  "base_commit": "b662fe06d5",
+  "prior": "evidence/rl5-uninterrupted-continuation-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k cast_refusal"
+  ],
+  "behavior": {
+    "fact": "After Training off (read immediately after the toggle, before the next update) every field of the product's own movement snapshot is equal to its recorded value except the clock phase `_last_tick`; the controlled float, the route-world occupancy, the control cell, the combat object identity and every combat field (ap, max_ap, accumulator, turn_active, reach, stopped) are equal. `_last_tick` never rewinds below the snapshot and advances again with the next update: the restore writes it and the running viewer's own tick advances it, so its exact restored value is not separable from outside. At 1280x720 and 1440x1040.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY; the clock phase is bounded, not proven exactly restored (recorded values: snapshot, after the toggle, after one update). The cast refusal path is the one exercised.",
+  "state_integrity": {"recorded_at_iteration": 2751},
+  "port_only": true
+}

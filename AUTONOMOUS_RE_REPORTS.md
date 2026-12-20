@@ -75,3 +75,13 @@
 - tests/test_skirmish_viewer_path.py -k cast_refusal 1 OK (23 s). evidence/rl5-uninterrupted-continuation-20261220.json.
 - Limit: the process-local turn id is excluded from the cross-run comparison; the next legal action is a cast.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2751, "iteration_id": "Iteration2751", "cycle_id": "RE-C601", "started_utc": "2026-12-20T14:57:08.855877+00:00"} -->
+
+<!-- re-report {"iteration": 2751, "iteration_id": "Iteration2751", "cycle_id": "RE-C601", "outcome": "completed", "body_sha256": "b0e196ec198ac826c799d122a9bb213f4a8c4e3c823505bbe07bb8fcce465f17"} -->
+## Iteration2751 (RE-C601 r3/G4): structural rollback at Training off
+
+- Read immediately after the toggle and before the next update, at 1280x720 and 1440x1040: every movement snapshot field equals its recorded value except `_last_tick`; the controlled float, route-world occupancy, control cell, combat object identity and every combat field (ap, max_ap, accumulator, turn_active, reach, stopped) are equal.
+- `_last_tick` is the mover's processed clock phase: it never rewinds below the snapshot (recorded values snapshot/after toggle/after update) and advances again with the next update, so its exact restored value is not separable from outside - bounded, not claimed exact.
+- tests/test_skirmish_viewer_path.py -k cast_refusal 1 OK (23 s). evidence/rl5-structural-rollback-20261220.json.
+<!-- /re-report -->

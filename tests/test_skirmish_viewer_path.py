@@ -9334,6 +9334,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         out = os.path.join(ROOT, 'runs', 're-c600-2734')
         os.makedirs(out, exist_ok=True)
         for width, height in ((1280, 720), (1440, 1040)):
+            where = (width, height)
             runs = {}
             for attempt in (True, False):
                 run = {'size': [width, height], 'attempt': attempt}
@@ -9394,6 +9395,21 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                              post['snapshot_values']['control_cell'])
             self.assertTrue(post['skirmish_after_is_snapshot'])
             self.assertTrue(post['combat_after_is_snapshot'])
+            # structural rollback: every movement field, the float, the
+            # occupancy, the control cell and every combat field
+            self.assertEqual(post['restored']['movement_diff'], [], where)
+            # the clock phase is restored then advanced by the running
+            # viewer's own tick: it never rewinds below the snapshot
+            clock = post['restored']['clock']
+            self.assertGreaterEqual(clock['after_off'], clock['snapshot'],
+                                    where)
+            self.assertGreaterEqual(clock['after_update'], clock['after_off'],
+                                    where)
+            self.assertTrue(post['restored']['float_equal'], where)
+            self.assertTrue(post['restored']['occupancy_equal'], where)
+            self.assertTrue(post['restored']['control_cell_equal'], where)
+            self.assertTrue(post['restored']['combat_identity'], where)
+            self.assertEqual(post['restored']['combat_diff'], [], where)
             # a re-entered cast is fresh: one debit from the restored pools
             fresh = run['fresh']
             self.assertTrue(fresh['cast'])
@@ -9609,7 +9625,33 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         mirror_before_off = (list(ui.state['saved_cast'][0])
                              if ui.state.get('saved_cast') else None)
         training.invoke()
+        # read the restored fields before any further tick can advance them
+        restored = None if snapshot is None else {
+            'movement_diff': [
+                name for name in snapshot.get('movement') or {}
+                if name != '_last_tick'
+                and getattr(mv, name, None) != snapshot['movement'][name]],
+            # _last_tick is the mover's processed clock phase: the restore
+            # writes it, then the running viewer's next tick advances it
+            'clock': {'snapshot': (snapshot.get('movement') or {})
+                      .get('_last_tick'),
+                      'after_off': getattr(mv, '_last_tick', None),
+                      'after_update': None},
+            'float_equal': (tuple(mv.controlled.float_world)
+                            == tuple(snapshot.get('float_world') or ())),
+            'occupancy_equal': (dict(mv.route_world.occupancy)
+                                == snapshot.get('occupancy')),
+            'control_cell_equal': (
+                getattr(mv.route_world, 'control_cell', None)
+                == snapshot.get('control_cell')),
+            'combat_identity': mv.combat is snapshot.get('combat'),
+            'combat_diff': ([] if snapshot.get('combat') is None else [
+                name for name in snapshot.get('combat_fields') or {}
+                if getattr(mv.combat, name, None)
+                != snapshot['combat_fields'][name]])}
         root.update()
+        if restored is not None:
+            restored['clock']['after_update'] = getattr(mv, '_last_tick', None)
         sk_after = ui.state.get('skirmish')
         run['post'] = {
             'training': bool(ui.state.get('skirmish_training')),
@@ -9628,6 +9670,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             'combat_after_is_snapshot': (
                 mv.combat is snapshot.get('combat')
                 if snapshot is not None else None),
+            'restored': restored,
             'skirmish_after': None if sk_after is None else {
                 'round': sk_after['round'],
                 'current': sk_after.get('current'),
