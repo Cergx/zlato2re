@@ -1,0 +1,19 @@
+{
+  "title": "The saved owner-item view reports the hero sheet the save would load and excludes gated records",
+  "date": "2026-12-20",
+  "iteration": "Iteration2777",
+  "cycle": "RE-C611 r1/G3",
+  "base_commit": "754a94ff1f",
+  "prior": "evidence/rl5-worn-effect-detail-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k saved_sheet",
+    "python tests/test_hero_card.py"
+  ],
+  "behavior": {
+    "fact": "read_save_state now also carries the loaded hero sheet from ONE hero_card(world) read: level, maximum LIFE/ENERGY/AP, AC, capacity, immunities, named worn bonuses, effect totals, and the dropped references recomputed with the same _gated_worn_mods helper from the parsed core stats and level; saved_worn_mods keeps raw container order so the existing transfer/swap ordinals are unchanged. The saved owner-item view excludes gated records from the worn totals (a selected gated record would read 'not worn at load: constitution gate' instead of rows) and adds one compact sheet summary. At 1280x720 and 1440x1040 on a working copy under runs/: the sheet summary equals an independent hero_card(world) call field by field (LIFE/ENERGY/AP/AC/capacity, every immunity, every named bonus), the worn totals equal the gated aggregation, the admitted fixture drops nothing (recorded), and the working copy's sha256 is unchanged. The synthetic gate unit check with a low constitution drops the clothing references 297 and 381 from the kept set while the normal stats keep every record.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes for the summary; the gate exclusion is proven at the helper level."
+  },
+  "limits": "PORT_ONLY value-level hidden Tk; one admitted save fixture; the gate exclusion is not observable on the admitted save; the sheet is the port's derived formulas, not a native observation; no native reload comparison.",
+  "state_integrity": {"recorded_at_iteration": 2777},
+  "port_only": true
+}

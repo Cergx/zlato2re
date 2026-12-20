@@ -191,6 +191,29 @@ class CardTests(unittest.TestCase):
             modifier_value(0.0, [(19, -5, 0x100, 0, 0),
                                  (19, 9, 0x100, 0, 0)], 19), 9.0)
 
+    def test_load_time_con_gate_drops_clothing(self):
+        # A clothing record is worn at load only when the displayed
+        # constitution reaches its requirement; the same shared helper the
+        # saved view uses for the gated worn set.
+        from replay.hero_card import _gated_worn_mods
+        from replay.hero_core import parse_hero_core
+        from replay.save_reader import load_hero_worn_mods
+        buf = (resolve_host_path('authoritative_zlato2')
+               / 'Saves' / 'slot1.sav').read_bytes()
+        world = load_world(buf)[1]
+        worn = load_hero_worn_mods(world)
+        stats = parse_hero_core(world)['stats']
+        kept, dropped = _gated_worn_mods(worn, stats, 20)
+        self.assertEqual(dropped, set())
+        self.assertEqual(kept, worn)
+        low = (stats[0], -1000) + tuple(stats[2:])
+        kept_low, dropped_low = _gated_worn_mods(worn, low, 20)
+        self.assertTrue(dropped_low)
+        self.assertFalse(dropped_low & {mod[1] for mod in kept_low})
+        self.assertEqual(
+            len(kept_low),
+            len([mod for mod in worn if mod[1] not in dropped_low]))
+
     def test_crit_native_formula(self):
         # FUN_1201e384: gate skill24==0 -> 0; slot1/slot2/slot3 inputs
         # (luck 11, skill24 5) -> 4 (slot1 with e51 percent +3 also 4);

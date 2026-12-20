@@ -9630,6 +9630,111 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                             data['detail_first'])
                     self.assertIn('mods: none', data['detail_empty'])
 
+    def test_saved_sheet_summary_in_the_owner_view(self):
+        """The view reports the sheet the save would load from one card read.
+
+        At 1280x720 and 1440x1040 on a working copy under runs/: the sheet
+        summary equals an independent hero_card call field by field, the
+        worn totals equal the gated aggregation, the admitted save drops no
+        record (recorded), and the working copy's sha256 is unchanged.
+        """
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from replay.input_play import read_save_state
+        from replay.save_reader import load_world
+        from hero_card import _BONUS_FIELDS, effect_totals, hero_card
+        parsed = read_save_state(RL5_SAVE)
+        original = RL5_SAVE.read_bytes()
+        card = hero_card(load_world(original)[1])
+        sheet = parsed['saved_hero_sheet']
+        # the fixture's worn set passes the load-time gate: nothing dropped
+        self.assertEqual(sheet['dropped'], [])
+        self.assertEqual(sheet['life_max'],
+                         card['derived_stats']['life_max'])
+        self.assertEqual(sheet['armor_class'],
+                         card['derived_stats']['armor_class'])
+        self.assertEqual(sheet['totals'], card['effect_totals'])
+        self.assertEqual(sheet['bonuses'], card['worn_bonuses'])
+        clock = parsed['saved_effect_clock']
+        expected_totals = effect_totals(
+            parsed['saved_worn_mods'], phase=clock[0], hour=clock[1],
+            minute=clock[2])
+        for width, height in ((1280, 720), (1440, 1040)):
+            with self.subTest(size=(width, height)):
+                with tempfile.TemporaryDirectory(
+                        dir=str(ROOT / 'runs')) as tmp:
+                    working = Path(tmp) / 'working-slot1.sav'
+                    working.write_bytes(original)
+                    data = {}
+
+                    def driver(ctx, data=data):
+                        import tkinter
+                        from unittest import mock
+                        root = ctx['root']
+                        button = next(
+                            w for w in ctx['widgets'](root)
+                            if isinstance(w, tkinter.Button)
+                            and str(w.cget('text')).startswith(
+                                'Show saved owner-item records'))
+                        created = []
+                        real = tkinter.Toplevel
+
+                        class HiddenToplevel(real):
+                            def __init__(self, *a, **k):
+                                super().__init__(*a, **k)
+                                created.append(self)
+                                self.withdraw()
+
+                            def deiconify(self):
+                                return None
+
+                            def lift(self):
+                                return None
+
+                            def focus_force(self, *a, **k):
+                                return None
+                        with mock.patch.object(tkinter, 'Toplevel',
+                                               HiddenToplevel):
+                            button.invoke()
+                            root.update()
+                            labels = []
+                            stack = list(created[0].winfo_children())
+                            while stack:
+                                w = stack.pop()
+                                stack.extend(w.winfo_children())
+                                if isinstance(w, tkinter.Label):
+                                    labels.append(str(w.cget('text')))
+                            data['labels'] = labels
+                            if created[0].winfo_exists():
+                                created[0].destroy()
+
+                    self._hidden_run(width, height, driver, save=working)
+                    self.assertEqual(
+                        hashlib.sha256(working.read_bytes()).hexdigest(),
+                        hashlib.sha256(original).hexdigest())
+                    summary = next(label for label in data['labels']
+                                   if label.startswith('loaded hero sheet'))
+                    totals = next(label for label in data['labels']
+                                  if label.startswith('worn effect totals'))
+                    derived = card['derived_stats']
+                    for needle in ('LIFE %s' % derived['life_max'],
+                                   'ENERGY %s' % derived['energy_max'],
+                                   'AP %s' % derived['action_points_max'],
+                                   'AC %s' % derived['armor_class'],
+                                   'capacity %s' % derived['capacity_max']):
+                        self.assertIn(needle, summary)
+                    for key, value in derived['immunities'].items():
+                        self.assertIn('%s %s' % (key, value), summary)
+                    for key, value in card['worn_bonuses'].items():
+                        self.assertIn('%s %s' % (key, value), summary)
+                    for effect, amount in expected_totals.items():
+                        name = (_BONUS_FIELDS.get(effect)
+                                or ('effect 0x%02x' % effect))
+                        self.assertIn('%d %s %d' % (effect, name, amount),
+                                      totals)
+                    self.assertNotIn('gated records excluded', totals)
+
     def test_last_ap_shot_through_the_hidden_viewer(self):
         """The last-AP shot hands over to the drawn NPC turn.
 

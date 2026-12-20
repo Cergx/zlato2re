@@ -934,8 +934,25 @@ def read_save_state(path):
                   if s['tech'] in _entries]
         cast = (load_hero_root_pools(world), _card['effective_stats'][4],
                 _card['skills'][17], _card['skills'], _techs)
+        from hero_card import _gated_worn_mods
+        from hero_core import parse_hero_core
+        _kept, _dropped = _gated_worn_mods(
+            worn_mods, parse_hero_core(world)['stats'], _card['level'])
+        _derived = _card['derived_stats']
+        sheet = {
+            'level': _card['level'],
+            'life_max': _derived['life_max'],
+            'energy_max': _derived['energy_max'],
+            'action_points_max': _derived['action_points_max'],
+            'armor_class': _derived['armor_class'],
+            'capacity_max': _derived['capacity_max'],
+            'immunities': dict(_derived['immunities']),
+            'bonuses': dict(_card['worn_bonuses']),
+            'totals': dict(_card['effect_totals']),
+            'dropped': sorted(_dropped)}
     except Exception:
         cast = None
+        sheet = None
     return {'saved_cast': cast, 'saved_wallet': wallet,
             'saved_worn': worn, 'saved_hero_root_state': root_state,
             'saved_hero_position': root_position,
@@ -946,6 +963,8 @@ def read_save_state(path):
             'saved_worn_mods': worn_mods,
             # the save clock the hero card uses for its row gate
             'saved_effect_clock': effect_clock,
+            # the sheet the save would load (one hero_card read)
+            'saved_hero_sheet': sheet,
             'saved_save_path': str(path),
             'saved_save_sha256': hashlib.sha256(data).hexdigest()}
 
@@ -3420,12 +3439,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         from hero_card import (_BONUS_FIELDS, _effective_rows,
                                _template_rows, effect_totals)
         worn_mods = state.get('saved_worn_mods') or ()
+        hero_sheet = state.get('saved_hero_sheet') or {}
+        dropped_refs = set(hero_sheet.get('dropped') or ())
+        # the loaded worn set: a record returned to the backpack by the
+        # load-time con gate contributes nothing
+        gated_mods = tuple(mod for mod in worn_mods
+                           if mod[1] not in dropped_refs)
         effect_clock = state.get('saved_effect_clock') or (0.0, 0, 0)
         # ONE native aggregation for the worn set; the same clock inputs the
         # Training UI passes (worn-only rows are not clock-gated, verified
         # by the test comparing both calls on this fixture)
         worn_effect_totals = effect_totals(
-            worn_mods, phase=effect_clock[0], hour=effect_clock[1],
+            gated_mods, phase=effect_clock[0], hour=effect_clock[1],
             minute=effect_clock[2])
 
         def effect_label(effect):
@@ -3615,11 +3640,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               pair=pair)
                 mods = ''
                 if section == 'worn' and ordinal < len(worn_mods):
-                    rows = list(_effective_rows([worn_mods[ordinal]],
-                                                _template_rows))
-                    mods = ' | mods: %s' % ('; '.join(
-                        '%d %s %+d' % (effect, effect_label(effect), amount)
-                        for effect, amount in rows) or 'none')
+                    if item.item_reference in dropped_refs:
+                        mods = ' | not worn at load: constitution gate'
+                    else:
+                        rows = list(_effective_rows([worn_mods[ordinal]],
+                                                    _template_rows))
+                        mods = ' | mods: %s' % ('; '.join(
+                            '%d %s %+d' % (effect, effect_label(effect),
+                                           amount)
+                            for effect, amount in rows) or 'none')
                 paired = ''
                 if pair is not None:
                     _kind, left, right = _PAIRED_CELLS[pair]
@@ -3727,12 +3756,32 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 fill='x', padx=8, pady=(0, 4))
         tkinter.Label(
             window,
-            text=('worn effect totals (one native aggregation): %s'
+            text=('worn effect totals (one native aggregation): %s%s'
                   % ('; '.join(
                       '%d %s %d' % (effect, effect_label(effect), amount)
                       for effect, amount
                       in sorted(worn_effect_totals.items()))
-                     or 'none')),
+                     or 'none',
+                     (' | gated records excluded: %d'
+                      % len(dropped_refs)) if dropped_refs else '')),
+            anchor='w', justify='left', wraplength=760).pack(
+                fill='x', padx=8, pady=(0, 4))
+        tkinter.Label(
+            window,
+            text=('loaded hero sheet (one card read): '
+                  'LIFE %s ENERGY %s AP %s AC %s capacity %s | '
+                  'immunities %s | bonuses %s'
+                  % (hero_sheet.get('life_max'),
+                     hero_sheet.get('energy_max'),
+                     hero_sheet.get('action_points_max'),
+                     hero_sheet.get('armor_class'),
+                     hero_sheet.get('capacity_max'),
+                     ' '.join('%s %s' % (key, value) for key, value in
+                              sorted((hero_sheet.get('immunities')
+                                      or {}).items())),
+                     ' '.join('%s %s' % (key, value) for key, value in
+                              sorted((hero_sheet.get('bonuses')
+                                      or {}).items())))),
             anchor='w', justify='left', wraplength=760).pack(
                 fill='x', padx=8, pady=(0, 4))
         tkinter.Button(
