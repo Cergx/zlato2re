@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C613",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2779,
+  "review_baseline": 2780,
+  "review_budget": 3,
+  "next_iteration": 2781,
+  "review_by_iteration": 2783,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2782,
+  "preserved_iterations": [2780],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2780": "completed"
+  },
+  "review_path": "reviews/review-RE-C613-r1.md",
+  "review_sha256": "fbc75a2112e04fb5bb5fe5f5492f5561124e4a639209e2a94ca17b06fe1a04ab",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2779,
+  "superseded_review_budget": 6,
+  "iteration_range": [2780, 2780],
+  "cycle_started_iteration_ids": [2780],
+  "final_interval_iteration_ids": [2780],
+  "remaining_ceiling_starts": 9,
+  "canonical_reports": [
+    {
+      "iteration": 2780,
+      "iteration_id": "Iteration2780",
+      "cycle_id": "RE-C613",
+      "outcome": "completed",
+      "body_sha256": "54599e665457d68d8d6278abfd7d1fd3d7537cbce6355761df05cf6cada06639"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C613/task-plan-r1.md",
+      "sha256": "86e4cf1a80197ef75956d7e25b576fd8e3daa2f6b0e3582444e21bb6c739480d"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C613/iteration-reports-r1.md",
+      "sha256": "74fb8c58a4ea9cc0f53555be936d650b7d8a2a340cd40d514dce9222daa1c0cb"
+    }
+  },
+  "outcome": "r1 qualified: the load path relocates gated clothing to the backpack in memory (worn order, wallet/worn delegate, file never rewritten) and the admitted control is unchanged (10 worn / 124 backpack); crafted frames at sheet dword 7/9 reproduce the native re-saves ([297,381], []) but at dword 8 the port appends [381] while the native re-save appended [297]. The ported rule comes from the ac_con_remeasure frame set, whose displayed-con-12 point keeps 297 and drops 381 - the opposite of the native save at the same displayed con. The three destination frames together fit the swapped requirement words (297 requiring 13, 381 requiring 12), which is a hypothesis, not a measurement. No gate change is justified without a new native measurement.",
+  "budget_reason": "Same cycle and same outcome family, revised method. The r1 native acceptance cannot be completed offline: the dword-8 contradiction between two native experiments needs a new native measurement to resolve. r2 with N=3 does the bounded offline work that can change the record: pin the contradiction as a first-class fixture-backed test (port [381] and native [297] both explicit), compute the port's actual level/worn set/displayed con on the retained dword-8 save against the ac_con_remeasure con-12 inputs, verify retained frame artifacts and hashes, and record either a proved misattribution or the honest bound that retained data cannot discriminate plus the exact measurement that would decide. The gate, template words and relocation stay unchanged; the port's own output is never re-pinned as native. Review baseline 2780, start 2780 preserved, 9 starts remain of the hard maximum 10."
+}

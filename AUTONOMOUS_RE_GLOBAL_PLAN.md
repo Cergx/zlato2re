@@ -1,4 +1,4 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2779
+# Autonomous RE global plan - 2026-12-21 - Iteration 2780
 
 **RE-C612 closed completed at two starts (2778, 2779); RE-C613 targets the load-time wear-gate relocation.**
 [Review r2](reviews/review-RE-C612-r2.md) · [Closure](reviews/archive/RE-C612/closure.json) · [r2 plan](reviews/archive/RE-C612/task-plan-r2.md).
@@ -14,13 +14,16 @@ Tk, one admitted save fixture, no native reload comparison, G3 PARTIAL.
 
 ## Current strategy
 
-**RE-C613 r1/G3 - [the load-time wear gate moves excluded worn records to the backpack](AUTONOMOUS_RE_TASK_PLAN.md).**
-Cycle baseline 2779, review baseline 2779, N=6, first possible start 2780.
-The native returns clothing that fails the load-time constitution gate to the
-backpack: three native re-saves are pinned (constitution 11 -> 297 and 381
-appended in worn order, 8 worn/126 backpack; 12 -> only 297, 9/125; 13 ->
-nothing, 10/124) and the port's reader already parses those saves exactly,
-while the port's load only marks the records and keeps them worn. RE-C612
+**RE-C613 r2/G3 - [the load-time wear contradiction is pinned](AUTONOMOUS_RE_TASK_PLAN.md).**
+Cycle baseline 2779, review baseline 2780, N=3, first possible start 2781.
+The load path now relocates gated clothing to the backpack in memory (worn
+order, wallet/worn delegate, file untouched; admitted control 10/124), and two
+of the three pinned native re-saves match. At constitution 12 the native
+re-save appended 297 while the port appends 381 - the `ac_con_remeasure` frame
+set says the opposite of that save at the same displayed con 12. r2 pins the
+contradiction as a fixture-backed test and bounds the attribution from
+retained data only; the gate is unchanged without a new native measurement.
+RE-C612
 closed completed at two starts: r1 observed the exclusion end to end and r2
 made the acceptance exact (summary both ways, card totals, priority consumer
 62/63, admitted control, no silent fallback). Review and reporting gates

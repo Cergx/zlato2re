@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C613-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C613",
+  "next_cycle": "RE-C613",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2780,
+  "preserved_iterations": [2780],
+  "review_path": "reviews/review-RE-C613-r1.md",
+  "review_sha256": "fbc75a2112e04fb5bb5fe5f5492f5561124e4a639209e2a94ca17b06fe1a04ab",
+  "disposition_path": "reviews/archive/RE-C613/revision-r1-to-r2.json",
+  "disposition_sha256": "3e6752c8f8929d4c0de98f70559724e908cff09b9574e0ed6370577dd6e631a2",
+  "next_plan_sha256": "09506928bee07939a454d4371003bc3091b39d534d4832f6029ce7aec7917d0f",
+  "global_plan_sha256": "98f5056531b8c79f886b81d8294e2bab1158e08329ef4c878d197cafaa3a8239",
+  "user_actions_sha256": "62403d37114c673228d493c1173e7c86e37e1f2e979a0bac3f7ea73589a5f009",
+  "reports_sha256": "06e1e5571eb83a0bc6838df24eb80c1ec5a1ca04b1e4630459b1907f16d421d8",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C613/task-plan-r1.md",
+      "sha256": "86e4cf1a80197ef75956d7e25b576fd8e3daa2f6b0e3582444e21bb6c739480d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C613/iteration-reports-r1.md",
+      "sha256": "74fb8c58a4ea9cc0f53555be936d650b7d8a2a340cd40d514dce9222daa1c0cb"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C613/revision-r1-to-r2.json",
+      "sha256": "3e6752c8f8929d4c0de98f70559724e908cff09b9574e0ed6370577dd6e631a2"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "recommended_state_alignment": "- Iteration: 2780 (unchanged; the review and revision add no RE start).\n- Current NEXT: RE-C613 r2/G3 active (N=3, review baseline 2780; one start 2780 preserved; first possible start 2781; review due after 2782 or earlier on acceptance). r1 was QUALIFIED: the load path relocates gated clothing to the backpack in memory (worn order, wallet/worn delegate, file untouched; admitted control 10/124) and 2 of 3 native re-saves match; at sheet dword 8 the port appends 381 while the native re-save appended 297, and the ac_con_remeasure frames (the ported rule's source) say the opposite of that save at displayed con 12. The three destination frames fit swapped requirement words (297:13, 381:12) - a hypothesis, not a measurement. r2 pins the contradiction as a fixture-backed test (both values explicit at dword 8) and bounds the attribution from retained data only; the gate, template words and relocation stay unchanged without a new native measurement."
+}
