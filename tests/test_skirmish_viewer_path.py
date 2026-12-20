@@ -9772,7 +9772,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertIsNotNone(chosen)
         value, crafted, gated_mods, dropped_refs, world2 = chosen
         card2 = hero_card(world2)
-        clock = read_save_state(RL5_SAVE)['saved_effect_clock']
+        admitted = read_save_state(RL5_SAVE)
+        clock = admitted['saved_effect_clock']
         gated_totals = effect_totals(
             gated_mods, phase=clock[0], hour=clock[1], minute=clock[2])
         raw_totals = effect_totals(
@@ -9892,6 +9893,60 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                      gated_totals)
                     self.assertEqual(parsed2['saved_hero_sheet']['dropped'],
                                      dropped_refs)
+                    # the modified-world summary is exact both ways: every
+                    # card value present, no stale raw value left
+                    raw_card = hero_card(load_world(original)[1])
+                    raw_derived = raw_card['derived_stats']
+                    for field, text_label in (
+                            ('life_max', 'LIFE'),
+                            ('energy_max', 'ENERGY'),
+                            ('action_points_max', 'AP'),
+                            ('armor_class', 'AC'),
+                            ('capacity_max', 'capacity')):
+                        self.assertIn('%s %s'
+                                      % (text_label, derived[field]), summary)
+                        if raw_derived[field] != derived[field]:
+                            self.assertNotIn(
+                                '%s %s' % (text_label, raw_derived[field]),
+                                summary)
+                    for key, amount in derived['immunities'].items():
+                        self.assertIn('%s %s' % (key, amount), summary)
+                    for key, amount in card2['worn_bonuses'].items():
+                        self.assertIn('%s %s' % (key, amount), summary)
+                    # the worn totals line is the card's aggregation
+                    for effect, amount in card2['effect_totals'].items():
+                        name = (_BONUS_FIELDS.get(effect)
+                                or ('effect 0x%02x' % effect))
+                        self.assertIn('%d %s %d' % (effect, name, amount),
+                                      totals)
+                    # the turn-order consumer agrees with an independent
+                    # native_priority over the root block + card totals
+                    from replay.combat_sim import (block_attributes,
+                                                   native_priority)
+                    from replay.input_play import skirmish_priorities
+                    block = parsed2['saved_hero_attrs']
+                    attributes = {
+                        stat: value + card2['effect_totals'].get(stat, 0)
+                        for stat, value in block_attributes(block).items()}
+                    expected_priority = native_priority(
+                        attributes,
+                        modifiers=(card2['effect_totals'].get(24, 0),),
+                        double=block[35] >= 10)
+                    self.assertEqual(
+                        skirmish_priorities(parsed2).get('hero'),
+                        expected_priority)
+                    self.assertEqual(expected_priority, 62)
+                    # the admitted control in the same pass
+                    control = read_save_state(RL5_SAVE)
+                    self.assertEqual(
+                        control['saved_hero_sheet']['dropped'], [])
+                    self.assertEqual(
+                        control['saved_effect_totals'],
+                        effect_totals(admitted['saved_worn_mods'],
+                                      phase=clock[0], hour=clock[1],
+                                      minute=clock[2]))
+                    self.assertEqual(
+                        skirmish_priorities(control).get('hero'), 63)
 
     def test_last_ap_shot_through_the_hidden_viewer(self):
         """The last-AP shot hands over to the drawn NPC turn.

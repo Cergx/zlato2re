@@ -1,0 +1,18 @@
+{
+  "title": "The gated-exclusion acceptance is completed: exact modified-world summary, card totals, priority consumer and admitted control, with no silent fallback",
+  "date": "2026-12-20",
+  "iteration": "Iteration2779",
+  "cycle": "RE-C612 r2/G3",
+  "base_commit": "5d665daf1c",
+  "prior": "evidence/rl5-gated-exclusion-observed-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k saved_gate"
+  ],
+  "behavior": {
+    "fact": "The gated-exclusion acceptance is now exact in both directions on the crafted working copy at 1280x720 and 1440x1040: every hero_card(crafted_world) derived value shown by the sheet summary is asserted present (LIFE 67, ENERGY, AP 30, AC 12, capacity 42, every immunity and named bonus) and every stale raw value that differs is asserted absent; the worn-totals line is asserted against the card's effect_totals; skirmish_priorities(read_save_state(crafted))['hero'] equals an independent block_attributes + native_priority computation over the root block plus the card totals input (observed 62, admitted control 63); the admitted save control is pinned in the same pass (nothing dropped, totals equal the clocked raw aggregation, priority 63). The silent fallback in read_save_state is removed: the priority input is computed once from the gated set with the save clock, and a failure leaves it explicitly None instead of substituting the raw or clockless totals.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes and at the ported priority model."
+  },
+  "limits": "PORT_ONLY value-level hidden Tk; the crafted copy is an artificial sheet, not an admitted game state; one admitted save fixture; no native reload comparison; the fallback failure path is unreachable by construction (recorded).",
+  "state_integrity": {"recorded_at_iteration": 2779},
+  "port_only": true
+}

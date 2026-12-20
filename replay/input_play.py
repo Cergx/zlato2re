@@ -910,11 +910,10 @@ def read_save_state(path):
     root_attrs = load_hero_root_attrs(world)
     children = load_hero_tail(world).children
     worn_mods = load_hero_worn_mods(world)
-    try:
-        from hero_card import effect_totals
-        effect_totals_of_worn = effect_totals(worn_mods)
-    except Exception:
-        effect_totals_of_worn = None
+    # the priority input is computed ONCE from the gated set with the save
+    # clock (below); a failure leaves it None explicitly, never a silent
+    # substitution of the raw or clockless totals
+    effect_totals_of_worn = None
     try:
         from date_epoch import day_night
         from save_reader import load_info_clock
@@ -934,7 +933,7 @@ def read_save_state(path):
                   if s['tech'] in _entries]
         cast = (load_hero_root_pools(world), _card['effective_stats'][4],
                 _card['skills'][17], _card['skills'], _techs)
-        from hero_card import _gated_worn_mods
+        from hero_card import _gated_worn_mods, effect_totals
         from hero_core import parse_hero_core
         _kept, _dropped = _gated_worn_mods(
             worn_mods, parse_hero_core(world)['stats'], _card['level'])
@@ -945,7 +944,7 @@ def read_save_state(path):
                 _kept, phase=effect_clock[0], hour=effect_clock[1],
                 minute=effect_clock[2])
         except Exception:
-            pass
+            effect_totals_of_worn = None
         _derived = _card['derived_stats']
         sheet = {
             'level': _card['level'],
