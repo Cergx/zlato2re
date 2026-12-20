@@ -1,0 +1,18 @@
+{
+  "title": "Final night battery over the touched subsystems",
+  "date": "2026-12-20",
+  "iteration": "Iteration2723",
+  "cycle": "RE-C598 r3/G3",
+  "base_commit": "c85d0e2508",
+  "reproduction": [
+    "python tests/<file>.py for test_ground_movement, test_training_walk, test_skirmish_ui, test_combat_sim, test_viewer_input_consumer, test_journal_hud, test_ui_panel, test_skirmish_viewer_path",
+    "python tools/validate_evidence.py"
+  ],
+  "observations": {
+    "fact": "All eight touched suites pass (65/94/18/136/15 with 6 live-desktop skips/10/25/69 tests) and the evidence validator reports 3788 files with 0 failures. The aggregate tests/run_all.py was not run this night.",
+    "confidence": "PROVEN by the recorded run runs/night-autonomy-20261220/2723-final-battery.log."
+  },
+  "limits": "A green suite is not intended-consumer acceptance by itself; the consumer acceptance is in the per-iteration hidden tests.",
+  "state_integrity": {"recorded_at_iteration": 2723},
+  "port_only": true
+}
