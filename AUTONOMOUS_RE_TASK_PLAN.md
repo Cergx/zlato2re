@@ -1,101 +1,99 @@
-<!-- re-plan {"cycle_id":"RE-C605","revision":1,"status":"active","type":"offline PORT_ONLY RL_5 Training cast effect aggregation","global_milestone":"G4","baseline_iteration":2763,"review_baseline":2763,"N":6,"latest_review":"reviews/review-RE-C604-r2.md","cycle_hard_max":10,"next_iteration":2764,"review_by_iteration":2770,"review_by_exclusive":true,"review_due_after_iteration":2769,"operator_loop_command_required":true,"authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
-# RE-C605 r1/G4 — The worn sheet and the live record aggregate once, natively
+<!-- re-plan {"cycle_id":"RE-C606","revision":1,"status":"active","type":"offline PORT_ONLY RL_5 Training cast effect aggregation","global_milestone":"G4","baseline_iteration":2765,"review_baseline":2765,"N":6,"latest_review":"reviews/review-RE-C605-r2.md","cycle_hard_max":10,"next_iteration":2766,"review_by_iteration":2771,"review_by_exclusive":true,"review_due_after_iteration":2770,"operator_loop_command_required":true,"authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
+# RE-C606 r1/G4 — The combined total applies the same save clock as the hero card
 
-[Prior final review](reviews/review-RE-C604-r2.md) · [Prior closure](reviews/archive/RE-C604/closure.json) · [Prior reports](reviews/archive/RE-C604/iteration-reports-r2.md)
+[Prior review](reviews/review-RE-C605-r2.md) · [r1 plan](reviews/archive/RE-C605/task-plan-r2.md) · [r1 reports](reviews/archive/RE-C605/iteration-reports-r2.md) · [closure](reviews/archive/RE-C605/closure.json)
 
-**RE-C604 closed completed at two starts (2762-2763).** The applied cast effect
-is the native five-dword status record, aged by the battle round clock, joined
-to the ported hero-card reader (`{19: 16}` `resist_chopping`), repacked live and
-reverted at expiry on the model with the real record.
+**RE-C605 closed completed at two starts (2764-2765).** The combined total is
+one native `hero_card.effect_totals` call over the retained worn rows and the
+live records, and the multi-record walk is pinned by hand-computed native
+expectations. The review's one remaining behavior gap is the clock: the
+combined entry point passes no `phase`/`hour`/`minute`, while
+`hero_card.hero_card` passes the save clock.
 
 ## The observable gap
 
-The consumer keeps two separate totals:
-
-- `saved_effect_totals` = `hero_card.effect_totals(worn_mods)` - worn rows only
-  (`replay/input_play.py:913-934`);
-- `demo_cast_effect_totals` = `hero_card.effect_totals([], status_records)` -
-  status rows only (`replay/effect_rows.py:464-472`).
-
-The native card aggregates them in ONE call:
-`effect_totals(worn_mods, status_records=_status)` (`replay/hero_card.py:571`).
-Per `modifier_value` (`FUN_14007fb0`, `replay/effect_rows.py`), `0x40` is
-additive, `0x80` is relative (`amount * 0.01 * base`) and `0x100` is replace
-(later rows keep the max-absolute; any replace discards the additive sum). For
-purely additive rows the two partial sums coincide with the combined call; for a
-replace or relative status row they do not. The split is therefore a recorded
-risk, not an equivalent decomposition. Worn rows are non-empty in the admitted
-save (slot1 has ten worn records); only the status-only call uses empty rows.
+`effect_rows.combined_totals` (and `active_totals`) call `effect_totals` with
+its defaults `phase=0.0, hour=0, minute=0`. `hero_card.hero_card` computes
+`_phase, _hour, _minute` from `load_info_clock(world)` and `day_night` and
+passes them. `modifier_value`'s row gate (`_row_gate`) rejects a `0x02`
+day-only row unless phase is 1.0, a `0x04` night-only row unless phase is 0.0,
+and evaluates a `0x08` hour window against hour/minute. So for a status row
+carrying a gate bit the consumer's combined total can disagree with the hero
+card: a day-only row is always dropped, a night-only row always kept, and an
+hour-window row is judged at hour 0.
 
 ## Outcome
 
-At 1280x720 and 1440x1040, in the [withdrawn production viewer](tests/test_skirmish_viewer_path.py)
-with `--play rl_5 --training-mode full`, the consumer exposes the combined
-native total for the real worn rows plus the live record, and that value equals
-the single `hero_card.effect_totals(worn_mods, status_records=records)` call -
-not merely the sum of the two partials. Replace and relative semantics are
-pinned with synthetic rows at the model level.
+The combined worn+status total is computed with the SAME clock inputs the hero
+card uses: `combined_totals`/`active_totals` accept `phase`, `hour`, `minute`
+(defaults unchanged), the consumer derives them once from the save clock and
+passes them, and at the model level a gated row is included or excluded
+exactly as `effect_totals` with the same clock decides. At 1280x720 and
+1440x1040 in the [withdrawn production viewer](tests/test_skirmish_viewer_path.py)
+the consumer's combined value equals the direct clocked `effect_totals` call,
+and the clock it used equals the save's `load_info_clock`/`day_night` values.
+Ungated values, including the live `0x450` record `{19: 16}`, are unchanged.
 
 ## Work
 
-1. **Reproduce first.** With the real worn rows and the live record, find or
-   construct an id/flags case where the sum of the two partials differs from
-   the native combined call (a `0x100` replace status row on an id present in
-   the worn rows is the expected shape). Retain the failing comparison; do not
-   edit pools or the save to force it - a model-level synthetic row is allowed
-   when the admitted save has no overlapping id.
-2. **One aggregation.** Compute the combined total once from
-   `hero_card.effect_totals(worn_mods, status_records=records)` and expose it
-   beside the existing partial values. Keep the partials as provenance and
-   inputs; do not mutate save data and do not add a competing record store.
-3. **Live additive case.** With `elem_brick_wall` the combined total for id 19
-   is the worn contribution plus 16 while alive, unchanged after the `0x100`
-   repack (flags unchanged), and back to the worn-only value when the record is
-   removed at elapsed 2 on the model with the real record. State the elapsed
-   convention; do not claim native wall-clock timing. Live round-3 removal stays
-   a boundary if no admitted retreat survives.
-4. **Replace and relative.** Model-level rows: a status `0x100` row replaces a
-   worn value instead of adding; a `0x80` row scales the base; a row with no
-   mode bits contributes nothing; a replace row discards a prior additive sum.
-   Assert the combined call's exact value in each case.
-5. **Lifecycle and refusals stay.** The Training snapshot captures/restores the
-   combined total; a save load, discard or snapshot-less end clears it. Busy and
-   unaffordable casts change no record, total, pool, LIFE, mirror or index and
-   keep the selection; the matched busy/quiet NPC turn remains equal.
-6. **Update tests honestly.** Extend the joined `per_entry_cast_chain`
-   consumer test with the combined assertion and keep the model-level magic
-   tests. An assertion that a field merely exists is not enough.
+1. **RED first at the model level.** With explicit clocks, show the current
+   call disagrees for a gated row: a `0x42` (day-only) row is excluded at day
+   under the default inputs but included by `effect_totals(..., phase=1.0)`,
+   and a `0x44` (night-only) row is the reverse. Retain the observation.
+2. **Thread the clock, one source.** `combined_totals(worn, records, *,
+   phase=0.0, hour=0, minute=0)` and `active_totals(records, *, ...)` forward
+   the values to the single `effect_totals` call. In the consumer read the
+   clock once from the world (`load_info_clock` + `day_night`) and pass the
+   same triple to the combined total; do not add a second clock source or
+   re-derive it per tick.
+3. **Model pins with the real entry point.** A day-only row: included at
+   phase 1.0, excluded at 0.0. A night-only row: the reverse. An hour-window
+   `0x08` row: inside the window included, outside excluded, boundary minutes
+   respected. An ungated row is identical under every clock.
+4. **Consumer acceptance at both sizes.** Assert the consumer's
+   `combined_effect_totals` equals
+   `hero_card.effect_totals(worn, status_records=kept, phase=..., hour=...,
+   minute=...)` with the clock observed from the consumer, and that the
+   observed clock equals the save's `load_info_clock`/`day_night`. The live
+   `0x450` record stays `{19: 16}`.
+5. **Lifecycle.** The clock inputs (or the recomputed total) are captured and
+   restored with the Training snapshot and cleared with the ledger on save
+   load, discard or a snapshot-less end; a re-entry recomputes from the same
+   clock.
+6. **No competing source or ledger.** Do not seed records into product state,
+   edit pools, mutate save data or add a second record store. A gated row that
+   no castable entry can produce is a recorded model-level case, not a reason
+   to invent one.
 
 ## Verification and limits
 
-Keep failures, skips, callback errors and actual observations. For a
-demonstrated product or harness defect retain a failing consumer case, fix the
-cause and show it green at both sizes with focused viewer, skirmish UI, magic
-entry, hero-card and Training movement checks as affected. A fixture or model
-test cannot replace the registered controls and their settled results.
+Keep failures, skips, callback errors and actual observations. A demonstrated
+defect gets a failing case first, a cause fix and a green focused check at both
+sizes as affected (`per_entry_cast_chain`, `test_effect_rows`,
+`test_hero_card`, `test_skirmish_ui`, the cast tests). A fixture or model test
+cannot replace the registered controls and their settled results.
 
-No seeding, forced turns, invented targets, pool edits to make a refused entry
-affordable, changes to spell rules, costs or RNG. The projection shares
-`resolve_entry_cast` with the product: this is a wiring proof, not independent
-spell math, a native draw or general spellbook support. The demo record is not a
-save record; the per-record tick wrapper does not exercise the native
-multi-record index dance. PORT_ONLY, value-level sampling, no pixel capture.
-Keep C8 parked without a sourced Client idle draw. No Journey, inventory, wear
-or unrelated feedback expansion.
+PORT_ONLY, value-level sampling, no pixel capture; the demo record is not a
+save record; the elapsed convention is the port's one minute per round, not
+native wall-clock timing; the live round-3 removal and a second live record
+remain boundaries. The projection shares `resolve_entry_cast` with the
+product: this is a wiring proof, not independent spell math. Keep C8 parked
+without a sourced draw. No Journey, inventory, wear or unrelated feedback
+expansion.
 
 Withdraw root and children before updates. No game, DXWnd, runtime changes,
 visible windows, focus, dialogs, audio, desktop probes, input or capture, gate
-bypass, legacy access or push. No night window is open; none is assumed. Protect
-immutable inputs and unrelated changes. No game data, PNGs, dumps or saves in
-commits.
+bypass, legacy access or push. No night window is open; none is assumed.
+Protect immutable inputs and unrelated changes. No game data, PNGs, dumps or
+saves in commits.
 
 ## Accounting
 
-Cycle baseline **2763**; review baseline **2763** (the RE-C604 final review
-covered 2763). This is a fresh cycle: no start is inherited and the hard maximum
-of 10 applies from zero. N = **6**. First possible start **2764**; review after
-**2769** or earlier on acceptance, material invalidation, a necessary protected
-change or repeated equivalent failures without a useful alternative.
+Cycle baseline **2765**; review baseline **2765** (the closed RE-C605 high
+water). Zero starts consumed; the hard maximum of 10 applies. N = **6**
+(min(6, 10)). First possible start **2766**; review after **2770** or earlier
+on acceptance, material invalidation, a necessary protected change or
+repeated equivalent failures without a useful alternative.
 
 Count failed and interrupted starts against the hard maximum of 10. These are
 dependencies, not a quota. Repair local problems and pivot within scope. Stop

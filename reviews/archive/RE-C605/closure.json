@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C605",
+  "closed_cycle": "RE-C605",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_completed",
+  "status": "completed",
+  "global_milestone": "G4",
+  "baseline_iteration": 2763,
+  "review_baseline": 2764,
+  "reviewed_range": [2764, 2765],
+  "iteration_range": [2764, 2765],
+  "revision_ranges": {
+    "1": [2764, 2764],
+    "2": [2765, 2765]
+  },
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "completed_iterations": [2764, 2765],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "Offline PORT_ONLY RL_5 Training cast effect: the combined worn+status total is now ONE native hero_card.effect_totals call over the retained read-only worn rows and the live status records, exposed by the consumer at cast append and after every round tick, carried by the Training snapshot and cleared by a save load, discard or snapshot-less end. The native multi-record duration walk is pinned by hand-computed expectations (both 0x20 duration branches, 0x10 records, the in-branch index dance after deletions, the index-0 wrap) and the combined value is pinned through its own entry point (replace, no-mode, max-absolute) with the base-10 relative case captioned as a modifier_value-only property. Remaining: the live round-3 removal is unobserved, a second live record needs seeded product state, and clock-gated rows stay outside the combined call.",
+  "accepted": [
+    "2764: the combined total is one hero_card.effect_totals call over the retained read-only worn modifier rows and the live record, exposed at cast append and after every round tick, captured/restored by the Training snapshot and cleared by save load, discard or a snapshot-less end; at both sizes the consumer value equals the direct call with the real worn rows and the live record. Qualification: the model pins called modifier_value directly and the busy-branch value was recorded but not asserted.",
+    "2765: test_tick_timed_durations_mixed_walk pins hand-computed expectations of the documented native walk, independently re-derived in review; the consumer combined value is asserted against the direct call at the cast and busy-turn stages including the busy branch; replace/no-mode/max-absolute are pinned through effect_totals itself and the base-10 relative pin is captioned modifier_value-only. No port defect, no product code change."
+  ],
+  "remaining": [
+    "All results are deterministic hidden-Tk value comparisons of the PORT_ONLY projection, which shares resolve_entry_cast with the product: no native draw or native turn.",
+    "The live round-3 removal is unobserved (the retreat did not survive); the reversion is proven on the ported reader with the real record at elapsed 2. The elapsed convention is the port's one minute per round, not native wall-clock timing.",
+    "A second live record is unreachable without seeding product state (explicitly forbidden); multi-record aging is model-level. One admitted save fixture; value-level sampling, no pixel capture.",
+    "Clock-gated status rows stay outside the combined call: combined_totals passes no phase/hour/minute while hero_card passes the save clock. The successor RE-C606 targets this.",
+    "The busy-branch assertion pins the post-turn combined value to the post-turn records; it does not compare a pre-refusal sample (the record ages during the NPC turn).",
+    "G4 remains PARTIAL: connected progression and ending, and native comparison remain open. C8 stays parked."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C605-r1.md",
+    "reviews/review-RE-C605-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C605-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C605-r2.md",
+  "review_sha256": "6f3ce8c4507d64bef8e3575355f6c0ec3e504b5c0e73ea51d094635662041427",
+  "task_plan_path": "reviews/archive/RE-C605/task-plan-r2.md",
+  "task_plan_sha256": "f4ce6cc7d9d5ba8feb4e7fbd8203e1df21c04e45c783cb1bb28c0826eade1fba",
+  "reports_path": "reviews/archive/RE-C605/iteration-reports-r2.md",
+  "reports_sha256": "16ab83a96ddd82663fd6b7903e6783ec5462c0563845355afcf52dc3c2c39ca7",
+  "reporter_required": true,
+  "reporting_note": "RE-C605 only. No product code changed in this cycle: 2764 added the combined entry point and consumer exposure, 2765 added model and consumer pins. Remaining unproven: live expiry, multi-record live aging and clock-gated rows.",
+  "next_cycle": "RE-C606"
+}

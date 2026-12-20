@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C605-to-RE-C606",
+  "closed_cycle": "RE-C605",
+  "next_cycle": "RE-C606",
+  "review_path": "reviews/review-RE-C605-r2.md",
+  "review_sha256": "6f3ce8c4507d64bef8e3575355f6c0ec3e504b5c0e73ea51d094635662041427",
+  "next_plan_sha256": "ab5a059bd7fb213cca44baff3b41bf326d81636eee2607a1d3a69b921c15a589",
+  "global_plan_sha256": "e35c5ed3cb9bc8af65956dc0787b37d2473210d269f29b1f993c7384679a315f",
+  "user_actions_sha256": "ea90600fe9693c1b548f5b8b100cba31351cd304e838b19dd4d4e5b27c927341",
+  "reports_sha256": "382a4648d145234c79ebc7fbedff4670b788c81e04686bd776f12bfa4db763a4",
+  "closure_path": "reviews/archive/RE-C605/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C605/task-plan-r2.md",
+      "sha256": "f4ce6cc7d9d5ba8feb4e7fbd8203e1df21c04e45c783cb1bb28c0826eade1fba"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C605/iteration-reports-r2.md",
+      "sha256": "16ab83a96ddd82663fd6b7903e6783ec5462c0563845355afcf52dc3c2c39ca7"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C605/closure.json",
+      "sha256": "03e33a2a6c677a1f6b25406faa4155406c95b263c785368a975cba9d3142ed0a"
+    }
+  ],
+  "reporter_required": true,
+  "recommended_state_alignment": "Keep `Iteration: 2765`. Align Current NEXT to RE-C606 r1/G4 (baseline 2765, review baseline 2765, N=6, first possible start 2766; the combined worn+status total applies the same save clock as the hero card). Record that RE-C605 closed completed at 2764-2765 (review reviews/review-RE-C605-r2.md, closure reviews/archive/RE-C605/closure.json). Do not edit STATE from this review."
+}

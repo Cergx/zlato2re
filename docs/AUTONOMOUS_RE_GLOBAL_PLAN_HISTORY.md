@@ -1,3 +1,36 @@
+# 2026-12-20 — RE-C605 completed at two starts; RE-C606 save clock in the combined total
+
+G4, offline PORT_ONLY, baseline 2763. [r1](../reviews/review-RE-C605-r1.md)
+2764, [r2](../reviews/review-RE-C605-r2.md) 2765.
+[Final review](../reviews/review-RE-C605-r2.md) ·
+[Reports](../reviews/archive/RE-C605/iteration-reports-r2.md) ·
+[Closure](../reviews/archive/RE-C605/closure.json).
+Two completed reports; no late, failed, interrupted or unfinished start.
+
+2764: the two partial sums became ONE native hero_card.effect_totals call
+over the retained read-only worn rows and the live status records, exposed at
+cast append and after every round tick, carried by the Training snapshot and
+cleared by a save load, discard or snapshot-less end. Both sizes: consumer ==
+direct call with the real worn rows and the live record. The r1 review kept
+the cycle open: the model pins bypassed the combined entry point, the busy
+value was unasserted and multi-record aging was untested.
+
+2765: test_tick_timed_durations_mixed_walk pins hand-computed expectations of
+the documented native walk (a corrected r2 sketch: the 0x20 branch re-applies
+after a deletion, so [A(0x20,2min), B(0x10,1min)] @1 -> [A(0)], not
+[A(1 min)]); the consumer combined value is asserted against the direct call at
+the cast and busy-turn stages including the busy branch; replace/no-mode/
+max-absolute are pinned through effect_totals itself and the base-10 relative
+pin is captioned modifier_value-only. No port defect, no product code change.
+Limits: the live round-3 removal was not observed, a second live record needs
+seeded product state, and clock-gated rows stay outside the combined call.
+
+RE-C606 r1/G4, baseline and review baseline 2765, N=6: thread the same save
+clock (load_info_clock + day_night) through combined_totals/active_totals so a
+gated status row agrees with the hero card, pin day-only/night-only/
+hour-window rows at the model level and assert the consumer clock equals the
+save's at both sizes. C8 stays parked. Offline only.
+
 # 2026-12-20 — RE-C604 completed at two starts; RE-C605 combined effect aggregation
 
 G4, offline PORT_ONLY, baseline 2761. [r1](../reviews/review-RE-C604-r1.md)
