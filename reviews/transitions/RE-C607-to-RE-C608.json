@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C607-to-RE-C608",
+  "closed_cycle": "RE-C607",
+  "next_cycle": "RE-C608",
+  "review_path": "reviews/review-RE-C607-r4.md",
+  "review_sha256": "a6545d0a4a170b23a1eb45e4a8da65dd51ee0bdc2f9710d32aea4795d48bc77d",
+  "next_plan_sha256": "19622826e0465815492233490275e3872c5bdc7c536bfdd90915ffade29792d6",
+  "global_plan_sha256": "289405a01e315cba8ac589f089f38ae37394681a9aa3df26a4aadf06b989a8e5",
+  "user_actions_sha256": "3e1fddf032de9761ff3b4ea9f534fdd05500e000343c96c3b71ed8058b217d72",
+  "reports_sha256": "1d25a5283c37112d847d9c44cfb17065a0f983cddff642799e2c4ec4db8a5f49",
+  "closure_path": "reviews/archive/RE-C607/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C607/task-plan-r4.md",
+      "sha256": "c22f83dbd50c4a65ede1691d87c4aa02788d958eaf94250fdf06c930e39e6c4a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C607/iteration-reports.md",
+      "sha256": "34f1f433aaaca996077774e91dc835de914e19628881cd01e4f9b45cd24b5b1e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C607/closure.json",
+      "sha256": "7549827205d4a49977aac0fd156664318e62cecef6b695d6dfbc9b66729c14fa"
+    }
+  ],
+  "reporter_required": true,
+  "recommended_state_alignment": "- Iteration: 2771 (unchanged; the review and transition add no RE start).\n- Current NEXT: RE-C608 r1/G3 active (baseline 2771, review baseline 2771, N=6, first possible start 2772; review after 2777/exclusive 2778 or earlier on acceptance). RE-C607 closed PARTIAL at five starts (2767-2771): the live cast ledger aged on the Training round clock with an observed round-3 removal, two live records with distinct ages, and the fatal round-5 response now asserted (round stays 4, LIFE 0, Training off, held 'hero down' label, snapshot gone, mirror restored); the older record's removal while the newer repacks stays unobserved because the hero cannot survive the extra round at LIFE 15. Final review reviews/review-RE-C607-r4.md; closure reviews/archive/RE-C607/closure.json. The new cycle returns to the playable spine (G3): one saved owner-item transfer persisted through the rebuilt save on a working copy under runs/.\n- Record that RE-C607 consumed 5 of the hard maximum 10 starts (5 unused) and that starts 2768 and 2770 were recorded late.\n- After activation, dispatch one fresh re-results-reporter (@task) for RE-C607 before any new RE start; acknowledge with `python tools/re_workflow.py reported --cycle RE-C607`."
+}

@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C607",
+  "closed_cycle": "RE-C607",
+  "final_revision": 4,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G4",
+  "baseline_iteration": 2766,
+  "review_baseline": 2770,
+  "reviewed_range": [2771, 2771],
+  "iteration_range": [2767, 2771],
+  "revision_ranges": {
+    "1": [2767, 2767],
+    "2": [2768, 2768],
+    "3": [2769, 2770],
+    "4": [2771, 2771]
+  },
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "completed_iterations": [2767, 2768, 2769, 2770, 2771],
+  "research_only_iterations": [],
+  "late_starts": [2768, 2770],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "Offline PORT_ONLY RL_5 Training cast ledger aging: the live ledger is joined to the Training round clock and observed in the consumer. Round 2 keeps the repacked record (0x100) with totals {19: 16} and combined equal to the direct clocked hero_card.effect_totals call; a deterministic retreat then lets the hero survive to round 3, where the round tick removes the record and the provenance list empties; a second admitted cast after the return gives two live records [A 0x100, B 0x200] with distinct provenance rounds and combined equal to the direct clocked call at each stage. The fatal round-5 response is now asserted, not absorbed: round stays at the last live round (4), LIFE 0, Training off, the held 'hero down ... pre-training state restored' label, the snapshot gone and saved_cast equal to the pre-Training mirror. The executed retreats record Ilon/hero cells, squared and maximum admitted distance and skipped clicked no-op cells, and the second retreat is asserted accepted and settled. The distinguishing case - the older record removed while the newer repacks - stays unobserved: the hero cannot survive the extra round at LIFE 15, and both executed retreats were already distance-maximizing. No product code changed in the final start.",
+  "accepted": [
+    "2767: round 2 asserted at both sizes (record 0x100, provenance aligned, totals {19: 16}, combined == direct clocked call); the deterministic retreat search recorded 416 previews with 149 admitted cells, all clicked, none starting a walk; the round-3 live removal stayed a recorded boundary at hero LIFE 15.",
+    "2768: the live round-3 removal observed - after an executed registered retreat to (59,88) (AP 38->17) the hero survived to round 3 and the round tick removed the record, with combined equal to the direct clocked call over the worn rows and no records; asserted unconditionally. A second effect-declaring cast at round 3 was admitted; two live records with distinct ages needed another survived round (boundary). Start recorded late, counted normally.",
+    "2769: round 4 survived - A repacked live to 0x100 (provenance round 3), cast B at round 4 gave two live records [A 0x100, B 0x200] with distinct provenance rounds (3, 4) and combined equal to the direct clocked call at each stage; the next response killed the hero and the held result, Training off, snapshot gone and mirror restored were asserted. The 630 explanation of the r1 no-op retreat was withdrawn as unsupported; cause UNKNOWN.",
+    "2770: the retreat search became one reusable recorded helper (_try_retreat); after B a second search of 816 recorded attempts executed a registered walk to (55,74) and the following response still killed the hero with all death fields asserted. Start recorded late, counted normally.",
+    "2771: the round-5 row records round, last live round, hero_alive, LIFE, Training state, label, saved_cast and snapshot presence, and BOTH death and survival branches are asserted; observed at both sizes the death keeps round 4, LIFE 0, Training off, the held 'hero down' label, snapshot gone and the mirror restored. Retreat distance rows and the second retreat's accepted/settled assertion were added. per_entry_cast_chain 1 OK (35 s)."
+  ],
+  "remaining": [
+    "The older live record's removal while the newer one repacks is unobserved: the hero stands at LIFE 15 in round 4 and one hit ends the response, so the round-5 tick never runs; both executed retreats were already distance-maximizing.",
+    "All results are deterministic hidden-Tk value comparisons of the PORT_ONLY projection, which shares resolve_entry_cast with the product: no native draw or native turn.",
+    "One admitted save fixture; value-level sampling, no pixel capture; the demo record is not a save record; the elapsed convention is the port's one minute per round, not native wall-clock timing.",
+    "The r1 no-op retreat cause stays UNKNOWN; the 630 movement-boundary explanation is withdrawn as unsupported.",
+    "G4 remains PARTIAL: product-level clock-gated rows and connected progression/ending remain open. C8 stays parked."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C607-r1.md",
+    "reviews/review-RE-C607-r2.md",
+    "reviews/review-RE-C607-r3.md",
+    "reviews/review-RE-C607-r4.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C607-r1-to-r2.json",
+    "reviews/transitions/RE-C607-r2-to-r3.json",
+    "reviews/transitions/RE-C607-r3-to-r4.json"
+  ],
+  "review_path": "reviews/review-RE-C607-r4.md",
+  "review_sha256": "a6545d0a4a170b23a1eb45e4a8da65dd51ee0bdc2f9710d32aea4795d48bc77d",
+  "task_plan_path": "reviews/archive/RE-C607/task-plan-r4.md",
+  "task_plan_sha256": "c22f83dbd50c4a65ede1691d87c4aa02788d958eaf94250fdf06c930e39e6c4a",
+  "reports_path": "reviews/archive/RE-C607/iteration-reports.md",
+  "reports_sha256": "34f1f433aaaca996077774e91dc835de914e19628881cd01e4f9b45cd24b5b1e",
+  "reporter_required": true,
+  "reporting_note": "RE-C607 only. Supported: live ledger aging on the Training round clock with an observed round-3 removal, two live records with distinct ages, and an asserted fatal-response boundary. Unobserved: the older record's removal while the newer repacks (hero cannot survive the extra round). PORT_ONLY value-level, one admitted save fixture, port elapsed convention.",
+  "next_cycle": "RE-C608"
+}

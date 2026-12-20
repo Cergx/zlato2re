@@ -1,3 +1,40 @@
+# 2026-12-21 — RE-C607 closed partial at five starts; RE-C608 saved owner-item transfer
+
+G4, offline PORT_ONLY, baseline 2766. [r1](../reviews/review-RE-C607-r1.md)
+2767, [r2](../reviews/review-RE-C607-r2.md) 2768,
+[r3](../reviews/review-RE-C607-r3.md) 2769-2770,
+[r4](../reviews/review-RE-C607-r4.md) 2771.
+[Final review](../reviews/review-RE-C607-r4.md) ·
+[Reports](../reviews/archive/RE-C607/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C607/closure.json).
+Five completed reports; two late-recorded starts (2768, 2770); no failed,
+interrupted or unfinished iteration.
+
+2767: round 2 asserted with the repacked record and the combined total equal to
+the direct clocked call; the deterministic retreat search clicked 149 admitted
+cells without starting a walk. 2768: after an executed retreat to (59,88) the
+hero survived to round 3 and the live removal was observed; a second cast was
+admitted at round 3. 2769: round 4 survived, A repacked live to 0x100, cast B
+gave two live records with distinct provenance rounds; the next response killed
+the hero. 2770: a second recorded retreat search (816 attempts) executed a walk
+to (55,74) and the response still killed the hero. 2771: the round-5 row records
+round, last live round, hero_alive, LIFE, Training state, label, saved_cast and
+snapshot presence, and BOTH death and survival branches are asserted; the
+observed death (round stays 4, LIFE 0, Training off, held 'hero down' label,
+snapshot gone, mirror restored) now fails on any regression. No product change
+in the final start.
+
+Unobserved: the older record's removal while the newer repacks - the hero
+cannot survive the extra round at LIFE 15 and both executed retreats were
+already distance-maximizing. PORT_ONLY value-level, one admitted save fixture,
+the port's one minute per round.
+
+RE-C608 r1/G3, baseline and review baseline 2771, N=6: the saved owner-item view
+gains one bounded transfer - move a selected record between the worn and backpack
+groups on a working save copy, rebuild and reread the save, assert the persisted
+split in a fresh reader, and refuse with unchanged bytes on the measured rules or
+a busy/unsettled admission. Offline PORT_ONLY only.
+
 # 2026-12-21 — RE-C606 completed at one start; RE-C607 live ledger aging
 
 G4, offline PORT_ONLY, baseline 2765. [r1](../reviews/review-RE-C606.md)
