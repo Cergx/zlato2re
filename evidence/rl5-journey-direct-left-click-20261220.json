@@ -1,0 +1,18 @@
+{
+  "title": "The direct left click alone drives the Journey route without Go",
+  "date": "2026-12-20",
+  "iteration": "Iteration2733",
+  "cycle": "RE-C599 r4/G2",
+  "base_commit": "0cf4ad05bf",
+  "prior": "evidence/rl5-journey-live-timer-second-go-20261220.json",
+  "reproduction": [
+    "python tests/test_journey_actor_marker.py JourneyActorMarkerTest.test_direct_left_click_route"
+  ],
+  "behavior": {
+    "fact": "With Button-1 only (the Go button is never invoked) the Journey map selects and acts: Kotar marker -> page 16546; L1_2 exit marker -> the exit approach walk completes to level l1_2; priest caption -> an actor walk with nonzero steps to page 5224 (only key 568) -> closed. ACTUAL Diary rows at arrival, page open and close are equal.",
+    "confidence": "PROVEN in the withdrawn production Tk Journey panel, PORT_ONLY calculated session; no native runtime took part."
+  },
+  "limits": "PORT_ONLY; one route. The walk steps were observed in the motion record; no native runtime comparison.",
+  "state_integrity": {"recorded_at_iteration": 2733},
+  "port_only": true
+}

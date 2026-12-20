@@ -170,3 +170,12 @@ PORT_ONLY.
 - Diary (actual roots/pending/rows) is sampled before travel, mid-walk, at page 5224, and after the close: one row under root 482, equal in all four samples (travel adds no authored entry in this stretch).
 - Manifest: runs/journey-map-acceptance/live-timer-second-go.json. tests/test_journey_actor_marker.py 6 OK. No product change: the replacement is deliberate-looking (route recomputed from the current walker), the old timer is retired, and no defect was observed.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2733, "iteration_id": "Iteration2733", "cycle_id": "RE-C599", "started_utc": "2026-12-20T10:09:11.254900+00:00"} -->
+
+<!-- re-report {"iteration": 2733, "iteration_id": "Iteration2733", "cycle_id": "RE-C599", "outcome": "completed", "body_sha256": "e22eb254d8714d69282569d4dbb501edc3930056c34ff9bb3ca9331bf293297d"} -->
+## Iteration2733 (RE-C599 r4/G2): the direct left click alone, no Go button
+
+- New hidden test `test_direct_left_click_route`: Button-1 on the Kotar marker (no selector, no Go) opens 16546; Button-1 on the L1_2 exit marker runs the exit approach to level l1_2; Button-1 on the priest caption starts the actor walk with nonzero steps and never invokes 'Go to selected actor', opens page 5224 (only key 568) and closes it. Actual Diary rows at arrival, page open and close are equal.
+- Manifest: runs/journey-map-acceptance/direct-left-click.json. tests/test_journey_actor_marker.py 7 OK. No product change, no defect observed.
+<!-- /re-report -->

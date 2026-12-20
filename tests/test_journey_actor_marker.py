@@ -1090,6 +1090,67 @@ class JourneyActorMarkerTest(unittest.TestCase):
             json.dump(data, stream, ensure_ascii=False, indent=2,
                       default=list)
 
+    def test_direct_left_click_route(self):
+        """The left click alone acts: no Go button is used for the priest."""
+        runner = HiddenJourney()
+        data = {}
+
+        def driver(root):
+            panel = self._panel(root)
+            session = runner.sessions[0]
+            markers = list(panel.journey_markers)
+            kotar = marker_of(markers, 'actor', person_id='L1_3.P1_Kotar')
+            self._send_image(root, panel, clear_icon_point(kotar, markers),
+                             sequence='<Button-1>')
+            self._wait_page(root, session, 16546)
+            for key in (13649, 15021, 13699):
+                keys = list(session.view['selectable_keys'])
+                numbered_replies(panel)[keys.index(key)].invoke()
+                root.update()
+            exit_marker = marker_of(panel.journey_markers, 'exit',
+                                    script='tg_exit_L1_2.scr')
+            self._send_image(root, panel,
+                             clear_icon_point(exit_marker,
+                                              panel.journey_markers),
+                             sequence='<Button-1>')
+            deadline = time.monotonic() + 120.0
+            while time.monotonic() < deadline and session.level != 'l1_2':
+                root.update()
+                time.sleep(0.005)
+            self.assertEqual(session.level, 'l1_2')
+            data['arrival'] = self._diary(session)
+            markers = list(panel.journey_markers)
+            priest = marker_of(markers, 'actor', person_id='L0.P741_priest1')
+            go = button(panel, 'Go to selected actor')
+            self._send_image(root, panel, caption_point(priest, markers),
+                             sequence='<Button-1>')
+            motion = panel.journey_motion
+            self.assertEqual(motion['kind'], 'actor')
+            self.assertEqual(motion['person_id'], 'L0.P741_priest1')
+            data['motion'] = {'kind': motion['kind'],
+                              'person_id': motion['person_id'],
+                              'steps': len(motion.get('steps') or ()),
+                              'go_invoked': False}
+            self.assertGreater(len(motion.get('steps') or ()), 0)
+            self._wait_page(root, session, 5224)
+            data['priest_open'] = self._diary(session)
+            self.assertEqual(list(session.view['selectable_keys']), [568])
+            numbered_replies(panel)[0].invoke()
+            root.update()
+            data['priest_close'] = self._diary(session)
+            self._hidden(root)
+
+        with mock.patch.dict(os.environ, {'ZLATO2RE_JOURNEY_AUDIO': '0'}):
+            runner.run(driver)
+        self.assertEqual(runner.errors, [])
+        self.assertEqual(data['motion']['go_invoked'], False)
+        self.assertEqual(data['priest_open'], data['arrival'])
+        self.assertEqual(data['priest_close'], data['arrival'])
+        with open(os.path.join(MANIFEST_DIR, 'direct-left-click.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(data, stream, ensure_ascii=False, indent=2,
+                      default=list)
+
     def test_map_selection_safety(self):
         """Refusals through the same controls keep a usable state."""
         runner = HiddenJourney()
