@@ -24169,11 +24169,22 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                     for row in created[0]._inventory_rows()]
             self.assertIn((1019, 1), rows)
             self.assertEqual(created[0].calculated_diary.roots[0].key, 482)
+            # The right-click on the Priest caption now selects the speaker
+            # (RE-C599): it changes no page and starts no motion. The older
+            # 'marker is not an exit' refusal described the pre-selection
+            # handler and is obsolete.
+            motion_before_caption = getattr(panel, 'journey_motion', None)
             click_point(point, button=3)
-            self.assertIn('marker is not an exit', status())
+            self.assertIn('Journey actor selected', status())
+            self.assertIn('L0.P741_priest1', status())
             self.assertIsNone(created[0].view)
+            self.assertIs(getattr(panel, 'journey_motion', None),
+                          motion_before_caption)
+            self.assertEqual(panel.journey_actor_choice['person_id'],
+                             'L0.P741_priest1')
             artifact.update({
-                'priest_caption_right_click_refused': True,
+                'priest_caption_right_click_selected': True,
+                'priest_caption_right_click_status': status()[:160],
                 'priest_caption': list(point),
                 'priest_icon_hit': False,
                 'priest_page': 5224,

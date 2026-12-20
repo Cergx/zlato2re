@@ -6,6 +6,8 @@ commands are driven with substituted event fields. Two consumer routes:
 right-click selects a speaker without acting, and Go carries the walker
 through the Kotar farewell, the explicit L1_2 exit and the priest page.
 """
+import io
+import json
 import os
 import re
 import sys
@@ -19,10 +21,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'replay'))
 
-from replay.input_play import main  # noqa: E402
+import placed_terminal  # noqa: E402
+from replay.input_play import journey_map_marker_hit, main  # noqa: E402
 
 FIXTURES = os.path.join(ROOT, 'tests', 'fixtures', 'skirmish')
 DOOR_SAVE = os.path.join(FIXTURES, 'door-l1_3-slot.sav')
+MANIFEST_DIR = os.path.join(ROOT, 'runs', 'journey-map-acceptance')
 
 
 def widgets(root):
@@ -72,15 +76,162 @@ def numbered_replies(widget):
                    and re.match(r'^\d+\. ', text_of(w))),
                   key=lambda w: int(text_of(w).split('.')[0]))
 
+def contains(box, x, y):
+    return box[0] <= x <= box[2] and box[1] <= y <= box[3]
+
+
+def image_geometry(label):
+    """The installed map image and the offset the production handler computes."""
+    name = str(label.cget('image'))
+    width = int(label.tk.call('image', 'width', name))
+    height = int(label.tk.call('image', 'height', name))
+    offset_x = max(0, (label.winfo_width() - width) // 2)
+    offset_y = max(0, (label.winfo_height() - height) // 2)
+    return name, width, height, offset_x, offset_y
+
+
+def widget_point(label, point):
+    """Translate image coordinates to the label coordinates a click delivers.
+
+    The exact same offset rule as `journey_marker_select`: the image is
+    centred in the label, so a withdrawn label with a requested size larger
+    than the image has a positive offset.
+    """
+    _name, width, height, offset_x, offset_y = image_geometry(label)
+    x, y = point
+    assert 0 <= x < width and 0 <= y < height, (x, y, width, height)
+    return x + offset_x, y + offset_y
+
+
+def image_color(label, point):
+    name, *_ = image_geometry(label)
+    return tuple(int(v) for v in
+                 label.tk.call(name, 'get', point[0], point[1]))
+
+
+def marker_of(markers, kind, **fields):
+    return next(marker for marker in markers
+                if marker['kind'] == kind
+                and all(marker.get(key) == value
+                        for key, value in fields.items()))
+
+
+def clear_icon_point(marker, markers):
+    """A pixel of the icon outside every other icon and every caption."""
+    for x in range(marker['box'][0], marker['box'][2] + 1):
+        for y in range(marker['box'][1], marker['box'][3] + 1):
+            if any(other is not marker
+                   and (contains(other['box'], x, y)
+                        or (other.get('label_box')
+                            and contains(other['label_box'], x, y)))
+                   for other in markers):
+                continue
+            return x, y
+    raise AssertionError('no open icon pixel for %r' % (marker.get('label'),))
+
+
+def caption_point(marker, markers):
+    """A pixel of the caption outside all icons and all other captions."""
+    own = next(index for index, other in enumerate(markers)
+               if other is marker)
+    box = marker['label_box']
+    for x in range(box[0], box[2] + 1):
+        for y in range(box[1], box[3] + 1):
+            if any(contains(other['box'], x, y) for other in markers):
+                continue
+            covering = [index for index, other in enumerate(markers)
+                        if other.get('label_box')
+                        and contains(other['label_box'], x, y)]
+            if covering == [own]:
+                return x, y
+    raise AssertionError('no caption-only pixel for %r'
+                         % (marker.get('label'),))
+
+
+def overlap_point(left_box, right_box, markers, ignore=()):
+    """A pixel inside both boxes and no other marker box or caption."""
+    x0 = max(left_box[0], right_box[0])
+    y0 = max(left_box[1], right_box[1])
+    x1 = min(left_box[2], right_box[2])
+    y1 = min(left_box[3], right_box[3])
+    for x in range(x0, x1 + 1):
+        for y in range(y0, y1 + 1):
+            if any(not any(other is ignored for ignored in ignore)
+                   and (contains(other['box'], x, y)
+                        or (other.get('label_box')
+                            and contains(other['label_box'], x, y)))
+                   for other in markers):
+                continue
+            return x, y
+    return None
+
+
+EARNED_KEYS = ('committed', 'requests', 'owner', 'script_owners', 'party',
+               'diary_roots', 'diary_pending', 'diary_rows')
+
+
+def freeze(session):
+    """Read the installed session's earned and identity fields, read-only."""
+    out = io.StringIO()
+    session.print_inspect(out)
+    data = json.loads(out.getvalue())
+    diary = data['calculated_diary'] or {}
+    walker = data['walker'] or {}
+    return {
+        'committed': data['committed_overrides'],
+        'requests': data['quest_requests'],
+        'owner': data['current_owner'],
+        'script_owners': data['script_owners'],
+        'party': data['party'],
+        'diary_roots': [root['key'] for root in diary.get('roots', [])],
+        'diary_pending': [row['key'] for row in diary.get('pending', [])],
+        'diary_rows': len(data['calculated_diary_rows']),
+        'walker': [walker.get('level'), walker.get('x'), walker.get('y')],
+        'page': data['page'],
+    }
+
+
+def earned(view):
+    return {key: view[key] for key in EARNED_KEYS}
+
+
+def summary(view):
+    """A compact manifest form of a frozen view."""
+    owner = view['owner'] or {}
+    return {
+        'committed': view['committed'],
+        'request_references': [row['reference'] for row in view['requests']],
+        'owner_person': owner.get('person_name'),
+        'owner_world_level': owner.get('world_level'),
+        'owner_items': [(row['item_reference'], row['amount'])
+                        for row in owner.get('items', ())],
+        'script_owners': {person: len(rows)
+                          for person, rows in (view['script_owners'] or {}).items()},
+        'party': len(view['party'] or ()),
+        'diary_roots': view['diary_roots'],
+        'diary_rows': view['diary_rows'],
+        'walker': view['walker'],
+        'page': view['page'],
+    }
+
 
 class HiddenJourney:
     """The production Journey launcher in a withdrawn Tk, one driver call."""
 
     def __init__(self):
         self.errors = []
+        self.sessions = []
 
     def run(self, driver):
         errors = self.errors
+        sessions = self.sessions
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture_session(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            sessions.append(session)
+            return session
+
         real_top = tkinter.Toplevel
 
         class HiddenTop(real_top):
@@ -126,7 +277,9 @@ class HiddenJourney:
                     self.destroy()
 
         with mock.patch.object(tkinter, 'Tk', HiddenTk), \
-                mock.patch.object(tkinter, 'Toplevel', HiddenTop):
+                mock.patch.object(tkinter, 'Toplevel', HiddenTop), \
+                mock.patch.object(placed_terminal, 'PlacedTerminalSession',
+                                  capture_session):
             with tempfile.TemporaryDirectory(
                     dir=os.path.join(ROOT, 'runs'),
                     prefix='journey-marker-') as out:
@@ -303,6 +456,605 @@ class JourneyActorMarkerTest(unittest.TestCase):
             self.assertNotIn('page=', data['after_priest'])
 
         self._run(driver)
+
+
+    # -- RE-C599 r2: all three targets selected directly on the map ----------
+    def _label(self, panel):
+        return next(w for w in widgets(panel)
+                    if w.winfo_class() == 'Label'
+                    and str(w.bind('<Button-3>')))
+
+    def _hidden(self, root):
+        for widget in widgets(root):
+            if isinstance(widget, (tkinter.Tk, tkinter.Toplevel)):
+                self.assertFalse(widget.winfo_ismapped(), widget)
+
+    def _send_image(self, root, panel, point):
+        label = self._label(panel)
+        x, y = widget_point(label, point)
+        send(label, '<Button-3>', x, y)
+        root.update()
+        return x, y, image_geometry(label)[3:]
+
+    def _reply_by_key(self, root, panel, session, key, data):
+        keys = list(session.view['selectable_keys'])
+        self.assertIn(key, keys)
+        buttons = numbered_replies(panel)
+        self.assertEqual(len(buttons), len(keys))
+        ordinal = keys.index(key)
+        text = text_of(buttons[ordinal])
+        self.assertTrue(text.startswith('%d. ' % (ordinal + 1)), text)
+        data['replies'].append({'key': key, 'button_index': ordinal,
+                                'button': text[:60]})
+        buttons[ordinal].invoke()
+        root.update()
+        return None if session.view is None else session.view['phrase_key']
+
+    def _wait_page(self, root, session, page, timeout=120.0):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            root.update()
+            if session.view is not None and (
+                    page is None or session.view.get('phrase_key') == page):
+                return
+            time.sleep(0.005)
+        self.fail('page %r not reached: %r'
+                  % (page, None if session.view is None
+                     else session.view.get('phrase_key')))
+
+    def _actor_combo(self, panel):
+        return next(w for w in widgets(panel)
+                    if w.winfo_class() == 'TCombobox'
+                    and not any('entry=' in str(v) for v in w['values']))
+
+    def _exit_combo(self, panel):
+        return next(w for w in widgets(panel)
+                    if w.winfo_class() == 'TCombobox'
+                    and any('entry=' in str(v) for v in w['values']))
+
+    def _status(self, panel):
+        return text_of(panel.journey_status)
+
+    def test_map_route_farewell_exit_priest(self):
+        """Kotar, the L1_2 exit and the priest chosen on the map, one panel."""
+        runner = HiddenJourney()
+        data = {'steps': [], 'pages': [], 'replies': [], 'refusals': []}
+        frozen = {}
+
+        def driver(root):
+            panel = self._panel(root)
+            session = runner.sessions[0]
+            status = panel.journey_status
+            label = self._label(panel)
+            name, width, height = image_geometry(label)[:3]
+            data['image'] = [name, width, height]
+            # a different initial selection: the guardian icon, not Kotar
+            markers = list(panel.journey_markers)
+            guardian = marker_of(markers, 'actor',
+                                 person_id='L1_2.P134_Svetlograd_Guardian')
+            self._send_image(root, panel, clear_icon_point(guardian, markers))
+            self.assertEqual(panel.journey_actor_choice['person_id'],
+                             'L1_2.P134_Svetlograd_Guardian')
+            data['initial_selection'] = panel.journey_actor_choice
+
+            # Kotar through the registered right-click binding
+            kotar = marker_of(markers, 'actor', person_id='L1_3.P1_Kotar')
+            self.assertIn((255, 170, 40),
+                          [image_color(label, corner) for corner in
+                           ((kotar['box'][0], kotar['box'][1]),
+                            (kotar['box'][2], kotar['box'][3]))])
+            before = freeze(session)
+            motion_before = getattr(panel, 'journey_motion', None)
+            exit_before = panel.journey_exit_choice
+            point = clear_icon_point(kotar, markers)
+            x, y, offset = self._send_image(root, panel, point)
+            choice = panel.journey_actor_choice
+            rows = session.speaker_rows()
+            row_index = next(i for i, row in enumerate(rows)
+                             if row['person_id'] == 'L1_3.P1_Kotar'
+                             and list(row['position']) == [284, 68])
+            combo = self._actor_combo(panel)
+            displayed = str(combo.get())
+            self.assertEqual(combo.current(), row_index)
+            self.assertEqual(displayed, str(combo['values'][row_index]))
+            self.assertIn('284,68', displayed)
+            self.assertIn('Верховный Жрец Котар', displayed)
+            self.assertIn('L1_3.P1_Kotar', displayed)
+            self.assertEqual(choice, {'person_id': 'L1_3.P1_Kotar',
+                                      'position': [284, 68]})
+            self.assertIn('Journey actor selected', text_of(status))
+            self.assertIn('(284, 68)', text_of(status))
+            data['steps'].append({
+                'action': 'rclick-kotar', 'image_point': list(point),
+                'widget_point': [x, y], 'offset': list(offset),
+                'choice': choice, 'combo_index': row_index,
+                'combo_row': displayed, 'source_row': {
+                    key: rows[row_index][key] for key in
+                    ('person_id', 'position', 'display_name')}})
+            # a repeat keeps the same selection and changes nothing
+            self._send_image(root, panel, point)
+            self.assertEqual(panel.journey_actor_choice, choice)
+            self.assertEqual(combo.current(), row_index)
+            self.assertEqual(str(combo.get()), displayed)
+            # no motion, page, exit change or reward change before Go
+            self.assertIs(getattr(panel, 'journey_motion', None), motion_before)
+            self.assertIsNone(session.view)
+            self.assertEqual(panel.journey_exit_choice, exit_before)
+            self.assertEqual(earned(freeze(session)), earned(before))
+
+            # Go walks to Kotar and opens 16546
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            self.assertEqual(session.view['phrase_key'], 16546)
+            data['pages'].append(16546)
+            # an open page refuses a map selection and keeps the choices
+            exit_marker = marker_of(panel.journey_markers, 'exit',
+                                    script='tg_exit_L1_2.scr')
+            self._send_image(root, panel, clear_icon_point(
+                exit_marker, panel.journey_markers))
+            self.assertIn('dismiss the open page first', text_of(status))
+            self.assertIsNone(panel.journey_exit_choice)
+            data['refusals'].append({'action': 'select while page open',
+                                     'status': text_of(status)})
+            self.assertEqual(session.view['phrase_key'], 16546)
+            # the offered replies by their keys and live button indices
+            self.assertEqual(self._reply_by_key(root, panel, session,
+                                                13649, data), 12711)
+            data['pages'].append(12711)
+            self.assertEqual(self._reply_by_key(root, panel, session,
+                                                15021, data), 15151)
+            data['pages'].append(15151)
+            self.assertEqual(self._reply_by_key(root, panel, session,
+                                                13699, data), None)
+            data['pages'].append(None)
+
+            after_kotar = freeze(session)
+            frozen['after_kotar'] = after_kotar
+            data['after_kotar'] = summary(after_kotar)
+            self.assertEqual(after_kotar['committed'].get('Kotar_povtor'), 1.0)
+            self.assertEqual(session.hero_owner.current_owner
+                             .count_reference(1019), 1)
+            self.assertEqual(
+                [row['reference'] for row in session._inventory_rows()
+                 if row['reference'] == 1019], [1019])
+            self.assertEqual(after_kotar['diary_roots'], [482])
+            self.assertGreater(after_kotar['diary_rows'], 0)
+            self.assertEqual([(row['reference'], row.get('stage_reference'))
+                              for row in after_kotar['requests']],
+                             [('road', None), ('road', 'road_1')])
+            owner = after_kotar['owner']
+            self.assertEqual(owner['person_name'], 'Hero')
+            self.assertIn('world_level', owner)
+            owned = [(row['item_reference'], row['amount'])
+                     for row in owner['items']]
+            self.assertEqual([row for row in owned if row[0] == 1019],
+                             [(1019, 1)])
+            self.assertIn((812, 1000), owned)
+            self.assertIn('script_owners', after_kotar)
+
+            button(panel, 'Inventory').invoke()
+            root.update()
+            listing = []
+            for widget in widgets(root):
+                if widget.winfo_class() == 'Listbox':
+                    listing.extend(str(value) for value in widget.get(0, 'end'))
+            data['inventory'] = listing
+            bracelet = [line for line in listing if 'Браслет Алдана' in line]
+            self.assertEqual(len(bracelet), 1, listing)
+            self.assertIn('x1', bracelet[0])
+            self.assertTrue(any('Деньги' in line and 'x1000' in line
+                                for line in listing), listing)
+            button(panel, 'Journal').invoke()
+            root.update()
+            journal = '\n'.join(
+                widget.get('1.0', 'end') for widget in widgets(root)
+                if widget.winfo_class() == 'Text')
+            data['journal'] = journal[:400]
+            self.assertIn('Дорога в Марвию', journal)
+            self.assertIn('11.05.1124', journal)
+            self._hidden(root)
+
+            # the L1_2 exit selected on the map: no travel before Take
+            markers = panel.journey_markers
+            exit_marker = marker_of(markers, 'exit', script='tg_exit_L1_2.scr')
+            self.assertIn((70, 210, 235),
+                          [image_color(label, corner) for corner in
+                           ((exit_marker['box'][0], exit_marker['box'][1]),
+                            (exit_marker['box'][2], exit_marker['box'][3]))])
+            actor_before = dict(panel.journey_actor_choice)
+            level_before = session.level
+            walker_before = (session.walker.x, session.walker.y)
+            point = clear_icon_point(exit_marker, markers)
+            x, y, offset = self._send_image(root, panel, point)
+            choice = panel.journey_exit_choice
+            exit_rows = session.exit_rows()
+            exit_index = next(i for i, row in enumerate(exit_rows)
+                              if row['script'] == 'tg_exit_L1_2.scr')
+            exit_row = exit_rows[exit_index]
+            exit_combo = self._exit_combo(panel)
+            self.assertEqual(choice['script'], exit_row['script'])
+            self.assertEqual(choice['target'], exit_row['target'])
+            self.assertEqual(choice['entry_token'], exit_row['entry_token'])
+            self.assertEqual(choice['command'], exit_row['command'])
+            self.assertEqual(exit_combo.current(), exit_index)
+            self.assertIn('tg_exit_L1_2', str(exit_combo.get()))
+            self.assertIn('Journey exit selected', text_of(status))
+            self.assertEqual(panel.journey_actor_choice, actor_before)
+            self.assertEqual(session.level, level_before)
+            self.assertEqual((session.walker.x, session.walker.y),
+                             walker_before)
+            self.assertIsNone(session.view)
+            data['steps'].append({
+                'action': 'rclick-exit', 'image_point': list(point),
+                'widget_point': [x, y], 'offset': list(offset),
+                'choice': {key: choice[key] for key in
+                           ('script', 'target', 'entry_token')},
+                'combo_index': exit_index,
+                'combo_row': str(exit_combo.get())})
+
+            # Take is a transition, not a walk: the walker jumps in one update
+            motion = getattr(panel, 'journey_motion', None)
+            motion_index = None if motion is None else motion.get('index')
+            button(panel, 'Take selected exit').invoke()
+            root.update()
+            self.assertEqual(session.level, 'l1_2')
+            self.assertEqual((session.walker.x, session.walker.y),
+                             (3714, 463))
+            self.assertIn('x=3714 y=463', text_of(status))
+            self.assertIsNone(panel.journey_actor_choice)
+            self.assertIs(getattr(panel, 'journey_motion', None), motion)
+            if motion is not None:
+                self.assertEqual(motion.get('index'), motion_index)
+            arrival = freeze(session)
+            frozen['arrival'] = arrival
+            data['arrival'] = summary(arrival)
+            self.assertEqual(arrival['walker'], ['l1_2', 3714, 463])
+            self.assertEqual(earned(arrival), earned(after_kotar))
+            self._hidden(root)
+
+            # the priest caption, outside every icon
+            markers = panel.journey_markers
+            priest = marker_of(markers, 'actor',
+                               person_id='L0.P741_priest1')
+            point = caption_point(priest, markers)
+            self.assertEqual(journey_map_marker_hit(markers, *point),
+                             (priest, None))
+            motion_before = getattr(panel, 'journey_motion', None)
+            x, y, offset = self._send_image(root, panel, point)
+            self.assertEqual(panel.journey_actor_choice,
+                             {'person_id': 'L0.P741_priest1',
+                              'position': list(priest['position'])})
+            self.assertIs(getattr(panel, 'journey_motion', None), motion_before)
+            self.assertIsNone(session.view)
+            data['steps'].append({
+                'action': 'rclick-priest-caption', 'image_point': list(point),
+                'widget_point': [x, y], 'offset': list(offset),
+                'choice': panel.journey_actor_choice})
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            motion = panel.journey_motion
+            self.assertEqual(motion['kind'], 'actor')
+            self.assertEqual(motion['person_id'], 'L0.P741_priest1')
+            self.assertGreater(len(motion['steps']), 0)
+            data['priest_steps'] = len(motion['steps'])
+            self._wait_page(root, session, 5224)
+            data['pages'].append(5224)
+            self.assertEqual(list(session.view['selectable_keys']), [568])
+            self.assertEqual(self._reply_by_key(root, panel, session,
+                                               568, data), None)
+            data['pages'].append(None)
+            after_priest = freeze(session)
+            frozen['after_priest'] = after_priest
+            data['after_priest'] = summary(after_priest)
+            self.assertEqual(earned(after_priest), earned(after_kotar))
+            self.assertEqual(session.hero_owner.current_owner
+                             .count_reference(1019), 1)
+            self._hidden(root)
+
+        # no journey audio in the acceptance run
+        with mock.patch.dict(os.environ, {'ZLATO2RE_JOURNEY_AUDIO': '0'}):
+            runner.run(driver)
+        self.assertEqual(runner.errors, [])
+
+        # the retained list path as the control for the earned fields
+        control = HiddenJourney()
+        control_data = {}
+
+        def control_driver(root):
+            panel = self._panel(root)
+            session = control.sessions[0]
+            combo = self._actor_combo(panel)
+            index = next(i for i, value in enumerate(combo['values'])
+                         if 'L1_3.P1_Kotar' in str(value))
+            combo.current(index)
+            combo.event_generate('<<ComboboxSelected>>')
+            root.update()
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            for key in (13649, 15021, 13699):
+                keys = list(session.view['selectable_keys'])
+                numbered_replies(panel)[keys.index(key)].invoke()
+                root.update()
+            control_data['after_kotar'] = freeze(session)
+            exit_combo = self._exit_combo(panel)
+            index = next(i for i, value in enumerate(exit_combo['values'])
+                         if 'tg_exit_L1_2' in str(value))
+            exit_combo.current(index)
+            exit_combo.event_generate('<<ComboboxSelected>>')
+            root.update()
+            button(panel, 'Take selected exit').invoke()
+            root.update()
+            control_data['arrival'] = freeze(session)
+            combo = self._actor_combo(panel)
+            index = next(i for i, value in enumerate(combo['values'])
+                         if 'P741_priest1' in str(value))
+            combo.current(index)
+            combo.event_generate('<<ComboboxSelected>>')
+            root.update()
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            self._wait_page(root, session, 5224)
+            numbered_replies(panel)[0].invoke()
+            root.update()
+            control_data['after_priest'] = freeze(session)
+
+        with mock.patch.dict(os.environ, {'ZLATO2RE_JOURNEY_AUDIO': '0'}):
+            control.run(control_driver)
+        self.assertEqual(control.errors, [])
+        for stage in ('after_kotar', 'arrival', 'after_priest'):
+            self.assertEqual(earned(control_data[stage]),
+                             earned(frozen[stage]), stage)
+        os.makedirs(MANIFEST_DIR, exist_ok=True)
+        with open(os.path.join(MANIFEST_DIR, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({'route': 'map right-click only',
+                       'control': 'retained combo path',
+                       'earned_equal_across_paths': True,
+                       **data}, stream, ensure_ascii=False, indent=2,
+                      default=list)
+
+    def test_map_selection_safety(self):
+        """Refusals through the same controls keep a usable state."""
+        runner = HiddenJourney()
+        data = {'refusals': [], 'replies': []}
+
+        def driver(root):
+            panel = self._panel(root)
+            session = runner.sessions[0]
+            status = panel.journey_status
+
+            def selected_point(marker, markers):
+                return clear_icon_point(marker, markers)
+
+            def refused(point, needle):
+                before = freeze(session)
+                motion = getattr(panel, 'journey_motion', None)
+                choice = panel.journey_actor_choice
+                level = session.level
+                view = None if session.view is None else session.view['phrase_key']
+                walker = (session.walker.x, session.walker.y)
+                self._send_image(root, panel, point)
+                self.assertIn(needle, text_of(status))
+                self.assertEqual(panel.journey_actor_choice, choice)
+                self.assertIs(getattr(panel, 'journey_motion', None), motion)
+                self.assertEqual(session.level, level)
+                self.assertEqual(None if session.view is None
+                                 else session.view['phrase_key'], view)
+                self.assertEqual((session.walker.x, session.walker.y), walker)
+                self.assertEqual(earned(freeze(session)), earned(before))
+                data['refusals'].append({'needle': needle,
+                                         'status': text_of(status)[:160]})
+
+            markers = list(panel.journey_markers)
+            guardian = marker_of(markers, 'actor',
+                                 person_id='L1_2.P134_Svetlograd_Guardian')
+            self._send_image(root, panel, selected_point(guardian, markers))
+            self.assertEqual(panel.journey_actor_choice['person_id'],
+                             'L1_2.P134_Svetlograd_Guardian')
+            # an unavailable actor row (duplicate person id) refuses at Go
+            combo = self._actor_combo(panel)
+            duplicate = next(i for i, value in enumerate(combo['values'])
+                             if 'L0.P744_oficer1' in str(value))
+            combo.current(duplicate)
+            combo.event_generate('<<ComboboxSelected>>')
+            root.update()
+            motion = getattr(panel, 'journey_motion', None)
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            self.assertIn('ambiguous in the current scene', text_of(status))
+            self.assertIs(getattr(panel, 'journey_motion', None), motion)
+            self.assertIsNone(session.view)
+            data['refusals'].append({'needle': 'duplicate row',
+                                     'status': text_of(status)[:160]})
+            # a valid selection again, then the open page
+            markers = list(panel.journey_markers)
+            kotar = marker_of(markers, 'actor', person_id='L1_3.P1_Kotar')
+            self._send_image(root, panel, selected_point(kotar, markers))
+            self.assertEqual(panel.journey_actor_choice['person_id'],
+                             'L1_3.P1_Kotar')
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            self.assertEqual(session.view['phrase_key'], 16546)
+            markers = list(panel.journey_markers)
+            exit_marker = marker_of(markers, 'exit',
+                                    script='tg_exit_L1_2.scr')
+            refused(selected_point(exit_marker, markers),
+                    'dismiss the open page first')
+            self.assertIsNone(panel.journey_exit_choice)
+            self.assertEqual(self._reply_by_key(root, panel, session,
+                                                13649, data), 12711)
+            refused(selected_point(marker_of(panel.journey_markers, 'actor',
+                                             person_id='L1_3.P1_Kotar'),
+                                   panel.journey_markers),
+                    'dismiss the open page first')
+            self.assertEqual(self._reply_by_key(root, panel, session,
+                                                15021, data), 15151)
+            self.assertEqual(self._reply_by_key(root, panel, session,
+                                                13699, data), None)
+            # the control path to L1_2, where the map is dense enough for
+            # the remaining cases
+            exit_combo = self._exit_combo(panel)
+            index = next(i for i, value in enumerate(exit_combo['values'])
+                         if 'tg_exit_L1_2' in str(value))
+            exit_combo.current(index)
+            exit_combo.event_generate('<<ComboboxSelected>>')
+            root.update()
+            button(panel, 'Take selected exit').invoke()
+            root.update()
+            self.assertEqual(session.level, 'l1_2')
+            self.assertIsNone(panel.journey_actor_choice)
+
+            markers = list(panel.journey_markers)
+            # ambiguous icon overlap: two real icons share pixels
+            ambiguous = None
+            for left_index, left in enumerate(markers):
+                if left['kind'] != 'actor':
+                    continue
+                for right in markers[left_index + 1:]:
+                    if right['kind'] != 'actor':
+                        continue
+                    point = overlap_point(left['box'], right['box'], markers,
+                                          ignore=(left, right))
+                    if point is not None:
+                        ambiguous = (left, right, point)
+                        break
+                if ambiguous is not None:
+                    break
+            self.assertIsNotNone(ambiguous, 'no natural icon overlap')
+            left, right, point = ambiguous
+            refused(point, 'ambiguous markers')
+            data['ambiguous'] = {'left': left['person_id'],
+                                 'right': right['person_id'],
+                                 'point': list(point)}
+            self._send_image(root, panel, selected_point(left, markers))
+            self.assertEqual(panel.journey_actor_choice['person_id'],
+                             left['person_id'])
+            # icon priority: a caption under another icon selects the icon
+            priority = None
+            for icon in markers:
+                if icon['kind'] != 'actor':
+                    continue
+                for caption in markers:
+                    if caption is icon or not caption.get('label_box'):
+                        continue
+                    point = overlap_point(icon['box'], caption['label_box'],
+                                          markers, ignore=(icon, caption))
+                    if point is not None:
+                        priority = (icon, caption, point)
+                        break
+                if priority is not None:
+                    break
+            self.assertIsNotNone(priority, 'no natural icon/caption overlap')
+            icon, caption, point = priority
+            self._send_image(root, panel, point)
+            self.assertEqual(panel.journey_actor_choice['person_id'],
+                             icon['person_id'])
+            self.assertIn(icon['person_id'], text_of(status))
+            data['priority'] = {'icon': icon['person_id'],
+                                'caption': caption['person_id'],
+                                'point': list(point)}
+            # a one-shot speaker read failure: consumed, restored, retried
+            markers = list(panel.journey_markers)
+            priest = marker_of(markers, 'actor',
+                               person_id='L0.P741_priest1')
+            point = selected_point(priest, markers)
+            real_reader = session.speaker_rows
+            calls = []
+
+            def failing_reader():
+                calls.append(1)
+                raise RuntimeError('injected speaker read failure')
+
+            session.speaker_rows = failing_reader
+            try:
+                refused(point, 'current speakers unavailable')
+            finally:
+                del session.speaker_rows
+            self.assertEqual(calls, [1])
+            self.assertEqual(session.speaker_rows, real_reader)
+            self._send_image(root, panel, point)
+            self.assertEqual(panel.journey_actor_choice['person_id'],
+                             'L0.P741_priest1')
+            # a stale marker position refuses and the same click recovers
+            markers = list(panel.journey_markers)
+            priest = marker_of(markers, 'actor',
+                               person_id='L0.P741_priest1')
+            point = selected_point(priest, markers)
+            saved = list(priest['position'])
+            priest['position'] = [0, 0]
+            try:
+                chose = dict(panel.journey_actor_choice)
+                self._send_image(root, panel, point)
+                self.assertIn('no longer current at', text_of(status))
+                self.assertEqual(panel.journey_actor_choice, chose)
+                data['refusals'].append({'needle': 'stale marker',
+                                         'status': text_of(status)[:160]})
+            finally:
+                priest['position'] = saved
+            self._send_image(root, panel, point)
+            self.assertEqual(panel.journey_actor_choice['person_id'],
+                             'L0.P741_priest1')
+            # the selector changed after the right-click: Go follows it
+            markers = list(panel.journey_markers)
+            other = next(marker for marker in markers
+                         if marker['kind'] == 'actor'
+                         and marker['person_id'] != 'L0.P741_priest1')
+            self._send_image(root, panel, selected_point(other, markers))
+            self.assertEqual(panel.journey_actor_choice['person_id'],
+                             other['person_id'])
+            combo = self._actor_combo(panel)
+            index = next(i for i, value in enumerate(combo['values'])
+                         if 'L0.P741_priest1' in str(value))
+            combo.current(index)
+            combo.event_generate('<<ComboboxSelected>>')
+            root.update()
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            motion = panel.journey_motion
+            self.assertEqual(motion['kind'], 'actor')
+            self.assertEqual(motion['person_id'], 'L0.P741_priest1')
+            # during that walk another selection is refused
+            markers = list(panel.journey_markers)
+            refused(selected_point(marker_of(markers, 'actor',
+                                             person_id=other['person_id']),
+                                   markers),
+                    'stop the active ground route first')
+            self.assertEqual(panel.journey_actor_choice['person_id'],
+                             'L0.P741_priest1')
+            self._wait_page(root, session, 5224)
+            self.assertEqual(list(session.view['selectable_keys']), [568])
+            self._reply_by_key(root, panel, session, 568, data)
+            # a stale choice at Go refuses, then the same Go succeeds
+            markers = list(panel.journey_markers)
+            priest = marker_of(markers, 'actor',
+                               person_id='L0.P741_priest1')
+            self._send_image(root, panel, selected_point(priest, markers))
+            calls = []
+            session.speaker_rows = failing_reader
+            try:
+                motion = getattr(panel, 'journey_motion', None)
+                button(panel, 'Go to selected actor').invoke()
+                root.update()
+                self.assertIn('Journey actor refused', text_of(status))
+                self.assertIs(getattr(panel, 'journey_motion', None), motion)
+                self.assertEqual(panel.journey_actor_choice['person_id'],
+                                 'L0.P741_priest1')
+            finally:
+                del session.speaker_rows
+            self.assertEqual(calls, [1])
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            self._wait_page(root, session, 5224)
+            self._reply_by_key(root, panel, session, 568, data)
+            self._hidden(root)
+
+        with mock.patch.dict(os.environ, {'ZLATO2RE_JOURNEY_AUDIO': '0'}):
+            runner.run(driver)
+        self.assertEqual(runner.errors, [])
+        with open(os.path.join(MANIFEST_DIR, 'safety.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(data, stream, ensure_ascii=False, indent=2,
+                      default=list)
 
 
 if __name__ == '__main__':
