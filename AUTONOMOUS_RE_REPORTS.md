@@ -24,3 +24,14 @@
 - test_skirmish_viewer_path -k cast_refusal 1 OK, test_skirmish_ui 18 OK, test_training_walk 94 OK. evidence/rl5-cast-busy-refusal-and-restore-20261220.json.
 - Remaining r1 items: the unaffordable cast on an idle hero turn; details-scrolling reachability is asserted (the Cast control is laid out).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2746, "iteration_id": "Iteration2746", "cycle_id": "RE-C601", "started_utc": "2026-12-20T13:04:04.097831+00:00"} -->
+
+<!-- re-report {"iteration": 2746, "iteration_id": "Iteration2746", "cycle_id": "RE-C601", "outcome": "completed", "body_sha256": "905e9203dda5cca6a54581213c3b9c8541325676e870049e5202830bacadf4cf"} -->
+## Iteration2746 (RE-C601 r1/G4): an unaffordable cast keeps the choice
+
+- Found while writing the test (the cast loop never terminated): run_demo_cast advanced the spellbook index BEFORE the projection, so every refused attempt consumed the next entry; a projection exception was also swallowed with no installed reason.
+- Fix: the index advances only when the cast is admitted, and an exception is shown as 'Demo cast <tech> failed: <reason>'.
+- Measured at both sizes: one successful dark_boiling_blood cast (pools [37,18], LIFE 60), then dark_control_last refused as unaffordable with pools, LIFE, mirror, cast index (1) and RNG unchanged; a matched quiet run with the same one cast and no refused attempt is equal before the next move and settles identically (final pools [37,17], moved true, equal RNG).
+- test_skirmish_viewer_path -k unaffordable 1 OK. evidence/rl5-unaffordable-cast-keeps-choice-20261220.json.
+<!-- /re-report -->

@@ -1,0 +1,19 @@
+{
+  "title": "An unaffordable cast is refused without consuming the spellbook choice",
+  "date": "2026-12-20",
+  "iteration": "Iteration2746",
+  "cycle": "RE-C601 r1/G4",
+  "base_commit": "3673f45a63",
+  "prior": "evidence/rl5-cast-busy-refusal-and-restore-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k unaffordable"
+  ],
+  "behavior": {
+    "defect_found": "The unaffordable-cast loop never terminated: run_demo_cast advanced state['cast_index'] BEFORE the projection, so every refused attempt consumed the next spellbook entry (and a projection exception was swallowed with no installed reason).",
+    "fact": "run_demo_cast now advances the choice only when the projection admits the cast, and a projection exception is shown as 'Demo cast <tech> failed: <reason>' instead of being silent. Measured at 1280x720 and 1440x1040: one successful dark_boiling_blood cast (pools [37, 18], LIFE 60), then dark_control_last is refused as unaffordable with pools, LIFE, saved mirror, cast index (1) and the RNG state all unchanged. A matched quiet run with the same one cast and no refused attempt has the same state and settles identically after the next legal move (final pools [37, 17], moved true, equal RNG).",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY; deterministic projection (draw 0), the hero does not die in these casts, the test casts at most 8 times. The first successful cast in this run is dark_boiling_blood and the refused one dark_control_last - the order follows the loaded spellbook.",
+  "state_integrity": {"recorded_at_iteration": 2746},
+  "port_only": true
+}

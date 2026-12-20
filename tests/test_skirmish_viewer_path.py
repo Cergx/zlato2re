@@ -9338,6 +9338,123 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertEqual(fresh['pools_before'][0] - fresh['life'],
                              fresh['life_delta'])
 
+    def test_training_unaffordable_cast(self):
+        """An unaffordable cast on an idle hero turn is refused; the matched
+        quiet run through the next legal action is equal."""
+        import json
+        out = os.path.join(ROOT, 'runs', 're-c600-2734')
+        os.makedirs(out, exist_ok=True)
+        for width, height in ((1280, 720), (1440, 1040)):
+            busy = {'size': [width, height], 'casts': 0}
+            self._hidden_run(
+                width, height,
+                lambda ctx, run=busy: self._unaffordable_drive(ctx, run,
+                                                              None),
+                ('--training-mode', 'full'))
+            quiet = {'size': [width, height], 'casts': 0}
+            self._hidden_run(
+                width, height,
+                lambda ctx, run=quiet:
+                    self._unaffordable_drive(ctx, run, busy['casts']),
+                ('--training-mode', 'full'))
+            with open(os.path.join(out, 'unaffordable-%dx%d.json'
+                                   % (width, height)), 'w',
+                      encoding='utf-8') as stream:
+                json.dump({'busy': {k: v for k, v in busy.items()
+                                    if k != 'labels'},
+                           'quiet': {k: v for k, v in quiet.items()
+                                     if k != 'labels'}},
+                          stream, indent=1, default=str)
+            refusal = busy['refusal']
+            # the installed reason is a cast refusal, not a busy wait
+            self.assertIn('refused', refusal['label'].lower(), (width, height))
+            # nothing debited, no choice consumed, no RNG advance
+            self.assertEqual(refusal['before'], refusal['after'],
+                             (width, height))
+            # the matched quiet run equals the state just before the refusal
+            self.assertEqual(quiet['before_next'], refusal['before'],
+                             (width, height))
+            # and the next legal action settles identically
+            self.assertEqual(quiet['final'], busy['final'], (width, height))
+            self.assertEqual(quiet['final']['rng'], busy['final']['rng'])
+            self.assertTrue(busy['final']['moved'])
+
+    def _unaffordable_drive(self, ctx, run, stop_after):
+        """Cast until a refusal (stop_after None) or exactly stop_after
+        successful casts, then one legal move; sample the model."""
+        import time
+        import tkinter
+        root = ctx['root']
+        training, end, attack, ground = ctx['find'](root)
+
+        def widgets(parent):
+            out = [parent]
+            for child in parent.winfo_children():
+                out.extend(widgets(child))
+            return out
+
+        cast = next(w for w in widgets(root)
+                    if isinstance(w, tkinter.Button)
+                    and str(w.cget('text')).startswith('Cast demo spell'))
+        training.invoke()
+        root.update()
+        ui = ctx['captured'][-1]
+        mv = ui.movement
+        sk = ui.state['skirmish']
+        st = sk['state']
+
+        def sample():
+            return {'pools': list(st['pools']['hero']),
+                    'life': st['life']['hero'],
+                    'alive': st['alive']['hero'],
+                    'mirror': list((ui.state.get('saved_cast')
+                                    or ((None,),))[0]),
+                    'cast_index': ui.state.get('cast_index'),
+                    'rng': sk['rng'].getstate()}
+
+        done = 0
+        while (stop_after is None or done < stop_after) and done < 8:
+            before = sample()
+            if not before['alive']:
+                break
+            cast.invoke()
+            root.update()
+            after = sample()
+            if after == before:
+                # a refusal: record it with its installed reason
+                run['refusal'] = {'before': before, 'after': after,
+                                  'label': str(ui.label.cget('text'))}
+                break
+            done += 1
+        else:
+            before = sample()
+            run['refusal'] = {'before': before, 'after': before,
+                              'label': 'no refusal after %d casts' % done}
+        run['casts'] = done
+        run['before_next'] = before
+        # the next legal action: a ground order that settles
+        start = tuple(mv.current_cell)
+        accepted = False
+        for delta in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            cell = (start[0] + delta[0], start[1] + delta[1])
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            x, y = (round(v) for v in view.world_to_widget(
+                (cell[0] * 12 + 6, cell[1] * 9 + 4)))
+            ctx['click'](ground, x, y)
+            if ui.state.get('walk_command') is not None:
+                accepted = True
+                break
+        if accepted:
+            stop = time.monotonic() + 60
+            while time.monotonic() < stop:
+                root.update()
+                if ui.state.get('walk_command') is None:
+                    break
+                time.sleep(0.002)
+        final = sample()
+        final['moved'] = accepted and tuple(mv.current_cell) != start
+        run['final'] = final
+
     def _cast_refusal_drive(self, ctx, run):
         import time
         import tkinter

@@ -4717,7 +4717,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                          'spellbook choice is kept' % reason)
                 return
         index = state.get('cast_index', 0) % len(techs)
-        state['cast_index'] = index + 1
         tech = techs[index]
         # Shared-state rule: when a skirmish battle is active the
         # cast reads/writes THAT state (pools/life), and saved_cast
@@ -4734,9 +4733,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             result = spell_cast_projection(
                 pools_now, cast_inputs[1], cast_inputs[2],
                 cast_inputs[3], tech)
-        except Exception:
+        except Exception as exc:
+            label.configure(text='Demo cast %s failed: %s' % (tech, exc))
             return
         if result.get('cast'):
+            # only a cast consumes the spellbook choice
+            state['cast_index'] = index + 1
             state['saved_cast'] = (
                 (result['target_life'], result['caster_ep'],
                  result['caster_ap']),) + tuple(cast_inputs[1:])
