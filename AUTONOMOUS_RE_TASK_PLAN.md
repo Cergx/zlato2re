@@ -1,95 +1,78 @@
-<!-- re-plan {"cycle_id":"RE-C600","revision":4,"status":"active","type":"offline PORT_ONLY RL_5 Training turn feedback","global_milestone":"G4","baseline_iteration":2733,"review_baseline":2742,"N":1,"latest_review":"reviews/review-RE-C600-r3.md","decision":"revise_approach","preserved_iterations":[2734,2735,2736,2737,2738,2739,2740,2741,2742],"cycle_hard_max":10,"next_iteration":2743,"review_by_iteration":2744,"review_by_exclusive":true,"review_due_after_iteration":2743,"operator_loop_command_required":true,"authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
-# RE-C600 r4/G4 — End turn once, then give one order
+<!-- re-plan {"cycle_id":"RE-C601","revision":1,"status":"active","type":"offline PORT_ONLY RL_5 Training self-cast and movement","global_milestone":"G4","baseline_iteration":2743,"review_baseline":2743,"N":6,"latest_review":"reviews/review-RE-C600.md","cycle_hard_max":10,"next_iteration":2744,"review_by_iteration":2750,"review_by_exclusive":true,"review_due_after_iteration":2749,"operator_loop_command_required":true,"authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
+# RE-C601 r1/G4 — Cast a known self-spell, then move on the balance
 
-[Interval review](reviews/review-RE-C600-r3.md) · [r3 acceptance](reviews/archive/RE-C600/task-plan-r3.md) · [Nine preserved reports](reviews/archive/RE-C600/iteration-reports-r3-to-r4.md)
+[Latest review](reviews/review-RE-C600.md) · [Successor recommendation](reviews/review-RE-C600-r4.md) · [Casting scope](docs/RE_TASKS.md#L45)
 
-**Same player outcome.** In RL_5 Training the player can read the last
-result, round, acting side, AP and LIFE after a shot or refusal, tell when
-to wait and execute the indicated action on each normal return. Waiting
-does not guarantee survival.
+**Player outcome.** In RL_5 Training, use one known self-spell, read its
+cost and effect and make a legal move with the AP actually left. Refused
+casts explain why and spend nothing. Leaving Training restores the original
+state. This is one offline PORT_ONLY outcome, not another C600 handback check.
 
-**Why change the observation point?** End turn at AP 6 led to a living
-round-3 return in all eight retained runs. But after `invoke()` the four
-1440×1040 runs already show Ilon deciding an approach. In all eight the
-`next-order` cell is (69,86) with AP 28, then `order_cell` is (77,85).
-The [driver](tests/test_skirmish_viewer_path.py#L9453-L9463) can try another
-destination if the first walk finishes inside the click. Its model comparison
-ends before either order. These samples establish movement, not one order.
+## Follow the action from the loaded save to the next move
 
-## Iteration 2743 — follow one command through handback and settlement
+1. **Establish admission.** In the withdrawn production viewer with
+   `--play rl_5 --training-mode full`, trace the [loaded hero, known entries
+   and pools](replay/input_play.py#L917-L930). Record the actual save identity,
+   ordered eligible entries, stats, skills and live starting LIFE/EP/AP.
+   Verify the [Cast control](replay/input_play.py#L11744-L11770) and readout
+   are reachable in the real layout, including [details scrolling](replay/input_play.py#L2100-L2134)
+   as needed. A widget reference alone is insufficient. Prefer
+   `dark_boiling_blood` if known and admitted. Use only a sourced known
+   self-cast with a supported effect. The [L1_3 example](evidence/viewer-cast-button-tk-20261215.json)
+   does not establish RL_5 inputs or acceptance.
+2. **Cast and spend the balance in the same battle.** Establish an affordable
+   living hero turn with room to move through ordinary play. Derive costs and
+   effect from the entry and pre-cast values via the [projection](replay/scenario_demo.py#L66-L94).
+   Record the installed command, selected entry, result and live state before
+   and after one invocation. Require exactly one EP/AP debit and LIFE effect,
+   correct alive state, and agreement between display, battle, movement AP and
+   [saved cast mirror](replay/skirmish_ui.py#L1328-L1342). Check the
+   [callback's direct writes](replay/input_play.py#L4688-L4749) before assuming
+   a defect. Follow the actual movement producer through a registered ground
+   order to its intended cell and settled cost. Require the reduced budget
+   throughout: no stale AP credit, lost LIFE/EP effect or duplicate charge.
+3. **Prove refusal and recovery.** Reach busy states through normal actions
+   (including NPC ownership) and an unaffordable cast on an otherwise idle
+   hero turn. Check the installed reason immediately. Compare with matched
+   quiet runs through settlement and the next legal action. No cast debit,
+   effect, consumed choice, changed turn, RNG advance or interrupted action
+   attributable to refusal. Distinguish normal progression from refusal.
+   Toggle Training off; compare with the [pre-Training snapshot](replay/skirmish_ui.py#L25-L59),
+   including cast selection, pools and movement. Re-enter and demonstrate a
+   fresh action without leaked costs, stale work or extra credit.
 
-Use the [joined withdrawn viewer](tests/test_skirmish_viewer_path.py#L9108-L9146)
-with full Training in `--play rl_5` at 1280×720 and 1440×1040. Pair busy
-and quiet for Attack with route preview on and body LMB with preview off.
-Record actual inputs, not just requested routes. A fallback is not a body
-shot. Retain the last-AP shot, first response, round-2 shot and retreat to
-(64,78), AP 26 → 6, in the same battle.
+## Verification and limits
 
-1. **Capture admission inside the command.** Check live hero ownership,
-   LIFE, positive AP, no pending handover, attack, walk or NPC run and the
-   installed readout. Invoke End turn once. Observe entry, [new run
-   assignment before refresh](replay/skirmish_ui.py#L1006-L1029), first
-   [NPC tick](replay/input_play.py#L7731-L7743), command return and response
-   completion in actual sequence. Bind snapshots to the same battle and
-   the new run, distinct from the first. Require one creation after entry
-   and a snapshot of its initial state before any advance. Keep the
-   post-return sample separate: [refresh](replay/input_play.py#L4232-L4242)
-   can process ticks inside `invoke()`. Do not suppress or delay them.
-2. **Follow one visible order.** On the living round-3 return capture the
-   installed return message, hero cell, pools and available action. Select
-   one legal destination before input, using (69,86) if admitted. Record
-   the actual hint, target, route and expected debit from the live movement
-   producer; distinguish displayed facts from calculated ones. Send one
-   registered ground click. Count dispatch, acceptance, walk start, steps,
-   AP charges and completion through the settled model and installed result.
-   Require one command, one completion, the intended cell and exact cost,
-   with no second action or extra charge. Accept synchronous completion;
-   no polling for a pending walk as proof and no retry on another cell.
-3. **Compare through the effect.** Preserve busy refusals and a matched
-   quiet control. Compare both ordered response journals, the admitted
-   order and its effects, round, owner, positions, LIFE, AP, ammo and both
-   RNG states **after settlement**. Separate refusal feedback and timing
-   from gameplay. Demonstrate rejection of a late snapshot and a duplicate
-   order. Fix the driver or product at the demonstrated cause; do not
-   infer a gameplay defect from the old polling loop alone.
+Use the [withdrawn viewer harness](tests/test_skirmish_viewer_path.py#L9108-L9146)
+at 1280×720 and 1440×1040. Observe dispatch and mutation before any nested
+refresh, allow synchronous completion and capture the settled result. Do not
+retry a delivered input to obtain a pending sample. Keep separate traces by
+run, size and branch under `runs/`. Retain actual inputs, failures, skips and
+callback errors. A fixture, model-only check or older save does not replace
+consumer acceptance. Fix demonstrated product or harness faults at their
+source in this outcome. Show red/green evidence for fixes and run focused
+viewer, cast, skirmish UI and Training movement checks as affected.
 
-Keep distinct traces by run, size, route and refusal mode under `runs/`;
-preserve existing observations. Retain stage order, inputs, callback errors,
-skips and red/green evidence. Use focused `test_skirmish_viewer_path`
-turn-feedback and last-AP cases plus adjacent `test_skirmish_ui` and
-`test_training_walk` checks. No fixture-only acceptance or speedup claim.
+No seeding, forced turns, invented targets, changes to spell rules, costs
+or RNG. The deterministic projection is not a native draw, general spellbook
+support or save persistence. Keep C8 parked without a sourced Client idle
+draw. No Journey, inventory, wear or unrelated feedback expansion.
 
-**Closure standard unchanged.** This one check does not discharge the
-remaining [r3 criteria](reviews/archive/RE-C600/task-plan-r3.md): route
-fidelity, fitted guidance and result retention through NPC announcement
-and refusal, exact installed presentation progression, immediate refusal
-checks and separate automatic, lethal, restore and restart controls. Preserve
-victory and cancellation. The AP-zero note alone is not complete guidance.
-Close partial if full acceptance is not established; no extra starts.
-
-## Accounting and boundaries
-
-`revise_approach` supersedes r3 only. Baseline **2733**. Preserve starts
-and completed reports **2734, 2735, 2736, 2737, 2738, 2739, 2740, 2741,
-2742**, counting late 2738 once. None failed, interrupted or unfinished.
-Early review after three of four starts since 2739. Review baseline
-**2742**, **N=1**: nine of ten consumed. Only **2743** remains. Mandatory
-closure review after it, before 2744, even on failure. No extension, reset,
-closed-cycle activation or reporter for this revision.
-
-Default verifies the revision, aligns STATE/NEXT and applies `revise`.
-Only after valid continuation gates record `begin` before substantive work.
-Keep local repairs, verification and recovery together. Review early only on
-acceptance, material invalidation, necessary protected change or repeated
-equivalent failures without a useful alternative. Stop immediately for
-safety, STOP or pause. Retain evidence, clean up, update STATE/NEXT, finish
-and commit locally.
-
-Offline PORT_ONLY. Withdraw root and children before updates. No state
-seeding, forced turns, changed rules, costs or RNG. No game, DXWnd, runtime
-changes, visible windows, focus, dialogs, audio, desktop probes, input or
-capture, gate bypass, legacy access or push. The [night window](runs/night-autonomy-20261220/session.json)
+Withdraw root and children before updates. No game, DXWnd, runtime changes,
+visible windows, focus, dialogs, audio, desktop probes, input or capture,
+gate bypass, legacy access or push. The [night window](runs/night-autonomy-20261220/session.json)
 expired on 20 December at 09:24:17Z; no extension. Protect immutable inputs
 and unrelated changes. No game data, PNGs, dumps or saves in commits.
-C8 stays parked without a sourced Client idle draw. No native parity,
-Journey, inventory, wear or save expansion.
+
+## Accounting
+
+Baseline and review baseline **2743**, **N=6**, first possible start **2744**.
+Review after six starts (2749, before 2750) or early on acceptance, material
+invalidation, necessary protected change or repeated equivalent failures
+without a useful alternative. Ten unique starts maximum including failed and
+interrupted work. These checkpoints are dependencies, not separate starts or
+a quota. Repair local problems and pivot within scope. Stop immediately for
+safety, STOP or pause. Default verifies the transition, aligns STATE, activates
+and completes C600 reporting before continuation. Under valid continuation
+gates record `begin` before substantive work; retain evidence, clean up,
+update STATE/NEXT, finish and commit locally.

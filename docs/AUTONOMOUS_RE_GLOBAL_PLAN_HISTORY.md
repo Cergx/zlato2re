@@ -1,3 +1,38 @@
+# 2026-12-20 — RE-C600 partial at ten starts; RE-C601 Training self-cast and movement
+
+G4, offline PORT_ONLY, baseline 2733. [r1](../reviews/review-RE-C600-r1.md)
+2734–2736, [r2](../reviews/review-RE-C600-r2.md) 2737–2739,
+[r3](../reviews/review-RE-C600-r3.md) 2740–2742,
+[r4](../reviews/archive/RE-C600/task-plan-r4.md) 2743.
+[Interval verdict](../reviews/review-RE-C600-r4.md) ·
+[Final review](../reviews/review-RE-C600.md) ·
+[Reports](../reviews/archive/RE-C600/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C600/closure.json).
+Ten completed reports, including late 2738 once. No failed, interrupted
+or unfinished start. Final review baseline 2742, N=1 spent.
+
+2734 kept the shot result through ordinary busy refusals. 2735–2737
+extended coverage to both sizes, quiet controls and the body-click route.
+2738 showed monotone sampled values, not exactly-once installed frames.
+2739 obtained a living second return. 2740 paired Attack/preview-on and
+body LMB/preview-off at both sizes, busy and quiet. 2741 added the
+nonterminal AP-zero handover note. Only 2734 and 2741 changed player
+feedback; combat rules did not change.
+
+2742–2743: retreat to (64,78), AP 26 → 6, End turn, distinct NPC response,
+living round-3 return and movement. Post-invocation sampling can miss the
+first advance. The order loop can send another input before journaling;
+the compared model precedes movement and events cover the first response.
+No single-order, exact cost or post-settlement equality claim. NPC announcements
+still replace results and pools; NPC refusals still promise control. Fitted
+guidance, route fidelity, exact presentation and branch controls remain open.
+No native parity or measured speedup.
+
+RE-C601 r1/G4, baseline 2743, N=6: verify an admitted self-spell from
+the RL_5 save through Cast, synchronized pools and a legal move, with
+refusal preservation, Training restore and fresh re-entry. C8 stays parked.
+Offline only; no extension of the expired night session.
+
 # 2026-12-20 — RE-C599 partial at ten starts; RE-C600 Training turn feedback
 
 G2, baseline 2723. [r1](../reviews/archive/RE-C599/task-plan-r1.md)
