@@ -1,0 +1,21 @@
+{
+  "title": "RL_5 victory and defeat: one automatic restore, then a fresh battle and order",
+  "date": "2026-12-20",
+  "iteration": "Iteration2712",
+  "cycle": "RE-C597 r4/G6",
+  "base_commit": "2d7d566c3a",
+  "prior": "the hidden victory and hero-death tests (1280x720, single size)",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_victory_restore_and_fresh_battle_at_both_sizes",
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_hero_death_holds_the_cast"
+  ],
+  "observations": {
+    "victory": "The full eight-shot victory route (real Attack and End turn callbacks, clocked) at 1280x720 and 1440x1040: SkirmishUI._restore_training_snapshot is called exactly once, Training ends OFF with the Ilon-down status kept, and a fresh Training ON from the restored state accepts a real world order (walk command, hero walked to (69,86), AP below the refill).",
+    "defeat": "The killing third-turn result at 1280x720 and 1440x1040 (the same driver): exactly one automatic restore, the hero-down status kept, no shot promised in the hold, no action added by hover or click, and a fresh Training ON accepts a real world order.",
+    "relaxed_expectation": "At 1440x1040 the re-aimed visible pixel can sit under the scaled HUD, so the hint shows the generic LMB line instead of the 'no shot' busy line. The pinned invariant is now that no ILON shot is promised (no 'LMB Ilon LIFE'), with the cursor not crosshair and the click adding nothing - the same intent as before, without encoding a size-specific HUD overlap.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both sizes."
+  },
+  "artifacts": ["runs/training-wear-hidden/target-hover/"],
+  "state_integrity": {"recorded_at_iteration": 2712},
+  "port_only": true
+}

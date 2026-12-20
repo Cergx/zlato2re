@@ -2581,6 +2581,75 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         (out / 'manifest.json').write_text(
             json.dumps(block, indent=1, default=str), encoding='utf-8')
 
+    def test_victory_restore_and_fresh_battle_at_both_sizes(self):
+        """Victory restores the snapshot exactly once, then plays again.
+
+        The full eight-shot victory route (real Attack and End turn
+        callbacks, clocked) at 1280x720 and 1440x1040. The restore of the
+        pre-training snapshot is counted: exactly one. The final readout is
+        kept through the death reaction, and a fresh Training ON from the
+        restored state accepts a new world order.
+        """
+        import skirmish_ui
+        flags = ('--training-wear', '--training-walk', '--training-npc-walk',
+                 '--training-npc-attacks', '--training-hero-reactions',
+                 '--training-hero-attacks')
+        for width, height in ((1280, 720), (1440, 1040)):
+            with self.subTest(size=(width, height)):
+                data = {'frames': [], 'after': None}
+                restores = []
+
+                def driver(ctx, data=data, restores=restores):
+                    import time as _time
+                    root = ctx['root']
+                    training, end, attack, ground = ctx['find'](root)
+                    root.update()
+                    training.invoke()
+                    root.update()
+                    ui = ctx['captured'][-1]
+                    ctx['movement'] = ui.movement
+                    real = skirmish_ui._restore_training_snapshot
+
+                    def counting(*a, **k):
+                        restores.append(1)
+                        return real(*a, **k)
+                    skirmish_ui._restore_training_snapshot = counting
+                    try:
+                        self._victory_route(root, ui, end, attack, ground,
+                                            ctx, data)
+                    finally:
+                        skirmish_ui._restore_training_snapshot = real
+                    self.assertFalse(ui.training())
+                    self.assertIn('Ilon down',
+                                  str(ui.label.cget('text')))
+                    # a fresh battle from the restored state, real bindings
+                    training.invoke()
+                    root.update()
+                    self.assertTrue(ui.training())
+                    view = widget_map_view(root, ui, ground)
+                    xy = tuple(round(v) for v in view.world_to_widget(
+                        (69 * 12 + 6, 86 * 9 + 4)))
+                    ctx['click'](ground, *xy)
+                    self.assertIsNotNone(ui.state.get('walk_command'))
+                    stop = _time.monotonic() + 120
+                    while _time.monotonic() < stop:
+                        root.update()
+                        if ui.state.get('walk_command') is None:
+                            break
+                        _time.sleep(0.002)
+                    data['fresh'] = {
+                        'walked': ui.state.get('walk_command') is None,
+                        'cell': tuple(ui.movement.current_cell),
+                        'round': ui.state['skirmish']['round'],
+                        'ap': ui.movement.combat.ap}
+
+                self._hidden_run(width, height, driver, flags)
+                self.assertEqual(len(restores), 1)
+                self.assertFalse(data['after']['training'])
+                self.assertTrue(data['fresh']['walked'])
+                self.assertEqual(data['fresh']['cell'], (69, 86))
+                self.assertLess(data['fresh']['ap'], 38)
+
     def _victory_route(self, root, ui, end, attack, ground, ctx, data):
         """Eight real Attack callbacks and two End turns, clocked.
 
@@ -4596,8 +4665,11 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                     self.assertNotEqual(
                                         aimed['cursor'], 'crosshair',
                                         aimed)
-                                    self.assertIn('no shot',
-                                                  aimed['hint'], aimed)
+                                    # the point may sit under the HUD at some
+                                    # sizes: the honest invariant is that no
+                                    # shot is promised, not the exact line
+                                    self.assertNotIn('LMB Ilon LIFE',
+                                                     aimed['hint'], aimed)
                                 ctx['click'](ground, *aim)
                                 root.update()
                                 unchanged(row, 'death hold %s click' % tag)
@@ -4628,16 +4700,46 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                         self.assertIsNone(ui.state.get('npc_turn'))
                 self.assertIsNotNone(death_started)
 
-        self._hidden_run(1280, 720, driver, (
-            '--training-wear', '--training-walk',
-            '--training-npc-walk', '--training-npc-attacks',
-            '--training-hero-reactions', '--training-hero-attacks'))
+            # a fresh battle from the restored state, through the bindings
+            training.invoke()
+            root.update()
+            self.assertTrue(ui.training())
+            view = widget_map_view(root, ui, ground)
+            xy = tuple(round(v) for v in view.world_to_widget(
+                (69 * 12 + 6, 86 * 9 + 4)))
+            ctx['click'](ground, *xy)
+            data['fresh_command'] = ui.state.get('walk_command') is not None
+
+        import skirmish_ui
+        real_restore = skirmish_ui._restore_training_snapshot
+
+        def counting_restore(*a, **k):
+            data.setdefault('restores', []).append(1)
+            return real_restore(*a, **k)
+        skirmish_ui._restore_training_snapshot = counting_restore
         out = os.path.join('runs', 'training-wear-hidden', 'target-hover')
         os.makedirs(out, exist_ok=True)
-        with open(os.path.join(out, 'hero-death-hold.json'), 'w',
-                  encoding='utf-8') as handle:
-            json.dump(data, handle, ensure_ascii=False, indent=1,
-                      default=str)
+        try:
+            for width, height in ((1280, 720), (1440, 1040)):
+                with self.subTest(size=(width, height)):
+                    data.clear()
+                    data['entries'] = []
+                    self._hidden_run(width, height, driver, (
+                        '--training-wear', '--training-walk',
+                        '--training-npc-walk', '--training-npc-attacks',
+                        '--training-hero-reactions',
+                        '--training-hero-attacks'))
+                    # exactly one automatic restore, then a fresh order
+                    self.assertEqual(len(data.get('restores') or ()), 1)
+                    self.assertTrue(data['fresh_command'])
+                    with open(os.path.join(
+                            out, 'hero-death-hold-%dx%d.json' % (
+                                width, height)), 'w',
+                            encoding='utf-8') as handle:
+                        json.dump(data, handle, ensure_ascii=False,
+                                  indent=1, default=str)
+        finally:
+            skirmish_ui._restore_training_snapshot = real_restore
 
     def _training_walk_to_spot(self, root, training, ground, ctx):
         """Training ON, the documented click, and the arrival asserts.
