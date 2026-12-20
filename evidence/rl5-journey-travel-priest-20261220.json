@@ -1,0 +1,18 @@
+{
+  "title": "Journey route: Kotar farewell, explicit L1_2 exit, priest page, leave - in withdrawn Tk",
+  "date": "2026-12-20",
+  "iteration": "Iteration2726",
+  "cycle": "RE-C599 r1/G2",
+  "base_commit": "3e24386c19",
+  "prior": "evidence/rl5-journey-actor-marker-select-20261220.json",
+  "reproduction": [
+    "python tests/test_journey_actor_marker.py"
+  ],
+  "behavior": {
+    "fact": "In the withdrawn production Journey (hidden root and Toplevels, widget commands, door-l1_3-slot.sav): right-click selects L1_3.P1_Kotar, Go opens page=16546; the three offered numbered replies lead to page=12711, page=15151 and then close the page; the tg_exit_L1_2 combo entry selected and 'Take selected exit' moves the walker to L1_2 at x=3714 y=463 (cell 309,51); selecting L0.P741_priest1 and Go walks (14 steps) and opens page=5224; the offered reply '*уйти*' closes it (no page in the status).",
+    "confidence": "PROVEN in the withdrawn production Tk panel; these page numbers are the port's calculated values (PORT_ONLY), not native parity."
+  },
+  "limits": "PORT_ONLY shared-session panel; the attended real-Tk harness was not run; the replies chosen are the first offered at each page, not the plan's named keys.",
+  "state_integrity": {"recorded_at_iteration": 2726},
+  "port_only": true
+}

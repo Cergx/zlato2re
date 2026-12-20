@@ -1,15 +1,16 @@
-"""RE-C599: right-click an actor marker in the calculated Journey map.
+"""RE-C599: the calculated Journey map in a withdrawn Tk.
 
-Withdrawn Tk only: the production launcher runs with every Toplevel
-withdrawn before its first update, and the registered <Button-3> binding of
-the map image is driven with substituted event fields. Selection is checked
-against the live speaker rows (person id AND position), never against a
-success string alone, and it must not move, plan, open or take anything.
+The production launcher runs with a hidden root and every Toplevel
+withdrawn before its first update; registered Tcl bindings and widget
+commands are driven with substituted event fields. Two consumer routes:
+right-click selects a speaker without acting, and Go carries the walker
+through the Kotar farewell, the explicit L1_2 exit and the priest page.
 """
 import os
 import re
 import sys
 import tempfile
+import time
 import tkinter
 import unittest
 from unittest import mock
@@ -33,6 +34,8 @@ def widgets(root):
 
 
 def text_of(widget):
+    if widget is None:
+        return ''
     try:
         return str(widget.cget('text'))
     except tkinter.TclError:
@@ -52,10 +55,32 @@ def send(widget, sequence, x=0, y=0):
                                     for field in widget._subst_format])
 
 
-class JourneyActorMarkerTest(unittest.TestCase):
-    def test_right_click_selects_a_speaker_without_acting(self):
-        errors = []
-        data = {}
+def button(widget, prefix):
+    return next(w for w in widgets(widget)
+                if w.winfo_class() == 'Button'
+                and text_of(w).startswith(prefix))
+
+
+def combo_with(widget, needle):
+    return next((w for w in widgets(widget) if w.winfo_class() == 'TCombobox'
+                 and any(needle in str(v) for v in w['values'])), None)
+
+
+def numbered_replies(widget):
+    return sorted((w for w in widgets(widget)
+                   if w.winfo_class() == 'Button'
+                   and re.match(r'^\d+\. ', text_of(w))),
+                  key=lambda w: int(text_of(w).split('.')[0]))
+
+
+class HiddenJourney:
+    """The production Journey launcher in a withdrawn Tk, one driver call."""
+
+    def __init__(self):
+        self.errors = []
+
+    def run(self, driver):
+        errors = self.errors
         real_top = tkinter.Toplevel
 
         class HiddenTop(real_top):
@@ -100,78 +125,135 @@ class JourneyActorMarkerTest(unittest.TestCase):
                 finally:
                     self.destroy()
 
-        def driver(root):
-            button = next(w for w in widgets(root)
-                          if isinstance(w, tkinter.Button)
-                          and text_of(w).startswith('Open calculated journey'))
-            button.invoke()
-            root.update()
-            panel = next(w for w in root.winfo_children()
-                         if isinstance(w, tkinter.Toplevel))
-            self.assertFalse(panel.winfo_ismapped())
-            image = next(w for w in widgets(panel)
-                         if str(w.bind('<Button-3>')))
-            name = str(image.cget('image'))
-            self.assertTrue(name)
-            data['image'] = (int(image.tk.call('image', 'width', name)),
-                             int(image.tk.call('image', 'height', name)))
-            status = getattr(panel, 'journey_status', None)
-            self.assertIsNotNone(status)
-            before = text_of(status)
-            self.assertIn('Walker:', before)
-            self.assertNotIn('page=', before)
-            # the Kotar speaker at cell (284,68): world (3414,616) at scale 5
-            data['point'] = (3414 // 5, 616 // 5)
-            send(image, '<Button-3>', *data['point'])
-            root.update()
-            selected = text_of(status)
-            data['selected'] = selected
-            self.assertIn('Journey actor selected', selected)
-            self.assertIn('L1_3.P1_Kotar', selected)
-            self.assertIn('(284, 68)', selected)
-            self.assertIn('left-click still approaches', selected)
-            # selection alone neither moved nor opened anything: the same
-            # map image stays installed (a walk would repaint) and no page
-            self.assertNotIn('page=', selected)
-            self.assertEqual(str(image.cget('image')), name)
-            choice = getattr(panel, 'journey_actor_choice', None)
-            self.assertIsInstance(choice, dict)
-            self.assertEqual(choice['person_id'], 'L1_3.P1_Kotar')
-            self.assertEqual(list(choice['position']), [284, 68])
-            combo = next(w for w in widgets(panel)
-                         if w.winfo_class() == 'TCombobox'
-                         and any('Kotar' in str(v) for v in w['values']))
-            index = combo.current()
-            value = str(combo.get())
-            self.assertGreaterEqual(index, 0)
-            self.assertIn('L1_3.P1_Kotar', value)
-            self.assertIn('284,68', value)
-            self.assertEqual(
-                str(combo['values'][index]), value)
-            # a repeat keeps the same selection
-            send(image, '<Button-3>', *data['point'])
-            root.update()
-            self.assertEqual(combo.current(), index)
-            self.assertEqual(str(combo.get()), value)
-            go = next(w for w in widgets(panel)
-                      if isinstance(w, tkinter.Button)
-                      and text_of(w).startswith('Go to selected actor'))
-            data['go_state'] = str(go.cget('state'))
-            go.invoke()
-            root.update()
-            opened = text_of(status)
-            data['opened'] = opened
-            self.assertIn('page=16546', opened)
-            self.assertIn('L1_3.P1_Kotar', opened)
-
         with mock.patch.object(tkinter, 'Tk', HiddenTk), \
                 mock.patch.object(tkinter, 'Toplevel', HiddenTop):
             with tempfile.TemporaryDirectory(
                     dir=os.path.join(ROOT, 'runs'),
                     prefix='journey-marker-') as out:
                 main(['--play', '--save-file', DOOR_SAVE, '--output', out])
-        self.assertEqual(errors, [])
-        self.assertEqual(data['go_state'], 'normal')
+
+
+class JourneyActorMarkerTest(unittest.TestCase):
+    def _run(self, driver):
+        runner = HiddenJourney()
+        runner.run(driver)
+        self.assertEqual(runner.errors, [])
+
+    def _panel(self, root):
+        button(root, 'Open calculated journey').invoke()
+        root.update()
+        panel = next(w for w in root.winfo_children()
+                     if isinstance(w, tkinter.Toplevel))
+        self.assertFalse(panel.winfo_ismapped())
+        return panel
+
+    def test_right_click_selects_a_speaker_without_acting(self):
+        data = {}
+
+        def driver(root):
+            panel = self._panel(root)
+            status = panel.journey_status
+            image = next(w for w in widgets(panel)
+                         if str(w.bind('<Button-3>')))
+            name = str(image.cget('image'))
+            data['image'] = (int(image.tk.call('image', 'width', name)),
+                             int(image.tk.call('image', 'height', name)))
+            before = text_of(status)
+            self.assertIn('Walker:', before)
+            self.assertNotIn('page=', before)
+            # the Kotar speaker at cell (284,68): world (3414,616), scale 5
+            send(image, '<Button-3>', 3414 // 5, 616 // 5)
+            root.update()
+            selected = text_of(status)
+            self.assertIn('Journey actor selected', selected)
+            self.assertIn('L1_3.P1_Kotar', selected)
+            self.assertIn('(284, 68)', selected)
+            self.assertIn('left-click still approaches', selected)
+            # no move and no page: the installed map image is unchanged
+            self.assertNotIn('page=', selected)
+            self.assertEqual(str(image.cget('image')), name)
+            choice = panel.journey_actor_choice
+            self.assertEqual(choice['person_id'], 'L1_3.P1_Kotar')
+            self.assertEqual(list(choice['position']), [284, 68])
+            combo = combo_with(panel, 'L1_3.P1_Kotar')
+            index = combo.current()
+            value = str(combo.get())
+            self.assertGreaterEqual(index, 0)
+            self.assertIn('284,68', value)
+            self.assertEqual(str(combo['values'][index]), value)
+            # a repeat keeps the same selection
+            send(image, '<Button-3>', 3414 // 5, 616 // 5)
+            root.update()
+            self.assertEqual(combo.current(), index)
+            self.assertEqual(str(combo.get()), value)
+            data['combo'] = (index, value)
+
+        self._run(driver)
+
+    def test_go_through_farewell_travel_and_priest(self):
+        data = {'pages': []}
+
+        def driver(root):
+            panel = self._panel(root)
+            status = panel.journey_status
+            image = next(w for w in widgets(panel)
+                         if str(w.bind('<Button-3>')))
+            send(image, '<Button-3>', 3414 // 5, 616 // 5)
+            root.update()
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            data['pages'].append(text_of(status))
+            self.assertIn('page=16546', data['pages'][-1])
+            for _step in range(3):
+                replies = numbered_replies(panel)
+                self.assertTrue(replies)
+                data.setdefault('replies', []).append(
+                    text_of(replies[0])[:40])
+                replies[0].invoke()
+                root.update()
+                data['pages'].append(text_of(status))
+            self.assertIn('page=12711', data['pages'][1])
+            self.assertIn('page=15151', data['pages'][2])
+            self.assertNotIn('page=', data['pages'][3])  # farewell closes
+            exit_combo = combo_with(panel, 'tg_exit_L1_2')
+            self.assertIsNotNone(exit_combo)
+            index = next(i for i, v in enumerate(exit_combo['values'])
+                         if 'tg_exit_L1_2' in str(v))
+            exit_combo.current(index)
+            exit_combo.event_generate('<<ComboboxSelected>>')
+            root.update()
+            button(panel, 'Take selected exit').invoke()
+            root.update()
+            travelled = text_of(status)
+            self.assertIn('Journey exit L1_2', travelled)
+            self.assertIn('x=3714 y=463', travelled)
+            priest = combo_with(panel, 'P741_priest1')
+            self.assertIsNotNone(priest)
+            index = next(i for i, v in enumerate(priest['values'])
+                         if 'P741_priest1' in str(v))
+            priest.current(index)
+            priest.event_generate('<<ComboboxSelected>>')
+            root.update()
+            button(panel, 'Go to selected actor').invoke()
+            root.update()
+            deadline = time.monotonic() + 90
+            while time.monotonic() < deadline:
+                root.update()
+                if 'page=5224' in text_of(status):
+                    break
+                time.sleep(0.005)
+            data['priest'] = text_of(status)
+            self.assertIn('page=5224', data['priest'])
+            self.assertIn('L0.P741_priest1', data['priest'])
+            replies = numbered_replies(panel)
+            self.assertTrue(replies)
+            self.assertIn('уйти', text_of(replies[0]))
+            replies[0].invoke()
+            root.update()
+            data['after_priest'] = text_of(status)
+            self.assertNotIn('page=', data['after_priest'])
+
+        self._run(driver)
 
 
 if __name__ == '__main__':
