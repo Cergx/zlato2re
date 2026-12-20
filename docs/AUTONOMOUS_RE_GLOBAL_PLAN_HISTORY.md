@@ -1,3 +1,29 @@
+# 2026-12-20 — RE-C603 completed at one start; RE-C604 cast effect duration
+
+G4, offline PORT_ONLY, baseline 2760. [r1](../reviews/review-RE-C603-r1.md) 2761.
+[Final review](../reviews/review-RE-C603-r1.md) ·
+[Reports](../reviews/archive/RE-C603/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C603/closure.json).
+One completed report; no late, failed, interrupted or unfinished start.
+
+2761: RED first - the cast's declared effect row never reached the consumer.
+The projection now carries effect_row/side_row/result_flags, and the consumer
+keeps a copy-on-write ledger record (entry, idspec, amount, flags, packed
+duration, source) that the Training snapshot captures/restores and a save
+load, discard or snapshot-less Training end clears. Both sizes:
+elem_brick_wall appends idspec 19, amount 16, flags 0x450, packed 0x200,
+matched against the entry's independent declaration; a busy attempt after the
+effect keeps the record and the selection while the NPC turn completes;
+off/on clean. Product code changed in this start. Every comparison is
+deterministic hidden-Tk PORT_ONLY sharing resolve_entry_cast; no native draw.
+The ledger is inert - nothing consumes the packed duration.
+
+RE-C604 r1/G4, baseline 2761, N=6: make the applied cast effect a live status
+record through the ported effect_rows model (status_append,
+tick_timed_durations), observe repacking and expiry at the two-minute boundary,
+and keep the Training lifecycle and refusals unchanged. C8 stays parked.
+Offline only.
+
 # 2026-12-20 — RE-C602 completed at seven starts; RE-C603 cast effect application
 
 G4, offline PORT_ONLY, baseline 2753. [r1](../reviews/review-RE-C602-r1.md)

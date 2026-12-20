@@ -1,24 +1,22 @@
-# Autonomous RE global plan — 2026-12-20 · Iteration 2760
+# Autonomous RE global plan — 2026-12-20 · Iteration 2761
 
-**RE-C602 closed completed at seven starts.** [Final review](reviews/review-RE-C602-r3.md).
-The spellbook selector became a real control: entries cast as themselves,
-a refused entry keeps the selection, a busy refusal is inert while the NPC
-turn equals a quiet branch, and an executed selected cast changes only its
-projected fields. All of it is deterministic hidden-Tk comparison of the
-PORT_ONLY projection. Entry 2 never executed, no valid no-cast control exists,
-and the cast's declared effect never reaches the consumer.
+**RE-C603 closed completed at one start.** [Final review](reviews/review-RE-C603-r1.md).
+An executed cast's declared effect row now reaches the consumer as a
+copy-on-write record with the Training snapshot lifecycle, matched at both
+sizes against the entry's independently loaded declaration. It remains a
+deterministic hidden-Tk comparison of the PORT_ONLY projection, and the record
+is inert: nothing consumes its packed duration.
 
 ## Current strategy
 
-**RE-C603 r1/G4 — [apply an executed cast's effect, not only its pools](AUTONOMOUS_RE_TASK_PLAN.md).**
-Baseline 2760, review baseline 2760, N=6, first possible start 2761.
-`spell_cast_projection` returns only pools/LIFE bookkeeping and `run_demo_cast`
-applies only those, so the resolver's `effect_row`/`side_row`/`result_flags`
-for `IDSPEC_BUFF` entries such as `elem_brick_wall` are dropped: a cast reports
-success while no declared effect exists in the consumer. Reproduce that first,
-carry the effect fields into the shared state as an effect ledger, verify them
-against the entry's declared specials and observe the lifecycle (Training off,
-re-entry, idle ticks) without weakening the refusal and isolation checks.
+**RE-C604 r1/G4 — [consume the cast effect as a live status record with expiry](AUTONOMOUS_RE_TASK_PLAN.md).**
+Baseline 2761, review baseline 2761, N=6, first possible start 2762.
+The port already owns the native record model (`effect_rows.status_append`,
+`tick_timed_durations`, `ctx_effect_records`, `modifier_value`): the applied
+row should enter it, be repacked while alive and disappear at expiry, with the
+Training lifecycle and refusals unchanged. If no ported reader consumes the
+HACKING resistance id, the plan requires recording that boundary instead of
+inventing a stat effect.
 
 This is a deterministic PORT_ONLY projection, not a native spellbook or
 random draw. Leave last-AP killing shots unclaimed and C8 parked without
