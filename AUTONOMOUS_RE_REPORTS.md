@@ -96,3 +96,15 @@
 - Limit: the projection shares `resolve_entry_cast` with the product, so this proves the wiring (restored inputs, index, mirror, pools), not the resolver's arithmetic; draw 0 is deterministic, not a native draw.
 - tests/test_skirmish_viewer_path.py -k cast_refusal 1 OK (23 s). No product code changed. evidence/rl5-reentry-fresh-cast-20261220.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2753, "iteration_id": "Iteration2753", "cycle_id": "RE-C601", "started_utc": "2026-12-20T15:41:59.474777+00:00"} -->
+
+<!-- re-report {"iteration": 2753, "iteration_id": "Iteration2753", "cycle_id": "RE-C601", "outcome": "completed", "body_sha256": "7ab4d21b75dd6ac494075a3e0dd88e9b5b3da83de6f3b38896941d301890e2fc"} -->
+## Iteration2753 (RE-C601 r3/G4): the refused cast's turn finishes normally and the next legal move matches a quiet branch on full state
+
+- Start recorded LATE after the work (counted normally, no new number).
+- Test-only extension of the cast-refusal drive: the captured NPC turn records its token/run identity and post-completion status; the sample now carries owner, round, alive, positions, hero cell, pending work, both `rng` and `arm_rng`; the ground order after the idle unaffordable cast is followed to settlement.
+- At 1280x720 and 1440x1040: token and run unchanged, not cancelled, run closed, slot empty, five ordered events equal to the quiet branch; `dark_control_last` refused with no state change including `arm_rng`; the ground order settles (73,81)->(73,82) for AP 38->35, leaves no pending walk/NPC/attack, and every sampled field equals the quiet run before and after settlement.
+- Limit: the process-local turn id is excluded from cross-run comparison; one ground step; the second cast is refused, so no second spell effect is compared.
+- tests/test_skirmish_viewer_path.py -k cast_refusal 1 OK (25 s). No product code changed. evidence/rl5-matched-continuation-full-state-20261220.json.
+<!-- /re-report -->

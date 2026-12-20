@@ -1,0 +1,18 @@
+{
+  "title": "Refused cast keeps one turn object that finishes normally; the next legal move matches the quiet branch on full state",
+  "date": "2026-12-20",
+  "iteration": "Iteration2753",
+  "cycle": "RE-C601 r3/G4",
+  "base_commit": "516c5d41b2",
+  "prior": "evidence/rl5-uninterrupted-continuation-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k cast_refusal"
+  ],
+  "behavior": {
+    "fact": "In the withdrawn RL_5 viewer at 1280x720 and 1440x1040 (--training-mode full), the NPC turn object captured at the busy Cast refusal keeps the same token and the same run object, is not marked cancelled, its run is closed and the npc_turn slot is empty after normal completion; its five ordered events equal the quiet branch that omitted only the Cast. The idle second cast is the dark_control_last unaffordable refusal with no state change, including both RNG states. The following ground order is accepted, settles, moves the hero (73,81)->(73,82) for AP 38->35, leaves no pending walk/NPC-turn/hero-attack, and every sampled field equals the quiet branch before and after settlement: owner, round, hero/Ilon/Zemfira positions, pending work, cast choice, LIFE/EP/AP, alive, saved mirror, both rng and arm_rng states and the hero cell.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY; the process-local turn id is excluded from cross-run comparison; one ground step is followed; the second cast is refused, so no second spell effect is compared; deterministic seeds.",
+  "state_integrity": {"recorded_at_iteration": 2753},
+  "port_only": true
+}

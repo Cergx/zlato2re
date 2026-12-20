@@ -9359,14 +9359,46 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertEqual(busy['returned'], quiet['busy']['returned'])
             self.assertEqual(busy['events'], quiet['busy']['events'])
             self.assertEqual(run['return'], quiet['return'])
-            # process-local ids (the turn object) differ between runs
+            # the same live turn object survived the refusal and finished
+            # normally once: same token and run, not cancelled, slot empty
+            self.assertTrue(busy['token_same'], where)
+            self.assertTrue(busy['run_same'], where)
+            self.assertFalse(busy['cancelled'], where)
+            self.assertTrue(busy['run_closed'], where)
+            self.assertTrue(busy['slot_empty'], where)
+            # the idle second cast is refused as unaffordable: no state
+            # change (including both RNG states) and the same in both runs
+            nxt = run['next_action']
+            self.assertIn('refused', nxt['label'].lower(), where)
+            self.assertEqual({k: v for k, v in nxt['before'].items()
+                              if k != 'turn'},
+                             {k: v for k, v in nxt['after'].items()
+                              if k != 'turn'}, where)
             self.assertEqual(
-                {k: v for k, v in run['next_action']['after'].items()
-                 if k != 'turn'},
-                {k: v for k, v in quiet['next_action']['after'].items()
-                 if k != 'turn'})
-            self.assertEqual(run['next_action']['label'],
-                             quiet['next_action']['label'])
+                {k: v for k, v in nxt['before'].items() if k != 'turn'},
+                {k: v for k, v in quiet['next_action']['before'].items()
+                 if k != 'turn'}, where)
+            self.assertEqual(nxt['label'], quiet['next_action']['label'])
+            # the next legal action, a ground order, is followed to
+            # settlement and matches the quiet branch on every sampled
+            # field: owner, round, positions, pending work, choice,
+            # LIFE/EP/AP, alive, mirror, both RNG states and cell
+            move = run['next_move']
+            move_q = quiet['next_move']
+            self.assertTrue(move['accepted'], where)
+            self.assertTrue(move['settled'], where)
+            self.assertTrue(move['moved'], where)
+            self.assertEqual(
+                {k: v for k, v in move['before'].items() if k != 'turn'},
+                {k: v for k, v in move_q['before'].items()
+                 if k != 'turn'}, where)
+            self.assertEqual(
+                {k: v for k, v in move['after'].items() if k != 'turn'},
+                {k: v for k, v in move_q['after'].items()
+                 if k != 'turn'}, where)
+            self.assertFalse(move['after']['pending']['walk_command'])
+            self.assertFalse(move['after']['pending']['npc_turn'])
+            self.assertFalse(move['after']['pending']['hero_attack'])
             self.assertEqual(busy['before']['pools'], busy['after']['pools'])
             self.assertEqual(busy['before']['life'], busy['after']['life'])
             self.assertEqual(busy['before']['mirror'], busy['after']['mirror'])
@@ -9599,14 +9631,31 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertTrue(pump(lambda: ui.state.get('npc_turn') is not None,
                              10))
         turn = ui.state['npc_turn']
+        token = turn.get('token')
 
         def sample():
+            positions = st.get('positions') or {}
             return {'pools': list(st['pools']['hero']),
                     'life': st['life']['hero'],
+                    'alive': dict(st['alive']),
                     'mirror': list((ui.state.get('saved_cast')
                                     or ((None,),))[0]),
                     'cast_index': ui.state.get('cast_index'),
+                    'round': sk['round'],
+                    'current': sk.get('current'),
+                    'positions': {name: list(cell)
+                                  if isinstance(cell, (list, tuple))
+                                  else cell
+                                  for name, cell in positions.items()},
+                    'cell': list(mv.current_cell),
+                    'pending': {'walk_command':
+                                ui.state.get('walk_command') is not None,
+                                'npc_turn':
+                                ui.state.get('npc_turn') is not None,
+                                'hero_attack':
+                                ui.state.get('hero_attack') is not None},
                     'rng': sk['rng'].getstate(),
+                    'arm_rng': sk['arm_rng'].getstate(),
                     'turn': id(turn)}
         before = sample()
         if attempt:
@@ -9619,6 +9668,16 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         completed = pump(lambda: ui.state.get('npc_turn') is None, 240)
         run['busy']['turn_completed'] = completed
         run['busy']['events_after'] = len(turn['events'])
+        # the same live turn object survived the refusal and finished
+        # normally once: same token, same run, not cancelled
+        run_obj = turn.get('run')
+        run['busy']['token_same'] = turn.get('token') is token
+        run['busy']['run_same'] = turn.get('run') is run_obj
+        run['busy']['cancelled'] = bool(turn.get('cancelled'))
+        run['busy']['run_closed'] = (run_obj is None
+                                     or getattr(run_obj, 'gi_frame',
+                                                None) is None)
+        run['busy']['slot_empty'] = ui.state.get('npc_turn') is None
         run['busy']['returned'] = {'round': sk['round'],
                                    'current': sk.get('current')}
         run['busy']['events'] = [dict(event) for event in turn['events']]
@@ -9632,6 +9691,35 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         run['return'] = {'round': sk['round'], 'current': sk.get('current'),
                          'ap': st['pools']['hero'][1],
                          'life': st['life']['hero']}
+        # the next legal hero action: a ground order followed to settlement
+        start = tuple(mv.current_cell)
+        move_before = sample()
+        accepted = False
+        for delta in ((1, 0), (-1, 0), (0, 1), (0, -1),
+                      (2, 0), (-2, 0), (0, 2), (0, -2)):
+            cell = (start[0] + delta[0], start[1] + delta[1])
+            view = widget_map_view(root, ctx['captured'][-1], ground)
+            x, y = (round(v) for v in view.world_to_widget(
+                (cell[0] * 12 + 6, cell[1] * 9 + 4)))
+            ctx['click'](ground, x, y)
+            if ui.state.get('walk_command') is not None:
+                accepted = True
+                break
+        settled = False
+        if accepted:
+            stop = time.monotonic() + 60
+            while time.monotonic() < stop:
+                root.update()
+                if (ui.state.get('walk_command') is None
+                        and ui.state.get('npc_turn') is None):
+                    settled = True
+                    break
+                time.sleep(0.002)
+        move_after = sample()
+        run['next_move'] = {
+            'start': list(start), 'accepted': accepted, 'settled': settled,
+            'moved': accepted and tuple(mv.current_cell) != start,
+            'before': move_before, 'after': move_after}
         snapshot = ui.state.get('skirmish_training_snapshot')
         snap_values = None
         if snapshot is not None:
