@@ -1,0 +1,18 @@
+{
+  "title": "Per-entry spellbook chain: the first entry executes its projection, the next refusal is explicit, and the third entry is unreachable without a selector",
+  "date": "2026-12-20",
+  "iteration": "Iteration2756",
+  "cycle": "RE-C602 r2/G4",
+  "base_commit": "90508aab30",
+  "prior": "evidence/rl5-busy-label-conditional-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k per_entry_cast_chain"
+  ],
+  "behavior": {
+    "fact": "In the withdrawn RL_5 Training viewer at 1280x720 and 1440x1040 (--training-mode full) the loaded save's ordered spellbook is [dark_boiling_blood, dark_control_last, elem_brick_wall] and no backing or displayed selector rows exist in the cast control's widget subtree. The first cast of a fresh Training session executes dark_boiling_blood exactly per its projection from the live pools: 13 EP / 20 AP, LIFE 80->60, caster EP 37 / AP 18, alive, mirror (60,37,18), index 0->1, installed line naming it. The second attempt refuses dark_control_last as 'unaffordable' (projection 53 EP / 30 AP) with pools, LIFE, mirror, index, rng and arm_rng all unchanged. elem_brick_wall is therefore unreachable (the index stays 1 and no selector exists), although its projection from the initial pools is executable (5 EP / 10 AP, no LIFE delta).",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY; deterministic draw-0 projection sharing resolve_entry_cast with the product; one admitted save fixture; the unreachable entry is a boundary, not an executed effect; selector absence is checked in the cast control's widget subtree only.",
+  "state_integrity": {"recorded_at_iteration": 2756},
+  "port_only": true
+}

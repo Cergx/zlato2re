@@ -26,3 +26,12 @@
 <!-- /re-report -->
 
 <!-- re-start {"iteration": 2756, "iteration_id": "Iteration2756", "cycle_id": "RE-C602", "started_utc": "2026-12-20T16:33:01.734630+00:00"} -->
+
+<!-- re-report {"iteration": 2756, "iteration_id": "Iteration2756", "cycle_id": "RE-C602", "outcome": "completed", "body_sha256": "73e80a22b604cd1b6081f41a7f15e9105a55cdc9ae9d900c3ffe73db852c0a30"} -->
+## Iteration2756 (RE-C602 r2/G4): every reachable spellbook entry checked as itself
+
+- New hidden test `test_training_per_entry_cast_chain` at 1280x720 and 1440x1040: the loaded save's ordered entries `[dark_boiling_blood, dark_control_last, elem_brick_wall]` and no selector rows in the cast control's subtree (recorded absence, not assumed).
+- Entry 1 as the first cast of a fresh session executes exactly its own projection (13 EP/20 AP, LIFE 80->60, index 0->1, mirror and line). Entry 2 is an explicit `unaffordable` refusal (53 EP/30 AP) with pools, LIFE, mirror, index, `rng` and `arm_rng` unchanged. Entry 3 is unreachable (the index stays 1) although executable from the initial pools (5 EP/10 AP) - a real boundary because no selector exists.
+- Limit: PORT_ONLY draw-0 projection sharing `resolve_entry_cast`; one admitted save fixture; the unreached entry is recorded, not executed.
+- per_entry_cast_chain 1 OK (6 s). evidence/rl5-per-entry-cast-chain-20261220.json.
+<!-- /re-report -->
