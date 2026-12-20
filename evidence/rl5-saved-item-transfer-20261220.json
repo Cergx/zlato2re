@@ -1,0 +1,18 @@
+{
+  "title": "One measured worn->backpack transfer is written to a working copy and read back by a fresh process",
+  "date": "2026-12-20",
+  "iteration": "Iteration2772",
+  "cycle": "RE-C608 r1/G3",
+  "base_commit": "ae48a84f74",
+  "prior": "evidence/rl5-death-boundary-asserted-20261220.json",
+  "reproduction": [
+    "python tests/test_skirmish_viewer_path.py -k transfer_persists"
+  ],
+  "behavior": {
+    "fact": "read_save_state now records saved_save_path; the saved owner-item view carries each selected record's section ordinal and reference, and a transfer action is enabled only when the loaded path is a working copy under runs/ and the scene is settled with Training off. On invoke: NativeSave over the working copy bytes -> move_item (group 2 worn / 1 backpack) -> rebuild twice (byte-identical) -> load_world reread confirms the expected split and the moved reference in the destination -> temp file + os.replace -> read_save_state reread updates the state and rebuilds the view. At 1280x720 and 1440x1040, using the first worn record the measured transfer accepts: the working copy sha256 changed, an independent reread shows worn 10->9 and backpack 124->125 with the moved reference among the backpack records, the reopened view names the new Backpack count, and a spawned fresh Python process reading the file decodes the same split and reference. With the fixture outside runs/ the action stays disabled and the fixture bytes are unchanged.",
+    "confidence": "PROVEN in the withdrawn production Tk viewer at both client sizes."
+  },
+  "limits": "PORT_ONLY value-level hidden Tk; one direction (worn->backpack) per size; the working copy is a derived file under runs/; the game's own return-ineligible rule is not emulated; the round trip and the Training-on/moving transfer refusals are not yet covered; no native reload comparison.",
+  "state_integrity": {"recorded_at_iteration": 2772},
+  "port_only": true
+}

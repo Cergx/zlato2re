@@ -946,6 +946,7 @@ def read_save_state(path):
             'saved_worn_mods': worn_mods,
             # the save clock the hero card uses for its row gate
             'saved_effect_clock': effect_clock,
+            'saved_save_path': str(path),
             'saved_save_sha256': hashlib.sha256(data).hexdigest()}
 
 
@@ -3442,7 +3443,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'from the backpack (+0x10). Worn labels are packaged template '
             'names, not native tooltips or assigned body slots. '
             'Backpack icons come from numeric item templates. '
-            'No actor or world is restored.')
+            'No actor or world is restored. When the loaded file is a '
+            'working copy under runs/, one measured record transfer '
+            '(worn<->backpack) can be written to that copy only.')
         tkinter.Label(
             window, text=disclaimer, justify='left',
             wraplength=760).pack(anchor='w', padx=8, pady=8)
@@ -3464,7 +3467,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
         for index, item in enumerate(worn):
             tag = 'worn%d' % index
-            selected[tag] = ('worn', item, item_names.get(
+            selected[tag] = ('worn', index, item, item_names.get(
                 item.item_reference), None)
             text.insert(
                 'end', '%s  reference=%d  amount=%d\n'
@@ -3474,7 +3477,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         icon_cache = {}
         photos = []
         icon_count = 0
-        for item in wallet.items:
+        for bag_index, item in enumerate(wallet.items):
             reference = item.item_reference
             if reference not in icon_cache:
                 try:
@@ -3493,7 +3496,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             else:
                 text.insert('end', '[icon unavailable: %s]' % failure)
             tag = 'bag%d' % len([t for t in selected if t.startswith('bag')])
-            selected[tag] = ('backpack', item, item_names.get(reference),
+            selected[tag] = ('backpack', bag_index, item,
+                             item_names.get(reference),
                              None if photo is not None else failure)
             text.insert(
                 'end', '  %s  kind=0x%08x  reference=%d  amount=%d\n'
@@ -3507,23 +3511,110 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             anchor='w', justify='left', wraplength=760)
         detail_label.pack(fill='x', padx=8)
 
+        chosen = {}
+
+        def resolved_transfer_path():
+            path = state.get('saved_save_path')
+            if not path:
+                return None, 'no working copy is loaded'
+            resolved = os.path.realpath(path)
+            runs = os.path.realpath(os.path.join(_REPO, 'runs'))
+            if not (resolved == runs
+                    or resolved.startswith(runs + os.sep)):
+                return None, ('the loaded save is not a working copy '
+                              'under runs/')
+            return resolved, None
+
+        def transfer_selected_record():
+            if not chosen:
+                return
+            if movement is not None:
+                refusal = _saved_inventory_refusal(
+                    state, True, movement.moving or movement.turning)
+                if refusal is not None:
+                    detail_label.configure(text='Transfer: %s' % refusal)
+                    return
+            path, refusal = resolved_transfer_path()
+            if refusal is not None:
+                detail_label.configure(text='Transfer: %s' % refusal)
+                return
+            from pathlib import Path as _Path
+            from save_editor import NativeSave
+            from save_reader import (SavError, load_hero_inventory,
+                                     load_world)
+            source = _Path(path)
+            data = source.read_bytes()
+            section, ordinal, item = (chosen['section'], chosen['index'],
+                                      chosen['item'])
+            group = 2 if section == 'worn' else 1
+            reference = item.item_reference
+            try:
+                editor = NativeSave(data)
+                editor.move_item(group, ordinal, reference)
+                rebuilt = editor.rebuild()
+                if editor.rebuild() != rebuilt:
+                    raise SavError(
+                        'two rebuilds of the edited world differ')
+                world = load_world(rebuilt)[1]
+                wallet2, worn2 = load_hero_inventory(world)
+                if group == 2:
+                    expected = (
+                        len(worn2) == len(state['saved_worn']) - 1
+                        and len(wallet2.items)
+                        == len(state['saved_wallet'].items) + 1
+                        and reference in [row.item_reference
+                                          for row in wallet2.items])
+                else:
+                    expected = (
+                        len(worn2) == len(state['saved_worn']) + 1
+                        and len(wallet2.items)
+                        == len(state['saved_wallet'].items) - 1
+                        and reference in [row.item_reference
+                                          for row in worn2])
+                if not expected:
+                    raise SavError(
+                        'reread split does not match the transfer')
+            except SavError as exc:
+                detail_label.configure(text='Transfer refused: %s' % exc)
+                return
+            temp = source.with_name(source.name + '.tmp')
+            temp.write_bytes(rebuilt)
+            os.replace(temp, source)
+            state.update(read_save_state(source))
+            close_saved_owner_items()
+            open_saved_owner_items()
+
         def show_selected_record(event):
             index = text.index('@%d,%d' % (event.x, event.y))
             for tag in text.tag_names(index):
                 entry = selected.get(tag)
                 if entry is None:
                     continue
-                section, item, name, icon_failure = entry
+                section, ordinal, item, name, icon_failure = entry
+                chosen.update(section=section, index=ordinal, item=item)
                 detail_label.configure(
                     text='%s: %s | reference=%d | amount=%d | kind=0x%08x%s'
                     % (section, name or '[unnamed template]',
                        item.item_reference, item.amount, item.kind,
                        '' if icon_failure is None else
                        ' | icon unavailable: %s' % icon_failure))
+                _path, path_refusal = resolved_transfer_path()
+                transfer_button.configure(
+                    state='normal' if path_refusal is None else 'disabled',
+                    text=('Move this record to %s'
+                          % ('the backpack' if section == 'worn'
+                             else 'the worn group')))
                 return
+            chosen.clear()
+            transfer_button.configure(
+                state='disabled', text='Select a record line first')
             detail_label.configure(
                 text='Select a record line for its packaged detail.')
         text.bind('<Button-1>', show_selected_record)
+        transfer_button = tkinter.Button(
+            window, text='Select a record line first',
+            command=transfer_selected_record, state='disabled')
+        transfer_button.pack(pady=(4, 0))
         tkinter.Label(
             window, text='%d worn; %d backpack records; %d backpack icons.'
             % (len(worn), len(wallet.items), icon_count), anchor='w').pack(

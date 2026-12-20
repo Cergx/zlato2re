@@ -8996,6 +8996,167 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 self.assertEqual(hashlib.sha256(
                     RL5_SAVE.read_bytes()).hexdigest(), save_sha)
 
+    def test_saved_owner_item_transfer_persists(self):
+        """One measured worn->backpack transfer is written to a working copy.
+
+        The loaded file is a working copy under runs/: selecting a worn
+        record the measured transfer accepts enables the action, invoking
+        it writes only that copy, and an independent reread shows the
+        moved record in the backpack with both counts changed by one. With
+        a save outside runs/ the action stays disabled and the bytes are
+        unchanged.
+        """
+        import hashlib
+        import json
+        import tempfile
+        from pathlib import Path
+        from replay.input_play import read_save_state
+        from save_editor import NativeSave
+        parsed = read_save_state(RL5_SAVE)
+        before = {'worn': len(parsed['saved_worn']),
+                  'items': len(parsed['saved_wallet'].items)}
+        original = RL5_SAVE.read_bytes()
+        source_sha = hashlib.sha256(original).hexdigest()
+        accepted_index = None
+        for index, item in enumerate(parsed['saved_worn']):
+            try:
+                NativeSave(original).move_item(
+                    2, index, item.item_reference)
+            except Exception:
+                continue
+            accepted_index = index
+            break
+        self.assertIsNotNone(accepted_index)
+        moved_reference = parsed['saved_worn'][accepted_index].item_reference
+
+        def drive(ctx, path_expected, data):
+            import tkinter
+            from unittest import mock
+            root = ctx['root']
+            button = next(w for w in ctx['widgets'](root)
+                          if isinstance(w, tkinter.Button)
+                          and str(w.cget('text')).startswith(
+                              'Show saved owner-item records'))
+            created = []
+            real = tkinter.Toplevel
+
+            class HiddenToplevel(real):
+                def __init__(self, *a, **k):
+                    super().__init__(*a, **k)
+                    created.append(self)
+                    self.withdraw()
+
+                def deiconify(self):
+                    return None
+
+                def lift(self):
+                    return None
+
+                def focus_force(self, *a, **k):
+                    return None
+            with mock.patch.object(tkinter, 'Toplevel', HiddenToplevel):
+                button.invoke()
+                root.update()
+                win = created[0]
+                text = transfer = None
+                stack = list(win.winfo_children())
+                while stack:
+                    w = stack.pop()
+                    stack.extend(w.winfo_children())
+                    if isinstance(w, tkinter.Text):
+                        text = w
+                    elif (isinstance(w, tkinter.Button)
+                          and (str(w.cget('text')).startswith(
+                                  'Move this record')
+                               or str(w.cget('text')).startswith(
+                                  'Select a record line'))):
+                        transfer = w
+                row = accepted_index + 2
+                text.see('%d.0' % row)
+                root.update_idletasks()
+                box = text.bbox('%d.0' % row)
+                self.assertIsNotNone(box)
+                ctx['send'](text, '<Button-1>',
+                            box[0] + 2, box[1] + box[3] // 2)
+                root.update()
+                data['action_state'] = str(transfer.cget('state'))
+                data['action_text'] = str(transfer.cget('text'))
+                transfer.invoke()
+                root.update()
+                data['windows'] = len(created)
+                lines = []
+                stack = list(created[-1].winfo_children())
+                while stack:
+                    w = stack.pop()
+                    stack.extend(w.winfo_children())
+                    if isinstance(w, tkinter.Text):
+                        lines.append(w.get('1.0', 'end'))
+                    elif isinstance(w, tkinter.Label):
+                        lines.append(str(w.cget('text')))
+                data['reopened'] = '\n'.join(lines)
+                for window in created:
+                    if window.winfo_exists():
+                        window.destroy()
+
+        for width, height in ((1280, 720), (1440, 1040)):
+            with self.subTest(size=(width, height)):
+                with tempfile.TemporaryDirectory(
+                        dir=str(ROOT / 'runs')) as tmp:
+                    working = Path(tmp) / 'working-slot1.sav'
+                    working.write_bytes(original)
+                    data = {}
+                    self._hidden_run(
+                        width, height,
+                        lambda ctx: drive(ctx, working, data),
+                        save=working)
+                    self.assertEqual(data['action_state'], 'normal')
+                    self.assertIn('Move this record to the backpack',
+                                  data['action_text'])
+                    self.assertGreaterEqual(data['windows'], 2)
+                    self.assertNotEqual(
+                        hashlib.sha256(working.read_bytes()).hexdigest(),
+                        source_sha)
+                    reread = read_save_state(working)
+                    self.assertEqual(len(reread['saved_worn']),
+                                     before['worn'] - 1)
+                    self.assertEqual(len(reread['saved_wallet'].items),
+                                     before['items'] + 1)
+                    self.assertIn(moved_reference,
+                                  [item.item_reference for item
+                                   in reread['saved_wallet'].items])
+                    self.assertIn('Backpack \u2014 %d saved records'
+                                  % (before['items'] + 1),
+                                  data['reopened'])
+                    # a fresh process reads the same split
+                    import subprocess
+                    script = (
+                        "import sys, json\n"
+                        "sys.path[:0] = [%r, %r]\n"
+                        "from pathlib import Path\n"
+                        "from save_reader import load_world, load_hero_inventory\n"
+                        "world = load_world(Path(%r).read_bytes())[1]\n"
+                        "wallet, worn = load_hero_inventory(world)\n"
+                        "print(json.dumps({'worn': len(worn),\n"
+                        "                  'items': len(wallet.items),\n"
+                        "                  'refs': [i.item_reference\n"
+                        "                           for i in wallet.items]}))\n"
+                        % (str(ROOT), str(ROOT / 'replay'),
+                           str(working)))
+                    done = subprocess.run(
+                        [sys.executable, '-c', script],
+                        capture_output=True, text=True, check=True)
+                    fresh = json.loads(done.stdout)
+                    self.assertEqual(fresh['worn'], before['worn'] - 1)
+                    self.assertEqual(fresh['items'], before['items'] + 1)
+                    self.assertIn(moved_reference, fresh['refs'])
+                data = {}
+                self._hidden_run(width, height,
+                                 lambda ctx: drive(ctx, RL5_SAVE, data))
+                # the fixture is not a working copy: the action is refused
+                self.assertEqual(data['action_state'], 'disabled')
+                self.assertEqual(hashlib.sha256(
+                    RL5_SAVE.read_bytes()).hexdigest(), source_sha)
+
     def test_last_ap_shot_through_the_hidden_viewer(self):
         """The last-AP shot hands over to the drawn NPC turn.
 
