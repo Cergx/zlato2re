@@ -1,0 +1,25 @@
+{
+  "title": "RE-C639 r1 group-requirement rival test: the port's displayed constitution (tuple index 1) is CONSTANT 12 on the L10/L15/L18/L19 saves, yet the native applies ref 76 only from level 19 - so a level-independent group requirement (the port's _group_gated_worn_mods rule) CANNOT explain the per-record level thresholds; the level itself must enter the rule. The L4 save reads 10 and the L1 save 13 (its level field reads 4 - a different source save)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2909",
+  "cycle": "RE-C639 r1/G3",
+  "base_commit": "be7065d2de",
+  "prior": "evidence/rl5-c639-appender-reverified-20261221.json",
+  "method": "replay.hero_card.hero_card on the six retained level saves (re-2801/2802/2804/2805/2807/2808), printing level and stats/effective index 1",
+  "observations": {
+    "L4_save": {"level": 4, "base_i1": 8, "eff_i1": 10},
+    "L10": {"level": 10, "base_i1": 10, "eff_i1": 12},
+    "L15": {"level": 15, "base_i1": 10, "eff_i1": 12},
+    "L18": {"level": 18, "base_i1": 10, "eff_i1": 12},
+    "L19": {"level": 19, "base_i1": 10, "eff_i1": 12},
+    "L1_save": {"level": 4, "base_i1": 11, "eff_i1": 13}
+  },
+  "native_expected": {"ref76_applies_from": 19, "ref297_from": 20},
+  "verdict": "group-requirement rival REFUTED for ref 76 (constant displayed con across the levels where the native changes)",
+  "remaining_rivals": ["a per-record minimum LEVEL (never refuted)", "a level-scaled word with a different shape (word + level // 4 already refuted)", "the worn-vs-backpack split as description"],
+  "limits": [
+    "Displayed con was approximated by the port's effective tuple index 1, not the exact _displayed_con (which excludes the candidate's own mods).",
+    "The 30 -> 20 composition remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2909}
+}
