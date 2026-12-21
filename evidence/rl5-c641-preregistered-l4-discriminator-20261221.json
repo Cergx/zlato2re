@@ -1,0 +1,32 @@
+{
+  "title": "RE-C641 r2: pre-registered native discriminator prepared (not run) for the L4 whole-worn exclusion. Variants crafted from runs/re-2801-crafted-level4.sav with NativeSave.move_item and verified by re-read: v1-only-702 (worn [702]), v2-only-76 (worn [76]), v3-702-76 (worn [76, 702]). Port predictions (effective_stats): v1 = base (8,8,20,13,9,7,11); v2 = (8,8,20,13,9,9,11) (luck +2); v3 = same as v2. The native sheet readout per variant decides per-item vs container exclusion",
+  "date": "2026-12-21",
+  "iteration": "Iteration2936",
+  "cycle": "RE-C641 r2/G3",
+  "base_commit": "a7e4dc31c1",
+  "prior": "evidence/rl5-c641-no-clean-comparison-save-20261221.json",
+  "method": "runs/re-2936/craft.py logic: load the crafted L4 save, move unwanted worn refs to group 1 one at a time (current ordinals), rebuild, re-read; port prediction via parse_hero_core + load_hero_worn_mods + effective_stats",
+  "variants": {
+    "v1-only-702": {"path": "runs/re-2936/v1-only-702.sav", "worn": [702], "port_prediction": [8, 8, 20, 13, 9, 7, 11]},
+    "v2-only-76": {"path": "runs/re-2936/v2-only-76.sav", "worn": [76], "port_prediction": [8, 8, 20, 13, 9, 9, 11]},
+    "v3-702-76": {"path": "runs/re-2936/v3-702-76.sav", "worn": [76, 702], "port_prediction": [8, 8, 20, 13, 9, 9, 11]}
+  },
+  "hashes": "see runs/re-2936/variants-readback.json (sha256 per variant)",
+  "hypotheses": {
+    "H1_per_item": "each worn record is kept or dropped on its own; native v2 shows luck 9 if 76 is eligible at L4, base if not; v3 equals v2 (702 contributes nothing observable)",
+    "H2_container": "one ineligible record drops the whole worn set; native v3 = base regardless, while v1/v2 may still show rows if each is alone eligible"
+  },
+  "expected_readouts": {
+    "v1": "base (8,8,20,13,9,7,11) under both hypotheses (702 has no observable stat row)",
+    "v2": "H1: luck 9 if 76 eligible, else base. H2: base iff 76 ineligible alone",
+    "v3": "H1: equal to v2. H2: base even if v2 shows luck 9"
+  },
+  "decision_rule": "if native v2 shows luck 9 and v3 shows 7 -> H2 (container poisoning). If v3 shows luck 9 -> H1 (per-item). If v2 shows 7 -> 76 alone is ineligible at L4; then a variant with an item that is eligible alone is needed to test H2",
+  "next": "run one native load per variant (launch -> picker -> load -> sheet frame -> menu-save -> copy save out -> WM_CLOSE) and decide by this table",
+  "limits": [
+    "The native run is not done - this is only the offline prep.",
+    "Move_item keeps both groups populated by construction (group 1 receives the moved records).",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2936}
+}
