@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C634",
+  "closed_cycle": "RE-C634",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2869,
+  "review_baseline": 2873,
+  "reviewed_range": [2870, 2876],
+  "iteration_range": [2870, 2876],
+  "revision_ranges": {
+    "1": [2870, 2873],
+    "2": [2874, 2876]
+  },
+  "counted_iterations": 7,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 3,
+  "completed_iterations": [],
+  "research_only_iterations": [],
+  "partial_iterations": [2870, 2871, 2872, 2873, 2874, 2875, 2876],
+  "late_starts": [2870],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "RE-C634 closes PARTIAL at revision 2 with seven starts (2870-2873 r1 partial, 2874-2876 r2 partial; three ceiling starts surrendered with the cycle, not transferred). The r2 plan's pre-registered close rule fires: at the r2 review the cycle closes honestly in every outcome, and PARTIAL if the legs bind no candidate. Legs bound none: the level-scaled word (word + level//4) and the single per-record word threshold are REFUTED (2870), the clock rival is REFUTED for the sheet-effect gate (identical 1125-09-11 21:14 clocks, 2871), the L4 port divergence is SHOWN (base equals native (8,8,20,13,9,7,11), effective_stats applies worn rows (8,10,22,14,11,9,11), 2872), the manager FUN_14007fb0 is EXCLUDED as gate site (reads container only, no level argument, 2873/2874), candidate FUN_140017e0 is EXCLUDED qualified (its +0x48 stores target stack buffers, 2874 as corrected by 2875), the +0x48 census narrows only to 43 store-functions / 35 triple-field functions (2875), and FUN_14007fb0's 51 callers do not anchor the sheet object (2876). The worn-vs-backpack split survives as description only (worn 6 from [5,10], worn 76 from 19, backpack 297/381 from 20). No appender bound, no native discriminant run, no fix justified, no port change.",
+  "accepted": [
+    "2870 (partial, offline; start recorded late, disclosed in place): rejoin of retained level points - worn 6 from [5,10], worn 76 (con words 13/3) from 19, backpack 297/381 from 20; level-scaled word REFUTED at L4, single per-record threshold REFUTED, worn-vs-backpack split survives as description. evidence/rl5-c634-rejoin-table-20261221.json.",
+    "2871 (partial, offline): clock rival REFUTED for the sheet-effect gate - all seven retained level saves share BT_INFO clock 1125-09-11 21:14 while application tracks level. evidence/rl5-c634-clock-constant-20261221.json.",
+    "2872 (partial, offline): shown divergence at L4 - port base equals native sheet (8,8,20,13,9,7,11) while effective_stats applies worn rows (8,10,22,14,11,9,11); port gate (word + level//4) is the refuted rival; replacement rule unbound, no fix landed. evidence/rl5-c634-port-vs-native-l4-20261221.json.",
+    "2873 (partial, static): manager FUN_14007fb0 iterates container ([0x11]/[0x12]/[0x13]) gating by FUN_1400dec0(manager, record) with NO level argument; only four calls in the function - manager excluded as gate site. evidence/rl5-c634-manager-static-20261221.json.",
+    "2874 (partial, static): manager only READS container; FUN_140017e0 does not write it; +0x48 census 679 references / 135 stores un-bindable without sheet anchor -> appender UNLOCATED. Disclosed prior artifact runs/re-2874-ghidra.log predates the start. evidence/rl5-c634-appender-bind-bounded-20261221.json.",
+    "2875 (partial, static): store-filtered +0x48 intersected with +0x44/+0x4c references narrows to 43 store-functions then 35 triple-field functions (incl. item generation FUN_14047284/FUN_14047784, hypothesis); FUN_140017e0's +0x48 stores target stack buffers - 2874 exclusion stands qualified. evidence/rl5-c634-container-writer-shortlist-20261221.json.",
+    "2876 (partial, static): FUN_14007fb0 has 51 callers - not a sheet anchor; the caller/writer intersection was not run (context budget) and is the named next step. evidence/rl5-c634-sheet-anchor-attempt-20261221.json."
+  ],
+  "remaining": [
+    "The level-4 worn-effect divergence stands unbound: port effective_stats applies worn/backpack rows at L4 that the native sheet excludes (shown 2872; native points L1/L4/L10/L15/L18/L19/L20 retained). The population appender (sheet +0x44/+0x48/+0x4c, stride 0x14) and its requirement/level comparison are unlocated; the 30->20 record-count drop (C622) is unexplained. Reopening condition from the r2 close rule is met narrowly by one genuinely new static lead produced in 2876: the unrun finite intersection of the 51 manager callers with the 35 triple-field writer functions - successor RE-C635/G3 scopes exactly that computation and the decompile of whatever it names, nothing wider. If C635 binds nothing, the gate parks; reopening then only on a runtime writer-watch bound with the sheet open or a writer named by other evidence, never on another elimination census.",
+    "Carried parked boundaries unchanged: product-level clock-gated template rows PARKED per C633 rival (b); the 0x20 re-apply branch stays model-pinned and PARKED per C630 (no admitted hero_spell producer can mint a 0x20 record); the Training cross-record tick stage stays unobservable per C629; the tick tail stays parked after C631; trigger_11 pedestrian edge PARKED per C628; capacity x1.1 branch PARKED per C627 and not mixed into this divergence; relocation trigger-time stays a named boundary (C617 stop rule); RL_24/P55/Diary (C8) and the retaliation route stay parked. G3 remains PARTIAL; G4 remains PARTIAL unchanged (this cycle never touched calculator/combat scope); G2 remains PARTIAL.",
+    "Successor RE-C635/G3 (baseline/review baseline 2876, N=3): run the 51x35 caller-writer intersection, decompile and bind/exclude whatever it names (positive control: C621 container), then fix the implicated hero_card site with L4/L20 consumer acceptance only on a bound rule. Runtime scope derives afresh from AGENTS.md and the live STATE mode at begin; the C635 legs are static, so no native session is authorized by the plan itself."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C634-r1.md",
+    "reviews/review-RE-C634-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C634-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C634-r2.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C634 only (r1 2870-2873 + r2 2874-2876, seven starts, all partial). Supported: three rival families refuted (level-scaled word, single threshold, clock), L4 port divergence shown against retained native sheet points, manager excluded as gate site, candidate FUN_140017e0 excluded qualified, writer census narrowed to 35 triple-field functions and 51 manager callers. Limits: appender unlocated, 30->20 population drop unexplained, no discriminant run, no port change. G3 and G4 remain PARTIAL; successor RE-C635/G3 takes the one unrun 51x35 intersection lead.",
+  "next_cycle": "RE-C635"
+}

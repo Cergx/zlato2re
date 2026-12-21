@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C634-to-RE-C635",
+  "closed_cycle": "RE-C634",
+  "next_cycle": "RE-C635",
+  "review_path": "reviews/review-RE-C634-r2.md",
+  "review_sha256": "b0ea43af3e4c0b7627be6467ad0f4c06fd4dcd52b49025559efd8845b2943486",
+  "next_plan_sha256": "27bf73b6099c6e400274288d7099d960156d3fde4c002f832e29b029431f11b3",
+  "global_plan_sha256": "4003d64fd26df37c9ecde0346e04313592a3125f1f5f648082bbd13dd5408611",
+  "user_actions_sha256": "8beed1244f1e65ab2e7a58896af34f4980beecd3c8144fd1850bed4a7c0ce7ab",
+  "reports_sha256": "d462c23f339d1e248d5abb7ae0a73f6ea4e5d07c7b8a13421078784ccf8a2dbc",
+  "closure_path": "reviews/archive/RE-C634/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C634/task-plan-r2.md",
+      "sha256": "940065eb467d87255a8c87d1348dc2e9d01d0a4959811c7db9810c728945a666"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C634/iteration-reports.md",
+      "sha256": "c27ae4bfd85a058df45b2fa59842aad4c239ea9abeffeeced0b482bea6a985a2",
+      "kind_note": "verbatim pre-reset active reports (2870-2876)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C634/closure.json",
+      "sha256": "b19dcbc8aaa30020b65a7210186dacaee3745dbfbddc12adbeeff58c3526bbf1"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2874-2876 as executed and recorded within their stated scopes, with the 2875 qualification of 2874 accepted. Decide close_partial: RE-C634 closes PARTIAL at revision 2 (7 unique starts: r1 2870-2873 partial, r2 2874-2876 partial; no completed, failed, interrupted or unfinished starts; the remaining three ceiling starts are surrendered with the cycle, not transferred). The r2 plan's pre-registered close rule fires in every outcome and its PARTIAL branch applies - the legs bind no candidate: FUN_140017e0 excluded qualified, the sheet-anchored writer census narrows to 35 triple-field functions without anchoring, and the 51 manager callers do not anchor either; their intersection was not run. No native discriminant ran and no fix is justified; the port is unchanged and the L4 divergence stands shown but unbound. G3 stays PARTIAL; G4 stays PARTIAL unchanged (this cycle never touched calculator/combat scope). Successor RE-C635/G3 (baseline/review baseline 2876, N=3) takes the one genuinely new static lead the r2 legs produced: the unrun 51x35 caller-writer intersection, decompile of whatever it names, and the conditional consumer fix only on a bound rule.",
+  "recommended_state_alignment": "- Iteration: 2876 (unchanged header; it already equals the new review baseline 2876 that verify-transition requires).\n- Current NEXT: RE-C634 closed PARTIAL at seven starts (2870-2876: r1 2870-2873 + r2 2874-2876, all partial, three ceiling starts surrendered); RE-C635 r1/G3 active (baseline 2876, review baseline 2876, N=3, first possible start 2877, review due after 2879 or earlier on acceptance/boundary): (1) intersect the 51 FUN_14007fb0 callers (runs/re-2876-callers.log) with the 35 triple-field writer functions (2875) verbatim, one named second discriminator only if the intersection is large; (2) decompile intersected candidates against the C621 container positive control (stride-0x14 append, +0x48 increment, +0x4c bits, requirement-word comparison operands/writers, level source; generation family only if named); (3) conditional fix/acceptance only on a bound rule at the implicated hero_card site, asserting L4 exclusion (8,8,20,13,9,7,11), L20 inclusion control, base sheet unchanged and L19 where the rule speaks. No native session authorized by C635 legs. G4 PARTIAL unchanged. No port change in C634.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C634-to-RE-C635.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C634-to-RE-C635.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C634 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C634",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C634-r2.md",
+    "reviews/review-RE-C634-r1.md",
+    "reviews/archive/RE-C634/closure.json",
+    "reviews/archive/RE-C634/task-plan-r2.md",
+    "reviews/archive/RE-C634/iteration-reports.md",
+    "reviews/transitions/RE-C634-to-RE-C635.json",
+    "evidence/rl5-c634-rejoin-table-20261221.json",
+    "evidence/rl5-c634-clock-constant-20261221.json",
+    "evidence/rl5-c634-port-vs-native-l4-20261221.json",
+    "evidence/rl5-c634-manager-static-20261221.json",
+    "evidence/rl5-c634-appender-bind-bounded-20261221.json",
+    "evidence/rl5-c634-container-writer-shortlist-20261221.json",
+    "evidence/rl5-c634-sheet-anchor-attempt-20261221.json"
+  ],
+  "required_report_content": "C634, старты 2870–2876, закрыт частично (PARTIAL). Цель: объяснить давнее расхождение листа героя — на уровне 4 игра не применяет надетые и рюкзачные записи, которые порт применяет, хотя на уровне 20 оба совпадают. Итог: три объяснения опровергнуты (формула с уровнем, единый порог записи, часы — они у всех сохранений одинаковые), расхождение показано точно, а место отбора записей найдено при заполнении списка, а не при подсчёте. Но сама функция, заполняющая список, так и не связана: один кандидат исключён, перебор по трём полям сузил поле до 35 функций, а 51 вызывающий функцию подсчёта не даёт якоря; их пересечение не успели посчитать. Порт не менялся. Следующий цикл берёт именно это пересечение.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C635: (1) the level-4 worn-effect divergence is unbound (successor RE-C635/G3) - appender unlocated, 30->20 population drop unexplained, worn-vs-backpack split descriptive only; reopening beyond C635 only on a sheet-open writer-watch with firing positive control or a writer named by other evidence; (2) product-level clock-gated worn rows parked per C633 rival (b); (3) the 0x20 re-apply branch parks per C630; (4) the Training cross-record tick stage stays unobservable per C629; (5) trigger_11 pedestrian edge PARKED per C628; (6) capacity x1.1 branch PARKED per C627 and not mixed into RE-C635.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2876, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C634 r2, AUTONOMOUS_RE_REPORTS.md (2870-2876), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C634 r2, review pending, reporting null), reviews/review-RE-C634-r1.md, the C633 closure/transition/review as format precedent, tools/re_workflow.py verify-transition requirements, all three r2 evidence records (2874 census 679/135 and stack-buffer qualification, 2875 counts 43->35 with shortlist head, 2876 callers 51 with unrun intersection), and replay/hero_card.py lines 160-293 (the two word + level//4 sites _gated_worn_mods and effect_source_mods, and the distinct _group_gated_worn_mods). Archives copied verbatim before any live-file edit (sha256 of archived plan/reports equals the pre-reset live files); REPORTS reset only after verified archives; this receipt written last. No tests, builds or game run by the reviewer; parent runs checks after all owners finish."
+}

@@ -1,3 +1,60 @@
+# 2026-12-21 - RE-C634 closed partial at seven starts; three rival families refuted and the L4 port divergence shown, but the population appender unlocated (candidate excluded qualified, 35 writers x 51 callers never intersected), no port change, successor RE-C635/G3 takes the one unrun intersection lead
+
+G3, baseline 2869. [Review r2](../reviews/review-RE-C634-r2.md) ·
+[Review r1](../reviews/review-RE-C634-r1.md) ·
+[Closure](../reviews/archive/RE-C634/closure.json) · [r2 final
+plan](../reviews/archive/RE-C634/task-plan-r2.md) · [reports](../reviews/archive/RE-C634/iteration-reports.md).
+Seven starts (2870-2876, all partial); no completed,
+failed, interrupted or unfinished iteration; the rest of
+the ceiling (three starts) is surrendered with the cycle,
+not transferred. One late start (2870, disclosed in
+place).
+
+Rivals (2870-2871): the level-scaled word
+(`word + level // 4`) is REFUTED at L4, the single
+per-record word threshold is REFUTED (word+5 fits the
+backpack points, not worn 76 with con words 13/3 against
+its level-19 threshold), and the clock rival is REFUTED
+for the sheet-effect gate (all seven retained level
+saves share BT_INFO clock 1125-09-11 21:14 while
+application tracks level: worn 6 from [5,10], worn 76
+from 19, backpack 297/381 from 20 - the worn-vs-backpack
+split survives as description only). Divergence shown
+(2872): at L4 the port base equals the native sheet
+(8,8,20,13,9,7,11) while effective_stats applies worn
+rows (8,10,22,14,11,9,11). Site excluded (2873-2874):
+the modifier manager FUN_14007fb0 only READS its
+container ([0x11]/[0x12]/[0x13] = +0x44/+0x48/+0x4c) and
+gates by FUN_1400dec0 with no level argument, so the
+gate acts at record-list POPULATION (C622: count 30 at
+L20 vs 20 at L4/L19). R2 narrowed without binding
+(2874-2876): candidate FUN_140017e0 excluded qualified
+(its +0x48 stores target stack buffers, 2875 correcting
+2874); the store-filtered +0x48 census narrows 679
+references / 135 stores to 43 store-functions then 35
+triple-field functions (incl. the item-generation
+hypothesis FUN_14047284/FUN_14047784); FUN_14007fb0 has
+51 callers - not a sheet anchor; the caller-writer
+intersection was not run (context budget). No native
+discriminant ran and no fix was justified; no port
+change. G3 and G4 remain PARTIAL (G4 untouched).
+
+Remaining for RE-C635/G3 (baseline/review baseline 2876,
+N=3): run the 51x35 intersection verbatim, decompile
+and bind/exclude whatever it names against the C621
+container (srv_p3; Client.dll only on a named xref),
+then fix the implicated hero_card site with L4/L20
+consumer acceptance only on a bound rule. If nothing
+binds, C635 closes PARTIAL and the gate parks -
+reopening only on a sheet-open writer-watch with firing
+positive control or a writer named by other evidence.
+Carried boundaries stand: product-level clock-gated
+rows PARKED after C633 rival (b), the 0x20 branch PARKED
+per C630, the Training cross-record stage unobservable
+per C629, trigger_11 PARKED per C628, the capacity
+branch PARKED per C627 (not mixed into the divergence).
+G2 remains PARTIAL; project_complete false.
+
 # 2026-12-21 - RE-C633 closed partial at three starts; the accessory template census finds gate-bit patterns only inside the flags&63 subtype encoding, so no counted worn row can be clock-gated, the 2868 fix statement is withdrawn, no port change, successor RE-C634/G3 takes the level-4 worn-effect divergence
 
 G4, baseline 2866. [Review](../reviews/review-RE-C633.md) ·
