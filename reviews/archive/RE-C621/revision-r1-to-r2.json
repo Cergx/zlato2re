@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C621",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "global_milestone": "G3",
+  "baseline_iteration": 2810,
+  "review_baseline": 2814,
+  "review_budget": 4,
+  "next_iteration": 2815,
+  "review_by_iteration": 2819,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2818,
+  "preserved_iterations": [2811, 2812, 2813, 2814],
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2811": "completed",
+    "2812": "completed",
+    "2813": "completed",
+    "2814": "completed"
+  },
+  "iteration_range": [2811, 2814],
+  "cycle_started_iteration_ids": [2811, 2812, 2813, 2814],
+  "final_interval_iteration_ids": [2811, 2812, 2813, 2814],
+  "canonical_reports": [
+    {
+      "iteration": 2811,
+      "iteration_id": "Iteration2811",
+      "cycle_id": "RE-C621",
+      "outcome": "completed",
+      "body_sha256": "8de94812c36eeefc9de3ca857b2342ac64ee229f24ac1754fccb61bfd452f9ea"
+    },
+    {
+      "iteration": 2812,
+      "iteration_id": "Iteration2812",
+      "cycle_id": "RE-C621",
+      "outcome": "completed",
+      "body_sha256": "f36ed37800638f61884c96fd0af345541068ef0ebc610bd324f2a55e8ca06f0d"
+    },
+    {
+      "iteration": 2813,
+      "iteration_id": "Iteration2813",
+      "cycle_id": "RE-C621",
+      "outcome": "completed",
+      "body_sha256": "f807f012d2823f3669fa2c4dd894fb6b067f628bf93637cd8fbd8650ca17342f"
+    },
+    {
+      "iteration": 2814,
+      "iteration_id": "Iteration2814",
+      "cycle_id": "RE-C621",
+      "outcome": "completed",
+      "body_sha256": "5356ca9d4f7a3e3185def5c0b28d0ddeb2b369efa8c706cf5c8decaddd558bfe"
+    }
+  ],
+  "review_path": "reviews/review-RE-C621-r1.md",
+  "review_sha256": "ad8deb4cfbae598b71467c44c42d3fdeb50639047399c3a58b8fccd81ad77469",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2810,
+  "superseded_review_budget": 4,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C621/task-plan-r1.md",
+      "sha256": "efb466e053e00e2df4b22a6329865cc1c3e176f723fd38228c17f53aca5d23ec"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C621/iteration-reports-r1.md",
+      "sha256": "77ca932988702feef5f5291d7dbf53269e631bdb424e113dc6cb470bde5a2ec6"
+    }
+  },
+  "outcome": "r1 executed its stated scope but its outcome is not met and the stop rule is not earned. 2811 classified FUN_14007e20 (sheet cache reload, provider unresolved), FUN_14050dd0 (status merge, not worn/backpack) and FUN_14007fb0 (modifier manager). 2812 identified FUN_1400d610 as the displayed-constitution getter (cached this+0x54 plus modifier id 7, clamped), anchoring aggregation on the manager; FUN_1403210c is the save loader and FUN_1401ec40 a serializer, neither an aggregation reader. 2813 identified the per-record admission predicate FUN_1400dec0 (flag bits at record+8 including bits 2/4 against the ctx+0x3c float and bit 0x200 reject; bit 8 enabling a packed nibble-pair window at record+0xc against ctx+0x2c/+0x30). 2814 proved by listing that the predicate ctx is the sheet object itself (ECX=this at FUN_1400d5a8). No load and no port change: the word+level//4 rule is unchanged since 2800, matches level-20 points and is contradicted below. But the plan's identification test (classified container/row source and compares, offline replay reproducing every retained readout) is unmet: the stride-0x14 record appender, the +0x2c/+0x30/+0x3c operand semantics and float globals, the FUN_14007e20 cache provider and FUN_1404c048 all stay unlocated/unclassified, and no replay was performed. The 4-bit window refutes only the unscaled reading against thresholds 19/20; scaled-quantity and outside-the-predicate readings stay live. The evidence records state the census is in progress / negative only so far in its executed scope.",
+  "budget_reason": "Same cycle, same outcome, revised approach. Closing now would certify a completed negative census that was not run and would discard three named classification leftovers of the r1 census itself (C620 r1 precedent); r2 is not a second static slice but the completion of A1 operand writers/globals, A2 record appender and A3 cache provider, then the plan's replay gate, with at most one conditional load and correction only to a bound mechanism. r2 N=4 against the default min(6, remaining)=6 for the concrete proven risk (r1 itself and 2790) of non-discriminating pointer-hidden writers: four starts cover A1-A3 plus replay (expected two) and the conditionally merged load/correction/acceptance (two), with early review on acceptance or on the completed-negative blocker. The r2 review closes RE-C621 in every outcome (completed only if bound, corrected and verified; otherwise partial as a named boundary) - no r3 census extension, unused ceiling starts surrendered and never transferred."
+}

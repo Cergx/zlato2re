@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C621-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C621",
+  "next_cycle": "RE-C621",
+  "decision": "revise_approach",
+  "review_budget": 4,
+  "review_baseline": 2814,
+  "preserved_iterations": [2811, 2812, 2813, 2814],
+  "review_path": "reviews/review-RE-C621-r1.md",
+  "review_sha256": "ad8deb4cfbae598b71467c44c42d3fdeb50639047399c3a58b8fccd81ad77469",
+  "disposition_path": "reviews/archive/RE-C621/revision-r1-to-r2.json",
+  "disposition_sha256": "821f4e28989391c8952bf538a70fb6c3cef7a597c7be327711bffdc1c0c2e9de",
+  "next_plan_sha256": "be472ff075b189c503c760fd12a2b95cb7bd64bc8b7ea735a77ccc8dc219b82e",
+  "global_plan_sha256": "dd16e4e9faf8e33f5ec2b7881bae957ceacde4a9372bac7b3aab113235b1a34f",
+  "user_actions_sha256": "97101beb9cdfcc494675a38222201f858aaf5ace28bdb5644a0d2d400732bf5e",
+  "reports_sha256": "a0725d286b71311946f4d79224c3bfada2c38d87ab3f7f662f8893b020ee83cc",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C621/task-plan-r1.md",
+      "sha256": "efb466e053e00e2df4b22a6329865cc1c3e176f723fd38228c17f53aca5d23ec"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C621/iteration-reports-r1.md",
+      "sha256": "77ca932988702feef5f5291d7dbf53269e631bdb424e113dc6cb470bde5a2ec6"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C621/revision-r1-to-r2.json",
+      "sha256": "821f4e28989391c8952bf538a70fb6c3cef7a597c7be327711bffdc1c0c2e9de"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2811-2814 as executed in their stated scopes; r1 outcome NOT met, stop rule NOT earned; revise_approach to RE-C621 r2 (N=4, review baseline 2814, starts 2811-2814 preserved, cycle open, no reporter). 2811 classified FUN_14007e20 cache reload (provider unresolved), FUN_14050dd0 status merge (not worn/backpack) and FUN_14007fb0 modifier manager; 2812 identified FUN_1400d610 as the displayed-constitution getter anchoring aggregation on the manager; 2813 identified the admission predicate FUN_1400dec0 (record+8 flag bits, packed nibble-pair window at record+0xc against ctx+0x2c/+0x30, bit 0x200 rejects); 2814 proved by listing that ctx is the sheet object itself (ECX=this). No load, no port change - word+level//4 unchanged since 2800, matches level-20 points, contradicted below; per-record req(76)=19, req(297)=20, req(6) in [5,10] stays an unbound inference. But the container appending the stride-0x14 records, the +0x2c/+0x30/+0x3c operand semantics and float globals, the cache provider and FUN_1404c048 stay unlocated and no offline replay was performed, so the plan's identification test is unmet and the census is negative only in its executed scope. r2 completes exactly A1 operand writers/globals, A2 record appender, A3 cache provider, then the replay gate; conditional load/correction only to a bound mechanism; completed-negative or acceptance both close RE-C621 at the r2 review (no r3 census).",
+  "recommended_state_alignment": "- Iteration: 2814 (unchanged header; it already equals the new review baseline 2814 that verify-revision requires).\n- Current NEXT: RE-C621 r2/G3 active (baseline 2810 preserved, review baseline 2814, N=4, starts 2811-2814 preserved, first possible start 2815; review due after 2818 or earlier on acceptance or on the completed-negative census blocker). r1 ACCEPTED as executed but outcome NOT met and stop rule NOT earned per reviews/review-RE-C621-r1.md: predicate FUN_1400dec0 and its sheet-object ctx identified (2811-2814), but record appender, operand semantics (+0x2c/+0x30/+0x3c, float globals), cache provider and FUN_1404c048 unbound and no replay run; no load, no port change - the shipped word+level//4 rule is unchanged since 2800, matches level-20 points and is contradicted below, and the per-record level requirement stays an unbound inference. r2 work: A1 operand writers + float-global values, A2 stride-0x14 record appender classification, A3 FUN_14007e20 provider, then offline replay against every retained readout (worn 6 from 10, worn 76 at 19, bag 297 only at 20, all excluded at 4, 2796/2797 controls, base slot1); at most one pre-registered discriminating load only if bound rivals survive, then correction only to a bound mechanism with both-sizes consumer acceptance; completed-negative census closes C621 PARTIAL at the r2 review with no third slice. Apply with python tools/re_workflow.py revise --receipt reviews/transitions/RE-C621-r1-to-r2.json (do NOT use verify-transition/activate; no reporter for r1). Runtime scope for any conditional load derives afresh from AGENTS.md and the live STATE mode at begin."
+}
