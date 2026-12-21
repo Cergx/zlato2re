@@ -1,0 +1,21 @@
+{
+  "title": "RE-C641 r1: group-gate margins computed - the group gate itself has NO level term, so a level-dependent divergence needs the sheet stats to differ by level. At L20 (rl5-viewer-slot1.sav, stats con 11) worn refs pass: 265 need 9 disp 13, 702 need 13 disp 22, 297 need 13 disp 15 (margin 2), 381 need 12 disp 15 (margin 3). The retained level sweep (tests/fixtures/level_sweep.json, points L1/L5/L10/L15/L17) shows displayed con 13 at L1 - ref 297 sits exactly at margin 0 there. The con-gate level term stays inert for these margins (max level//4 = 5). Missing input: a native low-level save with the worn set, since sheet stats cannot be derived by editing XP (stored stats are not recomputed from level)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2930",
+  "cycle": "RE-C641 r1/G3",
+  "base_commit": "2999187357",
+  "prior": "evidence/rl5-c641-con-gate-level-term-20261221.json",
+  "method": "script: fixture saves -> _group_requirement per worn ref, _displayed_stat((sheet stats), worn, ref, stat) vs requirement; plus reading tests/fixtures/level_sweep.json points",
+  "findings": {
+    "L20_group_gate": {"265": "9<=13", "702": "13<=22", "297": "13<=15", "381": "12<=15"},
+    "sweep_L1_displayed_con": 13,
+    "ref_297_margin_at_L1": 0,
+    "group_gate_level_term": "none"
+  },
+  "next": "a native low-level save with the worn set (or a live L4 sheet probe) to hand-compute both gates at L4; otherwise park the L4 bracket explanation and record the gate margins as the bound result",
+  "limits": [
+    "The level sweep was captured in a different setup; its displayed stats are used only as orientation.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2930}
+}
