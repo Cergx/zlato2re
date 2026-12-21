@@ -1,0 +1,20 @@
+{
+  "title": "RE-C634 r2 container-writer shortlist: functions that STORE +0x48 and also reference +0x44 and +0x4c (the manager's base/count/table triple) narrow 135 raw +0x48 stores to 43 store-functions and then to 35 triple-field functions, including the item-generation family FUN_14047284/FUN_14047784 - the sheet anchor is still needed to pick the appender",
+  "date": "2026-12-21",
+  "iteration": "Iteration2875",
+  "cycle": "RE-C634 r2/G3",
+  "base_commit": "a36d8233fb",
+  "prior": "evidence/rl5-c634-appender-bind-bounded-20261221.json",
+  "method": "FindDispRefs.java 0x44 and 0x4c (runs/re-2875-disp0x44.log, runs/re-2875-disp0x4c.log) intersected with the store-filtered 0x48 census (runs/re-2874-disp48.log); case-insensitive MOV store matching",
+  "counts": {"store_funcs_0x48": 43, "referencing_0x44": 127, "referencing_0x4c": 106, "triple_intersection": 35},
+  "shortlist_head": ["FUN_140017e0", "FUN_140069d4", "FUN_14007e20", "FUN_140088c8", "FUN_1400d7e4", "FUN_1400de2c", "FUN_14010d38", "FUN_14018f7c", "FUN_140358d4", "FUN_14039278", "FUN_1403bb78", "FUN_1403f730", "FUN_1404345c", "FUN_14043d44", "FUN_140471cc", "FUN_14047284", "FUN_14047784", "FUN_1404bc98", "FUN_1404bed0", "FUN_1404f4fc"],
+  "corrections": [
+    "FUN_140017e0 does store to [EDX + 0x48] three times (140019bb, 14001b88, 14001d4a), but the decompilation shows the targets are local stack buffers (local_13c[0x44]/[0x48] = 0), not the manager container - the 2874 exclusion stands with this qualification."
+  ],
+  "limits": [
+    "The 35-function shortlist is not the appender: no sheet anchor was applied.",
+    "The item-generation family is a hypothesis from the skills' prior notes, not verified here.",
+    "The 30 -> 20 record-count drop remains unexplained."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2875}
+}
