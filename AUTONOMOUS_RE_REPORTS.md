@@ -25,3 +25,9 @@ caseD_0 path read: FUN_1404f980 also GENERATES modifier records - local_c4 == 0 
 <!-- re-report {"iteration": 2921, "iteration_id": "Iteration2921", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "410a94a8a4627d2da51696a19230ecaed3cb8faf58e448791182726d9054abb5"} -->
 Top guards read: the IDSPEC entry is param_3 = (id, value, flags, x, y); flags bits 2 and 4 gate on a getter at (*DAT_14088e14)+0xc compared with float constants (return 0 on mismatch) - a CLOCK/PHASE gate inside the spec, not a level gate. DAT_14088e14 is the interface also used as this_00 in the arms. Next: the level/requirement gate is still not found in FUN_1404f980 - consider that the sheet-effect gate may not live in this resolver at all. Limits: the getter's clock semantics are inferred from C622/C623, not re-proven. No port change. evidence/rl5-c640-top-guards-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2922, "iteration_id": "Iteration2922", "cycle_id": "RE-C640", "started_utc": "2026-12-21T16:12:26.192257+00:00"} -->
+
+<!-- re-report {"iteration": 2922, "iteration_id": "Iteration2922", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "a62d97df58108fcdb038cb6997496737d90427ede54c449e09a506cbeb022d00"} -->
+Predicate body read (runs/re-2874-ghidra.log): FUN_1400dec0 compares packed nibbles of a record dword (>>8 & 0xf, & 0xf, >>0x18 & 0xf, >>0x10 & 0xf) against an hour value and this+0x30 (minute) - a per-record TIME-WINDOW check, not a level/requirement gate. So the modifier manager filters by time only; the level-dependent worn-effect exclusion must live in the sheet's stat summation. Next: that summation. Limits: hour/minute reading follows the C622/C633 bindings; packing inferred from nibble widths. No port change. evidence/rl5-c640-predicate-time-window-20261221.json.
+<!-- /re-report -->

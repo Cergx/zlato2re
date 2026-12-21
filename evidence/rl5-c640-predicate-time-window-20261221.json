@@ -1,0 +1,20 @@
+{
+  "title": "RE-C640 r1 predicate body read (runs/re-2874-ghidra.log, FUN_1400dec0 body [[1400dec0, 1400df6c]]): it compares packed nibbles of a record dword (>>8 & 0xf, & 0xf, >>0x18 & 0xf, >>0x10 & 0xf) against an hour value (uVar3) and this+0x30 (minute) - a per-record TIME-WINDOW check (start/end hour:minute vs the current clock), not a level or requirement gate. So the modifier manager filters by time only; the level-dependent worn-effect exclusion must live in the sheet's stat summation",
+  "date": "2026-12-21",
+  "iteration": "Iteration2922",
+  "cycle": "RE-C640 r1/G3",
+  "base_commit": "e1d3369c91",
+  "prior": "evidence/rl5-c640-top-guards-20261221.json",
+  "method": "reading the retained decompile runs/re-2874-ghidra.log lines 73-80",
+  "findings": {
+    "predicate": "FUN_1400dec0: packed nibble comparisons (uVar2 >> 8 & 0xf, uVar2 & 0xf, uVar2 >> 0x18 & 0xf, uVar2 >> 0x10 & 0xf) against uVar3 and this+0x30",
+    "semantics": "time window (hour/minute) per record",
+    "not": "level or requirement"
+  },
+  "next": "the sheet stat summation that consumes the container records - the site where a level-dependent filter would sit",
+  "limits": [
+    "The hour/minute reading follows the C622/C633 clock bindings; the packing is inferred from the nibble widths.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2922}
+}
