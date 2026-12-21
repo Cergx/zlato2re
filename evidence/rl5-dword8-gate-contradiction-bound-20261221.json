@@ -1,0 +1,49 @@
+{
+  "check_format": "zlato2re check v1",
+  "id": "rl5-dword8-gate-contradiction-bound",
+  "date": "2026-12-21",
+  "iteration": "2781",
+  "cycle": "RE-C613",
+  "revision": 2,
+  "scope": "Offline PORT_ONLY bound of the 297/381 load-time wear-gate contradiction: the port's own inputs at the retained dword-8 save against the two native sources. No gate change, no save rewrite, no native run.",
+  "method": "load_world on tests/fixtures/skirmish/rl5-viewer-slot1.sav; level from xp_to_level(parse_hero_core xp); displayed constitution per candidate via hero_card._displayed_con at sheet dword 1 = 8; requirement words via _clothing_requirement; port drops via _gated_worn_mods; native sources read from tests/fixtures/ac_con_remeasure.json (worn_gating_threshold_points, worn_gating_rule) and tests/fixtures/slot1_equipment_destination.json (observations, 5516-slot16); the three ac threshold frames hashed against the fixture.",
+  "observations": {
+    "port_inputs_at_dword8": {
+      "level": 20,
+      "worn_records_before_gate": 10,
+      "displayed_con_297": 12,
+      "displayed_con_381": 12,
+      "requirement_297": [true, 7],
+      "requirement_381": [true, 8],
+      "level_offset": 5,
+      "port_drops": [381]
+    },
+    "native_ac_con_remeasure": {
+      "point_displayed_con_12": {"worn_297": true, "worn_381": false},
+      "frames_exist_and_hash_match": true,
+      "identification": "visual paper-doll reading (labelled visual)"
+    },
+    "native_direct_resave_5516_slot16": {
+      "sheet_dword_1": 8,
+      "constitution": 12,
+      "worn_count": 9,
+      "backpack_count": 125,
+      "appended_refs": [297]
+    }
+  },
+  "conclusion": "At the same displayed constitution 12 the two native sources disagree for the 297/381 pair: the visual frame set has 297 worn and 381 dropped, the direct native re-save has the opposite split. The port follows the visual source (drops 381). The three destination frames together fit 297 requiring 13 and 381 requiring 12 (the swapped words), but that is an attribution hypothesis from three points, not a measured requirement, so no gate change follows. The retained data cannot discriminate which experiment is wrong.",
+  "deciding_measurement": "A new native load/save at displayed con 12 with the 297/381 pair distinguishable, or a native read of both requirement words - not runnable in this offline cycle.",
+  "tests": ["test_save_corpus 25 OK", "test_hero_card OK", "test_skirmish_viewer_path -k saved_gate 1 OK"],
+  "limitations": [
+    "PORT_ONLY; the native re-saves are untracked under runs/",
+    "the ac_con_remeasure attribution is visual",
+    "the crafted frames are artificial copies",
+    "the trigger time inside load is unknown",
+    "no new native run; G3 remains PARTIAL"
+  ],
+  "artifacts": [
+    "tests/test_save_corpus.py (test_load_time_wear_gate_relocation dword-8 branch; test_dword8_wear_gate_contradiction_bound)",
+    "tests/fixtures/ac_con_remeasure.json",
+    "tests/fixtures/slot1_equipment_destination.json"
+  ]
+}
