@@ -1,0 +1,32 @@
+{
+  "title": "RE-C634 rejoin table of the retained level points (offline): worn ref 6 applies from a low level (bracket [5,10]), worn ref 76 (header 15) only from level 19, backpack refs 297 and 381 only from level 20 - so the port's displayed-constitution thresholds differ by KIND (worn 6 vs worn 76 vs backpack), refuting a single level-scaled word and a single per-record word threshold, while the worn-vs-backpack split survives and the clock/phase operand reading is untested",
+  "date": "2026-12-21",
+  "iteration": "Iteration2870",
+  "cycle": "RE-C634 r1/G3",
+  "base_commit": "fa0bf3dff5",
+  "prior": "reviews/review-RE-C633.md",
+  "sources": [
+    "evidence/rl5-c619-l1-native-load-20261221.json (level-4 point repeat)",
+    "evidence/rl5-c619-l15-native-load-20261221.json, -l18-, -l19-",
+    "evidence/rl5-c619-multi-fail-gate-native-20261221.json",
+    "evidence/rl5-c619-gate-binding-offline-20261221.json (word+5 vs word+level//4)"
+  ],
+  "rejoin": {
+    "worn_6": {"kind": "worn", "applies_from": "<=5 (bracket [5,10])", "note": "applies at every retained level from 10"},
+    "worn_76": {"kind": "worn", "header": 15, "con_words": [13, 3], "applies_from": 19, "note": "excluded at L4, L10, L15, L18"},
+    "backpack_297": {"kind": "backpack", "con_displayed": 12, "applies_from": 20},
+    "backpack_381": {"kind": "backpack", "con_displayed": 12, "applies_from": "not before L4 exclusion recorded"}
+  },
+  "rival_verdicts": {
+    "level_scaled_word": "REFUTED at the level-4 point (word+level//4 satisfies the arithmetic yet the rows are excluded)",
+    "single_per_record_word_threshold": "REFUTED - word+5 fits the backpack points but not ref 76 (words 13/3 vs threshold 19)",
+    "worn_vs_backpack_split": "SURVIVES - worn refs apply from <=5 and 19, backpack refs from 20",
+    "clock_phase_operand": "UNTESTED - +0x2c/+0x30 are clock state (C622); the retained saves' clocks were not joined in this step"
+  },
+  "limits": [
+    "Only the retained titles/facts were joined, not every record field (template word per record, per-level clock) - a full field rejoin needs the crafted saves of each level.",
+    "No formula fit is attempted; the table only refutes the named rivals.",
+    "Start recorded late for this iteration (the analysis preceded the durable begin); disclosed, not backdated."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2870}
+}
