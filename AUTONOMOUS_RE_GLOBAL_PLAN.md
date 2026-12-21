@@ -1,44 +1,46 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2791
+# Autonomous RE global plan - 2026-12-21 - Iteration 2794
 
-**RE-C616 r2 accepted (2790-2791): the static route is complete in both modules as a bounded negative, classes 3 and 13 are measured and gated in the port; RE-C616 r3 decides the one observed residue in the same cycle - why worn ammo 919 followed its gated weapon.**
-[Review r2](reviews/review-RE-C616-r2.md) · [r2 plan](reviews/archive/RE-C616/task-plan-r2.md) · [r2 reports](reviews/archive/RE-C616/iteration-reports-r2.md) · [Revision](reviews/archive/RE-C616/revision-r2-to-r3.json).
-2790 finished the static search (Server sharing-function callers,
-then Client.dll): no requirement-vs-displayed-stat comparator
-feeding a group write in either module, so trigger time stays a
-named boundary. 2791 probed both remaining classes natively -
-713 (header 3) returned at displayed dexterity 1, 330 (header 13)
-at displayed constitution 5 - and the port gate now covers
-11/12/13/14 -> constitution and 3/4 -> dexterity. One discrepancy
-remains on the class-3 load: native worn losses were [713, 919],
-the port drops only [713]; the header-10 ammo followed its weapon
-for a cause not yet decided. PORT_ONLY limits stay on the port
-side; G3 PARTIAL.
+**RE-C616 r3 accepted (2792-2794): class 5 tests attention and worn ammo follows a header-3 relocation only - both decided by pre-registered native loads and carried in the port; RE-C616 r4, the final interval, decides the one remaining same-mechanism residue - why worn companion 918 followed class-5 742.**
+[Review r3](reviews/review-RE-C616-r3.md) · [r3 plan](reviews/archive/RE-C616/task-plan-r3.md) · [r3 reports](reviews/archive/RE-C616/iteration-reports-r3.md) · [Revision](reviews/archive/RE-C616/revision-r3-to-r4.json).
+2792 scanned the corpus and retained resaves offline and
+pre-registered three discriminating loads. 2793 decided them:
+742 (header 5) returned at displayed attention 1 - class 5 tests
+attention, and the port gate now covers 11/12/13/14 ->
+constitution, 3/4 -> dexterity, 5 -> attention; worn ammo 919
+(header 10) has no own rule at displayed dexterity 1 and follows
+its header-3 weapon's relocation event, which the port now
+implements with header-3 scope. 2794 showed the follow is
+header-3-specific: a header-4 relocation left 919/920/921 worn,
+so no general companion rule is supported. One discrepancy
+remains on the class-5 load: native worn losses were [742, 918],
+the port drops only [742]; the header-8 companion 918 followed
+742 for a cause not yet decided. PORT_ONLY limits stay on the
+port side; G3 PARTIAL.
 
 ## Current strategy
 
-**RE-C616 r3/G3 - [deciding the header-10 ammo dependency (919)](AUTONOMOUS_RE_TASK_PLAN.md).**
-Cycle baseline 2786, review baseline 2791, N=3, first possible start 2792;
-starts 2787-2791 preserved. Decide why worn ammo 919 (header 10,
-no requirement block) followed gated weapon 713 to the backpack
-natively while the port leaves it worn: offline scan of the corpus
-and retained resaves, then pre-registered discriminating crafted
-loads (919 worn alone at sheet dexterity 0; dexterity-high control
-keeping 713) decided by menu-save RAW groups. The same scan looks
-for a worn class-5/16 record with attention above a craftable
-displayed value - the only remaining requirement-side question,
-attention having been measured negative on class 12 alone; classes
-8/9/15/17 carry no requirement block and are covered by the 919
-family probe, not probed individually. Port correction only for
-what the decisions indicate, pinned to native total worn-group
-losses, saved_gate/hero_card consumers green in the same pass.
-Stop rule: no discriminating placement for either question closes
-the cycle at the r3 review with G3 PARTIAL and boundaries named -
-no live-memory escalation, no repeated UI hunt, no re-opened static
-search (trigger time stays a named boundary). Runtime scope is
-derived afresh from AGENTS.md and the live STATE mode at begin.
-RE-C616 r2 spent 2790-2791 (bounded static negative in both
-modules; class-3/header-13 probes + port correction). Review and
-reporting gates apply; C8 stays parked.
+**RE-C616 r4/G3 - [deciding the header-8 companion dependency (918 on 742)](AUTONOMOUS_RE_TASK_PLAN.md).**
+Cycle baseline 2786, review baseline 2794, N=2 (the hard maximum
+leaves exactly two starts after 8 consumed), first possible start
+2795; starts 2787-2794 preserved. Decide why worn companion 918
+(header 8, no requirement block) followed class-5 742 to the
+backpack natively while the port leaves it worn: offline scan for
+any already-discriminating worn-918 case, then pre-registered
+discriminating crafted loads on the slot2 route (742 pre-bagged,
+918 worn, sheet attention 0; attention-high control keeping both)
+decided by menu-save RAW groups. Port correction only for what
+the decision indicates - if event-bound, worn header-8 follows a
+relocated header-5 record, scope the measured pair only - pinned
+to native total worn-group losses, saved_gate/hero_card consumers
+green in the same pass. Stop rule: at most two starts, then the
+cycle closes at the r4 review with G3 PARTIAL in every outcome -
+no third start, no live-memory escalation, no repeated UI hunt,
+no re-opened static search (trigger time stays a named boundary;
+classes 9/15/17 and header 8 beyond 918 stay unmeasured). Runtime
+scope is derived afresh from AGENTS.md and the live STATE mode at
+begin. RE-C616 r3 spent 2792-2794 (offline scan + pre-registration;
+class-5 attention and header-3 ammo follow decided and ported;
+header-4 negative). Review and reporting gates apply; C8 stays parked.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,

@@ -1,79 +1,72 @@
-<!-- re-plan {"cycle_id":"RE-C616","revision":3,"status":"active","type":"ammo-dependency discrimination (header-10 follow) + conditional attention probe for classes 5/16 + conditional port correction + consumer acceptance","global_milestone":"G3","baseline_iteration":2786,"review_baseline":2791,"N":3,"latest_review":"reviews/review-RE-C616-r2.md","cycle_hard_max":10,"next_iteration":2792,"review_by_iteration":2795,"review_by_exclusive":true,"review_due_after_iteration":2794,"operator_loop_command_required":true,"authorized_game_sessions":2,"planned_game_sessions":1,"game_sessions_max":2,"game_launch_allowed":true,"game_launches_max":6} -->
-# RE-C616 r3/G3 - Deciding why the ammo followed: the header-10 dependency
+<!-- re-plan {"cycle_id":"RE-C616","revision":4,"status":"active","type":"header-8 companion-follow discrimination (918 on class-5 742) + conditional scoped port correction + consumer acceptance","global_milestone":"G3","baseline_iteration":2786,"review_baseline":2794,"N":2,"latest_review":"reviews/review-RE-C616-r3.md","cycle_hard_max":10,"next_iteration":2795,"review_by_iteration":2797,"review_by_exclusive":true,"review_due_after_iteration":2796,"operator_loop_command_required":true,"authorized_game_sessions":2,"planned_game_sessions":1,"game_sessions_max":2,"game_launch_allowed":true,"game_launches_max":6} -->
+# RE-C616 r4/G3 - Deciding why the companion followed: 918 on a class-5 relocation
 
-[Review r2](reviews/review-RE-C616-r2.md) · [r2 plan](reviews/archive/RE-C616/task-plan-r2.md) · [r2 reports](reviews/archive/RE-C616/iteration-reports-r2.md) · [Revision disposition](reviews/archive/RE-C616/revision-r2-to-r3.json)
+[Review r3](reviews/review-RE-C616-r3.md) · [r3 plan](reviews/archive/RE-C616/task-plan-r3.md) · [r3 reports](reviews/archive/RE-C616/iteration-reports-r3.md) · [Revision disposition](reviews/archive/RE-C616/revision-r3-to-r4.json)
 
-**r2 verdict: ACCEPT 2790/2791, QUALIFY 2791's equality wording;
-revise in the same cycle.** The static route is complete in both
-modules as a bounded negative (2790: no requirement-vs-displayed-
-stat comparator identified; trigger time carried as a named
-boundary). Classes 3 and 13 are measured and gated in the port
-(2791: 713 relocated at displayed dexterity 1; 330 at displayed
-constitution 5; `_group_requirement` covers 11/12/13/14 ->
-constitution, 3/4 -> dexterity; consumers green). One residue:
-on the class-3 load the native worn group lost [713, 919] while
-the port drops only [713] - worn ammo 919 (header 10, no
-requirement block) followed its weapon natively, cause unknown.
-The 2787 enumeration table (review r2) reduces every other
-remaining class to a decidable question: 5/16 exceed the sentinel
-only on attention (measured negative on class 12 only); 8/9/15/17
-have no requirement block at all, so no requirement rule can gate
-them - the 919 rule is the probe for that whole family.
+**r3 verdict: ACCEPT 2792-2794; revise in the same cycle for the
+final interval.** Both r3 questions are decided: class 5 tests
+attention (742 returned at displayed attention 1; class 16's only
+worn exemplar carries the sentinel word, so it rests on that
+inference plus the class-5 measurement), and header 10 has no own
+rule - worn ammo follows a header-3 weapon's relocation event
+only (2793a stays worn with 713 pre-bagged; 2794: a header-4
+relocation left 919/920/921 worn). The port carries both decisions
+and matches native totals on every r3 load except one recorded
+residue: on the 2793 class-5 load the native worn losses were
+[742, 918] while the port drops only [742] - the worn companion
+918 (header 8, no requirement block) followed 742 natively, the
+same edge class as 919 at r2, left unimplemented. r4 decides
+whether 918's follow is bound to 742's relocation event or is an
+own header-8 rule, and corrects the port only for what is decided.
 
 ## Outcome
 
-One coherent pass - decide the two questions the table and the
-2791 observation leave open, correct only what they decide:
+One coherent final pass inside the two remaining cycle starts:
 
-- **Decide the 919 dependency.** Offline first: scan the
-  authoritative Saves corpus (read-only) and every retained resave
-  (2783-2785 dword8/9/7, attention, dex0; 2788 con1; 2791 class3/
-  class13) for worn header-10 records, their accompanying worn
-  weapons and the sheet stats, and for any retained load that
-  already discriminates (weapon relocated with ammo staying worn,
-  or ammo worn without its weapon). Then pre-register and run the
-  discriminating crafted native loads on the demonstrated route:
-  (a) base slot4 with 713 placed in the backpack and 919 worn
-  alone, sheet dexterity 0 (displayed 1) - 919 stays worn =>
-  dependency on 713's relocation event; 919 still moves => header
-  10 has its own rule at these stats; (b) base slot4 with sheet
-  dexterity set so displayed dexterity >= 5 keeps 713 - control,
-  both stay worn. Menu-save RAW groups decide. If the offline scan
-  shows no supported discriminating placement, record that blocker
-  for this leg alone and carry the boundary - no live-memory
-  escalation.
-- **Attention on classes 5/16, only if a placement exists.** The
-  same offline scan looks for a worn class-5 or class-16 record
-  whose template attention requirement exceeds a craftable
-  displayed attention (con/dex comfortably satisfied, so only
-  attention can act). If one exists, one native load decides
-  whether attention gates outside class 12 (297 measured negative
-  at displayed 1 in 2784). If none exists, record it; classes 5/16
-  then rest on that single inference, named as such.
-- **Correct only what the decisions indicate.** If 919 follows a
-  gated weapon's relocation, extend the port's group relocation so
-  a worn header-10 record follows its relocated weapon - checking
-  the retained class-4/702 resaves first for the same dependency
-  before generalising beyond header 3. If header 10 has its own
-  measured rule, pin that rule as measured and say for which stats
-  it was decided. If attention gates a class-5/16 record, extend
-  `_group_requirement` for that class only. Re-pin fixture/test to
-  the native **total** worn-group outcomes (not only gated drops)
-  and keep test_save_corpus / saved_gate / test_hero_card green in
-  the same pass. If nothing contradicts the port, record the
-  agreement with the totals stated exactly.
+- **Decide the 918 dependency.** Offline first: scan the corpus
+  and retained resaves (including 2793's) for any
+  already-discriminating worn-918 case. Then pre-register and
+  run the discriminating crafted native loads on the demonstrated
+  slot2 route (330 was moved worn in 2791; 713 was pre-bagged in
+  2793a): (a) base slot2 with 742 placed in the backpack and 918
+  worn, sheet attention 0 (displayed 1; constitution/dexterity
+  above their requirements, as in 2793c) - 918 stays worn =>
+  event-bound follow of 742's relocation; 918 still moves =>
+  header 8 has its own rule at these stats (its stat is not
+  decided in this interval); (b) control with 742 and 918 both
+  worn at sheet attention high enough to keep 742 (displayed
+  >= 10) - both stay worn. Menu-save RAW groups decide; world
+  clock verified; the in-game save needs the second confirmation
+  click (2793 method note) - a stale first copy is discarded,
+  never read as a result. If no supported placement for 918 worn
+  without worn 742 exists, record that blocker verbatim for this
+  leg and carry the boundary - no live-memory escalation.
+- **Correct only what the decision indicates.** If 918 follows
+  742's relocation event, extend `_group_gated_worn_mods` so a
+  worn header-8 record follows a relocated header-5 record -
+  the measured pair only, mirroring the header-10-on-header-3
+  scope; 2794 already refutes a general companion rule. Re-pin
+  fixture/test to native total worn-group losses (probe (c)
+  [742, 918], plus the new loads) and keep test_save_corpus /
+  saved_gate / test_hero_card green in the same pass. If 918
+  moves on its own, make no port change: record the deciding
+  observation and carry the port/native total mismatch as a
+  named boundary with its stat undecided.
 
 ## Work
 
 1. At `begin`, re-read STATE mode, STOP, owner and workflow status.
    Stage any crafted saves under `runs/<id>/` only.
-2. Offline scan: corpus + retained resaves for worn header-10
-   records and class-5/16 attention candidates; write the
-   pre-registered discriminating loads (expected groups under each
-   hypothesis) before any native load.
+2. Offline scan for worn-918 placements; write the pre-registered
+   discriminating loads (expected groups under each hypothesis)
+   before any native load.
 3. Conditional native discriminating loads; conditional port
    correction, fixture/test re-pin, focused checks, evidence
-   record stating per question which observation decided.
+   record stating which observation decided. Pre-registration,
+   loads and correction may merge across the two starts as the
+   work allows (2793/2794 patterns); unused starts are not spent
+   once acceptance or the placement blocker is reached - request
+   early review instead.
 
 ## Verification and limits
 
@@ -84,11 +77,15 @@ the gate reader changes.
 
 Crafted sheet values and moved placements are artificial, not
 admitted game states. PORT_ONLY hidden-Tk sampling on the port
-side. G3 remains PARTIAL until the header-10 rule and the 5/16
-attention question are decided or carried as named boundaries with
-the consumers green. Trigger time inside load stays a named
-boundary; r3 does not re-open the static hunt or probe classes
-8/9/15/17 individually.
+side. G3 remains PARTIAL after r4 in every outcome: trigger time
+inside load stays a named boundary (2790 static negative; no
+re-opened hunt), classes 9/15/17 and header 8 beyond the single
+918 exemplar stay unmeasured, the companion binding is read from
+no field, and the class model stays exemplar-based (packer code
+not recovered). r4 closes the cycle at its review: the hard
+maximum of 10 is reached when both starts are spent, and an
+early acceptance/blocker review closes it before that. No third
+start under any outcome.
 
 Withdraw root and children before updates. Runtime mutations only
 under `runtime/disposable/work`; staged saves and run artifacts
@@ -108,17 +105,18 @@ Stop immediately for safety, STOP or a pause.
 
 ## Accounting
 
-Cycle baseline **2786**; review baseline **2791** (the factual
-STATE high-water at this revision). Starts 2787-2791 preserved
-(5 consumed, all completed); hard maximum 10. N = **3** - a shorter
-interval for the concrete risk that no discriminating placement
-exists: start 1 is the offline scan + pre-registration, start 2
-the conditional discriminating native loads, start 3 the
-conditional correction and consumer acceptance (it may merge into
-start 2, as 2788's and 2791's probe+correction did). First possible
-start **2792**; review due when the third start above 2791 is
-consumed (2794) or earlier on acceptance. Review r2:
-[reviews/review-RE-C616-r2.md](reviews/review-RE-C616-r2.md).
+Cycle baseline **2786**; review baseline **2794** (the factual
+STATE high-water at this revision). Starts 2787-2794 preserved
+(8 consumed, all completed); hard maximum 10. N = **2** - the
+starts the hard maximum leaves; a shorter interval is not
+available and a longer one is refused by the ceiling. Start 1 is
+the offline scan, pre-registration and conditional discriminating
+native loads; start 2 is the conditional correction and consumer
+acceptance (it may merge into start 1, as in 2793). First possible
+start **2795**; review due when the second start above 2794 is
+consumed (2796), earlier on acceptance or on the placement
+blocker, and mandatory close at that review in every outcome.
+Review r3: [reviews/review-RE-C616-r3.md](reviews/review-RE-C616-r3.md).
 
 Count failed and interrupted starts against the hard maximum.
 These are dependencies, not a quota. Repair local problems and

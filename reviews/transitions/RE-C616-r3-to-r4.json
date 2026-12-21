@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C616-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C616",
+  "next_cycle": "RE-C616",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2794,
+  "preserved_iterations": [2787, 2788, 2789, 2790, 2791, 2792, 2793, 2794],
+  "review_path": "reviews/review-RE-C616-r3.md",
+  "review_sha256": "2383798d994995879a665d6ccd2e40af39613ec867dc285576f0c508836936ce",
+  "disposition_path": "reviews/archive/RE-C616/revision-r3-to-r4.json",
+  "disposition_sha256": "90fe23a6557cf70e88dffbc1b725423c6614394c9b0a83b5165b8c0c09967f30",
+  "next_plan_sha256": "0b679cca62ee83d0b01b1d54ab1158aaf00a9c858f664757d358a57bf1707a3b",
+  "global_plan_sha256": "69f8eec4b17f3805da10fed4d78df5fa57cab37ea48d465376cc610e04beb3af",
+  "user_actions_sha256": "8c40f0aad8d24490d6507fdab2bd8e8e0f9874d4187a3fab1d76dcaabe8779a5",
+  "reports_sha256": "3e17755910ed044f7041673a3f7d6cdd84b4b11d2769b42fc56fc8207ad88a45",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C616/task-plan-r3.md",
+      "sha256": "0784846539aa6bd023050d7fd490fa93bac980a021cc6dce4d44a79d09442601"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C616/iteration-reports-r3.md",
+      "sha256": "e3b0f61e338a1758e1e3ad55928db853e91611df655ceeca57992443e6abe778"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C616/revision-r3-to-r4.json",
+      "sha256": "90fe23a6557cf70e88dffbc1b725423c6614394c9b0a83b5165b8c0c09967f30"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "recommended_state_alignment": "- Iteration: 2794 (unchanged header; it already equals the new review baseline 2794 that verify-revision requires).\n- Current NEXT: RE-C616 r4/G3 active (baseline 2786, review baseline 2794, N=2, starts 2787-2794 preserved, first possible start 2795; review due after 2796 or earlier on acceptance/blocker; mandatory close at that review - hard maximum 10 reached). r3 ACCEPT per reviews/review-RE-C616-r3.md: 2792 offline scan + pre-registration; 2793 decided both questions (class 5 tests attention - 742 returned at displayed attention 1; header 10 has no own rule and worn ammo follows a header-3 relocation event; port extended for both); 2794 showed the follow is header-3-specific (header-4 relocation left 919/920/921 worn). One residue in the same mechanism: on the class-5 load native worn losses were [742, 918] while the port drops only [742] - worn header-8 companion 918 followed 742, cause unestablished. r4 decides 918's dependency (742 pre-bagged, 918 worn at sheet attention 0; attention-high control) and corrects the port only if event-bound (header 8 follows header 5, measured pair only). C8 remains parked."
+}

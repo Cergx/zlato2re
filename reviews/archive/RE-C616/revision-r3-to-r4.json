@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C616",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2786,
+  "review_baseline": 2794,
+  "review_budget": 2,
+  "next_iteration": 2795,
+  "review_by_iteration": 2797,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2796,
+  "preserved_iterations": [2787, 2788, 2789, 2790, 2791, 2792, 2793, 2794],
+  "counted_iterations": 8,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2787": "completed",
+    "2788": "completed",
+    "2789": "completed",
+    "2790": "completed",
+    "2791": "completed",
+    "2792": "completed",
+    "2793": "completed",
+    "2794": "completed"
+  },
+  "review_path": "reviews/review-RE-C616-r3.md",
+  "review_sha256": "2383798d994995879a665d6ccd2e40af39613ec867dc285576f0c508836936ce",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": true,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2791,
+  "superseded_review_budget": 3,
+  "iteration_range": [2787, 2794],
+  "cycle_started_iteration_ids": [2787, 2788, 2789, 2790, 2791, 2792, 2793, 2794],
+  "final_interval_iteration_ids": [2792, 2793, 2794],
+  "remaining_ceiling_starts": 2,
+  "canonical_reports": [
+    {"iteration": 2787, "iteration_id": "Iteration2787", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "7153874ca45765b89b6bf08571a3921444e3c552ca1643c912d87598deedc4b4"},
+    {"iteration": 2788, "iteration_id": "Iteration2788", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "6cf55b561954523afe7a522e524951cb5a8191e05d66dc0f3b612bff466585de"},
+    {"iteration": 2789, "iteration_id": "Iteration2789", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "708b487079cf5e4b1a11b56d10033c0a8e95b8a1a236ed58784b1c5055f01423"},
+    {"iteration": 2790, "iteration_id": "Iteration2790", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "2468f2e44c14ee6c18460b356514279a08efaf32771797a609c860d1f1c72310"},
+    {"iteration": 2791, "iteration_id": "Iteration2791", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "933ecf7fcf85728ac89557f2d8893bec36184622532af1fbc0e63e44ad50939e"},
+    {"iteration": 2792, "iteration_id": "Iteration2792", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "a1eb028af1a8fa567d37935d0f53e87e9e1fb7592cc5537edc13eb543e7dad32"},
+    {"iteration": 2793, "iteration_id": "Iteration2793", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "8206bd53a647628bcd9032623e94df182d3f3ab753551f4f0c1d49281c597423"},
+    {"iteration": 2794, "iteration_id": "Iteration2794", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "75cf1214abf68d6e8430fcbb4ff5a936891ac5d5eb309ca0732bd297757f389c"}
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C616/task-plan-r3.md",
+      "sha256": "0784846539aa6bd023050d7fd490fa93bac980a021cc6dce4d44a79d09442601"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C616/iteration-reports-r3.md",
+      "sha256": "e3b0f61e338a1758e1e3ad55928db853e91611df655ceeca57992443e6abe778"
+    }
+  },
+  "outcome": "r3 accepted without qualification on its own two questions: 2792 scanned the corpus and retained resaves and pre-registered three discriminating loads; 2793 decided them (class 5 tests attention - 742 returned at displayed attention 1, port extended; header 10 has no own rule at displayed dexterity 1 and worn ammo follows a header-3 relocation event, port follow added with header-3 scope); 2794 showed the follow is header-3-specific (a header-4 relocation left 919/920/921 all worn), so no general companion rule is supported and the port scope already matches. One residue in the same mechanism: on the 2793 class-5 load the native worn losses were [742, 918] while the port drops only [742] - the worn header-8 companion 918 followed 742 natively, cause unestablished, recorded in the fixture and evidence limits but not implemented. G3 remains PARTIAL.",
+  "budget_reason": "Same cycle, revised approach, final interval. Closing now would spawn a successor cycle for the same wear-gate mechanism and the same kind of edge r3 just decided for 919 - the fragmentation the r2 review flagged. The 918 dependency is one discriminating load on the demonstrated slot2 route (742 pre-bagged, 918 worn, sheet attention 0) plus a control, then a conditional scoped port correction (header 8 follows header 5) with consumer acceptance: pre-registration and loads may share one start (the 2794 pattern) and the correction a second, so N=2 exactly exhausts the hard maximum of 10 with 8 consumed. If no supported placement exists or 918 moves on its own rule, r4 records the blocker/observation and the cycle closes at the r4 review with G3 PARTIAL and boundaries named (trigger time; classes 9/15/17 and header 8 beyond 918; unread companion binding; exemplar-based class model). No third start under any outcome; early review on acceptance or on the placement blocker."
+}
