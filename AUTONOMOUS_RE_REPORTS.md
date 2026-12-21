@@ -74,3 +74,20 @@
 - No load, no port change.
 - evidence/rl5-c621-call-site-context-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2815, "iteration_id": "Iteration2815", "cycle_id": "RE-C621", "started_utc": "2026-12-21T06:15:49.436013+00:00"} -->
+
+<!-- re-report {"iteration": 2815, "iteration_id": "Iteration2815", "cycle_id": "RE-C621", "outcome": "completed", "body_sha256": "9a3674483bd8aba917e55dc75102742bd615a0e5d0d6a44f87fa96ff2284c0d3"} -->
+## Iteration2815 (RE-C621 r2/G3): A1 partial - operand constants
+
+- The predicate's float globals are 1.0f (_DAT_1408dc68) and 0.0f
+  (_DAT_1408dc64): flag bits 2/4 require sheet-object +0x3c to equal them, so
+  +0x3c is a float state, not a level.
+- FindDispRefs 0x3c over Server.dll: five stack references in unrelated
+  functions, none in the predicate or getters - the field is reached in a form
+  the census does not match: open, not a negative.
+- A1 incomplete: +0x2c/+0x30 and the +0x3c writers unbound; A2 (appender) and
+  A3 (provider) not started; replay gate not reached.
+- No load, no port change.
+- evidence/rl5-c621-operand-constants-20261221.json.
+<!-- /re-report -->

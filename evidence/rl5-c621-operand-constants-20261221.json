@@ -1,0 +1,20 @@
+{
+  "title": "A1 partial: the predicate's two float constants are 1.0 and 0.0 (record flag bits 2/4 require sheet-object +0x3c to equal them), and a FindDispRefs census of 0x3c in Server.dll returns five unrelated stack references - the sheet-object field access is reached in another form, an open item rather than a negative",
+  "date": "2026-12-21",
+  "iteration": "Iteration2815",
+  "cycle": "RE-C621 r2",
+  "base_commit": "a050a5d4e1",
+  "prior": "evidence/rl5-c621-call-site-context-20261221.json",
+  "reproduction": [
+    "tools/pe_map.py load Server.dll, va2off(0x1408dc68/0x1408dc64)",
+    "FindDispRefs 0x3c: runs/re-2815-console-3c.log"
+  ],
+  "behavior": {
+    "fact": "_DAT_1408dc68 = 1.0f and _DAT_1408dc64 = 0.0f, so in FUN_1400dec0 a record with flag bit 2 applies only when sheet-object +0x3c equals 1.0 and one with bit 4 only when it equals 0.0 - +0x3c is a float state, not a level. A FindDispRefs census of displacement 0x3c over Server.dll returns five references, all stack slots in unrelated functions (FUN_140639ac, FUN_1406db50 twice, FUN_140700ac), none in the predicate or the getter family: the field is reached in a form the census does not match (or through another base), which is open, not a negative.",
+    "confidence": "High for the constant values and the predicate reading; low for any conclusion about +0x3c's writers."
+  },
+  "limits": "A1 is incomplete: +0x2c/+0x30 operands and the writers of +0x3c stay unbound; A2 (appender) and A3 (provider) are not started; the replay gate is not reached. No load, no port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2815
+  }
+}
