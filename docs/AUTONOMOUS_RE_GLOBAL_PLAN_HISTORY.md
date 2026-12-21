@@ -1,3 +1,44 @@
+# 2026-12-21 - RE-C629 closed partial at three starts; model-level two-record walk pinned and Training snapshot carries the older record, but the demo-cast consumer ticks per record so the cross-record dance is structurally unobservable there, RE-C630/G4 takes combat round-end whole-list aging
+
+G4, baseline 2854. [r1 review](../reviews/review-RE-C629.md) ·
+[Closure](../reviews/archive/RE-C629/closure.json) · [r1 final
+plan](../reviews/archive/RE-C629/task-plan-r1.md) · [r1 reports](../reviews/archive/RE-C629/iteration-reports.md).
+Three starts (2855 completed, 2856-2857 partial); no failed,
+interrupted or unfinished iteration; the remaining three
+interval starts and the rest of the ceiling (seven starts) are
+surrendered with the cycle, not transferred.
+
+Reconciliation (2855, completed): the two-record tick walk is
+pinned at MODEL level (test_effect_rows mixed-walk hand
+computation including the 0x10-removal re-applying 0x20 to the
+previous record) but NOT at product level. Pre-registered
+pair: newer (cast append, r2) [0x13,16,0x20,210 s], older
+(Training snapshot, r1) [0x14,5,0x10,60 s]; at elapsed 60 the
+hand walk removes the older and repacks the newer to 90 s
+(7681), model agreeing; E=59/E=30 controls. Consumer-path
+scoping (2856, partial): the Training snapshot carries the
+cast effect records, so the older record can enter via the
+product snapshot lifecycle; the plan's boundary branch does
+not apply. Tick scope (2857, partial): the demo-cast consumer
+ticks each record individually (one-element list, own round
+delta), so the native cross-record dance is structurally
+unobservable on that path; the whole-list tick exists only at
+the combat round end. No port change; per-record ticking may
+be the intended demo semantics. The combat-path two-record
+setup was not attempted.
+
+Remaining for RE-C630/G4 (baseline/review baseline 2857,
+N=4): live status-record aging at combat round end -
+producer enumeration first (admitted spell entries appending
+timed 0x10/0x20 records, accumulation across casts, fight
+length to an expiry tick), then older-expires-while-newer-
+repacks in a real simulate_battle fight via max_rounds
+truncation stages against the hand-computed walk, no direct
+seeding as acceptance. Offline PORT_ONLY. The Training-
+consumer stage stays unobservable per C629; the trigger_11
+edge stays parked per C628; the capacity branch stays parked
+per C627. G4 remains PARTIAL.
+
 # 2026-12-21 - RE-C628 closed partial at three starts; offline geometry reproduced exactly with rivals pre-registered, but the native session and its one retry could not bind the actor position (delivery failure, then a counter mistaken for a position), the trigger_11 edge is parked with exit-select remaining the verified route, RE-C629/G4 takes live status-record aging at product level
 
 G2, baseline 2851. [r1 review](../reviews/review-RE-C628.md) ·

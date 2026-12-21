@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C629-to-RE-C630",
+  "closed_cycle": "RE-C629",
+  "next_cycle": "RE-C630",
+  "review_path": "reviews/review-RE-C629.md",
+  "review_sha256": "d894d58df636c69f734862f41c9b742ac8d2f7be02fd381a622fbcddaeefad04",
+  "next_plan_sha256": "b00b3cbad889883e4038d839682eebb237707bd609d92abd047cbf55feb61f89",
+  "global_plan_sha256": "2e911b70c686c2b89033aba9aebb2af354b26b679e4fa2ffcb381567c0bf0699",
+  "user_actions_sha256": "5f163cc8baa923c94a3e677c93faf34e6433111efac76cdf98baa2077f6f1870",
+  "reports_sha256": "713d47fbb236510fdffff899d1914fc17e533cb9071cb48f6714f341e346c38f",
+  "closure_path": "reviews/archive/RE-C629/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C629/task-plan-r1.md",
+      "sha256": "ea9421cca8c270d7529c699d70e59a4a0b7d7c2ff2c1dc3acae23f7811843042"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C629/iteration-reports.md",
+      "sha256": "a7c2898f3c52143c2a04dcc04c2ec0efe932572f30916d4e7dd328aaaab04a0d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C629/closure.json",
+      "sha256": "04dd4be7dcd316170891dec367296e22b60ddf1b1924c87a8f297ea44e13dd2a"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2855-2857 as executed and recorded within their stated scopes. Decide close_partial: RE-C629 closes PARTIAL at revision 1 (3 unique starts: 2855 completed, 2856-2857 partial; no failed, interrupted or unfinished starts; the three remaining interval starts and the rest of the ceiling - seven starts in all - are surrendered with the cycle, not transferred). The r1 close rule fires verbatim (PARTIAL if the removal/repack tick stage is structurally unobservable in the consumer, named stage and reason recorded): the two-record tick walk is pinned at model level and the pair pre-registered (2855), the Training snapshot does carry the cast effect records so the older record can enter via the product snapshot lifecycle (2856), but the Training/demo-cast consumer ticks each record individually (skirmish_ui._tick_demo_effects, one-element list with its own round delta), so the native cross-record index dance is structurally unobservable on that path (2857). No port change landed and none is implicated on this path (per-record ticking is the stated convention; no divergence against a bound contract is shown). The combat-path two-record setup was not attempted and is successor RE-C630/G4 (N=4, producer enumeration first), not a rename of this cycle. G4 stays PARTIAL.",
+  "recommended_state_alignment": "- Iteration: 2857 (unchanged header; it already equals the new review baseline 2857 that verify-transition requires).\n- Current NEXT: RE-C630 r1/G4 active (baseline 2857, review baseline 2857, N=4, first possible start 2858; review due after 2861 or earlier on acceptance/boundary): live status-record aging at combat round end - producer enumeration first (admitted spell entries appending timed 0x10/0x20 records through real hero_spell cast appends, accumulation across casts, fight length to an expiry tick at elapsed 1 per round), then older-expires-while-newer-repacks in a real simulate_battle fight via max_rounds truncation stages against the hand-computed walk, offline PORT_ONLY, no direct seeding as acceptance. RE-C629 closed PARTIAL at three starts (2855 completed, 2856-2857 partial; seven ceiling starts surrendered): model-level two-record walk pinned and pair pre-registered (older removed at elapsed 60, newer repacked to 90 s / 7681), Training snapshot carries cast effect records, but the demo-cast tick is per-record by stated convention so the cross-record dance is structurally unobservable on that consumer (named boundary; no port change, no defect claimed); combat-path whole-list setup unattempted and selected as RE-C630. Trigger_11 edge stays PARKED per C628; capacity branch PARKED per C627; level-4 worn-effect divergence stays the C619/C623 boundary; G2/G3/G4 PARTIAL.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C629-to-RE-C630.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C629-to-RE-C630.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C629.md",
+    "reviews/archive/RE-C629/closure.json",
+    "reviews/archive/RE-C629/task-plan-r1.md",
+    "reviews/archive/RE-C629/iteration-reports.md",
+    "reviews/transitions/RE-C629-to-RE-C630.json",
+    "evidence/rl5-c629-reconciliation-prereg-20261221.json",
+    "evidence/rl5-c629-consumer-path-scope-20261221.json",
+    "evidence/rl5-c629-per-record-tick-scope-20261221.json"
+  ],
+  "required_report_content": "RE-C629, старты 2855–2857, закрыт частично (PARTIAL). Цель: в тренировочном режиме порта показать на уровне продукта, как старая запись эффекта снимается в тот же ход, когда младшая перестраивает остаток времени. Итог: на уровне модели такой переход уже закреплён тестом, а снимок тренировки действительно переносит записи эффектов, поэтому старая запись может войти в продукт; однако тренировочный потребитель обрабатывает каждую запись по отдельности, поэтому общий межзаписный переход там наблюдаем быть не может — это названная граница, а не ошибка расчёта. Порт не менялся. Главная оговорка: тот же переход возможен только на боевом конце хода целым списком записей; этот путь не проверялся. Новых игровых возможностей не добавлено. Преемник RE-C630/G4 сначала проверит, какой боевой путь вообще может нести две такие записи. Подробности: reviews/review-RE-C629.md.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C630: (1) Training/demo-cast boundary named per the r1 close rule - stage = demo-cast tick (skirmish_ui._tick_demo_effects), reason = per-record ticking by stated convention, so the cross-record re-application is unobservable there; per-record ticking may be the intended demo semantics and no defect is claimed. (2) Combat round-end whole-list aging unattempted - successor RE-C630/G4 scopes its producer first (N=4). (3) Trigger_11 pedestrian edge PARKED per C628 (exit-select remains the verified route). (4) Capacity x1.1 branch PARKED per C627. (5) Level-4 worn-effect divergence stays the C619/C623 boundary. (6) Product-level clock-gated rows remain model-only (2766), a named limit. G4 remains PARTIAL in every outcome; G2 and G3 remain PARTIAL.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2857, AUTONOMOUS_RE_LOOP.md charter opening, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C629 r1, AUTONOMOUS_RE_REPORTS.md (2855-2857), AUTONOMOUS_RE_USER_ACTIONS.md and reviews/workflow-status.json; ran python tools/re_workflow.py status (RE-C629, review pending early on the plan boundary after three starts, no reporting pending). Independently re-read all three evidence files whole (reconciliation-prereg with hand walk 7681 and E=59/E=30 controls, consumer-path-scope snapshot keys, per-record-tick-scope) and checked against source: skirmish_ui._tick_demo_effects ticks tick_timed_durations([record], elapsed) per record (replay/skirmish_ui.py:1385-1414); whole-list tick only at combat_sim.py:1799 round end; model walk in effect_rows.tick_timed_durations (replay/effect_rows.py:356-430). For the successor, read the cast-append producer chain (magic_entries.resolve_entry_cast status_append main+side rows, combat_sim new_battle_state/simulate_battle records and round-end tick, pinned gods_ice_blood/dark_boiling_blood hero-spell tests) statically. Archived verbatim plan/reports before replacement (hashes verified equal), reset REPORTS only after verified archives, receipt written last. No tests, game, debugger or builds run by the reviewer; the parent runs checks after the owners finish."
+}

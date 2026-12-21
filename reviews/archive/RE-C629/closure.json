@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C629",
+  "closed_cycle": "RE-C629",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G4",
+  "baseline_iteration": 2854,
+  "review_baseline": 2854,
+  "reviewed_range": [2855, 2857],
+  "iteration_range": [2855, 2857],
+  "revision_ranges": {
+    "1": [2855, 2857]
+  },
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "completed_iterations": [2855],
+  "research_only_iterations": [],
+  "partial_iterations": [2856, 2857],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "RE-C629 closes PARTIAL at revision 1 with three starts (2855 completed, 2856-2857 partial; the remaining three interval starts and the rest of the ceiling - seven starts in all - surrendered with the cycle, not transferred). This is the r1 plan's own boundary branch: the two-record tick walk is pinned at model level (2855, hand computation including the 0x10-removal re-applying 0x20 to the previous record; pre-registered pair newer [0x13,16,0x20,210 s] / older [0x14,5,0x10,60 s], at elapsed 60 older removed and newer repacked to 90 s / 7681, E=59/E=30 controls) but not at product level, and the Training snapshot does carry the cast effect records (2856), so the older record can enter via the product snapshot lifecycle; however the Training/demo-cast consumer ticks each record individually (2857: skirmish_ui._tick_demo_effects passes a one-element list with its own round delta), so the cross-record index dance is structurally unobservable on that path. No port change landed; no defect is shown against a bound contract on this path (per-record ticking is the stated product convention and combined totals are computed over all kept records). The combat-path two-record setup was not attempted and is successor RE-C630/G4.",
+  "accepted": [
+    "2855 (completed, offline): coverage reconciliation and pre-registration - the two-record tick walk IS pinned at model level (test_effect_rows mixed-walk hand computation, including the 0x10-removal re-applying 0x20 to the previous record) but NOT at product level (no consumer test asserts a two-record status list, the same-tick removal+repack, or a consumer-vs-direct combined total). Pre-registered pair: newer (cast append, round r2) [0x13,16,0x20,210 s], older (Training snapshot restore, round r1) [0x14,5,0x10,60 s], newer first; at elapsed 60 the hand-computed walk gives the older removed and the newer repacked to 90 s (7681), the model returning exactly that, with E=59/E=30 negative controls. evidence/rl5-c629-reconciliation-prereg-20261221.json.",
+    "2856 (partial, offline): consumer-path scoping - the Training snapshot carries the cast effect records (demo_cast_effects, demo_cast_effect_sources, demo_cast_effect_totals, combined_effect_totals), so the older record can enter through the product snapshot lifecycle and the plan's boundary branch (records outside the snapshot) does NOT apply. Consumer tick sites bound: skirmish_ui.py 1395-1408 (single record) and combat_sim.py round end (tick_timed_durations + tick_poison). The consumer acceptance test itself was not written. No port change. evidence/rl5-c629-consumer-path-scope-20261221.json.",
+    "2857 (partial, offline): product-level tick scope - the Training/demo-cast consumer ticks each record INDIVIDUALLY (skirmish_ui._tick_demo_effects: tick_timed_durations([record], elapsed) per record with its own round delta from its provenance ticked_round, kept lists rebuilt in order), so the native cross-record index dance (a 0x10 removal re-applying the 0x20 branch to the previous record, the shifted record then processed fully) is structurally unobservable on that path. The whole-list tick exists only at the combat round end (combat_sim records[name] = tick_timed_durations(records[name], 1)). Combined UI totals are still computed over all kept records, so total equality cannot witness the dance. No port change; the combat-path two-record setup was not attempted. evidence/rl5-c629-per-record-tick-scope-20261221.json."
+  ],
+  "remaining": [
+    "Training/demo-cast boundary named per the r1 close rule: stage = the demo-cast tick (skirmish_ui._tick_demo_effects), reason = per-record ticking by stated convention (each record ages by its own provenance round), so a one-element list can never exercise the cross-record re-application. The per-record design may be the intended product semantics for the demo surface, in which case the dance is model-only by design there; no defect is claimed and no semantics change is made without a native bind. Reopening on that consumer only if a new product surface feeds a whole actor record list through tick_timed_durations in the Training UI.",
+    "Combat round-end whole-list aging remains unattempted and is successor RE-C630/G4 (baseline/review baseline 2857, N=4 shortened for the unproven producer): enumerate admitted cast producers (resolve_entry_cast main+side appends, 0x10/0x20 flag bits, packed durations) and fight-length constraints first, pre-register rivals, then assert older-expires-while-newer-repacks at a round-end tick in simulate_battle via max_rounds truncation stages against the hand-computed walk, or close on the named producer/stage boundary. Direct seeding is not consumer acceptance.",
+    "Carried parked boundaries unchanged: trigger_11/tg_exit_L1_2 pedestrian edge PARKED per C628 (exit-select remains the verified port route; reopening only on a bound actor-position reader proven for another consumer); capacity x1.1 branch PARKED per C627 (no third successor absent genuinely new positive evidence); level-4 worn-effect divergence stays the C619/C623 boundary; product-level clock-gated rows remain model-only (2766) and a named limit; RL_24/P55/Diary (C8) and the C593 retaliation route stay parked. G4 remains PARTIAL in every outcome (connected progression and ending stay open); G2 and G3 remain PARTIAL."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C629.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C629.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C629 only. Supported: model-level two-record tick walk pinned with pre-registered pair and hand computation (2855); Training snapshot carries cast effect records so the older record can enter via the product snapshot lifecycle (2856); Training/demo-cast consumer ticks per record by stated convention, making the cross-record dance structurally unobservable there (2857). Limits: no consumer two-record aging test was written, no combined-vs-direct product assertion was run, the combat-path whole-list setup was not attempted, and no port change landed; per-record ticking may be the intended demo semantics. G4 remains PARTIAL; successor RE-C630/G4 scopes the combat round-end producer first.",
+  "next_cycle": "RE-C630"
+}
