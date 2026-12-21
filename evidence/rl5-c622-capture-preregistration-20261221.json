@@ -1,0 +1,20 @@
+{
+  "title": "Runtime capture at the modifier-manager entry pre-registered: at FUN_14007fb0 entry capture ECX (the sheet object), the base value and id from the stack, the object fields +0x2c/+0x30/+0x3c/+0x44/+0x48/+0x4c and up to 32 stride-0x14 records, for L20/L4/L19 saves with an id filter",
+  "date": "2026-12-21",
+  "iteration": "Iteration2819",
+  "cycle": "RE-C622 r1",
+  "base_commit": "f63d60fe37",
+  "prior": "evidence/rl5-c621-vtable-route-negative-20261221.json",
+  "reproduction": [
+    "pre-registration: runs/re-2819/preregistration.json",
+    "observer source runs/verify-0x100-live/Observe.cs; built observer runs/mask-watch-test/ObserveMask.exe"
+  ],
+  "behavior": {
+    "fact": "The capture contract is fixed from the 2814 listing: at FUN_14007fb0 entry ECX is the sheet object, [ESP] the cached base value and [ESP+4] the modifier id. The pre-registration names the exact fields to capture (sheet +0x2c, +0x30, +0x3c, +0x44 array, +0x48 count, +0x4c mask, 32 records of stride 0x14), the three saves (L20 base slot1, L4 crafted, L19 crafted), the id filter {7, 8, 11} and the expected reads: if +0x2c is the hero level the three saves differ by exactly those values; if it is identical it is not the level. The record list at L20 vs L4/L19 tells which records enter the effect list.",
+    "confidence": "This iteration establishes the capture design only; nothing runtime was measured yet."
+  },
+  "limits": "No load and no attach in this iteration. Known traps recorded: custom-point attach may kill the WOW64 guest after detach (single-use per attach), the point is hot (id filter and hit cap needed), and the observer process must never be terminated.",
+  "state_integrity": {
+    "recorded_at_iteration": 2819
+  }
+}
