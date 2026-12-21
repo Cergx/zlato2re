@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C616",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2786,
+  "review_baseline": 2789,
+  "review_budget": 3,
+  "next_iteration": 2790,
+  "review_by_iteration": 2793,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2792,
+  "preserved_iterations": [2787, 2788, 2789],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2787": "completed",
+    "2788": "completed",
+    "2789": "completed"
+  },
+  "review_path": "reviews/review-RE-C616-r1.md",
+  "review_sha256": "26bf05f3928a8f78086891c11bdfa7e2e79d2113780032f2c909640a0cee027b",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2786,
+  "superseded_review_budget": 3,
+  "iteration_range": [2787, 2789],
+  "cycle_started_iteration_ids": [2787, 2788, 2789],
+  "final_interval_iteration_ids": [2787, 2788, 2789],
+  "remaining_ceiling_starts": 7,
+  "canonical_reports": [
+    {
+      "iteration": 2787,
+      "iteration_id": "Iteration2787",
+      "cycle_id": "RE-C616",
+      "outcome": "completed",
+      "body_sha256": "7153874ca45765b89b6bf08571a3921444e3c552ca1643c912d87598deedc4b4"
+    },
+    {
+      "iteration": 2788,
+      "iteration_id": "Iteration2788",
+      "cycle_id": "RE-C616",
+      "outcome": "completed",
+      "body_sha256": "6cf55b561954523afe7a522e524951cb5a8191e05d66dc0f3b612bff466585de"
+    },
+    {
+      "iteration": 2789,
+      "iteration_id": "Iteration2789",
+      "cycle_id": "RE-C616",
+      "outcome": "completed",
+      "body_sha256": "708b487079cf5e4b1a11b56d10033c0a8e95b8a1a236ed58784b1c5055f01423"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C616/task-plan-r1.md",
+      "sha256": "28b5f722a217ecd52e56a4a12fcb2ee081c4ca6a02f1f7e2be62eec0357bdce7"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C616/iteration-reports-r1.md",
+      "sha256": "1945bd171d04356d704d9e9281f3181a24b77829a4726ec094a07589ad8dcfad"
+    }
+  },
+  "outcome": "r1 partially accepted: 2787 enumerated all 1848 wearable templates and named class 11 (constitution) and class 3 (dexterity) as the unmeasured probes; 2788 probed class 11 natively (265 relocated at displayed constitution 3) and corrected the port gate to headers 11/12/14; 2789 located the BT_HERO save writer and slot loader on Server but did not identify the wear-check routine (Client.dll unsearched, sharing-function callers unexamined), so trigger time is bounded, not bound. The r1 stop rule does not fire because a named probe candidate (class 3) remains; header 13 (constitution on all 40 templates, ungated, never worn-observed) is the same kind of unmeasured edge. G3 remains PARTIAL.",
+  "budget_reason": "Same cycle and same outcome, revised method. The static route was half-run (Server only, routine unidentified) and one of two enumerated probe candidates is unmeasured, so closing would spawn a fifth successive wear-gate cycle for the same bounded edges. r2 with N=3 (shorter interval for the concrete risk that the completed static search still finds no routine): start 1 completes the static binding (Server sharing-function callers, then targeted Client.dll search), start 2 locates class-3/header-13 placements offline in the authoritative Saves corpus and probes what code leaves open in one crafted native load, start 3 is the conditional port correction and consumer acceptance (may merge into start 2). Review baseline 2789 preserves all three consumed starts; total cycle use at r2 exhaustion would be 6 of the hard maximum 10. Early review on acceptance."
+}

@@ -1,0 +1,63 @@
+<!-- re-reports {"cycle_id":"RE-C616","revision":1,"review_baseline":2786,"N":3} -->
+
+# Active autonomous RE iteration reports
+
+<!-- re-start {"iteration": 2787, "iteration_id": "Iteration2787", "cycle_id": "RE-C616", "started_utc": "2026-12-21T02:42:48.502398+00:00"} -->
+
+<!-- re-report {"iteration": 2787, "iteration_id": "Iteration2787", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "7153874ca45765b89b6bf08571a3921444e3c552ca1643c912d87598deedc4b4"} -->
+## Iteration2787 (RE-C616 r1/G3): wearable class enumeration
+
+- Parsed every .itm member of items.pak through load_item_stats: 1848
+  templates, 0 errors (runs/re-2787/class_enumeration.json).
+- Worn-observed classes across the base saves: 3, 4, 5, 8, 9, 10, 11, 12,
+  14, 15, 16, 17. Requirement words above the sentinel among them:
+  attention (3/4/5/11/12/14/16), constitution (11/12/14 - all 40 items),
+  dexterity (3: 26 items, 4: 25 items).
+- Classes 6 (wisdom/intellect), 7 (strength) and 0-2 carry other >1
+  requirements but never appear worn in the corpus.
+- Named probe candidates per the plan: class 11 with constitution (the port
+  gates only 12/14) and class 3 with dexterity. Only one native load each on
+  the demonstrated route.
+- No port change yet; the conditional probe and correction are next.
+- evidence/rl5-c616-wearable-class-enumeration-20261221.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2788, "iteration_id": "Iteration2788", "cycle_id": "RE-C616", "started_utc": "2026-12-21T02:46:39.812365+00:00"} -->
+
+<!-- re-report {"iteration": 2788, "iteration_id": "Iteration2788", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "6cf55b561954523afe7a522e524951cb5a8191e05d66dc0f3b612bff466585de"} -->
+## Iteration2788 (RE-C616 r1/G3): class-11 probe - header 11 is gated too
+
+- Crafted runs/re-2788-crafted-con1.sav (sheet constitution 1, sha 93b6b22f) and
+  loaded it natively: sheet displayed constitution 3, LIFE 29, AC 12.
+- Menu-save RAW groups (runs/re-2788-resave-con1.sav 648421c9): worn 7
+  [233,6,155,702,922,236,76], backpack 127; 265 (header 11, constitution 9) in
+  the backpack, 297/381 too, 702 worn at displayed dexterity 20.
+- So the group check covers header 11 as well: the port's 12/14 filter was
+  incomplete. `_group_requirement` now returns constitution for 11/12/14
+  (header 13 unmeasured, ungated, documented).
+- Fixture extended (class11_probe); the test pins _group_requirement(265) and
+  the port drop set [265, 297, 381] at sheet constitution 1.
+- test_save_corpus 25 OK, saved_gate OK, test_hero_card 17 OK.
+- evidence/rl5-c616-class11-group-gate-20261221.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2789, "iteration_id": "Iteration2789", "cycle_id": "RE-C616", "started_utc": "2026-12-21T02:52:01.462820+00:00"} -->
+
+<!-- re-report {"iteration": 2789, "iteration_id": "Iteration2789", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "708b487079cf5e4b1a11b56d10033c0a8e95b8a1a236ed58784b1c5055f01423"} -->
+## Iteration2789 (RE-C616 r1/G3): static binding attempt bounded
+
+- Anchored from the BT_HERO chunk magic (Server VA 0x1408ffac, two code xrefs):
+  FUN_14031b64 is the save writer (writes every chunk; BT_HERO via FUN_1401e690 +
+  FUN_1401e340 on the hero actor), FUN_1403210c a slot loader (record
+  deserializer FUN_140588c8).
+- The worn owner container +0x109c is serialized whole by FUN_1401e690. The
+  writer's call graph contains no requirement check (5 and 2 calls), so the
+  dword-8 file split is the in-memory split at save time - consistent with the
+  port's load-time relocation. An inlined check is not excluded.
+- Not identified: the wear-check routine itself. A seven-offset template
+  signature census found 15+ sharing functions (copy/display helpers); neither
+  path calls them. Client.dll was not searched in this bounded pass.
+- Per the plan's stop rule the trigger-time binding is recorded as a boundary
+  for this cycle. No product change, no tests run (nothing changed).
+- evidence/rl5-c616-bt-hero-paths-static-20261221.json.
+<!-- /re-report -->

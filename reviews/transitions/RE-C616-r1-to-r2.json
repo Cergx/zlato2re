@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C616-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C616",
+  "next_cycle": "RE-C616",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2789,
+  "preserved_iterations": [2787, 2788, 2789],
+  "review_path": "reviews/review-RE-C616-r1.md",
+  "review_sha256": "26bf05f3928a8f78086891c11bdfa7e2e79d2113780032f2c909640a0cee027b",
+  "disposition_path": "reviews/archive/RE-C616/revision-r1-to-r2.json",
+  "disposition_sha256": "1f7ba6581bd7708909b6923f1141aa2291dd42aab5bac348acf28c14861ab3dc",
+  "next_plan_sha256": "86caf656ff1b3a91fbe0cb604a3849e9e8e46a41d8a43e6b59e01946b488ab28",
+  "global_plan_sha256": "9b18e07533ebad16d485f78f103330847d297b01a7fda628282507339d9dc1d0",
+  "user_actions_sha256": "a11d217a04b95795c846f34d2ec1c6110925eccbe1da5de179fc099c47d57eef",
+  "reports_sha256": "c51b595061e68d84152b00b27a0db64b0d6fdf2f8808e0d9850617379655b441",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C616/task-plan-r1.md",
+      "sha256": "28b5f722a217ecd52e56a4a12fcb2ee081c4ca6a02f1f7e2be62eec0357bdce7"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C616/iteration-reports-r1.md",
+      "sha256": "1945bd171d04356d704d9e9281f3181a24b77829a4726ec094a07589ad8dcfad"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C616/revision-r1-to-r2.json",
+      "sha256": "1f7ba6581bd7708909b6923f1141aa2291dd42aab5bac348acf28c14861ab3dc"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "recommended_state_alignment": "- Iteration: 2789 (unchanged header; it already equals the new review baseline 2789 that verify-revision requires).\n- Current NEXT: RE-C616 r2/G3 active (baseline 2786, review baseline 2789, N=3, starts 2787-2789 preserved, first possible start 2790; review due after 2792 or earlier on acceptance). r1 ACCEPT/QUALIFY per reviews/review-RE-C616-r1.md: 2787 enumerated all 1848 wearable templates (named probes class 11 constitution, class 3 dexterity); 2788 probed class 11 natively (265 relocated at displayed constitution 3) and corrected _group_requirement to headers 11/12/14; 2789 located the BT_HERO writer/loader on Server but not the wear-check routine (Client.dll unsearched), so trigger time is bounded, not bound. Header 13 (constitution on all 40 templates) and class 3 (dexterity 26/42) are enumerated but unmeasured and ungated in the port; neither checked-in fixture save contains either class, so placements come from the authoritative Saves corpus offline. r2 completes the static binding (Server sharing-function callers, then targeted Client.dll), probes what code leaves open in one crafted native load, and corrects the port only for measured classes. C8 remains parked.\n- Apply with: python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C616-r1-to-r2.json, then python tools/re_workflow.py revise --receipt reviews/transitions/RE-C616-r1-to-r2.json. No reporter (cycle remains open); do not use verify-transition/activate for this receipt."
+}
