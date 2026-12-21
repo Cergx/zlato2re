@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C616-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C616",
+  "next_cycle": "RE-C616",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2791,
+  "preserved_iterations": [2787, 2788, 2789, 2790, 2791],
+  "review_path": "reviews/review-RE-C616-r2.md",
+  "review_sha256": "63841a51e9fb312f687943d61521ca3ff96779086582e6ac3f2a669e6f100b18",
+  "disposition_path": "reviews/archive/RE-C616/revision-r2-to-r3.json",
+  "disposition_sha256": "fd7e0511fc4654c540e3918d313e0b9cfac5640e32f4455e85e8aa6e3c69592b",
+  "next_plan_sha256": "0784846539aa6bd023050d7fd490fa93bac980a021cc6dce4d44a79d09442601",
+  "global_plan_sha256": "d73e9dd41311ea88420ee5a899a646f51e847b72014c671ed85436e074c98cdd",
+  "user_actions_sha256": "0de9b9595f2fa62890dbdacf62fad9d4d7678315cf7a2cbc0e6060e2bd8e8871",
+  "reports_sha256": "639cef77b9b696b5e771f78f8e76975d126b1eb922b2b319d0d12c7a93d9154f",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C616/task-plan-r2.md",
+      "sha256": "86caf656ff1b3a91fbe0cb604a3849e9e8e46a41d8a43e6b59e01946b488ab28"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C616/iteration-reports-r2.md",
+      "sha256": "5248a6a7c7567d9c50d4fe4f1d819a60574458b1e1e06c1bbe877c84ac60b60f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C616/revision-r2-to-r3.json",
+      "sha256": "fd7e0511fc4654c540e3918d313e0b9cfac5640e32f4455e85e8aa6e3c69592b"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "recommended_state_alignment": "- Iteration: 2791 (unchanged header; it already equals the new review baseline 2791 that verify-revision requires).\n- Current NEXT: RE-C616 r3/G3 active (baseline 2786, review baseline 2791, N=3, starts 2787-2791 preserved, first possible start 2792; review due after 2794 or earlier on acceptance). r2 ACCEPT/QUALIFY per reviews/review-RE-C616-r2.md: 2790 completed the static route in both modules as a bounded negative (no wear-check comparator identified; trigger time a named boundary); 2791 probed class 3 (713 relocated at displayed dexterity 1) and header 13 (330 at displayed constitution 5) natively and extended _group_requirement to 11/12/13/14 constitution and 3/4 dexterity, consumers green. Qualification: on the class-3 load native worn losses were [713, 919] while the port drops only [713] - worn ammo 919 (header 10, no requirement block) followed its weapon natively, cause undecided; that dependency, plus attention on classes 5/16 if a placement exists (classes 8/9/15/17 carry no requirement block), is the r3 target. C8 remains parked.\n- Apply with: python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C616-r2-to-r3.json, then python tools/re_workflow.py revise --receipt reviews/transitions/RE-C616-r2-to-r3.json. No reporter (cycle remains open); do not use verify-transition/activate for this receipt."
+}

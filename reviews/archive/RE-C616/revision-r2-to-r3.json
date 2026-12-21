@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C616",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "baseline_iteration": 2786,
+  "review_baseline": 2791,
+  "review_budget": 3,
+  "next_iteration": 2792,
+  "review_by_iteration": 2795,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2794,
+  "preserved_iterations": [2787, 2788, 2789, 2790, 2791],
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2787": "completed",
+    "2788": "completed",
+    "2789": "completed",
+    "2790": "completed",
+    "2791": "completed"
+  },
+  "review_path": "reviews/review-RE-C616-r2.md",
+  "review_sha256": "63841a51e9fb312f687943d61521ca3ff96779086582e6ac3f2a669e6f100b18",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": true,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2789,
+  "superseded_review_budget": 3,
+  "iteration_range": [2787, 2791],
+  "cycle_started_iteration_ids": [2787, 2788, 2789, 2790, 2791],
+  "final_interval_iteration_ids": [2790, 2791],
+  "remaining_ceiling_starts": 5,
+  "canonical_reports": [
+    {
+      "iteration": 2787,
+      "iteration_id": "Iteration2787",
+      "cycle_id": "RE-C616",
+      "outcome": "completed",
+      "body_sha256": "7153874ca45765b89b6bf08571a3921444e3c552ca1643c912d87598deedc4b4"
+    },
+    {
+      "iteration": 2788,
+      "iteration_id": "Iteration2788",
+      "cycle_id": "RE-C616",
+      "outcome": "completed",
+      "body_sha256": "6cf55b561954523afe7a522e524951cb5a8191e05d66dc0f3b612bff466585de"
+    },
+    {
+      "iteration": 2789,
+      "iteration_id": "Iteration2789",
+      "cycle_id": "RE-C616",
+      "outcome": "completed",
+      "body_sha256": "708b487079cf5e4b1a11b56d10033c0a8e95b8a1a236ed58784b1c5055f01423"
+    },
+    {
+      "iteration": 2790,
+      "iteration_id": "Iteration2790",
+      "cycle_id": "RE-C616",
+      "outcome": "completed",
+      "body_sha256": "2468f2e44c14ee6c18460b356514279a08efaf32771797a609c860d1f1c72310"
+    },
+    {
+      "iteration": 2791,
+      "iteration_id": "Iteration2791",
+      "cycle_id": "RE-C616",
+      "outcome": "completed",
+      "body_sha256": "933ecf7fcf85728ac89557f2d8893bec36184622532af1fbc0e63e44ad50939e"
+    }
+  ],
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C616/task-plan-r2.md",
+      "sha256": "86caf656ff1b3a91fbe0cb604a3849e9e8e46a41d8a43e6b59e01946b488ab28"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C616/iteration-reports-r2.md",
+      "sha256": "5248a6a7c7567d9c50d4fe4f1d819a60574458b1e1e06c1bbe877c84ac60b60f"
+    }
+  },
+  "outcome": "r2 accepted with one qualification: 2790 completed the static route in both modules as a bounded negative (no requirement comparator identified; trigger time a named boundary); 2791 probed class 3 (713 relocated at displayed dexterity 1) and header 13 (330 relocated at displayed constitution 5) natively and extended the port gate to 11/12/13/14 constitution and 3/4 dexterity, consumers green. Qualification: 2791's 'equal to the native worn losses' holds for gated drops and exactly for class 13, but on the class-3 load the native worn group lost [713, 919] while the port drops only [713] - the worn header-10 ammo 919 followed its weapon natively and the port leaves it worn. That observed discrepancy, inside the same mechanism, is the r3 target. From the 2787 enumeration the remaining worn-observed classes reduce to two decidable questions: the 919 dependency (classes 8/9/10/15/17 have no requirement block, so no requirement rule can gate them, yet 919 moved) and attention on classes 5/16 (measured negative only on class 12). G3 remains PARTIAL.",
+  "budget_reason": "Same cycle, revised approach. r2 acceptance is met at 2 of 3 starts, but the class-3 probe exposed a consumer-visible native/port worn-group discrepancy (ammo 919) in the very mechanism this cycle owns; closing would spawn a successor cycle for the same edge. r3 with N=3 (shorter interval for the concrete risk that no discriminating placement exists): start 1 mines the corpus and retained resaves offline for worn header-10 placements and any attention candidate on classes 5/16, and pre-registers the discriminating loads; start 2 runs the discriminating native loads (919 alone at sheet dexterity 0; dexterity-high control keeping 713; conditional attention load); start 3 is the conditional port correction and consumer acceptance (may merge into start 2, as 2788/2791 did). Review baseline 2791 preserves all five starts; counted maximum after r3 is 8 of the hard 10."
+}

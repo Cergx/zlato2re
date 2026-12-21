@@ -1,40 +1,44 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2789
+# Autonomous RE global plan - 2026-12-21 - Iteration 2791
 
-**RE-C616 r1 accepted in part (2787-2789): enumeration and the class-11 probe landed; RE-C616 r2 completes the code binding and the class scope in the same cycle.**
-[Review r1](reviews/review-RE-C616-r1.md) · [r1 plan](reviews/archive/RE-C616/task-plan-r1.md) · [r1 reports](reviews/archive/RE-C616/iteration-reports-r1.md) · [Revision](reviews/archive/RE-C616/revision-r1-to-r2.json).
-Enumerating all 1848 wearable templates named class 11
-(constitution) and class 3 (dexterity) as the unmeasured probes;
-one native load at displayed constitution 3 returned header-11
-record 265 to the backpack, so the group check covers 11/12/14 and
-the port gate was corrected. The Server static pass located the
-BT_HERO save writer and slot loader but not the wear-check routine
-(Client.dll unsearched); trigger time is bounded, not bound. Header
-13 (constitution on all 40 templates) and class 3 (dexterity on
-26/42) remain enumerated but unmeasured and ungated in the port.
-PORT_ONLY limits stay on the port side; G3 PARTIAL.
+**RE-C616 r2 accepted (2790-2791): the static route is complete in both modules as a bounded negative, classes 3 and 13 are measured and gated in the port; RE-C616 r3 decides the one observed residue in the same cycle - why worn ammo 919 followed its gated weapon.**
+[Review r2](reviews/review-RE-C616-r2.md) · [r2 plan](reviews/archive/RE-C616/task-plan-r2.md) · [r2 reports](reviews/archive/RE-C616/iteration-reports-r2.md) · [Revision](reviews/archive/RE-C616/revision-r2-to-r3.json).
+2790 finished the static search (Server sharing-function callers,
+then Client.dll): no requirement-vs-displayed-stat comparator
+feeding a group write in either module, so trigger time stays a
+named boundary. 2791 probed both remaining classes natively -
+713 (header 3) returned at displayed dexterity 1, 330 (header 13)
+at displayed constitution 5 - and the port gate now covers
+11/12/13/14 -> constitution and 3/4 -> dexterity. One discrepancy
+remains on the class-3 load: native worn losses were [713, 919],
+the port drops only [713]; the header-10 ammo followed its weapon
+for a cause not yet decided. PORT_ONLY limits stay on the port
+side; G3 PARTIAL.
 
 ## Current strategy
 
-**RE-C616 r2/G3 - [completing the code binding and the class scope (headers 13 and 3)](AUTONOMOUS_RE_TASK_PLAN.md).**
-Cycle baseline 2786, review baseline 2789, N=3, first possible start 2790;
-starts 2787-2789 preserved. Complete the static route r1 left
-half-run: examine the Server sharing-function callers from 2789 for
-the wear check, then a targeted Client.dll search; a recovered
-routine + call site decides trigger time and may supply the
-class/stat table. Probe only what code leaves open: locate class-3
-/ header-13 placements in the authoritative Saves corpus offline,
-then one crafted native load (sheet dexterity 0 / constitution 1,
-702/265 controls) decides each placed class by menu-save RAW
-groups. Port correction only for classes a probe or the code gates;
-relocation test and saved_gate/hero_card consumers verified in the
-same pass. Stop rule: no routine in either module and no placement
-closes the cycle at the r2 review with boundaries named - no
-live-memory escalation, no repeated UI hunt. Runtime scope is
+**RE-C616 r3/G3 - [deciding the header-10 ammo dependency (919)](AUTONOMOUS_RE_TASK_PLAN.md).**
+Cycle baseline 2786, review baseline 2791, N=3, first possible start 2792;
+starts 2787-2791 preserved. Decide why worn ammo 919 (header 10,
+no requirement block) followed gated weapon 713 to the backpack
+natively while the port leaves it worn: offline scan of the corpus
+and retained resaves, then pre-registered discriminating crafted
+loads (919 worn alone at sheet dexterity 0; dexterity-high control
+keeping 713) decided by menu-save RAW groups. The same scan looks
+for a worn class-5/16 record with attention above a craftable
+displayed value - the only remaining requirement-side question,
+attention having been measured negative on class 12 alone; classes
+8/9/15/17 carry no requirement block and are covered by the 919
+family probe, not probed individually. Port correction only for
+what the decisions indicate, pinned to native total worn-group
+losses, saved_gate/hero_card consumers green in the same pass.
+Stop rule: no discriminating placement for either question closes
+the cycle at the r3 review with G3 PARTIAL and boundaries named -
+no live-memory escalation, no repeated UI hunt, no re-opened static
+search (trigger time stays a named boundary). Runtime scope is
 derived afresh from AGENTS.md and the live STATE mode at begin.
-RE-C615 closed partial at two starts (2785-2786); RE-C616 r1 spent
-2787-2789 (enumeration, class-11 probe + port correction, bounded
-Server static pass). Review and reporting gates apply; C8 stays
-parked.
+RE-C616 r2 spent 2790-2791 (bounded static negative in both
+modules; class-3/header-13 probes + port correction). Review and
+reporting gates apply; C8 stays parked.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,
@@ -49,7 +53,7 @@ remain parked, not prerequisites for this consumer.
 | --- | --- | --- |
 | G1 Dialogue and effects | Bounded Kotar and Commander closes, re-entry and reward conservation in the port | General authored effects, owner and Journal continuity across play |
 | G2 Start, movement and interaction | Calculated Journey speaker selection, moving refusal, approach, Kotar dialogue and travel to the priest | Uninterrupted walk and earned state across choices, integrated fresh start, occupancy and native comparison |
-| G3 | Inventory, equipment and trade | Journey ownership/detail, bounded transactions, RL_5 read-only saved records, saved owner-item transfer between worn/backpack persisted through a validated reread, paired-side swap of a worn accessory pair through the saved view, saved worn effect rows and totals, the loaded hero sheet in the saved view with load-time-gated totals, gated-record exclusion observed on a crafted copy, exact modified-world sheet/priority acceptance, candidate wear directories, load-time relocation of gated worn records to the backpack in memory following the explicit template constitution requirement (native dword 7/8/9 triple decides both gates; group gate corrected), group packer applying the header-4 weapon's explicit dexterity requirement (702 relocated at displayed dexterity 2 while clothing stayed worn; class-bound explicit requirement, port gate extended and pinned to RAW groups), header-11 clothing gated by constitution (265 relocated at displayed constitution 3; port gate covers 11/12/14), trigger-time membership bounded out of the native UI by the plan's stop rule | Native-code binding of both wear checks (BT_HERO writer/loader located on Server; wear-check routine unidentified, Client.dll unsearched) and class scope beyond the measured exemplars (class 3 dexterity and header 13 constitution enumerated but unmeasured, port gates neither; other classes and a weapon's strength requirement unmeasured; load-time vs save-time relocation unobserved in memory), equip/use beyond the measured transfer/swap, a reachable paired-cell refusal, paired-cell semantics for the player and native reload comparison; worn set → active wear profile unproved |
+| G3 | Inventory, equipment and trade | Journey ownership/detail, bounded transactions, RL_5 read-only saved records, saved owner-item transfer between worn/backpack persisted through a validated reread, paired-side swap of a worn accessory pair through the saved view, saved worn effect rows and totals, the loaded hero sheet in the saved view with load-time-gated totals, gated-record exclusion observed on a crafted copy, exact modified-world sheet/priority acceptance, candidate wear directories, load-time relocation of gated worn records to the backpack in memory following the explicit template constitution requirement (native dword 7/8/9 triple decides both gates; group gate corrected), group packer applying the header-4 weapon's explicit dexterity requirement (702 relocated at displayed dexterity 2 while clothing stayed worn; class-bound explicit requirement, port gate extended and pinned to RAW groups), header-11 clothing gated by constitution (265 relocated at displayed constitution 3; port gate covers 11/12/14), header-13 clothing gated by constitution and header-3 by dexterity (330 relocated at displayed constitution 5, 713 at displayed dexterity 1; port gate covers 11/12/13/14 and 3/4), static route completed in both modules without identifying the wear-check routine, trigger-time membership bounded out of the native UI by the plan's stop rule | The header-10 ammo dependency (919 followed its gated weapon natively while the port leaves it worn; cause undecided - weapon dependency, own header-10 rule, or worn-group effect), attention measured only on class 12 (classes 5/16 rest on that inference), classes 8/9/15/17 carrying no requirement block, strength/wisdom/intellect classes never worn-observed, load-time vs save-time relocation unobserved in memory, equip/use beyond the measured transfer/swap, a reachable paired-cell refusal, paired-cell semantics for the player and native reload comparison; worn set → active wear profile unproved |
 | G4 Travel, combat, quests and ending | Finite travel and quest handoffs, stepped RL_5 Training handover, shot feedback through the NPC response, conditional busy label, known self-cast debit, forecast movement endpoint and net cost, single-order completion, matched busy/quiet continuation, structural Training rollback, live status-record reader join with observed expiry and two live records, single-call combined worn+status aggregation with hand-pinned multi-record aging, bounded calculations and separate native observations, save-clock combined aggregation | An older live record removed while a newer one repacks, product-level clock-gated rows, connected progression and ending; RL_24/P55/Diary and C593 retaliation route parked |
 | G5 Save and load | Finite PORT_ONLY checkpoints, held refusal/retry and fresh readers for specific states | General world, actor, owner, script, quest and date restoration without loss or duplicate effects |
 | G6 Presentation and fidelity | Resource-backed movement frames, resolved participant bodies and diagnostic markers; bounded UI and audio | Wear draw order, anchor and save changes in the final frame; participant ordering, occlusion and native comparison |
