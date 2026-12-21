@@ -1,0 +1,20 @@
+{
+  "title": "RE-C629 consumer-path scoping: the Training snapshot DOES carry the cast effect records (demo_cast_effects, their sources, totals and combined_effect_totals), so a second live record can enter through the product snapshot path and the boundary branch is not taken; the consumer tick sites are skirmish_ui.py 1395-1408 (single record) and combat_sim.py round end (tick_timed_durations + tick_poison)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2856",
+  "cycle": "RE-C629 r1/G4",
+  "base_commit": "ffe1ff6e2f",
+  "prior": "evidence/rl5-c629-reconciliation-prereg-20261221.json",
+  "sources": [
+    "replay/skirmish_ui.py:29-58 (_capture_training_snapshot), :1395-1408 (tick site)",
+    "replay/combat_sim.py:1795-1799 (round-end tick)",
+    "tests/test_skirmish_viewer_path.py:552 (_hidden_run), :11618 (_cast_drive)"
+  ],
+  "finding": "The snapshot keys include saved_cast, skirmish, cast_index, demo_cast_effects, demo_cast_effect_sources, demo_cast_effect_totals, combined_effect_totals (plus movement/combat fields), so the older record can be carried in by the Training off/on lifecycle as the plan requires. The consumer's timed-record processing is single-record in skirmish_ui and round-end in combat_sim, which is where the two-record removal+repack assertion must be observed.",
+  "port_consequence": "No port change; this stage scopes the consumer fields the acceptance test will drive (ui.state['demo_cast_effects'], 'combined_effect_totals', 'demo_cast_effect_totals') and confirms the product path for the older record exists.",
+  "limits": [
+    "The consumer test itself is not written yet; the exact drive for a round tick through the stepped/busy stages is the next stage.",
+    "The direct aggregation function and the worn rows for the combined comparison must be selected in the test from the same session state."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2856}
+}
