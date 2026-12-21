@@ -1,0 +1,20 @@
+{
+  "title": "Raw-record field hunt is negative: no dword position of the 0xc0 owner record brackets the per-record thresholds, and no informative level-20 record separates the two surviving bag gates; the level-15 narrowing load is pre-registered",
+  "date": "2026-12-21",
+  "iteration": "Iteration2805",
+  "cycle": "RE-C619 r3",
+  "base_commit": "8da7744f7f",
+  "prior": "evidence/rl5-c619-l10-split-20261221.json",
+  "reproduction": [
+    "python runs/re-2805/field_hunt.py",
+    "pre-registration: runs/re-2805/preregistration.json"
+  ],
+  "behavior": {
+    "fact": "Field hunt over the raw 0xc0 owner records of refs 6, 76, 265, 297 and 381 (from base slot1, the multi-fail resave, the control copy and the skirmish fixture): no dword position carries values bracketing the observed thresholds (ref 6 in [5, 10]; refs 76 and 297 in [11, 20]). Separator enumeration in the level-20 zone: no record with a group requirement and sheet-informative rows has word+5 != 12 with a failing displayed setting, so word+5 and displayed>=12 remain indistinguishable from the corpus. The r3 fallback (one load at the midpoint level 15) is pre-registered: it narrows req(76) and req(297) to [11, 15] or [16, 20] and separates four expected sheet tuples.",
+    "confidence": "Medium-negative for the field: the hunt tests only dword-aligned small integers in the fixed part of the record, not sub-dword or template-side fields. High that no existing informative record separates the bag candidates."
+  },
+  "limits": "Offline only; no native session. The negative field result does not prove the field is absent (byte/short alignment and template-side data are untested).",
+  "state_integrity": {
+    "recorded_at_iteration": 2805
+  }
+}

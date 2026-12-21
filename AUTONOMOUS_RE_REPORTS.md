@@ -124,3 +124,21 @@
   since 2801).
 - evidence/rl5-c619-l10-split-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2805, "iteration_id": "Iteration2805", "cycle_id": "RE-C619", "started_utc": "2026-12-21T05:27:41.361584+00:00"} -->
+
+<!-- re-report {"iteration": 2805, "iteration_id": "Iteration2805", "cycle_id": "RE-C619", "outcome": "completed", "body_sha256": "471793dc0bd2966fcc5e7666de38f05fab90ff0865c54e046f7a23fbcf8b3a76"} -->
+## Iteration2805 (RE-C619 r3/G3): raw-record field hunt - negative; L15 pre-registered
+
+- Field hunt (runs/re-2805/field_hunt.py) over the raw 0xc0 records of refs
+  6/76/265/297/381: no dword position brackets the observed thresholds
+  (6 in [5,10], 76 and 297 in [11,20]). Negative within the tested scope only
+  (dword-aligned small ints in the fixed record part; sub-dword and template-side
+  fields untested).
+- Separator enumeration (level-20 zone): no informative record has word+5 != 12
+  with a failing setting - word+5 and displayed>=12 stay indistinguishable.
+- r3 fallback pre-registered: runs/re-2805-crafted-L15.sav (con 10, level 15) with
+  four expected tuples narrowing req(76)/req(297) to [11,15] or [16,20]
+  (runs/re-2805/preregistration.json).
+- evidence/rl5-c619-field-hunt-negative-20261221.json.
+<!-- /re-report -->
