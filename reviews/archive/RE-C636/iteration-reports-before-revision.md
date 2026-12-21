@@ -1,0 +1,27 @@
+<!-- re-reports {"cycle_id":"RE-C636","revision":1,"review_baseline":2882,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+<!-- re-start {"iteration": 2883, "iteration_id": "Iteration2883", "cycle_id": "RE-C636", "started_utc": "2026-12-21T14:26:48.845736+00:00"} -->
+
+<!-- re-report {"iteration": 2883, "iteration_id": "Iteration2883", "cycle_id": "RE-C636", "outcome": "partial", "body_sha256": "0301c426164af1dac147e1fc8a1ac4d5c54e72797accb00759c113934edf9d36"} -->
+Retained-dump check (r1 leg 1, first half): the C622 hit log runs/re-2821/observer/hits.jsonl (4832 PUMP records) carries ecx (the sheet object), fields +0x2c/+0x30/+0x3c, count, array, mask and r0-r19 record entries - but NOT [this] or [this+0x40]. The sub-object vtable therefore cannot be read from retained data; the plan's fallback, one bounded disposable session extending the C622 observer, is required (positive control available: count 30 at L20 vs 20 at L19). Limits: no live session run in this iteration; vtable address, slot targets and the 30->20 drop remain open. No port change. evidence/rl5-c636-retained-dump-check-20261221.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2884, "iteration_id": "Iteration2884", "cycle_id": "RE-C636", "started_utc": "2026-12-21T14:27:55.766442+00:00"} -->
+
+<!-- re-report {"iteration": 2884, "iteration_id": "Iteration2884", "cycle_id": "RE-C636", "outcome": "partial", "body_sha256": "692bafec3fe1294695535d1af0d3183c8ac62832891b024a20f2bea4662ad934"} -->
+Observer extension prepared: runs/re-2884/ObservePump.cs is a verbatim copy of the C622 pump source (runs/re-2820/ObservePump.cs, original untouched) with ONE edit - the PUMP dump block also emits v0 = [obj] (owner vtable) and v40 = [obj+0x40] (sub-object vtable) beside the existing fields. No build or live run in this iteration; the next step is the rebuild plus one bounded disposable session, then RVA normalisation and the slot decompiles vs the C621 container. Positive control: count 30 at L20. Limits: v0/v40 not captured yet; the 30->20 drop remains unexplained. No port change. evidence/rl5-c636-observer-extension-prepared-20261221.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2885, "iteration_id": "Iteration2885", "cycle_id": "RE-C636", "started_utc": "2026-12-21T14:29:37.535320+00:00"} -->
+
+<!-- re-report {"iteration": 2885, "iteration_id": "Iteration2885", "cycle_id": "RE-C636", "outcome": "partial", "body_sha256": "84f022303a8c9b36c20bb13061958db611137d0f9414caaf9cfe09e1aee88413"} -->
+Observer extension BUILDS: csc (Framework v4.0.30319, C# 5) -platform:x86 compiles runs/re-2884/ObservePump.cs with no errors into runs/re-2885/ObservePump.exe (51.5K, same size class as C622's build). Gotchas recorded: through bash the //platform form is rejected (use -platform), and relative paths were mangled (absolute Windows paths work). No live run in this iteration - the bounded disposable session capturing v0/v40 is the next step. Limits: v0/v40 not captured; 30->20 drop unexplained. No port change. evidence/rl5-c636-observer-built-20261221.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2886, "iteration_id": "Iteration2886", "cycle_id": "RE-C636", "started_utc": "2026-12-21T14:30:43.814570+00:00"} -->
+
+<!-- re-report {"iteration": 2886, "iteration_id": "Iteration2886", "cycle_id": "RE-C636", "outcome": "partial", "body_sha256": "e38a1f2a61f09f94aca03a64be3f4a81095dafe3ff1f64040a246efdd48e281e"} -->
+Capture driver prepared: runs/re-2886/capture.py = the C622 driver with exactly two substitutions - the observer exe runs/re-2885/ObservePump.exe (the v0/v40 build) and the output dir runs/re-2886/observer; the points file (14007fb0 558BEC6AFF68) and the <pid> <seconds> CLI are unchanged (diff shows only 2 lines). No game launched in this iteration: the live session is the next stage and the C622 launch recipe must be re-read first. Limits: v0/v40 not captured; 30->20 drop unexplained. No port change. evidence/rl5-c636-capture-driver-prepared-20261221.json.
+<!-- /re-report -->

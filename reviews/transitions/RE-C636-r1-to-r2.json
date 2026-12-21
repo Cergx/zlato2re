@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C636-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C636",
+  "next_cycle": "RE-C636",
+  "decision": "revise_approach",
+  "review_budget": 4,
+  "review_baseline": 2886,
+  "preserved_iterations": [2883, 2884, 2885, 2886],
+  "review_path": "reviews/review-RE-C636-r1.md",
+  "review_sha256": "9a049b730a27ff8b784c7c52b6a093fb88d2dd7c3f987eb30436b02a01cae2e3",
+  "disposition_path": "reviews/archive/RE-C636/revision-r1-to-r2.json",
+  "disposition_sha256": "1e54271bb2e2157c2107adfe9cb5d4bea9b0af6be514da737e1caf7c50480ea0",
+  "next_plan_sha256": "d492c7756f6d9b51f0390dc6b644e813463f588e792f4b891c4bb007b83b0fb4",
+  "global_plan_sha256": "2ace6f6e3dfa15a437dc8f659bf0c2ee303b1dfa04188ac4c3047dbfe089926b",
+  "user_actions_sha256": "ea4a256f3cdf033cb1ddf94f6d83f452b4dc51d2d674e2ee5b4a1cafefb69e1d",
+  "reports_sha256": "2b5cc0b67c6554a8c45e5a950bffb52203d4c614ab3870403a2fdf210ccdd7f7",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C636/task-plan-r1.md",
+      "sha256": "f0d6751afd1e9ff4554f358907aac6983c22bba56cb7c4a72126675e96086307"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C636/iteration-reports-before-revision.md",
+      "sha256": "556488f3dfa9c66d8e9223fea46e3ae4aaaa800d61d39a8dc3956a66e7c6af4a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C636/revision-r1-to-r2.json",
+      "sha256": "1e54271bb2e2157c2107adfe9cb5d4bea9b0af6be514da737e1caf7c50480ea0"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2883-2886 as executed and recorded within their stated scopes. Decide revise_approach: RE-C636 does NOT close at this review; it stays open as r2 with N=4 (shortened from min(6, 10-4)=6), review baseline 2886, cycle baseline 2882 preserved, starts 2883-2886 preserved verbatim (all partial, no port change), no reporter, no close. Rejected: closing PARTIAL now - the r1 close rule's PARTIAL branch (runtime read binds nothing after its bounded attempts) has not fired because zero live attempts were made; r1 proved the retained dumps lack [this]/[this+0x40] (2883) and left a built v0/v40 observer (2884-2885) plus a prepared two-substitution capture driver (2886), and the C622 delivery route at this point is proven in kind under current standing disposable-runtime authorization. r1's fragmentation (four preparation starts, no session) is corrected in r2: the live session including the C622 recipe re-read is the first start, and preparation gets no further starts. At the r2 review the cycle closes honestly in every outcome (at most 8 of 10 starts used); if the live read incl. contingency binds nothing the gate parks. G3 stays PARTIAL; G4 stays PARTIAL untouched (no calculator/combat scope in either revision). Successor lead: start 2887, the live v0/v40 capture itself.",
+  "recommended_state_alignment": "- Iteration: 2886 (unchanged header; equals the new review baseline 2886 that verify-revision requires).\n- Current NEXT: RE-C636 r2/G3 active (cycle baseline 2882 preserved, review baseline 2886, N=4, starts 2883-2886 preserved, first possible start 2887; review due after 2890 or earlier on acceptance/boundary; at that review the cycle closes honestly in every outcome): (1) live session - re-read the C622 launch recipe within the start, disposable work runtime, load base slot1 (L20), open the sheet, attach runs/re-2886/capture.py with runs/re-2885/ObservePump.exe, same-hit count-30 positive control, record v0/v40 normalised to module RVAs plus sub-object slot dwords 0x0-0x14, clean detach and verified reset (local harness fixes inside this start); (2) decompile-bind the named slots in srv_p3 (0x10 first) vs the C621 container - or, if 2887 bound no vtable, the one contingency live retry with a materially changed method, legs shifting to bind 2889 / fix 2890; (3) conditional hero_card fix + L4/L20/L19 acceptance only on a bound rule; (4) contingency confirmation/retry on the success path, else surrendered. G4 PARTIAL untouched. No port change in r1; gate unbound; 30->20 drop unexplained.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C636-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C636-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "unresolved_blocker": "None for the revision itself. The sheet-effect gate appender and its comparison remain unidentified - that is the r2 work, bounded to the live vtable read plus the decompiles it names; if r2 binds nothing the cycle closes PARTIAL at the r2 review and the gate parks (reopening only on a writer named by other runtime evidence or a population writer-watch whose positive control fires during population). Runtime scope derives afresh from AGENTS.md/live STATE mode at begin; the r2 live leg runs under standing disposable-runtime authorization, no user action blocks it.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2886, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C636 r1 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2883-2886), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C636 r1, review pending, reporting null) and python tools/re_workflow.py status (review_pending), reviews/review-RE-C635-r2.md, the C635 r1-to-r2 receipt/disposition as format precedent, tools/re_workflow.py verify_revision requirements, all four r1 evidence records, runs/re-2884/ObservePump.cs line 355 (v0/v40 emission re-read), runs/re-2885/ObservePump.exe listing (51.5K), and replay/hero_card.py 'word + level // 4' sites (lines 185, 262 - port unchanged). Archives hashed before replacement (pre-revision recovery record reviews/transitions/RE-C636-r1-to-r2.pre-revision.json); all receipt hashes computed from final bytes after the last edit, receipt written last. No tests, game, builds or workflow apply commands run by the reviewer; the parent verifies with verify-revision/revise and runs checks after the owners finish."
+}

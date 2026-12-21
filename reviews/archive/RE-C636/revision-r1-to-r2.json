@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C636",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "global_milestone": "G3",
+  "baseline_iteration": 2882,
+  "review_baseline": 2886,
+  "review_budget": 4,
+  "next_iteration": 2887,
+  "review_by_iteration": 2891,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2890,
+  "preserved_iterations": [2883, 2884, 2885, 2886],
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "outcomes": {
+    "2883": "partial",
+    "2884": "partial",
+    "2885": "partial",
+    "2886": "partial"
+  },
+  "iteration_range": [2883, 2886],
+  "cycle_started_iteration_ids": [2883, 2884, 2885, 2886],
+  "final_interval_iteration_ids": [2883, 2884, 2885, 2886],
+  "canonical_reports": [
+    {
+      "iteration": 2883,
+      "iteration_id": "Iteration2883",
+      "cycle_id": "RE-C636",
+      "outcome": "partial",
+      "body_sha256": "0301c426164af1dac147e1fc8a1ac4d5c54e72797accb00759c113934edf9d36"
+    },
+    {
+      "iteration": 2884,
+      "iteration_id": "Iteration2884",
+      "cycle_id": "RE-C636",
+      "outcome": "partial",
+      "body_sha256": "692bafec3fe1294695535d1af0d3183c8ac62832891b024a20f2bea4662ad934"
+    },
+    {
+      "iteration": 2885,
+      "iteration_id": "Iteration2885",
+      "cycle_id": "RE-C636",
+      "outcome": "partial",
+      "body_sha256": "84f022303a8c9b36c20bb13061958db611137d0f9414caaf9cfe09e1aee88413"
+    },
+    {
+      "iteration": 2886,
+      "iteration_id": "Iteration2886",
+      "cycle_id": "RE-C636",
+      "outcome": "partial",
+      "body_sha256": "e38a1f2a61f09f94aca03a64be3f4a81095dafe3ff1f64040a246efdd48e281e"
+    }
+  ],
+  "review_path": "reviews/review-RE-C636-r1.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2882,
+  "superseded_review_budget": 4,
+  "rebaselined": false,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C636/task-plan-r1.md",
+      "sha256": "f0d6751afd1e9ff4554f358907aac6983c22bba56cb7c4a72126675e96086307"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C636/iteration-reports-before-revision.md",
+      "sha256": "556488f3dfa9c66d8e9223fea46e3ae4aaaa800d61d39a8dc3956a66e7c6af4a"
+    }
+  },
+  "outcome": "r1 executed four starts, all partial, no port change: the retained C622 hit log (4832 PUMP records) lacks [this]/[this+0x40], so the fallback live session is required (2883); the C622 observer was extended by one edit emitting v0=[obj] and v40=[obj+0x40] (2884), built cleanly as x86 csc to runs/re-2885/ObservePump.exe 51.5K (2885), and the capture driver was prepared with exactly two substitutions (exe, output dir) at runs/re-2886/capture.py (2886). The v0/v40 values were never captured: zero live sessions ran, so the plan's runtime-read leg was prepared but not attempted. Gate unbound, L4 divergence shown but unbound, 30->20 drop unexplained, G4 untouched PARTIAL.",
+  "budget_reason": "Same cycle, revised approach with a new finite interval: the outcome is unchanged (read the sub-object vtable from the live sheet instance, decompile-bind its slots, fix the implicated consumer only on a bound rule), but the remaining work is now the single live session the r1 preparation exists for, not further preparation starts. r2 N=4 is shortened from the workflow default min(6, 10-4)=6 for that concrete shape (live session, decompile-bind, conditional fix/acceptance, one contingency that shifts legs on a material delivery failure) and this gate's resistance through C619-C623, C634, C635 and C636 r1's four preparation starts. Closing at this review would record zero live attempts as a failed runtime read and rename the identical outcome to a new cycle; the r1 close rule's PARTIAL branch ('binds no instance/vtable after its bounded attempts') has not fired because the bounded attempt has not been made. At the r2 review the cycle closes honestly in every outcome within the hard maximum of 10 (at most 8 starts used)."
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "transition_id": "RE-C636-r1-to-r2",
+  "cycle_id": "RE-C636",
+  "decision_intended": "revise_approach",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "review_baseline_before": 2882,
+  "review_baseline_after": 2886,
+  "preserved_iterations": [2883, 2884, 2885, 2886],
+  "pre_revision_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f0d6751afd1e9ff4554f358907aac6983c22bba56cb7c4a72126675e96086307",
+    "AUTONOMOUS_RE_REPORTS.md": "556488f3dfa9c66d8e9223fea46e3ae4aaaa800d61d39a8dc3956a66e7c6af4a",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "081726722226e34f3a62ae8cd8bdaad0b1159c224bcc60eccff38816ff2a9615",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "ba70e84ebb240617ee27bf21f2602a4b24eb684998ed00e70dfedb1a74699ece"
+  },
+  "archives_written_before_replacement": [
+    "reviews/archive/RE-C636/task-plan-r1.md",
+    "reviews/archive/RE-C636/iteration-reports-before-revision.md"
+  ],
+  "note": "Recovery record only, written before any live owner file was replaced. Archive hashes above are the pre-revision byte hashes; the ready revision receipt (written last) binds the successor bytes."
+}
