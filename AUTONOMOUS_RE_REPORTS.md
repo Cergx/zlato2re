@@ -7,3 +7,9 @@
 <!-- re-report {"iteration": 2937, "iteration_id": "Iteration2937", "cycle_id": "RE-C642", "outcome": "partial", "body_sha256": "afd740fb8a08858fed3fffd066afe8bdb7d3d970d2bddcc714587d0147dfc0a9"} -->
 Pre-registered variants verified byte-for-byte before the native leg: v1-only-702 sha ed1c61f5 (worn [702]), v2-only-76 sha 036f3b25 (worn [76]), v3-702-76 sha c6007dc7 (worn [76, 702]) - each file's sha256 and worn set match runs/re-2936/variants-readback.json. The native load per variant is the next leg and needs a held live session across many steps, so it is not started here. Limits: no native run this step; no port change. evidence/rl5-c642-variants-verified-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2938, "iteration_id": "Iteration2938", "cycle_id": "RE-C642", "started_utc": "2026-12-21T17:03:06.201311+00:00"} -->
+
+<!-- re-report {"iteration": 2938, "iteration_id": "Iteration2938", "cycle_id": "RE-C642", "outcome": "partial", "body_sha256": "da13699f8ee48d64989460f64aff081459a3262502406d88a6d722fa8353f852"} -->
+Native leg prep: the interface is documented (tools/_native_menu_input.py launches the disposable DXWnd/game, VK steps SPACE/I/ESC/digits/F5, interactive hold up to 1800 s, HKCU + disposable cleanup) but the run is NOT started - a live session spans many steps and must not be left half-done. The battery has no L4 hero-card fixture, so the L4 readout exists only in runs/re-2801 (full worn set). Run order set: v3-702-76 first (native luck 9 proves per-item directly), then v2-only-76 if v3 is base. Limits: no native run; no port change. evidence/rl5-c642-native-leg-prep-20261221.json.
+<!-- /re-report -->

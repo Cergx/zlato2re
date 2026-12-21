@@ -1,0 +1,20 @@
+{
+  "title": "RE-C642 r1 prep: the native leg interface is documented but the run is not started - tools/_native_menu_input.py launches the disposable DXWnd/game, focuses the GX-Class window, clicks after the content gate, supports VK steps (SPACE, I, ESC, digits, F5) and an interactive hold up to 1800 s with HKCU/disposable cleanup. The battery has no L4 hero-card fixture (tests/test_hero_card.py only has unrelated level values), so the L4 readout exists only in runs/re-2801 (full worn set). Run order set: v3-702-76 first (native luck 9 proves per-item directly), then v2-only-76 if v3 is base",
+  "date": "2026-12-21",
+  "iteration": "Iteration2938",
+  "cycle": "RE-C642 r1/G3",
+  "base_commit": "32d972b942",
+  "prior": "evidence/rl5-c642-variants-verified-20261221.json",
+  "method": "reading tools/_native_menu_input.py (docstring, VK table, INTERACTIVE_SESSION_MAX_SECONDS) and grepping tests/test_hero_card.py for an L4 fixture",
+  "findings": {
+    "driver_interface": "launch + startup clicks + VK steps + interactive hold (<= 1800 s) + cleanup",
+    "L4_fixture_in_battery": false,
+    "run_order": ["v3-702-76", "v2-only-76 if v3 base"]
+  },
+  "next": "execute one native session for v3-702-76 and read the sheet values against the fixed table",
+  "limits": [
+    "No native run started - a live session spans many steps and must not be left half-done.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2938}
+}
