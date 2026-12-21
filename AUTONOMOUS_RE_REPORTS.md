@@ -195,3 +195,29 @@ test_item_stats 7 OK, test_save_corpus 25 OK; load_hero_inventory(A) now worn
 The sheet observations (bagged rows absent, worn 76 gives wisdom 9) are
 recorded for the contingent effect leg (start 2953). The game session is held.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2953, "iteration_id": "Iteration2953", "cycle_id": "RE-C643", "started_utc": "2026-12-21T23:02:54.183707+00:00"} -->
+
+<!-- re-report {"iteration": 2953, "iteration_id": "Iteration2953", "cycle_id": "RE-C643", "outcome": "completed", "body_sha256": "ee1b26e3b76763aca9e48380a105a7974b187f19d7223d09830985114eb2f4c2"} -->
+RE-C643 r2, iteration 2953 (contingent effect leg).
+
+Pre-registered E1/E2/E3 in runs/re-2952/preregistration-effect-leg-2953.json
+before any load, joining the retained contradictions (2797 bagged-297
+contributes; 2800 multi-fail worn-only; 2951 L7 bagged 76 absent while the port
+applies it). Each variant was loaded in the held proven session and the native
+sheet sampled.
+
+Results (native display order): E2 (displayed con 12): no 297 int+2 and no 76
+wisdom+2 - repeated as a fresh load with the same result, so the 2797 point did
+not reproduce. E1 (L20, 76 bagged): no wisdom effect even at level 20 - the
+level term does not reach bagged 76. E3 (displayed con 3): no effects (the 2800
+control).
+
+The simple rule "sheet effects come only from records that stay worn after the
+placement gate" fits every r2 cell, but one retained point contradicts it, so it
+is NOT exactly bound: the effect path of hero_card is unchanged and the boundary
+is recorded with the contradiction joined. Product divergence on A stays
+measured: port (8,10,22,14,11,9,11) vs native (8,10,20,14,9,7,11). E4-con13 was
+crafted but not loaded (non-discriminating). The session was closed and the
+disposable tree reset (baseline_hashes_match true).
+<!-- /re-report -->

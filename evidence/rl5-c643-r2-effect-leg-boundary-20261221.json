@@ -1,0 +1,20 @@
+{
+ "title": "RE-C643 r2 (2953) effect leg: bagged class-15 records and failing backpack records contributed NO sheet effect in every cell; the 2797 point did not reproduce; boundary recorded, no effect-path change",
+ "date": "2026-12-21",
+ "iteration": "Iteration2953",
+ "cycle": "RE-C643 r2",
+ "preregistration": "runs/re-2952/preregistration-effect-leg-2953.json (written before any load of this start)",
+ "method": "held proven session (pid 7692): stage slot8, picker load, sheet I, 7 native attributes sampled by runs/re-2946/sample_sheet.py; native display order [str, con, dex, attn, wis, int, luck]; no F5 needed for effect cells",
+ "cells": {
+  "E2-con10": {"native": [8, 12, 20, 14, 7, 9, 11], "repeat_fresh_load": [8, 12, 20, 14, 7, 9, 11], "port": [8, 12, 20, 14, 9, 11, 11], "decision": "H_2797 (bagged 297 contributes at displayed con 12) REFUTED in this configuration; H_never (no bagged contributions) holds"},
+  "E1-L20-76bag": {"native": [8, 10, 20, 14, 7, 9, 11], "port": [8, 10, 20, 14, 7, 9, 11], "decision": "the level term does not reach bagged 76 even at L20; H_gate_level_term REFUTED"},
+  "E3-con1": {"native": [8, 3, 20, 14, 7, 9, 11], "port": [8, 3, 20, 14, 9, 9, 11], "decision": "control: no contributions at displayed con 3, matching the 2800 point"}
+ },
+ "joined_rule_candidate": "sheet effects come only from records that remain worn after the placement gate (E1/E2/E3 and V2 fit exactly: worn 76 gives wisdom 9 at L19, bagged gives none at L7/L18/L20)",
+ "unresolved_contradiction": "the retained 2797 point (297 bagged by file edit contributes int+2 at displayed con 12) did not reproduce twice; no exact rule is bound across all retained points",
+ "product_divergence_A": {"port": [8, 10, 22, 14, 11, 9, 11], "native": [8, 10, 20, 14, 9, 7, 11], "cause": "the port applies raw-worn 76 (wis 9) plus failing backpack 297 (int +2) and 381 (dex +2); the native applies none of them, only item 6's worn rows"},
+ "decision": "no hero_card effect-path change: the rule is not exactly bound (one retained point contradicts it); the boundary is recorded with the contradiction joined, as the plan allows",
+ "not_run": "E4-con13 crafted (port [8,15,20,14,9,9,11] - 297 no longer failing at displayed 15, so all rivals predict no contribution; non-discriminating) and not loaded",
+ "cleanup": "WM_CLOSE to GX-Class hwnd 72746280; game and DXWnd exited; native-hold service stopped after its hold; automation.disposable.reset -> baseline_hashes_match true, external_writes false",
+ "state_integrity": {"recorded_at_iteration": 2953}
+}
