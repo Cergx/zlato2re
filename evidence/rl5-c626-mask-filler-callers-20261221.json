@@ -1,0 +1,21 @@
+{
+  "title": "RE-C626 boundary: the mask-table filler FUN_14039888 is called from the CScript evaluator family (FUN_1403a010 - the node evaluator the port already documents - and FUN_1403a914), so the x1.1 capacity input is script-driven participant state, not a simple save stat; no port-available input is bound and no port change follows",
+  "date": "2026-12-21",
+  "iteration": "Iteration2848",
+  "cycle": "RE-C626 r1/G3",
+  "base_commit": "b4ada444e0",
+  "prior": "evidence/rl5-c626-participant-mask-chain-20261221.json",
+  "sources": [
+    "tools/ghidra CallersOf 0x14039888 -> 1403a162 in FUN_1403a010, 1403aacc in FUN_1403a914",
+    "replay/cs_dialogue.py documents FUN_1403A010 as the CScript node evaluator (node+0x3C through the table at 0x14090580)"
+  ],
+  "finding": "The chain that can set person+0xf8 bit 0x2000 runs through generic script/property dispatch: the CScript evaluator calls FUN_14039888, which fills the per-slot mask table from an object's +0x18 item list and dispatches by id through DAT_14088ddc. The bit is therefore script-driven participant state at least in this path.",
+  "boundary": "The exact script command and the state it encodes are not bound; the runtime mask value was never read; no port-available input exists for the port's no-flag capacity rule.",
+  "port_consequence": "The port keeps the no-flag capacity for its out-of-combat surfaces (no change). The native town sheet on crafted-dword7 (44.0) differs from the port (40.0) because the native's script-driven flag is set for that save; reproducing it would need the script state, not a stat formula.",
+  "limits": [
+    "Participant flag-setting may also happen outside this path (other writers not censused).",
+    "Class identity of the person remains inferred from the cluster.",
+    "The level-4 pair remains the C619/C623 boundary."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2848}
+}

@@ -31,3 +31,9 @@ Level-edit sheet read (second and final native sheet read of the cycle), one dwo
 <!-- re-report {"iteration": 2847, "iteration_id": "Iteration2847", "cycle_id": "RE-C626", "outcome": "partial", "body_sha256": "147c70cf323291f8a52a745f0973413daaf8736fa67d53b7b8e5a597817700ba"} -->
 Chain extension (static, three Ghidra queries): the +0xf8 mask is OR'd into the FIRST ACTIVE PARTICIPANT of the world (participant bitmask), the mask table is filled from an object's +0x18 item list by FUN_14038fa8 (item type [item+0x3c]=0x16 -> mask [item+0x48]), whose only caller is FUN_14039888 (then dispatches by id through DAT_14088ddc). The chain is one hop from the item list; which list object, whether a worn item carries 0x2000, and any port-available input remain unbound. No native session, no port change. evidence/rl5-c626-participant-mask-chain-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2848, "iteration_id": "Iteration2848", "cycle_id": "RE-C626", "started_utc": "2026-12-21T11:34:00.849780+00:00"} -->
+
+<!-- re-report {"iteration": 2848, "iteration_id": "Iteration2848", "cycle_id": "RE-C626", "outcome": "partial", "body_sha256": "6c33c02e200462e116a6ddebac771cd4a9562645c1c6a069171f9abe44fd39d1"} -->
+Final static step of the cycle: the mask-table filler FUN_14039888 is called from the CScript evaluator family (FUN_1403a010 - the node evaluator the port already documents - and FUN_1403a914). The x1.1 capacity input is script-driven participant state, not a simple save stat; no port-available input is bound and no port change follows. The port keeps the no-flag capacity for its out-of-combat surfaces; the native town sheet difference on crafted-dword7 (44.0 vs 40.0) would need the script state. evidence/rl5-c626-mask-filler-callers-20261221.json.
+<!-- /re-report -->
