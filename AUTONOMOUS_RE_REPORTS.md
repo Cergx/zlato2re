@@ -36,3 +36,22 @@
 - Not yet exercised: both supported window sizes for these assertions.
 - evidence/rl5-c624-left-click-counter-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2834, "iteration_id": "Iteration2834", "cycle_id": "RE-C624", "started_utc": "2026-12-21T08:47:31.450372+00:00"} -->
+
+<!-- re-report {"iteration": 2834, "iteration_id": "Iteration2834", "cycle_id": "RE-C624", "outcome": "completed", "body_sha256": "3895a88bf23795fac832e53ab122e5d8a24b8a593b3cd1a19f60ceac6b47de2d"} -->
+## Iteration2834 (RE-C624 r1/G2): the Go counter proof defect fixed
+
+- Audit defect reproduced: with root.after_idle(go_calls.append, 1) after the
+  click, the old shape (snapshot before _wait_page) still passed - red control.
+- Fixed: the wrapper is the named counted_go; go_calls_late, go_widget_same_late
+  and go_command_preserved are read only after arrival, page open and close.
+- Sensitivity: the same mutation fails the fixed shape at BOTH sizes ([1] != []).
+- Final (mutation removed): both sizes record go_calls_late [], widget same True,
+  wrapper preserved True, page_after_close None; full file 7 tests OK.
+- Honest correction: cget('command') returns the registered Tcl name, not the
+  callable; the wrapper check compares registered names.
+- HiddenJourney geometry is parameterized; default is the supported 1440x1040
+  (was 1280x1040, neither supported size).
+- evidence/rl5-c624-go-counter-late-read-20261221.json.
+<!-- /re-report -->

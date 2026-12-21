@@ -218,9 +218,10 @@ def summary(view):
 class HiddenJourney:
     """The production Journey launcher in a withdrawn Tk, one driver call."""
 
-    def __init__(self):
+    def __init__(self, geometry='1440x1040'):
         self.errors = []
         self.sessions = []
+        self.geometry = geometry
 
     def run(self, driver):
         errors = self.errors
@@ -233,6 +234,7 @@ class HiddenJourney:
             return session
 
         real_top = tkinter.Toplevel
+        geometry = self.geometry
 
         class HiddenTop(real_top):
             def __init__(self, *a, **k):
@@ -252,7 +254,7 @@ class HiddenJourney:
             def __init__(self, *a, **k):
                 super().__init__(*a, **k)
                 self.withdraw()
-                self.geometry('1280x1040')
+                self.geometry(geometry)
 
             def state(self, *a, **k):
                 if a and a[0] == 'zoomed':
@@ -1110,8 +1112,13 @@ class JourneyActorMarkerTest(unittest.TestCase):
                       default=list)
 
     def test_direct_left_click_route(self):
-        """The left click alone acts: no Go button is used for the priest."""
-        runner = HiddenJourney()
+        """The left click alone acts at both supported window sizes."""
+        for geometry in ('1440x1040', '1280x720'):
+            with self.subTest(geometry=geometry):
+                self._direct_left_click_route(geometry)
+
+    def _direct_left_click_route(self, geometry):
+        runner = HiddenJourney(geometry)
         data = {}
 
         def driver(root):
@@ -1145,9 +1152,14 @@ class JourneyActorMarkerTest(unittest.TestCase):
             go = button(panel, 'Go to selected actor')
             go_calls = []
             go_command = go.cget('command')
-            go.configure(command=lambda: (go_calls.append(1),
-                                          root.tk.call(go_command)))
-            go_identity = id(go)
+
+            def counted_go():
+                go_calls.append(1)
+                root.tk.call(go_command)
+
+            go.configure(command=counted_go)
+            wrapped_command = go.cget('command')
+            self.assertNotEqual(wrapped_command, go_command)
             self._send_image(root, panel, caption_point(priest, markers),
                              sequence='<Button-1>')
             motion = panel.journey_motion
@@ -1155,9 +1167,7 @@ class JourneyActorMarkerTest(unittest.TestCase):
             self.assertEqual(motion['person_id'], 'L0.P741_priest1')
             data['motion'] = {'kind': motion['kind'],
                               'person_id': motion['person_id'],
-                              'steps': len(motion.get('steps') or ()),
-                              'go_calls': list(go_calls),
-                              'go_widget_same': id(button(panel, 'Go to selected actor')) == go_identity}
+                              'steps': len(motion.get('steps') or ())}
             self.assertGreater(len(motion.get('steps') or ()), 0)
             self._wait_page(root, session, 5224)
             data['priest_open'] = self._diary(session)
@@ -1168,16 +1178,26 @@ class JourneyActorMarkerTest(unittest.TestCase):
             data['page_after_close'] = (None if session.view is None
                                         else session.view.get('phrase_key'))
             self.assertIsNone(session.view)
+            # the live counter and the wrapped widget are read only now,
+            # after arrival, page open and close - not after the click
+            data['go_calls_late'] = list(go_calls)
+            data['go_widget_same_late'] = (button(panel, 'Go to selected actor')
+                                          is go)
+            data['go_command_preserved'] = (go.cget('command') == wrapped_command
+                                             and wrapped_command != go_command)
             self._hidden(root)
 
         with mock.patch.dict(os.environ, {'ZLATO2RE_JOURNEY_AUDIO': '0'}):
             runner.run(driver)
         self.assertEqual(runner.errors, [])
-        self.assertEqual(data['motion']['go_calls'], [])
+        self.assertEqual(data['go_calls_late'], [])
+        self.assertTrue(data['go_widget_same_late'])
+        self.assertTrue(data['go_command_preserved'])
         self.assertNotEqual(data['page_after_close'], 5224)
         self.assertEqual(data['priest_open'], data['arrival'])
         self.assertEqual(data['priest_close'], data['arrival'])
-        with open(os.path.join(MANIFEST_DIR, 'direct-left-click.json'), 'w',
+        with open(os.path.join(MANIFEST_DIR,
+                               'direct-left-click-%s.json' % geometry), 'w',
                   encoding='utf-8') as stream:
             json.dump(data, stream, ensure_ascii=False, indent=2,
                       default=list)

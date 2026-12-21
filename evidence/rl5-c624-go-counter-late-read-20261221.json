@@ -1,0 +1,21 @@
+{
+  "title": "The Iteration2833 Go counter defect is fixed: the live counter, the Go widget identity and the installed wrapper command are read only after arrival, page open and close; the old shape passed a late after_idle record while the fixed shape fails it at both window sizes (1440x1040 and 1280x720)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2834",
+  "cycle": "RE-C624 r1",
+  "base_commit": "714b13b431",
+  "prior": "evidence/rl5-c624-left-click-counter-20261221.json",
+  "reproduction": [
+    "python tests/test_journey_actor_marker.py JourneyActorMarkerTest.test_direct_left_click_route (with root.after_idle(go_calls.append, 1) added after the click: OLD shape OK, FIXED shape FAILED at both sizes with [1] != [])",
+    "python tests/test_journey_actor_marker.py JourneyActorMarkerTest.test_direct_left_click_route (mutation removed: both sizes OK)",
+    "python tests/test_journey_actor_marker.py (7 tests OK)"
+  ],
+  "behavior": {
+    "fact": "In test_direct_left_click_route the wrapper is a named function counted_go and the fields go_calls_late, go_widget_same_late and go_command_preserved are read only after arrival, page 5224 open and close (previously go_calls was copied right after the click, before _wait_page). Red control: the old shape passed with a late root.after_idle(go_calls.append, 1) mutation. Sensitivity: the fixed shape failed the same mutation at both sizes ([1] != []). Final: mutation removed, both sizes record go_calls_late [], go_widget_same_late True, go_command_preserved True, page_after_close None; the whole file is green. A first wrapper check (go.cget('command') is counted_go) failed honestly: tkinter returns the registered Tcl name, not the callable, so the check now compares registered names (equal to the post-configure name and different from the original). The HiddenJourney geometry is parameterized; the default is now the supported 1440x1040 (it was 1280x1040, which is neither supported size).",
+    "confidence": "High."
+  },
+  "limits": "The other Journey tests still run at the default size only; the both-size coverage is on the direct left-click route.",
+  "state_integrity": {
+    "recorded_at_iteration": 2834
+  }
+}
