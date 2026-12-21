@@ -191,6 +191,13 @@ def freeze(session):
     }
 
 
+def earned_core(view):
+    """Earned fields that travel does not author (the diary has its own
+    equality assertions)."""
+    return {key: view[key] for key in EARNED_KEYS
+            if not key.startswith('diary')}
+
+
 def earned(view):
     return {key: view[key] for key in EARNED_KEYS}
 
@@ -831,12 +838,17 @@ class JourneyActorMarkerTest(unittest.TestCase):
                       default=list)
 
     def test_refused_click_preserves_the_scheduled_walk(self):
-        """A refused different-actor click keeps the live walk, and the same
-        walk opens 5224/568; the direct left-click retarget is the control.
-        The diary rows are compared at farewell, arrival, priest open and
-        close."""
-        runner = HiddenJourney()
-        data = {}
+        """A refused different-actor click keeps the live walk, and the SAME
+        walk opens 5224/568 with no second Go at both window sizes; the
+        direct left-click retarget is the control. The diary rows are
+        compared at farewell, arrival, priest open and close."""
+        for geometry in ('1440x1040', '1280x720'):
+            with self.subTest(geometry=geometry):
+                self._refused_click_preserves_the_scheduled_walk(geometry)
+
+    def _refused_click_preserves_the_scheduled_walk(self, geometry):
+        runner = HiddenJourney(geometry)
+        data = {'geometry': geometry}
 
         def sample(panel, session, motion):
             return {
@@ -921,14 +933,50 @@ class JourneyActorMarkerTest(unittest.TestCase):
             data['left_click_control'] = {
                 'status': text_of(panel.journey_status)[:160],
                 'same_object': panel.journey_motion is motion}
-            # back to the priest and let this walk reach the page
-            markers = list(panel.journey_markers)
-            priest = marker_of(markers, 'actor', person_id='L0.P741_priest1')
-            self._send_image(root, panel, caption_point(priest, markers))
-            button(panel, 'Go to selected actor').invoke()
-            root.update()
+            # no second Go: the SAME timer chain follows the original
+            # walk to the page; the journal samples every update
+            data['earned_farewell'] = earned_core(freeze(session))
+            journal = []
+            observed = set()
+
+            def after_pending(value):
+                try:
+                    return bool(root.tk.call('after', 'info', value))
+                except tkinter.TclError:
+                    return False
+
+            deadline = time.monotonic() + 240.0
+            while time.monotonic() < deadline:
+                root.update()
+                current = panel.journey_motion
+                after_id = None if current is None else current.get('after_id')
+                if after_id is not None:
+                    observed.add(after_id)
+                entry = [current is motion,
+                         None if current is None else current.get('index'),
+                         after_id,
+                         None if current is None else current.get('state'),
+                         0]
+                if not journal or journal[-1][:4] != entry[:4]:
+                    # one pending journey callback at most: a
+                    # retired token is never registered again
+                    entry[4] = sum(1 for value in observed
+                                   if after_pending(value))
+                    journal.append(entry)
+                if (session.view is not None
+                        and session.view.get('phrase_key') == 5224):
+                    break
+                time.sleep(0.005)
+            data['journal'] = journal
+            data['motion_events'] = list(motion['events'])
+            data['motion_steps'] = len(motion['steps'])
+            data['motion_final'] = {'index': motion.get('index'),
+                                    'state': motion.get('state'),
+                                    'chunk': motion.get('chunk', 1),
+                                    'after_id': motion.get('after_id')}
             self._wait_page(root, session, 5224)
             data['priest_open'] = self._diary(session)
+            data['earned_open'] = earned_core(freeze(session))
             self.assertEqual(list(session.view['selectable_keys']), [568])
             numbered_replies(panel)[0].invoke()
             root.update()
@@ -983,11 +1031,45 @@ class JourneyActorMarkerTest(unittest.TestCase):
         self.assertEqual(data['mid']['pending'], data['arrival']['pending'])
         # the priest page 5224 is closed, not merely re-rendered
         self.assertNotEqual(data['priest_close_page'], 5224)
+        # no second Go: one contiguous run, every step exactly once, one
+        # live token at a time, and no failure event
+        journal = data['journal']
+        self.assertTrue(journal)
+        self.assertTrue(all(entry[0] for entry in journal))
+        indexes = [entry[1] for entry in journal if entry[1] is not None]
+        self.assertTrue(indexes)
+        self.assertEqual(indexes, sorted(set(indexes)))
+        # one firing advances exactly its chunk; only the last may be
+        # partial - the events below prove every step ran exactly once
+        chunk = data['motion_final']['chunk']
+        deltas = [b - a for a, b in zip(indexes, indexes[1:])]
+        self.assertTrue(all(delta == chunk for delta in deltas[:-1]), deltas)
+        self.assertEqual(indexes[-1], data['motion_steps'])
+        after_ids = []
+        for entry in journal:
+            value = entry[2]
+            if value is None or (after_ids and after_ids[-1] == value):
+                continue
+            self.assertNotIn(value, after_ids)
+            after_ids.append(value)
+        self.assertLessEqual(max(entry[4] for entry in journal), 1)
+        steps = [event for event in data['motion_events']
+                 if event['event'] == 'step']
+        self.assertEqual([event['index'] for event in steps],
+                         list(range(1, data['motion_steps'] + 1)))
+        self.assertEqual([event for event in data['motion_events']
+                          if event['event'] in ('failure',
+                                                'presentation_refused',
+                                                'stopped_mismatch')], [])
+        self.assertEqual(data['motion_final']['index'], data['motion_steps'])
+        # the earned Kotar result survives the walk and the priest page
+        self.assertEqual(data['earned_farewell'], data['earned_open'])
         # the direct left-click route reaches the same state
         self.assertEqual(data['farewell'], data['left_priest_open'])
         self.assertEqual(data['farewell'], data['left_priest_close'])
         self.assertTrue(data['priest_open']['rows'])
-        with open(os.path.join(MANIFEST_DIR, 'joined-acceptance.json'), 'w',
+        with open(os.path.join(MANIFEST_DIR,
+                               'joined-acceptance-%s.json' % geometry), 'w',
                   encoding='utf-8') as stream:
             json.dump(data, stream, ensure_ascii=False, indent=2,
                       default=list)

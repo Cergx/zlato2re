@@ -1,0 +1,30 @@
+{
+  "title": "AP-max discrepancy reproduced and fully tabulated: at level 20 the port's AP max is the native sheet max minus the overload term; the native capacity equals the port's capacity with the actor 0x2000 x1.1 branch on all three crafted loads (44.0/46.2/48.4); the native CURRENT AP equals max minus the term computed with that capacity (32/34/38); LIFE, ENERGY, AC, weight and effective stats match; the level-4 control shows separate recorded discrepancies",
+  "date": "2026-12-21",
+  "iteration": "Iteration2835",
+  "cycle": "RE-C624 r1 (revision r2 requested: revise_approach receipt reviews/transitions/RE-C624-r1-to-r2.json)",
+  "base_commit": "a4cc43a80d",
+  "prior": "evidence/rl5-c614-same-load-two-checks-20261221.json",
+  "reproduction": [
+    "python -c with hero_card._encumbrance = lambda *a: 0 (separate process): AP max 36/36/38 for crafted-dword7/8/9.sav",
+    "python -c with an _encumbrance spy (separate process): AP 28/30/34 with terms 8/6/4 at level 20",
+    "runs/re-2835/table.json built from runs/re-2782/crafted-dword{7,8,9}.sav and runs/re-2801-crafted-level4.sav plus the retained native captures"
+  ],
+  "behavior": {
+    "fact": "Port (hero_card) at level 20: AP max 28/30/34, overload terms 8/6/4, capacity_max 40.0/42.0/44.0 (no-flag branch), weight 48.2. Native sheet (retained captures runs/re-2783/d7-sheetA.png, clean-d8-sheetA.png, clean-d9-sheetA.png): AP current/max 32/36, 34/36, 38/38; capacity 44.0/46.2/48.4; weight 48.2. The port's capacity with the actor-flag x1.1 branch is exactly 44.0/46.2/48.4 (3 of 3), while the no-flag value matches none; (482 - native capacity) // 10 = 4/2/0 gives exactly the native current AP 32/34/38 = max - term. Zeroing _encumbrance reproduces the native max 36/36/38 exactly (audit confirmed and re-run here). LIFE, ENERGY, AC, weight and the effective stat tuple match the native sheet at all three loads. The level-4 control (runs/re-2801-crafted-level4.sav vs runs/re-2801/sheet.png) records separate discrepancies: LIFE 39 native vs 45 port, ENERGY 34 vs 44, AP max 32 vs 27, capacity 35.6 vs 36.4 (and 40.0 with the flag), AC 12 vs 13, effective con/dex/attn/wis/int higher in the port - the already-recorded C619 worn-effect divergence at that load, not a new rule.",
+    "confidence": "High that the port's AP max holds the overload term the native sheet max does not, and that the native capacity for these loads uses the x1.1 branch. Not yet proved: whether the native RUNTIME actor AP is the sheet current value (the next discriminating experiment)."
+  },
+  "limits": "The native values are read from retained captures of earlier sessions, not from a load of this pass; the independent native reproduction and the runtime-AP discrimination are the next pre-registered experiment. The x1.1 capacity match is bounded to these level-20 loads (the level-4 control does not follow it because its effective stats differ).",
+  "preregistration_next": {
+    "experiment": "load crafted-dword7/8/9.sav natively and read (a) the sheet AP fields and (b) the runtime actor AP current/max from the actor record read-only",
+    "predictions": {
+      "penalty_on_pool": "runtime AP current = sheet current (32/34/38), max = 36/36/38",
+      "no_penalty": "runtime AP = 36/36/38 for both current and max",
+      "port_placement": "runtime AP = 28/30/34 (the port's max) - would mean the term belongs to the runtime value"
+    },
+    "decision": "the reading names where the term lives; a port fix follows only from it"
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 2835
+  }
+}

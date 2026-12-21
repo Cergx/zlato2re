@@ -1,160 +1,220 @@
-<!-- re-plan {"cycle_id":"RE-C624","revision":1,"status":"active","type":"one uninterrupted calculated-Journey walk after a refused click + Diary continuity across travel + direct-click page closure (withdrawn production Journey panel, PORT_ONLY)","global_milestone":"G2","baseline_iteration":2831,"review_baseline":2831,"N":4,"latest_review":"reviews/review-RE-C623-r1.md","cycle_hard_max":10,"next_iteration":2832,"review_by_iteration":2836,"review_by_exclusive":true,"review_due_after_iteration":2835,"planned_game_sessions":0,"game_sessions_max":0} -->
-# RE-C624 r1/G2 - Follow one Journey walk uninterrupted after a refused click, prove Diary continuity across travel and direct-click closure in the same run
+<!-- re-plan {"cycle_id":"RE-C624","revision":2,"status":"active","type":"revise_approach: Journey acceptance close-out (one uninterrupted refused-click walk, exactly-once, both sizes, no second Go) + AP-max encumbrance discrimination with full native/port comparable-field table and conditional bound-mechanism fix","global_milestone":"G2+G3","baseline_iteration":2831,"review_baseline":2835,"N":6,"latest_review":"reviews/review-RE-C624-r1.md","cycle_hard_max":10,"next_iteration":2836,"review_by_iteration":2842,"review_by_exclusive":true,"review_due_after_iteration":2841,"planned_game_sessions":6,"game_sessions_max":8} -->
+# RE-C624 r2/G2+G3 - Close the Journey proof in one run, then discriminate the AP-max encumbrance discrepancy (36/36/38 native vs 28/30/34 port) with a full comparable-field table
 
-[Review C623 r1](reviews/review-RE-C623-r1.md) · [C623 closure](reviews/archive/RE-C623/closure.json) · [C623 r1 final plan](reviews/archive/RE-C623/task-plan-r1.md) · [C623 r1 reports](reviews/archive/RE-C623/iteration-reports.md) · [C599 close review](reviews/review-RE-C599.md)
+[Review C624 r1](reviews/review-RE-C624-r1.md) · [r1->r2 revision](reviews/archive/RE-C624/revision-r1-to-r2.json) · [C624 r1 final plan](reviews/archive/RE-C624/task-plan-r1.md) · [C624 r1 reports](reviews/archive/RE-C624/iteration-reports-r1.md) · [C623 closure](reviews/archive/RE-C623/closure.json)
 
-**RE-C623 closed PARTIAL (2829-2831 of 4 planned starts; the
-fourth surrendered).** The pre-load timing route - the last
-named discriminator on the G3 level leg - failed twice: 2829
-attached before the load and bound the watch, but the in-game
-reload was not delivered in the window; 2830 armed a 150 s
-window, delivered the reload, and caught zero PUMPWRITE; 2831
-refuted the object-recreation reading (one ECX, 66703336, across
-every hit - a singleton), so the absent write is unexplained
-between "the reload did not rebuild the watched list" and "no
-load occurred". The firing control never fired, no writer was
-captured, the conditional verified-equip leg was never
-triggered, and the port is unchanged since 2800. Per the r1
-close rule this leg ends as a boundary: no further slice without
-a genuinely new evidence type named in the C623 review (a
-statically identified appender anchor from a different structure
-than the closed C620/C621 routes, or the never-run verified-equip
-mutation route). G3 stays PARTIAL; this cycle is on the playable
-spine instead.
+**r1 ACCEPTED as executed (2832-2834, all completed),
+outcome not yet met; 2835 (completed, AP
+reproduction/table) finished before this revision was
+applied and is preserved here - review baseline 2835.**
+Diary continuity across travel
+is proven (empty before the walk; one row 482 equal
+mid-walk/arrival/open/close; page 5224 close asserted).
+The direct left-click route's Go-no-invocation is
+proven by an independent counter read only after
+arrival/open/close, failing the same late mutation at
+both supported sizes (2834 fixed the 2833 proof defect;
+red control reproduced, both sizes green clean, file
+7 OK). What no single run has yet shown: the ORIGINAL
+walk after a refusal, with no second Go, executing
+exactly once through live timer firings to arrival and
+close - at both window sizes. That missing assertion
+belongs to this same acceptance pass (first remaining
+r2 start, 2836),
+not a new cycle and not a test-only revision chain.
 
-On G2 the remaining named gap is a proof gap the C599 close
-review recorded exactly: splitting controls across starts and
-runs left the decisive sequence unobserved - no one route
-follows the same walk after a refusal through a confirmed close
-while comparing selectors, frame, step events, owners and Diary
-from before travel; executing exactly once remains unproved;
-the direct left-click route's page closure was not asserted.
-Joining separate runs is not proof. This cycle closes those
-three gaps in single production runs, fixing any defect they
-reproduce.
+**New main milestone (operator-directed).** On
+`runs/re-2782/crafted-dword7.sav` / `dword8` / `dword9`
+the native sheet AP max is 36/36/38 but port
+`hero_card` gives 28/30/34; the seven main stats, LIFE
+and AC match. Zeroing `_encumbrance` in a separate test
+process yields 36/36/38 - diagnostic only: it localizes
+the gap to the port encumbrance term and does NOT prove
+the native has no penalty. Disabling the penalty or
+fitting the formula is forbidden. Static leads (leads
+only): `_encumbrance` sums template `weight_units *
+amount` over wallet + worn (instance overrides unread)
+against the no-actor-flag capacity branch, while
+combat-scene sheet reads are recorded carrying the
+actor-flag x1.1 branch; `ap_value` documents a native
+branch zeroing the term. Rivals to discriminate:
+weight source, capacity branch, AP recompute
+timing/displayed-vs-saved, units, display-context
+zeroing.
+
+Re-baselined execution: 2835 reproduced the table -
+port AP max 28/30/34 = native sheet max 36/36/38 minus
+the overload term; native capacity equals the port
+x1.1-flag capacity 44.0/46.2/48.4 (3/3); native current
+AP = max - term (32/34/38); LIFE/ENERGY/AC/weight and
+effective stats match at level 20; level-4 control
+separate discrepancies recorded (evidence
+`rl5-c624-ap-max-reproduction-20261221.json`). Remaining
+on this leg: the pre-registered runtime-AP experiment,
+classify, and the conditional fix only on a bound
+mechanism.
 
 ## Outcome
 
-One uninterrupted calculated-Journey walk in the withdrawn
-production panel (PORT_ONLY, no native load): a refused click
-mid-walk leaves the original walk executing exactly once to
-arrival and confirmed page close; Diary rows are equal across
-travel itself; the direct left-click route closes its page with
-Go-no-invocation proven independently. Review is due after the
-fourth start (2835) or earlier on acceptance; at that review
-RE-C624 closes honestly (completed if the three gaps close with
-no defect left open, partial if a reproduced defect or a harness
-limit remains). Unused starts are surrendered at closure, not
-transferred.
+milestone 1 closes the Journey proof in one continuous
+production-panel run per size; milestone 2 either binds
+the AP-max mechanism and fixes it at the implicated
+site with the full comparison green, or ends as a named
+boundary with the full comparable-field table published
+and no port claim. Review is due after the sixth start
+above 2835 (2841) or earlier on acceptance/boundary;
+at that review RE-C624 closes honestly (see Close rule).
+Unused starts are surrendered, not transferred.
 
-- **One continuous walk after a refused click.** Start the
-  priest (or Kotar farewell) walk through the production panel's
-  registered commands; while that SAME walk is in flight, issue
-  a refused different-actor click and/or a premature command -
-  without issuing a second Go - and follow the original timer
-  chain through arrival and a confirmed page close. Assert:
-  exactly one contiguous run of step execution (no duplicate or
-  skipped step; the sampled after-token is retired exactly once
-  and no replacement token is registered by the refusal); both
-  selectors (exit and speaker), the map image and the walk owner
-  unchanged by the refusal except for walk progress; Diary rows
-  equal at every stage (next item). Extends the 2731/2732 test
-  shapes (`tests/test_journey_actor_marker.py`
-  `test_refused_click_preserves_the_scheduled_walk`,
-  `test_live_timer_and_second_go`) without joining their runs.
-  If the refusal, or a repeated Go, demonstrably replaces,
-  duplicates or restarts the walk, that is the reproduced defect:
-  fix it minimally in the movement/selector path in the same
-  outcome and rerun the whole sequence; do not change
-  left-click retargeting semantics beyond what the reproduction
-  proves wrong.
-- **Diary continuity across the whole route.** In the same run,
-  sample the actual Diary rows before travel, mid-walk, at
-  arrival, at page open and after close on the L1_3 -> L1_2 ->
-  priest route, and assert the travel-unaffected rows are equal
-  across travel itself (2732 sampled only from arrival onward).
-  Sampled values only; no new Diary semantics are claimed.
-- **Direct left-click route closure.** The Button-1-alone route
-  (2733, `test_direct_left_click_route`) must assert the opened
-  page actually closes: page 5224 offers only 568, invoking it
-  dismisses the page (panel/page state sampled after), and
-  Go-no-invocation is proven by an independent counter or journal
-  (not a constant), with Diary rows equal at arrival, open and
-  close.
-- **Consumer acceptance.** All of the above through the
-  production Journey panel at both supported window sizes
-  (1280x720 and 1440x1040), windows withdrawn, no callback
-  errors; afterwards the earned Kotar result (Inventory money
-  x1000 / bracelet x1, dated Journal entry) still visible as in
-  2728. If no defect is found, the cycle adds no gameplay: record
-  that plainly - the deliverable is the closed proof gap on a
-  working player action, or one minimal fix with its regression.
+- **Journey close-out (first remaining start, 2836).**
+  Parameterize
+  `test_refused_click_preserves_the_scheduled_walk` at
+  both sizes (1440x1040, 1280x720). After the refused
+  click issue NO second Go: follow the original
+  motion's live `after` firings (update loop) through
+  arrival, page 5224 open and 568 close; journal step
+  index/walker per firing and assert exactly one
+  contiguous monotonic step run, each after-id retired
+  exactly once, no replacement token, both selectors,
+  walk owner and map image unchanged except progress,
+  diary empty before and equal from mid-walk on.
+  Earned Kotar rows (money x1000 / bracelet x1, Journal
+  entry) visible in the same run. A reproduced defect
+  is fixed minimally in the selector/motion path in
+  this start (RED/GREEN). Green here ACCEPTS the
+  Journey leg; no further Journey start in r2 absent a
+  reproduced defect.
+- **AP reproduction + full comparable table (done
+  2835; do not redo absent a contradiction).** Reproduce
+  native 36/36/38 vs port 28/30/34 on dword 7/8/9
+  (retained sheet evidence, or a fresh native capture
+  in the disposable runtime if not sheet-readable).
+  Per save, decompose port inputs: weight split
+  (wallet/worn, template/instance), capacity under
+  both flag branches, encumbrance term, AP stages.
+  Table native sheet vs port for dword 7/8/9 AND
+  control `runs/re-2801-crafted-level4.sav` vs
+  `runs/re-2801/sheet.png`: every sheet field
+  `hero_card` computes (effective seven, LIFE, pools
+  where shown, AP max, AC, capacity, resists, weapon,
+  crit, skills) as match/discrepancy with values.
+  Extra discrepancies:recorded and triaged same start;
+  fixed only if the bound AP mechanism implicates
+  them, else named for a successor. No test weakening.
+- **Discriminating native experiment (pre-registered).**
+  Before any load, record each rival's predicted AP
+  max AND displayed capacity per staged save. Stage
+  saves in the disposable work runtime varying one
+  input at a time (backpack weight, worn weight) so
+  rival predictions differ by >=2 AP. Read AP/capacity
+  at load, after a recompute trigger the route admits
+  (equip/unequip or drop/pickup), after reload, and
+  from a menu resave; record displayed vs saved vs
+  port-computed. Timing/stale-AP and display-context
+  zeroing are explicit rivals, not afterthoughts.
+- **Classify statically or discriminate once (bounded).**
+  Read the native AP path (`FUN_1400c458` callers:
+  weight/capacity/zeroing-branch inputs; `FUN_1400c0ac`
+  flag source sheet vs combat; AP-max storage and
+  recompute moments), or at most one further
+  discriminating load if exactly two rivals survive
+  and disagree on a staged prediction. At most two
+  native-experiment starts for this leg; rivals still
+  tied after them = boundary, no port change, no third
+  experiment in this cycle.
+- **Conditional fix only on a bound mechanism.** Bound
+  = one rule reproduces dword 7/8/9 (36/36/38), the
+  level-4 control table, and the previously matching
+  capacity/AP points as regressions. Fix at the
+  implicated site (weight source, capacity branch
+  choice, or an evidence-shown timing model); never
+  zero the term, per-save constants, or fitted
+  thresholds. Pin dword 7/8/9 AP; run `test_hero_card`,
+  `test_save_corpus` and the saved-view consumer
+  showing the corrected AP max. Unbound: no port
+  change, request early review.
+- **Spare start (2841)** only if the fix landed and its
+  consumer acceptance is the sole remainder; otherwise
+  surrendered.
 
 ## Work
 
-1. At `begin`, re-read STATE mode, STOP, owner and workflow
-   status. This successor is offline by design (withdrawn Tk
-   production panel); if the live mode at `begin` forbids even
-   that surface, record the blocker and request review rather
-   than substituting a weaker check. Runtime scope, if any
-   native observation becomes necessary, derives afresh from
-   AGENTS.md and the live STATE mode - it is not planned here.
-2. Extend `tests/test_journey_actor_marker.py` (or the adjacent
-   Journey harness it already uses) with the single continuous
-   sequence above; run it at both sizes. One launcher, one run,
-   samples at each action - no separate starts per field and no
-   joining observations across runs.
-3. On a reproduced defect: smallest fix in the owning
-   selector/motion path, RED-before/GREEN-after evidence in the
-   same start, adjacent Journey suites green (see Verification).
-4. Request early review on acceptance (all three gaps closed in
-   one run per size, defect fixed if any) or after the fourth
-   start; unused starts are not spent once acceptance is reached.
+1. At `begin`, re-read STATE mode, STOP, owner and
+   workflow status. Runtime scope derives afresh from
+   AGENTS.md and the live STATE mode under standing
+   authorization (native dynamic authorized; see plan
+   metadata estimate - it is not the authorization).
+   Executable runtime only `runtime/disposable/work`;
+   crafted saves only there and under `runs/<id>/`.
+2. Journey close-out first (one start, both sizes, one
+   run per size, no joining observations across runs).
+3. AP leg in dependent order: reproduce/table ->
+   pre-registered experiment -> classify/second
+   discrimination -> conditional fix. Rival predictions
+   are written before the loads they discriminate.
+4. Request early review on acceptance (Journey green +
+   AP bound-and-fixed, or AP bound as a native boundary
+   with table complete) or on the AP boundary (rivals
+   tied after the bounded experiments); no port claim
+   without a bound mechanism. Review after 2841 in any
+   case; unused starts surrendered.
 
 ## Verification and limits
 
-Focused checks (the harness/test file and, only if the port
-changes, the owning modules):
-`python tests/test_journey_actor_marker.py`;
-adjacent Journey/panel suites if the selector or motion path
-changes (the gated real-Tk panel file only under its own
-operator gate - a skip there is not coverage). Plus
-`python tools/validate_evidence.py` and workflow status.
+Journey: `python tests/test_journey_actor_marker.py`
+(both sizes in the close-out run); adjacent Journey
+suites only if the selector/motion path changes.
+AP: `python tests/test_hero_card.py`,
+`python tests/test_save_corpus.py`, the saved-view
+hero-sheet consumer on a dwarf save if the fix lands;
+plus `python tools/validate_evidence.py` and workflow
+status. A gated-Tk skip is not coverage.
 
-PORT_ONLY throughout: withdrawn-panel value-level sampling of the
-calculated Journey, no native walking, no pixel capture, no
-desktop input. The earned-state rows are the port's calculated
-state, not a native save. G2 remains PARTIAL after this cycle in
-every outcome: uninterrupted native-comparison walking, integrated
-fresh start beyond the measured routes, and occupancy/native
-comparison stay open; the G3 level leg stays closed as a boundary
-per the C623 review; RL_24/P55/Diary (C8) and the retaliation
-route stay parked; trigger time is not re-opened.
+Journey side PORT_ONLY (withdrawn panel, calculated
+state). AP side distinguishes native sheet reads
+(captured, disposable runtime), calculated port values,
+and unbound rivals; crafted saves are artificial.
+G2 and G3 remain PARTIAL after this cycle in every
+outcome: native-comparison walking / integrated fresh
+start / occupancy (G2) and the closed G3 level-leg
+boundary (C623 review stands; trigger time not
+re-opened), class model and unmeasured classes (G3)
+stay open. RL_24/P55/Diary (C8) and the retaliation
+route stay parked.
 
-Withdraw root and children before updates. No runtime mutation is
-planned; any staged artifacts only under `runs/<id>/`. No
-authoritative or legacy writes, no visible-window work outside the
-disposable game (none planned), no legacy access, no push, no game
+Withdraw root and children before updates. No
+authoritative or legacy writes, no push, no game
 data/PNGs/saves in commits. Protect unrelated changes.
 
 ## Accounting
 
-Cycle baseline **2831** (RE-C623 closed at three starts; its
-fourth planned start was surrendered, nothing transferred).
-Review baseline **2831** (the factual STATE high-water at this
-transition). N = **4**, shortened from the workflow default of 6
-for a specific risk: the withdrawn production harness and the
-three landed test shapes already exist, so the remaining work is
-one continuous run plus at most one defect fix-and-rerun - four
-starts bound that without manufacturing test-only revisions on a
-working feature. First possible start **2832**; review due when
-the fourth start above 2831 is consumed (2835) or earlier on
-acceptance. At that review RE-C624 closes honestly; unused starts
-are surrendered, not transferred to a successor.
+Cycle baseline **2831** preserved (RE-C623 closed at
+three starts, fourth surrendered). Review baseline
+**2835** (factual STATE high-water covered by this
+review). N = **6**, the workflow default
+min(6, 10 minus all cycle starts): 4 consumed (2832-
+2835, preserved verbatim above), 6 ceiling remaining.
+First possible start **2836**; review due when the
+sixth start above 2835 is consumed (2841) or earlier
+on acceptance/boundary.
 
-Count failed and interrupted starts against the hard maximum.
-These are dependencies, not a quota. Repair local problems and
-pivot within scope. Stop immediately for safety, STOP or a pause.
+## Close rule
 
-Record `begin` before substantive work; retain evidence, clean up,
-update STATE/NEXT, finish and commit locally.
+At the r2 review RE-C624 closes in every outcome:
+COMPLETED only if the Journey close-out is green and
+the AP leg is bound-and-fixed (or bound as a native
+boundary with the full comparable table published and
+no port claim); PARTIAL if the AP leg ends unbound, a
+Journey defect remains open, or a comparison
+discrepancy outside the bound mechanism is left for a
+successor. The last ceiling start is not spent on a
+third AP experiment or a test-only Journey revision
+without a genuinely new evidence type named by the
+closing review - that is successor work.
+
+Count failed and interrupted starts against the hard
+maximum. Repair local problems and pivot within scope.
+Stop immediately for safety, STOP or a pause.
+
+Record `begin` before substantive work; retain evidence,
+clean up, update STATE/NEXT, finish and commit locally.

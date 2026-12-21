@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C624","revision":1,"review_baseline":2831,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C624","revision":2,"review_baseline":2835,"N":6} -->
 
 # Active autonomous RE iteration reports
 
@@ -54,4 +54,45 @@
 - HiddenJourney geometry is parameterized; default is the supported 1440x1040
   (was 1280x1040, neither supported size).
 - evidence/rl5-c624-go-counter-late-read-20261221.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2835, "iteration_id": "Iteration2835", "cycle_id": "RE-C624", "started_utc": "2026-12-21T08:55:57.578605+00:00"} -->
+
+<!-- re-report {"iteration": 2835, "iteration_id": "Iteration2835", "cycle_id": "RE-C624", "outcome": "completed", "body_sha256": "9dd58ab1652bba2cdb5db943cc1341793e402f33b888574ac716230586c595cd"} -->
+## Iteration2835 (RE-C624 r1/G2): AP-max reproduction and the full native/port table
+
+- Port: AP max 28/30/34 with overload terms 8/6/4; capacity_max 40.0/42.0/44.0;
+  weight 48.2; zeroing _encumbrance gives 36/36/38 (audit re-run, exact).
+- Native retained sheets (d7-sheetA, clean-d8/d9-sheetA): AP 32/36, 34/36,
+  38/38; capacity 44.0/46.2/48.4.
+- The port's capacity WITH the actor-flag x1.1 branch equals the native
+  capacity 3 of 3; the no-flag value matches none. (482 - native cap)//10 =
+  4/2/0 = exactly max - current.
+- LIFE, ENERGY, AC, weight and effective stats match at all three level-20 loads.
+- Level-4 control (re-2801 crafted vs sheet.png): recorded separate
+  discrepancies - LIFE 39/45, ENERGY 34/44, AP 32/27, capacity 35.6/36.4,
+  AC 12/13 - the known C619 worn-effect divergence, not a new rule.
+- Pre-registered next experiment: native runtime actor AP vs the sheet at the
+  same load (penalty_on_pool / no_penalty / port_placement predictions).
+- Native values here come from retained captures, not a load of this pass.
+- evidence/rl5-c624-ap-max-reproduction-20261221.json; runs/re-2835/table.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2836, "iteration_id": "Iteration2836", "cycle_id": "RE-C624", "started_utc": "2026-12-21T09:06:57.473724+00:00"} -->
+
+<!-- re-report {"iteration": 2836, "iteration_id": "Iteration2836", "cycle_id": "RE-C624", "outcome": "completed", "body_sha256": "70df19a8eac1a93a278320c7643d0d582a552237a641beac726148dc02daa1b2"} -->
+## Iteration2836 (RE-C624 r2/G2): refused walk followed with no second Go
+
+- The refused-click test now runs at both sizes (1440x1040, 1280x720) and, after
+  the refusals, issues NO second Go: it journals every update (motion identity,
+  index, after_id, state, pending-callback count) until page 5224 opens.
+- Asserted: same motion object throughout; strictly increasing indexes; firing
+  advances equal the chunk; final index = step count; each after id in one
+  contiguous run only (never re-registered); pending <= 1; the motion's event
+  log = step events 1..N once each with no failure event; earned core fields
+  equal at farewell and page open.
+- Honest corrections while building: chunked steps (not +1), the full-range
+  index list, and legitimate non-step events (source, actor_opened).
+- Full file green: 7 tests OK. No port code change (no defect reproduced).
+- evidence/rl5-c624-refused-walk-exactly-once-20261221.json.
 <!-- /re-report -->

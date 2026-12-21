@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C624-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C624",
+  "next_cycle": "RE-C624",
+  "decision": "revise_approach",
+  "review_budget": 6,
+  "review_baseline": 2835,
+  "preserved_iterations": [2832, 2833, 2834, 2835],
+  "review_path": "reviews/review-RE-C624-r1.md",
+  "review_sha256": "a0273b60eda5d275c57639d4e81bfcce91fe2fc4687c28bca481cf255a4787cc",
+  "disposition_path": "reviews/archive/RE-C624/revision-r1-to-r2-rebaselined.json",
+  "disposition_sha256": "ce21881a7fbfd1bb901b14b92c139116d7264b77fcc0f00245752f693392c434",
+  "next_plan_sha256": "1be56fe8c028f8f0d9193ce87b80d7f666b2bfc1ee2462c7684690f0145b650b",
+  "global_plan_sha256": "4df4f3e205482e0c73f71ca5bc8e9a7ac95c996ef27ea057bdfcefb60e366420",
+  "user_actions_sha256": "eba65e670a57e37c83634fc8dd4f3f71dfe3b9e27a6140e4f4364b54f45dec6a",
+  "reports_sha256": "dd4e9fa3fde77176d40418f4b792d7cb0bd6eb1fe94f59ab1ea3ff129f74883c",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C624/task-plan-r1.md",
+      "sha256": "5e61ec609ac905ce053bf4ead6e813b6dd537516b1f84039da7a28667ff15298"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C624/iteration-reports-before-rebaseline.md",
+      "sha256": "21cc99431d6719489348eb442860a5466f1cf2bcc9a985418b58ca332354af7b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C624/revision-r1-to-r2-rebaselined.json",
+      "sha256": "ce21881a7fbfd1bb901b14b92c139116d7264b77fcc0f00245752f693392c434"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2832-2834 as executed and recorded within their stated scopes, corrections included, and 2835 (completed AP-max reproduction/full comparable table, finished before this revision was applied) preserved; r1 outcome NOT yet met (exactly-once-after-refusal with no second Go at both sizes unobserved in one run); RE-C624 stays open as r2 via revise_approach (N=6 = min(6,10-4), review baseline 2835, starts 2832-2835 preserved, no reporter, no close). Re-baselined at STATE high-water 2835: next iteration 2836, review due after 2841 or earlier on acceptance/boundary. r2 closes the Journey shape in its first remaining start, then the operator-directed AP-max investigation: the reproduction/table bullet is done (2835: port max = native sheet max minus overload term, native capacity = port x1.1-flag capacity 3/3, native current AP = max - term), a pre-registered discriminating native experiment over weight source / capacity branch / recompute timing / units / display-context zeroing remains, and a port fix follows only on a mechanism bound against every point - never by disabling the penalty or fitting. At most two native-experiment starts; early review on acceptance or boundary; at the r2 review the cycle closes honestly in every outcome.",
+  "recommended_state_alignment": "- Iteration: 2835 (unchanged header; equals the new review baseline 2835 that verify-revision requires).\n- Current NEXT: RE-C624 r2/G2+G3 active (baseline 2831 preserved, review baseline 2835, N=6, starts 2832-2835 preserved, first possible start 2836; review due after 2841 or earlier on acceptance/boundary; at that review the cycle closes honestly). r1 ACCEPTED as executed but outcome NOT met per reviews/review-RE-C624-r1.md (with its re-baseline addendum): diary continuity proven (2832), direct left-click Go counter proof defect reproduced and fixed, red at both sizes and green clean (2833-2834); 2835 completed the AP reproduction/table (port max = native max - term, native capacity = x1.1-flag capacity 3/3, native current = max - term); remaining Journey shape is one continuous no-second-Go exactly-once run at both sizes (first remaining start, 2836); remaining AP leg is the pre-registered runtime-AP experiment, classify, and conditional fix only on a bound mechanism. Apply with revise, never activate; no reporter for this revision.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C624-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C624-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "unresolved_blocker": "None. The prior blocker is resolved: 2835 finished completed and is recorded, STATE high-water is 2835, and this re-baselined receipt (review_baseline 2835, preserved 2832-2835, next 2836, review due after 2841, every hash recomputed, pre-rebaseline reports archived verbatim) applies cleanly with verify-revision/revise. Do not use activate and do not dispatch a reporter for this in-cycle revision. AP mechanism unknown is the r2 work itself, discriminated by the planned pre-registered experiment; native runtime is authorized afresh by AGENTS.md/live STATE mode at begin.",
+  "reviewer_verification": "Re-baseline verification: workflow status before repair (RE-C624 r2 files present but unapplied, counted 2832-2835, remaining_in_cycle 6, decision execute) and verify-revision blocked with 'revision review baseline must equal the factual STATE high-water'; STATE header Iteration 2835 and Current NEXT re-read; REPORTS 2832-2835 (all completed, bodies preserved verbatim, header metadata only advanced to review_baseline 2835; CRLF preserved); evidence/rl5-c624-ap-max-reproduction-20261221.json re-read independently (port 28/30/34, native sheet 36/36/38, x1.1 capacity 3/3, native current 32/34/38, level-4 separate discrepancies, three pre-registered runtime-AP predictions); first-attempt archives (task-plan-r1, iteration-reports-r1, revision-r1-to-r2) preserved untouched, pre-rebaseline reports archived verbatim before the live header edit; disposition rebaselined (cycle_closed:false, preserved +2835); every receipt hash recomputed after all owner files were final and the receipt written last. No game, tests, builds or agents run by the reviewer; parent applies verify-revision/revise."
+}

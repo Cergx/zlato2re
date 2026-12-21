@@ -1,4 +1,4 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2831
+# Autonomous RE global plan - 2026-12-21 - Iteration 2835
 
 **RE-C622 closed PARTIAL at the hard maximum (2819-2828): r1 anchored the sheet object at manager entry, refuted its +0x2c-as-level reading (operands follow the save clock) and reproduced the per-record thresholds in the population (30 vs 20 records); r2 armed the writer watch correctly and caught no write in the sheet-display window. RE-C623 closed PARTIAL at three starts (2829-2831; the fourth surrendered): the last timing slice - attach before the load - failed twice (2829 reload not delivered in the window; 2830 armed 150 s window, reload delivered, zero PUMPWRITE) and 2831 refuted the object-recreation reading (singleton ECX 66703336), leaving the absent write unexplained and the firing control never fired. No writer captured, no mechanism bound, no port change since 2800; the word + level//4 rule matches every level-20 point and stays contradicted below. Per the r1 close rule the level leg ends as a boundary: no further slice without a genuinely new evidence type named in the C623 review (a statically identified appender anchor from a different structure, or the never-run verified-equip mutation route). RE-C624/G2 takes the playable spine: one uninterrupted calculated-Journey walk after a refused click, Diary continuity across travel, and direct-click page closure in single production runs.**
 [Review C621 r2](reviews/review-RE-C621-r2.md) · [C621 closure](reviews/archive/RE-C621/closure.json) · [C621 r2 final plan](reviews/archive/RE-C621/task-plan-r2.md) · [C621 r2 reports](reviews/archive/RE-C621/iteration-reports-r2.md) · [Review C621 r1](reviews/review-RE-C621-r1.md) · [C620 r2 review](reviews/review-RE-C620-r2.md) · [C620 closure](reviews/archive/RE-C620/closure.json) · [C620 r2 final plan](reviews/archive/RE-C620/task-plan-r2.md) · [C620 r2 reports](reviews/archive/RE-C620/iteration-reports-r2.md) · [Review C620 r1](reviews/review-RE-C620-r1.md) · [C620 r1 final plan](reviews/archive/RE-C620/task-plan-r1.md) · [C620 r1 reports](reviews/archive/RE-C620/iteration-reports-r1.md) · [Review r3](reviews/review-RE-C619-r3.md) · [C619 closure](reviews/archive/RE-C619/closure.json) · [r3 final plan](reviews/archive/RE-C619/task-plan-r3.md) · [r3 reports](reviews/archive/RE-C619/iteration-reports.md) · [Review r2](reviews/review-RE-C619-r2.md) · [C618 closure](reviews/archive/RE-C618/closure.json).
@@ -31,11 +31,36 @@ and header 8 beyond 918 unmeasured).
 
 ## Current strategy
 
-**RE-C624 r1/G2 - [one uninterrupted calculated-Journey walk after a refused click, Diary continuity across travel, and direct-click page closure in single withdrawn production-panel runs](AUTONOMOUS_RE_TASK_PLAN.md).**
-Cycle baseline/review baseline 2831, N=4 (shortened from
-the default 6: the harness and three landed test shapes
-already exist, so the work is one continuous run plus at
-most one defect fix-and-rerun), first possible start 2832.
+**RE-C624 r2/G2+G3 - [Journey acceptance close-out (one uninterrupted refused-click walk, exactly-once, both sizes, no second Go), then AP-max encumbrance discrimination with a full native/port comparable-field table and a conditional bound-mechanism fix](AUTONOMOUS_RE_TASK_PLAN.md).**
+Cycle baseline 2831 preserved, review baseline 2835, N=6
+(workflow default min(6, 10-4); starts 2832-2835 preserved
+verbatim), first possible start 2836. r1 accepted as
+executed: diary continuity across travel proven (2832),
+direct left-click Go-no-invocation proven by an
+independent counter read only after arrival/open/close
+after its proof defect was fixed (2833-2834, both sizes).
+Still unobserved in one run: the original walk after a
+refusal with no second Go executing exactly once to
+arrival/close at both sizes - r2's first remaining
+start (2836). Main r2
+milestone (operator-directed): native sheet AP max
+36/36/38 vs port hero_card 28/30/34 on crafted dword
+7/8/9 (stats/LIFE/AC match); zeroing _encumbrance in a
+separate process reproduces 36/36/38 diagnostically
+only. 2835 executed the reproduction/table: port AP max
+equals the native sheet max minus the overload term,
+native capacity equals the port x1.1-flag capacity 3/3,
+native current AP equals max minus the term, and the
+level-4 control discrepancies are separate and recorded.
+Rivals (weight source, capacity branch, recompute
+timing, units, display-context zeroing) are separated
+by a pre-registered discriminating native experiment;
+a port fix lands only on a mechanism bound against
+dword 7/8/9, the level-4 control table and prior
+capacity/AP points - never by disabling the penalty or
+fitting. At most two native-experiment starts, then
+boundary. Early review on acceptance/boundary; at the
+r2 review the cycle closes honestly in every outcome.
 RE-C623 closed PARTIAL at three starts (2829-2831, the
 fourth surrendered): the last timing slice on the G3 level
 leg attached the writer watch before the load and bound it

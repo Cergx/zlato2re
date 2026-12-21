@@ -1,0 +1,20 @@
+{
+  "title": "Journey close-out: the refused-click walk is followed through the SAME timer chain with no second Go at both window sizes - one contiguous chunked run, every step executed exactly once from the motion's own event log, at most one pending journey callback at any sampled moment (a retired token is never re-registered), and the earned Kotar fields equal at farewell and page open",
+  "date": "2026-12-21",
+  "iteration": "Iteration2836",
+  "cycle": "RE-C624 r2/G2+G3",
+  "base_commit": "a4cc43a80d",
+  "prior": "evidence/rl5-c624-go-counter-late-read-20261221.json",
+  "reproduction": [
+    "python tests/test_journey_actor_marker.py JourneyActorMarkerTest.test_refused_click_preserves_the_scheduled_walk (both sizes OK)",
+    "python tests/test_journey_actor_marker.py (7 tests OK)"
+  ],
+  "behavior": {
+    "fact": "test_refused_click_preserves_the_scheduled_walk now runs at 1440x1040 and 1280x720. After the refused different-actor click and the refused left-click control it issues NO second Go; it samples a journal on every update (motion identity, index, after_id, state, and the count of pending callbacks among all observed tokens via 'after info') until page 5224 opens through the same timer chain. Asserted: the motion object is the same at every entry; indexes strictly increase; every firing advance equals the chunk (only the last may be partial); the final index equals the step count; each observed after id appears in one contiguous run only (never re-registered); the pending count is at most 1; the motion's own event log holds exactly step events 1..N once each and no failure/presentation_refused/stopped_mismatch event. The earned core fields (everything but the diary, which has its own equality assertions) are equal at farewell and page open. Three assertion shapes failed honestly while building: chunked steps (not +1 per firing), the full-range index list, and non-step events like source/actor_opened that are legitimate.",
+    "confidence": "High (real Tk, withdrawn windows, production panel, both supported sizes)."
+  },
+  "limits": "PORT_ONLY value sampling; the direct left-click control remains in the same run. No port code change was needed - no defect was reproduced on this path.",
+  "state_integrity": {
+    "recorded_at_iteration": 2836
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C624",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "global_milestone": "G2+G3",
+  "baseline_iteration": 2831,
+  "review_baseline": 2834,
+  "review_budget": 6,
+  "next_iteration": 2835,
+  "review_by_iteration": 2841,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2840,
+  "preserved_iterations": [2832, 2833, 2834],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2832": "completed",
+    "2833": "completed",
+    "2834": "completed"
+  },
+  "iteration_range": [2832, 2834],
+  "cycle_started_iteration_ids": [2832, 2833, 2834],
+  "final_interval_iteration_ids": [2832, 2833, 2834],
+  "canonical_reports": [
+    {
+      "iteration": 2832,
+      "iteration_id": "Iteration2832",
+      "cycle_id": "RE-C624",
+      "outcome": "completed",
+      "body_sha256": "87eabe45d5d492a71d52c21b96930a8a9f42e57183d7b019e0eb0cfcc70d2e41"
+    },
+    {
+      "iteration": 2833,
+      "iteration_id": "Iteration2833",
+      "cycle_id": "RE-C624",
+      "outcome": "completed",
+      "body_sha256": "5281587d5a900f08bf59ea5c6b2636928ccf5bc40cffd8cecc66efc07fa3032c"
+    },
+    {
+      "iteration": 2834,
+      "iteration_id": "Iteration2834",
+      "cycle_id": "RE-C624",
+      "outcome": "completed",
+      "body_sha256": "3895a88bf23795fac832e53ab122e5d8a24b8a593b3cd1a19f60ceac6b47de2d"
+    }
+  ],
+  "review_path": "reviews/review-RE-C624-r1.md",
+  "review_sha256": "4af18bd3f5f217211ecc5435e63c25545a66548fce45aba25997cab3a5b912af",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2831,
+  "superseded_review_budget": 4,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C624/task-plan-r1.md",
+      "sha256": "5e61ec609ac905ce053bf4ead6e813b6dd537516b1f84039da7a28667ff15298"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C624/iteration-reports-r1.md",
+      "sha256": "93275599b69e131cdc0efe22af0a7ef43647054b0fccf8b28332c4a0f3f80e54"
+    }
+  },
+  "outcome": "r1 executed three starts: diary continuity across travel in the refused-click test (empty before, one row 482 equal from mid-walk on; page 5224 close asserted, 2832); an independent wrapped-Go counter on the direct left-click route (2833) whose proof defect - counter copied before _wait_page - was reproduced by audit and fixed in 2834 (late read after arrival/open/close fails the same mutation at both supported sizes, both green clean, full file 7 OK). Two r1 acceptance shapes remain unobserved: one continuous run following the original walk after a refusal with no second Go and exactly-once step execution (the live-timer test has no refusal; the refused test issues a second Go), and both-size coverage of the refused-click test. Separately the operator directs the AP-max discrepancy as the next priority: native 36/36/38 vs port 28/30/34 on crafted dword 7/8/9 with stats/LIFE/AC matching, localized to the encumbrance term by a zeroing probe that proves nothing about the native rule; disabling the penalty or fitting is forbidden. r2 therefore closes the Journey shape in one acceptance start and takes the AP comparison + discriminating experiment as its main milestone, port fix only on a bound mechanism.",
+  "budget_reason": "Same cycle, revised approach: the remaining in-plan work changes target (Journey acceptance close-out, then AP-max discrimination) while every consumed start is preserved. r2 N=6 is the workflow default min(6, 10 minus all cycle starts) - 3 consumed, 7 remaining ceiling - covering the Journey close-out start, AP reproduction/table, at most two native-experiment starts, the conditional fix, and a spare acceptance start (surrendered on early acceptance/boundary). At the r2 review (after 2840 or earlier on acceptance/boundary) the cycle closes honestly in every outcome per the plan close rule; the last ceiling start is not spent on a third AP experiment or test-only Journey revision without a genuinely new evidence type named by the closing review."
+}
