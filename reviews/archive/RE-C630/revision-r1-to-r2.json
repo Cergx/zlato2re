@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C630",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "global_milestone": "G4",
+  "baseline_iteration": 2857,
+  "review_baseline": 2859,
+  "review_budget": 2,
+  "next_iteration": 2860,
+  "review_by_iteration": 2862,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2861,
+  "preserved_iterations": [2858, 2859],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "outcomes": {
+    "2858": "partial",
+    "2859": "partial"
+  },
+  "iteration_range": [2858, 2859],
+  "cycle_started_iteration_ids": [2858, 2859],
+  "final_interval_iteration_ids": [2858, 2859],
+  "canonical_reports": [
+    {
+      "iteration": 2858,
+      "iteration_id": "Iteration2858",
+      "cycle_id": "RE-C630",
+      "outcome": "partial",
+      "body_sha256": "84584d4d98f6423a4704cb0e911cd1770229d1fcf99aad5cabfee96008bd5863"
+    },
+    {
+      "iteration": 2859,
+      "iteration_id": "Iteration2859",
+      "cycle_id": "RE-C630",
+      "outcome": "partial",
+      "body_sha256": "6ef3dec6b833e0b7c4617a34f7d6768a0953a2fb460d9a83737eedc30d591510"
+    }
+  ],
+  "review_path": "reviews/review-RE-C630-r1.md",
+  "review_sha256": "cb1b1bd85baffcc0982f41a7d6dfbfc1998d775e9ea8f63d354aee4d05f2c23b",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2857,
+  "superseded_review_budget": 4,
+  "rebaselined": false,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C630/task-plan-r1.md",
+      "sha256": "b00b3cbad889883e4038d839682eebb237707bd609d92abd047cbf55feb61f89"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C630/iteration-reports-before-revision.md",
+      "sha256": "682563cc7eafcbcbb307526a12f54081ec123bec0dc3252ad51728f0b00b499e"
+    }
+  },
+  "outcome": "r1 executed two starts, both partial: the generic resolve_entry_cast sweep with nominal inputs appended 0 status records (2858, stated not a census), and deterministic simulate_battle sampling (eight entries x two seeds in total by 2859) produced only 0x10-bearing survivors (flags 0x450) and ZERO 0x20 records, while 98 duration-bearing specials exist across admitted entries (predicate: base_duration or k_duration set over all specials, not first-ported/arm/flag-filtered). Rival (b) supported by sample with the census incomplete; (a) unobserved; (c) moot without a 0x20; the 0x450 records never expired in the sampled fights (reason unrecorded in r1). No port change, no acceptance test. The r1 outcome (older expires while a 0x20-bearing newer repacks at a round-end tick in the fight consumer) is NOT met and NOT disproven for unsampled entries.",
+  "budget_reason": "Same cycle, revised approach: the remaining in-plan work changes method, not outcome - analytic census over all admitted entries through the exact step_attack inputs (one start, 2860), then the acceptance fight only if a candidate exists (2861). Static check by the reviewer: in this consumer only the IDSPEC_BUFF append arm can mint a 0x20 record (record flags = first-ported-special flags | 0x400; DMG ids 0/1 appends are 0x50 constants and refuse missing-factor-pct earlier; other arms append none), so the census predicate is decidable without fights and a completed census either finds the candidate or proves the boundary structurally. r2 N=2 is shortened from the workflow default min(6, 10-2)=6 for that concrete two-start shape; the second start is surrendered on a census-proven boundary (early review). Closing now on the eight-entry sample would name a boundary the evidence does not prove (generic sweep zero is a scanner property; 98 duration-bearing specials were counted without the first-ported/arm/flag predicate). At the r2 review (after 2861 or earlier on acceptance/boundary) the cycle closes honestly in every outcome."
+}

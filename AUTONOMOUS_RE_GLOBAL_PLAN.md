@@ -1,4 +1,4 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2857
+# Autonomous RE global plan - 2026-12-21 - Iteration 2859
 
 **RE-C629 closed PARTIAL at three starts (2855 completed, 2856-2857 partial; seven ceiling starts surrendered): the two-record tick walk is pinned at model level (mixed-walk hand computation including the 0x10-removal re-applying 0x20 to the previous record; pre-registered pair newer [0x13,16,0x20,210 s] / older [0x14,5,0x10,60 s], at elapsed 60 older removed and newer repacked to 90 s / 7681) but not at product level, and the Training snapshot does carry the cast effect records so the older record can enter via the product snapshot lifecycle; however the Training/demo-cast consumer ticks each record individually (skirmish_ui._tick_demo_effects: one-element list, own round delta), so the cross-record dance is structurally unobservable on that path - the r1 close rule's named boundary. No port change landed and no defect is claimed there (per-record ticking is the stated convention); the combat-path whole-list setup was not attempted. Successor RE-C630/G4 scopes its producer first (N=4).**
 [Review C629](reviews/review-RE-C629.md) · [C629 closure](reviews/archive/RE-C629/closure.json) · [C629 r1 final plan](reviews/archive/RE-C629/task-plan-r1.md) · [C629 r1 reports](reviews/archive/RE-C629/iteration-reports.md) · [Review C628](reviews/review-RE-C628.md) · [C628 closure](reviews/archive/RE-C628/closure.json) · [C628 r1 final plan](reviews/archive/RE-C628/task-plan-r1.md) · [C628 r1 reports](reviews/archive/RE-C628/iteration-reports.md) · [Review C627](reviews/review-RE-C627.md) · [C627 closure](reviews/archive/RE-C627/closure.json) · [C627 r1 final plan](reviews/archive/RE-C627/task-plan-r1.md) · [C627 r1 reports](reviews/archive/RE-C627/iteration-reports.md) · [Review C626](reviews/review-RE-C626.md) · [C626 closure](reviews/archive/RE-C626/closure.json) · [C626 r1 final plan](reviews/archive/RE-C626/task-plan-r1.md) · [C626 r1 reports](reviews/archive/RE-C626/iteration-reports.md) · [Review C625 r1](reviews/review-RE-C625-r1.md) · [C625 closure](reviews/archive/RE-C625/closure.json) · [C625 r1 final plan](reviews/archive/RE-C625/task-plan-r1.md) · [C625 r1 reports](reviews/archive/RE-C625/iteration-reports.md) · [Review C624 r2](reviews/review-RE-C624-r2.md) · [C624 closure](reviews/archive/RE-C624/closure.json) · [C624 r2 final plan](reviews/archive/RE-C624/task-plan-r2.md) · [C624 r2 reports](reviews/archive/RE-C624/iteration-reports.md) · [Review C624 r1](reviews/review-RE-C624-r1.md) · [Review C621 r2](reviews/review-RE-C621-r2.md) · [C621 closure](reviews/archive/RE-C621/closure.json) · [C621 r2 final plan](reviews/archive/RE-C621/task-plan-r2.md) · [C621 r2 reports](reviews/archive/RE-C621/iteration-reports-r2.md) · [Review C621 r1](reviews/review-RE-C621-r1.md) · [C620 r2 review](reviews/review-RE-C620-r2.md) · [C620 closure](reviews/archive/RE-C620/closure.json) · [C620 r2 final plan](reviews/archive/RE-C620/task-plan-r2.md) · [C620 r2 reports](reviews/archive/RE-C620/iteration-reports-r2.md) · [Review C620 r1](reviews/review-RE-C620-r1.md) · [C620 r1 final plan](reviews/archive/RE-C620/task-plan-r1.md) · [C620 r1 reports](reviews/archive/RE-C620/iteration-reports-r1.md) · [Review r3](reviews/review-RE-C619-r3.md) · [C619 closure](reviews/archive/RE-C619/closure.json) · [r3 final plan](reviews/archive/RE-C619/task-plan-r3.md) · [r3 reports](reviews/archive/RE-C619/iteration-reports.md) · [Review r2](reviews/review-RE-C619-r2.md) · [C618 closure](reviews/archive/RE-C618/closure.json).
@@ -32,27 +32,38 @@ and header 8 beyond 918 unmeasured).
 ## Current strategy
 
 **RE-C630/G4 - [live status-record aging at combat round end: two timed records carried on one actor in a simulate_battle fight through real hero_spell cast appends, the older expiring at a round-end whole-list tick while the newer repacks under the documented native walk](AUTONOMOUS_RE_TASK_PLAN.md).**
-Cycle baseline 2857, review baseline 2857, N=4 (shortened
-from the default 6 for the concrete unproven-producer risk),
-first possible start 2858. RE-C629 closed PARTIAL at three
-starts (2855 completed, 2856-2857 partial, remaining ceiling
-starts surrendered): model-level walk pinned and pair
-pre-registered, Training snapshot path for the older record
-confirmed, but the Training/demo-cast tick is per-record by
-stated convention, so the cross-record dance is structurally
-unobservable on that consumer and the cycle closes on its
-named boundary. The trigger_11 pedestrian edge stays PARKED
-per C628; the capacity branch stays PARKED per C627; the
-level-4 worn-effect divergence stays the C619/C623 boundary.
-C630 selects the one remaining whole-list consumer: producer
-enumeration first (which admitted spell entries append timed
-0x10/0x20 records, accumulation across casts, fight length
-to an expiry tick at elapsed 1 per round), then fight
-acceptance via max_rounds truncation stages against the
-hand-computed walk. Offline PORT_ONLY; direct seeding is
-not acceptance. Early review on acceptance/boundary; unused
-starts surrendered. Runtime scope derives afresh from
-AGENTS.md and the live STATE mode at begin. C8 stays parked.
+Cycle baseline 2857 preserved, review baseline 2859, N=2
+in r2 (revise_approach at the r1 review; r1 N=4 shortened
+for the unproven-producer risk), first possible start
+2860. RE-C629 closed PARTIAL at three starts (2855
+completed, 2856-2857 partial, remaining ceiling starts
+surrendered): model-level walk pinned and pair
+pre-registered, Training snapshot path for the older
+record confirmed, but the Training/demo-cast tick is
+per-record by stated convention, so the cross-record
+dance is structurally unobservable on that consumer and
+the cycle closes on its named boundary. C630 r1 executed
+2858-2859 (both partial): the generic resolver sweep
+appended nothing with nominal inputs and eight entries
+x two seeds in simulate_battle produced only 0x450
+(0x10-bearing) survivors, ZERO 0x20 records, while 98
+duration-bearing specials exist - rival (b) supported by
+sample, census incomplete, no port change. The r1
+review revises the method in-cycle: only the BUFF append
+arm can mint a 0x20 record in the hero_spell consumer
+(record flags = first-ported-special flags | 0x400), so
+r2 completes the census analytically over all admitted
+entries in one start (2860), then drives the fight
+acceptance via truncation stages only if a candidate
+exists (2861). The trigger_11 pedestrian edge stays
+PARKED per C628; the capacity branch stays PARKED per
+C627; the level-4 worn-effect divergence stays the
+C619/C623 boundary. Offline PORT_ONLY; direct seeding
+is not acceptance. Early review on acceptance/boundary;
+unused starts surrendered; the cycle closes honestly at
+the r2 review. Runtime scope derives afresh from
+AGENTS.md and the live STATE mode at begin. C8 stays
+parked.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,

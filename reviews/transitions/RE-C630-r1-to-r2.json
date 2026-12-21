@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C630-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C630",
+  "next_cycle": "RE-C630",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2859,
+  "preserved_iterations": [2858, 2859],
+  "review_path": "reviews/review-RE-C630-r1.md",
+  "review_sha256": "cb1b1bd85baffcc0982f41a7d6dfbfc1998d775e9ea8f63d354aee4d05f2c23b",
+  "disposition_path": "reviews/archive/RE-C630/revision-r1-to-r2.json",
+  "disposition_sha256": "d83741134ef19b75f6ca557742a20dc06fdac8273f646d3af87f703cf7c7016e",
+  "next_plan_sha256": "b6940099543f18d8a476ecf8aaa635d6ec89dafb876d70b1bf9329a3ce3010ce",
+  "global_plan_sha256": "c89b13bd44a7f76f3ab227d9c7c30779b2c6998646f48c4353cb0195057c8a3e",
+  "user_actions_sha256": "37b4ed52fc56e0ed749378041f97bbc6b136f3e62d84d3d6ada32fab8b3f5d7a",
+  "reports_sha256": "7aba54a0ffa4c5c227ec5b1017a5f570d692a449d62e28ea60e06a56b877c00b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C630/task-plan-r1.md",
+      "sha256": "b00b3cbad889883e4038d839682eebb237707bd609d92abd047cbf55feb61f89"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C630/iteration-reports-before-revision.md",
+      "sha256": "682563cc7eafcbcbb307526a12f54081ec123bec0dc3252ad51728f0b00b499e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C630/revision-r1-to-r2.json",
+      "sha256": "d83741134ef19b75f6ca557742a20dc06fdac8273f646d3af87f703cf7c7016e"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2858-2859 as executed and recorded within their stated scopes; r1 outcome NOT met (no qualifying pair built, no acceptance test) and NOT disproven for unsampled entries; RE-C630 stays open as r2 via revise_approach (N=2 shortened from the workflow default min(6,10-2)=6 for the concrete census-plus-conditional-acceptance shape, review baseline 2859, starts 2858-2859 preserved, no reporter, no close). r2 completes the producer census analytically over all admitted entries through the exact step_attack inputs (only the IDSPEC_BUFF append arm can mint a 0x20 record: record flags = first-ported-special flags | 0x400), then drives the acceptance fight only if a candidate exists; early review on acceptance or on the census-proven boundary, second start surrendered if no candidate. G4 stays PARTIAL in every outcome.",
+  "recommended_state_alignment": "- Iteration: 2859 (unchanged header; equals the new review baseline 2859 that verify-revision requires).\n- Current NEXT: RE-C630 r2/G4 active (baseline 2857 preserved, review baseline 2859, N=2, starts 2858-2859 preserved, first possible start 2860; review due after 2861 or earlier on acceptance/boundary; at that review the cycle closes honestly). r1 ACCEPTED as executed but outcome NOT met per reviews/review-RE-C630-r1.md: generic resolver sweep appended nothing with nominal inputs (not a census); eight entries x two seeds in simulate_battle produced only 0x450 (0x10-bearing) survivors and ZERO 0x20 records while 98 duration-bearing specials exist (rival b supported by sample, census incomplete); no port change, no acceptance test. Next: analytic census over all admitted entries (2860), then the truncation-stage acceptance fight only on a census candidate (2861). evidence/rl5-c630-producer-enumeration-20261221.json, evidence/rl5-c630-producer-sample-extended-20261221.json.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C630-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C630-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "unresolved_blocker": "None. The prior blocker is resolved: 2858-2859 are finished and recorded (both partial), STATE high-water is 2859, and this receipt (review_baseline 2859, preserved 2858-2859, next 2860, review due after 2861, every hash recomputed, pre-revision plan/reports archived verbatim) applies cleanly with verify-revision/revise. Do not use activate and do not dispatch a reporter for this in-cycle revision. Whether a qualifying 0x20 producer exists is the r2 work itself, discriminated by the planned analytic census; runtime scope derives afresh from AGENTS.md/live STATE mode at begin (this plan is offline PORT_ONLY).",
+  "reviewer_verification": "Independent check: workflow status before revision (RE-C630 r1, review pending on the 2858-2859 boundary); REPORTS 2858-2859 (both partial, bodies preserved verbatim, header metadata only advanced to revision 2 / review_baseline 2859 / N=2); STATE through Iteration 2859; r1 plan; evidence/rl5-c630-producer-enumeration-20261221.json and evidence/rl5-c630-producer-sample-extended-20261221.json re-read (generic sweep 0 appends with nominal inputs stated not a census; eight entries x two seeds only 0x450 survivors, ZERO 0x20; 98 duration-bearing specials under the base/k-duration predicate over all specials); static reads of replay/combat_sim.py step_attack + simulate_battle round-end tick, replay/magic_entries.py resolve_entry_cast (first ported special, refusals, append join), replay/magic_cost.py resolve_cast arms + _append_row (BUFF append flags = special.flags | 0x400, packed only when flags & 0x38), replay/effect_rows.py status_append/dmg_record_appends (0x50 constants)/tick_timed_durations, and the pinned gods_ice_blood/dark_boiling_blood tests in tests/test_combat_sim.py (five 0x450 rows field3 0x300..0x700). No tests, game or builds run by the reviewer; archives hash-verified verbatim against the pre-revision live files before any edit."
+}
