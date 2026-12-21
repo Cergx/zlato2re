@@ -43,3 +43,9 @@ Observer attached to the right pid (18208 from the process list) but the point n
 <!-- re-report {"iteration": 2904, "iteration_id": "Iteration2904", "cycle_id": "RE-C638", "outcome": "partial", "body_sha256": "2dcb1018f549b2bfd543b53811f7cef1fabfd87d5537e81cb65e9227f1652f5c"} -->
 Slot-0x10 decompile: FUN_14050dd0 (owner vtable 0x140928c0 slot 0x10, body [14050dd0, 14050f9a]) does NOT touch the inline container fields +0x40/+0x44/+0x48/+0x4c at all - the dispatch FUN_14007e20 makes with this+0x40 is not the container's method (consistent with [this+0x40] holding a string pointer). The appender that fills base/count/table stays unbound; no named candidate from this leg. Limits: L4 divergence shown but unbound; 30->20 drop unexplained. No port change. evidence/rl5-c638-slot10-no-container-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2905, "iteration_id": "Iteration2905", "cycle_id": "RE-C638", "started_utc": "2026-12-21T15:34:04.314343+00:00"} -->
+
+<!-- re-report {"iteration": 2905, "iteration_id": "Iteration2905", "cycle_id": "RE-C638", "outcome": "partial", "body_sha256": "946ab7f23cf7e371df3d37081806c39fc1bdcd757a119d6cf171fc9381d0f56f"} -->
+Owner-vtable census: none of the first 40 dwords of 0x140928c0 is one of the 35 triple-field container writers (the table ends in non-code data before 0x9c, last value 0x2e304c5f) - the container filler is not a virtual method of the owner. With the C622 writer-watch completed-negative (no write while the sheet was open), the filler must run at LOAD time: the next session must arm the writer-watch BEFORE the save loads. Limits: no named appender yet; L4 divergence unbound; 30->20 drop unexplained. No port change. evidence/rl5-c638-owner-vtable-census-20261221.json.
+<!-- /re-report -->

@@ -1,0 +1,16 @@
+{
+  "title": "RE-C638 r2 owner-vtable census: none of the first 40 dwords of the owner vtable 0x140928c0 is one of the 35 triple-field container writers (the table ends in non-code data by 0x9c, last value 0x2e304c5f) - the container filler is not a virtual method of the owner; with the C622 writer-watch completed-negative (no write while the sheet was open) the filler must run at LOAD time, so a writer-watch must be armed BEFORE the save loads",
+  "date": "2026-12-21",
+  "iteration": "Iteration2905",
+  "cycle": "RE-C638 r2/G3",
+  "base_commit": "fed89112b4",
+  "prior": "evidence/rl5-c638-slot10-no-container-20261221.json",
+  "method": "offline: 40 dwords at 0x140928c0 read via pe_map and intersected with the writer set recomputed from the 2874/2875 census logs",
+  "result": {"writer_slots": [], "table_end": "non-code value 0x2e304c5f before slot 0x9c"},
+  "implication": "the appender is a direct (non-virtual) load-time writer; the live writer-watch must be armed before the slot save is loaded (the C622 watch was armed with the sheet already open and saw no write)",
+  "limits": [
+    "No named appender yet.",
+    "The L4 divergence stays shown but unbound; the 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2905}
+}
