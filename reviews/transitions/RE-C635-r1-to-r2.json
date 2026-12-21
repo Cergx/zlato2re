@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C635-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C635",
+  "next_cycle": "RE-C635",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2879,
+  "preserved_iterations": [2877, 2878, 2879],
+  "review_path": "reviews/review-RE-C635-r1.md",
+  "review_sha256": "3f87ae03c797d92bb0acfb2e9bf480524e8f3b7e59432e2bf23d0e9f1a119acf",
+  "disposition_path": "reviews/archive/RE-C635/revision-r1-to-r2.json",
+  "disposition_sha256": "95ab287aad03efb2248d6709993d94fc94f295d39c9f36e989b2a62c932ec945",
+  "next_plan_sha256": "01a254b8db925b9b3cd4f5b11c5ea72f936fa41e1bbb5b08e287378aa477c872",
+  "global_plan_sha256": "8ef8b3f1f17c1d619e215265d07b28780b1352c34afd046f7d799a042bcdbd78",
+  "user_actions_sha256": "f65c6a71a59cf555a8edbdc409314a707771dc83a85dae3c7c545e9e780a5d72",
+  "reports_sha256": "f738b580331beeb00a4cf26fce95da803a55027c6329161ea7a938f680b2c242",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C635/task-plan-r1.md",
+      "sha256": "27bf73b6099c6e400274288d7099d960156d3fde4c002f832e29b029431f11b3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C635/iteration-reports-before-revision.md",
+      "sha256": "81ab80a40f625454ad26adc11ebc6b562cd5c1d49358872d31f23452f064b2a1"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C635/revision-r1-to-r2.json",
+      "sha256": "95ab287aad03efb2248d6709993d94fc94f295d39c9f36e989b2a62c932ec945"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2877-2879 as executed and recorded within their stated scopes, with the 2877 correction accepted. Decide revise_approach: RE-C635 does NOT close at this review; it stays open as r2 with N=3 (shortened from the workflow default min(6, 10-3)=6 for one owner-class init/load enumeration start, one decompile-bind start, one conditional fix/acceptance start), review baseline 2879, cycle baseline 2876 preserved, starts 2877-2879 preserved verbatim, no reporter, no close. The specific unchecked edge is the container-owner class's init/load path (owner proven by 2879's thiscall prologue; FUN_14007e20 named by 2878's sampled caller and its retained decompile). At the r2 review the cycle closes honestly in every outcome; if r2 binds nothing the gate parks. G3 stays PARTIAL; G4 stays PARTIAL unchanged. No user action required.",
+  "recommended_state_alignment": "- Iteration: 2879 (unchanged header; equals the new review baseline 2879 that verify-revision requires).\n- Current NEXT: RE-C635 r2/G3 active (cycle baseline 2876 preserved, review baseline 2879, N=3, starts 2877-2879 preserved, first possible start 2880; review due after 2882 or earlier on acceptance/boundary; at that review the cycle closes honestly in every outcome): (1) enumerate the container-owner class's init/load path finitely - resolve the caller family's class vtable and the targets of FUN_14007e20's vtable+0xc / vtable+0x10(this+0x40) dispatches, record the named candidate list verbatim before decompiling; (2) decompile-bind each named candidate against the C621 container (stride-0x14 append, +0x48 increment, +0x4c bits, comparison operands/writers/level source); (3) conditional hero_card fix + L4/L20 acceptance only on a bound rule. RE-C635 r1 closed its interval PARTIAL-style at three starts (2877-2879, all partial): 51x35 caller-writer intersection EMPTY (51 call sites = 42 caller functions), container proven to belong to the caller-class object (thiscall prologue). No port change in r1. G4 PARTIAL unchanged.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C635-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C635-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "unresolved_blocker": "None for the revision itself. The sheet-effect gate appender remains unidentified - that is the r2 work, bounded to the owner-class init/load candidates the enumeration names; if r2 binds nothing the cycle closes PARTIAL at the r2 review and the gate parks (reopening only on a sheet-open writer-watch with firing positive control or a writer named by other evidence). Runtime scope derives afresh from AGENTS.md/live STATE mode at begin; r2 legs are static (srv_p3), no native session authorized by the plan itself.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2879, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C635 r1, AUTONOMOUS_RE_REPORTS.md (2877-2879), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C635 r1, review pending, reporting null), reviews/review-RE-C634-r2.md and the C634 r1-to-r2 receipt/disposition as format precedent, tools/re_workflow.py verify_revision requirements, all three r1 evidence records, retained logs runs/re-2876-callers.log and runs/re-2878-ghidra-7e20.log, and replay/hero_card.py sites (word + level // 4 at _gated_worn_mods line 185 and effect_source_mods line 262; _group_gated_worn_mods line 268 separate). Archives copied verbatim before edits and cmp-verified; REPORTS body verified byte-preserved after header-only update (diff of tail beyond line 1 empty); all receipt hashes computed after final edits, receipt written last. No tests, game or builds run by the reviewer; the parent runs checks after the owners finish."
+}

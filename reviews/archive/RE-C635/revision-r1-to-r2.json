@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C635",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "global_milestone": "G3",
+  "baseline_iteration": 2876,
+  "review_baseline": 2879,
+  "review_budget": 3,
+  "next_iteration": 2880,
+  "review_by_iteration": 2883,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2882,
+  "preserved_iterations": [2877, 2878, 2879],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "outcomes": {
+    "2877": "partial",
+    "2878": "partial",
+    "2879": "partial"
+  },
+  "iteration_range": [2877, 2879],
+  "cycle_started_iteration_ids": [2877, 2878, 2879],
+  "final_interval_iteration_ids": [2877, 2878, 2879],
+  "canonical_reports": [
+    {
+      "iteration": 2877,
+      "iteration_id": "Iteration2877",
+      "cycle_id": "RE-C635",
+      "outcome": "partial",
+      "body_sha256": "c6d8379cd1f127234602ee332f8a40df3e6e5bf7c8efd9c1920fa14a318263ee"
+    },
+    {
+      "iteration": 2878,
+      "iteration_id": "Iteration2878",
+      "cycle_id": "RE-C635",
+      "outcome": "partial",
+      "body_sha256": "fe616202337ca8bff70861753368d83aea9760265ab7da44629de490eec7d524"
+    },
+    {
+      "iteration": 2879,
+      "iteration_id": "Iteration2879",
+      "cycle_id": "RE-C635",
+      "outcome": "partial",
+      "body_sha256": "f667588655138d16352ad7d790723ba2dd48a7bbddffdaa9b8587846bc54ba32"
+    }
+  ],
+  "review_path": "reviews/review-RE-C635-r1.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2876,
+  "superseded_review_budget": 3,
+  "rebaselined": false,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C635/task-plan-r1.md",
+      "sha256": "27bf73b6099c6e400274288d7099d960156d3fde4c002f832e29b029431f11b3"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C635/iteration-reports-before-revision.md",
+      "sha256": "81ab80a40f625454ad26adc11ebc6b562cd5c1d49358872d31f23452f064b2a1"
+    }
+  },
+  "outcome": "r1 executed three starts, all partial: the 51-call-site / 42-caller-function set of the modifier manager FUN_14007fb0 intersected with the 35 triple-field container writers is EMPTY (2877, correcting the 2876 '51 callers' count); the 42 callers are one dense family of small methods (0x14009598-0x1400d6e0) and the sampled caller FUN_14009598 calls the manager with only (float, 0x19) visible, the container arriving as a hidden this/stack value (2878); FUN_14007fb0's prologue is a thiscall (push ecx; 0x2c8c probe; mov ecx,[esp+0x2c8c] restores this), so in_stack_00002c78 is a frame local derived from this and the container belongs to the caller-class object (2879). No appender bound, comparison operands unbound, 30->20 population drop unexplained, no port change. The r1 outcome (bind via the intersection, fix only on a bound rule) is NOT met and also not replaced: a specific unchecked edge produced by the r1 legs themselves - the owner class's init/load methods, starting with the already-decompiled FUN_14007e20 that the sampled caller invokes on the same this before the manager and that dispatches through this's vtable (+0xc, and +0x10 with this+0x40) - is scoped as r2, in-cycle, so closing here would only rename the same outcome into a successor with reset accounting.",
+  "budget_reason": "Same cycle, revised approach with extended interval: the remaining in-plan work changes target, not outcome - bind the population appender through the container-owner class's init/load methods (owner proven by 2879's thiscall prologue; FUN_14007e20 named by 2878's sampled caller and its retained decompile runs/re-2878-ghidra-7e20.log), then the conditional fix/acceptance at the implicated hero_card.py site only on a bound rule. r2 N=3 is shortened from the workflow default min(6, 10-3)=6 for that concrete three-leg shape (one owner-class init/load enumeration start, one decompile-bind start, one conditional fix/acceptance start) and this gate's resistance through C619-C623, C634 and C635 r1; unused starts are surrendered on early review. This supersedes the r1 plan line that the cycle closes at this review in every outcome: the exception that line itself allows - extension for specific unchecked edges - is exercised once, and at the r2 review the cycle closes honestly in every outcome (6 of 10 starts if all r2 legs run, 4 surrendered). If r2 binds nothing, the gate parks: reopening only on a runtime writer-watch bound with the sheet open (positive control firing) or a writer named by other evidence, never on another elimination census."
+}
