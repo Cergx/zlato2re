@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C624-to-RE-C625",
+  "closed_cycle": "RE-C624",
+  "next_cycle": "RE-C625",
+  "review_path": "reviews/review-RE-C624-r2.md",
+  "review_sha256": "a68ee3d14a9c44b71e735bf76e51bcce8c677abc538f9cea71ddaf3ed0ab7d68",
+  "next_plan_sha256": "7bbb425316c936e7390dff649bff1604d9083b501860d1102dff2e52204c132e",
+  "global_plan_sha256": "233953eb44edb3c3a2b61771d2fbdaa3bccf3429737b6a494b357a665498f3dd",
+  "user_actions_sha256": "5eb76588a150798f64025ef06f3a37eb946f34fa4a55efa5d82e2c85a0312242",
+  "reports_sha256": "de12febf7991457391ea4dd704d76e96d46c195f2214be862c3dd069d1cd38ec",
+  "closure_path": "reviews/archive/RE-C624/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C624/task-plan-r2.md",
+      "sha256": "1be56fe8c028f8f0d9193ce87b80d7f666b2bfc1ee2462c7684690f0145b650b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C624/iteration-reports.md",
+      "sha256": "5cac87856327afdd4e64bbbb15d62d1d5bbc59cd906d3def0d956592136844db"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C624/closure.json",
+      "sha256": "72289737a84a30c49f24393e983d0deb7d99f1eed36a82c355a997b9613aa345"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2832-2837 as executed and recorded within their stated scopes, corrections included; Journey leg ACCEPTED (2836 one uninterrupted refused-click walk per size, no second Go, exactly-once, PORT_ONLY); AP max/pool split fixed (2837: action_points_max = native 36/36/38 on crafted dword7/8/9, overload term in the new action_points pool). Close RE-C624 PARTIAL at revision 2 (6 unique starts 2832-2837, all completed; four ceiling starts 2838-2841 surrendered) - NOT completed, because the capacity x1.1 branch behind the term is unbound (port pool on the crafted saves 28/30/34 vs native current 32/34/38), the runtime AP field identity is unresolved (actor+0x1504 = 38 in all three loads), and the level-4 worn-effect divergence remains the C619/C623 boundary. Select RE-C625/G3 (N=6, baseline/review baseline 2837) for the capacity-branch discrimination: static flag source first, then one pre-registered context-separating sheet read and a debit-moving runtime-field proof; fix only on a rule reproducing every retained sheet point. G2 and G3 stay PARTIAL. No user action required.",
+  "recommended_state_alignment": "- Iteration: 2837 (unchanged header; it already equals the new review baseline 2837 that verify-transition requires).\n- Current NEXT: RE-C625 r1/G3 active (baseline 2837, review baseline 2837, N=6, first possible start 2838; review due after 2843 or earlier on acceptance/boundary). RE-C624 closed PARTIAL at six starts (2832-2837, four surrendered): Journey accepted PORT_ONLY (2836 one uninterrupted refused-click walk, no second Go, steps 1..N exactly once at both sizes; diary continuity 2832, Go-counter proof defect fixed 2834) and the AP max/pool split landed (2837: native max 36/36/38, term in new pool); the capacity x1.1 branch condition, a runtime AP field with proven identity (+0x1504 constant 38 at load) and the level-4 worn-effect divergence (C623 boundary, not re-opened) remain open - RE-C625 binds the capacity branch first. Default records the pending review (request-review) if none is recorded, verifies and activates this receipt, aligns STATE/NEXT without rewriting owner edits, then dispatches the reporter for RE-C624.",
+  "default_commands": [
+    "python tools/re_workflow.py request-review --reason \"RE-C624 r2 close_partial: Journey accepted, AP max/pool split landed, capacity branch unbound; successor RE-C625 prepared (reviews/review-RE-C624-r2.md)\"",
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C624-to-RE-C625.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C624-to-RE-C625.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C624-r2.md",
+    "reviews/archive/RE-C624/closure.json",
+    "reviews/archive/RE-C624/task-plan-r2.md",
+    "reviews/archive/RE-C624/iteration-reports.md",
+    "reviews/transitions/RE-C624-to-RE-C625.json",
+    "evidence/rl5-c624-ap-pool-split-20261221.json",
+    "evidence/rl5-c624-refused-walk-exactly-once-20261221.json"
+  ],
+  "required_report_content": "RE-C624, starts 2832-2837, closed PARTIAL. Goal: Journey acceptance close-out plus the operator-directed AP-max discrepancy. Concrete result: the refused-click walk is proven in one run per window size (same timer chain, no second Go, every step exactly once, diary unchanged across travel; PORT_ONLY), and the port AP maximum is corrected to the native 36/36/38 on the crafted saves with the overload term moved to the current AP pool. Main limitation: the capacity x1.1 branch behind the term and the runtime AP field identity stay unbound, so the port current pool on those saves (28/30/34) still differs from the native current (32/34/38), and the level-4 control remains the recorded worn-effect divergence, not parity. Say explicitly that no new gameplay route was added (Journey acceptance is a PORT_ONLY proof; the AP change corrects calculated sheet values). 60-120 Russian words; reference reviews/review-RE-C624-r2.md.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C625: (1) capacity x1.1 branch condition unbound - level and display context confounded in all retained points (x1.1 at crafted level-20 and combat reads, off at level 4 and town reads); no level fit allowed. (2) Runtime AP identity unresolved - actor+0x1504 = 38 (stable 60 s) in all three 2837 loads; re-reading it at load is closed, a claim needs a debit-moving positive control. (3) Level-4 worn-effect divergence (LIFE 39/45, ENERGY 34/44, AP 32/27, capacity 35.6/36.4, AC 12/13) remains the C619/C623 boundary with its reopening conditions unchanged. Also for default: activation requires a pending review recorded for RE-C624 in reviews/workflow-status.json (default owns that status); if the dispatch already recorded one, skip the request-review command (it is a no-op duplicate guard returning already_pending).",
+  "reviewer_verification": "Read AGENTS.md, AUTONOMOUS_RE_CYCLE_WORKFLOW.md, STATE header through Iteration 2837, LOOP, GLOBAL_PLAN, TASK_PLAN RE-C624 r2, REPORTS, USER_ACTIONS and reviews/workflow-status.json; ran python tools/re_workflow.py status (RE-C624 r2, counted 2832-2837, starts_since_review 2 above baseline 2835, remaining_in_cycle 4, no unfinished/unreported - the r2 interval is early-reviewed on Journey acceptance plus the AP boundary, not N-exhausted). Re-read evidence 2835-2837 whole; statically verified the 2836 journal/event-log assertions in tests/test_journey_actor_marker.py (same motion object, chunk deltas, after-id contiguity, pending <= 1, step events 1..N, earned-core equality) and the 2837 split in replay/hero_card.py derived_stats/_encumbrance (max unpenalized, term in pool, capacity branch unchanged - hence crafted pool still 28/30/34). Verbatim archives hashed and matched to the pre-reset live files (task-plan-r2 1be56fe8..., iteration-reports 5cac8785...) before replacement; REPORTS reset to the RE-C625 header only after the archives verified; receipt written last. No tests, builds or game runs by the reviewer - the parent runs checks after the owners finish."
+}

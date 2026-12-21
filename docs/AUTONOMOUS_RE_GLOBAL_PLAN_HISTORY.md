@@ -1,3 +1,55 @@
+# 2026-12-21 - RE-C624 closed partial at six starts; Journey walk accepted, AP max/pool split landed, RE-C625 binds the capacity branch
+
+G2+G3, baseline 2831. [r2 review](../reviews/review-RE-C624-r2.md) ·
+[Closure](../reviews/archive/RE-C624/closure.json) · [r2 final
+plan](../reviews/archive/RE-C624/task-plan-r2.md) · [r2 reports](../reviews/archive/RE-C624/iteration-reports.md) ·
+[r1 review](../reviews/review-RE-C624-r1.md).
+Six completed starts (2832-2837); no failed, interrupted or
+unfinished iteration; the four remaining ceiling starts
+(2838-2841) are surrendered with the cycle, not transferred.
+
+Journey leg accepted PORT_ONLY: diary continuity across travel
+(2832: empty before, one row 482 equal mid/arrival/open/close),
+the direct left-click route proven Go-free by an independent
+counter after its proof defect was reproduced and fixed at both
+sizes (2833-2834), and 2836 follows the original refused-click
+walk in one run per size with NO second Go - the motion's own
+event log holds steps 1..N exactly once, pending callbacks <= 1,
+earned Kotar fields equal at farewell and page open. No Journey
+defect was reproduced and no Journey code changed in r2.
+
+AP leg: 2835 reproduced native sheet AP max 36/36/38 vs port
+28/30/34 on crafted dword7/8/9, with native capacity equal to
+the port x1.1-flag capacity (44.0/46.2/48.4) and native current
+AP = max - term (32/34/38); LIFE/ENERGY/AC/weight/effective
+stats match at level 20. 2837's own native loads reproduce the
+actor chain (LIFE 63/67/71, ENERGY 47/50/50) but actor+0x1504
+reads 38 in all three loads, stable over 60 s, so the
+pre-registered runtime-AP predictions were not confirmed and
+that field's load-context identity is unresolved. Joining the
+four native sheets shows max - current = the overload term at
+every point (x1.1 capacity at level 20, no-flag at level 4) and
+the shown max equals the unpenalized value at the level-20
+points. Port fix: action_points_max is unpenalized and a new
+action_points pool carries the term (test_hero_card 17 OK).
+The cycle closes PARTIAL, not completed, because the capacity
+branch behind the term is still unbound - the port pool on the
+crafted saves is 28/30/34 against native current 32/34/38 - the
+level-4 control discrepancies (LIFE 39/45, ENERGY 34/44, AP
+32/27, capacity 35.6/36.4, AC 12/13) remain the C619 worn-effect
+divergence, and no new gameplay route was added.
+
+Remaining for RE-C625/G3 (baseline/review baseline 2837, N=6):
+bind the capacity x1.1 branch condition (static flag source in
+FUN_1400c0ac / FUN_1400c458 first, then one pre-registered
+context-separating sheet read; level and context are confounded
+in the retained points, so no level fit) and a runtime AP field
+with a debit-moving positive control; fix the term only if one
+rule reproduces every retained sheet point at native inputs.
+Re-reading actor+0x1504 at load is closed. The G3 level leg
+stays closed as a boundary per C623; trigger time stands. G2
+and G3 remain PARTIAL.
+
 # 2026-12-21 - RE-C623 closed partial at three starts; the level leg ends as a boundary, RE-C624 takes one uninterrupted Journey walk
 
 G2 successor, baseline 2831. [r1 review](../reviews/review-RE-C623-r1.md) ·

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C624",
+  "closed_cycle": "RE-C624",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G2+G3",
+  "baseline_iteration": 2831,
+  "review_baseline": 2835,
+  "reviewed_range": [2832, 2837],
+  "iteration_range": [2832, 2837],
+  "revision_ranges": {
+    "1": [2832, 2834],
+    "2": [2835, 2837]
+  },
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "completed_iterations": [2832, 2833, 2834, 2835, 2836, 2837],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "RE-C624 closes PARTIAL at revision 2 with six completed starts (2832-2837) and four ceiling starts surrendered. The Journey leg is accepted: diary continuity across travel proven (2832), the direct left-click route proven Go-free by an independent counter after its proof defect was reproduced and fixed (2833-2834), and the original refused-click walk followed in one run per window size with no second Go, every step executed exactly once, pending callbacks <= 1 and earned fields equal (2836). The AP-max leg reproduced the native/port table (2835) and landed a real port fix (2837): action_points_max is unpenalized (native 36/36/38 on the crafted saves) and the overload term moved to a new action_points pool. It does not close completed because the capacity x1.1 branch behind the term is still unbound (the port pool on the crafted saves is 28/30/34 against native current 32/34/38), the runtime AP field identity is unresolved (actor+0x1504 = 38 in all three loads), and the level-4 worn-effect divergence remains the C619/C623 boundary. No new gameplay route was added; the Journey acceptance is PORT_ONLY and the AP change corrects calculated sheet values. G2 and G3 stay PARTIAL.",
+  "accepted": [
+    "2832: diary continuity across travel in the refused-click test - empty before the walk, one row 482 equal mid-walk/arrival/open/close, page 5224 close asserted; full file 7 tests OK.",
+    "2833-2834: direct left-click Go-no-invocation proven by an independent wrapped counter read after arrival/open/close; the 2833 proof defect (counter copied before _wait_page) reproduced by a late mutation and fixed, failing at both sizes (1440x1040, 1280x720), both green clean.",
+    "2835: AP-max reproduction and full comparable-field table - port 28/30/34 = native sheet max 36/36/38 minus the overload term; native capacity = port x1.1-flag capacity 44.0/46.2/48.4 (3/3); native current = max - term (32/34/38); LIFE/ENERGY/AC/weight/effective stats match at level 20; level-4 discrepancies recorded.",
+    "2836: Journey close-out - the refused-click walk followed through the SAME timer chain with NO second Go at both sizes; the motion's own event log holds step events 1..N exactly once, pending journey callbacks <= 1 at every sampled moment, earned Kotar core fields equal at farewell and page open; 7 tests OK; no port defect reproduced.",
+    "2837: own native loads of crafted-dword7/8/9 reproduce the actor chain (LIFE 63/67/71, ENERGY 47/50/50 match the sheets) while actor+0x1504 reads 38 in all three and stable over 60 s, so the pre-registered runtime-AP predictions were not confirmed; joining the four native sheets shows max - current = the overload term at every point and the shown max equals the unpenalized value at the three level-20 points; port fix committed (action_points_max unpenalized, new action_points pool); test_hero_card 17 OK and the adjacent viewer sheet-summary test OK."
+  ],
+  "remaining": [
+    "Capacity x1.1 branch condition unbound: on at the three crafted level-20 sheets (44.0/46.2/48.4) and the recorded combat-scene reads, off at level 4 and the town Vertas/slot2 reads; level and display context are confounded in the retained points. Because _encumbrance still uses the no-flag capacity, the port current pool on dword7/8/9 is 28/30/34 against native current 32/34/38 even though the maximum now matches. Successor RE-C625/G3 takes this discrimination (static flag source first, then one pre-registered context-separating sheet read); fitting by level is forbidden.",
+    "Runtime AP field identity unresolved: actor+0x1504 = 38 for all three loads (stable 60 s) cannot discriminate sheet current 32/34/38, and the earlier cast-time binding does not transfer to the load context. Re-reading +0x1504 in the load context is closed; a claim needs a debit-moving positive control first (RE-C625 step 3).",
+    "Level-4 worn-effect divergence stands as the C619/C623 boundary (LIFE 39/45, ENERGY 34/44, AP 32/27, capacity 35.6/36.4, AC 12/13): not parity, not re-opened by this cycle; usable in a successor only as a capacity point at native effective inputs. The G3 level leg, trigger time, bag con conjunct, exemplar class model and unmeasured classes are unchanged.",
+    "Journey side remains PORT_ONLY (withdrawn production panel, calculated state): G2 stays PARTIAL (native-comparison walking, integrated fresh start, occupancy open). Crafted dword7/8/9 and the level-4 control are artificial saves, not admitted game states."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C624-r1.md",
+    "reviews/review-RE-C624-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C624-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C624-r2.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C624 only. Supported: the refused-click Journey walk proven in one run per window size with no second Go and exactly-once steps (PORT_ONLY); the port AP maximum corrected to the native 36/36/38 on the crafted saves with the overload term in a new current pool. Limits: capacity x1.1 branch unbound (port pool 28/30/34 vs native current 32/34/38 on those saves), runtime AP field identity unresolved, level-4 worn-effect divergence not parity. No new gameplay route added. G2 and G3 stay PARTIAL; successor RE-C625/G3 takes the capacity-branch discrimination.",
+  "next_cycle": "RE-C625"
+}
