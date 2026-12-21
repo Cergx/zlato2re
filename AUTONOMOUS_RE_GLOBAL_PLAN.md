@@ -31,9 +31,10 @@ and header 8 beyond 918 unmeasured).
 
 ## Current strategy
 
-**RE-C622/G3 - [capturing the sheet object at runtime at modifier-manager entry (operands, record array, cache dwords) across the level-4/19/20 points, then replaying and correcting only a bound mechanism](AUTONOMOUS_RE_TASK_PLAN.md).**
-Cycle baseline/review baseline 2818, N=6, first possible
-start 2819, hard maximum 10. RE-C621 closed PARTIAL at
+**RE-C622 r2/G3 - [watching who populates the anchored sheet-object record array (writer EIP/stack on the level-4/20 loads), classifying the writer, replaying, and correcting only a bound mechanism](AUTONOMOUS_RE_TASK_PLAN.md); r1 runtime capture executed, outcome NOT met, cycle extended in-cycle to the hard maximum.**
+Cycle baseline 2818 preserved, review baseline 2824, N=4
+(the remaining starts under the hard maximum of 10), first
+possible start 2825; starts 2819-2824 preserved. RE-C621 closed PARTIAL at
 eight starts (2811-2818): the static census identified
 FUN_1400dec0 and its sheet-object ctx, bound the float
 globals 1.0/0.0 and the container layout (+0x44/+0x48/
@@ -94,6 +95,28 @@ likewise closes the cycle. Interim port rule stays
 (word + level//4), labelled contradicted below
 level 20. Runtime scope derives afresh from AGENTS.md
 and the live STATE mode at begin. C8 stays parked.
+C622 r1 executed (2819-2824): the sheet object anchored
+at FUN_14007fb0 entry; the operands proved clock/phase
+state, not level (2821's level reading withdrawn, refuted
+at L4), and the per-record thresholds were reproduced in
+the record-list population (count 30 at L20 vs 20 at
+L4/L19, gated rows exactly absent/present); the L19 join
+found nothing uniquely from the backpack. No mechanism
+bound, no port change. The r1 close rule above is
+superseded by the r1 review: the plan's conditional
+writer-watch leg is triggered (the record array is the
+discriminating quantity) and unattempted, so RE-C622 r2
+extends in-cycle with N=4 to the hard maximum - writer
+watch on the anchored +0x44 array/+0x48 count with a
+firing positive control on the L4/L20 loads, static
+classification of the captured writer (a stable code
+anchor the C621 censuses lacked), the unchanged replay
+gate over every retained point, and correction only to
+a bound mechanism with saved-view consumer acceptance
+at both sizes. At the r2 review the cycle closes
+honestly in every outcome; unused starts are
+surrendered. Interim port rule stays word + level//4,
+labelled contradicted below level 20.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,

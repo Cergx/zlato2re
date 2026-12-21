@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C622",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "global_milestone": "G3",
+  "baseline_iteration": 2818,
+  "review_baseline": 2824,
+  "review_budget": 4,
+  "next_iteration": 2825,
+  "review_by_iteration": 2829,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2828,
+  "preserved_iterations": [2819, 2820, 2821, 2822, 2823, 2824],
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2819": "completed",
+    "2820": "completed",
+    "2821": "completed",
+    "2822": "completed",
+    "2823": "completed",
+    "2824": "completed"
+  },
+  "iteration_range": [2819, 2824],
+  "cycle_started_iteration_ids": [2819, 2820, 2821, 2822, 2823, 2824],
+  "final_interval_iteration_ids": [2819, 2820, 2821, 2822, 2823, 2824],
+  "canonical_reports": [
+    {
+      "iteration": 2819,
+      "iteration_id": "Iteration2819",
+      "cycle_id": "RE-C622",
+      "outcome": "completed",
+      "body_sha256": "12a1ae0e02b0e4799fb0349d7a871d0e866265bac5e44f64cb7f41deb141a283"
+    },
+    {
+      "iteration": 2820,
+      "iteration_id": "Iteration2820",
+      "cycle_id": "RE-C622",
+      "outcome": "completed",
+      "body_sha256": "5cb4ca919236d29a2ac3245bd401bdd448b0ed625595eaf8424fda08cac7003b"
+    },
+    {
+      "iteration": 2821,
+      "iteration_id": "Iteration2821",
+      "cycle_id": "RE-C622",
+      "outcome": "completed",
+      "body_sha256": "691e0ec518912a703350fce730a34b27a9afd73047150de659973876561bb2d7"
+    },
+    {
+      "iteration": 2822,
+      "iteration_id": "Iteration2822",
+      "cycle_id": "RE-C622",
+      "outcome": "completed",
+      "body_sha256": "3084f48ac923fd4dc9a35bf405b7cd84e99b2dd781339e95ba0513eb862c4394"
+    },
+    {
+      "iteration": 2823,
+      "iteration_id": "Iteration2823",
+      "cycle_id": "RE-C622",
+      "outcome": "completed",
+      "body_sha256": "887c687fa39e1326d67e976bfa00650cc29d7da9a915456f16bef8f42b92f761"
+    },
+    {
+      "iteration": 2824,
+      "iteration_id": "Iteration2824",
+      "cycle_id": "RE-C622",
+      "outcome": "completed",
+      "body_sha256": "f0d45d513f2a4e0d7d476462f04f0c567fc7a4e0ce0bf4ffbab1153e63c2c07b"
+    }
+  ],
+  "review_path": "reviews/review-RE-C622-r1.md",
+  "review_sha256": "a8d772f2d7ef9c0f553bd1b4c0cef3dc86884f5301bec74424949a90a96f57d6",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2818,
+  "superseded_review_budget": 6,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C622/task-plan-r1.md",
+      "sha256": "4d732250e8a4644862c84d958a71107e7b56a521c51a55a990e345ab1e642e12"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C622/iteration-reports-r1.md",
+      "sha256": "d134f66008bcfbca4158a713e7cd0413d5cf6a1d7a058c73efdabccd0b34b624"
+    }
+  },
+  "outcome": "r1 executed its capture legs but its outcome is not met and the close rule is not earned: 2821 anchored the sheet object at FUN_14007fb0 entry on base slot1 (layout and base values verified; its '+0x2c = level' reading withdrawn in its own corrections entry); 2822 refuted that reading at L4 (operands 21/20/~0.9 vs 20/57/1.0 at L20 - clock/phase state) and showed the record count drops 30 -> 20 with exactly the gated id 7/8/9/10 rows missing; 2823 reproduced the inferred thresholds in the L19 population (ref 6 and ref 76 rows present, ref 297 absent); 2824 joined the L19 list to the save's item rows (13 worn-explained, 4 ambiguous, 1 template row 15:50 dropped by the port filter with no sheet effect, 2 stale; nothing uniquely from the backpack). No mechanism was bound, no replay gate passed, no port change: word + level//4 unchanged since 2800, correct at level 20, contradicted below. The r1 plan's conditional writer-watch leg - triggered because the record array proved to be the discriminating quantity - is unattempted, so closing now would certify a completed-negative capture that was not run.",
+  "budget_reason": "Same cycle, same outcome, same approach (anchored-object runtime capture, conditional writer watch, replay, conditional correction); the interval budget is extended to the hard-max remainder. r2 N=4 is the workflow default min(6, 10 minus all cycle starts) - 6 consumed, 4 remaining - covering writer watch on the record array with a firing positive control (two loads), static classification of the captured writer plus the offline replay gate, and the conditionally merged correction with saved-view consumer acceptance, with early review on acceptance or on a completed writer-watch negative. At the r2 review the cycle is at the hard maximum and closes honestly in every outcome. Cost note: this leg has consumed 26 starts across C619-C622 with no port change since 2800; r2 is the final interval this cycle can grant, justified only by the named discriminating observation (writer EIP/stack on the anchored array) that the r1 captures proved is where the level dependence lives."
+}

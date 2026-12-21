@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C622-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C622",
+  "next_cycle": "RE-C622",
+  "decision": "extend_budget",
+  "review_budget": 4,
+  "review_baseline": 2824,
+  "preserved_iterations": [2819, 2820, 2821, 2822, 2823, 2824],
+  "review_path": "reviews/review-RE-C622-r1.md",
+  "review_sha256": "a8d772f2d7ef9c0f553bd1b4c0cef3dc86884f5301bec74424949a90a96f57d6",
+  "disposition_path": "reviews/archive/RE-C622/revision-r1-to-r2.json",
+  "disposition_sha256": "d7af89e37636c4ebd7c0893ae75c4b88811c1e68b8977d6c487e47ef527b2722",
+  "next_plan_sha256": "35e9008f09659fb23258838d5712b325a12d649944d3795adae1d66a54f8fca7",
+  "global_plan_sha256": "4b913c562359bf52303d0b1b420c9c5c8622c45efe26c2aaac81a9bc1be5012e",
+  "user_actions_sha256": "0f67b977b8509c0985a8f689e2f341cb6035222eafe6af80bfdb715c4132cbf3",
+  "reports_sha256": "e63ee23bda119b05074681532baf61565de0aefa235310709e14b1e7590bd8d4",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C622/task-plan-r1.md",
+      "sha256": "4d732250e8a4644862c84d958a71107e7b56a521c51a55a990e345ab1e642e12"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C622/iteration-reports-r1.md",
+      "sha256": "d134f66008bcfbca4158a713e7cd0413d5cf6a1d7a058c73efdabccd0b34b624"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C622/revision-r1-to-r2.json",
+      "sha256": "d7af89e37636c4ebd7c0893ae75c4b88811c1e68b8977d6c487e47ef527b2722"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2819-2824 as executed and recorded within their stated scopes, corrections included; r1 outcome NOT met, close rule NOT earned; extend_budget to RE-C622 r2 (N=4 to the hard maximum, review baseline 2824, starts 2819-2824 preserved, cycle open, no reporter). 2821 anchored the sheet object at FUN_14007fb0 entry (layout and base values verified; its '+0x2c = level' reading withdrawn in its own corrections entry); 2822 refuted that reading at L4 (operands 21/20/~0.9 vs 20/57/1.0 at L20: clock/phase state) and showed count 30 -> 20 with exactly the gated id 7/8/9/10 rows missing; 2823 reproduced the inferred thresholds in the L19 population (ref 6 and ref 76 rows present, ref 297 absent); 2824 joined the L19 list (13 worn-explained, 4 ambiguous, 1 template row 15:50 dropped by the port filter with no sheet effect, 2 stale; nothing uniquely from the backpack). No mechanism bound, no replay gate passed, no port change - word+level//4 unchanged since 2800, matches level-20 points, contradicted below. But the r1 plan's conditional writer-watch leg is triggered (the record array proved to be the discriminating quantity) and unattempted, so closing now would certify a completed-negative capture that was not run. r2 executes exactly that leg: writer watch on the anchored +0x44 array/+0x48 count with a firing positive control on the L4/L20 loads, static classification of the captured writer, the unchanged replay gate, then correction only to a bound mechanism with both-sizes consumer acceptance; acceptance or a completed writer-watch negative closes RE-C622 PARTIAL at the r2 review (hard maximum, no r3).",
+  "recommended_state_alignment": "- Iteration: 2824 (unchanged header; it already equals the new review baseline 2824 that verify-revision requires).\n- Current NEXT: RE-C622 r2/G3 active (baseline 2818 preserved, review baseline 2824, N=4, starts 2819-2824 preserved, first possible start 2825; review due after 2828 or earlier on acceptance or on the completed writer-watch negative; at the hard maximum the cycle then closes in every outcome). r1 ACCEPTED as executed but outcome NOT met and close rule NOT earned per reviews/review-RE-C622-r1.md: sheet object anchored at FUN_14007fb0 entry (2821), operands proved clock/phase not level (2822 refutes 2821, corrected on record), per-record thresholds reproduced in the L19 record-list population (2823), join classifies the list with nothing uniquely from the backpack (2824); appender and exclusion check unlocated, no replay gate passed, no port change - word+level//4 unchanged since 2800, matches level-20 points, contradicted below. r2 work: writer-watch the anchored record array (+0x44/+0x48) during L4/L20 load population with a firing positive control and fresh observer directories, classify the captured writer EIP/stack statically, offline-replay any bound candidate against every retained readout (worn 6 from 10, worn 76 at 19, bag 297 only at 20, all excluded at 4, 2796/2797 controls, base slot1, captured L4/L19/L20 populations), at most one pre-registered discriminating load only if bound rivals survive, then correction only to a bound mechanism with both-sizes saved-view consumer acceptance; completed writer-watch negative or failed watch anchor closes C622 PARTIAL at the r2 review with no further slice absent a new evidence type named there. Boundaries stay: trigger time, relocation gate unchanged unless implicated, bag con conjunct unless discriminated, legs (a)/(b) as C619 closed them, G3 PARTIAL. Apply with python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C622-r1-to-r2.json then python tools/re_workflow.py revise --receipt reviews/transitions/RE-C622-r1-to-r2.json (do NOT use verify-transition/activate; no reporter for r1; REPORTS bodies preserved, header only advanced). Runtime scope for the watch loads derives afresh from AGENTS.md and the live STATE mode at begin.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C622-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C622-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "unresolved_blocker": "None for the revision itself. Technical unknown carried into r2: the appender identity and its exclusion compare, discriminated by the planned writer watch on the anchored record array; a failed watch anchor after bounded harness repair is recorded as the boundary at the r2 review.",
+  "reviewer_verification": "Read-only workflow status (review pending RE-C622); evidence records 2821-2824 re-read; retained L19 hit log spot-checked (4621 PUMP lines; first hit f2c=21 f30=20 count=20 with 7:2/8:1/11:2/15:50 live and no 9:2); runs/re-2821 observer dir confirmed to hold the L4 run (L20 log overwritten at 2822, values in the 2821 evidence record); replay/hero_card.py confirmed still word + level//4 with no C622 port change; archives hashed verbatim before replacement. No game, tests, builds or agents run by the reviewer."
+}
