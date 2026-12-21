@@ -1,0 +1,23 @@
+{
+  "title": "RE-C629 coverage reconciliation and pre-registration: the tick walk with two live records is already pinned at MODEL level (test_effect_rows mixed-walk hand computation) but NOT at product level - no consumer test asserts a two-record status list, the same-tick removal+repack, or a consumer-vs-direct combined total - so the tail is genuinely open and the record pair is pre-registered with hand-computed per-tick expectations",
+  "date": "2026-12-21",
+  "iteration": "Iteration2855",
+  "cycle": "RE-C629 r1/G4",
+  "base_commit": "ae155f18ae",
+  "prior": "reviews/review-RE-C628.md",
+  "preregistration": "runs/re-2855/preregistration.json",
+  "behavior": {
+    "reconciliation": "The model walk is pinned (0x10 removal re-applying 0x20 to the previous record; expired 0x20 then expiring 0x10; the mixed-walk hand computation). The consumer pins the cast debit/effect, the Training snapshot restore and per-entry chains at both sizes, but a tick/status-list search over tests/test_skirmish_viewer_path.py finds no two-record aging assertion and no consumer-vs-direct total comparison.",
+    "preregistered_pair": "newer (cast append, round r2) = [0x13, 16, 0x20, (30<<8)|3 = 210 s]; older (Training snapshot restore, round r1) = [0x14, 5, 0x10, 60 s]; list order newer, older.",
+    "hand_computed_E60": "0x20 on newer: 210-60 = 150 -> (30<<8)|2; 0x10 on older expires and is removed, the walk re-applying 0x20 to the newer: 150-60 = 90 -> (30<<8)|1; expected list [(0x13, 16, 0x20, 7681, 0)]. Cross-check: the model function returns exactly that (and both records remain at E=59, no removal at E=30) - the hand walk is the basis, the model is the cross-check."
+  },
+  "controls": [
+    "E=59 (no expiry) and E=30 (no removal) are the negative controls for the pair.",
+    "The reconciliation distinguishes already-pinned model cases from the open product tail so no start is spent re-pinning."
+  ],
+  "limits": [
+    "No consumer test written yet; the pair and its expectations are pre-registered only.",
+    "The Training-snapshot provenance of the older record and the cast-append route of the newer must be exercised through product paths, not direct model seeding (the plan's boundary if only seeding works)."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2855}
+}
