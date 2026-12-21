@@ -1,0 +1,24 @@
+{
+  "title": "RE-C633 binding step: FUN_1400dec0 (the clock predicate) has exactly ONE caller - FUN_14007fb0, the modifier manager itself - so every modifier record aggregated natively, including worn-item effect rows, passes the phase/hour gate; the port's worn path (hero_card._template_rows -> (effect, amount) pairs; combined list enters as flags 0x40) never carries the template gate bits, so the gated worn rows of template 76 are counted at every phase",
+  "date": "2026-12-21",
+  "iteration": "Iteration2868",
+  "cycle": "RE-C633 r1",
+  "base_commit": "312b83f91a",
+  "prior": "evidence/rl5-c633-gated-worn-candidate-20261221.json",
+  "sources": [
+    "tools/ghidra CallersOf 0x1400dec0 -> 1 caller: 1400815a in FUN_14007fb0",
+    "replay/hero_card.py:314-360 (_template_rows subtype-1 pairs; effect_totals sums ungated and enters worn rows as flags 0x40 in the combined list)"
+  ],
+  "finding": "The predicate is invoked inside the manager for every record, so the native gates worn aggregation by phase/hour. The port models _row_gate for status records but strips the template flags before they can reach it. Template 76 (worn in the admitted fixture, rows effect 15 and 44, gate 0x04) is the concrete candidate; at the fixture's night clock the gate is satisfied, so every retained native match stays consistent with the corrected rule - the fix is required for day phases where the port currently over-counts.",
+  "port_consequence": "A fix at the implicated site is now justified by a bound rule: carry the template gate bits into the worn record path and apply _row_gate with the saved clock. Not implemented in this iteration (blast radius across hero_card consumers and tests needs its own stage).",
+  "controls": [
+    "The single-caller census is complete (CALLER COUNT 1).",
+    "The retained matches are at the fixture's night clock where gated and ungated rules agree, so the binding rests on the static caller, not on a fit."
+  ],
+  "limits": [
+    "Whether the manager applies the predicate to ALL records or a filtered subset inside FUN_14007fb0 is not read instruction by instruction; the single caller plus the manager's role is the basis.",
+    "The port fix and its pinned tests are not done.",
+    "The phase value the native uses at hour 20 must match the port's clock mapping when the fix is written."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2868}
+}
