@@ -1,0 +1,22 @@
+{
+  "title": "RE-C642 r1: per-item attribution of the port's L4 worn deltas on runs/re-2801-crafted-level4.sav - only two worn refs change the seven displayed stats: ref 6 gives con +2 and dexterity +1, ref 76 gives luck +2 (233, 155, 236, 702, 922 contribute nothing there). Since the native L4 sheet equals the base stats, the native applies NEITHER 6 NOR 76 at L4. This sharpens the pre-registered readout: v2-only-76 showing luck 9 makes 76 eligible alone (container poisoning for the full set), while v2 base means 76 itself is excluded at L4",
+  "date": "2026-12-21",
+  "iteration": "Iteration2940",
+  "cycle": "RE-C642 r1/G3",
+  "base_commit": "5cabba811a",
+  "prior": "evidence/rl5-c642-owner-gate-refused-20261221.json",
+  "method": "script: load_world -> parse_hero_core + load_hero_worn_mods on the crafted L4 save; effective_stats(core stats, single-item subset) minus base per worn ref",
+  "findings": {
+    "base": [8, 8, 20, 13, 9, 7, 11],
+    "ref_6_delta": [0, 2, 0, 1, 0, 0, 0],
+    "ref_76_delta": [0, 0, 0, 0, 0, 2, 0],
+    "others": "no change in the seven displayed stats",
+    "native_L4": "base - so neither 6 nor 76 is applied natively"
+  },
+  "next": "when ownership is available: v2-only-76 native readout - luck 9 = 76 eligible alone; base = 76 excluded at L4",
+  "limits": [
+    "Attribution is the port's model, not a native per-item readout.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2940}
+}

@@ -20,3 +20,9 @@ Accounting note: `begin` for 2939 came AFTER the native launch, the refused inpu
 
 Native discriminator leg LAUNCHED but input REFUSED by the owner-session gate: runs/opencode-control/owner.json records session 01a28f84-f674-74fc-9c10-387bf89ec7d6 while this session is 01a29631-a674-713f-b973-51fb33ade9af - game_window run returned 'refused: owner session ... expected ...'. No input was delivered. The disposable run (pid 16764, hwnd 5703060) was closed with WM_CLOSE and the process is gone; the initial reset reported baseline_hashes_match true. The native readout cannot be obtained until the operator transfers ownership. Limits: no sheet readout; the gate was not bypassed; no port change. evidence/rl5-c642-owner-gate-refused-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2940, "iteration_id": "Iteration2940", "cycle_id": "RE-C642", "started_utc": "2026-12-21T17:09:50.227298+00:00"} -->
+
+<!-- re-report {"iteration": 2940, "iteration_id": "Iteration2940", "cycle_id": "RE-C642", "outcome": "partial", "body_sha256": "7454e4296b22ce864b61c2057517af69076b7d4d9b06f8a7a62f452fdb3046c8"} -->
+Per-item attribution of the port's L4 worn deltas (crafted L4 save): only ref 6 (con +2, dex +1) and ref 76 (luck +2) change the seven displayed stats; 233, 155, 236, 702, 922 contribute nothing there. Since the native L4 sheet equals base, the native applies NEITHER 6 NOR 76 at L4. This sharpens the pre-registered readout: v2-only-76 native luck 9 = 76 eligible alone (container poisoning for the full set); v2 base = 76 itself excluded at L4. Limits: attribution is the port's model, not a native per-item readout; no port change. evidence/rl5-c642-per-item-attribution-20261221.json.
+<!-- /re-report -->
