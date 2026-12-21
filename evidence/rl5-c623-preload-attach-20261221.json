@@ -1,0 +1,22 @@
+{
+  "title": "Pre-load attach executed: the observer was attached before the load and reached READY, the pump watch bound after the first entry hit, but the in-game reload was not delivered inside the window (the in-game picker's rows could not be identified in time) - no PUMPWRITE, so the writer is still unidentified",
+  "date": "2026-12-21",
+  "iteration": "Iteration2829",
+  "cycle": "RE-C623 r1",
+  "base_commit": "a3c2d69e82",
+  "prior": "evidence/rl5-c622-writer-watch-drag-inconclusive-20261221.json",
+  "reproduction": [
+    "observer attached before the load with PUMP_WATCH_FIELD=72 (runs/re-2829/capture.py, 90 s window)",
+    "L4 loaded from the main-menu picker during the attach; sheet opened (held I)",
+    "in-game menu: Esc twice, then Загрузить (512,216) - frames runs/re-2829/menu2.png, load-picker.png",
+    "hit log: runs/re-2829/observer/hits.jsonl (1 READY, 1 PUMPWATCH_BOUND, 0 PUMPWRITE)"
+  ],
+  "behavior": {
+    "fact": "Attaching before the load worked (READY with the actor list, unlike the post-load attaches) and the pump watch bound at the first entry hit after the sheet opened. The reload that would re-populate the watched list was not delivered: the in-game load picker showed only three populated rows whose preview clocks did not identify base slot1, and the observer's 90-second window ended first. No PUMPWRITE line exists, so the writer stays unidentified; this is a delivery failure of the timing route, not a completed negative. A next attempt can use the in-game Выход route to the main menu (whose picker rows are identified by preview clock) if it stays in-process, or click each in-game row and read its preview clock first.",
+    "confidence": "High for the attach/READY/PAUMPWATCH_BOUND facts and for the absence of PUMPWRITE. The in-game picker's row-to-slot mapping is unknown."
+  },
+  "limits": "No writer. The r1 plan's timing route is not yet completed or failed - the reload was simply not delivered in the window. No port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2829
+  }
+}
