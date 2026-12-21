@@ -1,0 +1,21 @@
+{
+  "title": "RE-C639 r2 filter chain located: FUN_1401792c's main caller FUN_140549a0 (body [[140549a0, 14054ee0]], 7 call sites) iterates a table at param_1+0x4cc4 (count +0x4cc8, entries stride 0x18: id, base, per-level, value...), resolves each with FUN_1404f980(this, ..., &local_18, ..., &local_1c) and appends to the modifier list ONLY when iVar6 == 0 (accepted). So the accept/reject gate is FUN_1404f980's return - the IDSPEC resolver - not the appender",
+  "date": "2026-12-21",
+  "iteration": "Iteration2917",
+  "cycle": "RE-C639 r2/G3",
+  "base_commit": "d487f2aa27",
+  "prior": "evidence/rl5-c639-count-writers-20261221.json",
+  "method": "CallersOf.java 0x1401792c (runs/re-2917-callers-1792c.log: FUN_140549a0 x7, FUN_1404f980 x3, FUN_14055c58 x2, FUN_14057cf0 x1, self x1) and CreateAndDump.java 0x140549a0 (runs/re-2917-ghidra-549a0.log lines 140-185)",
+  "findings": {
+    "callers": {"FUN_140549a0": 7, "FUN_1404f980": 3, "FUN_14055c58": 2, "FUN_14057cf0": 1},
+    "table": "param_1 + 0x4cc4 (entries stride 0x18), count param_1 + 0x4cc8",
+    "resolver": "FUN_1404f980 -> iVar6 (0 = accept)",
+    "append": "FUN_1401792c(this_00, &local_18) only when iVar6 == 0"
+  },
+  "next": "find the FUN_1404f980 arm that compares a requirement/level against the hero and returns non-zero",
+  "limits": [
+    "FUN_1404f980 is a large multi-arm IDSPEC resolver - the specific arm is not yet isolated.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2917}
+}

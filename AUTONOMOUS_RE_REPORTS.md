@@ -55,3 +55,9 @@ Source object identified: in FUN_14050dd0(this, param_1, ...) the CONTAINER is p
 <!-- re-report {"iteration": 2916, "iteration_id": "Iteration2916", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "9e6561e0387cde6af7c3b49bcdc7efdfbcf5e74c56173d19cbc0f3c63330b583"} -->
 Writers of source+0x14f4: 22 references, stores in 7 functions (FUN_14018848 x2, FUN_1404f980, FUN_1401d8bc, FUN_14018f7c, FUN_1401798c, FUN_1401792c, FUN_1401757c). FUN_1401792c (body [1401792c, 14017988]) is a plain bounded appender - increments when count < 0x32 and count < capacity (+0x14f8), copies five dwords at stride 0x14 into +0x110c - with NO requirement/level comparison, so the filter is in ITS CALLER. Next: CallersOf FUN_1401792c. Limits: no comparison bound yet. No port change. evidence/rl5-c639-count-writers-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2917, "iteration_id": "Iteration2917", "cycle_id": "RE-C639", "started_utc": "2026-12-21T16:00:11.085634+00:00"} -->
+
+<!-- re-report {"iteration": 2917, "iteration_id": "Iteration2917", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "ffa9541b92bf890191ac5deba5137234317f6e0e03f2ae5a8beb0a0f0d67e166"} -->
+Filter chain located: FUN_1401792c's main caller FUN_140549a0 (body [140549a0, 14054ee0], 7 sites) iterates a table at param_1+0x4cc4 (count +0x4cc8, stride 0x18), resolves each entry with FUN_1404f980 and appends to the modifier list ONLY when its return is 0. So the accept/reject gate is FUN_1404f980 (the IDSPEC resolver), not the appender. Next: the FUN_1404f980 arm comparing requirement/level against the hero. Limits: the specific arm is not isolated. No port change. evidence/rl5-c639-filter-chain-20261221.json.
+<!-- /re-report -->
