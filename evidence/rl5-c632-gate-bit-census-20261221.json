@@ -1,0 +1,14 @@
+{
+  "title": "RE-C632 first census step: among all admitted magic entries, ZERO specials carry a clock-gate bit (0x02/0x04/0x08) in their flags, so no hero_spell cast can append a clock-gated status row through the BUFF arm (record flags = special flags | 0x400); the worn-row side needs the raw worn record access next",
+  "date": "2026-12-21",
+  "iteration": "Iteration2864",
+  "cycle": "RE-C632 r1",
+  "base_commit": "9b0aa784e5",
+  "prior": "evidence/rl5-c631-named-stage-test-20261221.json",
+  "reproduction": [
+    "python inline: load_magic_entries over every entry, counting specials whose flags & 0x0E; hero_card on tests/fixtures/skirmish/rl5-viewer-slot1.sav (card keys checked: worn present, worn_mods not exposed)"
+  ],
+  "finding": "Magic-special flags with 0x02/0x04/0x08 = 0 across all admitted entries. The port's model test test_clock_gated_status_rows already pins the gate semantics (0x02 phase 1.0, 0x04 phase 0.0, 0x08 hour window). The worn-row census is not yet done: hero_card exposes 'worn' but not the raw modifier rows with flag words.",
+  "limits": ["Worn rows' flag words were not censused (raw record API not located in this step).", "No product-level clock-stage assertion written."],
+  "state_integrity": {"recorded_at_iteration": 2864}
+}
