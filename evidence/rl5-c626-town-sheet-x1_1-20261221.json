@@ -1,0 +1,36 @@
+{
+  "title": "RE-C626 town sheet read on crafted-dword7 (the read C625 never took): the sheet displays AP 32/36 and weight 48.2/44 in town - capacity 44.0, the x1.1 value, so the combat-context reading of the branch is REFUTED; the port's no-flag 40.0/36/28 does not match this native town sheet, and the level correlation survives without an identified input",
+  "date": "2026-12-21",
+  "iteration": "Iteration2843",
+  "cycle": "RE-C626 r1/G3",
+  "base_commit": "c4822b4373",
+  "prior": "evidence/rl5-c625-fast-flag-no-flip-20261221.json",
+  "preregistration": "runs/re-2843/preregistration.json",
+  "reproduction": [
+    "python runs/re-2843/load_and_sample.py runs/re-2782/crafted-dword7.sav (one load, slot10 route, held-I at ~42 s, frame runs/re-2843/sheet-crafted-dword7.png, read-only actor sampling; work-tree reset verified baseline_hashes_match true)"
+  ],
+  "behavior": {
+    "fact": "The captured town sheet (no combat started) shows: Уровень 20, Жизнь 63/63, Энергия 47/47, Очки действия 32/36, Вес 48.2/44, Класс брони 12. The capacity row is 44 = the x1.1 capacity (40.0 x 1.1); the AP row is current 32 / max 36 with term 4 = trunc((482-440)/10).",
+    "rival_table_result": {
+      "R_context": "REFUTED (predicted capacity 40.0, AP current 28; observed 44.0, 32)",
+      "R_gate": "REFUTED (same predictions; settings gate is 0 so the branch could apply, but it applies in town)",
+      "R_skill6": "REFUTED (would be 60.0+ capacity and AP 36)",
+      "R_level": "SURVIVES on this read (level 20 -> x1.1), but the retained level-4 sheet shows no x1.1, and a level fit is forbidden without an identified input",
+      "R_sheet_static": "SURVIVES here (44.0/32), contradicted by the retained level-4 sheet display if that display context is comparable",
+      "R_save": "SURVIVES: the crafted saves differ from their fixture by one sheet stat dword only, and the level-4 control is a different save, so a saved source is not excluded"
+    },
+    "supersedes": "evidence/rl5-c625-fast-flag-no-flip-20261221.json concluded the x1.1 branch is combat-context display state from actor-field sampling alone; the direct town sheet read shows x1.1 without combat, so that conclusion is withdrawn. What stands from C625: the actor's +0xf8 bit never flips, so the branch object is not the sampled actor; +0x1504 is the spendable pool.",
+    "port_state": "Port card on this save: capacity 40.0, AP max 36, pool 28. The native town sheet shows 44.0 and 32. The port is therefore wrong on this save in town, but the input that decides the branch is still unidentified, so no formula change is applied (plan rule: never fit by level, never per-save constants)."
+  },
+  "controls": [
+    "LIFE 63/63 and ENERGY 47/47 in the frame equal the port's values - the sheet is the same hero.",
+    "The observed AP max 36 equals the port's action_points_max - the max formula is right; only the capacity input differs.",
+    "The term arithmetic closes on the displayed numbers: 36 - trunc((482-440)/10) = 32."
+  ],
+  "limits": [
+    "One town read on one crafted save; dword8/9 not read in town.",
+    "The level-4 comparison uses a retained frame from a different save.",
+    "The input to the x1.1 branch is unidentified; level remains a correlation only."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2843}
+}

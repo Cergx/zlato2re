@@ -1,5 +1,5 @@
 {
-  "title": "RE-C625 fast native sampling (728 samples, ~0.1 s) around one SPACE press on crafted-dword7: actor+0xf8 bit 0x2000 never flips (no branch input on the world-table actor), the AP current moves 38 -> 32 exactly at the press, and the AP max 36 is absent from the actor window 0x14c0..0x1560 - so the capacity x1.1 input belongs to the sheet object and is combat-context display state, while the port's out-of-combat surfaces match the no-flag rule",
+  "title": "RE-C625 fast native sampling (728 samples, ~0.1 s) around one SPACE press on crafted-dword7: actor+0xf8 bit 0x2000 never flips (no branch input on the world-table actor), the AP current moves 38 -> 32 exactly at the press, and the AP max 36 is absent from the actor window 0x14c0..0x1560",
   "date": "2026-12-21",
   "iteration": "Iteration2841",
   "cycle": "RE-C625 r1/G3",
@@ -11,7 +11,7 @@
   "behavior": {
     "fact": "728 samples between t=31.9 s and t=105.0 s. actor+0xf8 = 2001919289 with bit 0x2000 = 0 in EVERY sample (zero flips at 0.1 s resolution). +0x1504 changed once: 38 -> 32 at t=45.38 s, the SPACE press moment. +0x1500 = 50 -> 47 (ENERGY max, confirming the 2840 class correction). Window scan 0x14c0..0x1560: value 36 never present; value 32 present only at +0x1504 after the press.",
     "static_join": "FUN_1400c0ac reads [ebp+0xf8] & 0x2000 on ITS object; the sampled world-table actor never carries the bit, yet the post-press AP current equals the x1.1 value - so the capacity call's object is not the sampled actor (it is the sheet object the UI passes, whose +0x14 id is set to the hero's).",
-    "port_consequence": "The x1.1 branch is combat-context display state on the sheet object, not a save field. The port's sheet surfaces (owner-item view, Journey) are out of combat, where the native shows the no-flag capacity (Vertas 20.1, slot2 41.4 match exactly); replay/combat_sim.py does not consume action_points. So the port's no-flag rule is the right rule for its surfaces, and the x1.1 branch stays a named context boundary rather than a port fit."
+    "port_consequence": "WITHDRAWN by evidence/rl5-c626-town-sheet-x1_1-20261221.json - the town sheet on crafted-dword7 shows capacity 44.0 and AP 32/36 without combat, so the x1.1 branch is NOT combat-context display state and the port's no-flag rule does not match that native town sheet. What stands: the sampled actor's flag never flips, and +0x1504 is the spendable AP pool."
   },
   "controls": [
     "LIFE 63 equals the port's life_max - the sampled object is the hero.",
@@ -23,5 +23,7 @@
     "The AP max field location is unknown (not in 0x14c0..0x1560); max/term separation still rests on the sheet reads.",
     "One save, one session; a debit-moving AP action (cast) was not attempted."
   ],
-  "state_integrity": {"recorded_at_iteration": 2841}
+  "state_integrity": {
+    "recorded_at_iteration": 2841
+  }
 }
