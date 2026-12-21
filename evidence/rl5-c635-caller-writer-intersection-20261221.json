@@ -1,0 +1,20 @@
+{
+  "title": "RE-C635 r1 caller-writer intersection: of the 42 caller FUNCTIONS of the modifier manager FUN_14007fb0 (51 call sites) and the 35 triple-field container writers, the intersection is EMPTY - the appender is not among the manager's callers, so the sheet anchor must come from the container's owner, not the manager's caller set",
+  "date": "2026-12-21",
+  "iteration": "Iteration2877",
+  "cycle": "RE-C635 r1/G3",
+  "base_commit": "9964deba43",
+  "prior": "reviews/review-RE-C634-r2.md",
+  "method": "offline set intersection: CALLER lines parsed from runs/re-2876-callers.log (function= field), writer set recomputed from the 2874/2875 displacement census logs",
+  "counts": {"call_sites": 51, "caller_functions": 42, "triple_field_writers": 35, "intersection": 0},
+  "corrections": [
+    "The 2876 report said '51 callers'; that is 51 call SITES - there are 42 distinct caller functions."
+  ],
+  "implication": "The manager only reads its container and none of its callers writes it; the population site belongs to another owner (the object that supplies the container to the manager), so the sheet anchor must be derived from that owner, not from CallersOf FUN_14007fb0.",
+  "limits": [
+    "An empty intersection is a negative over the caller set only; it does not name the appender.",
+    "The 30 -> 20 record-count drop remains unexplained.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2877}
+}
