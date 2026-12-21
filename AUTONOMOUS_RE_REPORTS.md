@@ -40,3 +40,24 @@
 - test_save_corpus 25 OK, saved_gate OK, test_hero_card 17 OK.
 - evidence/rl5-c616-class11-group-gate-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2789, "iteration_id": "Iteration2789", "cycle_id": "RE-C616", "started_utc": "2026-12-21T02:52:01.462820+00:00"} -->
+
+<!-- re-report {"iteration": 2789, "iteration_id": "Iteration2789", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "708b487079cf5e4b1a11b56d10033c0a8e95b8a1a236ed58784b1c5055f01423"} -->
+## Iteration2789 (RE-C616 r1/G3): static binding attempt bounded
+
+- Anchored from the BT_HERO chunk magic (Server VA 0x1408ffac, two code xrefs):
+  FUN_14031b64 is the save writer (writes every chunk; BT_HERO via FUN_1401e690 +
+  FUN_1401e340 on the hero actor), FUN_1403210c a slot loader (record
+  deserializer FUN_140588c8).
+- The worn owner container +0x109c is serialized whole by FUN_1401e690. The
+  writer's call graph contains no requirement check (5 and 2 calls), so the
+  dword-8 file split is the in-memory split at save time - consistent with the
+  port's load-time relocation. An inlined check is not excluded.
+- Not identified: the wear-check routine itself. A seven-offset template
+  signature census found 15+ sharing functions (copy/display helpers); neither
+  path calls them. Client.dll was not searched in this bounded pass.
+- Per the plan's stop rule the trigger-time binding is recorded as a boundary
+  for this cycle. No product change, no tests run (nothing changed).
+- evidence/rl5-c616-bt-hero-paths-static-20261221.json.
+<!-- /re-report -->

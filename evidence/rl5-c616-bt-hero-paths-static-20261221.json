@@ -1,0 +1,24 @@
+{
+  "title": "BT_HERO native paths located: save writer FUN_14031b64 (serializes the current owner containers, no requirement check in its call graph) and loader FUN_1403210c; the wear-check routine itself was not identified in one bounded static pass",
+  "date": "2026-12-21",
+  "iteration": "Iteration2789",
+  "cycle": "RE-C616 r1/G3",
+  "base_commit": "1ca5079a6e",
+  "prior": "evidence/rl5-c616-class11-group-gate-20261221.json",
+  "reproduction": [
+    "analyzeHeadless.bat runs/pctdec-20261214/disposable-srv_p3-project srv_p3 -process Server.dll -readOnly -noanalysis -scriptPath tools/ghidra -postScript FindDispRefs.java 0x4cb8 (control: single FILD in FUN_14009768)",
+    "… FindDispRefs.java 0x34/0x38/0x3c/0x40/0x44/0x48/0x4c",
+    "… XrefDump.java 0x1408ffac (BT_HERO magic)",
+    "… CreateAndDump.java 0x14031b64 / 0x1403210c / 0x1401e340 / 0x1401e690 / 0x140588c8",
+    "logs: runs/re-2789/q-*.log; no tests run (no product code changed)"
+  ],
+  "behavior": {
+    "fact": "The BT_HERO chunk magic is at Server VA 0x1408ffac with exactly two code xrefs: FUN_14031b64 (at 0x14031dba) and FUN_1403210c (at 0x140324cc). FUN_14031b64 is the save writer: it creates Saves, writes BT_SCRN/BT_INFO/BT_VARS/BT_TRIBE/BT_DIARY/BT_HSTRY, then BT_HERO by calling FUN_1401e690 and FUN_1401e340 on the hero actor taken from this+0x2564, and finally the slot file path. FUN_1401e690 serializes the worn owner container (+0x109c pushed as a whole container). FUN_1403210c is a slot loader that parses the chunks and calls FUN_140588c8 to deserialize 0x58-byte records into a person container. A seven-offset template signature census (all of 0x34/0x38/0x3c/0x40/0x44/0x48/0x4c on one base) found 15+ functions sharing it (copy/display/record helpers); neither the save writer's call graph (FUN_1401e690: 5 calls, FUN_1401e340: 2 calls) nor the loader calls any of them. No requirement check was found in the writer's decompiled call graph.",
+    "confidence": "High for the xrefs, the writer/loader roles and the container serialization (code-read). Medium for the consequence: because the writer serialises the current owner containers, the dword-8 file split should equal the in-memory split at save time, which is consistent with the port's load-time relocation; an inlined check inside the writer is not excluded. The check routine is not identified."
+  },
+  "limits": "One bounded static pass on srv_p3 only; Client.dll was not searched for the check. The class/stat table was not recovered, so the two-exemplar class model is not superseded by code. Per the plan's stop rule the trigger-time binding is recorded as a boundary for this cycle; no UI membership hunt was repeated and no live-memory escalation was attempted.",
+  "state_integrity": {
+    "recorded_at_iteration": 2789
+  },
+  "port_only": true
+}
