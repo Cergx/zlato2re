@@ -1,3 +1,54 @@
+# 2026-12-21 - RE-C622 closed partial at the hard maximum; RE-C623 attaches the writer watch before the load
+
+G3, baseline 2818. [r2 review](../reviews/review-RE-C622-r2.md) ·
+[Closure](../reviews/archive/RE-C622/closure.json) · [r2 final
+plan](../reviews/archive/RE-C622/task-plan-r2.md) · [r2 reports](../reviews/archive/RE-C622/iteration-reports-r2.md).
+Ten completed starts (2819-2828); no failed, interrupted or
+unfinished iteration; the hard maximum is reached, nothing
+surrendered or transferred.
+
+r1 (2819-2824) anchored the sheet object at FUN_14007fb0
+entry on disposable base slot1 (C621 layout and base values
+verified), refuted its own `+0x2c = level` reading at L4
+(operands 21/20/~0.9f at L4/L19 vs 20/57/1.0f at L20 -
+clock/phase state), and reproduced the inferred per-record
+thresholds directly in the record-list population (count
+30 at L20 vs 20 at L4/L19, gated rows exactly absent or
+present; ref 6's and ref 76's rows at L19, ref 297's
+absent). The L19 join found 13 worn-explained, 4 ambiguous
+and 1 template row the port filters (15:50), nothing
+uniquely from the backpack. r2 (2825-2828) built the
+writer-watch mode, fixed its bind condition after a
+mask-watch control failure (2826), armed it correctly on
+the +0x48 count (DR7 0xD00014 verified in the retained
+2827 log) and captured no write in the sheet-display
+window - the population happens at load, before the sheet
+is shown; a drag mutation attempt (2828) equipped nothing
+and is inconclusive, not a negative. No writer captured,
+no mechanism bound, no port change in either revision: the
+rule shipped at 2800 (word + level//4) matches every
+level-20 point and stays contradicted below; the per-record
+requirement stays an unbound inference and the native
+structure stays unidentified. Recorded qualifications: the
+L20 raw hit log was overwritten at 2822 (values in the 2821
+record); 2827 is a window-scoped negative (armed watch, no
+firing write), not the plan's firing-control negative for
+load-time population.
+
+Remaining for RE-C623 (baseline/review baseline 2828,
+N=4 shortened for the named risk - 30 starts already spent
+on this leg across C619-C622): attach before the load on
+the L20/L4 loads with bind-before-population proven and a
+firing PUMPWRITE control required; one conditional
+verified-equip mutation only if the bind proves too late;
+classify any captured writer, replay against every retained
+point, correct only a bound mechanism with saved-view
+consumer acceptance at both sizes. Close rule: a failed
+timing/control route closes C623 PARTIAL and ends this leg
+as a boundary - no further slice without a genuinely new
+evidence type named by the closing review. Trigger time
+stays a named boundary. G3 remains PARTIAL.
+
 # 2026-12-21 - RE-C621 closed partial at eight starts; RE-C622 captures the sheet object at runtime
 
 G3, baseline 2810. [r2 review](../reviews/review-RE-C621-r2.md) ·
