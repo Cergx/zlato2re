@@ -1,3 +1,52 @@
+# 2026-12-21 - RE-C633 closed partial at three starts; the accessory template census finds gate-bit patterns only inside the flags&63 subtype encoding, so no counted worn row can be clock-gated, the 2868 fix statement is withdrawn, no port change, successor RE-C634/G3 takes the level-4 worn-effect divergence
+
+G4, baseline 2866. [Review](../reviews/review-RE-C633.md) ·
+[Closure](../reviews/archive/RE-C633/closure.json) · [r1 final
+plan](../reviews/archive/RE-C633/task-plan-r1.md) · [reports](../reviews/archive/RE-C633/iteration-reports.md).
+Three starts (2867-2868 partial, 2869 completed); no
+failed, interrupted or unfinished iteration; the rest of the
+ceiling (seven starts) is surrendered with the cycle,
+not transferred.
+
+Census (2867, partial): over all 153 header 15/17 accessory
+templates (149 rows), 9 templates carry 25 rows with
+gate-bit patterns 0x02/0x04; the admitted fixture wears
+template 76 (effects 15/44, pattern 0x04), but at its night
+clock (hour 20) gated and ungated readings agree. Predicate
+bind (2868, partial): FUN_1400dec0 has exactly one caller,
+FUN_14007fb0 the modifier manager, so the predicate runs
+for status records; the 'fix justified' conclusion drawn
+from the template rows there is withdrawn by 2869:
+template flags share the low six bits between the measured
+activation subtype (only subtype 1 applies) and the clock
+bits, so every gate-bearing row (76: flags 68 = subtype 4)
+is already dropped by hero_card._template_rows and no
+counted worn row can be clock-gated. Reviewer corroboration
+from the retained immunity_sum native sheet: base light 41
+counts ring 233's subtype-1 effect-44 row only, and 51
+after swapping 76 for ref 14 - 76's row is unapplied at the
+night clock where a gate reading would count it. No port
+change. G4 remains PARTIAL (connected progression and
+ending open).
+
+Remaining for RE-C634/G3 (baseline/review baseline 2869,
+N=4): the level-4 worn-effect divergence - the port rule
+correct at level-20 points but contradicted below level 20
+(native level-4 sheet excludes worn effect 8/ref 6, effect
+11/ref 76 and both failing backpack records). Rejoin the
+retained L1/L4/L10/L15/L18/L19/L20 points, bind the worn-row
+entry into the manager predicate statically, one native
+discriminant at a named level/clock point only if static
+legs leave rivals undiscriminated (standing authorization
+derived afresh; no inherited offline-only limit), then a
+conditional consumer fix with acceptance at named level
+points. Carried boundaries stand: product-level
+clock-gated rows PARKED after C633 rival (b), the 0x20
+branch PARKED per C630, the Training cross-record stage
+unobservable per C629, trigger_11 PARKED per C628, the
+capacity branch PARKED per C627 (not mixed into the
+divergence). G2 and G3 remain PARTIAL; project_complete false.
+
 # 2026-12-21 - RE-C632 closed partial at three starts; the magic gate-bit census is complete at zero and worn flags are not save-visible, so product-level clock-gated rows park with the model gate still pinned, no port change, the accessory template flag channel stays uncensused as successor RE-C633/G4
 
 G4, baseline 2863. [Review](../reviews/review-RE-C632.md) ·

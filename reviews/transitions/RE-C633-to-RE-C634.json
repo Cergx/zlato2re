@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C633-to-RE-C634",
+  "closed_cycle": "RE-C633",
+  "next_cycle": "RE-C634",
+  "review_path": "reviews/review-RE-C633.md",
+  "review_sha256": "716d705c0a32489b70fed540465e2c4e6bf16808c1d2f725173721835ed8eaf9",
+  "next_plan_sha256": "ad8808d35da74f371ae617606c06ccf27d87ba5449da4de70e89960fc5e0dce3",
+  "global_plan_sha256": "7ed54da682832413d1df3950b45f49ac9434a798cb2aac24d35dd3eecefa1057",
+  "user_actions_sha256": "c7af61b84e4873b9f2670e891356e1439378d3caee01b1f51e458f54e4f0da1d",
+  "reports_sha256": "ab8692665bbd7df4bd5235715497f1926b87c9d02f87a2593b54e76c8744b9a8",
+  "closure_path": "reviews/archive/RE-C633/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C633/task-plan-r1.md",
+      "sha256": "3b076d4ce92db7d4647247af53fd4eb4070bbd3b860504b89edce8e039a58b4a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C633/iteration-reports.md",
+      "sha256": "2d76f0fec504037b079314740125631e0c08a9d1a60e1b20fd6fa08611e54976"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C633/closure.json",
+      "sha256": "9235a98d1c9645af8b407d9837b0349239820f01f2ba25dfbb2ab64176b78ceb"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2867-2869 as executed and recorded within their stated scopes, with the 2869 correction accepted as the cycle's decisive result. Decide close_partial: RE-C633 closes PARTIAL at revision 1 (3 unique starts: 2867 partial census, 2868 partial predicate bind, 2869 completed refutation; no failed, interrupted or unfinished starts; the rest of the ceiling - seven starts - is surrendered with the cycle, not transferred). The plan's PARTIAL close branch fires on pre-registered rival (b): gate-bit patterns (0x02/0x04/0x08) occur only in subtype positions of the template flag word (all 153 header 15/17 accessory templates censused, 149 rows; 9 templates, 25 rows carry a gate-bit pattern), and a subtype-1 row - the only rows the native sheet applies and the only rows hero_card._template_rows keeps - has flags&63 == 1 and therefore cannot carry any gate bit. No qualifying producer -> consumer pair exists, no counted-inside/zeroed-outside acceptance was manufactured, and no port change landed or is implicated. The 2868 'fix justified' statement is WITHDRAWN by 2869 and the withdrawal is accepted. Product-level clock-gated worn rows park; the FUN_1400dec0 gate model stays pinned by test_clock_gated_status_rows. G4 stays PARTIAL for its other open scope; successor RE-C634/G3 takes the level-4 worn-effect divergence. No user action required.",
+  "recommended_state_alignment": "- Iteration: 2869 (unchanged header; it already equals the new review baseline 2869 that verify-transition requires).\n- Current NEXT: RE-C633 closed PARTIAL at three starts (2867-2869); RE-C634 r1/G3 active (baseline 2869, review baseline 2869, N=4, first possible start 2870; review due after 2873 or earlier on acceptance/boundary): the level-4 worn-effect divergence - rejoin the seven retained level points (L1/L4/L10/L15/L18/L19/L20) against pre-registered rival application rules, bind the worn-row entry into the modifier-manager predicate statically (appender/population step), one native discriminant at a named level/clock point only if static legs leave rivals undiscriminated (standing authorization derived afresh), then a conditional consumer fix with acceptance at named level points; capacity branch not mixed in. Keep the C633 closure facts in the iteration history lines for 2867-2869; do not rewrite them. Carried boundaries unchanged: product-level clock-gated worn rows PARKED per C633 rival (b), 0x20 branch PARKED per C630, Training cross-record stage unobservable per C629, tick tail parked after C631, trigger_11 PARKED per C628, capacity PARKED per C627. G3 and G4 remain PARTIAL.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C633-to-RE-C634.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C633-to-RE-C634.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C633.md",
+    "reviews/archive/RE-C633/closure.json",
+    "reviews/archive/RE-C633/task-plan-r1.md",
+    "reviews/archive/RE-C633/iteration-reports.md",
+    "reviews/transitions/RE-C633-to-RE-C634.json",
+    "evidence/rl5-c633-gated-worn-candidate-20261221.json",
+    "evidence/rl5-c633-predicate-inside-manager-20261221.json",
+    "evidence/rl5-c633-subtype-gate-overlap-refutation-20261221.json",
+    "tests/fixtures/immunity_sum.json"
+  ],
+  "required_report_content": "RE-C633, старты 2867–2869, закрыт частично (PARTIAL). Цель: проверить все шаблоны колец и браслетов — нет ли там записей, действующих только днём, только ночью или в определённые часы, которые порт неправильно учитывает у надетой вещи. Итог: такие биты в шаблонах нашлись (9 шаблонов, 25 записей), но все они лежат в тех же младших битах флага, где закодирован тип активации записи, а применяются только записи одного типа — поэтому ни одна применяемая запись не может зависеть от часа, а порт и так отбрасывает остальные. Нативная сверка старых листов подтверждает: запись браслета 76 не применяется ни днём, ни ночью. Вывод 2868 о нужном исправлении отозван, порт не менялся. Часовые записи остаются только моделью для статусных записей заклинаний, как и прежде. Следующий цикл берёт давнее расхождение листа героя на низком уровне.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C634: (1) product-level clock-gated worn rows parked per C633 rival (b) - reopening only on a native discriminant contradicting immunity_sum, a subtype-1 gate-bearing row, or a genuinely new producer with a real consumer; (2) the level-4 worn-effect divergence is unbound (successor RE-C634/G3) - gate level dependence unmeasured, native structure unidentified, appender/population step unlocated since C622; (3) the 0x20 re-apply branch parks per C630; (4) the Training cross-record tick stage stays unobservable per C629; (5) trigger_11 pedestrian edge PARKED per C628; (6) capacity x1.1 branch PARKED per C627 and not mixed into RE-C634.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2869, AUTONOMOUS_RE_LOOP.md head, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C633 r1, AUTONOMOUS_RE_REPORTS.md (2867-2869), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json, reviews/review-RE-C632.md, the C632 closure/transition as format precedent, and all three C633 evidence records; ran python tools/re_workflow.py status (RE-C633 r1, review pending at the N=3 budget after 2867-2869, no reporting pending). Independently checked the decisive claims statically: hero_card._template_rows ((flags & 63) == 1 filter with native bracelet_swap/subtype239 measurements cited in-file) and effect_totals (worn rows enter combined as flags 0x40; only status records pass _row_gate), effect_rows._row_gate (0x02 phase 1.0, 0x04 phase 0.0, 0x08 packed hour window - FUN_1400dec0), and tests/fixtures/immunity_sum.json (retained native L20 sheet points: base light 41 = 5+11+25 with ring 233 counted and bracelet 76's subtype-4 row not counted; 51 after swapping 76 for ref 14 - corroborates the subtype reading at the night clock where a gate reading would count 76). Archives verified byte-identical (cmp) before the REPORTS reset; hashes recomputed after all owner edits; receipt written last. No tests, game or builds run by the reviewer; the parent runs checks after the owners finish."
+}

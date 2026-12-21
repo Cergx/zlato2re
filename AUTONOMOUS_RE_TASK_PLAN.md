@@ -1,240 +1,239 @@
-<!-- re-plan {"cycle_id":"RE-C633","revision":1,"status":"active","type":"product integration: the full .itm template flag census and its consumer join (whether any header 15/17 accessory template row carries a clock-gate bit 0x02/0x04/0x08 in FUN_1400dec0 - 0x02 day-only phase 1.0, 0x04 night-only phase 0.0, 0x08 hour window in packed field3 - in a position that reaches a consumer, classified against the observed subtype encoding flags&63; census plus consumer-join classification first, counted-inside/zeroed-outside at named clock stages only on a qualifying candidate, no direct seeding as acceptance)","global_milestone":"G4","baseline_iteration":2866,"review_baseline":2866,"N":3,"latest_review":"reviews/review-RE-C632.md","cycle_hard_max":10,"next_iteration":2867,"review_by_iteration":2870,"review_by_exclusive":true,"review_due_after_iteration":2869,"authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
-# RE-C633 r1/G4 - The full .itm template flag census and its consumer join: every header 15/17 template row classified by subtype and gate bits, then counted-inside/zeroed-outside only on a qualifying candidate
+<!-- re-plan {"cycle_id":"RE-C634","revision":1,"status":"active","type":"product integration: the level-4 worn-effect divergence - the port sheet effect rule is correct at the measured level-20 points but contradicted below level 20 (native level-4 sheet excludes worn effect 8/ref 6, effect 11/ref 76 and both failing backpack records, 2801-2803; no current candidate explains the low-level points) - retained-points rejoin across L1/L4/L10/L15/L18/L19/L20, static bind of the worn-row entry into the modifier-manager predicate (operands +0x2c/+0x30/+0x3c bound in C621/C622, appender unbound), one native discriminant at a named level/clock point only if the static legs leave rivals undiscriminated, conditional consumer fix at the implicated site only on a shown divergence over the same produced rows, acceptance at named level points in the real sheet consumer; capacity branch not mixed in","global_milestone":"G3","baseline_iteration":2869,"review_baseline":2869,"N":4,"latest_review":"reviews/review-RE-C633.md","cycle_hard_max":10,"next_iteration":2870} -->
+# RE-C634 r1/G3 - The level-4 worn-effect divergence: bind the worn-row application rule across the retained level points, then fix the consumer only on a shown divergence
 
-[Review C632](reviews/review-RE-C632.md) · [C632 closure](reviews/archive/RE-C632/closure.json) · [C632 r1 final plan](reviews/archive/RE-C632/task-plan-r1.md) · [C632 reports](reviews/archive/RE-C632/iteration-reports.md) · [Review C631](reviews/review-RE-C631.md) · [Item stats](replay/item_stats.py) · [Hero card](replay/hero_card.py) · [Effect rows](replay/effect_rows.py) · [Item stats tests](tests/test_item_stats.py)
+[Review C633](reviews/review-RE-C633.md) · [C633 closure](reviews/archive/RE-C633/closure.json) · [C633 r1 final plan](reviews/archive/RE-C633/task-plan-r1.md) · [C633 reports](reviews/archive/RE-C633/iteration-reports.md) · [Review C632](reviews/review-RE-C632.md) · [Item stats](replay/item_stats.py) · [Hero card](replay/hero_card.py) · [Effect rows](replay/effect_rows.py) · [Hero card tests](tests/test_hero_card.py)
 
-**Predecessor RE-C632 closed PARTIAL at three starts
-(2864-2866, all partial; cycle baseline 2863, seven
-ceiling starts surrendered).** The magic-side clock-gate
-census is complete at zero: no admitted special carries
-0x02/0x04/0x08, so no `hero_spell` cast appends a
-clock-gated status row through the BUFF arm (flags |
-0x400). The save carries worn modifier rows only as
-(effect, amount) pairs, so worn gate bits are not
-save-visible, and Training demo-cast records trace to the
-same zero cast producers; product-level clock-gated rows
-park on the plan's boundary branch, the model gate still
-pinned by `test_clock_gated_status_rows`. No port change
-landed and none is implicated. The one lead left open,
-explicitly unexcluded: the port models accessory template
-flags from the .itm tail (`_accessory_template_mods`,
-2866) - uncensused. The C632 review additionally verified
-the consumer join: `hero_card._template_rows` strips
-flags (returns (effect, amount) pairs, subtype-1 filter
-from the native bracelet_swap/subtype239 observations)
-and worn sums in `effect_totals` are ungated; only status
-records pass `_row_gate` with the forwarded clock. The
-0x20 re-apply branch stays model-pinned and PARKED at
-product level per C630; the Training cross-record stage
-stays unobservable per C629; the tick tail stays parked
-after C631. The trigger_11 pedestrian edge stays PARKED
-per C628; the capacity branch stays PARKED per C627; the
-level-4 worn-effect divergence stays the C619/C623
-boundary. G2, G3 and G4 remain PARTIAL.
+**Predecessor RE-C633 closed PARTIAL at three starts
+(2867-2869; cycle baseline 2866, seven ceiling starts
+surrendered).** The full accessory template census is
+complete: 9 of 153 header 15/17 templates carry 25 rows
+with clock-gate-bit patterns, but the patterns lie inside
+flags&63, the activation subtype encoding - only
+subtype-1 rows apply on the native sheet (measured) and a
+subtype-1 row cannot carry any gate bit, so no counted
+worn row can be clock-gated; template 76's rows are
+already dropped by the port's subtype filter, and the
+retained immunity_sum native sheet corroborates (76's
+subtype-4 effect-44 row unapplied at the night clock where
+a gate reading would count it). The 2868 'fix justified'
+statement was withdrawn by 2869; FUN_1400dec0's single
+caller inside the modifier manager stands for runtime
+status records, already modelled. Product-level
+clock-gated worn rows park on the plan's rival (b); no
+port change landed and none is implicated. The 0x20
+re-apply branch stays model-pinned and PARKED at product
+level per C630; the Training cross-record stage stays
+unobservable per C629; the tick tail stays parked after
+C631. The trigger_11 pedestrian edge stays PARKED per
+C628; the capacity branch stays PARKED per C627. G3 and G4
+remain PARTIAL.
 
 ## Outcome
 
-Every header 15/17 accessory template row in items.pak,
-read through the `load_item_stats` pipeline per uid, is
-classified by effect, amount, flags, subtype
-(flags & 63) and gate bits (flags & 0x0E, with the packed
-window fields for any 0x08 row), with the known-row
-controls pinned before trusting the table (236.itm
-(24,40,65,0)/(27,3,65,0) - subtype 1, no gate bits; ring
-233 flags 129 - subtype 1; bracelet 76 flags 68 -
-subtype 4 with bit pattern 0x04, native-observed unapplied
-in bracelet_swap). The consumer join is bound in the same
-census: the only modeled consumer of `template_mods` is
-`hero_card._template_rows` (flag-stripping, subtype-1
-filter), feeding ungated worn sums; status records are
-the only clock-gated consumer arithmetic. Then either a
-qualifying candidate - a produced template row that both
-applies on the native sheet reading (subtype position
-cleared by the census classification) and carries a gate
-bit in a position the subtype encoding does not already
-claim - is driven through its real consumer counted
-inside its window and zeroed outside it at named clock
-stages (inside, outside, and the window boundary minutes
-for an hour-window row) with totals equal to the
-hand-computed gate; or the classification closes the lead
-on a named boundary and this cycle closes PARTIAL with
-clock-gated worn rows parked. Note the arithmetic the
-census must respect: gate bits 0x02/0x04/0x08 all lie
-inside flags&63, so a subtype-1 row (flags&63 == 1, the
-only rows the native sheet applies per bracelet_swap/
-subtype239) cannot carry any gate bit at all; a row with
-flags&63 in {2,4,8...} carries the bit pattern but its
-native reading is "not applied", and whether such a row
-could instead be a clock-gated row that applies only in
-its window is exactly the rival the classification must
-state, not assume. Direct seeding of a gated row is not
-consumer acceptance. No formula fits, no widened gates,
-no invented templates. N=3 is shortened from the workflow
-default 6 for the concrete bounded shape: one census
-start, one classification/consumer-join start (acceptance
-only on a qualifying candidate), one conditional
-defect-fix start; unused starts are surrendered on early
-review.
+The worn-row application rule is bound across the seven
+retained native level points (L1 2803, L4 2801, L10 2804,
+L15 2806, L18 2807, L19 2808, L20 base/multi-fail 2799-2800)
+and the port consumer reproduces it at named level
+points. The divergence to close: at level 20 the native
+sheet includes gate-passing records (2800 narrowed
+inclusion to gate-passing records; worn 6 applied at
+L18/L19/L20 brackets, 76 applied from L19), but at level 4
+the native sheet (8, 8, 20, 13, 9, 7, 11) excludes worn
+effect 8 on ref 6, worn effect 11 on ref 76 (header 15;
+con words 13 and 3), and both failing backpack records
+297/381 even though they pass the level-4 gate arithmetic
+(2801) - word+level//4 contradicted (7+1 <= 10 yet
+excluded), a level-independent word+5 fits the three
+backpack points but not ref 76. The sheet-effect gate's
+level dependence is unmeasured and its native structure
+unidentified (C619/C623 boundary). The plan first rejoins
+every retained point offline - per record: worn/backpack,
+template word, requirement stat and displayed value, level,
+save clock (phase operands +0x2c/+0x30 are clock state per
+C622, not level), applied or not - against pre-registered
+rival rules (level-scaled word, per-record word threshold,
+clock/phase operand reading, worn-vs-backpack split), each
+refuted or carried per point, no formula fit beyond what
+the retained points can refute. Then the static leg binds
+how worn rows enter the modifier-manager predicate
+(FUN_1400dec0's sole caller FUN_14007fb0, 2868): which
+record list, which operands (+0x2c/+0x30/+0x3c bound in
+C621; container bound, appender unbound in C622), and
+whether the low-level exclusion is a predicate operand
+effect or a list-population effect (C622: record count
+30 -> 20 between L20 and L4 with exactly the gated rows
+missing - population, appender unlocated). Only if the
+offline legs leave two rivals undiscriminated does one
+native discriminant run: a disposable-work sheet read at
+one named level/clock point that separates them, under
+standing authorization derived afresh from AGENTS.md and
+the live STATE mode (no inherited offline-only limit from
+C633, no inherited launch cap). Then, only on a shown
+divergence over the same produced rows, fix the implicated
+consumer site (the sheet-effect gate in `hero_card` /
+`input_play` saved-view totals) pinned by a
+failing-then-passing consumer test at named level points
+(the retained L4 exclusion point and the L20 inclusion
+control); if the port already reproduces the bound rule,
+the acceptance is the pin and no product change lands.
+Direct seeding of records is not consumer acceptance. No
+invented saves beyond the retained crafted set's method,
+no widened gates, no constant fits against unrefuted
+rivals. The capacity x1.1 branch is a separate object and
+is not mixed into this divergence. N=4 is shortened from
+the workflow default 6 for the concrete risk that this
+rule already resisted C619-C623: one retained-points
+rejoin start, one static consumer-bind start, one native
+discriminant start only if needed, one conditional
+defect-fix/acceptance start; unused starts are surrendered
+on early review.
 
-- **Template census first (offline, one start, 2867).**
-  Enumerate every uid present as `items\data\*.itm` in
-  items.pak; run `load_item_stats` per uid (record load
-  failures/shapes where `template_mods` is `None` -
-  non-15/17 headers and rejected tail shapes are named
-  census limits, counted, not silently skipped). For
-  every template row record (uid, header, effect, amount,
-  flags, subtype = flags&63, gate bits = flags&0x0E) and,
-  for any row with 0x08, the packed start/end-hour
-  encoding. Positive controls pinned before trusting any
-  zero: the known rows above reproduced exactly, and the
-  model pin reproduced (`test_clock_gated_status_rows`:
-  day row counted only at phase 1.0, night row only at
-  0.0, window row counted 10:00-12:00 with pinned boundary
-  minutes, ungated row identical under every clock).
-  Consumer leg bound in the same start: every modeled
-  consumer of `template_mods` (today only
-  `hero_card._template_rows` via `effect_totals`/
-  `effective_stats`), whether any path forwards template
-  flags into `_row_gate`/`modifier_value`, and which
-  consumers forward `saved_effect_clock` (saved-view worn
-  totals, Training `active_totals`/`combined_totals`)
-  versus never (loaded sheet's empty status records).
-  Pre-register the rivals before classifying: (a) a
-  qualifying gate-bearing applied template row reaches a
-  clock-forwarding consumer; (b) gate-bit patterns occur
-  only in subtype positions (flags&63 a power of two
-  > 1) and never on an applied row - the subtype reading
-  stands, template flags are not clock gates at product
-  level (named boundary, including any 76-like row);
-  (c) zero gate bits (flags&0x0E == 0) across all template
-  rows - the 2866 lead closes negative. Do not census
-  `effect_battery` (no product caller) or non-accessory
-  templates (no modeled flag channel) as producer sets;
-  they stay parked.
-- **Classification and consumer acceptance (2868, only on
-  a qualifying candidate).** Classify each gate-bit row
-  against rivals (a)-(c) using the census table and the
-  native-observed subtype evidence already in the port
-  (bracelet_swap, subtype239). Only if a row qualifies
-  under (a): drive the produced row through its real
-  consumer with the save clock set inside and outside its
-  window (and at the boundary minutes for an hour-window
-  row: window start inclusive, end-minute edge per the
-  model pin) and assert the totals equal the hand-computed
-  gate per produced row (full amount inside, zero
-  contribution outside), with an ungated produced row as
-  the every-clock control. Hand computation is the basis;
-  a direct `effect_totals` call over the same produced
-  rows is the cross-check, not the acceptance. No window
-  sizes apply unless the acceptance consumer is a Tk
-  surface, in which case both established sizes apply to
-  that surface only. If classification lands on (b) or
-  (c), 2868 records the classification and the named
-  boundary - no acceptance is manufactured.
-- **Defect fix only on shown divergence (2869,
-  conditional).** If a qualifying candidate's consumer
-  totals diverge from the hand gate over the same produced
-  rows (e.g. the flag-stripping join in
-  `hero_card._template_rows` drops a proven gate bit), fix
-  that implicated site only (the template-row join in
-  `hero_card`, or clock forwarding in
-  `input_play`/`skirmish_ui`), pinned by a
-  failing-then-passing consumer test. This requires the
-  candidate's gate reading to be established by the census
-  classification first; a subtype-position bit alone does
-  not justify widening the applied set. No other site
-  changes; no gate widening, no constant fits. If the
-  consumer already matches the gate, no product change
-  lands, the acceptance is the pin, and 2869 is surrendered
-  unused via early review.
+- **Retained-points rejoin first (offline, one start, 2870).**
+  Tabulate every record at the seven retained level points
+  from the retained evidence/fixtures (2800-2808, immunity_sum
+  for the L20 accessory rows): group (worn/backpack),
+  reference, template requirement word and stat, displayed
+  stat value, hero level, save clock hour/phase, effect ids
+  and amounts, applied-or-not on the native sheet, and the
+  port's current prediction per record. Positive controls
+  pinned before trusting the table: the L20 multi-fail point
+  (2800, port matches), the base slot1 sheet, and the
+  dword 7/8/9 group-gate triple (relocation is a separate
+  gate - do not conflate effect application with group
+  relocation). Pre-register the rivals before scoring:
+  (a) a single per-record word-vs-displayed rule with a
+  level term separates worn from backpack application at
+  every retained point; (b) worn rows apply by a different
+  rule than backpack rows (e.g. worn application is a
+  manager-list population effect, C622's 30 -> 20 count);
+  (c) the exclusion operand is clock/phase state, not level
+  (the +0x2c/+0x30 reading from C622), so the apparent level
+  dependence is the crafted saves' clocks; (d) no candidate
+  separates all points - the rule stays a named boundary
+  with the discriminating measurement recorded. Score every
+  rival against every point; a rival surviving all points
+  is the bound rule candidate, not a fit.
+- **Static consumer bind (2871).** In FUN_14007fb0 and its
+  record producers, bind how worn rows (template-derived,
+  C633 subtype-1 pairs) enter the aggregated list and which
+  operands the predicate compares them against at low
+  level: the appender/population step C622 left unlocated
+  (count 30 at L20 vs 20 at L4, gated rows missing), the
+  +0x2c/+0x30/+0x3c operand writers, and whether worn
+  template rows and backpack rows pass the same list.
+  Reuse the C621/C622 bindings (sheet-object ctx, container
+  +0x44/+0x48/+0x4c, stride 0x14) - do not re-derive them.
+  If the bind separates the surviving rivals, record the
+  separation; if not, name the one native point that would
+  (level, clock, record set, expected sheet values per
+  rival) and take it in the next start.
+- **Native discriminant only if needed (2872, conditional).**
+  One disposable-work native sheet read at the named point
+  from the static leg, under standing authorization derived
+  afresh from AGENTS.md and the live STATE mode at begin.
+  Pre-register per-rival expected sheet values before the
+  load; retain the frame/save evidence; reset the disposable
+  tree and verify baseline hashes after. If no native point
+  is needed, this start is surrendered unused via the
+  fix/acceptance start - do not spend it inventing a
+  session. If a needed discriminant is not feasible under
+  standing authorization, record the exact blocker and
+  finish on the boundary (the plan's PARTIAL branch).
+- **Defect fix only on shown divergence (2873, conditional).**
+  If the bound rule shows the port consumer mispredicting
+  any retained (or newly measured) point over the same
+  produced rows, fix that implicated site only (the
+  sheet-effect gate / worn application in `hero_card`, or
+  its saved-view consumer in `input_play`), pinned by a
+  failing-then-passing consumer test asserting the native
+  sheet values at the L4 exclusion point and the L20
+  inclusion control, with the base slot1 sheet unchanged.
+  Hand computation from the bound rule is the basis; the
+  port output is the cross-check. If the port already
+  matches the bound rule at every point, no product change
+  lands, the acceptance pin is the result, and 2873 is the
+  acceptance start. No formula fits, no gate widening, no
+  other site changes; the capacity branch is untouched.
 
 ## Work
 
-1. At `begin`, re-read STATE mode, STOP, owner and
-   workflow status. This cycle is offline PORT_ONLY (no
-   game session planned or allowed by this plan); if the
-   subtype-vs-gate reading of a specific candidate row
-   can only be discriminated natively (a worn accessory
-   sheet read at named day/night clock stages), record
-   that row and the discriminant and finish on the
-   classification boundary - the native measurement needs
-   a separately reviewed plan revision under standing
-   authorization derived afresh from AGENTS.md and the
-   live STATE mode. The zero counts here are this plan's
-   scope, not a project limit.
-2. Template census plus consumer-join bind (2867);
-   classification and acceptance drive only on a
-   qualifying candidate (2868); conditional defect fix in
-   the same outcome when a divergence shows (2869). If
-   the census proves no candidate, do not spend the
-   remaining starts inventing one - early review on the
-   boundary.
+1. At `begin`, re-read STATE mode, STOP, owner and workflow
+   status. Runtime scope derives afresh from AGENTS.md and
+   the live STATE mode: the offline legs (2870-2871) run
+   PORT_ONLY; the conditional native discriminant (2872)
+   runs only in `runtime/disposable/work` under standing
+   authorization if the static leg names a point it cannot
+   separate. C633's offline-only scope and any session
+   launch counts are local to that cycle, not project
+   policy.
+2. Retained-points rejoin (2870); static consumer bind
+   (2871); native discriminant only if the rivals survive
+   undiscriminated (2872); conditional defect fix with
+   consumer acceptance in the same outcome (2873). If the
+   rejoin plus bind already bound the rule and expose the
+   divergence, do not spend 2872 on a session the evidence
+   does not need.
 3. Early review on acceptance or boundary; in any case
-   after the third start above 2866 (2869). At that review
+   after the fourth start above 2869 (2873). At that review
    this cycle closes honestly. Unused starts surrendered.
 
 ## Verification and limits
 
-`python tests/test_item_stats.py` (template_mods rows and
-the known-row controls), `python tests/test_effect_rows.py`
-(the model gate pin), `python tests/test_hero_card.py`
-(the template join and worn totals), plus
-`python tools/validate_evidence.py` and workflow status
-for the census evidence.
-
-All comparisons are deterministic offline PORT_ONLY
-sharing the ported native-derived gate model; no native
-draw, turn or frame is claimed. Limits carried stand:
-`template_mods` is populated only for headers 15/17 in
-the exact tail shape (rejected shapes counted as a named
-limit); non-accessory templates have no modeled flag
-channel; the loaded sheet's status records are empty by
-the native fresh-load rule (a named limit, not a gated-row
-consumer); the 0x20 branch stays parked per C630, and the
-Training cross-record tick stage stays unobservable per
-C629. If a gated witness can enter only by direct model
-seeding that bypasses every producer, that is the boundary
-to name, not a fixture to quietly substitute for consumer
-acceptance. G4 remains PARTIAL after this cycle in every
-outcome (connected progression and ending stay open); G2
-remains PARTIAL with the trigger_11 edge parked; G3
-remains PARTIAL with the capacity branch parked.
-RL_24/P55/Diary (C8) and the retaliation route stay
-parked. Withdraw root and children before updates. No
-authoritative or legacy writes, no push, no game
-data/PNGs/saves in commits. Protect unrelated changes.
+`python tests/test_hero_card.py` (sheet points, worn/backpack
+application, template join), `python tests/test_save_corpus.py`
+(the crafted-fixture sheet/gate pins),
+`python tests/test_item_stats.py` (template rows and words),
+`python tests/test_effect_rows.py` (the model gate pin, for
+the status-record path only), plus
+`python tools/validate_evidence.py` and workflow status for
+the rejoin evidence. Offline legs are deterministic PORT_ONLY
+sharing the retained native sheet points; any native
+discriminant leg claims only its named point. Limits carried
+stand: relocation trigger-time stays a named boundary (C617
+stop rule - effect application is not relocation timing);
+exemplar-based class model (classes 9/15/17 and header 8
+beyond 918 unmeasured); dexterity/attention failing records
+remain sheet-vacuous; the capacity branch stays PARKED per
+C627 and is not this divergence; product-level clock-gated
+rows stay PARKED per C633 rival (b). G3 remains PARTIAL after
+this cycle in every outcome; G4 remains PARTIAL (connected
+progression and ending open); G2 remains PARTIAL with the
+trigger_11 edge parked. RL_24/P55/Diary (C8) and the
+retaliation route stay parked. Withdraw root and children
+before updates. No authoritative or legacy writes, no push,
+no game data/PNGs/saves in commits. Protect unrelated changes.
 
 ## Accounting
 
-Cycle baseline **2866** (RE-C632 closed PARTIAL at three
-starts, seven ceiling starts surrendered). Review
-baseline **2866** (factual STATE high-water covered by
-the C632 r1 review). N = **3**, shortened from the
-workflow default 6 for the concrete shape above (one
-census start, one classification/acceptance start, one
-conditional defect-fix start). First possible start
-**2867**; review due when the third start above 2866 is
-consumed (2869) or earlier on acceptance/boundary.
+Cycle baseline **2869** (RE-C633 closed PARTIAL at three
+starts, seven ceiling starts surrendered). Review baseline
+**2869** (factual STATE high-water covered by the C633 r1
+review). N = **4**, shortened from the workflow default 6
+for the concrete risk above (one rejoin start, one static
+bind start, one conditional native discriminant start, one
+conditional fix/acceptance start). First possible start
+**2870**; review due when the fourth start above 2869 is
+consumed (2873) or earlier on acceptance/boundary.
 
 ## Close rule
 
 At the r1 review this cycle closes honestly: COMPLETED
-only if a produced clock-gated template row is observed
-counted-inside/zeroed-outside its window in a real consumer
-at named clock stages (inside, outside, and boundary minutes
-for an hour window) with totals equal to the hand-computed
-gate (product change only if a shown divergence required it).
-PARTIAL if the census/classification shows no qualifying
-producer -> consumer pair (gate-bit patterns only in
-subtype positions, or zero gate bits across all template
-rows), if the only route to a gated witness is direct
-seeding bypassing every producer, or if a candidate row's
-subtype-vs-gate reading can only be discriminated by a
-native stage this plan does not include (named row and
-discriminant recorded). No retreat-search reruns beyond
-the census criteria, no native session planned in this
-plan, no formula fits, no invented templates, no gate
-widening.
+only if the worn-row application rule at the divergent
+low-level points is bound and the port consumer reproduces
+the hand rule at named level points (the L4 exclusion point
+and the L20 inclusion control, base sheet unchanged), with
+a product fix at the implicated site only if a shown
+divergence over the same produced rows required it.
+PARTIAL if the retained points and static legs bound no
+candidate (rival (d): level dependence stays a named
+boundary with the discriminating measurement recorded), if
+the only route to a witness is direct seeding bypassing
+every producer, or if a needed native discriminant is not
+feasible under standing authorization and no static leg
+separates the rivals. No retreat-search reruns beyond the
+named points, no invented records, no formula fits against
+unrefuted rivals, no gate widening, capacity branch not
+mixed in.
 
 Count failed and interrupted starts against the hard
 maximum. Repair local problems and pivot within scope.
