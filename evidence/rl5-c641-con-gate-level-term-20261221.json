@@ -1,0 +1,24 @@
+{
+  "title": "RE-C641 r1: the port-only con-gate term 'word + level // 4' is not decision-relevant on the retained L20 fixtures and, where it can matter, points the wrong way. In rl5-viewer-slot1.sav and ilon-turn-slot1.sav (level 20, sheet con 11, displayed con 15) clothing refs 297 (word 7) and 381 (word 8) pass the gate at every level 1..20 with margins 8 and 7 - level//4 never exceeds 5. The term can only flip a verdict when the margin is below level//4, i.e. at low levels, and there it makes the requirement HARDER (drops more), opposite to the observed L4 divergence (the port keeps records the game drops). So the port-only term is unlikely to be the L4 defect; a low-level save is needed to hand-compute L4",
+  "date": "2026-12-21",
+  "iteration": "Iteration2929",
+  "cycle": "RE-C641 r1/G3",
+  "base_commit": "c78dca5208",
+  "prior": "evidence/rl5-c641-saved-worn-rows-dump-20261221.json",
+  "method": "script: load_world -> parse_hero_core + load_hero_worn_mods -> for each worn clothing ref: _clothing_requirement word, _displayed_con, verdict dict for levels (1,4,10,15,18,19,20); read of replay/hero_card.py:164-190 (_gated_worn_mods docstring and the '<' comparison)",
+  "findings": {
+    "fixture_level": 20,
+    "sheet_con": 11,
+    "displayed_con": 15,
+    "margins": {"297": 8, "381": 7},
+    "max_level_term": 5,
+    "verdicts": "all True at every tested level",
+    "direction_at_low_level": "the term raises the requirement -> the port would drop MORE, not fewer"
+  },
+  "next": "obtain or construct a low-level (L4) save and hand-compute the same gate there; if the con gate is not it, move to the group requirement (_group_requirement) path",
+  "limits": [
+    "Only L20 fixtures available; the L4 hand computation is not done.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2929}
+}
