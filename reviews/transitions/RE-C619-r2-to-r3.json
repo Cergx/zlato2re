@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C619-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C619",
+  "next_cycle": "RE-C619",
+  "decision": "revise_approach",
+  "review_budget": 4,
+  "review_baseline": 2804,
+  "preserved_iterations": [2799, 2800, 2801, 2802, 2803, 2804],
+  "review_path": "reviews/review-RE-C619-r2.md",
+  "review_sha256": "fd394bb469714a9a93e661f0a264297fdf9e935f40269f338babfd5b627cc11f",
+  "disposition_path": "reviews/archive/RE-C619/revision-r2-to-r3.json",
+  "disposition_sha256": "4caf8a4b5f7ab2ab86f5cd3d94ea0b98cec799cb48e5fd20147bb4df3d45a835",
+  "next_plan_sha256": "48fdc68caf5fbe79844549ebfb7d85532ad31f9cd9e8875e06d03ee7728a17fb",
+  "global_plan_sha256": "66f68fa448be4105520bfa9b38c50f06167a524e8ca1abcdb0ae0c7738f0499d",
+  "user_actions_sha256": "710a16c797c390b3e96e46a17b4e51a87fe57f2a3ba9e4f1c98477e3f8711572",
+  "reports_sha256": "52259b4379b63321b68bdd5ea386f65418fd4a248936887bc8c136ef2896c7df",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C619/task-plan-r2.md",
+      "sha256": "8fc5b6ee0482493ce97ed988320c7c2c59b34eda4338dba201058151ea2153ce"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C619/iteration-reports-r2.md",
+      "sha256": "27e9f49693444064613a5d77b4b7b16e61c693f10d3390d0a6104a4c15c3b3e1"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C619/revision-r2-to-r3.json",
+      "sha256": "4caf8a4b5f7ab2ab86f5cd3d94ea0b98cec799cb48e5fd20147bb4df3d45a835"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2802-2804 as executed; r2 outcome NOT met; revise_approach to RE-C619 r3 (N=4, review baseline 2804, starts 2799-2804 preserved). 2802 binding narrowed the bag gate to word+5/displayed>=12; 2803 level-4 load matched that tuple and refuted need-level//4; 2804 level-10 load split worn refs 6/76 and excluded bag 297 at displayed con 12 where both surviving candidates predict inclusion - every sole gate is refuted and a per-record level requirement is indicated (brackets req(6) [5,10], req(76)/req(297) [11,20]), with no parsed field exposing it. Current port rule matches all level-20 points, fails level-4/10 points, stays interim (no candidate fits all points). r3: offline raw-record field hunt, one pre-registered load at a hunt-chosen level, correction only to a bound mechanism with consumer acceptance; stop rule closes the leg as a boundary and the cycle PARTIAL. G3 PARTIAL.",
+  "recommended_state_alignment": "- Iteration: 2804 (unchanged header; it already equals the new review baseline 2804 that verify-revision requires).\n- Current NEXT: RE-C619 r3/G3 active (baseline 2798 preserved, review baseline 2804, N=4, starts 2799-2804 preserved, first possible start 2805; review due after 2808 or earlier on acceptance or the stop-rule blocker). r2 ACCEPTED as executed but outcome NOT met per reviews/review-RE-C619-r2.md: 2802 binding narrowed the bag gate to word+5 vs displayed>=12 and refuted every con-word worn gate; 2803 level-4 load matched the surviving tuple and refuted need-level//4; 2804 level-10 load split worn 6 (applied) from 76 and bag 297 (excluded at displayed 12, applied at level 20) - every sole gate refuted, per-record level requirement indicated (brackets [5,10]/[11,20]) but no parsed field exposes it. Port unchanged, matches level-20 points only. r3 first: offline raw-record field hunt for refs 6/76/297/265/381, then one pre-registered load at a hunt-chosen level. G3 remains PARTIAL. C8 stays parked."
+}

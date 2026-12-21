@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C619",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "global_milestone": "G3",
+  "baseline_iteration": 2798,
+  "review_baseline": 2804,
+  "review_budget": 4,
+  "next_iteration": 2805,
+  "review_by_iteration": 2809,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2808,
+  "preserved_iterations": [2799, 2800, 2801, 2802, 2803, 2804],
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2799": "completed",
+    "2800": "completed",
+    "2801": "completed",
+    "2802": "completed",
+    "2803": "completed",
+    "2804": "completed"
+  },
+  "iteration_range": [2799, 2804],
+  "cycle_started_iteration_ids": [2799, 2800, 2801, 2802, 2803, 2804],
+  "final_interval_iteration_ids": [2802, 2803, 2804],
+  "canonical_reports": [
+    {
+      "iteration": 2799,
+      "iteration_id": "Iteration2799",
+      "cycle_id": "RE-C619",
+      "outcome": "completed",
+      "body_sha256": "46229c624938bb624c70351ed613494fc13e2f04eb3ec24ac6d7eadaf04aab51"
+    },
+    {
+      "iteration": 2800,
+      "iteration_id": "Iteration2800",
+      "cycle_id": "RE-C619",
+      "outcome": "completed",
+      "body_sha256": "7968fbab501d65b866007505b6f57f58bcc0a9f223e97f651ed7588948d0db7f"
+    },
+    {
+      "iteration": 2801,
+      "iteration_id": "Iteration2801",
+      "cycle_id": "RE-C619",
+      "outcome": "completed",
+      "body_sha256": "bf194db5b6afe56dcede616e193fcf58256e512abe0bf496189688c7a303273e"
+    },
+    {
+      "iteration": 2802,
+      "iteration_id": "Iteration2802",
+      "cycle_id": "RE-C619",
+      "outcome": "completed",
+      "body_sha256": "a5838ef7fc5e9255ca52e8b54310972419031b3eac88356637114d3b1dfee77d"
+    },
+    {
+      "iteration": 2803,
+      "iteration_id": "Iteration2803",
+      "cycle_id": "RE-C619",
+      "outcome": "completed",
+      "body_sha256": "5018cf432c5e006407d9e3875ef9f2d587918cb50c185ca2ba1ddabce94ef509"
+    },
+    {
+      "iteration": 2804,
+      "iteration_id": "Iteration2804",
+      "cycle_id": "RE-C619",
+      "outcome": "completed",
+      "body_sha256": "1a7f2aa2e10dd96895a219b25cd10e4c7212beea6945b1cf06f89e74682ac853"
+    }
+  ],
+  "review_path": "reviews/review-RE-C619-r2.md",
+  "review_sha256": "fd394bb469714a9a93e661f0a264297fdf9e935f40269f338babfd5b627cc11f",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2801,
+  "superseded_review_budget": 3,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C619/task-plan-r2.md",
+      "sha256": "8fc5b6ee0482493ce97ed988320c7c2c59b34eda4338dba201058151ea2153ce"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C619/iteration-reports-r2.md",
+      "sha256": "27e9f49693444064613a5d77b4b7b16e61c693f10d3390d0a6104a4c15c3b3e1"
+    }
+  },
+  "outcome": "r2 executed as planned but its outcome is not met. 2802 offline binding left bag candidates word+5/displayed>=12/need-level//4 and refuted every con-word gate on the worn side. 2803 level-4 load matched the word+5/displayed>=12 tuple exactly, refuting need-level//4 and the worn-applied readings. 2804 level-10 load split worn refs 6 (applied) and 76 (not) at one level and excluded bag 297 at displayed con 12 where both surviving bag candidates predict inclusion and where the record applied at level 20 - every sole gate is refuted. The fitting shape is a per-record level requirement (alone worn-side, conjoined with the con gate bag-side; brackets req(6) in [5,10], req(76)/req(297) in [11,20]), with no parsed item-stat field exposing it and a saved-vs-template source difference (ref 6 saved rows, ref 76 template rows) as an undiscriminated confound. Port unchanged since 2800: word+level//4 matches every level-20 point and fails the level-4 and level-10 points (verified offline on the 2804 and L1 saves); it stays interim because no candidate fits all points.",
+  "budget_reason": "Same cycle, same outcome, revised approach. Closing would rename the same unresolved gate edge to escape the interval and reset hard-max accounting; 4 starts remain and a concrete discriminating route exists that is not a level sweep: offline raw-record field hunt against the brackets (plus a clothing-template enumeration separating word+5 from displayed>=12 in the level-20 inclusion zone), then one pre-registered native load at a hunt-chosen level (bracket midpoint 15 on the 2804 base if no field), then correction only to a field-bound mechanism with consumer acceptance merged. r3 N=4 = all remaining starts under the hard maximum, for the concrete risk that no such field exists and the load may contradict every reading; review early on acceptance or the stop-rule blocker, and on that blocker the cycle closes PARTIAL at the r3 review instead of extending. Review baseline 2804 preserves all consumed starts; no reporter and no closure for a superseded revision."
+}

@@ -1,7 +1,7 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2801
+# Autonomous RE global plan - 2026-12-21 - Iteration 2804
 
-**RE-C619 r1 executed 2799-2801 but its outcome is not met, and the cycle stays open as r2: the census decided the passing-backpack leg from retained data and closed the non-constitution leg as unobservable, the multi-fail load narrowed backpack inclusion to gate-passing failing records at level 20, and the level-4 load then contradicted that very gate (word + level//4) and showed worn effects 8/11 not applying at level 4 - the level term was only ever measured at level 20, where level//4 = 5 is indistinguishable from a constant. The shipped rule matches every level-20 point and fails the only level-4 point; r2 binds the gate offline across all retained points and separates it with one-variable native loads.**
-[Review r1](reviews/review-RE-C619-r1.md) · [r1 final plan](reviews/archive/RE-C619/task-plan-r1.md) · [r1 reports](reviews/archive/RE-C619/iteration-reports-r1.md) · [Revision closure](reviews/archive/RE-C619/revision-r1-to-r2.json) · [C618 review](reviews/review-RE-C618-r1.md) · [C618 closure](reviews/archive/RE-C618/closure.json).
+**RE-C619 r2 executed 2802-2804 but its outcome is not met, and the cycle stays open as r3: the offline binding narrowed the bag gate to word+5 vs displayed>=12 and refuted every con-word gate on the worn side, the level-4 load matched the surviving tuple and refuted need-level//4, and the level-10 load split the worn refs (6 applied, 76 not) while excluding bag 297 at displayed con 12 where both surviving candidates predict inclusion - every sole gate is now refuted, and a per-record level requirement (brackets: ref 6 in [5,10], refs 76/297 in [11,20]) is the indicated shape, with no parsed field exposing it. The shipped rule matches every level-20 point and fails the level-4 and level-10 points; r3 hunts the field in raw record bytes first, then takes one pre-registered load at a hunt-chosen level.**
+[Review r2](reviews/review-RE-C619-r2.md) · [r2 final plan](reviews/archive/RE-C619/task-plan-r2.md) · [r2 reports](reviews/archive/RE-C619/iteration-reports-r2.md) · [Revision closure](reviews/archive/RE-C619/revision-r2-to-r3.json) · [Review r1](reviews/review-RE-C619-r1.md) · [C618 review](reviews/review-RE-C618-r1.md) · [C618 closure](reviews/archive/RE-C618/closure.json).
 2799's census over 24 saves: constitution failing 11
 (5 sheet-informative), passing 14 (4), dexterity failing
 3 (0), passing 2 (0), attention failing 2 (0), other 1525
@@ -31,42 +31,46 @@ and header 8 beyond 918 unmeasured).
 
 ## Current strategy
 
-**RE-C619 r2/G3 - [binding the sheet-effect gate's level dependence and low-level worn-row application, then correcting only the discriminated scope](AUTONOMOUS_RE_TASK_PLAN.md).**
-Cycle baseline 2798 (preserved), review baseline 2801,
-starts 2799-2801 preserved, N=3 (shorter bounded interval
-for this concrete risk: the level term was assumed from
-level-20-only measurements; offline binding across all
-retained points first, one-variable native loads only
-where live, correction merged with consumer acceptance;
-review early on acceptance or the stop rule), first
-possible start 2802, hard maximum 10 (3 consumed, 7 left).
+**RE-C619 r3/G3 - [binding the per-record level gate: offline raw-record field hunt, one discriminating load at a hunt-chosen level, then correcting only a bound mechanism](AUTONOMOUS_RE_TASK_PLAN.md).**
+Cycle baseline 2798 (preserved), review baseline 2804,
+starts 2799-2804 preserved, N=4 (all remaining starts under
+the hard maximum, for the concrete risk that no per-record
+level field exists in the parsed or raw record data and the
+load may contradict every reading; review early on
+acceptance or the stop rule, no extension past the hard
+maximum), first possible start 2805, hard maximum 10
+(6 consumed, 4 left).
 r1 decided: passing backpack wearables do not contribute
 (retained base sheet); non-constitution failing records
-are sheet-vacuous in all 24 saves (named boundary). r1
-refuted its own correction: at level 20 a failing backpack
-record contributes only when it passes the gate with its
-own con word (2800), but at level 4, displayed con 10,
-297 (word 7, gate 7+1) was excluded and worn effects 8/11
-on header-15 refs 6/76 did not apply (2801) - no candidate
-(word+level//4, word+5, fixed threshold, header-scoped
-variants) is yet validated across all points, and word+5
-does not explain ref 76 (word 3). r2: offline binding
-across 2796/2797/2800/2801/base/ac_con with denominators
-and per-candidate wrong predictions; pre-registered
-separating loads - displayed con 11 at level 4 (current
-gate includes 297, word+5 excludes), then only if live
-level 20 at displayed 10 or displayed 12 at level 4;
-correct `effect_source_mods` (and `_gated_worn_mods` only
-if implicated) to the discriminated scope with saved-view
+are sheet-vacuous in all 24 saves (named boundary). r2
+refuted every sole gate: word+level//4, word+5,
+displayed>=12, need-level//4 and any single level threshold
+each fail at least one native point - at level 10/displayed
+12 worn ref 6 applied while worn ref 76 and bag 297 did
+not, where all three applied at level 20. The fitting shape
+is a per-record level requirement (alone worn-side,
+conjoined with the con gate bag-side; brackets req(6) in
+[5,10], req(76)/req(297) in [11,20]), unexposed by any
+parsed item-stat field, with a saved-vs-template source
+difference as a named confound. r3: offline raw-record
+field hunt for refs 6/76/297/265/381 against the brackets
+plus a clothing-template enumeration separating word+5 from
+displayed>=12 in the level-20 inclusion zone; then one
+pre-registered native load at a hunt-chosen level (bracket
+midpoint 15 on the 2804 base if no field), covering
+per-record, source-based and field readings; correct the
+port only to a field-bound mechanism with saved-view
 consumer acceptance at both sizes, base level-20 sheets
-unchanged. Interim port rule stays, labelled contradicted
-at level 4 - worn-only is refuted by 2797 and word+5 is
-unmeasured. Stop rule: no candidate fitting a new point
-ends that leg with no port change - no debugger/memory
-escalation, no repeated static search (2790 stands), no
-renewed UI hunt (2786 stands), trigger time not re-opened.
-Runtime scope derives afresh from AGENTS.md and the live
-STATE mode at begin. C8 stays parked.
+unchanged - no per-reference constants. Interim port rule
+stays (word + level//4), labelled contradicted at low
+level: matches every level-20 point, no candidate fits all
+points. Stop rule: no field and a load contradicting every
+reading ends the leg with no port change and closes the
+cycle PARTIAL at the r3 review - no debugger/memory
+escalation, no wear-check static re-search (2790 stands),
+no renewed UI hunt (2786 stands), trigger time not
+re-opened. Runtime scope derives afresh from AGENTS.md and
+the live STATE mode at begin. C8 stays parked.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,
@@ -81,7 +85,10 @@ remain parked, not prerequisites for this consumer.
 | --- | --- | --- |
 | G1 Dialogue and effects | Bounded Kotar and Commander closes, re-entry and reward conservation in the port | General authored effects, owner and Journal continuity across play |
 | G2 Start, movement and interaction | Calculated Journey speaker selection, moving refusal, approach, Kotar dialogue and travel to the priest | Uninterrupted walk and earned state across choices, integrated fresh start, occupancy and native comparison |
-| G3 | Inventory, equipment and trade | Journey ownership/detail, bounded transactions, RL_5 read-only saved records, saved owner-item transfer between worn/backpack persisted through a validated reread, paired-side swap of a worn accessory pair through the saved view, saved worn effect rows and totals, the loaded hero sheet in the saved view with load-time-gated totals, gated-record exclusion observed on a crafted copy, exact modified-world sheet/priority acceptance, candidate wear directories, load-time relocation of gated worn records to the backpack in memory following the explicit template constitution requirement (native dword 7/8/9 triple decides both gates; group gate corrected), group packer applying the header-4 weapon's explicit dexterity requirement (702 relocated at displayed dexterity 2 while clothing stayed worn; class-bound explicit requirement, port gate extended and pinned to RAW groups), header-11 clothing gated by constitution (265 relocated at displayed constitution 3; port gate covers 11/12/14), header-13 clothing gated by constitution and header-3 by dexterity (330 relocated at displayed constitution 5, 713 at displayed dexterity 1; port gate covers 11/12/13/14 and 3/4), class-5 attention (742 returned at displayed attention 1) with worn header-10 ammo following a header-3 relocation only (919 event-bound follow; header-4 relocation leaves ammo worn, 2794) and worn header-8 companion 918 following a header-5 relocation event only (2795: 918 stays worn when 742 is pre-bagged, both kept at high attention; port carries both measured follows, no general companion rule) - port TOTAL worn losses equal native on every measured load, static route completed in both modules without identifying the wear-check routine, trigger-time membership bounded out of the native UI by the plan's stop rule (2796: sheet independent of worn group, timing closed as a named boundary), one shared sheet-effect input for every consumer (worn plus backpack records failing their group requirement; census and pre-registered probe discriminate it, executed saved-view acceptance intelligence 11, base sheets unchanged - PORT_ONLY inference from clothing 297, scope validation selected for RE-C619) | Relocation timing inside load (named boundary by the RE-C617 stop rule: sheet independent of worn group, UI route bounded out 2786, static route negative 2790), sheet effect-source gate at low level (passing-backpack leg decided by retained base sheet in 2799; dexterity/attention failing records sheet-vacuous = named boundary; level-20 multi-fail load narrowed inclusion to gate-passing records, but the level-4 load contradicted word+level//4 and worn header-15 effects 8/11 - gate level dependence unmeasured, native structure unidentified; binding selected in RE-C619 r2), exemplar-based class model (packer code not recovered; class 16 rests on the sentinel word plus the class-5 measurement), classes 9/15/17 and header 8 beyond 918, strength/wisdom/intellect classes never worn-observed, equip/use beyond the measured transfer/swap, a reachable paired-cell refusal, paired-cell semantics for the player and native reload comparison; worn set → active wear profile unproved |
+| G3 | Inventory, equipment and trade | Journey ownership/detail, bounded transactions, RL_5 read-only saved records, saved owner-item transfer between worn/backpack persisted through a validated reread, paired-side swap of a worn accessory pair through the saved view, saved worn effect rows and totals, the loaded hero sheet in the saved view with load-time-gated totals, gated-record exclusion observed on a crafted copy, exact modified-world sheet/priority acceptance, candidate wear directories, load-time relocation of gated worn records to the backpack in memory following the explicit template constitution requirement (native dword 7/8/9 triple decides both gates; group gate corrected), group packer applying the header-4 weapon's explicit dexterity requirement (702 relocated at displayed dexterity 2 while clothing stayed worn; class-bound explicit requirement, port gate extended and pinned to RAW groups), header-11 clothing gated by constitution (265 relocated at displayed constitution 3; port gate covers 11/12/14), header-13 clothing gated by constitution and header-3 by dexterity (330 relocated at displayed constitution 5, 713 at displayed dexterity 1; port gate covers 11/12/13/14 and 3/4), class-5 attention (742 returned at displayed attention 1) with worn header-10 ammo following a header-3 relocation only (919 event-bound follow; header-4 relocation leaves ammo worn, 2794) and worn header-8 companion 918 following a header-5 relocation event only (2795: 918 stays worn when 742 is pre-bagged, both kept at high attention; port carries both measured follows, no general companion rule) - port TOTAL worn losses equal native on every measured load, static route completed in both modules without identifying the wear-check routine, trigger-time membership bounded out of the native UI by the plan's stop rule (2796: sheet independent of worn group, timing closed as a named boundary), one shared sheet-effect input for every consumer (worn plus backpack records failing their group requirement; census and pre-registered probe discriminate it, executed saved-view acceptance intelligence 11, base sheets unchanged - PORT_ONLY inference from clothing 297, scope validation selected for RE-C619) | Relocation timing inside load (named boundary by the RE-C617 stop rule: sheet independent of worn group, UI route bounded out 2786, static route negative 2790), sheet effect-source gate at low level (passing-backpack leg decided by retained base sheet in 2799; dexterity/attention failing records sheet-vacuous = named boundary; level-20 multi-fail load narrowed inclusion to gate-passing records, but the level-4 load contradicted word+level//4 and worn header-15 effects 8/11 - gate level dependence unmeasured, native structure
+unidentified; r2 refuted every sole gate - level-10 split
+indicates a per-record level requirement, field unbound,
+hunt selected in RE-C619 r3), exemplar-based class model (packer code not recovered; class 16 rests on the sentinel word plus the class-5 measurement), classes 9/15/17 and header 8 beyond 918, strength/wisdom/intellect classes never worn-observed, equip/use beyond the measured transfer/swap, a reachable paired-cell refusal, paired-cell semantics for the player and native reload comparison; worn set → active wear profile unproved |
 | G4 Travel, combat, quests and ending | Finite travel and quest handoffs, stepped RL_5 Training handover, shot feedback through the NPC response, conditional busy label, known self-cast debit, forecast movement endpoint and net cost, single-order completion, matched busy/quiet continuation, structural Training rollback, live status-record reader join with observed expiry and two live records, single-call combined worn+status aggregation with hand-pinned multi-record aging, bounded calculations and separate native observations, save-clock combined aggregation | An older live record removed while a newer one repacks, product-level clock-gated rows, connected progression and ending; RL_24/P55/Diary and C593 retaliation route parked |
 | G5 Save and load | Finite PORT_ONLY checkpoints, held refusal/retry and fresh readers for specific states | General world, actor, owner, script, quest and date restoration without loss or duplicate effects |
 | G6 Presentation and fidelity | Resource-backed movement frames, resolved participant bodies and diagnostic markers; bounded UI and audio | Wear draw order, anchor and save changes in the final frame; participant ordering, occlusion and native comparison |
