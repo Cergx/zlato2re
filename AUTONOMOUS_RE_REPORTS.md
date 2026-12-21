@@ -53,3 +53,29 @@
 - evidence/rl5-c614-same-load-two-checks-20261221.json,
   tests/fixtures/dword8_same_load_wear.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2784, "iteration_id": "Iteration2784", "cycle_id": "RE-C614", "started_utc": "2026-12-21T01:59:40.025386+00:00"} -->
+
+<!-- re-report {"iteration": 2784, "iteration_id": "Iteration2784", "cycle_id": "RE-C614", "outcome": "completed", "body_sha256": "f2b9adc1ee4167fd62104b457dacce87bc58e854608beb2b37f3a71c104a83b0"} -->
+## Iteration2784 (RE-C614 r1/G3): dword-7 control and attention scope
+
+- Native session: loaded runs/re-2782/crafted-dword7.sav, captured the sheet,
+  menu-saved and read the written save as RAW groups; then loaded a dword-9 save
+  with sheet attention 0 and repeated the readout.
+- dword 7 sheet: con 11, dex 20, int 9, AC 12, LIFE 63, resists 12/12/11; the
+  retained con7 frame differs only in 7 corner pixels. Written save: both
+  297/381 in the backpack, 8/126 (ef704a71) - equal to the retained 5516
+  dword-7 capture.
+- With Iteration2783 this completes the triple for both readouts. Effects keep an
+  item iff displayed con >= tail[10] + level//4; groups keep it iff displayed con
+  >= template constitution requirement (297: 13, 381: 12). Both rules fit all
+  three loads exactly.
+- Attention probe: displayed attention 1 (below 297's attention requirement 10),
+  con 13 - nothing relocated (10/124, f1fd5577). The group check did not act on
+  attention in this measured case.
+- Fixture extended (dword7, attention_probe); the test pins dword-7 for both
+  checks and the attention boundary. test_save_corpus 25 OK.
+- Open: other requirement stats unmeasured; trigger time inside load still
+  unestablished.
+- evidence/rl5-c614-d7-and-attention-scope-20261221.json.
+<!-- /re-report -->

@@ -1,9 +1,34 @@
 {
-  "scope": "Same-load native observations in disposable GoldenLand (2026-12-21, Iteration2783): on ONE load each of the crafted sheet-dword saves, the character-sheet frame (effect aggregation) and a menu-save read back as ordered groups (group 1 backpack / group 2 worn, raw groups before any port relocation).",
+  "scope": "Same-load native observations in disposable GoldenLand (2026-12-21, Iteration2783 for dword 8/9, Iteration2784 for dword 7 and the attention probe): on ONE load each of the crafted sheet-dword saves, the character-sheet frame (effect aggregation) and a menu-save read back as ordered groups (group 1 backpack / group 2 worn, raw groups before any port relocation).",
   "input": {
     "dword8": {"file": "runs/re-2782/crafted-dword8.sav", "sha256": "227dad800810e4d7852c9554b212a718eba5b5b53070a96292487bbb7f75fe4a"},
     "dword9": {"file": "runs/re-2782/crafted-dword9.sav", "sha256": "1ab9f0e31d83fbc82f761554f106063fd8ce405add16a48e61547831cf5f22a2"},
-    "built_from": "tests/fixtures/skirmish/rl5-viewer-slot1.sav via replay.save_editor.NativeSave.set_sheet_dword(1, n)"
+    "built_from": "tests/fixtures/skirmish/rl5-viewer-slot1.sav via replay.save_editor.NativeSave.set_sheet_dword(1, n)",
+    "dword7": {"file": "runs/re-2782/crafted-dword7.sav"}
+  },
+  "dword7": {
+    "sheet": {
+      "displayed": {"strength": 8, "constitution": 11, "dexterity": 20, "attention": 14, "wisdom": 9, "intelligence": 9, "luck": 11},
+      "level": 20, "life_max": 63, "action_points": "32/36",
+      "armor_class": 12, "resists": {"crushing": 12, "piercing": 12, "chopping": 11},
+      "effect_rows_applied": {"297": false, "381": false},
+      "frame": "runs/re-2783/d7-sheetA.png",
+      "frame_sha256": "d50df1a1216229f6a2d27a873814b2887b7cfcfc16f429eb2de15d39765bfe48",
+      "frame_note": "differs from the retained ac_con_remeasure con7 frame (d61beaf6...) only in 7 pixels at x>=1020, y>=761 (bottom-right corner)"
+    },
+    "resave": {
+      "file": "runs/re-2783/resave-dword7.sav",
+      "sha256": "ef704a7102f72f65de2b2b7ad570a1f2a7dc8b75f01dcb46cd4ea20abd3d4b8c",
+      "written_slot": 9,
+      "worn_count": 8, "backpack_count": 126,
+      "candidate_groups": {"297": "backpack", "381": "backpack"}
+    }
+  },
+  "attention_probe": {
+    "input": {"file": "runs/re-2783/crafted-d9-attn0.sav", "sha256": "337ff7ad50b5ad044a3559aab0c8c4a701170ca48e47dc7d103807e4842c7df8", "crafted": "set_sheet_dword(1, 9) and set_sheet_dword(3, 0) on the same fixture"},
+    "sheet": {"attention": 1, "constitution": 13, "dexterity": 22, "intelligence": 11, "armor_class": 13, "life_max": 71, "frame": "runs/re-2783/attn0-sheetA.png"},
+    "resave": {"file": "runs/re-2783/resave-attn0.sav", "sha256": "f1fd55775fb5aae73f9978e9b57f4b09b5f0f8b02cba4c59f61ea1fb726b7e44", "written_slot": 9, "worn_count": 10, "backpack_count": 124, "candidate_groups": {"297": "worn", "381": "worn"}},
+    "conclusion": "Displayed attention 1 is below 297's template attention requirement (10) yet nothing is relocated: the group check does not test attention in this measured case (constitution-only so far)."
   },
   "dword8": {
     "sheet": {

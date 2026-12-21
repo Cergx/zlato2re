@@ -173,6 +173,23 @@ class TestSaveCorpus(unittest.TestCase):
         self.assertEqual(sorted(_gated_worn_mods(worn, stats9, level)[1]),
                          [])
         self.assertEqual(sorted(_group_gated_worn_mods(worn, stats9)), [])
+        # dword 7: both checks drop both records
+        stats7 = (core['stats'][0], 7) + tuple(core['stats'][2:])
+        self.assertEqual(sorted(_gated_worn_mods(worn, stats7, level)[1]),
+                         [297, 381])
+        self.assertEqual(sorted(_group_gated_worn_mods(worn, stats7)),
+                         [297, 381])
+        # the group check does not test attention: the native probe at
+        # displayed attention 1 (below 297's 10) relocated nothing
+        from hero_card import load_item_stats
+        probe = same['attention_probe']
+        self.assertLess(probe['sheet']['attention'],
+                        load_item_stats(297)['requirements']['attention'])
+        self.assertEqual(probe['resave']['candidate_groups'],
+                         {'297': 'worn', '381': 'worn'})
+        stats_probe = (core['stats'][0], 9, core['stats'][2], 0) + tuple(
+            core['stats'][4:])
+        self.assertEqual(_group_gated_worn_mods(worn, stats_probe), set())
 
     def test_slot1_walks_114_with_zero_residue(self):
         buf = read_slot(1)

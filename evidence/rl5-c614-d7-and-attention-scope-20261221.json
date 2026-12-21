@@ -1,0 +1,20 @@
+{
+  "title": "The 7/8/9 native wear triple is complete on both readouts: sheet effects follow tail[10] + level//4, written-save groups follow the template constitution requirement, and the group check does not test attention",
+  "date": "2026-12-21",
+  "iteration": "Iteration2784",
+  "cycle": "RE-C614 r1/G3",
+  "base_commit": "a66b43f81a",
+  "prior": "evidence/rl5-c614-same-load-two-checks-20261221.json",
+  "reproduction": [
+    "python tests/run_all.py save_corpus --log runs/test-battery/re2784-save-corpus.log"
+  ],
+  "behavior": {
+    "fact": "dword-7 control (native load of runs/re-2782/crafted-dword7.sav, sheet frame, menu-save read back as raw groups): sheet con 11, dex 20, int 9, AC 12, LIFE 63, resists 12/12/11 - the retained ac_con_remeasure con7 frame is pixel-identical except 7 corner pixels at x>=1020, y>=761; written save: both 297 and 381 in the backpack, worn 8 / bag 126 (runs/re-2783/resave-dword7.sav ef704a71), equal to the retained 5516 dword-7 capture. Combined with Iteration2783 (dword 8: 297 backpack / 381 worn; dword 9: none), both rules now fit the full triple exactly: sheet effects keep an item iff displayed constitution >= tail[10] + level//4 (297: 12, 381: 13), groups keep it iff displayed constitution >= template constitution requirement (297: 13, 381: 12). Attention probe: a dword-9 save with sheet attention 0 (displayed attention 1, below 297's template attention requirement 10) and constitution 13 relocated nothing (worn 10 / bag 124, runs/re-2783/resave-attn0.sav f1fd5577) - the group check did not act on attention in this case.",
+    "confidence": "High for the constitution-driven group rule on 297/381 across three loads; the attention probe is one negative case (attention below requirement, nothing relocated) and does not prove every other requirement stat is ignored."
+  },
+  "limits": "Only 297/381 have group-side observations with varied stats; the attention probe changes one stat on one save. The trigger time of the group check inside load remains unestablished. Crafted sheet values are artificial; PORT_ONLY value-level verification.",
+  "state_integrity": {
+    "recorded_at_iteration": 2784
+  },
+  "port_only": true
+}
