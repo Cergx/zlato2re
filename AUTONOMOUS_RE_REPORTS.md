@@ -105,3 +105,22 @@
   unbound (as the r1 review directed).
 - evidence/rl5-c619-l1-native-load-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2804, "iteration_id": "Iteration2804", "cycle_id": "RE-C619", "started_utc": "2026-12-21T05:17:56.962355+00:00"} -->
+
+<!-- re-report {"iteration": 2804, "iteration_id": "Iteration2804", "cycle_id": "RE-C619", "outcome": "completed", "body_sha256": "1a7f2aa2e10dd96895a219b25cd10e4c7212beea6945b1cf06f89e74682ac853"} -->
+## Iteration2804 (RE-C619 r2/G3): the level-10 split load
+
+- Loaded runs/re-2804-crafted-L10.sav (con 10, level 10) from slot8 (page II row 2,
+  preview clock verified); sheet before any save: Сила 8, Телосложение 12,
+  Ловкость 20, Внимание 14, Мудрость 7, Интеллект 9, Удача 11.
+- Ref 6 (saved rows con+2, attention+1) applied; ref 76 (template wisdom+2) did not;
+  bag record 297 did not at displayed 12. At level 20 and displayed 12 all three
+  contributed (2796 control, port pixel-matched).
+- Both pre-registered single-threshold readings REFUTED: a single level threshold
+  cannot explain the split. Per-record gating (per-item level requirements) is the
+  indicated shape, but no such field is exposed by the parsed item stats.
+- No port change; the mechanism is unbound. The r2 review is due (four starts
+  since 2801).
+- evidence/rl5-c619-l10-split-20261221.json.
+<!-- /re-report -->

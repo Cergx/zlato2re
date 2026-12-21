@@ -1,0 +1,21 @@
+{
+  "title": "Level-10 load: ref 6 applies but ref 76 and bag record 297 do not at the same displayed constitution 12 where all three applied at level 20 - the single level threshold is refuted and the gating looks per-record",
+  "date": "2026-12-21",
+  "iteration": "Iteration2804",
+  "cycle": "RE-C619 r2",
+  "base_commit": "ea26dc4383",
+  "prior": "evidence/rl5-c619-l1-native-load-20261221.json",
+  "reproduction": [
+    "save: runs/re-2804-crafted-L10.sav (runs/re-2788-resave-con1.sav with sheet constitution 10 and xp 5000)",
+    "pre-registration: runs/re-2804/preregistration.json",
+    "load from slot8 (picker page II row 2, preview clock 21:14 11.09.1125); frame runs/re-2804/sheet.png before any save"
+  ],
+  "behavior": {
+    "fact": "Native sheet at level 10 (sheet constitution 10): Сила 8, Телосложение 12, Ловкость 20, Внимание 14, Мудрость 7, Интеллект 9, Удача 11. Ref 6 (saved rows con+2, attention+1) applied; ref 76 (template wisdom+2) did not; bag record 297 (word 7, requirement 13) did not contribute at displayed constitution 12. At level 20 and displayed 12 all three did contribute (2796 control: intelligence 11, wisdom 9, attention 14 with the port pixel-matched). The pre-registered single-level-threshold readings are both refuted: the applied reading predicted wisdom 9 and intelligence 11, the excluded reading predicted constitution 10 and attention 13. A single level threshold cannot explain the split (ref 6 applies at level 10, ref 76 and 297 do not), so the gating appears per-record - per-item level requirements are the indicated shape but no such field is exposed by the parsed item stats.",
+    "confidence": "High for the readout and the refutations. The per-record mechanism is an inference; the record-level differences (saved vs template rows, con word 13 vs 3) are named but not discriminated."
+  },
+  "limits": "One native load. No port change: the mechanism is not bound and no candidate gate is discriminated. The r2 review is due now (four starts since review baseline 2801).",
+  "state_integrity": {
+    "recorded_at_iteration": 2804
+  }
+}
