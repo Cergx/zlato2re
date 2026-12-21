@@ -1,0 +1,25 @@
+{
+  "title": "RE-C641 r2: the L4 divergence measured exactly on the crafted save runs/re-2801-crafted-level4.sav - the native L4 sheet (8,8,20,13,9,7,11) equals the raw BT_HERO stats, i.e. the native applies ZERO worn rows at L4, while the port's effective_stats(stats, worn) gives (8,10,20,14,9,9,11): con +2, intelligence +1, luck +2. All three ported gates PASS at L4 (no clothing present; group 702 need 13 dex vs displayed 20; no saved row flips with level, packed=0, no flag 0x08) - so the native exclusion is NOT any gate the port models. The lead is the item level bracket bound earlier ([5,10] for template 6, 19 for 76, 20 for 297/381), whose storage location is still unknown (load_item_stats exposes no level field)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2932",
+  "cycle": "RE-C641 r2/G3",
+  "base_commit": "1cb07b2310",
+  "prior": "reviews/review-RE-C641-r1.md",
+  "method": "scripts on the crafted save: load_world -> parse_hero_core + load_hero_worn_mods; _owner_records group 2 raw rows unpacked '<5i' and swept through row_applicable at L1/4/10/15/18/19/20; effective_stats(core stats, worn) compared with the reviewer-quoted native L4 sheet",
+  "findings": {
+    "save": "runs/re-2801-crafted-level4.sav",
+    "base_stats_equals_native_sheet": true,
+    "port_effective": [8, 10, 20, 14, 9, 9, 11],
+    "native_sheet": [8, 8, 20, 13, 9, 7, 11],
+    "delta": [0, 2, 0, 1, 0, 2, 0],
+    "gates_at_L4": "clothing: none worn; group 702: PASS (20 >= 13); predicate: no flip on any row",
+    "worn_refs": [233, 6, 155, 702, 922, 236, 76]
+  },
+  "conclusion": "the native drops the whole worn contribution at L4 for a reason outside the ported gates; a per-item level bracket is the lead",
+  "next": "locate the level bracket storage (record header word, template hidden word, or a container-level owner field) - search for the value 19 of template 76 in its owner record header and template props",
+  "limits": [
+    "The native sheet values are taken from the reviewer's quote of 2801 (sheet.png retained, not re-read).",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2932}
+}
