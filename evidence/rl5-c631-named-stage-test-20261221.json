@@ -1,0 +1,25 @@
+{
+  "title": "RE-C631 named-stage product assertion: tests/test_combat_sim.py::test_infight_expiry_removal_stage isolates the dark_imbecility round-4 end tick by max_rounds truncation (round 3 keeps [(73,5,0x450,1 s),(73,5,0x450,2 s)], round 4 keeps [(73,5,0x450,1 s)]) and pins the hand walk of the documented native tick (index 0 expires and is removed; the shifted record is processed fully to 1 s on the wrapped path), cross-checked through the model over the same list",
+  "date": "2026-12-21",
+  "iteration": "Iteration2863",
+  "cycle": "RE-C631 r1",
+  "base_commit": "71206a2d5c",
+  "prior": "evidence/rl5-c631-infight-expiry-removal-20261221.json",
+  "reproduction": [
+    "python tests/test_combat_sim.py CombatSimTest.test_infight_expiry_removal_stage (OK, 0.027 s)",
+    "python inline: spy on tick_timed_durations during simulate_battle(1, hero_spell='dark_imbecility') to read the round-4 call [(256),(512)] -> [(256)]"
+  ],
+  "behavior": {
+    "fact": "The truncation pair gives the stage exactly: max_rounds=3 -> rounds 3 and records [(73,5,1104,256,-1),(73,5,1104,512,-1)]; max_rounds=4 -> rounds 4 and records [(73,5,1104,256,-1)]. The hand walk at elapsed 1: index 0 (1 s) expires and is removed, then the wrapped path processes the shifted record fully (2 s - 1 = 1 s).",
+    "why_it_matters": "This is the C607 tail asserted at product level in the combat consumer at named stages, with the hand computation as the basis and the model only as a cross-check."
+  },
+  "controls": [
+    "max_rounds=3 is the before-stage (both records live) and max_rounds=4 the after-stage - the same deterministic fight, so the only difference is the round-4 tick.",
+    "The assertion compares explicit tuples first, not the model's output."
+  ],
+  "limits": [
+    "The records' per-cast provenance is not individually computed in the test.",
+    "The test pins this one fight/entry; other removing entries are unwitnessed at named stages."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2863}
+}

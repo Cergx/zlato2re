@@ -392,6 +392,28 @@ class CombatSimTest(unittest.TestCase):
         self.assertEqual(round6_hero['via'], 'mean')
         self.assertEqual(round6_hero['ap_cost'], 12)
 
+    def test_infight_expiry_removal_stage(self):
+        # dark_imbecility appends two timed 0x10 records on Ilon. The
+        # round-4 end tick is isolated by max_rounds truncation: at
+        # round 3 both records are live (1 s and 2 s), at round 4 the
+        # older expires and is removed while the shifted record is
+        # processed fully to 1 s (the documented wrapped path).
+        before = simulate_battle(1, hero_spell='dark_imbecility',
+                                 max_rounds=3)
+        after = simulate_battle(1, hero_spell='dark_imbecility',
+                                max_rounds=4)
+        self.assertEqual(before['rounds'], 3)
+        self.assertEqual(after['rounds'], 4)
+        self.assertEqual(before['records']['ilon'],
+                         [(73, 5, 0x450, 256, -1), (73, 5, 0x450, 512, -1)])
+        self.assertEqual(after['records']['ilon'],
+                         [(73, 5, 0x450, 256, -1)])
+        # hand walk cross-check through the model over the same list
+        from effect_rows import tick_timed_durations
+        self.assertEqual(
+            tick_timed_durations(list(before['records']['ilon']), 1),
+            after['records']['ilon'])
+
     def test_deterministic_per_seed(self):
         self.assertEqual(simulate_battle(1), simulate_battle(1))
 
