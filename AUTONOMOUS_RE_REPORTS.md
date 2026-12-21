@@ -126,3 +126,18 @@
 - No game run in this iteration; the live control follows.
 - evidence/rl5-c622-writer-watch-built-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2826, "iteration_id": "Iteration2826", "cycle_id": "RE-C622", "started_utc": "2026-12-21T07:05:45.379662+00:00"} -->
+
+<!-- re-report {"iteration": 2826, "iteration_id": "Iteration2826", "cycle_id": "RE-C622", "outcome": "completed", "body_sha256": "b464cca93be4444ec3758e7abffbb8a3854dcd0f5047ad27136c04ab25e53f5c"} -->
+## Iteration2826 (RE-C622 r2/G3): writer-watch control FAILED (not a negative)
+
+- L4 load with PUMP_WATCH_FIELD=72: 4517 PUMP hits, one MASKWATCH_BOUND, zero
+  PUMPWATCH_BOUND, zero PUMPWRITE.
+- Cause: the stock mask-watch bound watchAddr (actor+0xf54) before the first
+  entry hit, so the pump-field bind guarded by watchAddr==0 never ran. Nothing
+  can be said about writers of the record count.
+- Fix: bind whenever watchAddr != obj+WatchField; observer rebuilt (52736 bytes).
+- Guest died after detach (known hazard); runtime reset by the runner.
+- evidence/rl5-c622-writer-watch-control-failed-20261221.json.
+<!-- /re-report -->

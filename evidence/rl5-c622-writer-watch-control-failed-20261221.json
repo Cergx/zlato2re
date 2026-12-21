@@ -1,0 +1,20 @@
+{
+  "title": "Writer-watch attempt on L4: the positive control did NOT fire - the stock mask-watch bound watchAddr first (MASKWATCH_BOUND), so the pump-field bind condition (watchAddr==0) never held and no PUMPWRITE line exists; this is a control failure, not a completed negative, and the bind condition is fixed to bind whenever the watched address differs from the pump field",
+  "date": "2026-12-21",
+  "iteration": "Iteration2826",
+  "cycle": "RE-C622 r2",
+  "base_commit": "5f90fc2fef",
+  "prior": "evidence/rl5-c622-writer-watch-built-20261221.json",
+  "reproduction": [
+    "PUMP_WATCH_FIELD=72 python runs/re-2826/capture.py <pid> 8 on runs/re-2801-crafted-level4.sav",
+    "hit log: runs/re-2826/observer/hits.jsonl (4517 PUMP, 1 MASKWATCH_BOUND, 0 PUMPWATCH_BOUND, 0 PUMPWRITE)"
+  ],
+  "behavior": {
+    "fact": "The L4 load with PUMP_WATCH_FIELD=72 produced 4517 PUMP hits, one MASKWATCH_BOUND and no PUMPWATCH_BOUND or PUMPWRITE lines. The stock mask-watch path had already bound watchAddr (the actor mask dword at actor+0xf54) before the first entry hit, so the pump-field bind guarded by watchAddr==0 never ran. The positive control therefore did not fire and nothing can be said about writers of the record count. The bind condition is corrected to watchAddr!=obj+WatchField and the observer rebuilt (52736 bytes).",
+    "confidence": "High for the control failure (direct log evidence) and for the fix's shape. No writer was measured."
+  },
+  "limits": "No writer classification. The guest died after detach (known hazard) and the runtime was reset by the runner. The corrected run follows in the next start.",
+  "state_integrity": {
+    "recorded_at_iteration": 2826
+  }
+}
